@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336597;
-	b=r55w2296xovt8CFk7CSew+vLuZseuitc/Q4QtT3gXakWacMeusSwc589c4y8PXT2sIyE
-	 sWoKzeM4YHgSq8MxZ1rST+dAqoNaNi9VhrPYHzp6WdUKvfNMyHP4k02pWMusZLPsYqxj6
-	 GCQz24HY9oi3B47wu4F9qfyXxAYxh6NAa/e9QdMaF0BdjV4YS7Ft+qaTFPMfVOwvHXBLI
-	 euzUPi0KssHWfMhs7ROQzC+hIIvvTrUQqeBIAYNdRrp/sAgp2zah8uUTdT5OO1Xu1RyKN
-	 A3os/ygtYglWuTQqorY6LcqDVlhxM1RCRIwEBj4Kv0mxDbR6FhqoNYGrKsUheV9oEnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336597;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4EXYrIpmCUHlqAocRTPDDTHwpX96XJc+B+fKM9nVLqw=;
-	b=BB856PAbiuBYnemlTmrc2KlYyuLDQRLzM4P2vyVAqkF/hCIcCVku4IVOsgpVRgZW51f3
-	 ofk1Ssfrw+dt4esRCq9TXdPELp9pBDr18oPauO2/f7Rj9MwhbPjrD/hnctQzzVD+b0EUV
-	 IabvmblDNinP8xL99k1AT5/H7HKL+2OVdlpBxrKMRxtwv0mlF3icolWqGOu38aGtI61dv
-	 3rEoyLPrxEjMBrfoj6dsW6dRruQACYTsWYZvi5fhmp8dNZuD05RdtHdZNerBTAUuRzKrj
-	 zZiU+jf8bbT2ETYgdvtpKLbqfmYoTOI9DF16jQTm1K/8yuxdYV5wN25uNNQRutQ3l8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR6LsGb7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.107
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797336605;
+	b=tguYGCY3BFyIbOnil49w1YI/wtzxNUWlOGBMx1+MgZw2nSFbJZb3lqbdoaiTjV+S/M5K
+	 zgbGS6NTncy+RDTOEc0c58Vi+GmWSsIGoX4DR8YWQpHJVX1tRFYuPbZoOGv13CmRLygfr
+	 kzLnxgrwixs8LCWZlM/66w2wolcmC3OU/uBWXzkFM2q2bZ6Iq8xKVQpR9LSjJqxRDnMmK
+	 xOI9tjSm9bNhEinD9veSrm4YLG9Ktim+j0iFS3EXaornA8j00EGPVjRhUSPPtGDapnZIm
+	 KxM6F+74pwjccpUyEIFsAIhS5xbLmhv675f1hnQqEI+8BvCwnmzHP3zxHgHHzXZDKrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336605;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
+	b=FsCh6VHuZVJyREQDsU1EN6262DH6YRfX4NQbQKbSJ9IpZ+MdBBFLIXhqCOwIZfhPoRSz
+	 5pKobCxxm/b7wXJqD7m2wfX5qpqp9cpvtcgJ38jBLLUrrsTu4o+uNdG/EIzKkUqe/Bo24
+	 Jzys2sdVGL8Digu/gXf5DoIC6pOefmAkvwO7I0h3BSm0YIt6HVoYp+F1p+okDvkzmsjtH
+	 AIon86bFiZQIyQyMnSGH/XTqx1imVX3cIkTRsxvHZs+EXdp5G6Z8vZBgZYJ/qBBEeFWh6
+	 sWbpalAm22bSHllHXommYNUexzWxjJXc52RBwe5W5FvLas1MI10sZDqklXWL1SrOyUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=UAxub72z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.107
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023107.outbound.protection.outlook.com [40.107.44.107])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8F4606A334;
-	Tue, 15 Dec 2026 12:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D177D606A31F;
+	Tue, 15 Dec 2026 12:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D177D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR6LsGb7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5036D1F01566;
-	Tue, 15 Dec 2026 12:09:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336596;
-	bh=4EXYrIpmCUHlqAocRTPDDTHwpX96XJc+B+fKM9nVLqw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CR6LsGb71ti5vKrK6M3JYgNVAJZYU9/qni8PhtJUM9aOeX2uwP7/991Uu97BWZTkb
-	 sLAbspFH09ocrPQEbKOHTyx6Nubrse5CkJoGLkyoTTR/TCRF8S9hrNH4gHrkXp5Znx
-	 YJJaOWJ+vHfDcWGl/DozwP4lN1C8ubB6Mrnz/j8+DbNerFX+q3v+wc9ePbBl8ZkFGg
-	 P9L6EkNHizzS0STTUQqBSWTL5MGJCuuzYFOqr7QvQsvHfXSjJ6zzDNEv5gF++CMW/4
-	 x1j6CohHHZPyLXtpK9inNFqd7VVbkOR6mDG4fFvmfnSrXjAKuesTirWa9xL8UxnP1r
-	 DdG787oDAIpmg==
-Message-ID: <sashiko-outbox-270544@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/7] irqchip: Add NXP S32N79 MRU MSI controller
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ghennadi Procopciuc" <ghennadi.procopciuc@oss.nxp.com>
-Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-b4-s32n79-mru-msi-v3-3-6a6aa759cdff@oss.nxp.com>
-References: <20261215-b4-s32n79-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com>
- <20261215-b4-s32n79-mru-msi-v3-3-6a6aa759cdff@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=UAxub72z
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bNkHSQQB/e+OtXJOV6OZz0HOlZT8xklLPzsbOCKQmU258Gr1kncuKs0vjdXOvTXRNPzHv8TlsLVLAu5Q+tZ6n4KRK5e2ovFXjuQT/kljGr2UBCXdOFAzRMEAbzMRWiLm9V2EVImSg6e28JTRvxWMRLvh8ugGtL6MzFdyQlJ8oRax2eyWAJWRC2fz42dH0sDUObgkJ7KheFOUiSCPB0HsC0Z8gdJDuez4n/C1sDg9Mfklv/zUAdbeFa5c9NmLLLqSthcFw59Ra2q9psF7xkwZY96AFbiJ/tEUHzdcg8QZvZFLsHjWZL9u5YmI+qHmlMbGJarzJcFLXu6Hskg0RjAXvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
+ b=lw9RKloY22RPgD5pd+IoKX4v/AYoaH5+aiTp3M4RzndX/qOKwDSzyvEV46zkyex7ed0qHlPHa8xVouzBns1YKK/zZtdGlsvCAnM3M8XK8cMa/FM1iESo/RpE0Ykug8FMNwedOfRLbMmCML7Zt9y36oXlScIMeXfRPYsZTHv85sCPVJUM+iqTPy0XbITW3s8NqwjCAbImssv/FK8dzmtZmlR/muYVOE0/dt4pm0+qv1FQ6WHNrIVnktHCVU+MXas0rIeJeQ1sNlMK2clTpxAn9hbfP3iXDy/ENBH/xBMwGMmFvwWAVX95B1W6toONCRiWg4KHFupwZKPY7Pg8N/ANtQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mVQarqnkrIkol9gh2ChlfdLPkiAPCbTwPblXygwGrrM=;
+ b=UAxub72zJJ+JRbaL81PxIZgZdSJJe0H1O3Frd8sIPUIG8kWoWV1nKkkILVyg3rANIsoGYmZmEDUq2YJUl4jTyfoPiVJ1ZEPn/RzT3zZwDTbPYe/vBjkX9NtFx7udTm0oXn7gVRUEwHAHUWzblDmZHs7+nC3BxnuxJRTR8iKeXctDra9os3Jz245I3IqvcWEySjhQL2N/YB/A+6kx3jgNZwzaRYI9YD/jQT7RcxEYMS3IiA2dHE4UofgfFOT5sskp3H1s7iGjjzMP9r6KFyTvbURDD3KZA/fXiyWZZxlMKnsEcbUtnmJf1pPTj0CJkcBxKUMYxqdVzeN3G7vwFol8Sg==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by SEYPR03MB9485.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 12:09:59 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 12:09:59 +0000
+Message-ID: <e070be0d-3166-4ceb-9203-4ca028bed7da@amlogic.com>
+Date: Tue, 15 Dec 2026 20:09:56 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFT v4 13/14] clk: meson: t7: Model the PLL pre-divider as
+ a divider clock
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ neil.armstrong@linaro.org
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-13-c9c808b4a7ad@amlogic.com>
+ <sashiko-outbox-260967@kernel.org>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <sashiko-outbox-260967@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SE2P216CA0013.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:117::8) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,217 +96,187 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:09:55 +0000
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEYPR03MB9485:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f9418851-5afb-45dd-89b9-51cc0cf12a06
+request-id: 9646dfee-2628-4886-81d6-08df5aa45723
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|1800799024|18002099003|22082099003|10067099003|261028144727099003|261022113327099003|261026140227099003|261022105027099003|261021123027099003|261009223027099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	sxiOsYS0JXP1NSDuSXIix4OAORAECG8RMnIOryMSrZBD2nOt/pGduL7/YmrhKiOkX4tyOcRRnn1RI5Z2ZmPxGpuTBYCFFJCPxs/pTp1ezy8OD2djA6HNs7OjnmI2XDZLQ8qU4V1Sw1hfwlY9GUwYmKUgpL0Fu9o3df8GqOLvSKxX5cnsjXpXqq+3T1j7mO2iLpny0An/BK7WnIBAljjcKbY5sxtCbcxGLd+RmqmKtE9nMscyfjeffnpctH8KeZ1ZGPcDhFYpdGHUewwAoJynZjfbUuwsvwgpiGQjTRqU2ahl53FjM2h3yk7mQ0zXAB6KdMi2dwut30Tf6jposYdecJdM0AlEee+seNwz9qaBIkSjraKioHhTVHBAY7MuT5aBWX49olV8uNooCo9kg9e6INUkxQ2WafPLsUddaXUJkIZ54Gq8YtL1goyapw085cMg6z3ky9j4eBber985xB9oVwoCRsDrjG4vrgV3jzxpWM25VDvtT3r0jroZtxH9bPrwpJPo+jNQun7GzSJw2RuWD09D9EKc5tChFB6dJkUlt6L7RCOMS7QfbRnZui2l3B8QjMHDx1WPuJ7sllVm01WDee/V4bgafZLB/njBW7kNyN0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022113327099003)(261026140227099003)(261022105027099003)(261021123027099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VFp6MHVuU2xpQ01FMGg2aVZ3Zk8yb0FkV1M5WVFXNUZMSFR0b1hyNEVsZlE2?=
+ =?utf-8?B?ckZyL2VCL0llcDJEVHU3THovWWk4T0xHYkZFaExXdUVZcjF5bGJ1cEM1RjlS?=
+ =?utf-8?B?K0dGTEV3WTVYcWhaZXM3YU5qMHRNQ1U1d1VFSnJhM1V6N2VrZWVxNkcvZndU?=
+ =?utf-8?B?RlYyVU9ZUCtOYS9EMi9RQ1dncndmUG43NEY3SUVWa2NzSzh5WGlERFRCWGMx?=
+ =?utf-8?B?OGF5aEg4WXJIOWFyc0FlMVE4WUw3aFk2VVlzWnhvclY5T0dFc3Z2cWpGUjk5?=
+ =?utf-8?B?eWYySEIyV2ZzVGhGa254S1JuWHFURnBLYkFBMUE0U0E3aXFEMVRlTmpKamtD?=
+ =?utf-8?B?SGtYK3U1dlhQVEZUM0p4MG81RVYrQjVWbXpOMmJLREV2aVhZc3dva2xMR3NH?=
+ =?utf-8?B?eVhXOThnbzJSYTN4Y1EwMHU3eFJzOTM3R1RxUmsvamJST296S0JxYlhGd1Zh?=
+ =?utf-8?B?b3YvaDRzQXBlSkcycVo5NVlGdE55d2dsU3BnZkFyL0k4dEVKOGgySDNkWEk2?=
+ =?utf-8?B?K0hYMTJXSXdibnZBQ09GcG1ERU1ZMVVOT0VrUFBLbmRKeXNqUkJFdW9sZVRH?=
+ =?utf-8?B?SjlaOHdnalEvUGVLMUlJYnV3WVhQOGxnbm90V1dKNmE1Rm5wVXgzRTkvNHFE?=
+ =?utf-8?B?MVpFajRZcml5MkxYNHhVdFpFVHJFbi9sSE02WXN5aWtTRy9zSVlScVVXY29l?=
+ =?utf-8?B?OXRvTHYvY0p6aWI0ZjhidnRoMk1DV2NYM2hkaGUyQ1B0bzFWbWYrRVh2TDh1?=
+ =?utf-8?B?dGo5ektydjZCdU52cHUxRFpBUFNXK2pESXA1Z2djSGNOTEtQUExuVXozTTFW?=
+ =?utf-8?B?aldHWnlmOGVBSDBtWjdrdnZ6dmVMZmhEVFdPVU9iNXJYOWllU2p0SVpXdUlJ?=
+ =?utf-8?B?LzR6bzFobWplRmhJODNRaXBoSm5WWXlWR29rbGZGRGZIa09SQitXZVVPR2hs?=
+ =?utf-8?B?NmJVeU9TN3FxTWl1azc0cXVMRlA4d3JIbVJDSFVHeG1mcUQ2a2dvOTdrck5R?=
+ =?utf-8?B?U2twR0lTTmFJeFRyZjlEWlE3UjZMUE9XdGtFNlZNRjJhMWRYeUxUSlRUdk15?=
+ =?utf-8?B?L1BpRHhXSklCZXhiSDE1bENuaWU1ek9odHpTUytVZWVrRVJDRWxONlZtYWF1?=
+ =?utf-8?B?dTF3elh5TU16UUN4K0htK2JQMGpNN3JGd01hRnNSWUZGS3BMTUpiUEg3RVpp?=
+ =?utf-8?B?UU9pazZJRUF6R0tZQW40bVdPazhwenFjZkc3NVc3QytQRlpHaEp6SFdNTmda?=
+ =?utf-8?B?MUxkRG5jWHlmWmIvUnY0VS9lQ1Y5aURlSnIrK0pQZTFyM0NxZFVMY1pGUksx?=
+ =?utf-8?B?djhaUmZmMU1IVHgxblp3eGtsSVFzMUtiby9acWVFU2UrWFNCckx6Mm40aGpQ?=
+ =?utf-8?B?MUREbXVudVJpZldnSHJtcnM2YlZ3SFI2Mk9xWndTNjNKbGE2VDlJbnp3RnpG?=
+ =?utf-8?B?YkZzSWhzd2FUS0h5aGlHaFVoYW0vZ0t1R1FMSHBTSDYzUSs4ajN3S2VVRS9U?=
+ =?utf-8?B?KzduaDBjWEJPOUY1R3Z4RDBCM0F6dlpOWmFYWm0zcW9WQWFIMUZiQjBrMS84?=
+ =?utf-8?B?UHhsTU9vYU56cUxrNTRKc3dpa1ZSQkdoVkw5akoyMzVYVDc5R1NndjlRNUZ5?=
+ =?utf-8?B?Q2dPQi9PSGFSQ1JZK3djWUFPRDBwU01MMyt0YXZDZEluSUtoU1p3V2M5Wk9Q?=
+ =?utf-8?B?Z2tYUm9YZGp2Q1JiUmQvemJUUEJ6Ni9kRnFaSXh4bkhLZGlXWFc3RGsybkkx?=
+ =?utf-8?B?eldMMlVxbXFjNHkxajMvM2RqU0EzYVZsd0didUVUemY5bmtVZU80K0ttaE9K?=
+ =?utf-8?B?Z2hqZjcrWG1RZVdiaUE0SW5CSGlKZENlaWZXRHRUTzBBSHdkdGZCRzdXL2lw?=
+ =?utf-8?B?MXZMeDRFbHowRDdCSnJRbUdmdGpFendjNnZYTUpueE44ZFFSM21wNGhzTkNa?=
+ =?utf-8?B?Z0YwaHNzQzFGYVBzWXpUcGRqN0JQNWw1U0t2RlBnemQ2Q1lXZXg5d25iQ0NN?=
+ =?utf-8?B?VlpxWTVlMW1BMldvVDh0aS9HclkwMk1UYWZSaDNUWExZQVJLUy9RdEdJdnFL?=
+ =?utf-8?B?TWkxb1I5OU1kcnFCNkhINlNmbysxZ1NEUFEvNEFDVW5PZVdyRzJqRXpKeW9Y?=
+ =?utf-8?B?RGM3Wml2VVNPcU9hWkZyUUM1Snp4YjBZQUc2U0s0cEREbWNESy9RSndoN0ZD?=
+ =?utf-8?B?bHd0YXZmdVMwUnF2aks1R1FXaUsrcGRmZFQ2ODRmamZYL2pYRjgwZG9VQVB3?=
+ =?utf-8?B?QjEwOU5ReDVLbnkvTEtDRVRmOEorOWxZSnd3N20wUmpSYjhsQk9nSTFVWjJU?=
+ =?utf-8?B?Qmc4M1EzZG5GbUhKVzFmTVRqRzRzL09mNW1RcWo3NFMrdTBBM2xlUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9646dfee-2628-4886-81d6-08df5aa45723
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:09:59.4084
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: julxUsm+3RZ9VgobuXXuWv9QSroH7ZcAKjIG4kXshkqTQt+5bgKaPpEP9rtMKA/cRVJ4MWGdy134PeGWNtRtQg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB9485
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] irqchip: missing synchronize_irq() in mru_msi_domain_free()
-- [Medium] irqchip: missing MMIO readback in mru_msi_update_cfg0()
-- [Low] irqchip: redundant racy store to msi->domain in
-  mru_msi_create_domain()
-- [Low] irqchip: unconditional MMIO readl() for disabled channels in
-  mru_msi_handler()
-- [Low] irqchip: cross-CPU cacheline false sharing in struct mru_frame
-  array
+
+On 12/10/2026 8:00 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] clk: meson: t7: stale 0 Hz rate on t7_pcie_prediv without
+>    CLK_GET_RATE_NOCACHE
+> --
+>
+> commit 475385efb759c7c0a82344aa98201ea403b5eccd
+> Author: Jian Hu <jian.hu@amlogic.com>
+>
+> clk: meson: t7: Model the PLL pre-divider as a divider clock
+>
+> This commit replaces the PLL n pre-divider parameter on Amlogic T7 PLLs
+> with standalone divider clocks and makes each pre-divider the parent of
+> its PLL DCO.
+>
+>> diff --git a/drivers/clk/meson/t7-pll.c b/drivers/clk/meson/t7-pll.c
+>> index 0a622f45fa368..ac6a3c0340488 100644
+>> --- a/drivers/clk/meson/t7-pll.c
+>> +++ b/drivers/clk/meson/t7-pll.c
+> [ ... ]
+>
+>> @@ -292,6 +340,24 @@ static struct clk_regmap t7_hifi_pll = {
+>>        },
+>>   };
+>>
+>> +static struct clk_regmap t7_pcie_prediv = {
+>> +     .data = &(struct clk_regmap_div_data){
+>> +             .offset = PCIEPLL_CTRL0,
+>> +             .shift  = 10,
+>> +             .width  = 5,
+>> +             .table  = t7_pll_prediv_div_table,
+>> +             .flags  = CLK_DIVIDER_INVALID_ZERO,
+>> +     },
+>> +     .hw.init = &(struct clk_init_data) {
+>> +             .name = "pcie_prediv",
+>> +             .ops = &clk_regmap_divider_ops,
+>> +             .parent_data = &(const struct clk_parent_data) {
+>> +                     .fw_name = "in0",
+>> +             },
+>> +             .num_parents = 1,
+>> +     },
+>> +};
+>> +
+>>   /*
+>>    * The T7 PCIE PLL is fined tuned to deliver a very precise
+>>    * 100MHz reference clock for the PCIe Analog PHY, and thus requires
+> [ ... ]
+>
+>> @@ -345,10 +406,11 @@ static struct clk_regmap t7_pcie_pll_dco = {
+>>        .hw.init = &(struct clk_init_data){
+>>                .name = "pcie_pll_dco",
+>>                .ops = &meson_clk_pcie_pll_ops,
+>> -             .parent_data = &(const struct clk_parent_data) {
+>> -                     .fw_name = "in0",
+>> +             .parent_hws = (const struct clk_hw *[]) {
+>> +                     &t7_pcie_prediv.hw
+>>                },
+>>                .num_parents = 1,
+>> +             .flags = CLK_SET_RATE_PARENT,
+>>        },
+>>   };
+> [Severity: Medium]
+> Can t7_pcie_prediv stay stuck at a cached rate of 0 Hz after the PCIe PLL
+> is enabled?
+>
+> t7_pcie_pll_dco uses meson_clk_pcie_pll_ops, which runs meson_clk_pll_init()
+> only on enable rather than at probe time.  If PCIEPLL_CTRL0 bits [14:10]
+> start at their reset value of 0, CLK_DIVIDER_INVALID_ZERO makes
+> t7_pcie_prediv cache a 0 Hz rate at probe.
+>
+> When meson_clk_pcie_pll_enable() later writes t7_pcie_pll_init_regs
+> (setting PCIEPLL_CTRL0 to 0x140c04c8) directly to hardware, cached rates
+> are not refreshed.  Without CLK_GET_RATE_NOCACHE on t7_pcie_prediv, its
+> rate stays 0 Hz and t7_pcie_pll_dco and its children recalculate to 0 Hz.
+
+
+Correct.
+
+The pcie_pll_dco init callback is clk_regmap_init, not meson_clk_pll_init.
+
+The N value in init_regs will not be written in DCO clock registration.
+
+The PCIe prediv's rate is caches as 0 HZ when t7_pcie_prediv is registered.
+And read 0 via debugfs after enables t7_pcie_pll_dco.
+
+registering DCO -->registering prediv --> .enable PCIe pll--> cat clk_summay
+
+I will add CLK_GET_RATE_NOCACHE back to t7_pcie_prediv, as it was
+in v3, so that reading the pre-divider refreshes it.
+
+The G12A and AXG PCIe pre-dividers will get the same treatment for
+consistency.
+
+> In addition, CLK_SET_RATE_PARENT on t7_pcie_pll_dco has no effect because
+> meson_clk_pcie_pll_ops defines no .set_rate callback and t7_pcie_pll_dco
+> has neither .range nor .table.
+
+
+Correct.
+
+meson_clk_pcie_pll_ops has no .set_rate and t7_pcie_pll_dco has neither 
+.range
+
+nor .table, so its determine_rate() always fails and the flag has no effect.
+
+I will drop the flag from t7_pcie_pll_dco.
+
+The G12A and AXG PCIe pre-dividers will get the same treatment for
+consistency.
+
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=13
+
 --
 
-commit bc8ae2638511302053a9ecdee115fbe70efa1617
-Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Jian
 
-irqchip: Add NXP S32N79 MRU MSI controller driver
-
-This commit adds an MSI parent irqchip driver for the NXP S32N79 Message
-Receive Unit (MRU) blocks, mapping the first mailbox of each channel to an
-MSI vector and demultiplexing the per-MRU SPIs.
-
-> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
-> new file mode 100644
-> index 0000000000000..0c3c2cfb25255
-> --- /dev/null
-> +++ b/drivers/irqchip/irq-mru-msi.c
-> @@ -0,0 +1,525 @@
-
-[ ... ]
-
-> +struct mru_frame {
-> +	struct mru_msi		*msi;
-> +	void __iomem		*base;
-> +	phys_addr_t		phys;
-> +	const char		*name;
-> +	unsigned int		index;
-> +	int			irq;
-> +	/* Protects @cfg0 and the CFG0 registers */
-> +	raw_spinlock_t		lock;
-> +	u32			cfg0[MRU_NUM_CHANS];
-> +};
-> +
-> +struct mru_msi {
-> +	struct irq_domain	*domain;
-> +	struct device		*dev;
-> +	unsigned long		*used;
-> +	unsigned int		nvectors;
-> +	unsigned int		nframes;
-> +	struct mru_frame	frames[] __counted_by(nframes);
-> +};
-
-[Severity: Low]
-Can adjacent entries in frames[] suffer from cross-CPU cacheline false
-sharing?
-
-On 64-bit arm64, struct mru_frame is 56 bytes and frames[] starts at offset
-32 in struct mru_msi, so frames[i].lock and frames[i].cfg0 share a 64-byte
-cacheline with the hot hardirq read fields of frames[i + 1].  Because
-mru_msi_spread_irqs() pins adjacent frames' SPIs to different CPUs,
-mru_msi_update_cfg0() on one frame bounces the cacheline read by the
-neighboring frame's SPI handler.
-
-Annotating struct mru_frame with ____cacheline_aligned_in_smp avoids this.
-
-[ ... ]
-
-> +static void mru_msi_update_cfg0(struct mru_msi *msi, irq_hw_number_t hwi=
-rq, u32 clear, u32 set)
-> +{
-> +	struct mru_frame *frame =3D mru_hwirq_frame(msi, hwirq);
-> +	unsigned int chan =3D mru_hwirq_chan(msi, hwirq);
-> +	u32 cfg0;
-> +
-> +	guard(raw_spinlock_irqsave)(&frame->lock);
-> +
-> +	cfg0 =3D (frame->cfg0[chan] & ~clear) | set;
-> +	WRITE_ONCE(frame->cfg0[chan], cfg0);
-> +	writel(cfg0, frame->base + MRU_CH_CFG0(chan));
-> +}
-
-[Severity: Medium]
-Should mru_msi_update_cfg0() read back MRU_CH_CFG0(chan) after writel()?
-
-As mru_msi_clear() notes, writes to the MRU are posted.  When mru_msi_mask()
-clears MRU_CFG0_IE from another CPU, frame->cfg0[chan] immediately shows IE
-clear in RAM while the posted write may still be in flight, so
-mru_msi_handler() on the SPI's CPU skips the still-asserted level-high SPI
-and returns IRQ_NONE, and mru_msi_mask() returns before hardware masking has
-taken effect.
-
-Similarly, when mru_msi_domain_alloc() sets MRU_CFG0_MBE0, the posted write
-is not flushed before the PCI endpoint is configured on a separate bus path.
-Reading back MRU_CH_CFG0(chan) here ensures the update has reached the MRU.
-
-[ ... ]
-
-> +static void mru_msi_domain_free(struct irq_domain *domain, unsigned int =
-virq, unsigned int nr_irqs)
-> +{
-> +	struct irq_data *d =3D irq_domain_get_irq_data(domain, virq);
-> +	struct mru_msi *msi =3D domain->host_data;
-> +
-> +	lockdep_assert_held(&domain->root->mutex);
-> +
-> +	/*
-> +	 * Stop storing messages, and drop one that came in before the shutdown=
-, so that the next
-> +	 * user of the channel does not see it.
-> +	 */
-> +	mru_msi_update_cfg0(msi, d->hwirq, MRU_CFG0_MBE0 | MRU_CFG0_IE, 0);
-> +	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq), mru_hwirq_chan(msi, d->hw=
-irq));
-> +	__clear_bit(d->hwirq, msi->used);
-> +}
-
-[Severity: Medium]
-Is a synchronize_irq(frame->irq) missing in mru_msi_domain_free()?
-
-During PCI MSI teardown, free_irq() and irq_domain_remove_irq() only
-synchronize on the child virq, not on the parent MRU SPI.  Because
-irq_domain_free_irqs() calls irq_domain_free_irq_data() right after
-mru_msi_domain_free() returns, the heap-allocated parent struct irq_data is
-freed without waiting for an RCU grace period or for in-flight
-mru_msi_handler() calls:
-
-CPU0 (frame->irq hardirq)         CPU1 (MSI teardown)
-mru_msi_handler()
-  __irq_resolve_mapping()
-    data =3D rcu_dereference(...)
-                                  irq_domain_free_irqs()
-                                    irq_domain_remove_irq()
-                                    mru_msi_domain_free()
-                                    irq_domain_free_irq_data()
-                                      kfree(data)
-    irq_data_to_desc(data)
-      <-- use-after-free
-
-In addition, an in-flight mru_msi_handler() that gets false from
-generic_handle_demux_domain_irq() can run mru_msi_clear() after the channel
-has already been reallocated to another device, silently dropping its MSI.
-
-Calling synchronize_irq(frame->irq) after clearing MRU_CFG0_MBE0 and
-MRU_CFG0_IE (with a CFG0 readback) drains in-flight handlers before
-mru_msi_clear(), __clear_bit(), and irq_domain_free_irq_data().
-
-[ ... ]
-
-> +static irqreturn_t mru_msi_handler(int irq, void *data)
-> +{
-> +	struct mru_frame *frame =3D data;
-> +	irqreturn_t ret =3D IRQ_NONE;
-> +	unsigned int chan;
-> +
-> +	for (chan =3D 0; chan < MRU_NUM_CHANS; chan++) {
-> +		u32 stat =3D readl(frame->base + MRU_CH_MBSTAT(chan));
-> +
-> +		/*
-> +		 * IE is set only while a vector is unmasked. A masked vector keeps it=
-s message
-> +		 * until it is unmasked, and a channel without a vector has IE and MBE=
-0 clear.
-> +		 */
-> +		if (!(stat & MRU_MBSTAT_MBS0) || !(READ_ONCE(frame->cfg0[chan]) & MRU_=
-CFG0_IE))
-> +			continue;
-
-[Severity: Low]
-Can mru_msi_handler() check READ_ONCE(frame->cfg0[chan]) & MRU_CFG0_IE
-before reading MRU_CH_MBSTAT(chan)?
-
-Because vectors are allocated channel-index first across all MRUs, frames
-commonly have fewer than all three channels unmasked.  Checking the cached
-cfg0 shadow first avoids one or two unnecessary uncached MMIO reads and
-arm64 read barriers on every hardirq.
-
-[ ... ]
-
-> +static int mru_msi_create_domain(struct mru_msi *msi)
-> +{
-> +	struct irq_domain_info info =3D {
-> +		.fwnode		=3D dev_fwnode(msi->dev),
-> +		.size		=3D msi->nvectors,
-> +		.ops		=3D &mru_msi_domain_ops,
-> +		.host_data	=3D msi,
-> +		.init		=3D mru_msi_domain_init,
-> +	};
-> +
-> +	msi->domain =3D msi_create_parent_irq_domain(&info, &mru_msi_parent_ops=
-);
-> +	if (!msi->domain)
-> +		return dev_err_probe(msi->dev, -ENOMEM, "failed to create the MSI pare=
-nt domain\n");
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Does assigning msi->domain here introduce a data race with
-mru_msi_handler()?
-
-mru_msi_domain_init() already sets msi->domain and requests the SPIs before
-msi_create_parent_irq_domain() publishes the domain.  A concurrently probing
-PCI device can allocate and trigger an MSI as soon as the domain is
-published, causing mru_msi_handler() to read frame->msi->domain while
-mru_msi_create_domain() redundantly writes it.
-
-Checking the return value of msi_create_parent_irq_domain() in a local
-variable avoids the duplicate store.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-s32n79-=
-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com?part=3D3
