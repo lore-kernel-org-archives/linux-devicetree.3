@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797343511;
-	b=4Wtm9TYwHMTXKimQY5XNXZXEMa8NDQlywcBHmEJ1PetsjObM/eNJ3DeBeRjrc4VAYJbp
-	 WLkRncvFLCW38J89bcp5ZCNs6uX1Asovg9QEEeIPxxhKSuoyK9/W1OJ/MLCk9PbLGrK2h
-	 fs1yWMqNig5t2yenvdEHwCbe6SRQk10VbmsQvEl8jt7Fv/m4sO9+oE9tdFATWqSbzMAt9
-	 CI6WU9o2nBEZsPuYa6SiHvVHr0L9FxAju6iAPPBjLw4BVBy6GUfoYeCEqggJ3Ul8dstwS
-	 Db7CMwR4LSjsF/wpe4FQQ3y5mOwRyyiSNE8YyhjmRf9u5oTWeWeEYvtPjUDXPQDJ3ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343511;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=;
-	b=1pbIAuM+TUhythcaXBZrAP4GiQMYVOk4T9numFtZgnanWAbbHBwmLmBYWLpPuAJXhn3S
-	 7guw/LnvKSuvt9JkIFZo97YF06BkMnmfsM2eGdrXCedfIwmigzxCldJj6i6UpZy24kdhB
-	 eh2bUIv7QU1xuFFZaREEiv/4PPY3aUrselui20kc3pBz4nDqaF0pQfNY3D203XwFRSjsQ
-	 jWaEOyyXk0XdMPbOCGZZerrItjwURXSPXXDn6EEG9sQYhsJB4/ZcRMt0i2Djp6y2muy3w
-	 hBTE0pLi0OK/2W/ZYnbnrCxYVBZJjQsBmxKnv+ncfy61VMEudsrK+X7cPNYX4x1Ur1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797343606;
+	b=vXsHKhlnYVtTfhNMTN3+YWz03bQjqiUWY2pDru3Sf1/yqDuTaQuALjO1YdL8YyWzC8Ad
+	 4TRt/pVNb2Fztnr79CHVBhMBgGHMJtsU91J6vpriuZQUWy3NiCFgbHmqX+COlMCKnlzxF
+	 b58Kmqw4+hdU/RuximKQamJOifLzKAnjFnrrtx3iHrx4ENPRU//XIdqqho5OjYbMT/j5b
+	 eXATdGNvIFezrJ0b9gDkvoj++aIbLnUu0GY2g0/w2d+mI05gP0nSGyAXtx9Gtc0hb2OOm
+	 BO1xS7VALcZVgQHMUg2Nzwi8a5eBdQ/79gaR8w5LsW6YuDp+vlH+3heQqv/+xic8xIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343606;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OnADJ7S3d6aNtsCUcQbKNiron/AI6ujnNiKNWS4jdyY=;
+	b=RLVmzUDMf6FqdMmWgwH+oa2lBUi0TTE3obe49bvK5ejK6Pq6K4Mv1S/BxbEgLJeUVYGu
+	 k7+u+H0OMMPYFq8/m7Lhkp1PqH4U5gb3dYScCG56P0MoTo3QXeDyG3uzCdEZYBzsfyfin
+	 e0IiQkAMoYxDfAKySzpIuqhnCIbK0XZhixj4359a02STqMhnm6BcLo7kxEJqDgYKjERCE
+	 HKsQ4lKLiCaEln8zQmbwEzsfM+A181xCWhxIM7yae8hzUY+oHUwng5mVgUixY2iVRSyjI
+	 Kw0XnGl1lffppCSAQotvlzLK2k/YA+DW15VciskzVV8rD0Z/1Uy+0ZLjsHYu3xyzJUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+pKT4L5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C69606A31F;
-	Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C69606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0BD606A32D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
-ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
-	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
-	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
-Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
-Date: Tue, 15 Dec 2026 17:03:50 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+pKT4L5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1951F00936;
+	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343606;
+	bh=OnADJ7S3d6aNtsCUcQbKNiron/AI6ujnNiKNWS4jdyY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R+pKT4L51vzHH0UPTW4F6ww0ex+51Uo+wNtUeAisF3OwKsPTz+01hdpkyYna3+bP3
+	 7gVvmdGNBs9hBUHGaPSBcj6GqPh9QiOfKi3YnIJRbUa4SnxkSuh/KsDLebg0b06MFI
+	 H8nXz24m7rSvBF5/wpoQYt7bIhe3XQzRPVKX+i5uuyncs4uU1UaGX6BZa2wXDRCzle
+	 PTtkCVpbbRx9LGEYnuAVLBM6Q2vIN8oM5Lht6XwRosI2sxSXNCfO5SZrf4aud4LqYA
+	 1wIuzdH64aGGiuwqIRP+2AYlUKiPyh2GuSsxytXiujMB6cL1zXxhfy0mIZwpDTGi/0
+	 sxfzgM29ltJpw==
+Message-ID: <sashiko-outbox-270769@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 4/4] soc: ti: Add TDA54 SCM configuration syscon
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Moteen Shah" <m-shah@ti.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215135147.1094419-5-m-shah@ti.com>
+References: <20261215135147.1094419-1-m-shah@ti.com>
+ <20261215135147.1094419-5-m-shah@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,58 +61,218 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: Ricardo Pardini <ricardo@pardini.net>,
- Igor Paunovic <royalnet026@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
- <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Date: Tue, 15 Dec 2026 14:06:45 +0000
 
-On 12/15/26 15:36, Ricardo Pardini wrote:
-> On 21/07/2026 08:41, Igor Paunovic wrote:
->> Add a shared simple-audio-card routing the receiver I2S DAI to
->> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
->> the receiver as bitclock and frame master.
-> 
-> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
-> 
-> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-> 
-> About the cold-start issue from your v3 testing note (EIO until a
-> video stream has been started once): the driver sets AUDIO_ENABLE but
-> never resets the audio domain, while the vendor driver writes
-> AUDIO_SWRESETREQ right after it. Doing the same in
-> hdmirx_audio_setup() fixes it here: capture works right after boot
-> and after each replug, without any video stream. I'm sending that as
-> a separate fix to linux-media eventually.
-> 
-> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-> anything else for those? Sorry for pestering, let me know.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] soc: ti: dangling syscon regmap UAF on tda54-mcu-sysconf module
+  unload
+- [Medium] soc: ti: unchecked NULL of_device_get_match_data() in
+  tda54_scm_conf_probe()
+- [Medium] soc: ti: cross-proxy RMW race in regmap_update_bits() on
+  TDA54 SCM syscon
+- [Medium] soc: ti: cross-proxy TOCTOU write drop on proxy-0 in
+  tda54_scm_conf_claim()
+- [Medium] soc: ti: missing resume PM callback to re-unlock LOCK_KICK on
+  TDA54 SCM
+- [Low] soc: ti: TI_TDA54_MCU_SYSCONF selects MFD_SYSCON without
+  HAS_IOMEM
+--
 
-Thanks for the testing. Feel free to send fixes.
+commit b137153c0654aded1ed28ff8dc49f69dbe1702a6
+Author: Moteen Shah <m-shah@ti.com>
 
-Heiko, could you please apply the device-tree patches?
+soc: ti: Add TDA54 SCM configuration syscon support
 
--- 
-Best regards,
-Dmitry
+This commit adds the TDA54 SCM configuration syscon driver handling
+proxy-based register access, lock/claim management, and K3 SoC info
+registration, and adds the TDA54 JTAG part number to k3-socinfo.
+
+> diff --git a/drivers/soc/ti/Kconfig b/drivers/soc/ti/Kconfig
+> index 163aadd589d3a..ea5da6722da29 100644
+> --- a/drivers/soc/ti/Kconfig
+> +++ b/drivers/soc/ti/Kconfig
+> @@ -82,6 +82,22 @@ config TI_PRUSS
+>  	  processors on various TI SoCs. It's safe to say N here if you're
+>  	  not interested in the PRU or if you are unsure.
+> =20
+> +config TI_TDA54_MCU_SYSCONF
+> +	tristate "TI TDA54 SCM configuration controller"
+> +	depends on ARCH_K3 || COMPILE_TEST
+> +	depends on OF
+> +	default m if ARCH_K3
+> +	select MFD_SYSCON
+> +	select TI_K3_SOCINFO
+
+[Severity: Low]
+Should TI_TDA54_MCU_SYSCONF depend on HAS_IOMEM?
+
+MFD_SYSCON is enclosed in an if HAS_IOMEM block in drivers/mfd/Kconfig
+and selects REGMAP_MMIO.  Enabling TI_TDA54_MCU_SYSCONF under
+COMPILE_TEST on architectures without HAS_IOMEM (such as ARCH=3Dum) causes
+an unmet direct dependencies warning for MFD_SYSCON.
+
+[ ... ]
+
+> diff --git a/drivers/soc/ti/tda54-mcu-sysconf.c b/drivers/soc/ti/tda54-mc=
+u-sysconf.c
+> new file mode 100644
+> index 0000000000000..ce69a1e6bb7f7
+> --- /dev/null
+> +++ b/drivers/soc/ti/tda54-mcu-sysconf.c
+
+[ ... ]
+
+> +	if (scm->unclaimed_write_access) {
+> +		if (readl(scm->base + status_reg) & BIT(bit))
+> +			return -EBUSY;
+> +
+> +		return 0;
+> +	}
+
+[ ... ]
+
+> +static int tda54_scm_conf_reg_write(void *context, unsigned int reg,
+> +				    unsigned int val)
+> +{
+> +	struct tda54_scm_conf *scm =3D context;
+> +	int ret;
+> +
+> +	ret =3D tda54_scm_conf_claim(scm, reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	writel(val, scm->base + reg);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can a concurrent claim from another proxy silently drop writes on
+proxy-0?
+
+Host0 (proxy-0)                   Host1 (proxy-1..7)
+tda54_scm_conf_reg_write()
+  tda54_scm_conf_claim()
+    readl(status_reg) -> 0
+                                  claims reg in hardware
+  writel(val, scm->base + reg)    <-- rejected by hardware
+  return 0
+
+When ti,unclaimed-write-access is set, tda54_scm_conf_claim() only
+checks CLAIM_STAT without taking ownership, and regmap's spinlock only
+serializes local CPUs.  If a peer host or VM claims reg before the
+writel(), hardware rejects the write and raises a proxy fault while
+regmap_write() still returns 0.
+
+> +
+> +static const struct regmap_config tda54_scm_conf_regmap_cfg =3D {
+> +	.reg_bits =3D 32,
+> +	.val_bits =3D 32,
+> +	.reg_stride =3D 4,
+> +	.max_register =3D 0x3ffc,
+> +	.fast_io =3D true,
+> +	.reg_read =3D tda54_scm_conf_reg_read,
+> +	.reg_write =3D tda54_scm_conf_reg_write,
+> +};
+
+[Severity: Medium]
+Can regmap_update_bits() overwrite a concurrent update from another
+proxy before claiming the register?
+
+Host0 (proxy-1..7)                Host1 (proxy-0)
+_regmap_update_bits()
+  _regmap_read() -> orig
+                                  modifies other bits of reg
+  _regmap_write()
+    tda54_scm_conf_claim() -> 0
+    writel(tmp, scm->base + reg)  <-- clobbers Host1's update
+
+Without a .reg_update_bits callback, _regmap_update_bits() reads the
+register before tda54_scm_conf_reg_write() claims it.  While the
+register is still unclaimed, another host can modify other bits in that
+window and have its update silently overwritten.
+
+Providing a .reg_update_bits callback that calls tda54_scm_conf_claim()
+before reading, modifying, and writing would close this window.
+
+[ ... ]
+
+> +	/* Get register offsets from driver data (matched by compatible) */
+> +	scm->pdata =3D of_device_get_match_data(dev);
+> +
+> +	regmap =3D devm_regmap_init(dev, NULL, scm, &tda54_scm_conf_regmap_cfg);
+> +	if (IS_ERR(regmap))
+> +		return PTR_ERR(regmap);
+> +
+> +	writel(TDA54_SCM_CONF_LOCK_KICK0_UNLOCK_VAL, scm->base + scm->pdata->lo=
+ck_offset);
+> +	writel(TDA54_SCM_CONF_LOCK_KICK1_UNLOCK_VAL, scm->base + scm->pdata->lo=
+ck_offset + 4);
+
+[Severity: Medium]
+Can scm->pdata be NULL when dereferenced for lock_offset?
+
+of_device_get_match_data() returns NULL if the device did not match via
+of_match_table.  Even with suppress_bind_attrs set, an administrator can
+still bind a non-matching platform device via sysfs driver_override and
+drivers_probe, causing a NULL pointer dereference in probe.
+
+> +
+> +	/*
+> +	 * There is no way to unregister a syscon regmap, so publish it only
+> +	 * once nothing else in probe can fail.
+> +	 */
+> +	ret =3D of_syscon_register_regmap(dev->of_node, regmap);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to register syscon regmap\n");
+
+[Severity: High]
+As reported by Andrew Davis on v1 [1], can unloading the
+tda54-mcu-sysconf module leave a dangling regmap pointer on syscon_list
+and cause a use-after-free?
+
+TI_TDA54_MCU_SYSCONF is tristate (default m on ARCH_K3) and uses
+module_platform_driver(), which generates a module_exit callback.
+Setting suppress_bind_attrs only hides sysfs bind/unbind and does not
+prevent rmmod.
+
+Because of_syscon_register_regmap() stores the raw regmap pointer on
+syscon_list without a module reference or unregister path, unloading the
+module frees regmap, scm, and the ioremapped base via devres and unmaps
+the regmap callbacks while syscon_list still points to regmap.
+
+Any consumer using that regmap then hits a use-after-free, and reloading
+the module fails with -EEXIST.  Using builtin_platform_driver() (or
+module_init() without module_exit()) would prevent unload while still
+allowing the driver to be built as a module.
+
+[ ... ]
+
+> +static struct platform_driver tda54_scm_conf_driver =3D {
+> +	.probe =3D tda54_scm_conf_probe,
+> +	.driver =3D {
+> +		.name =3D "k3-tda54-scm-conf",
+> +		.of_match_table =3D tda54_scm_conf_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+
+[Severity: Medium]
+Does tda54_scm_conf_driver need a resume_noirq PM callback to re-unlock
+LOCK_KICK0 and LOCK_KICK1 after suspend/resume?
+
+tda54_scm_conf_probe() unlocks the partition only once.  If the MCU SCM
+loses context across low-power suspend and relocks LOCK_KICK0/LOCK_KICK1
+(as on other K3 MCU/WKUP blocks like drivers/rtc/rtc-ti-k3.c), writes
+after resume fail with -EBUSY on proxy-1..7 or drop silently on proxy-0.
+
+Re-unlocking in a DEFINE_NOIRQ_DEV_PM_OPS resume_noirq callback would
+ensure the window is unlocked before syscon consumers restore registers
+in resume_noirq.
+
+[1] https://lore.kernel.org/r/b5bc4c10-b364-4992-ae84-63e5b86771a3@ti.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215135147.1094=
+419-1-m-shah@ti.com?part=3D4
