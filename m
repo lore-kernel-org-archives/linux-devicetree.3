@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316712;
-	b=1ZgQAz9RmpTFzEmY7TsZbvu5tOYDfSxz6BxHqUdXftGgf8eC0mUE7zq0c9HQilQnOXJy
-	 NZyakBh++jRlt4QhzSa/b2GyMY2xzw/ZyQzFydECFWPCEiNsvuiB/ZY71hLyiZbUodFgs
-	 uqpoBx9HjfbzpFLLGwnM488wWgbxkWbiYrsTPoz94Q1Lf8sz0/RkVX6lKXAa9YC6JHHcv
-	 HL/fbg22G/pI0naMVfhmlBytHJN+4+ZSDVec6thTrBD3Yqq1ziDyLlGFmbzJQcg0HysOv
-	 S0ZfK9Av2PrPesE1uQgvTwBKjjpmQIqnTfCn0zXIbINngOU4g07So2OgPtrfMuqEsnA==
+	t=1797316819;
+	b=RpJw8MyP5d1NUezdYYwSlW3/022b8jo+wF2sSFgdKQp8WEW1w3c0v2NBwT7zQ2AfSlfm
+	 pg5dxao3zrRLkkpUFpgsSMgYVWKPWBu8OocY1+hyxRkK9s1kuCopfX4QBd1D6tQk09cES
+	 2a2A9Ui7eyEIJzXscjbrtI8KYmz4/oy0Iwcmq2DMKSGTybbn5ri2U4yoQgZ081Y9kGDiI
+	 6lBfPqLYHv34B/Cgu6t21o5y329yKDGpAV3l3YoM7KdwbGg3y4w+3zXtYwwi0y95+nQET
+	 ewe549LVLM86DG2tKc+vgxPvreyyYvVNIze2ogJbga8xwD+3U5KbUmbcdH9AXkzGlvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316712;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4djVuX3YfS7PuIaDVSH8HxYyyPV1GggKCG1hMKQtDBA=;
-	b=tkktd4opWqxQgiOBUZPL8uox27CppKar1C4K8eZqCUxXY3DxrBJe5jWXP4kWXktrR+8N
-	 CTCttXy7S+dI8nDKH2TANX4OXofyoTV8MP4P9QZeefTCfnNclhAbay1dTagVGsIYAaQFE
-	 RVN5xlZNDtZXwSzqDp3lC/yvurYIi73rFgMhu4cXW1CFwjO/NT/GwFoSsKUUvhQQZVQr2
-	 c9jmeR/hIdAc/v5A70EL2uhdJXg7CRA2Cg22z1m4EuOSxwAOeQDmJ3dBMyx7nAgTHGV6l
-	 gAGxJkSlrtA2aWr0WgaWbvezhKAfy8pRDXveZ3r22Uuj/wFpqlbhU+3eKS+HVVha6sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316819;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HinddrXyQUcGgDEcMPFZYZwYLbqRAubJMavLNHoAT8A=;
+	b=tmOfwYqiMj6F4TBWcN3Na+95VSVdpasH1d+C08JR0NvAEIkcHgT2iDMIJLEOp+4ZEZlf
+	 WHoG45WGvW8FfGeeGxhMpLoiOPERvbnfvc0PnMLP+X8hIzI2Ct+EvOMMR6SXRTFFi00KU
+	 av4ydsIFVl+a0syp5wWKmAY9TNeUeAQ7slw1UFYx5l28PCYNxDYsshCmW/RAYe3xhnyB1
+	 BdGXQqgDnfRMh9QZVlXn1gjI+9gbzMq5M1nkUozpOAiqI0vgYfOJuYOd2Cx3p7eBgGzlH
+	 eVYC1DVs6SumkeDkXGSTCerEkh/7zJrZ26W+wjreooCnFmGdU7sFO4PgEHURFb3jaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfHl+VGg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19E0606A31D;
-	Tue, 15 Dec 2026 06:38:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfHl+VGg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20A871F00936;
-	Tue, 15 Dec 2026 06:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316712;
-	bh=4djVuX3YfS7PuIaDVSH8HxYyyPV1GggKCG1hMKQtDBA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HfHl+VGgWEPKGupTWIiGe9KOneQPvzqmCgpOqZveg4+8Zrt3rKeCz58AwX9O/QO+r
-	 Xt3rFjtF9AWCq6hG/+j/JsUY8Qvu9uKzG2pQlPwJ9DAczUdNISWWnYg509PE1Kj9St
-	 Mhnh+pVYlRyOrYIVT+qaOp3ffWLMFxcTbINbHTdMBws5SqT5EHfQdbLfD6mOMZMPIX
-	 cZJXgQ3trE4VfkezSd/QRJdK0PWu5NFXE0ij+A2HbO9wrsSZptZtM5I1jEWd+jlM32
-	 4y+2oVC7FjOZs+goHccBIQgRf8AI5lxWLu8BZb2UyoupTkedIDAsAnuthovzEttc1/
-	 ZgQDmVC56FU+g==
-Message-ID: <sashiko-outbox-270070@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: imx8mq-evk: Describe the PCIe M.2 Key E
- connector
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?U2hlcnJ5IFN1biAoT1NTKQ==?= <sherry.sun@oss.nxp.com>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-8mq-m2-v1-1-8f6f434dd884@nxp.com>
-References: <20261215-8mq-m2-v1-1-8f6f434dd884@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4880606A31D;
+	Tue, 15 Dec 2026 06:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4880606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07587291|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00510849-0.000227271-0.994664;FP=11707007026674192022|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkLV_1797316812;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkLV_1797316812 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 14:40:13 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [PATCH net-next v19 2/6] net: dsa: motorcomm: use max_ports in series for port bounds checking
+Date: Tue, 15 Dec 2026 14:40:00 +0800
+Message-Id: <20261215064004.2133749-3-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,91 +73,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 06:38:31 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: imx8mq-evk: DT ABI break removing pcie1 supplies
-  and bt node
-- [Medium] arm64: dts: imx8mq-evk: pcie1 defers forever without
-  POWER_SEQUENCING_PCIE_M2
---
+Replace the hardcoded YT921X_PORT_NUM macro with the per-series
+max_ports field in port validation and in the internal mii_bus
+phy_mask setup. This removes family-specific constants from the
+common code path and simplifies adding new switch families with
+different port counts.
 
-commit 4356138807856053386847098e66297faf67c87b
-Author: Sherry Sun <sherry.sun@nxp.com>
+Validate max_ports against the size of priv->ports (and the u32
+width of phy_mask) before using it in GENMASK().
 
-arm64: dts: imx8mq-evk: Describe the PCIe M.2 Key E connector
+No functional change for existing YT921X devices, as their
+max_ports equals YT921X_PORT_NUM.
 
-This commit adds a pcie-m2-e-connector node for the i.MX8MQ-EVK M.2 Key E
-slot, moves the reg_pcie1 supply to it, and links it via OF graph ports to
-pcie1_port0 and uart3 while removing the static bluetooth node.
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ drivers/net/dsa/motorcomm/mdio_bus.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mq-evk.dts b/arch/arm64/bo=
-ot/dts/freescale/imx8mq-evk.dts
-> index fc0303e444338..2c09f12cb6127 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mq-evk.dts
-> +++ b/arch/arm64/boot/dts/freescale/imx8mq-evk.dts
+diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+index a4062e6b0f00..e4f1f0cb3853 100644
+--- a/drivers/net/dsa/motorcomm/mdio_bus.c
++++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
+ 	u16 val;
+ 	int res;
+ 
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return U16_MAX;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
+ 	struct yt921x_priv *priv = mbus->priv;
+ 	int res;
+ 
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return -ENODEV;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ {
+ 	struct device *dev = yt921x_priv_to_device(priv);
+ 	struct mii_bus *mbus;
++	u32 max_ports;
+ 	int res;
+ 
+ 	mbus = mdiobus_alloc();
+@@ -167,7 +168,13 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ 	mbus->read = yt921x_mbus_int_read;
+ 	mbus->write = yt921x_mbus_int_write;
+ 	mbus->parent = dev;
+-	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
++	max_ports = priv->series->max_ports;
++	if (max_ports == 0 || max_ports > BITS_PER_TYPE(mbus->phy_mask)) {
++		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
++		mdiobus_free(mbus);
++		return -EINVAL;
++	}
++	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+ 
+ 	res = of_mdiobus_register(mbus, mnp);
+ 	if (res) {
+-- 
+2.25.1
 
-[ ... ]
-
-> @@ -439,9 +469,6 @@ &pcie1 {
->  		 <&pcie0_refclk>,
->  		 <&clk IMX8MQ_CLK_PCIE2_PHY>,
->  		 <&clk IMX8MQ_CLK_PCIE2_AUX>;
-> -	/* This property is deprecated, use power supply from the Root Port nod=
-e. */
-> -	vpcie-supply =3D <&reg_pcie1>;
-> -	vpcie3v3aux-supply =3D <&reg_pcie1>;
->  	vph-supply =3D <&vgen5_reg>;
->  	supports-clkreq;
->  	status =3D "okay";
-
-[Severity: Medium]
-Does removing vpcie-supply and vpcie3v3aux-supply here break PCIe1 M.2
-power on older kernels booted with this DTB?
-
-reg_pcie1 is a GPIO-controlled fixed regulator without regulator-boot-on
-or regulator-always-on, and U-Boot does not enable PCIe on i.MX8MQ-EVK.
-Older kernels lacking pcie-m2-e-connector support will never power on
-MPCIE_3V3, contradicting the commit message claim of no side effects.
-
-Commit 919519e84ea2 ("arm64: dts: imx8mq-evk: Add power supply properties
-to Root Port node") kept these supplies on &pcie1 for compatibility;
-retaining vpcie-supply would preserve it since regulator enable/disable is
-reference-counted.
-
-Dropping the static bluetooth (nxp,88w8987-bt) node under &uart3 is also
-undisclosed in the commit message and breaks UART3 Bluetooth on older
-kernels and on cards whose PCIe ID is not in pwrseq_m2_pci_ids.
-
-> @@ -459,8 +486,12 @@ &pcie1_ep {
-> =20
->  &pcie1_port0 {
->  	reset-gpios =3D <&gpio5 12 GPIO_ACTIVE_LOW>;
-> -	vpcie3v3-supply =3D <&reg_pcie1>;
-> -	vpcie3v3aux-supply =3D <&reg_pcie1>;
-> +
-> +	port {
-> +		pcie1_port0_ep: endpoint {
-> +			remote-endpoint =3D <&m2_e_pcie_ep>;
-> +		};
-> +	};
->  };
-
-[Severity: Medium]
-Can replacing the direct supplies on &pcie1_port0 with an OF graph port
-cause pcie1 to defer probe forever when CONFIG_POWER_SEQUENCING_PCIE_M2
-is not enabled?
-
-With a port node present, slot_pwrctrl_probe() calls
-devm_pwrseq_get(dev, "pcie") and returns -EPROBE_DEFER until a pwrseq
-provider binds, so pci_pwrctrl_power_on_devices() in imx_pcie_host_init()
-defers indefinitely.
-
-Neither CONFIG_PCI_IMX6_HOST nor CONFIG_PCI_PWRCTRL_GENERIC selects or
-implies CONFIG_POWER_SEQUENCING_PCIE_M2, and it has no default in Kconfig,
-so existing configs upgraded with olddefconfig lose pcie1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-8mq-m2-v1-=
-1-8f6f434dd884@nxp.com?part=3D1
