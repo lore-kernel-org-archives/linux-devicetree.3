@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356256;
-	b=X8PN/+X1NdliHLTPCp8jHaiFVDsCQfltqJoSYw7BHhPJRBdO/bU8wVeWm9xa7BIByQqV
-	 aJPMjv/jy/dq141TQqQn2L4Larb0WQau4BebNhZlj9hVdq/GskZ6pZ13MqMv0RCp5QToe
-	 +3KCgJ39W+91r6HmRZj04NAyLQfA2NOb9yrhN9qe5csCmEwgcz3so+xcQRbjW7QE4DVxa
-	 nqV2m3rC9Zk2WvO9dmVC22aVlrrPUzCbgD5uplwpJgI7Hx1xA8+iwwGOnkc5tpbsF8rkH
-	 SnJrr/om5kopJ60wcC1ER+tO3bO7TDNf5aERut6KgQ8lWIaYXWXKvLmhTSaxYThyysQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356256;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7MlYN44ZLJ9cei19/joaynwol4CBgv/VJrwQH/L3y2A=;
-	b=2OZ6k9wya/A/h5cI9PN5ZEH3Xd7aozrgez2iTIbMwGdQV2rGRUYRLna0Udy64fYzcaq8
-	 9COxXwMO/QAR++frcH6U6wAe3ptpX9G73sU/SpSoDYvGug2wHDyPK9ajguOURcai1wYGo
-	 3Zt4BNxdA3MJBjV+p7feepGdIlGOT/hBJbT4ugANU+Gk23Bct4SS/q4YVVm0wSIl8mt1L
-	 derowiy2+0CNRCm07BJklIfRt/0rnRWI3sn1eDb1ZuMwzp/a3PKQAVVwyE9AlbLQ6Pscy
-	 1j+DqfSARNg8vINTfFTZAhyJKpfoF1HnRHl+e9nujuIGVy+heTvgFpoxC6NMouN7kOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiRG6rVx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797356317;
+	b=5tp8wvJoCT6vsv+RMtTOdmd51nFZJRVGsHdl2MTkib8tyj34CB90YodZlRg4eqr69tQ+
+	 92TG0EuoWOS+wsUjQFA0MRuxwrzOJFs5N2WFWSZEHpLiPvcLpIZADq/HewcQyLXsSUKOd
+	 WK+8GCGX2Kd5NtH4XH17Ekpk3sgLXO2Y97AckS1owTVifFz01uXijgY/2fANjavhw5fqL
+	 4L80hdWoQmD3K0wx7hB60HBlLS8F6padb79ynJ260faQRQvVb10720ajNMF8R+7bG7CmA
+	 tE2BT04wzKyWyHvnV/aYm3tRj0FV2wBeXPbQNPkZTIXVTD2cmptxnB36fDVQ/+KmVvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356317;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+	b=dkPRsMHJFBcbisiGWr4bIdnrrOGfv9Hee1GWBiFHGNsNLH4NY5iErfY0SNx3j4fmbL5L
+	 Ov9TvcWdspKDg2NGPEspS6RBscLk4Ivg6A6FVG+XIjoLDXQGE8hmFxFvbTdKMOUmnLxpK
+	 hAc65v15GWw5W5AGUBXlcYmOSjDvRlbthwhkau+NgO90vpZsOycqjEFzNrKBpQ+Y/FdT4
+	 OqrNuXtqeVNk3VV3Uepyof6BM/6bRONjkz8gHbXsCXTXMmYM8HDpOZKUWBHvEz+BoFiMv
+	 DhgQkoUS5hGGe0RP0xQSylVKDSs4NbxPbF7EvebTNhpm44W/BrgZH9s0PQ+Opf7tyuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=IOosAuk8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.54
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012054.outbound.protection.outlook.com [52.101.66.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17867606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD9A606A329;
+	Tue, 15 Dec 2026 17:38:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAD9A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiRG6rVx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B351F00936;
-	Tue, 15 Dec 2026 17:37:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356255;
-	bh=7MlYN44ZLJ9cei19/joaynwol4CBgv/VJrwQH/L3y2A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jiRG6rVxFgTd2oc8AVNkkjhAt1nqSUiVPS63CbNs/no91noorJV1rTm4il5rBY+8T
-	 FWlxx7Maq53cV5JyC2kG3x6Oe/bXc2XhB/ZVXsoMnB/rcudGkST8B/SbNRRh5ALXmh
-	 TBiKrSlCUWx91jK0GGk7rrspS+bMWnHoUZSizrD9Oq1uBhHrqr1Ocy6oaRy/+fYxrM
-	 5YjeQHAdaluW+3CcmNgqueaaHt9XHwax+BL9+MM2EBRo0Pnx0CJ6zC6D705pMqGS8/
-	 yP4zDj+oqjZvEBUH1Gx3L13jTvnaIym+aOKOI44V/nht1yGQYjnNUK0EVyzlsMP1O6
-	 FsSfXy0O52mcg==
-Message-ID: <sashiko-outbox-271171@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 13/14] ARM: dts: qcom: msm8974: add the USB3
- controller and its PHYs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261215-msm8974-usb3-v2-13-355309fd8af2@oss.qualcomm.com>
-References: <20261215-msm8974-usb3-v2-0-355309fd8af2@oss.qualcomm.com>
- <20261215-msm8974-usb3-v2-13-355309fd8af2@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=IOosAuk8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YfkqcPy8Z27EEkdzaGsGeeddjoMpWDMa9/kUAj5EQzhDmjU2PBNac/kWrXz+iBL9dCAvzZLfsWqolUaRbKffcC4TS7SMH2O8F4fguZD6oDxiNwgq4l0yJ+R4eI3MHzi0oijdTCL28aM40OpITwerCO249wlD/QG+fhcaUBO4yL6cSFdZmfyHjCpn1YDmxMpuQ1gBYRZe6Ptj0VQSldBju+DsILxYU8WLQnGbdBQ+8pZXxYdXr+lW6KHKAW13I26E7AreGM/kpSKIgtGoQ6IJRqzat/gVJkxa+UEeQEI5GCDYIPN/gE2wi6ay6ecFVKvsYXEDAT10ShJV3IfT8w85Rw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+ b=avohO/4y/pWSbLbCWeAei9l5uEOaKUZ7Oa/Pk4mxlFJhfA4zBHr1eP4n6GefylC3oxZuHSZ71DYw8CRTZ9SvKuIsl1uhIxkBw3XwLcddfJ4Oa7WAGSIshNxyDBBKGeflpXV7UwfOsqBR1ph+iMkdV971DTx4X3gkJWS5DvuJeMf8b2LYcb8q3WuNFzVYhAbpXgrpPw8adxMtwA6NfQGSdc95l+JuJju0IjUjfGvHOzJFgRCddGiAKEvKSBRQ/iAWhE/w40z1CDT6nACoPA4Reso8AHQ35cuUMO9C+OHi8xLCBNS3/rhz6BHgqZ8AV+7SHbDTwFvPOpt3dKLoP7xqvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fAtD5yrdxi0KJ9tZ1FzqmOE6pL0P/tmCfHYWz50AULM=;
+ b=IOosAuk8W8yhNtYrZlDYDIaMEbg35IuzqQwWdliQgeJK7YG9zw3B5PaUhdnj3O4Rhy+oj98iaZO4hdG7XJ5A/NH0+eIpUNXYNi+efbonpDJ0y+2tfs8flVPgrWgRbeUSuzDa+krEyk5cK5hQqZCGic7B+3EtazHTM3woJ8vuJRj+JVtWz9an+yDWxNRwCUcTySOzlG/69yqgqIc3NYHFJn5xIJ6Lqx7ZiFsY1d6rKG9rCe/7hsRgPQQUQ9TPFiaaCH9tmGQXxAdF/fsVnVdRgGj3Qtt/KNl4x2m0WixFwyP1I0CRVMfzVJq2o9jfxcPlSIZogQZSzAGsP4OSdxQ/rQ==
+Received: from AM9P195CA0023.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:21f::28)
+ by VI0PR10MB8522.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:213::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.2; Tue, 15 Dec
+ 2026 17:38:27 +0000
+Received: from AMS0EPF0000056C.eurprd02.prod.outlook.com
+ (2603:10a6:20b:21f:cafe::7c) by AM9P195CA0023.outlook.office365.com
+ (2603:10a6:20b:21f::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 17:38:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ AMS0EPF0000056C.mail.protection.outlook.com (10.167.242.122) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:27 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:39:50 +0100
+Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 18:38:26 +0100
+From: Olivier Moysan <olivier.moysan@foss.st.com>
+Subject: [PATCH v3 00/12] iio: adc: stm32: add mdf support for stm32mp2
+Date: Tue, 15 Dec 2026 18:38:05 +0100
+Message-ID: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,113 +105,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:37:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP16IWsC/2WNywqDMBREf0XuupE8ipqu/I8iIuZas4iR3DS0S
+ P69qdBVYTZnYM4cQBgsEtyqAwImS9ZvBdSlgnmdtgcyawqD5LIRQkj23CkGnNzozDImydqGX7n
+ RWqgOoaz2gIt9ncb7UHi1FH14nwdJftufq/tzlXDWaqWNmlUr+dQvnqimWM/ewZBz/gCsoKmKs
+ AAAAA==
+X-Change-ID: 20261112-upstream_mdf_v2-76040d99138e
+To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
+	<jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Philipp Zabel
+	<p.zabel@pengutronix.de>, Sumit Semwal <sumit.semwal@linaro.org>,
+	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Philipp Stanner
+	<phasta@kernel.org>, Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam
+ Girdwood" <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav
+ Kysela" <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+CC: <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMS0EPF0000056C:EE_|VI0PR10MB8522:EE_
+X-MS-Office365-Filtering-Correlation-Id: ea02d60a-7e5b-467d-f061-08df5ad23a3b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|36860700016|7416014|1800799024|376014|82310400026|18002099003|921020|261021121427099003|10067099003|261022113327099003|261026140227099003|261026121527099003|261026130827099003|261022115727099003|261021130227099003|261021135927099003|261021123027099003|261022075727099003|261028144727099003|261022105027099003|261102123227099003|261102130727099003|261009223027099003|261009221227099003|6133799003|11063799006|56012099006|5023799004|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	LQ3neUu6mxLwNXp7h1hdP+rKAB3rg9pgRrOEGi4DQYCBFJYenx5KaJ9CW71mB8oby8s7TmaJJegUcl4DrXjAOL+AMIcciqDoggYpNQeHfJ8knbvmEtN79f8MHe4y2eq4gkj8TwDJmAbSBoLSFCt6R4OW37PVbBCol1iJ28fZANghafLcFLUYnGTfPtLzZnyZN3BLTupqz8RY6Ay+bx04bZ47rQMP8hQUP904jdsomaBlQv1hq0unN8VknJRbA15HlJBAZQ3ImtAqWdoRnJC++22TeNg/BHlrC+mfQ/VOU//mIPL3I+/mJw1nKb64OFpnsMbUSg9RZBm15TeRnwbZT8A2r3tct67FUTHCrY15oRepvyeS7HlPMAJQyzdfqJuLBeTfwldHqvpiZSpHoB5kW3eec9lyLR5hJAbOu+ODf3qhv6n2kf+L5UFCnvH4dXa6goMiYhJWUm0IAhLq2XZvBJ1JkIh+bv67ZERar/vNYmyLm66hPbG6Qk85MQnkKcjJXq5jJIurtRDUnVq3MAm6ax2HAhAcaKYzVc5D3c7yWjF7MMsD/G1kosBAGh0FvwhtyKBONrngJId37OSWJKBvasDMuHHMvBbRbQiqlgts0fZ10/PSya3Ia3yWdAQ7vi99QpaxfAZfTC82K2c9tBLrmt/Vjma925E65Xdvggk6d7Q5LrO00Tz0t6ckspw3pBm3otDQcUIYnMfko43Yt3afWA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(7416014)(1800799024)(376014)(82310400026)(18002099003)(921020)(261021121427099003)(10067099003)(261022113327099003)(261026140227099003)(261026121527099003)(261026130827099003)(261022115727099003)(261021130227099003)(261021135927099003)(261021123027099003)(261022075727099003)(261028144727099003)(261022105027099003)(261102123227099003)(261102130727099003)(261009223027099003)(261009221227099003)(6133799003)(11063799006)(56012099006)(5023799004)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	uFYXDLTO+YGpeJF8lc1KFJWWRC6F+yohYtfiTe2ev21LYWRqTzS6v9kcGMY4KUWg0jexse3PMihdUiL4ar4dxfhKfEia2Mu9Sudwzch2fET9WQ5uyFlP36wUBQdvDL8Tvo8DLhSdVboxXpHPLc1DKpiZbf6bSoqORZ0MHxLrOleuFAsizrRGiYJk5FfjGRr/De0lzeym+4UluhGPo8YrTPVKARaI0IbsicWEW6yKe5JsjhK0ZjKEVVJFpiy5mw0NpR8y1iPTKBpRNi1TzRd4GDSb39uEw31WRZ6m6rjAQxThsRTmG0TxlbOVdAmh8f6YKJkQcN2GeZXFYkHh/9LFZsv3F++gewVrvLukbAM2Pd7Wr5T5uadI5KbaTNk0Hpt2NvXwku3vzdLJypz0D06ecb4YZK1gHgxu3Mp0ZUrZdGOVKkjosILJUJWzKo9vBbay
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:27.5976
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea02d60a-7e5b-467d-f061-08df5ad23a3b
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AMS0EPF0000056C.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR10MB8522
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ARM: dts: qcom: USB3 PHYs hold clocks active after usb3 drops
-  VDDCX vote
-- [Low] ARM: dts: qcom: msm8974 USB3 nodes placed out of unit-address
-  order
---
+This series adds support for the STM32 Multi-function Digital Filter
+(MDF) found on STM32MP2 SoCs. MDF converts bitstreams from external
+sigma-delta modulators and PDM microphones into samples for IIO and
+ASoC consumers.
 
-commit 52862df743d8a7c9ee4a3df6fafa3c35a7ba07f2
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+The drivers support direct IIO conversions, cyclic DMA acquisition,
+CIC configuration and scaling, synchronized and interleaved filters,
+and external timer triggers. An ASoC DAI provides PDM microphone capture.
 
-ARM: dts: qcom: msm8974: add the USB3 controller and its PHYs
+This revision introduces a clock mux for each MDF serial interface
+(SITF). These muxes allow each interface to select CCK0 or CCK1 as its
+parent via assigned-clock-parents, instead of referencing MDF's own
+CCK outputs in its clocks property. This removes the CCK clock
+self-references from the device tree.
 
-This commit adds the DWC3 USB3 controller and its high-speed and SuperSpeed
-PHY nodes to the MSM8974 SoC devicetree.
+The hardware allows each CCK0 and CCK1 pin to operate as an input or an
+output. The clock-output-names property identifies the pins driven by
+the MDF. unlisted CCK pins remain inputs. However, this series supports
+only MDF-generated CCK clocks as SITF mux parents. External clocks
+supplied on CCK0, CCK1, or CKIx are not yet supported.
 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
-/qcom/qcom-msm8974.dtsi
-> index e405cf754c57a..f427c92eebb03 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> @@ -714,6 +714,71 @@ blsp2_i2c6: i2c@f9968000 {
->  			#size-cells =3D <0>;
->  		};
-> =20
-> +		usb3: usb@f9200000 {
+The existing IIO backend interface is retained for external sigma-delta
+modulators. The frontend/backend abstraction remains an open discussion
+point.
 
-[Severity: Low]
-Should usb3 (usb@f9200000), usb3_hs_phy (phy@f92f8800), and usb3_ss_phy
-(phy@f92f8830) be placed between saw3 (power-manager@f90b9000) and sdhc_1
-(mmc@f9824900) instead of after blsp2_i2c6 (i2c@f9968000)?
+Changes in v3:
+- Change clock topology to avoid self-references in clocks.
+- Change licence from GPL-2.0-or-later to GPL-2.0-only.
+- Rework core configuration parsing: separate reset handling from
+  interleave configuration and use generic device property APIs.
+- Introduce per-SoC chip information for both supported compatibles.
+- Restrict exported MDF helpers to their consumer modules.
+- Rework PM callback declarations and simplify error handling.
+- Fix exclusive clock-rate reference counting.
+- Add device links to manage dependencies between interleaved filters.
+- Defer synchronized acquisition restart until the filters have resumed.
+- Add the STM32 MDF MAINTAINERS entry.
+- Clean up headers to follow IWYU principles.
+- Clean up Kconfig dependencies.
+- Limit code and comment lines to 100 columns.
+- Apply miscellaneous style cleanups.
 
-The other /soc child nodes in qcom-msm8974.dtsi are ordered by ascending
-unit address per Documentation/devicetree/bindings/dts-coding-style.rst.
+Link to v2:
+https://lore.kernel.org/all/20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com/
 
-[ ... ]
+---
+Olivier Moysan (12):
+      dt-bindings: iio: adc: add stm32mp2 mdf filter
+      iio: adc: stm32-mdf: add core registration
+      iio: adc: stm32-mdf: provide cck clocks
+      iio: adc: stm32-mdf: add serial interfaces support
+      iio: adc: stm32-mdf: add digital filter device support
+      iio: adc: stm32-mdf: configure cic filters and sample rates
+      iio: adc: stm32-mdf: add direct iio conversion support
+      iio: adc: stm32-mdf: add dma buffered acquisition support
+      iio: adc: stm32-mdf: add external timer trigger support
+      iio: adc: stm32-mdf: add dmic audio filter support
+      ASoC: stm32: add mdf dai support
+      MAINTAINERS: add STM32 MDF driver entry
 
-> +			clocks =3D <&gcc GCC_SYS_NOC_USB3_AXI_CLK>,
-> +				 <&gcc GCC_USB30_MASTER_CLK>,
-> +				 <&gcc GCC_USB30_SLEEP_CLK>,
-> +				 <&gcc GCC_USB30_MOCK_UTMI_CLK>;
-> +			clock-names =3D "cfg_noc",
-> +				      "core",
-> +				      "sleep",
-> +				      "mock_utmi";
-> +			assigned-clocks =3D <&gcc GCC_USB30_MOCK_UTMI_CLK>,
-> +					  <&gcc GCC_USB30_MASTER_CLK>;
-> +			assigned-clock-rates =3D <60000000>, <125000000>;
-> +			resets =3D <&gcc GCC_USB_30_BCR>;
-> +
-> +			power-domains =3D <&rpmpd MSM8974_VDDCX>;
-> +			required-opps =3D <&rpmpd_opp_nom>;
+ .../bindings/iio/adc/st,stm32mp25-mdf.yaml         |  343 +++
+ MAINTAINERS                                        |   10 +
+ drivers/iio/adc/Kconfig                            |   29 +
+ drivers/iio/adc/Makefile                           |    3 +
+ drivers/iio/adc/stm32-mdf-adc.c                    | 2200 ++++++++++++++++++++
+ drivers/iio/adc/stm32-mdf-core.c                   |  912 ++++++++
+ drivers/iio/adc/stm32-mdf-serial.c                 |  240 +++
+ drivers/iio/adc/stm32-mdf.h                        |  275 +++
+ include/dt-bindings/clock/st,stm32mp25-mdf.h       |   16 +
+ include/linux/iio/adc/stm32-mdf-adc.h              |   19 +
+ sound/soc/stm/Kconfig                              |   15 +
+ sound/soc/stm/Makefile                             |    3 +
+ sound/soc/stm/stm32_amdf.c                         |  374 ++++
+ 13 files changed, 4439 insertions(+)
+---
+base-commit: d922ed738439e1d5b4701df7f4cdd49a09925624
+change-id: 20261112-upstream_mdf_v2-76040d99138e
 
-[ ... ]
+Best regards,
+--  
+Olivier Moysan <olivier.moysan@foss.st.com>
 
-> +		usb3_hs_phy: phy@f92f8800 {
-> +			compatible =3D "qcom,msm8974-usb-phy-hs";
-> +			reg =3D <0xf92f8800 0x30>;
-> +			clocks =3D <&gcc GCC_USB30_MOCK_UTMI_CLK>,
-> +				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
-> +			clock-names =3D "ref",
-> +				      "xo";
-> +
-> +			#phy-cells =3D <0>;
-> +
-> +			status =3D "disabled";
-> +		};
-> +
-> +		usb3_ss_phy: phy@f92f8830 {
-> +			compatible =3D "qcom,msm8974-usb-phy-ss";
-> +			reg =3D <0xf92f8830 0x30>;
-> +			clocks =3D <&gcc GCC_USB30_MASTER_CLK>,
-> +				 <&rpmcc RPM_SMD_DIFF_CLK>;
-> +			clock-names =3D "ref",
-> +				      "xo";
-> +
-> +			#phy-cells =3D <0>;
-> +
-> +			qcom,rx-eq =3D <3>;
-> +			qcom,tx-deamp-3_5db =3D <22>;
-> +
-> +			status =3D "disabled";
-> +		};
-
-[Severity: Medium]
-Can runtime suspend of usb3 drop the MSM8974_VDDCX nominal OPP vote while
-the PHYs keep the shared GCC clocks and RPM XO/diff clocks enabled?
-
-In host mode, dwc3_suspend_common() skips dwc3_phy_exit() and calls
-phy_pm_runtime_put_sync() on both PHYs.  qcom_ipq806x_usb_phy_probe() in
-phy-qcom-ipq806x-usb.c never enables runtime PM, so
-phy_pm_runtime_put_sync() returns -ENOTSUPP and leaves their clocks on.
-
-dwc3_qcom_suspend() then drops only the controller's references to
-GCC_USB30_MASTER_CLK (125 MHz) and GCC_USB30_MOCK_UTMI_CLK (60 MHz),
-leaving them enabled along with RPM_SMD_XO_CLK_SRC and RPM_SMD_DIFF_CLK,
-while genpd_runtime_suspend() drops usb3's MSM8974_VDDCX vote to 0.
-
-Since usb3 is the only rpmpd_opp_nom voter on MSM8974_VDDCX, VDD_CX can
-drop below the nominal corner while the clocks and PHYs are still active,
-risking hardware instability and blocking XO/diff clock power savings.
-
-Enabling runtime PM in phy-qcom-ipq806x-usb to gate the PHY clocks on
-suspend would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8974-us=
-b3-v2-0-355309fd8af2@oss.qualcomm.com?part=3D13
