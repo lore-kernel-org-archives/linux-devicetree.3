@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295187;
-	b=u+y8/ZjWfLQ71MZPWZZK2u6ZYjQRZH7ofBBDRhI+UgUvmNpSDNqZgZ9+o8R7WSOAvhm9
-	 bd3KKAKIpS97U7PUKyPuAXfWDVOiUnwUJuiFu9G88hMyMqlxT2x2xN2P5D0X16Lcnvmqg
-	 6ipuTcWxfZg7A3PIjbmqFDV8LF1LPxbiKIy/x7d4UwYDEUB5o2EaIsWGIAkYTOahdQQK+
-	 4b4PweoQcwd46NBV60Kuic6le4REUKkjuhunW99F+nQz7WQT++PuKpa31ix3fFFHJTtiw
-	 3t6nPtk57vezoaOpZw0dcjbJGluqVzxzFAVpabHOee9PTQecrtNNOzT9JnJzbcJvH3w==
+	t=1797295295;
+	b=r4AElmS33C2ce+8w76Vrds4T9VRl559f7FPTQ1KceEYVGwbdcyWm9UHvzBhYirs4+vFJ
+	 gXBKh2dhBCf8XUAAizGhalcNYqK6usNdpgwGKl1O9hiXXl3YlJ1WGv6MB9cflF8yhGKbK
+	 sTZbRNaHmeoWsI/NC8auOSC6z1oKq4zk6+ZndrlJfiJFafLFLa+VprZaYFqaPuoZOaGUR
+	 CRXND0UquBeyGVgA9DSPlse9R6Lw/JsnImw5eAtjaRzxqYF173mjOy9aJlnhOm/7w5gxA
+	 3mqa4pE0/NvlwKeC67SDc2ZAEltxLSIv1jQ4L5pbEuscSG+Ft6wTb5rf4zS0oxIfQKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
-	b=I+5P3jA9380uCGoJmFZ/f6i4rDa0dsBTst/wlSQuVi8cnIqKYRNiryp5pQYAPg2paVm0
-	 qvFzdmpQ8Tvekew7cCMG6le0hoZH/TdAAJ6hi7K2l9s61FBhRnarUjoNueefuT1pgxdNC
-	 uoDUo4H/aoCaijJI8kQJKKyAbm3w6T0hFbBN473W/kK2Bzjeu0ce4g1+IJ3m+QztUe0Ji
-	 qTw1adXf+fCIdtTSzDEoaQycW9jJzhPuAV99w9RWnN8PKYU8srBuo2QemWGYANhoBnpYf
-	 3keJMESTNEa0iA53Xhc8nblmarBUu0IUMycmueNuRCN2h2PBpD3cOqVDEw+X6xi0KLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295295;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=senXispSIlrEx3pz0jSOVYGl4tl0ILL37U7HyziA29g=;
+	b=MpKFqXvQpDamqJJX5eu3h78ObasO0WTrXL3jO49scFSK6I09lBmImU8du1zVfu0atATL
+	 0O3ydf6UVYQipwF/sD7hoO9sFnggQzQi6Yo5H14O6LS/lxiwhU2333BHRa5XcyxEaoiI4
+	 XpuIabgiboywOiDbxmGY+6YVXEfNM0VE6XNMujKtv592fi7wZiN3jSnVgA1CysdGUuvGX
+	 aNdMGVLGoKjwbZl+Uocy41I6H19QQprdum1E4UASHfGC41XsgWMUfL+RA7j9B1uzrmh8O
+	 BDtVZPUkOX5oGeOZHyWiMzA9mOafDIc0E+dI5qJa+oUqJx3P9htVZxwj/+jlkW/Iq5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrRcYU+1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12750606A31D;
-	Tue, 15 Dec 2026 00:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C48606A324;
+	Tue, 15 Dec 2026 00:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE651F00936;
-	Tue, 15 Dec 2026 00:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MrRcYU+1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC8B1F01567;
+	Tue, 15 Dec 2026 00:41:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295186;
-	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
-	h=From:To:Cc:Subject:Date;
-	b=gML76qauU8NN0Wm7HLnxYrWSaLkGz2sUkmsKttbKNt+KzDiU5lTd3CulozDVZ8EK+
-	 wTCaeXoqKSq5f0lp1CpahyA8Ps8sQV0gU0AFmsrtx1aPC7N/Dt/xToeaztvX+fokfu
-	 4hZZMdV4KnFcR2eFeX7qqQtPpPRcmw6CvYQRZD96KN9EdV/PPd+5f870cn2NJs03Hy
-	 UKWxIaakQjYhxPdZXMOUr2XoPcIx8pdXpuy/uphDtQlCVlAXjvJ2DYNOEu0lFE3zJB
-	 cvZnwtYT0LV2OHW/sQRNtas1IYaShxPdH63PmT8J6MH171iOqeOThlduJquaTBsBWH
-	 HrM3p3F2Tc2Aw==
-From: Sasha Levin <sashal@kernel.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	s=k20260515; t=1797295294;
+	bh=senXispSIlrEx3pz0jSOVYGl4tl0ILL37U7HyziA29g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MrRcYU+1IMbL9uv1A1y2bhMujr3jTHD93EvLCDBgEA6+6XITAeKiaxPLDuNadjSAX
+	 KzChmaNKKPDpcS8MevLkg1yaJ79RfOWwe1aV/pbDO0qUIy6UqQAz1SRi0SAoadNitl
+	 h7UHJZ/uQZErYK8TBfcwNsILxcHqvGKr87PX2LiTJxi1hzjmhX6y44DTJ0JzWolj0U
+	 2TeZnvWyTRe5xL6t6C7AGPyX+QRXxW+bdmRWhv14leuApVs+Pi23nj4BIjYkV3maZw
+	 A9XpRFdn6wED+hfn2iG/+VG+EgZINLqmrO/u7FnRGbND5+tJpPj3ggHFA9k57+TOLo
+	 AOywNrP3xKRZw==
+Date: Mon, 14 Dec 2026 18:41:32 -0600
+From: Rob Herring <robh@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Arun Iyengar <aiyengar1990@gmail.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	=?iso-8859-1?Q?Bj=F6rn_Ard=F6?= <bjorn.ardo@axis.com>,
+	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] kbuild: Build the dtbs target directly in the DTS tree
-Date: Mon, 14 Dec 2026 19:39:44 -0500
-Message-ID: <20261215003944.737513-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
+Message-ID: <20261215004132.GB3351235-robh@kernel.org>
+References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
+ <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
+ <20261201203808.GA3762312-robh@kernel.org>
+ <axnPbupnqBZCJ5eR@shikoro>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,55 +65,98 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axnPbupnqBZCJ5eR@shikoro>
 
-Since commit bb95b7759d50 ("kbuild: Support directory targets for
-building DTBs"), "make dtbs" goes through the single target path for
-$(dtstree)/. That runs Makefile.build with obj=., which parses the
-top-level Kbuild and the .cmd files of its existing targets, such as
-kernel/.bounds.s.cmd.
+On Wed, Dec 09, 2026 at 11:00:19PM +0100, Wolfram Sang wrote:
+> Hi Rob, Arun,
+> 
+> On Tue, Dec 01, 2026 at 02:38:08PM -0600, Rob Herring wrote:
+> > On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
+> > > A node with one of the i2c-slave-eeprom names as compatible and
+> > > I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
+> > > I2C core names the client after the compatible and matches the I2C id.
+> > > The driver also reads firmware-name. None of this is documented.
+> > > 
+> > > Document the names without a vendor prefix, as the driver and
+> > > Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
+> > > unprefixed too).
+> 
+> Just some context: so far, we have been not sure if setting up an I2C
+> target interface is 'configuration' or 'hw description'.  But while
+> reviewing this patchset, I found that we have been overrun by reality
+> and upstream DTS files contain a lot of target interfaces meanwhile. So,
+> maybe it is time to just document it.
+> 
+> > > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> > > ---
+> > >  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++++++++++
+> > >  1 file changed, 59 insertions(+)
+> > > 
+> > > diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> > > new file mode 100644
+> > > index 000000000000..b7a6e6653a64
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
+> > > @@ -0,0 +1,59 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
+> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > +
+> > > +title: I2C target EEPROM backend
+> > > +
+> > > +maintainers:
+> > > +  - Arun Iyengar <aiyengar1990@gmail.com>
+> > > +
+> > > +description:
+> > > +  The I2C controller answers on its own address as a target and behaves
+> > > +  like a 24Cxx EEPROM towards the other controllers on the bus. The
+> > > +  compatible selects the EEPROM type that is simulated. The "ro" variants
+> > > +  ignore writes from the bus.
+> > > +
+> > > +properties:
+> > > +  compatible:
+> > > +    enum:
+> > > +      - slave-24c02
+> > > +      - slave-24c02ro
+> > > +      - slave-24c32
+> > > +      - slave-24c32ro
+> > > +      - slave-24c64
+> > > +      - slave-24c64ro
+> > > +      - slave-24c512
+> > > +      - slave-24c512ro
+> > 
+> > Please avoid further uses of 'slave'.
+> 
+> Yes, "target" is the apropriate name.
+> 
+> > For the actual devices, we have 'read-only' property IIRC. Perhaps a 
+> > separate property is better here.
+> 
+> Yes, we should use "read-only" in DT.
+> 
+> > > +
+> > > +  reg:
+> > > +    maxItems: 1
+> > > +    description:
+> > > +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDRESS
+> > > +      flag must be set.
+> > 
+> > The flag can be expressed with constraints on entry.
+> 
+> Yes.
+> 
+> > > +            reg = <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
+> 
+> Rob, to support inclusive language, shall I add
+> 
+> #define I2C_OWN_TARGET_ADDRESS I2C_OWN_SLAVE_ADDRESS
+> 
+> in the header and update the upstream DTs? What do you think?
 
-dtbs only depends on dtbs_prepare, so in a parallel build of the default
-target it can run at the same time as prepare. When prepare rebuilds
-kernel/bounds.s, fixdep writes kernel/.bounds.s.cmd in place, and if the
-dtbs side reads it half written, the build fails:
+Sure.
 
-  kernel/.bounds.s.cmd:5: *** unterminated call to function 'wildcard': missing ')'.  Stop.
-  make[3]: *** [Makefile:2253: .] Error 2
-  make[2]: *** [Makefile:1671: dtbs] Error 2
-
-Build $(dtstree) directly again, as dtbs did before that commit. Pass
-need-dtbslist=y rather than the old need-dtbslist=1, since Makefile.dtbs
-now uses the value as an always-/dtb- suffix. The DTS directory targets
-added by that commit still go through the single target path.
-
-Fixes: bb95b7759d50 ("kbuild: Support directory targets for building DTBs")
-Link: https://files.kernelci.org/kbuild-clang-21-arm64-android-allmodconfig-6b2033cd1849c4b872180392/build.log.gz
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-KernelCI hit this once so far. To check the mechanism, I truncated
-kernel/.bounds.s.cmd in the middle of its first $(wildcard) line after
-"make prepare" on arm64 defconfig: "make dtbs" then fails with the same
-error, and with this patch it builds and leaves the file alone. The
-arm64 defconfig DTBs, overlays and dtbs-list files are byte-identical
-with and without the patch, also for a clean "make -j24 prepare dtbs".
-
- Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Makefile b/Makefile
-index 64f6eb726a865..0e5ce53a8f57b 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1677,7 +1677,7 @@ ifneq ($(dtstree),)
- 
- PHONY += dtbs dtbs_prepare dtbs_install dtbs_check
- dtbs: dtbs_prepare
--	$(Q)$(MAKE) $(dtstree)/
-+	$(Q)$(MAKE) $(build)=$(dtstree) need-dtbslist=y
- 
- # include/config/kernel.release is actually needed when installing DTBs because
- # INSTALL_DTBS_PATH contains $(KERNELRELEASE). However, we do not want to make
--- 
-2.53.0
-
+Rob
