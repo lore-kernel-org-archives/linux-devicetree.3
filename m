@@ -1,84 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363888;
-	b=dU7vy3MiMo3WZdN4KuS96+pUCFuJEpdAC03qX6VGrzh9NsVkUndzxM5HFRsVE8rpjgUg
-	 CAl7Vk6Im96bMEth1RetCkmhCNNg38XFtvn9IFajRioVXgR3RDQHt1h1RUhTG59Oilzye
-	 cj3NxN2NwiyuVh291/p+tGtABtdE+UE8x7T5WRXZu9VKO64jEK+3j9lT4FGNvIyY+QQ22
-	 zELdCgKMh05WLtl8NC4nez9VIbAzPcZOuOaKpwdKs2GDarbszee/G1rDBcNheBBKEEg8p
-	 IloXSqUQYPL7uCxrQNnib2GaRRuhxcjrgGPlprgnGSzWpjVVgIG2ZzB5+CK/KDc709g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363888;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797364010;
+	b=O/9CnvWvVzp0qa2szs8p5uEp86HB7gxCnTlo68Hnvz6AM8zep6gdCpXM68uLbvaY/ww/
+	 AZoxmeIMX7SCNzOMriMXhbm1yzFZPPFJbnEE2N63F20yadcKyoWZtL2z9iRzkhb4m1Me+
+	 rkE+DFboUWnLklCcscidWFWqjG5R/6iNW/DOETOplmn+E3BCGF/GKcnG1JGG5N1EtQFfW
+	 b18UGs6D7jL3522sZtQuQdhJOyFOWcF64ceuWj3oSxhK4Lx98gCjYeFf0Oy4qk+sHA/U+
+	 pwUYyWxAVXhPuVokbC8RvC8rPx//6vVEkXfKVrvYHiIi/dLOKqbT2x6LDb8/LK0HmDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364010;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=r9MU4dqWHosaHO111A3BWN4a1WIm36vUDzw98wLHzA4=;
-	b=kDK+A7mhqf+xrY2XNzP4INkTMIxnRmnWISkoneySpuKF12RPa29WpRLRTxkJHqBjYxEY
-	 ux3znJtGTMnutfFwdk9rNK1RLj3tZKNCfJvO/XD7fCd3D90qTL6f4leJ5dCFfD2ZfGqaD
-	 LUpSf904MlqSfOlLd6ckCkKvZRRO/MnKbIRGNO0GGMGxkevDEX7gR5Xf5aU57YWuEDqgG
-	 FeFChgRqx4FJ7PyUDlkLsut5M9n3PWCBCmGJ7SqL2JaAv77uSabHW336nRzWIJUt7QUOu
-	 lBw5pFQqIpQgYJ3fPC2qVjXMq3ukIseKZIWjRv8SycbZeQwW1zBgBjUMKtnP24EyWNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T1WkLRDg;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SMtQrLPrXLRx7006fMpQUFqL1zeRvwjyozlHhD7VIDY=;
+	b=YfpKWm8hoQt44YcdVMwbzjgmB5BQTmdz5PY/RzoBhtjJ1yfIEXa0FD4Pp+S0qff3RbNv
+	 eQ1dpZYDk0Z8C4AZVM+V5bt65dZjoBkZYjHkF9nc2NHBAU/kIt8wFjU5nsK2OtN1oQ6ja
+	 tnBf+Q0mzhjHw0S+VA+qszmWnNA5lr4tV7ChX/KjBCnYM17hOxAcDQcN98JqTghwIfHv0
+	 3VNFyYu6nLGcnsvooPKNROo1eXCAp1y3px29SZbfV/cz/QcL4QEO/1MAJRn8+uK+fx63H
+	 tDgCFiTCkgkH9jdSfexfgM7fwu+O7g6iYJFK7SigSbYyKu2kjAo1xLDU+WKDu2RLfwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mmIf9t5A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D969606A693
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D969606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C76C606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:46:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C76C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=T1WkLRDg
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so718469f8f.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:44:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mmIf9t5A
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-560369c1dbbso46821cf.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 11:46:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797364009; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YGsYQtIj+o05/WeRQKQTxreObS3lnyHUOpThU8jD6a4+Fozv3XVUolMgPh87Y21z4D
+         OSx2VZIDyvZGqwwpWyNAW6zNLB+ZtyxUTSKDmaUpOupA+yfZYPoCAEuuxSxYJLiYFwGp
+         xQcKDuZ/Sh7qT5VySMFdwaKuXVKmxrpQ2o/E7uw3ajxsCqMB1mcHJhkVu2bDmlkbWL31
+         log4C5VSC/i77R59vXLDCPNyTEe00BMkX3sK8CaezWx+s62S/03GL5PIPYGSvPzQ7ndm
+         Sd4dKTk/b31XnTKTmqDiXLLBSTXByzXMpj6itT9Z9vFf4L5/rOYf9FCRUibUVbLxtvBj
+         C4cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SMtQrLPrXLRx7006fMpQUFqL1zeRvwjyozlHhD7VIDY=;
+        fh=z4z5AjU+SDoIvqLMqbFPfnE/1aBVkVw8c/4kea5lqr0=;
+        b=NnBWDqZk4zrtxK3J6w6Sd9tQ6G4IBRpJk8ezAsb/CHdlgKWXHJ8FHBpz79I8dbziBh
+         swBunYB+KkTQn4Botgz5EjdS2XQ0pyWsNhEaFFtnbiCZiwS1B2retZnoI7TQMyJ61SFI
+         LnF2H3QudWTnzgIU8GptXTKRqysNC/LKvF7yR4W8N6WAgq4YR/H5JIEd4GZXF1eMCCb7
+         +BLbzuouaX/MDdiT82/NJyZH8MkXZbPkOSOByERCi4RqJVKncpsd9N3qUPJVb6yWPQTF
+         YWK96hqe3gX/ZNKjSMdxkkTbi90plgW3gNQRwGN9i6LR+wryUcgWN0EUXzYklRYroLfq
+         CZAg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797363887; x=1797968687; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r9MU4dqWHosaHO111A3BWN4a1WIm36vUDzw98wLHzA4=;
-        b=T1WkLRDgV7tsj//z6M/qrJlZNBM0+5Y2nwqPK/OiWzPBG/NLOyiyGPuTKJWgRPGj6Y
-         Jk9dAXIYzcIKOikMk7HVUS5/jgQrL6BXeX1JznvxkwWN+3wVshDdSvxIJCRRrWWxJ3NC
-         deixXNvPvkJrFRo/ZkykM2HwpZ0cmT0lDj0KnxkUZadvjYFsLXrfyM0DrVQs3Z6DJnIr
-         4KfXw5Vc/KIxSJXse3SSWiTsuUW77ONhiWW5F0OzyybsYUP8a1Ouif8sg4w8XtGA7zM6
-         E4NFKtnQ3SgZuENOZ9oyr9AfNcuTZsqJuDBqW5c7wjMnFx7aNhofGoXwAZaG0cmNrMcK
-         Luow==
+        d=google.com; s=20260707; t=1797364009; x=1797968809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SMtQrLPrXLRx7006fMpQUFqL1zeRvwjyozlHhD7VIDY=;
+        b=mmIf9t5AcgeN8OArjH4h+e1HT/ruAQU3+afNZpRzIZJeBctHxlOkQ1GxplawgOcpjN
+         NoupMNE5FSMIqIQle2/CErp89+NHXwyvb5+qFACMSB5pB8MqRHkndlRcnLqiyD+zeIvQ
+         wmPwGu/HMc1UIui4vtyqeeIbTK4vt0SNi450c6YV4HkhC60uwHvtJPUfIVyNLI6//8xh
+         kz80RTBPjQ8eyn7FkyhmZa60cezcJqyhznfRkSBa2lrym/g39SGsQQ6sJrI0SN98bOBP
+         5QRgFjEGli6etjrq5VJbneCECa9zZUf/UqXlD5HHP4AE0AyjV9MHDFnS1ub6K1UtMQKN
+         xj/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363887; x=1797968687;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797364009; x=1797968809;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r9MU4dqWHosaHO111A3BWN4a1WIm36vUDzw98wLHzA4=;
-        b=h0qAbhIl9PWAVA100T2l9ix75dK5L+IVPh84Kzuc/PX37c6Fd5SQZs95bEXVPlK0ob
-         5e0AAfw8Jqph3rweh3td9LEHIjMiU6Bb/I4K+K6jqA89GF8le6HMbyvuVaUGeQQFX1Fl
-         cb2BQZzQ2Z9IPfL8wguATWfN/OAZJcUjkc2jkQ+muyPe8L8tl5Lb9UCBkS4n3TtRSOjF
-         s4lWyY3Pde3AxfalIKKuHsEn6TYMYt0Q8Pflh8jYbOfp2vMVE2I9TQCl9qW6hzLSMwTc
-         PnBUmuOjlpZtT+lPh+j5IiSk2koLfkM6+DAR6e/ZCTAIEd1e/LTU1i6O61eRedHHQbAZ
-         Bbug==
-X-Forwarded-Encrypted: i=1; AL+hErF3kFvpFiQLHv1i/0tyhF3C9tqt+8j3eIbVcvnqeUfp+hkWnmpRjG/73clEr4zCVNDPK9TpSMePLIMX@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0rm1gsI0d/DBjvmL8xDKuBUP8XNMBjjzPIH/2LIe3A0g1HsA7
-	o+WEZMAmXrzTXUjZhy9uBQZE16NEULVtfg/a1YfX4Opv40tGe5/0ZB5Pl56YJ1IMeQ==
-X-Gm-Gg: AZFdTZd0LLCw5fRTVvUhlsSD+8T61EnIskFZklhagV8S98JcvrV6gHbwBDM+qPxNYbo
-	wTM82JxSmD1ip5Gg+TdB/MdIqwoA7VrbXezISd4rT+AQ5VnqNTYskLqzs3q6E/ZwBHiX1wH5KDT
-	DeD3WdLXZVkQG8iU5Exl1g1xyEAifjaSG65TvegZ0KTOY3pKV+ORm2+nlScR+3nMog1m7yc9Mq1
-	R7stcp6axhyde7yOOP60S96bbR6LrU3RNTcyxv7r89tD9j+q7SA6Z/dWh96b7/nei/+bVWbTsZx
-	O5SnimWlgBLdB12jM9jc3Yxts8+n4N3+Hb2tKazJxDu9QbK2etN9mOiplcInqRk7y+OUgFkHAg1
-	ZfnAn9lE2U+0bmP8cgJUBMz12OMyLDQZ78CmcE/WYeQpCLzNrFspkH7mqttKZ7FTj/xQNS3vgQD
-	Hp0Fy7JYz22J96+5zQT+zwYIo+1wePNbC4/Sf42/ZefiMQc9COjDnU3d+f1B9v4ZRQxRWpJLGOI
-	Q9TRETomveeapyDFSUm++119kuchy0k+227CHvkAZ1WdT7F/3q/8EV5WaugG290v7OdZAQCurs7
-	EnKjHVVTGIyAFhkit23WIFH5owiAbRbh5sBQ
-X-Received: by 2002:a05:6000:18a5:b0:4ad:2699:74ec with SMTP id ffacd0b85a97d-4ea5c41e2a1mr558399f8f.39.1797363886605;
-        Tue, 15 Dec 2026 11:44:46 -0800 (PST)
-Received: from localhost ([2a02:908:1578:7a40:3fc3:ae4:1500:f645])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm510757f8f.58.2026.12.15.11.44.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 11:44:46 -0800 (PST)
+        bh=SMtQrLPrXLRx7006fMpQUFqL1zeRvwjyozlHhD7VIDY=;
+        b=CbBuPZQpQZLxGobHSSD/syvwl6TFynFYbrkMSmqds2siuaMIvREpPTHnRuXq8h6bXV
+         2kGRzEVKVZNH6Q4z3lybyPfAnjlJWAcZbcOm9iNi5EwjEl6Wo8/pHdy7bx2eKWo8+9ln
+         etsM22bBGhDUOVRTliid8zcbxL4YfbvdE0xbittKm2sZjKzCjJ77Npk/KGdFfzRQaTNP
+         NuhHStOPQdV2TqcsBPMUWRa4ob7LiLFnbO/uVCQ5x6w+Vl4vbJReE/VNTvNkCUzRoEBS
+         68IzHf4WJ12gG6xI++APkW12El536Q8AO9RMvguCndomyyVjB9PMnASM7lofSRRhoKfQ
+         4Bjg==
+X-Forwarded-Encrypted: i=1; AL+hErHBBPpMMNvp2ism4dMjoM2xHY2MUSAK1tE+yDkyQ8R2orTShYpjG8/+t8CwoCaumdxGcipVtwmccu8B@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmENucx2GYbdUDdswY55VoKCPNxEXoEYOuM5tlHhjAYcZK97WM
+	CyrscGAPo+fh18+0xgbRbryRK3kMeYhFtOe6bBrFzfZ9/415g5HaTlwKpmgZNNVTY9rV9qXwJnM
+	IsNDtH0YkZ0deXx16q5iE2y67iTjcu69eRQLQSLXb
+X-Gm-Gg: AZFdTZc3A1zqltbicXSdf+/GeUdc5SK5alQDs1TZTOKwK9/pBLTwIoFUaOwTRODMII8
+	brkXuHhFzi0DZXu+YSPPhaQSOYpGmRROyfHImFAuZbUl0yfGBgbux/yfPiOgyCI/ykYW/fyuzhL
+	BkI4lowe5nSnVnYCLDKzjCck+3eENYFnQNNiLJ09sKHdoJO3h3DxJeZfqOEopdenqg58O0r5+in
+	aGXtjaNBfcEd62JBV2kHivNd5Px3PJrStd9n2QMyCXamGt6/P1elPRaZh24iLObzzD6RC17lWjF
+	LSJz4P96/jg5JJmbGOrZh2mTKxDFCFDXEFIg4pGGVDfxnZL8ecgsAUI5RSWz2W4plXsJlAydf0f
+	ADbDy9caoEhGt0ZvuanN3VWiMVXGChiYSYRt0difL8qHpR1e/3ms6LYPielhlCyAWaVwFkOrJMt
+	XBg8yy/yrzsoIxHEKCCWl8YnZS00jtPuvZ/W77xWIGxGFB1KjmW965
+X-Received: by 2002:a05:622a:a0c:b0:560:2880:858f with SMTP id
+ d75a77b69052e-5603e3ea241mr902781cf.29.1797364008374; Tue, 15 Dec 2026
+ 11:46:48 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,53 +104,392 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261115180147.1208082-1-vamshigajjela@google.com>
+ <20261115180147.1208082-3-vamshigajjela@google.com> <CAD=FV=VJwuHaRhWGMHyPgudyB9ocdW8nzxYFdW5o+UKxn8x2RQ@mail.gmail.com>
+In-Reply-To: <CAD=FV=VJwuHaRhWGMHyPgudyB9ocdW8nzxYFdW5o+UKxn8x2RQ@mail.gmail.com>
+From: VAMSHI GAJJELA <vamshigajjela@google.com>
+Date: Wed, 16 Dec 2026 01:16:34 +0530
+X-Gm-Features: Aa3M54rfoxIYhJXQ3iE_U0J-gmYYx0J0lfuarWDkpCXKg5cFKjinjuLb_4ZiBTQ
+Message-ID: <CAMTSyjrdtWZ=D_ZqHdzo8ANeaMj3pZu7hnmSBoMZx-UVSgbp2Q@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] spmi: Add SmartDV SPMI controller driver
+To: Doug Anderson <dianders@chromium.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Peter Griffin <peter.griffin@linaro.org>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Jim Wylder <jwylder@google.com>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, google-soc@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 20:44:44 +0100
-Message-Id: <DNLKBLU9H3UE.SJRXC37W8KJ6@9elements.com>
-Cc: "Conor Dooley" <conor@kernel.org>, "Jean-Marie Verdun" <verdun@hpe.com>,
- "Nick Hawkins" <nick.hawkins@hpe.com>, "Philipp Zabel"
- <p.zabel@pengutronix.de>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Andrew Lunn" <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Heiner
- Kallweit" <hkallweit1@gmail.com>, "Marcello Sylvester Bauer"
- <marcello.bauer@9elements.com>, "Russell King" <linux@armlinux.org.uk>,
- "Tan Siewert" <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: "Andrew Lunn" <andrew@lunn.ch>
-X-Mailer: aerc 0.22.0
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-3-8197af91cffb@9elements.com>
- <20261215-hardened-wilt-936ef44e4a49@spud>
- <f8685bf0-0e88-443e-968d-7097119e8139@lunn.ch>
- <DNLK8K325Z2Y.2H94BB2EA7IWM@9elements.com>
- <8e0a21fd-bbf5-4c33-8d7c-a8463dbd29e8@lunn.ch>
-In-Reply-To: <8e0a21fd-bbf5-4c33-8d7c-a8463dbd29e8@lunn.ch>
 
-On Tue Dec 15, 2026 at 8:42 PM CET, Andrew Lunn wrote:
-> On Tue, Dec 15, 2026 at 08:40:45PM +0100, Michal Gorlas wrote:
->> On Tue Dec 15, 2026 at 8:28 PM CET, Andrew Lunn wrote:
->> >> > +  use-ncsi:
->> >>=20
->> >> Missing a vendor prefix.
->> >
->> > The concept is generic. faraday,ftgmac100 also has it, due to aspeed's
->> > BMC chipsets using the faraday MAC.
->> >
->> > It should probably be made generic within the DT bindings, added to
->> > ethernet-controller.yaml.
->>=20
->> About that, should I move it up to the ethernet-controller.yaml as a par=
-t
->> of this series? My initial thought after the bot mentioned it was to do
->> that as a separate one (which then also adjust ftgmac100 bindings).
+On Thu, Nov 26, 2026 at 2:02=E2=80=AFAM Doug Anderson <dianders@chromium.or=
+g> wrote:
 >
-> It can be part of this patch series, just make it a patch of its own.
+> Hi,
 >
-Alright, will do.
+> On Sun, Nov 15, 2026 at 10:01 AM vamshi gajjela
+> <vamshigajjela@google.com> wrote:
+> > diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
+> > index a80cf4047b86..e20fcc9f2c68 100644
+> > --- a/drivers/spmi/Kconfig
+> > +++ b/drivers/spmi/Kconfig
+> > @@ -54,4 +54,14 @@ config SPMI_MTK_PMIF
+> >    This is required for communicating with Mediatek PMICs and
+> >    other devices that have the SPMI interface.
+> >
+> > +config SPMI_SMARTDV
+> > + tristate "SmartDV Technologies SPMI Controller"
+> > + depends on HAS_IOMEM
+>
+> Please add:
+>
+> depends on ARCH_GOOGLE || COMPILE_TEST
+>
+> Right now "google,lga-spmi" is the only compatible string supported,
+> and that matches how the other controller drivers in this Kconfig file
+> are scoped. When another SoC family is added later, its ARCH_* symbol
+> can be added here too.
+
+Agreed, will add this in v3 to match the other SPMI controller drivers.
+
+>
+> > [...]
+> > diff --git a/drivers/spmi/spmi-smartdv.c b/drivers/spmi/spmi-smartdv.c
+> > new file mode 100644
+> > index 000000000000..d4671667596e
+> > --- /dev/null
+> > +++ b/drivers/spmi/spmi-smartdv.c
+> > [...]
+> > +/* SPMI controller CONTROL register bit masks */
+> > +#define SPMI_CONTROL_MASTER_EN BIT(0)
+> > +#define SPMI_CONTROL_ARB_ENABLE_MASK BIT(1)
+>
+> nit: SPMI_CONTROL_MASTER_EN omits the _MASK suffix for a single BIT(),
+> whereas single-bit flags like SPMI_CONTROL_ARB_ENABLE_MASK,
+> SPMI_REQ_COMMAND_NEW_CMD_MASK, and SPMI_REQ_COMMAND_PRIMARY_ARB_MASK
+> keep _MASK. Dropping _MASK on single-bit BIT() definitions would be
+> more consistent.
+
+Agreed, will drop _MASK on the single-bit BIT() definitions in v3.
+
+>
+> > [...]
+> > +#define SPMI_IRQ_ARB_REQ_TIMER_TIMEOUT BIT(10)
+> > +#define SPMI_IRQ_IS_BOM BIT(11)
+> > +#define SPMI_IRQ_CONNECTED BIT(12)
+> > +
+> > +#define SPMI_ANY_ERROR_IRQ_FLAG \
+> > + ( \
+> > + SPMI_IRQ_ABORT_MST_CMD | \
+> > + SPMI_IRQ_READ_DATA_PAR_ERR | \
+> > + SPMI_IRQ_READ_NO_RESP_ERR | \
+> > + SPMI_IRQ_CMD_NACK_ERR | \
+> > + SPMI_IRQ_BUS_TIMEOUT | \
+> > + SPMI_IRQ_NO_BOM_CMD_PAR_ERR | \
+> > + SPMI_IRQ_NO_BOM_ADDR_LO_PAR_ERR | \
+> > + SPMI_IRQ_NO_BOM_WR_DATA_PAR_ERR \
+> > + )
+>
+> SPMI_IRQ_ARB_REQ_TIMER_TIMEOUT is defined right above
+> SPMI_ANY_ERROR_IRQ_FLAG, but isn't included in it. Shouldn't an
+> arbitration request timer timeout also be treated as an error?
+
+Bit 10 is an informational status bit only (it indicates the arbitration
+request timer elapsed to raise an arbitration request), while actual
+arbitration errors are reported through SPMI_IRQ_ABORT_MST_CMD (and bus
+timeouts through SPMI_IRQ_BUS_TIMEOUT), which are already in
+SPMI_ANY_ERROR_IRQ_FLAG.
+
+>
+> > [...]
+> > +#define REQ_COMMAND_TIMEOUT_MS 100
+> > +#define REQ_COMMAND_TIMEOUT_US (REQ_COMMAND_TIMEOUT_MS * USEC_PER_MSEC=
+)
+> > +#define REQ_COMMAND_POLL_US 1
+>
+> 100 ms is a very long time to busy-poll with readl_poll_timeout_atomic()
+> while holding spin_lock_irqsave(). If a target stops responding or the
+> bus hangs, a CPU will sit with local interrupts disabled for 100 ms.
+>
+> At 2.4 MHz SCL, even a full 16-byte SPMI transfer is under 100 us on
+> the wire, and other SPMI controller drivers (spmi-pmic-arb,
+> hisi-spmi-controller, spmi-mtk-pmif) use timeouts of 1 ms to 10 ms.
+> Can this be lowered to something in the 1-10 ms range?
+>
+
+Agreed, will lower REQ_COMMAND_TIMEOUT_MS to 10 ms in v3.
+
+> > [...]
+> > +struct smartdv_spmi {
+> > + struct spmi_controller *ctrl;
+> > + struct device *dev;
+> > + void __iomem *base;
+> > + spinlock_t lock; /* Serialize bus access */
+> > + struct clk *i_clk;
+> > + struct reset_control *rst;
+> > + unsigned long clk_freq;
+> > + u32 ctrl_reg;
+> > +};
+>
+> nit: ctrl, i_clk, rst, and clk_freq are never used after probe() (and
+> platform_set_drvdata() in smartdv_spmi_probe() has no corresponding
+> reader either). Keeping clk, rst, and clk_freq as locals during probe
+> would trim struct smartdv_spmi down to the fields actually used at
+> runtime.
+
+Agreed, will trim those fields from struct smartdv_spmi and drop
+platform_set_drvdata() in v3.
+
+>
+> > [...]
+> > +static int smartdv_spmi_wait_for_done(struct smartdv_spmi *sdrv, u32 *=
+irq_status)
+> > +{
+> > + int ret;
+> > +
+> > + /* wait for cmd done status */
+> > + ret =3D readl_poll_timeout_atomic(sdrv->base + IRQ_STATUS, *irq_statu=
+s,
+> > + (*irq_status & SPMI_IRQ_REQ_CMD_DONE) !=3D 0,
+> > + REQ_COMMAND_POLL_US, REQ_COMMAND_TIMEOUT_US);
+> > + /* clear all interrupts */
+> > + smartdv_spmi_writel(sdrv, IRQ_STATUS, *irq_status);
+> > +
+> > + return ret;
+> > +}
+>
+> Does the hardware guarantee that SPMI_IRQ_REQ_CMD_DONE is always set
+> even on fault conditions like SPMI_IRQ_ABORT_MST_CMD,
+> SPMI_IRQ_BUS_TIMEOUT, or SPMI_IRQ_ARB_REQ_TIMER_TIMEOUT? Or should the
+> poll condition check:
+>
+> *irq_status & (SPMI_IRQ_REQ_CMD_DONE | SPMI_ANY_ERROR_IRQ_FLAG)
+>
+> so that an error terminates the poll immediately rather than spinning
+> until timeout?
+
+This driver currently operates in single-master mode (ARB_ENABLE =3D 0),
+where the arbitration FSM stays idle so SPMI_IRQ_ABORT_MST_CMD and
+SPMI_IRQ_BUS_TIMEOUT cannot trigger. For all single-master read/write
+errors (parity, no-response, NACK), the main FSM still completes the
+frame and asserts SPMI_IRQ_REQ_CMD_DONE. Breaking early on mid-frame
+read errors would disable MASTER_EN while the transaction is still on
+the bus. So polling on SPMI_IRQ_REQ_CMD_DONE alone is appropriate for
+the currently supported mode.
+
+>
+> > +
+> > +static int smartdv_spmi_xfer(struct smartdv_spmi *sdrv,
+> > +     enum smartdv_spmi_xfer_type xfer_type,
+> > +     u8 opc, u8 sid, u16 saddr, size_t bc)
+> > +{
+> > + u32 irq_status;
+> > + u32 cmd =3D 0;
+> > + int ret;
+> > +
+> > + /* program control register, master enable */
+> > + smartdv_spmi_writel(sdrv, CONTROL, sdrv->ctrl_reg | SPMI_CONTROL_MAST=
+ER_EN);
+>
+> Two questions/issues here:
+>
+> 1. IRQ_STATUS is never cleared in probe() or before writing REQ_COMMAND.
+> If an earlier boot stage left SPMI_IRQ_REQ_CMD_DONE latched, or if a
+> previous command timed out and finished on the bus right after
+> smartdv_spmi_wait_for_done() returned, the next transfer will see the
+> stale SPMI_IRQ_REQ_CMD_DONE bit immediately, read zeros out of
+> REQ_DATA0..3, and clear SPMI_CONTROL_MASTER_EN while the new frame is
+> still in flight. Clearing stale IRQ_STATUS bits before issuing
+> REQ_COMMAND (and after disabling MASTER_EN on timeout) would prevent
+> that.
+
+Good catch, in v3 I will clear stale command/error RW1C bits in
+IRQ_STATUS once in probe() (before registering the controller) and after
+disabling MASTER_EN on timeout. Normal transfers already clear
+IRQ_STATUS in smartdv_spmi_wait_for_done().
+
+>
+> 2. Is there a hardware reason to toggle SPMI_CONTROL_MASTER_EN on and
+> off around every single transfer instead of enabling it once in probe()
+> (reprogramming CONTROL on resume if needed, and disabling via
+> devm_add_action_or_reset())?
+>
+
+Since we currently only support controller-initiated polling transfers
+(request-capable slaves have not been verified), toggling MASTER_EN per
+transfer keeps the master core disabled when idle and cleanly stops it
+after a timeout, while also ensuring CONTROL is reprogrammed if a
+power-gated instance loses state across power transitions.
+
+> > +
+> > + /* prepare req_command register */
+> > + cmd |=3D SPMI_REQ_COMMAND_NEW_CMD_MASK;
+> > + cmd |=3D SPMI_REQ_COMMAND_PRIMARY_ARB_MASK;
+> > + cmd |=3D FIELD_PREP(SPMI_REQ_COMMAND_OPCODE_MASK, opc);
+> > + cmd |=3D FIELD_PREP(SPMI_REQ_COMMAND_ADDR_MASK, sid);
+> > +
+> > + if (xfer_type !=3D SMARTDV_SPMI_XFER_CMD) {
+> > + cmd |=3D FIELD_PREP(SPMI_REQ_COMMAND_BYTE_CNT_MASK, bc - 1);
+> > + cmd |=3D FIELD_PREP(SPMI_REQ_COMMAND_REQ_ADDR_MASK, saddr);
+> > + }
+> > +
+> > + /* request new command */
+> > + smartdv_spmi_writel(sdrv, REQ_COMMAND, cmd);
+> > +
+> > + ret =3D smartdv_spmi_wait_for_done(sdrv, &irq_status);
+> > + if (ret) {
+> > + dev_err(sdrv->dev, "request timeout.\n");
+> > + goto out;
+> > + }
+>
+> nit: drop the trailing period in "request timeout.\n" to match the rest
+> of the driver, and consider logging sid, opc, saddr, and irq_status
+> here too like the error path below so it's clear which target timed
+> out.
+
+Agreed, will drop the trailing period and log sid, opc, saddr, bc, and
+irq_status on timeout in v3.
+
+>
+> > [...]
+> > +static int smartdv_spmi_read_cmd(struct spmi_controller *ctrl,
+> > + u8 opcode, u8 sid, u16 saddr, u8 *__buf, size_t bc)
+> > +{
+> > + struct smartdv_spmi *sdrv =3D spmi_controller_get_drvdata(ctrl);
+> > + unsigned long flags;
+> > + int ret;
+> > + u8 opc;
+> > +
+> > + switch (opcode) {
+> > + case SPMI_CMD_READ:
+> > + opc =3D SMARTDV_SPMI_CMD_REG_READ;
+> > + break;
+> > + case SPMI_CMD_EXT_READ:
+> > + opc =3D SMARTDV_SPMI_CMD_EXT_REG_READ;
+> > + break;
+> > + case SPMI_CMD_EXT_READL:
+> > + opc =3D SMARTDV_SPMI_CMD_EXT_REG_READ_L;
+> > + break;
+> > + default:
+> > + dev_err(&ctrl->dev, "invalid cmd %#x\n", opcode);
+> > + return -EINVAL;
+> > + }
+> > +
+> > + spin_lock_irqsave(&sdrv->lock, flags);
+> > +
+> > + /* clear req_data registers by writing zeros */
+> > + smartdv_spmi_clear_req_data_reg(sdrv);
+> > +
+> > + /* clear read status register */
+> > + smartdv_spmi_writel(sdrv, REQ_RD_STATUS, 0x0);
+>
+> A few things in smartdv_spmi_read_cmd() (most apply to
+> smartdv_spmi_write_cmd() too):
+>
+> 1. Even though spmi-core currently bounds lengths to 1..16 in
+> spmi_ext_register_*(), REQ_DATA0..REQ_DATA3 is only 16 bytes and
+> REQ_RD_STATUS sits immediately at REQ_DATA3 + 4 (0x24), plus bc - 1
+> underflows if bc =3D=3D 0. Please add a defensive bounds check (e.g.
+> !bc || bc > SMARTDV_SPMI_MAX_BYTES) in read_cmd and write_cmd like
+> spmi-pmic-arb, spmi-mtk-pmif, and hisi-spmi-controller do, so
+> smartdv_spmi_write_req_data() can never walk past REQ_DATA3 into
+> adjacent CSRs.
+>
+> 2. You clear REQ_RD_STATUS before a read, which is nice, but
+> smartdv_spmi_read_err_status_dump() also logs RD_ERR_INDEX. Should
+> RD_ERR_INDEX be cleared to 0 here too so an error dump doesn't report
+> stale bits from an earlier failed read?
+>
+> 3. nit: rename __buf to buf in both smartdv_spmi_read_cmd() and
+> smartdv_spmi_write_cmd() (there is no local buf variable shadowing it),
+> and consider guard(spinlock_irqsave)(&sdrv->lock) from
+> <linux/cleanup.h>.
+>
+> 4. nit: "invalid read cmd %#x\n" here to match "invalid write cmd %#x\n"
+> in smartdv_spmi_write_cmd().
+>
+
+Agreed on all four (RD_ERR_INDEX is RW, so clearing it before reads
+avoids stale indices). Will apply all four in v3 for read and write.
+
+> > [...]
+> > +static int smartdv_spmi_init_clk_reset(struct smartdv_spmi *sdrv)
+> > +{
+> > + struct device *dev =3D sdrv->dev;
+> > +
+> > + sdrv->i_clk =3D devm_clk_get_enabled(dev, NULL);
+> > + if (IS_ERR(sdrv->i_clk))
+> > + return dev_err_probe(dev, PTR_ERR(sdrv->i_clk), "could not get i_clk\=
+n");
+> > +
+> > + sdrv->clk_freq =3D clk_get_rate(sdrv->i_clk);
+> > + if (!sdrv->clk_freq)
+> > + return dev_err_probe(dev, -EINVAL, "i_clk rate not defined\n");
+> > +
+> > + sdrv->rst =3D devm_reset_control_get_exclusive_deasserted(dev, NULL);
+> > + if (IS_ERR(sdrv->rst))
+> > + return dev_err_probe(dev, PTR_ERR(sdrv->rst),
+> > +     "could not get and deassert reset\n");
+> > +
+> > + return 0;
+> > +}
+>
+> 1. The reset needs to be optional:
+>
+> devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
+
+Agreed, will switch to devm_reset_control_get_optional_exclusive_deasserted=
+()
+in v3.
+
+>
+> I saw from the v1 review that resets was made required for v2, but on
+> Tensor G5 only the LSIO_E SPMI instance (0x3a1b0000, RST_LSIO_E_SPMI)
+> exposes a reset control to Linux. The CPM SPMI instance (0x053f1000,
+> connected to the MAX77779 PMIC) has its reset managed by CPM and has no
+> resets property, so probe() fails with -ENOENT there unless this is
+> optional.
+>
+> 2. Right now probe() fails if clk_get_rate() returns 0, yet
+> sdrv->clk_freq is never used for anything except a dev_dbg() print in
+> smartdv_spmi_pr_info(), while google_lga_spmi_cfg hardcodes
+> .prescaler =3D 4 below. That assumes i_clk is always 19.2 MHz (giving
+> 2.4 MHz SCL), even though the LSIO_E SPMI instance is fed by a
+> CPM-managed clock (CLK_LSIO_E_SPMI) whose rate isn't hardcoded to
+> 19.2 MHz. Wouldn't it be better to specify the target max bus frequency
+> (e.g. 2.4 MHz) in smartdv_spmi_config and compute prescaler from
+> clk_get_rate()? (Or if a fixed prescaler is really intended, please
+> don't fail probe() when clk_get_rate() returns 0.)
+>
+
+In v3 I will specify max_scl_freq in smartdv_spmi_config (set
+to 2.4 MHz for google,lga-spmi, defaulting to the MIPI SPMI / controller
+26 MHz limit if unset) and compute prescaler from clk_get_rate() (using
+prescaler =3D 0 for divide-by-1 when clk_freq <=3D max_scl, and rounding up
+otherwise so SCL never exceeds max_scl). That also makes failing
+probe() when clk_get_rate() returns 0 required.
+
+> > +
+> > +static u32 smartdv_spmi_build_ctrl_reg(const struct smartdv_spmi_confi=
+g *cfg)
+> > +{
+> > + return FIELD_PREP(SPMI_CONTROL_VERSION_MASK, cfg->spmi_version) |
+> > +       FIELD_PREP(SPMI_CONTROL_PRESCALER_MASK, cfg->prescaler);
+> > +}
+>
+> In v1, DEFAULT_ARB_RETRY_LIMIT and DEFAULT_READ_LATENCY were both 32,
+> whereas v2 leaves SPMI_CONTROL_ARB_RETRY_LIMIT_MASK and
+> SPMI_CONTROL_RD_LATENCY_MASK as 0. Just want to double-check: is 0
+> intended for both fields on Tensor G5, or were those defaults dropped
+> accidentally when removing the v1 DT properties?
+
+Yes, 0 is intentional for both on Tensor G5: RD_LATENCY's hardware reset
+value is 0 (no turnaround SCL pause needed on Tensor G5), and with
+ARB_ENABLE =3D 0 the arbitration FSM remains idle so ARB_RETRY_LIMIT is
+ignored by hardware.
+
+Thanks,
+Vamshi
