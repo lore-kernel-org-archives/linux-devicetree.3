@@ -1,72 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341317;
-	b=ej73W3F9app4Go7WIiUVreuykmLN8xJLLR8ylCUqqz4pyxQ3QKBkEvZFE5q8rlb4RtUE
-	 qDlpznoHXCLv/QzmaNsE7v/l85kBdVdzeBJ+ls+8kIIlPeWfwYf8KSttmh8ZpuOW2lmOo
-	 8IvQUgDDPpRbriYmmsBpy3MafPrGssIkHLw3XRCfPkevnfDtavdPatzA/DT2MOGS/jptf
-	 p0Lr4lwbqlP17u8FYyQpDHJ8S6cdRrTEnRQMzszr/PmjageZjAe/sNogLyxYSnLXODciS
-	 vAJizZ+IJweUJriYF1LBUsjX04C+kWMSxYSCms6VD+G4RiOnShIDHVBgf7fLj1HhEAA==
+	t=1797341321;
+	b=1zJat87sXW5z3+b0S8fPvil0mLhhA/CehcfIWfqqorkUaMW5nWuc12/LBmduRy1UtLEX
+	 WNUoWliO+W/vRKemhgzakHXwzghE+G1YHSzS0Yw2D9zKP228Ul+IlMBa6rsALmU3WeMng
+	 5A5xnouXtKhk6YN+dFefVpZa9BIXja6uT+I/weR2ZBkgIxUV+UUF7CarTFPrVF0aMbj1S
+	 8D0ZTQQJgG/+4DXXFVnb3O9dxBS3I6OaPlWwMxWNtvbRylNNoN0lLv+tJ5re2Q6ELbVvC
+	 GPIJrmeRV9LbG9fZvQpJTkjkasTeKvxSwOpKjkVGh43aU+S4WDghSwkBJ5xVoiS2KIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341317;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vcfdeEMi0j/p/9zJI7COK9n1c2JLk8nWwIYstefSAMw=;
-	b=PpxeVJPFPFlCERfKqckMuu+3E12JeMCkp0sx7Zy+vriqtXTBZfa108gfZjISY0lbs9XS
-	 RqPvqt/JQUDMc6I6yNfbzaVkwpWrm8dD0z83hvCYEQQU172qMEgZRIU1xmRAXequLN3KG
-	 WtfcqlR4dkNsqbdGD4iFqKuJ3aaDTCpEnSEJgOqfPwWwv+whxgm6e+v6tI+kcVYw5c4V6
-	 h8nRRigGKvO/ycdi31VagKa7WAaF4Fk7TzeCWS2pEZkWiAE/vETF38E70DnJ6VOM245k+
-	 7GIvTPb7Wqxi/eXDMWLGCiSUkaGthuORGU7Yb/NnHPQQgyDUIvVlilT6O3qnJBGnrYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341321;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=Cl1G/Mg3MLListnA7EQNEKCHeIDoZedVmpyUo6+IOEs=;
+	b=WCFmeAjNCzagH18ogY2J8E79UJ8/Io7jQBY+DcF/d96d8Gi3dohsdwM8rq2i9MgGlN0z
+	 80l/YEFE9U4iVxvHbzjusZcvTFYdK3gVj2AmNE3LBMjxx/Gsj9m/GQOKK/bjgVk0g9QSH
+	 43xqPMby6i9BUXGOF1nhLwp0htHs2bkScVIBzgxn9n5FalJ2AzE75iOC2Dr3ccmolPB0P
+	 kiH1zb6EgrDNC+ePQSt0MHNyxdH1DnkO4DwMFw6tJMZLrDR2Soqz11KHLOXNo5mDnZGK/
+	 ORM9yYA8gz7ZKn2DTNOLVTfGqN/3OE0tijlfH1GksjIfU3ITiTsUrD1YD3ytHFQgQbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2IKd+h9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E906F60A2637;
-	Tue, 15 Dec 2026 13:28:36 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AzjucNg0;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D93F6606A6B2;
+	Tue, 15 Dec 2026 13:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93F6606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2IKd+h9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4A0311F0157D;
-	Tue, 15 Dec 2026 13:28:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341316;
-	bh=vcfdeEMi0j/p/9zJI7COK9n1c2JLk8nWwIYstefSAMw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N2IKd+h9ctBkGAIIZmscg7CbSzxAxR8ZTcbphB8Q6Gec9fekgBDf1MbNYfOjaKnrp
-	 ab03d66uVbbOKzIdBQ3I650sj24OXmQZ3qDCEXMYlb8otNAo4SyYjhM8WQ8Bt0LAYA
-	 7kacse4efJJS5fnn7a8EbenNMK7xS2u6JJ6jTF/mWrOi/gcRFWpkE9jRUBFrLIMpn/
-	 bgCAepXumz/xoZVzdBIhcbjl7blr41LcqW/sYV5Sg3rZIAMOdHz4p8MMTG6HnP54BZ
-	 P8p094uovht4TmufUMHTAEkeKfLwOsdguVynMrvIYaenQKqGnCN47Kko2iBKy18K/d
-	 BIWCXpoQ2l4TQ==
-Date: Tue, 15 Dec 2026 14:28:32 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
-	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 04/22] dt-bindings: qcom,pdc: document the Camano
- Power Domain Controller
-Message-ID: <ahezeghwrxzjte2ridpanupriom4xrhe3j57nuf74noq7tc3kz@adq3mikageed>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-4-05cf157bf454@inferno0230.in>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AzjucNg0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AA4C01688;
+	Tue, 15 Dec 2026 05:28:37 -0800 (PST)
+Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00E883F632;
+	Tue, 15 Dec 2026 05:28:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797341320; bh=lla7fRQ9ubK7UCYFc/yUdmuI1cGz4l0bT3PTGoiJq8Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=AzjucNg0F4efIAIadwPWBTW5dmEizs5nI3vha1W1ikeEUxNZBvDRsRbYud0YLHcgx
+	 iVdgK+an5XJJijCiU4JlBt2r0qnbTm09zM+JHEYU493VQdbkqXYI69y1a1fiR4TVG3
+	 WFYrpMhZuxMkMHjnC7fFOJXcYweqaz74XXXX9PJE=
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+Date: Tue, 15 Dec 2026 13:26:31 +0000
+Subject: [PATCH v2 23/23] MAINTAINERS: Add entry for mali-c720 driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,14 +55,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-4-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-23-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: Anthony McGivern <anthony.mcgivern@arm.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>, 
+ Konstantin Babin <konstantin.babin@arm.com>, 
+ Linus Walleij <linusw@kernel.org>, jacopo.mondi@ideasonboard.com, 
+ kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, 
+ dan.scally@ideasonboard.com, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Anthony McGivern <Anthony.McGivern@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341255; l=1300;
+ i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
+ bh=gwm371NAmKOxnRaNds+4uLTJHOtoy/2+DHC1Mr7k2p0=;
+ b=PHZJ8Gzi+8Sl+Kr3bCG9wUPDAESdGRXuJ/jx3eEDP1uwZVwf3wXHq0xEP0dAril7jfmyFYcjY
+ cMfZu8941o8CBxkNasPBvJLyg1Gyw4FTZtgHvmHjWhe3xsLU4f6wKRh
+X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
+ pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
-On Mon, Dec 14, 2026 at 11:06:22AM +0000, Aditya Choudhury wrote:
-> Document the Power Domain Controller on the Camano SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
+From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Add a MAINTAINERS entry for the mali-c720 driver and its associated
+documentation.
+
+Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+---
+ MAINTAINERS | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8088f9da95a9b6f83b4bf05188ee1..1bf854fb64fb7fcfef50d956350df05da3b2df75 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2392,6 +2392,19 @@ F:	Documentation/userspace-api/media/v4l/metafmt-arm-mali-c55.rst
+ F:	drivers/media/platform/arm/mali-c55/
+ F:	include/uapi/linux/media/arm/mali-c55-config.h
+ 
++ARM MALI-C720 ISP DRIVER
++M:	Anthony McGivern <anthony.mcgivern@arm.com>
++M:	Vincenzo Frascino <vincenzo.frascino@arm.com>
++L:	linux-media@vger.kernel.org
++S:	Maintained
++F:	Documentation/admin-guide/media/mali-c720-graph.dot
++F:	Documentation/admin-guide/media/mali-c720.rst
++F:	Documentation/devicetree/bindings/media/arm,mali-c720.yaml
++F:	Documentation/userspace-api/media/drivers/mali-c720.rst
++F:	Documentation/userspace-api/media/v4l/metafmt-arm-mali-c720.rst
++F:	drivers/media/platform/arm/mali-c720/
++F:	include/uapi/linux/media/arm/mali-c720-config.h
++
+ ARM MALI PANTHOR DRM DRIVER
+ M:	Boris Brezillon <boris.brezillon@collabora.com>
+ M:	Steven Price <steven.price@arm.com>
+
+-- 
+2.55.0
+
