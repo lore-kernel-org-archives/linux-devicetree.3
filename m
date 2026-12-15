@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353368;
-	b=AZGv3c/Rflm738rexAfdWCQr/0vu+8RYGEEoAg1NgboTpyX7bXGUPUE/IDbhsazAzALW
-	 mm10NlN3Jfh1iJtwr46mDt00KvWY58XwTtOrSQqjpRuzzGrcAGBaaDT0C9/CSb+1w8Cb0
-	 vHm6QiQX72IRs7o245p5K0cdf23nfiutpf7Y1naxjtlVgryOlkpxFgWfmjGJu5zq9nEFZ
-	 QLbYrgMvAA6yDyiqFMxQopUvc4U8G4f98ImVsCOuUUsRfzbxc7fgcU0Kp6/wl0nRdpL89
-	 dT8sSS4Jk5H5ChV7OFaZv7w7pVbA8nNeKx8vljtXi7MC34LtRgwC6sl99S6CqzoT/AA==
+	t=1797353609;
+	b=l3xsHIJBouiZI3C5g7Xk7giKX/lA5+6ZVUoK5HXw9X8MEHtgj7ivfllyrbirvWUOJjz2
+	 2+n+UGHaOKzma/So/SJwLQ7+ceTXyQj4lgUBhF5TfZI/QsMMguaVemepNCM2ethJJ1WLo
+	 MLSsa2QXgZ3jdVOt6NUSD2Q/TWJrBAN0z926IZf1blxLUziNtz/0W8azF2YiuGt9+Zrgz
+	 1ilP6sCvVRVbQ1HJ21/rjas/GCMwt/S+sWYt6cLrrPaGcpg8kkSFxthE+mZytOT1DhGOr
+	 PP+m80CCiR9ATOAWEgnkj8GB5ckbxO+c9aCJj4R7H+X1VnDgciU//v/kmzUqeIkea1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353368;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=6RXwqaMoY6Kqz+zFFyqHI3RGF/old6OURPvtPGvPKxU=;
-	b=SVdTmuwPZbxMtOBCzRkQGMGTuwGfcto9J2nBBtGQJGgUyyAvj27a9XiRcgSE4ZtkRFPf
-	 7p/TifXbJoI+HbwUrRXlj2FR5mHYH4ZyCCS0Z7weekwTJYikJmpslJUP6BYteDe1dYKkZ
-	 Uvw4W1mjGefdYh3vUOy2oG7kMRJQNQUzKAps/jatKbpDFWOlZYPKCDcjj5DpxXfy2S5V3
-	 ba5Qd2fj+Az2TUexWpg1GQWfEACP5K+2OSZkOJawf6/h0f6LsOGkQvS/PA+puzAIezd2A
-	 F+jRkYyKOCAfK+jv5Yt0FAL7b9SREyeRaNMkIrUfceb1uH4RZ3fnEMIdXGiT3Ss+Z5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353609;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=y3lMiXkbggd6R+LKMKuCZxwP16h/0AsOBu66fT7c0DQ=;
+	b=B9CIod1/FbGIiBgkEVmLw2tB8u0Lgf3cl2JtoH6E5K6ai1XWVciAKCqHYcLtpLopKBev
+	 /3jX84G3TvcU/kL7lIhZiWGTlkMty4L8P6AHmHm13FTkJgOo71FtngCfj0Naw+7mle/mo
+	 KeevalR3pejHlUChet2HqbMDsjep+ZSxh2H1j3R6P1cLOfLEKQsxFg6Xm80hAaz3JnVIR
+	 Cm3C6d5DApkSfRoW//IJGyjEdmYfLzDo/4WC9LSynp7/dqxK4pYSr4OQ88gtFRUDkeHhY
+	 jQNqTUyb4ovwrKC/WvNUFsVBq62QzvTWnkWnhlOEABWH2LXayWyrBVSV1Wm1uWoE/Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouCTrSwS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD9F606A31D;
-	Tue, 15 Dec 2026 16:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18177606A31D;
+	Tue, 15 Dec 2026 16:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18177606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ouCTrSwS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36DE1F01564;
-	Tue, 15 Dec 2026 16:49:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353368;
-	bh=6RXwqaMoY6Kqz+zFFyqHI3RGF/old6OURPvtPGvPKxU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ouCTrSwSpOZAoiukPERPukd1iX0B4xdua46rdKNyWirT0Q8DhGUgywDm6BIS0vLZL
-	 YyR3LAFyqFWHz4rcTe7BykjFvoIx5R+X3jmxkYtbU0dR11+yLHcMfl3LxwnkwSq8CB
-	 7scTHkM9KkP8Cdf2KmgeDmwH55c8fYT6D4ypKoYE5ipjgdu1Ys00rr6y+MkRwWosOp
-	 4D/Oeby4/s8g5BLyhBFGEHOSRO1GmFuogTWAp1DxOulTQS+FN7RCg3yDK3hRbGrEqJ
-	 bxWdgkyb9jyCvDEGz3LM6ZRnKcK6SBBZLGyVzKG99uZc6qSCtMZKlyukukPYVqjJAo
-	 yX8klmcek5JBg==
-Date: Tue, 15 Dec 2026 16:49:23 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Jun Yan <jerrysteve1101@gmail.com>, Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG
- voltage range support
-Message-ID: <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
- <20261215141210.617139-6-jerrysteve1101@gmail.com>
- <20261215161023.2055073-3-weihong.guan@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id A505582CF8;
+	Tue, 15 Dec 2026 17:53:20 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PvgYJCYXRrRE; Tue, 15 Dec 2026 17:53:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797353600; bh=5MpZb4HvY9ZIA/eG8Jt+wfTKVI29PCQnKe2zSv7hIGA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=OH7vH9Bc80j732Uk/I8Bz+U9o8GKWTBl+2cvwWuAJ/9litbgrLjscxGYeUXiY0ueA
+	 s8pRxRANMEcpwVBNWft1s75/T2izKv1HxmjyvkcwGyWZGkr3HNkQrghnBS9Ch4bV+w
+	 yaTvcshwpYyYtYvEtd3E7Vquj9jYoIb/6X0rDFezspiIiQ0ZqsTi3L4ADReXdMEa7X
+	 MOSa6va7pKU1YDZ4Owofk4+9oh65mBbc6futtnBQQkVNv91+aPaQhejM3BopEYVQKt
+	 Uy88RXA28kFPGcOfW3jM37Nbsdt3Jq93plyAZ8P/+6O8jdHXb9NtcKVSnEi4U76R9g
+	 M2eEMypnZuzOg==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,41 +58,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="K7QZ/4KBiXbbFG03"
-Content-Disposition: inline
-In-Reply-To: <20261215161023.2055073-3-weihong.guan@gmail.com>
-X-Cookie: Slow day.  Practice crawling.
+Date: Tue, 15 Dec 2026 16:53:19 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
+ <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
+ RTL9607C tag variant
+In-Reply-To: <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+Message-ID: <18f875f55868396d0849392ec30c5b47@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hello!
+On 2026-12-14 18:13, Andrew Lunn wrote:
+> On Sun, Dec 13, 2026 at 10:47:12PM +0500, Rustam Adilov wrote:
+>> The RTL9607C family of SoCs have an embedded switch that utilizes
+>> the same Realtek CPU Tag protocol 4 with 8 bytes in size but have
+>> a bit different of a layout. And that layout is also different for
+>> TX versus RX sides and introduces new fields not seen by RTL8_4.
+>> 
+>> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
+>> share the same semantics as in RTL8_4 tag. The REASON is the same
+>> 8 bit field at byte 3 but numbering seem to be very different.
+>> 
+>> Add basic necessities for this cpu tag variant to function.
+>> 
+>> Tested-by: Taiga Ogawa <zectaiga@gmail.com>
+>> Signed-off-by: Rustam Adilov <adilov@disroot.org>
+> 
+> This has some build problems:
+> 
+>> +	if (unlikely(proto != RTL8_4_PROTOCOL_RTL9607C)) {
+> 
+> ../net/dsa/tag_rtl8_4.c:365:31: error: ‘RTL8_4_PROTOCOL_RTL9607C’ undeclared (first use in this function); did you mean ‘RTL8_4_PROTOCOL_RTL8365MB’?
 
---K7QZ/4KBiXbbFG03
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Oh yes... i found about this soon after from sashiko review. Clearly i
+shouldn't have blindly trusted myself to spot all build issues without
+compile testing it first. I spent some time yesterday trying to make
+backporting this patch series work on OpenWrt so i can actually build
+instead going back and forth with local files like it was originally.
 
-On Tue, Dec 15, 2026 at 04:10:17PM +0000, Weihong Guan wrote:
-> Hi Jun,
->=20
-> One thing from the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators
-> node, OTG never used): with nothing in Linux writing the OTG registers,
+Sorry about that :/
 
-Please include at least text from the original mail when replying.
-Doing this provides context for people reading your mail, making it much
-easier to understand what you are talking about.
+> 	Andrew
 
---K7QZ/4KBiXbbFG03
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshb5IACgkQJNaLcl1U
-h9D9rQf6A34c7ROqdDkyaDKGSVirnQ/xWh99YanQW2YyTl6ZDRESzovQnfPJOudl
-xvZHBC3C5hdcSmvMCJqIxQQND9zuuGmfxiKMyl4bUin9elVJ01PzLZ5SQen1q1zx
-c/Qk0gck3I9Gh5Aydp1c78scC9stFf8u/onO10z73lfpZXxnWpTK/eOD9m0T4LmM
-b/qtVvCsmTJybMGshRoTSujBnMXiR1+hxfTXvcuV6yS1MHF1drA6v8weUxJtZj/i
-IeR/X0fje+jNTtgNuSvI5Gwbc8tF1BIrHSu7tVMllwdcdv6QFb4LFTJK4vp40n/W
-yJSLYEA9JX7O/vsYsVhr3W14ij6rnw==
-=uNq/
------END PGP SIGNATURE-----
-
---K7QZ/4KBiXbbFG03--
+Best,
+Rustam
