@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367375;
-	b=xFAhAhtN9k2vVgjsFw3/yQYvcyWa2AtigBd4dEgrAyD1ZC7xOGb3Dk4Iz/h1aujNmgkA
-	 CpzP8KtBkwr4L/XAs8my3TPFZUc4Z51Jida5uAnMyV2uikAGlSq3JGXbX1UZQVtDrrww0
-	 uXbNSDpCOJeSeqHbL/WlUT1Z1p3wGzPXmHy/oZCBohGcmWEuVT8Uy+AMox4iAqh6Uu2le
-	 pTHYrB0Xf2O9K0D7j1aczONpqn88Hxcczh2zl1XTqHUiaeX6k7cGvRKPo/jpIdPuau93g
-	 wH9d7YoPHz+B9JlWLC7RVTLX4dN9TYDZ+m3oyW0GNq3VWnjAKFBtAdX2T7CSfneIWnw==
+	t=1797367830;
+	b=DvJbLW8u2cU3sIKKFYE+7/XfU/jq7WzZLx/fORWs99Jd0eYqkwVMl4w/fDXUKLR98tQ0
+	 +PuA51ZUB85qj3BIgSSnb9JhPGfPyUnj8YI78PWEVuH9G4rWa2Np3WEN15/ji3zc6Zw5i
+	 8QTvk7jGnYrX+lBFfsIy2XGCg3ybwHcG4zIXloTTUlBfntQjKKUg9X6Uo+Y24XyUFVVnd
+	 7K7ZEMHb9qzf/Einst+1c7WmlehfQA//C62laF97GGXyPcqtRnOuFvLjqUIb8oMu7pmde
+	 55YRgBWrWOj5TVO0Z2SX0AM6msJ41uNxZXsAyBfjZrNEs5MYqd0QlebRr7N8AfZO+Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367830;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
-	b=SlCNRz85KjMz1lfTdmF+BAgtWA/gE0t6LLVE1VpTZ1mk5biVdBJMlxo6HZ3mMFaGZOVl
-	 wS2QbvqDFBIlyKLP1pNnDtX7WsPw5cxns3nFeZCYZp9sFYZ3onHav8VlqvPpQwXZ/SIMe
-	 HZAYDGiZPHA35GOKeH8sd8DMQmxvlkqaRmr9dqiv3Frs/Gfzzw1fiyZDsOHXTUGAj+ZxK
-	 c29SD5v7jngYCmWipyGZQTJNU7apDsmxSQ6u5Gc/M0iP1CSsmqBegiefyEXVX9BeGKpmB
-	 i8Samz9rkgTqhtaYC+ODDJgZmRINVm3+SsMBQfyKCvHknDoW7SL7DS9u6NId9M3MGLA==
+	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
+	b=q8+kyyj2DN+ncf+Qtf0XxIyMwgpO3qgVl+FJMAZFpM3oBLnksBo4SmP1j8qKBH5U6Xge
+	 i53uq3sH9CSrNe4agK7O9N5Fk4Zw3ust/4DgKe+MCYkWSXOkecDJUBCdfaIrQOt6qSgPa
+	 ZzRbRmBULereoVmQQyCBKD+2oTTGha+1nstdY3EVZQ0phZBIxAg6HZM1nL88dfRozhpGz
+	 LQ4/SJLRN650PIInW24vUVn+2QPoM7las4ATQ2Jsz3DiwkTuO7KXjwAu8P4qIfmMekxs/
+	 WrAAVn2BU+lXd5Y8N/x83knxay44Q0RRQYuPx4AN4wBmtocnchFEGm58YFswvbD21AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE54606A31D;
-	Tue, 15 Dec 2026 20:42:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1F4606A31F;
+	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B041F00936;
-	Tue, 15 Dec 2026 20:42:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7146B1F01564;
+	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367375;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
+	s=k20260515; t=1797367829;
+	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X3r9rJq1AS6ggIt6STl26Ye1UesbbruV385vBvTkA5fHPwggtBAS+i2idT963V2bg
-	 qEXdEfIAdhHCn00E7ZHL05SSc6R4zp+XmQwWUAjBjaWlkb+eROCTbSUg0A120DWxG8
-	 1glT5s0QRffM+xzkKfPax3JVmywEkcm5/ebcEj+Kpnod47fAH58EpwethDISpdFikX
-	 ktVemPOj6GeW9zze5RKN7rwo8iKIj5ZL3QQdBkCSBg2OgOIFnsr42dj2P9WbGHWnBJ
-	 m31WG7/Im8laffufNYUQScz7LKT2lO4jNJ+CkWYiH64GUrPL0l4VohwZkSKThjRZJ+
-	 B8fh2Vp45aZSA==
-Date: Tue, 15 Dec 2026 14:42:53 -0600
+	b=a+aHc2uTCIPEsdqP2XtHa5tEypft5+iEoFDcO1scgDKPBMn6f4FIsBDPO/dz9Upzi
+	 YbJ828cOywDlqt4p5UMsRWNCFS9O1sE6nKMJiZxxAJ9PGaJ2FArAoR0EtQBHwRIjaL
+	 9WudY1NrsA7qF8O3ZHwe1lEYvwkgpWRUdM3rfl6taWDdxtqE9QDkOVlHiAJaElJ6YS
+	 KtuSsDLlI10l8DdlB/mitL1iUiOkOjFKFV+fFN8c5C8VVD+3QQK/5RkDHHj1j2pHRV
+	 pA0pqjhX6ZZOa8oo/tNLlGnAPnBhy90KQQ85sC6AdwXjK3bJdcGmYxpVnFT3vdOI+K
+	 6+BKKFwuNDBSg==
+Date: Tue, 15 Dec 2026 14:50:28 -0600
 From: Rob Herring <robh@kernel.org>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: PCI: Add generic PCI Endpoint Controller
-Message-ID: <20261215204253.GA1340944-robh@kernel.org>
-References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
- <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+	pavel@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+	mitltlatltl@gmail.com, andreas@kemnade.info,
+	dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Message-ID: <20261215205028.GA2963397-robh@kernel.org>
+References: <20261205005118.884885-1-lukapanio@gmail.com>
+ <20261205005118.884885-3-lukapanio@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,19 +65,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
+In-Reply-To: <20261205005118.884885-3-lukapanio@gmail.com>
 
-On Fri, Dec 04, 2026 at 07:30:47PM +0530, Manivannan Sadhasivam wrote:
-> Add a devicetree binding for PCI Endpoint Controllers that are initialised
-> by firmware or provided by an emulation such as QEMU. These controllers
-> need no clock, regulator or PHY as all resources are supposed to be
-> initialised by the firmware. So the binding only describes the
-> memory-mapped 'ctrl' region used to configure the Functions and the
-> 'outbound' region used to communicate with the Root Complex.
+On Sat, Dec 05, 2026 at 01:51:14AM +0100, Luka Panio wrote:
+> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
+> converter and 11-bit brightness control over I2C, optionally combined
+> with a PWM input.
+> 
+> Signed-off-by: Luka Panio <lukapanio@gmail.com>
+> ---
+>  .../leds/backlight/awinic,aw99703.yaml        | 118 ++++++++++++++++++
+>  MAINTAINERS                                   |   2 +
+>  2 files changed, 120 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> new file mode 100644
+> index 000000000000..a08da356542c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> @@ -0,0 +1,118 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Awinic AW99703 3-channel WLED Backlight Driver
+> +
+> +maintainers:
+> +  - Luka Panio <lukapanio@gmail.com>
+> +
+> +description:
+> +  The AW99703 is a 3-channel WLED driver with an integrated boost converter
+> +  and 11-bit brightness control over I2C, optionally combined with a PWM
+> +  input.
+> +
+> +allOf:
+> +  - $ref: common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: awinic,aw99703
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  enable-gpios:
+> +    description: GPIO connected to the HWEN pin.
+> +    maxItems: 1
+> +
+> +  vin-supply:
+> +    description: Regulator supplying the VIN pin.
+> +
+> +  label:
+> +    description:
+> +      Name of the backlight device, e.g. to tell several AW99703 on one board
+> +      apart.
 
-I agree with Sashiko here.
+Based on the name you used below, shouldn't there be a link from the 
+panel to this node and that will tell you which device is which.
 
-If a device for QEMU is what you are after, then just make a QEMU 
-endpoint device.
+> +
+> +  led-sources:
+> +    description: |
+> +      LED strings connected to the device:
+> +        0 - LED1
+> +        1 - LED2
+> +        2 - LED3
+> +    minItems: 1
+> +    maxItems: 3
 
-Rob
+       uniqueItems: true
+
+> +    items:
+> +      maximum: 2
+> +    default: [0, 1, 2]
+> +
+> +  led-max-microamp:
+> +    description:
+> +      Full-scale current of each enabled LED string. All strings share the
+> +      same setting.
+> +    minimum: 4800
+> +    maximum: 29600
+> +    multipleOf: 800
+> +    default: 20000
+> +
+> +  awinic,ovp-microvolt:
+> +    description: Boost over-voltage protection threshold.
+> +    enum: [17500000, 24000000, 31000000, 38000000, 41500000]
+> +    default: 38000000
+> +
+> +  awinic,ocp-microamp:
+> +    description: Boost over-current protection threshold.
+> +    enum: [900000, 1800000, 2700000, 3400000]
+> +    default: 2700000
+> +
+> +  awinic,sw-freq-hz:
+> +    description: Boost switching frequency.
+> +    enum: [500000, 1000000]
+> +    default: 1000000
+> +
+> +  awinic,inductor-nanohenry:
+> +    description: Value of the boost inductor fitted on the board.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    enum: [4700, 10000]
+> +    default: 4700
+> +
+> +  awinic,pwm-input:
+> +    description:
+> +      The PWM input pin is connected and its duty cycle is combined with the
+> +      brightness set over I2C.
+> +    type: boolean
+> +
+> +  default-brightness:
+> +    maximum: 2047
+> +
+> +  max-brightness:
+> +    maximum: 2047
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        backlight@36 {
+> +            compatible = "awinic,aw99703";
+> +            reg = <0x36>;
+> +            enable-gpios = <&gpio 7 GPIO_ACTIVE_HIGH>;
+> +            vin-supply = <&vreg_bl>;
+> +            label = "lcd-backlight";
+> +            led-sources = <0 1>;
+> +            led-max-microamp = <20000>;
+> +            awinic,ocp-microamp = <3400000>;
+> +            awinic,inductor-nanohenry = <10000>;
+> +        };
+> +    };
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bb36b126e531..e46fc60bc623 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -4605,7 +4605,9 @@ F:	sound/hda/codecs/side-codecs/aw88399*
+>  
+>  AWINIC AW99706 WLED BACKLIGHT DRIVER
+>  M:	Junjie Cao <junjie.cao@linux.dev>
+> +R:	Luka Panio <lukapanio@gmail.com>
+>  S:	Maintained
+> +F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+>  F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
+>  F:	drivers/video/backlight/aw99706.c
+>  
+> -- 
+> 2.55.0
+> 
