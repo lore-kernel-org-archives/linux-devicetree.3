@@ -1,66 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293302;
-	b=J5Ns7rOP8FjnNdZudcagkUuRMOJwIA6mLSQVoNrDPllOF+KpQrrvzq26yoOsqUE+AXtZ
-	 sCKBqdhrsiQGsNJZVGAAZjX0UDfBb7RWvHFmaiwB9EoqJ1rvJZ/Ea2V16A8/ZFCrDw5Gh
-	 uRSrXi5dGCwQ7UBeAgyJRsOuhUwa44yP7DMKj3xKwwe5KMPVF1T7i4Ges6gTV+PfWGZlR
-	 GMVhr+3v2BVAe6EDjf7++2woyHodEZqsfhvXV8m3aedDaBoEemURXwKleIUtUtWsHIiau
-	 mHs/O3b9npcSaWIikldqukNcB8M3QJOdHCMYGakl7CYstTLZBv7gqCoQ9wvlRvPptLQ==
+	t=1797293499;
+	b=NGId1G6YA1KJaaofraBKwyQOrHAZs8w4ofk+L/kjIpmL2vY2Z2UpCKpMmgLNt7rMkP1j
+	 IoAlRCP9CkV7/LwAV3nYOn6mtZtNo2+3AE05jQzNxxExk7283kmXmpddkmXoPZ7KzONIX
+	 qbJUwG7btLizkipZ4uD614f/dU3DRk99O2vdduwRDq9Jzf2u1yqwUpXh529HacTfYm+5J
+	 EwGibIXSndOkOHkxUFH6USBaPU67mYLkKGOP57kpmXxB/3dgedylE+sZrBriw9Ja4fKxg
+	 MUyzOZpKZVaGMmpG5e7xL3y0T3XhUB8CMmyIHvqzYp0oBTwTi+c25kBC+ofqineiyXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293302;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=;
-	b=34nnrm1yK4y4DnVa6NMw9H4wDyFBR3d+ulXfluj464566pMa2lR4E2Qw8RszsLUAxiYP
-	 5aVHSG2GjObC/PB9TZgnHC7GaBwKxzf20OJ2Shxix645jVRIT4NRNgX3LhWKUIaoMKPce
-	 1eag1sBqgVBJpKq+68/90zW7dsGXo2hjrvHiy2qi5mOve6aHqaD+lnuNJuJmgwvIZKPcM
-	 JEywk8FI+cWnNfHqZlqlXgefMpLl2RyRy7kDEs7MCxdjtorrloJXFMfhOEuq3NtYVZzAt
-	 7anHRkLGV1kFpAcbIDqw1eN1FHrk/Z2myp01IfuGOK4p7/0ITmeWjiHqSHpUcHIADpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r/GEzdiPIBTQ2ak6IjFzy2dVNzF49QK8jviha39y4vI=;
+	b=bCUB0qlxX+WIopi6D+JElz1mWque4IxbJyJt1nHFiLnBBSdz9zsEkQ+pJdxiNb9LSF2k
+	 Vkf8fTB89GwC2iFNacaZzdI8WuzbgNX5VsYhMok92P1FGv9YN2hkiDznN3rQiElR0+Ep4
+	 BYJEIRnsHQ/fBG89BbqAyXrgxfzVa2ZGOc9vuGiYfeR9t/HO2nqQ71VebamCy7RARBmAH
+	 kzfqdFuoXtN22wWkdj7f/c6WLE6OtF7hFBwBnooqAL1H/TyZlTKsDF+HVKkc0uosU15xH
+	 JBhOo1opd1fLGtQtgEexqqEhxnCUWpl/TEn5uFry16uKOG71xu/Vx/0fuS10J8gDl0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkhvn4K9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G/RaqUyH";
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDEF606A31D;
-	Tue, 15 Dec 2026 00:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4E1606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 00:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4E1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkhvn4K9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7D01F00936;
-	Tue, 15 Dec 2026 00:08:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293301;
-	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vkhvn4K9E5nYqIw4ro7bvmgQ/IVjUGA7cP7OnVJPV25i0fwTZP/jp03yJedNjSFU0
-	 GheMS6bWS/k5IaHRmUybs3i9SETBJxBfIxCw+lxqnaiBsfkrhSb3yyStiXO76I/zlS
-	 uhbvxu246GUOuwL9QDxOllTKCtKPxVZgztPZHViSgnkr7LUTZHd+0p0nyUdCkhj75R
-	 TMGKF5GrEUH+wpod/ertbyIYMaMiFea4qQbaVbComV6ji8G6hvSrloWOjiuDvS+gVp
-	 A6HWO95IdFxgtoKtUG2eUmriS33nNIKrchxQXlJkANAJuWQhu2e44OLm6c5bKYF0rZ
-	 rhYRanBlNJtDA==
-Date: Tue, 15 Dec 2026 00:08:16 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Prasanth <prasanth.padarthi10@gmail.com>
-Cc: linux-remoteproc@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600
- SSP
-Message-ID: <20261215-handclap-choking-96fa99fa0ca7@spud>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
- <20261206182304.105150-4-prasanth.padarthi10@gmail.com>
- <20261207-tweed-excretion-df315bcd8634@spud>
- <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G/RaqUyH
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-921e7e4b493so1288786d6.1
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 16:11:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797293497; x=1797898297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r/GEzdiPIBTQ2ak6IjFzy2dVNzF49QK8jviha39y4vI=;
+        b=G/RaqUyHecQVp26QPOFRQOrOmflSzC6hx2qYnzyMAF+m3I32dDOuo4I1t18rccCD4A
+         KGL4a3GwYGZ264sfc/2Z/DWobiz43VPmTpM/k0lXF4P8T0NkcAgWkua3N99GKnE732B8
+         fZ1yJesp68hV2OEWd7VJ+ojv8bT5HG3nbPIKdob3u9jrAsrJKS9qOSyjSWWxPNnaZWDD
+         RAlvwIXYbpKVKKaLXYQ23rd02tnhUTKtBvZVXJW0Ipp7qaQyYGvrzvxgX+QyBZ1EIEe6
+         D8PXYWXU3MyIUmA7v2z3GikzzhZzI8TFkk9bgaH6rRb5viB74UOvEzluIwCRPCfA3rEm
+         ruYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797293497; x=1797898297;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r/GEzdiPIBTQ2ak6IjFzy2dVNzF49QK8jviha39y4vI=;
+        b=h4Noqf3Avz2TWWdmv0RvOVk8F/z5CTdnCPM6TL9A/ej/ebzsDLHLUxNT7ESDvQ1O1T
+         5z2pTcBxwWghD1xZRt0tmtZH62R5/l+E9rmRRijdGIzoCnH+vzhDhqLT83BYG270p/mY
+         gg9dllMd64sYOlXITK6Z8Eh8q4Xgwme2fJXedIhMTNb0M+Gmh1aONUQ1/QT4axIFK0FY
+         at64zNPoYO4eV03tB1MVqsgXaOSDiN0N54KaYjMY1/tDDzCGTi3QFdDGyYA/zn7Q1yFN
+         aKEBu1cINiJDIkZfhF82ujefuQvHyahuvB5E/URjpOFbuWEKkfXv5EghlfQhnoqAN0xS
+         WwtA==
+X-Forwarded-Encrypted: i=1; AL+hErG9Bj7BPMHjt6w48twBN7abR/bhKZB3vGudNFKc11yBu7uLFXD8NIAFgHxCZPoYPatILcUdFC/zun5I@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXHfEuSsZ5uWGyFJNQgG8JUcbUbI8oYwtxl95jcEUwd9R3BKxS
+	jC5Rmm3EYCmu0a2SBytfvhqoOcQe4ldifAJDIJ0R1XIrufTHzAessvYx
+X-Gm-Gg: AZFdTZfmKNJ7yrn5bgeCSQiqqY7cbWJmulEZZeRIwb51M6NCt7uiV/bzUGy4jZYGLHg
+	7RGHD0jOnVXDCx4Oeod12yhjnsgCYTinO7t2HwUoQYEGsg1ECjWXaxkCM+HZiQKXQo3/lQXgpqC
+	HuOxckF4ecc/Gj3aOnSvPg3fbJMieEdV4AU4IJWPKnd1d+f05j5/vA4exCP0qy8mfIh7ABRFh27
+	CuqRpyDW5XZWcSv7DOO9Bn9BVevkOvI/LxLihp4Fpgt68MawIYO2dMkVVvpyUJBTbMxoqCmgbLA
+	3jt3UVzFiBExjqe6jgstc2j4/QaHMbUgMt9QubBdINLvJH6e2AqkIIGUVYTfc9s9fkWry+2u6Cq
+	VpoHl8V7149iTWoI/ak/be+uyaLX6ycebfdct9ZuvUTIQ+SluRl+kJdZnexT7/HnAvVe9zCwT/9
+	Dr0rHefXMvT9uIR5wj1bi1GpAsm9uYS83C5WiZRi13dUpbsaBwmqSFVGf8kPZIVpIo/uNT4AM2k
+	nVd+Qig5OlAimplk/GvvSENfXdF2L1Ur6IxBYS6hNJi5OGyc7/sTCqTgiLNEzipZgXB6ykGA82D
+	67Hcgw/k/BHuNN9CjgF1BG3MPv9k591mIgKNQ1o+LwpBNVh5NuCEFTbicW/wmlcfPvc3mftboej
+	lEHRuZi0/DtPiifZHiOFI1l1mrqMCRFNpSiGi8x3uDdMa4ARjH8CMBTwldrJKTyOdwnDZtpfZRu
+	8gdWHuXD9kN8ZbmdsXyC8=
+X-Received: by 2002:a05:6214:5981:b0:921:2ac0:980f with SMTP id 6a1803df08f44-923fc1ab1bdmr153967316d6.55.1797293497245;
+        Mon, 14 Dec 2026 16:11:37 -0800 (PST)
+Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924235fbfd9sm3928086d6.27.2026.12.14.16.11.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 16:11:36 -0800 (PST)
+Message-ID: <f3924779-0693-4396-bed4-af6a0f85a2aa@gmail.com>
+Date: Mon, 14 Dec 2026 19:11:35 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,113 +94,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="jPCR+Rzp0b1P0apx"
-Content-Disposition: inline
-In-Reply-To: <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] iio: accel: add a driver for the Bosch BMA530 and
+ BMA580
+To: Siratul Islam <siratul.islam@linux.dev>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261213-b4-bma530-v1-0-4fc743693cef@gmail.com>
+ <20261213-b4-bma530-v1-2-4fc743693cef@gmail.com>
+ <179723614277.1816.13837966147431726003.b4-review@b4>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <179723614277.1816.13837966147431726003.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---jPCR+Rzp0b1P0apx
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Sirat,
 
-On Sun, Dec 13, 2026 at 06:22:37PM +0530, Prasanth wrote:
+Thank you for your detailed review comments. I will prepare a v2
+addressing your comments.
 
->=20
-> On Tue, Dec 8, 2026 at 12:27=E2=80=AFAM Conor Dooley <conor@kernel.org> w=
-rote:
-> >
-> > On Sun, Dec 06, 2026 at 11:53:01PM +0530, Prasanth Kumar Padarthi wrote:
-> > > Describe the SCU and reserved DDR resources required by the AST2600
-> > > Secondary Service Processor. Keep the lab firmware layout and window
-> > > size policy out of the binding.
-> > >
-> > > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> > > ---
-> > >  .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++=
-++
-> > >  1 file changed, 35 insertions(+)
-> > >  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspe=
-ed,ast2600-ssp.yaml
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast2=
-600-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-=
-ssp.yaml
-> > > new file mode 100644
-> > > index 000000000000..abc9496f022e
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp=
-=2Eyaml
-> > > @@ -0,0 +1,35 @@
-> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > > +%YAML 1.2
-> > > +---
-> > > +$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yam=
-l#
-> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > > +
-> > > +title: ASPEED AST2600 Secondary Service Processor
-> > > +
-> > > +maintainers:
-> > > +  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> > > +
-> > > +description:
-> > > +  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
-> > > +  system control unit controls the core and configures its DDR windo=
-w.
-> > > +
-> > > +properties:
-> > > +  compatible:
-> > > +    const: aspeed,ast2600-ssp
-> > > +
-> > > +  aspeed,scu:
-> > > +    $ref: /schemas/types.yaml#/definitions/phandle
-> > > +    description: Phandle to the AST2600 system control unit.
-> >
-> > This is listed as required, but has no user? Something is off there.
+On 12/14/26 3:15 AM, Siratul Islam wrote:
+[...]
+> Add datahseet links here preferably with "Datasheet: " tag.
 
-> You're right. The RFC driver doesn't use aspeed,scu to control the
-> SSP. I included it for the planned reset and DDR-window setup, which
-> is still gated on confirming when outstanding SSP DDR transactions
-> have completed or been canceled. I'll defer the required property
-> until the driver uses it for that sequence.
+Thanks, here and throughout I will add Datasheet:
+and annotate the magic sleep numbers as necessary. I took a look at
+recent drivers and was not sure of the rules of how much to annotate
+the sources of the numbers or behaviors. Happy to address any feedback
+in v2.
 
-Firstly, please don't top-post.
+[...]
+>> +static const struct regmap_config bma530_regmap_config = {
+>> +	.reg_bits = 8,
+>> +	.val_bits = 8,
+>> +	.max_register = BMA530_REG_CMD,
+> No caching?
 
-Secondly, this is fine to keep if there is a user and as required if it
-is always present. It's actually preferred to be as complete as
-possible.
+The driver is direct-read right now so it would save a few config
+reads but not the sampling I/O. For this reason I did not implement
+caching in v2 for simplicity, but happy to add.
 
-That said, if this scu controls the SSP, does that mean linux also
-should control the clocks etc of this device?
+[...]
+>> +	case BMA530_CHIP_ID_XT2575:
+>> +	case BMA530_CHIP_ID:
+>> +		indio_dev->name = "bma530";
+>> +		break;
+>> +	case BMA580_CHIP_ID:
+>> +		indio_dev->name = "bma580";
+>> +		break;
+>> +	default:
+>> +		return dev_err_probe(dev, -ENODEV,
+>> +				     "unexpected chip ID 0x%02x\n", val);
+> Don't fail here. Since the register mapping is the same, we don't need
+> to confirm which one it is. Just continue with a dev_info().
+> Or you cant just use client->name.
 
-> >
-> > > +
-> > > +  memory-region:
-> > > +    maxItems: 1
-> > > +    description:
-> > > +      Dedicated no-map DDR reservation for firmware and data. The DDR
-> > > +      base must be aligned to 1 MiB.
-> > > +
-> > > +required:
-> > > +  - compatible
-> > > +  - aspeed,scu
-> > > +  - memory-region
-> > > +
-> > > +additionalProperties: false
-> > > --
-> > > 2.47.3
-> > >
+Thank you, now using client->name, and changed to dev_info().
+This allows for the XT2575 specific 0xc0 to be removed from the
+driver as well since it is tolerated. I don't know why that tablet
+has 0xc0 for the sensor. Elaborated on why it's a BMA530 in the 
+cover letter.
 
---jPCR+Rzp0b1P0apx
-Content-Type: application/pgp-signature; name=signature.asc
+[...]
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCE8AAKCRB4tDGHoIJi
-0uCIAP0SKLKa25isFE/BEw0sEkr/kOy2zW/lqEqNIgf6NUaQiAEAi8s3htuMcpja
-NL82iIE9NpCPY8Egs5RU8dRJit4fzQw=
-=/CXk
------END PGP SIGNATURE-----
-
---jPCR+Rzp0b1P0apx--
+Best,
+Haipeng
