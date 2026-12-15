@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328241;
-	b=1skC0R5Z9LfA2B04OSmiY0GG5a286UOn/2M2pp7VuxnXHImzfhVqddWG82l3SkPYQCGc
-	 E/Bq01eXDGQs64fTukEuKnCMatDgWH8hZFzqrcBF6nljB2od395IObUO0cAePsep722Qv
-	 /Nyn8CxBYfotocyVb1z1cq94qpf8ewCcffWAWPxb4Q4DO1RykSwkIN+/TlFW2u/ypfMBX
-	 aL1RfA1v/rTocUtpOF11n0zxZxmzbu2/1N/x9kEDygG1GxFEZBu/kZbExA96jfw0n2Pvm
-	 puCExx7WH+K1aHXl3TBxGxCjgofY7Eq77PK3haU3OnQj6BENT0TRYXjMTOjUCRdb36A==
+	t=1797328243;
+	b=JJdmJjc9wSM3Ptts+byH41WZe91CBWESOQlGom1x5CaIUM5Xy79IEifNbTXjgOFCnyC7
+	 d8byflghOA+IK3HPov+qFu4232m3qcBdh0Z2gmgenfZDUG8zM2dux1QvOCZoyHGL53qaG
+	 ZGE8D0B6hxxItTJRs0OG4oOyOWAFhEWLUWj44UeoWe58til7Mc0uLuVQCgW44ml7exmdJ
+	 wI3LnSJlyp7Pg0Xuwb03sGbMEnZkAdirDJFVV9h8K9/jJ765d5mWHvLQoNKlhevWcYpyP
+	 mBWCtZsPuY3bJZjgQD5uFhHUGCle3v+oPVT47dI2gyS4+7qi1dJG27RYdvRFnNqb+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328243;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=XgJ14QYmEjlwe7cRqr9aIquCB4Q5W0QhHu2a4wnibxo=;
-	b=t36yU2xfCBTSIsB9Ds3bzDIUt/aQFephPmqgVHHTGABJ2h3JVQPD6c1TPrry9qItKgWt
-	 RWpT69fZlEZ10S5K8XSBdotRYWQIWCOC2itebHk7fGkprRli2lel7WLmxkY6h9tRjkdMt
-	 Hyyl57CBeVgPuafTEgfFRZDgFZuwNB1isFW3V/C2vr0aQ4N7z5I+wEp16uBUgWpIArfD3
-	 BtzwopE/zv07kM5fq9cnYle77pm1zTDRMbpprt3ACvvZ8uNL0tTujKsAAkt1nbxdhjMrY
-	 14lu3wOcNF1JBcbL2KtvJlXnvBJueslLASLSpzDtH9Jhk/V4b2qbcS13ki4qyoSQPeg==
+	bh=0UCEZMhqqaSghA9x3YYE8XpJV2igsp2W2yWZzYCBEjU=;
+	b=PdLNsD6ecMUGFqCMBRMYls7+YXA50BL9JMHYPEQXHu5WItDPcxa/cMd9HAb3foUNkjka
+	 NrR2uDBQ1iw7vCVEJSaEWR8k/6EMBiQKXEW1LnpNeZySNiiNfOPqOa8u+/33KIQq2W4wr
+	 uJtktYPdfnzd/AiCE0gDiSa8QyVmuvEIdUeMqI+VnjH4ieZFhs6AY3eLQI8qLvEsJGX0t
+	 +LJgL9tO9zKm7KaMNaAA2342eIGj3QTJ3YFY1YmyW5etmWjfaIH6RBTW/4tXrVj8EPo5a
+	 ThCKEsoF+3OaiqLH0HxngxAg+OV3zHHDpiq4KowlB6PMz3dimwDjSo4xYAwy3j6wpBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JRvq9qZa;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hxt6SNY8;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E43606A683
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49E43606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367B4606A68F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367B4606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JRvq9qZa
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hxt6SNY8
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0461B4E419C6;
-	Tue, 15 Dec 2026 09:50:40 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 11CA94E419C6;
+	Tue, 15 Dec 2026 09:50:42 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C596160080;
-	Tue, 15 Dec 2026 09:50:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 668E0103C1CB5;
-	Tue, 15 Dec 2026 10:50:36 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D25A960080;
+	Tue, 15 Dec 2026 09:50:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2B9A103C0FED;
+	Tue, 15 Dec 2026 10:50:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797328238; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797328240; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=XgJ14QYmEjlwe7cRqr9aIquCB4Q5W0QhHu2a4wnibxo=;
-	b=JRvq9qZaETgmTucv0LCLurukT5KD6gRo1LfgAbV6KuB0wsULZJc/LOU7WPWWmcuJCaHwPc
-	bEK26EHYqbK9zg8xRUaIwb+lA14V+XkBFMJvHA54ppFUoMNgXpNRmWk4RxoLxATmAoCJjh
-	uS4URPdmJuNeATBQuDiGBHf6vPkt+0uZB/7v4TP4c1+v4GLBp5Jc7uHdALZxkNW0wPgVdP
-	VaZq9lM7dr7q4zTuZYJPTXZUtr+hapyKrJ39LQVTC7eef6W0aiN+r3AdsSKRO3NhHi8PTq
-	/tbpL9BpEufVPt1Q0fEgbUFne2qmoxjiRFBULPiQyNXviO70xiiuF8wc0GU77g==
+	bh=0UCEZMhqqaSghA9x3YYE8XpJV2igsp2W2yWZzYCBEjU=;
+	b=hxt6SNY8i/CYMuqWrqltCVH8qr9Y/2hFgZ1lVxFLBODNGLnFjcCWlVqL2pK+R4q9pxhVZS
+	IPZQWbceRLLQM605h31CexIkB8HtZ+xXbgjK/j2CFbq7s59mP9pMXkSJiJoaSU3s5zs/1n
+	5LvuVQpgmuPwzbiNPp/AbgM8v6yhEwgu6KborOjxa/NrWrR0Y2IZTqphUJgpzctGRVszfn
+	mQFJ+UgpAaiwRRPAU/8MC+SPWaySnPNoAOdnNDA8WFaJBA7PlLE0mZaEb4pJ1JkTFzpO0L
+	S+yQeppilggERL71LBQWnQXfdx1zkXgcRcIj4wLqZBzqZG8G6Otz+78hw30p8w==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Tue, 15 Dec 2026 10:50:03 +0100
-Subject: [PATCH net-next v3 08/10] net: pse-pd: tps23881: Use fsleep
- instead of mdelay
+Date: Tue, 15 Dec 2026 10:50:04 +0100
+Subject: [PATCH net-next v3 09/10] net: pse-pd: tps23881: Add reset assert
+ action on unregister
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat_tps23861-v3-8-a6c9edeaf9e8@bootlin.com>
+Message-Id: <20261215-feat_tps23861-v3-9-a6c9edeaf9e8@bootlin.com>
 References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 In-Reply-To: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -83,47 +83,49 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-The code does not run in atomic context, so busy-waiting with mdelay()
-is unnecessary. Use fsleep() instead, which sleeps for the requested
-time instead of wasting CPU cycles.
+In preparation for adding support for the TPS23881 power supplies, add
+an action that asserts the reset on unregister. The reset must be
+asserted to turn off the PIs before powering off the controller, to
+avoid possible back-powering.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/net/pse-pd/tps23881.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+
+Changes in v3:
+- New patch
+---
+ drivers/net/pse-pd/tps23881.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 9b9441736a317..4fb8f72ba49c5 100644
+index 4fb8f72ba49c5..1b868e9aa3be3 100644
 --- a/drivers/net/pse-pd/tps23881.c
 +++ b/drivers/net/pse-pd/tps23881.c
-@@ -260,7 +260,7 @@ static int tps23881_pi_disable(struct pse_controller_dev *pcdev, int id)
- 	 * configured again. According to the datasheet "It may take upwards
- 	 * of 5ms after PWOFFn command for all register values to be updated"
- 	 */
--	mdelay(5);
-+	fsleep(5000);
- 
- 	/* Disable DC disconnect*/
- 	chan = priv->port[id].chan[0];
-@@ -1002,7 +1002,7 @@ static int tps23881_pi_get_pw_req(struct pse_controller_dev *pcdev, int id)
- 
- 	/* For a 4-pair the classification need 5ms to be completed */
- 	if (priv->port[id].is_4p)
--		mdelay(5);
-+		fsleep(5000);
- 
- 	chan = priv->port[id].chan[0];
- 	reg = TPS23881_REG_DISC + (chan % 4);
-@@ -1141,7 +1141,7 @@ static int tps23881_flash_sram_fw(struct i2c_client *client,
- 	if (ret)
- 		return ret;
- 
--	mdelay(12);
-+	fsleep(12000);
- 
- 	return 0;
+@@ -1440,6 +1440,13 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
+ 	return devm_pse_irq_helper(&priv->pcdev, irq, 0, &irq_desc);
  }
+ 
++static void tps23881_reset_assert(void *data)
++{
++	struct gpio_desc *reset = data;
++
++	gpiod_set_value_cansleep(reset, 1);
++}
++
+ static int tps23881_i2c_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+@@ -1470,6 +1477,10 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+ 		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+ 		usleep_range(5, 10);
+ 		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
++		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
++					       reset);
++		if (ret)
++			return ret;
+ 
+ 		/* TPS23880 datasheet indicates the minimum time after power on reset
+ 		 * should be 20ms, but the document describing how to load SRAM ("How
 
 -- 
 2.43.0
