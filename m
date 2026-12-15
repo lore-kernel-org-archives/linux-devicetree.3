@@ -1,56 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343169;
-	b=OKv36cknEob/PTflejAm1/Y8CX2GBZXrH9YQBvVTZDmL5vxlR+nkwuRIGUVKfP9CAvIo
-	 OhZpDetskEQzl3U5wzMLsYxfk11vcaip76zYiET2hDqvhEogwF9vxr1BtPNUy4CEa9n8c
-	 FtwsusvVO4V8saRPnlPnROhEotcFCewWTwxQhDEXKQN99gtXIW5BNm2STlPxNq+pf2Szq
-	 WGu+/+jjh4HfKkRbFvZYZwa5iPuGgWF3F1a/nFT3i2e4ha6/uIK+lSCE2UmBCL0o/34Ir
-	 7upebpa0ToGNbLbxkzprknZnigAm8dLx8rwX8wmoYis6vhzY0+ka555g75sKzX3Pc6g==
+	t=1797343171;
+	b=cFM4aO9eqcsZ+AZxrzU9+ZwUeOtcEZMrO70vJ409EHEoQULePTGOE/SYzyv2+4dLpun2
+	 oOgdAiOmfoK/3AWfPLJOTeNjgv4IbFNPOv2ue3YesIYOzDz9bwzj8SJWC7+4aqDMvbGb5
+	 ToSw6prCJUx6+tLbH42zYKSx6kRvX3xpWwYAE4zmwF8RH4ZYsXe9rGAGgUwqA0Vpz8ZvX
+	 /C0N+3WmA2BX8uosSQhcwh74DYPBM2qgmVd80YzTXAt9ir/5LhWRClenl0vLo4AYS1EyV
+	 zaH3Dkhw5dB/1QPm+BT7Ibn0uVZOCQdEec12psCt1lW3GomZZuR/kyFEA+0rdC1ZcGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343169;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fJyR75MLJHNXCR/p+mwG4q+DeCmxHuADYElxIDuLn2I=;
-	b=fwXPRKboNXitSl8OmzX8hJd7F78fQnwqUeZF/ZGpwcK1g77zQBoz4GpT4l1hV2svvw9X
-	 coC8xhNq1+0Mgev2YwXvveAQLZmAf64qb94v6LtlBM/fTMFj53JuP0+7IFMAoZmaW5ZDA
-	 8bdLOHMYc3UkbNskeP+Xbyxv/JW6qB0QhTIHEfoY4Q0N8tsOwHBVC3pFOEOiPWTDzMZWP
-	 YB/qO/CsSlwY3AdAydaEKIOGUe0AnLIksaOQ3X+n2A80KJRhrfWAEM8wzpXO3cJQkXxPO
-	 6RUKJVqImgKDRO9yS1YKLXoCUHlrhYhLHpYQ9w6gAMOYxHoOgDT0fm9MV5KEEbrBqfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343171;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=laKJ6aa4XmzdyIq6PjlVu67HSXWflOvfQSYcaUjuBUw=;
+	b=txHWdHKRf3z1/Rm0NUNjThypXw1xy7z6iaceAH5FoQ4uTLxaGYlSG+J27OfqnmESHYZ7
+	 gM3KeT2H933+KHZ/KLTAV033ecdPrFVg2TR3W2x4PJ4lnNiv4bS96WT5hfmIGR7iFsHjt
+	 LrQHhXkElbpWmABGBEuqVrkpkm3pJdt90JM+sTt93GqPZ3+ojZdUJuhdkbU3oSIItM1Ff
+	 789iNAThAnu3sfoRmk6ddp5Qk998m6SrjzT05qt2UQjpmJ8CpJC3429w/RJCnTlMmPVGS
+	 dOWC08Z3bOfJRTvwl1PuVFjeGhxQyj3UhNUYD1mNKIImmTxAIVR+TJdSWOxAxFlqayw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1WDtxc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jqZIQ7Aj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TRATiAkZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34079606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E2B606A33B
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E2B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gf1WDtxc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E671F0156B;
-	Tue, 15 Dec 2026 13:59:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343168;
-	bh=fJyR75MLJHNXCR/p+mwG4q+DeCmxHuADYElxIDuLn2I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Gf1WDtxc8hjpcfZ9MQMd5tC7OazhNkW46Lf7LexSCSyLdMMZi+U3IkC3qVcy5GJhp
-	 fhF0EEHQQ6NkzKKkoID4ZuIcF1YMn848Dex6eipXG7l07aA3JGdAqvKwrpDh+cM/rB
-	 ZT2sgUlRQ15+Qq5dQo1osjGed7x4Y/nUj1cD8F/SSKjc52UnUWszm6D5aMRgvr9W5c
-	 5XrjIFR3eUpjQRKaeEkMqOu61+0ZniX7hlF5s96Hi+cQ67SxqsCam65Bp56bvxqcJ8
-	 4hS8+uLPcI1kHcATU2lsYp6bz8+wpM7h9+hb0vRA/x8YYeZ6Tmya5N2q3P1J03vhIv
-	 C0CO+WDI2DdIQ==
-Message-ID: <sashiko-outbox-270738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 21/23] media: mali-c720: Add parameters video node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-21-b8bde344bd84@arm.com>
-References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
- <20261215-b4-initial-upstream-candidate-v2-21-b8bde344bd84@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jqZIQ7Aj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TRATiAkZ
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1WFH065301
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:59:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	laKJ6aa4XmzdyIq6PjlVu67HSXWflOvfQSYcaUjuBUw=; b=jqZIQ7AjOQLaone5
+	gHoyR+tSej/NC07FoHgw5h6PxahVtEAabj7pY2SggHMb0lTET23DIAFEazP4km6y
+	9Zndhxk0PAqndGLH37ISHbLc8ancD/1Zyox4fDdnxLIVEwgJhMU9yLPjuw+5oNHB
+	UqIicMedWppauna+XNIDKFLSRLsm/S8u6ctsT3V9g51Q6RtMe+2DYlEFz6wu4jZL
+	oDlt6T7C1WWac7SPwNe2V8AzynsxNWEbhKhRAyf3ZP9LWJ21RI0bBQrPgnJhdiLz
+	HapJBvQcrCVYfGxUWiH+3M8Bi+iNPl9B9qCmU+pZIl3ieIgOsgjrQzn+B0qzKaOq
+	Bg/S1Q==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd52m18-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:59:29 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso721253a91.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 05:59:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797343169; x=1797947969; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=laKJ6aa4XmzdyIq6PjlVu67HSXWflOvfQSYcaUjuBUw=;
+        b=TRATiAkZMKl5E7E5w2pwaRSUBzF4fx/I+Qwe3f4Loi9NBRabpL7cI4WNpnr+U2q7jU
+         UWy3o++AnREP7O191pLlQ6MXy1NyvR2f083o3pbF/n696Uo7GeJqB4GWX4fKarK8xDtv
+         BQ68zOe4RzbNS0/APGyVFAUlTbNIpobys6CGl2z3N9fMElw8MLs+AqGNL+eeLkphqhjB
+         NQyfKuZbXYJUgibGODyXqNERX3OnN8J04M/yMTxi33iYCa5FgHVXvrzqWkeSvrHCwdIA
+         Jcqoju8FpJ4Fs4Q553lL3fcDCTih7aZb3t38AfzdYCDZBC9KYq2+zxm/XKSo5PJZG8Sh
+         AmTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797343169; x=1797947969;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=laKJ6aa4XmzdyIq6PjlVu67HSXWflOvfQSYcaUjuBUw=;
+        b=qIc6wttZbXUvf29ZnetnPfuk4mMuQ6OjHVNtQNLyZqsLQrwkHXYTecfVXFL/7wwU5R
+         MeXgNRs0BVZiMUHXR38phaUADrsZBWjKC+169gJLT52cHvsdR9N/Jn+4DtwO6fM8ngxS
+         G1xKLYeUAmJN492Bg2xhmle4vUCxSQVlCcle/2MgX2tMmK/nrOt1oj0Q9+qBrt6CYh0e
+         OQdDSW+zkz6Qlvbcywy8TNgye83O0sfhk9sIUdcFHtoFhV+MnPPBsXJYjHl7wCcqNWq0
+         uQc3u1/118aDnDvJBMMALo1PfyvK5uVNV2hP6IYQCA4h/XWtfOzsDGpY55sfkuQSc8rQ
+         m6xA==
+X-Forwarded-Encrypted: i=1; AL+hErFY1WH9nvV3DLnhOvlvWNTS+GC+NT8Vq0YLWwwj4kdnslRMUgFRybpRIz6pSdPryq6lQicMS1T/FuIu@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOGJ3+Pj5NWw34bMMu9r2zHFgSUomm+sTtB8jjmikSmGP+2aCX
+	QTsAW0TIvOsMo7TgDXI2xL6RDdEV0qdSzjgSyR+ZkCsnuDDPIdCK/P4t526hzf0C8sXIa3bdDRA
+	NJbQnjFXtwjTPdKIHJs87pSF7VbFZVJsBkvp8vheC6CqWmPpBKRTL6LftW69qGDCs
+X-Gm-Gg: AZFdTZckPYt2OsqVwuBXNU6N7+U94HiqaQNOip0kElu+vTAE1pamscXUWmbiGFBziiS
+	NWtPoxR8IXzplAs77ftAeUWbzCKv9OBoNOGu7WQBkHv9TJrMDcPHhlPRM0NNCycBHrMyfwTXCXc
+	iqBfAsaOCqaQlF30DDwO/e2NEbXCZ50VTQufCmbL49ZpdGV15m6rFW3JdTMHhJk8r2TCAeOssrz
+	xz7L8kD45WCh1Grqgk3erJOS9fBnyQJ5WVP2Pat3qlDgwILV995z95icLqzWSi250szjHt5fZ9N
+	LsahFrQKNFTi4I74YNj9s9HHIrqCDAoQ9vTGybxOBqXtoxqm2y2yu0zEadzmBmQginj+o5dqpK3
+	W2EUtOp+V28jeho02dfOgodqRDVqmHuQyW8thk6nOJHcvauOogejbShNju04gQlWY82ijVkMxEw
+	Xeiw6A/zgzAYpd
+X-Received: by 2002:a17:90b:1a8b:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b93147a244mr2258322a91.21.1797343168694;
+        Tue, 15 Dec 2026 05:59:28 -0800 (PST)
+X-Received: by 2002:a17:90b:1a8b:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b93147a244mr2258307a91.21.1797343168212;
+        Tue, 15 Dec 2026 05:59:28 -0800 (PST)
+Received: from hu-kamalw-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbe5esm4318857a91.16.2026.12.15.05.59.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:59:27 -0800 (PST)
+From: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 19:28:45 +0530
+Subject: [PATCH v7 4/7] regulator: pm8008: Add mode voting support for
+ PM8010
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,230 +117,249 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:59:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-pm8010_i2c_support-v7-4-928aeadb71e7@oss.qualcomm.com>
+References: <20261215-pm8010_i2c_support-v7-0-928aeadb71e7@oss.qualcomm.com>
+In-Reply-To: <20261215-pm8010_i2c_support-v7-0-928aeadb71e7@oss.qualcomm.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797343143; l=6726;
+ i=kamal.wadhwa@oss.qualcomm.com; s=20260406; h=from:subject:message-id;
+ bh=SMniNFimxAsKvnn7/y7haIDCh6vkcbMd9IGiKZYuJrw=;
+ b=r+UI/CHI61ddFwqJVQKDJToz931k9+748KWx0OloDrSUVLe+dRTzk2tSceYfznhOCVXUUl7bo
+ H5mdDmQxm9GBC2ZfenRgNWOmPM6+i2rUbMgymP4FODT8gLUq2GSVwLI
+X-Developer-Key: i=kamal.wadhwa@oss.qualcomm.com; a=ed25519;
+ pk=ylH1NxUZkBpYsmww89g6zVxpS0q8qthtzcORkYxn/Ag=
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b2147c1 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=hgPl9QUGtXEYX2-Y5igA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfXy5TtKJFCAaQX
+ 8aNxhQLSs9MD6No2LnzAsWnJB7G97A/LpxLHHTMORakgwLv850Fw/Dd2tgg5HdC0J2u5G5eieSa
+ MEI2hLRfH7P3lNQktyzSSOSpXJk3bjmdrKQPiyaNgpCQBpqQ4K8Ei0bjs7pqkIv/dZCKx/8Z5cT
+ S8P8TM95TYWYqShYzj0HcBliw/gQBXFlMY/qadFKNFlJ9e/PzCv2aavTfb2B1WSjuDR5GgFfkc3
+ d1UVAr0WizghUvSaSqYoutU/PHcn2ny6AmZrVoY4rO1d09sIYhv4Pv4nOE+05+dSMHskHnbVP+N
+ ywE9mAkT/AAKIFNgD540aQooK0QaqfbMgp35srU95I8pjuBJ0beKxMKGKvaKo8fvAydN9hytWWU
+ 94OQXSgN0QXcRCWSvF7beJ9nVuY96fMdpwrixUUt8pji816RTWTR8sXQwzWmA9RFWI5859cYubt
+ 7yc+4YAERg2umLBUxBQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfXz+iprTsioruW
+ hFxQWFKms6H4v8BoBbskNmH4gOH6FHNId0kNsecj2qXN9MVkhoyTAAAwmQHndDiA2reSH+xHIrt
+ wFBzNlzWxOJvepiyxujag0RAi7OfGpk=
+X-Proofpoint-ORIG-GUID: 0BaWPTZXITq2sd8tITkR3UhP-TTWAjVg
+X-Proofpoint-GUID: 0BaWPTZXITq2sd8tITkR3UhP-TTWAjVg
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150055
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] media: mali-c720: unvalidated reserved fields, updated_mask
-  bits, and flags
-- [Medium] media: mali-c720: unlocked read of vb2_queue uses_requests
-  bitfield
-- [Medium] media: mali-c720: unmasked 8-bit zone weights written to
-  4-bit HW fields
-- [Medium] media: mali-c720: unmasked 32-bit decompander LUT written to
-  24/25-bit regs
-- [Low] media: mali-c720: mixing guard(mutex) and goto in params
-  start_streaming
---
+From: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
 
-commit 6012bb9cc37b8ba6bbf2c2f58e712a7305973ccb
-Author: Anthony McGivern <Anthony.McGivern@arm.com>
+Implement set_mode/get_mode/get_optimum_mode support for PM8010 LDOs
+using the mode control register (LDO_MODE_CTL1_REG) to allow clients
+to vote for LDO modes. Mode voting is supported for L1 and L2 alone of
+PM8010 LDOs and not supported for any of the PM8008 LDOs.
 
-media: mali-c720: Add parameters video node
+Signed-off-by: Dhruvin Rajpura <drajpura@qti.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Co-developed-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
+---
+ drivers/regulator/qcom-pm8008-regulator.c | 105 ++++++++++++++++++++++++++++--
+ 1 file changed, 101 insertions(+), 4 deletions(-)
 
-This commit adds the metadata output video node for submitting Mali-C720
-ISP parameter blocks, validates and copies queued parameter buffers into
-scratch memory, and applies them to the context register image for CDMA.
+diff --git a/drivers/regulator/qcom-pm8008-regulator.c b/drivers/regulator/qcom-pm8008-regulator.c
+index 0ea4ac016dc2..027d8dad5c06 100644
+--- a/drivers/regulator/qcom-pm8008-regulator.c
++++ b/drivers/regulator/qcom-pm8008-regulator.c
+@@ -17,6 +17,8 @@
+ 
+ #include <asm/byteorder.h>
+ 
++#include <dt-bindings/regulator/qcom,pm8008-regulator.h>
++
+ #define DEFAULT_VOLTAGE_STEPPER_RATE	38400
+ 
+ #define LDO_STEPPER_CTL_REG		0x3b
+@@ -24,6 +26,13 @@
+ 
+ #define LDO_VSET_LB_REG			0x40
+ 
++#define LDO_MODE_CTL1_REG		0x45
++#define MODE_PRIMARY_MASK		GENMASK(2, 0)
++#define LDO_MODE_NPM			7
++#define LDO_MODE_LPM			4
++
++#define MODE_CHANGE_UNSUPPORTED		0
++
+ #define LDO_ENABLE_REG			0x46
+ #define ENABLE_BIT			BIT(7)
+ 
+@@ -31,6 +40,7 @@ struct pm8008_regulator {
+ 	struct regmap		*regmap;
+ 	struct regulator_desc	desc;
+ 	unsigned int		base;
++	int			hpm_min_load_uA;
+ };
+ 
+ struct pm8008_regulator_data {
+@@ -40,6 +50,7 @@ struct pm8008_regulator_data {
+ 	int				min_dropout_uV;
+ 	const struct linear_range	*voltage_range;
+ 	int				n_linear_ranges;
++	int				hpm_min_load_uA;
+ };
+ 
+ struct pm8008_match_data {
+@@ -71,8 +82,12 @@ static const struct linear_range pm8010_pldo_lv_ranges[] = {
+ 	REGULATOR_LINEAR_RANGE(3312000, 31, 31, 0),
+ };
+ 
+-#define PM8008_REGULATOR(_name, _supply, _base, _dropout, _range)	\
+-	{ _name, _supply, _base, _dropout, _range, ARRAY_SIZE(_range) }
++#define PM8008_REGULATOR(_name, _supply, _base, _dropout, _range)    \
++	{ _name, _supply, _base, _dropout, _range, ARRAY_SIZE(_range), \
++	  MODE_CHANGE_UNSUPPORTED }
++
++#define PM8010_REGULATOR(_name, _supply, _base, _dropout, _range, _min_load)    \
++	{ _name, _supply, _base, _dropout, _range, ARRAY_SIZE(_range), _min_load }
+ 
+ static const struct pm8008_regulator_data pm8008_reg_data[] = {
+ 	PM8008_REGULATOR("ldo1", "vdd-l1-l2", 0x4000, 225000, pm8008_nldo_ranges),
+@@ -84,9 +99,10 @@ static const struct pm8008_regulator_data pm8008_reg_data[] = {
+ 	PM8008_REGULATOR("ldo7", "vdd-l7",    0x4600, 200000, pm8008_pldo_ranges),
+ };
+ 
++/* LPM setting is supported for only N-type LDOs of PM8010 (L1 and L2) */
+ static const struct pm8008_regulator_data pm8010_reg_data[] = {
+-	PM8008_REGULATOR("ldo1", "vdd-l1-l2", 0x4000, 172000, pm8010_nldo_ranges),
+-	PM8008_REGULATOR("ldo2", "vdd-l1-l2", 0x4100, 172000, pm8010_nldo_ranges),
++	PM8010_REGULATOR("ldo1", "vdd-l1-l2", 0x4000, 172000, pm8010_nldo_ranges, 30000),
++	PM8010_REGULATOR("ldo2", "vdd-l1-l2", 0x4100, 172000, pm8010_nldo_ranges, 30000),
+ 	PM8008_REGULATOR("ldo3", "vdd-l3-l4", 0x4200, 80000, pm8010_pldo_lv_ranges),
+ 	PM8008_REGULATOR("ldo4", "vdd-l3-l4", 0x4300, 80000, pm8010_pldo_lv_ranges),
+ 	PM8008_REGULATOR("ldo5", "vdd-l5",    0x4400, 296000, pm8010_pldo_ranges),
+@@ -134,6 +150,70 @@ static int pm8008_regulator_get_voltage_sel(struct regulator_dev *rdev)
+ 	return regulator_map_voltage_linear_range(rdev, uV, INT_MAX);
+ }
+ 
++static int pm8010_regulator_set_mode(struct regulator_dev *rdev, unsigned int mode)
++{
++	struct pm8008_regulator *preg = rdev_get_drvdata(rdev);
++	unsigned int val;
++
++	switch (mode) {
++	case REGULATOR_MODE_NORMAL:
++		val = LDO_MODE_NPM;
++		break;
++	case REGULATOR_MODE_IDLE:
++		val = LDO_MODE_LPM;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return regmap_update_bits(preg->regmap, preg->base + LDO_MODE_CTL1_REG,
++				   MODE_PRIMARY_MASK, val);
++}
++
++static unsigned int pm8010_regulator_get_mode(struct regulator_dev *rdev)
++{
++	struct pm8008_regulator *preg = rdev_get_drvdata(rdev);
++	unsigned int val;
++	int ret;
++
++	ret = regmap_read(preg->regmap, preg->base + LDO_MODE_CTL1_REG, &val);
++	if (ret < 0)
++		return REGULATOR_MODE_INVALID;
++
++	switch (val & MODE_PRIMARY_MASK) {
++	case LDO_MODE_NPM:
++		return REGULATOR_MODE_NORMAL;
++	case LDO_MODE_LPM:
++		return REGULATOR_MODE_IDLE;
++	default:
++		return REGULATOR_MODE_INVALID;
++	}
++}
++
++static unsigned int pm8010_regulator_get_optimum_mode(struct regulator_dev *rdev,
++						      int input_uV, int output_uV,
++						      int load_uA)
++{
++	struct pm8008_regulator *preg = rdev_get_drvdata(rdev);
++
++	if (load_uA >= preg->hpm_min_load_uA)
++		return REGULATOR_MODE_NORMAL;
++	else
++		return REGULATOR_MODE_IDLE;
++}
++
++static unsigned int pm8010_regulator_of_map_mode(unsigned int mode)
++{
++	switch (mode) {
++	case PM8010_REGULATOR_MODE_NPM:
++		return REGULATOR_MODE_NORMAL;
++	case PM8010_REGULATOR_MODE_LPM:
++		return REGULATOR_MODE_IDLE;
++	default:
++		return REGULATOR_MODE_INVALID;
++	}
++}
++
+ static const struct regulator_ops pm8008_regulator_ops = {
+ 	.list_voltage		= regulator_list_voltage_linear_range,
+ 	.set_voltage_sel	= pm8008_regulator_set_voltage_sel,
+@@ -143,6 +223,18 @@ static const struct regulator_ops pm8008_regulator_ops = {
+ 	.is_enabled		= regulator_is_enabled_regmap,
+ };
+ 
++static const struct regulator_ops pm8010_regulator_mode_set_ops = {
++	.list_voltage		= regulator_list_voltage_linear_range,
++	.set_voltage_sel	= pm8008_regulator_set_voltage_sel,
++	.get_voltage_sel	= pm8008_regulator_get_voltage_sel,
++	.enable			= regulator_enable_regmap,
++	.disable		= regulator_disable_regmap,
++	.is_enabled		= regulator_is_enabled_regmap,
++	.set_mode		= pm8010_regulator_set_mode,
++	.get_mode		= pm8010_regulator_get_mode,
++	.get_optimum_mode	= pm8010_regulator_get_optimum_mode,
++};
++
+ static int pm8008_regulator_probe(struct platform_device *pdev)
+ {
+ 	const struct pm8008_match_data *match_data;
+@@ -186,6 +278,11 @@ static int pm8008_regulator_probe(struct platform_device *pdev)
+ 		desc->of_match = data->name;
+ 		desc->regulators_node = of_match_ptr("regulators");
+ 		desc->ops = &pm8008_regulator_ops;
++		if (data->hpm_min_load_uA) {
++			desc->of_map_mode = pm8010_regulator_of_map_mode;
++			preg->hpm_min_load_uA = data->hpm_min_load_uA;
++			desc->ops = &pm8010_regulator_mode_set_ops;
++		}
+ 		desc->type = REGULATOR_VOLTAGE;
+ 		desc->owner = THIS_MODULE;
+ 
 
-> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-params.c b/dr=
-ivers/media/platform/arm/mali-c720/mali-c720-params.c
-> new file mode 100644
-> index 0000000000000..e6e0ca070f0ea
-> --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-params.c
+-- 
+2.43.0
 
-[ ... ]
-
-> +static void mali_c720_params_u8_lut_write(struct mali_c720_context *ctx,
-> +					  u32 addr, u8 *lut, u32 size)
-> +{
-> +	unsigned int i, head_elems, tail_elems;
-> +	u32 data;
-> +
-> +	/*
-> +	 * Write an array of 8-bit LUT elements to 32-bit registers.
-> +	 * We first write 4 elements at a time until such point that doing so
-> +	 * would exceed the array size, and then write the remaining 1-3 elemen=
-ts.
-> +	 */
-> +
-> +	head_elems =3D size & 0xfffffffc;
-> +	tail_elems =3D size - head_elems;
-> +	for (i =3D 0; i < head_elems; i +=3D 4, addr +=3D 4) {
-> +		data =3D le32_to_cpup((const __le32 *)(lut + i));
-> +		mali_c720_ctx_write_raw(ctx, addr, data);
-> +	}
-
-[ ... ]
-
-[Severity: Medium]
-Can mali_c720_params_u8_lut_write() write non-zero bits into reserved
-register fields when userspace supplies zone weights greater than 15?
-
-Both stat_color_stats.awb_weight and stat_histogram.weight define 4-bit
-fields (GENMASK(3, 0)), and neither mali_c720_params_validate_color_stats()
-nor mali_c720_params_validate_histogram() rejects weights[i] > 15.
-mali_c720_ctx_write_raw() writes the packed 32-bit word unmasked, so upper
-nibbles of each byte land in reserved bits of the CDMA weight registers.
-Masking each packed word with 0x0f0f0f0f (and each tail byte with 0x0f), or
-rejecting out-of-range weights during validation, would avoid this.
-
-> +static void mali_c720_params_u32_lut_write(struct mali_c720_context *ctx,
-> +					   u32 addr, u32 *lut, u32 size)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < size; i++, addr +=3D 4)
-> +		mali_c720_ctx_write_raw(ctx, addr, lut[i]);
-> +}
-
-[ ... ]
-
-[Severity: Medium]
-Can mali_c720_params_u32_lut_write() write unmasked upper bits into the
-24-bit lut_x and 25-bit lut_y decompander registers?
-
-mali_c720_params_validate_decompander() masks each entry with
-mali_c720_reg_mask(&decompander->lut_x) (GENMASK(23, 0)) and
-mali_c720_reg_mask(&decompander->lut_y) (GENMASK(24, 0)) before checking
-monotonicity and spacing, so non-zero upper bits pass validation.
-mali_c720_params_decompander() then writes the raw u32 arrays through
-mali_c720_ctx_write_raw(), programming arbitrary userspace bits into
-reserved register bits.  Rejecting out-of-range LUT entries in
-mali_c720_params_validate_decompander() or masking them before writing
-would prevent this.
-
-[ ... ]
-
-> +static const struct v4l2_isp_params_block_type_info
-> +mali_c720_params_block_types_info[MALI_C720_PARAM_BLOCK_MAX] =3D {
-> +	[MALI_C720_PARAM_BLOCK_DIGITAL_GAIN_INP] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_digital_gain),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_AWB_GAINS_HV] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_awb_gains),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_BLACK_LEVEL_HV] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_black_level),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_SQRT_INP] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_sqrt),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_SQRT_HV] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_sqrt),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_SQUARE_A_HV] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_square),
-> +	},
-> +	[MALI_C720_PARAM_BLOCK_SQUARE_B_HV] =3D {
-> +		.size =3D sizeof(struct mali_c720_params_square),
-> +	},
-
-[ ... ]
-
-> +static int
-> +mali_c720_params_validate_block(struct mali_c720 *mali_c720,
-> +				union mali_c720_params_block block)
-> +{
-> +	const struct mali_c720_param_target *target;
-> +
-> +	target =3D mali_c720_params_get_target(&mali_c720->params, block.header=
-->type);
-> +	if (!target) {
-> +		dev_dbg(mali_c720->dev,
-> +			"Parameters block targets unavailable module\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should parameter block validation reject non-zero reserved fields,
-undefined updated_mask bits, and unsupported block.header->flags bits?
-
-The UAPI headers document that undefined updated_mask bits and the
-reserved byte arrays in five block structs must be zero, but seven block
-types have no block_validate callback and the three existing validators do
-not check them.  v4l2_isp_params_validate_buffer() also leaves bits 2..15
-of block.header->flags unchecked, and mali_c720_params_validate_block()
-does not reject them either.  Silently accepting non-zero reserved fields
-or stray bits would break forward compatibility if future kernels assign
-meaning to them.
-
-[ ... ]
-
-> +bool mali_c720_params_uses_requests(struct mali_c720_params *params)
-> +{
-> +	return video_is_registered(&params->vdev) &&
-> +	       vb2_is_streaming(&params->queue) &&
-> +	       params->queue.uses_requests;
-> +}
-
-[Severity: Medium]
-Is reading params->queue.uses_requests here a data race with
-vb2_core_qbuf()?
-
-Because mali_c720_register_params() sets vb2q->min_queued_buffers =3D 0,
-userspace can call VIDIOC_STREAMON with no buffers queued and then issue
-VIDIOC_QBUF while frames are actively being scheduled:
-
-CPU0                              CPU1
-VIDIOC_QBUF (params)              mali_c720_try_schedule_frame()
-  lock(&params->lock)               lock(&ctx->state_lock)
-  vb2_core_qbuf()                   lock(&ctx->req_lock)
-    q->uses_requests =3D 1;           mali_c720_uses_requests()
-                                      mali_c720_params_uses_requests()
-                                        params->queue.uses_requests <-- race
-
-In struct vb2_queue, uses_requests and uses_qbuf are adjacent 1-bit
-bitfields in the same unsigned int word, mutated under params->lock while
-mali_c720_try_schedule_frame() reads the word without holding params->lock.
-Queueing a request-bound params buffer after free-running STREAMON also
-flips uses_requests to 1 before MEDIA_REQUEST_IOC_QUEUE, switching
-mali_c720_uses_requests() mid-stream and stalling free-running frame
-scheduling.
-
-[ ... ]
-
-> +static int mali_c720_params_start_streaming(struct vb2_queue *q,
-> +					    unsigned int count)
-> +{
-> +	struct mali_c720_params *params =3D vb2_get_drv_priv(q);
-> +	struct mali_c720 *mali_c720 =3D params->mali_c720;
-> +	struct mali_c720_context *ctx =3D mali_c720_get_active_context(mali_c72=
-0);
-> +	struct v4l2_subdev *isp_sd =3D &mali_c720->isp.mdev.sd;
-> +	int ret;
-> +
-> +	guard(mutex)(&mali_c720->device_lock);
-> +
-> +	if (!media_devnode_is_registered(mali_c720->media_dev.devnode)) {
-> +		ret =3D -ENODEV;
-> +		goto err_return_buffers;
-> +	}
-
-[ ... ]
-
-> +err_free_context:
-> +	mali_c720_free_context(ctx);
-> +err_stop_video_pipeline:
-> +	video_device_pipeline_stop(&params->vdev);
-> +err_pm_put:
-> +	pm_runtime_put(mali_c720->dev);
-> +err_return_buffers:
-> +	mali_c720_params_return_buffers(params, VB2_BUF_STATE_QUEUED);
-> +
-> +	return ret;
-> +}
-
-[Severity: Low]
-This isn't a bug, but mali_c720_params_start_streaming() mixes
-guard(mutex) with goto-based error unwinding.  Per the cleanup.h
-conventions, it is cleaner to either use explicit
-mutex_lock()/mutex_unlock() with the goto labels or avoid mixing the two
-styles in the same function.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
--upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D21
