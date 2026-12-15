@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363432;
-	b=G/erBzFvSg3lNsIT3p8Ls/kdcmB9xpQ3hNI+JJJEiGrIxsYJ7e8YXCo/rxrfrxi1Xktu
-	 jiNV/NmANhuQYQ4hhmWrkfwawoIlHV52oqMwlC/cXuDzZMks24zsj4xyRe1dgnW1VS/xQ
-	 LwDbs69wkAYPgyFRgHMyzxisrVtMfW/DSry6gx3Bcw/QAFmiJVMPUQifwtNWTxLkGG5ou
-	 fhkaiFwYaJ7YC7RuDjPt3Qhv+hOIxZ8rzlCFhTcXGbWDAff4NDZV6vJ5f4pzIU+CLXgN1
-	 fp2IcJc2IOqfZLpvdSzcPh1tk8HebWHW/1/8QoOcTFz+TCyR8CxFJouyA0qxLGf6W7w==
+	t=1797363570;
+	b=dh2jD1gHNu5K2ntkD7JdeQBVPSj2e+rk9C9ABmd2BgJEDqxd3S3zMQv2C6rI+C2TKXKR
+	 xbwaY0k1Uo9+x8X4/ZUIvU1EpHybQcjibhDkONBo2DurkwhnRLGbOjQUuUntexcq+Pajx
+	 a6B20Kb2G6IOAmJGao+JxLVTEyDcW2tbnlL7V6Mdkgwb6R9bdbElWSyIhAquua3zxODbq
+	 /4iY/UzHtE6T7obHWYxGc1Ss7LCTtBPy8wyK5nHt7kc0oioSvVPDXSCVUj9vaG2wt+cLm
+	 6oytCpvSVssSc+B5HhySzr5z7uGi6nY0okSSWFP9WWAQ/gnq/2QzudL9t/SiuA4soig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363570;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
-	b=Zl94Gh8cHffz7WuJkHsVOZlQgaSOTl0GGV3L5WsNKooVQUrDwZNy/hXq+vy9RzuibcRo
-	 PXSy+iZZRlwkvSeIopvcHoJXUL3iB8RZo5JclzQ1zFGIxH+UdU4HIp28kEMW0F5gzC1Ku
-	 Rf7isPOtjOfsxptgIVfxBa132NMaT9wh3innFtorADdBdiNw35iEyrYgU7cspaRSCPl/B
-	 dDL2XqOqa+iAlTm2QZ15oe4H/Y47gCLTCxa9qJuA7kmIToe5KiEVQUHvcrKyWvW7YRa1v
-	 gkv3z/xixYYyKJIfsPsTAVpbF2nCp+IBpa3eSbY4PpO2NO8ICerRUBVbrBtD2ae5a2g==
+	bh=HKvq2bFTuU6CSi5ZobOfQhe2nnPzFO5060YthVq2UI8=;
+	b=i+qacJnb/MwAJ0QehuZkeYrT/d2oKd1IK7vrx9sY8I0rz587Mmobah8A1Uh1e0LagH7r
+	 XAsDR1frmL1y+ZmBl7zluqEPiUtOzuSRjBaTZbXq35pqQ4dbeqprWo3uqW2Z8iQki/rq8
+	 21+CQxk5Y1YzuM0lLixp4cKfxgPyFpWe4RSBqWvSKy3Rltu5oPIzjHy89fJwBNUV9B9ST
+	 gOeS/i7Uk6HeNHCIr6AGZmgBvzk0zISOFsNJlDVLIxVKslwb+qYlmLecVkeM3UhwxWDEY
+	 zt7H/wNWZkRbGMgI/gTZ7ezLnoWevG3PLMlXkpZwU2YD0qgxDkduuYV6x7EAEwa4FUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ie1dgQZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1792E606A31D;
-	Tue, 15 Dec 2026 19:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DC7606A31D;
+	Tue, 15 Dec 2026 19:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3EC1F00936;
-	Tue, 15 Dec 2026 19:37:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ie1dgQZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1152B1F00936;
+	Tue, 15 Dec 2026 19:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363431;
-	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
+	s=k20260515; t=1797363569;
+	bh=HKvq2bFTuU6CSi5ZobOfQhe2nnPzFO5060YthVq2UI8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zbt0xWs2yectMpDw6mn0BRU0q+bslGqGLVz+1bjTm3PcLRWdG3o2rWCvt5yQJF8KE
-	 gfQjiWRGbq7Na7+Wp05quhf9k0wdNNGE/4Hk0vYMgEuYaeahgrcRkxy0o0uaaeuwtI
-	 YWwdw6dQ1IkE3ME0ZomBLiI9EyPcBx+DAsvEXNFsAy8SLbyFRMkMWl+k8VbnVvsu90
-	 5nAAdzgr+r37g6cG6DDnAm6roBSuS3Sfh2J2N5yPvYne8jm5tUkeWJObRiZBq7Bpid
-	 ybD9G3ahtsvcIAtJnIffL3pXU6s9BmEDPFcEd/au09Ze9JkiToUFVq0RHc0VpUR+et
-	 9UDLZLnGcvdrw==
-Date: Tue, 15 Dec 2026 19:37:08 +0000
+	b=Ie1dgQZ5FiUs/FHHWB30g1EoMfmQdk7XJu/nIfQlFGhTijD7vx/3pSn2SxciK8BL3
+	 uXg1cnF65xaw5iVIlEmLDqEqq0I5ARsx7RotTJrqbhFskaIoEvG6FOUoAm1uodurGy
+	 XRHxtePgbwQE0L1XI31c5xwOKNPIcaKJqOZda6wPxM9a3WlbjFi5tN9ho6oV/OaudT
+	 mlgeGk7ohmDgEt9CqGWVkOKgd1p+3NdOkbIPr37+Zqh2SfC2ejXZOnMNn/5CddnEKM
+	 eoQ1bxgGd8V7aJQ07whGuBteh7xExeLA59UDwFqtQvcZfmwLpdDkLsBgIq8J0m0Ti0
+	 UAE/4fxnTIo8g==
+Date: Tue, 15 Dec 2026 19:39:26 +0000
 From: Conor Dooley <conor@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: shravan kumar <shravan.chippa@microchip.com>,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/2] dts: riscv: microchip: add initial DT for Motor
- Control Kit
-Message-ID: <20261215-charting-pedicure-161617a3bd90@spud>
-References: <20261215103242.1039298-1-shravan.chippa@microchip.com>
- <20261215103242.1039298-3-shravan.chippa@microchip.com>
- <sashiko-outbox-270401@kernel.org>
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Rob Herring <robh+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 1/4] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+Message-ID: <20261215-imprecise-roundworm-f57357422e68@spud>
+References: <20261215075916.107206-1-minda.chen@starfivetech.com>
+ <20261215075916.107206-2-minda.chen@starfivetech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,49 +62,117 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iKPsVSdnvP7WES0K"
+	protocol="application/pgp-signature"; boundary="AOlPFRPi8FfYdar5"
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-270401@kernel.org>
+In-Reply-To: <20261215075916.107206-2-minda.chen@starfivetech.com>
 
---iKPsVSdnvP7WES0K
+--AOlPFRPi8FfYdar5
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 10:41:45AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] riscv: dts: microchip: deprecated LED label causes color to
->   be ignored
-> - [Low] riscv: dts: microchip: deprecated #address-cells/#size-cells on
->   flash@0
-> - [Low] riscv: dts: microchip: redundant status okay and mpfs.dtsi
->   properties
-> - [Low] riscv: dts: microchip: mpfs-motor-control-kit.dtb unsorted in
->   Makefile
-> - [Low] riscv: dts: microchip: DTS override/property ordering and EOF
->   blank lines
+On Tue, Dec 15, 2026 at 03:59:13PM +0800, Minda Chen wrote:
+> Besides the DRD controllers, the JHB100 BMC SoC has DWC3 device-only
+> controllers which are not connected to a USB PHY. Each of them is
+> connected through a PHY adapter to a port of an xHCI controller that
+> is exported to the server host over PCIe. The adapter has its own
+> register region that software has to program.
+>=20
+> Move "AllOf" properties after "required" and describe the adapter
+> register region as an optional second "reg" entry and add "reg-names".
+> The DRD controllers keep a single register region.
+>=20
+> The adapter is only present on the device-only controllers, so
+> restrict dr_mode to "peripheral" when the adapter region is described.
+>=20
+> Signed-off-by: Minda Chen <minda.chen@starfivetech.com>
+> ---
+>  .../bindings/usb/starfive,jhb100-dwc3.yaml    | 37 ++++++++++++++++---
+>  1 file changed, 32 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.y=
+aml b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> index fbabe99e9d5c..f4db0186fb35 100644
+> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+> @@ -10,17 +10,26 @@ maintainers:
+>    - Minda Chen <minda.chen@starfivetech.com>
+> =20
+>  description:
+> -  The USB DRD controller on JHB100 BMC SoC.
+> -
+> -allOf:
+> -  - $ref: snps,dwc3-common.yaml#
+> +  The USB DRD controllers and the USB device-only controllers on the
+> +  JHB100 BMC SoC. The device-only controllers are not connected to a USB
+> +  PHY. Each one is connected through a PHY adapter to an xHCI port that
+> +  is exported to the server host.
+> =20
+>  properties:
+>    compatible:
+>      const: starfive,jhb100-dwc3
+> =20
+>    reg:
+> -    maxItems: 1
+> +    minItems: 1
+> +    items:
+> +      - description: DWC3 core registers
+> +      - description: DWC3 device controller PHY adapter registers
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: core
+> +      - const: adapter
+> =20
+>    interrupts:
+>      maxItems: 1
+> @@ -47,6 +56,24 @@ required:
+>    - clock-names
+>    - interrupts
+> =20
+> +allOf:
+> +  - $ref: snps,dwc3-common.yaml#
+> +  - if:
+> +      required:
+> +        - reg-names
+> +      properties:
+> +        reg-names:
+> +          contains:
+> +            const: adapter
+> +    then:
+> +      properties:
 
-Additionally,
-Applying: dt-bindings: riscv: microchip: document Motor Control Kit
-Applying: dts: riscv: microchip: add initial DT for Motor Control Kit
-/stuff/linux/.git/rebase-apply/patch:89: new blank line at EOF.
-+
-/stuff/linux/.git/rebase-apply/patch:219: new blank line at EOF.
-+
-warning: 2 lines add whitespace errors.
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
 
-Thanks,
+Isn't this redundant because to get here you must have two entries since
+adapter has to be the second?
+
+Cheers,
 Conor.
 
---iKPsVSdnvP7WES0K
+> +        dr_mode:
+> +          const: peripheral
+> +
+>  unevaluatedProperties: false
+> =20
+>  examples:
+> --=20
+> 2.17.1
+>=20
+
+--AOlPFRPi8FfYdar5
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGW5AAKCRB4tDGHoIJi
-0rtyAQCyyGBnwhdcMg3G7GgpHDqOZGToGO9KkThQQpjr475r8QD8CgrNzV4tPqUs
-RKH1no43vTz3rsiZMdP/3+Gm3k6Iewg=
-=6bdN
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGXbQAKCRB4tDGHoIJi
+0r25AQCqMb49fw2XagBms3LFE8246ITAQ9SqyZY6AUqVgw5zyAD/XHuATNHqWs/m
+4wtPFTFE3PwQtkkUfEP7ky3Sks9Gcw8=
+=ybsn
 -----END PGP SIGNATURE-----
 
---iKPsVSdnvP7WES0K--
+--AOlPFRPi8FfYdar5--
