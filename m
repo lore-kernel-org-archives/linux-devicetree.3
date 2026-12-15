@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331960;
-	b=jg4CYzeJreLQNWnHi3n8R91XbMYaYl1GCDFywxfcEPSLVECNsnY8VYlIN+qW8QDNCw/6
-	 2ecghlcPzbMiVSy5yU7coz6SgEQ20EGcyUXxu8z8+QL/pOrPOH2bERLWfee/zsnrHDvxK
-	 j1BWgF78di0AigYOccehAecdDP6L4NcomRvEtkSL5ICp7ut1kcYCNgu3PEHqcc00PiCaP
-	 jb3h/GzmB3m1nOsFRKDcanQpf/ghv8INp66UujMBIGEyBES1O0MxvCMakAlqzS5iHgdvz
-	 aYeuhzYnUXTz8CVNaClP7a26MGP90ltQIuBkv+isL+7Fu1oBN5M/0K/iUwsqaYFmo3g==
+	t=1797331968;
+	b=eLMk0ayh6joqs9V7maOPg9EAp44j2PtcEGZhkBhJ87Ik5IKURbg7ocumWReeo+YRIngm
+	 v3fBJTJmPDmQPg7qXIhOkdNVYGqiqncuvHSAQchDPHeRBmGbdO2fUciQszrCwjnyOcZKv
+	 2FYms2GXSWHK4g0ZULgM3NCY2wLb4oTL6YeciG0Ob19CRtihfLC8sCLyddtia2UAR0UDz
+	 OjbnnILdX9+RHMhajYTNWlty4+FGapk28nyJwxR9NR77NSie73BSxlYC/ZPISfkUXpqdc
+	 pIKib/BQx2jsX3anlwUovbR/4kwuhlSlXuT1WS+UwPvOWDdJvVYyM3j3cQrpTWwgKnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331960;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=STqtpAjvn0myEPU8uHyy6jYlvYmQsfYkAPBGmW3KINE=;
-	b=gTb6lPPzVRV5SUazPCG5PyexBhA7ezTIbfR+SMnK2WKLzA/aDRGgB6dKppknEznQN+AM
-	 TzXwQxCh/bwNv4trfUrwjIM9gjOeiw7fW1pHjqD6IeF95lsSxXTDmzHVeS8c8jtk+hjdN
-	 GV8N1pghE9Llk4ycfsHycYHa+/O7n5O5HL6I+LMtmWEJOSfC7P+u3QaN1nkJwwG7/CAcX
-	 UEtiHke6oBst0yx5NkomL3fwRXfNdP+lM9no8npXdu0SCwJjwM2PKNPUAzRMEpk+4u0sL
-	 L2+r8DJjMQzNv3F5TnBMKtNvAwYoLN06qFhAPZwLWXpK5DpqNz90exP/qoDWQDl2idg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331968;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=l2mizl9eKWPAVHu9IP1uI8V6nAvESkZSj6WCmiJhnAM=;
+	b=2L6+SP66Sr8ncOu1USOIp5CWtSHBOdvEGwTFU70Max2gXIVy440hGxIWq/v5Vl2201Re
+	 0d/N+7g83BWp3fSEk1y1pZ5E9cJvKEeo8Bkw8dq/I/clkhwND44B9bXqMgtRabkRB9fo4
+	 Z2ulpFZ0X2GlEOy6NFvNIUO5aWTXQ+mYCG8tTMllGhGv2pLzhV7qVFv2+fvKEjXq9mX1t
+	 HnWyjATVAADdQyuZTQCpwTaUNMY7fWerMX6HAqnF7KkQrgeZBQRCB1L5zOmWE/zxdzaVS
+	 qQpaZQ4tvSQ7pKUwCN0zzHYD487jyvDSO6X7brkl70NwWDHsJfkA9A3TaRSDOYs9vWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="NMEs/aQc";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JA5hcIzY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MX3JXmpo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82027606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:52:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82027606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD03606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NMEs/aQc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JA5hcIzY
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAJeb01465285
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:52:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	STqtpAjvn0myEPU8uHyy6jYlvYmQsfYkAPBGmW3KINE=; b=NMEs/aQcmT7URDWI
-	LnvlHOIgTbDlkIQcF4oDYCxHfbn9qx1dWqte+9AonpPOwpoi0KNCk+8b/wIg49uZ
-	2RFWFyUx3ixYeEg2bJ72PVm6O+1RWfLWJtOvVolHRE/t//x7lJ8MbtevjF1RTprx
-	W4qBy0LWtQGJiGmbpBQ7Hwfnp+CXTVmKYVLkVjGqqxcdcdcCMCxqvcrFRW+LUg11
-	4D+C6Xc+pMTvcUDD1xqtvKChP8aZ3PPd7OjJ0n5jF8eXqDLcRtIgUvfYl24+DJuH
-	ZC0Iv6U2hdjO+d79pPm+xlwJsME6qPOiJ/QOexlNbyPGZgCa1ERJtIjk8QJKJG93
-	Q996/w==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy41fy6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:52:38 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so1184621cf.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:52:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797331958; x=1797936758; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=STqtpAjvn0myEPU8uHyy6jYlvYmQsfYkAPBGmW3KINE=;
-        b=JA5hcIzYmnFfF2CytgXxK3BhgBE3TZf3xMcEHxC19KhYFm3rN5QI3ya/q/qfclS09e
-         XKNxtMZV+f/JDUh7MM4nJktffdfdme75pcivRmOFWtO8xwVaR6+HQ2lhfayKpugdNR5v
-         cvlg9c1LifA6h8reBqFuwcjWyPzqHaUVczA5gQQJ2oWW3n0RnQ1cW74Ml3iR0e+ZEML4
-         g0dH90ILjenJOtmvFVkk17b6SctxQfqq+P2KjD8YpJtBDY9Jl+Y1X91EhyMUUC3hVCZd
-         AAfw23qB5iWaTHcaN86icp4RoUH4C+fhE3+0aMJvyUinq3DDGOFaCxn9uN/5HgOeDUd0
-         erEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331958; x=1797936758;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=STqtpAjvn0myEPU8uHyy6jYlvYmQsfYkAPBGmW3KINE=;
-        b=jF1ZhcSy1WuP5pEvThFfxXIoEA2tMwKKWJeTKHlidouTCKKH8dtJhWXK9L2jpGQeIf
-         SPb0iA2cyGu40z7MGUV+/UwGpT71NNBJ/ClP6etDiMhiIyErb5/xYQkftjRmjDxLwH+Y
-         sPF5iKlrp69joo4Rb85Tg98+ucB7wLqlM/KaA03B0wnuy3Q1JGhtl8OOEx84pFTJcYMH
-         0C1mWuA0WnRYCXklGM4+q9N8E6uaAGiMZmrcFI+fhiitY6pJXgeYNbTHSfYQehm2netS
-         u63xC8ipW0Wa6j3ZWrpNtMRtWROQP+CenG6K8jv/csPJf45d43cl+W5EKauMNI0fcOfo
-         Ie+w==
-X-Forwarded-Encrypted: i=1; AL+hErF+tqY8j8UbaRkKgotw0AMLc+FjmwygKm7v53LZkNG+jCYZQ0pmZ86TC7zQyKI7YL6B/rIN2YL8luwD@vger.kernel.org
-X-Gm-Message-State: APuU4Z83GQv5wglJwR7srSdBfXfWOsw4J5iL7AboJrw5AhH7wZWd3ydU
-	7X7EW5IapNWMEyNK0xC0VydHUZ+Filfsz1ZfsKjqJ6mjFcQbXi18Nx+qfgX+4atjoajL3RmTsb3
-	QCaPal1ceDf/BFsQf7IHiUnDfzPFxUG0et0XHCyta9xjxf/PG63b1oSvQhbGqNh/M9o6Pc53M
-X-Gm-Gg: AZFdTZf+q2kAJ4t8X0iltCeV2tSEOq0AqMVfaOKErkVMUI9xmX96fvZ+uni9pO3Iq4w
-	3XL5iUY8ZutfP5dllwkEYSzDY1AgM7UN1gH5USYBTxsJyXY4PgzQMCK8mFiqGqOzmlQ3tIdz/Nn
-	bv4M0XqKLxVbLTPKCYR/0W2g9pUvQ46YWNN+jGzhe51ioMCvPOShQoYNVkkek0cqvL9URGEgkDl
-	QlqEn4gmJYOW1iSjmrH1N/3/dexne3/k+7G8M4yRXYfJnuSM67mQ0PH5sIaY5FQLKuadlkVFDgs
-	ROCgCHzZAVi5gPdaqDHjbjosWnWu5fUNpQhPZupK3JNIm26HjGzptTLv2E5i3XVWTJmAyUxGOv2
-	fNNLBshRlrqcWQU34Q+LYJFXQsRMq9ka/M19axjjda2VXjZm6ZzIfRc4R33a8KbYvhyBqZ6s=
-X-Received: by 2002:a05:622a:a6d3:b0:55d:3123:cc62 with SMTP id d75a77b69052e-5602fbf966bmr35811831cf.1.1797331957578;
-        Tue, 15 Dec 2026 02:52:37 -0800 (PST)
-X-Received: by 2002:a05:622a:a6d3:b0:55d:3123:cc62 with SMTP id d75a77b69052e-5602fbf966bmr35811621cf.1.1797331957114;
-        Tue, 15 Dec 2026 02:52:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5657363ecesm44970766b.2.2026.12.15.02.52.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:52:36 -0800 (PST)
-Message-ID: <7f094f4c-2860-4df5-91a5-e40442b59fb1@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:52:33 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MX3JXmpo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B551F00936;
+	Tue, 15 Dec 2026 10:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331967;
+	bh=l2mizl9eKWPAVHu9IP1uI8V6nAvESkZSj6WCmiJhnAM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MX3JXmpo/9ieru3q0eiVJrBCqvbO84r/Q519HGkdg+J5WRe2s3Wu4y7qOX2rDvOqh
+	 yCQ0dAiBZa4TxInCSMB4NRB8h7rIV7p5POA0U8Wm7P24z8XhJ98JuYLpUsFr07H4sc
+	 ozv/zhttd6thLyIRia8/Mo+iuQgesW7JYk06j6JWj43dBszvuswym1dQW7toJwoJ7C
+	 BUZHANQwxih0SPznrbhDzHU07qbdDaLTccLyOfiiisLI3cOm3AHcG6p/tldyGWR7ud
+	 ni37A9QBTzNyHdz2MySDyNvyosbyqtDWm9Nju9hP5PCwV2ti0NI+YyJZJNsTcjLcrt
+	 ISg9sOQmXVmbw==
+Message-ID: <sashiko-outbox-270428@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/15] accel: rocket: Count the RK3568 command stream in
+ single entries
+Reply-To: sashiko-reviews@lists.linux.dev
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-10-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-10-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,63 +61,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: glymur: Fix PDC extended SPI mapping
-To: hekatombe@gmail.com, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org
-References: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b211bf6 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=Cx-xa0cHTTSHXHEr9LMA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: f2yF61dPa_8nZo2ZEyOMoBHjYrGhBMjH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX+CzQo+6/SdY0
- Ha1RSqdqpbWB2WRIwVsBPI3KO2y4cAamM/M1H8bRDGB7OS94ah5en4f56mBdgQ/Aty5VnAD1ym6
- 0iwFpfljNsXp6R8WrIoGxayzHuacuRg2MPMaV+KGJwshlFN6s9GvfgYUUGyS+D9AWrZMPKjPE0J
- VuNCFsvt4pUwzlhawEQoCyllVQgC7d7UY9pUlpwPEDfXKG7YLRLTLstS+U11/+Es/bMbNJoPgEX
- TxyFeulirvPPCLGki/llTxZEVqwxcA3Ch6mg/RibisI5pbPBKq5JWg6pgzL/zkXv5kdlDjdq0Xd
- 36NZ/9C0Wf+Rtwi4P1HN9pRedcvmNORdvL/18piSFqPAv9QLTGzYo89qxOE6iAWksztipMcvZCn
- UubGn945pXioCXkRmsIHzdgYeVq9kTwpSJH+4bIBsJ4qZLbBBk9yatPpiIjzLYr3QfF7EDjEQGX
- X0WVYS+c3AAYU0JV7ag==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX7H2eEq96AgA6
- +SmN5hAE5X+3crEHoq6Tj36qzCfT1eBAJzW+5YvFssWQDwM8tL7sBR2aTyn8VmH/Fnqr9E81W9b
- Nz3SWLsX33plLi4lVR1qCXxO4PxpMc4=
-X-Proofpoint-GUID: f2yF61dPa_8nZo2ZEyOMoBHjYrGhBMjH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
- adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150043
+Date: Tue, 15 Dec 2026 10:52:47 +0000
 
-On 12/15/26 11:39 AM, Troels Vognbjerg via B4 Relay wrote:
-> From: Troels Vognbjerg <hekatombe@gmail.com>
-> 
-> Correct the ESPI mapping in qcom,pdc-ranges so that lid open and
-> close events are reported again.
-> 
-> Tested on the ASUS Zenbook A14 (UX3407NA) and A16 (UX3607OA).
-> 
-> Fixes: d793f5346645 ("irqchip/qcom-pdc: Handle ESPIs in qcom,pdc-ranges")
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] accel/rocket: Co-developed-by trailer missing matching
+  Signed-off-by
+- [Medium] accel/rocket: hardcoded ROCKET_MAX_REGCMDS truncates RK3568
+  register count
+- [Low] accel/rocket: missing kernel-doc for pc_data_amount_scale in
+  rocket_soc_data
+--
 
-This looks a little funky but is essentially true
+commit fd35a92c4f8106d97e60fbbef04c3c962df7c863
+Author: Midgy BALON <midgy971@gmail.com>
 
-> Signed-off-by: Troels Vognbjerg <hekatombe@gmail.com>
-> ---
+> accel: rocket: Count the RK3568 command stream in single entries
+>
+> PC_REGISTER_AMOUNTS tells the PC how much of the command stream to
+> fetch. On RK3588 and RK3576 it counts in pairs of 64-bit register
+> commands, hence the (n + 1) / 2 - 1. The RK3568 counts single entries:
+> the vendor driver has pc_data_amount_scale =3D 1 for rk356x and 2 for
+> every other SoC.
+>
+> With the pair count the PC on RK3568 fetches only the first half of a
+> task. A convolution then never reaches its CMAC, DPU and RDMA setup or
+> the final op_en, so the CNA never fetches weights and the job times
+> out.
+>
+> Make the scale part of the per-SoC data, 1 on RK3568 and 2 on RK3588,
+> which keeps the existing SoCs unchanged.
+>
+> Tested on a Radxa ROCK 3B (RK3568) and a TaishanPi 1M (RK3566): with
+> the single-entry count a convolution completes with output matching
+> the CPU reference within 1 LSB (MobileNetV1 int8, 99.2% exact);
+> with the pair count it times out with no weight read.
+>
+> Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+[Severity: High]
+The Co-developed-by: trailer for Jiaxing Hu is missing a matching
+Signed-off-by: trailer.  Per Documentation/process/submitting-patches.rst,
+every Co-developed-by: must be immediately followed by the co-author's
+Signed-off-by:, or dropped if no sign-off applies.
 
-Konrad
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/ro=
+cket_core.h
+> index 5a600bec2a64c..f3062ae0af080 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -25,6 +25,11 @@ struct rocket_soc_data {
+>  	unsigned int num_cores;
+>  	unsigned int dma_bits;
+>  	int (*noc_init)(struct rocket_core *core);
+> +	/*
+> +	 * PC_DATA_AMOUNT counts the command stream in units of this many
+> +	 * 64-bit register commands: 2 on RK3588/RK3576, 1 on RK3568.
+> +	 */
+> +	unsigned int pc_data_amount_scale;
+>  };
+
+[Severity: Low]
+struct rocket_soc_data has a kernel-doc comment, so adding
+pc_data_amount_scale without a @pc_data_amount_scale entry triggers a
+W=3D1 / scripts/kernel-doc warning.  Could this comment be moved into the
+struct's kernel-doc block?
+
+[ ... ]
+
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index ccd46ad59bb91..8c4d048806b01 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+[ ... ]
+> @@ -161,8 +161,10 @@ static void rocket_job_hw_submit(struct rocket_core =
+*core, struct rocket_job *jo
+>  					    extra_bit);
+> =20
+>  	rocket_pc_writel(core, BASE_ADDRESS, task->regcmd);
+> +	scale =3D core->soc_data->pc_data_amount_scale;
+>  	rocket_pc_writel(core, REGISTER_AMOUNTS,
+> -			 PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT((task->regcmd_count + 1) / 2 - 1)=
+);
+> +			 PC_REGISTER_AMOUNTS_PC_DATA_AMOUNT((task->regcmd_count + scale - 1) /
+> +							    scale - 1));
+
+[Severity: Medium]
+Can task->regcmd_count overflow the 16-bit PC_DATA_AMOUNT field on RK3568?
+
+rocket_copy_tasks() validates task.regcmd_count against ROCKET_MAX_REGCMDS,
+which is hardcoded for scale 2 (131072).  On RK3568, where
+pc_data_amount_scale is 1, a task with regcmd_count in [65537, 131072]
+passes validation and has bit 16 silently masked off by 0x0000ffff.
+
+The PC then fetches the wrong number of commands (for example, 65537 wraps
+to 0, fetching only 1 command) and the job times out.  Should
+rocket_copy_tasks() bound regcmd_count using pc_data_amount_scale instead
+and update the comment above ROCKET_MAX_REGCMDS?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D9
