@@ -1,107 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356658;
-	b=EUgw9N5Ic3UjVyjLTotBzgO6UgE5TEgordtFbNsi2mxPXtMCHDXGCyLl3XH6qNR6ZvPn
-	 3Mirzxd1eR3zoctf16Md8oSdL9/69ax9IeYS2IDrhK4HbNZkUwf61OBvVbZh7ymnsC1Xg
-	 qIibCwsbvTeqgeH+VbWXb/WTXpLi2gTiuqvBQZx+yKMlXjuDX6yF42MIJlx2lgJs82Qg3
-	 y54tDkzThOoEPZ48SwvdHCKO28kOIEVh+lRWyDmm9qaJsriXWaptjllTXDsLq5FVWIF+T
-	 xytHe9Zpc4SwRbQOopngtovY+aR9HGaa5IExsecBYrcTz1JqhkWv7xv1pLpKRZr0hgg==
+	t=1797356706;
+	b=0hYsbvo9JgQ/hJZyEs7rz5JbltmdoUfT0Ckf70mGqoR0zka6yaMlWs+oGT/vuL1E5hMc
+	 SKNl5m66NTHoJol9s7oqrj0wccZgyvs8TZxLlg0ZgGS/eJMBZ7QtZoAYjhiOk+pTzp9J+
+	 J2rAhpSyUHJJYXBm+hLUw9Pd4LHaLd9Zb+Z3UF4z65dcOtl7BKSLiw6nxoGG/ws8niAMQ
+	 nrQNY7yy2iYpgJFByy5pAlKhr49zyR5j95qITcs2yw+hniWkbluzoXY9VG1I9VZ1XrRuR
+	 s145OTrDE+XjcrOna0w1PeeZOofHDUh17bqroJvlHVuxW+ax5QRyUwr/AIOO9Z/NDew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Fm7Y6So17a98wgfQ7STFyzOFtKuGS16QiBnMYCvcako=;
-	b=CQIz1g0axZCX44foB8lj51hgpIsSjL0xYdCzTWKfyQNVbxbcnlcJUyApQLgaara8rzh1
-	 oH+/hNvuwTySKGmIjHFMA1+Gwx2WKRMbXhZYk5zN/OzYhfosjB/ZFb2iq38UtegpUCIb1
-	 zmsQX7X3fBce+Kmi7mD/M7TJdT4aLST4FY+y3UaOLEYGbFGlZMIZrz58y0lB+H41ANw1G
-	 0QGN9IpnOwGmpZ20FqdzuYW9NewDeEEHvapzI1Bf4079I+NIuP17152R0YDQ0zFi0fiH+
-	 S6htKsbEoKybYQLBUjd5RJep5Vm7UQ67vjFqaJtQejI8VDftn6Yb4etkAKz2Yo1u8Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356706;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
+	b=ygu04VXGgkauzMzeZw0AsJArFWFdc2Rrjv39058hQQg6rHDj78m4ZYJbKN7n06hEtAnM
+	 NwHn/glMISNbVaXOCXkrC++r6tHyJMRmd80KiVA6uOHzGMjlLGViHO9YqsWn+fL29zZjV
+	 regkbE3qY1UPL7v8g6Yo76h1km//THOCCtYM1IvlLA6fWK4elhqjqbAEdZTqhH8juFIKo
+	 xhFdHNYgzxAx8/GbsKOJzbgyxoZq6D5+AjLe45DKaNKGLHRbXQ7OphQF/vWhsBfxacn2o
+	 hTc9JORIxeHANvBuL8IWw3KbH0b7aj+XHGfmWmuk1LCDRbingfzBDfMlDXC6SxSVDEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LB1i2LD;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83446606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 17:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83446606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8646F606A31D;
+	Tue, 15 Dec 2026 17:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0LB1i2LD
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so10472201fa.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:44:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797356657; x=1797961457; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Fm7Y6So17a98wgfQ7STFyzOFtKuGS16QiBnMYCvcako=;
-        b=0LB1i2LDankMOARRocTO8o+zZJ/DJo3yHqdmt2hWVH3arouAHPHYwm7g1fDmmseyCl
-         VBEJp0oRAAYZ/lAHTHgwuntXt8FlmProJ0XaKbMUtAbsMH8b1JM2658RULRzzRna/H5w
-         hFOB2D3eFiXTrpmzAbHdQhmOiazAb4d7Z9NEcvfvw901ibCDEHHSb/WlFMf/GDMTLFDN
-         1QRtYIsdLkqYBo9Q2GHHWEkQ/k3O73q84gQosY0TuJvG7ARJYeXw7oRkZR0AcbaxLeoY
-         xVDwyIpomuYSRo6Ip/MWa+V5SUSNaMb2nyhnmt+yJiPZ21j4QJZsI1r5T3LWPDg29fRU
-         kGKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356657; x=1797961457;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Fm7Y6So17a98wgfQ7STFyzOFtKuGS16QiBnMYCvcako=;
-        b=KNJQNkZdG9Sv0azg4r3Fb0KPiaXtJOlxker1QpcHE+tVCSfAGR+VbtBfWYFzQ+tMz9
-         Gt10UpiM7bDtX0kuBVvSy1kv0V5/pF37KG3GeVrX6u3lIRtrpSD+8/Kwa4FZsYuEJCWq
-         HMpppio2EQJvF8hf9uzZaDbIox0kGKNdYf82V31IQHQ5pMdeeWARkNMMAagM1XjzxNKp
-         BRZjSKb8vnwGQ27XRJ8b/5YAbkh39qnR/kK6HRtZ+ZGpfHmOv4aIqqMs8na4kfJzmqDF
-         v6pTqShDnvXcvQkDNNE524DSX1O6R1sb/gF5jixbBYgWGDbPVun8l8AiIEupSMuHXf7v
-         gRTw==
-X-Forwarded-Encrypted: i=1; AL+hErEnYaKe9PKPp7ILQe8Cc0V5QbcG1S10UOq74O73XtJcP7Z7VKlQo0Z3f5nO3s/56aHSggmJK6MpuydL@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW6mEiNpP2OTb9O6LJ31Oed6psgBGVfXC8429Y0e2BLI0uk+tv
-	n2ex7LVqUatEuNb0maCALtn/sUbn7NDZFSfAmYPMLQa+F23nFtCCK9kc
-X-Gm-Gg: AZFdTZcWF/Zg9NfdbSiqp0BIY25BwtXUKIh16fFTksEapBZJEWLosnQVpvKpo9guRo7
-	Vt1X5Cv7DvGFXIHFV+ThEq6h7PqOABlwRt+BJ4gdq65b7QFrTj139qQJB1e2oVgqdPoqQ/fJa5g
-	djfekg5s9dG2rzgpTvm+c3bXIxz6UCUbJkhENNgMufMp3hfmlhJCqZKkWefAaLV5HMei4Ul5B3i
-	QZ1rT1QKrd1WYXOi9hwX4JI7K2agiVoZqojaYLX5ldib+012yV9nMECgkr86UIf5ejhGljUoO1d
-	/DWbaG/IL/oM4SFgm/z6iuYxE5kfwYWmvclgv8lG8lfCLaTlpsd9Ohq8ecSN2YiwSfQMHHBOAX/
-	BUA6UWavt3v41zx+C1dly0oZDWtJUeM4mIgH4Tlp9uUmLLX9/qa/A0kEqFp7j+Vv1Vq7s6VEHpr
-	t5dBa8so1LUhj9/yOoIHQ7MTC+S4VRheYerSu5FfugghSdshgZxKh7Ds61nUYWVJHdepl/QhiGC
-	us4MjwKAQPsGyWykLE26yZUU3EJC/ofdqFchU1qT1IOECRMRc+6C97Xez3IT+RZ3Xr3y6YXYTsn
-	GweZmGjUGQsde3lAWusQ9VVSnvbyXjieQYELXMmKvz/Gl9HkXreYum5Chiet4nwLYkAtqZ4wIKM
-	k0yfA7SPfGw==
-X-Received: by 2002:a05:6512:1cd:b0:5c5:1960:deb2 with SMTP id 2adb3069b0e04-5c51960e412mr2223409e87.49.1797356656417;
-        Tue, 15 Dec 2026 09:44:16 -0800 (PST)
-Received: from CIDTD-L-P-1505.lan ([31.41.93.217])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c6a3sm613790e87.54.2026.12.15.09.44.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:44:15 -0800 (PST)
-From: Artem Martus <artemmartus2012@gmail.com>
-To: Phil Elwell <phil@raspberrypi.com>
-Cc: Peter Robinson <pbrobinson@gmail.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcEmo5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838ED1F00936;
+	Tue, 15 Dec 2026 17:44:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797356706;
+	bh=7CsXq29WranA6HTKqPggckjaVP/JDNqFw+E56oaNNoQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iWcEmo5DL09qlOLZYMX8aefK3ofQou9LVWsvKCpyEiM0LbFydbD67r1FZG19duIZ3
+	 RSN2a7/CxqF9z42UYa/U2Zmep44PidAudoszp6M2xHzqvaYsfsRaomNHRnFjXK1OR3
+	 hF0VbZov9vLa5st0TaS35QcC5jYqKGYz1YaozzVvYP146hDPgsvnVpbmvwtFVnYute
+	 1xktMbClizznkTV0u1YKXv7sIeUfNb5i6S8x4KnExbc9C4GyXj7znRb615wCOCV6Q6
+	 09wF1yRDxYk3GpYSc/92XwZzvg/3tKyuvmuh02QtOQUbe7hpQdX/sXls6ibSeMK9fM
+	 9RVWXbXEe98xQ==
+Date: Tue, 15 Dec 2026 17:44:56 +0000
+From: Conor Dooley <conor@kernel.org>
+To: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
+Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
+	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Atish Patra <atish.patra@linux.dev>,
+	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
+	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Andrea della Porta <andrea.porta@suse.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
-Date: Tue, 15 Dec 2026 19:44:12 +0200
-Message-ID: <20261215174412.18296-1-artemmartus2012@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAMEGJJ1Eo5GRFG-y6U8_Q_eyOMJQN0fLd-Ux7ME_PY5x=aMYKA@mail.gmail.com>
-References: <20261209153639.727669-1-pbrobinson@gmail.com> <20261214102017.132957-1-artemmartus2012@gmail.com> <20261214104358.138226-1-artemmartus2012@gmail.com> <CAMEGJJ1Eo5GRFG-y6U8_Q_eyOMJQN0fLd-Ux7ME_PY5x=aMYKA@mail.gmail.com>
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
+	James Morse <james.morse@arm.com>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
+	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Peter Newman <peternewman@google.com>,
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Sunil V L <sunilvl@oss.qualcomm.com>,
+	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
+	yunhui cui <cuiyunhui@bytedance.com>,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org, x86@kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
+ Shared Cache
+Message-ID: <20261215-retention-facedown-b0aad6edddcb@spud>
+References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
+ <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,26 +87,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="inCup7wzTF8BmfDy"
+Content-Disposition: inline
+In-Reply-To: <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
 
-Hi Phil,
+--inCup7wzTF8BmfDy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 17:24:54 +0000, Phil Elwell wrote:
-> Yes, "brcm,bcm2712" is the compatible string it looks for. It makes
-> sense from both an semantic point of view - C0, C1 and D0 are all
-> flavours of BCM2712 - and from a backwards compatibility stance.
-> Otherwise, "os_check=0" is your friend.
+On Fri, Dec 11, 2026 at 07:13:19PM -0800, Drew Fustini (Tenstorrent) wrote:
+> Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
+> harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
+> capacity controller, so the cache node carries the registers and lists
+> riscv,cbqri-capacity-controller after its own compatible.
+>=20
+> Describe the properties that CBQRI controllers have in common in
+> riscv,cbqri.yaml for device bindings to reference. These are the reg
+> entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
+>=20
+> Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
+> Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
+> ---
+> Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
+> since the binding was reworked.
+> ---
 
-Thanks, that explains it.
+>  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++=
+++++++
 
-For mainline, the D0 binding dropped the "brcm,bcm2712" fallback in
-August, because the D0 isn't compatible with the C1 at the DT level
-[1]. I'll follow that for the CM5, and the cover letter will say that
-the stock firmware needs os_check=0 for its dtb, with a link to your
-answer.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-[1] https://lore.kernel.org/r/20260810-versatile-hissing-koel-7fd6e8@quoll
+> +additionalProperties: true
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 1ba75a57c77b..f1f65bf15f57 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
+>  R:	yunhui cui <cuiyunhui@bytedance.com>
+>  L:	linux-riscv@lists.infradead.org
+>  S:	Supported
+> +F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-ca=
+che.yaml
 
-Best regards,
-Artem
+Putting this in here seems a bit odd, probably should go with ascalon
+support rather than what I assume is the cqbri entry, but I can see a
+world where this makes sense too.
+
+> +F:	Documentation/devicetree/bindings/riscv/riscv,cbqri.yaml
+>  F:	arch/riscv/include/asm/qos.h
+>  F:	arch/riscv/include/asm/resctrl.h
+>  F:	arch/riscv/kernel/qos.c
+>=20
+> --=20
+> 2.43.0
+>=20
+
+--inCup7wzTF8BmfDy
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayF8mAAKCRB4tDGHoIJi
+0tBAAP45deZm9kddqTNl8aLZrBYR6axJRr+A/aB5f/wpbsQhagD8DyVnIvq9BARE
++pz/42JMAnnehRb0sJhDgz88s9fEcwg=
+=JvOx
+-----END PGP SIGNATURE-----
+
+--inCup7wzTF8BmfDy--
