@@ -1,77 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342163;
-	b=dZ7VIObutyx7MkVjXXaolOyQBNeNdg9OUiOJ+6Zq9CmT5UwxJyIz1UArEtm16yiZyra0
-	 l+s8BKFO8inxI1RTBGbIaYqupArk8wBQGj0pU+zKKqqZ+PNNQNhGcq6Sae/EuuBGLOIoa
-	 4M9lE23zsvQzBlmmKsQggnEqOyACcNwAwuTaplDdkD+M3FfH/G3UhbzmjDtxu37cebOcG
-	 YJVk1KgRlvW3hfR/0dqhDkDZ4h3588bf0eZt3Bpr1IScAyu6Nb4SB/xqTdHX4EGOY2mv8
-	 aWfJsl7/rBfezKQSCjuTHAz9JQvBI0yMqruGsi9kUKGYTDMu7gtWrgXR5FAVxPGVMTQ==
+	t=1797342180;
+	b=1iJRCZNFm7NdNs74abTqPQMADfFTktn2O3KwN+c9v1lUV78ScZZ+kF47cB8/WAp/z/7s
+	 a05gywfRB1OsU0ngpLrwm7TIrQButgEUoeDvhGwbPSEuhyrdUGAbXAUVFLuB2Tp576xMG
+	 K7rq7m2jGqtpb2COjGSEiXTNbz8oLquNOdlgCZ5hdiOh1wzzuA4SRRef5Hysway82C5ko
+	 NeXcvq/G9bLurAeCMhbjKWW9X1pNc2mC22horKTOL0Nu3ABoA5q6aisof83Ut4/jA3nyP
+	 q6wJHxg5OSjUT+Yp7NZLlnOnY5yUDllOS4xpgQkZnf35iVevBQEPb8kqmHzS390s5Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
-	b=s03w/BPUXZY6EPOO6XpyD8fMJDFruff907WLaexHUR8DNx8rwFbr2aRmmQTdJt6NIR9Z
-	 UuSgGqwSel2Ers94GiQR0CYvDdsG73+mfktMbNmSvCPcSAMWWLIJlPLg+UTIWEB614XeS
-	 jzK8yFz4DxrrI/6hJYu6NwXYu5BxPg3CRNDpjz9e758mRdwewjbZ6iwnXV4x/fT73Jtim
-	 3QmXcOYIUugHf5A+An+WL/dOtHtPPPdr9kMUY4UYkUM7JQSeRTMJFSIuuUayM2ANVY5w4
-	 ZMBLyj5ENrkyZSt0mZLEGggNM8pJJLa8bLwulFk8w6Am42mlltwbPmKv53ybiN88pFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342180;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zF91JdPW0MGDNIsy2bUOSW4mR414VoKpl6/2uKVJQf0=;
+	b=YyY3XR5DfCUd2XKE+Z7Jk4Mo36y4FGE/Fx8Zdr+vuWti3jgM6Mwk2wg10oTpXW0RMDoX
+	 Myr8xp9IcLCPR0mrud2hkqTpbbA/6//xNIXmqldUK6rV3zeIWDBB5VwRxKbh8VBpoLjQm
+	 Pp//o1NlBC9KcuIoVTFGYIhHmCZsB8p2pi2SK7FWT2mc+gbjVehr/LDjQWteLFwboMoqE
+	 KFM3w5bXasVYeljqnyKAMGLaXc2YKOuMXwm5y31Cj1wKktwpqzzhNXy8JRIs/CRbVzu++
+	 dZpPqsVik47ramgvJ5+6/N79LiALBGsymEGXsHteX9ELolyJDdKgpbCiu8GWuCiJp0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9q4Vyu9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04180606A31D;
-	Tue, 15 Dec 2026 13:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB07C606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnhtiKSF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE85E1F00936;
-	Tue, 15 Dec 2026 13:42:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9q4Vyu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61EAC1F0156B;
+	Tue, 15 Dec 2026 13:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342162;
-	bh=5LVGA2RXsy67xCCNkgw7IS8IID1cqZt+Vcoa0wfYd8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GnhtiKSF2rrh5cXaoY2/TujefuWGr31+vAJbFXX4Z9xvQsVVgDITegrYD4O2b5uDa
-	 N51WChf4EqkOf92CYsbKtuA4HPM5NMXycEylPoa82+qi/5Urw1BA2b1wJRwhTIzz0h
-	 0TvrQtOhNn9GB3METpVOqYwzRWc2cK12Ycu76WqhTUzuPinok+9D2+6PCcNXo9/DPM
-	 S184jtN12x+D+OgobOWkRGv3Vst+CSpyb7NmlF15hgCzvZkSh6QbSkhAquBOvUqQiA
-	 gLb3zmEUEiiOU+tMf58qF7krlnFKhKJhgQtAiQxk20jvtMlM1OWhRhj75I3j1Snwlp
-	 WIGEJ+bqmY/qQ==
-Date: Tue, 15 Dec 2026 07:42:36 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: chleroy@kernel.org, catalin.marinas@arm.com, sshegde@linux.ibm.com,
-	akpm@linux-foundation.org, shradhagupta@linux.microsoft.com,
-	sohammetha01@gmail.com, yeoreum.yun@arm.com, arnd@arndb.de,
-	tzimmermann@suse.de, seanjc@google.com, bp@alien8.de,
-	piliu@redhat.com, mpilaniy@redhat.com, pjw@kernel.org,
-	me@linux.beauty, linuxppc-dev@lists.ozlabs.org, kas@kernel.org,
-	linux-kernel@vger.kernel.org, npiggin@gmail.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, gaohan@iscas.ac.cn, alex@ghiti.fr,
-	thuth@redhat.com, rppt@kernel.org, kernel@xen0n.name,
-	palmer@dabbelt.com, leitao@debian.org, guoren@kernel.org,
-	sourabhjain@linux.ibm.com, maddy@linux.ibm.com,
-	mclapinski@google.com, will@kernel.org, tangyouling@kylinos.cn,
-	graf@amazon.com, devicetree@vger.kernel.org, Yeking@red54.com,
-	blum@kernel.org, pasha.tatashin@soleen.com, mhklinux@outlook.com,
-	x86@kernel.org, ben@cressey.dev, loongarch@lists.linux.dev,
-	ebiggers@kernel.org, baoquan.he@linux.dev, coiby.xu@gmail.com,
-	chenhuacai@kernel.org, linux-arm-kernel@lists.infradead.org,
-	kexec@lists.infradead.org, bradley.morgan@linux.dev,
-	linux-riscv@lists.infradead.org, prudo@redhat.com,
-	mpe@ellerman.id.au, rick.p.edgecombe@intel.com,
-	ritesh.list@gmail.com, hpa@zytor.com, vishal.l.verma@intel.com,
-	qirui.001@bytedance.com, hbathini@linux.ibm.com, mingo@redhat.com,
-	saravanak@kernel.org, mark.rutland@arm.com, aou@eecs.berkeley.edu,
-	pratyush@kernel.org, hui.wang@canonical.com,
-	ionut.nechita@windriver.com, ardb@kernel.org
-Subject: Re: [PATCH v9 02/11] kexec: Add helpers to load the elf core header,
- initrd and FDT
-Message-ID: <179734215526.129132.92345955034163302.robh@kernel.org>
-References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
- <20261127100925.3019877-3-ruanjinjie@huawei.com>
+	s=k20260515; t=1797342180;
+	bh=zF91JdPW0MGDNIsy2bUOSW4mR414VoKpl6/2uKVJQf0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g9q4Vyu9ZIE233ubn23Po/AkAD+veBdXq15AdCHBFZvrCBkAa844GY7rJD40ulz6u
+	 17Mdu/+k+xPZXO+qYtKgGc816rt6lsAHMkVYhTQbiznaytkSraqvqOEPb1Lu5ECv86
+	 YNTykzu22/gs7h7hxyldzI5VTlbCPtjLMkMxFoN4KYBt4hM0B9bE+/qeeTyBrm9nzZ
+	 OEv0+WJKXzBBKL+2eKydlMIk4ecD4SkKfEV/E+jVyFvhG4nvCk5ndzAd7ZW+eqtXJb
+	 mA7adfx0MvR8co7qJHyl+R74Y0JHbC8VLtVJ+TUb/Q6S0Wt10mLfu4VIa10ndJ3B64
+	 035vEH4HSlcGw==
+Message-ID: <sashiko-outbox-270702@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 13/23] media: mali-c720: Add test pattern generator
+ subdevices
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-13-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-13-b8bde344bd84@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,44 +61,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127100925.3019877-3-ruanjinjie@huawei.com>
+Date: Tue, 15 Dec 2026 13:42:59 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: mali-c720: data race and TOCTOU in
+  mali_c720_tpg_set_fmt()
+--
 
-On Fri, 27 Nov 2026 18:09:16 +0800, Jinjie Ruan wrote:
-> arm64, LoongArch and RISC-V load the kdump kernel's elf core header and
-> initrd by hand, and arm64 and RISC-V also build the device tree for the
-> kexec kernel and place it as a segment.  Add helpers for them so that
-> every architecture keeps its own placement policy, which the caller
-> puts into the kexec_buf:
-> 
-> - kexec_prepare_elf_core_header() builds the header once per image and
->   returns the number of memory ranges, which x86 needs to size its
->   crash hotplug reservation.
-> 
-> - kexec_add_elf_core_header() places the prepared header as a segment.
->   The caller provides the kexec_buf with its placement policy and the
->   size to reserve: x86 and powerpc put their crash hotplug reservation
->   there, the other architectures the header size.
-> 
-> - kexec_add_initrd() places the initrd from the image.
-> 
-> - of_kexec_add_fdt() builds the device tree for the kexec kernel, packs
->   it and places it.
-> 
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Baoquan He <baoquan.he@linux.dev>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Suggested-by: Mike Rapoport <rppt@kernel.org>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
->  drivers/of/kexec.c    | 35 +++++++++++++++++++++++++
->  include/linux/kexec.h |  6 +++++
->  include/linux/of.h    |  4 +++
->  kernel/kexec_file.c   | 60 +++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 105 insertions(+)
-> 
+commit b49c29564c2cfebc594651a31346d66545ec7745
+Author: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+media: mali-c720: Add test pattern generator subdevices
 
+This commit adds V4L2 subdevice support for the two internal test pattern
+generators in the Mali-C720 ISP, linking them to the input frontend when
+reported by hardware discovery and exposing test pattern selection and
+blanking controls.
+
+> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-tpg.c b/drive=
+rs/media/platform/arm/mali-c720/mali-c720-tpg.c
+> new file mode 100644
+> index 0000000000000..26fb653ca1aac
+> --- /dev/null
+> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-tpg.c
+> @@ -0,0 +1,584 @@
+
+[ ... ]
+
+> +static int mali_c720_tpg_set_fmt(struct v4l2_subdev *sd,
+> +				 const struct v4l2_subdev_client_info *ci,
+> +				 struct v4l2_subdev_state *state,
+> +				 struct v4l2_subdev_format *format)
+> +{
+> +	struct mali_c720_subdev *mdev =3D v4l2_sd_to_mali_c720_sd(sd);
+> +	struct mali_c720_tpg *tpg =3D mali_c720_sd_to_sd(mdev, struct mali_c720=
+_tpg);
+> +	struct v4l2_mbus_framefmt *fmt;
+> +	const struct mali_c720_mbus_format_info *cfg;
+> +	struct mali_c720_mbus_format_match match;
+> +	unsigned int min_vblank, max_vblank, def_vblank;
+> +
+> +	if (format->which =3D=3D V4L2_SUBDEV_FORMAT_ACTIVE &&
+> +	    media_entity_is_streaming(&sd->entity))
+> +		return -EBUSY;
+
+[Severity: Medium]
+Can this media_entity_is_streaming() check race with pipeline startup and
+allow an active format change to bypass link validation?
+
+VIDIOC_SUBDEV_S_FMT invokes mali_c720_tpg_set_fmt() with only the subdev
+active state lock held, without media_dev.graph_mutex.  As a result,
+media_entity_is_streaming() does an unlocked plain read of tpg->pad.pipe
+while __media_pipeline_start() and __media_pipeline_stop() update
+pad->pipe under graph_mutex.
+
+During VIDIOC_STREAMON, __media_pipeline_start() visits the input sink pad
+before tpg->pad, validates the tpg -> input link, and releases the TPG
+active state lock before setting tpg->pad.pipe:
+
+CPU0 (VIDIOC_STREAMON)          CPU1 (VIDIOC_SUBDEV_S_FMT)
+__media_pipeline_start()
+  ...
+  v4l2_subdev_link_validate()
+    lock TPG active state
+    validate tpg -> input link
+    unlock TPG active state
+                                mali_c720_tpg_set_fmt()
+                                  media_entity_is_streaming()
+                                    reads tpg->pad.pipe =3D=3D NULL
+                                      <-- data race
+                                  overwrites active fmt & vblank
+  tpg->pad.pipe =3D pipe
+...
+mali_c720_tpg_configure()
+  programs mutated format  <-- bypasses link validation
+
+mali_c720_tpg_configure() can then program the TPG hardware with a format,
+resolution, and vblank range that no longer match the validated input/ISP
+pipeline and allocated raw DMA buffers, leading to pipeline errors, stalls,
+or corrupted frames.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
+-upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D13
