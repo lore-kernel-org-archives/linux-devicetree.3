@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376148;
-	b=eTcrev8ZJ09J05dgfcaCip/u1Yl0aNXimfWmksfE6lrHC4po9hsV2wRX4VSBsCRN7K12
-	 hlafnHJH5l0btde8oIGpqhwkCqFNc8INAHby7Ln+Pa6GSoWKISBLRbmpfurD5WMGbbXO6
-	 UC0ik555f/0Jcu9P5BQbNGAfZadn7VM0+/2lRjv7XbpTy+s4f5n6tcr3rV9Aza0DKEuEK
-	 lLt3BXuKUhP7nBwWZN6TF9x2TU/lHtB+1R1O1K2/4f5rxKF1FAuBU2VVfI8HE7wz95qEb
-	 gZSTpASsgu49RxrPBJxQaNgUy/M3bKB3EzOWBnctnk/h7ZkP0pu9iLFvX/opJJ5BA+A==
+	t=1797376286;
+	b=w3PYL575/ilYptLlVdYJq/DQVUO2hICkCjFlypZlIgcQJADWg1oKFDwBgbTb4MmeQ67i
+	 RptUCJS+UFHRWupH7ykWJrIV2DiLwzqMpHi9pn5X3D1NSPPOgM1Ym0tnpTL5PqRqUEr8W
+	 1iYATn0WBe2MFZQRxm2ywSEftPHD6x4cJ3u75njcOtZe0VyAgIovl3Gbh9LQC6XzAVyrn
+	 EUgKVCoGtfguwxy6anoBTIigQYOJCQIIUMHM6WQ7wDVtO8r8kxMnfl5G2mV90vV7X6chv
+	 5Ipbpy8m4K9A/BSHOuFsrTICLoADihchofxsDW4/EWnOzfLDkG7yrqktdBsLVStPjoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376148;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yB+tjGyIzACvC1K+igcEYu8HewM1kxjSIiDAdqFYVIk=;
-	b=M3nM4xrzmEb/v33RY0sETlpMfT8oC0z9A32CUlWOikbygCU5MnANW28M5dqYyze8lcqM
-	 tc4k63rSu0/CVMNUiXbElmZSBkxg9YlWIYTTdaCV7udRGExCtDMubFdTNyFf9pjbbHk2m
-	 lVJGfz3yASTIOKUGDp5E3Bz4QlZzzmgC5EsVzJNsPGuHTLE4OPuHdGjMN163JOvm7N8g4
-	 tTRw3p4S8qKaA+yBdwbkTaBY6kuewTfo1yyIuU8bSlQX7dpSjpQgEQZrgVaHaLMbm1aaL
-	 hGeQRsisIJFnQ05BlnhZ9svPMIz0ViwXHkf/DkYPcSfJ2omXiOSYGgzRXTIfiiUsYdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
+	b=2fciacsjIRN+vNR+smly1rh9XaWp9awGMczf983cPRiClF7BRzRjIk3T7ZOsUAh3JbK7
+	 +Ek+rjL/T6RgYqSJUE7h8v/J8j4/tqAUJMrIcQ6SruWfSTeYrXtpa1FCVAG7TUcAaDHTt
+	 dYP9SC1Pp8aNDJ672HaOp/jYZZD0kRXWMWSfiqbl38akW4/EIyp/zTSCh8L+yWloex+yd
+	 6r40dUstPikMDHGQQhSrPS2Szdoa8TCoqG2ClqBLU6gtslYvp/SJES0PsZVb+w0PQ4WR4
+	 aWg8bTndMqWuX+QXz/avDeXG4Smmcbq8jgEzHR3Pbg8OpL2Q/Bae1eujkzCmJo5NiBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRFlRcuc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHD0GPJH;
+	arc=none smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C5E606A326;
-	Tue, 15 Dec 2026 23:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD00606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD00606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRFlRcuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261FB1F00936;
-	Tue, 15 Dec 2026 23:09:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376148;
-	bh=yB+tjGyIzACvC1K+igcEYu8HewM1kxjSIiDAdqFYVIk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GRFlRcucR/m2zIKrkEljC+zncJngUqAkBDrfFTGzPHS7V16CJ0RvPKJ0m5vP8nbHH
-	 2wISEIhgTVWDh6Q5kj5pdOv2mE5Hdx9TiRHGCs7ZC5vd7QBd6ZFBXgydpgzH7DEeah
-	 Bl03WvQyZNZClApiJuwt1JARa44wiub+1rgGixwfSZBEiXO1AgSB4dW58rl1c/q/yj
-	 t36TGqLs2KcXK3EneaO5Pcf1R2xA1EGjXOnCz/dEbD0F5MVSYs6QtumYzr2glWIiWG
-	 Y1Ivne/ZtxJ3GH2JF0LUzqMt9oZE5NXSJZaF7sY66DpGg1eFjJjXFQ0YwuRQAYB7XW
-	 XpkHbhdzZhbKw==
-Message-ID: <sashiko-outbox-271566@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] arm64: dts: amlogic: t7: khadas-vim4: enable the
- M.2 slot
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lucas Tanure" <tanure@linux.com>
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, vkoul@kernel.org, olteanv@gmail.com
-In-Reply-To: <20261215230037.460215-8-tanure@linux.com>
-References: <20261215230037.460215-1-tanure@linux.com>
- <20261215230037.460215-8-tanure@linux.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHD0GPJH
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b023d545d6so11977011fa.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:11:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797376284; x=1797981084; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
+        b=fHD0GPJHZMPbRu81MD7YlQXDAMsW/dNkNC4NK26bohNHtD35vHbR/Ppjxq7ZOKv4oV
+         tIVO3ssUZ7PosyZhbB4HMFssICMlGu57ZbvGQCeAxQyyTbBNXmKq4haeQ0Sy03MEGGYC
+         H/PE5v/VkJlvC+PvoR8LsoIs+SqsY1Igc6IEvSE1dZT3RaNlq2yPKR6aAsaeg6IWKYR4
+         WZzxPI4+QU6QRzXvbkIGqATiyGD5NcgRPS5eljRedChC0LDha3M/Svm6k8n8Lsn/k7bb
+         gFV2E6FZug95MzndvbEHVlCicsggB8DfX5mI0lMCg36LigPaoqU0mzXnKx3fv1ZrdqTg
+         quyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376284; x=1797981084;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
+        b=xxRxgyh845+T/0T8KToMGc1g8cAVHaKMDQs9JD5bgkKTHX2MLiP71uOK96w8ew9ELm
+         QnedUMLbjeIHKTxc71bJ5TGn70wWbh0PWykbvuxj+9EUiQH2maTSicM24wheG7rLmfU+
+         EQ5az8FSX7BnmQbNQ5erYqusVpbVZq/lnnoCDkXQRvLfe5s4S69Ll6A99eCzoqnC37+R
+         x2tRHWSTKvG2Rx3cgzH0h5yBhnhyZOGpXcTiEBG45ajeBxCpsqkrEBgB2VjJ0x5ix9OU
+         mk7s4pP0bXzRTiigk9X8R/qA/Ahhwe5XwO0al3F66yEntboNC6Aqfeb5zyAv06pjXAsO
+         hpcg==
+X-Forwarded-Encrypted: i=1; AL+hErGki1s3OqQEFLMOIJ5JfOmwOol7Wh0CY5zLermae8htRwD4kbMkVH2Q0b6xCSHyiSBtGDL29/avhdV0@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9UkCsRjCjdzjIhNz9/9x4cBSZ4k5k5UO/dyTktZ43tWJreWID
+	7YEUBd777REfH4LjoX5gt9pSpUxMjVRy2+WdEUKPx0InmXcHa/u01IkJ
+X-Gm-Gg: AZFdTZdz4ZFNryfgKSQHSuCE7jA9NUSyfDvqSyVZ0pGM8jdMXCZtR5bgAfoZXKUrxsr
+	DoLFxiQATISHFxFhQMLo2cdW6vVopVwL6fX+QlN4UsW/PyDnbLsamh0+spPxfi8n0/Iewvd+cyj
+	YL50RB5ovpiJh+fafi9hCRjNcx5PWIjHlt+O84hhm9FqOyi4qXnUHOt8cvFUX3+Yz1zq8SygdfM
+	m+KjQnZwsZoYzesw4dp/Dl4lfyPjC+pS5Fu08V4a9DjNrtPy0bS//bOUDjbLsNnzjJBwMGXq+LP
+	d9o1NPeG7MQL5B79pAVHNqNhlpQyGugpBJAvci6Ym9J1yQ1ikgsajtLRjm5gDII7L2bH+z2llBu
+	4Jqou9luOSyerS3UNTa/rB9twps8PQIrN6Ae6+fkJ0d5/8O6v/9C5r8aXkeX4gKcafoLU4KkGZz
+	aBdEWPLYSSQelAMOzfpq3SFQMyQXEMIK9/jGMZC3w3O1gWKYhuxx26vbqPNnVCcX//hh28vcGDr
+	MTsaQ4ipGDwQKi2wTb7zkKkDraxqZLdydcqFMLEVVdselmjK7gfmrJ1lUAqxn5mnhkizBKnF6i5
+	uGpymFm9Kde/DmHOQd/176JzLxWOEJIZIRKJ7yj2ewGEGZV4Oj45A+UDt/mLgWEKuoFgDMBrW0c
+	TnTQDfBZAe1Krn9+QOhAJHgpS0sqotViD0JFqCEQduVNKxqmazNFaaawdCWXFYHoTaBd+NTx/cX
+	ipOgaATOUOUsC2JJs0PJToQTC0o7AtvRLvhfSInBVdmhZ0hJhy+Y3rO98U3ICUNmYbhTtqPxQJ6
+	rI=
+X-Received: by 2002:a05:651c:1991:b0:3b0:1b49:ae07 with SMTP id 38308e7fff4ca-3ba09845a38mr672761fa.28.1797376283566;
+        Tue, 15 Dec 2026 15:11:23 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dee80fc3sm1746431fa.30.2026.12.15.15.11.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:11:23 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: David Heidelberg <david@ixit.cz>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/panel: novatek-nt36672a: Add Tianma TL062FVMC32-01
+Date: Wed, 16 Dec 2026 01:10:16 +0200
+Message-ID: <20261215231018.168707-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,70 +109,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:09:07 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] PCI: meson: silent T7 DMA failure when
-  CONFIG_DMA_RESTRICTED_POOL is off
---
+Add the Tianma TL062FVMC32-01, the panel of the Lenovo S5 Pro (SDM636),
+to the nt36672a driver. Init and power-off sequences and timings come
+from the vendor device tree.
 
-commit 7f73f72429c86d46ce4d9267615bbf59bab86bdc
-Author: Lucas Tanure <tanure@linux.com>
+Tested on the phone with the driver from this base built as a module for
+a 7.3 kernel: the picture is right, and screen off/on cycles work with
+no DSI errors.
 
-arm64: dts: amlogic: t7: khadas-vim4: enable the M.2 slot
+On msm the panel needs Alexey's prepare_prev_first patch [1], like the
+other panels of this driver. The series builds without it.
 
-This commit enables PCIe A and its PHY for the M.2 slot on the Khadas
-VIM4, reserving a 64 MiB restricted DMA pool below 4 GiB for it.
+Changes in v2:
+- Patch 2: add page switch helpers like the ones in
+  panel-novatek-nt36672e.c and name the pages used by the new sequence
+  (David).
+- Patch 2: add a comment that the vendor sequence turns the display on
+  before exit sleep.
+- The commands sent to the panel are the same as in v1 (I compared the
+  command streams), so the test above still applies and I kept Alexey's
+  Reviewed-by.
+- Link to v1: https://lore.kernel.org/all/20261214143351.94173-1-gabin278@gmail.com/
 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dt=
-s b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> index 91f81f7949bf8..99f4425997378 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-> @@ -43,6 +43,13 @@ secmon_reserved_bl32: secmon@5300000 {
->  			reg =3D <0x0 0x05300000 0x0 0x2000000>;
->  			no-map;
->  		};
-> +
-> +		pcie_dma_pool: pcie-dma-pool {
-> +			compatible =3D "restricted-dma-pool";
-> +			size =3D <0x0 0x4000000>;
-> +			alignment =3D <0x0 0x400000>;
-> +			alloc-ranges =3D <0x0 0x0 0x0 0xe0000000>;
-> +		};
->  	};
+[1] https://lore.kernel.org/all/20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru/
 
-[ ... ]
+Andrey Derkach (2):
+  dt-bindings: display: novatek,nt36672a: Add Tianma TL062FVMC32-01
+  drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
 
-> @@ -354,6 +361,16 @@ map {
->  	};
->  };
-> =20
-> +&pcie_a {
-> +	memory-region =3D <&pcie_dma_pool>;
-> +	reset-gpios =3D <&gpio GPIOH_3 GPIO_ACTIVE_LOW>;
-> +	status =3D "okay";
-> +};
+ .../display/panel/novatek,nt36672a.yaml       |   1 +
+ .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
+ 2 files changed, 172 insertions(+)
 
-[Severity: Medium]
-Can PCIe endpoint DMA silently fail here when CONFIG_DMA_RESTRICTED_POOL
-is disabled?
 
-PCI_MESON in drivers/pci/controller/dwc/Kconfig does not select or depend
-on DMA_RESTRICTED_POOL.  When it is off, fdt_init_reserved_mem_node()
-still registers pcie-dma-pool, so meson_pcie_t7_open_dma_window() (from
-commit "PCI: meson: add T7 support") succeeds and probe completes.
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+-- 
+2.53.0
 
-When endpoints then enumerate, of_dma_set_restricted_buffer() returns
-early because CONFIG_DMA_RESTRICTED_POOL is off.  Endpoints use the
-unrestricted DMA pool, so DMA outside the 64 MiB firmware window is
-silently dropped by the T7 memory controller and commands time out.
-
-Should PCI_MESON select DMA_RESTRICTED_POOL, or should
-meson_pcie_t7_open_dma_window() fail probe when restricted DMA pools are
-disabled?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215230037.4602=
-15-1-tanure@linux.com?part=3D7
