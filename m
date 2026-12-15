@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353609;
-	b=l3xsHIJBouiZI3C5g7Xk7giKX/lA5+6ZVUoK5HXw9X8MEHtgj7ivfllyrbirvWUOJjz2
-	 2+n+UGHaOKzma/So/SJwLQ7+ceTXyQj4lgUBhF5TfZI/QsMMguaVemepNCM2ethJJ1WLo
-	 MLSsa2QXgZ3jdVOt6NUSD2Q/TWJrBAN0z926IZf1blxLUziNtz/0W8azF2YiuGt9+Zrgz
-	 1ilP6sCvVRVbQ1HJ21/rjas/GCMwt/S+sWYt6cLrrPaGcpg8kkSFxthE+mZytOT1DhGOr
-	 PP+m80CCiR9ATOAWEgnkj8GB5ckbxO+c9aCJj4R7H+X1VnDgciU//v/kmzUqeIkea1g==
+	t=1797353727;
+	b=XTbtCkFub58MN4knFYgMA7sFUU8kRHNjUL0QUcUcEp7w2f35yqAT+U1+OjfJJ5MP5aVk
+	 W7VIszXV5Cq46WJmG3MWQa9txxYKwt2MRhzam5BVk+2GFVqq7WHb391hhH6JRuswP9ZkS
+	 4u9PFZD/jH55yyNA+0HpYpZoRw1IfiX4lZJHX/cTZbG6dewrPXRfziYPC6siHz4O09twl
+	 bwf5ViocUJoVLhJ+HdIRhS3yzxOPnTwxfSlaZHpMNGvvmVPyMGcnUQecp3CCrQntM9OBy
+	 w8Dk0My5jRInBrLVdvA1oHdXQMsulL5vlisrBOSu0CrdN25O5l+c7Aa9JzAhT96Pmjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353609;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
-	bh=y3lMiXkbggd6R+LKMKuCZxwP16h/0AsOBu66fT7c0DQ=;
-	b=B9CIod1/FbGIiBgkEVmLw2tB8u0Lgf3cl2JtoH6E5K6ai1XWVciAKCqHYcLtpLopKBev
-	 /3jX84G3TvcU/kL7lIhZiWGTlkMty4L8P6AHmHm13FTkJgOo71FtngCfj0Naw+7mle/mo
-	 KeevalR3pejHlUChet2HqbMDsjep+ZSxh2H1j3R6P1cLOfLEKQsxFg6Xm80hAaz3JnVIR
-	 Cm3C6d5DApkSfRoW//IJGyjEdmYfLzDo/4WC9LSynp7/dqxK4pYSr4OQ88gtFRUDkeHhY
-	 jQNqTUyb4ovwrKC/WvNUFsVBq62QzvTWnkWnhlOEABWH2LXayWyrBVSV1Wm1uWoE/Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
+	b=buZFDKwYyQr7lm9RbY/qQiwaEmyWVPpcLPd1/PmBNlsk6QMXotdzBUoUNKmajPl8oUiA
+	 5bQJ87MDuYhK+279cHpEw5bWx4ZX0lrFmYssKeZvBhUNkP62M/+ZGiFTxwpuBCBq2Y5H9
+	 BN1fNax598wgBjj6nEhAGzsgbSMxm9QEOoSS3n02Fw3orthPCltAZy/KRUmoDmXtksFbv
+	 RIm7vHfJaXHX3yG9HvTQXXSGt5hL4PgP+xL0SqSqTx533hXbLUdIydzziCUdmjs32Aa7j
+	 GOjucOjd/L2yGA05ESEVm6U1/hKmHZR4jxf2TYn7LgsVhmlNwEeTX+bCJwW3Y7XrMLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ATbYRyTl;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18177606A31D;
-	Tue, 15 Dec 2026 16:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18177606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16F8606A329
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 16:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16F8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id A505582CF8;
-	Tue, 15 Dec 2026 17:53:20 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PvgYJCYXRrRE; Tue, 15 Dec 2026 17:53:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797353600; bh=5MpZb4HvY9ZIA/eG8Jt+wfTKVI29PCQnKe2zSv7hIGA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OH7vH9Bc80j732Uk/I8Bz+U9o8GKWTBl+2cvwWuAJ/9litbgrLjscxGYeUXiY0ueA
-	 s8pRxRANMEcpwVBNWft1s75/T2izKv1HxmjyvkcwGyWZGkr3HNkQrghnBS9Ch4bV+w
-	 yaTvcshwpYyYtYvEtd3E7Vquj9jYoIb/6X0rDFezspiIiQ0ZqsTi3L4ADReXdMEa7X
-	 MOSa6va7pKU1YDZ4Owofk4+9oh65mBbc6futtnBQQkVNv91+aPaQhejM3BopEYVQKt
-	 Uy88RXA28kFPGcOfW3jM37Nbsdt3Jq93plyAZ8P/+6O8jdHXb9NtcKVSnEi4U76R9g
-	 M2eEMypnZuzOg==
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ATbYRyTl
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566eb60272so3225266b.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 08:55:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797353725; x=1797958525; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
+        b=ATbYRyTlZiqaKpGpPIyexsdN5Y75Be1mZzg+AQQ5DQHWD/BumMFeK/fXoszYHFeOqD
+         kop69g+CpFuuwXO0sJcpduz/GEruTZMPfGqBqaQO9Iymtrt2dfAalzANYqJrKihUEca1
+         Z2T3zaBuEEyAwRxhE9NdqrRxTkgGov9Q5xZfE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353725; x=1797958525;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bSv0vw4p9IDKHjv05ul9VsO2OElvKXZfAda6AaX29X0=;
+        b=rLjeD5w2DQh3YtSIvPmrzcSaPDeOeQ4mdVng+HQDvb6w8cDUIUqZ7QoedEo5jKa9TB
+         jYcwRnKzdj6+dg2GD/Wl4wOo4pZyCi4pTmZnM+aIfK33auFioKIWPbx1Mqnv+OH+t37r
+         QNTfX0bZyChtUr5jkAe9SzSo3XqclfKe02wVh52D0GaEih3vRhXPkEjfykwtWWC2LQgW
+         kmMQiRr9mIn6Cfb9fsvFICifYlkn07pSDGtCoXlbGuwd52Xd6elVikPvXN74Ex7sNCOC
+         18eRXI4umyi60GXMI8tLJArZWKYG0CUCv99MP0jG38EL3t7Sx4tZeBL2Sj1BGgml6SLU
+         WsFw==
+X-Forwarded-Encrypted: i=1; AL+hErFJkv1qhGuKQv9xu7gqgC4byugaHc+E6SJFG2QmnOhs9iN4BABdbLzStQvUWYhznv7XeNxAdWRhs6Rn@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKZLP4dM8zA0lI+vhOFHUj6yBtZn8MEGRfjVTweHvZsfzJCuDt
+	CMcrgTObsMnd3ww5OtPaobrKXd3q2Yn2E5//vn2vPhU7OSkYjZ9bl2r9sPQ2uAQ/O7x3Za/8wOx
+	xMXJ1Br7p
+X-Gm-Gg: AZFdTZdIwuAxDEXq1l+UwZKnerFXi0l4n+tu9ALEz/IsEAPX3mq6q1cMtoHfmRqtG29
+	eMw5//8LedGrqwGWjTtjIZSkHpbiknhKLFWsVLprWxyduzVQvajVyzHSOn/JjP0jjkjcrOgC04N
+	WBuqX8I6IaNALXdhgOTqDDu/v98xNTdb1BKzvI4xstmsdfR1b/LQDJbUJJJMGcBK2YlPZVNAADc
+	cXrgUE3IqlUtpblWiXla0n8153eKaq/Uuf7Vs7qGauvWDmRkV/Q9q28LTCkJqVRts6iOAjHZKu0
+	BsSx8O1XjA2SWYTyfsNG7eqJZjjq5s40GBf/kPjzCn9JTgMJDDWUnWzpphxIYw+YG/SI0ZJPLlj
+	2zVw3pc1p0Iu79zbBo1kGtzEUO5sdwU7abJRHoCMhO3PyQIkPs33agm1PDuWDUMbE7Snz+l58+f
+	dnr65mGWMHmCOVrXPyQAQKeo842NgbT9lb/jCkofjs9ZGrdp5lTdzhWqGe9jmsVJNrpLtaV6sm7
+	s9o0Rxg4YFj3Ty6NE2hYJus0APWGRLO4Kzq9UwhWk0G8S4EGn7VJSD0n6NXSc5SfMQX1qcRTbKm
+	7pznXLdYKXE0PXRogXcALqZtYnhJ22jXJxY0vGiEdX3UWL07HzoJt3G4ng6MPCK/aOadMU1E813
+	oz/M6aUm1bDzSZAlSrLGN6Z1vSAMoL1YA7qU=
+X-Received: by 2002:a17:907:e98b:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c566e20074bmr20039866b.0.1797353725059;
+        Tue, 15 Dec 2026 08:55:25 -0800 (PST)
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com. [209.85.208.45])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5657893dabsm81300366b.66.2026.12.15.08.55.24
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 08:55:24 -0800 (PST)
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso1217711a12.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 08:55:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG0FpOb77V/uEJUUpu1F8yjqoXB3KzJVRADCJWA5zyN5Gh9wjyqwMasVO6oTVSnlB1nDoSjbSYGzycF@vger.kernel.org
+X-Received: by 2002:a05:600c:3f0b:b0:4bd:8aea:160d with SMTP id
+ 5b1f17b1804b1-4bd8aea1633mr56184345e9.4.1797353346910; Tue, 15 Dec 2026
+ 08:49:06 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,62 +95,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:53:19 +0000
-From: Rustam Adilov <adilov@disroot.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
- <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
- <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
-In-Reply-To: <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
-Message-ID: <18f875f55868396d0849392ec30c5b47@disroot.org>
-X-Sender: adilov@disroot.org
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261214-hamoa_come_edp-v1-0-a1e60279ce19@oss.qualcomm.com>
+ <20261214-hamoa_come_edp-v1-1-a1e60279ce19@oss.qualcomm.com>
+ <sashiko-outbox-267975@kernel.org> <CAD=FV=U3rhRMcOVwxNvCD+_3yUnjpvsyctx1idLTRgPitjDwBA@mail.gmail.com>
+ <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
+In-Reply-To: <ayCmkRXcF4jux2Xw@YUANJIEY2.ap.qualcomm.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Tue, 15 Dec 2026 08:48:55 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=VsGiGivASmrRVgy+8cPEZ3wHMEY1DG6rafjZQ7SVD6=w@mail.gmail.com>
+X-Gm-Features: Aa3M54rePuDUFnveRRTQXiQ7wybvqvfrHqFB6dsyuU89CzT06m7tLDCBOZUtDq4
+Message-ID: <CAD=FV=VsGiGivASmrRVgy+8cPEZ3wHMEY1DG6rafjZQ7SVD6=w@mail.gmail.com>
+Subject: Re: [PATCH 1/2] drm/panel-edp: Add Chrontel CH7513
+To: yuanjiey <yuanjie.yang@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-msm <linux-arm-msm@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>, 
+	tingwei.zhang@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello!
-On 2026-12-14 18:13, Andrew Lunn wrote:
-> On Sun, Dec 13, 2026 at 10:47:12PM +0500, Rustam Adilov wrote:
->> The RTL9607C family of SoCs have an embedded switch that utilizes
->> the same Realtek CPU Tag protocol 4 with 8 bytes in size but have
->> a bit different of a layout. And that layout is also different for
->> TX versus RX sides and introduces new fields not seen by RTL8_4.
->> 
->> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
->> share the same semantics as in RTL8_4 tag. The REASON is the same
->> 8 bit field at byte 3 but numbering seem to be very different.
->> 
->> Add basic necessities for this cpu tag variant to function.
->> 
->> Tested-by: Taiga Ogawa <zectaiga@gmail.com>
->> Signed-off-by: Rustam Adilov <adilov@disroot.org>
-> 
-> This has some build problems:
-> 
->> +	if (unlikely(proto != RTL8_4_PROTOCOL_RTL9607C)) {
-> 
-> ../net/dsa/tag_rtl8_4.c:365:31: error: ‘RTL8_4_PROTOCOL_RTL9607C’ undeclared (first use in this function); did you mean ‘RTL8_4_PROTOCOL_RTL8365MB’?
+Hi,
 
-Oh yes... i found about this soon after from sashiko review. Clearly i
-shouldn't have blindly trusted myself to spot all build issues without
-compile testing it first. I spent some time yesterday trying to make
-backporting this patch series work on OpenWrt so i can actually build
-instead going back and forth with local files like it was originally.
+On Mon, Dec 14, 2026 at 6:31=E2=80=AFPM yuanjiey <yuanjie.yang@oss.qualcomm=
+.com> wrote:
+>
+> Sashiko is right, and I'll drop this patch in v2.
+>
+> I went back and checked the board schematics:
+>
+> On this SoM, panel VDD and backlight enable are driven by SoC GPIOs,
+> not by the CH7513, so the panel-edp delays directly sequence the
+> LVDS panel.
+>
+> The "CHR 0x408c" ID is not really tied to the chip. It is the EDID
+> from Chrontel's default Boot ROM image ("CH7513A000"), so it says
+> nothing about which panel is behind the bridge.
+>
+> So v2 will just be the DT patch, using the default conservative
+> timings.
 
-Sorry about that :/
+FWIW, this might be OK for a short term solution, but it means you'll
+always be booting with a WARN_ON and with very conservative timings.
+It sounded as if Sashiko was suggesting that you actually model the
+bridge chip as a driver. I haven't looked at doing this, but maybe
+it's right?
 
-> 	Andrew
+BTW: I sorta have to believe that the bridge chip has some type of
+storage on it that holds the EDID. If it didn't have this, how could
+the display resolution / display size / refresh rate / etc be correct?
+If the EDID can be programmed, it seems like you could actually put a
+proper panel ID here? Of course, then it would come down to how those
+panel IDs are allocated...
 
-Best,
-Rustam
+-Doug
