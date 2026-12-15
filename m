@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328234;
-	b=vDQnR4RBw/1HnPS00sldh7eqQUlDX1qudE+zBp0Ea1PQV3PVMV3wy8eLxfppus5g/mLq
-	 gaXoMbqLmGlb6MvrEr2G4gdSsomPo8rvgn5haUY8+8FQfhOGvQ3xwTmG5A/4oFyNZz1zy
-	 GvPlUaZwewrheYPanOf3h7zkWdMKXJckXfHgKIHgBuIh1WAWOwQvI73wNH3DmicTpavjs
-	 uP6g2zw/mp8FVopFrcn64tvHixBZJXRLtquX4Xl2oDtOdPNmv714LO6GadBOAPparXPau
-	 W714nqWYaIketfuiZdJqaYRKmztpNAOrKXZD8yLT3NBjTgK2l4BfrcfibDL6iLODJvg==
+	t=1797328236;
+	b=SHNtK3DacH7iWddTj0UxtIslQr4xSwrmMy3LrkFRQHdE4yJc09thAqJU9ZeWvWuu9vVM
+	 YJDeevMLtcbfQIxtEjwBYjema7bsOE4ibyYxuPkm7Ev7b/PLL52bEEoDX8HNUu6POx1eE
+	 jTFHQqh+rdD48buSAfCBdPU7kG1TxDTYwYmCUitkbNVItGhwY0Jau5dLCYkHZZYfB7Fs2
+	 kIdE8FRCXKGMyazCzavw7liqxuVbiZ6H1p31G9CtZR2ZlsRTBfDWiK8962Z5cieFuc5YE
+	 yXuO1zyEtffGHN9odOfNW3RAN1YS4aO91b+/TvM61pk2fx/EQySEPAKLx/rtwNKr8FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328236;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=CQHbRJ7/HaXGwsvoIKRCahHnkB9oJWGqiPuD46LMl+0=;
-	b=I6uq77ed/L+qrhoOgc3NA1NS51AlpMguNQG7REche462UIYjM4RDMowvwLMOlGiS4mH2
-	 87MGFlSfNbCLhoXRRDG+PvuWRpEcwepTLGLaDhGCYEUCDslAGy5lPUb//076+Uu1Ev+NI
-	 LiFTcLlyLeZ7G11VcrCCWy1VTeGmg+r5LP6SBgQQruWGDIQD7le7x5XzKHvhzOn2SGEnn
-	 c9bBLIS0k8fzUG+M+Yib96OQKvTj/abndT8ojiWaoEtQ8Fp2XOv96n70Eb15otl47ocp7
-	 03Nzj395Ymn4BpjBhBcv7qNbt0UVsgm1NqRtuDSdKy0WcMikwifJIkVADwX12hDoNtg==
+	bh=V9iB3p9Cae/Q+N1+zxLh8KvY7GzP1G/lf/bWfZbcN0A=;
+	b=JdbqRq8cLB489tIojiNw1B6D7FEpFoyXFG3VX2SpZ3nYJotxRAnaxWVTiV5+V+HOkYRC
+	 RJYMs9cGNYNiE7x6sdb4z5ns6Rji7P1Tvv036uE5NOqgSQ61/4xD/09bIJi++0pJ6G1Cy
+	 zcW5lXUDa67OgSinL7s/9bl7RqxrlRbugA+r2R9G9iTcoVRd3gqTwYzYtCDPLFsdYcvOI
+	 rLzquTHBeWnFUr/UDoWgJssgOJ5dytVL0yWynhiKqvUF5LIenErEyvlS15+Ee3knnhR2u
+	 MdD7g9brfXym/UNXoFcjGGHwb9AkAP5f0k5/E+KOukWENoz3QtLXqfJRONxTsb8kdQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HC+CCMYk;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7zIuigQ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 341CD606A33B
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 341CD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E321606A698
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 09:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E321606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HC+CCMYk
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=r7zIuigQ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 61BB2C08CA6;
-	Tue, 15 Dec 2026 09:50:49 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5A4B44E419C8;
+	Tue, 15 Dec 2026 09:50:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BEB3260080;
-	Tue, 15 Dec 2026 09:50:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F7BF103C1CB5;
-	Tue, 15 Dec 2026 10:50:28 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2F50E60080;
+	Tue, 15 Dec 2026 09:50:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9A6E9103C1CAE;
+	Tue, 15 Dec 2026 10:50:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797328231; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797328233; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=CQHbRJ7/HaXGwsvoIKRCahHnkB9oJWGqiPuD46LMl+0=;
-	b=HC+CCMYk5UcfIXpddPxdaOgd8MfRNtP+i1C1+2yQ9aQgEGJNlwnE4BhY9P4Tgx4n6oe0D4
-	4niIbJBE31YMtDOnaFRpA8Kpm2d44ZLX1J5UF/A8XaRghOxc4CPmn8etiC9Vio8b3htbg3
-	g9iJ+JHYlt4NRWE9ExCIUAq8Wac5NK5frsLoiyGr7RZAAs/9OGvNBczr9Y/bLMqkU3i7CU
-	mHeEmMkosyybmvuvx977166nYJRL320SHRZi7rEnM94zQkWcxhO/Fb84aMFm9BU7fmI+xz
-	qN9VMiFhBkUeJP07PLeyvgp5RFNT0NG0xPLCxbDaRnc9gqh9Wd034pvsRFmqJw==
+	bh=V9iB3p9Cae/Q+N1+zxLh8KvY7GzP1G/lf/bWfZbcN0A=;
+	b=r7zIuigQwrH3ErQqQst6vz2PgmIiFaSne9v4kYwxQzOFYPD/+HJ5CK91Ulir1N3Ls6RM8v
+	yDJBfxPaGvjpV+8uENRPtQqEPL6SbwVXQ9IthE1++A/rQuJsu37yHNnLfKitY4SO6cAz4o
+	eO0KBCMz6HuMSEo2cR/Mc7iJQY89YeHiN51l4zkFeGsTpu0a/F72iPnU7ZhqwcRncOhftZ
+	didS1aSRtJ/b5YgAiQgX6RQ8lxDwt05RAaLiZ7VBmSJZ8c6Dk1dUKpQEratW2Nhlq+oIPd
+	wzd1AETJHGcsbldKtLLeAkxCQK5YIgMDX6t99Yy+c9NGu7kBEdydvib9+FWm0A==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Tue, 15 Dec 2026 10:50:00 +0100
-Subject: [PATCH net-next v3 05/10] net: pse-pd: tps23881: Use new mW/uA
- conversion helpers
+Date: Tue, 15 Dec 2026 10:50:01 +0100
+Subject: [PATCH net-next v3 06/10] net: pse-pd: tps23881: Clean up register
+ defines and comments
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat_tps23861-v3-5-a6c9edeaf9e8@bootlin.com>
+Message-Id: <20261215-feat_tps23861-v3-6-a6c9edeaf9e8@bootlin.com>
 References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 In-Reply-To: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -83,39 +83,63 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-Now that we have helpers for the mW/uA conversion, use them in the
-tps23881 driver to avoid duplicating the code.
+TPS23881_REG_DIS_EN and TPS23881_REG_DISC_EN are two names for the same
+register value. Keep only TPS23881_REG_DISC_EN and fix its use.
+
+Remove the unused TPS23881_REG_CHAN1_V and TPS23881_REG_TPON defines.
+
+Fix the tps23881_get_of_channels() comment which talked about managers
+instead of channels.
 
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
 Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/net/pse-pd/tps23881.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ drivers/net/pse-pd/tps23881.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index f5d5ebef901ea..2daad7bbce623 100644
+index 2daad7bbce623..6013b875d5312 100644
 --- a/drivers/net/pse-pd/tps23881.c
 +++ b/drivers/net/pse-pd/tps23881.c
-@@ -444,7 +444,6 @@ tps23881_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
- {
- 	struct tps23881_priv *priv = to_tps23881_priv(pcdev);
- 	int ret, uV, uA;
--	u64 tmp_64;
- 	u8 chan;
- 
- 	ret = tps23881_pi_get_voltage(&priv->pcdev, id);
-@@ -466,10 +465,7 @@ tps23881_pi_get_actual_pw(struct pse_controller_dev *pcdev, int id)
- 		uA += ret;
- 	}
- 
--	tmp_64 = uV;
--	tmp_64 *= uA;
--	/* mW = uV * uA / 1000000000 */
--	return DIV_ROUND_CLOSEST_ULL(tmp_64, 1000000000);
-+	return pse_uA_to_mW(uA, uV);
+@@ -32,9 +32,8 @@
+ #define TPS23881_REG_DISC	0xc
+ #define TPS23881_REG_PW_STATUS	0x10
+ #define TPS23881_REG_OP_MODE	0x12
+-#define TPS23881_REG_DISC_EN	0x13
+ #define TPS23881_OP_MODE_SEMIAUTO	0xaaaa
+-#define TPS23881_REG_DIS_EN	0x13
++#define TPS23881_REG_DISC_EN	0x13
+ #define TPS23881_REG_DET_CLA_EN	0x14
+ #define TPS23881_REG_GEN_MASK	0x17
+ #define TPS23881_REG_CLCHE	BIT(2)
+@@ -50,9 +49,7 @@
+ #define TPS23881_REG_4PAIR_POL1	0x2a
+ #define TPS23881_REG_INPUT_V	0x2e
+ #define TPS23881_REG_CHAN1_A	0x30
+-#define TPS23881_REG_CHAN1_V	0x32
+ #define TPS23881_REG_FOLDBACK	0x40
+-#define TPS23881_REG_TPON	BIT(0)
+ #define TPS23881_REG_FWREV	0x41
+ #define TPS23881_REG_DEVID	0x43
+ #define TPS23881_REG_CHAN1_CLASS	0x4c
+@@ -551,7 +548,7 @@ tps23881_pi_get_pw_limit_ranges(struct pse_controller_dev *pcdev, int id,
+ 	return 1;
  }
  
+-/* Parse managers subnode into a array of device node */
++/* Parse channels subnode into an array of device node */
  static int
+ tps23881_get_of_channels(struct tps23881_priv *priv,
+ 			 struct device_node *chan_node[TPS23881_MAX_CHANS])
+@@ -888,7 +885,7 @@ tps23881_set_ports_conf(struct tps23881_priv *priv,
+ 		return ret;
+ 
+ 	/* Disable DC disconnect */
+-	ret = i2c_smbus_write_word_data(client, TPS23881_REG_DIS_EN, 0x0);
++	ret = i2c_smbus_write_word_data(client, TPS23881_REG_DISC_EN, 0x0);
+ 	if (ret)
+ 		return ret;
+ 
 
 -- 
 2.43.0
