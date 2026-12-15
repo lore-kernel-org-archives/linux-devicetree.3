@@ -1,67 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293058;
-	b=zzfZC3XiXOtEBFp27T4yVzj2pK8P5yQqotgmxLCIjDm5Nkk1rmfcIPMY0Xux6K55GBSu
-	 44/MzoWwmG0Uyb+5Pkv5Zyop6xFGYMrimhk1eSF4ykIehLFbMGSHaHVccrFcZkrdpxOYF
-	 fzdHKI1KpJVaENxM9bkrEaEMS3JI4ZGAbbqUMmFCBJu7vkJkHMPe9UOR+H62EfqJGxOIa
-	 rjeYWY6yVGmLzD9MZKbn/jpGjGRpL0HOeh5QR6TPXKqLcog7GBj25KKuxl4RKXxDAGfGz
-	 XyGlflapILXjziqHV5ww4ZYIJWlbVXVfW1OPymzh96Emo0zCehE6LxL0lsacvQ2OWmQ==
+	t=1797293302;
+	b=J5Ns7rOP8FjnNdZudcagkUuRMOJwIA6mLSQVoNrDPllOF+KpQrrvzq26yoOsqUE+AXtZ
+	 sCKBqdhrsiQGsNJZVGAAZjX0UDfBb7RWvHFmaiwB9EoqJ1rvJZ/Ea2V16A8/ZFCrDw5Gh
+	 uRSrXi5dGCwQ7UBeAgyJRsOuhUwa44yP7DMKj3xKwwe5KMPVF1T7i4Ges6gTV+PfWGZlR
+	 GMVhr+3v2BVAe6EDjf7++2woyHodEZqsfhvXV8m3aedDaBoEemURXwKleIUtUtWsHIiau
+	 mHs/O3b9npcSaWIikldqukNcB8M3QJOdHCMYGakl7CYstTLZBv7gqCoQ9wvlRvPptLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293302;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MA/i5iGWoAuxPbNYa3IvxxlFhDbmeY9s7aEVNug0Rgs=;
-	b=I1cR9gtzED6W2aN9qHby4jGEOj/MXMMQmWEHgq72vY6ZuVAmc40wid3GpeTzd+PhYiEF
-	 OJX+jcVp//tKB+uyx/9V3FCa7qkN07O7V3qxxwyJS2npb3GSDRL+pdhk+pa0F162TZWpp
-	 wn76ZQr1Gk2Crem1d49hLXsUqZN3KMZ0LKsrzq8GZXcdlhGRZMOz3UAC8eoT+6AvGn9qb
-	 2/E7MW/GXxgRqu5lQXJIOlm0jFW7F05hKVVuxecJObrz/DG/baFP4uAWhBTaQs64znjVa
-	 mVskIpgcsemGgNx7YZh5YXiG70OeMgZj1m8zecTvvVUkyXIEG0Nrq1/37XCLsAiGlFQ==
+	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=;
+	b=34nnrm1yK4y4DnVa6NMw9H4wDyFBR3d+ulXfluj464566pMa2lR4E2Qw8RszsLUAxiYP
+	 5aVHSG2GjObC/PB9TZgnHC7GaBwKxzf20OJ2Shxix645jVRIT4NRNgX3LhWKUIaoMKPce
+	 1eag1sBqgVBJpKq+68/90zW7dsGXo2hjrvHiy2qi5mOve6aHqaD+lnuNJuJmgwvIZKPcM
+	 JEywk8FI+cWnNfHqZlqlXgefMpLl2RyRy7kDEs7MCxdjtorrloJXFMfhOEuq3NtYVZzAt
+	 7anHRkLGV1kFpAcbIDqw1eN1FHrk/Z2myp01IfuGOK4p7/0ITmeWjiHqSHpUcHIADpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD41h3AR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkhvn4K9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00C5606A31D;
-	Tue, 15 Dec 2026 00:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDEF606A31D;
+	Tue, 15 Dec 2026 00:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD41h3AR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819221F00936;
-	Tue, 15 Dec 2026 00:04:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkhvn4K9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C7D01F00936;
+	Tue, 15 Dec 2026 00:08:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797293058;
-	bh=MA/i5iGWoAuxPbNYa3IvxxlFhDbmeY9s7aEVNug0Rgs=;
+	s=k20260515; t=1797293301;
+	bh=RXyUg8JkXCb9xwZ1P+OsnuETNFHAidrooVRWdwjh7eQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LD41h3ARcRYADlMEgwT818CdC031TD1S6skCiXUzp+ndyo8kjHv9YwUULytMuqIVS
-	 ly1ZBNoFvyCmg+s27IJpX0xOXBeKlUPFjvu9/nsGKGDVM2awVRJUHSqnwrjLhTlRe9
-	 0w//ovp+gkhYdc3ee6hoUAPOHiKHRlE//FPzJWYb+yL+XuZGylzCkTJ0Cc3QTQ3WOA
-	 COE518/TRMaAAq6yR2OwRYLI3Tk3lxyIro3gXH4GFrSExiZvWwDSnsLkyi7aHpbKPi
-	 HWmxUqp/r+PICRO5FualsEYxbu5ggpx5hfOWqO3sVmajr3xIapuHHTOiZaknFo5yEh
-	 zw4FntEUuoeYA==
-Date: Tue, 15 Dec 2026 00:04:13 +0000
+	b=Vkhvn4K9E5nYqIw4ro7bvmgQ/IVjUGA7cP7OnVJPV25i0fwTZP/jp03yJedNjSFU0
+	 GheMS6bWS/k5IaHRmUybs3i9SETBJxBfIxCw+lxqnaiBsfkrhSb3yyStiXO76I/zlS
+	 uhbvxu246GUOuwL9QDxOllTKCtKPxVZgztPZHViSgnkr7LUTZHd+0p0nyUdCkhj75R
+	 TMGKF5GrEUH+wpod/ertbyIYMaMiFea4qQbaVbComV6ji8G6hvSrloWOjiuDvS+gVp
+	 A6HWO95IdFxgtoKtUG2eUmriS33nNIKrchxQXlJkANAJuWQhu2e44OLm6c5bKYF0rZ
+	 rhYRanBlNJtDA==
+Date: Tue, 15 Dec 2026 00:08:16 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Janani Sunil <janani.sunil@analog.com>,
-	Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+To: Prasanth <prasanth.padarthi10@gmail.com>
+Cc: linux-remoteproc@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v2 17/18] dt-bindings: iio: adc: ad4170-4: Add AD4171-8,
- AD4190-8 and AD4195-8
-Message-ID: <20261215-shudder-cavity-fb19062c9fa5@spud>
-References: <20261210-ad419x-release-v2-0-f51041539ebe@analog.com>
- <20261210-ad419x-release-v2-17-f51041539ebe@analog.com>
- <20261210-playlist-skewer-cc13c4c91d42@spud>
- <20261213192540.420685ac@jic23-hlaptop>
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600
+ SSP
+Message-ID: <20261215-handclap-choking-96fa99fa0ca7@spud>
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-4-prasanth.padarthi10@gmail.com>
+ <20261207-tweed-excretion-df315bcd8634@spud>
+ <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,78 +71,112 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rD9iNw9+cEnPcoQS"
+	protocol="application/pgp-signature"; boundary="jPCR+Rzp0b1P0apx"
 Content-Disposition: inline
-In-Reply-To: <20261213192540.420685ac@jic23-hlaptop>
+In-Reply-To: <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com>
 
---rD9iNw9+cEnPcoQS
-Content-Type: text/plain; charset=us-ascii
+--jPCR+Rzp0b1P0apx
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 07:25:40PM +0000, Jonathan Cameron wrote:
-> On Thu, 10 Dec 2026 18:35:50 +0000
-> Conor Dooley <conor@kernel.org> wrote:
+On Sun, Dec 13, 2026 at 06:22:37PM +0530, Prasanth wrote:
+
 >=20
-> > On Thu, Dec 10, 2026 at 04:52:29PM +0100, Janani Sunil wrote:
-> > > The AD4171-8, AD4190-8, and AD4195-8 double the analog front end of t=
-he
-> > > four differential input devices. They have 16 analog input pins, AIN0=
- to
-> > > AIN15, plus a dedicated AINCOM pin, which CHANNEL_MAPn AINP_N/AINM_N
-> > > decodes as codes 01001 to 01111 and 10000. Those codes are reserved on
-> > > the four input devices, and V_BIAS and CURRENT_SOURCEn I_OUT_PIN foll=
-ow
-> > > the same pattern.
-> > >=20
-> > > The common diff-channels, single-channel and common-mode-channel
-> > > constraints list the valid inputs of the four differential input
-> > > devices, leaving out AIN9 to AIN15 and AINCOM, and the excitation pin
-> > > constraints likewise leave out AIN9 to AIN15. Relax them to the full =
-mux
-> > > input and I_OUT_PIN ranges and move the four input restrictions into a
-> > > conditional on those compatibles.
-> > >=20
-> > > The AD4190-8 and AD4195-8 share the AD4190-4 feature set, while the
-> > > AD4171-8 keeps that of the AD4170-4: an integrated DAC routed to mux
-> > > input 20, XTAL1 and XTAL2 pins, and four excitation current sources.
-> > >=20
-> > > The AD4195-4 and AD4195-8 use the same programming interface as the
-> > > AD4190-4 and AD4190-8, respectively, and specify guaranteed limits for
-> > > parameters such as integral nonlinearity. Give each AD4195 its AD4190
-> > > counterpart as a fallback. Deprecate the standalone adi,ad4195-4
-> > > compatible while keeping it valid for existing device trees. =20
-> >=20
-> > Hmm, I don't think that should be done at the same time. This patch
-> > should just add new devices, redoing the compatibles for the existing
-> > device should be a standalone patch.
->=20
-> Do we care about breaking validation on out of tree dt?
+> On Tue, Dec 8, 2026 at 12:27=E2=80=AFAM Conor Dooley <conor@kernel.org> w=
+rote:
+> >
+> > On Sun, Dec 06, 2026 at 11:53:01PM +0530, Prasanth Kumar Padarthi wrote:
+> > > Describe the SCU and reserved DDR resources required by the AST2600
+> > > Secondary Service Processor. Keep the lab firmware layout and window
+> > > size policy out of the binding.
+> > >
+> > > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > > ---
+> > >  .../remoteproc/aspeed,ast2600-ssp.yaml        | 35 +++++++++++++++++=
+++
+> > >  1 file changed, 35 insertions(+)
+> > >  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspe=
+ed,ast2600-ssp.yaml
+> > >
+> > > diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast2=
+600-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-=
+ssp.yaml
+> > > new file mode 100644
+> > > index 000000000000..abc9496f022e
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp=
+=2Eyaml
+> > > @@ -0,0 +1,35 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yam=
+l#
+> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > +
+> > > +title: ASPEED AST2600 Secondary Service Processor
+> > > +
+> > > +maintainers:
+> > > +  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > > +
+> > > +description:
+> > > +  The AST2600 Secondary Service Processor is a Cortex-M3 core. The
+> > > +  system control unit controls the core and configures its DDR windo=
+w.
+> > > +
+> > > +properties:
+> > > +  compatible:
+> > > +    const: aspeed,ast2600-ssp
+> > > +
+> > > +  aspeed,scu:
+> > > +    $ref: /schemas/types.yaml#/definitions/phandle
+> > > +    description: Phandle to the AST2600 system control unit.
+> >
+> > This is listed as required, but has no user? Something is off there.
 
-If it's just validation, no.
+> You're right. The RFC driver doesn't use aspeed,scu to control the
+> SSP. I included it for the planned reset and DDR-window setup, which
+> is still gated on confirming when outstanding SSP DDR transactions
+> have completed or been canceled. I'll defer the required property
+> until the driver uses it for that sequence.
 
-> The driver will still work, it is just a case of getting a different
-> error / warning message from the one you'd get for using a deprecated
-> binding.
+Firstly, please don't top-post.
 
-Is there a deprecated binding warning?
+Secondly, this is fine to keep if there is a user and as required if it
+is always present. It's actually preferred to be as complete as
+possible.
 
-> So my gut feeling is just fix it with out keeping the deprecated entry
-> in DT.  Separate patch though.
+That said, if this scu controls the SSP, does that mean linux also
+should control the clocks etc of this device?
 
-In this case, since the change is a bit gratuitous, I don't mind keeping
-it. I'd only encourage dropping the current compatible setup if it is
-actively broken for some reason.
+> >
+> > > +
+> > > +  memory-region:
+> > > +    maxItems: 1
+> > > +    description:
+> > > +      Dedicated no-map DDR reservation for firmware and data. The DDR
+> > > +      base must be aligned to 1 MiB.
+> > > +
+> > > +required:
+> > > +  - compatible
+> > > +  - aspeed,scu
+> > > +  - memory-region
+> > > +
+> > > +additionalProperties: false
+> > > --
+> > > 2.47.3
+> > >
 
---rD9iNw9+cEnPcoQS
+--jPCR+Rzp0b1P0apx
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCD/QAKCRB4tDGHoIJi
-0i2LAQC/LpWJS1FHFVJD+jfeTBHOFH+viBbFnKlVtISNHiyuewD/V2l2nB0OkgED
-mvS21/alNzQaAHkKU9x2hnP+doDHRgs=
-=ihu2
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCE8AAKCRB4tDGHoIJi
+0uCIAP0SKLKa25isFE/BEw0sEkr/kOy2zW/lqEqNIgf6NUaQiAEAi8s3htuMcpja
+NL82iIE9NpCPY8Egs5RU8dRJit4fzQw=
+=/CXk
 -----END PGP SIGNATURE-----
 
---rD9iNw9+cEnPcoQS--
+--jPCR+Rzp0b1P0apx--
