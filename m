@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296276;
-	b=JTPukr6xtUl6sat97l/Ar1Mha09GXy/WNfLd4OvyE6Rhe0+AmeHi1XahFDi0OSp5ivx8
-	 l/S1Y7n7qXsyX+IaVab15EJiVZ7GdM1AvDqs+Q/wsLKmZhgpCTmizmXpE82V6lEUlF8jO
-	 hU0jPVrdoeHsrLDSP+SwPDaeCBg5Yyx2DYzBkhnMXz8vY7YpUtpqeQhf03xQsmZUj4EjU
-	 SHUuyMeGWk4DXfPYpXVvR77J4SqLbttPoTjapRoG+zbWNM22eZd96f1g2LijpajKaQBjq
-	 5vX4hLf8CeL5mLfrbISBcNHkgJz/sXUs5k5XIc30k8gT7YmTSqSRmYjp7snE5FNbnUg==
+	t=1797297690;
+	b=CVQYCH6xoVKtFVJ78lB/genVMdH8FMHhgoAqaQX6ZAm1zdKT4FjiLVPeUszLC8kzGfsG
+	 EJeO6Ux7hDBTZi0BfA+kUc2qGEefB+5TKSDIrAXEXjYcqnh7AmsxenI+eMebo9CimiAQ+
+	 RvGsGZozKVVfItq/K6JsaKwSS+IByGVYrXKYjzmtOyLhnAMZdPncYHd1zfJNAyyHuPXbq
+	 8b7Nqx1/HVchluv7etzmcypo2zj18h9EQrC26LvEsjYiqEDGr/hXjlSEr8pN8uH2OBUx4
+	 zduT1ktZ9lPFuraHZEe7EaDQ5hOZfi6Vr2SqV2BGH4HhLAb0TYJVU/8HUdhq7VSDCzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296276;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
-	b=CjXeq7XKi2m34qA0hnIN4JgL+0j1mSEnxTI6qq8FviijxyPgSgPwjz4Y1npQKxYCgifV
-	 148a88fIIWcLYb/w7dzW8g/Syj0uEps4DJGa2Fqj69Cd6q7HG8rZbd66RU8USOOHSmpXY
-	 SujbBb/R8ReP/OQi4Pb3V4lMUePvWfgBPKupqYU5ip29EzLzsUEEGdNwse06h7BTJhBk3
-	 BafcMPIkeDE/gcDsA+FausQ/xbwYQEYbBY1B1ZzrB0IzFw7c2+h+Fw+pkXfb/oPREHRbP
-	 cdQPaEwr+6Un5Qg7pMeRM2EK/BgmqIPCNBB27ptiv5OOPiixMZes+1nc7XuWIxPd/KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297690;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=EKIW/3z3vG/8uh2N88mN73SkPq9ndg9dJH+1BlYQsMg=;
+	b=z9IK0O6IVw6fFGwI+5djZhaBIPEw15/mDcrm81pDbLa3O84iXZt84lfqhrZzxjOU05bv
+	 3DqumR2NVxKsDH9aIts+iWlW7hD2EXKlFjT69/vhapw6Y9QKmtYJ2W9sunG/H7vECWCAw
+	 enUNT0JU0MNqlRGtlyRYzBbRJWPyaMJfmt915tNXWabexyoJCAk8hBSoN1g1ujUfvgsYm
+	 giURwmtjzbJGoSTpFxtEMbtP30ZQwDIMz7PsZVgroxYhbZu3R51/nBvLD8U5L15VqA4oX
+	 rrFv6r18ZEgQxZskmgH+2rIBoKE0MGLgAQ/v126RAcqBOzxpOMbO/kDoREZ2VNwtDfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY;
-	arc=none smtp.remote-ip=80.241.56.172
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JVxrPydA;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D3F606A31D;
-	Tue, 15 Dec 2026 00:57:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D3F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C604C606A31F
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 01:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C604C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U6FfdmBY
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jpJYk2SvwzMllw;
-	Tue, 15 Dec 2026 01:57:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797296266;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=v24nezzcq42klsm7xjPPfeyfqSGpTGrk+rw1g6FMMZ0=;
-	b=U6FfdmBYPhDoGs0c44bMDBH5KLe033WpJiqW8UuRsTiQ1mlP2rB2LhWAMN6N6DrVN1nbcc
-	qh5oGZgiyIVmvrD6pv7ZoDWhcYY7mMDE2qfKnfpS/Z71bygCGx3zhmx6U6zCWghkpASkRf
-	HtiH/TeG7uPCTZVPmiju67zXw1y5dLpPsnuQWh8Vy5epO7oCKnfepmUHNxWV9ucJEheO47
-	WhDE6WMQu8XdQuz2GXi7tAAN66NMmytql6YlZ54Z6NSeY9/Jdkjm6Iuts/M0joGOTRaL0F
-	4Zc+o2EFVSWr07F88KpMss1jbfeQT9L3mTTuD1ZiEDCSIX1aP8nJsfXDTmImfw==
-Message-ID: <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
-Date: Tue, 15 Dec 2026 01:57:02 +0100
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=JVxrPydA
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so394553a91.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:21:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797297689; x=1797902489;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EKIW/3z3vG/8uh2N88mN73SkPq9ndg9dJH+1BlYQsMg=;
+        b=ZgClkIDQ5rQ31REG2EEDqXeTNTtynAyfPtpXju9eyZc1MCIjWZw9D7uLI/R1ox5yQl
+         b6cceWePQSjFgb8+bUXQ550QJrBTV7ufyngLy20rgSj/27beQQAYPuWqn4fMWh6HWNh6
+         u2Be3vhU6Jir1PMHTtiep1rGqp17LUUGZNJ2Ef2RZ9ubE8Y6zmNghAUXtSCgbz9Gg+Ti
+         E0MWqsN5hHQoSqpX1CpEP7B3nSXc/xMzfqcNIKkzah3eb+5XlqAwNThGNE9CfgAXNYNf
+         a7hIB3gdsTnd7ZbHj6ayixidzQcWVrA1EMYPRkP+sQHS18FrGvDK0M5WHRuMtx/K/onQ
+         bA0Q==
+X-Forwarded-Encrypted: i=1; AL+hErFlfiEFBloVouZ10n0kRYZKhTLSn+xnbRgg6ExoU2RLgZgf5DG/5rNHDqiyz/ZA4UdpTh2nbIz27fGo@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuBlKvLPVOw8LAO/cVSWHLH7qgYsdR4rpRIvcxm+rUj5w5W3Yb
+	ucGBEYQtbwDjDbnKhni1uDOL9qqResd8aBbwmeBR7ivrqp+uvYj/t8i00w/qvqdI7Aem0EU3otR
+	NuL/qi3v49wwbUsfqJzMMih+Mfi9bpoEp22bVqByQbqqKojQmmSW1FRMtcHpWMtQuuAjpHCs9oc
+	kgXaxv7hVjn6ZoqsX0iKM4YMkEbRr+RB2QcFkW7G8GaDvFSLJzmJNixrz78gXfuGSE83ZLDj2p7
+	abIzWQ57lk2QlJGWw==
+X-Gm-Gg: AZFdTZcmZTrl8o9sgja5idIaQJjuFqxAqXLFMcopsIF1r/f2g0yxpnWuWgSX/T+Qylm
+	3mB88MquhP6kU8iZNZyac7R/6yI0gLiTy/+PV0/7gs+7fjWc8Mr0+eAiZGMPXhF8olNx5P/MfOi
+	TrEmAf26uSKATpZfeyNT1m2F3lhuQuTOUWjSOFLe0ZJ/A0qsETUiVcgiOQOJs/JECSZvWfqS14b
+	dCt5tfTfmUxQh8CyD3aQUOz67K8c5nXSuRCZZ3A76u0kCzqCiJSBD65SVd39B0D5UmTCRA40rOc
+	a0E3shsA87Gyan6PQNLR8QMiTzlviFwPt4BfVfr0GCwHKxeOaIoxsbUHmlZ0JIqA8BOftSnsYmJ
+	plTIq26lB1sFm1vV7NNsPnX1UpPnQivtSEx6F2x7taSxJXjSym6v4kUsREMzW+GNeilOLKr77vf
+	cKgk6VAqA1u9yTaQfQ90CusgFqApU+0zaXPg==
+X-Received: by 2002:a17:90b:2e0e:b0:3b8:ade5:7aa8 with SMTP id 98e67ed59e1d1-3b931cd9babmr395335a91.18.1797297688458;
+        Mon, 14 Dec 2026 17:21:28 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b935096477sm94803a91.5.2026.12.14.17.21.28
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 17:21:28 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b4f7d6b98eso3957297b3.0
+        for <devicetree@vger.kernel.org>; Mon, 14 Dec 2026 17:21:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797297687; x=1797902487; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EKIW/3z3vG/8uh2N88mN73SkPq9ndg9dJH+1BlYQsMg=;
+        b=JVxrPydA/cdUupTdOPWumdk4zyymPRfctUEwS6q0aGXTnfbii9Gcm2gPT1pseWoUxx
+         qGB/dMvwXGwYcAsV2SzLH3aP50I+wV7D0OU9W5HcGFU+NTCY+FVwcv99pwN7Zq5kNWQH
+         YR+WSnfey3nrFg3YrZ51cd5CDFbSBtFzrl7Do=
+X-Forwarded-Encrypted: i=1; AL+hErEckoqdzq6mXYCz/HNgk/ULmdUA0R+64nr324UESgbOPn24e3+BtP/tA7siKQ+IRv++UqGzGi+swUE1@vger.kernel.org
+X-Received: by 2002:a05:690c:2902:b0:873:5c6b:a321 with SMTP id 00721157ae682-8b7a55bc9a8mr3629607b3.27.1797297687496;
+        Mon, 14 Dec 2026 17:21:27 -0800 (PST)
+X-Received: by 2002:a05:690c:2902:b0:873:5c6b:a321 with SMTP id
+ 00721157ae682-8b7a55bc9a8mr3629467b3.27.1797297686994; Mon, 14 Dec 2026
+ 17:21:26 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,137 +98,173 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Marek Vasut <marek.vasut@mailbox.org>
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
- Gen5 DWC3 xHCI USB controller
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
- <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
- <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
-Content-Language: en-US
-In-Reply-To: <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 252ec934662d955bd46
-X-MBO-RS-META: 4qsnhx4qzi1xfod7ow1is5hkgkyd383t
+References: <20261212125311.1494299-1-wafgo01@gmail.com> <20261212125311.1494299-2-wafgo01@gmail.com>
+ <CAHi4H7EJZNmOBiarYob-SOLFvT96ZWrC5BYO2p_rkyQBAQ4RVQ@mail.gmail.com>
+ <20261214-prophetic-debonair-ladybug-5f5282@quoll> <20261214125309.3215135-1-wafgo01@gmail.com>
+In-Reply-To: <20261214125309.3215135-1-wafgo01@gmail.com>
+From: William Zhang <william.zhang@broadcom.com>
+Date: Mon, 14 Dec 2026 17:21:16 -0800
+X-Gm-Features: Aa3M54pFAA53KBzCWV08yYJmL_evkJJz9qtalSTjh1lphQuX0HY_zHoFhiX0r_E
+Message-ID: <CAHi4H7E7mrhaTwvOh3x0Y-By5Qh8Ak7havM2xyi5-XCr88xA-A@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="0000000000003c1ed30662a1fa6f"
 
-On 12/14/26 9:25 AM, Geert Uytterhoeven wrote:
+--0000000000003c1ed30662a1fa6f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello Geert,
+On Mon, Dec 14, 2026 at 4:53=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
+rote:
+>
+> Hi Krzysztof,
+>
+> On Mon, Dec 14, 2026 at 11:37:31AM +0100, Krzysztof Kozlowski wrote:
+> > Sorry, but commit is obviously wrong, so care to provide some details
+> > why do you think otherwise?
+> > Since when SoC part of a board compatibles is an enum?
+>
+> Yes, you're right. I took it from the v3 review and didn't notice that
+> it allows wrong pairs like bcm947622 + bcm6755. That's also why the
+> commit msg doesn't explain it.
+>
+> v5 goes back to an own "BCM6755 based boards" entry with
+> const brcm,bcm6755, the BCM47622 entry stays as it is.
+>
+> Wadim
 
-> On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
->> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
->>>> +  clocks:
->>>> +    maxItems: 1
->>>
->>> According to the documentation, there are four clock inputs: two bus
->>> clocks (which are always-on, so can be ignored?), the programmable
->>> USB suspend clock, and the external reference clock input.
->>>
->>> Missing clock-names: "usbssp" and "usbrefclk"?
->>
->> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests
->> [bus_early, ref, suspend] , but SCMI does not provide any of those
-> 
-> DWC3 on R-Car X5H has separate AXI and APB bus clocks.
-> OK, so "ref" and "suspend" for the other two.
-> 
->> clocks, it provides the abstract SCMI clock 336..339, one for each
->> controller instance.
-> 
-> SCMI is not hardware description, and those abstract clocks don't even
-> map to the real bus and suspend clocks inside the firmware, so Linux
-> will happily disable the suspend clock as it seems unused...
+The reason I suggested the enum is to avoid adding an extra entry for
+a variant from the same chip family. There can be many variants per
+chip family. I don't think it is a good idea to create and duplicate
+many properties for each chip variant.
 
-I know, and ... that leads me to a follow up question, do we want to 
-retain the plain SCMI support (with single clock) or support only the 
-remap (with four clocks)? I think the later is better?
+Understand it may result in invalid combinations, but  it will be
+obvious mistake.   To enforce the valid combination,  can we do
+something like this?   Or any other better idea?
 
->> With the remap driver now in place, I think I can send a follow up
->> update to this binding document which models four clocks ?
-> 
-> Yes please!
-> 
->>>> +  power-domains:
->>>> +    maxItems: 1
->>>
->>> There are actually 4 power domains (one for each interface?).
->>>
->>> Missing power-domain-names.
->>
->> Does this make sense even for bindings which model one power domain ?
-> 
-> No.
-> 
-> Oh, IC... there are four instances, not one instance with four interfaces?
+- description: BCM47622 based boards
+        oneOf:
+          - items:
+              - enum:
+                  - asus,rt-ax56u
+              - const: brcm,bcm6755
+              - const: brcm,bcmbca
+          - items:
+              - enum:
+                  - brcm,bcm947622
+              - const: brcm,bcm47622
+              - const: brcm,bcmbca
 
-That is correct, there are literally four independent controllers in the 
-SoC . See R19UH0244EJ0072 Rev.0.72 , 94.1.2 Block Diagram , page 3024 ; 
-and Table 94.4 USB Base Address , page 3026 .
+--0000000000003c1ed30662a1fa6f
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
->>>> +  resets:
->>>> +    maxItems: 1
->>>
->>> There are actually 4 resets (one for each interface?).
->>>
->>> Missing reset-names.
->>
->> Does this make sense even for bindings which model one reset ?
-> 
-> No.
-> 
-> Oh,IC...  there are four instances, not one instance with four interfaces?
-
-Correct.
-
->>>> +examples:
->>>> +  - |
->>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->>>> +
->>>> +    usb@c8800000 {
->>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
->>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
->>>> +        reg-names = "dwc3", "glue";
->>>> +        clocks = <&scmi_clk 336>;
->>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
->>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
->>>> +        phy-names = "usb2-phy", "usb3-phy";
->>>> +        power-domains = <&scmi_devpd 16>;
->>>> +        resets = <&scmi_reset 336>;
->>>
->>> The SCMI clocks, power-domains, and resets do not match the hardware.
->>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
->>> clock :-(
->>
->> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
-> 
-> Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
-> r8a78000: Add MP-PHY clocks" sent by PM).
-
-It seems we might have a problem with the remap driver though. In case 
-of the remap driver, the module clock gating is handled in the power 
-domain, while in the aforementioned example case, the module clock 
-gating is handled in the clocks. The dwc3 driver requires the module 
-clock to be ungated early in probe, which it achieves by enabling the 
-clocks in its probe function ; but with clocks ungated via power domain, 
-I think the driver needs to be patched to force-enable the power domain 
-early on too ? Is there some mechanism to achieve this (we cannot enable 
-and use runtime PM since not all of the components used in runtime 
-resume are initialized yet) ?
-
-Thank you for your help !
-
-[...]
-
--- 
-Best regards,
-Marek Vasut
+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
+PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
+48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
+/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
+6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
+AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
+L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
+BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
+A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
+BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
+NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
+VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
+HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
+7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
+w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
+fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
+4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
+nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
+TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
+drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
+TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
+/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
+WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
+BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
+IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
+kBVNm9UOVWsuT+E4Itp4niRqLkUcnxh2rMyPsKcqinQwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
+ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjE1MDEyMTI3WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
+AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
+BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEAP4JmlQdHbFGcDn/Yd9ibh7qgyX7BGAjMfQuO
+ACwKSXnot88/fog6iq9CGLmAZUaUqTvXiBdQYQvoA4LwjN/+o7nNwBSZLEyutvUorvCGfynPu7Ph
+ltNCdwgcxCOQcu4tbgvgkZ8n43QdbP34cn2JR3poLNGMulBMoxl6q19V9uAa+HVI8zmXkaSM9DHX
+KT1gANqRCosc4EVW2CjvtZcFFBxgO+NVxDq4lkU55sB8EaF1lzzWlZvjembGXR+Eo9EvtiCJbgH7
+P/tm19+MZ0En4pLa8e4Na+3ig6GdMgmVwF8L6eBKf9FdTcpJAD6Bw6NpnCpnVf5V/EnhP8j7xmx/
+og==
+--0000000000003c1ed30662a1fa6f--
