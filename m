@@ -1,72 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348492;
-	b=zJ09gWGWRiJyb2vvW4YVrVRsyeEySo3sEarrjfTKPcAr9x3CyELHgI7+Xr+Tzc8gK0g3
-	 vxEKa6K0GdCEkvbo9HZo2Wf6BrAQIXz3R44j4mfuB9nstP2V1XNFujj6F2FzPOqrh3duE
-	 Qr8M0cOvYQXqxdcDFG+can/cDpO4MV4ZX7XrG+n0iMi2ziVAelnro4jr8NTW686TLVfxS
-	 nawqQJyNNssbs5GQBnnjv+f39LS8h6vd5LAC71anqZEQAXK1MQ3RtWqSf6V/eFyff8nBb
-	 BKX4xjjwxGnHsfO1kO2qsvEnTg99kJHeRUFpsys8W9yXH8gvEtrKHKiI7Senjtj5rIQ==
+	t=1797348733;
+	b=ZQIz1BRCRYJegg7kT8upIt6sWulVxylZb5UAe16cQT6bHE1CTl8Ca+EIYprTZAjup4DW
+	 AmJC92A2gaemD/JZV5oMEsN3A1Nvac2KVnNLtLRC5P+G7tli9fn3Pc5pXLL2QwvXoq1c3
+	 baZZQo/MMlrXwLIQVEk/e3GaKVN0SjbfY7Ic73wm+/dBmTVcRnUE172k0pAU3wxllvZ2h
+	 63NfCwlCMSgP7P5jqIbU3xLGGDnv+vqtdOtiVbQfaCGONuWMo/U1KxC0Lqy/PjViTAJub
+	 97UxTlfKLBIbFdfgepbLMDJcVYbJJg7leK3aW6V2ziUDBPKejetX6YZDROy7w4RckIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348492;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=xZqQvUceyiSdQTdOQgge9iiD3gaUedM3mwvRHh+kT0A=;
-	b=SjU815hINT3A1PlZppPa5s1eGGVE+mIybYAA2rQwmKz2fhKWx1H96xFkosNWn5HZGbv3
-	 YcraPZNlU9+ZyVwKr9IH4bmuc40k0Og0FEwUCXFVKLPXBHjjvHyqnmDByNA528ln4slEb
-	 dtbDyjrI8clvIKsLnTN+OuyQNQFyrmIIIE+XpAVADRAei4ApASH09B30PHvxvYq9SW1x9
-	 wqzaehDZ+7yAs512rNj8vkOUTMny0WMCvk3DxE9Iotq4MBFtiH1GAC1YAJMHGmZ5MwYVo
-	 2iEbEvXS5jNrJWgxilVupMIte+3jX5W5AaBL7q9soaz/eFywihztaGKbR55whf0Vj+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348733;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DAvLQ6pr4mBgu01yFLBLRPBTRLe0M83dtgELtFule4s=;
+	b=465qPypdedZQmdfw2UDfvHr8V0VMi3O9MQUF28E9FGWhfNx4fQYutuiD9JY7eBbp+8WD
+	 FzaaZ7mXVgiiEF6E8VrFlQBKupViezYY4It8T3ANSe9R+RuubyST/R5ByJgNnJSFVgWqZ
+	 UvOw1q3vS2H2bzOLQLyW1qWlme8HeooYFzx77dQx7ElDMxehnJOHdfs1Y9hHVfJfYrmj+
+	 cE91IuPrXhrSSClq5nr7EmKdjON3ge2BOAuZPH+TIKl7/oHOabxXy3fJqImpwEsWeX4jI
+	 iCmDibJ3Djb5B0xOQ9qGSXV3ISKGyfEq9dBwoCtZYtmJZg4FIF43U/B3C0uapuQ5Veg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LqXueyLQ;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+DJzYGb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753C8606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61819606A321;
+	Tue, 15 Dec 2026 15:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LqXueyLQ
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id dBHHx1E7GX1kwdURmxkL2B; Tue, 15 Dec 2026 15:28:11 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dURlxHb9W4QrndURmxGzUZ; Tue, 15 Dec 2026 15:28:10 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b215c8a
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=IpJZQVW2AAAA:8 a=yzz1ATAVpvI6BLhTNdMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=xZqQvUceyiSdQTdOQgge9iiD3gaUedM3mwvRHh+kT0A=; b=LqXueyLQU5Mw
-	sXUibSURXlKrWuFY2nFVE9EC8LXEsbPVG3JasLhXkiNkNylheSB36crjIlMS+9uQEkXX5MDsvYlI7
-	JTnVmyn+TgLLcG+Tt8V1f88Rm4kfeqbzcihz5HC181sSmTqByQ4RJoVezedfMFGWk2q3KO0EBiXAw
-	Aevu9uhmkpgLQBB0nYSRz5rLEkmnOQTKOgDpAorJNSUvWu4Sxc/BrQ78uXx62+1gH/BKj6IoYHhbi
-	vNwYi5Xj6ZI5e5jRJgeCOH4ZgUWpvYIRO9q8qOtEPBpZwSjxs6SSrttVeIvHDfnCWYOerFeYmKaLR
-	GgLPL8JXtGFZ5ZfTI2oX+g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44442)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdURk-00000000G4Z-2UAc;
-	Tue, 15 Dec 2026 20:58:08 +0530
-Message-ID: <aee05dd1-9baf-4a6d-917e-4884571a2321@roeck-us.net>
-Date: Tue, 15 Dec 2026 07:28:06 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+DJzYGb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B6B1F01568;
+	Tue, 15 Dec 2026 15:32:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797348733;
+	bh=DAvLQ6pr4mBgu01yFLBLRPBTRLe0M83dtgELtFule4s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=k+DJzYGbkJB+KKtK/gQZtfDIVCweocgutTwQM9DsYjEgs9Z8ppSOtMKOG5z2CCzJM
+	 A+jYfOJxKh7m4ll3EXjTxRWWBKvoZnYtyM4pE36zjONfyRbKkbC1qOJioKq2aR5ChC
+	 9vZL+YcaTpJHhmdggIScAweZtWpxiQ3R7+B0Ljd9BFOBW3E/BgeihVwUKsJpoWfOzj
+	 XwibYn0+QMAGvQFRw3STDWZQti673/+/a26Vso533r/aEbvoVyAUI8tUFXx1xm8kxc
+	 cIRNaHSRAliwcV3oz4s+eY1ef5mzxPVs4R05JjkyrTw+Pq9wSEGF0x1TQCSSssXshk
+	 Aybqq0GJgAxTg==
+Subject:
+ Re: [PATCH net-next v9 2/3] net: mdio: Add Cortina CS7542 bus controller
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:32:11 +0000
+Message-ID: <179734873172.3136.1440095438694665432@kernel.org>
+In-Reply-To: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
+References: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,257 +65,251 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/10] hwmon: (pmbus/lm25066) Add support for LM5066H1 and
- LM5066H2
-To: Julien Panis <jpanis@baylibre.com>, sashiko-reviews@lists.linux.dev
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268782@kernel.org>
- <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdURk-00000000G4Z-2UAc
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44442
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfN6uVopAzIO+omqMKYRREl9ma1LoiHAPJ7bqyheYCaogyRInHauRGjJraCLoPl60S1Zl+iDEozSjwB/ZNdyYzGZ1ShhwrhYVyfudosu5szjNUM/4L1Y8
- Z2ZiITmIXE8VHpsIybvzEuVBPTxReJKifCc3etvrJllNiUOWyO6WiTSvuaUV2g9LA/bBm6CnQORQ7f7EyBwz4YaOYPKNItounSsLV+NaYQOynt/Zz9jHxzsJ
 
-Hi Julien,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 12/15/26 06:54, Julien Panis wrote:
-> On 12/14/26 15:54, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 5 potential
->> issues to consider:
->> - [Medium] hwmon: (pmbus/lm25066) unscaled b offset in lm5066h_pin_coeff
->>    for 10/12.5 mV
->> - [Medium] hwmon: (pmbus/lm25066) 0xa0-0xa4 collision in
->>    lm5066h_read_word_data()
->> - [Medium] hwmon: (pmbus/lm25066) wrong write order in
->>    lm5066h_set_current_limit()
->> - [Low] hwmon: (pmbus/lm25066) lm5066h_setup() writes registers before
->>    DT validation
->> - [Low] hwmon: (pmbus/lm25066) missing Kconfig update for LM5066H1 and
->>    LM5066H2
->> -- 
->>
->> commit bd790abae4761912cfb4201a1d9127d6061f41ed
->> Author: Julien Panis (TI) <jpanis@baylibre.com>
->>
->> hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
->>
->> This commit adds PMBus support for the TI LM5066H1 and LM5066H2 hot-swap
->> controllers to the lm25066 driver, including their conversion coefficients,
->> min/peak/average telemetry registers, and device tree properties for current
->> limit and ADC full-scale range.
->>
->>> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
->>> index e6617f47ca84e..8f0fba02fe469 100644
->>> --- a/drivers/hwmon/pmbus/lm25066.c
->>> +++ b/drivers/hwmon/pmbus/lm25066.c
->> [ ... ]
->>
->>> +/* Input and output power, indexed by ADC full scale range and current limit */
->>> +static const struct __coeff lm5066h_pin_coeff[2][LM5066H_CL_COUNT] = {
->>> +    /* ADC full scale range = 1 x VCL */
->>> +    {
->>> +        [LM5066H_CL_10MV]  = { .m =  4256, .b = 6690, .R = -3 },
->>> +        [LM5066H_CL_12MV5] = { .m =  3404, .b = 8003, .R = -3 },
->>> +        [LM5066H_CL_15MV]  = { .m = 28370, .b = 4699, .R = -4 },
->> [Severity: Medium]
->> Should b be scaled down by 10 (669 and 800) for these two R = -3 entries?
->>
->> pmbus_reg2data_direct() computes (Y * 10^-R - b) / m, so changing R from -4
->> to -3 requires dividing both m and b by 10.  Compare the 2x FSR entries at
->> R = -4, where b is 6692 and 7998.  Leaving b unscaled inflates the offset by
->> 10x, shifting power readings down by about 1.4 W (10 mV) or 2.1 W (12.5 mV)
->> on a 1 mOhm shunt and shifting written power limits up by 6 to 7 counts.
->>
->> [ ... ]
-> 
-> The values are the datasheet's, verbatim: SNVSCT1A lists m = 4255.5 x
-> RSNS, b = 6690, R = -3 for 10 mV and m = 3404.4 x RSNS, b = 8003, R = -3
-> for 12.5 mV, consistently in the READ_PIN, READ_PIN_PEAK and READ_POUT
-> tables. I agree they look odd: they are the only entries with an offset
-> of 6 to 8 counts, all the others are below one count.
-> 
-> I checked them on an LM5066H1EVM (250 uOhm shunt, 48 V, 4.5 A load),
-> comparing READ_PIN with READ_VIN x READ_IIN converted from the same raw
-> readings, at every 1 x VCL current limit:
-> 
->      current limit      PIN / (VIN x IIN)           PIN / (VIN x IIN)
->                                  published b                    b / 10
->      10 mV                0.981                    1.018
->      12.5 mV             0.967                  1.022
->      15-25 mV          0.942 to 0.977 (0.958 on average)       -
-> 
-> With the published offsets, the 10 and 12.5 mV points line up with the
-> other thresholds. With b / 10 they would sit about 6 % above them. The
-> board only develops about 1.1 mV across the shunt at 4.5 A, far below
-> the datasheet test conditions, so this is not conclusive, but it does
-> not support changing the datasheet values either. I will keep them in
-> v2 and ask the datasheet owners to confirm; I will send a fix if they
-> turn out to be a typo.
-> 
->>> +    if (new2 != *setup2) {
->>> +        ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP2,
->>> +                        new2);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +        *setup2 = new2;
->>> +    }
->>> +
->>> +    if (new1 != *setup1) {
->>> +        ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP1,
->>> +                        new1);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +        *setup1 = new1;
->>> +    }
->> [Severity: Medium]
->> Can writing DEVICE_SETUP2 before DEVICE_SETUP1 transiently activate a stale
->> current limit on a live rail?
->>
->> When LM25066_DEV_SETUP_CL_CFG is already set with a 10..22.5 mV threshold in
->> DEVICE_SETUP2 and probe reconfigures to 25 mV or 50 mV, clearing
->> LM5066H_DEV_SETUP2_CL first immediately exposes the old LM25066_DEV_SETUP_CL
->> bit until DEVICE_SETUP1 is written (or permanently if that second write
->> fails).  For example, switching to 50 mV with a stale 25 mV bit can trip
->> overcurrent protection on a live rail.
->>
->> When *setup1 has LM25066_DEV_SETUP_CL_CFG set and new2 clears
->> LM5066H_DEV_SETUP2_CL, writing DEVICE_SETUP1 first while DEVICE_SETUP2 still
->> overrides it avoids the intermediate state.
->>
->> [ ... ]
-> 
-> There is an intermediate state, but it can not trip the rail: it only
-> exists when moving from a DEVICE_SETUP2 threshold (10 to 22.5 mV) to the
-> 25 or 50 mV setting of DEVICE_SETUP1, and the stale DEVICE_SETUP1 setting
-> that shows through is then 25 or 50 mV, i.e. always above the old
-> threshold. In the example, the threshold goes from at most 22.5 mV to
-> 25 mV and then 50 mV. What can happen is the opposite: going from
-> 22.5 mV to 25 mV with a stale 50 mV bit briefly loosens the limit to
-> 50 mV.
-> 
-> Still, there's no reason to allow either, so v2 will write first whichever
-> register does not select the threshold yet: DEVICE_SETUP1 first when
-> moving from a DEVICE_SETUP2 threshold under register control to 25 or
-> 50 mV, DEVICE_SETUP2 first otherwise. Your suggestion alone would not be
-> enough: coming from pin control with a stale DEVICE_SETUP2 field (it can
-> be stored in the EEPROM), writing DEVICE_SETUP1 first would enable
-> register control with that stale, possibly lower, threshold. Writing
-> DEVICE_SETUP2 first is the right order in that case.
-> 
->>
->>> +        ret = lm5066h_set_current_limit(client, cl, &setup1, &setup2);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +    } else {
->>> +        cl = lm5066h_get_current_limit(setup1, setup2);
->>> +    }
->>> +
->>> +    if (!of_property_read_u32(client->dev.of_node,
->>> +                  "ti,adc-full-scale-ratio", &val)) {
->>> +        int new2 = adc2;
->>> +
->>> +        if (val == 2)
->>> +            new2 |= LM5066H_ADC_CONFIG_2_FSR_2X;
->>> +        else if (val == 1)
->>> +            new2 &= ~LM5066H_ADC_CONFIG_2_FSR_2X;
->>> +        else
->>> +            return dev_err_probe(&client->dev, -EINVAL,
->>> +                         "invalid ADC full scale ratio: %u\n",
->>> +                         val);
->> [Severity: Low]
->> Should both DT properties be parsed and validated before writing hardware
->> registers?
->>
->> If ti,current-limit-microvolt is valid and ti,adc-full-scale-ratio is not,
->> lm5066h_setup() returns -EINVAL after lm5066h_set_current_limit() has already
->> modified DEVICE_SETUP1 and DEVICE_SETUP2 without rolling them back.
->> Similarly, if the second write in lm5066h_set_current_limit() fails, the first
->> register write is left modified on the device.
->>
-> 
-> Agreed for the first part: v2 will parse and validate both properties
-> before any register access, so an invalid device tree leaves the chip
-> untouched.
-> 
-> For the second part I will not add a rollback. A failed SMBus write at
-> probe time means the bus or the device is not working, so a rollback
-> write would most likely fail as well, and probe fails anyway. The next
-> successful probe rewrites both registers from the device tree. With the
-> new write order (see the previous point), the first write alone never
-> changes the active threshold to something else than the old or the new
-> one either.
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-That all makes sense. Please add comments to the code explaining your
-reasoning so we know the context if/when Sashiko complains again.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Guenter
+- [Medium] cs75xx_mdio_suspend() sets priv->suspended in the regular
+  .suspend phase (DEFINE_SIMPLE_DEV_PM_OPS), and cs75xx_mdio_resume()…
+- [Medium] When cs75xx_mdio_wait() returns -ETIMEDOUT, cs75xx_mdio_xfer()
+  returns immediately.
+- [Low] The MDIO_CS75XX Kconfig help says the driver keeps the MDC
+  prescaler set by platform firmware.
+- [Low] net: mdio: commit message re-adds Sashiko and review Link
+  trailers
 
+--
+
+net: mdio: Add Cortina CS7542 bus controller
+
+This adds a platform driver for the Cortina CS7542 Clause 22 MDIO
+controller, which is clocked from APB. The driver programs the MDC
+divider from clock-frequency, or keeps a nonzero divider left by
+firmware. It requires firmware to leave the controller in manual mode
+and blocks transfers across system sleep.
+
+Link: https://lore.kernel.org/all/09627779-b27f-40e1-b93a-6092d267e3ab@lunn.ch/
+Link: https://lore.kernel.org/all/sashiko-outbox-261883@kernel.org/
+
+> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
+> index 6f272fae4bb55..3fd35d6be760c 100644
+> --- a/drivers/net/mdio/Kconfig
+> +++ b/drivers/net/mdio/Kconfig
+> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
+>  config MDIO_CAVIUM
+>  	tristate
+>  
+> +config MDIO_CS75XX
+> +	tristate "Cortina Systems CS7542 MDIO controller"
+> +	depends on OF_MDIO && HAS_IOMEM
+> +	help
+> +	  Support Clause 22 PHY register access through the CS7542 MDIO
+> +	  controller, retaining the prescaler configured by platform firmware.
+
+[Severity: Low]
+Does this help text match what the driver does? In cs75xx_mdio_probe(),
+the firmware prescaler is kept only when there is no clock-frequency
+property and the firmware divider is nonzero:
+
+	if (device_property_present(dev, "clock-frequency")) {
+		...
+		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
+	} else if (!divider) {
+		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
+					     2 * CS75XX_MDIO_DEFAULT_HZ);
+	}
+
+In both of those cases, cs75xx_mdio_configure() writes the new divider to
+PER_MDIO_CFG.
+
+The help text also leaves out that probe fails unless firmware has
+already set MDIO_CFG_MANUAL:
+
+	if (!(cfg & MDIO_CFG_MANUAL))
+		return -EOPNOTSUPP;
+
+Only the commit message describes this requirement. The
+cortina,cs7542-mdio.yaml binding in the same series does not mention it
+either.
+
+Could the Kconfig help describe the divider behaviour correctly and
+mention the manual-mode precondition? Could the binding mention the
+precondition too?
+
+> +	  Transactions use bounded polling.
+> +	  Device Tree describes the PHYs sharing this management bus.
+
+[ ... ]
+
+> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> new file mode 100644
+> index 0000000000000..3865b42a59d16
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-cs75xx.c
+> @@ -0,0 +1,221 @@
+
+[ ... ]
+
+> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
+> +{
+> +	struct cs75xx_mdio *priv = bus->priv;
+> +	int ret;
+> +
+> +	if (priv->suspended)
+> +		return -EHOSTDOWN;
+> +
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	writel(addr, priv->base + PER_MDIO_ADDR);
+> +	if (!(addr & MDIO_ADDR_READ))
+> +		writel(data, priv->base + PER_MDIO_WRDATA);
+> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+> +
+> +	ret = cs75xx_mdio_wait(priv);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+What happens to the abandoned frame when cs75xx_mdio_wait() times out
+here? Nothing acknowledges DONE, waits for the frame to finish, or aborts
+the engine before the error is returned.
+
+The next cs75xx_mdio_xfer() clears DONE, rewrites PER_MDIO_ADDR (and
+PER_MDIO_WRDATA for writes) and sets MDIO_CTRL_START. DONE is the only
+completion signal, and it does not say which transaction finished.
+
+If the old frame completes after that DONE clear, could
+readl_poll_timeout() treat its DONE as completion of the new frame?
+
+If so, the read path would return PER_MDIO_RDDATA for the previous
+PHY/register as a successful read. A write could be reported as done
+without being sent. Rewriting ADDR/WRDATA while a frame is on the wire
+may also corrupt that frame.
+
+For this to happen, the hardware would have to run more than 2x slower
+than the APB/(2*divider) frame-time model, or stall and then finish late.
+cs75xx_mdio_configure() already allows for a frame still being in
+flight:
+
+	/* Finish any outstanding manual frame at its original MDC rate. */
+	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
+
+Should the timeout path also wait for the frame and acknowledge DONE
+before returning the error?
+
+> +
+> +	if (addr & MDIO_ADDR_READ)
+> +		ret = readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +
+> +	return ret;
+> +}
+
+[ ... ]
+
+> +static int cs75xx_mdio_suspend(struct device *dev)
+> +{
+> +	struct mii_bus *bus = dev_get_drvdata(dev);
+> +	struct cs75xx_mdio *priv = bus->priv;
+> +
+> +	guard(mutex)(&bus->mdio_lock);
+> +	priv->suspended = true;
+> +	return 0;
+> +}
+> +
+> +static int cs75xx_mdio_resume(struct device *dev)
+> +{
+> +	struct mii_bus *bus = dev_get_drvdata(dev);
+> +	struct cs75xx_mdio *priv = bus->priv;
+> +	int ret;
+> +
+> +	guard(mutex)(&bus->mdio_lock);
+> +	ret = cs75xx_mdio_configure(priv);
+> +	if (ret) {
+> +		dev_err(dev, "manual MDIO mode was lost during sleep\n");
+> +		return ret;
+> +	}
+> +
+> +	priv->suspended = false;
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(cs75xx_mdio_pm_ops, cs75xx_mdio_suspend,
+> +				cs75xx_mdio_resume);
+
+[Severity: Medium]
+Can this gate leave a PHY in PHY_ERROR after system resume?
+
+cs75xx_mdio_suspend() and cs75xx_mdio_resume() run in the regular
+.suspend/.resume phase. The suspend side does not power down or unclock
+anything, since the APB clock stays enabled through
+devm_clk_get_enabled().
+
+Only the mii_bus and PHY child devices are guaranteed to suspend before
+this controller and resume after it. The Ethernet MAC is a separate
+device, and fw_devlink does not create a link from phy-handle. A MAC
+that is earlier in dpm_list therefore suspends after this controller and
+resumes before it.
+
+On the way down, if the PHY has mac_managed_pm set,
+mdio_bus_phy_suspend() returns early without stopping the state machine:
+
+	if (phydev->mac_managed_pm)
+		return 0;
+
+The phylib polling work, or the MAC calling phylink_stop(), phy_stop()
+or phy_suspend(), would then get -EHOSTDOWN from cs75xx_mdio_xfer().
+
+On the way up, the MAC's phy_start() or phylink_start() can run while
+priv->suspended is still true. _phy_state_machine() ignores only -ENODEV:
+
+	if (err == -ENODEV)
+		return state_work;
+
+	if (err < 0)
+		phy_error_precise(phydev, func, err);
+
+The PHY would move to PHY_ERROR, and phy_start() refuses to restart from
+that state. The link would stay down until the interface is cycled.
+
+There is no CS7542 MAC driver in the tree yet. Whether this happens
+depends on the MAC driver and DT layout that end up using this bus.
+
+Would moving the gate to .suspend_late/.resume_early
+(LATE_SYSTEM_SLEEP_PM_OPS), or to the noirq phase, keep it outside every
+regular .suspend/.resume callback, including the MAC's?
+
+[ ... ]
+
+[Severity: Low]
+Should these two Link: trailers be in the commit message?
+
+The second one points at a Sashiko review report for an earlier
+revision of this driver, which has not been merged yet. In the v6
+review, Andrew asked for the Reported-by: Sashiko tag and the
+sashiko-outbox Link: tag to be dropped. His reasoning was that this is
+new code, so the issues the bot found have not affected any users. v7
+removed both tags, but v9 adds the Link: back.
+
+The first one points at the v8 review thread. Links to earlier
+postings normally go in the per-version changelog below the ---
+separator, as Documentation/process/maintainer-netdev.rst describes.
+The useful context from those threads is already in the commit message
+body, for example why automatic polling mode is rejected on Almond+.
+
+Documentation/process/5.Posting.rst also says a Link: tag should only
+be added when it leads to information that is not in the commit
+itself.
+
+Could both links move below the --- separator, into the changelog for
+the next version?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-mdio-v9-0-a51569316896%40gmail.com
