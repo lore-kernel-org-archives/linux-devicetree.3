@@ -1,71 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341262;
-	b=kO2gs2NzOb0KIb7F7NDlBvl7M0NoC5dqNqRGcUj03sqWp+CX94ACjX5X5goHyYqxYPD3
-	 QoaFYIPxtd9eXQ9nJAX23A/+gkfIukOki1XKiLll71c3itVCfi0UApgcG8TEAzo2VksPu
-	 OOYY7jfh1Vdqqu7hNSkOr/olUHbfe9cuJnuaHG67QyRyV6cwgGnqx0RWHXWtTsSEhrQLW
-	 X7i0kXKke3UT5yZHZ/WQMA+uPvy+8yp8i/3Aqj/p711wgY2difisyDh/aLCgv+/Jh5NHa
-	 o7dqmZ9fUdu9WmiAfEKHoIuo1GJQzCmbOvVnTTD9FCVg6aBlSRxSx8huqDB4JfxEeJw==
+	t=1797341264;
+	b=jMxZiFovdjkS8qTtwMvX50rjPWDSfC8YaHKvMNx+ojR6qrpV2f49ICK97j6pWioSrYo1
+	 Wp/TtWk12CbRKXCPFDJyHoEsjetkz4l5hlJpREPIywcfyVKrdWbNHi8a6jSHPFAJ3NMrl
+	 bY1wEACVBAn+W1U1S3JmNVTI+oeLyfZLR3NMhRkcCUKLDpYhYWeWlrpxkKkWntJLG/ti3
+	 O93TRo0VywOTqyKgOOyZuGU6XqRsltm09oiAov8/0ui3KpU6EA9zVTsD50Lc2jnS6LERD
+	 9Hvq819jF4TkprfCUvJ7fGE6BdlvEeCP901QBcuTDmkJysaCZUKci547BZi8SM5B4Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341262;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IiUI/Lh9z8Gye/0SSFx7OBec3KN17sglqbxRnKDk+t0=;
-	b=ynraytOjCXk65n4RnNHJ4nrMJsZHLnCUlrEiLlZcIFoMxcTzHQeZXfdUDqnb/h7KOrK2
-	 uFn1Gz5+i5to7BELHeczXhtxo//qxxO6FYWLMuB5q617zpcqDwoOML8GcUGnl7vHhBohN
-	 JVvSK4li3CGJDCXWH8k/mvUOdkpTtFle0XtR2KesQuCfUln5BX47m0YBkdgKZ0SdAYucr
-	 xikvn6YrzkIrVnos1LXijxbUrC4Tq1UySTRdU2Jj1qLy3nuKK1yLCnQglb3sUeg8VRs8n
-	 ZFXq71Dcpn1kTFadisiJ6vy5utMA5uwLZlSFm3LdPFTaMqmlq6EZCNp58dbLDp2VT7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341264;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=SVODeTDjnhHNtYQ7o6VhtjpOMf+6MkqWvU/Uolx8RcQ=;
+	b=bQK4rt+Qo9nWX4yEj1+IOUp4WKABwp3Z0Hk6+Fq6LnvfObIXC0rlvc6HET+RSkLWu2Al
+	 P+kta/wr8swrbpTbXrv/N1qdh21y6hYzU5onXkvxIvCep2fT3fPvthTU/YeuPwhx6EwLf
+	 sYIryOCtClE38n0C9yttaPf08mmEv5a9wf9taNcuYZhkcZCIW4a2bQL5X8i0rMit7GMr4
+	 UpYhMdb8AYY16wFtD4thKobNBR+OTuPhK0hmLtsJVzOBTd6eucDIL4FcqZY00gC6tJJb+
+	 Y/hBFFKwrHY6ILhqumv9AMYGTccsZR7HMGqb1626NA96hgdsD5Gzrzy+L9NnkMTi+XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoyxGsXW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E032A606A332;
-	Tue, 15 Dec 2026 13:27:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RZS79kpj;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB69F606A326;
+	Tue, 15 Dec 2026 13:27:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB69F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoyxGsXW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4C7DD1F01567;
-	Tue, 15 Dec 2026 13:27:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341261;
-	bh=IiUI/Lh9z8Gye/0SSFx7OBec3KN17sglqbxRnKDk+t0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eoyxGsXWqpvd/ClE4JjHP6oJ1mNxdnHbu0/B+4yT8K0SELOaUSmVKxdStY4wHv+Xn
-	 HLrPSRXIKKgYyxMm3bM++vDGDqlp7KPljWvA6YtzzkTbbEg9GRbBtSVVsjnyNF2i6r
-	 aKiR8kjSWAOvbIZqEtCk7wMREIsgrMHO+5vcMwX5zTxtXzZ/QNqR9vgagNWl+fGcJq
-	 VUWxEx18/Eaj5iUqH0184wyrOFMoKDNe2PtQgZ/moQ/X/RU9gfICnQQ5n4UWRSxOxh
-	 X3iWoyrTvfTdkbDJBoJZ81SaWhAEMR7bZm93J/tJ8ep1aBhSR6SIS/ZXCBY2km8EwS
-	 81qbr3EHSd6Jg==
-Date: Tue, 15 Dec 2026 14:27:37 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
-	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 09/22] dt-bindings: crypto: qcom,prng: document Camano
-Message-ID: <l3wgxodckppaul6n3bijinsvto5xezdqhpacxhfs2s3bz4g2qz@xrw47vrfwsqu>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RZS79kpj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 79D3D497;
+	Tue, 15 Dec 2026 05:27:40 -0800 (PST)
+Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C45103F632;
+	Tue, 15 Dec 2026 05:27:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797341263; bh=s4YiJn5fgBX97KH57ezbScu46o2azmyH8Xjpms6S8tg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=RZS79kpj6KadDvq6ftUweIYOJNzA95hMY04iNIvfVTyXphHZhn2oFlrJvw2HYWYC1
+	 4fGKyKntDNZ99dOcvZyI92QZhdnoXREbXHLfXRSrWl6Du3IFU1L4sYgCckT36jqQOq
+	 FJeBlzbBWLmrDK6rpLQFxeNLa7h4HUPXu6IX5Osg=
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+Date: Tue, 15 Dec 2026 13:26:10 +0000
+Subject: [PATCH v2 02/23] media: dt-bindings: Add Arm Mali-C720 ISP
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,14 +55,188 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: Anthony McGivern <anthony.mcgivern@arm.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>, 
+ Konstantin Babin <konstantin.babin@arm.com>, 
+ Linus Walleij <linusw@kernel.org>, jacopo.mondi@ideasonboard.com, 
+ kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, 
+ dan.scally@ideasonboard.com, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Anthony McGivern <Anthony.McGivern@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=3978;
+ i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
+ bh=JoNKJ0VN94AStNzzG/pV4J2mQUop+TlxGWsmzE2h3Ao=;
+ b=IPKR8VaHcCfig4sCVZljBwdOvIZlwcFovsIqWEGwbs2D6UHy2wozP0fMXI5NALQSEPR3Wmqqz
+ EWCuA11rPvfBJRwJjM3H4WNw7AFxvaEItOgDmsvs1R8hWyRH8Lhyv1g
+X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
+ pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
-On Mon, Dec 14, 2026 at 11:06:27AM +0000, Aditya Choudhury wrote:
-> Document Camano SoC compatible for the True Random Number Generator.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
+From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Add the device tree binding for the Arm Mali-C720 Image Signal
+Processor.
+
+Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+---
+ .../devicetree/bindings/media/arm,mali-c720.yaml   | 137 +++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/arm,mali-c720.yaml b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8cfc728f534a9aa7c2d01efa1e9119c1845bfdd9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+@@ -0,0 +1,137 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/arm,mali-c720.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ARM Mali-C720 Image Signal Processor
++
++maintainers:
++  - Anthony McGivern <anthony.mcgivern@arm.com>
++
++properties:
++  compatible:
++    const: arm,mali-c720
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description: |
++      ISP main and fault interrupts. The fault interrupt is used for safety
++      applications and may be omitted if it is not connected by the integration.
++    minItems: 1
++    items:
++      - description: ISP main interrupt
++      - description: ISP fault interrupt
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - const: isp
++      - const: fault
++
++  iommus:
++    items:
++      - description: Input front-end stream
++      - description: Output back-end stream
++      - description: Configuration DMA stream
++
++  clocks:
++    items:
++      - description: ISP main processing clock
++      - description: Timestamp reference clock
++
++  clock-names:
++    items:
++      - const: vclk
++      - const: refclk
++
++  resets:
++    items:
++      - description: ISP main processing clock domain reset
++
++  memory-region:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    description: Parallel video input and output ports.
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 0
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 1
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 2
++
++      port@3:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 3
++
++      port@4:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 0
++
++      port@5:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 1
++
++      port@6:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 2
++
++      port@7:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 3
++
++      port@8:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Raw pipeline output
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    isp@400000 {
++      compatible = "arm,mali-c720";
++      reg = <0x400000 0x200000>;
++      clocks = <&clk 0>, <&clk 1>;
++      clock-names = "vclk", "refclk";
++      resets = <&resets 0>;
++      memory-region = <&isp_reserved>;
++      interrupts = <0>, <1>;
++      interrupt-names = "isp", "fault";
++      power-domains = <&power 0>;
++
++      ports {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        port@0 {
++          reg = <0>;
++          isp_in: endpoint {
++            remote-endpoint = <&csi2_rx_out>;
++          };
++        };
++      };
++    };
++...
+
+-- 
+2.55.0
+
