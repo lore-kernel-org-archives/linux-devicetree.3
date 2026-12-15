@@ -1,70 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345985;
-	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
-	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
-	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
-	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
-	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
+	t=1797346019;
+	b=N95mHDBnG+qDrM4OrHQXIPpghWfcYp0bqZzyfAFW85hy3HIrDA7KAWfXF8pwX+lUsxAk
+	 fZZCmKhiPr1TYKZPNXU0o30KF5wtmci8yicGhbKN5WxZCp7d17OJbmnDK7/XjXFt5iqVQ
+	 LMiTaFvtpcPdYN4bW2+vx32E99i/zkbCb4u2tBvSXEuJBa/X4hUqF0Xlcdy0eTNTjVsm+
+	 j0AZvWECjjBJNP4IrTLpAL7A7jfZ128lHA8hu1/lEO+U3zm5cWmEG3MAgevLGpkmkdGHF
+	 rQ7bIIFsVhjfPPyeg4Yymsi1X3sZNwg4KGy5ES3sa+UYllRkDFeumvbxqC7kGHDqGCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
-	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
-	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
-	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
-	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346019;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=sOefVvE+SvaOJobhD9Lq+MQnOiA2mnMw/mo9LTW48Yw=;
+	b=h5BOd/O1kFe3vcMAtLwWMqE3o52L8pq5RwLzeetWwx6+QQGiwcnbhXHvLrU+5SQ1TVK3
+	 w/cc3PWNLzAMVoOTt1xy7g1QJilNMjx9xYeLkRTRXnWkFcBu4GmnUJ1he91lFxOQBbP+2
+	 biL+fBQnV/Az22lt+B7CJEGXu0Lj44AwmNX4SUdXJLBb+sfOz51YII4CLz0njScGqppe1
+	 rWUVTUFdkO/EshosGZEoCrNkwIo1m6l65Bs5dDSrbLQLyC9IY6wQ1pJbRNf+5v8zm9mMM
+	 v7TJD0pJU+G3BoLapQ7uZZPLaWuJQfrDBLA5ULPv2zJhO1XBiBUF9t3zA824IAIdN6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=RCCBqDy4;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
-	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D365606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D365606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
-	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345985;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
-	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
-	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
-	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
-	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
-	 oKEqelUhwmNnw==
-Date: Tue, 15 Dec 2026 14:46:17 +0000
-From: Lee Jones <lee@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>
-Cc: Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=RCCBqDy4
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CF9CB102489;
+	Tue, 15 Dec 2026 15:46:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797346012; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=sOefVvE+SvaOJobhD9Lq+MQnOiA2mnMw/mo9LTW48Yw=;
+	b=RCCBqDy40spNuYBI7iFTG5z9pNbBIVtO4nWpdUezMJ9r5kmZMHJ7/s7L6fTc6NGweUNm1o
+	KSdeoFZ+9U4PS6HrdcQk2XAbKf6fxZE0BTrBHEbiIrbQfRMShnACJWXIh6eaVvDPQRHhi2
+	N3M+fuf6ZeZcvzZqr20UyllnmpcYACET47aZvEUHZLdcwWJ3PkT1s8mtMhhsPS9DVq+1uz
+	iUAlmdevQnrk/XpDI6CYRIsUVWmj6QIUomQyFj1Qjw4sGuh6z2tAzFAhI69frD+gckmlgo
+	GV4vP5TsVInfvovbdNtyzu1RJD2OtBD967wfSVlTO7tFezeF8EKn4BOAuBDDNQ==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: Marek Vasut <marex@nabladev.com>,
+	Fedor Ross <fedor.ross@ifm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
-Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev
+Subject: [PATCH] arm64: dts: imx8mn: Increase KSZ8794 RGMII TXC DSE on ifm VHIP4 EvalBoard
+Date: Tue, 15 Dec 2026 15:46:16 +0100
+Message-ID: <20261215144632.172160-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,93 +69,47 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
---- checkpatch.pl (1 issue) ---
-Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
-----------------------------------
+The drive strength on the TXC pad was set to the lowest value possible.
+This was a workaround for U-Boot. Because of the missing driver in U-Boot
+it was not possible to add reasonable clock delays, which could lead to
+non functional Ethernet. This workaround is not needed in Linux because
+there is a suitable driver for the KSZ8794 PHY. Set back DSE on TXC to
+the default value.
 
-On Fri, 04 Dec 2026, Markus Probst wrote:
+Fixes: 5eb7405db99b ("arm64: dts: imx8mn: Add ifm VHIP4 EvalBoard v1 and v2")
+Reported-by: Fedor Ross <fedor.ross@ifm.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: devicetree@vger.kernel.org
+Cc: imx@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org
+---
+ .../dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> Synology uses an atmega1608 microcontroller as led controller for disk
-> leds via the I2C bus on its NAS devices. This adds the driver to control
-> those leds.
->
-> Successfully tested on a Synology DS923+.
->
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
-> ---
->  MAINTAINERS                        |   7 +
->  drivers/leds/Kconfig               |   9 +
->  drivers/leds/Makefile              |   1 +
->  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
->  4 files changed, 470 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d4fc9f48db34..ef1db5f95a37 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
->  F:	include/linux/sync_file.h
->  F:	include/uapi/linux/sync_file.h
->
-> +SYNOLOGY DISK LED CONTROLLER DRIVER
-> +M:	Markus Probst <markus.probst@posteo.de>
-> +L:	linux-leds@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> +F:	drivers/leds/leds_synology_disk.rs
-> +
->  SYNOPSYS ARC ARCHITECTURE
->  M:	Vineet Gupta <vgupta@kernel.org>
->  L:	linux-snps-arc@lists.infradead.org
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78542..f8d543971847 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -332,6 +332,15 @@ config LEDS_WRAP
->  	help
->  	  This option enables support for the PCEngines WRAP programmable LEDs.
->
-> +config LEDS_SYNOLOGY_DISK
-> +	tristate "LED Support for disk leds used in Synology devices"
-> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
-> +	depends on I2C=y
-> +	depends on RUST
-> +	help
-> +	  This option enables support for the led controller for disk leds in
-> +	  synology devices.
-
-Please capitalise 'LED' and 'Synology' here, and consider expanding the
-help text a little to describe the hardware (e.g.  the ATmega1608 I2C
-controller) and the module name.
-
-> +
->  config LEDS_COBALT_QUBE
->  	tristate "LED Support for the Cobalt Qube series front LED"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b089156e2..0c53186e819a 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
->  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
->  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
->  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
-> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
->  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
->  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
->  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
-> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
-> new file mode 100644
-> index 000000000000..6ae60bc89cac
-> --- /dev/null
-> +++ b/drivers/leds/leds_synology_disk.rs
-
-This needs a Rust review.
-
+diff --git a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
+index c1a98ec2f4382..3ff939afa63f3 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mn-vhip4-evalboard-ksz8794-common.dtsi
+@@ -81,7 +81,7 @@ MX8MN_IOMUXC_ENET_RD3_ENET1_RGMII_RD3		0x96
+ 			MX8MN_IOMUXC_ENET_RD2_ENET1_RGMII_RD2		0x96
+ 			MX8MN_IOMUXC_ENET_RD1_ENET1_RGMII_RD1		0x96
+ 			MX8MN_IOMUXC_ENET_RD0_ENET1_RGMII_RD0		0x96
+-			MX8MN_IOMUXC_ENET_TXC_ENET1_RGMII_TXC		0x10
++			MX8MN_IOMUXC_ENET_TXC_ENET1_RGMII_TXC		0x16
+ 			MX8MN_IOMUXC_ENET_RXC_ENET1_RGMII_RXC		0x96
+ 			MX8MN_IOMUXC_ENET_RX_CTL_ENET1_RGMII_RX_CTL	0x96
+ 			MX8MN_IOMUXC_ENET_TX_CTL_ENET1_RGMII_TX_CTL	0x16
 -- 
-Lee Jones
+2.53.0
+
