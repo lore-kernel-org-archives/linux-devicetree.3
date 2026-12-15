@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377392;
-	b=JyLvgOaNCdtk6IMs0d/OP4yyg/xpYPhlX/viGpKtEDPW6KBW0MUgDa+GclOq746u+Am8
-	 5RcqYIAFEWP+QH44c1eVbkjzrFk2HVRWe3Zp+WV9XqmhRKtx7jG3flqK19FM02NWAaSIT
-	 huobyi9N1+vCgNyAdDsw52QWmBa7XMXcmR9BYtjYF+4EYH3wQe7cQ89d1qoTt8bh9QGxz
-	 V4VQGsYzuWLnISSszYY0PViQt3TC3w53LFrdP6hN2P/qI1tPigBV2Uvl1JC6tRGedBdAX
-	 YNus26Wk4NLhBEEf7lwQzcil9Zc+h/6X/zBI1rrkSVYWMkS7u8517wxAXyXaaS33knw==
+	t=1797377766;
+	b=4PDQiLoGWPoaP6ZziJjkPxaS7o8PNVrvZmu7OgpSPp3b7ZDyw+rJtF7eRIPmmhg8hcL+
+	 h90rj9RUtOkJhWW3rxtS+xlP1Kx8IdKFQ5HZiwydFDGw/A4cogc2zdm3nOwVxjMbjMlA0
+	 QhQTwmkfU+ZBNywP/S1/b8wlCZubx8x1w/aXxqGuoKjjVV4iZnFde/i0IGDpSlbYumFs7
+	 jQjTKVeeRTTQTqW8C6jHNTwWhSXJszmaXPx4Ps3uPFzbMg1kc6G44cW/vpgyodJT60ijL
+	 6KixrP+yOTGxVjyOYX1MOZyGDB/tNgs+7ldjp6TJtCsThAcEyi9itmatsgHQn4icraQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377392;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
-	b=V+WFllHb2bIFewhbHInpPVDmJGPWD0PkWlSqB6fy9l5vLr5oy5XIq3BN1z6v1QsMDgIm
-	 wn5XxrfsuLsQh8NA3Ib6cbxIdiHoEcUZxE/Z4HL5zoZUJTiFQgieAPRqzxtBmnigytLnw
-	 5/cyQ7QUim3DTrtx2jHuj8qG587CjC7Qf09E8CGhu8VzNnTIJYz8f/AJr73azv0kQwh2H
-	 8m+BkUIUMlbGaZSfA7GaKXRskScPaaBTSuoaykzPmL55mYithM1uqiYPMjxS8YT8ggir7
-	 0B68G/ZJ2VszVYUWvd2SLYILSTNvWtRALW3VVMd1oZOj7nNk4QAy49mxNllzsnKzQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377766;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CpopypPa181ouhIJSte+pOAUY108U8CN+1l/XHOsi4o=;
+	b=MkLntfrluuKPjbtHKN+btQ5NWlWYNN39Al4yxf09QDb7YQg+f2LHx8AOm700PqZnBlPW
+	 7YK91FEADhSI//UN+JB9o1ZcHwQIqR7aOKAc+olHLlA6E80ieYqhZynbWTfAFwjamG2CT
+	 vRbbvXEZp6xeaIPrqDu0hH/r5H0vIC+cdcz+0Zygen0KXlocBb3rq+9VgxKSSLDUHu6ie
+	 SfDTPzsft+ClALKnx9STmIUx0lwjTr162tyvqfBu6londuQa6OzvRaBEkIUAZXBjI7PAo
+	 mdCWspMZb553WF7SjtmssPApmHDZjx4bH9Ho+naCoq2/WfG3jxKnd3pCUY2a4gLqWPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQXCcJ7u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3FC606A322;
-	Tue, 15 Dec 2026 23:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B305606A31D;
+	Tue, 15 Dec 2026 23:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=ecEhYXL3
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 5048F5340521;
-	Wed, 16 Dec 2026 00:29:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797377377;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=0/OWknSmbcISS+hAQZJ6+P2kNtgXmCTtEFSZ5NNKdZA=;
-	b=ecEhYXL3G2JE9K6ByVhVdqicgUfpFoWDxBk6y9iipB22BC6QJFvw032Dpi3Htbl8s92MEP
-	Tucpf8sthbuuyxvMaRZxZJqwVJpTt1ccosK+97V0H3aDTCurSiqYrlvKh2xy4fhvut18NZ
-	1glgqPCGJe9Lk8RFzyYONxtgoxQupSQ=
-Message-ID: <f5082a89-e521-406e-823a-bf68c057694d@ixit.cz>
-Date: Wed, 16 Dec 2026 00:29:37 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQXCcJ7u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CDB1F00936;
+	Tue, 15 Dec 2026 23:36:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377765;
+	bh=CpopypPa181ouhIJSte+pOAUY108U8CN+1l/XHOsi4o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GQXCcJ7uxaI9SS2ecxTANWb+z4F6mheKfKfMc2IrGZXghHwOVkMYZenGNyIsnea5G
+	 Gr6PXmuaQpvLluVbW8pjOsfXnCX9JIn6NAJz5mFa02GkN9sdeWq2DeMzwJD/IMjGus
+	 4lqAS67Nz8CZyPt8RdU2J5X2OL/p9RaivxoZBhWgGz8IwxzhUdsa6HOxTES/1VmdAD
+	 0Tp8A2QzL6UqyOqHcQybKAK1T/TPckvpw9jMmgQB//3YZdM26nO2UzVVYGZhat8mZc
+	 tWaUJcWTRVMBUOj0B+NBqHEtnY+cZdHh06C70YJ8N+rZvc99KOlEWZgnCsgV0Cv0SV
+	 6hA6KvPHQQjow==
+Date: Tue, 15 Dec 2026 23:35:59 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v3 1/5] dt-bindings: reset: add HPE GXP reset
+ controller
+Message-ID: <20261215-gazing-train-2627b7a8d0e5@spud>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-1-8197af91cffb@9elements.com>
+ <20261215-modify-reward-0a509c68da6e@spud>
+ <DNLKJW41MC02.3HOBSABL6Z1BI@9elements.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,80 +72,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: display: novatek,nt36672a: Add Tianma
- TL062FVMC32-01
-To: Andrey Derkach <gabin278@gmail.com>,
- Alexey Minnekhanov <alexeymin@minlexx.ru>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261215231018.168707-1-gabin278@gmail.com>
- <20261215231018.168707-2-gabin278@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261215231018.168707-2-gabin278@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="PxXPDwSMfQWKWQ+c"
+Content-Disposition: inline
+In-Reply-To: <DNLKJW41MC02.3HOBSABL6Z1BI@9elements.com>
 
-On 16/12/2026 00:10, Andrey Derkach wrote:
-> Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
-> (lenovo-sprout).
-> 
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
->   .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
->   1 file changed, 1 insertion(+)
-> 
-Reviewed-by: David Heidelberg <david@ixit.cz>
+--PxXPDwSMfQWKWQ+c
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-[...]
+On Tue, Dec 15, 2026 at 08:55:34PM +0100, Michal Gorlas wrote:
+> On Tue Dec 15, 2026 at 8:21 PM CET, Conor Dooley wrote:
+> > On Tue, Dec 15, 2026 at 02:56:04PM +0100, Michal Gorlas wrote:
+> >> Add bindings for the HPE GXP SoC reset controller. Consists
+> >> of a single register which holds one reset line per bit. A
+> >> line is asserted while its bit is set.
+> >>=20
+> >> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+> >> ---
+> >>  .../devicetree/bindings/reset/hpe,gxp-reset.yaml   | 40 +++++++++++++=
++++++++++
+> >>  1 file changed, 40 insertions(+)
+> >>=20
+> >> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yam=
+l b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> >> new file mode 100644
+> >> index 000000000000..715e26f8fe41
+> >> --- /dev/null
+> >> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> >> @@ -0,0 +1,40 @@
+> >> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> >> +%YAML 1.2
+> >> +---
+> >> +$id: http://devicetree.org/schemas/reset/hpe,gxp-reset.yaml#
+> >> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> >> +
+> >> +title: HPE GXP Reset controller
+> >> +
+> >> +maintainers:
+> >> +  - Michal Gorlas <michal.gorlas@9elements.com>
+> >> +
+> >> +description: |
+> >> +  Reset controller of the HPE GXP SoC. The register holds one reset
+> >> +  line per bit. A line is asserted while the bit is set.
+> >> +
+> >> +properties:
+> >> +  compatible:
+> >> +    const: hpe,gxp-reset
+> >> +
+> >> +  reg:
+> >> +    maxItems: 1
+> >> +
+> >> +  '#reset-cells':
+> >> +    const: 1
+> >> +    description: Bit number of the reset line.
+> >> +
+> >> +required:
+> >> +  - compatible
+> >> +  - reg
+> >> +  - '#reset-cells'
+> >> +
+> >> +additionalProperties: false
+> >> +
+> >> +examples:
+> >> +  - |
+> >> +    reset-controller@c00000c0 {
+> >> +        compatible =3D "hpe,gxp-reset";
+> >> +        reg =3D <0xc00000c0 0x4>;
+> >
+> > Highly suspect offset and size, sounds like something that is actually
+> > part of a syscon register region that you are neglecting to fully
+> > document.
+> >
+> I will ask HPE again, but AFAIK it is not part of a syscon register.
+
+If it genuinely is a device of its own, and not part of some general
+register region that starts at 0xc0000000, please note it in the commit
+message so that you don't get these comments again on the next revision.
+I see other devices with pretty suspect looking offsets and sizes though
+in hpe-gxp.dtsi (e.g. serial at 0xe0, 0xe8, 0xf0) that are genuinely
+their own devices which lends you credibility.
+
+>=20
+> >> +        #reset-cells =3D <1>;
+> >> +    };
+> >>=20
+> >> --=20
+> >> 2.56.0
+> >>=20
+>=20
+> Best,
+> Michal
+
+--PxXPDwSMfQWKWQ+c
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayHO3wAKCRB4tDGHoIJi
+0kxOAP90/fPj19Ywcx3c0M2q4vO0JbRw7DZLRTfO++PGFC4v8AEAtP8rPEU7K1fV
+3etZt02+7Ffj+sXMbzT4S8oinkKwSgw=
+=N6sd
+-----END PGP SIGNATURE-----
+
+--PxXPDwSMfQWKWQ+c--
