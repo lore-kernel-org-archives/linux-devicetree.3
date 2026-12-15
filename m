@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347409;
-	b=FShm7BHYbWC/acpOcEFQRWMgnccWOLXXvsIVrwUlT6Dr3YpD2J5I2DavYviM+KDCpIp2
-	 MTGNNFqP3m3you49Jy5N5lygoHiFk0ewNOQaV8v4etGv1swBfqceL6Etrr28SRIHsIyNp
-	 iaC9ybgmzig5zgUJs9Fy7tjFj28vZMkVr9NQ2/R6ew8t6gm593Q2q6olAxumO90KB2nN6
-	 1bSGw63gS10WOjL/uezRiCU9bEbZ3ooE1x4o5GwF2FIV2SWOXFEhWj/r4OtShowiid3w8
-	 U3h8RLh7+IbSKgUGARev0em+k+G2ltLD/qFqohp0EqrLOAv1mEZCz6STbriOXnwOJxQ==
+	t=1797347545;
+	b=L/evwmCX7sns4AZlnjAVuA8M7GNfy282zUhCVc90caDkrnrTAShtaQAyTIp+whFaGEEi
+	 T7G9m16WoB+QF4unlY6343dK7PaVcBAmf86Y9JWSnGDrTTB2ueLj8IG/qD/JnPO6IPqbc
+	 otVQ2K+8H5S9lVyQR5Hk1bvQ/aYAjRYbqZBx621vsj97KzP3Tp4ILSb3C1w/2X05exSL+
+	 rK0VXn+JROV1H3NpXIdTPGR2c5mYhroYkkMit6CprVr8p0A8DU4EvfprN0dis66rLGsP+
+	 Qhikh3rz8sCdkSrW8FZAnCXzxCWVz0Jv8At0/CWNluQPxQguwPeKZrtHe1qwp9+08UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347409;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=d1JPFpOFg2FuifGrhssBJjkFRIQujX5Vlx5tazhw8bk=;
-	b=K6L5ysQOYXIwIxj9diriJf6nTjLdzpknDcMjVbKRAW0Uz24x3AdRDges9utd4NhyEJdp
-	 1UiHseApl5XhieF3UAF2/Va80RzyFWfY9ZivkOrn1B6vKTGZhXylYcYZ+z9Q3ncAiwj9I
-	 m4ro2r4CnN270O7Fj1weBYJWauiMiCDGOegmRtdhFUCifnRqVIHiwrSQF9Hl0oyu/OFYr
-	 P8vKeSabKq1vLrM2Jbg0KoarX71pIOGB9FeNNsNX33rSBaFHM5JAgm7BeSklSBexjoVVJ
-	 WJFR8FH0TwGjKsSdVlKgihNE2rjwXNfaYrOVZbL7znGLBkaBK2M0slXusHt5FIiEutw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=;
+	b=ltd+3kzSeCmZDl5b9fPlxW4vHDjl5Zfl+yr4J8+lk4s9Ou7OV4291rl31YV19nIYBZbp
+	 E4Z45PG1Bo9X/7a7OS8sHTmkGWbgrUmW4oLTwNE84Qd971QMMXbar49S+zGnLJnyczgyz
+	 xilWCCcJwS9b1K1WP1p0AABWW9rat+ecWN534Pleqddnu3xzvrPRNCLuJt0zG7ucaQFGO
+	 GUE//oQ4EHF8X6J83rf4nze4zuk/sJihYj2ZXgycNMeJ5vm0qcwsNQtzzavh+0FtQkyF/
+	 eSbFpJLx/4fyFPODzJQIKgdAOw7m99gveSCDiqRy7vZWo23ERzpPb6z5Dk5DQ2c2IAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BvYkl02w;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fqOMJkEc;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hDIOpZTj;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271B9606A329
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 271B9606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C80606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C80606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BvYkl02w;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fqOMJkEc
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD16ef3191592
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:10:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	d1JPFpOFg2FuifGrhssBJjkFRIQujX5Vlx5tazhw8bk=; b=BvYkl02wFA8PJX5v
-	3nUJB3UEhxQRlmUgHPMAeY29FdrFqjldDzmrCLJVNrwHc96rP8Yyy+zCslcMI+Fg
-	Gg32Ap55Nw+YJbbC9jWc4a7dPgSGeZZIX8iNyNrv5bj0BH8rfyxxDxZ+2udRtJBY
-	UIzoeCaP2HlwEsxDTUn3tyXsBO1jHIRAslAcKvnBtdkeaB3+FrCBakcKvaP4EMx/
-	MXtdYNAILXYB+Zs0eYXI2Pwr5+nIME7O5BC6q0B0ZZ1fKqU6iR/PgE271rPXnsU9
-	nYgF2r1LXtDICpTxF3aAMb3cnoMhEA2xBTBABxBQ+NRrLYlEg3ooKEWBxdx6uxfh
-	PL+7uw==
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e211s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:10:07 +0000 (GMT)
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71d11f57edcso57682eaf.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:10:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hDIOpZTj
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2efe591a1f6so3852095ad.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 07:12:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797347406; x=1797952206; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d1JPFpOFg2FuifGrhssBJjkFRIQujX5Vlx5tazhw8bk=;
-        b=fqOMJkEcqRA2twVNKh5pj8cQWjPyCeIojYF+4QyWBU4XSFJi3Xv8MFIYavkDys/2V7
-         ZHZaIlQeHoJz1O7PZn6OW4/AVW6vWXzFXRXJpSNlx6f0pJNxnm6hR4OffNszpQZ7T+MP
-         XL1rzXlDNF+1DMt9118RqigAoAulWXTbhscadY+qIo2uhN0vwM6k+Uk7FA9fn+ptP+wF
-         lx9M0JPk63T4OK0wstLJbEMxZ0qtpd8rNVpyAT6TermtNvIfEbkNZA9iTnFihHKpMGd4
-         ybxKOOignUizVSphPQDeGoLmoa+w5Gb/jOyCZU2QpkIbt89hCRMdpPcI8Km01QRsYkDV
-         KrUQ==
+        d=linaro.org; s=google; t=1797347544; x=1797952344; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=;
+        b=hDIOpZTj/wof+C9rG9+PMjqIuWb6tZYgMYfhXCgbKoUzzuGcWb1jiZMXFZGLTY8ikm
+         1lTRzCtiZmDnt74x94v1sJL7/F18BqxNfWz2jTBvAKMPsLDEMXMUszMjeOdhr61JTn9u
+         nDhX7rj3GFSa+ot4ZV43XDYDBFGNxhzCC4urjPU38EWSqc+hBmSTdxDlDD9sqTc8oGyl
+         lSLAJEFgq1FryW6t4/Is5YKqrmB0PZrrF55x0rQCdKucwu5UMa/+C7zCyJknrR2LoII/
+         KRohuvD3DycAWiVc0p05v1bcpd4+Yjh6nnXqg09G3yzgdN6NlX4HKFEPflAVG9Z2HFrc
+         PXIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347406; x=1797952206;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d1JPFpOFg2FuifGrhssBJjkFRIQujX5Vlx5tazhw8bk=;
-        b=HJ3fj3sqT3G7+Uck1Sx6nv/wZaOlQAVkus3XH+6q2Uzr1QXaN9VOpjIiqPW2fU/uTv
-         dt6V3zY5s+ye20zTL5eKPRjIWf8AHXiAWB5+jIPw3lC3RjAmHvv4pBU4Nbm/aINqM37F
-         xxXN84sKIREX7DQoZeZeDLeVWQepGTnS1kIAz/DNhYXE8Ppf2+kH6XJ+g8EFupp93weA
-         x1gTnn24MFwrdvQiGGCerySz6eD1pKTE2hMN8gss2Boets64+SzmSAEL2qAwnUHPlto4
-         TjCyWJuP2Z8HVvV578EUlGEt4Hd7VMs4DicoxETv+7yS9HNWUqW7lNo7km3a1kG8LwKz
-         BiZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEl150/pwiJ61WLR5SNGQEbW5Ssll+V7IkJUzQkksx9fSNjOBuUjYrTq4nVp7nU4ck/RBjdj3DmCFBP@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjuUfdda4epZT/0XCFTAVBm8NdqxYzopk2eO4fw7oM+7IJxblq
-	Qk403wM1+ZO7hURRJmnTwqL5tVzC0CeL+veNsUgvjQ4AA3/2bkSf7IUv+BmITQHmFhpa3IWJeyl
-	iQWR9CEZ8vXqBLjqKDZxpBC20tI+S4oy+2TGPypLJ2xnOYswyt9VqPJWkLHwQZ8vp
-X-Gm-Gg: AZFdTZccE+uhMnUqWGOflq/FhVcMPnVcm9okQJkG6jX/Cc+R5Ae1+1kQR3qCOSXkVFa
-	ajLWh7fgwe9SjlXqkz+2bmMVc/igzdpVwEo+xSiGE3GgdWLwCc5VD5jd8LM1q3wkoIMVLDfzlji
-	TJyF9AYT7p50g2aayhOVVr6GJpw+dPqMgt/jLfKrYPjmIwPa/tTgacITsvf27zWuI+3nQtoMHcR
-	Fl39yTklhCr7e9CxqHT8YiyhfPQMxMLzZ3A+PbNlDKRZxNGNkjLVqvTSBWwA8dFhwTErLkJyIzj
-	TFKUCisRvnr0y/69+RQup8iV3SFk2OCdsrlk4/6mS82zWw6qeoaaHuhpaVUQy9JEKGwpWiNavUT
-	oZblt/MYSXWlIbLQMKGSBMDgnW36LaekWhIgk4i2WL9Q/dlQvdsT5a2kpvkunb2DDTxgXTnI=
-X-Received: by 2002:a05:6820:f1b9:b0:71e:322:a632 with SMTP id 006d021491bc7-71e0322b5cemr1087061eaf.2.1797347406524;
-        Tue, 15 Dec 2026 07:10:06 -0800 (PST)
-X-Received: by 2002:a05:6820:f1b9:b0:71e:322:a632 with SMTP id 006d021491bc7-71e0322b5cemr1086981eaf.2.1797347406048;
-        Tue, 15 Dec 2026 07:10:06 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5657892c4csm71293266b.60.2026.12.15.07.10.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:10:05 -0800 (PST)
-Message-ID: <8d4f0df7-6173-4b44-abea-9ae7f5992bf8@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:10:00 +0100
+        d=1e100.net; s=20260707; t=1797347544; x=1797952344;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sUmAUWVYMwe1u8jXVepX/4mriuBe48zPf11YCOdgb/s=;
+        b=ZZssPfE7cspdkz+7/RrMTEdRq26sWhy4nXOrmEX5hpTqKuaZVarfXhksxAuqF0SgLX
+         oHV9YbSqhTzqX3wGTlCrVUnKYjILp7bcGnN/u/MRTqx4l+AvIGInctkJuiclA6vYOwIL
+         piGDnWxYMBBKhhb/0ijloJszkoeAYnKmBiYlqsjhtGJW5ZUUd6JKnASEj1AA95KRAJ1s
+         PAm3WfYAZs4GyN8/B87yYWgNHLeGjsD8sqHLetNfbLvbj1IfXXbU3oZy18WQ/lYo9IyY
+         LJG7V/OeOp2w3ozhUUn/FX2+VeQQxTSM2uraE7ylnFCkWBXMnZ7KR0MIsLNWyK2fvt/3
+         WQlA==
+X-Forwarded-Encrypted: i=1; AL+hErGJmGiVD3ICFyfjzbtvcaqo+B+1Ip17+hlJBnChCX1M8OAdq7OAA+r1VlaTUF/WWlh7uIPrLXWPaVXE@vger.kernel.org
+X-Gm-Message-State: AB4q+uEw9psGkA7yJ/7Ycxy9rM2VhPVVDDGpz+rF8MsFe5NjDD+oL2TY
+	+NoR1eKmYjoNm0XfxTn8/lJ1wbnG6K42/+b2yx3GWpJ3QWEp76rMRiZggOoUQ6ANXQE=
+X-Gm-Gg: AZFdTZf1k38TmW6Z6noIHq6qJyAc3ZbaPPdRdnZ3nr6aBNUVgaAzAkEei/6yGGbDayb
+	VUHG6PbWCR3RFHTFF7Hfh1bPvKJfvnX3UDlUFjLMQcwxzLdXlLZRVBzShu0w/bjLOLhoAOEmoBg
+	nEb0z7HCByzOMnmlTJN65GjaU9czYk6mTHs9QGRFJD5X1LAQ3FiB97g1B4/GjAnvwEFcvTovKFi
+	sE8ppRu7kPSnfz0I0lZyg/e63e9kZU1u7VZp6rA1sjAz1eA37J6Y1NROZuWfmBr+PL9RnMV4XMm
+	cemWUJbCKB1x+IRjbVjasI0zmFLOCHXKlh4lUgR1A+oXR8OOWgO8kSpEEpP5sGeQf+N+UQUl/2E
+	dXNvz571WlryBMqMqDfOACAmiEWGFqIrCVQJReH1bR2ZYPwu96F2bVtg16cQ4teiwlvHiHrqrSm
+	ItZXp4M2GWDh6U/vWj09CM1Zkog/Fb0+Yh87Rt+XKqR8Cu7W1O53ymMvkxOD4q1SFflOcU0Plc6
+	53BCRpyOLkm7jexokPZYnm/QZ5XxEfZHtKPCjCGT3Bf1eSrHNkfcUGDtUTOPV2oLos+NrhC+ytR
+	2aGp+ZyVow8j+cUse/Fqvb18hoXhVZq/VCVcZ1JUHPuHt7ekQGR76w==
+X-Received: by 2002:a17:902:fd87:b0:2f0:e841:2e62 with SMTP id d9443c01a7336-2f4a93e1ff2mr87938975ad.56.1797347543493;
+        Tue, 15 Dec 2026 07:12:23 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:a847:ecde:8aee:8e8c])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56039sm21890785ad.27.2026.12.15.07.12.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:12:23 -0800 (PST)
+Date: Tue, 15 Dec 2026 09:12:20 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v24 3/6] remoteproc: Introduce optional release_fw
+ operation
+Message-ID: <ayFY1I0Ot4Bik0sC@p14s>
+References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
+ <20261211-rproc_tee_v23-b4-v24-3-d447103b16aa@foss.st.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,79 +106,123 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 17/17] arm64: dts: qcom: maili-mtp: Enable GPU
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-        Bhaskar Reddy Valluru <bvalluru@qti.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-17-25da554ab8bb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-hawi-gpu-v2-17-25da554ab8bb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX/Kh+SERODvf+
- /rvq5rfPWjSxXmo2Wt5YKBIUGuSQjczWUjVpBHrbLquWBseIxaJhAGZJSZ1paU66B2A4YtlIDaX
- 7WeN3SBMRMyPUNGiTgNDiC4NyTXZE3c=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b21584f cx=c_pps
- a=lkkFf9KBb43tY3aOjL++dA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=LSAq4bDrDtTXHLkA6dQA:9 a=QEXdDO2ut3YA:10
- a=k4UEASGLJojhI9HsvVT1:22
-X-Proofpoint-ORIG-GUID: rRhoLjmG8XIo4x6poVVPdSV9ZQyQAe1L
-X-Proofpoint-GUID: rRhoLjmG8XIo4x6poVVPdSV9ZQyQAe1L
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX0N/F4IJbz65C
- 9GjznNbjK2+LxYi0sj+6GkHB/3Eei6Nno9aRWvtPZiPjNNcY24U63cH9Hr2aorxjNKbFcTLqX1x
- 6as62dfpU99fuHKUw7uD+cOGjyRSh3SqS8YRmO40WHEbtkXz1K+7oUXrsfgQYOEXIacqvnrGhse
- AIHGpuTkymRYCfWI9oQWAk/gNrLeCKSKimV05F454AvzTLU/zwXSJbPCREwh25rrXGc4NLof+9/
- HPadhWGSl/7Ifa2nSBYLKYaPrHXupjqayw7OiWyRIYYmoOHXJn6YCoIeYzLlqzcYC4Qb5uhcAzA
- Q5epZypofGY31yWv2BBOC3LIClEyuS7pQrIxcTofVjVrzOPwRPS6VlHVQw9PCmQPeZbSFh8+fKd
- oBWhYd5S9rSo7LbE6PdK9z4OpcY+N9dUW6ovn2hdiDGBe9ATteLzsxOM1+Bj6h/h1kBG/qUSLa7
- AfT8GMLZwV1f0YBYu5Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150060
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-rproc_tee_v23-b4-v24-3-d447103b16aa@foss.st.com>
 
-On 12/15/26 2:30 PM, Akhil P Oommen wrote:
-> From: Bhaskar Reddy Valluru <bvalluru@qti.qualcomm.com>
+Hi,
+
+I spent a fair amount of time looking at this set.  My comments will be
+scattered over several patches, starting with this one.
+
+On Fri, Dec 11, 2026 at 02:51:53PM +0100, Arnaud Pouliquen wrote:
+> The release_fw operation allows releasing remote processor resources
+> configured during rproc_parse_fw() and rproc_load_segments().
+> For example, it can release carveouts mapped during these operations.
 > 
-> Add the secure firmware name property and enable GPU support on
-> Maili MTP device.
+> This operation is invoked in the following cases:
+>  - When an error occurs during remote processor boot.
+>  - When an error occurs during remote processor recovery start.
+>  - After stopping the remote processor.
 > 
-> Signed-off-by: Bhaskar Reddy Valluru <bvalluru@qti.qualcomm.com>
-> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+> This operation is required for the remoteproc_tee implementation following
+> a stop or upon encountering an error. Since the remoteproc image is loaded
+> during resource table parsing, multiple failure scenarios may occur prior
+> to remote processor startup, including issues with resource handling and
+> carveout allocation.
+> 
+> Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+> 
 > ---
+> 
+> Updates from version 18:
+> - Rewrite rproc_ops::release_fw documentation
+> - Improve commit message
+> 
+> Updates from version 16:
+> - Removed the rproc:load_fw() ops introduced in previous version.
+> - Removed duplicate calls to rproc_release_fw in rproc_fw_boot and rproc_boot.
+> ---
+>  drivers/remoteproc/remoteproc_core.c     | 6 ++++++
+>  drivers/remoteproc/remoteproc_internal.h | 6 ++++++
+>  include/linux/remoteproc.h               | 5 +++++
+>  3 files changed, 17 insertions(+)
+> 
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> index 49ea577cae81..390d68470c7c 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -1869,6 +1869,8 @@ static int rproc_boot_recovery(struct rproc *rproc)
+>  
+>  	/* boot the remote processor up again */
+>  	ret = rproc_start(rproc, firmware_p);
+> +	if (ret)
+> +		rproc_release_fw(rproc);
+>  
+>  	release_firmware(firmware_p);
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Releasing the FW image on the secure side should be part of of
+rproc_resource_cleanup() rather than peppered thoughout the code as it is
+proposed here.
 
-Konrad
+>  
+> @@ -2020,6 +2022,8 @@ int rproc_boot(struct rproc *rproc)
+>  		}
+>  
+>  		ret = rproc_fw_boot(rproc, firmware_p);
+> +		if (ret)
+> +			rproc_release_fw(rproc);
+>  
+>  		release_firmware(firmware_p);
+>  	}
+> @@ -2072,6 +2076,8 @@ static int __rproc_shutdown(struct rproc *rproc, bool force)
+>  
+>  	rproc_disable_iommu(rproc);
+>  
+> +	rproc_release_fw(rproc);
+> +
+>  	/* Free the copy of the resource table */
+>  	kfree(rproc->cached_table);
+>  	rproc->cached_table = NULL;
+> diff --git a/drivers/remoteproc/remoteproc_internal.h b/drivers/remoteproc/remoteproc_internal.h
+> index d587a3301811..fa6c43c72a4b 100644
+> --- a/drivers/remoteproc/remoteproc_internal.h
+> +++ b/drivers/remoteproc/remoteproc_internal.h
+> @@ -275,4 +275,10 @@ bool rproc_u64_fit_in_size_t(u64 val)
+>  	return val <= SIZE_MAX;
+>  }
+>  
+> +static inline void rproc_release_fw(struct rproc *rproc)
+> +{
+> +	if (rproc->ops->release_fw)
+> +		rproc->ops->release_fw(rproc);
+> +}
+> +
+>  #endif /* REMOTEPROC_INTERNAL_H */
+> diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+> index 80488b6077e1..7ecb5754a678 100644
+> --- a/include/linux/remoteproc.h
+> +++ b/include/linux/remoteproc.h
+> @@ -93,6 +93,10 @@ enum rsc_handling_status {
+>   * @panic:	optional callback to react to system panic, core will delay
+>   *		panic at least the returned number of milliseconds
+>   * @coredump:	  collect firmware dump after the subsystem is shutdown
+> + * @release_fw:	Optional function to release resources allocated during
+> + *		parse_fw() or load() operations. This function is called after
+> + *		stopping the remote processor or in case of an error during the
+> + *		boot or recovery sequence.
+>   */
+>  struct rproc_ops {
+>  	int (*prepare)(struct rproc *rproc);
+> @@ -118,6 +122,7 @@ struct rproc_ops {
+>  	u64 (*get_boot_addr)(struct rproc *rproc, const struct firmware *fw);
+>  	unsigned long (*panic)(struct rproc *rproc);
+>  	void (*coredump)(struct rproc *rproc);
+> +	void (*release_fw)(struct rproc *rproc);
+>  };
+>  
+>  /**
+> 
+> -- 
+> 2.43.0
+> 
