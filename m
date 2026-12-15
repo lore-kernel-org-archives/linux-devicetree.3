@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342239;
-	b=EI6cMUIpU6W6BB5z6X57dQNO9BFA3uryn7yY5GnEnfQPRWqoQaGdNze/suuKS2OWZ8fA
-	 dVCn+QSu7PBqhRxYYsMqtHWVt7CDkvp7/mU+ooGp40fifDIxPN0dRtkwAhJO+sXAQ555E
-	 G1O69xxkzpo9G3vnc8Tstme3lcZfIYxKf+KjPuTq32m5bSBkuBVU6Rt3vQy8coFv2hsg1
-	 efahQvPfH3b/knyU+a+OhC1eOGqxotzHO1nanr6Yq6r6d20pGAq31wV0LFHtzNuewH+XA
-	 G2PDqYpp3NuA8P71cGHY76Ou1WLQmqkrifQB2f9se2scbADwmDbk8iStWHQ0o7f01jg==
+	t=1797342264;
+	b=Gpa/xLK1crLjjVwefBm2uOo4CR7J/m0b1wNcebwigyJXfTMDfop4j+TDUB4S5ou156oF
+	 xuvb8csyb3T7is+xLOn38W+BmmKZWp9oLh9ZtwGLkNRZiXJ9YAHdiwZc6/SeXlpGQrBUX
+	 oCep7eM0DV7mMYpmyqDZwcQQPK8NAeGfROKcg/+3vFiy1K5UsceZTtUQ5/SEEL51yCi3d
+	 VdA+3Vf+Bi9wkugo3ZTcGnOdlpNFcmRDpw2plF+J+fdKllqNh7LTSUvTs1/Ji6YB0xtlW
+	 AZNdlHQB3z56IAKvBMH8NkmQFl6SznfGZiyNTE33rjOfSSP8SZ71GuM0P3diLUctE8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342264;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AVWyF1fy6zl/b6zEP8qwyIR59KEtUDoV1w4GnhjM5uA=;
-	b=IUZ82VFDhzfN4MvIdUbqaOQka1zRlm7ZTTYRyW3MxdqJKImeL9vs7cgNFDD3nYbqJsqU
-	 MYI5Xl9chPgOEiwwWMkJPWnFESrCgreppwVwS0t0Dv89YMPdSsTjbMT0gLNY0iVlS9sgn
-	 M0m+1RvjUwV2M1zPX7HzZCsqU5YjNliwA75RVaFeS4CUpBOnaGa1qYMU/IjXaG2CX9Aby
-	 X8Fokyu4K5o31ZhfbcZgiyaM9yJ+8ecbKs26uw1TRyT7+Jj6uAUNK9k6++oWvArEYjNQx
-	 +kvhOmfmzjwizmXKKMrp1jvWKckI2/hkGskwRGGjl7HExFfPaLM//vL1r/eZV/Qw24Q==
+	bh=w51LPUm8MDEYHFXdzXP23mxIeKhpieNG0/4/TU4auCg=;
+	b=nK4DaV+8v9FHdagg1p4hXS8GBRaaimVFvVJhrh1xF97buJMebRdGptIs+JKUMIj4iMW0
+	 5RGnXS2BLOZ2kFV79kvRGvhoJDQlfd7keH1yQ5hFlMWykpnReriTI+1e67p7Z0bTAlKZR
+	 iP+RXqIXSlOx9aHOYmlo3rdysK+6dkyRxmS+XyrO0+HDagwYADuJoWWNGy+qIZr2eIsJi
+	 qZGliQNejc8Dh2YKaBYhFNbaQDpIxLpmOq1toc7tnr9PIZjIhcNQof1fo31+kt90RUZGp
+	 jqPDPA5DM4Z6C+BwCaV7RKt8B9l1tdjyoeF7lxYNv4VVYxcUla29+QGM7se0KafeJfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXP5XYaS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN0oGKq7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC013606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FB4606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AXP5XYaS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9709C1F00936;
-	Tue, 15 Dec 2026 13:43:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FN0oGKq7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F1351F00936;
+	Tue, 15 Dec 2026 13:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342238;
-	bh=AVWyF1fy6zl/b6zEP8qwyIR59KEtUDoV1w4GnhjM5uA=;
+	s=k20260515; t=1797342264;
+	bh=w51LPUm8MDEYHFXdzXP23mxIeKhpieNG0/4/TU4auCg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AXP5XYaShAAKmkQoh6CHUgz+Uf6AlmCRBKbl6JC0r3IOdLRvpAlpCtfXkfojjhufo
-	 DWUHytnRqVhdAeXSNY15vrMk6Isuuf3QM5ZF5NRUbwcconPyzsEErLLTK+0E9nLF5A
-	 S3bcnTnPFEC1R6fXE9DNFEdkjZ2jcledPCOExhQUtMLPQnthzOVmKuefWEqV1iJUrr
-	 u0fI0JDchlqSOGZFi8wWDvDBd1qJf6q6z4W9h8nisiT1NWj+FEc/zSjBgjSSg4BPnB
-	 a/a7B+dJd/Povfd3vWcFrXXcIIGKAf5RXTjpZjuln2Aj+ipDh31vJHpHIQkNrG2Huc
-	 eh2CAOYsG1juA==
-Message-ID: <sashiko-outbox-270707@kernel.org>
+	b=FN0oGKq7VaowLSpKWDmev/6MLgjLaN5YSPWZMkIXH30mwDsxFdo3N5n6+qT+JoJ/+
+	 D0+pTKfqrDDcRGXcVvyIlOWRIWOZD3s4Qo9b4ZzjqCktyYJdn1tiLAODgY3nET+/dR
+	 BxSmMrvqhUZaUakKJvE5xRENTx2TDPhPahkG0jvBzwTYyVLxF7uWM+WMLeoVZvyfRt
+	 Ey63RBnKYcfBzuirkABPXwMVWqELUPMVhq589WEfSO6qaRgq4D6jVIJi7E9cEc2IXh
+	 qf3c3+LiQLxY9FKIMo0I7YYxD54YXCjINOCgJnfClHko04i+ACKQWWh/qmIEBb6acL
+	 q641r1+XDc6lw==
+Message-ID: <sashiko-outbox-270709@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/23] media: mali-c720: Add full-resolution output
- subdevice
+Subject: Re: [PATCH v2 16/23] media: uapi: Add statistics structs to
+ mali-c720-config.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Anthony McGivern" <anthony.mcgivern@arm.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-10-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-16-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
- <20261215-b4-initial-upstream-candidate-v2-10-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-16-b8bde344bd84@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,166 +61,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 13:43:58 +0000
+Date: Tue, 15 Dec 2026 13:44:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] media: mali-c720: mali_c720_fr_pipe_disable_streams() stops
-  active upstream
-- [Medium] media: mali-c720: unsynced ctx writes in
-  mali_c720_fr_pipe_enable_streams()
-- [Medium] media: mali-c720: racy streaming checks in fr_pipe
-  set_crop()/set_compose()
+- [Medium] media: uapi: subobject OOB and unchecked offset in
+  mali_c720_awb_stats_tail()
+- [Low] media: uapi: mutable MALI_C720_STATS_MAX sentinel exported in
+  UAPI enum
 --
 
-commit aa165cea607c47974fa387c66a284cad2d48ae5d
+commit 2b5a72cde656ffeeacc6e7af1c1c51b24de860f0
 Author: Anthony McGivern <Anthony.McGivern@arm.com>
 
-media: mali-c720: Add full-resolution output subdevice
+media: uapi: Add statistics structs to mali-c720-config.h
 
-This commit adds the full-resolution output 0 (FR0) subdevice with RGB and
-YUV source pads, shared scaling and cropping via selection rectangles, and
-default scaler and output formatter settings.
+This commit adds the userspace API header defining the 3A color and
+histogram statistics buffer structures and block types for the Mali-C720
+ISP.
 
-> diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c b/d=
-rivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c
+> diff --git a/include/uapi/linux/media/arm/mali-c720-config.h b/include/ua=
+pi/linux/media/arm/mali-c720-config.h
 > new file mode 100644
-> index 0000000000000..50935bf69a9d0
+> index 0000000000000..e66fcb1127ee5
 > --- /dev/null
-> +++ b/drivers/media/platform/arm/mali-c720/mali-c720-fr-pipe.c
+> +++ b/include/uapi/linux/media/arm/mali-c720-config.h
+> @@ -0,0 +1,185 @@
 
 [ ... ]
 
-> +static int mali_c720_fr_pipe_set_crop(struct v4l2_subdev *sd,
-> +				      struct v4l2_subdev_state *state,
-> +				      struct v4l2_subdev_selection *sel)
+> +struct mali_c720_awb_statistics {
+> +	struct {
+> +		__le16 avg_rg;
+> +		__le16 avg_bg;
+> +		__le32 num_pixels;
+> +	} zones[MALI_C720_MAX_ZONES];
+> +
+> +	__u8 tail_reserved[sizeof(struct mali_c720_awb_statistics_tail)];
+> +	struct mali_c720_awb_stats_nodes_used nodes_used;
+> +} __attribute__((aligned(16)));
+> +
+> +static inline struct mali_c720_awb_statistics_tail *
+> +mali_c720_awb_stats_tail(struct mali_c720_awb_statistics *stats)
 > +{
-[ ... ]
-> +	/* Streaming fixes the output size, but crop offsets may still change. =
-*/
-> +	if (sel->which =3D=3D V4L2_SUBDEV_FORMAT_ACTIVE &&
-> +	    media_entity_is_streaming(&sd->entity)) {
-> +		v4l2_rect_set_size_to(&adjusted_size, crop);
-> +	} else {
-[ ... ]
-> +	if (sel->which =3D=3D V4L2_SUBDEV_FORMAT_TRY ||
-> +	    !media_entity_is_streaming(&sd->entity)) {
-> +		src_fmt =3D v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_=
-SOURCE_RGB);
-> +		src_fmt->width =3D crop->width;
-> +		src_fmt->height =3D crop->height;
-> +
-> +		src_fmt =3D v4l2_subdev_state_get_format(state, MALI_C720_FR_PIPE_PAD_=
-SOURCE_YUV);
-> +		src_fmt->width =3D crop->width;
-> +		src_fmt->height =3D crop->height;
-> +	}
-> +
-> +	if (sel->which =3D=3D V4L2_SUBDEV_FORMAT_ACTIVE &&
-> +	    v4l2_subdev_is_streaming(sd))
-> +		mali_c720_fr_pipe_update_resizer_config(pipe, state);
-
-[Severity: Medium]
-Can concurrent pipeline start or stop race with these repeated
-media_entity_is_streaming() checks and leave the crop rectangle and source
-pad formats out of sync?
-
-subdev_do_ioctl_lock() holds sd->active_state->lock but not
-mdev->graph_mutex, while __media_pipeline_start() and
-__media_pipeline_stop() update pad->pipe under mdev->graph_mutex:
-
-CPU0                                 CPU1
-mali_c720_fr_pipe_set_crop()         __media_pipeline_start()
-  /* holds sd->active_state->lock */   /* holds mdev->graph_mutex */
-  media_entity_is_streaming() -> 0
-  /* resizes crop */
-                                       pad->pipe =3D pipe
-  media_entity_is_streaming() -> 1
-  /* skips src_fmt update */  <-- crop and src_fmt diverge
-
-mali_c720_fr_pipe_set_compose() has the same issue across its three
-media_entity_is_streaming() checks: a concurrent start or stop can leave
-src_fmt holding compose dimensions while crop stays at a smaller size, or
-resize crop without updating src_fmt.
-
-Using v4l2_subdev_is_streaming(sd) consistently instead of
-media_entity_is_streaming(&sd->entity) would keep the streaming state
-serialized under sd->active_state->lock.
-
-[ ... ]
-
-> +static int mali_c720_fr_pipe_enable_streams(struct v4l2_subdev *sd,
-> +					    struct v4l2_subdev_state *state, u32 pad,
-> +					    u64 streams_mask)
-> +{
-[ ... ]
-> +	src_sd =3D media_entity_to_v4l2_subdev(remote_src->entity);
-> +	mali_c720_ctx_group_write(ctx, mali_c720->top_base,
-> +				  &pipeline->fr0_hv_cv_mux_sel,
-> +				  ISP_TOP_FR0_HV_CV_MUX_SEL_HV);
-> +
-> +	/* Enable the upstream subdevice unless another output already enabled =
-it. */
-> +	ret =3D v4l2_subdev_enable_streams(src_sd, remote_src->index, BIT(0));
-> +	if (ret && ret !=3D -EALREADY)
-> +		return ret;
-> +
-> +	pipe->remote_src =3D remote_src;
-> +
-> +	mali_c720_fr_pipe_update_resizer_config(pipe, state);
-> +	if (pad =3D=3D MALI_C720_FR_PIPE_PAD_SOURCE_YUV)
-> +		mali_c720_fr_pipe_program_output_formatter(pipe);
-
-[Severity: Medium]
-Do these direct writes to ctx->regs.base race with the hardware CDMA engine
-when the YUV output is started while the RGB output is already streaming?
-
-Unlike scaler and crop updates, which are staged under pipe->resizer_lock
-and applied before CDMA runs, mali_c720_fr_pipe_enable_streams() writes
-fr0_hv_cv_mux_sel and the 16 output formatter registers directly to the
-live context buffer via mali_c720_ctx_group_write().  If a frame start
-occurs mid-update, CDMA can load a partially applied RGB-to-YUV conversion
-matrix and corrupt output frames.
-
-[ ... ]
-
-> +static int mali_c720_fr_pipe_disable_streams(struct v4l2_subdev *sd,
-> +					     struct v4l2_subdev_state *state, u32 pad,
-> +					     u64 streams_mask)
-> +{
-> +	struct mali_c720_subdev *mdev =3D v4l2_sd_to_mali_c720_sd(sd);
-> +	struct mali_c720_fr_pipe *pipe =3D
-> +		mali_c720_sd_to_sd(mdev, struct mali_c720_fr_pipe);
-> +	struct v4l2_subdev *src_sd;
-> +
-> +	if (pipe->remote_src) {
-> +		src_sd =3D media_entity_to_v4l2_subdev(pipe->remote_src->entity);
-> +		v4l2_subdev_disable_streams(src_sd, pipe->remote_src->index,
-> +					    BIT(0));
-> +	}
-> +	pipe->remote_src =3D NULL;
-> +
-> +	guard(spinlock)(&pipe->resizer_lock);
-> +	pipe->enabled_crops &=3D ~BIT(pad);
-> +
-> +	return 0;
+> +	return (struct mali_c720_awb_statistics_tail *)
+> +		(stats->zones + stats->nodes_used.nodes_used_horiz *
+> +		 stats->nodes_used.nodes_used_vert);
 > +}
 
 [Severity: Medium]
-Does this disable the shared upstream stream while the other FR0 source pad
-is still active?
+Can mali_c720_awb_stats_tail() return a pointer that crosses out of the
+stats->zones subobject or past the end of struct mali_c720_awb_statistics?
 
-Both RGB and YUV source pads share a single upstream stream, and
-mali_c720_fr_pipe_enable_streams() ignores -EALREADY when enabling the
-second output.  Because v4l2_subdev_disable_streams() is not reference
-counted across downstream pads, stopping one output while the other is
-running tears down the upstream stream immediately and clears
-pipe->remote_src.
+For a valid 32x32 grid (1024 zones), stats->zones + 1024 is one past the
+end of zones[], and at 1023 zones only 8 bytes remain in zones[] before
+the 16-byte tail crosses into tail_reserved.  Dereferencing it violates
+subobject provenance and traps under _FORTIFY_SOURCE or object-size checks.
 
-Should pipe->enabled_crops be updated first and v4l2_subdev_disable_streams=
-()
-called only when no source pads remain enabled?
+In addition, nodes_used_horiz and nodes_used_vert are __u8 fields whose
+product can reach 65025 without any check against MALI_C720_MAX_ZONES
+(1024), so a corrupted or untrusted statistics buffer silently yields an
+out-of-bounds pointer well past tail_reserved.
+
+Validating that the product does not exceed MALI_C720_MAX_ZONES and
+computing the byte offset from (__u8 *)stats, or wrapping zones and
+tail_reserved in a union, avoids both issues.
+
+[ ... ]
+
+> +enum mali_c720_stats_type {
+> +	MALI_C720_STATS_NOOP,
+> +	MALI_C720_STATS_HISTOGRAM_INP,
+> +	MALI_C720_STATS_HISTOGRAM_HV,
+> +	MALI_C720_STATS_HISTOGRAM_HV_IRIDIX,
+> +	MALI_C720_STATS_COLOR_HV,
+> +	MALI_C720_STATS_MAX,
+> +};
+
+[Severity: Low]
+Should MALI_C720_STATS_MAX be kept driver-private instead of exported in
+this UAPI enum?
+
+Appending new statistics block types in future kernels will either change
+the value of MALI_C720_STATS_MAX for userspace or make it inaccurate.
+
+Userspace already discovers supported blocks via
+V4L2_CID_MALI_C720_STATS_CAPABILITIES and v4l2_isp_block_header, and
+other V4L2 ISP UAPI enums such as enum mali_c55_param_block_type omit a
+_MAX sentinel.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-b4-initial=
--upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D10
+-upstream-candidate-v2-0-b8bde344bd84@arm.com?part=3D16
