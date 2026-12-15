@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338272;
-	b=sjL+w05pypOurpXqFSfwVBvewFyXhzxiVtauNaYkSYi2BiGpo2IAxgAOaKbLYEsYBYu6
-	 XRcLTjBM+hDFsolbHfo7RfI6mFt+Ip+IRN0c6Yni7Dm1e6lu74cikEP4dUuwvzBXWRTHo
-	 AV1SFQXBYV6OIUhfFGc73SL4Y5pVZNYj2nvs1YtD18VBKeJDvjNSXhLC4b3D+Ev6Bu2oR
-	 jqCsvljxKdysDh/6MXSKliwEKNB0ICOwwSq1YjxietbMRK1TZn47Ptt20aCD6CJtIWuDN
-	 A9ZsSRuGGRiJeN1RlDvF44Z5/b1sAqCHz682AmgMTDK0hoJFjVmt1B8wAjNXg29mGHA==
+	t=1797338281;
+	b=Q7gXviAi4PyLEYX99IHadxCPuL7pYW+jwZ39Op+Pv6CyoKIKkZQ/dR+6uKeA8Gj/gKrh
+	 3jjcS0MpusgESIKOKNoRYurxWZXcS9kLDxnp6FVPPKdcKf6740dKrh27Tl4fP//49YhJU
+	 KyG2sVvDZHsswtHmwgu6Y0KkHhWTV8pcvd1EFep9/C4J7wD4DMmJMRuA0ZFNZfY2wiHaE
+	 tywceWoWBnq37CSP4pgyAqWKXDAFwysMHpUJmhgDzoUPwS5e6XGHnoS7w2sn8zE7tc+Uu
+	 UfvYb0iO/4rpAuRQJ2nsfp2hGwMX0YJIqOgEEgM+PAyRLVpEOxd+JXcSvAss1Yicpcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338272;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
-	b=OY7zmZejZqj9YJyI1OKvUbvDVdeLXxqH4gG4SRAf4tG4c/4hpa1n1hB0hlwWbGArLTxu
-	 aFrBq+h8u7OCUeetjqcZB642KYFhUHJUJnd2k+yXHCloZdCwiumXOStzp3pm2TH5cElod
-	 lrsSZbnSrqJ8UaT9wh1K8cKsOpbuUqw6Z7fW7TWwU4Tnv7L+jCi+pmZwKaJZYiIkUP+Pp
-	 dKVcl0fisbXoqLRSQiD+nwIHNWEqt+daDNYcvZ6bkwdsq4apcn+1IDaRIGMxuyrCq5bQb
-	 RxkHholTHj7TcffqzwAaeDhiPz6gegUuAEsaFScWYsaYtP5F0ijwie9oj1QqB7lWHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338281;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3yNJpV+Yb9VWYV33tSKXJjjdFl0UxUMpSahFvConZlQ=;
+	b=ej2lFP5hFjBY6iJ0NAXmKr7B7BkH8q19Jya5S702gV7UE24I+hPhiMmW29MngwjgN9y5
+	 Rd6MF+f4Elqszb5EGvr+IKL8fV38L0rZZo3JvIzdvdQN+n5RoLqZx73NNOxIAPYwInbw9
+	 j8Kw3IOQh+uFL+3ZvzA+cKKF1A4hp4fgkHF+avQDe1exIRFFqcQWh5n/N4yamRgdCMAE0
+	 5ZdljJZHmxTYKt+FO/2nwo4/+lCA/OMUEeg5qlVo1at+E/jpALGqk5NgHwnVb3cMUBZjZ
+	 qPXnCwFE4k85+ByVA0b9fH1eKyxewESAitQ4rE80HpIaJqnF5aKuI4iwWcfb7k/4NbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UmplzsUm;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00367606A31D;
-	Tue, 15 Dec 2026 12:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21672606A327;
+	Tue, 15 Dec 2026 12:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21672606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36671F01566;
-	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338271;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PIBQpFTo3aEZ6UxcuhQSzSGTLEZXfH3WgjIKz5Ctu69S7/eWjvF4nvHu8To4PLGfK
-	 A7w5sWEgwq6jZ5re3CMe3W3BOgObmCcutHEu5dgm6fsfx67Otku30q18k7PMRPdkb3
-	 8SYBbPUCMbpBMMlWvqO5NrYYNQxTMyfUYLZ8vSiXHt1Uw5XbNaY8TwamKLXbzKtibi
-	 KhvYt8BzqzvM7sWXF7IyVNGybqpebsTtGJqMZ4dgMumtfDlW1yMR077GMAA3qYqijm
-	 NRfwDHxz0WqxRozstoNzz1uGIsmXMtU9ggJ+I/5itu9ie016O/GS4a68X2ev15BVYJ
-	 dSEihhEsdQqDA==
-From: Vinod Koul <vkoul@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- dmaengine@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>, 
- Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
- loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
- Keguang Zhang <keguang.zhang@gmail.com>
-In-Reply-To: <cover.1792986696.git.zhoubinbin@loongson.cn>
-References: <cover.1792986696.git.zhoubinbin@loongson.cn>
-Subject: Re: [PATCH v3 0/2] Add Loongson-2K0300 APB DMA mux support
-Message-Id: <179733826749.276377.6540028360975865599.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:47 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UmplzsUm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797338281; x=1828874281;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3yNJpV+Yb9VWYV33tSKXJjjdFl0UxUMpSahFvConZlQ=;
+  b=UmplzsUmsnrmJiYlphbA/kQMpGqE4tpkTn6rkK3mXHGN0tlSEQwl3j/B
+   gIS4HOff0rejKjCvBZTLGVBU58Yxp8X9QOBcSggzu+nQd6EuWpHHSqixQ
+   u1qwQVkdopdJYFHRyGoL62q3kEwDlsjAXC5QbrApMqer6HUaiX4dqKuOL
+   tO8KclQ4SaE3lVKR1AbCVEwdTwowW0bsL2ZKIRScnwoiPnUHDTl38ohmE
+   nx8VxLW1FymPwmbEy3ERhfETAVYiXLIBKbEPSt90lU0JCYAGW5Jx5ouZW
+   AjdLyga8QYhUG2WsYp4ea9/P8ssDJ3M028P2AbP49H0XS1zrHb5cIT4J8
+   w==;
+X-CSE-ConnectionGUID: 3U6kWbCIRHyH80OcgSlDPA==
+X-CSE-MsgGUID: rTJEFOqIRRqnZ3O5g1IBKg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6388457"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6388457"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:37:55 -0800
+X-CSE-ConnectionGUID: 33yjuwc/RZCxJC0oNBjvgA==
+X-CSE-MsgGUID: LUAjq4t0QLKgoHoVXQc2ag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="18644851"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:37:53 -0800
+Date: Tue, 15 Dec 2026 14:37:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Gerard Marull-Paretas <gerard@teslabs.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] iio: magnetometer: mag3110: Add mount matrix support
+Message-ID: <ayE0ngRDEh5s8hlk@ashevche-desk.local>
+References: <20261215122948.81882-1-gerard@teslabs.com>
+ <20261215122948.81882-3-gerard@teslabs.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,33 +81,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215122948.81882-3-gerard@teslabs.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
+On Tue, Dec 15, 2026 at 01:29:48PM +0100, Gerard Marull-Paretas wrote:
+> Read the mount matrix from the firmware and expose it, so that user
+> space can account for how the sensor is oriented on the board.
 
-On Mon, 26 Oct 2026 12:33:04 +0800, Binbin Zhou wrote:
-> Loongson-2K0300 integrates a CMC DMA controller with 8 physical
-> channels. Peripheral DMA requests are not hard-wired to these channels;
-> they are routed through the CHIP_CTRL13/14/15 DMA_MAP fields.
-> 
-> This series adds support for that DMA request router.
-> 
-> Patch 1 adds the DT binding constants for the peripheral request IDs
-> and yaml file for the DMA mux.
-> Patch 2 adds the driver, Kconfig symbol and Makefile entry.
-> 
-> [...]
+We need to have this be done in more generic way. See previous discussions with
+Jonathan on this topic.
+https://lore.kernel.org/r/20261205004836.6dc38fa0@jic23-hlaptop
 
-Applied, thanks!
-
-[1/2] dt-bindings: dma: Document DMA mux support for Loongson-2K0300
-      commit: 05ccef110a722deeca7ec9196daaec68c57ca9a2
-[2/2] dmaengine: loongson: Add Loongson-2K0300 APB DMA mux driver
-      commit: 1fd90981c779cbaaa53fb330efcda4f423a2f97d
-
-Best regards,
 -- 
-~Vinod
+With Best Regards,
+Andy Shevchenko
 
 
