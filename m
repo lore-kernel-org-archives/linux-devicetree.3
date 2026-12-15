@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375107;
-	b=kgSdjb47/CxJD3ViLWDgxuST7HStfqglUjFOM3s64zb3xBN4mGwYdSa4xL2im+ouepKG
-	 fX1ZfhYSgmXR/IQ5TS5NrPQ3mzhvwVxy9c2toscwKHR6AgFoxH7tFHZfj5CwRTFmoMsrA
-	 uAjHn9WUepRIOmQylJ8p8XHhSOj5u0W/YwGcs7KKHDeDLOce7QUgseuCYt+zBMfhOhFxJ
-	 AC2Ez+e8WskNDViNYxtXgl61o72naBq0Ci0CwqGmFOUh6jRIUppomU+mxi19/gcdDYzVK
-	 kESXiw3kGTQbflZGdzQ7n1K1EA0IBgJgFVrhE14fbLoHmVX7Sqv6Zs6zCh2+dxbjd6Q==
+	t=1797375180;
+	b=EYuBXE1hwtM8jVmK515ct5vgmCogMQ4396+2n3PNwhxxB88xGr/TaOS18SJnNZ3HPgYt
+	 ChQ2PMvCUNMLJgMAwS2XdIgnIpH+1tEVR/tCIIgyWUMqEpQ5WEbxFATpzMwe1JuD9H/fw
+	 pWjM4106tBn9JsZ4iEpKjVsuJphxEhMIkfrk5UteBmhVQrSAaMfgZd1PA9DLA/2Vtpv8+
+	 mEPllb+6GHIFrLHntK6A0EiuLyg2OBq87kTV9Z/Hr/aNWkkq9M451Dfye6XQsilXNiG4r
+	 ODqV2O9p/w0WRPN4VK6zBuGHnfCQlI3HLZh0VLJi6RPo+sB+jnqK6RluONG0hvsJMVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375180;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gB5LHrlt1ZcLqQnJrzXnht0MYrYeiJT30bqR2xwHkes=;
-	b=hiTXLew/fepSLvvLbfEVGlcmjy3HeGhiarjU+SowuzwoWR9fJDUF4O3YI1J9MWknyW0p
-	 1JTzlHHYOhUmlFx+CCrg7efbhA5uFQZ0LyKidpewZi+0k7/gPNNZ7oUzA4R+xmIl5CA+R
-	 MT+jIyDPgmorJzj+pUKpHqi0D2h4hR9CBHqABs4spQEFf+j+V5l78rQvCsqFWgNntmMe5
-	 i3W7FaW/HqjtBzdGFgmRKe3igGSTSmoNOL8AtnYEef1CoaTj2YsVRlf9fOV0lkI3GM+Xv
-	 m9PbDb3kaeHMvqsp9K6SqaLtsZ/GKijI4bwy76SWkmh/bta6fbSbqV4J5wPkogwjmDg==
+	bh=umBUJAf+hewYeeFjnOXxZ8W4vqtUUgIQSW7Tu83hJFo=;
+	b=f580AMOGj4V81IEuy8+/n//tuxM+q+nOOc7NqE6vCaeITMtjBE4/mNmvtjqjDlQ8yFta
+	 VFxn+O5rIY/ysvpKRLrEbSj641ASs3AbxVpscURF0xcshCXBYqFRH/uudcNFais9In7Vf
+	 /thscb7hWcNRhqA13KU6SBK2DJEAorFhu3f4AYaPQmG2vXwEumjm3NC5s5sgmkqIqSkUo
+	 EAen5iNMhfpk/DFL5TeyUxgLzwuIzFH4XYQzttC/NHxU7TWASaEdGvA9fjRIUBS//xGrg
+	 ZnEfj34nHKYmzsBeo8p1uBi43guBB/Izgvdldloc8r6Ys3TjWw71GjL69CdGk90WBVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgKHkHQ+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KewIAavR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D797606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F38606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgKHkHQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DC211F00936;
-	Tue, 15 Dec 2026 22:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KewIAavR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F801F00936;
+	Tue, 15 Dec 2026 22:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375106;
-	bh=gB5LHrlt1ZcLqQnJrzXnht0MYrYeiJT30bqR2xwHkes=;
+	s=k20260515; t=1797375179;
+	bh=umBUJAf+hewYeeFjnOXxZ8W4vqtUUgIQSW7Tu83hJFo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VgKHkHQ+9MZzOwtyp6FAd69UEbbWy9fXonLU0Y7P4fHK++VH+uUb+1SqwFeocc2kJ
-	 farHGnA3/6gggKutwPdaxY62hkYJHNUoNq/4fSBStefkG5dbxUk5hwUGJV8xjb6Zu0
-	 nx5bVaSP1TGXUCyOT4AOoNjrJyIqqREEG4ZTD/XAUiyfBvyPtbiaCsDfdGSwTDsRlQ
-	 feCdoWgoEKdehzjyFs8uPM9Vq5TO+P/jrFg/CrrNy0lyKR5tuiSD9ekoNZ/Aj3/27P
-	 U8cRrhAbmqO9rSCJSZwv/FQ3zSMxpc2DWUl8JA+s92TBMT1mcvkVWVKlb4WtrVTm/V
-	 M4w5wmXn3eQUg==
-Message-ID: <sashiko-outbox-271549@kernel.org>
+	b=KewIAavRmY9BRvZVK/scnK9883sO/NDtWQLvAIDYGFOW7m309OvZaQ3AbgCmwrxND
+	 SXPKd957fMKFJNeQQzjU9fa9V8bop544nMLVAMTPOl2gTyyRoyoy099ONbQPviMW2+
+	 vpYBV6LR6XI/fw1YsPrMJGhV4djZIzFyu4yzHDq9aBH6aVl5tQvuKj2ZDwxDvgf4Dc
+	 tvb3hrFQZ6QpRG5iNuhUZPNMuX4A9UD3ih09J1G6r+XOIPdbnCE4WbOfP70dDntHAH
+	 Azf5cYhJpZlBiYkChQulrQCn6kh1osn112aCVLIZtMHUjtFwfFjNjQAQZfrEuWpmYa
+	 2iVFy81xDrvBg==
+Message-ID: <sashiko-outbox-271552@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] mmc: meson-gx: tune the CMD delay for HS400 on the
- T7
+Subject: Re: [PATCH 4/5] mmc: meson-gx: run HS400 at 200 MHz on the T7
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lucas Tanure" <tanure@linux.com>
 Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261215224031.292008-4-tanure@linux.com>
+In-Reply-To: <20261215224031.292008-5-tanure@linux.com>
 References: <20261215224031.292008-1-tanure@linux.com>
- <20261215224031.292008-4-tanure@linux.com>
+ <20261215224031.292008-5-tanure@linux.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,119 +60,80 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:51:45 +0000
+Date: Tue, 15 Dec 2026 22:52:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mmc: meson-gx: meson_mmc_hs400_cmd_test() ignores R1 card
-  status errors
-- [Medium] mmc: meson-gx: meson_mmc_hs400_walk() leaves max delay
-  programmed on error
+- [Medium] mmc: meson_mmc_clk_set() bail-out skips clkin0 update on
+  hs400 toggle
+- [Medium] mmc: meson-gx leaves clkin0 at 800 MHz on power-off and
+  driver remove
 --
 
-commit ea191fefcfdb7a106fd19dfc8a593a69f0b81940
+commit b70743844eaf7a3078a669d5fd9fb40a2b3431a7
 Author: Lucas Tanure <tanure@linux.com>
 
-mmc: meson-gx: tune the CMD delay for HS400 on the T7
+mmc: meson-gx: run HS400 at 200 MHz on the T7
 
-This commit adds HS400 CMD input delay tuning before data strobe tuning
-by extracting a shared delay-sweep helper and probing CMD13 across
-DELAY2_CMD_MASK.
+This commit saves the initial rate of clkin0 during probe and switches
+clkin0 to 800 MHz when HS400 is active on T7, restoring the saved rate in
+other modes so the controller can reach a 200 MHz HS400 bus clock.
 
 > diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-=
 mmc.c
-> index 9c5ace8475862..a0655e04e028e 100644
+> index a0655e04e028e..bccc84fbdef76 100644
 > --- a/drivers/mmc/host/meson-gx-mmc.c
 > +++ b/drivers/mmc/host/meson-gx-mmc.c
 
 [ ... ]
 
-> @@ -621,25 +625,53 @@ static void meson_mmc_set_hs400(struct meson_host *=
-host, bool enable)
->  	host->hs400 =3D enable;
->  }
+> @@ -410,6 +413,14 @@ static int meson_mmc_clk_set(struct meson_host *host=
+, unsigned long rate,
+>  	writel(cfg, host->regs + SD_EMMC_CFG);
+>  	host->ddr =3D ddr;
 > =20
-> -static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
-> -					  struct mmc_card *card)
-> +static int meson_mmc_hs400_cmd_test(struct mmc_card *card)
-> +{
-> +	struct mmc_command cmd =3D {
-> +		.opcode =3D MMC_SEND_STATUS,
-> +		.arg =3D card->rca << 16,
-> +		.flags =3D MMC_RSP_R1 | MMC_CMD_AC,
-> +	};
-> +	int i, err;
-> +
-> +	for (i =3D 0; i < 16; i++) {
-> +		err =3D mmc_wait_for_cmd(card->host, &cmd, 0);
-> +		if (err)
-> +			return err;
+> +	if (host->data->hs400_clkin0_rate) {
+> +		ret =3D clk_set_rate(host->clkin0, host->hs400 ?
+> +				   host->data->hs400_clkin0_rate :
+> +				   host->clkin0_rate);
+> +		if (ret)
+> +			return ret;
 > +	}
-> +
-> +	return 0;
-> +}
 
 [Severity: Medium]
-Should meson_mmc_hs400_cmd_test() check cmd.resp[0] for R1 status errors
-instead of discarding the response?
+Can the early bail-out in meson_mmc_clk_set() skip updating host->clkin0
+when host->hs400 changes?
 
-In mmc_select_hs400(), the HS400 switch uses send_status=3Dfalse and
-meson_mmc_ops implements .card_busy, so R1_SWITCH_ERROR is checked only
-in mmc_switch_status() after tuning.  Since R1_SWITCH_ERROR is
-clear-on-read, CMD13 here clears any latched switch error before then.
+The bail-out only checks host->ddr and host->req_rate.  During HS400
+retuning, mmc_hs400_to_hs200() drops to 52 MHz in HS400 and then switches
+to MMC_TIMING_MMC_DDR52 at the same rate, where meson_mmc_set_ios() clears
+host->hs400 while ddr stays true and rate is unchanged.
 
-Discarding cmd.resp[0] also treats delay taps where the card reports an
-R1 error bit such as R1_COM_CRC_ERROR or R1_ILLEGAL_COMMAND in a
-CRC-valid response as passing.
+That leaves host->clkin0 at 800 MHz during the DDR52 commands, and stuck
+at 800 MHz if mmc_hs400_to_hs200() fails before switching to
+MMC_TIMING_MMC_HS.  Tracking the applied hs400 state in the bail-out check
+would avoid this.
 
-[ ... ]
-
-> +	for (i =3D 0; i <=3D mask >> __ffs(mask); i++) {
-> +		val =3D readl(host->regs + reg) & ~mask;
-> +		writel(val | field_prep(mask, i), host->regs + reg);
-
-[ ... ]
-
->  	if (!best_len) {
-> -		dev_err(host->dev, "HS400: no data strobe shift gives good reads\n");
-> +		dev_err(host->dev, "HS400: no %s delay works, last error %d\n",
-> +			name, err);
->  		return -EIO;
->  	}
-
-[ ... ]
-
-> +static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
-> +					  struct mmc_card *card)
-> +{
-> +	struct meson_host *host =3D mmc_priv(mmc);
-> +	int ret;
-> +
-> +	ret =3D meson_mmc_hs400_walk(host, card, SD_EMMC_DELAY2, DELAY2_CMD_MAS=
-K,
-> +				   "CMD", meson_mmc_hs400_cmd_test);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return meson_mmc_hs400_walk(host, card, SD_EMMC_INTF3,
-> +				    INTF3_DS_SHT_M_MASK, "strobe",
-> +				    meson_mmc_hs400_data_test);
-> +}
+>  	ret =3D clk_set_rate(host->mmc_clk, rate);
+>  	if (ret) {
+>  		dev_err(host->dev, "Unable to set cfg_div_clk to %lu. ret=3D%d\n",
 
 [Severity: Medium]
-Does this error path leave SD_EMMC_DELAY2 or SD_EMMC_INTF3 programmed to
-the maximum failing tap (63) when no working delay window is found?
+Does meson_mmc_clk_set() leave host->clkin0 at 800 MHz on power-off and
+driver removal?
 
-On mmc_retune() -> mmc_hs200_to_hs400() -> mmc_select_hs400(), the host
-is already in HS400 timing when tuning fails and stays there on error.
-Subsequent recovery commands like _mmc_flush_cache() in
-mmc_hw_reset_recovery() then run with that failing delay active.
+When mmc_power_off() runs (including from meson_mmc_remove() ->
+mmc_remove_host()), it calls meson_mmc_clk_set() with rate 0, which
+returns early at "if (!rate)" before restoring host->clkin0_rate.
 
-Even meson_mmc_set_hs400(host, false) never clears INTF3_DS_SHT_M_MASK,
-and a failing strobe walk in meson_mmc_execute_hs400_tuning() leaves
-SD_EMMC_DELAY2 set.  Clearing the delay fields on error, like
-meson_mmc_resampling_tuning() does, avoids leaving stale taps active.
+That keeps clkin0 running at 800 MHz while powered off, and leaves it at
+800 MHz after meson_mmc_remove(), where a later probe without DT
+assigned-clocks re-applied would sample 800 MHz as clkin0_rate and break
+400 kHz card initialization.
+
+Separately, if clk_set_rate(host->mmc_clk, rate) fails here, the error
+path returns without restoring host->clkin0 to its previous rate.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215224031.2920=
-08-1-tanure@linux.com?part=3D3
+08-1-tanure@linux.com?part=3D4
