@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377260;
-	b=TeeuIjY0yCpCq/pN85o+mlDdwJ8/66v4NCwN7elHwwQ+lhaDJ5sFfvljmLsW14z9YhJf
-	 Ly6X7pGNhTfZ+G5V71BXJtLO7RYcQh8BVwPZSwWugEpnrYS8MKZ5hH6UnMDOKy/t1d+gb
-	 blFZELYnVg77KmTvcXQC2Rp6enkgA7314x4WJQezSpZBz7DDTUDP0StNcxUnSid60QVdy
-	 9xinTZCDEdNX1Zq+WqzhiNWL7+Kl84xEErxITPrBnpJ5ugFrR9yWM6R8qT5m+j6dQVQIQ
-	 /g8qfJ7azJFkyvv02o7KIXXlJgJEhUFj5Og/Xp32GGoiKSYFZFAyEVobzqsVd/yaj2g==
+	t=1797377343;
+	b=Sniqr6lqZjmHMeooHalg4KgJTeJGFkCRWfmTI13fyBlONOG14IBNT31Uv915HnFZulpx
+	 eX72YEuj27Zb47PgNVc6VOeXHia69JoACtug8WMuUIjjZtJ7tQWTNnDBmIlJ53T/o13Hz
+	 k09B6pRhnCH/QDJ9qvM0t6Mxo2Ke6O8MPnC2eDchGMGmKbn7fa57/nPOyrLtxi5ZGVkYK
+	 8jrHfCIfXxRwtVQgktJOh0EsjYZ/FmDtuGkTGYn2mHlOdSb8QSQQC3855AY7/iepHltYT
+	 o5jOrpY357agI2J+kctak/7nu/AW9GN+AgF43fEwl8vKUxsg+mjAIfU3JyXr1JK6lzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377260;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QxujKGLp5lo6zekklR/piUnNaKKvsc4t0FX7KmbV4EA=;
-	b=dGaYJGuSjOcD4uDffZAd0h/6GB5BA1BfU7xVFEuzlYmDIBUz5F63wThMBDaFCvKrpWTl
-	 sBfhtWcqlvQtWTDaVAk4791Vhmk8gOSKTEPV3pCkvBr/SD/ZJ2/InwiwMPCJMkYDRZF1u
-	 W2ICnB6QR1juN4L4zzYTLTchUQBGT8Y+E4LfROlijgMx+qo3i++wENTnB4KTeh0s1A/LJ
-	 ASVnd/358v11Szsf7/lqvzSW5yvPl+Jdc1EFXCC8+lE7L8ZSX2yVH9UbxH5eqOfpWcHwG
-	 5XMUwPqGIByfP4b6c9rjjoGsDIxfnTafsD4xjqJdr3AXWhOzgzOwxVRJU4DidkkY0Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377343;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
+	b=NNmxmYXMt3HH8dfichgGm/K3kMGK2l+ENHEHVqiyForEOBVlvnOljltzD90Nsx26oBjt
+	 AUv7BJG7pUNqUgNSqRO/a5v9YdvFR3c7Uk/cU0mlXkntZdXjve+JMKI30X1rg0lkuaXvN
+	 YuFcIj/er0xCCKtHbe5zmAS3XjQKmkGhjix9iZhrxkfXxKG+YibEB+oV4mkeb7iqHTE2z
+	 VKz10M1R/6q2B3TY8IFUEyZ1zl8qyYZuvQVQuNTD1bDlouQWV8oG+n6e3OWJ1mJiiXnjb
+	 vovwadcClN+7sLCBKOGwtsindCqE8MuX6JxMkESE8AqHvUYHEsgLJdaohf6DxZQrZcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS2iTRtQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44475606A31D;
-	Tue, 15 Dec 2026 23:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C216E606A31D;
+	Tue, 15 Dec 2026 23:29:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C216E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS2iTRtQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773911F00936;
-	Tue, 15 Dec 2026 23:27:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377259;
-	bh=QxujKGLp5lo6zekklR/piUnNaKKvsc4t0FX7KmbV4EA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LS2iTRtQCYbcK6zyAOwtv9V/nuq6NDvHqoHZvqqv2aSuc6yfzXyOZzIS8QmHWYey8
-	 Vp4R7Zbx20D+9RCOsoVvWa0Kue2jfVF4cYLukIulJDLCJJ5on+5YLnShuwmg9B8JI7
-	 eg0D3SQemH56kKzHzGrY56P567pp6b7UnnT8lEFWQmZtQrjioPfsCw2yHAlwGF8uT5
-	 dIkDJETsGyMtAZcx3TYsgBuXnR3Eka4Q+5fYKEIQbXvi0ahR+GkE6caeUeSi/eab9A
-	 PNEM9tThETEps+r8M8OnosoD931fE/9odSDKtGIkjeaOwxs3dNRiiNDsEbCHkJfhGN
-	 yWVZ//wHVIMMQ==
-Date: Tue, 15 Dec 2026 23:27:34 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-Message-ID: <20261215-caucasian-onward-5ff9b25317de@spud>
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-3-8197af91cffb@9elements.com>
- <20261215-hardened-wilt-936ef44e4a49@spud>
- <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=k14uKTFz
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 602735340521;
+	Wed, 16 Dec 2026 00:29:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797377340;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=nxlqVybiCCHgPledtQ4ziZcymQhYnN1J0lUAUuBUsps=;
+	b=k14uKTFz+0LRBe9F5m/i+QDdsBY9nMMwT+S31kDpwIZe+Z/jsRT4k8Fgryl263TOyWz37N
+	EAbTlmEE55kirjvyKsFCXTyZPotPfKj5AirRm9wh1VZMc5A8gYBmNGLchGTItDlfgO5D10
+	urAkI1u/lkp0GorQJPpNAtlySEksQMs=
+Message-ID: <bba4e609-9d04-4df1-9970-b5d815fb10c5@ixit.cz>
+Date: Wed, 16 Dec 2026 00:29:00 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,52 +60,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xuar1nUw+m0hzhBV"
-Content-Disposition: inline
-In-Reply-To: <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] drm/panel: novatek-nt36672a: Add Tianma panel for
+ Lenovo S5 Pro
+To: Andrey Derkach <gabin278@gmail.com>,
+ Alexey Minnekhanov <alexeymin@minlexx.ru>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261215231018.168707-1-gabin278@gmail.com>
+ <20261215231018.168707-3-gabin278@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261215231018.168707-3-gabin278@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---xuar1nUw+m0hzhBV
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 16/12/2026 00:10, Andrey Derkach wrote:
+> Add support for the Tianma TL062FVMC32-01, a 1080x2246 video mode panel
+> based on Novatek NT36672A, used in the Lenovo S5 Pro smartphone
+> (lenovo-sprout).
+> 
+> The init and power-off sequences and the timings come from the vendor
+> device tree (qcom,mdss_dsi_nt36672a_tianma_fhd_video). It looks like the
+> Poco F1 Tianma panel but uses different values, so it gets its own
+> sequence.
+> 
+> Add page switch helpers like the ones in panel-novatek-nt36672e.c and
+> use them in the new sequence. The sequences of the other panels are not
+> changed.
+> 
+> Reviewed-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
+> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+> ---
+> Changes in v2:
+> - Add page switch helpers and name the pages (David)
+> - Comment on the display on / exit sleep order
+> - Same commands as v1, kept Alexey's Reviewed-by
+> 
+>   .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
+>   1 file changed, 171 insertions(+)
+> 
+Good start to get things at least somehow readable.
 
-On Tue, Dec 15, 2026 at 10:00:23PM +0100, Michal Gorlas wrote:
-> On Tue Dec 15, 2026 at 8:20 PM CET, Conor Dooley wrote:
-> > On Tue, Dec 15, 2026 at 02:56:06PM +0100, Michal Gorlas wrote:
+Reviewed-by: David Heidelberg <david@ixit.cz>
 
-> >> +
-> >> +properties:
-> >> +  compatible:
-> >> +    const: hpe,gxp-umac
-> >> +
-> >> +  reg:
-> >> +    maxItems: 1
-> >> +
-> >> +  interrupts:
-> >> +    maxItems: 1
-> >> +
-> >> +  resets:
-> >
-> > No clocks?
-> >
->=20
-> No. The only clock (TX clock selection) is handled through UMAC's
-> config register (UMAC_CFG_GTX_CLK_EN/UMAC_CFG_TX_CLK_EN).
+if possible sync with Alexey or others and if you manage to demystify the driver 
+a bit, it would be amazing when we'll know what the driver set, and we could at 
+some point do adjustments as the userspace needs.
 
-So the source of this clock is entirely contained within the UMAC block,
-with no external crystal or PLLs involved and the ?APB? interface of this
-block requires no clock to function?
+Thank you
+David
 
---xuar1nUw+m0hzhBV
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayHM5gAKCRB4tDGHoIJi
-0js0AP9DzRnr7XL7sDHqf3T2BM+HeMwUAqGF7pblNyK2Ue59fgEAugbiDCuGsLG9
-HWAic1WPtPQQm3OSQvMRPGx3eUperQY=
-=xGGs
------END PGP SIGNATURE-----
-
---xuar1nUw+m0hzhBV--
+[...]
