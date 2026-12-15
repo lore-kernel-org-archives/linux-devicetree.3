@@ -1,66 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310346;
-	b=zacV3pAKPN9W1CWTkOrv/Rt3pUiEHifmxkm/1/Ic2MLwCpwSaR6CUBSoVM+QUrTOf9Cp
-	 IWGqaDHv0F6h1L8ZdFSJ/gF3KYUREaE1zv+U5OTbkQRLZgJAF6j/jDyJjcxEwv1kGH1WP
-	 cNQ/jQRLk/K4oNzazwqhoNOpeZEhWK49EkIHQ5Yno6nwhjvsbRBg62eeYKJBYQ2AdRyMY
-	 GzNnLrS+OD979dCPBSHz3hkMWk7mkutdopGQpetPa4d6ko/gsa2k3TomG8ZpbZnCvgN0L
-	 ZacO3BFTJ26SdSy0qMxm3rM1tWgGu2cGDCKkz6kCqKf4kvSG5jU4p/bnu4cUbSA1kNQ==
+	t=1797310473;
+	b=lbrbPazaKZoQj9nN/38/Vi426bv8B0AcvwHPLEHa2pzdTB7Ls3fltuMmTeQ/rItITc3A
+	 Rl38BS5YjspSKE4j8HnXwe695jIpgxBukr8fv25z39nX+Fg2xn1+FonotfiiYvo3cLvrj
+	 RXv7OjWZivGu+bW3VLeRWzmRBky66jxO/SVgMsPw4PMfPCn2eGOtmoOfUnpXvp+P7/Rwr
+	 oYWMgNYOLuLHzhmAaSRgJVfGk8BPpG/C9nULsNy47vKxNaOdKpRqVvt+0NJ6rsI6bDfEW
+	 stCju7i31QLxfvP37T8+WeBzwnb3NGMdP/y7wMmvCl47IIK2QHBMnF/gbT16knNg56w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310473;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kCeCjKJR6IgSku49uqkY+S2WMK4tq+XzDIpUUIvvcoo=;
-	b=EzZ/7NS94ZVXdXDE7HUl45n8+JB6gEDdyDE1+DL+d2TnrZhnh9xAr8A4GUZACDe6y1n7
-	 eIGdJnRrSlENeq2BA9JH2NniNUHhvYjgDRvGvHnDj9SWw2xuFS37BO4Ypreu2C/PtlpHc
-	 cSq+wWBiSXsGji3YwBe/v6tpf8qYhF15gUVJxD3TxzPjJSE+LL2WvaGOhXfwVyH/Ggdqx
-	 mNgnhtMYEj8PuMGhSPltZzynS0ahNVZQWpoYaEOoFl322h02DapDVwkJQdeM9EZ+Y7wNp
-	 JdnNYC3G3JXVKT7gDgf2ynBKkU8YKkGLVCeRCz0V4I+kaIOwVtqGAkzQKCwoT+E8nOw==
+	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
+	b=Mkv6lakfTIEjfyZ//cN2EY3ZjACxAlBEvM6rtD4CO+pCtQxyGPzUpDZYuNXW7Mmer/Mc
+	 /NFhfW7KfG7j56zbdiHflEZhW6Eb+t5t9mAQph/vtB3jgNEiwsTuThjmN07cMB/3u17kj
+	 7CUTeVCgTXWbRbuPBzGxMZkBDnpVtPqdkF/xI4G1IWkF/kq/A/ZkZAeLLuChreNAkUIc6
+	 sF3CfBXb2IfhlBaDGaZiwZuDJmKZttMjHxMs9jB4JA1j4Knw5SrKTbFXOgf9A4V0R1FwM
+	 WT1GFiTFjTPYaPgp8UHIJIlXz27uZj1Lj6ub270oO0tI0obxUtLmQKBT6OKQG1q/3tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE385nBz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ECA606A31D;
-	Tue, 15 Dec 2026 04:52:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C65606A31D;
+	Tue, 15 Dec 2026 04:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nE385nBz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E069C1F01564;
-	Tue, 15 Dec 2026 04:52:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7raf1KP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DD0A1F00936;
+	Tue, 15 Dec 2026 04:54:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310346;
-	bh=kCeCjKJR6IgSku49uqkY+S2WMK4tq+XzDIpUUIvvcoo=;
+	s=k20260515; t=1797310473;
+	bh=ulLHf3IiU3kyTw61A1JnuTZeGqOQuN0dZZ1dQxmwhB0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nE385nBz7/W2O9DwjDyAo9dN7SNwe2YmPQMHuecIQA2oGdD7X3m6XaAjYYZdrmApS
-	 KOQpkEYnCvIoX4s4ruS7PFKCQ1Y8NhgwG9uY2msfJSo7rbIMl6zCMz2BrCYXLHdmZe
-	 fi6UuMKOAjuCmFLjwyk2Oh88ZHAL/mVeNeTpDXdQkoOAoCpgGaW/S4BTRLOW5Rei1x
-	 y42UZyzvp3L9YnjtuQnF/uK/QxgyOU3sFh0DCuRC3MYvirFvmv+8k5WTcCsGnH3JdE
-	 rBnRvfobgcRxOwqF+PgyI6i4K+3AlwzCZwU0E6HoTkpKjYh/yHxtT8oz4+Wlny8+Mi
-	 SfI5NWX34OLmg==
-Date: Tue, 15 Dec 2026 05:52:22 +0100
+	b=M7raf1KPFPTX6VKCFK64XS7JFKCktIAuL4jsgz0M3Q7g7lxJfHhS7/poCXQFfOoAJ
+	 2Io0eCk3eQ1hjWCBgZKXX852Li6/xxHQUHru7Q58VGyiJVeSfOYNMXBM7obWJ/9W7G
+	 5s+oGbpXLYe4CR0d+BmjWJ7XzuOLR6wtpML1tgIegHxFIVKIIUf+d07bNhCVVvBJ7u
+	 gzHeH4Qim6/EaA+Z+XL6om00sdgRlllKCqqF9/VruWbLDL+rxBwSj2NyHmxBzCuuX1
+	 nf5vpmlR2Zvw1WwH8oybhB6M/g55c3bZJgYmE+Td1u8WUymqKAmiAqPgUtilUV8NW4
+	 GKY3v4ObHUVVw==
+Date: Tue, 15 Dec 2026 05:54:30 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Ben Horgan <ben.horgan@arm.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, 
-	Jonathan Cameron <jic23@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>, Johan Hovold <johan@kernel.org>, 
-	Conor Dooley <conor@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Drew Fustini <fustini@kernel.org>, 
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
-	trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com, 
-	Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>, Huang Yiwei <huang.yiwei@oss.qualcomm.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	driver-core@lists.linux.dev, devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-Subject: Re: [PATCH v6 5/6] dt-bindings: cache: Add qcom,nord-l2-cache binding
-Message-ID: <20261215-petite-garrulous-capybara-bc37c1@quoll>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-5-d66399ede171@oss.qualcomm.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261215-accelerated-beautiful-nightingale-d1c59d@quoll>
+References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
+ <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,43 +64,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-mpam-resctrl-dt-knp-support-v6-5-d66399ede171@oss.qualcomm.com>
+In-Reply-To: <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
 
-On Mon, Dec 14, 2026 at 10:55:33PM +0800, Yin Li wrote:
-> +  msc@0:
-> +    $ref: /schemas/arm/arm,mpam-msc.yaml#
+On Mon, Dec 14, 2026 at 06:44:57PM +0100, Neil Armstrong wrote:
+> +  compatible:
+> +    enum:
+> +      - qcom,sm8650-lpassaoncc
+> +      - qcom,sm8650-lpassaudiocc
+> +      - qcom,sm8650-lpasscorecc
+> +      - qcom,sm8650-lpasshm
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    minItems: 1
+> +    maxItems: 3
+> +
+> +  clock-names:
+> +    minItems: 1
+> +    items:
+> +      - const: bi_tcxo
+> +      - const: iface
+> +      - const: tx_mclk
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +  required-opps:
+> +    maxItems: 1
+> +
+> +  '#clock-cells':
+> +    const: 1
+> +
+> +  '#power-domain-cells':
+> +    const: 1
 > +
 > +required:
 > +  - compatible
 > +  - reg
-> +  - ranges
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +  - cache-level
-> +  - cache-unified
-> +  - msc@0
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    cache@19870000 {
-> +        compatible = "qcom,nord-l2-cache", "cache";
-> +        reg = <0x19870000 0x2000>;
-> +        ranges = <0x0 0x19870000 0x2000>;
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-> +        cache-level = <2>;
-> +        cache-unified;
-> +        cache-size = <0xc00000>;
-> +
-> +        msc@0 {
-> +            compatible = "arm,mpam-msc";
-> +            reg = <0x0 0x2000>;
+> +  - clocks
+> +  - clock-names
+> +  - power-domains
+> +  - '#clock-cells'
 
-So the same address space as parent meaning it is not a separate device.
-
-No need for child node at all.
+Are you sure each device is a clock controller and needs clock-cells?
+Your commit msg suggests that but lack of headers for all devices
+suggests otherwise.
 
 Best regards,
 Krzysztof
