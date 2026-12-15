@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339267;
-	b=xSK7wgm8RyWdvgdzhoiw9rOPzONmlMvKtsMJ8ciJi6/l8r4oO0VcZFtzDsapnb9e/yyC
-	 daGTkImyHHHx2QK45C0YcCZhReUx+fNK4bzl6cdRwf94B/IWT1gcfKoR7ObyJkjA8SPt8
-	 qkx5Q+3NO8xIfjpE0lTuCb6C/Md7oNNElYeM/3wGCq7KryhU5qdZ5fOp3TiTmMvC7BZ9i
-	 ati1Ozh3mMeK734fYMiuo5yCj0TSFJ0uhEzRm2UTQ2ZMJL8BfPz/p9XiM/9ysN0ppQRxY
-	 uHhSTnNWPz83p2bU4bILeo2ur7ln9NrWbv/FdVE88yae4mdRwjkPCdosaQdxupH2T5g==
+	t=1797339452;
+	b=FOKTJMS3AG1S/vqUnFkwwRk18Nz9NtcGpUoGYnQkLV9wwpAjjsaTbePDVEBY753IfzJ5
+	 B7CNef7nuY6cvPzBBftV85hors4+wogR9D0DmiK5HoWLtwemujOsxEM+MkNX/9z+Q5tjO
+	 CzR8nlYqw7QCFCZHoU6PtnlgVByGNxLOirU/DJB2ahAJBRTMk2V3SAZRLUpO4jZJthLeI
+	 /hNYQVIAPNjK5kaECuifKZIwJzsPkU6hqZL2u2pcP43yEcXE38qA3+7cGKaoROa0vYZuF
+	 m5MxPB8gZmsWVMBaleSRAQUratwMc2ZdRyVEmv8p9mUeLCupXUrCpA1TPjQentdM7Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-	b=To0dzqrECdu14FYw0h6Bpi9/8Cl3evgc4WL7R4U42bmgdnV5W7/BUbI1JZQAEUCsE3VS
-	 jIiLud/K8NzW3sNTW9tY+9JMUkXq11L05WdjLgyw9LhQ/O7WkDyNh7k0TB2RxZ0b9XxpN
-	 DEqbnYCS9f4b1wvlwTYt036iY78JocK9Rpn87KKNmEn8REK5Vxr8tM5LRrsZySfcVMXm7
-	 Log1ETkJRDPQ+BHBaKMVBdx741cFMr/Xtbc0HVryA8bn+kn6YeKOZtJVOJaiu8XVVYlbn
-	 Rdc08x8TWJENG76F9gqQFfqyPTkLvW1bIBvf5kXoV6m0JltZXgON98eQV6cniXs0Gfw==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Es6njbl0QKkZTsoDBtyR98100Wizst3cYEYLfBbQgL8=;
+	b=5hN+ra2SIx1ggV2Km3zng4ZJLnEJxHFRagSbXuotSE92lVZwwL1HOQxX+7YmDVgA3gnI
+	 tE0Lt/iWsm2VbeRZTnuJMz0r6rjWnKHHXb7X4hLr8O1fpVR1T9Tc+1NYXCktnb4KroKp3
+	 q4ZZ4XlOGXqOCNcJwDA0gPR+VmX10l8se1qkXaXD/CW93WjjZWTE9Z8ZNcOxUrcCOMNY1
+	 K2oaCj7XLDCRGcgI8CaRViqgscK/34C3hEoMq+dDPdJauFP+OPkCJMyNb0aq6W/lmHk8G
+	 etjauFCotGjZXdd6IOjPToIGFn/hJTedmXNeVx58LKuJ1EB2essWbZAb3ewhwhPgaMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="Yy2eX/0k";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="ahbTU/q7";
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A939A606A31F
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:54:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A939A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E02606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E02606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Yy2eX/0k
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so548002f8f.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:54:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ahbTU/q7
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so964589a12.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:57:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797339265; x=1797944065; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-        b=Yy2eX/0kVSwbZRQ4RKUtfX9AYGRcWVVtng6XlnbkB6VjozizIKw5s739x/XWANp/CZ
-         j8HNo5RG/T7f2ByV3MofBrb/dsBPOfwTPhAjS9PCTJBJ4Yupi6IWVTXI+WEtysfBeMgV
-         Ct0JOE7e/71QO4+qbjXrizFbx0OMRjt2Inm/NHMkudnnP3a0apBWA8fVxkIjsVCtCaO2
-         PXoZIR69OCbsE1ndAYUUwt/oecBUv0KX2D+OliIybw9Xg8/nBqw03pv0FxmHIKavKdfN
-         ha89/bHeT190pSTzjJF/C468dYGuLdLFByNhfRcHdKbwKM73jZYEgOvK+df8RYXXRDa2
-         1/dw==
+        d=linaro.org; s=google; t=1797339450; x=1797944250; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Es6njbl0QKkZTsoDBtyR98100Wizst3cYEYLfBbQgL8=;
+        b=ahbTU/q7NZwnlD3HclvKINIe34U5k8OgXAs00k0pF7zOtcqpMgtdawP+g7oBWEHBju
+         QzSxtKKOTuVkcZLPZkq7PXbTbpKXJbZDh3ySIEjNk/n79EavCrCemXdGZHUz1K8T6EHe
+         gHsHQOaxS+ukTbMdgLG17DP5cYzkAU2bBTSV4LFx9GQTVtr5eSkUMKHJfCenIbIAE0Ln
+         1c2vk7Oeq+8epnzvBl8ZVS+a7UsZPfi86zbID/cnIHRtNWKYG7Fr29hCbK+JfxO3wG8q
+         WzdjDdITmJE50nGHjszrZQQ/iNdk82qCWXtbOhKdFoGMBK8qoO99Wa69FgpjhVFrEEAT
+         L8hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339265; x=1797944065;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+PxeaKJzb3fEFS2DOs1TL1yyYBxhpQRX+Pd1Dlmvx7U=;
-        b=NGEyiDQ81Qen+8tcNytWzgBa9RmAHw8LkFE4F9Fv8Ldg/W+OmAKiqlWuJZuq+hPc6G
-         YBTOdErUnrxhTeeCNeSQmUAI8FEqc9ZPxHBeElzFw9tYyE0TRG+T+9emQm8PQn/cnHRL
-         SmWFQxxBPTJbtDof6hn81X6weN6TRoX5G71rsPxBcCbDNjn51Z87YAwjD3WveET+LuU0
-         KFq1VJ7nueRHgEImOJ6BiGVrpKibuPv4h1any5r9cp8lr7+aRrTGWmIYNhe0Imxcnsl3
-         CoNs1VUvDKrZTGCWoEL+i90qiRcEjGV8OqX0C9iFgA+4IXhbjzsQNH4bqPAkp2Jd0Cex
-         DGfg==
-X-Forwarded-Encrypted: i=1; AL+hErGHBY97pKUuTx3y2Q0AfsovsQiMGSJ6SyPDoFe3K3dDMRbv0gy9N9lVWhxOhimWumxGQvgofmave7Ht@vger.kernel.org
-X-Gm-Message-State: AB4q+uHizX3xZ3cyCJjGOIxvlNhFDtfBMOTuoqaHHS+lOdbYcbA/pbKh
-	nyPpKrk3JV07Znr6XJ3Mpi3lGF51M4uYLTZqMhuue/0n3C2Kmnrl/3lmiibiRxlsFg==
-X-Gm-Gg: AZFdTZco8JxLhX7+nCnLkhSq6j+Txp1DaZkSoS0skGsZrTPJ/Y3S4MEpd59LHJklElt
-	pD/w1EDrML7LdZxSMpktxKjJn8LG3St7pwfXdb50npDBo0/JTH7k0qkDj5KInnJPTava9Ex6vL0
-	TqSXx78tIbg02kTf1Mf5abIhJBmjEymEWMaqd1aCdG4SOFoxm1kLGHOwsHFAZMEqP85I/O8PpJQ
-	ZY9Sn7a/OGqkCIGck8CbWPI+n26ktREmDt4ym/cownlLvQWSQR+uXfWbqz/+jVsFqsG7NUdGJam
-	O9Qqy0XD+PxMJnufMFpyW8nKbwpQP9AEXPXKcp8k6bkKNsnX2YLc+rD25KaGK3oMHzgafjbM8ll
-	YQXM7cs9m+T3h7VmAx7EyTUW9v8YKQ0EiSQJEN2fWHd8s+Ia26pgFtpKaMCYNF2dtraeFZwQHHe
-	kdI0hk5uwuDFjA6txyMfV+RaiJbAViWT5hh7fOapQr6voYm5/6EY0ERkWQXTUuA0CuXqc1gecTF
-	Qu2vyJvKAkC4Yp1jvFfwSt4sRM++nBMQTc+PoFWDGPKJ93vqDWT6yKYX3Uiqs4BuPydmW/uF9iD
-	dXYEcmxj0O1mplKD9un4JjWQ5FYBL0WNm5O1toSOsz12kBsarGRKhJI=
-X-Received: by 2002:a05:6000:2b93:b0:4a6:4862:28f5 with SMTP id ffacd0b85a97d-4e921f241c3mr2551934f8f.3.1797339264939;
-        Tue, 15 Dec 2026 04:54:24 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29526esm3401805f8f.47.2026.12.15.04.54.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:54:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797339450; x=1797944250;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Es6njbl0QKkZTsoDBtyR98100Wizst3cYEYLfBbQgL8=;
+        b=jxRhG63H2dzSPp3ME2qJ2xVixc1ogSFYKkF703AJOCbYWdGAv07Ye5fv/mhHWT6yRx
+         Iir2KgE4+2JR4aHCdTlLDeMvTmI9IAv4AXFDf3hiAwF/UPaFxUkZL+LpH776mllE0QaJ
+         H7TvBI4jvTqPjnqLhV4WNFUThLe4SCxcFR9o7c2Ch6Gq0aUkVmzmTCH7n4YRG5ULClGg
+         0g6jsT1AgVf/OoDxDrUW88/aZrIU3Vp15Qg9oPBCJ0+signVCBOi5efnL4z2JtPh3D8Z
+         lO8kiwh5kuvXnkO3brcw2pWLnKZo89jcl0iVCnpeKxbGKaWIFBRD6IAjEBd9k9dLUg0f
+         nDxg==
+X-Forwarded-Encrypted: i=1; AL+hErGk7LQlV7AWYcG/VcCX1IxgTP5FdtPZUC0eoRTEmNzV/WC+84eJ+wVfMkie3MX6a2D62r9Qr/8FxZY9@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9zaAtd7SMIDFy7k5Pm1YOekueY4oQkW+0CydDAZCXt+BJ9Q4r
+	XC5/nBxlGDNjqlQaJ5iDg0+zM5J8SADH80drOBQS1QsIF5/QwUSdol5IX0JrFQjhqFA=
+X-Gm-Gg: AZFdTZd6+BYmDUu1WgbxcUu8ckDcEcMuH/CetZkfx76Hxrj9fsT6JgK13YePkhCZ8NG
+	1QrUWomzT/7gwuX2Qp10J35KXsDqEBpE1hECoTyBPMG2W0Eys9jjtZwTWqkW0XF7BFoVien93qc
+	IIHFboYPaeT6Uq8eel41X1zajqdUVtrv7YJ76j2RNeHodP7IpLgMfwGDLeF0QIHX+Jjvq7LtYcl
+	mCCqMkJaOotWiLqbEz08r9ju3ydmBIvM+0u03jwsMvoZ3ZCemfVbZIFWOktQdk0x4kkWDWeqeMf
+	d3E8BJlxPNxnfCHa6dXudbaXmT6rF15Gaj0CHeqoTwI19re5ULiLQgs1TPpE85zC4N9FcveF6zR
+	i3szo+cnoHXxLAxnnMWStq6duF10EJQtQMJ8dgpSvGb3kD7OfsOWFKxRJg50x1wdyNCFek7JVkw
+	MEX5mt3BLqUhd9RyTrs3lEDqWjP6Pe6XD/s8IaQte3T9LCICb6kOdhWmGL3XFEj8w1271MoBC9j
+	Rghn3rZxb6ry9mG31S4baeiMLknnYhbmkzxxLRrO2XS8/qs8rezxj1Gfs9sa9lADKy0JR5kw7J9
+	ljXWbP5FD98YycPJrxF3SlGl86QbPO3KQNuAIj5HK56MBT4znrTljSHH/ereDMjmalSyU36JWsP
+	pciTSqOsKem/55GF+8XygYlLqUOEFraJgrPWfx/o=
+X-Received: by 2002:a05:6402:c4c9:10b0:6c3:5e28:16c0 with SMTP id 4fb4d7f45d1cf-6c7f77a680bmr944668a12.1.1797339449738;
+        Tue, 15 Dec 2026 04:57:29 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:57:28 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v4 0/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+ and tune GS101 DT
+Date: Tue, 15 Dec 2026 12:57:25 +0000
+Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,515 +92,262 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 13:54:23 +0100
-Message-Id: <DNLBLETBAIXM.1N94E7CW2GBJ9@9elements.com>
-Subject: Re: [PATCH net-next v2 4/5] net: ethernet: add HPE GXP UMAC driver
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
- <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-umac-v2-4-a046cb62323c@9elements.com>
- <179729472168.3136.9437862310168959853@kernel.org>
-In-Reply-To: <179729472168.3136.9437862310168959853@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIADU5IWsC/33Ry2rDMBAF0F8JXneK3rJCKf2P0oUkjxJB/IikO
+ C0h/17Z2ST0sRyBDnfuXJqMKWJutptLk3COOY5DHcTTpvF7O+wQYlfnhhGmKGUanADrpx5Kf4K
+ YjpDLmHroPAnWOYm81U39OyUM8XN13z9uc8LjqfLl9tg4mxH82PexbDfOoELJhJLeKE1dIERxK
+ oig1oQ2dJJpHYyjC91jznbNtd28rLEYFUusXaaEgk+xRG8PUFKcMswCKLQcTQhaSmbo2yEONo3
+ PY9q9/suVPaa+OrngBOdY056GDlM4jGeYaVU9c1Io55hx/kFdFt7HpZivtdeZrhvf8Brx9wqrS
+ YApSbhBZLyTd+ZKzuyeEX8xrDKKioDc1AY9/mD4PfPXQWdeGR+0ZW3bUe3dA3O9Xr8BmfBDdTo
+ CAAA=
+X-Change-ID: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable+noautosel@kernel.org
+X-Mailer: b4 0.14.3
 
-On Tue Dec 15, 2026 at 1:32 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 10 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 3 =C2=B7 Low: 6
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k=20
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).=20
->
-> - [High] VLAN-tagged NC-SI frames reach the NC-SI stack non-linear, so th=
-e stack reads past the skb's data.
-> - [Medium] net: hpe: missing TX doorbell write on drop paths in
->   umac_start_xmit()
-> - [Medium] net: hpe: missing memory barriers on lockless TX ring indices
-> - [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
->   umac_start_xmit()
-> - [Low] `config GXP_UMAC` has an unconditional `depends on NET_NCSI`.
-> - [Low] The cfg_lock comment in struct umac_priv says it protects
->   UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc, mc_hash=
-=E2=80=A6
-> - [Low] umac_stop() cancels tx_timeout_task with cancel_work(), which
->   does not wait.
-> - [Low] On every link-up, umac_pcs_link_up() writes speed/duplex (and
->   clears ANENABLE) into the internal SGMII PCS's BMCR in the same write=
-=E2=80=A6
-> - [Low] Not confirmed, kept only for the validation policy.
-> - [Low] Not confirmed, kept only for the validation policy.
->
-> --
->
-> net: ethernet: add HPE GXP UMAC driver
->
-> This commit adds an Ethernet MAC driver for the two UMAC instances in the
-> HPE GXP BMC SoC. It supports SGMII through an internal PHY modelled as a
-> phylink PCS, NC-SI sideband management, NAPI with a page_pool based RX
-> ring, multicast hash filtering and standard ethtool operations.
->
->> diff --git a/drivers/net/ethernet/hpe/Kconfig b/drivers/net/ethernet/hpe=
-/Kconfig
->> new file mode 100644
->> index 0000000000000..6375f03736441
->> --- /dev/null
->> +++ b/drivers/net/ethernet/hpe/Kconfig
->> @@ -0,0 +1,37 @@
->
-> [Severity: Low]
-> At this commit, no MAINTAINERS entry covers drivers/net/ethernet/hpe/ or
-> hpe,gxp-umac.yaml.
->
-> The last patch in the series, "MAINTAINERS: Add HPE GXP UMAC entry", adds
-> an "HPE GXP UMAC DRIVER" section that covers both. So this is fixed later
-> in the series.
->
-> [ ... ]
->
->> +config GXP_UMAC
->> +	tristate "HPE GXP UMAC support"
->> +	depends on ARCH_HPE || COMPILE_TEST
->> +	depends on NET_NCSI
->
-> [Severity: Low]
-> Is the hard dependency on NET_NCSI needed? The binding makes use-ncsi
-> optional and describes a full SGMII/phylink mode. The driver only calls
-> the NC-SI API when umac->use_ncsi is set.
->
-> include/net/ncsi.h already has stubs for !CONFIG_NET_NCSI:
-> ncsi_register_dev() returns NULL and ncsi_start_dev() returns -ENOTTY.
-> So the driver would build without NET_NCSI.
->
-> As written, a board that only uses the external PHY UMAC still has to
-> build in the NC-SI stack. NET_NCSI is bool and depends on INET.
->
-> Could this dependency be dropped and use-ncsi rejected at probe when
-> !IS_ENABLED(CONFIG_NET_NCSI)? Turning it into an imply would also work.
->
+Hi,
 
-Already mentioned iin v1 review, and answered.
+On GS101, the acpm-tmu driver wakes the thermal core in a storm of
+interrupts whenever a CPU thermal zone is inside its trip window or at
+or above its hot trip: on Pixel 6 on next-20261208 with 115 °C critical
+trips, all-core load under step_wise sees 1555-10789 TMU interrupts in
+60 s (up to ~180/s, sitting at 94-97 °C with 13-67 hot-trip hits), and
+8 s dual-X1 load under power_allocator sees 208-1304 interrupts (up to
+162/s). At the same time, the default 250 ms polling delay and lack of
+sustainable-power keep power_allocator throttled at 851-984 MHz.
 
->> +	depends on HAS_IOMEM
->
-> [ ... ]
->
->> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/=
-hpe/gxp_umac.c
->> new file mode 100644
->> index 0000000000000..d5354f80aab4d
->> --- /dev/null
->> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
->> @@ -0,0 +1,1403 @@
->
-> [ ... ]
->
->> +	/*
->> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
->> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
->> +	 */
->> +	struct mutex cfg_lock;
->
-> [Severity: Low]
-> This isn't a bug, but the comment says cfg_lock covers
-> UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc, mc_hash and
-> the MC filter registers.
->
-> umac_open() reads umac->link and calls umac_init_hw() and
-> umac_set_link() without taking it:
->
->     err =3D umac_init_hw(ndev);
->     if (!err && umac->link)
->         err =3D umac_set_link(umac);
->
-> umac_stop() also calls umac_channel_disable() without it.
->
-> These paths are already serialized by rtnl. That covers ndo_open,
-> ndo_stop and the async rx mode work. The phylink mac_link_up and
-> mac_link_down callbacks only run between phylink_start() and
-> phylink_stop().
->
-> Could the comment describe what actually serializes these paths, so it
-> doesn't mislead later changes?
->
-> [ ... ]
->
->> +static int umac_drop_tx(struct umac_priv *umac)
->> +{
->> +	int ret;
->> +
->> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
->> +
->
-> [ ... ]
->
->> +	mutex_lock(&umac->reset_lock);
->> +	ret =3D reset_control_assert(umac->rst);
->> +	if (!ret) {
->> +		usleep_range(10000, 20000);
->> +		ret =3D reset_control_deassert(umac->rst);
->> +	}
->> +	mutex_unlock(&umac->reset_lock);
->> +
->> +	if (ret)
->> +		netdev_err(umac->ndev, "MAC reset failed: %d\n", ret);
->> +
->> +	umac_free_tx_skbs(umac);
->
-> [Severity: Low]
-> If the reset fails here, umac_free_tx_skbs() still unmaps and frees the
-> TX skbs, and umac_stop() then calls umac_destroy_page_pool(). The
-> descriptors may still be HW_OWN at that point, and the umac_wait_idle()
-> result above is ignored. Could the DMA engine still be using those
-> buffers in that case?
+This series stops the comparator IRQ storm, adds trip-relative
+.get_trend() so step_wise stays at ~90 °C without relying on the storm,
+exposes the core polling state so acpm-tmu does not duplicate DT
+parsing, and tunes the GS101 CPU thermal zones in gs101-tmu.dtsi. With
+this series, Pixel 6 peaks at 91-99 °C under load (settling at 88-91 °C
+with 0 hot hits) and 4-11 TMU interrupts per run:
 
-Yes it could. Other drivers do the same though (ftgmac100, bcmgenet).=20
+- Poll CPU zones every 10 ms while throttling, add sustainable-power,
+  and align switch-on and little-mitigate with the vendor DT (patch 1).
+- Add the ACPM TMU set_hysteresis op, which the storm fix uses
+  (patch 2).
+- Expose thermal_zone_is_polled() (asserting @tz->lock) and record
+  tz->prev_polled in thermal_zone_device_init() and
+  thermal_zone_set_trips() so .set_trips() runs on polling transitions
+  even if [low, high] is unchanged (patch 3).
+- Report trip-relative trend in acpm-tmu (.get_trend(), returning
+  THERMAL_TREND_STABLE at equality) so step_wise does not depend on the
+  interrupt storm (patch 4, Fixes: 50a2c5d4062a).
+- Collect the pending bits of all probes of a sensor group (patch 5).
+- Stop the interrupt storm using slot 0 alone with unified INTEN,
+  threshold and hysteresis rollback on IPC failure and a post-clear
+  check for unpolled zones (patch 6, Fixes: 50a2c5d4062a).
+- Keep the lower bound of the trip window working via FALL[0] while a
+  zone is not polled (patch 7, Fixes: 50a2c5d4062a).
 
->
-> In practice this branch doesn't look reachable. The series uses the
-> reset-simple provider ("hpe,gxp-reset"), and its reset_simple_update()
-> always returns 0. The other failure paths in the reset core don't apply
-> to an exclusive control from
-> devm_reset_control_get_exclusive_deasserted(). A successful reset stops
-> the DMA engine before anything is freed.
+Merging across maintainer trees:
+- Patch 1 via the Samsung SoC DT tree (stacks on "arm64: dts: exynos:
+  gs101: raise critical trips"; no build dependency on patches 2-7).
+- Patches 2-7 together via the thermal tree (with an Ack on patch 2
+  from the Samsung/ACPM maintainers, or patch 2 via an immutable
+  branch). Patch 4 depends on "thermal: gov_step_wise: avoid cur_state
+  underflow"; patch 6 depends on patches 2, 3, 4 and 5; patch 7
+  completes patch 6 for unpolled zones.
+Patches with Fixes: carry Cc: stable+noautosel@kernel.org because they
+depend on new ACPM/thermal helpers and unmerged prerequisites.
 
-Pretty much the answer for the concern :D
+Prerequisites (sent separately):
+- arm64: dts: exynos: gs101: raise critical trips (v4)
+  https://lore.kernel.org/r/20261214-b4-gs101-critical-trips-v4-1-83e9ff755291@linaro.org
+- thermal: gov_step_wise: avoid cur_state underflow
+  https://lore.kernel.org/r/20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org
 
->
-> [ ... ]
->
->> +		skb =3D napi_alloc_skb(&umac->napi, ETH_HLEN);
->> +		if (unlikely(!skb))
->> +			goto drop;
->> +
->
-> [ ... ]
->
->> +		page_pool_dma_sync_for_cpu(umac->page_pool, page, offset, len);
->> +		skb_add_rx_frag(skb, 0, page, offset, len, UMAC_RX_BUF_SIZE);
->> +		skb_mark_for_recycle(skb);
->> +		__pskb_pull_tail(skb, ETH_HLEN);
->> +
->> +		skb->protocol =3D eth_type_trans(skb, ndev);
->> +		if (unlikely(skb->protocol =3D=3D htons(ETH_P_NCSI) &&
->> +			     skb_linearize(skb))) {
->> +			dev_kfree_skb_any(skb);
->> +			DEV_STATS_INC(ndev, rx_dropped);
->> +			goto next;
->> +		}
->
-> [Severity: High]
-> Can VLAN-tagged NC-SI frames reach the NC-SI stack non-linear here?
->
-> The skb head holds only ETH_HLEN bytes, and the rest of the frame stays
-> in the page_pool fragment. skb_linearize() is only called when the outer
-> ethertype is ETH_P_NCSI.
->
-> Take a frame with an outer 802.1Q/802.1ad tag (including a priority tag
-> with VID 0) and inner ethertype 0x88F8. Its skb->protocol is ETH_P_8021Q
-> or ETH_P_8021AD, so it isn't linearized. It then takes this path:
->
-> umac_rx()
->   napi_gro_receive()
->     __netif_receive_skb_core()
->       skb_vlan_untag()
->         pskb_may_pull(skb, VLAN_HLEN)
->         skb_pull_rcsum(skb, VLAN_HLEN)
->         vlan_set_encap_proto(skb, vhdr)   /* protocol =3D ETH_P_NCSI */
->       ncsi_rcv_rsp()                      /* via ptype_specific */
->
-> Once the VLAN header is pulled, the linear area is empty.
-> ncsi_rcv_rsp() in net/ncsi/ncsi-rsp.c reads the header straight from it:
->
->     hdr =3D (struct ncsi_pkt_hdr *)skb_network_header(skb);
->     if (hdr->type =3D=3D NCSI_PKT_AEN)
->         return ncsi_aen_handler(ndp, skb);
->
-> Wouldn't hdr->type and hdr->id then come from stale tailroom in the
-> small head buffer rather than from the frame?
->
-> ncsi_aen_handler() and ncsi_validate_rsp_pkt() then read the checksum at
-> ALIGN(payload, 4) past the header. For GP/OEM/PLDM/GMCMA responses,
-> payload is ntohs(hdr->length), which can be up to 64 KiB. Could that
-> read far past the head allocation in softirq context?
->
-> NETIF_F_VLAN_CHALLENGED only affects TX and VLAN device creation. It
-> doesn't stop RX untagging.
->
-> The missing pskb_may_pull() in the NC-SI core predates this patch. It's
-> this driver's fragment-based RX that hands it non-linear skbs. Whether
-> the host NIC passes tagged frames to the BMC depends on its VLAN filter
-> mode.
->
-> Would it make sense to linearize (or copybreak into a linear skb) every
-> frame when use_ncsi is set? Checking the inner ethertype as well would
-> also cover this case.
+This series is based on next-20261211 (which includes
+"thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling") plus
+the two prerequisites above.
 
-That wouldn't help with the over-read. ncsi_rcv_rsp() never checks=20
-skb->len against the payload length, so an untagged (and so linear)=20
-frame with weird hdr->length does the same with any NC-SI driver=20
-(well, there's only one other in-tree :D). I would say that it *may*=20
-be something to worth fixing in the core, (skb->len against payload=20
-lenght in ncsi_rcv_rsp(). THough I will just drop the tagged frames
-for NC-SI, so in umac_rx with a check for eth_type_vlan(skb->protocol)).
+Measurements on Pixel 6 (Oriole):
+Columns are TMU interrupts, peak temperature of cpucl2-thermal and busy
+loop throughput on the two Cortex-X1 cores (M iter/s). Unless noted as
+next-20261123/next-20261202 (earlier v2-v4 sweeps), runs below were
+collected on next-20261208 (non-debug kernel):
 
->
-> [ ... ]
->
->> +	if (mdiodev_modify(mdio, MII_BMCR,
->> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
->> +				   BMCR_FULLDPLX,
->> +			   bmcr | BMCR_RESET) < 0)
->> +		return;
->
-> [Severity: Low]
-> This sets the speed/duplex bits and clears BMCR_ANENABLE in the same
-> BMCR write that sets BMCR_RESET.
->
-> Under Clause 22 semantics, a reset returns the control registers to
-> their defaults. That would discard the speed/duplex just written. It
-> would also undo the MII_ADVERTISE/ANENABLE setup that
-> phylink_mii_c22_pcs_config() does in umac_pcs_config().
->
-> Does the GXP internal SGMII PHY latch the bits written together with
-> BMCR_RESET? If not, could 10/100 links end up with a MAC/PCS rate
-> mismatch that only 1G testing would not catch?
->
-> The reset on every link-up also retrains the SGMII link just as
-> mac_link_up enables the MAC. If the reset poll times out, the error is
-> only logged.
-Also already mentioned in sashiko review for v1, and answered.
->
-> [ ... ]
->
->> +static int umac_stop(struct net_device *ndev)
->> +{
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +
->> +	netif_tx_disable(ndev);
->> +
->> +	if (umac->use_ncsi) {
->> +		ncsi_stop_dev(umac->ncsidev);
->> +		netif_carrier_off(ndev);
->> +	} else {
->> +		phylink_stop(umac->phylink);
->> +		phylink_disconnect_phy(umac->phylink);
->> +	}
->> +
->> +	cancel_work(&umac->tx_timeout_task);
->
-> [Severity: Low]
-> cancel_work() doesn't wait for a worker that is already running.
->
-> Suppose umac_tx_timeout_task() is blocked in rtnl_lock() at this point.
-> Can umac_stop() finish and drop rtnl, and then a following ndo_open take
-> rtnl before the worker does?
->
-> When the worker finally gets rtnl, its only check is:
->
->     if (!netif_running(ndev) || !netif_device_present(ndev))
->         goto unlock;
->
-> That check passes for the newly opened device. The worker would then run
-> the full recovery on a healthy interface:
->
->   - napi_disable() and netif_tx_disable()
->   - the reset in umac_drop_tx(), which frees queued TX skbs
->   - umac_init_ring_descriptors(), umac_init_hw() and umac_set_link()
->
-> Is there a way for the worker to tell that its timeout belongs to an
-> earlier session?
->
+Both Cortex-X1 cores loaded for 8 s:
 
-...
->> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devi=
-ce *ndev)
->> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	struct device *dev =3D &umac->pdev->dev;
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int cur =3D umac->tx_cur;
->> +	unsigned int idx;
->> +	dma_addr_t dma;
->> +
->> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
->> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
->> +		netif_stop_queue(ndev);
->> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
->> +		return NETDEV_TX_BUSY;
->> +	}
->> +
->> +	if (skb_put_padto(skb, ETH_ZLEN)) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
->> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
->> +				    UMAC_MAX_FRAME_SIZE);
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
->> +	if (unlikely(dma_mapping_error(dev, dma))) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	idx =3D cur % UMAC_MAX_TX_DESC_ENTRIES;
->> +	umac->tx_skb[idx] =3D skb;
->> +	umac->tx_dma[idx] =3D dma;
->> +
->> +	ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +	ptxdesc->dmaaddress =3D cpu_to_le32(dma);
->> +	ptxdesc->count =3D cpu_to_le16(skb->len);
->> +	ptxdesc->cksumoffset =3D cpu_to_le32(0);
->> +
->> +	skb_tx_timestamp(skb);
->> +	netdev_tx_sent_queue(txq, skb->len);
->> +
->> +	dma_wmb();
->> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
->> +
->> +	WRITE_ONCE(umac->tx_cur, cur + 1);
->
-> [Severity: Medium]
-> This ring full check uses plain netif_stop_queue(), while the rest of
-> the driver relies on netif_txq_maybe_stop() and
-> netif_txq_completed_wake().
->
-> The comment above those helpers in include/net/netdev_queues.h says
-> they don't prevent false wakeups with the ring full, and that drivers
-> should check for ring full at the start of xmit. The stop here has no
-> barrier and no recheck of the available space, though.
->
-> Suppose umac_start_xmit() reads a stale tx_done that makes the ring
-> look full. Before it gets to netif_stop_queue(), umac_tx_done() on
-> another CPU reaps all outstanding descriptors, and
-> netif_txq_completed_wake() finds the queue awake and does nothing. The
-> xmit side then stops the queue and returns NETDEV_TX_BUSY.
->
-> The queue is now stopped with an empty ring and no TX completions left
-> to wake it. Wouldn't TX stay stalled until dev_watchdog() fires and
-> umac_tx_timeout_task() resets the MAC?
->
-> Would netif_txq_try_stop() with umac_tx_avail() work here, returning
-> NETDEV_TX_BUSY only if the queue actually stays stopped and otherwise
-> carrying on with the transmit?
+  step_wise:
+    base (next-20261208)      104-154  100-101 °C*  1.07-1.17
+    + critical 115 °C         133-195  101 °C       1.08-1.16
+    + .get_trend() (250 ms)   56-123   98-99 °C     1.01-1.11
+    + storm/fall (250 ms DT)  2-21     94-100 °C    0.98-1.09
+    Full Series (10 ms DT)    4        92-95 °C     0.97-1.08
 
-Same as the tx_cur/tx_done remark from v1: GXP is single core, and
-umac_start_xmit() runs with BH disabled, so umac_tx_done() can't run
-between the tx_done read and netif_stop_queue().
+  power_allocator:
+    + critical 115 °C         214-464  83-90 °C     0.27-0.32
+    + .get_trend() (250 ms)   208-1304 84-91 °C     0.27-0.52
+    + storm/fall (250 ms DT)  28       80-82 °C     0.44
+    Full Series (10 ms DT)    4        91-92 °C     0.88-0.90
 
->
-> [Severity: Medium]
-> tx_cur and tx_done are shared locklessly between umac_start_xmit() and
-> umac_tx_done(), but is anything ordering the index updates against the
-> ring contents as seen from another CPU?
->
-> In umac_start_xmit(), dma_wmb() comes before the HW_OWN store to the
-> descriptor status, but nothing separates that store from the
-> WRITE_ONCE() of umac->tx_cur. In umac_tx_done(), tx_cur is read with
-> READ_ONCE() and then the descriptor status is loaded. The loop
-> condition is only a control dependency, which doesn't order one load
-> against another, and dma_rmb() only runs after the status check.
->
-> Could umac_tx_done() on another CPU see the new tx_cur together with a
-> stale status word? The slot was zeroed by umac_init_ring_descriptors()
-> or had HW_OWN cleared by the MAC on its previous use, so it would look
-> already completed. The skb would then be unmapped and passed to
-> napi_consume_skb() while the MAC may still be about to DMA from it.
-> tx_skb[idx] and tx_dma[idx] could also be read stale.
->
-> The other direction looks similar. umac_tx_done() reads tx_dma[idx]
-> and stores NULL to tx_skb[idx] with plain accesses, then publishes
-> tx_done with WRITE_ONCE(). The smp_mb() in netif_txq_completed_wake()
-> only runs after tx_done is already visible. If umac_start_xmit() sees
-> the new tx_done and refills the slot, can the late NULL store clobber
-> the new tx_skb[idx]? That would leak the skb and leave the next
-> completion dereferencing skb->len on a NULL pointer.
->
-> The only in-tree GXP dtsi has a single Cortex-A9, but nothing in
-> Kconfig keeps this driver off SMP builds. Would smp_store_release()
-> and smp_load_acquire() on tx_cur and tx_done, or an smp_wmb()/smp_rmb()
-> pair, be appropriate here?
+* One base run stopped early at the 101 °C safety limit (105 °C critical).
 
-No. I believe that there was a similar issue raised by the sashiko
-rev in v1 (not sure if it takes the answers into the context when=20
-respin, but I doubt given this). The GXP is single core SoC in *all*
-variants, so even with SMP on there is no other CPU to execute=20
-umac_tx_done() concurrenlty.
+All eight cores loaded for 60 s:
 
->> +	netif_txq_maybe_stop(txq, umac_tx_avail(umac), 1,
->> +			     UMAC_MAX_TX_DESC_ENTRIES / 4);
->> +
->> +	if (!netdev_xmit_more() || netif_xmit_stopped(txq))
->> +		writel(0, umac->base + UMAC_RING_PROMPT);
->> +
->> +	return NETDEV_TX_OK;
->> +}
-...
->> +
->> +static const struct of_device_id umac_of_matches[] =3D {
->> +	{ .compatible =3D "hpe,gxp-umac" },
->> +	{ }
->> +};
->> +MODULE_DEVICE_TABLE(of, umac_of_matches);
->> +
->> +static struct platform_driver umac_driver =3D {
->> +	.driver	=3D {
->> +		.name    =3D DRV_NAME,
->> +		.of_match_table =3D umac_of_matches,
->> +	},
->> +	.probe   =3D umac_probe,
->> +};
->> +
->> +module_platform_driver(umac_driver);
->> +
->> +MODULE_AUTHOR("Michal Gorlas <michal.gorlas@9elements.com>");
->> +MODULE_DESCRIPTION("HPE GXP UMAC driver");
->> +MODULE_LICENSE("GPL");
->
-> [Severity: Medium]
-> When an earlier skb in a dev_hard_start_xmit() batch went out with
-> netdev_xmit_more() set, its descriptor was marked HW_OWN and charged to
-> BQL, but UMAC_RING_PROMPT was not written. The doorbell is left to the
-> last skb of the batch.
->
-> What happens if that last skb takes one of the early returns here? The
-> skb_put_padto() failure, the skb->len > UMAC_MAX_FRAME_SIZE check and
-> the dma_mapping_error() path all return NETDEV_TX_OK without reaching
-> the UMAC_RING_PROMPT write at the end of umac_start_xmit().
->
-> The frames posted earlier in the batch then sit in the TX ring until a
-> later xmit, or an RX pass through umac_rx(), happens to ring the
-> doorbell. The queue isn't stopped, so dev_watchdog() won't step in
-> either. On a mostly idle BMC management link that delay can be
-> unbounded.
->
-> Could the drop paths share an exit that still writes UMAC_RING_PROMPT
-> when !netdev_xmit_more() || netif_xmit_stopped(txq)?
+  step_wise:
+    base (next-20261208)      4259 IRQs, stopped 101 °C at 30.1 s (18 hot)
+    + critical 115 °C         1555-10789 102-103 °C 0.76 (steady 94-97)
+    + .get_trend() (250 ms)   75-252   95-97 °C   0.61-0.65 (steady 89-91)
+    + storm/fall (250 ms DT)  35-65    100-101 °C 0.59-0.63 (steady 89-91)
+    Full Series (10 ms DT)    5-11     92-99 °C   0.57-0.61 (0 hot hits)
+  power_allocator:
+    Full Series (10 ms DT)    5        91-92 °C   0.55-0.57 (steady 88-91)
 
-Also mentioned in already in v1. Left it as is cause the frames go out
-on the next TX anyways, but the idle point (kind of) makes sense. Will
-add the common exit.
+First 105-120 s after boot (non-debug): 31-77 TMU interrupts before the
+storm fix, 6 with storm/fall on 250 ms DT, 19 on full series (10 ms DT).
 
-pw-bot: cr
+On KASAN+lockdep (next-20261208 with pending gs101-ufs-phy-oob fixes;
+max77759-wait-v3 is already in next-20261208, debug_locks: 1, splats=0):
+- Boot TMU interrupts dropped from 2313 (with .get_trend()) to 124.
+- Dual-X1 8 s (step_wise): 4-5 IRQs, 92 °C (94 °C trace), cdev_update
+  transitions 225/510 and 236/497, 0.95-1.01 M iter/s.
+- All-core 60 s (step_wise): 5 IRQs, 91 °C (100 °C initial trace spike,
+  steady 89-91 °C), cdev_update transitions 791/3428, 0.54/0.56/0.41 M
+  iter/s.
+- Dual-X1 8 s (power_allocator): 4 IRQs, 91 °C (93 °C trace), 0.87.
+- Live thermal core prev_polled check + unpolled FALL[0] pulses (hot
+  69 °C, passive 88/92 °C): raising passive above [low, high] without
+  changing the window re-invoked .set_trips(), armed FALL[0], and caught
+  cooldown below 64 °C; 3 of 3 unpolled pulses updated 63 <-> 69-71 °C.
+- User-space netlink thresholds (52.5 & 55 °C, CONFIG_THERMAL_NETLINK=y
+  on non-debug): 3 of 3 cool-downs delivered THRESHOLD_DOWN (52 °C).
+- Error paths: 6144 pass/fail firmware IPC combinations (both
+  fail-before-apply and fail-after-apply/-ETIME) + prev_polled model
+  verified in a host-side test harness.
+
+Earlier v2-v4 sweeps on next-20261123/next-20261202 additionally checked
+DT polling delays (250/50/20/10 ms; see patch 1) and 3 cycles of s2idle.
+Not tested: suspend to RAM (deep), Pixel 6 Pro (Raven), and a parked
+FALL[0] with probes colder than 10 °C (firmware floors at 10 °C).
+Known limitation: while a zone sits at its hot trip, the TMU still
+raises about 100 interrupts per second; they no longer wake the thermal
+core on a polled zone.
+
+Cheers
+Andre'
+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Changes in v4:
+- Split the standalone emergency fixes ("arm64: dts: exynos: gs101:
+  raise critical trips" and "thermal: gov_step_wise: avoid cur_state
+  underflow") out into separate submissions, and drop Cc: stable from
+  this series.
+- New patch 3 ("thermal: core: track polling state and expose
+  thermal_zone_is_polled()"): expose thermal_zone_is_polled() (with
+  @tz->lock asserted and a !CONFIG_THERMAL stub) and track
+  tz->prev_polled (initialized to !!tz->polling_delay_jiffies) in
+  thermal_zone_set_trips() instead of parsing /thermal-zones delays from
+  DT in acpm-tmu.
+- Patch 4 (was v3 patch 7, "add .get_trend()"): moved ahead of the storm
+  fix and updated to return THERMAL_TREND_STABLE when sensor->temp ==
+  trip->temperature to avoid flapping the cooling state on every poll.
+  (Thanks Alexey Klimov and Sashiko AI review.)
+- Patches 6-7 (were v3 patches 5-6): clear INTEN first when disabling
+  interrupts, unify rollback in acpm_tmu_restore_hw_state() (including
+  clearing INTEN before restoring a disabled state's thresholds if an
+  enabling set_interrupt_enable() fails after firmware applied it),
+  gate acpm_tmu_handle_irq() on has_hw_state and hw.inten, check
+  !thermal_zone_is_polled(tz), and read temp after clear_tz_irq() under
+  one sensor->lock acquisition.
+- Rebase onto next-20261211 (which now includes
+  "thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling";
+  all touched thermal/ACPM/DT files are identical to next-20261208).
+- Re-verify measurements, prev_polled transitions, FALL[0] pulses, and
+  netlink thresholds on Pixel 6 on next-20261208.
+- Link to v3: https://lore.kernel.org/r/20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org
+
+Changes in v3:
+- New patch 6: use FALL[0] for the lower bound of the trip window
+  while no passive trip can be crossed, and tell the thermal core only
+  once the zone itself is at or below it. Without it, a trip that is
+  moved below the lowest passive trip stays crossed after the zone
+  cools down. It also keeps struct acpm_tmu_sensor::enabled away from
+  the comment about the thermal zone lock. Both were reported by the
+  Sashiko AI review.
+- Patch 5: no code change; name what the thermal core misses while a
+  zone is not polled.
+- .get_trend() is patch 7 now, rebased onto patch 6.
+- Patch 6 carries the Fixes: tag of patch 5, so that stable takes both.
+- Patches 3-6: Cc stable, as patch 5 needs patches 3 and 4 (without
+  patch 4 it builds, but every interrupt still wakes the thermal core).
+- Patch 1 and cover letter: start with the thermal shutdown that led
+  to this series.
+- Cover letter: move the merging notes and the prerequisites before
+  the measurements.
+- Link to v2: https://lore.kernel.org/r/20261204-b4-acpm-tmu-irq-storm-v2-0-614fe39140ce@linaro.org
+
+Changes in v2:
+- Rebase onto next-20261202 and update the prerequisites.
+- Split the driver fix (v1 patch 4) into three: OR the pending bits
+  (patch 4), fix the storm (patch 5), add .get_trend() (now patch 7),
+  with tightened comments and no functional change to the combined
+  code. Each state was measured on its own (before/after numbers now
+  in patches 5 and 7).
+- Patch 5: the TMU raises an interrupt once per threshold crossing of
+  each probe, not for as long as a probe is beyond a threshold; correct
+  the commit message and two comments accordingly.
+- Patch 5: state that the BIT(8) interrupts at the hot trip remain, and
+  that user-space thresholds below the current temperature rely on
+  polling.
+- Patch 2: say that power_allocator recomputes its power budget on
+  every zone update instead of claiming that its control loop runs at
+  the polling period; give the heating rate per sensor reading instead
+  of "within 8 ms".
+- Refer to the other patches of this series by subject instead of by
+  number in commit messages, as the patches go through different trees.
+- Link to v1: https://lore.kernel.org/r/20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org
+
+---
+André Draszik (7):
+      arm64: dts: exynos: gs101: tune CPU thermal zones
+      firmware: samsung: acpm: add TMU set_hysteresis op
+      thermal: core: track polling state and expose thermal_zone_is_polled()
+      thermal/drivers/samsung: acpm-tmu: add .get_trend()
+      thermal/drivers/samsung: acpm-tmu: OR pending bits
+      thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+      thermal/drivers/samsung: acpm-tmu: honour low if unpolled
+
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   |  17 +-
+ drivers/firmware/samsung/exynos-acpm-tmu.c         |  29 +-
+ drivers/firmware/samsung/exynos-acpm-tmu.h         |   3 +
+ drivers/firmware/samsung/exynos-acpm.c             |   1 +
+ drivers/thermal/samsung/acpm-tmu.c                 | 382 ++++++++++++++++++---
+ drivers/thermal/thermal_core.c                     |  21 ++
+ drivers/thermal/thermal_core.h                     |   2 +
+ drivers/thermal/thermal_trip.c                     |   7 +-
+ .../linux/firmware/samsung/exynos-acpm-protocol.h  |   3 +
+ include/linux/thermal.h                            |   3 +
+ 10 files changed, 401 insertions(+), 67 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+prerequisite-message-id: <20261214-b4-gs101-critical-trips-v4-1-83e9ff755291@linaro.org>
+prerequisite-patch-id: aeeb0fa4c441f01ab11df02ef05685085f8093d3
+prerequisite-message-id: <20261214-b4-thermal-step-wise-underflow-v1-1-c2b546bb29bc@linaro.org>
+prerequisite-patch-id: 2bb50a521fee4e95155076b8a16667b6a4ce5d33
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
