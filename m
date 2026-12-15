@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349146;
-	b=FMAknqHacL6H1dzpluNBGBTqtfEE9Yb1BL/J6IzYvLkBG35Q5ReBG04KQeGEfT8mDGDI
-	 pdQEpGrKmj6Fa+tmLZcb2C83REkC2Wj2ikm4r+QkHsVDdWnUR7e+LZ94irVPMyR4uEmuq
-	 EpWxLrs15Y2ymyXPz5cVjuteYI+1jj4FRdwRA0iRvrQfmTSzJSUKcRuj3Jp+7F/bSwvso
-	 qf3lZwKQjmtU1CBHg5lB76JLHOXzLy0e892EUByfK/2Q/pnHry/t7OqncHq5XKZkKfIHx
-	 0/H4T9WBdKbCnWLJ+c7WXLCWf3cFnQLShFaYJMamVu9Li+OAfK01r43KxpVe0qfC0Sg==
+	t=1797349147;
+	b=mH4xI0xt5d6Sy9Ma3+/HkChIOE8QaaoXz9k/Z5GVLSG7VEDsxs4KlV1ldBUvvcMu7ZIJ
+	 hak4H+MVVppBZueSkgaETZW36UTn3+TSF9xRz5p6XE20ZavaQj2xlUEUJg3QHXE2MHLqf
+	 hiUQ82Y1jHqvTEkR4+vY+MreCnP88S/XLmkibAjTOx832gKz/OGu9xhvfP/1iKJ6lapy7
+	 XAQhCIyS8dOmnurur3gBvEigS1x4r6vLK7iWY9RhXHus7DqhDDDOXDipI+fNvDKR4Eq1F
+	 LQ2BRRh4OK3AL1QNC9BGVimcmgGMePZkkRCv63YI/OTJztw5oegBQYNDQTob4vIKgyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349147;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:
-	 X-Flowmailer-Platform:Feedback-ID;
-	bh=n9SbmRiFrqK4awSCG96WR/h9Wk1i1YCInzHfz5RGD5w=;
-	b=cQRQWJazZfi4StPJVzj/bZYlGmfVUHfoGzYalE4dzHfQJnOgbiNYDsIXKMwgaoqyQXyv
-	 YCfILnBmeIZVqs2R2K42NoCKugiujLeY7lqnxK4kGORIYbCTlXCqBJmLX9sKxYStHvFf6
-	 EX051PehbIks+/e51I5vPT946dhNlhFOfsWr9S7xYG84KBMOb/T4HVn60wyYvB0dZ+5Y2
-	 jLVqPC4nyIkCqcbTDWTs5KyFqpixzFMRDuyDd+pxBqtYc8cpV0ZWRia0QdY1LUWjXRlqB
-	 jPD77DM/kZjSQwz0pyhKMFnrkg6CA/qwEDM9prAUpYAMXcFgdacQgzfuTAowgzKA+UQ==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=Fg/l50Z9XVHYPDKKuTQbTy+dGF9NvV5Q5Ev5lOLq9EM=;
+	b=yqHaOZWtd6sg5x1R20zSKMfL4C8BCLdOn0SBy3aTF/M/GPhOcy2Z3j/OR20HTaKo+/Gv
+	 GAtQEH7HuxOvK9urgFe+XEi3tk5kry5JB701om6DA9Sc6FvBQ1T2PUkgiK2NXOUB+00UJ
+	 InoXYZNhqZePTknjby8ZKsoddS9OfeuuhTyyTBRclUXL2zaLsJlh0lxYdxVqQmcdqtVvo
+	 Fn0qaGXQQyeuOyeAY5KsZZIk4TS5YkPQrewVPPjZjgoQLDjRK2SAqleYOxud5rQfhHgB1
+	 LD/nW2kjh+TPN4WKWj8u18zeto7Ixuz7o8Bb10skduwY1ar2SMV/0ttBskJvK89vEIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Vfp6kXQP;
-	arc=none smtp.remote-ip=185.136.65.228
-Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
+	dkim=pass header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=APvyFDP4;
+	arc=none smtp.remote-ip=185.136.64.226
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBD5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13115606A321
 	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:39:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBD5606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13115606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=Vfp6kXQP
-Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 202612151538545d3d9b0151000207df
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alessandro.zini@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=APvyFDP4
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 20261215153855c980e066d90002079d
         for <devicetree@vger.kernel.org>;
-        Tue, 15 Dec 2026 16:38:55 +0100
+        Tue, 15 Dec 2026 16:38:56 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=alessandro.zini@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=n9SbmRiFrqK4awSCG96WR/h9Wk1i1YCInzHfz5RGD5w=;
- b=Vfp6kXQPlfU2Omoqx4rR/LzYI6X6kXZ3JMWZsQ1jO8zYUiDmfiDZShanZgcQNxgk31R4/s
- Nee5smgUN7hrvW091rdWrMIixwZX8Y1KUZBV+qUbFxi01/n5LZvHrrRJh660/qGlJKi91PXF
- QXEMgeZZfBfkxWmsfyQDizETb3kqLeeS0lDnHUFTy9amlpQpw+aHtN0OzMmpPWYUA3D0aQgM
- 53Os+59buI9xK934CSV5G+bDf61n1IOR0BoqT60NduRCxhqPiVU+E6aNskHwdQpw0IaB3Ted
- t9G6pb9zFXcsxPaaGuc9DZ7iyjAFdRERohpjCBn6Ibis1qnnRs8hPhuA==;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=Fg/l50Z9XVHYPDKKuTQbTy+dGF9NvV5Q5Ev5lOLq9EM=;
+ b=APvyFDP41Cl9OFupzfKnDejRjp8DnJ0/NyAIVU4bjdcEeD5OCzeOZTrUQwHFxUvKUgozKh
+ IjZ9zjt0K2c0kpM9GqkqCElGcf7Npv0F4l4QOvQbMEC4rVOWcXAjDDC7mdYZO4U5tUrILf+0
+ v5JAvhQ+RjnNkYpEqYqAI+uZcJMy0a5SN94szRDmf1E2/npjVaLKfsRJrL582+k7dYuYhA1U
+ 5NiUnKwKXJlTAxO3ScDZQll+rL4qMEm/Ocr0+V2fCGHhBoLQ2Bd5XAVgPFwgIrDVFuP6Jscs
+ uPlAGY/H1KDHXykYIcxE5sWK2FIc+flAdwTxD2oNhOkF5WOawJJKlakA==;
 From: Alessandro Zini <alessandro.zini@siemens.com>
 To: neil.armstrong@linaro.org,
 	jesszhan0024@gmail.com
@@ -64,9 +64,11 @@ Cc: maarten.lankhorst@linux.intel.com,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alessandro Zini <alessandro.zini@siemens.com>
-Subject: [PATCH 0/2] drm/panel: simple: Add optional reset GPIO
-Date: Tue, 15 Dec 2026 16:38:38 +0100
-Message-ID: <20261215153840.352578-1-alessandro.zini@siemens.com>
+Subject: [PATCH 2/2] drm/panel: simple: Add optional reset GPIO
+Date: Tue, 15 Dec 2026 16:38:40 +0100
+Message-ID: <20261215153840.352578-3-alessandro.zini@siemens.com>
+In-Reply-To: <20261215153840.352578-1-alessandro.zini@siemens.com>
+References: <20261215153840.352578-1-alessandro.zini@siemens.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,41 +82,82 @@ Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1327013:519-21489:flowmailer
 
-panel-simple ignores reset-gpios although its bindings accept it. One
-in-tree board already describes it (GOcontroll Moduline Display, BOE
-AV101HDT-A10); with this series its reset gets driven for the first
-time. Two panels we are adding need it as well: the Goworld TFM19048B
-[1] and the Techshine TS-P0700031A [2] have a global reset input on the
-panel connector (active low), and our boards wire it to a GPIO.
+Some panels have a reset input. panel-common.yaml documents reset-gpios
+and the panel-simple bindings accept it, but the driver ignores it, so
+the pin stays wherever the bootloader left it. In-tree, the GOcontroll
+Moduline Display with the BOE AV101HDT-A10 already describes one; the
+Goworld TFM19048B and the Techshine TS-P0700031A, whose support is
+under review separately, need it too.
 
-Reset in panel-simple was tried in 2019 [3]. Sam asked which simple
-panel needs a reset pin (that one turned out to be on a bridge); Maxime
-suggested holding the panel in reset at probe and releasing it on
-prepare, like enable-gpios. Patch 2 does that. v2 [4] got no reply.
+Request the GPIO asserted and assert it again before power is removed.
+Do it in the runtime PM callbacks, next to the enable GPIO, so the
+reset state follows the panel power state. On power-up, keep reset
+asserted for 10 ms after the supply and the enable GPIO are on, then
+release it before the prepare delay: this gives the supply time to
+settle and the panel a defined minimum reset pulse. No panel
+description has reset timing yet; a panel_desc field can replace the
+constant once a panel needs another value.
 
-None of these datasheets gives reset timing, so reset is held a fixed
-10 ms after power-up, then released before delay.prepare. I can turn
-that into a panel_desc field if preferred. With hardware state readout
-[5], the reset GPIO would need the same treatment as the enable GPIO.
+Signed-off-by: Alessandro Zini <alessandro.zini@siemens.com>
+---
+ drivers/gpu/drm/panel/panel-simple.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-[1] https://lore.kernel.org/dri-devel/20261207150206.561354-1-alessandro.zini@siemens.com/
-[2] https://lore.kernel.org/dri-devel/20261204151201.515408-1-alessandro.zini@siemens.com/
-[3] https://lore.kernel.org/dri-devel/20191213181325.26228-1-miquel.raynal@bootlin.com/
-[4] https://lore.kernel.org/dri-devel/20191224142134.22902-1-miquel.raynal@bootlin.com/
-[5] https://lore.kernel.org/dri-devel/20261201092651.240295-3-maximpedraza@gmail.com/
-
-Alessandro Zini (2):
-  dt-bindings: display: simple: Mention the reset GPIO
-  drm/panel: simple: Add optional reset GPIO
-
- .../bindings/display/panel/panel-simple-dsi.yaml |  2 +-
- .../panel/panel-simple-lvds-dual-ports.yaml      |  2 +-
- .../bindings/display/panel/panel-simple.yaml     |  2 +-
- drivers/gpu/drm/panel/panel-simple.c             | 16 ++++++++++++++++
- 4 files changed, 19 insertions(+), 3 deletions(-)
-
-
-base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
+index fe93f59c1d8ee..02ec1fbf40ed0 100644
+--- a/drivers/gpu/drm/panel/panel-simple.c
++++ b/drivers/gpu/drm/panel/panel-simple.c
+@@ -43,6 +43,9 @@
+ #include <drm/drm_panel.h>
+ #include <drm/drm_of.h>
+ 
++/* Reset hold time after power-up, while no panel describes its own */
++#define PANEL_SIMPLE_RESET_MS	10
++
+ /**
+  * struct panel_desc - Describes a simple panel.
+  */
+@@ -156,6 +159,7 @@ struct panel_simple {
+ 	struct i2c_adapter *ddc;
+ 
+ 	struct gpio_desc *enable_gpio;
++	struct gpio_desc *reset_gpio;
+ 
+ 	const struct drm_edid *drm_edid;
+ 
+@@ -306,6 +310,7 @@ static int panel_simple_suspend(struct device *dev)
+ {
+ 	struct panel_simple *p = dev_get_drvdata(dev);
+ 
++	gpiod_set_value_cansleep(p->reset_gpio, 1);
+ 	gpiod_set_value_cansleep(p->enable_gpio, 0);
+ 	regulator_disable(p->supply);
+ 	p->unprepared_time = ktime_get_boottime();
+@@ -338,6 +343,11 @@ static int panel_simple_resume(struct device *dev)
+ 
+ 	gpiod_set_value_cansleep(p->enable_gpio, 1);
+ 
++	if (p->reset_gpio) {
++		msleep(PANEL_SIMPLE_RESET_MS);
++		gpiod_set_value_cansleep(p->reset_gpio, 0);
++	}
++
+ 	if (p->desc->delay.prepare)
+ 		msleep(p->desc->delay.prepare);
+ 
+@@ -669,6 +679,12 @@ static struct panel_simple *panel_simple_probe(struct device *dev)
+ 		return dev_err_cast_probe(dev, panel->enable_gpio,
+ 					  "failed to request GPIO\n");
+ 
++	panel->reset_gpio = devm_gpiod_get_optional(dev, "reset",
++						    GPIOD_OUT_HIGH);
++	if (IS_ERR(panel->reset_gpio))
++		return dev_err_cast_probe(dev, panel->reset_gpio,
++					  "failed to request reset GPIO\n");
++
+ 	err = drm_of_get_panel_orientation(dev->of_node, &panel->orientation);
+ 	if (err) {
+ 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
 -- 
 2.56.1
 
