@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374442;
-	b=rk2NLNOP6ZXt88wiCowBrtJU1jcXL2JPssXBokZ8hxfhhWy5q/uigAMjzrf/QBapycb6
-	 Oc7R0iXQKbB4kMOKTQC5CaCKXNJErOB2JSvyv5THmFK6KIwDVI99zU6PAxXDPSpFb4rf/
-	 NxlFbWxBhOxy07q4sTZXcajOsMX9culXJ+PnCKBwoKTBeeZnl1glIQpiFGgfizLcfqpLW
-	 n50kfqhnqPY/4WNMFAzseqbgCof3oGLMT7jge+9+GjDIkDc9Y+EnfihAsOAV2XCzzfSaM
-	 lfekOPs/AKCt1O8KLBsh/9wvIQ0+ZhMYQ/XFDExopDTAyD+01UYdFeOPK/Bd6WyZfCg==
+	t=1797374444;
+	b=md5CsMWHPMCtPKhq61i//RbOIHJtIDEULRqSfRVmrcAa7ZFSk0K2akd3O3GvrKSod3Vc
+	 WJKugFOMuJift/KO2eXKyvtIB0auhvjvfeMYVOZnKUTrK4UzNnevz/v6NCw0fcF7XLU3r
+	 Wnv7qaZLSzwEXKw2FSvLbY/xPS2W0O7uYEwZtG3EDCtpQMSlfkLYVxUW9tWxxT6YgMCTb
+	 QaKjsbR+4lAy/ZaEaG3KJWJ7pTkrHXmM7mtp6jCnu2zfBJ0wZjozvx3xmuXnkR40HDME9
+	 i6iAMHMd0C4fc0MfFVpW4BUriBEqKSa09kMFFKShSe4NJuCf5mo0tpEoRlo55hXp6LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374444;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hzinG0haioFkGZaZJTZ5pd/0prV4U8tf6DLDsbqio2Y=;
-	b=onnCqc/4IVJDr41V4zTNbWpW+grLKDT8L7ZtbAEFMp4R4IIpdY3kI9Wq8JYvqrRa1J+n
-	 xun7A9N4axwh4HjEeKLq8Xgxr0enetrE/UHner4po3Y8b48nMST39N6tm80VXtmsNT3y1
-	 lO80icSBXRtjk3a1bE5DSvpWUZqgC09QrTjPQe95fFzrnEt1uw4E2JbHMfg3TLmn0XxTi
-	 UmGQqmkAJqb17ycM3EjeFxg6cCTm7QLY+LRgcq3cXeo/DT60ZJy+PsWbrtfbzMG+9yU4K
-	 /M48+idz2yh1yEXn70AVmhf4SCWp6LXQ/dbzno7MFWhB9bapNXY45VwRu4Z5l4l+QoQ==
+	bh=pEHtIfeDO94++EgIxejcIjvagV3ZgSErriaPZGzPtHo=;
+	b=OhRZy2P2VAVTGmcbv+AIxw3yZBF9bkkvAYVP2cQioITFCFBNA9roRi2HbL0WPk/b+jFO
+	 jqiB1165Y2XhNZ8Szl86tODICoC8AZIfkb5hN3xvbGn94yhWJ9kvg2Zq7RA0MfQidHRq9
+	 qe504kfPk5Onsmd+nnN9YtHtiWcsmMNd1BR3vBiXYupdQtVq3HKeYpj00ifO3UCIXfH89
+	 s0SxbrYV0iSg6ayLMihvpLmwc8stJSKRj2rPYIBNHU3RlgcKLEzUG+egJ4wXZKYqZAf4s
+	 cxo1Dsp5bFRpRaYYCPaTtba/r84HWqt+V2W96mE4bphSC+37m+DVa2+J5Qj9XIOozFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FC0606A68B
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:40:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45FC0606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA67606A329
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 22:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA67606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so9886815e9.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:40:42 -0800 (PST)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1089904f8f.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 14:40:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374441; x=1797979241;
+        d=1e100.net; s=20260707; t=1797374442; x=1797979242;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hzinG0haioFkGZaZJTZ5pd/0prV4U8tf6DLDsbqio2Y=;
-        b=UYfoGQNi9npuH7Zpvrr+KRjY/eIPeYn8Nh5QDPwA9gPxrd37gPbwpagqkvjWB3gN3/
-         v9GaXNn2SS4cRm7syrmZgCe7yD4rEI+O7lVBAI7rtNltL10c8XX6s5vxoirCA41xxuSw
-         WuSK/wYlf0pr05VKh5NxK9c2qI99b5QIeMJm34B6SQu2deGpizLRA9lWuaSIWSkZeXu9
-         6CQPAQ03O4jL4x3OF8K62u760aNqLoGocSoqW+OmOgfrTd8RFViqJYQRifQw5VwPNru7
-         9B/74buFS6+9jVA9nEU8GQ1j5kB9yBE0fddHenIUPs4+otOALs3HrRroKtilbDXJ3OhM
-         J93A==
-X-Forwarded-Encrypted: i=1; AL+hErEDm2PTpFh5BgViNH9Hzxn723+cKRCrVi/UATCbCfbvpFhE56cSjF1d2yQTAQnZ83kUWliZSLadLr+1@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUtLBAH0NtQgejFvkKJPEgVVJTLt6d3z+J81KpSQwLbnh2u8IN
-	Mt0TTS3832fQNp95y4eo566Fn7PTvYmPN6I+CUcThxdnyQFv6iICpcUF
-X-Gm-Gg: AZFdTZfhITEsZQkkHLEWC69uEZle0UB1X5EbTLzL6kRzQWR1b5jdfYW4qo8mWHglHUI
-	LyFHaxlorDP83Gs6/4595XFwySMoUypu5kuUcIRapDPaY2skNxPcr8hvADXOLYVKRmWlHc3ewMi
-	OYpFEH9WrcCnOOR507R/NdGNyg3fpYRJpYUU9p+FMfxmDU2SGoObeb48HxpvfAbZzNS3Ri76JNF
-	w7+HcEn7FI4PbbbfJzmRsdMrzP5I+TpdBM2T3/fq9czhmxMPIt7rvirzizo6mQuUgBuZl3AWi+s
-	ridGVJOEsiYb/5TZ9wm8YKebgihiJbxWKpfFyjtJqDUgjC1jmQQFvkfqSLR8nc9l7ugvKGYLH+G
-	7cZFNKrzbpCirHgbinB7GXXrj9Fp3pVGEpLHGM15tmCYMRq72sREup6MW1CZW2jWW9cIgeEAwZY
-	FNBvsUpK2suQqNE2qDcIXFSUgllHkxoxhoVVe3dd9r9GR+OZ5IXDt9m/39vFTBgy7MCJ6X5P4C1
-	3j0XIWi7qz9nBIpVb9YaTrVT1yzEn3xf3Egl8fx/9UlAnVBRJPvA75P8W4ar+k24EIZeC71Pr7y
-	MsYj0XnvQhsCU+qT4j/Zpj5unLVrE1croMlGlSkzCBCoqz3xf805sUUtgem+EBw28mr/x1nIWAO
-	UWulQ2ce31AFQ9TmWR7d9Cw4c
-X-Received: by 2002:a05:600c:524d:b0:4bd:81b8:d7dd with SMTP id 5b1f17b1804b1-4bd92d30348mr13022075e9.21.1797374440707;
-        Tue, 15 Dec 2026 14:40:40 -0800 (PST)
+        bh=pEHtIfeDO94++EgIxejcIjvagV3ZgSErriaPZGzPtHo=;
+        b=h7qr00tSRnjla/qXl+rJLPLRx7+DpxCkQkcsAtvSOKgFv+0gSa6O5CvaaOe8oE5jgp
+         iuFwfGUNaXStVht7gDfh5A+S6qNQovqIpgduonZp1qc0LvA4hjhDO4+G9z3L4yDi/yt6
+         piD9vnTJGxLA+fLNmPSZqtSnWdTnoHQK6cRkbITjlGxv3yExxHY5hIeC+OLG13N1sNtT
+         m+a+el4oGgbVEd6huQc2T4IDNgBv4dQyrvOK5CV+8FAoOYJjYbFYFqsknQ0j1MnGgbkH
+         b1NIGJS93iT7SsAekTQMlT1bzux7LC9snCcChlxdwTdodi58bufMuFHqplmw3nERtGMK
+         /RVg==
+X-Forwarded-Encrypted: i=1; AL+hErEuoqjDBLZSBkwpOLBnVZBoWmxTIyZVUe/mEYyfYuyjxYtlmeTPY4OiBEdMbtHqAbKDQ43sI8je21t/@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiKG0wWCaFJe7hVCGUqaP02/M6RZA+Jwr5QcNgZ2Et2VdZjYmw
+	Ylpo/WrCIX/RFi3Lhd4ETc6NCckkFa0fgT+xkqI+sBqWlXtDtvXZdjFw
+X-Gm-Gg: AZFdTZcEYcOhXs9bZfZeAU5zSYQi8vZWlOBMzHqdqaWkTWGT/HSw/hLPhyrGsBfJNzm
+	zDWwSZydnbt0VoThSbeYug2DYzJnIa406yrdgWJ1DuVWuENGUjvNiLdhkICYpPsZ7Z1TPMDNgOu
+	OaGN7NLOgrt1ZE5xWPslMVqhvVAoSE29pxFjUmXvdl5mvgysRjVGVmCsrY/kuo0Ob1eWNYhdHxx
+	dZT14GrizYPLM0hJHDxcaSoDQwSKoasVsZhm7Pj8fF5d/ZQ/y3JDoYyJOYhtMLD3nn94wZCeLP3
+	P9kUG6qw4NU//7Q6lmxL5CVloAbyXJGUqJHx/ZyPryDr3zd5cDscRDbCgEbCP3uoG14uSviv4up
+	nU/TNZFnks7bFilhvarwYbJvNpnxp51Nwnn76nRppa8E1n9/hsR8bmtrmU0fLu1hE9lvNvo/sth
+	mf06dKOmef0AXXukHCH3uViskBpy8bmJWYeNTpchDZ0vuSQBz85M/pr+oUZwkvtzRVNDLpDvtMZ
+	/1AyZYm8/pdaCrCXJuwhPNr2xh0DwB9u9CcdHhQ3HeZi+16ZJzzHyUHLPTf3nCK6COs9ogdZ3ZH
+	Mivo+JiDIq15SERNfx5Fg1M+05KEc0LRZRf+bcLbG/Cxel/PiihegU7O6p78ngGcbNwH/ByIvpZ
+	j+/IPohN3NiqSY0+E+PldMXOtMQ==
+X-Received: by 2002:a05:6000:2310:b0:4e1:419c:c1c0 with SMTP id ffacd0b85a97d-4ea83b8465dmr470053f8f.22.1797374442208;
+        Tue, 15 Dec 2026 14:40:42 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:40 -0800 (PST)
+        Tue, 15 Dec 2026 14:40:41 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -77,9 +77,9 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-amlogic@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-mmc@vger.kernel.org
-Subject: [PATCH 3/5] mmc: meson-gx: tune the CMD delay for HS400 on the T7
-Date: Tue, 15 Dec 2026 22:40:29 +0000
-Message-ID: <20261215224031.292008-4-tanure@linux.com>
+Subject: [PATCH 4/5] mmc: meson-gx: run HS400 at 200 MHz on the T7
+Date: Tue, 15 Dec 2026 22:40:30 +0000
+Message-ID: <20261215224031.292008-5-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215224031.292008-1-tanure@linux.com>
 References: <20261215224031.292008-1-tanure@linux.com>
@@ -94,145 +94,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The next patch runs HS400 at 200 MHz. At that clock every command
-response fails its CRC check, so the eMMC is not initialised. Tune the
-CMD input delay before the data strobe, as the vendor tree does.
+HS400 needs a controller clock of twice the bus clock. From the
+1000 MHz input the integer divider gives 166 MHz, not 200 MHz. In
+HS400 only, run the first input at 800 MHz. Other modes keep the
+crystal, as their tuning needs a divider above one.
+
+On the Khadas VIM4 reads go from 172 MB/s to 184 MB/s.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/mmc/host/meson-gx-mmc.c | 81 ++++++++++++++++++++++++++-------
- 1 file changed, 64 insertions(+), 17 deletions(-)
+ drivers/mmc/host/meson-gx-mmc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index 9c5ace847586..a0655e04e028 100644
+index a0655e04e028..bccc84fbdef7 100644
 --- a/drivers/mmc/host/meson-gx-mmc.c
 +++ b/drivers/mmc/host/meson-gx-mmc.c
-@@ -63,6 +63,7 @@
+@@ -147,6 +147,7 @@ struct meson_mmc_data {
+ 	unsigned int always_on;
+ 	unsigned int adjust;
+ 	unsigned int irq_sdio_sleep;
++	unsigned long hs400_clkin0_rate;
+ 	bool has_pipeline_clk;
+ 	bool has_hs400;
+ };
+@@ -167,6 +168,8 @@ struct meson_host {
+ 	void __iomem *regs;
+ 	struct clk *mux_clk;
+ 	struct clk *mmc_clk;
++	struct clk *clkin0;
++	unsigned long clkin0_rate;
+ 	unsigned long req_rate;
+ 	bool ddr;
+ 	bool hs400;
+@@ -410,6 +413,14 @@ static int meson_mmc_clk_set(struct meson_host *host, unsigned long rate,
+ 	writel(cfg, host->regs + SD_EMMC_CFG);
+ 	host->ddr = ddr;
  
- #define SD_EMMC_DELAY1 0x4
- #define SD_EMMC_DELAY2 0x8
-+#define   DELAY2_CMD_MASK GENMASK(29, 24)
- #define SD_EMMC_V3_ADJUST 0xc
- 
- #define SD_EMMC_CALOUT 0x10
-@@ -608,6 +609,9 @@ static void meson_mmc_set_hs400(struct meson_host *host, bool enable)
- 		val &= ~INTF3_SD_INTF3;
- 	writel(val, host->regs + SD_EMMC_INTF3);
- 
-+	val = readl(host->regs + SD_EMMC_DELAY2);
-+	writel(val & ~DELAY2_CMD_MASK, host->regs + SD_EMMC_DELAY2);
-+
- 	val = readl(host->regs + SD_EMMC_CLOCK);
- 	val &= ~(CLK_CORE_PHASE_MASK | CLK_TX_DELAY_MASK(host));
- 	if (enable) {
-@@ -621,25 +625,53 @@ static void meson_mmc_set_hs400(struct meson_host *host, bool enable)
- 	host->hs400 = enable;
- }
- 
--static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
--					  struct mmc_card *card)
-+static int meson_mmc_hs400_cmd_test(struct mmc_card *card)
-+{
-+	struct mmc_command cmd = {
-+		.opcode = MMC_SEND_STATUS,
-+		.arg = card->rca << 16,
-+		.flags = MMC_RSP_R1 | MMC_CMD_AC,
-+	};
-+	int i, err;
-+
-+	for (i = 0; i < 16; i++) {
-+		err = mmc_wait_for_cmd(card->host, &cmd, 0);
-+		if (err)
-+			return err;
++	if (host->data->hs400_clkin0_rate) {
++		ret = clk_set_rate(host->clkin0, host->hs400 ?
++				   host->data->hs400_clkin0_rate :
++				   host->clkin0_rate);
++		if (ret)
++			return ret;
 +	}
 +
-+	return 0;
-+}
-+
-+static int meson_mmc_hs400_data_test(struct mmc_card *card)
- {
--	struct meson_host *host = mmc_priv(mmc);
--	unsigned int best_start = 0, best_len = 0, start = 0, len = 0, i;
- 	u8 *ext_csd;
-+	int err;
-+
-+	err = mmc_get_ext_csd(card, &ext_csd);
-+	if (!err)
-+		kfree(ext_csd);
-+
-+	return err;
-+}
-+
-+static int meson_mmc_hs400_walk(struct meson_host *host, struct mmc_card *card,
-+				unsigned int reg, u32 mask, const char *name,
-+				int (*test)(struct mmc_card *card))
-+{
-+	unsigned int best_start = 0, best_len = 0, start = 0, len = 0, i;
-+	int err = 0;
- 	u32 val;
+ 	ret = clk_set_rate(host->mmc_clk, rate);
+ 	if (ret) {
+ 		dev_err(host->dev, "Unable to set cfg_div_clk to %lu. ret=%d\n",
+@@ -474,6 +485,10 @@ static int meson_mmc_clk_init(struct meson_host *host)
+ 					     "Missing clock %s\n", name);
  
--	for (i = 0; i <= FIELD_MAX(INTF3_DS_SHT_M_MASK); i++) {
--		val = readl(host->regs + SD_EMMC_INTF3);
--		val &= ~INTF3_DS_SHT_M_MASK;
--		val |= FIELD_PREP(INTF3_DS_SHT_M_MASK, i);
--		writel(val, host->regs + SD_EMMC_INTF3);
-+	for (i = 0; i <= mask >> __ffs(mask); i++) {
-+		val = readl(host->regs + reg) & ~mask;
-+		writel(val | field_prep(mask, i), host->regs + reg);
- 
--		if (mmc_get_ext_csd(card, &ext_csd)) {
-+		err = test(card);
-+		if (err) {
- 			len = 0;
- 			continue;
- 		}
--		kfree(ext_csd);
- 
- 		if (!len)
- 			start = i;
-@@ -651,21 +683,36 @@ static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
+ 		mux_parent_names[i] = __clk_get_name(clk);
++		if (!i) {
++			host->clkin0 = clk;
++			host->clkin0_rate = clk_get_rate(clk);
++		}
  	}
  
- 	if (!best_len) {
--		dev_err(host->dev, "HS400: no data strobe shift gives good reads\n");
-+		dev_err(host->dev, "HS400: no %s delay works, last error %d\n",
-+			name, err);
- 		return -EIO;
- 	}
- 
--	val = readl(host->regs + SD_EMMC_INTF3);
--	val &= ~INTF3_DS_SHT_M_MASK;
--	val |= FIELD_PREP(INTF3_DS_SHT_M_MASK, best_start + best_len / 2);
--	writel(val, host->regs + SD_EMMC_INTF3);
-+	val = readl(host->regs + reg) & ~mask;
-+	writel(val | field_prep(mask, best_start + best_len / 2), host->regs + reg);
- 
--	dev_dbg(host->dev, "HS400 data strobe shift %u, window %u to %u\n",
-+	dev_dbg(host->dev, "HS400 %s delay %u, window %u to %u\n", name,
- 		best_start + best_len / 2, best_start, best_start + best_len - 1);
- 
- 	return 0;
- }
- 
-+static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
-+					  struct mmc_card *card)
-+{
-+	struct meson_host *host = mmc_priv(mmc);
-+	int ret;
-+
-+	ret = meson_mmc_hs400_walk(host, card, SD_EMMC_DELAY2, DELAY2_CMD_MASK,
-+				   "CMD", meson_mmc_hs400_cmd_test);
-+	if (ret)
-+		return ret;
-+
-+	return meson_mmc_hs400_walk(host, card, SD_EMMC_INTF3,
-+				    INTF3_DS_SHT_M_MASK, "strobe",
-+				    meson_mmc_hs400_data_test);
-+}
-+
- static int meson_mmc_prepare_ios_clock(struct meson_host *host,
- 				       struct mmc_ios *ios)
- {
+ 	/* create the mux */
+@@ -1505,6 +1520,7 @@ static const struct meson_mmc_data meson_t7_data = {
+ 	.always_on	= CLK_V3_ALWAYS_ON,
+ 	.adjust		= SD_EMMC_V3_ADJUST,
+ 	.irq_sdio_sleep	= CLK_V3_IRQ_SDIO_SLEEP,
++	.hs400_clkin0_rate = 800000000,
+ 	.has_pipeline_clk = true,
+ 	.has_hs400	= true,
+ };
 -- 
 2.56.1
 
