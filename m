@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370622;
-	b=WWvYN0c5BEdU05B5jviOz57LNIISw+YjbUmnWDDPtNHjtMHVfDno9exvKEFzsXZ6/bPc
-	 qoDkzL6wRwa4rfWzd4toYasnQXkX5lOBzY9f+QCvG9hLfdR/MyxdY0iEE4OBLu32yZc2f
-	 4mBLAF8ir78alRRSGJunavyAM/OpPiDfAqs7W/I9qYdzS904hWdqZHr7HznrtFFDpr4ru
-	 JITGp5wL//cn/R1FCOG0Vg8xlCYqI4QfsPUsUa/N3N763ITsZse3UseDDgqhx/V2/VMHb
-	 ucP4OYh/byL/L7hK3SJ7Ngw/yl6uUmGZZIRHTbHufnJFPg951BZBDSISBb8E7zrbpFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370622;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dQJh3V5S3TxrxWiVmrrLTMBlrCyc7WzBNfDUXx0vQV4=;
-	b=J2+7wZ9cz3ZlaWw/5I2oMScby0cMRT+FOrH89y3GEF/BUbhc+5XcA80SzknTvDsth2So
-	 pKiTQdD5bkhklhhr7s5chLzXjIUMPEWWR3xJ9ZhDCwRYzEonJ/5ibpAREW9HNuZTziRvD
-	 tOXvAFJ9AGYyqBKcZM3yEtMdUoqOkVOH3qgWVH0wydwqCgZKSPfCqy1jVg6rvqA7SLiHJ
-	 rnLBotVQxgiXxnGJNcsLOnkA3Oo+KAgU4gTaSBFSL0FG8xdZCh4qV3KZl7zpPm3pESbmp
-	 oqOja1iNbQMDE3zEFkCWYd/SGu1Q0xhnWkbtRqUlhDO4GCiTWIlnmgvEKJhjsXzMljw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNOA9B1L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797370994;
+	b=KCOi/HqN/m7dXj/x42PrIz9K15k9vXsx4EBh/E6hVLJ1dYpZQpLhKzmQJpVBR9rtnLMz
+	 HretizG8HCzWr7ITPflms4J1KtqV81Zhc4214nrzpwuuYtAUBPZYN5Xf51LuKS7sjkeEy
+	 +HJHrLDCDeLQbfAEN2Q+6txnredeGAA0a/dC69ki9+FrOX9FfM9jzxVCKQXsIZpz8TWlb
+	 AnjD2vhW8PoGae0drIRMvoqo5F6PLKAfyHZLHRwZa3rUq9uME9FcawV0dW4jet2f4f2AI
+	 /D6mEWI4TKQVQEfIC2dLaoA0gzjtqPqlLTpTLNy/Z764449O3xHXaL0+J51o6aPeLug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370994;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=;
+	b=Vo8DaF4QAEyTMbUw3i+WRtXZrN1srrQXNX/+XvDzdScGA1auycHAw95VWgfbakiO/xEV
+	 2hO9UDqEcyEzsqigw8TCFi3KmQLC1SwGHKqHefNMAaSTIDwtEFr8+m63rebmIX9JXpiIJ
+	 aQGk/AA7TMMM46RjiSR+GRRKRj1c7+ifXsNK/4VfmDcR69EM36rYjLA/PagnON892USd8
+	 wIe27S0V425fPxnIKR7Yvl5iZiSWFOZU1Ao1VS3+36Td2CzDzL1qywF4K9a4SjqceyQKu
+	 5tsfuW+xfRykvrfnCiu/3n1rJEojMoSIt6Ikv0i1YCvt+45hcGB7sANeHoOJ2sHD2Ug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9239C606A31D;
-	Tue, 15 Dec 2026 21:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45B2606A31D;
+	Tue, 15 Dec 2026 21:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNOA9B1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806621F00936;
-	Tue, 15 Dec 2026 21:37:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797370622;
-	bh=dQJh3V5S3TxrxWiVmrrLTMBlrCyc7WzBNfDUXx0vQV4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YNOA9B1L2jtR8h/ljhaiz+495FGEYvIEDuJaWBVotn8eYm7fKys1WmlKYQcB29uue
-	 Ukxp6Hvay1NYRN//37KHciUx5mw1JRAHAWC1osmkqoKUNDUGL42nDKL5pcQkKAZxr+
-	 7mxy4/rBtX0sFTRUZseJn2HD/y3Xc6U7vR9bjq0aTmp2WmC+yD5+9dFHZoSH6HFxqL
-	 HrFRu5FyJigpfJRy2yEkeuIppBSRM/gfofAV92Z6KdmDAGI3c9mVcz+9AOpZ8/J3m8
-	 XnvvWOkBopUdRFFp3A0spdrFEPavJvSxhNmdL1x48RcqxBo+YxToeLkCoInUbL40tU
-	 MHTC+AuZ+6NqQ==
-Date: Tue, 15 Dec 2026 13:37:00 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Albert Ou <aou@eecs.berkeley.edu>, Zeng Heng <zengheng@picoheart.com>,
-	Adrien Ricciardi <aricciardi@baylibre.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Catalin Marinas <catalin.marinas@arm.com>, x86@kernel.org,
-	Gong Shuai <gsh517@gmail.com>, liu.qingtao2@zte.com.cn,
-	yunhui cui <cuiyunhui@bytedance.com>,
-	linux-riscv@lists.infradead.org,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Peter Newman <peternewman@google.com>,
-	Fenghua Yu <fenghuay@nvidia.com>, guo.wenjia23@zte.com.cn,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	linux-doc@vger.kernel.org, Weiwei Li <liwei1518@gmail.com>,
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	James Morse <james.morse@arm.com>, Ben Horgan <ben.horgan@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Sunil V L <sunilvl@oss.qualcomm.com>, devicetree@vger.kernel.org,
-	Conor Dooley <conor@kernel.org>, Babu Moger <babu.moger@amd.com>,
-	Dave Martin <Dave.Martin@arm.com>, linux-kernel@vger.kernel.org,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>
-Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
- Shared Cache
-Message-ID: <ayGy/AR86stztWK5@x1>
-References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
- <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
- <179727458570.1477561.13975790814068843616.robh@kernel.org>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=H5507HHp
+ARC-Seal: i=1; a=rsa-sha256; t=1797370963; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=kCFxxtZNXO6dHCq7LRlELG7MgJqLysLGUOnwCGm4XMaVARVs2agw+xrei8WC37Iri2ruimB4D9+qRjpgQvjpFA38fmJT/6VDbUblASnBZ730gF21lRI7kKyI0beoJySNkzJpA8zwjUwtw2YHDjZ1vEZhbIa1RIUEbwMNAyNwxOo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797370963; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; 
+	b=PEX8tBWCGaoteYDrewu7Q4pSvPdz3Xzk++j0Ceezu7dp2eIr2B0L3k7FwBLgTMANnFREzJlvsuxmHJ09CRJI6oqilkWq1gEJFdS7CzmYmEQDj99NJT3jFPKydbUxiuU3KWFVIjGjF53gGwOFgUSW8Az0Lq5vve81jp0adOrCgo0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=H5507HHp88TdSBR6u5cOpyiwgdUMJ71mso+pHBnk3zgUWQt4IQpYrQd47F4L8ZpZrW6os669LWGi+AMhtF8R18NkC8wmu/VobEbCoEkICrVPNjASXbCsL4vJLf/PcdVc3aPVKMJe6sCaV/00B7+ClnJAEzTNl1YUoHJBW7FWB8E=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=4+in3mqGVu/K/FWLPUw36jvTAvnmQBMIgVnxbZfsPQQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797370962270286.3021505352307;
+	Tue, 15 Dec 2026 13:42:42 -0800 (PST)
+Message-ID: <897c85e3-c7e2-4173-b2d3-e11a8a3e245d@collabora.com>
+Date: Wed, 16 Dec 2026 00:42:36 +0300
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -89,37 +58,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179727458570.1477561.13975790814068843616.robh@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+ Ricardo Pardini <ricardo@pardini.net>, Igor Paunovic
+ <royalnet026@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+ <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+ <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <CS85QZpsSnSzhI_U2uHIiQ@sntech.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Mon, Dec 14, 2026 at 12:56:26PM -0600, Rob Herring (Arm) wrote:
+On 12/15/26 20:11, Heiko Stübner wrote:
+> Am Dienstag, 15. Dezember 2026, 15:03:50 Mitteleuropäische Normalzeit schrieb Dmitry Osipenko:
+>> On 12/15/26 15:36, Ricardo Pardini wrote:
+>>> On 21/07/2026 08:41, Igor Paunovic wrote:
+>>>> Add a shared simple-audio-card routing the receiver I2S DAI to
+>>>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+>>>> the receiver as bitclock and frame master.
+>>>
+>>> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+>>> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+>>> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+>>> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+>>> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+>>> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+>>>
+>>> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+>>>
+>>> About the cold-start issue from your v3 testing note (EIO until a
+>>> video stream has been started once): the driver sets AUDIO_ENABLE but
+>>> never resets the audio domain, while the vendor driver writes
+>>> AUDIO_SWRESETREQ right after it. Doing the same in
+>>> hdmirx_audio_setup() fixes it here: capture works right after boot
+>>> and after each replug, without any video stream. I'm sending that as
+>>> a separate fix to linux-media eventually.
+>>>
+>>> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+>>> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+>>> anything else for those? Sorry for pestering, let me know.
+>>
+>> Thanks for the testing. Feel free to send fixes.
+>>
+>> Heiko, could you please apply the device-tree patches?
 > 
-> On Fri, 11 Dec 2026 19:13:19 -0800, Drew Fustini (Tenstorrent) wrote:
-> > Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
-> > harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
-> > capacity controller, so the cache node carries the registers and lists
-> > riscv,cbqri-capacity-controller after its own compatible.
-> > 
-> > Describe the properties that CBQRI controllers have in common in
-> > riscv,cbqri.yaml for device bindings to reference. These are the reg
-> > entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
-> > 
-> > Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> > Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
-> > Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
-> > ---
-> > Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
-> > since the binding was reworked.
-> > ---
-> >  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++++++++
-> >  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 58 +++++++++++++++++
-> >  MAINTAINERS                                        |  2 +
-> >  3 files changed, 136 insertions(+)
-> > 
-> 
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> I assume the media parts got merged, right?
+> Because there (as always) was no public mention of that.
 
-Thanks! Your suggestions were very helpful.
+Media patches were merged
 
-Drew
+> Anyway, we're past -rc7 now, so I haven't yet made up my mind if I'll
+> wait till after the merge-window or do a temporary branch meanwhile.
+Ack, thanks
+
+-- 
+Best regards,
+Dmitry
