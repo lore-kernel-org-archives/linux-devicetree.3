@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332118;
-	b=b+fQ3tGZFINQOHmHVJdRXa0WWVeRHqfaD0S7ND3pop5eKqJa0/N+bBqdK+8v85DBQcqq
-	 Gk71hw610UYYyW+PJBSbQokEBeEalyx7xvo4wDmPqb/JuaNmm0lNb/JmIDglxMlR9YHlS
-	 I0/ZhozgMQl0KCjW+pRxvPJSdftoaZT8sUkTywXBTyJMCN5kbNA4L3qenWyTaYsRA6R8l
-	 7tImzN5PGvVm1v61kwLE1AT9jbcbuSH1fvc11m3QDPVLUiGCIuqzPXJ5XD0IxZS0+/8uH
-	 0Xw+Nu9GsNdM1dTQbKgoDwWMK/ps8vYjQJohBr1yE8tQOSpItt8/bwlW7QUphaF85dQ==
+	t=1797332149;
+	b=2N+lISvg6U9Ge4CtuLPsnJluezyrontJN+mzxb4UCr2fBkFForb2g6XdqBI2BMyrGBj7
+	 cJlrzcKybca4L+AFXNe5HUKj6Of+gAIkC5dKg/tc3ACwNEZsWVfQWup96c4e1Cnifd1dW
+	 A6zsKodMeBEN1cjH0VGFzHf/cbeQnBQlgMk5s0PtbHhl2K4u8RyWIROlJbcALxN8Vq2Cy
+	 KFIlL/BbT2QBC46c3wRhKWcd5SbJMkBxEw+wkrn7WekpXKNgzfNca4Q4C4i8K0m5zE+Cr
+	 Z9yDkb+XzlTX/0X/eES2N0oQHAQQaDh4kAlM1aoSVpdrgsdRVAcukvU356tOpd3R+hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ArVbXjq1meN3pT+1ukDhJ5x+1g4aXy2NbKo8MAsp7EE=;
-	b=tQXWFfttCLbbZbcxvJtBpKnIaiTh5fUcg7yJMOT0cyaqvHNYqk4bnSQmIKgjugqfcId4
-	 CZCpIBmlhlcGNrruorZG+w5AR/7YJre1a1Dj4VM/DYq+OZUe6pCtR5TpfjB5tcuqtACsG
-	 PzgwurUYMFkLcRtBZzz7XEBF1Xtqb48bwShyZfZJnJMIoBmvRhv/r3NYk/Av/wBKiaDaO
-	 vCpY4OtjedjAmbrNc53M7UNxQDoW4r1Y2S6HV2kRA98lI/Ur/NXZiQWe+FnkaVg+R9yxC
-	 UXSuHoBqMQsuspm+l136FgP2SUkc9SYx8IeNIAhR1130sws44L7mLroihpSp4nnJjqQ==
+	bh=DXrpCn6EdDznxbxhlXeKFba8qxIwLyvwO4jv1sjISkY=;
+	b=PkVhM8/onBVwZlKK60IbFn/yf9wgTXyTXHwwdL+hkIyYS8g59DglVKdHsLL3IFwemPJX
+	 QqzqVRk71WUOeytCGfebeN1ANpf6TmWu2iRcumXbaweyV10c187CioPPLVpnO0gGQMJh4
+	 Bi5T6sFJLROOwtpsxnbvslIGI5IlTn1UvniCjo6+AuJHmi1w7J/vePrebUSRQInrc3fVr
+	 lMPLfJQEswjUNucLtvXjY0Jwp3aXA63tguVLWiocXWKK05RtnF4lsjSJFAbWmP9mjHlgJ
+	 fIUB5k8BzmeRfjmg8wpEy3gfuVpaBfvKOYppHKWVHtzV0j5IvdrCJegobJx0w5dNkPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCA6TZk9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbLRD0jO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880CC606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41469606A32E
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCA6TZk9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C33B1F00936;
-	Tue, 15 Dec 2026 10:55:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbLRD0jO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38B61F00936;
+	Tue, 15 Dec 2026 10:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332118;
-	bh=ArVbXjq1meN3pT+1ukDhJ5x+1g4aXy2NbKo8MAsp7EE=;
+	s=k20260515; t=1797332149;
+	bh=DXrpCn6EdDznxbxhlXeKFba8qxIwLyvwO4jv1sjISkY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hCA6TZk9Lh7t8nYDKbinjBYjwyMBERFN49Nnw3FuU/6FCFBUxyxsrL9LhduUUxCrI
-	 vqzhWUdcketepb8/G3xiZRoJK2XfsE5u2JRwnJjIQdEeTPlqdd3spjgrAk8j5rlITh
-	 aCyYluj7ArdO5xeYCweub9r/H2Aodv1bXo/+sDXi8GNT+bJ0bnUZHXy9MShoLCzx/q
-	 C96vSY9NHDRpzKSIIeAqK57+TeYl0cOhhDN67axp/iD68sUj6Y6NXPYBvbtVh2FPfR
-	 XfEVCxpKkZcQxyHwkv4UVCoGw4zgdLx2jMlfAdIVUkHZvguWtzLDbKLAOBYL99zbvx
-	 o9RbtnpVGboOQ==
-Message-ID: <sashiko-outbox-270433@kernel.org>
+	b=LbLRD0jOTZbBf5J/WXlM7GMQuEBqZdhjAnjsHC76cl6SI0Fvh0l8vFua9Ewbo1aYt
+	 /tDY2Peg4HocWdIxo82urgspMt6+L9izcX/kq/ZWp/pnPIL5UlKVxZ0S8PZuFnfYXH
+	 TlCFO6QmEM5EfVe1HRw8WEWcBnCcZCBjqU/Q9iI53gg16W69M/0lknC/qLhCYHPerx
+	 +r6PDf+ztGCu2c8Y+jy9P0bif6AlORzJv4dpoP7La7P8+tcGSqTBV6YsSPrSNmYTlF
+	 ehc0SEwD5cZejqEaCaUjmofVlXZZ21JebeyLOmbD00WN/TG0linCaNT5AMbXjD2v8r
+	 5Y2MPAHRZLIJg==
+Message-ID: <sashiko-outbox-270434@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/15] accel: rocket: Keep the IOMMU domain attached
- across jobs
+Subject: Re: [PATCH 10/15] accel: rocket: Do not kick the RK3568 NPU clock
+ to 1 GHz at probe
 Reply-To: sashiko-reviews@lists.linux.dev
 To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215104332.1959585-6-midgy971@gmail.com>
+In-Reply-To: <20261215104332.1959585-11-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-6-midgy971@gmail.com>
+ <20261215104332.1959585-11-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,203 +61,175 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:55:17 +0000
+Date: Tue, 15 Dec 2026 10:55:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Critical] accel/rocket: UAF and ABA reuse on unreferenced
-  core->attached_domain
-- [High] accel/rocket: stale core->attached_domain on
-  iommu_attach_group() error
-- [Medium] accel/rocket: rocket_core_fini() detaches IOMMU while job/IRQ
-  active
-- [Medium] accel/rocket: redundant rk_iommu handshakes after runtime
-  autosuspend
-- [Medium] accel/rocket: idle attached cores cause IRQ-off IOTLB zaps on
-  BO unmap
-- [Low] accel/rocket: unused rocket_drv.h include added to rocket_core.c
+- [High] accel/rocket: missing Signed-off-by trailer for Co-developed-by
+  co-author
+- [Medium] arm64: dts: rockchip: rk356x assigned-clocks sets CLK_NPU to
+  600 MHz
+- [Low] accel/rocket: unsafe rk3568_noc_init() left in earlier commits
+  of series
+- [Low] accel/rocket: orphaned noc_init kernel-doc line corrupts
+  dma_bits doc
+- [Low] accel/rocket: missing kernel-doc entry for pc_data_amount_scale
+- [Low] accel/rocket: unused of_clk.h include and rocket_core forward
+  decl
 --
 
-commit 088faea7453dcf810d3a2d2c2c61f75702f5f3c3
+commit 9adffb78701f63dd8c0f1fb3a207b0e7abe29036
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Keep the IOMMU domain attached across jobs
-
-This patch caches the currently attached IOMMU domain on each rocket_core
-so consecutive jobs in the same VM reuse it instead of detaching and
-re-attaching per job, detaching only on domain switch, core reset, or core
-teardown.
-
-> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/ro=
-cket_core.c
-> index 336354524ab36..c8cbb96e06741 100644
-> --- a/drivers/accel/rocket/rocket_core.c
-> +++ b/drivers/accel/rocket/rocket_core.c
-> @@ -13,6 +13,7 @@
->  #include <linux/reset.h>
-> =20
->  #include "rocket_core.h"
-> +#include "rocket_drv.h"
->  #include "rocket_job.h"
-
-[Severity: Low]
-Is rocket_drv.h used in this file?  None of its declarations are
-referenced in rocket_core.c, unless rocket_core_fini() is updated to drop a
-rocket_vm reference as noted below.
-
-> @@ -116,9 +117,19 @@ void rocket_core_fini(struct rocket_core *core)
->  {
->  	pm_runtime_dont_use_autosuspend(core->dev);
->  	pm_runtime_disable(core->dev);
-> +
-> +	/*
-> +	 * Stop the scheduler before tearing down the IOMMU so an in-flight
-> +	 * job can no longer touch the (about to be detached) domain.
-> +	 */
-> +	rocket_job_fini(core);
-> +
-> +	if (core->attached_domain) {
-> +		iommu_detach_group(NULL, core->iommu_group);
-> +		core->attached_domain =3D NULL;
-> +	}
->  	iommu_group_put(core->iommu_group);
->  	core->iommu_group =3D NULL;
-> -	rocket_job_fini(core);
->  }
+> accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+>
+> The RK3568 support started the NPU by asking SCMI for 600 MHz and then
+> 1 GHz at probe. Drop that callback and leave the rate to the device
+> tree (assigned-clocks), and later to devfreq with an OPP table, as on
+> the other SoCs.
+>
+> - 1 GHz is above what the vendor runs this NPU at: its rk356x OPP
+>   table has the 1 GHz entry disabled, and in TF-A every rate from
+>   600 MHz up comes from the NPU PVTPLL ring, whose length is trimmed
+>   per chip from OTP. Requesting it unconditionally, at whatever
+>   voltage vdd_npu happens to be at, is not safe.
+> - It is not needed to reach the NPU: with the PC_DATA_AMOUNT fix the
+>   NPU runs jobs correctly at the 200 MHz assigned in the device tree,
+>   with the power domain doing the power-up and NoC de-idle.
 
 [Severity: Medium]
-Can rocket_core_fini() detach the IOMMU while a job and its IRQ are still
-active?
+Does the RK3568 NPU actually run at 200 MHz with the current device tree?
+Earlier in this series, commit "arm64: dts: rockchip: rk356x: Add the NPU
+and" assigns a second clock rate right after the 200 MHz SCMI entry:
 
-rocket_job_fini() only stops the scheduler workqueues and reset work; it
-does not abort core->in_flight_job, reset the core, or synchronize the
-devm-managed core->irq.  On a platform unbind with a job in flight,
-iommu_detach_group() can disable paging mid-DMA or stall-timeout rk_iommu.
+arch/arm64/boot/dts/rockchip/rk356x-base.dtsi:rknn_core_0 {
+	assigned-clocks =3D <&scmi_clk SCMI_CLK_NPU>, <&cru CLK_NPU>;
+	assigned-clock-rates =3D <200000000>, <600000000>;
+}
 
-A concurrent rocket_job_handle_irq() can also submit the next task of a
-multi-task job after detach, or call pm_runtime_put_autosuspend() after
-pm_runtime_disable() has already run.
+During platform_probe(), of_clk_set_defaults() applies both entries in
+order before dev_pm_domain_attach() and rocket_probe().  In
+drivers/clk/rockchip/clk-rk3568.c, CLK_NPU and CLK_NPU_PRE_NDFT carry
+CLK_SET_RATE_PARENT and propagate to writable CLK_NPU_SRC (which feeds
+ACLK_NPU_PRE and ACLK_NPU), so the second entry rewrites RK3568_CLKSEL_CON(=
+7)
+to 600 MHz without vdd_npu voltage scaling while TF-A SCMI still tracks
+200 MHz.  This risks instability on boards whose boot voltage cannot support
+600 MHz; dropping the CRU CLK_NPU assignment (matching rk3588-base.dtsi)
+would leave the rate at 200 MHz.
 
-Masking interrupts, synchronizing core->irq, clearing core->in_flight_job
-under core->job_lock, and resetting the core before detaching the IOMMU
-and disabling runtime PM would avoid these races.
+> - In this tree the rate set at probe does not last anyway: the core
+>   goes back to its boot rate at every runtime suspend.
+>
+> This removes the noc_init hook from rocket_soc_data again, as RK3568
+> was its only user.
 
-> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/ro=
-cket_core.h
-> index db5f9a8a038a4..5a600bec2a64c 100644
-> --- a/drivers/accel/rocket/rocket_core.h
-> +++ b/drivers/accel/rocket/rocket_core.h
-> @@ -68,6 +68,7 @@ struct rocket_core {
->  	struct reset_control_bulk_data resets[2];
-> =20
->  	struct iommu_group *iommu_group;
-> +	struct iommu_domain *attached_domain;
+[Severity: Low]
+Can noc_init and rk3568_noc_init() be dropped directly from commit "accel:
+rocket: Add RK3568 SoC support" instead of removing them in a later patch?
+Because commit "arm64: dts: rockchip: rk3568-rock-3b: Enable the" enables
+rknn_core_0 before this commit, intermediate points in the series still kick
+the NPU clock to 1 GHz without voltage scaling at probe, making git bisect
+unsafe on RK3568 hardware.  Ordering commit "accel: rocket: Count the RK3568
+command stream in single entries" before enabling the DT node would also ke=
+ep
+each commit self-contained.
 
-[Severity: Critical]
-Does storing a raw iommu_domain pointer here cause a use-after-free when a
-client closes its file descriptor?
+> Originally-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
 
-vm->domain is owned by the kref-counted struct rocket_vm and freed by
-rocket_vm_destroy() -> iommu_domain_free() once the file, its BOs, and its
-jobs drop their references.  With per-job detach removed, closing the fd
-after a job completes frees rk_domain and its page tables while
-core->iommu_group is still attached, tripping
-WARN_ON(!list_empty(&rk_domain->iommus)) in rk_iommu_domain_free().
-
-A subsequent pm_runtime_resume_and_get() -> rk_iommu_resume() ->
-rk_iommu_enable() then dereferences the freed rk_domain->dt_dma, and the
-next iommu_detach_group() corrupts freed slab memory in
-rk_iommu_identity_attach().  Comparing raw pointers is also vulnerable to
-ABA reuse if a new client allocates rk_domain at the same address, causing
-rocket_job_run() to skip re-attaching.
-
-Holding a kref-counted struct rocket_vm * reference on rocket_core across
-the attached window and calling rocket_vm_put() after iommu_detach_group()
-would keep the domain alive.
-
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 10ed897254bf4..ccd46ad59bb91 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
+[Severity: High]
+Every Co-developed-by: trailer must be immediately followed by a matching
+Signed-off-by: from that co-author per
+Documentation/process/submitting-patches.rst.  Missing Jiaxing Hu's
+Signed-off-by: violates the DCO rules and triggers checkpatch BAD_SIGN_OFF
+errors.  In addition, Originally-by: is not a standard kernel trailer tag.
 
 [ ... ]
 
-> @@ -349,9 +350,22 @@ static struct dma_fence *rocket_job_run(struct drm_s=
-ched_job *sched_job)
->  	if (ret < 0)
->  		goto err_put_fences;
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/ro=
+cket_core.h
+> index f3062ae0af080..d154ac2713505 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -18,13 +18,11 @@ struct rocket_core;
+>   * struct rocket_soc_data - per-SoC configuration data
+>   * @num_cores: Number of NPU cores in this SoC.
+>   * @dma_bits: Physical address width reachable by the NPU's AXI master.
+> - * @noc_init: Optional callback to bring up the NPU before it is reachab=
+le.
+>   *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
+>   */
+
+[Severity: Low]
+Does removing only the first line of @noc_init leave its continuation line
+attached to @dma_bits?  Generated kernel-doc now describes dma_bits as
+starting the RK3568 PVTPLL compute clock via SCMI.
+
+>  struct rocket_soc_data {
+>  	unsigned int num_cores;
+>  	unsigned int dma_bits;
+> -	int (*noc_init)(struct rocket_core *core);
+>  	/*
+>  	 * PC_DATA_AMOUNT counts the command stream in units of this many
+>  	 * 64-bit register commands: 2 on RK3588/RK3576, 1 on RK3568.
+
+[Severity: Low]
+Is pc_data_amount_scale missing a @pc_data_amount_scale: entry in the
+struct rocket_soc_data kernel-doc block?  Because the struct has a /**
+comment, scripts/kernel-doc under W=3D1 warns that pc_data_amount_scale is =
+not
+described.
+
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/roc=
+ket_drv.c
+> index 9f567082c6dc2..250f4225e8578 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
+> @@ -253,32 +253,9 @@ static void rocket_remove(struct platform_device *pd=
+ev)
+>  	}
+>  }
 > =20
-> -	ret =3D iommu_attach_group(job->vm->domain, core->iommu_group);
-> -	if (ret < 0)
-> -		goto err_put_pm;
-> +	/*
-> +	 * Attach the job's IOMMU domain only when it differs from the one
-> +	 * already attached. Re-attaching per job toggles the rk_iommu
-> +	 * stall/reset handshake on an idle NPU MMU, which is slow and
-> +	 * noisy; keep the domain attached across jobs instead.
-> +	 */
-> +	if (core->attached_domain !=3D job->vm->domain) {
-> +		if (core->attached_domain)
-> +			iommu_detach_group(NULL, core->iommu_group);
-> +
-> +		ret =3D iommu_attach_group(job->vm->domain, core->iommu_group);
-> +		if (ret < 0)
-> +			goto err_put_pm;
+> -/*
+> - * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
+> - * with a real rate change (an intermediate rate defeats the clock
+> - * framework's unchanged-rate shortcut).  Powering on and de-idling the =
+NPU
+> - * NoC are handled by the power domain (genpd) before the NPU is accesse=
+d.
+> - */
+> -static int rk3568_noc_init(struct rocket_core *core)
+> -{
+> -	struct clk *npu_clk;
+> -
+> -	npu_clk =3D of_clk_get_by_name(core->dev->of_node, "npu");
+> -	if (IS_ERR(npu_clk))
+> -		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
+> -				     "failed to get the NPU SCMI clock\n");
+> -
+> -	clk_set_rate(npu_clk, 600000000UL);
+> -	clk_set_rate(npu_clk, 1000000000UL);
+> -	clk_put(npu_clk);
+> -
+> -	return 0;
+> -}
+> -
+>  static const struct rocket_soc_data rk3568_soc_data =3D {
+>  	.num_cores =3D 1,
+>  	.dma_bits =3D 32,
+> -	.noc_init =3D rk3568_noc_init,
+>  	.pc_data_amount_scale =3D 1,
+>  };
 
-[Severity: High]
-Does this leave core->attached_domain stale if iommu_attach_group() fails?
-
-iommu_detach_group() switches the group to rk_identity_domain with paging
-disabled, and a failed iommu_attach_group() does not re-attach the old
-domain.  Because core->attached_domain still holds the old domain on
-err_put_pm, a later job for that domain skips iommu_attach_group() and
-runs DMA with IOMMU paging disabled.
-
-Clearing core->attached_domain to NULL immediately after
-iommu_detach_group() keeps the cached state in sync.
-
-> +
-> +		core->attached_domain =3D job->vm->domain;
-> +	}
-
-[Severity: Medium]
-Can switching domains after pm_runtime_resume_and_get() trigger redundant
-rk_iommu handshakes after autosuspend?
-
-Because core->dev is linked to iommu->dev via DL_FLAG_PM_RUNTIME, resuming
-an autosuspended core for a different client first runs rk_iommu_resume()
--> rk_iommu_enable() for the stale attached domain.  The domain switch
-then runs rk_iommu_disable() on detach followed by a second
-rk_iommu_enable() for the new domain.
-
-Since rk_iommu_identity_attach() and rk_iommu_attach_device() only touch
-hardware when the IOMMU is runtime-active, switching domains before
-pm_runtime_resume_and_get() (or detaching on runtime suspend) avoids the
-two extra handshakes.
-
-> @@ -388,7 +402,6 @@ static void rocket_job_handle_irq(struct rocket_core =
-*core)
->  				return;
->  			}
-> =20
-> -			iommu_detach_group(NULL, core->iommu_group);
->  			dma_fence_signal(core->in_flight_job->done_fence);
->  			pm_runtime_put_autosuspend(core->dev);
->  			core->in_flight_job =3D NULL;
-
-[Severity: Medium]
-Does keeping idle cores attached during the 50 ms autosuspend window
-regress BO unmap latency and IRQ-off time?
-
-While an idle core stays linked in rk_domain->iommus and runtime-active,
-rocket_gem_bo_free() -> iommu_unmap() runs rk_iommu_zap_iova() with local
-IRQs disabled, writing RK_MMU_ZAP_ONE_LINE once per 4-KiB page per MMU
-bank (up to 4096 MMIO writes per 4 MiB chunk on RK3588).
-
-BO creation in rocket_ioctl_create_bo() similarly zaps all attached active
-idle cores under dt_lock and iommus_lock.
+[Severity: Low]
+Are #include <linux/of_clk.h> in drivers/accel/rocket/rocket_drv.c and the
+forward declaration struct rocket_core; in drivers/accel/rocket/rocket_core=
+.h
+still needed?  With rk3568_noc_init() and noc_init removed, neither has any
+remaining users.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
-585-1-midgy971@gmail.com?part=3D5
+585-1-midgy971@gmail.com?part=3D10
