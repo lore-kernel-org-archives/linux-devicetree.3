@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298248;
-	b=GZWQhvjiYTnJQGWVfW4+35KWTtp1rNRO9CK4E1LJXCmFfnrTDb6DfEykRbrFyNurLAOA
-	 wh49esZIWd4DB406jhwfakjJotr+yXOfABvsV65dZqpVtlD+3nTsRlRSo82ALi8ltrSoF
-	 DBtjBQj8HWdy1h05UVXoj4kcT4yv5hReGQm0g0+NOvJa8Dk5vSvRUmEk1HG/iaFe9Xxpm
-	 6h/gJo7JvrrldXDXeQKs9NJKq0eccHQZWGM82REtpoDsprxcqM31/wQV7EBbpviwhalnX
-	 OZsrsMDqsp3fvgzGRiQ4yfrmx1i/r6QmmiMiK+SOQ8BLJOtwpEQwedlHhqHzTuAJcNQ==
+	t=1797299979;
+	b=BeBtPjkPz/jfPu69JbG8PA4b9gazQZCeniDjOmxd+dyhRJlbOug674W5VE+ijN8XC3th
+	 aGqBf5fdHiZ1Ir9toXGJJEt4Em/nMC7gROkp0iAiR7bdmzfMV5v/qbNLLp820bmqlbg9c
+	 6nWMsVX7GNVdXvVF5LrbSmJA2KjntGpV8fxIQ21FTSF1IrSEBA4Lyv4UdR5rFkWxU5cYp
+	 ZVMdwEquBXp4f3Tus1mHjQ/ocpeBL7mAflmHRewHoiTd89IaKPz1vz9hiuwGXgYITs+Lr
+	 b9kMg22wZx4DxQZp9YxJFajQRoQyQS5kTRMfmZAv1JWTQ0AAg01g8wJPlH1eEx4vgfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797299979;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=z2ukyRPy+IJPPxWxHG+JqAZN0V/IQUAfuuVyvgiXGfw=;
-	b=4TSF06sDC8rM1EEBxpWutdlfqOepU7g9zzF34REmqPxn6rgs1hZb3ZEnq0wOhdkt22MT
-	 VAFZJ7u4DEnrVSAdInGLzVjdUXFkso/kMPNysYuwfprQsL5GxzMQ3c3mjYdbFPDHTP2im
-	 JHJMcyq5BBYRRin4XaVTyDf6EU0cWwdSB2T4+ue9QJtKf4bTiP07g5xFnfK7rboPw08wF
-	 jE181u4nGEASkLxU5/7601RxFCaEf7hIVCY38oEK1h/fDPw7r0TuMNjA6f82AvesIn55h
-	 BDt2lKaWP609I4YlA6M2OeMkgYD7EMISGEuaJAN3m9WC9l7RFxZSjoHXEVv0GNA3HpQ==
+	bh=UzZOO8hlqBHkz1iCPtb04wrIu91ChsZ8YOOsa0sfZVA=;
+	b=bIinixiUoT3w2jBI6/lDO4se1lUxkj9cpYMAud4drUD4X0pBCYUvzHBfo3pv2+sbp2Yz
+	 TxgbRt8ibcWHaCeGy5x0P3YATaEsNOEGOqgi2NAxSmfbs58kj9+TgaYSck8vUwpjZaEuM
+	 i/F3ecmdwIoGHJekHgHAUFYILUiGun4I59Z/H2iAI/Wxw7O3XSs8H8478xi8Rd22Tquc9
+	 6yDEKM9hr8g0/evCutty3/yH2TYB89Nckf7XN+RDmFcrEEy+UjAUVOz+7CPCByxpWyu6D
+	 hw8FBV56cdl5dbqC2lHFnD8YxwJLJDUDc+JU/Wl8yzmcK5YemP7P7brIRXH3S/vuVrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ8UEwPj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXnA7HTD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E93606A31D;
-	Tue, 15 Dec 2026 01:30:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9882F606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 01:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJ8UEwPj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C16B1F00936;
-	Tue, 15 Dec 2026 01:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXnA7HTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EAD41F00936;
+	Tue, 15 Dec 2026 01:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298248;
-	bh=z2ukyRPy+IJPPxWxHG+JqAZN0V/IQUAfuuVyvgiXGfw=;
+	s=k20260515; t=1797299979;
+	bh=UzZOO8hlqBHkz1iCPtb04wrIu91ChsZ8YOOsa0sfZVA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LJ8UEwPjQlXJpz2r9akVB0az+VOV1B9OZRZuRbMhW4fT3a6aM7ca6MaXBumOmZmBo
-	 ABoPs7JOhKevgD6u7oa+F3roUpA5WDhcY929iCDm4m7P+RZHg1+OwSWaeG+3Pl5P3l
-	 vU3CSzzC7m8oOYpyV2vSPqG/j1ESoRBfB6o0BLhPVY2zT8OylnqEQzg+SW8mLf6kSY
-	 xY6mPaYJf/CnMaUh4dyJvfrQ9r9Cj1GHcQe7PGgqc4u2tipXCK2a/0bZrnuqW386fN
-	 UpfdJ/BH2ymPqOJS6qrKGnc2vpiAU5yiyzXIzpYKEd0BUsbe0W1AMZ8qj/cYnaLluM
-	 bXrYFY5riR61A==
-Message-ID: <sashiko-outbox-269782@kernel.org>
+	b=hXnA7HTDsyuOnG+Ni/lx7ZdnBjwSEqP4taTec/RFjOARnym3s01eJhZ4QtfDND3LP
+	 dt65M6E3nFOOUro6463fNG9XcpoMsatW/nCCKzuS45dBEuUp+TnCQg21wwgsBkqbD+
+	 mtefiMDIsvS7iWpBoUxgWXcRh1kAZ9PBTxS6f2jp13+l06ouOF+CAj9lvfs1TtsK3u
+	 Dg8uidb9bnVcmZYKXxiocQNfNBsEF4K8/ACtpm6RTTJCgUPSBCx0t3eMWJTaaoy15+
+	 O8FCMzDtXQZ+wwX5u7jSQyWo8VS/TC5TkjADiSJmsMV/9TCRoTffvB/7FnV4D2+FHf
+	 q39PTGTSxdouw==
+Message-ID: <sashiko-outbox-269806@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: nau8310: Add support for NAU83G10VGT
+Subject: Re: [PATCH net-next 1/2] dt-bindings: net: airoha,en8811h: add
+ AN8811HB and airoha,surge-5r
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neo Chang" <YLCHANG2@nuvoton.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215012157.3453280-3-YLCHANG2@nuvoton.com>
-References: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
- <20261215012157.3453280-3-YLCHANG2@nuvoton.com>
+To: "Weiting Lee" <weiting.lee@airoha.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214015912.4000720-2-weiting.lee@airoha.com>
+References: <20261214015912.4000720-1-weiting.lee@airoha.com>
+ <20261214015912.4000720-2-weiting.lee@airoha.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,72 +61,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:30:47 +0000
+Date: Tue, 15 Dec 2026 01:59:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: nau8310: ADC OSR 128 on NAU83G10VGT breaks 64/96 kHz
-  hw_params
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: net: deprecated pnswap properties allowed on
+  AN8811HB
+- [Low] dt-bindings: net: AN8811HB example reg =3D <2> contradicts 8-15
+  range
 --
 
-commit 0fc21b8869add2b24e13ca621ad56dcab06a2338
-Author: Neo Chang <YLCHANG2@nuvoton.com>
+commit 947807b5af6ed5d1642dc8ae7394bb7aa7dbed48
+Author: Weiting Lee <weiting.lee@airoha.com>
 
-ASoC: nau8310: Add support for NAU83G10VGT
+dt-bindings: net: airoha,en8811h: add AN8811HB and airoha,surge-5r
 
-This commit adds support for the NAU83G10VGT revision (0xe2) by
-introducing per-revision configuration structs selected via silicon ID
-during probe and setting ACPI driver_data.
+This commit adds the AN8811HB compatible string to the Airoha EN8811H
+PHY binding, documents the optional airoha,surge-5r property restricted
+to AN8811HB, and adds an example node.
 
-> diff --git a/sound/soc/codecs/nau8310.c b/sound/soc/codecs/nau8310.c
-> index acea39717fd68..e65e888184f26 100644
-> --- a/sound/soc/codecs/nau8310.c
-> +++ b/sound/soc/codecs/nau8310.c
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml b/=
+Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> index 0de6e9284fbc4..e5ecca0a8e6e3 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> @@ -17,11 +17,21 @@ description:
+>  allOf:
+>    - $ref: ethernet-phy.yaml#
+>    - $ref: /schemas/phy/phy-common-props.yaml#
+> +  - if:
+> +      not:
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              const: ethernet-phy-idc0ff.04a0
+> +    then:
+> +      properties:
+> +        airoha,surge-5r: false
+> =20
+>  properties:
+>    compatible:
+>      enum:
+>        - ethernet-phy-id03a2.a411
+> +      - ethernet-phy-idc0ff.04a0
+
+[Severity: Low]
+Should the allOf conditional also disallow the deprecated
+airoha,pnswap-rx and airoha,pnswap-tx properties for
+ethernet-phy-idc0ff.04a0?
+
+In drivers/net/phy/air_en8811h.c, an8811hb_config_serdes_polarity() only
+reads rx-polarity and tx-polarity, while airoha,pnswap-rx and
+airoha,pnswap-tx are only parsed by en8811h_config_serdes_polarity().
+
+Because deprecated: true does not reject properties during dtbs_check, an
+AN8811HB node specifying them validates cleanly while the driver silently
+ignores them and leaves SerDes polarity unconfigured.  An else branch
+setting both properties to false would prevent this.
 
 [ ... ]
 
-> @@ -1980,11 +1975,41 @@ static int nau8310_read_device_properties(struct =
-nau8310 *nau8310)
->  	return 0;
->  }
-> =20
-> +/*
-> + * vbat_ctrl configuration by silicon revision:
-> + * G10 / G10VGT: Peak Current 4A, Low Voltage 2.8V
-> + * G20: Peak Current 1A, Low Voltage 3.6V
-> + */
-> +static const struct nau8310_chip_cfg nau8310_cfg =3D {
-> +	.boost =3D true,
-> +	.adc_osr =3D NAU8310_ADC_SYNC_DOWN_64,
-> +	.seg_thld =3D 0x00bf,
-> +	.temp_comp_ctrl =3D 0x7d00,
-> +	.vbat_ctrl =3D (0x11 << NAU8310_VBAT_PCL_SFT) | (0xf << NAU8310_VBAT_TH=
-D_SFT),
-> +};
-> +
-> +static const struct nau8310_chip_cfg nau8310vgt_cfg =3D {
-> +	.boost =3D true,
-> +	.adc_osr =3D NAU8310_ADC_SYNC_DOWN_128,
-> +	.seg_thld =3D 0x017f,
-> +	.temp_comp_ctrl =3D 0x7545,
-> +	.vbat_ctrl =3D (0x11 << NAU8310_VBAT_PCL_SFT) | (0xf << NAU8310_VBAT_TH=
-D_SFT),
-> +};
+> @@ -62,4 +77,9 @@ examples:
+>              reg =3D <1>;
+>              rx-polarity =3D <PHY_POL_INVERT>;
+>          };
+> +        ethernet-phy@2 {
+> +            compatible =3D "ethernet-phy-idc0ff.04a0";
+> +            reg =3D <2>;
+> +            airoha,surge-5r;
+> +        };
 
-[Severity: Medium]
-Does setting adc_osr to NAU8310_ADC_SYNC_DOWN_128 break 64 kHz and
-96 kHz streams on NAU83G10VGT?
+[Severity: Low]
+Is reg =3D <2> valid for the AN8811HB example?
 
-nau8310_dai advertises rates up to 96 kHz for both playback and capture.
-During nau8310_hw_params() -> nau8310_clock_config(), nau8310_osr_apply()
-unconditionally checks the ADC OSR in nau8310_clock_check(), even for
-playback-only streams.
+In drivers/net/phy/air_en8811h.c, an8811hb_probe() documents that the
+AN8811HB PHY address is hardware-strapped to 8-15 and creates the
+companion PBUS device at phydev->mdio.addr + EN8811H_PBUS_ADDR_OFFS (+8).
 
-With OSR 128, 64 kHz (8.192 MHz) and 96 kHz (12.288 MHz) exceed
-CLK_DA_AD_MAX (6.144 MHz), causing nau8310_hw_params() to fail with
--EINVAL after nau8310_clock_process() has already updated the clock
-registers.
+Leaving reg unconstrained for ethernet-phy-idc0ff.04a0 also allows
+addresses 24-31, where the PBUS address exceeds 31 and causes
+mdio_device_create() to fail during probe.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215012157.3453=
-280-1-YLCHANG2@nuvoton.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214015912.4000=
+720-1-weiting.lee@airoha.com?part=3D1
