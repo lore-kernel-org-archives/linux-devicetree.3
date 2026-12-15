@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357266;
-	b=Y9SpCeb2oRBmSZydY5zma4wxXNWpAHxod8jRLhEMWcU8sX8PngGwyiAdcopNHtlnxA0e
-	 /EFpcQyrk9Mlgfpg3zPYuRc1MGBCXY8HsWfD8WWpxth0oKRGGimiCY17MQ6aMgAoEQ+l4
-	 kkfBQEzgwSCA/p2aKEnqXZt00V5+7nnC+oytZgjivxEBBR6ukc5FgB37Ng+6qWudkkx9Y
-	 SXGFz0/BHLO8d1ElU1Fv1I8Ncvyb71R2iEOWrmzuN/nAuJb06UAKlVN+IQvciFETwHIux
-	 bQCXV1GCmGN4GzbMJ/xuCclsbb5xY2KU5kvMFi/2+8t+HnSoC4pmYxerQV8kvQikH8w==
+	t=1797357337;
+	b=hV9EMXH1Rsd+0s1HK+MrF8M7Xh4jY6v4QVfu3dDq8SYDSFPhOzOGSxm6lVdXjKXAbgO0
+	 Iyp6A7G/85zWZyWNdErDBLCqIihBZVg6qpQ1wRASwJMgIX9gH7qtkrlfEJ9k8tqPcANjJ
+	 eCmPYcOMTGjQKfdkjfWZo/gpNiPUcI4uzxVhyXPsLy7T84nSsl2KZg3mX+tevVTlJExVN
+	 hytnET6810TNngZrKwt4K7jMhL7ql2yQ4MO6NnlhWI2IyADbiv2USdVUK1WsXaeRgZvGq
+	 ypaKire+uM62wDyvZwCZsH9m09h7P3651TEzdH7U29nYC0ie0LBCwgrMjTUzT5jVJEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357266;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nulWPHen/ee3gQ0rqsF0dNNTZ40E7fYtfhk7KvG+jKA=;
-	b=p9nmpQR2TiMDSGsz2Ykbw+rMt7fkw2pb43I5q7hLQtv84n+c8ViYLDX8kgGMWisGsqG7
-	 EbDN2OmXg6qiR5DxT9l6munVOsGDliLlcIte4862eHjDyU8ZrADgkCJfGgxuPl9doc/5v
-	 t2UiCT5hcbt9df/4T/oaTajpLQCj7qGJEJa4HaL1j2xmY9bC6yoWEi1Woxf5rYpAmRi60
-	 AgyV72pyIYZwdOKW8F88T3ZuhRKQHy/CoC6Qpl3+z/VVijgFrCKIOkIQGCwNc9KSD0C7c
-	 dlCuA/YsEDGYWcOLXlz2G17FjgENmlqoEEyEvQFOmk3/HO7qh5o1gMzf4n1ojmxx9qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357337;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aLaqtzZ+g2SsZqAbXp3wupYiVcRzjPtnriBy/cZ5K/0=;
+	b=L2TZ/qpkXdUf0C2je2iZ3NO9ysvbYaagMdnnp+mDst96GiNFhmSqSL1huB6G8dZfaTKu
+	 iKMyNvALNFxwf4gT4qXN/I7a/+WuD733eyQQ2408EA7s5jC/E5EAZ4froMINtdbwuiDIg
+	 Ssqh1T7vDeZQxvVkfOFkUR/38iZfmZ/DS4ZgeWlbEY0wTsRq0rc6opNGyax0TrnpF1k5h
+	 aIAIkrHF5V/X3e2L46lDQL3YPlBCAtZWhZcTxDT/TR5QGygePjbSUYqFiZsglFbrsi8hw
+	 neQ4OH06a6qTpzF3ctXxSmguQRZ/UX5Tw8ge7VNoNMPxrZrzSjaPC1/QMFgyy245lyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7FHTRrg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBRjH9Xw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF68606A31D;
-	Tue, 15 Dec 2026 17:54:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F95E606A31D;
+	Tue, 15 Dec 2026 17:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7FHTRrg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB3BC1F00936;
-	Tue, 15 Dec 2026 17:54:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBRjH9Xw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8A1F00936;
+	Tue, 15 Dec 2026 17:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357266;
-	bh=nulWPHen/ee3gQ0rqsF0dNNTZ40E7fYtfhk7KvG+jKA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c7FHTRrgMXdc133HP4ZiWF2qTiQ26LOPWrojd9MvWzIQTK0xiSNUqbowzk4At0jXi
-	 XYiA618ZE6NewCgrDvNpJDspaZf2Nza+bVlG9yxaaqZmZfr1ov4+NM7J7usKSrGyC5
-	 Ofzxy6MuJ7KRnP76+ckQoLKM847sUWrJkhl5iW/nru3kYA5zgxSPE3sOaFGe0bN01w
-	 8ymgRYOIYtPih3Idnpc+LF5ZRM1Glyy/wf6F6cV9q4ZcUZr2psxsLv0IQfCFr2zKFg
-	 NMoAG9B/63pMtoF6c87Alp0t7khti9JCFfzNHzHoxQwic+Zb7klJ/TKKOqaiT70ZhU
-	 xKXrntUz8D6wQ==
-Message-ID: <sashiko-outbox-271192@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Olivier Moysan" <olivier.moysan@foss.st.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
- <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797357336;
+	bh=aLaqtzZ+g2SsZqAbXp3wupYiVcRzjPtnriBy/cZ5K/0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZBRjH9Xw6ZcpMXOefdWtRQoJKxHAkUv6RtL/iBAbRSwtFUpimmO1oHmnp4lxzdg1g
+	 ddpNL12Bv/asaVR3KWVF+Nu9pdsz3jTkonJSGrLIA8L8eK9Ni8NIAE0HtYyit8WGR4
+	 5n71tOmpuNs0NLw2ur6lPHTT0ZT6NZL8oW4pyE6oeJbywnIa4Id9FZnoGBuz7OHYpr
+	 cc/YqpgmeKnOggcA7jbXtzhNYG4p5cyMKT+gn16NuHuIQJm2V13mANTj3cyPFJT5Wx
+	 wcapDyj4mCVtDWx2W+yOpWc05ZGvmEbTR2GN6v3PTHZZQkEsJWWQSYdnZXL4z9vxr1
+	 Q21v1Q6PD+7sg==
+Date: Tue, 15 Dec 2026 11:55:35 -0600
+From: Rob Herring <robh@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Anand Moon <linux.amoon@gmail.com>,
+	Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+Message-ID: <20261215175535.GA2739550-robh@kernel.org>
+References: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
+ <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,245 +63,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 17:54:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] iio: adc: stm32-mdf: unregistered clk_data->hws slots left
-  NULL
-- [Medium] iio: adc: stm32-mdf: static clk_cck structs cause UAF on
-  second probe
-- [Medium] iio: adc: stm32-mdf: CCKx external input clock mode fails
-  probe
-- [Medium] iio: adc: stm32-mdf: undocumented incomplete Manchester modes
-  in SITF
-- [Low] iio: adc: stm32-mdf: split __free(kfree) declaration and
-  assignment
-- [Low] iio: adc: stm32-mdf: premature refcnt decrement in
-  stm32_mdf_sitf_stop()
-- [Low] iio: adc: stm32-mdf: MMIO map and read before reg check in sitf
-  init
-- [Low] iio: adc: stm32-mdf: missing fwnode refcount in
-  stm32_mdf_sitf_parse()
---
+On Thu, Dec 03, 2026 at 08:50:59PM +0000, Igor Velkov wrote:
+> Reference usb-hub.yaml instead of usb-device.yaml, so that a board can
+> describe the downstream ports of the hub and the devices wired to them.
+> Drop the peer-hub definition, which usb-hub.yaml already provides.
+> Limit the port numbers to the four downstream ports.
+> 
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+>  .../devicetree/bindings/usb/vialab,vl817.yaml       | 21 +++++++++++++++------
+>  1 file changed, 15 insertions(+), 6 deletions(-)
 
-commit a795760be4b2ec24a8742e20195de465d5e006d7
-Author: Olivier Moysan <olivier.moysan@foss.st.com>
+There's a similar patch already applied.
 
-iio: adc: stm32-mdf: add serial interfaces support
-
-This commit adds STM32 MDF serial interface (SITF) initialization,
-clock mux registration, regmap setup, and reference-counted start/stop
-helpers in stm32-mdf-serial.c, and wires SITF init, clock provider
-registration, and suspend/resume cache handling into stm32-mdf-core.c.
-
-> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf=
--core.c
-> index 766ed5780c409..19d93e44634ff 100644
-> --- a/drivers/iio/adc/stm32-mdf-core.c
-> +++ b/drivers/iio/adc/stm32-mdf-core.c
-> @@ -516,6 +516,7 @@ static int stm32_mdf_core_register_clock_provider(str=
-uct platform_device *pdev,
->  	int index =3D 0, ret, clk_id;
->  	struct clk_hw *mdf_hw[] =3D { &clk_cck0.hw, &clk_cck1.hw };
->  	struct clk_cckx_gate *gate;
-> +	struct stm32_mdf_sitf *sitf;
-> =20
->  	clk_cck.hw.init =3D CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_=
-data, &clk_cck_ops, 0);
->  	clk_cck0.hw.init =3D CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_c=
-ckx_gate_ops,
-
-[Severity: Medium]
-Can probing a second MDF instance corrupt the first instance's clocks via
-the file-scope static clk_cck, clk_cck0, and clk_cck1 structures?
-
-When a second device calls stm32_mdf_core_register_clock_provider(), it
-overwrites clk_cck.priv and passes &clk_cck.hw to devm_clk_hw_register().
-__clk_core_init() overwrites hw->core before failing with -EEXIST on the
-duplicate name, and __clk_register() then clears hw->clk and releases the
-new core.  That leaves the first instance with dangling priv and core
-pointers (use-after-free) and a NULL hw->clk that turns clk_hw_unregister()
-on unbind into a no-op leak.
-
-Moving clk_cck, clk_cck0, and clk_cck1 into struct stm32_mdf_priv with
-per-instance clock names avoids sharing state across probes.
-
-> @@ -529,15 +530,16 @@ static int stm32_mdf_core_register_clock_provider(s=
-truct platform_device *pdev,
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to register clk_cck");
-> =20
-> -	clk_data =3D devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX=
-_CCK), GFP_KERNEL);
-> +	clk_data =3D devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX=
-_CCK + priv->mdf.nbf),
-> +				GFP_KERNEL);
->  	if (!clk_data)
->  		return -ENOMEM;
-> =20
->  	/*
-> -	 * Set num to max number of clock. This allows any clocks indice below =
-maximum in
-> -	 * of_clk_hw_onecell_get, whatever the actual number of providers.
-> +	 * CCKx use fixed IDs 0 and 1, followed by one mux per SITF. IDs of unr=
-egistered clocks are
-> +	 * allowed in of_clk_hw_onecell_get.
->  	 */
-> -	clk_data->num =3D STM32_MDF_MAX_CCK;
-> +	clk_data->num =3D STM32_MDF_MAX_CCK + priv->mdf.nbf;
-
-[Severity: Medium]
-Should unregistered entries in clk_data->hws[] be initialized to
-ERR_PTR(-ENOENT) instead of being left NULL by devm_kzalloc()?
-
-of_clk_hw_onecell_get() returns clk_data->hws[idx] verbatim, and
-clk_hw_create_clk() propagates NULL as a NULL struct clk * rather than an
-error pointer.  If a board DT omits a CCKx output or disables a SITF child
-node while still referencing its clock ID, consumers and assigned-clocks
-receive a NULL dummy clock that silently succeeds instead of failing with
--ENOENT, and assigned-clock-parents reparents the target clock to NULL
-(orphaning it).
-
-[ ... ]
-
-> @@ -577,6 +581,12 @@ static int stm32_mdf_core_register_clock_provider(st=
-ruct platform_device *pdev,
->  		return ret;
->  	}
-> =20
-> +	/* The SITF mux parents are selected by the provider assigned clocks. */
-> +	list_for_each_entry(sitf, &priv->mdf.sitf_list, entry)
-> +		if (!clk_hw_get_parent(&sitf->mux))
-> +			return dev_err_probe(dev, -EINVAL, "Missing CCKx clock for SITF%u\n",
-> +					     sitf->id);
-> +
-
-[Severity: Medium]
-Does this break valid Devicetree configurations where CCK0 or CCK1 is used
-as an external serial clock input?
-
-st,stm32mp25-mdf.yaml documents that CCK0 and CCK1 can operate as inputs
-(omitted from optional clock-output-names) while still being selectable by
-CLK_SITFn.  Because stm32_mdf_core_register_clock_provider() only registers
-CCKx clocks listed in clock-output-names and stm32_mdf_sitf_register_clk()
-hardcodes only STM32_MDF_CCK0 and STM32_MDF_CCK1 as parents, any SITF using
-an external CCKx input has no registered parent and fails probe here with
--EINVAL.
-
-The commit message also states that this patch selects an external serial
-clock or an MDF CCK output and validates the clock requirements of each
-mode, neither of which is implemented here.
-
-[ ... ]
-
-> diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-m=
-df-serial.c
-> new file mode 100644
-> index 0000000000000..58a1c69169b0d
-> --- /dev/null
-> +++ b/drivers/iio/adc/stm32-mdf-serial.c
-
-[ ... ]
-
-> +static const char * const stm32_mdf_sitf_modes[] =3D {
-> +	[STM32_MDF_MODE_SPI] =3D "spi",
-> +	[STM32_MDF_MODE_LF_SPI] =3D "lf_spi",
-> +	[STM32_MDF_MODE_MANCHESTER_R] =3D "manchester_r",
-> +	[STM32_MDF_MODE_MANCHESTER_F] =3D "manchester_f",
-> +};
-
-[Severity: Medium]
-Should manchester_r and manchester_f be accepted here when they are not in
-the DT binding and Manchester decoding is not implemented?
-
-st,stm32mp25-mdf.yaml restricts st,sitf-mode to spi and lf_spi.  Nothing in
-the driver programs MDF_SITFCR_STH_MASK (leaving the Manchester threshold
-at 0), and stm32_mdf_core_register_clock_provider() still requires a CCKx
-output clock parent even though Manchester mode recovers the clock from the
-bitstream.
-
-[ ... ]
-
-> +	sitf->refcnt--;
-> +
-> +	if (sitf->refcnt)
-> +		return 0;
-> +
-> +	return regmap_clear_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFE=
-N);
-> +}
-
-[Severity: Low]
-Should sitf->refcnt be decremented only after regmap_clear_bits() succeeds,
-matching stm32_mdf_sitf_start()?
-
-Because sitf->regmap has mdf->kclk attached, regmap_clear_bits() can fail
-if clk_enable() fails in regmap_mmio_write().  Leaving refcnt at 0 while
-MDF_SITFCR_SITFEN remains set desynchronizes software state from hardware
-and causes a retry of stm32_mdf_sitf_stop() to return -EPERM.
-
-[ ... ]
-
-> +static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_=
-mdf_sitf *sitf)
-> +{
-> +	static const char *const parents[] =3D { STM32_MDF_CCK0, STM32_MDF_CCK1=
- };
-> +
-> +	char *name __free(kfree) =3D NULL;
-> +	int ret;
-> +
-> +	name =3D kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
-
-[Severity: Low]
-This isn't a bug, but name can be initialized directly in the declaration
-(char *name __free(kfree) =3D kasprintf(...)) instead of being initialized =
-to
-NULL and assigned below, following the cleanup API convention.  The same
-applies to name in stm32_mdf_sitf_init() right after the of_node_name_eq()
-check.
-
-[ ... ]
-
-> +	sitf->id =3D idx;
-> +	sitf->node =3D of_fwnode_handle(np);
-> +	spin_lock_init(&sitf->lock);
-
-[Severity: Low]
-Does sitf->node need a reference via fwnode_handle_get() (paired with a
-devm release action)?
-
-stm32_mdf_sitf_init() iterates children with
-for_each_available_child_of_node_scoped(), which drops the child reference
-at the end of each iteration while sitf persists on mdf->sitf_list.  Under
-CONFIG_OF_DYNAMIC, detaching the sitf child node without unbinding the
-parent MDF device would leave sitf->node dangling.
-
-[ ... ]
-
-> +		base =3D devm_of_iomap(dev, child, 0, NULL);
-> +		if (IS_ERR(base))
-> +			return PTR_ERR(base);
-> +
-> +		sitf->regmap =3D stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name=
-);
-> +		if (IS_ERR(sitf->regmap))
-> +			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
-> +					     "Failed to init SITF regmap\n");
-> +
-> +		ret =3D stm32_mdf_sitf_parse(dev, child, sitf);
-
-[Severity: Low]
-Should stm32_mdf_sitf_parse() validate the child reg property before
-devm_of_iomap() and stm32_mdf_sitf_regmap_init() run?
-
-With REGCACHE_FLAT and num_reg_defaults_raw =3D 1, regcache_hw_init()
-performs a 32-bit MMIO read at offset 0 during regmap creation.  A
-misaligned or out-of-range reg value in DT would therefore be mapped and
-read before stm32_mdf_sitf_parse() rejects it, risking an alignment fault
-or bus abort.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-upstream_m=
-df_v2-v3-0-62589170d6fd@foss.st.com?part=3D4
+Rob
