@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341275;
-	b=LxnXee20mGgutm0OcNBpxabE7ZqmorjoyL/L6X375Fh82TXJntzxHXpTbQGiPoID92ab
-	 vPjfmdY5aRVBDzJfgB0mk0cnyAff8HmknVX0b/eJ3SJxFa/TEm54+wMV7T8iwLJa6dtHl
-	 s0SmTiRPR7VHaYH3jLECExwZpTglQ6nWeqVeAo5iLJ0HCrsqo/HWSpu35NvNzd1sJadoT
-	 dv7efhHKeaKp7JXo0ETpum8k2TkHSd7B7WW9ZuO5av8V5Lkdkg1XvB60njptugIi0c8ph
-	 RaYzIctNuV8ME1qMcO+XUuPTn1UTJ07L8zNasPtfco7u78nTO0LDMEq/d/46gxmVB6g==
+	t=1797341272;
+	b=xbmzOCzCANIm2GgSv5ggFGLmHyKy53g1DdblI3YgmQS1vFuHye8Y0uytVsKMMQDSO4mL
+	 hvDraoN/VSHKMj+wmSAtBMXDpyhhuiHEmaddqPLnEN8iQDEdyXwsWbiHz8MCZ78W0nBaC
+	 aus8/u2TmxnWW4qWimxYhDIRACKbCyJgP5AhcxyjIdtnHatJsN2pYWJ4pXBwwQ9VNHkEb
+	 hLXAxF5pRkBVYlcCMRLRXNpsOzTGXm9OsEtLE1AWiBX97GFOx6ZuHfON1jSaMX30lQU3F
+	 tHl8OqPNUtsC5i4V8uCzG44T0k9MqlSPN69sO+7ApH0ZkeBgWbnhz9nPUv/si5xJ1yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341272;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=hiYBjCjArpzFgK70PoEzJFOkmbS4lpGeVrHK7K4QBAY=;
-	b=Q736fGcf+Ao+d9cX4IsWz3r/YZ3jUjWNP2sc+uAYrrVbivCysl31FvxD4MjvYHd9HQTt
-	 hY9vqCV/xT+dEDmbUi+wDmuy9QWb8BnNmEpAveqLByEmRz2S0hKRozvRJDun9qdHFSegw
-	 9nH+xbX6y1hrWbtH5OH005tYGNKSnDg4TBTsVrqITvMXtutrz96bY1Ja5VrTatJliybyO
-	 ecpdX7mzJ9SYLxBEMxzRcWzqxTNtAm0GLOTHPaIZXAqn46fY4HTpw2GXbRGK95DqUzgmF
-	 xJK3LYO4dUJajT1Fbfd0EQorKCDd6muMY0vQ2rGSV3ITkbKl2c78zPnNuxL93Otwyog==
+	bh=9pmOQdUXxeqpS7wKiA21ejTwSSfBYfWNjqKekXL+2hM=;
+	b=JmruLcTcXpAU+k9W//w5IGnv0YpnnnagqSEfJZCcRmByYukIUv0KxFWNubtrdiILMkab
+	 9GeFGIzz+FFesfIxWWjVMILK0XaLQy71ItCJ92LMIK6yn4yo39mgSWhnZ2ORqYfNfVbAq
+	 GmXwBUkWFKCQKt0BJQC7+X7RpxlHFmXGTYUrj1o7Rx9gHQrnewRuAFtDa3xspt8VGWWa/
+	 dYm1o3nFoLuRrobidnUNW/I+EOhQiShUuYUQ3osfAtdy/1jZfvAKFev6tKuOrsyjXz1P3
+	 xQACSpVBxUrNrkyG69Uw4WQNtp91vzg132J4DUCdXhNogE2w4JpVmYnriSxh8bCidIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Et2bUZr/";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kjizbI83;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91B2E606A680;
-	Tue, 15 Dec 2026 13:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B2E606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11C73606A32D;
+	Tue, 15 Dec 2026 13:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C73606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Et2bUZr/
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kjizbI83
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 781FD497;
-	Tue, 15 Dec 2026 05:27:51 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C43E1143D;
+	Tue, 15 Dec 2026 05:27:48 -0800 (PST)
 Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C0B9B3F632;
-	Tue, 15 Dec 2026 05:27:51 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0CC293F632;
+	Tue, 15 Dec 2026 05:27:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341274; bh=slN2JXMHBSLC+PGa3568y3VUHMRbuj6aFVptBXMtU8w=;
+	t=1797341271; bh=vnR5vYi4yPiKzgs3i+YxzPzqQ/WvZmW18JO4t05gnJA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Et2bUZr/6q0bGoDrO7ADWa378xJ4JoW/Pb0T7NHV4q2wHkW0P4kQ3gMi+AXXieLB7
-	 bSZESiarum5QESlaYo1Grpp9wMWv3+Z6U+61dP1LvWqFjqlLKZ2OtCYOjN5V+lMVm4
-	 pk0V6Ly0s0xv9U165w41IQwqKyZJdF1SKuNc2ggI=
+	b=kjizbI835rWjuHTMjbJGotaJ1wQznOznW2hehqgYPPt8oFH4ICQCFLl79QrpkVuLa
+	 CNdndqa8zq2B4r3Qr7JhXntA7k7Oc3QMkeR8zlJR88jK5xLpFhQuNwJMJ35M+nFAj5
+	 w3TEOBYwjnWOBnQOx8txZk6hPz7HTrhtpzcrcdf4=
 From: Anthony McGivern <anthony.mcgivern@arm.com>
-Date: Tue, 15 Dec 2026 13:26:14 +0000
-Subject: [PATCH v2 06/23] media: mali-c720: Add hardware discovery support
+Date: Tue, 15 Dec 2026 13:26:13 +0000
+Subject: [PATCH v2 05/23] media: mali-c720: Add format handling
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-initial-upstream-candidate-v2-6-b8bde344bd84@arm.com>
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-5-b8bde344bd84@arm.com>
 References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
 To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
@@ -75,57 +75,63 @@ Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
  Conor Dooley <conor+dt@kernel.org>, 
  Anthony McGivern <Anthony.McGivern@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=49859;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=19047;
  i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
- bh=V8N8pp7w2I4GJpJNbE1ldVrJnBqxJa6cTN/MSUZ65PI=;
- b=AHVhH4p4+l6khsixpUe1THZQnvVjarzrVmt4G08dBi38ceLfaPtxs5C7cMqiLKxs7NfVMO2Px
- Eb+DBuEnyGyAMrWNM8KAkNkUOUrecMiu4mFGhdK8Hoziv/h5caPaYXS
+ bh=QGJazcA9ntEWFug/aIlBtH3Ud97UjO1jwBvTaLIk4zI=;
+ b=9vuQApIFlPoiy2HfRte+2Gz2QQH6HDpM3CEM3WugU6+c98GxCdpi6xHXrOjTLlTSap51Nko1/
+ yM9+yUMj10kAfAzekoK972YbDSU2XLWsXzjV1BWH8GNB2SejX+M64Rd
 X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
  pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
 From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-The Mali-C720 can be configured at synthesis time with different
-pipelines and processing modules. Its discovery table describes the
-resulting hardware configuration.
+Define the supported media bus and capture formats, their bit depths
+and hardware buffer layouts. Add helpers to select formats and check
+which capture outputs support them.
 
-Parse and validate this table during probe, cache its records and
-provide helpers to locate pipelines, modules, register addresses and
-memory tables.
+A future series may extend format enumeration to expose different sets
+of supported formats depending on the hardware version.
 
 Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
 ---
- .../platform/arm/mali-c720/mali-c720-common.h      |    2 +
- .../platform/arm/mali-c720/mali-c720-discovery.c   | 1172 ++++++++++++++++++++
- .../platform/arm/mali-c720/mali-c720-discovery.h   |  212 ++++
- 3 files changed, 1386 insertions(+)
+ .../platform/arm/mali-c720/mali-c720-common.h      |   8 +
+ .../platform/arm/mali-c720/mali-c720-formats.c     | 452 +++++++++++++++++++++
+ .../platform/arm/mali-c720/mali-c720-formats.h     | 132 ++++++
+ 3 files changed, 592 insertions(+)
 
 diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-common.h b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-index 4f8e2918937c1ca212a11ccc6c4a0edb72dca72c..3efbf7572e5015a57124b6f623ba5e1d757bf22a 100644
+index 0685bb7e0f5545091a022bf4ed19b3f2b249c2de..4f8e2918937c1ca212a11ccc6c4a0edb72dca72c 100644
 --- a/drivers/media/platform/arm/mali-c720/mali-c720-common.h
 +++ b/drivers/media/platform/arm/mali-c720/mali-c720-common.h
-@@ -14,6 +14,7 @@
+@@ -12,7 +12,9 @@
+ #include <linux/mutex.h>
+ #include <linux/refcount.h>
  #include <linux/spinlock.h>
- #include <linux/videodev2.h>
++#include <linux/videodev2.h>
  
-+#include "mali-c720-discovery.h"
- #include "mali-c720-formats.h"
++#include "mali-c720-formats.h"
  #include "mali-c720-id.h"
  #include "mali-c720-register-access.h"
-@@ -50,6 +51,7 @@ struct mali_c720 {
+ #include "mali-c720-registers.h"
+@@ -20,6 +22,12 @@
+ #include "mali-c720-registers-ctx-mgr.h"
+ #include "mali-c720-registers-modules.h"
  
- 	struct mali_c720_registers registers;
- 
-+	struct mali_c720_discovery discovery;
- 	const struct mali_c720_hw_version *hw_version;
- };
- 
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c
++enum mali_c720_cap_devs {
++	MALI_C720_CAP_DEV_FR0_RGB,
++	MALI_C720_CAP_DEV_FR0_YUV,
++	MALI_C720_MAX_NUM_CAP_DEVS,
++};
++
+ struct mali_c720_context_regs {
+ 	dma_addr_t dma_handle;
+ 	u8 *base;
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-formats.c b/drivers/media/platform/arm/mali-c720/mali-c720-formats.c
 new file mode 100644
-index 0000000000000000000000000000000000000000..19d88481763092b5a8d8b8de58cb56f5bdacaaaf
+index 0000000000000000000000000000000000000000..a4a1ae89327886fdd1d728a8b0b548dc555658ce
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.c
-@@ -0,0 +1,1172 @@
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-formats.c
+@@ -0,0 +1,452 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * ARM Mali-C720 ISP Driver - Image signal processor
@@ -133,1389 +139,589 @@ index 0000000000000000000000000000000000000000..19d88481763092b5a8d8b8de58cb56f5
 + * Copyright (C) 2026 Arm Ltd
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/crc-itu-t.h>
-+#include <linux/dev_printk.h>
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
++#include <linux/array_size.h>
++#include <linux/media-bus-format.h>
 +
 +#include "mali-c720-common.h"
 +
-+#define CAPABILITY_DISCOVERY_HEADER_OFFSET		0x0
++static const struct mali_c720_buffer_cfg mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_MAX] = {
++	[MALI_C720_BUFFER_CFG_BAYER24] = {
++	  .data_format = 23,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
 +
-+#define MALI_C720_DISC_V1_FIELD_ID_MASK			GENMASK(7, 0)
-+#define MALI_C720_DISC_V1_LIST_VERSION_MASK		GENMASK(11, 8)
-+#define MALI_C720_DISC_V1_LIST_DESC_COUNT_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_SUBPIPE_INSTANCE_MASK		GENMASK(10, 8)
-+#define MALI_C720_DISC_V1_SUBPIPE_TYPE_MASK		GENMASK(15, 11)
-+#define MALI_C720_DISC_V1_SUBPIPE_DESC_COUNT_MASK	GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_MODULE_INSTANCE_MASK		GENMASK(10, 8)
-+#define MALI_C720_DISC_V1_MODULE_REMOVED_MASK		BIT(14)
-+#define MALI_C720_DISC_V1_MODULE_OFFSET_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_MEMORY_TABLE_ID_MASK		GENMASK(9, 8)
-+#define MALI_C720_DISC_V1_MEMORY_SIZE_MASK		GENMASK(13, 10)
-+#define MALI_C720_DISC_V1_MEMORY_SCALAR_SUFFIX_MASK	BIT(14)
-+#define MALI_C720_DISC_V1_MEMORY_OFFSET_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_PARAM_ID_MASK			GENMASK(15, 8)
-+#define MALI_C720_DISC_V1_PARAM_VALUE_MASK		GENMASK(31, 16)
-+#define MALI_C720_DISC_V1_VERSION_PATCH_MASK		GENMASK(15, 8)
-+#define MALI_C720_DISC_V1_VERSION_MINOR_MASK		GENMASK(23, 16)
-+#define MALI_C720_DISC_V1_VERSION_MAJOR_MASK		GENMASK(31, 24)
-+#define MALI_C720_DISC_V1_FOOTER_CRC_MASK		GENMASK(31, 16)
++	[MALI_C720_BUFFER_CFG_BAYER20_DENSE] = {
++	  .data_format = 19,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
 +
-+#define MALI_C720_DISC_V1_FIELD_LIST_HEADER		0xf0
-+#define MALI_C720_DISC_V1_FIELD_SUBPIPE_HEADER		0xf1
-+#define MALI_C720_DISC_V1_FIELD_SUBPIPE_FOOTER		0xf2
-+#define MALI_C720_DISC_V1_FIELD_EXT_MEMORY		0xf8
-+#define MALI_C720_DISC_V1_FIELD_EXT_VERSION		0xf9
-+#define MALI_C720_DISC_V1_FIELD_EXT_PARAMETER		0xfa
-+#define MALI_C720_DISC_V1_FIELD_LIST_FOOTER		0xff
++	[MALI_C720_BUFFER_CFG_BAYER16] = {
++	  .data_format = 15,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
 +
-+enum mali_c720_disc_v1_subpipe_id {
-+	MALI_C720_DISC_V1_SUBPIPE_ID_INPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_HV,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_CV,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_RAW_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_FR_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_PYR_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_FOV_OUTPUT,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_STATS,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_TPG,
-+	MALI_C720_DISC_V1_SUBPIPE_ID_MAX,
++	[MALI_C720_BUFFER_CFG_BAYER14_DENSE] = {
++	  .data_format = 13,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
++
++	[MALI_C720_BUFFER_CFG_BAYER12_DENSE] = {
++	  .data_format = 11,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
++
++	[MALI_C720_BUFFER_CFG_BAYER10_DENSE] = {
++	  .data_format = 9,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
++
++	[MALI_C720_BUFFER_CFG_BAYER8] = {
++	  .data_format = 7,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
++
++	[MALI_C720_BUFFER_CFG_3SEMIPLANE_24BIT] = {
++	  .data_format = 48,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 1,
++	},
++
++	[MALI_C720_BUFFER_CFG_NV12] = {
++	  .data_format = 144,
++	  .data_layout = MALI_C720_BUFFER_LAYOUT_NORMAL,
++	  .data_align = MALI_C720_BUFFER_ALIGN_DENSE,
++	  .num_fifos = 2,
++	},
 +};
 +
-+enum mali_c720_disc_v1_module_id {
-+	MALI_C720_DISC_V1_MODULE_ID_CM_FULL = 0x00,
-+	MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL = 0x01,
-+	MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER = 0x02,
-+	MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR = 0x03,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL = 0x04,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL = 0x05,
-+	MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL = 0x06,
-+	MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL = 0x0f,
-+	MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE = 0x10,
-+	MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL = 0x12,
-+	MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN = 0x18,
-+	MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET = 0x19,
-+	MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL = 0x1c,
-+	MALI_C720_DISC_V1_MODULE_ID_WB_GAIN = 0x1d,
-+	MALI_C720_DISC_V1_MODULE_ID_OFFSET = 0x1e,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW = 0x20,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW = 0x21,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB = 0x24,
-+	MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB = 0x25,
-+	MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER = 0x28,
-+	MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING = 0x29,
-+	MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL = 0x30,
-+	MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC = 0x31,
-+	MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION = 0x32,
-+	MALI_C720_DISC_V1_MODULE_ID_TEMPER = 0x33,
-+	MALI_C720_DISC_V1_MODULE_ID_SINTER = 0x34,
-+	MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING = 0x40,
-+	MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY = 0x41,
-+	MALI_C720_DISC_V1_MODULE_ID_DEHAZE = 0x42,
-+	MALI_C720_DISC_V1_MODULE_ID_IRIDIX = 0x43,
-+	MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD = 0x44,
-+	MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD = 0x45,
-+	MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE = 0x46,
-+	MALI_C720_DISC_V1_MODULE_ID_CCM = 0x47,
-+	MALI_C720_DISC_V1_MODULE_ID_CNR = 0x48,
-+	MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB = 0x50,
-+	MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW = 0x51,
-+	MALI_C720_DISC_V1_MODULE_ID_CROP = 0x54,
-+	MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB = 0x58,
-+	MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW = 0x59,
-+	MALI_C720_DISC_V1_MODULE_ID_GAMMA = 0x5c,
-+	MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB = 0x5d,
-+	MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW = 0x5e,
-+	MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER = 0x60,
-+	MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER = 0x61,
-+	MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID = 0x62,
-+	MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER = 0x63,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI = 0x67,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE = 0x68,
-+	MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE = 0x69,
-+	MALI_C720_DISC_V1_MODULE_ID_FGM = 0x6a,
-+	MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE = 0x6b,
-+	MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC = 0x6c,
-+	MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC = 0x6d,
-+	MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS = 0x70,
-+	MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS = 0x71,
-+	MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS = 0x72,
-+	MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS = 0x73,
++static const struct mali_c720_mbus_format_info mali_c720_mbus_fmts[] = {
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_24BIT,
++	  .bit_depth = 24,
++	  .code = MEDIA_BUS_FMT_SRGGB24_1X24,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER24],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_20BIT,
++	  .bit_depth = 20,
++	  .code = MEDIA_BUS_FMT_SRGGB20_1X20,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER20_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_SRGGB16_1X16,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER16],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_14BIT,
++	  .bit_depth = 14,
++	  .code = MEDIA_BUS_FMT_SRGGB14_1X14,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER14_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_12BIT,
++	  .bit_depth = 12,
++	  .code = MEDIA_BUS_FMT_SRGGB12_1X12,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER12_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_10BIT,
++	  .bit_depth = 10,
++	  .code = MEDIA_BUS_FMT_SRGGB10_1X10,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER10_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_RGGB,
++	  .depth = MALI_C720_FORMAT_8BIT,
++	  .bit_depth = 8,
++	  .code = MEDIA_BUS_FMT_SRGGB8_1X8,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER8],
++	},
++
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_24BIT,
++	  .bit_depth = 24,
++	  .code = MEDIA_BUS_FMT_SGRBG24_1X24,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER24],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_20BIT,
++	  .bit_depth = 20,
++	  .code = MEDIA_BUS_FMT_SGRBG20_1X20,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER20_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_SGRBG16_1X16,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER16],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_14BIT,
++	  .bit_depth = 14,
++	  .code = MEDIA_BUS_FMT_SGRBG14_1X14,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER14_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_12BIT,
++	  .bit_depth = 12,
++	  .code = MEDIA_BUS_FMT_SGRBG12_1X12,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER12_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_10BIT,
++	  .bit_depth = 10,
++	  .code = MEDIA_BUS_FMT_SGRBG10_1X10,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER10_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GRBG,
++	  .depth = MALI_C720_FORMAT_8BIT,
++	  .bit_depth = 8,
++	  .code = MEDIA_BUS_FMT_SGRBG8_1X8,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER8],
++	},
++
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_24BIT,
++	  .bit_depth = 24,
++	  .code = MEDIA_BUS_FMT_SGBRG24_1X24,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER24],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_20BIT,
++	  .bit_depth = 20,
++	  .code = MEDIA_BUS_FMT_SGBRG20_1X20,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER20_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_SGBRG16_1X16,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER16],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_14BIT,
++	  .bit_depth = 14,
++	  .code = MEDIA_BUS_FMT_SGBRG14_1X14,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER14_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_12BIT,
++	  .bit_depth = 12,
++	  .code = MEDIA_BUS_FMT_SGBRG12_1X12,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER12_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_10BIT,
++	  .bit_depth = 10,
++	  .code = MEDIA_BUS_FMT_SGBRG10_1X10,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER10_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_GBRG,
++	  .depth = MALI_C720_FORMAT_8BIT,
++	  .bit_depth = 8,
++	  .code = MEDIA_BUS_FMT_SGBRG8_1X8,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER8],
++	},
++
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_24BIT,
++	  .bit_depth = 24,
++	  .code = MEDIA_BUS_FMT_SBGGR24_1X24,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER24],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_20BIT,
++	  .bit_depth = 20,
++	  .code = MEDIA_BUS_FMT_SBGGR20_1X20,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER20_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_SBGGR16_1X16,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER16],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_14BIT,
++	  .bit_depth = 14,
++	  .code = MEDIA_BUS_FMT_SBGGR14_1X14,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER14_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_12BIT,
++	  .bit_depth = 12,
++	  .code = MEDIA_BUS_FMT_SBGGR12_1X12,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER12_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_10BIT,
++	  .bit_depth = 10,
++	  .code = MEDIA_BUS_FMT_SBGGR10_1X10,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER10_DENSE],
++	},
++	{
++	  .type = MALI_C720_FORMAT_BAYER_BGGR,
++	  .depth = MALI_C720_FORMAT_8BIT,
++	  .bit_depth = 8,
++	  .code = MEDIA_BUS_FMT_SBGGR8_1X8,
++	  .buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_BAYER8],
++	},
++
++	{
++	  .type = MALI_C720_FORMAT_RGB,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_RGB161616_1X48
++	},
++	{
++	  .type = MALI_C720_FORMAT_RGB,
++	  .depth = MALI_C720_FORMAT_12BIT,
++	  .bit_depth = 12,
++	  .code = MEDIA_BUS_FMT_RGB121212_1X36
++	},
++
++	{
++	  .type = MALI_C720_FORMAT_YUV,
++	  .depth = MALI_C720_FORMAT_16BIT,
++	  .bit_depth = 16,
++	  .code = MEDIA_BUS_FMT_YUV16_1X48
++	},
 +};
 +
-+enum mali_c720_disc_v1_table_ca_correction_id {
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_COORD_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_FILTER_MEM_ID,
-+	MALI_C720_DISC_V1_TABLE_CA_CORRECTION_MAX_ID,
++static const struct mali_c720_v4l2_format_info mali_c720_v4l2_fmts[] = {
++	/* RGB formats */
++	{
++		.fourcc = V4L2_PIX_FMT_RGB24,
++		.mbus_code = MEDIA_BUS_FMT_RGB161616_1X48,
++
++		.comp_planes = 1,
++		.bpp = { 24, 0, 0, 0 },
++		.hdiv = 1,
++		.vdiv = 1,
++
++		.supported_mask = BIT(MALI_C720_CAP_DEV_FR0_RGB),
++
++		.buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_3SEMIPLANE_24BIT],
++	},
++
++	/* YUV formats */
++	{
++		.fourcc = V4L2_PIX_FMT_NV12,
++		.mbus_code = MEDIA_BUS_FMT_YUV16_1X48,
++
++		.comp_planes = 2,
++		.bpp = { 8, 16, 0, 0 },
++		.hdiv = 2,
++		.vdiv = 2,
++
++		.supported_mask = BIT(MALI_C720_CAP_DEV_FR0_YUV),
++
++		.buffer_cfg = &mali_c720_buffer_configs[MALI_C720_BUFFER_CFG_NV12],
++	},
 +};
 +
-+enum mali_c720_disc_v1_table_smart_shading_id {
-+	MALI_C720_DISC_V1_TABLE_SMART_SHADING_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_SMART_SHADING_MAX_ID,
-+};
-+
-+enum mali_c720_disc_v1_table_dehaze_id {
-+	MALI_C720_DISC_V1_TABLE_DEHAZE_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_DEHAZE_MAX_ID,
-+};
-+
-+enum mali_c720_disc_v1_table_scaler_rgb_id {
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_H_MEM_ID = 0,
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_V_MEM_ID,
-+	MALI_C720_DISC_V1_TABLE_SCALER_RGB_MAX_ID,
-+};
-+
-+struct mali_c720_disc_v1_subpipe_header {
-+	u16 desc_count;
-+	u8 type;
-+	u8 instance_id;
-+};
-+
-+static u8 mali_c720_discovery_field_id(u32 record)
++int mali_c720_validate_mbus_format_match(const struct mali_c720_mbus_format_info *format,
++					 const struct mali_c720_mbus_format_match *match)
 +{
-+	return (u8)FIELD_GET(MALI_C720_DISC_V1_FIELD_ID_MASK, record);
++	return (match->type_mask & format->type) &&
++	       (match->depth_mask & format->depth);
 +}
 +
-+static bool mali_c720_discovery_is_module_id(u8 field_id)
++const struct mali_c720_mbus_format_info *
++mali_c720_get_mbus_config_by_code(u32 code)
 +{
-+	switch (field_id) {
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_FULL:
-+	case MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER:
-+	case MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL:
-+	case MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET:
-+	case MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL:
-+	case MALI_C720_DISC_V1_MODULE_ID_WB_GAIN:
-+	case MALI_C720_DISC_V1_MODULE_ID_OFFSET:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER:
-+	case MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL:
-+	case MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC:
-+	case MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION:
-+	case MALI_C720_DISC_V1_MODULE_ID_TEMPER:
-+	case MALI_C720_DISC_V1_MODULE_ID_SINTER:
-+	case MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING:
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEHAZE:
-+	case MALI_C720_DISC_V1_MODULE_ID_IRIDIX:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD:
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD:
-+	case MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE:
-+	case MALI_C720_DISC_V1_MODULE_ID_CCM:
-+	case MALI_C720_DISC_V1_MODULE_ID_CNR:
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_CROP:
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAMMA:
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB:
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW:
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER:
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER:
-+	case MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID:
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE:
-+	case MALI_C720_DISC_V1_MODULE_ID_FGM:
-+	case MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE:
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC:
-+	case MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC:
-+	case MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS:
-+	case MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static enum mali_c720_discovery_module_id
-+mali_c720_discovery_module_id_from_v1_id(u8 v1_module_id)
-+{
-+	switch (v1_module_id) {
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_FULL:
-+		return MALI_C720_DISC_MODULE_ID_CM_FULL;
-+	case MALI_C720_DISC_V1_MODULE_ID_GLOBAL_ISP_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_GLOBAL_ISP_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_INTERRUPT_CONTROLLER:
-+		return MALI_C720_DISC_MODULE_ID_INTERRUPT_CONTROLLER;
-+	case MALI_C720_DISC_V1_MODULE_ID_FAULT_COLLECTOR:
-+		return MALI_C720_DISC_MODULE_ID_FAULT_COLLECTOR;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_BIST_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_CRC_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_MODULE_CG_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_CM_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_CM_SLOT_LOADABLE:
-+		return MALI_C720_DISC_MODULE_ID_CM_SLOT_LOADABLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_GLOBAL_CONTROL:
-+		return MALI_C720_DISC_MODULE_ID_PIPELINE_GLOBAL_CONTROL;
-+	case MALI_C720_DISC_V1_MODULE_ID_DIGITAL_GAIN:
-+		return MALI_C720_DISC_MODULE_ID_DIGITAL_GAIN;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAIN_AND_OFFSET:
-+		return MALI_C720_DISC_MODULE_ID_GAIN_AND_OFFSET;
-+	case MALI_C720_DISC_V1_MODULE_ID_BLACK_LEVEL:
-+		return MALI_C720_DISC_MODULE_ID_BLACK_LEVEL;
-+	case MALI_C720_DISC_V1_MODULE_ID_WB_GAIN:
-+		return MALI_C720_DISC_MODULE_ID_WB_GAIN;
-+	case MALI_C720_DISC_V1_MODULE_ID_OFFSET:
-+		return MALI_C720_DISC_MODULE_ID_OFFSET;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_ROOT_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SQUARE_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SQUARE_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_DECOMPANDER:
-+		return MALI_C720_DISC_MODULE_ID_DECOMPANDER;
-+	case MALI_C720_DISC_V1_MODULE_ID_FRAME_STITCHING:
-+		return MALI_C720_DISC_MODULE_ID_FRAME_STITCHING;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEFECT_PIXEL:
-+		return MALI_C720_DISC_MODULE_ID_DEFECT_PIXEL;
-+	case MALI_C720_DISC_V1_MODULE_ID_RGBIR_REMOSAIC:
-+		return MALI_C720_DISC_MODULE_ID_RGBIR_REMOSAIC;
-+	case MALI_C720_DISC_V1_MODULE_ID_CA_CORRECTION:
-+		return MALI_C720_DISC_MODULE_ID_CA_CORRECTION;
-+	case MALI_C720_DISC_V1_MODULE_ID_TEMPER:
-+		return MALI_C720_DISC_MODULE_ID_TEMPER;
-+	case MALI_C720_DISC_V1_MODULE_ID_SINTER:
-+		return MALI_C720_DISC_MODULE_ID_SINTER;
-+	case MALI_C720_DISC_V1_MODULE_ID_SMART_SHADING:
-+		return MALI_C720_DISC_MODULE_ID_SMART_SHADING;
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_TO_INTENSITY:
-+		return MALI_C720_DISC_MODULE_ID_RAW_TO_INTENSITY;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEHAZE:
-+		return MALI_C720_DISC_MODULE_ID_DEHAZE;
-+	case MALI_C720_DISC_V1_MODULE_ID_IRIDIX:
-+		return MALI_C720_DISC_MODULE_ID_IRIDIX;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_STD:
-+		return MALI_C720_DISC_MODULE_ID_DEMOSAIC_STD;
-+	case MALI_C720_DISC_V1_MODULE_ID_DEMOSAIC_DFD:
-+		return MALI_C720_DISC_MODULE_ID_DEMOSAIC_DFD;
-+	case MALI_C720_DISC_V1_MODULE_ID_PURPLE_FRINGE:
-+		return MALI_C720_DISC_MODULE_ID_PURPLE_FRINGE;
-+	case MALI_C720_DISC_V1_MODULE_ID_CCM:
-+		return MALI_C720_DISC_MODULE_ID_CCM;
-+	case MALI_C720_DISC_V1_MODULE_ID_CNR:
-+		return MALI_C720_DISC_MODULE_ID_CNR;
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SCALER_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SCALER_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SCALER_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_CROP:
-+		return MALI_C720_DISC_MODULE_ID_CROP;
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RGB:
-+		return MALI_C720_DISC_MODULE_ID_SHARPENING_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_SHARPENING_RAW:
-+		return MALI_C720_DISC_MODULE_ID_SHARPENING_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAMMA:
-+		return MALI_C720_DISC_MODULE_ID_GAMMA;
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RGB:
-+		return MALI_C720_DISC_MODULE_ID_TC_LUT_RGB;
-+	case MALI_C720_DISC_V1_MODULE_ID_TC_LUT_RAW:
-+		return MALI_C720_DISC_MODULE_ID_TC_LUT_RAW;
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_FORMATTER:
-+		return MALI_C720_DISC_MODULE_ID_OUTPUT_FORMATTER;
-+	case MALI_C720_DISC_V1_MODULE_ID_OUTPUT_MULTIPLEXER:
-+		return MALI_C720_DISC_MODULE_ID_OUTPUT_MULTIPLEXER;
-+	case MALI_C720_DISC_V1_MODULE_ID_GAUSSIAN_PYRAMID:
-+		return MALI_C720_DISC_MODULE_ID_GAUSSIAN_PYRAMID;
-+	case MALI_C720_DISC_V1_MODULE_ID_RAW_STREAM_PACKER:
-+		return MALI_C720_DISC_MODULE_ID_RAW_STREAM_PACKER;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_MULTI:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_SINGLE:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_SINGLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_TPG_RAW_RGB_SINGLE:
-+		return MALI_C720_DISC_MODULE_ID_TPG_RAW_RGB_SINGLE;
-+	case MALI_C720_DISC_V1_MODULE_ID_FGM:
-+		return MALI_C720_DISC_MODULE_ID_FGM;
-+	case MALI_C720_DISC_V1_MODULE_ID_FBIST_BRIDGE:
-+		return MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE;
-+	case MALI_C720_DISC_V1_MODULE_ID_PIPELINE_CRC:
-+		return MALI_C720_DISC_MODULE_ID_PIPELINE_CRC;
-+	case MALI_C720_DISC_V1_MODULE_ID_INPUT_CRC:
-+		return MALI_C720_DISC_MODULE_ID_INPUT_CRC;
-+	case MALI_C720_DISC_V1_MODULE_ID_INTENSITY_STATS:
-+		return MALI_C720_DISC_MODULE_ID_INTENSITY_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_HISTOGRAM_STATS:
-+		return MALI_C720_DISC_MODULE_ID_HISTOGRAM_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_COLOR_STATS:
-+		return MALI_C720_DISC_MODULE_ID_COLOR_STATS;
-+	case MALI_C720_DISC_V1_MODULE_ID_AUTO_FOCUS_STATS:
-+		return MALI_C720_DISC_MODULE_ID_AUTO_FOCUS_STATS;
-+	default:
-+		return MALI_C720_DISC_MODULE_ID_NONE;
-+	}
-+}
-+
-+static enum mali_c720_discovery_pipeline_id
-+mali_c720_discovery_v1_subpipe_id_to_pipeline_id(u8 subpipe_id)
-+{
-+	switch (subpipe_id) {
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_INPUT:
-+		return MALI_C720_DISC_PIPE_INPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_HV:
-+		return MALI_C720_DISC_PIPE_HV;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_CV:
-+		return MALI_C720_DISC_PIPE_CV;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_RAW_OUTPUT:
-+		return MALI_C720_DISC_PIPE_RAW_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_FR_OUTPUT:
-+		return MALI_C720_DISC_PIPE_FR_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_PYR_OUTPUT:
-+		return MALI_C720_DISC_PIPE_PYR_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_FOV_OUTPUT:
-+		return MALI_C720_DISC_PIPE_FOV_OUTPUT;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_STATS:
-+		return MALI_C720_DISC_PIPE_STATS;
-+	case MALI_C720_DISC_V1_SUBPIPE_ID_TPG:
-+		return MALI_C720_DISC_PIPE_TPG;
-+	default:
-+		return MALI_C720_DISC_PIPE_MAX;
-+	}
-+}
-+
-+static u16 mali_c720_discovery_crc16_ibm_3740(const __le32 *records, u16 count)
-+{
-+	u16 crc = 0xffff;
-+	u16 i;
-+
-+	for (i = 0; i < count; i++) {
-+		u32 v = le32_to_cpu(records[i]);
-+
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 24));
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 16));
-+		crc = crc_itu_t_byte(crc, (u8)(v >> 8));
-+		crc = crc_itu_t_byte(crc, (u8)v);
-+	}
-+
-+	return crc;
-+}
-+
-+struct mali_c720_disc_v1_module_desc {
-+	enum mali_c720_discovery_module_id id;
-+	u32 offset;
-+	u8 instance_id;
-+	bool removed;
-+};
-+
-+struct mali_c720_disc_v1_memory_desc {
-+	u32 offset;
-+	u32 size;
-+	u8 table_id;
-+};
-+
-+struct mali_c720_disc_v1_version_desc {
-+	u8 major;
-+	u8 minor;
-+	u8 patch;
-+};
-+
-+struct mali_c720_disc_v1_param_desc {
-+	u8 id;
-+	u16 value;
-+};
-+
-+static struct mali_c720_discovery_pipeline *
-+mali_c720_discovery_get_pipeline(struct mali_c720_discovery *discovery,
-+				 enum mali_c720_discovery_pipeline_id pipeline_id,
-+				 unsigned int instance_id)
-+{
-+	if (!discovery || pipeline_id >= MALI_C720_DISC_PIPE_MAX ||
-+	    instance_id >= MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES)
-+		return NULL;
-+
-+	return &discovery->pipelines[pipeline_id][instance_id];
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_alloc_module(struct mali_c720 *mali_c720,
-+				 struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_module *module;
-+
-+	if (discovery->next_module_id >= MALI_C720_DISCOVERY_MAX_MODULES) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery module\n");
-+		return NULL;
-+	}
-+
-+	module = &discovery->modules[discovery->next_module_id++];
-+	INIT_LIST_HEAD(&module->memories);
-+	INIT_LIST_HEAD(&module->fbists);
-+	INIT_LIST_HEAD(&module->mbists);
-+	INIT_LIST_HEAD(&module->config_crcs);
-+	INIT_LIST_HEAD(&module->clock_gating);
-+	INIT_LIST_HEAD(&module->params);
-+	INIT_LIST_HEAD(&module->node);
-+
-+	return module;
-+}
-+
-+static struct mali_c720_discovery_table *
-+mali_c720_discovery_alloc_memory(struct mali_c720 *mali_c720,
-+				 struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_table *memory;
-+
-+	if (discovery->next_memory_id >= MALI_C720_DISCOVERY_MAX_MEMORIES) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery memory\n");
-+		return NULL;
-+	}
-+
-+	memory = &discovery->memories[discovery->next_memory_id++];
-+	INIT_LIST_HEAD(&memory->node);
-+
-+	return memory;
-+}
-+
-+static struct mali_c720_discovery_param *
-+mali_c720_discovery_alloc_param(struct mali_c720 *mali_c720,
-+				struct mali_c720_discovery *discovery)
-+{
-+	struct mali_c720_discovery_param *param;
-+
-+	if (discovery->next_param_id >= MALI_C720_DISCOVERY_MAX_PARAMS) {
-+		dev_err(mali_c720->dev, "Failed to allocate discovery param\n");
-+		return NULL;
-+	}
-+
-+	param = &discovery->params[discovery->next_param_id++];
-+	INIT_LIST_HEAD(&param->node);
-+
-+	return param;
-+}
-+
-+static void
-+mali_c720_discovery_link_pipeline_module(struct mali_c720_discovery_pipeline *pipeline,
-+					 struct mali_c720_discovery_module *module)
-+{
-+	list_add_tail(&module->node, &pipeline->modules);
-+}
-+
-+static void
-+mali_c720_discovery_link_memory(struct mali_c720_discovery_module *module,
-+				struct mali_c720_discovery_table *memory)
-+{
-+	list_add_tail(&memory->node, &module->memories);
-+	module->num_memories++;
-+}
-+
-+static void
-+mali_c720_discovery_link_param(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_param *param)
-+{
-+	list_add_tail(&param->node, &module->params);
-+	module->num_params++;
-+}
-+
-+static void
-+mali_c720_discovery_link_fbist(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_module *fbist)
-+{
-+	list_add_tail(&fbist->node, &module->fbists);
-+	fbist->fbist_instance_id = module->num_fbists;
-+	module->num_fbists++;
-+}
-+
-+static void
-+mali_c720_discovery_link_mbist(struct mali_c720_discovery_module *module,
-+			       struct mali_c720_discovery_module *mbist)
-+{
-+	list_add_tail(&mbist->node, &module->mbists);
-+	mbist->mbist_instance_id = module->num_mbists;
-+	module->num_mbists++;
-+}
-+
-+static void
-+mali_c720_discovery_link_config_crc(struct mali_c720_discovery_module *module,
-+				    struct mali_c720_discovery_module *config_crc)
-+{
-+	list_add_tail(&config_crc->node, &module->config_crcs);
-+	config_crc->config_crc_instance_id = module->num_config_crcs;
-+	module->num_config_crcs++;
-+}
-+
-+static void
-+mali_c720_discovery_link_clock_gating(struct mali_c720_discovery_module *module,
-+				      struct mali_c720_discovery_module *clock_gating)
-+{
-+	list_add_tail(&clock_gating->node, &module->clock_gating);
-+	clock_gating->clock_gating_instance_id = module->num_clock_gating;
-+	module->num_clock_gating++;
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_find_module(struct mali_c720_discovery_pipeline *pipeline,
-+				enum mali_c720_discovery_module_id module_id,
-+				unsigned int module_instance)
-+{
-+	struct mali_c720_discovery_module *module;
-+
-+	if (!pipeline)
-+		return NULL;
-+
-+	list_for_each_entry(module, &pipeline->modules, node) {
-+		if (module->id == module_id &&
-+		    module->instance_id == module_instance)
-+			return module;
-+	}
-+
-+	return NULL;
-+}
-+
-+static struct mali_c720_discovery_module *
-+mali_c720_discovery_get_module(struct mali_c720_discovery *discovery,
-+			       const struct mali_c720_discovery_target *target)
-+{
-+	struct mali_c720_discovery_pipeline *pipeline;
-+
-+	if (target->module_id <= MALI_C720_DISC_MODULE_ID_NONE ||
-+	    target->module_id >= MALI_C720_DISC_MODULE_ID_MAX ||
-+	    target->module_instance >= MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES)
-+		return NULL;
-+
-+	pipeline = mali_c720_discovery_get_pipeline(discovery, target->pipeline_id,
-+						    target->pipeline_instance);
-+	if (!pipeline || !pipeline->present)
-+		return NULL;
-+
-+	return mali_c720_discovery_find_module(pipeline, target->module_id,
-+					       target->module_instance);
-+}
-+
-+static const struct mali_c720_discovery_table *
-+mali_c720_discovery_find_memory(const struct mali_c720_discovery_module *module,
-+				unsigned int table_id)
-+{
-+	const struct mali_c720_discovery_table *memory;
-+
-+	list_for_each_entry(memory, &module->memories, node) {
-+		if (memory->id == table_id)
-+			return memory;
-+	}
-+
-+	return NULL;
-+}
-+
-+static int mali_c720_discovery_parse_module_record(struct mali_c720 *mali_c720,
-+						   u32 record,
-+						   struct mali_c720_disc_v1_module_desc *module)
-+{
-+	module->id =
-+		mali_c720_discovery_module_id_from_v1_id(mali_c720_discovery_field_id(record));
-+	module->instance_id =
-+		FIELD_GET(MALI_C720_DISC_V1_MODULE_INSTANCE_MASK, record);
-+	module->removed = !!(record & MALI_C720_DISC_V1_MODULE_REMOVED_MASK);
-+	module->offset =
-+		FIELD_GET(MALI_C720_DISC_V1_MODULE_OFFSET_MASK, record) << 4;
-+
-+	if ((u64)module->offset + sizeof(u32) > mali_c720->registers.context_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_discovery_parse_memory_record(struct mali_c720 *mali_c720,
-+						   u32 record,
-+						   struct mali_c720_disc_v1_memory_desc *memory)
-+{
-+	u32 log2_size;
-+	u64 end;
-+
-+	memory->table_id =
-+		FIELD_GET(MALI_C720_DISC_V1_MEMORY_TABLE_ID_MASK, record);
-+	memory->offset =
-+		FIELD_GET(MALI_C720_DISC_V1_MEMORY_OFFSET_MASK, record) << 4;
-+
-+	log2_size = FIELD_GET(MALI_C720_DISC_V1_MEMORY_SIZE_MASK, record);
-+	if (log2_size > 10)
-+		return -EINVAL;
-+
-+	memory->size = 16U << log2_size;
-+	if (record & MALI_C720_DISC_V1_MEMORY_SCALAR_SUFFIX_MASK)
-+		memory->size += 32;
-+
-+	end = (u64)memory->offset + memory->size;
-+	if (end > mali_c720->registers.context_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static void mali_c720_discovery_parse_version_record(u32 record,
-+						     struct mali_c720_disc_v1_version_desc *version)
-+{
-+	version->patch = FIELD_GET(MALI_C720_DISC_V1_VERSION_PATCH_MASK, record);
-+	version->minor = FIELD_GET(MALI_C720_DISC_V1_VERSION_MINOR_MASK, record);
-+	version->major = FIELD_GET(MALI_C720_DISC_V1_VERSION_MAJOR_MASK, record);
-+}
-+
-+static void mali_c720_discovery_parse_param_record(u32 record,
-+						   struct mali_c720_disc_v1_param_desc *param)
-+{
-+	param->id = FIELD_GET(MALI_C720_DISC_V1_PARAM_ID_MASK, record);
-+	param->value = FIELD_GET(MALI_C720_DISC_V1_PARAM_VALUE_MASK, record);
-+}
-+
-+static int mali_c720_discovery_parse_subpipe_header(u32 record,
-+						    struct mali_c720_disc_v1_subpipe_header *header)
-+{
-+	header->type = FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_TYPE_MASK, record);
-+	header->instance_id =
-+		FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_INSTANCE_MASK, record);
-+	header->desc_count =
-+		FIELD_GET(MALI_C720_DISC_V1_SUBPIPE_DESC_COUNT_MASK, record);
-+
-+	if (header->type >= MALI_C720_DISC_V1_SUBPIPE_ID_MAX)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int mali_c720_discovery_parse_v1(struct mali_c720 *mali_c720,
-+					struct mali_c720_discovery *discovery,
-+					const __le32 *records,
-+					u16 desc_count)
-+{
-+	struct mali_c720_discovery_pipeline *pipeline;
-+	struct mali_c720_discovery_pipeline *current_subpipe = NULL;
-+	struct mali_c720_discovery_module *current_module = NULL;
-+	struct mali_c720_discovery_module *last_module = NULL;
-+	enum mali_c720_discovery_pipeline_id current_pipeline_id =
-+		MALI_C720_DISC_PIPE_MAX;
-+	unsigned int current_pipeline_instance = 0;
-+	u16 subpipe_desc_count = 0;
 +	unsigned int i;
 +
-+	pipeline = NULL;
-+
-+	for (i = 0; i <= desc_count; i++) {
-+		struct mali_c720_discovery_module *module;
-+		struct mali_c720_disc_v1_subpipe_header subpipe;
-+		u32 record = le32_to_cpu(records[i]);
-+		u8 field_id = mali_c720_discovery_field_id(record);
-+		bool in_subpipe = current_subpipe;
-+
-+		switch (field_id) {
-+		case MALI_C720_DISC_V1_FIELD_LIST_HEADER:
-+			if (i) {
-+				dev_err(mali_c720->dev,
-+					"unexpected discovery list header at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			pipeline = mali_c720_discovery_get_pipeline(discovery,
-+								    MALI_C720_DISC_PIPE_GLOBAL, 0);
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"Failed to fetch global pipeline\n");
-+				return -EINVAL;
-+			}
-+
-+			pipeline->present = true;
-+			pipeline->id = MALI_C720_DISC_PIPE_GLOBAL;
-+			pipeline->instance_id = 0;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = MALI_C720_DISC_PIPE_GLOBAL;
-+			current_pipeline_instance = 0;
-+			break;
-+		case MALI_C720_DISC_V1_FIELD_LIST_FOOTER:
-+			if (i != desc_count || current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"unexpected discovery list footer at record %u\n", i);
-+				return -EINVAL;
-+			}
-+			break;
-+		case MALI_C720_DISC_V1_FIELD_SUBPIPE_HEADER:
-+		{
-+			enum mali_c720_discovery_pipeline_id pipeline_id;
-+
-+			if (current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"nested sub-pipeline header at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			if (mali_c720_discovery_parse_subpipe_header(record, &subpipe)) {
-+				dev_err(mali_c720->dev,
-+					"invalid sub-pipeline header at record %u\n", i);
-+					return -EINVAL;
-+			}
-+
-+			if (!subpipe.desc_count) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count is zero at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			pipeline_id =
-+				mali_c720_discovery_v1_subpipe_id_to_pipeline_id(subpipe.type);
-+			if (pipeline_id >= MALI_C720_DISC_PIPE_MAX) {
-+				dev_err(mali_c720->dev,
-+					"unsupported v1 sub-pipeline type %u at record %u\n",
-+					subpipe.type, i);
-+				return -EINVAL;
-+			}
-+
-+			pipeline = mali_c720_discovery_get_pipeline(discovery, pipeline_id,
-+								    subpipe.instance_id);
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"Failed to fetch sub-pipeline type %u instance %u\n",
-+					pipeline_id, subpipe.instance_id);
-+				return -EINVAL;
-+			}
-+
-+			pipeline->present = true;
-+			pipeline->id = pipeline_id;
-+			pipeline->instance_id = subpipe.instance_id;
-+			subpipe_desc_count = subpipe.desc_count;
-+			current_subpipe = pipeline;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = pipeline_id;
-+			current_pipeline_instance = subpipe.instance_id;
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_SUBPIPE_FOOTER:
-+			if (!current_subpipe) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline footer without matching header at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			if (subpipe_desc_count - 1 != 0) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count mismatch at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			current_subpipe = NULL;
-+			pipeline = NULL;
-+			current_module = NULL;
-+			last_module = NULL;
-+			current_pipeline_id = MALI_C720_DISC_PIPE_MAX;
-+			current_pipeline_instance = 0;
-+			break;
-+		case MALI_C720_DISC_V1_FIELD_EXT_MEMORY:
-+		{
-+			struct mali_c720_discovery_table *memory_entry;
-+			struct mali_c720_disc_v1_memory_desc memory;
-+
-+			if (!current_module) {
-+				dev_err(mali_c720->dev,
-+					"memory descriptor without active module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			if (mali_c720_discovery_parse_memory_record(mali_c720, record,
-+								    &memory)) {
-+				dev_err(mali_c720->dev,
-+					"invalid memory descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			memory_entry = mali_c720_discovery_alloc_memory(mali_c720,
-+									discovery);
-+			if (!memory_entry)
-+				return -ENOMEM;
-+
-+			memory_entry->id = memory.table_id;
-+			memory_entry->base = memory.offset;
-+			memory_entry->size = memory.size;
-+			mali_c720_discovery_link_memory(current_module, memory_entry);
-+
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_EXT_VERSION:
-+		{
-+			struct mali_c720_disc_v1_version_desc version_desc;
-+
-+			if (!last_module) {
-+				dev_err(mali_c720->dev,
-+					"version descriptor without preceding module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			mali_c720_discovery_parse_version_record(record,
-+								 &version_desc);
-+
-+			last_module->version.present = true;
-+			last_module->version.major = version_desc.major;
-+			last_module->version.minor = version_desc.minor;
-+			last_module->version.patch = version_desc.patch;
-+
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_FIELD_EXT_PARAMETER:
-+		{
-+			struct mali_c720_discovery_param *param_entry;
-+			struct mali_c720_disc_v1_param_desc param_desc;
-+
-+			if (!last_module) {
-+				dev_err(mali_c720->dev,
-+					"parameter descriptor without preceding module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			param_entry = mali_c720_discovery_alloc_param(mali_c720,
-+								      discovery);
-+			if (!param_entry)
-+				return -ENOMEM;
-+
-+			mali_c720_discovery_parse_param_record(record, &param_desc);
-+			param_entry->id = param_desc.id;
-+			param_entry->value = param_desc.value;
-+			mali_c720_discovery_link_param(last_module, param_entry);
-+
-+			break;
-+		}
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+		case MALI_C720_DISC_V1_MODULE_ID_MODULE_CG_CONTROL:
-+		{
-+			struct mali_c720_disc_v1_module_desc module_desc;
-+			struct mali_c720_discovery_module *control_module;
-+
-+			if (!current_module) {
-+				dev_err(mali_c720->dev,
-+					"control descriptor without active module at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			if (mali_c720_discovery_parse_module_record(mali_c720, record,
-+								    &module_desc)) {
-+				dev_err(mali_c720->dev,
-+					"invalid control module descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
-+
-+			control_module = mali_c720_discovery_alloc_module(mali_c720,
-+									  discovery);
-+			if (!control_module)
-+				return -ENOMEM;
-+
-+			control_module->id = module_desc.id;
-+			control_module->instance_id = module_desc.instance_id;
-+			control_module->found = true;
-+			control_module->present = !module_desc.removed;
-+			control_module->base = module_desc.offset;
-+
-+			switch (field_id) {
-+			case MALI_C720_DISC_V1_MODULE_ID_MODULE_BIST_CONTROL:
-+				mali_c720_discovery_link_mbist(current_module,
-+							       control_module);
-+				break;
-+			case MALI_C720_DISC_V1_MODULE_ID_MODULE_CRC_CONTROL:
-+				mali_c720_discovery_link_config_crc(current_module,
-+								    control_module);
-+				break;
-+			default:
-+				mali_c720_discovery_link_clock_gating(current_module,
-+								      control_module);
-+				break;
-+			}
-+
-+			last_module = control_module;
-+
-+			break;
-+		}
-+		default:
-+		{
-+			struct mali_c720_disc_v1_module_desc module_desc;
-+
-+			if (!mali_c720_discovery_is_module_id(field_id)) {
-+				dev_err(mali_c720->dev,
-+					"unknown discovery field id %u at record %u\n",
-+					field_id, i);
-+				return -EINVAL;
-+			}
-+			if (!pipeline) {
-+				dev_err(mali_c720->dev,
-+					"module descriptor without active pipeline at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			if (mali_c720_discovery_parse_module_record(mali_c720, record,
-+								    &module_desc)) {
-+				dev_err(mali_c720->dev,
-+					"invalid module descriptor at record %u\n", i);
-+				return -EINVAL;
-+			}
-+			if (module_desc.id == MALI_C720_DISC_MODULE_ID_NONE) {
-+				dev_err(mali_c720->dev,
-+					"unsupported module id %u at record %u\n",
-+					field_id, i);
-+				return -EINVAL;
-+			}
-+
-+			if (module_desc.instance_id >=
-+			    MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES) {
-+				dev_err(mali_c720->dev,
-+					"module %u instance %u exceeds supported limit %u at record %u\n",
-+					module_desc.id,
-+					module_desc.instance_id,
-+					MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES, i);
-+				return -EINVAL;
-+			}
-+
-+			module = mali_c720_discovery_alloc_module(mali_c720, discovery);
-+			if (!module)
-+				return -ENOMEM;
-+
-+			module->id = module_desc.id;
-+			module->instance_id = module_desc.instance_id;
-+			module->found = true;
-+			module->present = !module_desc.removed;
-+			module->base = module_desc.offset;
-+
-+			if (current_module) {
-+				if (module_desc.id == MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE &&
-+				    current_module->id != MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE) {
-+					mali_c720_discovery_link_fbist(current_module,
-+								       module);
-+				} else {
-+					mali_c720_discovery_link_pipeline_module(pipeline, module);
-+					current_module = module;
-+				}
-+			} else if (list_empty(&pipeline->modules)) {
-+				mali_c720_discovery_link_pipeline_module(pipeline, module);
-+				current_module = module;
-+			} else {
-+				dev_err(mali_c720->dev,
-+					"failed to link module id %u instance %u in pipeline %u instance %u\n",
-+					module_desc.id, module_desc.instance_id,
-+					current_pipeline_id, current_pipeline_instance);
-+				return -EINVAL;
-+			}
-+
-+			last_module = module;
-+
-+			break;
-+		}
-+		}
-+
-+		if (in_subpipe) {
-+			if (!subpipe_desc_count) {
-+				dev_err(mali_c720->dev,
-+					"sub-pipeline descriptor count exhausted at record %u\n",
-+					i);
-+				return -EINVAL;
-+			}
-+
-+			subpipe_desc_count--;
-+		}
++	for (i = 0; i < ARRAY_SIZE(mali_c720_mbus_fmts); i++) {
++		if (mali_c720_mbus_fmts[i].code == code)
++			return &mali_c720_mbus_fmts[i];
 +	}
 +
-+	return 0;
++	return NULL;
 +}
 +
-+int mali_c720_discovery_init(struct mali_c720 *mali_c720, resource_size_t reg_size)
++const struct mali_c720_mbus_format_info *
++mali_c720_get_mbus_config_by_matched_index(unsigned int index,
++					   const struct mali_c720_mbus_format_match *match)
 +{
-+	struct mali_c720_discovery *discovery = &mali_c720->discovery;
-+	__le32 *records;
-+	u32 header;
-+	u32 footer;
-+	u16 desc_count;
-+	u16 version;
-+	u16 footer_crc;
-+	u16 computed_crc;
-+	unsigned int pipeline_id;
-+	unsigned int instance_id;
-+	size_t word_count;
-+	int ret;
++	unsigned int i;
++	unsigned int count = 0;
 +
-+	header = mali_c720_read_raw(mali_c720, CAPABILITY_DISCOVERY_HEADER_OFFSET);
-+	if (mali_c720_discovery_field_id(header) !=
-+	    MALI_C720_DISC_V1_FIELD_LIST_HEADER) {
-+		dev_err(mali_c720->dev, "discovery header missing\n");
-+		return -EINVAL;
++	for (i = 0; i < ARRAY_SIZE(mali_c720_mbus_fmts); i++) {
++		if (!mali_c720_validate_mbus_format_match(&mali_c720_mbus_fmts[i],
++							  match))
++			continue;
++
++		if (count++ == index)
++			return &mali_c720_mbus_fmts[i];
 +	}
 +
-+	version = FIELD_GET(MALI_C720_DISC_V1_LIST_VERSION_MASK, header);
-+	if (version != 1) {
-+		dev_err(mali_c720->dev, "unsupported discovery version %u\n",
-+			version);
-+		return -EINVAL;
-+	}
-+
-+	desc_count = FIELD_GET(MALI_C720_DISC_V1_LIST_DESC_COUNT_MASK, header);
-+	if (desc_count < 2) {
-+		dev_err(mali_c720->dev, "discovery descriptor count %u is invalid\n",
-+			desc_count);
-+		return -EINVAL;
-+	}
-+
-+	word_count = (size_t)desc_count + 1;
-+	if (word_count > reg_size / sizeof(u32)) {
-+		dev_err(mali_c720->dev,
-+			"discovery table exceeds mapped register space (%zu words > %pa bytes)\n",
-+			word_count, &reg_size);
-+		return -EINVAL;
-+	}
-+
-+	records = kvcalloc(word_count, sizeof(*records), GFP_KERNEL);
-+	if (!records)
-+		return -ENOMEM;
-+
-+	memcpy_fromio(records, mali_c720->base, word_count * sizeof(*records));
-+
-+	footer = le32_to_cpu(records[desc_count]);
-+	if (mali_c720_discovery_field_id(footer) !=
-+	    MALI_C720_DISC_V1_FIELD_LIST_FOOTER) {
-+		dev_err(mali_c720->dev, "discovery footer missing\n");
-+		ret = -EINVAL;
-+		goto out_free_records;
-+	}
-+
-+	footer_crc = FIELD_GET(MALI_C720_DISC_V1_FOOTER_CRC_MASK, footer);
-+	computed_crc = mali_c720_discovery_crc16_ibm_3740(records, desc_count);
-+	if (computed_crc != footer_crc) {
-+		dev_err(mali_c720->dev,
-+			"discovery CRC mismatch: computed 0x%04x expected 0x%04x\n",
-+			computed_crc, footer_crc);
-+		ret = -EINVAL;
-+		goto out_free_records;
-+	}
-+
-+	memset(discovery, 0, sizeof(*discovery));
-+	discovery->version = MALI_C720_DISCOVERY_VERSION_1;
-+	for (pipeline_id = 0; pipeline_id < MALI_C720_DISC_PIPE_MAX; pipeline_id++)
-+		for (instance_id = 0;
-+		     instance_id < MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES;
-+		     instance_id++)
-+			INIT_LIST_HEAD(&discovery->pipelines[pipeline_id][instance_id].modules);
-+
-+	ret = mali_c720_discovery_parse_v1(mali_c720, discovery, records,
-+					   desc_count);
-+
-+out_free_records:
-+	kvfree(records);
-+	return ret;
++	return NULL;
 +}
 +
-+int mali_c720_discovery_get_module_base(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target,
-+					u32 *base)
++const struct mali_c720_mbus_format_info *
++mali_c720_shift_mbus_format(const struct mali_c720_mbus_format_info *format,
++			    enum mali_c720_format_depth out_depth)
 +{
-+	const struct mali_c720_discovery_module *module;
++	unsigned int i;
 +
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found) {
-+		dev_warn_once(mali_c720->dev,
-+			      "No module found for module id %u instance %u in pipeline %u instance %u\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENOENT;
++	if (format->depth == out_depth)
++		return format;
++
++	for (i = 0; i < ARRAY_SIZE(mali_c720_mbus_fmts); i++) {
++		if (mali_c720_mbus_fmts[i].type == format->type &&
++		    mali_c720_mbus_fmts[i].depth == out_depth)
++			return &mali_c720_mbus_fmts[i];
 +	}
 +
-+	if (!module->present) {
-+		dev_warn_once(mali_c720->dev,
-+			      "module id %u instance %u in pipeline %u instance %u is not present\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENODEV;
-+	}
-+
-+	*base = module->base;
-+	return 0;
++	return NULL;
 +}
 +
-+int mali_c720_discovery_get_module_table_base(struct mali_c720 *mali_c720,
-+					      const struct mali_c720_discovery_target *target,
-+					      unsigned int table_id,
-+					      u32 *base)
++bool
++mali_c720_mbus_code_supports_fmt(const struct mali_c720_v4l2_format_info *fmt,
++				 u32 code)
 +{
-+	const struct mali_c720_discovery_module *module;
-+	const struct mali_c720_discovery_table *memory;
++	/* Display all formats if no code is provided */
++	if (!code)
++		return true;
 +
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found) {
-+		dev_warn_once(mali_c720->dev,
-+			      "No module found for module id %u instance %u in pipeline %u instance %u\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENOENT;
-+	}
-+
-+	if (!module->present) {
-+		dev_warn_once(mali_c720->dev,
-+			      "module id %u instance %u in pipeline %u instance %u is not present\n",
-+			      target->module_id, target->module_instance,
-+			      target->pipeline_id, target->pipeline_instance);
-+		return -ENODEV;
-+	}
-+
-+	memory = mali_c720_discovery_find_memory(module, table_id);
-+	if (!memory)
-+		return -ENOENT;
-+
-+	*base = memory->base;
-+
-+	return 0;
++	return fmt->mbus_code == code;
 +}
 +
-+bool mali_c720_discovery_module_present(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target)
++bool
++mali_c720_format_supported_by_vdev(const struct mali_c720_v4l2_format_info *fmt,
++				   unsigned int dev_id)
 +{
-+	const struct mali_c720_discovery_module *module;
++	if (fmt->supported_mask & BIT(dev_id))
++		return true;
 +
-+	module = mali_c720_discovery_get_module(&mali_c720->discovery, target);
-+	if (!module || !module->found)
-+		return false;
-+
-+	return module->present;
++	return false;
 +}
-diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h
++
++static int
++mali_c720_validate_v4l2_format_match(const struct mali_c720_v4l2_format_info *format,
++				     const struct mali_c720_v4l2_format_match *match)
++{
++	if (!mali_c720_mbus_code_supports_fmt(format, match->mbus_code))
++		return 0;
++
++	if (!mali_c720_format_supported_by_vdev(format, match->dev_id))
++		return 0;
++
++	return 1;
++}
++
++const struct mali_c720_v4l2_format_info *
++mali_c720_get_v4l2_config_by_fourcc(u32 fourcc)
++{
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(mali_c720_v4l2_fmts); i++) {
++		if (mali_c720_v4l2_fmts[i].fourcc == fourcc)
++			return &mali_c720_v4l2_fmts[i];
++	}
++
++	return NULL;
++}
++
++const struct mali_c720_v4l2_format_info *
++mali_c720_get_v4l2_config_by_matched_index(unsigned int index,
++					   const struct mali_c720_v4l2_format_match *match)
++{
++	unsigned int i;
++	unsigned int count = 0;
++
++	for (i = 0; i < ARRAY_SIZE(mali_c720_v4l2_fmts); i++) {
++		if (!mali_c720_validate_v4l2_format_match(&mali_c720_v4l2_fmts[i], match))
++			continue;
++
++		if (count++ == index)
++			return &mali_c720_v4l2_fmts[i];
++	}
++
++	return NULL;
++}
+diff --git a/drivers/media/platform/arm/mali-c720/mali-c720-formats.h b/drivers/media/platform/arm/mali-c720/mali-c720-formats.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..de52553876681feda4176682772b1432358b2bb7
+index 0000000000000000000000000000000000000000..5d6f01a14296028ac69affbcbb1e7df3ea62f012
 --- /dev/null
-+++ b/drivers/media/platform/arm/mali-c720/mali-c720-discovery.h
-@@ -0,0 +1,212 @@
++++ b/drivers/media/platform/arm/mali-c720/mali-c720-formats.h
+@@ -0,0 +1,132 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * ARM Mali-C720 ISP Driver - Capability discovery
++ * ARM Mali-C720 ISP Driver - Image signal processor
 + *
 + * Copyright (C) 2026 Arm Ltd
 + */
 +
-+#ifndef MALI_C720_DISCOVERY_H
-+#define MALI_C720_DISCOVERY_H
++#ifndef MALI_C720_FORMATS_H
++#define MALI_C720_FORMATS_H
 +
-+#include <linux/bitops.h>
-+#include <linux/list.h>
++#include <linux/bits.h>
 +#include <linux/types.h>
 +
-+/*
-+ * Capability discovery describes the ISP configuration selected at hardware
-+ * synthesis time, including module presence, instances, register addresses
-+ * and memory tables. The driver parses it during probe and caches the
-+ * configuration for runtime lookups. The hardware topology remains fixed
-+ * at runtime.
-+ *
-+ * The discovery version refers to the format of the table. Future hardware
-+ * revisions may introduce a new version.
-+ */
-+
-+struct mali_c720;
-+
-+#define MALI_C720_DISCOVERY_MAX_MODULES		384
-+#define MALI_C720_DISCOVERY_MAX_MEMORIES	32
-+#define MALI_C720_DISCOVERY_MAX_PARAMS		32
-+#define MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES	4
-+#define MALI_C720_DISCOVERY_MAX_MODULE_INSTANCES	8
-+#define MALI_C720_DISCOVERY_MAX_TABLE_INSTANCES		4
-+
-+enum mali_c720_discovery_version_id {
-+	MALI_C720_DISCOVERY_VERSION_INVALID,
-+	MALI_C720_DISCOVERY_VERSION_1,
++enum mali_c720_format_type {
++	MALI_C720_FORMAT_BAYER_RGGB = BIT(0),
++	MALI_C720_FORMAT_BAYER_GRBG = BIT(1),
++	MALI_C720_FORMAT_BAYER_GBRG = BIT(2),
++	MALI_C720_FORMAT_BAYER_BGGR = BIT(3),
++	MALI_C720_FORMAT_RGB = BIT(4),
++	MALI_C720_FORMAT_YUV = BIT(5),
 +};
 +
-+enum mali_c720_discovery_pipeline_id {
-+	MALI_C720_DISC_PIPE_GLOBAL,
-+	MALI_C720_DISC_PIPE_INPUT,
-+	MALI_C720_DISC_PIPE_HV,
-+	MALI_C720_DISC_PIPE_CV,
-+	MALI_C720_DISC_PIPE_RAW_OUTPUT,
-+	MALI_C720_DISC_PIPE_FR_OUTPUT,
-+	MALI_C720_DISC_PIPE_PYR_OUTPUT,
-+	MALI_C720_DISC_PIPE_FOV_OUTPUT,
-+	MALI_C720_DISC_PIPE_STATS,
-+	MALI_C720_DISC_PIPE_TPG,
-+	MALI_C720_DISC_PIPE_MAX,
++#define MALI_C720_FORMAT_BAYER		(MALI_C720_FORMAT_BAYER_RGGB | \
++					 MALI_C720_FORMAT_BAYER_GRBG | \
++					 MALI_C720_FORMAT_BAYER_GBRG | \
++					 MALI_C720_FORMAT_BAYER_BGGR)
++
++enum mali_c720_format_depth {
++	MALI_C720_FORMAT_8BIT = BIT(0),
++	MALI_C720_FORMAT_10BIT = BIT(1),
++	MALI_C720_FORMAT_12BIT = BIT(2),
++	MALI_C720_FORMAT_14BIT = BIT(3),
++	MALI_C720_FORMAT_16BIT = BIT(4),
++	MALI_C720_FORMAT_20BIT = BIT(5),
++	MALI_C720_FORMAT_24BIT = BIT(6),
 +};
 +
-+enum mali_c720_discovery_module_id {
-+	MALI_C720_DISC_MODULE_ID_NONE = 0,
-+	MALI_C720_DISC_MODULE_ID_CM_FULL,
-+	MALI_C720_DISC_MODULE_ID_GLOBAL_ISP_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_INTERRUPT_CONTROLLER,
-+	MALI_C720_DISC_MODULE_ID_FAULT_COLLECTOR,
-+	MALI_C720_DISC_MODULE_ID_MODULE_BIST_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_MODULE_CRC_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_MODULE_CG_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_CM_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_CM_SLOT_LOADABLE,
-+	MALI_C720_DISC_MODULE_ID_PIPELINE_GLOBAL_CONTROL,
-+	MALI_C720_DISC_MODULE_ID_DIGITAL_GAIN,
-+	MALI_C720_DISC_MODULE_ID_GAIN_AND_OFFSET,
-+	MALI_C720_DISC_MODULE_ID_BLACK_LEVEL,
-+	MALI_C720_DISC_MODULE_ID_WB_GAIN,
-+	MALI_C720_DISC_MODULE_ID_OFFSET,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RAW,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_RAW,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_ROOT_RGB,
-+	MALI_C720_DISC_MODULE_ID_SQUARE_RGB,
-+	MALI_C720_DISC_MODULE_ID_DECOMPANDER,
-+	MALI_C720_DISC_MODULE_ID_FRAME_STITCHING,
-+	MALI_C720_DISC_MODULE_ID_DEFECT_PIXEL,
-+	MALI_C720_DISC_MODULE_ID_RGBIR_REMOSAIC,
-+	MALI_C720_DISC_MODULE_ID_CA_CORRECTION,
-+	MALI_C720_DISC_MODULE_ID_TEMPER,
-+	MALI_C720_DISC_MODULE_ID_SINTER,
-+	MALI_C720_DISC_MODULE_ID_SMART_SHADING,
-+	MALI_C720_DISC_MODULE_ID_RAW_TO_INTENSITY,
-+	MALI_C720_DISC_MODULE_ID_DEHAZE,
-+	MALI_C720_DISC_MODULE_ID_IRIDIX,
-+	MALI_C720_DISC_MODULE_ID_DEMOSAIC_STD,
-+	MALI_C720_DISC_MODULE_ID_DEMOSAIC_DFD,
-+	MALI_C720_DISC_MODULE_ID_PURPLE_FRINGE,
-+	MALI_C720_DISC_MODULE_ID_CCM,
-+	MALI_C720_DISC_MODULE_ID_CNR,
-+	MALI_C720_DISC_MODULE_ID_SCALER_RGB,
-+	MALI_C720_DISC_MODULE_ID_SCALER_RAW,
-+	MALI_C720_DISC_MODULE_ID_CROP,
-+	MALI_C720_DISC_MODULE_ID_SHARPENING_RGB,
-+	MALI_C720_DISC_MODULE_ID_SHARPENING_RAW,
-+	MALI_C720_DISC_MODULE_ID_GAMMA,
-+	MALI_C720_DISC_MODULE_ID_TC_LUT_RGB,
-+	MALI_C720_DISC_MODULE_ID_TC_LUT_RAW,
-+	MALI_C720_DISC_MODULE_ID_OUTPUT_FORMATTER,
-+	MALI_C720_DISC_MODULE_ID_OUTPUT_MULTIPLEXER,
-+	MALI_C720_DISC_MODULE_ID_GAUSSIAN_PYRAMID,
-+	MALI_C720_DISC_MODULE_ID_RAW_STREAM_PACKER,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_MULTI,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_SINGLE,
-+	MALI_C720_DISC_MODULE_ID_TPG_RAW_RGB_SINGLE,
-+	MALI_C720_DISC_MODULE_ID_FGM,
-+	MALI_C720_DISC_MODULE_ID_FBIST_BRIDGE,
-+	MALI_C720_DISC_MODULE_ID_PIPELINE_CRC,
-+	MALI_C720_DISC_MODULE_ID_INPUT_CRC,
-+	MALI_C720_DISC_MODULE_ID_INTENSITY_STATS,
-+	MALI_C720_DISC_MODULE_ID_HISTOGRAM_STATS,
-+	MALI_C720_DISC_MODULE_ID_COLOR_STATS,
-+	MALI_C720_DISC_MODULE_ID_AUTO_FOCUS_STATS,
-+	MALI_C720_DISC_MODULE_ID_MAX,
++enum mali_c720_buffer_layout_ids {
++	MALI_C720_BUFFER_LAYOUT_NORMAL,
++	MALI_C720_BUFFER_LAYOUT_ALTERNATE,
 +};
 +
-+struct mali_c720_discovery_target {
-+	enum mali_c720_discovery_module_id module_id;
-+	u8 module_instance;
-+	enum mali_c720_discovery_pipeline_id pipeline_id;
-+	u8 pipeline_instance;
++enum mali_c720_buffer_align_ids {
++	MALI_C720_BUFFER_ALIGN_DENSE = 0,
++	MALI_C720_BUFFER_ALIGN_LSB = 2,
++	MALI_C720_BUFFER_ALIGN_MSB = 3,
 +};
 +
-+enum mali_c720_discovery_table_scaler_rgb_id {
-+	MALI_C720_DISC_TABLE_SCALER_RGB_H_MEM_ID = 0,
-+	MALI_C720_DISC_TABLE_SCALER_RGB_V_MEM_ID,
-+	MALI_C720_DISC_TABLE_SCALER_RGB_MAX_ID,
++enum mali_c720_buffer_cfg_ids {
++	/* Bayer */
++	MALI_C720_BUFFER_CFG_BAYER24,
++	MALI_C720_BUFFER_CFG_BAYER20_DENSE,
++	MALI_C720_BUFFER_CFG_BAYER16,
++	MALI_C720_BUFFER_CFG_BAYER14_DENSE,
++	MALI_C720_BUFFER_CFG_BAYER12_DENSE,
++	MALI_C720_BUFFER_CFG_BAYER10_DENSE,
++	MALI_C720_BUFFER_CFG_BAYER8,
++
++	/* Packed/Planar for RGB and YUV */
++	MALI_C720_BUFFER_CFG_3SEMIPLANE_24BIT,
++
++	/* YUV */
++	MALI_C720_BUFFER_CFG_NV12,
++
++	MALI_C720_BUFFER_CFG_MAX,
 +};
 +
-+struct mali_c720_discovery_table {
-+	u32 base;
-+	u32 size;
-+	unsigned int id;
-+	struct list_head node;
++struct mali_c720_buffer_cfg {
++	unsigned int data_format;
++	unsigned int data_layout;
++	unsigned int data_align;
++	unsigned int num_fifos;
 +};
 +
-+struct mali_c720_discovery_version {
-+	bool present;
-+	u8 major;
-+	u8 minor;
-+	u8 patch;
++struct mali_c720_v4l2_format_match {
++	u32 mbus_code;
++	unsigned int dev_id;
 +};
 +
-+struct mali_c720_discovery_param {
-+	u8 id;
-+	u16 value;
-+	struct list_head node;
++struct mali_c720_v4l2_format_info {
++	u32 fourcc;
++	unsigned int mbus_code;
++
++	unsigned int comp_planes;
++	unsigned int bpp[4];
++	unsigned int hdiv;
++	unsigned int vdiv;
++
++	/* Mask designating which of the available video devs support this format. */
++	unsigned int supported_mask;
++
++	const struct mali_c720_buffer_cfg *buffer_cfg;
 +};
 +
-+struct mali_c720_discovery_module {
-+	enum mali_c720_discovery_module_id id;
-+	unsigned int instance_id;
-+	bool found;
-+	bool present;
-+	u32 base;
-+	struct mali_c720_discovery_version version;
-+	struct list_head memories;
-+	struct list_head fbists;
-+	struct list_head mbists;
-+	struct list_head config_crcs;
-+	struct list_head clock_gating;
-+	struct list_head params;
-+	struct list_head node;
-+	unsigned int num_memories;
-+	unsigned int num_params;
-+	unsigned int num_fbists;
-+	unsigned int num_mbists;
-+	unsigned int num_config_crcs;
-+	unsigned int num_clock_gating;
-+	unsigned int fbist_instance_id;
-+	unsigned int mbist_instance_id;
-+	unsigned int config_crc_instance_id;
-+	unsigned int clock_gating_instance_id;
++struct mali_c720_mbus_format_match {
++	unsigned int type_mask;
++	unsigned int depth_mask;
 +};
 +
-+struct mali_c720_discovery_pipeline {
-+	bool present;
-+	unsigned int instance_id;
-+	enum mali_c720_discovery_pipeline_id id;
-+	struct list_head modules;
++struct mali_c720_mbus_format_info {
++	enum mali_c720_format_type type;
++	enum mali_c720_format_depth depth;
++	unsigned int bit_depth;
++	u32 code;
++
++	const struct mali_c720_buffer_cfg *buffer_cfg;
 +};
 +
-+struct mali_c720_discovery {
-+	enum mali_c720_discovery_version_id version;
-+	unsigned int next_module_id;
-+	unsigned int next_memory_id;
-+	unsigned int next_param_id;
-+	struct mali_c720_discovery_module
-+		modules[MALI_C720_DISCOVERY_MAX_MODULES];
-+	struct mali_c720_discovery_table
-+		memories[MALI_C720_DISCOVERY_MAX_MEMORIES];
-+	struct mali_c720_discovery_param
-+		params[MALI_C720_DISCOVERY_MAX_PARAMS];
-+	struct mali_c720_discovery_pipeline
-+		pipelines[MALI_C720_DISC_PIPE_MAX][MALI_C720_DISCOVERY_MAX_PIPELINE_INSTANCES];
-+};
++int mali_c720_validate_mbus_format_match(const struct mali_c720_mbus_format_info *format,
++					 const struct mali_c720_mbus_format_match *match);
++const struct mali_c720_mbus_format_info *
++mali_c720_get_mbus_config_by_code(u32 code);
++const struct mali_c720_mbus_format_info *
++mali_c720_get_mbus_config_by_matched_index(unsigned int index,
++					   const struct mali_c720_mbus_format_match *match);
++const struct mali_c720_mbus_format_info *
++mali_c720_shift_mbus_format(const struct mali_c720_mbus_format_info *format,
++			    enum mali_c720_format_depth out_depth);
 +
-+int mali_c720_discovery_init(struct mali_c720 *mali_c720, resource_size_t reg_size);
++bool
++mali_c720_mbus_code_supports_fmt(const struct mali_c720_v4l2_format_info *fmt,
++				 u32 code);
++bool
++mali_c720_format_supported_by_vdev(const struct mali_c720_v4l2_format_info *fmt,
++				   unsigned int dev_id);
++const struct mali_c720_v4l2_format_info *
++mali_c720_get_v4l2_config_by_fourcc(u32 fourcc);
++const struct mali_c720_v4l2_format_info *
++mali_c720_get_v4l2_config_by_matched_index(unsigned int index,
++					   const struct mali_c720_v4l2_format_match *match);
 +
-+int mali_c720_discovery_get_module_base(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target,
-+					u32 *base);
-+
-+int mali_c720_discovery_get_module_table_base(struct mali_c720 *mali_c720,
-+					      const struct mali_c720_discovery_target *target,
-+					      unsigned int table_id,
-+					      u32 *base);
-+
-+bool mali_c720_discovery_module_present(struct mali_c720 *mali_c720,
-+					const struct mali_c720_discovery_target *target);
-+
-+#endif /* MALI_C720_DISCOVERY_H */
++#endif /* MALI_C720_FORMATS_H */
 
 -- 
 2.55.0
