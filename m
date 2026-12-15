@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797335520;
-	b=WbjuhD1bchpQ6jhkIB1aPEVrKYmEPrgFM2jsOMROFFuj0D63H68MAclcPVxbPG6bJlC+
-	 7vkRdojO5zhFdpuV7ydoQKUlqH1xaaB8nZXlHc8Iubrn7x6v9Sa2t7KD6y4IpnECYm+Ws
-	 xTDommDDhGebGgF6a7CYLGeS4/VrQfbJTvFnGVKt1pcbr+p9C3UKACXcZaVfVdtXXvSpJ
-	 F4T+vBvFiw6iW1QivnJUnN92t2ch03nC03EFFxJcrVWCXrWUbDOA1rGzs3S+dMBunYNyC
-	 a/1RzRURdj7f3ztNAgD3DZs3gbo5Rboa4zRwe6CMpQ1srSfkk8Q2UbMsu94JF/TDyiA==
+	t=1797335522;
+	b=kYS8GVhrvPcJiqzIEePox4jCeI9l9WokVxviMPI3dbSt64I57E1iWXEXmk8S08tppP1I
+	 rDJKcauRgEf75RIf4Ub8vtvlymuYAfNyRjdz2Vfw6ygOnRM65c5DUaC0HUUz4usoAaLDd
+	 ewRTwnVojejnd7EfLYD7/SMj7WiCJeWt6lrdYoNUccRov2jmrwyLWXXpPutLxw445OW8P
+	 gCa+GsGSRta73lIqMDbI4jWAe+TSq7Bm5u/jytZgnFhxiohUvKopvx26aEXbGwsn08nBZ
+	 Xyi9x0cQ/9u0WBvHp6dxbYts/8h4fizFrRBChY/Irh81gQ9VZd2IvOd19oQrc9sff1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335522;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZMvOaQ1hVPYek8uCKP+dTxL4Y6Ekbr01cKJwWo4e0s0=;
-	b=Lh4az78IyFjs2eD+72wezNe6sOHz5vCvx6xRo3ghBC7mun0GL8SivC4/wdssVrFaGINm
-	 jIjoajxQiRxpeoBRr3tPr66jhReEgyBxtYHw1w3MDrKvyhoN72d82XJyiYYnAqU+z5Not
-	 i92x4l6paWSzCgsdYoh58PVYZqJWmCr2J5BNmNeSe7ZbWsNqPfYzKBqsZYIc6QFqwpEkD
-	 dvaN/aafvPiP2yquz7NVQXebYY94xVhFGOyqTiuxjS0kPv104lF4cZ1kklioP80aOOB9X
-	 jFwqLA34vTEWsIYsnOksf7ud1OJlzKF++abOijzjR2IAJnFGa49g7L+K0OzdT47xRVQ==
+	bh=B03pqYtrdDfB1arINxSoXRVeNCSwnG6QjIlASSzBUGg=;
+	b=GHHNUjyw6sfXptQftGOHtAlRCc9xXjpgmokUZyEcLFaH4jG57zScQLGiINy0JTzGVGiL
+	 zDSq9/9dMSnQ34Y4iyaK8V4KTetQTSrL4fqLi20FQXam/k0+jVKfyMzSsZAzYt49Mztb1
+	 8h9oELTGJLYuVUdGacB3eiz+3ZDNsPYkJILXlJkMtaoYqRYi+7M0lf6OME2SwbcAfttqT
+	 klqAsX8JsG0akxrgP9cMnbNTD00ABowqGrzU2F4it0O2aIAckoIvEIjX6Z9COGK7jP5Gg
+	 M5JVve5bTZFOgwB+l61XoSG5dV7o/B24+SEpw35ewvLrILHlYXnkHnZ1tYe1QbEnU6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIVe0SoF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aw7qRAxO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB25606A322;
-	Tue, 15 Dec 2026 11:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58287606A326;
+	Tue, 15 Dec 2026 11:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIVe0SoF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aw7qRAxO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797335520;
-	b=jq+KhJcGWlbhOgOQ4NTnZgJ0N7Ilz+eZ0eaFIKO8xUZSA5MGzQ5U5Mi6ImfFBAJLU88Y
-	 D0IBODSTGbFUV/g75UyM3trlb3KmnSABJsExVJTTngVubgO/hhGVIMt1AaS26tpdVSfWO
-	 ffiQUP/qM4p/MffiadsrOV3z119mas76+bFumNc/RbxApH+XmsJ6kgMAAjssPWEsntAgF
-	 vEyxIezbuK+FNI0J6hu0DAv+vuueBb6WEzZYNnc0ICaCvA8QfkpXvf3eWXTcaV0vQbGIY
-	 jucXySoSHdMF12+p6Y+uTTOnG4hdsLKhETg6egCULOmqkhaXt7MvNgsdCiH+Hv5plMA==
+	t=1797335522;
+	b=QpX1WibSKOVdfXB3AWK03jDbKi2ko8guLsxKnqVl/IGba5/WTN6TZHoNWmmoFtI2zw3H
+	 T4qMc0cJayAkEw8hiZutqUNUXslF45mI0ODksZHOWhHHaOIHpjyzE+9MThQSq7w79koPi
+	 wEgbz+ONdDgkjEBOV+izSfIUDtPuB+INowzu4sLXR/Zv38XXKJcRwXnY9zs3mUji2p6U2
+	 bWLVGQ24ejIQ5NnAmY5L180PX/X5gYal/EJVUX/Vc52tlJX1zjgrcGd3A7SCv6RrfLK1j
+	 4/ZODshnDE4VoFfw8ylFqv7OPJpjX1aBZfxarzLLyKhZ1EfUs1VNQ2KTm+QG3P0lc1g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797335520;
+	c=relaxed/relaxed; t=1797335522;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZMvOaQ1hVPYek8uCKP+dTxL4Y6Ekbr01cKJwWo4e0s0=;
-	b=mAad+W8/o0fIprYLw23PVGWkcK/41kaMGP0f0CGxKzcJRAob0E/PgCkNl+LTlyb/KJB+
-	 v8IaKmjyKsQxjtybV+j17TInxW3X5OBl1BRxsGgNR9shTumwo9uX36eJD0X6sDonIsXXW
-	 YyAkTJnqvWTG8Q1Iwv/buzCJGwAQuF0W7SWR81hFYmPCQ6irJdbDQHCxdlm67MNo6tg5p
-	 zZFHGqs5yEH+D2523wtWrAk2qFyalw1OKMLUi4D94eRTBA5dO+w1QHvbGi3GlRaDQYOco
-	 KdaaY8fm+8bI3w1N2alosFkK0EpL2kztNkjGkouAW+rpW0gwKebHsSckUk8IxXaB0pg==
+	bh=B03pqYtrdDfB1arINxSoXRVeNCSwnG6QjIlASSzBUGg=;
+	b=DP5RmBnJGjXCCpcU/90lZ51pBbmRHBC6hRaOzdWnftPZ6xAv277aEpDHk5Fa0TYD+l06
+	 rv2Z+u2GrnOgPKujK6IwidyTJwd37ZgIb02pRPMzAKo9X4+Ve48JtkEKGziRC6FiJia1D
+	 d5jHB1AojUP/G3TdAA6iwT7hwxjmBSThJLxvruNQ+G6PcoTOVEMnUe54ja1zn2DksI7Bb
+	 0SIMBPNhxMnS8tv1TisUnNP4H3m7wmY5oW6svW8F0sXlhjEdg4fsf2bskAZOktTwuxvG8
+	 XKaGPIdQqqguiQbaaQYGtzgSM6RmEuO593OOtm2Cwjet9KbQjMRfuKp2CFZ6+SvW8+w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 423021F0156E;
+	by smtp.kernel.org (Postfix) with ESMTPS id A9E1B1F00936;
 	Tue, 15 Dec 2026 11:51:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335519;
-	bh=ZMvOaQ1hVPYek8uCKP+dTxL4Y6Ekbr01cKJwWo4e0s0=;
+	s=k20260515; t=1797335521;
+	bh=B03pqYtrdDfB1arINxSoXRVeNCSwnG6QjIlASSzBUGg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XIVe0SoFAqCbBg4qGfcS4kB7fKMXGp5Sx9stjQDknLCbzHcftqHgxZH050e+Slzpn
-	 i+wzBQ9/kt0GKZ3dNSg6Qi8/v3BMlYKQDG6dFNbWimmtTb7I0NCKOnB6eR9x+h87lI
-	 Vc7jm9A7Zl8VzzlLh2CtZtMtfAkVfv5HAftyf41vmLZaeqTKjhRswaLVdgAYsAAppG
-	 PfB9vF6aUgDMkt82pC8Odvi/5YI4lMBvAFWp1eXtqOqj5TFAqIfzQlZWsn7XyeE5cp
-	 6sG7Zhv+qAe8GkGpRZcJB+9E/1sLIdAz3Wa0nqwJm6PSlsuL4aS+4Rl3EREYMqhHOn
-	 euqsgSII1nVlg==
+	b=Aw7qRAxO4q5us/vbWzIMwBuibO9EH86DKLrEhiz/EAKroj+EulYtK69w9k0m1Nxjj
+	 9vgpQ2qqcdI2bHTyXnT5jOII6zpL0lFTmvSeNN5aIxsmXX1SHn5hjpCcMO4cdC6Tsz
+	 EZjw6JkRbT5KAn2gkwaOC3cuHw511/1fTCa74Rk8dUeu97Hk5usijVFCcWq7yXNWAl
+	 p9M8gVpUEc+90S9QGCyNkOMTmfaG4c6cFqwyXE+mwJlt+gpBmEMX3/i7kEfC0gVzHF
+	 mWrx2+h/Xnq0K40NiDg0+uonzV7Xqp2IyFyyul1TkC5YqpF7TVWm4zrLuLa9VI5UrA
+	 IbBZPwbwzmmfA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6EFA540F0;
-	Tue, 15 Dec 2026 11:51:58 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3CF9C540F8;
+	Tue, 15 Dec 2026 11:51:59 +0000 (UTC)
 From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Tue, 15 Dec 2026 13:51:41 +0200
-Subject: [PATCH v3 2/7] dt-bindings: interrupt-controller: Add NXP S32N79
- MRU MSI controller
+Date: Tue, 15 Dec 2026 13:51:43 +0200
+Subject: [PATCH v3 4/7] MAINTAINERS: Add entry for NXP S32N79 MRU MSI
+ controller driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-s32n79-mru-msi-v3-2-6a6aa759cdff@oss.nxp.com>
+Message-Id: <20261215-b4-s32n79-mru-msi-v3-4-6a6aa759cdff@oss.nxp.com>
 References: <20261215-b4-s32n79-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com>
 In-Reply-To: <20261215-b4-s32n79-mru-msi-v3-0-6a6aa759cdff@oss.nxp.com>
 To: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: echanude@redhat.com, imx@lists.linux.dev, devicetree@vger.kernel.org,
  Radu Rendec <radu@rendec.net>, linux-kernel@vger.kernel.org, 
  aruizrui@redhat.com, Pengutronix Kernel Team <kernel@pengutronix.de>
 X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797335516; l=4452;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797335516; l=1137;
  i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=i50mt73L3krUE8o+3x0gTbxg+OzImqcnX/4Yb5M0jJg=;
- b=MhdOl5LhhmL18cj3eUReY22DSlYhs9P/8DdySEzSbEIwJFYWmmOAcO/5PY2rPtH22azaMJ8uY
- lFzwAWJ7nTMDBqM6GpONnLEWymswZtSm8G8qaYB+kjzkIAu343Vcwtf
+ bh=Qmx7hmt9+GQTUWS7vcSYZyWYkJ/vsMI4EYSeMorsJsQ=;
+ b=EFysCL0+rxd2RuuOBqVT+voGvbTo4/6/eg4hg0UxqwTLGVSQ/W5uOnKG7tksXTBX0G3IFYC4G
+ L5SWzWvbqHwAv48DeW0CPQdr1hlpdfmtJSdO2YEku0udmYZ39iGwLZW
 X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
  pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
 X-Endpoint-Received: by B4 Relay for
@@ -113,141 +113,36 @@ Content-Transfer-Encoding: 7bit
 
 From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Add the binding for the Message Receive Unit (MRU) MSI controller found on
-the NXP S32N79 SoC.
-
-On S32N79, a hardware erratum prevents the MSI writes of the integrated
-NETC endpoints from being translated by the GIC ITS. The MSIs of these
-endpoints are therefore targeted at the mailboxes of MRU instances, and
-the MRUs raise GIC SPIs on their behalf.
-
-The node holds the MRU instances used for this, one child node per
-instance. A child uses the nxp,s32n79-mru compatible with its own
-register space, interrupt and clock, and the parent node defines its use
-as an MSI frame. The children are not mailbox controllers, so they
-must not have the #mbox-cells property.
-
-All the frames form one MSI controller. The vectors of a PCI function
-come from a single MSI parent domain, and that domain has to span all the
-instances so that consecutive vectors land on different SPIs.
-
-The MSI specifier is empty, because the MRU does not use the requester ID
-of the device, so #msi-cells is required and must be 0.
+Add a MAINTAINERS entry for the NXP S32N79 MRU MSI controller driver and
+its devicetree bindings, the MRU MSI controller binding and the MRU
+binding that its child nodes use.
 
 Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 ---
- .../interrupt-controller/nxp,s32n79-mru-msi.yaml   | 103 +++++++++++++++++++++
- 1 file changed, 103 insertions(+)
+ MAINTAINERS | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
-new file mode 100644
-index 000000000000..7c0c8c4c3388
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
-@@ -0,0 +1,103 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/nxp,s32n79-mru-msi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..df6ba02bcaf5 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20273,6 +20273,16 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
+ F:	drivers/extcon/extcon-ptn5150.c
+ 
++NXP S32N79 MRU MSI CONTROLLER DRIVER
++M:	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
++R:	NXP S32 Linux Team <s32@nxp.com>
++L:	imx@lists.linux.dev
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
++F:	Documentation/devicetree/bindings/mailbox/nxp,s32n79-mru.yaml
++F:	drivers/irqchip/irq-mru-msi.c
 +
-+title: NXP S32N79 Message Receive Unit (MRU) MSI controller
-+
-+maintainers:
-+  - Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-+
-+description: |
-+  A set of Message Receive Unit (MRU) instances used as one MSI controller.
-+  PCIe endpoints target the mailboxes of the instances with their MSI and
-+  MSI-X writes. The S32N79 integrated NETC endpoints need it, because a
-+  hardware erratum keeps their MSI writes from being translated by the GIC
-+  ITS.
-+
-+  Each child node is an MRU instance used as an MSI frame. All the frames
-+  form one MSI controller, so that the vectors of one PCI function can be
-+  spread over the instances and therefore over different interrupts.
-+
-+allOf:
-+  - $ref: /schemas/interrupt-controller/msi-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: nxp,s32n79-mru-msi
-+
-+  ranges: true
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+  msi-controller: true
-+
-+  "#msi-cells":
-+    const: 0
-+
-+patternProperties:
-+  "^mailbox@[0-9a-f]+$":
-+    type: object
-+    description:
-+      An MRU instance used as an MSI frame. The first mailbox of each
-+      channel is an MSI vector.
-+    $ref: /schemas/mailbox/nxp,s32n79-mru.yaml#
-+    unevaluatedProperties: false
-+
-+    properties:
-+      "#mbox-cells": false
-+
-+    required:
-+      - interrupts
-+
-+required:
-+  - compatible
-+  - ranges
-+  - "#address-cells"
-+  - "#size-cells"
-+  - msi-controller
-+  - "#msi-cells"
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    msi-controller@40a40000 {
-+        compatible = "nxp,s32n79-mru-msi";
-+        ranges = <0x0 0x40a40000 0x1100000>;
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        msi-controller;
-+        #msi-cells = <0>;
-+
-+        mailbox@0 {
-+            compatible = "nxp,s32n79-mru";
-+            reg = <0x0 0x40000>;
-+            clocks = <&clks 0x10a>;
-+            clock-names = "ipg";
-+            interrupts = <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>;
-+        };
-+
-+        mailbox@40000 {
-+            compatible = "nxp,s32n79-mru";
-+            reg = <0x40000 0x40000>;
-+            clocks = <&clks 0x10a>;
-+            clock-names = "ipg";
-+            interrupts = <GIC_SPI 706 IRQ_TYPE_LEVEL_HIGH>;
-+        };
-+
-+        mailbox@1000000 {
-+            compatible = "nxp,s32n79-mru";
-+            reg = <0x1000000 0x40000>;
-+            clocks = <&clks 0x12e>;
-+            clock-names = "ipg";
-+            interrupts = <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>;
-+        };
-+    };
+ NXP SGTL5000 DRIVER
+ M:	Fabio Estevam <festevam@gmail.com>
+ L:	linux-sound@vger.kernel.org
 
 -- 
 2.43.0
