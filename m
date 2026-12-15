@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309924;
-	b=fO0tEufHWyHSWkX2vovWDOYi1Ifh0pnPmEmS0RUZQFYY2jZA6w7ZKjjb4zdTnEwNN79o
-	 1yMRx/ZpZXeCtyUKG8s0Kos6V6tJnF5r28V34A9/jqSx5A2P7CLb0UsekXf1+aZtLZWaT
-	 tUXrBieIVzQu9j7lYGwMyHNCNge+UuCFjrTGwBp791LDJcNl3UPP+GMF6luuYgKxUUAG2
-	 ZRGS1ARMbk7qTT+yRlsSf12ZdOZjFBHe1ETXYQBByVQA+xmTYBhVaWmocr0gw8kabu869
-	 e0ISJ0tqMWdMF96olnxMsfHXdeiKpvZvtelZQF37/0wv7mDVTbO9a9w7YH63lXM7FgQ==
+	t=1797310100;
+	b=X+CPiYD96xaj+1oafbhYFsi6WvP6TE41sIgHG+TgYivOPOj1+Du9LcVsma4hNsj7Z1Xv
+	 egNWG4+q7wJUkWhZwKdkm0tONWDXcH+FPBtCfKd4oSJxX3pxrrXl9/3R1bHlSiKIyPjbX
+	 M1rloBZ/hf+S1vS6gwtxp9F6nJh7020nXeMmVGYu+meybsO0yF+fuh4eCOmU/ZTHsAh1w
+	 /6Kp1kGELK8NYvWxrSmMlfDQXuVtwn3FO+U7GQxl3vKFES02h/2umLgY2Y5e2VNRIMJDE
+	 AiWkX2JMqopvAoA2KSugHmsYoOfAkOTMy4tVt1poBnOSQBWy8MfaQ0fnYKP/0+UBrng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310100;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l9OAIvzckeRKW1MBqHjFg+u6+brioAlQOzQHtWIPOsI=;
-	b=iv+Z1Wua0/NyvRTIoiMdEhuPsGskIWwNQYaL0mPgY/iSZU73LY3zstkmEBXhx0/PcO3B
-	 5v9w1ZgI3KRAIw3BDNimu3YPMv8B8AM7udJpaSOwzBaM+yXg0NiMeYYe8PXPDMuTX96Re
-	 i6ZQhDEolqVSryDTxeRGtWXBwDGVK2e9bw7990J80w13DzeJNYoQFu8/CMhtWIWkYpGLa
-	 Na5bdtEOuVFZNrvakU8UAxTzv8L31LMkjr+Z32g8pr1qhBEzoZofalImQBMsiZJkOKGdT
-	 89VOo6YN+mOtLKwT0L3O9un7RYw2d6tr7kkTq6BsHpUHMt/z/ECcaNl9BOaxyNbhlHA==
+	bh=oCLjNziWSgVhuaovf//VviFDpLfbq+3sA685Vef1prw=;
+	b=30xheJl2um2WE5mcg+8PiMkpOZ3CjrwpmWBdTNGRG/HMfVOJl4rwVj+7Lo1P69S1lbgH
+	 GXD0YsNt7uibMehgCIOPSGaAySTY6Scq5RI9upaW52fpme+P2Fyb1PORIgbRvuPlzX6MS
+	 RN8Fc9jLsL1oH5X1mAtKjygC49xBqX8BRxtf/nEpAtpO7Ocf7/4KBSsUtFhjsKZlJ6ryo
+	 YCitYYq7T5Rvke5P1oieOmR4GGfhLPOGNYsKNIcQL1gKPw/Yv120JHFlrhqRWRLK10Dd/
+	 PbTEcuqFXORe2Ocyqp6zETVCttL+Kp/1A7aZpQzqJZbVKy2sEEeiK5uNnpwkzi5iWFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIaTVSaX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOtLzF+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE880606A31D;
-	Tue, 15 Dec 2026 04:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6FD606A31D;
+	Tue, 15 Dec 2026 04:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CIaTVSaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3283B1F00936;
-	Tue, 15 Dec 2026 04:45:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOtLzF+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678301F00936;
+	Tue, 15 Dec 2026 04:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309924;
-	bh=l9OAIvzckeRKW1MBqHjFg+u6+brioAlQOzQHtWIPOsI=;
+	s=k20260515; t=1797310100;
+	bh=oCLjNziWSgVhuaovf//VviFDpLfbq+3sA685Vef1prw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CIaTVSaXy+NhjH/eukdm/V5EF8iKNusxG+o7U5IJlvSXDfuEJgfUPZ7brrHr5q9lg
-	 6pEg26g5tyN8GRtQr278yPyvd6xNBqaAMk8+6s/qzJLXzUXGLmTKaUWFOj29+o35QV
-	 G448K4EHvQSp7mXTpjtNxUJDEZ9hWfmt5K9FIM0pPOnl2Z/2kRRBfdQVeAZV/rfEyD
-	 OkLFPrftTq6xx7wOn48/S44z5diW0PCiY9XI6INAuXhcyA1KeygKNn6Y/5tm3BfWbw
-	 OgnUhlaYWCtDc4K1B3PCMSxNNLgwGQ9FfCHWGOUWvofQ/B2H9eO2zChjV7B3IjGVxJ
-	 TrvCb222UKoZA==
-Message-ID: <sashiko-outbox-269993@kernel.org>
+	b=AOtLzF+BMCiRKSCv532iz43kv5xi/KAPsOqzlw9f7A7YcPfP0xKcgKY5VuubmcFwB
+	 NIoJIiMnzRuNjUMc5U0kluUKJhParoPNnxbwH3sT/xZlIcmCCbla64ZtcY6w/YruJn
+	 i+qL187GAPVRnvm2XvGGFJ4YWE74Dr6uDKPkkaNRBB4j1Ul0SAWVkof9TwjHRKQvgE
+	 TscAxzNDu3YvUo1a+X6W4cLDPZDjibMuLC5FwtXa02Q0KeXJVKWbvQ5VFpIA7IfFrE
+	 qheJZQB/bR1wKqSsuv+CTY5PEnoqfg+DMKKdWkNbaAZH+slnkICKApwlsvhQrfEhmR
+	 2vpdZFOiwrCKQ==
+Message-ID: <sashiko-outbox-269995@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] watchdog: gpio: Support enable GPIOs
+Subject: Re: [PATCH v8 6/6] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm)
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anatoliy Oleinikov" <admin@wizle.tech>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-2-864dc3536a14@wizle.tech>
-References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
- <20261215-gpio-wdt-enable-gpios-v4-2-864dc3536a14@wizle.tech>
+To: "Abdur Rofik" <rofikcoga@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261215042726.73674-7-rofikcoga@gmail.com>
+References: <20261215042726.73674-1-rofikcoga@gmail.com>
+ <20261215042726.73674-7-rofikcoga@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,175 +61,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 04:45:23 +0000
+Date: Tue, 15 Dec 2026 04:48:19 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] watchdog: gpio: gpio_wdt_start() leaks WDOG_HW_RUNNING on
-  enable error
-- [Medium] watchdog: gpio: stale priv->enabled after partial
-  gpio_wdt_stop() error
-- [Low] watchdog: gpio: unchecked feed GPIO errors before asserting
-  enable-gpios
+- [Medium] arm64: dts: qcom: timelm: missing mdp_vsync TE pinctrl for
+  cmd-mode panel
+- [Low] arm64: dts: qcom: use generic regulator-* node names for fixed
+  regulators
+- [Low] arm64: dts: qcom: bias-pull-up without output-low on active-high
+  WLAN_EN
 --
 
-commit 674ef42d116d6dfab99d22d9fed7381e9e3d7a36
-Author: Anatoliy Oleinikov <admin@wizle.tech>
+commit c5940409feb8d39cca653245ed12c74f0b2d1469
+Author: Abdur Rofik <rofikcoga@gmail.com>
 
-watchdog: gpio: Support enable GPIOs
+arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
 
-This patch adds optional enable-gpios support to the GPIO watchdog driver,
-asserting the enable lines after feeding the watchdog and deasserting them
-before stopping it, serialized with a driver mutex.
+This commit adds the devicetree for the SM8250-based LG V60 ThinQ 5G
+(timelm) smartphone and adds it to the qcom Makefile.
 
-> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
-> index 4f4f9e9a70312..ba0ef84df98d5 100644
-> --- a/drivers/watchdog/gpio_wdt.c
-> +++ b/drivers/watchdog/gpio_wdt.c
-
-[ ... ]
-
-> +static int gpio_wdt_set_enable(struct gpio_wdt_priv *priv, bool value)
-> +{
-> +	int err, ret =3D 0;
-> +
-> +	if (!priv->enable)
-> +		return 0;
-> +
-> +	/* Drive all lines even if one fails, and report the first error */
-> +	for (unsigned int i =3D 0; i < priv->enable->ndescs; i++) {
-> +		err =3D gpiod_direction_output(priv->enable->desc[i], value);
-> +		if (err && !ret)
-> +			ret =3D err;
-> +	}
-> +
-> +	if (!ret)
-> +		priv->enabled =3D value;
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can priv->enabled stay true after a partial failure in gpio_wdt_stop()?
-
-With two enable-gpios, if gpio_wdt_set_enable(priv, false) succeeds on one
-line and fails on the other, that line is deasserted in hardware while
-priv->enabled remains true.  Since the watchdog only resets the system
-when all enable lines are asserted, the reset output is now disarmed.
-
-gpio_wdt_stop() still returns the error so the core keeps WDOG_ACTIVE and
-WDOG_HW_RUNNING set, and later gpio_wdt_ping() calls skip
-gpio_wdt_set_enable(priv, true).  Clearing priv->enabled whenever value is
-false would let the next ping re-assert all enable lines.
+> diff --git a/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts b/arch/arm64/b=
+oot/dts/qcom/sm8250-lg-timelm.dts
+> new file mode 100644
+> index 0000000000000..eca195b29e3a4
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+> @@ -0,0 +1,844 @@
 
 [ ... ]
 
-> -static int gpio_wdt_ping(struct watchdog_device *wdd)
-> +static void gpio_wdt_feed(struct gpio_wdt_priv *priv)
->  {
-> -	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> -
->  	switch (priv->hw_algo) {
->  	case HW_ALGO_TOGGLE:
->  		/* Toggle output pin */
-> @@ -64,19 +87,46 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
->  		gpiod_set_value_cansleep(priv->gpiod, 0);
->  		break;
->  	}
-> -	return 0;
->  }
-> =20
-> -static int gpio_wdt_start(struct watchdog_device *wdd)
-> +static int gpio_wdt_ping(struct watchdog_device *wdd)
->  {
->  	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> =20
-> +	guard(mutex)(&priv->lock);
+> +	vreg_s6c_0p88: smpc6-regulator {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vreg_s6c_0p88";
+> +		regulator-min-microvolt =3D <880000>;
+> +		regulator-max-microvolt =3D <880000>;
+> +		regulator-always-on;
+> +	};
 > +
-> +	/* The reboot notifier may have stopped the watchdog under a pending pi=
-ng */
-> +	if (!priv->running)
-> +		return 0;
-> +
-> +	gpio_wdt_feed(priv);
-> +
-> +	/* A watchdog running since probe is enabled once the core feeds it */
-> +	if (!priv->enabled)
-> +		return gpio_wdt_set_enable(priv, true);
-> +
-> +	return 0;
-> +}
+> +	vph_pwr: vph-pwr-regulator {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vph_pwr";
+> +		regulator-min-microvolt =3D <3700000>;
+> +		regulator-max-microvolt =3D <3700000>;
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +	};
 
 [Severity: Low]
-Should gpio_wdt_feed() and gpio_wdt_run() check the return values of
-gpiod_set_value_cansleep() and gpiod_direction_output() before
-gpio_wdt_set_enable(priv, true) is called?
+Should these fixed regulators use generic regulator-* node names such as
+regulator-s6c-0p88 and regulator-vph-pwr?
 
-If driving priv->gpiod fails (for example on an I2C or SPI GPIO expander),
-both gpio_wdt_ping() and gpio_wdt_start() still assert enable-gpios,
-arming the reset gate of an unfed watchdog and risking an immediate board
-reset.
+Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
+non-regulator-* node names as deprecated, and smpc6-regulator also
+misspells smps6.
 
-> +static void gpio_wdt_run(struct gpio_wdt_priv *priv)
-> +{
->  	priv->state =3D 0;
->  	gpiod_direction_output(priv->gpiod, priv->state);
-> +	gpio_wdt_feed(priv);
-> +	priv->running =3D true;
+[ ... ]
+
+> +&mdss_dsi0 {
+> +	vdda-supply =3D <&vreg_l9a_1p2>;
+> +	status =3D "okay";
 > +
-> +	set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
-> +}
+> +	panel@0 {
+> +		compatible =3D "lg,sw43103";
+> +		reg =3D <0>;
 > +
-> +static int gpio_wdt_start(struct watchdog_device *wdd)
-> +{
-> +	struct gpio_wdt_priv *priv =3D watchdog_get_drvdata(wdd);
-> =20
-> -	set_bit(WDOG_HW_RUNNING, &wdd->status);
-> +	guard(mutex)(&priv->lock);
-> =20
-> -	return gpio_wdt_ping(wdd);
-> +	gpio_wdt_run(priv);
+> +		vddi-supply =3D <&vreg_l14a_1p8>;
+> +		vpnl-supply =3D <&vreg_l11c_3p0>;
 > +
-> +	return gpio_wdt_set_enable(priv, true);
->  }
+> +		reset-gpios =3D <&tlmm 75 GPIO_ACTIVE_LOW>;
+> +		enable-gpios =3D <&pm8150l_gpios 4 GPIO_ACTIVE_HIGH>;
+> +
+> +		port {
+> +			panel_in: endpoint {
+> +				remote-endpoint =3D <&mdss_dsi0_out>;
+> +			};
+> +		};
+> +	};
+> +};
 
-[Severity: High]
-Does gpio_wdt_start() leak WDOG_HW_RUNNING when gpio_wdt_set_enable(priv,
-true) fails?
+[Severity: Medium]
+Is panel@0 missing a pinctrl state to mux the TLMM mdp_vsync TE pin?
 
-gpio_wdt_run() sets WDOG_HW_RUNNING, sets priv->running, and drives
-priv->gpiod before gpio_wdt_set_enable(priv, true) is called.  On error,
-watchdog_open() sees the failure after snapshotting hw_running as false,
-drops its module reference, and skips get_device(&wd_data->dev).
+The lg,sw43103 driver configures DSI command mode and enables the panel
+VBLANK TE signal in sw43103_init_sequence().  DPU command-mode tearcheck
+uses hardware vsync mode (defaulting to mdp_vsync_p when qcom,te-source
+is omitted), and mdp_vsync is an alternate TLMM function on SM8250 that
+is not configured elsewhere in sm8250.dtsi.
 
-WDOG_HW_RUNNING is then left set with _WDOG_DEV_OPEN clear and no extra
-references held.  When the device is later unregistered,
-watchdog_cdev_unregister() performs an unbalanced module_put() and
-put_device(&wd_data->dev):
+If the bootloader does not leave the TE pin pre-muxed, TE pulses will not
+reach DPU and frame pacing falls back to the 2x vtotal wraparound (halving
+the effective refresh rate and causing tearing) or commit timeouts.
+Defining an mdp_vsync pinctrl state under tlmm and referencing it from
+panel@0 (with qcom,te-source on mdss_dsi0_out if a non-default vsync
+input is used) avoids relying on bootloader state.
 
-drivers/watchdog/watchdog_dev.c:watchdog_cdev_unregister() {
-    ...
-	if (hw_running && !test_bit(_WDOG_DEV_OPEN, &wd_data->status)) {
-		module_put(wdd->ops->owner);
-		put_device(&wd_data->dev);
-	}
-	wd_data->wdd =3D NULL;
-	wdd->wd_data =3D NULL;
-	mutex_unlock(&wd_data->lock);
-    ...
-	put_device(&wd_data->dev);
-}
+[ ... ]
 
-That underflows the module refcount and frees wd_data while wd_data->lock
-is still held, causing a use-after-free and double put_device().  Hardware
-is also left partially started with priv->running true, priv->gpiod
-driven, and any earlier enable line still asserted.
+> +	wlan_en_state: wlan-enable-state {
+> +		pins =3D "gpio20";
+> +		function =3D "gpio";
+> +		drive-strength =3D <16>;
+> +		bias-pull-up;
+> +	};
+> +};
 
-Since watchdog_start() already sets WDOG_HW_RUNNING when ops->start()
-succeeds, setting WDOG_HW_RUNNING only on the probe always_running path
-and rolling back priv->running, priv->gpiod, and any asserted enable lines
-on error would avoid this.
+[Severity: Low]
+Can bias-pull-up without output-low pull active-high WLAN_EN high before
+the QCA6390 PMU power rails are sequenced?
+
+really_probe() calls pinctrl_bind_pins() before pwrseq_qcom_wcn_probe()
+requests wlan-enable as GPIOD_OUT_LOW.  If the bootloader leaves gpio20
+as an input, the internal pull-up asserts WLAN_EN during probe (and keeps
+it pulled high across probe deferral), and msm_gpio_direction_output()
+later leaves the pull-up enabled against the driven-low output.  Using
+bias-disable like bt_en_state or adding output-low would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-gpio-wdt-e=
-nable-gpios-v4-0-864dc3536a14@wizle.tech?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215042726.7367=
+4-1-rofikcoga@gmail.com?part=3D6
