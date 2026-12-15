@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360999;
-	b=X2KNwQw37xB0MaOeohx8jm6oc/8W5+ba1BI3R3YqU9EdTz+k8DveEyUYB0CzXDDA3MNq
-	 dMZ5ViMdwGqGuZA1qdGrJKVd4GN3VkyybIMD9d1R6qAKS6edmJZvpkc7BieXWQ32tUSX7
-	 ws8Pvg9YXgGdzU/cnlr1uJCpqBTRSV8GZtGwta8WOw22Kzp5YPnfQfQt/elqxESyxB0iq
-	 RhFVmQDDSVBQhrmohIV1CPFurBf9I1KE/QOUP7+01WVBclAqPy4aAows+TwBJhyX3otLm
-	 dafWw4GjPUz2gL0XcFSEs/kLgpZgAgmEiL2JucmKECpc5pzyfouDVggFsU9SyAhVGmA==
+	t=1797361107;
+	b=oKIQ1K1mt0CMrY1H1lTks2BJu6653HNGdTh+uZplc2apuNeNxYNlV6VHJueAPEoCijMF
+	 nzd6FhNld8gKUStHCfV1A2CtTRNsh4ulvnhlrmFRCDCXrIHacrTbyB3aKN+QsG281kA3G
+	 /GMFBF4GKWMjBqhHTeW7Al5J5IK2g6wgtNf3BmIpMrforlZ2oS/f20kkUZuf61bv2lqmm
+	 IFGKXFyT0oJTNPQtbKRD//JuP5RiDkEf3VwYO/xsx6gRXmtUW7HiIvOwRFByPINJvMGfV
+	 KNyt4xfoNAJa31jQ43K+z4g7/AIn6A3JGs/ixJnR2JulhsrgWDMnJvRZElnLF7TIGsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361107;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5+HktItFYLjoLXrsCFtRHZsZB7FOHZ4V+5+0J0hOn30=;
-	b=esOQ3f8JuQvYmh30b6Nz+bTrHvzDbQciyhL89kMYA9Kajq7rKbaBSLXZ6uXpuz5c7fR9
-	 1v672LYscNRrqBEKwrTGjpPSFwd5UUWoUnkohjGPf9MfhmFNhU9wB90UUKBoqbCPMpVXz
-	 XU1tomsg6kJtKwi9TtuNzAD8rqSUkQMpkyyXdbh4tfcaTytKFWs45ZoA5169oXHW/QBe1
-	 x3Z+fWablk1zGrYEFl5qQtLYazsSv/WSmmUamxeXI3miUeRmMlUvYxdb9RmVUXUGuv7YA
-	 8k90HfBRFluO6bycxdD8dpVGApJmm/h0L22A/xnWmQGwK8wY3NG+zDJ625Zvi8SfJTw==
+	bh=9JFvBNgHOPz1vD9ct3sSrRfKnAnXLwDOeowBIZ4DjnA=;
+	b=gTKd/lYSHVbzqUvrEskrCZbaNyeZe3lL8v4L62I54uPnRaivuY8KWi+mtoEgBwCTLmLZ
+	 UXKufiz0ripD6/lriLaaRg+OzJUY/cJydG/vfm9POhJWhTRD2Ost7eh8P3S8iZGchAzdb
+	 olDaVR/O2yFgswrEHZBySijKP7DlpqmaOZSghifUddfhiLcSeFzrFBmY8zlP5tUm3KYP5
+	 4Xhx3PbF4AgPDNH0DaiyYoRN4dLSbu+88b+7Aad7w4Yyv3GUAUZ2IChNskNpzQSiEOhzN
+	 UIAUewCIqlxXUutdt/qTmlxvbh3KDb9vGUsvQ80wuvvDoKEwE1dZGlsRyA8cHi8v4Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXYcqJrk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YvH/aB8V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B33A606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 18:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06807606A31D;
+	Tue, 15 Dec 2026 18:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXYcqJrk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09181F00936;
-	Tue, 15 Dec 2026 18:56:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvH/aB8V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2401F00936;
+	Tue, 15 Dec 2026 18:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360999;
-	bh=5+HktItFYLjoLXrsCFtRHZsZB7FOHZ4V+5+0J0hOn30=;
+	s=k20260515; t=1797361106;
+	bh=9JFvBNgHOPz1vD9ct3sSrRfKnAnXLwDOeowBIZ4DjnA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OXYcqJrkiE3kUfrVA4DFl2nQT3XIunhA2iy7O3FlfBWlENCooVUx91rPenmoQV5wc
-	 V9RvG5bSqgxp/kSRpB8IeuWdxS54Aiy59o4HkUAqj+AYEN1j1UfW8rYlhIZkaUvQiX
-	 WPAJZILdnQIbBxkYqWYg22NVU9UHxJVS4LK3SZKmk3hscGKcN1ejEqVDrx+GshYKVd
-	 RDb7sjw6xC+BFfXFpFf0jo9WRZcqHxFm/+lxV3Mw0dHUbaN3qCE771jPjMyV9Hxr5Q
-	 dCeDVAGENpjlqGi2Ps01Fc8ucNoHwoqops04OhfYqAkxDDuNSVedakedpvHmcZgSn8
-	 1EMSNKr+qbP5Q==
-Message-ID: <sashiko-outbox-271290@kernel.org>
+	b=YvH/aB8VafPMMLG3KMMcWo59QL6htSOzEQWFhgKz/QqqUhHHf/hxCi1Koq++N8gu1
+	 MyjFPJVZl5eMUUq6OAp0j02rZyfTLPbd/F3GcxG2gf0nqFumfl00h27YmRJGGEh97m
+	 0eWwYYU2yoMcmkWM8E0GOeKBmjRvScRaivCe1ZL9HdY9RXwb/I5QKr1qMxyeowaVV+
+	 14NpN46s5wxQwuIV++QunbTXmBadAajmwYGvduIQG2A5FzJe2mSty6ks11+XA6pTJU
+	 Lwf/qb1KIz5d9gjEVyFjWODzKWSOXC8BbcjE8NDFzKOsPrHuwAQAhALzIu0PQhvGs1
+	 IJf6o1gEon3Rw==
+Message-ID: <sashiko-outbox-271293@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas
- Multi-Protocol PHY driver for R-Car X5H
+Subject: Re: [PATCH v2 4/8] phy: qcom-usb-hsic: do not run the sleep
+ calibration clock
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
-References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
- <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261215-msm8974-usb-hsic-v2-4-f0ecf46d43bb@oss.qualcomm.com>
+References: <20261215-msm8974-usb-hsic-v2-0-f0ecf46d43bb@oss.qualcomm.com>
+ <20261215-msm8974-usb-hsic-v2-4-f0ecf46d43bb@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,124 +61,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 18:56:38 +0000
+Date: Tue, 15 Dec 2026 18:58:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: phy: undefined R8A78000 CPG clock macros in
-  example
-- [Low] dt-bindings: phy: ref-clock arrays allow invalid PHY4/PHY(-1)
-  states
-- [Low] dt-bindings: phy: renesas,phy-type allows invalid PCIe/USB3
-  indices
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] phy: qcom-usb-hsic: missing Fixes trailer for cal_sleep clock
+  fix
 --
 
-commit 47ed8ec38d078df16e20c4cd728e6008a8465007
-Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
+commit 17666941b549b41a9495adef5732f5a72760f888
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
-
-This commit adds the Device Tree binding schema for the Renesas R-Car
-Generation 5 Multi-Protocol PHY found in the R-Car X5H (R8A78000) SoC.
-
-> diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpph=
-y.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
-> new file mode 100644
-> index 0000000000000..a4927dbf8d121
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
-
-[ ... ]
-
-> +  renesas,phy-type:
-> +    description: PHY multiplexing configuration for each PHY within the =
-MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      items:
-> +        - description: PHY mode (PCIe, USB, Ethernet)
-> +          enum: [2, 4, 7]
-> +        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet=
- 0..3)
-> +          minimum: 0
-> +          maximum: 3
+> phy: qcom-usb-hsic: do not run the sleep calibration clock
+>
+> With the cal_sleep (32 kHz IO calibration sleep) clock running, the
+> HSIC PHY engages its sleep calibration: the strobe/data pad
+> calibration converges to different values than with the active
+> calibration alone, HSIC_CFG reports the sleep calibration state, and
+> the port no longer detects a device connect - an onboard HSIC hub
+> signalling its attach after reset is never seen (observed on the
+> APQ8074 Dragonboard against its USB4604 hub, by comparing the ULPI
+> register state against the vendor kernel, which never enables this
+> clock: with cal_sleep enabled ULPI HSIC_CFG reads 0xab and the pad
+> registers 0x0f/0x0d, without it 0xa9 and 0x10/0x10, matching the
+> working vendor configuration).
+>
+> Stop requesting and enabling the cal_sleep clock.
+>
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
+m>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
 [Severity: Low]
-Should the second cell of renesas,phy-type be constrained to 0..1 for
-PCIe and USB3 modes?  With minimum: 0 and maximum: 3 applied uniformly,
-dtbs_check accepts invalid indices 2 and 3 for PCIe (2) and USB3 (4)
-even though only two controllers of each exist in hardware.
+This fixes a bug where enabling the cal_sleep clock breaks HSIC device
+detection, introduced when the driver was added.  Should this include:
 
-Using oneOf on the inner items to pair enum [2, 4] with enum [0, 1] and
-const 7 with 0..3 would enforce the documented limits.
-
-> +
-> +  renesas,external-ref-clock:
-> +    description: |
-> +      PHY external reference clock select for each PHY within the MP-PHY.
-> +      In case PHYn clock input is supplied from external pad, set positi=
-on
-> +      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
-> +      clock inside the MP-PHY, set position n to 0.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      enum: [0, 1]
-> +
-> +  renesas,output-repeat-ref-clock:
-> +    description: |
-> +      PHY repeat reference clock select for each PHY within the MP-PHY.
-> +      In case PHYn clock input is tied to ground, and PHYn clock should
-> +      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
-> +      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
-> +      inside the MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      enum: [0, 1]
-
-[Severity: Low]
-Can renesas,external-ref-clock and renesas,output-repeat-ref-clock accept
-invalid boundary values and contradictory forwarding states?
-
-With enum [0, 1] on all four positions, external-ref-clock[3] =3D 0 selects
-a repeated clock from a non-existent PHY4, and output-repeat-ref-clock[0]
-=3D 1 repeats a clock toward a non-existent PHY(-1).
-
-Splitting the single PHY(n+1) to PHYn forwarding link across two offset
-arrays also allows schema-valid but contradictory settings, such as
-external-ref-clock[n] =3D 0 with output-repeat-ref-clock[n+1] =3D 0, leaving
-PHYn unclocked.
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
-> +    #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
-> +    #include <dt-bindings/phy/phy.h>
-> +
-> +    phy@c9a00000 {
-> +        compatible =3D "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpph=
-y";
-> +        reg =3D <0xc9a00000 0x100000>;
-> +        #phy-cells =3D <2>;
-> +
-> +        clocks =3D <&cpg R8A78000_CPG_S0D8_HSCN_PCI4>,
-> +                 <&cpg R8A78000_CPG_USBSSPCLK_HSCN_PCI4>;
-
-[Severity: Medium]
-Does this example break make dt_binding_check?
-
-include/dt-bindings/clock/renesas,r8a78000-cpg.h currently only defines
-five clock IDs (0..4), and neither R8A78000_CPG_S0D8_HSCN_PCI4 nor
-R8A78000_CPG_USBSSPCLK_HSCN_PCI4 is defined in the tree.  Both remain
-unexpanded during preprocessing, causing dtc to fail with a syntax error.
+  Fixes: 605b8652f7f0 ("phy: Add support for Qualcomm's USB HSIC phy")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215184723.3320=
-83-1-marek.vasut+renesas@mailbox.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8974-us=
+b-hsic-v2-0-f0ecf46d43bb@oss.qualcomm.com?part=3D4
