@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331709;
-	b=xScfTsn2UpH9unI/uVgrH9/cVuLsa5AP23mR/REwv18M9tth17CVFxH+V4ozKeD13Qov
-	 cJwSXsN5xcYPrWpwFVae8CoYGqhlWtegu5oE8y4zRXJ8TYxBVe/cTUmBzRz1UBCQjUHQl
-	 Owy4jyeQBAiL9Og79rUIxtZ4nJehhVL1bT0u61NZkYBxz8L3yy43vH1az5f+S3ihz6htY
-	 Kbr0s9WgpJx/3yKIvP6Flg0JMldFSpUTMpVResdneHXNXHbukRR0BO8IX1m9aASnmL6iq
-	 A3ivzKokFs0/3eYsrDSguyyo3bYUdUhrC6dmXs+NFJG95wFXU6yPYGlt+vR6Jn4qahQ==
+	t=1797331871;
+	b=GY3b2LJ4hXzA+FV0k/7l0PTAc/Az8leZCuegq9Uxq4SdwXIsnZ4CF9EGsbdS4encwsZp
+	 8uvUhHTGgnSEjskUUarpq9bLZr+01oOHAFs8Xispg4Tx6BgquW6LAyHWTaH7gWkYsKvDh
+	 9sjt5VC9w8ryx/3w7SyTtSiSCK2YqwwZUUl0l8Ow/UEEyzEEbPWgXMU0NlKBnDzQRvZAI
+	 GmxiBSLrk/mpoZJUcY5qmcLfdSn7qWiH6nBAuKuESEXUU9URtxHsWuTVq8YwvP38cYsod
+	 zl5+b04ZpAU6lfPLmaAhI7ViT31PtZPeRkSOk+RnLQx/3cI7at1Kll+c66xuqwmor8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331871;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=huRrg2WiBjJj5GcYAdU82fLaUXhKxypreyZ9C5jZqdA=;
-	b=or0c50HV6T/7lfYH3RlpQzsTbpjOXvIwNb26EK4IawuUwVkUJRkCZJVfZQFsXrMXXTL6
-	 B2Z451ZKLfFQf0gTRAn3vvOVZ+34AagWSegKmWgn5Sdw6BweaEwG9r/vUfriNdONLj1dM
-	 /f9chPvYnr4E01rHU1R1DkTwPW/HFd9WTiWzwEEDVskdpjpoIxakqWIGOZyXRD6wvOokz
-	 UMGuE6B04dXgpRUVDNfeYG/Qxr+4kaWuD8OJp01QCeqDza6cEX0e940jbjDN26+Yy/GJC
-	 OnI2e/Ob5ldt0W4OEjPCHAMj8AeCh2RimfYIkUSV5yz5cXgCyD4OJ3WiYaPfMWQrGrA==
+	bh=JFh6sBTbY8/KX+KgW3Foy2E3c5wQwDv+oImDWKERXO0=;
+	b=AjDJMQr8KlHkUeay0n07gqHBoXzCLldrsAFyi7FBJNjLgLlVZXypXIpMu+7BHfVySl7M
+	 HyRJHndn7OXCEGj8b7spi1Enn+gAXLUwxfU93UplnanwUcs5g0FakK4LTciTLAMkvXLnk
+	 Tzy0iLHvWewtAQihIpCdxYpsNFOQlLflz3W/UI7CsgUFvQHhJDptb1NFYId4xYsSvE50P
+	 nmLJ1diy2iAtBuLv20eIU/BQSgmJgP57n6XGnMIGryxOrwexR4ObFohMuB4OmNudl/jFU
+	 plFYX0mUuOVi4Vib/TPLnGl+ShNhcLmNO7wBLaMe7Uo+IM9RCwZwSetAE7LhgHVf7Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J+NzOrf/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaPyyJTw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5265C606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:48:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DA79606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+NzOrf/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0486F1F01564;
-	Tue, 15 Dec 2026 10:48:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaPyyJTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717451F00936;
+	Tue, 15 Dec 2026 10:51:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797331709;
-	bh=huRrg2WiBjJj5GcYAdU82fLaUXhKxypreyZ9C5jZqdA=;
+	s=k20260515; t=1797331870;
+	bh=JFh6sBTbY8/KX+KgW3Foy2E3c5wQwDv+oImDWKERXO0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J+NzOrf/bxY4Ban0WKDxL1FBGNbSgXhTBMSyzs3IPmyB7GFvqKU0xQGC/4Or0VLdU
-	 eyfupMA9WGfXWR/jth0lmepFcFWft5M6SnnrxvdA4ODpKXHjS/ErzlumWl8BPbxAKB
-	 TPETorbe8jPBejKAB21V+YgxOPFV5voBTVb2pCcQmdUHqF10p56aJNFl9bUtXf412S
-	 +zwvnrlx1EaERRFGaVf7mh2NRShDDEvB/pwu15nTU2YCoUk32umE5Sir/tVUpFpDgX
-	 1sVpk/g9kAXKvoMlGietUaHvteJz2RdRX324b1hsw0ly/QSKZUsMpJGygP1Sa/7MQz
-	 WllzkmINzwXaw==
-Message-ID: <sashiko-outbox-270421@kernel.org>
+	b=TaPyyJTwoSruamDEpA+amDj2jgkq8YTZ+dg3DBwVp8EmT05wtx3AgGhL18b95KthI
+	 5H4LlbVohoVqUMXbCVOLiyvesKp5xnWrQS34gLwXeRarfV4TLMO+hQa4Mp8k+LZTnF
+	 YgNR2TDnHu602eTkbJng9OEaQei13Kr5lKIn1GF0GGuvvvkwKFQqiiip1Dj+iwzf6/
+	 ZhAEKZjuwDwH1RuzNq374nWayKuyTur6BNUtQbvN4O748XO0I6sVWzzTKZnfHEXTVn
+	 VCny6Xs5p+uylVftN0DVYJH4yh96K89zpbxnQN+o2HtDjjZKiA+c9UPwzE6WYa9lwq
+	 cA+3lK83aDpMA==
+Message-ID: <sashiko-outbox-270425@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: glymur: Fix PDC extended SPI mapping
+Subject: Re: [PATCH 06/15] dt-bindings: npu: rockchip,rk3588-rknn-core: Add
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Troels Vognbjerg" <hekatombe@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
-References: <20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com>
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215104332.1959585-7-midgy971@gmail.com>
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-7-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -59,56 +60,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:48:28 +0000
+Date: Tue, 15 Dec 2026 10:51:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: glymur: shifting PDC ESPI base breaks DT ABI
-  compatibility
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] dt-bindings: npu: required rockchip,pmu duplicates genpd and
+  is unused
+- [Low] dt-bindings: npu: allOf does not disallow SoC-specific
+  properties
+- [Low] dt-bindings: npu: commit subject line is split across a blank
+  line
+- [Low] dt-bindings: npu: rockchip,pmu placed ahead of standard
+  properties
 --
 
-commit 1c5b08f7e6578f9a83b67ef121234091b74f792b
-Author: Troels Vognbjerg <hekatombe@gmail.com>
+commit b24cfebb8353d7b83947a95f6f801dc8c96e3d60
+Author: Midgy BALON <midgy971@gmail.com>
 
-arm64: dts: qcom: glymur: Fix PDC extended SPI mapping
+dt-bindings: npu: rockchip,rk3588-rknn-core: Add
 
-This commit updates the extended SPI base in glymur.dtsi's qcom,pdc-ranges
-from 4104 to 4136.
+This patch adds the rockchip,rk3568-rknn-core compatible to the Rockchip
+NPU binding, introduces a rockchip,pmu property required for RK3568, and
+restricts the sram-supply requirement to RK3588.
 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/q=
-com/glymur.dtsi
-> index 2e347c7e8f432..6e19447ea5763 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-> @@ -6099,7 +6099,7 @@ pdc: interrupt-controller@b220000 {
->  					  <130 717 12>,
->  					  <142 251 5>,
->  					  <147 796 16>,
-> -					  <171 4104 36>;
-> +					  <171 4136 36>;
->  			#interrupt-cells =3D <2>;
->  			interrupt-parent =3D <&intc>;
->  			interrupt-controller;
+> dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+>
+>  RK3568
 
-[Severity: High]
-Does changing the ESPI base from 4104 to 4136 in qcom,pdc-ranges break
-Devicetree ABI compatibility in both directions?
+[Severity: Low]
+The subject line is split across a blank line, which truncates the git
+oneline summary at "Add" and leaves "RK3568" indented in the commit body.
+Rejoining it onto one line would fix the header.
 
-Qualcomm DTS files encode qcom,pdc-ranges as INTID - 32 because
-qcom_pdc_alloc() passed GIC_SPI and gic_irq_domain_translate() added 32.
-Commit d793f5346645 ("irqchip/qcom-pdc: Handle ESPIs in qcom,pdc-ranges")
-dropped that +32 offset for GIC_ESPI, shifting ESPI PDC pins down by 32.
+> diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-c=
+ore.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.=
+yaml
+> index caca2a4903cd1..fac807db6526d 100644
+> --- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
+> +++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
 
-Compensating in glymur.dtsi leaves existing DTBs with 4104 broken on
-newer kernels.  Booting a DTB with 4136 on a kernel predating that commit
-shifts all 36 ESPI-backed PDC pins up by 32 into INTIDs 4168..4203,
-colliding with gpi_dma0 (GIC_ESPI 76..91).
+[ ... ]
 
-It also mixes INTID - 32 for SPI entries with raw INTID for ESPI entries
-in qcom,pdc-ranges, and leaves kalambo.dtsi broken.  Fixing the offset in
-drivers/irqchip/qcom-pdc.c:qcom_pdc_alloc() instead, by adding 32 before
-comparing against 4096, would preserve DT ABI compatibility for all boards.
+> @@ -50,6 +51,13 @@ properties:
+> =20
+>    npu-supply: true
+> =20
+> +  rockchip,pmu:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the PMU syscon.  On RK3568 the NPU's NOC bus-idle and
+> +      power gating are controlled through the PMU; this points to that
+> +      syscon so those registers can be reached.
+
+[Severity: Medium]
+Should rockchip,pmu be part of this binding at all?
+
+In drivers/pmdomain/rockchip/pm-domains.c, rk3568_pm_domains[RK3568_PD_NPU]
+already handles PMU power gating and NoC bus-idle handshaking, and this
+binding already requires power-domains.  In drivers/accel/rocket/,
+rk3568_noc_init() relies on genpd for this and nothing reads rockchip,pmu.
+
+Requiring it locks an unused syscon phandle into the RK3568 DT ABI and
+duplicates power-domains.  Dropping rockchip,pmu from the binding and
+commit message would avoid that.
+
+> +
+>    power-domains:
+>      maxItems: 1
+
+[Severity: Low]
+If rockchip,pmu is kept, should it be placed after the standard properties
+rather than ahead of power-domains, resets, reset-names, and sram-supply?
+DT bindings place vendor-prefixed properties after standard ones.
+
+> @@ -75,7 +83,24 @@ required:
+>    - resets
+>    - reset-names
+>    - npu-supply
+> -  - sram-supply
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3588-rknn-core
+> +    then:
+> +      required:
+> +        - sram-supply
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3568-rknn-core
+> +    then:
+> +      required:
+> +        - rockchip,pmu
+
+[Severity: Low]
+Should the allOf branches disallow properties that do not exist on each
+SoC?
+
+Because sram-supply and rockchip,pmu are listed under top-level properties,
+additionalProperties: false still accepts sram-supply on RK3568 and
+rockchip,pmu on RK3588.  Setting inapplicable properties to false in the
+corresponding branch lets dtbs_check reject invalid nodes.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-glymur-esp=
-i-fix-v1-1-a2681f511ba4@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215104332.1959=
+585-1-midgy971@gmail.com?part=3D6
