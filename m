@@ -1,156 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=103.227.96.30
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797368409;
-	b=WcyeE+VkpIHYKmRiCV0SFbi6236/3qrz2Zr2nVkm0m0htNSYvSPJFQkmtTtrfYJ8lnbx
-	 I6gL4crzUe0G6xY6CWR+GSz8z/GGK2cdJ80Vqy/8eKuIICiQdM2y4NBtE0ZcOelAtEekm
-	 ffU71K0I5xtM0KA3p4T2P/7XUZ4QiO+sSfYYdF5WxMa/NxnxRjlX4ZiqA7mHTRnBP9Qpw
-	 EZHj5USYuSQ8kGtIkIwSoqfdT6/5/4bPdVQBehSMSIijz0umN63Ji3n1WU5Ag+Lyt8aFy
-	 Fk7YeiWwsO7dOVZj35X47pW1DOa4Sl56gWz2OW2QWXrdWnuIwlppX/UrymJ3PePwTsg==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368409;
-	h=DMARC-Filter:DKIM-Signature:Received:Delivered-To:Received:Received:
-	 Received:Received:X-Original-To:Received:Received:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-ID:References:X-Mailing-List:List-Id:
-	 List-Post:List-Help:List-Subscribe:List-Unsubscribe:List-Owner:
-	 Precedence:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 Sender;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
-	b=MnEYXiR43LUo6/OHSxX/lW5nDu7fgwxP2zVA1bJukXXjYF21XbBxv+17dbbJhxheKHgx
-	 Bo9unzo3PpfoocQZ63K1rAKKFBz1zAe1gmAhdgy4aLzLsjXWCJC0zXz4JCjF0MstA2El+
-	 8r0PDD4lFxIYnF8V8rURwWIwlVuJm8TI8lpKtarexwvKq+NV2zGXz4rcLqDE94xx4VF5z
-	 6rYSgT7eEXhd0hDMxJbMqr18zlRgNBr36FquE7tz6f9CaO6PXceqbN9OZR3Frwv7QIF3M
-	 5bYSUuY5rJtlt6xVqvCqzJPBZ4AwfzM6hPf3oA4zYLMbwZ9cEBFu7OP60lp4wfiCbxQ==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=ferryfair.com;
-	dkim=pass header.d=ferryfair.com header.i=@ferryfair.com header.a=rsa-sha256 header.s=s1 header.b=RwQzBvHR;
-	dkim=fail reason="signature verification failed" header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1;
-	arc=fail smtp.remote-ip=103.227.96.30
-Received: from ferryfair.com (ferryfair.com [103.227.96.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0931606A331;
-	Tue, 15 Dec 2026 21:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0931606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ferryfair.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ferryfair.com header.i=@ferryfair.com header.a=rsa-sha256 header.s=s1 header.b=RwQzBvHR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ferryfair.com; s=s1; h=Sender:In-Reply-To:Content-Type:MIME-Version:
-	List-Owner:List-Unsubscribe:List-Subscribe:List-Help:List-Post:List-Id:
-	References:Message-ID:Subject:Cc:To:From:Date:Content-Transfer-Encoding:
-	Reply-To:Resent-From:Resent-To:Resent-Cc:Resent-Message-ID:List-Archive;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=; b=RwQzBvHRCETAjcR73ng0/JKKKF
-	uZDp9vBQ6Aj2O9syldIo3UfSQ72X0w9q1pqcfXGNaFyaxYvRpJarv8GCiowdc69xAyE3YuKua1aTL
-	A/DkVzuV+4Q8TzAI/25H1KHlat7uq0L3Wd2a1WviS84qiG+c0wCcLhyguNlVkTE+qvDDzpB5TwnMb
-	6tgiTFq7XatwMRNZr6LoWd7/gkMuAcbycrfwnPEBK66Pc+8JR0H2EDQofqDfUoXrAFOTLQUS24ukG
-	/soefSo3JVT80asZNlIclokFWfpQyXB/sZphVPlBkNfxHoVjbPVfR9mrygy2eAzIGhDTc9Ai3lwzO
-	0THnZm2g==;
-Received: from gowtham by ferryfair.com with local (Exim 4.98.2)
-	(envelope-from <gowtham@ferryfair.com>)
-	id 1xdZbc-000000001xw-0pEj;
-	Wed, 16 Dec 2026 02:28:40 +0530
-Received: from ferryfair.com
-	by antix with LMTP
-	id RNQwDgimIWttGwAAq9pByw
-	(envelope-from <linux-pci+bounces-78481-gowtham=ferryfair.com@vger.kernel.org>)
-	for <gowtham@ferryfair.com>; Wed, 16 Dec 2026 02:11:44 +0530
-Received: from sea.lore.kernel.org ([172.234.253.10])
-	by ferryfair.com with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <linux-pci+bounces-78481-gowtham=ferryfair.com@vger.kernel.org>)
-	id 1xdZLD-000000001p9-2i6g
-	for gowtham@ferryfair.com;
-	Wed, 16 Dec 2026 02:11:44 +0530
-Received: from smtp.subspace.kernel.org (conduit.subspace.kernel.org [100.77.114.92])
-	by sea.lore.kernel.org (Postfix) with ESMTP id E606C25C45
-	for <gowtham@ferryfair.com>; Tue, 15 Dec 2026 20:42:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=127.0.0.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797367375;
-	b=Hj+sxSajxpS1FYacyC1bolk0NdYER/a+gNsC4LMvZ84/RQOyZMgkn6Gq1A4UOPyM9o6Y
-	 8suN8j9NdaUsRaoVd6OyojC/Y7685TGrBs0nm9M4JU8/fGBQf29wdVcrpeSEIOVhQ0LF/
-	 gBGBOQ2vxJ6cyxuEZ/k4EbpRtgxa1Lt6iSCqkN/CKbowvXlY5OaMj8RJox1A9hPRhW5O5
-	 hO8r7RBnLBDovvMdwhf1cdwTUIIuzlkLzRms2RHfdaCn7ASL17m3k49J+Ctd8BC099Uq7
-	 tZmOpMYXmdifXKeumXaWwVCUhFm2kGAl+g7/4mHi24g03r5+gebApguZTM2f8fTVjuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367375;
-	h=X-Original-To:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:X-Mailing-List:List-Id:List-Post:
-	 List-Help:List-Subscribe:List-Unsubscribe:List-Owner:Precedence:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
-	b=pSmthE76nNBvcpdXEDAoa9VXCNjGWVAJEAgdLI0CoZrRqlFhMlgDy7tdu0pyt6PCE9AV
-	 xlKZx9OVhLAHpmdP4Fyl8UpyFJ2IZ5avP+9KixCj5EBPRbloOvJNtzTaDjtBnSl1PQ2YA
-	 oqRtYTcRIDbmm/BT1eBngzrtJiHZxh5a4gVuSt2FV9VdLum/V2lli9nQ1jURrjgFjkOGb
-	 P/NuuSbtFJ2Odxoqvj3D1z9p4iXldxy+E55Kp29nOtv/90vCUPMzOY8iWCQd/P6g0DFXq
-	 nrKa38U0ImYe/NWqDkfPKyov9JXin8TL9O1FPAvIvninXG/D8PceYZmmw2+4FXBSCVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=127.0.0.1
-Received: from localhost.localdomain (localhost [127.0.0.1])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FB41606A321;
-	Tue, 15 Dec 2026 20:42:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367375;
-	b=xFAhAhtN9k2vVgjsFw3/yQYvcyWa2AtigBd4dEgrAyD1ZC7xOGb3Dk4Iz/h1aujNmgkA
-	 CpzP8KtBkwr4L/XAs8my3TPFZUc4Z51Jida5uAnMyV2uikAGlSq3JGXbX1UZQVtDrrww0
-	 uXbNSDpCOJeSeqHbL/WlUT1Z1p3wGzPXmHy/oZCBohGcmWEuVT8Uy+AMox4iAqh6Uu2le
-	 pTHYrB0Xf2O9K0D7j1aczONpqn88Hxcczh2zl1XTqHUiaeX6k7cGvRKPo/jpIdPuau93g
-	 wH9d7YoPHz+B9JlWLC7RVTLX4dN9TYDZ+m3oyW0GNq3VWnjAKFBtAdX2T7CSfneIWnw==
+	t=1797368427;
+	b=e1ZcJyXO4sge9fSf98t1sWcFvJuoOBVOsqw7KqxHwBq4g6+iyKJZ9mXJR5cg8GO1EtBv
+	 EynO69GwzybZ1jiTMp/ywjZaqZ90uMxS0nJjEgOrfyl9IfMmPLBcfc5FXEk64l4IBaDox
+	 dalFTMhU54h2wzasNT/nh5n0cqImZiw3bvv97A1bgosYo80NdrxFBhkLEWN0KzvFQtz9O
+	 Iyz8/UcRqCPiv1LIZf9RdLrynrn0PE/ePDnU5VKJ6hzlR1ELGJf21f59cc0NduZ7jLW1s
+	 0PeRYUYaROQPyL/xOmFnW6xqzb6lXnoW0ZK2NGWtCCScKWt3ve4KX3DqV6rF+V9Itzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367375;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
-	b=SlCNRz85KjMz1lfTdmF+BAgtWA/gE0t6LLVE1VpTZ1mk5biVdBJMlxo6HZ3mMFaGZOVl
-	 wS2QbvqDFBIlyKLP1pNnDtX7WsPw5cxns3nFeZCYZp9sFYZ3onHav8VlqvPpQwXZ/SIMe
-	 HZAYDGiZPHA35GOKeH8sd8DMQmxvlkqaRmr9dqiv3Frs/Gfzzw1fiyZDsOHXTUGAj+ZxK
-	 c29SD5v7jngYCmWipyGZQTJNU7apDsmxSQ6u5Gc/M0iP1CSsmqBegiefyEXVX9BeGKpmB
-	 i8Samz9rkgTqhtaYC+ODDJgZmRINVm3+SsMBQfyKCvHknDoW7SL7DS9u6NId9M3MGLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
+	b=TCsPOKmNX99qb7EHX7vk/8fIPnXWm31ZXvwESdKVU1qKNaJDifXXrbsFDYKslx0/H0CY
+	 X5Fs9g2WdrieW+7gdm8mRD4wAv6erKE0J/10AMvcwcMXM9yCaMeQTQjT5FNyII9qTbZkb
+	 RVWrYr/i8bS2Dp6HR6miKZIMiYzDDXh4wkSFfw0D+CyUy54CxS1FXF8Nc6ghThBGPCO1l
+	 CFuIYGf6vovZvzLhfDDKoXLi9vmVZnSbPBP3z/LbP9xlTkQWMfVZjsaAzPgbPKZ5jifWY
+	 tcRsYmMFFWQhCUEaLw7xaiEKSv5SxntU3SplPRIA7J2maE6h3HJmz8VpTJBnqiNs1xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3r9rJq1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bhgk0HJy;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE54606A31D;
-	Tue, 15 Dec 2026 20:42:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B041F00936;
-	Tue, 15 Dec 2026 20:42:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367375;
-	bh=Wot1fmR/JAkvtPditOsPDuXBGoInKehZuxEq7lGZI1E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X3r9rJq1AS6ggIt6STl26Ye1UesbbruV385vBvTkA5fHPwggtBAS+i2idT963V2bg
-	 qEXdEfIAdhHCn00E7ZHL05SSc6R4zp+XmQwWUAjBjaWlkb+eROCTbSUg0A120DWxG8
-	 1glT5s0QRffM+xzkKfPax3JVmywEkcm5/ebcEj+Kpnod47fAH58EpwethDISpdFikX
-	 ktVemPOj6GeW9zze5RKN7rwo8iKIj5ZL3QQdBkCSBg2OgOIFnsr42dj2P9WbGHWnBJ
-	 m31WG7/Im8laffufNYUQScz7LKT2lO4jNJ+CkWYiH64GUrPL0l4VohwZkSKThjRZJ+
-	 B8fh2Vp45aZSA==
-Date: Tue, 15 Dec 2026 14:42:53 -0600
-From: Rob Herring <robh@kernel.org>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [TEST-SIEVE] kernel route check
-Message-ID: <20261215204253.GA1340944-robh@kernel.org>
-References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
- <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
-List-Post: <mailto:linux-pci@vger.kernel.org>
-List-Help: <mailto:linux-pci+help@vger.kernel.org>
-List-Owner: <mailto:linux-pci+owner@vger.kernel.org>
-Precedence: list
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FDD606A33B
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 21:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03FDD606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bhgk0HJy
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso967521f8f.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 13:00:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797368425; x=1797973225; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
+        b=Bhgk0HJyG2i0amyYpnsyJ2ZYHRjxZH5h5VI0zb/RynIJLU1mqdQJUZQbu+2YrCKVlJ
+         j09winCQKoC9plw5hLhB7Ww0pTyYvwL8maXywXZqLCeKaqF2ANOqAYlQU5c46vj9BIgY
+         AWrAFid/EUcwgJhIHGeUB42Zdkr2bIVuqgJc/4zmG04g6FDblliXXxAO2jFYBmEGmVdK
+         TmRTpHcWNAV7ynarJZHWWFsP7lLG4GX4mgObbXdx4kaXDmzl7vGtlWq8hBPGuMg2hHz2
+         FUUMrE1LD3We3FMf6bNsxPxGAzLbgb4dAPt5ZUKDW9/1ZDsCWL2foOs4AVbM+InhF+3m
+         32Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797368425; x=1797973225;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kvjBOnauAeSfp5WZjupik8G69MPXuusNOnDp197b6MA=;
+        b=POJrkx9YD6UWew6NueXDV2wS7a93ovrzLN2QjUp94sl1Fp7wjgLryMajyQMNRrD7GK
+         PenN4Fs9CQMl+9VWE/QYjk0I51M2RZN7Vj+K4M+hujPXRots2EPViJ0zuYYjUES/bJfM
+         gSjgWxW6rewjKAd6zdQmIK0X/yxwWWAPiR1Tm7ICB9o/ygNPol8ZylWoSuFPachnglyn
+         gSnZXxzgbcTpZX2RmcIhZVwOlYAvZ5Hnc6TogJ1hT3OEavo0U9qfnxh4i+W2i6vGjJdz
+         A7C0u9hb6+iGGhDYTL4OOoyzoZEIlvttMvsBgtWE9AmrxjHmSZaf6ZwolZHwvQ+imJAT
+         bvsg==
+X-Forwarded-Encrypted: i=1; AL+hErEQpmamFZv5gXsFZuNlnhy9itTN/m86zOH6mMU3r6aUkSA8EI6g9XPoHEeIxdPLqd+kpjwFTJwoSrfH@vger.kernel.org
+X-Gm-Message-State: AB4q+uEW7ui72EREElJM42iqWI8pVbc0TTrYWIwATkK2GJ618pmezHRk
+	r9Y6askGzN/edkq04UhJlluKi5S1nRuf9zEcjDyM0NSrHHsXBoTKjgYvxnrQ8VQpAA==
+X-Gm-Gg: AZFdTZeaBLE+gvhI7bSkUXhEkdQwiuiZzyDyr/tqRvRxhRhOGbthYHLrrMzcLUCOFlO
+	oxKhiWgAr5Abk51gZ3+GJOHpsH01Tv/673EMV+cCjeu9F8TQUFvqpOSq86YOl00jbEQ4p6GymQO
+	r2r4ORhc52zTmtZ66Sq0LlsQSX0m089vPfw8OV2GwdGT00YD/Bt2IvoIkD5+yhG45chnD+5I+El
+	qGPM1QBOAjF0DD0fKrVwS/zD30nPP6TBgBpF38bUxRY4EAF5o9nKb5K1uTyFyKm7TkyAcM/9BeW
+	OX8vFh3uTxGprcTGX+mhzJUKbwVztBby2kG/iB3gNLAzJwoKcAwejwEtF/5+1LSOkVI8UjZcKgY
+	K853N589u2JtUhnBu7seXR1HgPTe3mw0YkVfdAW3KdNI439bxjt3SfjvHoygvOSVdbAfB6ZP1vu
+	87AeX/uZc6uA6PaI1TmXhIL3Y7J+OOUKmYjgAObfJKsuBv1l03bsHzP4uKapMBrpoFQFpR1XsqI
+	VVaLHclO8t8fRqa9vqt+rFOriMmMtvGMuH8lMbgg1jTPMvSjxdMLPphCQT6DhzY63uSQjVhovF7
+	cs5mZXsnR7lmIP/R51KeyJYxOIrVJOXJn+ZsOCZOWQE89CF8HmpKOBDQfiw=
+X-Received: by 2002:a05:6000:250e:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4ea7eebc515mr116969f8f.38.1797368425218;
+        Tue, 15 Dec 2026 13:00:25 -0800 (PST)
+Received: from localhost ([2a02:908:1578:7a40:3fc3:ae4:1500:f645])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm816398f8f.20.2026.12.15.13.00.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 13:00:24 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -159,25 +87,158 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
-Sender: ",,," <gowtham@ferryfair.com>
-Message-ID: <20261215204253.WYRXSMCV9KNbvN37CXViR_LEI1Ybsq8b8pLRpsFINag@z>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 22:00:23 +0100
+Message-Id: <DNLLXIO2T1YG.3EABOPVNM1PWZ@9elements.com>
+Cc: "Jean-Marie Verdun" <verdun@hpe.com>, "Nick Hawkins"
+ <nick.hawkins@hpe.com>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Andrew Lunn"
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo
+ Abeni" <pabeni@redhat.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
+ "Marcello Sylvester Bauer" <marcello.bauer@9elements.com>, "Russell King"
+ <linux@armlinux.org.uk>, "Tan Siewert" <tan.siewert@9elements.com>,
+ <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: "Conor Dooley" <conor@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <20261215-hardened-wilt-936ef44e4a49@spud>
+In-Reply-To: <20261215-hardened-wilt-936ef44e4a49@spud>
 
-On Fri, Dec 04, 2026 at 07:30:47PM +0530, Manivannan Sadhasivam wrote:
-> Add a devicetree binding for PCI Endpoint Controllers that are initialised
-> by firmware or provided by an emulation such as QEMU. These controllers
-> need no clock, regulator or PHY as all resources are supposed to be
-> initialised by the firmware. So the binding only describes the
-> memory-mapped 'ctrl' region used to configure the Functions and the
-> 'outbound' region used to communicate with the Root Complex.
+On Tue Dec 15, 2026 at 8:20 PM CET, Conor Dooley wrote:
+> On Tue, Dec 15, 2026 at 02:56:06PM +0100, Michal Gorlas wrote:
+>> From: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+>>=20
+>> Add device tree bindings for the HPE GXP UMAC Ethernet controller and
+>> its associated MDIO bus. The GXP SoC is used as the BMC in HPE ProLiant
+>> Gen10 and Gen11 servers.
+>>=20
+>> The GXP includes two UMAC Ethernet controllers:
+>> - One connected to an external PHY for dedicated BMC management
+>> - One using NC-SI for sideband communication with the host NIC
+>>=20
+>> The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
+>> accessed through a Clause 22 register on a UMAC MDIO bus.
+>>=20
+>> The PCS sits on the NC-SI UMAC's MDIO bus, which shares that UMAC's rese=
+t.
+>>=20
+>> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+>> Co-developed-by: Michal Gorlas <michal.gorlas@9elements.com>
+>> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+>> ---
+>>  .../devicetree/bindings/net/hpe,gxp-umac.yaml      | 156 ++++++++++++++=
++++++++
+>>  1 file changed, 156 insertions(+)
+>>=20
+>> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
+ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> new file mode 100644
+>> index 000000000000..9cde099faaea
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> @@ -0,0 +1,156 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/net/hpe,gxp-umac.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: HPE GXP UMAC Ethernet Controller
+>> +
+>> +maintainers:
+>> +  - Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+>> +
+>> +description:
+>> +  The HPE GXP SoC includes two UMAC ethernet controllers for BMC
+>> +  network connectivity. One is typically connected to an external
+>> +  Marvell PHY for dedicated management and the other uses NCSI
+>> +  for sideband communication with the host NIC.
+>> +
+>> +allOf:
+>> +  - $ref: ethernet-controller.yaml#
+>> +  - if:
+>> +      required:
+>> +        - use-ncsi
+>> +    then:
+>> +      properties:
+>> +        phy-mode: false
+>> +        phy-handle: false
+>> +        pcs-handle: false
+>> +    else:
+>> +      required:
+>> +        - phy-mode
+>> +        - phy-handle
+>> +        - pcs-handle
+>
+> Please move this allOf down the bottom, before the example. Only when
+> something is just doing an include does the allOf appear at the top of
+> the file.
+>
 
-I agree with Sashiko here.
+Will do.
 
-If a device for QEMU is what you are after, then just make a QEMU 
-endpoint device.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: hpe,gxp-umac
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  interrupts:
+>> +    maxItems: 1
+>> +
+>> +  resets:
+>
+> No clocks?
+>
 
-Rob
+No. The only clock (TX clock selection) is handled through UMAC's
+config register (UMAC_CFG_GTX_CLK_EN/UMAC_CFG_TX_CLK_EN).
 
+>> +    maxItems: 1
+>> +    description:
+>> +      Reset line of the UMAC block. The line also includes UMAC's MDIO =
+controller.
+>> +
+>> +  phy-handle:
+>> +    description: Reference to the external PHY
+>> +
+>> +  phy-mode:
+>> +    const: sgmii
+>> +
+>> +  phy-connection-type: false
+>> +
+>> +  fixed-link: false
+>> +
+>> +  managed: false
+>> +
+>> +  pcs-handle:
+>> +    maxItems: 1
+>> +    description: Phandle to the internal SGMII PCS
+>> +
+>> +  use-ncsi:
+>
+> Missing a vendor prefix.
+
+Will move it up to the ethernet-controller.yaml as a separate
+patch.
+
+>
+> pw-bot: changes-requested
+>
+> Cheers,
+> Conor.
+>
+
+Best,
+Michal
