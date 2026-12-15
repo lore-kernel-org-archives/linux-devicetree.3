@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797330437;
-	b=Suy/AnIgdIdtCJAichSgvDtc82mIkomq1HMjZSFBcHu420/CwE0TN07jRWmcohOSIWI4
-	 4DvsLrA4HBflCsTNfE5lrMIIlfPMGakWJ2F56tdbJjJfhyfKst/pFRpXJVooCipMFiJx5
-	 1kFRdFESLseyrYM7MD/LupRjUt18di0IPyNdKKc3CsjidNfopYPsHVkBI35GbfDghwZDg
-	 VUfTxCZwLmeqUd1Q6m0trxmhNLNZAXnLkI9K5u2yPHwJNZ/AyYb7K3aKCkFrAR5xhDKGH
-	 3lPuiq5GmrGNdM3Sp4u0iuRVk+vtxTGg355ij1/eVtFHFgWgdNjhMXNw/+C7iKwwuKg==
+	b=321YnOjnkJJYeT9kr5Upk1oPPAPOZzQM6UAN3BC5Er2F6bh/pfJcnCvXFgayFejU9iR9
+	 LZC8HDgqTp1GeI5nLovXquxQUtJpX/7hh+Woj18uLtDSiuNPyzVLv6mjCshHyuvrYm3Fe
+	 rMGZqgd5zBLdki23d5gRUiDZoG+TWV+PZBadLSLgswqtKeHIYeau7J+/wJnPwWTDPUs9V
+	 lUpNTKitFVqowZwIiqKtNmh3J04J7rGOG+gK9Be8tUMw70R1rJpQqsT9teDv/vruYOYzF
+	 +exlzr2Bd/szdrFPCDJjKsRKFqXpgqmXZ/SwMWfb/284tcZp49pOt+OcNjH7z0Mmq0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797330437;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=+0h4BZywAo7BfN3iUHzbS8mdxrJ7REglQ4Jn7PMMUhM=;
-	b=OrtI2LEisasTfs13z3mzxIRmU6MhiOb1LwjeperBkDxvfS6yCIVJBbtEbWI1tVt8+c2A
-	 ZL/0EWVH5+wGfFTpqmcCdkRxQFRj0+Mes8WWoEAkMbZbHB/e8+T9Kq+UNp/Vc+TntZ8nI
-	 NBUe+/rdU6TK+KlXA9tiYNrn2q0RjYwc36rl5Ovpm6+a2KN7arung95GERwdNOQMed803
-	 arFi77diLwaBdOeGLlbTr9P6ofMtWU7l5+WX4lV8apTFi3kzAVBe8iiVx+nCT+aAbXuM4
-	 EkPRIfqGQveZwBWdEbEyoVtvL80Eg37H0fJQ+x800ulZVk7MbyqcEToAFE1lxS/4d4A==
+	bh=2J6OVOVhWBVZB4Yneb4EFrdEbnaoqLC0WauslP5UxK0=;
+	b=mVZ/FyM0AudssUzND00n7AsiWPjO+mMwpCBR5wmEMeU8RMQC57IlJZ6TzW5o9x4TrJvf
+	 iiaeYFjQhVHHkBdwrloMqCro967ZHjf7bGRKmk90TQntuMt2X/kCTiJ42RoCvP/6iIEAo
+	 pzfAgbN/jmwu1CqGNwGbLxY9oFg9/ueieBJHFBlOwZRvLIPCJ3QgNejThOkuFmPmNhnWM
+	 8hgYG+VnTMV47vLCljtlKiJLEqBeL9MRe8BN5b9cy82FCxJrOHxiJ3jHI/0AcET9ykmMS
+	 d2GCM3cDVAju156ESJt4vmZZCvDbNkDa0sgvydPeh26q+KPH+ML6O1o2wHLDtuFJ2JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1vbQ1rY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Leq102UX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E29606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66861606A324
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1vbQ1rY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3500C1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Leq102UX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0DB1F01565;
 	Tue, 15 Dec 2026 10:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330436;
-	bh=+0h4BZywAo7BfN3iUHzbS8mdxrJ7REglQ4Jn7PMMUhM=;
+	s=k20260515; t=1797330437;
+	bh=2J6OVOVhWBVZB4Yneb4EFrdEbnaoqLC0WauslP5UxK0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k1vbQ1rYefEF9qjfzBIQ6rnByHwVV0y4STHlvz9kTLGYWtxojOrm2+K2+vZtLyRdX
-	 34J8UwrSc7++WvXnRT7hhzhFl38VPYCJqZX6RibFjGMylepfkq+2ygnf6OYXrhMkyp
-	 /mMDOcOt/GCOOhTtPQKUXPTnaDfAMo9B6qwikmx0DOZuVR4p1b6JcNlG/nDUq+nvQA
-	 RYon4F9Fgnl7glmK7CwyXRdhJp4eUny44Onnn0HDqENjXc5MpC7HRuNpj7ATpdaqZt
-	 uOTjFIttuaQR9whpnJ+h9CRU2Tbvby/xeSNGgjHMizZa3mceZyC8x9rYFfToTPl4sf
-	 Aa4cUWoY1VLdQ==
-Message-ID: <sashiko-outbox-270376@kernel.org>
+	b=Leq102UX50CSgqteJkuDJaDzXdVfsMXZX05XXfJdS4m9CtbG7gb0aL1g4l0w7sSp7
+	 hH5+tk0iVblFn7Hei6e/r/HdxfJ4OoUAGfmuJs0hXDZzgsPlIEDM+a3Vr79PAsbNzj
+	 KvOdd6jw87ZmY8Urusq5x+Z3okBkU63bKpMFKlHNnvrQrzIVf+jfvH6qBPuGUOWrf4
+	 kCi/dZErl4I6RVzAAntPDzv4UqgaamlLSk5pq7jQkQB3T71IdXJpQQ87y0pxG5i1Fw
+	 cMpNV219SASUm5mKXYGyqpQcyjBPaFH8Bqyu7zexe1XongWEvooTC+1XwxJK9JiLbc
+	 IvpBiOlklVvcg==
+Message-ID: <sashiko-outbox-270377@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/5] media: qcom: camss: csid: Add support for CSID
- 900
+Subject: Re: [PATCH v2] arm64: dts: qcom: msm8937: add interconnect nodes
+ and wire consumers
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenmeng Liu" <wenmeng.liu@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261215-nord-v2-2-eba48ff9413d@oss.qualcomm.com>
-References: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
- <20261215-nord-v2-2-eba48ff9413d@oss.qualcomm.com>
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215-msm8937-interconnect-v2-1-42faed6566be@proton.me>
+References: <20261215-msm8937-interconnect-v2-1-42faed6566be@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,214 +60,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:27:15 +0000
+Date: Tue, 15 Dec 2026 10:27:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] media: qcom: camss: csid-900 cumulative AUP/RUP masks
-  re-trigger earlier RDIs
-- [High] media: qcom: camss: csid_configure_stream() hardcodes
-  CAMSS_INIT_BUF_COUNT AUPs
-- [High] media: qcom: camss: data race on addr_update and reg_update in
-  csid-900
-- [Medium] media: qcom: camss: csid_reset() leaves stale addr_update and
-  reg_update bits
-- [Medium] media: qcom: camss: csid_reset() unmasks IRQs before
-  committing IRQ_CMD_CLEAR
-- [Low] media: qcom: camss: CSID_BUF_DONE_IRQ_MASK not updated after
-  csid_reset()
+- [High] arm64: dts: qcom: msm8937: icc_sync_state() drops bus clocks
+  without OPP bw
+- [Medium] arm64: dts: qcom: msm8937: NoC reg sizes equal inclusive
+  max_register
 --
 
-commit 9d56b6cf7afc00a98576d19eea7a9e0e68045e3c
-Author: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+commit 0d2d00051605a1b09211217d44bb4900fd151d7f
+Author: Devon Openheim <devopenm@proton.me>
 
-media: qcom: camss: csid: Add support for CSID 900
+arm64: dts: qcom: msm8937: add interconnect nodes and wire consumers
 
-Add CSID 900 hardware operations for the Nord SoC, including separate RUP
-and AUP command handling, RDI stream configuration, reset, and interrupt
-handling.
+This commit adds the BIMC, PCNOC, SNOC, and SNOC-MM interconnect provider
+nodes to msm8937.dtsi and wires interconnect paths for the CPUs, MDSS,
+GPU, SDHC1/2, and BLSP1/2 controllers.
 
-> diff --git a/drivers/media/platform/qcom/camss/camss-csid-900.c b/drivers=
-/media/platform/qcom/camss/camss-csid-900.c
-> new file mode 100644
-> index 0000000000000..d6619122cc369
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/camss-csid-900.c
-> @@ -0,0 +1,428 @@
+> diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8937.dtsi
+> index 7de6447de48fe..752b33193df43 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
 
 [ ... ]
 
-> +static void __csid_addr_update(struct csid_device *csid, int port_id)
-> +{
-> +	csid->addr_update |=3D CSID_RUP_AUP_RDI(port_id);
-> +	writel(csid->addr_update, csid->base + CSID_AUP_CMD);
+> @@ -659,6 +677,12 @@ rng@e3000 {
+>  			clock-names =3D "core";
+>  		};
+> =20
+> +		bimc: interconnect@400000 {
+> +			compatible =3D "qcom,msm8937-bimc";
+> +			reg =3D <0x00400000 0x5a000>;
+> +			#interconnect-cells =3D <2>;
+> +		};
 > +
-> +	__csid_aup_rup_trigger(csid);
-> +}
-> +
-> +static void __csid_addr_update_clear(struct csid_device *csid, int port_=
-id)
-> +{
-> +	csid->addr_update &=3D ~CSID_RUP_AUP_RDI(port_id);
-> +}
-> +
-> +static void __csid_reg_update(struct csid_device *csid, int port_id)
-> +{
-> +	csid->reg_update |=3D CSID_RUP_AUP_RDI(port_id);
-> +	writel(csid->reg_update, csid->base + CSID_RUP_CMD);
-> +
-> +	__csid_aup_rup_trigger(csid);
-> +}
-
-[Severity: High]
-Can accumulating bits in csid->addr_update and csid->reg_update re-trigger
-AUP and RUP for earlier RDIs when multiple RDIs are active?
-
-In csid_configure_stream(), earlier RDI bits stay set across iterations, so
-configuring RDI 1 strobes RUP_SET with RDI 0's bits still set.  The same
-happens in csid_isr() when two RDIs complete in one interrupt and the
-second camss_buf_done() re-triggers the first RDI without a new buffer.
-
-The extra strobes desynchronize the hardware write master's latched buffer
-count from VFE's queued buffers, causing stale buffer writes or stalled
-capture.
-
-[ ... ]
-
-> +static void csid_configure_stream(struct csid_device *csid, u8 enable)
-> +{
-> +	u8 i, k;
-> +
-> +	__csid_configure_rx(csid, &csid->phy);
-> +
-> +	for (i =3D 0; i < MSM_CSID_MAX_SRC_STREAMS_900; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			__csid_configure_rdi_stream(csid, enable, i, 0);
-> +			__csid_configure_rx_vc(csid, 0);
-> +
-> +			/*
-> +			 * Latch the write master buffer addresses programmed
-> +			 * by the VFE with one AUP per initial buffer, then
-> +			 * issue a single RUP before the RDI is started.
-> +			 */
-> +			for (k =3D 0; k < CAMSS_INIT_BUF_COUNT; k++)
-> +				__csid_addr_update(csid, i);
-> +
-> +			__csid_reg_update(csid, i);
-> +
-> +			__csid_ctrl_rdi(csid, enable, i);
-> +		}
-> +	}
-> +}
-
-[Severity: High]
-Does hardcoding CAMSS_INIT_BUF_COUNT calls to __csid_addr_update() break
-when fewer than two buffers are queued before VIDIOC_STREAMON?
-
-msm_video_register() leaves q->min_queued_buffers at 0, so
-vfe_enable_output_v2() can program only one buffer before CSID latches two
-AUPs; queueing the second buffer then issues a third addr_update in
-vfe_queue_buffer_v2(), desynchronizing the hardware and software queues.
-
-With two RDIs linked on one CSID, starting the first video node also
-latches two AUPs and starts the sibling RDI before its VFE line is enabled,
-and need_vc_update is already cleared when the second node starts.
-
-[ ... ]
-
-> +	for (i =3D 0; i < MSM_CSID_MAX_SRC_STREAMS_900; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			val =3D readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
-> +			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
-> +
-> +			if (val & INFO_RUP_DONE) {
-> +				__csid_addr_update_clear(csid, i);
-> +				__csid_reg_update_clear(csid, i);
-> +			}
-> +		}
-> +	}
-
-[Severity: High]
-Is there a data race on csid->addr_update and csid->reg_update between
-csid_isr() and process context callers?
-
-CPU0 (hardirq)                    CPU1 (VIDIOC_QBUF)
-csid_isr()                        vfe_queue_buffer_v2()
-  readl(CSID_CSI2_RDIN_IRQ_STATUS)  spin_lock_irqsave(&vfe->output_lock)
-  if (val & INFO_RUP_DONE)          ops->addr_update(vfe, line->id)
-                                      __csid_addr_update()
-    __csid_addr_update_clear()          csid->addr_update |=3D bit
-      csid->addr_update &=3D ~bit         writel(csid->addr_update, ...)
-                                          <-- lost or stale update bit
-
-vfe_queue_buffer_v2() only holds vfe->output_lock, which csid_isr() does
-not take before clearing the bits, and csid_configure_stream() holds no
-lock at all.  Interleaved read-modify-writes and two-step MMIO writes can
-drop a pending update or re-trigger a retired one, stalling capture.
-
-Protecting csid->addr_update, csid->reg_update, and the CMD/RUP_SET writes
-with a CSID spinlock (released before camss_buf_done()) would close this
-race.
-
-[ ... ]
-
-> +	reinit_completion(&csid->reset_complete);
-> +
-> +	val =3D INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
-> +	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
-> +	writel(val, csid->base + CSID_TOP_IRQ_MASK);
-> +
-> +	val =3D 0;
-> +	for (i =3D 0; i < MSM_CSID_MAX_SRC_STREAMS_900; i++) {
-> +		if (csid->phy.en_vc & BIT(i)) {
-> +			/*
-> +			 * Only need to clear buf done IRQ status here,
-> +			 * RUP done IRQ status will be cleared once isr
-> +			 * strobe generated by CSID_RST_CMD
-> +			 */
-> +			val |=3D BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
-> +		}
-> +	}
-> +	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
-> +	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
-
-[Severity: Low]
-Should CSID_BUF_DONE_IRQ_MASK also be updated in csid_configure_stream()?
-
-csid_reset() only runs when CSID powers on (use_count 0 -> 1).  If a second
-RDI link is enabled in the gap between video_prepare_streaming() and
-video_device_pipeline_alloc_start(), csid_reset() does not run again, so
-the new RDI stays masked and never delivers BUF_DONE interrupts.
-
-> +
-> +	/* Clear all IRQ status with CLEAR bits set */
-> +	val =3D IRQ_CMD_CLEAR;
-> +	writel(val, csid->base + CSID_IRQ_CMD);
+>  		tsens: thermal-sensor@4a9000 {
+>  			compatible =3D "qcom,msm8937-tsens", "qcom,tsens-v1";
+>  			reg =3D <0x004a9000 0x1000>,
 
 [Severity: Medium]
-Can unmasking CSID_TOP_IRQ_MASK and CSID_BUF_DONE_IRQ_MASK before writing
-IRQ_CMD_CLEAR fire a stale interrupt?
+Can reading the bimc regmap debugfs registers file fault on the unmapped
+guard page?
 
-csid_set_power() enables csid->irq before csid_reset(), and the *_IRQ_CLEAR
-writes only take effect on CSID_IRQ_CMD.  A latched INFO_RST_DONE bit would
-complete reset_complete before CSID_RST_CMD runs; camss-csid-gen3.c commits
-IRQ_CMD_CLEAR before unmasking.
+msm8937_bimc_regmap_config in drivers/interconnect/qcom/msm8937.c sets an
+inclusive max_register of 0x5A000, and qnoc_probe() does not clamp it to
+resource_size(res).  With 4 KiB pages on arm64, offset 0x5a000 lands in
+the vmalloc guard page, so regmap_read_debugfs() triggers a kernel oops.
 
+pcnoc (0x13080) and snoc (0x16080) have the same mismatch and read 4 bytes
+past their reg ranges.  Subtracting reg_stride (4) from max_register in
+drivers/interconnect/qcom/msm8937.c, or clamping it in qnoc_probe(), would
+fix this without extending the DT reg sizes past the hardware regions.
+
+> @@ -700,6 +724,23 @@ restart@4ab000 {
+>  			reg =3D <0x004ab000 0x4>;
+>  		};
+> =20
+> +		pcnoc: interconnect@500000 {
+> +			compatible =3D "qcom,msm8937-pcnoc";
+> +			reg =3D <0x00500000 0x13080>;
+> +			#interconnect-cells =3D <2>;
+> +		};
 > +
-> +	val =3D RST_LOCATION | RST_MODE;
-> +	writel(val, csid->base + CSID_RST_CFG);
+> +		snoc: interconnect@580000 {
+> +			compatible =3D "qcom,msm8937-snoc";
+> +			reg =3D <0x00580000 0x16080>;
+> +			#interconnect-cells =3D <2>;
 > +
-> +	val =3D SELECT_HW_RST | SELECT_IRQ_RST;
-> +	writel(val, csid->base + CSID_RST_CMD);
+> +			snoc_mm: interconnect-snoc {
+> +				compatible =3D "qcom,msm8937-snoc-mm";
+> +				#interconnect-cells =3D <2>;
+> +			};
+> +		};
+> +
+>  		tlmm: pinctrl@1000000 {
+>  			compatible =3D "qcom,msm8917-pinctrl";
+>  			reg =3D <0x01000000 0x300000>;
 
-[Severity: Medium]
-Should csid_reset() clear csid->addr_update and csid->reg_update?
+[Severity: High]
+As reported by Konrad Dybcio on v1 [1], will icc_sync_state() still drop
+bimc, snoc, and snoc_mm to 0 kHz on boot?
 
-Stream stop in vfe_disable_output() never clears a stopped RDI's bits from
-those shadow masks.  If that RDI is then unlinked and another RDI starts a
-new session, csid_isr() skips unlinked RDIs in csid->phy.en_vc, leaving the
-stale bits set on every future AUP and RUP write.
+Adding these provider nodes enables qnoc-msm8937, which hooks
+icc_sync_state() with keep_alive =3D false on bimc, snoc, and snoc_mm.
+Although cpu0-cpu7, gpu, sdhc_1, sdhc_2, and blsp1_uart2 now have
+interconnects properties, none of them actually vote on those paths.
+
+Their drivers rely on OPP bandwidth tables, and _bandwidth_supported() in
+drivers/opp/of.c returns 0 whenever operating-points-v2 or opp-peak-kBps
+is missing: cpu_opp_table_c0, cpu_opp_table_c1, and gpu_opp_table lack
+opp-peak-kBps, while sdhc_1, sdhc_2, and blsp1_uart2 have no OPP tables.
+
+In addition, scm is unwired and framebuffer0 in msm8937-xiaomi-land.dts
+has no interconnects while mdss is disabled.  Once icc_sync_state() clears
+the boot handoff votes, simple-framebuffer can underflow or blank and
+DDR, eMMC/SDHC, CPU, and GPU bus bandwidth collapses.
+
+[1] https://lore.kernel.org/r/83bbb216-8ce4-42d7-a700-e334f2931c8e@oss.qual=
+comm.com
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-nord-v2-0-=
-eba48ff9413d@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-msm8937-in=
+terconnect-v2-1-42faed6566be@proton.me?part=3D1
