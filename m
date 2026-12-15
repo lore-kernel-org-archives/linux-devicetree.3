@@ -1,69 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294425;
-	b=qD2ODKHnashq8cosH2dHFOL84K0FDi1B8G/RJFCzMw6XTV9wIqegk2Ko5mxY0WgfzBK6
-	 9ZC6iLWc2XE6a8eBYi1JG1HLqF0Qtj4X1veN9wnmAhaOxLfYhNRL5mCN3BxzoyBzB8QVY
-	 JCmY5jN+1K7ReqMqufP7H+WhKEDRbkampbmveDaz95ojsqLSVfBiAA+hoDF/Lh7CB2uTC
-	 /lH/mkrASQGWdWS+kXChSqlpZaOq7ikX68yffDFpM8UAJ3frl2GU3C2hddJMX2VPo0Fl4
-	 74LGaf+ekxa5NhB3kIc2ZdhqvpAy5owAAX1WcRIo6Yini4Ch2VROIyHs1hF4wA9dR+g==
+	t=1797294718;
+	b=tE+8LjNGMxDKOqb9hJNP3goDOpns9s4mRgRjsuXpJzxqXzfIWJUrRSuKLNDqK9hKa87Y
+	 +oaCMOHsuVqSDOaslBqBo1s0reO2wVbNs2/CBAQwp6fynzeUajdjOzadFFpRnIzMwm46f
+	 qL6TnPugF++kLKqNX2GZpfS4jz6tOjT8iTgw3ypDVidS6Yoth9YcyROlz0Ph5MZhE85Uf
+	 CX1H1imBT5tNNGEyRUXn3/icRleSAmDueX0L+JPVIomyxbO4jPIM5uiO72Okn76y6L/83
+	 OI8AMy6aCWBfgvaOClXqET3WlCY3Ix06lIfCuitYU4nby735KxsEuZiVYT6Kv0wMIYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294425;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	b=GUhBMRbkt4qS8+mXPWltPDpHzLUYT0JSbLXbTkPGUpH9s5htdI27YaXC3nf91zMpJ/2p
-	 H8EzB7bF5b8jHpbasW07DGVROhtH9AyxwLJW/BAOMwk0A5/+5tMjI3kuE+uIMIeZRn+oQ
-	 S234a2PpMpPmsaq9np+W0XEqjL5Us4cj19QD/j2uHXzW5i6Zclh3xQEe/Nl48VhBjlqI4
-	 Mn+UbT3dtCyiu+J6V9vGVD49QUlB+F0nr/njxEsepd12x2dcxbnkU50z896NCZyxjysVP
-	 GSWCFEIDNWTzN0G9bXuiEy7zUl/YiOrJrhCatk7k8aYBzqC//yLl+EYjBQh6YDuTmCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294718;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YY/1TCG+bJe3KDUx06GK5K66KCxTEOm5EYKAd4fqClI=;
+	b=VWLjAfU106oK0PTOuIIIi27nfYJGodYQnQO3dmatGOs910lUZXE9NFw2A61Y01PkKW6U
+	 UhSZVxn1iq2U4T7cyop+KkUCe7bgufOWrt7qGzlJAKhT0PMe7SWB0cq9sYckR8q6RddOc
+	 MANecT7yz4PFJIQcDjkguw4avHKB553vctFswy9YfrYIb9IgO8vb0hrRqJBrDW6ZQEXxU
+	 7olmdP/cSJgGh9M26l+1oCDP5erwqZXwssaDWM2uH94p3ufN6CyoTPFdtg70qDVw6tjmW
+	 oyl/OZXSJrV4/+qMbj2IXI9UJjJF+6wUChAhx3YGeI1YJKzaoJCWTQIA9BM0vEoLP3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGYZDgEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A010606A31F;
-	Tue, 15 Dec 2026 00:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E54A606A31D;
+	Tue, 15 Dec 2026 00:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ACC1F00936;
-	Tue, 15 Dec 2026 00:27:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGYZDgEy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424C91F01564;
+	Tue, 15 Dec 2026 00:31:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294425;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TDkVJ0gnYUUBvhqwD2oV8uWxWq1Otnky2HG2iiLp3E5CDHrFsbAQ8IlhFO3xu6Keu
-	 yWvbHdJMRInoOeBYQ1zQYhCZNclHEJCY6UE22sWIK2gYI7Hbkz202Da7ryjqx8veHl
-	 o8gfTG5M7BzZBe9LsNunbXRTsCn7rPp8lO6XgUUS5lF9mHZ6ivXuqefppFwUTvoSUz
-	 EdCsb5q6/JZ2ovYgZNjhOYhTW3j6tM0cNS4XbQ7Xntmux2XKlFqtKyehIPY/6LSTJQ
-	 4DrqQxwRwVcAIW3CHkm0wX608gr3pTxpilbOSOwjElOazV9dANyTlm1odIgOd4Obn1
-	 5zKoT0Ap/ZUxA==
-Date: Tue, 15 Dec 2026 00:26:59 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Guillaume La Roque <glaroque@baylibre.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Liming Xue <liming.xue@amlogic.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
- compatible
-Message-ID: <20261215-spousal-shucking-a631a800c8d3@spud>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
- <20261210-transpose-preachy-279a708743c6@spud>
- <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
+	s=k20260515; t=1797294718;
+	bh=YY/1TCG+bJe3KDUx06GK5K66KCxTEOm5EYKAd4fqClI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UGYZDgEyiW1hf/0pA3QJqAKBDM704fIjVIJr2r3LY+o5O3JtUlR8VO0vtST9yhtCL
+	 8xMkR5LdJnJ8IFPKvF+LIGqGgMd6qSQJYXuMKB1MYG5HAO5IVrS2du1pkEtf8GnQSy
+	 sSKRHqBCu8CXnMuWjucmKe0oyJTBwDiKKVp9h3U0g+RjGtiKrcO7Q646b35ROlwLOP
+	 kPbAdP3g1saKoglQofenqfWoudqJwKV8ST3Qv1dpT0uR7OYjm7FvEF9Pl3GmOJt2TU
+	 G0DlYiTO5KERAjHBv5+g9Sk0f5Q+U3ryLLuSwVjtBsP1U37EzLxJimJQvAqRpcPXYr
+	 x403lhzg5mIxA==
+Subject:
+ Re: [PATCH net-next v2 1/5] dt-bindings: reset: add HPE GXP reset controller
+From: netdev-bot+sashiko@kernel.org
+To: michal.gorlas@9elements.com
+Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
+ marcello.bauer@9elements.com, linux@armlinux.org.uk,
+ tan.siewert@9elements.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Date: Tue, 15 Dec 2026 00:31:56 +0000
+Message-ID: <179729471678.3136.14065000410743646590@kernel.org>
+In-Reply-To: <20261210-umac-v2-1-a046cb62323c@9elements.com>
+References: <20261210-umac-v2-1-a046cb62323c@9elements.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,108 +67,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="V3WJndeXco59GnAt"
-Content-Disposition: inline
-In-Reply-To: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
 
---V3WJndeXco59GnAt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Fri, Dec 11, 2026 at 11:37:43AM +0800, Xianwei Zhao wrote:
-> Hi Conor,
->    Thanks for your review.
->=20
-> On 2026/12/11 02:57, Conor Dooley wrote:
-> > Subject:
-> > Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
-> > compatible
-> > From:
-> > Conor Dooley <conor@kernel.org>
-> > Date:
-> > 2026/12/11 02:57
-> >=20
-> > To:
-> > xianwei.zhao@amlogic.com
-> > CC:
-> > Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki"
-> > <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
-> > <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof
-> > Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil
-> > Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
-> > <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin
-> > Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano
-> > <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
-> > linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
-> > linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-> > Liming Xue <liming.xue@amlogic.com>
-> >=20
-> >=20
-> > On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wro=
-te:
-> > > From: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > >=20
-> > > Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
-> > > thermal binding.
-> > >=20
-> > > C3 follows the same thermal data access method as T7, allowing it to =
-reuse
-> > > the existing driver implementation without additional driver changes.
-> > >=20
-> > > Signed-off-by: Liming Xue<liming.xue@amlogic.com>
-> > What did Liming Xue do? You're submitter and author, are you missing a
-> > co-developed-by?
-> >=20
->=20
-> Will add co-developed-by.
->=20
-> > > Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > > ---
-> > >   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 =
-++++
-> > >   1 file changed, 4 insertions(+)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/thermal/amlogic,therma=
-l.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > index e72cb39ac635..d125e92742a0 100644
-> > > --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > @@ -21,6 +21,10 @@ properties:
-> > >                 - amlogic,g12a-cpu-thermal
-> > >                 - amlogic,g12a-ddr-thermal
-> > >             - const: amlogic,g12a-thermal
-> > > +      - items:
-> > > +          - enum:
-> > > +              - amlogic,c3-cpu-thermal
-> > > +          - const: amlogic,t7-thermal
-> > >         - enum:
-> > >             - amlogic,a1-cpu-thermal
-> > >             - amlogic,t7-thermal
-> > The a1 falls back to t7 too, so please combine the entries.
-> >=20
->=20
-> A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, and
-> BL31 does not implement this functionality, so the temperature value can
-> only be obtained via registers. Therefore, it cannot fall back to T7 here
-> and must remain as is.
+Low priority / nit picks for your consideration:
 
-Oh I screwed up here sorry. Obviously the enum is not something this can
-be folded into, I am not sure why I thought it could.
+- [Low] The binding in Documentation/devicetree/bindings/reset/hpe,gxp-
+  reset.yaml describes one 32-bit register as a standalone device.
+- [Low] Claim: the binding file
+  Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml is never…
+- [Low] Claim: no driver or DT consumer uses 'hpe,gxp-reset', and the
+  `#reset-cells` specifier is an undocumented raw bit number with no…
 
-Sorry,
-Conor.
+--
 
---V3WJndeXco59GnAt
-Content-Type: application/pgp-signature; name=signature.asc
+dt-bindings: reset: add HPE GXP reset controller
 
------BEGIN PGP SIGNATURE-----
+This adds a devicetree binding for the HPE GXP SoC reset controller. The
+controller is a single register with one reset line per bit. A line is
+asserted while its bit is set.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCJUwAKCRB4tDGHoIJi
-0iSYAP4iYkMKy2SF5TkB9sXNzHBDL8GuNdt8yo4VFN3mUfwE1QEAgIBMIsgqkThj
-TeMpMkdTrzrCUojWZfxhAX9VqdoQUAY=
-=eIAW
------END PGP SIGNATURE-----
+> diff --git a/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> new file mode 100644
+> index 0000000000000..715e26f8fe41a
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/reset/hpe,gxp-reset.yaml
+> @@ -0,0 +1,40 @@
 
---V3WJndeXco59GnAt--
+[ ... ]
+
+> +maintainers:
+> +  - Michal Gorlas <michal.gorlas@9elements.com>
+
+[Severity: Low]
+This patch doesn't add the new file to MAINTAINERS. On its own,
+get_maintainer.pl would send changes to this binding only to the generic
+reset framework entry.
+
+A later patch in the series fixes this. "MAINTAINERS: Add HPE GXP UMAC
+entry" adds the file to a new HPE GXP UMAC DRIVER section, with Michal
+Gorlas as M:.
+
+Is it intended to list the file under the UMAC driver entry instead of the
+existing ARM/HPE GXP ARCHITECTURE entry?
+
+> +
+> +description: |
+> +  Reset controller of the HPE GXP SoC. The register holds one reset
+> +  line per bit. A line is asserted while the bit is set.
+> +
+> +properties:
+> +  compatible:
+> +    const: hpe,gxp-reset
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  '#reset-cells':
+> +    const: 1
+> +    description: Bit number of the reset line.
+
+[Severity: Low]
+This might not be a real problem, but the specifier is only documented as a
+raw bit number with no range. Could the description list the valid bits,
+or the ones that are actually wired to reset lines?
+
+Out-of-range values are already rejected at runtime. reset_simple_probe()
+in drivers/reset/reset-simple.c sets:
+
+    data->rcdev.nr_resets = resource_size(res) * BITS_PER_BYTE;
+
+That gives 32 for a 4 byte reg. fwnode_reset_simple_xlate() in
+drivers/reset/core.c then checks:
+
+    if (reset_spec->args[0] >= rcdev->nr_resets)
+        return -EINVAL;
+
+The compatible also gets a consumer later in the series:
+
+- "reset: simple: add HPE GXP support" adds it to reset_simple_dt_ids.
+- The UMAC driver gets the reset through
+  devm_reset_control_get_exclusive_deasserted().
+- The UMAC binding example uses resets = <&gxp_rst 2>.
+
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - '#reset-cells'
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    reset-controller@c00000c0 {
+> +        compatible = "hpe,gxp-reset";
+> +        reg = <0xc00000c0 0x4>;
+
+[Severity: Low]
+Which hardware block does this register belong to? The binding describes
+one 32-bit word as a standalone device (reg: maxItems: 1). Neither the
+description nor the commit message names the block it sits in.
+
+In arch/arm/boot/dts/hpe/hpe-gxp.dtsi, offset 0xc0 of the AHB window sits
+between small, tightly packed blocks:
+
+    st: timer@80 { compatible = "hpe,gxp-timer"; reg = <0x80 0x16>; ... }
+    uarta: serial@e0 { ... reg = <0xe0 0x8>; ... }
+
+There is already an hpe,gxp-sysreg syscon in
+Documentation/devicetree/bindings/mfd/syscon.yaml.
+dwcmshc_hpe_gsc_init() in drivers/mmc/host/sdhci-of-dwcmshc.c reaches a
+control register inside it by phandle plus offset.
+
+No in-tree DTS instantiates hpe,gxp-sysreg, so its address range couldn't
+be checked. If this word falls inside that area, two bindings would
+describe the same register with different owners. A one-register node
+also can't be extended later to cover neighbouring registers without a
+new compatible or a change that breaks existing DTBs.
+
+Should this be a child of the hpe,gxp-sysreg syscon, or take a syscon
+phandle, rather than being its own node? If it really is a separate
+block, could the description say so?
+
+> +        #reset-cells = <1>;
+> +    };
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-umac-v2-0-a046cb62323c%409elements.com
