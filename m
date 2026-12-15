@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797330977;
-	b=e/F98LW2QEQSj91/jgZLWMAgXnQRomXWOIR4DweY1GdCv50cP0q2TX4DHJOvTm0iacLq
-	 ARSF+MZjDTZhVoHOu+gvMPDji2X4HWfF3j3wSaN+ip9Wh0Z/iHh5vOTFdTFq1Y/bYgwbS
-	 b8KHp7xolED5VaZ8LKuOQsdeAwTLhZPGLT5j2ITQBhjq29acjb6PNJyWUKroF+fKotOHf
-	 xO3lXW6LjI5gWK/tU75ZC4dWw0l+cc9bh6DD7+jYiWS+NCidn/ul/kSD9Mnw6oPaJfr3e
-	 lAUbSEnrldcergy8cEJDyMk2bUZjnOyL5zY51ue2JUtMySXAO5BvyrvU6PkNWrPa6Dw==
+	b=ct2A88B59LEPT48/o0VlHtQV9Ad33qgeOdlVW4spiuwu7OOaeM0LCJFA/iqhdgFG8KDR
+	 efT1CRF4RuinOhOCp2hN8QuJSElyuqKFn4cBO9YoDzVCtpA+AdWtKdERzDKWCjsRqZlC9
+	 +Bfv0VkHCmcH9Chj+q6qNJu4eqi3Yo//25AIMwb0OM/Qtr31V3+sjhMkAIAxArFEthOCM
+	 n7MdJwe5Qpi3XrEguT5508AGgGN3u5GnEIB6YpUVgRw808inAqEV1R1AFAURf1jZ402K0
+	 FRK8gMEkkk9gmbTCuKOcf1/1ksBOSqm5kRM+UV3x4oI4lN2FKXzRpJjBHmz7YucpxLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797330977;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gO1UMmwalhe0d5H8BFHnZnSCrJBS3E4B8UACK1iFO+I=;
-	b=c6YdDmqHKJaIkSDPJl+Ij12VjiZ1fsJQW8Sm+C18x8ml7X9JIV/eOxjn0JSMUGbBqk5a
-	 L50n0I3Ip/3JRycuzy7IgbkVr2M7YGzGkmYOkwzzRbssO+YiOkgPjDjVScqkopsIz06YZ
-	 CTomkiLDXWVNz2x+sNAxCPHJBLKgLh8Mg6nimUtWyPtp/83hyAfV4jg/JnSyt2ogzXsU0
-	 vkBOodAJQ5zYLp2RruacVcqW8ZrjjRWWAokOmsDS3cFwivEtwggUy/GP4Um9P3x4+dzhx
-	 UKxndfWyxOeP+WUJzW5b8sahMhbYyt9ueE4I1dZoYTMlSBOh5NuBqux9P4ULXMnsrwg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+	b=B1mJJUjYnOulAJDXlPCb7jT1afF7Fo+779CivuOpM1vg4ZjdLVHLqPZXmy+W6sXhvz60
+	 G3+LfcoeuwwWOqKMdOI1LoMbPPx0zDlBN8YIGQ8iI63+sYKQs1QMObDOsoQJUoi0PKtGL
+	 xWwHoKSIrYNPMbAIfhKNnPieX4ckxzW83ZatenHYFKidq8BjgDuO70xZWrZfoyWttvhfP
+	 bzY/i594ZEvdkerauI1AO5X3sGWQ9ryQgEI99oKhpR0JaSV6jI4if4547zOvhKjynJLY6
+	 BWktm2KL+dxIOL9Y0vu+kBiFC2fpbS3SFsK7HC6FwJ32IzTPbRpOcujZeSPc+0pEukQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845CC606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 845CC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4000A606A321
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4000A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4e8cea62795so288440f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:36:16 -0800 (PST)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so8689425e9.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:36:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797330975; x=1797935775;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gO1UMmwalhe0d5H8BFHnZnSCrJBS3E4B8UACK1iFO+I=;
-        b=OJO5olpJ6bV0XzyLOvngH3Q0m+Yg8+cKhrJa0jiWm3AiztlZC22OJZPhA0yPbnAMXL
-         Pfd+IXLcPQ31F+zkfghzqPi7dJgHfpZJgGFLi1WZSWr4Tdxgssdp6RiSodIRYr1Y/AY1
-         690owQ9jZj3Jq+7RRpna+vcvJhQ4UGlSX6L089t8GzrznjeLm7mWih9y7pZH7QH3XbIW
-         ySn5KCYBHzODZDe86CZCj6PazswVyUbgjOiDesKANWu67zCr6Pvkv2vW26gExOuQCDyz
-         MLmWYpDpi5Agyb8iaTh/WIELW/E5qF8Gt+FXkHPpY4Q8TeOYzQqrEpaonTYOoxG5IQMR
-         2ikg==
-X-Forwarded-Encrypted: i=1; AL+hErGIt433NXMy5RpOtNbmcqtUIQC6X3M2eu5WO6ZfImOaUXq8vwqvfCCsmqBX+FMvZMZJYJhkpy+4xCua@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBgxOtSrCdEgZrcvQEJfDTiyEeWJ5HgVbzI7Abmr6nGaXMBeub
-	psWHAIcjq7v3sDugN2S7sOWI4gtdmi3CE1T54DyvjBnV5J3wCA3sXiWW
-X-Gm-Gg: AZFdTZfnlz4YReLmOdzYTtXzz0js5m2XhIQxt1Fc+0zhL10e4zDyU9OtRNSBn7LW8jd
-	Td8OuIeo9hc4UcnShUXEWnjRkaclYGDabSHRcHO8j+VaNMizXBLyyFtcUwcuiiJpspKpuF7JnhZ
-	hOqMtrc/rqs4CdtTgfDCBB7x+j+iB2L1fYedc/1JrAc/K+ojlmH0Nsf0CxswUihdSrVo/hGThwx
-	GoYeI8mRKYtDxYguwUT8rVd6HVU93Ap1+blxNqlybnP2MkYmNpoZFckkNXNEKZ6RWsjhOyBqd+r
-	f04OINdkqx2qrdTGXa5GTXIDnzo7DjjZLmOiqxLOWzetLHZQrVhAWSo7pPkBUWxykeV9YRLRDQL
-	v4a3a4PTud7i7EWZF6Dl22Yo0IMbezyO1Nhxg+9WPxs0v0q4bCjY58Oe86dkR2TVSyFvOcE2EWJ
-	MOXLxV0WTCHdSwUAICa5lMUisKpr34/6TaWdL5loxMDzWMe9j660yDDJ2rx+ON3qYES7U/B+i22
-	wCc6tSjtWw/8Pm6P/eUB9mj+FI/EHbYRmcT0HNJdzpuaVZLkec+f9HGTcaPCUbawUpBORiHZ/kc
-	2JLKmpwaekCuTn/6mZF2xarGtp0gbzWE8gbqdoHdQXfwk6TGdeuhj1+E4814eTxeclBxAPWYxgp
-	3CqructMrmrewOnq76OwfgpL3
-X-Received: by 2002:a5d:6f11:0:b0:4e4:634a:d33e with SMTP id ffacd0b85a97d-4e90bad0f1fmr3476226f8f.19.1797330974612;
-        Tue, 15 Dec 2026 02:36:14 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797330976; x=1797935776;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+        b=colUqUbcVOs9R+m/rlH5RRCB8YiXmbnslWQNhS/eKUDYC7ezxjw97hWBvAxTnX2iL1
+         mQHNn3WJXkWbe9qI0i7nujOiUPGlt2IpgQWWUfFXEoxjNKUrPzLEgmO4sR3YvX4awu6y
+         zHLqelKbaAqxJoXOGdVBe2GnS/Jsx4MblJ1I2EhaOoZ+Qf+fqGXhF48/5pI/7vaL8cKJ
+         wjYCmV63mVfsRFOQaYRNThgXiC7sIlzZgeJwO34/vyWTYap0CisQTMStHMexYi7fP5Ae
+         AHzWNqcWeEQUmFDIfXD7A9nhxGmTtVTFi0btkJXiSSpsWTyN6jTrCukGuKlZUpBnSrOG
+         ERpg==
+X-Forwarded-Encrypted: i=1; AL+hErGmEdJURo647KVGFL2nmsdC9aTnAWicfdTfpY4pIA/pJWEwUzqeO+AGoViSeT7PwM2tfSvoRWn2YgDS@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GDh3Xme1RZrX0A+axO6rr0tHoSpvN19g0stTTKKK8hln2ZND4
+	d3L/18tJj07dOyfL9Kt3pbCOTNSE11ONFtUeOMfElUMAdkY9yVIRDP9w
+X-Gm-Gg: AZFdTZcIlJWiuvzdj/LtNS7fKwwYNDFZHd0tDdmrLaOk78jNJ0b+KZufqw7LoQceGeu
+	OSGCdij862lCwMRVJ2iCuRfqhtkocNSyE4UUNDUgIkjAgRb4RVLEmQcA/J21dW24Wvp3vEfHUoL
+	ypRJMeDdmlk4xCGIW6xP9HLwD5gDvk6Av1/xB+4QEtVFkH2x2P0eUFpzXSVBBRtKx+eq75Fdiyj
+	vzn/xmW2pEcomwGAo66OmJMfvbRAkWWr1nHaOe2v1AyAGYhaVOqKh+f4Ds5wksXKfi1JEkd6+g8
+	7juq41zVmMPZbqa3rAHC7w19hFya8kWGdT7AUaqOg+NnD/L1IcrtKcgBJb+mfNcn34J3lhQBIDi
+	m+ZQjGoTI7aE3AEDpgjOiJJfG+36um14H3blsNVl9QpIF1pInUzkH98DQWh9hi5ZQDE0k1yhUGA
+	2Ktq1oEZA875g3yE3nTjoBM//OHH/Zp7kT4rPwX5lFk3kRNCYpjEJpJQamf91HrwgQh+JSt6gGv
+	eFsodYlrD3uF9/mYrMYximHIa0U/lBrPcCUEx3QyW24IrPE9kMy9v3fXhGTTfJcgONqevzlHNw3
+	2FMt9w5lO9GYB7LtMgqQPa7fHK6qQPPkCLShNpiBd0pJ9YARzNk+YYJ9esY6JMRAhjvc8xGOdB6
+	BHkb1/MPTJx8Kt/++XooU/Glq
+X-Received: by 2002:a05:600c:8b34:b0:4bd:7f88:421f with SMTP id 5b1f17b1804b1-4bd8b933cebmr36516855e9.1.1797330975555;
+        Tue, 15 Dec 2026 02:36:15 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e977cf782asm2611452f8f.6.2026.12.15.02.36.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e977cf782asm2611452f8f.6.2026.12.15.02.36.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:36:14 -0800 (PST)
+        Tue, 15 Dec 2026 02:36:15 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -83,10 +84,12 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH 0/3] arm64: dts: amlogic: t7: add the Mali GPU
-Date: Tue, 15 Dec 2026 10:36:08 +0000
-Message-ID: <20261215103611.49320-1-tanure@linux.com>
+Subject: [PATCH 1/3] dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+Date: Tue, 15 Dec 2026 10:36:09 +0000
+Message-ID: <20261215103611.49320-2-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215103611.49320-1-tanure@linux.com>
+References: <20261215103611.49320-1-tanure@linux.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,34 +101,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Amlogic T7 has a Mali-G52 GPU, like the G12A. Panfrost runs it
-with the G12A power-up sequence, so the T7 compatible falls back to
-the G12A one, and no driver change is needed.
+The T7 has a Mali-G52 GPU, like the G12A, and needs the same Amlogic
+power-up sequence in the driver, so it falls back to the G12A
+compatible. A T7 compatible first in the list lets the driver handle
+a T7 difference later without a device tree change.
 
-These patches were also part of the T7 display RFC [1]. They do not
-depend on the display patches, so they are sent alone. Since the RFC,
-the &mali node of the VIM4 is in alphabetical order.
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Tested on a Khadas VIM4 on next-20261211, with the display RFC on top
-and the PWM clock fix [2], as the GPU supply is a PWM regulator. A
-Plasma desktop runs on Panfrost: no GPU fault over six display
-manager restarts, and devfreq switches between 250 and 800 MHz.
-
-[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
-[2] https://lore.kernel.org/all/20261202115324.269132-1-tanure@linux.com/
-
-Lucas Tanure (3):
-  dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
-  arm64: dts: amlogic: t7: add the Mali GPU
-  arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
-
- .../bindings/gpu/arm,mali-bifrost.yaml        |  4 ++
- .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |  5 ++
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   | 64 +++++++++++++++++++
- 3 files changed, 73 insertions(+)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+index ece2b637cd41..dc26e2a9871f 100644
+--- a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
++++ b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+@@ -36,6 +36,10 @@ properties:
+               - rockchip,rk3576-mali
+               - samsung,exynos850-mali
+           - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
++      - items:
++          - const: amlogic,t7-mali
++          - const: amlogic,meson-g12a-mali
++          - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
+       - items:
+           - enum:
+               - mediatek,mt8195-mali
 -- 
 2.56.1
 
