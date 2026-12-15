@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331399;
-	b=Y36qf7xYlVKJCWJRwtV8xvabMa4UP3BKynyN3+ckADzRun+316SImLtzuln3yXWuT0v2
-	 U9jJFOrwYtbwWZxZtbRz4shjWt9dE8BsuhG7PRVdjZdKciV7C1BmsmcBkzLIa+pQqYulo
-	 JBNFd0XrkzG0nY7I354LcBvLm8+y9jajtEjW0KwvLcNTuMCEaToWhLK3L3EXgFxIFp1TK
-	 T5XbH+pY2zMxYc6QYK/Fr0zwQamDHUCFNpvBHs7qTIPYXvvmD57pY+KvwL3FXvr51VVAA
-	 m0KqWFdLJIOX+PfA1qfIdrqTNhnNKZWc3bvDFO41rTMldSms7mNNXaoExIAE1m1PMNg==
+	t=1797331415;
+	b=kMZDdfm6e5fxHwndhJtuW7qr3FjFHq6pwmTdx/6mLVKEYvVzzIlEiDwanrVw77n6GUkc
+	 +deSyHcqnbkBqIlCyeMydmfLCDhDGVK+41XVheWoFUJMoLUkgfUFUfCanXgxR7mQSWMuH
+	 SO5iBcRHng4UdAKuLvtX4gscgMm7D/uTBinOItKQoptxQXAv94zKrPpE8LMDqw4ybw4jY
+	 OUbGGz9tzl4+y7R9cu7Tzv+sUnEB1C7Y3pnnqEqQ4CMJRieX5VJlTy/VWF7pDUcCfd3iX
+	 VjvjN9MYbSFlpMzSIrC0FZOvXOKVZGIHvA3eDzJwCH11Nx9EWkZB+CJw7GyB+BEZVgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331399;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gnuMkyJTjA5HbQFSt+zB1LNuAZZ17zIr3CN5Cj3AAi8=;
-	b=a+aV5gnCFNjXIEbWW8MUyqgaojUlcHAXM1dMbzdX1AnLHePawrtfve9qYwhMxfC3KfUU
-	 Q6QowmXJAJqKQ0hAkfcMKqL+k8+g1v/8lQaqC1i6Yu67AVbGf6Zss/Dh+flL9yJKp+DV0
-	 YaWubuQ0aJ80umleo+Zk4miuTTbAfQB/5lgh6as27utnRq5B4hgerXjjlNpJgNWNv+X6W
-	 GMywgntpaAqEaQw1d1fJd6DZtpMyE7DOdcZUvYDgbshFPCQ9+bwZQnvEdOtb2kca+xMrt
-	 vFkezNQdN2LQYjTDxnZlw2BtygZuFo0FNPaFnZeI1nSPaeUsCdsJ94hTWk8r/NV1FMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=08gcJ/MvSw6Twdmj11Qpg4xh5eV4a3hFbPJdfB7OBjM=;
+	b=A9HOd6M3JtTu8oYyJm6PoRm6HDVSTC9GSNFDpTcYf8sejWfwm/qiFfknZwECcvuwDN/g
+	 QfbCPhnSYYrQWzXAl3jT02Z1ODJ/B0YYMTm1RXOuxHCyDRsJcYRVWUSgWFh4HL48ECkMI
+	 Lv3RlyFSUSx8R1gUZCXJLHoeGi+F02U/6f+gCKqEgmsEpQIX9azPa+3SOUmo09zLZt72w
+	 NYyhu7AIglO77mqWs/1q1iMLtb7CXZiqXJym1U9Uy7SDq7z/3WTTnfJYkW1hrVonMdXUz
+	 HauCKJMUgHMoMbam1rm7tPOxAW/w+3apRGIOMfSCgffCbnreK1iODGSeUqUy+IPIyLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="im5/ucFP";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcNOq27V;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E0ED606A6AA
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BA3606A33A
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:43:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BA3606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=im5/ucFP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E031F01564;
-	Tue, 15 Dec 2026 10:43:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797331399;
-	bh=gnuMkyJTjA5HbQFSt+zB1LNuAZZ17zIr3CN5Cj3AAi8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=im5/ucFPV7Xby2Xs2WQtFk03WG/5IENTP0PABT+lkdQciXibejb5Yx3ZSdO0z5IpW
-	 76k8Y0DUjfvhs/wtN81vZL1AeCB1r/ZejK8WBKe7CmgoN2oYt0iZHUkmmuBCoL6Bq4
-	 w21B6SGGYOtm/rlbvZ8PsXcCZwBXsxOe8a8uFYP/ZZqE9PlnM9xksgKMPjG6buYUql
-	 7iJxXg6J6AMJIUQl/5QnrTRP/KDBhaz1deUNY8O5RIkLFbWv27Xiy6i+BsdqKHHhaF
-	 WfRsBLD1wXHnbYD4Ht6u5o5Uhb2CveLBr0sbaCNQPRWGfxXafgFep2QFZY7WT3DpwM
-	 +E21CXM0ydn2Q==
-Message-ID: <sashiko-outbox-270406@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm
- Quad 2.5GbE phy
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kyle Switch" <kyle.switch@motor-comm.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
-References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
- <20261214104254.2019202-4-kyle.switch@motor-comm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qcNOq27V
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so372428f8f.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:43:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797331414; x=1797936214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=08gcJ/MvSw6Twdmj11Qpg4xh5eV4a3hFbPJdfB7OBjM=;
+        b=qcNOq27V+m5Q7GO1PwRPtHmwOiIP2JRSCkvzdcA5gtEUUn8U/7gmN68iUCAwBJqARz
+         gfsqhfRS9OezPhjfjZgEajnsuRRDQ5BXEyyjCDwG+5SeEcKLCfOGgKl3p8QfVXsegVrl
+         wjsQTcvarHIlBrjTUAnD6YKhBQA1ggtGr+d4R2myKhtNZzh7lMFCpc6hUwL9y8wF5ruC
+         Ke7O1Sc4rNeBCgo1BeXM6v8a1Yavw6oHqqb88dL0I2Fq5IqLNyrPResmr+TrfQFw3E03
+         hDOZsLX8t+t90eZrPpa2nvdoDca7zqZaxnD7h/wQYO2s/Wh/Mf/r7U5tiIY86Ku+NrJT
+         oE5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797331414; x=1797936214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=08gcJ/MvSw6Twdmj11Qpg4xh5eV4a3hFbPJdfB7OBjM=;
+        b=c8/Y+xhEwGKeroRJD0RTw8x20zJH4UNrk2jzaAaGHW9bVUDuebZAj/5brbdVTcZqJ/
+         F89XeoQarGRVualPDDjEIO4uCro3oclzxq6LCZ7AmSSLRIRF7dXK/gFGcmKbcetGQGB3
+         NS0vAmWS49Ab54R1KVHd6iqGJNn9gJnvZxAWuY1umEkxHsI6yUSo6aFLW+B4DYcvUT16
+         xwrCkyVzjC72FP638WsZVhw3XkeTTBSkIeygMx6fiE26WTud9BEG4ZoXgJJHuovX4NxF
+         9yNb5vSzsJ3uleybSd7Ta2v3KE12odTsRM+bPUMkbc7AehOEGC6hpkXQrxUD12M4PXUU
+         IvWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFPSmKPFOqIvTVGn8thJ4ILTBwr0w0SZgoC5aZ4zTTsZTFNlapZHDoGoMOHZadgjPHR2e0jHF5B1rqy@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHQVz/oAU48MNYfIhj1WhBTAs/RlYViJkw1GFlBd9mcVVMU6cW
+	1uFMA/Kl1cF6UkiA2moymdAEiCaG8PrCWJHb50Dom6qOKkn2OgUo8d4E
+X-Gm-Gg: AZFdTZcYxP1vO+YwGcfQubxIMxgRf8D0zJMw4YMrtXo6snQBAHiIHAEpkEPoMvYJpoP
+	nri2YIwmSCmV7Igmf10f3KpJXb8U/38L/fe8lcOLf3GiBRSH16YR/JQXXQbPhKxeC8W2v+CNvtp
+	flfblUJkF5/s+idqJxwW4DiMq1qdTpXkv6baMIyPPKv+rilTPFTraz4pqx1JGdzQHdpN4HeosDX
+	bMqpoMnMuTHs1xYqzeYTYTEap/karF01mzhNH6WGr/Nk1qGkXg+N6rrU6I28ZcVrB/y1XsPpTi9
+	izEyNxDMCwxWMt0P+xIzuPTK6V3ajP+TK59Q/PsQG8FsKXvraKT0wTn8Wc3BjYgBL8g5M+hG4/V
+	xN+3DT0rHX3nRQFFA2MwpAvKyK3dEH55TEjcRcw/bJKsIR+p9+V/X60L5nXGhmM80umKHnWwg+g
+	JAGswH1FeWHJo4v1q3v4WwGmcDiI8fYLGIV5jtCAfpwgr+clbLF0KkttSVma8MXZXlToJM4P6c9
+	toLoHaEUbyua7KfztAAliRaIvVwppzokj/lVOe4jsxausj1cRIZfeS7I20ytICg1YzkPyF0JwyA
+	qW5BhaQoRf3zgj07IASOEeSUYJk5/C4IKfqlO+gvVB34gkmBctGdQ0bt08x8dqi9FmWLjEkDtgU
+	=
+X-Received: by 2002:a05:6000:4b12:b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4e9257de7cdmr2932792f8f.41.1797331413432;
+        Tue, 15 Dec 2026 02:43:33 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:43:32 -0800 (PST)
+From: MidG971 <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	ogabbay@kernel.org,
+	joro@8bytes.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC v5)
+Date: Tue, 15 Dec 2026 11:43:17 +0100
+Message-Id: <20261215104332.1959585-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,360 +105,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:43:18 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] net: phy: motorcomm: yt8824_probe() returns 1 on sibling ports,
-  failing probe
-- [Medium] net: phy: motorcomm: yt8824_utp_shared_group() hardcodes
-  10g-qxgmii base 0
-- [Medium] net: phy: motorcomm: missing WA in
-  yt8824_config_utp_init_paged()
-- [Medium] net: phy: motorcomm: per-UTP register 0x3d0 skipped on second
-  port of pair
-- [Medium] net: phy: motorcomm: stale pause flags in
-  yt8824_read_status_paged()
-- [Medium] net: phy: motorcomm: bad unwind in
-  yt8824_power_on()/yt8824_power_down()
-- [Medium] net: phy: motorcomm: mdio_lock held across sleep polling in
-  YT8824 reset
-- [Low] net: phy: motorcomm: wrong kernel-doc name above
-  yt8824_soft_reset()
-- [Low] net: phy: motorcomm: duplicated PMA/SerDes wrapper in YT8824
-  reset/power paths
---
+From: Midgy BALON <midgy971@gmail.com>
 
-commit 4126933a592f78c84b1404bc31e28877bd1c21ee
-Author: Kyle Switch <kyle.switch@motor-comm.com>
+RFC v5: RK3568 support for the mainline rocket accel driver, on top of
+v7.4-rc4. Tested on a Radxa ROCK 3B (RK3568, 8 GiB) with Mesa Teflon
+(gahingwoo's rk356x-teflon branch): conv2d-cal int8 matches CPU with
+maxdiff=1 (stable across runs) and MobileNetV1 int8 classifies cat.bmp
+with top1 match, maxdiff=1, exact=99.2%.
 
-net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+Patches 1-5 are the generic teardown fixes (also posted separately as
+Arun Iyengar's accel/rocket v4 series). 6-8 add the DT nodes, 9-10 are
+Jiaxing Hu's two fixes (command-stream scale=1, no probe-time 1 GHz
+clock kick) with his Co-developed-by. 11-12 fix the NPU MMU compatible
+and power the NPU power domain on ROCK 3B. 13-14 are the 8 GiB fixes
+found while testing on the 8 GiB ROCK 3B: the RK3568 NPU AXI master and
+MMU page walker are 32-bit, so both GEM pages and IOMMU page tables
+must stay below 4 GiB. Patch 15 is Jiaxing Hu's submit error
+propagation (from Armbian build PR #11860), kept with him as author;
+his rate-change quiesce patch from the same PR targets rocket_devfreq,
+which does not exist in the v7.4-rc4 base, so it is not included.
 
-This commit adds support for the Motorcomm YT8824 quad-port 2.5G PHY to the
-motorcomm driver using the phy_package helpers for shared register spaces.
+Known issue: a WARN_ON in rk_iommu_domain_free fires from
+rocket_postclose when the last file closes with the domain still
+attached (harmless, output unaffected).
 
-> diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
-> index 958ea615678cd..10b289d299bd5 100644
-> --- a/drivers/net/phy/motorcomm.c
-> +++ b/drivers/net/phy/motorcomm.c
+Tooling disclosure (per Documentation/process/generated-content.rst):
+portions of this series authored by the submitter (notably the code and
+changelogs of patches 1-8 and 11-14) were drafted with AI assistance
+(Mistral Vibe), then reviewed, modified and verified by the author
+on a ROCK 3B board as described above; patches 9, 10 and 15
+are Jiaxing Hu's own work. All Signed-off-by tags are the human
+authors'. Testing: conv2d-cal int8 maxdiff=1 (3/3 runs) and
+MobileNetV1 int8 top1 match on the board; series builds clean on
+v7.4-rc4 (aarch64).
 
-[ ... ]
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
 
-> @@ -3659,126 +3998,1942 @@ static int yt8821_resume(struct phy_device *ph=
-ydev)
+Midgy BALON (14):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+  arm64: dts: rockchip: rk356x: Add the NPU and
+  arm64: dts: rockchip: rk3568-rock-3b: Enable the
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+  arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+    NPU MMU
+  arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
 
-[ ... ]
+ .../npu/rockchip,rk3588-rknn-core.yaml        | 27 +++++++++-
+ .../boot/dts/rockchip/rk3568-rock-3b.dts      | 24 ++++++++-
+ arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 38 +++++++++++++
+ drivers/accel/rocket/rocket_core.c            | 20 ++++++-
+ drivers/accel/rocket/rocket_core.h            | 20 +++++++
+ drivers/accel/rocket/rocket_device.c          | 16 ++----
+ drivers/accel/rocket/rocket_device.h          |  3 +-
+ drivers/accel/rocket/rocket_drv.c             | 28 +++++++++-
+ drivers/accel/rocket/rocket_gem.c             | 17 ++++++
+ drivers/accel/rocket/rocket_job.c             | 53 +++++++++++++++----
+ drivers/iommu/rockchip-iommu.c                | 25 +++++++++
+ 11 files changed, 242 insertions(+), 29 deletions(-)
 
-> +static int yt8824_sds_isolate_and_softreset_paged(struct phy_device *phy=
-dev)
-> +{
-> +	int old_page =3D YT8824_RSSR_UTP_SPACE;
-> +	int val =3D 0;
-> +	int ret =3D -1;
-> +
-> +	old_page =3D phy_select_page(phydev, YT8824_RSSR_SERDES_SPACE);
-> +	if (old_page < 0)
-> +		goto err_restore_page;
-> +
-> +	/* sds softreset and disable isolate */
-> +	ret =3D __phy_modify(phydev, MII_BMCR, BMCR_RESET | BMCR_ISOLATE,
-> +			   BMCR_RESET & ~BMCR_ISOLATE);
-> +	if (ret < 0)
-> +		goto err_restore_page;
-> +
-> +	/* For operations on the SerDes address space, the lock must be held
-> +	 * throughout the entire process to prevent other PHY operations from
-> +	 * mistakenly switching the address space to UTP, since the four PHYs
-> +	 * share the bit that switches the address space.
-> +	 */
-> +	ret =3D read_poll_timeout(__phy_read, val,
-> +				(val < 0) || !(val & BMCR_RESET), 50000, 600000,
-> +				true, phydev, MII_BMCR);
+-- 
+2.39.5
 
-[Severity: Medium]
-Does holding phydev->mdio.bus->mdio_lock across read_poll_timeout() stall
-every unrelated device on the MDIO bus during SerDes soft reset?
-
-Because sleep_before_read is true with a 50 ms interval and 600 ms timeout,
-mdio_lock stays held for at least 12.5 ms on every reset (and up to 1.2 s if
-a timeout triggers the retry path via yt8824_restore_working_status()).  The
-same pattern is used in yt8824_extern_sds_softreset(), so each 10g-qxgmii
-port holds mdio_lock across sleep polling three times during phy_init_hw().
-
-Since priv->shared_lock already serializes sibling YT8824 ports, the SerDes
-MII_BMCR write can use phy_modify_paged() and the reset poll can use
-read_poll_timeout() with phy_read_paged() so mdio_lock is released between
-sleeps.
-
-[ ... ]
-
-> +/**
-> + * yt8521_write_page() - write reg page
-> + * @phydev: a pointer to a &struct phy_device
-> + *
-> + * Returns: 0 or negative errno code
-> + */
-> +static int yt8824_soft_reset(struct phy_device *phydev)
-
-[Severity: Low]
-The kernel-doc comment above yt8824_soft_reset() names yt8521_write_page(),
-which triggers a W=3D1 scripts/kernel-doc prototype mismatch warning.  The
-kernel-doc headers for yt8824_utp_power_on() and yt8824_utp_power_down()
-also use a colon instead of a hyphen before the short description.
-
-[ ... ]
-
-> +	mutex_lock(&priv->shared_lock);
-> +	if (priv->package_mode =3D=3D PHY_INTERFACE_MODE_INTERNAL) {
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_1);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_softreset_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
-> +		if (ret < 0)
-> +			goto retry;
-> +	} else {
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_1);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_sds_isolate_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_softreset_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_sds_isolate_and_softreset_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but yt8824_soft_reset(), yt8824_power_on(), and
-yt8824_power_down() each duplicate the same internal/external PMA testmode
-and SerDes isolation sequence, differing only in the UTP operation and
-rollback.  Guarding only the two SerDes calls with package_mode !=3D
-PHY_INTERFACE_MODE_INTERNAL in a single shared helper would remove over a
-hundred lines of duplicated control flow.
-
-[ ... ]
-
-> +static int yt8824_utp_shared_group(struct yt8824_shared_priv *priv, int =
-addr)
-> +{
-> +	int base;
-> +
-> +	if (priv->package_mode =3D=3D PHY_INTERFACE_MODE_INTERNAL)
-> +		base =3D 4;
-> +	else
-> +		base =3D 0;
-> +
-> +	if (addr < base || addr >=3D base + YT8824_UTP_SHARED_GROUPS * 2)
-> +		return -EINVAL;
-> +
-> +	return (addr - base) / 2;
-> +}
-
-[Severity: Medium]
-Can yt8824_utp_shared_group() fail with -EINVAL for 10g-qxgmii packages
-strapped to a non-zero base MDIO address?
-
-Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml allows package
-reg values from 4 to 31 (base + 4) in 10g-qxgmii mode, which
-of_phy_package_join() stores in phydev->shared->base_addr.  Hardcoding base
-to 0 rejects any member PHY at MDIO address 4 or higher and breaks
-yt8824_config_init() on all four ports; deriving base from
-phydev->shared->base_addr - 4 would support non-zero strapping.
-
-[ ... ]
-
-> +	if (priv->utp_shared_initialized[grp])
-> +		return 0;
-> +
-> +	ret =3D phy8824_page_write_with_lock(phydev, YT8824_RSSR_UTP_SPACE);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* idle err detect enable */
-> +	ctrl =3D YT8824_IDLE_DETECT;
-> +	mask =3D YT8824_IDLE_DETECT;
-> +	ret =3D ytphy_modify_ext_with_lock(phydev,
-> +					 YT8824_IDLE_CTRL_REG,
-> +					 mask, ctrl);
-
-[Severity: Medium]
-Is YT8824_IDLE_CTRL_REG (0x3d0) skipped on the second port of every UTP
-pair?
-
-Register 0x3d0 is in the 0x0..0x9fff per-UTP private extended space rather
-than the 0xa000+ pair-shared top extended space, so the early return on
-priv->utp_shared_initialized[grp] leaves YT8824_IDLE_DETECT unconfigured on
-half the ports.  It is also written after yt8824_config_utp_init_paged()
-has cleared BMCR_PDOWN and reset the UTP; moving this write into
-yt8824_config_utp_init_paged() avoids both issues.
-
-[ ... ]
-
-> +	/*
-> +	 * No SerDes isolate workaround here: this runs only from
-> +	 * yt8824_config_init(), before the shared lane is active, and
-> +	 * yt8824_soft_reset() at the end of config_init applies the full
-> +	 * isolate/softreset sequence. Do not call this outside the
-> +	 * config_init path without adding the workaround.
-> +	 */
-> +	ret =3D phy_modify(phydev, MII_BMCR, BMCR_PDOWN, BMCR_PDOWN);
-
-[Severity: Medium]
-Can yt8824_config_utp_init_paged() toggle BMCR_PDOWN and BMCR_RESET while
-sibling ports are already active on the shared 10g-qxgmii SerDes lane?
-
-In phylib, phy_attach_direct() and phy_mii_ioctl() invoke phy_init_hw() ->
-yt8824_config_init() independently per port, so port 0 can already be live
-when port 1..3 initializes or resets.  Both the BMCR_PDOWN write here (which
-also omits MDIO_PMA_10GBT_TESTMODE_1) and the BMCR_PDOWN clear and
-BMCR_RESET at the end of yt8824_config_utp_init_paged() bypass the SerDes
-isolation workaround enforced by yt8824_soft_reset(), yt8824_power_on(), and
-yt8824_power_down().
-
-[ ... ]
-
-> +	if (phydev->autoneg =3D=3D AUTONEG_ENABLE && phydev->autoneg_complete) {
-> +		ret =3D genphy_c45_read_lpa(phydev);
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
-> +	if (!phydev->link) {
-> +		if (phydev->autoneg =3D=3D AUTONEG_ENABLE) {
-> +			phydev->speed =3D SPEED_UNKNOWN;
-> +			phydev->duplex =3D DUPLEX_UNKNOWN;
-> +			phy_resolve_aneg_pause(phydev);
-> +		}
-> +		return 0;
-> +	}
-> +
-> +	ret =3D phy_read(phydev, YTPHY_SPECIFIC_STATUS_REG);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	val =3D ret;
-> +
-> +	yt8821_adjust_status(phydev, val);
-> +
-> +	if (phydev->autoneg =3D=3D AUTONEG_ENABLE)
-> +		phy_resolve_aneg_pause(phydev);
-
-[Severity: Medium]
-Can phydev->pause and phydev->asym_pause remain stale as true on half-duplex
-or down links?
-
-genphy_c45_read_lpa() unconditionally assigns phydev->pause and
-phydev->asym_pause from MDIO_AN_LPA without checking link or duplex, and
-phy_resolve_aneg_pause() only updates them when phydev->duplex =3D=3D
-DUPLEX_FULL.  When a partner advertises pause on a 10/100M half-duplex link
-(or when link drops with autoneg_complete set), phy_pause_str() and MAC
-adjust_link callbacks see stale pause flags; clearing phydev->pause and
-phydev->asym_pause to false before phy_resolve_aneg_pause() prevents this.
-
-[ ... ]
-
-> +	} else {
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_1);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_sds_isolate_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_power_on(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_utp_set_pma_test_mode(phydev,
-> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
-> +		if (ret < 0)
-> +			goto retry;
-> +
-> +		ret =3D yt8824_sds_isolate_and_softreset_paged(phydev);
-> +		if (ret < 0)
-> +			goto retry;
-> +	}
-> +	return 0;
-> +
-> +retry:
-> +	/*
-> +	 * If the PHY up operation succeeds but the subsequent operation
-> +	 * fails, revert to the default state.
-> +	 */
-> +	r =3D yt8824_utp_power_down(phydev);
-> +	if (ret >=3D 0 && r < 0)
-> +		ret =3D r;
-> +	ret =3D yt8824_restore_working_status(phydev, ret);
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Does the shared retry path in yt8824_power_on() violate the BMCR_PDOWN
-workaround when an earlier or later step fails?
-
-If setting MDIO_PMA_10GBT_TESTMODE_1 or yt8824_sds_isolate_paged() fails,
-or if yt8824_sds_isolate_and_softreset_paged() fails after TESTMODE_NORMAL
-has already been restored, jumping to retry calls yt8824_utp_power_down()
-outside TESTMODE_1 or SerDes isolation and then issues a SerDes soft reset
-even when the channel was never isolated.  yt8824_power_down() has the same
-unwind problem in reverse.
-
-[ ... ]
-
-> +	phy_package_lock(phydev);
-> +	if (phy_package_probe_once(phydev)) {
-> +		/*
-> +		 * First port to probe: run DT validation exactly once and
-> +		 * record the outcome under the package lock, so siblings can
-> +		 * observe it before the lock is dropped.
-> +		 */
-> +		ret =3D yt8824_phy_package_probe_once(phydev);
-> +		shared_priv->package_validated =3D ret ? ret : 1;
-> +	} else {
-> +		/*
-> +		 * Another port has already consumed the once bit and recorded
-> +		 * its validation result under the package lock. Reuse it
-> +		 * verbatim: a recorded failure is permanent until the whole
-> +		 * shared package is torn down and re-allocated, so there is no
-> +		 * per-port retry here.
-> +		 */
-> +		ret =3D shared_priv->package_validated;
-> +	}
-> +	phy_package_unlock(phydev);
-> +
-> +	return ret;
-> +}
-
-[Severity: High]
-Does yt8824_probe() return 1 on sibling ports and fail their probe?
-
-After the first port validates the DT and stores 1 in
-shared_priv->package_validated, ports 1..3 take the else branch and return
-1.  phy_probe() treats any non-zero return as an error, re-asserts reset,
-and leaves ports 1..3 unbound; normalizing positive package_validated back
-to 0 avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214104254.2019=
-202-1-kyle.switch@motor-comm.com?part=3D3
