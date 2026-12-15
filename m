@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376286;
-	b=w3PYL575/ilYptLlVdYJq/DQVUO2hICkCjFlypZlIgcQJADWg1oKFDwBgbTb4MmeQ67i
-	 RptUCJS+UFHRWupH7ykWJrIV2DiLwzqMpHi9pn5X3D1NSPPOgM1Ym0tnpTL5PqRqUEr8W
-	 1iYATn0WBe2MFZQRxm2ywSEftPHD6x4cJ3u75njcOtZe0VyAgIovl3Gbh9LQC6XzAVyrn
-	 EUgKVCoGtfguwxy6anoBTIigQYOJCQIIUMHM6WQ7wDVtO8r8kxMnfl5G2mV90vV7X6chv
-	 5Ipbpy8m4K9A/BSHOuFsrTICLoADihchofxsDW4/EWnOzfLDkG7yrqktdBsLVStPjoQ==
+	t=1797376288;
+	b=UjEw8tobQixQper0k9B7hzmMWvlMzM4OAII2FM2U6fd8DeF0fqWlQOOpEa3FsI9EAZYp
+	 gUPJxfWuNI2S4NXBR7XnPUftqRJWgEDYP5CNkDFQy10F/p22NpTiAzAlGITuJSl9eFU1o
+	 xj5FVgI0Hvz58D5APE+6QGMn5VAVx9Vg7bmP9lCSxtAJ23yAR5psmCdf4joff94HIkfq5
+	 DB0732PE62f6663XdojBUX4EHRAgj6vYsmJUksIBRWn5BHr3mrhwpypEEteCXvq99KISS
+	 ngJJ5xtk61XVS5HfFCNxUzsR8Wawo/J35xoW6KMt30TLVYA9uD8ufhkUwyPv2tzb8UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
-	b=2fciacsjIRN+vNR+smly1rh9XaWp9awGMczf983cPRiClF7BRzRjIk3T7ZOsUAh3JbK7
-	 +Ek+rjL/T6RgYqSJUE7h8v/J8j4/tqAUJMrIcQ6SruWfSTeYrXtpa1FCVAG7TUcAaDHTt
-	 dYP9SC1Pp8aNDJ672HaOp/jYZZD0kRXWMWSfiqbl38akW4/EIyp/zTSCh8L+yWloex+yd
-	 6r40dUstPikMDHGQQhSrPS2Szdoa8TCoqG2ClqBLU6gtslYvp/SJES0PsZVb+w0PQ4WR4
-	 aWg8bTndMqWuX+QXz/avDeXG4Smmcbq8jgEzHR3Pbg8OpL2Q/Bae1eujkzCmJo5NiBg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
+	b=CqbtDo0C8cfGNQn3GG2zUZpdQ12s4gxiraRmQTNw4dCKpJhTtypL39IOQ/fa8TgTRMy0
+	 0zQkryYPJtmo/QfpBJFwV3jNAQIJGQ2tmACR0lJZz/51svNz+9P72f99U7EgUW5JmI44c
+	 EdeZCIlXNFrv8So7I6y9CSusG56pA5eMv/Ji4nt0wFHlUL7JDEhUzp4bhdU2xIQsmmkGu
+	 rzLzsGSJP/wIX6OpaDesxrEZsy8u0Qx1FJPmSyTvro9XbEy9Lg7fJtAQkhmgsvhD+b2MM
+	 Qm6oaVTcclRSdmPHDu12GPqLt8kSu4I+bhBXbVtokHNhC4YYWVRSVxa4xNg5VHTHGwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHD0GPJH;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4EE13lC;
 	arc=none smtp.remote-ip=209.85.208.180
 Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD00606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:11:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD00606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305C8606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305C8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fHD0GPJH
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b023d545d6so11977011fa.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:11:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4EE13lC
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3aff917a861so11974701fa.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 15:11:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376284; x=1797981084; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
-        b=fHD0GPJHZMPbRu81MD7YlQXDAMsW/dNkNC4NK26bohNHtD35vHbR/Ppjxq7ZOKv4oV
-         tIVO3ssUZ7PosyZhbB4HMFssICMlGu57ZbvGQCeAxQyyTbBNXmKq4haeQ0Sy03MEGGYC
-         H/PE5v/VkJlvC+PvoR8LsoIs+SqsY1Igc6IEvSE1dZT3RaNlq2yPKR6aAsaeg6IWKYR4
-         WZzxPI4+QU6QRzXvbkIGqATiyGD5NcgRPS5eljRedChC0LDha3M/Svm6k8n8Lsn/k7bb
-         gFV2E6FZug95MzndvbEHVlCicsggB8DfX5mI0lMCg36LigPaoqU0mzXnKx3fv1ZrdqTg
-         quyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376284; x=1797981084;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797376285; x=1797981085; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PL4m4Is6axcFyg4lnIywXFtP679EjUWtzmFkfX5YpaA=;
-        b=xxRxgyh845+T/0T8KToMGc1g8cAVHaKMDQs9JD5bgkKTHX2MLiP71uOK96w8ew9ELm
-         QnedUMLbjeIHKTxc71bJ5TGn70wWbh0PWykbvuxj+9EUiQH2maTSicM24wheG7rLmfU+
-         EQ5az8FSX7BnmQbNQ5erYqusVpbVZq/lnnoCDkXQRvLfe5s4S69Ll6A99eCzoqnC37+R
-         x2tRHWSTKvG2Rx3cgzH0h5yBhnhyZOGpXcTiEBG45ajeBxCpsqkrEBgB2VjJ0x5ix9OU
-         mk7s4pP0bXzRTiigk9X8R/qA/Ahhwe5XwO0al3F66yEntboNC6Aqfeb5zyAv06pjXAsO
-         hpcg==
-X-Forwarded-Encrypted: i=1; AL+hErGki1s3OqQEFLMOIJ5JfOmwOol7Wh0CY5zLermae8htRwD4kbMkVH2Q0b6xCSHyiSBtGDL29/avhdV0@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9UkCsRjCjdzjIhNz9/9x4cBSZ4k5k5UO/dyTktZ43tWJreWID
-	7YEUBd777REfH4LjoX5gt9pSpUxMjVRy2+WdEUKPx0InmXcHa/u01IkJ
-X-Gm-Gg: AZFdTZdz4ZFNryfgKSQHSuCE7jA9NUSyfDvqSyVZ0pGM8jdMXCZtR5bgAfoZXKUrxsr
-	DoLFxiQATISHFxFhQMLo2cdW6vVopVwL6fX+QlN4UsW/PyDnbLsamh0+spPxfi8n0/Iewvd+cyj
-	YL50RB5ovpiJh+fafi9hCRjNcx5PWIjHlt+O84hhm9FqOyi4qXnUHOt8cvFUX3+Yz1zq8SygdfM
-	m+KjQnZwsZoYzesw4dp/Dl4lfyPjC+pS5Fu08V4a9DjNrtPy0bS//bOUDjbLsNnzjJBwMGXq+LP
-	d9o1NPeG7MQL5B79pAVHNqNhlpQyGugpBJAvci6Ym9J1yQ1ikgsajtLRjm5gDII7L2bH+z2llBu
-	4Jqou9luOSyerS3UNTa/rB9twps8PQIrN6Ae6+fkJ0d5/8O6v/9C5r8aXkeX4gKcafoLU4KkGZz
-	aBdEWPLYSSQelAMOzfpq3SFQMyQXEMIK9/jGMZC3w3O1gWKYhuxx26vbqPNnVCcX//hh28vcGDr
-	MTsaQ4ipGDwQKi2wTb7zkKkDraxqZLdydcqFMLEVVdselmjK7gfmrJ1lUAqxn5mnhkizBKnF6i5
-	uGpymFm9Kde/DmHOQd/176JzLxWOEJIZIRKJ7yj2ewGEGZV4Oj45A+UDt/mLgWEKuoFgDMBrW0c
-	TnTQDfBZAe1Krn9+QOhAJHgpS0sqotViD0JFqCEQduVNKxqmazNFaaawdCWXFYHoTaBd+NTx/cX
-	ipOgaATOUOUsC2JJs0PJToQTC0o7AtvRLvhfSInBVdmhZ0hJhy+Y3rO98U3ICUNmYbhTtqPxQJ6
-	rI=
-X-Received: by 2002:a05:651c:1991:b0:3b0:1b49:ae07 with SMTP id 38308e7fff4ca-3ba09845a38mr672761fa.28.1797376283566;
-        Tue, 15 Dec 2026 15:11:23 -0800 (PST)
+        bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
+        b=E4EE13lCNYW3PCtHu/FGlDfFCc0R5c9viO/t8LQfGiCzKu6P+nyxmzRsBB8uUvs1ky
+         owRQ9I7z5DBX64cBXnF7B+Wo0//kIQxleqsI9AHPc5+oIbUNRonWeu7/zLpwXcH2lj7l
+         d8huDGFFc7Vsl1MKcnu97+vGutYQheXkSoIguOMLAPCKpEbkpgAlRfk7AxXydVIRStKr
+         dhlqOvxgxJ5UmEa5c+O392KYa5M8HaVlFs9SU+vjsNGqWuGuqxDXCobc8q5Jmg1eALCi
+         JHD4kWfZqqOkIYSbc1pzS0bZ0/VIA7SqMGCaCvh0is7DpUuN+iwQmX9H5RahO4Wcn+yE
+         mNgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376285; x=1797981085;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJQ5dXUR9QQ0gbirq3S1OsXybNgiXG+RKVLDT1L29IA=;
+        b=IgrxvUJ0IcdRoHiVJZF0m+IHKsKFy/62UKMGOsk0zrROwNL5R4+lYd4izHHY12vg/4
+         TCuP04ubhK07QyFuU8z/ziRnXOfrvSXGEdd4efx5OvGNKb+OjB+hUF7a2eD2vWPZSn8M
+         e2+/I2tcJgu0/csPRMdMbvz3ooxpXp3NoPVD09yz3WbgzTxeb3xvTdnS8CEdLuvy4j/6
+         npCwwN7C6txz0kBiMrxRlgjdheUMV33+BXQLbQdd+qifSD14zlX+scl9SMT+LcYPc1Ev
+         rVaahcXqvF3+KI9X/oBN8/I5bOgwiB0uSA6XFtryG6aSRrkcnjf0to4MSD0F1qbFGjGI
+         Bg0A==
+X-Forwarded-Encrypted: i=1; AL+hErEYyMQ+JhDb6wTDqRT9536yztuRpGNEVEpf7xtqwFSzN4OH130LpQoF903PywnzRLUweUF45mMnY83M@vger.kernel.org
+X-Gm-Message-State: AB4q+uFg0tnUv3wrz3yY8NJ6TZRNOJQN6ycu7WLqYMYDk1kx7+F9JJio
+	uAvZuiThVk5tSU+z5ujUE9sI6VCrBW7aiGU0P4K7nbjnRv4H+z15rbnU
+X-Gm-Gg: AZFdTZcdj1ax6zwP2ZZHIcCR+y0oqaejRYPFasEWVoqWAFB0T2tazYwTKTD1IGWrV+l
+	j/OHyKKkB3tIO68mZiuqZsd4GAcE4cpXBXekSfhZV+xh96MzBKVXrO4WuKFICdSupWczNA6vdT9
+	NiKg15atNYgR5tpS+4pr2KUX53uZadGRBN14cxcv/e0J/DN9Kbdg5j4BYYGYxPtTvS8z0sO/bjd
+	9Qn6yNM5upL7nw6iSdf85Q6bZtNXHLT7A5A93izDBe1uRNwwSPYDnMNNMuHgL+jKgJIS15Oz/Ey
+	ObohyLl/yD2FNi3sT1BdnuT5VrvJnHaJTs9NH0CNpAGIYGvKc/95lCi96cCSluKTjZ4iN8Axo2f
+	9FMnuOOHosJPJrqiLxeM6zkdAWFDsYv/D9WvIEQ1KRaS1RusM/Mwv+XkOPYpgv6/cLTmphuQH55
+	NWI81oBMv2o00F8oZg+v0BxlSyG7shoPAa2OcR46TTWAV4qQwrsSusFKSsSWe9OzxGIgQIc9Vmk
+	LIzVbjnN0Y7UznLIdtifIhZumJPRYeoy8lXFsvQpQy9rcx17crgE0s5z2/XXtF86PPWz8EQQwNs
+	1rVGt4uZgKdxj5IB1oeNH93TxYNWNF/hJ2VGt6wRJ9HFdCvBam4fPlG9sf9ZKlxIY7zUyC011po
+	EXNaLAwINDoAsJ/Tf7pN7Evkyem52fHK5axA7zW5Jw9LKNwWBjr+nsPPbpjXDODR8N3PmUdDV59
+	kkwnqUauQtaw4ZOLivG7Vc0uNIVKO+6zuX15PaeRJwlMX2DEiPVayk
+X-Received: by 2002:a05:651c:3612:b0:3ae:25db:8a10 with SMTP id 38308e7fff4ca-3b9c96ff4c2mr2602901fa.18.1797376285112;
+        Tue, 15 Dec 2026 15:11:25 -0800 (PST)
 Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dee80fc3sm1746431fa.30.2026.12.15.15.11.22
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9dee80fc3sm1746431fa.30.2026.12.15.15.11.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:11:23 -0800 (PST)
+        Tue, 15 Dec 2026 15:11:24 -0800 (PST)
 From: Andrey Derkach <gabin278@gmail.com>
 To: Alexey Minnekhanov <alexeymin@minlexx.ru>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -96,10 +96,12 @@ Cc: David Heidelberg <david@ixit.cz>,
 	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	phone-devel@vger.kernel.org
-Subject: [PATCH v2 0/2] drm/panel: novatek-nt36672a: Add Tianma TL062FVMC32-01
-Date: Wed, 16 Dec 2026 01:10:16 +0200
-Message-ID: <20261215231018.168707-1-gabin278@gmail.com>
+Subject: [PATCH v2 1/2] dt-bindings: display: novatek,nt36672a: Add Tianma TL062FVMC32-01
+Date: Wed, 16 Dec 2026 01:10:17 +0200
+Message-ID: <20261215231018.168707-2-gabin278@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215231018.168707-1-gabin278@gmail.com>
+References: <20261215231018.168707-1-gabin278@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,40 +113,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Tianma TL062FVMC32-01, the panel of the Lenovo S5 Pro (SDM636),
-to the nt36672a driver. Init and power-off sequences and timings come
-from the vendor device tree.
+Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
+(lenovo-sprout).
 
-Tested on the phone with the driver from this base built as a module for
-a 7.3 kernel: the picture is right, and screen off/on cycles work with
-no DSI errors.
+Signed-off-by: Andrey Derkach <gabin278@gmail.com>
+---
+ .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
+ 1 file changed, 1 insertion(+)
 
-On msm the panel needs Alexey's prepare_prev_first patch [1], like the
-other panels of this driver. The series builds without it.
-
-Changes in v2:
-- Patch 2: add page switch helpers like the ones in
-  panel-novatek-nt36672e.c and name the pages used by the new sequence
-  (David).
-- Patch 2: add a comment that the vendor sequence turns the display on
-  before exit sleep.
-- The commands sent to the panel are the same as in v1 (I compared the
-  command streams), so the test above still applies and I kept Alexey's
-  Reviewed-by.
-- Link to v1: https://lore.kernel.org/all/20261214143351.94173-1-gabin278@gmail.com/
-
-[1] https://lore.kernel.org/all/20261214-nt36672a-prepare-prev-first-v1-1-4d9a19fa9608@minlexx.ru/
-
-Andrey Derkach (2):
-  dt-bindings: display: novatek,nt36672a: Add Tianma TL062FVMC32-01
-  drm/panel: novatek-nt36672a: Add Tianma panel for Lenovo S5 Pro
-
- .../display/panel/novatek,nt36672a.yaml       |   1 +
- .../gpu/drm/panel/panel-novatek-nt36672a.c    | 171 ++++++++++++++++++
- 2 files changed, 172 insertions(+)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
+index a2222eb6add0..05fc1e350206 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36672a.yaml
+@@ -23,6 +23,7 @@ properties:
+           - shenchao,fhdplus-video
+           - tianma,fhd-video
+           - tianma,tl060fvxs16-00
++          - tianma,tl062fvmc32-01
+           - tianma,tl063fvmc43-02
+           - tianma,tl063fvmca01-00
+           - txdkj,txdi600yanpa-43v3
 -- 
 2.53.0
 
