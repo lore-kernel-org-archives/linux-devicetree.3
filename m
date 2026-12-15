@@ -1,44 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302664;
-	b=ZtCnw8RcMGzKxphIIjr1Bf71xKAms1gFyOLeZBoRMHeWkMqY7mY9kaEH80YA23lJMl7Z
-	 e876I/KSt33UJV3R8vVd3tYFDS50qJHg02kwFYb7EP5IGB7Q1zCPqrzZgKOHhaMuN9ghJ
-	 mtEJ8ss7GcC4bFd5RCSa441ozrzvzbgkzk0eBBKumosZk4KIc6vgurZSFzKavxdCiyh8H
-	 0ZqnSdYQn+dK7FMuKx+uTTNs02AUyJVfOkU6wcuEeE/t0prW1fpxCfY3TzZ3VmLqxrCEN
-	 IUSPGY9657zk5fo0cMvv0pOXVIV94M0jwIC+dGcecTRlXdKWfhxHf/E+r9aWeejcovQ==
+	t=1797302672;
+	b=47526nSDBkaaclUAgl7fQsiB0nq1sxzg74t5m8FA/Yz0vrkOODyGUZbCfmGqedRu5fFa
+	 jpvnv2ghI/JKdswkNk5JZuxHmvhvhG247egUVYNqEZEFl7WOb7ml8VzC1kaPezUB1fsrz
+	 aniIFZArF1AGdx9lvt897/u3Zu5cM7ovd5aYEq4bD+HiQDmxuXEzZIyNOQT2+vb4rCjVN
+	 odEBiSSHqwYrTrBgXIQ6A/RavamXb3rL7PqJdWKD1dNIvW83RXDL3hYO4wbpegttaZgzV
+	 J7tPNpOus3B/KPMWOwF2ZhH8FcVcpS05iVhmz5W2aKbx2J3vgL3jrKd5fF0qktctAzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302664;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=RbkFyTrz/9p/a+HbgPG7FPljggbVz1/Y0Z4FdXCsB3g=;
-	b=kT0HguUpDJE0Nn7khECbNEpaJSMMjzNICf1BbgPACXqDdf/gh5qTA7aC6ZiO3ZH6kRNc
-	 h70GIe5zN3kwRyZGUhue8dfLQTWoi9kQD7EBpON9ymN0gc38tq2T2txjm/MvKrgdkJ8SA
-	 cBxnVB5jq39r4Kz+SNqduxEbmpOTgmU4ZHJyAcjIhNIexffZUiTEoIxg6/fSBotQiOkEE
-	 8wmNU9Cp/Gnn4abaZui5XFOxDiR/aoBbbivfS1wE8YuC0+SjyHiLCSJTfnA+Xftl5TWh5
-	 T4C4rTvXJaPLiF9fu20Cqe9oE/DEqxTf0GUYDlUzQI8BvnlVVbX8wvOfFZLuhEYtmLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302672;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=O3ErbZAYGOWvMcteuZyIXWpNjZYTSGZmr3CfhNJ2H1Q=;
+	b=ToWxGQWnDgy80JYYjB6BB1MIj75wg5R5VProTEi6qyA76ZFZgptqLNEswqjqZubdfxug
+	 m/gayuMV0meybxuUmWt81peL+td03hp7NwEp+nCjj4bOrTuELPlb+A2SgWQQlnAIH8a9T
+	 4XilpIPtGmen+a7H94E/Akf27yFv3fYj48qX1+5UmiO2lDbsNhz/Vng2HBx2QJkLuv2Ss
+	 7ybGFxCdzI+wM+iNra5vquE5+zJ9cfUAaWLsC+ygDOtcHWzp8cNHTgZv2fwkPH9apKE9u
+	 xOHkYVkp94ZN5WFPYRQdS3xMyhmEi7Os9GZFHdsvfMNIKIPVtbbjmnaamEH523W3S+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jzCRhvVE;
-	arc=none smtp.remote-ip=220.197.31.95
-Received: from mail-m1973195.qiye.163.com (mail-m1973195.qiye.163.com [220.197.31.95])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqJFtTJF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538BB606A31D
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A60606A31D
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=jzCRhvVE
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ee1d1ae;
-	Tue, 15 Dec 2026 10:44:12 +0800 (GMT+08:00)
-Message-ID: <b27b1d1a-505e-4de5-b235-6e6d2593f9f0@rock-chips.com>
-Date: Tue, 15 Dec 2026 10:44:10 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqJFtTJF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734531F00936;
+	Tue, 15 Dec 2026 02:44:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302672;
+	bh=O3ErbZAYGOWvMcteuZyIXWpNjZYTSGZmr3CfhNJ2H1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fqJFtTJFt9G03Rk68/GxK+02O8TUj5Xxet3FIn78hWttTu1C/tpkc5YcctXkyc/BO
+	 HZvhYvn1obE+REiFbsl6C8dzps7uvT4ig0/J56ZVlMaDRF1eLnp8UvfgMPMonQUWTD
+	 2bOH2Te0et6jPmYwRpXblkRj2Cl0Kf54JCSzPNz1BGCHANRKcpx2hrnl6y+SyN0+5o
+	 9iyeEoOiiXg1DZ9F2l9FHysgEEl+9KM+6T1QhBLCySgip8YaxZBwDbiLGeDRHceB33
+	 Mv/8WsrMFSwuumySUNgO2IW7mXpsuaMC0QIKZcJ/SoLZhNLB417j6090A7Xt5pmVAV
+	 4iCwPJlmiGbEg==
+Message-ID: <sashiko-outbox-269842@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] arm64: dts: amlogic: c3: Add tempsensor
+ controller node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261215-c3-thermal-v5-2-6f240546e666@amlogic.com>
+References: <20261215-c3-thermal-v5-0-6f240546e666@amlogic.com>
+ <20261215-c3-thermal-v5-2-6f240546e666@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,115 +61,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] drm/rockchip: vop: Add support for RK3308
-To: thesnowfield@sakurapi.org
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Yuanpai Zhang <ssp97@sakurapi.org>
-References: <20261208-b4-rk3308-vop-v2-0-7697e1ae05c0@sakurapi.org>
- <20261208-b4-rk3308-vop-v2-2-7697e1ae05c0@sakurapi.org>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261208-b4-rk3308-vop-v2-2-7697e1ae05c0@sakurapi.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa277960e6503a7kunm13c07ac8799a41
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTU8ZVhgZHkxPGkIfThoYSFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=jzCRhvVEU+pRbG4yySGLEq/RN8m/jLKA3FfxoWzn+p5k8DqBh4+nJg86tNZIcHwpd/24A6CvSPJJBo4gNzLiAvo8MLR7ewFF/w64Nn32GL6be9rpOST8CwQ2rsIrCcw/y72fRq9BI8QePtbag8kQOC/YQmHgxqX+8i1Q9xoAxNU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=RbkFyTrz/9p/a+HbgPG7FPljggbVz1/Y0Z4FdXCsB3g=;
-	h=date:mime-version:subject:message-id:from;
+Date: Tue, 15 Dec 2026 02:44:32 +0000
 
-On 12/8/2026 11:55 AM, Chiyuki Akatsuki via B4 Relay wrote:
-> From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-> 
-> Add VOP support for the Rockchip RK3308 SoC:
-> - Internal RGB LCDC output interface.
-> - WIN0 (primary, with scaling) and WIN1 (cursor) planes.
-> - Max output resolution of 1920x1080.
-> 
-> Co-developed-by: Yuanpai Zhang <ssp97@sakurapi.org>
-> Signed-off-by: Yuanpai Zhang <ssp97@sakurapi.org>
-> Signed-off-by: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-> ---
->  drivers/gpu/drm/rockchip/rockchip_vop_reg.c | 40 +++++++++++++++++++++++++++++
->  1 file changed, 40 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> index 72301e0a3..38fb863be 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
-> @@ -1234,6 +1234,44 @@ static const struct vop_data rk3506_vop = {
->  	.max_output = { 1280, 1280 },
->  };
->  
-> +static const struct vop_output rk3308_output = {
-> +	.rgb_en = VOP_REG(PX30_DSP_CTRL0, 0x1, 0),
-> +	.rgb_dclk_pol = VOP_REG(PX30_DSP_CTRL0, 0x1, 1),
-> +	.rgb_pin_pol = VOP_REG(PX30_DSP_CTRL0, 0x7, 2),
-> +};
-> +
-> +static const struct vop_common rk3308_common = {
-> +	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
-> +	.cfg_done = VOP_REG_SYNC(PX30_REG_CFG_DONE, 0x1, 0),
-> +	.dsp_blank = VOP_REG(PX30_DSP_CTRL2, 0x1, 14),
-> +	.dither_down_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 8),
-> +	.dither_down_sel = VOP_REG(PX30_DSP_CTRL2, 0x1, 7),
-> +	.dither_down_mode = VOP_REG(PX30_DSP_CTRL2, 0x1, 6),
-> +	.dither_up = VOP_REG(PX30_DSP_CTRL2, 0x1, 2),
-> +	.dsp_lut_en = VOP_REG(PX30_DSP_CTRL2, 0x1, 5),
-> +	.gate_en = VOP_REG(PX30_SYS_CTRL2, 0x1, 0),
-> +	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-> +};
-> +
-> +static const struct vop_win_data rk3308_vop_win_data[] = {
-> +	{ .base = 0x00, .phy = &px30_win0_data,
-> +	  .type = DRM_PLANE_TYPE_PRIMARY },
-> +	{ .base = 0x00, .phy = &px30_win1_data,
-> +	  .type = DRM_PLANE_TYPE_CURSOR },
-> +};
-> +
-> +static const struct vop_data rk3308_vop = {
-> +	.version = VOP_VERSION(2, 7),
-> +	.feature = VOP_FEATURE_INTERNAL_RGB,
-> +	.intr = &px30_intr,
-> +	.common = &rk3308_common,
-> +	.modeset = &px30_modeset,
-> +	.output = &rk3308_output,
-> +	.win = rk3308_vop_win_data,
-> +	.win_size = ARRAY_SIZE(rk3308_vop_win_data),
-> +	.max_output = { 1920, 1080 },
-> +};
-> +
->  static const struct vop_common rv1126_common = {
->  	.standby = VOP_REG_SYNC(PX30_SYS_CTRL2, 0x1, 1),
->  	.out_mode = VOP_REG(PX30_DSP_CTRL2, 0xf, 16),
-> @@ -1302,6 +1340,8 @@ static const struct of_device_id vop_driver_dt_match[] = {
->  	  .data = &rk3188_vop },
->  	{ .compatible = "rockchip,rk3288-vop",
->  	  .data = &rk3288_vop },
-> +	{ .compatible = "rockchip,rk3308-vop",
-> +	  .data = &rk3308_vop },
->  	{ .compatible = "rockchip,rk3368-vop",
->  	  .data = &rk3368_vop },
->  	{ .compatible = "rockchip,rk3366-vop",
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] arm64: dts: amlogic: c3: trip-point nodes use unit addresses
+  without reg
+- [Low] arm64: dts: amlogic: c3: cpu_tsensor reg size smaller than
+  regmap max_register
+--
 
-Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+commit 2267ee63b425a8fbb4329768f996fc4f5a486eb2
+Author: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
--- 
-Best, 
-Chaoyi
+arm64: dts: amlogic: c3: Add tempsensor controller node
 
+This commit adds the cpu_tsensor node using the amlogic,t7-thermal fallback
+compatible and defines the soc_thermal thermal zone for Amlogic C3.
+
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boo=
+t/dts/amlogic/amlogic-c3.dtsi
+> index 4e6757a57fb9a..74639f8046db5 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
+> @@ -757,6 +757,19 @@ clkc_pll: clock-controller@8000 {
+>  					      "fix";
+>  			};
+> =20
+> +			cpu_tsensor: temperature-sensor@20000 {
+> +				compatible =3D "amlogic,c3-cpu-thermal",
+> +					     "amlogic,t7-thermal";
+> +				reg =3D <0x0 0x20000 0x0 0x50>;
+
+[Severity: Low]
+Is the 0x50-byte reg size too small for the amlogic,t7-thermal driver?
+
+amlogic_thermal_regmap_config_g12a sets max_register to TSENSOR_STAT9
+(0x64), spanning 0x68 bytes.  Because devm_regmap_init_mmio() does not
+bound accesses by the DT resource size, reading the regmap debugfs
+registers file reads offsets 0x50..0x64 past the declared reg window.
+
+Should the reg size cover through TSENSOR_STAT9 (at least 0x68) if those
+registers belong to this block, or should the driver's max_register match?
+
+[ ... ]
+
+> +			trips {
+> +				cpu_switch_on: trip-point@0 {
+> +					temperature =3D <60000>;
+> +					hysteresis =3D <2000>;
+> +					type =3D "passive";
+> +				};
+> +
+> +				cpu_control: trip-point@1 {
+> +					temperature =3D <75000>;
+> +					hysteresis =3D <2000>;
+> +					type =3D "passive";
+> +				};
+> +
+> +				cpu_critical: trip-point@2 {
+> +					temperature =3D <105000>;
+> +					hysteresis =3D <1000>;
+> +					type =3D "critical";
+> +				};
+> +			};
+
+[Severity: Low]
+Will the @0/@1/@2 unit addresses on these trip-point nodes trigger dtc
+unit_address_vs_reg warnings with W=3D1 and dtbs_check?
+
+The trip nodes have no reg property, and thermal-zones.yaml disallows reg
+on trips child nodes.  Dropping the @ suffixes (for example trip-point0/1/2
+or descriptive names like cpu-switch-on) avoids the warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-c3-thermal=
+-v5-0-6f240546e666@amlogic.com?part=3D2
