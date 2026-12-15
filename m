@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797309262;
-	b=RkoKKXRMvUCrqYgimYdfF0vtM5FU2ehqVbx8df1EphS5y0PVyzKTJKbB/E9XJyK64TeR
-	 TdnTPkHvWSiViFcDQjRz9QRbdsbtRNpao97I+ndFfMuCFy38HKQRzBbDE0uTmvIdlbs/c
-	 UN2jk4CTrtfUhJanQUiTWTEUfk1UOdls7FM56l51br+Z6Fr9fZ7rsQ/Pi9NYtrFo1aHXm
-	 jhy0S42wyf9RlNtJfWW6oIXTEeaazjsaDerb4NbA+JstvPnfM5o2jze9rRN3/RIwuD4dg
-	 uSpU7tUAvi15aJ7GLNmnA5Q4m5z3CnIW1cIOqEjmm2TVbCigsyKXQmO4zyWwjAGrmxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309262;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	b=G+Gm2N4HrUBHzidYQSiRTz57e03HJNGjZvpp//4tuAUhWJO8ub9cLzC1fDodJPCMUxGP
-	 OsFpj3OTJmI7pMOovqjhdt8SBz1wECDfiXoXLu793ElSm+Ue8O2T5xScRvtIMh0wghDGF
-	 XXpxQnsRHtDtRBI3LRbjz/Oheb/UWreCc4SFfypNYA7KWrQzrUqD3OS2WOGzJdIuZ9JY4
-	 0hBgagX1wzH3IN7gXB+isD+na5XPhkSkgfcV3f6SkVaQ8S+hVqPSojuwGuSVtSp4jyFV5
-	 ARJx9mfSYl3CTfAGfKD2aFYPYLpqcRzDixLzRUKF5FfB0lGxEboixPW8xlvc3D5kB2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfKoYO2v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797309357;
+	b=J1CYG4JWQpN0zemmeJoX/N74nGXhjMl3Cix34tUB5yuHS8B7Xy67vcCmpb+K55LaI9m2
+	 f02muMAG1AsedVAcGkdI+h6+85XixTBwjGltzVy6m5P25UfuGjDVtTBFWEfNjOzQtYzZv
+	 QWcRYaojrqCQnHhl5yKuCVrAayIvnVIOuWWdKq1Aedk3qWJ+NVQT/VFaxaugjP6tSDrPg
+	 Kq3xbSYuF7rFQrB6mhUwho83IvgMW+e3BmdTDPcBgzNXR0/AF9Q7BrjK2j7ZqS35kM08e
+	 DqW3lnEaMa0l2+ZeBGMuCwvZ9H03cGLml4cvvTQRAU/jIgloujI1QQy9p5nEOGKjFvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309357;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=K6Rhm800YNAfJ+9nqrR37u75/ytXVunEACt94RysDwM=;
+	b=DeC/rdPkbQEgIoVdTOu5T1p5Cm7vU7kZ+Mxje5C8m9DbatSHQ9uWfe1Ih3T6EFYMuNDm
+	 wxF8DzRCCd53yOx8fJ2hjBk0EcA5hA6oFz1OTHoNd6jT7lWpVwUncm99pnk39rAN/XEJe
+	 hoaocvK67XTgpZVjjx+sjBJ6r+cwbyhG8YbC+kpGs2Iy7tBF1UoG0iMcz0H5G50j5lIrq
+	 6pUs7hSbsnXKVadq/kqYC97c3Tc27rjdWxvdwFok8z2sZTwYe/JgwJVBXXLtBgVu8YLEP
+	 vlxOVTaGiLuUDLW/9PjiSyN/X2serKViRopq5yoTnX7AZcJUeYJJFUcTMVAagkKaiIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+mtsKpH;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DFE606A31D;
-	Tue, 15 Dec 2026 04:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECBBE606A31D;
+	Tue, 15 Dec 2026 04:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfKoYO2v
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797309262;
-	b=MQvywstRa61pOskKiMxHwHpIxXeaI7UFFrWCAcXNG4uFlltJLEom8Tq8J38/ctFtQFGc
-	 Qbyf+NFbNwKzYT9yp1YA9DatBnl5PsRK56lmXLwido1e7Mff04aPXrHNIrXtdQjTH2r8O
-	 qsQKuNgExtQjqV0atoHNLwitRO6WJZWu0M7AM882gWxAjA3LcMH8ybQpB4cZ14r4KXiKC
-	 HWRMkdYkWkbk9x02JM7tN5fR9XMmbzMi+agfQrRxLS6lktLX8Ms4avuqp5u1Ps/UD9w5C
-	 jNAYTsOBli+9DWKHiaNY+NC3al0u8FJrvTtKzgeh2p4oDFwuTxa7eAFfGmCkDxSeyIw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797309262;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	b=I+l32ebK/pGLZKzXRXG+6P+r4Gj19/R/TyPoAU+FvmFGEGuZpzU8RmMff7dfVTKsDtru
-	 pfP5ykiy9RPvHp+ZAZYwbgRhwLJQCOWBlUaWVVuuWa2jYrYJkQ2MKlcQArLkY4eCthDQu
-	 MJeuXBEE5Aiw2nYxv61Ii0XIQLrJccRGqJv9LrWJWcY8/cqBLsLlmm+BGJhIIPfvgYMyl
-	 i8dQEOpeMK7Bd0TYJOvww2s4gwSDvBHzouclBIUFZQZ3DtAbqb1/FAmSRhy++NG6dM9Kr
-	 JQF+X0nQcepp/toyZ43yr+N/W+8AaVxpgwo4Tn2l+4y1NVnxrNITSf7MRn4lFfEf5NQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5A111F01564;
-	Tue, 15 Dec 2026 04:34:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+mtsKpH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CDD11F00936;
+	Tue, 15 Dec 2026 04:35:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309262;
-	bh=/1Nga5EpDV+DsUScDpO0L3ZsWw3aK8Z+qcPrCCzlOSc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GfKoYO2vI0DhQutqEXg6mlbgYCotiCgOlnBVEV7k3Q5C0eaUu5S6kwgCBSyFU0P9Q
-	 FqGqmDqlyfVqYTlszeCP01b72w1ykqB7keEqnv78v5HXZD5EZT3dcbxDJljXuJVwns
-	 Vae6QRBFSDjiaGpLW4YA4vBL0dV54/OJFQe5TQ9Jv2ctWJaluM7D5Pb9YKoQnsdHJ/
-	 15HEu2cYs/iz5M6kT1O7KQasD2XgfoKnzE91CoEoIMvqX4BDtbZLQ3v34vON0HhUK+
-	 sbJ6YmvSz0F8+xL26W7LW2nweVe6bZzlEaaruMlhFGDqH1iw7zbWgq0XWd9B/6+ED7
-	 TaATWpILSckKw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B37C53F7B;
-	Tue, 15 Dec 2026 04:34:21 +0000 (UTC)
-From: Anatoliy Oleinikov via B4 Relay <devnull+admin.wizle.tech@kernel.org>
-Date: Tue, 15 Dec 2026 04:34:19 +0000
-Subject: [PATCH v4 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+	s=k20260515; t=1797309356;
+	bh=K6Rhm800YNAfJ+9nqrR37u75/ytXVunEACt94RysDwM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f+mtsKpHsu7OqZtoQW/V+MMipQhB3MdoL/36/JROiK8W6xvMfuqA3cYfFYWWNUHDS
+	 z7aHpYh+7beIz0IgzB3LodQTsd0+W1320mss5+iDqKK88swbjm2wAw8mWJWwne7xxl
+	 7EPqH1SqvvT4nEljMbG5h9kyZjrFYy72LHZn0PmuAfFpCwQBIM/UulUllqQq76tU/q
+	 tRBVzKKJZJcMLGmQq+nEEayAlx2Ikf7cTxAxuuKwD+nNdz3E4ZYTox190QGIehI9mu
+	 5Gy1Zq92TWJ43MvWJx6S1pqvHqP4PtMI/jwEBOudO/GXOgejvQ+nWa0gZQxTrPH7rg
+	 9PXHlo8fLAifg==
+Message-ID: <sashiko-outbox-269985@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 5/6] Input: touchscreen: add LG SW42902 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Abdur Rofik" <rofikcoga@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261215042726.73674-6-rofikcoga@gmail.com>
+References: <20261215042726.73674-1-rofikcoga@gmail.com>
+ <20261215042726.73674-6-rofikcoga@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,115 +60,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
-References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
-In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Robert Marko <robert.marko@sartura.hr>
-Cc: Bartosz Golaszewski <brgl@bgdev.pl>, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, 
- Anatoliy Oleinikov <admin@wizle.tech>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797309259; l=2781;
- i=admin@wizle.tech; s=20261202; h=from:subject:message-id;
- bh=jBQ512czid3QjTRAq9aefRL+Qy2ow3Iea9igclMydYQ=;
- b=jklkAbbODTtK5zsAfBGgS71ZYxNjPmqpBDtFCdJPTIEn2FlValw95OegxOxditrkdE1sKmTGh
- ZgV3yZeuRZgCIL1+GgUWg8rdFUEzI5UKlA9/ukDwCK9h8ISA9xd2qeP
-X-Developer-Key: i=admin@wizle.tech; a=ed25519;
- pk=hbyYTn3b70/Mc+SQK74Eisxf7NdLpEDQYKQqi8345mA=
-X-Endpoint-Received: by B4 Relay for admin@wizle.tech/20261202 with
- auth_id=1720
-X-Original-From: Anatoliy Oleinikov <admin@wizle.tech>
-Reply-To: admin@wizle.tech
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 04:35:56 +0000
 
-From: Anatoliy Oleinikov <admin@wizle.tech>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] Input: touchscreen: TOUCHSCREEN_SW42902 Kconfig omits
+  COMPILE_TEST
+--
 
-Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
-resets the system only while those lines are asserted. The TPV706 on
-the TP-Link SG2218 switch needs two active-low lines.
+commit 97f06c6eaba82774accfbc3322928eea5c7c8705
+Author: Abdur Rofik <rofikcoga@gmail.com>
 
-Describe them as enable-gpios. They have to stay deasserted until the
-watchdog is fed, so a gpio-hog cannot drive them.
+Input: touchscreen: add LG SW42902 support
 
-The common GPIO consumer schema allows a single enable GPIO; allow two
-for linux,wdt-gpio, as it allows more reset GPIOs for mmc-pwrseq-simple.
+This commit adds an I2C multitouch touchscreen driver for the LG SW42902
+controller, along with its Kconfig, Makefile, and MAINTAINERS entries.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
----
- .../devicetree/bindings/gpio/gpio-consumer-common.yaml | 18 +++++++++++++++++-
- .../devicetree/bindings/watchdog/linux,wdt-gpio.yaml   |  8 ++++++++
- 2 files changed, 25 insertions(+), 1 deletion(-)
+> diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscree=
+n/Kconfig
+> index 9b9ae8ac3f7fd..6a70a20383ffa 100644
+> --- a/drivers/input/touchscreen/Kconfig
+> +++ b/drivers/input/touchscreen/Kconfig
+> @@ -1299,6 +1299,19 @@ config TOUCHSCREEN_SURFACE3_SPI
+>  	  To compile this driver as a module, choose M here: the
+>  	  module will be called surface3_spi.
+> =20
+> +config TOUCHSCREEN_SW42902
+> +	tristate "LG SW42902 touchscreen"
+> +	depends on I2C
+> +	depends on GPIOLIB
 
-diff --git a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-index fa0148758b4b..3be0412ed230 100644
---- a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-+++ b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
-@@ -18,7 +18,6 @@ select: true
- 
- properties:
-   enable-gpios:
--    maxItems: 1
-     description:
-       GPIO connected to the enable control pin.
- 
-@@ -60,5 +59,22 @@ allOf:
-       properties:
-         reset-gpios:
-           maxItems: 1
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - linux,wdt-gpio
-+      required:
-+        - compatible
-+    then:
-+      properties:
-+        enable-gpios:
-+          minItems: 1
-+          maxItems: 2
-+    else:
-+      properties:
-+        enable-gpios:
-+          maxItems: 1
- 
- additionalProperties: true
-diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-index ae85f1b39206..c56f2f32d2be 100644
---- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
-@@ -18,6 +18,13 @@ properties:
-     description: gpio connection to WDT reset pin
-     maxItems: 1
- 
-+  enable-gpios:
-+    description:
-+      GPIOs that gate the reset output of the watchdog. It resets the system
-+      only while all of them are asserted.
-+    minItems: 1
-+    maxItems: 2
-+
-   hw_algo:
-     description: The algorithm used by the driver.
-     oneOf:
-@@ -73,6 +80,7 @@ examples:
-     watchdog {
-         compatible = "linux,wdt-gpio";
-         gpios = <&gpio3 9 GPIO_ACTIVE_LOW>;
-+        enable-gpios = <&gpio3 10 GPIO_ACTIVE_LOW>, <&gpio3 11 GPIO_ACTIVE_LOW>;
-         hw_algo = "toggle";
-         hw_margin_ms = <100000>;
-         hw-min-interval-ms = <1600>;
+[Severity: Low]
+Should this be "depends on GPIOLIB || COMPILE_TEST"?
 
--- 
-2.39.5
+sw42902.c only uses devm_gpiod_get() and gpiod_set_value_cansleep(), both of
+which have inline stubs in include/linux/gpio/consumer.h when CONFIG_GPIOLIB
+is disabled.  Omitting COMPILE_TEST prevents compile-testing the driver in
+configurations without GPIOLIB, unlike the other GPIOLIB-dependent entries =
+in
+drivers/input/touchscreen/Kconfig.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215042726.7367=
+4-1-rofikcoga@gmail.com?part=3D5
