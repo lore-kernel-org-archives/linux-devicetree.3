@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797339454;
-	b=JeiNrFjTX64/5auPTZqQl7X9BPoTiKT4enpWDDjoPAKux4CuilQocMpkrsBemjG0FRke
-	 QCWpaDE4CDfkDZ/jnz6+Xu+ZgeiPTYUNJZKr9Nsk8G4Swuvu+bLFFL+OKf4wF/V43Am7P
-	 TR+lSMuehdbhA8PCpgim5LIM2bDl/Gm8DSm1/GLnFwDjKvT+5ZL9nylWVzr/AR/pfBFzn
-	 khdsAj73sORfgW3RHMDFYvPdni8wiK/7CO8muRUQCC8leNkEZUgoW02BrC6GVl0BQQo6I
-	 R0lOv9BrAXQZB4Ps16bhiWI/VkQNW5t99PTI88NG2AnmjeN4KP9nnoYjXMdxcu23jNQ==
+	b=EQSIgUxFcFG1IeDuPHn3ZlcdL85Pf89zAekn5QRVU/3sv0cTqFJ5m4NvEdPtBNMc2Nm8
+	 tVc+K8azuF2xoOBwwbHJfsw7UyxrJ0qj7Vlo/jSi+1pkt2L5D7JUiKUh9P670rut248fr
+	 1M1os205UUoSPI9gRVg1XtIwA8wVXL8dlZ+8MGJYc9+ZBIwTw+6+Q8MjIwcG0I5H0m+Qs
+	 FUS7FYdfNjqTEu36t1L4QJbIeDYySyMzJgr1U/E8QhE81ire/EPFBACtjRnVN64eBNCIZ
+	 6vzlCvkdAdso6HSTFyFKISLmoOGXKXHRbqZyQ7Ms92N9xbtM5o9yhuv6SDm+uMJpxIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797339454;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-	b=4J52+6GE1X0NVJjmx9NmYSJws6+odpZNe4GVz/s1xFStMKzLVB3Et9TjIR7y1rvH4vzL
-	 XFGg/uAzQC5m+zEFvSyOSMdin9OZMwrxWFGdcC/hexY+eJmn7aE5xhPNVp7tBZlv2VX8r
-	 j97AqtCR2cIgWG7iOzkwqevs7G3QOHB2WxQgLql/urd7bWbCTfjLE3OhvKW4uJLwK/OPH
-	 mtAd47zPRifbvv9sxBFltCze4jqsZc2RDx8Ohsx41QmQuaM5q2t1ld3Eq966JST6JQo44
-	 cplfh+nOy0CyMY/X9DGdEOj5HgytWAVKJfhRiMptzeLTU7SNe4m2vzLfyfLGbEwGJww==
+	bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=;
+	b=LI8HWJ35MupFzXpekr88IJbIud+RE/WDjIhoSSkBET3h6sF4GdNSOvAOea6k/E/uJZvN
+	 Q8jqSDLCOgy15av/V/wb9rGmGfDN/ojYAy7fF9Y5IdqDzAXsBjTNs8vxNO6vofyJGrOYR
+	 SixOwARtEPAd1QpdtkB0yz6A5LrvXioAMe9sM0qaZuEGvQkqx8R2gmhtxb7PtVKpzpDUo
+	 Vd2xV/3DzTSoA1uioPMqdnttcjrsrG8PFAEx7igoqM7OL50eYhqLe0WtfwtedeuZSBILH
+	 X+fKBTWK+YPL0JJhPNbRKvD0liLxKNuaRVqUMZwNK46ybCFthSXCbhx1voUDEOw6szQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UgXbyAs4;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dPPOt7B5;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C134606A685
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C134606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF40606A691
+	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF40606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UgXbyAs4
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so697380a12.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:57:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dPPOt7B5
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so796517a12.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:57:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797339452; x=1797944252; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797339453; x=1797944253; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-        b=UgXbyAs4bzrpmK+sgcIC5J594gugtMWwJcl5//WJMjp6d8I/4FTNBFbDie35lIMkqE
-         VV1KWAdIVmsDpWw+GFIphNqINi/E2a2xc0Hg2SG9rTfJRszeY+BiMwpu6yzTaAoT1oXY
-         X2JUs++nf2mLqMxzPCwj9PSuo5cY1gnETG06+poHC9qh8dz2dKxbelvDLXeziXWTdEVz
-         Kj64NECndy2W6oCG/JDO52iKSFLw8lyeLb9zJzFY6wVpwQBWOTnY/5b9DRda8/C/ICVa
-         CfvBD8S7l3Nld+88Bi9cWWxYUuOluzyhf650hL2zjZ0foGWehdKi1IY2N3nqrz100rcm
-         mtdA==
+        bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=;
+        b=dPPOt7B5LyYf5z3556sO2qcU4RQYgkANfhSFl5Bk3fIvqSz2UXpXRkNDtgkWlJQEQi
+         qrHMCY98u8Nf5njjkaC9H56g7ElCl/+gIT4fNztRdDAzgIM4bpqfASFwml62cOlSHIYb
+         8ezF0EcaKlmQc082z1cKqj+TMBe+s88nuJBKABgtsrSkjopmgJkjr+OqPV4U5giqcyfr
+         J4aU8zDXKOpIsoZ9Bw0v6nWGgo5IMNXSKX4wWl23SDP6/w0h1q223RbFM835dlxAIBRT
+         WnLc3oZ/ut//94Ok5lOlwbMRTo0T4jL/vRjPPoKD0Vq+ZUtLxo0WSblArqgqa9++Ize3
+         TZxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339452; x=1797944252;
+        d=1e100.net; s=20260707; t=1797339453; x=1797944253;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/DednWtx5/15+B8OI+MtKKhIBDfBbctJH8JMVZ891Yk=;
-        b=IBuWuPbhrTt9P8WjLLdg2ahCcakyya/o4xrQWnMKXEzv1RZjNGpXm1MsXIx6nXWDNB
-         31hT2Jx+y9JEMTsOZQaT3u3F18xx1YSsWuQAWy+Q+tAg5X6XjsPkn7DXnMd/LLGMme/z
-         XIU3fNeNfJe8TssqgSmYYWUE9T0GGMFBrc6x4OOkX56TBG7f4Bkauden4iNU8cabZW+A
-         1WBhU1rT/BtA0WP3gY4nNN9xNVm3VjwCNmW1chLCQqh7Yvf2SaoQVi78zUhbaTi2KWH8
-         ukR9h1b4DXtirGI+0DIhvYGsb0DpLNtZp0JunvkGXEar16pkXBh/YsSW4kCb/F5IiMWZ
-         YH+w==
-X-Forwarded-Encrypted: i=1; AL+hErGcfwfIs0spDYNxalSb6K1qc2TErtzi98AQNLTB8EmPsXjH8HDM+d2TFGYBLOnmMCZEiF5LbZMmAHZK@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDP5shlEdM2ziSkCH1DlHtuM1zypqdRY7x3MX7cs1Pqg3oACjD
-	zBl9rgZswu3RJe6qivWi4Y6RI0hUXgKl98M7JTjTWZz4/fMfw8aMqj+YSEPrCdismJo=
-X-Gm-Gg: AZFdTZcIVQdfA2omotOvojbnRIKFVi5tFRwjKTtzdgxYaYuARWi18JNuPG+gluOrBFM
-	Z78+SG7B2DSdx/zaeEARWyn+4jqKpoUi2NxnlJlg5lni/oxV8bxVzidbp2uNUWXeX6ZCUipnGrT
-	o9N3CBNvdtsYpfCL4ndlGUSY55erwCmd12vgfTqNBJ5wBLUo3vfeTz5gT6i0EGisYGFEe9+YgJg
-	ry4iQwO9n30WBy7Kx37y9E43JUCTWtWnAbNeOWt1jh/Pa/2+jusW7tO0UYzIMYFCtcrA8j+FLqW
-	j6E9PvHavAgPNbKkaERNGKxYyW/M8gOjx+EPpIeYDqjg3lFQzsBxlmAfE6ev0G3sLhjum9OEogg
-	dNRlgyedhOveRmo6l1spD0eIzYhAymhj5kwe+k9OKagXMwqiwtSgeTGyWUrYJkkTL1a7yfTCel2
-	CS8sJN5ueU6f4kK7IW3XIJyZT+Vuf/ZYbpysOPcLMmBNAyMSuAS9phCQvHCcH3ZTVY2DFibeIQ0
-	QMSMNx1vXpDN0/FWToVGphvFh9TiJq7XbPCh6QMiIuJzXvMP8OWsee2OUledXi57kFncNGcU4Nf
-	x01vua06p1iAYabxVAI6T8/59GIrj804fTUTZ2PXqPEnRrcogbA7NHxJLpaULtmkBghxdwP46s/
-	Jyjo6CCjNB6Q+B/3+hP9kXKVrIJFxM4ux/FgPpNA=
-X-Received: by 2002:a05:6402:28c9:b0:6ba:b1ea:398f with SMTP id 4fb4d7f45d1cf-6c3c5aee06bmr5265443a12.10.1797339451494;
-        Tue, 15 Dec 2026 04:57:31 -0800 (PST)
+        bh=Jjrbwkse/AjNdF4JJVPOED6ouZv612Inr56dijfIOuA=;
+        b=IjsOgeSzUt22MvCmsj3p5lxLCfo252LmfE0glhKHR73NnovDhl20HwPgO9xihTKhqw
+         VlEfOfc7vk5tzteDFhrpRl4Vk/7jqPHCG8JlSzKvfJ70yKpyRXNiow16x7tum9pGXQp/
+         oyumF0FUuRxlONnnmul4tRzcUswC1mBcBXo2yhhn/VEligS+HOegeYSp6+6rii23AKT9
+         f4OO+KmzBD13sUcjM9Ry71rgO31OntWaIhCYuas8yA/eKJYz/pjeER+rrqPetHuO3gph
+         bNdPao/Vv6gcUXIfLfBzZJ2xnitZdu6H0O02q5aCx7jRrq2xKjGXje3LZ3nS4mp4iEvf
+         rDeQ==
+X-Forwarded-Encrypted: i=1; AL+hErHX7U9ZlrtprceoTHzJhxh+dRPvxzN3meEdeRHZ9JJ9Jnl9uC/CaTa2MmNmutkOGyJRtPpA+YYrt9R9@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSq4vhweN9xLVUV+4E0ECbrHSb4EitFYNndf/+eBl3P4sCHVRu
+	5W8oZBOf7qVjrDijtOLjrmFjur3Rz/DFc2oA48BcOxhpLV0mqLNpa7J2+tDj/qiI+fI=
+X-Gm-Gg: AZFdTZeoPopkmf1/O2QsxtgmhlQHoGRoJCPoF3iQOq45giPx7ObzO9Fld9V2ZYxfO3u
+	Qg48RJ8pzQTDrcNvfm4jGu3nagfvvdd7otSv449PmsZTpjnuMTXw9PVBZtf7Z1xA8F2fgUdDIV4
+	0dR5Vd3Cp6H7GSgwCXX1rfhYCQf4f5y06ULm3u2+I6rmcLmmYF9WNevX8vunsDFYiE5VxBWgdgv
+	fZefbR5nnAyBJxu3Zo6JwwQBA2olPFx+3nh3ukZ1aKEa9W+PtZeyqAyNHwoZ+6E4+oyRn0h4SHc
+	PNkFLuZfTu3xdFl+zqHcdCzLo97U1SDppjxIuKn/XXinMxQf3XmsSUa5m5LdD2XsL95JzZp8g1p
+	Tmx/zIgcIja9zzMn6qnZh5DpMXhYsjbFc1XpgPTrA+nW68R5ByKoHv91jxBWv6PKigZAkt5H+IJ
+	cWtlaVxTUOCq3lZFhMfm43vc1xxmv7KlydeZg4rUhJCH4zYkTNma2x3O14VIRGYI7QnkV27CA1t
+	jXQGPx2NhfJtFE9QFDSbcGBTAm/OIN/Z3TYKN47Z/AHwai3jXbtkFyUKSKA6MCDftDR7rw+qtJq
+	7cdhZe+Ix1fC8trMb3Bn9rUMonGShvfPpwhdrah9AtZSCV5GmRjfTGdeAtJXHGTEIGTDXPzjAEa
+	sLOcqzU0sWPXBVEqSuy/IMPQdMO7U+0oI4bWqFo6C
+X-Received: by 2002:a05:6402:2812:b0:6b7:1c:eae6 with SMTP id 4fb4d7f45d1cf-6c7f9ec0f09mr1158346a12.10.1797339452659;
+        Tue, 15 Dec 2026 04:57:32 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.30
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650f89sm617405a12.12.2026.12.15.04.57.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 04:57:31 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 15 Dec 2026 12:57:27 +0000
-Subject: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis op
+Date: Tue, 15 Dec 2026 12:57:28 +0000
+Subject: [PATCH v4 3/7] thermal: core: track polling state and expose
+ thermal_zone_is_polled()
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
+Message-Id: <20261215-b4-acpm-tmu-irq-storm-v4-3-46402d9fa4d8@linaro.org>
 References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
 In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
@@ -115,128 +116,145 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 
-The ACPM TMU protocol has no helper for the ACPM_TMU_HYSTERESIS (0x16)
-command, so all eight threshold slots of a zone keep the firmware's
-default hysteresis of 5 K.
+Drivers that implement .set_trips() may handle boundaries differently
+depending on whether the thermal core keeps polling the zone, such as
+omitting or suppressing lower-bound hardware interrupts while passive
+or regular polling detects cooling.
 
-When a zone is enabled, the firmware programs the falling comparator of
-each slot to threshold - hysteresis. A client enabling a slot's
-interrupt therefore always gets a falling interrupt 5 K below its
-threshold and cannot adjust it.
+The core already tracks the current polling condition in
+monitor_thermal_zone(), but struct thermal_zone_device and its polling
+fields are private to drivers/thermal/thermal_core.h. In addition,
+thermal_zone_set_trips() skips invoking .set_trips() whenever low and
+high match tz->prev_low_trip and tz->prev_high_trip, which misses a
+transition between polled and unpolled when a passive trip crosses with
+[low, high] held unchanged by another trip or user-space threshold.
 
-Add acpm_tmu_set_hysteresis() and expose it through struct acpm_tmu_ops.
-"thermal/drivers/samsung: acpm-tmu: fix IRQ storm" uses it.
+Expose thermal_zone_is_polled() (asserting @tz->lock, with a
+!CONFIG_THERMAL stub) returning whether monitor_thermal_zone() schedules
+polling for @tz, and record tz->prev_polled in
+thermal_zone_device_init() (initialized to !!tz->polling_delay_jiffies
+so tripless polled zones keep skipping .set_trips(-INT_MAX, INT_MAX) on
+init and resume) and thermal_zone_set_trips() so .set_trips() is called
+whenever the polling state changes.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/firmware/samsung/exynos-acpm-tmu.c         | 29 +++++++++++++++++-----
- drivers/firmware/samsung/exynos-acpm-tmu.h         |  3 +++
- drivers/firmware/samsung/exynos-acpm.c             |  1 +
- .../linux/firmware/samsung/exynos-acpm-protocol.h  |  3 +++
- 4 files changed, 30 insertions(+), 6 deletions(-)
+ drivers/thermal/thermal_core.c | 21 +++++++++++++++++++++
+ drivers/thermal/thermal_core.h |  2 ++
+ drivers/thermal/thermal_trip.c |  7 ++++++-
+ include/linux/thermal.h        |  3 +++
+ 4 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.c b/drivers/firmware/samsung/exynos-acpm-tmu.c
-index c68d60b4c0b3..c92ab9a00e2a 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.c
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.c
-@@ -26,6 +26,7 @@
- #define ACPM_TMU_INTEN		0x12
- #define ACPM_TMU_CONTROL	0x13
- #define ACPM_TMU_IRQ_CLEAR	0x14
-+#define ACPM_TMU_HYSTERESIS	0x16
- 
- #define ACPM_TMU_TX_DATA_LEN	8
- #define ACPM_TMU_RX_DATA_LEN	7
-@@ -115,20 +116,20 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- 	return 0;
+diff --git a/drivers/thermal/thermal_core.c b/drivers/thermal/thermal_core.c
+index e8d4da0aeac3..79bbd9531c5c 100644
+--- a/drivers/thermal/thermal_core.c
++++ b/drivers/thermal/thermal_core.c
+@@ -294,6 +294,26 @@ static void monitor_thermal_zone(struct thermal_zone_device *tz)
+ 		thermal_zone_device_set_polling(tz, tz->polling_delay_jiffies);
  }
  
--int acpm_tmu_set_threshold(struct acpm_handle *handle,
--			   unsigned int acpm_chan_id, u8 tz,
--			   const u8 temperature[8], size_t tlen)
-+static int acpm_tmu_set_data(struct acpm_handle *handle,
-+			     unsigned int acpm_chan_id, u8 type, u8 tz,
-+			     const u8 *data, size_t len)
++/**
++ * thermal_zone_is_polled - check if a thermal zone is currently polled
++ * @tz: thermal zone device to check
++ *
++ * Check whether the thermal core will keep polling @tz based on its configured
++ * polling and passive delays and currently active passive trips, matching
++ * monitor_thermal_zone(). Must be called with @tz->lock held (for example
++ * from .set_trips() or .set_trip_temp() callbacks).
++ *
++ * Return: true if polling is scheduled for @tz, false otherwise.
++ */
++bool thermal_zone_is_polled(struct thermal_zone_device *tz)
++{
++	lockdep_assert_held(&tz->lock);
++
++	return (tz->passive > 0 && tz->passive_delay_jiffies) ||
++	       tz->polling_delay_jiffies;
++}
++EXPORT_SYMBOL_GPL(thermal_zone_is_polled);
++
+ static struct thermal_governor *thermal_get_tz_governor(struct thermal_zone_device *tz)
  {
- 	union acpm_tmu_msg msg = {0};
- 	struct acpm_xfer xfer;
+ 	if (tz->governor)
+@@ -1310,6 +1330,7 @@ static void thermal_zone_device_init(struct thermal_zone_device *tz)
+ 	tz->passive = 0;
+ 	tz->prev_low_trip = -INT_MAX;
+ 	tz->prev_high_trip = INT_MAX;
++	tz->prev_polled = !!tz->polling_delay_jiffies;
+ 	for_each_trip_desc(tz, td) {
+ 		struct thermal_instance *instance;
+ 
+diff --git a/drivers/thermal/thermal_core.h b/drivers/thermal/thermal_core.h
+index 7ef7c6cab437..9a85b9eca2bc 100644
+--- a/drivers/thermal/thermal_core.h
++++ b/drivers/thermal/thermal_core.h
+@@ -101,6 +101,7 @@ struct thermal_governor {
+  *			trip point.
+  * @prev_high_trip:	the above current temperature if you've crossed a
+  *			passive trip point.
++ * @prev_polled:	whether polling was active on the previous update.
+  * @ops:	operations this &thermal_zone_device supports
+  * @tzp:	thermal zone parameters
+  * @governor:	pointer to the governor for this thermal zone
+@@ -138,6 +139,7 @@ struct thermal_zone_device {
+ 	int passive;
+ 	int prev_low_trip;
+ 	int prev_high_trip;
++	bool prev_polled;
+ 	struct thermal_zone_device_ops ops;
+ 	struct thermal_zone_params *tzp;
+ 	struct thermal_governor *governor;
+diff --git a/drivers/thermal/thermal_trip.c b/drivers/thermal/thermal_trip.c
+index 4b8238468b53..65501c695f37 100644
+--- a/drivers/thermal/thermal_trip.c
++++ b/drivers/thermal/thermal_trip.c
+@@ -53,6 +53,7 @@ EXPORT_SYMBOL_GPL(thermal_zone_for_each_trip);
+ 
+ void thermal_zone_set_trips(struct thermal_zone_device *tz, int low, int high)
+ {
++	bool polled;
  	int ret;
  
--	if (tlen > ACPM_TMU_TX_DATA_LEN)
-+	if (len > ACPM_TMU_TX_DATA_LEN)
- 		return -EINVAL;
+ 	lockdep_assert_held(&tz->lock);
+@@ -60,12 +61,16 @@ void thermal_zone_set_trips(struct thermal_zone_device *tz, int low, int high)
+ 	if (!tz->ops.set_trips)
+ 		return;
  
--	msg.tx.type = ACPM_TMU_THRESHOLD;
-+	msg.tx.type = type;
- 	msg.tx.tzid = tz;
--	memcpy(msg.tx.data, temperature, tlen);
-+	memcpy(msg.tx.data, data, len);
- 
- 	acpm_set_xfer(&xfer, msg.data, ARRAY_SIZE(msg.data), acpm_chan_id,
- 		      true);
-@@ -140,6 +141,22 @@ int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 	return acpm_tmu_to_linux_err(msg.rx.ret);
- }
- 
-+int acpm_tmu_set_threshold(struct acpm_handle *handle,
-+			   unsigned int acpm_chan_id, u8 tz,
-+			   const u8 temperature[8], size_t tlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_THRESHOLD,
-+				 tz, temperature, tlen);
-+}
++	polled = thermal_zone_is_polled(tz);
 +
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen)
-+{
-+	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_HYSTERESIS,
-+				 tz, hysteresis, hlen);
-+}
-+
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten)
+ 	/* No need to change trip points */
+-	if (tz->prev_low_trip == low && tz->prev_high_trip == high)
++	if (tz->prev_low_trip == low && tz->prev_high_trip == high &&
++	    tz->prev_polled == polled)
+ 		return;
+ 
+ 	tz->prev_low_trip = low;
+ 	tz->prev_high_trip = high;
++	tz->prev_polled = polled;
+ 
+ 	dev_dbg(&tz->device,
+ 		"new temperature boundaries: %d < x < %d\n", low, high);
+diff --git a/include/linux/thermal.h b/include/linux/thermal.h
+index 306ad17aed89..b6f094bc462f 100644
+--- a/include/linux/thermal.h
++++ b/include/linux/thermal.h
+@@ -307,6 +307,7 @@ struct thermal_zone_device *thermal_zone_get_zone_by_name(const char *name);
+ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp);
+ int thermal_zone_get_slope(struct thermal_zone_device *tz);
+ int thermal_zone_get_offset(struct thermal_zone_device *tz);
++bool thermal_zone_is_polled(struct thermal_zone_device *tz);
+ bool thermal_trip_is_bound_to_cdev(struct thermal_zone_device *tz,
+ 				   const struct thermal_trip *trip,
+ 				   struct thermal_cooling_device *cdev);
+@@ -366,6 +367,8 @@ static inline int thermal_zone_get_slope(
+ static inline int thermal_zone_get_offset(
+ 		struct thermal_zone_device *tz)
+ { return -ENODEV; }
++static inline bool thermal_zone_is_polled(struct thermal_zone_device *tz)
++{ return false; }
+ 
+ static inline void *thermal_zone_device_priv(struct thermal_zone_device *tz)
  {
-diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.h b/drivers/firmware/samsung/exynos-acpm-tmu.h
-index 8b89f29fda67..960bbc86afc8 100644
---- a/drivers/firmware/samsung/exynos-acpm-tmu.h
-+++ b/drivers/firmware/samsung/exynos-acpm-tmu.h
-@@ -17,6 +17,9 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
- int acpm_tmu_set_threshold(struct acpm_handle *handle,
- 			   unsigned int acpm_chan_id, u8 tz,
- 			   const u8 temperature[8], size_t tlen);
-+int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
-+			    unsigned int acpm_chan_id, u8 tz,
-+			    const u8 hysteresis[8], size_t hlen);
- int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
- 				  unsigned int acpm_chan_id, u8 tz, u8 inten);
- int acpm_tmu_tz_control(struct acpm_handle *handle, unsigned int acpm_chan_id,
-diff --git a/drivers/firmware/samsung/exynos-acpm.c b/drivers/firmware/samsung/exynos-acpm.c
-index 15d2f708b0c7..383b27235eb9 100644
---- a/drivers/firmware/samsung/exynos-acpm.c
-+++ b/drivers/firmware/samsung/exynos-acpm.c
-@@ -689,6 +689,7 @@ static const struct acpm_ops exynos_acpm_driver_ops = {
- 		.init = acpm_tmu_init,
- 		.read_temp = acpm_tmu_read_temp,
- 		.set_threshold = acpm_tmu_set_threshold,
-+		.set_hysteresis = acpm_tmu_set_hysteresis,
- 		.set_interrupt_enable = acpm_tmu_set_interrupt_enable,
- 		.tz_control = acpm_tmu_tz_control,
- 		.clear_tz_irq = acpm_tmu_clear_tz_irq,
-diff --git a/include/linux/firmware/samsung/exynos-acpm-protocol.h b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-index c6b35c0ff300..8d4d3f5a33a8 100644
---- a/include/linux/firmware/samsung/exynos-acpm-protocol.h
-+++ b/include/linux/firmware/samsung/exynos-acpm-protocol.h
-@@ -41,6 +41,9 @@ struct acpm_tmu_ops {
- 	int (*set_threshold)(struct acpm_handle *handle,
- 			     unsigned int acpm_chan_id, u8 tz,
- 			     const u8 temperature[8], size_t tlen);
-+	int (*set_hysteresis)(struct acpm_handle *handle,
-+			      unsigned int acpm_chan_id, u8 tz,
-+			      const u8 hysteresis[8], size_t hlen);
- 	int (*set_interrupt_enable)(struct acpm_handle *handle,
- 				    unsigned int acpm_chan_id, u8 tz, u8 inten);
- 	int (*tz_control)(struct acpm_handle *handle, unsigned int acpm_chan_id,
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
