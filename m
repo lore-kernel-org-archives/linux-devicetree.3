@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797331428;
-	b=VHLYE0Jr7FN5j1Y6x95IGzK8zI5CG5oftDMI6LpyMIllDvwuzP7XHcAVRPelbYkBgJP+
-	 sHpwgEq8H4qP8dSVdjQP3u6JKUGb9VKS3HzTBPSDa+e7mdk7CXLs+wSJZ0Ok5GP1vNY/N
-	 e98UpupBJ1+06hyZVhOGGswTI1Yj/rOTjc2wOej3k1Km1el1zLCAVV0VYBsrmSVi56CJX
-	 aSGbQBpxxTNo3WDV9dIe2PI1CQyt5l5VNWqKQz2CDMlTr2haKx4ZSXKkUVNGAvs4fUXz9
-	 6q5/MED4cO7qp3uaYlGhLpvF5Em6VWjPJZxk6/BJ9eNnYuu38Xg5C8uWG5QAd5UrgyQ==
+	b=g0LBUwu7CT+qzD8JCyoOcDrk6e8xT2IsyNpU+FgrgqPrgf2pT3gMRHAXF+G34sR9xFUr
+	 0SetiRPsrFiHj5Oaq+j+/krmM8zGgNBceIJCxE3e063pVtnG5ZXC3gxEWCV2ygTWxSYU5
+	 f1lIkf1WF1KSI+FPhbxay1JTOBtJxrgI8DeOpZe+5xGJI8TF5+D0E/oBU5PStynDEjquV
+	 gSmUTiwQs+geaUXtWfZvHk72mbjMDX6KMKt/zfXXCCaSJbwLHjlfWDOYdfp/llGq55T31
+	 VT7qJhsnpFBfSirj4gAEI+J0mWwZ/xWdw48pST5DETN24X+Rp3EMEg5Iu8bfEQipBHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797331428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VQDd4jdSzkblMcyuHYMzhd00S2byRVn1+ktUjOx9XFE=;
-	b=vehZXkJK4/IHIn9wfDuCGge+IANhrb/Ogp8kiaiToKA7s7rdLJIav/kUWvwUDVHTkQkm
-	 DjkOJpn/Rx03piqJi+P0mI++uJdsK1JdD/IrgNFqSEVL4dh580zg0uC7ye9+8OTL46FT9
-	 M1IKg4o+gcrzYi03AYgrPNcE5+vy5vgh1j9I5azGDY6R+mp9S0BwYnDIXBIiC1Qg6EPZm
-	 3zWv9LNemZq8N1eMW6CvQGGgS0u979N+DuwFHvQCWai2hWBFO7LrXnup/vxVdHjfB6xY6
-	 GssvbKMuUAjSB8n495jlRsTM0GOU76rRZFpeLIx+9rSFGO+ldFADQWF479QY28T7bOg==
+	bh=D+oxIPUuHvser5aoClq1KRV/h9Qj7cai5brnlzBp4ls=;
+	b=r/PyGQQ+ujfe9BqrHIjK3w84zmwfDo7nxRll040DvRaldmK3QkyJgQBOu++E6WYnPafv
+	 V3xVlEdfPxX/hPgOlZfnffqOZ+oDtsw5RQRoNKOKTCL5auEVYJfcB00LVzHv+Qcn38ZX+
+	 d6C3CM1S+o/+hvw7i0BM8/wZlytaMv4c/1WSXdeOBA9mIGdGXXrhOlcUIK9TGRb/Wc7Qe
+	 kScYlPvVQ1sG/QS6bk2k8Rv2HYByYYBEH0aZm51ufX9bOxm9imn+0TDryyu4XgozyaYTx
+	 rvH8mmdVZPXcG3tYrkrHmofNwxIkoLTHcvdXW3GEny0cgzx0tcmcuwjWSWKDG8UDm8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSqCE0N3;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D+qBkgZz;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A1460A262A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A074660A262B
 	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 10:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A1460A262A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A074660A262B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSqCE0N3
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so446412f8f.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:43:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D+qBkgZz
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a42b34e930so447724f8f.2
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 02:43:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797331424; x=1797936224; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797331425; x=1797936225; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VQDd4jdSzkblMcyuHYMzhd00S2byRVn1+ktUjOx9XFE=;
-        b=HSqCE0N3eBsfhKjx/G2/eQc0cqLL2G3mq4wWX0YCC/2AzizGHVWW2eqvUbBXn3orDg
-         JY83DyaIHJ9sIkwRSH4mQbR8kf7UolgVCp6M5Mj6OmRznNz4v/ThZqhOhn656/EQKVzP
-         eCujZFmyML1DoZG5v4p16HPyUD9unTnjM/L7sTRdFk6jW58hh4NHUyE0TG24LPnxKxga
-         BE2d0eTM66eWV2S0y9wzxO1gV+UV+wz/GqXy8g46eYRqAat4EUjXJLjzE1o2lZYy6N5j
-         usK/J/ZUZW7rc/Zuwo+NnMvZ12zciUpCSP7TjYlhvSFP6A/zoZVxDyNSZezy7qQkRSfH
-         egLw==
+        bh=D+oxIPUuHvser5aoClq1KRV/h9Qj7cai5brnlzBp4ls=;
+        b=D+qBkgZz1Po4bQ4l0dI4kVw+/lcgZ9jxw0SzPuDmcTcRe12DWE7SH/4XALb0F+FIh5
+         I3qxAu+m3l2bd3U7/dDAEtCFU5B8ByJmOeY6nUZ0wOKHlAa1Qd7W6R0YEsYdlx7UoG9w
+         EyXPglMHjTfasGg2M8X1qVQEWMwo3C6NmlHtP1zX3eXgYDTuKMkitQju68AGMStBR6Xd
+         CYCWlhiK1VZexJOAUO8H6az/ryWSuJIdzNGkfwWrsUPon9SfBA5rkvVwRw1P6r1Yr92q
+         L6rzcedzRzJeUCbma11WmQpiJ0H6IdF+zdvc6VKZjQvtSm8YBkqxuHf+dlTMEgHN7WZU
+         clcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331424; x=1797936224;
+        d=1e100.net; s=20260707; t=1797331425; x=1797936225;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VQDd4jdSzkblMcyuHYMzhd00S2byRVn1+ktUjOx9XFE=;
-        b=ib9BqlbvEqtmVgAfRbJhjxjVesWXOTDueltSVPjlYf/o8UwFDCi4iux4pC3Btwqkni
-         kT+HKO5UcUCKJyLRJAoHXTXXeUVG4A4sN1mNXkWYAN/ivVzCLk63W9nd26yFbxZHXrot
-         Akvlg4butM2M24qrS9KnHxMV4sZr4MOncHEU8Ke6oCPsmxeNnfQs2NCFnTDgLv0NjtFv
-         6UNEaoH8rLvrNIP0VXbzjVjYh18h/R7ugNiGoOOvlmGbbtwNc2Ud9yB+Zlo5PNKCYcSw
-         rvicMRYLbMuMnxZScVm/kN0/aulBI/Af5uChQN+rSjQ2KY7eSe8n/+sHowccQH0g+fm/
-         kN8A==
-X-Forwarded-Encrypted: i=1; AL+hErEJ/5caUE4jRN8d7A3NM9dCQDVOh//Xbq9O6uRy8AHDitca3bvD7eNxgQ2KQQ0LTybqv4k8EdOpYp5X@vger.kernel.org
-X-Gm-Message-State: AB4q+uGI4baZA8BLKwjwpJlifeYmiOF4aBmSJa5FAwWobIijOJaNICBJ
-	X4pBr5zfm5w7xrJO3NTirS58zb7jF1h4dM/1JxuFmXEO7nTKzrkXc0fM
-X-Gm-Gg: AZFdTZfPrxmWvyYfe0t1heKFOsr6QY+UVP4owX2ELUR+A6urrvKavO2bZDrJyXyFLzd
-	J/11guPbRpL0ETTZmxP/qbzKDOCwXaTaWc1XR4ZpRusMR9gsCtuVrCuSDpsmk6tL9OYvQucAAxr
-	oVUAb0R+1lvxC3a3aPfOu6jZaULs+2op8v6M0iM5X9XyuotnhljQ+y/Woaub4NKAeTVj5imOkDt
-	gilhsV6KkceXflp93C3Y9Nu0C3EZyPiBF3sBmfMgQAzx415itCDagUCXRS9O3pbx5H80DaBgw5y
-	G3HO/sK2R9gIgy1fjQ5OsgttahqXA2GYs/YbYcEwvjQ/ulRZdpQGUkUgj1s4Pjddc9XRIN9Scqt
-	5EuBeq4SCN/jklbxyT8qHPHj49QQy2itgAdhSbwHKSnvRvL60b3mtSKaikD3jsG/1VQoziBmUag
-	tBLs7JmH1ekBqBGlK5sY8OanKyBlSTs0/AGffa7HfpNrjRuBlyOlzqPhFEChGOYD2KpBL7hzBG5
-	UyFrNG9yqhrV9kWyrNq18FPuLIaUuW44BQht7gqzFCt7Ms3u2SRaxm/pcezwmuTvSFXtIsNypEx
-	59GE9A/+ZjlS5hxrJiN5jKDl+UITnq5b5zX8IzCSGLqEsAIM61jKJ849rR/J7xexH6gt8s9qB0U
-	=
-X-Received: by 2002:a05:6000:490d:b0:48e:870:7791 with SMTP id ffacd0b85a97d-4e55a212aadmr17942163f8f.26.1797331424413;
-        Tue, 15 Dec 2026 02:43:44 -0800 (PST)
+        bh=D+oxIPUuHvser5aoClq1KRV/h9Qj7cai5brnlzBp4ls=;
+        b=JXK+V2w6X+mvJ5c+nDUJY+rN7IoSqzCCxmPo08O7icytiD3tXZydcwgbsBuW3oi0cn
+         Gj1eTXwMTeBd5xi2Q39trSM4QJEoYLlyhlVOhW1YDDNBGeXoZWlfNUSzmMTUHH6jY5+a
+         bnRdYo670b0ACeARh6hlo3Rbm0PXmK2PIn4jRDNqt4ZdiPMjzo0EocS/FTj4hhJlCoWS
+         azupHAPcYebJfvs8mwxhRx1h8D2UxUjPRt3+nyV01rKeX/zn1Nqf4AaIMGalcbE/hoXC
+         WuhmrQ5syrOVuSjLTJmoAqqtqS5o5XQ4jwSuyjmr0d2BAuDvqLfNgMOegtY0T1ouDVtb
+         WABw==
+X-Forwarded-Encrypted: i=1; AL+hErGe1axD1/OftMEK6e+tfXE/80IFgSno0w2L53SAAzyKmlY+YZ/lV0W7y3ah8YcmP43EkruE3xrMCqYx@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fG2/dwuytfPXTcSZRTxxTq2TNMi7A5T2uAB7X6NhNkrCURMOF
+	9xvazLUwhuYCV8i5Cx4xhz9xm8D2NIsIofBccIbJGoOXfedHsu9I10Pq
+X-Gm-Gg: AZFdTZdUyoi5A05i/pq48WrGJzaiP0VZ8JNSfm/XoWRSpaYKdcJfRf+jlfmnzwAfh6v
+	J9LgaaCeR+sQm8L0ePxth8KElDObzOMqTCuET8x6tSCawfr6pIDfROeSsi2OgHnxwHhE8bLtTT0
+	3OAuewHura0YBCb5lCGaKgjEORiFfm8zeDpt9Eh5zsA2jMTxM8ZpiVBbNByg2GPGoU3E4FdgNgz
+	QLuC5fd5a3Nc5mUUEQ/bWlpOPzUN841Hl1hQsS4kf+4a0PwVYtCB1uiaKzG7lszPzOnUnf76oam
+	6argaoYNvIHCW8Ridcgnwh1N1KOHIxkEDc95phrE1uxP0epO2hWqcciQdwNjSLSF4WJhE2MCrT+
+	3mClOU1HjksYRmni+TGqou1ZPL6MVYQ2PJq+kw4YK7H7jiUGRT8AuQ+MWMUBJapo4IC6ACjP5Cj
+	BFcrAqAZdv0xid4l75maHtnojC8KU/Cga4oFDPWx7fZGnr0gwrc0239kBGqpCSyISq01eiINVaI
+	Snesx2z8+oq4oyA/LQYmazwXNM+NLCxNGJaF9yqwntB3aR3BIKFspxh9A1oQ2SV/NhG/ZnTRKiQ
+	pM393heEinohH41dGNxgV92s8xj4/y1b1bQ25qasTtUCP9zsE6jqn/MYf66KaPPZnu1sSXnmSvE
+	H
+X-Received: by 2002:a05:600c:8b63:b0:4bd:8449:7900 with SMTP id 5b1f17b1804b1-4bd8c4fbe29mr28732495e9.35.1797331425053;
+        Tue, 15 Dec 2026 02:43:45 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2810436f8f.15.2026.12.15.02.43.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:43:43 -0800 (PST)
+        Tue, 15 Dec 2026 02:43:44 -0800 (PST)
 From: MidG971 <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -92,10 +92,11 @@ Cc: tomeu@tomeuvizoso.net,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
+	Jiaxing Hu <gahing@gahingwoo.com>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
-Date: Tue, 15 Dec 2026 11:43:31 +0100
-Message-Id: <20261215104332.1959585-15-midgy971@gmail.com>
+Subject: [PATCH 15/15] accel: rocket: Return the error when a job of a submit fails
+Date: Tue, 15 Dec 2026 11:43:32 +0100
+Message-Id: <20261215104332.1959585-16-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
 References: <20261215104332.1959585-1-midgy971@gmail.com>
@@ -110,69 +111,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Midgy BALON <midgy971@gmail.com>
+From: Jiaxing Hu <gahing@gahingwoo.com>
 
-The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
-v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
-above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
-fetch the DTE, so the first translation faults (BUS_ERROR). Select
-32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
+rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+so a job that could not be set up (a bad BO handle, a BO on both the in
+and the out list, an allocation failure) was dropped while the ioctl
+reported success, and userspace read back buffers the NPU never wrote.
+Stop at the first job that fails and return its error. Jobs before it
+have been queued already, as before.
 
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/iommu/rockchip-iommu.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-index 1fa3110b1..c967d4b64 100644
---- a/drivers/iommu/rockchip-iommu.c
-+++ b/drivers/iommu/rockchip-iommu.c
-@@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 8c4d04880..40121f29e 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -719,8 +719,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
  	}
- };
  
-+static struct rk_iommu_ops iommu_data_ops_v2;
-+static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
-+
- static int rk_iommu_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -1233,6 +1236,13 @@ static int rk_iommu_probe(struct platform_device *pdev)
- 	iommu->num_mmu = 0;
  
- 	iommu->rk_ops = of_device_get_match_data(dev);
-+
-+	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
-+	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
-+	if (iommu->rk_ops == &iommu_data_ops_v2 &&
-+	    of_machine_is_compatible("rockchip,rk3568"))
-+		iommu->rk_ops = &iommu_data_ops_v2_rk3568;
-+
- 	if (!iommu->rk_ops)
- 		return -ENOENT;
+-	for (i = 0; i < args->job_count; i++)
+-		rocket_ioctl_submit_job(dev, file, &jobs[i]);
++	for (i = 0; i < args->job_count; i++) {
++		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
++		if (ret)
++			break;
++	}
  
-@@ -1370,6 +1380,21 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
- 	.gfp_flags = 0,
- };
- 
-+/*
-+ * RK3568 variant: the MMU page walkers are 32-bit AXI masters, so the
-+ * page table itself must live below 4 GiB.  On boards with more than
-+ * 4 GiB of RAM the generic v2 ops allocate the DTE above 4 GiB and the
-+ * walker cannot fetch it, so the first translation faults (BUS_ERROR at
-+ * the faulting IOVA).
-+ */
-+static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-+	.pt_address = &rk_dte_pt_address_v2,
-+	.mk_dtentries = &rk_mk_dte_v2,
-+	.mk_ptentries = &rk_mk_pte_v2,
-+	.dma_bit_mask = DMA_BIT_MASK(32),
-+	.gfp_flags = GFP_DMA32,
-+};
-+
- static const struct of_device_id rk_iommu_dt_ids[] = {
- 	{	.compatible = "rockchip,iommu",
- 		.data = &iommu_data_ops_v1,
+ exit:
+ 	kvfree(jobs);
 -- 
 2.39.5
 
