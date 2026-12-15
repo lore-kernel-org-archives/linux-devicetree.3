@@ -1,84 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336616;
-	b=JpaowBGiF/Oqg1xCjyM9/ctd1JmZkTge3TEK5Z+U0C9WjzmNOPs2BkVehyb1TeXyZJZJ
-	 ldYTi/H6hritPQ7AvKbzaP7Iwv/sm4TgsDdXzx/2g8eRcGuGFN0sLfSFuBw5S9H/Gloxv
-	 Ss1dGKLDthVikuiF23qUnIZ3O/NxEqs1hl2l5D/YwCvcWsyXGXLVo/9MamIBNwHNQpARj
-	 FEfGCP2p32ivddXgNbCHed9RvtZ8C8F3bVN/8A+QJQCG5EVN1JtBX19HhKm0P9LUpTCIp
-	 aQ+nNnNaJ/O8/RcmhCjBB8g0XP6s+fVkLe+lN7yFAH5povqrgXbwoiMmG8z+O2cnlJw==
+	t=1797336781;
+	b=CgXqiV9ejiRxes/pqeZqaNCXlA0r39fkeAyIXFbOSCLyKra0uXkG9Sqh5jSJNHoeMJjW
+	 XutU2UbtrYJFpq4H6Y2za7eRWtkOFt4kZkYUvbiYUKw7ar2JXQ2Wvx0FUYb5eoWYwJWzA
+	 jDmUzLUGPXozzBXxJre2m1wkSqsQVK9U8OWODWjyj3Q20lnqL7gqh78JTMLeVeu3+3QTO
+	 3GiBwDXp8TridCad9n9SzObPlh3SHwynX8gKX8JSH+6HUPrucw8eDycb5ww6EWXqLM7i9
+	 BJgXVgw/ifhYXXZHMMMzoqPz8ea5XmGABQhxcqPGKO3229oqbmblXrX8JhtL48baRVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-	b=n26EFmkPiYTOxMcdcdpZ/kY0D+2Q2C/S3PLxygMs9go6rod/Uej2I28NRifOOrFY0Ezm
-	 QMU6h2+vKv2MOT085xVhuquHnBss710nLGwJLNzmIQb8BMgPajnsnhS9ADY8gDOlS0Nn/
-	 egE7aDfZYQv8jS/GZpto2o9Uj8aOp/SH/W6CbUVLGRKncAzYACbuyXd+in8BzPEO0Aq04
-	 j//1xFAhxbLeDy3mD7rreAtzEVc1WvmysPyNAoPClGY0CrweWSlZrn4nXP4/SoJfDZwFF
-	 NPL+tncJG1sTXoqMUokOgwp6zrb+ZqMfteNOogEOinazIS7dGVAoYkuEh5R1Ik5IcVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336781;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=/9Xq78tuTEvFx+WgWKWdtx9otVKfSpOA40SE+eQ7dPs=;
+	b=aPXhUw9Kg4LjMOUJEHpgqyXStqw/FhjMzW/3lIvFoiDil30qkG+2qkEA+cEW0W/mY/N/
+	 y/iaKiCrc4uO8zPy4EsL6IuczqWaaezfttcce8JVoqJJX/o9FjLm4Qx+hwMDSIDG7tLIQ
+	 goY7ZgYuTJ4Qmv+yMB+oTz9USbWWuKlY5W5dNokTWyapuEqwxqQmFxR5r4+c3bVMIkoEQ
+	 ccSKdOERY3826wg5FrwW0caXNwwincCUjJXR+JfIX+jNgx/4xwpwCbneZ3DhnElZ46bcr
+	 /2LAv8IhtUp+VFn4i7URXvh4Ol4tKe8anQdwaGmcSUU2MnWQ7UfBeRYIKIZHm1lAl0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PEsPeqJq;
+	arc=none smtp.remote-ip=160.236.53.172
+Received: from mail-m16023653172.xmail.ntesmail.com (mail-m16023653172.xmail.ntesmail.com [160.236.53.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98364606A326
-	for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 12:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98364606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F042606A322;
+	Tue, 15 Dec 2026 12:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F042606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e3b22e971so437979f8f.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 04:10:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797336614; x=1797941414; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-        b=X3B+asiJLW25zdn7/DcB8vitxiPbIxyHp/Qo8eHBlxj3MFfG24WUc7OEu9qOW17mQT
-         NyckVVhZHK/9QfAXR7avUoKh9rWV8O8kKpZvE8FlPc7Nsql8TnvPa5H9QdmfybXEOyzS
-         kzF1WKt6cxTeAp9xQxMKWR++9FRVnotoPQbEQEDA86fH7XgwhD7jIXojno2XDZMLwF/s
-         htqLYds7swmYXr708kkrm+TLz50UWImiMdv+WvuWXaAult4UuxW/WKy0vvTUqeG9DZ4v
-         hSj1O1bjVtTWsU8ICJr+vkH3MOjX/cJ5Pe0qoDhYxGybpohu1YSTcYt2lj5A8RjugVHI
-         imcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336614; x=1797941414;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-        b=XFpSWcaiIy0b065sIna5hJHkkdAxpHnKfCQTrd3NSzFJ0x0ALjz3mUqhFMYdSl5vch
-         7wzdLFoKFppXjx8XbAnFF+hmCHKLqUmSZ++G+keFHZQu12tHa8+9nj2m7Squ5aK/NhX/
-         38zNilNMYCRTnH3APUEX+rdvKjqEOonMaFLv451cqDKaF6iiWsSCsTptnTSoJVVHIWe2
-         zufg8f/C+EIohgdLC2X3ArhQ7OWq+8paflS3nyTDu9AYbfZGjOczU3RLHQ3tlDAhI/ML
-         7CsScA6oDrDWkjK2N5oms7mvUYPbOaJFv8leWyhoHjRMQa0Wyaga8GqtO4f87/t62TAO
-         v5zg==
-X-Forwarded-Encrypted: i=1; AL+hErEsRS5fpeQzc7QE/9Hb2OszpVdoHZQgcFD4SkxdWftYn5HMar7tcg4MF8Gk1SVldrgaMp3aIBQ+sScH@vger.kernel.org
-X-Gm-Message-State: AB4q+uG18VR1LIN5wIxTlM4HPfJE7G0ePaL5LcmVF0P5cqPIrEPn1E67
-	Khwb8tbrtAZSs7zfrVSxyxdQNYGtafrPuGCjFNFlkoKO8GZKb2xaVzP/mGgoMZwyxA==
-X-Gm-Gg: AZFdTZf6K0nleteWIRIemZas6hbQnSXWebaazXkSzKRA2ntS1KqQdbcmORC2gxQ3rrK
-	3koyux4qh37+lsIZqkrbl7FQg+OJ0unhm0IZ31oWfrljqx2xcId3L1+h3P73juRGigev0XRyrCI
-	7bKobtePXdVTJvLRmD/iRIsCBfiRaOAH7e8MPzdhmDNKQK1U0pktlLQP0Ls6u/zUxYz5q9KFaWe
-	GIIMTGH+9txkNKGWJg8FCere6jmL/nyBMXnFunWPCHXuE3TdmYVNZW2V9R9xi1120UpvdKdEP9R
-	YcITjQaqVpXRPFp+G2SvoZDgsIEcEVBogCeOoflW0Yrlp1Xv+d1gIKq4ZbW9Zb+uaNdNjqGGu+W
-	PuCFdtmQ38N0sqb38o4dg/jRB84ayKaOV4LWa438ogYUIuOGvHpT2y5FTbtoQm38JlnQEurpKe9
-	eMhi1BhnuOGZmsDSAdqZBO5G3dGBauS+eaaigXCyIHLcjnCcl0PpUDiKa9wXRxJmf+sIzhLsyhF
-	p7fRQkMJIzbfOabsJDQ726jZmANHDyjpXP/TuGmK/BDR21nRg50UZZL0yihwP2LdC14TuZw9miA
-	gDXVhNjRFH43HHY93ZzFukZYEOQgi3kcgdQ=
-X-Received: by 2002:a05:6000:983:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4e924c51b2amr3746645f8f.11.1797336613620;
-        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9636ce9cbsm3041792f8f.11.2026.12.15.04.10.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=PEsPeqJq
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71031eb5f;
+	Tue, 15 Dec 2026 20:12:49 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v9 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller
+Date: Tue, 15 Dec 2026 20:12:31 +0800
+Message-Id: <20261215121235.3176738-2-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215121235.3176738-1-damon.ding@rock-chips.com>
+References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,175 +75,235 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 13:10:11 +0100
-Message-Id: <DNLANKE7UPIW.3CXCY57L3WKG4@9elements.com>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
- <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v2 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-umac-v2-3-a046cb62323c@9elements.com>
- <179729471997.3136.2198034614285024440@kernel.org>
-In-Reply-To: <179729471997.3136.2198034614285024440@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2799ea2dd03a8kunm1405f894429a47
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGhhJVh1ITkJMTU9OTUodSVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=PEsPeqJqP7ld+p+GSlEYIfHFnHKOXQCtHbwiZdCd6Glrvacyd9HmtzbFb6lUc8D0jbJ+IjC2A+JpXP/n93ZQpyjxPhufPh+UmaIZwgis49hoqJ6QbrAWrnwz9z1B3/6iAxFYyyrF3gLn+PBr6B5YgFMlSYqYlpmT+62Zltozx2A=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=/9Xq78tuTEvFx+WgWKWdtx9otVKfSpOA40SE+eQ7dPs=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issu=
-e(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The binding sets up a dependency between the two UMACs but
->   never documents it, and the schema cannot describe every board that=E2=
-=80=A6
->
-> --
->
-> dt-bindings: net: add HPE GXP UMAC Ethernet controller
->
-> This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
-> MDIO bus, which is the BMC NIC in HPE ProLiant Gen10 and Gen11 servers. O=
-ne
-> UMAC uses an external SGMII PHY through an internal SGMII PCS. The other
-> UMAC uses NC-SI.
->
->> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
-ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> new file mode 100644
->> index 0000000000000..9cde099faaea9
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> @@ -0,0 +1,156 @@
->
-> [ ... ]
->
->> +allOf:
->> +  - $ref: ethernet-controller.yaml#
->> +  - if:
->> +      required:
->> +        - use-ncsi
->> +    then:
->> +      properties:
->> +        phy-mode: false
->> +        phy-handle: false
->> +        pcs-handle: false
->> +    else:
->> +      required:
->> +        - phy-mode
->> +        - phy-handle
->> +        - pcs-handle
->
-> [ ... ]
->
->> +  resets:
->> +    maxItems: 1
->> +    description:
->> +      Reset line of the UMAC block. The line also includes UMAC's MDIO =
-controller.
->
-> [Severity: Medium]
-> Can this schema describe every board that the PCS layout in the example
-> implies?
->
-> In the example, the PHY-attached UMAC points at a PCS on the NC-SI UMAC's
-> MDIO bus:
->
->     ethernet@c0004000 {
->         resets =3D <&gxp_rst 2>;
->         pcs-handle =3D <&int_pcs0>;
->         ...
->     ethernet@c0005000 {
->         resets =3D <&gxp_rst 7>;
->         use-ncsi;
->         mdio {
->             int_pcs0: ethernet-pcs@0 {
->
-> The then branch sets pcs-handle: false, so the second UMAC never uses tha=
-t
-> PCS itself. It hosts the PCS MDIO bus for the first UMAC.
->
-> The if/else only allows two shapes. A UMAC either has use-ncsi, or it has
-> phy-mode, phy-handle and pcs-handle. How would a board without NC-SI wiri=
-ng
-> describe the second UMAC?
+The Rockchip RK3576 SoC has a newer PWM controller IP revision than
+previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
+several new features, and consequently differs in its bindings.
 
-Hypothetical question, there are no boards that use GXP SoCs with PHY
-UMAC only.
+The PWMv4 hardware is a multi-function block: PWM generation, capture
+and other functions share the same register range, clocks and
+interrupt. Model the shared resources in the controller node; only one
+function may be active per channel at a time, selected by the
+"rockchip,pwm-mode" property.
 
->
-> The use-ncsi description says the property must not be set in that case.
-> So the node would have to be disabled, or it would need placeholder
-> phy-handle and pcs-handle values.
->
-> If the node is disabled, its MDIO bus is never registered. Then
-> umac_setup_phy() in the driver added later in this series ("net: ethernet=
-:
-> add HPE GXP UMAC driver") would defer forever on the first UMAC:
->
-> 	umac->pcs_phy =3D of_mdio_find_device(pcs_np);
-> 	of_node_put(pcs_np);
-> 	if (!umac->pcs_phy)
-> 		return -EPROBE_DEFER;
->
-> Could the binding allow a UMAC that only hosts the MDIO bus, or describe
-> the PCS in some other way?
->
-> On resets, the description says the reset line also covers the MDIO
-> controller. If so, the first UMAC's PCS access depends on gxp_rst 7. With
-> maxItems: 1, the first UMAC has no way to reference that line.
->
-> The driver asserts that line for 10-20ms in umac_drop_tx(). It is called
-> from the NC-SI UMAC's open-failure, stop and TX-timeout paths:
->
-> 	mutex_lock(&umac->reset_lock);
-> 	ret =3D reset_control_assert(umac->rst);
-> 	if (!ret) {
-> 		usleep_range(10000, 20000);
-> 		ret =3D reset_control_deassert(umac->rst);
-> 	}
-> 	mutex_unlock(&umac->reset_lock);
->
-> So "ip link set <ncsi-if> down" would reset the MDIO controller that the
-> other netdev uses to reach its PCS. Should the binding document this rese=
-t
-> coupling? It also doesn't say whether this reset clears the PCS registers=
-.
->
-> The ethernet-pcs pattern is also accepted under either UMAC's mdio node, =
-so
-> a DT that puts the PCS under the wrong bus still passes validation. Which
-> bus actually reaches the PCS blocks? And how do PCS addresses 0 and 1 map
-> to the UMAC instances? Nothing in the example references ethernet-pcs@1.
->
-> The commit message only says:
->
->     The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
->     accessed through a Clause 22 register on a UMAC MDIO bus.
->
-> Could it say that this bus belongs to the other controller, and that the
-> two controllers' resets are coupled?
+The controller can use the "pwm", "osc" or "rc" clock as its working
+clock. And the interrupt is used to signal events of the individual
+functions, such as the end of a capture.
 
-It follows from what I wrote in the cover letter. I can mention it explicit=
-ly
-in the commit message though.
+Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
+takes over maintainership of the existing pwm-rockchip driver and its
+binding.
 
->
-> The binding file is not changed by any later patch in the series.
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
+---
+
+Changes in v9:
+- Align the "#pwm-cells" description with the schema: the property is
+  required for the PWM function but not forbidden for the other modes.
+  (Sashiko)
+
+Changes in v8:
+- Simplify the "#pwm-cells" constraint to require it only when the
+  "rockchip,pwm-mode" property is absent or "pwm", instead of
+  forbidding it for the other modes. (Rob)
+- Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
+  (Sashiko)
+
+Changes in v7:
+- Drop the function child nodes and add "rockchip,pwm-mode" to select
+  the channel function out of the six hardware functions (default PWM
+  generation). "#pwm-cells" is tied to the PWM mode in the schema.
+- Drop the now unnecessary #address-cells and #size-cells properties.
+  (Sashiko)
+- Describe the hardware only and reference pinctrl-consumer.yaml, as
+  the channel node carries the pinctrl of the active function.
+  (Sashiko)
+- Move rockchip,clk-src after the standard properties. (Sashiko)
+- Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
+  remaining files to it together with the patches introducing them.
+  (Sashiko)
+- Drop Nicolas from the maintainers of the new binding and the
+  MAINTAINERS entry; he is welcome to be added back if he wants to
+  continue maintaining Rockchip PWM.
+
+Changes in v6:
+- Model the PWMv4 block as a multi-function controller node with
+  function child nodes instead of a single PWM controller node.
+- Add child bindings for the PWM generation and capture functions.
+- Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
+  "ROCKCHIP PWM".
+- Describe the clocks as controller working clocks, and select the
+  source statically via "rockchip,clk-src".
+- Drop the Reviewed-by tags, as the binding was substantially reworked.
+---
+ .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 ++++++++++++++++++
+ MAINTAINERS                                   |  10 ++
+ 2 files changed, 131 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+
+diff --git a/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+new file mode 100644
+index 000000000000..559cedbd884e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+@@ -0,0 +1,121 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Rockchip PWMv4 controller
++
++maintainers:
++  - Damon Ding <damon.ding@rock-chips.com>
++
++description: |
++  The Rockchip PWMv4 controller is a multi-function hardware block found on
++  several Rockchip SoCs, such as the RK3576. It supports generating PWM
++  signals, capturing PWM signals and several other functions that share the
++  same register range, clocks and interrupt.
++
++  The node describes the shared resources of a single channel. Only one
++  function may be enabled per channel at a time. The function is selected
++  with the "rockchip,pwm-mode" property, which defaults to PWM generation.
++
++  The controller can use the "pwm", "osc" or "rc" clock as its working clock.
++  The interrupt is used to signal events of the individual functions, such
++  as the end of a capture.
++
++properties:
++  compatible:
++    const: rockchip,rk3576-pwm
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    items:
++      - description: Working clock of the controller, from a configurable PLL.
++      - description: APB bus clock used for register accesses.
++      - description: 24 MHz crystal oscillator clock, fixed alternative source.
++      - description: 400 kHz RC oscillator clock, fixed alternative source.
++
++  clock-names:
++    items:
++      - const: pwm
++      - const: pclk
++      - const: osc
++      - const: rc
++
++  interrupts:
++    maxItems: 1
++    description: Used by the individual functions to signal events.
++
++  "#pwm-cells":
++    const: 3
++    description:
++      Makes the channel a PWM provider for consumers to reference. It is
++      required when the channel generates PWM output, which is the default
++      function.
++
++  rockchip,clk-src:
++    description: |
++      Select the clock source of the PWM controller. The "pwm" clock comes
++      from the CRU, "osc" is the 24 MHz oscillator, and "rc" is the internal
++      RC oscillator.
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, osc, rc]
++    default: pwm
++
++  rockchip,pwm-mode:
++    description: |
++      Select the function of the channel:
++      - "pwm": PWM signal generation (default)
++      - "capture": measure the durations of high/low levels of an input signal
++      - "freq-meter": measure the frequency of an input signal
++      - "ab-counter": count edges of A/B phase signals
++      - "ir-tx": infrared transmit
++      - "ir-rx": infrared receive
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [pwm, capture, freq-meter, ab-counter, ir-tx, ir-rx]
++    default: pwm
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - interrupts
++
++allOf:
++  - $ref: /schemas/pinctrl/pinctrl-consumer.yaml#
++  - if:
++      properties:
++        rockchip,pwm-mode:
++          const: pwm
++    then:
++      required:
++        - "#pwm-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/rockchip,rk3576-cru.h>
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        pwm@2add0000 {
++            compatible = "rockchip,rk3576-pwm";
++            reg = <0x0 0x2add0000 0x0 0x1000>;
++            clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
++                     <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
++            clock-names = "pwm", "pclk", "osc", "rc";
++            interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
++            #pwm-cells = <3>;
++            pinctrl-0 = <&pwm1m0_ch0>;
++            pinctrl-names = "default";
++        };
++    };
++
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..48c06a37069a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24349,6 +24349,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-rkisp1.rst
+ F:	drivers/media/platform/rockchip/rkisp1
+ F:	include/uapi/linux/rkisp1-config.h
+ 
++ROCKCHIP PWM
++M:	Damon Ding <damon.ding@rock-chips.com>
++L:	linux-rockchip@lists.infradead.org
++L:	linux-pwm@vger.kernel.org
++L:	linux-iio@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
++F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
++F:	drivers/pwm/pwm-rockchip.c
++
+ ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+ M:	Aurelien Jarno <aurelien@aurel32.net>
+-- 
+2.34.1
 
