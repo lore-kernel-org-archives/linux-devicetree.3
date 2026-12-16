@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411236;
-	b=wXsZrCNmGxvvMUjHMReGtajcyVOMp3vfKHobIqmaNcccfdqeHzrddvm+RY9TEhp+G4iJ
-	 29OFXU8SwtHFtkhJ7m3n5YM9S9d34ZeBbAACUMSIAWDyux3+xeot8n868JDovtWySmWur
-	 RlcdBs154O6A+u61D/mJ+brFI4fAyZeinEhCgQwV28smyUsc2YPB40cRwdV/sp8gMf29u
-	 Lom0SSMs/BsEHIOB1z9jRxK1eC3P4WanKXFJNK6/2M0aVKVpfiqFWPsKlEqqjqfBpoD9s
-	 12M2yf3vqVuAk6HWvnYXrEBcsPVcYq5ui82AE1N3dlGE+YxD1WVUK1VmFcBWNRKb95Q==
+	t=1797411243;
+	b=mllT2s6fddgfwJkNUqaP38yd66vH94azPz+aLq7UjKD55f/MpUQzWADaEsb5rNXurQ/i
+	 9+X3DEVULwWkvZPhnh/vHzyZAQ2VVrcTzMTaJCO34gJxCQpoBbIy2mYjkeSTWgwTpxeSv
+	 grmFhdl+FYZ0wqzNq2k7ujuMgH1GaB2QeLmAZn635BC+mhQMgIyCR55Cvf/9Mn9a+ko39
+	 7OXSTuC9b8Nci79i54E5KIsEGmKx9EMk1jaLddtBRpLk2M3t2AQFG5724V8PRFD3JMr7Q
+	 dEJ4VcwE0XekR4QMwWyNwTuK1NuUzbmKJIJOLPm30qgkw+y6uzr53wfC4+jMKtUiHKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411236;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
-	b=Y9ctdmwjDs0zVyJ6y63R2RZbko/Y1itNV1K549Y03XWLeT5R8eboPvdiknvv1jpCpbxh
-	 juA5Uyz7pEcT7xCbpxrcQENGK/2pKHcLxMrStOq7xgHO0znMuehxz0OgIpn8Ug6y/SI0z
-	 y2A8FTee5QaouFoTqh7iASGT7/6a6j1+dh5jvGrtZVM2ukSmveEk7Wppy5YBJ/QrilQEI
-	 urkVnqRPSrEx7kcm3K2sHrqih5/b1EGH1HzOQS00Zg0eW5qlvyPssaHy4Oq4WU5oBYbxT
-	 9znD5RUOnPhcAP3mfEcM6fVCylStrCq5ybtqsATcjd/P8cdDCkm2dmXnsJ2TxkpB/oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411243;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=SutYobSCtq46d5K8EkV4HBLhUepdj8gO/YtdLfTgqfM=;
+	b=sE+I4HirWYpXM+ojqy/yIfpD3ZABaWNT6rLcjbbL25XvXftUVOW0+raNsXJ1kDZ0oPRJ
+	 NGbiaL4+ChBXuToQ9pBWsRZnEYopyvn7GeUiRgL03TUnioBam3OtaGiqWjkmdEjWoIn8w
+	 9U1jNljAbVJo76oBOCw936SGvyXzZfBMTe4/w0sDWKXhoPjzTqmiNNZBOYDupGWuvnUae
+	 1wtNb39QaI03a1k+ySCyYMVspA3Nb7hkXhlW4g6qLUGaKVyUPlhLL0ofYLdNLfBdytmMN
+	 P8MdKbVOB0hV8BD2eNN0J2jzVJAUB9QH44ZvGsOPC5M5Dp3ftTheZ24W1JeNm5cID7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=jhkEoHlM;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QDG6ZOwi;
+	arc=none smtp.remote-ip=54.240.11.30
+Received: from a11-30.smtp-out.amazonses.com (a11-30.smtp-out.amazonses.com [54.240.11.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC09606A31F;
-	Wed, 16 Dec 2026 08:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C7D606A31F;
+	Wed, 16 Dec 2026 08:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E981F00936;
-	Wed, 16 Dec 2026 08:53:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411236;
-	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k3VcR54AJ/rUNwD7U0ZNYIkW3UR3eVqZs7Nazr8YzzvNnrII1Co5We66Zq+oXsNUR
-	 28OTnKEphfwyzLwpT9KNP9q4unF7rAVbO8hEYBUUGJRy16pdY1ShYZkgPOIr9/vBXl
-	 y7Axbh2vj04rKGA5NgXixzzNGRqo1fh1GVDNKlxksjEG6K4ZJDTr6Imj5yUQ8ZzDXC
-	 SOKWyMyYfIpBnAqeCC407yqqgm59HILi26AlJU43le4Q1LXrK6fC7BDcZJ+3Dmim8p
-	 5mmsBqenCPHfD5ql3aW8ma2GgD2jmCI2KDZY541iHcs6F5LFXgYmSV8uUpVrdsRtor
-	 TugFMJSrUNjzQ==
-Message-ID: <sashiko-outbox-272574@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/6] backlight: add VIEWE 7KF82 I2C backlight driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Hefei <3066883572@qq.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
-References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
- <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=jhkEoHlM;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=QDG6ZOwi
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797411241;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=G/Sn3B+NPaUiQZeXzYx/N9kma32dwQPV/xwJuxU9ugc=;
+	b=jhkEoHlMGvFp1slXO5+s692EhMLo7KLyf/jRNxTdqMQZtJGE4U8AdL627dogISjo
+	o9VWtzpf75BeNbdfucfRNhvaISVjH7YaQCBXGMVr/pQDNbh+dPs8fxY2uhF3aL34nw9
+	nSlQEkPCAQJ/Q0CEAT/P/OI6vAC7QGx0OdXnelOQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797411241;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=G/Sn3B+NPaUiQZeXzYx/N9kma32dwQPV/xwJuxU9ugc=;
+	b=QDG6ZOwifx40GeA0QEB51cNjdsggGO0FJ/+AKQOrZ5y96ukBHw1Ig60DPtcIklg0
+	TWfl1uL0ldY40Y/NUAZTJUlqyLvAWMMAVy5wweVTOFXfIY8FC6N1sam0epD48wJyRVp
+	3tzsEisNrkjOdm9iAuzIuW6f3dN/UUaizY6s4R+Q=
+In-Reply-To:
+ <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+References:
+ <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Arthur Saylor <me@asailor.org>
+To: heiko@sntech.de, devicetree@vger.kernel.org
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	shawn.lin@rock-chips.com, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a27e0efdd3-0af7a4ce-fcf9-4c1d-b38b-863add0dfdd3-000000@email.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 08:54:01 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,105 +72,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:53:51 +0000
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.16-54.240.11.30
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] backlight: viewe_bl_i2c does not disable backlight on driver
-  unbind
-- [Low] backlight: viewe_bl_probe() registers device before initial I2C
-  write
-- [Low] backlight: viewe_bl_probe() omits i2c_check_functionality()
-  check
---
+Register the vendor prefix used by the NLnet XiGuaPi V3 board.
 
-commit dfd2939fd56a39bce154cdaa40037889a1e07002
-Author: Hefei <3066883572@qq.com>
-
-backlight: add VIEWE 7KF82 I2C backlight driver
-
-This commit adds an I2C backlight driver for the VIEWE 7KF82 DSI module,
-writing brightness values 0..255 to register 0x86 of the panel MCU at
-address 0x45.
-
-> diff --git a/drivers/video/backlight/viewe_bl_i2c.c b/drivers/video/backl=
-ight/viewe_bl_i2c.c
-> new file mode 100644
-> index 0000000000000..bef7ab3e0415d
-> --- /dev/null
-> +++ b/drivers/video/backlight/viewe_bl_i2c.c
-> @@ -0,0 +1,83 @@
-
-[ ... ]
-
-> +static int viewe_bl_probe(struct i2c_client *client)
-> +{
-> +	struct backlight_properties props =3D {
-> +		.type =3D BACKLIGHT_RAW,
-> +		.max_brightness =3D VIEWE_BL_MAX,
-> +	};
-> +	struct backlight_device *bd;
-> +	u32 brightness =3D VIEWE_BL_DEFAULT;
-> +	int error;
-
-[Severity: Low]
-Should viewe_bl_probe() check i2c_check_functionality(client->adapter,
-I2C_FUNC_SMBUS_WRITE_BYTE_DATA) and return -EOPNOTSUPP before registering
-the backlight?
-
-__i2c_smbus_xfer() does not check adapter->algo->functionality(), so on an
-adapter without SMBus write-byte-data support this registers the backlight
-device and sends an unsupported transfer (such as a block-data write on
-i2c-amd-asf-plat) instead of failing early.
-
-[ ... ]
-
-> +	bd =3D devm_backlight_device_register(&client->dev,
-> +					    dev_name(&client->dev),
-> +					    &client->dev, client,
-> +					    &viewe_bl_ops, &props);
-> +	if (IS_ERR(bd))
-> +		return PTR_ERR(bd);
-> +
-> +	error =3D backlight_update_status(bd);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can registering the backlight device before the initial I2C write leave a
-consumer holding a dead backlight_device?
-
-devm_backlight_device_register() publishes bd on backlight_class and sysfs
-before backlight_update_status() tests the MCU.  If a consumer looks up bd
-while the I2C write is in flight and that write fails, devm unregisters bd
-and clears bd->ops to NULL, so later updates fail with -ENOENT.
-
-Writing the initial brightness via i2c_smbus_write_byte_data() before
-devm_backlight_device_register() would avoid both this window and sysfs
-churn on probe failure.
-
-[ ... ]
-
-> +static struct i2c_driver viewe_bl_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "viewe_bl_i2c",
-> +		.of_match_table =3D viewe_bl_of_match,
-> +	},
-> +	.probe =3D viewe_bl_probe,
-> +	.id_table =3D viewe_bl_id,
-> +};
-
-[Severity: Medium]
-Does unbinding or unloading viewe_bl_i2c leave the panel backlight stuck on?
-
-viewe_bl_probe() turns the backlight on via backlight_update_status(), but
-viewe_bl_driver has no .remove callback or devm cleanup action.  On unbind,
-backlight_device_unregister() clears bd->ops without disabling the hardware,
-leaving the panel illuminated at its last brightness level.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9D9FD0E629E=
-BB713B56F5CE163C12AFFDB05@qq.com?part=3D6
+Signed-off-by: Arthur Saylor <me@asailor.org>
+---
+diff --git =
+a/Documentation/devicetree/bindings/vendor-prefixes.yaml =
+b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06..de58f84 100644
+--- a/Documentation/devicetree/bindings/vendo=
+r-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.=
+yaml
+@@ -1214,6 +1214,8 @@ patternProperties:
+     description: Nippon =
+Ceramic Co., Ltd.
+   "^nintendo,.*":
+     description: Nintendo
++  "^nlnet,.*":
++    description: NLnet
+   "^nlt,.*":
+     description: NLT Technologies, Ltd.
+   "^nokia,.*":
