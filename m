@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441233;
-	b=NA7vHmuShieEafm2pvZsuNc0tqVFHE22eF9EfsqqLTEsk19n5MgD684UL8KKHj7L3ApU
-	 Fz6u+hXmIsO3SbtSGLGopwWWNdu/el0lMgYLmjpvenHTDH0gwd0Qbm+58Z5MQ2d6sQz3f
-	 pPKnFl4ymCbcfEGKmlY/tCAwfh1HCxK2EsdFPG0MwNC2Xd+DlbctojRec3hELvYILZXZg
-	 xZRx2h1EyRM15cF3fwHndlTVDBDXZ8azdOYU+29l3i1hHuox5QVkqCNaLSR7v6bb1bVpt
-	 RVt6VWX1Ck9Li6JeZGlQBGJYNO0EpILqE5/20VxCRo5cwZq4vAdNnza0yaJPN+wAe2g==
+	t=1797442638;
+	b=VYViB2OEbsvmOmd4cemP623U+xKHAvD+cThtMDvcPHLONwXtgQLllxVAi2dOBY7SjqPE
+	 P9YOsmMgrAJqFX5wWAmrm/ZrqLtx2tfLrWnoJqu5zOundJIZq0IwZzNFSZyr8DIloXbqH
+	 vExrgYu5D5U+FAzH1oaW1mUyvP6UHR1GWeqMDK1JPHeh4dhE9/qoRW7J8ubFkV8uu3wOJ
+	 4Ya5cBqW4MAzkZ5szz8i8cVHUBUTjqmRD8c+rEQTUX9iHZ6xbfiIVP16XWNJa8jfF8EWE
+	 r2ka4k/9GH8+VZwzyzEP+89aXtn8VOX1kwkM5OaoeHTW5M43Gc2/QwsJKxXndpu/KMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441233;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IoTqT6PpEbFg0s3gN9smpgB1hYKTJCIpk6gvQXvoNUM=;
-	b=YkdmMBxWnalRC2tUaUdAdZt7kpYCbS9KJx7JadVSuHkl+C2pdu8PAYIhvxmNqoqoDFK6
-	 cfatR5OjKhOYbzvZuqFjRdZowJ5vr9m2RGywKX28RrD3H2nRMBi+byYLT4tnkxuqOqOsr
-	 ul8q7Q256jlJ5sSxQNONMBr+gUz2xGtXyH465RbluZZBgUfwNXSQfqHMq04xlHnFz3z10
-	 eska4qoFDF5HNjFh434cJoRziqZKBmjqNX1OqEs1EzcX1/2lEHrRqmX8SgI/NL4DLH4HE
-	 nf+bVYkaaMkNVjdsyAmG6W/FjMnS3praKeMGqdecSc0JeWZX9hfJrPifp00awWtgPmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442638;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Ws2qcfpaB3mRgf8hvwtTjAt4gFAgDyYUdcRuUjAk/L8=;
+	b=ermR8a4kjalbcRoib4sVimaN337NGZsF9QorXOn8qOdf6rjdOS1OSpNeZ6HqSDa9Qep5
+	 fOks1Y6ZUyb8nj6ZJzfWeiYTc9zfdLPgAbjGYG/RW1u8KJmudBvgPNP3vnLobHbb1fbiD
+	 L9uR3lko4FBv6vT2xRKlM769OUnZzI97MTpw7CMLqsEZ95raqQmAVKMH980uCs7dMEHeV
+	 sIAP4YNvAL7GnFNYwfcquLYgNhqatDZ7N9Hakn9jTwlZVgIVPbCIyiQfyxCzZhYVLYod+
+	 8mZaH4Xk/pX06Bq6U9M9fQboyL0l0ZTbZxXhmUgjRpWMNg91owkw+tOs7MauCdzjd8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjVbjSMP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yf++J/BE";
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75291606A32F;
-	Wed, 16 Dec 2026 17:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753D5606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753D5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjVbjSMP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3D81F01562;
-	Wed, 16 Dec 2026 17:13:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441233;
-	bh=IoTqT6PpEbFg0s3gN9smpgB1hYKTJCIpk6gvQXvoNUM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IjVbjSMPFFolDvvzC9c/iywh4kv2GFsAMdZVXTi+HGZFtJ6SK5HxdaqXsgox2AIzf
-	 IWJNc3QLDprDX0/McSXB05WSt4Nkn2nBvxW4vlhyYUm9WjNecqjix+yHWXRXzIo06R
-	 WJBGxsV/iF3+M9464GOCuUcaV+YUyhBwn39abcGj5V4NMQFE3lybgFksFKFtjAz2qJ
-	 IjRMsEM0jYT7PX+j1dydFtFf1d6Z7AMtib4Qa/1e8Cd3PzynEDfS3DFkpKknp06Hju
-	 ItHZzFPpRTX9EwvEgZoUtHfMg7QU1hisvEpZ+c2W2o2pTrVvExIDDNpK1slqw8zYpZ
-	 Xp4d71cb3YQNg==
-Message-ID: <sashiko-outbox-273581@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
- requested
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ze Huang" <huang.ze@linux.dev>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yf++J/BE
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so5599508eec.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:37:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797442638; x=1798047438; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ws2qcfpaB3mRgf8hvwtTjAt4gFAgDyYUdcRuUjAk/L8=;
+        b=yf++J/BEc8RImIDGKBWIHMtF+zJH6DuZQyXMvNZ6a51xmNy6ltM9MjCvtbonyHWrOk
+         Qy5BkXUbT/LU77U6W75tzO4+oGUFe6wAH4LcNWn5VXAilpEI+Rrb5paVGd6CEFtcBOz9
+         4yFAquFQbBfUHzGgZdQLh0IO8QxsQSfzrlMXUCqTXxwWV6JLIH2iyfw+reo5CsfUKahD
+         a+bVtme/1pWV53jUHRT+MVmEAMei0O1yuKsqraO3vTA9Hwsm9l3ZIN/fCCFa9IXyxzEU
+         snnV1anU4nOR9U/Efl9H7BgfjvnjasL68RVIZrMR8RgVA/1JS5WCIedNQ8OD+OCU9lHv
+         Nj1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797442638; x=1798047438;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Ws2qcfpaB3mRgf8hvwtTjAt4gFAgDyYUdcRuUjAk/L8=;
+        b=sL+UDXT3IAww3OqpR9xTq6T3DEfe284+5pz6uNJvvc5yib1UZgCbJahJkD+jl1Laix
+         sHq01VMci9xj2Ubu5tw/JSLOOSKXvOkYPTVEx61NBOgJfslDdGvNzipQmsqG3oxye6rx
+         zba0Y6iLx4bBvJ2JrcWFN4ZQdM0yXo/VTYPA8g3t6fbHFHwUlhiI8yh7I1kS2l3CWz5A
+         fZ6xNHpFOzQmGqKk0ITsOru69HBcxNELlj006wtFXkiRoq21wcj9ErGFNg84jSkr7OKO
+         UaI5ob6dr783ve/Fq48EZEOuZnvfHh30egstWfL+Rv3RFpHcwaYLmYuBNmyUum+UGQ1h
+         EL9w==
+X-Forwarded-Encrypted: i=1; AL+hErE6/h26pHzwKQ8WajxgH/nEZrQKwdbcfUz0apHeH33AN51OawIbsq9WZdEPgmujyVCDqsItF/k/xKt6@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbsP0cW7z0pojm/dSYU11AYqu75NcpJdnkwz7PTUsctbi6UTiS
+	XnxJJwbj8yOBEVlGmGF/pKfTuT9LyQ6uJYDN31dwMfj60gwWc7z/3uzD
+X-Gm-Gg: AZFdTZcEMmO7HLRhqz1XXXHv3Qif61A/hQAq1vf7HEfko0ZmTDrENhoP61ZNo6m1HIw
+	jgsTkQexuSBbRw9EpzwP879BOetzAXgUW8NxN4ub/cntW96zSLkyyU68C0EwTbhPnK+0r3dVs1A
+	vBSwNp+AnEYrGfyoGTgasnIaYBNWIqLCVjOQUpQAanfxGRRnSP4Nujy8jKr2UFInApoDNhA/YoF
+	W8l7xxLJSZ843ZUBbmZzscoIWVEMKuajAKCDR/zDMcDSG4ORzdzpI3Wd2d7mWCY0xxIOoIq/zi2
+	cYfel7xci30hy2tkITYyBrVhIdbpCms3ojDUSWwc21/q8y2eOow5Rcu1SvBLN6pmOS22hoxsKXR
+	QLh098U3DLZogigBkMD/dPf0q7SlRkEQ6nlJULfX80iS/GAt2vZbsU0jeXJ46oYe2NRcrDSlpXq
+	TCn8qRJgULRnf+hItpHkiO/BRWlbTscKlfbgF1VHn2EopxUt5u7/k92tjdJuDfL+lW3evBBu5bS
+	Cu0Uh9Lllex7y5Cya2O+8MxrQzo5DhChBrgSjJIpKXiUxAhYHXZL2IasbAg+Z+ZitSi3OoyvY3i
+	1ZnyKhiyAXGKhOT3c5zpFB9Ar83CbX355QGHO/Gpkip/PP6bSOmt4yPjupDD1jVZ9lODRC9959m
+	5MUOz8OdP1f4+CV/ApK1/LOqaFTme7q7v5pkmUcB/7ebrC31rSG0=
+X-Received: by 2002:a05:7300:f691:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38a577d55a8mr3638560eec.26.1797442637450;
+        Wed, 16 Dec 2026 09:37:17 -0800 (PST)
+Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm14442128eec.27.2026.12.16.09.37.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:37:17 -0800 (PST)
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Date: Thu, 17 Dec 2026 02:37:14 +0900
+Subject: [PATCH] dt-bindings: display: bridge: adi,adv7511: Fix DDR input
+ clock value
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,107 +93,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:13:52 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-adv7511-ddr-v1-1-3ba99e0a677f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Nz3cSUMnNTQ0PdlJQiXSOLlJQ040QTS/NUMyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgBqvwtTbwAAAA==
+X-Change-ID: 20261217-adv7511-ddr-28ddf3a497e6
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ Minase Ray <nemu1.2500.o.o@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442634; l=1647;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=+8SjbHFkD96tjSf8dnRmVtBQxGITvhaMbl4XJNZN12o=;
+ b=iE4g0ZLRLgxApMLz7BWmGLbwZN9BmeSHx2udOK8MV4VjdLik/ZBvFXQ6Xgs4qqAZXzsIGoRw1
+ fjYgBovPkfZCbdTAtiDQvX4Tlvqr45ufaOVu8ZqAgTLmS2szixrtYpW
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] pinctrl: k230: k230_pinconf_set_param() returns -EINVAL in
-  default case
-- [Medium] pinctrl: k230: non-atomic RMW in k230_pinconf_set_param()
-  races GPIO req
-- [Low] pinctrl: k230: unsynchronized k230_pins[].drv_data writes across
-  paths
---
+The text binding listed "1x", "2x" and "ddr" as the values of
+adi,input-clock. The conversion to YAML turned "ddr" into "dd". The
+driver only accepts "ddr", so a devicetree that follows the schema makes
+the probe fail with -EINVAL, and a working one is reported as invalid.
 
-commit 6e0692d8a05e2db8a3704b0fc70777a0a79f7da7
-Author: Ze Huang <huang.ze@linux.dev>
+Use "ddr" again. No devicetree in the kernel uses this value.
 
-pinctrl: k230: Select GPIO mode when a line is requested
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Tested with dt_binding_check, not on
+hardware.
 
-This commit adds gpio_request_enable and function_is_gpio callbacks to the
-K230 pinctrl driver so gpiolib requests select mux 0 with input and output
-buffers enabled, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+Fixes: cfe34bb7a770 ("dt-bindings: drm: bridge: adi,adv7511.txt: convert to yaml")
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+---
+ Documentation/devicetree/bindings/display/bridge/adi,adv7511.yaml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k23=
-0.c
-> index 668bb3c4dfbdb..48e9fab6a8d7f 100644
-> --- a/drivers/pinctrl/pinctrl-k230.c
-> +++ b/drivers/pinctrl/pinctrl-k230.c
+diff --git a/Documentation/devicetree/bindings/display/bridge/adi,adv7511.yaml b/Documentation/devicetree/bindings/display/bridge/adi,adv7511.yaml
+index d29a0d061..a4e5912a0 100644
+--- a/Documentation/devicetree/bindings/display/bridge/adi,adv7511.yaml
++++ b/Documentation/devicetree/bindings/display/bridge/adi,adv7511.yaml
+@@ -88,8 +88,8 @@ properties:
+       Input clock type.
+         "1x": one clock cycle per pixel
+         "2x": two clock cycles per pixel
+-        "dd": one clock cycle per pixel, data driven on both edges
+-    enum: [ 1x, 2x, dd ]
++        "ddr": one clock cycle per pixel, data driven on both edges
++    enum: [ 1x, 2x, ddr ]
+ 
+   adi,clock-delay:
+     description:
 
-[ ... ]
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261217-adv7511-ddr-28ddf3a497e6
 
-> @@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev =
-*pctldev, unsigned int pin,
->  		else
->  			val &=3D ~K230_PC_SL;
->  		break;
-> +	case PIN_CONFIG_PERSIST_STATE:
-> +		return -ENOTSUPP;
->  	default:
->  		return -EINVAL;
->  	}
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
 
-[Severity: Medium]
-Should the default branch return -ENOTSUPP instead of special-casing only
-PIN_CONFIG_PERSIST_STATE?
-
-gpio-dwapb forwards configs through gpiochip_generic_config() into
-k230_pinconf_set_param().  gpiolib helpers like
-gpio_set_config_with_argument_optional() check for -ENOTSUPP to fall back or
-ignore unsupported configs, so returning -EINVAL breaks those paths.
-
-[ ... ]
-
-> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
-> +				    struct pinctrl_gpio_range *range,
-> +				    unsigned int pin)
-> +{
-> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
-> +	int ret;
-> +
-> +	/* Select GPIO and let the GPIO controller drive direction. */
-> +	ret =3D regmap_update_bits(info->regmap_base, pin * 4,
-> +				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
-> +				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
-> +				 K230_PC_IE | K230_PC_OE);
-
-[Severity: Medium]
-Can a concurrent k230_pinconf_set_param() overwrite the K230_PC_SEL,
-K230_PC_IE, and K230_PC_OE bits set here?
-
-With k230_function_is_gpio(), a GPIO-muxed pin can be requested via gpiolib
-while pinctrl_select_state() configures it.  pinconf_apply_setting() runs
-without pctldev->mutex, and k230_pinconf_set_param() does a separate
-regmap_read() and regmap_write():
-
-CPU0                                  CPU1
-pinctrl_select_state()
-  ...
-  k230_pinconf_set_param()
-    regmap_read(..., &val)
-                                      pinctrl_gpio_request()
-                                        k230_gpio_request_enable()
-                                          regmap_update_bits(...)
-    regmap_write(..., val)            <-- clobbers SEL/IE/OE
-
-That leaves the GPIO pin misconfigured.  Converting
-k230_pinconf_set_param() to regmap_update_bits() closes the window.
-
-> +	if (!ret)
-> +		k230_pins[pin].drv_data =3D NULL;
-
-[Severity: Low]
-Is this write to k230_pins[pin].drv_data racing with k230_set_mux()?
-
-k230_gpio_request_enable() holds pctldev->mutex, whereas
-pinctrl_commit_state() -> pinmux_enable_setting() calls k230_set_mux()
-without it.  With k230_function_is_gpio(), both paths can run concurrently
-on the same GPIO-muxed pin.
-
-The unsynchronized writes to k230_pins[pin].drv_data race with each other
-and with the plain read in k230_pinctrl_pin_dbg_show(), causing a KCSAN
-data race and potentially leaving a stale group pointer in debugfs output.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-zehuang-k2=
-30-b4-gpio-v2-0-e12d4ad43fe9@linux.dev?part=3D2
