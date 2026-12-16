@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797436126;
-	b=cSFmBuZcKjL8cv3yRV4hBtEPYLr/EbClFzDyzxs5iXojzlJq7ALwJjA4kw6gpT/LTu6i
-	 KGdUbOq8nfZSaLmwMD9R4lnHGeQ3lur0hA6kQlnn9AXdKuORyuDmVvQXMZNOizZQz+c06
-	 hbqGXs6Xus5dIjNBVbM8C8G3+ijNPlwJhbG3f+CQCKuwSh27lk0xz6HhTtM1D6w7D+3+b
-	 WgHEAWtjtf3n2nqtLjXQZdYIjocHzqVnZ1Up6zfP43AdKs6UPT1t3uDhQ28ybroG9Og9+
-	 RDjeXP/42fWfjohjzBR2LTk2WOJ2wDRl7r/9fcjwgDMNMLzqjHi7GM3HaS5vnKEZe7Q==
+	b=MImFmAk3gJFqWqSQBhOColmSZCKtuUq/GlDqQt+tvehj/We7+nfiZGEcXAHIWjBl2mEg
+	 dLv8DyDpmcv8q0E6GTK/RogBAU52oVfxKcr/7ombrZCK/t5Cte/0PP2s6MnQ8us3JetUL
+	 Ty7YagNpQhWRWQsu8MSVCIGYoOqGvhBsLFYUqyFaAKWcFPT1Tu/M491vAcLSNl2F4ADNV
+	 rL+3dH/3O/cAUII6OQoq+gDuv/P5JPhkCgzrApV2qKyJj8h5qxRdccTCA8PecGMZ2wIXk
+	 N71e9KuzWtgRaCjakhTyXIEhv9raYFkEerukGvYQnIQql2u9UAx9DCQZVQNK/QNrN4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797436126;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
-	b=NmoU1CQWfGlgx91myM7riJp3uYFB1JDNLzho7NYRGss2DOgPQzbfVbhrlrcAIgfHmm6b
-	 YImqVR+mkDoGkaVRRdeqx0U9vXqEC9Gkl/uAxoygG3uOEs/sBM7o2XCP+z7f4Da3JfEvp
-	 Nnb4aIMTBBSe3eifrmx8jttJTrjB1oRvf5GpEsiKpWQ1GmiBLYw9Sthes+wYAmG9ZDwHk
-	 qg1LTIH1hpAy0Hf19mntCjP2KggtqrK8sZJs3vRWDYJs4ZFK8OPs5F9klN4pyiHxWZWYo
-	 s868cT+LaffnV8MGH55oluDwi3e+NALphGqbqgDZVhoqpbZPoYRsW66gIH5uuYj9oEw==
+	bh=6u8BNffnLcCdq7m4/sbc4dh6OB0OmRGG7s4zwssqSVU=;
+	b=hTECkodXDO+0uwadB1YPyd1elrgobYe4TerZYwgo5VntJU0h1w6/yBSlHD7qKhxdlz1E
+	 SNW23WMGjUQbVK17AlWJ056+cZc5Gh7FO+lH/KB4AMA46E75bbJyl7orXCR9FVpJAMlp3
+	 FkUUPgZG9HyHqoYwc4btm0fFHKGUSIVQUeRgRCZx4lMRTDLUWo7PBdikC/a2FeEAmO9a1
+	 druukaKLLFXGIFDoYJVi4WIgqG2+oRZ67xqHktS65jsk7PLZFCnJaIdsRTXagEVV9svat
+	 EM7/d/la0rSP6cP1AxWDqvUogAdYQtYdLmnk3II7euFGo6Xr+LvsnVH77mX6aZKAf3g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQKn+3G;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6YTbcnC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF80606A32F;
-	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F7C606A334;
+	Wed, 16 Dec 2026 15:48:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmQKn+3G
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6YTbcnC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797436125;
-	b=MkgDy4ilRVvzsgUe6mpvEnayngXck7aYlkLkRnCkkgSxQtUhtG4Mxuj9wRY09jZ7gAcS
-	 C/VagB+aZMX5BBIukRH7QTSPC3Y0T0tLMZO5q6o1+IwgmU4zNhtflp/jmqPz4O19JC7XS
-	 je5Hjw+VHJslh+BvxJ0RiY+mTXB1hpZySDO80Eu6yWnU/nhGf2U5QD9COz/QOB63UydVT
-	 FX6E3xHOxSYkS12rEQ5Zpytw5TjpYKaHQHe6ybxC6+Ww7RwG0T3N/q2vz2J0bpoDuRVSI
-	 HZy+TbgDT6VgLApJoGOAiEVOZX/hsmVK2QmirdEfee3LNhJ9CTXHV8eVcIKzlGo5y3Q==
+	t=1797436126;
+	b=IZZG7TN/tzN01IuNH3rP4rKosq0vSxLZexr3/fRyM83Q85ePXHY9IferkLSMXTWStH2o
+	 1mCBWXegKIubXPgBFL/uqCQhWay0YHsg+17LOyxwrpbkfnvbRVl34PMTiUulUekCm5Zla
+	 QTlczmbFzhUsg3BwwsBNlP4ySOteHKtfe9sEvJKu5i00ETFo83Q4jsI/W7vMwaFpZ0jdU
+	 Cx4D6NFy9tV2JtDTAuTB8oz40c7FVwKS6jVHMl8V482orJEbItQLjN/TgVdEwN5UGtPOg
+	 c0zvuiRY32Q9k8TLuTIRHIH0MuWb27qmfPGrNR2SvwXRJzGsqdWa19bC0+GXhz6SbIA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797436125;
+	c=relaxed/relaxed; t=1797436126;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
-	b=rAEbqKtFgop+SEVyoDM8SHG0bojoeEHImw/XnExM/aIBhxJo7TtYJV2FzmdwwvKcbqeo
-	 vw3/CAOiQztstf2C9NLrjB41KVAS01mryyjX0lsBxC6CqWV28Cy0pYScSNYqKEwjKqnDl
-	 Ag8OFhB9HMG+8EyBMc2zqskyrGIRrCCyRp+Bl/AHAu7rtVSL4JpZbSVS1lW0LmbgqBwqW
-	 KETHfC/OyCSeyO2jPTz1EbOQdBfweESeLOFrtflAOPTb/a/JUmaT/5AGANrHuL1aHE8Wm
-	 ZAM+BfP1NezYceQnQ2JLfpK+fNYedvlsknlpiW4d/cZyV3+xH3wUH3Pjh+5t1XEIZmA==
+	bh=6u8BNffnLcCdq7m4/sbc4dh6OB0OmRGG7s4zwssqSVU=;
+	b=jU2N7R8JoZeiIldOQsJixeJi8dV/WvseBoygRnp2aSfgm1+SYRuk4upvbajBPJk46eRi
+	 WPXr4VLF1nkkZJ7BlioECz6/54Ysvv/O3HgyranwYzZ171MC9O86Pu/TyAcutQns+h3gu
+	 J8sdseohoPlD6sR/YrmXa11tD3ySfA8+hfq/c/nIsnX4huDy8lnjUKtlGyiX3+M8drjuz
+	 hURJERyqaWtJltmCLFsUJuDssVlkBoTRiEBOGHMtDVhiTj22IiKG7Q8570pM1sSc9KewC
+	 ws8/4qrDx1PAk3jxRISAWZuHTd3K4DWit3mWmkgc0RGKdoFl9RAEg4s/prfEcrw3Ffw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2BADE1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id 60AAD1F0156C;
 	Wed, 16 Dec 2026 15:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436125;
-	bh=s1PWFSxi64ZVlJUPypQyOczj4LSwDy7lRwHFzu4NUo8=;
+	s=k20260515; t=1797436126;
+	bh=6u8BNffnLcCdq7m4/sbc4dh6OB0OmRGG7s4zwssqSVU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mmQKn+3GFd+FVyyAV3UhOfD2A9/XECAFtDCIhKSVm/muD7vpQDE35DUdpLGQ3ct+i
-	 AuVP+MpYcp52v0gCmBFlQ96yJ7nMi/P77leqFGcnXAor3fKQRgxTk3c6MTnt2dRTbO
-	 6XfNE9yykBWoHpA+Qhx/ldR3LQksqcQM2qVsWUk637Ed4RV7WaSCxy+kCCC+GBXYor
-	 Ckkdryam470jWyCpIzV/2kzzXeEQO/n9RZTCtfJOFNajT+xpsBuwDqkXMhViTuAsBj
-	 ZdjoOoo+RXQPe8vPohQ/sR2k9jasDxFCudxU1nVy6zbJ2izVBaJbQR7w+APtvNFNaX
-	 EnegrKpyox3Zg==
+	b=U6YTbcnCGOM9OOdEIj4lf1681YxM9KgtioTI9KGd2uyUYoZSTiIQUrBCCxJc1Qpe8
+	 4J11kJZPsqjl0MeGVc3hEFQz7qQeLaOuEWSIsUHYH54YLkrEqstZnc2dje2dZWE5zg
+	 4beu7qbpI80T5ucJeKa7pNG8MxguqsuYQairmdaOoQa/wtC+umhukd8NAnfjYplv3g
+	 XCvSK6euNSoJwu4zZov7DH8PvEJPC7wfFJ/2jvMsVqo0WUEmz6bjvaKn6uW0t/VpBg
+	 2+W5PQGPVzFT9s+WwNaf3+Ow03RnAPdRnwSajBZn6/p4/kD4+BFxZk81u2my71y8ei
+	 Xr/Mi1Q7Q2wxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ABC535479D;
+	by lkml.kernel.org (Postfix) with ESMTP id E0A9C547A7;
 	Wed, 16 Dec 2026 15:48:44 +0000 (UTC)
 From: Ishu Brar via B4 Relay <devnull+patches.brar.si@kernel.org>
-Date: Wed, 16 Dec 2026 21:18:41 +0530
-Subject: [PATCH v5 1/5] dt-bindings: display: msm: Document Adreno 620 and
- its GMU
+Date: Wed, 16 Dec 2026 21:18:42 +0530
+Subject: [PATCH v5 2/5] drm/msm/a6xx: Read the PDC resource addresses from
+ cmd-db
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-adreno-a620-v5-1-7c05c2aee974@brar.si>
+Message-Id: <20261216-adreno-a620-v5-2-7c05c2aee974@brar.si>
 References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 In-Reply-To: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -100,15 +100,13 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
  Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Ishu Brar <patches@brar.si>
+ linux-kernel@vger.kernel.org, Ishu Brar <patches@brar.si>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=1953;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436122; l=3918;
  i=patches@brar.si; h=from:subject:message-id;
- bh=XI6yjlfqPjGc6ykYyilElB9LnjzstvF93J4xCuerDU8=;
- b=aLxoALEvqI43lXGoAc4+xWIi/Pja5R2QMlnD4hVlM8ccWAw3KpkOkXKK90JMEqja4N4HtlWv7
- GF9BiVf3mWeCO/Gd0F3p0FTaI5zE6Tp9JEcT9+Z2mNfsWwHk8YnNcH4
+ bh=gJV7/lKCsFIRlQwgLNIM7X9T/9t3b3BMCaVYA8EbPt8=;
+ b=uYp7ymunW0t8ycQ3lBCYxyIYoxB9X5/q2WR75ULRcZTCHxKZaRstwaL2COfCoLxjQzNThQ23s
+ rnHCrNSYVwwDUTJtChTZv3gZRWKl8aKSs9MufTzYHxEVWbryYu2eh6n
 X-Developer-Key: i=patches@brar.si; a=ed25519;
  pk=Ds+E23E3ntzjPzuBDyVRkOouclcNI5k75R+N42yJtCk=
 X-Endpoint-Received: by B4 Relay for patches@brar.si/default with
@@ -119,52 +117,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Ishu Brar <patches@brar.si>
 
-Add the Adreno 620 found in the Qualcomm SM7250 and its GMU. The GMU
-has the same registers, clocks, interrupts and power domains as the
-650.2 one. As on the other A6xx parts, the GPU clocks are defined in
-the GMU node, so the GPU node has none. Both the 620.0 and the 620.1
-(v2 silicon) GPU revisions are documented.
+The GMU PDC sequence is programmed with the RPMh addresses of the xo, mx
+and cx resources, which are hardcoded per platform. Read them from
+cmd-db by name instead, as the downstream kgsl driver does. The PDC is
+not programmed (an error is printed) if cmd-db lacks any of them, and
+the GMU bind is deferred until cmd-db is ready.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+No functional change is intended: cmd-db holds the same addresses as
+the hardcoded values.
+
 Signed-off-by: Ishu Brar <patches@brar.si>
 ---
- Documentation/devicetree/bindings/display/msm/gmu.yaml | 2 ++
- Documentation/devicetree/bindings/display/msm/gpu.yaml | 2 ++
- 2 files changed, 4 insertions(+)
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 28 +++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/gmu.yaml b/Documentation/devicetree/bindings/display/msm/gmu.yaml
-index 8e040e654876..6eb07b67f8c2 100644
---- a/Documentation/devicetree/bindings/display/msm/gmu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/gmu.yaml
-@@ -217,6 +217,7 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - qcom,adreno-gmu-620.0
-               - qcom,adreno-gmu-650.2
-     then:
-       properties:
-@@ -238,6 +239,7 @@ allOf:
-         compatible:
-           contains:
-             enum:
-+              - qcom,adreno-gmu-620.0
-               - qcom,adreno-gmu-640.1
-               - qcom,adreno-gmu-650.2
-     then:
-diff --git a/Documentation/devicetree/bindings/display/msm/gpu.yaml b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-index 3c90a09febe7..125b75537d5b 100644
---- a/Documentation/devicetree/bindings/display/msm/gpu.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/gpu.yaml
-@@ -435,6 +435,8 @@ allOf:
-               - qcom,adreno-615.0
-               - qcom,adreno-618.0
-               - qcom,adreno-619.0
-+              - qcom,adreno-620.0
-+              - qcom,adreno-620.1
-               - qcom,adreno-621.0
-               - qcom,adreno-623.0
-               - qcom,adreno-630.2
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+index 48f61b62b58a..3173ab9e77f0 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -688,7 +688,9 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
+ 	struct platform_device *pdev = to_platform_device(gmu->dev);
+ 	u32 seqmem0_drv0_reg = REG_A6XX_RSCC_SEQ_MEM_0_DRV0;
+ 	void __iomem *seqptr = NULL;
+-	uint32_t pdc_address_offset;
++	u32 pdc_address_offset = cmd_db_read_addr("xo.lvl");
++	u32 mx_addr = cmd_db_read_addr("mx.lvl");
++	u32 cx_addr = cmd_db_read_addr("cx.lvl");
+ 	void __iomem *pdcptr;
+ 	bool pdc_in_aop = false;
+ 
+@@ -703,12 +705,11 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
+ 	if (adreno_is_a650_family(adreno_gpu) ||
+ 	    adreno_is_a7xx(adreno_gpu))
+ 		pdc_in_aop = true;
+-	else if (adreno_is_a618(adreno_gpu) || adreno_is_a640_family(adreno_gpu))
+-		pdc_address_offset = 0x30090;
+-	else if (adreno_is_a619(adreno_gpu))
+-		pdc_address_offset = 0x300a0;
+-	else
+-		pdc_address_offset = 0x30080;
++
++	if (!pdc_in_aop && (!pdc_address_offset || !mx_addr || !cx_addr)) {
++		DRM_DEV_ERROR(gmu->dev, "No PDC resource addresses in cmd-db\n");
++		return;
++	}
+ 
+ 	if (!pdc_in_aop) {
+ 		seqptr = devm_platform_ioremap_resource_byname(pdev, "gmu_pdc_seq");
+@@ -769,10 +770,10 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD_WAIT_FOR_CMPL_BANK, 0);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CONTROL, 0);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_MSGID, 0x10108);
+-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR, 0x30010);
++	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR, mx_addr);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_DATA, 1);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_MSGID + 4, 0x10108);
+-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR + 4, 0x30000);
++	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR + 4, cx_addr);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_DATA + 4, 0x0);
+ 
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_MSGID + 8, 0x10108);
+@@ -783,11 +784,11 @@ static void a6xx_gmu_rpmh_init(struct a6xx_gmu *gmu)
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD_WAIT_FOR_CMPL_BANK, 0);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CONTROL, 0);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_MSGID, 0x10108);
+-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR, 0x30010);
++	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR, mx_addr);
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_DATA, 2);
+ 
+ 	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_MSGID + 4, 0x10108);
+-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR + 4, 0x30000);
++	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR + 4, cx_addr);
+ 	if (adreno_is_a618(adreno_gpu) || adreno_is_a619(adreno_gpu) ||
+ 			adreno_is_a650_family(adreno_gpu))
+ 		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_DATA + 4, 0x2);
+@@ -2337,6 +2338,11 @@ static int a6xx_gmu_pdev_bind(struct a6xx_gpu *a6xx_gpu, struct device *dev)
+ 	struct resource *res;
+ 	int ret;
+ 
++	/* The PDC sequence is programmed with addresses read from cmd-db */
++	ret = cmd_db_ready();
++	if (ret)
++		return ret;
++
+ 	gmu->dev = dev;
+ 
+ 	/* Set GMU idle level */
 
 -- 
 2.56.1
