@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430360;
-	b=G+bAcH3HEJcyfw1tqPH9xRPmxtcL4C//6BBMzAygDnMDAXVnalc9599fRsk5zFCFNlU8
-	 ktap7XTgv0r+vAmAK1OqO2R9uAh+sGOA39p2k2InvrEdKX1fytu3mTIsUA28ZNkD4JSto
-	 yALgGbcPGfGcHgzU0xIFD/ol6nnW3XhATmA0/BkKKFi8ALGXR5u32YHbwEvsH5XSPSXNA
-	 EGc9yH1L3o6YU/l8fq818WosrE7RkusFxOFhPl7pFl27XjiUB/EjR68vOpO64MdqiLSQj
-	 HJYCVhgKInzvOuv9QAuyUu+OxT6IrVMeDFyov+oyYJJ/vgyIJPlIHm00/GfWe3gn7Xg==
+	t=1797430498;
+	b=GujdQPtN92TXBlViiWE3Ffn4rpE011Je6H44VgsSGcBrUwd5Xv56mrq8BlKVOrkWBxLS
+	 g7UU25fJR2uBmd/YDw2xKuvYyV75h5pOjxCUo8iuPbXd0fd45pekZAQyNh6BM+xiU1Bb6
+	 nWneAtyNaYwTKlzDO7k9qZOAi3kSx8A4BVVmFEA6dbr8vru23VWaCjiqRqDsw7KlIXKJI
+	 1P0vu088iuxRGR8JwShbIYlZQqSukoP1qoyR0ZID13HfoDb0i3I1oUom6FAHqZfUPI+q5
+	 jRrD+pMnVswYg3E2t2MnPLTxUfDcqYO+AaGmUqdfWB4AhIEs9NwUnSSOXjgT9gLAlhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430360;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=;
-	b=SvzvaWW8eWKgP9RIhxHHQE+GHKCPNpou+9nWGAVpH27JAThc2F4dn1LvxTFsIWlXrl08
-	 IT7F6pQ9ayqcoArunCMStPYtiZOW/ik74vNsPcnkEWX9d9xi0opWo5U7+Or0JAxEvJ9cX
-	 tdzeahKWW1Jd59XEuTloYynDpZgvuqRS5g+sQxH+zTWOLFpIlU6pLheAVBBFgrpoMSBZF
-	 1ZhGVmp9Std+hNBBHN0Q0WpklMCU528OdagpYlvN+pugWrUMzDhlr7KjjB9YuP6MB5BCF
-	 ZHLTWFeRIbQ2GMJpovqN4lxi2f8g3cckbqv9yrvDfRcfGgItfwItmvgTd8iItqimyqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430498;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=C4SI6vE74q745KF6f74qdBQILtWCIo66enuEUj2xs8I=;
+	b=u6jLr5ebauJr6u18ey7ltXqeXdULHBziQXTq7ldjD6sY7AgSEncjqsSKpOaYof5RPVeu
+	 nsd6tKthk9sMwIOO2HPhYMPfcstJODFAlgXSpSBx1T5vGhLkfwWvLj8aefkbHRbDIaPdo
+	 LUQI2k0FM4QtEEBspWLMtrZ35kmFB65UJFmLnukZcDUKtpqV79jeoYWJIMhal7MvTTV1K
+	 HprsiTfhxAEGW8+BDYQlvkkTWw5vGLVUr3MBDe4/Y3MQAzDZ/sn+OIGfRdzGyYnKCsz7h
+	 /UWDNS82AlM83zDYl2k1p4SVos1QzcAlg4pT9//kdTE6O4tsDUv7hXfO1Ns+ZE9nuww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EmX8TNLy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLm5Ejc5;
-	arc=none smtp.remote-ip=103.168.172.140
-Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SIGJO5Z/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A547606A326
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A547606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E74606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EmX8TNLy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLm5Ejc5
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 306A4138030B
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:12:39 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:12:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797430351;
-	 x=1797433951; bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=; b=
-	EmX8TNLykCecOLE88LnP+i852ao0VD8XfaCLtVy/hSv7JXMHOhTxqlUUPXhg0Gcu
-	B8quZxOB7sVZtFmZUBGkI0rvh0ZLEN95hSiMHoTIYEIRqm30vcF8YNE+axopH8DF
-	/X9uEgwL52uVqO+uPiMw2xYX0lh3CBmCpNM5d3M7Quso1Gl4vZjYT/2uPpk7uhUO
-	WMWKTvXvw7eB37TSYHCGEcpB/xn9rNjxWf2CxhW4oEqxpFT3HkC3GMLGvpbq5r4S
-	lawoxw12+MK2Kp2Pq06KryId9qMrTYx58ySwKloppyClkHhH9yN3QzjwpMb5sMM3
-	A0Ht6Yy9tgXXiPcGYYTMCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797430351; x=
-	1797433951; bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=; b=Q
-	Lm5Ejc5kYff+wonhn73Ko2+37lFCo6awqf5yhsPYWjXAHytfqOkOLariCpV8NkCE
-	Z2jvAAA9EGXk0UYURm9RNMrFLmgr1BE20OVMDbU8+crOh54Iu/5xuEpkaw9rODu6
-	56MZQ6uHMkNh+7ryDni4WlAg1o5U29E1jJnF7QGfF1LcSHfDjXbpGLI/8t8Yd8BK
-	+hsUC/rwd0pCbuutrCH2O5w7zDvP6RnUqynsA8Ym75iB6qF5NtLcnt2errC6nH3y
-	XNUUtznzGG3gERAf1xlEhvTFvTgjg/WtMeecXx04c9QYa47x60mw3trnd3voftma
-	8cj2Wrl2+msEDAZ5kif/w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797430351; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:oGiPdf/aRHmaI0XD2CvlR/0dROR2/FHzTvnxMwsYx83p7Sb
-	i8nDBKtWqC9vwDSXtpB31+WyJXbOAgh4udopZhdgMIDa2A6HctbwO+jCQCp4rPr4
-	0K9HC0iGnXnYWjOnyW+UbFU0QwsXFrOOVtziXOx8JwLOHTb+gRABIl21c9Elc1+k
-	VUTSMXeKcj5ki2zlKRw3xGjRIOFerEivVkQe79z1x9+AXcW3eslySbZGr4WtIYRj
-	en2geymxyV89Ixu94uH7uQFTd5RA/3lM11fppBuNaj/WvXzAszu7iBp9cOpnv/Gm
-	GWa5iaitvZHAg2tRKQ+2mPN1GSmkohM18UXezzQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:COdLlV3g1jzeLEu6eOsqOGiukuIKLF5j8uW3ROyuZkw=:8T5fgKzgyDiIuWCo+8iErSoKVvjb1hR6Dms54GzNF/8=;
-X-ME-Sender: <xms:SpwiayJbyTyqhzPmqaR2-FFscjawB205Gt87Id_F3zWDxekZESD9iA>
-    <xme:Spwia08tgyQs6GwvUtHD-xJaoZjPVq3X6r57dmuVJx0exmIDwcCzOz1Zb2mIGMOMo
-    TNI6xaey0IwMLr_ga5uPMOyqSvAp63-91gKVK3fzFzFFEHPsgT0HRfh>
-X-ME-Proxy-Cause: dmFkZTEfC75Me4VVb4lKocf4sABRjwooTrXsJcrqFeMSvR4oPzcoAiU5WbMG7KO5KSTGJZ
-    xYvrIQe+5WV1ePgrIwKHF8CRFEyN7VuUF86IUveU2Ka8CZ4jVFxzbE4uhE/zPADP7mS+sL
-    tGVHdMtgcuQNBIlOGZoj3hNgFLPSZT4sS1I9+qkzMdPCTNYOeO62IyZlINHK1Lu0LvMRpQ
-    mqE36LHMOPZr/A/3RQQcl3ZVwUDtHpgsdm22Vkfnry32pkI2YhbPHNHRyiDUkHSPPYpNvA
-    GLU2DToGZuMgRYRsqiTdmeWHtc34UT/eth7oAVXXe4+TPLU6sOl6a4k9ZmIqJhc9kpoEf1
-    CbkGL5YVYfLUVtDEkRsPMX138e+q0LpQRERoWn/mGUm+gRolQ+QgX3wf+ut2gvNfZz9kH0
-    H5a+Fcicmml1XI/8VpOeLZr+QRBVi4ESQYiFxekhC/M8w1GtD7EcyI/lFme3QN2GprbsLF
-    Suro3RVl7LP3P2iqtKvWK8PBKKbmnvA8PlhPMKE0pJPGcIL7W99WhLmBnwkmEACQfywr3e
-    RpEOYupOy6cr8nv/SVpDO3fjcKou8jtVbMciVdHIbZZfvXvFxnyoINveg/fR7yYTVZFtdw
-    2IoocXYCGugbH6SI/PHg3YdleGvVToef1pvOSV6TtUNKWned1wHEDiqYgHQg
-X-ME-Proxy: <xmx:TZwia7vgt-qADD2jxRRRpUJVkB_lvEsZXFUJ95yO1ofrcG6EFA6NSQ>
-    <xmx:TZwia62bCc79H2P_YSkpPaWN07mloY79IVKPqkD7NvT3bJzfMIUhxA>
-    <xmx:TZwia6xv3GA4nOUORVYA7d23gT01Be0m3bZs2x-D4Qelp3-GA1tHrQ>
-    <xmx:TZwia9WqGyUcN4mSF4Pi1-lZTTKxCtIumwrCP0nOYP--iW0N-VA33A>
-    <xmx:T5wia8fP9ROPxLJCgbKAL1vR_ODyRVZCAXhgnkNOlgKbz9WSsCCoVNr3>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 31FD5F8009C; Wed, 16 Dec 2026 09:12:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIGJO5Z/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18CDC1F00936;
+	Wed, 16 Dec 2026 14:14:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797430498;
+	bh=C4SI6vE74q745KF6f74qdBQILtWCIo66enuEUj2xs8I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SIGJO5Z/PW0LwZ4JgzIl7+fe9rF7urf7TPdWIkSs5GdwUd+TXTNjwP38sZanSwLAk
+	 L+LVqO0Lt6BPAbDxn+YOSe8WYcBNdJxbCiLOdblldlKkMaukPIqYvfYQ/WSj7BRLC6
+	 gNUGE1tmprjBbUiwk92DDrFfyUeayOQ8GJQ97UI21zXoUVnS9j9FZBPkuQ/1ILgKqa
+	 YxtPCwjmB839rRXw4l6HMTCAoiWou4Umeceuh5K0Xt8wzq1njzqQ4kZ56F0hFO/6+Y
+	 nbGkv1XmyNbpDhAY72OYQd0VDUvHFNpRTY9MfoFILvkngEtt7MiU1aGKStedu6+hDA
+	 F60bCErLEnnTQ==
+Message-ID: <sashiko-outbox-273187@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Weihong Guan" <weihong.guan@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
+References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-5-weihong.guan@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,66 +60,193 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AuayKE0_oREN
-Date: Wed, 16 Dec 2026 15:12:05 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Frank Li" <Frank.Li@nxp.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Linus Walleij" <linusw@kernel.org>
-Message-Id: <6b88f406-3ef1-4ed8-8161-b1aa0123c331@app.fastmail.com>
-In-Reply-To: 
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-6-6e3098ede5b7@renesas.com>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
- <20261209-divo-ssgrlpcsrc-2966-i3c-v4-6-6e3098ede5b7@renesas.com>
-Subject: Re: [PATCH v4 6/6] arm64: dts: renesas: r9a08g046: Add I3C support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 14:14:57 +0000
 
-On Wed, Dec 9, 2026, at 12:37, Diogo Ivo wrote:
-> Add the I3C Bus Interface node to the RZ/G3L (R9A08G046) SoC DTSI and
-> enable it on the RZ/G3L SMARC EVK, together with the required pin
-> control.
->
-> The driver only consumes resources that are common to the RZ/G3L and
-> the RZ/G3S (R9A08G045), so the node uses the SoC-specific
-> renesas,r9a08g046-i3c compatible with a fallback to the
-> renesas,r9a08g045-i3c compatible of the RZ/G3S, following the bindings.
->
-> The I3C pins are shared with RIIC3, so the controller is only enabled
-> when the SW_I3C_EN switch is on.
->
-> The I3C I/O voltage can be set to 1.2V or 1.8V on the board through
-> the SYS.3 (I3C_IOVS) switch, so configure the pin controller for the
-> selected voltage through the power-source property.
->
-> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> ---
-> Changes in v2:
->  - Declare compatible with G3S fallback
->  - Sort the &i3c and i3c_pins nodes alphabetically in
->    r9a08g046l48-smarc.dts
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.6.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] dts: rockchip: es8326 jack detect and headset mic broken under
+  simple-card
+- [Medium] dts: rockchip: usb_host1_xhci undisclosed and u2phy1_otg
+  lacks phy-supply
+- [Medium] dts: rockchip: regulator-always-on on vcc_3v3_sd_s0 breaks
+  UHS-I reset
+- [Low] dts: rockchip: non-generic root node names charge-leds and dc-in
+- [Low] dts: rockchip: contradictory cap-mmc-highspeed and no-mmc on
+  sdmmc
+- [Low] arm64: dts: rockchip: missing sram-supply on gpu node for
+  vdd_gpu_mem_s0
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit fdcfe04943d79145f32102b49a90289eca7d953e
+Author: Weihong Guan <weihong.guan@gmail.com>
+
+arm64: dts: rockchip: Add YourLand CodeBook
+
+This commit adds the devicetree for the YourLand CodeBook, a 14-inch
+RK3588-based laptop, and adds it to the Rockchip Makefile.
+
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
+arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+> new file mode 100644
+> index 0000000000000..57e1d1632d292
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+
+[ ... ]
+
+> +	/* The charge indicator by the power jack, white and green */
+> +	charge-leds {
+> +		compatible =3D "gpio-leds";
+
+[ ... ]
+
+> +	/*
+> +	 * The 12 V jack: it powers the system and charges the battery on a
+> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
+> +	 * low.
+> +	 */
+> +	dc-in {
+> +		compatible =3D "gpio-charger";
+
+[Severity: Low]
+Should these root nodes use the generic devicetree names leds and charger
+instead of charge-leds and dc-in?  Devicetree sources convention expects
+generic device-class node names.
+
+[ ... ]
+
+> +&gpu {
+> +	mali-supply =3D <&vdd_gpu_s0>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should &gpu also specify sram-supply =3D <&vdd_gpu_mem_s0>?
+
+vdd_gpu_mem_s0 is defined on pmic@0 as a separate rail coupled with
+vdd_gpu_s0, but no consumer references it.  panthor_devfreq_init() uses
+devm_regulator_get_enable_optional(dev, "sram") to acquire and enable the
+GPU SRAM supply; while regulator-always-on currently keeps the rail on,
+omitting sram-supply leaves the hardware description incomplete and drops
+panthor's enable reference if always-on is later removed.
+
+[ ... ]
+
+> +&i2c3 {
+> +	status =3D "okay";
+> +
+> +	es8326: audio-codec@19 {
+> +		compatible =3D "everest,es8326";
+> +		reg =3D <0x19>;
+> +		clocks =3D <&cru I2S0_8CH_MCLKOUT>;
+> +		clock-names =3D "mclk";
+> +		assigned-clocks =3D <&cru I2S0_8CH_MCLKOUT>;
+> +		assigned-clock-rates =3D <12288000>;
+> +		interrupt-parent =3D <&gpio1>;
+> +		interrupts =3D <RK_PD0 IRQ_TYPE_EDGE_RISING>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&hp_det>;
+> +		everest,jack-pol =3D /bits/ 8 <0x07>;
+> +		#sound-dai-cells =3D <0>;
+> +	};
+> +};
+
+[Severity: High]
+Can jack detection and analog headset microphone capture work when es8326
+is bound as a codec DAI under simple-audio-card?
+
+simple_util_init_aux_jacks() only calls snd_soc_component_set_jack() for
+auxiliary devices that implement .get_jack_type, not DAI codecs, and
+es8326 does not implement .get_jack_type.  As a result es8326_set_jack()
+is never called and es8326->jack stays NULL, so es8326_irq() immediately
+returns without scheduling jack_detect_work.
+
+Because es8326_init() leaves ES8326_ADC1_SRC and ES8326_ADC2_SRC set to
+DMIC inputs and es8326_jack_detect_handler() is the only path that
+switches them to analog input, headphone/headset jack detection,
+OMTP/CTIA polarity detection, and analog headset mic capture all remain
+non-functional.
+
+[ ... ]
+
+> +&sdmmc {
+> +	bus-width =3D <4>;
+> +	cap-mmc-highspeed;
+> +	cap-sd-highspeed;
+> +	cd-gpios =3D <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
+> +	disable-wp;
+> +	no-mmc;
+> +	no-sdio;
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det_pin>;
+> +	sd-uhs-sdr104;
+> +	vmmc-supply =3D <&vcc_3v3_sd_s0>;
+> +	vqmmc-supply =3D <&vccio_sd_s0>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should cap-mmc-highspeed be dropped here?  This microSD slot also sets
+no-mmc, which disables MMC probing and makes MMC_CAP_MMC_HIGHSPEED
+contradictory dead state.
+
+[ ... ]
+
+> +			vcc_3v3_sd_s0: pldo-reg4 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <3300000>;
+> +				regulator-max-microvolt =3D <3300000>;
+> +				regulator-ramp-delay =3D <12500>;
+> +				regulator-name =3D "vcc_3v3_sd_s0";
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +				};
+> +			};
+
+[Severity: Medium]
+Does regulator-always-on on vcc_3v3_sd_s0 break UHS-I card power cycling?
+
+&sdmmc enables sd-uhs-sdr104 with vmmc-supply =3D <&vcc_3v3_sd_s0> and is
+the rail's only consumer.  With regulator-always-on set,
+_regulator_disable() skips turning the rail off during MMC_POWER_OFF in
+dw_mci_set_ios() -> mmc_regulator_set_ocr().
+
+On UHS-I error recovery, card re-initialization, or warm reboot, the card
+cannot be power-cycled back from 1.8 V to 3.3 V signaling while
+vqmmc-supply resets to 3.3 V, causing card re-enumeration to fail.
+
+[ ... ]
+
+> +&u2phy1_otg {
+> +	status =3D "okay";
+> +};
+
+[ ... ]
+
+> +&usb_host1_xhci {
+> +	dr_mode =3D "host";
+> +	status =3D "okay";
+> +};
+> +
+> +&usbdp_phy1 {
+> +	status =3D "okay";
+> +};
+
+[Severity: Medium]
+What physical port does usb_host1_xhci serve, and is u2phy1_otg missing a
+phy-supply property?
+
+The commit message describes only the camera on USB host 0 and the
+internal USB 2.0 hub on USB host 1, while leaving the USB-C port for
+later.  Unlike u2phy2_host and u2phy3_host, u2phy1_otg omits phy-supply,
+and neither vcc5v0_host nor vcc5v0_hub is always-on.
+
+If usb_host1_xhci feeds a port powered through vcc5v0_host or vcc5v0_hub,
+it holds no VBUS regulator reference and can lose power when the other
+USB PHYs are suspended, unbound, or probe later; if it belongs to the
+deferred USB-C port, forcing dr_mode =3D "host" may misconfigure that port.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135757.2179=
+563-1-weihong.guan@gmail.com?part=3D4
