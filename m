@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429786;
-	b=F5MZBNn0SJuRfxP0qxZ+QS2oRw+Gb1i3WQlzzD/2ymSa2cRyUFS6k4a4SBf7R/jehoB5
-	 RQnXmdSJqAX5Yq4uIcDlnuy2hBiqUuaxl9gaH7Nyb1+egpDBVfUMdV5dT0MK4q3Au4Jl5
-	 ykCXF6Xzln8ukGf2ZAo66wTaeproUW1jaJooxtTyoHRKE1y3XSb4n8hnEBSQnQv+FYwAt
-	 RGQ4zocdj+B8qz8TpaKryAVDezVSX0KrT4Di7ZODMMOeKLIFylUCmlmnQgNFO9kuBroW3
-	 WNn2N17rRzlbjqlZW5bPhoWmkKZKMeWYyV+2ihKNoO6858IjdIeRGZ/KL4RvfmgiItg==
+	t=1797429783;
+	b=MriCI3VqL1QlWXm2cfbYFATUoLQ4hEetHrdHHtktjPtxlslW/cENxoH7QDcoSbdty0lk
+	 yjuag5FzXAONg13aer3wr1cNv+V+SaOAt0AgoqodIef5UpqwLdLdFo2gNhpe+uBKpHX0v
+	 zdXV6wHZdC890PJK/7P+kNH1orhnH9inFeHG2p2YXowNcvFB/oaof3opWTb/IdpzcESKo
+	 E9lEuilFmPgO9GnyqpvthH7tz45UG5oOauPuUIKrDJxq2w6JRFbOmws65qyOxwP+6no0N
+	 l3txFya7EISiQMF/fpAdO9uFMQh0Q9YLLNx2h4LFJkoaU0F0dihxl9OZyNzTyls2MNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429783;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=9TPEtbBin8/wjUF7sfRsIyNbNf4PVCe+zhyT20tHDD8=;
-	b=G5jLXns/uzXtFmOq90GgGVB6XAsOls6asv83/CeA4rQpgu4OBlMvWlwp0GG498XfEYMB
-	 d1NjsU5E0V1F8D6DV7uIPT0BrgfpGv35xVXls3Ipyw/JYSTqi8SMK/Z4xBK0wXPMDQccB
-	 xH1Vq6Z/YQx6pmNQAUtKc8PgmM5HgvmdZVydoMEszcPOlkz/+FznYJ2/drN/ss2p6G4Je
-	 IW6HpFdLwQAx08W5IDnS9V0vUpInHqnIPz+aclVXvHlpD4HDO4b7MJYMYOkOmpUfrr+qd
-	 xwOBaD2KynqsPH+OiOKRYmbsYF3aG+nFMtvRqvLwwf0HbfEOjMDNIESZNVoe72Ktdhw==
+	bh=UY4lmuSmc0VXxU1+ndnkUtrqIRAm4wXfSUGUn1uOnjo=;
+	b=mQ/rPvUHDhgH16J2DLXRLo48VWpR1HZk+h/tU5fNQMrMYg/nVtjIv6o2GpwPQ73wS1Ey
+	 53nX6yWB617Qxl1wMAkgnAlFZTFXJYb15SXroNgXWG4K98MnUnr5kv89N08dmPaLJCnFR
+	 95fjFnRGvrxKiiTTbwj0dd7K4p9lcMoRLxLgbHS4jKbraUoCnhmmotfR2P69TGDcwIMAC
+	 9gll1KR3qXIYNfsEihLx6MhO+mbBuml5OAOCKVA2dJtVvEi1VS2UAqsyGTlWcEe5tFn8B
+	 Jmj9elf/qIRFMtwfp0RBZJlHL1PK1vkyDdePNg5qd7uqlOB+yFraRzeOd4gcyFFIIOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dNBV7SJv;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VBEEUpio;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36038606A32E;
-	Wed, 16 Dec 2026 14:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36038606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A81606A31D;
+	Wed, 16 Dec 2026 14:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A81606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dNBV7SJv
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VBEEUpio
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id DD8C54E419E1;
-	Wed, 16 Dec 2026 14:03:04 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 89466C0728F;
+	Wed, 16 Dec 2026 14:03:18 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B30E460887;
-	Wed, 16 Dec 2026 14:03:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 91CCB103C1D3A;
-	Wed, 16 Dec 2026 15:03:02 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 64D8060887;
+	Wed, 16 Dec 2026 14:03:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 85F01103C144E;
+	Wed, 16 Dec 2026 15:02:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797429783; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797429775; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=9TPEtbBin8/wjUF7sfRsIyNbNf4PVCe+zhyT20tHDD8=;
-	b=dNBV7SJvZgyYC9uMa93IlsAt7Ljsrror88QXIK+6xHnxEb1at3a/BpVJKwRO9rb7KlJ2Dx
-	5UNrBOmp/3qymkedSCwXsy7GK9nLeMqMbaEWmh64Z9mwBdjaddU820SbJ8vfeJ33vBITcA
-	P6riAL1GoVaM4fKCVVVjR83Ck7rbSZ/c4S6bBkguhRBdrPr65ayW/ceTTnjnnc9SFFMBZC
-	jP+JAaJmjdixxKLXHVf/0EluCuStWBz0R+V22EsbaOJoEsNmi2OwKj7MmGjEjI4Iut3kbw
-	TS905/yTpM3dV+JYs6Lwqbi1gJtMPA2cdEDUA2wUDqC8pflx3WHnOkgsHMaD6Q==
+	bh=UY4lmuSmc0VXxU1+ndnkUtrqIRAm4wXfSUGUn1uOnjo=;
+	b=VBEEUpionGP/hHtLFfd/f4L1AJv5UOh9tpioIMN3kUxvru9icx711y/YxVHW5rqSBw5TW5
+	HcYnaFwM83y1P+SVeBdUlTNeb+kpKKYcFsNFZVnQLl9knh2Fs80Rdz/MYFtkH96u28fZOl
+	11W0ZeCupnSFTeXPa3vRpz1IG9cYCPA40t91q/nkKMV4DrtsjIKTFij+Y7NIjtBaoricup
+	m9pe0I/2A+CtoknYZuDEcY3UgA6JwjB9A9m0aSgiH9m/+JOOyfERk/bFWNdY56Scj2D5tN
+	V3A8/PnGoGcAGpbTWXBmiZxcnV5zHelAJmbYDINlOWhQ7LDho6chOFW4p73ctw==
 From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Wed, 16 Dec 2026 15:02:24 +0100
-Subject: [PATCH 4/5] spi: atcspi200: add optional platform clock
+Date: Wed, 16 Dec 2026 15:02:22 +0100
+Subject: [PATCH 2/5] spi: atcspi200: add missing REGMAP_MMIO dependency
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-mt2824-spi-v1-4-f588a5bd1082@bootlin.com>
+Message-Id: <20261216-mt2824-spi-v1-2-f588a5bd1082@bootlin.com>
 References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
 In-Reply-To: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
 To: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>, 
@@ -80,88 +80,29 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Some integrations gate the SPI controller's platform (bus) clock
-separately from the functional clock and require it to be enabled for
-register access. On the Metanoia MT2824 this is the CFG bus gate.
+The atcspi200 driver uses regmap mmio functions, so it must select
+REGMAP_MMIO to avoid a build error:
 
-Fetch and enable an optional "pclk" along with the existing functional
-clock. The functional clock stays the unnamed first clock, so device
-trees that provide a single clock keep working, and "pclk" is only
-enabled when present.
+  drivers/spi/spi-atcspi200.c:490:23: error: implicit declaration of function 'devm_regmap_init_mmio'
 
-Keep the clocks balanced across suspend/resume: enable the platform clock
-before the functional clock on resume and disable it after on suspend.
-
+Fixes: 34e3815ea459 ("spi: atcspi200: Add ATCSPI200 SPI controller driver")
 Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
- drivers/spi/spi-atcspi200.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/spi/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/spi/spi-atcspi200.c b/drivers/spi/spi-atcspi200.c
-index 07ae67f2aa3f..e2a6435b555e 100644
---- a/drivers/spi/spi-atcspi200.c
-+++ b/drivers/spi/spi-atcspi200.c
-@@ -110,6 +110,7 @@
-  * @dev:            Pointer to the device structure.
-  * @regmap:         Register map for accessing controller registers.
-  * @clk:            Pointer to the controller's functional clock.
-+ * @pclk:           Pointer to the controller's optional platform clock.
-  * @dma_addr:       The physical address of the SPI data register for DMA.
-  * @clk_rate:       The cached frequency of the functional clock.
-  * @sclk_rate:      The target frequency for the SPI clock (SCLK).
-@@ -133,6 +134,7 @@ struct atcspi_dev {
- 	struct device		*dev;
- 	struct regmap		*regmap;
- 	struct clk		*clk;
-+	struct clk		*pclk;
- 	dma_addr_t		dma_addr;
- 	unsigned int		clk_rate;
- 	unsigned int		sclk_rate;
-@@ -735,6 +737,11 @@ static int atcspi_enable_clk(struct atcspi_dev *spi)
- 		return dev_err_probe(spi->dev, -EINVAL,
- 				     "Failed to get SPI clock rate\n");
- 
-+	spi->pclk = devm_clk_get_optional_enabled(spi->dev, "pclk");
-+	if (IS_ERR(spi->pclk))
-+		return dev_err_probe(spi->dev, PTR_ERR(spi->pclk),
-+				     "Failed to get SPI platform clock\n");
-+
- 	return 0;
- }
- 
-@@ -838,6 +845,7 @@ static int atcspi_suspend(struct device *dev)
- 		return ret;
- 
- 	clk_disable_unprepare(spi->clk);
-+	clk_disable_unprepare(spi->pclk);
- 
- 	return 0;
- }
-@@ -848,10 +856,14 @@ static int atcspi_resume(struct device *dev)
- 	struct atcspi_dev *spi = spi_controller_get_devdata(host);
- 	int ret;
- 
--	ret = clk_prepare_enable(spi->clk);
-+	ret = clk_prepare_enable(spi->pclk);
- 	if (ret)
- 		return ret;
- 
-+	ret = clk_prepare_enable(spi->clk);
-+	if (ret)
-+		goto disable_pclk;
-+
- 	ret = atcspi_setup(spi);
- 	if (ret)
- 		goto disable_clk;
-@@ -864,6 +876,8 @@ static int atcspi_resume(struct device *dev)
- 
- disable_clk:
- 	clk_disable_unprepare(spi->clk);
-+disable_pclk:
-+	clk_disable_unprepare(spi->pclk);
- 
- 	return ret;
- }
+diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+index 49088e5886d3..214850702a1e 100644
+--- a/drivers/spi/Kconfig
++++ b/drivers/spi/Kconfig
+@@ -153,6 +153,7 @@ config SPI_ARMADA_3700
+ config SPI_ATCSPI200
+ 	tristate "Andes ATCSPI200 SPI controller"
+ 	depends on ARCH_ANDES || COMPILE_TEST
++	select REGMAP_MMIO
+ 	help
+ 	  SPI driver for Andes ATCSPI200 SPI controller.
+ 	  ATCSPI200 controller supports DMA and PIO modes. When DMA
 
 -- 
 2.56.1
