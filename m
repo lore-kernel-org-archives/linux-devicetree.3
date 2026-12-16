@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461697;
-	b=ixHSQ7z5cYfX41Bx90Z7P7nvOqxbT9GR15MFUiuDWq3LFp9pFUcoaxwBld16AdZwSxyL
-	 PLfBBmwIx59ItlZcTxcm4aeBh4i2aqMESAAiRJdMQ3fh4v/Js0F76tv19mJzsRoWlDqoe
-	 Rmd3Nnc2IO2ZYWWTTyYo4UvyMjv2Zx8EW0alM59/rC5l78mEyy3XrCmlT/9hVO1TVdvwm
-	 J1CaKsFZrpXEab7XwlZTs3oIdxjjdNR5ND/YMpo++GIZGDM7I/imIXoU+VSAJ+TWb3aFk
-	 LPpdXDqX2EeJ0IHmgAzMN9eWpim8EDzW0hrdI1O5z91vqECkFBHqrur14UtjyNTUq0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461697;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
-	b=IMTMqdIPJAUNIqbUa1rRzfV7GPY42A3+GLEtAC3Nk5Tq9H3cAVWmf0O4rq71N7K23wus
-	 PReAROqb8idZT8DzimjdYkzgF8qCj3wLbRxVfR4P81Ti4MNKCGCFFsZBU4BEkN6r8yGDH
-	 1KmoZyoXU8Lz+T6imSUxaoMTcNC0GvhA4fom0UcBwzCx5GZRP+OaekI3y+yRTsfj5psUo
-	 cmsik2edF4uTBWn+DgkaEVSaYtSgbeoJi5c6kBuS/uMmnXJiN2bdVTy392Ih8GOQ4dMVy
-	 TUUn/0z1Fd/9FA4qIYEs4wK66NgH88y5vh+8JgAmeXom76xyxaCFbfAyyEa5ijeGGEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797462034;
+	b=DTSfVmvDraTAmuA5hRHetYXLDneqdeJepW8OadQNznzrVSpV+WdsMOiRLbgjmMwiYdq4
+	 gwjOa7SnjMDsi1ChGmE1+srQq+wcuJ0IOvGRcVABeL+Vxb5Ufhl0sYiEpSAjF9oV3JySn
+	 V2BuaE0JE+pf2cLr+/WW2tc3gCi4BkfNrHmB58kRELRIxrcwHhrWkbp385hRRAyEFae4M
+	 OQBjKH/5zy05fbACAh4xnUQtLrdejq5T3phPDhADiH9cNdZgFGNnRjirUMmnv15D8xkj5
+	 BmtIpNUMDcCclq/nc7QtVlh6h0ydcD6Uoh7yBthnEomxdeDka8oDTC5UMP1+I8vm8Bw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462034;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=VtxiKzpFQnfxdFvFdI5Q2T46ZKecT1m4bVJOXhxSSRUs7ul07SXn+H7cHNt86UYPwq2m
+	 CIYiMsg13LYaivZvgGHqypqcVXzESdOrFVXqEywk8ZSMy8GmGnvFsMpglOqSYW+VUzwpH
+	 sUp9OupVSkwbKozoWKoFOeCHjAW4kHbgj00qaLeWujRowG1ivIxQJlA2OBLxsvHfnTlYB
+	 QfMwZpb/7eSQ2kyEkgxadpZyHDEmill37gkKXPyJb6GrezamUATM489rL8ZZjEtICJdwZ
+	 tEHh8/OZX+VSosH7NH6aAo5mLN0qT8+Io13xQgXL1fCxeB31ejiRk2riRX9v8X/dPNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF3606A326
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 22:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF3606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2549A606A324;
+	Wed, 16 Dec 2026 23:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2549A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 1100B53402B8;
-	Wed, 16 Dec 2026 23:54:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797461693;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BB83F2019BD;
+	Thu, 17 Dec 2026 00:00:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797462026;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
-	b=O6qvtljw7BnT6oPEn/qxoAgrUJ3aza1D/Ev8C9AaTIMHwNDihCCYGxMKvOuChEOZBNySTC
-	8v1vl2XRFXxEEVVpEP/QkAzMkGs3ckeB+EUkH6DLlpLYsc0ln/tAdAMj3YY73fEyOdGkpi
-	u619C4hZAazfr4TH1WLMouKvZIbaYDY=
-Message-ID: <3a63b9fa-6ef5-4752-af32-ec66ddcdc7b6@ixit.cz>
-Date: Wed, 16 Dec 2026 23:54:52 +0100
+	 in-reply-to:in-reply-to:references:references;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=Kny8goTUfaw/B7mR/HBBNwfAJWObf0VYFsa8itQUs3ug1PSetvCmj63PCF1yZ3YrFgxAjT
+	L5gulVdwt/EbHVrVzkzatViNlTEoGDCp3FQBfgjau3J/fzzt380h3dJAHeKb22O9CMvPtG
+	aKmTQhzRCR+N4ZLibKklCx8CzrRA0jcs8c1CoL3kgBQE4iPF3aF7JrSQQ/C1e/yRqq47fx
+	UNIOcLcipDY8op2/zjVDzJsZxIJ5TwGaBhrBUYK947Tti+kuHLhYcaPk7iDp95dwXzETc4
+	7AtnClV/fYpiRnwKjO9FHsrqopUZ4sU+xh0nM1v8TwbNOH5G1iOca1ou3G69Gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797462026;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
+	b=fm4Xyss+R5pr7wM2c2pcM5k/gogj2aPSbEGVCY4p5qA/0AigFw9Mz4OKk0jYs7zPM2Lx0c
+	FnXfoqhDnEq9LXw8vzzMFmC46lUf43sQTKXhIpES3Ez0qQmmM5+9FSOT1cmE5T3mi1TsOx
+	+byJfsVChadw8pSEDshKnRDwfK3bTBk1FSg/Bsq4o1NgalYqcpwdX9SlLoV+n5GK3MobLf
+	P/jahD/eDBxaVaN6+rBRiYGAXcjsubZFWrxFwJcvRSh659IKBSE2UxqtCj3Usr1Qc8SL1B
+	7OOYpw9vfj280uLu+2W3s2UtcFqJVbOmpYD1RY+DvY4r86vFJowAYfbXUECBzg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797462026; a=rsa-sha256;
+	cv=none;
+	b=OMsKCqJWKHjVlWNN3rdEReWLlSiLo0N5/hNW2LyzAS5tIBF0EO7DAIpgmqHPlzgviacdu0
+	HO9NAfO76tmCmyJaxvRHAlA58oRJW9kC8zPi+BR9Phzv2JCMBm55+rMTvSSvpq/PrBf0mF
+	d1vpBYvPffKvgtpF2/GHo4o9nuVCHgKtLCyhFAs1J6C/9H9PLp42GrDB6uuXj+wKyp65eN
+	j8wgVb+6N+1U5guK7/o8Z0BcP2Paizs2FDe8cjOagTLYPkB2KFcgSmiFVe2zfPpPQxRElT
+	+y7Rc0sarMvkNLbQoyrmzyBsxNk+JGR5PBgeYMUX1qG/0KBvFBuQI4KalNQHbA==
+Date: Thu, 17 Dec 2026 00:00:25 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Kendall Willis <k-willis@ti.com>
+Cc: Markus Schneider-Pargmann <msp@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chandrasekar Ramakrishnan <rcsekar@samsung.com>, s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, 
+	vishalm@ti.com, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
+ out-of-band wakeup
+Message-ID: <20261216-premium-pragmatic-lizard-ef8194-mkl@pengutronix.de>
+References: <20261117-temp-v9-0-1d094ff918c6@ti.com>
+ <20261124-maroon-taipan-of-cookies-2d9113-mkl@pengutronix.de>
+ <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,114 +93,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, lee@kernel.org
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
- <sashiko-outbox-257802@kernel.org>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <sashiko-outbox-257802@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lz3g6wchiugl7swz"
+Content-Disposition: inline
+In-Reply-To: <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
 
-On 09/12/2026 02:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] arm64: dts: qcom: pm660: inconsistent dma-grant
->    IRQ_TYPE_EDGE_BOTH trigger
-> --
-> 
-> commit 4b08098aecd808e9e871e37a06ffe0e7feafb25b
-> Author: David Heidelberg <david@ixit.cz>
-> 
-> arm64: dts: qcom: pm660: Add fuel gauge node
-> 
-> This commit adds the Gen3 fuel gauge node (fuel-gauge@4000) to the PM660
-> devicetree, including its BATT_SOC, BATT_INFO, and MEM_IF register regions,
-> 16 interrupts, and RRADC IIO channels.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
->> index ef448a87fb26b..e132c2be367da 100644
->> --- a/arch/arm64/boot/dts/qcom/pm660.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
->> @@ -209,6 +209,43 @@ channel@85 {
->>   			};
->>   		};
->>   
->> +		pm660_fg: fuel-gauge@4000 {
->> +			compatible = "qcom,pm660-fg";
-> 
-> [ ... ]
-> 
->> +				     <0x0 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
->> +				     <0x0 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
->> +				     <0x0 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
-> 
-> [Severity: Low]
-> Should the dma-grant interrupt (0x44 0x2) use IRQ_TYPE_EDGE_RISING instead
-> of IRQ_TYPE_EDGE_BOTH?
 
-Downstream uses EDGE_BOTH.
+--lz3g6wchiugl7swz
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
+ out-of-band wakeup
+MIME-Version: 1.0
 
-Feel free to correct me if it's wrong.
+On 16.12.2026 16:49:56, Kendall Willis wrote:
+> Hi Marc,
+> On 11/24/26 06:46, Marc Kleine-Budde wrote:
+> > On 17.11.2026 15:22:13, Kendall Willis wrote:
+> > > This series introduces the "ti,am62-mcan" compatible which adds suppo=
+rt
+> > > for out-of-band wakeup capability in m_can devices.
+> > >
+> > > A corresponding DTS series enabling this feature on TI K3 AM62 family
+> > > of devices has been submitted separately:
+> > > "arm64: dts: ti: use ti,am62-mcan compatible for m_can devices" [1]
+> > This series looks good, but it depends on Markus' work. But LLM based
+> > review has found some issues ranked medium.
+> >
+> > | https://sashiko.dev/#/patchset/20261016-v7-3-topic-mcan-suspend-fix-f=
+ix-v2-0-7efa2b172cce@baylibre.com
+> > | https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261016-v7-3-top=
+ic-mcan-suspend-fix-fix-v2-0-7efa2b172cce@baylibre.com
+> >
+> > Without any comments by the author, Upstream will not take any patches
+> > with "medium" open issues.
+> >
+> > regards,
+> > Marc
+> >
+> If I rebase this series to not depend on Markus' work, would I be able to
+> get these patches upstreamed?
 
-David
+Yes - at least Markus' patches will not be the blocker.
 
-> 
-> Both pmi8998_fg in arch/arm64/boot/dts/qcom/pmi8998.dtsi and the binding
-> example in Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
-> use IRQ_TYPE_EDGE_RISING for this Gen3 MEM_IF interrupt, while the other
-> 15 interrupts match identically.
-> 
-> Although qcom_fg_gen3 does not currently request dma-grant,
-> IRQ_TYPE_EDGE_BOTH would fire spuriously on falling-edge grant deassertion
-> if a consumer later uses it.
-> 
+regards,
+Marc
 
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--lz3g6wchiugl7swz
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayMYBwAKCRDMOmT6rpmt
+0tvjAQCXdlJSbPfP/giOf2QSSDuHNL9w889TkXjQ/UFpTqBpIgEA2+jLLremUcWo
+Iju7IbxVhplheIuTgdrFob8muIuBAQ8=
+=PMJL
+-----END PGP SIGNATURE-----
+
+--lz3g6wchiugl7swz--
