@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381960;
-	b=iI9AWiegYb+ID971sVoJyVVAHJCPXRoJhPIK9dt9psa0QjIwuFAKXXqQwuk9Ycm1l4pd
-	 F+VLvb4XItGuqsVuZbdoOF174RFkobP4ceiu98WQ5DQkbONtELMAx0OqpwxJ08wfnJbKu
-	 c5O8CDdfHWwSNALkUEUOmv1SDzMaTDP7/KHqS/X5O3txANBjFZd3St2YLw8REJh5IYNQQ
-	 JqjbpWYFv28amvNR7UhO0Y2dPzDPEableR18jD3FszhknUc3vl3heH8PRxZSgB3XW3jy/
-	 J4wcw9uqpj3kqk5Rkd5Obqcmod2HqncW2i/CWEmCDRW6laDdukJsCzn1ZjGWLvOPtqw==
+	t=1797382033;
+	b=dUw3Bz9hZokd+i28BZlw1KUHwHDx2Cg3X2Su2x8f9F398LXdjPFk2wR/AsjN1d13Zrfs
+	 KrJSJQZT4ZmJy1TUZJkGxYhPn/K540Pr4yR96dw/oETtIKxtWXRtIbEFZ004iPFfiHk5K
+	 lLHXIS5S8611w7B7GCU7MbJ46KAwarJAz8K6RInglCBPnNlJIXmRHpX56+aNirS1oxppr
+	 c3leQ53Hjpm4EDyVte77l5G9mQxGyusUGOT3h0ZdwqndTW19P6ckw2rhsI/CEMEQbvTh4
+	 pApOi7fm2VpfKy/C4mXqCEGO0+9PP5UfSzU7yAFozFVieLSW5OTcsoKaFqrC0LjD9Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381960;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=75LRtUDdlZIA/1kDpvsbjCGiwbTXX5/PHvk17u6TCEk=;
-	b=Y0KCe4u0BxCFZedHyBgMSbZHjVmVd3jlU9YS0LTiv4bDWywydvDeCiv5ib1nPlC/YLhQ
-	 ESmNlMns79oe6vwxlKyUJUhe4yGGX1NuLbCFft/Ha1YNxiHMaWvrQhB1RH10y9ed76qwX
-	 Xznw7xNf/P69zh5AVPGbpwOKDAc0XuwBzupoN5WzhVCFsFWeXMM2HflNJpNSuqwaLZVaK
-	 IsSxkfuDE/RzSR7yqDaqAtXmaRzPCbl+V+BZbKI3LhqvdqSjZdO+73dQOxoRaDttDxEc2
-	 mqt7U6VvvFKOZhzP9Kq0jb7FZSGTHhkUGTui3/SJh6HcoC4O/gxEOKPlIRoFdlqPVVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382033;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fSY3HipEcnmTh9FWgEoGCtrOTJ4jZ5Mp6cbVXRa+w5A=;
+	b=ZFdJoiNxsjwCl/hkE22UUB8BU0c1CVSR51pwXWwvMECFDVxfCrx4aFp6p1vTMNiwAiMB
+	 PMETFmU8oskaoOCmDFxB0Nae8N/uneeXamtCQVvok6RuhxPUyHm0VrCTXsiRWpafiXdvz
+	 bHL59zSVBNbl2iLAvrBFIXp33+LWCMbEb2GH+FtO0HrBh5Zl5N3gxacYfuenQA37393AD
+	 FRSvILNnIMUxG2xTVaeiilhtMhPk7LUL25lW5WOsJ7IgGpg9s8sd3tZzqvlUvboVlacQt
+	 6GxR0KPG+gHLmM6PjoGWWyy7YSsVWM8raZ6C/bIQXGuNPZKP6Pq8liBXaden9q8fIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Urf4HPcM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3LrB9Xh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA56606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64E4606A31D;
+	Wed, 16 Dec 2026 00:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Urf4HPcM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06E151F00936;
-	Wed, 16 Dec 2026 00:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3LrB9Xh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365181F00936;
+	Wed, 16 Dec 2026 00:47:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381960;
-	bh=75LRtUDdlZIA/1kDpvsbjCGiwbTXX5/PHvk17u6TCEk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Urf4HPcM7IIg1s66J3IViLXdh+hg4Wl4c4MciJ3IAydaNOLSVgQrrBovrYasClgfS
-	 3n3XGInOUvphjWqHrWBeKVkQwWSTgLzzMhd2F7l7L67nVCovTdmEiunb5D6wqJIXnH
-	 iFzgQtVlWaMxMW164+XJ24w9VickFDhAJlFT1Es+D1cSec2oMDL7qJsAJi3oye6F/d
-	 I3ta4fPsyMK/Fp+pIJVJ2XjXlYSSw+c4ntvQNlnHfkFue8E8Nbv+Bk9M3uRR3A4n9H
-	 /zCxL3iDIx8HoAnxdvl9mJLdyCaRx1QtTveTxF6WvTuyP/fkB3jehmYWNut1MReVyq
-	 2+oVPJnEwyOGQ==
-Message-ID: <sashiko-outbox-271731@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 17/18] ARM: dts: qcom: msm8974: add the USB3
- controller and its PHYs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261216-msm8974-usb3-v3-17-22f424155c58@oss.qualcomm.com>
-References: <20261216-msm8974-usb3-v3-0-22f424155c58@oss.qualcomm.com>
- <20261216-msm8974-usb3-v3-17-22f424155c58@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797382033;
+	bh=fSY3HipEcnmTh9FWgEoGCtrOTJ4jZ5Mp6cbVXRa+w5A=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=F3LrB9Xh13G6ZCRUGdjB09Z3IEX+gcT1rS+h64DaMcOy64nw6UqtYH5jU6JYseeIs
+	 i+h3hiAExbbYWFkjxPpbbHE/EGpOm/1RflcIZKzSxxZD/aKihS7eadnBAXThnytuh9
+	 bipi760BU7eP3vEaiXrCvajTZ5XppzpgaLp4tONzFeAe/UdEoLhAgi5do8Tbjs8d/B
+	 sX9rQProce9MB3sHSUo3nVBFY/hEW1xoHFuAVeOsytuWOU4Sc0qvvXA6zYUBv9MBm4
+	 bfIdVkeVtHieEIEi5pyBo161Hk2QtidS4bMmlbWgwmUdxc+ebbjAPjUdNJJudwub2l
+	 LFxfNlAPoRw4Q==
+Date: Wed, 16 Dec 2026 00:47:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
+ <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261216004707.59454aeb@jic23-hlaptop>
+In-Reply-To: <20261215113012.50ff92155b256a65@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+	<20261214183126.d5b222dc3a747a44@analog.com>
+	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+	<20261215113012.50ff92155b256a65@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,90 +70,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 00:45:59 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: qcom: msm8974 USB3 PHYs keep clocks active after
-  VDDCX drop
---
 
-commit 9f11ca78241ac3f3e8e3be5c069b49280b37a32e
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
+> > > > +	{
+> > > > +		.name = "calibphase",  
+> > > 
+> > > We already have calibbias and caliboffset so maybe this can be supported
+> > > though the "usual" mechanics? I can see Jonathan wanting at least a
+> > > second user of it though...  
+> >
+> > admv1013 also has a calibphase attr, but in a differential channel.
+> > Then, maybe I could have it documented under:
+> >
+> > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+> 
+> Also meant that maybe it's time to move it to a normal channel attr
+> mask. Up to Jonathan though.
 
-ARM: dts: qcom: msm8974: add the USB3 controller and its PHYs
+This one is 'natural' enough that I think that is a good idea.
+However I think we just ran out of space.
+So we'd need to add a new set of info_mask_* and the available
+counter parts.
 
-This commit adds the DWC3 USB3 controller and its high-speed and SuperSpeed
-PHY nodes to the MSM8974 SoC devicetree.
+I don't have a particularly clean solution for that.
 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
-/qcom/qcom-msm8974.dtsi
-> index e405cf754c57a..bc90520d52474 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> @@ -497,6 +497,73 @@ saw3: power-manager@f90b9000 {
->  			reg =3D <0xf90b9000 0x1000>, <0xf9009000 0x1000>;
->  		};
-> =20
-> +		usb3: usb@f9200000 {
-> +			compatible =3D "qcom,msm8974-dwc3", "qcom,snps-dwc3";
-[ ... ]
-> +			clocks =3D <&gcc GCC_SYS_NOC_USB3_AXI_CLK>,
-> +				 <&gcc GCC_USB30_MASTER_CLK>,
-> +				 <&gcc GCC_USB30_SLEEP_CLK>,
-> +				 <&gcc GCC_USB30_MOCK_UTMI_CLK>;
-> +			clock-names =3D "cfg_noc",
-> +				      "core",
-> +				      "sleep",
-> +				      "mock_utmi";
-> +			assigned-clocks =3D <&gcc GCC_USB30_MOCK_UTMI_CLK>,
-> +					  <&gcc GCC_USB30_MASTER_CLK>;
-> +			assigned-clock-rates =3D <60000000>, <125000000>;
-> +			resets =3D <&gcc GCC_USB_30_BCR>;
-> +
-> +			power-domains =3D <&rpmpd MSM8974_VDDCX>;
-> +			required-opps =3D <&rpmpd_opp_nom>;
-> +
-> +			phys =3D <&usb3_hs_phy>,
-> +			       <&usb3_ss_phy>;
-> +			phy-names =3D "usb2-phy",
-> +				    "usb3-phy";
-[ ... ]
-> +		usb3_hs_phy: phy@f92f8800 {
-> +			compatible =3D "qcom,msm8974-usb-phy-hs";
-> +			reg =3D <0xf92f8800 0x30>;
-> +			clocks =3D <&gcc GCC_USB30_MOCK_UTMI_CLK>,
-> +				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
-> +			clock-names =3D "ref",
-> +				      "xo";
-[ ... ]
-> +		usb3_ss_phy: phy@f92f8830 {
-> +			compatible =3D "qcom,msm8974-usb-phy-ss";
-> +			reg =3D <0xf92f8830 0x30>;
-> +			clocks =3D <&gcc GCC_USB30_MASTER_CLK>,
-> +				 <&rpmcc RPM_SMD_DIFF_CLK>;
-> +			clock-names =3D "ref",
-> +				      "xo";
+Can either go u64 for each of them and have to bounce
+them through bitmap_from_u64() to use the iterators or
+add more unsigned longs.  I guess the first 32 lasted us
+quite a while so another 32 bits should take us through
+a few years.  After that we'll have to just add additional
+elements and have some.  So my preference is use u64 and
+have slightly more complex core code and set with BIT_ULL()
+for the upper bits.
 
-[Severity: Medium]
-Can runtime suspending usb3 drop its MSM8974_VDDCX nominal OPP vote while
-the PHYs keep the shared USB30 clocks and analog supplies active?
+Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+no impact on 64 bit systems.
 
-When usb3 runtime-suspends in host mode, dwc3_suspend_common() skips
-dwc3_phy_exit() and calls phy_pm_runtime_put_sync().  Since
-qcom_ipq806x_usb_phy_probe() never enables runtime PM on the PHY device,
-that call returns -ENOTSUPP and leaves the PHY clocks and supplies on.
+Whilst I have been assuming we'd need to do that sooner or later
+it feels a bit mean to make it Rodrigo's problem.
 
-dwc3_qcom_suspend() then drops GCC_USB30_MASTER_CLK (125 MHz) and
-GCC_USB30_MOCK_UTMI_CLK (60 MHz) only from refcount 2 to 1, while
-RPM_SMD_XO_CLK_SRC, RPM_SMD_DIFF_CLK, and the PHY regulators stay enabled.
-genpd_runtime_suspend() then clears usb3's rpmpd_opp_nom vote.
+Of course, maybe I can't count and we aren't there yet.
 
-Because usb3 is the only MSM8974_VDDCX consumer requesting rpmpd_opp_nom
-here and gcc-msm8974 does not vote for VDDCX, VDD_CX can drop below the
-nominal corner while both PHYs and their clocks remain active, risking
-hardware instability or hangs and blocking XO and regulator power savings.
+Jonathan
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-msm8974-us=
-b3-v3-0-22f424155c58@oss.qualcomm.com?part=3D17
