@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.0
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797444224;
-	b=i49XYAMFiFrzb9eE73BQz8qiRrAgSQVG9q6pxYD7Wi1UIG9l9+ToHAx/wYzVTFLLKBgC
-	 FM9t4t4Hm8QIpLl/QI//9ikO85cJxiLr8XmkPsgTcbp+QOJagjlfQFUysCaH8zBlTyxp3
-	 trLD7VunyNL2zqoTkjYZJ1xEVR3qIO6KOo1/H2EEQAbU1iTMilprb45zFK0lHUAgCSNPF
-	 gAtJxmJQJbVQlLxioKx6tT4ZuMAoz+qyXf7R3+JSHL2pFXkGLDKuSMquy9ApGG0cv8LPE
-	 njaUEOcUVcyTnlXnv6OJG6qVA1Cmswn6oQQDV1f2WFdZBcH578Li+EZ9COayICazyiA==
+	t=1797444230;
+	b=gz6GhHOgrV8R5NUyNaO4VTvlKynxp6T010F+UVcVuPfNQoiy5wktFfNmMs8LbtYirMLh
+	 YMnujIXze2fvi7yza2Eh6q35/sERxr9uFL2u1ET1PnUC7olu26y/51pNNI8O4i5h8U7VE
+	 aUkxzrThDwEG2wWJImW01DXWl/DzJtlXgmyw9ANdKfZC4g0IJ0kXKo5c6W1PaXb8TjBiJ
+	 Uv9kSx0jNRF09iqC783iipjUYkitci4xg6kgrBG0/pCTjJYlBv4xL8uH8Hua+0PkfoLWT
+	 oeQ5h2L1iI9xMN9vhIoWnXBwNeZLW60XLactaWJL19WmwV7hkkEOYL9zUT9oN6WZJrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444230;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GNKAZUVbORdQSI45Uga8oImsAkhNEQ9gkzJfJOThZjg=;
-	b=1xMNlpNWPauG6BeiNWw0+A+Kl/+tVZlA372RAMO2i4Ds1+crc3FRZfxyRHLq+S+3Z/6Z
-	 Icu9UP/dwWNpOFXbkIUhSBaUftgSI9fSAvfvSv/yQMXeKeeskugImk+FHKfEP15iANhoA
-	 6d9QnEstlFWG2VqCBfD6wPrbR5WesbwBwNuC/AntY/wyXpouHXREZmKWlvuRLFMzt2oGt
-	 VbEOtcNukoY98qwU2TSjMUE/28X4oSWpIC2zRkLfmO1MJRL8vB4vm+G86nL9eP/zaaEU0
-	 pXjojQeFJ3/dsN9drS9wvc2/dtlpOcndxEWN3nzhDwDq4d7NjCm0TY9937/DX3bpb7A==
+	bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=;
+	b=KDxgs4bwZKh5gF3/UqF3WZzhIk1zaaeLaOIjrEDMpxAvoqyqJz+DU0Nt3nUmTkJ89aCv
+	 lbCebiBvvjnXN8C0uEHs5yjSQjR7uCBSmvSc3d1WB/G3sxNYerWLNQ39b44zPvNmOdb1I
+	 WQMKr1PwWzu8wIRC4ZmtUHm0vj821ivNDbPj0IGDxqeypYlDQfmlqCEe/4C+2W9WONWP9
+	 bDPsGuxmHnQU9tq69nulNRYRC63BU8qENbQ2fUGkZ9W2hscY7D7KGtltn+0nPIGMARCMH
+	 uln0R0mBsySr3sYd+jmMWwYGyDKqVsUAgUw14JRndD4J6GTBKuB1fozDm7txPju+0Mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="v/1apekH";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.32
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010032.outbound.protection.outlook.com [52.101.85.32])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JZdZA45y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.0
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011000.outbound.protection.outlook.com [40.107.208.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B5160A2608;
-	Wed, 16 Dec 2026 18:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B5160A2608
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3417606A696;
+	Wed, 16 Dec 2026 18:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3417606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=v/1apekH
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JZdZA45y
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wtui/AeY4ENh22hjRLSVx7+hBP0/utHhhNgYj0Dn1Kk01mtYStghwNKnGZVa/NxcssMxsT/QJWOHId5xkuE408F+gg37gr4jHOvJGFukXnixL4NTV9C/4KQyqHheV8PRNgC5Dr8fO00P5H0Lk2ThmOk9bh6ySYsWtyqwgS/8ctnFXVKfa+g84OhVpL6hFG6RrBS/cuHu4J4GUdBMw1E+pP+6DhBcEK73mbWOtnFA49KvHF0FsNlIdIPmGJMmytXOaejQq4KrHWpGyNCZkv20uaJAAFd1SYf09s2yf0Iykqi+WTvIv5sYlsAibGij58yWb/Vq3gQF4/IEGou9ZwRp4A==
+ b=dj/dX2ppvsF6ZEtcVolMEFlE3otRqGWVq3heJ6aOzcGUsF+1+iZIeuhocu0E2u7bBVSeRHlgz7dyOKfXiAKWDCponJJ9+10iarSOD6zu7/9aRCEXD7ds9xFo+8Rp+2HDx0fWHk5+XD05U1VtlJ1A2NcX0GCtHT7VtR7XQhTTzVjJ6rfnV3sH3pKwNgjz9rwNL9UVtlz7TOBg0wLb5uWEm1Naw9+N1XJWUa7kBjUxjZetNQoObjdrqv4T6MVku9kBwTCuhjVlhrjZ7Yn/EmPaEI6jr6vp/dFaIbLhxY9QU7ejiinYeOxyvV/Fc3HubglZB+Gcx9ciseTe4XtS157uFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GNKAZUVbORdQSI45Uga8oImsAkhNEQ9gkzJfJOThZjg=;
- b=maswZOQUwev3PccEtQIZcSa8T5O+DLT0GpG2jHCNIl+KW1HUcCz2EkbHPf51TT7+hW1IBgJaUZGEOXmjlFrWT3lHiNF3BJ22zDyHt+hQFy8k/qB7tMYV2/LmHubzeuHA15SjBKt3k4GmlrV4rLvIeeeHd3XQ9xnVdTclfPYuwYR5u3V0zIzwZfdTHu0HhtVt3VOe+pCEm/zvs9xQSlmQ3ysVy1xZXJC6nIySqc4mZBZDiLdB1zTnk+d5LlJcrrt25un92yrECKO4Bw5ocD3nb1D2rPwQPi07q8v/EFy6un8fV9kY+uBsGA77xQEVjKswCVHXa4JRdrrp3hg8yA3MIA==
+ bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=;
+ b=HujH5V7U+rO6N+HKbmzL5CQvclwWNsEinu9UgBJ0vzBoTOEKY5vTbyh3MpeuHQDD51RT0Vmpnmo0vkADyTYzoilwqaIMM86PWCz3OjRFtiBhq5Cem3F0ZXBSxKFObvuPdttqK6qL6nArwHcioqPIXp/Da5yeq/ThR3SQ2OMwlicfi/GNhwyih+31s0XzLfNzJ+LAvYEBngNifmko+cOVzWlU/N/6Q5Ht8fvaodWlIoDyYte0luJ9KvD/tNJbSVxoJoaY6pnCWQssH0wpWq4Z3tiZYKvhhkqLkTbE0tORpfY2uHttapf+8QoPoeMsnx/x3pBQLNMh5YFbeS06LvsA5A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GNKAZUVbORdQSI45Uga8oImsAkhNEQ9gkzJfJOThZjg=;
- b=v/1apekHRnvBTd2rWiHDcXZUpYb/c/+ZHdNm+xVoPN+4Rd2EWgKJ01e5zeL/cnxEOeZSD0TR8xsW7o8LbXmCLtL8fK1ZVM4XKaWCSH3cdnrU5nEirVlf9l6W/c/ZM2eMr0cbhRnwevqBJCUCbQ1E+pD8Ss1se6mxjdTgkdGzWKw=
-Received: from BY3PR05CA0045.namprd05.prod.outlook.com (2603:10b6:a03:39b::20)
- by IA3PR12MB570242.namprd12.prod.outlook.com (2603:10b6:208:715::9) with
+ bh=vqsAnMce550Loy6gtP+a6Kf8QEMupsG5Ss238wrqPdo=;
+ b=JZdZA45y9yh5J3hRbrhmU92nJo/Bz4LecfQuK2UYldSS3b1eXd1bEsFcvvdCV5Ef2GPRPY1bE4m0ffJmnRyW9rAQiVX4S8pXSKfpeXUV6ynO4qUlu9RfTSJx3GV65jmmZUWfBZqG807mknaH2dJC3f0Cg9KISlxP5SLcIvCoyRA=
+Received: from DS7PR03CA0200.namprd03.prod.outlook.com (2603:10b6:5:3b6::25)
+ by DS0PR12MB7533.namprd12.prod.outlook.com (2603:10b6:8:132::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 18:03:30 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:a03:39b:cafe::14) by BY3PR05CA0045.outlook.office365.com
- (2603:10b6:a03:39b::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
- Dec 2026 18:03:28 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 18:03:28 +0000
+Received: from CY4PEPF000392DD.namprd03.prod.outlook.com
+ (2603:10b6:5:3b6:cafe::3d) by DS7PR03CA0200.outlook.office365.com
+ (2603:10b6:5:3b6::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 18:03:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,24 +80,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
+ CY4PEPF000392DD.mail.protection.outlook.com (10.167.247.123) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:28 +0000
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:27 +0000
 Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 12:02:36 -0600
+ 2026 12:02:35 -0600
 Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
  (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 10:01:57 -0800
+ 2026 10:01:45 -0800
 Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 12:01:51 -0600
+ Transport; Wed, 16 Dec 2026 12:01:40 -0600
 From: Srinivas Neeli <srinivas.neeli@amd.com>
-Date: Wed, 16 Dec 2026 23:31:02 +0530
-Subject: [PATCH net-next v5 5/8] net: xilinx: tsn: bring up the endpoint
- MCDMA channels
+Date: Wed, 16 Dec 2026 23:31:00 +0530
+Subject: [PATCH net-next v5 3/8] net: xilinx: tsn: add endpoint MAC driver
+ skeleton
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,7 +109,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261216-patches_v2_external-v5-5-94be9c41fec7@amd.com>
+Message-ID: <20261216-patches_v2_external-v5-3-94be9c41fec7@amd.com>
 References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
 To: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn
@@ -128,49 +128,39 @@ CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
 X-Mailer: b4 0.16.0
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|IA3PR12MB570242:EE_
-X-MS-Office365-Filtering-Correlation-Id: db2de271-b565-4569-f963-08df5b9ee36f
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392DD:EE_|DS0PR12MB7533:EE_
+X-MS-Office365-Filtering-Correlation-Id: 70f23549-c99d-4f0e-bcb5-08df5b9ee26f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|36860700016|82310400026|1800799024|376014|23010399003|11063799006|56012099006|261009223027099003|6133799003|921020|18002099003|22082099003|261022075727099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261022113327099003|261022105027099003|261021135927099003|261026140227099003|261021130227099003|261021123027099003|261026130827099003|261022115727099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|376014|23010399003|1800799024|7416014|22082099003|18002099003|921020|10067099003|261022075727099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261009223027099003|56012099006|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	tLizm0ssWQDDR+TvlgrXg/ZitD9hGC2gDUGF8pVNDvwjan+e19laRfPGqi2fBahgVdi7UBSAmVlyMVfEzKJow3dy2grVBew9I8mFy65Ygg3yxN8J+QrTW6KlTsACkoxBZsxrZ5iN9aFvK9PvjC4K92vE9ErZr84wWuwWJnP8toeHeYmpQoEntmDxX0x74joXbZH7o0OiNGGcH2DfFwDFPxlN3UB4maV8ySdOSIdc8lyeRLTENZ9BVt/eP02UXzUmzNkrT2tx7buXkncRca/uQGvYJbzvPJaffj8TJDNWApPPQb93EoXDK9lZJjbazQ6LCkMXJQEyHmrWrO+lpRwnSVCNLMVPomM+bHGeMXeRMQvxAEfm9Z+fAb0u9iLZNplca6CDBXF7PiIb9lSoFK9ei94HmNB1jWpB67FcatAWsiPdbQrYJ8FHL25auIqsGHzCM825i8MpJt4Yls4QiL7GJyHvtUBjxQmqdQPJMakHPGXl0ZUB0xCds2RhWaEwtyybuseUySyDqC0WP7yNdwOy2vpouGyzcvyQFa1izY1u3p/OWIdrddxg7asJkDTdbgwU1rsVzpf6zD6HrTLL5kVhXHwOeQ7Y+Tw5+FKKfRRGBRZFW0TeQBrAOzWI7SJ4doeknxPY0zpatBEZMi1xH70IWv2HQgHK+EJh0a9icITHPk1lKRDg8sPqj/vTX57CLABN4a8tCsm6rF+y2YQs4l/+RnfVz9CK+zdVCGqmLP2iHGs084/twhimfJ9d2dzkUFha
+	Gt7eDEyf7HzjeS3VgMOIRDAyYaEhvz2OF0oilsu/hRMXae8QMzLgo/OzpTh6qXfzSmmnB2ROPBtxiF1zWShxGqbw5pAxcAQY0OCo8Y4ryqo2ilue5hPDe7IMUN8wICXB5JlU9+YEsCDufsFoKDMH2mmnJexl+96Woq2eoid89EyqgUh26untDXxN7Ei0MgQqBsh3dgqX+D4brRtmjoolzTwBooBFCnOy99eRQjEZLf7+A9eEsIWk2ezOg0uMWcRcvCLR9N9YESDXN9znlcm26kBuUjoffbMQr/1cZceR4AI/2zJrVgSzTtADZbyeDunSMIWEY9PC3ciYwWfnoiaT3jnDarftEWP58DttuyGtmy4Dch0yK2+dxtfRRfzJd8MpbSiupW5/83vdxpq/5Rhwy+peQm+2/ToO2pxRhlA5iVe8lw5c6j6oj/x8hSwvzSgHiCi4Kmc/pYuPUmEwfeVE1YdQnS8uqBKBE85eCr5NTQUiFnirhDghVSHsdWBe8W6nacasWL0lnaJotXQoTv0qoZm/EELXaKgmzIyjduA/90O1rGBqVPxnE6OG79aSXteyTeA5ktSiYlo4j2GEJ0rhMK2qMILbfXfxj2TkjJ+16qw5OMWyZBUiR7G+Bof81MQvpqyDY6eRMTTbbVoPVPDMmp8VeUoRBq+04tvXymD9cWwtU0WqrmYSY2InMD77zsAWnsfLyN6jDgm6nGfa+AH3vvBmTctzUdjS/KVKXhXnksFrU1yj2q60XD8UuLQGXOjo
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(82310400026)(1800799024)(376014)(23010399003)(11063799006)(56012099006)(261009223027099003)(6133799003)(921020)(18002099003)(22082099003)(261022075727099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261021135927099003)(261026140227099003)(261021130227099003)(261021123027099003)(261026130827099003)(261022115727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(376014)(23010399003)(1800799024)(7416014)(22082099003)(18002099003)(921020)(10067099003)(261022075727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	vtzS94UecQvbLXmyVrrNJjunIsypI/56z9I7YZTwETjsvYxfYLrxGvGky1t2YMwXfqPfsydRLseiQX9FvIvWZQ+XzUvuYt5zSXt5Rs46/yTsHUvFqzRDEj1SsBBpyNzJg/If76qlDQVOn04g60AosQbF93sB/lu1GvlxCeXlYSak+GiOq32vLmZ5DreLOUnelTFIugnqX2AUNngqwF4l5wqE1GYmdwA9/1vuwNNUtPExMNntnO85eNMhUDvuno6UmI2U66EHLOq/h1Us4ZYLAGSfQAJBWNUv055+4at3xhHRb1A7p5f0rN7JAHqv/sNcJ7k9JkeRFqgxL233KawYq3CmqurH873TgnExWj5Syi8wCGNMX7XTfVMjOt+e5V+n/xDY0cgENsirP1wqgNEfwm2p9nEaM8zB4YhQn05g/y6Tf09/sLOFLbb4Vk+14IYz
+	9h5E7Ay9QqExArOvdaGNo+YBil3n3jTPPbdSVdMZO12m2gabH7BaRoi+JD1oUlhz7VK06ctdJHW7mBIL7bMpoJ1oVqDssciStZa9kbS80loyEE9qUX4USboJsFBiLR8i+87XKD8mc79WzhDk921uKDRog4W0f/WW6BUI62lDUPXyYbysTA5I9dTdl3iJ7hWJOYafqqNVOfqJj9jE9xZ2KHzTGOekHwJaBYE/kqVBVTguLwm/HcwIQxI1lKMPtPYfCRjRl8/J0ePYrRhahlZ29EgRNb6zcNrEFR9xsmuC9o+53kMbH6ItQ/r8/jzIS6fNB3FDv5FUJ4ofNpwq5diltJvnt0Yb6sjh520M6SwSoecSROe1DZ9Lvpue9tvmREDyyfuIQagiK4PmSGSNbPDpVh+clbAzcqVZHqw34HlcwT8DIKNEUJ5c49FNFmwDwYOM
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:28.8002
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:27.0949
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: db2de271-b565-4569-f963-08df5b9ee36f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70f23549-c99d-4f0e-bcb5-08df5b9ee26f
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
+	CY4PEPF000392DD.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB570242
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7533
 
-Before the endpoint can move frames, each MCDMA channel needs a ring of
-buffers and a live dmaengine channel.
+The TSN Endpoint MAC owns the IP's host-side MCDMA data path and is the
+netdev physically wired to the CPU. The DSA switch needs this netdev to
+exist as its conduit.
 
-Request every TX and RX channel named in the device tree at probe and
-hold them for the lifetime of the device. dma_request_chan() returns
--EPROBE_DEFER until the MCDMA provider is bound, and probe is the only
-context the driver core retries, so acquiring the channels here keeps
-the deferral where it can be handled. Holding them also pins the
-provider, so the channels cannot go away while the interface is down.
-
-Reset the controller once at probe through the first held TX channel. An
-MCDMA soft reset resets the whole core, so any channel of the instance
-reaches it.
-
-Give each channel a ring of preallocated SKB descriptor slots when the
-interface opens, and tear the rings down on stop, where
-dmaengine_terminate_sync() returns each channel to a clean state. Add
-the XILINX_DMA dependency for the dmaengine and Xilinx DMA APIs.
+Add a platform driver (compatible "xlnx,tsn-ep-mac") for the endpoint.
+Register the netdev with the standard eth%d name, set its MAC address, and
+provide minimal netdev and ethtool ops. ndo_open starts the queues and
+ndo_start_xmit drops frames.
 
 Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
 Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
@@ -178,456 +168,229 @@ Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
 
 ---
 Changes in v4:
-- Describe @dma_address as the DMA address of the first sgl entry. It
-  holds a dma_addr_t from the DMA mapping, not a physical address.
+- Use alloc_etherdev() so the standard eth%d name is registered with
+  NET_NAME_ENUM.
 
 Changes in v3:
-- Acquire every TX and RX channel in probe and hold them until remove.
-  ndo_open now only builds the rings. dma_request_chan() is the call that
-  can return -EPROBE_DEFER and probe is the only context the driver core
-  retries, so the deferral no longer has to be translated in ndo_open.
-  Holding the channels also pins the MCDMA provider, so it cannot go away
-  while the interface is down.
-- Reset the controller through the first held TX channel instead of
-  requesting and releasing a channel for the reset alone.
-- Move the closing flag (field, kernel-doc and its ndo_open/ndo_stop
-  writes) to the RX data path patch, where it is first read. Drop the
-  unused io.h include and move circ_buf.h and spinlock.h to the RX patch
-  that first uses CIRC_SPACE() and spinlock_t.
-- Reword the commit description for the probe-time channel acquisition.
+- Register the netdev with the standard eth%d name (NET_NAME_UNKNOWN) instead
+  of a custom "ep%d".
 
 Changes in v2:
-- Request a channel at probe time so -EPROBE_DEFER stays in the probe path and
-  ndo_open never hands a deferral back to userspace.
-- Request the channels by their real dma-names index, not a dense 0..N-1
-  sequence.
-- Reword the commit message so the reset reads as probe-time through the first
-  mapped TX channel, not on open.
+- Name the netdev ep%d with NET_NAME_ENUM instead of a fixed "ep", so a second
+  IP instance does not clash on register_netdev(). The %d enumeration is what
+  NET_NAME_ENUM describes, and it matches the eth%d naming in net/dsa/user.c.
+- Drop the mapped but unused register window (ep->regs and its ioremap).
+  It was intended for QBV support, which is not part of this series, so the
+  endpoint driver does not use it. The mapping will be re-added when QBV
+  support lands.
+- Use dev_kfree_skb_any() on the drop path, not dev_kfree_skb().
+- Drop the mod_devicetable.h include, platform_device.h already pulls it in.
 ---
- drivers/net/ethernet/xilinx/tsn/Kconfig         |   1 +
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c | 316 +++++++++++++++++++++++-
- 2 files changed, 315 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/xilinx/tsn/Makefile          |   2 +-
+ drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h      |  15 +++
+ drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c   | 143 ++++++++++++++++++++++
+ drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c |   3 +
+ 4 files changed, 162 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/xilinx/tsn/Kconfig b/drivers/net/ethernet/xilinx/tsn/Kconfig
-index 3164d1ce7caa..673c86ca99cd 100644
---- a/drivers/net/ethernet/xilinx/tsn/Kconfig
-+++ b/drivers/net/ethernet/xilinx/tsn/Kconfig
-@@ -6,6 +6,7 @@
- config XILINX_TSN
- 	tristate "Xilinx TSN Ethernet driver"
- 	depends on OF_ADDRESS
-+	depends on XILINX_DMA
- 	help
- 	  This driver supports the AMD/Xilinx Time-Sensitive Networking
- 	  (TSN) Endpoint Ethernet MAC IP. It provides the wrapper device
+diff --git a/drivers/net/ethernet/xilinx/tsn/Makefile b/drivers/net/ethernet/xilinx/tsn/Makefile
+index 6f99226f3dc8..5886828b386f 100644
+--- a/drivers/net/ethernet/xilinx/tsn/Makefile
++++ b/drivers/net/ethernet/xilinx/tsn/Makefile
+@@ -1,2 +1,2 @@
+ obj-$(CONFIG_XILINX_TSN) += xilinx_tsn.o
+-xilinx_tsn-y := xilinx_tsn_main.o
++xilinx_tsn-y := xilinx_tsn_main.o xilinx_tsn_ep.o
+diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h
+new file mode 100644
+index 000000000000..b0757e22d1fd
+--- /dev/null
++++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * AMD/Xilinx TSN Endpoint Ethernet MAC driver, shared definitions.
++ *
++ * Copyright (C) 2026 Advanced Micro Devices, Inc.
++ */
++
++#ifndef _XILINX_TSN_H
++#define _XILINX_TSN_H
++
++#include <linux/platform_device.h>
++
++extern struct platform_driver xlnx_tsn_ep_driver;
++
++#endif /* _XILINX_TSN_H */
 diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-index 9458db38255d..52d2da04a5d8 100644
---- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+new file mode 100644
+index 000000000000..b6458bb0ba0f
+--- /dev/null
 +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-@@ -6,6 +6,9 @@
-  */
- 
- #include <linux/bitops.h>
-+#include <linux/dma/xilinx_dma.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/dmaengine.h>
- #include <linux/etherdevice.h>
- #include <linux/ethtool.h>
- #include <linux/if_ether.h>
-@@ -16,6 +19,8 @@
- #include <linux/of.h>
- #include <linux/of_net.h>
- #include <linux/platform_device.h>
-+#include <linux/scatterlist.h>
-+#include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/types.h>
- 
-@@ -31,6 +36,47 @@
- #define TSN_MAX_VLAN_FRAME_SIZE		(ETH_DATA_LEN + VLAN_ETH_HLEN + \
- 					 ETH_FCS_LEN)
- 
-+#define TX_BD_NUM_DEFAULT		64
-+#define RX_BD_NUM_DEFAULT		128
+@@ -0,0 +1,143 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * AMD/Xilinx TSN Endpoint MAC driver.
++ *
++ * Copyright (C) 2026 Advanced Micro Devices, Inc.
++ */
++
++#include <linux/etherdevice.h>
++#include <linux/ethtool.h>
++#include <linux/if_ether.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/netdevice.h>
++#include <linux/of.h>
++#include <linux/of_net.h>
++#include <linux/platform_device.h>
++#include <linux/string.h>
++#include <linux/types.h>
++
++#include "xilinx_tsn.h"
++
++#define DRIVER_NAME			"xilinx_tsn_ep"
 +
 +/**
-+ * struct skbuf_dma_descriptor - skb container for each in-flight DMA descriptor
-+ * @sgl: scatter-gather list backing the DMA mapping
-+ * @desc: dmaengine descriptor handle
-+ * @dma_address: DMA address of the first sgl entry (RX path)
-+ * @skb: SKB owning the buffer
-+ * @sg_len: number of valid entries in @sgl (TX path)
++ * struct xlnx_tsn_ep - EP MAC private data, embedded in net_device priv area
++ * @ndev: the conduit netdev
++ * @dev: backing device
 + */
-+struct skbuf_dma_descriptor {
-+	struct scatterlist sgl[MAX_SKB_FRAGS + 1];
-+	struct dma_async_tx_descriptor *desc;
-+	dma_addr_t dma_address;
-+	struct sk_buff *skb;
-+	int sg_len;
++struct xlnx_tsn_ep {
++	struct net_device *ndev;
++	struct device *dev;
 +};
 +
-+/**
-+ * struct xlnx_tsn_ep_dma_chan - one DMA channel and its SKB ring
-+ * @skb_ring: per-slot SKB descriptors
-+ * @ep: pointer back to the owning EP instance
-+ * @chan: dmaengine channel handle
-+ * @dma_dev: device used for DMA mapping (the DMA engine, not the EP)
-+ * @ring_head: producer index
-+ * @ring_tail: consumer index
-+ * @ring_size: number of slots in @skb_ring
-+ * @is_tx: true for TX channels, false for RX
-+ */
-+struct xlnx_tsn_ep_dma_chan {
-+	struct skbuf_dma_descriptor **skb_ring;
-+	struct xlnx_tsn_ep *ep;
-+	struct dma_chan *chan;
-+	struct device *dma_dev;
-+	u32 ring_head;
-+	u32 ring_tail;
-+	u32 ring_size;
-+	bool is_tx;
-+};
-+
- /**
-  * struct xlnx_tsn_ep - EP MAC private data, embedded in net_device priv area
-  * @ndev: the conduit netdev
-@@ -40,6 +86,10 @@
-  * @tx_dma_chan_map: TX queue to tx_chanN map, or TSN_DMA_CH_INVALID when
-  *	the queue has no channel
-  * @max_frm_size: maximum frame size accepted on RX
-+ * @tx_dma: dmaengine TX channels, held from probe until remove
-+ * @rx_dma: dmaengine RX channels, held from probe until remove
-+ * @tx_chans: array of TX channels (size @num_tx_queues)
-+ * @rx_chans: array of RX channels (size @num_rx_queues)
-  */
- struct xlnx_tsn_ep {
- 	struct net_device *ndev;
-@@ -48,8 +98,21 @@ struct xlnx_tsn_ep {
- 	u32 num_rx_queues;
- 	u32 tx_dma_chan_map[TSN_MAX_TX_QUEUE];
- 	u32 max_frm_size;
-+
-+	struct dma_chan *tx_dma[TSN_MAX_TX_QUEUE];
-+	struct dma_chan *rx_dma[TSN_MAX_RX_QUEUE];
-+
-+	struct xlnx_tsn_ep_dma_chan **tx_chans;
-+	struct xlnx_tsn_ep_dma_chan **rx_chans;
-+
- };
- 
-+static inline struct skbuf_dma_descriptor *
-+ep_get_desc(struct xlnx_tsn_ep_dma_chan *xchan, int idx)
++static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
 +{
-+	return xchan->skb_ring[idx];
++	dev_kfree_skb_any(skb);
++	DEV_STATS_INC(ndev, tx_dropped);
++	return NETDEV_TX_OK;
 +}
 +
- static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- {
- 	dev_kfree_skb_any(skb);
-@@ -57,8 +120,21 @@ static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
- 	return NETDEV_TX_OK;
- }
- 
-+static int ep_init_dmaengine(struct xlnx_tsn_ep *ep);
-+static void ep_exit_dmaengine(struct xlnx_tsn_ep *ep);
++static int ep_open(struct net_device *ndev)
++{
++	netif_tx_start_all_queues(ndev);
 +
- static int ep_open(struct net_device *ndev)
- {
-+	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
++	return 0;
++}
++
++static int ep_stop(struct net_device *ndev)
++{
++	netif_tx_disable(ndev);
++
++	return 0;
++}
++
++static void ep_get_drvinfo(struct net_device *ndev, struct ethtool_drvinfo *ed)
++{
++	strscpy(ed->driver, DRIVER_NAME, sizeof(ed->driver));
++}
++
++static const struct net_device_ops ep_netdev_ops = {
++	.ndo_open		= ep_open,
++	.ndo_stop		= ep_stop,
++	.ndo_start_xmit		= ep_start_xmit,
++	.ndo_validate_addr	= eth_validate_addr,
++	.ndo_set_mac_address	= eth_mac_addr,
++};
++
++static const struct ethtool_ops ep_ethtool_ops = {
++	.get_drvinfo	= ep_get_drvinfo,
++};
++
++static int xlnx_tsn_ep_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct net_device *ndev;
++	struct xlnx_tsn_ep *ep;
++	u8 mac_addr[ETH_ALEN];
 +	int ret;
 +
-+	ret = ep_init_dmaengine(ep);
-+	if (ret) {
-+		netdev_err(ndev, "failed to initialize DMA engine\n");
-+
-+		return ret;
-+	}
-+
- 	netif_tx_start_all_queues(ndev);
- 
- 	return 0;
-@@ -66,7 +142,10 @@ static int ep_open(struct net_device *ndev)
- 
- static int ep_stop(struct net_device *ndev)
- {
-+	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
-+
- 	netif_tx_disable(ndev);
-+	ep_exit_dmaengine(ep);
- 
- 	return 0;
- }
-@@ -88,6 +167,228 @@ static const struct ethtool_ops ep_ethtool_ops = {
- 	.get_drvinfo	= ep_get_drvinfo,
- };
- 
-+static struct xlnx_tsn_ep_dma_chan *
-+ep_alloc_dma_chan(struct xlnx_tsn_ep *ep, struct dma_chan *dma_chan,
-+		  bool is_tx, int ring_size)
-+{
-+	struct xlnx_tsn_ep_dma_chan *chan;
-+	int i;
-+
-+	chan = kzalloc_obj(*chan);
-+	if (!chan)
-+		return ERR_PTR(-ENOMEM);
-+
-+	chan->chan = dma_chan;
-+
-+	chan->skb_ring = kcalloc(ring_size, sizeof(*chan->skb_ring), GFP_KERNEL);
-+	if (!chan->skb_ring) {
-+		kfree(chan);
-+		return ERR_PTR(-ENOMEM);
-+	}
-+
-+	for (i = 0; i < ring_size; i++) {
-+		chan->skb_ring[i] = kzalloc_obj(*chan->skb_ring[i]);
-+		if (!chan->skb_ring[i]) {
-+			while (--i >= 0)
-+				kfree(chan->skb_ring[i]);
-+			kfree(chan->skb_ring);
-+			kfree(chan);
-+			return ERR_PTR(-ENOMEM);
-+		}
-+	}
-+
-+	chan->is_tx = is_tx;
-+	chan->ep = ep;
-+	chan->ring_size = ring_size;
-+	chan->dma_dev = dmaengine_get_dma_device(chan->chan);
-+
-+	return chan;
-+}
-+
-+static void ep_free_dma_chan(struct xlnx_tsn_ep_dma_chan *chan)
-+{
-+	int i;
-+
-+	if (!chan)
-+		return;
-+
-+	if (chan->chan)
-+		dmaengine_terminate_sync(chan->chan);
-+
-+	if (chan->is_tx) {
-+		while (chan->ring_tail != chan->ring_head) {
-+			struct skbuf_dma_descriptor *skbuf_dma;
-+
-+			skbuf_dma = chan->skb_ring[chan->ring_tail &
-+						  (chan->ring_size - 1)];
-+			if (skbuf_dma && skbuf_dma->skb) {
-+				dma_unmap_sg(chan->dma_dev, skbuf_dma->sgl,
-+					     skbuf_dma->sg_len, DMA_TO_DEVICE);
-+				dev_kfree_skb_any(skbuf_dma->skb);
-+				skbuf_dma->skb = NULL;
-+			}
-+			chan->ring_tail++;
-+		}
-+	}
-+
-+	if (chan->skb_ring) {
-+		for (i = 0; i < chan->ring_size; i++) {
-+			struct skbuf_dma_descriptor *skbuf_dma = chan->skb_ring[i];
-+
-+			if (skbuf_dma && !chan->is_tx && skbuf_dma->skb) {
-+				dma_unmap_single(chan->dma_dev,
-+						 skbuf_dma->dma_address,
-+						 chan->ep->max_frm_size,
-+						 DMA_FROM_DEVICE);
-+				dev_kfree_skb_any(skbuf_dma->skb);
-+			}
-+			kfree(chan->skb_ring[i]);
-+		}
-+		kfree(chan->skb_ring);
-+	}
-+	kfree(chan);
-+}
-+
-+static void ep_exit_dmaengine(struct xlnx_tsn_ep *ep)
-+{
-+	int i;
-+
-+	if (ep->tx_chans) {
-+		for (i = 0; i < ep->num_tx_queues; i++)
-+			ep_free_dma_chan(ep->tx_chans[i]);
-+		kfree(ep->tx_chans);
-+		ep->tx_chans = NULL;
-+	}
-+	if (ep->rx_chans) {
-+		for (i = 0; i < ep->num_rx_queues; i++)
-+			ep_free_dma_chan(ep->rx_chans[i]);
-+		kfree(ep->rx_chans);
-+		ep->rx_chans = NULL;
-+	}
-+}
-+
-+static int ep_init_dmaengine(struct xlnx_tsn_ep *ep)
-+{
-+	int tx_allocated = 0, rx_allocated = 0;
-+	int i, ret;
-+
-+	ep->tx_chans = kcalloc(ep->num_tx_queues, sizeof(*ep->tx_chans),
-+			       GFP_KERNEL);
-+	if (!ep->tx_chans)
++	ndev = alloc_etherdev(sizeof(*ep));
++	if (!ndev)
 +		return -ENOMEM;
 +
-+	ep->rx_chans = kcalloc(ep->num_rx_queues, sizeof(*ep->rx_chans),
-+			       GFP_KERNEL);
-+	if (!ep->rx_chans) {
-+		ret = -ENOMEM;
-+		goto err_free_tx;
++	SET_NETDEV_DEV(ndev, dev);
++	ndev->netdev_ops = &ep_netdev_ops;
++	ndev->ethtool_ops = &ep_ethtool_ops;
++	ndev->features = NETIF_F_SG;
++
++	ep = netdev_priv(ndev);
++	ep->ndev = ndev;
++	ep->dev = dev;
++
++	ret = of_get_mac_address(dev->of_node, mac_addr);
++	if (ret == -EPROBE_DEFER) {
++		goto err_free_ndev;
++	} else if (!ret && is_valid_ether_addr(mac_addr)) {
++		eth_hw_addr_set(ndev, mac_addr);
++	} else {
++		eth_hw_addr_random(ndev);
++		dev_info(dev, "no valid MAC in DT, using random address %pM\n",
++			 ndev->dev_addr);
 +	}
 +
-+	for (i = 0; i < ep->num_tx_queues; i++) {
-+		ep->tx_chans[i] = ep_alloc_dma_chan(ep, ep->tx_dma[i], true,
-+						    TX_BD_NUM_DEFAULT);
-+		if (IS_ERR(ep->tx_chans[i])) {
-+			ret = PTR_ERR(ep->tx_chans[i]);
-+			ep->tx_chans[i] = NULL;
-+			goto err_free_chans;
-+		}
-+		tx_allocated++;
-+	}
++	platform_set_drvdata(pdev, ep);
 +
-+	for (i = 0; i < ep->num_rx_queues; i++) {
-+		ep->rx_chans[i] = ep_alloc_dma_chan(ep, ep->rx_dma[i], false,
-+						    RX_BD_NUM_DEFAULT);
-+		if (IS_ERR(ep->rx_chans[i])) {
-+			ret = PTR_ERR(ep->rx_chans[i]);
-+			ep->rx_chans[i] = NULL;
-+			goto err_free_chans;
-+		}
-+		rx_allocated++;
++	ret = register_netdev(ndev);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register net device\n");
++		goto err_free_ndev;
 +	}
 +
 +	return 0;
 +
-+err_free_chans:
-+	while (--rx_allocated >= 0)
-+		ep_free_dma_chan(ep->rx_chans[rx_allocated]);
-+	while (--tx_allocated >= 0)
-+		ep_free_dma_chan(ep->tx_chans[tx_allocated]);
-+	kfree(ep->rx_chans);
-+	ep->rx_chans = NULL;
-+err_free_tx:
-+	kfree(ep->tx_chans);
-+	ep->tx_chans = NULL;
++err_free_ndev:
++	free_netdev(ndev);
 +	return ret;
 +}
 +
-+static void ep_release_dma_chans(struct xlnx_tsn_ep *ep)
++static void xlnx_tsn_ep_remove(struct platform_device *pdev)
 +{
-+	unsigned int i;
++	struct xlnx_tsn_ep *ep = platform_get_drvdata(pdev);
 +
-+	for (i = 0; i < ep->num_tx_queues; i++) {
-+		if (ep->tx_dma[i]) {
-+			dma_release_channel(ep->tx_dma[i]);
-+			ep->tx_dma[i] = NULL;
-+		}
-+	}
++	if (!ep)
++		return;
 +
-+	for (i = 0; i < ep->num_rx_queues; i++) {
-+		if (ep->rx_dma[i]) {
-+			dma_release_channel(ep->rx_dma[i]);
-+			ep->rx_dma[i] = NULL;
-+		}
-+	}
++	unregister_netdev(ep->ndev);
++	free_netdev(ep->ndev);
 +}
 +
-+static int ep_request_dma_chans(struct xlnx_tsn_ep *ep,
-+				const u32 *rx_dma_chan_map)
-+{
-+	struct dma_chan *chan;
-+	char name[16];
-+	unsigned int i;
-+	int ret;
++static const struct of_device_id xlnx_tsn_ep_of_match[] = {
++	{ .compatible = "xlnx,tsn-ep-mac" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, xlnx_tsn_ep_of_match);
 +
-+	for (i = 0; i < ep->num_tx_queues; i++) {
-+		snprintf(name, sizeof(name), "tx_chan%u", ep->tx_dma_chan_map[i]);
-+		chan = dma_request_chan(ep->dev, name);
-+		if (IS_ERR(chan)) {
-+			ret = PTR_ERR(chan);
-+			goto err_release;
-+		}
-+		ep->tx_dma[i] = chan;
-+	}
-+
-+	for (i = 0; i < ep->num_rx_queues; i++) {
-+		snprintf(name, sizeof(name), "rx_chan%u", rx_dma_chan_map[i]);
-+		chan = dma_request_chan(ep->dev, name);
-+		if (IS_ERR(chan)) {
-+			ret = PTR_ERR(chan);
-+			goto err_release;
-+		}
-+		ep->rx_dma[i] = chan;
-+	}
-+
-+	return 0;
-+
-+err_release:
-+	ep_release_dma_chans(ep);
-+
-+	return dev_err_probe(ep->dev, ret, "failed to request %s\n", name);
-+}
-+
-+static int ep_reset_dma_controller(struct xlnx_tsn_ep *ep)
-+{
-+	struct xilinx_vdma_config cfg = { .reset = 1 };
-+	int ret;
-+
-+	ret = xilinx_vdma_channel_set_config(ep->tx_dma[0], &cfg);
-+	if (ret < 0)
-+		return dev_err_probe(ep->dev, ret,
-+				     "failed to reset DMA controller\n");
-+
-+	return 0;
-+}
-+
- /*
-  * Parse the "tx-queues-config" child of the EP node. The logical queue
-  * index is taken from the "queue<N>" node name, so the mapping does not
-@@ -291,9 +592,17 @@ static int xlnx_tsn_ep_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_free_ndev;
++struct platform_driver xlnx_tsn_ep_driver = {
++	.probe	= xlnx_tsn_ep_probe,
++	.remove	= xlnx_tsn_ep_remove,
++	.driver	= {
++		.name		= DRIVER_NAME,
++		.of_match_table	= xlnx_tsn_ep_of_match,
++	},
++};
+diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
+index 433287088175..da11bf7d0f3a 100644
+--- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
++++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c
+@@ -15,6 +15,8 @@
+ #include <linux/slab.h>
+ #include <linux/types.h>
  
-+	ret = ep_request_dma_chans(ep, rx_dma_chan_map);
-+	if (ret)
-+		goto err_free_ndev;
++#include "xilinx_tsn.h"
 +
-+	ret = ep_reset_dma_controller(ep);
-+	if (ret)
-+		goto err_release_chans;
-+
- 	ret = of_get_mac_address(dev->of_node, mac_addr);
- 	if (ret == -EPROBE_DEFER) {
--		goto err_free_ndev;
-+		goto err_release_chans;
- 	} else if (!ret && is_valid_ether_addr(mac_addr)) {
- 		eth_hw_addr_set(ndev, mac_addr);
- 	} else {
-@@ -307,11 +616,13 @@ static int xlnx_tsn_ep_probe(struct platform_device *pdev)
- 	ret = register_netdev(ndev);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to register net device\n");
--		goto err_free_ndev;
-+		goto err_release_chans;
- 	}
+ #define TSN_NUM_CLOCKS		6
  
- 	return 0;
+ /**
+@@ -71,6 +73,7 @@ static struct platform_driver tsn_driver = {
  
-+err_release_chans:
-+	ep_release_dma_chans(ep);
- err_free_ndev:
- 	free_netdev(ndev);
- 	return ret;
-@@ -325,6 +636,7 @@ static void xlnx_tsn_ep_remove(struct platform_device *pdev)
- 		return;
+ static struct platform_driver * const tsn_drivers[] = {
+ 	&tsn_driver,
++	&xlnx_tsn_ep_driver,
+ };
  
- 	unregister_netdev(ep->ndev);
-+	ep_release_dma_chans(ep);
- 	free_netdev(ep->ndev);
- }
- 
+ static int __init xlnx_tsn_init(void)
 
 -- 
 2.43.0
