@@ -1,60 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417311;
-	b=ZHvyCR0ji7CX0RgGRqPw/nj0n8LDfmTeaxf2fMYso+NaIS/CDVkYNQ2eugG18DtgYjVi
-	 3EtGjJsbNh6bQEpLN3f+Hjkny2KfiyZU9YbAwPJpSd/SW0XzNKatXqJyrJ5UCIq+2wmGt
-	 /Qz/ZesNO6xwFH3XILP4ScOyUd6r1FEunHZVKRqjn4ixZEf+q4dfwdz8kEtQPNQ1QvSJz
-	 WRd2EIKnLT4fHwzz4yoRXvgEQ3QMl7laxMHqMzA1GkZe5JmzH1qZSvZGaznjt9VtryW8N
-	 niKvYesPNQPNcxYQ/SQbozA8r8HIOIDS2YPnubFbDFWtiKfSACGQ3Zpj5r9VX656xhw==
+	t=1797417329;
+	b=MwswH+B/Qb+e0hgk2Ehk3T+lgImg8rcKnsJ0tou66j7DQ9lUNNJDfiMulT9sJ7SqzLf4
+	 pjBmbox9UN/5Fb5BwOmS2pRvpfcrGSxyJKaHHdBXJSflup/teVN/iHbH6dFUXRb/qoaDY
+	 L/is25sH0wEtkLsJUfHG5y6n3+MskbiWV1ClfHxmFh/JHMt9OX31h7+EOXMGxxMgA44U/
+	 E4HTllOSm5sqQ+lglCEnaGrOfoLSRoYeHZ6aZrNTMQtNhVORGK8E3feUI5uzQJxWxVirc
+	 lb7SLWTcOtie+rnitQFpCTHIR7ctQzmPHlykAQH5Cv6lsZh4oAlxmuQ3+5ZwrH97IiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417311;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
-	b=dPUpw/+7QOOqfSnzzbOAOvHC/fuIwF6di8BtpECLupGr39npPaFXyHjVQFG1GH+A/j1S
-	 D1LIU8VyozC2MRAEktuVGeIlR1LwPSjiCBMzuDlHVpA5Tunhegh/oA1C/PktGeY7IbmSq
-	 3iBurTMO+DmtnlxGIQJd8zVb+hHGXkY/8E/38a1N4mmJnNVAPzEzYaF8JjvMGEvgf1wmt
-	 oABCq4I4zZRHHatApMfiqSRvonNahta+dKCrqdWWP7DPWykDSYVqZsd6CrhDfObudb2Y7
-	 plrovg/fplPWGSruvPXTtxTADrceATKTZTEgFkT/2S/j4vl0GnSftLjPzSYPqnDOC/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417329;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=16kBBg4G+nSImP0BnT73pyG2O/cMyEn9FMdU+dBnQQw=;
+	b=CUvv3misFDynmeIA9mxhAla2sFgmAjw7lOlxQpSco82YI9OlVj5WynDlUAWVcSUVbmz5
+	 2UagKJAF/bxaEE+hR302ARgPhUQslxq3IL8fbSVgcgv50YI3hDOTdmK+rUWgDzyL0qOMg
+	 9xyD9dGLFmyWyyDi419vnLzrcCAer/MXU2VZqia+qQ40DaIM2TNp3Nx6PBHRBY7DLAA5P
+	 FqbF+/jkQZJfN1RS3Hr+yUrtNlQeErx7LtP2hnShbJSxK+x/nye47vZ192Zk+gvkWGti3
+	 udB7wBTaYryAYXNMjZMj+uIpEtqM9sEQGjFYr+i1L1eTlWJYtx/mlTOndQGmA+hb8XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD173606A31F;
-	Wed, 16 Dec 2026 10:35:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEN3cCay
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ABC71F01566;
-	Wed, 16 Dec 2026 10:35:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417311;
-	bh=Yb+PFQPKh1rr7kdnvDQM2Ec+lcXO7aWs3Q2Zwon2ETk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iEN3cCayFoLe8j4EVDH2mupiCXTdQ4bMoY0yUUwyRQ87k91RS/1C9PQhqqTLQvQKw
-	 D8MM7/f+/6RSj2loYgX61SmAReNrqK4c9cYj2NHNWvk9abUlCXEXU59egV9vVo+Irh
-	 by4wuiTSuU3cn4dBsnUPjHGRe1YNjEWRs2gtz8VJKd/832vXAyGaIoGVirhSIdpT0/
-	 LPTsX86uD5ysNFnBG5aLvJqTV7mdsGt28u7c2gq7xZ0gDwI+ufAjxLIF0fzmTpzt82
-	 UMDjX1h9DVxPu1MvN7tSW/ozDHMB95ls+W2CzEya6VOeFtUWCAQl+0jNakcQ81nGHN
-	 aL4/D1DVfXGig==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Leilk Liu <leilk.liu@mediatek.com>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-In-Reply-To: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-References: <20261213-aries-spi-v1-1-24fa14a70412@yahoo.com>
-Subject: Re: [PATCH] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-Message-Id: <179735564585.5619.1223643061839135116.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:27:25 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1CC606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1CC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2651438|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.012889-0.000133709-0.986977;FP=13256098442417315344|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPHDWVZ_1797417317;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPHDWVZ_1797417317 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:35:20 +0800
+Message-ID: <53629829-d1ef-4957-8cbb-11c3e9f357e2@motor-comm.com>
+Date: Wed, 16 Dec 2026 18:35:17 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,46 +45,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
- h=from:subject:message-id; bh=um4j440Fbs71541H+n51yzqj7coc00yW7M3IHoyJ/Xg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVMqOl9jM+U2dc3az79GOYzwVe9hPbxDxXhrC1etubn
- SxPVQjsKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwETUfzH8r4/8qXA6l/M7e9fx
- 8ue10QfZPn53/nPiFeuf6ghZBvb4QoY/fIu3l+6/ytVy1IfLNF3/YkF7U32NXZvtVU+dmS+dbm5
- kAgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 5/6] net: dsa: tag_yt922x: add support for
+ Motorcomm YT922x tags
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-6-kyle.switch@motor-comm.com>
+ <sashiko-outbox-272328@kernel.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <sashiko-outbox-272328@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 14:03:24 +0530, Venkat Yadlapati wrote:
-> dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
 
-Applied to
+On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] net: dsa: tag_yt922x: yt922x_tag_xmit() wraps skb->priority >= 8
+>    modulo 8
+> --
+>
+> commit 9c5d4949613aae974c206280919d91cd749d40f8
+> Author: Kyle Switch <kyle.switch@motor-comm.com>
+>
+> net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+>
+> This commit adds a DSA tag driver for Motorcomm YT922x switches using
+> the 8-byte ETH_P_YT921X tag format, and adds Kyle Switch as co-maintainer
+> for the Motorcomm DSA driver.
+>
+>> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+>> new file mode 100644
+>> index 0000000000000..f4dd736cb7f54
+>> --- /dev/null
+>> +++ b/net/dsa/tag_yt922x.c
+>> @@ -0,0 +1,128 @@
+> [ ... ]
+>
+>> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
+>> +#define YT922X_TAG_PRIO_EN	BIT(13)
+>> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
+> [ ... ]
+>
+>> +static struct sk_buff *
+>> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
+>> +{
+>> +	unsigned long ports;
+>> +	__be16 *tag;
+>> +	u16 ctrl;
+>> +
+>> +	skb_push(skb, YT922X_TAG_LEN);
+>> +	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
+>> +	tag = dsa_etype_header_pos_tx(skb);
+>> +
+>> +	tag[0] = htons(ETH_P_YT921X);
+>> +	ports = dsa_xmit_port_mask(skb, netdev);
+>> +	/*To fill in the case where the port index is not 0 */
+>> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
+>> +	       YT922X_TAG_PORTS(ports >> 1);
+> [Severity: Low]
+> Can YT922X_TAG_PRIO(skb->priority) silently wrap skb->priority values >= 8
+> modulo 8?
+>
+> YT922X_TAG_PRIO_M is 3 bits wide, so FIELD_PREP() masks skb->priority to
+> its low 3 bits while unconditionally setting YT922X_TAG_PRIO_EN.  A
+> privileged caller setting SO_PRIORITY to 8 encodes priority 0, demoting
+> high-priority traffic to the lowest hardware queue.
+>
+> Mapping through netdev_get_prio_tc_map() when traffic classes are
+> configured and clamping to 7 with min_t(), as lan9645x_xmit() does, would
+> avoid the wrap.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
-
-Thanks!
-
-[1/1] dt-bindings: spi: mediatek,spi-mt65xx: Add MT6983
-      https://git.kernel.org/broonie/spi/c/7abc43161585
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+Can  this version be left unmodified?
 
