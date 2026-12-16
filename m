@@ -1,66 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439116;
-	b=3ae308YzeTMdna+lm0pZW0SVkJykYXZJ8RXLH4ePHCXnA1EYJBA7+Klp9+jp2wRvgFtw
-	 ODAWvQ0410a6O/1GC+o9djBa+g/wzWLDC7QpxmGIyTqJY9haeZlfsr2tnvRgVw47h259z
-	 pUd+MAPgQmbKkPklCPXYt3A4EG6zQMuQkReNVlxd66gSrmFYi3vAW71V5+tj2EOneWhj1
-	 EGzNco8fbycfyKdH60jDH1/yrup00zk9ENoA3yTI2IZ+aVs1hMTmKSkADtVdDXw4eUVqp
-	 3RfzWcFJgcW9cygVZ6+IPXoZb579nrA3UKPxWYKg/NVP/aUCH4D8ZC4C0l0D9UzDvew==
+	t=1797439164;
+	b=qf2YE/lPq8QggZWkztuITWh/3PGKW9oNRbC1IDcHI0sxqWzahnCG9YUG/oWOiwGgRGnk
+	 2J7nGKXbCwBAy1P8e7hULCV53ClNVRYFj0JWbbWTpDtUccali1woxuHKGpXKSZGaIjxuh
+	 H+Oo9Hbzd1bHH6T0sYqaPYdIM+E4fZYWKFbf2/8oFI8kpvUS6j51yGxSRxDX768gxfxgD
+	 dvXwARemfqQhGMmblzxuZr4zKzPOjo5yvxDXLP8nIw6sLHnbJ6GpNnOnTR1joaX95TtJN
+	 6OU3wx+FdAEBTjjymG29By3a/sMrPM/rkuoaVIFdrj1ZOxdl95mtTSFpHmg2neSNGNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439116;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sv3btmf2WdIE2fLV5ToGuLy0A3MFLLFrE56KJGDpLbY=;
-	b=wD2kXKDIqhpSfmckjPG4cYNSg21khaEJqutZYlBtP4FfoJNlpy9+QV5C9rWEBC1bQTpS
-	 Z+XrXOdoeNazHnY6TjQ1+ws/exXebvy3GLlsNLe2eZLRhqGF6se/Mi4yWlq9XP/b80YkD
-	 QnIeSGB8TlEh/UqLcEMo1ngk1TKO5aEJdNaeck9aat1XA3dKYwviSS74kyyawH8gbVe2P
-	 m5fQR6ea9hNwJxBx2CjN7i5rv5SRuiT8JPn31B0v3XoHhGkvo2p1VYv76Rn9XiIeiyjZu
-	 f5RYd2mcaMlYbAKJ1Q4L2TAA09flhk2hRo/pkWNvJpe+x6wZSd+99LJSv4BUYKg4znQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+	b=B+ifg9vORF3Kg5BG6fTbs9XDW8/STZoypb40SW6Eba4btkdetQNYuCv+mfVIcUP/O2/U
+	 02CiYwqVuIutvvpqZAE3muA+vTMgXEO1wTjoOaaq7jdrITpyu0F0yBQtaytCxbVD0+pLU
+	 ynIqshAWDei64nZqyoMkoj50z41L6urVHxG0LrOG7To07qMsYfUd8TaSuUJj2kkTYXLH9
+	 QhjOSYppcQolJqqN9SZ316fXeg57Di60FhmZdEiWrfTheHsbu5GFwUYGIBmAjke0pIlki
+	 D/Q4/+72HySV1gxVZplQzGDfHO9DmLv8+GAbqwGtRHuI5rTqSvfLuExDuxK3CUw7Nfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LZ+qJNA4;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AFPatZP3;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEE6606A32D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEE6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806A8606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 806A8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LZ+qJNA4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=from:to:cc:subject:date:message-id
-	:mime-version:content-transfer-encoding; s=k1; bh=sv3btmf2WdIE2f
-	LV5ToGuLy0A3MFLLFrE56KJGDpLbY=; b=LZ+qJNA4WXBD/pdGczKe6U7NZJOS+q
-	vdl2gg24JzgD9AZnO0WSzYcXSmtTtVd4Y+79D8O0w+l3biWiAXuo1vaV7E5wh1DK
-	JAeTx+4bb13A4b9xpfpO3Tw/SmgX1GBzgHGTpJG5ppUMykCC3hGoOC5r1hLnL9qF
-	ny9D43CxJq/LA/PGshnrDFqzN4VRHCyQK04/Z/XgI0vviB6z9li8aiulvFItQvBh
-	vpQAu2dN9f1r5cuKLBaBkK2OIXxbMPtXblTVaaYnePw8Ac9EmcAuMeVDdhRLMRL6
-	Ty4cZAYxx6cH1WsDq7SzHTevug4pFTU9X+PAcAG5MK8s4XHPHaEkLigA==
-Received: (qmail 1113788 invoked from network); 16 Dec 2026 17:38:30 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 17:38:30 +0100
-X-UD-Smtp-Session: l3s3148p1@d5Go58JiKKgujnvj
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: linux-renesas-soc@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>
-Subject: [PATCH v2 0/2] watchdog: renesas_wwdt: add support for R-Car X5H and Gen5 SoCs
-Date: Wed, 16 Dec 2026 17:38:20 +0100
-Message-ID: <20261216163820.25441-4-wsa+renesas@sang-engineering.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=AFPatZP3
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a32576da88so1447774f8f.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:39:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797439162; x=1798043962; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+        b=AFPatZP3QnbQSNDZEGMtBeIUDx9LNg7Xgd5jnHynR4NHT6JZLpZ/d2j8diVdqGlzMT
+         u7me1G+l4/7GmynJ3ssGw7zuGv34rUVG/Th6YAmRq0Ff8uJYZyDNRkwfAohgIH9HXcRm
+         SW4cCFUyGfffDZhxcmQRN6q/UIPDxfhW2Zy5yfR1luSY3MaJ7zg6hgztM3BtWKDUNTp5
+         ZUQRol02UhdOwIa8VSsqRMDiJ5I6qFbWHKL9UqBkvjjiP+ZYEJyOvXdqldB2shxlOcLi
+         3KaWaoyUwsO0lBnukFYDGQDxrUYfcw51zM130ApWQ/UDVIFxPpvHq7pfHPwIeNfSLNxG
+         t4mA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439162; x=1798043962;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jNn+xo0d7hvu+gshRoBwG+53M7LL1251WvSvupgo8Tg=;
+        b=B1TN2EfgOiSKQU7IVTwm8LKn3jDJ8+kcm9DS6GKBuRCTSnyG7IJuKRc5PHeC2/Qdj/
+         E2CIqU0/K6kkoRDpCjSrtSDnCUPIqjRBIC9y6n10GPUnw/KRyi07jWGN4JCyI9GLr+sp
+         wsyFQuGC6Rdo8KjnKsXJhHIUTa3eLQQsQfx2CtIKjDFiU02cYLDIJDmFTJuIve98SSIR
+         jhH7eLScbFA08uoLvtKjVLYf0vbwnm8DXJW5aBJqRvfYvjx5huwfk9uN7rYb4AN4evCc
+         /M/NCg60hQqUBAJrfstSN9ApJuPUQ57I2AsyCCwpzx5lD5xh9PRboXkp6IF1ym5QjnCa
+         Sabg==
+X-Forwarded-Encrypted: i=1; AL+hErENKkukJmGupBz3LRvvghkw75nbWt1mK8KQuOeZacenERsj2yA4gxVPqCMi8ogHX4GC9hqsZkm7dVle@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3p0kEcblZS1R/9hEmDRYciJJYSvlWB7zdgj9GKIoHxvQGsFkO
+	lNX3pT7jkyoGIrvjlkHcFDpCute0iio6tQ6mRjIxAbTcY0NTmTMzsjsQ7OAx9LJgnQ==
+X-Gm-Gg: AZFdTZdSDO5Eq0Z1MAekLHFG3pwyF41yHEE5AWZo+jkgxMz8Xpb/NWkuBLzh6K91ZZG
+	4T4yJxu/PrTosIhNMIQ8A6S2zTSDp0S4OxwQUpG1wJvWP15lucsxgvE6ZpS+lUkQn1XUSLugn9s
+	Hu0OQ9OKD949pM+paD6zaffuljJDMwNsK1Z2/X7LiJPG1Hc9vaImVuSTqu6eKMrRnDFH9TXrc5L
+	AeyitpAY+EPKOBpXhl1Xo/LilVqBh49L4/DcWSfPyxG0/isK+olOqUYooIoIrH4et+3JjwQEhHo
+	YWK/kVnJwUTV+OM0z8sq6BRRZFQg8BCcH0S9y8Ll6rM88ZdYZX9gY0ZlC+kKIlDAGvP2ELiCkfk
+	vVp7Mw3iGU9ZrJTZpj9EbX7W0E+CHj+OcS9aGW/gPBIDNxeWTXpeT31yzThHY6SERuaCxUE1cwx
+	H6bGFJPwrAZJG3+9FqNRpYySTk6iOPAsXGOAAgSH6ojvqGAEf/YC25931jdZZsc5WTxXC4tj857
+	txGuI+CVCfZwkzpWGsBpgVS4Am+oecaKHx1aYoxeb2MRdaHvW1WtdggR2b/3XtUw5QGVafRe9v+
+	V1z0Bmj4He0+5Dn5Vkz3myQCusHIDbE0UPkfT0csXzk42QLrUL3AQPQ=
+X-Received: by 2002:a5d:5e0d:0:b0:48e:5e20:1371 with SMTP id ffacd0b85a97d-4ea7a7921f5mr4825510f8f.4.1797439161537;
+        Wed, 16 Dec 2026 08:39:21 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm6586081f8f.24.2026.12.16.08.39.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:39:21 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,26 +87,409 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 17:39:18 +0100
+Message-Id: <DNMB067MVUWR.XQHRJX8CDZ69@9elements.com>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-4-8197af91cffb@9elements.com>
+ <179743125858.3136.2116510029976271090@kernel.org>
+In-Reply-To: <179743125858.3136.2116510029976271090@kernel.org>
 
-Gen5 describes a second reset but only one clock and interrupt, so
-update the binding description. The driver needs to be adapted to deal
-with one interrupt only. Changes are described in the patch
-descriptions.
+On Wed Dec 16, 2026 at 3:27 PM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 4 =C2=B7 Low: 3
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The two UMAC instances share hardware through a reset line,
+>   and the driver does not handle what happens after one instance resets=
+=E2=80=A6
+> - [Medium] umac_pcs_link_up() (gxp_umac.c:778-812) writes the forced
+>   speed/duplex bits, clears BMCR_ANENABLE and sets BMCR_RESET in a=E2=80=
+=A6
+> - [Medium] net: hpe: missing memory barriers on lockless TX ring indices
+> - [Medium] net: hpe: raw netif_stop_queue() on full TX ring in
+>   umac_start_xmit()
+> - [Low] The comment on umac_priv::cfg_lock (gxp_umac.c:69-73) says the
+>   lock is "For UMAC_CONFIG_STATUS, UMAC_RING_PTR,=E2=80=A6
+> - [Low] net: hpe: missing direct linux/iopoll.h include in gxp_umac.c
+> - [Low] net: hpe: NC-SI net_device registered with carrier initially on
+>
+> --
+>
+> net: ethernet: add HPE GXP UMAC driver
+>
+> This adds an Ethernet MAC driver for the two UMAC instances in the HPE GX=
+P
+> BMC SoC. One instance serves the dedicated management port through an
+> SGMII PCS and an external PHY, and the other serves NC-SI. The driver use=
+s
+> phylink with a PCS, NAPI with a page_pool backed RX ring, and supports
+> multicast hash filtering and promiscuous mode.
+>
+>> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/=
+hpe/gxp_umac.c
+>> new file mode 100644
+>> index 0000000000000..c9bcdfb9c7a9f
+>> --- /dev/null
+>> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
+>> @@ -0,0 +1,1407 @@
+>
+> [ ... ]
+>
+>> +struct umac_priv {
+>
+> [ ... ]
+>
+>> +	/* For UMAC_INTERRUPT */
+>> +	spinlock_t lock;
+>> +
+>> +	/*
+>> +	 * For UMAC_CONFIG_STATUS, UMAC_RING_PTR, link/speed/duplex/promisc,
+>> +	 * mc_hash, UMAC_MC_ADDR_FILT_{LO,HI}, and the TX recovery sequence.
+>> +	 */
+>> +	struct mutex cfg_lock;
+>
+> [Severity: Low]
+> This doesn't cause a functional problem today, but is this comment
+> accurate? Several paths access these registers and fields without taking
+> cfg_lock:
+>
+> umac_open()
+>   umac_init_hw()
+>     umac_channel_disable()        /* UMAC_CONFIG_STATUS */
+>     writel(0, umac->base + UMAC_RING_PTR);
+>     writel(umac->mc_hash[0], umac->base + UMAC_MC_ADDR_FILT_LO);
+>     writel(umac->mc_hash[1], umac->base + UMAC_MC_ADDR_FILT_HI);
+>   if (!err && umac->link)
+>     umac_set_link()               /* RMW of CONFIG_STATUS and RING_PTR */
+>
+> umac_stop() and the cleanup path in umac_open() also write
+> UMAC_CONFIG_STATUS through umac_channel_disable() without the mutex.
+>
+> Right now this is safe for two reasons. ndo_open, ndo_stop and
+> ndo_set_rx_mode_async are all serialized by rtnl. Also,
+> umac_mac_link_up() and umac_mac_link_down() cannot run before
+> phylink_start() or after phylink_stop().
+>
+> Could the comment state those conditions? A later change that relies on
+> cfg_lock alone, such as calling phylink_start() earlier in umac_open(),
+> would let umac_mac_link_up() race with umac_init_hw() and umac_set_link()
+> on UMAC_CONFIG_STATUS.
+>
+> [ ... ]
+>
+>> +static int umac_drop_tx(struct umac_priv *umac)
+>> +{
+>> +	int ret;
+>> +
+>> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
+>> +
+>> +	/*
+>> +	 * With MAC stopped under load, and rings are re-initialised
+>> +	 * afterwards, the first frame after re-enabling may be lost.
+>> +	 * Thus reset on every path that drops the rings.
+>> +	 */
+>> +	mutex_lock(&umac->reset_lock);
+>> +	ret =3D reset_control_assert(umac->rst);
+>> +	if (!ret) {
+>> +		usleep_range(10000, 20000);
+>> +		ret =3D reset_control_deassert(umac->rst);
+>> +	}
+>> +	mutex_unlock(&umac->reset_lock);
+>
+> [Severity: Medium]
+> Can this reset disturb the PCS used by the other UMAC instance?
 
-Tested on a Ironhide board (R-Car X5H). Regression tested on a
-SparrowHawk (R-Car V4H).
+I have checked on the board, w. iperf traffic (on phy link, with forced=20
+100 and 10mbs), repeateadly restarting NC-SI port does not disturb=20
+the traffic. So, no.
 
+>
+> The binding says the reset line "also includes UMAC's MDIO controller".
+> The binding commit says "The PCS sits on the NC-SI UMAC's MDIO bus, which
+> shares that UMAC's reset".
+>
+> In the binding example, the dedicated port's int_pcs0 sits under the NC-S=
+I
+> UMAC's mdio node. umac_setup_phy() binds the dedicated port to it and add=
+s
+> a device link to umac->pcs_phy->bus->parent.
+>
+> umac_drop_tx() runs on every ndo_stop, every failed ndo_open and every TX
+> timeout recovery. On the NC-SI netdev, for example after an "ip link set
+> down" or an NC-SI TX timeout, this path:
+>
+> umac_stop() / umac_tx_timeout_task() / umac_open() error path
+>   umac_drop_tx()
+>     reset_control_assert(umac->rst)
+>
+> resets the MDIO block that hosts the dedicated port's PCS. reset_lock onl=
+y
+> keeps MDIO transactions out of the reset window. Nothing reprograms the
+> PCS afterwards.
+>
+> The dedicated port reports LINK_INBAND_DISABLE and pcs.poll is not set. S=
+o
+> phylink only calls umac_pcs_link_up() again when the external PHY link
+> changes.
+>
+> Suppose the reset also clears the PCS registers. Wouldn't the PCS then go
+> back to its default BMCR, with ANENABLE set and the default speed? Phylin=
+k
+> and the MAC would keep the old resolved speed and duplex, and the
+> dedicated port would stay broken until its PHY link flaps.
+>
+> I couldn't confirm from the tree whether the PCS register state itself is
+> in this reset domain. The commit message also doesn't mention this
+> coupling between the two instances.
+>
+> [ ... ]
+>
+>> +static void umac_pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_=
+mode,
+>> +			     phy_interface_t interface, int speed, int duplex)
+>> +{
+>> +	struct mdio_device *mdio =3D pcs_to_umac(pcs)->pcs_phy;
+>> +	u16 bmcr;
+>> +	int val;
+>
+> [ ... ]
+>
+>> +	if (duplex =3D=3D DUPLEX_FULL)
+>> +		bmcr |=3D BMCR_FULLDPLX;
+>> +
+>> +	if (mdiodev_modify(mdio, MII_BMCR,
+>> +			   BMCR_ANENABLE | BMCR_SPEED1000 | BMCR_SPEED100 |
+>> +				   BMCR_FULLDPLX,
+>> +			   bmcr | BMCR_RESET) < 0)
+>> +		return;
+>> +
+>> +	if (read_poll_timeout(mdiodev_read, val, val < 0 || !(val & BMCR_RESET=
+),
+>> +			      UMAC_SLEEP_US, UMAC_TIMEOUT_US, true, mdio,
+>> +			      MII_BMCR))
+>> +		dev_err(&mdio->dev, "PCS reset timed out\n");
+>> +}
+>
+> [Severity: Low]
+> umac_mdio_op() and umac_wait_idle() call readl_poll_timeout(), and
+> umac_pcs_enable() and umac_pcs_link_up() call read_poll_timeout(). Both
+> macros come from linux/iopoll.h, but the driver never includes it.
+>
+> The driver builds today only because linux/phy.h happens to pull in
+> linux/iopoll.h. Could the driver include linux/iopoll.h directly? That
+> way a later cleanup of the includes in phy.h won't break it.
+>
+> [Severity: Medium]
+> Do the forced speed and duplex bits survive this write? The new speed and
+> duplex, the cleared BMCR_ANENABLE and BMCR_RESET all go out in one MII_BM=
+CR
+> access. IEEE 802.3 clause 22.2.4.1.1 says that setting bit 0.15 returns
+> the control and status registers to their default values.
 
-Wolfram Sang (2):
-  dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
-  watchdog: renesas_wwdt: add support for R-Car Gen5 SoCs
+Yes it survives, already mentioned and answered.
 
- .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
- drivers/watchdog/renesas_wwdt.c               | 22 +++++++++--
- 2 files changed, 56 insertions(+), 3 deletions(-)
+>
+> On a PCS that follows that strictly, the reset could drop the forced spee=
+d
+> and duplex, plus the MII_ADVERTISE value that umac_pcs_config() wrote
+> earlier. The PCS would then run at its default speed or with autoneg
+> enabled. Meanwhile umac_set_link() sets GIGABIT_MODE or TX_CLK_EN and
+> FULL_DUPLEX on the MAC for the resolved speed. With LINK_INBAND_DISABLE,
+> these forced bits are the only thing that sets the PCS speed.
+>
+> Many PHYs latch the bits written together with the reset, and
+> umac_pcs_enable() relies on the same pattern. Is that confirmed for the
+> GXP PCS? If it isn't, would it be safer to do the reset first and write
+> speed and duplex after it completes?
+>
+> Separately, the poll condition stops on val < 0, and nothing checks val
+> afterwards. umac_pcs_enable() does check this after its own poll:
+>
+> 	if (value < 0)
+> 		return value;
+>
+> Here a failed MDIO read counts as reset complete and nothing is logged.
+> Should that case be reported too?
+Sure, will add the check.
+>
+> [ ... ]
+>
+...
+>> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devi=
+ce *ndev)
+>> +{
+>> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
+>> +	struct umac_priv *umac =3D netdev_priv(ndev);
+>> +	struct device *dev =3D &umac->pdev->dev;
+>> +	struct umac_tx_desc_entry *ptxdesc;
+>> +	unsigned int cur =3D umac->tx_cur;
+>> +	unsigned int idx;
+>> +	dma_addr_t dma;
+>> +
+>> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
+>> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
+>> +		netif_stop_queue(ndev);
+>> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
+>> +		return NETDEV_TX_BUSY;
+>> +	}
+>> +
+>> +	if (skb_put_padto(skb, ETH_ZLEN)) {
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
+>> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
+>> +				    UMAC_MAX_FRAME_SIZE);
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		dev_kfree_skb_any(skb);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
+>> +	if (unlikely(dma_mapping_error(dev, dma))) {
+>> +		DEV_STATS_INC(ndev, tx_dropped);
+>> +		dev_kfree_skb_any(skb);
+>> +		goto kick;
+>> +	}
+>> +
+>> +	idx =3D cur % UMAC_MAX_TX_DESC_ENTRIES;
+>> +	umac->tx_skb[idx] =3D skb;
+>> +	umac->tx_dma[idx] =3D dma;
+>> +
+>> +	ptxdesc =3D &umac->tx_descs->entrylist[idx];
+>> +	ptxdesc->dmaaddress =3D cpu_to_le32(dma);
+>> +	ptxdesc->count =3D cpu_to_le16(skb->len);
+>> +	ptxdesc->cksumoffset =3D cpu_to_le32(0);
+>> +
+>> +	skb_tx_timestamp(skb);
+>> +	netdev_tx_sent_queue(txq, skb->len);
+>> +
+>> +	dma_wmb();
+>> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
+>> +
+>> +	WRITE_ONCE(umac->tx_cur, cur + 1);
+>
+> [Severity: Medium]
+> When umac_start_xmit() finds the ring full it calls netif_stop_queue()
+> and returns NETDEV_TX_BUSY. It skips the barrier and recheck that
+> netif_txq_try_stop() does. Can that lose the wakeup?
+>
+> The comment in include/net/netdev_queues.h says the lockless helpers
+> do not prevent false wakeups on a full ring, and this branch handles
+> exactly that case. Suppose umac_tx_done() runs on another CPU between
+> the tx_done check and netif_stop_queue(). It reaps every outstanding
+> descriptor and advances tx_done. In netif_txq_completed_wake() it sees
+> the queue still awake, so it doesn't wake it. umac_start_xmit() then
+> stops the queue with nothing in flight.
+>
+> No completion interrupt will arrive to restart the queue. TX stalls
+> until the watchdog calls ndo_tx_timeout after the default 5 seconds,
+> and umac_tx_timeout_task() then resets the whole MAC.
+>
+> Could this branch use netif_txq_try_stop(txq, umac_tx_avail(umac),
+> UMAC_MAX_TX_DESC_ENTRIES / 4) instead? It would then return
+> NETDEV_TX_BUSY only if the queue really stays stopped. Hitting this
+> needs an SMP system, and the in-tree GXP dtsi describes a single CPU.
+> But the rest of the TX path already uses the lockless
+> netif_txq_*() helpers, and this branch is the one place that bypasses
+> them.
 
--- 
-2.53.0
+Already mentioned and answered.
+>
+> [Severity: Medium]
+> Are tx_cur and tx_done ordered strongly enough for the lockless
+> handoff between umac_start_xmit() and umac_tx_done()?
+>
+> In umac_start_xmit(), the dma_wmb() sits before the HW_OWN status
+> store. It orders the descriptor fields against the status for the
+> device, but nothing orders the status store against the WRITE_ONCE()
+> of umac->tx_cur that follows it. In umac_tx_done(), the READ_ONCE() of
+> tx_cur and the READ_ONCE() of the status are not ordered either.
+>
+> So umac_tx_done() on another CPU could see the new tx_cur together with
+> the stale status of the reused slot. That slot still has HW_OWN clear
+> from its previous completion. umac_tx_done() would then call
+> dma_unmap_single() and napi_consume_skb() on an skb that the MAC is
+> about to DMA from.
+>
+> The other direction looks similar. umac_tx_done() reads tx_dma[idx]
+> and stores NULL into tx_skb[idx], then publishes tx_done with a plain
+> WRITE_ONCE(). The smp_mb() reached through netif_txq_completed_wake()
+> only runs after that store. umac_start_xmit() reads tx_done with
+> READ_ONCE() and then overwrites tx_skb[idx], tx_dma[idx] and the
+> descriptor. If the NULL store lands after the new skb pointer, the
+> skb is leaked. The next completion of that slot then dereferences
+> skb->len through a NULL pointer.
+>
+> The only GXP dtsi in the tree describes a single Cortex-A9, so this
+> may not be reachable on current hardware. Still, the driver is written
+> as a lockless SMP ring and builds with CONFIG_SMP=3Dy. Would
+> smp_store_release() and smp_load_acquire() on both tx_cur and tx_done
+> cover this? They compile down to barrier() on !SMP builds.
 
+Already mentioned and answered.
+
+>
+...
+>> +static const struct of_device_id umac_of_matches[] =3D {
+>> +	{ .compatible =3D "hpe,gxp-umac" },
+>> +	{ }
+>> +};
+>> +MODULE_DEVICE_TABLE(of, umac_of_matches);
+>> +
+>> +static struct platform_driver umac_driver =3D {
+>> +	.driver	=3D {
+>> +		.name    =3D DRV_NAME,
+>> +		.of_match_table =3D umac_of_matches,
+>> +	},
+>> +	.probe   =3D umac_probe,
+>> +};
+>> +
+>> +module_platform_driver(umac_driver);
+>> +
+>> +MODULE_AUTHOR("Michal Gorlas <michal.gorlas@9elements.com>");
+>> +MODULE_DESCRIPTION("HPE GXP UMAC driver");
+>> +MODULE_LICENSE("GPL");
+>
+> [Severity: Low]
+> On the NC-SI instance, is the carrier ever turned off before the
+> netdev is registered?
+>
+> alloc_etherdev leaves __LINK_STATE_NOCARRIER clear, so a new netdev
+> starts with carrier on. The dedicated port gets the carrier cleared
+> because phylink_create() calls netif_carrier_off(). With use_ncsi set,
+> umac_setup_phy() returns before phylink_create(), and
+> ncsi_register_dev() doesn't touch the carrier either.
+>
+> So after probe, the NC-SI netdev reports carrier up through
+> ethtool_op_get_link() while it is still administratively down. On the
+> first open, the netif_carrier_on() in umac_open() is then a no-op, and
+> no carrier transition is signalled. After one down/up cycle the state
+> is consistent again, because umac_stop() calls netif_carrier_off().
+>
+> Would it make sense to call netif_carrier_off(ndev) on the NC-SI path
+> before devm_register_netdev()? ftgmac100 reaches that state through
+> the fixed PHY it attaches before register_netdev().
