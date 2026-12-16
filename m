@@ -1,57 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390238;
-	b=NXZ52xlotGZiKD8ykdHK3S9XLOJFJFuBrTpSTdET6lBE9VB+cty0RYDHlp6YwdTzWg+b
-	 rZElGMsmW4Hmbt3ePbzNKj4eUrHcqVql7TppjeyTn/r2znHbSVu36+e7PuYpeYQ8DWv1o
-	 tWEBP7PiCN+8Lxks69PZJH9/aNOc7Ru+wM2U1x5YSYIONqQpwSFW41lzkQqTSQC+jHJU0
-	 huvVGOZEYub1MhyYEk02KH9HT1HeLz9h/FPrUbtEd382PRYeuNUt0MForAj+t9shIIbvu
-	 l6nrT6UFdoxDReWBFNW77EP4Yoiaj37RiExlLZxwzGbslItkOXE0uSk+tSpNI9Wk4tg==
+	t=1797390508;
+	b=GpOKc92z3RTSaaxAIZS1oAQfthjhUH5CFblVt1W7Xf2j6q5INRv312XZK5EVQtiY70v6
+	 +l+NrnFswD3F5agtQIrGBgqY1DoemYjvBt6tuyWR9X047JJMsQdYIKDb48/CxSK0OSm89
+	 PO3e8M9qV8b89Vg5Xb4v6wtx7at7ArMMtzaBHKIqxzdgB1WTGDO0K3Wu741J/x+moJhlk
+	 /Z62sHdsECvSvtHnR8UGfT2URkDJooUyMFBY4M9gaIfj5OKyg5iOyHdi9pVyaxY82iny7
+	 PSVjj3tGqVExpU1GCEQpCiA3rgoLFWRCBaEOHiKxyd2rppbsuuePMD+9JPNhZdXn5Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390238;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=diLcHbFvINZasoJfGMkgWdl9RATMELWjLZtNRLTXGIc=;
-	b=IQwAC7r2IDoGAf04sbdk/iiA6hFQF49zRhE79qyp3QsNWyjn85ds5zZwQ2M6omeFCUZY
-	 05MhwPRBHzj7j8G4HM2hSvRUgO9iqe6ZIajogHqeKD5lzaLmRSSUvQwZO5zmj8gnLWrlr
-	 +9F6ZATF+5Ah7riS9ULbAhyo4pDHcT7zJd56gACu2GdXeIdatgh2VdspWBBrJtcHduJjj
-	 kSWzY3b3bncq9kctPHzsmIjkQBNwJeid56kkmZ0IQZ8L+9dY+ij2cfpBgPsh120In5Z0R
-	 mbwr1VZMZrovOLftT2Ad+4BfLzioJSx2dZ3fHHCSOScuXQ2ifkHSD1Lt0aju0wmu9bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390508;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=;
+	b=nbt1RFSUT/pysp1SojDhV0/7kHZPNMWiTTTpLalY7qSIDOz8+wvTJ5k9gtT7qrUiRJ+1
+	 fWqx3AI0FBhWlrPYYozHa5O5+C66epxzwgI83inJQLhda9CPaVsaiqROByRHFaHNATMvs
+	 T6XI/n/K4gYq9Ciq9hvX4kwYTwdtO5mj4tF+3+0iCjYo47p0Y5V3DfYiUybKCmLtJY4it
+	 Tf+A5JUpt4GNgEH9RjXFwScs15oTTNaoQtJ+Mb7pjkwBvhRGbEGEZvjcBUy/zxSRrn1Fa
+	 wqidAfvZmRYiCz/J/gWj/mECN1cF3BR3bPXuPVG1xeV2YJ7pG4rO+p+e8PBBtGbpbaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JON3REKx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Iy6fCH34;
+	arc=none smtp.remote-ip=160.236.53.61
+Received: from mail-m1602365361.xmail.ntesmail.com (mail-m1602365361.xmail.ntesmail.com [160.236.53.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E280606A31D;
-	Wed, 16 Dec 2026 03:03:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7120F606A31D;
+	Wed, 16 Dec 2026 03:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7120F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JON3REKx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AB11F00936;
-	Wed, 16 Dec 2026 03:03:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797390237;
-	bh=diLcHbFvINZasoJfGMkgWdl9RATMELWjLZtNRLTXGIc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JON3REKx0af3vXOlpNUtVPYae7PB4nK+Vdwm/m0xww6bbuhPmp/pOADmlU4JVmFtQ
-	 37ssiplBlwRmR/hUrbJ1HHow/1X5arD99PThrF8W7dKuStmj59YiKKlbxRovfu33F9
-	 SexlSc96I7I1AZXSvDGMgSOcvKwIQ80DCuZ7USySIZrAw+inJHBxQs4ZLJzraHxgor
-	 voQofDeRRqo1U8j2zpeL4CIr4DX/si0U0XUxRp2TwBvFJVlpNS+buETviE9TUxd/Dx
-	 DVkzpSnwe2FCi1TWVmr/vaqAnjbLapzrZ04avu3KZBn54IexaDkZGpnykFU90obhft
-	 IjirUPfubv0dQ==
-Message-ID: <sashiko-outbox-271929@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v18 7/9] clk: realtek: Add RTD1625-CRT clock controller
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yu-Chun Lin" <eleanor.lin@realtek.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216024639.3411373-8-eleanor.lin@realtek.com>
-References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
- <20261216024639.3411373-8-eleanor.lin@realtek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Iy6fCH34
+Received: from [172.16.12.90] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 711621132;
+	Wed, 16 Dec 2026 11:08:14 +0800 (GMT+08:00)
+Message-ID: <de168a09-72db-42e6-aa00-e731ea001815@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:08:12 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,172 +48,157 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:03:57 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/15] accel: rocket: Add RK3568 SoC support
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-4-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-4-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27cd26b8a03a7kunm4ac26b838d3dae
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGUgdHVZJHUhDS0tKTx
+	hNQ0NWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Iy6fCH347o6kPYre1Q9/7HGP8nncst2b72JZK2lNYCRKBjmlUuuxyqsxFWvpZLTGErDjFL2AiBqQ/mp0hilpZ5u7aYgGPzecxRcfWlvUZzmOpfaig4FxduNiqcmTbjnzZV+X6hnU3H2WKwqE03HKtxF9eezGFVgIuDY9LQFd7oI=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=EVHP+wfZD+D/XRgTVbvWMRkaEiiTMUmcpPAA0Vy/ats=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] clk: realtek: static clk_hw->init cleared in rtk_clk_probe()
-  breaks retry
-- [Medium] clk: realtek: clk_en_acpu gate bit index mismatches DT ID
-  RTD1625_CRT_CLK_EN_ACPU
-- [Medium] clk: realtek: missing CLK_SET_RATE_PARENT on clk_en_npu and
-  clk_en_npu_mipi_csi
-- [Medium] clk: realtek: sparse NULL holes in rtd1625_crt_hw_data return
-  dummy clocks
-- [Low] clk: realtek: wrong phase accessor macro used on pll_emmc in
-  pll_emmc_vp0/vp1
---
+Hi,
 
-commit 497e09ce859e7aafa172de85251cb556c62e12be
-Author: Cheng-Yu Lee <cylee12@realtek.com>
-
-clk: realtek: Add RTD1625-CRT clock controller driver
-
-This commit adds the CRT domain clock controller driver for the Realtek
-RTD1625 SoC, exposing its PLLs, muxes, fixed factors, and clock gates, and
-registering an auxiliary device for the shared reset controller.
-
-> diff --git a/drivers/clk/realtek/clk-rtd1625-crt.c b/drivers/clk/realtek/=
-clk-rtd1625-crt.c
-> new file mode 100644
-> index 0000000000000..db113f1639bbc
-> --- /dev/null
-> +++ b/drivers/clk/realtek/clk-rtd1625-crt.c
-
-[ ... ]
-
-> +static struct rtk_clk_regmap_pll_mmc pll_emmc =3D {
-> +	.pll_ofs        =3D 0x1f0,
-> +	.ssc_dig_ofs    =3D 0x6b0,
-> +	.clkr.hw.init   =3D CLK_HW_INIT_HW("pll_emmc", &pll_emmc_ref.hw, &rtk_c=
-lk_pll_mmc_ops, 0),
-> +};
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> The RK3568 has a single core of the same NVDLA-derived NPU IP as the
+> RK3588, with a 32-bit AXI master.  Add rk3568_soc_data and its
+> compatible.
+> 
+> Unlike the RK3588, the RK3568 NPU's compute clock is a PVTPLL managed by
+> TF-A via SCMI; start it from an noc_init callback with a real rate change
+> (an intermediate rate defeats the clock framework's unchanged-rate
+> shortcut).  Powering on and de-idling the NPU NoC are left to the power
+> domain (genpd), which performs them when the IOMMU supplier is resumed,
+> so the driver does not poke the PMU directly.
+> 
+> If noc_init fails, unwind through rocket_core_fini() so the core is torn
+> down completely rather than leaking the runtime-PM and IOMMU state.
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/accel/rocket/rocket_core.c |  9 +++++++++
+>  drivers/accel/rocket/rocket_core.h |  3 +++
+>  drivers/accel/rocket/rocket_drv.c  | 30 ++++++++++++++++++++++++++++++
+>  3 files changed, 42 insertions(+)
+> 
+> diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
+> index bacd4456d..336354524 100644
+> --- a/drivers/accel/rocket/rocket_core.c
+> +++ b/drivers/accel/rocket/rocket_core.c
+> @@ -92,6 +92,15 @@ int rocket_core_init(struct rocket_core *core)
+>  		return err;
+>  	}
+>  
+> +	if (core->soc_data->noc_init) {
+> +		err = core->soc_data->noc_init(core);
+> +		if (err) {
+> +			pm_runtime_put_sync(dev);
+> +			rocket_core_fini(core);
+> +			return err;
+> +		}
+> +	}
 > +
-> +static struct rtk_clk_pll_mmc_phase pll_emmc_vp0 =3D {
-> +	.clkr.hw.init =3D CLK_HW_INIT_HW("pll_emmc_vp0",
-> +				       &__rtk_clk_regmap_pll_mmc_phase_hw(&pll_emmc),
-> +				       &rtk_clk_pll_mmc_phase_ops, 0),
-> +	.pll_mmc =3D &pll_emmc,
-> +	.phsel_mask =3D GENMASK(7, 3),
-> +};
-> +
-> +static struct rtk_clk_pll_mmc_phase pll_emmc_vp1 =3D {
-> +	.clkr.hw.init =3D CLK_HW_INIT_HW("pll_emmc_vp1",
-> +				       &__rtk_clk_regmap_pll_mmc_phase_hw(&pll_emmc),
-> +				       &rtk_clk_pll_mmc_phase_ops, 0),
-> +	.pll_mmc =3D &pll_emmc,
-> +	.phsel_mask =3D GENMASK(12, 8),
-> +};
-
-[Severity: Low]
-Should pll_emmc_vp0 and pll_emmc_vp1 use
-__rtk_clk_regmap_pll_mmc_hw(&pll_emmc) instead of
-__rtk_clk_regmap_pll_mmc_phase_hw(&pll_emmc)?
-
-pll_emmc is a struct rtk_clk_regmap_pll_mmc rather than a struct
-rtk_clk_pll_mmc_phase.  Both macros expand to the same untyped expression
-today, so there is no runtime impact, but converting the macros to type-safe
-helpers or changing the struct layout would break this.
-
-[ ... ]
-
-> +static RTK_CLK_REGMAP_GATE_HW(clk_en_jpeg, &clk_sysh.hw, 0, 0x58, 4, 1);
-> +static RTK_CLK_REGMAP_GATE_HW(clk_en_acpu, &__rtk_clk_regmap_pll_hw(&pll=
-_acpu),
-> +			      CLK_SET_RATE_PARENT, 0x58, 6, 1);
-
-[Severity: Medium]
-Is bit 6 at offset 0x58 the right hardware gate for clk_en_acpu?
-
-In include/dt-bindings/clock/realtek,rtd1625-clk.h, RTD1625_CRT_CLK_EN_ACPU
-is ID 33, placed before RTD1625_CRT_CLK_EN_JPEG (ID 34).  All other 87 CRT
-gates follow bit_idx =3D=3D (DT_ID % 16) * 2, which would place ID 33 at 0x=
-58
-bit 2 rather than bit 6 (slot 35).
-
-If the hardware places the ACPU gate at bit 2, enabling or disabling
-clk_en_acpu will toggle the wrong hardware gate and leave the ACPU gate
-uncontrolled.
-
-[ ... ]
-
-> +static RTK_CLK_REGMAP_GATE_HW(clk_en_npu, &clk_npu.hw, 0, 0x8c, 12, 1);
-
-[ ... ]
-
-> +static RTK_CLK_REGMAP_GATE_HW(clk_en_npu_mipi_csi, &clk_npu_mipi_csi.hw,=
- 0, 0x894, 26, 1);
-
-[Severity: Medium]
-Should clk_en_npu and clk_en_npu_mipi_csi set CLK_SET_RATE_PARENT?
-
-Both intermediate 1:1 parents (clk_npu and clk_npu_mipi_csi) set
-CLK_SET_RATE_PARENT to propagate rate changes up to pll_npu, and the other
-gates under programmable PLLs in this driver do the same.  With flags set to
-0, clk_set_rate() on RTD1625_CRT_CLK_EN_NPU or RTD1625_CRT_CLK_EN_NPU_MIPI_=
-CSI
-silently returns 0 without changing pll_npu's frequency.
-
-[ ... ]
-
-> +static struct clk_hw_onecell_data rtd1625_crt_hw_data =3D {
-> +	.num =3D RTD1625_CRT_CLK_MAX,
-> +	.hws =3D {
-> +		[RTD1625_CRT_CLK_EN_MISC]       =3D &__rtk_clk_regmap_gate_hw(&clk_en_=
-misc),
-
-[Severity: Medium]
-Can looking up an unpopulated index in rtd1625_crt_hw_data return a NULL
-dummy clock instead of ERR_PTR(-ENOENT)?
-
-rtd1625_crt_hw_data has 174 slots but populates 111 of them, leaving 63 NULL
-holes (including 21 defined DT binding IDs such as RTD1625_CRT_CLK_EN_DIP).
-rtk_clk_probe() skips NULL entries and registers of_clk_hw_onecell_get()
-directly on this table.
-
-When a consumer looks up one of those IDs via clk_get(),
-of_clk_hw_onecell_get() returns NULL, which clk_get() treats as a valid
-dummy clock.  Drivers checking IS_ERR(clk) then proceed with a NULL clock,
-making clk_prepare_enable() a no-op and clk_get_rate() return 0.
-
-Using a custom get_hw callback that returns ERR_PTR(-ENOENT) for NULL slots,
-or filling unused slots with ERR_PTR(-ENOENT) and skipping IS_ERR_OR_NULL()
-during registration, would match the CCF provider contract.
-
-[ ... ]
-
-> +static const struct rtk_clk_desc rtd1625_crt_desc =3D {
-> +	.clk_data  =3D &rtd1625_crt_hw_data,
-> +	.clks      =3D rtd1625_crt_regmap_clks,
-> +	.num_clks  =3D ARRAY_SIZE(rtd1625_crt_regmap_clks),
-> +	.aux_name  =3D "rtd1625_crt_rst",
-> +};
-> +
-> +static int rtd1625_crt_probe(struct platform_device *pdev)
+>  	version = rocket_pc_readl(core, VERSION);
+>  	version += rocket_pc_readl(core, VERSION_NUM) & 0xffff;
+>  
+> diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
+> index de71749db..db5f9a8a0 100644
+> --- a/drivers/accel/rocket/rocket_core.h
+> +++ b/drivers/accel/rocket/rocket_core.h
+> @@ -18,10 +18,13 @@ struct rocket_core;
+>   * struct rocket_soc_data - per-SoC configuration data
+>   * @num_cores: Number of NPU cores in this SoC.
+>   * @dma_bits: Physical address width reachable by the NPU's AXI master.
+> + * @noc_init: Optional callback to bring up the NPU before it is reachable.
+> + *            Used on RK3568 to start the PVTPLL compute clock via SCMI.
+>   */
+>  struct rocket_soc_data {
+>  	unsigned int num_cores;
+>  	unsigned int dma_bits;
+> +	int (*noc_init)(struct rocket_core *core);
+>  };
+>  
+>  #define rocket_pc_readl(core, reg) \
+> diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
+> index 62ca2b209..cb1e16bc9 100644
+> --- a/drivers/accel/rocket/rocket_drv.c
+> +++ b/drivers/accel/rocket/rocket_drv.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/err.h>
+>  #include <linux/iommu.h>
+>  #include <linux/of.h>
+> +#include <linux/of_clk.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+>  
+> @@ -252,12 +253,41 @@ static void rocket_remove(struct platform_device *pdev)
+>  	}
+>  }
+>  
+> +/*
+> + * The NPU compute clock is a PVTPLL managed by TF-A via SCMI; spin it up
+> + * with a real rate change (an intermediate rate defeats the clock
+> + * framework's unchanged-rate shortcut).  Powering on and de-idling the NPU
+> + * NoC are handled by the power domain (genpd) before the NPU is accessed.
+> + */
+> +static int rk3568_noc_init(struct rocket_core *core)
 > +{
-> +	const struct rtk_clk_desc *desc;
+> +	struct clk *npu_clk;
 > +
-> +	desc =3D device_get_match_data(&pdev->dev);
-> +	if (!desc)
-> +		return -EINVAL;
+> +	npu_clk = of_clk_get_by_name(core->dev->of_node, "npu");
+> +	if (IS_ERR(npu_clk))
+> +		return dev_err_probe(core->dev, PTR_ERR(npu_clk),
+> +				     "failed to get the NPU SCMI clock\n");
 > +
-> +	return rtk_clk_probe(pdev, desc);
+> +	clk_set_rate(npu_clk, 600000000UL);
+> +	clk_set_rate(npu_clk, 1000000000UL);
+> +	clk_put(npu_clk);
+> +
+
+I don't see what this has to do with the noc. It seems to be just
+adjusting the frequency. 
+
+Doesn't the NPU work properly when you don't change this frequency?
+
+> +	return 0;
 > +}
+> +
+> +static const struct rocket_soc_data rk3568_soc_data = {
+> +	.num_cores = 1,
+> +	.dma_bits = 32,
+> +	.noc_init = rk3568_noc_init,
+> +};
+> +
+>  static const struct rocket_soc_data rk3588_soc_data = {
+>  	.num_cores = 3,
+>  	.dma_bits = 40,
+>  };
+>  
+>  static const struct of_device_id dt_match[] = {
+> +	{ .compatible = "rockchip,rk3568-rknn-core", .data = &rk3568_soc_data },
+>  	{ .compatible = "rockchip,rk3588-rknn-core", .data = &rk3588_soc_data },
+>  	{}
+>  };
 
-[Severity: Medium]
-Does passing file-scope static clk_hw structs into rtk_clk_probe() crash on=
- a
-deferred probe retry?
-
-On the first probe, devm_clk_hw_register() -> __clk_register() clears
-hw->init to NULL.  If devm_of_clk_add_hw_provider() later returns
--EPROBE_DEFER via of_clk_set_defaults() (when a DT assigned-clocks entry
-points to an unprobed provider), devres unwinds without restoring hw->init.
-
-On the next probe attempt, __clk_register() dereferences hw->init->name and
-panics with a NULL pointer dereference.  Allocating per-instance clock data
-or preserving the clk_init_data pointers would avoid breaking retries.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216024639.3411=
-373-1-eleanor.lin@realtek.com?part=3D7
+-- 
+Best, 
+Chaoyi
