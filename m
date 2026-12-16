@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447252;
-	b=lxo24iWtENSCgfKMxoMTCfLWRx5MYK7HGPkIZsMH9xIg5Y2a1JCEKQc505ULC+/YvUJm
-	 OWqOmO5UtC3OmV3q/OdE/geRUjsKIFEP43GoLGCuf3aQlVS0XqPlrDpc0iiDcBPe/kr6n
-	 03Fbne5Ty68i9ZuSS8dYe/qnJqRzAQEyc5ZGMHAI6CS08wmR+sxYnf9JT1pkvjnCmqf7U
-	 Q+g3ROWx79xU6VaGhrwI9cxBBVc6OxBbEYbuq5+cQeDBWH28rcSwMEEUkITWoPI5gjLja
-	 Yc2hFvsncO1OuFd7VBSf3wljRB71ksJDflckPyN9q8RdzkjWPUcQVfPCInqu3xmWKDw==
+	t=1797447280;
+	b=CDDHgH/5jeiDe/tE300rPIjy2JJ/jxKZqfvXlwiuqevtWp+su7sqalrDB43vm2cDIhRr
+	 IY5mlh21YiWx5nRJ8eevG3kWQg4cYlKmKTUZoFxrYom/1FwBdIEaPP+yTZbd8h9VB2W8L
+	 UyYKBlofWX5/dJDstXl7ExbHToVAJPt/rvTDSRkSJ1zpw/P+MRtMTpujyRFVVeoZnm+eS
+	 Z9JkKwGiki80UAPW7Mz9TVBLw4FV0RIF1/zdKNgS5C4fAvflTL1rLtnS/ByyrcXnfSFp0
+	 WmzdnTwD5YVYSH5h2barMKpYN6eMqS5WxsBkSXQZDg6B5Woz/cIkJEm4wt0j9/4SulA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447252;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b39QnDBe7635ubBEZ0+pBLC+0hj+jLHq3Ujm+me60Vs=;
-	b=sma5cZ36j+BhzsNHYXI9MvTDA423YyxAGs+4Jv6WNE9DBklWLk2l4oWht+JQPMrFxVhS
-	 5V9VER0sbHlJpuVUhdTuYEqeOtF1NLT3XQAmQn64u9oMj84w96Yz6OQfCvs7kFsZ4U7L1
-	 46NzRYV+E45Vln7b8FZZQWMUcl6GPutS+pJELdvtyyYfDiRhXPVxZcJZGo/o7XZsjipxC
-	 jVmiMvfZSg/Ircd4afYl9xM4Ij99pAUiKcLZo9g9hutwjyrkzrlm/W4dgmNJm7grNzloX
-	 /6jf9y9dBfzWpkHNy5ShhOr3maC7/TNvvI1afpCjPPixmRcuDotA5vO0znBPjB031Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447280;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ljXeRBsXW13iOt+7EYQL+eg+/hxoMwEzxTShKHNzF/k=;
+	b=k29vgMXjb6IOLEGtngb7BRLkvg+FK25Hu8x1h+VC45QW2Ve8GTJ7ZWK4lYOWyiDRtg1C
+	 3LPnka46ydbYZpDnRkYZsKaboAoBJkbDqg1UHm+DSSL8Rt1hsEa7POPZz7m6CSCbCbGWB
+	 5orqcQfAUGLXFUPviyMMcibZdLn0V3L7rwixJ6u4yD0ZF8YLumpc6f90HJh8TgyWj/f/q
+	 RJIoMYwAY4MqJaPE+YAsmdv3CMvn9dv98P+sApaacRxomBtxFAbbV8/mvy4y2wZeB7Qan
+	 CjHFFniYCkaZhPC1nduZ5x2up9y02uv6yVDi7CsFMgnQfejX+b+CDjYjQ1H0Aory92g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGb5TcQC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESoqHeVs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7558B606A31D;
-	Wed, 16 Dec 2026 18:54:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1550606A320;
+	Wed, 16 Dec 2026 18:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGb5TcQC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F851F00936;
-	Wed, 16 Dec 2026 18:54:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESoqHeVs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F731F01562;
+	Wed, 16 Dec 2026 18:54:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447252;
-	bh=b39QnDBe7635ubBEZ0+pBLC+0hj+jLHq3Ujm+me60Vs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HGb5TcQCsKvNOepgMw4uqFlWCPBjjcg+eUhSXA7+U504MDsGrjeq8l6IV5kqhitqx
-	 pq7w72wnpcH7i/UP3JB0DLKhOwFq09hcW6kCv+BvmLv+xirAWdzbTt5j/l33bdSjWH
-	 BuPDOdtoL63hfje1OP66HBXI7ppX5GnlZKayeqBmCwXvq2Zb22ABIMov39Js6S9DDY
-	 fcM6Cq7qERxAmpDPcQ/lmp0Ryfxg3Yq5tM9iM/MMbJ0TNzI7WddziF/ClR3vWNuXB2
-	 6yNzzEefRaOdUJz+X8qZ9ur8E8YaamCHIcO61ss2dtKBIT1skulg+XqVLfK4Bk+BR8
-	 DiSVrzyJ2FIiQ==
-Date: Wed, 16 Dec 2026 18:54:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] dt-bindings: clock: add Metanoia MT2824 CFG
- system controller
-Message-ID: <20261216-pretty-mockup-e56c787eaac1@spud>
-References: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
- <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+	s=k20260515; t=1797447280;
+	bh=ljXeRBsXW13iOt+7EYQL+eg+/hxoMwEzxTShKHNzF/k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ESoqHeVspR6LvOCrFPkBsuCe2vLh10e/Uc5fvB9tBji9ogy5hTBCuPrTK6beJxa9z
+	 uZDurj3yeVfHUhDKbxyS+vlkrGTBlnzcHtWJMwGqtyWGuwBg6AvPcPEKCMpYsSFm/t
+	 +XwIy1e0w6gcZolql/cF5z9FHJ+dTz3KnZOenWvrbu7bgBbFCYTu1+AaMU5gcF62yG
+	 eOqfURBwgS6td36AilRb4Mc0qJg5vXI+b+Wrj6Qy2VGG4aEFC0sCHnwpue+ILrBKkY
+	 bZmJkoeeALcsvC/l42uiQdEv0KHXnPzk6GRFnF+m++Cb654a/GAiD2F9COj/IJ/9I0
+	 rgjGA7118tYaw==
+Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 18:54:38 +0000
+Message-ID: <179744727884.3136.18156986134418819983@kernel.org>
+In-Reply-To: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+References: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,169 +66,168 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4tMHUiL4i4tsDsc+"
-Content-Disposition: inline
-In-Reply-To: <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
 
---4tMHUiL4i4tsDsc+
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On Wed, Dec 16, 2026 at 11:32:42AM +0100, Beno=EEt Monin wrote:
-> Add the devicetree binding for the MT2824 CFG system controller. The
-> CFG block is shared with non-clock functions, so the node is described
-> as a syscon and exposes the clock gates directly.
->=20
-> Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-> Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
-> ---
->  .../bindings/clock/metanoia,mt2824-cfg.yaml        | 62 ++++++++++++++++=
-++++++
->  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
->  2 files changed, 97 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.=
-yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new binding
+  `Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml`…
+- [Low] The binding example includes `<dt-
+  bindings/reset/cortina,cs7542-reset.h>` (line 163) and uses…
+- [Low] The binding documents three GMAC Wake-on-LAN interrupts
+  (`wol0`/`wol1`/`wol2`, interrupt-names lines 77-79), but a board…
+- [Low] This one is speculative and should be put to the author as a
+  question.
+
+--
+
+dt-bindings: net: Add Cortina CS7542 network engine
+
+This patch adds a new YAML binding for the Cortina CS7542 network engine. It
+describes seven register windows, up to fourteen interrupts, seven resets, a
+reserved queue-manager memory region, a global syscon phandle and up to three
+ethernet-port child nodes. A oneOf also accepts a reduced three-interrupt
+layout, which the commit message describes as already in use on Almond+.
+
+Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
+
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
 > new file mode 100644
-> index 000000000000..e77da5460de8
+> index 0000000000000..d7f78cfeb84cd
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
-                                          ^^^^^
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
+> @@ -0,0 +1,212 @@
 
-> @@ -0,0 +1,62 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Metanoia MT2824 CFG System Controller
-> +
-> +maintainers:
-> +  - Jun Chang <jun.chang@metanoia-comm.com>
-> +
-> +description:
-> +  The MT2824 CFG block is a shared system controller, containing system
-> +  configuration, clock gates and pin mux registers. The clock gate
+[ ... ]
 
-Probably should not be in clock, given all of the other things that this
-can do. More likely it's mfd.
-
-Otherwise, looks better than before!
-
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
-> +  provider consumes the platform clock dividers and exposes one gate
-> +  clock per peripheral.
-> +
-> +properties:
-> +  compatible:
+> +  interrupt-names:
+> +    minItems: 3
 > +    items:
-> +      - const: metanoia,mt2824-cfg
-> +      - const: syscon
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: platform clock divided by 2
-> +      - description: platform clock divided by 4
-> +
-> +  clock-names:
-> +    items:
-> +      - const: pclk-div2
-> +      - const: pclk-div4
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +    description:
-> +      See <dt-bindings/clock/metanoia,mt2824-cfg-clk.h> for the valid in=
-dices.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - '#clock-cells'
+> +      - const: eth0
+
+[ ... ]
+
+> +      - const: wol0
+> +      - const: wol1
+> +      - const: wol2
+
+[Severity: Low]
+The binding documents three Wake-on-LAN interrupts. Can a board mark the
+engine as wake-capable, though?
+
+wakeup-source is not listed under properties, so additionalProperties: false
+on the parent node rejects it. The ethernet-port nodes use
+unevaluatedProperties: false with ethernet-controller.yaml, and that schema
+does not define wakeup-source either.
+
+Other net bindings with wake support list wakeup-source explicitly, for
+example can/bosch,m_can.yaml, can/fsl,flexcan.yaml, dsa/microchip,ksz.yaml
+and realtek,rtl82xx.yaml.
+
+Should it be added here as an optional property?
+
+[ ... ]
+
+> +# Earlier descriptions list only the three GMAC receive interrupts.
+> +oneOf:
+> +  - properties:
+> +      interrupts:
+> +        maxItems: 3
+> +      interrupt-names:
+> +        maxItems: 3
+> +  - properties:
+> +      interrupts:
+> +        minItems: 14
+> +      interrupt-names:
+> +        minItems: 14
+
+[Severity: Medium]
+Is there an existing Almond+ device tree that needs this three-interrupt
+form? The commit message says:
+
+  Also accept the existing three-interrupt layout used on Almond+.
+
+There is no CS7542 or Almond+ .dts/.dtsi in the tree, either at this commit
+or at the end of the series, so there is no in-tree DTB ABI to preserve. The
+comment above the oneOf also refers to "earlier descriptions" that do not
+exist upstream.
+
+This branch works together with minItems: 3 on interrupts and
+interrupt-names. A node can then leave out 11 of the 14 interrupts the
+binding documents (xram3-8, global, dma, wol0-2) and still pass
+dt_binding_check.
+
+The three-interrupt branch matches what the driver later in the series
+uses. cs_ne_probe_port() in drivers/net/ethernet/cortina/cs752x_ne.c only
+requests the "eth%u" interrupts:
+
+    port->irq = platform_get_irq_byname(to_platform_device(dev), irqname);
+
+Shouldn't the binding describe the hardware, rather than the subset one
+driver uses today?
+
+Would an out-of-tree Almond+ DT actually match the rest of this schema? The
+three-interrupt branch still requires seven reg-names, seven resets and
+reset-names using IDs from a separate global-controls series, plus
+memory-region and cortina,global-syscon.
+
+After merge, this form has to stay valid indefinitely. Could the commit
+message name the DT it refers to and explain why it must stay valid? If no
+such DT exists, could the three-interrupt branch be dropped and the full set
+of interrupts required?
+
 > +
 > +additionalProperties: false
+
+[Severity: Low]
+This is a question, not a known problem. The network engine is a DMA bus
+master: the packet DMA and queue manager write to DDR, including the
+memory-region. However, the binding has no clocks, power-domains,
+dma-coherent or iommus properties, and additionalProperties: false rejects
+all of them.
+
+Does the CS7542 global-controls block, or anything else, gate the NI, FE,
+QM, TM or DMA clocks? Does the engine sit behind a coherent port? If either
+is true, the DT cannot describe it, and the driver depends on firmware
+leaving the clocks enabled. Adding required clocks later would break the
+ABI.
+
+The driver later in the series (cs752x_ne.c) does not use any clock APIs.
+There is also no CS7542 SoC DT or clock binding in the tree to check
+against, so I could not confirm whether the hardware has these inputs.
+
 > +
 > +examples:
 > +  - |
-> +    #include <dt-bindings/clock/metanoia,mt2824-pll.h>
-> +
-> +    system-controller@10010000 {
-> +        compatible =3D "metanoia,mt2824-cfg", "syscon";
-> +        reg =3D <0x10010000 0x9e0>;
-> +        clocks =3D <&pll MT2824_PLL_PCLK_DIV2>,
-> +                 <&pll MT2824_PLL_PCLK_DIV4>;
-> +        clock-names =3D "pclk-div2", "pclk-div4";
-> +        #clock-cells =3D <1>;
-> +    };
-> diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/includ=
-e/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> new file mode 100644
-> index 000000000000..b646498cd0a4
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-> @@ -0,0 +1,35 @@
-> +/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
-> +/*
-> + * Copyright (C) 2026 Metanoia Communications Inc.
-> + */
-> +
-> +#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-> +
-> +#define MT2824_CLK_GPIO		0
-> +#define MT2824_CLK_DMA		1
-> +#define MT2824_CLK_QSPI		2
-> +#define MT2824_CLK_SPI0		3
-> +#define MT2824_CLK_SPI1		4
-> +#define MT2824_CLK_SPI2		5
-> +#define MT2824_CLK_SPI3		6
-> +#define MT2824_CLK_SPI4		7
-> +#define MT2824_CLK_SPI5		8
-> +#define MT2824_CLK_SPI6		9
-> +#define MT2824_CLK_SPI7		10
-> +#define MT2824_CLK_I2C0		11
-> +#define MT2824_CLK_I2C1		12
-> +#define MT2824_CLK_I2C2		13
-> +#define MT2824_CLK_UART0	14
-> +#define MT2824_CLK_UART1	15
-> +#define MT2824_CLK_UART2	16
-> +#define MT2824_CLK_UART3	17
-> +#define MT2824_CLK_LVDS0	18
-> +#define MT2824_CLK_LVDS1	19
-> +#define MT2824_CLK_IQB		20
-> +#define MT2824_CLK_DPD0		21
-> +#define MT2824_CLK_DPD1		22
-> +#define MT2824_CLK_OTG		23
-> +#define MT2824_CLK_MSHC		24
-> +
-> +#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H */
->=20
-> --=20
-> 2.56.1
->=20
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
 
---4tMHUiL4i4tsDsc+
-Content-Type: application/pgp-signature; name=signature.asc
+[Severity: Low]
+Will this example build under dt_binding_check?
+dt-bindings/reset/cortina,cs7542-reset.h is not in the tree at this commit
+or at the end of the series. The only Cortina dt-bindings headers are
+cortina,gemini-reset.h and cortina,gemini-clock.h.
 
------BEGIN PGP SIGNATURE-----
+The CS7542_RESET_NI, _FE, _TM, _SCH, _QM, _DMA and _NI_XRAM identifiers
+used in the example's resets property are not defined anywhere either.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLeTwAKCRB4tDGHoIJi
-0s+GAP9dbPZQKASXKn6SGLxTKPpklFyL1dFq7fM1NE85RMyqLQD/aqdZfJM4L3Mb
-bz1JYRD0260o1k1cS/OiYHLB51cM4AM=
-=aCPV
------END PGP SIGNATURE-----
+The dependency on the global-controls series v7 is only mentioned below the
+--- separator, which git am drops. The two series would also normally go
+through different trees.
 
---4tMHUiL4i4tsDsc+--
+Could both series go through one tree? Alternatively, could the example use
+raw reset numbers, or could the dependency be stated clearly for the
+applying maintainer?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b4-cs7542-ethernet-v16-0-0cf059deb94b%40gmail.com
