@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.87.157.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391029;
-	b=weAryE73weJVvUVSwLDojggXW7r09NV18ggytapuII+fSaTVPpEF21OgAUA481PQCD6+
-	 Vlgg4+4y4yrq3E6KiOrFYwB6rVJciEVGmsbhD53pf4MgZvMduRXY94WUcX37ddNKzL2SP
-	 +mDb/YwAOjQunpECha8+N0A5rQNdRpiXRxfjTvXlco88zO85hGFX2jPckPTQZ70V1lWzv
-	 VhcHsrG7IOjx6283gE+DrAtsHMrfLyQJpQqOxV0aIZ+4DDQSE28Zgjk0viofUiqcggLeA
-	 6sHG3WVU3c4jUQFTBfPKO29ow747iIUpFPVfTr3D7AYKgDaXD73sgMz5q9sDYM1ciDw==
+	t=1797391105;
+	b=tBBH3653PU1bjJVzefYtvuDRffmiunMNy+64ryGYRMDpfqZj/S7NFo3oDAL+C5/X8eqx
+	 jTOewsuJquTBRiMwGjV0elLALVVulfAYvoPgi58JyT352dl8lO9hDOZQjn78Lo2PrYAzg
+	 +uWaq23wcF72Vw9dfIc1sgRgnZ++rpbO01iwWU3xXmCD6aIDBcwp4GtAoScdrFi2ppsyQ
+	 SDoKKmhxxPmpizI7vUHorGxlLt3EWGNbJ26BWHjcoerCecLjDqImeIBg0QJhEdZLLV0TS
+	 s1vBsvrFmKJAxhw4CagncyiAgu+mbsgtCNmVyiX7E8Cf6052+DQ/sraO1aLnckQIn1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391029;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received:Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-MAIL;
-	bh=F9oOHActAajxOySkZMgBlfld+pw4GYkaLDbW+VukxXo=;
-	b=V1WKuutpwZhMT4IDQsh8jBbaBY4afXfRA7uQPFho5pJoC3a4fXdaNfJn6SDaJT3sDydX
-	 0SBNkKHqtYJVos6AT4V/dpyx3MgbhavB1w12B2RxY6L/yVt8OD6XxXUqOweCsufKySjrv
-	 8+1KOu8u3Q5CIi/B1u539Lbl/BhGZyMk9gvjdTRXcHVIBbrPgflZ+AWTq3GJVQWuenYZB
-	 YLnKNcD1Hqa7d4jsRZZD61+Pw/hQKJ3ltwsu+FQR7xXEEGWTNfIaga42NV87JNQWYSOuK
-	 7/mko8BYbX4cWX25JU6nF7dLGFLOsxhChf+a10JsR3Tr679f9jWZJSKVY18mAmyV+NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391105;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
+	b=0tMPDzPAEzx/4LbagkFSH5i63WlzP+PTvSZ4vYXHf+2J+UkNpEgBdBG5strgFh4/nkJC
+	 bxPY2B0YLejuDqA5WB62A5qWIfQKfZrqN8kmRjwKKev4OSU935IAqv4gMVHQxd0GlxRoR
+	 ve9WgOAW/kBOhG5TdRaYIMWGz39S0sGvNyS9wN99AmhwdECFebdvxXe9NzemgckWCgpMi
+	 0KDjJ2jR06OBAhGab+f0nq82Il00kr2mcgRF0OHtWrAKID3BF/r18FLOpo+ooB72ACfcZ
+	 RxmDu1lloCJgQALb/sliIrPkfelB4BtkdkC5BOYxH+ubgvp0/n41hERpTEYIH9NXh5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ite.com.tw;
-	spf=pass smtp.mailfrom=ite.com.tw;
-	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=Her8lgll;
-	arc=none smtp.remote-ip=219.87.157.213
-Received: from ironport.ite.com.tw (unknown [219.87.157.213])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E83606A33A;
-	Wed, 16 Dec 2026 03:17:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38E83606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B385606A31F;
+	Wed, 16 Dec 2026 03:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B385606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=Her8lgll
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=ite.com.tw; s=dkim;
-  h=from:subject:date:message-id:mime-version:
-   content-transfer-encoding:to:cc;
-  bh=F9oOHActAajxOySkZMgBlfld+pw4GYkaLDbW+VukxXo=;
-  b=Her8lglliCQzLBBwBWrtKHzv9u1zcGX3FWEhLI9KouZD4LaVh2GD6qeV
-   MntTvQgeRtW5NNDqB09FvEUnKlQ8loXkA0vlWQyqT6ZsYjjS4/SAHjNDF
-   pGaP/oyL6If382llGVrwWqrwiW7A61w8PXypqlGNYtU6xDLXD8XiAt6oN
-   P9GlU5Vu2rg7nx+WegndLUpFe6SY0AsHoItR0sO8M3bpHzHlgP0ESlQf7
-   VUY5XHizN++pCMl7x956BoDWCgJm1Lumb0M3AnVk5S07w31mtsFsfKOkm
-   czrURw5e2q8MKGPDKQrIgE/a2qKcYGdCqK+VDBIhRYrrBcb2ezi2KQ8lX
-   Q==;
-X-CSE-ConnectionGUID: 2vlfKoQuToipZ5qHJ1IK4Q==
-X-CSE-MsgGUID: MNkFtZb7TC26n9qmDq8RgQ==
-Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
-  by ironport.ite.com.tw with ESMTP; 16 Dec 2026 11:16:57 +0800
-Received: from jiraproxy.ite.com.tw (jira.internal.ite.com.tw [192.168.35.200])
-	by mse.ite.com.tw with ESMTP id 6BG3GrBD011697;
-	Wed, 16 Dec 2026 11:16:53 +0800 (+08)
-	(envelope-from ite_pd@ite.com.tw)
-Received: from [127.0.1.1] (ITE01791W10.internal.ite.com.tw [192.168.37.107])
-	by jiraproxy.ite.com.tw (Postfix) with ESMTP id 38DC72F11;
-	Wed, 16 Dec 2026 11:16:52 +0800 (CST)
-From: Amber Kao <ite_pd@ite.com.tw>
-Subject: [PATCH v5 0/2] usb: typec: ucsi: Add IT527x/IT885x series support
-Date: Wed, 16 Dec 2026 11:17:39 +0800
-Message-Id: <20261216-ucsi-itepd-it527x-v5-0-e6f5b04d4556@ite.com.tw>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
+	Wed, 16 Dec 2026 03:18:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
+	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
+	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
+	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
+	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
+	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
+	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
+	Wed, 16 Dec 2026 03:18:09 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 03:18:08 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
+	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C64758068;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
+Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
+From: Madhavan Srinivasan <maddy@linux.ibm.com>
+To: Michael Ellerman <mpe@ellerman.id.au>,
+        Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+Date: Wed, 16 Dec 2026 08:47:59 +0530
+Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,102 +103,51 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NwW7CMAwG4FdBOS8odhLccuI90A5O6o5MGkVN6
- ZhQ330pSIiJahdLv/z781Vl6ZNktV1dVS9jyqk7luDfVioe+PghOjUlKzS4MTWAPsecdBrk1JT
- pkS7ah4p4A0wQgip3p17adLmZ+/d7zufwKXGYoblxSHno+p/b0xHm3n/+CNpocLEyDrgN3u7Ke
- h27r/XwreYHIz4T1RKBhaCATe0sxUj4QtgnAt0SYQvBZGtkNhW1/oVwDwLQLBKuEIbZiaCNVJs
- /xDRNv6V7ayCOAQAA
-X-Change-ID: 20260911-ucsi-itepd-it527x-5b87a61a71bb
-To: Amber Kao <amber.kao@ite.com.tw>, Jeson Yang <jeson.yang@ite.com.tw>,
-        Yaode Fang <Yaode.Fang@ite.com.tw>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.15.2
-X-MAIL:mse.ite.com.tw 6BG3GrBD011697
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
+ F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
+ Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
+X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
+ zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
+ PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
+ 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
+ 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
+ F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
+ pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
+ clf6TWstC4q046afsAg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160011
 
-This series extends the itepd UCSI driver with support for more ITE
-Type-C PD controllers.
+On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
+> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
+> KSZ9031, at addresses 0–4. Since they are not described in the device
+> tree, qca8k accesses them through the switch's MDIO master.
+> 
+> Describe the PHYs and reference them from the switch ports so phylib
+> accesses them directly through the MDIO bus. This fixes intermittent
+> WAN link recovery failures on Turris 1.x.
+> 
+> [...]
 
-The IT527x series and the IT8855, IT8856 and IT8857 run the same UCSI
-firmware codebase as the IT8851 and are software compatible with it, so
-they are described as fallbacks to "ite,it8851". The IT8853, IT8856,
-IT8857, IT5272 and IT5274 drive two Type-C connectors, the other
-variants drive one.
+Applied to powerpc/next.
 
-This series applies on top of usb-testing, after commit c17a6730ae5a
-("usb: typec: ucsi: itepd: Add DisplayPort alternate mode support").
+[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
 
-Signed-off-by: Amber Kao <amber.kao@ite.com.tw>
----
-Changes in v5:
-- Dropped the maintainer and module author patches.
-- Use amber.kao@ite.com.tw as author address.
-- Link to v4: https://patch.msgid.link/20261204-ucsi-itepd-it527x-v4-0-0aa4ee23c790@ite.com.tw
-
-Changes in v4:
-- Rebased onto usb-testing, on top of commit c17a6730ae5a.
-- 1/4: picked up Rob's Reviewed-by from v2 (same diff minus the example
-  changes).
-- 2/4: keep the DisplayPort sentence in the Kconfig help text.
-- 3/4, 4/4: new, add Amber Kao as binding maintainer and module author.
-- Link to v3: https://patch.msgid.link/20260924-ucsi-itepd-it527x-v3-0-a7392aa087f5@ite.com.tw
-
-Changes in v3:
-- Drop DisplayPort alternate mode support, it will be sent separately.
-- Move the Kconfig and MODULE_DESCRIPTION updates into a separate
-  patch (Heikki).
-- dt-bindings: restore the maintainers entry and drop the unrelated
-  example changes
-- Link to v2: https://patch.msgid.link/20260918-ucsi-itepd-it527x-v2-0-7b2d9437cc72@ite.com.tw
-
-Changes in v2:
-- dt-bindings: drop the second example, it only differs by the
-  compatible string.
-- dt-bindings: express the IT527x series, IT8853 and IT885[5-7] as
-  fallbacks to "ite,it8851"; all parts run the same UCSI firmware
-  codebase, so the driver needs no per-part handling.
-- dt-bindings: add IT8855, IT8856 and IT8857.
-- dt-bindings: move the variant description out of the 'compatible'
-  property and shorten it.
-- dt-bindings: fix indentation in the existing example.
-- driver: drop the "ite,it5271" of_device_id entry, now covered by the
-  fallback.
-- driver: update MODULE_DESCRIPTION and the Kconfig prompt to cover the
-  IT885x and IT527x series.
-- Link to v1: https://patch.msgid.link/20260911-ucsi-itepd-it527x-v1-0-14c8041afb53@ite.com.tw
-
-To: Amber Kao <amber.kao@ite.com.tw>
-To: Jeson Yang <jeson.yang@ite.com.tw>
-To: Yaode Fang <Yaode.Fang@ite.com.tw>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-
----
-Amber Kao (2):
-      dt-bindings: usb: ite,it8851: Add IT527x and IT885x series support
-      usb: typec: ucsi: itepd: Update descriptions for IT885x and IT527x series
-
- .../devicetree/bindings/usb/ite,it8851.yaml        | 33 +++++++++++++++++-----
- drivers/usb/typec/ucsi/Kconfig                     |  8 +++---
- drivers/usb/typec/ucsi/ucsi_itepd.c                |  2 +-
- 3 files changed, 31 insertions(+), 12 deletions(-)
----
-base-commit: 07c25043b233834ee0c407f41875161f4fea1bb6
-change-id: 20260911-ucsi-itepd-it527x-5b87a61a71bb
-
-Best regards,
---  
-Amber Kao <amber.kao@ite.com.tw>
-
+cheers
