@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410838;
-	b=ZDL7UnBxXHKbWrgDZNC6/59ZtaFUECZUzBnoncVPWXlbcym/lvWcdSERfsAMUXmw1Hyw
-	 ezMbQpSrUfJht7uaNr4DvMdXo+W+xh1k9VYVsuf6ONztU1nUuzLQJoK8ZyPG4MeWo26nW
-	 h4oBwLdSBmVBwontp+csB8hKU7b1hhB/oPRjmIL18kSgDpuGPyCfXUqPKCQDEfSrMuCmp
-	 FMC83pKHSAJzN7LIvMJG7lv3LjzhJ+3qrWV5hOIVDGBOVxt46BAlJrYawxZP8O8ZKPoAO
-	 Pes7EYByHgQTGNFu1sEvBAO0efH3kXzKY2LtgxEyh7eZLT0CHfS2CdpOh3gG04V2QTA==
+	t=1797410885;
+	b=orPW6g11AC7zCCjqTjGgY8MRUezPX/Q+QkVr5fsgB0ddTFUxIENZuUFBp0pJELlrlyn1
+	 evVmaHjLwbBjvvS7wQm3azg9oZvcRMIGdMQ7j+gdN6CwS8keQsDQxMu1W7vXZ4kOswL63
+	 OgY5zZgXyniAYyG7LXDiDkW64P4Pg5JbSc22IT8pQt0BuPyLTXe6G0MnQ41uYmRb0aVlg
+	 dD+47cAOm2Z5lZS1Lz4/NVAgayr0w0/rf955rJtOJyDog8VpWKComShUVHjd6203qjQQX
+	 0ylChEIE9HbEruESv3lv5kbY3L16WUWw3g6tsYPABDmZE/B5mZ8ufwy356Jf/fLFkuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410838;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=uGohlw9wQ78yRlJq7+lXTXTX9BUOZSB4YlacMFwD8Jw=;
-	b=tF+oFJWRwMLqGUeK5wy6BcQJJb8h1Lff6SPV5/LpWrLEGdipXPMMlK6/vkQxnchwCt8W
-	 QLLJSzMzWVq8qQDxwZgwGjtr4HVhQqC/6c3bfypKwivAa1Rk1wcep+wnkzR/3Kcpg9oOl
-	 biJHdE7NrKC9RILabT8382YN962XDd9nplaKjeBLfX5yHnIJUD6gOcs/C3ntV32IBhYQ9
-	 0qWuyzOcrSw/s4jpUihQjavW2BLgtmmlCW0OLN5cHT1z3HQpf/oZV7Us8RlLt1SvyNN4Z
-	 VYt6oqY0bDDPHJVYhGKPMKZeQWMI9SQA8qkEFsIT3dzOG/wDLlV4e80GUyZ8xqlHYDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410885;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
+	b=cr4WfTXrAp+GAsnBiuTmGns2CGu5bZuUkejZ9NM/gink1i0NwHaGjDb/yDYLYqvxDhED
+	 ewZle7APuGv97gH3KO2pb+hnSgUObwDTwAuDHBfuqPm4z2B65pB137XaQ9s8sdKmPzFTn
+	 8cA68Oqnf6XCPZjMYnprioKeTxsy58wQSPWO1OXge+EZuddZQx8Uyftj6iQPBSQhuaPvH
+	 KULuYfQOTTAE5O3XSdwE0AUHp9s5X8CeUNfLl+95Z6ZpwSu8hNUFJfgFrd0jcRLSqOghi
+	 +wipkiZXufhUsafLqdQy98WVTi5S5/CP+BJf6+iDwopAzYjOGbzacTa9co5Qkl+r5zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eDmU92WR;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IY5/ZC7z";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463FF606A329;
-	Wed, 16 Dec 2026 08:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 463FF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C22606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eDmU92WR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uG
-	ohlw9wQ78yRlJq7+lXTXTX9BUOZSB4YlacMFwD8Jw=; b=eDmU92WRB0qlhtmduG
-	T7t8IWaPybadW+kdUZtYC2ZS3N9l838N/nBHXRa11+5LOfRJd4WAuXkVVoqdD0Pb
-	T49Yfs5tHQVKQsiqhvBJusrHseVNgloFDcpp1vNa9RVBA2Cm+ECPAKNmRPAmgFvM
-	XX6Z6Y0pT7paNSBbDvMBsMyzQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgCH7BvsTyJrX9q3LQ--.7114S2;
-	Wed, 16 Dec 2026 16:46:37 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject: [PATCH v3 1/2] dt-bindings: mmc: marvell,dove-sdhci: make clocks required
-Date: Wed, 16 Dec 2026 16:46:35 +0800
-Message-ID: <20261216084636.416904-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY5/ZC7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2701F01566
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410885;
+	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=IY5/ZC7zB1yxmAcHOqqUW+yHS29+85m5xERUluTFx0OJRHGND5GrLkjboSvvM6TqO
+	 uPu6u4xqAtuoZlUSwEVtoCPDdZamtreUXNr7Vmm1wT/BJt+jAxZpD0TOgGtUvakleg
+	 pIiyD5O2cATlw4qF6FEUgZF6NWoVdCm/l/lTgrUigVPKKtqi7gd3Jzy0A91dXk9snT
+	 D7vIHqx40bHKiP6vlRFF29J85KsIlgfsv05nycsjOes/y1cFvv42562VSG9kY8PbEJ
+	 PCFS7yPcIUQJcvpWW6iCl2sat79sttyXvB3X0sfnIvawm7d/uWvHTwQB9X5x+/rdn8
+	 SFIi83pRrKIMg==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so1004952e87.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:48:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEWAht5o4nZB3yrW3qWt4Pau0BWhBuIw6ggRP/EQPj+m8VhjNQZ5iYEGtvWJ5lN35055A2wYu9EdwAP@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrvaTB9UMTfze9bWEvTmJj8nGSeeGTg78He58F96fZgAWyaebq
+	42bg4bxGydAOV+FKeOD8y1845LrYPO7ztHokbr4pJnnE2F2Nyr0a0COGeqgOIYHsDwB1P8KqF7S
+	7Pj9+SM18+RmxFlhptrBYKm8zM3aex7k=
+X-Received: by 2002:a05:6512:1108:b0:5c3:97e6:b9e0 with SMTP id
+ 2adb3069b0e04-5c54bedf9b2mr589714e87.27.1797410883850; Wed, 16 Dec 2026
+ 00:48:03 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,47 +59,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgCH7BvsTyJrX9q3LQ--.7114S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF4xKw1UZr1rArWfJrWUArb_yoW8Gr4fpF
-	47Cr1UJr1qqr15ua9rK3WIkFya9w1qga12grs8Ar17AFsxuF9avrWSy3sYgF98GrWkuFWS
-	vFyrWr1FqasFyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uq385UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7g5ywmsiT+6Q5gAA3O
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:47:51 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
+X-Gm-Features: Aa3M54qY5HSLqtbjMTxCFJfn7-Xy1Ig3v5Q-ZajXyVZmLfhlZdfAXpavSxiqLQ0
+Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
+Subject: Re: [PATCH v2 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
+ trivial-gpio and add diodes,pi4ioe5v6408
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Both Marvell Dove SDHCI controller nodes in
-arch/arm/boot/dts/marvell/dove.dtsi have provided the clocks property
-since commit 5b03df9ace68 ("ARM: dove: switch to DT clock providers"),
-and the binding example already includes clocks.
+On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
+<gianfranco.mariotti94@gmail.com> wrote:
 
-Mark clocks as a required property in the schema.
+> The Fairchild FXL6408 and its pin- and register-compatible second source
+> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
+> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
+> interrupt output.
+>
+> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
+> to document reset-gpios, power supplies, and interrupt controller
+> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
+> fcs,fxl6408.
+>
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 
-Suggested-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v2 -> v3:
-- Split out a DT binding patch marking clocks as required for
-  marvell,dove-sdhci, as requested by Ulf Hansson.
+This makes me feel trivial-gpio is a bit harmful if it classifies complex
+things as trivial without a blink.
+Anyway:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-v2: https://lore.kernel.org/r/20261204093013.1769384-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
- Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml b/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-index 7c9c652ad..8c070e5ec 100644
---- a/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-+++ b/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-@@ -31,6 +31,7 @@ required:
-   - compatible
-   - reg
-   - interrupts
-+  - clocks
- 
- unevaluatedProperties: false
- 
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Yours,
+Linus Walleij
