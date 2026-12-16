@@ -1,45 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415584;
-	b=1nGCZQvyoqKSQCRZBKQKH94+Q3S04DNYqToorfsIBleMDeqeH0afyYgwVY5hjJISI+SP
-	 8D/iXNidJqxsO0y26iRBC+Ao8OG2kYgt2B8f0/O8KCOz+wUpxtFUWWp8pEdVDBdbbUQ2e
-	 uH7DGr8tHU/LOpqPZEUGisFOw48DWvGQCWlYhyzWCzua9auqK/WBwaQfA9KKhT+fHB5Dc
-	 hMG0PkC2sIiaMYNWOncX9UpBQYJvhVqbnxYDq+w0PB8TpRrfUucCoTb15DzCT3mhaUiV7
-	 f+yqAysBjJ2AOCQTYmYPIHPSUzjEdycbLyVtqLvTsKJZqmhD3vg4wPsRzqat6bZFx4g==
+	t=1797415619;
+	b=HBHN1Ji94q9SrHjSvApau7GZNgfqwbmHrXUeL/A7aIzhE3wFN86pwM80cf+zdwXEDXef
+	 2NTlq/lkH9quUn1q3+M8skKEks+esndGwti3TKeyTiJ4kOBPraxvV5hqGqt6bAmj9R0/a
+	 X8+qq7I3GMRasM99UVYE+a2Tc/xYlT1M6+nPfvJ3IXsHPWN+PJN+6a2FWFaMMyipKL7tc
+	 g9/mHtxyYImlcafyBHHM0IktPkoipyzh65R4nlOkBWZMZQ4LyCLM5pnEDSgQbRMqsD4+L
+	 dV3ucQcDwrTOmUlwItOxgnk9vRWPODUEAlFlV3fibHWAIW4gJKTRZ06MQsF3gSopD9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415584;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
-	b=nff4cgSjg6MwiGI6aM8QK3MJUzLyNrzJULAWyz69lfOS/9+6tHqX356/q36RrwIO+IQx
-	 bU0N4DBcZzHBsi2V4kh6APPy5CWX4ug4J9LOXrd8gRwie8pZrhsdmhYdoxInd4Skozf45
-	 PZXHMMrx4u9hYAVgQP6R8igu8U7VSzStOxBeY9brcQz74dYxrrFNDFQ718Hb3XQa9Lch0
-	 UEeB1BLcF5t7gVKox3FC3Y9S5k+bdvtgWmY3zHJISwYYAiW9R442YujWou4djboS6W1Qd
-	 XhI18KFcoDH5H5JJJs53Z9GlBeMKwtR5kBiOq2K/Z23DcSvN+j4WasH7YFfU1AHkcfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415619;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=UmvTm9VS4IQeWpDaz+HrFE3WLeFWKK9DN4ZiSU5gPv8=;
+	b=sf04ItpfuqhEATuHssL3xKQVD5PrkSArZymX5LQeMVZCVa5LH4J0eRuvo12zpoteQc1p
+	 SxDIS0/8+NsDbKWCoHPU0tc+doVQlvgl13QIrRHnjpZRfMBmUh0UaT/LpaEZTyc51v8F8
+	 3dOfJLK5n4nXqt4VXt2gY53H+1AgzT8J+pwnrXvmwR1QnbBb6SlvJZ4pIQuhcqnN3fuyE
+	 vdsX92A5J16gqJZvek5C05uYsf27Gq9OZsHfGz78uLCCcbg0nlG5UF+u2tYNUCSSCj1gx
+	 YBfPBF5ak2knMhYLUJ5mdBo/Rxd1870SZpLn+gJ1UvTVhZWjTh4ZJMp+qmgyGDYH7Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U+QRqzA6;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF67606A31F;
-	Wed, 16 Dec 2026 10:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12C6606A322
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:06:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12C6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446131F01566;
-	Wed, 16 Dec 2026 10:06:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415584;
-	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=BbznmNczLseBgybZ2+XrkaxOhcA985/qtWcXdSMjptrFYIJ4U1BL6/0kCca6qjmb7
-	 pcO3pp3MXEz1ll1YEJaJgzAzwowcUw23k7IzcI+WeOKE8GnBVLUEv+42ds4zYFSJr9
-	 cMk6lvt8U1+FGEOWEU6bjfsSWxiugHd+a8P+r20qod3t73p2AflV07kxl9EDOylDnu
-	 jMlSDSRz7IstcHi4jJs4VySTCoJaqFcVMDUThWWIivQ5eYRN7YNHw7SegzXBWsc5fQ
-	 +wUAHq+koJFiHvOwmoQ6IxrnScS1m3Ek9Lpy9gE9UN+AXgxb60djo6lgH8xhN4kg0a
-	 bm3XA27wpX/vA==
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U+QRqzA6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 608344E419E2
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:06:57 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 37F5960887;
+	Wed, 16 Dec 2026 10:06:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EA273103C10BB;
+	Wed, 16 Dec 2026 11:06:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797415616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=UmvTm9VS4IQeWpDaz+HrFE3WLeFWKK9DN4ZiSU5gPv8=;
+	b=U+QRqzA6C0vUAo1gD0OopbEqCpO0GvNzxLbssuCn5rpTXz814kr69tqb5o6onTm3iH7XXl
+	hQ+HMA58qUREEOMpw/sPRC2Kf0eNk4zyE0lwa2tQbI+Yj/7aZShdBW07FPU2XRtBOjCQaj
+	rhk3j6YNpr4+uBUdpe+eUFXKYoRcyE4ZyLHNZYCuIp/JYmDpFE3fwwY8Gzge+sAMZCTocC
+	VUc33G/XIm1FicPyeTxOxMp8lfAMjNswTng4qxordr+pckntFz7hadM4JXVOWfaagBgYH4
+	UwDHhArO1ySDfb1JBZngXDaR1I8pbxCo4ocqBRlGOvyXPhOUlDNuung0djaR7w==
+Message-ID: <741e0451-f911-4640-97a7-ed120c8575aa@bootlin.com>
+Date: Wed, 16 Dec 2026 11:06:54 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,58 +62,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
- OnePlus Nord CE 4
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
- dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:06:20 +0100
-Message-Id: <179741558089.18224.8584241042442924455.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
+ avoid integer overflow
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
+ <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
+ <sashiko-outbox-272670@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-272670@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
-> Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
 
-Here "Nord CE 4" but compatible "benz". Please explain the naming
-reasons here.
 
-With this addressed:
+On 12/16/26 10:50, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: pse-pd: unratelimited dev_err() in
+>    pse_pi_get_current_limit()
+> - [Low] net: pse-pd: commit message misnames functions with uA overflow
+> --
+>
+> [Severity: Medium]
+> Can this unratelimited dev_err() let an unprivileged user flood the
+> kernel log?
+> 
+> Because pse_pi_ops sets .get_current_limit, the regulator core exposes
+> the world-readable /sys/class/regulator/regulator.N/microamps attribute
+> (microamps_show() -> _regulator_get_current_limit() ->
+> pse_pi_get_current_limit()).
+> 
+> Reading it in a loop while the measured voltage is below MIN_PI_UV (for
+> example with an unpowered PoE rail) continuously logs errors.  Using
+> dev_err_ratelimited() or dev_dbg() would prevent this.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+This sysfs is never used, and might disappear in the future.
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
