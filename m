@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421223;
-	b=WXTNqLVqHv2yvMhjAENeEdZNlZ6kZfcjSrANuI9Ai3w/0Uy5HS7lzOhuYOC13tdF3syc
-	 F0JZ1A/besRavBYIHCcKFYhbdno7nPITAjfA6uyZvH4AYjyI2JEJtLWmLEqw41uqPGUtU
-	 78uE35pzTbR+j43uewOwOYO4GRiWFDICw6uAoifZfnuef2/zhUQXnQSdsePUeIHLs0llM
-	 BIDzElwOOsm3iwy30v3YnxZin2ErZyd5yaW/cVYseAscrYNxdTkTntoxyTuwSTZDErd+p
-	 li1yDVceErpk0Xa07qo9MTM/ak0GN/LQ6q0fdb5Xzp7oA714TRKK6MUcDIeNy13nsUA==
+	t=1797421260;
+	b=fCMsw3OxLq0D8UugnuSsJ/uT92YNzZjpGquWzKcP1DAesKPsLZ7wqmDNsIQZNxsazHjc
+	 HnMzYFnMX2iD9gaO8FVCODhNbqo3iwqvlcAA4KvMVi2DqyKxaGXRa7IuTU8TcWwXYWXRF
+	 d6kNJcpSDIh4Tme5J6vhZp+GWmMjXbntwl7osMp2dh4J5KXPEtPEYcLoZpt/sKQDkVbAz
+	 zx5BI1/4SxDaOkMyP6hCMy+Jjs/biwU+OTqHT/ar+ExbvAYDP6IoE44G86JzYsasfgodB
+	 htnMalqr75pAmxrgcJlcxIAWjgjVVxX6W5yk9GN0BE2iG7/76vpq8KbtI2VuVzTbnkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421223;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cPS/EGQ5zX3vKEIu2o7lYFxR7q7zgfxetd1EJu1w6rs=;
-	b=Ps5esNbAoaOuhAZdEoARm+t6vVhBTzVBiTxLlv/B1j7JqqIK2JsyUVyQOIJU6Ywkhmsn
-	 W39kmKcfPU+YqG8R+5JtmKUj0j9RZmsOokimGvO8zmYzJnvJyCrF/Yff0/0y0DIHL87OT
-	 8Oh2eVL9c/Dpw9+44cfQktjteS21OqW3uyNUgL9F8ur8lQ8gtc9as/vFgSmYN19+TKpXF
-	 l2fE9J8fRA4MXlP4QAMIRhQ7LKUIqv0vY0Mq0cOnh5zwX9adkbSo0js/cVWJoIelBkIOY
-	 0TiHixiNtkweQPXDnDQ6ooFufyOlHJv8Epsiwj6HHQkxbE9jrF9kmJe8wwW+dJ+6+mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421260;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=wtRyFuAXUISHZ/djkCbkdGqLIFJUBzQ2AJ1VqhVWr/U=;
+	b=ZQTIcDROV/1/BI4/DcwxFO1ZbCzNV5DCCoAVukSuv5XcnkxoXO/ESbWDJP0jbAkQawba
+	 JKWpQctBSyPrIBe8q+mBG6ES6yQ2rTcj5e+CJAf91Dhbv+hpawbbu0PQ6uG2w3IHBpGyv
+	 7GJWGGDUO/V5OD22Xv0ocs3udbgdK8hZREpcnRtTIqvLW/3uIcEpbVppUhdRiHT8Pmj88
+	 /8f7YvXWREMLfa162EQMgoJydYKQqdpVU9QAJ7RoJp4BAhaQRj6kOmeQoSEg/HG+tam9F
+	 riV1M9ZVXvB3SzgfNRQ34KaqMyq4m250tIEfbm+fYyV01W18FSweUMWIIz+7mnfbiCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=OMR6Y3VV;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C065606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C065606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db763cec7so1615395d50.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:40:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421222; x=1798026022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:reply-to:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cPS/EGQ5zX3vKEIu2o7lYFxR7q7zgfxetd1EJu1w6rs=;
-        b=d6KkHapMmTEcsbLBsdSDrCU/MKnDAbVkrsF3ClOqIes1lmR+9ru+2XAcuHWFnQnhQA
-         XxGmhDfQ3omJAfdA/y1CdaSgVE/vUWEzvBnLvLwvP5CpR7W8GxffGDKNzyMfvvDy/ox6
-         Xo5eU4hNk9o4TcaYmCrcCzvmV/Klg9j4l/KxYGcu3eLWKA3yge9kkG+yiH5Z0n+vhe5s
-         WpifyK81kf0QLtgtDj+QGkU+qCwRNuTnZMmyIsEBC4eynCJ+UUI+L7Qd9Okk5LYMXvyg
-         Bbrf6cGksCLAlRlL8bMtu3KFj7f870IYpQ7BluLq4mnwcOFLrRiuvXosLptQR59ErM/+
-         pUqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHF2yDytwJML+nkhKXuEu9H0JzPFcH39zPmziCgZOORkVihbcEIxU++nUQX9QQBIYulGIXrpt1gDUM/@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGKBIQewha+Rm2PNI+ykLsu8mcwvla34/22aOP8VC063ty6m/W
-	jHg2HmR8SOCpTefbJSgg8+QncHTZ6WwtACMESZhwwNsmv+i5Moc6wsd1t5e0ztd2L3M=
-X-Gm-Gg: AZFdTZfIitQEAO9SAqiFUV2x7D/boDdVBntvBht4oOhvIljmduG8Q7Aj2i0V31OY5+Y
-	l8EHN8wVwGGdGSjrELrHg/X0WLmzcrVKW6TqxCHZ7DrtkTdVzql1+dXA6X6u0pr8xNGJATIcgmO
-	RfDiB26kqmgQkQ9VNEvYtA4ztxGOb030ZSTe5CHvI7gJwiJPbSsavFBWtp+e46TaEE8bulR/ZoA
-	xaAgjNYCng6D5OyYnu3fAHRacMvXaPJjFKzdPJJnqoly0qyUfv3ELcdqeJQVteD5rGvA3V1eYg6
-	Y3HEy8uQsUqNz8Y8IEAz8qMGG3XaLzzNQjj21hc9hLt8w1zaFmJrS/xPSx9XjQOzBsptiJJ6ACE
-	dVLxA6/++hhp26fV2C+7cfT1eFX2YTU0biKCiekIxouuj54It24XnjXBGi6Rbhoj98Auq43LJZ6
-	NmGXhfoUALGLYwMgs3JgdTVOaxmoeQhq+PAxLybM3HNHlfcOF4zkqQ5QuyHbhdZaa6p0T3XCAzP
-	Uzj0v7N9EejZi0yJ32C8E0wsuj7sKm4qP1Ch+pX4KVbLnUNPnRRWRJELRFnpcmti71XBN/R4PCv
-	pNfPUBljcusk9T91XjceVjzyVgxKGFKvlsGSL7QMESb8Q/xLScScjzjJCJLCWJuoR7fwHbi6VRP
-	1kExUndG+FHEc8MW1ZjMTw+abzOXdhsmFBwZGhMTUIY2xGJnrmFFh3PRiWX7dcGoQrRmnjgCZJM
-	oP+dI=
-X-Received: by 2002:a05:690e:1c21:b0:67c:2674:6992 with SMTP id 956f58d0204a3-680a3df0d31mr625090d50.2.1797421222113;
-        Wed, 16 Dec 2026 03:40:22 -0800 (PST)
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com. [209.85.128.181])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095361c96sm1795710d50.7.2026.12.16.03.40.20
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:40:21 -0800 (PST)
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b502b9b702so18290977b3.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:40:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFkWlRkRO3FSlnKXRWjTkaGVw5vyec099arynpm5w3wxWDjH8i4W9QI+SVFvUD9uESwIqXcIyAxUOGe@vger.kernel.org
-X-Received: by 2002:a05:690c:e1da:20b0:8b5:9aba:d381 with SMTP id
- 00721157ae682-8b7bafe448amr5680817b3.2.1797421220672; Wed, 16 Dec 2026
- 03:40:20 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28467606A31D;
+	Wed, 16 Dec 2026 11:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28467606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=OMR6Y3VV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=wtRyFuAXUISHZ/djkCbkdGqLIFJUBzQ2AJ1VqhVWr/U=; b=OMR6Y3VVE+3wuFycbrRJeDweXt
+	Wmyo9Kpvums9kY2TQIFUSgm+6N5TAZHTI/VnNnJD/wFxLf7mriX+l8rsRzimHe8nWBciVmfXi/3NT
+	yfA8PUBT1s21EbtDwclF6/IGQArhIoHEnGNVYr4BkddZPG7AX6SnpY5H4Kqls2dK3Kl3wZobDa9iA
+	ZDPTMXXXRl61myu4XwAoFfbbwiIV9fMIYNY3/ke6bTLNeVEGN+GiN/TLcjKLQMatwA8ENakbGxWDr
+	JRvPv2/EY7KMIXgm8GxoMJrJ7K8wA34fBbT4iYqjFxdOkzmYueTOgn1TeuJdx+XfzmKN595RhengX
+	dR+x7bnQ==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Midgy BALON <midgy971@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>, Midgy BALON <midgy971@gmail.com>
+Subject:
+ Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator (RFC v7)
+Date: Wed, 16 Dec 2026 12:40:43 +0100
+Message-ID: <agl_FpiYQ3OMdbkjMNVSjA@sntech.de>
+In-Reply-To: <20261216095343.2504526-1-midgy971@gmail.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,220 +66,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215103611.49320-1-tanure@linux.com> <20261215103611.49320-3-tanure@linux.com>
- <53e18a8c-251c-4db6-b5c9-9fad33fc1e97@amlogic.com>
-In-Reply-To: <53e18a8c-251c-4db6-b5c9-9fad33fc1e97@amlogic.com>
-Reply-To: tanure@linux.com
-From: Lucas Tanure <tanure@linux.com>
-Date: Wed, 16 Dec 2026 11:40:09 +0000
-X-Gmail-Original-Message-ID: <CAJX_Q+2TCB418L6U2GUHdYF6B1Qce9dZrfKwnHE3pcogk_eCTQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o4J5OH_cMmHpPJVpcV1Obbdq7hAticDTfi0YTfOZvGSIkes9wFpCZTCB4
-Message-ID: <CAJX_Q+2TCB418L6U2GUHdYF6B1Qce9dZrfKwnHE3pcogk_eCTQ@mail.gmail.com>
-Subject: Re: [PATCH 2/3] arm64: dts: amlogic: t7: add the Mali GPU
-To: Chuan Liu <chuan.liu@amlogic.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Boris Brezillon <boris.brezillon@collabora.com>, Steven Price <steven.price@arm.com>, 
-	=?UTF-8?Q?Adri=C3=A1n_Larumbe?= <adrian.larumbe@collabora.com>, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 15, 2026 at 12:02=E2=80=AFPM Chuan Liu <chuan.liu@amlogic.com> =
-wrote:
->
-> Hi Lucas,
->
-> On 12/15/2026 6:36 PM, Lucas Tanure wrote:
-> > [ EXTERNAL EMAIL ]
-> >
-> > Add the Mali-G52 GPU, its OPP table and a GPU cooling map.
-> >
-> > The GPU is cache coherent: the vendor kernel sets its port to ACE-Lite
-> > coherency. Without dma-coherent, it reads stale data and its jobs
-> > fault.
-> >
-> > All OPPs keep the 860 mV set by the bootloader, as the vendor kernel
-> > never changes this supply. 285 MHz is left out, because switching to
-> > its fclk_div7 parent caused an SError.
-> >
-> > Signed-off-by: Lucas Tanure <tanure@linux.com>
-> > ---
-> >   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 64 ++++++++++++++++++++=
-+
-> >   1 file changed, 64 insertions(+)
-> >
-> > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/b=
-oot/dts/amlogic/amlogic-t7.dtsi
-> > index aacdd0db1ca2..c44828d76ab6 100644
-> > --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> > +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-> > @@ -241,6 +241,35 @@ scmi_clk: protocol@14 {
-> >                  };
-> >          };
-> >
-> > +       gpu_opp_table: opp-table-gpu {
-> > +               compatible =3D "operating-points-v2";
-> > +
-> > +               opp-249999996 {
->
-> Nit-pick: Could this be defined as 250000000 instead (similar to the
-> opp-table defined by cpufreq)?
->
-> The unusual frequencies are mainly due to some SoCs having a
-> fractional-based fix_pll, which cannot generate an exact 2 GHz output.
-> For example T7 here, the fixed PLL output is calculated as:
->
->    24 MHz * (166 + 87381 / 2^17) / 2 =3D 1999999969 Hz
->
-> Therefore, the actual frequency corresponding to the expected 250 MHz is:
->
->    1999999969 / 8 =3D 249999996 Hz
->
-> Some SoCs, such as C3 and A4, etc, have an integer-based fix_pll that
-> can generate an exact 2 GHz output, and thus provide an exact 250 MHz rat=
-e.
->
-> Perhaps using rounded frequencies of 250, 400, 500, 666 and 800 MHz
-> would be more appropriate and provide better compatibility between SoCs:
->    - For SoCs with a fractional-based fix_pll, requesting 250 MHz can be
-> mapped to 249999996 Hz by CCF.
->    - For SoCs with an integer-based fix_pll, using 249999996 Hz in the
-> OPP table could result in selecting a lower frequency instead.
->    - Using nominal frequencies also allows SoCs with the same GPU core
-> and process technology to share the same OPP table, regardless of the
-> fix_pll implementation.
+Hi,
 
-Thanks for the explanation. I copied the exact rates from the G12 GPU
-OPP table in meson-g12-common.dtsi. I will use 250000000, 400000000,
-500000000, 666666666 and 800000000 in v2.
+Am Mittwoch, 16. Dezember 2026, 10:53:30 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Midgy BALON:
+> RFC v7 of the RK3568 NPU support for the mainline rocket accelerator,
+> addressing the sashiko review of v6, same base (v7.4-rc4).
+>=20
+> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
+so
+> each maintainer can pick theirs; happy to split into separate series if
+> preferred.
+>
+> Changes since v6 (series-id 20261216081143.2332759-1-midgy971@gmail.com):
 
-I checked it on the VIM4: each nominal OPP selects the same parent and
-divider as before, and devfreq moves between all five.
+this v7 has broken threading though. v6 had that still working.
 
-Thanks,
-Lucas
+Please also try to have the vX in the individual patch subject, i.e.
 
->
-> > +                       opp-hz =3D /bits/ 64 <249999996>;
-> > +                       opp-microvolt =3D <860000>;
-> > +               };
-> > +
-> > +               opp-399999994 {
->
-> Similarly, 400000000
->
-> > +                       opp-hz =3D /bits/ 64 <399999994>;
-> > +                       opp-microvolt =3D <860000>;
-> > +               };
-> > +
-> > +               opp-499999992 {
->
-> 500000000
->
-> > +                       opp-hz =3D /bits/ 64 <499999992>;
-> > +                       opp-microvolt =3D <860000>;
-> > +               };
-> > +
-> > +               opp-666666656 {
->
-> 666666666
->
-> > +                       opp-hz =3D /bits/ 64 <666666656>;
-> > +                       opp-microvolt =3D <860000>;
-> > +               };
-> > +
-> > +               opp-799999987 {
->
-> 800000000
->
-> > +                       opp-hz =3D /bits/ 64 <799999987>;
-> > +                       opp-microvolt =3D <860000>;
-> > +               };
-> > +       };
-> > +
-> >          soc {
-> >                  compatible =3D "simple-bus";
-> >                  #address-cells =3D <2>;
-> > @@ -885,6 +914,33 @@ hevc_tsensor: temperature-sensor@9a000 {
-> >                                  #thermal-sensor-cells =3D <0>;
-> >                                  amlogic,secure-monitor =3D <&sm 5>;
-> >                          };
-> > +
-> > +                       mali: gpu@400000 {
-> > +                               compatible =3D "amlogic,t7-mali",
-> > +                                            "amlogic,meson-g12a-mali",
-> > +                                            "arm,mali-bifrost";
-> > +                               reg =3D <0x0 0x400000 0x0 0x40000>;
-> > +                               interrupts =3D <GIC_SPI 146 IRQ_TYPE_LE=
-VEL_HIGH>,
-> > +                                            <GIC_SPI 145 IRQ_TYPE_LEVE=
-L_HIGH>,
-> > +                                            <GIC_SPI 144 IRQ_TYPE_LEVE=
-L_HIGH>;
-> > +                               interrupt-names =3D "job", "mmu", "gpu"=
-;
-> > +                               clocks =3D <&clkc_periphs CLKID_MALI>,
-> > +                                        <&clkc_periphs CLKID_SYS_MALI>=
-;
-> > +                               clock-names =3D "gpu", "bus";
-> > +                               assigned-clocks =3D <&clkc_periphs CLKI=
-D_MALI_0_SEL>,
-> > +                                                 <&clkc_periphs CLKID_=
-MALI_0>,
-> > +                                                 <&clkc_periphs CLKID_=
-MALI>;
-> > +                               assigned-clock-parents =3D <&scmi_clk C=
-LKID_FCLK_DIV2P5>,
-> > +                                                        <0>,
-> > +                                                        <&clkc_periphs=
- CLKID_MALI_0>;
-> > +                               assigned-clock-rates =3D <0>, <80000000=
-0>, <0>;
-> > +                               resets =3D <&reset RESET_MALI_CAPB3>, <=
-&reset RESET_MALI>;
-> > +                               power-domains =3D <&pwrc PWRC_T7_MALI_T=
-OP_ID>;
-> > +                               operating-points-v2 =3D <&gpu_opp_table=
->;
-> > +                               #cooling-cells =3D <2>;
-> > +                               dma-coherent;
-> > +                               status =3D "disabled";
-> > +                       };
-> >                  };
-> >          };
-> >
-> > @@ -986,6 +1042,14 @@ gpu_critical: gpu-critical {
-> >                                          type =3D "critical";
-> >                                  };
-> >                          };
-> > +
-> > +                       cooling-maps {
-> > +                               map-gpu {
-> > +                                       trip =3D <&gpu_passive>;
-> > +                                       cooling-device =3D
-> > +                                               <&mali THERMAL_NO_LIMIT=
- THERMAL_NO_LIMIT>;
-> > +                               };
-> > +                       };
-> >                  };
-> >
-> >                  hevc_thermal: hevc-thermal {
-> > --
-> > 2.56.1
-> >
-> >
-> > _______________________________________________
-> > linux-amlogic mailing list
-> > linux-amlogic@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-amlogic
->
-> --
-> Best regards,
-> Chuan
->
+	"[PATCH v6 02/13] foo bar"
+
+this helps identifying things even in the case threading has broken.
+
+
+Heiko
+
+> - 01: single if/then/else with "sram-supply: false" in the else branch
+>   instead of a second if + "not: required:".
+> - 03: regulator-enable-ramp-delay is an enable time in microseconds, not
+>   a slew rate like regulator-ramp-delay: set to 500 us (RK809 enable
+>   ramp) instead of copying the 6001 uV/us value, which added ~6 ms of
+>   synchronous latency on every PD_NPU power-on.  NPU phandle overrides
+>   moved into alphabetical order; trailing blank line at EOF removed.
+> - 08: rocket_core_reset() now runs with a runtime PM reference held, so
+>   autosuspend cannot gate the clocks while the reset lines are asserted,
+>   and rocket_ioctl_create_bo() fails with -EAGAIN while a reset is
+>   pending on any core, so a concurrent iommu_map_sgtable() cannot issue
+>   IOMMU MMIO while the AHB/AXI reset is asserted.
+> - 09: all detach sites go through the new rocket_core_detach_vm();
+>   rocket_core_fini() stops the scheduler first, then resumes the device
+>   (which also resumes the IOMMU through the device link), masks and
+>   synchronizes the IRQ and resets the core before detaching, so no DMA or
+>   IRQ can race the detach.  rocket_postclose() detaches the closing fd's
+>   VM from any core still holding it, so its page tables are not pinned
+>   until the next job on that core.  (The remaining sashiko notes on this
+>   patch -- the stall handshake now only happening on VM switch, and
+>   TLB zaps under IRQ-off on BO map/unmap -- are the inherent cost of
+>   keeping the domain attached and are left as-is.)
+> - 11: GFP_DMA32 requires CONFIG_ZONE_DMA32 (the page allocator BUG_ONs
+>   otherwise): fall back to GFP_DMA when only ZONE_DMA exists, and
+>   fail with -ENOMEM when the kernel has no low-memory zone at all.
+> - 12 (Jiaxing Hu's patch, kept as author with his Signed-off-by): map
+>   -EINTR/-ERESTARTSYS from drm_gem_lock_reservations() to -EAGAIN, so the
+>   DRM core does not restart the ioctl with unchanged parameters and
+>   replay the jobs already queued in the batch.
+> - 13: ops selection moved from a probe-time of_device_is_compatible()
+>   override to the match table: "rockchip,rk3576-iommu" and
+>   "rockchip,rk3588-iommu" are listed explicitly (plain v2 ops) ahead of
+>   "rockchip,rk3568-iommu" (GFP_DMA32 + 32-bit DMA mask), because the
+>   RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a fallback
+>   compatible and would otherwise have been downgraded too.  The RK3568
+>   DMA mask is 32 bits since the DTE address field is 32-bit; the PTEs
+>   themselves can still carry a 40-bit PA (rk_mk_pte_v2).
+>=20
+> Verified on a Radxa ROCK 3B (RK3568, 8 GiB), booted as extlinux l19 with =
+this
+> series (branch v7) plus the Ethernet PHY LED dtb pick: conv2d-cal int8 ma=
+xdiff=3D1
+> (computes), MobileNetV1 int8 top1 match (class 550), maxdiff=3D1, exact=
+=3D99.2%,
+> 122.5 ms NPU vs 156.6 ms CPU (single run incl. delegate setup; NPU clock =
+is the
+> DT-assigned 200 MHz), 20x open/close of /dev/accel/accel0 after submits: 0
+> WARNING/BUG in dmesg, no BUS_ERROR, no job timeouts.
+>=20
+> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+> reviewed, modified and verified by the author on a ROCK 3B board; the
+> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+> changes are Jiaxing Hu's own work (Armbian build PR #11860).
+>=20
+> *** BLURB HERE ***
+>=20
+
+
+
+
