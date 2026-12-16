@@ -1,57 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440892;
-	b=DkfHyM8tpKx+cJElNTUuxS+yv/g2UA69MxMbtazvm1tH8uB/YsEI2WHT2kRh9zopWzFZ
-	 R7lsIqyRdcx+W78EvNgNJ5nLIvUqlX878CMBEKz6/yPOk42itk33sZWC7vSsERREjlSHv
-	 9bTeToeteaQoQEGE18h8EoYxmwvBE6DC2C8PtVWPyaG1G8qM6e0drWCZ9JQhCsd+sQl/Q
-	 +6WhHcfIZtcRcGrwtWU+owPU7erfzIG99bExZnTxuOq6zYhCT6FqIux0C8UqJqGrl8i3T
-	 GrjJrf9WuIsClfyG4H0ypZ4qMVRBw3IAZPVxsukj2a+fCmafpJt1MztByfVQ/O/jQmw==
+	t=1797441053;
+	b=MDtGFX84Y7LdFfp0g9+hzQpKJb/3UcPnnC9ToIcNNyzAOr3j7jFyh0jK7YPi1ni+MOpa
+	 7r5DTVWgKk0Nf/CpezpptxQwf+7mlCl1x/GrBPAbJ6z71ExmbJPGozBQD/kFvQolRbWk3
+	 9NPAmLvNDCIZZVdgiVquz1dMGHRkI/yuV2pXWSRYAjDxHg03bAk95GqwcTCwQ8ZXvCd07
+	 WlbzHx5A1ephiVCPM4ksoWHJVIOB6PPwYE1XW7fZQ+oy+Gz65cdr4NEhDaAkh61bCgVI2
+	 TumUvJd1mDKVd/sm8JCG6FdmbWDTxfSMdj2lOQJOeUBxUJV5gV/EYxhDttFsUSV2ckA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440892;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=spRckRdFmE2LzZ344hWNsygbUt4kYduZQda0vxVsRwI=;
-	b=yQZbypAKokGF2/VSvA1b8wh4bCe/Sja7hy3o5t9MUimSlNRxI8jQonnVqQbq1J5oTcFh
-	 u5PjvXYjP1YZifX7HTUMiQUEXaA1kjn4KBm+3AVvcsGnTvzP3Wz+ogcL6Y9RKpTLi0HEj
-	 YHLepW0/F6cilJkXZJ8p6NPcqQPDgKi5lRm5tSx1xGqEoMkUXHbWxmY0PcDJHNnw/1L79
-	 IJufT88WeHgXw4wFxBhlix+BYEEqG0DioNZogJv5IMhnNGTMg5hLMoUoIWTFBiUGt0PVA
-	 FRmu5a/zsvoKfbt6wiWvGmhCa5c3U9JZQPHo/wen+Oyzn6tfw3GJXLFQJIo8ESTiQ4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441053;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=;
+	b=Dwvy5RvyF2HX6a+/Qbd1k/QxosRACaZKwUnfNdqhWpkD9aDpq/A7nKbbYZ8YBoYC8ahE
+	 0AT72hubWTkv+8lVDkEmyKxpUOqsHbgK8oTLefkkeo5Oq5oLFbzA0HIfvI4KvRNZGCK6m
+	 BdfFOWL/SDXUixJ9dcQDcYnmZ2KrQjrkOMAPwJKRl5YtBJTM/eVwQ9oX3nwbgQI7D/NI9
+	 Lki524VH9I9YAeLj7hKvq//mGpK7Y7Gv1nqgjqWtngIIxWfcBod3k0lS9vZwOESveQsAz
+	 arW8hJUAAKK3ym9jpnb/TT/veD/BfGSvlfHX2AnPYC5dJi7nlpv/1kk1sO8kW5RIrTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhTX8s6w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KV3EhK9Z;
+	arc=none smtp.remote-ip=106.10.241.83
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com (sonic305-20.consmr.mail.sg3.yahoo.com [106.10.241.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D6F606A32E;
-	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9A0606A322
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A9A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhTX8s6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1301F01569;
-	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440892;
-	bh=spRckRdFmE2LzZ344hWNsygbUt4kYduZQda0vxVsRwI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NhTX8s6wTk6TjYJyBc3N7NVMGwa4755AtWptrJXukssVDbH3Eg3S4+NaYLOE/vRyK
-	 kgfenKo+uC+aHPeajZqNUfP0YGEp5KvSNNEbgdAZRmVE/kWUOTxo30UossbWRRQWej
-	 as2GNBLk5XX46OSfG46hpZ1m27eLOcI8U4HAF6aAJqh71rd6YX60J+yVF2GB4FzGjp
-	 giHflsWi96pH/riLpDlVhe3ePp8SdXCpyL55OH4+aaFabHmn5pqpnxvlwTWaacdWlm
-	 K+Q29Z9UG1/crQqGFDKO0nqmi+m0ON2KgUMuvRO24ouchL2ap+oMe/QRdV8QtzPmwc
-	 qQDGkyxpPdQyg==
-Message-ID: <sashiko-outbox-273565@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: gpio: dw-apb: Add Canaan K230
- compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ze Huang" <huang.ze@linux.dev>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-1-e12d4ad43fe9@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KV3EhK9Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=MwCCH3Ml54SiXm8u/VQK6FwYDT9i/Upn64JNP5FtEIw=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=KV3EhK9Za1kOhaqscJuwsB8rgvOuXEyij5nz68jNTto1ezo1k3/rMdaGd2PwaZMA/xzslJxrebt
+ 1mMpDEXG3TvMIflhX57RbvQWGRA1xmNV2cj7t5CUR7Y36z5+eDFBfz6npsrZKL27l3OSsT2Cypg/q
+ IGt8EbzSZvQC6ichxznjVDHb05Elk7o4CuIX6jtMwFipiHMKjJjdALkwUz388pSYXUnEERGC0hRds
+ nhbpNIo1vCVEwUGVAfRaqqxXdEAcKr+nA/L6wGH9rMnC25b6RsQMObekVH651bEhIWCHpfnWxWO5f
+ uSx3O9dnpUeUKdIzOfDRytqIIXfXx9dFj0zw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797441050; bh=faRV96mo9GsAYaQnSpEQGo9Eg7VLnVzyacC6GDoHec+=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L8aWmlSU6Gx16PhCaCX0wP84MSB
+ nAi9bS2iRjQo2+YXsjU+8r0VyGoVh2iU82WXTZvvZVs/wNqb8fN15HHpgF0i/5KnJOIkloz0qlEfM
+ 5Yo0nt7/BOmQB5xcbaxWnY8GWYEK+KAZqiVeGQ6yB3OXsdG0hEf2l73eH7F7rOBe/RraWs31HNwzs
+ DavjkqlhGt7iOERdv2n3w4domyWoOOipeKepEjOhE4hM6XIKwPO4qxVkgjconkLMLbVoe8kaR15ud
+ UhViQkGwFkz0eeQhKV4fSAuBDGgYoX9zy8xoyNZWE5JL9YEX+fT8EB4Mazdn4Wf780px9XB7Qowlr
+ 69G/0hg==
+X-YMail-OSG: 99hjM5AVM1lTbAC6ZRSfqnAwY1SB2hAxCmOEqHUavNSFAMmilzHmbWKiq.RRUNi
+ RtsszR19JhsUENYupj.ixLsjsyprkxOMGgnIVl6zbvwBfqGvyzLRFnbmq3opqqG3jSWcFZnTVNkB
+ WGXMaWESnMJ7ADJuiCU9QxxQu5HFakVyp4iHKAsRM6gDgaYEsIo5ginFixyqAmQ1DHKXfWNS0p8h
+ 7d2Tq.Z4SNUX_xY8ZkOlXcxnouUFRf6hviBJ0oASMmKuwJ.rFzlTiIntSneazAMhYc5.1sr6BjQF
+ h53mmfqccvF.LyhAGS.ypvguo8YVTOSzq7dnBr965zXXRK8AOEIPTF7RF1DDLW0yMZhLt82c_JUY
+ 7JNN3EPWpuqRq6Y61xfcAEJGJzqjmwyKnZ.fULQ8Q82iNwcSMEV0BspeSm8jYyrDzYMNf_O588.U
+ QlA2BlRzMqkvjnrjIYguyaiAcVEh3hmT3LI_HveLLE1C4NBMu7kk.TfI6oJ1uZS6p0z4McENeMHm
+ TBJUB7.srM0WIe9wUL6X9dYuxWpVS_cVyNy8VHeUa2jgpy0YevKyJotK4wlSvfkv_KZjRgSnaYiP
+ zAVzpvlJ9HZMlEEwyWR1Qgg5.sKpkf3ljMNFI7y3Jt7GWTZEoq966UB_jAdg3HmNxx06m5yNAaAj
+ oJd8W_7XBIKqK0zF7JeXG6.yz3QjiKwHaBqNrGpl27M4ax1JwoYppfE.lnZVlEVmF4XBFk30RGGU
+ Nej3uRFBNnPygn0vKyD6bXBAe3UIS5lMkRlQ05qixIqi8ShYGAp.9IlrwJ8v27kO81qbNvLDXfXn
+ dBSEWCYS8PUbnqtRhpg246gJ2TorPHRoou230NRaaxxCblCtpkdKVFENOBgKZGP7mPH1LmEgR2EY
+ DwmkHasaGyuYjRRh.fYlCJOTMXYkzvYhrtSgtCilCavI66OmOy0lCwfH4iET_yxEwormufJYlSBJ
+ dXdp5H3uObYBqLdB6EPbbAVV4XAtYA4nYj._irfiJFZ8CXJD2aiKfmGofRcXb0Hs7U5DcVIni_JD
+ 9AFEK69feNM2hiD4uMxo3BpsBPd5f5MrhvU6t_jaxD8sumZ3s9sNmUh03lmCxqno5u2.M0XGddzf
+ Tr1Cp05ygjfiLwiVxawV8Ehqas.MYOTMezYOpDREaBmuhdHdoJOc_er.sIeWQTJApUMyELGolHdG
+ 3buU32C_9Nukfd3w2tsjeqDDe8YUVyYKcOF6sj6bAAmhME2Kmdvzd_o6Fma5mS.RAfKBSGSIDNMZ
+ AvtETbEbLer0W93b4NqzPmC90rVmm5Plpi.W9L3H1FVf7WA8_1xew4ZWB4KNrHxw22HP3at.OBOS
+ 1tsm1gCHKwP81PBJzG64xpCBlwYdTVs4rlc1hWmZ3WZ1kKMdmSZ4VPBFOIjjm6HKSETKXtnNILWD
+ 8OgcJUahr4D3pmYXMPU0RfQ.eJFiccy3umkOMr9K0k8uvwl9xu16O.4gOFPkAFuKQgXWNRyCZaQi
+ aIO6pal00NO4qKeIjFu0iWadctuCZwfqHgE4CrUGBzS2R8H3gFelaQtUzVoD1B2Wnp_F_9znjmL_
+ uF5E4BUtYgUBo5f4tMN9_y5CIl0tYN5kqUbX5Wn_WK1pk5QkTlsrUJtV9SCLHn7bhdyHG6PCbSY9
+ NUennnVMQsWHD1F8AUcGz4dMalXmhWBhpzCaRDI8.mdK3yv8QNkjxBN0rhYN8H0kMCx2liCtpnjc
+ ohOJuYhaX3TIIO_MSaDivGtg_qv6V5wnTrzwG9Sks94bjYk7cS1nPUrxAwmaT1sm9dLPBVm1V5le
+ cyiQ3xlYDEVW_2140FMhj9blhQD7ooFX1ew5YZlyLiUh7I4YhloNMFfwFyp3cPrC4dn868JMStPn
+ FwQpThQurzYiMB2SL6yd4cRgWwl5lb4V_gHniJJKlLQnO8zABw0Vhcx2sFLbxs45QtYMeK6qxS0R
+ gh9oY3e4SQ8yOrG95dMA0vjxcKqdfPLOqbKfj1kT9woNiShecL3.P5YJeGDZ2ci7A9h97PB63IMD
+ fvIYJ8Kd.OR2jGx1_QGyaEqMNJ3eVFD8kp_tpwL1khgy5r.b8s3InvXn_4IauXNaFopBkoBTSxc9
+ uOWtYncUnKf6cZWkLFBzQObX5.eU09aU9y85Gm_wakTbqAbSKf80ft3fOxXZiX9FR1bjigxuYfaJ
+ IWv1hbeQFO67HF4m4cV8jXhPkKQjABp4.KqS295IfL9QtwtM0VzsGqXAXhpsIT8Bls8LBKeEVeg6
+ jv2osxgRKBDJbMLGsYWBELJY-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 8586d0de-a8e4-44b3-ad1f-ebde32dc816b
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 17:10:50 +0000
+Received: by hermes--production-bf1-8768df57c-qx9wx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 5545aea31fe5f24d82a9042cfa936d13;
+          Wed, 16 Dec 2026 17:10:46 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Jiaxin Yu <jiaxin.yu@mediatek.com>,
+	Shane Chien <shane.chien@mediatek.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org,
+	Stephan Gerhold <stephan@gerhold.net>
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Date: Wed, 16 Dec 2026 22:40:34 +0530
+Message-ID: <20261216171035.337836-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com> <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com> <bde7e207-469d-4bbd-8c5f-dbfe88fb253c@ixit.cz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,60 +123,37 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:08:11 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: gpio: canaan,k230-gpio cannot describe both K230
-  GPIO resets
---
+Hi David,
 
-commit ce4c808c91c2fdd5eb5d7f4567a9825f602765c6
-Author: Ze Huang <huang.ze@linux.dev>
+On Wed, Dec 16, 2026 at 05:22:39PM +0100, David Heidelberg wrote:
+> Do not list names here. Just say TFA1 here (or group of the codecs), if you
+> don't everyone who adds additiona TFA98xx something will update it.
 
-dt-bindings: gpio: dw-apb: Add Canaan K230 compatible
+Agreed. v3 says "NXP TFA98xx mono class-D speaker amplifiers without a
+DSP" in the header and the module description. These chips aren't TFA1
+(that's tfa989x), so I named them by what the driver covers.
 
-This patch adds the canaan,k230-gpio compatible string to the Synopsys
-DesignWare APB GPIO binding with snps,dw-apb-gpio as a fallback.
+> use C99 where suitable please
 
-> diff --git a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml=
- b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> index 55069533f6d91..a93d1b9ae1a62 100644
-> --- a/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> +++ b/Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml
-> @@ -20,7 +20,12 @@ properties:
->      pattern: "^gpio@[0-9a-f]+$"
->
->    compatible:
-> -    const: snps,dw-apb-gpio
-> +    oneOf:
-> +      - const: snps,dw-apb-gpio
-> +      - items:
-> +          - enum:
-> +              - canaan,k230-gpio
-> +          - const: snps,dw-apb-gpio
->
->    "#address-cells":
->      const: 1
+Done in v3.
 
-[Severity: Medium]
-Should this binding allow both Canaan K230 GPIO reset lines for
-canaan,k230-gpio?
+> Two inherited for cycles, would it make sense to call it a function here?
 
-include/dt-bindings/reset/canaan,k230-rst.h and drivers/reset/reset-k230.c
-define two independent GPIO resets, RST_GPIO_APB and RST_GPIO_DB, matching
-the bus and db clock domains.
+Yes, the profile lookup is its own function in v3.
 
-Because resets is capped at maxItems: 1 with additionalProperties: false, a
-K230 DT node describing both resets fails dtbs_check.  Omitting RST_GPIO_DB
-instead leaves the debounce domain unmanaged if firmware does not
-pre-deassert it.
+> Looking more and more at it, the tfa9865 could be renamed to tfa98xx or
+> something like that. IMHO unpleasant to read, but maybe it's just my OCD...
 
-Separately, dwapb_get_reset() in drivers/gpio/gpio-dwapb.c calls
-devm_reset_control_get_optional_shared(), so the fallback driver only
-deasserts the first reset unless updated to use
-devm_reset_control_array_get_optional_shared().
+I'd rather keep tfa9865: the driver, its Kconfig symbol and module are
+already applied under that name, and tfa98xx is the name of your RFC
+driver, so the two would collide if it goes in.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-zehuang-k2=
-30-b4-gpio-v2-0-e12d4ad43fe9@linux.dev?part=3D1
+> case 0xa, no need for extra zeroes I guess.
+
+Done.
+
+Thanks for the review!
+
+Venkat
