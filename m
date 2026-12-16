@@ -1,59 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410593;
-	b=y+AG1CFOAWni9vZffD+KJw9iO8VShlB2EWI6PNTr6AUSqkrcNHkMDIDqlvl4hb9ftZDJ
-	 EeyyuljO3uf35yKJ0FroZ72d/8XrQY9GveUIJwP/QG6G8eWBDEZjZ/GNEXgOECoapG7i4
-	 5m17JpiDe9QrvM9Qyz8kuf1+vwpAmYdBOCMDfk+a50qJemryk9D6alMC2J2OBQL39iA2Q
-	 9OuTEIfnwyCcWqqNknmVQibEQrj3dWASzQXhC1XJ4eJe2sz9hDBsAJvhSYewXzNyQSZ20
-	 wIXWGr9iZUSWNdmtbOjh2Win/5HA0B5IvdPjWWOsvU9bU3MBiiSlebuEL1zrxGy69oQ==
+	t=1797410679;
+	b=pdTjr6/Wt5YqXK4YSoAO1Zlj1jNUZ0TpRxi30b/X/kuFgg20wvEs4C9j47ss4SVkuWin
+	 2aRnXVEmeXj5YSCXPjWqzdFKqfPn5Mg7t6L3Jr84YQ1xUkKpZda+p0p6iMchRWX7+jrun
+	 kh3p9iA6y3QiWfse3pDWOudVMsfOiSyfAWrWXq7MM0d6nuWv85hrSmh09ZASL65tGDhNA
+	 ooLEZHzKQVqfhaTRGue9iWLCIMhhqkmucgWESM8DScE3rfAaD9QZMGz122NCP56/B3bh/
+	 O7mI50PktKuRqPv4/tyJW6vSPBuU+K+k5O66DXCabKdvYYM/+QAOQtw9dlQgk131VRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410593;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
-	b=Q+2QqS+imK9bO8AF1yN2wpX324p17Q5r4rokNzDo77wDK5iRVtHc+UBpW6em3+VwM0xP
-	 6fhC7NyteJU2ok5HyLbFJDY5SSnEhYNlXYlf+V8V1I7c0VenbOBIKTaRp5S799MXSXlD1
-	 2oaYuI43/uYCSKMDK3IwmgjUypo9ClsEbJkM3rJ8nKAvNV8H9vf/TeDQBzg6n0txcB931
-	 bLdn3VRlsvpng/2RyA92NfM+b0apSRC1vWKpivoyxHZkT4w7I+UyVhdJbobx92FyOnshA
-	 J1gVTBLisR5ryqZYNsIRVX+5qWG7CiKBdxvQ0MZZLjCG3Dg7hrrtZNOnEe575xk1UWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410679;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:X-Scanned-By;
+	bh=YCpArBz3BYJyN8SzmPdyTZVz1bYp8/MS6EkL3lxXqqA=;
+	b=xbNncNMQJT4Jauh8fwEAUXnPT75oMJNBjrjxarX1nXOzxEe/PbpnQjy2xJkTcoHYPJE1
+	 YWKn7iofzPQt1g2wcifgVql2vjFXOSsu2UXfDM9CEtLcE7sW9r1p+5lcP4+rulNftAVZl
+	 LDIQIB25EZASl5/mCGGZZb2DdAgZnz4cFj5ujkY+K3zKKUPOj5urIN5Q5AVfkvANtammc
+	 tqXMZQ7jp3qeafBLhpM3L0CO1+gRo5Q631RcBvJvIU3Hs1y4qdKhKWpgvXU2XEUJOU/T8
+	 oLUIMOPgXdMM6QYtSMddXJBoNAPgk8VUlpjtbKpzPe76rx89unow6m03tlouy9GflZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GIiORSH3;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B0606A33D;
-	Wed, 16 Dec 2026 08:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1AB606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1AB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725021F01562;
-	Wed, 16 Dec 2026 08:43:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410593;
-	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jXHqQSsYO9qpBAsms4sWl1JXkNH9Emuotg6rGjG3H91B0nKo2CRqV1SGBNQeKp6RN
-	 kQznLpXmEVyyUT6ViIUe0h82E+IJ1YcMr56BVevwAaU8g/tbYBSYNc0r6dFlT1sAm4
-	 EHYQw1HVG6zXGodMuloFX9Ohph5QPT7h3PS19FBJZ9Mfu2Fkom2y/F0yiVDDeDpLbX
-	 veHqxedtJ2rDG8H7P9RlwkKS4gFaiHUwP1709Ssk76EUa65Uwi0/X4mKgAEF3FE03N
-	 ik1VhaD/ZVKycuDU3OHafgetglHmk66I+1BP5KubJoTMz3NO1rvbHKCtgV67+jabUr
-	 9dLUtA5+wbuBw==
-Date: Wed, 16 Dec 2026 09:43:09 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: clock: qcom: rename the Seca TCSR clock
- controller compatible
-Message-ID: <20261216-macho-mustard-groundhog-1ca37b@quoll>
-References: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
- <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GIiORSH3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797410677;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=YCpArBz3BYJyN8SzmPdyTZVz1bYp8/MS6EkL3lxXqqA=;
+	b=GIiORSH3M7VSEsH0U9AS8Q3urG5tHBu5n8QmajROCJvnlMJuuoSL48/fticZHm1WKw4lew
+	uhp+l7h8neRYYG74eDusJ+GUFRHBBNQirEwmLqSh0kzJY5EmEYCPDUd5o/NZdTMCiOlqmK
+	e1+kk04Pp0CR3B97hO+PfCl/GIbwh1A=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-465-phglkrW_PWq7cDLCCPpjWw-1; Wed,
+ 16 Dec 2026 08:44:35 +0000
+X-MC-Unique: phglkrW_PWq7cDLCCPpjWw-1
+X-Mimecast-MFC-AGG-ID: phglkrW_PWq7cDLCCPpjWw_1797410672
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BACD11956044;
+	Wed, 16 Dec 2026 08:44:31 +0000 (UTC)
+Received: from aesteve-thinkpadp1gen8.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8BE7E18004F5;
+	Wed, 16 Dec 2026 08:44:25 +0000 (UTC)
+From: Albert Esteve <aesteve@redhat.com>
+Subject: [PATCH 0/7] rust: drm: add bridge abstractions
+Date: Wed, 16 Dec 2026 09:44:18 +0100
+Message-Id: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,24 +72,105 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrBswkVrqVaRIxozpCEaZURHEu
+ zdtl2/x/wlKwqTQFCcI7aw8pwx7K6B/+xTJcMgGV7raWvcwQaYOhUOkDjkFTlFNPRCWd4/Pynv
+ I5SI08PG7tq+/dcOR+vW7guv6AKPglRx3AAAA
+X-Change-ID: 20261127-drm_bridge_bindings-6feb05ab93aa
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Igor Korotin <igor.korotin@linux.dev>
+Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Albert Esteve <aesteve@redhat.com>, mripard@kernel.org, 
+ luca.ceresoli@bootlin.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=2980;
+ i=aesteve@redhat.com; s=20260827; h=from:subject:message-id;
+ bh=svH4XYpsp0HFeAhD5bRaGzDL6SpbbRN2fQbXo6QdLyA=;
+ b=Eg+74sfmYpB8s9yaMtFJtmsyRtrwJK49xfzkFDEfV6G2OMX964Gky/76X5pwdG31ta+ew3HW1
+ uMOry7f9hadCjMIiokT/KVgDFOaZlrFZ+Jmfe2R6ox3nJZcQ2qChRJB
+X-Developer-Key: i=aesteve@redhat.com; a=ed25519;
+ pk=zI2RBeZgocwYm3AkJW4CtjoJnKoDZrfBl1xe5Ed6h+U=
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Tue, Dec 15, 2026 at 09:46:59AM +0100, Bartosz Golaszewski wrote:
-> The Seca TCSR clock controller uses the qcom,seca-tcsr compatible, which
-> on the cousin platform Nord, names the TCSR register block represented
-> as a syscon. Seca also has that syscon register range.
+Hi,
 
-I see no relation between above statements. It does not matter that
-cousing platform has that compatible, because this platform cannot use
-other platform compatibles.
+This series adds Rust abstractions for DRM bridges, both the consumer
+side (attaching a registered bridge to an encoder chain, reading EDID
+data, filling connector modes) and the producer side (registering a
+bridge driver and its callbacks).
 
-Probably you meant something like - the name conflicts with other device
-like TCSR which you are adding in next patch.
+It replaces the panel abstractions series [1]: with every panel now
+embedding a drm_bridge [2], drm_panel_bridge_add() and similar are
+deprecated (see Documentation/gpu/todo.rst), so investing in a separate
+Rust panel API is no longer worthwhile. Thus, the panel series is
+dropped. Panel drivers that need a device-tree handle can use
+bridge::Bridge::from_of_node() once this lands.
 
-And then add the next patch.
+Rob Herring's comment in [1] was addressed in patch 1: Rust
+treats struct device_node as opaque from the start, with no safe
+public raw-pointer escape hatch.
+
+Patch 6 derives drm_bridge->ops from the hooks a BridgeFuncs
+implementation provides, so a bridge cannot advertise an operation
+flag without implementing the corresponding hook. The mandatory
+atomic state hooks are always wired to the C helpers, as
+drm_bridge_attach() invokes them unconditionally through
+drm_bridge_priv_state_funcs. The atomic callbacks do not expose the
+struct drm_atomic_state parameter yet; bridges that need to inspect
+the atomic commit state cannot be implemented until bridge state
+support is added.
+
+Every commit compiles standalone and the KUnit suite in patch 7 runs
+green under tools/testing/kunit/kunit.py.
+
+LLM agents were used for reviews and helped in planning and testing,
+but a big part of the coding was first written manually, based on prior
+panel series.
+
+[1] https://lore.kernel.org/all/20260817-drm_panel_bindings-v1-0-1f974508a31c@redhat.com/
+[2] https://lore.kernel.org/all/20260916-drm-bridge-every-panel-v3-0-83afb4f1a707@bootlin.com/
+
+Signed-off-by: Albert Esteve <aesteve@redhat.com>
+---
+Albert Esteve (7):
+      rust: of: add Node type
+      rust: drm: add connector abstraction
+      rust: drm: add encoder abstraction
+      rust: drm: add EDID abstraction
+      rust: drm: add bridge consumer abstractions
+      rust: drm: add bridge producer abstractions
+      rust: drm: add KUnit tests for bridge
+
+ rust/bindings/bindings_helper.h |    5 +
+ rust/helpers/device.c           |    5 +
+ rust/helpers/drm.c              |    8 +
+ rust/helpers/of.c               |   10 +
+ rust/kernel/Kconfig.test        |   10 +
+ rust/kernel/drm/bridge.rs       | 1264 +++++++++++++++++++++++++++++++++++++++
+ rust/kernel/drm/connector.rs    |  149 +++++
+ rust/kernel/drm/edid.rs         |  107 ++++
+ rust/kernel/drm/encoder.rs      |   33 +
+ rust/kernel/drm/mod.rs          |    4 +
+ rust/kernel/i2c.rs              |    2 +-
+ rust/kernel/of.rs               |   60 ++
+ 12 files changed, 1656 insertions(+), 1 deletion(-)
+---
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+change-id: 20261127-drm_bridge_bindings-6feb05ab93aa
 
 Best regards,
-Krzysztof
+--  
+Albert Esteve <aesteve@redhat.com>
 
