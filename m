@@ -1,41 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417329;
-	b=MwswH+B/Qb+e0hgk2Ehk3T+lgImg8rcKnsJ0tou66j7DQ9lUNNJDfiMulT9sJ7SqzLf4
-	 pjBmbox9UN/5Fb5BwOmS2pRvpfcrGSxyJKaHHdBXJSflup/teVN/iHbH6dFUXRb/qoaDY
-	 L/is25sH0wEtkLsJUfHG5y6n3+MskbiWV1ClfHxmFh/JHMt9OX31h7+EOXMGxxMgA44U/
-	 E4HTllOSm5sqQ+lglCEnaGrOfoLSRoYeHZ6aZrNTMQtNhVORGK8E3feUI5uzQJxWxVirc
-	 lb7SLWTcOtie+rnitQFpCTHIR7ctQzmPHlykAQH5Cv6lsZh4oAlxmuQ3+5ZwrH97IiQ==
+	t=1797417396;
+	b=IObnMPm6I1th2htrwUDltgxIHkpl/72eqn5IgDwlEEOsPwBHYGwAxLBm9Ic/2tqubUsK
+	 wstwxFTcoj3u1NWb/diiflPlkJttfofxV22s7GSgxNxfzuGy3IMgdyrVVBxB1F4LMopJ6
+	 fLnpAbfWk9of1rIia2R2OVQtEoFYOGB6R4tH2uuUjNYN0WlZ+EkHXYEAdTvXAZHyTDIT6
+	 B7iMHb1/dhv1kcZ0ozwXEnpC6YV9GWLAKeFS7nva8dWOVRjoAXMgUgSWvbLSOqdkL1DZ6
+	 BOjbP6LRUJEQynuufWhyfxrtnPJhku6S/Rn2T4ugqCNgH+7ijGn015MolHiDQHOo/jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417329;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=16kBBg4G+nSImP0BnT73pyG2O/cMyEn9FMdU+dBnQQw=;
-	b=CUvv3misFDynmeIA9mxhAla2sFgmAjw7lOlxQpSco82YI9OlVj5WynDlUAWVcSUVbmz5
-	 2UagKJAF/bxaEE+hR302ARgPhUQslxq3IL8fbSVgcgv50YI3hDOTdmK+rUWgDzyL0qOMg
-	 9xyD9dGLFmyWyyDi419vnLzrcCAer/MXU2VZqia+qQ40DaIM2TNp3Nx6PBHRBY7DLAA5P
-	 FqbF+/jkQZJfN1RS3Hr+yUrtNlQeErx7LtP2hnShbJSxK+x/nye47vZ192Zk+gvkWGti3
-	 udB7wBTaYryAYXNMjZMj+uIpEtqM9sEQGjFYr+i1L1eTlWJYtx/mlTOndQGmA+hb8XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417396;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=6M93RHjCdDFdTVJD4LR/oaH40qRlSSJ7cDZM2khhp14=;
+	b=IJ/1U354fmFRC87lQ7qZy6xzz6BGVkB3fwN2cnEqnA8Urs+wdkzsaEeVweOa86yvUCEs
+	 aIjCUHImKChknQY9zwLfd3VLX60deQH+bcsFjFgjhvjOrlPwNvOx+mIvUwYkgQhKjddZU
+	 D0fTAVynXttv7aXdP7WZVTTwQCLgu34TEkwckAiKWWm/piN02Af1cKoFXxE+ZkItX3hiJ
+	 6ABoVFY8AugsL8EBFpvs3fvLnbqY7ThIarjfHicYCdONQbrUFcvxnREcp/mwcOdqdsl2c
+	 YhBUKXMDHrbv91pRYI+1LMDDDj4od7OXqaoNAUoeNzprghyb2/0YfslwS1VXdVjvftg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F24lLiVY;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD1CC606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD1CC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2651438|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.012889-0.000133709-0.986977;FP=13256098442417315344|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPHDWVZ_1797417317;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPHDWVZ_1797417317 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:35:20 +0800
-Message-ID: <53629829-d1ef-4957-8cbb-11c3e9f357e2@motor-comm.com>
-Date: Wed, 16 Dec 2026 18:35:17 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06421606A320;
+	Wed, 16 Dec 2026 10:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06421606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F24lLiVY
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6AD1B4E419E0;
+	Wed, 16 Dec 2026 10:36:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 305B16088C;
+	Wed, 16 Dec 2026 10:36:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AF20E103C1E93;
+	Wed, 16 Dec 2026 11:36:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797417388; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=6M93RHjCdDFdTVJD4LR/oaH40qRlSSJ7cDZM2khhp14=;
+	b=F24lLiVY8Iv0s5s5PymTx8PcBpcukSBjb/0a46EonEpoBJoaGYbTkfWAbQYp1efyCr0G8R
+	hcTX6aW2XiM0R3y2b8b3zehAneMBxsj9zGte9ake2HSyHFyyuauYHScWvQNkSHMtKZZv3t
+	fxRET+uGfB6oGE7nmT9rFXVvAx0Ra2KzrgZfZ29/0LoObXWRNwPdAq7VHNSOplUudP01lm
+	O3+ThYi21wNLcVCbLDeiU4Rc6PzuuhTWNu0N256GHqR1rQEAYl8CfZcj3OAL4xY0+SENCV
+	1Ttkp+kuY6JzdqUeVYAdqm2KyVltkBCValSnc8JLw0lCYrdicZiRVEFbSr0Rhg==
+Message-ID: <0a0a5e01-4f7f-4029-8a3e-5fb353ab77f9@bootlin.com>
+Date: Wed, 16 Dec 2026 11:36:22 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,78 +62,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 5/6] net: dsa: tag_yt922x: add support for
- Motorcomm YT922x tags
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-6-kyle.switch@motor-comm.com>
- <sashiko-outbox-272328@kernel.org>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 09/10] net: pse-pd: tps23881: Add reset assert
+ action on unregister
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261215-feat_tps23861-v3-9-a6c9edeaf9e8@bootlin.com>
+ <179741669685.3136.10508386293296976840@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
 Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-272328@kernel.org>
+In-Reply-To: <179741669685.3136.10508386293296976840@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
+
+On 12/16/26 11:24, netdev-bot+sashiko@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] net: dsa: tag_yt922x: yt922x_tag_xmit() wraps skb->priority >= 8
->    modulo 8
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] This patch exists to make sure the TPS23881 PIs are turned off
+>    before the controller loses power, so that back-powering cannot happen.
+> 
 > --
->
-> commit 9c5d4949613aae974c206280919d91cd749d40f8
-> Author: Kyle Switch <kyle.switch@motor-comm.com>
->
-> net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
->
-> This commit adds a DSA tag driver for Motorcomm YT922x switches using
-> the 8-byte ETH_P_YT921X tag format, and adds Kyle Switch as co-maintainer
-> for the Motorcomm DSA driver.
->
->> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
->> new file mode 100644
->> index 0000000000000..f4dd736cb7f54
->> --- /dev/null
->> +++ b/net/dsa/tag_yt922x.c
->> @@ -0,0 +1,128 @@
+> 
+> net: pse-pd: tps23881: Add reset assert action on unregister
+> 
+> This commit adds a devm action that asserts the TPS23881 reset GPIO on
+> unregister. The goal is to turn the PIs off before the controller loses
+> power, so that back-powering cannot happen. It prepares for a later patch
+> in the series that adds Vdd and Vpwr supply handling.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 4fb8f72ba49c5..1b868e9aa3be3 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+> 
 > [ ... ]
->
->> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
->> +#define YT922X_TAG_PRIO_EN	BIT(13)
->> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
-> [ ... ]
->
->> +static struct sk_buff *
->> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
->> +{
->> +	unsigned long ports;
->> +	__be16 *tag;
->> +	u16 ctrl;
->> +
->> +	skb_push(skb, YT922X_TAG_LEN);
->> +	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
->> +	tag = dsa_etype_header_pos_tx(skb);
->> +
->> +	tag[0] = htons(ETH_P_YT921X);
->> +	ports = dsa_xmit_port_mask(skb, netdev);
->> +	/*To fill in the case where the port index is not 0 */
->> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
->> +	       YT922X_TAG_PORTS(ports >> 1);
-> [Severity: Low]
-> Can YT922X_TAG_PRIO(skb->priority) silently wrap skb->priority values >= 8
-> modulo 8?
->
-> YT922X_TAG_PRIO_M is 3 bits wide, so FIELD_PREP() masks skb->priority to
-> its low 3 bits while unconditionally setting YT922X_TAG_PRIO_EN.  A
-> privileged caller setting SO_PRIORITY to 8 encodes priority 0, demoting
-> high-priority traffic to the lowest hardware queue.
->
-> Mapping through netdev_get_prio_tc_map() when traffic classes are
-> configured and clamping to 7 with min_t(), as lan9645x_xmit() does, would
-> avoid the wrap.
+> 
+>> @@ -1470,6 +1477,10 @@ static int tps23881_i2c_probe(struct i2c_client *client)
+>>   		/* TPS23880 datasheet (Rev G) indicates minimum reset pulse is 5us */
+>>   		usleep_range(5, 10);
+>>   		gpiod_set_value_cansleep(reset, 0); /* De-assert reset */
+>> +		ret = devm_add_action_or_reset(dev, tps23881_reset_assert,
+>> +					       reset);
+>> +		if (ret)
+>> +			return ret;
+> 
+> [Severity: Medium]
+> The commit message says:
+> 
+>    "The reset must be asserted to turn off the PIs before powering off the
+>    controller, to avoid possible back-powering."
+> 
+> What turns the PIs off when the board has no reset GPIO?
 
-Can  this version be left unmodified?
+Nothing, and this is intended as explain in my sashiko reply.
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
