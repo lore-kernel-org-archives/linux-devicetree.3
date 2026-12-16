@@ -1,75 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414248;
-	b=eBzc/9nPfvVVeFCy28w2SxXYWkyDaSW7bzec9ifCL3bk/XIIaE7aO1dRmxpX9OJv6CZw
-	 mYyIQqR/XOK9QU3Dbk+9qPRt2PWLqUw4DRx+ffL876RnqWRpuyjRw98ihFJlKgT0LJWCf
-	 4vqGTCpNjUZGaylFC2H/wdNTFQEFVDccJqdbPz5B90f6E8XNuQp6zsYcAHnpP12aQO//l
-	 ug9FERPWAjPtEBIX/m/waTLAdgf2P7LfqPARlMnGSavwSPnhFIIYtuTH0cYGLUA2huV07
-	 KKZu2AATZiphS2KJIatgg7vikuJC7PTxh/pTFqqYM47BIAqcM1qyGtR7JI3B3HUl1kQ==
+	t=1797414275;
+	b=tAs6O8StaugguqEJDswZGIhJF5K+A8NwvS10xCORAHtLOUgV9Hr24s3nV6hqyGmYidmf
+	 xcaMaoFVx0mdiiLHI4g6ihiYN/2/t43tYUb+SzWlkIijpg/WB5mFWRYHcJXPVHpuwsZbx
+	 qnyd3K9IaUy+08/iRmFx0kyPCUZJyhOTQP197utiZWmst2WITW9UAgAR/a0+4bm4VW86T
+	 8HO2eop4eWt7kBZsyJBMUG/+JbuHIJlNwX8U6fN9Dvw7ja7gTtPZB81T32ham0LUQrQem
+	 3xr1p/zxK/00Df2dFdpFqQ/xcahsSDjk7f6ceKOLTjLGSXjnkIOZmgiSao7m1r/P8ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=;
-	b=uSK07Ej164k5j+/iHiANQSBeeXPlORERXXkIacV2y59WiWDrNvbBmkEkkoobHbCN20Pd
-	 NumN4GQ0Z1eD14uLZxrMiIeEu8qTey5xLggvjFu/QZCZaVgar9m+HB+VOLUw28T3wOU7D
-	 Rhu/7YjH4vmp92oXqUVZYG8JA4NfjmEFs/rMmXcEbFtH4vgoiLqgiVyotijKspJzhPBDl
-	 Hc1eAvDScednSEFjvRZ7/nGMcmX8yxhOStHHBgamUmh9zgBzhM+SlX9xglWc/Qa7pidm7
-	 X7LkpgYIm4TrpHbm/yEmK1W4Ph9sS0Hg1LLzbdFG8JJLjaPfi1Lef174jPRWS+XFgGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414275;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=fw+rXLm/Zv1crMZ+jD2uj/f2SJ25JK5qv9RFIxAyrNA=;
+	b=0m4DRcKhoAgtVybMBCXWezhOquKvq3I48EzF+p1Q/oyQCNGwG7jU9+VP9NQIy3/KTs1T
+	 SY5U95A2jGLnstFA/y2PIHey4XB7Onub3zsEExDD6kX+s074pabgvq1Zyt0LaapptaZq9
+	 rUrkHvtaY6TqeT+0ayCWll4fvyuX8QISHBfj9JOt2vjx6gemfl4+0tU3NSPoxGzJF0Lbh
+	 8LUaZKPp33Vh7M/HxpAWw21gPiMNeF5cwj4If6r7aWd9uist4Gc2mQZGPqXFA7RnCjjrd
+	 EX+RycUeokys4LolXY4m23NZ4YcN6azNX84MoNZJWBgBHPzbhANOU1r6QvpdfXuNECg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0xyfU8s;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kV8YrMxq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=THQ1lxwe;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AABD606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AABD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vamshigajjela.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0B7606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0B7606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N0xyfU8s
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86444ed2eb4so857575a34.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:44:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kV8YrMxq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=THQ1lxwe
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BLSB3034867
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:44:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	fw+rXLm/Zv1crMZ+jD2uj/f2SJ25JK5qv9RFIxAyrNA=; b=kV8YrMxqrNEW9j/w
+	7Tmyuuy0dguXBigatNBmaz3KGptrx87cOwU8nVHJ2C8YTpgV5S+rMgs1Og515O7N
+	8/4H5Nrcf6NWz2S9z2NT7DdOBeWAnINZih0zQjFjJBZ/qVohidOMsofYW2LZvchA
+	tjjMlXe7NVOsK2YGBwN1fB5Z1KYF8V++a/y241a9Umqac+F6A9B9Rif1xiWV7opg
+	bqh0/YMJU37hU9fY+tqyodyTwf6YRTUil53TMXHMHs4nHLc2MzbWj/xxq03Eyg67
+	ejHYlojyTqPPUd7NSYn2UNh9Ex/lt5epbu0CiaYTZwL1rA0pyzGvAY4J9KaTVbsf
+	A9FS4g==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7t6jd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:44:33 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53635fe2335so3243121cf.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:44:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414246; x=1798019046; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797414273; x=1798019073; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=;
-        b=N0xyfU8srwzDEEXpCasz4atSw63u3R2iYr3epdTvq6iOOY5zZsvtGSFsEq8BqvbGie
-         Qmd3QzKHusdjnnK6oZ1pWGgUT1Be9KFWjLA+UlImGmEg3+y8SwQONJxJFukp2wyLPx5R
-         Zrqez/S6yzeR11GHZVDXKCzCi2PPmoiA9IGOdoFJiExHp+NGa2Udd8HY0AEMBKTFTTPL
-         v5vbzNs8uPpDItUfFxKWqwNXbv+nSHO+qRjwxnF32sC8L+q3GLtPm6t5DzO2nkF5qhXo
-         biSOU1Q0YQGSdczGZRds4sAaohHLOoHZidxhOe6CenV77kFX0t7D/h+CoVSEqF4RR63n
-         SxQA==
+        bh=fw+rXLm/Zv1crMZ+jD2uj/f2SJ25JK5qv9RFIxAyrNA=;
+        b=THQ1lxwe8HDH+nLQrSpjZcncekybKf4I6vTVFwMx6TGaoPDySS4DJr3KYxkXgt3dyZ
+         HpnSKm1qaf3MyB98T3lK20cL+Ay8XIYPTSuQU4zylLvGxq72qGne9j2jSE4vVqUnbfra
+         nKpj4MWQpzqm1a3e540uhfF6ziyoCfeBMrAWDNqjvoX6mKLHtMpbTCGs4ke/TyvGISfN
+         M1NqSZKbvuSU4Y7ZcdtV/Bk1vDay0ID7KTqEZ2V5Q86+Yi5OfnxMZzkN7LzEc2H4aHZ2
+         2rRbz1K4SJkAfBp2e2eE0GAUPP5gWhTuKGdU1rsnLlVI9vKFszV4QPEVEpIKNqEGgDZw
+         KdPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414246; x=1798019046;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797414273; x=1798019073;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1mU0fhPVfpfeJfvwlZF13j4eNdTfOSUun/82+MOLAr0=;
-        b=Bht+NY7U+QNGej2J8tjVmhF29L0HA9+mW6D4vRiju3mbHY1/Av2d4CUGDbOuCyVBYs
-         Ee3n+AG7S3ffX7htlvRp6oUwWWNrqNhYmCj6lmC67ZMq/rLe28odPPN0X1YHL8f/Azn8
-         +1go81b0FcM5W/wuqS02EhkS+Jr7C8wX12Ef+3ailh/TtQLCyQjDRGhaKKyJItrfyXSF
-         NhzX3G1XcRtE69Ow3xpGDLCykzSPH+YD4kSCzGLoIkXNqQUVJWj4wJiojBX8i2vk0NlZ
-         H3tFtj+7ZoIxkNFoX9IGyd1YmoA36H58nP7YbAqTe3Wy8AUB5Da6tDwtNFtsWxjB9I1f
-         18Eg==
-X-Forwarded-Encrypted: i=1; AL+hErFYSFRAQH+aSG5OwHRID7FfwUKVNH6o/c2URAxtntimkntBIPZeUMRbR144ri7+OdvtQjANRBD6qYZy@vger.kernel.org
-X-Gm-Message-State: AB4q+uFy1z92YRsl/buocRWKSsuvM0ZnRLSWyGNU1uTbQfHxVlKXcm4j
-	HdlGi+/IPchisCSqApm9tr8LIC3OflihVFSFRNOSuMIJL4FlB7x+hCm7dWGS/YL4vT3s1CjRq/n
-	DzrAjVPnnYEH7TqVGjOETZ4qkClGzMw+vZw==
-X-Received: from jacnk24-n2.prod.google.com ([2002:a05:6638:e258:20b0:624:a996:97ae])
- (user=vamshigajjela job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:438b:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71f65c65669mr1165671eaf.19.1797414246227;
- Wed, 16 Dec 2026 01:44:06 -0800 (PST)
-Date: Wed, 16 Dec 2026 15:11:43 +0530
-In-Reply-To: <20261216094143.440240-1-vamshigajjela@google.com>
+        bh=fw+rXLm/Zv1crMZ+jD2uj/f2SJ25JK5qv9RFIxAyrNA=;
+        b=q7cUwRbF7FueDHP5Erg9RHYhYBSOtTC8C8ZP6QQTclE4L4IDMzKu3PVjdvf7Ui9jyO
+         1KF00LeVkWvfW32Z9Gph6B+P+3puyfXRCn7eaCrBwgZxm2pw5YQ38TGCxMUK9lWhPgRO
+         /gWbg1KGofctqkf/U9C6xU+Mlq+OW39jvUyTmMpwitE2zlQ1/mT6EwBNZXicP+6+BLmd
+         7vssJJNweZDRjVGZ4xFLcqbfXAwtZiQRROeL4KilpvUvGwzFaqu538zr0gMQQYKBYDZ/
+         FlSe8KaRrhzlHPS7K5SlDGpB/NuQtz/mUX2kg331qpNSFF6R3XERw/jRX07Cgx3mzwpO
+         lCFw==
+X-Forwarded-Encrypted: i=1; AL+hErGrJSfCNBiw7wEyDLlMHsrSYBsuyCFZv1feroC1ciGDTcHbHsWVaX+JYP4TjeozNQml1VpOJgiTtvZd@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkKwNQfN9EmZiGHhqUArscCRPAtJQQxvxcL2OjnEfBRRrogKYa
+	APUMCyV9w4a+ni/XN8XlaUpEn2a/1nDBkP0WXLLcFROvvLuJ0qiobx0xZDmils8x+BrHlxid7pT
+	M+H+bAF9xld8NIUMPZWuLwX90x0roXabMY7NSBH+3TllAWrESJpTHkrdzxPQQNIg2JF/p0Z8r
+X-Gm-Gg: AZFdTZe4dBtxifdANX+XGA4ocZ1AFDOu1zIv5urmstMMR5B3VlvpwyKOwRC/+TFSh4N
+	4zOYPKVIYu4lR9g+Y+SMmflCM9sYCbga/SakhxKnHC5CcyS/ItcJ6aaif2P6GpfXsfdqkxLLvKT
+	uNRRVQBykFm/QwtfEJQ9qLQRw3mv53FkjQr6C6VucGr/ena2S8WcVMBQMGSnQVKkygbYyIM8IJE
+	DvsyitDuRHeVCw16OsYIBEdxUfRybVmGwTC7y0VIv8IQmAIjq1LjI8hpGa6tCsOUlZsV4jGt0vj
+	+KXQbFCb8nuWbbUU/nKkt45yLLcyN0XB2C2kGfSAU58qMZjYjGLH3sJBbhKPj7BkPTnncyd8NVt
+	OY74yzJyy63xRKoJmxMa1iQUyGJVQKOgu2chNnLbdouw9zFGne/jCxJQ/zOFrNSBK/Aj56N3JfG
+	CbUMt3MA==
+X-Received: by 2002:a05:622a:8d11:b0:535:f9db:3b86 with SMTP id d75a77b69052e-5603dca0055mr41569141cf.3.1797414272482;
+        Wed, 16 Dec 2026 01:44:32 -0800 (PST)
+X-Received: by 2002:a05:622a:8d11:b0:535:f9db:3b86 with SMTP id d75a77b69052e-5603dca0055mr41568651cf.3.1797414271854;
+        Wed, 16 Dec 2026 01:44:31 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f122e1sm62114466b.83.2026.12.16.01.44.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:44:31 -0800 (PST)
+Message-ID: <a16f0875-101a-4aed-a2ca-f5f2a946b581@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 10:44:28 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,605 +115,72 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216094143.440240-1-vamshigajjela@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216094143.440240-3-vamshigajjela@google.com>
-Subject: [PATCH v3 2/2] spmi: Add SmartDV SPMI controller driver
-From: Vamshi Gajjela <vamshigajjela@google.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Doug Anderson <dianders@chromium.org>, 
-	"=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=" <u.kleine-koenig@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Peter Griffin <peter.griffin@linaro.org>, 
-	"=?UTF-8?q?Andr=C3=A9=20Draszik?=" <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Jim Wylder <jwylder@google.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	google-soc@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Vamshi Gajjela <vamshigajjela@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 15/18] phy: qcom-ipq806x-usb: enable the MSM8974 PHY
+ supplies
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Christian Marangi <ansuelsmth@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org
+References: <20261216-msm8974-usb3-v3-0-22f424155c58@oss.qualcomm.com>
+ <20261216-msm8974-usb3-v3-15-22f424155c58@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216-msm8974-usb3-v3-15-22f424155c58@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX36N8pefNm4Yn
+ epiceDfdMu9isflYnDGyY+F1EUlO93GTGZ0XsMWwY7LnuUGn2fS3vEgeDsa6TRLvsOVbGYyu9X9
+ RPHfHux9T2ogFyl4yaYt2TxgaXn8pE3tpCSutIISLmFrbRfTq4+DkJ9S7qLvPLTkRhNk1nPv4HP
+ yE4eyi51JdTSz/srFL6SPTD+zji47zoh4ybSFoGcqpf4rUBySnZBg/NVApb38SsrEsVpLbpiwwl
+ XBrOB/Q5U0Z3ZqZ3q9leupRzHwNOW1DCedInxkZCotCD7zYNTdIlN+7yc/NHgZZVPH8d/ZEEICr
+ 5LA/1W8JYmoXWhwuMYwpKqrsuubzKevLUSllIrnicZql5TLMmuM4YD9UISA3bfYp7csILx4ZScM
+ JKsu97eDjkUzRCs8y6a8XHnZdJzWa8F9yBX1Z6UpNZzISxq9aGtw28K63sAjSw4lb07aPnTEnk2
+ g3r2AXvOac/y/bxhyOQ==
+X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b225d81 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=EehIigDJrDMNvI0xGrAA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOCBTYWx0ZWRfX1VQ4Dh8QQwPW
+ ZY/hfnEQBjtrKJoM5kSDShyVzl/B8lEExoMRGK9aHUA5qIFqI7pUXghWlvhfAyXp36apQO2cdKZ
+ I2dzmoghlEC7/p1ObPeiv2BYePb2suw=
+X-Proofpoint-ORIG-GUID: qb-8VwE0kxxwsZUFzP0cv3FDPdDhi2MF
+X-Proofpoint-GUID: qb-8VwE0kxxwsZUFzP0cv3FDPdDhi2MF
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160038
 
-Add support for the SmartDV Technologies MIPI SPMI master controller,
-starting with the Google Tensor G5 ("google,lga-spmi") integration.
-The controller supports standard MIPI SPMI v1.0 and v2.0 bus commands
-(RESET, SLEEP, SHUTDOWN, WAKEUP), register read/write, extended register
-read/write, and extended register read/write long transfers.
+On 12/16/26 1:26 AM, Dmitry Baryshkov wrote:
+> The MSM8974 HS and SS PHYs are powered from the PMIC analog rails, the
+> 1.8 V one for both PHYs and the 3.3 V one for the HS PHY. The driver
+> never enables them, so the PHYs only work while some other user keeps
+> these rails on, as the ChipIdea HS PHY does on the APQ8074 DragonBoard.
+> 
+> Get the supplies for the MSM8974 PHYs and enable them, with their
+> loads, together with the PHY clocks. IPQ806x has no software-controlled
+> PHY rails and is not affected.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-Per-SoC controller parameters are supplied via of_device_id match data.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
----
- MAINTAINERS                 |   1 +
- drivers/spmi/Kconfig        |  11 +
- drivers/spmi/Makefile       |   1 +
- drivers/spmi/spmi-smartdv.c | 517 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 530 insertions(+)
- create mode 100644 drivers/spmi/spmi-smartdv.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 68d515a382d0..01742e1b5130 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25249,6 +25249,7 @@ M:	Vamshi Gajjela <vamshigajjela@google.com>
- L:	linux-kernel@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/spmi/google,lga-spmi.yaml
-+F:	drivers/spmi/spmi-smartdv.c
- 
- SMBDIRECT (RDMA Stream Transport with Read/Write-Offload, MS-SMBD)
- M:	Steve French <smfrench@gmail.com>
-diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
-index a80cf4047b86..9eb7d313f143 100644
---- a/drivers/spmi/Kconfig
-+++ b/drivers/spmi/Kconfig
-@@ -54,4 +54,15 @@ config SPMI_MTK_PMIF
- 	  This is required for communicating with Mediatek PMICs and
- 	  other devices that have the SPMI interface.
- 
-+config SPMI_SMARTDV
-+	tristate "SmartDV Technologies SPMI Controller"
-+	depends on ARCH_GOOGLE || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	help
-+	  If you say yes to this option, support will be included for the
-+	  SmartDV Technologies MIPI SPMI master controller.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called spmi-smartdv.
-+
- endif
-diff --git a/drivers/spmi/Makefile b/drivers/spmi/Makefile
-index 38ac635645ba..34f6d6487604 100644
---- a/drivers/spmi/Makefile
-+++ b/drivers/spmi/Makefile
-@@ -8,3 +8,4 @@ obj-$(CONFIG_SPMI_APPLE)	+= spmi-apple-controller.o
- obj-$(CONFIG_SPMI_HISI3670)	+= hisi-spmi-controller.o
- obj-$(CONFIG_SPMI_MSM_PMIC_ARB)	+= spmi-pmic-arb.o
- obj-$(CONFIG_SPMI_MTK_PMIF)	+= spmi-mtk-pmif.o
-+obj-$(CONFIG_SPMI_SMARTDV)	+= spmi-smartdv.o
-diff --git a/drivers/spmi/spmi-smartdv.c b/drivers/spmi/spmi-smartdv.c
-new file mode 100644
-index 000000000000..987444bb183c
---- /dev/null
-+++ b/drivers/spmi/spmi-smartdv.c
-@@ -0,0 +1,517 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SmartDV Technologies SPMI controller driver
-+ *
-+ * Copyright 2026 Google LLC
-+ * Author: Vamshi Gajjela <vamshigajjela@google.com>
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <linux/reset.h>
-+#include <linux/spinlock.h>
-+#include <linux/spmi.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+/* SPMI controller register address offsets */
-+#define CONTROL			0x0
-+#define IRQ_STATUS		0x8
-+#define REQ_COMMAND		0x10
-+#define REQ_DATA0		0x14
-+#define REQ_DATA1		0x18
-+#define REQ_DATA2		0x1c
-+#define REQ_DATA3		0x20
-+#define REQ_RD_STATUS		0x24
-+#define RD_ERR_INDEX		0x28
-+
-+/* SPMI controller CONTROL register bit fields */
-+#define SPMI_CONTROL_MASTER_EN			BIT(0)
-+#define SPMI_CONTROL_ARB_ENABLE			BIT(1)
-+#define SPMI_CONTROL_MID_MASK			GENMASK(3, 2)
-+#define SPMI_CONTROL_VERSION_MASK		GENMASK(5, 4)
-+#define SPMI_CONTROL_ARB_RETRY_LIMIT_MASK	GENMASK(13, 6)
-+#define SPMI_CONTROL_PRESCALER_MASK		GENMASK(21, 14)
-+#define SPMI_CONTROL_RD_LATENCY_MASK		GENMASK(29, 22)
-+#define SPMI_CONTROL_ARB_SSC_DELAY_MASK		GENMASK(31, 30)
-+
-+#define SPMI_CONTROL_VERSION_1_0		0
-+#define SPMI_CONTROL_VERSION_2_0		1
-+
-+/* SPMI irq status bit position */
-+#define SPMI_IRQ_REQ_CMD_DONE		BIT(0)
-+#define SPMI_IRQ_RSP_NEW_CMD		BIT(1)
-+#define SPMI_IRQ_ABORT_MST_CMD		BIT(2)
-+#define SPMI_IRQ_READ_DATA_PAR_ERR	BIT(3)
-+#define SPMI_IRQ_READ_NO_RESP_ERR	BIT(4)
-+#define SPMI_IRQ_CMD_NACK_ERR		BIT(5)
-+#define SPMI_IRQ_BUS_TIMEOUT		BIT(6)
-+#define SPMI_IRQ_NO_BOM_CMD_PAR_ERR	BIT(7)
-+#define SPMI_IRQ_NO_BOM_ADDR_LO_PAR_ERR	BIT(8)
-+#define SPMI_IRQ_NO_BOM_WR_DATA_PAR_ERR	BIT(9)
-+#define SPMI_IRQ_ARB_REQ_TIMER_TIMEOUT	BIT(10)
-+#define SPMI_IRQ_IS_BOM			BIT(11)
-+#define SPMI_IRQ_CONNECTED		BIT(12)
-+
-+#define SPMI_ANY_ERROR_IRQ_FLAG			\
-+	(					\
-+	SPMI_IRQ_ABORT_MST_CMD |		\
-+	SPMI_IRQ_READ_DATA_PAR_ERR |		\
-+	SPMI_IRQ_READ_NO_RESP_ERR |		\
-+	SPMI_IRQ_CMD_NACK_ERR |			\
-+	SPMI_IRQ_BUS_TIMEOUT |			\
-+	SPMI_IRQ_NO_BOM_CMD_PAR_ERR |		\
-+	SPMI_IRQ_NO_BOM_ADDR_LO_PAR_ERR |	\
-+	SPMI_IRQ_NO_BOM_WR_DATA_PAR_ERR		\
-+	)
-+
-+#define SPMI_CLEAR_IRQ_MASK	(SPMI_IRQ_REQ_CMD_DONE | SPMI_ANY_ERROR_IRQ_FLAG)
-+
-+/* REQ_COMMAND register bit fields */
-+#define SPMI_REQ_COMMAND_NEW_CMD		BIT(0)
-+#define SPMI_REQ_COMMAND_PRIMARY_ARB		BIT(1)
-+#define SPMI_REQ_COMMAND_OPCODE_MASK		GENMASK(6, 2)
-+#define SPMI_REQ_COMMAND_ADDR_MASK		GENMASK(10, 7)
-+#define SPMI_REQ_COMMAND_BYTE_CNT_MASK		GENMASK(14, 11)
-+#define SPMI_REQ_COMMAND_REQ_ADDR_MASK		GENMASK(30, 15)
-+
-+#define SMARTDV_SPMI_MAX_BYTES		16
-+
-+/* MIPI SPMI 1.0/2.0 and SmartDV controller SCL frequency limits */
-+#define SMARTDV_SPMI_MIN_SCL_FREQ	(32 * HZ_PER_KHZ)
-+#define SMARTDV_SPMI_MAX_SCL_FREQ	(26 * HZ_PER_MHZ)
-+
-+#define REQ_COMMAND_TIMEOUT_MS	10
-+#define REQ_COMMAND_TIMEOUT_US	(REQ_COMMAND_TIMEOUT_MS * USEC_PER_MSEC)
-+#define REQ_COMMAND_POLL_US	1
-+
-+enum smartdv_spmi_xfer_type {
-+	SMARTDV_SPMI_XFER_CMD = 0,
-+	SMARTDV_SPMI_XFER_WRITE = 1,
-+	SMARTDV_SPMI_XFER_READ = 2,
-+};
-+
-+/* SmartDV REQ_COMMAND register opcode values (bits [6:2]) */
-+enum smartdv_spmi_hc_cmd_op_code {
-+	SMARTDV_SPMI_CMD_REG_WRITE = 0,
-+	SMARTDV_SPMI_CMD_REG_READ = 1,
-+	SMARTDV_SPMI_CMD_EXT_REG_WRITE = 2,
-+	SMARTDV_SPMI_CMD_EXT_REG_READ = 3,
-+	SMARTDV_SPMI_CMD_EXT_REG_WRITE_L = 4,
-+	SMARTDV_SPMI_CMD_EXT_REG_READ_L = 5,
-+	SMARTDV_SPMI_CMD_REG_WRITE_0 = 6,
-+	SMARTDV_SPMI_CMD_RESET = 10,
-+	SMARTDV_SPMI_CMD_SLEEP = 11,
-+	SMARTDV_SPMI_CMD_SHUTDOWN = 12,
-+	SMARTDV_SPMI_CMD_WAKEUP = 13,
-+};
-+
-+/**
-+ * struct smartdv_spmi_config - Per-SoC SmartDV SPMI controller configuration
-+ * @spmi_version: MIPI SPMI specification version (0 = v1.0, 1 = v2.0)
-+ * @max_scl_freq: Maximum target SPMI SCL frequency in Hz (0 = controller max)
-+ */
-+struct smartdv_spmi_config {
-+	u8	spmi_version;
-+	u32	max_scl_freq;
-+};
-+
-+/**
-+ * struct smartdv_spmi - SmartDV SPMI driver instance
-+ * @dev: Pointer to device structure
-+ * @base: Virtual address of the SPMI controller registers
-+ * @lock: Spinlock to serialize bus access
-+ * @ctrl_reg: Cached base CONTROL register value (without MASTER_EN)
-+ */
-+struct smartdv_spmi {
-+	struct device	*dev;
-+	void __iomem	*base;
-+	spinlock_t	lock; /* Serialize bus access */
-+	u32		ctrl_reg;
-+};
-+
-+static inline u32 smartdv_spmi_readl(struct smartdv_spmi *sdrv, u32 offset)
-+{
-+	return readl(sdrv->base + offset);
-+}
-+
-+static inline void smartdv_spmi_writel(struct smartdv_spmi *sdrv, u32 offset, u32 val)
-+{
-+	writel(val, sdrv->base + offset);
-+}
-+
-+static void smartdv_spmi_read_err_status_dump(struct smartdv_spmi *sdrv)
-+{
-+	dev_dbg(sdrv->dev, "No response frame & parity error: %#x\n",
-+		smartdv_spmi_readl(sdrv, REQ_RD_STATUS));
-+	dev_dbg(sdrv->dev, "Read data frame error: %#x\n",
-+		smartdv_spmi_readl(sdrv, RD_ERR_INDEX));
-+}
-+
-+static void smartdv_spmi_clear_req_data_reg(struct smartdv_spmi *sdrv)
-+{
-+	smartdv_spmi_writel(sdrv, REQ_DATA0, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA1, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA2, 0x0);
-+	smartdv_spmi_writel(sdrv, REQ_DATA3, 0x0);
-+}
-+
-+static int smartdv_spmi_wait_for_done(struct smartdv_spmi *sdrv, u32 *irq_status)
-+{
-+	int ret;
-+
-+	/* wait for cmd done status */
-+	ret = readl_poll_timeout_atomic(sdrv->base + IRQ_STATUS, *irq_status,
-+					(*irq_status & SPMI_IRQ_REQ_CMD_DONE) != 0,
-+					REQ_COMMAND_POLL_US, REQ_COMMAND_TIMEOUT_US);
-+	/* clear all interrupts */
-+	smartdv_spmi_writel(sdrv, IRQ_STATUS, *irq_status);
-+
-+	return ret;
-+}
-+
-+static int smartdv_spmi_xfer(struct smartdv_spmi *sdrv,
-+			     enum smartdv_spmi_xfer_type xfer_type,
-+			     u8 opc, u8 sid, u16 saddr, size_t bc)
-+{
-+	u32 irq_status;
-+	u32 cmd = 0;
-+	int ret;
-+
-+	/* program control register, master enable */
-+	smartdv_spmi_writel(sdrv, CONTROL, sdrv->ctrl_reg | SPMI_CONTROL_MASTER_EN);
-+
-+	/* prepare req_command register */
-+	cmd |= SPMI_REQ_COMMAND_NEW_CMD;
-+	cmd |= SPMI_REQ_COMMAND_PRIMARY_ARB;
-+	cmd |= FIELD_PREP(SPMI_REQ_COMMAND_OPCODE_MASK, opc);
-+	cmd |= FIELD_PREP(SPMI_REQ_COMMAND_ADDR_MASK, sid);
-+
-+	if (xfer_type != SMARTDV_SPMI_XFER_CMD) {
-+		cmd |= FIELD_PREP(SPMI_REQ_COMMAND_BYTE_CNT_MASK, bc - 1);
-+		cmd |= FIELD_PREP(SPMI_REQ_COMMAND_REQ_ADDR_MASK, saddr);
-+	}
-+
-+	/* request new command */
-+	smartdv_spmi_writel(sdrv, REQ_COMMAND, cmd);
-+
-+	ret = smartdv_spmi_wait_for_done(sdrv, &irq_status);
-+	if (ret) {
-+		dev_err(sdrv->dev,
-+			"sid %#x opc %#x addr %#x len %#zx timeout, irq_status: %#x\n",
-+			sid, opc, saddr, bc, irq_status);
-+		goto out;
-+	}
-+
-+	/* check interrupt status for any error(s) */
-+	if (irq_status & SPMI_ANY_ERROR_IRQ_FLAG) {
-+		ret = -EIO;
-+		dev_err(sdrv->dev,
-+			"sid %#x opc %#x addr %#x len %#zx irq_status: %#x\n",
-+			sid, opc, saddr, bc, irq_status);
-+
-+		if (xfer_type == SMARTDV_SPMI_XFER_READ)
-+			smartdv_spmi_read_err_status_dump(sdrv);
-+	}
-+
-+out:
-+	/* program control register, with master disable */
-+	smartdv_spmi_writel(sdrv, CONTROL, sdrv->ctrl_reg);
-+
-+	if (ret == -ETIMEDOUT)
-+		smartdv_spmi_writel(sdrv, IRQ_STATUS, SPMI_CLEAR_IRQ_MASK);
-+
-+	return ret;
-+}
-+
-+static void smartdv_spmi_read_req_data(struct smartdv_spmi *sdrv, u8 *buf, size_t bc)
-+{
-+	u32 addr = REQ_DATA0;
-+	size_t len;
-+	u32 reg;
-+
-+	while (bc) {
-+		len = min(bc, sizeof(reg));
-+		reg = smartdv_spmi_readl(sdrv, addr);
-+		memcpy(buf, &reg, len);
-+		buf += len;
-+		bc -= len;
-+		addr += sizeof(reg);
-+	}
-+}
-+
-+static int smartdv_spmi_read_cmd(struct spmi_controller *ctrl,
-+				 u8 opcode, u8 sid, u16 saddr, u8 *buf, size_t bc)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	int ret;
-+	u8 opc;
-+
-+	if (!bc || bc > SMARTDV_SPMI_MAX_BYTES)
-+		return -EINVAL;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_READ:
-+		opc = SMARTDV_SPMI_CMD_REG_READ;
-+		break;
-+	case SPMI_CMD_EXT_READ:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_READ;
-+		break;
-+	case SPMI_CMD_EXT_READL:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_READ_L;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid read cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* clear req_data registers by writing zeros */
-+	smartdv_spmi_clear_req_data_reg(sdrv);
-+
-+	/* clear read status and error index registers */
-+	smartdv_spmi_writel(sdrv, REQ_RD_STATUS, 0x0);
-+	smartdv_spmi_writel(sdrv, RD_ERR_INDEX, 0x0);
-+
-+	/* initiate transfer on the bus */
-+	ret = smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_READ, opc, sid, saddr, bc);
-+	if (!ret)
-+		/* read received data */
-+		smartdv_spmi_read_req_data(sdrv, buf, bc);
-+
-+	return ret;
-+}
-+
-+static void smartdv_spmi_write_req_data(struct smartdv_spmi *sdrv, const u8 *buf, size_t bc)
-+{
-+	u32 addr = REQ_DATA0;
-+	size_t len;
-+	u32 data;
-+
-+	while (bc) {
-+		data = 0;
-+		len = min(bc, sizeof(data));
-+		memcpy(&data, buf, len);
-+		smartdv_spmi_writel(sdrv, addr, data);
-+		buf += len;
-+		bc -= len;
-+		addr += sizeof(data);
-+	}
-+}
-+
-+static int smartdv_spmi_write_cmd(struct spmi_controller *ctrl,
-+				  u8 opcode, u8 sid, u16 saddr, const u8 *buf, size_t bc)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	u8 opc;
-+
-+	if (!bc || bc > SMARTDV_SPMI_MAX_BYTES)
-+		return -EINVAL;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_ZERO_WRITE:
-+		opc = SMARTDV_SPMI_CMD_REG_WRITE_0;
-+		break;
-+	case SPMI_CMD_WRITE:
-+		opc = SMARTDV_SPMI_CMD_REG_WRITE;
-+		break;
-+	case SPMI_CMD_EXT_WRITE:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_WRITE;
-+		break;
-+	case SPMI_CMD_EXT_WRITEL:
-+		opc = SMARTDV_SPMI_CMD_EXT_REG_WRITE_L;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid write cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* fill data */
-+	smartdv_spmi_write_req_data(sdrv, buf, bc);
-+
-+	/* initiate transfer on the bus */
-+	return smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_WRITE, opc, sid, saddr, bc);
-+}
-+
-+static int smartdv_spmi_cmd(struct spmi_controller *ctrl, u8 opcode, u8 sid)
-+{
-+	struct smartdv_spmi *sdrv = spmi_controller_get_drvdata(ctrl);
-+	u8 opc;
-+
-+	switch (opcode) {
-+	case SPMI_CMD_RESET:
-+		opc = SMARTDV_SPMI_CMD_RESET;
-+		break;
-+	case SPMI_CMD_SLEEP:
-+		opc = SMARTDV_SPMI_CMD_SLEEP;
-+		break;
-+	case SPMI_CMD_SHUTDOWN:
-+		opc = SMARTDV_SPMI_CMD_SHUTDOWN;
-+		break;
-+	case SPMI_CMD_WAKEUP:
-+		opc = SMARTDV_SPMI_CMD_WAKEUP;
-+		break;
-+	default:
-+		dev_err(&ctrl->dev, "invalid cmd %#x\n", opcode);
-+		return -EINVAL;
-+	}
-+
-+	guard(spinlock_irqsave)(&sdrv->lock);
-+
-+	/* initiate transfer on the bus */
-+	return smartdv_spmi_xfer(sdrv, SMARTDV_SPMI_XFER_CMD, opc, sid, 0, 0);
-+}
-+
-+static int smartdv_spmi_init_clk_reset(struct device *dev, unsigned long *clk_freq)
-+{
-+	struct reset_control *rst;
-+	struct clk *i_clk;
-+
-+	i_clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(i_clk))
-+		return dev_err_probe(dev, PTR_ERR(i_clk), "could not get i_clk\n");
-+
-+	*clk_freq = clk_get_rate(i_clk);
-+	if (!*clk_freq)
-+		return dev_err_probe(dev, -EINVAL, "i_clk rate not defined\n");
-+
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst),
-+				     "could not get and deassert reset\n");
-+
-+	return 0;
-+}
-+
-+static int smartdv_spmi_build_ctrl_reg(struct device *dev,
-+				       const struct smartdv_spmi_config *cfg,
-+				       unsigned long clk_freq, u32 *ctrl_reg)
-+{
-+	u32 max_scl = cfg->max_scl_freq ?: SMARTDV_SPMI_MAX_SCL_FREQ;
-+	u32 prescaler = 0;
-+
-+	if (max_scl < SMARTDV_SPMI_MIN_SCL_FREQ || max_scl > SMARTDV_SPMI_MAX_SCL_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "max_scl_freq %u Hz out of range\n", max_scl);
-+
-+	if (clk_freq < SMARTDV_SPMI_MIN_SCL_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "i_clk rate %lu Hz below minimum SCL %lu Hz\n",
-+				     clk_freq, SMARTDV_SPMI_MIN_SCL_FREQ);
-+
-+	if (clk_freq > max_scl) {
-+		u64 div = DIV_ROUND_UP_ULL(clk_freq, 2U * max_scl);
-+
-+		if (div > FIELD_MAX(SPMI_CONTROL_PRESCALER_MASK))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "i_clk rate %lu Hz too high for max SCL %u Hz\n",
-+					     clk_freq, max_scl);
-+		prescaler = div;
-+	}
-+
-+	*ctrl_reg = FIELD_PREP(SPMI_CONTROL_VERSION_MASK, cfg->spmi_version) |
-+		    FIELD_PREP(SPMI_CONTROL_PRESCALER_MASK, prescaler);
-+
-+	return 0;
-+}
-+
-+static void smartdv_spmi_pr_info(struct smartdv_spmi *sdrv, unsigned long clk_freq)
-+{
-+	u32 prescaler = FIELD_GET(SPMI_CONTROL_PRESCALER_MASK, sdrv->ctrl_reg);
-+
-+	dev_dbg(sdrv->dev, "clk %lu kHz, scl %lu kHz (ctrl_reg: %#x)\n",
-+		clk_freq / HZ_PER_KHZ,
-+		clk_freq / ((prescaler ? prescaler * 2UL : 1UL) * HZ_PER_KHZ),
-+		sdrv->ctrl_reg);
-+}
-+
-+static int smartdv_spmi_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	const struct smartdv_spmi_config *cfg;
-+	struct smartdv_spmi *sdrv;
-+	struct spmi_controller *ctrl;
-+	unsigned long clk_freq;
-+	int ret;
-+
-+	cfg = device_get_match_data(dev);
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	ctrl = devm_spmi_controller_alloc(dev, sizeof(*sdrv));
-+	if (IS_ERR(ctrl))
-+		return PTR_ERR(ctrl);
-+
-+	sdrv = spmi_controller_get_drvdata(ctrl);
-+	sdrv->dev = dev;
-+
-+	sdrv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(sdrv->base))
-+		return PTR_ERR(sdrv->base);
-+
-+	ret = smartdv_spmi_init_clk_reset(dev, &clk_freq);
-+	if (ret)
-+		return ret;
-+
-+	ret = smartdv_spmi_build_ctrl_reg(dev, cfg, clk_freq, &sdrv->ctrl_reg);
-+	if (ret)
-+		return ret;
-+
-+	/* Clear any stale command/error interrupt status bits */
-+	smartdv_spmi_writel(sdrv, IRQ_STATUS, SPMI_CLEAR_IRQ_MASK);
-+
-+	spin_lock_init(&sdrv->lock);
-+
-+	/* Callbacks */
-+	ctrl->cmd = smartdv_spmi_cmd;
-+	ctrl->read_cmd = smartdv_spmi_read_cmd;
-+	ctrl->write_cmd = smartdv_spmi_write_cmd;
-+
-+	ret = devm_spmi_controller_add(dev, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "spmi_controller_add failed\n");
-+
-+	smartdv_spmi_pr_info(sdrv, clk_freq);
-+
-+	return 0;
-+}
-+
-+static const struct smartdv_spmi_config google_lga_spmi_cfg = {
-+	.spmi_version = SPMI_CONTROL_VERSION_2_0,
-+	.max_scl_freq = 2400 * HZ_PER_KHZ,
-+};
-+
-+static const struct of_device_id smartdv_spmi_of_match[] = {
-+	{ .compatible = "google,lga-spmi", .data = &google_lga_spmi_cfg },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, smartdv_spmi_of_match);
-+
-+static struct platform_driver smartdv_spmi_platform_driver = {
-+	.probe = smartdv_spmi_probe,
-+	.driver = {
-+		.name = "smartdv-spmi",
-+		.of_match_table = smartdv_spmi_of_match,
-+	},
-+};
-+
-+module_platform_driver(smartdv_spmi_platform_driver);
-+
-+MODULE_AUTHOR("Vamshi Gajjela <vamshigajjela@google.com>");
-+MODULE_DESCRIPTION("SmartDV Technologies SPMI controller driver");
-+MODULE_LICENSE("GPL");
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Konrad
