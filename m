@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446721;
-	b=t/QMLWtwUWTelCbrT6CvpVuM2TEERAWBSsxKPesRsiKz6pdGXrQK4wSMbxJN8jiSM/hV
-	 gTeDobA3M1nj3xbJA1zss2t/T+UQ34aRb/IAFDQuI18Rfeg7LqIZGj5dD74ilwvrHAbgZ
-	 z3juUHdpWl+8rdUcnEzmwp/4zmTIPSOICVSmjYYr9oIzMF9aZCM2E3VbGCJ3mYetIuQZH
-	 NH5yaF9lJkVsq3AEybtV8lS5IE/+03b+8ZYYgnY5+aI5Y6j2Q0zQs8hPkdoAF2HNY5njX
-	 pQgaTjZw9p0xDZ8ekpSF4METZP6pvtiXJBQINdEolzZX9HUbR9ynMMRhrZkdMKBmtag==
+	t=1797446966;
+	b=pCaqhJZ2eUZGlhg8ZdPIZb+7KbDNlVSanDipGP/aHAu3H3NDu0SIcH0OIe/B8Dlh/Dfy
+	 uX+DlHhCKa4z4UF0PipwqYQY1SV8EfPl97VBRdmfKHAHJc9tHi6QKHNyHGgmqgR5ORl2T
+	 QnIR55WqG/MSUDJDov4QeB+0L3KcFX0Z6HukxSqDfwb16RNOjgr7szDyoSr+2qtMgZ1A+
+	 hz9LWVZ1EoCCoY4AWXYLZpUSGtZ2JLwHqsyM7bONHicZFMXYuHJRBdQUGB/gbpL/l+DCl
+	 YcCW6yJcKRMKUQs7uDGKxbifUSQbLYSUKjBIb3fxHYva204IZKiKcWLupFYw596SMIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446721;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YX4b32AjoZn0OvXQlKu8rRoACnohNU9QiNTpBbeYNnQ=;
-	b=1Tz73okFba20w1uoFIVtV3ihKqK/H0sr9fiqUd6ATIBhwmxAYU2qWTKcGpRpy4U2qFJ1
-	 f96DnaHnNzIGo67HmFx506COsVcUEv/y76iE16yVfSNb55KS1l9psn0syyWa8y9J2W7Sw
-	 Q5H3ghIfXi79Y/1pGL/45kjvPkm9MdLGuKGy76rDpVJc9ycXN1mc1WjF0cjt96xZS9ZYu
-	 GhtamQr9hU6MBUbAPPdD2C2ZQnNBDg53sxeKB2uBCsDGXqqmJORuvtEEqdTGi1Tkw6LvN
-	 iqCbcvSLlQ4reNw7fhC1PTVHMAQgNmLFIrloqwjZU6egCErH4ZNmJLZ+U0SpASSaTPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446966;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DSEj1Uu/XhSl2Iyel2BJf0qhFijvwoaKKFiIDPlL1bk=;
+	b=QC7BEMefpkDyif6H5x0tO3bQMOc1rKQhu+OHHQNz+ODYJmkUT3dDzjQiX00Mi38QWPpE
+	 bvbHQrtYWaR6KpCFna2wMQX9JJOJQk0jX0LtrkM2EgY9fxCrgD10HieoCvXG0ATiud8Rz
+	 7VfqwHVCPPWMODT9eNl3rRcHLNdT1KXzyz7Fx7F/o2MOxx7YTYWEls+IiCMpoeTq7KdTh
+	 f+yIUkYglmfUCY2GA1lqdgtMzkkwFeMCYRuLRsnnm7XVlwts37M4bVSydAuTbIPa2BwRW
+	 s/zUbybRr65aQdUY/pFFbKHzZOBOwIKNhAVfwX8y7qcR8SA7SmjSwszr+Ewf4nmidTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiVJNl+Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lrNyEy/a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50A9606A31D;
-	Wed, 16 Dec 2026 18:45:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CE8606A31D;
+	Wed, 16 Dec 2026 18:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiVJNl+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6B21F00936;
-	Wed, 16 Dec 2026 18:45:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrNyEy/a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2143B1F00936;
+	Wed, 16 Dec 2026 18:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797446721;
-	bh=YX4b32AjoZn0OvXQlKu8rRoACnohNU9QiNTpBbeYNnQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MiVJNl+Qh1A+2EY/QZcX5zQQIF4PNtwpTn6iFkSZ5HfQVtiW9o4+KteUDTa9S39v9
-	 orWcLrBW1KRBFYlaw47w7psds4quHgexJYjo713R7t3svLPDQrYAGPUJRVKLXkMArc
-	 y++pN4r699uITF2Yn5Qhw+SybQTRVYEt71XkoNjTkNLis/ja8o2OlQgtvxT1r3/zk6
-	 YPGNOKUTTOmCy2DCyEEnpDGEjLpalfIwl1XBrSWNOdX7x3ceOuTrzMpAEiVwPjuwWD
-	 taNspmvvuo8G/AhcV/mPWVBBFPee0RAJx0CXORxnLtmArx4JwH5Owe7n8f34qQJM2E
-	 IjoJmYrRE2riw==
-Subject:
- Re: [PATCH net-next v4 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-From: netdev-bot+sashiko@kernel.org
-To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hjf3108@gmail.com, william.zhang@broadcom.com,
- anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl,
- linux@armlinux.org.uk, bcm-kernel-feedback-list@broadcom.com,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 18:45:19 +0000
-Message-ID: <179744671951.3136.14138641871457980357@kernel.org>
-In-Reply-To: <20261213104515.2030408-2-wafgo01@gmail.com>
-References: <20261213104515.2030408-2-wafgo01@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797446966;
+	bh=DSEj1Uu/XhSl2Iyel2BJf0qhFijvwoaKKFiIDPlL1bk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lrNyEy/a8rNgLDuKlWcDKPqZayzSxDeaVdkmeXW4IxS1vGBCTIXN3m6Xphd6v8x4u
+	 jcgP/3yKYnFrr7yjoHMO7KRsyOT/kMMQnZ3kD6fX19x7mWICm9+qrlKlPzEn9V/MHA
+	 LPvGNEzkLPUedwR56V9TRgiIEv2sD4nUtThueGk6WmMZVt6AJ7UMJ2fx02vsZ6JAgB
+	 28igP8/KFhkhiOzWcc0ByKRJbWImazR/MR9YYY2unDtAvrV+1js+VZkiWCQiHvWt1Z
+	 lnGaeWFspPWW4kVCUHml5kqChlZRKhtmiAlZt6hr4HlMfomeXjal0EOF2iGih7k/zW
+	 jEzzIWzbJJLjA==
+Date: Wed, 16 Dec 2026 18:49:21 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H
+ support
+Message-ID: <20261216-district-excavate-a2095f481c47@spud>
+References: <20261216113109.5510-4-wsa+renesas@sang-engineering.com>
+ <20261216113109.5510-5-wsa+renesas@sang-engineering.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,85 +64,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="YR/70E4YvVQJbAgm"
+Content-Disposition: inline
+In-Reply-To: <20261216113109.5510-5-wsa+renesas@sang-engineering.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+--YR/70E4YvVQJbAgm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Low priority / nit picks for your consideration:
-
-- [Low] The new binding
-  Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml…
-
---
-
-dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-
-This adds a new binding for the SYSTEMPORT Ethernet controller in the
-BCM47622 SoC, which is also used in BCM6755. The block uses the same UniMAC
-as brcm,systemport, but its DMA engine is different, so the binding is
-separate from brcm,systemport.
-
-> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-> new file mode 100644
-> index 0000000000000..e42f324454502
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
-
-[ ... ]
-
-> +description:
-> +  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
-> +  variant of BCM47622 with the same block and uses the same compatible.
-> +  Not compatible with brcm,systemport, the DMA engine is different.
+On Wed, Dec 16, 2026 at 12:31:11PM +0100, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family. This instance
+> utilizes 2 resets, but only 1 interrupt and clock.
+>=20
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> ---
+>  .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 27 +++++++++++++++++++
+>  1 file changed, 27 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3=
+-wwdt.yaml b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-w=
+wdt.yaml
+> index ffafe9a6d3f5..8f0faec932e2 100644
+> --- a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.y=
+aml
+> +++ b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.y=
+aml
+> @@ -26,25 +26,34 @@ properties:
+>                - renesas,r8a779h0-wwdt  # R-Car V4M
+>            - const: renesas,rcar-gen4-wwdt
+> =20
+> +      - items:
+> +          - enum:
+> +              - renesas,r8a78000-wwdt  # R-Car X5H
+> +          - const: renesas,rcar-gen5-wwdt
 > +
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
+>    reg:
+>      maxItems: 1
+> =20
+>    interrupts:
+> +    minItems: 1
+>      items:
+>        - description: Pretimeout, 75% of overflow reached
+>        - description: Error occurred
+> =20
+>    interrupt-names:
+> +    minItems: 1
+>      items:
+>        - const: pretimeout
+>        - const: error
+> =20
+>    clocks:
+> +    minItems: 1
+>      items:
+>        - description: Counting clock
+>        - description: Bus clock
+> =20
+>    clock-names:
+> +    minItems: 1
+>      items:
+>        - const: cnt
+>        - const: bus
+> @@ -83,6 +92,7 @@ allOf:
+>              enum:
+>                - renesas,r8a779a0-wwdt
+>                - renesas,r8a779f0-wwdt
+> +              - renesas,rcar-gen5-wwdt
+>      then:
+>        properties:
+>          resets:
+> @@ -90,6 +100,23 @@ allOf:
+>          reset-names:
+>            minItems: 2
+> =20
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - renesas,rcar-gen5-wwdt
+> +    then:
+> +      properties:
+> +        interrupts:
+> +          maxItems: 1
+> +        interrupt-names:
+> +          maxItems: 1
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names:
+> +          maxItems: 1
+
+else:
+ properties:
+  interrupts:
+    minItems: 2
+etc etc etc for the other things you've lowered the minimum for.
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
 > +
-> +properties:
-> +  compatible:
-> +    const: brcm,bcm47622-systemport
+>  additionalProperties: false
+> =20
+>  examples:
+> --=20
+> 2.53.0
+>=20
 
-[Severity: Low]
-Should BCM6755 get its own SoC-specific compatible with a fallback to
-brcm,bcm47622-systemport, rather than using the BCM47622 string directly?
+--YR/70E4YvVQJbAgm
+Content-Type: application/pgp-signature; name=signature.asc
 
-Documentation/devicetree/bindings/writing-bindings.rst says:
+-----BEGIN PGP SIGNATURE-----
 
-  - DO use a SoC-specific compatible for all SoC devices, followed by a
-    fallback if appropriate. SoC-specific compatibles are also preferred for
-    the fallbacks.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLdMQAKCRB4tDGHoIJi
+0hZ2AQDetiVwKu8S+6MvMcUEpt6tD5IOknaNnbXZW4lg6NRgiwD/YVS+Y6JHVkKS
+ZUiFahsggSlMx+ZA2d8KVdupAls4OgI=
+=xKJf
+-----END PGP SIGNATURE-----
 
-Because compatible is a single const, the schema rejects this form:
-
-  compatible = "brcm,bcm6755-systemport", "brcm,bcm47622-systemport";
-
-That means a valid BCM6755 DTB can only carry the BCM47622 string. The
-driver's of_match table also lists only "brcm,bcm47622-systemport", so it
-cannot tell the two SoCs apart.
-
-If a BCM6755-only erratum or integration difference turns up later, there
-would be no compatible to attach a quirk to in DTBs that have already
-shipped.
-
-The description itself calls BCM6755 a variant. The top-level family
-binding, arm/bcm/brcm,bcmbca.yaml, already uses the fallback pattern for
-variants: brcm,bcm4906 and brcm,bcm49408 each fall back to brcm,bcm4908.
-
-Could something like this work instead?
-
-  compatible:
-    oneOf:
-      - const: brcm,bcm47622-systemport
-      - items:
-          - const: brcm,bcm6755-systemport
-          - const: brcm,bcm47622-systemport
-
-No BCM6755 DT is in the tree yet, so this could be added now without an ABI
-change. If the two parts really are the same die and the exception is
-intended, could the commit message say so?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213104515.2030408-1-wafgo01%40gmail.com
+--YR/70E4YvVQJbAgm--
