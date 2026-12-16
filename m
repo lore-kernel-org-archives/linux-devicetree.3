@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399789;
-	b=FHh9fY/6VGSJUP1Ae8Dqfi0fG3HC6MN9yPPvgFhct4XWheBcu1vXcd20wUqbRlkBHuTb
-	 14osd/mbka2WuqngAKQ8xCP5bu6jpdlLLVqNr5oC2IsU76rmOKCoQuZrXbY07o9oDHkqY
-	 b2Ak058bOgNYIrnXdHChKGL8YTdcghIIdWeAJHo7iniX3aIAQXPiX7zx2kBdxRHxqbIEx
-	 saUWoiXdSMFwN1j/gN+UoxKP6JSe6pzuOPFXJsSojBiaMPR1z1da89T7rW6yfn2/ayujy
-	 8/trJOioKEnDhUj3bHd4zzP6lf3w8NfG2M0MQr20SZbZKs906Kx0lq5sUukcx9gHPsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399789;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dtcUfnhP6SZg68aIdQj/e/aCYfg2aGb0F161dl6cwPE=;
-	b=KFjU+yKEHcSNCHkYMnuLACJBFyqbIw53rz6dUydoXyX68aCmms5QgeAC3HbnYN7ZwSgN
-	 EX+Z3rlXqoMJeHG7udljHOR5VGaIr93AiD1QOARaLk/YkX9PhgMI8tY5HfTjafBkzTZkA
-	 YAe+0DbmlowRbIsFwuz8oYqtez/yC6sT/XJkai9HxsAb8UUwZgoGLqnCYVnbX3/if4de4
-	 CRkTlrqI5hf/X6f5JFd1yhyJiJ0qy+5G369t3WLpCXZ439DT7tayf5yMK2W8lwEwT81qW
-	 FLxVYKRQ8QnygjxBCW5TvvyFk47/2Jvk+XM0kbtolLGbtQq0PSzbznD+ZN+W58af0uw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WBKDWdbH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=evNj1hoQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797400134;
+	b=ZcTD7Q/1bca5rGh+P1DO9E0FAFwurStDmPldb1oXJIgZ9UAtlUlu7ONS4K46181rmKGO
+	 ZuQOx+pokvNV9gWcb5YcdeRF2xVJZWZ406zfZwHoDIr7Anr/RJq07lq51DXSzYS5fXBy6
+	 YJoip7N3kEu7DNLRwscehwIEnsZfNJEVzMx8K3PC+A0tKYpIpZQvsZAnbaCCjxOKCwBCU
+	 Zgzr8ocvlHlulA+dmgZI8V0ppeQongPQUag2ZLsaS5dlRr/8F1V+rx6szkqT0lpPMJLM7
+	 ZSXWgR88y2ySBs2YhnTytruiYlZKPfNxZGSyj23lYPKNncw9nxfo3DUvhinDLK1Q5vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400134;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
+	b=jaQuZINf1kBIeNXsLvoG6PsrQCNZ1NpyynyR93y3NAAbhfq4v+M2tMAg98HYcg4DISP+
+	 /YzR7tWhBa7yiEQFg+th+KpI6HeOhYyBD1x55/Zz9VcdaagBkG9zLNp4CiCFv3yMSoAbf
+	 5wDlH+wmygaCqvjqgJ6fGXo+8E9TDxX8IkSxoihQLJxQU1qffvP2V9fLnWdiOfnqKUaZ/
+	 1vL4yvwFWwLyirlFu18sWfzFm46RQXEFcsq3l8IMSL6CuER5WNi69LV4roG6ejV+b9szJ
+	 8iinkBOriLWf1D6Ey9mtHxPqHxh5rOU3KRPYbHcyR/izsa/FpUx0x7MlPVJZ0Taofjw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2116.outbound.protection.partner.outlook.cn [139.219.17.116])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D27F606A680
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:43:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D27F606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WBKDWdbH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=evNj1hoQ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bDRF2147776
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:43:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dtcUfnhP6SZg68aIdQj/e/aCYfg2aGb0F161dl6cwPE=; b=WBKDWdbH18IutWXt
-	igRAflwrY+QPdemtrWmcxZontYbdbYtCuxqNijFCjxQc5uRuq6PbCVJdoo3GYtDf
-	mnspIMzKYwjkFpLAp6I46s+KBdZFxQVRpXVS2u2jO+icw4Oep04Crc6VKplFaFT4
-	tjDOMYn0PAeKI0AW6LKtoQ+q/D59GNqpBia9ywU1FW0T8yeto/pTtJP7jknUPEXE
-	b1jcQFYjjTFbh3r4w+qTAPIcR1xfy8fhsxsiGpsUcfXJqFTc5R4BHiezp/sSPWzj
-	yFk0o4KoLBaCP9AcPK5x29UQ9U6Nm05z6oum1DkzTnVKaRv7ApFncb+mfzLCov/9
-	Y0jqIA==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7s3vx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:43:08 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0558afebeso1918133b3a.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 21:43:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797399787; x=1798004587; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dtcUfnhP6SZg68aIdQj/e/aCYfg2aGb0F161dl6cwPE=;
-        b=evNj1hoQ1rwmtYEMKid2YkYBSUwSxRNs2gJpT4FPpCJEwZY12BlM9w7cJUV2rjHMP+
-         legfb8o44rLMPQmfnThEGNELPTpi/gZaMrWWbnQ5PxNRjQI+dlB71sqRw6cgv0jyOkmd
-         jFa1fyQaP5a1t4qYVKZXQGU3biTDgKu9xGn8eNP24oUHPtPVRBITp7CquPjhV5OX9Qoi
-         cA7vtaVP6aeQmWAGu3YxP63bzeZb4sGelwV0b2/Dwg+R4tW8hWL1WA75GfDsVf6bAjYY
-         gk427PC1oa1xMygvIow+u2K9LIIIk3KDuLZIlq48mLU5QrjZrzrKfXsYwPxI3opZxBVu
-         B9nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399787; x=1798004587;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dtcUfnhP6SZg68aIdQj/e/aCYfg2aGb0F161dl6cwPE=;
-        b=difHIlvs7YruucE/SllDwScCXPWg9Mvz+/DoWEYV4yYRXpiR36YtpN5KhG0FJZABRw
-         H+lZ+s0vO9ZldaLWh89VShcZrj1SOKKLtWi+ZN470rkL36LafuBW68p11T4iDT7BaYM4
-         YQMIBFYgr5t3IIanmVrqpX9++2G2SvuGNPoPfCXcROa53vl7Hbv7M8YqLM1SwMV+IpKg
-         qmvudAZ9ksf8cyhhULh9kTFsDW/nr6ykBgaHR2NzEN6TQZqAOlod28YcSqc/deoji1at
-         sKITrc+anIxLas1h5goU+4Rl/LFgPevK5AkMZBViUnkb8+Dq3CBDLer82Af45AqirCiw
-         V+ew==
-X-Gm-Message-State: AB4q+uEKKtHkVJMChgwa5/s3GbtHcGvoiVUOwGCQDFwDdNoBv2qucRam
-	TpebvRQVP/P0I8o+K2X4Jn0/XJw3hjyH2cUioT6MARHGp1VsVFZqP9rVlQy7FQ5CbuemzCaoak1
-	48P8AjopVcRH3YxLuS/M/mkDuWIg8k1O1yKrOspqlQMwWdN9SpMQ2/MByLkWUvZKA
-X-Gm-Gg: AZFdTZcLHeqKHoz0d0i7JDmPYNXvDxFvn4/tslbqbHXbWC1nVA2P3yYkZLoMjvfcPIY
-	frG1O+Pc66Flz9EyeVmt200sp1RwtE0fLeh43h8R4y9dW5Gwi16Qf1O/H9BjLiIWyerG4Qx50q5
-	0oNKxBRYgHCzJiz0Yxn8Ur7763b8Tzu2qdjb1IOv85ZcbUdjYZ4bUr8jnhVfmpeVSBbevlUqcsa
-	ZaEngNaFUC32wQVN/MLxMmrkBQfF4YBUxCR/g0usM4j9ULClNYS5JTTn6Cc9SH4aza6Wv3QUZNt
-	ZZhk0PDv5o/ZOPFl7oz4IjMjzKTesNXeMnKojisfhWFzL0uaBTHzp7TKfVA4xXV51FFOA+ATw63
-	CKjItQu0FicxPTH1454cnAJdm4SVtC+B/NBmOOIEdJhE7Gugbvv0BlHuQAdIn6fTsnwj0p9iDPs
-	8+YJabcA8OqGcGqY4Q
-X-Received: by 2002:a05:6a00:9aa:b0:8e2:8677:306d with SMTP id d2e1a72fcca58-8f0a2b63d92mr1155551b3a.31.1797399787342;
-        Tue, 15 Dec 2026 21:43:07 -0800 (PST)
-X-Received: by 2002:a05:6a00:9aa:b0:8e2:8677:306d with SMTP id d2e1a72fcca58-8f0a2b63d92mr1155526b3a.31.1797399786837;
-        Tue, 15 Dec 2026 21:43:06 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1aede0sm3924415b3a.35.2026.12.15.21.43.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:43:06 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 13:42:46 +0800
-Subject: [PATCH v7 3/3] MAINTAINERS: add entry for Qualcomm EUI-48 MAC
- address nvmem layout driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFB6606A339;
+	Wed, 16 Dec 2026 05:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CFB6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=IFVWJtaGLd8WftLH3BrjD8YQQtH4AmXzlUhONxFptFx3HTVYTXP48ViRTTsR77GjmCVDswu0O7S/CkjoqmYWivfS+UkyzaCd+edn1OdWVWWXcOKnbwH+PogyRWXwnlqiHV/6VT5i0SzJAZvtI5EPqcfduWbKyDDZ8xjCHbQ/2TrH4xnExOrR+80OE7u07VRHWrxGVNRTb/rcOxaWjtlruCZu2e41p60NzDzf0weNrPkT0Mr0ArcVvlLNFIFW/f639G24IOCOWoor9sXy/A+HQFahFZPBP++0w+Mxk7n6lCXj7Du6R+/0HSvGngkmtFLPr4evNK980OAibjOMLj+N/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OWwdtDwIcdgDAs6AVkVZDgs/ASru/dEiStOR8QH3htw=;
+ b=jRF4xkWSpxo5sJZ37/PeyKTwf5XlQ9SIqC5Leq3TmPWAhU53efylxJrV4F2F89y29+dXGKpQ4ld1RXesqAjm2ff7y8E63fG/mqfLIvwll1DT8EQ5bERSr9wJRWcnvUpQ/+68XgYc33eyPuSBf+lhVobIC1ZJQJilj5IOfWBYI92s/n9Gt0NAKK5LXMusgNa/Sq7FBdqJ642VCPqGBdrJyXJcU6vw1e0gUhfxsCxwcSwdTlGd4TjR9L5X+5nU/N9jHIJh09wPjVVIcSeRbXbj/jSe5TMzuAB0cdzPp+iXggUOY1St0kWc41OZhw+9JoSXWfj2nS5J7FrZ2tNi3jOZ1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 05:48:39 +0000
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ ([fe80::c362:8d6f:de71:524d]) by
+ BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
+ with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:39 +0000
+From: Mason Huo <mason.huo@starfivetech.com>
+To: Lee Jones <lee@kernel.org>,
+	Corey Minyard <corey@minyard.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	openipmi-developer@lists.sourceforge.net,
+	Mason Huo <mason.huo@starfivetech.com>
+Subject: [PATCH v3 2/3] mfd: Add StarFive JHB100 SuperIO driver
+Date: Wed, 16 Dec 2026 13:48:28 +0800
+Message-ID: <20261216054829.2287291-3-mason.huo@starfivetech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
+References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,81 +93,309 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-nvmem-byte-mask-for-split-macaddr-v7-3-4dfa1b4e15d3@oss.qualcomm.com>
-References: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
-In-Reply-To: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>,
-        loic.poulain@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        mohd.anwar@oss.qualcomm.com
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797399772; l=928;
- i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=/+JvHM6Wl8EeXm8roM3gQ/YnlkfwDbKHSPCteerji04=;
- b=26wI4eZ3lqReEIlBaL1UWeriHW+icTCvjQDiGMjaTinHVPLQBCJWF6iie8B1CxhJ78roQF1xU
- T0lzDbTzGtPA2VmStbbJTk/cSmfqy4f7SjkeU07G/JzpoLBOoXl1F+L
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMiBTYWx0ZWRfXxMBU0tG+3Dpu
- lt8OBm8oL11ktqnHaMSiFOYp1aSVGz/XEUFAV/t4+Gk0az8MN2jZO6W9f7jhAcAT6mHnhulg+Ad
- QB/IfHG9nvUuJ5PGiRCJmf8l3MgQbpJJe/FF0gocAHqAV42H341lwUw0lecH6t9ozbfwO1wQwqb
- ZoJd7A66h1FFOrRIoyItRSSrx1zIP9GG0S3PNhl42X0aV9Iow8NmFVa3EcA6sMCvT7Z3z7vJGr+
- wRAwhw+ybhTqMzLyBJFAx11L1A4eaHYO3yphsXUS/kv3Xg08cc66clwqn8LtV/wkocvXiYinGou
- Vy2hdze/gNM/TvUgGlpSsP3sW+f/Sgy0Dvoh/cjoiTYcsB7MsJahnt4O/yeYnEJvtvrZz/WOPfL
- 05e3MocFymNeWxd3wJPErDOCqXFxJH90gu87lLaCxW8rUkDfwx+oLhenLOd0ChkGSm3H7y83nt7
- fbtnB6SBQMBNB7h4Phg==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2224ec cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=qCPC6I2CVHPiZw1uUvgA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMiBTYWx0ZWRfX6PRUBZqyQyo5
- DMv5ntZ+FwaWvbFZ6KmZCJ6zoJTorzoqyGO6fsgtXmpbZGEdGXaBzr4sxF1t9rTtn3cVioQHRWY
- rzfD29Yj1BkZIrR17FtL+Mc8xOJwA3E=
-X-Proofpoint-ORIG-GUID: M2ZzJg0_L2NuPxAo1nWooBbam7XDsm_V
-X-Proofpoint-GUID: M2ZzJg0_L2NuPxAo1nWooBbam7XDsm_V
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160022
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
+X-MS-Office365-Filtering-Correlation-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|260925021911599003|260925021311599003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261022075727099003|261102123227099003|260925022911599003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	X15hRDOg4a824n2HWy3/Cno1QIE1LN51eaPZh+uhy/ZaxJEaN7jwKWu0M8+PUUrrLqsSnTWX5+ubJe7igV2UG1izg8qCm6zcQI5cpMVyYaLV6DgTZkklnTv5US4Hvu9nZlxmgTgCWud2q4ANg6EtpmoPl9ok9dHBid7WquucAALIZJtOUwR2ZD34eopCBcUc+2aKIVcyl+T4PiUkvNcuFqBOWQT0wJGJVZf9L9ggiQjSi9I6w3rIfPvOjnedljVMd1UXmnthcE9EyxkbFVCQo++xXqZy2AmxSxJBbhrFwKwk9VvvRGWhQ3ngFIZRIxOsZaVkGR52vhOzqr797TjUMcL545j6szeWLUdI00GG8330bEQRJm2XlXi22iDZWNaSzsj4rn087GTuJy1CIpbuwuShox/PdjZIzhXb4L8zoGf3ISCMME9tqg4TZtdpkAmsFhBkCl0jWMLXIa90i5ekGb4h08yz62/RRbArZwmRGdax8XPxXwLoedRRLdyyz9urAYPHbVxFkGsdVZ7oM9WAuZYr1cZBYiCb1lb7vgMQcP5EjxqFJXVS/bmE7JCgMD4p
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(260925021911599003)(260925021311599003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261022075727099003)(261102123227099003)(260925022911599003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rpxec+Lcn2RYzLQz+XQ97J0ZV54HnTZ8pQVkKc0x0uQEW9x/uGEk3csLH+EK?=
+ =?us-ascii?Q?FJJYso+Km9HoiaY8+XEsBvQdFPpRxKYH7G4CQgyb58P1mfElO83IUK+a1lCJ?=
+ =?us-ascii?Q?jXs6W6l7vrx0DgSfUKtMmGsgK+ozqK8vtG2FJQvL9pGGI5nEw27AYMCCosvP?=
+ =?us-ascii?Q?G/o0GHkQP5WPq9BrLugtq+B/at82yHGSCdI3CC+MYP30oJBDQP+tlfgZBHQy?=
+ =?us-ascii?Q?u+gb0MEYoGqcbszz3YiuGpYXWs57Otyy9feOBmWHj7PvPsa812sqqz2MRgpN?=
+ =?us-ascii?Q?yp3NwRUOyeG1xmy+Aqf+t4GyN8WPHHDXdQEX2XUZEYC6v/TFlXTdZ+wocBrr?=
+ =?us-ascii?Q?grkTwe/EKCEFfHKs5YTai3KY5NcbRBBI3Egz/HxN/9ZoMW+w47wwsDmf3+HU?=
+ =?us-ascii?Q?6Q/Cl/X+jFttboIGqapx8ihwoIPPgr1AnKmbwBzhh77Y2sAMKjgJP2MpM9mF?=
+ =?us-ascii?Q?BEZS4hTu79QYsEDgtZ0x0+9VVqou+Mz1+4MlHVJpissPVbXZ74i2qkvD0W4X?=
+ =?us-ascii?Q?uBxQFm/UM+gvMRhq4062sv5tRmv4dbMcQBwX9pyQAItNRd7d+u+GieqyiwAf?=
+ =?us-ascii?Q?gRnNSY8IFRdbaEJ2EkHHL+vPa9pPcV1Is549Ntk1YDQO8HhQzMB1psp6pkkL?=
+ =?us-ascii?Q?z0k6sF1Sw7tGprqEwtKDm39f696eE1ryZBXvNcTCeENR+s3NL8HNO0y/kzkG?=
+ =?us-ascii?Q?+UYIESz+mBojzLjf1NmtgFuh7/roClmEORo5TvyiylfjdyhE2d41AjjJ8lsf?=
+ =?us-ascii?Q?BDg5GcA1aqMF8kpNvOjfCpI6wn+rEDQwtxLF+kRHaXPG00J/7YeKHBdblIWT?=
+ =?us-ascii?Q?iIHwC0lp8mNqCBczlgRMZS24QmJIsMx1/wiLwnMqmYz4CwUZtaeNFVNnvPFo?=
+ =?us-ascii?Q?0HqeaW66C6eRTCxHxniO+88U52oJ5CFVKwK3ATVNtnImNA+BbWA232YSwSLl?=
+ =?us-ascii?Q?WTGYgZTKRKVXfP2En6MJbR3rPNsFnz2jw2NiJmmfoXexEwBM/oJVWitnAuTT?=
+ =?us-ascii?Q?lKIHf/4stYFdBoGcx0n9uEL4M9EKiG4SwQMPLwRNDyorgkwvwxF27Ub2eoAK?=
+ =?us-ascii?Q?S35KR/yYWzorvwNfqypT/9B4RjcfpUFjChxI/1FKIuYGNr53ZbEopRwacWqm?=
+ =?us-ascii?Q?ZRUpMG5XXgZZ51qBQLJRjjtIsRwJDM/B5UlRKvJJM7QJizAquMTNuOHKOsMm?=
+ =?us-ascii?Q?nbEYLlV11MBNkNVyPDdXLCtA/iCOP9vEq4piA/5ThMmzwiqMYEWuk7uv3mFs?=
+ =?us-ascii?Q?NksL+UpU0tUfSpFHfdXN5HwavrOyRq3n4Q0ZmErchxcrQdg2O3BoWuT9qjik?=
+ =?us-ascii?Q?74Uxc8v+0enziV+qUAkB+pjE+XOsI8Wl3HJBndXl9fhfYvtjeFwvRPUh6Bqv?=
+ =?us-ascii?Q?IFkonpU/rCNVyAAdtgxgWXR4V7gpGoZWYwaCPjyNYHb3Vmty04f5bagEvfHp?=
+ =?us-ascii?Q?ZaOHbBqtvaz0QAJFH6N/FfgTGBDS2Blt5mSeQX3h8oDIT68WeduMIffB9gQO?=
+ =?us-ascii?Q?H05GtduMUfuqdEQeL402hBbKQIFGaZIPTrQALC6aCkr7PLIfXr2yVHgBb9Ml?=
+ =?us-ascii?Q?G262vphRZ3oePbRZPGSIwmrd9ib4b3QfXdajR0mzqW6DVJeJ6Bx21KqFm7vl?=
+ =?us-ascii?Q?lMmvHKKU1dSKZ7p4LxIoWNXo6iBXaO1bDHVZzYfCFbFJ4/IPfUj8d7ge5ect?=
+ =?us-ascii?Q?zehWFp2TNALmKXY2jJKptOBJ7lfJVf3m2jpXcuCgxDCNO5J0uiNPKBJyGd5S?=
+ =?us-ascii?Q?uZdYbHsJOUiWuEt61Dh0kXiXJ30xLgw=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 618f1f86-95a3-4380-9c23-08df5b383b86
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:38.6017
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Xr5q4gA9+14R2PWP8Q9TJAQzm0bWzhcy2HOhgNysbWj1+ca3KX7kvw7+ubPRlzZAKuPhfl1ILK9TFAxwXo0u1VDmK2tbj9VUP26vBC6YEL8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
 
-Add a MAINTAINERS entry for the new Qualcomm EUI-48 address nvmem layout
-driver and its DT binding.
+Add a driver for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
+It registers the functions of a block as MFD cells, for now the four
+IPMI KCS channels.
 
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Every instance of a function occupies a 0x100 byte register window of
+the block. Each cell gets its window as a memory resource, which its
+driver maps. The cells carry no interrupt resources, the driver of a
+function looks up its interrupts in the SIO node by name. The functions
+are described by a table, so adding the remaining ones only takes their
+cells and an entry each.
+
+The instances of a function in all SIO blocks are numbered
+consecutively, so the platform device id of a KCS cell is its channel
+number. The index of an SIO block follows from its address.
+
+Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
 ---
- MAINTAINERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+ MAINTAINERS                       |   6 ++
+ drivers/mfd/Kconfig               |  13 +++
+ drivers/mfd/Makefile              |   1 +
+ drivers/mfd/starfive-jhb100-sio.c | 166 ++++++++++++++++++++++++++++++
+ 4 files changed, 186 insertions(+)
+ create mode 100644 drivers/mfd/starfive-jhb100-sio.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index fe23913b1e43..f71b21a50762 100644
+index 67ed5e45b61d..53ee9b601dcb 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -23041,6 +23041,12 @@ F:	Documentation/devicetree/bindings/net/qcom,ethqos.yaml
- F:	Documentation/devicetree/bindings/net/qcom,sa8255p-ethqos.yaml
- F:	drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+@@ -26834,6 +26834,12 @@ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+ S:	Maintained
+ F:	drivers/soc/starfive/socinfo/jhb100-socinfo.c
  
-+QUALCOMM EUI-48 ADDRESS NVMEM LAYOUT DRIVER
-+M:	Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.yaml
-+F:	drivers/nvmem/layouts/qcom-eui48-addr.c
++STARFIVE JHB100 SUPERIO DRIVER
++M:	Mason Huo <mason.huo@starfivetech.com>
++S:	Supported
++F:	Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
++F:	drivers/mfd/starfive-jhb100-sio.c
 +
- QUALCOMM FASTRPC DRIVER
- M:	Srinivas Kandagatla <srini@kernel.org>
- R:	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-
+ STATIC BRANCH/CALL
+ M:	Peter Zijlstra <peterz@infradead.org>
+ M:	Josh Poimboeuf <jpoimboe@kernel.org>
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 0a2778052519..3ffa1c2ed81e 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1633,6 +1633,19 @@ config STMPE_SPI
+ 	  This is used to enable SPI interface of STMPE
+ endmenu
+ 
++config MFD_STARFIVE_JHB100_SIO
++	tristate "StarFive JHB100 SuperIO"
++	depends on ARCH_STARFIVE || COMPILE_TEST
++	select MFD_CORE
++	help
++	  Support for the SuperIO (SIO) blocks of the StarFive JHB100 BMC SoC.
++	  The host accesses them over the eSPI bus. This driver registers the
++	  functions of each block, e.g. the IPMI KCS channels, which are
++	  handled by their own drivers.
++
++	  This support is also available as a module. If so, the module
++	  will be called starfive-jhb100-sio.
++
+ config MFD_SUN6I_PRCM
+ 	bool "Allwinner A31/A23/A33 PRCM controller"
+ 	depends on ARCH_SUNXI || COMPILE_TEST
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index 72d3944b0ad8..d4a680fe0e51 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -267,6 +267,7 @@ obj-$(CONFIG_MFD_ALTERA_A10SR)	+= altera-a10sr.o
+ obj-$(CONFIG_MFD_ALTERA_SYSMGR) += altera-sysmgr.o
+ obj-$(CONFIG_MFD_STPMIC1)	+= stpmic1.o
+ obj-$(CONFIG_MFD_SUN4I_GPADC)	+= sun4i-gpadc.o
++obj-$(CONFIG_MFD_STARFIVE_JHB100_SIO)	+= starfive-jhb100-sio.o
+ 
+ obj-$(CONFIG_MFD_STM32_LPTIMER)	+= stm32-lptimer.o
+ obj-$(CONFIG_MFD_STM32_TIMERS) 	+= stm32-timers.o
+diff --git a/drivers/mfd/starfive-jhb100-sio.c b/drivers/mfd/starfive-jhb100-sio.c
+new file mode 100644
+index 000000000000..8c8be4a773ae
+--- /dev/null
++++ b/drivers/mfd/starfive-jhb100-sio.c
+@@ -0,0 +1,166 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * StarFive JHB100 SuperIO (SIO) driver
++ *
++ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ */
++
++#include <linux/array_size.h>
++#include <linux/err.h>
++#include <linux/ioport.h>
++#include <linux/mfd/core.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++
++#define JHB100_SIO_SIZE		0x1000
++
++/* Every instance of a function occupies a register window of this size */
++#define JHB100_SIO_FUNC_SIZE	0x100
++
++/*
++ * The cells only carry the register window of their instance. The interrupts
++ * are those of the SIO node, the driver of a function looks them up there by
++ * name: its own one, followed by the id of the cell if the block has more than
++ * one instance of the function, and "espi", the eSPI bus reset interrupt, which
++ * all functions of the block share.
++ */
++static const struct resource jhb100_sio_kcs0_resources[] = {
++	DEFINE_RES_MEM(0x200, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct resource jhb100_sio_kcs1_resources[] = {
++	DEFINE_RES_MEM(0x300, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct resource jhb100_sio_kcs2_resources[] = {
++	DEFINE_RES_MEM(0x400, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct resource jhb100_sio_kcs3_resources[] = {
++	DEFINE_RES_MEM(0x500, JHB100_SIO_FUNC_SIZE),
++};
++
++static const struct mfd_cell jhb100_sio_kcs_cells[] = {
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs0_resources, NULL, 0, 0),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs1_resources, NULL, 0, 1),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs2_resources, NULL, 0, 2),
++	MFD_CELL_BASIC("starfive-kcs-bmc", jhb100_sio_kcs3_resources, NULL, 0, 3),
++};
++
++/**
++ * struct jhb100_sio_func - a function of the SIO block
++ * @cells: MFD cells of the instances of the function in an SIO block
++ * @num_cells: number of entries in @cells
++ *
++ * The instances of a function in all SIO blocks are numbered consecutively,
++ * so the platform device id of a cell is the system wide instance number,
++ * e.g. the KCS channel number.
++ */
++struct jhb100_sio_func {
++	const struct mfd_cell *cells;
++	unsigned int num_cells;
++};
++
++/* Only the KCS channels are supported so far */
++static const struct jhb100_sio_func jhb100_sio_funcs[] = {
++	{ jhb100_sio_kcs_cells, ARRAY_SIZE(jhb100_sio_kcs_cells) },
++};
++
++/**
++ * struct jhb100_sio_soc_data - SoC specific description of the SIO blocks
++ * @bases: base addresses of the SIO blocks of the SoC
++ * @num_bases: number of entries in @bases
++ */
++struct jhb100_sio_soc_data {
++	const resource_size_t *bases;
++	unsigned int num_bases;
++};
++
++/*
++ * The index of an SIO block is not described in the devicetree, it follows
++ * from the address of the block.
++ */
++static int jhb100_sio_get_index(struct device *dev, resource_size_t start,
++				unsigned int *index)
++{
++	const struct jhb100_sio_soc_data *data;
++	unsigned int i;
++
++	data = device_get_match_data(dev);
++	if (!data)
++		return -ENODEV;
++
++	for (i = 0; i < data->num_bases; i++) {
++		if (data->bases[i] == start) {
++			*index = i;
++			return 0;
++		}
++	}
++
++	return -EINVAL;
++}
++
++static int jhb100_sio_probe(struct platform_device *pdev)
++{
++	const struct jhb100_sio_func *func;
++	struct device *dev = &pdev->dev;
++	unsigned int index, i;
++	struct resource *mem;
++	int rc;
++
++	/*
++	 * The registers are not mapped here, the driver of each function maps
++	 * the register window of its instance.
++	 */
++	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!mem || resource_size(mem) < JHB100_SIO_SIZE)
++		return dev_err_probe(dev, -EINVAL, "Invalid register window\n");
++
++	rc = jhb100_sio_get_index(dev, mem->start, &index);
++	if (rc)
++		return dev_err_probe(dev, rc, "Unknown SIO block %pR\n", mem);
++
++	for (i = 0; i < ARRAY_SIZE(jhb100_sio_funcs); i++) {
++		func = &jhb100_sio_funcs[i];
++
++		rc = devm_mfd_add_devices(dev, index * func->num_cells,
++					  func->cells, func->num_cells, mem, 0,
++					  NULL);
++		if (rc)
++			return dev_err_probe(dev, rc, "Failed to add %s devices\n",
++					     func->cells->name);
++	}
++
++	return 0;
++}
++
++static const resource_size_t jhb100_sio_bases[] = {
++	0x10582000,
++	0x10d82000,
++};
++
++static const struct jhb100_sio_soc_data jhb100_sio_soc_data = {
++	.bases = jhb100_sio_bases,
++	.num_bases = ARRAY_SIZE(jhb100_sio_bases),
++};
++
++static const struct of_device_id jhb100_sio_match[] = {
++	{ .compatible = "starfive,jhb100-sio", .data = &jhb100_sio_soc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, jhb100_sio_match);
++
++static struct platform_driver jhb100_sio_driver = {
++	.driver = {
++		.name = "starfive-jhb100-sio",
++		.of_match_table = jhb100_sio_match,
++		.suppress_bind_attrs = true,
++	},
++	.probe = jhb100_sio_probe,
++};
++module_platform_driver(jhb100_sio_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Mason Huo <mason.huo@starfivetech.com>");
++MODULE_DESCRIPTION("StarFive JHB100 SuperIO driver");
 -- 
-2.34.1
+2.50.1
 
