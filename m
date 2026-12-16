@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418303;
-	b=oSI1dZrT8iZS8uTmrbulkIr2rPqYeEJmsPUdZTj+RM2xR2gQRns7FNON9WUeRKhA1ovt
-	 BfL0+RXvzqmZnFM59inyMGyVbENQMV3655M7Yc2rhGaKn6Pf6B1u36oH+8lEOoIjrtwCG
-	 XKhqGQ0f9KzPAZBJeAoF5pHIh+dg/iEhiDxqN1g7N6gdkokeicwJKGvBigOW5RVCGof8W
-	 IxN7cyxhyTzJ8PORFqV1dYkKktjTDgoyuPGZS9gRAkgAaobP9AHy7VSNQL0uXJKKPEpZ9
-	 dJd1PbbYtGXReS+ySCPmZ/CFrDmtZn5JWuu0qaG7sRyJgxg/ngfEMKQ4eU6eqN5HSig==
+	t=1797418503;
+	b=e2c52LJRV+DsAPd1JGgQJqQjjDjxXeGYi/HvIwA0s3ENpx8LXWQIkSW+KZERM9MIt8D7
+	 jP03eoh4BoSFIS9H4vzqy6f8yLodxkJe/Ct0TwAjIZDFS8EX4Aj1Dea3+xrfrTqBJRguT
+	 vuniPbV9VGPla1W5PvR5l42KIzscOTFD1hgfOumHXVN0F3xiHv25X4S3oh/WIr41Jv1Lr
+	 yxvoh7ZdumUft7sKvqd3gOCUmSu8Ym+wByK16lKensr+LiLaEiQ0hb3i+uVC5KwDt/gJp
+	 HgstvZLi6djzPw99goI3L57oRH/2NzrEfBRxLZ7uGkDdAx6z9/zmzJYlXYYDVabgrkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418303;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6DMO+xy1fWgAJbFxMJ9j8qw4azJ5xJ339eJv07hdV1w=;
-	b=DeZ3tA9++7BzEAU1i+fNlw3oIJW8bG8L3NCGXCXzyyWjs8pHXWODHgQv3XK5fLp98092
-	 EhCcI6c1Q12bXrjemyJPtG2YMALhQVcMxXHe15eY6rUfC77HROGQ7lmXukDvgRMG78k64
-	 TRFLBUniIK8XIvSSvognllQfg8qy8b4tdJI55BssKlIVkuuBROXEUdBq/4l4ZoA1MkaT0
-	 D1s3c2eI7TMTY9knd2DKPGWJwBhxMyF5QlGFqKZTpvZ3AyrFq6cUPMuNhV8R3V9s0Y56w
-	 JvhuKBqytePzgGmsvc1n1WdpLqYZuXjwqG3GBwepHKqmK9yI0qhphzkeHHhiuMAo5XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418503;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
+	b=D2O4dfta+3RN5ASCPXaiqscL6LIMg4lWH5qzzhnTqHavSWFZU0pKQIPCDXlLiyiKspv2
+	 UkO18bOIsb1OBPxwukMZVnWzNCTiBk4H/XBaSp+O7h4AEF2UP1RcbPuatlunTp6I7yw+t
+	 aOS8ZPSYyR7d7iLMFvtt+YstoGsYNVTQUKkV3y9PyAT1Zzlg1USK/GR7PJv1EKFjMeNUV
+	 +SwRdC/fuubhq6TCwuF8V3dsZOJu/SfBQMlUC61PIN46QbAB0u+QwuEYrfSb4hnjwmmDC
+	 ekpaUrg7vC+D3+wprvXs4oN469Dm5LGcUBL/kr8hgFPjbJm825yteveXCjrrfDW0dOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bYYJUrM6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36BB606A32E
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E605606A685;
+	Wed, 16 Dec 2026 10:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bYYJUrM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F1C51F0156C;
-	Wed, 16 Dec 2026 10:51:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JNo0Y0Ur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8F71F01573;
+	Wed, 16 Dec 2026 10:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418303;
-	bh=6DMO+xy1fWgAJbFxMJ9j8qw4azJ5xJ339eJv07hdV1w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bYYJUrM6UYvQX37m+Bik6QqNxC40j9biwgi8HVcPc7Gir85OxEcGr2uml7Z4e/WPy
-	 DfIxjRlpgr71zJBHZriy2yH+fTMESs9UgiO4n0GK22j2FFpI6VYRuhFXV7d9C3H9d9
-	 upfu91U586nt2eElC/SQkH425iBItDPhruAHF9h15wqUMd2uqixLYoWy5OsWeK/oQI
-	 h0v7IPvtzWFVIm3awYSKFF3v8fJvxbJWH/4T/sp+CWJQtsJraYr1h9QrsfwvW+J9WV
-	 /yKgZzF0O2LubPkv4oyuyVebvaJHcict2kNVcV2xSbSiGQeGs5e9dUWKQeybX6ymr0
-	 x8Iu4wfkrcUcw==
-Message-ID: <sashiko-outbox-272802@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/5] dt-bindings: media: mediatek: Add MT8188 AIE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Justin Yeh" <justin.yeh@mediatek.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261216103924.1202381-2-justin.yeh@mediatek.com>
-References: <20261216103924.1202381-1-justin.yeh@mediatek.com>
- <20261216103924.1202381-2-justin.yeh@mediatek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797418503;
+	bh=GZXEdWgyb1L5oZA+NjBYRtMa9pWW1UaRKH6KtZUKucE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JNo0Y0UrbJbM9knuiQZloO43+EhQRNFGdOgZoqn3Oa+O29omMFFXCEsZG8AyKKh7+
+	 Qnvi3KSQIQ8W1MrQmL0TRGl7qWs81vPNeD0l5B2KXVNVzd5bhDNtsINLlPwIuAxniI
+	 tt4LqaBkBG20oIu+oI9sfxo5gd0qc5Es+pUX/hBWcL2ZRm1VWLiiP2DhxECq5b8xRX
+	 ylhuNneJmsGJWbgVRMXlBkmA+GEDBfKtqP0ZC2bogaUmsmW25bq68ANuVLWdLZg/OZ
+	 S759AapV47bjv575NyRn9oe7zZ5aXuW18FkNzXFzYZFYbUqt6D780BwHtqC6QfuPHf
+	 murIH7cPn5zTg==
+Date: Wed, 16 Dec 2026 11:54:59 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
+	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
+Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
+Message-ID: <ayJp7_LHLQteHGid@houat>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,97 +66,220 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:51:42 +0000
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="lyhi4uzv6323eynb"
+Content-Disposition: inline
+In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: mediatek,mt8188-aie: iommus omitted from
-  required and examples
-- [Medium] dt-bindings: mediatek,mt8188-aie: LARB 12 clock misplaced in
-  AIE binding
-- [Low] dt-bindings: mediatek,mt8188-aie: obsolete mediatek,larb
-  property added
---
 
-commit 0d8102d9d942084c90f1c8b50eeebd639c2b261d
-Author: Justin Yeh <justin.yeh@mediatek.com>
+--lyhi4uzv6323eynb
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
+MIME-Version: 1.0
 
-dt-bindings: media: mediatek: Add MT8188 AIE
-
-This commit adds the Device Tree binding schema for the MediaTek MT8188
-AI Engine (AIE) face detection accelerator.
-
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.=
-yaml b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
+On Wed, Dec 16, 2026 at 09:44:22AM +0100, Albert Esteve wrote:
+> Add a Rust abstraction for `struct drm_edid`, the kernel's
+> wrapper around an EDID data blob.
+>=20
+> The `Edid` owns the underlying `struct drm_edid` and releases it
+> via `drm_edid_free()` in `Drop`. Reading EDID data is supported
+> over an I2C DDC adapter (`read_ddc()`), and through a custom
+> transport implementing `EdidReadBlocks` trait (`read_custom()`).
+> Additionally, `I2cAdapter::as_raw()` is made to `pub(create)` so
+> it can be passed to the C side.
+>=20
+> This abstraction is needed by the DRM bridge abstractions added
+> in the following patches.
+>=20
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
+> ---
+>  rust/bindings/bindings_helper.h |  1 +
+>  rust/kernel/drm/edid.rs         | 96 +++++++++++++++++++++++++++++++++++=
+++++++
+>  rust/kernel/drm/mod.rs          |  1 +
+>  rust/kernel/i2c.rs              |  2 +-
+>  4 files changed, 99 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_hel=
+per.h
+> index 82e0806059bc..6e3a3044b909 100644
+> --- a/rust/bindings/bindings_helper.h
+> +++ b/rust/bindings/bindings_helper.h
+> @@ -33,6 +33,7 @@
+>  #include <drm/drm_connector.h>
+>  #include <drm/drm_device.h>
+>  #include <drm/drm_drv.h>
+> +#include <drm/drm_edid.h>
+>  #include <drm/drm_encoder.h>
+>  #include <drm/drm_file.h>
+>  #include <drm/drm_gem.h>
+> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
 > new file mode 100644
-> index 0000000000000..5ed08077e194a
+> index 000000000000..d536f9d6a504
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/mediatek,mt8188-aie.yaml
-
-[ ... ]
-
-> +  clocks:
-> +    items:
-> +      - description: clock for imgsys main ipe
-> +      - description: clock for ipe fdvt
-> +      - description: clock for ipe smi larb12
-> +      - description: clock for ipe top
+> +++ b/rust/kernel/drm/edid.rs
+> @@ -0,0 +1,96 @@
+> +// SPDX-License-Identifier: GPL-2.0
 > +
-> +  clock-names:
-> +    items:
-> +      - const: img-ipe
-> +      - const: ipe-fdvt
-> +      - const: ipe-smi-larb12
-> +      - const: ipe-top
-
-[Severity: Medium]
-Should the SMI LARB 12 clock gate (CLK_IPE_SMI_LARB12 / ipe-smi-larb12)
-be removed from the AIE binding?
-
-CLK_IPE_SMI_LARB12 clocks the shared SMI LARB 12 block rather than AIE
-itself, and ipe-smi-larb12 bakes the MT8188-specific LARB index into the
-DT ABI.  On MediaTek SoCs, LARB clocks belong on the independent
-mediatek,mt8188-smi-larb node alongside its power domain and resets.
-
-Once AIE declares its LARB 12 ports via iommus, mtk_iommu creates a
-runtime PM device link to larb12 so mtk-smi manages its clocks and
-clamp/reset lifecycle automatically.
-
-[ ... ]
-
-> +  iommus:
-> +    minItems: 1
-> +    maxItems: 8
-
-[Severity: Medium]
-Does iommus need to be listed under required, shown in the example node,
-and documented for MT8188's 8 LARB 12 FDVT ports?
-
-Leaving iommus optional lets AIE nodes without LARB 12 / vpp_iommu port
-mappings pass validation.  Without iommus, mtk_iommu_probe_device()
-never links AIE to LARB 12 and mtk_iommu_config() never configures IOMMU
-translation or Region 2 bank settings for the FDVT DMA ports.
-
-Without that LARB 12 link, mtk-smi also skips MT8188's secure-world port
-configuration and clamp/reset handling on power-domain transitions,
-breaking AIE DMA.
-
+> +//! DRM EDID abstraction.
+> +//!
+> +//! C header: [`include/drm/drm_edid.h`](srctree/include/drm/drm_edid.h)
 > +
-> +  mediatek,larb:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: phandle to the local arbiter (LARB) node
+> +use crate::{
+> +    bindings,
+> +    drm::connector::Connector,
+> +    error::Result,
+> +    ffi::{c_int, c_uint, c_void},
+> +    i2c,
+> +};
+> +use core::ptr::NonNull;
+> +
+> +/// Transport for reading EDID blocks, passed to [`Edid::read_custom`].
+> +pub trait EdidReadBlocks {
+> +    /// Reads `buf.len()` bytes from EDID `block` number `block` into `b=
+uf`.
+> +    fn read_block(&mut self, buf: &mut [u8], block: u32) -> Result;
+> +}
+> +
+> +/// An EDID (`struct drm_edid`)
+> +///
+> +/// # Invariants
+> +///
+> +/// The inner pointer is always a valid, non-null pointer to an owned
+> +/// `struct drm_edid`.
+> +pub struct Edid(NonNull<bindings::drm_edid>);
+> +
+> +impl Edid {
+> +    /// Creates an owned instance from a raw pointer returned by the C E=
+DID
+> +    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
+> +    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Opti=
+on<Self> {
+> +        NonNull::new(ptr.cast_mut()).map(Self)
+> +    }
+> +
+> +    /// Read EDID using the given I2C adapter.
+> +    ///
+> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
+re EDID,
+> +    /// in this priority order. Having either of them bypasses actual ED=
+ID reads.
+> +    pub fn read_ddc(connector: &Connector, ddc: &i2c::I2cAdapter) -> Opt=
+ion<Self> {
+> +        // SAFETY: `connector.as_raw()` and `ddc.as_raw()` are valid poi=
+nters
+> +        // by their type invariants. On success, ownership of the return=
+ed
+> +        // EDID is transferred to us; on failure, NULL is returned.
+> +        let ptr =3D unsafe { bindings::drm_edid_read_ddc(connector.as_ra=
+w(), ddc.as_raw()) };
+> +        Self::from_raw_owned(ptr)
+> +    }
+> +
+> +    /// When the I2C adapter connected to the DDC bus is hidden behind a=
+ device that
+> +    /// exposes a different interface to read EDID blocks this function =
+can be used
+> +    /// to get EDID data using a custom block read function.
+> +    ///
+> +    /// As in the general case the DDC bus is accessible by the kernel a=
+t the I2C
+> +    /// level, drivers must make all reasonable efforts to expose it as =
+an I2C
+> +    /// adapter instead of abusing this function.
+> +    ///
+> +    /// The EDID may be overridden using debugfs override_edid or firmwa=
+re EDID,
+> +    /// in this priority order. Having either of them bypasses actual ED=
+ID reads.
+> +    pub fn read_custom<R: EdidReadBlocks>(connector: &Connector, reader:=
+ &mut R) -> Option<Self> {
+> +        // SAFETY: `reader` is valid for the duration of the call.
+> +        // `drm_edid_read_custom()` invokes `read_block` synchronously a=
+nd
+> +        // does not retain the context. Ownership of the returned EDID is
+> +        // transferred to us on success.
+> +        let ptr =3D unsafe {
+> +            bindings::drm_edid_read_custom(
+> +                connector.as_raw(),
+> +                Some(read_block_trampoline::<R>),
+> +                reader as *mut R as *mut c_void,
+> +            )
+> +        };
+> +        Self::from_raw_owned(ptr)
+> +    }
 
-[Severity: Low]
-Can mediatek,larb be dropped from this binding?
+An i2c read can fail, so Result would probably be a better choice than
+Option for both read functions?
 
-Commit 6d0990e6e844 ("media: dt-binding: mediatek: Get rid of
-mediatek,larb for multimedia HW") removed mediatek,larb from MediaTek
-multimedia consumer bindings because mtk_iommu_probe_device() discovers
-the LARB from iommus and creates the runtime PM device link itself.
+> +}
+> +
+> +impl Drop for Edid {
+> +    fn drop(&mut self) {
+> +        // SAFETY: per the invariants, we own `self.0`.
+> +        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
+> +    }
+> +}
+> +
+> +unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
+> +    ctx: *mut c_void,
+> +    buf: *mut u8,
+> +    block: c_uint,
+> +    len: usize,
+> +) -> c_int {
+> +    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchr=
+onous
+> +    // call; `buf` is writable for `len` bytes per the C contract.
+> +    let reader =3D unsafe { &mut *(ctx as *mut R) };
+> +    let slice =3D unsafe { core::slice::from_raw_parts_mut(buf, len) };
+> +    match reader.read_block(slice, block) {
+> +        Ok(()) =3D> 0,
+> +        Err(e) =3D> e.to_errno(),
+> +    }
+> +}
+> diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
+> index 67d97915740b..954ae3c932f1 100644
+> --- a/rust/kernel/drm/mod.rs
+> +++ b/rust/kernel/drm/mod.rs
+> @@ -5,6 +5,7 @@
+>  pub mod connector;
+>  pub mod device;
+>  pub mod driver;
+> +pub mod edid;
+>  pub mod encoder;
+>  pub mod file;
+>  pub mod gem;
+> diff --git a/rust/kernel/i2c.rs b/rust/kernel/i2c.rs
+> index b4ff25c830fc..84bbbf71cd5d 100644
+> --- a/rust/kernel/i2c.rs
+> +++ b/rust/kernel/i2c.rs
+> @@ -379,7 +379,7 @@ pub struct I2cAdapter<Ctx: device::DeviceContext =3D =
+device::Normal>(
+>  );
+> =20
+>  impl<Ctx: device::DeviceContext> I2cAdapter<Ctx> {
+> -    fn as_raw(&self) -> *mut bindings::i2c_adapter {
+> +    pub(crate) fn as_raw(&self) -> *mut bindings::i2c_adapter {
+>          self.0.get()
+>      }
+>  }
 
-No in-tree driver parses mediatek,larb, and sibling MT8188 bindings
-(such as mediatek-jpeg-decoder.yaml) explicitly disallow it.
+This should probably be in its own patch
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216103924.1202=
-381-1-justin.yeh@mediatek.com?part=3D1
+Maxime
+
+--lyhi4uzv6323eynb
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJt+QAKCRAnX84Zoj2+
+dhiNAX9mQyOC0medVePQ1bPJERr/7dVjoJqgXuBBuUxJaO1lu8HjEBUBUK5afyef
+BtCMEKIBf2sVxmQej0eguOyZPYNBjRWole3DyoEDjBp6L6N5YmdooZXmYm3xd5u1
+c7og8d54Sw==
+=Mo53
+-----END PGP SIGNATURE-----
+
+--lyhi4uzv6323eynb--
