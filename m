@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797405986;
-	b=GJPgQKysh6CLzSODhKUKKlzHSbXoBr6FHl8NgY6UVtc1I+cR+l+Jy2NfZqLYT9sk3shx
-	 K44vYMyLIQZe56D5HKNgUdspE+QnPIZbTKpOVHe2sNbf8gWy3zlaFkRLXwDiE7K3p1M7t
-	 53mmg90CB0GZ4M0sbsdg/Iv0ACFTwJTTpkxzGh5iwsdFIp1155i0gpKJZKxUB1+0qYdNW
-	 Xj5N54apAD6EAhprs8aZP/ectFaO4ss6yzAbDU9S9NBMPd8BMr7NfbUKePLOGUtveEFAt
-	 9QVPNoENFArCXi2YXmwOJPldEC9r/NRNtsBqSya8ZUFIEl2vPiC0mJgzNqoYZOMgXow==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797406088;
+	b=RBjjKJmorK5+jUoFT/UZedg1gt2BvdA/tpA/fjCaFM64SHTsU52TSog40RE8pBU7Ws8T
+	 dpMo690IgKKenV8HHpzid5PES0xF/BQDf1C5wA2S85U9ZplzU5KGTy+8I7UDP7oeDDIvG
+	 H1myclZ04S8akBQr70+lOKrah49OUuZ19aSGtNGT+/a2yDGBoXXcHvwySYe1A0o1hIZbh
+	 AEUuf13u4qGqQBOPKmzmZwOc4X1aCyvMNruyn94CD/DMPos8w+jemfDHytEBNwqvukVH1
+	 YHOXlOHEjSmyMt3skVa49sT3bfvLcHnVxO85vc8FalBTpxBi4p1jbWcnk77TwBk7CAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
-	b=e60YQB62b8N0ugAb9LTohl9oKHkLI49/u8i8kS49+oVSRNqrCrlLizumrglyfapj6gw0
-	 bL/Ts94AkBQLGAUNZDk3sUQzL35I1MTTMWCM5HV3o/jfY4Mc32vU25xUCnBMKXkV0fcuT
-	 cLWFIfSuTdV7Y7RHfT5XNQYzhF9icmBLEvBXdqruR7erV4u827UVzP8B1HXo4xK+Lxv1f
-	 9gUfTQb2dAUC19/hOhrJ8ouT7evXUly0ehxl2mIVybeVfy0wsvQp0OMUmYNcibHAYlYGS
-	 /1M2NJNCuqtnQXSqBUbesT2y1sN71ppIeCxzd4LcC/kxRIE85GHYXNrB8bl1Tf9u5ZQ==
+	bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+	b=obPnJS4R+fOsEiv5yx2YsfnTdsmNmyaxROg8Nw8YNbTGXtxRyH5/M7YgzP4/U0rToqO8
+	 nLzjWVgE5M8PY2gWESbQR+UbVvW1j6QRsHa2Qp0MIFnPFm7PQ8bSb7jn9X93K7e4en7j1
+	 NP9OwoGYpiEcz7OHZISLRLPjsOzFP20LKq5Mi9VlwfzK+bUtRKbJB+wijWZzXcwF58IV/
+	 yKDG9Rgn6n9n6/n3HppZfURNMkAm0ceEaNnU4L5180Ja6OEu7zib9PIoKQL61NdlKEWYo
+	 qzvGh3pzdgeUUl+Il0dDa9/5f7qCyNQ/pWGs0Qr52jtaAxkJBaRnXVYFHVnJZFIsMcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC2Q50i0;
+	arc=fail smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC87606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:26:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC87606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DC9606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21DC9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-721abbc688fso39661eaf.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:26:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797405985; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC2Q50i0
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-48ed0b68895so1125226fac.1
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:28:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797406087; cv=none;
         d=google.com; s=arc-20260327;
-        b=jGyqEGohL/JKovMN3R+eoi+TN7VSKgbRLPEB3n3g7A8KcNJTL2HDC2kMjuuOzLYcp4
-         5F6IqbhqKRDej6hoc3YThFzZOtUF5laR3mwCO9nFM27yaKLbssp6txIuuffXrHgWvzwa
-         dfL4YjVADLEBS+myGQAj/mTCZvpND+DNuewTPsnZOpQ9bCDdmLrOMogJLt/qAj8wvyZk
-         qwr1T2yLMks+B4lXj+qNIzt30oFyPfdPmRCm6dNsWD49Bh5DEJeQQLP9JKul8whucCXf
-         wkZbiMaQfCk2HsZAMlCYIQs9bpK4NNDmThn+5wOEfeNyjwlUpsi+yfhoSTh5/XIG+yrW
-         qbOA==
+        b=CxzCzrsHbn26HmnmXdpuo5vjOxqwlfQ4KOHKWSzKhkElZ8bQFGq9hop5DdI1u+WfRu
+         gtO+rgyYrfg7EipMJXbO58YtRNDXi7SRgBGj9DG+JqF49Zda/S5T+Px9yTgrg4Ud1kXF
+         WPIeydK5uYEWG55/6siy6Z2bhB6Crw6pF7CVSd0u3ys4fq0Uy+2vTTeduFIcepNNdrz8
+         aH2M1fR+l7kytLSaopjnq8XAz+j/flWyKHQPVqehIpSAMWviE4SAtCQytDqIz5d2nBsT
+         AYWhn0+8ZtflPabXQDguO3nMnEBWnGZUjp07i77qdRW6hobMbcseqpS4RhsRT+OYspTS
+         SP4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
-        fh=Yps2Zn8o17y42OroAf0no375jcviE3qFsWay387As2g=;
-        b=QAAIUsokacvGq1slZVGe3xoPcX/5FVJNR4Me6ubxfWAAfkeTH9ho2JznAbZLhLxDGz
-         /Lz629J3kBFtcUGqd4L6a7ZmsgwYFuZ/zyIWakNiTInfMjgmfQ/rmSyjLHD5qzzu1V3b
-         TdFque+Q+7QLdn/r9xEcaxp++5DdO3MyYj+Xi2rmWoVV0Lh0cOQ2e2oRQgfz1vBdFa/i
-         LzPo+VEHPyBAQUye5XNV4jHmiJKB1vg6CQSshKgcbLE68PuB0ejk8P9H27b7jTL2i0HS
-         cDsxNo5YRi/bkesB/QUpMgO98RRuNdzw+AC8JBUe0g4FP2bFNR0NWSrPZVZezOeQnGg9
-         hD2w==;
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        fh=qf8U18tZG4eM+84r5ciKkXOvmaeWcRHn+7qeiI/YuIY=;
+        b=irdFpmhH/9LS5NhGaeQWNYlpsCpvb3llpWpTUyZQMFCQOAs3rDM6WcV1XeGmqqiBzw
+         GqkICR7JzcDEtID4HkqEs1q2xb+Vv8MEKcOTGP6yONNDQr4OLoHqy1tQyAEDS2jHxHOT
+         Q7Wi3BF9SYIXO53iB6a/a+sLTRY7vvDNiXrfA16ZYAqZoOZ8TWxxAHvYAc37fRa5kaq2
+         stesYA0bU/4NwHRLQByvrOO2X3fhYiFLVDx4SYb66RA1tHdXugZPSP/qbIXDpprlf71c
+         wlcz44s8C9gsmxQq9gEVHOdD86NN3AUQzlmVyS79+vpYNozaoF67xPNA9MZO9huDcp0s
+         RPtw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797405985; x=1798010785; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797406087; x=1798010887; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
-        b=JLHWOFn6JpT6TuUZAFyXR5l8po76O0/n91eDddWFs32gsWPQEnrbUrJer+dFW2upgw
-         dCIAGdgR+ikKHPpRAS9f3DslpfxY3WEWP1ZG5s9f4lWhZHq5ShFw0GHBJ7ko2OqNvc4Z
-         ctvnaHJjxBERQ5p7zotVg+7PtcZn8VN6TVrUY8cM/q3Wpy8ljM3T9kLRm5Wp6KoZDRaw
-         I/P+CCRD4xjm1h+unbEwkrJf2cdOZtdAF+xIxhlsVuRpo/ePJf6ADjMv4+4wutZ4HBym
-         SQLHxZ/gH7AbtBWxHi0e+j5aXDxIp4zalU5rBiNNzuKO/X+QefL/EZRXpCNqX9l/9yqG
-         xP7Q==
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        b=rC2Q50i0mcQzZWiJKpJNObyYdbvaIBCWQ2IcpX7rfffwOJm+vkMwoM3puQcIzyypp0
+         7Oc21UyKhlmpyAWhqYCNxkO8i/vSGYwyLoGV0JcaOZDZvxDpM9DJFvlwIlRmlpaSnal7
+         /c+8yG9/oGfJ7YyAcBTVO+yUZrOz4ISCdmYv7og6uhg2n0aMWoS0OM6geT0slCmAIeOP
+         FHIVQnNV7L1qvjIB730DAPACM3jKqZPDptd3HrXcN4RqG9S4dqLChxKqu6638+/YhWlm
+         dVCJnls5knoRCqobn0/7gsio9DNj6o0dJpGSKvQaFKqQ2GfS3NuXMGMaalbbAB6AVDOb
+         2J+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405985; x=1798010785;
+        d=1e100.net; s=20260707; t=1797406087; x=1798010887;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
-        b=BuXvnwB9qbvExH0+d+PybnOJB0YRFTxfHqdrOm+BtCXA0XhjNzG29W9AKE0nWr0G5H
-         gPwTwCfMQT66BkDcdD3bfsqvb3B+v7jP/fjcFgeDzzc50WztM82FXPIQ73kmHXC/y+vD
-         oVqo5w+BNtDqF9H1cw07+zVLgKsZf6TeKJMpx3WduGvZW+KF2qa+0gvbk5j2dTBeItTh
-         6JUplrpz3n9kUSYpYygm2+8CvEYIQE9UQQNhELaes5Kc/8Az6UksN6Nj9QQTu8Wsp61H
-         K7evZ2bmiiSbN6Kl62Q0cXOLY+TiGL13CyznQGZBBHVpGSLVeSDCshbtJQVFM0zo2ERZ
-         YoIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtOy8bKzs9XdWHPJUF8Fr0bkQA7Ik+boVcPqVQOLQyz8n/HsAPALrXYKsCYw1mc8vLbXDSUVhvmXZk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhJIB69Evs3x9X8HvvDNtEAS6FRakpnj0Iwo9RmcTzHiCDV55Y
-	J/M+VQnpdG78xuHXIv74vS4vWY7JwheAvh0KoyB+QkPiQF2N+ZBEzLWL9cRNLL1Ix926uWh9e2/
-	igJtdBBiZMx/DQwJ3arWn0j4rqp2uASM=
-X-Gm-Gg: AZFdTZdvXJplQ5X0+fD4xbi7nN1L+hxSNffEbxLi4atZ+KIhk1xTuiEikPkvi6N8qhT
-	vjpT9WRGNEtU4suQjFHY3YwUnoFrFqoJ5UQEnWY1QZ6E/kN69ugMnCxcDhVceYZimRdwvIYxEbv
-	eNIF2DbJZLsWHAgUP2DYn4U7N33F/Lki0zy5HbtRz4q+Uete0uyxP03Z7eQDJRfwmK/UffCi5zf
-	KAtdkllzQh8wSxSS5JJjTD3bEKJm0WMYjFq4CH6w2hU55gdsBlWpJwDghXlgyXmaiwlXENb97wP
-	DorGxYP1o344pblRKAjGKChZ6e8eLycsBb9NMDz4avABk/zwjtW1ObAx4oPHFKbT3zFsFS8ik2K
-	pF4Zn2oBmcNM6JbOfPNvM8mkUFWwfi2VJZ8ACu9wV/e6kp5kQBCQCvNjOl/d730/q67egg+zKX4
-	a3nOseDkMLVpKeq4IJ2jCsQWr17JPzvCAAW57JOyJELAbYUGo=
-X-Received: by 2002:a05:6820:624:b0:716:d887:17c6 with SMTP id
- 006d021491bc7-71fe49e348emr1237722eaf.10.1797405985413; Tue, 15 Dec 2026
- 23:26:25 -0800 (PST)
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        b=IAn4Qzrm0ojTIRTAT1NRTfh3L+fMUqo7RmSWrraDMNzNNCTyBXegpcUXiwyObJWq5Y
+         GtR03yqEXlbox6Tn8Z+U/Njq//aKr7bqktqr5J+qUKDVmc10+V8KK3IJbQcwdGm1ilN8
+         gpVnT8iIOk6i9GBI72Tl7IM6cNYb56AgAC8YRrf3He1n5uk2z5WD6y8jHMUpBYpUp6kq
+         gNf0/gHBhTx7wKFb548SJBFGMcmwwrh+RhuBW4qbSoPlY7IF7x3jqQa6CMLoIUS6+MSi
+         7DWl7jSZ+j/p4klxSsxrcagQREuIZbXfWJ9XZfm8Pu+UyQAWPbBPW0ZeQ+oQpOxC56bn
+         Qn9g==
+X-Forwarded-Encrypted: i=1; AL+hErFaRm/o5gCIAYpV3YXP8HsRIZiJsi+ni4dKIp0aEMQOtlEJoXkw0eP7GUYt8M01UlGI/16P1f5RNVvk@vger.kernel.org
+X-Gm-Message-State: AB4q+uEp6S0XaR9IO38YwsvLSi8wSOYKZkQb6vFfYl33nb7b6cZRr81k
+	X1hFlIY3Y/WjdvqaCT/ICCeLlpARyaZiK+J0jJCsOgH3KWjueK6vp4WAgCObpODcfChCB2R7FYW
+	Oh0vgF5kpOqcrDj2b/beD2vPtzG0jqEo=
+X-Gm-Gg: AZFdTZef++0Pp1evOlSDmiQIXDjY5X/jba6v67MjiW9nvD+wMv/sF+GCT/DIL3onXlX
+	CtuUi+bs/jb+PDWbVAGYuUuhwMxnjZy76uIb/b8X8JRGzy/Q78JkG7vKcAGol42r70/pVE38vce
+	Se5cIcfctYRYwiEhZGSsClSXailNwhzOeBW9jFvnfovnpl/HCU8UcyFu4C1Rm5LREIiB9gq2htO
+	rb5Pdt0FyJbJxZurjpSzwI/QpZ3kFb5zEy7bm7DQ4R65uDyYQqdN8R4/iWoPwSAH4PY5whjq27t
+	Ro6cmtTL8pRs0B7UlHld1FiAygrQV2dr5zonSuygUKGnHLWjkpj0Y7UIRz3F+Lxkd+ir22qHp70
+	5BUdcbopkZhu7hdXaM+WkXrCFBLMrdq4kSt0LJ5ukHVyqlpYMjLCV76hf9Yx92cOoB7wdli5Occ
+	e6FVhiJONIyNVTDbOerSuFNj0uXt08VkZw/p3rx5GS+NI00s8=
+X-Received: by 2002:a05:6871:c687:b0:494:8220:8349 with SMTP id
+ 586e51a60fabf-508c2e34f70mr1828494fac.26.1797406087122; Tue, 15 Dec 2026
+ 23:28:07 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,74 +104,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
- <20261214072718.2754386-1-wafgo01@gmail.com>
-In-Reply-To: <20261214072718.2754386-1-wafgo01@gmail.com>
+References: <20261215223908.177979-1-wafgo01@gmail.com> <20261215223908.177979-10-wafgo01@gmail.com>
+In-Reply-To: <20261215223908.177979-10-wafgo01@gmail.com>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Tue, 15 Dec 2026 23:25:49 -0800
-X-Gm-Features: Aa3M54pc4W8EoWKY5mDSy1pKeTuoE12sH01r_B4LXwVFs6D4fPM5_3fp5nBHMJI
-Message-ID: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
-Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
- 802.11ax MAC
+Date: Tue, 15 Dec 2026 23:27:31 -0800
+X-Gm-Features: Aa3M54ph5htoXj2tlTURhaXhrG1HB8UAk6I60-rvoC5nmU_eqQVRZuJcLP0YBQU
+Message-ID: <CABOQOSXgp1RWbsW+JUeAUB6p1Wvk5mDf4iLoH132TRFjcYxyMQ@mail.gmail.com>
+Subject: Re: [PATCH wireless-next v2 09/10] bcma: core: Pulse FGC after reset
+ on d11 rev 128 to 132
 To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-wireless@vger.kernel.org, 
-	Arend van Spriel <arend.vanspriel@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Ulf Hansson <ulfh@kernel.org>, 
+Cc: linux-wireless@vger.kernel.org, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Arend van Spriel <arend.vanspriel@broadcom.com>, 
 	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	bcm-kernel-feedback-list@broadcom.com, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
+	Florian Fainelli <florian.fainelli@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 13 Dec 2026 at 23:27, Wadim Mueller <wafgo01@gmail.com> wrote:
+On Tue, 15 Dec 2026 at 14:39, Wadim Mueller <wafgo01@gmail.com> wrote:
 >
-> Hi Jie,
+> The vendor ai_core_reset() calls _ai_core_reset() for both master
+> wrappers. For d11 cores rev 128 to 132 it clears force gated clock
+> right after setting it, and pulses it again after the reset is
+> released. Do the same on both wrappers.
 >
-> On Sun, Dec 13, 2026 at 12:38:17PM -0800, Jie Feng wrote:
-> > I have something similar, but completely clean room, not sure if
-> > disassembly is going to be a problem.
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  drivers/bcma/core.c | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
 >
-> It is not a two-team clean room. I read the disassembly of wl.ko and
-> compared with register dumps of the running vendor driver. I did not
-> use vendor source code. If this is a problem for upstream, I want to
-> know it early, so maintainers please say so.
+> diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
+> index a38a9fde140b..cf544525a1bf 100644
+> --- a/drivers/bcma/core.c
+> +++ b/drivers/bcma/core.c
+> @@ -88,19 +88,41 @@ void bcma_core_disable(struct bcma_device *core, u32 flags)
+>  }
+>  EXPORT_SYMBOL_GPL(bcma_core_disable);
 >
-> > Very big patch, recommend splitting it into:
-> >
-> > 1. pmb support
-> > 2. bcma support
-> > 3. small wifi driver.
+> +/* d11 rev 128 to 132 need a short FGC pulse around the reset release */
+> +static bool bcma_core_needs_fgc_pulse(struct bcma_device *core)
+> +{
+> +       return core->id.id == BCMA_CORE_80211 &&
+> +              core->id.rev >= 128 && core->id.rev <= 132;
+> +}
+> +
+>  static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
+>                                   u32 flags)
+>  {
+> +       bool fgc_pulse = bcma_core_needs_fgc_pulse(core);
+> +
+>         bcma_core_disable_wrap(core, second, flags);
 >
-> Agreed. v2 will be three series: bcm-pmb, bcma (with the brcm,bus-axi
-> binding), and the driver as RFC with the DT nodes.
+>         bcma_wrap_write32(core, second, BCMA_IOCTL,
+>                           BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
+>         bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +       if (fgc_pulse) {
+> +               udelay(1);
+Existing code uses udelay, but I think usleep is better to avoid busy waiting.
+> +               bcma_wrap_write32(core, second, BCMA_IOCTL,
+> +                                 BCMA_IOCTL_CLK | flags);
+> +               bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +       }
 >
-> > - I have set of patches in
-> > https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+>         bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
+>         bcma_wrap_read32(core, second, BCMA_RESET_CTL);
+>         udelay(1);
 >
-> I looked at them. We fix the same three things (revision >= 128, slave
-> port at 0, window translation), only the code is different. Mine also
-> resets the second master wrapper and pulses FGC for d11 rev 128-132,
-> the 802.11 core needs both here. Two bcma series for the same fix make
-> no sense. Do you plan to send yours to wireless-next soon? Then I can
-> rebase on yours and send only the wrapper and FGC parts on top.
-> Otherwise I send mine and Cc you. Which way do you prefer?
-Doesn't make sense to have two people send it. You can add my
-signed-off-by for the patches I put on openwrt.
-
-> For PMB I extend the existing bcm-pmb driver (PMC3 keyhole for the
-> two WLAN domains). Your bcmbca-pmb in OpenWrt is a different driver,
-> so I keep the mainline one unless the pmdomain people want something
-> else.
+> +       if (fgc_pulse) {
+> +               bcma_wrap_write32(core, second, BCMA_IOCTL,
+> +                                 BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
+> +               bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +               udelay(1);
+> +       }
+> +
+>         bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
+>         bcma_wrap_read32(core, second, BCMA_IOCTL);
+>         udelay(1);
+> --
+> 2.56.1
 >
-> > Naming wise, it doesn't use brcmutil and the structure looks very
-> > b43-like, recommend putting it out of brcm80211, and beside b43, maybe
-> > change the name to b67 like b43?
->
-> Fine with me, I have no strong opinion. I keep brcmax for v2 and
-> rename/move it when Arend or Johannes say where it should go.
->
-> Thanks,
-> Wadim
