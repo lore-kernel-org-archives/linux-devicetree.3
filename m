@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416101;
-	b=dTKP4eYoTkTPz2jOns1H3qk/QfNphs0seAPzW4L9xp3NyUWLtxRDZ2gZfCoxLPcvY4Wp
-	 9oymAmEVQkzhjHNGgOaHEZowiO0kqPqqqkDEIEDUgQCIukgHYDUA35i7u8sWj13infxJX
-	 VNxJapHl5dzB7l2k9SQtm9/LAVfJqXAY6rDRp3pqPg2PHcv3Yzm+CsaY12/su3apPYSem
-	 +iWIsguXh7AvbsMUlgl9DvMtVv2UwnWTjgBHFK5oGgB+TKVVzhZd8vfcIMFfcIJv7Wjzq
-	 umJ7ybzsmQHh5GOZPmOg51FccNuTB4CezM+7BfZ/TFlYhYmRH3PFIbOnQOceSrnyapg==
+	t=1797416211;
+	b=u9wR83eeTRrMAWjlT2KS+/nqAH813ho/3ZFc5fBzWHBqtH1OprFnG4B68ocX2s2c4RQO
+	 oUd72cT3N9uJcu9vcxNyb9q/GHAa3lOYrglCKa8upfxv3+jp6aKF9G0GcVGT00yDPaKwd
+	 TnlGcBCwZZuBfMAj7S6J3JJK475Fx8RUwY7CzRqSoqPl37H/ohCsnj+y4seZ1UIrAwV/d
+	 MlujJPRYU9FBvnGkgUgpWAw5zftyvnGe+ttg/L6Kr23ehE5lQxzkZOH0DO7NzXtrVMnu8
+	 cqNnIH+67UXUUmtDfe9EF6mAFe99kqEsSzrrQMmmuLmnvY0vu0oP67DkOmFg012qChw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416101;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mbdD67nBmO5nq48mCh1ySTxFXhpJoZF9Zl1YSmo1/F4=;
-	b=eULhrpImfHxqcHmw2oKaOG4maGqPZVAXE1gdzKkU6p9H6hz0rEljGDj61+4N9ES5fC6w
-	 R1VWr3gYvL6ukPOS3OdXDI4iH45TqiE2MsS45AZg56LV8/4Az6GJL+s0mtca8vsm/Gxmd
-	 XJbwPPeOWZqlIhuGpqEBrnO2eTiikUKoTOxAgw1gCxrAgDv0CdzwZOkWTksqBaMOWhWAO
-	 5lstWRRYwclo/fSIR24S5oqaAezRuxzB9y3nrGapkleDQ58mNash0BLt46KMcHpdpPx+K
-	 61GTcBtnFUI/ElctfKpr36ujD09eKQCzxHJvw+9xpxUacP9QLyeuqYhnVyZT7LESJgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416211;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w55rU/xsUZfOtEBDfyLJRXRx5beEAQa4XkU6btAleSM=;
+	b=1uQZGanZwaPuYzkOjw7ScFa+rrGoRuHg3tIKxBn85/cGN9XMTvMFOIJpB2K/cv8NbQNa
+	 eHF0gHTVcjevPcc7VAxdeBDIt4zsj0hGAETlJhAujmE8TU6qyKO/npm7GMqANR28PQ05w
+	 2t2IiGTqDQg7P5/G6fp4DjA+5S3p0/gr7rpfY8iXg/rCQjD8Z8WE3BfigC+jNaXr1jKxI
+	 BlzO8a7NSd/FuQldA8DRXKjejN+GqYc2gKidOG2+lAUz9oZWfWHgnxX+urXHAaJzMn95o
+	 WJN3YYDWRjbI20yT/laiTMPzlEeXRbWHwXMEC14yznJESLHF/RAgCr4YEMNcuwTXlvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZh495Ce;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghswkXdb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA172606A32E
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46778606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZh495Ce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E581F01567
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:15:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghswkXdb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B913D1F01562;
+	Wed, 16 Dec 2026 10:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416100;
-	bh=mbdD67nBmO5nq48mCh1ySTxFXhpJoZF9Zl1YSmo1/F4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NZh495Ce85TWjK/TX+NFiVrnq/NjtQLWGS9giVPzaNvcIWJpoP6xbCTes2/cN1wm0
-	 bh86/M+yDuL8lFP5cYxw5WXlpXdAQeUnPXoCNNxxGRfzDiUECnIMB20tf0NwKpXDLQ
-	 m8r0QXBk46TMTsS9LlWe0wxUS7Gm2LsOJfQ7LV7ykJ71Pxs4Wfnf3jfbeudCDGaESD
-	 OXOar7Pul0nJzHLNuue57yIErbEJSKUm58rkvdaa7qBFs31R7g0XfLamWVabIvk2Ct
-	 KcNdFDJVLq5uaYGX1qamikNx3JU8qkbCmywr+gLOn77m6DnGGqKPjZmumPExSUhUeG
-	 DzJ+/Q29AJjAg==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b03abeb440so13101891fa.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 02:15:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEkSan32sz/6DBS5wmzoLVJZXGMDPdHjpXraG7yZ2pGn8+IdxE83HBA6N/xuH4Tb9NKyf5HulSX7fQY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPqqH1pM6ubLBmWtbhNTwdZqsOdqVFsdpIAFVC0wEJBEbD76Ih
-	UoZWU+8hw/hnvm2SIS6q9DElqAE1FqTlovIQ51bRE71dYT2eM6iY9qBB6eBqlbnISVDR/7ZL+fM
-	j2CSGxOJ99tPFbBDfl+CCe2djlmPwZsc=
-X-Received: by 2002:a2e:a917:0:b0:3b0:2e25:9f58 with SMTP id
- 38308e7fff4ca-3b9c940356cmr6660241fa.17.1797416099085; Wed, 16 Dec 2026
- 02:14:59 -0800 (PST)
+	s=k20260515; t=1797416210;
+	bh=w55rU/xsUZfOtEBDfyLJRXRx5beEAQa4XkU6btAleSM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ghswkXdbUd9gbQEq10Mx8LWx06toYW1Rer+nWcBXehOmEMylUZ9KsMYQvbLHlgf3u
+	 uZSV2Nuo459LwKIflcrZBZK9eFZZbnbSi4li8QsPbi9wW2BXmTeKqgx8InubG+JgnN
+	 NOtjw8Id0WzM+Wbk+jsXnDp0RqFL2nQuDYYN5v6dZWhJmPNCxZj//GmmzihDkEnPD+
+	 /rQNmiUU5/PY+cL7K1qKWWyFsQcVVCTIabHWyqCgj0E4w7DW72wcmc9Ni1TnUkFuZe
+	 UVz1sisEx+Mse+LCGm8RVhuLXBUIclwlOwPmIvgw5e/gRbz6jbpvFX0pq+39IJ2jS3
+	 15/rmLL+2MNMQ==
+Message-ID: <sashiko-outbox-272725@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2 2/2] net: mdio: Add AHB MDIO driver for
+ IPQ5210 SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luo Jie" <jie.luo@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+References: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
+ <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,50 +61,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206023035.36598-1-zhiqizhangg@gmail.com> <20261206023035.36598-3-zhiqizhangg@gmail.com>
-In-Reply-To: <20261206023035.36598-3-zhiqizhangg@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 11:14:46 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkOk6+ft8JsC_onqSg6pcz9r4Azo3LjNvYzsgKAFOM-kg@mail.gmail.com>
-X-Gm-Features: Aa3M54oL5D9Rd3Iu8iggDiK4t8TLa7muBwe_6qA1y06HqJLIvXBmOl-uKJqlqX8
-Message-ID: <CAD++jLkOk6+ft8JsC_onqSg6pcz9r4Azo3LjNvYzsgKAFOM-kg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] pinctrl: starfive: jh7100: Reject malformed pin properties
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Drew Fustini <drew@beagleboard.org>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 10:16:50 +0000
 
-On Sun, Dec 6, 2026 at 3:30=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com> =
-wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: mdio: ipq5210-ahb enables CBCR clocks before deasserting
+  ARES resets
+--
 
-> The JH7100 binding allows each pin group to specify either "pinmux"
-> or "pins", but not both. starfive_dt_node_to_map() used
-> of_property_count_u32_elems() to decide which property is present, so a
-> negative parser error was handled the same way as an absent property.
->
-> A group that contains a malformed "pinmux" property and a valid "pins"
-> property is therefore accepted as a "pins" group. Similarly, a malformed
-> "pins" property can be ignored when a valid "pinmux" property is present.
->
-> Use a helper to check property presence separately from array length.
-> Reject groups that specify both or neither property, and require the
-> selected u32 array to contain at least one element before sizing and
-> filling the maps.
->
-> I found this issue. OpenAI Codex helped draft the fix, and I reviewed
-> the result.
->
-> Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive =
-SoCs")
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+commit c4712b730102e2473c5753ab9dea0d4061d5a086
+Author: Luo Jie <jie.luo@oss.qualcomm.com>
 
-This patch does not apply to the pinctrl devel branch.
+net: mdio: Add AHB MDIO driver for IPQ5210 SoC
 
-At this point maybe wait for v7.5-rc1 then rebase and resend?
+This commit adds a Clause 45 MDIO bus driver for the integrated Ethernet PHY
+on the Qualcomm IPQ5210 SoC, translating accesses into offsets within an AHB
+register window.
 
-Yours,
-Linus Walleij
+> diff --git a/drivers/net/mdio/mdio-ipq5210-ahb.c b/drivers/net/mdio/mdio-=
+ipq5210-ahb.c
+> new file mode 100644
+> index 0000000000000..340c0081e35b9
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-ipq5210-ahb.c
+
+[ ... ]
+
+> +	clk =3D devm_clk_get_enabled(dev, "ahb");
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk),
+> +				     "failed to get AHB clock\n");
+> +
+> +	rst =3D devm_reset_control_get_exclusive_deasserted(dev, "ahb");
+> +	if (IS_ERR(rst))
+> +		return dev_err_probe(dev, PTR_ERR(rst),
+> +				     "failed to get AHB reset\n");
+> +
+> +	/* The register window is not accessible until the sys clock is
+> +	 * enabled and the sys reset is deasserted, so bring them up before
+> +	 * the bus is registered.
+> +	 */
+> +	clk =3D devm_clk_get_enabled(dev, "sys");
+> +	if (IS_ERR(clk))
+> +		return dev_err_probe(dev, PTR_ERR(clk),
+> +				     "failed to get sys clock\n");
+> +
+> +	rst =3D devm_reset_control_get_exclusive(dev, "sys");
+> +	if (IS_ERR(rst))
+> +		return dev_err_probe(dev, PTR_ERR(rst),
+> +				     "failed to get sys reset\n");
+> +
+> +	ret =3D reset_control_reset(rst);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to reset sys\n");
+> +
+> +	ret =3D devm_add_action_or_reset(dev, ipq5210_ahb_mdio_assert_reset, rs=
+t);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Should the ahb and sys resets be deasserted before enabling the ahb and sys
+clocks?
+
+In drivers/clk/qcom/gcc-ipq5210.c, gcc_mdio_gephy_ahb_clk and
+gcc_gephy_sys_clk are BRANCH_HALT clocks sharing their CBCR registers
+(0x17098 and 0x2a004) with bit 2 of GCC_MDIO_GEPHY_AHB_ARES and
+GCC_GEPHY_SYS_ARES.
+
+Because devm unwinds in LIFO order, a deferred probe or driver unbind leaves
+both resets asserted.  On the next probe, enabling either clock while its
+ARES bit is set can cause clk_branch_wait() to time out with a WARN and fail
+probe with -EBUSY, leaving the PHY inaccessible.
+
+Acquiring and deasserting or pulsing the resets before calling
+devm_clk_get_enabled() would fix both the bring-up order and the devm
+teardown order.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-qcom_ipq52=
+10_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com?part=3D2
