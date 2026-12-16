@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438305;
-	b=x7TaVPO600xxD3UIMTngzwBkAxHpeK5d7pyxsbPhqn4PW1yDbY8+vRIHHLw0m5RVcLpz
-	 x8QXHl43gzGIur1rBGfbtUngSk6vfeZ9oESsTpKDC/qOFjx3mSzapOikn9DgyCAqW9CSJ
-	 MytdDV+96+FiUme+94f4AVZZDpHzYf7zUxXfRcjEE4o3zIlb6LRRVbzyFM+QB/J3sisaz
-	 NWb971jh1m1tT/zLkH/M6Fk2cwPwKNf2Ve5R9BxxWh4BGNiINkb6w3BkGs7CHrSLQTLGo
-	 I0TngOaYEqjh4U/Zi1gxF1m3HxIizbTVt2CtyQguB0tO8LG3aHIoOaMJAdiidRd3ixg==
+	t=1797438313;
+	b=4WcpX/duFhW6AGZETKNnKk+nBbJyT6oRQRyeVijM/BsD3BKKD8Y9y3NfiKvQ28AwQVZM
+	 DXCX1TLuuHR+CZC616Dx9UYh5Q4V6aaR0N0h/Kbr4UZLaHJ/eS9Y5BR+47/kmwOqxXpuJ
+	 DLbJOWUzUuBIlANLaYa67A8O2kJWJc66DwXZnJtXogUFXkyK+nk+GEMyrGN8unMRUoLUa
+	 ltpeAszkBsZ6xY1xuk/W6bLVZBx0/DH3Nv31v1mpvHB+moDC7zzRAo9wh1R16IrTPX+rP
+	 aFUt36EccWpXXIpU5VcBqYf+51Pt6zoYrBMumdR+WOrV1EglgRql1iMlpWjLejC40tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438305;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
-	b=cxul4rWvl5+Zeqkd8Eu0DBqzCKYJacdfFQVYeevX0kYqum068xy+E7ZrppPrwZh7v8PF
-	 ng/MTN/ovbl1Cmw1t7XBSzqy6aS44j5fdaogRcnmk/8v2lTWqGFXVi3ppknceh1MwcXpc
-	 CBRus1CwcLzeoAjYa/UNBWmnzJUk5tUjpzsZmVZ9Gnac18QG8QRRaAmColJw50KXT/ye5
-	 2JdwEiKbjaMQZSwdZ+7umKJR+6WG/+UTJvr7aPacihvcYrPBRNATAKCkuO2TcCzGpl/b1
-	 +uXO8l8Ef51Rkw6HEC7l+b333GnpaYSD5PjFundkgEDwlTPaYF+PpOvKF7j3NO1NQ8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438313;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Ur0bupcV/b4pwEQ7QTFjsXW/9c9BQ+0+2/J3u1mToLA=;
+	b=kYT5/Zri+dBuqplWYmeFRrdJd+NIymtCD120nyqi62M9IzaYmew/tEW6hMwu70ybqCS1
+	 L20i4jD4PxU/ptcwjhdDq/+ZOPL1+wm1vtdZpQR6zE7RVwkEcKLHBYuMESzDSob31bzOE
+	 Y2oTfhqP2wXQn2uK08X8SA8kA0xPENhbwyqlelITJK4CBodNBgwZpw2YSlC01OyaI/mrV
+	 paQyJ0A3OXGdtvtt8ia6/2FLgFU8uBxjAT7Jddhxk1sTbS3twzANKw6u06rxbN2A4S4Gg
+	 AlSCKaUjUtZdsY4UjRjf+VGu1tbr+V73r3kVVf3k6WeD7Xk+PD3J+xLeWTFLkB6MHyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z3/Kk59X";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05A7606A31D;
-	Wed, 16 Dec 2026 16:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B05A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD77606A31D;
+	Wed, 16 Dec 2026 16:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qfAbEbPi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 019801A1AE1;
-	Wed, 16 Dec 2026 16:25:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BF13660887;
-	Wed, 16 Dec 2026 16:25:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37F4A103C1F71;
-	Wed, 16 Dec 2026 17:24:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797438301; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=A++w6MtGNZA748hnO+nTWWCznDZ/lTmbvnwqfaL8vNc=;
-	b=qfAbEbPiOxQAOiVbwH2cR+O9a0rQoBm8PDibY4oVdlabratMoCuNe9uWYGfAmI072S4D+J
-	NzyF/WKTR0ZyWR+pJq3/7XHCp33CkrqWHSLDPvwT4hjP4siFlZlWN6NSzFijm1c26AtPYE
-	kHQQat76sozoINjXeiXRUGLtgjQleOxqzgGfr21EU7uSZ6+QWPRKEUcLHpxn5f/OkKiC3p
-	tDG9KcfhafokZfSqaywmZtFVMqz7FB2WQ4gPXuDX2Dl25ECWKdi+TJmeXrWDbON7IdyuHY
-	Y+gYlgH+FPGiq0BqINqlwivRIYEvPyytyqsnY2LWAZ7crHRMMe8R7SNsCLNjlA==
-Date: Wed, 16 Dec 2026 17:24:56 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: David Gibson <david@gibson.dropbear.id.au>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Laurent Pinchart
- <laurent.pinchart@ideasonboard.com>, Kieran Bingham
- <kieran.bingham@ideasonboard.com>, Frank Li <Frank.Li@nxp.com>, David
- Lechner <dlechner@baylibre.com>, Ayush Singh <ayush@beagleboard.org>, Geert
- Uytterhoeven <geert@linux-m68k.org>, devicetree-compiler@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
- <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 02/22] tests: Add a test for fdt_root_offset()
-Message-ID: <20261216172456.4d0812a8@bootlin.com>
-In-Reply-To: <ayDWirKCgxXvlJNW@gractus.seuss>
-References: <20261126112239.636284-1-herve.codina@bootlin.com>
-	<20261126112239.636284-3-herve.codina@bootlin.com>
-	<ayDWirKCgxXvlJNW@gractus.seuss>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3/Kk59X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019DC1F00936;
+	Wed, 16 Dec 2026 16:25:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438313;
+	bh=Ur0bupcV/b4pwEQ7QTFjsXW/9c9BQ+0+2/J3u1mToLA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Z3/Kk59X6ALS2lVQAKdildCZ3NtyK3J5mTN1n6fVvKzd+YT/bWPyoNdMtSb39uhy0
+	 brqyOXjCWKABJb6l22/UkAilkvdr7QQxoXmXy1634E3s4n9IZmIE7ZWR+k1DG4k7wc
+	 Aq2z/q6DlmIgIhEolXOiTmG238NI967Fk6cCwEMBvWmo+83mwwKL9WhrmSy4tW+8E1
+	 QXXpvxMFXC3gA3K0dCt15QymX12VRxqXQcE5Qu63wE+HTZlyyJRwq8poFr4MMcZG81
+	 wQQKbbedWWLNuuCvRWRXvey6IUaRDwAptlq30NtwVnm5KMZoS5K8x6IUpz4GgC5cg/
+	 RN/l20N7NU5Xg==
+Message-ID: <sashiko-outbox-273465@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 13/14] ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
+ <20261216-aries-audio-v2-13-1bfa21fab238@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,58 +60,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Wed, 16 Dec 2026 16:25:12 +0000
 
-Hi David,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: tfa9865: tfa9873_write_opt() swallows HIDE_UNHIDE_KEY
+  write error
+- [Low] ASoC: tfa9865: tfa9873_amp_event() clears PWDN before enforcing
+  AMPE off
+--
 
-On Tue, 15 Dec 2026 16:56:39 +1100
-David Gibson <david@gibson.dropbear.id.au> wrote:
+commit 66ff36684fe6e939810957ff3bfe646106595adc
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-> On Thu, Nov 26, 2026 at 12:22:19PM +0100, Herve Codina wrote:
-> > The fdt_root_offset() function has been recently introduced.
-> > 
-> > Add a specific test for this function.  
-> 
-> One nit noted below.  This can be folded into the first patch.
+ASoC: codecs: tfa9865: Add TFA9873 and TFA9874
 
-Ok, will be folded in the next iteration.
+This commit adds support for the NXP TFA9873 and TFA9874 mono class-D
+speaker amplifiers to the tfa9865 driver.  It loads board-specific bitfield
+settings from an NXP container file and applies revision-specific settings
+on each power-up.
 
-> 
-> > 
-> > Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> > ---
-> >  tests/.gitignore     |  1 +
-> >  tests/Makefile.tests |  4 ++--
-> >  tests/meson.build    |  2 ++
-> >  tests/root_offset.c  | 45 +++++++++++++++++++++++++++++++++++++++++
-> >  tests/run_tests.sh   |  3 +++
-> >  tests/treegen.c      | 48 ++++++++++++++++++++++++++++++++++++++++++++
-> >  6 files changed, 101 insertions(+), 2 deletions(-)
-> >  create mode 100644 tests/root_offset.c
-> > 
+> diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
+> index 37d51769a9a6a..70da156467445 100644
+> --- a/sound/soc/codecs/tfa9865.c
+> +++ b/sound/soc/codecs/tfa9865.c
 
-...
+[ ... ]
 
-> > +/* Tree with the root node at the offset 12 */
-> > +static struct buf make_root_offset_12(void)
-> > +{
-> > +	struct buf b = buf_init();
-> > +	size_t hdr;
-> > +	size_t p_int, p_sn_int;
-> > +
-> > +	hdr = emit_fdt_header(&b);
-> > +	emit_align(&b, 8);
-> > +
-> > +	emit_rsvmap_empty(&b, hdr);
-> > +	emit_rsvmap_empty(&b, hdr);  
-> 
-> Why two calls to emit_rsvmap_empty()?
+> @@ -364,6 +400,413 @@ static const struct tfa9865_data tfa9865_data =3D {
 
-Oops, my mistake.
+[ ... ]
 
-Will be fixed in the next iteration.
+> +static int tfa9873_write_opt(struct tfa9865 *tfa9865)
+> +{
+> +	struct regmap *regmap =3D tfa9865->regmap;
+> +	unsigned int seed;
+> +	int ret, err;
+> +
+> +	if (!tfa9865->num_opt)
+> +		return 0;
+> +
+> +	ret =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHI=
+DE_KEY_UNHIDE);
+> +	if (ret)
+> +		return ret;
+> +	ret =3D regmap_read(regmap, TFA9865_KEY1_SEED, &seed);
+> +	if (!ret)
+> +		ret =3D regmap_write(regmap, TFA9865_KEY1, seed ^ 0x005a);
+> +	if (!ret)
+> +		ret =3D regmap_write(regmap, TFA9865_KEY2, 0x005a);
+> +	err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
+> +	if (!ret && !err)
+> +		ret =3D regmap_multi_reg_write(regmap, tfa9865->opt, tfa9865->num_opt);
+> +
+> +	err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, TFA9865_HIDE_UNHI=
+DE_KEY_UNHIDE);
+> +	if (!err)
+> +		err =3D regmap_write(regmap, TFA9865_KEY2, 0);
+> +	if (!err)
+> +		err =3D regmap_write(regmap, TFA9865_KEY1, 0);
+> +	if (!err)
+> +		err =3D regmap_write(regmap, TFA9865_HIDE_UNHIDE_KEY, 0);
+> +
+> +	return ret ?: err;
+> +}
 
-Best regards,
-Hervé
+[Severity: Medium]
+Can tfa9873_write_opt() return 0 after skipping tfa9865->opt?
+
+If the first write of 0 to TFA9865_HIDE_UNHIDE_KEY fails while the unlock
+writes succeeded, ret stays 0 and regmap_multi_reg_write() is skipped.  The
+relocking writes then overwrite err, so tfa9873_write_opt() returns 0 and
+the amplifier powers up without its revision-specific settings.
+
+Saving err into ret before the relocking sequence would preserve the error.
+
+> +
+> +static int tfa9873_power_up(struct tfa9865 *tfa9865)
+> +{
+
+[ ... ]
+
+> +	/* Leaves power down once the I2S clocks run */
+> +	return regmap_clear_bits(tfa9865->regmap, TFA9865_SYS_CTRL0,
+> +				 BIT(TFA9865_SYS_CTRL0_PWDN));
+> +}
+> +
+> +static int tfa9873_amp_event(struct snd_soc_dapm_widget *w,
+> +			     struct snd_kcontrol *kcontrol, int event)
+> +{
+> +	struct snd_soc_component *component =3D snd_soc_dapm_to_component(w->da=
+pm);
+> +	struct tfa9865 *tfa9865 =3D snd_soc_component_get_drvdata(component);
+> +	int ret;
+> +
+> +	guard(mutex)(&tfa9865->lock);
+> +
+> +	if (SND_SOC_DAPM_EVENT_ON(event)) {
+> +		ret =3D tfa9873_power_up(tfa9865);
+> +		if (ret)
+> +			return ret;
+> +		tfa9865->powered =3D true;
+> +		return tfa9865_update_ampe(tfa9865);
+> +	}
+
+[Severity: Low]
+Should AMPE be cleared before tfa9873_power_up() clears PWDN?
+
+During playback prepare, DAPM invokes tfa9873_amp_event() while unmuted is
+still false.  Unlike tfa9865_b0_init, tfa9873_init() never clears AMPE, and
+tfa9873_power_up() writes container bitfields and clears PWDN before
+tfa9865_update_ampe() runs.
+
+If AMPE defaults to 1 after reset or is set by the container file, PWDN is
+cleared while AMPE is enabled before the stream is unmuted, which can cause
+a speaker pop.  Updating AMPE before clearing PWDN avoids that window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-aries-audi=
+o-v2-0-1bfa21fab238@yahoo.com?part=3D13
