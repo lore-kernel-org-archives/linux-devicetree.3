@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416518;
-	b=HxcEEnKhGvpjlsXv1yCEa+Rz4NJyp5qymJy6BKB8EK1bF7XPspH6Vf1I1fDkAkWBk8zx
-	 Ci+ePQGFpzpsVMuVIN904Hgt9XtY9te7YB9MOQcGu56C5r0W6ckOjMgF/1YKyJ8k4ogCz
-	 miAHe5fYjgR7pnpJG/vt5IUJl8Y6qNLcdbOM9GSqBDbv2Lb3JdpW3HW9OyxeoEQdPqKGg
-	 K/MoLyKpJF+Kr06PT8CBLNl+yfhKBLBtyTL8HwZSq66jhSTFwWZHQOKqdj5EMvfZqOKsJ
-	 bUdmTYmg163U0b74W+XcMQhzmGwlIRkmdGQq0NFufVImjn3RkQZQZnn2xuFCdZlIX6w==
+	t=1797416539;
+	b=ekEkvjMcT1lqsH0pRjI0OZx6UODL3d5MwVnBgelEGwwjUQL6DuO4gO6DROueo7pTPUoF
+	 Zw/NVVrpE16tUkrlFPvQGOusesWleZbyTZP8oMxLK9T4qbX1Q5s5YqzpkEsC8ct5HE2M7
+	 KYLAbB2j60LSKAGsQn2BVP0PmbP7ylTiOPydxyyDh8w/l/n24o/9PoID4mjQX2eWKa4b4
+	 YI780cptVvEic+ds2cyO8fPFh4fStyfgyGwwiYfO9qjHCKBxKCD6kKz7UZNbQ5M0POImg
+	 dTZthLJaA1j33haovPKwbmzahG/IdQJwxNZ5LSu+nFJhMqecp6E7AASHDU5TP1beapA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416518;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6vAdC/vIQrJUidgKOS1OPCQBkmtTAzFtY8ODQEgnKtk=;
-	b=5cScbTi/ElqNXP5bfICOwXD18TmjjssskwhLC5eiSZ5hvMY7AMmHUEeQmKj26ndHHxcp
-	 1tvHXojxEmL2zDLNx1xBkzF39bCh5UJkqQpnK0ftrU/5Pgyiiq+zPeogaanOlYlhYfGB1
-	 XigA0CaXYiUbxgTcLOM6V80DotJ+TuDOXCrYu8UNSXUZ2yp/L8xSh5pONedBhutqkIhIL
-	 tD160epLg+RF7Lp8N04ZBDQmofUTCIO8cJyY4x1jxOGfFnttMAuJf8sGcYZpyGKU+fN6c
-	 qV2KYySzPAWZPfvfEIRhbC93Jpsopz2mrf8DaxHE5Fup2to0O2/Afby1IZpJB4DiaFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
+	b=TbJQpppFXqYdZY/IGJd/5vm3pxCVg18hT6E+NU/tyT95lXw1ACea8i+0gtR7AXkIOFT6
+	 qpiWynS/c6nQA7nPjY2LdAgOSJkLgfMhJS7GddmS+P6FZEIi3EkMorrMQCZr9wtlQEoNY
+	 WCNWTM1s+fGY24B8KLeKGaYCeBOYnYLWPnxn3NDZljmQJgWS1mA8L3s4AD+q1eEo3oWM2
+	 SCRxvwpgmk16FqUCPd+RACL71nPMRyPGs3TGYkxRDDdGfPAt4RA1fpwdPuYQo01PSb8OH
+	 +XVNfBVyGWyIKEenJ/eyrKM9W43NMtPjkvzfk0eqGQoUharzhhOaWoGZoR67AbP25Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlp+ROsa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NubPuANB;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B4A606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE1D0606A322
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE1D0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlp+ROsa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F71F00936;
-	Wed, 16 Dec 2026 10:21:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416518;
-	bh=6vAdC/vIQrJUidgKOS1OPCQBkmtTAzFtY8ODQEgnKtk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nlp+ROsal+H0dozAxav2zKBsvDQUdTpt5v10DUEKucX4+ICmh7KmO5/dDTWSCfPpq
-	 odqcVIqEf9o1KDHbVWl+BktC29J+vfHE91Y0VZHcMUlPodm2X5Uxo4JJkyFWxxBpnt
-	 5udGo2Q87s/tbd3xOrxlAiyVdcCPWfU95gclmPG+JnBXGjsixUFgRAcFO2LBZU8OOt
-	 NgXIWQEBSuLmhYuPSLjTLBlu1QoQ3y6YO0w7TfIRTfWhguuJO8SozvpZz4SjX9k+kV
-	 62q/LxB+EVG7fdOXkMO1MpHVReVIBRvq6S6m34+4Txd+e9/l9xjvwlyGClVnlukt5c
-	 7Eo3/7OBOjAGg==
-Message-ID: <sashiko-outbox-272737@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB
- on 32-bit NPU SoCs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216095343.2504526-12-midgy971@gmail.com>
-References: <20261216095343.2504526-12-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NubPuANB
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a4e434818so1067553eec.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 02:22:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797416538; x=1798021338; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
+        b=NubPuANB8GNhKB9i7VIHB9zOcrRN2WsRv1g8L56jtNlGn5zIr+miMcUWrKpYGXSjkN
+         4kcrupKDBEpSyTuQvT18KblRLPtvoITfxPaNFfQTPOy1lwZWSW1Lgr3KuOPw4azOHsno
+         9i5Ts8vPVUdqR3BAZMwjsen/xgHNPeKZVqA3prmRDc6CJKn57I7kqPQnoQdeB42S5x/6
+         MviER0wzOy/U0avhIBLbSuIXtZjgL3lpi3qkSD2tBX2cXUV8fNET1UHTjw3/gop46nHx
+         OquUBoQPBF8jH6QKSHeFSZ8DjlmSvM9kw0+UY/m1V3mfFw3h3weaEgwg9y9JSlqVJeoL
+         jfxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416538; x=1798021338;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iby5U5041y+B0OrNjjXD6YkFO59823EU6M7yT9XQPsk=;
+        b=rdc4wcJvFprr8HzrrFRGQSuvdd4UeLYcUkeOQfB0MBaBKgqCMJG4CVtKQDC4MIqVwV
+         rkR8LYttthy+PkjhHe6lapnq/5hLL44Shbio2NZi3xHYep9iP5jQYnxGOsdW9pqvsIO+
+         W4RteduV1DygY74KC32ImaFdSmo9OKMxarMpHo3NIF3m691TNwpWlg3EHVESgUn6x2QN
+         zNsLwuV4LPHpxbocBmBVydxkKrxzlIgDM9LCVGebI3Ijz2dcPCI6KSFk9RmeKBuCzhcR
+         dktEsFDBAMmNBU3YjGbqg9qGki0yOnlWv3WQ8gaAB4LmOvYG0ADTor4bWa0Rfr4GQNlW
+         c6zA==
+X-Forwarded-Encrypted: i=1; AL+hErHwg+qLR6eDjrJPooWLfJ38sas1BrBO7IUcakP2xiIdLhcuydQ9mkTTG1vn2eK2hNTBcNtna9p0abLP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQaIIfHp+DyZQKuHiNLS7vxkxbA5Md3dZpJ7iFpWCCY3/Heigj
+	IrUpj6l0XDxfvB4Ja1j39kAtAOFDWWLQmZFf0dF3zKKvW+S+Y5a+UGMH
+X-Gm-Gg: AZFdTZc7BP3RIwQbhfpNLHvK6u6U5lAKkc2ThlsA3A6mbfLIErsE8q6hR9CVnl6EC+e
+	OGFh2a6fI5zdKBE8XnLPoN/wIqfcEabLOm/RUsCmQWaiwGAAsR700KMMz+Y+wZ01bevwJwJQjs+
+	OCHA7AL02wyvNn/UDbHq2PcnfzVakOLsegxcjAbeFejb5KZqNnxn/yIYMR4Qbd4KKZ5YYN02l9J
+	rvkkegQ2gCb1lwbpZY3K5/4K/N1U4C/XQOyFZtvJDBSzIZ4VrokfkOkVNs6aorlhzadwYKKntdE
+	SL9rwrJLLXrroURlYnjr34OuxT5m8jm7rynH8Dx+armFvUUafSNrHfkjWoVbPj9qdyPqDmZjHft
+	6UdKYdnJabjq/3THVrwMB2tZR95YKMCILVG7DxUlUpNXmgc25HrRghO2xKu/kZ4Ei+klUaSHOg9
+	Edc9uQhjIhy1TYkISXFyYQjepL66oHsvyT+12GacxfIQ5o94YUEMvmNBMHyEJrze8XSYRv3jGFe
+	bKo2B//UiYQak/0+muIXzIMISSYp8cQDCkRaNrJIG+cG4hxkKdpHqzAG/YzlhGcIhZH5BB7dhIq
+	eqpsBG1uqDOwtRW2jLOdW10aDnGo6lfVrMcpVgYQkBA4lYny3CTgmDsdPX0MeB5DZOOiPuaQK5Z
+	+frF5CyqVbOsoAOl6Nx7s3btSAAuoCfolYqzHqBilrmwkPTPxxH8yECFnRZXXvt7uAeK3Y32PH+
+	M8REVNzsbryuBI0fOq8NE=
+X-Received: by 2002:a05:7300:c011:10b0:386:ea18:7868 with SMTP id 5a478bee46e88-38a5745e9a5mr1863043eec.2.1797416537551;
+        Wed, 16 Dec 2026 02:22:17 -0800 (PST)
+Received: from Developer ([102.70.116.82])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm10212603c88.11.2026.12.16.02.22.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:22:17 -0800 (PST)
+From: Seke Kazuru <kazuruuni@gmail.com>
+To: Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>,
+	Chen Pei <cp0613@linux.alibaba.com>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] kho: restore the linux,kho-scratch device tree property name
+Date: Wed, 16 Dec 2026 12:21:59 +0200
+Message-ID: <20261216102159.1434-1-kazuruuni@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,184 +106,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 10:21:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] accel/rocket: drm_gem_shmem_object_free() bypasses kref, racing
-  with mmap
-- [Medium] accel/rocket: unconditional -ENOMEM without DMA zones on <=3D 4
-  GiB boards
-- [Medium] accel/rocket: UAF on devm rdev->cores during unbind in
-  create_bo/postclose
-- [Medium] accel/rocket: TOCTOU race between reset.pending check and
-  iommu_map_sgtable()
-- [Low] accel/rocket: commit log and comment misattribute GFP_DMA32
-  BUG_ON
---
+Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
+renamed the /chosen property that carries the KHO boot memory range,
+from "linux,kho-scratch" to "linux,kho-bootmem". The writer
+(drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
+together, so a kernel only finds the range when the previous kernel
+uses the same name.
 
-commit f78cc466de883b2b8c83a7343b7556f66702f7fc
-Author: Midgy BALON <midgy971@gmail.com>
+The property is part of the handover between two different kernels.
+A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
+"linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
+returns without calling kho_populate(). The new kernel then boots as
+if from a cold boot, and the preserved state is lost without a
+message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
+The KHO and LUO compatible strings are equal in both kernels, so
+nothing refuses the pair. x86 is not affected, since it passes the
+range in setup_data.
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+The /chosen binding in dt-schema documents "linux,kho-scratch", and
+no released kernel writes "linux,kho-bootmem". Restore the old name in
+both places, with a comment so that the name is not changed again. The
+rest of the rename stays.
 
-This commit restricts shmem backing pages for rocket GEM buffers to low
-memory on SoCs whose NPU AXI master has 32-bit DMA addressing, falling back
-from GFP_DMA32 to GFP_DMA and returning -ENOMEM if neither zone is enabled.
+Tested on QEMU arm64 (virt) with the liveupdate selftest
+luo_kexec_simple: with this patch the preserved session is retrieved
+after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
+direction retrieves it.
 
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 7ce991771fc2e..09361f17d9ab9 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
+The fault was found with a cross-version live update test harness
+written for an ongoing study. The harness, this patch and its
+changelog were prepared with an AI coding assistant (Claude Code,
+Anthropic) and reviewed by the submitter.
 
-[ ... ]
+Fixes: 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem")
 
-> @@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
-d *data, struct drm_file *
->  	if (IS_ERR(shmem_obj))
->  		return PTR_ERR(shmem_obj);
-> =20
-> +	/*
-> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
-> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
-> +	 * the NPU fetches them through the IOMMU and truncates addresses
-> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
-> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-> +	 * soc_data cached in the DRM device (refcounted, alive while any
-> +	 * fd is open) rather than the devm-allocated cores array, which is
-> +	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
-> +	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
-> +	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
-> +	 * low-memory zone at all.
-> +	 */
+Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
 
-[Severity: Low]
-Is the explanation of GFP_DMA32 without CONFIG_ZONE_DMA32 in this comment
-and the commit message accurate?
+---
+Found by a cross-version live update test (v7.3.8 and v7.4-rc6/rc7 on
+QEMU arm64, liveupdate selftest luo_kexec_simple): no KHO or LUO line
+in the receiving kernel and the preserved session missing, while
+same-version runs and x86_64 across the same versions pass.
 
-When CONFIG_ZONE_DMA32 is disabled, include/linux/gfp.h defines
-OPT_ZONE_DMA32 as ZONE_NORMAL, so gfp_zone(GFP_DMA32) returns ZONE_NORMAL
-without triggering a page-allocator BUG_ON.  Instead, shmem silently
-allocates from ZONE_NORMAL (ignoring ZONE_DMA even if enabled) and
-drm_gem_get_pages() hits its own BUG_ON on 4 KiB pages when a folio PFN is
-at or above 0x100000.
+The sashiko review of v2 3/4 flagged a mismatch between the writer
+and the reader of this property inside one kernel. 8ebd2eb87f50
+renames both, which moves the mismatch to the handover between a
+v7.3 and a v7.4 kernel.
 
-[Severity: Medium]
-Does this series still dereference the devm-allocated rdev->cores array
-without synchronizing against unbind?
+The riscv KHO series in review uses the same code in drivers/of, so
+this patch covers it as well:
+https://lore.kernel.org/all/20261106071459.2003-1-cp0613@linux.alibaba.com
 
-As this comment notes, rdev->cores is freed by devres_release_group() in
-rocket_remove() while open fds can still run ioctls and close handlers.
-Both the reset.pending loop later in rocket_ioctl_create_bo() (added in
-commit "accel: rocket: Reset the NPU before detaching the IOMMU on
-timeout") and the attached_vm loop in rocket_postclose() (added in commit
-"accel: rocket: Keep the IOMMU domain attached across jobs") read
-rdev->cores without drm_dev_enter()/drm_dev_exit() or locking:
+Not done: real arm64 hardware, and kernels other than v7.3.8 and
+v7.4-rc7.
 
-CPU0 (create_bo / postclose)         CPU1 (rocket_remove)
-for (i =3D 0; i < rdev->num_cores; i++)
-                                     rocket_core_fini(&rdev->cores[core])
-                                     rdev->num_cores--
-                                     rocket_device_fini(rdev)
-                                     devres_release_group(..., rdev_group)
-                                       kfree(rdev->cores)
-  rdev->cores[i].reset.pending
-    <-- use-after-free
+The same series renamed kho_scratch= to kho_bootmem= with no alias,
+as the sashiko review of v2 4/4 noted, so an old kho_scratch=
+setting is now passed to init. Happy to send an alias if wanted.
 
-In addition, on multi-core SoCs (RK3588), rocket_remove() decrements
-rdev->num_cores without compacting removed slots, so removing a non-last
-core leaves a torn-down slot in 0..rdev->num_cores - 1 while skipping
-active higher-index cores.
+#regzbot introduced: 8ebd2eb87f50
 
-> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +		gfp_t mask =3D mapping_gfp_mask(mapping);
-> +
-> +		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A32;
-> +		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A;
-> +		else {
-> +			drm_gem_shmem_object_free(&shmem_obj->base);
-> +			return -ENOMEM;
-> +		}
+ drivers/of/fdt.c   | 3 ++-
+ drivers/of/kexec.c | 5 +++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-[Severity: High]
-Can calling drm_gem_shmem_object_free() here cause a use-after-free with a
-concurrent mmap()?
+diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
+index ecc923102..46d9375d5 100644
+--- a/drivers/of/fdt.c
++++ b/drivers/of/fdt.c
+@@ -938,7 +938,8 @@ static void __init early_init_dt_check_kho(void)
+ 				      &fdt_start, &fdt_size))
+ 		return;
+ 
+-	if (!of_flat_dt_get_addr_size(node, "linux,kho-bootmem",
++	/* Set by the previous kernel, which may be older: keep the name. */
++	if (!of_flat_dt_get_addr_size(node, "linux,kho-scratch",
+ 				      &bootmem_start, &bootmem_size))
+ 		return;
+ 
+diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+index bb4e0d9bf..2f5b904aa 100644
+--- a/drivers/of/kexec.c
++++ b/drivers/of/kexec.c
+@@ -267,7 +267,8 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 	ret = fdt_delprop(fdt, chosen_node, "linux,kho-fdt");
+ 	if (ret && ret != -FDT_ERR_NOTFOUND)
+ 		return ret;
+-	ret = fdt_delprop(fdt, chosen_node, "linux,kho-bootmem");
++	/* Read by the next kernel, which may be older: keep the name. */
++	ret = fdt_delprop(fdt, chosen_node, "linux,kho-scratch");
+ 	if (ret && ret != -FDT_ERR_NOTFOUND)
+ 		return ret;
+ 
+@@ -285,7 +286,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 				       fdt_mem, fdt_len);
+ 	if (ret)
+ 		return ret;
+-	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
++	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-scratch",
+ 				       bootmem_arr, bootmem_len);
+ 
+ #endif /* CONFIG_KEXEC_HANDOVER */
 
-drm_gem_shmem_create() already published obj->vma_node via
-drm_gem_create_mmap_offset().  Another thread calling mmap() on
-/dev/accel/accelN with the fake offset can acquire a kref on the object in
-drm_gem_object_lookup_at_offset() before drm_gem_shmem_object_free()
-unconditionally frees shmem_obj without checking obj->refcount:
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.43.0
 
-CPU0 (create_bo)                     CPU1 (mmap)
-drm_gem_shmem_create()
-  drm_gem_create_mmap_offset(obj)
-                                     drm_gem_object_lookup_at_offset()
-                                       kref_get_unless_zero(&obj->refcount)
-                                       drm_vma_offset_unlock_lookup(...)
-drm_gem_shmem_object_free(obj)
-  kfree(shmem_obj)
-                                     drm_vma_node_is_allowed(node, ...)
-                                       <-- use-after-free
-                                     drm_gem_object_put(obj)
-                                       <-- use-after-free / double free
 
-The pre-existing err label at the end of rocket_ioctl_create_bo() has the
-same direct drm_gem_shmem_object_free() call, which is reachable on default
-kernels whenever a later step fails.  Releasing the object with
-drm_gem_object_put() (after teaching rocket_gem_bo_free() to handle a NULL
-bo->vm), or checking zone availability before creating the GEM object for
-this branch, would avoid bypassing the refcount.
-
-[Severity: Medium]
-Should this check whether system RAM actually extends above 4 GiB before
-failing with -ENOMEM?
-
-On an RK3568 board with 4 GiB or less of RAM and an ARM64 kernel built
-under CONFIG_EXPERT with both CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32
-disabled, all physical memory is already below 4 GiB in ZONE_NORMAL, yet
-every DRM_IOCTL_ROCKET_CREATE_BO call will fail with -ENOMEM.  Since
-rocket_device_init() already sets the 32-bit DMA mask on dev->dev via
-dma_set_mask_and_coherent(), gating this block on
-dma_addressing_limited(dev->dev) would avoid breaking <=3D 4 GiB boards.
-
-> +
-> +		mapping_set_gfp_mask(mapping, mask);
-> +	}
-> +
->  	gem_obj =3D &shmem_obj->base;
->  	rkt_obj =3D to_rocket_bo(gem_obj);
-
-[Severity: Medium]
-Later in rocket_ioctl_create_bo(), does the unlocked reset.pending check
-added by commit "accel: rocket: Reset the NPU before detaching the IOMMU on
-timeout" have a TOCTOU race with rocket_core_reset()?
-
-Nothing serializes the atomic_read(&rdev->cores[i].reset.pending) check
-and iommu_map_sgtable() (or iommu_unmap() in rocket_gem_bo_free()) against
-rocket_job_timedout():
-
-CPU0 (create_bo)                     CPU1 (rocket_job_timedout)
-atomic_read(&core->reset.pending)
-  /* reads 0 */
-                                     atomic_set(&core->reset.pending, 1)
-                                     rocket_reset(core, sched_job)
-iommu_map_sgtable(vm->domain, ...)
-  rk_iommu_zap_iova_first_last(...)
-                                       rocket_core_reset(core)
-                                         <-- AHB/AXI reset during MMIO
-
-Because rocket_core_reset() asserts the AHB/AXI reset lines while the
-domain is still attached, concurrent IOMMU MMIO zap writes can be lost or
-stall the bus.  Serializing IOMMU map/unmap against rocket_core_reset()
-with a shared lock (such as an rw_semaphore) would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216095343.2504=
-526-1-midgy971@gmail.com?part=3D11
