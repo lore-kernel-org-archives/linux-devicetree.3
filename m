@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427721;
-	b=abS3RNtezHrzoEILvsUQX+LXYVDci2fdvrTf/ImPVvZXhYBjXfazT4ZqWLQ1c2hmrRsV
-	 ZIDmZPvyun8MtAi0Ucoqd1gdwRBe64NMEZ5B74Xyzu6HuG8rb+TrcnYEHu/vBKevAETMe
-	 yW3ewzIX7NcHOH+BsjGtwVrR98SlJQ3RjPYvgb8ZWjh46+NUb6P6Dx+8eQBaL6dhiIN4j
-	 Xy1kLOQf4X3oisuHMFRsUjoOjhHOHeBBE+jL6Fgaua1FlIN2zsswDiYquBECNc0VhpELD
-	 m/gPb82cg03azKJD+lEbbu8qERYhrFtBssXyL+jw0ALcoMjzDRzUrkOvghOymRFpMTA==
+	t=1797427809;
+	b=voVbXDq+sWyXzbzYlJeNKiHOtTKe5kMOBK4FxRzLO+5DTiXtL80uMeNnTHxYQnxW18Xi
+	 1ab3CgKvgGqxtm8wcQePbHYWLqOPEy7nV74yuj4wAuG6lTA/3DxycDSAHFe6tXb9YLNPo
+	 0BGvsYljdnzb4vlNEhGepBuGzwDKCXd90TPXS6k12Q8c/fkL5ufeyq3DWIYG+XwLc2zDZ
+	 UpItSXQAiVu2sDJpMb5+HEM3BkSLwbOITebAThCfd40lnxaEKjIXLfItd3gj+VBLdNBGR
+	 xRnPOs7KVYOw+TXNsCPG/i6UJjDuAApLMtfh+kJ4A2+0sOB/68SS++XTTyjkUu2KkAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427721;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=meYhrlGz7BtySK/ZRcCMWthi+W93iUAuLU6Elc1wcZE=;
-	b=4eKjzPJKaDNVKcZNEtj5FN3HIFVffYl8CGw/qtVi56Ohd/S9y+kzK0Qz3z8KxGzJBqdP
-	 ZKgJR72ykGhGI3maUCafMp/rWAh7Gijuku5FAwskHUcc7VMiJsNwCjK0KQ1B/AkdcnIX2
-	 01Q3lrfNH+8CwVtIs4jl3B7oqbm+MoQkQpXw+CDB1JICFw80jBP2RR7wTguO7zi3WgpJK
-	 m/jhhnbzCEbMgFf+ptHYIlCkNdXlhKDFcM5PdK3TqGi9cLq5L/61Sjc81Xx1Y7dN30Bl5
-	 RsPxoKMvF6zvEhd4To86A41iIKuGgh55I4OOTJJM3FwbbIS50kqyGpJ2lCf1sgd5Oxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427809;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W4cZ3fyDxU7nWFYVDYDNIMdw0f1t6+FwnwSv6ubbdEs=;
+	b=V0+m2lSwjPRw7cDqJ3E5ZnI3pttwBHdaWjbAsHMVEfdYkVh8sxBF/QZwAiepWtgyZTEc
+	 cHBIMBCYJRZZRTTdewLf30qexvN/b7dcXJjnLTlswovhBil5rcxoq9Eet4zUlwsylVly7
+	 dxVjq68xkkJi9wsBXRGGy487GcVlQBT1mc4Hu8dvGYHjbCs5RxYbBJi4oNXInSiuGtCbe
+	 ftmrKZa4BxC1vBtV4/lVQG/cAlQPB200WPe33I24ZeNCxBYdr2blg+kVjCpxXNHrYMBhI
+	 KKyXLBrlEQRE5SIPnX1RY66pZJuSUMVNy1rzWLj12bo/7TDz0f3/1DbVewMjQbpLILw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOaJ5NN4;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo7OajnF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759C1606A322
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 759C1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461A6606A68A;
+	Wed, 16 Dec 2026 13:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOaJ5NN4
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso2344248a12.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:28:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797427720; x=1798032520; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=meYhrlGz7BtySK/ZRcCMWthi+W93iUAuLU6Elc1wcZE=;
-        b=KOaJ5NN4QOhtjK8VsNDTVcxjkcLgUie3QG5mXB/USbI3nhWmpNybPEvDMZWcz9UBs2
-         H01V0WqBVvhIz3a8EOqfXuFvQEBkMh+KJL8H/BR72iCnRnMq9SGKziyYL3zhfQMQe1kP
-         J48egnSrb5Qwkq7rc5/KamZ64SMgBsYgV5R0aN1PzZyf7oyI7xGj5DApIWzj52rcrzfG
-         X3pBJwBDRKimMUnpb/zgx4nTXn6zlD3VN9CmuV5cktou7s4/sxdnV3XTCkpCwRuEoNVk
-         8gSaSU7j9XBBQB3AWAFsWZsTvdCdBuGCweERAa6TxlcRdoKToJgi53utZStKz+FcEKgM
-         ZiMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427720; x=1798032520;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=meYhrlGz7BtySK/ZRcCMWthi+W93iUAuLU6Elc1wcZE=;
-        b=OSamdpoX/SNE2Tq96HDp/XsDzPI5QKu6PzAvxO3GdQiEETugYGygxrln/q1X5+2VoU
-         5ZtXP31s5gvhHVjG3W228s/cACxwX9gLI2XZqAX3MZM34667hv4Gnv0fVyBjqm/Jsh0i
-         R0hMZOYzHgY3/s126DjnVRxdIwYLWr6Uo3cMCnEyI0DEHmpvniTWOgs1SBIpFKl8BIwO
-         YLRUYuG6y59um5nzLPzEoaXeXafqos7xOxnkPBa9cQcSqEUaaRT7F11SSWjTZUmbxbni
-         iebokjphB9qq2xvMYXIVlbdMYcXAqxtyeDzZlvgQg1r2KEfX66It64ZbXje0hOpkpsba
-         nJzA==
-X-Forwarded-Encrypted: i=1; AL+hErGBmQFswA1YAxGrMsxgeqXbT3axW58mza0jbht0UIBkgA45kWPmwNKl7x17Ms1K/+eZpTchzb0qUUeW@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKqPrgwb0Eozf2Kg6T1WWVBOIhLcx1CqnQyzoiCHDxG7XMdN3d
-	j/GoWim5yVgx5Zq9zRTXg20HKYoh3Of94MFF1rxZuTUw90gmjj1/rv9Q
-X-Gm-Gg: AZFdTZdsIoSWuJ19kQDbXqhUEJP/IGK9K3oZAwDnDLuZ0Ymj2iaddEN08u69Lhzzcbw
-	kzCdDSb3eKri5IZpWSD8OBpcCQPm0a1yVmlNSf78ryPGmcFwfUraMQNCZmR8y3ErSdG2vgqCse8
-	jiPFGzXGGosy7aNVkQkUEFGkYYaRnKw/wIcvzQHSSDACZQTRHEITOxazPIfP5mRQXaDDzKZWVbN
-	BwN7RXT397WUy1BJxoozWoyKLuvzIgwLswEYQEn7aMPV3S80nEgLcsLMI3+AgZIfT+iOMLxUz1Z
-	Mpwj7S1XcrfoOOJ0kqGxkLEIPcNyhzl1azuUZXiJhchuv7L+BAEe0Lj+ibuV/n6LOtNC5LcNHHr
-	3EcICJM1fOlMntCvNWUPhbjzDv4G+MGTFygQLzFwrcG8UatVJrMalp4I9+kwp3kvPhuOWlBQbjw
-	V45IOZ9n4XWISBYJn3fyScfNLZ9kNoBtoHOBJbaMVnutBULntACr1ejsv46AI1ODHWCnFj8igVG
-	gGK2FtECLAl/GGngfzR7bWLskJavvUgG8OWpaW3WNR5CTH34il9cMvM+gKnyCSuDukS06g5+AOF
-	SNWUc8OYlYtAg1gZgcTG3tcy4eo52TsiQ88w/twWAK/vxb5a/flUYD9uTnBLO6HO9O/qLtluhV0
-	nDCw6lL78dW7v
-X-Received: by 2002:a05:6402:274c:b0:6c6:7d64:4bfa with SMTP id 4fb4d7f45d1cf-6c93330fc15mr2064389a12.23.1797427719452;
-        Wed, 16 Dec 2026 05:28:39 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm6055092f8f.59.2026.12.16.05.28.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:28:39 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:28:33 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- roman@damex.org, maxime.chevallier@bootlin.com, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
- devicetree@vger.kernel.org, Netdev Sashiko <netdev-bot+sashiko@kernel.org>
-Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
- avoid integer overflow
-Message-ID: <20261216132833.54ac9775@pumpkin>
-In-Reply-To: <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
-	<20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oo7OajnF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451751F00936;
+	Wed, 16 Dec 2026 13:30:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427808;
+	bh=W4cZ3fyDxU7nWFYVDYDNIMdw0f1t6+FwnwSv6ubbdEs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Oo7OajnFL+09S4loR9UBdefxr3wqJkGw7QAnLF5qgOtA4QxAneq1qsCuqoq8+1334
+	 LlBX49QY9GH8BT5ttKlflZ495slROogY02uKybf2nXmeH8DAjvnCwIwTUvoyPZiJ6Y
+	 dJu0TyEPpLM5A+DdFS+MAkFqPts5sd5cbNxeJ8OG6K5AqcF3uS/UcEv2YZ7dHq7wAp
+	 wSee6W6ikSWMkOnkH7z9pJSO9sdrkAXpES/HKTIUa5ZsTN5kLrwLDgrNmSfxUVqFYg
+	 YPY3RkbMhCuiV/2w+Ko7pslmYZRYj0jGZmZBigcvdkDRm6F7QXqk2SW7wilgfrMuQP
+	 nrFEbG3RBh73Q==
+Date: Wed, 16 Dec 2026 13:30:02 +0000
+From: Lee Jones <lee@kernel.org>
+To: John Crispin <john@phrozen.org>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org, lei.dong@airoha.com,
+	Linqi.zhang@airoha.com, linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, linux-pwm@vger.kernel.org,
+	mfd@lists.linux.dev, Rajeev.kumar@airoha.com, upstream@airoha.com,
+	Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
+Subject: Re: [PATCH v2 2/3] mfd: add Airoha GPIO system controller driver
+Message-ID: <179689854064.50849.1196756313976947672@kernel.org>
+References: <20261204193857.3801624-1-john@phrozen.org>
+ <20261204193857.3801624-3-john@phrozen.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,95 +65,149 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204193857.3801624-3-john@phrozen.org>
 
-On Tue, 15 Dec 2026 10:49:57 +0100
-"Kory Maincent (AddSecure)" <kory.maincent@bootlin.com> wrote:
+--- checkpatch.pl (1 issue) ---
+Line 96: WARNING: DT compatible string "airoha,an7589-gpio-sysctl" appears un-documented -- check ./Documentation/devicetree/bindings/
+----------------------------------
 
-> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
-> int if the power is at its maximum of 99900 mW and the voltage is below
-> 46.5 mV. As the PoE standard specifies the operating voltage to be
-> between 44 V and 57 V, this overflow is highly theoretical. Let's still
-> fix it in the code to avoid such an issue.
-> 
-> Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
-> Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
-> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+On Fri, 04 Dec 2026, John Crispin wrote:
+
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
+
+> The GPIO system controller of the AN7589 holds the pin controller and
+> the PWM controller. The pin controller is a child node. The PWM
+> controller has no node, so register it as an MFD cell.
+
+How is the pin controller registered if it's a child node in DT?
+Presumably via "simple-mfd" in the DT binding?  If you only have a
+single cell here and nothing else in this driver, why does this need to
+be an MFD driver at all rather than registering the pinctrl device here
+too, or handling this in the pinctrl driver?
+
+>
+> Signed-off-by: John Crispin <john@phrozen.org>
 > ---
-> 
-> Changes in v3:
-> - New patch
-> ---
->  drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
->  include/linux/pse-pd/pse.h    |  2 ++
->  2 files changed, 16 insertions(+)
-> 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index ae31175921a07..515a0e0026cb9 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
->  	}
->  	if (ret < 0)
->  		goto out;
-> +	if (ret < MIN_PI_UV) {
-> +		dev_err(pcdev->dev, "Voltage too low\n");
-> +		ret = -ERANGE;
-> +		goto out;
-> +	}
+> Changes in v2:
+> - Drop <linux/mod_devicetable.h> (Uwe).
+>
+>  MAINTAINERS                      |  1 +
+>  drivers/mfd/Kconfig              | 11 +++++++++
+>  drivers/mfd/Makefile             |  1 +
+>  drivers/mfd/airoha-gpio-sysctl.c | 42 ++++++++++++++++++++++++++++++++
+>  4 files changed, 55 insertions(+)
+>  create mode 100644 drivers/mfd/airoha-gpio-sysctl.c
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 857ad039c997..196b0be1ab8b 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -22334,6 +22334,7 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/mfd/airoha,an7589-gpio-sysctl.yaml
+>  F:	Documentation/devicetree/bindings/pinctrl/airoha,an7589-pinctrl.yaml
+>  F:	Documentation/devicetree/bindings/pinctrl/airoha,en7581-pinctrl.yaml
+> +F:	drivers/mfd/airoha-gpio-sysctl.c
+>  F:	drivers/pinctrl/airoha/pinctrl-airoha.c
+>  F:	drivers/pinctrl/airoha/pinctrl-an7589.c
+>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 81b5cb566996..65afbb32ad16 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -32,6 +32,17 @@ config MFD_ADP5585
+>  	  the core APIs _only_, you have to select individual components like
+>  	  the GPIO and PWM functions under the corresponding menus.
+>
+> +config MFD_AIROHA_GPIO_SYSCTL
+> +	tristate "Airoha GPIO system controller"
+> +	select MFD_CORE
+> +	depends on ARCH_AIROHA || COMPILE_TEST
+> +	depends on OF
+> +	help
+> +	  Say yes here to add support for the GPIO system controller of the
+> +	  Airoha AN7589 SoC. The block holds the pin controller and the PWM
+> +	  controller. This driver registers the PWM controller, you have to
+> +	  select the PWM driver under the corresponding menu.
+> +
+>  config MFD_ALTERA_A10SR
+>  	bool "Altera Arria10 DevKit System Resource chip"
+>  	depends on ARCH_INTEL_SOCFPGA && SPI_MASTER=y && OF
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index 0697f8bbb65f..02e01adbc261 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -200,6 +200,7 @@ obj-$(CONFIG_AB8500_CORE)	+= ab8500-core.o ab8500-sysctrl.o
+>  obj-$(CONFIG_MFD_TIMBERDALE)    += timberdale.o
+>  obj-$(CONFIG_PMIC_ADP5520)	+= adp5520.o
+>  obj-$(CONFIG_MFD_ADP5585)	+= adp5585.o
+> +obj-$(CONFIG_MFD_AIROHA_GPIO_SYSCTL)	+= airoha-gpio-sysctl.o
+>  obj-$(CONFIG_MFD_KEMPLD)	+= kempld-core.o
+>  obj-$(CONFIG_MFD_INTEL_QUARK_I2C_GPIO)	+= intel_quark_i2c_gpio.o
+>  obj-$(CONFIG_LPC_SCH)		+= lpc_sch.o
+> diff --git a/drivers/mfd/airoha-gpio-sysctl.c b/drivers/mfd/airoha-gpio-sysctl.c
+> new file mode 100644
+> index 000000000000..40b3251200f3
+> --- /dev/null
+> +++ b/drivers/mfd/airoha-gpio-sysctl.c
+> @@ -0,0 +1,42 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Airoha GPIO system controller
+> + *
+> + * Copyright (C) 2026 John Crispin <john@phrozen.org>
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +
+> +static const struct mfd_cell an7589_gpio_sysctl_cells[] = {
+> +	MFD_CELL_NAME("airoha-an7589-pwm"),
+> +};
 
-There is a check for 0 a bit higher up.
-Why not merge them?
-And put both the read value and the limit into the error message.
+Nope.
 
-If the read voltage is a measured voltage then I'd also allow values
-that are 'a bit low'.
-It isn't entirely helpful to say 'error' when resistive losses have
-reduced the voltage to 43V.
+This is an abuse of the MFD subsystem, since the 'M' is for Multi.
 
-David
+> +
+> +static int airoha_gpio_sysctl_probe(struct platform_device *pdev)
+> +{
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_NONE,
+> +				    an7589_gpio_sysctl_cells,
+> +				    ARRAY_SIZE(an7589_gpio_sysctl_cells),
+> +				    NULL, 0, NULL);
 
+Bonkers!
 
+Does 'simple-mfd' work for you instead?
 
->  	uV = ret;
->  
->  	tmp_64 = mW;
-> @@ -822,6 +827,11 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
->  	}
->  	if (ret < 0)
->  		goto out;
-> +	if (ret < MIN_PI_UV) {
-> +		dev_err(pcdev->dev, "Voltage too low\n");
-> +		ret = -ERANGE;
-> +		goto out;
-> +	}
->  
->  	tmp_64 = ret;
->  	tmp_64 *= max_uA;
-> @@ -1976,6 +1986,10 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
->  			       "Error reading PSE voltage");
->  		return ret;
->  	}
-> +	if (ret < MIN_PI_UV) {
-> +		NL_SET_ERR_MSG(extack, "Voltage too low");
-> +		return -ERANGE;
-> +	}
->  	uV = ret;
->  
->  	tmp_64 = pw_limit;
-> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-> index 17738ffcd224f..c0c83b5b0873f 100644
-> --- a/include/linux/pse-pd/pse.h
-> +++ b/include/linux/pse-pd/pse.h
-> @@ -16,6 +16,8 @@
->  #define MAX_PI_CURRENT 1920000
->  /* Maximum power in mW according to IEEE 802.3-2022 Table 145-16 */
->  #define MAX_PI_PW 99900
-> +/* Minimum voltage in uV according to IEEE 802.3-2022 Table 33-11 */
-> +#define MIN_PI_UV 44000000
->  
->  struct net_device;
->  struct phy_device;
-> 
+> +}
+> +
+> +static const struct of_device_id airoha_gpio_sysctl_of_match[] = {
+> +	{ .compatible = "airoha,an7589-gpio-sysctl" },
+> +	{ /* sentinel */ }
+> +};
+> +MODULE_DEVICE_TABLE(of, airoha_gpio_sysctl_of_match);
+> +
+> +static struct platform_driver airoha_gpio_sysctl_driver = {
+> +	.probe = airoha_gpio_sysctl_probe,
+> +	.driver = {
+> +		.name = "airoha-gpio-sysctl",
+> +		.of_match_table = airoha_gpio_sysctl_of_match,
+> +	},
+> +};
+> +module_platform_driver(airoha_gpio_sysctl_driver);
+> +
+> +MODULE_AUTHOR("John Crispin <john@phrozen.org>");
+> +MODULE_DESCRIPTION("Airoha GPIO system controller driver");
+> +MODULE_LICENSE("GPL");
+> -- 
+> 2.34.1
+>
 
+-- 
+Lee Jones
