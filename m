@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452310;
-	b=Dxf5mVcLvWI6fO/CShjE154GKctSX59azvX5uSt5oOzobohViU86knZeNauikgBQjZNN
-	 /jCtNmCpWpew9KksS+butpW3ddb+h2hNk2Y/ZmgSRWt9RbF/SESqCLkj9N3ZwjkJpxpzQ
-	 Jk7E6S1iZsY84KbNkp3yP1pwbECQLWZjjcpJirF5LbmjpilC49nYANZotNaWXfiP3e0AJ
-	 EF+WXQh/2i4bB6IkKft3odkpj0CAzLtE4G1mnk3TSWd7fmESBvLLIHUwX3OxmtbwoSQZQ
-	 jn4pUPb/AaXqLj/qg1tpIs6y63Xew2uIIjW/9SDKjYV50roAARx3+F4eEq+CGf3j8bw==
+	t=1797452679;
+	b=UBpQTZ0pbTAH107lNF1kx9OlsQqUfPlOlItux6+26jtU5W4YJhayWVBurCHQxNAJhjcs
+	 V4IPY+uvndn9W08oHQsbLSg/Ywo/wLvYDft1lxvM01pqD1JLUuLCeI6IE5YvYFp+v3mwP
+	 R+F3/Cdwe1w2sVYiRQogRGAEPUQsVDr6BTqaDMdv2NvpV+7ljy4WKtbnO1c2vjSgp97FB
+	 C6rZEH3phnmkJkW3nj4sbJE0RHDHDIp5xIlKW4/E2QdxqtsZYYqCWQWV6gI7eNRTb+pgG
+	 wqL8JLxp/Ge7gYcqUJ+wfIFQGMQZy1nYhf5kupoXlWGKSRgsS589OvUnPeHzlY8QLdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452310;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=e8IrpwJuzvBCLQEalzxX9AvU5jI6Iu8UBc+YD0+7Dmc=;
-	b=m0uQverAKaKZlnpfJVP/i2Gi3jASjOm1P2YQU4lUHefKML+/336eIIcQoORB1Tx03miz
-	 UksBWBsM//oa9Vs6pzDKtK57MfBKutLjWAQ2vlmHyhcAHH4AyFqL3WSv5uqax+HhiUxFP
-	 MfCih5cSLZwcnqPQWyQFXre9oucq8IQF2jKX33QQGio3Sc6VocCCl77aB88U9NNhr1rdu
-	 1sG5RNG6oce2Vptim86fRPVjSRgk85ZyGKiBAOKCbMoNfaaNT14fZx+WtdNzevJZV3iw1
-	 DihIkXFvpc88ZUMeZQ281o+0b2qtZhpLNphSdYUZ+AoekTVlJyV4mXAjDyJrHXH+5ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452679;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
+	b=lFcIxXRiY8H7O+LZ/Wtt3Tbr8PnPW2TgKVPXpMWtzyPCfSZIcvlOxyrsOs6aiGWQVS3g
+	 YoaM53VHiUbOrUjmAVoRF2zb4OJjIp6qSafPV2hUuOckCst5OSMc5f4EuaJsnby/mrcVY
+	 eTcmWH7aGL6AC8I5QBdsk24xaJcPBKgWwYxgZBkQE+SjMWaRg5Nw3re7o5Zk7UbVqjC3b
+	 t24hLuJRoaHDfK3LMXRWeCgytXAhjoDwPC6vtl93bFmh+Ybm1qkKQPv9W2NfNRCTuVt/J
+	 Y3OcPw3uEXNde4QsdzesDjFObJm4ckxGudbdz/yyGYtQWgGX0H3Fai1fR2PBuYU2L2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="N/8yE1tW";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB78E606A337;
-	Wed, 16 Dec 2026 20:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB78E606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB186606A339;
+	Wed, 16 Dec 2026 20:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=N/8yE1tW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=e8IrpwJuzvBCLQEalzxX9AvU5jI6Iu8UBc+YD0+7Dmc=; b=N/8yE1tW8zTO/r6sHiCZd2wmCe
-	Kgli6uY0qToLRn5y2eNra+ISHQgerD20c67nacSkfcKeE6pw/4gGSKbb0qfzFMbHwBBe/xEb007e1
-	TCAfk+4iOjMACe8Txvhdb6otzVLm1/848l80LnpoxJWiApV/70qKXzXQsQEuZWRJH8Fc=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdvRv-005Z6F-0S; Wed, 16 Dec 2026 21:18:07 +0100
-Date: Wed, 16 Dec 2026 21:18:06 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-	Jose Abreu <joabreu@synopsys.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net-next v5 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
-Message-ID: <3f400afe-e157-480c-a08f-e77e979d590a@lunn.ch>
-References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
- <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85531F00936;
+	Wed, 16 Dec 2026 20:24:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452679;
+	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aVEhsx87NbwroItbMqxVrS7YOC4ExmiLqT5UBsG+vYLaAdmJx/DO9FP3yFsKXOa/g
+	 PO9dhqBUfGoUs6Sa5rhLb2DFRZ4I3jDRgjDfG+Hc+e7G+aD5jHxDHIb33JFQPhpKBs
+	 W42ZX1QgHc/EqpVr4mm+Fsy7rfoOOjopn9EzYEQ4Jlgzdln9x8y1HOaRERU0K5P42O
+	 J9v5lv3mV/Voy21uqTdm2GsXQpTjBBuOGu9enDw3ii8VO5sgB6T//Zw2fuKWDKGtAa
+	 brYQP4Np3GtQBwOG3xrOvfaRC5pNTrzHdyWnL7/OQrJKnyuh5QRgeXMsRVTWrgK054
+	 iMCM8U3le+d+g==
+Date: Wed, 16 Dec 2026 14:24:37 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Hari Nagalla <hnagalla@ti.com>
+Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
+	mathieu.poirier@linaro.org, conor+dt@kernel.org, krzk+dt@kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
+ Single-CPU mode requirements
+Message-ID: <179745267710.4075335.10820246579927174328.robh@kernel.org>
+References: <20261207091133.2114692-1-hnagalla@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,31 +60,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-shikra_ethernet-v5-5-ea0221089a80@oss.qualcomm.com>
+In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
 
-On Mon, Dec 14, 2026 at 08:23:12PM +0530, Mohd Ayaan Anwar wrote:
-> When "rgmii-id" is selected the PHY supplies both TX and RX delays, so
-> the MAC must not add its own. The driver currently falls through to the
-> generic DLL initialisation path which programs it to add a delay.
 
-This is only part of the story.
+On Mon, 07 Dec 2026 03:11:33 -0600, Hari Nagalla wrote:
+> Improve documentation clarity for the mboxes and memory-region properties
+> by explicitly mentioning AM64x Single-CPU mode in R5F Core0 configuration.
+> 
+> The updated comment specifies that these properties are mandatory for R5F
+> Core0 in LockStep, Split, and Single-CPU modes, while for R5F Core1 they
+> are only mandatory in Split mode and unused in LockStep and single-CPU modes.
+> 
+> Signed-off-by: Hari Nagalla <hnagalla@ti.com>
+> ---
+>  .../devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml    | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
 
-"rgmii-rx" and "rgmii-tx" mean the PCB provides some of the delays,
-and the MAC/PHY combination needs to provide the other deal. "rgmii"
-means the PCB provides both delays, and so the MAC/PHY should not
-provide any delays.
-
-> +	if (!ethqos->data->phy_managed_delays ||
-> +	    ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID ||
-
-So this is not fully correct. The value of ethqos->phy_mode should not
-matter. Just don't do delays at all if phy_managed_delays is true,
-pass ethqos->phy_mode as is to the PHY and it should do the correct
-thing.
-
-    Andrew
-
----
-pw-bot: cr
-
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
