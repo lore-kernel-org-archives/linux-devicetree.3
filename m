@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428467;
-	b=J6TDUfqGR9t6jPdEafPtQlvwweAQC6cbvESbegDogNkNbNjiQIzIgKXttkGmeavUpHGn
-	 O4vUbTNoWJn1dElmzw/p5CqeDVOuOzyX+2etGvSe2A08UGyTkp0qGTvDcC7Tiw83jFeAC
-	 +Ycrb0ikN6CkvLMZyGqa/pnG21yvQEykJRIFKBIO5osxhDveCr95N/sJX9BJFtJKPwQvE
-	 3ZxVRKhHovm5nCi5iwVFsh+BzkySzb4/7wqboAQ7LQa9zWqrLrMYMx3ZOOMZTCrksMuDn
-	 niVa2HouRhiTq7LwOS0nOmJ0eCjxsmUxHPEDCVdkbLcnQlamLpuBf1NKMwxWlbZacag==
+	t=1797428512;
+	b=lYuYXCED+IAOGNHX3xeD5kEOSEtU0FUve1LXifG9ZPqzj+PQMX+ZLCaG2dlf3BGriRcb
+	 bypJi5tDOfUgeorBfAi8fAZX3wbHVtS1GGsuKkMASAcBa7dMBAf9qa19O8qs7nMjXweOR
+	 I0St6AcOuJLSjPw8qNlzmXgQji0A6NEpMWuFUvULME6K12fUXdItwV/qKI4CextFVdN7j
+	 19VzEbPRM+hXC/NB50r5I2jvel3KFl4tN1kvC8du8o5sm2NYHftbdvqAx2RsKWbo/nxP4
+	 rlnXhyhFmlqt6048GaHvU9IkMicxHJQzQ6ORKr6ysx2I3YYSwNZJjIZd25AXWwOyzWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428467;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=;
-	b=v442+0oYKl7gkruk+IVZvgJNEQ7LMJIxh0F1n7+EnvJye/4PnTSai05t7n1sC2ac3yrD
-	 bhv2JYg9xltZI+s8bDNCKmkDjggtf7vcNKbplIOdnAG4SGcj/V+0v8YCJniCSkoUEtkjW
-	 2xpsT8vkR623uwCnjkm6Wqah0W4MlQuriBPfwrOEv5OjOZjyKWABKj1ezPeMJFfyr+TgM
-	 RqGaBii6cZNUBwUQnzdBh3c4l0OV/bFjnEKhakSFTvutUeI49KAyU7dFNCSh6EF7eh8Ag
-	 FIxxrNEGo7qVuObUd90kWSLMpoVacCNyDog7ph7K3/Qz9E6QDg4fflzHL2k5j7xyJhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428512;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
+	b=I3gMYJDfRiF0jp7C0nebfoUvFJf2qgD475p8eseU635ffSVDT/DEgHQuwJPZ8AnvHlYT
+	 GccHdzJh/wNxEPH0hovy8J8lwbwa89i3QNU1j5R10X/A8jpzue/wz6WDN8ot9XtHpfWvg
+	 EcnjrF6PsadP7J5nOmMliTbQn5zYppBOZscqEJkX5VbB2D+QgocwTzaKqsQXBB9kRjTE0
+	 LLt6Nh0ZQbpp1JoBgqb+eYn54bSDhP9mHvTkKq+63TOYAgsZai8Lc0524KQ45NILVez0/
+	 vHJcB+sOUiUs+LtpBiWDPhMHyzayoBaKSj0IUpz4bgefA2Z0EGyj/Pamw+nqWXpUIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WySJwruY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P1Tryb7a;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB61606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB61606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AE1606A31D;
+	Wed, 16 Dec 2026 13:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AE1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=WySJwruY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P1Tryb7a
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id E6D261380337
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:41:05 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 08:41:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797428458;
-	 x=1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=
-	WySJwruYGjQH1+YFxkWj/AS06DWo4kvfu9eNglSnrUYoE0b5nKf87G3Q1cMWX0hp
-	Z7R5AmHBQrcpS8XH5RRbV/3z9cGE99p9e+53kLNZ01PI9le2tYQwumSzxeXaDdWV
-	dXBZmJnQj75WCpWl6XF6JbWMPFgSHXblE6l2AJXd4jxZ7R9fWvIMn/IVhf4F40p5
-	oNrBGTvyWmtxuW5dfPc9PhIYkdV0ltMEBHzKqxpRFaaj//kcO1DBOlPN0NmrTQyY
-	02FEPkIiqpNyw1YUBeAwksy8/JE1L5Gzzst6fLGj+XfTsno+lCdF1ZW/AMpT4d0k
-	hcmR42PNTeEoyFlOx9K7uA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797428458; x=
-	1797432058; bh=dJClKh9D715jhbTV5bbBlr4do8pDB084K3cJuyegaqY=; b=P
-	1Tryb7aS5nRqz/h/qARr+RHn6KPNNlhmkmr2PNwmAskr39TOrCZZUOBh2bVG265b
-	jpOFj+q3LdFJOMYQTIhRK6p+tjcEE76pqMTDLz2TlgQXc2/EbDOzoPPfo7EiHQDz
-	6BijW9uqa+HwDMUH6rQkN3U3Yo9XQsEgI7TlNP+bMnQPx7/Yni6gvOFTBAbpeiw/
-	ZUe6YV7Jsl2vyUzIq4SHeiO+mK/minVodGUC5SH5MzZR6H4jwT8lMwYkhc76xDTa
-	4n2Tsd2An8sDsZoSOUC4zbGTOnyRUiPhFBQBg3Hn7C7TTNYqVafdLkyXc7Q3/p0q
-	bccCZZgg10ssq/nJLDZ4w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797428458; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:K1k56tcbQ9lAaFW6mPgIJ5Ds4bENUnjjwkJLhSPaPX7qy+w
-	ZtWourlkziqRZQ5QbF+U/+IUAG06Nmd22V5e3eXGSs/oy3zHpg0b2FwHv1zwtTSR
-	4260EigXFd5btd/2BbzmYpjmYXD9d0M097L2NTNG7Fl8AIcLinLNEkYOvfAFQuwO
-	pGbc0Q7MmqcBawZVXe0utlszvR5t+bEs/wODjDvQ4tvromWYPk3g4fr8bXZMYeog
-	PyCbk5JFKKXMf7678tLufb9yYAq99XxYoWSfDCW5lqJK+eu8P1FXfln394IrtwhR
-	hWQAOtpsGid4JGxnG8rXJz350idTGbOdZwX1MXw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jNr680Crp2hL1Z42+VG9WMmp40ooapZYZkvP29nlg9c=:LKrqJ4hLcrXIiNXfT5fNBRprkmDquR+10jNVg4RKI8c=;
-X-ME-Sender: <xms:5JQiawHSaCqYI9lbY5aQ67G0SguWS8gH1IucE_dft4Vy_YRNoYENpA>
-    <xme:5JQia0IkyY1EMFIaKHnj_nwZq74k6HCV4y8Kfuu22n-g2m3gH9cBSptwEe9BND8_-
-    Kom3Mqr7vuGFqIlV1ivQA-LzM78T0kMjpCyV0IzkXYFiLKYiPNeHQs>
-X-ME-Proxy-Cause: dmFkZTEN8kUqn3XAYVDyGVZlYeGHab7JVvQ4ytpBisOdy+hZc8Qy6o6CSvOMFKiwvyMkvB
-    kSNuIE32ygS4TOLFWa/5SBy5AfzjcRH76nM9JtrkH9g/YlseSE3+NmlLvcK5gMf5z5DGCs
-    OHIRMRfPvQ0C2qp6LZdMnB/uNmCWreDGPlVzY949O6A3jJC73sUEeCdIXCl7+zpirZVUtR
-    n+O312EvXQDGuXFS9EWVIEGSOwWq0nErmXKeF8crNlnPqTBArrF7Djzfwg5HsiUQiOMN0C
-    jYDyoyybwseDdyvBRNvzgWoa4KdNOAtijE2AYbOywzEGFtf3YmHN9Xde9p4bTVUfYzOkNv
-    zCg1UGz0mIhTNhbnIqkrr+1Ah0p44+i+0CbjYmORmSDboq9Z99wJu7l3faDZe30FRgeGX0
-    o4NksoaHXATN1JmPhehB5SNGZnKzDZJPSwPekem2hEMdre7RTu/kEDdhD8xjY5BScle+ah
-    sxqMS9vsmQvYTyaiQhcL/BBZkJyt8obiqLCSDkl1w8EHkyvuYGtE+XBg5cMsUYsTsHUiqF
-    A3ngytEk7j8gCEB/nHcs2h8EUfSzHEWc6zcGx+5T7L+T9rgOlg/2tn57/psumgsEIQn6/Z
-    t8nn073VVLqGbs5Y0yV0RWwIdMrCcP51jsAce6vu56SCzId9boZnSIGX9CYQ
-X-ME-Proxy: <xmx:55Qia3o99Tl_aiR08Fa54W84rDgFo9Qz93APLeBzG5AhQzwmZuTYCg>
-    <xmx:55Qia6ZkRxin0iYdhguSqXJhvry6IvexO13WQnxX8Z-uNG-swOXegw>
-    <xmx:55Qiay4eeoLEA-e4QXtgM41tp0Lp4tXn67kRiwIxDj_g6B-JhhkgdA>
-    <xmx:55Qia9TEnl3sqQxywDF13v3_QftEzPg4x6Z6wxdVYLgEpf83tre3Qg>
-    <xmx:6ZQia-DyCk3JnTe9QLMa_kJlraq6ljEEsa2vFP4pgrXrVEX55h6sm_ZT>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id AECFEF8009C; Wed, 16 Dec 2026 08:40:52 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RRijiPBt
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0053D4E419DF;
+	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C619660887;
+	Wed, 16 Dec 2026 13:41:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 88ABC103C1127;
+	Wed, 16 Dec 2026 14:41:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797428504; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=xIkLe5QZzL78279phR2wNsd4lMGBia/RmGetGDtUWAM=;
+	b=RRijiPBt/zuM6cnr0SpxbcrfSJO9k/SxNxG1YWFjzccQ/KM1lH9qy7sDN7kCXaH3gPzB+2
+	vzxUWYvrxK7ihrkJVlhuciHdjy+wwjST4vBU9mL4jwwa+vRhMkcp9z5oeoV2seL/7gyjiu
+	c/vkkNm6MPo3uJwgz/im1w0ATJTndlw/XqpSrHXxadnIXSFhdKfhkSXegQKlpOeoFBTMrp
+	RCSSx3qN+9WKZx6HuP5xlAQZhedHb6DYo31GXu0hnlOy+fUyt3AOsMEPAiNhiG/+ajWBdq
+	65TDnsyGHs6sOWhmB7YhSTo5j6dybdICL2bhwrcI7Tq9quJSMpcUYtq2oEPSKA==
+Message-ID: <489c27e5-727a-4954-9224-908063c0dd35@bootlin.com>
+Date: Wed, 16 Dec 2026 14:41:38 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,57 +62,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AnFnv81FK2Dw
-Date: Wed, 16 Dec 2026 14:40:32 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Randolph Lin" <randolph@andestech.com>
-Cc: "Jonathan Cameron" <jic23@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Paul Walmsley" <pjw@kernel.org>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
- "Randolph Lin" <randolph.sklin@gmail.com>, linux-riscv@lists.infradead.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Mina Hui-Min Chou" <minachou@andestech.com>,
- "Conor Dooley" <conor@kernel.org>
-Message-Id: <89251764-3288-40f9-965e-8e4bc24c3d2f@app.fastmail.com>
-In-Reply-To: <20261210100008.3628967-14-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
- <20261210100008.3628967-14-randolph@andestech.com>
-Subject: Re: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes
- SoCs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
+ avoid integer overflow
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, roman@damex.org,
+ maxime.chevallier@bootlin.com,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org, Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
+ <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
+ <20261216132833.54ac9775@pumpkin>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261216132833.54ac9775@pumpkin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 10, 2026, at 11:00, Randolph Lin wrote:
-> From: Mina Hui-Min Chou <minachou@andestech.com>
->
-> ERRATA_ANDES_CMO depends on ARCH_R9A07G043, so it can only be enabled
-> for RZ/Five, although other Andes SoCs, such as those using the A27L2,
-> need it too.
->
-> Drop the dependency, and select ANDES_LLCACHE and CACHEMAINT_FOR_DMA
-> from ERRATA_ANDES_CMO instead of ARCH_R9A07G043, so that the errata
-> always comes with its cache driver.
->
-> As ERRATA_ANDES_CMO is default y, it is now also enabled in the riscv
-> defconfig. It only acts on Andes cores, so other platforms are not
-> affected.
->
-> Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-> Signed-off-by: Randolph Lin <randolph@andestech.com>
 
->  drivers/soc/renesas/Kconfig | 2 --
 
-Acked-by: Geert Uytterhoeven <geert+renesas@glider.be> # renesas
+On 12/16/26 14:28, David Laight wrote:
+> On Tue, 15 Dec 2026 10:49:57 +0100
+> "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com> wrote:
+> 
+>> The calculation of uA in pse_pi_get/set_current_limit() can overflow an
+>> int if the power is at its maximum of 99900 mW and the voltage is below
+>> 46.5 mV. As the PoE standard specifies the operating voltage to be
+>> between 44 V and 57 V, this overflow is highly theoretical. Let's still
+>> fix it in the code to avoid such an issue.
+>>
+>> Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+>> Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
+>> Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+>> ---
+>>
+>> Changes in v3:
+>> - New patch
+>> ---
+>>   drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
+>>   include/linux/pse-pd/pse.h    |  2 ++
+>>   2 files changed, 16 insertions(+)
+>>
+>> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+>> index ae31175921a07..515a0e0026cb9 100644
+>> --- a/drivers/net/pse-pd/pse_core.c
+>> +++ b/drivers/net/pse-pd/pse_core.c
+>> @@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+>>   	}
+>>   	if (ret < 0)
+>>   		goto out;
+>> +	if (ret < MIN_PI_UV) {
+>> +		dev_err(pcdev->dev, "Voltage too low\n");
+>> +		ret = -ERANGE;
+>> +		goto out;
+>> +	}
+> 
+> There is a check for 0 a bit higher up.
+> Why not merge them?
+> And put both the read value and the limit into the error message.
+> 
+> If the read voltage is a measured voltage then I'd also allow values
+> that are 'a bit low'.
+> It isn't entirely helpful to say 'error' when resistive losses have
+> reduced the voltage to 43V.
+Yes I know this wasn't the best idea. I will remove this patch and 
+saturate the result of pse_mW_to_uA() to INT_MAX directly instead.
 
-Gr{oetje,eeting}s,
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
