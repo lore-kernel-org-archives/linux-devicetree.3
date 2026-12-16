@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412485;
-	b=XjfmVXT8yx2y5cNA6ssSp9t6eIPPVoaLg9SKlV39ISHytDYvoX1h7ZSk0ioR/2qhHkdI
-	 e9gxdzRcbMB3ZVIJ7QISELhWWk4LsZ0beAX2Z7OOGPjLpctAOQCmNnb6GwtfDmQJ1xCvd
-	 8vwLy/B/L28urN/emaKDqNvxHWonOMNuElUbRXyR1u6sMk0IT70D3FmxU3b5zPFKwrcRv
-	 lTa7LVppFhc5+KYXEArQ1HzPY5Zoex1TViRBhLVRHobGKCkU2uvUUzcb4chu1X7cJi5dR
-	 +FVMrBj01SONeKXlXq9B1K8cHd+iwl5pKPQs8MoX2y7ShUdne/GluByPI+2pa0EhDoQ==
+	t=1797412612;
+	b=JTBNmjkH4QPJ+c5xtpcpzXHtCdhU3/2c3tppZ6fV6HThbhydN6VHXlx82lI4hZHRXaAw
+	 g5IyVkrwJFTKJSCobzFzSR1wgF0FX5RreUVW5v2CrXhxq+W303g6IkklsiqCXhgYtTVBD
+	 wxxJKtady5kYLB+mgq+Icnve95a7P3y+gT+C1ll/dS/x8AfVlbX+It7+DmXPQAdy5V/DO
+	 9zJcCzxGhGTiBJ8MjZ6s0Jg3t5oUYsaQlxQ5D9s57XgG8xsFIv3GSLXh0TZJSMnGgTo2T
+	 QkLLdmu48Bk3kL036kaMauGrnlTSRb6ZOL2VcC7wG9vHaK42ipujqOFBUdYTkBOAiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412485;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-	b=B2w8M2GQYmd8ZEeRRdjoX9I2S+NjtWi80FuCnx61FqYoCto0s4EvxR0e/yDyKURmJvIo
-	 QMOaXY9/6RHIi+iTNA09hswiL5KZd3GEQe6RNPCchC295zlztk6rBT+uIPbm7zImR1oFq
-	 T2XA7Qv/vxVd5zt8DzOhLuDb6dHSYuDHhnGD0iTzPMYv9U4b1iKo3ryDCqi1GZAExo6Um
-	 VVEV6ENqO7v58KczFdOCvW+WlaIaRyvNNSyktCLb5n6bthJcPdlzKu/5ybi+7ZGrNrvdB
-	 lsK/GmFnY+Q5cYB4PDQsIHL2sCbWyYI6/EoyKHZaKR3kk9swLQvl9siML0IwgABV08A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412612;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=;
+	b=glprEeQLXY17xmr3uneeyh654y9oAH8Z0j9W84cbOal4MubFPF04rPYLSYsuRPGJRg+/
+	 yPwivezOegd982UJeBi2D8eYCACrnmlnxDyuteJyJV5k0fYl/P8lLXgNhS5Oca6v2R+wj
+	 WpzQXhEhJZ1ohN577QfBTFK2YzceIfSnz/3fiXT404XNtPZKNJ9j6KuOFPE4RTxrK2HwB
+	 RhzMYxreETSAGMp6/llgsrv+rCIIWVM82krWGvtHtr8qkiCnLhr8UqJCDLptApMg+1sRH
+	 dMv+wrxYzwBkFX2auaKDWwW1ioLr9NONlAxY2euQwyp7/zuy2DKXFDpxzmzlaAUs0fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3355BA6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D06F606A324
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D06F606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAA0606A31F;
+	Wed, 16 Dec 2026 09:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TlTZWOhm
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492690dd5daso1333950f8f.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:14:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412483; x=1798017283; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-        b=TlTZWOhmZaDPPTmpFMHbTFMfGwPBfh1JSi4btFFgQ0V74f3B9jsywFO3cCVM0QWPXc
-         mIq44RO0Yq4GW1jYCYTYJhW4yNGLPHh4vVX1OJGt79VOUfBIcNkBgfCsd4PGSzSa/hua
-         AFNOPjiQ1UGTrkdMNiJwLrgf+L4lgzq53d9x+jiT38LH44nt6KpGrDt0EudP6i/hSYR2
-         q+3i3xRr/sKLC2jlr2UgFFVY5b5b/OTQ+SGAuhPuOZP3+W37S0ch7nKEzPJSsEKFD3kw
-         NLDfHl/+NR7GmYPPmE2za4Ikl62o65q6Ypxkobx4JJEyMtKCMqz+pyyMX75aHDp69GpD
-         Yqpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412483; x=1798017283;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QJnGd73jOelOSdjrKXraQPVBCtUvOJ9O/M3g2n+m5Pk=;
-        b=FB9G+Ji6UGZ3axjzibI9Gj2kdPnY22TPv4iDmBcI88OgxSA55Q8N3y1Hti3NaZFdO8
-         G38cmcttKnojb9iXbwUzPXKvnoncYppRXuI8/eq2Iz/tjJpnVOr4DF5Eflg4CSWmZ9Fe
-         NC5zOQ8kosc7qBLwIeC3AjvLrgMJUZaaoQUBRHWQSPdZOpIPUwkBqngl42uO8qE+Op98
-         OaVAK8I71Iuv5jwiQaFx3+qg41gnW8B0lQH/IpYnH1AVwYK5AVQmEyLnYHFY5uyzA9NP
-         QJiQ6x2S2t+mRdLiu4CA91iPQkA5CGQ5nQzwHw1csFk2o+EjV3qL/Oia6do2QzPwAQHi
-         pa+A==
-X-Forwarded-Encrypted: i=1; AL+hErHOqaS7UVR92eJGqpg8gUwkEFA1gWZYZOcRc6O2lhgPLuY+TOxsWUqaVqiqy07qTuZZYI197L9Fo8ZH@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6k1VB6XUzGFoL8D02pfBQJK1JphHCYyg4VQrUf02y3eqU/7bS
-	MH81MeGGoVSrLPU3R9tsR8WYBiO2e/F8ieNaavYj7foVD+/MkgeL55Sb
-X-Gm-Gg: AZFdTZcAnKOZnE9sVDfmqZouPT4v0KKU10b1SHTzHZm+aqwFlRLry/NpXj8r9ZBK5SQ
-	o7qGElly0LGAJX16+RK74EcoBRyq47QQMi4b7nqHFQ7Xbn25PcuxwQV0M+ZRcjk3QGsyq0XU6dK
-	5f+Gc7rLvmmfEgZd3wenH3E3y58b+O8I/n1LRucw4Qx1NCZMO9Yh6m1vuevOPJXT3QSQkJSJqYA
-	jXSJKPPIvA9Qxig7MICXIkT+VqjCW9kjXEBKqb0IJ5bQv8+VA+z065OC6TtIfgbt87Im92qIIX5
-	l8Z4oYLES+69jm2DRe6VIq43nXgafg9SWKyiu2eGmBcgfGMH75sG8bvvMSesSHMSnBFdjciD4h5
-	Ea8+AcpsVdQguHi7S0CnJehxlPSJyK0Z5+LiQPGfUnM7IPfJrT/HYpvA41ZMNV3aauFQd2xEKmF
-	zTAPxFNPboXuBpSKY1zz3CQPocW3CHw/69u4G0NEbcba7AflfPwJ7z4/cn7JZ5MdqZtuuuGGzt1
-	svuJkWiqUTgR+5DAnTjJag6LtAf8NU5OlC8FTLoK82tBwHKefBBNO1cruzJVPI7qzDbZgyGS/cD
-	vFguVo+uptGhXig2RMhd5bDPN8zLpo8crRytrQLj0KGX97nVUI4jITSRGHdtaHAiE01YRqNFiZ5
-	hx/3KW6jQH3p0vFTHJUlQGEhg3IEoq4UusWfAY/el+VDDmyFvWxJJvhf2
-X-Received: by 2002:a05:6000:41c9:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4ea7e9ed71cmr2683446f8f.30.1797412483180;
-        Wed, 16 Dec 2026 01:14:43 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm4274297f8f.11.2026.12.16.01.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:14:42 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:14:36 +0000
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: 
-	Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org>, George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <zudeodz6ogp6it7ncnmq3th5qjzbjfil76kusvtrcofoe2cfb6@tqmho56warlu>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214042325.3af02a1e@jic23-hlaptop>
- <ficwz2iu46rb3l24rdzblb65q2rt67yh6ntlaa5mtu6qecnaes@e4llbdsga7yg>
- <20261216002823.51e52fbb@jic23-hlaptop>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3355BA6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C301F00936;
+	Wed, 16 Dec 2026 09:16:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797412612;
+	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l3355BA6utdf3p1f4T+OTJNvD0fbOPTTDeF6nNmNiDIvY4Bg1pbkQF5HMWkm0lhXx
+	 CrCiUdl3em9JqJg47zh+7qfVtzuFbDL9c9UmGE0Wpn3SCtSBs4V1B6rjBtcHwtBhh8
+	 Hn9QpYJMj5f12T14Dh9Ka2UQQx+X0vHRYmN+cNdxenbiXaKeqTxYhhdrhIN1qkyYr9
+	 44AT+UkgY2XiZrq9NCv3iQRcy9w44b9PxcoXVuzfTzXgF7MoTI/X6rm4lwcwOR8n9Z
+	 F3JYcpKkiTxo9G+om0BmjRrg4r3gbvzWWbfFauq9ZMBVAZzf9WWHCUyO326dmAK3KI
+	 Q0NPK6Ep0bWdg==
+Date: Wed, 16 Dec 2026 10:16:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Moteen Shah <m-shah@ti.com>
+Cc: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org, nm@ti.com, 
+	ssantosh@kernel.org, u-kumar1@ti.com, gehariprasath@ti.com, vigneshr@ti.com, 
+	afd@ti.com, a-limaye@ti.com, y-abhilashchandra@ti.com, johan@kernel.org, 
+	kees@kernel.org, jm@ti.com, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v5 1/4] dt-bindings: soc: ti: Document the
+ ti,tda54-mcu-scm-conf
+Message-ID: <20261216-comical-enigmatic-frog-e4bafe@quoll>
+References: <20261215135147.1094419-1-m-shah@ti.com>
+ <20261215135147.1094419-2-m-shah@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,120 +61,156 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216002823.51e52fbb@jic23-hlaptop>
+In-Reply-To: <20261215135147.1094419-2-m-shah@ti.com>
 
-On 16/12/26 00:28, Jonathan Cameron wrote:
-> On Tue, 15 Dec 2026 09:57:16 +0000
-> Rodrigo Alencar <455.rodrigo.alencar@gmail.com> wrote:
+On Tue, Dec 15, 2026 at 07:21:44PM +0530, Moteen Shah wrote:
+> TDA54's MCU domain exposes a shared scm_conf syscon region that other
+> peripherals, including chipid, access into rather than owning a
+> dedicated register window. Rather than a bare fallback entry in the
+> generic syscon compatible list, give it a dedicated binding
+> describing the region and the proxy/claim/lock arbitration scheme
+> that gates write access to a subset of its registers.
 > 
-> > On 14/12/26 04:23, Jonathan Cameron wrote:
-> > > On Mon, 07 Dec 2026 20:07:14 -0600
-> > > Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
-> > >   
-> > > > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> > > > 
-> > > > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
-> > > > wideband microwave upconverter.  
-> > 
-> > ...
-> > 
-> > > > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
-> > > > +	.type = IIO_ALTVOLTAGE,						\
-> > > > +	.indexed = 1,							\
-> > > > +	.modified = 1,							\
-> > > > +	.channel = 0,							\
-> > > > +	.channel2 = _mod,						\
-> > > > +	.address = _idx,						\
-> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
-> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
-> > > > +	.ext_info = admv1355_lo_iq_ext_info,				\
-> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
-> > > > +}
-> > > > +
-> > > > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
-> > > > +	.type = IIO_ALTVOLTAGE,						\
-> > > > +	.indexed = 1,							\
-> > > > +	.modified = 1,							\
-> > > > +	.channel = 1,							\
-> > > > +	.channel2 = _mod,						\
-> > > > +	.address = _idx,						\
-> > > > +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
-> > > > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
-> > > > +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
-> > > > +}
-> > > > +
-> > > > +static const struct iio_chan_spec admv1355_channels[] = {
-> > > > +	[ADMV1355_CHAN_RF] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.output = 1,
-> > > > +		.channel = 0,
-> > > > +		.address = ADMV1355_CHAN_RF,
-> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),  
-> > > 
-> > > It's a voltage channel, so why is hardwaregain appropriate rather than
-> > > scale?  
-> > 
-> > there's no raw value for scale to convert, and the attenuators are configured in dB,
-> > which changes the RF signal itself, as in hmc425a, ad8366 and admfm2000. 
+> Some of the claimable registers are gate clock controls, so also
+> document the required "#clock-cells" property that lets the node be
+> referenced directly as a clock provider for those gates. The clock
+> specifier selects the ePWM time-base gate by instance number.
 > 
-> That makes sense. I'd forgotten about that usage of hardwaregain.
+> Co-developed-by: Aniket Limaye <a-limaye@ti.com>
+> Signed-off-by: Aniket Limaye <a-limaye@ti.com>
+> Signed-off-by: Moteen Shah <m-shah@ti.com>
+> ---
+> Changes since v4:
+> - Drop ti,proxy-id and the 0x20000 byte reg. The node now describes only the
+>   0x4000 byte proxy window visible to the host (or VM), as suggested by
+>   Krzysztof.
+> - Add ti,unclaimed-write-access to mark the proxy-0 window, whose claim bits
+>   are tied low, so that it can only write registers no other proxy claimed.
+> - Describe the proxy windows in the binding description.
+> - Add an example for a non-zero proxy window and drop the unused scm_conf1
+>   label from the examples.
 > 
-> >  
-> > > > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-> > > > +		.ext_info = admv1355_rf_ext_info,
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_LO] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.channel = 0,
-> > > > +		.address = ADMV1355_CHAN_LO,
-> > > > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
-> > > > +		.ext_info = admv1355_lo_ext_info,  
-> > > 
-> > > So this is the control if we have no clock?  
-> > 
-> > For frequency, yes. It also configures filter_type and sideband. Other LO control
-> > can be found in the child channels.
-> You called out in the other thread that it might not be a fixed frequency
-> source. It seems a little awkward to have an interface that is kind of fixing
-> up that we don't know a clock frequency but isn't able to describe varying signal.
+> Changes since v2:
+> - Drop the additional "binding" from the commit subject
 > 
-> Mind you I don't have a good idea for an alternative.
+>  .../soc/ti/ti,tda54-mcu-scm-conf.yaml         | 93 +++++++++++++++++++
+>  1 file changed, 93 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
 > 
-> Jonathan
+> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
+> new file mode 100644
+> index 0000000000000..8e6c5de90eb53
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
+> @@ -0,0 +1,93 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/ti/ti,tda54-mcu-scm-conf.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Texas Instruments TDA54 SoC MCU Domain System Control Module Configuration registers
+> +
+> +maintainers:
+> +  - Aniket Limaye <a-limaye@ti.com>
+> +  - Moteen Shah <m-shah@ti.com>
+> +
+> +description: |
+> +  The TDA54 SoC's MCU domain exposes a System Control Module configuration
+> +  register region (scm_conf) containing miscellaneous control and status
+> +  registers for MCU domain peripherals, including the JTAGID/device
+> +  identification registers, boot configuration and status registers, and
+> +  device feature registers.
 
-The frequency value is used to key recommended filter settings based on filter_type
-value (wideband vs narrowband). Then, yes, the frequency value coming from an attribute
-or clock would be static with manual filter switching, mostly used while doing test and
-calibration sequences, or in real applications with fixed LO. The varying signal use case
-is covered when the filter LUT is used and the preset switching is controlled by external
-hardware (e.g. FPGA). When LUT presets are being used, some attributes becomes read-only,
-as the part provides some readback registers for effective values. For V2, will consider
-returning -EBUSY for read/write on this attr once LUT is enabled (guess I have missed that).
+This says you have ONE register region...
+> +
+> +  A subset of these registers is write-protected by a proxy/claim scheme:
+> +  the register space is mirrored across 8 proxy windows of 0x4000 bytes each,
+> +  and a host must unlock via LOCK_KICK. Any proxy other than proxy-0 must also
+> +  claim a register through its CLAIM register before writing through that
+> +  proxy. Proxy-0 is the default access proxy: its claim bits are tied low, so
+> +  it cannot claim anything, but it can write any register that is not claimed
+> +  by another proxy. For example: Proxy0's CLAIM0 register sits at offset
+> +  0x3100, while the same register mirrored at ProxyN sits at
+> +  N * 0x4000 + 0x3100.
+> +
+> +  The node describes only the proxy window that is visible to the host
+> +  (or VM) it belongs to, so that each host accesses the registers through its
+> +  own window.
+> +
+> +  Each of the 8 proxy windows also has its own fault status and
+> +  interrupt registers, but a fault can only be handled through proxy-0.
+> +  Hence, interrupt/fault handling is not described by this binding.
+> +
+> +  Some of the claimable registers are gate clock controls (e.g. the
+> +  ehrpwm_tbclk gates). This node is the clock provider for those gates;
+> +  writes to them are still routed through the proxy claim scheme described
+> +  above.
+> +
+> +properties:
+> +  compatible:
+> +    const: ti,tda54-mcu-scm-conf
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      The 0x4000 byte proxy window of the register space used by this host.
+> +      Window N starts at N * 0x4000 from the start of the register space.
+> +
+> +  ti,unclaimed-write-access:
+> +    type: boolean
+> +    description:
+> +      Set when reg is the proxy-0 window. The claim bits of proxy-0 are tied
+> +      low, so it cannot claim registers, and a register can only be written
+> +      through it while no other proxy has claimed that register. The other
+> +      proxy windows have working claim bits and claim a register through
+> +      their own CLAIM registers.
 
-> > 
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
-> > > > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
-> > > > +	[ADMV1355_CHAN_IF_COMPLEX] = {
-> > > > +		.type = IIO_ALTVOLTAGE,
-> > > > +		.indexed = 1,
-> > > > +		.channel = 1,
-> > > > +		.address = ADMV1355_CHAN_IF_COMPLEX,
-> > > > +		.ext_info = admv1355_if_complex_ext_info,
-> > > > +	},
-> > > > +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
-> > > > +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
-> > > > +};  
-> > 
-> > ...
-> > 
+But this and example suggest you have more. Why this is not implied by
+the compatible? You have multiple EXACTLY the same devices with same
+registers, but some devices have this proxy access scheme?
+
+> +
+> +  "#clock-cells":
+> +    const: 1
+> +    description:
+> +      The cell selects the ePWM time-base clock gate. Values 0 to 12 select
+> +      ehrpwm_tbclk0 to ehrpwm_tbclk12, i.e. the gate for ePWM instance N is
+> +      specifier N.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#clock-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +
+
+Drop blank line
+
+> +  - |
+> +    syscon@5e800000 {
+> +        compatible = "ti,tda54-mcu-scm-conf";
+> +        reg = <0x5e800000 0x4000>;
+> +        #clock-cells = <1>;
+> +        ti,unclaimed-write-access;
+> +    };
+> +
+> +  - |
+> +    syscon@5e804000 {
+> +        compatible = "ti,tda54-mcu-scm-conf";
+
+Drop second example, it's the same except one property.
+
+> +        reg = <0x5e804000 0x4000>;
+> +        #clock-cells = <1>;
+> +    };
+> +
+> +...
+> -- 
+> 2.34.1
 > 
-
--- 
-Kind regards,
-
-Rodrigo Alencar
