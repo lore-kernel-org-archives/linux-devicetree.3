@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410936;
-	b=iL/C7nsP12HG6k5ibTxtP1zW8HTHt/dSw+3dw8iwZ9VRchAt34APtvWHp/rbGnOAaAUn
-	 8D+Z5kkoSvw0NnSZGVXZla6hLb7gfgTbtuwwrMLRsDLhGY3JEXeKWGUR+lqRWjbSgBczW
-	 ZU/Ll8mQTI0OGpDCS1/sZ18DjaAtwO2NszEqIcL/daggzmtFGSvbHMnqwwsbCbP/B5OUk
-	 lONVYAWcxt/qMrVzKygTT6gmpPwEbm7eEROvooCi6QvnPrjVWWdxWSv3lgvN47AIMfR3T
-	 O5BkRnXt11+JDgVa6bEixh95we8Yq3hfTKCcq557XNtCImDmQSC8dfSa5mJM+AWaMvw==
+	t=1797411054;
+	b=ZJEBF7M32foWYsZt6lEDlSe1ditgOSVUUp4JDwoORdJt/SqvoHZZMX9yiJSidCOYAnQf
+	 WDNI2gQXfBoQtUQkHakGm/HO6IW+bk3lzN/KQ2GvJCVPktOlpnQi9CnwcQ7tkvbfWbgX/
+	 dnRVj92JxPohHKuJ+MFTp5OvkPEZZc1+nJz4nBttNOVNjpkQSzbUXaxIh6K7hRC846f+r
+	 S5gEbm6xEMI4BMSQiYgRv6+k/OoHaT2j5GoZ9AO9nkZWYj3eNUj35I4WsAKAeMSZ581aY
+	 OhmVu5uw9Lak7oEaPiMyb1F3xB9W6d1ksxTJJ8kPcejgca2ci7cxkMHbo8c/K7w4bjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411054;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=p1Ktxw6L1oSQLPyZ5ID4YqRrSsmHcmHUjs8Li5QeZ1M=;
-	b=bvhhPBKji4foz+srsKn0Og+8xGLG2w2001W0MoiZMp1nl6AdJYiyIicl8OEIF3xSbEDR
-	 NPbXxW2clncJqwHbn1T9uLYdpdoImav78uJ2MEiYC4vd5GxzT3z1lH/JoD39dxxVdGNr9
-	 XqB/coVcJQ4HUbwFlx+QzBP6xXYMK7aqdetPmWI32GEPTK8wV7lzflRGLKRpScRPOST1E
-	 jWVrtkATkW6BOQfYGvRcr8L28TtWALcxdNC9XIKS1h3iNorIYtYjMq/2tnKojMP20SyKB
-	 q4rse6oJ0G9lX3F+nbUvvZyrV3e/16Zkxx9JipBZZL6oDGdbD9ycPW/WMQ8hxHgbSnA==
+	bh=7x1Nmf5KONMJQ8n2g1WS4nB1dUWXYB53ozc9X7nXuLQ=;
+	b=2fvMhW4E3EGY1l9zHtBW5IQO+CwpeH5K2w658Lcyc3KIFEXEFppx9c/62SvK/zTkC1q+
+	 7ZuVxmRq0uZOBczT7Nbq1aF41YKzMW0K2MdGCGrkFS9iD/W5suIbwPkOikAgOUrrvEtKu
+	 RS59hSgLyLYKxekgDcJ/DcW5w6RYeXCjPQN3ZZcfOzN3JGw1nNIvctgL0Y9CDLlHtRf4X
+	 gSd0yJdidardvwd1oK5soQiaHx6fuYMmO2J9B+1v+TVCyAmznqxdHCzPVGJ7pxYAdNEO8
+	 0td/RRqaXzxVMVfvtGCc1B3bx3DzXZ91Q5Fm5e66EH3MpOIm8smT/3uicmvkv+rAZyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oebWnBV2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olxY9+ZO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D181606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7046D606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oebWnBV2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A3C1F00936;
-	Wed, 16 Dec 2026 08:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=olxY9+ZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F2D1F01568;
+	Wed, 16 Dec 2026 08:50:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410936;
-	bh=p1Ktxw6L1oSQLPyZ5ID4YqRrSsmHcmHUjs8Li5QeZ1M=;
+	s=k20260515; t=1797411054;
+	bh=7x1Nmf5KONMJQ8n2g1WS4nB1dUWXYB53ozc9X7nXuLQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oebWnBV2CPYToGhtZo/JU4RYRjFSD0FmPnDzGn6Ps+YTx8pM8R0vEV5n4AJwWcrZ+
-	 kmpUtWsruu2nxVhuzqfbO9jKh6CmHrChOK1D01KYrku1z0iZRgFjU6YuV6jk3fN2DU
-	 sAEiCARwV/lR2rmArSdO0s4f+4Ok8lAGwYI7qgzrTFoevvo6Nvajqq0NYPShuDS7Gm
-	 aEMvbm15bf4agq36gLW1r/VLYOtWo2gYrT4mIPVJiKwjJO6kAOYte9H7v5wb2F3fT5
-	 NY6M1kwqzDH14S9igeElxI7ydRA45EXPbxj1f5Zzm4GAGD8DY3PVKOuMxkGVtZDcU/
-	 k8oRXyDlDu3dw==
-Message-ID: <sashiko-outbox-272566@kernel.org>
+	b=olxY9+ZOqJSeqfGVQ9qzIDz8KnJZtIj3BkBnhdM5p0Q0fMXWctfXoxCfdIsvvALYt
+	 95BJfpzy3zR4t9DcIJuhOUimjBTp918HBUMxWJI377vzEc7XZi6ROUoMvgYDbylWF7
+	 9gmvQ9U6ATQSH+AnQKE3nbI53fAIM4eSdlfXkUMcE4NCLeIKff3sR3jxf30i/pMP7/
+	 jkPCwNjSv5Q5luut5oND+rjB+jlqRCdCmmpw7ivdnaro7Za/Nroq+c4xHQ0l7dDabp
+	 WwNFgJL4GRDwbLf1R7gJAhLaVlGtcmSQE6aT+aFpLMSEBZhRiDZ1Gkih/fDwsX+ck1
+	 noXm9Ghohr9ng==
+Message-ID: <sashiko-outbox-272569@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page tables
- below 4 GiB
+Subject: Re: [PATCH 3/7] rust: drm: add encoder abstraction
 Reply-To: sashiko-reviews@lists.linux.dev
-To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216081143.2332759-15-midgy971@gmail.com>
-References: <20261216081143.2332759-1-midgy971@gmail.com>
- <20261216081143.2332759-15-midgy971@gmail.com>
+To: "Albert Esteve" <aesteve@redhat.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261216-drm_bridge_bindings-v1-3-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-3-6d6239c260c0@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,99 +60,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:48:55 +0000
+Date: Wed, 16 Dec 2026 08:50:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] iommu/rockchip: rk_iommu_probe() check overrides
-  RK3576/RK3588 to GFP_DMA32
-- [Medium] iommu/rockchip: 40-bit dma_bit_mask in
-  iommu_data_ops_v2_rk3568 for 32-bit bus
+- [Low] rust: drm: non-vertical import style in encoder.rs
+- [Low] rust: drm: missing #[inline] on Encoder::from_raw() and
+  Encoder::as_raw()
+- [Low] rust: drm: inaccurate Encoder invariants comment claiming an
+  inner pointer
 --
 
-commit a11aabc112cfa160a284fb908e1de68c1b8b3c0b
-Author: Midgy BALON <midgy971@gmail.com>
+commit 038650c25b224bbe729963a9250383dac5059f6f
+Author: Albert Esteve <aesteve@redhat.com>
 
-iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
+rust: drm: add encoder abstraction
 
-This commit adds an RK3568-specific rk_iommu_ops variant with GFP_DMA32
-for page table allocations and switches to it in rk_iommu_probe() when
-the IOMMU node matches "rockchip,rk3568-iommu".
+This commit adds a minimal Rust abstraction for struct drm_encoder in
+rust/kernel/drm/encoder.rs and exposes it from the drm module, providing
+from_raw() and as_raw() helpers for DRM bridge attach operations.
 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
-u.c
-> index 45d78fca6758a..4e5a97bbd7d64 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-
-[ ... ]
-
-> @@ -1253,6 +1256,16 @@ static int rk_iommu_probe(struct platform_device *=
-pdev)
->  	iommu->num_mmu =3D 0;
-> =20
->  	iommu->rk_ops =3D of_device_get_match_data(dev);
+> diff --git a/rust/kernel/drm/encoder.rs b/rust/kernel/drm/encoder.rs
+> new file mode 100644
+> index 0000000000000..bc176175d1e27
+> --- /dev/null
+> +++ b/rust/kernel/drm/encoder.rs
+> @@ -0,0 +1,33 @@
+> +// SPDX-License-Identifier: GPL-2.0
 > +
-> +	/*
-> +	 * RK3568: keep the page tables below 4 GiB for the 32-bit walker.
-> +	 * Match on the IOMMU node's own compatible (not the machine) so
-> +	 * RK3566 boards, which share the rk356x DT nodes, are covered too.
-> +	 */
-> +	if (iommu->rk_ops =3D=3D &iommu_data_ops_v2 &&
-> +	    of_device_is_compatible(dev->of_node, "rockchip,rk3568-iommu"))
-> +		iommu->rk_ops =3D &iommu_data_ops_v2_rk3568;
+> +//! DRM encoder abstractions.
+> +//!
+> +//! C header: [`include/drm/drm_encoder.h`](srctree/include/drm/drm_enco=
+der.h)
 > +
->  	if (!iommu->rk_ops)
->  		return -ENOENT;
+> +use crate::{bindings, types::Opaque};
 
-[Severity: Medium]
-Does this override iommu_data_ops_v2 on RK3576 and RK3588 as well?
+[Severity: Low]
+Should this follow the kernel Rust vertical import style from
+Documentation/rust/coding-guidelines.rst (one imported item per line with a
+trailing // comment) to avoid merge conflict churn when more imports are
+added?
 
-rk_iommu_dt_ids[] only maps "rockchip,rk3568-iommu" to iommu_data_ops_v2,
-and RK3576/RK3588 device tree nodes list "rockchip,rk3568-iommu" as their
-fallback compatible.  Since of_device_is_compatible() matches any entry in
-the list, this check is always true, leaving iommu_data_ops_v2 unreachable.
+> +
+> +/// A DRM encoder
+> +///
+> +/// # Invariants
+> +///
+> +/// The inner pointer is always a valid, non-null pointer to a `struct d=
+rm_encoder`.
+> +#[repr(transparent)]
+> +pub struct Encoder(Opaque<bindings::drm_encoder>);
 
-As a result, RK3576 and RK3588 page tables are forced into GFP_DMA32 in
-rk_iommu_domain_alloc_paging() and rk_dte_get_page_table(), regressing
-commit 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available
-memory for IOMMU v2") and risking ZONE_DMA32 exhaustion on >4 GiB systems.
+[Severity: Low]
+Is this Invariants comment accurate?  Encoder wraps
+Opaque<bindings::drm_encoder> inline by value rather than holding a pointer,
+so the invariant is that self.0 is a valid instance of struct drm_encoder.
 
-Adding explicit "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu"
-entries for iommu_data_ops_v2 in rk_iommu_dt_ids[] and mapping
-"rockchip,rk3568-iommu" directly to iommu_data_ops_v2_rk3568 would let
-normal compatible matching handle this without the probe-time override.
+Encoder::from_raw() below also casts the pointer to &Self without noting the
+#[repr(transparent)] layout equivalence in its safety comment.
 
-> @@ -1390,6 +1403,19 @@ static struct rk_iommu_ops iommu_data_ops_v2 =3D {
->  	.gfp_flags =3D 0,
->  };
-> =20
-> +/*
-> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
-> + * bus, so the page tables must live below 4 GiB (GFP_DMA32).  The PTEs
-> + * can still carry a 40-bit PA, so the DMA mask stays at 40 bits.
-> + */
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 =3D {
-> +	.pt_address =3D &rk_dte_pt_address_v2,
-> +	.mk_dtentries =3D &rk_mk_dte_v2,
-> +	.mk_ptentries =3D &rk_mk_pte_v2,
-> +	.dma_bit_mask =3D DMA_BIT_MASK(40),
-> +	.gfp_flags =3D GFP_DMA32,
-> +};
+> +
+> +impl Encoder {
+> +    /// Creates a reference to a [`Encoder`] from a raw pointer.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// `ptr` must be a valid, non-null pointer to a `struct drm_encoder=
+` that
+> +    /// remains valid for at least the lifetime `'a`.
+> +    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_encoder) -> &'a S=
+elf {
+> +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
+> +        unsafe { &*ptr.cast() }
+> +    }
+> +
+> +    /// Returns the raw pointer to the underlying `struct drm_encoder`.
+> +    pub fn as_raw(&self) -> *mut bindings::drm_encoder {
+> +        self.0.get()
+> +    }
+> +}
 
-[Severity: Medium]
-Should dma_bit_mask be DMA_BIT_MASK(32) here instead of DMA_BIT_MASK(40)?
-
-rk_iommu_probe() only passes dma_bit_mask to dma_set_mask_and_coherent()
-on iommu->dev, which is used solely to DMA-map the directory and page
-tables for the 32-bit page walker.  It does not constrain client DMA
-masks or the 40-bit physical addresses written into PTEs by rk_mk_pte_v2().
-
-With a 40-bit mask, dma_capable() in dma_direct_map_phys() will accept
-table addresses above 4 GiB instead of failing the mapping if
-CONFIG_ZONE_DMA32 is disabled or a DMA offset shifts the address,
-allowing the hardware to fault on an unreachable page table.
+[Severity: Low]
+Should Encoder::from_raw() and Encoder::as_raw() be marked #[inline]?  Both
+are trivial one-line helpers in the kernel crate, and without #[inline]
+downstream DRM driver crates may not inline cross-crate calls to them.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
-759-1-midgy971@gmail.com?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm_bridge=
+_bindings-v1-0-6d6239c260c0@redhat.com?part=3D3
