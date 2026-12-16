@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386090;
-	b=Yj0ZeFBFFYTt9gA6+zeCH1vaxtN0A7Pgl8mTc6wTxK9LRY9XJl/jwevTvoWwlopMinVv
-	 hlMGXgSz4WIYLLt4zI6VrnkRgbqJWG7lnjI+5sUB3RI8MnztfQcMyzpE4lMt5lXjGY4vi
-	 MkIf3D6j0AHk5zvP1djD7zHBP1/BaabC+qfcxsV/coHpd64AqiSfzMqt0FeIjPOcuoZbq
-	 NQbt2YP4KTuSt7T/xbRwdJcDqvtAd+AUmcn84QXhAYad6dnr4QaT/kMUKxfcKInDIpRPl
-	 8HfCVeOfg3bYfQniTYg/00J5ep2fxDiprPXQVvqo+oITAi+tHFGhgvy5/qBVveRNJOg==
+	t=1797386319;
+	b=5oykl+xM4aWxjxd1QZdG28oWJGfYDElp2vPcuXGX/kPykH96sP7LBQct476mOc+Pilxc
+	 iBtTxi1rsThsUgEUlBRK/vkhG2CwzhyO//PKlM72i/BlinIxm/kvFwjwheQU7yWumZbed
+	 qsSeMpk5nii3zn62YGXqk4PYSd9fcr0I8gaavHC4770fgmNn+J2V5opsHUiEQKWak2QiD
+	 wnsfSFrDUmK0WQzGdsN1eVhG+XHyy+kkC1TKDipVjSQdiNJOYG2wHx0zX0qzyZM/0gBoX
+	 RYszwM0isTd6+evHCHc31wuJiGHXKDjm+IFn24xvPxQ39vn+TFVvbAgI+C1kwByvSew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386319;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=909aSrEMVw3oCbwRHkaIKoDcTQ/tEvebpSW6TnNN6W8=;
-	b=PIRvC00damC4dD86cahsNTGXNZEoK319YrD4VscfqG32ye3piUSXSxgypgOF/Of/CHEj
-	 kGmRVk0AUdUKDUSlU8MK1qTII8cuCgkLv5eWhIEb7/Oy8HTajXT8o2hy8E0FAnLuqjKMB
-	 VzTOK37nrIzmT5MUTlGihpn4yMGUXDvhf5R6SkZi5POzvVr82cQnxXTGo+Hjkp5tVAki7
-	 9VigSDi2i0uRagcCsOCkiWdgCsgW+NjwrzjYUTrQB0PIc0BWSNaOUxNP3ZylCizw3/gMe
-	 AOxiVUqw7tJQgkvUEyjdRKFvEtsVBpFFBlfmx04ZapxxpmDWdbGE/36zq6fL14aL0Ow==
+	bh=gdGr0cyWTH5lRDghjLJG8EzcPgDMN4D9pRaGdD8yOJA=;
+	b=JLyDbF11AZLD9aGsd9CuEpSOad+7PLCepNeg23I8/gMZdoQUiMWU5T7PjEXGcRTAebLD
+	 BB4ChggQTMHXJNeE1IHF0lTd/vou60oHe/KHfnNhgnpcTwNKpS/FneDCCBGZUJoLDhHr/
+	 zXt16TBreQx1XVLhf3Gv11RNmqWzzifdsWwfdJ/N5n2+YlyQ4zTHUPp4BD/pdetJ2CrNq
+	 cCj0AW5URKUz1MC7xEKpqsAof8qmDJS7aaPV9hMYmeYVl3JwZZHFKS3hvYuaOsurqCC22
+	 Nx1jtv0ydd8DLCk6lp7TPwK4NbmHj8rqIfzUsuvNtgvfJ6kQy7QChi4+iFu/BvhspVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRKNpHYF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAWmJI+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DA0606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF88C606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRKNpHYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73CFF1F00936;
-	Wed, 16 Dec 2026 01:54:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAWmJI+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD1A1F00936;
+	Wed, 16 Dec 2026 01:58:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386089;
-	bh=909aSrEMVw3oCbwRHkaIKoDcTQ/tEvebpSW6TnNN6W8=;
+	s=k20260515; t=1797386318;
+	bh=gdGr0cyWTH5lRDghjLJG8EzcPgDMN4D9pRaGdD8yOJA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VRKNpHYFhHfXtIL3Zqx0DAlxR2sxhzEBpDaNHT9wKiEBwxDF3hgVF4Htfc3inp60a
-	 t668vunStgYsvmgvbJfqii0HsTNohfcuH/Rk7RvL6c+936NyP6lgXw7ZXpKI2CZcDM
-	 JTU4vtRnDRsRI9sdwR61lvwgsGSsbEgT6T8/04qFqNhF1KGSC4bZiMesWiXpQHCc0G
-	 cbJUFOeuuDMdku/iCsToQlspr4KCBlO1pCm8JOPObB0S9yWM4nq3FzrtYO2U8Vrtf6
-	 yPl4O8ZP2fycIQX/TpI6ZRNIVUovq89M2ZBGw9LYiKF8lpVT1nYW2rolsCe2cZLLrh
-	 yJ4ALlxczWEgA==
-Message-ID: <sashiko-outbox-271826@kernel.org>
+	b=RAWmJI+LTbHvYsS+c55FqMsclxPzvZROtkZmrhQ23W266SSBlK05DWknrHfStBoAr
+	 F+0EDogeEJZ5YFxsaJcjwpzpAx97MeamNk7AS4rSiz31UebEQDClV8Fi3KMHf8blAB
+	 CST4wDpraiC9IeSphcmr9FXeiTO0B0jrSr1G93xRM9OhYO+UYpZnNOfYHGNGLX+vAv
+	 2jR1Fv/iTkXeE/dbmV4h9Ow3EVM+YqB3c6WZadtfvMRq/n+yMNE3yyaFtPWvp6ZGU2
+	 OvT4kNSZDF4aSvUOULSUKaR3QPoQFGaCOM1m6BHq6xo0eFuZl/u/EET206B0G+4yb3
+	 AFb3WX1IgBnqA==
+Message-ID: <sashiko-outbox-271836@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] iio: adc: ad4000: Add support for ADAQ7980/88
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jonathan Santos" <jonathan.santos@analog.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
+In-Reply-To: <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
 References: <cover.1797213543.git.Jonathan.Santos@analog.com>
- <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
+ <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,68 +60,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:54:49 +0000
+Date: Wed, 16 Dec 2026 01:58:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] iio: adc: ad4000: ADAQ7980/88 t_conv_ns below max conversion
-  time
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: iio: adc: ad4000: unsafe adi,ad7983 fallback for
+  ADAQ7980/88
+- [Medium] dt-bindings: iio: adc: ad4000: missing ADAQ7980/88 uModule
+  power supplies
 --
 
-commit df04b5bb7b6649d8d4f6cccb063e20ea81ae7506
+commit c1714b1832d1dcaf7adfab6fefb99b15b4ee57f4
 Author: Jonathan Santos <Jonathan.Santos@analog.com>
 
-iio: adc: ad4000: Add support for ADAQ7980/88
+dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
 
-This commit adds chip info, timing specifications, and SPI/OF device ID
-entries for the ADAQ7980 and ADAQ7988 16-bit SAR ADCs.
+This commit adds the ADAQ7980 and ADAQ7988 datasheet link and compatible
+strings, with adi,ad7983 as fallback, to the AD4000 device tree binding.
 
-> diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-> index a33896b2cf974..28297360958c1 100644
-> --- a/drivers/iio/adc/ad4000.c
-> +++ b/drivers/iio/adc/ad4000.c
-> @@ -157,12 +157,24 @@ static const struct ad4000_time_spec ad7983_t_spec =
-=3D {
->  	.t_quiet2_ns =3D 0,
->  };
-> =20
-> +/* ADAQ7980 */
-> +static const struct ad4000_time_spec adaq7980_t_spec =3D {
-> +	.t_conv_ns =3D 550,
-> +	.t_quiet2_ns =3D 0,
-> +};
-> +
->  /* AD7980, AD7982 */
->  static const struct ad4000_time_spec ad7980_t_spec =3D {
->  	.t_conv_ns =3D 800,
->  	.t_quiet2_ns =3D 0,
->  };
-> =20
-> +/* ADAQ7988 */
-> +static const struct ad4000_time_spec adaq7988_t_spec =3D {
-> +	.t_conv_ns =3D 1000,
-> +	.t_quiet2_ns =3D 0,
-> +};
-> +
->  /* AD7946, AD7686, AD7688, AD7988-5, AD7693 */
->  static const struct ad4000_time_spec ad7686_t_spec =3D {
->  	.t_conv_ns =3D 1600,
+> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml b/=
+Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
+> index 96e01a97dd952..6e11c6e121e00 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
 
-[Severity: High]
-Are t_conv_ns values of 550 ns for adaq7980_t_spec and 1000 ns for
-adaq7988_t_spec too short?
+[ ... ]
 
-In ad4000_prepare_3wire_mode_message() and
-ad4000_prepare_4wire_mode_message(), t_conv_ns is the minimum SPI wait
-after raising CNV before clocking out data.  Without a busy signal, it
-must be at least the maximum conversion time (710 ns and 1200 ns).
+> @@ -83,6 +84,8 @@ properties:
+>                - adi,ad7980
+>                - adi,ad7988-1
+>                - adi,ad7988-5
+> +              - adi,adaq7980
+> +              - adi,adaq7988
+>            - const: adi,ad7983
 
-Waiting only 550 ns or 1000 ns lets the SPI controller clock out data
-while conversion is still running, returning corrupted samples.  Should
-these parts reuse ad7980_t_spec (800 ns) and ad7686_t_spec (1600 ns), or
-values >=3D 710 ns and >=3D 1200 ns, with the commit message updated to mat=
-ch?
+[Severity: Medium]
+Is adi,ad7983 a safe fallback compatible for adi,adaq7980 and
+adi,adaq7988?
+
+In drivers/iio/adc/ad4000.c, ad7983_t_spec and ad7983_chip_info configure
+a 500 ns conversion delay and a 1.333 MSPS maximum rate, which is faster
+than both ADAQ7980 (1 MSPS) and ADAQ7988 (500 kSPS).
+
+When a DTB boots on an older kernel without explicit adaq7980/adaq7988
+entries, the adi,ad7983 fallback waits only 500 ns before reading samples
+and sets the offload trigger to 1.333 MSPS in ad4000_spi_offload_setup(),
+corrupting conversions and overclocking the ADC.
+
+[Severity: Medium]
+Should adi,adaq7980 and adi,adaq7988 model their uModule power supplies
+as standalone compatibles instead of inheriting the bare-ADC supplies?
+
+This schema unconditionally requires vdd-supply, vio-supply, and
+ref-supply and sets unevaluatedProperties: false, which rejects the
+uModule LDO, reference buffer, and amplifier supplies and forces boards
+using the on-chip LDO to provide a dummy vdd-supply.
+
+Because new required supplies cannot be added later without breaking DT
+backwards compatibility, missing rails should be described up front as in
+sibling bindings like adi,ad7380.yaml and adi,ad4030.yaml.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797213543.gi=
-t.Jonathan.Santos@analog.com?part=3D2
+t.Jonathan.Santos@analog.com?part=3D1
