@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440535;
-	b=FrRWQZutYL+nuK26MUjH2uRdMCZgkdNbJiGEgtE/MzGlDzorCk2dpjVsrIfDDMMa9K0L
-	 toKkGKyH+xjjQjw31ewlvHE0Wyl30XIE+MdAAin5eAfdN/OFHgTG2b+iO0C8T7H4GVNo+
-	 bESdvRP9Q8+G2vR1zIXqAZo9pyLy9YmMepQXeJSqSuM740t6EZEE4cHOqkulC2PUCeosG
-	 kz0jWhWUiASO9/08Ynv7I/sP8/5RZIsGOx5YEpfXh/I2EWoMNXpZUlwr8vit0rTor3A+E
-	 7gQAzfuIKN9RizT5enZekyHxFdpOtB0sxCYPybsYoRsrx2SHtyjYCPuVrZq2tio5ueg==
+	t=1797440634;
+	b=w1DyXiprP1n6ZsgLHWGPrBbxpKuccWKpirb3RLqN8r9ZA6Wj4FUBbMPzHFdsYrxtxpXN
+	 Sl0k4pxtYNoPRSMz+SjB3zPUsB7mwqi1dA6PNhP9rIk9gDWXZhe7AfFtj6SUGN4cxceKB
+	 DPxYYd+5JKfNneYZY5+gIP9iVA3y7N89ilg39k8c4jIcg8yUpcylH3UX9jycbXF2Ll/m9
+	 fIwW+Bmg7XNE14NjHBwdRdcrJXqWiHRnYCz79tEUqLU0Wr4CPCttLTtT1pFyAn9f78WSq
+	 4WFoHnkRPcPSQMEZoE3RloLNbHhnQQDtTJzZDvGvUVhLXqeJqHHEZahrJBx39Mt+98A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440535;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=l3GEm9F9fN9cvirZv/0FaihGORUKR3BhpmnlgZ26RkE=;
-	b=HN8JJSu4ytcg3MuWuMBHOMt7WL680LbCYkcinx01P7vILnURfk8cToqftColKZYStpAw
-	 OFWClcchOFr9VpKTXch7kMN9xeyvvE9m7JltJvpi8lfY+zUu5LSydycS7F2HPERMXhx4X
-	 RaMj1LTqSrz2go8ssrz/k2WOHUw5Zpl9Rkx1KhO1E/x54eDz9N1weopcjT1N1rnnpVZaW
-	 OsdmRTyfo9OIuzvHdjGaPlDiUCY/JS2JM+cUnTO6zHliZphY6XUZB8N/gDnYiuFQx2nTj
-	 0+ua0MstOQ2R0C+Lpii6eLivowdM12nlnjLQHchkXia2ZJPmSCctF96OAhepkc3QEjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440634;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
+	b=cRLNjAvZf+ynkiB5uoGeQ86CWbOJqqEQinwT6EYvqm0E2sXgVV+L/Vv5E699P/vGNS4U
+	 Y+L5DXLj+oIFqwGyX36FVEHTX8jmUAWtcVjgwP9BVNF23c326th0fwkIVQrVbSD09mLGC
+	 w7K+oT4eB5VMvqpeD6t1XILTI8NQ22qtgZ6ADe6x8dErZ9z3EzCxdVNZ/kwpbzjkNAHA7
+	 CY1z3b71vncjDkz5qzFuUR75EIpPB46xsTBRRPnPReCCHJVizH1ghT0HM7hVxQDAYhrQQ
+	 nzaJCEyfszJ4ZUjN7mqNb4H0vNMFeHFAoG/Ywx3C/FmieHUHayknansA56D8p+QNwuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEQv5nnG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE0B606A321;
-	Wed, 16 Dec 2026 17:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFAA606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFAA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEQv5nnG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF7E1F01565;
-	Wed, 16 Dec 2026 17:02:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440535;
-	bh=l3GEm9F9fN9cvirZv/0FaihGORUKR3BhpmnlgZ26RkE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CEQv5nnGq5tDGLin70zt1mui7URT5orSmu/Hp/dDlNUAUx7j1z0TTEK7v+yj5+Xby
-	 SR7ei68JFH+UQWDHZyHZeXlzjtu4CvIrBd8Vn8yA5xzcoikl2ocOSJa5Q+fcysRXOp
-	 B3VtWUsADqR++eKNwxeLGPi+RxwqPO//u4ehAalgaCRM8mMNWpcCL0t5dWS/MmcNAG
-	 KKr2O2fOcX413A6Cwl0q7CnWXxp3nybfOd3I1vdpRYWI8EbvHD0p0FbbtaSF38JuQU
-	 b8XAQFSXieIY1uQgNfyKlvX/3n+NrX50tQqza4HXiuXw77qDj+5R9HJpuyKZfDClah
-	 776KqSER0xPkA==
-Subject: Re: [PATCH net-next 2/2] net: phy: air_en8811h: add surge protection
- 5R option for AN8811HB
-From: netdev-bot+sashiko@kernel.org
-To: weiting.lee@airoha.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- bjorn@mork.no, ericwouds@gmail.com, frank-w@public-files.de,
- joseph.lin@airoha.com, wenshin.chung@airoha.com, lucien.jheng@airoha.com,
- albert-al.lee@airoha.com
-Date: Wed, 16 Dec 2026 17:02:13 +0000
-Message-ID: <179744053338.3136.8384931952582553884@kernel.org>
-In-Reply-To: <20261214015912.4000720-3-weiting.lee@airoha.com>
-References: <20261214015912.4000720-3-weiting.lee@airoha.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5Yy9w5V
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0213202fdso13251595ad.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:03:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797440633; x=1798045433; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
+        b=f5Yy9w5VidrmOipdcN0K8dIroq/YSGjlZgic7TORkaeNySjXBf5ckffJ607x4GUhzo
+         Jt9ob2DuQ2U1FGSf4Jh/7/NsFEju1VjijcTyDgrOVPlHFdu9qo3UaLwKXzUADDkVSg/p
+         ITD3cfONsDb0TrmQyFAJeDqo3fUAhZ1rxIkZDo/HqECOP3zqaRn6wR5fI8f+Y+aA4kSB
+         1W6Y/fGm0Itunk+AQ31Ye4EcJuNG8oq2FmJaBZyplaPK6o8XDgq3rdX2pC4yUDHgoTZP
+         b+enz6AEyUn4VmFQ6OETAyiSvk6nhCjlL1cHNJGqESCjx0mOuXIMGnffCRl6XfQAX0NR
+         w9kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797440633; x=1798045433;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F28X4V2ePvsaA5774yL8tH+TH1TaoihTCsxRh2THqCQ=;
+        b=G3ebpR0bucIikankRdRHkpM7pn3oOTMhJKqrzay6npaeKVJYMCtX9S3GTv5CPPXQnm
+         ztNVEKf9JTTDMlGEQC2L2RhJoMih95Q39gXnWYWAXBYq59EGmDqJxaAui6sf1oftVI+k
+         0ppKwFaerYBf/EtRrO231OQdn14Og/xJF6W2J9Os6gGIiDR3dyyk69KtkJWBqe6N0o4m
+         tKqmqyUtxwVAh1TAtgWeXa27l5nmJZnI6neIAwB1QhhFZDIt1GrIdnNPu8seWvvA6vB5
+         2WaSBi34bfqxNGbX2+255NWXoPqex7eRes/HxmjXdk0p9yUgzdIjSREh1yMP5L9u4tJF
+         4xew==
+X-Forwarded-Encrypted: i=1; AL+hErEMAZEGMyOQAWjWXRtEqo/gBXtuiYeOmyWomu6KRfW5N4QLPYwVj4suh/8r0nLb12OvTrE7K7+UUgIY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGo3iqcVLNO2H1RD34sDx4M5KC/TmFeCL7pXEG8fufWUpcS7AsJ
+	UynCLRj5rDVWl3TOtBPt2U+FNK7sgf9AN1C0W/OQkzPjAXbZUkJ31cVA
+X-Gm-Gg: AZFdTZcuaEJUWEBVYw8grOwg6H+qD3MPMAzoxyYt/OXy1oHuM5Tv646x8fFY9LxAZKO
+	hj5MgqbnfyuTju8Phv/EnRJG2JmYpYbWFkT/5ov0i+YCJCmOdHwkFPURsVkJn10ODLYd7Rbbcyg
+	gi1j2BNlR1jPLzi3cf8LeSVpc6Z7rhtFSAG5ybrVss1RCgZRkQGQX+AJcYTOfDhbm11T1dhl/nH
+	2y23GAkI9DBDn8S5GcGZGF68M7PVkCvOCUA2NzidgmLt2KeDulxKKPQNrXyr7+wH+qWiGmX54hv
+	rCvPpN37Nqv9j5pJZfr9ndqhAa0t1q07y2Jue/UQsPwv9xO94FDBKHQTqB6np6NQ3b4lvARLrOQ
+	HhqP7lZCMhyQjJUZTtjDh3q7BENaeV9DiTdhF8J/I4PA5xgb+XT/ajlZEYqZewXJYXVPaCPN5Uo
+	ZUFj1ne9umJGx4xTY7Z86mkufHa9mGGgGJLff3Ku3CLcWB/5uq4i5e3QKRy9Ppjs3d+Hp+ZXtDX
+	FVKtvtB6AaqfUSzIvF5OPRIl0roldVaCA7skHPJOOQJh2xeudIjE27vtJt9YDo0JuM2y+BLCPvP
+	/6WborFNAWUaKJ3oNSbQRrENnrCXzvsRTs6B0ZrEpUyJ9yY=
+X-Received: by 2002:a17:903:3203:b0:2f0:2ff0:12c6 with SMTP id d9443c01a7336-2f51f635f32mr27885945ad.33.1797440633456;
+        Wed, 16 Dec 2026 09:03:53 -0800 (PST)
+Received: from duge-G3-3500 ([138.199.21.229])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm51033545ad.70.2026.12.16.09.03.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:03:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 01:03:41 +0800
+From: Jiayu Du <duge1256@gmail.com>
+To: Iker Pedrosa <ipedrosa@redhat.com>
+Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com, 
+	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	dlan@kernel.org, troy.mitchell@linux.spacemit.com, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, p.zabel@pengutronix.de, 
+	me@ziyao.cc, linux.amoon@gmail.com, shuwei.wu@mailbox.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, aurelien@aurel32.net, 
+	srini@kernel.org
+Subject: Re: [RFC PATCH 2/3] thermal/drivers/spacemit/k3: Add temperature
+ sensor support
+Message-ID: <efkrvkxggvernkvvmhn4ussj6iju55kgygxvnsp6ss24m77pah@4zwyxhhcsk75>
+References: <20261204142313.137015-1-duge1256@gmail.com>
+ <20261204142313.137015-3-duge1256@gmail.com>
+ <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,122 +105,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <197f7871-8021-41dd-92c2-24840455e52c@redhat.com>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Iker,
 
-Low priority / nit picks for your consideration:
+On Sun, Dec 13, 2026 at 06:55:45PM +0100, Iker Pedrosa wrote:
+> On 4/12/26 15:23, Jiayu Du wrote:
+> > +static void k3_tsensor_init(struct k3_tsensor *ts, u8 trim)
+> > +{
+> > +	u32 val;
+> > +
+> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_EN_REG);
+> > +	writel(K3_TSENSOR_INT_MASK_ALL, ts->base + K3_TSENSOR_INT_CLR_REG);
+> 
+> Writing all-ones to K3_TSENSOR_INT_EN_REG looks a bit ambiguous at first
+> glance, as it reads like enabling all 32 interrupt sources rather than
+> masking them.
+> 
+> Could you clarify the intended behaviour of this register, or perhaps
+> add a brief comment explaining its polarity? If the hardware behaviour
+> is not fully confirmed yet, it might also be worth checking alongside
+> CFG bits 25/26 with SpacemiT.
 
-- [Low] The patch puts the AN8811HB surge-protection setup inside
-  en8811h_wait_mcu_ready() in drivers/net/phy/air_en8811h.c (lines…
-- [Low] The new debug message in an8811hb_surge_protect_cfg()
-  (drivers/net/phy/air_en8811h.c:361), phydev_dbg(phydev, "Surge…
-- [Low] an8811hb_surge_protect_cfg()
-  (drivers/net/phy/air_en8811h.c:347-363) can only set…
+The intent is to mask all TSEN interrupts while polling. The
+downstream driver also writes 0xffffffff to INT_ENB [1].
 
---
+I've asked SpacemiT about the polarity and am waiting for a reply.
 
-net: phy: air_en8811h: add surge protection 5R option for AN8811HB
+Troy, could you or someone else at SpacemiT confirm on this thread
+whether writing a 1 masks the corresponding interrupt?
 
-This patch adds an optional "airoha,surge-5r" property for the AN8811HB.
-When the property is present, the driver sets BIT(3) of the BUCKPBUS
-register AIR_PHY_CONTROL to enable 5R surge protection mode. The setup
-runs from en8811h_wait_mcu_ready().
+[1] https://github.com/spacemit-com/linux-6.18/blob/7d17e358c660f1046eb1f27f26eea33955813afd/drivers/thermal/k3-thermal.c#L46-L48
 
-> diff --git a/drivers/net/phy/air_en8811h.c b/drivers/net/phy/air_en8811h.c
-> index 01a8ce85acb97..c60fb60123801 100644
-> --- a/drivers/net/phy/air_en8811h.c
-> +++ b/drivers/net/phy/air_en8811h.c
+Thanks,
+Jiayu Du
 
-[ ... ]
-
-> @@ -343,10 +344,34 @@ static int air_write_buf(struct phy_device *phydev, u32 address,
->  	return phy_restore_page(phydev, saved_page, ret);
->  }
->  
-> +static int an8811hb_surge_protect_cfg(struct phy_device *phydev)
-> +{
-> +	struct device *dev = &phydev->mdio.dev;
-> +	int ret;
-> +
-> +	if (!device_property_read_bool(dev, "airoha,surge-5r"))
-> +		return 0;
-> +
-> +	ret = air_phy_buckpbus_reg_modify(phydev, AIR_PHY_CONTROL,
-> +					  AIR_PHY_CONTROL_SURGE_5R,
-> +					  AIR_PHY_CONTROL_SURGE_5R);
-
-[Severity: Low]
-Can AIR_PHY_CONTROL_SURGE_5R stay set when the DT doesn't have
-"airoha,surge-5r"?
-
-When the property is absent, this returns early and the register is not
-touched. When it is present, mask and set are both BIT(3). So the 0R
-state is never written.
-
-On AN8811HB, the only reset before this point is the MCU soft reset in
-an8811hb_mcu_assert() and an8811hb_mcu_deassert():
-
-    ret = __air_pbus_reg_write(priv->pbusdev, AN8811HB_MCU_SW_RST,
-                               AN8811HB_MCU_SW_RST_HOLD);
-
-Nothing in the driver shows that this reset puts 0x3a9c back to its
-power-on value. BIT(3) could already be set by a bootloader, by a
-previous kernel through kexec, or by an earlier bind with a DT that had
-the property. In that case the PHY would keep running in 5R mode even
-though the current DT describes 0R.
-
-The driver never touched this bit before this patch, so this is not a
-regression in that scenario. Would it make sense to write the bit in
-both directions, for example mask = BIT(3) and set = present ? BIT(3) :
-0, so the hardware matches the DT on every MCU start?
-
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	phydev_dbg(phydev, "Surge protection mode: 5R");
-
-[Severity: Low]
-This isn't a bug, but this format string has no trailing "\n". The other
-phydev_dbg() calls in this driver end with one, for example "CRC Check
-%s!\n", "MCU asserted\n" and "MCU deasserted\n".
-
-> +	return 0;
-> +}
-> +
->  static int en8811h_wait_mcu_ready(struct phy_device *phydev)
->  {
->  	int ret, reg_value;
->  
-> +	if (phy_id_compare_model(phydev->phy_id, AN8811HB_PHY_ID)) {
-> +		ret = an8811hb_surge_protect_cfg(phydev);
-> +		if (ret < 0)
-> +			return ret;
-> +	}
-> +
-
-[Severity: Low]
-This isn't a bug, but is en8811h_wait_mcu_ready() the right place for
-this configuration? With this change, a helper whose job is waiting for
-the MCU also writes a register, depending on the PHY model.
-
-It has three callers: an8811hb_load_firmware(), en8811h_load_firmware()
-and en8811h_restart_mcu(). The EN8811H-only en8811h_load_firmware() now
-runs a model check it never needs. On AN8811HB, the bit is re-applied on
-every MCU start or restart, always before EN8811H_FW_CTRL_1_FINISH is
-written.
-
-Is it a hardware requirement that the bit is set before
-EN8811H_FW_CTRL_1_FINISH, and that it is set again on every MCU restart?
-If so, could the commit message or a comment say so? If not, would it be
-clearer to call an8811hb_surge_protect_cfg() from the AN8811HB-specific
-firmware load and restart paths? Otherwise any future caller of
-en8811h_wait_mcu_ready() will also do this register write.
-
->  	ret = air_phy_buckpbus_reg_write(phydev, EN8811H_FW_CTRL_1,
->  					 EN8811H_FW_CTRL_1_FINISH);
->  	if (ret)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214015912.4000720-1-weiting.lee%40airoha.com
+> 
+> -- 
+> Best regards,
+> Iker Pedrosa
