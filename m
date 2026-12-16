@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437405;
-	b=AqAIgtytwwFp6oL86zcvVpz3inEIQEHaaDQuQLkO+XQNwTTRi+DNEe5xX7rtygUfFtlV
-	 j1AO2eXoQUqm5HrZ55vJW+DJF+Zxhg4MVOs4AihMZlb+FPOXZ4/GpSiQ08hVMutiP4Qhj
-	 51sJsiCOBspVTxGdvfSZZ2+g30ohX8EiOGHaWeVJTW4UmT1PnFopkZ3ModHJrpFdLEI89
-	 wSwJnooMaX5/KAi+V4x9++XlmZyoEM9BYb9jzRmkzwLr7VFxtV7ZryEDzsE/oDHkpfUZc
-	 v3AEQHZ0bPJsyYd/ie3PVyw0W2PDLUtrCJeSvQk1vpsuBC1rvaYUvxZ34dz+eAkE0aA==
+	t=1797437406;
+	b=PwHo9Bl864vbk79vJAW+JooVEhtAADPZN3dt2yd+73Hbg6de3nEryyD2lhrf4+b503bP
+	 v/zsEMr0uGCzwJgq8O/Fl/NBlXrg95iabuR85BT7cSyKom5fE//n/6+xf02C6uZC7UH+r
+	 w5b1EUvkdpJgk4V5Zvf3Eqhe9q3qpgUu/n25kPEoydiPXjk4qwgUxm8FgjQ14mUrxfeYo
+	 3R/GcMNKxrAyOmEGHhY+ZpDbph6rZT0q4102jlH+Ia9rRR01nAgNObu94CUdH5sjTZHfO
+	 ZGjaok9m3RkAqm7gt1UpzWvec66mdrmRw65Z6PzVbhxy03mfb0fdGXoEQd9ds8pGzOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437406;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8qJjVRybGewAhS0ykDVy84ifZtRDM9UwrDqIAJa1bGY=;
-	b=TTa4GKvZxzYR4yVAtZW/s0y2hVyl0OwA7C7ZE5e0YCK3vQbJIIeIKEcdZFkuMhIUtAwT
-	 v0CFEioAlbW8+i4H48rZVmVyyFUcy7CkNGkT/DOKlONy7RpNNQQQFsDOJ9Y6k0+pqDXWg
-	 HP7694V/KCmMsjPqhAbx3e6KA+ClN8/D3rHbzGj0iwfQ6WYwumgcRqzRMjnfeffUjxnmT
-	 AtdfHqcAhO0mGEObg0mjvYTdhnFkK4f8QSSvUBrKHw4CUpdM28lVCx7kre7c87PY5cZJc
-	 qZphWx8wcwbSXtR8wc/2dXuunUsrWjJ0xul4apNmRfMu8ohyXfrLdKHatSW4EzXvdrg==
+	bh=z/445FpP8Th6Mirz+3o2cQre6xuBhavO3Luc8UDSX2k=;
+	b=d2mLD0Qb5CClXAXGJ3czOiTRbBnecv1U26aqtZpY2QAaXeN545hzWBtlTa/75NO2Tbtc
+	 6qoMMg4GbaNVdo+ijHLwL0f2cI91Nvli9fn78KBABi6P9WL8PTx0e4Tg+EhcWhoSSOnzR
+	 Lt38TaV2teYhxOMFd/N0bEUPYuQTW2bKH0QBllE/vMRJkvv9viQcfz6qBQMj65JBKWBsL
+	 SJBPo8e8VkCEPgGWjWJgWx8IpoXWfgqpuhnCNhLKJxoddIml0YERk5o3vo7KZtVsJOE2t
+	 VoxcgNFsigHhdk/l7wk5qb37vaAf7Gcb0hs0PXAiSqHP9TPxxgt5DvyaIN3gU/4D0bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLH92NE5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EATmDClx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6C2606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45986606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLH92NE5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DABB1F00936;
-	Wed, 16 Dec 2026 16:10:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EATmDClx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03191F01566;
+	Wed, 16 Dec 2026 16:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437405;
-	bh=8qJjVRybGewAhS0ykDVy84ifZtRDM9UwrDqIAJa1bGY=;
+	s=k20260515; t=1797437406;
+	bh=z/445FpP8Th6Mirz+3o2cQre6xuBhavO3Luc8UDSX2k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CLH92NE5nhs+VyuniHfANZ/ws/bPZEtDxCq9WIvXEK2KN5oX1rOez1S4i4Z+hswyN
-	 1ulDfccQRtmGvIEtPk6oCjU0+BTDAisnxBMCOiKf3oSs+MJPZsDp0QDscCkDPBIhdB
-	 78x8xmgkRX2Wm4aZ78jS09UPr6qbv8fYNTEHJpCv6EIjIZ4KFBD0CBkVRA/2zjWYoI
-	 QeO2zEKipWQatiBQrzgv4c03hP1Ju1EM4FGeMLBt9By3y1v38AJm3478FeIyLY23XN
-	 mfugvw71Cg9j4WU0Psxk0VicP90GWSQEeKh6dLv2iJPhVdTELchFNm8yxUh7B04BXi
-	 GPa4du8OBmo1Q==
-Message-ID: <sashiko-outbox-273424@kernel.org>
+	b=EATmDClxiRxPUTgsC+DMTYV+tihnHV9vH5S9Rb/gkdXw213bbDUdk1LSU509cBC/a
+	 Ejtq8OtNQpI5I0oAYC5r+SVfP9czcnzQRdwTPgQs5kgfBtnD2hFT7TNhceG69cwuVF
+	 YjTzfP/cO+KjgARTTMWR6QZyi3cYQWXi91AL2rwNdF1OdD7mIAtscj0pzsup3oQCX7
+	 nnbGww3Y8Rzh/evL7bm8lpuTkumMs8ZmH7dUYSG7Gw86vbpR6SiMr6JYo5Ek2rsG9N
+	 TZmUzo8l3RW12lqH+pj23IlqaPIXQKNuPs21D8Qrxd1ZTFjFxuEyclBzOPoQ5rrv8K
+	 4clh33f8on6Rg==
+Message-ID: <sashiko-outbox-273425@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/5] irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI
- controller driver
+Subject: Re: [PATCH v11 11/13] drm/tegra: rgb: Parameterize configuration
+ based on bus flags and bus width
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gregory CLEMENT" <gregory.clement@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-eyeq5_msi-v8-2-16d09bfd72e9@bootlin.com>
-References: <20261216-eyeq5_msi-v8-0-16d09bfd72e9@bootlin.com>
- <20261216-eyeq5_msi-v8-2-16d09bfd72e9@bootlin.com>
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216154956.405944-12-clamor95@gmail.com>
+References: <20261216154956.405944-1-clamor95@gmail.com>
+ <20261216154956.405944-12-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,157 +61,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:10:03 +0000
+Date: Wed, 16 Dec 2026 16:10:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] irqchip/eyeq5-msi: eyeq_msi_isr() sets IRQ_HANDLED before
-  masking pending
-- [Medium] irqchip/eyeq5-msi: eyeq_msi_domain_free() races with parent
-  eyeq_msi_isr()
-- [Low] irqchip/eyeq5-msi: commit message falsely claims ack path holds
-  msi->lock
-- [Low] irqchip/eyeq5-msi: eyeq_msi_probe() leaves MSI_CTRL enabled on
-  error
+- [Medium] drm/tegra: rgb: default 24-bit bus-width breaks legacy 18-bit
+  panel depth
+- [Medium] drm/tegra: rgb: tegra_dc_rgb_probe() skips
+  tegra_output_remove() on error
+- [Medium] drm/tegra: rgb: tegra_rgb_encoder_enable() ignores bridge
+  timings bus flags
+- [Low] drm/tegra: rgb: unused linux/media-bus-format.h include added in
+  rgb.c
+- [Low] drm/tegra: rgb: comment in tegra_rgb_encoder_enable() inverts
+  check order
 --
 
-commit 221295c3b7f7e70548f0c1a9c7b8f97396add040
-Author: Gregory CLEMENT <gregory.clement@bootlin.com>
+commit db8c5119031d0cd095e9b9f7170120e3a02a8083
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver
+drm/tegra: rgb: Parameterize configuration based on bus flags and bus width
 
-This commit adds the Mobileye EyeQ5 PCIe MSI interrupt controller driver,
-supporting four edge-triggered vectors in either root-complex (PCI MSI)
-or endpoint (platform MSI) mode behind a shared parent GIC interrupt.
+This commit reads the RGB endpoint bus-width property during probe to
+configure DC_DISP_DISP_COLOR_CONTROL, and applies pixel data sample edge
+and display enable polarities from bridge state input_bus_cfg.flags in
+tegra_rgb_encoder_enable().
 
-> Vectors are edge triggered: the status is acknowledged before a redirect,
-> IRQ disable is handled through the parent chip, and HARDIRQS_SW_RESEND
-> replays a pending edge. The vector bitmap and acknowledge path are
-> protected by the controller lock, which is also taken in the alloc and fr=
-ee
-> callbacks.
-
-[Severity: Low]
-Is the commit message accurate about what msi->lock protects?
-
-__eyeq_msi_ack_irq() writes GCSR_IRQSTATUS without holding or asserting
-msi->lock, and neither eyeq_msi_pre_redirect() nor eyeq_msi_ack_irq()
-acquires it.  Instead, msi->lock protects the vector bitmap and the
-mask/unmask path (mask_cache and GCSR_IRQMASK).
-
-> diff --git a/drivers/irqchip/irq-eyeq5-msi.c b/drivers/irqchip/irq-eyeq5-=
-msi.c
-> new file mode 100644
-> index 0000000000000..2728c517300ca
-> --- /dev/null
-> +++ b/drivers/irqchip/irq-eyeq5-msi.c
-
-[ ... ]
-
-> +static irqreturn_t eyeq_msi_isr(int irq, void *data)
-> +{
-> +	struct eyeq_msi *msi =3D data;
-> +	void __iomem *status_reg =3D msi->gcsr_base + GCSR_IRQSTATUS;
-> +	irqreturn_t ret =3D IRQ_NONE;
-> +
-> +	for (int i =3D 0; i < EYEQ_MSI_MAX_DRAIN; i++) {
-> +		unsigned long mask, pending;
-> +		unsigned int bit;
-> +
-> +		pending =3D FIELD_GET(GCSR_IRQSTATUS_MASK, readw(status_reg));
-> +		if (!pending)
-> +			break;
-> +
-> +		ret =3D IRQ_HANDLED;
-> +
-> +		/* Masked vectors stay latched; unmask re-asserts the parent IRQ. */
-> +		mask =3D FIELD_GET(GCSR_IRQMASK_MASK, READ_ONCE(msi->mask_cache));
-> +		pending &=3D mask;
-> +		if (!pending)
-> +			break;
-
-[Severity: Medium]
-Should ret =3D IRQ_HANDLED be moved below the mask_cache check?
-
-Because masked vectors remain latched in GCSR_IRQSTATUS, a spurious or
-non-MSI parent interrupt while any masked vector is latched will clear
-pending on pending &=3D mask and break out without servicing anything, yet
-still return IRQ_HANDLED.  That defeats genirq's spurious interrupt
-detection if the level parent interrupt starts screaming.
-
-[ ... ]
-
-> +static void eyeq_msi_domain_free(struct irq_domain *domain, unsigned int=
- virq,
-> +				 unsigned int nr_irqs)
-> +{
-
-[ ... ]
-
-> +	{
-> +		guard(raw_spinlock_irqsave)(&msi->lock);
-> +
-> +		found =3D test_and_clear_bit(hwirq, msi->used);
-> +		if (found) {
-> +			__eyeq_msi_mask_irq(msi, hwirq);
-> +			__eyeq_msi_ack_irq(msi, hwirq);
-> +		}
-> +	}
-> +
-> +	if (!found)
-> +		pr_warn("attempt to free unused hwirq %lu\n", (unsigned long)hwirq);
-> +}
-
-[Severity: Medium]
-Can eyeq_msi_domain_free() race with an in-flight eyeq_msi_isr() on the
-parent IRQ?
-
-Tearing down a child virq only calls synchronize_irq() on the child, not
-on msi->irq.  Once eyeq_msi_domain_free() returns, irq_domain_free_irqs()
-immediately frees the parent struct irq_data via
-__irq_domain_free_hierarchy() without an RCU grace period:
-
-CPU0 (parent hardirq)             CPU1 (MSI teardown)
-eyeq_msi_isr()
-  readw(GCSR_IRQSTATUS)
-  generic_handle_demux_domain_irq()
-    __irq_resolve_mapping()
-      data =3D rcu_dereference(
-               revmap[hwirq])
-                                  irq_domain_free_irqs()
-                                    irq_domain_remove_irq()
-                                    eyeq_msi_domain_free()
-                                      /* masks hwirq, no sync */
-                                    irq_domain_free_irq_data()
-                                      kfree(data)
-      irq_data_to_desc(data)  <-- use-after-free
-
-In addition, if another device immediately reallocates the freed hwirq
-bit, the stale pending snapshot in eyeq_msi_isr() can dispatch or ack the
-new owner's vector.  Calling synchronize_irq(msi->irq) in
-eyeq_msi_domain_free() after releasing msi->lock would drain any in-flight
-parent handler before reuse or freeing.
-
-[ ... ]
-
-> +	eyeq_msi_program_hardware(msi, is_rc);
-> +
-> +	ret =3D eyeq_msi_create_domain(msi, node, is_rc);
-> +	if (ret) {
-> +		pr_err("failed to create IRQ domain: %d\n", ret);
-> +		irq_dispose_mapping(msi->irq);
-> +		return ret;
-> +	}
+> diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
+> index aed9705dbf53c..cf5f948615834 100644
+> --- a/drivers/gpu/drm/tegra/rgb.c
+> +++ b/drivers/gpu/drm/tegra/rgb.c
+> @@ -5,7 +5,9 @@
+>   */
+> =20
+>  #include <linux/clk.h>
+> +#include <linux/media-bus-format.h>
 
 [Severity: Low]
-Does this error path leave MSI TLP snooping enabled in MSI_CTRL?
+Is <linux/media-bus-format.h> used anywhere in rgb.c?  No MEDIA_BUS_FMT_*
+definitions are referenced in this file.
 
-eyeq_msi_program_hardware() writes MSI_CTRL_EN_OVERRIDE before
-eyeq_msi_create_domain() runs, so if domain creation fails the hardware
-stays armed after probe unwinds.  Clearing MSI_CTRL on failure, or
-programming MSI_BASE and MSI_CTRL only after eyeq_msi_create_domain()
-succeeds, would leave the hardware disabled on error.
+[ ... ]
+
+> @@ -117,12 +125,30 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
+oder *encoder,
+>  	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+>  	mode =3D &crtc_state->adjusted_mode;
+> =20
+> +	/*
+> +	 * Get bus flags from the bridge state. This is done here because the
+> +	 * encoder's atomic check is called before bridges, so the bridge cannot
+> +	 * set its bus_flags on encoder's atomic check callback.
+> +	 */
+
+[Severity: Low]
+Is this comment inverted?  In drm_atomic_helper.c:mode_fixup(),
+drm_atomic_bridge_chain_check() runs before the encoder's atomic_check
+callback, not after it.
+
+> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge);
+> +	if (bridge_state)
+> +		bus_flags =3D bridge_state->input_bus_cfg.flags;
+
+[Severity: Medium]
+Does this miss bridges that publish input bus flags through
+output->bridge->timings->input_bus_flags without implementing atomic_check?
+
+drm_atomic_bridge_propagate_bus_flags() never copies
+bridge->timings->input_bus_flags into bridge_state->input_bus_cfg.flags.
+For example, lvds-codec stores the DT pclk-sample polarity only in
+bridge->timings->input_bus_flags, so pclk-sample =3D <0> gets ignored in
+favor of the posedge default.
+
+Checking output->bridge->timings->input_bus_flags when non-NULL and
+non-zero would preserve those bridge timings.
+
+[ ... ]
+
+> @@ -224,8 +270,9 @@ static void tegra_dc_of_node_put(void *data)
+> =20
+>  int tegra_dc_rgb_probe(struct tegra_dc *dc)
+>  {
+> -	struct device_node *np;
+> +	struct device_node *np, *ep;
+>  	struct tegra_rgb *rgb;
+> +	u32 bus_width =3D TEGRA_DEFAULT_BUS_WIDTH;
+
+[Severity: Medium]
+Does defaulting bus_width to 24 bits regress existing Tegra20/Tegra30
+boards that use legacy nvidia,panel bindings without an OF graph bus-width?
+
+Previously rgb.c did not write DC_DISP_DISP_COLOR_CONTROL, so after reset
+BASE_COLOR_SIZE stayed at 0 (BASE_COLOR_SIZE_666, 18-bit).  Boards such as
+tegra20-colibri-eval-v3.dts have no OF graph endpoint and use 6-bpc panels,
+so writing BASE_COLOR_SIZE_888 switches them to 24-bit output.
+
+Defaulting an absent bus-width to 18-bit (or leaving BASE_COLOR_SIZE
+untouched when bus-width is not specified) would keep DT backwards
+compatibility.
+
+[ ... ]
+
+> @@ -251,6 +298,27 @@ int tegra_dc_rgb_probe(struct tegra_dc *dc)
+>  	if (err < 0)
+>  		return err;
+> =20
+> +	ep =3D of_graph_get_endpoint_by_regs(np, -1, -1);
+> +	if (ep) {
+> +		of_property_read_u32(ep, "bus-width", &bus_width);
+> +		of_node_put(ep);
+> +	}
+> +
+> +	switch (bus_width) {
+> +	case 16:
+> +		rgb->base_color_size =3D BASE_COLOR_SIZE_565;
+> +		break;
+> +	case 18:
+> +		rgb->base_color_size =3D BASE_COLOR_SIZE_666;
+> +		break;
+> +	case 24:
+> +		rgb->base_color_size =3D BASE_COLOR_SIZE_888;
+> +		break;
+> +	default:
+> +		WARN(1, "%u bus width not supported\n", bus_width);
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Does returning -EINVAL here skip tegra_output_remove(&rgb->output)?
+
+tegra_output_probe() has already succeeded above, acquiring non-devm
+resources (panel reference, DDC adapter, EDID, and any threaded HPD IRQ
+registered with dev_id =3D &rgb->output).
+
+Jumping to the remove label (or validating bus_width before
+tegra_output_probe()) would avoid leaking those resources and leaving a
+dangling IRQ dev_id after devres frees rgb on probe failure.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-eyeq5_msi-=
-v8-0-16d09bfd72e9@bootlin.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
+44-1-clamor95@gmail.com?part=3D11
