@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417194;
-	b=BcXtivBGhn3gPELW+sAhIAHbTI3ApU+FriF7RYgX7ZkSo0u2F0lmDfsSM/4hdBYlCLtT
-	 BegSuAf64CEuc0f5lX/QnuUztNB3rT+NfqVSqBy65ac6DmpMcfHsS5hY6+Usb9sCMDVNo
-	 p6k5WiH+egnSWU4jabRFM1zWMmRqf1FzopsoG/tttT99G5deDVcnMtmAgce3A2uoE4jOU
-	 AtuG40JraW1b/OPOVLgQf/aYMexChSgxWri52A0cUUg35LLKtJ+dolmHYNeXTh3vxHKNL
-	 csne3oYcIBSYGCai2+W9HR7dtFEWv1SAujStNGv+cZNeU7XwM3kYHIidWU0LCOHAPsA==
+	t=1797417196;
+	b=s41VuBzFp46gF07DdPG9snEBx/cEdungpyOQTv6GPqTJMiI5mc6Z2JFubD8L/O89QKFa
+	 wE53cP65xdZbz7xy+8sgxIpNe61X8IsyN9YDO/SN29+ECxuKri6dgn9rMQzo/kqxq0xfa
+	 +cIdjnPGeK+gjB35YCZsKLs0eOVgj7eC0llk0voVZAj9Yx07QdKEAnUGvTL2Dw7cPR1WM
+	 LEXwSxCoAT3b8eQcV6DkTqrtp9w6Ka0OKfzbhx3P2g8OwkuDrssou6ZMJ4c5QIpDP9Ci9
+	 gfnBgjUE0JuN7AOQXIkC+vwi1kbonPH2iJ0p3Rv1UF7GVbfdErvetz46R7rvU61qcjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417196;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=1dIniH0BbYWHOYBrAWPtgq4GBoPaPyJDY8XHeV02C08=;
-	b=5rn5Xbrj1azW7Tw9Bc6k7OgzWb3X4T6tN8qVXp13nhFcf2Iac8XgowcVHQvZLj3L0gNo
-	 Ix2LMdh0RqJ8Andkz3q+Srl/Ou3QtBIqp/OWaoj9rWDp42jewNPqnZzc7cDC4yoIc6yJP
-	 pEj/fEnwncZndPn1iXNm6oesyoBXMa6MKTDhW0tj1XObC+frkZgJow5go9mhQrM0bUkZ9
-	 r0+NcMJmLaSnuAgikF/9IqQXcrRWnuGwla3SleDppiNtQpGW5VW4lOeZA3JrVrBy3yvdI
-	 a9EqsSpVvT3IFjeUEnhqe9+HyJO58RcLYiWKVIzi2cwhOCIeeczdK5xXu+WvQ8rftEg==
+	bh=cUYjxAhps6dQz/xzhldLkFB0y9dsllcV3e1mn1SF83U=;
+	b=PW03R2hYu+ilF2GoVD/KpXNwm8tvbVny1KOKPpFqZeTemfakA7IZ5ftVtVwg0utJV/8a
+	 JnRUKacpA2p7Jc17HR9+tMCY8sCY9N2J5SYw3AqsHLUUYrRZsY3n5QnhG7cxYuEIq0DUM
+	 j56csjjXPXBMFnLzuAiwGNNZwHJoTvGBsGL4cefD4nAh3kGbA68MYf6o2ykXKW7eR4Cj9
+	 cwx67xsswxCQ4AZrIpEUCJfTQBKGOlcDH1uW1r2FpBQAY4OjOd2I9qSydGaaQRmsZ7XK5
+	 Jhgmc/SQV1xgEgIDHotFhdP0TLs2Ad1hMk+tF40bvyc7L0YFa2iXtqSeEEP2ePyq9DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xBCxAf3l;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lm6s3FUP;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AB6606A683;
-	Wed, 16 Dec 2026 10:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32AB6606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B83606A68C;
+	Wed, 16 Dec 2026 10:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B83606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xBCxAf3l
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lm6s3FUP
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C6F174E419E0;
-	Wed, 16 Dec 2026 10:33:12 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 9D95FC07290;
+	Wed, 16 Dec 2026 10:33:31 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 871D860887;
-	Wed, 16 Dec 2026 10:33:12 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AB744103C1F0A;
-	Wed, 16 Dec 2026 11:33:08 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8BE2E60887;
+	Wed, 16 Dec 2026 10:33:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D0979103C1E93;
+	Wed, 16 Dec 2026 11:33:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797417191; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797417193; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=1dIniH0BbYWHOYBrAWPtgq4GBoPaPyJDY8XHeV02C08=;
-	b=xBCxAf3lsEERcScJiaBmLsIqy9YXShJm85YzKW6rACOk6FEiBYoRwicqACXjrDknjVNWgQ
-	7iyd3BAPb8HwPySKFFLVHx+sw4V2oynzr0QybdgZ0V8pw58kV2QUtKes/9nnR8XY7pYCTU
-	uF1eYJN0VexjYs5YdJ87HG35n9VtW4s80hvPNPFTr6+ua/sT5AyOVd13dpcnuYz+pnEJhP
-	hlwnUZQ3WA8ldR/4ufa/4h5z87/teDcH63C8OwRHHVxCCjE0jS9axw9A5PiZK1jCm0djNr
-	mYLlQ99dcKID6qDp6oFWiUDUBi4s8GTWFaFt09+vEOk6g9dH2PKoKZQGCjhdtQ==
+	bh=cUYjxAhps6dQz/xzhldLkFB0y9dsllcV3e1mn1SF83U=;
+	b=lm6s3FUP2gfpZ1CpiCgDukhpfK7nL3pqU/O2q3N7zqVElW3TD1UcMAF8mVIi2DS9WZSqJ+
+	z9YGmHDFPuFe27BFwsIybLBMyZ7P8C7e5JhxLcEpYQLuetm82Wt7sYpISjCcIeW7J12ScC
+	uK1wHiKjXzoWe+X3OSnClVp4UKvvDesVxIrNbTgYrnTHlZcliw8os2g6hMnYRUCZUcXu+d
+	d2y8+FmiYvH1rStG1cYH4PJZ02ENAU5GeWUxwW7wxymb/jstbrO2nvK8QbHYiZXklNsWWy
+	9p5T4cUbCp5X9QAJCV2zH7IX7iOSZT/QCruC0DevCD6P271n6kKgov8YBsRzEQ==
 From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Wed, 16 Dec 2026 11:32:42 +0100
-Subject: [PATCH v3 2/4] dt-bindings: clock: add Metanoia MT2824 CFG system
- controller
+Date: Wed, 16 Dec 2026 11:32:43 +0100
+Subject: [PATCH v3 3/4] clk: metanoia: add MT2824 PLL driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-mt2824-clk-v3-2-676473df6f0c@bootlin.com>
+Message-Id: <20261216-mt2824-clk-v3-3-676473df6f0c@bootlin.com>
 References: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
 In-Reply-To: <20261216-mt2824-clk-v3-0-676473df6f0c@bootlin.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -81,127 +80,301 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add the devicetree binding for the MT2824 CFG system controller. The
-CFG block is shared with non-clock functions, so the node is described
-as a syscon and exposes the clock gates directly.
+Add the PLL clock provider for the MT2824. The output rates are computed
+from the parent reference and the current register values: RSCTL provides
+the reference divider, output enables, and bypass; ST1 reports the actual
+FBDIV and post-divider values; CR1/CR2 provide the DSM fractional-divider
+setting.
+
+The PLL has one feedback multiplier and one reference divider. After a
+fixed divide-by-4, each used output has two cascaded post-dividers:
+- OUT2 provides the platform clock pclk, and the fixed pclk/2 and pclk/4
+  dividers.
+- OUT3 provides the pll-out3 clock.
+OUT1 and its post-dividers are unused.
+
+Disabled outputs report 0, and bypassed outputs report the parent rate.
+The pclk, pclk/2, and pclk/4 clocks are critical because they feed the
+CPU and platform buses. The PLL is configured by the boot firmware and
+the driver only reads the rates. It does not implement .set_rate().
 
 Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
 Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
 Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
- .../bindings/clock/metanoia,mt2824-cfg.yaml        | 62 ++++++++++++++++++++++
- .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
- 2 files changed, 97 insertions(+)
+ drivers/clk/Kconfig                   |   1 +
+ drivers/clk/Makefile                  |   1 +
+ drivers/clk/metanoia/Kconfig          |  12 ++
+ drivers/clk/metanoia/Makefile         |   2 +
+ drivers/clk/metanoia/clk-mt2824-pll.c | 210 ++++++++++++++++++++++++++++++++++
+ 5 files changed, 226 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
+diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+index 37a8e35d4178..a9f867879aed 100644
+--- a/drivers/clk/Kconfig
++++ b/drivers/clk/Kconfig
+@@ -523,6 +523,7 @@ source "drivers/clk/imx/Kconfig"
+ source "drivers/clk/ingenic/Kconfig"
+ source "drivers/clk/keystone/Kconfig"
+ source "drivers/clk/mediatek/Kconfig"
++source "drivers/clk/metanoia/Kconfig"
+ source "drivers/clk/mmp/Kconfig"
+ source "drivers/clk/meson/Kconfig"
+ source "drivers/clk/mstar/Kconfig"
+diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+index 52d138d4ffc8..4bd8092dba83 100644
+--- a/drivers/clk/Makefile
++++ b/drivers/clk/Makefile
+@@ -143,6 +143,7 @@ obj-y					+= ingenic/
+ obj-y					+= keystone/
+ obj-y					+= mediatek/
+ obj-$(CONFIG_ARCH_MESON)		+= meson/
++obj-y					+= metanoia/
+ obj-y					+= microchip/
+ ifeq ($(CONFIG_COMMON_CLK), y)
+ obj-$(CONFIG_COMMON_CLK_MMP)		+= mmp/
+diff --git a/drivers/clk/metanoia/Kconfig b/drivers/clk/metanoia/Kconfig
 new file mode 100644
-index 000000000000..e77da5460de8
+index 000000000000..9f94e5f92203
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg.yaml
-@@ -0,0 +1,62 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/clk/metanoia/Kconfig
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: GPL-2.0-only
 +
-+title: Metanoia MT2824 CFG System Controller
-+
-+maintainers:
-+  - Jun Chang <jun.chang@metanoia-comm.com>
-+
-+description:
-+  The MT2824 CFG block is a shared system controller, containing system
-+  configuration, clock gates and pin mux registers. The clock gate
-+  provider consumes the platform clock dividers and exposes one gate
-+  clock per peripheral.
-+
-+properties:
-+  compatible:
-+    items:
-+      - const: metanoia,mt2824-cfg
-+      - const: syscon
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: platform clock divided by 2
-+      - description: platform clock divided by 4
-+
-+  clock-names:
-+    items:
-+      - const: pclk-div2
-+      - const: pclk-div4
-+
-+  '#clock-cells':
-+    const: 1
-+    description:
-+      See <dt-bindings/clock/metanoia,mt2824-cfg-clk.h> for the valid indices.
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - '#clock-cells'
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/metanoia,mt2824-pll.h>
-+
-+    system-controller@10010000 {
-+        compatible = "metanoia,mt2824-cfg", "syscon";
-+        reg = <0x10010000 0x9e0>;
-+        clocks = <&pll MT2824_PLL_PCLK_DIV2>,
-+                 <&pll MT2824_PLL_PCLK_DIV4>;
-+        clock-names = "pclk-div2", "pclk-div4";
-+        #clock-cells = <1>;
-+    };
-diff --git a/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
++config CLK_MT2824_PLL
++	tristate "Metanoia MT2824 PLL clock support"
++	depends on COMMON_CLK
++	depends on ARCH_METANOIA || COMPILE_TEST
++	default ARCH_METANOIA
++	help
++	  This driver supports the PLL clock controller on the Metanoia
++	  MT2824 SoC. It provides the platform clocks derived from the
++	  external reference and reports their rates from the hardware
++	  configuration programmed by the boot firmware.
+diff --git a/drivers/clk/metanoia/Makefile b/drivers/clk/metanoia/Makefile
 new file mode 100644
-index 000000000000..b646498cd0a4
+index 000000000000..40df5bc0d7ed
 --- /dev/null
-+++ b/include/dt-bindings/clock/metanoia,mt2824-cfg-clk.h
-@@ -0,0 +1,35 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
++++ b/drivers/clk/metanoia/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_CLK_MT2824_PLL)	+= clk-mt2824-pll.o
+diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metanoia/clk-mt2824-pll.c
+new file mode 100644
+index 000000000000..7b845d559e76
+--- /dev/null
++++ b/drivers/clk/metanoia/clk-mt2824-pll.c
+@@ -0,0 +1,210 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
++ * Metanoia MT2824 PLL clock driver
++ *
 + * Copyright (C) 2026 Metanoia Communications Inc.
 + */
 +
-+#ifndef _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
-+#define _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/math64.h>
++#include <linux/platform_device.h>
 +
-+#define MT2824_CLK_GPIO		0
-+#define MT2824_CLK_DMA		1
-+#define MT2824_CLK_QSPI		2
-+#define MT2824_CLK_SPI0		3
-+#define MT2824_CLK_SPI1		4
-+#define MT2824_CLK_SPI2		5
-+#define MT2824_CLK_SPI3		6
-+#define MT2824_CLK_SPI4		7
-+#define MT2824_CLK_SPI5		8
-+#define MT2824_CLK_SPI6		9
-+#define MT2824_CLK_SPI7		10
-+#define MT2824_CLK_I2C0		11
-+#define MT2824_CLK_I2C1		12
-+#define MT2824_CLK_I2C2		13
-+#define MT2824_CLK_UART0	14
-+#define MT2824_CLK_UART1	15
-+#define MT2824_CLK_UART2	16
-+#define MT2824_CLK_UART3	17
-+#define MT2824_CLK_LVDS0	18
-+#define MT2824_CLK_LVDS1	19
-+#define MT2824_CLK_IQB		20
-+#define MT2824_CLK_DPD0		21
-+#define MT2824_CLK_DPD1		22
-+#define MT2824_CLK_OTG		23
-+#define MT2824_CLK_MSHC		24
++#include <dt-bindings/clock/metanoia,mt2824-pll.h>
 +
-+#endif /* _DT_BINDINGS_CLOCK_METANOIA_MT2824_CFG_CLK_H */
++/* PLL registers */
++#define MT2824_PLL_RSCTL	0x00
++#define MT2824_PLL_ST0		0x04
++#define MT2824_PLL_ST1		0x08
++#define MT2824_PLL_CR0		0x0c
++#define MT2824_PLL_CR1		0x10
++#define MT2824_PLL_CR2		0x14
++
++/* PLL register fields */
++#define MT2824_PLL_REFDIV_MASK		GENMASK(17, 12)
++#define MT2824_PLL_FOUTEN_MASK		GENMASK(11, 8)
++#define MT2824_PLL_FBDIV_MON_MASK	GENMASK(11, 0)
++#define MT2824_PLL_POSTDIV2A_MASK	GENMASK(20, 18)
++#define MT2824_PLL_POSTDIV2B_MASK	GENMASK(23, 21)
++#define MT2824_PLL_POSTDIV3A_MASK	GENMASK(26, 24)
++#define MT2824_PLL_POSTDIV3B_MASK	GENMASK(29, 27)
++
++#define MT2824_PLL_DSMEN		BIT(1)
++#define MT2824_PLL_FRAC_MASK		GENMASK(31, 8)
++
++#define MT2824_PLL_LOCK			BIT(0)
++#define MT2824_PLL_FOUT2_EN		BIT(2)
++#define MT2824_PLL_FOUT3_EN		BIT(3)
++
++#define MT2824_PLL_NR_CLKS		(MT2824_PLL_OUT3 + 1)
++
++struct mt2824_pll {
++	struct clk_hw hw;
++	void __iomem *base;
++	u8 out;
++};
++
++#define to_mt2824_pll(_hw)	container_of(_hw, struct mt2824_pll, hw)
++
++static unsigned long mt2824_pll_recalc_rate(struct clk_hw *hw,
++					    unsigned long parent_rate)
++{
++	struct mt2824_pll *pll = to_mt2824_pll(hw);
++	u32 rsctl, st1, cr1, cr2;
++	u32 refdiv, fbdiv, postdiv_a, postdiv_b, fouten, rem;
++	u64 fvco;
++
++	if (!parent_rate)
++		return 0;
++
++	rsctl = readl(pll->base + MT2824_PLL_RSCTL);
++	fouten = FIELD_GET(MT2824_PLL_FOUTEN_MASK, rsctl);
++	if (pll->out == 2 && !(fouten & MT2824_PLL_FOUT2_EN))
++		return 0;
++	if (pll->out == 3 && !(fouten & MT2824_PLL_FOUT3_EN))
++		return 0;
++
++	/* BYPASS[n] drives the undivided reference clock to FOUTn. */
++	if (rsctl & BIT(4 + pll->out))
++		return parent_rate;
++
++	st1 = readl(pll->base + MT2824_PLL_ST1);
++	cr1 = readl(pll->base + MT2824_PLL_CR1);
++	cr2 = readl(pll->base + MT2824_PLL_CR2);
++
++	refdiv = FIELD_GET(MT2824_PLL_REFDIV_MASK, rsctl);
++	if (!refdiv)
++		refdiv = 1;
++
++	fbdiv = FIELD_GET(MT2824_PLL_FBDIV_MON_MASK, st1);
++	if (!fbdiv)
++		return 0;
++
++	fvco = div_u64_rem((u64)parent_rate * fbdiv, refdiv, &rem);
++
++	if (FIELD_GET(MT2824_PLL_DSMEN, cr1)) {
++		u32 frac = FIELD_GET(MT2824_PLL_FRAC_MASK, cr2);
++
++		fvco += div_u64((u64)parent_rate * frac + ((u64)rem << 24),
++				refdiv << 24);
++	}
++
++	if (pll->out == 2) {
++		postdiv_a = FIELD_GET(MT2824_PLL_POSTDIV2A_MASK, st1);
++		postdiv_b = FIELD_GET(MT2824_PLL_POSTDIV2B_MASK, st1);
++	} else {
++		postdiv_a = FIELD_GET(MT2824_PLL_POSTDIV3A_MASK, st1);
++		postdiv_b = FIELD_GET(MT2824_PLL_POSTDIV3B_MASK, st1);
++	}
++
++	fvco = div_u64(fvco, 4);
++	fvco = div_u64(fvco, postdiv_a + 1);
++	fvco = div_u64(fvco, postdiv_b + 1);
++
++	return fvco;
++}
++
++static const struct clk_ops mt2824_pll_ops = {
++	.recalc_rate = mt2824_pll_recalc_rate,
++};
++
++static struct clk_hw *mt2824_pll_register(struct device *dev, const char *name,
++					  void __iomem *base, u8 out,
++					  unsigned long flags)
++{
++	const struct clk_parent_data parent_data = { .index = 0 };
++	struct clk_init_data init = { };
++	struct mt2824_pll *pll;
++	int ret;
++
++	pll = devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
++	if (!pll)
++		return ERR_PTR(-ENOMEM);
++
++	init.name = name;
++	init.ops = &mt2824_pll_ops;
++	init.parent_data = &parent_data;
++	init.num_parents = 1;
++	init.flags = flags;
++
++	pll->hw.init = &init;
++	pll->base = base;
++	pll->out = out;
++
++	ret = devm_clk_hw_register(dev, &pll->hw);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return &pll->hw;
++}
++
++static int mt2824_pll_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct clk_hw_onecell_data *data;
++	struct clk_hw *pclk_hw, *out3_hw, *div2_hw, *div4_hw;
++	void __iomem *base;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	data = devm_kzalloc(dev, struct_size(data, hws, MT2824_PLL_NR_CLKS),
++			    GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->num = MT2824_PLL_NR_CLKS;
++
++	pclk_hw = mt2824_pll_register(dev, "pclk", base, 2, CLK_IS_CRITICAL);
++	if (IS_ERR(pclk_hw))
++		return PTR_ERR(pclk_hw);
++	data->hws[MT2824_PLL_PCLK] = pclk_hw;
++
++	out3_hw = mt2824_pll_register(dev, "pll-out3", base, 3, 0);
++	if (IS_ERR(out3_hw))
++		return PTR_ERR(out3_hw);
++	data->hws[MT2824_PLL_OUT3] = out3_hw;
++
++	div2_hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, "pclk-div2",
++							      pclk_hw,
++							      CLK_IS_CRITICAL,
++							      1, 2);
++	if (IS_ERR(div2_hw))
++		return PTR_ERR(div2_hw);
++	data->hws[MT2824_PLL_PCLK_DIV2] = div2_hw;
++
++	div4_hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, "pclk-div4",
++							      pclk_hw,
++							      CLK_IS_CRITICAL,
++							      1, 4);
++	if (IS_ERR(div4_hw))
++		return PTR_ERR(div4_hw);
++	data->hws[MT2824_PLL_PCLK_DIV4] = div4_hw;
++
++	if (!(readl(base + MT2824_PLL_ST0) & MT2824_PLL_LOCK))
++		dev_warn(dev, "PLL is not locked\n");
++
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
++}
++
++static const struct of_device_id mt2824_pll_of_match[] = {
++	{ .compatible = "metanoia,mt2824-pll" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, mt2824_pll_of_match);
++
++static struct platform_driver mt2824_pll_driver = {
++	.probe = mt2824_pll_probe,
++	.driver = {
++		.name = "clk-mt2824-pll",
++		.of_match_table = mt2824_pll_of_match,
++		.suppress_bind_attrs = true,
++	},
++};
++module_platform_driver(mt2824_pll_driver);
++
++MODULE_DESCRIPTION("Metanoia MT2824 PLL clock driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.1
