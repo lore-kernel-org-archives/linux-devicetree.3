@@ -1,100 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797432480;
-	b=QnWB6RXdYv/3pHtvr5jmpLG04FUMjtyBlPTjIatITx2yauNDtuCFV1EIufww+AIjWHsh
-	 JutagJdchxeCNBKOYt1WVzldDOEmhF2DuPjDxE/1gfdKAxheaX+Kl8va9FXbwTeSadctz
-	 JavSuAlo/W31Pf92gWKqam0nN4WlZiZGsB7Ho2CgIjXiHTHoM8HBAX5Yzi89NxAeJ8twl
-	 Jm8Ia3jEH29PAOIXNoYKIP8VvvDp2ktJu42iTF7FDcr8Qdl5mcLWFsXKil7fo761bzidv
-	 oJpYhpFX7HS2qnUG9miTawA9rxIROurcoJUpKSBKb5g3Wkq5RfT/11AQHqKVcXkb0bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432480;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=NECB5FEV3YmAoA0WkKbBd8sbQ1CY32d1R3zSo63L/7A=;
-	b=hHb+eyTe142Tg6ECGs21tdpnjyIWG8bQb/hj+IXNy+DoI2QzdOxtU0NlyYh6hH0l0vvq
-	 zrjTmQ0fkG80xAdsOgvUYENAbQqH51xvbVg7KUAoObLs/ig3AkncGmh7l9WBNO0Djwx5F
-	 chFohrWgFBqQMfAHazJl0j+w94kQ9e08xq8UfYIbrSnxAdd5DcW1l5CNzJ8IgE6C86fsI
-	 nWI2prAIXnJxjdR3sAwVo/R1u+YGaaspfzuH/74JNYzOcA5c1m1thhVIA0HUtFHwEB7LN
-	 25qn/JWnKEPRXS3C7m3wlyHuQ/UxYYlQe4a5Lvk6YrpFWrofHxI0QVC/iyfNJCeZfOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Y11/J1/3";
-	arc=fail smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797432751;
+	b=rcQTb9uwULXM3gg7v0Zpn5AOAnnqpxHyMPYZ4qYt632vytFLAAm1+kMIMFhBus6ZdMWC
+	 PA9rAULUuYGUNSMyGEczAbP4uKgyKK2u614tjIuoYXWxzdkqkJbb2Ejp3Q3O29rqjm2Kk
+	 yFBR4GiJIBYj9HNDEo9z17Xq7CRk0HDMvSp1ntQtglX1A0W5RJOcy6kroxTQDqHmmPsZ4
+	 LfE0+HDDY4QtP1ufqDl6xXRaQcZBJ6r+ek4aEaMjZMpQD9X//g14x6tWDokrU1i9wJ53B
+	 Z4YMgdcKKkqcVLOg+QoJNqvS01xsmBqCixYDFvM5e/xI1hR2zYH9jTdL6eZCudTE7KA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432751;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=CQKD9Gu3IMXjF6aNphf9my4nkmHddZWfw24S5Z0fuVU=;
+	b=aDwwYEPPKC8La6CFeEAYw7G9hLche2DXkOtbFI5zXmWyIXe46/WucBB5KARIfdS6XA0D
+	 KqVJd+Pc9nPlQXK5m0Z0DH2aWj/4kUCdCi5FlE0TS04UVRXiSGGYe/2G6sPsaoduHzqqS
+	 tTplf1MZveIZckdWvn342xTnTH+PGL2Zs53raO2fYE5TCSpE1P/6JAyq2T0YqNIkhktNH
+	 Ux6cPheaJYJ1CiNYRa0IybMaHks+En5T3ahZN43zu4tGxhig23F9bdDrsm8eNY0Ec8A99
+	 +G9EsU1YBc/0R6FLLVL6dRiw7r4W28eB3dDXAN7jaHEu47upzopDsOekVf/BR5d+RLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="jD/LbJOA";
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E5F606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E5F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E4A3606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E4A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y11/J1/3
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b5f67966adso21047567b3.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 06:48:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797432479; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NYdZbPou/jUCvMm/9982SygSm1ywFiKC3tbSqoT8kc0DRn9gDqfhGh3hWwIDTR3/wx
-         ubyp9nuyECk9r9nPh0T6hP3MX9piiLDKKzeP+tR5kBWED8LM6RZrjYF/MwBdwvF0QWlt
-         jbVxh6WDqSR/ofW76REVZaNoLJVdPnXqE7twM7LOA+oT/qsk/sJqkElh0UWsc8GD1+13
-         llpyCpirfVzQDV9viuBiDf0OEuZfK2KKBTXsOjEFTVabUDx0X3bjgaoc14OeQmrCFZmE
-         mZAva48By1RtMPYoyE54uVFltHJb5bohKghl2w4SUWaM3yUHfivgqppahHXDW9Q2jFv6
-         TUcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=NECB5FEV3YmAoA0WkKbBd8sbQ1CY32d1R3zSo63L/7A=;
-        fh=3VZ41C5SQGIdX+9BLjnJS3Kl5aR0F6QddgQzVI1v0Es=;
-        b=B14CGWVNrPngyjfLJyVT1f2oLfBgFlvy75VTqt/CFUXw35PON3WAqFVypfItNnLwmK
-         wvko3SwPJturMt3i/9dvRPv0hBGB60jmLOzIc7IfoGdnKCHiTy9XmNRnCwj289j1Z81k
-         l6w4aoYxw/NhGk/5ngbXDn6j2LdIBcjQxvteBdMnSVU6ergJlK6r9V7cT4uNPcmxaqE4
-         Ahgqbw3Hd4oAfDVx14dgKKNcveYKMci/XQcGpvPqe+J79iAqpdMTyDMxcJaf3zRC/0Vk
-         NdmC8bKPJr61jNPObgRPgFRcP/5K5Cd4U8q/WXqwmMjMooUjvMYrFQeTcmPwc5HBj/et
-         qwNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797432479; x=1798037279; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NECB5FEV3YmAoA0WkKbBd8sbQ1CY32d1R3zSo63L/7A=;
-        b=Y11/J1/38htwynemGcH3BdNh7bqMlha2mr+cbFxlPA25yd+eIkUdEhHunvTq43gm1m
-         rMTkdNF5175oOEVlNzRiuYh/rW2NR6MqnG7OOl7ccTu0YghlgfK24aAnC/wT5ryQ5e2P
-         PdxoWntS7p8n0c1CIz/Nxuje0tlX7fmoxFXkHzkhcW+uiRCg0MyOuJCDljLxvIECiTxA
-         86IugdNkgyIXwO4tpSjAmqOUIHj5gXXzox9c6J+3J1Xa7zsRqpb7UY5P0U/IzG6SX+gg
-         XI7UfZdqbjwJpC7JEamOUGJbq7VdeuzywR6EcnXbQ7aeEh/5xDf/e34OAaPqmNEUFcse
-         42Dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797432479; x=1798037279;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NECB5FEV3YmAoA0WkKbBd8sbQ1CY32d1R3zSo63L/7A=;
-        b=ACGn2pmN08dVDCIOALm6DL6XorK+4cHJSTi9bqRUaFFwlh96+Gywrj6yJU2Scp8eaC
-         uvQqTtMzXbuULQ6/Qfe1X6FUqACdFdw2kk1tYwumkntxdh2swl5UoTYRj3DXRdMG3D1M
-         2IMejQ82IbgMCUe2sDu/6NSME/fhTzf44WREp1n8l3V8ZhIwlaUhyWNJ2/bsWkPLj3Wb
-         jhnHloTNovsAtgmO5y7IKnx/fWBwlDBrhfYV4wm6oNl0GMx5QljxvFVAMyVIwyF2LgJB
-         FD4j80mxOt/B3VdV5+NJyvdqqhgEWRdFxBFCI1rpKlv8xhI8fl0xVeYTIwwNfYZhq2Gw
-         YGYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEI62VHCRqfu7fnDOyYQ09itbWAIq8JA2rS3+W7siww0lJxk3kKIYI0lCZdO05iqYR9I7aE+Pdfn63K@vger.kernel.org
-X-Gm-Message-State: AB4q+uGq/8N11qdIyF4cssGc+HK93BNnSbfO1hT5q4H7ONCoAT3qdTqW
-	vdp2Ov6yffA3ADsR0DRQCxM6Yuu2IHEROnQAM43Bt5eY9PKTkl8DDu+cGFJ8BdIqEV0dYBYkbnt
-	FNFAEwY4OXUnk2SLLmTazNPexlDGinnB4VWWAU2Qu/A==
-X-Gm-Gg: AZFdTZc5Ra+pTWco3IxOyu834DEJpGs4g/E+zCuTVxOijUUJMj8ae1Vaj4hqeKByZ3E
-	wCX4yhv4BYIQIf+AKkKbuR8B7+d6YVYYtJItigcHG8IBKy+7Yhk2hEyLaOIaFWhC2V3LnrmsuBE
-	5AfuUnIaXd8iakltqCCl3oJ+Go68w66h/qtZUZ7D8iiONUSwz6nYLd7OJ4jl+ORWrbFrWwXV03H
-	PKQJSJCYLXtRSuYYOIobdG6+tEMBzA2sMVVW3UPUiF6Lso+YZWMhuLYmG99bWAFsTAY4cS54apN
-	eWBDmEkJAJT8WaTtT9oiSK4zXTGBzfPiS0GBWer8AR9FDZo6wzhvy4KTbTTb5p13VIyEjf1ljA2
-	oOOX63GOLysplPXjc6EpDZ6tFQ+13CEd/6fhG8RK6zNuBvyfY6IPO0LTwnaxxrprHU/+qneHl4Z
-	tarQicYcgWBKyxRVFW
-X-Received: by 2002:a05:690c:6602:b0:8b4:c9f5:522a with SMTP id
- 00721157ae682-8b7bf25104cmr11641397b3.22.1797432479144; Wed, 16 Dec 2026
- 06:47:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jD/LbJOA
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id dmkqxwUYqV16IdqMoxxT0B; Wed, 16 Dec 2026 14:52:30 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dqMnxCJhnl0cZdqMnx39tf; Wed, 16 Dec 2026 14:52:29 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b22a5ae
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=dZbOZ2KzAAAA:8
+ a=MQ8D8HMFhqyAXWqmmcEA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=CQKD9Gu3IMXjF6aNphf9my4nkmHddZWfw24S5Z0fuVU=; b=jD/LbJOASkp+
+	DC5ZnoEetwyJjl9pD8roM5hHlgwknt5BxzaEhzMGy3J0Pz3ktVlZOP03qGKobJbsdNe1iRVL9fCHj
+	2ndx0l0GQqnRbdX5MP9nBWtDRr4JJK21rhd5Amg4uwnYmHcRX0ejaUq9QolYXjnV+p+pO2xc498tC
+	0OpaRsvhVEbZe4UcRQhSZrCeU5iS1gzURlO1Mox7Vo/yEGnWf5aOA4ZCEb3wGBxD3Xw8PbGKwqdaq
+	W1vJiEoepGlbhwy0ZvFc6bVCGXqtBEF6mneYReVkCdOlVfq28AD0PCvzBhMk69hk1OW/9JOKPg/Yn
+	C/qR8Pt8FNYKV8xeR7ehqw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38538)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdqMm-00000002agI-19KO;
+	Wed, 16 Dec 2026 20:22:28 +0530
+Message-ID: <83b10590-c67d-47c6-8143-6c25d5e5ef49@roeck-us.net>
+Date: Wed, 16 Dec 2026 06:52:26 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,89 +75,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
-In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-Date: Wed, 16 Dec 2026 08:47:47 -0600
-X-Gm-Features: Aa3M54r84s5k53U1EBg8Uu1GUvH6UT6xuE8lYxtKafw3RpMN0bAEC7Y6cRB0t7g
-Message-ID: <CANLsYkx4KQyuW7G7qN0qRZjPTXTJpvNzXUAAk8aSTE57ikJX4w@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
-	Billy Tsai <billy_tsai@aspeedtech.com>, linux-remoteproc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dt-bindings: hwmon: add DS1621 family to
+ trivial-devices
+To: 3514767322@qq.com
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
+ RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
+ nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
+ 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
+ gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
+ IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
+ kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
+ VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
+ jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
+ BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
+ ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
+ CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
+ oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
+ VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
+ 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
+ onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
+ DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
+ rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
+ WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
+ qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
+ 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
+ qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
+ 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
+ pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
+ J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
+ pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
+ 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
+ ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
+ I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
+ nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
+ HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
+ JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
+ H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
+ njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
+ dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
+ j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
+ scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
+ zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
+ RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
+ F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
+ FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdqMm-00000002agI-19KO
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38538
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 40
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDDcl9EL65xWlW/CSW+2HDqk25RzyyNcb1T/EAnwsUuj4Ply+x80geaQFEFCj7rTedi3yBqUQayBiUdkdAcn5VOpBD7Izc09Hv0otVRISxqg0jB1YWj3
+ SQZp19Thk2v/4fYTe0k6A+QHuyj2JfFBQVlYHfkmdnXRGHa8yxgG3FXT8CKWKxInafRIW7913NppK0tZY1YUqftv1DlmThc7ot2U36ZZAQel52dnR+JiZFnw
 
-Hi,
+On 12/16/26 00:01, Miao Tianzhong via B4 Relay wrote:
+> From: Miao Tianzhong <3514767322@qq.com>
+> 
+> Add compatible strings for the DS1621, DS1625, DS1721 and DS1731 digital
+> thermometers and thermostats to trivial-devices.yaml. DS1631 is already
+> listed there.
+> 
+> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
 
-Although your work is currently second in my queue, I likely won't
-have time to review it before the holiday break.  As such, it won't be
-until January before I get to it.
+Krzysztof sent an Acked-by: as response to v1. If there was no change
+since then (the change log suggests there wasn't), you might want to
+add it in v3.
 
-Regards,
-Mathieu
+Thanks,
+Guenter
 
-On Tue, 15 Dec 2026 at 21:37, Prasanth Kumar Padarthi
-<prasanth.padarthi10@gmail.com> wrote:
->
-> The AST2600 includes an on-chip Cortex-M3 Secondary Service Processor
-> (SSP) that can run fault-isolated OpenBMC offload workloads alongside
-> the Cortex-A7. This RFC series introduces the Devicetree binding,
-> remoteproc driver, and disabled-by-default aspeed-g6.dtsi nodes for
-> the SSP.
->
-> The SWVIC mailbox controller has been split out and submitted
-> separately as [PATCH v1 0/2] ("ASPEED AST2600 SWVIC mailbox support"),
-> which this series builds on.
->
-> This series remains RFC because firmware loading and start are still
-> gated pending two hardware clarifications from ASPEED:
-> 1. When stopping or reloading an active SSP via SCUA00 (asserting CM3
->    reset / clearing enable), is a bounded settling delay (such as 1 ms)
->    sufficient to guarantee in-flight SSP DDR transactions have completed
->    or been canceled before Linux overwrites the DDR window, or is there
->    a status bit to poll?
-> 2. Does the SSP have a separate SCU clock gate that Linux should manage
->    via the clock framework, or is SCUA00 sufficient? (ast2600-clock.h
->    currently exports no SSP-specific clock or reset IDs.)
->
-> Changes since RFC v1:
-> - Split the SWVIC mailbox binding and driver into a separate non-RFC
->   series.
-> - Reordered standard properties before aspeed,scu and added a complete
->   example to aspeed,ast2600-ssp.yaml.
-> - Cleaned up driver headers, Kconfig wording, and probe validation.
->
-> Validation (Linux 7.4-rc6 base):
-> - ARM and ARM64 COMPILE_TEST driver-object builds passed with W=1.
-> - aspeed,ast2600-ssp.yaml and its compiled example passed dt_binding_check.
-> - scripts/checkpatch.pl --strict reported zero errors.
-> - A prior lab build on an ASRock Rack B650D4U (AST2600 A3) verified ELF
->   boot and bidirectional SWVIC doorbells using a cooperative-stop test
->   firmware.
->
-> AI assistance was used for driver revisions and patch text. Hardware
-> tests were run by the submitter.
->
-> Prasanth Kumar Padarthi (3):
->   dt-bindings: remoteproc: Add ASPEED AST2600 SSP
->   remoteproc: Add ASPEED AST2600 SSP driver
->   ARM: dts: aspeed-g6: Add SWVIC and SSP nodes
->
->  .../remoteproc/aspeed,ast2600-ssp.yaml        | 114 ++++++++++++++
->  arch/arm/boot/dts/aspeed/aspeed-g6.dtsi       |  29 ++++
->  drivers/remoteproc/Kconfig                    |  14 ++
->  drivers/remoteproc/Makefile                   |   1 +
->  drivers/remoteproc/aspeed_ast2600_ssp.c       | 146 ++++++++++++++++++
->  5 files changed, 304 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
->  create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
->
->
-> base-commit: 4083b4f1d813b8bf9ab46f41b85459b90a0e827d
-> --
-> 2.47.3
->
+> ---
+>   Documentation/devicetree/bindings/trivial-devices.yaml | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
+> index a8b2b9deade4..208036761143 100644
+> --- a/Documentation/devicetree/bindings/trivial-devices.yaml
+> +++ b/Documentation/devicetree/bindings/trivial-devices.yaml
+> @@ -87,10 +87,18 @@ properties:
+>             - capella,cm3323
+>               # Cisco SPI Petra
+>             - cisco,spi-petra
+> +            # Digital Thermometer and Thermostat
+> +          - dallas,ds1621
+> +            # Digital Thermometer and Thermostat
+> +          - dallas,ds1625
+>               # High-Precision Digital Thermometer
+>             - dallas,ds1631
+>               # Total-Elapsed-Time Recorder with Alarm
+>             - dallas,ds1682
+> +            # Digital Thermometer and Thermostat
+> +          - dallas,ds1721
+> +            # Digital Thermometer and Thermostat
+> +          - dallas,ds1731
+>               # CPU Peripheral Monitor
+>             - dallas,ds1780
+>               # CPU Supervisor with Nonvolatile Memory and Programmable I/O
+> 
+
