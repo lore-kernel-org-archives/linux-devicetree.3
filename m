@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409472;
-	b=wOdigLdSRcKta0AxnVhwD1Q98o02l1kOh4U3wtHuC68Ab9AQTD1laHEdEbrw22IvEc6n
-	 E5iIkHBzPr5J8u08cXnKKswpdOjmWUSfVLbYJq6SQg7RZ+s73uYdJU2ODzEzJ5Yi8mtEY
-	 tqRDQSNgYEID0m8UU21pdVQjBEJbbExoJPj9MG+wilCK2O8ijX0shQlmvnZjBqYlbJGUL
-	 ARGW9rLcKxWySe8xmgfywAEY6xocMD5xHR9VO+h7C7zSfk5xCTMoDAEvKtqvyuCn2QMmF
-	 axqKvMfCaZrAuWY91R4lu3pThnbZXJAv0Jq+F8ffPmkL7ZeA1l6OopuhlX7qVa/+WGA==
+	t=1797409585;
+	b=LiXzLBLpd+QeV/7nVR0A/QGlnqk5TtwgfWSOhvpj67l8wvrovsyGPiveMcojFpvB9HrR
+	 rDtA4qEOU+6SPTY3PGT9yBIRKnG7Yi9o5Wif4KJLoGjVOmxO3ZKRXtEYV6REEpZ5jxGIh
+	 DLb/Cw5/tLXXqtKd2s5z50jruegzS8f3m9C8adyzTQ7tA7siFHXYcaWDIqv9x7uI8Ol66
+	 iiqK7OHcNjHtd63ZBmSYAHiTYhuUSA9M1aE86XK6/FuuPBBwW/5quxIi/7N49RbkeGD8s
+	 TSAu8dYhZbY19QQX10UIWC4MhAT9UZyglb51e2PquHhk7DZ8uFrNONdivarwPG438Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409472;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VWPRneT9H2EeyaZXMhTu8Mv7iKEWFV+dnt3qMDdNvOE=;
-	b=dA6E6/4D/4D1wyA7Ty2maA3tArQrrn7L81w4eu+RUatLG9OLZW1QfFEVK6vGi4tNgEpY
-	 YbN3dUNV3JPxXGA36Fzo1YkSJWzR4O8t8WcaxCZQnxqTiW6FN73yc+YZaVNWjZtbZdP2X
-	 lpgUxx1jE+AbFRdfw3gAHTf6bwTzOUu9cJA0l5e3oHVbTmn6eAMnaSJ05DX+jeOnVeBQQ
-	 jxAJiG3XIBrex/pznaghJgYgiQWCAGogOQWSdQXL5UBJeTRRj+Xaag+GlY2zXjnt9ja/H
-	 zL7k9T4DRRYGwMtDh9xhk1OT9p9C0zejRTNdEOIKl8NV/KiDcmnjrZLd673Y6624KIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409585;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=YIK4N74WiZ3jUIPOhNhi0SI1JInKjopJqkkB8xBZTqc=;
+	b=EejSh7UXZpbcfyKIHE9gsLINIr/QrzXndElMXECPs6KIiJ15X0LddIPRYJU7qfFz5smy
+	 iPgb2/cNCjyvTVe717SBgxb62HatiiSAOj3VBuNSLEZTi4JFagDZd4AYeCwD4bcOo3bl8
+	 NeKK8n/oKrEaO1crOqTJj8u063pbVKk4fk55gopVatep5wXwxPMzspJXAsMUJOUuL8ldi
+	 5e77cEY/mDvJdhiQnNKmshdpt6NvwdWM0MJ4iSAeDillE9H5pQQbFj3BcI7cZIOgUuDMX
+	 49ZUi1FXHjuwsT3JdthRyz6X/eKLmV080DRdjMsGoWPiAsMm4Ea8L5rxuNlRwwQoAAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jekvaqXL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI19DOYi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88F1606A31F;
-	Wed, 16 Dec 2026 08:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463D1606A31F;
+	Wed, 16 Dec 2026 08:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jekvaqXL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC4D1F00936;
-	Wed, 16 Dec 2026 08:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI19DOYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06801F00936;
+	Wed, 16 Dec 2026 08:26:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409472;
-	bh=VWPRneT9H2EeyaZXMhTu8Mv7iKEWFV+dnt3qMDdNvOE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jekvaqXL2ukTDF2wSSxijP+VxTQ4P4eYr6mZnQQ8EvPNjG09z3Rs0WVX0cdZ6mTvC
-	 X+u0f0yJsgs9E2YXG/IZzkJ+otKWOkKlg4qs8g5xzB1Sm3nOfzngMc1g9mkkmXKF7N
-	 TWMTtnStMOSfKF6EwNg8qFFaAJ8wpKdhyG+Sv7LMtpBPBPRJW68T5FfhtCuFnW6f2K
-	 3O0RVlnl+ljJtlEQ9w7J70gwD3+OsCLkE3ap3wCpVfqBx55ULQJKbTU34PzIO/xXVF
-	 v48e4TZmvMw+jXso/gvtBzt8kfiak7uImV2H/vqirZ+Sqin0TJNSVhUzxOjDa8fkkh
-	 bqxZzOrDeLtnw==
-Message-ID: <f01dfd37-85c7-4578-a77e-5a60219e8002@kernel.org>
-Date: Wed, 16 Dec 2026 09:24:26 +0100
+	s=k20260515; t=1797409584;
+	bh=YIK4N74WiZ3jUIPOhNhi0SI1JInKjopJqkkB8xBZTqc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jI19DOYiAKmYeOvWcysZwqF5TyJzyeCDwFZ3MQJA/p0a1pHyqlxJzsrjtQ/Uw6297
+	 3gm+RXk196CL2/VwiY2p5dcIePYURPDxsec1vSZx+3niW6C34JNYnAikKAO8YXjjKZ
+	 Xpq2SgdkMsbLtgR5a84L8NgWG2kCfvAECpmLAOKdrBmFo7NrK9hmO71YFc5BtnzGhk
+	 Zg3vRHYx3LaTYUbrLDcu4JmQ901kXP78bXmbk2Hi9yIv4F5JHqmIIU27RSaJ5YuzqZ
+	 x97DiTD+zUqgUZigfcVqiQu8auAQV9z174NV6ksedkNXgsoR8NahoFJaHW3fTM2FsE
+	 WKd5di3vK9j1Q==
+Message-ID: <sashiko-outbox-272500@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 18/25] ASoC: qcom: audioreach: pin
+ SPEAKER_PROTECTION_VI media format
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216080323.19893-19-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-19-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,45 +61,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH 06/11] iio: ABI: add power, current and energy attributes
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Vincent Guittot <vincent.guittot@linaro.org>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
- <20261215-s2mpg1x-odpm-v1-6-4e28d6b77caf@linaro.org>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261215-s2mpg1x-odpm-v1-6-4e28d6b77caf@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:26:24 +0000
 
-On 15-Dec-26 16:44, André Draszik wrote:
-> in_powerY_scale, in_energyY_scale,
-> in_currentY_sampling_frequency_available, the label attributes, and the
-> indexed buffer scan-element attributes for current, power and energy
-> channels are missing from the ABI documentation. Existing drivers create
-> the scale and label attributes, ad74413r creates
-> in_currentY_sampling_frequency_available, and buffered multi-channel
-> power monitors create the indexed scan-element attributes too.
-> 
-> Add them next to the entries they belong to.
-> 
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: qcom: dead sp_vi_cfg overrides in
+  audioreach_set_media_format()
+--
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org> 
+commit 302b3614e7ed36a566121b9ad7148bbfb479cf76
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
--- 
-Kind regards,
-Joshua Crofts
+ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media format
 
+This commit overrides the sample rate and bit width to 8 kHz and 32 bits
+in audioreach_set_media_format() for MODULE_ID_SPEAKER_PROTECTION_VI and
+for any MODULE_ID_CODEC_DMA_SOURCE in a subgraph containing it.
+
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index 19cbb6098fe32..ce6e807079afd 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+
+[ ... ]
+
+>  int audioreach_set_media_format(struct q6apm_graph *graph,
+>  				const struct audioreach_module *module,
+>  				const struct audioreach_module_config *cfg)
+>  {
+> +	struct audioreach_module_config sp_vi_cfg;
+>  	int rc;
+> =20
+> +	/* The VI module and its codec DMA source always run at 8 kHz, S32_LE */
+> +	if (module->module_id =3D=3D MODULE_ID_SPEAKER_PROTECTION_VI ||
+> +	    (module->module_id =3D=3D MODULE_ID_CODEC_DMA_SOURCE &&
+> +	     audioreach_sg_contains_sp_vi(module->container ?
+> +					  module->container->sub_graph : NULL))) {
+> +		sp_vi_cfg =3D *cfg;
+> +		sp_vi_cfg.sample_rate =3D 8000;
+> +		sp_vi_cfg.bit_width =3D 32;
+> +		sp_vi_cfg.bits_per_sample =3D 32;
+> +		cfg =3D &sp_vi_cfg;
+> +	}
+
+[Severity: Low]
+Does the MODULE_ID_SPEAKER_PROTECTION_VI branch here have any effect?
+
+audioreach_speaker_protection_vi() only reads sp_op_mode, num_channels, and
+channel_map[], so sample_rate, bit_width, and bits_per_sample are never sent
+to the DSP for the VI module.  Unless a media-format command for the VI
+module is missing, that branch only makes an unused stack copy of cfg.
+
+Similarly, audioreach_codec_dma_set_media_format() never reads
+bits_per_sample (nothing in sound/soc/qcom/qdsp6/ does), so
+sp_vi_cfg.bits_per_sample =3D 32 is a dead store.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D18
