@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457965;
-	b=Z79HQTD1VgZ/iLtSX7U35GQQWzduEwI0GlzmPilus/0maURM0/15oU18qsdG0wLoZwpp
-	 e/72hoYaThFZ13Fhqk2tYVqFpnCR7myf3YOuLQE0BVLJybCXhXHRannRx2i/VC3KyTI0j
-	 dx5Jl4VSBP1HjjQL6j5afF5s5cF8mRdIDv4oIhye/OXw+5XFKZ+MLbxAIY/2N3qr5ClzV
-	 JQDnbCtggfBCBihjIgec0OWsvPdC7jB6b9URGND1HBAyCirVrkj9zNX2b2JCm3M0AEVP6
-	 rOW/rGyNl9T8Iosf406X9lA5VtEb3XQoNEF1EA5t4kqbqkPGVSgnG6voqspVqy3BpiA==
+	t=1797457971;
+	b=4hTph/QX1C58507g/uVgYVdYf00uMtRoau/OFGUaTr2qgf75I3/VU6Gj8m72tYx8rinn
+	 EIWZfSy49pwzhpOEZpTkpKH9x8Ui8FE5ODTgGRXmiPRYiJoAzA9XF3ZiccUQJfDKPzrfi
+	 AYOUjfcPsj656dJ39pBM+oV7J2QxPQ0C2WBk6NjUYqGyvnpmYRBuMrZCxoVG9UxIVRMS4
+	 Q5BKk6db0NqfacDIM8sbWkvIRSuiFtKpZSfwXRk70AGkBef4Fc2mseUOUxaemzm4cNSjj
+	 jRcyxQtPqxkUo8SdueCXaxSBAn4Trr3+psSjNZFRPGdICdoWRFPtVgLcbAcekx9b0gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
-	b=c1R0oo1bB3Rk7Hc9YtsI2F7D01ooeVRooLn7C3hWGwX7fy4E/lzJMrNEdS55dQqE+wAx
-	 lM3JhRcEKswhQ9yqJCzUgPQD1kuIaywKOgpwBl8j3RDhIpkaXjukXPzsEcIrdJMYGfOpc
-	 wcURNBbQQAcz4zaHOw4mLyN6Hdf7gy3R1E+LySvrOQyBh7iRTzBBVcatHEYxnsteEu3lQ
-	 C7qbNYmT5ObX3NpnodRDWk5Ow+kugaasktXzewlNYdnI7ubEo7E7XgJtA0YT/YwJVDp32
-	 xT8blNB8K5zZSfnZaDe65jWG89ay5MxeVlvXPx7P7XYJlDji136glesrD/pO/jSvajQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+	b=GIi9GM7SzHBTQEPfyxx3dTjO6eyRxFMG36+ninIwTSoqDV6HPr3qUK6aPjmE9kYi1PPF
+	 vs01lnjHXd0Cu9955jBnSBnsKejPiEk2s/z9AVl8mkMt+ko6quyc7vsG6GRofVAVfS6vM
+	 hbA8CgADrEQXB60viT6yR3hZXKtIyjzrb7eLajPrUFXDCbnDjVSX+PQVEd2MIWBil+K3l
+	 aREL+hReDCNa3Ngamb3CF6/WTuaSJxFsRvk9FV5BMkr4lSjnjtLgnVMnTvGEtuYFyn2KX
+	 KMSy+8xclYwPS+Y9iRtuQNAg3XprztmEbmuDDyGrUIK9xbpbL8IaABzFIpVcf8FyuPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqV1rtKi;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FCC606A331
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FCC606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913C6606A699
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913C6606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqV1rtKi
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f4b1592265so414385ad.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:52:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f06ff94acfso623395ad.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:52:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797457963; x=1798062763; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
-        b=ZqV1rtKikBt19Gr1qy/65IowjFbdS2uPU0JtqIOBsMI/wqgcou9PIGnXOwwyy2naQk
-         st1lXW7U1GKlhhCr6F3g6T3vbzSUWl9sCQa3FVNZcsxwNE10yiPBXrn0y1Y98XgAIoxF
-         hvWblBmXWXBIdma+KMNtNVgYB3dPa4MYSYB65gL1zS7wfT1bzOF7TF17tl0f+Fuk2LlX
-         Gbd1M+M4DyQ6Rm94GErUUKbwhwB74gGnGU68r+kZ/hOX+EfdEZa6DLaia/hpGYYdZH8q
-         ystP1Qs6GvKVFJa33W76cK2gxF12jx6Gli+ghgZ9pDtppcE7MexJus5tV8DHOKMTTHms
-         BBUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457963; x=1798062763;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797457969; x=1798062769; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sWc5KlXxXYDIHPWHko2jE9PqTA5L1DGX0WRKxB+uPn4=;
-        b=likdM9IW85Sx48xoKUgR7Or1tBQR851OGeqZifW2PRTI7qCVD7Z1nqmxy0KbPUu8Tp
-         AcPcKsOpFT0NnUyrKfCdd/LXIprbPkyurSE7e7kDA7dmxdNNuXqS045JUbsUgSQwhk9H
-         QVV+QmzOtYoS0hm6VAqWPfSsAnG80+REHreCXG8qMdxmUAshLtz3SWV22gnRxtpxraKq
-         UibTDha1IUxR+adpGHIA0wz8m+3ELOGmjoCpMSujXQRQMwJkCnXhwdSYFXkrMegzbQpl
-         PWqcm4u/ZszcqCFooHxhFAdDUeKm7aMUUFFsnpnT/iXhE3dfcVJdy/T9nPjH4ECaFKQT
-         W9Rg==
-X-Forwarded-Encrypted: i=1; AL+hErEY9TGVmoF+bcfnVsVNp8nt3AISuzSuiVrXumW1qvFfepWRqs0j/hVb+mIpaFsOwy4gcNWp+InkFpEb@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjIQcPO9kurmJgW7ANa7+hylYS/8k3673zv8Pse7wqmofziRgZ
-	tALhIXErLnnM1A65pRuXp4A71fvN6jbHFWvwkExLLrEn88FP7q/3gdrD
-X-Gm-Gg: AZFdTZfWWHchnYyxtpSay37A12+Zka4wkEa/GSex8S+iTfuND2AjF1/giGV4LEtZ702
-	0X2nqK40B9qgGZKb7G+MrbNxh/1pdZc2NG9yNvMyDeIcgyJbcl+WTmeyk/sR67HqdPuLp9WUYLJ
-	yb9lS1d2kRHCDS7PjBW1Ju+NW6mJmZKEGuEe3Hsqsik9v3p5ZmuaS3v1xNwRLtthU/aarZXuWVI
-	1wI4xibXFIYP7Y/qjlSZdsswPrsDVsU2YJqa21AH696IUwTixl0iKGr16dKjKtiA9WCML3vYsZw
-	dWNe1gFX/gwEyoKVpvzrCXpR72X+qXCstUNl1bzPovqVhSjfoxLOIwXPRmCwk19s8uXpCypu7JB
-	pyva/fLPUEBwsMpz6c1X2EG7d89NA656z6eecu6Z9P+PgYsxTf8+U+OTW2C4841tFkZ1rIX5xUo
-	EAXfq4ffN2e+WifRMDhpJnxBSOd4CMgFV+M0EGeGN7iHO8Z5DZQ1F8eggLiJ7iwwO1QNKDeCeLr
-	i9axyw3RgWSqQGTynHtqKepyQa3au3Xq1mv8TLGS4oY9+gAs2Y/BtJY1vMEngtCSSbkxV4H/cmo
-	s62nJuG2cRVWbEWC8fGpj5pppZzD6IeNBdFvgd/yoFM0C6K2fapFovaryRIRWr14/AeM0CSuQe5
-	YaB3XzKN0HtasALvIZULlY4DOJ4T16AIycUlpt3PLbyagnVaQXos/sBUGzGLeEUCYqDHpFJinnd
-	B2UPhmHPD4
-X-Received: by 2002:a17:903:32c7:b0:2e8:4f3f:60dd with SMTP id d9443c01a7336-2f51f299a64mr33231215ad.37.1797457963372;
-        Wed, 16 Dec 2026 13:52:43 -0800 (PST)
+        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+        b=pwBSoKCrQlMpx5GSaTn2r4YF0aTTuJU4IRseYxRk+6izGarme2Fx4IVCJxWv1A4PGR
+         Tq5/SCmbzgf+nuG9KQsSEsueSXDQdpW+il50uBKAVovVx/68goj7QN/3zeDdf2fE4gTz
+         G8BnNoU5oLV+f/VAX4LQ2PBjkvReEJ8snzGWg+jsuP84vyt5XUwYnjmMBJZLVvJ6ogHv
+         Tooyj/iRfr5CH7a8w4V6MQNfyx+I/36iq7KrqUhDJXUX0kBinRrRunmSO/Qtp6rbrAu7
+         VwCjD2vYpigCJ4/ipy/laFz2zMaKHnjmrTKpeDMUFPNKsvhUQ+2M2GknEBTNlwadx8aW
+         jyNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457969; x=1798062769;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+        b=sxeR8aFGAbM0RGlymMNc7r57dBm+rAYEfIHzyjYdn991t8k6/ufzhM8w3/T6bFZOo7
+         tD5eBjQy3iU4J6ahTFaPqU9UAJIEHIepsEe6mtyBjtF/nQhsLRXPCVDrt6EByf1cwbXj
+         HrSLZMT/VppLPeRuhTohMGCRjglsaw94Ri7tNvbLOg84e0gnGBah4fvRxsMDrgFnBBQL
+         1sKz1S17fYUIaIo6CIW57ws/Kz6ISkMqA4iNXKT+jWaYEid4pXya81++7a2ZtjD/N13F
+         wFZBfdrVsbqHAH0rI33K98Y/SRCSiztSql8hSxFr7CFSjPP5p8A+/F3jaXCPYvvwyT4m
+         Hufg==
+X-Forwarded-Encrypted: i=1; AL+hErHIx6fAdnOfxee1aPeFvF0DQnYbVA96HJqbGERNo9t7lFl8vOkVaoy5HIaCExT8FuVEgJ/oi99UZlST@vger.kernel.org
+X-Gm-Message-State: AB4q+uEO4fKud4i6yaTTm2fkNJFZ5v1j1SsDo5pfSMcp3RJfMrLDBfBr
+	k9/mAlTh7hbFljYI+uPIGi0+9flirOfZm8WyaLCVFZXPbLxJU/6MHv1BBCbwIUr8
+X-Gm-Gg: AZFdTZczq/lFKpxq4hLluTxK2RBhXGXkgMJ2R83u2K2ai2PQEOf1nkfVncCVhSBneRI
+	OxyB0aBdhmrmtekSp79UTVFSdg4mZUHeYvIc5dzryuc1DkE7KVYkLBVGSzk6O1/lhIzB/kcZraC
+	QvrPqBnhlnVi/mEUpl7sUhsSVaKV8t8m68NhePAoVlL02yhuCANmeIiwOvabcAZfk2wE1CAmJzv
+	6RrreDd/6cKLitSrbc/7ETpXJinyUDZZCb1l/YhZvR2i5rYcDGUgINgPNErIWBiMeKfLXksSYkL
+	dlDQUApujXxPnxXPUvG0mYB1If7BVMPVzM6s0saJebBLiPh3TYbKG7sXtkArZ9+LlQg/RaWH6gi
+	i3GV34pPhq4Xvh6hx1+jU297SUSLkSxe2R08IpB6Gb0oIt9UDYSZ6bDYdyWTOpA+HwFUHwgQItX
+	QCOPfso31IubJZmdmLHsuBq42zbgw0gfVuYMADrBG6uySJugFSmVUwrNBckYLx0B17Ew1MztnAt
+	b4HOOwseP0+cVfWmQy5FgCGBb7OSTkjfGPmh0LoobLwkNbEAdUjzf94zN5euqHr1H3nScAOMNDg
+	5zmc4u1UOBiZEkZ3FTcIahoe4hHJC0sC4hYtI6u/+vxp6hjCEoLAQguZtL7CMMf7XEZrP+IjdDf
+	WYB40h/rCSZ3zPW989v5H2FT6vdbmFQajTQBvpSQXQLlFNVjvDVftGvhiHsrKTa3SluMEHArIUG
+	2PIR+1MZII
+X-Received: by 2002:a17:903:41c8:b0:2ea:19bc:2fe2 with SMTP id d9443c01a7336-2f545d6b3f4mr583505ad.10.1797457968940;
+        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
 Received: from rahuls-x2elite ([14.139.157.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:52:42 -0800 (PST)
+        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
 From: Rahul Pon <theflyingrahul@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -93,10 +94,12 @@ Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	linux-hwmon@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] platform: arm64: HP OmniBook 5 16 embedded controller
-Date: Thu, 17 Dec 2026 03:22:31 +0530
-Message-ID: <20261216215233.1962-1-theflyingrahul@gmail.com>
+Subject: [PATCH v2 1/2] dt-bindings: embedded-controller: Add HP OmniBook 5 16 EC
+Date: Thu, 17 Dec 2026 03:22:32 +0530
+Message-ID: <20261216215233.1962-2-theflyingrahul@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <20261216215233.1962-1-theflyingrahul@gmail.com>
+References: <20261216215233.1962-1-theflyingrahul@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,67 +111,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a binding and a driver for the embedded controller of
-the HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the Snapdragon X2
-Plus/Elite SoC.
+The HP OmniBook 5 16 (Snapdragon X2) has an embedded controller on I2C
+at address 0x76. It runs the fan and the keyboard backlight, reports the
+fan speed and its thermistor temperatures, and signals hotkeys and
+backlight changes on an interrupt line.
 
-The EC sits on I2C at 0x76 and takes commands through a mailbox. Its
-protocol and its command and event codes follow HP's ACPI methods on
-this laptop. The driver exposes the fan speed and four thermistors
-through hwmon (the thermistors can also serve as thermal sensors for
-skin temperature zones), the mute and mic mute LEDs, the keyboard
-backlight level as a read-only LED and its timeout, the function-key
-lock, and the F9 and F11 hotkeys, which only the EC reports. On suspend
-and resume it tells the EC what HP's modern standby _DSM tells it.
-
-The hwmon device is registered from the platform driver, as the other
-EC drivers in drivers/platform/arm64/ do.
-
-The board device tree that uses this binding will follow in a separate
-series to the Qualcomm maintainers.
-
-I would like this to make 7.5 if it is not too late; the ABI entries
-say 7.5 and can move to 7.6 if it is.
-
-Testing: the driver has run on the laptop daily since late September,
-on Qualcomm's qcom-next, including suspend and resume. The board device
-tree with the EC node passes dtbs_check against this binding.
-
-Changes in v2:
-- dt-bindings: describe the EC's event interrupt, make it required and
-  add it to the example
-- Drop the kbd_backlight_level attribute; register the level as a
-  read-only platform::kbd_backlight LED with LED_BRIGHT_HW_CHANGED,
-  notified on the EC's keyboard backlight events
-- Read the LED state through a named mask instead of "& 1"
-- Explain in a comment why commands without a reply do not read the
-  reply buffer, as HP's ACPI does not
-- Add a read-only fn_lock attribute, notified when Left Shift+Fn
-  switches the mode inside the EC
-- Add suspend and resume: display off and standby entry, then standby
-  exit and display on, as HP's modern standby _DSM; retry the standby
-  exit, since the first transfer after wake-up can fail
-- Retry the event read and clear in the interrupt handler: the EC holds
-  its event line until the event is cleared
-- Link to v1: https://lore.kernel.org/r/20261109104914.1534-1-theflyingrahul@gmail.com
-
-Rahul Pon (2):
-  dt-bindings: embedded-controller: Add HP OmniBook 5 16 EC
-  platform: arm64: Add HP OmniBook 5 16 embedded controller driver
-
- .../ABI/testing/sysfs-driver-hp-omnibook-5-ec |  26 +
- .../hp,omnibook-5-16-bf1xxx-ec.yaml           |  54 ++
- MAINTAINERS                                   |   8 +
- drivers/platform/arm64/Kconfig                |  17 +
- drivers/platform/arm64/Makefile               |   1 +
- drivers/platform/arm64/hp-omnibook-5-ec.c     | 555 ++++++++++++++++++
- 6 files changed, 661 insertions(+)
- create mode 100644 Documentation/ABI/testing/sysfs-driver-hp-omnibook-5-ec
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ .../hp,omnibook-5-16-bf1xxx-ec.yaml           | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
- create mode 100644 drivers/platform/arm64/hp-omnibook-5-ec.c
 
-
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+diff --git a/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+new file mode 100644
+index 0000000000..c87a378126
+--- /dev/null
++++ b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HP OmniBook 5 16 Embedded Controller
++
++maintainers:
++  - Rahul Pon <theflyingrahul@gmail.com>
++
++description:
++  The embedded controller of the HP OmniBook 5 16 (Snapdragon X2), on an
++  I2C bus. It runs the fan and the keyboard backlight and reports the fan
++  speed and its thermistor temperatures. Its four thermistors can serve
++  as thermal sensors, indexed 0 to 3.
++
++properties:
++  compatible:
++    const: hp,omnibook-5-16-bf1xxx-ec
++
++  reg:
++    const: 0x76
++
++  interrupts:
++    description: The EC's event line, signalling hotkeys and backlight changes.
++    maxItems: 1
++
++  "#thermal-sensor-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        embedded-controller@76 {
++            compatible = "hp,omnibook-5-16-bf1xxx-ec";
++            reg = <0x76>;
++            interrupts-extended = <&tlmm 66 IRQ_TYPE_EDGE_FALLING>;
++            #thermal-sensor-cells = <1>;
++        };
++    };
++...
 -- 
 2.53.0
 
