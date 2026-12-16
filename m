@@ -1,113 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404878;
-	b=SfVWQmAPIAh+7RQmeqLyZGb3OGkf9yck7zyau3F4PycEFX7DpSgZ9aFJIJJqq9kA69X/
-	 urj+RoEZOHZsYKVRUDA6gtoDuqT3E4QnKcpRFEslrFFcUXaj2G3NWr42rrMpHgCB1wUzd
-	 FrVSmGJGusrSNJifsAIreWK5ftRlRARgncMcxe38km/NVqnkmCQxRUffcAqN0QRdZd7jZ
-	 r+lKgoKM81E2pLRCPzT+3JTGmetIdhMfNp8X7qDShsIcgx4c7jreElt2zf82ZIOoFuiuT
-	 B+IILQnQ6Ofc1beDBCMVzy6QwA7VQKW37wh/ExbtkIi6tNAzjbP0swLCJlFOZCRzz7g==
+	t=1797404888;
+	b=fgKpqK7sS87yD2FWEKtoUOzLNz2BZFNgZs+Y79UHo5ZC0F+zm9k0fkouoNvgKmIpQbnX
+	 eMp6te4ycKdsxLqFVg9wDrt55RcrBKnCG5kuujueZscW/E+uqoqjpbVAyUshEQ5km2a10
+	 UL5vQnpgFCL1uQqye/OLG6VzqvefFTTge1jwZLr4nPAjm2Xe0+L12klGFz22GU4wfhSD0
+	 0M1VCALys7QV26Eyb85499TeksOXQPtBBikiZi8MSyk8Ng3bNz6W8Wv3xbVjrKTNhtACP
+	 eaLlFG34n3KsZTi3VOCVCG5YHWqzBy7bejn/Xc2NuhVvmDyjkDPHyzzgeRIGgK6fqDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404878;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+4Fh13TfQax8O8ifbdfIVkMuzQcIkq/uZPzYnPJ6MwM=;
-	b=E3wLkXAvsL80WV+PEFSfZ5JqAqz+CQpwQXvujpmmHztzrzP1qaXibIXbyWBqwsXVy8W9
-	 8n7MYzMHEy8ITd366K4SUlLY5bL8xz2nYu5Hjt0kGLTNDEJ/a5lja0olno1l6Vrvj0w7T
-	 0zAp0iA8GXetviABkc3Q4MVP3d7eKH/iT3garN+cUp1D/Em+4qpzU2ZCc2+7jq+k6TbE+
-	 jIoRczynDOGVBpVbbCMZswHBbi1iOhh9vhlp9ctBa8UlV/FoxgzYEvfpjWkLH9FJIl4sw
-	 gUbj/lKZKZxgy3qL1M/uvqiWfUX7RhpXqMcdPbbh3svRoea2RQK4rLfhtln4kjQn8Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404888;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oWisYrf+uwKRrL7iz4MCtHn/HTNM9N2GomGbCnG02LI=;
+	b=QCOV9HVeIyhabOZRB/OEbVFumv3ziaLwFwBAH5QlEbMZjwuw7nm39S+wx96OyK6/wFCA
+	 fCozwGpfpNJMT9JtL0ITX7ebAbobxIqBcmtWC7m1nL19wpgz3ru7uv/nyi35KiMoDtgCf
+	 Q3WU+wVZoi88vT78C1JcloMTgE5EOYE4AkYqMGWkNYN3iSvEZuQE7/04mhWmpZduMZAgP
+	 p1f3eDtJUqstsHMaOM89RgM1zVoQIMFntY4iPNkaMzypuzgPQMrzMTGGcMDs+hMVWk/BD
+	 TKloPUIMF2+9BBTz6zTB2Jvr3eb/Vggckc+v5Ab/zmdRvw6cSDx46Sn2f6zAu9lUG9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pa6YJkAz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A874WZ2P;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYWpJwqu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09C4606A326
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D09C4606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 141A9606A320;
+	Wed, 16 Dec 2026 07:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Pa6YJkAz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A874WZ2P
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1rJfc1779074
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:07:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+4Fh13TfQax8O8ifbdfIVkMuzQcIkq/uZPzYnPJ6MwM=; b=Pa6YJkAzE3Vrhpyz
-	aPkEFNiEUTA/EVOaWBnf+mRDqP46vA+QQ+bs6SIlqvvN6AT/vwPUjtuVfgVSRxjB
-	hcIroHXl5GFgrgb2XzY2M6+UvBHecHTuN+TkxtR+ObuJX8Lks/esz+1qr1JjQVvs
-	e0YIF6UgIo5RM6YXAS8gJ9+mY7Us3PszQbDgcWbX/CQsGq37QzdLamXnw2lxasux
-	PX5hv8SlDjSCnf1b0d/7h4In7Bw1dtNQLtWX8tIdujj01dRPk4fVuFwl9ovZouBy
-	McGDQbTxpHUnQ75a80zTaMqQsEfH9w4qsWfnvtDggZTws1eJxaYhkUQOtQFq2S8d
-	kjKxwA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftd7y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:07:56 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so2777757eec.1
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:07:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797404876; x=1798009676; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+4Fh13TfQax8O8ifbdfIVkMuzQcIkq/uZPzYnPJ6MwM=;
-        b=A874WZ2Pf5Nau99LtNF0nwWPT+Zl4LE7vMteSMUaw1w3Gp2KC/c28hzF1dlUxr51K0
-         rCfPnMbKow4LxwvHIv0vnq6xAfKedIW8O1whYgQxqTxDmXDL2Wsc7qe/pqSvBaGr3bNj
-         ijdlNRxOof90DHyHAAOEsyu6LKlxk5Odv378Z8k4juwTb0GtDNdG+wpf38/2gS6ONqmO
-         3zOYww0YZUNXpawYRkAhNpfPlHKpFb9qYzg6SvhX0BvXe+R4zc0lavDWalWnWd0xHcag
-         +wev4FJbnN5AtG2srGlEbF1Scrni8KqiPRAGul73o8wMaWgtyzmEFUlSmMh6m2MbNR7g
-         I4Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797404876; x=1798009676;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+4Fh13TfQax8O8ifbdfIVkMuzQcIkq/uZPzYnPJ6MwM=;
-        b=lSiEeLcYpD5rhxZIQCxAQPDVueMWQoiZ1QvKSagQt64lUgeCTaPq7h7uIpfHlwVB1E
-         EDp2Hfu3qBnz9XChPGrParq+oFtMxjbznn5dqiL9lYGGxVOWBKXQt42+PD3MTh+kelX6
-         d9qjpukXSMQ0h8rPOor4+lQFAmalUayTyTC7PkthDQfUrpzg2nqBSNaDfYOOSVE0wsD0
-         u9/PmdK4aqdpMdfRmjkPXI4//X4rZlzFb3F8+emz6B4KWIkwxDuyaiiZkfixMGSVVIII
-         0YXhF4OMN4MgCubMDZybP5TdRAxAJJx+yQ60krd9jqn8XBAok0aSKo3IlY0fMVlBnYep
-         g7zg==
-X-Forwarded-Encrypted: i=1; AL+hErHB+lRzrKhOlCqn3Oy3hd4Xut4ZiPvH+ezBYsp6XZMfKyIEXU63kREQH55s30B6sXOg9CbulRXFJ9fR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqCyZtNTERCOIkaeGjLiKMuonTgbPCcAKq4Ipga/hI9evG6O9u
-	vnv/o5eyNexFedjDpB94fRFvW42/QEzSIwDe9CHmQgV8xEgaFcjkxj1zTgIYjUGeOeOJRMf+ig1
-	//YMeUTrfDKatCH4snlJhNlXAfwG2t0VuCSqM73W1aC1gGW37joY59NJYNNymoTCq
-X-Gm-Gg: AZFdTZePdK2sobN2sOR/cWL6h56bW0iXr9Ugp8r+OsM6cHm+EWRz5DXlyYIOFsiQfCb
-	bHN8RzMpc6sx5op2lg/MEpgj5YD8Rj++u5eeQcRmSTq7IM3h20KBRGSDKIKX/9NGga2Gu5VzpEn
-	NhEPTxA7mdefTY3Bhgq8opTnM+w1dBK9BUGv+7fPX5ptPmmVxfgz9TvZIsoTEKEDSJW6RfYavZT
-	K5b1EdU5Snr+fT5uSSmlk+7N4vIyghtM4vh0bOzxud2o6oqKzpJYcaBiXmmAuA3797x2xjSS19z
-	r6/bP3k0kUJX4y0znr5pe20rwpoJjdXOgOg2/LZSn6ACAcGiwbD92Y8NuFkNPLgsQwkyyKR2g1F
-	/9IRQbrAqKb137BZWT7NeD9m4mF1vi+llqKUYewjpyoV82LO1FnAtOYu/ffWk6UwySuxm4VJfnw
-	AVY+KxkAz5rxB6uWUjaGl4U2HUolaDzHGmsM2V6/TrGrGRJ2o=
-X-Received: by 2002:a05:7300:8191:b0:38a:5f34:8cf0 with SMTP id 5a478bee46e88-38a5f348e62mr107013eec.18.1797404875466;
-        Tue, 15 Dec 2026 23:07:55 -0800 (PST)
-X-Received: by 2002:a05:7300:8191:b0:38a:5f34:8cf0 with SMTP id 5a478bee46e88-38a5f348e62mr106971eec.18.1797404874831;
-        Tue, 15 Dec 2026 23:07:54 -0800 (PST)
-Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5a05ec8dsm1948721eec.21.2026.12.15.23.07.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:07:54 -0800 (PST)
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 23:07:47 -0800
-Subject: [PATCH v2 2/2] arm64: dts: qcom: glymur: Add EUD node and route
- USB connector through it
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYWpJwqu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A23B1F01565;
+	Wed, 16 Dec 2026 07:08:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797404887;
+	bh=oWisYrf+uwKRrL7iz4MCtHn/HTNM9N2GomGbCnG02LI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eYWpJwqu+3q2lzVi1CZQ/GWrmQJZw16q9hQdmdW8EPHnRckIsn/LxubDDefvG2Jhy
+	 P2KnZBhb/bkjvHH1C3WJEeuS4A9YmfDSq+V2peO7AUMUMqIVRN6H75Byzo/yVwyxDw
+	 DmxOK+gndi9zfqSf++lt/325611pKZrp6JsBxRioUPOv8SjvCeGb3LTSNzK+YRwJ0p
+	 foOhdOj9axYD4saQsiWcvoU5pB6Urhl2Z3+dJvPom6IGWufHd+ZZAA6vVTBTnimm4A
+	 GNxmmBJAkpdp3yXoGRqphQxUrv+vFA61YR00EjfHoS+xuZhiDGYNVbxHIioMvLKeGy
+	 vZ98st1oPWsag==
+Message-ID: <sashiko-outbox-272354@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shan-Chun Hung" <shanchun1218@gmail.com>, dmaengine@vger.kernel.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261216065049.2006988-3-shanchun1218@gmail.com>
+References: <20261216065049.2006988-1-shanchun1218@gmail.com>
+ <20261216065049.2006988-3-shanchun1218@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,460 +60,397 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-glymur-eud-support-v2-2-74c7dcad717c@oss.qualcomm.com>
-References: <20261215-glymur-eud-support-v2-0-74c7dcad717c@oss.qualcomm.com>
-In-Reply-To: <20261215-glymur-eud-support-v2-0-74c7dcad717c@oss.qualcomm.com>
-To: Souradeep Chowdhury <quic_schowdhu@quicinc.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Elson Serrao <elson.serrao@oss.qualcomm.com>,
-        Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Cc: Sibi Sankar <sibi.sankar@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797404871; l=10199;
- i=gopikrishna.garmidi@oss.qualcomm.com; s=20260102;
- h=from:subject:message-id; bh=yCWX4EYaWHKzATSXvStlZcRpBHMlcfgYzPoV1tB4iy0=;
- b=vHgCYt8EFgjyXTpmKBJnVBzgGH6mEk+72DsRq38I2Hk5MLoJLvmA23+IwA/tRv+oXFMwNUNz3
- JEckI8SeNf0BHH5XEJNnXs0LpA3eXPApg9NATXQdEjEgf60NN+hAI5J
-X-Developer-Key: i=gopikrishna.garmidi@oss.qualcomm.com; a=ed25519;
- pk=TkSjNEhrfsj90i3wkABTZtAjLNr2cfYsujaTvyOIDsE=
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b2238cc cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=ZgJuXyVn4dQ3ZFl-5V4A:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-GUID: u4Jpx799NnTHWQmvJeiXUCCpwLuH0RUD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX+VrAl6Cenrt/
- g10m/+oOvuhgryjl3kdsRZukQ+4ch86iO2r7vTsgYqdlLhlveN7YyIN/1U0qvOh8MolT9nXftj0
- tfQQ02byPXWHS1Myy2mJgsOFMDA+uA7+v6vt3qdpceHxnqdp11lBiUzO9+rrOnpgojcAupMQ3eX
- NTv5/ctg4XHM1stVDAarcn9fVBnmAyZd0sVgBGek9fNOJVXEhQ9JGAikvrDCtoBDoDpHqPpCr5y
- 4Da8JBH9E1ZSu6Z6tRzL0bJX+gKqk6Js5TPEYE8cvyKCtAyClJ4m2gYDBk9wxEiKBIBQbelR6+q
- 9d6gPpVJDsZO3K+UEvbhFk1HDlQ/NrMye1ZSlAQm/Xk80LAEO263/myCL+4RI+YHrNeOQJ7KLMX
- 46xFpsjf6inAd3CRN3taG7g6rPK2ci2KkC7gDnx8ffrzxUpEt9Hgt6QrH0Ad8TBYW3zPxeSB6Az
- NFjl0LhSaHzdAi3KHew==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfXxQTBod8WJoLY
- 1jdHAr071l4Dh0aiLg1Yp3bpemPcow5VUi90YOtt5BOYsiURt7USlDRwpO/HSib3Pkv9u/yYsQ1
- 2gXWsIR4ZjmrUv6pCf8MLCwZz/llVng=
-X-Proofpoint-ORIG-GUID: u4Jpx799NnTHWQmvJeiXUCCpwLuH0RUD
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160028
+Date: Wed, 16 Dec 2026 07:08:07 +0000
 
-Glymur has an Embedded USB Debugger connected to the primary high-speed
-UTMI path, allowing the SoC to be debugged over USB.
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [High] dmaengine: ma35d1-pdma: missing length checks in
+  ma35d1_prep_dma_cyclic()
+- [Medium] dmaengine: ma35d1-pdma: inverted probe and devm teardown
+  order
+- [Medium] dmaengine: ma35d1-pdma: missing hardware quiesce before IRQ
+  request
+- [Medium] dmaengine: ma35d1-pdma: silent cyclic abort without client
+  notification
+- [Medium] dmaengine: ma35d1-pdma: zero-length OOB in desc alloc and
+  prep callbacks
+- [Medium] dmaengine: ma35d1-pdma: missing little-endian conversion in
+  ma35d1_sg
+- [Medium] dmaengine: ma35d1-pdma: controller-wide irq_lock contention
+  on DMA paths
+- [Medium] dmaengine: ma35d1-pdma: missing channel quiesce on
+  terminate/synchronize
+- [Low] dmaengine: ma35d1-pdma: shift-out-of-bounds UB in
+  ma35d1_slave_config()
+- [Low] dmaengine: ma35d1-pdma: unnecessary dma_pool use for
+  single-segment DMA
+--
 
-Add the EUD node with its register regions and PDC interrupt, and
-describe its connection to the usb_0 DWC3 high-speed endpoint as a USB
-role switch. Keep the node disabled by default, because the driver fails
-to probe when the usb_0 controller is disabled, as on the QCBs.
+commit e2aec8db4230454ba373174e2b16bcf49f7f6a59
+Author: Shan-Chun Hung <shanchun1218@gmail.com>
 
-Route the Type-C connector of every board that uses usb_0 through the EUD
-connector endpoint instead of the DWC3 high-speed endpoint, and enable
-the EUD on these boards, so that they can be debugged over their USB-C
-port. DWC3 allows a single remote endpoint, so all of them have to be
-switched together: the CRD and the laptops based on Glymur and Mahua.
+dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
 
-Note that the connector now gets its USB role switch from the EUD, so
-these boards need the qcom_eud driver (CONFIG_USB_QCOM_EUD, built as a
-module in the arm64 defconfig) for the UCSI connectors to come up.
+This commit adds a dmaengine driver for the Nuvoton MA35D1 PDMA controller,
+supporting up to 10 channels for memory-to-memory, slave scatter-gather,
+and cyclic transfers.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
----
- .../boot/dts/qcom/glymur-asus-ascent-qn10.dts      | 14 +++++---
- .../dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts  | 14 +++++---
- .../dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts  | 14 +++++---
- arch/arm64/boot/dts/qcom/glymur-crd.dtsi           | 14 +++++---
- .../boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts    | 14 +++++---
- .../dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts   | 14 +++++---
- .../boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts    | 14 +++++---
- arch/arm64/boot/dts/qcom/glymur.dtsi               | 38 ++++++++++++++++++++++
- .../qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 14 +++++---
- 9 files changed, 110 insertions(+), 40 deletions(-)
+> diff --git a/drivers/dma/ma35d1-pdma.c b/drivers/dma/ma35d1-pdma.c
+> new file mode 100644
+> index 0000000000000..ffe6b55a9f2e5
+> --- /dev/null
+> +++ b/drivers/dma/ma35d1-pdma.c
+> @@ -0,0 +1,659 @@
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts b/arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts
-index d2989f65dfe8..e833be842d57 100644
---- a/arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-ascent-qn10.dts
-@@ -98,7 +98,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -227,6 +227,14 @@ m2_e_uart_ep: endpoint@0 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &gmu {
- 	status = "okay";
- };
-@@ -577,10 +585,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts
-index d8cc291c00b0..112aa6965279 100644
---- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts
-@@ -147,7 +147,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -339,6 +339,14 @@ m2_e_uart_ep: endpoint@0 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &rpmh_vregs_b_e0 {
- 	vreg_l8b0: ldo8 {
- 		regulator-name = "vreg_l8b0";
-@@ -843,10 +851,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-index 39d6706276b2..48293f3d2fc2 100644
---- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-@@ -154,7 +154,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -500,6 +500,14 @@ vreg_s8f0: smps8 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &gpu {
- 	status = "okay";
- };
-@@ -1090,10 +1098,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-index 5960980a67dc..09d398c365ad 100644
---- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-@@ -83,7 +83,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -453,6 +453,14 @@ vreg_s7f1: smps7 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &i2c9 {
- 	clock-frequency = <400000>;
- 
-@@ -1065,10 +1073,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts b/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
-index 1fe26850f490..077e2046dc4b 100644
---- a/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-hp-elitebook-x-g2q.dts
-@@ -76,7 +76,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -285,6 +285,14 @@ vreg_pmu_pcie_1p8: ldo9 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &gmu {
- 	status = "okay";
- };
-@@ -670,10 +678,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts b/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-index cb74cc310c39..3cf9c297c540 100644
---- a/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-@@ -79,7 +79,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -315,6 +315,14 @@ vreg_pmu_pcie_1p8: ldo9 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &i2c0 {
- 	clock-frequency = <400000>;
- 
-@@ -714,10 +722,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts b/arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts
-index f2a318abb246..97055ec1a5b6 100644
---- a/arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts
-@@ -100,7 +100,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -369,6 +369,14 @@ vreg_pmu_pcie_1p8: ldo9 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &rpmh_vregs_b_e0 {
- 	vreg_l8b0: ldo8 {
- 		regulator-name = "vreg_l8b0";
-@@ -930,10 +938,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
-diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 2e347c7e8f43..357457ac2064 100644
---- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-@@ -2550,6 +2550,43 @@ mdss_dp3_phy: phy@faac00 {
- 			status = "disabled";
- 		};
- 
-+		eud: eud@fd0000 {
-+			compatible = "qcom,glymur-eud", "qcom,eud";
-+			reg = <0x0 0x00fd0000 0x0 0x2000>,
-+			      <0x0 0x00fd2000 0x0 0x1000>;
-+			interrupts-extended = <&pdc 15 IRQ_TYPE_LEVEL_HIGH>;
-+
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			status = "disabled";
-+
-+			eud-path@0 {
-+				reg = <0>;
-+				usb-role-switch;
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@0 {
-+						reg = <0>;
-+
-+						eud_usb: endpoint {
-+							remote-endpoint = <&usb_0_dwc3_hs>;
-+						};
-+					};
-+
-+					port@1 {
-+						reg = <1>;
-+
-+						eud_con: endpoint {
-+						};
-+					};
-+				};
-+			};
-+		};
-+
- 		usb_0_hsphy: phy@fd3000 {
- 			compatible = "qcom,glymur-m31-eusb2-phy",
- 				     "qcom,sm8750-m31-eusb2-phy";
-@@ -5227,6 +5264,7 @@ port@0 {
- 					reg = <0>;
- 
- 					usb_0_dwc3_hs: endpoint {
-+						remote-endpoint = <&eud_usb>;
- 					};
- 				};
- 
-diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-index 574992103161..1551ed6da3a6 100644
---- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-+++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-@@ -114,7 +114,7 @@ port@0 {
- 					reg = <0>;
- 
- 					pmic_glink_hs_in: endpoint {
--						remote-endpoint = <&usb_0_dwc3_hs>;
-+						remote-endpoint = <&eud_con>;
- 					};
- 				};
- 
-@@ -413,6 +413,14 @@ m2_e_uart_ep: endpoint@0 {
- 	};
- };
- 
-+&eud {
-+	status = "okay";
-+};
-+
-+&eud_con {
-+	remote-endpoint = <&pmic_glink_hs_in>;
-+};
-+
- &rpmh_vregs_b_e0 {
- 	vreg_bob1_e0: bob1 {
- 		regulator-name = "vreg_bob1_e0";
-@@ -1028,10 +1036,6 @@ &usb_0 {
- 	status = "okay";
- };
- 
--&usb_0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_hs_in>;
--};
--
- &usb_0_hsphy {
- 	phys = <&smb2370_j_e2_eusb2_repeater>;
- 
+[ ... ]
 
--- 
-2.34.1
+> +struct ma35d1_sg {
+> +	u32 ctl;
+> +	u32 src;
+> +	u32 dst;
+> +	u32 next;
+> +};
 
+[Severity: Medium]
+Should the fields of struct ma35d1_sg be __le32 instead of host-endian u32?
+
+Hardware fetches these descriptors directly from coherent memory in
+scatter-gather and cyclic modes, while single-segment transfers go through
+writel() which byte-swaps to little-endian.  On a big-endian kernel (such
+as ARM64 with CONFIG_CPU_BIG_ENDIAN), multi-segment and cyclic transfers
+pass byte-swapped control words and DMA addresses to the PDMA engine.
+Using __le32 with cpu_to_le32() on writes and le32_to_cpu() on the
+single-segment writel() path fixes this.
+
+[ ... ]
+
+> +static int ma35d1_terminate_all(struct dma_chan *chan)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +	LIST_HEAD(head);
+> +
+> +	guard(spinlock_irqsave)(&ch->pdmadev->irq_lock);
+> +	guard(spinlock_irqsave)(&ch->vc.lock);
+> +
+> +	scoped_guard(spinlock_irqsave, &ch->pdmadev->reg_lock) {
+> +		ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(ch->id));
+> +		ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(ch->id));
+> +	}
+> +
+> +	writel(BIT(ch->id), ch->base + PDMA_TDSTS);
+> +	writel(BIT(ch->id), ch->base + PDMA_ABTSTS);
+> +
+> +	if (ch->desc) {
+> +		vchan_terminate_vdesc(&ch->desc->vd);
+> +		ch->desc =3D NULL;
+> +	}
+> +
+> +	vchan_get_all_descriptors(&ch->vc, &head);
+> +	list_splice_tail(&head, &ch->vc.desc_terminated);
+> +
+> +	return 0;
+> +}
+> +
+> +static void ma35d1_synchronize(struct dma_chan *chan)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +
+> +	synchronize_irq(ch->pdmadev->irq);
+> +	vchan_synchronize(&ch->vc);
+> +}
+
+[Severity: Medium]
+Can ma35d1_synchronize() free coherent descriptors back to pdmadev->pool
+while the hardware channel is still active?
+
+ma35d1_terminate_all() clears PDMA_CHCTL and PDMA_INTEN without clearing
+PDMA_DSCT_CTL, asserting PDMA_CHRST, or waiting for in-flight transfers to
+drain; ma35d1_pdma_setup_channel() itself checks PDMA_DSCT_CTL and defers
+channel reset until the next transfer starts.  Because ma35d1_synchronize()
+only calls synchronize_irq() and vchan_synchronize(), terminated descriptor
+blocks and client buffers can be freed or reused while the controller is
+still accessing them, violating the device_synchronize contract.
+
+[ ... ]
+
+> +static int ma35d1_slave_config(struct dma_chan *chan, struct dma_slave_c=
+onfig *cfg)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +
+> +	/* A width may be left unset when only one direction is used. */
+> +	if ((cfg->src_addr_width && !(BIT(cfg->src_addr_width) & PDMA_SLAVE_BUS=
+WIDTHS)) ||
+> +	    (cfg->dst_addr_width && !(BIT(cfg->dst_addr_width) & PDMA_SLAVE_BUS=
+WIDTHS))) {
+> +		dev_err(ch->dev, "invalid DMA width\n");
+> +		return -EINVAL;
+> +	}
+
+[Severity: Low]
+Can BIT(cfg->src_addr_width) and BIT(cfg->dst_addr_width) trigger
+shift-out-of-bounds undefined behavior?
+
+enum dma_slave_buswidth defines valid values of 32, 64, and 128 bytes,
+which are >=3D BITS_PER_LONG on 32-bit and 64-bit builds and trigger UBSAN
+shift-out-of-bounds reports when passed to dmaengine_slave_config().
+Checking that the width is < BITS_PER_LONG or validating against 1, 2, and
+4 bytes directly avoids this.
+
+[ ... ]
+
+> +static struct ma35d1_desc *ma35d1_desc_alloc(struct ma35d1_chan *ch, u32=
+ sg_len)
+> +{
+> +	struct ma35d1_desc *d;
+> +
+> +	d =3D kzalloc_flex(*d, sg, sg_len, GFP_NOWAIT);
+> +	if (!d)
+> +		return NULL;
+> +
+> +	d->ch =3D ch;
+> +	d->sg_len =3D sg_len;
+> +
+> +	for (int i =3D 0; i < sg_len; i++) {
+> +		d->sg[i].hw =3D dma_pool_zalloc(ch->pdmadev->pool, GFP_NOWAIT, &d->sg[=
+i].dma);
+> +		if (!d->sg[i].hw) {
+> +			ma35d1_pdma_desc_free(&d->vd);
+> +			return NULL;
+> +		}
+> +
+> +		if (i)
+> +			d->sg[i - 1].hw->next =3D d->sg[i].dma;
+> +	}
+
+[Severity: Low]
+Does ma35d1_desc_alloc() need to allocate from pdmadev->pool for
+single-segment non-cyclic transfers?
+
+In basic mode (d->sg_len =3D=3D 1 && !d->cyclic), ma35d1_pdma_start() progr=
+ams
+PDMA_DSCT_SA, PDMA_DSCT_DA, and PDMA_DSCT_CTL directly via writel() and
+never hands d->sg[0].dma to hardware.  Allocating a coherent pool entry
+anyway adds two controller-wide pool->lock spinlock acquisitions and
+uncached coherent memory reads inside the IRQ-disabled start path.  Storing
+single-segment parameters inline in struct ma35d1_desc and only allocating
+from pdmadev->pool for scatter-gather or cyclic transfers avoids this
+overhead.
+
+> +	/* Cyclic transfers loop back to the first entry; others ignore it. */
+> +	d->sg[sg_len - 1].hw->next =3D d->sg[0].dma;
+> +
+> +	return d;
+> +}
+
+[Severity: Medium]
+Can sg_len =3D=3D 0 underflow sg_len - 1 here and cause an out-of-bounds
+access?
+
+Neither ma35d1_prep_dma_memcpy() (when len =3D=3D 0) nor ma35d1_prep_slave_=
+sg()
+(when sg_len =3D=3D 0) rejects zero-length transfers, and the dmaengine core
+wrappers do not validate them either.  When sg_len is 0, sg_len - 1
+underflows to 0xffffffffU and dereferences an out-of-bounds d->sg[] pointer
+here as well as in the tail fixups of both prep callbacks.
+
+In addition, ma35d1_prep_dma_memcpy() truncates the 64-bit
+DIV_ROUND_UP_ULL() result into u32 sg_len, and ma35d1_prep_slave_sg() does
+not check is_slave_direction(dir), so unsupported directions like
+DMA_TRANS_NONE fall into the DMA_DEV_TO_MEM branch.
+
+[ ... ]
+
+> +static struct dma_async_tx_descriptor *
+> +ma35d1_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t dma_addr, size_=
+t buf_len,
+> +		       size_t period_len, enum dma_transfer_direction dir,
+> +		       unsigned long flags)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +	struct ma35d1_desc *d;
+> +	int sg_len, width;
+> +
+> +	if (dir =3D=3D DMA_MEM_TO_DEV)
+> +		width =3D ch->cfg.dst_addr_width;
+> +	else
+> +		width =3D ch->cfg.src_addr_width;
+> +
+> +	if (!width) {
+> +		dev_err(ch->dev, "DMA width is not configured\n");
+> +		return NULL;
+> +	}
+> +
+> +	if (!IS_ALIGNED(dma_addr, width)) {
+> +		dev_err(ch->dev, "Buffer address not aligned to DMA width\n");
+> +		return NULL;
+> +	}
+> +
+> +	sg_len =3D buf_len / period_len;
+> +	d =3D ma35d1_desc_alloc(ch, sg_len);
+> +	if (!d)
+> +		return NULL;
+> +
+> +	d->cyclic =3D true;
+> +
+> +	/* Split the buffer into period size chunks. */
+> +	for (size_t offset =3D 0, i =3D 0; offset < buf_len; offset +=3D period=
+_len, i++) {
+> +		struct ma35d1_sg *hw =3D d->sg[i].hw;
+> +
+> +		if (dir =3D=3D DMA_MEM_TO_DEV) {
+> +			hw->ctl =3D PDMA_WIDTH(width) | PDMA_TXCNT(period_len / width) |
+> +				  PDMA_DAFIX;
+
+[Severity: High]
+Can ma35d1_prep_dma_cyclic() read past d->sg[] or divide by zero on
+unvalidated buf_len and period_len?
+
+dmaengine_prep_dma_cyclic() forwards parameters directly to the driver.
+When buf_len is not a multiple of period_len, sg_len =3D buf_len / period_l=
+en
+allocates floor(buf_len / period_len) entries while the loop runs
+ceil(buf_len / period_len) iterations, dereferencing d->sg[sg_len].hw out
+of bounds and corrupting slab memory.
+
+In addition, period_len =3D=3D 0 divides by zero, buf_len < period_len pass=
+es
+sg_len =3D=3D 0 to ma35d1_desc_alloc() (underflowing sg_len - 1), and assig=
+ning
+buf_len / period_len to signed int sg_len can truncate.
+
+period_len is also not validated against width or PDMA_MAX_CHAN_BEATS:
+period_len < width underflows PDMA_TXCNT() to 65536 beats, exceeding
+PDMA_MAX_CHAN_BEATS silently truncates, and period_len % width !=3D 0 drops
+bytes.  Finally, is_slave_direction(dir) is not checked.
+
+[ ... ]
+
+> +static void ma35d1_issue_pending(struct dma_chan *chan)
+> +{
+> +	struct ma35d1_chan *ch =3D to_ma35d1_pdma_chan(chan);
+> +
+> +	guard(spinlock_irqsave)(&ch->pdmadev->irq_lock);
+> +	guard(spinlock_irqsave)(&ch->vc.lock);
+> +
+> +	if (vchan_issue_pending(&ch->vc) && !ch->desc)
+> +		ma35d1_pdma_start_desc(chan);
+> +}
+
+[Severity: Medium]
+Does ma35d1_issue_pending() need to acquire the controller-wide irq_lock on
+every submission?
+
+ma35d1_pdma_interrupt() holds pdmadev->irq_lock across the entire
+multi-channel completion loop, including ma35d1_pdma_setup_channel() and
+ma35d1_pdma_start() MMIO programming.  Taking irq_lock unconditionally in
+ma35d1_issue_pending() forces unrelated channels to spin with local IRQs
+disabled even when ch->desc is already active and no hardware access is
+needed.
+
+[ ... ]
+
+> +	for_each_set_bit(i, &pending, PDMA_MAX_CHANS) {
+> +		struct ma35d1_chan *ch =3D &pdmadev->channels[i];
+> +
+> +		guard(spinlock_irqsave)(&ch->vc.lock);
+> +
+> +		if (!ch->desc)
+> +			continue;
+> +
+> +		if (test_bit(i, &abort) && ch->desc->cyclic) {
+> +			scoped_guard(spinlock, &pdmadev->reg_lock) {
+> +				ma35d1_pdma_reg_clear(ch, PDMA_CHCTL, BIT(i));
+> +				ma35d1_pdma_reg_clear(ch, PDMA_INTEN, BIT(i));
+> +			}
+> +			vchan_terminate_vdesc(&ch->desc->vd);
+> +			ch->desc =3D NULL;
+> +		} else if (test_bit(i, &abort)) {
+> +			ch->desc->vd.tx_result.result =3D DMA_TRANS_ABORTED;
+> +			ma35d1_pdma_complete(ch);
+> +		} else if (ch->desc->cyclic) {
+> +			vchan_cyclic_callback(&ch->desc->vd);
+> +		} else {
+> +			ma35d1_pdma_complete(ch);
+> +		}
+> +	}
+
+[Severity: Medium]
+Does an aborted cyclic transfer ever notify its client or report an error?
+
+vchan_terminate_vdesc() only moves the descriptor to vc->desc_terminated
+without setting tx_result.result, scheduling vc->task, or updating the
+completed cookie.  Because device_tx_status is dma_cookie_status(), cyclic
+clients such as ALSA PCM keep seeing DMA_IN_PROGRESS and receive no error
+callback, stalling until an upper-layer timeout triggers teardown.
+
+[ ... ]
+
+> +static int ma35d1_pdma_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct device_node *node =3D dev->of_node;
+> +	struct ma35d1_pdmadev *pdmadev;
+> +	struct reset_control *rst;
+> +	void __iomem *reg_base;
+> +	struct clk *pdma_clk;
+> +	int ret;
+> +
+> +	pdma_clk =3D devm_clk_get_enabled(dev, NULL);
+> +	if (IS_ERR(pdma_clk))
+> +		return dev_err_probe(dev, PTR_ERR(pdma_clk), "Failed to get clk\n");
+> +
+> +	rst =3D devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
+> +	if (IS_ERR(rst))
+> +		return dev_err_probe(dev, PTR_ERR(rst), "Failed to get reset\n");
+
+[Severity: Medium]
+Should ma35d1_pdma_probe() quiesce the controller registers before
+requesting the IRQ?
+
+devm_reset_control_get_optional_exclusive_deasserted() only deasserts the
+reset line without pulsing it, and the resets property is optional.  If a
+bootloader or kexec leaves a channel enabled in PDMA_CHCTL or interrupts
+enabled in PDMA_INTEN, ma35d1_pdma_interrupt() skips channels with a NULL
+ch->desc without disabling them, allowing stale transfers to keep running
+and generating interrupts.  Clearing PDMA_CHCTL, PDMA_INTEN, PDMA_TDSTS,
+and PDMA_ABTSTS before devm_request_irq() prevents this.
+
+[ ... ]
+
+> +	ret =3D devm_add_action_or_reset(dev, ma35d1_pdma_shutdown, pdmadev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D dmaenginem_async_device_register(&pdmadev->ddev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
+> +
+> +	ret =3D devm_request_irq(dev, pdmadev->irq, ma35d1_pdma_interrupt, 0, p=
+dev->name, pdmadev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
+> +
+> +	ret =3D devm_of_dma_controller_register(dev, node, ma35d1_of_xlate, pdm=
+adev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "of_dma_controller_register failed\n");
+
+[Severity: Medium]
+Is the devm registration order here inverted for both probe and teardown?
+
+dmaenginem_async_device_register() publishes DMA_MEMCPY channels on
+dma_device_list before devm_request_irq() installs the interrupt handler,
+so a concurrent client can start a transfer with no ISR registered and miss
+completion interrupts.
+
+On unbind or if devm_of_dma_controller_register() fails, LIFO devm teardown
+also runs free_irq() and dma_async_device_unregister() (freeing per-CPU
+chan->local) before ma35d1_pdma_shutdown() disables PDMA_CHCTL/PDMA_INTEN
+and kills scheduled vchan tasklets.  Requesting the IRQ before registering
+the DMA device, and disabling hardware and killing tasklets before freeing
+channels and the pool, keeps both orders safe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216065049.2006=
+988-1-shanchun1218@gmail.com?part=3D2
