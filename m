@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420256;
-	b=Fs8hoXQVhO7QcyhIYYhY5NCPnM5+B3GbrnUizxukBNyTu0v9+tNNglFqbvfw1H/kHdsN
-	 2+qVCGvNUM9cIdhWf4Fak1veJkHbNZa4z2MmC5yWXsgDLartK3DJAnRZMRG2CJFlRvPtA
-	 NBOR6Q4NO4P7a0bHtbBLatcCzf0OcW8AmXdj4EhANKvwKkZNydj9I4NwnlbJYf6SxwNaT
-	 9QSTorT4dQZwF+iocwmWmH7tSrks5s1XcNUzfQnG7h37kWFj1rhJ7a0ZtigU1h8mSHb42
-	 qfeGVPHnBo/liSReUJuRfxuii6ES48ZejzeiS27Gji0CsPdlmcfS2LWTlM5ceQXX17w==
+	t=1797420254;
+	b=Y8Uj1TBMryvhsotWaGI0TvoWbuPIntbm7xlosBPa+l11o3AyxApCVfJYH1481lliP3eD
+	 MTLtP+4VdCbw7C2bAmUCfgRje8aIH8WW+guIyUSdn64nde1lMKQp/ZLUcaR+ogKO+CWEH
+	 gzX2OK5GXhWYuAjXP66smcojF4RqB8dRGs76wooHLDptU4WeJANAusb8sKsYvoUDdaGgq
+	 42ge89lMK9j3jBRr+bNv3kE30rPOa+rsRVpFhcT62j81EACnF3bWQVNEKThxULjWcekes
+	 Y45LF8wHvr/wZq6V1f4sOP0Jjo5/GvO+rSeWLzU1LmXMMQ+zVIY9xrGJ+rR/6cZfgxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420256;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fhGSMkizt9uhAVTCh5DQzA10c13C6XkJqFOagK0tVjg=;
-	b=NrYa96CaQJtl5Sk8umHeZMBosvF7Yv+1krEGsEXeaY8KkpKk/DyJBsgEbGQkzbhEvndB
-	 WFx/GecahWsbTBGMM91DUfsI8gKd3D1v40jWZtHqBQiUTTLn9HVRhQW7TGnEwiYc61Wou
-	 qsV2ejEEomsrVRkyT7ohcwKNsk6Xi/tdYsXun6Nlow11lTkBveb0et+Tsm2zoqpPQ2fzm
-	 e3dRk+wW19za8/kIUXRrteDSlQO+hQ6pYjjlLoYX08PUWQVl5YFVNWufdzgLcB7f2VaUq
-	 FTV6NcE2fGK6lS5desJhWLTx14ZLV48UgeTGVv65eMJNlzu5gUkUVYlnW5pnF28/dyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420254;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0nlegYrm9BeGOfKefLbegQ9XX5tAI65Hxqi2OXweO98=;
+	b=NcVIAWMQvkw+5vhd2ZzOWxoU9ve8p9AqR5NoMLHrTb48i9zFUXE3up8RvEnmbnbjckLB
+	 N8j94gzSzyGnzuE0BRnbHoIpwDL+9jOJdj0ppGW+Hg5s+bOzlTWdkroMxt0SQjttdhD6z
+	 3LDEj/fm7vUEP7fr5rFcIOtQZfRsKRhFuUE1ViMQKyduQ2zgn52Sj6doewYqrzoV65yN9
+	 X+eGO99u5IZxjXCbhKg+tfU2ohJW14CIWpCB0zVLuEPKuSKgmdxaVpkO7jcmYZHd+35VX
+	 RZcWwxorhz2SihzCJo2RZYXrlqNuMtzt4dDeHCE7r/p+4SwoS/ODcIp1ZSkgMPMXT6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7gBY2jV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kK6Adf49;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE516606A32D;
-	Wed, 16 Dec 2026 11:24:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236DD606A31D;
+	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g7gBY2jV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kK6Adf49
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797420256;
-	b=lBXbzhpJJPfyqSic9oJ5cl0y24LyciQPwoQzAlmgtTj0qGw9VWqM4EvginIfb3br52RH
-	 Yhsywzts1hnmJ2Ke2hdlCybBBKVkID+ipB3WHzzbvXWcu01bGRdn3XEbpwrNbGSfqotQ+
-	 ssJQCurCNkwfA79a46dTW7TUOZL/zT5o493drT1Hvt8khcnmGsa9mtWKB8Dp8yl//kQLj
-	 vfclMsSmlprfGBVgWScbK6Yew/zLGqHCzy+yyuRuXK05+jRkVyJx70juBG2aOu2+PZEYc
-	 tQJHEMhOPYYX5Bmv5ZjTN6K5Q3bFDe/MN9n+TUnQsll7rkgIhW09mD1vwsDfVNjSwtw==
+	t=1797420253;
+	b=Pno05U7VZdr6MLacQVd2RUzrGWdzSoUW1Cw7rHP7OZf71aclsLHSumJSEBcn8jLZkTQK
+	 xIrIcNVLKXJW3nDm5k9pwPauMAIdOZrfL1uJKlgU7aHyS/EgH1Yd2lL1OqBeuLN1vP63w
+	 v5pWf8pfG6aUeb2ImK9ffqDBIvNZCX54poPcl6bAd6JoJLOFKQMNBv+ob5L6D959IcmbG
+	 tJP+q5DA+p+N1en87dxC/pwG/AT25FpSjYxpw+wkbfehquIZQzjN/m+vEC+d3VQDwFrxZ
+	 ZNX+duVebTj7ZFDY+S8H/j/X2zA4AukpJJxFO5o0nLtSytrYE5k5GYv8+N+B19YKiiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420256;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fhGSMkizt9uhAVTCh5DQzA10c13C6XkJqFOagK0tVjg=;
-	b=abim1/9C+qitUg6jUvLYYLafyfEM17uUiZhZL9loWR1h3wcddmzSLJoCRKDb8hqyziae
-	 8Sv3pAXgowEwpETwEsuZPipFgGq+WrDfHCQ6oiCDL4bpynlgA+GRCfNNYGT3CfGOtl3Af
-	 h7OZqmknKIPu5y9HBPRNgB02Zj6LDo5rWB8qiFNPQiScecQaJ7OLTIA327sya/WIkzIkM
-	 e+SYNHIa5wPnxD/MuDOx50DyCDrzhCwXbvClkw0mhkhBdbERDAPeg+gL8dTAnevvXzHHJ
-	 Gd3cDO+M73j33IuCaVU8VzBSEZl1KMc3iBjYdKosEyfAvH3ap2Fn4we0lfq5jkgCXPA==
+	c=relaxed/relaxed; t=1797420253;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0nlegYrm9BeGOfKefLbegQ9XX5tAI65Hxqi2OXweO98=;
+	b=dhXzzOgHxQLaeatL1oULqYE3wtXiEVsn0CYkJ8CRBH21Wb4b+ypoSLAM3U/VqsXOzkrJ
+	 izs+eqszJ+vXR4t5Aap3wmkNM5t/Js7uZ6z3vHo/S7sS1ASbm/gBF44WJ0qAj3lrTm1KD
+	 dKbBOrbGbY2U+nzeMZpt/L4d6JtksreaXjYVzXALLnPtU8O7pba1JW/qkorqcq0QJShtp
+	 KC1JxrHPdY7cNERo7KkzU13YE76dbrVabKefC2b2LWJDTSvRjWH2nwWW4yHpvjh4drSBE
+	 0NOVxs4IesKlNnDxJEv7h/Uu//LpDOeraCnQSobzA/JUDawulJ0vEJHv1YblmfFoExQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6A9021F00936;
-	Wed, 16 Dec 2026 11:24:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1EE2F1F00936;
+	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420256;
-	bh=fhGSMkizt9uhAVTCh5DQzA10c13C6XkJqFOagK0tVjg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=g7gBY2jVwOkhMjPcV3nW0e/1Fz1hBkjbVrBbUqOvC/FlOeH6hy44q0OzcqTU7pyZX
-	 bUFWuJmKx+IKpnxaHpXM9K/qcT1FTOUMR+ZaQPt4+bR7zu3sYRq1oN+61FskIU8e0b
-	 qZ4GFvQzqLRmPql1bL0wxoDD/ekBanZuJ5n1hXaRgEONbD3z8+W93S64XHWLz90o37
-	 rnWA+nTlVydwCtOzqYulHyi8mPE7PS0dlA/mDXzoGIT2UnC2B8ag7Mxvbh1/c06hP6
-	 5rTlPaxuSHzyLVD7vmzjz/Cqg2EAcR467ICdnfqH27Pn0iQ4vKKV2OD7fidLZ8xUYo
-	 DKl7dm9i5Ok0w==
+	s=k20260515; t=1797420253;
+	bh=0nlegYrm9BeGOfKefLbegQ9XX5tAI65Hxqi2OXweO98=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kK6Adf49PMVVu+q6irD4SqP1eIGcFFV+fKSp0J4I3T+LLDiIr454kMkMlNKbGf8uT
+	 +4LjZ8xQ58u0fBOQII1fWDlMot/UBqzfLG2jjKwchD4d+ntR1jd5CzPKXUHes2SoLd
+	 ge110yvrEATZHC0oZ2rIJ2kE9JZxfkGX+5dUv7NYpFtwRKyPMdYJvUPYb1Of28IA8L
+	 fJLG7zFZ1AXNR4y36OBGC81r71W1bUsFubgYnXtI5ZJFrRzgMt4qzVZg7GHo91l/6+
+	 UdWzpCPpeLNH4BlV3GPI1lX+pV97gzncC5qIBL22uru93quYjQFIdY2KvrO6uCVs8e
+	 /zGoqZF55L3Ng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 679A154666;
-	Wed, 16 Dec 2026 11:24:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 706965464F;
+	Wed, 16 Dec 2026 11:24:12 +0000 (UTC)
 From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Wed, 16 Dec 2026 12:23:52 +0100
-Subject: [PATCH v2 7/7] arm64: dts: qcom: ideacentre-mini: Fix the usb_mp
- port 1 repeater address
+Subject: [PATCH v2 0/7] arm64: dts: qcom: IdeaCentre Mini 01Q8X10 Hamoa +
+ Purwa
+Date: Wed, 16 Dec 2026 12:23:45 +0100
+Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,73 +85,113 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-7-83980f537640@oldschoolsolutions.biz>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6DIBREr2JY9zeIWqGr3qNxgfKtP7HQADVaw
+ 91LPUGXbyZ5MzsL6AkDuxY787hQIGcziFPBhknbBwKZzExwceGKN7CWOUE9oI0e4UmW4OUxRho
+ 30I2pamWkauqRZUMuRloP+73LPFGIzm/H2FL+0v+8SwkclJatlEK1Vd/f3GzCMDk3Bze/Y/4cz
+ j19WJdS+gLSMgXb0wAAAA==
+X-Change-ID: 20260905-x1-ideacentre-mini-prettify-a5d349d8954f
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=1557;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=3867;
  i=jens.glathe@oldschoolsolutions.biz; s=20240919;
  h=from:subject:message-id;
- bh=3CyWe/WHH0MeGgh1Kv/4vOFFYxyqv7BrV3w7XRhsn6I=;
- b=8gNOtJU3ym2OHc7m6tqYGDyYnqn2Y3MUC6kBKBe3V7gKzLJ/MfGGkQ1jDxLxiz7YI2Gmi4Tzo
- cWnK4e1MS+JA5Oy5O6bbZfMXdG/u629b6qf2vJQ1GAFyvfkNY1Y4sPf
+ bh=+nfrxdrmD+Tze2hTHAYnSR459IFhUxae/r8CTtIigpU=;
+ b=lNQkTKLNB5tA80949SObet8iHIV3oqKzgZFNpSl3lnY2vbGyf9PiEauzzQ/H1GfNICphvu5V+
+ y/e16QLDvXKCbBV5aXitFpZOJqlVgs0wnTtFdwiylRbsqn2lsVJUGWM
 X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
  pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
 X-Endpoint-Received: by B4 Relay for
  jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
 X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 Reply-To: jens.glathe@oldschoolsolutions.biz
-Content-Transfer-Encoding: 7bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+The IdeaCentre Mini 01Q8X10 (board 91B6) comes with Hamoa (X1E80100) or
+Purwa (X1P42100 / X1-26-100). Same chassis, different silicon, so Stubble
+and the DTB loader need distinct compatibles. Split the board into
+x1-lenovo-ideacentre-mini-01q8x10.dtsi plus thin leaves; both keep
+lenovo,ideacentre-mini-01q8x10 as fallback (already on the qcom_scm
+allowlist, no change there):
 
-The PTN3222 eUSB2 repeater for usb_mp port 1 is at 0x4b on i2c5, not at
-0x4f as the DT says. i2cdetect on the Purwa IdeaCentre Mini shows a
-PTN3222 at 0x4b and nothing at 0x4f (Linux i2c bus 1):
+  lenovo,hamoa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
+  qcom,x1e80100
 
-     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-40: -- -- -- -- -- -- -- UU -- -- -- 4b -- -- -- --
+  lenovo,purwa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
+  qcom,x1p42100
 
-i2cdump of 0x47 (the other PTN3222, bound) and 0x4b is identical except
-for four registers, so 0x4b is a PTN3222 too.
+The rest fixes the common DTSI for both boxes:
+- Hamoa EL2 DTB, like the other Hamoa boards.
+- One 3.3 V rail (TLMM 18) powers both M.2 slots, so one regulator
+  for pcie6a and pcie3.
+- DMIC sample rate on lpass_vamacro (no mics, but it provides fsgen).
+- Drop the unpopulated PTN3222 repeater for usb_mp port 1.
 
-Fix the address and the node name. Label, reset GPIO, pinctrl and the
-phys reference from usb_mp_hsphy1 stay as they were.
+UCM [1] and AudioReach topology [2] are online, too.
 
-Tested on the Purwa IdeaCentre Mini 01Q8X10, Purwa (X1-26-100): the
-repeater binds (UU at 0x4b), and a USB stick on usb_mp port 1 enumerates
-and survives suspend/resume.
+Tested on:
+- IdeaCentre Mini 01Q8X10, Purwa (X1-26-100), 91B6
+- Hamoa: compile-tested only
+
+[1]: https://github.com/alsa-project/alsa-ucm-conf/pull/843
+[2]: https://github.com/linux-msm/audioreach-topology/pull/74
 
 Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 ---
- arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v2:
+- Rebased onto next-20261211
+- 3: Makefile fix, v1 clobbered the purwa-iot-evk-el2 rule. Delete
+  pmc8380_6_die_temp too. Konrad's R-b dropped (patch changed).
+  Reported by Sashiko [3] and Mostafa [4].
+- 4: Makefile layout adapted, R-b kept.
+- 5: rewritten. v1's PMC8380_3 GPIO5 + 2 s delay + always-on was wrong.
+  TLMM 18 gates both slots, same as on the IdeaPad Slim 3 15Q8X10 [5].
+  One regulator, no delay or always-on needed (Konrad [6], Sashiko [7]).
+- 6: sound-name-prefix hunks dropped, hamoa.dtsi has them now (Konrad
+  [8]). Retitled. Tested-on tag is plain text now (Konrad [6]).
+- 7: rewritten. The port 1 repeater is not missing, it sits at 0x4b,
+  not 0x4f (Konrad [9], Sashiko [10]).
+- Acked-by Krzysztof (1), Reviewed-by Konrad (2, 4).
+- Link to v1: https://lore.kernel.org/r/20260905-x1-ideacentre-mini-prettify-v1-0-9a87882973bb@oldschoolsolutions.biz
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index 84aba32e99fdb..fd21fe72f8dd7 100644
---- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -630,9 +630,9 @@ eusb3_repeater: redriver@47 {
- 		pinctrl-names = "default";
- 	};
- 
--	eusb6_repeater: redriver@4f {
-+	eusb6_repeater: redriver@4b {
- 		compatible = "nxp,ptn3222";
--		reg = <0x4f>;
-+		reg = <0x4b>;
- 		#phy-cells = <0>;
- 
- 		vdd3v3-supply = <&vreg_l13b>;
+[3]: https://patch.msgid.link/20260905094245.0320B1F00A3D@smtp.kernel.org
+[4]: https://patch.msgid.link/ap_qwdz-3WibXRjq@google.com
+[5]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
+[6]: https://patch.msgid.link/6f14d260-b8c2-438f-957c-8a169e19bce7@oss.qualcomm.com
+[7]: https://patch.msgid.link/20260905093608.2DBF51F00A3D@smtp.kernel.org
+[8]: https://patch.msgid.link/1db9a798-4935-4fe7-a2a7-a66791e75a6a@oss.qualcomm.com
+[9]: https://patch.msgid.link/60638819-77e0-4d7e-84d0-00afa430b398@oss.qualcomm.com
+[10]: https://patch.msgid.link/20260905093945.555901F00A3D@smtp.kernel.org
 
+---
+Jens Glathe (7):
+      dt-bindings: arm: qcom: Distinguish IdeaCentre Mini 01Q8X10 SKUs
+      arm64: dts: qcom: Split IdeaCentre Mini into a common DTSI
+      arm64: dts: qcom: Add Purwa IdeaCentre Mini 01Q8X10
+      arm64: dts: qcom: ideacentre-mini: Build the Hamoa EL2 DTB
+      arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail for both M.2 slots
+      arm64: dts: qcom: ideacentre-mini: Set the VA macro DMIC sample rate
+      arm64: dts: qcom: ideacentre-mini: Fix the usb_mp port 1 repeater address
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |   11 +-
+ arch/arm64/boot/dts/qcom/Makefile                  |   10 +
+ .../qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts  | 1190 +-------------------
+ .../qcom/purwa-lenovo-ideacentre-mini-01q8x10.dts  |   45 +
+ .../qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi    | 1180 +++++++++++++++++++
+ 5 files changed, 1250 insertions(+), 1186 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260905-x1-ideacentre-mini-prettify-a5d349d8954f
+
+Best regards,
 -- 
-2.53.0
+Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
 
