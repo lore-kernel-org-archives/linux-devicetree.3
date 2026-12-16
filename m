@@ -1,116 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.242.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450917;
-	b=gW/WOqZdAWbtxEtuKw2o+4F+nNBKsUq7z5q4H2gnt3qx8W1B2VixJmo+j2apRr8erEgU
-	 g99qTZI6p+SD5HqeMi2D0Z5j2Uj1+OieVkYumgarfqE2ER5Q8Szzd+tplIMQRzr+VEXdF
-	 vz2k9HdwRDthDoaAMKlK9Ex8I4Vz9iD66jTFOJsvw9xu07CkXAHj1asxvh9eNmAODgAej
-	 EiiEsd0b07xOxhO3+QNUdOnuYcp3ZAYixZtDvfuoAmYsLHLwM6eEVjN8OJCpP6s79Btm6
-	 jyVYoWGE33JWuq609RpTtQucsrMwUF46yc6SCT0Quuo88ldIQkkJ3dumB+VVmW7o5gg==
+	t=1797451070;
+	b=1Mt2Zw1fAhKC0GEG2/KhJIg5o78YlFJysrwGxK0l1audJ4pKYpCadkgEJVBwWo4yyYMQ
+	 GP/DcF6aamkJCUZPyP7hD0pC8iN+MnK7mNrvxE6+pMebmx45nv17yWUrb3x0j/k7bbAy1
+	 Q1RKbksQPtWSl3mXhFrP6RgTUcI3qzo3TgQo0tsIc9X2EXd07PLsJsY8dz4cVGs/uOtaI
+	 VGIqoQVLIAyCCCQkJbAueVle1iulbkqj/2h8fblLP6q8EtjMBrDarS/VG9ZF+f5oOjMP4
+	 nLQFMlZwxrRtrXepzLNXfxIgql7/m6yEKSwT6NjplhcjI4Uic+47T+EAhYbaWL+LhHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450917;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
-	b=IjouN510IH2ksmwuECZxYJXg2pscdxamOk6D+Rmt63ROezL/0VKjhF+s8uLfkwvqEedA
-	 7XbyxENM1dqX3cqX/QsnnnLPDRGeBH2wZMg8zghhhPgjybm7BATOmhTksMZt63tBohgoh
-	 ikqDyuzuIiUUd5Yib3zMIowTRWtVpzm39+e5OiqoDD7eDwgyNLa/pFIqQouT0RPbAEWx/
-	 WfCUUryehq7T4zB7T5W65Y4xCCJuRRGQdWTZD4nz08tbMPiJsYL6N7MthNBo4EA4l6eDi
-	 qOUG5X1XwqmoCygpgq1lRbNT3TLaLpUtEsSy9HsnbBOJiTw3u/mpVXk8tyNJd9e9bCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451070;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Em27iQkFGOsF7kQ0VHKz0T7t7tfQe0TD13Y8uew6jxM=;
+	b=YtFcrDZ6Ku8l/KbadcwxZUSP+RAsZY+FcPvKO6RUO15E2AoVsImGvW3EET/Aj6BwLAUE
+	 nwi1aRBt1fMMgqcRha2rPhT2nSB1LBPpu3W4d2Q95FALQ+KDZf2kup3ndwHFMkcxXVxLF
+	 eIjsl3xsO3yhI3zXZz4xVKFv72uk1G1C79tvSkU+Avwmy9gj9CHSa5UYlBOQ8IviMfmCF
+	 4IeueUYayqF1EIFWY0Toc3Nyfy2SEvgCBtQ95ru9Sn2JfyM/4XEZFuWGGEELIwBWD6NoG
+	 voTovANCv0MBB9sd25OYDB1+wLdIz587aJV0Llzp1MFku0NYoX36uD5fpa3KfJdfk8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj;
-	arc=none smtp.remote-ip=106.10.242.211
-Received: from sonic304-21.consmr.mail.sg3.yahoo.com (sonic304-21.consmr.mail.sg3.yahoo.com [106.10.242.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTjOQG3F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF934606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF934606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A346606A31D;
+	Wed, 16 Dec 2026 19:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=SqZgNYhj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=8ImypRcjC3oRbBxPlMpk1iiLpiY9KRULkFtA2jWBjz4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=SqZgNYhjb9effWOsXF19HNRsyAbxukuxqrsc0JEpzmp8sMZRt+5v5z2v1vTj/u7hOMseKUm6mkb
- slHDxTA84ZzagzQh/zUu6eqDp0pS93smu4GrESME1ipAcNaFuhShgH+5hPDOoGskRdWmv1V8Ichwe
- CRSuUKPDuthZ2Ct09pYkHgX5RyaQPMVlSHmJE7mwEulrlQOpyQueFIK2zQjDFCho8dMjisZznwmlX
- 4LSnBDZjIbitgNCK+RdTRtGLXfL6ZkjWE+ScuPSK+MylpQJa4QZGZwr87avgQOPR94o3QqvnFS9Cn
- 08Lm69JwVNF+zuqR2HJViqUGOJlwhSpjR/OQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797450914; bh=IV23zo5ca/LYVw2P8qsCAxpDXoecSXrAji0xp0t3A0R=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=YH5B8b5apyaSZvverKphEemiZPc
- FQWsA4rl/ylfF/pe9i0EsWpY3WjN95Nl9HlrrpcggZI9gLje0qdw4X3gdMfS7pBk/kApEL7ivZNPn
- WHOmAN94D0DMD5w9V9A7hAzvGi5O0eAjyl9525Th54inmD5rxNAO2DKf8WD8z8fY+FtFYnJkLHa6Q
- LmSJ3WFZWc/h150r+1yAFfZLaLw0lsXOgg4KRJQRTEC/5RRKMOAWQJpBOvnFa1cA5S4Z4gr2+Zrim
- vxbgD8Wfh32DjU/aiWRSb4fa/4MaztKDHjikmjyPkvrLIuGWsdwrVmHSxZSzmtaRErqDBEvpXRgYl
- XGJ4FzQ==
-X-YMail-OSG: GvfEMEUVM1kGoL8zOua1Dk.mlb1wHkeZS_XUchleb6AnE2Cgc2vfI8_qoSwvoWU
- rDNyHP1t2P84Bbt2nrYbywG1FrTHjrnLGE6R.TxCP0JbJnsqC.zN_jZykImLultOwwYHkiYmav.r
- kT5bxXVsy.fvFsHBuUbdMjdr3EHuDaRPO75DrItokLt8ypNH4X7WBDyKYfZGOKqTInnRCOSP077q
- YiXScuq6pNB3afZwVGVoCAkc5XcWvTsHGzGlYN2YRikeA7IoVejkPZm.bZPD3OLNfJDbjlv7vszH
- 7ZhU0yaAPog2_PBtIQk4EdHn29H4a2P4NfyzmDAsWjzOT27rOLfwainDlU.oWu8EIMBX5TcJVfZj
- eXO_emnkZj.n3APBYQVeZUyGalD2z3KgKB73.8wP9pRAyxAy4yQap2Kdub_.ezG4HpqBf0OPx3my
- WpOKWeibhLzDT46429aUrVo.WX_6yBeLcrQqz67KsoRkKETyTU8Cp_0r91Inw9qQ7UYOFIvRSDm.
- qWbdBzOa0.2ou52hBG9oiLNIYgTPORLB8MDcwCsoVHduPJr4GJ3zWSlj5bbQ.o_p7mtQ8PfZ.OZc
- LQMuajWTF.uj9VshBtZ5DwiDFCN4nCF09YFRH6V8ulNITkZ2cQCbBpLO_X3RCBiAJuAQncY1jLVS
- alPvTCRrasW6NZTqVUuZl_9olw66Nq1i55iZVmpU7I_dSv5aHsCj.VyLkYUjW9z9XYYc76UxhqSg
- ia2qjmgnT03iCzJtXZYXOyzTA6gGPApQQhKCwRZxOi1Z4SAfp7ICD6xKhmIYEXbGk8wGpOtYS9v7
- YsQFdHcy0cQlGhhcu8xn3u74HH_3kPgJM1c8jeXpE6qqF3NPMPi.FGCFvOmKwT3tdwN8UouFT15Y
- 7OSEZvanfANxocVonhAWOo8wBjZoNR283hgjtfJbnyROQrPtC9KHDw3ZbWLQIKxonnBXbHNLhxPK
- AFpSCx_I9VW7VHdoPQBgw63ygJnfaKB1W1jHPw3v.HXQkM7MAkAacLP669aAbqMB3ehHpg0jtkkF
- hjndgZybzcyCxZoIjT19OO9eGjqGr2VqfqZqVIyLSug0U.wUSgr_FHSSHPMqu.haiX5AFcQY8Ncl
- opIg70YNzE2Rx3T908FfzybvNU966SWFV.TUSgl2Z8PI9Unc8cwsdhsJQoI0B_dKQteQ5S6X9hWc
- yhBj_UWB_CDeBXVmGUUN4eMEPCjzvnWqwG9Yj7z.ptTDCNmAg50ooEB4Mes_KEtGZSBZfJiKNXaY
- n_H6tWYojnYCIllJ_sLwj2ZPhNioCv9l6EoZHXqGINShfNY.Kdo3vfC9Yr6U93H9jn3vQ7GFbOG2
- nEIsG7s0VXQbEUS8DzkfZ2PXyYM25zfW9.uA5TL_ARZZbETMHLrenA6apaUzib6hiAlZ9x8EJuMA
- I.AxCtgcLpsrubmiqqSpsrHIVoPqu9ouM.fucaTJRBC_Az2w4J3..Ah35M4YHiLwEK2Zvck_a_M1
- 8BoSC68_H545MRIrm68nT7F4Jo8SUVeLadaiSSOqjUy6pNOiDuEK26DoY_fblKRvcKgH3NLoHlVD
- P.yXo11XlJ1wyHfjFdzKq1_nsuDe7o99mNmDDeUoDWZW_4C2twdTpONfs5CgqVK6KMZKS1VOwYiQ
- CPcLKh5FltWOQe3psPU3xiHARJduRwgm.XvyBI6vxxD3UsN1kd_.bCA8K2Wol4gTx1bIFXHA05JD
- Zda2j7s.LHSnkPeU3XEmMh6h0TqZXfLYe6B.9BwnxNS9Lr6.MKnIMgHMkAHcK5d25_yRyeAGqc89
- W.LiFhwJxmAchvpJftx0Kf5sNyZALBr3fbbwvhXiGNe0iRMqkNUtr832EOy8sFEyKzZixkTNVApN
- P.pqacmyv7kLKyUrpqoxXHU2OLkCT.QQpiXoa1AM6555d5Ma8mjLl2uoN4xxuBCkIToIhx81ZXBi
- pHSeyBFGB6_fTo4E3IX8Gmee4Cb4r5iDVXmNMR836ZRbX85YcDQ.hwlV25p.DFdxLXK6Ja6byNP6
- V8yjF9d9epAJO3qPrOrSI99m6dBnlTvxnQYC74EXtHWBbIHUY5HKKl23yn1doEKQdnuqikxQeW7J
- Ygxu3RQS8X0CYFqEbSW7UPBV4ohnK9KFsQJLMjIYmdEMc5NJTAX6HkRaNDgLLA73A5l.0TQf.xTV
- jbxfV9IoqFg9hMsfcgKz5DRe_QAkAjvouY6ndhmKqNZ0aXWTz2FaDpZqvZj0USkjEq8YW.3aDAHy
- 5QU_LPPSJNCAenWoF.P2OrPBTT8UdkMfrrg5PjbSd6b_Mjott
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 9ccfb1eb-d004-44a5-941c-5060173f3e4f
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic304.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:55:14 +0000
-Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID fae152d5bd1ab498a9c9989dd9f198fd;
-          Wed, 16 Dec 2026 19:55:12 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	angelogioacchino.delregno@collabora.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	matthias.bgg@gmail.com,
-	p.zabel@pengutronix.de,
-	ehristev@kernel.org,
-	chun-jie.chen@mediatek.com,
-	devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
-Date: Thu, 17 Dec 2026 01:25:03 +0530
-Message-ID: <20261216195507.893968-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
-References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com> <20261216193252.855398-1-venkat.yadlapati@yahoo.com> <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTjOQG3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52AC71F00936;
+	Wed, 16 Dec 2026 19:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797451069;
+	bh=Em27iQkFGOsF7kQ0VHKz0T7t7tfQe0TD13Y8uew6jxM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FTjOQG3FI8ROn4tqYwGaeMa4s69dKwfWltYW/FW/jND2NZLaNVSNvTGGMPxXDYG22
+	 vbR/hzLRS23+8t0fe7nRWHcB6eqhBWt2hgAtBYR96l1Ul2RAntgEfXDRjHl0aefeNl
+	 xqIdTTxkl2DrwzGOvIahQ7n6KHuZFS1Y4WPntaZ28/G2bq5FzG65v8GYA5WXN7ropo
+	 gUvhJRKRW8oGvsCTfeaoD+DW7moFJe4+YopsFxLc8ov47X7ASRLqYhQmdcPfWtd3Ek
+	 dCImke/3C3V6FITliE8pRW8HRcrjER9xXfvSp1MTUwmFckv/jJsrdNXqxNKuWT77yB
+	 trg7rwhnikYyQ==
+Date: Wed, 16 Dec 2026 13:57:47 -0600
+From: Rob Herring <robh@kernel.org>
+To: Niklas Cassel <cassel@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
+	devicetree@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Koichiro Den <den@valinux.co.jp>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH 3/5] dt-bindings: PCI: pci-ep: Add refclk-mode property
+Message-ID: <20261216195747.GA3809237-robh@kernel.org>
+References: <20261206222606.2922399-7-cassel@kernel.org>
+ <20261206222606.2922399-10-cassel@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -120,33 +67,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206222606.2922399-10-cassel@kernel.org>
 
-Hi Roman,
+On Sun, Dec 06, 2026 at 11:26:10PM +0100, Niklas Cassel wrote:
+> The PCIe Base Specification defines a Common Refclk architecture, where
+> both ends of a Link use the same reference clock (REFCLK), and separate
+> REFCLK architectures with No SSC (SRNS) or with Independent SSC (SRIS).
+> The architecture has to be known before Link training, e.g. to configure
+> SRIS mode.
+> 
+> For an endpoint, the architecture depends on the board design: whether
+> the board can use the REFCLK that the host supplies through the
+> connector, or uses a REFCLK of its own, and whether spread spectrum
+> clocking (SSC) is used. This is not discoverable, and cannot be derived
+> reliably from the clocks of the endpoint:
+> - In existing DTs, an absent local REFCLK only means that it is not
+>   described, so it cannot be taken to mean that the endpoint uses the
+>   REFCLK supplied by the host.
+> - An endpoint with a separate REFCLK without SSC still has to operate in
+>   SRIS mode if the REFCLK of the host uses SSC.
+> 
+> Add a 'refclk-mode' property, with the same name and values as the
+> property for the Downstream Port side in the dt-schema pci-bus-common
+> schema, so that both ends of a Link are described the same way. A REFCLK
+> local to the endpoint, and its SSC configuration, are described using
+> the clock binding.
+> 
+> Some endpoint controller bindings already have vendor specific
+> properties for this, e.g. "nvidia,enable-ext-refclk" (Common Refclk) and
+> "nvidia,enable-srns" (SRNS).
+> 
+> Signed-off-by: Niklas Cassel <cassel@kernel.org>
+> ---
+>  .../devicetree/bindings/pci/pci-ep.yaml       | 33 +++++++++++++++++++
+>  1 file changed, 33 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/pci/pci-ep.yaml b/Documentation/devicetree/bindings/pci/pci-ep.yaml
+> index baeb583e0bcd..f51b39b5f053 100644
+> --- a/Documentation/devicetree/bindings/pci/pci-ep.yaml
+> +++ b/Documentation/devicetree/bindings/pci/pci-ep.yaml
+> @@ -110,6 +110,39 @@ properties:
+>      default: 1
+>      maximum: 16
+>  
+> +  refclk-mode:
+> +    description: |
+> +      The reference clock (REFCLK) architecture of the Link, as defined by
+> +      the PCIe Base Specification. It depends on how the REFCLK of each end
+> +      of the Link is provided, which is not discoverable, but has to be known
+> +      before Link training, e.g. to configure SRIS mode, or the receiver of
+> +      the PHY.
+> +
+> +        common: Common Refclk. Both ends of the Link use the same REFCLK,
+> +          typically the REFCLK that the host supplies through the connector.
+> +        srns: Separate Refclk with No SSC. Each end of the Link uses its own
+> +          REFCLK, and neither of them uses spread spectrum clocking (SSC).
+> +        sris: Separate Refclk with Independent SSC. Each end of the Link uses
+> +          its own REFCLK, and at least one of them uses SSC.
+> +
+> +      Both ends of the Link use the same value:
+> +
+> +        REFCLKs   SSC                          refclk-mode
+> +        -------   ---------------------------  -----------
+> +        common    with or without SSC          common
+> +        separate  neither REFCLK uses SSC      srns
+> +        separate  one or both REFCLKs use SSC  sris
+> +
+> +      A REFCLK local to the endpoint (e.g. a PLL internal to the SoC, or a
+> +      clock generator on the board) is described using the clock binding, as
+> +      defined by the device specific binding. SSC is optional. If that REFCLK
+> +      uses SSC, and the SSC is configurable, the SSC configuration can be
+> +      described by the assigned-clock-sscs property. Note that both ends of
+> +      the Link have to operate in SRIS mode if either REFCLK uses SSC, so the
+> +      architecture cannot be derived from the local SSC configuration alone.
+> +    $ref: /schemas/types.yaml#/definitions/string
+> +    enum: [ common, srns, sris ]
 
-On Wednesday, December 16th, 2026, Roman Vivchar wrote:
->> You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
->> takes this clock. It doesn't support MT6983 yet, though, so nothing would
->> enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
->> gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
->> become a normal gate that the dvfsrc node consumes.
->
-> I think it would be painful update clock drivers with each peripheral.
-> I can't tell if it works, but you can say that DT needs clk_ignore_unused
-> in the commit message or add bootargs property in the DT with this kernel
-> option. Perhaps someone else has better idea.
+You have the same description (or close) in 2 places. Please structure 
+things so there's only one definition. That probably means a new file in 
+dtschema.
 
-Yeah, I don't like touching the clock driver for this either. Two
-reasons I went this way:
-
- - clk_ignore_unused keeps every unused clock running, not just this one.
-   Booting without it is what found the three muxes that really have to
-   stay on, and I'd like to keep that working.
- - MT8196 already registers vlp_dvfsrc without its gate, so MT6983 does
-   the same thing as an existing SoC.
-
-Should be a one-line change once mtk-dvfsrc supports MT6983. But if
-Angelo or Stephen want it done differently, I'll change it.
-
-Best regards,
-Venkat
+Rob
