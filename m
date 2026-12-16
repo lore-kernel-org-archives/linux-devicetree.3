@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413481;
-	b=pJ0xHeoLxQOR96Kb3C4kmZZJC3SytPU9TEP2Z7z+g+eAlofQj+MG6EuDGJgGLFD8sc5b
-	 nnyQegoXSvmzIDXOriZH/lDJhZF4NUo3M3PX5KFklV2Wq+X7GW/UnrKucBrlWeeYOZBv7
-	 zdCxje3o/ayMa4M7qwhf0O/u7yF8Ofzpkl+sNri/yuXCTjbs3FR4TgTf75yQDrJxuiO/J
-	 XqCqUnBuZB2T4Ljb4o2IdSt0iiF0NleZPe3pqLhqGs9HOEXAouE5Rz28ofHTkEvxBNqTh
-	 B7LeDjF5/c2uc32Z9oRry1r69if3LvJges/p4gw7F0DBNi3uLZXqf29dg/eahtDweOg==
+	t=1797413502;
+	b=VFfm0/38OT8oGuhUVikKApeY+OfAbG3mP30as/bCEeV4gts3nE/xjA9JYzZrf97pCI/e
+	 mw04QrfIAvrJCxkd5OETkDGIYjZSaQH/SRNKCtd8reuTAzMKlPtHj5LiQ+B3i1ZjvjAR0
+	 BlUHO4hH6hYABGkNd7uiU8+kLcUsJlN9WDedAipF3vZ3slda5yc6H0ceEuLQa0DL9WdYR
+	 5OysOrPwXiPOb7QSeZ9o7qGm7DvfKuMbe3+KnVC3yaF8A1gkwUpJY/OcLFLXn9R9PEmDi
+	 1HXFsEuseyg5VdOVwDTS/d7BHk8NC15mIgjiUYdMBxnF1sA0Ouu79UnenDSHL7aVJfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413481;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TrRtKfRRjUKSifWRpV1vjdl6Tp+yAlbHGY+th8DCMa8=;
-	b=lfSG7CjOUn/HRrMoSPyLmHT/ezbvbGbsgdTFjnmVwAyxSePZqcUeXmIuNGZ77c5CmsCs
-	 LT2qfxwJGX1vGM72WUnu3EuwiPETST9KzlUgz40dLUhQWTg1q0pSMWuU2wRZrJi0zz/rT
-	 6m1XaiuWMrMI58sELekRIgvQbPkRgiaqh9TL7yO8TZFuTHSBHZW+x5/6riMdfT6Wu1s6n
-	 eKpqFWKLlMbsBTgeWcOtCLogfcZBd0bJLuZNQprbo9eDGyQdoRXJnUy0BYTGIfXw+Vyjf
-	 jYgh/lEAW9zykyGzCfwhbyrWahXAjUhJtW7TcQKK62+hUcndr+8nhWjTmBjVfQiaRow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413502;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=Cv9mRoScn8XYPmU2mrQye2FsltTynR6P1NeZIPIVb38=;
+	b=gdvVVXdpEAoh2oTAT9gc7/t6w++5ZgK9bkDOBQK7rycJqB7ZSpmvCbFgKNlJhwTOb0ud
+	 zin86GEQgLIqsjKGvikrTNatK6+HmRLrGRZlsVYXitVD4CENq1rKAk4h33N4rNvd25ER0
+	 mNqNDOOu5ssEwye8bTHiTLKYMZkrEj6ldGIYNyNaNxdIXM+EqWJJkR1sGptLri/awKEf6
+	 KAF5pYqCDOPa1YNRdNesOOznnhPjJVowLgQ9DevfOFn6R/Ru5TjpvLSSNu3F1vRFwmmkx
+	 jvp36BLVt8MkoaLfIOxbca0X6UoA+/npj1p1yzNPrsC+0U3ydknUeoyurG76l2c9cJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eX/ryRYb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY7E9Tpy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C37C606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CF9606A31F;
+	Wed, 16 Dec 2026 09:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eX/ryRYb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB431F01566;
-	Wed, 16 Dec 2026 09:31:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY7E9Tpy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 404131F00936;
+	Wed, 16 Dec 2026 09:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413481;
-	bh=TrRtKfRRjUKSifWRpV1vjdl6Tp+yAlbHGY+th8DCMa8=;
-	h=From:To:Cc:Subject:Date;
-	b=eX/ryRYb024zznRzBWxRvftKSg/uYM3mOsXPjweOWtm9B9C9ESdJpguMybndUspdn
-	 +g+7hXP2G3MdMiY5XgcGFfuLbYOUX3tdSDsUxGRDM4eD+PEFUrhHB64oc1HY3XIT8L
-	 gzTZ6RnPAzGDcQBQ8yElkLDkMvDkTTYBVxILgvIEyIQizF0fbIch22qxbSo1HJcKea
-	 6UyayUpkQ3MIDrWbi8pUm/2dq/i/hbjhHiQJGaJs1MfROOdkd4VWAfo3E4oBauoVVU
-	 zHwyPgUB4e2hpD32HEi5Dcjv4r/uq2oYfYQlvd6wPUHBhY5oUudCgBxCVh5WKWfEnj
-	 bnC32UR+hWt2g==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Grant Likely <grant.likely@linaro.org>
-Cc: devicetree@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH resend] of: Drop of_address_to_resource() and of_iomap() duplicates
-Date: Wed, 16 Dec 2026 10:31:15 +0100
-Message-ID: <09985e33e3203e575d9fd4cd2397f750711e01d9.1797413429.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
+	s=k20260515; t=1797413501;
+	bh=Cv9mRoScn8XYPmU2mrQye2FsltTynR6P1NeZIPIVb38=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SY7E9Tpy6Doh+mrG/KP85yt6jZxRx5sRbruRgrMSMAplKXo8oLFtsLTHgpMEPSEdO
+	 FsFGUHDR0jdBnm2qUjkDuD2KzV/nPtvlzzXZxsr+bV+a3mYY6bsA14gc0VFpHPxqyK
+	 T2qRK+YL/nvCF0IlKyYBNgjoXej16e2gOx3vNJzezYXtTAr04Rz+Z3vnn7rUI/URjR
+	 WOYq1/l8O9dfoiMXsGRWw+Wtpb3Tq5BUYRvGitZmh5xbsB1AMmMIwbD2LViWhvaJKg
+	 oKxsZyZi5z6F6w+pQDeg3QE/rbXov7pyf+6FCkZGCSOyGBhjuI+QjZR3UDOpDbZR+J
+	 UgZSrksK8WJ3g==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,37 +49,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/2] dt-bindings: iio: accel: add the Bosch BMA530
+ and BMA580
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Haipeng Lin <jimmie.lin@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261214-b4-bma530-v2-1-b309a8948973@gmail.com>
+References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
+ <20261214-b4-bma530-v2-1-b309a8948973@gmail.com>
+Date: Wed, 16 Dec 2026 10:31:38 +0100
+Message-Id: <179741349859.18224.1093545951465085128.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+On 2026-12-14 19:15 -0500, Haipeng Lin wrote:
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    minItems: 1
+> +    items:
+> +      - enum: [INT1, INT2]
+> +      - const: INT2
 
-If CONFIG_OF_ADDRESS is enabled (which depends on CONFIG_OF), there are
-two forward declarations for of_address_to_resource() and of_iomap():
-one protected by "#ifdef CONFIG_OF_ADDRESS" and a second protected by
-"#ifdef CONFIG_OF".
+This should be explained in commit msg or description.
 
-Drop the former, as CONFIG_OF_ADDRESS depends on CONFIG_OF.
+Lack of SPI as well, although honestly its almost trivial to add SPI
+support, so I would expect it to be present.
 
-Fixes: 4acf4b9cd4534aaa ("of: move of_address_to_resource and of_iomap declarations from sparc")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
----
- include/linux/of_address.h | 3 ---
- 1 file changed, 3 deletions(-)
 
-diff --git a/include/linux/of_address.h b/include/linux/of_address.h
-index 0cff9036539168b0..eeb7dcf2de3e28f5 100644
---- a/include/linux/of_address.h
-+++ b/include/linux/of_address.h
-@@ -60,9 +60,6 @@ extern const __be32 *of_translate_dma_region(struct device_node *dev, const __be
- 
- #ifdef CONFIG_OF_ADDRESS
- extern u64 of_translate_address(struct device_node *np, const __be32 *addr);
--extern int of_address_to_resource(struct device_node *dev, int index,
--				  struct resource *r);
--extern void __iomem *of_iomap(struct device_node *device, int index);
- void __iomem *of_io_request_and_map(struct device_node *device,
- 				    int index, const char *name);
- 
+Best regards,
+Krzysztof
+
 -- 
-2.43.0
-
+Krzysztof Kozlowski <krzk@kernel.org>
