@@ -1,44 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388890;
-	b=YJUCAjKlnjiskQWCATEB54ragFeO2flme1e39DBqxqtcoqgRGn4lholkGqs/iJOso+lJ
-	 rUA/Z+lIZsDmQ2JYn47hutAkD9S2L5jL4Q25gyC/9S04VV2DW9HBjr2qFJtZL2DZjM9Ou
-	 BFEiuG4+kYgFma/UNcRvC9oo2bidYtdQwnyAhcKIVoe3KZS2M8xdBUoOaMc+UfAleKoqv
-	 al4E8uL4FeRaO8fjn3POQCkb7kB4M1WncwMZTbMRl6JGDMFM2A3ZOGLo7H8OX1mUJaNPN
-	 MXSA8FfGiZygfkvmAW6qi/X4DQDvVuocpFZ6YI1LIaRLnptRxM8z/8Nd3MUbLtopgSA==
+	t=1797389255;
+	b=n8gg//TA2lrzzc+BRsjnykfUJKK9kgKdn/xuM2axS4eaTXG9abdcexK81yidFKLyK3gd
+	 Mvd12lgyS2moWRD+eduO8lrJtLSX3gXIMWJs/KqFbXHlldZNtjU/8IlWI5Epzrvi3TVVQ
+	 FjvYc4yVYaZZZMUpq35lNZd1+wjQuHwlB7qSiJOh/8K+H6KTQy4DR7pppEEu+0MWO7f2S
+	 h/IkyIpEed/ltzb7XnukPWQrZ/skt5FRAAi8yxLTBpuqNasS7w+RZzNNvNAD6LCemkzmv
+	 vdjozKpNh87RvKKfuNQ+qVeTCNZjGh5t6AdlDOPxfxQJMUwuB1fpwf2sqiIYIQMb3+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388890;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=NXw8k0J2ewgWfWVWLsAX8cxHfgf5L/j2TAQr/JOo1N4=;
-	b=jef0Nl1jfLFaYUxkOA0DlL0cwnNsZZwYkcliDisj7MP+6Yswjo8GF+nD5ZR0QRJLiBLw
-	 NcIRkmQzn2NRzPG62LOmp71hPB+SNQCgm1h15tP/q0l0HnOArstlMj7pZgkJO2CRIBMiM
-	 mDwhgcDavp/JM6JbLHuSCQhfrCRfFi4ASOOYlihKfbEgEVnkA5F/fYFWR4HNfq9FHa7Zb
-	 7NXNNDqXsC3rZhKD0VihxA1U4i7jHWaTfzc7ZZAcV7xLtfIg+4esOryYdftMIlryRMwmY
-	 S0z4gTAfMv4Mep3hO4jxePrNwPN94SzeGfC0xFiZb8hj/lLkeNomITK6zo7UjSujrLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389255;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=KocT7UwhYmaPJlo5fePcVRlYxjG5WSFgAQECdTjwjKU=;
+	b=W6bDE7l4/nzU34r8KbH8aGkDk1C5hyIyn1NfhBqsvEXbfciH6Wk3kUDlvNAXJuvMHc/G
+	 xpR7AX/agELtll3FWsnUewCAkauJmr1OvcqTRgLuFhdpjLL73ZNGmTSSoDsMTzwyuDjXk
+	 fwmAiq90Zwyx9N1YwLBULF1LZGPUZDVnr2oCsqaBNe8z9INA/52NDtJrgLzfUSxtFmAhm
+	 sYZzoCD1o1rhh+6CEZ8ST2kez1qZgNtFXNfLVnbNKjpUJMj0Hrxa8snQsGz+elK3Ug9So
+	 mHhzo419Kt7SCbyexVlJd/KeIrYs64sZpF1+pSiGXjQhdnYrFwk/ungN8y9KJOs4ToA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LwBTxut2;
-	arc=none smtp.remote-ip=210.79.60.119
-Received: from mail-m60119.netease.com (mail-m60119.netease.com [210.79.60.119])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=SbRyYmOH;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5742D606A33B;
-	Wed, 16 Dec 2026 02:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5742D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD04606A31F;
+	Wed, 16 Dec 2026 02:47:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LwBTxut2
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7114fa78a;
-	Wed, 16 Dec 2026 10:41:17 +0800 (GMT+08:00)
-Message-ID: <0be329f8-b7a3-4f67-ae94-af3343e85763@rock-chips.com>
-Date: Wed, 16 Dec 2026 10:41:15 +0800
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=SbRyYmOH
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2kgkoF414758, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797389202; bh=KocT7UwhYmaPJlo5fePcVRlYxjG5WSFgAQECdTjwjKU=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=SbRyYmOHJi/Aco4UOWOdfuz4FL+8kvooihQ1g4jv9thNXe/HFrYQgI9unZc+4PM6X
+	 kYpV1BzxjSdn71S6zyr++hGEkrl9XGWy0lP8rzq7CB7BxkAEHyDZVXjNGQi59+Nxaq
+	 LpkgVITMtBYKvIoLZKZ+cRNBQv3B0FpmFAiUbrGafR3Icpv9YwhbNr+oL8FCJPND2x
+	 sb43wtN5SjffaeNBOIyYpsZ70urmjeE+9IsE3RyIlWt4giXWjxloorMPgTjYl8rKZl
+	 wxDV7Lhr2myxiKDFDTja+apA+YK0dk6njaIQsXGq6VBM3VcvfLnbgbNIt58XxOx0lU
+	 9Hk85QL+75yNg==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2kgkoF414758
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 16 Dec 2026 10:46:42 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:46:42 +0800
+Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:46:41 +0800
+Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS04.realtek.com.tw
+ (10.21.1.54) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Wed, 16 Dec 2026 10:46:41 +0800
+From: Yu-Chun Lin <eleanor.lin@realtek.com>
+To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<cylee12@realtek.com>, <afaerber@suse.com>, <jyanchou@realtek.com>
+CC: <linux-clk@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-realtek-soc@lists.infradead.org>, <james.tai@realtek.com>,
+	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
+	<eleanor.lin@realtek.com>
+Subject: [PATCH v18 9/9] arm64: dts: realtek: Add clock support for RTD1625
+Date: Wed, 16 Dec 2026 10:46:39 +0800
+Message-ID: <20261216024639.3411373-10-eleanor.lin@realtek.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261216024639.3411373-1-eleanor.lin@realtek.com>
+References: <20261216024639.3411373-1-eleanor.lin@realtek.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,100 +84,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/15] accel: rocket: Reset the NPU before detaching
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
- ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-5-midgy971@gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <20261215104332.1959585-5-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa27cb9bef303a7kunm50190d8f8ccaf2
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHhkaVh1LSkhDSkNKTh1LSlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=LwBTxut20yKKNKw1NWNn6pZjGuRJFk5zU1tDRgvVRNqNoibMjXZjPbAGR/LZ44SDR85odirbuYLiylbGpjH5JNu/6AJ/xtgHOv27QxMh0wpo+bD0hjhO9PeTbCTcCPLRTe8YBjDZQqPpCtsAPoJyEpd4Wdb7Bp+NfDwZb931pJs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=NXw8k0J2ewgWfWVWLsAX8cxHfgf5L/j2TAQr/JOo1N4=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On 12/15/2026 6:43 PM, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
-> 
->  the IOMMU on timeout
+Add the clock controller nodes and osc27m fixed clock for the
+Realtek RTD1625 SoC.
 
-Hmmm. Broken subject...
+Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+---
+Changes in v18:
+- None.
+---
+ arch/arm64/boot/dts/realtek/kent.dtsi | 41 +++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
 
-> 
-> On a job timeout the NPU AXI master can be left wedged with
-> outstanding transactions. rocket_reset() detached the IOMMU group
-> before resetting the hardware, so iommu_detach_group() ->
-> __iommu_group_set_core_domain() asked the rk_iommu to stall and wait
-> for the in-flight transactions to drain. They never did, the stall
-> request timed out (-ETIMEDOUT) and the IOMMU core WARNed:
-> 
->   WARNING: drivers/iommu/iommu.c:157 __iommu_group_set_core_domain
->     iommu_detach_group
->     rocket_reset
->     rocket_job_timedout
-> 
-> Assert the core reset first: it quiesces the AXI master so the
-> following IOMMU detach completes cleanly. Move the detach after
-> rocket_core_reset() and out of the job_lock (it does not touch
-> in_flight_job).
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/accel/rocket/rocket_job.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-> index 454d465a3..10ed89725 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -424,14 +424,20 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
->  	scoped_guard(mutex, &core->job_lock) {
->  		put_job_ref = core->in_flight_job;
->  
-> -		iommu_detach_group(NULL, core->iommu_group);
-> -
->  		core->in_flight_job = NULL;
->  	}
->  
-> -	/* Proceed with reset now. */
-> +	/*
-> +	 * Reset the NPU hardware before detaching the IOMMU. A timed-out job
-> +	 * leaves the NPU AXI master wedged; detaching the IOMMU then issues a
-> +	 * stall request that never drains and times out (warning in the IOMMU
-> +	 * core). Asserting the core reset first quiesces the master so the
-> +	 * detach completes cleanly.
-> +	 */
->  	rocket_core_reset(core);
->  
-> +	iommu_detach_group(NULL, core->iommu_group);
-> +
-
-This is correct, because the IOMMU may still be active, and it should
-not be detached in this case. I think you could further shorten the 
-comment here.
-
-And if you do that, feel free to add:
-
-Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-
->  	if (put_job_ref)
->  		pm_runtime_put_autosuspend(core->dev);
->  
-
+diff --git a/arch/arm64/boot/dts/realtek/kent.dtsi b/arch/arm64/boot/dts/realtek/kent.dtsi
+index df0d5ee3b1b9..fdb2bc2b3c79 100644
+--- a/arch/arm64/boot/dts/realtek/kent.dtsi
++++ b/arch/arm64/boot/dts/realtek/kent.dtsi
+@@ -5,6 +5,7 @@
+  * Copyright (c) 2024 Realtek Semiconductor Corp.
+  */
+ 
++#include <dt-bindings/clock/realtek,rtd1625-clk.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+ 
+@@ -26,6 +27,15 @@ timer {
+ 			     <GIC_PPI 12 IRQ_TYPE_LEVEL_HIGH>;
+ 	};
+ 
++	clocks {
++		osc27m: osc {
++			compatible = "fixed-clock";
++			clock-frequency = <27000000>;
++			clock-output-names = "osc27m";
++			#clock-cells = <0>;
++		};
++	};
++
+ 	cpus {
+ 		#address-cells = <1>;
+ 		#size-cells = <0>;
+@@ -141,6 +151,28 @@ rbus: bus@98000000 {
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
+ 
++			cc: clock-controller@0 {
++				compatible = "realtek,rtd1625-crt-clk";
++				reg = <0x0 0x900>;
++				clocks = <&osc27m>;
++				clock-names = "osc27m";
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++			};
++
++			ic: clock-controller@7088 {
++				compatible = "realtek,rtd1625-iso-clk";
++				reg = <0x7088 0x8>;
++				clocks = <&osc27m>, <&cc RTD1625_CRT_CLK_SYS>,
++					 <&cc RTD1625_CRT_CLK_SYSH>,
++					 <&cc RTD1625_CRT_CLK_DDSA_DIV4>,
++					 <&cc RTD1625_CRT_CLK_EN_MISC>;
++				clock-names = "osc27m", "clk_sys", "clk_sysh", "clk_ddsa_div4",
++					      "clk_en_misc";
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++			};
++
+ 			uart0: serial@7800 {
+ 				compatible = "snps,dw-apb-uart";
+ 				reg = <0x7800 0x100>;
+@@ -205,6 +237,15 @@ isom_pinctrl: pinctrl@146200 {
+ 				reg = <0x146200 0x34>;
+ 			};
+ 
++			iso_s_cc: clock-controller@146310 {
++				compatible = "realtek,rtd1625-iso-s-clk";
++				reg = <0x146310 0x8>;
++				clocks = <&osc27m>;
++				clock-names = "osc27m";
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++			};
++
+ 			ve4_pinctrl: pinctrl@14e000 {
+ 				compatible = "realtek,rtd1625-ve4-pinctrl";
+ 				reg = <0x14e000 0x84>;
 -- 
-Best, 
-Chaoyi
+2.43.0
+
