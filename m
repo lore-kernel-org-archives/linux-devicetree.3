@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436841;
-	b=WWDslURW7LQfTPMdvxAoGi2VEfyUe4Pzx/90+lmUSPDDK4/QAvLXBW8bx+PS+cjDgz2F
-	 2hs7krzaWTss8wpTsyacek5PS2N6GAg+5+rNnu3bA1qyIfw7jdc+H2S7t5YB/QMxQMz7a
-	 0OuPZRH+6JdSwenKUJUZ9sRLUkSgRsIstdeq1HTGNNGsuConPrJnmlPt5uu+wDxMN6VK8
-	 aBZi4s+raG+7qXogghajlVqNS0ooWwyDr4mCc4j8FsaL92jRm831rQrPk14IcE1ShEmgl
-	 8823iYmZvpndmEyrGzpFehnRw0RJb4Xe7zuoAG9PTDLd37+J3yza8QaZmUeu3lmoMdw==
+	t=1797436868;
+	b=448XlyohgUewVNv2zI+hkYZy9xE8SuVnEcnBc/G3vBYVHh6e/nlCtyOufxJta5Z99Yig
+	 0uhrYMgwbpWeK4FKITfMqnnIveJRcQ+0LWqYq99WTTZKr4lLPfIivfI6VRcYGC6LrdpkM
+	 Kw9f0SFxdn9z3Tx3F/D2yJszJi+O+rehUktU5iKM6xtxsmLSKlFcnIv6q7F1V9wkQSbmo
+	 HWVs35s91F6xlvatTOZfm07q35CttHMONe+o4YTra4mHO+sePrDXiTTyr1ACUFwo97Wf9
+	 MDq6PcBck7ARRdL821MlCdO7yBYOw+X/ec/M8zFMwddoU4SaGuglOXbVd9+yqa+Q6xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436868;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=dPh0X1yXPGCCZx/YGLzCQKellkNYnnmCYXbvVO23rmU=;
-	b=QUFanu6WSix9L6Fae4J/qY5sWWHfYZYhn/FWFnHtIrte9rZ+d3MR2BejdtGKTVLrUOUG
-	 kSFmAzgY1kizNWiyzJecAT/wT8ccRilmHbigVTbZJAR2Y1haeiJYpVK1ZjqnxrwwSJElb
-	 ATCfbYvZ5qqRtM+Nq6QRZvxJPpMEsvNG83Td1IdTT5Jg3luvucKptjVHI/DIl9VLu6JII
-	 oYnIscFH9Mj7trHHdXcyNTAFUZVdvleGritwmUHHvAHfKvuaeDsBYI8GyWgK7qVaffkK8
-	 hF/Bz3wc7Zy0pHfbxOgN/QF44eOcm471q3PCq7GZte+bLVg/1oAyFQW1hJ0HsfhxmRg==
+	bh=7zYFi8s94Erehuzl43gj+dY3Fl8b3NFsUOLeuocUsTc=;
+	b=eZw58BCO3EZbYbwe7aPZnZGFjEORlcFcEqDrwfFhRWUVpH2MqGIA52mLTD/IclADDrV0
+	 V9hnHxyz+lzeZRbd29XKgPJ9mtsOWgNOIj806CiF1OXfr5mLWXL0eincpthB4pFv8DjFo
+	 NX9bmkHaUGlL3/34J2OCqgR4fLhbIeUa+dAlq1Odu2aLLTcRnEeZsf3qwjFnTmSuYay7K
+	 pEm+Azvq2QtQVOm6ePXYsS79vldkvcX3xTIji1OPSxwNurFfkj+h9eWnKYbTqShKgfWKn
+	 e81eA+PooH568J3sGRA+Q08Br8SonCULt0y06tOBkQcK1oa3iwihjvBfwPsBCWwsk6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgRHeE1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izw1Dy0h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF77606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2AE606A33B
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgRHeE1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930DC1F00936;
-	Wed, 16 Dec 2026 16:00:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izw1Dy0h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C42A1F01562;
+	Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436840;
-	bh=dPh0X1yXPGCCZx/YGLzCQKellkNYnnmCYXbvVO23rmU=;
+	s=k20260515; t=1797436867;
+	bh=7zYFi8s94Erehuzl43gj+dY3Fl8b3NFsUOLeuocUsTc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UgRHeE1C48Bc00ScROk243TZrdEpPy7gAnhMKJddx5fpS1Nnp1m17wOgQxMa+qIsC
-	 P5/rCqriRuSB6jvx5GZmIAzY9XDr0vwskU8V75YH8eHyupv7drPtLOU0FhJCd+Z1za
-	 G3+wjSfJGOck06jZH4NUl8JEr9jvlm3FLBc3rQF0wqn/VrLWZpUshVrd46YoU3sM6p
-	 loZQTMOF0zN67+hUBARFPIpIiRHntC+9ACfjbUN/w79MIzlZRTeXL8oT6jnPVJH1QI
-	 BZNaGKXwcWFWPo6/Xwm54fv1JdDxNeat9+v3YKFqXnJPY9sKC2gpfe1KodcLRLT0XM
-	 nr+ItfesxZFFg==
-Message-ID: <sashiko-outbox-273396@kernel.org>
+	b=izw1Dy0heU4TIPPGZMUCXB56xCrN2r6togFzY8cRiug9JxTnPuA85nBC7+ZtpQcQ7
+	 EcfCUpbx2fA3+sp/pFtLhWvcm5m1B6R/cHUASQD/sg5132GFDufbkPJjNvqYIJGx9B
+	 zUHwScHiBGUdb1jSM6y0FI7Cms6xP2lcPABiVpuI9yZES8U9Y6AzHbxCLmbPh9VHtE
+	 XzBR91kWvBGHppOrUqr2Fu04LDk4vvu3oOxs22Sq4BcD1+vmd8tD3mgyVGhmI1S4+G
+	 UPtLk9gGljSf96oa6lOQxJzQ2zehZIwKGkU6xqObU3O7CKbgZydy07Tcg2dNI/FZ++
+	 pNbziy6Vhjb3w==
+Message-ID: <sashiko-outbox-273398@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 5/5] drm/msm/adreno: Add Adreno 620
+Subject: Re: [PATCH v11 03/13] drm/panel: panel-hitachi-tx10d07vm0baa:
+ Convert to mipi_dbi_write_seq_multi()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ishu Brar" <patches@brar.si>
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-adreno-a620-v5-5-7c05c2aee974@brar.si>
-References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
- <20261216-adreno-a620-v5-5-7c05c2aee974@brar.si>
+In-Reply-To: <20261216154956.405944-4-clamor95@gmail.com>
+References: <20261216154956.405944-1-clamor95@gmail.com>
+ <20261216154956.405944-4-clamor95@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,70 +61,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:00:40 +0000
+Date: Wed, 16 Dec 2026 16:01:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/msm/adreno: a6xx_gmu_rpmh_init() leaves PDC CMD3 disabled
-  on A620
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/panel: returning error in hitachi_tx10d07vm0baa_disable()
+  wedges enable
+- [Low] drm/panel: mipi_dbi_write_buffer_multi() omits command opcode in
+  error logs
 --
 
-commit 41d13bc427d95e179e3e2040e913c85ab64d86b6
-Author: Ishu Brar <patches@brar.si>
+commit aa862b50aa1839166b4d9b58febadd8f0c49f793
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-drm/msm/adreno: Add Adreno 620
+drm/panel: panel-hitachi-tx10d07vm0baa: Convert to mipi_dbi_write_seq_multi=
+()
 
-This commit adds the catalog entry for the Adreno 620 GPU (chip IDs
-0x06020000 and 0x06020001), enabling it with the A650 SQE/GMU firmware,
-A620 zap shader, speedbins, and shared BCM list.
+This commit replaces the driver-local panel_dbi_command() macro with
+mipi_dbi_write_seq_multi() in hitachi_tx10d07vm0baa_enable() and
+hitachi_tx10d07vm0baa_disable().
 
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/=
-msm/adreno/a6xx_catalog.c
-> index 62b4a55f05b31..f1757da6266f6 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> @@ -955,6 +955,32 @@ static const struct adreno_info a6xx_gpus[] =3D {
->  			{ 169, 2 },
->  			{ 180, 1 },
->  		),
-> +	}, {
-> +		.chip_ids =3D ADRENO_CHIP_IDS(0x06020000, 0x06020001),
+> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/driver=
+s/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> index 8c17132728807..37bbd93edd8d0 100644
+> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
 
-[Severity: Medium]
-Will a6xx_gmu_rpmh_init() execute the CMD3 vrm.soc sleep and wake commands
-once this entry makes adreno_is_a620() reachable?
+[ ... ]
 
-Commit "drm/msm/a6xx: Program the PDC sequencer on Adreno 620" added a
-fourth command slot (CMD3 at +12) in both TCS1 and TCS3 when vrm_addr is
-non-zero, but left both CMD_ENABLE_BANK registers hardcoded to 7:
+> @@ -73,118 +60,120 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm=
+_panel *panel)
+>  static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
 
-drivers/gpu/drm/msm/adreno/a6xx_gmu.c:a6xx_gmu_rpmh_init() {
+[ ... ]
+
+> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
+>  	msleep(110);
+> =20
+> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
+> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
+> =20
+> -	return 0;
+> +	return ctx.accum_err;
+>  }
+
+[Severity: Low]
+Does mipi_dbi_write_buffer_multi() drop the command opcode from error logs?
+
+Unlike the removed panel_dbi_command() macro, mipi_dbi_write_buffer_multi()
+takes cmd separately from data[] but only formats data[]:
+
+drivers/gpu/drm/drm_mipi_dbi_bus.c:mipi_dbi_write_buffer_multi() {
 	...
-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD_ENABLE_BANK, 7);
-	...
-	if (vrm_addr) {
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_MSGID + 12, 0x10108);
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_ADDR + 12, vrm_addr + 0x4);
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS1_CMD0_DATA + 12, 0x0);
+	if (ret < 0) {
+		ctx->accum_err =3D ret;
+		dev_err(dev, "sending dcs data %*ph failed: %d\n",
+			(int)len, data, ctx->accum_err);
 	}
-
-	pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD_ENABLE_BANK, 7);
-	...
-	if (vrm_addr) {
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_MSGID + 12, 0x10108);
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_ADDR + 12, vrm_addr + 0x4);
-		pdc_write(pdcptr, REG_A6XX_PDC_GPU_TCS3_CMD0_DATA + 12, 0x1);
-	}
-	...
 }
 
-CMD_ENABLE_BANK is a per-slot bitmask, so writing 7 enables only CMD0..CMD2
-and leaves BIT(3) clear.  On Adreno 620 systems with vrm.soc in cmd-db, the
-PDC will ignore the vrm.soc commands, breaking VRM power collapse and
-risking GPU wake failure if no other client keeps the rail enabled.
+When a transfer fails, the failing opcode is missing from the log, and
+zero-parameter commands like MIPI_DCS_EXIT_SLEEP_MODE print an empty payload
+("sending dcs data  failed: <err>").  Including cmd in the dev_err() format
+string would preserve the diagnostic.
 
-Should both CMD_ENABLE_BANK writes use 0xf when vrm_addr is non-zero?
+>  static int hitachi_tx10d07vm0baa_disable(struct drm_panel *panel)
+>  {
+>  	struct hitachi_tx10d07vm0baa *priv =3D to_hitachi_tx10d07vm0baa(panel);
+> +	struct mipi_dbi_multi_context ctx =3D { .dbidev =3D priv->dbidev };
+> =20
+> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
+> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
+>  	msleep(35);
+> =20
+> -	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
+> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
+>  	msleep(50);
+> =20
+> -	return 0;
+> +	return ctx.accum_err;
+>  }
+
+[Severity: Medium]
+Can returning ctx.accum_err here leave panel->enabled stuck at true?
+
+If a DBI transfer fails during disable, returning a negative error causes
+drm_panel_disable() to exit before clearing panel->enabled, even though
+backlight_disable() already ran and drm_panel_unprepare() will still power
+off the panel.  Every later drm_panel_enable() then sees panel->enabled
+still set and skips re-enabling the panel and backlight.
+
+Sharing ctx across both calls also skips MIPI_DCS_ENTER_SLEEP_MODE if
+MIPI_DCS_SET_DISPLAY_OFF fails.  Clearing ctx.accum_err between the commands
+and returning 0 (as done in panel-feiyang-fy07024di26a30d.c) would keep
+panel->enabled consistent while letting the helper log failures.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-adreno-a62=
-0-v5-0-7c05c2aee974@brar.si?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
+44-1-clamor95@gmail.com?part=3D3
