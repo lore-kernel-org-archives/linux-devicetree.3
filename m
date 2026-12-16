@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406781;
-	b=JiHfZy3ngowk6jEGyXw61thC6DmYoGfBZAt9fqqFfv+C/38QJSHQhEp89AGuzKqfxUHn
-	 rYJBlh2sufdcyfP7auuWW6n8DIZ3wMxo/xe8685HwBBAjgBC/HqOEsH5A+xVaD4YC/fBj
-	 Kvbs8jDdOHWwN6LOVij6Hwtx1u1MnvSxM0+YlxNlQMgzJV/yp4SyZeX+8VhpffU65axGT
-	 N8Qfy2SyhJAJxTLKMf3CoLAIxRM1kcLKz7KX6yytlQ9sU+ZAZafa+UyR1AJy7QIIcZYfX
-	 QymI29NOpIb0GiWg/vf+5KmJW1gJ5QURzrBF7VPw7/D4RmRnIDYDY/d+M7Jy2sk7tJA==
+	t=1797406913;
+	b=gnHyEmqIqEu8q93LMcEvkEIzX6O2ra2NqNq68BEpiLdPHvDI5sDn51InC+PltOZymync
+	 cEiY4M8Qd3V47V+GgppDvT1oskWJHPGMkxgMev7OSI43HCxg9CSfnxvLblxBTTf/Wh/KB
+	 5i0eOdMQETaDoJViw5jbGp0FmB8e1vfUIZICaWyE1k6B2hkoSHWuKFQc8YWtYhvHqz3Fi
+	 a1MAtpAR+yedoj7goBP9Df1UdeJ7FJtC4/in3VKysuTgdW47j3hPGk64xKzgyBGAr8jky
+	 VKQIa4WhPviVO3zcwiLmCEjLEoD6Ga7Gtlsm90mRS14YoZQ7P3tyL3ZBfcS9NJBuYKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406913;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=m0Z2l1S4yhx7Hmf8+o64tlm7spss7VN4E6iD6rPIPyo=;
-	b=2s5TSOroSZ+CZIie9ZlaRxr/IAmJnDbTFMhNFsnlbN37n6S58Lg1jg0k6u5osd59cpii
-	 ae3XY9HxoW1An2IfMLZNiZLWUVuyA6+nd6ib3MzgqnVb60rIPEjBjlzOsrzFDTV+cKXXY
-	 6S3FrMDdSFaX7UHURCJNluyQWM6YHohGbyk1dzaBucyGh8bIJBgFfK67kqODO67bTeDAu
-	 aZSOz9lTNnoKc1I09uR6go/UD1oHJSa+uCEPxVCaV83TGD8LP6X4TJuELAfjNAfQCiina
-	 UgDIdZwzB+la+BXXgDnetymwxlmeZLqRKQ/b4QxuvAYmlVIWN5Ak/E6hxznR0v/GEog==
+	bh=Bmij916UnDk6nXFgR5aS13OeQeejO/Yqxdqix57XkV8=;
+	b=rBmuahweS9/t8NRzwXXZh84dXdSFOdyzf4lge2luXFvFTZAVnCYF06LOb2xqhl0gpa4y
+	 bKhME/XpFCI7soA69KABWJDt8Js5j8zN78j2EmdCcsHopgmK3HhniQ3nJIhAfY9n8pVQP
+	 FS34X7wEFuVU5ddg5HWLc2qpJLhWKq5tq7rxFh/eq5Gd5ilWEQTzwy5uDZXRjopnJV7tn
+	 XdiL0oEYhyje4YuD/L4St6/w73pBgXJU68AN1M8JKkLqiqqNeUiMgHgnegkgZ1/Ko4+qD
+	 45V95I+Or36WtxtgoRJJ//ya7OT4paVg5tJldNVeFcA01Z+hFZ8LhstatOPB7BmDYIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHIfr0VQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJVd7mov;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428F3606A31D;
-	Wed, 16 Dec 2026 07:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C413E606A31D;
+	Wed, 16 Dec 2026 07:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHIfr0VQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82091F00936;
-	Wed, 16 Dec 2026 07:39:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJVd7mov
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E821F00936;
+	Wed, 16 Dec 2026 07:41:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406781;
-	bh=m0Z2l1S4yhx7Hmf8+o64tlm7spss7VN4E6iD6rPIPyo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eHIfr0VQ22N9gd+xwCP0LN651a/IS8qX/pIeH9O+wDgJyq9d/XLA0qtD3xFcqzw3o
-	 tD/58p+OZt5QOSTh63AI/nM9D0BKIKndP3M9yT6iOckImqooIZL3sAVZEIXs25X0/k
-	 V9I1b0VWxhnLxK2IH6+QDsoso6uxJtOaae2quMjZXJhem2sjyFYOybLqmvdVr7VKyN
-	 dL2tK2LSNA4EwQEW+iRnAt9FrjYpGBDOwM4AltJ8M1rdjiYRxpCJbMAq/Ly5E728HG
-	 Z0RS2l8SVrmnjNxuRM/E+aHihq5z0RRvU16waykX5/M50mM0p7lrDgwysRDgUeu4z1
-	 8iKa4PAw2toVw==
-Message-ID: <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
-Date: Wed, 16 Dec 2026 08:39:35 +0100
+	s=k20260515; t=1797406913;
+	bh=Bmij916UnDk6nXFgR5aS13OeQeejO/Yqxdqix57XkV8=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=CJVd7movG4iT4uqNYdimKxRUKamOZL7qpTisGpXbpul8e9kqS59f+v8ZAh5vIQOLq
+	 Mmha8AiGfY/WWgzP0HD1qnVs03CXvvPBBiPvoxzUdTCGBP2TgtHHu7cvMo4OAYfkDW
+	 LtIcTUvVxeljntwMr6J31WaH8NwKNfX6XyDyth3NMWB4dlDP5ghXOpuIMDLl0WE50X
+	 54cuAp46k7/W4xC8agQJ2syvyjwVAv6RQMxZrNQnAfAPOWEqSqBZ7h8FjpE6CnyxlG
+	 f6+VoQi81yA8a97UQXbDMsH8T6GrF6D8kq4trKkYRCO2UYmO2AL87QTBncYXpQuNKQ
+	 oHMyzx6Nm2XGg==
+Message-ID: <f83e5041-33f5-4446-a9c1-29cfea9c6265@kernel.org>
+Date: Wed, 16 Dec 2026 08:41:47 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -54,6 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
  additional block resets
+From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
@@ -64,7 +65,7 @@ References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
  <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
  <20261215-married-asp-of-artistry-bc5aed@quoll>
  <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+ <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -109,28 +110,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
+In-Reply-To: <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 06:51, Qianhui Xu wrote:
->> Some platforms provide more than one reset for the MDSS hardware block.
+On 16/12/2026 08:39, Krzysztof Kozlowski wrote:
+> On 15/12/2026 06:51, Qianhui Xu wrote:
+>>> Some platforms provide more than one reset for the MDSS hardware block.
+>>
+>> Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
+>>
+>>> Only some? But you change it for everyone. You need to restrict such
+>>> properties per each variants.
+>>
+>> The shared mdss-common schema describes one or two resets, and each
+>> variant states its own bound: the other 28 platform schemas set
 > 
-> Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
+> Really, where? I see no such code.
 > 
->> Only some? But you change it for everyone. You need to restrict such
->> properties per each variants.
-> 
-> The shared mdss-common schema describes one or two resets, and each
-> variant states its own bound: the other 28 platform schemas set
 
-Really, where? I see no such code.
-
-> maxItems: 1 and SM8750 sets minItems: 2.  dt_binding_check passes, and
-> dt-validate rejects two resets on sm8650 and one or three on sm8750.
-> This is in the next revision; it is not posted yet.
-
-
+Not mentioning that I cannot even check as you did not bother to send
+the patch to all maintainers.
 
 Best regards,
 Krzysztof
