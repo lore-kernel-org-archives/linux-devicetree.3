@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436868;
-	b=448XlyohgUewVNv2zI+hkYZy9xE8SuVnEcnBc/G3vBYVHh6e/nlCtyOufxJta5Z99Yig
-	 0uhrYMgwbpWeK4FKITfMqnnIveJRcQ+0LWqYq99WTTZKr4lLPfIivfI6VRcYGC6LrdpkM
-	 Kw9f0SFxdn9z3Tx3F/D2yJszJi+O+rehUktU5iKM6xtxsmLSKlFcnIv6q7F1V9wkQSbmo
-	 HWVs35s91F6xlvatTOZfm07q35CttHMONe+o4YTra4mHO+sePrDXiTTyr1ACUFwo97Wf9
-	 MDq6PcBck7ARRdL821MlCdO7yBYOw+X/ec/M8zFMwddoU4SaGuglOXbVd9+yqa+Q6xg==
+	t=1797436881;
+	b=bCI6dvhB5xneLB6K4CretdVSd/nKLYUCGQ3iG2OEzeQD7ADDfW5dMubCJFmYA/3gkZzX
+	 G6Su9+0AmL7wa9IIF8VlvL+/CAFRQbHBKXuOqoWlkrBM0fkWjVtPwm0Zg3kGvZQI0aisV
+	 nF9mRjtm5AmA6HlP5Dv/6GJvqoQTk9+FGxoVomwkdYu69iJQA9hHYfvu16vaTiTGSscnc
+	 RG/+zxF9rayRaIJul4UmqYV1HqKoipWtIAtdN/S9f/gv3+If/O8kLlzs7bFsgoNQxdFxk
+	 jIVBlOQVBIvrD103eyrt8mRQRmfS0ZWp0I/wd9w7yUYV5pF8iy6nywkAs/5b27GvoIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7zYFi8s94Erehuzl43gj+dY3Fl8b3NFsUOLeuocUsTc=;
-	b=eZw58BCO3EZbYbwe7aPZnZGFjEORlcFcEqDrwfFhRWUVpH2MqGIA52mLTD/IclADDrV0
-	 V9hnHxyz+lzeZRbd29XKgPJ9mtsOWgNOIj806CiF1OXfr5mLWXL0eincpthB4pFv8DjFo
-	 NX9bmkHaUGlL3/34J2OCqgR4fLhbIeUa+dAlq1Odu2aLLTcRnEeZsf3qwjFnTmSuYay7K
-	 pEm+Azvq2QtQVOm6ePXYsS79vldkvcX3xTIji1OPSxwNurFfkj+h9eWnKYbTqShKgfWKn
-	 e81eA+PooH568J3sGRA+Q08Br8SonCULt0y06tOBkQcK1oa3iwihjvBfwPsBCWwsk6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
+	b=B5Of7lRQK1TSJ3k5sxkXzEU9guXAT7GT3hrw6CDNZkE2Y7kew4iVDIDd/p5D2lYYRh6P
+	 hDghCDpD+ue1seg3piUpvnxK1X5HmnDNCWRkYh2XRpgTNlC6lRhpXnInV1QK1KVRUOOV/
+	 HyatzjRYkwhM0flC9yUsHk+IHOsWXqWj+cQFlYHYvmCTIjz5Xd3vawB+93RZ7tMr3WrBy
+	 r74f32NNLqU74aDtDQhOcMiiUWbUDgPSZAS9eFgFiguM6pIcXyBz/W1eYICzrXcB9qfT/
+	 3ybfH97/yputmOS/YlpHYkMJOXJzcPpzwEvQYWZnzK3MA5aKbbyif3dDuFC7iMmc/Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izw1Dy0h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IHTb7fLZ;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2AE606A33B
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE64606A333
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE64606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izw1Dy0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C42A1F01562;
-	Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436867;
-	bh=7zYFi8s94Erehuzl43gj+dY3Fl8b3NFsUOLeuocUsTc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=izw1Dy0heU4TIPPGZMUCXB56xCrN2r6togFzY8cRiug9JxTnPuA85nBC7+ZtpQcQ7
-	 EcfCUpbx2fA3+sp/pFtLhWvcm5m1B6R/cHUASQD/sg5132GFDufbkPJjNvqYIJGx9B
-	 zUHwScHiBGUdb1jSM6y0FI7Cms6xP2lcPABiVpuI9yZES8U9Y6AzHbxCLmbPh9VHtE
-	 XzBR91kWvBGHppOrUqr2Fu04LDk4vvu3oOxs22Sq4BcD1+vmd8tD3mgyVGhmI1S4+G
-	 UPtLk9gGljSf96oa6lOQxJzQ2zehZIwKGkU6xqObU3O7CKbgZydy07Tcg2dNI/FZ++
-	 pNbziy6Vhjb3w==
-Message-ID: <sashiko-outbox-273398@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 03/13] drm/panel: panel-hitachi-tx10d07vm0baa:
- Convert to mipi_dbi_write_seq_multi()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216154956.405944-4-clamor95@gmail.com>
-References: <20261216154956.405944-1-clamor95@gmail.com>
- <20261216154956.405944-4-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IHTb7fLZ
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b7c5cd6c67so6948747b3.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:01:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797436878; x=1798041678; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
+        b=IHTb7fLZJ5UBz4EcMEaXoHd5r0tBUsm98C/7fORNvb4K1ARGhPppbQiD5Z8mczMn21
+         wzc0PPHjmBU2lmLkNfYnkZyVi85hkFb3YmzOdjs0kDbi2CwRMKS1JAB1FG3kP9l8vlVk
+         03mBiCvbfgfRWPQRVe/zKudmC6lGV2PWcDStBm1mHNDxxXbuJAQWAT87xfH5vSgrWBEY
+         n/gucfzqHilc8tvsSeQPfd8grumER5cgDwkCjvPm89qQhwRqyHZDUv6jgkOKloXTZFV+
+         nqsxvIrgYCt3QG0RxLvuyhp+h+N9sMAHuh4wbUTw08cjltlelAEyprf1WAZRl2Di/70r
+         h8XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436878; x=1798041678;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=4osYlIqIJuQMQLApITAweZMcyCf7Iy3acxeMmai6kvc=;
+        b=XGNCdD6Hcx1Ew7DuXUaGG+bBL7Q364BiNj0qMH0Xb109WMzPPLNMSyyA5Kn/ryM+Qh
+         /RDyqjAQIPx1ARkPo1ECVOLdOtIdR449w3lwnP9wcCJ+hgj+4YwEKnpgHOoTF3bDHYE5
+         xEMSYw1Pl41ozR9QxoR7iJ4AU0gMOBgQqEolRU+dB0VJm0BrxxbkExcff1a6xzRnML2N
+         M1dxK527RcpUUkbmW9AoJX/R4VO0tjmaxj9iupk9RXCkTUCkeORSCnJ4zRMid1PJkQFF
+         vN3IB+q2bYo0swd5lD53eqtziH+ovpxnmoHhMTQ6bW5secP4VWll7pSOGH3rTC2CPJuG
+         dwKw==
+X-Gm-Message-State: AB4q+uGkajSLNaWb+aP8u46r3cYLw2eMUE1/HbAZDTWcMviXWvZnfHIB
+	JWN/C8356btNGE0jdUu12JcxKh4fP52QE7a6tOVsre/7zQ1E4WOKBYP8NxC9XN+raZg=
+X-Gm-Gg: AZFdTZe8rjNr2aNJUtQdPGCa/ywb3ay3aV8ZYwcTmsAEXQvXr1+yzRlD3t0MgvtVCEx
+	OtZXVOnCfiu7bpeXFSztIO4OZqd5BdtEbKvwrlSOjtfwIFcR6ivxZIzFHp8O9MpTP0Lex04l5AZ
+	aApNKG1q5aTsdQh6yWfLGKCnwXfDcArzADQBpOvs6WBMyGL8xHO2RWPx0kHEio42w72w8UyISOM
+	CBfhVllVzwDVU7tq/uPmVGqdN1bzZzdpDl4Oo2htVqRi4RHlzmIMXx9ksPq5tTKVA/CE6LuOyaY
+	wWIPpayBl36tLYONiHrknQN9tNVy9ZUe4yCZPZjyo5ZLJSDGdGFOc3xiB2icrYhgMwIiMM2Qt5r
+	Su0rxr6+ogVkm0Jl/GA46VTEJrIdlWjV/ZBQWy+6yNK23GvoNARv4pzUbAxPQRrZ9+pFOBRI5bk
+	rw58BKC592caIHtD9bRsSD1zMF9cTiBt7j9Reg+EfLOXv/Cq7moIJFuC7SBL42f1+PawFLAKJCc
+	g65Gi9yU6w432zmPDBCwag9H6KbugxcZ07wbPNB1A==
+X-Received: by 2002:a53:c60b:0:b0:680:dcd:44b5 with SMTP id 956f58d0204a3-680a3df40f9mr995406d50.21.1797436878408;
+        Wed, 16 Dec 2026 08:01:18 -0800 (PST)
+Received: from [10.0.0.41] ([2001:1308:2722:d00:60dc:54f3:7967:2ee2])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6809503af35sm2151621d50.0.2026.12.16.08.01.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:01:18 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Wed, 16 Dec 2026 12:01:09 -0400
+Subject: [PATCH] arm64: dts: imx8mp: Restore arm,primecell-periphid for ETM
+ nodes
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,101 +89,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:01:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-imx8mp-etm-periphid-v1-1-2be1d0f8b93e@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AkxZbcpXShXW+dRaxISkii
+ Hcv+A7wdjRWZ0OSHZWrN/8uSBI6wTgPy4fqhiSIl9iHGHr1vD1yUf6yFlYvs5valdM73u5GG9A
+ JSuXk27k+X8fxB0WkHaxlAAAA
+X-Change-ID: 20261216-imx8mp-etm-periphid-d3efb247deda
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Daniel Drake <ddrake@baylibre.com>
+X-Mailer: b4 0.14.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/panel: returning error in hitachi_tx10d07vm0baa_disable()
-  wedges enable
-- [Low] drm/panel: mipi_dbi_write_buffer_multi() omits command opcode in
-  error logs
---
+Commit ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid
+at etm nodes") dropped the peripheral ID property from the device tree,
+causing it to be read from ETM registers during boot.
 
-commit aa862b50aa1839166b4d9b58febadd8f0c49f793
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+This causes early boot hangs on the FRDM-i.MX8MP around 5% of the time.
+The conditions for the hang are:
+ - The ETM register read is performed by CPU1, CPU2 or CPU3
+ - CPU0 is powered down (cpu-pd-wait)
+ - CPU0 is not woken up by ongoing timer events, IPIs or GIC interrupts
+   (which are scarce during early boot)
 
-drm/panel: panel-hitachi-tx10d07vm0baa: Convert to mipi_dbi_write_seq_multi=
-()
+In testing, ETM reads only complete when CPU0 is alive, and if nothing
+wakes it up, the system will hang indefinitely.
 
-This commit replaces the driver-local panel_dbi_command() macro with
-mipi_dbi_write_seq_multi() in hitachi_tx10d07vm0baa_enable() and
-hitachi_tx10d07vm0baa_disable().
+Readd arm,primecell-periphid to the device tree to avoid the problematic
+register read during early boot.
 
-> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/driver=
-s/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> index 8c17132728807..37bbd93edd8d0 100644
-> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm nodes")
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
+---
+ arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-[ ... ]
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+index bec64cbb3634..96d49defdd9b 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+@@ -415,6 +415,7 @@ soc: soc@0 {
+ 		etm0: etm@28440000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28440000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_0>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+ 		etm1: etm@28540000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28540000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_1>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
+ 		etm2: etm@28640000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28640000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_2>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
+@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
+ 		etm3: etm@28740000 {
+ 			compatible = "arm,coresight-etm4x", "arm,primecell";
+ 			reg = <0x28740000 0x1000>;
++			arm,primecell-periphid = <0xbb95d>;
+ 			cpu = <&A53_3>;
+ 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
+ 			clock-names = "apb_pclk";
 
-> @@ -73,118 +60,120 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm=
-_panel *panel)
->  static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
+---
+base-commit: 0f2b538a0e6998c94dc02dcd241df4fd668255a5
+change-id: 20261216-imx8mp-etm-periphid-d3efb247deda
 
-[ ... ]
+Best regards,
+-- 
+Daniel Drake <ddrake@baylibre.com>
 
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
->  	msleep(110);
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
-> =20
-> -	return 0;
-> +	return ctx.accum_err;
->  }
-
-[Severity: Low]
-Does mipi_dbi_write_buffer_multi() drop the command opcode from error logs?
-
-Unlike the removed panel_dbi_command() macro, mipi_dbi_write_buffer_multi()
-takes cmd separately from data[] but only formats data[]:
-
-drivers/gpu/drm/drm_mipi_dbi_bus.c:mipi_dbi_write_buffer_multi() {
-	...
-	if (ret < 0) {
-		ctx->accum_err =3D ret;
-		dev_err(dev, "sending dcs data %*ph failed: %d\n",
-			(int)len, data, ctx->accum_err);
-	}
-}
-
-When a transfer fails, the failing opcode is missing from the log, and
-zero-parameter commands like MIPI_DCS_EXIT_SLEEP_MODE print an empty payload
-("sending dcs data  failed: <err>").  Including cmd in the dev_err() format
-string would preserve the diagnostic.
-
->  static int hitachi_tx10d07vm0baa_disable(struct drm_panel *panel)
->  {
->  	struct hitachi_tx10d07vm0baa *priv =3D to_hitachi_tx10d07vm0baa(panel);
-> +	struct mipi_dbi_multi_context ctx =3D { .dbidev =3D priv->dbidev };
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
->  	msleep(35);
-> =20
-> -	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
-> +	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
->  	msleep(50);
-> =20
-> -	return 0;
-> +	return ctx.accum_err;
->  }
-
-[Severity: Medium]
-Can returning ctx.accum_err here leave panel->enabled stuck at true?
-
-If a DBI transfer fails during disable, returning a negative error causes
-drm_panel_disable() to exit before clearing panel->enabled, even though
-backlight_disable() already ran and drm_panel_unprepare() will still power
-off the panel.  Every later drm_panel_enable() then sees panel->enabled
-still set and skips re-enabling the panel and backlight.
-
-Sharing ctx across both calls also skips MIPI_DCS_ENTER_SLEEP_MODE if
-MIPI_DCS_SET_DISPLAY_OFF fails.  Clearing ctx.accum_err between the commands
-and returning 0 (as done in panel-feiyang-fy07024di26a30d.c) would keep
-panel->enabled consistent while letting the helper log failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216154956.4059=
-44-1-clamor95@gmail.com?part=3D3
