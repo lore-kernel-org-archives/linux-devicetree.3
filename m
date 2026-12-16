@@ -1,137 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420190;
-	b=UgheIMDbTr04cefdQS1kZOSd+xuWM8JrI3sjZOhoraH8JQphGWv9NaBFjEmJEGQ+iyun
-	 eb4x3KNcIjjb1MoW1UeOHycjGvMQ1g1BNhHQdmF32o9XrnEe94CTPxXFnmnnrwFX5Ts6F
-	 HeertW8JWGebN+1Rn0ppVRpkZ17MlMVUGujpI+UZQwfxsgTKILz0x4OPRkxMR0EfjXUQp
-	 kkaiwCfOiS91tNJBq+T+lnFpD3vAk4lH/SPRsj2cQXNgeD3+tTMRoT1BvQ0H1VF+AZlqS
-	 fp9a3MecO1eNlr2VlOMLclMQ8n8VgOvka8kKDxDECLCB44x56WX6ZPxbaxt/9AX9Yxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420190;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:From:Date:Subject:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=NaDZDwYeRacOuE1VKxAZMmi4ToKPFAMUBVfKogOj/rA=;
-	b=JbtNN7ZB8I/WiroKy8FX/m34wVNMJe+Oi1oc0w4caXhIahbHrRDpwjZ42ETz2SX6l0yB
-	 BO9V4xoFwbQa2ydOrNxjIyiBF9uZHCs8jGCdEeV+4fjvT/aTA+Fq7DTE0pBjbLXpXdPEP
-	 TxAYMRcpccvGKTIvoQQgjkc6ojwpm4E6PIS+y0A7AYOA5/6HP/RF3KOr1ukQ49qavW/E6
-	 2V/CVimzm2DsbT4864Zh9xpKxm5gg9g6lypvh93bN2C+QzDRgWA3/0g6ThjC1ShE2guAx
-	 NynCkspbHl+6rjBzABLdNIGeCmDAk1II/QD8i7pbPWSA3hWEIuX2i+XGoxabMjkq9zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=SoXS3TTL;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=SEFhrQuh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797420235;
+	b=lm5PblGoB7k/L/5Xzn71Pfa7Sd0FbbJoqPpnvROBytdsuhcyvZUlbVeTuG4xN+0lApw5
+	 4bb3/07DcTOhMFGAEPhDfeSmFnxPIxyK4Q0cBxfmk7dfSBDT2hAtKLC546FKDhrnl1EXU
+	 JTvl60X6J2oI/5a3W5kIOBQA3DPkuhN1qSra9Qyf8sTc9mQwNVsfio4MQSKysIDttVhEI
+	 KlHbZpAAYVuenxKL8qK0YeEYMJh3sj/3KJtpDC0nTpm4vQMrkpHIbAXEALF2VxN4/L7+A
+	 YJdOapX7eX2LikDdLn0F0UbhHsqsAYNO9I/l6YiBLEQ5jYEehmFf8A4TMaXG/TYSQ5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420235;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Dc9lRoh/+fmF5mK0c9S3lwH4bi5E9SweP0NlzXvh5cI=;
+	b=VKUZb/61QUklAKwL3TOHnVZ53DfB89Y1HBI6LrBi98ZM0kDbYoLhaShXGqKWFX730lJ+
+	 IQi+9mm40isIcaUh4KIqmQmVjewFL8V+Z2gIE03aM870CoHEZ5LYWbrpoJZTspAyZ9rk6
+	 2mASk57hx0Sg0cAOpqtsfM4SI8V+qzbMKwiPADhaBK6zLKs/YEc5DV1A2J2uNsUaxjRHe
+	 0dhrCMWszxdzxGZ3aqcBHox97tyvHwX+yhJmU34SzhwMOGg8pL74babdAKzGhXEryu+W2
+	 +bdF9yxJQT0AFodRDhQ7yrHg8G4iNSEjYW5dAQnlzipKsxTj4U2x8RrPwL3huNNpGkQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQi8Bx80;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C73606A331;
-	Wed, 16 Dec 2026 11:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C73606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E949B606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=SoXS3TTL;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=SEFhrQuh
-Received: from pps.filterd (m0167090.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG89IJL1795091;
-	Wed, 16 Dec 2026 06:23:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=NaDZDwYeRacOuE1VKxAZMmi4ToKPFAMUBVfKogOj/rA=; b=SoXS3TT
-	L+Au4cgUaLnYYI7fw4jxtpxlIcGPOdJdrWjdQdRIJ442ehuglxFsFXuYMD0XesR1
-	9sLppwzZOzjiax5GLkNel9ZZyVt5wGp6x8+X3rkc+Kwdrb99zYUz9qnFHdmL6xqD
-	h905s9+f1ZleVeTgOnvtT8yisPRpWTsJQryjAR3UYdptHHuEjldmqqEZrfO2P3lN
-	N+/ZFB6OsT11xJ66YL1X8bv4jIjVI/XanjX7dIXH058vAwKJ7xqAknWdo0TXB1rH
-	PXR3sFvJpRCTeTE5TNdv2A4kqjNGHMzusBjKWbxypB08HGD6ncSAxKbcLX5IXC55
-	7XSoULBfhdffDPw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=NaDZD
-	wYeRacOuE1VKxAZMmi4ToKPFAMUBVfKogOj/rA=; b=SEFhrQuhxAd+ojAWtRp2s
-	IXJDu3Jyx4s/AmpUxHxcv500qkxyj7SjRu2DgT8od790Byuh7DsTNMBueIK6y1DV
-	11Bd+tpixmKBbehriNLqqYO1+mS6GTg5+O9eRGjWZlj8Ff5drZjymRhlqlPmnHF5
-	uBonvtYoqdYjDJacm9ZZpMapGj2hobN9cKJ1m0Dky4D/N1fYfQr3XmmkdSl/CJIv
-	SyG5XZnU8KlhT4h/mVWUpsyDRb1pTrrxOHmAX9dt4VaJ2YuVkBhyu+Kr3UOmoUlt
-	hVrTrdhaR7iStNgqGhRWkFMA1K9AnV3AMpip3dqztTm9Nyrl+U7QX+StHY0mO/gy
-	Q==
-Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11012070.outbound.protection.outlook.com [40.107.209.70])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jkenvty3w-2
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 06:23:02 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZVZ3gFeeJdIW+WfIYxM8Dw12nQnaX7J3tjcB9Srwq9z9fJAQvyjkXPod6PPg2GYxsaLv2LxatvrMFtkUeZ1pxgUGUWjP2nA7CmGbvrxIct/HkpMZQWvpHCqvApyDwYliBnF2l6sjjBT1ZamCwz6vT4UccnFk+MtngGw1S5+dagm0CeA3km0HF/V2t/eRQONK0ICKi/4EPH3HUgMePvCVju5Y2MBFY3z8hd+WOTDqAxqbTR18fEysUr/iJtzMWE/xFlvVgUHQ8vLKMeip2zzXOmvzWIv4w5a7SPZVbSngdkn9WOPlTNGaivLvyZ0gKmAuWxBL9jE+EcCHa9qPw3ktmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NaDZDwYeRacOuE1VKxAZMmi4ToKPFAMUBVfKogOj/rA=;
- b=X5NuZcnCecUU4l4GXpiycH3izT617QaqzMGSGQB/T0Kz8Z3M5+tGwB21LkLklrAAErEcFomvCPv0JAgi6w1rLyo6nb5rONf0VuKDK6SxY14wNoEzDYos3QmqZSpKqvwnzCQ5KiEbZyjD/2tMFw3d3r+/FTgwd31j3Aa1yrunWeEUx8v44NTQd8lhL/Xe0cXyeMmJej3VCkUw6a6ZNDPTYA9dPFlE7QPhMjVOz9RWEo343AsJq0zvYdhdEmf01txtQ0zSfISp9yPL/fNSAR6l/dn0mgUElEyKIpc19OoZORchHLe+8aObN0SeAl9xl/pFJiHeAviVxQLVurR7+CW6Eg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com (2603:10b6:a03:28a::17)
- by PH0PR03MB5800.namprd03.prod.outlook.com (2603:10b6:510:31::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 11:22:59 +0000
-Received: from SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a]) by SJ0PR03MB5469.namprd03.prod.outlook.com
- ([fe80::2a19:76b2:e731:8c5a%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 11:22:58 +0000
-From: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>
-Date: Wed, 16 Dec 2026 11:12:36 +0000
-Subject: [PATCH v3 6/9] iio: adc: ad7793: move platform data definitions
- into the driver
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-iio-adi-legacy-platdata-v3-6-e1f7fe5e40b4@analog.com>
-References: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
-In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
-To: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org
-Cc: linux@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
-        Jonathan Cameron <jic23@kernel.org>,
-        David Lechner <dlechner@baylibre.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Jonathan Cameron <jic23@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420143; l=9888;
- i=nuno.sa@analog.com; s=20231116; h=from:subject:message-id;
- bh=43Opakqp7S+zE+VlXGenXVZYWBIzdRylf1SPDbbuvvc=;
- b=Utkh1gXiICRYsQjMpkPMscU8geLvIsjThE18qvEIez6AEFBF5ZzPF8YggYDDPNqFPeEnq+YwO
- Ll+AnyIPm9uCAkrOI8oEkqzUQxUiZ+YlM0JFW3scX8eiUXQVTdNx8Ek
-X-Developer-Key: i=nuno.sa@analog.com; a=ed25519;
- pk=3NQwYA013OUYZsmDFBf8rmyyr5iQlxV/9H4/Df83o1E=
-X-ClientProxiedBy: MR1P264CA0155.FRAP264.PROD.OUTLOOK.COM
- (2603:10a6:501:54::12) To SJ0PR03MB5469.namprd03.prod.outlook.com
- (2603:10b6:a03:28a::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQi8Bx80
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 833511F01568;
+	Wed, 16 Dec 2026 11:23:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420234;
+	bh=Dc9lRoh/+fmF5mK0c9S3lwH4bi5E9SweP0NlzXvh5cI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lQi8Bx80+7En7eYmBwxR1GSwbpMfnpCEfeZbsoLUFXVD7TKy/kZkHG4rG8wwiT90S
+	 5xnq23GxWnV0LoSRcYGoB3tq39Cws3BavwSgJJk7LdjNGq2/RYufZtM/TOAYGdJPKW
+	 U0JfBXuiSudCCx6Kr4eVSCTJ/gxsdjoaalPEzmVoBYgue4scmx0n20R/822N8u1zzM
+	 1BP5LrhYdX0vNSz9o81aGnocvgwnqp9d0++LE/xiiINEOrsInAQC72aGp9dnAEEshw
+	 qYpdQ9GJ/zCRPOq7eNd9mBn+IYVM9ARrTXqrFqS9uyAyt/LJXNcLA9mt1406+GaIxS
+	 Kr4UOI+lbx1mA==
+Message-ID: <sashiko-outbox-272888@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: msm8937: add interconnect nodes
+ and wire consumers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-msm8937-interconnect-v3-1-ad2442f59496@proton.me>
+References: <20261216-msm8937-interconnect-v3-1-ad2442f59496@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -141,368 +60,242 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5469:EE_|PH0PR03MB5800:EE_
-X-MS-Office365-Filtering-Correlation-Id: e81abb77-a544-448c-b62a-08df5b66f057
-X-LD-Processed: eaa689b4-8f87-40e0-9c6f-7228de4d754a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|11063799006|56012099006|6133799003|22082099003|18002099003|261026140227099003|261021135927099003|261022075727099003|261028144727099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
- ktsyih5UtqqKUdxasNJIlphynkMkqpW3sZcIn2UvExab/k+hGY6RZGS9TWrWDVy+kn9Z6cBE7SXYowLDXdGrZngYQZ9MrqJd5wMattRuYv/470eqYqG/bD6IkmbHtQwBkWgTNYmHo8DqKSN/hOle1AjwBUuV3x15WwZBC70+Icw28Yve0JrqILBAY9RzhADFIeI88aqGKJB+Us5y2qWNSZsDIXiZXB3rxzEsdxibaP93LSBKNInba6tfpS9JXCXnwfn86RAzqCBoJuLdWwfZ0KjHCrVGkGKP3Xho48DrQIYI8c7EMJeg7XCx1/ELv9GEcDbloqJc5yDAcsxrNZSo0jp23ndSrKCCW5cfHsiUVxXXcG0AZoqvlCy6GbManmkBHzXrOWGOIyJxDgJFvdb1juLJv6TQgMv0PTSZTuQ0cL/lTB2Tjican2MD+9FUraIt8oKSQWix/t8yKg2wXOSW2j6D4ZDZEMxyZzXprzHKb7YJ6sCtatjYTB3Gw+4LlFz0Zc3/dwzYQNTSQ58ZZZoYh72i+MGIuUHnJ5vdaIhD7F6J7tJ9Oo6gM/1Mtdk/oU9oCi1du3MZIDgmnlcmP670aEkHQCz3uHtIUYUNF7vB/zwa+GqBoXp2FWe4biCvUL8BleH4R52ebZ86+COpYgL4Rsn5d7YH3g9npcFFCjWTiHY=
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5469.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261026140227099003)(261021135927099003)(261022075727099003)(261028144727099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?Q0RQMTgxeXRBZ2xUdXVJWXRFR21MVHNqTFJaSVE4dHpLUWhoV0l3KzBaaGtS?=
- =?utf-8?B?WWV3MFVRV25mcWRVWm9LcnQrcjdaZS9sQzhwcGRNdUJaNGl1NnlaaUJQZUts?=
- =?utf-8?B?ejVObTNtcVJJT3dzdXM5Rit1SnR2ek1DLzdWZUlraHNTSlRWNm5CTFVZRCtP?=
- =?utf-8?B?VUlTOTJoUEJ4TTVNOThEZ3JXZ2IyUURVRERIZUhua0swTlExZm9FbUI5TExC?=
- =?utf-8?B?TW8wZnpOaGdxYzJKV1BqdmxFNEtoc0FJQ2ZuTFUvK2xQV1pwYyt5amFQRTVW?=
- =?utf-8?B?LzFyQ2dWWkozVEY5NG5IQW55VnQ4UjAwem54UHVuZTc2S0lkSnEwd3JDaE5H?=
- =?utf-8?B?TUM1ZXhxRys0anBSZFVGSEU5eXRrNVJaVkovUk1WS24vVTV5MkE2YmZMY1ZU?=
- =?utf-8?B?eGcrZHFMVkxCN256RDU1SHIwSWdLOURSTktwNDdCWm1iYmRPSHNMN3hkVEU3?=
- =?utf-8?B?bXE1U3EwOXY0RTJkbTBxV2tYTVQ5eG1pNE94THVZbjBhMVFnZlltV0NuM24x?=
- =?utf-8?B?TWlnc09UdXNhYm5zaWx0UjRxK0lXbUU5a01oSVRXL1FaL1BqZEhUUjZZdDc2?=
- =?utf-8?B?MTlobUhZY0xZWDVOS1FldTRRZllZeVRnUGRjaVAxUlI4bUJJYVBkUEtXZjRp?=
- =?utf-8?B?MXovR05PQjNmWEhVek9jQXY3SkNQaktSR0JHQVhLc2ZnNkdVczVtbDJYTDFX?=
- =?utf-8?B?VFdSdmo0SGh0NndZYzlEcisrb2hxc2ZKSmxUdVlpekpSd3FMSytrL0F3SUNa?=
- =?utf-8?B?MHlTSlVQTkxzUlFNWjJibkFhaVpPSUhpMEgyR05NeElOZGg2VjZHOW9hcUxm?=
- =?utf-8?B?YVI0TzNhTHRHMnExYU1PUHNDOG5JRGR2QXpDUVFPaytaZi9VYjRQdDhhd05L?=
- =?utf-8?B?Rk1XT0VzYlBlVDMyOTFiYTl6enRVUTd1NlV6ZTRTZVB3WkFFQUpTTFVmSjFh?=
- =?utf-8?B?MXFvNDcvV2tpYk1BaGlhc002WW5hV3UwelVmL3RWNTc1V3BhdnIrckkwZUtP?=
- =?utf-8?B?c0xISmZONGJ2SE9QOVhNWmNMZitpSDRxY0JublVXY1hGbFNBQWhaaThPZCtt?=
- =?utf-8?B?eUQxSmNLemlPWTgxeFU2L1F5K1ByWXF6Mk54WDNDL0NOYkNjUEFYNzhacXpD?=
- =?utf-8?B?RVo4RHVLRVlYREVKK1dYVjJ3MW12a2w3QmUrNS96YXJ2ZVM1WkZ1ekhDcjkv?=
- =?utf-8?B?bWNGTllnclp4TzFER2s2RUZIT2xRNkNSR09jeHRFU0FpV2NIQXFYUkxRZGVC?=
- =?utf-8?B?d2tMS2UyN0VqOUdxdCtCVStyNUdZM2psWmV1dWhXKzlFdm5CK2ZXSUEzbVc4?=
- =?utf-8?B?emdhWWxhZkxkL3lZR29LNHVpcUVBTkN2VXZxWk1IaEtOWU4vNDRpcHg4NTRG?=
- =?utf-8?B?MFdnaUpZUDFuUnVBcDhxTDFjN3VRZVh3T3VXMVNXVXc3V3pkb01PY3NYYUdo?=
- =?utf-8?B?WUExczYyTlFiVjRFcG45MWFvdTVubkVOTFA3ZXZCMXVUNUZPRDBZWERMakVh?=
- =?utf-8?B?ZWVTVkM5SDI0WC9kd0c3UjRKbjJmc0xBZDREbDg3MWdNTkpZZVJ5R2JJSFZl?=
- =?utf-8?B?Nmt0NXE4MldkYWNQWnhrSFIzbHdGR3RhYWFCOEQvR0hydEJ0SDV1N01yVjlj?=
- =?utf-8?B?R25KSDhpanVKTmJWY2MwZVNvNndMMXA5WHBtZGw3NndLQU1lKzNKcXdNOTBI?=
- =?utf-8?B?ZlV3Q2IyNG5LdFUxVERpY2FGZytvL0E0SkJLV1g4M2V5SXVFd3RKWEcrMVh0?=
- =?utf-8?B?d0FWT2pjaUQ2T2tkMU5ndlRTL3dVbjVmU2tBR1BaN2UzQkFJTlVlVmtoWStz?=
- =?utf-8?B?WFVEeFo1UmpVYWdPd0RuK1FiZ3haTnRIK3I1NGlwWlRzMVc1NklvUHpsclRy?=
- =?utf-8?B?SHdsYkhRUGdqY3VPUkRpTXhXL0pMaFpRSDJOV01tR1ZVVTNTbDZJWHpYeTFT?=
- =?utf-8?B?YTgrUk9UclVnV2JuYmxnRW84Zk5abzgwSUFCOFZGdkRFbkNnSjJRRHZ4bkt5?=
- =?utf-8?B?M3kxRFRuRnE5RWd2b0JTUkxqejNSeWdTTGhLQ2JXWTRueFRGUDAxWkxCVnBV?=
- =?utf-8?B?Z1Vwb1kweE00bVhudWlnYXRmRnpqbENmajhFSXY3ZHNkbzBDNUlmMkgyWENG?=
- =?utf-8?B?SkJCY1NVOVYzL1BRUnBWTWZKNENiSkhMYno2cHg5KzBrbmdyeU1Lc0NEZFFm?=
- =?utf-8?B?b1lUaGZ4all2Z21LSnAzZHlzRDkwN2lHd3cyVHUwc1RsSk1sVzcwU2V5ZTRq?=
- =?utf-8?B?T1FpOC9BQ1BQcVo0R3JWaVFiRGFWaVduN0d3RkNMN1dIYWpxdE52SlYwT3l1?=
- =?utf-8?B?YmhrNjNEY1lXY0tsbGVOdS9hS3lFWm9aZVNFWjR5RnpoZmtjcDVRQT09?=
-X-Exchange-RoutingPolicyChecked:
-	XH1NQe+mt2hh0GwWZr8ar0MmVQGhF+v6ztFmqQda4ylMCMnof0810dMC1u8Uzuz5fjKqoJI7H2XNLVFmNhiw8uPdcPa93qgQu20Qym2Cf+VOFbkBmCqpFIyck2yzxKpSHE5IWxp7ypYmgz8PCL3MXVbZSkO2/0hB7qEXw4HfRNuVnn9mPLiwjjf6VeqylN+cAgJsVAG0tQeJyEWyXBX74Ym+/PQ7CkbyN3Kk3nJQ/fBBNbQUQzXeXDwXfL7QF0IoDYM2WBdYTu83SCKykXOuWAUpECBoCLqNUrg+lafwTH1m4gYol1HtOogM1ltEbMRxbHT0QcTSMXri/6HMXMqxrg==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e81abb77-a544-448c-b62a-08df5b66f057
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5469.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:22:58.8674
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ib2QMctk1LnxVO/Lc/ZjCB/TAhU2pvrjZlC0f1gqc86hnBMFIN4HH/u8bTwdb+J8vHvMICdfPqxpPfDz/2IwYg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR03MB5800
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfXzUfth3ZszOme
- OyI8bfKGZwiMpNsEegQjVkjqi80s+ZCA9UzA7F307zCvtMuDZLK7hxSiuh+hfYP3QNeSNNlY9i7
- 60M3fSMRqUbFGhDqIAO2TlfHiBX3yL6k5tKUThHH642jh2h7L9jh
-X-Proofpoint-GUID: QYCiXyeXD_eqkrEWcN_HnqO3YP7gJZ7W
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX+ZqbUDUlskKq
- XRDw+tXLqblNo1xznSz3FtS8IcDv7qMLA0cxMH1iAGpkmsgr3tnSNfrSSJaZgrCApdj0j0p7ehk
- duIxiPfJO17eT2kwLExxl+9MVruxCoFOniHeEpJwo4tjKNZM7z2XHVDYxRYrqM4aNi/Er5Iazy7
- nUmYsQKX2YmlJq/xOGbukMTqQ5daWRR3VHlVBBMl2ekzTSCjx0Mjr19hC3YSgpQL6ptjaG11CNl
- /00twsANeXM+Cc8HFSODuLRKmWvoaPP25CSn7pgyUe/x/oV3RfjaLaMLa68OFW8muguOV6BUU5C
- a2UM7k8VtXdo+o2S+YQq28erY3zrb+CiqWug6ZtwUzIN53If6TKSbU1Wg4y4bNFUpd3tVcc5Zqz
- nwezZ/PIa0k83vG7lqQQBOHQdrQKyGkLmQQU8sJJBz0+dBXroyz5EMZlU8Dh6yMfjnS3SGgjqpq
- bw2FC5fJXBkEeeOEB1w==
-X-Authority-Analysis: v=2.4 cv=CbOdd7rl c=1 sm=1 tr=0 ts=6b227496 cx=c_pps
- a=c7CpAOS9Jb82g9OYW51qCA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=_jAD5XSDOtq9-5Nde2OG:22
- a=gAnH3GRIAAAA:8 a=QyXUC8HyAAAA:8 a=j5yyP2Gbos0Uq_e_A6QA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: QYCiXyeXD_eqkrEWcN_HnqO3YP7gJZ7W
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 malwarescore=0
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
+Date: Wed, 16 Dec 2026 11:23:54 +0000
 
-There are no in-tree users of struct ad7793_platform_data and the
-driver is about to get its configuration from firmware properties.
-Move the enums and the structure from the platform data header into
-the driver, where they are still useful to describe the configuration,
-and drop the header.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] arm64: dts: qcom: msm8937: missing CPU clocks drop BIMC DDR
+  clock to 0 kHz
+- [High] arm64: dts: qcom: msm8937: snoc_mm drops bus_2_clk during
+  simple-framebuffer
+- [High] arm64: dts: qcom: msm8937: sdhc_1/2 interconnects inert without
+  OPP tables
+- [Medium] arm64: dts: qcom: msm8937: NoC reg sizes equal inclusive
+  max_register
+- [Medium] arm64: dts: qcom: msm8937: GPU suspend 27 MHz pins 2.23 GB/s
+  BIMC vote
+- [Medium] arm64: dts: qcom: msm8937: blsp1_uart2 interconnects inert
+  without OPP table
+- [Medium] arm64: dts: qcom: msm8937 GPU opp-19200000 drops interconnect
+  votes to zero
+--
 
-No functional change.
+commit 8c07cc13f2941bf494e9c7ee1a0a42caf252b72d
+Author: Devon Openheim <devopenm@proton.me>
 
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Nuno Sá <nuno.sa@analog.com>
----
- MAINTAINERS                          |   1 -
- drivers/iio/adc/ad7793.c             | 102 +++++++++++++++++++++++++++++++-
- include/linux/platform_data/ad7793.h | 111 -----------------------------------
- 3 files changed, 101 insertions(+), 113 deletions(-)
+arm64: dts: qcom: msm8937: add interconnect nodes and wire consumers
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5c24890b2f4a..0e53d26ff80b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1738,7 +1738,6 @@ S:	Supported
- W:	https://ez.analog.com/linux-software-drivers
- F:	Documentation/devicetree/bindings/iio/adc/adi,ad7793.yaml
- F:	drivers/iio/adc/ad7793.c
--F:	include/linux/platform_data/ad7793.h
- 
- ANALOG DEVICES INC AD8366 DRIVER
- M:	Michael Hennerich <Michael.Hennerich@analog.com>
-diff --git a/drivers/iio/adc/ad7793.c b/drivers/iio/adc/ad7793.c
-index 169db693f98c..e2e8a87a7810 100644
---- a/drivers/iio/adc/ad7793.c
-+++ b/drivers/iio/adc/ad7793.c
-@@ -23,7 +23,6 @@
- #include <linux/iio/adc/ad_sigma_delta.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
--#include <linux/platform_data/ad7793.h>
- 
- /* Registers */
- #define AD7793_REG_COMM		0 /* Communications Register (WO, 8-bit) */
-@@ -139,6 +138,107 @@
- #define AD7793_FLAG_HAS_GAIN		BIT(4)
- #define AD7793_FLAG_HAS_BUFFER		BIT(5)
- 
-+/**
-+ * enum ad7793_clock_source - AD7793 clock source selection
-+ * @AD7793_CLK_SRC_INT: Internal 64 kHz clock, not available at the CLK pin.
-+ * @AD7793_CLK_SRC_INT_CO: Internal 64 kHz clock, available at the CLK pin.
-+ * @AD7793_CLK_SRC_EXT: Use external clock.
-+ * @AD7793_CLK_SRC_EXT_DIV2: Use external clock divided by 2.
-+ */
-+enum ad7793_clock_source {
-+	AD7793_CLK_SRC_INT,
-+	AD7793_CLK_SRC_INT_CO,
-+	AD7793_CLK_SRC_EXT,
-+	AD7793_CLK_SRC_EXT_DIV2,
-+};
-+
-+/**
-+ * enum ad7793_bias_voltage - AD7793 bias voltage selection
-+ * @AD7793_BIAS_VOLTAGE_DISABLED: Bias voltage generator disabled
-+ * @AD7793_BIAS_VOLTAGE_AIN1: Bias voltage connected to AIN1(-).
-+ * @AD7793_BIAS_VOLTAGE_AIN2: Bias voltage connected to AIN2(-).
-+ * @AD7793_BIAS_VOLTAGE_AIN3: Bias voltage connected to AIN3(-).
-+ *	Only valid for AD7795/AD7796.
-+ */
-+enum ad7793_bias_voltage {
-+	AD7793_BIAS_VOLTAGE_DISABLED,
-+	AD7793_BIAS_VOLTAGE_AIN1,
-+	AD7793_BIAS_VOLTAGE_AIN2,
-+	AD7793_BIAS_VOLTAGE_AIN3,
-+};
-+
-+/**
-+ * enum ad7793_refsel - AD7793 reference voltage selection
-+ * @AD7793_REFSEL_REFIN1: External reference applied between REFIN1(+)
-+ *	and REFIN1(-).
-+ * @AD7793_REFSEL_REFIN2: External reference applied between REFIN2(+)
-+ *	and REFIN1(-). Only valid for AD7795/AD7796.
-+ * @AD7793_REFSEL_INTERNAL: Internal 1.17 V reference.
-+ */
-+enum ad7793_refsel {
-+	AD7793_REFSEL_REFIN1 = 0,
-+	AD7793_REFSEL_REFIN2 = 1,
-+	AD7793_REFSEL_INTERNAL = 2,
-+};
-+
-+/**
-+ * enum ad7793_current_source_direction - AD7793 excitation current direction
-+ * @AD7793_IEXEC1_IOUT1_IEXEC2_IOUT2: Current source IEXC1 connected to pin
-+ *	IOUT1, current source IEXC2 connected to pin IOUT2.
-+ * @AD7793_IEXEC1_IOUT2_IEXEC2_IOUT1: Current source IEXC2 connected to pin
-+ *	IOUT1, current source IEXC1 connected to pin IOUT2.
-+ * @AD7793_IEXEC1_IEXEC2_IOUT1: Both current sources connected to pin IOUT1.
-+ *	Only valid when the current sources are set to 10 uA or 210 uA.
-+ * @AD7793_IEXEC1_IEXEC2_IOUT2: Both current sources connected to Pin IOUT2.
-+ *	Only valid when the current ources are set to 10 uA or 210 uA.
-+ */
-+enum ad7793_current_source_direction {
-+	AD7793_IEXEC1_IOUT1_IEXEC2_IOUT2 = 0,
-+	AD7793_IEXEC1_IOUT2_IEXEC2_IOUT1 = 1,
-+	AD7793_IEXEC1_IEXEC2_IOUT1 = 2,
-+	AD7793_IEXEC1_IEXEC2_IOUT2 = 3,
-+};
-+
-+/**
-+ * enum ad7793_excitation_current - AD7793 excitation current selection
-+ * @AD7793_IX_DISABLED: Excitation current Disabled.
-+ * @AD7793_IX_10uA: Enable 10 micro-ampere excitation current.
-+ * @AD7793_IX_210uA: Enable 210 micro-ampere excitation current.
-+ * @AD7793_IX_1mA: Enable 1 milli-Ampere excitation current.
-+ */
-+enum ad7793_excitation_current {
-+	AD7793_IX_DISABLED = 0,
-+	AD7793_IX_10uA = 1,
-+	AD7793_IX_210uA = 2,
-+	AD7793_IX_1mA = 3,
-+};
-+
-+/**
-+ * struct ad7793_platform_data - AD7793 platform data
-+ * @clock_src: Clock source selection
-+ * @burnout_current: If set to true the 100nA burnout current is enabled.
-+ * @boost_enable: Enable boost for the bias voltage generator.
-+ * @buffered: If set to true configure the device for buffered input mode.
-+ * @unipolar: If set to true sample in unipolar mode, if set to false sample in
-+ *		bipolar mode.
-+ * @refsel: Reference voltage selection
-+ * @bias_voltage: Bias voltage selection
-+ * @exitation_current: Excitation current selection
-+ * @current_source_direction: Excitation current direction selection
-+ */
-+struct ad7793_platform_data {
-+	enum ad7793_clock_source clock_src;
-+	bool burnout_current;
-+	bool boost_enable;
-+	bool buffered;
-+	bool unipolar;
-+
-+	enum ad7793_refsel refsel;
-+	enum ad7793_bias_voltage bias_voltage;
-+	enum ad7793_excitation_current exitation_current;
-+	enum ad7793_current_source_direction current_source_direction;
-+};
-+
- struct ad7793_chip_info {
- 	const char *name;
- 	unsigned int id;
-diff --git a/include/linux/platform_data/ad7793.h b/include/linux/platform_data/ad7793.h
-deleted file mode 100644
-index 7c697e58f02a..000000000000
---- a/include/linux/platform_data/ad7793.h
-+++ /dev/null
-@@ -1,111 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * AD7792/AD7793 SPI ADC driver
-- *
-- * Copyright 2011 Analog Devices Inc.
-- */
--#ifndef __LINUX_PLATFORM_DATA_AD7793_H__
--#define __LINUX_PLATFORM_DATA_AD7793_H__
--
--/**
-- * enum ad7793_clock_source - AD7793 clock source selection
-- * @AD7793_CLK_SRC_INT: Internal 64 kHz clock, not available at the CLK pin.
-- * @AD7793_CLK_SRC_INT_CO: Internal 64 kHz clock, available at the CLK pin.
-- * @AD7793_CLK_SRC_EXT: Use external clock.
-- * @AD7793_CLK_SRC_EXT_DIV2: Use external clock divided by 2.
-- */
--enum ad7793_clock_source {
--	AD7793_CLK_SRC_INT,
--	AD7793_CLK_SRC_INT_CO,
--	AD7793_CLK_SRC_EXT,
--	AD7793_CLK_SRC_EXT_DIV2,
--};
--
--/**
-- * enum ad7793_bias_voltage - AD7793 bias voltage selection
-- * @AD7793_BIAS_VOLTAGE_DISABLED: Bias voltage generator disabled
-- * @AD7793_BIAS_VOLTAGE_AIN1: Bias voltage connected to AIN1(-).
-- * @AD7793_BIAS_VOLTAGE_AIN2: Bias voltage connected to AIN2(-).
-- * @AD7793_BIAS_VOLTAGE_AIN3: Bias voltage connected to AIN3(-).
-- *	Only valid for AD7795/AD7796.
-- */
--enum ad7793_bias_voltage {
--	AD7793_BIAS_VOLTAGE_DISABLED,
--	AD7793_BIAS_VOLTAGE_AIN1,
--	AD7793_BIAS_VOLTAGE_AIN2,
--	AD7793_BIAS_VOLTAGE_AIN3,
--};
--
--/**
-- * enum ad7793_refsel - AD7793 reference voltage selection
-- * @AD7793_REFSEL_REFIN1: External reference applied between REFIN1(+)
-- *	and REFIN1(-).
-- * @AD7793_REFSEL_REFIN2: External reference applied between REFIN2(+)
-- *	and REFIN1(-). Only valid for AD7795/AD7796.
-- * @AD7793_REFSEL_INTERNAL: Internal 1.17 V reference.
-- */
--enum ad7793_refsel {
--	AD7793_REFSEL_REFIN1 = 0,
--	AD7793_REFSEL_REFIN2 = 1,
--	AD7793_REFSEL_INTERNAL = 2,
--};
--
--/**
-- * enum ad7793_current_source_direction - AD7793 excitation current direction
-- * @AD7793_IEXEC1_IOUT1_IEXEC2_IOUT2: Current source IEXC1 connected to pin
-- *	IOUT1, current source IEXC2 connected to pin IOUT2.
-- * @AD7793_IEXEC1_IOUT2_IEXEC2_IOUT1: Current source IEXC2 connected to pin
-- *	IOUT1, current source IEXC1 connected to pin IOUT2.
-- * @AD7793_IEXEC1_IEXEC2_IOUT1: Both current sources connected to pin IOUT1.
-- *	Only valid when the current sources are set to 10 uA or 210 uA.
-- * @AD7793_IEXEC1_IEXEC2_IOUT2: Both current sources connected to Pin IOUT2.
-- *	Only valid when the current ources are set to 10 uA or 210 uA.
-- */
--enum ad7793_current_source_direction {
--	AD7793_IEXEC1_IOUT1_IEXEC2_IOUT2 = 0,
--	AD7793_IEXEC1_IOUT2_IEXEC2_IOUT1 = 1,
--	AD7793_IEXEC1_IEXEC2_IOUT1 = 2,
--	AD7793_IEXEC1_IEXEC2_IOUT2 = 3,
--};
--
--/**
-- * enum ad7793_excitation_current - AD7793 excitation current selection
-- * @AD7793_IX_DISABLED: Excitation current Disabled.
-- * @AD7793_IX_10uA: Enable 10 micro-ampere excitation current.
-- * @AD7793_IX_210uA: Enable 210 micro-ampere excitation current.
-- * @AD7793_IX_1mA: Enable 1 milli-Ampere excitation current.
-- */
--enum ad7793_excitation_current {
--	AD7793_IX_DISABLED = 0,
--	AD7793_IX_10uA = 1,
--	AD7793_IX_210uA = 2,
--	AD7793_IX_1mA = 3,
--};
--
--/**
-- * struct ad7793_platform_data - AD7793 platform data
-- * @clock_src: Clock source selection
-- * @burnout_current: If set to true the 100nA burnout current is enabled.
-- * @boost_enable: Enable boost for the bias voltage generator.
-- * @buffered: If set to true configure the device for buffered input mode.
-- * @unipolar: If set to true sample in unipolar mode, if set to false sample in
-- *		bipolar mode.
-- * @refsel: Reference voltage selection
-- * @bias_voltage: Bias voltage selection
-- * @exitation_current: Excitation current selection
-- * @current_source_direction: Excitation current direction selection
-- */
--struct ad7793_platform_data {
--	enum ad7793_clock_source clock_src;
--	bool burnout_current;
--	bool boost_enable;
--	bool buffered;
--	bool unipolar;
--
--	enum ad7793_refsel refsel;
--	enum ad7793_bias_voltage bias_voltage;
--	enum ad7793_excitation_current exitation_current;
--	enum ad7793_current_source_direction current_source_direction;
--};
--
--#endif /* IIO_ADC_AD7793_H_ */
+This commit adds the BIMC, PCNOC, SNOC, and snoc_mm interconnect provider
+nodes to msm8937.dtsi, wires interconnect paths for the CPUs, MDSS, GPU,
+SDHC1/2, and BLSP1/2 peripherals, and populates opp-peak-kBps entries in
+the CPU and GPU OPP tables.
 
--- 
-2.56.1
+> diff --git a/arch/arm64/boot/dts/qcom/msm8937.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8937.dtsi
+> index 7de6447de48fe..8a4c060bd3a29 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8937.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8937.dtsi
 
+[ ... ]
+
+> @@ -38,6 +40,8 @@ cpu0: cpu@0 {
+>  			device_type =3D "cpu";
+>  			enable-method =3D "psci";
+>  			operating-points-v2 =3D <&cpu_opp_table_c0>;
+> +			interconnects =3D <&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
+> +					 &bimc SLV_EBI RPM_ACTIVE_TAG>;
+>  			next-level-cache =3D <&l2_0>;
+>  			#cooling-cells =3D <2>;
+
+[Severity: High]
+As reported by Konrad Dybcio on v1 [1], will CPU DDR bandwidth voting
+actually activate here when cpu0 through cpu7 have no clocks property?
+
+Neither msm8937.dtsi nor msm8937-xiaomi-land.dts defines clocks on the
+CPU nodes, so cpufreq_init() in drivers/cpufreq/cpufreq-dt.c fails
+clk_get(cpu_dev, NULL) with -ENOENT and never applies the opp-peak-kBps
+votes in cpu_opp_table_c0 and cpu_opp_table_c1.  Because register_cpu()
+does not set cpu->dev.fwnode, fw_devlink does not hold off bimc
+sync_state, and msm8937_bimc and msm8937_snoc leave keep_alive false.
+
+Once icc_sync_state() clears the INT_MAX boot handoff votes on
+msm8937-xiaomi-land.dts, bimc_clk and bus_1_clk drop to 0 kHz whenever
+I2C is idle, throttling DDR bandwidth to the RPM floor under CPU load.
+Separately, always-enabled scm calls devm_of_icc_get() in
+drivers/firmware/qcom/qcom_scm.c and still has no interconnects property.
+
+[ ... ]
+
+> @@ -659,6 +687,12 @@ rng@e3000 {
+>  			clock-names =3D "core";
+>  		};
+> =20
+> +		bimc: interconnect@400000 {
+> +			compatible =3D "qcom,msm8937-bimc";
+> +			reg =3D <0x00400000 0x5a000>;
+> +			#interconnect-cells =3D <2>;
+> +		};
+
+[Severity: Medium]
+Can reading /sys/kernel/debug/regmap/400000.interconnect/registers fault
+with a kernel oops on 4 KiB-page kernels?
+
+msm8937_bimc_regmap_config in drivers/interconnect/qcom/msm8937.c sets an
+inclusive max_register of 0x5A000, matching the exact 0x5a000 byte reg
+size here, and qnoc_probe() does not clamp max_register against
+resource_size(res) - reg_stride.  Since 0x5a000 is page-aligned,
+regmap_read_debugfs() issues a 32-bit read at offset 0x5a000 into the
+unmapped vmalloc guard page.
+
+The same off-by-four mismatch affects pcnoc (0x13080) and snoc (0x16080),
+reading 4 bytes past their declared DT reg windows.  Setting max_register
+to size - 4 in msm8937.c (or clamping it in qnoc_probe()) would prevent
+the out-of-bounds MMIO reads.
+
+[ ... ]
+
+> @@ -700,6 +734,23 @@ restart@4ab000 {
+>  			reg =3D <0x004ab000 0x4>;
+>  		};
+> =20
+> +		pcnoc: interconnect@500000 {
+> +			compatible =3D "qcom,msm8937-pcnoc";
+> +			reg =3D <0x00500000 0x13080>;
+> +			#interconnect-cells =3D <2>;
+> +		};
+> +
+> +		snoc: interconnect@580000 {
+> +			compatible =3D "qcom,msm8937-snoc";
+> +			reg =3D <0x00580000 0x16080>;
+> +			#interconnect-cells =3D <2>;
+> +
+> +			snoc_mm: interconnect-snoc {
+> +				compatible =3D "qcom,msm8937-snoc-mm";
+> +				#interconnect-cells =3D <2>;
+> +			};
+> +		};
+
+[Severity: High]
+Does enabling snoc_mm by default break simple-framebuffer display scanout
+on msm8937-xiaomi-land.dts once icc_sync_state() runs?
+
+That board leaves mdss disabled and uses chosen/framebuffer0
+(simple-framebuffer) for bootloader-configured MDP scanout over snoc_mm
+without holding an interconnect vote.  Because msm8937_snoc_mm drives
+bus_2_clk with keep_alive false and .sync_state =3D icc_sync_state,
+icc_sync_state() clears the boot handoff votes and qcom_icc_set() commits
+0 kHz for bus_2_clk while MDP is still fetching the framebuffer, causing
+display underflow, blanking, or a bus hang.
+
+[ ... ]
+
+> @@ -1292,6 +1349,10 @@ gpu: gpu@1c00000 {
+>  				      "alwayson";
+>  			operating-points-v2 =3D <&gpu_opp_table>;
+>  			power-domains =3D <&gcc OXILI_GX_GDSC>;
+> +			interconnects =3D <&bimc MAS_OXILI RPM_ALWAYS_TAG
+> +					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
+> +					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
+> +					 &pcnoc SLV_GPU_CFG RPM_ACTIVE_TAG>;
+> =20
+>  			iommus =3D <&adreno_smmu 0>;
+> =20
+> @@ -1305,36 +1366,42 @@ gpu_opp_table: opp-table {
+> =20
+>  				opp-19200000 {
+>  					opp-hz =3D /bits/ 64 <19200000>;
+> +					opp-peak-kBps =3D <0 0>;
+>  					opp-supported-hw =3D <0xff>;
+>  					required-opps =3D <&rpmpd_opp_min_svs>;
+>  				};
+
+[Severity: Medium]
+Does opp-peak-kBps =3D <0 0> on opp-19200000 drop both GPU interconnect
+votes to zero while the GPU is still active?
+
+opp-19200000 is a normal enabled OPP (not marked opp-suspend), and A5xx
+has no gpu_set_freq callback, so msm_devfreq_target() calls
+dev_pm_opp_set_rate() directly when devfreq scales down to 19.2 MHz.
+Because neither msm8937_bimc nor msm8937_snoc sets keep_alive, zeroing
+both paths lets SNOC active rate and BIMC sleep rate drop to 0 kHz while
+the GPU is powered on and a5xx_gpu_busy() polls GPU MMIO registers over
+MAS_APPS_PROC -> SLV_GPU_CFG every 50 ms.
+
+> =20
+>  				opp-216000000 {
+>  					opp-hz =3D /bits/ 64 <216000000>;
+> +					opp-peak-kBps =3D <2227200 100000>;
+>  					opp-supported-hw =3D <0xff>;
+>  					required-opps =3D <&rpmpd_opp_svs>;
+>  				};
+
+[Severity: Medium]
+On GPU suspend, does disable_clk() skip opp-19200000 and pin the
+2.23 GB/s BIMC vote from opp-216000000?
+
+a5xx_pm_suspend() -> msm_gpu_pm_suspend() -> disable_clk() calls
+dev_pm_opp_set_rate(&gpu->pdev->dev, 27000000).  In
+drivers/clk/qcom/gcc-msm8917.c, ftbl_gfx3d_clk_src_msm8937 rounds 27 MHz
+up to 50 MHz, so _find_freq_ceil() skips opp-19200000 (<0 0>) and selects
+opp-216000000 (<2227200 100000>).  Because MAS_OXILI -> SLV_EBI uses
+RPM_ALWAYS_TAG, this pins BIMC to 278.4 MHz in both active and sleep sets
+and PCNOC to 100000 kBps while the GPU is suspended.
+
+[ ... ]
+
+> @@ -1458,6 +1525,12 @@ sdhc_1: mmc@7824900 {
+>  			pinctrl-names =3D "default",
+>  					"sleep";
+>  			power-domains =3D <&rpmpd RPMPD_VDDCX>;
+> +			interconnects =3D <&pcnoc MAS_SDCC_1 RPM_ALWAYS_TAG
+> +					 &bimc SLV_EBI RPM_ALWAYS_TAG>,
+> +					<&bimc MAS_APPS_PROC RPM_ACTIVE_TAG
+> +					 &pcnoc SLV_SDCC_1 RPM_ACTIVE_TAG>;
+> +			interconnect-names =3D "sdhc-ddr",
+> +					     "cpu-sdhc";
+>  			mmc-hs200-1_8v;
+>  			mmc-hs400-1_8v;
+
+[Severity: High]
+Are the interconnects on sdhc_1 and sdhc_2 ever acquired or voted on
+without operating-points-v2 tables?
+
+sdhci_msm_probe() delegates interconnect handling to
+dev_pm_opp_of_find_icc_paths() and dev_pm_opp_set_rate().  When
+operating-points-v2 is absent, _bandwidth_supported() in drivers/opp/of.c
+returns 0 and skips acquiring the paths, and dev_pm_opp_set_rate() never
+calls _set_opp_bw().
+
+After icc_sync_state() clears boot floor votes on
+msm8937-xiaomi-land.dts, pcnoc drops to its 19.2 MHz keep_alive floor
+(capping 8-byte mas_sdcc_1 at 153.6 MB/s versus 400 MB/s eMMC HS400)
+while SNOC and BIMC receive zero vote during storage DMA.
+
+[ ... ]
+
+> @@ -1521,6 +1600,8 @@ blsp1_uart2: serial@78b0000 {
+>  			pinctrl-1 =3D <&blsp1_uart2_sleep>;
+>  			pinctrl-names =3D "default",
+>  					"sleep";
+> +			interconnects =3D <&pcnoc MAS_BLSP_1 RPM_ALWAYS_TAG
+> +					 &bimc SLV_EBI RPM_ALWAYS_TAG>;
+>  			status =3D "disabled";
+>  		};
+
+[Severity: Medium]
+Does blsp1_uart2 also need an operating-points-v2 table for its
+interconnects property to take effect?
+
+msm_serial_probe() in drivers/tty/serial/msm_serial.c manages
+interconnects only via devm_pm_opp_of_add_table() and
+dev_pm_opp_set_rate().  Without operating-points-v2, -ENODEV is ignored
+and _bandwidth_supported() returns 0, leaving UART BAM DMA transfers
+unvoted across PCNOC, SNOC, and BIMC after icc_sync_state() clears boot
+floor votes.
+
+[1] https://lore.kernel.org/r/83bbb216-8ce4-42d7-a700-e334f2931c8e@oss.qual=
+comm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-msm8937-in=
+terconnect-v3-1-ad2442f59496@proton.me?part=3D1
