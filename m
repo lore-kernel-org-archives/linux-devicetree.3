@@ -1,56 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412049;
-	b=rLtJevo42pOaEw9VBqctaVo10Ev3YL13BiTEB6c+yqWcpMMqAXJaEtZLNTTdBSwhm2H2
-	 G++6ZPxtGnw3X8Pt9ZeZePHcTycwdGfgrF8eL/DIj5q1DtX7ACSew/WUyKnDU4pIFrfDH
-	 h561Ejie93QoKcXRKp2ltfkM9mMHMhm59TRIyG6MK/45YOSRZl1b4+eoJpNVoTNZ2zJm9
-	 /V/2yBN65Hcxxa3ZVtPVKYb+TSkvsOD7GcGKxF4gFAAgGeRxjJSIOIO3FngTqPBv9REVf
-	 4WhFehpPqiWFAF/phFEi5sYmB6yBlGgG+8JyoNJoh9ebVK6W0jPiXbN/8lBEOK0OxBA==
+	t=1797412062;
+	b=vbTKkhGuJigOKMZiTpYgn1QQEqHLin81MOTf1DErPB98K23tEwGi7ljnnrqAnaKMVkui
+	 tydfHp6WVM6sp1xb/lWAv2aWO2C/bSoObUnOqJ7eIbu/UaJX5WiNwhDqJPwu9qu79eTHy
+	 REtP3Ez8V9iiAwtlic7J3q4DBPDtuJJAdbLR7bgVK++Uw2piUiJLPsIKUpJAw7mqWh31q
+	 h5Pbg0uTqAarw+XyAmNur9DzSp9durylrwSvbaktUMn/xoY9zra15KYxqiZ5QYmQXKLae
+	 +7sFJOmTssyJfXzxc9gUbuudcId/mn+lVCYUYFR5tw0SJ/4XrWbGcDq6r22xBk9Pj2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412049;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1CHt2EtHF+VjKgmCYZDXCSyHNLdL79cz+O6+Bnf8oKc=;
-	b=Q+B0OBXpLALYCSHfaKur2Qo3tagA0j7DGLEhqdYPHcZK3dxCenNh2XUIb0l3PFz2JMNC
-	 7h5feLxm75IdkxHQUK49apPjtlhQuWhp0W3XTzZET8lDow/CxTyauK9OmMW+mgP08UpbF
-	 roMar0lsV8TqzvOAURR+vpeJglP5u3OiV44XVcI6DbT2WOI4jvHDCslOyPDe3IqLvvxpm
-	 hAZ83gwKqPx5qeP63jnIT1gIJSNkj5lwwp9PS+6tCbdEVbCMfjv85FwLsyyNyCi2ZnoYS
-	 +urBTgfFyx22cF6ryozzbvwwXoN36evig+5hizr5svwEVOlmFNgYQ1yViG9wISZrGSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412062;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fAGcR9qjWk+nsJEsa8Dw96xNRaYzepJjMtOyYtVEXrs=;
+	b=eMQ+3BkyFatGGICIKqAr48IhJJpM3q/funIL0wtK5WGqyTjN3ngmlN2WNGYXzSrULU23
+	 bUi9fEdmkdK8+7eXa1B8rqu8X3j1CCVqf015RZRDjCD4cYngU2+GhPx8mPdWytXKiPRk2
+	 6l6Y+Fw8jb/QkQ3Cx/CxXNUVKRbDTk8x3a2+lU6+TEhuGFtzbzp2zn88MM1tVsVPwXGnw
+	 OtuGAltVWq6jHVpHp0LcZN+/5nGGpGJSkcWLI7jUAgI4NPl4EYSMsEMot9xx4o4BG1Ka2
+	 TymLmv6xTctXNIo1pWXLzoJIBvHdbWdaJ3riSCKiNCizn/ZXXk8xUr5I4K6SmZsLPtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MotoNZvC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYyv5qs3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AA2606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:07:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE20E606A31F;
+	Wed, 16 Dec 2026 09:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MotoNZvC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E2D1F00936;
-	Wed, 16 Dec 2026 09:07:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYyv5qs3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0C71F00936;
+	Wed, 16 Dec 2026 09:07:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412049;
-	bh=1CHt2EtHF+VjKgmCYZDXCSyHNLdL79cz+O6+Bnf8oKc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MotoNZvCNl26oTl9typW1tlJlZKcZ9tZG9zZgKAqYbkGkOjPbiqqTlJ3wmK8/Ml2V
-	 5/SY5H3rDbnsb6XfvZsmNeo+mSj0sPWBZTACsPbLKov8eXA2WKjL0bcZfgtNwlANm0
-	 T0aaUqVut6MHna7q/E7YSzpZ9Ijvba98Ur67vn6Fdg1MMjS2Oo6Jf7XAvUTGm2UcXV
-	 iUo222aO5fQz2meJ59RDFObpc0fkY7B0DYWz1Px2ZBHa71AnSeda1Js8QoAXwXOrBi
-	 bpMSARq+5AWAmAU1arynVcxzW3QXLZ1kU8yu9vZe1oRUSbNNr5SlhwACmvyyl1e2Zr
-	 x00Sl1tbMtWNA==
-Message-ID: <sashiko-outbox-272611@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arthur Saylor" <me@asailor.org>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <010001a27e0f390c-6c2dc9a7-4d95-4924-8070-9c7b5219e1f5-000000@email.amazonses.com>
-References: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
- <010001a27e0f390c-6c2dc9a7-4d95-4924-8070-9c7b5219e1f5-000000@email.amazonses.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797412062;
+	bh=fAGcR9qjWk+nsJEsa8Dw96xNRaYzepJjMtOyYtVEXrs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hYyv5qs3BXVbjKTyww7ovFzLGDYT7lv73sbf81dApnO6SuJCkbx0AMtw8GsLy2lp6
+	 oYC6jXCetvNfVEk6R/b767IVI5sECnlQYBoXl00vx8Lzvi0TuHhUUaKMIDn5MkGnsx
+	 lPJ1volX7rqg6wqmE6ClyIkElyvVJR45/MZ2zupfAd7YLgNjaPUAT2D2Z9MAbCMCOw
+	 it/wj4IAz5VWnW0dntBKKJ7wTdVjFcOtGp3/24ADYK9r0fQJEMqQHUm2Oz3zIFlDd1
+	 3yZoBF1XlvE2aI6QUxsM/gbDv0OyralZZeUJLR44hpdXc5QAvo7nVcn0Z1RHJauu9Z
+	 30dpa9/OX5I+w==
+Date: Wed, 16 Dec 2026 10:07:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
+	Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jordan Crouse <jordan@cosmicpenguin.net>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Taniya Das <taniya.das@oss.qualcomm.com>, Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
+ fallback
+Message-ID: <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
+ <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,62 +73,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:07:28 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: rockchip: sdmmc0 800ms delay causes 1.6s
-  mmc_power_up() stall
---
+On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
+> On 26-12-15 19:00:36, Akhil P Oommen wrote:
+> > From: Taniya Das <taniya.das@oss.qualcomm.com>
+> > 
+> > Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
+> > Kaanapali fallback compatible so the node is bound only by the
+> > Hawi-specific driver descriptor.
+> > 
+> > Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
+> > Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+> > Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+> 
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> 
 
-commit a0fcd9d011a7224d11b57d02f83cd37ce281e9b0
-Author: KCrO <2209352301@qq.com>
+Commimt msg is not sufficient to justify broken bisectability and users
+of the DTS (including CURRENT user, so the branch where this is going to
+be applied). Please do not accept such compatible renames with such poor
+explanations.
 
-arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Best regards,
+Krzysztof
 
-This patch adds the device tree for the RK3568-based NLnet XiGuaPi V3
-board and enables building its dtb in the Rockchip arm64 Makefile.
-
-Link: https://github.com/immortalwrt/immortalwrt/commit/edf9154f6d2436da3af=
-2d66606044c3ed8401639
-
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts b/arch/ar=
-m64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-> new file mode 100644
-> index 0000000000000..85a377a20383f
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3568-xiguapi-v3.dts
-
-[ ... ]
-
-> +&sdmmc0 {
-> +	bus-width =3D <4>;
-> +	cap-sd-highspeed;
-> +	cd-gpios =3D <&gpio0 RK_PA4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-> +	disable-wp;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd>;
-> +	post-power-on-delay-ms =3D <800>;
-> +	sd-uhs-sdr50;
-> +	vmmc-supply =3D <&vcc3v3_sd>;
-> +	vqmmc-supply =3D <&vccio_sd>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Does the board hardware actually require an 800 ms post-power-on-delay-ms
-on sdmmc0?
-
-mmc_of_parse() loads this value into host->ios.power_delay_ms, and
-mmc_power_up() sleeps for power_delay_ms twice.  Because dw_mmc does not
-set MMC_CAP2_NO_PRESCAN_POWERUP, dw_mci_probe() -> mmc_add_host() ->
-mmc_start_host() calls mmc_power_up() synchronously.
-
-This adds a 1.6 second stall to every boot even when the microSD slot is
-empty, as well as to every SD power cycle or resume.  If the vcc3v3_sd
-switch needs a ramp delay, setting startup-delay-us on regulator-vcc3v3-sd
-would apply once on off-to-on transitions instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/010001a27e0e3481-db=
-7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com?part=3D3
