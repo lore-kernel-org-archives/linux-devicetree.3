@@ -1,41 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418947;
-	b=TNKWkbsz8/S1DftyDqBEhbA+46EwFEiUpXOeykLxcknkDIKTbBGpgDlGrOSrG4qyTx5K
-	 Uh47wR0Z6e+BEutvF1wowSLIOhMt2IXWfOtHp5muYzKgofcjdS9GRYXpr54HNzSq8t0VQ
-	 258URkjaG+VEXroxCncxgtKThDvWXWlV0bxjetueVuLoKhahHn0k1gXQG0/eCVN599mpX
-	 1B//+uvBmspxK/n+j5FWQp+Xp4TtRMJfK2o0a1ifrGY20/VB0F2uvUsxz7em+97K4C89I
-	 RyPv3P+t4QxPrl0sed24QhO+OFP0GhA5t5v7TKJcL2AechgeuYzDS7X84Pp2a7UyVMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418947;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eHONZ1CNpZt+ouY1wsxi9454hxsA1FHu7oGyY4ctm04=;
-	b=jPzApvreOzSk4SfFhiJiEkD9BMeHj16Pcf0746hUez9NyeY3/SI3jFfl+BcskWNnRw9L
-	 d5EBVLN7+GY7jk/lN2p+pnsCY84LfXvf0sXp+6olkZuP/7ZZQAbw6qTAQcCHZAcRFLBbF
-	 bc1BWKnoRbC/8TvqlLG79/Q1cWwA6HLfUiTcK9V04cK/cU86trFLRvflZQvCvz+um8L7K
-	 IFVCJ7ys+xBEkdmBk0MK3F7GKSfm4qplS+Cn8VgZv5RTM+utG0yfNYgh8iWIZym+q9wrb
-	 buBE4qAQOIQ4Sc8rJvDg7P26mAqm0CZK3uLslWH1AspS3YZR0Pz/QrPWgSdgfza6SBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.2
-Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797419007;
+	b=Fm390YxLVInIIcL4z61oyXiJmDAbYIctHFWLDzgHRX274SVy4T70tQdzkRKOqe99xXiI
+	 0Kuv8ujR3csQBJnCs5wRmv56YmJhsM8CnMzle+fDO8PD0mGUQ2BwX1EMoRcs8AD5/A5ut
+	 p6550+rEYYey+KlcwSCKw1sEhunPdk8/hF6tG4qnYQDsgzJKtv6xpjCTa8eFhUZ7CsfvJ
+	 ZK3zdNb1dlQ9obQogJFLSEH3D1KuAhXN9dkXNYWUN5QbfLOht6b3ZB049MiRjXuVYiGho
+	 Rrj9xtlQwM1Bs+M7t6Po6FCTePkPVJvFtwq4H1TRzcnrDeQhY/R4XU3SOe2vXgqMqqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419007;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=BtTFlF87GzcKofHsgEScn8dvHOqG64RhW79qg1mztFM=;
+	b=uqOciB3UxxfPvI+gtc6xMW3/FQBh5raclIxKP+rzjNaVVWv6LTd+Lb+qadjZXKgwoeWi
+	 NFXBpszL6o3+QBEuoKTm4qiz3+depAcZciuhOcrDxf30r0rKExKLBAJalSoN2Dqv9DxH0
+	 mZcOZ0h3T62Fs+zOeSOsL56c54D/InesHgnCFGhlGXDn/EDvoTBp0Be0Xp8jHnHEAMnqC
+	 TpU8Ya1TCQmj8QGE4H7GcyrHEmroi4lQH/tavT9udLbmAyq0Ai7IWJGgnfmpCW5hGNnEM
+	 sdXCb1+L8GbEaXc1LLty7ZpT5HGaJQpWoV9sISO4Lcb2uuHbVBYLZ7AH1yum3hDmUwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=S2AFilyF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21F1606A32D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B21F1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00639145-0.00056044-0.993048;FP=16030475173746581106|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPNgfYK_1797418936;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPNgfYK_1797418936 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 19:02:17 +0800
-Message-ID: <2d089820-fce8-4a22-9970-1ed6f5380ded@motor-comm.com>
-Date: Wed, 16 Dec 2026 19:02:15 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67955606A31F;
+	Wed, 16 Dec 2026 11:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67955606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=S2AFilyF
+ARC-Seal: i=1; a=rsa-sha256; t=1797418959; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QJIIRAmg8zvjEZgbTNWgxf4dSbDog/sV4pWB3gWYZj76JHRNDFIm3C3vwRyFqXQqD8Y6DYuLoWbgmZnlpfc0Hi0fYkPhXepMMzLwBMMMAKV26UyRj5RHCXTglo+ldsOMlEZJ1Iclmt1KjQFbe5DmbaMh8Gr9j2XUlFhWburxeCY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797418959; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=BtTFlF87GzcKofHsgEScn8dvHOqG64RhW79qg1mztFM=; 
+	b=Fh+JhTOkoX9FJsUMKf0ReqpGcAbS3/pGRh2ZD+IhUNF+aBD0Z3QzDPygtjpg8RNf7isPimg2QAKzu8mlFdo8lsgw3g0pHG8qx2hWJP02AwyrrVVOxNmhSavFu85WU5hQ6PjsK4wUznAPeliUt9TYAYmKxRYKWeZRnkemsBxgJuA=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=S2AFilyFyEfWvTD+rYtpwjhY/EYJBOpAHvEJmNqgIkUD8HGNxi/ARZv6kAtuhoH+AEyvIB2n1FulAexEcjlG2M4XYT/0rpFz3Lo1U4wEjh3gM+dc5ASI6nm7elh+q1ylVbvrqrTcpFR7cXLGqFERMDmEiCFTGyvrcxoE2LdZVsA=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=BtTFlF87GzcKofHsgEScn8dvHOqG64RhW79qg1mztFM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797418957308726.8533179856855;
+	Wed, 16 Dec 2026 16:32:37 +0530 (IST)
+Date: Wed, 16 Dec 2026 11:02:28 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/2] scsi: ufs: qcom: Power down UFS during system
+ suspend on Camano
+Message-ID: <ayJvhU-g1FPIN7P-@inferno0230.in>
+References: <20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in>
+ <20261214-camano-ufs-v1-2-aed11c84f7ec@inferno0230.in>
+ <179741689972.18224.1713508800300043010.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,288 +76,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-7-kyle.switch@motor-comm.com>
- <sashiko-outbox-272329@kernel.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-272329@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179741689972.18224.1713508800300043010.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
 
+On Wed, Dec 16, 2026 at 11:28:19AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 07:38 +0000, Aditya Choudhury wrote:
+> > On Camano the UFS PHY GDSC is turned off on every system suspend and the
+> > PHY loses its register state, so exiting hibern8 on resume fails:
+> > 
+> > ufshcd-qcom 1d84000.ufshc: pwr ctrl cmd 0x18 with (MIBattribute 0x0, mode 0x0) failed, host upmcrs:0x5
+> > ufshcd-qcom 1d84000.ufshc: ufshcd_uic_hibern8_exit: hibern8 exit failed. ret = 5
+> > ufshcd-qcom 1d84000.ufshc: __ufshcd_wl_resume: hibern8 exit failed 5
+> > 
+> > Use the Milos driver data, which sets no_phy_retention, so the controller
+> > and device are powered down during system suspend and the link is brought
+> > up again on resume.
+> > 
+> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> > ---
+> >  drivers/ufs/host/ufs-qcom.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> > 
+> > diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> > index 6afb8498b8c2..5fa21c247b94 100644
+> > --- a/drivers/ufs/host/ufs-qcom.c
+> > +++ b/drivers/ufs/host/ufs-qcom.c
+> > @@ -3059,6 +3059,7 @@ static const struct ufs_qcom_drvdata ufs_qcom_sa8255p_drvdata = {
+> >  
+> >  static const struct of_device_id ufs_qcom_of_match[] __maybe_unused = {
+> >  	{ .compatible = "qcom,ufshc" },
+> > +	{ .compatible = "qcom,camano-ufshc", .data = &ufs_qcom_milos_drvdata },
+> 
+> Heh, wait, your binding said it is not compatible with Milos. Confusing.
+> Please write appropriate commit msgs for bindings patches explaining why
+> something is or is not compatible. Writing bindings is very explicit
+> about this.
+> 
 
-On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
-> issues to consider:
-> - [High] net: dsa: yt922x_dsa_port_change_mtu() rejects standard and
->    raised MTUs
-> - [Medium] net: dsa: yt922x_dsa_port_change_mtu() clobbers global MTU
->    registers
-> - [Medium] net: dsa: yt922x_port_up() unconditionally enables FC_AN and
->    LINK_AN
-> - [Medium] net: dsa: yt922x_port_up()/down() trigger W1C FORCE_OP via
->    RMW
-> - [Medium] net: dsa: motorcomm: yt922x_pcs_get_state() ignores USXGMII
->    an_complete
-> - [Low] net: dsa: yt922x_dsa_teardown() unregisters unregistered devlink
->    resources
-> - [Low] net: dsa: motorcomm: commit message contradicts diff ops and PCS
->    modes
-> - [Low] net: dsa: motorcomm: missing reg_lock unlock on error in
->    yt922x_pcs_config()
-> --
->
-> commit a0b8450e03332149e6d559f962528bc0670169ac
-> Author: Kyle Switch <kyle.switch@motor-comm.com>
->
-> net: dsa: motorcomm: Add support for Motorcomm YT922x
->
-> This commit adds DSA switch and PCS support for the Motorcomm YT9224
-> switch to the motorcomm driver, along with shared speed and chip
-> detection updates.
->
->> New functionality:
->> - Add four dsa_switch_ops for the YT9224.
->> - Implement a full phylink_mac_ops set (mac_config, mac_link_up,
->>    mac_link_down, mac_select_pcs).
->> - Add a new PCS driver in pcs-922x.c supporting SGMII, 1000BASE-X,
->>    2500BASE-X and USXGMII.
-> [Severity: Low]
-> Does the commit message match the diff here?  yt922x_dsa_switch_ops
-> populates seven callbacks rather than four (also adding .port_max_mtu,
-> .port_change_mtu, and .teardown), and both pcs-922x.c and chip.c also
-> implement PHY_INTERFACE_MODE_100BASEX.
->
-next patch will update the commit message.
->> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
->> index 5a811b53ad0a1..c4f928748cda1 100644
->> --- a/drivers/net/dsa/motorcomm/chip.c
->> +++ b/drivers/net/dsa/motorcomm/chip.c
-> [ ... ]
->
->> @@ -2692,6 +2711,539 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
->>   	.setup			= yt921x_dsa_setup,
->>   };
->>   
->> +static int yt922x_port_down(struct yt921x_priv *priv, int port)
->> +{
->> +	u32 mask;
->> +	int res;
->> +
->> +	/* mac force down */
->> +	mask = YT922X_PORT_LINK | YT922X_PORT_RX_MAC_EN |
->> +	YT922X_PORT_TX_MAC_EN | YT922X_PORT_LINK_AN;
->> +	res = yt921x_reg_clear_bits(priv, YT922X_PORTn_CTRL(port), mask);
->> +	if (res)
->> +		return res;
->> +	/*
->> +	 * Need force op to make soft configuration effective
->> +	 * FORCE_OP is write-1-to-clear (W1C)
->> +	 */
->> +	mask = YT922X_PORT_FORCE_OP;
->> +	res = yt921x_reg_set_bits(priv, YT922X_PORTn_CTRL(port), mask);
->> +	if (res)
->> +		return res;
->> +
->> +	return 0;
->> +}
-> [Severity: Medium]
-> Can yt921x_reg_set_bits() skip the write to YT922X_PORT_FORCE_OP here and
-> in yt922x_port_up()?
->
-> yt921x_reg_set_bits() calls yt921x_reg_update_bits(), which reads the
-> register and skips yt921x_reg_write() when the value is unchanged.  If
-> this W1C bit reads back as 1, the strobe write is elided and the port
-> configuration will not take effect; the preceding RMW also omits
-> YT922X_PORT_FORCE_OP from its mask, so a read-back 1 would be written
-> back prematurely during the config update.  Issuing an explicit
-> yt921x_reg_write() avoids RMW write elision.
->
-> [ ... ]
- From my perspective, there's no problem — this bit is self-clearing to 0.
->> +	/*
->> +	 * Self-negotiation: the LINK/AN bits in ctrl are set based to inband.
->> +	 * Forced mode: set LINK, keep the AN bit at 0 and clear it via the mask
->> +	 */
->> +	if (pp->serdes && pp->inband) {
->> +		ctrl |= YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN;
->> +	} else {
->> +		ctrl |= YT922X_PORT_LINK;
->> +		mask |= YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN;
->> +	}
-> [Severity: Medium]
-> As reported by Jakub Kicinski on v17 [1], should YT922X_PORT_FC_AN and
-> YT922X_PORT_LINK_AN depend on more than pp->inband?
->
-> yt922x_pcs_config() sets pp->inband from neg_mode &
-> PHYLINK_PCS_NEG_INBAND, which is true for both
-> PHYLINK_PCS_NEG_INBAND_ENABLED and PHYLINK_PCS_NEG_INBAND_DISABLED, and
-> ignores permit_pause_to_mac.  Enabling FC_AN unconditionally overrides
-> manual pause settings (ethtool -A) and breaks SGMII/USXGMII pause
-> resolution; for PHYLINK_PCS_NEG_INBAND_DISABLED, BMCR_ANENABLE is cleared
-> while FC_AN and LINK_AN are still enabled and YT922X_PORT_LINK is
-> omitted.  In pcs-921x.c, yt921x_serdes_config() gates pause
-> autonegotiation on neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED,
-> permit_pause_to_mac, and interface != PHY_INTERFACE_MODE_SGMII.
->
-> [ ... ]
->
-will fix in next patch.
->> +static int yt922x_dsa_port_change_mtu(struct dsa_switch *ds, int port,
->> +				      int new_mtu)
->> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +	struct dsa_port *dp = dsa_to_port(ds, port);
->> +	int frame_size;
->> +	int index = 0;
->> +	int data = 0;
->> +	int res;
->> +
->> +	frame_size = new_mtu + ETH_HLEN + ETH_FCS_LEN;
->> +	if (dsa_port_is_cpu(dp))
->> +		frame_size += YT921X_TAG_LEN;
->> +
->> +	/*
->> +	 * The final frame_size only supports multiples of 1024,
->> +	 * and larger than 2048.
->> +	 */
->> +	if ((frame_size % 1024) != 0 || frame_size < 2048)
->> +		return -EINVAL;
-> [Severity: High]
-> Does this alignment check break default 1500-byte MTU setup and prevent
-> every MTU increase from succeeding?
->
-> During probe, dsa_user_create() calls dsa_user_change_mtu() with
-> ETH_DATA_LEN (1500), which passes frame_size 1526 on the CPU port and
-> fails with -EINVAL; DSA then rolls the conduit MTU back to 1500, dropping
-> full-size tagged frames.  At runtime, dsa_user_change_mtu() calls
-> port_change_mtu() with the same new_mtu on both the CPU port
-> (new_mtu + 26) and the user port (new_mtu + 18), which differ by 8 and
-> can never both be multiples of 1024, so no MTU increase (including
-> port_max_mtu = 9190) can succeed.  Rounding frame_size up to at least
-> 2048 and to a 1024-byte multiple for the XGMAC watchdog register would
-> allow valid MTUs to work.
->
->> +	mutex_lock(&priv->reg_lock);
->> +	res = yt921x_reg_update_bits(priv,
->> +				     YT922X_JUMBO_CTRL_REG,
->> +				     YT922X_JUMBO_SIZE_M,
->> +				     YT922X_JUMBO_SIZE(frame_size));
->> +	if (res)
->> +		goto out;
->> +
->> +	if (port == YT922X_SDS0 || port == YT922X_SDS1) {
->> +		if (port == YT922X_SDS1)
->> +			index = 1;
->> +
->> +		/* bit4: means the configuration has taken effect */
->> +		data = ((frame_size / 1024) - 2) | (1 << 4);
->> +		res = yt921x_reg_update_bits(priv,
->> +					     YT922X_XGMAC_WATCHDOG_REG(index),
->> +					     YT922X_XGMAC_WDOG_M,
->> +					     YT922X_XGMAC_WDOG(data));
->> +	} else {
->> +		res = yt921x_reg_update_bits(priv,
->> +					     YT922X_GAC_GLOBAL_REG,
->> +					     YT922X_GMAC_GLOBAL_M,
->> +					     YT922X_GMAC_GLOBAL(frame_size));
->> +	}
-> [Severity: Medium]
-> Can a per-port MTU change clobber the global frame-size registers for
-> other ports?
->
-> dsa_user_change_mtu() calls port_change_mtu() for the CPU port first
-> (including the 8-byte tag) and then for the user port (without the tag),
-> so the user-port call immediately overwrites YT922X_JUMBO_CTRL_REG (and
-> YT922X_GAC_GLOBAL_REG if the CPU port is a GMAC port) with a smaller
-> frame_size, and lowering any port's MTU shrinks the limit for higher-MTU
-> ports.  Tracking per-port frame sizes and programming the global
-> registers with the maximum across ports would avoid silent packet drops.
->
-> [ ... ]
+Yeah, my bad. It's compatible with Milos, I'll send a v2 
+using qcom,milos-ufshc as the fallback and say so in the 
+binding commit and drop this patch.
 
-I completely agree with your opinion. The next version will fix this issue:
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
 
-it will not use multiples of 1K as the check submission,
+Best regards,
+Aditya Choudhury
 
-it will also support non-integer-multiple inputs, and it will adopt the
-
-CPU port's default maximum MTU, supporting MTU configuration only
-
-for user and DSA ports.
-
->> +static void yt922x_dsa_teardown(struct dsa_switch *ds)
->> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +
->> +	dsa_devlink_resources_unregister(ds);
->> +
->> +	if (priv->mbus_int)
->> +		yt921x_mbus_int_cleanup(priv);
->> +}
-> [Severity: Low]
-> Is dsa_devlink_resources_unregister() needed here?  yt922x_dsa_setup()
-> never registers any devlink resources, so this teardown call is unpaired.
-okay,will remove unuse code.
->
->> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motorcomm/pcs-922x.c
->> new file mode 100644
->> index 0000000000000..74994fd02ec70
->> --- /dev/null
->> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
->> @@ -0,0 +1,304 @@
-> [ ... ]
->
->> +	case PHY_INTERFACE_MODE_USXGMII:
->> +		res = yt921x_intif_read(priv, addr, YT922X_PCS_LINK_CTRL,
->> +					&link_ctrl);
->> +		if (res)
->> +			goto err;
->> +		state->link = FIELD_GET(YT922X_PCS_LINK_STATUS, link_ctrl);
->> +		state->an_complete = FIELD_GET(YT922X_PCS_AN_COMPLETE,
->> +					       link_ctrl);
->> +		res = yt921x_intif_read(priv, addr, MII_LPA, &lp);
->> +		if (res)
->> +			goto err;
->> +		if (state->link)
->> +			phylink_decode_usxgmii_word(state, lp);
->> +		break;
-> [Severity: Medium]
-> Can yt922x_pcs_get_state() report a USXGMII link up at 10 Mbps
-> half-duplex before in-band autonegotiation finishes?
->
-> phylink_decode_usxgmii_word() does not check MDIO_USXGMII_LINK and
-> decodes a zero MII_LPA word as SPEED_10 and DUPLEX_HALF while leaving
-> state->link set.  If YT922X_PCS_LINK_STATUS is polled high while
-> YT922X_PCS_AN_COMPLETE is still 0, phylink_resolve() brings the link up
-> immediately and will not re-invoke phylink_link_up() once state->link
-> stays true, leaving the MAC stuck at 10 Mbps half-duplex.
->
-> [ ... ]
-The next version will add a check for auto negotiation completion.
->
->> +	mutex_lock(&priv->reg_lock);
-> [ ... ]
->
->> +	addr = yt922x_sds_phyaddr_get
->> +		(priv, port, YT922X_PHY_REG_TYPE_MII);
->> +	if (addr < 0)
->> +		return addr;
-> [Severity: Low]
-> Does this error return leave priv->reg_lock held?
->
-> Although currently unreachable because the earlier
-> yt922x_sds_phyaddr_get() checks the same serdes_mask before locking,
-> returning directly here bypasses mutex_unlock(&priv->reg_lock) and
-> creates a latent deadlock if yt922x_sds_phyaddr_get() later validates
-> reg_type.  Setting res = addr and jumping to err (or resolving the MII
-> address before locking) keeps the lock balanced.
-will fix in next patch.
->
-> [1] https://lore.kernel.org/r/20261110232653.2437215-1-kuba@kernel.org
->
