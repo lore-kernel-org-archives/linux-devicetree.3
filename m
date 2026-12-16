@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408732;
-	b=zBiqae76IgrlxTCRimRnYf7Rz9VWiKqItajnrk4GnRXDnhohHMveADbucpC0VQueqPBI
-	 0teq7jXuMRpBuG3qIvRkOUp1qdf0w3zGKZeVDQVKoCjbO56PsWdxffOhY3a4BEEXZyCnx
-	 439UdqPdIH1eh7/Fc7gtNEA1bzpSHKpOM3l+Gw9nbY+5Mq1pzJm4SKpySOR/fQhcFMm7g
-	 FRc1SUcq+Sx+WMROvWQAkeN6nXlrTssiRXjOvoA8S4ID8SqQNIfGLSt7B89NkOl94yydy
-	 wfNuXW9CAWL2kiLkgrLzm9d4uXyaEBkUzSPfTgRKb1vDh32zcU7yTC2wYCKGOwPv5fg==
+	t=1797408805;
+	b=n75b0/mdRgn95aVNT8/Fu7DBPNdnNM+sI6Q3zj3TJLpwoKWa3Q0OaU9LIiXNVbGCd0TF
+	 aKGcGrUtxImzdksxe6RbqnHd8OleuL+Z5yN47Pitf54rdeqMVYt2RpCzxpeRCmX2pQRjy
+	 kK8luPRzOJSdVRhadoiNuKpW6acHryY/ljHRLQbdnBNxE7CkXnTu5nambEHxxMk4G9Mao
+	 GWKOLc0uMB4IXUFySJoqTVW131HuPsJURbelGsyJbLLqwjVpevUsy/MdSudS2+QkcYkpv
+	 CYrIwThd41XEMVHSUCg39fSXIR2JZNjiof7n+lh2Sivqle15kVvdatfgyS+PDyEpJPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408732;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nVVLRREHrtbwsUjzbxmcE8oQA/JuY3lqXwZKWSWz1qw=;
-	b=z0H9Mu1Ftr6idXzCL9Vlhm0/3HdR7bNA9P7ONknv9ZQibbGdjR1CBtwum9YoiGJBy0zs
-	 C+HqDqDMZAE5Bp2vA4tKNibNbpk60CTyrtRvB92G3IO8bowzF2C3uwJRBiylX+Pmk7Dl0
-	 XGcGyt0hcwPOgyZ9JXv1rDuCYseH8LiLgR/U8TbW3X9zpZEFZ2xBcFVdO/OHZ/iuwksVT
-	 Skss+Q9o6Fa5GBaOtKL3FJe56tsv9qIIXZaRMIf7VJ//xzzTKVKJ1Q2zXDp1jU9MQdoNO
-	 5AVSUMlnGiWZITLbgN6wH40aXBu2Pkt7q3CJxIHe444erq/8bccLV5ZmKLeXfnIuavg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408805;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WtMdZOrgyqR67JfLcMBh1PbvIX3NhoaVyPkKAEx9b5s=;
+	b=5maFyVQ66/eJg5orDnX5A42qWnIilrh36aCzc9gFuBYDbwABYOQKlcHaiOnN+TlVpzbH
+	 DSq9v9e6L3nLECSsKb90iW7AL/2t+p+qx9GaXz4GLWgjqs4Ro8d9WNCvXcAtt32kocSri
+	 ASMtv8zT8hRIsgrg63vF1xwxGjOdyNeU6+PfnQc0SCekaLWjBKgQP3ugvgWJpIIjkP18b
+	 EGCNZLQOFj5EFZLSE6a4B7NEMvDiuAQqTqkQyunKLns8OyovXyVIq+radn0pj1W1mXPEF
+	 e4Mb5N6+O6iBCb4eV6X3IIDnqC99QzqyJIj64VChA3My5+vAB/MgQ3K2FMkVZeI5cLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeLgGrV4;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcupoaBi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8891560A2607
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8891560A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E7F606A31F;
+	Wed, 16 Dec 2026 08:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeLgGrV4
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so998967f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:12:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797408731; x=1798013531; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nVVLRREHrtbwsUjzbxmcE8oQA/JuY3lqXwZKWSWz1qw=;
-        b=MeLgGrV44Ww2RhikvxxRUxBmOb9qlK16aCYBX2/nOjUkOCkev1qoLQDCmlb8duWbI/
-         xffsfumgLv94INROFLM5S9ASIw31jMNfEs48l+WAmZG6mRIEBh7MLbo5bs4vmVSfzolD
-         BqQciUsrRJ2zGsHJUVg84+6cjvKmlMJpC5QoA5WSafC6fa8uQzGnJjVjqvWyWAQ3q52l
-         FPl0yflQRxQ7CwC2galF6HLeuq8OcR/zei7je38QLTnf52brjXs2b8RX2AobZ8Hzeh4S
-         EU0EwkFIttKQrmzrDvKnemNOTLAtY+HEJpKDLxhiPOiRiymaygaWA1hemkpoI3Zf6sl2
-         KqPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408731; x=1798013531;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nVVLRREHrtbwsUjzbxmcE8oQA/JuY3lqXwZKWSWz1qw=;
-        b=moHIbpwCIIIz3hvEmYOag1AL62XQuan/j6ANOAD26aUB+ouFJoENrL9PGL2BkS1kwm
-         dkLTWcjvF5K6iv5RiMFFg9+img1W27ivhVURv38CTlXkUGRQd5l+q0WPAFiHel2/oxKs
-         VswwNW5Ndi1tYp34Ix8XON1nxSSjSzwAMgigfGl1Q7rKrGjqo3Vhb7r9IeFf1u/aqbED
-         rhUxL/driPOni40jNYMYzPPw11i8m5GDctNZU/z/nM6Sp1jesQg2gtq1dIrtoZD/CM6H
-         78NEx//2yEjRo6HXyog4QffKfZCFoobITZ3uW/D6hPRewdUzigMydL4WJeSRRkFJPvXd
-         jVBg==
-X-Forwarded-Encrypted: i=1; AL+hErGlsBzGMhiTWnl64KgvMNKpSkZCU0FLpi4Pifl0WrQf/yQtYi2Dv3oLcP+rO7SjWT3rExg16Wf7nYMM@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXqiuZQ/vy/h9GmxV1N6e3jugYPsXvVc060hSizCtEBmpY1TzN
-	HkQ/tawpw6D+F71Bggo3ue8Yu6sjPe3IFaFprZ8i/MP2FJIvV+7Ak4/K
-X-Gm-Gg: AZFdTZfoiCFP4Vr+L+FGBN+toXQvD6xTsHP0BFj6pYBu8N+ik8yVRYnaWX3tFGpOPP2
-	6SXLOXs9rKPzSyJg70NnYQvbUaIBEvPIFcWzwYYZ2InPCADT2Wm7HWBTa40maiUf5xRYxKz6KR/
-	FjRidZt2yNPNTJKXulcrEu7vD6h8a4gZdv9i7MJGmBDqbb39JMR/N5VPArQqTGKAWwL307DFBMC
-	niMO8yRe6gBt3iSL6HhV/Cgw4TbkhUtHMTdiM+AMDABdJkhwN6QkEOHYVoIzBDwtiRRsyfswJ92
-	jQ+VPUnDflL3YVy8RsutsA8485Zb2vihQ5WxHl0HssOi7fVP/haq5QW0wSaxFv1ASwj3HY+ktnQ
-	B06LSst4y9p+nmplMiq+mwAMv3CKIL/Rfs0PdPJfrz+0U4ry1mpYmRJEc1cUDZbxshxy+PUlkND
-	W+gbTcBTgapWB1d03vQC9IA6HS+Wg7Dx+ft6Ee536oScMA/SffeuEkLrAE3AQunwlDAfs3AqE1A
-	x5+g2Al5L7m3OF1jxN2M5m+h0kVqJGaR+l3w533+lQ2nPG3+r48g11o9BUlCFZLbfr3yHZwWCbF
-	3gc4f3XScAZqQb8h9udS3ubxtuocfTK0/BLtmPQzPMrRCPxR5U8faiZetboQXg+x1GP2deP3Ecb
-	Aa6eDaniw6nfsul9d71mW
-X-Received: by 2002:a05:6000:2310:b0:4e4:b28e:f16e with SMTP id ffacd0b85a97d-4ea5cad0f2cmr3711210f8f.43.1797408730963;
-        Wed, 16 Dec 2026 00:12:10 -0800 (PST)
-Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6f9bsm3783207f8f.54.2026.12.16.00.12.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:12:10 -0800 (PST)
-From: MidG971 <midgy971@gmail.com>
-To: chaoyi.chen@rock-chips.com
-Cc: Midgy BALON <midgy971@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	tomeu@tomeuvizoso.net,
-	heiko@sntech.de,
-	ogabbay@kernel.org,
-	joro@8bytes.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	xxm@rock-chips.com,
-	gahing@gahingwoo.com
-Subject: Re: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC v5)
-Date: Wed, 16 Dec 2026 09:12:10 +0100
-Message-Id: <20261216081210.2333416-1-midgy971@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
-References: <20261215104332.1959585-1-midgy971@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcupoaBi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7D91F00936;
+	Wed, 16 Dec 2026 08:13:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797408804;
+	bh=WtMdZOrgyqR67JfLcMBh1PbvIX3NhoaVyPkKAEx9b5s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JcupoaBiMuyalg0dhYXnOeFqA0SHiDqZdZr3dIAo/NhnKrMxuY40oPKuI8chrCmof
+	 KwDnccIdtLDszaTcFGiFnz/JlVMBlt88nUI6MbGPpkkQiFsb1mIoePueB6bRZwLU+L
+	 2uw+zvmV1U53BGyWho/VEI8Zk6qJf6rQXXEroVrpIEhNmsk2TZo4uUjwOwJXI5rjMH
+	 mRVFvnrCZSX0ZXu+hLED2WiqT1/O8neTb2Nq/wReoAuNRd71/X2sIoWbG765Fel0fI
+	 rKnjUeHzo04hrtRzHL7ENiy6HKv420NCy1KMujh//CQmyMklF/2uGsF7Q/QEpnIJ9S
+	 hdSGOzvkKeRPQ==
+Message-ID: <sashiko-outbox-272462@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] hwmon: (ds1621) convert to hwmon info API and
+ regmap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Tianzhong" <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -111,46 +61,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 08:13:24 +0000
 
-From: Midgy BALON <midgy971@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] hwmon: (ds1621) missing select REGMAP in Kconfig breaks
+  !CONFIG_REGMAP builds
+- [Medium] hwmon: (ds1621) ds1621_clear_alarms() can clear newly latched
+  unreported alarm
+- [Low] hwmon: (ds1621) commit message falsely claims baseline used a
+  fixed delay
+- [Low] hwmon: (ds1621) patch mixes API conversion with unrelated bug
+  fixes
+--
 
-Hi Chaoyi,
+commit 79a5f1f7603e4fb4087fc29140ffa6bf78d09d70
+Author: Miao Tianzhong <3514767322@qq.com>
 
-Thanks for the review -- v6 (sent separately, [PATCH 00/13] ... (RFC v6))
-addresses all of it:
+hwmon: (ds1621) convert to hwmon info API and regmap
 
-- Cover: subject lines are rejoined (they were split by format-patch line
-  wrapping), and the series is now ordered by subsystem (dt-bindings, dts,
-  accel driver, iommu) so each maintainer can pick theirs; happy to split
-  into separate series if you prefer.
+This commit converts the ds1621 driver to regmap and
+devm_hwmon_device_register_with_info(), replacing its private cache, mutex,
+and custom sysfs attributes.  It also propagates I2C errors, polls the NVB
+bit after nonvolatile writes, and adjusts how alarm flags are cleared.
 
-- 03/15 (RK3568 SoC support): you're right that the noc_init callback was
-  only adjusting the frequency.  v6 drops the probe-time rate change
-  entirely -- the compute clock is left to the DT assigned-clocks
-  (200 MHz) and later devfreq; the NPU runs jobs correctly at that rate
-  with the power domain doing power-up and NoC de-idle.
+> The conversion also fixes a few things. Alarm flags are read from the
+> chip before they are cleared, and only the reported flag is cleared once
+> the temperature is back within range. I2C errors are returned to the
 
-- 04/15 (reset before detach): comment shortened, and your Reviewed-by is
-  added as offered.
+[Severity: Low]
+Should the bug fixes and behavioral changes be split out from the regmap
+and hwmon info API conversion?
 
-- 05/15 (keep domain attached across jobs): attached_domain is now
-  cleared to NULL in the error path (right after iommu_detach_group), and
-  the long comments are trimmed.  v6 also caches a refcounted
-  struct rocket_vm * instead of the raw iommu_domain *, so closing the
-  DRM fd can no longer free the domain while it is attached (that was the
-  postclose WARN_ON in rk_iommu_domain_free).
+Documentation/hwmon/submitting-patches.rst asks not to mix bug fixes,
+cleanup, and functional changes in a single patch.  Separating the signed
+alarm comparison fix, alarm-clearing changes, I2C error propagation, and
+NVB polling from the API conversion makes review, bisection, and
+backporting easier.
 
-- 14/15 (iommu): per Simon's hint, the DTE being 32-bit only constrains the
-  page-table location, not the PA in the PTEs.  v6 therefore keeps the
-  40-bit DMA mask and only adds GFP_DMA32 to the table allocations for
-  "rockchip,rk3568-iommu" nodes.  (The NPU's AXI master is separately
-  32-bit, so GEM buffers are still kept below 4 GiB by the rocket driver
-  patch.)
+> caller, and writes to the nonvolatile registers poll the NVB bit instead
+> of using a fixed delay; the DS1721 has no NVB bit and is skipped.
 
-Tested on ROCK 3B (RK3568, 8 GiB) with v6: conv2d-cal int8 maxdiff=1,
-MobileNetV1 int8 top1 match, 99.2% exact, ~129 ms NPU vs ~156 ms CPU,
-no faults, no WARN on fd close.
+[Severity: Low]
+Is "instead of using a fixed delay" accurate?  The baseline driver does not
+wait or delay after writing nonvolatile registers, so NVB polling is newly
+added rather than replacing a fixed delay.
 
-Best,
-Midgy
+> diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
+> index 9c4590efee7a7..a13b3e0acff19 100644
+> --- a/drivers/hwmon/ds1621.c
+> +++ b/drivers/hwmon/ds1621.c
+
+[ ... ]
+
+> @@ -153,216 +226,311 @@ static void ds1621_init_client(struct ds1621_data=
+ *data,
+
+[ ... ]
+
+> +static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int co=
+nf,
+> +			       unsigned int mask)
+>  {
+
+[ ... ]
+
+> +	new_conf =3D conf;
+> +	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
+> +		new_conf &=3D ~DS1621_ALARM_TEMP_LOW;
+> +	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
+> +		new_conf &=3D ~DS1621_ALARM_TEMP_HIGH;
+> +	if (new_conf =3D=3D conf)
+> +		return 0;
+> +
+> +	err =3D regmap_update_bits(data->regmap, DS1621_REG_CONF, mask,
+> +				 new_conf & mask);
+
+[Severity: Medium]
+Can this regmap_update_bits() call silently clear a newly latched alarm
+before userspace ever sees it?
+
+When userspace reads hwmon_chip_alarms, ds1621_read_alarms() passes both
+DS1621_ALARM_TEMP_HIGH and DS1621_ALARM_TEMP_LOW in mask even if only one
+bit was set in conf.  If only the high alarm was set and has returned
+within range, new_conf & mask is 0.  Because DS1621_REG_CONF is volatile,
+regmap_update_bits() re-reads the hardware register and clears both bits
+in mask, wiping out a low alarm latched by the chip after the initial read.
+
+Clearing only the bit(s) that changed, such as with
+regmap_clear_bits(data->regmap, DS1621_REG_CONF, conf ^ new_conf), avoids
+touching the other alarm flag.
+
+[ ... ]
+
+>  static int ds1621_probe(struct i2c_client *client)
+>  {
+
+[ ... ]
+
+> +	data->regmap =3D devm_regmap_init(dev, &ds1621_regmap_bus, client,
+> +					&ds1621_regmap_config);
+
+[Severity: Medium]
+Does SENSORS_DS1621 in drivers/hwmon/Kconfig need select REGMAP?
+
+When CONFIG_REGMAP is disabled, struct regmap_bus, struct regmap_config,
+REGCACHE_MAPLE, and devm_regmap_init() are not declared in
+include/linux/regmap.h, so building ds1621.c fails.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-ds1621-v1-=
+v2-0-1d1a96cfb392@qq.com?part=3D2
