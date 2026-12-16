@@ -1,71 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452739;
-	b=rgzbYYFiGncAHjXiOPvaJlaDoEEQMIKXcbc9abmfGIz6ZvkcLPVmxYV4tRsrWXuUWsJN
-	 NzoH9po+t8Vw3oa/ZrvgJ9skWdiHM7wLK/JudyFfWOE52dEs+LLJCmSleHO/wbh0Irm1f
-	 V1L48sz+lnbANMwDO2zuAPZCfzNwSblD8ouLZ294dxkZlvnOgPC0/J9rMAWHTqFCDaMeS
-	 an5jHQEVbVkTIYQWqeA8bZPYMimGBnv3CF1u0yW5xUoFYZWNGEudhpBiLLw3SFbWbbD0C
-	 3obqQKJ5ptubt6XKL9fIKWwGDTFUy5+krABm2Ro4NEVLS73mxoczkqrN7Ej7UA70H+A==
+	t=1797453075;
+	b=PzgLFchm6MOEHjdAJd7fNC/mQ9vk+5A9bf1FwGgKVuNQDxEMcpb2dfSp+QipGS8OhmiW
+	 rd2lFkIJ4xfR2S5uwKK+oobM2pYEkSe4+K5GjtYeIkDV4eIeloyzeljmdv2GTHLthhxYg
+	 /lJjKQtv18orWN6i+OMXiyzt27BDcK+QeoFvPAYTD036jhgS2lQdeOxDdB115kzFmI1FN
+	 IYTQMDMxODch9LNqmkoWe2PDR00r1SoKxzEuZPMudRsxFtFA2UrT8vFi566aVv/uTyMLh
+	 0ehhn9V5mW30sVKjr4EJJHvmubuT6GGMmQweJgODdaBHgtRoc8pEAuFqhffDc+wL8Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452739;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=;
-	b=O4+LUu3vWBdGeosAWanbkOQ/pDpeRKx0vFengl1rELL1dTxXhZYKRespfv8kaNGzFqpn
-	 AsHhJT5H/ijC3yjFp+CCzkTcCd+ncKN0GkXK2gJZudkgBAyoRzbpZI4neko023X0am3km
-	 lsMai2lULwscuI16lE8c93RYCEQWNGSmCR99PGHkWYOMJNdh+m3HsBlhVKtaMJN4ZjIAR
-	 0dgjTyoAHXrvGT0WyAMGAMEnaiwea8+NTLM+dBLenCLYbM3wDfBLgzzV5iZvhyFk5r3F1
-	 B+xpxwHv6kzoDUS+xIqsrjHj3Kzf5B8bOa1a7fwZfrfdVvBKrg+ZZ06ud+Fh294njXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453075;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+y+rWj/T1MHwbByYopJLPWN/sYVdML/1Oj6Cgp0xAjY=;
+	b=S5U/pGMnwIQ09sBEYHfgNq+pmV3BXg6Mt4Z8U/TlgQnS1uMrtIVniPr7cp9+WTkhQVrr
+	 cFdNq3AGCcR8aVK6jIj/tfLPOGcG8BLfmn03yC+puStPEa0n5rhfjveCTU3mShuAjOGDQ
+	 PV0yc9uk+746Y1HtE+iBmwtTifHhvZ5L06BEtu6UfCNhyrYTVlWIg1Bs45tWdBKeNyRsP
+	 nf28DpscNY4TCU2eRuBk1SFMgSlYuEt2wRMeER2jpHaaohpubhYf0NrygEwi+W1AyXQ44
+	 jTh6HVgYxs5apjHWoupRpJzJ52bsVfcNpbZEw75swldZ4zzJYz1QDv/YRJduVNPo1wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ur+UiE+H;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3DC606A33B;
-	Wed, 16 Dec 2026 20:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3DC606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B868606A69A
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 20:31:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B868606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=; b=MBCQYhfXPT4wOavC1JygyZfJVL
-	3WAHGvd/hxcP+NeDHs6R8kjQYYfu/WFlC554RteLIXcJSev2NUFFZKyHMAl+3ezSH3YbTg8LOsNoM
-	iu13mV5b5Dg+m55aHKMkeRUU6S8UECh7sFsuxApktlcyNm1eV9JN92GFNTghTUxhE5Ow=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdvZ3-005ZDe-Uh; Wed, 16 Dec 2026 21:25:29 +0100
-Date: Wed, 16 Dec 2026 21:25:29 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Luo Jie <jie.luo@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ur+UiE+H
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5272b99fabso6229366b.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 12:31:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797453074; x=1798057874; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+y+rWj/T1MHwbByYopJLPWN/sYVdML/1Oj6Cgp0xAjY=;
+        b=Ur+UiE+HfRtxEt9X55GW+Az6aXJUlaKSNmHl/I9RIcGh6c/l1R3y/uo/6twVEzkxeD
+         +0Nd3lDdZHmH43YWD65l6wh/J/Hc/vK22Px4z8iG2oiMt6gOBWLHjIRkO7SzCjwN1Cds
+         7zeF3fqSixwh/Xm0r3KSNCHJLIKkt/avpmVpvRF8b6Xa1rdA7P69e3L4GQqIVQ0N/Rnh
+         wd6U8urhl08BosPZnmP5NR76O4stV9ugxUBOELo6wmEXcPhWdoOjeXh7EQyQ2rhhfqFM
+         Q2rrOCOU9waFFjLNp3sT0RLvrINFYNUZQShwVW50pUT+rgD+KbRfXB7mIs0j/u+2djlh
+         uZWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797453074; x=1798057874;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+y+rWj/T1MHwbByYopJLPWN/sYVdML/1Oj6Cgp0xAjY=;
+        b=PWVxUeKcOYWOhldsN3DWuSJyGPIBqSbYBP+HDFcehiIwoW9MiOPRKezxlN7EeMnI5s
+         YJYshTI3qRz/YvqskeWI81mjSlTiSx0Rwfb+PNGlc78mWASlgb/OQ119qOoAQofdMflH
+         FHkhRdPfPDB4Bjj7LMBunHor/08rkqXAZHrE+2T8NDi/SJTkLp/cHzCU0ZnO8/0+C5We
+         pUgTqk6dWKk3U0HbsX4/75VOEElgP3GhOxIsYb8nL4kgxFbi0fFOBMips1HJkRqmftVR
+         94bTKDJ2NCVXBnEDtTelRbjS1uvx9HTM6xOInkHUDwhVxB6HpEygcPgM4x3Z7rQb5UPe
+         hF8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHvvGwp6bGcf5fcPhy5boJnDiLjWwcbxg2c98/E1+eMu4+fGdatCxvrm/T33zNmle1H02cyY1F9nL4Z@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqDMqg1IltpgVq8Wg4rekRTcP85TpqavSi3daLx5d4k0jbd10I
+	fnAe/yknpgPClpiGyfbyxMAAe3ONr0TvBPcxHEbkupMQSc2rnxlxAqIh
+X-Gm-Gg: AZFdTZdiySByAdjgmXFG0N2/XpKHeE0bDf8bPNTQNfTfghIkIXDZkiy45Zcd1//hyDC
+	ePjlKGext82AYtg3tTnUt1D7N+U/E/lBDECBl+wVOuKLph0k2XoAFQydkUg4hiwsE/qDORgK4In
+	KQrGuhB2ls5UWAnjP3FbIwunlai0pttA6CX7chvPyn3UsKrwN9CdtS63MguWJTviV/LDgE4J+A+
+	tNuA8qZ1y8OKuqy0CJlPnWzGEPj7blOz++rF/UYmMQ+1MS4WBcj0O477p5MEg1JbR/+Ghs5yxpe
+	IkUQ2h4zr112yT/pNWzfXqaJ6TqfpugHqtoDtWtxvKJVnKgCuDgbKsHilflpZaPAG/A3l0rKN3/
+	G62vTBs8qLpkInmnh2hML6kzQvI6rhk3C1QmWVbnsvBVvBJYfPdhY5TDACVi3pyIBmetelHuo5w
+	8JvaxdXhtUK4kw3lIhwNIFoiMSUa1wPR7F+YyolreLKD+lHJX8C57KvuS7Hgy0g2SVEkq7mfY1J
+	wMN9EXbuJSEYuV5evMqiFqWRCwaFMSQrocAn7P2E61yQCkFkYsLYl98+XIERU/Sp1922K/m0ztj
+	xs8caALOSfo0pEPutlCWQF+e/bataJ0sa6fv1jED8ezN0K1J
+X-Received: by 2002:a17:907:86a1:b0:c52:bdbc:5860 with SMTP id a640c23a62f3a-c566e3f225amr374913266b.12.1797453073625;
+        Wed, 16 Dec 2026 12:31:13 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1201sm107836466b.31.2026.12.16.12.31.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:31:13 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	Jie Feng <hjf3108@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
-	quic_linchen@quicinc.com
-Subject: Re: [PATCH net-next v2 2/2] net: mdio: Add AHB MDIO driver for
- IPQ5210 SoC
-Message-ID: <73ba8762-f9b2-4289-b598-bdd8b58bc21e@lunn.ch>
-References: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
- <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
+Date: Wed, 16 Dec 2026 21:31:05 +0100
+Message-ID: <20261216203107.123295-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAD++jLnQe=juJ+FBxLTEuPuVuth0wgBqpsqC5tNJ8Vh6Q8Sgkw@mail.gmail.com>
+References: <20261215224738.191955-1-wafgo01@gmail.com> <20261215224738.191955-4-wafgo01@gmail.com> <CAD++jLnQe=juJ+FBxLTEuPuVuth0wgBqpsqC5tNJ8Vh6Q8Sgkw@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,21 +109,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
-> +{
-> +	bus->name = "ipq5210_ahb_mdio";
-> +	bus->read_c45 = ipq5210_ahb_mdio_read_c45;
-> +	bus->write_c45 = ipq5210_ahb_mdio_write_c45;
-> +	bus->parent = dev;
-> +	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
+Hi Linus,
 
-You can set phy_mask here to limit which addresses will get scanned
-for devices.
+On Wed, Dec 16, 2026 at 10:24:19AM +0100, Linus Walleij wrote:
+> Have you looked into extending my patches for the MFD PMC/PMB
+> controller to also cover the BCM6755? No hurries but it might be the
+> next natural step.
 
-Otherwise this looks good.
+Thanks for the review!
 
-	  Andrew
+Not yet, and I should have looked earlier. Yesterday I sent a series
+that adds the BCM47622 WLAN power domains to the old bcm-pmb driver,
+with its own PMC3 keyhole access [1]. Your bcmbca-pmb already does
+this, so I withdraw that series and add the BCM47622 to your driver
+instead. First the two WLAN domains, the WLAN driver needs them. I
+will send it after the merge window, on top of Lee's branch.
+
+[1] https://lore.kernel.org/r/20261215223856.177803-1-wafgo01@gmail.com
+
+Wadim
