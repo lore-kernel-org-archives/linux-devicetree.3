@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797454814;
-	b=vQw2jSctyyIGoi5a8o9q8XFjDyIF6e7A22pxUdsnE/gVYcaiFPzGaZHBpKvzbmhQDpgE
-	 PMA6JapJ+UCRwQeyyxmLoWhFyPRcV8PmDvV5YhCq4t+7CnqX1eEzVJ/jLBx5siWVp6czj
-	 wcelYhFdmzwR65CwWlLRDUX5bcF9pBNEdqv/SB8Hi4EewvnqR+OSbu26khzOfNDHIHBMS
-	 dhblg4REeR3oQg3KSOw4ObsVM25Cs/OtJS4wIF8KZGxwb1AvbvvLJ1HFdbZPnCJnNDFMB
-	 TO3/xuAXeW3HAOa/mAyViN3qTLVN+VW6DG5rq6MXgDjKwGMKnBRlx0W1vXoEwfkwKfg==
+	b=S0WTfbkZXGEU79dp/KLEL0/lQsejKRsufbU+p2gwMPdY///jwipur4kKDVuvtdnSzlKG
+	 26RklMtwNhDpGVyKchdRQXV6BkS8eIGWPJ/8Yyxiw0hZ+qEV4Dp4vBR35nzWtKDt2Zbe+
+	 AesnsLsVlgQZEErZ+FIuxWRazWBkK9b6aUAZu8HRMvsKuyQN8DVJUddspVhp5fU56IhyG
+	 YypmufR18XbNVR2P2xl9ZqjD2Q08PEAE1hFl0WD93b4wI0qeuCcEEghidyvwS60Npjnx/
+	 oD9+PYgK5fsSppm3FWjnL5qXjGTA1F/2foZl8cd0bva03t1LVcwaZAaRGivQdUjO7Og==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797454814;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
-	b=NDXWFoGfZhlGMoLAGynG0wzKZqHFb3KLo8HaKWH9XmFJTUDbbLgz+QJzeT7geJiABQm2
-	 hQ/WgBjFnzJ0gre/ZnfSs4sGfKqJZnmK8+fzibr5t1NgdRoMLY5i2FFmbuxw0Lsr9pTsv
-	 BlIFfiepinmX4OBYvupA0/8UCNa7VTjaJzrWgeTtbFJCJjjNRjq5M/Ub9KaQglfc1OkeC
-	 DUa6bynH4HNUYxZh7B3gfOK8UrRdGWaym3CmLJ4SkVQJDpHW7m+Y7mVmOAzsbJWVCMFjK
-	 Z0EkPmmZ79ukwDtV2lWtJthqu2gdcBjIaDGhiwrfI6Qq3pKyylBlon5NJzrYMnLQS+w==
+	bh=tKC7ixANmCG+q5mwkDGX41AzKsG1Q6kUdmN5BaqZgIE=;
+	b=fb0xPalxOJh7tfYRfalOt9wLCB7lfOHp8P9M+rYCfzKgWWK4aI6ETNmZdp/roVPmy8gY
+	 Egy+wLS1IXU+FJT5Y7CFXlqCLGCjGyZrFEVNopHOWKymI9zGUXgpwvSedx7qBOsAUWjHx
+	 Po7zx/Xw8aPWAZMG4McIeoy14VWKI2oJZEfPqVALJUtqTk+eKsgXas9CxpykQKUqgWj7W
+	 zRIQIzBAtgTj9rFeqwd+xvDO1Q2cHj8DyUraOy4d3q80334r4onwM6iaAgEtx8MLY1M9A
+	 QbfX/s2glhpWUMMm/QJQJtXDpANe/uJIdxsuthNJtWc3DGaPswwN4OMZXp+p26MQ9+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iptskA/X";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1FgUPAe;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68886606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06D8606A33F;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iptskA/X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1FgUPAe
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797454814;
-	b=npJGzUwQtEMt3nCe/5VaHyteTGq8iUi9GCArvyR+2XdWm2sxL69j03ZTH2PdZzUy5RDg
-	 AEFthSMBK7xcUGbZ4JhFfNeYx5xq9L/S+JKWPR/gkGMAQUadOTAbBl0ZqP1e1bFWs+Jnq
-	 oI7qJMgsacyduNUGY4sidCE6fKAphK113CUuuAMHE+1NFS1sj16x2JFXNamkn9/bJPcGE
-	 dl9GwcoDNQxTR/eEOAjNiJHCGbbcRrAjLmHNwS/iF4yXlDvYjy9GHLl9a+SRjucAFjoAM
-	 DfFAM9GiHyyBPGTNTnrQc2U5LTHQDdCNQp6gjzhYC1RgT5HdtBA5y053JusLweFKpUw==
+	b=dBFBbpUKwH+9pPmyTJ8a+02Ta1FtEZlDFkv8i1CmteHh6Ozoco//Z88fZGEfEK6mP7Wx
+	 8g2Lh1ZKkbmHZaa4k1cG/TH27cxdLTh+gv4tRMTejM4gp2tkkHqj/Z/7Xkns5cdd1b5Oj
+	 er9lkdoPhNLhe5ZpwN7rYThvSpV1gPCFH/VqBt+1KOUyYef05+Y1Yllrj/a51/mntYpD7
+	 QcU9tPA3TpDEZ/XSAIzPb4eCSlduSN+NUEJn8MXXICBe30y0EqhuWlHd1RQMsyYFZ0Muw
+	 aRzttAh34iu6NTwsRhhp2HB7GsnpZJPmuQiA/hd6+dXpjUdW0WWgyzgthbG6mKt5t9Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797454814;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
-	b=gSFo8AcriuY4MI1JTjNwHqKWto1IHC70ElDETRl5k4OunAiXK9ghin1gABI09yfrnBiF
-	 SAlNTHCBct/djSgch33w+vH4RmV1rpIkhO13JRhchPHxO5BSlZAEXLzSWgqf6nTyrJTrq
-	 ROCsdZAfOCudgbPr4jh7MUcwYslo1QNg1mI5u98h0/cHCTHfM8I74iMg57I8r7dgajaFT
-	 GpR0Fa50eoyjRF56/YwTGXbJuhDSUXWkJL4ct7/z762ydN6totes/ZdvjT19bb7Urgz7E
-	 o01Wik1sKI+YbPiXKczg3kknH3e2NsT8cx3npYWUQy21VarjRX468qngnGrqVv0ixUg==
+	bh=tKC7ixANmCG+q5mwkDGX41AzKsG1Q6kUdmN5BaqZgIE=;
+	b=3Kta1pTdEUP17L8GBEqDbXPzJzoZRV/fXvg0sGfgT5ERizbZh2CwExwMiC/WqqfdRv7J
+	 G2mNPpebW0fEP/VfI7pM93NisLYfL29mRQqr2GaPyxL63EiM8xwjwldYLX3p91geb4T/t
+	 SqouQKtQeLPxxi+KO8S8mfkK8Rr1U80Qmnb5Zjxo8a3xzpcS860S99ZEjFVLPY1aALgBR
+	 Mt3qZjnEydS9zA0O0cDQCr9yofPYUKrfMCpahdmx0ey2lrcNicg/a6i9DyFr3o+T32VhN
+	 LIwxJn81BwK4Y+v6N3Kw8Pq04dU+7FF717XbslrcvD/LX+EdSdIHjE+vZVPxwhT9Lug==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A78B1F01565;
+	by smtp.kernel.org (Postfix) with ESMTPS id B1C001F01566;
 	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797454814;
-	bh=w0xglgMuFdn1A+WE3opuZ+E8RsBXFS3HOAsXFSbnbVc=;
+	bh=tKC7ixANmCG+q5mwkDGX41AzKsG1Q6kUdmN5BaqZgIE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iptskA/XNh/6FQuOQCsIfWLSVueuXil7nkE+pdCzg3DRa9DuDr01zsLnZ4AjtP3+X
-	 UxXR1Vtp8HWys52hyB7uXzsdUBIhbW/AVCJ7j/sTvxUs1OjT+RHcz1UmH6nbB4U6gd
-	 ILFCccJ6p53oc27mLWpbdyKEOMwxEkrwV5SmEhnqYSWtNDtIJ3XDLPkawrCvMtn99n
-	 N59TzmhGSzQAHhjyIp8LcF1VoiUiEwm0+bEL13tE71/S9ctFBjGuoI8qLDQOQI0bEO
-	 6Rwcx8IjXqs3i2bD5ygbqemfLiKUGUgBnU++ZQ1MF5HOVAxrWC+OM9YNGbWhY2hw+Q
-	 ULW74n4I6zW2g==
+	b=L1FgUPAep/gBxHr948JDms6lwhC64QHhF7InyB6v5Hx5a8yitx9NRY00Nua8pzk5H
+	 lHe2ow6JZRqhxidvhs503wmq5lszT4oFspzAtTpAKIXK0PmNroi/ks/U6P8DVgFSlA
+	 6tIuiXyEmOg7b/Mm7jzrPnuXVoC/iG9Qayr4pqIyxhqnGkFNrtrXCZsmCrr/D1q7zJ
+	 AL7GVutS67SJq+rLPEFpR6ow/Ic6z+FJBy0ExujPCVBDpw1/KRF/i8BCKBr++2K1t6
+	 wXAW88X8U4/7QMBZThL3U8JEqtG+YlaFOO0LHgSJUQjD81hJDaVvit/9iuC+x3SLTR
+	 NVZoDrLODLq7g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0588A548F7;
+	by lkml.kernel.org (Postfix) with ESMTP id 3CF49548FB;
 	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:11 +0530
-Subject: [PATCH v3 02/16] ASoC: mediatek: mt8192: Fix the AFE unbind and
- rebind
+Date: Thu, 17 Dec 2026 02:30:12 +0530
+Subject: [PATCH v3 03/16] ASoC: mediatek: mt8192: Restore the AFE registers
+ after system sleep
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-2-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-3-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +102,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=1821;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=3722;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=HHSVX6jBJFj7Z8ZMcosQ9zd72Xf28vTa8H47rR/NHL0=;
- b=7zqA67ZgkvQyHL7titCXHAnsQRqgiN0ki52km4EcvBbuHpLXQHLbC+5l+Bxa+T3GYRyl0DszC
- o/RPXZ46Tn6CPoLhFr4XKghmwbGzMu1+niv7zeHRfT2F7kQgWgIAEpq
+ bh=2NjBWrP/gagJeHp8Z334GFacPM+oBTDouXd0LFbD+is=;
+ b=xbk92WQY5ozZwo/ZmfnmRsw1dt7rZNngkDvuwFvISi1C+e6BMi1KhgYH/Tvz8rvpYMQxF6anA
+ Km2zvoQ/IBqBf7yYCfrHwPju1Kp//LoH7XG6iJ8Z4PJu9Szp5nXqJmY
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,49 +117,102 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The probe enables runtime PM with devm_pm_runtime_enable(), but the
-remove callback still disables it as well. Runtime PM ends up disabled
-twice, and the next probe of the device, after a module reload or an
-unbind and bind through sysfs, fails:
+The AFE only has runtime PM callbacks. When a stream is open across a
+system suspend, the device stays runtime active, so its registers are
+neither cached nor marked dirty, but its power domain is still turned
+off. On resume nothing restores them, and the resumed stream doesn't
+move:
 
-  mt8192-audio ...: error -EACCES: failed to resume device
+  mt8192-audio 1e100000.syscon:audio-controller: hw_ptr or hw_base = 0 err
 
-The remove callback also disables the AFE clocks after suspending the
-device. The clocks are only enabled while the device is runtime active,
-so this disables them once more than they were enabled:
+Use the common mtk_afe_suspend() and mtk_afe_resume() component
+callbacks, as mt2701 and mt8173 do: the card calls them after it has
+suspended the streams, and they run the runtime PM callbacks, so the
+registers go through the register cache. Cards that don't suspend
+their streams, like mt8192-mt6359, don't call them and are unaffected.
 
-  aud_afe already disabled
-  WARNING: drivers/clk/clk.c:1258 at clk_core_disable+0xa4/0xc0
-
-Suspend the device in the remove callback if it is active, and leave the
-rest to the runtime PM core, like the MT8195 AFE driver does.
+The end address registers of the memory interfaces are volatile, so the
+cache doesn't restore them, and a suspended stream is only prepared
+again, not set up with hw_params(). Write the buffer addresses of the
+suspended streams back on resume, or the DMA runs past the end of the
+buffer.
 
 Fixes: 125ab5d588b0 ("ASoC: mediatek: mt8192: add platform driver")
-Fixes: 7aaaa22de56c ("ASoC: mediatek: mt8192-afe-pcm: Convert to devm_pm_runtime_enable()")
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/mt8192/mt8192-afe-pcm.c | 6 ------
- 1 file changed, 6 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c | 46 +++++++++++++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-index d8d75b0b8bdc..c3ff1567bcb6 100644
+index c3ff1567bcb6..49daf9e4b844 100644
 --- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
 +++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
-@@ -2306,14 +2306,8 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+@@ -2159,10 +2159,48 @@ static const dai_register_cb dai_register_cbs[] = {
+ 	mt8192_dai_memif_register,
+ };
  
- static void mt8192_afe_pcm_dev_remove(struct platform_device *pdev)
++/*
++ * The card suspends the streams first, so the registers only need to go
++ * through the cache, as on a runtime suspend: the AFE stays runtime active
++ * while a stream is open, but its power domain is turned off.
++ */
++static int mt8192_afe_component_resume(struct snd_soc_component *component)
++{
++	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
++	bool suspended = afe->suspended;
++	int i, ret;
++
++	ret = mtk_afe_resume(component);
++	if (ret || !suspended)
++		return ret;
++
++	/*
++	 * The end address registers of the memory interfaces are volatile, and
++	 * a suspended stream is only prepared again: write the buffer addresses
++	 * of the suspended streams back.
++	 */
++	for (i = 0; i < afe->memif_size; i++) {
++		struct mtk_base_afe_memif *memif = &afe->memif[i];
++		struct snd_pcm_substream *substream = memif->substream;
++
++		if (!substream || !substream->runtime ||
++		    substream->runtime->state != SNDRV_PCM_STATE_SUSPENDED)
++			continue;
++
++		ret = mtk_memif_set_addr(afe, i, memif->dma_area,
++					 memif->dma_addr, memif->dma_bytes);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
+ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
  {
--	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
--
--	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		mt8192_afe_runtime_suspend(&pdev->dev);
--
--	/* disable afe clock */
--	mt8192_afe_disable_clock(afe);
- }
+ 	struct mtk_base_afe *afe;
+ 	struct mt8192_afe_private *afe_priv;
++	struct snd_soc_component_driver *platform;
+ 	struct device *dev = &pdev->dev;
+ 	struct reset_control *rstc;
+ 	int i, ret, irq_id;
+@@ -2293,9 +2331,15 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	afe->runtime_resume = mt8192_afe_runtime_resume;
+ 	afe->runtime_suspend = mt8192_afe_runtime_suspend;
  
- static const struct of_device_id mt8192_afe_pcm_dt_match[] = {
++	platform = devm_kmemdup(dev, &mtk_afe_pcm_platform, sizeof(*platform), GFP_KERNEL);
++	if (!platform)
++		return -ENOMEM;
++	platform->suspend = mtk_afe_suspend;
++	platform->resume = mt8192_afe_component_resume;
++
+ 	/* register platform */
+ 	ret = devm_snd_soc_register_component(dev,
+-					      &mtk_afe_pcm_platform,
++					      platform,
+ 					      afe->dai_drivers,
+ 					      afe->num_dai_drivers);
+ 	if (ret)
 
 -- 
 2.56.1
