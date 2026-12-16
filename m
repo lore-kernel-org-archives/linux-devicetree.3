@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457215;
-	b=0+iI39sonWC21dffRImIjFgHbYt46AM/RMl5qkOw46Dd3bEl/OsDWY/fuELc97HFYC5A
-	 q9pLiXFVK06r9Vuc8tz55qEaTwyFj/3dhVrwTYhPvYpMnLHeg1S4iXnYoeOGFydAzWwiz
-	 V1DLTPxJPzxjiXNHi4sOUszcevDS1Lt1Tafnci5QerorVuks0KgxHa4MYxp4KOnLP7Uwh
-	 l9qsNsOn5OJAj/rty9oiPEaz5GtT6EYNpJ3FXjd2ZnZT8pxEsFm0kcax5YiCaPHm+ZgJ0
-	 owPq04WJE36YXmv8VtPPcPAb5WDyTiD6io0Wl7aVlkbi7SFRj006cHib739+qB1ZZzg==
+	t=1797457216;
+	b=zhZIA0Tzusr46F8wOorhC9To/ro4r3WUzDqpFmVng7AglXnbDOA9VA3ox7dY6Jlt08hG
+	 NDtWHwwIMjWaV9E3hS64Vht2FjySyGfVoEblT0GKViBT9vRuEXX26jJsc9qy+7T+VGPUX
+	 TsCiQxvc1ZR20+c2RMnOH2L8xiHHr+tBYO7DRAZ6F+1sp3gIMYYR9ySwhDc8bX1jVrMef
+	 xLspFqPTbaXhLLqwuFuK+bJyaYYZg2VSWRFpRZ/VvHHBc6e/pTxRDlXTD9A131hEzTeXT
+	 ++MTFhbhRp+Qq1F25HBsZYnJDzV8J7Ue2mhLFq5L3iztfyatXDslUbHXKhewAlzbkGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=;
-	b=ap2MtRkZL8lIxvtJ6jOhOQcIuOjEDaGRF3S3SF0WoXtI8lyQUMR/e2O9OQ3ThFFiSJOu
-	 S5fWMLDohd3r/dL6HXTXqsfjNtwa0AB9n29UQvDJcU0N69Hd6CdMEYXXpaR0RCuMXkAAx
-	 ArBmZZQi6VHa1I7CcRI/W9lJIAiKt/Ua+k90ZLxLB3EJ90TzNlofnpMVQ56X3KNh5vBxD
-	 Zzdu4r+fC4LtYq9dIeOfgbDCeyU5REb7Yywk36XDy0hT2hexu7RPZFvIy/ewlhz3s7hrD
-	 rVkBDGQ5Ds5ad6bfJmoDjys4ULi7AxxoesxpCrHf3ItaEkVoZUWqezNeM7q5tt9qUIw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+U12Msx/THSJM08V2D7gGhImCQeXFdCjTn3dd8zppMI=;
+	b=utIBpYCowu4KTi0F9BjXp7sTGZcCs9EYLE6dDVK6VNPINuG/MEn0/Z7tbDZ4ccthGTiH
+	 FMezjqquygStkP9F0Oumx4coG/Lx54WkzmVi1BVL8yVODZMYjFugjpfwQALibqdWjloyV
+	 U/f/k4rUSKNn4WllDKuyRSgyYIE5UvGW/Vw1//fKz21acPzoLGRtYMUjYdMkDR/Z1bT24
+	 Ezf3G2BQjC2/tb6fGoiT8UQYrKBY/hXuPahXwp6HxxvtV8/5l2PSiJdZbR94f4+vnAqNQ
+	 HSF6zy8W9l5itAAIUTa/wrawAAZ9RHaPJ3D2fC+nkWXP13XnLs5LEg/Ghuc4aggu0Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NsTKkD0x;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQiHfwRE;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5EE606A68B
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5EE606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55AAF606A699
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55AAF606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NsTKkD0x
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c567956a12fso20053566b.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:40:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQiHfwRE
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5235be7be9so14826166b.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:40:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797457213; x=1798062013; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=;
-        b=NsTKkD0xatBsvQhPyYMiCVJs2uvopEg6InMn+XGjDQ3eVt8QKKIUFfBv9Jm+kogGL+
-         5AvXHlKyy5r8Df++wqhBiriHIopuTVEMEAfA3h7QH1JxkWYah1SxUfP+O5HSujUWxrcl
-         ofGOZbPvWtePO/W5SOSDeX7kACC0o3Q/kmgMJtbgrtWZwGQ0obSvQDT6wAWrPcpCKofH
-         hHz8Pnt3UX/Ya9on6ISaP2dPR+WpbvAMVo/IVWwtZvDaq0DTxQ9F5FeBiYagvucxQ6hE
-         NxoPYOkE8MtCA8fjtUcw7/czu4SQIjMGWFBpcbgMQzqBxEnptai4GLKsNgFvtRbOiksQ
-         E+xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457213; x=1798062013;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797457215; x=1798062015; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sUurxLPe59vqCjRivSWMS+khW+VbrlBJZAvIGLesDc0=;
-        b=PGRgKBnH8zifULPl77iozcqcn55GLNM74qAH+TgBCrdZTVJ1T5S60tgKhONf15eZUc
-         IElTQzp4UC9a9+dDBvGnmNva8B0OeAU7W2tB5I3C2zroVBoiXFO94I/ei4qLlqE4lNcT
-         vcre8yUcDrk7MK0TynQ9DgR6cFZYvbq9Esl8PQP6EfNIiCkuSHiEbP4pvPfOREOX7cES
-         NuBtZMIytpqM1YCYRhukRVxbk2q7oqXTEjpm8BE2AfDVdz0kzeFCPSWyHEbFKGPjzfhY
-         g2H70yG1hp7wHfJKH2oV6VHR+K43/N0X7FVJmWnZdqRTwjOsVGEl+bh/sRjGoOmtx3bQ
-         6Z8Q==
-X-Forwarded-Encrypted: i=1; AL+hErGcqK/adhAKLRLyESMetbU50Y1/PDaXJBJYnTZQNL6u0NCaNDb7Pxazoz5jx05XpbJFJ8hCMJvxcGiX@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz2L6R+8mKuAM5EDSVxrDnqDmIuXx0qa0UQrWfiXCdqEaCerQX
-	S8w6uyg2CChtEcQJVLhdJCrXdn111NlZhEUY6gSVkL+/HDnyLxN4eVd4
-X-Gm-Gg: AZFdTZc4+HwP1BB8J/heL3mPu43R2HEm9/okdHVLOAe6DfEP5vQhnBpMtOmbjAlTZ5A
-	JvdGAoNMaL9pPzSXn2/tZhOB90WrHXENKiisMk1YwP3jqKvZVYDaTgLrx+wfsfxGu1knhsqcGhe
-	2R6H2JFbGI2bdlRXDUvfD/34WnNiMTVtFt0UnRZ2JF2OhpaWNHG7k7+xVMXQDFOdVN6BKOa/XE/
-	aKeVslRr5h2Q781GJhRAjP7hMW2pgyPMu++1EElzjccUVnprPpAknllpIaQ5Eg1jF7NiJNaBm9U
-	Qoe6UCaYbLRmh1m2Bq+8RzFaTdSLf+OgomZaajry651SxFLzhJldwU9cl8NhZsz4quT+i3PTFlV
-	v4RFWV1QBNkPxpXpOVWXMeOvHLQp6EJurissqm0XKVb8J42Ji+gxcEv7HaxcblRWU4BHyPfirzJ
-	MX3VYbg952+R0WWE/PvraJVTkxFdWrbc7HzuWq45Q9LJ6APQDXk4g+1uDtohyKc/E4wTmMQxLIc
-	iMXA3JyBRxzbHIjqz3eSmleg6EZUm69bz4m//+B+p4aXJ6ayorYi7EoB1yBC7O7GM8FkfdCv63e
-	TqpTCUAbYNLzjczn+Hs7O/90jQInu83CTPOchW08KW6oYoJaBg==
-X-Received: by 2002:a17:907:608d:b0:c55:dfe7:45d5 with SMTP id a640c23a62f3a-c567517d445mr295769466b.41.1797457213300;
-        Wed, 16 Dec 2026 13:40:13 -0800 (PST)
+        bh=+U12Msx/THSJM08V2D7gGhImCQeXFdCjTn3dd8zppMI=;
+        b=WQiHfwREeSv5lv7MTV4BV4ohHZt+zCma2FOk1tnz3aXjg7O+jBe+GfRnQG7T1vrVR7
+         rctHV86Omc6KUr7INqtSB5RJHlgCU5A2EAY4iVHPndGl+77s562jb3u2eRUM92WBnuFC
+         A8jfK1YuD7OfB45Q/vcfT7Qaojie5hd3V7kInQJXpSbW7H1kuRWT0IkevCSTA+mWLXa3
+         N3vlndpSRMcfm8mGb95NMuAD1p7t0926jrgLgdh29xBAvpWkgkGZvr//lZD9ULEaFWt9
+         j+S2eORaCNhRW57eJvtc5QrQquH5aY5xFtEY/5ws0rskYYwaCFW5tjV+VeMsnC9Sta8Z
+         4MHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457215; x=1798062015;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+U12Msx/THSJM08V2D7gGhImCQeXFdCjTn3dd8zppMI=;
+        b=uaHToedFwwE6+rHUPucsazJsfh3AUcc4mTlV4khnKObnG4ssGrns3Bg0y7p58vKosT
+         AYUWSkIisdw+FOqBhEQ8UlyRpjf3cUDwvBe+sM2gdU3IaSdBAdRguGBkh5/SU/PU7Q3S
+         JjES4mI82iL6TphFtcwxzh2ddfB+0UppN6LsTbzB9bERREAmrldqa4+EBLKHxBoUiRWa
+         GAny/Ykz2CjwvPNMTrorZg/lHKo3he2MHOawHjysM/FOEmNE+HtAaj1jRcgu1rHU5q1u
+         8DkOeeA6TB7ULV6/7dzu+FXtnAeUZd7eFOdmErDgTNbAHVeHp+IRl4r/y5KYstW50pnP
+         75CQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtpWcjiB1AGW0hHby2bx/OzG3K1WADj27kQQirY55I35ZcJkISxYP/atNxxOPcEaFtGSbjUrPg+7NC@vger.kernel.org
+X-Gm-Message-State: AB4q+uHazUXnwLIoOOXulgi1h4wL/wOBFZ4yM0S3vusiZPObKzENmqfh
+	+Sx61jR9uU24xRPttF1Kz+AuJ4tYkoB9jJjPka8ZNjIt5TtTcWX/ekS1
+X-Gm-Gg: AZFdTZeWWVAK40ieSmg7RRkIeybyHJm3rVZvAn1CdxTyG9BDtFdMyfQuvHKYy56sgHy
+	Ul2XRHjLEuBqhqXBr1+Mt5hz+5N8a2E64Dlm6ow3KaFJ8LmmHK2Wl1+vS2/oDs+17gWiZQai3MS
+	WCVS10IFtyLB8tiX/xGGZ6A4HlEDruV52C4Mf0tOW5SaSkphBkbY9umYZ4ispq7Hv9fGGiIROov
+	9fBgeCbErPs+MlPVWq5xECUomWYT7YYwCIIEMwzsW8VisE6ccwEiUQ/zv9FAxSAXMXrMyeskATZ
+	W6Z1XSwKT0YaK1F7FH8v0GXp4mIINt2KbR/QkQwM81ZFULegBjgsWPnD3vrbjKJGl2uNQMAjAMx
+	CIdi2WPhBNt5OA/ievfu8qWUgJ5bsP4V7PdqysThSMgVl1wVqhhpAMGuo6DZ0aEuTzGp5zUeEuP
+	LkW36V4zGJqx4wGzkLl//urPIVeicE6Z3ZXeHeyx2fljrxy5FdWY9aF/82DnbeoOLKwg1f73rW8
+	EFiextMwHWVKt9Of2ML1bU/8NXMyBcDRE34W3JEGm4XXP5YiGaHbY0H/wV27x8O6Fhs4uonLKFi
+	3dHqoeS2Kq3O3grFcDODXviLjM+ewiCtIKxtz6bTTdsZsgVW
+X-Received: by 2002:a17:907:803:b0:c55:4202:adee with SMTP id a640c23a62f3a-c566e605afamr395999366b.21.1797457214532;
+        Wed, 16 Dec 2026 13:40:14 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae302sm115115766b.6.2026.12.16.13.40.12
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567bbf9dbbsm81114966b.3.2026.12.16.13.40.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:40:12 -0800 (PST)
+        Wed, 16 Dec 2026 13:40:14 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: netdev@vger.kernel.org,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -100,10 +101,12 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v5 0/2] Add Broadcom BCMBCA SYSTEMPORT driver
-Date: Wed, 16 Dec 2026 22:40:10 +0100
-Message-ID: <20261216214012.273316-1-wafgo01@gmail.com>
+Subject: [PATCH net-next v5 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
+Date: Wed, 16 Dec 2026 22:40:11 +0100
+Message-ID: <20261216214012.273316-2-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216214012.273316-1-wafgo01@gmail.com>
+References: <20261216214012.273316-1-wafgo01@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,72 +118,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is a driver for the SYSTEMPORT Ethernet controller in BCM47622
-(BCM6755 on ASUS RT-AX56U). UniMAC is like in bcmsysport, but the DMA
-engine is different, so it is a new driver.
+Add binding for the SYSTEMPORT Ethernet controller in the BCM47622 SoC
+(also used in BCM6755). It uses the same UniMAC as brcm,systemport but
+the DMA engine is different, so it is not compatible.
 
-Tested on RT-AX56U: v4 on the WAN port with iperf3 TCP 940 Mbit/s both
-directions. v5 on the LAN SYSTEMPORT (with my local switch patches):
-iperf3 TCP with the router as endpoint, RX 909 / TX 620 Mbit/s, a 20 MB
-HTTP download with the right sha256, ping up to 1500 bytes, max MTU,
-10x link down/up and reboot with the interfaces up.
-
-Changes since v4 (all from Sashiko):
-- add a .shutdown callback, so the DMA is stopped before kexec
-- open: stop the DMA before the rings are allocated, so a DMA that does
-  not stop does not leak the new rings
-- when the rings are leaked, orphan the TX skbs
-- RX: enable the 2 byte pad after the RSB (RBUF_4B_ALGN), the IP header
-  is now 4 byte aligned; RSB mode field is 2 bits
-- do not set RXCHK_SKIP_FCS, UniMAC strips the FCS
-- do not set the EEE/PM bits in TOPCTRL_PM_CNTL, no EEE support yet
-- read-backs before the reset and flush delays with readl()
-- probe: use the resource from devm_platform_get_and_ioremap_resource()
-
-Changes since v3:
-- stop: if the DMA does not stop, do not free the rings (leak them)
-- stop: disable TX queue again after TX NAPI is off, stop it before
-  register_netdev()
-- RX: read RDMA_PINDEX with readl() for ordering, reset the descriptor
-  status when the old buffer is reused
-- UniMAC reset: do not keep an old SW_RESET bit, read back before the
-  delay, same for the TOPCTRL flush
-- stats: use u64_stats_t
-- Kconfig: fix the name of the SYSTEMPORT driver in the help text
-- all from Sashiko; add Conor's Ack on 1/2
-
-Changes since v2:
-- RX: do not drop frames with RSB byte 0x0e bit 0 set. It is not an
-  error bit, v2 dropped all TCP frames (ping still worked)
-- probe: stop the DMA left running by CFE after a network boot
-- RX/TX NAPI: ack the interrupt before the last ring check (Sashiko)
-- TX: fix tx_cons ordering with smp_store_release/load_acquire, drop
-  too long skbs, try_stop on a full ring (Sashiko)
-- lock UMAC_CMD read-modify-write (Sashiko)
-- set max_mtu, RSB and frame must fit into one RX buffer
-- name the IRQs <ifname>-rx/-tx
-- binding: describe the interrupt router, drop the mdio node from the
-  example, BCM6755 uses the BCM47622 compatible (Conor Dooley)
-
-v4: https://lore.kernel.org/all/20261213104515.2030408-1-wafgo01@gmail.com/
-v3: https://lore.kernel.org/all/20261209080642.24787-1-wafgo01@gmail.com/
-v2: https://lore.kernel.org/all/20261206193516.136771-1-wafgo01@gmail.com/
-
-Wadim Mueller (2):
-  dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
-  net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
-
- .../net/brcm,bcm47622-systemport.yaml         |   75 +
- MAINTAINERS                                   |    7 +
- drivers/net/ethernet/broadcom/Kconfig         |   13 +
- drivers/net/ethernet/broadcom/Makefile        |    1 +
- .../net/ethernet/broadcom/bcmbca_sysport.c    | 1230 +++++++++++++++++
- 5 files changed, 1326 insertions(+)
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+---
+ .../net/brcm,bcm47622-systemport.yaml         | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
- create mode 100644 drivers/net/ethernet/broadcom/bcmbca_sysport.c
 
-
-base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
+diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+new file mode 100644
+index 000000000000..e42f32445450
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+@@ -0,0 +1,75 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/brcm,bcm47622-systemport.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Broadcom BCMBCA SYSTEMPORT Ethernet controller
++
++maintainers:
++  - Wadim Mueller <wafgo01@gmail.com>
++
++description:
++  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
++  variant of BCM47622 with the same block and uses the same compatible.
++  Not compatible with brcm,systemport, the DMA engine is different.
++
++allOf:
++  - $ref: ethernet-controller.yaml#
++
++properties:
++  compatible:
++    const: brcm,bcm47622-systemport
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description:
++      The block has an internal interrupt router. Software selects which
++      RDMA/TDMA events go to which of the five INTRL2 outputs, so these
++      lines have no fixed function. Only the Wake-on-LAN line is fixed.
++    items:
++      - description: interrupt router output 0
++      - description: interrupt router output 1
++      - description: interrupt router output 2
++      - description: interrupt router output 3
++      - description: interrupt router output 4
++      - description: Wake-on-LAN (magic packet) interrupt
++
++  interrupt-names:
++    items:
++      - const: intrl2-0
++      - const: intrl2-1
++      - const: intrl2-2
++      - const: intrl2-3
++      - const: intrl2-4
++      - const: wol
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - phy-mode
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    ethernet@80400000 {
++        compatible = "brcm,bcm47622-systemport";
++        reg = <0x80400000 0x10000>;
++        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "intrl2-0", "intrl2-1", "intrl2-2", "intrl2-3",
++                          "intrl2-4", "wol";
++        phy-handle = <&phy8>;
++        phy-mode = "internal";
++    };
 -- 
 2.56.1
 
