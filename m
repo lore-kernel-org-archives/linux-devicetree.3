@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421648;
-	b=0rKwW9cgwaJtsJWd2Y9Zw5V5r1r0bXFknQ4ALbDSqZPCDTQPrs9fEg7jze0DZp5k/Dej
-	 vbSMOxxeWa3K5lYaCBLug8wQFuCDOywjKXRB5vtEdGLk+dckRv2cRsLEwzZTpEjhgg2s4
-	 92U6axJ0pd9oSxS/Z13UyH8/CSDfsIcym5qfMvBOTnCC8cCM0Q5dIQLUSDfKrXyz5gL50
-	 jYYIUpig7hkbeCEk7kCEEqmuT4pJz99D4qkNlRh+L67uHEVTIfFX13DYS7bTYNz6noL04
-	 a99MZ/znz9TD7+EgQpHamUDtM06MJ3T7Z2mjbfTDnwYTulJl1MxSzPVWjxreCbk4WQQ==
+	t=1797421689;
+	b=AeSQ18Lv+CLhXc+gg3kvhwGr50i0ArOi+iBqCbJl5EWMClMykkaKz2/HnIt17tVkfJ6r
+	 HbrE7MuU3jdo2F6tPB6LxsRZsZgzbQF9F1U7olqo9m2vVB58fMesbXPBPKy3rr1BKyjQt
+	 Bk/dMhhXUxseYs/0OxVfmGb8TVIWmeEh+D8LEsfilZqdSQsEYkRkt5/NrGJLR5qwXWXtv
+	 u0f0HI6iWAYvxDDX2e/tHevamaDCBON/hz/pzbp+8qXVHJeJtD8VsZJdRtRI8qR/n5Iv9
+	 JDG3b51ok6bo9QnZhWtQAyQbgVdAdj02/1Y5UpFVaALtpGZnMxMUZ8eUR5J8PkRJBhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421648;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FAkzX8S2ixbjRpvqOQ3v/qZ7hbBeLTcvAEqA7nNr+PQ=;
-	b=4b7KoFLtH34txcbPWUDQydbvg0ysKHhaE1TfwvyEiUuYZEAMgFEgJ/qdDuS68dLrSWLH
-	 FReRPo8etbe45phhfMshx3g98LyuPHrstSjZHhjoqLpz0Wfz2nvQXviwAB6xYC0kS0SGa
-	 vqlaVyGwrNLGT+yppH9Cf27DTjhx+ktbmjI/67xtlZ7lTS3Uo8raZa7jmzLKYyJSn/Tay
-	 wVQJU7R46yHpH0nEDumyY/rBGuoVzfY4ApOOzP4LCEmgM4pfGbMGWQu6cqTYuUbSEqv6v
-	 A+pq5tuAt6wZDSk/8uWMvNfyBZXVBLH5Sy0iTQv56nm589zZv1JU/qmdXTYRzB6cTQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421689;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=p2MRL81xe1fchMnvU8LJFEYakLCaYe8L6d19VdtTE2I=;
+	b=ldMA6pou73wFRQ5ypEot9gvA9y0ISnfqm6HIfQLLFL8S04b2aV/XSqGTOgXh0MeLLhlZ
+	 I5MfkJ01edPfxUgRjfYf9dXC1QoCnN/9a0oaxmgWQEzRUW3wTgddN2RWeCRxz40VPRKWS
+	 IhnARzNxP3bKpl2YVt70Nj+i3Bd+MQx41Jm/dmAgAKbzwqlKorHjFARDrFvw40yTezDWG
+	 mYqBR50oDSnhOCVWT2MWhA8+hVb85n4lrkbzEKf29CLyU71GukEP9F910p4VEMLZ5lFf1
+	 SAYTTyioRt/3AWWkLl0p8CqqOOC5uNtg23vlf7P2n1/b6fqAMlu0MFk5+pNlHAl7sFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRytCdHY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZZclCSZn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iYtZnVj8;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421EA606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B0D606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9B0D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRytCdHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC4D1F00936;
-	Wed, 16 Dec 2026 11:47:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421647;
-	bh=FAkzX8S2ixbjRpvqOQ3v/qZ7hbBeLTcvAEqA7nNr+PQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RRytCdHYBJTAqeYJjHTUMWhTLovo1t56bu/jjR2Pg/Gaf9D0ievCMHnXfa/bmJomB
-	 SKWZt0uiyCHaVsmEEnkZYN5RoDnNdmqym0n75YVWlOFMrGB8KOpsUGO2Tr/IJnEm2M
-	 rXF+n6CmQorxrR6Hp18XewFWroUMHk1fJDkhE4pjIU5CM8ktYu9MLECqWBmDJPaxzh
-	 TxDkoiYSu0GBYausH3q6hfg4EXu4fWjG8zZUvjjzLxLzMZixxSy14TvmvPDDeUmQlb
-	 Cri3nGE+Jc1wxQ3FW0SzW/IRtfm1kD8GH2gNqzGT75oMl/ifE3wcYzz6fpvt9UYBMp
-	 h9c9Q53AkL/pg==
-Message-ID: <sashiko-outbox-272923@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] platform: arm64: Add a driver for the EC of the
- ASUS Zenbook A14 UX3407QA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandru Marc Serdeliuc" <serdeliuk@yahoo.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
-References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
- <20261216-b4-asus-hamoa-ec-v1-2-54a0ac6944de@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZZclCSZn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iYtZnVj8
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBawwP102069
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:48:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	p2MRL81xe1fchMnvU8LJFEYakLCaYe8L6d19VdtTE2I=; b=ZZclCSZnN7fa98Pf
+	ZjhqVJv5v9oUM6W4PTB6UNjQAUCAvg9iaRzqhSlzlMowfuN4M38RePuMyo0CVQ+Y
+	+4TmTwPIiHj7qxfGuRJMkVCRUFbwCT9npf+oCvvqb3RJilb6HY1YeBwuPMtxDye0
+	aa0Y/e+dJ9zS0B3WgMeTeMw1YKnsMdOoE0Tcn76Nq3iAfBDzbwbD1G4iYeU66DuL
+	vK7e1nTDBIGMLfRX7Z+BnaBpf5BfXkO4ssWKAXKNTL4zlDm2+foJdx6qtThuMXIO
+	WEpzGNfE15JYQ5JWhTi5e0nej8ctoja/5qkQyp1hCXG62tu/0MEKYxptFRjay7XN
+	kd+M1g==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsr6k0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:48:07 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-56033a7dc23so2297751cf.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:48:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797421687; x=1798026487; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p2MRL81xe1fchMnvU8LJFEYakLCaYe8L6d19VdtTE2I=;
+        b=iYtZnVj8003mykADjWg3xxsf3oqTnC2f1lHRnXMTbSkuFqCO/hJbit0MdILhZqXxQZ
+         AZPvN42NL2NHgb3hFIpFt3uX9db3cQFORZRxIGgl5aif4sizSViBVbE7gokDv4fOt+FC
+         ltrQjZJYac5qlLizaLwU+t5zr3KRu+3miEKH4CqbfLNTwoE+CKl5eqPQgQpXBYZ5SLsP
+         OfNZ+8XC2zLVclYF/00gnTRIH+WuEbDqulN3ku5wu4O/88BGQSo75i6pW7CZG/RrmXWv
+         m1Pfxt0Krm8NkcY7YzkXqgB6W+8YzfyXEaLmUe3n0r4QCj0Xv5kf1/jsKL7THKeF7smq
+         I7qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421687; x=1798026487;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p2MRL81xe1fchMnvU8LJFEYakLCaYe8L6d19VdtTE2I=;
+        b=wZTDPZcpxAwQoRjABMM/Y0U184YwOSiJxctnfj85xTNZNdvO8mzFGaN2elwtfO3kBt
+         O2sb8iDMs5686zwBhl/eCXTtnNLWLvQ2EOjOzGR9YCGxEj2KKb7GbMmO9yhJDmbVjKTJ
+         aKTFBde1EpTIRD5R9OIIAU/zXt6nrofiDzpLUD15GKqeffs5bgDL30Ut6u2Od1GAyLon
+         /m5pkolyBDUJCjRLK03npYF59O68WoND6H/rAz6WvDRZglh0aYpnFth+NDdhGJv3NZ5A
+         slvbuACPd8nVfu8AytDN+9MOSK54uRo1GlNwjAjaDPrUkBCgBkCep1A/C9sWj/lZtuRJ
+         Idsg==
+X-Forwarded-Encrypted: i=1; AL+hErEGw07Uf6KqpV0AUO8l82V5dICpxrYNH60tjWxGX61gvanNYeVSV3I40BHDAL7JBXqGqndFG3Mo+0Ht@vger.kernel.org
+X-Gm-Message-State: AB4q+uHaSIijThczc4qHVk/ghQk57IOF2SrvIS+6YZtujk+CDGk8cycI
+	F63hWN0PXKgt8YvIxbhdVN8SzWGOLTeaknw+oX0/OIbGYyCCdzFdu/0T1qZ30Yx/vXfo3Eya1HY
+	kbDONxidibcs1XTqc0fuMgNYlNw1sY0/39qtbIoaFDWKoqH04K8ofThOmOnI7V4aS
+X-Gm-Gg: AZFdTZffK9sLiVlPuFTOHfAT7AN95yPiTVbcfZ4a1OMtmPTX8xuAZ62aqwfNfw7/dPg
+	382tYTFXXtVGPJNN3y+tsnT5GzLGKoRnC+M6NDfsvN1w7PnYnh88WUNrIApK099eOaHW4rHMVCY
+	U6BU3SlzVhQWRDGhf9kffYQdrX227+m/51H5t0YLTd6ha21S6k167OtUXEwASt15PInOMQgoNkN
+	74Kn8+w2pp2CrIEyoKb2h6CwOA8yQET3GXRxH0lUExdQjrY7+14a42FmH4iha+zymAvWTEoyx0Z
+	RJTsmHL1SdVEfWeUY4Pp4foXsR6/eOroVdCNMbWb9j1SyDueJ/v4IjfznqjTpPnfq3/qdwvuOjN
+	Jxt9Vut9FXlaQyjrgjv3PgHAmajV+hmvLcHnFm5fKYSOcRaemXhgQAY2hIFvcdK8mtRQ4KeBTAk
+	uupMpPvA==
+X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr55039771cf.5.1797421686896;
+        Wed, 16 Dec 2026 03:48:06 -0800 (PST)
+X-Received: by 2002:a05:622a:8c6:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-5603de02fa0mr55039341cf.5.1797421686346;
+        Wed, 16 Dec 2026 03:48:06 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae31csm73179466b.12.2026.12.16.03.48.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:48:05 -0800 (PST)
+Message-ID: <66b06433-3463-4630-af91-db5ec9cc4bd4@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:48:03 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,268 +116,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:47:27 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/10] media: qcom: cam-icc: add the SA8775P data
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>, djakov@kernel.org,
+        bod@kernel.org, linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Cc: mchehab@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
+        abelvesa@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261204075339.4077387-1-atanas.filipov@oss.qualcomm.com>
+ <20261204075339.4077387-8-atanas.filipov@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261204075339.4077387-8-atanas.filipov@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b227a78 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=QK44UmQ26xBUvoXE8iQA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-GUID: zDM4r87p-VXBUGPOWMOGG7tYZvdMOOxW
+X-Proofpoint-ORIG-GUID: zDM4r87p-VXBUGPOWMOGG7tYZvdMOOxW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX8J2GrL13IgUN
+ 8qnovKyQKPAYT+cjA/KFTJhtAJlcDFKi5n9R8Nf1F+MpYhqrLp9gmuXCMbzIbaLK89SRzs8bmob
+ mH95heawE+GDwUyKM4SxImcGayrQwDEQwcQYk2PZ3wDF/Pb5cuxc4t9deArYf9N8G8+IgBJ42rp
+ jZyOT4WAwDnnUwdo2oZCFA/JgvX6BAADnfimXO4BbrGuQXRkwmnNu0MJXOxgxogxa+JmzMLXxvB
+ nDRkbnM5HOrN5GJhFkuERl+CkrQLXJMydyBQLA9OQNz/ZyaXzbeaQVSagVTkr6YLVJH/FYjIs2k
+ ZrGlavyb878Sh9TjzZyJ1mVeN+2bF7Tsn1O9ywqcohUms1kM+Lb2RLV80EhZFtlgyiOFhIPLRSl
+ XnAboaWNDW5ig0Ry6CHs4gh3lzhUdPHml7USExBEA0IScskVymUHa0tj6MA0HZ6QQdicxgPKN2H
+ 9aU6KZTtPcGjaNrGzpA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NiBTYWx0ZWRfX1USCh2oLxK61
+ gZTpFUDpc/Ux2UmSdolonviuINm4GtuQ+CWsXu7AgOOJeshYR+qPGWbmcq6Y2Crpi9NLWZB0ql7
+ 24tpI45px9ht8Z5YMRs6PHUG18trOnA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160046
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] platform/arm64: unscoped input filter swallows
-  KEY_KBDILLUMTOGGLE globally
-- [Medium] platform/arm64: asus_ec_kbd_filter() notifies hw change
-  before async write
-- [Medium] platform/arm64: stale led->brightness in asus_ec_kbd_filter()
-  sticks cycling
-- [Medium] platform/arm64: unsynchronized LED state updates in
-  asus_ec_kbd_filter()
-- [Medium] platform/arm64: suspend TOCTOU race between
-  asus_ec_kbd_filter() and LED PM
-- [Low] platform/arm64: asus-hamoa-ec duplicates 0x5b EC logic from
-  asus-glymur-ec
-- [Low] platform/arm64: positional initializer in new i2c_device_id
-  entry
-- [Low] platform/arm64: trailing sleep without final poll in
-  asus_ec_wait_mailbox()
---
+On 12/4/26 8:53 AM, Atanas Filipov wrote:
+> Add the SA8775P camera NoC nodes, MMCX and MXC rails, static QoS
+> settings and error interrupt sources. The port list, the rail levels
+> and the QoS values are taken from the downstream camera driver of this
+> SoC.
 
-commit a9136e53dc137a422e90d041c2a6ea02cecedbe1
-Author: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+[...]
 
-platform: arm64: Add a driver for the EC of the ASUS Zenbook A14 UX3407QA
 
-This commit adds an I2C embedded controller driver for the ASUS Zenbook
-A14 (UX3407QA) exposing the keyboard backlight as an LED class device and
-cycling its levels on KEY_KBDILLUMTOGGLE via an input handler.
+> +#define SA8775P_RT0		0x6200
+> +#define SA8775P_RT1		0x6400
+> +#define SA8775P_RT2		0x6600
+> +#define SA8775P_NRT0		0x5c00
+> +#define SA8775P_NRT1		0x5e00
+> +#define SA8775P_NRT2		0x6000
 
-> diff --git a/drivers/platform/arm64/asus-hamoa-ec.c b/drivers/platform/ar=
-m64/asus-hamoa-ec.c
-> new file mode 100644
-> index 0000000000000..875d0b56005b6
-> --- /dev/null
-> +++ b/drivers/platform/arm64/asus-hamoa-ec.c
-> @@ -0,0 +1,322 @@
+I think it makes more sense to keep them sorted by address
 
-[ ... ]
+Let's also match the names - 0x5e00 is NRT_1_NIU_SWID etc.
 
-> +static int asus_ec_readb(struct asus_ec *ec, u8 page, u8 reg, u8 *out)
-> +{
-> +	u8 sel[2] =3D { page, reg };
-> +	int ret;
-> +
-> +	lockdep_assert_held(&ec->lock);
-
-[Severity: Low]
-Could the 0x5b paged-register, mailbox, and keyboard LED logic be shared
-with drivers/platform/arm64/asus-glymur-ec.c instead of duplicating it?
-
-The register definitions, asus_ec_kbd_levels[], asus_ec_readb(),
-asus_ec_writeb(), asus_ec_wait_mailbox(), asus_ec_mailbox_write(), and
-asus_ec_kbd_led_set() match the existing 0x5b implementation in
-asus-glymur-ec.c, which already isolates 0x5b transfers through
-ec->subdev_client.
-
-Parameterizing asus-glymur-ec.c via match data or factoring the shared
-helpers into a common file would avoid maintaining two copies of the same
-protocol.
-
-[ ... ]
-
-> +static int asus_ec_wait_mailbox(struct asus_ec *ec)
-> +{
-> +	int ret, tries;
-> +	u8 status;
-> +
-> +	lockdep_assert_held(&ec->lock);
-> +
-> +	for (tries =3D 5; tries > 0; tries--) {
-> +		ret =3D asus_ec_readb(ec, ASUS_EC_PAGE_MAILBOX,
-> +				    ASUS_EC_MBOX_REG_CMD, &status);
-> +		if (ret < 0)
-> +			return ret;
-> +		if (!status)
-> +			return 0;
-> +		usleep_range(5000, 6000);
-> +	}
-> +
-> +	return -ETIMEDOUT;
-> +}
-
-[Severity: Low]
-Should asus_ec_wait_mailbox() check ASUS_EC_MBOX_REG_CMD one last time
-after the final sleep, or use read_poll_timeout()?
-
-On the last iteration, the loop sleeps 5-6 ms and immediately returns
--ETIMEDOUT without re-reading the status register, wasting that sleep and
-reporting a timeout if the EC finishes during the final wait window.
-
-[ ... ]
-
-> +static bool asus_ec_kbd_filter(struct input_handle *handle, unsigned int=
- type,
-> +			       unsigned int code, int value)
-> +{
-> +	struct asus_ec *ec =3D handle->private;
-> +	struct led_classdev *led =3D &ec->kbd_led;
-> +	unsigned int level;
-> +
-> +	if (type !=3D EV_KEY || code !=3D KEY_KBDILLUMTOGGLE)
-> +		return false;
-> +
-> +	if (value =3D=3D 1) {
-> +		level =3D (led->brightness + 1) % (led->max_brightness + 1);
-> +		led_set_brightness(led, level);
-
-[Severity: Medium]
-Can rapid Fn+F4 presses leave led->brightness stale and cause cycling to
-repeat or get stuck?
-
-Because only brightness_set_blocking is set, led_set_brightness() queues
-set_brightness_work with LED_SET_BRIGHTNESS set while the EC mailbox
-transfers run.  If another non-zero press arrives before that work clears
-LED_SET_BRIGHTNESS, led_set_brightness() returns early without updating
-led->brightness:
-
-drivers/leds/led-core.c:led_set_brightness() {
-	...
-		if (test_bit(LED_SET_BRIGHTNESS, &led_cdev->work_flags) ||
-		    test_bit(LED_BLINK_DISABLE, &led_cdev->work_flags)) {
-			led_cdev->delayed_set_value =3D brightness;
-			set_bit(LED_SET_BRIGHTNESS, &led_cdev->work_flags);
-			queue_work(led_cdev->wq, &led_cdev->set_brightness_work);
-			return;
-	...
-}
-
-set_brightness_delayed() then applies delayed_set_value to hardware
-without updating led->brightness, and brightness_get is NULL, so
-led->brightness stays behind the EC state and the next press computes the
-same level again.  The same early return happens when LED_BLINK_SW is set.
-
-> +		led_classdev_notify_brightness_hw_changed(led, level);
-> +	}
-> +
-> +	return true;
-> +}
-
-[Severity: Medium]
-Is it valid to call led_classdev_notify_brightness_hw_changed() here
-before the asynchronous EC update runs?
-
-led_set_brightness() only queues set_brightness_work for a
-brightness_set_blocking LED, and skips hardware programming when
-LED_SUSPENDED is set.  If the queued I2C mailbox write later fails or the
-LED is suspended, userspace still receives a brightness_hw_changed
-notification for a level that was never applied to the hardware.
-
-Deferring the notification until after the hardware write succeeds in
-workqueue context, as asus-wmi does in kbd_led_update_all(), would keep
-it accurate.
-
-[Severity: Medium]
-Can concurrent sysfs brightness writes or a second matching input device
-race with asus_ec_kbd_filter() on LED state?
-
-asus_ec_kbd_filter() runs in atomic context under only that input
-device's event_lock and RCU, without led->led_access or any driver-wide
-lock.  Concurrent led_set_brightness() calls from brightness_store() or
-another matching input device can interleave updates to led->brightness,
-delayed_set_value, and work_flags:
-
-CPU0 (asus_ec_kbd_filter)         CPU1 (brightness_store)
-                                  mutex_lock(&led->led_access)
-level =3D (3 + 1) % 4  /* 0 */
-led_set_brightness_nosleep(0)
-  led->brightness =3D 0
-                                  led_set_brightness_nosleep(2)
-                                    led->brightness =3D 2
-                                    delayed_set_value =3D 2
-                                    set_bit(LED_SET_BRIGHTNESS)
-  led_set_brightness_nopm(0)
-    delayed_set_value =3D 0
-    clear_bit(LED_SET_BRIGHTNESS)
-    set_bit(LED_SET_BRIGHTNESS_OFF)  <-- hw turns off, brightness stays 2
-
-Because brightness_get is NULL, led->brightness remains out of sync with
-the EC.  Concurrent filter calls can also lose a step on the unlocked
-read-modify-write of led->brightness or emit out-of-order
-brightness_hw_changed notifications.
-
-Deferring the step and update to a driver work item serialized with
-led->led_access would avoid these races.
-
-[ ... ]
-
-> +static const struct input_device_id asus_ec_kbd_ids[] =3D {
-> +	{
-> +		.flags =3D INPUT_DEVICE_ID_MATCH_EVBIT | INPUT_DEVICE_ID_MATCH_KEYBIT,
-> +		.evbit =3D { BIT_MASK(EV_KEY) },
-> +		.keybit =3D { [BIT_WORD(KEY_KBDILLUMTOGGLE)] =3D BIT_MASK(KEY_KBDILLUM=
-TOGGLE) },
-> +	},
-> +	{}
-> +};
-
-[Severity: Medium]
-Should asus_ec_kbd_ids be restricted to the built-in ASUS keyboard
-instead of matching every input device advertising KEY_KBDILLUMTOGGLE?
-
-Standard external USB and Bluetooth HID keyboards map consumer usage
-0x035 to KEY_KBDILLUMTOGGLE in drivers/hid/hid-input.c, so this handler
-binds to them, swallows their KEY_KBDILLUMTOGGLE events from userspace,
-and cycles the laptop's internal backlight instead.
-
-Because passive_observer is not set, asus_ec_kbd_connect() also opens
-every matched external device via input_open_device(), keeping it active
-even when no userspace consumer has it open.
-
-In addition, CONFIG_EC_ASUS_HAMOA does not select
-CONFIG_LEDS_BRIGHTNESS_HW_CHANGED, so when that option is disabled,
-userspace loses the input event without receiving any
-brightness_hw_changed notification.
-
-Scoping the match to the built-in ASUSTeK I2C-HID keyboard (BUS_I2C,
-0B05:0220) or handling it in a scoped HID driver like
-drivers/hid/hid-asus.c would avoid affecting external keyboards.
-
-[ ... ]
-
-> +	ec->kbd_led.name =3D "asus::kbd_backlight";
-> +	ec->kbd_led.max_brightness =3D ASUS_EC_KBD_MAX_BRIGHTNESS;
-> +	ec->kbd_led.brightness_set_blocking =3D asus_ec_kbd_led_set;
-> +	ec->kbd_led.flags =3D LED_CORE_SUSPENDRESUME | LED_BRIGHT_HW_CHANGED;
-
-[Severity: Medium]
-Can asus_ec_kbd_filter() race with led_classdev_suspend() and schedule an
-I2C transfer after the adapter has suspended?
-
-The HID keyboard is on a separate bus from the EC and this driver defines
-no PM callbacks to quiesce the input handler during suspend, while
-leds_wq is not WQ_FREEZABLE:
-
-CPU0 (asus_ec_kbd_filter)         CPU1 (led_classdev_suspend)
-led_set_brightness_nosleep()
-  check LED_SUSPENDED  /* clear */
-                                  led->flags |=3D LED_SUSPENDED
-                                  led_set_brightness_nopm(0)
-                                  flush_work(&led->set_brightness_work)
-                                  /* I2C adapter suspends */
-  led_set_brightness_nopm(level)
-    queue_work(leds_wq, ...)      <-- I2C xfer on suspended adapter
-
-When set_brightness_work then runs asus_ec_kbd_led_set(),
-__i2c_check_suspended() triggers a dev_WARN and fails with -ESHUTDOWN.
-If LED_SET_BRIGHTNESS is already set, led_set_brightness() queues work
-without checking LED_SUSPENDED at all.
-
-[ ... ]
-
-> +static const struct i2c_device_id asus_hamoa_ec_id[] =3D {
-> +	{ "asus-hamoa-ec" },
-> +	{}
-> +};
-
-[Severity: Low]
-This isn't a bug, but new struct i2c_device_id entries should use named
-initializers, i.e. { .name =3D "asus-hamoa-ec" }.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-asus-ha=
-moa-ec-v1-0-54a0ac6944de@yahoo.com?part=3D2
+Konrad
