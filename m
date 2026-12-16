@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436168;
-	b=N/70LzTz/xpChYTX7WysTHW5WVldxjHYSwt5xKaviycvrGiBStojF//XMLCcfCFBf3VY
-	 e4FWfPutg59JLlv4u7dHiWRTtrfMTOKotQ8pl6p9dE5jOjZRnjDQX1zpkSvTS3kApsvoM
-	 GZS40Zz+3gSyvPCueQSKzEJwZiJjgiOMbJIGMiIVHIHhou9NO8p4+4ft0cBusSBI+QC2l
-	 NkiEMUepXJaEjOPPop6LdhF0IwvxMuI+30Hy7O4TYUUVioPUH5uCeE+paExbU7HuJZisc
-	 /pf2GDk1DNas7c7bHret4/m0lM0E3JrI7SJZ+RxCyWmyWOUY4qrUud7DPfVnL/CACmg==
+	t=1797436172;
+	b=1R0KZCuF0sq+W7bAWmloLSX3h0WsIWXhJFqoMvz0/NgZ/HDp+X00IljpEMZc+jg1wT4v
+	 gZsYQMbdUM3yON0KysHTT2NWqPMk9QgWL4ejf5tKDdsXZAVHzhMxTC5ZoST+FgabW6afg
+	 74Xl3oUrUOuOOPp2ugFGkbO31F8GM8R68O5XmjK5q3YS6T58DaNhWmcK2W36VJIQYrMDU
+	 AHr4O5oDUO2Ts67pLcaPlhBylLoAFW0psOQFkSWAvV6tysY+w3F6gfMxXIb2gJfPkpCu2
+	 12XKoqq7MCOVbb7pTM1pI7agcuq3HkGoKQerFpBCXvDBxRWwuGKtMky0Xj8Q5JLCupQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436172;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=ETlxSp0T1c8AX/VhONDrS4J1SKrQaJ/+qnMHUEdlhTc=;
-	b=1F1lYEwRAJajuC/K3z/u62J9RdI5Zp6ue//pGgehdUB2kZjlXnkYprWetZ5g6XCRzRoO
-	 77Cz6Wpo25IPmiipjzeakeFE7/GnN1XcWUxKWBHswhZu+VNycwOHCqho4DiTxsyYlz0IE
-	 BOSiFvgUcMETtbRYL/22GZ9c4rsMY1VQfvUbogd1jeaWNHcp4SRfLSMQtokqc/Gr/fwtT
-	 faxk89XVC9B+LPskL1KBlsh0tWsoYFibsmV0UFtUT1MAEt4UHD0UzIElERsK8/A6R1slS
-	 rMUjcWGQouKrk/mOfSoLZxvlr6ksJN8zMBEVjTEJrA8a4L3pqp0QdpX1fD8xD6ZORAQ==
+	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
+	b=WaOOyYZbICQD4RDz1vtm8f8hBXJ8pDxP0uHCvwt/Si6PaD5wjkp3YoTsXXFMvIhLG0iJ
+	 j1SHEhLi0cSp/z4+kg5aPMzc8Q+EzavaN7RNtbvR8Ivq5OVDs08hBV10IM9v0ojCYRUao
+	 PS/IR81NBD/+0v4Ecp9K6GPBnEdzKPSz1cn/OkIjw282JhjLgr7idniC7pZPMgj+N+y5M
+	 nAYStjRCEPlDCG+a8AZgdN/tANe4aJAqCBkm78iHiNy0gSSd6ZN7C2zNpbcHtGPZGX37y
+	 DlGutN3rAVtS9kH74OCt28qWnHHalTA0yLphwhGKvjklF+2I3s+1pr+UyWjUrDkgW0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B0kROaKx;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fjAectsJ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B54606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 15:49:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B54606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF184606A333
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 15:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF184606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B0kROaKx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fjAectsJ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 769434E419E2;
-	Wed, 16 Dec 2026 15:49:26 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 6B5E81A1AE1;
+	Wed, 16 Dec 2026 15:49:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3BF5860887;
-	Wed, 16 Dec 2026 15:49:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6176E103C1F79;
-	Wed, 16 Dec 2026 16:49:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 41C9060887;
+	Wed, 16 Dec 2026 15:49:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EE964103C1F7B;
+	Wed, 16 Dec 2026 16:49:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797436165; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797436168; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=ETlxSp0T1c8AX/VhONDrS4J1SKrQaJ/+qnMHUEdlhTc=;
-	b=B0kROaKx3im2RyhyrOap2kE/ZmSDItk8vpdhc9ik2Gl8fMWEfd7v5aTYLMuOvnsCz2JATB
-	DgGOsxS0Qxu2zhxNf1v5aTeKsNdCWVFRPu7m8l6UEts/drNTDfbYYFI+rLyLsesdQhvqY+
-	+c6pQvT9mPCxmmgevZ07PFQmudN224h14oOicWi27mfYFRmK45alt/ac6oMctucyXmAPeq
-	/YKm+7Jo9On7K6MSnePqb3ZMpio0dJkU6X8/o9ZEGbBzmgueRSRuHXUBtVvvm/Q6i111PK
-	1X83uzaACOyM9a+C3NGX6b7zv3JBIJmZQ+2OG19wyNwYfGU13FIeu6ah9dFZ2w==
+	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
+	b=fjAectsJxapYPvBvYl5Xtgfm2ekpr+sKEBPSglNdtuz0y76p+GlGZvQh+Qjsmosd+C31bp
+	4vJgEufz9WJM81tf8U96q2NElUn+qc+/7tIwvURTS3PNj/fivXPaDl2EqXgpoXpbooFd1F
+	/zoY0qGRs4fjFwr9tpdrKJtOLlA5vOwi5jLiM+1f90UWRMxOP7WoKQTtyBiyzaiEjtHB27
+	sDcr7hIYa/X21lTXGbXz7HEMUaIy+GsPAO5gI03B4m7CmKLAmxqoVVNYfHwVxow0vf/qPV
+	+7fksQ1XYYVl/xfJULXYhJldzNSOG7pwtpHSOlWmYGYdng7BRMQkdus4QNGFEw==
 From: Gregory CLEMENT <gregory.clement@bootlin.com>
-Date: Wed, 16 Dec 2026 16:46:27 +0100
-Subject: [PATCH v8 4/5] MIPS: dts: eyeq5: add MSI controllers
+Date: Wed, 16 Dec 2026 16:46:28 +0100
+Subject: [PATCH v8 5/5] MAINTAINERS: add EyeQ5 MSI controller entry
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,8 +64,8 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-eyeq5_msi-v8-4-16d09bfd72e9@bootlin.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-eyeq5_msi-v8-5-16d09bfd72e9@bootlin.com>
 References: <20261216-eyeq5_msi-v8-0-16d09bfd72e9@bootlin.com>
 In-Reply-To: <20261216-eyeq5_msi-v8-0-16d09bfd72e9@bootlin.com>
 To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
@@ -81,47 +81,32 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-Add the two EyeQ5 MSI controllers. They use reserved-memory regions as
-their doorbell windows.
+Add the EyeQ5 MSI controller binding document and driver.
 
 Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
 ---
- arch/mips/boot/dts/mobileye/eyeq5.dtsi | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ MAINTAINERS | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/mips/boot/dts/mobileye/eyeq5.dtsi b/arch/mips/boot/dts/mobileye/eyeq5.dtsi
-index cec5ad8752285..ab63a90ed3e92 100644
---- a/arch/mips/boot/dts/mobileye/eyeq5.dtsi
-+++ b/arch/mips/boot/dts/mobileye/eyeq5.dtsi
-@@ -309,6 +309,28 @@ gpio1: gpio@1500000 {
- 			resets = <&olb 0 26>;
- 		};
- 
-+		msi0: msi-controller@5840000 {
-+			compatible = "mobileye,eyeq5-msi";
-+			reg = <0x0 0x05840000 0x0 0x10>,
-+			      <0x0 0x05840040 0x0 0x20>;
-+			interrupt-parent = <&gic>;
-+			msi-controller;
-+			#msi-cells = <0>;
-+			interrupts = <GIC_SHARED 7 IRQ_TYPE_LEVEL_HIGH>;
-+			memory-region = <&pci0_msi_reserved>;
-+		};
-+
-+		msi1: msi-controller@5840010 {
-+			compatible = "mobileye,eyeq5-msi";
-+			reg = <0x0 0x05840010 0x0 0x10>,
-+			      <0x0 0x05840060 0x0 0x20>;
-+			interrupt-parent = <&gic>;
-+			msi-controller;
-+			#msi-cells = <0>;
-+			interrupts = <GIC_SHARED 48 IRQ_TYPE_LEVEL_HIGH>;
-+			memory-region = <&pci1_msi_reserved>;
-+		};
-+
- 		iocu-bus {
- 			compatible = "simple-bus";
- 			#address-cells = <2>;
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065d..ca3a32790261d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18769,12 +18769,14 @@ M:	Gregory CLEMENT <gregory.clement@bootlin.com>
+ M:	Théo Lebrun <theo.lebrun@bootlin.com>
+ L:	linux-mips@vger.kernel.org
+ S:	Maintained
++F:	Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
+ F:	Documentation/devicetree/bindings/mips/mobileye.yaml
+ F:	Documentation/devicetree/bindings/soc/mobileye/
+ F:	arch/mips/boot/dts/mobileye/
+ F:	arch/mips/configs/eyeq*_defconfig
+ F:	arch/mips/mobileye/board-epm5.its.S
+ F:	drivers/clk/clk-eyeq.c
++F:	drivers/irqchip/irq-eyeq5-msi.c
+ F:	drivers/phy/phy-eyeq5-eth.c
+ F:	drivers/pinctrl/pinctrl-eyeq5.c
+ F:	drivers/reset/reset-eyeq.c
 
 -- 
 2.53.0
