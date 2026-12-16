@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405752;
-	b=Z50qXGNSvZHeDm0sNmCQ/67Y+ITIwCYKT7KeOcTU0OzYxFcEKYAS2z+Rn1Q3X4CqYOTU
-	 LlKeqBA4JfdRHq+sANBj16Ci+LIpBhYec7yxPt38xLoeDr5dgASK+valfSdTvWodrwsZ4
-	 1MUgZNWalEnxt7Hzuq9+K1Y095+0SbIhIh1UbxvMBSkrxDM5L3lAcWNJmWpBXmdvBzBSc
-	 nZnNYFF0Bs/nqxyPE/VkwTNAj/TG8VmfOa1nQWWGRmHILjCuEMpSQH2/Ni9q1ocG29R92
-	 GJ1KAT8xcpFKmPq06zj2fkFsiMMhkhwA1CCSa+//GNO/udWg8dF1hczbb2b9OXLB5Bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405752;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=eeedDOnk6WK0VsOr9RoKA/b0Iwg6MOKkzfXko0UhrnU=;
-	b=3eVe9PJm1otfPa4UES06aMvg9vWXVa/9R2jLkw6wjXtCXDZfIpDJkyOwthzjGFo9ReYU
-	 vWH0YDTkxBBWxQ+a1PC+PHh8X130n3GrSVHBhMbgDiXl2tpHF1gdSqtCBxbyc4pDyNuRB
-	 qh2C40wp7I2k2B5YKm6De0furFdkNW5hOaipS/F4zzj2PRuf6T7KGuQLtul3w2XSbnTfx
-	 ENJYhw5j1aGCd+tkkkVUvDWc0rYf4IkJ6PPGEDf9lmP4BWvKaqMU2LwOoRump53aKGF56
-	 GEaguT3gNaZrix3d/5vtFFsFmpjYYVImTxCW+N0SZp8ertDg1mOGa2NBLYt87+jBEXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797405986;
+	b=GJPgQKysh6CLzSODhKUKKlzHSbXoBr6FHl8NgY6UVtc1I+cR+l+Jy2NfZqLYT9sk3shx
+	 K44vYMyLIQZe56D5HKNgUdspE+QnPIZbTKpOVHe2sNbf8gWy3zlaFkRLXwDiE7K3p1M7t
+	 53mmg90CB0GZ4M0sbsdg/Iv0ACFTwJTTpkxzGh5iwsdFIp1155i0gpKJZKxUB1+0qYdNW
+	 Xj5N54apAD6EAhprs8aZP/ectFaO4ss6yzAbDU9S9NBMPd8BMr7NfbUKePLOGUtveEFAt
+	 9QVPNoENFArCXi2YXmwOJPldEC9r/NRNtsBqSya8ZUFIEl2vPiC0mJgzNqoYZOMgXow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405986;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+	b=e60YQB62b8N0ugAb9LTohl9oKHkLI49/u8i8kS49+oVSRNqrCrlLizumrglyfapj6gw0
+	 bL/Ts94AkBQLGAUNZDk3sUQzL35I1MTTMWCM5HV3o/jfY4Mc32vU25xUCnBMKXkV0fcuT
+	 cLWFIfSuTdV7Y7RHfT5XNQYzhF9icmBLEvBXdqruR7erV4u827UVzP8B1HXo4xK+Lxv1f
+	 9gUfTQb2dAUC19/hOhrJ8ouT7evXUly0ehxl2mIVybeVfy0wsvQp0OMUmYNcibHAYlYGS
+	 /1M2NJNCuqtnQXSqBUbesT2y1sN71ppIeCxzd4LcC/kxRIE85GHYXNrB8bl1Tf9u5ZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E659C606A68D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E659C606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC87606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FC87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-924234c90b7so14848986d6.2
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:22:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405751; x=1798010551;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLHWOFn6
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-721abbc688fso39661eaf.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:26:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797405985; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jGyqEGohL/JKovMN3R+eoi+TN7VSKgbRLPEB3n3g7A8KcNJTL2HDC2kMjuuOzLYcp4
+         5F6IqbhqKRDej6hoc3YThFzZOtUF5laR3mwCO9nFM27yaKLbssp6txIuuffXrHgWvzwa
+         dfL4YjVADLEBS+myGQAj/mTCZvpND+DNuewTPsnZOpQ9bCDdmLrOMogJLt/qAj8wvyZk
+         qwr1T2yLMks+B4lXj+qNIzt30oFyPfdPmRCm6dNsWD49Bh5DEJeQQLP9JKul8whucCXf
+         wkZbiMaQfCk2HsZAMlCYIQs9bpK4NNDmThn+5wOEfeNyjwlUpsi+yfhoSTh5/XIG+yrW
+         qbOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        fh=Yps2Zn8o17y42OroAf0no375jcviE3qFsWay387As2g=;
+        b=QAAIUsokacvGq1slZVGe3xoPcX/5FVJNR4Me6ubxfWAAfkeTH9ho2JznAbZLhLxDGz
+         /Lz629J3kBFtcUGqd4L6a7ZmsgwYFuZ/zyIWakNiTInfMjgmfQ/rmSyjLHD5qzzu1V3b
+         TdFque+Q+7QLdn/r9xEcaxp++5DdO3MyYj+Xi2rmWoVV0Lh0cOQ2e2oRQgfz1vBdFa/i
+         LzPo+VEHPyBAQUye5XNV4jHmiJKB1vg6CQSshKgcbLE68PuB0ejk8P9H27b7jTL2i0HS
+         cDsxNo5YRi/bkesB/QUpMgO98RRuNdzw+AC8JBUe0g4FP2bFNR0NWSrPZVZezOeQnGg9
+         hD2w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797405985; x=1798010785; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eeedDOnk6WK0VsOr9RoKA/b0Iwg6MOKkzfXko0UhrnU=;
-        b=NV1wHJEkQMkuXuOwp05xGQDGOJ7gTIxYhzw+cNcogHnRfeI/MPOH1geELWWD355MZD
-         84fzd/ERB/ZJMf6G9yiGpRik8ZhV6Snn0RKl5VoanjnHS9S+/Q5RO8xLG7T8A24/ri7k
-         u/AtfXN3A5a8W5NjPXfuKNrrfxZNA5aqZKfsWUsykkU11qyIuJ7UgPDlKy3zkmqE8/w9
-         y6Jtn+N/Ui+3fVMGRP7vKWOII4Zyu1UVRJvBAgEtcFrzJbs4jjKrov8tWZS0xfu6AJft
-         lJZ4kvcz2B4MOagVDZHuFkhteGPvqpFBEMISjDqO0mMBfKWAqDTl7rRwwv4prnxywRYi
-         3Ukg==
-X-Forwarded-Encrypted: i=1; AL+hErEs3LvHZ4VJOuPHOrQeNj3og8WhOOcXn/2toq2qbNNaEswoy/+MxKcxAzubMS030FOSJdp4npqQBaKU@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs2/zWh/OaYc8sdWTzl8sPatEMbEjF0UJFFLcYcCDNzcdgXsAQ
-	xeusEtmyakJ2WYAL7GEELCVbw+jHdzetI/7EBcYLv9GuXYxGniNDa5Du
-X-Gm-Gg: AZFdTZckEAl64NZUBE487s47H3R/cHS1hQrD7W2LNd010lv+ejuas4cQH/YmR150v98
-	BZy4Uypd16zEbgCtfcwdtABpYQQSFSLqLoYJBV0G9iPWK2xOwgebCs2WIVZwuRMRy/0igOzA6Sw
-	jm9SU+empRkXhD0Y9gH0I5PLrtbPCrAgmL7iiZPruFKWPkaM1i6T8RuaYdNO49XwI8zgW6xdVCH
-	RQvvDTov7w1iPY6C0+lWuzj0ZONxGi4zba2P7ciFoH6G8ffTGhNqkfdQ37EFW+BtA+dAyQVBhJ/
-	Hir2eKc3Sj5wcsTvPdxtLNpO7iuVuTmBUkU82lfNwd7i6cHlqXUSYHQGvsyiUGThQwgULVTaIYN
-	wCL4cM90dREnVk6XBYd6cls+Gij9bchdjaS+J3tk/SGqw+nXVJFaPOSuSgi3Bo82YSmj2j3iFMN
-	XVO0QhvGn9iM4gnWNqjXxB+w5I0tw5Me1IIr2ZIeKy9PCUEFVPCK4Yb9bDQAyqf3JYYvWcBCEhV
-	jG0ioJNbmXwDfS0debVxyrRYJeZ+N92CaVr2NVs3f21guq6XvqAEprRh3rDtMy6ruKA9YaTE4LQ
-	xNaEyVqdRG+UaK9oMqcgZhbLxv8f0tQp3ai9eB9bm3ouT2gWw5GTEHBolAAWauVL+pNBl0c00Tf
-	f4OAR6jSxNM8y63eUOhkSz/kzAg2J+WPH7NajPOllMUu6AvJWwDH6TJyK0RfPsc5WkcK6jtVEx5
-	BrKDo/DWSHcOTkCcpGabZ7Lhw9eQ/ePfxYD2TsX1vnWYbUQw==
-X-Received: by 2002:a05:6214:451c:b0:921:227e:e2d7 with SMTP id 6a1803df08f44-924358a0480mr29904776d6.43.1797405750822;
-        Tue, 15 Dec 2026 23:22:30 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243581e516sm12852896d6.27.2026.12.15.23.22.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:22:30 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Wed, 16 Dec 2026 02:22:24 -0500
-Subject: [PATCH iwl-next v5 4/4] e1000: disable EEE on a CE4100 PHY under
- phylink
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=JLHWOFn6JpT6TuUZAFyXR5l8po76O0/n91eDddWFs32gsWPQEnrbUrJer+dFW2upgw
+         dCIAGdgR+ikKHPpRAS9f3DslpfxY3WEWP1ZG5s9f4lWhZHq5ShFw0GHBJ7ko2OqNvc4Z
+         ctvnaHJjxBERQ5p7zotVg+7PtcZn8VN6TVrUY8cM/q3Wpy8ljM3T9kLRm5Wp6KoZDRaw
+         I/P+CCRD4xjm1h+unbEwkrJf2cdOZtdAF+xIxhlsVuRpo/ePJf6ADjMv4+4wutZ4HBym
+         SQLHxZ/gH7AbtBWxHi0e+j5aXDxIp4zalU5rBiNNzuKO/X+QefL/EZRXpCNqX9l/9yqG
+         xP7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405985; x=1798010785;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=owkm3uTY8u09ft+Uz3PRsYVJEoSnbThMO0RvG/7tEGY=;
+        b=BuXvnwB9qbvExH0+d+PybnOJB0YRFTxfHqdrOm+BtCXA0XhjNzG29W9AKE0nWr0G5H
+         gPwTwCfMQT66BkDcdD3bfsqvb3B+v7jP/fjcFgeDzzc50WztM82FXPIQ73kmHXC/y+vD
+         oVqo5w+BNtDqF9H1cw07+zVLgKsZf6TeKJMpx3WduGvZW+KF2qa+0gvbk5j2dTBeItTh
+         6JUplrpz3n9kUSYpYygm2+8CvEYIQE9UQQNhELaes5Kc/8Az6UksN6Nj9QQTu8Wsp61H
+         K7evZ2bmiiSbN6Kl62Q0cXOLY+TiGL13CyznQGZBBHVpGSLVeSDCshbtJQVFM0zo2ERZ
+         YoIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEtOy8bKzs9XdWHPJUF8Fr0bkQA7Ik+boVcPqVQOLQyz8n/HsAPALrXYKsCYw1mc8vLbXDSUVhvmXZk@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhJIB69Evs3x9X8HvvDNtEAS6FRakpnj0Iwo9RmcTzHiCDV55Y
+	J/M+VQnpdG78xuHXIv74vS4vWY7JwheAvh0KoyB+QkPiQF2N+ZBEzLWL9cRNLL1Ix926uWh9e2/
+	igJtdBBiZMx/DQwJ3arWn0j4rqp2uASM=
+X-Gm-Gg: AZFdTZdvXJplQ5X0+fD4xbi7nN1L+hxSNffEbxLi4atZ+KIhk1xTuiEikPkvi6N8qhT
+	vjpT9WRGNEtU4suQjFHY3YwUnoFrFqoJ5UQEnWY1QZ6E/kN69ugMnCxcDhVceYZimRdwvIYxEbv
+	eNIF2DbJZLsWHAgUP2DYn4U7N33F/Lki0zy5HbtRz4q+Uete0uyxP03Z7eQDJRfwmK/UffCi5zf
+	KAtdkllzQh8wSxSS5JJjTD3bEKJm0WMYjFq4CH6w2hU55gdsBlWpJwDghXlgyXmaiwlXENb97wP
+	DorGxYP1o344pblRKAjGKChZ6e8eLycsBb9NMDz4avABk/zwjtW1ObAx4oPHFKbT3zFsFS8ik2K
+	pF4Zn2oBmcNM6JbOfPNvM8mkUFWwfi2VJZ8ACu9wV/e6kp5kQBCQCvNjOl/d730/q67egg+zKX4
+	a3nOseDkMLVpKeq4IJ2jCsQWr17JPzvCAAW57JOyJELAbYUGo=
+X-Received: by 2002:a05:6820:624:b0:716:d887:17c6 with SMTP id
+ 006d021491bc7-71fe49e348emr1237722eaf.10.1797405985413; Tue, 15 Dec 2026
+ 23:26:25 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,73 +104,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-e1000-phylink-v5-4-61d881e9e2c7@telaak.dev>
-References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
-In-Reply-To: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <CABOQOSW5NmM6i3NanagqRQgHJAoNK7hQjVaU80V4BTT9n8f7yg@mail.gmail.com>
+ <20261214072718.2754386-1-wafgo01@gmail.com>
+In-Reply-To: <20261214072718.2754386-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 15 Dec 2026 23:25:49 -0800
+X-Gm-Features: Aa3M54pc4W8EoWKY5mDSy1pKeTuoE12sH01r_B4LXwVFs6D4fPM5_3fp5nBHMJI
+Message-ID: <CABOQOSUQ4Kd4nuE=zg-kZBw_NrmakvGDr8Vk1N-U53nrcmJBPw@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Ulf Hansson <ulfh@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, William Zhang <william.zhang@broadcom.com>, 
+	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
+	bcm-kernel-feedback-list@broadcom.com, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The MAC has no LPI support. phylink only disables EEE in a PHY when the
-MAC implements the LPI operations, so the PHY keeps its default EEE
-advertisement. With EEE negotiated, an RTL8211E blinks its link LED about
-once a second while the link idles, and a link LED offloaded to the PHY
-no longer shows the link state.
+On Sun, 13 Dec 2026 at 23:27, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Hi Jie,
+>
+> On Sun, Dec 13, 2026 at 12:38:17PM -0800, Jie Feng wrote:
+> > I have something similar, but completely clean room, not sure if
+> > disassembly is going to be a problem.
+>
+> It is not a two-team clean room. I read the disassembly of wl.ko and
+> compared with register dumps of the running vendor driver. I did not
+> use vendor source code. If this is a problem for upstream, I want to
+> know it early, so maintainers please say so.
+>
+> > Very big patch, recommend splitting it into:
+> >
+> > 1. pmb support
+> > 2. bcma support
+> > 3. small wifi driver.
+>
+> Agreed. v2 will be three series: bcm-pmb, bcma (with the brcm,bus-axi
+> binding), and the driver as RFC with the DT nodes.
+>
+> > - I have set of patches in
+> > https://github.com/openwrt/openwrt/pull/27323/changes/4d3fd7e6dee27e214276e145f0f855e48d082869
+>
+> I looked at them. We fix the same three things (revision >= 128, slave
+> port at 0, window translation), only the code is different. Mine also
+> resets the second master wrapper and pulses FGC for d11 rev 128-132,
+> the 802.11 core needs both here. Two bcma series for the same fix make
+> no sense. Do you plan to send yours to wireless-next soon? Then I can
+> rebase on yours and send only the wrapper and FGC parts on top.
+> Otherwise I send mine and Cc you. Which way do you prefer?
+Doesn't make sense to have two people send it. You can add my
+signed-off-by for the patches I put on openwrt.
 
-Implement the LPI operations with no LPI capabilities, so that phylink
-disables EEE in the PHY. With them, phylink also tells the PHY when it
-attaches to keep its receive clock running in LPI, as
-eee_rx_clk_stop_enable stays false.
-
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
- drivers/net/ethernet/intel/e1000/e1000_main.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/e1000/e1000_main.c b/drivers/net/ethernet/intel/e1000/e1000_main.c
-index e593a3a7ff7f7..bc80a5484ff98 100644
---- a/drivers/net/ethernet/intel/e1000/e1000_main.c
-+++ b/drivers/net/ethernet/intel/e1000/e1000_main.c
-@@ -1076,10 +1076,26 @@ static void e1000_mac_link_up(struct phylink_config *config,
- 	mutex_unlock(&adapter->phylink_lock);
- }
- 
-+/* The MAC has no LPI. LPI operations with no LPI capabilities tell
-+ * phylink so, and it disables EEE in the PHY.
-+ */
-+static void e1000_mac_disable_tx_lpi(struct phylink_config *config)
-+{
-+}
-+
-+static int e1000_mac_enable_tx_lpi(struct phylink_config *config, u32 timer,
-+				   bool tx_clk_stop)
-+{
-+	/* Never called: no LPI capabilities */
-+	return 0;
-+}
-+
- static const struct phylink_mac_ops e1000_phylink_mac_ops = {
- 	.mac_config = e1000_mac_config,
- 	.mac_link_down = e1000_mac_link_down,
- 	.mac_link_up = e1000_mac_link_up,
-+	.mac_disable_tx_lpi = e1000_mac_disable_tx_lpi,
-+	.mac_enable_tx_lpi = e1000_mac_enable_tx_lpi,
- };
- 
- /**
-
--- 
-Git-155)
-
+> For PMB I extend the existing bcm-pmb driver (PMC3 keyhole for the
+> two WLAN domains). Your bcmbca-pmb in OpenWrt is a different driver,
+> so I keep the mainline one unless the pmdomain people want something
+> else.
+>
+> > Naming wise, it doesn't use brcmutil and the structure looks very
+> > b43-like, recommend putting it out of brcm80211, and beside b43, maybe
+> > change the name to b67 like b43?
+>
+> Fine with me, I have no strong opinion. I keep brcmax for v2 and
+> rename/move it when Arend or Johannes say where it should go.
+>
+> Thanks,
+> Wadim
