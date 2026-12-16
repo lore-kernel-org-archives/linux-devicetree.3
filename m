@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410885;
-	b=orPW6g11AC7zCCjqTjGgY8MRUezPX/Q+QkVr5fsgB0ddTFUxIENZuUFBp0pJELlrlyn1
-	 evVmaHjLwbBjvvS7wQm3azg9oZvcRMIGdMQ7j+gdN6CwS8keQsDQxMu1W7vXZ4kOswL63
-	 OgY5zZgXyniAYyG7LXDiDkW64P4Pg5JbSc22IT8pQt0BuPyLTXe6G0MnQ41uYmRb0aVlg
-	 dD+47cAOm2Z5lZS1Lz4/NVAgayr0w0/rf955rJtOJyDog8VpWKComShUVHjd6203qjQQX
-	 0ylChEIE9HbEruESv3lv5kbY3L16WUWw3g6tsYPABDmZE/B5mZ8ufwy356Jf/fLFkuw==
+	t=1797410897;
+	b=Ig9PZjmgI+0Z5bvr5iZMf2m2mqmTlwblUJYSvE9UqgKo9JkdSZr0s2ZMwUx1u/64N8aB
+	 HZceiHKjA9WJsg4LFsZ4g4Ci6k7baysMQKUIoxMjGCa6qeRcqh5doaYsQmxXesLTALByp
+	 VuC/yp3bL9htOl8O/a2iVZS6xFi1Luh3OXHcnzCzxvK02yI97NSONOMUnO9W6Pnmuc+4b
+	 E5m89ODlkVXe6wuWNC1LSpaJtJ9K/wXjTGfo+4QGXE7sZg60B8rKAcrQdvLVK+DM0Opsj
+	 opRm3PQXCY+ZTL62RAevGMRm54XOPAtgw8V118om0fUbLT0YF9MKUm7BGTQB+Sm06gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410885;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
-	b=cr4WfTXrAp+GAsnBiuTmGns2CGu5bZuUkejZ9NM/gink1i0NwHaGjDb/yDYLYqvxDhED
-	 ewZle7APuGv97gH3KO2pb+hnSgUObwDTwAuDHBfuqPm4z2B65pB137XaQ9s8sdKmPzFTn
-	 8cA68Oqnf6XCPZjMYnprioKeTxsy58wQSPWO1OXge+EZuddZQx8Uyftj6iQPBSQhuaPvH
-	 KULuYfQOTTAE5O3XSdwE0AUHp9s5X8CeUNfLl+95Z6ZpwSu8hNUFJfgFrd0jcRLSqOghi
-	 +wipkiZXufhUsafLqdQy98WVTi5S5/CP+BJf6+iDwopAzYjOGbzacTa9co5Qkl+r5zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410897;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=p8O4vxmpnQITiWlVQ819XHv2DdO75xQ2U4DXjFVaQgM=;
+	b=BSF4hB/EXLYNAhfcgWVKWALLS7Hu56K1tkg33EZAwQGAcmUOry0b6aKOXS30OF4h49mz
+	 QcV0mM0iXi9YvsPPpfgMZ11qS3NOZmhRfE90PmhN1uFj0E3xlJeplS+GD/XCL3+ulDbtG
+	 Y8wX9S3PQvj8Aq8VWudqx6t6UlvBYdYDID5dpyXmQC80vpeoYFhgm5svQv7zxS1OnE7Ul
+	 NUMtj7t0ZpHOd4qmsNnZ6DgklnFVn6DGJRiIFhqK5PfdhCrF99LOUW9FHIwXpAIP8dsx3
+	 TvejdpQwzkw56G9YOXJvSWmYE/lPVmiBEF3apnLRSwgJ4TN96jB8Tze908jGPSt6bLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IY5/ZC7z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHMGjUIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C22606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389EB606A321;
+	Wed, 16 Dec 2026 08:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY5/ZC7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2701F01566
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:48:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHMGjUIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 137AF1F01562;
+	Wed, 16 Dec 2026 08:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410885;
-	bh=gM+BFyEmzX8vBgZNV2J/KJzRdKa6LQ8skV74SpuQucs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IY5/ZC7zB1yxmAcHOqqUW+yHS29+85m5xERUluTFx0OJRHGND5GrLkjboSvvM6TqO
-	 uPu6u4xqAtuoZlUSwEVtoCPDdZamtreUXNr7Vmm1wT/BJt+jAxZpD0TOgGtUvakleg
-	 pIiyD5O2cATlw4qF6FEUgZF6NWoVdCm/l/lTgrUigVPKKtqi7gd3Jzy0A91dXk9snT
-	 D7vIHqx40bHKiP6vlRFF29J85KsIlgfsv05nycsjOes/y1cFvv42562VSG9kY8PbEJ
-	 PCFS7yPcIUQJcvpWW6iCl2sat79sttyXvB3X0sfnIvawm7d/uWvHTwQB9X5x+/rdn8
-	 SFIi83pRrKIMg==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so1004952e87.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:48:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEWAht5o4nZB3yrW3qWt4Pau0BWhBuIw6ggRP/EQPj+m8VhjNQZ5iYEGtvWJ5lN35055A2wYu9EdwAP@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrvaTB9UMTfze9bWEvTmJj8nGSeeGTg78He58F96fZgAWyaebq
-	42bg4bxGydAOV+FKeOD8y1845LrYPO7ztHokbr4pJnnE2F2Nyr0a0COGeqgOIYHsDwB1P8KqF7S
-	7Pj9+SM18+RmxFlhptrBYKm8zM3aex7k=
-X-Received: by 2002:a05:6512:1108:b0:5c3:97e6:b9e0 with SMTP id
- 2adb3069b0e04-5c54bedf9b2mr589714e87.27.1797410883850; Wed, 16 Dec 2026
- 00:48:03 -0800 (PST)
+	s=k20260515; t=1797410896;
+	bh=p8O4vxmpnQITiWlVQ819XHv2DdO75xQ2U4DXjFVaQgM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=PHMGjUIWPovc6kc8Gz4EfC8yfF7hSllJdtVHNDMToYIuE0htU4buJiu39tfs3hCRv
+	 ZAm+XKEIK+63SQ9OO2J1jSpXvRVQL4dKUR6avz7ukS71Q9DhQmRrC5b/iclsGQz9Np
+	 8u60VpSy++4T9xjw0szJnmoJvUEICxKP6q9DImibxV63PSvpO8yp7CqKwbgOfKsHmJ
+	 mikki6vgo1QVC/PwhvZs3R+K02GbV9OiOq2G+T+fvUXMfFP16VTUlk57+nKda1EtGH
+	 gv3qQaA9nhWMpRMaKvjjzyk1HiQ0okWvg4B/E8SXknMExQn554c8zLLgJGd/wN2hrG
+	 BnjTJkpkrsvdw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,45 +49,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
-In-Reply-To: <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:47:51 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qY5HSLqtbjMTxCFJfn7-Xy1Ig3v5Q-ZajXyVZmLfhlZdfAXpavSxiqLQ0
-Message-ID: <CAD++jLkyJ7m-B397vD85OgpHkUWHTMQDVu2hDxaTTETyJKaC2Q@mail.gmail.com>
-Subject: Re: [PATCH v2 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
- trivial-gpio and add diodes,pi4ioe5v6408
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] dt-bindings: remoteproc: qcom,nord-pas: document the
+ Seca DSPs
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+ linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261214-seca-dsp-v1-1-e94f74fb6a3c@oss.qualcomm.com>
+References: <20261214-seca-dsp-v1-1-e94f74fb6a3c@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 09:48:13 +0100
+Message-Id: <179741089317.18224.8199404523468949900.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
-<gianfranco.mariotti94@gmail.com> wrote:
+On 2026-12-14 16:42 +0100, Bartosz Golaszewski wrote:
+> Seca keeps the Nord ADSP and the first two NSPs with the same registers,
 
-> The Fairchild FXL6408 and its pin- and register-compatible second source
-> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-> interrupt output.
->
-> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-> to document reset-gpios, power supplies, and interrupt controller
-> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-> fcs,fxl6408.
->
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+"Seca SoC"
 
-This makes me feel trivial-gpio is a bit harmful if it classifies complex
-things as trivial without a blink.
-Anyway:
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+> interrupts, power domains and memory regions.
+> 
+> Document them with the Nord compatibles as fallback.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Yours,
-Linus Walleij
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
