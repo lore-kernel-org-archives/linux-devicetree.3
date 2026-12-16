@@ -1,56 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386319;
-	b=5oykl+xM4aWxjxd1QZdG28oWJGfYDElp2vPcuXGX/kPykH96sP7LBQct476mOc+Pilxc
-	 iBtTxi1rsThsUgEUlBRK/vkhG2CwzhyO//PKlM72i/BlinIxm/kvFwjwheQU7yWumZbed
-	 qsSeMpk5nii3zn62YGXqk4PYSd9fcr0I8gaavHC4770fgmNn+J2V5opsHUiEQKWak2QiD
-	 wnsfSFrDUmK0WQzGdsN1eVhG+XHyy+kkC1TKDipVjSQdiNJOYG2wHx0zX0qzyZM/0gBoX
-	 RYszwM0isTd6+evHCHc31wuJiGHXKDjm+IFn24xvPxQ39vn+TFVvbAgI+C1kwByvSew==
+	t=1797386669;
+	b=zGQsKxSVfLg9Tc6Pd6Vy3c8lWberoAoOn/cCf6g5J5XM3hZWtoQgZ9NHG1X55KvvwBrp
+	 9xqnmxwgyTqER+xxUIPi8H2qji0z45fnVj23JJVFhxm+sxHZwXQ15m7ZfOi8iiC0vaYw/
+	 lDUZMuoNS79Gt0AYOfjzhnbOLqS/CTWaUiGxL/F3nwPHZOXvoxN6eV3YrPkNQz4uV+pSY
+	 wKutB8FUZNXtE95hofbKHsTTT0K5YYp41PQvppCtfRLBPK7lTwoZCf/CIkqGJr1+W7kxg
+	 FuX9vBCRyQKHAEmA+cH5fWcitShwE2NESc4zrL5vfICY4YasQOXSzs5HvnuE2lktoJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386319;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gdGr0cyWTH5lRDghjLJG8EzcPgDMN4D9pRaGdD8yOJA=;
-	b=JLyDbF11AZLD9aGsd9CuEpSOad+7PLCepNeg23I8/gMZdoQUiMWU5T7PjEXGcRTAebLD
-	 BB4ChggQTMHXJNeE1IHF0lTd/vou60oHe/KHfnNhgnpcTwNKpS/FneDCCBGZUJoLDhHr/
-	 zXt16TBreQx1XVLhf3Gv11RNmqWzzifdsWwfdJ/N5n2+YlyQ4zTHUPp4BD/pdetJ2CrNq
-	 cCj0AW5URKUz1MC7xEKpqsAof8qmDJS7aaPV9hMYmeYVl3JwZZHFKS3hvYuaOsurqCC22
-	 Nx1jtv0ydd8DLCk6lp7TPwK4NbmHj8rqIfzUsuvNtgvfJ6kQy7QChi4+iFu/BvhspVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386669;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=;
+	b=nN/vZ8eBUXzKjO2vlMccpzbzj388UntMtRKlGsn/k1+K9MOkq1loetgnUWNSkW+Q+GdE
+	 iEj/1Ln8xmZcB7/aWMgYAVzXns3WiHKKF1BnXRuVmAeazAYLnBix83UmAPj+ltK/eU8aY
+	 VpyzvY9CpNp8rA5wBkFFw/SbL0V5nqskIZg01RWzrLQfJ5GRgDdIPrVHwf/Aj9Ml3Btwn
+	 2WXrSpPWUU7L0dbtZP7L9mOUbaZ+e9Xzc9XSTUwAGOPEAJX+8I3eH5mWrP6HGx7N3DyWd
+	 evhuVohO4gTCzlLkBiZso1tdsrnS+HpgWps4ig/+3eXv002q+nb6aESqeYeUDVNFK4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAWmJI+L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=M3QCVOk+;
+	arc=none smtp.remote-ip=160.236.53.153
+Received: from mail-m16023653153.xmail.ntesmail.com (mail-m16023653153.xmail.ntesmail.com [160.236.53.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF88C606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B549606A31D;
+	Wed, 16 Dec 2026 02:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B549606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAWmJI+L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD1A1F00936;
-	Wed, 16 Dec 2026 01:58:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386318;
-	bh=gdGr0cyWTH5lRDghjLJG8EzcPgDMN4D9pRaGdD8yOJA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RAWmJI+LTbHvYsS+c55FqMsclxPzvZROtkZmrhQ23W266SSBlK05DWknrHfStBoAr
-	 F+0EDogeEJZ5YFxsaJcjwpzpAx97MeamNk7AS4rSiz31UebEQDClV8Fi3KMHf8blAB
-	 CST4wDpraiC9IeSphcmr9FXeiTO0B0jrSr1G93xRM9OhYO+UYpZnNOfYHGNGLX+vAv
-	 2jR1Fv/iTkXeE/dbmV4h9Ow3EVM+YqB3c6WZadtfvMRq/n+yMNE3yyaFtPWvp6ZGU2
-	 OvT4kNSZDF4aSvUOULSUKaR3QPoQFGaCOM1m6BHq6xo0eFuZl/u/EET206B0G+4yb3
-	 AFb3WX1IgBnqA==
-Message-ID: <sashiko-outbox-271836@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Santos" <jonathan.santos@analog.com>, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
-References: <cover.1797213543.git.Jonathan.Santos@analog.com>
- <d486d08820b32588058fd006c5460c1a1a6f639b.1797213543.git.Jonathan.Santos@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=M3QCVOk+
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 711368943;
+	Wed, 16 Dec 2026 10:04:15 +0800 (GMT+08:00)
+Message-ID: <f1ebcf51-8b76-473d-8a75-16c5bbad7079@rock-chips.com>
+Date: Wed, 16 Dec 2026 10:04:13 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,66 +48,109 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 01:58:38 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/15] RK3568 NPU support for the rocket accelerator (RFC
+ v5)
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net, heiko@sntech.de,
+ ogabbay@kernel.org, joro@8bytes.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-1-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27c97d67603a7kunm9941a2ed8c2c6b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSx1IVh8fSB8aTBpDGkMaTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=M3QCVOk+NMLZu2WZ2w17dR3QfgnGS+++mrhCuL7e9FMzFKQ9W7xRUmGMPqn3o3CuMY8sISvfeA42RVVaCRKK1xlaKgNE++3IOwKfQW/wpjQ/V31Stxj/JPRqQNBUuHRODqU9ePUIlRT9dCyyZXzBH8rGqlokJEKNXYwiejPj32I=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=DZyp+eF025i+3LrFsBIP9TRzcxul+lhcruZdeWCv+t0=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: iio: adc: ad4000: unsafe adi,ad7983 fallback for
-  ADAQ7980/88
-- [Medium] dt-bindings: iio: adc: ad4000: missing ADAQ7980/88 uModule
-  power supplies
---
+Hi,
 
-commit c1714b1832d1dcaf7adfab6fefb99b15b4ee57f4
-Author: Jonathan Santos <Jonathan.Santos@analog.com>
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> RFC v5: RK3568 support for the mainline rocket accel driver, on top of
+> v7.4-rc4. Tested on a Radxa ROCK 3B (RK3568, 8 GiB) with Mesa Teflon
+> (gahingwoo's rk356x-teflon branch): conv2d-cal int8 matches CPU with
+> maxdiff=1 (stable across runs) and MobileNetV1 int8 classifies cat.bmp
+> with top1 match, maxdiff=1, exact=99.2%.
+> 
+> Patches 1-5 are the generic teardown fixes (also posted separately as
+> Arun Iyengar's accel/rocket v4 series). 6-8 add the DT nodes, 9-10 are
+> Jiaxing Hu's two fixes (command-stream scale=1, no probe-time 1 GHz
+> clock kick) with his Co-developed-by. 11-12 fix the NPU MMU compatible
+> and power the NPU power domain on ROCK 3B. 13-14 are the 8 GiB fixes
+> found while testing on the 8 GiB ROCK 3B: the RK3568 NPU AXI master and
+> MMU page walker are 32-bit, so both GEM pages and IOMMU page tables
+> must stay below 4 GiB. Patch 15 is Jiaxing Hu's submit error
+> propagation (from Armbian build PR #11860), kept with him as author;
+> his rate-change quiesce patch from the same PR targets rocket_devfreq,
+> which does not exist in the v7.4-rc4 base, so it is not included.
+> 
+> Known issue: a WARN_ON in rk_iommu_domain_free fires from
+> rocket_postclose when the last file closes with the domain still
+> attached (harmless, output unaffected).
+> 
+> Tooling disclosure (per Documentation/process/generated-content.rst):
+> portions of this series authored by the submitter (notably the code and
+> changelogs of patches 1-8 and 11-14) were drafted with AI assistance
+> (Mistral Vibe), then reviewed, modified and verified by the author
+> on a ROCK 3B board as described above; patches 9, 10 and 15
+> are Jiaxing Hu's own work. All Signed-off-by tags are the human
+> authors'. Testing: conv2d-cal int8 maxdiff=1 (3/3 runs) and
+> MobileNetV1 int8 top1 match on the board; series builds clean on
+> v7.4-rc4 (aarch64).
+> 
+> Jiaxing Hu (1):
+>   accel: rocket: Return the error when a job of a submit fails
+> 
+> Midgy BALON (14):
+>   accel: rocket: Introduce per-SoC rocket_soc_data
+>   accel: rocket: Derive DMA width and core count
+>   accel: rocket: Add RK3568 SoC support
+>   accel: rocket: Reset the NPU before detaching
+>   accel: rocket: Keep the IOMMU domain attached across jobs
+>   dt-bindings: npu: rockchip,rk3588-rknn-core: Add
+>   arm64: dts: rockchip: rk356x: Add the NPU and
+>   arm64: dts: rockchip: rk3568-rock-3b: Enable the
+>   accel: rocket: Count the RK3568 command stream in single entries
+>   accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe
+>   arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the
+>     NPU MMU
+>   arm64: dts: rockchip: rk3568-rock-3b: power the NPU power domain
+>   accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+>   iommu: rockchip: Use a 32-bit DMA mask for RK3568 v2 IOMMUs
 
-dt-bindings: iio: adc: ad4000: Add ADAQ7980/88
+It appears that these titles are corrupted...
 
-This commit adds the ADAQ7980 and ADAQ7988 datasheet link and compatible
-strings, with adi,ad7983 as fallback, to the AD4000 device tree binding.
+Additionally, please consider ordering and splitting your patches
+appropriately so that people from multiple subsystems can review them.
 
-> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml b/=
-Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
-> index 96e01a97dd952..6e11c6e121e00 100644
-> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
-> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4000.yaml
+> 
+>  .../npu/rockchip,rk3588-rknn-core.yaml        | 27 +++++++++-
+>  .../boot/dts/rockchip/rk3568-rock-3b.dts      | 24 ++++++++-
+>  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi | 38 +++++++++++++
+>  drivers/accel/rocket/rocket_core.c            | 20 ++++++-
+>  drivers/accel/rocket/rocket_core.h            | 20 +++++++
+>  drivers/accel/rocket/rocket_device.c          | 16 ++----
+>  drivers/accel/rocket/rocket_device.h          |  3 +-
+>  drivers/accel/rocket/rocket_drv.c             | 28 +++++++++-
+>  drivers/accel/rocket/rocket_gem.c             | 17 ++++++
+>  drivers/accel/rocket/rocket_job.c             | 53 +++++++++++++++----
+>  drivers/iommu/rockchip-iommu.c                | 25 +++++++++
+>  11 files changed, 242 insertions(+), 29 deletions(-)
+> 
 
-[ ... ]
-
-> @@ -83,6 +84,8 @@ properties:
->                - adi,ad7980
->                - adi,ad7988-1
->                - adi,ad7988-5
-> +              - adi,adaq7980
-> +              - adi,adaq7988
->            - const: adi,ad7983
-
-[Severity: Medium]
-Is adi,ad7983 a safe fallback compatible for adi,adaq7980 and
-adi,adaq7988?
-
-In drivers/iio/adc/ad4000.c, ad7983_t_spec and ad7983_chip_info configure
-a 500 ns conversion delay and a 1.333 MSPS maximum rate, which is faster
-than both ADAQ7980 (1 MSPS) and ADAQ7988 (500 kSPS).
-
-When a DTB boots on an older kernel without explicit adaq7980/adaq7988
-entries, the adi,ad7983 fallback waits only 500 ns before reading samples
-and sets the offload trigger to 1.333 MSPS in ad4000_spi_offload_setup(),
-corrupting conversions and overclocking the ADC.
-
-[Severity: Medium]
-Should adi,adaq7980 and adi,adaq7988 model their uModule power supplies
-as standalone compatibles instead of inheriting the bare-ADC supplies?
-
-This schema unconditionally requires vdd-supply, vio-supply, and
-ref-supply and sets unevaluatedProperties: false, which rejects the
-uModule LDO, reference buffer, and amplifier supplies and forces boards
-using the on-chip LDO to provide a dummy vdd-supply.
-
-Because new required supplies cannot be added later without breaking DT
-backwards compatibility, missing rails should be described up front as in
-sibling bindings like adi,ad7380.yaml and adi,ad4030.yaml.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797213543.gi=
-t.Jonathan.Santos@analog.com?part=3D1
+-- 
+Best, 
+Chaoyi
