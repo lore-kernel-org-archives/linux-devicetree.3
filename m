@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406913;
-	b=gnHyEmqIqEu8q93LMcEvkEIzX6O2ra2NqNq68BEpiLdPHvDI5sDn51InC+PltOZymync
-	 cEiY4M8Qd3V47V+GgppDvT1oskWJHPGMkxgMev7OSI43HCxg9CSfnxvLblxBTTf/Wh/KB
-	 5i0eOdMQETaDoJViw5jbGp0FmB8e1vfUIZICaWyE1k6B2hkoSHWuKFQc8YWtYhvHqz3Fi
-	 a1MAtpAR+yedoj7goBP9Df1UdeJ7FJtC4/in3VKysuTgdW47j3hPGk64xKzgyBGAr8jky
-	 VKQIa4WhPviVO3zcwiLmCEjLEoD6Ga7Gtlsm90mRS14YoZQ7P3tyL3ZBfcS9NJBuYKA==
+	t=1797407029;
+	b=jGhUe2kU3FtO9TgbSAcSXZc6B3lHDELG9T0R5pGk5MZbCbF8OvdIQ81Mal38GZdhgrV6
+	 zrevZ3zGjD7/bhRKYBpfuBL9+mtqFhhlGllgl5Uvwk64K0ZrpxbUoqOGQQYZusew+uVOu
+	 hGJ+qqy15TG0B1Js2gqbVuKB6hSUUmOSJAS2Wa1IITwvOUVkxw61jhgJdWxPLMQqEPzgm
+	 QPoqmgF+uwDSi+WJdMqZtmwcU3/rom05HAJqA7IGPbcNOMQrgp8qJWauYlQL/SLssDy0U
+	 yUb7AS9Q/0ZDa5zQdyV1nZNH8HLvQ3GZj4pYSEPfRKi/2EWnwlOTyHhEnPPo65/HuUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407029;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Bmij916UnDk6nXFgR5aS13OeQeejO/Yqxdqix57XkV8=;
-	b=rBmuahweS9/t8NRzwXXZh84dXdSFOdyzf4lge2luXFvFTZAVnCYF06LOb2xqhl0gpa4y
-	 bKhME/XpFCI7soA69KABWJDt8Js5j8zN78j2EmdCcsHopgmK3HhniQ3nJIhAfY9n8pVQP
-	 FS34X7wEFuVU5ddg5HWLc2qpJLhWKq5tq7rxFh/eq5Gd5ilWEQTzwy5uDZXRjopnJV7tn
-	 XdiL0oEYhyje4YuD/L4St6/w73pBgXJU68AN1M8JKkLqiqqNeUiMgHgnegkgZ1/Ko4+qD
-	 45V95I+Or36WtxtgoRJJ//ya7OT4paVg5tJldNVeFcA01Z+hFZ8LhstatOPB7BmDYIA==
+	bh=30z3N9tVhBY+AwUCOrMgEORiu0HC8ONVeAJA4ckB/nw=;
+	b=uQiTFl2Tq3TRKTD3xypFOTVQ/YmLwdkrCII4foc5KCozcN3VHAT0zFkLqEVFAMU3tpfv
+	 HNPEPOEel1z1J/Ss1F7bn3LTkdUwS1oWVo6wlpKR24q1PHL0/glztCpjf2syCNm8TIclA
+	 5wASTvYASL/m83768B11hVh2kZ/fix6dTHGQ+z/n9eMF6ck9eJa+h/k40EhxiiQwru2l0
+	 D32KBI+cN+uxpBrUxMzmF28q6eXVnm354GCnIZSjyFwjV+2jA/NWUL5YAC4gT+R8LPTzh
+	 l7nhum96AO2Nu6fAT5djgArPBwG55CSE/sjnrCF/VnHI7u0GxEYWov4uMvFI9eCPCIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJVd7mov;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdJc2st+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C413E606A31D;
-	Wed, 16 Dec 2026 07:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9BB606A31D;
+	Wed, 16 Dec 2026 07:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJVd7mov
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E821F00936;
-	Wed, 16 Dec 2026 07:41:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdJc2st+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C631F00936;
+	Wed, 16 Dec 2026 07:43:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406913;
-	bh=Bmij916UnDk6nXFgR5aS13OeQeejO/Yqxdqix57XkV8=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=CJVd7movG4iT4uqNYdimKxRUKamOZL7qpTisGpXbpul8e9kqS59f+v8ZAh5vIQOLq
-	 Mmha8AiGfY/WWgzP0HD1qnVs03CXvvPBBiPvoxzUdTCGBP2TgtHHu7cvMo4OAYfkDW
-	 LtIcTUvVxeljntwMr6J31WaH8NwKNfX6XyDyth3NMWB4dlDP5ghXOpuIMDLl0WE50X
-	 54cuAp46k7/W4xC8agQJ2syvyjwVAv6RQMxZrNQnAfAPOWEqSqBZ7h8FjpE6CnyxlG
-	 f6+VoQi81yA8a97UQXbDMsH8T6GrF6D8kq4trKkYRCO2UYmO2AL87QTBncYXpQuNKQ
-	 oHMyzx6Nm2XGg==
-Message-ID: <f83e5041-33f5-4446-a9c1-29cfea9c6265@kernel.org>
-Date: Wed, 16 Dec 2026 08:41:47 +0100
+	s=k20260515; t=1797407029;
+	bh=30z3N9tVhBY+AwUCOrMgEORiu0HC8ONVeAJA4ckB/nw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IdJc2st+JcukbFk2CqY0+d3vIyAwYz8uTnGAoaT0uIeJr3YrO04Rx/sy16yfQk+O3
+	 ukQ9BmvtGooVO7JxMPQAsUkUg+CGq0TcekRVYCoMOt02JnaUj8R/NaS7q1ks0cfJmM
+	 24fIqr/QCQVWH3PBy3XQxGsWEGVAPw4igKBgpnKE1Yp+tcINxpKpDvb2jLOgWFPnU6
+	 oNcva+tH3ntz1Rkyv8soBTIADtkter7vFiA7ZzCocixV8v0Hmz0rwpggalQY0Kxi2L
+	 SHfiwQAn1da6xGgQkkSo/EN5E1nY8LizGY3bWU3RRdOBkY7mHKCQDc5O2gOC46/zAo
+	 Yj+30NW+Av1lQ==
+Message-ID: <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
+Date: Wed, 16 Dec 2026 08:43:41 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,20 +52,22 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
- additional block resets
+Subject: Re: [PATCH v6 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
+ hardware
+To: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+ Troels Vognbjerg <hekatombe@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
+ <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
- abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>
-References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
- <20261215-married-asp-of-artistry-bc5aed@quoll>
- <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
- <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -110,27 +112,42 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
+In-Reply-To: <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 16/12/2026 08:39, Krzysztof Kozlowski wrote:
-> On 15/12/2026 06:51, Qianhui Xu wrote:
->>> Some platforms provide more than one reset for the MDSS hardware block.
->>
->> Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
->>
->>> Only some? But you change it for everyone. You need to restrict such
->>> properties per each variants.
->>
->> The shared mdss-common schema describes one or two resets, and each
->> variant states its own bound: the other 28 platform schemas set
+On 15/12/2026 16:13, Manaf Meethalavalappu Pallikunhi wrote:
+> The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
+> that provides power monitoring and limiting capabilities for various
+> power domains in Qualcomm SoCs.
 > 
-> Really, where? I see no such code.
+> SPEL enforces power consumption limits to prevent thermal overload,
+> maintain system stability, and comply with platform power budgets.
+> It provides:
+> - Hardware-enforced power capping with configurable power limits
+> - Time window controls for power averaging
+> - Energy counter monitoring for each power domain
+> - Automatic throttling when power limits are exceeded
 > 
+> The hardware supports multiple power domains including system (SYS), SoC,
+> CPU clusters, GPU, memory, and peripheral subsystems, each with independent
+> energy monitoring. Configurable power limits are currently supported on the
+> SYS and SoC domains.
+> 
+> Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
+> 
+> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Tested-by: Abel Vesa <abel.vesa@oss.qualcomm.com> # ThinkPad T14s Gen 7
+> Tested-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com> # Asus ZenBook A16
 
-Not mentioning that I cannot even check as you did not bother to send
-the patch to all maintainers.
+Drop both.
+
+Please drop the tag, this did not happen. In the future, please add only
+applicable tags. Otherwise share how this code was executed and tested
+on the actual hardware (make process, like building code, is obviously
+not testing).
+
 
 Best regards,
 Krzysztof
