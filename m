@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410687;
-	b=sFfRTbUla63oKx7MsRj6x/HDh+W7sQZ4hlRZwa/tWIDv64ws90U4ifpsjzRL8LRYzehV
-	 aEnSU2fcHe4f++UbfynOsp7xFjm9MRQVzi2+gj+zs/k6WJAPIAo4TmUYz6BxE7DwUjHQD
-	 r8Lm1SZcss4f3SwvkwjbytU0pt/+6wdtgyOCv9H+b+MljZ9SUKEkIo0FuOVamwmIV5TyB
-	 kUGmLfnCoMxi63IXWDi4Go0UhQ7lc0gq9L7Gs3GRcjkym4QUaw1oD0ZC/VfBJkqpo566y
-	 PmPrc3GsbJtF8gJi6J1EijyX//PZftR+rXApgO+qEh2+kOQR98qBzIn0O08beMUu6QA==
+	t=1797410695;
+	b=D/5IdACy2T3vwBW59mso9AH1iMGVBSxyKAZ8tXtJ865119AkHtGVUvEmOVw+bMni/x6h
+	 tHoj5YyFozEf6Bn2WPsF/v2DP2oq6I/6LUQM0+qbFdMPlCnPd0DhyXE0ANpCQItLezJUB
+	 K6I9wJad/Kgrsws8MHPVDapoO5yOwJSnWICLheo+C84d1ztn6Q+oeIUrWy0oAZJFSgWre
+	 Lo5eOqiwtTZUwTIK8nze4f/MsrSEHgEh6Uph2DqXS3S/e+SqhfK/YJK4RPO9yQ+bPOEmD
+	 +XUSFR1woZsgMEesmYeqGqHA0iQLPBEpcMl7DtccXM4TOrVI2n4q5FR7karTZVGfOrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410695;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 X-Scanned-By;
-	bh=LI27MH8vx1q0yAal5EWRWHTXaIbBPxjgbudJovodk7A=;
-	b=rlQqYKEuGL6B3kBa0rO3qR0P5ANbw6e88npcN3/uPvmOa5DI6+pCgbnD3xAnQCqhACIn
-	 RVfwWy1QmXXc3emKMuQq12GFsPR71A/nbRpvp4qxD02WcTC+eVbu9Rh3WrZAbdI1pklIr
-	 fX6a1sHczf6tohRaTGx4nGTuTBCq8ILExgaAcpuzY+rt2IbPidQkzShbDLB2BckHk8rHS
-	 1m1NFi6y7tcqQN3rmwxgG7dEwgREma9KUgpas1cC304uckuUl1RabDgHNuDNcYSNHOqFw
-	 jsQm1l5yJXupSnjZ9DJR1Rj8ETl/0ovobv+E9wy5YZucS6brOkk823TV4xqYXjbBhwA==
+	bh=+mFz0cwJ5yofgjUtaNovE0vAatfafvPp64+BjOOGcvk=;
+	b=UOHJOuWr4GOVsqtPYaVb4fAXRlOMyEx8plMz5RWTO6ggvvB5Gntj3iT6R+LrKt8qQvXn
+	 bfRb3juCrlpFsHGGRVvURxHqIf8nzt+B4rtFii10sEDzYcDwN/pZ3o9rSybbAB+WdCiev
+	 XG0MTSxv8nVgVAWEbCxXRrpIzTEiYsr8+3/pQ89YaFfvntUC7RRuD6PVPhQoJ2CcVRlkJ
+	 aA1DLZ9i0lfHvaZiInTmrOeOEpCYvjkGBNzHGQqANgeFzj1jQLAplZpUa6ueKclMEYl/d
+	 Agzcvr979su1epHVkVAmzCcOWS8qKA86V6C0ayorP9lxiM9LigZNqjEu323pQvcBnyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T1hJdsaU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDubb3rl;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D8E606A320
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D8E606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623D8606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623D8606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=T1hJdsaU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cDubb3rl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797410685;
+	s=mimecast20190719; t=1797410693;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LI27MH8vx1q0yAal5EWRWHTXaIbBPxjgbudJovodk7A=;
-	b=T1hJdsaUrQO0jbj+4+6ChMiAN0zL0fDGFof+ZA13k6XUhOfh6lUcRjv103no6Z3b+UhNtx
-	3h0MqiV2HnGY+XVv09nMwgr7tKKukWlYr83aPPRllwtGDw4HhQcrhUh6k/mWnLyLai4bAB
-	AHyiPlKu+jrzJpBX3HEq9OCdowcm1yc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=+mFz0cwJ5yofgjUtaNovE0vAatfafvPp64+BjOOGcvk=;
+	b=cDubb3rlLZ6gjAZkgfgvbf8saswB+49z4XubsOILEflhBHeK3tTAR8iFXIn2g7ABVzK/vt
+	29+bzw59IGYjBmEKlqy5OeSJkVHQzS+5dhsG8dwth12qSYu4T+HVH8gLyzaU/HB/nTqlRq
+	7uWLmzYpPzZ7Dz2oWnzm5oKMXZZLBgk=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-279-N4BAH9fdPrK9G7dA9Lgzcw-1; Wed,
- 16 Dec 2026 08:44:41 +0000
-X-MC-Unique: N4BAH9fdPrK9G7dA9Lgzcw-1
-X-Mimecast-MFC-AGG-ID: N4BAH9fdPrK9G7dA9Lgzcw_1797410678
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-529-OKyk_hFdMly_-syGWTq6dA-1; Wed,
+ 16 Dec 2026 08:44:48 +0000
+X-MC-Unique: OKyk_hFdMly_-syGWTq6dA-1
+X-Mimecast-MFC-AGG-ID: OKyk_hFdMly_-syGWTq6dA_1797410685
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 427C119560AD;
-	Wed, 16 Dec 2026 08:44:38 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C9A671800488;
+	Wed, 16 Dec 2026 08:44:44 +0000 (UTC)
 Received: from aesteve-thinkpadp1gen8.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 284EA18004F9;
-	Wed, 16 Dec 2026 08:44:31 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A368B180034C;
+	Wed, 16 Dec 2026 08:44:38 +0000 (UTC)
 From: Albert Esteve <aesteve@redhat.com>
-Date: Wed, 16 Dec 2026 09:44:19 +0100
-Subject: [PATCH 1/7] rust: of: add Node type
+Date: Wed, 16 Dec 2026 09:44:20 +0100
+Subject: [PATCH 2/7] rust: drm: add connector abstraction
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,7 +75,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-drm_bridge_bindings-v1-1-6d6239c260c0@redhat.com>
+Message-Id: <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com>
 References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 In-Reply-To: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
 To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
@@ -95,143 +95,207 @@ Cc: rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  Albert Esteve <aesteve@redhat.com>, mripard@kernel.org, 
  luca.ceresoli@bootlin.com
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=4346;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410662; l=6927;
  i=aesteve@redhat.com; s=20260827; h=from:subject:message-id;
- bh=VoO7aYV8UQ7K9LZOgbXaFV+sL91XeZ2Q8ptELr+89vY=;
- b=rr3iwp2S+C7ucwXPU/98GiEvlska8/3b8y6Bl3kjDctmUkWqvBx1e2P2nY8mn93rmAc7sT83a
- AnaO64QaVm+BRHm6p/XE4P7Gcx5tegFcyN5JDSdPpulFIjWeFTmUXmy
+ bh=B3x0Tb+u1PHJ9UuqZtOltojZ1ElY4yF2ehHPMILz81M=;
+ b=l75OwyFO8eDHmaKuCTZ2c+0aUr5oHLnWfQnuWtCVPA08aYaErYeHZI95tiic/e5NUJ6Ik0tvn
+ 0GxQLfArQ7OBubJNUnWoeBLQSWmadU4y9ykIC4jNzzUsq2vqc5oWqKr
 X-Developer-Key: i=aesteve@redhat.com; a=ed25519;
  pk=zI2RBeZgocwYm3AkJW4CtjoJnKoDZrfBl1xe5Ed6h+U=
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Add a Rust abstraction for `struct device_node`, the device
-tree node type.
-
-`Node` wraps `struct device_node` type pointer and implements
-`AlwaysRefCounted`, allowing owned references to device
-tree nodes to be held. To do so, add C helpers to make
-them always accessible from Rust bindings, independently
-from the configuration.
-
-This abstraction is needed for subsequent patches, in particular
-for creating drm_bridge instances from a device's node.
+Add a Rust abstraction for DRM Connector wrapping `struct drm_connector`.
+Used by the DRM bridge abstractions added in the following patches.
+Since it is merely used as a raw pointer and managed internally by
+the DRM bridge core functions, the Connector does not need to expose
+anything else for now.
 
 Signed-off-by: Albert Esteve <aesteve@redhat.com>
 ---
- rust/helpers/device.c |  5 +++++
- rust/helpers/of.c     | 10 +++++++++
- rust/kernel/of.rs     | 60 +++++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 75 insertions(+)
+ rust/bindings/bindings_helper.h |   1 +
+ rust/kernel/drm/connector.rs    | 149 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/drm/mod.rs          |   1 +
+ 3 files changed, 151 insertions(+)
 
-diff --git a/rust/helpers/device.c b/rust/helpers/device.c
-index 3be4ee590784..d6087ac862c6 100644
---- a/rust/helpers/device.c
-+++ b/rust/helpers/device.c
-@@ -30,3 +30,8 @@ __rust_helper const char *rust_helper_dev_name(const struct device *dev)
- {
- 	return dev_name(dev);
- }
-+
-+__rust_helper struct device_node *rust_helper_device_of_node(const struct device *dev)
-+{
-+	return dev->of_node;
-+}
-diff --git a/rust/helpers/of.c b/rust/helpers/of.c
-index 8f62ca69e8ba..dca306852975 100644
---- a/rust/helpers/of.c
-+++ b/rust/helpers/of.c
-@@ -6,3 +6,13 @@ __rust_helper bool rust_helper_is_of_node(const struct fwnode_handle *fwnode)
- {
- 	return is_of_node(fwnode);
- }
-+
-+__rust_helper struct device_node *rust_helper_of_node_get(struct device_node *node)
-+{
-+	return of_node_get(node);
-+}
-+
-+__rust_helper void rust_helper_of_node_put(struct device_node *node)
-+{
-+	of_node_put(node);
-+}
-diff --git a/rust/kernel/of.rs b/rust/kernel/of.rs
-index d0318f62afd7..5a146100ae02 100644
---- a/rust/kernel/of.rs
-+++ b/rust/kernel/of.rs
-@@ -4,9 +4,13 @@
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index 3791af0aadc7..96f00809f32c 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -30,6 +30,7 @@
  
- use crate::{
-     bindings,
-+    device::Device,
-     device_id::{RawDeviceId, RawDeviceIdIndex},
-     prelude::*,
-+    sync::aref::AlwaysRefCounted,
-+    types::Opaque,
- };
-+use core::ptr::NonNull;
- 
- /// IdTable type for OF drivers.
- pub type IdTable<T> = &'static dyn kernel::device_id::IdTable<DeviceId, T>;
-@@ -53,3 +57,59 @@ macro_rules! of_device_table {
-         $crate::module_device_table!("of", $crate::of::DeviceId, $($tt)*);
-     };
- }
+ #include <linux/acpi.h>
+ #include <linux/gpu_buddy.h>
++#include <drm/drm_connector.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_file.h>
+diff --git a/rust/kernel/drm/connector.rs b/rust/kernel/drm/connector.rs
+new file mode 100644
+index 000000000000..03b862553fa9
+--- /dev/null
++++ b/rust/kernel/drm/connector.rs
+@@ -0,0 +1,149 @@
++// SPDX-License-Identifier: GPL-2.0
 +
-+/// A device tree node (`struct device_node`).
++//! DRM connector abstractions.
++//!
++//! C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_connector.h)
++
++use crate::{bindings, prelude::*, types::Opaque};
++
++/// A DRM connector (`struct drm_connector`).
 +///
 +/// # Invariants
 +///
-+/// The inner pointer is always a valid, non-null pointer to a `struct device_node`
-+/// with a positive reference count.
++/// The inner pointer is always a valid, non-null pointer to a `struct drm_connector`.
 +#[repr(transparent)]
-+pub struct Node(Opaque<bindings::device_node>);
++pub struct Connector(Opaque<bindings::drm_connector>);
 +
-+impl Node {
-+    /// Creates a reference from a raw pointer.
++impl Connector {
++    /// Creates a reference to a [`Connector`] from a raw pointer.
 +    ///
 +    /// # Safety
 +    ///
-+    /// `ptr` must be a valid, non-null `struct device_node` pointer that remains
-+    /// valid for the lifetime `'a`.
-+    pub unsafe fn from_raw<'a>(ptr: *const bindings::device_node) -> &'a Self {
++    /// `ptr` must be a valid, non-null pointer to a `struct drm_connector` that
++    /// remains valid for at least the lifetime `'a`.
++    pub unsafe fn from_raw<'a>(ptr: *mut bindings::drm_connector) -> &'a Self {
 +        // SAFETY: Caller guarantees `ptr` is valid and lives for `'a`.
 +        unsafe { &*ptr.cast() }
 +    }
 +
-+    /// Returns the raw pointer to the underlying `struct device_node`.
-+    pub(crate) fn as_raw(&self) -> *const bindings::device_node {
-+        self.0.get() as _
++    /// Returns the raw pointer to the underlying `struct drm_connector`.
++    pub fn as_raw(&self) -> *mut bindings::drm_connector {
++        self.0.get()
 +    }
++}
 +
-+    /// Returns the device tree node of `dev`, if it has one.
-+    ///
-+    /// The returned reference is borrowed from `dev`: the device keeps its
-+    /// node for as long as it exists.
-+    pub fn from_device<'a>(dev: &'a Device) -> Option<&'a Self> {
-+        // SAFETY: By the type invariants, `dev.as_raw()` is a valid pointer to a
-+        // `struct device`.
-+        let ptr = unsafe { bindings::device_of_node(dev.as_raw()) };
-+        if ptr.is_null() {
-+            return None;
++/// This enum is used to track the connector status.
++///
++/// C header: [`include/drm/drm_connector.h`](srctree/include/drm/drm_connector.h)
++#[repr(u32)]
++pub enum ConnectorStatus {
++    /// The connector is definitely connected to a sink device, and can be enabled.
++    Connected = 1,
++    /// The connector isn't connected to a sink device which can be autodetect.
++    /// For digital outputs like DP or HDMI (which can be realiable probed) this
++    /// means there's really nothing there. It is driver-dependent whether a
++    /// connector with this status can be lit up or not.
++    Disconnected = 2,
++    /// The connector's status could not be reliably detected. This happens when
++    /// probing would either cause flicker (like load-detection when the connector
++    /// is in use), or when a hardware resource isn't available (like when
++    /// load-detection needs a free CRTC). It should be possible to light up the
++    /// connector with one of the listed fallback modes. For default configuration
++    /// userspace should only try to light up connectors with unknown status when
++    /// there's no connector with [Connected].
++    Unknown = 3,
++}
++
++impl TryFrom<u32> for ConnectorStatus {
++    type Error = Error;
++    fn try_from(v: u32) -> Result<Self> {
++        match v {
++            1 => Ok(Self::Connected),
++            2 => Ok(Self::Disconnected),
++            3 => Ok(Self::Unknown),
++            _ => Err(EINVAL),
 +        }
-+        // SAFETY: `ptr` is non-null, as checked above, and lives for as long as
-+        // `dev`.
-+        Some(unsafe { Self::from_raw(ptr) })
 +    }
 +}
 +
-+// SAFETY: By the type invariants, this type is always refcounted.
-+unsafe impl AlwaysRefCounted for Node {
-+    fn inc_ref(&self) {
-+        // SAFETY: The type invariant guarantees the pointer is valid.
-+        unsafe { bindings::of_node_get(self.as_raw().cast_mut()) };
-+    }
++/// The type of a DRM connector.
++///
++/// Mirrors the `DRM_MODE_CONNECTOR_*` defines in
++/// [`include/uapi/drm/drm_mode.h`](srctree/include/uapi/drm/drm_mode.h).
++#[repr(u32)]
++pub enum ConnectorType {
++    /// Unknown connector type (`DRM_MODE_CONNECTOR_Unknown`).
++    Unknown = 0,
++    /// VGA connector (`DRM_MODE_CONNECTOR_VGA`).
++    VGA = 1,
++    /// DVI-I connector (`DRM_MODE_CONNECTOR_DVII`).
++    DVII = 2,
++    /// DVI-D connector (`DRM_MODE_CONNECTOR_DVID`).
++    DVID = 3,
++    /// DVI-A connector (`DRM_MODE_CONNECTOR_DVIA`).
++    DVIA = 4,
++    /// Composite connector (`DRM_MODE_CONNECTOR_Composite`).
++    Composite = 5,
++    /// S-Video connector (`DRM_MODE_CONNECTOR_SVIDEO`).
++    SVIDEO = 6,
++    /// LVDS connector (`DRM_MODE_CONNECTOR_LVDS`).
++    LVDS = 7,
++    /// Component connector (`DRM_MODE_CONNECTOR_Component`).
++    Component = 8,
++    /// 9-pin DIN connector (`DRM_MODE_CONNECTOR_9PinDIN`).
++    NinePinDin = 9,
++    /// DisplayPort connector (`DRM_MODE_CONNECTOR_DisplayPort`).
++    DisplayPort = 10,
++    /// HDMI type A connector (`DRM_MODE_CONNECTOR_HDMIA`).
++    HDMIA = 11,
++    /// HDMI type B connector (`DRM_MODE_CONNECTOR_HDMIB`).
++    HDMIB = 12,
++    /// TV connector (`DRM_MODE_CONNECTOR_TV`).
++    TV = 13,
++    /// Embedded DisplayPort connector (`DRM_MODE_CONNECTOR_eDP`).
++    #[allow(non_camel_case_types)]
++    eDP = 14,
++    /// Virtual connector (`DRM_MODE_CONNECTOR_VIRTUAL`).
++    Virtual = 15,
++    /// MIPI DSI connector (`DRM_MODE_CONNECTOR_DSI`).
++    DSI = 16,
++    /// DPI connector (`DRM_MODE_CONNECTOR_DPI`).
++    DPI = 17,
++    /// Writeback connector (`DRM_MODE_CONNECTOR_WRITEBACK`).
++    Writeback = 18,
++    /// SPI connector (`DRM_MODE_CONNECTOR_SPI`).
++    SPI = 19,
++    /// USB connector (`DRM_MODE_CONNECTOR_USB`).
++    USB = 20,
++}
 +
-+    unsafe fn dec_ref(obj: NonNull<Self>) {
-+        // SAFETY: The safety requirements guarantee that the refcount is non-zero.
-+        unsafe { bindings::of_node_put(obj.cast().as_ptr()) };
++impl TryFrom<u32> for ConnectorType {
++    type Error = Error;
++
++    fn try_from(v: u32) -> Result<Self> {
++        match v {
++            0 => Ok(Self::Unknown),
++            1 => Ok(Self::VGA),
++            2 => Ok(Self::DVII),
++            3 => Ok(Self::DVID),
++            4 => Ok(Self::DVIA),
++            5 => Ok(Self::Composite),
++            6 => Ok(Self::SVIDEO),
++            7 => Ok(Self::LVDS),
++            8 => Ok(Self::Component),
++            9 => Ok(Self::NinePinDin),
++            10 => Ok(Self::DisplayPort),
++            11 => Ok(Self::HDMIA),
++            12 => Ok(Self::HDMIB),
++            13 => Ok(Self::TV),
++            14 => Ok(Self::eDP),
++            15 => Ok(Self::Virtual),
++            16 => Ok(Self::DSI),
++            17 => Ok(Self::DPI),
++            18 => Ok(Self::Writeback),
++            19 => Ok(Self::SPI),
++            20 => Ok(Self::USB),
++            _ => Err(EINVAL),
++        }
 +    }
 +}
+diff --git a/rust/kernel/drm/mod.rs b/rust/kernel/drm/mod.rs
+index fd6ed35bc35a..a0b1553d277a 100644
+--- a/rust/kernel/drm/mod.rs
++++ b/rust/kernel/drm/mod.rs
+@@ -2,6 +2,7 @@
+ 
+ //! DRM subsystem abstractions.
+ 
++pub mod connector;
+ pub mod device;
+ pub mod driver;
+ pub mod file;
 
 -- 
 2.55.0
