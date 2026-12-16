@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797410593;
-	b=oskfwRUEv28KYVd1ShPyiHpdcVNFM8diDV1XQK4FTnQKjdyYDx8HVTtB12AKP8oh/hRS
-	 Fd9HkYB4+BcQInpheBQI4chf6BG2RbMhzVFwcGjuzl9KILHAznWvuUWw2kFLEiqkJ2Mzj
-	 aeOHxuc/kgXlqCbvCFWBdH/EzekN/dv4m3Zp5dwnOzoe0/J38XjvAsEF9I5ACvy42LjE1
-	 l78euwn50POUu4f0V2D1JxtCtYo+o8THVWJJ7tZmxk6ECbwj5udnc7ye4Hx9PM6vloa/u
-	 szUMkR45DyGTOhc5CC+bMp8D536/Rp7+hKFimGBdaZ3J1aAyjhST3orgaBtDk/JoIyQ==
+	b=y+AG1CFOAWni9vZffD+KJw9iO8VShlB2EWI6PNTr6AUSqkrcNHkMDIDqlvl4hb9ftZDJ
+	 EeyyuljO3uf35yKJ0FroZ72d/8XrQY9GveUIJwP/QG6G8eWBDEZjZ/GNEXgOECoapG7i4
+	 5m17JpiDe9QrvM9Qyz8kuf1+vwpAmYdBOCMDfk+a50qJemryk9D6alMC2J2OBQL39iA2Q
+	 9OuTEIfnwyCcWqqNknmVQibEQrj3dWASzQXhC1XJ4eJe2sz9hDBsAJvhSYewXzNyQSZ20
+	 wIXWGr9iZUSWNdmtbOjh2Win/5HA0B5IvdPjWWOsvU9bU3MBiiSlebuEL1zrxGy69oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797410593;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=R6i9rrHKijkMT9JQcl4sTPDe2gz3fVJ6XfF/vx+2TiI=;
-	b=B+iaDa/5VH9srU3jhiIk+0mgQdP7QGPyK1DqC6u8jZ/HZN8BjGfY1nVT+rYdzyIAu8FH
-	 m63rOS0caNIfRlXeMTmV+xrhZn5ABo3D9E8/0GoLSG67oLIZqgDr0kXnxlnrp384BVS6B
-	 WZtJmt09kiAwB+m3Q+6/fe3uyUqiflXbZkzOcwjZOss/xBRpAvueTOH8PGzLX38y5ot8A
-	 M7+k3SIEQTVXYyaEz6TFbJ/ZeWLd29EjE7jB53pdo1lVaPbaQcMnBtrf0zjZZSmaf9LqT
-	 GoYV+xSxrUbg+cRQ3FXJNfKFL8QLTsM8ewO2q3NVVglc1JKcbqa51wVy02rWneacqHw==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
+	b=Q+2QqS+imK9bO8AF1yN2wpX324p17Q5r4rokNzDo77wDK5iRVtHc+UBpW6em3+VwM0xP
+	 6fhC7NyteJU2ok5HyLbFJDY5SSnEhYNlXYlf+V8V1I7c0VenbOBIKTaRp5S799MXSXlD1
+	 2oaYuI43/uYCSKMDK3IwmgjUypo9ClsEbJkM3rJ8nKAvNV8H9vf/TeDQBzg6n0txcB931
+	 bLdn3VRlsvpng/2RyA92NfM+b0apSRC1vWKpivoyxHZkT4w7I+UyVhdJbobx92FyOnshA
+	 J1gVTBLisR5ryqZYNsIRVX+5qWG7CiKBdxvQ0MZZLjCG3Dg7hrrtZNOnEe575xk1UWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+72Bkvt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA76606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B0606A33D;
 	Wed, 16 Dec 2026 08:43:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+72Bkvt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF291F01565;
-	Wed, 16 Dec 2026 08:43:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXHqQSsY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725021F01562;
+	Wed, 16 Dec 2026 08:43:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797410593;
-	bh=R6i9rrHKijkMT9JQcl4sTPDe2gz3fVJ6XfF/vx+2TiI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a+72BkvtBoCXCGp0bTLZNd4CDCjyfPSWTAqZtvwpkreSqrRJlE8MCzAIPANIbyt5L
-	 Uz158XIHgYpzfc+RWeqT17EjWE2Ew/pfNMitN++cTnFeowsh/vvVCiPby795ytWUaG
-	 pVkxhWt6MsPyeRSCnwc4DT6gTHBMxmNBLb7WzRjqpeiTELgL9eMutn9VvTePxXAyvK
-	 vuPtLdO8TygY8ZxljuKXXWWW0jS5iU8ZVPyMj2wO9O+lryjQfntfwX0rRqKbHR9rz4
-	 bEVAv0etTOfOHaVX004dby/aHKG2jlvlRjpFqXXBEkJyTAYWexw2sk0vFm733vXz/+
-	 3SjZwm3vL6cFw==
-Message-ID: <sashiko-outbox-272545@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 25/25] arm64: dts: qcom: x1e78100-t14s: add WSA
- speaker protection VI feedback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-26-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-26-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=FH/jnL/30bFblMKHUTuUWuAZuD/iu22jCqCWfLY/raM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jXHqQSsYO9qpBAsms4sWl1JXkNH9Emuotg6rGjG3H91B0nKo2CRqV1SGBNQeKp6RN
+	 kQznLpXmEVyyUT6ViIUe0h82E+IJ1YcMr56BVevwAaU8g/tbYBSYNc0r6dFlT1sAm4
+	 EHYQw1HVG6zXGodMuloFX9Ohph5QPT7h3PS19FBJZ9Mfu2Fkom2y/F0yiVDDeDpLbX
+	 veHqxedtJ2rDG8H7P9RlwkKS4gFaiHUwP1709Ssk76EUa65Uwi0/X4mKgAEF3FE03N
+	 ik1VhaD/ZVKycuDU3OHafgetglHmk66I+1BP5KubJoTMz3NO1rvbHKCtgV67+jabUr
+	 9dLUtA5+wbuBw==
+Date: Wed, 16 Dec 2026 09:43:09 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: qcom: rename the Seca TCSR clock
+ controller compatible
+Message-ID: <20261216-macho-mustard-groundhog-1ca37b@quoll>
+References: <20261215-seca-tcsrcc-fix-name-v1-0-a2106e51f378@oss.qualcomm.com>
+ <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,86 +63,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:43:13 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-seca-tcsrcc-fix-name-v1-1-a2106e51f378@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: x1e78100-t14s: duplicate swr0 capture DAIs
-  leak m_rt_count
-- [Low] arm64: dts: qcom: x1e78100-t14s: off-by-one swr0 VI capture DAI
-  indices
-- [Low] arm64: dts: qcom: x1e78100-t14s: wsa-dai-link sound-dai exceeds
-  maxItems
---
+On Tue, Dec 15, 2026 at 09:46:59AM +0100, Bartosz Golaszewski wrote:
+> The Seca TCSR clock controller uses the qcom,seca-tcsr compatible, which
+> on the cousin platform Nord, names the TCSR register block represented
+> as a syscon. Seca also has that syscon register range.
 
-commit e5a66244cd11d645394e1c9eba7bb4bdd2fee092
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+I see no relation between above statements. It does not matter that
+cousing platform has that compatible, because this platform cannot use
+other platform compatibles.
 
-arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
+Probably you meant something like - the name conflicts with other device
+like TCSR which you are adding in next patch.
 
-This commit adds the WSA8845 V/I sense DAIs, SoundWire VI ports, and WSA
-macro VI capture DAI to the WSA Playback link in the ThinkPad T14s Gen 6
-devicetree, and sets #sound-dai-cells to 1 on both speaker nodes.
+And then add the next patch.
 
-> diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi =
-b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> index 93c7e3a02041c..2242bbe59d94e 100644
-> --- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-> @@ -478,7 +478,11 @@ cpu {
->  			};
-> =20
->  			codec {
-> -				sound-dai =3D <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamac=
-ro 0>;
-> +				sound-dai =3D <&left_spkr 0>, <&right_spkr 0>,
-> +					    <&swr0 0>, <&lpass_wsamacro 0>,
-> +					    <&left_spkr 1>, <&right_spkr 1>,
-> +					    <&swr0 10>, <&swr0 11>,
-> +					    <&lpass_wsamacro 2>;
->  			};
-> =20
->  			platform {
+Best regards,
+Krzysztof
 
-[Severity: Medium]
-Does listing two swr0 capture DAIs (<&swr0 10> and <&swr0 11>) leak
-stream->m_rt_count and break playback?
-
-qcom_swrm_stream_alloc_ports() already allocates all mapped master ports
-across all slaves on ctrl->bus in one sdw_stream_add_master() call, so
-playback only lists <&swr0 0>.  With two swr0 capture DAIs, both share one
-capture sdw_stream_runtime and call sdw_stream_add_master() twice.
-
-When VISENSE Switch is off on both speakers (the default after probe),
-both calls pass num_ports =3D 0 and leave m_rt->port_list empty.  The second
-call then sees !sdw_master_port_allocated(m_rt) and increments
-stream->m_rt_count a second time, while hw_free only decrements it once.
-
-Once stream->m_rt_count reaches bus->hw_sync_min_links (3 on
-qcom,soundwire-v2.0.0), sdw_bank_switch() enters multi_link mode and calls
-sdw_transfer_defer(), failing with -ENOTSUPP because qcom_swrm_ops lacks
-xfer_msg_defer.  Using a single swr0 capture DAI avoids the leak.
-
-[Severity: Low]
-Are the swr0 capture DAI indices (<&swr0 10> and <&swr0 11>) off by one?
-
-qcom_swrm_register_dais() registers 0-based DAIs (0..8 playback for the 9
-dout ports, 9..12 capture for the 4 din ports in hamoa.dtsi), while
-qcom_swrm_get_port_config() maps index i to 1-based master port i + 1.
-
-Passing 1-based master port numbers 10 and 11 binds SDW Pin10 (port 11)
-and SDW Pin11 (unconfigured port 12, set to 0xff in hamoa.dtsi) while
-skipping SDW Pin9 (port 10), mixing 0-based and 1-based indexing in
-sound-dai.  Replacing both with a single <&swr0 9> matches <&swr0 0>.
-
-[Severity: Low]
-Does expanding wsa-dai-link's codec sound-dai to 9 entries fail dtbs_check?
-
-Documentation/devicetree/bindings/sound/qcom,sm8250.yaml limits codec
-sound-dai to maxItems: 8 for qcom,x1e80100-sndcard, breaking dtbs_check on
-both ThinkPad T14s DTBs.  Dropping the duplicate swr0 capture DAI brings
-the count back to 8.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D25
