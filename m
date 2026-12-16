@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430340;
-	b=xJpbFgL5XeE5Ib6diDltSamWnZl7ZGEI5OEm0cHFXeI3xPZRoUaHuF4gINqGN1u6/yg/
-	 CS4viKCEJxQygFkec2F2W1V01a+NrXTU2SyTIh7J1BZ3N9lgpqrxm8yDw6J71jzDHCKZW
-	 1TKfKk7hqL9m5LOxpKvQK3HnNbFKbbm/FSA4aENxGUWafbQIk47F/nKF9iya4sOFhyM75
-	 CCblSudHaUD24fuZzG0UITqeRo/kHUVcq/6PfHywu4Tv4IOtsBAl80nR8OFCNxjer9q/z
-	 jl1Y8wyexB5XVFXdkHLAO0xj11SLjY/WHNxFmrbufCu4aDkpIbLVzwWGiAUscZyRGiw==
+	t=1797430360;
+	b=G+bAcH3HEJcyfw1tqPH9xRPmxtcL4C//6BBMzAygDnMDAXVnalc9599fRsk5zFCFNlU8
+	 ktap7XTgv0r+vAmAK1OqO2R9uAh+sGOA39p2k2InvrEdKX1fytu3mTIsUA28ZNkD4JSto
+	 yALgGbcPGfGcHgzU0xIFD/ol6nnW3XhATmA0/BkKKFi8ALGXR5u32YHbwEvsH5XSPSXNA
+	 EGc9yH1L3o6YU/l8fq818WosrE7RkusFxOFhPl7pFl27XjiUB/EjR68vOpO64MdqiLSQj
+	 HJYCVhgKInzvOuv9QAuyUu+OxT6IrVMeDFyov+oyYJJ/vgyIJPlIHm00/GfWe3gn7Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430340;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=a+DIAxtJV9lVZ9fmER51m8LDC3g/uFVs6KyLJ7fPNvU=;
-	b=2gnuXAi7j7DUWnixdDL2yYDCotx/GWXJiXwSj2xzsyaRKj/XXFJE6Y1J4p4MFZfPwpdj
-	 gJ79w/KD1UiUn386d0QKLLZZgWV7RjDNCN8lwS6Nqc/jHDygeXUtpnCc4qjIglPAxiCoE
-	 Y7LZVqOxA8cm7YtAAYEJG01eubbvpaewD5arBGFKACSgcILWGevkTZFU4qMzivhKSMuDM
-	 Uw00OuTwCxwPCYZckFiPd6Zeznh4xj4kU7qY1d/jMn8+OObV+zF6Nuyixr/090+xCM2Sl
-	 4GAImvXbXegQvG0YNHW0zaSk7sabNfy9Nqyp9XRDKoVVV7IKdRH5QOHc0kT8SYam37g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430360;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=;
+	b=SvzvaWW8eWKgP9RIhxHHQE+GHKCPNpou+9nWGAVpH27JAThc2F4dn1LvxTFsIWlXrl08
+	 IT7F6pQ9ayqcoArunCMStPYtiZOW/ik74vNsPcnkEWX9d9xi0opWo5U7+Or0JAxEvJ9cX
+	 tdzeahKWW1Jd59XEuTloYynDpZgvuqRS5g+sQxH+zTWOLFpIlU6pLheAVBBFgrpoMSBZF
+	 1ZhGVmp9Std+hNBBHN0Q0WpklMCU528OdagpYlvN+pugWrUMzDhlr7KjjB9YuP6MB5BCF
+	 ZHLTWFeRIbQ2GMJpovqN4lxi2f8g3cckbqv9yrvDfRcfGgItfwItmvgTd8iItqimyqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMYGI1tc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EmX8TNLy;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLm5Ejc5;
+	arc=none smtp.remote-ip=103.168.172.140
+Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7847606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:12:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A547606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:12:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A547606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMYGI1tc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597041F00936;
-	Wed, 16 Dec 2026 14:12:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430340;
-	bh=a+DIAxtJV9lVZ9fmER51m8LDC3g/uFVs6KyLJ7fPNvU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BMYGI1tcvG8SWVUOMH7VTOUMoyxjroSQcB7U38WAYrRsURq0D3URK4jgfA+P0r9TY
-	 SWvN/RG90p+rI933Dp5g2U8Ps85dVpsKXGdYjLQmYo23EbfGd3K3FZrl8II/+PfqPB
-	 7b83GoYr1ff5ywPOp7Q7DBrwL6P69DiOGAS6k3RvCFCg+bHiXrIgJEItnBods4jZJs
-	 mtNZn4WDf31vHa4kB3x/SMYIDK9xZLLe8IuSP30yHOoBQ5Dy/wiE+UWr2BMF+cZYXQ
-	 ZICEcCHGQ/eK5uRNSUEIu9JWCGhsrVu5fELYPFqyvxDN5MPk15J8R4Wlkpz3ppSpIA
-	 mfyE1XtsXca0A==
-Message-ID: <sashiko-outbox-273173@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/5] spi: dt-bindings: andestech,ae350-spi: add Metanoia
- MT2824
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-mt2824-spi-v1-1-f588a5bd1082@bootlin.com>
-References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
- <20261216-mt2824-spi-v1-1-f588a5bd1082@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EmX8TNLy;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLm5Ejc5
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 306A4138030B
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:12:39 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:12:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797430351;
+	 x=1797433951; bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=; b=
+	EmX8TNLykCecOLE88LnP+i852ao0VD8XfaCLtVy/hSv7JXMHOhTxqlUUPXhg0Gcu
+	B8quZxOB7sVZtFmZUBGkI0rvh0ZLEN95hSiMHoTIYEIRqm30vcF8YNE+axopH8DF
+	/X9uEgwL52uVqO+uPiMw2xYX0lh3CBmCpNM5d3M7Quso1Gl4vZjYT/2uPpk7uhUO
+	WMWKTvXvw7eB37TSYHCGEcpB/xn9rNjxWf2CxhW4oEqxpFT3HkC3GMLGvpbq5r4S
+	lawoxw12+MK2Kp2Pq06KryId9qMrTYx58ySwKloppyClkHhH9yN3QzjwpMb5sMM3
+	A0Ht6Yy9tgXXiPcGYYTMCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797430351; x=
+	1797433951; bh=LQPkFtbp9Aku9dijIcIZFVOQOr/6w7EWRHPs0r7/hMk=; b=Q
+	Lm5Ejc5kYff+wonhn73Ko2+37lFCo6awqf5yhsPYWjXAHytfqOkOLariCpV8NkCE
+	Z2jvAAA9EGXk0UYURm9RNMrFLmgr1BE20OVMDbU8+crOh54Iu/5xuEpkaw9rODu6
+	56MZQ6uHMkNh+7ryDni4WlAg1o5U29E1jJnF7QGfF1LcSHfDjXbpGLI/8t8Yd8BK
+	+hsUC/rwd0pCbuutrCH2O5w7zDvP6RnUqynsA8Ym75iB6qF5NtLcnt2errC6nH3y
+	XNUUtznzGG3gERAf1xlEhvTFvTgjg/WtMeecXx04c9QYa47x60mw3trnd3voftma
+	8cj2Wrl2+msEDAZ5kif/w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797430351; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:oGiPdf/aRHmaI0XD2CvlR/0dROR2/FHzTvnxMwsYx83p7Sb
+	i8nDBKtWqC9vwDSXtpB31+WyJXbOAgh4udopZhdgMIDa2A6HctbwO+jCQCp4rPr4
+	0K9HC0iGnXnYWjOnyW+UbFU0QwsXFrOOVtziXOx8JwLOHTb+gRABIl21c9Elc1+k
+	VUTSMXeKcj5ki2zlKRw3xGjRIOFerEivVkQe79z1x9+AXcW3eslySbZGr4WtIYRj
+	en2geymxyV89Ixu94uH7uQFTd5RA/3lM11fppBuNaj/WvXzAszu7iBp9cOpnv/Gm
+	GWa5iaitvZHAg2tRKQ+2mPN1GSmkohM18UXezzQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:COdLlV3g1jzeLEu6eOsqOGiukuIKLF5j8uW3ROyuZkw=:8T5fgKzgyDiIuWCo+8iErSoKVvjb1hR6Dms54GzNF/8=;
+X-ME-Sender: <xms:SpwiayJbyTyqhzPmqaR2-FFscjawB205Gt87Id_F3zWDxekZESD9iA>
+    <xme:Spwia08tgyQs6GwvUtHD-xJaoZjPVq3X6r57dmuVJx0exmIDwcCzOz1Zb2mIGMOMo
+    TNI6xaey0IwMLr_ga5uPMOyqSvAp63-91gKVK3fzFzFFEHPsgT0HRfh>
+X-ME-Proxy-Cause: dmFkZTEfC75Me4VVb4lKocf4sABRjwooTrXsJcrqFeMSvR4oPzcoAiU5WbMG7KO5KSTGJZ
+    xYvrIQe+5WV1ePgrIwKHF8CRFEyN7VuUF86IUveU2Ka8CZ4jVFxzbE4uhE/zPADP7mS+sL
+    tGVHdMtgcuQNBIlOGZoj3hNgFLPSZT4sS1I9+qkzMdPCTNYOeO62IyZlINHK1Lu0LvMRpQ
+    mqE36LHMOPZr/A/3RQQcl3ZVwUDtHpgsdm22Vkfnry32pkI2YhbPHNHRyiDUkHSPPYpNvA
+    GLU2DToGZuMgRYRsqiTdmeWHtc34UT/eth7oAVXXe4+TPLU6sOl6a4k9ZmIqJhc9kpoEf1
+    CbkGL5YVYfLUVtDEkRsPMX138e+q0LpQRERoWn/mGUm+gRolQ+QgX3wf+ut2gvNfZz9kH0
+    H5a+Fcicmml1XI/8VpOeLZr+QRBVi4ESQYiFxekhC/M8w1GtD7EcyI/lFme3QN2GprbsLF
+    Suro3RVl7LP3P2iqtKvWK8PBKKbmnvA8PlhPMKE0pJPGcIL7W99WhLmBnwkmEACQfywr3e
+    RpEOYupOy6cr8nv/SVpDO3fjcKou8jtVbMciVdHIbZZfvXvFxnyoINveg/fR7yYTVZFtdw
+    2IoocXYCGugbH6SI/PHg3YdleGvVToef1pvOSV6TtUNKWned1wHEDiqYgHQg
+X-ME-Proxy: <xmx:TZwia7vgt-qADD2jxRRRpUJVkB_lvEsZXFUJ95yO1ofrcG6EFA6NSQ>
+    <xmx:TZwia62bCc79H2P_YSkpPaWN07mloY79IVKPqkD7NvT3bJzfMIUhxA>
+    <xmx:TZwia6xv3GA4nOUORVYA7d23gT01Be0m3bZs2x-D4Qelp3-GA1tHrQ>
+    <xmx:TZwia9WqGyUcN4mSF4Pi1-lZTTKxCtIumwrCP0nOYP--iW0N-VA33A>
+    <xmx:T5wia8fP9ROPxLJCgbKAL1vR_ODyRVZCAXhgnkNOlgKbz9WSsCCoVNr3>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 31FD5F8009C; Wed, 16 Dec 2026 09:12:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,72 +115,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:12:19 +0000
+X-ThreadId: AuayKE0_oREN
+Date: Wed, 16 Dec 2026 15:12:05 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
+ "Frank Li" <Frank.Li@nxp.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Linus Walleij" <linusw@kernel.org>
+Message-Id: <6b88f406-3ef1-4ed8-8161-b1aa0123c331@app.fastmail.com>
+In-Reply-To: 
+ <20261209-divo-ssgrlpcsrc-2966-i3c-v4-6-6e3098ede5b7@renesas.com>
+References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+ <20261209-divo-ssgrlpcsrc-2966-i3c-v4-6-6e3098ede5b7@renesas.com>
+Subject: Re: [PATCH v4 6/6] arm64: dts: renesas: r9a08g046: Add I3C support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: spi: unregistered metanoia vendor prefix in
-  compatible
-- [Low] dt-bindings: spi: missing per-entry items descriptions for
-  clocks
+On Wed, Dec 9, 2026, at 12:37, Diogo Ivo wrote:
+> Add the I3C Bus Interface node to the RZ/G3L (R9A08G046) SoC DTSI and
+> enable it on the RZ/G3L SMARC EVK, together with the required pin
+> control.
+>
+> The driver only consumes resources that are common to the RZ/G3L and
+> the RZ/G3S (R9A08G045), so the node uses the SoC-specific
+> renesas,r9a08g046-i3c compatible with a fallback to the
+> renesas,r9a08g045-i3c compatible of the RZ/G3S, following the bindings.
+>
+> The I3C pins are shared with RIIC3, so the controller is only enabled
+> when the SW_I3C_EN switch is on.
+>
+> The I3C I/O voltage can be set to 1.2V or 1.8V on the board through
+> the SYS.3 (I3C_IOVS) switch, so configure the pin controller for the
+> selected voltage through the power-source property.
+>
+> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> ---
+> Changes in v2:
+>  - Declare compatible with G3S fallback
+>  - Sort the &i3c and i3c_pins nodes alphabetically in
+>    r9a08g046l48-smarc.dts
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.6.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit cbbd65c0ad49e84f58e14af721194bfb3b53c482
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
-
-spi: dt-bindings: andestech,ae350-spi: add Metanoia MT2824
-
-This commit adds the metanoia,mt2824-spi compatible to the Andes ATCSPI200
-SPI controller binding, allowing two clocks with clock-names, an optional
-interrupt, and optional DMA channels for the MT2824 variant.
-
-> diff --git a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.ya=
-ml b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-> index 381042e07fd0d..3cb12daad4808 100644
-> --- a/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-> +++ b/Documentation/devicetree/bindings/spi/andestech,ae350-spi.yaml
-> @@ -17,11 +17,20 @@ properties:
->                - andestech,qilai-spi
->            - const: andestech,ae350-spi
->        - const: andestech,ae350-spi
-> +      - const: metanoia,mt2824-spi
-
-[Severity: Medium]
-Is the metanoia vendor prefix registered in
-Documentation/devicetree/bindings/vendor-prefixes.yaml?
-
-Neither this commit nor the rest of the series adds a ^metanoia,.* entry to
-vendor-prefixes.yaml, which causes make dt_binding_check (dt-doc-validate) =
-to
-fail and triggers checkpatch.pl warnings.  Registering ^metanoia,.* in
-vendor-prefixes.yaml should precede or accompany adding this compatible.
-
-> =20
->    reg:
->      maxItems: 1
-> =20
->    clocks:
-> +    minItems: 1
-> +    maxItems: 2
-
-[ ... ]
-
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 2
-> +        clock-names:
-> +          items:
-> +            - const: spi_ref
-> +            - const: pclk
-
-[Severity: Low]
-Should clocks define an items list with per-entry descriptions for the two
-clocks (the functional spi_ref clock and the platform pclk) rather than only
-minItems and maxItems?  Documenting each entry in items matches the dmas
-property in this binding and standard devicetree schema conventions for
-fixed-entry clock lists.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-mt2824-spi=
--v1-0-f588a5bd1082@bootlin.com?part=3D1
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
