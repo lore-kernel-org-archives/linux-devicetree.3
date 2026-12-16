@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409144;
-	b=zpDGvuhCiL16InzQ2P5KMB6hVs+9yks3zy2snphQ6btsulfT/YTrrc7h99bTHfmuhwEM
-	 sLPATbY+eiYNPjRD5pX5C09a4ip12FDNYwYzqCiEfMo64HrEY4/P1rh91bzaj+ir8xKKA
-	 MJXGzXT5Rg+zn4Ij0kCOkYQO1Zz7T5KmQwM78oHm5e1b1UjqcigRba5x/13WRT3weQNOX
-	 b1NY0lsgVCyduPl+BkAnY6FiCxo8jcFruE/Ct/WnN8SPy7D9gTSqptvHfgxCM7y9NZIl3
-	 mJ5vy7x6bP8TcpobrWFOxOd7Y2JPpd/lJADjqlh/fPUZGnaRMy0pYW8oZ/4XbYNok+A==
+	t=1797409157;
+	b=qnh/LE2hrsu9k1xe+NzU60vTezKoyPRhZTH/jF9t9mrKvcA1AbQ0iXdgOe42HLzXTNY9
+	 x4sI7dM0PvWmparuliaEzXYibJp6JAEOz/w9mPegXfAZ423Uepwrv/S3Sd2fIMs8y0J7Z
+	 XI1e8bF+35Vp7qb9STHsk9036FwxdyCyLXHQJOUqkG2Im/FmR4nP24U1FA9Gb5DE2b5NC
+	 aaHNIKeayquXeiuYMCN1yXqk5n1xOmvgUpq/5/D3bZlCeQ3JpamI8ePFcy5VPY1SeSzVs
+	 Pw+T3YhudhEd/vGjUz/DG/HU+IQ4xLhY0ui14uBwgR/cQO4eO46Y9i/wsWpc0pkBXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409144;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
-	b=dsJUkvVcf1XRZthwGMj/p6xfLSrOe+HJRkGol4IeumBEZLkiczgJALZ0UfPbzQmiIigx
-	 ze3Gqx53YjLVl2T0Kn0d7EkLrfjUdLALJOtmZcuDgFozpaRtavJx1off0lgQofM35/bN+
-	 CJaDrQMCmt2vZ0b2oaBLksFqOjzzp5LeNswXl6eB4CaNynaFVbDXnTyZnTSc3vKwdPxVu
-	 oid5P7iwR7Fx+e3Ye1sWBL+kTGrMccf6zuB4bFvXUKT4+UXPnwywML2pLaMD+YzQEIjjf
-	 pp1H+mxsr9OCdsrHfMl5nuvf4tQb/BGD71dDc/K2pKQkgZtY08chtdav2+LR+acekeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409157;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	b=4PU1ETQOZjx+EJ6R9OHWbTSAv65SlLZ4KTE7t2366BLqAr58Wv+W+bklXY3WExzl3PD8
+	 UE23xwBS6WTGllrptMgkmGA2Ws9ODLYUPsNUH7HK60dr8rughd9mEEKaQZXN4SDfjv8oe
+	 NPxGIoVruTFo7kGL/LbAU/1dqjrCoID6EJxuZxMllX4jUl5BS0z994n+5ihHLxZShA5YV
+	 EopBQAecJUUChFs1CpbTto2sc81NrMcPI3UWylqXnApkucygJA0SHRdU7PD1+iAWCw7/z
+	 p2sGEEc8meDRugO7rFlq556CXFdX3aRkkXlCe8jslxN/bffeBDMSLbML7c4JnDU8+UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EA606A31F;
-	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAB6606A681
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6631F00936;
-	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUxHjjym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE44E1F01574
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409144;
-	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i72TTyJV8NXFVJC69oLO/8VbXhJk0bcPXUzi04yEPMSlNRsXv6uAe485mOo5T2NKK
-	 hfpEMCL3IzmfPKeJ2+7Cz/0qusGzmAbOmz9Pb7O1GmdS2KPwrK/uWYNNaxXo6ad8h+
-	 oggenQzCWMvKHzimBLJRyj0XmcYp6vBS5KH9RK/dbElH+C7QSYdh4IObnhijtAfA6a
-	 A5oxR77byhtVaDfWuctcSeaRkDpS7hF5jAMX37tCEXdoNGyN2MLE1v2QrR1gw0Ddnp
-	 fv1N6VHJdYtN3RcasnwNNzVcVVtnpGcQ/fl9dHI6Sne3d3BG14w8r43x+VTah1oXhF
-	 r+8lNg7sVTThQ==
-Message-ID: <sashiko-outbox-272475@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 09/25] ASoC: codecs: wsa884x: register the die
- temperature as a thermal zone
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797409156;
+	bh=lv1r2DdLzZSEy64DdiY3AwbwkTDWmSQbWd/b+cdEm2A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CUxHjjymM//q609hHZvJcpwtV3W/7/9AL6up7aZcxfUbh+yEjYf/ByQhHbD2wQ0Nr
+	 qypn92kP4GyAUC5pr85XhHwRpsWSM6WGZavemuxdxr3x+oxYHp1J3rzAjWTSOaXqrf
+	 SM8VJtzw79YwSk+stPY6GwACSxfi9fX8u2oFVMItU7g9V9FyCg1lvk/+aAopv5JHAT
+	 Rjb/Klf3+lzaATyKcR2YMLhVyv3r66EtGk+qkCPby99pD3CWjA5TU0M3ePcKGfLnop
+	 Wbsk/Q5zTGzUavd8VoGO/vsJSgVR/zRr6AMj1QwaB9OVlzlMaIKbRwLD9vLzGk2yKC
+	 yz2bpYB1/WGZA==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso1471946e87.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:19:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEknFsueDlpm0HahgTAapH7r11tHfFVb44P6B4ZGXdR8GEt9PIoH2pvS5wgNm7ZYx23ZPOPIdT3heWJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvcAkSEN00bPnUTGQaKiWeUnmyqdEbwHLeYpxCdZ3ffqQGLExd
+	+3ifN1/3qmfYn0GQZyPEvTJByASLsinkIJzJ3pJQJNBHwHMHGHMlQ1DNIqpmePg0S1MAva3hRg4
+	50sdfx0x1kIotoXg44C+W6Fmg1yUzlL0=
+X-Received: by 2002:a05:6512:3e16:b0:5c5:93e:ec9e with SMTP id
+ 2adb3069b0e04-5c54dd3e1f7mr429419e87.63.1797409155523; Wed, 16 Dec 2026
+ 00:19:15 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,162 +59,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:19:03 +0000
+References: <20261213174812.54542-1-adilov@disroot.org> <20261213174812.54542-3-adilov@disroot.org>
+In-Reply-To: <20261213174812.54542-3-adilov@disroot.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:19:02 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+X-Gm-Features: Aa3M54qig7zBqXWNYT4Dsj_zB0fLPSdYaW0LB-PoXMSp7ccMQt3TviOEI5ceU1g
+Message-ID: <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
+ interface for drivers
+To: Rustam Adilov <adilov@disroot.org>
+Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ASoC: codecs: wsa884x: missing hw_init guard in
-  wsa884x_get_temp()
-- [Medium] ASoC: codecs: wsa884x: data race and TOCTOU on hw_init in
-  wsa884x_tz_get_temp()
-- [Medium] ASoC: codecs: wsa884x: enabling thermal zone wakes idle
-  codecs on resume
-- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
-  wsa884x_get_temp()
---
+Hi Rustam,
 
-commit 5ab59b0b0afee537a11c71ddaf016319cb305c60
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+thanks for your patch!
 
-ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+On Sun, Dec 13, 2026 at 6:48=E2=80=AFPM Rustam Adilov <adilov@disroot.org> =
+wrote:
 
-This commit registers a tripless thermal zone for the WSA884x die
-temperature so in-kernel speaker protection can look it up by name, and
-updates wsa884x_get_temp() to return -EAGAIN when the PA is on with no
-cached reading.
+> Add a new interface driver for MMIO connected realtek switches.
+> That is platform driver just like realtek-smi but uses the syscon
+> to get its regmap.
+>
+> Signed-off-by: Rustam Adilov <adilov@disroot.org>
 
-> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-> index 0409e7c5357f7..c69d9f9922003 100644
-> --- a/sound/soc/codecs/wsa884x.c
-> +++ b/sound/soc/codecs/wsa884x.c
+It's really a syscon connection in Linux terms.
 
-[ ... ]
+The fact that the syscon is actually MMIO-mapped is an
+implementation detail so keep it out of these files.
 
-> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
-sa884x, long *temp)
->  	if (wsa884x->pa_on) {
->  		/*
->  		 * Reading temperature is possible only when Power Amplifier is
-> -		 * off. Report last cached data.
-> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
->  		 */
-> +		if (!wsa884x->temperature)
-> +			return -EAGAIN;
->  		*temp =3D wsa884x->temperature * 1000;
->  		return 0;
->  	}
+>  drivers/net/dsa/realtek/realtek-mmio.c | 84 ++++++++++++++++++++++++++
+>  drivers/net/dsa/realtek/realtek-mmio.h | 29 +++++++++
 
-[Severity: Low]
-Can `!wsa884x->temperature` reject a valid cached reading of 0 degC?
+Rename these to realtek-syscon.*
 
-wsa884x_get_temp() accepts readings from WSA884X_LOW_TEMP_THRESHOLD (-10)
-to WSA884X_HIGH_TEMP_THRESHOLD (150) and stores them in wsa884x->temperatur=
-e.
-If the last reading before turning on the PA was 0 degC, subsequent reads
-while pa_on is set return -EAGAIN to hwmon and THERMAL_TEMP_INVALID
-(-ENODATA) to the thermal zone.  A separate validity flag or an out-of-range
-sentinel would avoid colliding with 0 degC.
+> +config NET_DSA_REALTEK_MMIO
 
-[ ... ]
+NET_DSA_REALTEK_SYSCON
 
-> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
-chip_info =3D {
->  	.info	=3D wsa884x_hwmon_info,
->  };
-> =20
-> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
-_mdeg)
-> +{
-> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
-> +	long mdeg;
-> +	int ret;
-> +
-> +	/*
-> +	 * OTP trims read back as zero until the codec is initialised. Report
-> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
-> +	 */
-> +	if (!wsa884x->hw_init) {
-> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
-> +		return 0;
-> +	}
+> +       bool "Realtek MMIO interface support"
+> +       depends on MFD_SYSCON
+> +       help
+> +         Select to enable support for registering switches connected
+> +         through MMIO.
 
-[Severity: Medium]
-Does placing the hw_init check only in wsa884x_tz_get_temp() leave hwmon
-reads unguarded before the codec attaches?
+through a syscon.
 
-The commit message says hwmon returns -EAGAIN until the codec is
-initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly.
-Reading temp1_input while hw_init is false bypasses this check and either
-returns -EINVAL from cache-only reads (d1 =3D=3D d2 =3D=3D 0) or calls
-pm_runtime_resume_and_get() -> wsa884x_runtime_resume(), clearing
-regcache_cache_only() and running regcache_sync() against an unattached
-slave.
+> +realtek_dsa-$(CONFIG_NET_DSA_REALTEK_MMIO)     +=3D realtek-mmio.o
 
-Moving the hw_init check into wsa884x_get_temp() and returning -EAGAIN would
-cover both hwmon and the thermal zone.
+Dito.
 
-> +
-> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
+> +#include "realtek.h"
+> +#include "realtek-mmio.h"
 
-[Severity: Medium]
-Is the unlocked read of wsa884x->hw_init in wsa884x_tz_get_temp() racing
-with SoundWire status transitions in wsa884x_update_status()?
+Dito.
 
-wsa884x_init() and wsa884x_update_status() update wsa884x->hw_init under
-slave->sdw_dev_lock, while wsa884x_tz_get_temp() reads it as a plain bool
-without synchronization or acquire/release ordering, and can race with an
-unattach before wsa884x_get_temp() runs:
+> +/**
+> + * realtek_mmio_probe() - Probe a platform device for an MMIO-connected =
+switch
+> + * @pdev: platform_device to probe on.
+> + *
+> + * This function should be used as the .probe in a platform_driver. Afte=
+r
+> + * calling the common probe function for both interfaces, it calls a com=
+mon
+> + * function to register the DSA switch.
+> + *
+> + * Context: Can sleep. Takes and releases priv->map_lock.
+> + * Return: Returns 0 on success, a negative error on failure.
+> + */
+> +int realtek_mmio_probe(struct platform_device *pdev)
 
-CPU0                              CPU1
-wsa884x_tz_get_temp()
-  if (!wsa884x->hw_init)
-                                  sdw_update_slave_status()
-                                    wsa884x_update_status(UNATTACHED)
-                                      wsa884x->hw_init =3D false;
-                                      regcache_cache_only(..., true);
-  wsa884x_get_temp()
-    pm_runtime_resume_and_get()   <-- regcache_sync() on unattached slave
+realtek_syscon_probe() etc.
 
-If the device is still runtime-active during the race, the cache-only reads
-leave d1 =3D=3D d2 =3D=3D 0 and return -EINVAL, which propagates out of
-wsa884x_tz_get_temp() to __thermal_zone_device_update() instead of
-THERMAL_TEMP_INVALID.  Note that wsa884x_update_status() cannot simply take
-wsa884x->sp_lock while wsa884x_get_temp() holds sp_lock across
-pm_runtime_resume_and_get(), because swrm_runtime_resume() calls
-sdw_handle_slave_status() -> sdw_update_slave_status() under
-slave->sdw_dev_lock, which would create an ABBA deadlock.
+Also look into Sashiko's ramblings.
 
-[ ... ]
+Other than that it looks fine!
 
-> @@ -2194,6 +2233,38 @@ static int wsa884x_probe(struct sdw_slave *pdev,
->  	if (ret)
->  		return ret;
-> =20
-> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
-
-[ ... ]
-
-> +			thermal_zone_device_enable(tz);
-> +		}
-> +	}
-
-[Severity: Medium]
-Does calling thermal_zone_device_enable() cause every system resume to wake
-idle WSA884x codecs and the SoundWire controller?
-
-Enabling the zone sets tz->mode to THERMAL_DEVICE_ENABLED, so on every
-system resume thermal_pm_complete() -> thermal_zone_device_resume() calls
-__thermal_zone_device_update(tz, THERMAL_TZ_RESUME).  Because hw_init stays
-true across runtime and system suspend, idle codecs run wsa884x_get_temp()
--> pm_runtime_resume_and_get(), waking each codec and the parent
-qcom-soundwire controller (keeping the bus powered for its 3000 ms
-autosuspend delay) only to discard the reading, and rapid re-suspend blocks
-in thermal_zone_pm_prepare() until those reads finish.
-
-Omitting thermal_zone_device_enable() avoids the resume wakeups while
-leaving thermal_zone_get_zone_by_name(), thermal_zone_get_temp(), and sysfs
-temp reads working.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
+Yours,
+Linus Walleij
