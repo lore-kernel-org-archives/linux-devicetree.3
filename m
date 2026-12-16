@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411468;
-	b=ER5uueCxd6ytqGHTOqXyBR48mkT4oxFCGZaEaffgwFyb/vyV6t8b+8xBC4Uks2QY1yD/
-	 2CM+R++I3R0RIKvz3M9HMPKx20CzScsdxeRfc0Zy58Doo+pEvCK/wb34WOOWDWvjLV8wx
-	 +XzBqcunUKhG/MFvTPZJvUVtxKoABlxo+jeA+qlfqjxGB370Wwy5lJtPayTpzGyM9PZqP
-	 YubjuiH0d4JVwh/wWRK1wDDl0UmQYMccuoLnRZ2D0tcvGD42GODyX7hqcrBkc0MX9J9Bg
-	 Wii5RUiDGsf1c0V0/+7HZGh3LXyHst0mz81EDiBJwZ7JmR0TDOv362s/bi2PYf/2Nhg==
+	t=1797411760;
+	b=jHXAvOhcGO8zicf/9KNypXH4ZQvJUPwTb1Xlv5SSSXzDXgPBOCQrrmTuX3IPtHPv1dZm
+	 Shd/4PASe4HTAY+vdYTIuOPoMMigmJcfqmtSVkO+UOBpDNRDGmdZymvx3dPTi18th1Mhk
+	 AOz2bq8LRdPofS4L9Xz9Yl09F8mguQyhlBB9FHui763YuHyWzSkm4RmlCJgqrCc0hQLvX
+	 T2xKgYaMlSuGkpBqg6P5q3fswVp2C4IUQLQVBJBo18HchQlWF+8hmKjjgqwJvbodwqxeW
+	 PFaq9lY1ugBAq1CHrMMcA2netnpgr+w4wPWVYweYmhZ6PksZGzzG/w4n4w7jkY+KQig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411468;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
-	b=dq+LKN0FYJ1fQcbW1dqWHS04z9wskxV+FQRqhdyFic6Kuop/1a2nzWFQoSkNJUUR7gHv
-	 b2BLsHBo7EUoSV/3Tcd+rB5faJQXYiL0uuWKUZMFML0SuyWJq0tpeKRdWqrprNpcKGRYm
-	 0yFk2IJX5rxhJKwBsli02i83MU02U6/d3u4bxZuqby8d8vjoeWYfvV2mF3ATfJ431GVpq
-	 zOSr1MJ+XN5QKTh1g9as1eMpH2go1jz3zuCnFQhRP+Khwrns35FxKvpFOWmJNiyVMgyiL
-	 blh7EK2C0rswEZMpAkcMjfApO233P76ZsKxU+jAOW9wj/le/CQ6uALqn4yHA/tSYaNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411760;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nGkUmp9ppKHvFvsUMXYIZ8tEpO5PHc2a6bbn15Ry7qM=;
+	b=TDoG8kM/wjuEVftS+UaUImJLz5t4Ym1bgTvbzTedGbaI33sGvnw6fjboS2DyBXtGTuce
+	 U0+RSgYU0iT32IGuhTIyQoUfkH5C3DZsRwEh1+F5DVRCgyEaeTrgwf2o1+fQ1y58DZxCF
+	 I22u//6xYMPC4RqbPK5pVUnpRVNqJQB7VyJNLYHWadEgb8dTbq/sHYqJ73vW34HQrTLkp
+	 W2mZaGfeIEOLqbvA7ATz4D/9uqDzFUzOWKO0QzRhpzo+0ZIB0IVzO5YWCdWyu8v7Kbwio
+	 wVOsOei8T5KnxqUEMyuH2ILylf6MSph1wQS4mXibTISgafqFzoZWt+pgkiHn+b26hSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LF/nIIZ1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXhaST+P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60DB606A324
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D45E606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF/nIIZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9211F01566
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kXhaST+P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45CE61F01568;
+	Wed, 16 Dec 2026 09:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411468;
-	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LF/nIIZ1++5b6zL4bsJyhycpUTNb4g2lmkmbH6svpagEVLkthwdO/3A8Bi0hN0WUr
-	 Zphy+l21FAu9gv1qqnu5oznJzKS43gH+VROj7CZoMhcJBifHwva8ENeAq+gQzXq586
-	 Xmg0sq33qFOKV3jZ217IG4E5GAOgKgOMLGfAu1vESIw2I7IMqIBlNfz9OjIwyfil95
-	 9nI5EENylbWLKAEO+SHjxEauDHmuPNJlw8ObdXc7oaOyGpALPFf91BXsO/eUHBTq6y
-	 jYSKjk5mfJT3V/iVa5NgXVn9LCME0ogUmjJ2J9P/Ml9UohegHfrGVRvOhW2wVxb3u4
-	 mw9meXyJWCoYQ==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so1108107e87.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:57:48 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFXTNWIkjuFnns5GEqlpYf8UjAF5MwO1rPKoyGpxfKL7rdB6apq2EJxjL5nx+ohkx/1Ir2jcxIJycDD@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdRQ3OIjIFZK94lCleCaNDCRX3mJQcMN5SUSoN7lR/m+nW5wN/
-	88PWWC6byfCzSM3BmiYgur+JXmHZy3gQIjxIocxOO4t1qDl9SHruR1mcielIYvwuq99Zfu2t39r
-	lfo/gaxCfZWUIrM+AS2pK0nY/gK06ajM=
-X-Received: by 2002:a05:6512:3b1e:b0:5bf:e540:85e6 with SMTP id
- 2adb3069b0e04-5c54bfd9e76mr627525e87.24.1797411467223; Wed, 16 Dec 2026
- 00:57:47 -0800 (PST)
+	s=k20260515; t=1797411759;
+	bh=nGkUmp9ppKHvFvsUMXYIZ8tEpO5PHc2a6bbn15Ry7qM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kXhaST+P0jjm6mbml92ldI80gGWLLMsNAkmwekgPynxZ/NkNrApoxmiqNBBt5X1Es
+	 +gruJliHxueeT1pfypWIefkboO/k+xiR9Z3L27uXRG+UPWko/jph0e/jIYdpBVL45c
+	 2SYVMyuF5MLnGeHVSjuo5G2V4zll1eVo6uYeVNMZ0a3IeHk8slhAyrVngB6J4yc81f
+	 WxCHPsvZyc0UDuvnAy+mlv9uZ8/lhix8dvqdBkNZW1Uiphtcu5HPZ81WEhXM48lzIp
+	 xzJJ2BTAhsecKLpKkkgabLZQmQgLermpyZSE7ECCKCScXpMdG3OqDV9VQ2QH3LfMBo
+	 WskIJc1XeAOzQ==
+Message-ID: <sashiko-outbox-272606@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Albert Esteve" <aesteve@redhat.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,95 +60,364 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
-In-Reply-To: <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 09:57:33 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
-X-Gm-Features: Aa3M54rtI4XZSXFhZmycQuFRFuVFXbeoidX0-s0Mh27_5ytvrYb9ac0Cv9sL8Bw
-Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
-Subject: Re: [PATCH v2 4/5] gpio: fxl6408: Add pull-up and pull-down bias configuration
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 09:02:38 +0000
 
-Hi Gianfranco,
+Thank you for your contribution! Sashiko AI review found 14 potential
+issues to consider:
+- [High] drm/rust: Bridge::hpd_notify() and attach() can lock invalid
+  HPD mutexes
+- [High] drm/rust: Bridge::new() omits drm_bridge_get(), causing UAF and
+  double free
+- [High] drm/rust: drop_bridge_data() drops T at unbind instead of
+  funcs->destroy()
+- [High] drm/rust: Bridge::new() and BridgeFuncs lack Send, Sync, and
+  static bounds
+- [Medium] rust: drm: bridge uses DRM_KMS_HELPER symbols without Kconfig
+  guard
+- [Medium] rust: drm: BridgeFuncs::mode_fixup() passes immutable
+  adjusted_mode
+- [Medium] drm/rust: BridgeFuncs::get_modes() allows negative errno
+  returns
+- [Medium] drm/rust: Registration::register() allows duplicate bridge
+  registration
+- [Medium] drm/rust: Bridge::new() accepts unbound Device instead of
+  Device<Bound>
+- [Medium] drm/rust: Bridge and Registration lack Send/Sync for bus
+  driver Data
+- [Low] rust: drm: bridge docs and commit message have factual
+  mismatches
+- [Low] rust: drm: bridge.rs touched imports do not follow vertical
+  import style
+- [Low] rust: drm: small bridge.rs and edid.rs kernel helpers miss
+  inline attribute
+- [Low] drm/rust: AttachFlags lacks inspection methods for
+  BridgeFuncs::attach()
+--
 
-thanks for your patch!
+commit bc0f4653df1497440527bdea0aed3e0ed8e8540f
+Author: Albert Esteve <aesteve@redhat.com>
 
-On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
-<gianfranco.mariotti94@gmail.com> wrote:
+rust: drm: add bridge producer abstractions
 
-> The FXL6408 and PI4IOE5V6408 GPIO expanders provide per-pin programmable
-> pull-up / pull-down resistor selection (register 0x0d) and enable
-> control (register 0x0b).
+This commit adds the producer side of the Rust DRM bridge abstraction,
+including the BridgeFuncs vtable trait, Bridge::new() allocation, and
+Registration for adding bridges to the global registry.
+
+> The atomic callbacks (`atomic_pre_enable`, `atomic_enable`,
+> `atomic_disable` and `atomic_post_disable`) do not expose the
+> `struct drm_atomic_state` parameter yet. Bridges that need to
+> inspect the atomic commit state cannot be implemented until
+> bridge state support is added.
 >
-> Expose both registers in the regmap access tables and wire up the
-> gpio-regmap .set_config callback to support PIN_CONFIG_BIAS_DISABLE,
-> PIN_CONFIG_BIAS_PULL_UP, and PIN_CONFIG_BIAS_PULL_DOWN.
+> [ ... ]
 >
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-(...)
+> `Bridge::new` wraps `__devm_drm_bridge_alloc`, fills `of_node`, `ops`
+> and `type_`, and returns an `ARef<Bridge>`; `Registration::register`
+> adds the bridge to the global registry, following the pattern
+> established by the panel abstraction.
 
-> @@ -51,6 +59,8 @@ static const struct regmap_range rd_range[] =3D {
->         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
->         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
->         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
-> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
-> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
->         { FXL6408_REG_INPUT_STATUS, FXL6408_REG_INPUT_STATUS },
+[Severity: Low]
+Are these two descriptions in the commit message accurate?
+
+The four atomic bridge callbacks in include/drm/drm_bridge.h and in
+BridgeFuncsVTable take struct drm_atomic_commit *state rather than
+struct drm_atomic_state (the BridgeFuncs doc comment repeats the same
+struct name).  Also, there is no panel abstraction under rust/kernel/
+for Registration::register() to follow.
+
+> diff --git a/rust/kernel/drm/bridge.rs b/rust/kernel/drm/bridge.rs
+> index 0cbf9492c30e0..00b7e54b55bd4 100644
+> --- a/rust/kernel/drm/bridge.rs
+> +++ b/rust/kernel/drm/bridge.rs
+> @@ -6,19 +6,23 @@
+> =20
+>  use crate::{
+>      bindings,
+> +    device::Device,
+>      drm::{
+> -        connector::{Connector, ConnectorStatus},
+> +        connector::{Connector, ConnectorStatus, ConnectorType},
+>          edid::Edid,
+>          encoder::Encoder,
+>      },
+> -    error::to_result,
+> +    error::{from_err_ptr, to_result},
+>      of,
+>      prelude::*,
+>      sync::aref::{ARef, AlwaysRefCounted},
+>      types::Opaque,
 >  };
->
-> @@ -59,6 +69,8 @@ static const struct regmap_range wr_range[] =3D {
->         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
->         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
->         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
-> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
-> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
->  };
+> +use core::marker::PhantomData;
+> +use core::mem::{offset_of, ManuallyDrop, MaybeUninit};
+>  use core::ops::BitOr;
+> -use core::ptr::{null_mut, NonNull};
+> +use core::ptr::{null, null_mut, NonNull};
+> +use pin_init::zeroed;
 
-But you clearly also have HIGH_Z also known as
-PIN_CONFIG_BIAS_HIGH_IMPEDANCE.
+[Severity: Low]
+These touched imports do not follow the kernel Rust vertical import style
+in Documentation/rust/coding-guidelines.rst (one item per line with a
+trailing // comment, and the core:: imports grouped into one block).
 
-> +static int fxl6408_gpio_set_config(struct gpio_regmap *gpio,
-> +                                  struct gpio_chip *chip,
-> +                                  unsigned int offset, unsigned long con=
-fig)
-> +{
-> +       struct regmap *regmap =3D gpio_regmap_get_drvdata(gpio);
-> +       unsigned int mask =3D BIT(offset);
-> +       unsigned int enable =3D 0, pullup =3D 0;
-> +       int ret;
-> +
-> +       switch (pinconf_to_config_param(config)) {
-> +       case PIN_CONFIG_BIAS_DISABLE:
-> +               break;
-> +       case PIN_CONFIG_BIAS_PULL_UP:
-> +               enable =3D mask;
-> +               pullup =3D mask;
-> +               break;
-> +       case PIN_CONFIG_BIAS_PULL_DOWN:
-> +               enable =3D mask;
-> +               break;
+[ ... ]
 
-So what about
-case PIN_CONFIG_BIAS_HIGH_IMPEDANCE:
+> +    /// Returns the dot clock frequency in kHz.
+> +    pub fn clock(&self) -> i32 {
+> +        // SAFETY: The inner pointer is valid per the type invariants.
+> +        unsafe { (*self.0.get()).clock }
+> +    }
 
-and
-case PIN_CONFIG_BIAS_DISABLE:
-for disabling the same.
+[Severity: Low]
+Should small kernel-crate helpers and direct C forwarders added here be
+marked #[inline]?  This applies to DisplayInfo::from_raw(),
+DisplayMode::from_raw(), all nine DisplayMode getters,
+Registration::{register, bridge, drop}(), and Edid::into_raw() in
+rust/kernel/drm/edid.rs.
 
-while you're at it?
+[ ... ]
 
-Rename the patch subject to something about implementing
-line config.
+> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: ConnectorTy=
+pe) -> Result<ARef<Self>> {
 
-Yours,
-Linus Walleij
+[Severity: High]
+Can Bridge::new() and BridgeFuncs be called with a type T that is not
+Send + Sync + 'static?
+
+Bridge::new() moves data into heap-allocated BridgeContainer<T> and erases
+T into ARef<Bridge>, so a non-'static T holding stack borrows causes a
+use-after-free once the creating frame returns.
+
+Missing Sync allows !Sync types to be accessed concurrently via &T in
+BridgeFuncsVTable::data_from_bridge() across DRM callbacks (for example,
+drm_bridge_connector_hpd_notify() invokes hpd_notify() after unlocking
+mode_config.mutex), causing data races.  Missing Send allows !Send types
+to be dropped on an arbitrary unbind thread in drop_bridge_data().
+
+[ ... ]
+
+> +        // SAFETY:
+> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
+> +        // - `container.cast()` is a valid pointer to the initialised
+> +        //   `BridgeContainer<T>`.
+> +        to_result(unsafe {
+> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on fa=
+ilure,
+> +            // so `data` is dropped even if this registration fails.
+> +            // Registering after `__devm_drm_bridge_alloc` ensures devre=
+s LIFO
+> +            // order: `drop_bridge_data` runs before the initial bridge
+> +            // reference is dropped, and thus before the container is fr=
+eed.
+> +            bindings::devm_add_action_or_reset(
+> +                dev.as_raw(),
+> +                Some(drop_bridge_data::<T>),
+> +                container.cast(),
+> +            )
+> +        })?;
+
+[Severity: Medium]
+Should Bridge::new() take &Device<device::Bound> instead of &Device?
+
+Unqualified Device defaults to Device<Normal>, which does not guarantee
+the device is bound as assumed by the SAFETY comment.  Passing an unbound
+device leaks BridgeContainer<T>, and a concurrently unbinding device can
+run devres_release_all() -> drm_bridge_put_void() right after
+__devm_drm_bridge_alloc() returns, freeing container before Bridge::new()
+finishes initializing data, of_node, ops, and type_.
+
+[ ... ]
+
+> +        // SAFETY: `__devm_drm_bridge_alloc` was successful, hence `raw`=
+ is
+> +        // valid and the refcount is non-zero.
+> +        Ok(unsafe { ARef::from_raw(NonNull::new_unchecked(raw.cast())) })
+> +    }
+
+[Severity: High]
+Does Bridge::new() miss a drm_bridge_get() before constructing ARef?
+
+__devm_drm_bridge_alloc() initializes bridge->refcount to 1 and registers
+drm_bridge_put_void as a devres action owning that single reference.
+ARef::from_raw() takes ownership without incrementing the refcount, so
+both devres and the returned ARef<Bridge> own the same kref of 1.
+
+When Registration::drop() (or a probe error path) drops the ARef<Bridge>,
+drm_bridge_put() frees bridge->container; subsequent devres teardown then
+runs drop_bridge_data() and drm_bridge_put_void() on freed memory, causing
+a use-after-free, refcount underflow, and double free.
+
+[ ... ]
+
+> +    fn attach(&self, _bridge: &Bridge, _encoder: &Encoder, _flags: Attac=
+hFlags) -> Result {
+> +        Ok(())
+> +    }
+
+[Severity: Low]
+How can a BridgeFuncs::attach() implementation inspect _flags?
+AttachFlags wraps a private bindings::drm_bridge_attach_flags field and
+only implements BitOr, with no contains(), BitAnd, or equality method to
+check AttachFlags::NO_CONNECTOR.
+
+[ ... ]
+
+> +    fn mode_fixup(
+> +        &self,
+> +        _bridge: &Bridge,
+> +        _mode: &DisplayMode,
+> +        _adjusted_mode: &DisplayMode,
+> +    ) -> Result {
+> +        Ok(())
+> +    }
+
+[Severity: Medium]
+Can a bridge driver actually modify adjusted_mode in mode_fixup()?
+
+The doc comment and drm_bridge_funcs.mode_fixup both expect the callback
+to adjust adjusted_mode, but this signature takes an immutable
+&DisplayMode, mode_fixup_callback() downgrades the *mut drm_display_mode
+pointer to &DisplayMode, and DisplayMode only exposes read-only getters.
+
+[ ... ]
+
+> +unsafe extern "C" fn drop_bridge_data<T>(ptr: *mut core::ffi::c_void) {
+> +    // SAFETY: Caller guarantees `ptr` is the base of a live
+> +    // `BridgeContainer<T>` with an initialised `data` field. `data` is =
+at
+> +    // offset 0, so `ptr as *mut T` is valid.
+> +    unsafe { core::ptr::drop_in_place(ptr as *mut T) };
+> +}
+
+[Severity: High]
+Can drop_bridge_data() destroy T while C DRM callbacks are still running
+or can still be invoked?
+
+Devres LIFO order only guarantees drop_bridge_data() runs before the
+initial devres reference is dropped, not that bridge->refcount reaches
+zero.  If the bridge is still attached to an encoder (which holds its own
+reference until drm_bridge_detach()), unbinding the bridge device drops T
+early:
+
+CPU0                              CPU1
+device_unbind()
+  drop_bridge_data()
+    drop_in_place(data)
+                                  drm_bridge_detach()
+                                    detach_callback()
+                                      data_from_bridge()  <-- use-after-free
+
+Dropping T in drm_bridge_funcs.destroy (called from __drm_bridge_free()
+once bridge->refcount hits zero) would tie T's lifetime to the container.
+
+[ ... ]
+
+> +    unsafe extern "C" fn get_modes_callback(
+> +        bridge: *mut bindings::drm_bridge,
+> +        connector: *mut bindings::drm_connector,
+> +    ) -> i32 {
+> +        // SAFETY: The C DRM core only invokes callbacks on a live,
+> +        // initialised bridge allocated by `Bridge::new` (see
+> +        // `data_from_bridge`).
+> +        let data =3D unsafe { Self::data_from_bridge(bridge) };
+> +        // SAFETY: `bridge` is a valid `drm_bridge` pointer per the call=
+back
+> +        // contract.
+> +        let bridge_ref =3D unsafe { Bridge::from_raw(bridge) };
+> +        // SAFETY: `connector` is a valid `drm_connector` pointer suppli=
+ed by
+> +        // the DRM core for the duration of the callback.
+> +        let connector_ref =3D unsafe { Connector::from_raw(connector) };
+> +        match T::get_modes(data, bridge_ref, connector_ref) {
+> +            Ok(count) =3D> count,
+> +            Err(e) =3D> e.to_errno(),
+> +        }
+> +    }
+
+[Severity: Medium]
+Should BridgeFuncs::get_modes() and get_modes_callback() allow negative
+return values?
+
+drm_bridge_funcs.get_modes() is expected to return a non-negative mode
+count (0 on failure).  Returning Err(e) here forwards a negative errno
+through drm_bridge_connector_get_modes() to drm_helper_probe_get_modes(),
+which treats negative values as a driver bug, logs drm_err(), and resets
+the count to 0.
+
+[ ... ]
+
+> +        atomic_create_state: Some(bindings::drm_atomic_helper_bridge_cre=
+ate_state),
+> +        atomic_duplicate_state: Some(bindings::drm_atomic_helper_bridge_=
+duplicate_state),
+> +        atomic_destroy_state: Some(bindings::drm_atomic_helper_bridge_de=
+stroy_state),
+
+[Severity: Medium]
+Will this fail to link when CONFIG_DRM=3Dy and CONFIG_DRM_KMS_HELPER is
+disabled or built as a module?
+
+These three helpers live in drm_atomic_state_helper.o, which is compiled
+into drm_kms_helper.o under CONFIG_DRM_KMS_HELPER (an optional tristate
+not selected by CONFIG_DRM).  rust/kernel/drm/mod.rs exposes pub mod
+bridge unconditionally whenever CONFIG_DRM=3Dy, so instantiating
+Bridge::new() in such a config fails linking or modpost.
+
+[ ... ]
+
+> +/// A registration of a bridge to the global bridge registry.
+> +pub struct Registration(ARef<Bridge>);
+
+[Severity: Medium]
+Can a platform::Driver or i2c::Driver store Registration in its driver
+Data?
+
+Bridge wraps Opaque<bindings::drm_bridge> (!Send, !Sync), which makes
+ARef<Bridge> and Registration both !Send and !Sync.  Since both
+platform::Driver::Data and i2c::Driver::Data require Send, bus drivers
+cannot store Registration to keep a bridge registered for the lifetime of
+the bound device.
+
+[ ... ]
+
+> +    pub fn register(bridge: ARef<Bridge>) -> Self {
+> +        // SAFETY: The type invariant guarantees the pointer is valid.
+> +        unsafe { bindings::drm_bridge_add(bridge.as_raw()) };
+> +        Self(bridge)
+> +    }
+
+[Severity: Medium]
+Can safe code call Registration::register() more than once on the same
+bridge?
+
+Because ARef<Bridge> is Clone and Bridge::from_of_node() returns an
+ARef<Bridge> for already-registered bridges, safe callers can pass the
+same bridge to Registration::register() twice.  drm_bridge_add() then
+re-initializes live hpd_state_mutex and hpd_mutex while HPD users may hold
+them, and each Registration::drop() calls drm_bridge_remove(),
+unregistering the bridge early and double-destroying both mutexes.
+
+[ ... ]
+
+> +impl Drop for Registration {
+> +    fn drop(&mut self) {
+> +        // SAFETY: The type invariant guarantees the pointer is valid.
+> +        unsafe { bindings::drm_bridge_remove(self.0.as_raw()) };
+> +    }
+> +}
+
+[Severity: High]
+Can safe calls to Bridge::hpd_notify() or Bridge::attach() lock an
+uninitialized or already-destroyed HPD mutex?
+
+__devm_drm_bridge_alloc() leaves hpd_mutex and hpd_state_mutex
+zero-initialized; drm_bridge_add() initializes them and
+drm_bridge_remove() destroys them.  Calling Bridge::hpd_notify() on the
+unregistered ARef<Bridge> returned by Bridge::new(), or on a cloned
+ARef<Bridge> concurrently with or after Registration::drop(), calls
+mutex_lock(&bridge->hpd_mutex) on an invalid mutex.  Similarly, calling
+Bridge::attach() before Registration::register() hits DRM_WARN and
+attaches the bridge with uninitialized HPD mutexes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm_bridge=
+_bindings-v1-0-6d6239c260c0@redhat.com?part=3D6
