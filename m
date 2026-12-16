@@ -1,112 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419570;
-	b=5sTjL8ZyDSXuy/eLOPo1gIe5nbmgIwJ1bd1pa90EX1SxXvoFTGC8dZgW83isPcgYHpR4
-	 XtNWTDDDunelOXHNXJaZQF76zfmD0DdDvNZQH92RLCYH+gl6QbEA7ug9wyV1nNW2BhjGd
-	 B0fUCu0YzdDYv7+RFP7QD+wdZMkJ0A+c/2MUkZLRt4HeGpxbCrW2pi1OjuZvXez8u9oZn
-	 ti4ol1ZoDn6f4MBcAQV2fwYDeCu5BzZQ98Me9rMiIPn7gbqO9qmfpbOTNMqShf0Jy7Ktr
-	 RNts1mbwPm3zYhaNB10YdhwCbzTwcUvPZQVryGBanXwNjVSJSy0pBhQry8v4OE5i/mA==
+	t=1797419665;
+	b=HkOrHauzSctVxnzOEK/QpTKQQLgOR6LRM+qo32/ZuhOyLS1I/7BtqvG97j1pI1BN26G+
+	 hcgDfSut0F/2gonxFmDQ/XNCZeSrXbPv9zJDarN7ZCH2JE7ZTgZ2CNpPfEobU4OqFbbHK
+	 qndI43pHk8zuhHpwfMbAcNOuYZ1KxE6t1awZ13unnHgFNXgWS+VyeO83IUy5Zat9FFYtJ
+	 mq7c7iFr9+FImvAF85aj6S1iQ40W1S02bUKWM+U1lmYO341Z2syN7G1wzQ48WZvM4TZSP
+	 UHVtusLv8FCUf0kwwXOhqPx9IzK8QEF34YCXYcs33CEP2uCu3xoXXm2urZfLQ0pLw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419570;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EN1XBdqaSiA+80OFkEsrJQb+126hbwuiyvofR9PNCsU=;
-	b=aDkMrttizWrjV3aYHa/QJ2bvTB4sHiIrbbXNeF1e9nytK0x9lFmTE9iEPzmHGbAoey24
-	 XfKHq5TBdRA3a/UiKOSU5olo3QxqW98X7KtJO9laRefUf3WQi5NuE+m2XbkbPE68IGL/r
-	 BzTMmefyJUR8IfxF4WkKjoiih3z0ubApa8yzuk689SnR9fbFdR2Cq+c5fepl45xAYWuBJ
-	 Xa0e058uwzA9mvS6hyuSF7ZaqUeRomYG3hS+cNMjmCHFfVABmVP01nhCcfpiFTzYyN5S+
-	 uZkauljpLhZkg8wxg/n60vlU77Bf6eNdyk5KsZlwFQ3liFB3XkmiWWMpa9WE3w243Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419665;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=q8hHJWP5LUE+9XytqrxJVlkmcnbFq/hU6NoQnruQWG8=;
+	b=zj6dBt5yXwDDEdDDxdibIeSZ0VMl6rkWq54flL6oLc8R3olQvKPdOOBkezZyRR7qmF/T
+	 wcaFNf34QdgowhrgzmNAAVl6pHdsrCmeV40PCRplIrhlhljw7YWRvBlu8SP8QFs4X9Mc/
+	 KckUEGMbiUfmT3MLM2rxg3zyFOv/CflA44pGTMelRaBfIN3D0CPKiWn+IZci5pC9STLJx
+	 41xR/kjFD8r1H8rmVJbPAa3Kv8D/dAYeQKqIYvPN3fPU2EKmdQnLonltdYD4im/foflV5
+	 b7ruvPj5qNZT0hW3feQzK8rNYtpDDOLm91zDd7fYt03JG21pQrzX/ONRWbNqYJGau+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H4fOdToU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dIjmu68a;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.171
+Received: from out28-171.mail.aliyun.com (out28-171.mail.aliyun.com [115.124.28.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACFB606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACFB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=H4fOdToU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dIjmu68a
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG9qBQj009098
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:12:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EN1XBdqaSiA+80OFkEsrJQb+126hbwuiyvofR9PNCsU=; b=H4fOdToUckDXN9PZ
-	bk2JJKVLdf8pLjHIWXQXWP/IBJtwwgsEk6gW4MSciMxzZysQ3K4zyMGIa2tCAw6I
-	5R34cYvkkUyewpT3sokBp7egQQZTTVfFDSzT0xf1Ito3LENJ/ppcmSXblItYay9h
-	MQFyzzqmuwQdGmMHvoch0O65NxinAsdOsbUlSIrZzHbus+C3mC6LunJaq6EPtI0C
-	fZ00ejH2jX3/4cawfzF0k9vAI5Uf4LoLlj4jFY01M3Vtj2GKjVLh2jSr+2Eo1lJQ
-	xvtN2naidTWOzDR6MkkeZGRvfmHZ2+I8Hs/myfnln2R1l+ixovQoimvvObexbf4c
-	zVqQDw==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0ge2x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:12:49 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55ece5baa1eso2518471cf.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:12:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797419569; x=1798024369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EN1XBdqaSiA+80OFkEsrJQb+126hbwuiyvofR9PNCsU=;
-        b=dIjmu68ax6fpF1foJVHsZPKVJCibiwI6emxGz++91pSjn+bKdUI1IVAe5UiJ7o5oUj
-         /g1C6zqdQclwaGpV37xbA0TMUfnxTEOcTzvNajJbqk6Fu6PqrM0UjClNgTddlt2lyvs/
-         qtZQSAlofbZkiATChFoDm1+Eb9XOjdR9tVd7PN1wEYw4nThh2ixcjbCprsSlGmc5ozTq
-         AKifs46S565XrueJjLc3zBJGvnRyK0GLOqNbSCDD77ee+rUQOYHIwuYdQcjod0TnjAkI
-         V8xHevWV+WlCxl/UUr44foQpBXeMsfX+usZcy7qHzR0K1xvm6Eo0tagd9XmZ1U9ysXvW
-         Fdow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419569; x=1798024369;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EN1XBdqaSiA+80OFkEsrJQb+126hbwuiyvofR9PNCsU=;
-        b=uTVnnTOI/cQQ70PKEh0DtGRaUY8wXdFUGxfZzwAA6+sysvxH1zEY1LLj6/RAeHt5xY
-         5AyWHfCGPSGkaJySm7ToYTsuSdbZRUTGUCbBjduEefx/mkZy3aY3oRb91Y5O9m/NNHkP
-         w6QY2Kb09moKe0C/ksgSGUROD9J627erxEhrWgEm+Rfey4ymX7h1PkspCtPCjWMVpV0f
-         /g5D1ffOUOwJrvBsPLsNjR2kKhEheWMYbwikOWIm+Eu9o2PDTR+ZUAEd596GP7QMjNay
-         chT9rk7zOoQVVUss6O8BNzANnDXM3SMWS0ZzdM8NvHeIJ126nuuvx1le45Fv/ondQw3b
-         aCUg==
-X-Forwarded-Encrypted: i=1; AL+hErEqEKb8y5oFTYBHfOJrz9dyIu1s/ns7jS3czBA9q/kR8xq2e2Tr0WJMvIUBLE7MQWgWmkfz1LcEMrj1@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcJCvGobkjcTO2uBsAYNmQjTnnFuQSfQ6u5/Z/V9uT+PU53p2A
-	CyXoFDWq/yBSvK5dbUKDY0jnA0rtZoNWuBdQqpoWjh5SYrVqOsZgPcqYU3AOtfUgFhajO1z3bVO
-	x40Qoxrur3KDPUAMMHlLq889F1bA6foL0P5vWu/xehFUPZHySc5xRDBPa4MG46WEl
-X-Gm-Gg: AZFdTZdsCjQWcb8CblTi0hv86RxmqPQX1Woj/BR9GzlFC1Wr+qerzOBZpsWUXHS5qQ3
-	aj8gSgVzwUaKLwte2hwoIXb5cKaK78KL+Yb8YDGiaUC9wnZi7SIupFL0pmtABNAXSzbtgCQ6MuI
-	Aea5pEJTtgz8UFXdNNgoJMQAM/U6v/hR04kaASXjgAN5V9tWHWQN5HCr98XM+qfdq3Vw4PhAEXw
-	Kixpa2MtnL1NJ4xPYqEnQW8V+nv32H9WMGpR/LjDSibV5tOdTmM8FMncwxJaEugnaQH8YA2bumO
-	kTFAWe0GDUC2xW4gdae9iO9v1wMgMhlo+RZneB6QB1TnU/MX9q3PuytkwjeHPqnAtSABXy+Qbub
-	RSnqL/I870mJ4zLo5Gbb/IA4fIB/EeNBZsgoUWB/Y+dmhnzWHm+abewVvkttcBS7BdbcDfvjkkR
-	M/K7M87g==
-X-Received: by 2002:ac8:140f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5603dda30dfmr39640571cf.3.1797419568656;
-        Wed, 16 Dec 2026 03:12:48 -0800 (PST)
-X-Received: by 2002:ac8:140f:0:b0:55e:adc4:9db9 with SMTP id d75a77b69052e-5603dda30dfmr39640271cf.3.1797419568125;
-        Wed, 16 Dec 2026 03:12:48 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ece8acsm68790666b.49.2026.12.16.03.12.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:12:47 -0800 (PST)
-Message-ID: <001391c7-fa83-42b4-bcda-7ac44a633e61@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 12:12:46 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B39E606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B39E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0641108-0.000121976-0.935767;FP=771057517983712370|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPEeuyO_1797419650;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPEeuyO_1797419650 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 19:14:12 +0800
+Message-ID: <e16beebb-315e-4df6-904b-1e8923c6b35c@motor-comm.com>
+Date: Wed, 16 Dec 2026 19:14:09 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,59 +46,360 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 6/6] arm64: dts: qcom: sm8550-xiaomi-ishtar: Drop the
- splash region comment
-To: zhongyuan026@gmail.com, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
-References: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
- <20261215-upstream-ishtar-dts-fixes-v2-6-a5883c2ebbc4@gmail.com>
+Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
+ 2.5GbE phy
+To: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
+ <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+ <sashiko-outbox-270406@kernel.org>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-upstream-ishtar-dts-fixes-v2-6-a5883c2ebbc4@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <sashiko-outbox-270406@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: qWD06lFk_YwlqIu-ntEA4vLg3ppbR4Sz
-X-Proofpoint-GUID: qWD06lFk_YwlqIu-ntEA4vLg3ppbR4Sz
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b227231 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=ScJsT_1EkTnALdG0PkQA:9 a=QEXdDO2ut3YA:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX0J6CyXce6QwC
- RlM5JcHpuuCLlJx2hXlQCN2idwuupxVVZEKcRje1Qw1dLizqG8/XvZaT8giFDNpLVxz0f8c3cfZ
- p/GMmyDIO8u5AvXbQt5SbvEvdn8bV0c=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NCBTYWx0ZWRfX2emXcRqXUAR1
- lSmGRIhbLyjDqwMIu+v4QfuHZDlbkczULn5uxT73vzURjpVCosW+lUPcU5utRv2VsYQJ0NianWq
- y8na5wroW0ksnywkLsONcI/m6gwISN+24StKxkcUNyrPNcnIe+orcoz7aTi0hWLfhrTBC50DzPj
- 0LY0FzenHHLwKHAJhAb5spNlhsHzlBL7H/HxuMpRovtRgYMHMx/bD8X9vvwtj00SyFxy+/TOnfa
- +QvmXtEZDCWnRoanr1+InodTXUSS6c03YuRlw3GpywHLgMwBcnYTI1kj+iIV2Rlo62T2k6eaFf4
- Vjje1Rw4Ks8VQTDbA+e0IcjCyV8Qicn7mq3DLv27XCgH7IfKDtP3ebexjhwwcGmb6gUiHKxCNqT
- ElstxXhf9oeHMJACmn8epQXb1zga7tSltbZDIeRrkXZDi22YoD0WUz8zaSJAjAJDFYWAI7fhBJy
- JEzRpmfoD0iJJPgg39w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160044
 
-On 12/15/26 6:16 PM, Zhongyuan Zhang via B4 Relay wrote:
-> From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-> 
-> Drop a comment that asks for the splash memory region to be named
-> "splash_region", which its node name is not and does not need to be.
-> 
-> Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
-> ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
+On 12/15/26 18:43, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 9 potential
+> issues to consider:
+> - [High] net: phy: motorcomm: yt8824_probe() returns 1 on sibling ports,
+>    failing probe
+> - [Medium] net: phy: motorcomm: yt8824_utp_shared_group() hardcodes
+>    10g-qxgmii base 0
+> - [Medium] net: phy: motorcomm: missing WA in
+>    yt8824_config_utp_init_paged()
+> - [Medium] net: phy: motorcomm: per-UTP register 0x3d0 skipped on second
+>    port of pair
+> - [Medium] net: phy: motorcomm: stale pause flags in
+>    yt8824_read_status_paged()
+> - [Medium] net: phy: motorcomm: bad unwind in
+>    yt8824_power_on()/yt8824_power_down()
+> - [Medium] net: phy: motorcomm: mdio_lock held across sleep polling in
+>    YT8824 reset
+> - [Low] net: phy: motorcomm: wrong kernel-doc name above
+>    yt8824_soft_reset()
+> - [Low] net: phy: motorcomm: duplicated PMA/SerDes wrapper in YT8824
+>    reset/power paths
+> --
+>
+> commit 4126933a592f78c84b1404bc31e28877bd1c21ee
+> Author: Kyle Switch <kyle.switch@motor-comm.com>
+>
+> net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+>
+> This commit adds support for the Motorcomm YT8824 quad-port 2.5G PHY to the
+> motorcomm driver using the phy_package helpers for shared register spaces.
+>
+>> diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
+>> index 958ea615678cd..10b289d299bd5 100644
+>> --- a/drivers/net/phy/motorcomm.c
+>> +++ b/drivers/net/phy/motorcomm.c
+> [ ... ]
+>
+>> @@ -3659,126 +3998,1942 @@ static int yt8821_resume(struct phy_device *phydev)
+> [ ... ]
+>
+>> +static int yt8824_sds_isolate_and_softreset_paged(struct phy_device *phydev)
+>> +{
+>> +	int old_page = YT8824_RSSR_UTP_SPACE;
+>> +	int val = 0;
+>> +	int ret = -1;
+>> +
+>> +	old_page = phy_select_page(phydev, YT8824_RSSR_SERDES_SPACE);
+>> +	if (old_page < 0)
+>> +		goto err_restore_page;
+>> +
+>> +	/* sds softreset and disable isolate */
+>> +	ret = __phy_modify(phydev, MII_BMCR, BMCR_RESET | BMCR_ISOLATE,
+>> +			   BMCR_RESET & ~BMCR_ISOLATE);
+>> +	if (ret < 0)
+>> +		goto err_restore_page;
+>> +
+>> +	/* For operations on the SerDes address space, the lock must be held
+>> +	 * throughout the entire process to prevent other PHY operations from
+>> +	 * mistakenly switching the address space to UTP, since the four PHYs
+>> +	 * share the bit that switches the address space.
+>> +	 */
+>> +	ret = read_poll_timeout(__phy_read, val,
+>> +				(val < 0) || !(val & BMCR_RESET), 50000, 600000,
+>> +				true, phydev, MII_BMCR);
+> [Severity: Medium]
+> Does holding phydev->mdio.bus->mdio_lock across read_poll_timeout() stall
+> every unrelated device on the MDIO bus during SerDes soft reset?
+>
+> Because sleep_before_read is true with a 50 ms interval and 600 ms timeout,
+> mdio_lock stays held for at least 12.5 ms on every reset (and up to 1.2 s if
+> a timeout triggers the retry path via yt8824_restore_working_status()).  The
+> same pattern is used in yt8824_extern_sds_softreset(), so each 10g-qxgmii
+> port holds mdio_lock across sleep polling three times during phy_init_hw().
+>
+> Since priv->shared_lock already serializes sibling YT8824 ports, the SerDes
+> MII_BMCR write can use phy_modify_paged() and the reset poll can use
+> read_poll_timeout() with phy_read_paged() so mdio_lock is released between
+> sleeps.
+>
+> [ ... ]
+>
+>> +/**
+>> + * yt8521_write_page() - write reg page
+>> + * @phydev: a pointer to a &struct phy_device
+>> + *
+>> + * Returns: 0 or negative errno code
+>> + */
+>> +static int yt8824_soft_reset(struct phy_device *phydev)
+> [Severity: Low]
+> The kernel-doc comment above yt8824_soft_reset() names yt8521_write_page(),
+> which triggers a W=1 scripts/kernel-doc prototype mismatch warning.  The
+> kernel-doc headers for yt8824_utp_power_on() and yt8824_utp_power_down()
+> also use a colon instead of a hyphen before the short description.
+>
+> [ ... ]
+will fix in next patch.
+>> +	mutex_lock(&priv->shared_lock);
+>> +	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL) {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	} else {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_and_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	}
+> [Severity: Low]
+> This isn't a bug, but yt8824_soft_reset(), yt8824_power_on(), and
+> yt8824_power_down() each duplicate the same internal/external PMA testmode
+> and SerDes isolation sequence, differing only in the UTP operation and
+> rollback.  Guarding only the two SerDes calls with package_mode !=
+> PHY_INTERFACE_MODE_INTERNAL in a single shared helper would remove over a
+> hundred lines of duplicated control flow.
+>
+> [ ... ]
+>
+>> +static int yt8824_utp_shared_group(struct yt8824_shared_priv *priv, int addr)
+>> +{
+>> +	int base;
+>> +
+>> +	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
+>> +		base = 4;
+>> +	else
+>> +		base = 0;
+>> +
+>> +	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
+>> +		return -EINVAL;
+>> +
+>> +	return (addr - base) / 2;
+>> +}
+> [Severity: Medium]
+> Can yt8824_utp_shared_group() fail with -EINVAL for 10g-qxgmii packages
+> strapped to a non-zero base MDIO address?
+>
+> Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml allows package
+> reg values from 4 to 31 (base + 4) in 10g-qxgmii mode, which
+> of_phy_package_join() stores in phydev->shared->base_addr.  Hardcoding base
+> to 0 rejects any member PHY at MDIO address 4 or higher and breaks
+> yt8824_config_init() on all four ports; deriving base from
+> phydev->shared->base_addr - 4 would support non-zero strapping.
+>
+> [ ... ]
+>
+This will be optimized to identify the first two ports and the last two 
+ports of the PHY 8824.
+>> +	if (priv->utp_shared_initialized[grp])
+>> +		return 0;
+>> +
+>> +	ret = phy8824_page_write_with_lock(phydev, YT8824_RSSR_UTP_SPACE);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	/* idle err detect enable */
+>> +	ctrl = YT8824_IDLE_DETECT;
+>> +	mask = YT8824_IDLE_DETECT;
+>> +	ret = ytphy_modify_ext_with_lock(phydev,
+>> +					 YT8824_IDLE_CTRL_REG,
+>> +					 mask, ctrl);
+> [Severity: Medium]
+> Is YT8824_IDLE_CTRL_REG (0x3d0) skipped on the second port of every UTP
+> pair?
+>
+> Register 0x3d0 is in the 0x0..0x9fff per-UTP private extended space rather
+> than the 0xa000+ pair-shared top extended space, so the early return on
+> priv->utp_shared_initialized[grp] leaves YT8824_IDLE_DETECT unconfigured on
+> half the ports.  It is also written after yt8824_config_utp_init_paged()
+> has cleared BMCR_PDOWN and reset the UTP; moving this write into
+> yt8824_config_utp_init_paged() avoids both issues.
+>
+> [ ... ]
+>
+will fixed in next patch.
+>> +	/*
+>> +	 * No SerDes isolate workaround here: this runs only from
+>> +	 * yt8824_config_init(), before the shared lane is active, and
+>> +	 * yt8824_soft_reset() at the end of config_init applies the full
+>> +	 * isolate/softreset sequence. Do not call this outside the
+>> +	 * config_init path without adding the workaround.
+>> +	 */
+>> +	ret = phy_modify(phydev, MII_BMCR, BMCR_PDOWN, BMCR_PDOWN);
+> [Severity: Medium]
+> Can yt8824_config_utp_init_paged() toggle BMCR_PDOWN and BMCR_RESET while
+> sibling ports are already active on the shared 10g-qxgmii SerDes lane?
+>
+> In phylib, phy_attach_direct() and phy_mii_ioctl() invoke phy_init_hw() ->
+> yt8824_config_init() independently per port, so port 0 can already be live
+> when port 1..3 initializes or resets.  Both the BMCR_PDOWN write here (which
+> also omits MDIO_PMA_10GBT_TESTMODE_1) and the BMCR_PDOWN clear and
+> BMCR_RESET at the end of yt8824_config_utp_init_paged() bypass the SerDes
+> isolation workaround enforced by yt8824_soft_reset(), yt8824_power_on(), and
+> yt8824_power_down().
+>
+> [ ... ]
+It won't affect other ports, as they operate on independent MII register 
+spaces.
+>> +	if (phydev->autoneg == AUTONEG_ENABLE && phydev->autoneg_complete) {
+>> +		ret = genphy_c45_read_lpa(phydev);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +	}
+>> +
+>> +	if (!phydev->link) {
+>> +		if (phydev->autoneg == AUTONEG_ENABLE) {
+>> +			phydev->speed = SPEED_UNKNOWN;
+>> +			phydev->duplex = DUPLEX_UNKNOWN;
+>> +			phy_resolve_aneg_pause(phydev);
+>> +		}
+>> +		return 0;
+>> +	}
+>> +
+>> +	ret = phy_read(phydev, YTPHY_SPECIFIC_STATUS_REG);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	val = ret;
+>> +
+>> +	yt8821_adjust_status(phydev, val);
+>> +
+>> +	if (phydev->autoneg == AUTONEG_ENABLE)
+>> +		phy_resolve_aneg_pause(phydev);
+> [Severity: Medium]
+> Can phydev->pause and phydev->asym_pause remain stale as true on half-duplex
+> or down links?
+>
+> genphy_c45_read_lpa() unconditionally assigns phydev->pause and
+> phydev->asym_pause from MDIO_AN_LPA without checking link or duplex, and
+> phy_resolve_aneg_pause() only updates them when phydev->duplex ==
+> DUPLEX_FULL.  When a partner advertises pause on a 10/100M half-duplex link
+> (or when link drops with autoneg_complete set), phy_pause_str() and MAC
+> adjust_link callbacks see stale pause flags; clearing phydev->pause and
+> phydev->asym_pause to false before phy_resolve_aneg_pause() prevents this.
+>
+> [ ... ]
+okay, will update this in next patch.
+>> +	} else {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_power_on(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_and_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	}
+>> +	return 0;
+>> +
+>> +retry:
+>> +	/*
+>> +	 * If the PHY up operation succeeds but the subsequent operation
+>> +	 * fails, revert to the default state.
+>> +	 */
+>> +	r = yt8824_utp_power_down(phydev);
+>> +	if (ret >= 0 && r < 0)
+>> +		ret = r;
+>> +	ret = yt8824_restore_working_status(phydev, ret);
+>> +	return ret;
+>> +}
+> [Severity: Medium]
+> Does the shared retry path in yt8824_power_on() violate the BMCR_PDOWN
+> workaround when an earlier or later step fails?
+>
+> If setting MDIO_PMA_10GBT_TESTMODE_1 or yt8824_sds_isolate_paged() fails,
+> or if yt8824_sds_isolate_and_softreset_paged() fails after TESTMODE_NORMAL
+> has already been restored, jumping to retry calls yt8824_utp_power_down()
+> outside TESTMODE_1 or SerDes isolation and then issues a SerDes soft reset
+> even when the channel was never isolated.  yt8824_power_down() has the same
+> unwind problem in reverse.
+>
+> [ ... ]
+okay, will use yt8824_power_down() instead of yt8824_utp_power_down().
+>> +	phy_package_lock(phydev);
+>> +	if (phy_package_probe_once(phydev)) {
+>> +		/*
+>> +		 * First port to probe: run DT validation exactly once and
+>> +		 * record the outcome under the package lock, so siblings can
+>> +		 * observe it before the lock is dropped.
+>> +		 */
+>> +		ret = yt8824_phy_package_probe_once(phydev);
+>> +		shared_priv->package_validated = ret ? ret : 1;
+>> +	} else {
+>> +		/*
+>> +		 * Another port has already consumed the once bit and recorded
+>> +		 * its validation result under the package lock. Reuse it
+>> +		 * verbatim: a recorded failure is permanent until the whole
+>> +		 * shared package is torn down and re-allocated, so there is no
+>> +		 * per-port retry here.
+>> +		 */
+>> +		ret = shared_priv->package_validated;
+>> +	}
+>> +	phy_package_unlock(phydev);
+>> +
+>> +	return ret;
+>> +}
+> [Severity: High]
+> Does yt8824_probe() return 1 on sibling ports and fail their probe?
+>
+> After the first port validates the DT and stores 1 in
+> shared_priv->package_validated, ports 1..3 take the else branch and return
+> 1.  phy_probe() treats any non-zero return as an error, re-asserts reset,
+> and leaves ports 1..3 unbound; normalizing positive package_validated back
+> to 0 avoids this.
+okay,will fix this in next patch.
