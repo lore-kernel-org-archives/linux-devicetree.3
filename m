@@ -1,122 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407594;
-	b=qbIe8rdJsl9GVX/w9tOIxoBrIBjL1WUdkbq0mDxOM39syg/1vG4xGc/Nak3dFmWZnUI1
-	 7rl4hjA6T2sRBJec2t90hPBD8sLk2M4GrBIDo7FPkdAlWd8LXtiZv7MQgBRWxZDUneZjU
-	 yvQV+d6ckZH/1moBhKzDIZZiNi9hBkGsNf6GCAnHP4PjLgzcaI/DxaqNINCbIjVPvm0KG
-	 2sPpfkzA/1rfI+HnrYGOtY5Rjh1JElnqFoY1w86S2q052RxRVTQE3uISzK8b8GDqQ8b35
-	 HdiSO1Ut5HqFnbBUC/vrYCmjGc+fhKX+ags6826ds699kp5jnvwJGopuRdphlAScl1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407594;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tRvddyAQvhK4W11UxVg9LM94K9A2zonjNGfnk6ga4Mo=;
-	b=xMt/aQQDKCK9B7aIYV4TnyCNC508NsmoWgbGb7yVdKJkjgbojOr0/HALzLqyuBp0ZD9J
-	 VCOKuqEKc1soOrGlIbRMj/TBHm5oCHFfETRntA55rtW5I6l1HrO5N9BxjyC2CgJUHqKKW
-	 IlPiHEoCa/L9+imMK3iV8fsnSspJqHzv+aSDKyFcdtU4sKOrYYcUJk2jlpndXR9g24ezw
-	 ALXZTfelp4PUGZINmI/XlpgrKSYgOQmn8ggdO/AwY655OTx+Tt4PkCrmC95Y0k/ksxRv1
-	 uYlJBitMmZvypgOIPBqyqddkSASSzLojmo6TjYXPrsMQAFEwOKW4ea0Mm1Sn6s8++sQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dGaxaKs6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=faLJ1zQ4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797407608;
+	b=Am/9ITohy68tHV9S4r+ImE0iwZ3YswLy0WUg+h5qYfW2g+ej3MGKVhnaIOtivxQz6/xU
+	 ASBq4Zpem6I9d5CgyoZpg+OsZA16UNXCaodjvSEamWq8/EfF9ezeYHYUUv3qL9pwOdyds
+	 9Sy/eCB6Giy7AzMMJy51tnFdcGl7BsIz+VIycaznYlEejOVZAIz2okyqVBDwJI56fR0GX
+	 U4TW4h0U3MZ/jJ39vTONpNzd9mSPs/SrfvHGe3fzlP1N1ZgHwsiclTN3nve5eZgkAVWjW
+	 IXTEU2vJ4H2Ql5XuTy8L9RmK5uP1fEyq7z8Zk4y+YyeVobXdMqCgqnkyX+gqG+Gat1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407608;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
+	b=WyacIROERWBqkSj1vNgjBH/3OQ0PB61W9yTV3GZNcoDhV/PZleg+0VHknlwL6r6xu6u+
+	 bHcDTY0b6dQLad5ydA3u11PB1zuz2zU3mhrOH4xzqY5l2ognZukwyxrOv8C0rfn4dtJcl
+	 7uQBOfS0CawTX6eeDQ8k+3h/X8tzvvazl5sLWsMD8SsmZz2rSjseKnGLULTThH6vLa2CQ
+	 ZZcW530xRSfVhTpFajMXdoSIVhDFXv/mvBYbWWTAnQGdk8S6aXkvsIT2U/wxuz/J5rhZY
+	 5abKAbQc/vFk0SjgkSs2On1tmMhZgKqHnAJCgoe0/+AJTXf2qtxI9pd3cdGMveFSM+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3997606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:53:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3997606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA9E606A31D;
+	Wed, 16 Dec 2026 07:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dGaxaKs6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=faLJ1zQ4
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7iU0W1744336
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:53:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tRvddyAQvhK4W11UxVg9LM94K9A2zonjNGfnk6ga4Mo=; b=dGaxaKs6+xoI5rfa
-	qC4pM8b30gOcN+Om0DEM2Q7DgkeRw268Abq0ULwciCvsuLewilJ8aLC2AXIxJdpI
-	pv7gFJtS0izK9zORQgcAidyod2uGG+e0oxJZcMT9nB3eDcTl6jeHvN/2oDvmNoV4
-	cFx7+T4Ni7xtMKyOuH1liC101CG/AVCzRMjxoNo0Fn/wfR49H3lJ+5UJYyASbzov
-	lEbUcLuVY92TR3Bj69JrmXlcV2wCWMhX9GqWWvrlzmz//t7ME8C8y2cOX7Wwl7z1
-	soPchpFh5leAhMrAY28r0OmObt3x/3D4Qc6pWaoaAqlM3URKdvlZGRgNfcw6Ks9/
-	KGj7Bg==
-Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com [74.125.224.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftkuk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:53:12 +0000 (GMT)
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67c0efb7b97so2639090d50.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 23:53:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797407592; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BBiFW76EV42I+6f3yL521+dCxXNlKYEUsQ7tDyjTGKnNxhai7P3H7ZX5gys9pFjDMj
-         sEfSFpLchMaUedWzJbfhbHXk+vMyhg7eyOPT3cqnJ4geceyYaiVwUDUdKO8uu7cxU+9M
-         P4VWM8Gd7SSqnc3AtAiIlrZve/PVDtVxbzc92rl+yBySrm+ejQW3leWxmj9zT1faoMJj
-         UBnH0ojmo5ENJHJmjAG3gWFvMSqRQJpZ73IgWdt6CMILEOT1L5pJSV3GezZ/LZCL/2Ke
-         m48YZCEl8T5cjinirXg2iJsQaTM2DB6lEhHVy6Y3ibyqW7yTRIeMD3bZNCQfPF5wEmaD
-         pRwQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tRvddyAQvhK4W11UxVg9LM94K9A2zonjNGfnk6ga4Mo=;
-        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
-        b=V23okUTe1PK3JtEfwSp1B69YUXDrz9DtXZ563Vg59ef2VvMdNELbz6xmzj6sxSKnWb
-         a5LrORUzzA+NXCQmDjQ8cmnIDzeZpn+Xvlfiu4BUKKlOa/q+eXGSQPAs3pMVjHzyutdx
-         J76ubOObOCd0ItqRIh9gFs3ZGQn3bZ88sp7XuBOfJlxa5AhRNCyJiFAy6RpRe9mW/UmB
-         0izxwMC5+DpeED5Z9h3zzOyL/4k0EsLRUQZ03Pwv5rYT7rceuaRGzHdWbob35eh5JP4T
-         hSIZXcl7axbN9Znc2Mp1ySa3NpjGNmXgw3epGdQ/yUD2W5Fbr33XMSBqoETt7+m0f4gQ
-         yH8Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797407592; x=1798012392; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tRvddyAQvhK4W11UxVg9LM94K9A2zonjNGfnk6ga4Mo=;
-        b=faLJ1zQ4QRqTpJ9uDMi9EqjXDo8Rjo7qpSIesr0fmta3AkGyDPNyZSKGf/XHNFSROq
-         0vyYfLMwcNAzQHE8x4G1mqJOIz3vPQOmnTiG+AVHK7x9RsshrrFZS91xqXboi0LmaYSb
-         FuPTbwFnKlHrHYWzWy4CM1JdyllOvLtQipS9Yr6lntWph+MW+HWZuMPsln5Hc1OKAjp8
-         68be/Zvgo0qPJ8XpynOy9XrZ67PZh9pzrIg8HHEIa6TTAAR32SnO4AeOBQS+NLEozb2F
-         BSKXtTAuMk42iYDoRVvZ8ycS50KW/BR3hxNQO0///MmAAmY7XnAq9s/3/B+qpvaF64Kf
-         EW6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407592; x=1798012392;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tRvddyAQvhK4W11UxVg9LM94K9A2zonjNGfnk6ga4Mo=;
-        b=ROWXCwfXACW7dzvFz8xOVhRdUFYoSaKN/c6IaXfTHov+P6QrNCUEuw3WauwmFjrHHI
-         bTIorATBwOHvo3E+SElhl/sbTXnJMpkcCMbLpzmt6njdVYz9texacAnz0E9EwE3WGqOu
-         46wX2YFWu6u68G2R0aLzCIh+gMdVBm0GGLvLV3UowP4kJ9DXXClGNqdjsXOnPrDepUS9
-         c5a6sl2mrVB7qCLZfv9fIV4WlbIWSWvAXoXf3gju6GwRASmaKwWrE1NXOwdrh2RG1E8o
-         Bg+D0uzdDtgDDjnX64NpX//1Us3NuTh8CrBuUM2amWNJQFqqDhJuSJvHICqwjR8ffLJv
-         nmWw==
-X-Gm-Message-State: AB4q+uFLVeEY/B7xSoSGJIGjAyy8C6OrTUw/hGFOXd0Y32jOcOrvFlY9
-	Qg/3fZIk06F8wbTWwRITJtg+jbsNqod1xb1x6GQv+P4Dse3ovtZHcA10kEmhY0DXzvZeVtkECvd
-	CoCrL85bNNE91UIzMJgPVm5dFWLUsYCylR/4cu228Ns/5xITBVhoAf+Cgsf5p4ZbWtWtEztJFAB
-	jMUPtW6rdP5OrOYHG0dKb4AQ/AjZHHBuYyjMVz7nqDoAkuBl1fQLVV
-X-Gm-Gg: AZFdTZcRmLM7C+duxD5fDErjnt5vRmAhatnIrMoWgqEat9Way+hUruEvgEUlXImhK1q
-	Fl8xrIlthEWdG3cG+gXzrSFZJHOR4yfzy2ALqwJ5WjmwdPuQKxepdd8bktqIFnWofzDVZ8G97vg
-	eRCLQAIRQFcf/+BLCNgke/A8S+sWxtLKnSnbrT2Pog+ENcpm2tdeN93Stnxd9lHAVJ0M6K
-X-Received: by 2002:a05:690e:191b:b0:67b:fe08:465d with SMTP id 956f58d0204a3-680a5c0293amr488571d50.106.1797407592130;
-        Tue, 15 Dec 2026 23:53:12 -0800 (PST)
-X-Received: by 2002:a05:690e:191b:b0:67b:fe08:465d with SMTP id
- 956f58d0204a3-680a5c0293amr488568d50.106.1797407591676; Tue, 15 Dec 2026
- 23:53:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE51F00936;
+	Wed, 16 Dec 2026 07:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797407608;
+	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ennX3xWXA4PLr/fH/jxZ0h9fyQ1jclQbGu18M9jmmZcqFg+HIFXoPvR9wXQ4RV3Tr
+	 oDMCwYHIGMlCU9wP4awUctM1BY+mot97QPorrsHwFN5Lu8MFa9SmA79AyTbfhMZNUE
+	 GYjWlNwiMKpsDQkFtK7zgP9ifuR3sq+WB9VjI69MheA9OjneigVM+9XR5tIYVYF2qE
+	 XB/iAF5Hot+rF0Gzxy0b0m9e92h+qlYsWkd5kAvy7rbBojuyPdL6utvLg9wayONT7K
+	 sZVy+CY8hzB6/xX/il7xS4K0CY88+lWYVmy3JEUk9NlAfuNU08ZAgkTtRulUbOFq7j
+	 /B721HS4Ya8Vw==
+Message-ID: <5f2b147d-fbde-44a1-a91d-4cf66d15adba@kernel.org>
+Date: Wed, 16 Dec 2026 08:53:21 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -126,178 +51,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
- <20261216-nvmem-byte-mask-for-split-macaddr-v7-1-4dfa1b4e15d3@oss.qualcomm.com>
- <sashiko-outbox-272218@kernel.org>
-In-Reply-To: <sashiko-outbox-272218@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 15:53:00 +0800
-X-Gm-Features: Aa3M54qkIZfOePiy_Q6rO53k1Rh9d-KvO_pICtSThqoWI95RhXi6i8fnTWtbEis
-Message-ID: <CAPTcHHS2cPDOtvKRYb_QfAPiA2q6c43RLOorfse+hsOd+KdTdA@mail.gmail.com>
-Subject: Re: [PATCH v7 1/3] dt-bindings: nvmem: layouts: add Qualcomm EUI-48
- address layout
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b224368 cx=c_pps
- a=VEzVgl358Dq0xwHDEbsOzA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=drqFIU-USCjQs-AuTkUA:9 a=QEXdDO2ut3YA:10 a=uujmmnXaIg8lM0-o0HFK:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: fXv6UrBKwrgzt5hW6a7mQ_bbCAFEK0pU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX1eJW1qtainVU
- rQfHA1f3ThjM0H95xA4cLcd9K0izc/HlpEFiKTkSfOnOUNv6I0D4lZFQg5WIJGDEkI2azION6Vy
- aVgy1syNXQPxjUyDKAMxQh6ll84dfOWsaSLiFpK4upVQx2EmyDDWfqYh8CCCChqKmQhlHpOyVkl
- KPKARB94JPPbZDH+XaFZvXzZ79cOFBQctgYppQMzg2jr02kGshpB2BGN/vDvAHZfe6Ff0NAJ7jo
- 8YtHYInpGflijMkZU/ROUQXdTwOzpm4sCBynhr6dGpwi7JT4+vDisiA8LjWF8vq16hLepKOekSj
- CVNDlshJ2m1RHm3JZSJakX4dQJSgJNz+IGeHvPS/qlmcYTXPgyo3CgafK0o2FJi0BCIxg/oAmN+
- rBTHPqx1QdJnwFhqmPP9rlmkOoiC09XEmuOvDS2M0p+ZehFWvY8exo0XDGYn+s5hevG29v0EJj0
- QlB1rhZ1uxlaF5CezqQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX4P+I01AX2qab
- nwOJ9aGhNTZbZpn7+S60Ez+cYwuoqzt234w86bT2UAiK3CkY+5OPQjj/MO7SCBgkSQZrNkUOnhx
- vyerc3b+E0LNbtiyP+7pJ4Blbznk2Ss=
-X-Proofpoint-ORIG-GUID: fXv6UrBKwrgzt5hW6a7mQ_bbCAFEK0pU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: serial: Add compatible for Qualcomm SA7255P
+ SoC
+To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ Yadu M G <yadu.mg@oss.qualcomm.com>
+References: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 1:55=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] dt-bindings: nvmem: EUI-48-only layout blocks other QFPROM
->   cells
-> - [Low] dt-bindings: nvmem: undocumented and 0-7 capped cell
->   unit-address suffix
-> - [Low] dt-bindings: nvmem: contradictory zero-fill wording for
->   qcom,byte-mask
-> --
->
-> commit 6aa91820e2623026d6e7d1522205c8531e3829cd
-> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->
-> dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
->
-> This commit adds the DT binding schema for the Qualcomm EUI-48 address NV=
-MEM
-> layout, registers it in nvmem-layout.yaml, and adds the qcom,nord-qfprom
-> compatible to qcom,qfprom.yaml.
->
-> > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layo=
-ut.yaml b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-> > index 3825070606511..66ebda995c58f 100644
-> > --- a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-> > +++ b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-> > @@ -21,6 +21,7 @@ oneOf:
-> >    - $ref: fixed-layout.yaml
-> >    - $ref: kontron,sl28-vpd.yaml
-> >    - $ref: onie,tlv-layout.yaml
-> > +  - $ref: qcom,eui-48-addr.yaml
-> >    - $ref: u-boot,env.yaml
->
-> [Severity: Medium]
-> Does making qcom,eui-48-addr a top-level nvmem-layout prevent other QFPRO=
-M
-> cells from coexisting on the same qcom,qfprom node?
->
-> An NVMEM provider allows only one nvmem-layout container
-> (of_nvmem_layout_get_container()), making qcom,eui-48-addr mutually
-> exclusive with fixed-layout.  Because every child is restricted to an EUI=
--48
-> cell without properties like bits, other QFPROM cells cannot share the no=
-de.
->
-> Carving out a sub-range qcom,qfprom node (as in the 8-byte efuse@360d4320
-> example) collides with qfprom_probe()'s exclusive MMIO request on a full
-> QFPROM node and creates a synthetic node solely for a driver.  Supporting
-> fixed cells alongside masked EUI-48 cells would avoid this ABI restrictio=
-n.
->
-As previously also commented:
-1. For nord SA8797 SoC, the efuse@360d4320 node is a dedicated 8-byte
-slice mapped solely for the two Ethernet MAC cells. No other consumers
-need cells from this region, so the carved-out approach is clean. If
-in the future someone wants to map a broader qfprom region e.g.
-@360d0000~@360d5000 which contains the efuse@360d4320 node, they
-should split the region, skipping efuse@360d4320-360d4328 region.
-2. Supporting fixed + masked cells in one layout requires more complex
-design in driver and not needed in fact because this qcom,eui-48-addr
-driver is a  small 8 bytes region dedicated for the MAC address
-selection, no consumers that require combing with other property (like
-bits). If this is really needed in the future, a separate patch would
-be needed to implement it.
+On 16/12/2026 08:48, Ninad Naik wrote:
+> From: Yadu M G <yadu.mg@oss.qualcomm.com>
+> 
+> Document QUP GENI UART controller on Qualcomm SA7255P SoC which is
 
-> > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-4=
-8-addr.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-a=
-ddr.yaml
-> > new file mode 100644
-> > index 0000000000000..fe5cb0a3bafef
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.=
-yaml
->
-> [ ... ]
->
-> > +description:
-> > +  Layout for reading 6-byte EUI-48 addresses (Ethernet, Wi-Fi, Bluetoo=
-th)
-> > +  from Qualcomm QFPROM. Each cell node declares the physical offset vi=
-a reg.
-> > +  An optional qcom,byte-mask property selects which physical bytes con=
-tribute
-> > +  to the 6-byte output address; selected bytes are compacted in ascend=
-ing
-> > +  bit-index order and unset positions are zero-filled. Without qcom,by=
-te-mask,
-> > +  reg[1] contiguous bytes are read and the remaining output bytes are
-> > +  zero-filled.
->
-> [Severity: Low]
-> Should "unset positions are zero-filled" say "remaining output bytes are
-> zero-filled" instead?  Unset bits in qcom,byte-mask are skipped during
-> compaction rather than zero-filled in place, and only trailing output byt=
-es
-> are zero-filled as described under qcom,byte-mask below.
->
-Yes, change to"remaining output bytes are zero-filled" is more accurate.
+Here you explain briefly what is SA7255P, especially that "git grep -i
+monaco," gives zero.
 
-> [ ... ]
->
-> > +patternProperties:
-> > +  "^[a-z][a-z0-9-]*@[a-f0-9]+(,[0-7])?$":
-> > +    type: object
-> > +    description: EUI-48 address cell
->
-> [Severity: Low]
-> What does the optional (,[0-7])? unit-address suffix denote here, and why=
- is
-> it capped at 0-7?
->
-> In fixed-layout.yaml that suffix encodes the 0..7 bit offset for the bits
-> property, but this binding operates on whole bytes and has no bits proper=
-ty.
-> In the example, eth1-mac@0,1 selects byte 0 (bit 0 of 0x5f), so the suffi=
-x
-> only acts as an undocumented disambiguator.
->
-> Capping it at 0-7 also rejects a ninth overlapping cell at the same base
-> offset even though qcom,byte-mask is 32 bits wide.  Documenting the
-> unit-address convention for overlapping cells without the 0-7 cap would
-> avoid this mismatch.
->
-Yes, this need to be clearly documented.
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nvmem-by=
-te-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com?part=3D1
+> compatible with SA8255P controller.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
+> ---
+> SA7255P is the GearVM variant of the Qualcomm Monaco automotive SoC,
+> where firmware manages the platform resources over SCMI.
 
-pw-bot: cr
 
-Best Regards,
-Hongmei Xu
+Best regards,
+Krzysztof
