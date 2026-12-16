@@ -1,71 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411825;
-	b=CnXOuZC3T7m41AP95yDwZCxU+ETZN7lC/M57bXTIrcTApXq0U+O9HaB35+D+hkEl03az
-	 3ojYfwqK74J4n/nDA1lhFZ5SKznoOEqLJ0ZHBuzTZ6+m2+WL2UFdz/gytT4QYrxbFCTYd
-	 AcfZxGzPKPWz+wlHmhSJDU/sSGKIIupyrw+5ZznXK3iCUNjJZPCbaxIazak75v0wDFZMh
-	 VTzi6sAltTdfjZjoD1D6dwFIXlW9aOn1ExmiBCufZVHxXWVJWIccibP8Cj6XQO1+dG9ax
-	 ICOyS01FVx8VZKQJI9kf/dAd8Nmc0ILWvepa5fFakJM4pQidzp/Ts/mlIKJ6rTUFKhA==
+	t=1797411888;
+	b=XmZ01y88UKjgtPhD2sP9JnuZ+JkwqRM6657fBkYUQKpANrm7mPUi07ing+9dCg4bLZRQ
+	 7Ln+67HhmHiFii8PtHKEn2H/FZRSfGsLoTuzma93aLX7J3JVlc7z2sL1mY0Hwgp1qTqOP
+	 gFNzTV4GXTlkjBlp3N2LpWPFpfmbFuRJmSDQv3XJKkqtKu8y2MgZXrBsB5t113jYAyfcI
+	 4pGblG8X77LJo6eralts9i0lOsbquBct5VaZOu4CsQVu415Mg/iRRMqfQ/2t9XtW2H6kS
+	 FHS7Nacot3VOm76QFMQCLgvVSjmAHEw4HAJcl4im3Owv3Ev7SzL2tYoUxyN27M3DBRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411888;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gEUXSKtWbznS0ojGeW+1/apOYAeF1sSQLvACJkwJGYk=;
-	b=wIfxVDvskdR3YVeszMmfY1pDKJADobl4Py4U/ScAgvpTpKvIlo+nxJFzdVeed9zn3FrE
-	 anD2ZMK8tmWBRplGQLdHXOStzPFJI+mmmfUrm8vukqtbTCwigPvmEy1e+zUD/cNS8ggx2
-	 W0975jzdtvQ4i6rrRNzMW58OB/SvgfRo9NtdX+PO2yhHcTlESZRWjEPvn5ZVltQIaUhsV
-	 W7Vk0BKtLouGXm7afnNMQhGx9WiSeJhbp8FQ/7CYo18RuXYDTaYdt2W1ZaPgopj9yXnQt
-	 2X1u+zWqhLxdi84s7Af7Cn16o/khgtwqVnZObffusOyEqGBJzAuR/2dItdPQAsPmkAw==
+	bh=/MCgVB7MvBg3wFXP+W302e0bf4IL5lwXPtIHcGaSbK0=;
+	b=MCDQDcXpC3+n9uCoceLB8D/hffumjZ07VPpBEkk3+jgvgoPD+/ykhbflgGEPeZX0HinN
+	 uF/EMXIU0LqIhayVhRGZMgaZQYtCA+oNsydAf5LA15DBgj20rUsvwBKctfTDiW5mx6jZT
+	 plUbitx5a6OprM3Sdu0VU4BO0AuFGyrDgocJIUqhxnJOieqt55IPWjKBIfbh/akwxeQaX
+	 O9ZIhWmMfRF9k0mJ6Z9Q7E1K1/VwapFAKSnEXHjjsQLsnCnIXNOmlAlVySyFw5zgC9wPt
+	 8YMAew1BhBA+lv7N2dtMApaxRHEbSN6QAJBVXj0iO9JNDhZu5mkprLJdz7EZemL46XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeqoQWv5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QqRQBJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500BB606A31F;
-	Wed, 16 Dec 2026 09:03:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FF7606A31F;
+	Wed, 16 Dec 2026 09:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WeqoQWv5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 085AE1F00936;
-	Wed, 16 Dec 2026 09:03:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QqRQBJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC701F00936;
+	Wed, 16 Dec 2026 09:04:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411825;
-	bh=gEUXSKtWbznS0ojGeW+1/apOYAeF1sSQLvACJkwJGYk=;
+	s=k20260515; t=1797411888;
+	bh=/MCgVB7MvBg3wFXP+W302e0bf4IL5lwXPtIHcGaSbK0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WeqoQWv5H82DZc1/I7ZA7FUpVmRUyQQY0Mijh4mjG7ZEy7mutucXMyDSYqjHDcS6u
-	 Hmc47QpG6q+iJxwdfqqgOS7pSHpbptbfeW+y5fW3OePADa+Ue0T0TLzkEIYXxzJQnp
-	 y7w8mtfs+YOxSmjgXiRhKwoAKgeRJ92/sY1WCgoe3y7BEmMfJRMtZ6fC4gXLxltYMD
-	 XFilS6+1BbNPvO6he3papmOgtj3hPvi4rgBX+q+K8+mXPC8sMNWWR4xyxlFCqz70ES
-	 5eDqOnSgrNIebdspdukV7c/3UHZmHo7T0iWYjyAVivoTIujy/elrGFhZhbZmwe+u7w
-	 bcVPE7bbAR6Bg==
-Date: Wed, 16 Dec 2026 09:03:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: David Heidelberg <david@ixit.cz>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
-	Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org,
-	linux-input@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
-	phone-devel@vger.kernel.org, Andrey Derkach <gabin278@gmail.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v9 02/10] dt-bindings: mfd: qcom,spmi-pmic: Allow the
- PMI8998 haptics child node
-Message-ID: <20261216090338.GF87716@kernel.org>
-References: <20261207-qcom-pmi8998-haptics-v9-0-96f5d7ab4ee9@ixit.cz>
- <20261207-qcom-pmi8998-haptics-v9-2-96f5d7ab4ee9@ixit.cz>
- <20261207-proud-valiant-mamba-12ef61@quoll>
- <20261215172315.GB87716@kernel.org>
- <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+	b=N9QqRQBJk+3STdTwxWRrtxaERhKi7lCFBMQoh9IZ1nlRP/GLMob83ismMW43oazeg
+	 XF/mJV/qWrOh0ZsHzOszrH0slPtZwxR9qXXTjkD++5m90t5AiT8qT49upAB3YWnEVF
+	 AeZ95EahW/pA51WiORrArcJ5Qs1c5eLUdByOvlKPTDuQJHQ+NaY3/z8eHhWZe2ftsj
+	 5yFutaEKvcgZsSMghbkO9CRx1Jc57xVpWAFDjPmC2zCaWItVNeF0gkWcD+3ww3tfMk
+	 guOaORge/Oc4M5MJWfkAjI/dU3TYsT4xmrxRx86sW4r+UcC7MuJW1YYhAA1Wrcfy1A
+	 I7a/RPlPix6Ew==
+Date: Wed, 16 Dec 2026 10:04:44 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Jordan Crouse <jordan@cosmicpenguin.net>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Taniya Das <taniya.das@oss.qualcomm.com>, Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Subject: Re: [PATCH v2 02/17] clk: qcom: Add Hawi GXCLKCTL support
+Message-ID: <20261216-glistening-degu-of-agility-bddaab@quoll>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
+ <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,32 +70,34 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <fd82b37c-a58d-468c-91df-87a7992cb47d@kernel.org>
+In-Reply-To: <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
 
-On Wed, 16 Dec 2026, Krzysztof Kozlowski wrote:
-
-> On 15/12/2026 18:23, Lee Jones wrote:
-> > On Mon, 07 Dec 2026, Krzysztof Kozlowski wrote:
-> > 
-> >> On Mon, Dec 07, 2026 at 12:12:53AM +0100, David Heidelberg wrote:
-> >>> The haptics child node currently validates only against the
-> >>> qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
-> >>> which describes the older haptics module in PMI8998 with a different
-> >>> register layout.
-> >>>
-> >>> Signed-off-by: David Heidelberg <david@ixit.cz>
-> >>
-> >> Probably the Same comment as before - this depends on the previous patch
-> >> so your cover letter, or better this changelog, must clearly state that.
-> > 
-> > So am I taking this yet, or holding out for something?
-> > 
+On Tue, Dec 15, 2026 at 07:00:27PM +0530, Akhil P Oommen wrote:
+> From: Taniya Das <taniya.das@oss.qualcomm.com>
 > 
-> I think you should not take it, but this should wait.
+> Hawi GXCLKCTL has an additional GX Malu power domain at a different
+> register offset from the Kaanapali controller. Select the Hawi-specific
+> descriptor for its compatible and register both of its power domains so
+> consumers can control GX and GX Malu independently.
+> 
+> Fixes: 96352d319e81 ("clk: qcom: Add support for Hawi GPUCC")
 
-Thanks.
+Missing feature is not a fix, since this did not have to be complete
+since beginning.
 
--- 
-Lee Jones
+Drop or explain what is the bug being fixed.
+
+Also, I see no reasons based on this patch why compatibility with
+Kaanapali is being dropped.
+
+Combined with previous commit which also is marked as fixes and other
+patches recently, I have impression you push things to stable which are
+not fixes. Don't.
+
+Or please explain EXACTLY user visible impact of this bug.
+
+Best regards,
+Krzysztof
+
