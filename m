@@ -1,45 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416999;
-	b=D7VgwpegIcG/w3nshhpEIH08iLdMWfFb+7+nd9CWoA5oRXs0PrfLgXXn3IyorEqEyFff
-	 vn3IIy60rNB3GjjvERAi0LJ74c0gm3DU/HBGRmuLgh30nYPv36hDaQthWFef0gT0Y8xFO
-	 yQTJtxFEDWHF/ZDJSXGdXGpbvOsusdJEdDvlF1z2E+xz+jiKFcN59CFcRLvNSEDNKRfT+
-	 o7cCXvifpTp0+RjZ4ocYjHIUqirR4dLfw8V+27hD7eYg8bLVtRrKym2fwsshxqHw0Ushj
-	 uio0ZPrb7ftMpoPw8pIpdkTDG2qltzUHS6OI061uahMnkTxK3sZrfItiaug3YzuKK0Q==
+	t=1797417064;
+	b=sfMu+FUwDQcDQkC1f5l7jr9awtdPXHYKE52r5rfttc5ZMQjBx/JiKAvOArNe+khI9RP1
+	 k9CHAf6Ku4tvCNkPr7fyT5MPRYc4e5vwjYRZ/Pz88SnSwlWEsR/PWbxQoNxDPT3KVz+IU
+	 9g8b913Q+EIir8WF5kE9IFDFnPwX7FKQnHBjMo28p71FEweLJiKVzvsaVcFXAKU7Tw+ld
+	 rsIYvu5obLVUXKbEtNAvzC/oaaeoDLMy7PLaDqLxt8svgkDJRdzcw40sFChOqGuCQh51M
+	 9zmg6IVsUOpoybi77HFnhkrbv/1Bf+iFUCwsVx1tjsOlcDL54uXApOmHNr4JvPOEOvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416999;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=5nMn0T74Tr3xclDik7bwEIHt1SlhmNfhITQgAMyYDrM=;
-	b=nhR76/AUliD6QLRkjTBIWkdAVMkeNiic6IBXdt0XyMYJqHfVfLjWfYBx0Gu7S7u5fQok
-	 A4CGuddCeoHPerHgnOj6NYl6dDLtl+1WtE138cxJ/oCayGNGx37j/oerqq7WGXVxaBo3a
-	 VH9OrxjGjfxEJWG6RP9RZ8B8z2oCjTjQ0X9RsNsfO5YQDUbJGWnrjoPmfB0B5X2eZVWtP
-	 AGUfoDP6cpCincHUvohkt3xDnBNiofxteCilkec0wc1Kk3c8ZhvEsYto8P96x17kblZD3
-	 uJOkkOCcDosZ2ZaBoObZlCMn0M9A9kvVw+qs5rEfWCdb+W4gOUyJKY71Xol2BhQnT2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417064;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x1mA7qJ3X6hf6taxYZZM+pe6GezYGAlPyZdC1u3KWTE=;
+	b=FqiGW5v6couBBCJTUDiSmtgai5CxPbXkgEsDqCFm9fBerf3a5jj3vNtuhjOxLcs0D+fu
+	 s7LBgTU70Opyi2YzMXaZr1Z0RL+BSOVVAsfpHfjA3FxBuFeRQlmHOONhyIFQjh0UYQyXV
+	 Zpsvaqfq9uA/k+pumdLaiEli02nLaO45pQlOoH+eWlupcjwWpFhbGOmrNgBWwdQt1oCGo
+	 sEhN348ta3sDLT2eGZui1VnRW6iA3u/AgvfX+NCR6GCrh2dIH3Mcy8q3buLl2htiNUmGY
+	 SIn/TE/+C4nCxAsDVkx7NUF/xBEcG3xDWIE2EKwKTfLKHSgv/21pQg3boK2nSO73pKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSTsZG4d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.169
+Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B82606A321;
-	Wed, 16 Dec 2026 10:29:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSTsZG4d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7651F00936;
-	Wed, 16 Dec 2026 10:29:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416998;
-	bh=5nMn0T74Tr3xclDik7bwEIHt1SlhmNfhITQgAMyYDrM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DSTsZG4dYeb0Dw5FRi5CMdwrzkWZADbqU1B4tLh8w17m5kwDR4WDifxXpDwvQqY8e
-	 ljU9ybZYQ2zIOHZS5z8yaGVZNgSilDBsGywMRbdG4JDQ3ICqKiUwKwPVkmwRmfsFDU
-	 Bi231ZSVYODvdKlmkXLYG4ks4fyvaLD/Mbn8h9uJqdpxspRET4+l7/JrqMvRh4nA79
-	 aJuTOMKrpCRi76fguFeD2NGzmtv0iz1ouH7ZIAet5dvqPDnDvOp0HsVxKCMFgv48zM
-	 UDBStc0i0MpUbJ+O0D2FzPtbiW36zlAmmncqQ+Xp7cJXG7Cbp5UwgE/0Go6R2Fwo72
-	 QqNAcQs1u3gww==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B4C606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:31:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B4C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07872491|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00213994-0.000120913-0.997739;FP=2842533832278339462|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPGSTxJ_1797417049;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPGSTxJ_1797417049 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:30:52 +0800
+Message-ID: <6ef3df6f-5e7a-4109-a666-75db43b87e80@motor-comm.com>
+Date: Wed, 16 Dec 2026 18:30:48 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,38 +45,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 2/6] net: dsa: motorcomm: use max_ports in
+ series for port bounds checking
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-3-kyle.switch@motor-comm.com>
+ <sashiko-outbox-272325@kernel.org>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <sashiko-outbox-272325@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] dt-bindings: interconnect: document the RPMh
- Network-On-Chip Interconnect in Qualcomm Camano SoC
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-camano-icc-v2-1-50874871a9c4@inferno0230.in>
-References: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
- <20261214-camano-icc-v2-1-50874871a9c4@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:29:55 +0100
-Message-Id: <179741699532.18224.5880669645319389113.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-14 17:36 +0000, Aditya Choudhury wrote:
-> Document the RPMh Network-On-Chip Interconnect of the Camano (e.g.
-> SM7550) SoC.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  .../bindings/interconnect/qcom,camano-rpmh.yaml    | 133 +++++++++++++++++++
->  .../dt-bindings/interconnect/qcom,camano-rpmh.h    | 143 +++++++++++++++++++++
->  2 files changed, 276 insertions(+)
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] net: dsa: motorcomm: yt921x_mbus_int_init() omits claimed
+>    priv->ports check
+> --
+>
+> commit 002b632f962a3c30260d96a76b2f6e4e53e272a0
+> Author: Kyle Switch <kyle.switch@motor-comm.com>
+>
+> net: dsa: motorcomm: use max_ports in series for port bounds checking
+>
+> This commit replaces the hardcoded YT921X_PORT_NUM constant with
+> priv->series->max_ports in the internal MDIO bus read/write bounds
+> checks and phy_mask setup, adding a range check on max_ports before
+> passing it to GENMASK().
+>
+>> diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+>> index a4062e6b0f000..e4f1f0cb3853a 100644
+>> --- a/drivers/net/dsa/motorcomm/mdio_bus.c
+>> +++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+> [ ... ]
+>
+>> @@ -167,7 +168,13 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+>>   	mbus->read = yt921x_mbus_int_read;
+>>   	mbus->write = yt921x_mbus_int_write;
+>>   	mbus->parent = dev;
+>> -	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
+>> +	max_ports = priv->series->max_ports;
+>> +	if (max_ports == 0 || max_ports > BITS_PER_TYPE(mbus->phy_mask)) {
+>> +		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
+>> +		mdiobus_free(mbus);
+>> +		return -EINVAL;
+>> +	}
+>> +	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+> [Severity: Low]
+> Does this actually validate max_ports against priv->ports as the commit
+> message states?
+>
+> This check only bounds max_ports by BITS_PER_TYPE(mbus->phy_mask) (32),
+> while priv->ports[] is sized to YT921X_PORT_NUM (11).
+> yt92xx_register_switch() also sets ds->num_ports without checking
+> ARRAY_SIZE(priv->ports), and this init only runs with an mdio DT node.
+>
+> A future switch series with max_ports between 12 and 32 would pass these
+> checks and index out of bounds in priv->ports[].  Should the commit
+> message drop the priv->ports claim, or should an ARRAY_SIZE(priv->ports)
+> check be added in yt92xx_register_switch()?
+okay, The next version will be updated to use the size of priv->ports 
+for the check.
