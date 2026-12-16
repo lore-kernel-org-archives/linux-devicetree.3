@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408854;
-	b=n9yWyFX6yXW3EqY7IV+nNEKsJic1du5Tsnwq45XXMG2KaCsY8SJYWqskReEGei1ZteA3
-	 a/cMjiQbsegBw9/esfrUyKYiRUaWOAJXmdjDS68+StnzWq+gEqQNWvdcvMJdSe221KrCw
-	 YsX/DoiNd8FG+1l5T176yBqMSlUc9PGt18joazb14oq01IoB+EgQkusFCR+0fTkzayq6n
-	 nggUtKzy0JXGAQPKqsBz0SVXW3/k98gulP4HZWoLAD9JGz3prmTvuKivhH2gbfHPaMme9
-	 bE0CiEzWBt0FW2X5t4VwOdrUwMmRTVLi6/Uxcwz9zKyCJLNg2DioJimomX/GRPyVnEw==
+	t=1797409144;
+	b=zpDGvuhCiL16InzQ2P5KMB6hVs+9yks3zy2snphQ6btsulfT/YTrrc7h99bTHfmuhwEM
+	 sLPATbY+eiYNPjRD5pX5C09a4ip12FDNYwYzqCiEfMo64HrEY4/P1rh91bzaj+ir8xKKA
+	 MJXGzXT5Rg+zn4Ij0kCOkYQO1Zz7T5KmQwM78oHm5e1b1UjqcigRba5x/13WRT3weQNOX
+	 b1NY0lsgVCyduPl+BkAnY6FiCxo8jcFruE/Ct/WnN8SPy7D9gTSqptvHfgxCM7y9NZIl3
+	 mJ5vy7x6bP8TcpobrWFOxOd7Y2JPpd/lJADjqlh/fPUZGnaRMy0pYW8oZ/4XbYNok+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408854;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=TJ27mnRxvLFSqvrmCAX/f5ZuZB/qY/GoUCY/gA9el88=;
-	b=CaFXm1HcxVIBFJ62HU8qAHMBIZsw5x9rW1LkB2Drkt9M+aEkDf56vLiumoOWhokXuUd1
-	 cjLcABJzDZ7eB9m1bpFOPJdttP/L+AJ/f0zNk4VJH7hTHb8IGj3DG6qeSzhn2eIr1TM9J
-	 GDMRbyeprrOh4AND4v8BOxqHkoaQEEY3YTo33Mwr3VwEXBrcRE8T634QQxxDKxQshvtJy
-	 uFY6v80XCkNX+r8nK8c8w4GB2oOhOLlsmxLGne7+iCQCZaTveJH4l0lPNUlzSt79GW+nI
-	 SINJ53znJ/7NGvMtw/vzKZAoqx3m/burR9x5wI/4yqBy69fDghuiX+R+lpxCi8KFwqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409144;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
+	b=dsJUkvVcf1XRZthwGMj/p6xfLSrOe+HJRkGol4IeumBEZLkiczgJALZ0UfPbzQmiIigx
+	 ze3Gqx53YjLVl2T0Kn0d7EkLrfjUdLALJOtmZcuDgFozpaRtavJx1off0lgQofM35/bN+
+	 CJaDrQMCmt2vZ0b2oaBLksFqOjzzp5LeNswXl6eB4CaNynaFVbDXnTyZnTSc3vKwdPxVu
+	 oid5P7iwR7Fx+e3Ye1sWBL+kTGrMccf6zuB4bFvXUKT4+UXPnwywML2pLaMD+YzQEIjjf
+	 pp1H+mxsr9OCdsrHfMl5nuvf4tQb/BGD71dDc/K2pKQkgZtY08chtdav2+LR+acekeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I6uHpOUU;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40833606A322
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40833606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86EA606A31F;
+	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I6uHpOUU
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D7832C0728C;
-	Wed, 16 Dec 2026 08:14:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C963260887;
-	Wed, 16 Dec 2026 08:14:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 39E74103C1BC6;
-	Wed, 16 Dec 2026 09:13:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797408848; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=TJ27mnRxvLFSqvrmCAX/f5ZuZB/qY/GoUCY/gA9el88=;
-	b=I6uHpOUULqAFITBT7wx/RRmo+CvaspKPokEWvLZ7EjMjU9IjcD8x0hYgX0qgKN9zXAngRq
-	Y0WCq6RuQIzvHeZfLx49Re8NGCsamNrOdE0N2rxNOx0hw9im61YuBSXyWkoRWgGu8IiCmY
-	FaGbQaQabuPHOjMDmnLTr38iZgGLiXglvi2u74y+4ZrOVgdP/NtI9cxofYREm8ZFXJHOxB
-	/BXK03fd0MSMi72wuWVDFJWmbEMIou/9olFkhyiM0AerFuJFO46S5V1wws+JqTCLMJ0CVt
-	a0hyDQjf/T0VDfGIxDjYAsoulrLMi7NVwoj9DTk4P5TAba2FPm7BgY8ItCk+2w==
-Message-ID: <f5d14265-6f39-4fee-b2dc-29af6575fa70@bootlin.com>
-Date: Wed, 16 Dec 2026 09:13:51 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i72TTyJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6631F00936;
+	Wed, 16 Dec 2026 08:19:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409144;
+	bh=8974WrSY6dtFU7ArY+aU6bmsQM642TCM7u8yZLizXfo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=i72TTyJV8NXFVJC69oLO/8VbXhJk0bcPXUzi04yEPMSlNRsXv6uAe485mOo5T2NKK
+	 hfpEMCL3IzmfPKeJ2+7Cz/0qusGzmAbOmz9Pb7O1GmdS2KPwrK/uWYNNaxXo6ad8h+
+	 oggenQzCWMvKHzimBLJRyj0XmcYp6vBS5KH9RK/dbElH+C7QSYdh4IObnhijtAfA6a
+	 A5oxR77byhtVaDfWuctcSeaRkDpS7hF5jAMX37tCEXdoNGyN2MLE1v2QrR1gw0Ddnp
+	 fv1N6VHJdYtN3RcasnwNNzVcVVtnpGcQ/fl9dHI6Sne3d3BG14w8r43x+VTah1oXhF
+	 r+8lNg7sVTThQ==
+Message-ID: <sashiko-outbox-272475@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 09/25] ASoC: codecs: wsa884x: register the die
+ temperature as a thermal zone
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-10-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,69 +61,162 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 4/5] net: ethernet: add HPE GXP UMAC driver
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Michal Gorlas <michal.gorlas@9elements.com>,
- Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Heiner Kallweit <hkallweit1@gmail.com>,
- Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
- Russell King <linux@armlinux.org.uk>, Tan Siewert
- <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- Georg Hackel <georg.hackel@9elements.com>
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-4-8197af91cffb@9elements.com>
- <69183c0a-f326-4f94-ac74-5a91af0f4985@bootlin.com>
- <e8f0db77-a7ea-4282-8b98-4b8864be90ce@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <e8f0db77-a7ea-4282-8b98-4b8864be90ce@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Wed, 16 Dec 2026 08:19:03 +0000
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: codecs: wsa884x: missing hw_init guard in
+  wsa884x_get_temp()
+- [Medium] ASoC: codecs: wsa884x: data race and TOCTOU on hw_init in
+  wsa884x_tz_get_temp()
+- [Medium] ASoC: codecs: wsa884x: enabling thermal zone wakes idle
+  codecs on resume
+- [Low] ASoC: codecs: wsa884x: 0 degC cache sentinel collision in
+  wsa884x_get_temp()
+--
 
+commit 5ab59b0b0afee537a11c71ddaf016319cb305c60
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-On 12/15/26 20:23, Andrew Lunn wrote:
->>> +	if (!umac->use_ncsi) {
->>> +		err = phylink_of_phy_connect(umac->phylink,
->>> +					     umac->pdev->dev.of_node, 0);
->>> +		if (err)
->>> +			goto cleanup;
->>> +		phylink_start(umac->phylink);
->>> +		return 0;
->>> +	}
->>> +
->>> +	netif_carrier_on(ndev);
->>
->> If you use phylink, let phylink handle the carrier state, you
->> should only call that in the non-phylink state.
-> 
-> I fell over this as well. But take a second look:
-> 
-> !umac->use_ncsi
-> 
-> If we are not using NCSI, we are using phylink. And that block ends
-> with a return.
+ASoC: codecs: wsa884x: register the die temperature as a thermal zone
 
-Ah I missed the return statement indeed :(
+This commit registers a tripless thermal zone for the WSA884x die
+temperature so in-kernel speaker protection can look it up by name, and
+updates wsa884x_get_temp() to return -EAGAIN when the PA is on with no
+cached reading.
 
-> 
-> So if you hit the netif_carrier_on(), it is NCSI, not phylink.
-> 
-> Thinking about this again, it might be simpler if the NCSI case used a
-> fixed-link. You then would not need to special case it, phylink can
-> handle both and carrier management.
+> diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+> index 0409e7c5357f7..c69d9f9922003 100644
+> --- a/sound/soc/codecs/wsa884x.c
+> +++ b/sound/soc/codecs/wsa884x.c
 
-That would simplify the code quite indeed
+[ ... ]
 
-Maxime
+> @@ -1935,8 +1936,10 @@ static int wsa884x_get_temp(struct wsa884x_priv *w=
+sa884x, long *temp)
+>  	if (wsa884x->pa_on) {
+>  		/*
+>  		 * Reading temperature is possible only when Power Amplifier is
+> -		 * off. Report last cached data.
+> +		 * off. Report last cached data if we have one, -EAGAIN otherwise.
+>  		 */
+> +		if (!wsa884x->temperature)
+> +			return -EAGAIN;
+>  		*temp =3D wsa884x->temperature * 1000;
+>  		return 0;
+>  	}
 
->        Andrew
+[Severity: Low]
+Can `!wsa884x->temperature` reject a valid cached reading of 0 degC?
 
+wsa884x_get_temp() accepts readings from WSA884X_LOW_TEMP_THRESHOLD (-10)
+to WSA884X_HIGH_TEMP_THRESHOLD (150) and stores them in wsa884x->temperatur=
+e.
+If the last reading before turning on the PA was 0 degC, subsequent reads
+while pa_on is set return -EAGAIN to hwmon and THERMAL_TEMP_INVALID
+(-ENODATA) to the thermal zone.  A separate validity flag or an out-of-range
+sentinel would avoid colliding with 0 degC.
+
+[ ... ]
+
+> @@ -2058,6 +2061,42 @@ static const struct hwmon_chip_info wsa884x_hwmon_=
+chip_info =3D {
+>  	.info	=3D wsa884x_hwmon_info,
+>  };
+> =20
+> +static int wsa884x_tz_get_temp(struct thermal_zone_device *tz, int *temp=
+_mdeg)
+> +{
+> +	struct wsa884x_priv *wsa884x =3D thermal_zone_device_priv(tz);
+> +	long mdeg;
+> +	int ret;
+> +
+> +	/*
+> +	 * OTP trims read back as zero until the codec is initialised. Report
+> +	 * no reading rather than -EAGAIN, which makes the core poll the zone.
+> +	 */
+> +	if (!wsa884x->hw_init) {
+> +		*temp_mdeg =3D THERMAL_TEMP_INVALID;
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Does placing the hw_init check only in wsa884x_tz_get_temp() leave hwmon
+reads unguarded before the codec attaches?
+
+The commit message says hwmon returns -EAGAIN until the codec is
+initialised, but wsa884x_hwmon_read() calls wsa884x_get_temp() directly.
+Reading temp1_input while hw_init is false bypasses this check and either
+returns -EINVAL from cache-only reads (d1 =3D=3D d2 =3D=3D 0) or calls
+pm_runtime_resume_and_get() -> wsa884x_runtime_resume(), clearing
+regcache_cache_only() and running regcache_sync() against an unattached
+slave.
+
+Moving the hw_init check into wsa884x_get_temp() and returning -EAGAIN would
+cover both hwmon and the thermal zone.
+
+> +
+> +	ret =3D wsa884x_get_temp(wsa884x, &mdeg);
+
+[Severity: Medium]
+Is the unlocked read of wsa884x->hw_init in wsa884x_tz_get_temp() racing
+with SoundWire status transitions in wsa884x_update_status()?
+
+wsa884x_init() and wsa884x_update_status() update wsa884x->hw_init under
+slave->sdw_dev_lock, while wsa884x_tz_get_temp() reads it as a plain bool
+without synchronization or acquire/release ordering, and can race with an
+unattach before wsa884x_get_temp() runs:
+
+CPU0                              CPU1
+wsa884x_tz_get_temp()
+  if (!wsa884x->hw_init)
+                                  sdw_update_slave_status()
+                                    wsa884x_update_status(UNATTACHED)
+                                      wsa884x->hw_init =3D false;
+                                      regcache_cache_only(..., true);
+  wsa884x_get_temp()
+    pm_runtime_resume_and_get()   <-- regcache_sync() on unattached slave
+
+If the device is still runtime-active during the race, the cache-only reads
+leave d1 =3D=3D d2 =3D=3D 0 and return -EINVAL, which propagates out of
+wsa884x_tz_get_temp() to __thermal_zone_device_update() instead of
+THERMAL_TEMP_INVALID.  Note that wsa884x_update_status() cannot simply take
+wsa884x->sp_lock while wsa884x_get_temp() holds sp_lock across
+pm_runtime_resume_and_get(), because swrm_runtime_resume() calls
+sdw_handle_slave_status() -> sdw_update_slave_status() under
+slave->sdw_dev_lock, which would create an ABBA deadlock.
+
+[ ... ]
+
+> @@ -2194,6 +2233,38 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	if (IS_REACHABLE(CONFIG_THERMAL)) {
+
+[ ... ]
+
+> +			thermal_zone_device_enable(tz);
+> +		}
+> +	}
+
+[Severity: Medium]
+Does calling thermal_zone_device_enable() cause every system resume to wake
+idle WSA884x codecs and the SoundWire controller?
+
+Enabling the zone sets tz->mode to THERMAL_DEVICE_ENABLED, so on every
+system resume thermal_pm_complete() -> thermal_zone_device_resume() calls
+__thermal_zone_device_update(tz, THERMAL_TZ_RESUME).  Because hw_init stays
+true across runtime and system suspend, idle codecs run wsa884x_get_temp()
+-> pm_runtime_resume_and_get(), waking each codec and the parent
+qcom-soundwire controller (keeping the bus powered for its 3000 ms
+autosuspend delay) only to discard the reading, and rapid re-suspend blocks
+in thermal_zone_pm_prepare() until those reads finish.
+
+Omitting thermal_zone_device_enable() avoids the resume wakeups while
+leaving thermal_zone_get_zone_by_name(), thermal_zone_get_temp(), and sysfs
+temp reads working.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D9
