@@ -1,104 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797444243;
-	b=o6lkfrvQ/CpPT6pWUI9aya6VLw7Rb11z+R9+ZjeII8KiXO8jvtjs7lfoAyCrPfA8CG0T
-	 lBJu/0soVMKdZrYprSkyfxmArEBHn+67LaN/I4K6zIR7Y5HgclYtWuQIMceIHfZcfhzy4
-	 PUFwPdHXYtQxVVf+c0SNmNFjPGItzB+4yKybuSPaRTcNiRh8rm55GUEiQ1t9V4LMS6Pxj
-	 pJ9NXtZDrnwqAigsNown3tlL7qoCpHpqN2kcbNuBfAta7bmeYhfnpd67M1tYkbaAccZ4O
-	 iXHvXiig7asVsNUSc2fg8mmrBHUOQrrgA5+lEFn0fgfWSnasTuW6cK63XH1XWo0Yqgg==
+	t=1797444495;
+	b=I6NktEHb0PNKrrgruqE8OUN35mtzGbJnWBHl7lkCyQ48qhabVNayaXGVo7Qry2Fu6dhC
+	 xV569YW2HndDidiVrudclk+1wLQH6jNxyUIAEtsmmUiiQiRj11DppyBaLumNX5AxGcSm7
+	 tVX2D19zb1S/c30LptilQNEYRvSpYhI3PuAubsREvijR1a/uJPF66eAAh0d0bhirEuusU
+	 45MLUZ0fToMZK3NzzpKrwlhdcar/NyLkGWAqpfmL/86YcHLj8lk9mL+TtGHk5fXjwg9iA
+	 hR16JsKvhK7qJ0eD6hg2ESkAlLfUBf64teAzdSXTdVF/m1h/1aPnLwBzllxI7TOQLUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444243;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:Subject:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 CC:X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=l2JU7pEv2YMhPz2RpB9S6SVEAaTOz4f5cOukCeMEFyY=;
-	b=INHl79WDYeyNLLyaQlsK6XwXbdJGGtv3z9KwazD8FGNPvf/st9knICM+yG2SQa04jpDh
-	 mzETbIHhigU5AJbHkwSxpKufNdBKvN5XQrynikuY7KQ+aF0/+/fXmZAPE7UflBuLCv6JT
-	 cErW9op06hDCEi66VPhPTYH8gMb3Fg5e1Crzo//0vysc4Jvt9evjBnahjlrAUp2BLezQp
-	 TK+OjTN096j+bq41aqS/KsUGCl/OKfEwe0A3Y2N6P5reaXOMgzWjjKOPcwvYZNlRY2TzQ
-	 bvDsYc6jzRekPw67Krfh2igRW1iBBVdYHgWCdAhuUS+LZVRk8+ftHDcPJqnKAcNfkmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444495;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=tO4Hl3Qmy1ezCk+DAx8GyKI+E6efFfuQwnN47TgVB4w=;
+	b=l14POVjM6s9tHMQLHr6GJ76HhTsfWJsvobCznXXmRe4G2nCmaLKyTYWZyIfgT4uvzmXe
+	 Pxjo+k7A9eGVWkPtJYwAj0vw/9X7aIfZdMhM429ZHAkUvtQJAzTvQqX11n4OA48UfFoNC
+	 QrfNwODwOtCJY22LzHT01bQ1FDFhYv+NdHzz+peOs6QFCKZ/0tbgn+eeFkhmly93lbvMG
+	 tVlQK1isOhj+Ex26lLYFKuH1fSRdCD7o9HRciNKQ8cvo+8JQarTpPpXzbF6SWf/EOF2bh
+	 B9yE0hm50D7fjG626bfECuWl+piDsLOGoGEJxsRFxVXorx/LN0YYQZC7cZxq5dOUjrQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qlPQxSyb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012032.outbound.protection.outlook.com [40.93.195.32])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lhrI+WQh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7Ay0FX+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7629260A2626;
-	Wed, 16 Dec 2026 18:03:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7629260A2626
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D192606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 18:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D192606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qlPQxSyb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y1jp/GKYB9UhpYDV6KntT4hP1D0tkKPINltTvaTOJKS8F4nhIUp2w3HnzeZl1wQUkChItApfvnSiY77dfzF/0Dqo172KOJRPmX8FjFfTV4DFaO3QqQ8T9iQvwK7OQKsrG+Mt+SnU8HsZjaaZlRhxvwMw/WhN8mKYzz8L7LZrqqgBgCnTIMi+QDGa4Zfan8lANnIbSTWNRg1b6v4kYFlABLXgloftawBWfNk1vjLiEb61BLZn1/YYfVCjPbcYh7co0b+kqBk7qwS2cpZiy+OsQJ9qfduKyu2SFXBTbhAmHWLV4aQR/m6mC8xOPIta26R7TPlrbu1cjFEnrB7QpwkE+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=l2JU7pEv2YMhPz2RpB9S6SVEAaTOz4f5cOukCeMEFyY=;
- b=P2nnWi4gfN7wCfRPn5ZJD2O3mofzC+cVp2g412Qf/iGbO128s9KZtd+8t+ZGLgZUqfOV25g3KfEvzvIUJpIWFRMrAVUUybLQY8ndPOgNYyQbYJnjgN0xhvmnNNFcIEDXu0+lIg6QlCbFHf5+9YeXoyImSAHb2ocbSsA1kOSHJ5pagec+7tS0p07nCyshQI3xF/hJcb4H+Pt8Ow4D/3fqPY74EiZ9F76InZbzavKCxIejkV9zHSMkOihEedfisTrcsQ+eUwRORr51fCMjEwYYFfLjOOg7NIAz0NKruJzdlCK8mLvSGzhLFG96s/h8IpwsyArEPfEoOsAH5Ioyj0/yUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=l2JU7pEv2YMhPz2RpB9S6SVEAaTOz4f5cOukCeMEFyY=;
- b=qlPQxSybKTW8EpULfSYhNJxX1zY6XJdcgFngKIw5/sb16roRNgbUBayET5FYI8eyvSa907WTBGXvOf8ThQyaTXA1+mmeFrYhKEveq0p0pVKwAbFU5sTYuLGhB77z7lmhO0oQIffiA2GPoYJzj9xSseJFBuglsnKOD/E6KaBqGgU=
-Received: from BY3PR05CA0047.namprd05.prod.outlook.com (2603:10b6:a03:39b::22)
- by PH7PR12MB6719.namprd12.prod.outlook.com (2603:10b6:510:1b2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 18:03:27 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:a03:39b:cafe::3c) by BY3PR05CA0047.outlook.office365.com
- (2603:10b6:a03:39b::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Wed, 16
- Dec 2026 18:03:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:24 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 12:02:34 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 10:01:16 -0800
-Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 12:01:10 -0600
-From: Srinivas Neeli <srinivas.neeli@amd.com>
-Subject: [PATCH net-next v5 0/8] Add Xilinx TSN Endpoint Ethernet MAC
- driver
-Date: Wed, 16 Dec 2026 23:30:57 +0530
-Message-ID: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lhrI+WQh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A7Ay0FX+
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpIGp2594318
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 18:08:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	tO4Hl3Qmy1ezCk+DAx8GyKI+E6efFfuQwnN47TgVB4w=; b=lhrI+WQhMsE7fUxq
+	XedTVj/2YN3d+WfO6Nd2RaEXlmrLtogUB2RPuKYozy0ampXt0pih0RGk5XrfZaBO
+	wFEkX5Tez7CEEyqIe5JskjqnQvgUmSImoZvbybCIxwGRMxz+vBJy7UyaZksctv27
+	3wF75thXgCpD+CTa+o8hCukgoxrOhprTG/5sUyest+f64rjjFuE9SLDO5Vc5whph
+	WTAalJ8hQ10auUWmxuOYcfOZy3F0t5TlyLGWTIstTZT6aY90ti7M0rUKzIgvHg4Z
+	L5CJp9bErBSuxOF7ie41pjtn4TlS42shKeG9XnC9KutzBVxo2fNMaBY3NE9aCz+k
+	QIlW3A==
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjkv1k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 18:08:10 +0000 (GMT)
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-8642a91b400so3229328a34.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:08:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797444490; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XVZWEJ5GE5OoC70V7uXCKc2O8r3bax/H6e9oV6N/u6D7kJKT3Je/DPhYkBZf6/hOTN
+         DoE6qiHfYdj4g1rW10johTlmpzSwgqq215kpPHGnqAE2XPVF4312sG5tJTsoJurvswkl
+         Da7DZ8Q1PqCwVV9McE/IETwGasRkmKjI5UiCbnDVLOY+HrEgazmYijeDbyWVINWZwBCU
+         0FaYa5OdvPbiQ+nBqD5F0YOGMJpaYrVTq9u6hQrgCpUq6Yk2ESFAcpJRCV3+MZT4k7zd
+         Tv6N0V2WZhgEus6wapeKAJlTE7NxT/0N3yfFPbRjdPQdt+QBwbx+6WY/TIkYENhBGDFs
+         DfYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tO4Hl3Qmy1ezCk+DAx8GyKI+E6efFfuQwnN47TgVB4w=;
+        fh=mFvvESzwNMtEMpQelsgxIE/TVtYSZzUJDDV6IZDk1z8=;
+        b=rT1HKbZJMlLvOQ2z3gE72CszLf79drFVps6L3+8iLyl5HQzjVzf20koJVuE2uc95Cd
+         s/lrjhvSVcsAEMavUxvzhY0NqZQRD7FLVSe8PDphDuLhwWAqszef/1A5/sLkRxEsOKMF
+         poZVOmXjADuheKE9stSEx2LHoIskFkNl1Lhe0R3qonvYXN0Nh//c1wdSqWpX3gudfNTj
+         mTA24vN2vGHUCYvp2bhurm4zoW5+zxbJNVVyG5zBIZ69DQ5wzZ89J3WI8R44mILshs93
+         Hvr6iuhQZ+YMnRvb60rfdu0CWAhJymFgHM/r6iIIkpgxyMiePDlMp7F7cJY++XjvvR0z
+         /0Hg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797444490; x=1798049290; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tO4Hl3Qmy1ezCk+DAx8GyKI+E6efFfuQwnN47TgVB4w=;
+        b=A7Ay0FX+sndIP+3vkaeOpHBiZT25BsudsTXjxYzIluEPUOcRRl3oVOxRUuQCwTzrKG
+         C+wOc9RdKuVucX0L5B4j1x/Q7UXvbhk3b4xFlzQ1avRPA4FKC5CTTFGGWzozj05/ThPG
+         nhzgwToxvOAnsLwBSRWjmUHpzNrUWOdr1VDuPW0kcaj7BN8DlvOaaJKO1K+LawVc5AeI
+         l5qJ616hT73p1hpuzVg80qBAX8+mV4G7xagBkmSnCcRBr5xXJk5zuChsbLklGPefjtl2
+         fM9p1FBa/xVDemsmIxm2zoKacic3HJo1/i39BYdHLzqkFU+AISmj9KrqUpNEgGHLqSU7
+         6dVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797444490; x=1798049290;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tO4Hl3Qmy1ezCk+DAx8GyKI+E6efFfuQwnN47TgVB4w=;
+        b=X7UjWhCnRKCBQBEuJVm3OltI3pVks5DHvBIiGfcAQa3PJ4u3p8vPfbrIre3/hhQEkd
+         0cN6Yqbmj4191kYC78S8tjEkmWsnyQoOvZQRY9415SqDdlwvosrqtLp18Iy9Mv+NntgM
+         Fw03EcjmW5QjcuialeSew1qlxLbliW44aBsuqr5kcWwwrAVW0EIVke8chNWX3yLxUwz5
+         CBz8RrzFD5APhnZdIVkSECtrR8F6kuUPfJdrd94dIlvyvnBfawGNOHmBdV94Bj5EP4Pj
+         DA53BA/1Lq/kOSD6MK8I1kedcxU9k4eT1YdmGsKXX+E6vySFyPQ4CxNk0bmDqoB1GrSk
+         ETnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHAWv7QL+JLvH6xBB4kRP5bF36rP3xANeyL9Iquw4GuMAvL5irYWvoVv4Rum2FxvSGxUarIP7XiGxU0@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp9HmTpgzg/1Fls+Y1uHgUAVAQLd4S9fWAI5Q+AQNVw+PdjZQX
+	JS7ebB2Yrik5XRFamJzEP5r+y9SfAFY/Xm8FI3rgY9mJvZhkZn9MDWoGDtlq86KZ45UWWD473dc
+	eNqEOJYw5Rd4W5yK841KAYVNHj1u+km2oL8y3+enbvuevehX8YFziswwtlDlr/XzesK81SB+f3n
+	xFo9etArFDt0JALcpPiDM02Ls08BCTjwVDuSU2E3Y=
+X-Gm-Gg: AZFdTZc+wO2HihZ/A4LB35/t69UbuYUo1NXwQgxNyW8fJ2ZFFHcjXF+G1mY85xJGMQT
+	EC11MDhGZVYVrjvk2XRtbiXslEOlMpKwK9RhK8LI/ehFD04hpKFN7Fhlz+ZAA+K2FDo9Sg5BKc3
+	dlc+S++YQ+ZFZOqs3V2v8pCKwl239etCMiS5vzbmixX/I60kZ+rSbxd8U3ttgFM1dzJ5Bx
+X-Received: by 2002:a05:6820:814:b0:71d:804:2aa9 with SMTP id 006d021491bc7-71f6df213c3mr3159966eaf.65.1797444489879;
+        Wed, 16 Dec 2026 10:08:09 -0800 (PST)
+X-Received: by 2002:a05:6820:814:b0:71d:804:2aa9 with SMTP id
+ 006d021491bc7-71f6df213c3mr3159943eaf.65.1797444489351; Wed, 16 Dec 2026
+ 10:08:09 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,357 +127,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANnRImsC/23O0W7DIAwF0F+peB4TYMKWPu0/qqoyxFmYVtIBR
- Z2q/PsonVZNyqPl6+N7ZYmip8S2myuLVHzyc6hD97RhbsLwTtwPdWZKKCNeQfITZjdROhR1oEu
- mGPCTg9FKUte9aBCsXp4ijf7S1B0LlHmoUba/b9LZfpDLN/Q3G+nrXB/n+8EtNvmU5/jdWhXVm
- FagF/1qgaK44IBaWLQ4jtq94XF4dvOxPS3wJ0ghzboAVSCAAXojHEr6L+iHICWsC7oKnbFWmVF
- ohfohLMvyA8RJl71pAQAA
-X-Change-ID: 20260831-patches_v2_external-36421e557430
-To: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>, "Michal
- Simek" <michal.simek@amd.com>, Sebastian Andrzej Siewior
-	<bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, Eric Dumazet <edumazet@kernel.org>, "Eric
- Dumazet" <edumazet@kernel.org>
-CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-rt-devel@lists.linux.dev>, Srinivas Neeli <srinivas.neeli@amd.com>,
-	<git@amd.com>, <neelisrinivas18@gmail.com>
-X-Mailer: b4 0.16.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|PH7PR12MB6719:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3114c4a9-d1bc-42dd-0639-08df5b9ee0cd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|7416014|5023799004|11063799006|56012099006|261009223027099003|6133799003|3023799007|921020|18002099003|261022105027099003|261022113327099003|261026140227099003|261022075727099003|261028144727099003|261102123227099003|261021135927099003|261021121427099003|261026121527099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	+PCYnR7GqhlBqhT1UVA26jsRgRCfFL3WUtpqKMYErqu3/Hsw6cT8T8RLfstWGI7Q+B4+HYgRIeMIy8XXQIVltF84aUDdMddoE2TRpO9dMg3AfuzZa8+TKLQFe6cE4Rk96sGO2kQ9uKACto/qBiMZCT9H1OFxt5/odUvtJ+vAg7AquA4Tun6wRCK3dVx7yiLu49StO06Hw+ORPnMnB0VRYh+S9Tw5rkQW+0FMnbrMyAAXPAKHNCCi2wBvvVIuqnptUYyauHQ7HkO/b7dhzNWywkXnA9py0/fwL8VRTvQwHHjqmdYnkJIG/eDoszQeyJs0GT4YjWX6tkm5sPSOewSoXsjv3bAs3GI8ShRXD52KgPDZMDXfgCt6tFb6dEKgoyXHXZEvOhGBKzGKuExWQNX/IZ00jY+O4E45IT+JFTSiJINWqbG4ptPshMA1MVviNM6m0gRNa3YPQ7tcF6CuQbWtF3n4BkKLa1w1HK7Y+4oBw7+9k+iZljj7Dz/xGDk5Z88LBcVX1z8xYldgyucs1WwKR328EKt/HXIWzzFEA5VsCybKUyQ5VU6mjazVxmkMVemo9X6n6UTs+7fKQGhdjhi0TRBCIIAfpolzfyS2ZGdH+ct7mfZuIY956qCFFAohMXJjJWYJizZX/OQ7d6meiPA4RAm6z0t+mWXCYsk9Dq0rKoRDqVfKupWne6+VWMeZdIcsTldTv3NttvZHrFbct1RYAQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(7416014)(5023799004)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(921020)(18002099003)(261022105027099003)(261022113327099003)(261026140227099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026121527099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	CbUQC2mQDgp2xWqZBLlS6HQdUgWtAXxG/bjiKFwuC9yWrknAsEi87vaN0zldtNl6spmnABULUA466zYjUeNZo+uKKZbPv0UnIVOLNlAdBo5H5Eg8713F+OGfK/0pT9mxK2wGdbqA3U7QdjMASRTN1r39k3P+MAVaLNe0UdEoKD5XKLARuGXWHI5bLsXsSU/EjiS450BAE1pCMHCORq6Q6myEp3SxDliHKSZoCYbcZhElyUVYrpp4DvukHXpFU8RbsGVo7t9sYJqsgEed3LK0xXkObAYXGvQV4ZIl3C7r5oxxDWJERcVNvmssmYMWVDRwwwnODfFUlun+oNCpfLI5Z5Ah1bQ2xaD31Huyb3SHDpBZqFo3byouqthobUhR9WpVKe/CC30Zff9FqmtzoXaO20hN6B0Z/Qa++V+nxaOp+L8Xdrnw3p4BaaG1HsxTfyWw
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:24.3761
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3114c4a9-d1bc-42dd-0639-08df5b9ee0cd
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6719
+References: <20261211-nord-pcie-fw-dt-v4-0-f32bd46fb9dd@oss.qualcomm.com>
+ <20261211-nord-pcie-fw-dt-v4-1-f32bd46fb9dd@oss.qualcomm.com> <20261214-daffy-bouncy-carp-36aad6@quoll>
+In-Reply-To: <20261214-daffy-bouncy-carp-36aad6@quoll>
+From: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 23:37:58 +0530
+X-Gm-Features: Aa3M54ru8MTl3hZfFpwsn3ZwNRnDWM0akdlX9MxGWM_kqhX8NC7c_BT1VIqTy1g
+Message-ID: <CAMyL0qOb3NuWdkUHsJ8b62BpusGAGPiEdT=Uab-Mg6y9ECFJzQ@mail.gmail.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: PCI: qcom,pcie-sa8255p: Add
+ compatible for SA8797P PCIe
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, linux-pci@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        Rama Krishna <rama.krishna@oss.qualcomm.com>,
+        Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>,
+        Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Shazad Hussain <shazad.hussain@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: HlcwYDIJXBww-Epeu3tHN78gq0eRQBW2
+X-Proofpoint-ORIG-GUID: HlcwYDIJXBww-Epeu3tHN78gq0eRQBW2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3MiBTYWx0ZWRfX7UaD6n1qrDmn
+ 1Al0+OXoiLCV2ct0d19qjcifcKmUkxJCU1xUO1sbww+T20+BQ9eru/A3ZAbi6jvki3qPBjbGoyf
+ eb7ylW7Np+TDr611ZMr0Ph0QaRkDWLw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3MiBTYWx0ZWRfX76J8Fk7zdXbf
+ 6ZkhTdK7aMr+OUkV7/MG7YKK3cFqBmqIit2e6Ud1wADSnOLANVMQHBP6FA930KagFmAayR2sOuf
+ zWe8Tcy23MBcJrSIKR+XPBY2jPza8FhicuRXx/N7DwzVvtg4QSLHOxgrcXd7ssydlNcrPUlD8M5
+ 2XFotMttMtWkV9aNlss2FYCrNz6nqkxBafNbWES/kq+5RfmmD0EsF4hTcT+s0X0XeCVaANmPxl+
+ Z3B+Eb8ASA/FSiWr/ETWQRDOFkw2LFHlOw4RqQ/8hMR3GPvz1f07gDkR6qwPClrq9WBO3PuPEbQ
+ bmrQ/FHikDMuz7fGG0CAhRgP0ZFpB+mdSz2Z3RPxbfz19fhDaUT9u219XD01pQeJnfCo+B90Kz2
+ 1Kyls0AZ0Hm6TUqRzojGCE41LeO+RzJiTBcUv/pK2CZgmQYZ2RPbX0QdUfmE3eGT+1TZcTz/T+f
+ gMg+2FrmK46GNTX9YMw==
+X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b22d38a cx=c_pps
+ a=+3WqYijBVYhDct2f5Fivkw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=7hYbX8fvEY51C-m_iAUA:9 a=QEXdDO2ut3YA:10 a=eYe2g0i6gJ5uXG_o6N4q:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
+ suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160072
 
-Introduce a new network driver for the AMD LogiCORE 100M/1G TSN
-Subsystem IP, also known as the TSN Endpoint Ethernet MAC IP, which
-implements IEEE 802.1 Time-Sensitive Networking (TSN) features for
-deterministic and low-latency Ethernet communication in real-time and
-industrial automation use cases.
+On Mon, Dec 14, 2026 at 4:04=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+>
+> On Fri, Dec 11, 2026 at 04:13:14PM +0530, Mrinmay Sarkar wrote:
+> > SA8797P is the automotive variant of the Nord SoC. Its PCIe root
+> > complex is compatible with the SA8255P PCIe controller, so add
+> > "qcom,pcie-sa8797p" with "qcom,pcie-sa8255p" as a fallback compatible
+> > and reuse the existing binding.
+> >
+> > Allow up to three "ranges" entries to accommodate configurations that
+> > expose an I/O window in addition to the non-prefetchable and
+> > prefetchable memory windows.
+> >
+> > Allow an optional ninth "global" interrupt in addition to the existing
+> > MSI interrupts.
+> >
+> > Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+> > ---
+> >  .../devicetree/bindings/pci/qcom,pcie-sa8255p.yaml        | 15 +++++++=
+++++----
+> >  1 file changed, 11 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.ya=
+ml b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> > index 1f2d098b8638..36209aaedd31 100644
+> > --- a/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> > +++ b/Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml
+> > @@ -16,7 +16,12 @@ description:
+> >
+> >  properties:
+> >    compatible:
+> > -    const: qcom,pcie-sa8255p
+> > +    oneOf:
+> > +      - const: qcom,pcie-sa8255p
+> > +      - items:
+> > +          - enum:
+> > +              - qcom,pcie-sa8797p
+> > +          - const: qcom,pcie-sa8255p
+> >
+> >    reg:
+> >      description:
+> > @@ -30,15 +35,16 @@ properties:
+> >      description:
+> >        As described in IEEE Std 1275-1994, but must provide at least a
+> >        definition of non-prefetchable memory. One or both of prefetchab=
+le Memory
+> > -      may also be provided.
+> > +      and IO Space may also be provided.
+> >      minItems: 1
+> > -    maxItems: 2
+> > +    maxItems: 3
+> >
+> >    interrupts:
+> >      minItems: 8
+> > -    maxItems: 8
+> > +    maxItems: 9
+>
+> I don't get why existing device gets its interrupt, but it needs then
+> its own commit with own explanation WHY.
+>
+> Best regards,
+> Krzysztof
 
-The v1 posting sent all 20 patches (wrapper, endpoint and the DSA switch)
-as one series. Following the review feedback to split it, this series
-sends only the wrapper and endpoint side (patches 1-8). The DSA switch
-driver, tag protocol, MDIO, phylink, PTP and bridge offloads will follow
-as a separate series once this base lands.
+The additional global interrupt is used for PCIe safety error reporting,
+which is supported on both SA8255P and SA8797P. I'll move this
+change to a separate commit.
 
-IP Core Overview:
-The AMD LogiCORE 100M/1G TSN Subsystem IP solution (named as TSN Endpoint
-Ethernet MAC IP in the IP catalog) implements IEEE 802.1 Time Sensitive
-Networking (TSN) Standards and provides a low latency Bridged Endpoint or
-Endpoint only solutions. The bridged endpoint solution consists of a 3-port
-switch that connects to an endpoint including Linux software drivers. For
-Bridged Endpoint (Switch Endpoint), two ports connects to the network and
-one port connects to an internal Endpoint. It supports the use of
-GMII/RGMII interfaces connecting to a physical-side interface (PHY) chip
-with full duplex 100 Mb/s and 1 Gb/s operations.
-
-Features:
-- IP Customizable to generate TSN Endpoint or Bridged Endpoint solution
-- Supports interface to network software stack
-- Designed to comply with the following IEEE standards
-    - 802.1AS  : Precision Time Protocol (PTP) synchronization
-    - 802.1Qav : Credit-Based Shaper for traffic shaping
-    - 802.1Qbv : Time-Aware Shaper for scheduled traffic
-    - 802.1Qbu : Frame Preemption for ultra-low latency
-    - 802.1CB  : Frame Replication and Elimination for redundancy
-    - 802.1Qcc : Stream Reservation Protocol (SRP)
-- IP is customizable to enable various TSN feature-sets
-- Supports 2 to 8 priority queues for scheduled, reserved (IEEE 802.1 Qav
-  Credit Based Shaper) and best effort traffic classes
-- Provides feature rich Ethernet Switch that caters to various network
-  needs
-	* 3-port Switch (2-external, 1-internal)
-	* Programmable cut-through and store-forward operations
-	* 4-port Switch (2-external, 2-internal) extension through
-          'Endpoint Extension' and 'Endpoint Packet Switching' features
-- Solution validated on ZCU102 & ZC702 AMD Evaluation boards.
-
-Sample hardware architecture diagram for Bridge End Point like below:
-
-             +------------------+
-             |      MCDMA       |
-             +---------+--------+
-                    Q0---Q7
-                       |
-          +------------------------------------------------------------ +
-          |            |	 TSN sub system(Bridge End Point)	|
-          |            |                                                |
-          |     +------+----+  Port 0   +-----------------------+       |
-          |     |  EndPoint |<--------->|       TSN Switch      |       |
-          |     |    (EP)   |           +----+-------------+----+       |
-          |     +-----------+                |             |            |
-          |                                  |             |            |
-          |                              Port 1         Port 2          |
-          |                                  |             |            |
-          |                            +-----------+  +-----------+     |
-          |                            |  MAC-1    |  |  MAC-2    |     |
-          |                            |  (ETH1)   |  |  (ETH2)   |     |
-          |                            +-----+-----+  +-----+-----+     |
-	  |			             |		    |           |
-          |				     |              |           |
-          +-------------------------------------------------------------+
-                                             |              |
-                                          RGMII           RGMII
-                                             |              |
-                                      +-----------+  +-----------+
-                                      |  PHY1     |  |  PHY2     |
-                                      | (Port 0)  |  | (Port 2)  |
-                                      +-----------+  +-----------+
-
-The endpoint is capable of Qbv scheduling and is connected to hardware
-that implements time-triggered per-stream scheduling as specified in
-IEEE 802.1Qcc-2018 Annex U.1.3.
-
-Software Driver Overview:
-
-This series adds the wrapper and endpoint side of the IP. The switch-facing
-part is exposed through the Distributed Switch Architecture (DSA) framework
-in a follow-up series, so that MAC1 and MAC2 show up to Linux as switch
-ports with the endpoint acting as the CPU/conduit port. The endpoint frames
-are already classified by source-port id and tagged with DSA port metadata
-here, so the switch series can consume them without further endpoint
-change.
-
-Since the endpoint must be exposed to users for Qbv and time-triggered
-per-stream schedule configuration, it requires a user-facing netdev,
-which also aligns well with the DSA model. In addition, the hardware
-lacks a destination-port selector and does not provide an independent
-per-port forwarding mask. As a result, standalone port isolation is
-achieved using a private VLAN that contains only the selected port and
-the endpoint. The DSA framework enables reuse of the tag_8021q helpers to
-manage these VLANs, insert the destination-port VLAN tag (which is
-stripped by the hardware before egress on the wire), and seamlessly
-handle transitions between standalone and bridged operation.
-
-Wrapper driver:
-- Binds the top-level IP node, acquires and enables the IP-block clocks.
-- Spawns the endpoint (and, later, switch) blocks as child platform
-  devices via devm_of_platform_populate() and carries no netdev or
-  register access of its own.
-
-Endpoint driver:
-- Implements the conduit net_device that Linux DMA traffic flows through
-  on its way to and from the switch fabric.
-- Manages multi-queue TX and RX descriptor rings using the dmaengine
-  framework for high-performance packet transfer.
-- Classifies each received frame by the source-port id carried in the RX
-  descriptor sideband metadata and attaches DSA port metadata so the DSA
-  core can demux it to the right user port netdev.
-
-Changes in v5:
-- binding: move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of
-  each MAC into its ethernet-port node, keep the PTP timer interrupt on the
-  switch node, and reference dsa-port.yaml from the port nodes. The MAC
-  register windows stay on the switch node, as reg in a DSA port node is
-  the port number.
-- wrapper: use devm_clk_bulk_get_enable() for the IP clocks.
-- endpoint RX: issue each RX descriptor as it is submitted, so the MCDMA
-  IRQ coalescing threshold stays at 1 and received frames are not held
-  until a batch completes.
-- endpoint TX: drop new frames in ndo_start_xmit once closing is set, and
-  call netif_tx_disable() before terminating the TX channels in ndo_stop,
-  so a sender that bypasses the qdisc cannot submit to a channel while it
-  is being terminated. Stop all queues again after the terminate.
-- endpoint TX: take tx_lock with spin_lock_irqsave(), as netconsole calls
-  ndo_start_xmit with interrupts disabled.
-- Link to v4: https://patch.msgid.link/20261113-patches_v2_external-v4-0-56bb26f042a4@amd.com
-
-Changes in v4:
-- Rebase onto net-next, which now carries the AXI MCDMA dmaengine changes
-  merged for v7.4-rc1. Commit 5b585cc87781 ("dmaengine: xilinx_dma: Move
-  descriptors to done list based on completion bit") keeps RX buffers
-  owned by the engine until their descriptor completes, and
-  commit 5f677afc9567 ("dmaengine: xilinx_dma: Extend metadata handling
-  for AXI DMA and MCDMA") provides the RX sideband metadata the endpoint
-  reads. The series no longer has an external dependency.
-- binding: bound the queueN children from above as well as below, so a
-  device tree with more queues than xlnx,num-priorities is rejected, and
-  state that each priority queue must use a distinct TX channel. Add the
-  optional xlnx,max-learning-entries switch property.
-- Kconfig: drop the reference to the companion DSA driver, which is not
-  part of this series.
-- endpoint MAC: use alloc_etherdev() so the eth%d name is registered with
-  NET_NAME_ENUM.
-- endpoint DMA parse: use alloc_etherdev_mqs() for the multi-queue
-  netdev, and reject xlnx,num-priorities outside the 2..8 range the
-  binding allows.
-- endpoint MCDMA bring-up: describe @dma_address as a DMA address in the
-  kernel-doc.
-- endpoint RX: report the ring as armed when the refill submitted at least
-  one descriptor, so ndo_open no longer fails when a buffer completes
-  before the ring is tested.
-- endpoint TX: call skb_tx_timestamp() before dmaengine_submit(), add
-  .get_ts_info so ethtool reports software TX timestamps, and terminate
-  the TX channels before netif_tx_disable() in ndo_stop so a completion
-  cannot wake a queue while the channels are freed. Extend the @closing
-  kernel-doc to the TX completion.
-- Link to v3: https://patch.msgid.link/20261016-patches_v2_external-v3-0-e33d3960ca1e@amd.com
-
-Changes in v3:
-- cover letter: explain why the switch-facing part is implemented as DSA,
-  what the endpoint netdev provides beyond being the conduit, and how RX
-  demultiplexing and TX port selection map onto the hardware.
-- binding: rename ports to ethernet-ports and port@0..2 to
-  ethernet-port@0..2, the preferred names for a new binding. Require reg
-  on the CPU ethernet-port@0 and pin reg to the unit address on the
-  external ports (literal ethernet-port@1 reg=1 and ethernet-port@2 reg=2
-  instead of a shared enum). Require queue0 in tx-queues-config, and add
-  contains rules so dma-names must carry at least one tx_chan and one
-  rx_chan.
-- endpoint MAC: register the netdev with the standard eth%d name
-  (NET_NAME_UNKNOWN) instead of a custom "ep%d".
-- endpoint DMA parse: state the queueN to TX channel mapping in the commit
-  body rather than only in the changelog. Rename the counting helper to
-  ep_count_dma_channels() and the RX map to rx_dma_chan_map, keep the RX
-  map in a probe local, and document the TSN_DMA_CH_INVALID sentinel in
-  the tx_dma_chan_map kernel-doc.
-- endpoint MCDMA bring-up: acquire every TX and RX channel at probe and
-  hold them until remove, so ndo_open only builds the rings and no
-  deferral can reach userspace. Reset the controller through the first
-  held channel. Move the closing flag and the circ_buf.h and spinlock.h
-  includes to the RX patch that first uses them, and drop the unused io.h
-  include.
-- endpoint RX: check the dmaengine_submit() cookie before advancing
-  ring_head, and free the buffer if the submit fails. Use scoped_guard()
-  rather than guard() for the rx_lock, per the netdev cleanup.h guidance.
-  Introduce the closing flag here, alongside its first reader.
-- endpoint TX: free a DMA-error frame with dev_kfree_skb_any() and a
-  completed one with dev_consume_skb_any(). Add skb_tx_timestamp() at the
-  hardware handoff. Skip the queue wake while closing, using
-  __netif_txq_completed_wake() with the closing flag.
-- endpoint RX to DSA: reword the commit message to describe the metadata
-  this patch adds, and drop the claim that RX frames already reach the
-  swpN netdevs.
-- Link to v2: https://patch.msgid.link/20260909-patches_v2_external-v2-0-3a40babaff4c@amd.com
-- This series has a dependency on the MCDMA patches, which are currently
-  not present in net-next:
-https://lore.kernel.org/all/20260818174151.1608971-1-srinivas.neeli@amd.com
-
-Changes in v2:
-- Split the original 20-patch series. This v2 carries only the wrapper and
-  endpoint (patches 1-8). The DSA switch driver, tag protocol and offloads
-  will be posted as a separate follow-up series.
-- binding: describe only the Bridged Endpoint configuration, drop reg from
-  the wrapper node (it has none of its own, ranges covers the child
-  windows), rename ep-mac@ to ethernet@ and mdio-mac1/2 to mdio-1/2, cap
-  the DMA channels at 8 (dma-names maxItems 16, tx_chan/rx_chan [0-7],
-  dma-channel-num max 7), use a ports/ethernet-ports container and require
-  port@0, port@1 and port@2, add reg (enum [1, 2]) and require reg,
-  phy-mode and phy-handle on the external ports (gmii/rgmii/rgmii-id), and
-  add minItems on the switch interrupts.
-- Kconfig: depend on OF_ADDRESS instead of OF && HAS_IOMEM, point the help
-  text at the companion DSA driver rather than a symbol that does not exist
-  yet, and drop the mod_devicetable.h include (platform_device.h pulls it
-  in).
-- endpoint: name the netdev ep%d instead of a fixed "ep", drop the mapped
-  but unused register window, use dev_kfree_skb_any() on the drop path, and
-  drop the mod_devicetable.h include.
-- endpoint DMA: check xlnx,dma-channel-num against the channels dma-names
-  lists, require one queue per tx_chan and num-priorities equal to the TX
-  channel count, cap TX/RX at 8, error out on an unknown dma-names entry,
-  and drop the unreachable count guards.
-- endpoint MCDMA bring-up: request a channel at probe time so -EPROBE_DEFER
-  stays in the probe path and never reaches ndo_open, and request channels
-  by their real dma-names index instead of a dense 0..N-1 sequence.
-- endpoint RX: serialise the refill against teardown under a per-channel
-  lock, recover a drained ring with a refill timer instead of stalling,
-  fail ndo_open if a channel cannot arm any descriptor, take the ring size
-  from the channel, shut the refill timer down with timer_shutdown_sync()
-  at teardown, and return true from the refill helper when it arms a
-  descriptor.
-- endpoint TX: take the scatterlist count from skb_to_sgvec(), check
-  dmaengine_submit() before advancing the ring and charging BQL, publish
-  the ring head and tail with WRITE_ONCE(), move tx_lock into the
-  per-channel struct so independent TX queues do not share one lock, use
-  the spinlock_bh guard class in the completion callback, and use
-  dmaengine_prep_slave_sg().
-- endpoint RX to DSA: attach the port metadata only when the netdev is a
-  DSA conduit, take a counted dst reference (dst_hold() + skb_dst_set()) so
-  the dst survives the __netif_rx() backlog handoff without skb_dst_force()
-  in softirq, and release it with dst_release() at teardown.
-
-Previous versions:
-v1 (full 20-patch series, now split):
-https://lore.kernel.org/lkml/20260807104431.157230-1-nagadheeraj.rottela@amd.com/
-
-Test information:
-- Validated these changes on the net-next branch with the MCDMA metadata
-  patches cherry-picked from linux-next, along with the series listed below
-  https://lore.kernel.org/all/20260713072146.45269-1-srinivas.neeli@amd.com/
-- The endpoint RX path depends on AXI MCDMA metadata support in the
-  dmaengine driver. On plain net-next, xilinx_mcdma_prep_slave_sg() does
-  not attach metadata_ops and desc_metadata_modes stays 0 for
-  XDMA_TYPE_AXIMCDMA, so dmaengine_desc_get_metadata_ptr() returns
-  -ENOTSUPP and ep_dma_rx_cb() would drop every received frame. The series
-  therefore depends on the MCDMA metadata support that extends metadata_ops
-  to XDMA_TYPE_AXIMCDMA and returns the descriptor status word (index 0 is
-  status, index 1 is the sideband word carrying TID/TDEST/TUSER, index 2
-  onward is the app words). That dmaengine work is a prerequisite for RX to
-  function and the TSN patches touch no dmaengine code. It will be posted
-  to the dmaengine tree and this series carries a Depends-on note plus a
-  lore link once it is on-list.
-- Performed ping, iperf3 and multi-queue TX/RX tests on the ZynqMP ZCU102
-  platform, with the endpoint conduit up and both external MACs cabled to
-  peer NICs. Also ran teardown and probe-defer stress under KASAN and
-  lockdep with no use-after-free or locking splats.
-
-Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
----
-Nagadheeraj Rottela (1):
-      net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
-
-Srinivas Neeli (7):
-      dt-bindings: net: add Xilinx TSN Endpoint Ethernet MAC
-      net: xilinx: tsn: add TSN endpoint wrapper driver
-      net: xilinx: tsn: add endpoint MAC driver skeleton
-      net: xilinx: tsn: parse endpoint DMA channel configuration
-      net: xilinx: tsn: bring up the endpoint MCDMA channels
-      net: xilinx: tsn: add the endpoint RX data path
-      net: xilinx: tsn: add the endpoint TX data path
-
- .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        |  557 ++++++++++
- MAINTAINERS                                        |    8 +
- drivers/net/ethernet/xilinx/Kconfig                |    1 +
- drivers/net/ethernet/xilinx/Makefile               |    1 +
- drivers/net/ethernet/xilinx/tsn/Kconfig            |   15 +
- drivers/net/ethernet/xilinx/tsn/Makefile           |    2 +
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn.h       |   15 +
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c    | 1100 ++++++++++++++++++++
- drivers/net/ethernet/xilinx/tsn/xilinx_tsn_main.c  |   93 ++
- 9 files changed, 1792 insertions(+)
----
-base-commit: 6584acd42820478910a771efb28a355a707e9cb0
-change-id: 20260831-patches_v2_external-36421e557430
-
-Best regards,
---  
-Srinivas Neeli <srinivas.neeli@amd.com>
-
+Thanks,
+Mrinmay
+>
