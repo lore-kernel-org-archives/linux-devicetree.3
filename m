@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409164;
-	b=rIF0WO2trfPpRI5kSzblqL3rZmRRGrNjaRUTTT8+SHtj7S8UUD5uteoFq5OKssceQx1N
-	 29+3LqXy52f/V9TzBv4iOT6tC/tR4mjIy7SH6vD71CdljdFH77/tdse0XcH9uflzOBnFU
-	 mjapADiwRcLzaj5e0rz+Mh018/phsC6gh8SyTzmp9WReAxsOwVMYINP6CCQ1JqjFr4Ldr
-	 BtB3PHz4b+0Z0E17Ocz2JP9/QycOvQO598J0WlK+jObweMqkn4W1DyYwZ11qrQmLpbuiT
-	 MGTkrS1tsZV2qh2W+3St9E/qGGvpIiOUh0mV3InrDK3xh+lBQKebxJZbB1mxss9YUXw==
+	t=1797409261;
+	b=w3mbkf+VsORIIHemqjaUNMFJfhuyN7rJ+jfRK79t8mo3S1jA+ZMAHAGUGjUkHODNVba+
+	 fvaGYdXVbI8dBw7SuhzhmJ0RSzBOqO6lFS3/YQwNcH1qvZ1FSgUfiA3YBWHcHiXJzufJj
+	 C2NeH6Z/xqGQWW9yAG+RmlmEadED9aYtLhltIjSEzcuPFW7ynFdNl1RkOV885SuIBCic/
+	 rzSJLnC5QgH9J2iVeSLMS9wi7Vqd4+3Meqda33k1fV+peLbFfJS/3Ad+omYnsAb3/7E7f
+	 FNGk+9hGU309BNeKLO65D4q0dzUtTcyje7gA0Gli+FXd61B+wpKoJJcdQOo3+eOZg3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409164;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SCCd7PX2+zW6ngJd45TjAlg4f9Jui2tbX0QhJm2uEfY=;
-	b=YP072TLc4VU300g2ZwMSkPfa5+yZ6h+Y2QeMXaj1Gwf1RhuIMwA84i7ytvD4gjbePCuk
-	 GyGzRhbWxzpcxSwvpvXL2Lk44izOwAHXbXl0hZGuJDIP8GVhVT5jDiIyoucsu0xFwOHfi
-	 y3OFaJBlm8LUAshTCtMut9cL/6SqqS8x+togISSovZyhEzyxgpr+rq70jcNw9KQWPcAqL
-	 R4pPQtnkm5OPYYujoqWSX1x6YKe7CvjhN7BGNgY+cWtGJpLkxFRXAhWvLR7od7U9xeBpc
-	 wHkEI3BPcxtyS1OSwdUrN3bDkfVkysqO8jK2ROR+oSnnjg8+1KhDkSjxPvOkTUU9wKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409261;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lQFhu8OuODoHwyhE23/5rhULPHx17XGmTBHqVFJ5zEY=;
+	b=msLhfl8kdMP+E2dKz6XqYnYWpU0j/BHs5GyHRH2jfveDHlD6SBCwpmjY/cHr/RJOb43q
+	 /DL5dD1zU7ZQQ6zPPpKb9dyR71wrP74OtLBwlgUNlIXOOH44OrFQTB2RlAZBdT2yGm6Qy
+	 aOiKSa5QdCQMYWc1nfqieQVd8QrymF/Y7rlRVP5h2HGgc7/fl3zgJ8SbozlBSYp74Saby
+	 x4Lo6LtTLJc6WsN4Q4zIEOKLmTWSN6VLJEQLba/89hTEbrHlGgm/viG5iBcvaB/ZR73Od
+	 duVrkH2P5LWjrTAEtaAdx1phfYEhG7buQJ7hGHIkLI+bll/zoZAO9fjvXuDmC87SLtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqeMg48n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGGq1adu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08FF606A326
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:19:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBB8606A31F;
+	Wed, 16 Dec 2026 08:21:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqeMg48n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5451F01565
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:19:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGGq1adu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 153191F00936;
+	Wed, 16 Dec 2026 08:21:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409164;
-	bh=SCCd7PX2+zW6ngJd45TjAlg4f9Jui2tbX0QhJm2uEfY=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=MqeMg48npLClWpHHOp0ULhBmXJgvnbBP4Nz0hcIrwhv4po9POd6vUDiNC/wFx9PMX
-	 8bpuvK1mV2ryETLHrF05CEHRX0e0GoVDp7elV8mC6QKJV/ehqkej+jus/1xU0URaCX
-	 x3dE8TQka2aMcU9UJPF/w6aWcDZyg1sRhI76TQ2xZZRwz90pJcduITxjDk4NwLMuPJ
-	 gPVHOkMrOl1sqGMSnkCmrRB/2RtljjGUaA4D2PEe3vYgjxL0JeS6VkF4Qa1nSF8qvH
-	 ar7mLSGwaDj+mkO4ldUCVGeoRc2zHs96XpaPPcKyU26ziQaztzHs3D+XGT5vTZzl9y
-	 aGAus44Fw2jkQ==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b008db1662so18220361fa.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:19:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEWKRJ260TEjh9bfzHg3P97x6JCPwWv3XC2ucc//FTbj3Snp4OoLGn3bMWbXjOfJbzVR61hYPr2EiBB@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJE2PnNzTtl7NvoyeO9Vitw5Cpy2Z1mLqgA5THQqSwVKGLUHob
-	ExkwTJGHtbwIW+jC0SqTJWSDB07cCsccPF26Iwf/7RljE2Jkczg8LCV80Xn/PWKBwpCgBrmvtAh
-	H/CBXrqMv4ON9L11gCOsvPJPu1FWVlcg=
-X-Received: by 2002:a2e:bd06:0:b0:3b0:2b43:9671 with SMTP id
- 38308e7fff4ca-3ba0d4082a6mr2968611fa.12.1797409162319; Wed, 16 Dec 2026
- 00:19:22 -0800 (PST)
+	s=k20260515; t=1797409261;
+	bh=lQFhu8OuODoHwyhE23/5rhULPHx17XGmTBHqVFJ5zEY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cGGq1aduABOlEATwcnMRNXw30FSyZRUgD0xPEIVAEsNGo4GzB1hmqr21YhGM5Ou65
+	 m8XJGxh6ab7lmH8g8+p5jTvCI3cANvLG3S3nLxHhtqQzSKGDkgfk9K+8QyoRl6FPpS
+	 TdggvHm5PEcbPsLBQL1+02NuCzfhPbq7K2zinaPVn6FXYz20FOCPAgXWFTiuDGPo0K
+	 dO3HScW0FdDfUsf9LjUUdEgqJxZa0BAiNa2YUWZ33g0d4q6WzJmd+LbZzHwApkDW+I
+	 LmknrhQCWR23Gy6LR2UOBq0sUXVOp/wH93TUr5xHvo6UB+yeUGbvek/cGk8tmICfaX
+	 0nsXE899WWqgg==
+Message-ID: <sashiko-outbox-272481@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 10/25] ASoC: qcom: audioreach: add control link
+ support to graphs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216080323.19893-11-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-11-srinivas.kandagatla@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,72 +61,274 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
- <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
- <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
-In-Reply-To: <87a4m5tzwy.fsf@pengutronix.de>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 16 Dec 2026 16:19:10 +0800
-X-Gmail-Original-Message-ID: <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ovIAnqvac52ToxJnfxIkzQUv2RI2ra-M3_kUqdO7MT9YIgS8W4_X6C2js
-Message-ID: <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-To: Freimut Diener <f.diener@pengutronix.de>
-Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 08:21:00 +0000
 
-On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
-x.de> wrote:
->
-> On Di, Dez 15, 2026 at 12:47:43 +0100, Heiko St=C3=BCbner wrote:
-> > Am Dienstag, 15. Dezember 2026, 12:23:12 Mitteleurop=C3=A4ische Normalz=
-eit schrieb Chen-Yu Tsai:
-> >> On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengu=
-tronix.de> wrote:
-> >> >
-> >> > Remove the DMA properties inherited from the SoC device tree
-> >> > to avoid unnecessary DMA setup for the designated serial console.
-> >> >
-> >> > UART2 is routed to the debug UART pins on the GPIO header of
-> >> > these boards and selected as the serial console via the
-> >> > stdout-path property in the chosen node.
-> >> >
-> >> > The 8250 driver deliberately disables DMA for kernel console
-> >> > ports, resulting in the following warning during boot on the
-> >> > ROCK 5T:
-> >> >
-> >> >   dw-apb-uart feb50000.serial: forbid DMA for kernel console
-> >>
-> >> You are pushing the operating system's decision into the device tree.
-> >> Doesn't seem right.
-> >
-> > Yeah, the description is about a kernel-issue that is not hardware
-> > related.
->
-> Thanks for the feedback.
->
-> If serial8250_do_startup() is the appropriate place to decide against
-> using DMA for console ports, this seems to be expected driver behaviour
-> and not an indication of a problem or misconfiguration.
->
-> Would it make sense to demote the console message to info level while
-> retaining the warning for DMA channel acquisition failures?
->
-> This would still inform the user of the deliberate decision to
-> disable DMA without emitting a warning on a correctly configured
-> system.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] ASoC: qcom: audioreach: control link packet size mismatch and
+  empty CFG TLV
+- [Medium] ASoC: qcom: audioreach: global control_links_idr drops shared
+  control links
+- [Medium] ASoC: qcom: audioreach_parse_cl_tokens() drops errors and
+  rescans multi-IID
+- [Medium] ASoC: qcom: audioreach: unchecked num_elems OOB read in
+  control link parser
+- [Medium] ASoC: qcom: audioreach: leak control links on widget load
+  error paths
+- [Low] ASoC: qcom: audioreach_populate_graph() emits fixed 20-byte
+  intent prop_size
+--
 
-I would go further and also demote the DMA channel failure message to
-info level. There are platforms with dw-abp-uart that should have DMA
-but don't have it wired up due to reasons (*cough* RK3399). It doesn't
-impact actual usage so it shouldn't alarm the user.
+commit ee45cad61b5104253547773c1129e1df7ec92cbc
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
+ASoC: qcom: audioreach: add control link support to graphs
 
-ChenYu
+This commit adds topology parsing for control link tokens and appends
+control link configuration to the APM_CMD_GRAPH_OPEN packet, deduplicating
+links declared by multiple subgraphs.
+
+> diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/aud=
+ioreach.c
+> index d439e2ba3ae0a..6f3a62fb379f1 100644
+> --- a/sound/soc/qcom/qdsp6/audioreach.c
+> +++ b/sound/soc/qcom/qdsp6/audioreach.c
+
+[ ... ]
+
+> +			clink_obj =3D &cl_data->link_obj[nlink++];
+> +			clink_obj->peer1_mod_inst_id =3D clink->peer1_mod_inst_id;
+> +			clink_obj->peer1_mod_port_id =3D clink->peer1_mod_port_id;
+> +			clink_obj->peer2_mod_inst_id =3D clink->peer2_mod_inst_id;
+> +			clink_obj->peer2_mod_port_id =3D clink->peer2_mod_port_id;
+> +			clink_obj->intent_data.prop_id =3D APM_MODULE_PROP_ID_CTRL_LINK_INTEN=
+T_LIST;
+> +			clink_obj->num_props =3D 1;
+> +			clink_obj->num_intents =3D 0;
+> +
+> +			/* Pack the intents that are set into a dense list */
+> +			for (j =3D 0; j < MAX_INTENTS; j++) {
+> +				if (clink->intent[j])
+> +					clink_obj->intent_id_list[clink_obj->num_intents++] =3D
+> +						clink->intent[j];
+> +			}
+> +
+> +			/*
+> +			 * link_obj[] has a fixed stride (MAX_INTENTS slots
+> +			 * reserved per object), so report the full payload so
+> +			 * the DSP walks on to the correct next object.
+> +			 */
+> +			clink_obj->intent_data.prop_size =3D
+> +				sizeof(clink_obj->num_intents) +
+> +				sizeof(clink_obj->intent_id_list);
+
+[Severity: Low]
+Does this always advertise an intent-list property with a fixed 20-byte
+prop_size even when fewer than MAX_INTENTS intents are set, or none at all?
+
+When a control link has no intent tokens, num_props is still set to 1 with
+num_intents =3D 0 and prop_size =3D 20 instead of omitting the property.  F=
+or
+one to three intents, prop_size also exceeds sizeof(u32) + num_intents *
+sizeof(u32), relying on the DSP accepting oversized property payloads.
+Packing link objects with variable byte strides would let prop_size match
+the actual intent count and omit the property when num_intents is zero.
+
+[ ... ]
+
+> @@ -461,12 +533,16 @@ static void audioreach_populate_graph(struct q6apm =
+*apm,
+>  			ncontainer++;
+>  		}
+>  	}
+> +
+> +	/* The dedupe above may have packed fewer links */
+> +	cl_data->num_ctrl_link_cfg =3D nlink;
+>  }
+> =20
+>  void *audioreach_alloc_graph_pkt(struct q6apm *apm,
+>  				 const struct audioreach_graph_info *info)
+
+[ ... ]
+
+>  	num_modules_list =3D num_containers;
+>  	sg_sz =3D APM_SUB_GRAPH_PSIZE(sg_params, num_sub_graphs);
+>  	cont_sz =3D APM_CONTAINER_PSIZE(cont_params, num_containers);
+> +	cl_sz =3D APM_MOD_CTRL_LINK_PSIZE(clink_params, num_control_links);
+> =20
+>  	ml_sz =3D ALIGN(ml_sz, 8);
+> =20
+>  	mp_sz =3D APM_MOD_PROP_PSIZE(mprop, num_modules);
+>  	mc_sz =3D	APM_MOD_CONN_PSIZE(mcon, num_connections);
+> =20
+> -	payload_size =3D sg_sz + cont_sz + ml_sz + mp_sz + mc_sz;
+> +	payload_size =3D sg_sz + cl_sz + cont_sz + ml_sz + mp_sz + mc_sz;
+>  	pkt =3D audioreach_alloc_apm_cmd_pkt(payload_size, APM_CMD_GRAPH_OPEN, =
+0);
+
+[ ... ]
+
+> +	/* Control Links */
+> +	params.mod_control_links_data =3D p;
+> +	param_data =3D &params.mod_control_links_data->param_data;
+> +	param_data->module_instance_id =3D APM_MODULE_INSTANCE_ID;
+> +	param_data->param_id =3D APM_PARAM_ID_MODULE_CTRL_LINK_CFG;
+> +	param_data->param_size =3D cl_sz - APM_MODULE_PARAM_DATA_SIZE;
+> +	params.mod_control_links_data->num_ctrl_link_cfg =3D num_control_links;
+> +	p +=3D cl_sz;
+
+[Severity: Medium]
+Can reducing cl_data->num_ctrl_link_cfg during deduplication leave the
+packet length fields inconsistent with the actual link count?
+
+When two subgraphs declare the same link, audioreach_alloc_graph_pkt()
+sizes cl_sz, param_data->param_size, cmd_header->payload_size, and
+pkt->hdr.pkt_size using the pre-deduplication count, while
+audioreach_populate_graph() only updates cl_data->num_ctrl_link_cfg to
+nlink.  That leaves 48 bytes of trailing zero padding per dropped
+duplicate accounted for in the length headers.
+
+Also, when num_control_links is 0, APM_MOD_CTRL_LINK_PSIZE() still
+evaluates to 24 bytes, so every APM_CMD_GRAPH_OPEN packet unconditionally
+appends an empty APM_PARAM_ID_MODULE_CTRL_LINK_CFG block.  DSP firmware
+that validates param_size strictly or rejects empty control link blocks
+will fail graph open.  Counting unique links before allocation and
+omitting the block when none exist would avoid both issues.
+
+[ ... ]
+
+> diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topol=
+ogy.c
+> index aa2ab2b058d0f..3b5485d0f53a2 100644
+> --- a/sound/soc/qcom/qdsp6/topology.c
+> +++ b/sound/soc/qcom/qdsp6/topology.c
+
+[ ... ]
+
+> +static struct audioreach_control_link *audioreach_tplg_alloc_control_lin=
+k(struct q6apm *apm,
+> +							    struct audioreach_sub_graph *sg,
+> +							    uint32_t control_link_id,
+> +							    bool *found)
+> +{
+> +	struct audioreach_control_link *link;
+> +	int ret;
+> +
+> +	if (!control_link_id)
+> +		return ERR_PTR(-EINVAL);
+> +
+> +	mutex_lock(&apm->lock);
+> +	link =3D idr_find(&apm->control_links_idr, control_link_id);
+> +	mutex_unlock(&apm->lock);
+> +
+> +	if (link) {
+> +		*found =3D true;
+> +		return link;
+> +	}
+
+[Severity: Medium]
+Will looking up control_link_id in a card-global apm->control_links_idr
+drop control links from any second subgraph that reuses the same ID?
+
+When a second subgraph declares a link with an AR_TKN_U32_CONTROL_LINK_IID
+already allocated by another subgraph, idr_find() returns the first
+subgraph's link with *found =3D true, so the link is never added to the
+second subgraph's control_link_list.  Opening a graph that contains only
+the second subgraph then omits the control link, and unloading the first
+subgraph frees it.
+
+Because link->id is never sent to the DSP and control_links_idr is not
+used elsewhere, searching sg->control_link_list directly would scope
+deduplication per subgraph and remove the unused global IDR.
+
+[ ... ]
+
+> +		cl_array =3D (struct snd_soc_tplg_vendor_array *)((u8 *)private->array=
+ + sz);
+> +		array_size =3D le32_to_cpu(cl_array->size);
+> +		if (array_size < sizeof(*cl_array) || array_size > remaining)
+> +			return;
+> +
+> +		cl_elem =3D cl_array->value;
+> +		sz =3D sz + array_size;
+> +		tkn_count =3D 0;
+> +
+> +		/* Module config blobs are not token tuples, stop here */
+> +		if (le32_to_cpu(cl_array->type) =3D=3D SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
+> +			break;
+> +
+> +		while (tkn_count < le32_to_cpu(cl_array->num_elems)) {
+
+[Severity: Medium]
+Can an unchecked cl_array->num_elems cause an out-of-bounds read past the
+vendor array and firmware buffer here and in
+audioreach_parse_control_link_tokens()?
+
+soc_tplg_dapm_widget_elems_load() only checks widget->priv.size against
+fw->size, and this loop never verifies that num_elems fits within
+(array_size - sizeof(*cl_array)) / sizeof(*cl_elem) before walking
+cl_elem++.  Using a signed int for tkn_count can also overflow if
+num_elems exceeds INT_MAX.
+
+In addition, cl_array->type is not checked to be a value-tuple type such
+as SND_SOC_TPLG_TUPLE_TYPE_WORD before reading cl_array->value, so string
+or UUID vendor arrays would be misparsed as 8-byte value tuples.
+
+> +			if (le32_to_cpu(cl_elem->token) =3D=3D AR_TKN_U32_CONTROL_LINK_IID) {
+> +				link_id =3D le32_to_cpu(cl_elem->value);
+> +				link =3D audioreach_tplg_alloc_control_link(apm, sg, link_id, &found=
+);
+> +				/* Skip on error or already parsed control link data */
+> +				if (!IS_ERR(link) && !found)
+> +					audioreach_parse_control_link_tokens(apm, link, cl_array);
+> +			}
+> +			tkn_count++;
+> +			cl_elem++;
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Should audioreach_parse_cl_tokens() propagate errors from
+audioreach_tplg_alloc_control_link() instead of returning void and
+silently dropping control links?
+
+Unlike the sibling parsers in audioreach_widget_load_module_common(),
+-ENOMEM from kzalloc_obj(), -EINVAL for a zero link_id, and
+idr_alloc_u32() failures are discarded, allowing topology load to succeed
+without the speaker protection control links.
+
+Also, if a single vendor array contains more than one
+AR_TKN_U32_CONTROL_LINK_IID token, this loop keeps scanning after calling
+audioreach_parse_control_link_tokens(), which walks the entire cl_array
+from index 0 and overwrites each link's peer IDs and intents with the
+other links' tokens.
+
+[ ... ]
+
+> @@ -617,6 +751,8 @@ static int audioreach_widget_load_module_common(struc=
+t snd_soc_component *compon
+>  	if (IS_ERR(sg))
+>  		return PTR_ERR(sg);
+> =20
+> +	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
+> +
+>  	cont =3D audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
+>  	if (IS_ERR(cont))
+>  		return PTR_ERR(cont);
+
+[Severity: Medium]
+Are control links allocated by audioreach_parse_cl_tokens() leaked if
+audioreach_parse_cont_tokens(), audioreach_parse_common_tokens(), or
+audioreach_get_module_priv_data() fails?
+
+Those error paths return before dobj->private is assigned, so
+audioreach_widget_unload() sees a NULL mod and exits early without
+reaching the sg->control_link_list cleanup loop.  Because apm_remove()
+never destroys apm->control_links_idr either, both the
+audioreach_control_link objects and their IDR entries leak across
+topology unload and driver unbind.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D10
