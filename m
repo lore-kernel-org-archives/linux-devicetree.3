@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385596;
-	b=BeGax5cvu1vDaruAP0YM0VZBcjK/CMTfkg3mtYE4lUf8h7hU23KA9e5RXFDP0KTCHEwa
-	 9ty5X9qtHg6EuIbB/MvQsKCtMViX4fltWYquYsgLG9fejm/FuGaYCUYGPDEzlzutqw6s3
-	 r26+I1tWU0fwLNdTz27oxrtkeHBi+fb/M5anXk2nm3NnADd3R12Hoc3JAzeJSuZACNF0J
-	 amwktm587zdX9+IYFAaI0UYCvcHyFkHEUooOZ5UBKpokS8Vy2r3T+Dq9C6RlqwJN2SWTo
-	 lUIWQNb8eb0cmWweFl+qu2xiQEUQE8zZ01JxFkifLIbhvaO0cj/jk2WMDVvSF3Ir7Dw==
+	t=1797386090;
+	b=Yj0ZeFBFFYTt9gA6+zeCH1vaxtN0A7Pgl8mTc6wTxK9LRY9XJl/jwevTvoWwlopMinVv
+	 hlMGXgSz4WIYLLt4zI6VrnkRgbqJWG7lnjI+5sUB3RI8MnztfQcMyzpE4lMt5lXjGY4vi
+	 MkIf3D6j0AHk5zvP1djD7zHBP1/BaabC+qfcxsV/coHpd64AqiSfzMqt0FeIjPOcuoZbq
+	 NQbt2YP4KTuSt7T/xbRwdJcDqvtAd+AUmcn84QXhAYad6dnr4QaT/kMUKxfcKInDIpRPl
+	 8HfCVeOfg3bYfQniTYg/00J5ep2fxDiprPXQVvqo+oITAi+tHFGhgvy5/qBVveRNJOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385596;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-ADIRuleOP-NewSCL:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OHDw/dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=;
-	b=y9MkeQDYtWscvl4VPUa5BkR6N3AdPluemkG7t4a5IJvh4ZDoLG5MGGfdTrHg8PmJMUAh
-	 OkKW+uDDe6fLVXhI9i3fkAHP7Zxntl19vWc/9cQmy6i1RYm1gnTzAKPmp84BcUSi4Vn5U
-	 IsN/t0OxiRI2rMfY3IuDVYFAXjysHK96IkDPf9xKrbwr2EdLTtGJEyoSVUwUBQ+sNi95C
-	 dlDLnT7MEVVJ3vu+D9YFchYDi37MZMJMUHZ12qKfWCyau8t1DSBr9GaHbhJ5BviA5M4Hz
-	 nKW7n4YBsQmq70oNw9n7VrawcW8ZFAwWX/hCxEWWSxWL8UL7aTaoo+EQ79uBBOQDRjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386090;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=909aSrEMVw3oCbwRHkaIKoDcTQ/tEvebpSW6TnNN6W8=;
+	b=PIRvC00damC4dD86cahsNTGXNZEoK319YrD4VscfqG32ye3piUSXSxgypgOF/Of/CHEj
+	 kGmRVk0AUdUKDUSlU8MK1qTII8cuCgkLv5eWhIEb7/Oy8HTajXT8o2hy8E0FAnLuqjKMB
+	 VzTOK37nrIzmT5MUTlGihpn4yMGUXDvhf5R6SkZi5POzvVr82cQnxXTGo+Hjkp5tVAki7
+	 9VigSDi2i0uRagcCsOCkiWdgCsgW+NjwrzjYUTrQB0PIc0BWSNaOUxNP3ZylCizw3/gMe
+	 AOxiVUqw7tJQgkvUEyjdRKFvEtsVBpFFBlfmx04ZapxxpmDWdbGE/36zq6fL14aL0Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PkTg7zmz;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=PC32UPCi;
-	arc=none smtp.remote-ip=148.163.135.77
-Received: from mx0b-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRKNpHYF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C74F606A336;
-	Wed, 16 Dec 2026 01:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C74F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DA0606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=PkTg7zmz;
-	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=PC32UPCi
-Received: from pps.filterd (m0375855.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1eMRM3354229;
-	Tue, 15 Dec 2026 20:46:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	DKIM; bh=OHDw/dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=; b=PkTg7zm
-	z/N/oeUUUmjG/QzK+jLTyeQodY4eHcQgyA5EelqQkwcfeYppoLA9aIiSfOyvC5jz
-	kEnYMsp1sCrU/QHkqAHGcfB+vSjZydKP+rXI7RIlkQIe+Cam6dUhcXibRftNE/af
-	cnvFitdi3jss97SzUQJCD9Jii00D5s9SMs30ggqMCSK5dbgM96P2Vd3wn2w/45RA
-	NujCwZJi4LBpSk2bvxDaW2Vu/m08QMoR/BL5eGsZymmkAiUslwbM3qowXin0RQiZ
-	SzftAu8Ziyje14KFamETr0QfVgS9ioPHjQOPumnO5DuUiq2ZHJ9yWm26lKaWf/C5
-	1IA89Ml+neVLsng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=DKIM; bh=OHDw/
-	dJhOg4moloKwF7X2ZhNbKmxImKpSSnqkVHMtpc=; b=PC32UPCiUfKxo95KKYnny
-	vtRb5OoiRlyQXWuF4iaVqTregodR0ywOxzbZiUWD2BMq5HQReuRj2QWcHfWj6Ask
-	Y8xD9K0KT6bWn/CC8cArHaLngW8/hYoDWCK0cEZXphM8UsAbOj/k3O4LRRJZHMRE
-	DEw1HScfKcaGfSBwXX/G5LfWiZiooLUipknN2NWzApjAwfjXh5eygSRvWxaXY59L
-	rsk0BvLb+fp338WEKsmPdlmeCWInxrMqiIC4i+80DJq3+Z435RS06hGV3jZbUYDe
-	q5Q541fNI8aoEN9qtizfdcq7HFeBDaIyMEIFjtNxhasYtxFET//TKaWqDdXRbkuM
-	A==
-Received: from nwd2mta3.analog.com ([137.71.173.56])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jk1pfmbb3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 20:46:32 -0500 (EST)
-Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
-	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BG1kVTl000932
-	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 15 Dec 2026 20:46:31 -0500
-Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX9.ad.analog.com
- (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 20:46:31 -0500
-Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
- (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Tue, 15 Dec 2026 20:46:31 -0500
-Received: from JSANTO12-L01.ad.analog.com ([10.66.6.190])
-	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BG1kKra016667;
-	Tue, 15 Dec 2026 20:46:22 -0500
-From: Jonathan Santos <jonathan.santos@analog.com>
-To: <linux-iio@vger.kernel.org>, <linux@analog.com>,
-        <devicetree@vger.kernel.org>
-CC: Jonathan Santos <Jonathan.Santos@analog.com>, <marcelo.schmitt@analog.com>,
-        <nuno.sa@analog.com>, <Michael.Hennerich@analog.com>,
-        <jic23@kernel.org>, <dlechner@baylibre.com>, <andy@kernel.org>,
-        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-Subject: [PATCH 2/2] iio: adc: ad4000: Add support for ADAQ7980/88
-Date: Tue, 15 Dec 2026 22:46:13 -0300
-Message-ID: <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
-X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <cover.1797213543.git.Jonathan.Santos@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRKNpHYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73CFF1F00936;
+	Wed, 16 Dec 2026 01:54:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797386089;
+	bh=909aSrEMVw3oCbwRHkaIKoDcTQ/tEvebpSW6TnNN6W8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VRKNpHYFhHfXtIL3Zqx0DAlxR2sxhzEBpDaNHT9wKiEBwxDF3hgVF4Htfc3inp60a
+	 t668vunStgYsvmgvbJfqii0HsTNohfcuH/Rk7RvL6c+936NyP6lgXw7ZXpKI2CZcDM
+	 JTU4vtRnDRsRI9sdwR61lvwgsGSsbEgT6T8/04qFqNhF1KGSC4bZiMesWiXpQHCc0G
+	 cbJUFOeuuDMdku/iCsToQlspr4KCBlO1pCm8JOPObB0S9yWM4nq3FzrtYO2U8Vrtf6
+	 yPl4O8ZP2fycIQX/TpI6ZRNIVUovq89M2ZBGw9LYiKF8lpVT1nYW2rolsCe2cZLLrh
+	 yJ4ALlxczWEgA==
+Message-ID: <sashiko-outbox-271826@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] iio: adc: ad4000: Add support for ADAQ7980/88
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jonathan Santos" <jonathan.santos@analog.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
 References: <cover.1797213543.git.Jonathan.Santos@analog.com>
+ <f24125e5c89a59da42ae00d24007ba77abe0700a.1797213543.git.Jonathan.Santos@analog.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,127 +60,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ADIRuleOP-NewSCL: Rule Triggered
-X-Proofpoint-GUID: 0Dcgue1Ot9ALK5VZZ0X6eycTkucRs6gX
-X-Authority-Analysis: v=2.4 cv=F7fC5ahN c=1 sm=1 tr=0 ts=6b21ed78 cx=c_pps
- a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=0sLvza09kfJOxVLZPwjg:22 a=N--XFCr6TIEc_64PeIT2:22 a=gAnH3GRIAAAA:8
- a=TmCkQIsoJBhEnIzKcSkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 0Dcgue1Ot9ALK5VZZ0X6eycTkucRs6gX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAwNiBTYWx0ZWRfX/i1vzlOewCZd
- Zp4ZMKdSegNf8Zbx8RqBkfuqs/hsR/s1nFq1AlA3xnOcnnmXFDECOICOBxDcFAVVemh/Qn/aFs6
- eVji3YOa8kXSjR1co6jhjtq82v8N/+H8Rd8NcL0GEQ9GLKyAIDx4eK2vP3H/6I8uYgj5nc+Ghcq
- wvIMG+mDpbBLQBOGladU1NnabLz743DXWXcPWSXguWwd/+GmN63qzVCWzFQ5qDTGpPDgDo9f47s
- XSdTRwKOtjSzLdtilutVNFQySYPQ26nUjbvEP0xCm4VNNycUzQtWCjvUE54XT7v7od/ofyneIfK
- YnKv95FyqUqxXwVmSFfT/JPv0Dga3+4MLIXoXJVRO3dqRUKb6BdQY7Z+KhvqKAZfkJQ1OBHQlb2
- PSqiOZ3NY94Sa0FDdjg/Pivg9b1KOZ9dEAHvyqRFeA8rrcFyCX44anegVpbDWeZOci/EDkfkq0a
- 5rFacgZZoHF6DVESpGQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAwNiBTYWx0ZWRfX6DzFJq86EGdq
- 8bq2MSashK2hhwH8Tz/05/hJXgx4tvkonydwvPXIzVQCD6WmQriweuHWgEsH1QHsfljmCvG98SV
- qk+pGuaVydSDTo9mtSaPnzpOagavCAnR/RgxSTnCCjE9fxSCVn2W
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0
- lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0 adultscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160006
+Date: Wed, 16 Dec 2026 01:54:49 +0000
 
-From: Jonathan Santos <Jonathan.Santos@analog.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iio: adc: ad4000: ADAQ7980/88 t_conv_ns below max conversion
+  time
+--
 
-The ADAQ7980 and ADAQ7988 are 16-bit µModule data acquisition systems
-that integrate a PulSAR ADC with a reference buffer and an LDO regulator.
-Like the single-channel PulSAR devices already supported by this driver,
-they are pseudo-differential, don't have a configuration register and
-don't require any input data from the host, so no new code paths are
-needed for now.
+commit df04b5bb7b6649d8d4f6cccb063e20ea81ae7506
+Author: Jonathan Santos <Jonathan.Santos@analog.com>
 
-Add chip info for both parts, describing a 16-bit unsigned
-pseudo-differential channel with maximum sample rates of 1 MSPS for the
-ADAQ7980 and 500 kSPS for the ADAQ7988. Conversion times were set lower
-than the references to guarantee it is inside the datasheet
-specifications.
+iio: adc: ad4000: Add support for ADAQ7980/88
 
-Signed-off-by: Jonathan Santos <Jonathan.Santos@analog.com>
----
- drivers/iio/adc/ad4000.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+This commit adds chip info, timing specifications, and SPI/OF device ID
+entries for the ADAQ7980 and ADAQ7988 16-bit SAR ADCs.
 
-diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
-index a33896b2cf97..28297360958c 100644
---- a/drivers/iio/adc/ad4000.c
-+++ b/drivers/iio/adc/ad4000.c
-@@ -157,12 +157,24 @@ static const struct ad4000_time_spec ad7983_t_spec = {
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7980 */
-+static const struct ad4000_time_spec adaq7980_t_spec = {
-+	.t_conv_ns = 550,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7980, AD7982 */
- static const struct ad4000_time_spec ad7980_t_spec = {
- 	.t_conv_ns = 800,
- 	.t_quiet2_ns = 0,
- };
- 
-+/* ADAQ7988 */
-+static const struct ad4000_time_spec adaq7988_t_spec = {
-+	.t_conv_ns = 1000,
-+	.t_quiet2_ns = 0,
-+};
-+
- /* AD7946, AD7686, AD7688, AD7988-5, AD7693 */
- static const struct ad4000_time_spec ad7686_t_spec = {
- 	.t_conv_ns = 1600,
-@@ -486,6 +498,22 @@ static const struct ad4000_chip_info ad7988_5_chip_info = {
- 	.max_rate_hz = 500 * KILO,
- };
- 
-+static const struct ad4000_chip_info adaq7980_chip_info = {
-+	.dev_name = "adaq7980",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7980_t_spec,
-+	.max_rate_hz = 1 * MEGA,
-+};
-+
-+static const struct ad4000_chip_info adaq7988_chip_info = {
-+	.dev_name = "adaq7988",
-+	.chan_spec = AD4000_PSEUDO_DIFF_CHANNELS('u', 16, 0),
-+	.offload_chan_spec = AD4000_PSEUDO_DIFF_CHANNEL('u', 16, 0, 1),
-+	.time_spec = &adaq7988_t_spec,
-+	.max_rate_hz = 500 * KILO,
-+};
-+
- static const struct spi_offload_config ad4000_offload_config = {
- 	.capability_flags = SPI_OFFLOAD_CAP_TRIGGER |
- 			    SPI_OFFLOAD_CAP_RX_STREAM_DMA,
-@@ -1207,6 +1235,8 @@ static const struct spi_device_id ad4000_id[] = {
- 	{ .name = "ad7984", .driver_data = (kernel_ulong_t)&ad7984_chip_info },
- 	{ .name = "ad7988-1", .driver_data = (kernel_ulong_t)&ad7988_1_chip_info },
- 	{ .name = "ad7988-5", .driver_data = (kernel_ulong_t)&ad7988_5_chip_info },
-+	{ .name = "adaq7980", .driver_data = (kernel_ulong_t)&adaq7980_chip_info },
-+	{ .name = "adaq7988", .driver_data = (kernel_ulong_t)&adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4000_id);
-@@ -1243,6 +1273,8 @@ static const struct of_device_id ad4000_of_match[] = {
- 	{ .compatible = "adi,ad7984", .data = &ad7984_chip_info },
- 	{ .compatible = "adi,ad7988-1", .data = &ad7988_1_chip_info },
- 	{ .compatible = "adi,ad7988-5", .data = &ad7988_5_chip_info },
-+	{ .compatible = "adi,adaq7980", .data = &adaq7980_chip_info },
-+	{ .compatible = "adi,adaq7988", .data = &adaq7988_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4000_of_match);
--- 
-2.34.1
+> diff --git a/drivers/iio/adc/ad4000.c b/drivers/iio/adc/ad4000.c
+> index a33896b2cf974..28297360958c1 100644
+> --- a/drivers/iio/adc/ad4000.c
+> +++ b/drivers/iio/adc/ad4000.c
+> @@ -157,12 +157,24 @@ static const struct ad4000_time_spec ad7983_t_spec =
+=3D {
+>  	.t_quiet2_ns =3D 0,
+>  };
+> =20
+> +/* ADAQ7980 */
+> +static const struct ad4000_time_spec adaq7980_t_spec =3D {
+> +	.t_conv_ns =3D 550,
+> +	.t_quiet2_ns =3D 0,
+> +};
+> +
+>  /* AD7980, AD7982 */
+>  static const struct ad4000_time_spec ad7980_t_spec =3D {
+>  	.t_conv_ns =3D 800,
+>  	.t_quiet2_ns =3D 0,
+>  };
+> =20
+> +/* ADAQ7988 */
+> +static const struct ad4000_time_spec adaq7988_t_spec =3D {
+> +	.t_conv_ns =3D 1000,
+> +	.t_quiet2_ns =3D 0,
+> +};
+> +
+>  /* AD7946, AD7686, AD7688, AD7988-5, AD7693 */
+>  static const struct ad4000_time_spec ad7686_t_spec =3D {
+>  	.t_conv_ns =3D 1600,
 
+[Severity: High]
+Are t_conv_ns values of 550 ns for adaq7980_t_spec and 1000 ns for
+adaq7988_t_spec too short?
+
+In ad4000_prepare_3wire_mode_message() and
+ad4000_prepare_4wire_mode_message(), t_conv_ns is the minimum SPI wait
+after raising CNV before clocking out data.  Without a busy signal, it
+must be at least the maximum conversion time (710 ns and 1200 ns).
+
+Waiting only 550 ns or 1000 ns lets the SPI controller clock out data
+while conversion is still running, returning corrupted samples.  Should
+these parts reuse ad7980_t_spec (800 ns) and ad7686_t_spec (1600 ns), or
+values >=3D 710 ns and >=3D 1200 ns, with the commit message updated to mat=
+ch?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797213543.gi=
+t.Jonathan.Santos@analog.com?part=3D2
