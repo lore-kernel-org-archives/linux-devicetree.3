@@ -1,58 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415551;
-	b=5oPn2qhFjzAwD9B0QoTEd+SEEL0F9odjQY01tb7dhvkZruumUU+Er/Vz29NrQLgZaNCZ
-	 O3nNPICJaYBJ4H3NoDvKU6o/ZJTIemiuYNYzOXrOtcgP3gJxDLTG4MFWZI852lHGzvhzr
-	 7hu8ltzrWKOsCbidjIH+yhmEML4pcSY8iVBA9E49hJwAnkUFfcLnsZaSjoQ39Gndny/Pl
-	 p9pd7cCEL42z9t6jZ32OQH9R+rqS/N6j7D5nfVYS+Tk1Ybil4w/HcAThUQ8uCCmw8shBn
-	 QMQdAiZ4qUBpJLlRg/+MV35HdSAme27LLmArytM8HFTB7HVycCHl1FWgg7lSCZzsI+Q==
+	t=1797415584;
+	b=1nGCZQvyoqKSQCRZBKQKH94+Q3S04DNYqToorfsIBleMDeqeH0afyYgwVY5hjJISI+SP
+	 8D/iXNidJqxsO0y26iRBC+Ao8OG2kYgt2B8f0/O8KCOz+wUpxtFUWWp8pEdVDBdbbUQ2e
+	 uH7DGr8tHU/LOpqPZEUGisFOw48DWvGQCWlYhyzWCzua9auqK/WBwaQfA9KKhT+fHB5Dc
+	 hMG0PkC2sIiaMYNWOncX9UpBQYJvhVqbnxYDq+w0PB8TpRrfUucCoTb15DzCT3mhaUiV7
+	 f+yqAysBjJ2AOCQTYmYPIHPSUzjEdycbLyVtqLvTsKJZqmhD3vg4wPsRzqat6bZFx4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415551;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=GhM+o9MJUhwwTt4MaEh1Rf1z3tI2NDy+3rZ1RY0jUlQ=;
-	b=L+WFmP5z7H/zww16z2RswRldpKG/AXK+BXO49R3Ir9Feej2j9QdX2CzeYPEv6rzx7WBc
-	 FrGNm+oIS/n/kpx6XCBHHUm+loXMEJhdRK8fOMlpae/SEyMkvAvllXKqIJxQF5XOfJJQd
-	 Nl69m9b14KKrX489NWIqdFHkBvoobnJOXC9TzyWX/2yXOIlLVgF+wGKOJU5JpHI10Y5sK
-	 FWd4/cUEOK4DdNbgQTZ15G0UGGPZutL28x2+6/lsEY+f+yozpX5eTWSsr1meyHp1yi/+M
-	 bEFEkKJM+A4XdSwGfngxjNhHdtn4M4jdiAqhADoPKEupj07Qx8+WUxSGVZ285WEx4Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415584;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
+	b=nff4cgSjg6MwiGI6aM8QK3MJUzLyNrzJULAWyz69lfOS/9+6tHqX356/q36RrwIO+IQx
+	 bU0N4DBcZzHBsi2V4kh6APPy5CWX4ug4J9LOXrd8gRwie8pZrhsdmhYdoxInd4Skozf45
+	 PZXHMMrx4u9hYAVgQP6R8igu8U7VSzStOxBeY9brcQz74dYxrrFNDFQ718Hb3XQa9Lch0
+	 UEeB1BLcF5t7gVKox3FC3Y9S5k+bdvtgWmY3zHJISwYYAiW9R442YujWou4djboS6W1Qd
+	 XhI18KFcoDH5H5JJJs53Z9GlBeMKwtR5kBiOq2K/Z23DcSvN+j4WasH7YFfU1AHkcfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pg6dZW5k;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D311606A6B5
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:05:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D311606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF67606A31F;
+	Wed, 16 Dec 2026 10:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pg6dZW5k
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 78A824E419E0;
-	Wed, 16 Dec 2026 10:05:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45EBE60887;
-	Wed, 16 Dec 2026 10:05:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2ABD103C1EFD;
-	Wed, 16 Dec 2026 11:05:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797415548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=GhM+o9MJUhwwTt4MaEh1Rf1z3tI2NDy+3rZ1RY0jUlQ=;
-	b=pg6dZW5kuXmm5jT1yosKEbZ4uC20F1TI+wTiG1I8qbv9nmssBNma0uZQS1FTGiOk1eCxh7
-	lS2dYhuHi6M5kzthwIurasAzX66pHHBFL6mkWhls7LUohGaJkndMCqfsBYQS8BYiku1Y6H
-	xZ8gN6xMECG957N9t2wFJRNnr5WIZUDdSOR5SjPKon+i4IMeawzv89r6vwadXzx9qpKF3m
-	f8/6rd4dY6d5H17+tsUiIp+TZz+pgJdbhojmwvyVWpoH3jSa+Ma7D+EeQ65ZiLsPbi0Zn+
-	M4fm5/r4HhaxaATWwpXwdcurs/EV1afqkGqQMKpOFynASFhR6Kt99iu5cp1kCQ==
-Message-ID: <de3619f6-ff76-4716-ab31-9348c22772f2@bootlin.com>
-Date: Wed, 16 Dec 2026 11:05:46 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446131F01566;
+	Wed, 16 Dec 2026 10:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797415584;
+	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=BbznmNczLseBgybZ2+XrkaxOhcA985/qtWcXdSMjptrFYIJ4U1BL6/0kCca6qjmb7
+	 pcO3pp3MXEz1ll1YEJaJgzAzwowcUw23k7IzcI+WeOKE8GnBVLUEv+42ds4zYFSJr9
+	 cMk6lvt8U1+FGEOWEU6bjfsSWxiugHd+a8P+r20qod3t73p2AflV07kxl9EDOylDnu
+	 jMlSDSRz7IstcHi4jJs4VySTCoJaqFcVMDUThWWIivQ5eYRN7YNHw7SegzXBWsc5fQ
+	 +wUAHq+koJFiHvOwmoQ6IxrnScS1m3Ek9Lpy9gE9UN+AXgxb60djo6lgH8xhN4kg0a
+	 bm3XA27wpX/vA==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,58 +49,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
- <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
- <sashiko-outbox-272678@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-272678@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
+ dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:06:20 +0100
+Message-Id: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
+On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
 
+Here "Nord CE 4" but compatible "benz". Please explain the naming
+reasons here.
 
-On 12/16/26 10:50, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] net: pse-pd: tps23881: regulators enabled before reset GPIO
->    acquisition
-> - [Medium] net: pse-pd: tps23881: active PIs left on at power-off
->    without reset-gpios
-> --
-> 
-> commit bc73092c153219e303392cdd0bf6758726acaac7
-> Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-> 
-> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
-> 
+With this addressed:
 
-...
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> [Severity: Medium]
-> Should the reset GPIO be acquired before devm_regulator_bulk_get_enable()?>
-> With this order, devres LIFO teardown runs tps23881_reset_assert(), then
-> devm_gpiod_release(), and only then devm_regulator_bulk_disable().  On
-> controllers whose gc->free() releases pin drive, a pull-up can de-assert
-> reset while vdd and vpwr are still on.
+Best regards,
+Krzysztof
 
-I don't think that's an issue.
-
-> [Severity: Medium]
-> What turns off active PIs before powering down the supplies when
-> reset-gpios is not provided?
-
-Nothing, and this is intended. There are cases where we don't want the 
-power of the PSE controller to be powered down. In that case we also 
-don't want it to be reset.
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+Krzysztof Kozlowski <krzk@kernel.org>
