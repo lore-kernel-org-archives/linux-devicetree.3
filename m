@@ -1,45 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416903;
-	b=JepIGI8y8v4yA9T0we1hIpawfS9dLI7DrrqjZ8oBZAQ9qXjNhmuNXUlCqCJxXxMKIzv0
-	 U+VI/G+Pv1U3kPOkEH/yWVi/7LTOCH0Ke9HAUm64x6URXrHfhbtInvbWR1iI34KeQ5I3I
-	 RY05KqbHiR45Tg8OWaEcrSsmK5eXIfp5s+PDVgKQ1PASULrbew4zQYiNmyie7gxzSgfwP
-	 hKmA8kLHPSTdaFi74qqLzvahOvde6CoeQJdbhQw8lxR6e7g3L2zV5vN0AiLUnxWPxs+i7
-	 Pv+n4lAX88/qARLsZwCid1tiW8aB6htkqGEXX4inTSozkDTO4W0XaMOwK4oolVneUOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416903;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=7hggIQ9dfEF0dJ//DUnURG9iEKDGmozXn4JgNSLBGdU=;
-	b=h52zw7VCUFRB+R6mw+rfFp3NgWwQRLlzEpcI4z776EzQKclTL3aHVuTBvLEqcVlR6flD
-	 MgmPcNQwaH9tqyKZrvjDDQZRYKt+jzWGTgsZVypjG6cJhwpbz8yPypRoBPw3q2cUlvSn/
-	 MrYdYK1tRl8khyXA7LDw6Y5bVuL3siVgX0j/P6JSRTR5RZKhn9dPcFQgdVQp8gCgB3/+w
-	 fsSIh20EnwlEVUXKuZKKmzvfQ33n3dS3+FZOiAu8j6x8wt0XPSk2b/fzuswUc+AZs0fdj
-	 X0faBnhMtRxnaWvCJApud16I3EdN0JsXCyy6hIvwBRdNpk+KFUkpvGsnHimSGXKr/mw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLV1UhGh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416934;
+	b=Wsu1xQXXEbFOVxkPcN6wgbrQOffHMFpX+jjKbaUa4nPdWi0jzc4oUubIt+mB0W/Q2lM0
+	 PgJb8JGMjFa1iyO4ZWRPohR8fx/SRcogS7e7RrEh2Lfu/eXOvbvr848YY0tuZ8lD69yn+
+	 iN7kMXU6XDx1+WazrkG3bvsrq5JycpP9VY/gD3hPl7nkfQ6PuYo9VKYS+68VDyYwAejCt
+	 FWuorz9lTF2Fzy/SIvQuTKRyQo8i3EzV+ZfNY9PJPR7MPRB+LbzyE+1aTWvEUXiLISyPu
+	 ZSMo7duvxJ5ScSwtyX4bVIBq6a+USU3usAm7VFg9uuIHH+byi1VQ30OdiOgF9+XMajg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416934;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=;
+	b=yRAXoJOBNvohmDSwrvRXPBkFzphb/PnQnYE8ZWmXqNDaJofcbxLPKlp5cG8vFTRqn4XD
+	 CSOERNTTV+Ad3ssx3YS7pCTz/4AakfeWW9MLJbsOa3h+8yfVRM8N9t220KEVzARzHOt8w
+	 pRWno3LJriPZOq/wl8at05q1/7CeYUvYIJv+5N7Ax0tlChUjyPAIVud9A5E57YJIa925A
+	 eYLinTkt61x7byyVZPGsc0IaWDxVHpPX0BLXnTYVNnq46BckgDlLETU6AQ1bUiwD86zb3
+	 YEb/DL05sdevGaSq4T7xNSXDs3WW/J5JbKgitfJXOoE7etdQX1ai0CuH44vpPpxbIAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFF6606A332;
-	Wed, 16 Dec 2026 10:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAC0606A320;
+	Wed, 16 Dec 2026 10:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PLV1UhGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458D61F00936;
-	Wed, 16 Dec 2026 10:28:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416903;
-	bh=7hggIQ9dfEF0dJ//DUnURG9iEKDGmozXn4JgNSLBGdU=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PLV1UhGhRlJaJJ23JKchf7jYYfm6RfOnIlNup2fUAS6mqE8wGEl8AzRa+kL7L4IZG
-	 Gi4nmvWIfhkfz/7gIiPH6VuVtHjyWHMjKUuWFGsz7TsnVeYCjMjUePC5vLUk9UBfK7
-	 dQdqV1nqmFMg/FmoNNI2J+36tcbPa6fgOSmTxhcehoqbdJdI7n2ek8pGIhU81I6ue1
-	 8YRJoTTtHyP66olPpCQWTpHvGz+D+SNeD+p7JzjkG5m2PAufN4IRVXqODhJv/TqENA
-	 WGIVjMhtFf45ZBkBKZYua4sJsIrkGUGgntAy3qcqiSVn0zpFrXsqTL/M/lF5jrZFr0
-	 DWWZFI+/zxRGg==
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa
+ARC-Seal: i=1; a=rsa-sha256; t=1797416847; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QPqDV+QHuKhCKjVHoHwwCYnK1O2Cr0wRAdD+t6c/MqPpoopxK+/uj+eaQFbbVWKN7iAlI2bJjcypgxYYsvPL1D2QEsS84anIe8QYYrer6TWCANR1R7M2rCvtLrifx7LCpSxgSpQl17FjDgmly+/UfuBGI9x2YCFTPPcc559KLuQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797416847; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; 
+	b=Eyz6X1REu1waZWmTg5qMtEbTSRvbha9AFb6W3URdwpOmZEAUMCtAplYpq/HCjgzPz/9LwjcE98Dl8OgTX21AwodVtQRpRZuJJxFDJTQStwsZ53dIkwn5IHEFY3V1D9uw0um78WW/J2GkW18c9RrgTDkQbUcF3Yh5DNlHbrysudY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WChB+XRaOxgANHepwvTGWiVVHykHY+u/59ssII1wqatdzT69VenKh7UYMqJadNSSS2FYMvHcSoIcBgXWjAevWIkdpDbE5B0VsFrsLJbvQqPJhpQrvm+yP8wp8gnlXGopi6eDXEzG5oEYVesdZPY/gFZKNTLiC0LlKou0rgJwBgY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797416845547667.5044756420624;
+	Wed, 16 Dec 2026 15:57:25 +0530 (IST)
+Date: Wed, 16 Dec 2026 10:27:16 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
+Message-ID: <ayJmpthtWoVCUucb@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+ <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,62 +99,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] scsi: ufs: qcom: Power down UFS during system
- suspend on Camano
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-scsi@vger.kernel.org, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-camano-ufs-v1-2-aed11c84f7ec@inferno0230.in>
-References: <20261214-camano-ufs-v1-0-aed11c84f7ec@inferno0230.in>
- <20261214-camano-ufs-v1-2-aed11c84f7ec@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:28:19 +0100
-Message-Id: <179741689972.18224.1713508800300043010.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
 
-On 2026-12-14 07:38 +0000, Aditya Choudhury wrote:
-> On Camano the UFS PHY GDSC is turned off on every system suspend and the
-> PHY loses its register state, so exiting hibern8 on resume fails:
+On Wed, Dec 16, 2026 at 11:06:20AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> > Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
 > 
-> ufshcd-qcom 1d84000.ufshc: pwr ctrl cmd 0x18 with (MIBattribute 0x0, mode 0x0) failed, host upmcrs:0x5
-> ufshcd-qcom 1d84000.ufshc: ufshcd_uic_hibern8_exit: hibern8 exit failed. ret = 5
-> ufshcd-qcom 1d84000.ufshc: __ufshcd_wl_resume: hibern8 exit failed 5
+> Here "Nord CE 4" but compatible "benz". Please explain the naming
+> reasons here.
 > 
-> Use the Milos driver data, which sets no_phy_retention, so the controller
-> and device are powered down during system suspend and the link is brought
-> up again on resume.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/ufs/host/ufs-qcom.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c2..5fa21c247b94 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -3059,6 +3059,7 @@ static const struct ufs_qcom_drvdata ufs_qcom_sa8255p_drvdata = {
->  
->  static const struct of_device_id ufs_qcom_of_match[] __maybe_unused = {
->  	{ .compatible = "qcom,ufshc" },
-> +	{ .compatible = "qcom,camano-ufshc", .data = &ufs_qcom_milos_drvdata },
 
-Heh, wait, your binding said it is not compatible with Milos. Confusing.
-Please write appropriate commit msgs for bindings patches explaining why
-something is or is not compatible. Writing bindings is very explicit
-about this.
+Nord CE 4 is the marketing name, benz is the name OnePlus uses for
+the device in its sources, e.g. its devicetree [1].
+
+I'll add this in the commit message in v3.
+
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/7447cf6fa218387da96be52e1592b26f30f4ff93/kernel_platform/qcom/proprietary/devicetree/oplus/Makefile#L17
+
+> With this addressed:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
 
 Best regards,
-Krzysztof
+Aditya Choudhury
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
