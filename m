@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411191;
-	b=Cf5HQVJlxop6oq2syrse95G6fQRl8PHbMLDcCr6pe7fGwkjbk6vDguaZz1BjZ0kH/uQx
-	 uvyfo8Ysmso1rsJxUrt/zuDefSNs/1oJ5x0asa2z7ci5FDGl5HbQK8ESY+jsAW6Osn92L
-	 KQd2ZdMWO4Qh0ZiggTC7xSPrLkd27oxo9HH1CJOjWaqbNMRLW99m5TdJMwpWuZV3O9SLc
-	 ABRfZ5k85UXkhme4KglT+Slx5op+yKUqej4k3kucDRWfST2XFed5hk0jQbOG4k9IBk7Pt
-	 Miq0aOtuCLDOW3kpUkh5OsqUp9Zw5wkd4VToqIMnlGJMxtKqWGOipOUcAz5Dv5yACHw==
+	t=1797411214;
+	b=f8og7wJ6avjQ4+oPtWMIyDoKedguffUmuxTNifrDWpsUtWvLfZuIz5yjV+NxLFgmquSE
+	 shfxl+So7fVJDr+fdaP4VAyjqMXxBK+/5EUMz+03Axg2QMg+ogf2YhDXTzbz+BIPcXi7D
+	 Jg+yVhIbGG4v41sEkdZKQzWSyvi1ZAy99SvG+ak7s3DffLpvYP3XEsRWNaDWpkNjb5zyu
+	 gZIOsxKq3nhJ6dW65V8dAAadvRXm4U2IIanuWvbPU727H+1vcL0CEp+ZCl0V9NUAeRrsK
+	 +2jF/ZoYnkFGIwrYrScj0U9BeU+hEhzse17oT0TlNebeTYwv8MIBBYEWbVhB1QSakxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411191;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=SPs1WoMjFfFB92aSrg0tbRIo/WYfZxCUREQGIea25JQ=;
-	b=YcEHa1EbpmMb8pP5Xcwa0dCGiP+2Wg3L9BgkFdBzhdM7DfVahx2D6fUhNwL4iv6P3CaW
-	 Bn+AoVBb2oOQFgLesF963CL679DYIV8WB+Za3n/NyOfHVRxi5cuJsd36zQn80nka2VPwL
-	 LM6v8lFs6gx/O1TufkpfMQ1TKnLhIE2Nf1RcDf27u8K2sVsWO2W1hXCBrEqMXev2BrGYe
-	 8x8mYeMzW2uZQac9RumvrkLlK1IlpRiX/vqfMlF4ZcKRyhJxKdxkD+Czreat1q/Q5A4/F
-	 f+Mw8pDfiYYG23aYoT9uo1cs6fbFQNa3Zhks62fa3wC7/xLcUsBLNRthpFwKB0qxsYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411214;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7C5i73xf8OGHng+qeWAQ5JXu4+LgvAuzVTi8pEYpwac=;
+	b=wgpovuME6tB7Fq0I9oURnkahLnGy0byUBx3WGGX/FCm2ClxBlTWPuHb4a0tOy44CBI33
+	 fcfFbHSL5pes3kW+X1psoPw7mSvLH5Emb2DK38L5CY9TfgBVLqc5aOJVA3zUSoNSYwhCT
+	 nSqcAT11lPkKrwyS0Az+VDcSQ2J9IyyiAJ7V9uDwxtzwrcEsJAy5s1yGqq0vjF32AjDJp
+	 VITK3MJDHBPfh1KzJ26dU6Uero/8m2BfobD+1uNRHxm/h9RYVFjOAIf5ZQAZ9iej/3QEk
+	 ZF6WZzjHmc+AV04VJPec4uC/CRLMXnH5d1Og2Gzokizy9Yy52hG1J8H0tLaoycEihug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asailor.org;
-	spf=pass smtp.mailfrom=rsend.asailor.org;
-	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=OKUivbSl;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VTWw1Ozo;
-	arc=none smtp.remote-ip=54.240.11.37
-Received: from a11-37.smtp-out.amazonses.com (a11-37.smtp-out.amazonses.com [54.240.11.37])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nk/aMWpG";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B6B606A31F;
-	Wed, 16 Dec 2026 08:53:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B6B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755E7606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=OKUivbSl;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=VTWw1Ozo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1797411190;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=ooP8KxEzmY+8KmFeC8OoaeeGaQ84xma6UR8dzT/Sq/I=;
-	b=OKUivbSlwTys1tfTJSEf+/vJXQwhSzeijyOtsv32lPvOPKGiudTPU3s/psliiYqJ
-	qvZYKsv7WrsX2fz4bEyHBadB0ILJtShBXtuKgwi2WcbTn3A81YyWL6ICZfrJ7WIUfDt
-	kr7dOJGtbYU7DaB6lgEdcLwhMybiCNTm1mv3R/84=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797411190;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=ooP8KxEzmY+8KmFeC8OoaeeGaQ84xma6UR8dzT/Sq/I=;
-	b=VTWw1OzoxG6B0ZpOE3D/yqvn4LiotgiLoOjtnsAj+48fRzsuUiwL9eROxiMnGSL/
-	SFetPGBUlq33aQqqsn1tUdDarfoaclMNToVGWEjXXQOtLSiB726O/EMLbnChZnMyMVJ
-	xZZ+FNIjTgeal/GAnlY1cOnVbQ3JmZs9jQ5eCJhA=
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Arthur Saylor <me@asailor.org>
-To: heiko@sntech.de, devicetree@vger.kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	shawn.lin@rock-chips.com, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nk/aMWpG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D651F00936;
+	Wed, 16 Dec 2026 08:53:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411214;
+	bh=7C5i73xf8OGHng+qeWAQ5JXu4+LgvAuzVTi8pEYpwac=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nk/aMWpGs4oI92zxIf4j2WUdeYBQczTaylpXaLxxXw11FeQr6nUMwKWkV6wZPD6Cq
+	 OrOBsvcg7sCjuYlC2ZqcUKACrZsafGN0t4daWLaY0MEI1hSpL4bFK4+PKiVc2aRZhq
+	 4vhBwIqwWvXqfwP5mvk3UyG4JhaRhK+Sb0oWSg7paVwaIrx+lDJmOqTwPd+s33ANy2
+	 27azO37ykbAz38+yCHUCWHEwbVenajLXy+4mjVQ0rqLvHNeXipbZReZ/eDpBQMt99N
+	 dSvApHlTO7k8Y/OQEoTOWBSQtJGd8iITGxcFftdMzxjZCfmBc12RBnfETr/9YRfkVB
+	 2CVT6Zl+0cVTA==
+Message-ID: <sashiko-outbox-272571@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/7] rust: drm: add EDID abstraction
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Albert Esteve" <aesteve@redhat.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, ojeda@kernel.org, gary@garyguo.net
+In-Reply-To: <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-4-6d6239c260c0@redhat.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 08:53:09 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,68 +60,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.16-54.240.11.37
+Date: Wed, 16 Dec 2026 08:53:33 +0000
 
-This series adds support for the NLnet XiGuaPi V3, an RK3568 board
-with eMMC, microSD, two RTL8211F Gigabit Ethernet PHYs, HDMI, USB,
-a PWM fan and PCIe expansion slots. The first two patches document
-the vendor prefix and board compatible. The third adapts KCrO's
-board support for mainline.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] rust: drm: UB from uninitialized C buffer slice in
+  read_block_trampoline()
+- [Medium] rust: drm: Edid::from_raw_owned() is safe fn without unsafe
+  or INVARIANT
+- [Low] rust: drm: missing inline attribute on small and C-forwarding
+  Edid methods
+- [Low] rust: drm: horizontal ffi import in edid.rs violates vertical
+  import style
+--
 
-Changes in v3:
-- Use my real name as requested=
- by Heiko. Patch 3 retains the original
-  author's name and the sign-offs =
-from the linked commit.
-- Address Shawn Lin's review in patch 3:
-  - Model the PI6C557-05BLE as a shared 100 MHz reference clock for
-    both PCIe 3.0 controllers. GPIO0_D4 controls its supply via the
-    regulator, while the output enable is pulled high on the board.
-  - Let SDHCI detect HS200 support from its capability registers.
-  - Drop sdmmc0_det from pinctrl and keep the pull-up on the active-low
-    card-detect GPIO.
-- No changes to the binding diffs.
+commit 916c478f05bade571c32501cb7f5f26810991d8d
+Author: Albert Esteve <aesteve@redhat.com>
 
-Changes in v2 following Sashiko's review:
-- Keep all three regulators =
-sharing GPIO0_D4 enabled at boot and
-  during runtime.
-- Enable I2S0 for HDMI audio.
-- Allow the MMC core to power-cycle the =
-microSD card supply.
+rust: drm: add EDID abstraction
 
-The bindings and DTB passed schema validation. The =
-board booted
-Linux v7.4-rc6 with the v3 DTB from microSD into an initramfs.
-Removing and reinserting the card triggered both detection events.
-The DTB read back from the card matched the build before and after
-reinsertion. The eMMC negotiated 8-bit HS200 at 200 MHz and 1.8 V,
-and a 4 KiB read succeeded with the block device set read-only.
+This commit adds a Rust Edid abstraction wrapping struct drm_edid with
+support for reading EDID blocks via I2C DDC or a custom block reader,
+and widens I2cAdapter::as_raw() visibility to pub(crate).
 
-Both PCIe 3.0 root ports initialized and the clock framework reported
-100 MHz for the shared reference clock. The two slots had no endpoints
-to test link training. The PCIe 2.0 MT7925 bound to mt7925e and the
-USB modem bound to rndis_host.
+> diff --git a/rust/kernel/drm/edid.rs b/rust/kernel/drm/edid.rs
+> new file mode 100644
+> index 0000000000000..d536f9d6a504d
+> --- /dev/null
+> +++ b/rust/kernel/drm/edid.rs
+> @@ -0,0 +1,96 @@
 
-I used Codex to help adapt the DTS, prepare=
- the bindings and patch
-text, and collect and compare the test logs.
+[ ... ]
 
-  dt-bindings: vendor-prefixes: Add NLnet
-  dt-bindings: arm: rockchip: Add=
- NLnet XiGuaPi V3
-  arm64: dts: rockchip: Add NLnet XiGuaPi V3
+> +use crate::{
+> +    bindings,
+> +    drm::connector::Connector,
+> +    error::Result,
+> +    ffi::{c_int, c_uint, c_void},
+> +    i2c,
+> +};
 
-Shawn's review: https://lore.kernel.org/r/7c930aa5-6111-4f04-98d9-1a0de8e2b=
-b8e@rock-chips.com
-Heiko's review: https://lore.kernel.=
-org/r/PfgBS3E0SBGJN_FiGOv9zA@sntech.de
-v2: https://lore.kernel.=
-org/r/010001a2639c7236-3ae4d8cc-1534-4f3f-b19d-a0ef3c4232f1-000000@email.=
-amazonses.com
-v1: https://lore.kernel.org/r/010001a2635f1257-8c41961d-106e-=
-416b-ad92-44090471db29-000000@email.amazonses.com
-base-commit: =
-07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+[Severity: Low]
+The ffi import groups c_int, c_uint, and c_void on a single line rather
+than using the vertical import layout with one item per line and a
+trailing empty comment (//) as specified in
+Documentation/rust/coding-guidelines.rst.
+
+[ ... ]
+
+> +impl Edid {
+> +    /// Creates an owned instance from a raw pointer returned by the C E=
+DID
+> +    /// API, taking over its ownership. Returns `None` if `ptr` is NULL.
+> +    pub(crate) fn from_raw_owned(ptr: *const bindings::drm_edid) -> Opti=
+on<Self> {
+> +        NonNull::new(ptr.cast_mut()).map(Self)
+> +    }
+
+[Severity: Medium]
+Should Edid::from_raw_owned() be marked unsafe?
+
+It accepts an arbitrary raw pointer and wraps it in Edid, whose Drop
+implementation frees it via bindings::drm_edid_free().  Because it is a
+safe pub(crate) function, safe code in the kernel crate can pass a
+borrowed or duplicate pointer and trigger an invalid or double free.
+
+Marking it pub(crate) unsafe fn with a Safety section and adding an
+INVARIANT comment when constructing Self would uphold Edid's documented
+invariants.
+
+[ ... ]
+
+> +impl Drop for Edid {
+> +    fn drop(&mut self) {
+> +        // SAFETY: per the invariants, we own `self.0`.
+> +        unsafe { bindings::drm_edid_free(self.0.as_ptr()) };
+> +    }
+> +}
+
+[Severity: Low]
+Small and C-forwarding methods in kernel crate abstractions should carry
+#[inline] so they can be inlined across crate boundaries without LTO.
+Edid::from_raw_owned(), Edid::read_ddc(), Edid::read_custom(),
+Drop::drop(), and I2cAdapter::as_raw() in rust/kernel/i2c.rs omit it.
+
+> +
+> +unsafe extern "C" fn read_block_trampoline<R: EdidReadBlocks>(
+> +    ctx: *mut c_void,
+> +    buf: *mut u8,
+> +    block: c_uint,
+> +    len: usize,
+> +) -> c_int {
+> +    // SAFETY: `ctx` is the `&mut R` we passed in, valid for this synchr=
+onous
+> +    // call; `buf` is writable for `len` bytes per the C contract.
+> +    let reader =3D unsafe { &mut *(ctx as *mut R) };
+> +    let slice =3D unsafe { core::slice::from_raw_parts_mut(buf, len) };
+> +    match reader.read_block(slice, block) {
+> +        Ok(()) =3D> 0,
+> +        Err(e) =3D> e.to_errno(),
+> +    }
+> +}
+
+[Severity: High]
+Does core::slice::from_raw_parts_mut(buf, len) cause undefined behavior
+by creating a &mut [u8] over uninitialized kernel heap memory?
+
+In drivers/gpu/drm/drm_edid.c, _drm_do_get_edid() allocates and grows
+the EDID buffer with kmalloc() and krealloc() using GFP_KERNEL without
+__GFP_ZERO, then passes pointers into it to the read_block callback.
+
+Constructing &mut [u8] from uninitialized memory triggers immediate Rust
+undefined behavior on every hardware EDID read via Edid::read_custom(),
+and lets safe EdidReadBlocks::read_block() implementations read or leave
+behind uninitialized slab bytes.
+
+Zero-initializing buf with core::ptr::write_bytes(buf, 0, len) before
+building the slice, or taking &mut [MaybeUninit<u8>] in read_block() and
+ensuring full initialization before returning 0, would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm_bridge=
+_bindings-v1-0-6d6239c260c0@redhat.com?part=3D4
