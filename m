@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407714;
-	b=UiKEVny9VnkfcCL9htuQcqDrFLUFlJqiWsK6D1rVW/8j/gk244Ni4KnDkPXikvqdHLfz
-	 ymnXu7wNquloNAfNXrlT+U3V4J0u0ie2XfSrq1gsfnCfUAoyZgvI9FCU2rXreS/9BBMiQ
-	 7powPOEiteeOx61b1VCKQM8iBBMvxqJUN+NIGoj9DH1NC0sB+57xRZDwZIiBFP2SH6oE4
-	 Gjr4Urr3ptcgR++3MHAX3fhax+QE2LpUmQkgTVTQO1lry5IFPjsxMUU+kcuNDZ25gkqIt
-	 aPcsMP1piqmv/cgiP4Qyy6SDOXCI0PyoXzMoRpXBwOyRB4Rt+Q1laazwwADxIob9mdA==
+	t=1797407986;
+	b=hS2VYLFUNcgDj9FXYlgphOL/o4wtzThhWY6aCVDrp5h87r4xG2NszutnbBow788RnF/b
+	 QOfBbNiPjEtCp6K8xXvLarL2AN99bTymgoTDFi98enDohBK0/xZz+CFSegZxGTtaB8WMd
+	 jtw2+2sVE0A+sxAkjUywBPNqW3xWo14fdcIbQBlZbWQYOjg8xP9/X8X+cURb4o8sRZ3rm
+	 RCHlYhThGUPjXKTtVeAB6VDAz20VY5KdKzSOyG/L1rgy59ggT4/4brdSJh+Nn0ajS9lCJ
+	 rvFP2iJihm4Cbh/mtiS0poFLrhY9qkPxqZn87MgN7ShsARmKz9ZxJshly/hle1SDy5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407986;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=rSOwu2N5njL32y/zlXbQ2yN+N2Xzsg7WORzTY840waU=;
-	b=0Ryw5zWF8I1bS0BGakO4BxF4vQSq+3f/W+ZLOS6jpwjZBSE3wrK87DWGwdF76UQdQvb5
-	 vPqh/aqmeZgFIgXgcKIrz7xw1FZMDNYpfS+Sd2WqeDft3XSbAEY1fPhezG3Vfrui/jLnA
-	 0paxPwHr2iYZNqyzw1rUkhG3Y7O6I2JPJPBR/EsoLTrepZQVNHt+0U5Ni9Cz/HLN99krc
-	 yPYIkYsREH6LefhiRELwTTWMMuyycCqxV8FPzVRBKo9xAHl7BmGZFg4yXzgdmXz9pRlFd
-	 7F0DqFq1Vh89MunCcYJcugXrYqPjEDM1nKQog3lKVTnefSpqXTLRyqvOuulsoWUgcIQ==
+	bh=wZloprS8gYyNWcYIdrDeXfAiGAXittHR9eutVewE59o=;
+	b=5orDULQQ8hTAxtXDgKbprEuZVu2NDKER1/rI5icpcm5EO+ZjdolthlCaZT4f8fHWaGJT
+	 38rBer7PPTheEnHaSTqOCybFNQNuY5Q3DfEhBssfVzRid4BIVz8h6laOWf+cs+t1Vipa1
+	 mXAZ80rNlPBeJJPdPo/GlwqYnCVdZv248ME20ME8h9Mm+A6tOxyfmARy5D/bet61x+VoP
+	 +WuiHGWxHtYtZy29qWcwmB6X6UQzYbdqGSgwm4crF4oz4/PvNzsaQUc27VRKE29Bvt0H7
+	 wde14GoTJujeYBa+7eZFaR5yB1DAJ5O26dJ2oEBf/Iu2bZ7+q017RVckos6zSU++MSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6njET8M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfcnvoUT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B7F606A320;
-	Wed, 16 Dec 2026 07:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6092606A321;
+	Wed, 16 Dec 2026 07:59:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6njET8M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7501F00936;
-	Wed, 16 Dec 2026 07:55:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfcnvoUT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314B91F01562;
+	Wed, 16 Dec 2026 07:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407713;
-	bh=rSOwu2N5njL32y/zlXbQ2yN+N2Xzsg7WORzTY840waU=;
+	s=k20260515; t=1797407986;
+	bh=wZloprS8gYyNWcYIdrDeXfAiGAXittHR9eutVewE59o=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=G6njET8MAmgzdy6c3jVhhSGOAngpDprQlvqF07sI76HRzuPvhutWoEJ+M/V6KDHrK
-	 pjzJuDflY5PVjbwf1tMOruHEMgdXnAiX1pdjjmQyZYaHroxryx+r1ipElKpFHsHvjf
-	 Ubc3a80P0q69Q9f11W+QMjvyiutp51PJAJE3aiwVLSHsXfW/9wBxhbVW9eXg8wVL0q
-	 nytHPwJBvt83kawLXkr/tc6gZxlxIS5izIx8EY8u3bGx+b/YLKunZ7D6BFAjaqlIA3
-	 lxIqxQwJ6OSl9bKooqhaeMv3cWH88YHwOhq6tnKSdZ+18k9712F6NfK94hx9unLah0
-	 fimso2mM7yPkA==
-Message-ID: <cead5cc2-e0c3-4f04-8424-4ff87c75ce2d@kernel.org>
-Date: Wed, 16 Dec 2026 08:55:07 +0100
+	b=bfcnvoUTLjtK/FzCNm94yIc16HOEnWwve/jw488+nwaKchA2jJCKyc3wlR9p8Zr5M
+	 Q5rqyVMO1bQEzdw5xOWP0gQAFy59NK3F0aHNGKR/H+hnMBPoNsc7y1G9CZPk9XVpS7
+	 G0FpY7ev+cvROKUxi59bk0Cg3xDSMQxxxlMrsGpYGQOyi0IvkDL+aW0mOxrA+n6piY
+	 45FTzEmMaX6akR+YgD4y/LVDT+JMxX98dSoc436V4ry8N+fuxdTVZ4JPnvLeFrek00
+	 EGTaCUhGJBhDrL46qsMBp7NEIKZxqIHtt7MsumoqKstBbd0M/JhLrewBqDqu5vHKba
+	 FnUatHgojxcig==
+Message-ID: <67f13006-ab1c-4ae7-8be9-2c17236970be@kernel.org>
+Date: Wed, 16 Dec 2026 08:59:41 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,19 +52,16 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] dt-bindings: qcom: geni-se-qup: Add compatible for
- SA7255P SoC
+Subject: Re: [PATCH 2/7] dt-bindings: arm: qcom: Add SA7255P Ride board
 To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Praveen Talari <praveen.talari@oss.qualcomm.com>
+ Conor Dooley <conor+dt@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <cover.1797397676.git.ninad.naik@oss.qualcomm.com>
- <8af454a5e2d7743d51159b5162dab09b21bbb7d9.1797397676.git.ninad.naik@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
+References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
+ <20261216-monaco-gearvm-dts-v1-2-39a5230075c0@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,17 +107,30 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <8af454a5e2d7743d51159b5162dab09b21bbb7d9.1797397676.git.ninad.naik@oss.qualcomm.com>
+In-Reply-To: <20261216-monaco-gearvm-dts-v1-2-39a5230075c0@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 16/12/2026 08:47, Ninad Naik wrote:
+On 16/12/2026 08:49, Ninad Naik wrote:
 > From: Yadu M G <yadu.mg@oss.qualcomm.com>
 > 
-> Document GENI Serial Engine QUP Wrapper Controller on SA7255P SoC
-> which is compatible with SA8255P one.
+> Document the SA7255P Ride board. Like the other Monaco boards, it uses
 
-Same comments.
+You need to slow down. Send one patch, to get the naming right and
+proper acks. Only then send the rest (20 more patches).
+
+
+Again, we do not use the name monaco at all. It does not exist as a
+compatible. There is such file but as you can easily check it was
+renamed. Keep original naming, so describe all your patches respective
+to current naming of the product.
+
+git grep -i Monaco -- Documentation/
+Zero
+
+git grep -i QCS8300 -- Documentation/
+A lot
+
 
 Best regards,
 Krzysztof
