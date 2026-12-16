@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439439;
-	b=GZNEr+cLl39ArTDBGwvESJ4QbsM4ZNo2D2Uhwk+d6GKlv1AGoVOFUpgJU2hoKpgkZaPa
-	 LJ+sB3xyOjVvqT8jNd3vzAU41XI4Qua2wO6hbcrz8RnkfEQJNqoAnnKLXHqc5KRMehMYP
-	 kv0KkOzP8uJmPJ3WWXjFx0Ld4TncoCeHezhxloUw8ve8dxI0qWYoA+/fFkWz25OFzE6ns
-	 MZrjV3vyvig+8nNzfW4K/Dx0DYBJQaU1kLL45Wwp0j9xNVlEjetBiGTQda24z/4CJDPTd
-	 FYbIg/Z7GPyiAJAaHXpyiOu5RZNlQ3NRCIaZd2BhuqVKyNVB2rcP1k1voewZon3OlUg==
+	t=1797439447;
+	b=Ci4u3U86yL7NkzsQHWH5Q52ZTKRRtRRuKYlJJ6CAA+0jkVIRni7FBM6L+01v18mawjKH
+	 A2Td9t0PGLAeY9/fCc61OLrP9g66QuCNHTW1+FYrgwqZitPGTCBRQfvTD7m5429JXM2cc
+	 hIgIFDLaRUC2y7WYnK/O0IMuw1JZM2S6gKnToLe4UlTJnTGFpQ/k/gnD74CXv30fadTUG
+	 OQ9+SFnIJExJF3yXBXh5wiu6kQAoF5XDatzDIXKbgzfc5ZlnwAXLIedSRR5PJIBQ8lXhr
+	 13CnFOtCT5fSnaOelC7J2jLUg4cm++wiCyvy4t5cV3em/CtulspnxJADsetibp7D3wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439439;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=jWB6Xu0nIUFhLvSSBtQSn+S5H6vBeYpxVG/d6Jdhgfo=;
-	b=TufoUfskPzFEDRCVbV5a7Ic7pFsvY4RDasAbodT6xJSIy7kRrbuCuvSxa8MOHRbN7wyY
-	 mZiFErhSNzSWdWX+zmqirKLnSEFg/t3YKhW2+Gp/kUhFtKH2hw0ES8GUKLa9GPPHrWCJB
-	 HLYJA/bxrs9K84WpDruDGuUx86osDL5+h4+Xm4hk60AcnntqzNyzB6s/8KKEWGjjDuag+
-	 m7sO3c7WldxLBJBcEngf0ZJU5k8oWv6hrXej50BPupTBNMBaoggmzOSS2Rx8ejVU1NDB2
-	 z8awUbISEUxXfeY+MzJ7eIAU7MmMmmmQ5gydjGTbavQFxpIKaTWltnBs+NX3JnRv/kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439447;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
+	b=MoksTWmArkXlspg7jLQC9mvJYEPi/1dZG+3htQO+QywA8ABOx0mo4t24SJmTM2+A/ggQ
+	 g8zF5Wq0QVVlXqFeli/wVzFpnZspp/PtIp+ediC5dWkQey9x3KsR73+g3zVYn7JBoI/Fr
+	 O0bzcLHnnDRR+broPsZomIS+/BMH3Mu0i+qknlZF9UCz+KZhMY1DNPByvDg9hFKyh84tH
+	 2ujy4SwDXwR0pflJgJAdMlFySC85HspBkGuTbFI2741VPapgkShEzn4scHuKU0c3mC1d2
+	 Waw6sggmpB/ZLAQ+RfCq8CCTtqVPasdzooQ/fdWfCOjLMejz1r3QF/M+a+wKVq4vU/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WMfO9VEv;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VudS94/y";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD5606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ECD5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413EA606A31D;
+	Wed, 16 Dec 2026 16:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WMfO9VEv
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C3DC84E419EA;
-	Wed, 16 Dec 2026 16:43:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8F69460887;
-	Wed, 16 Dec 2026 16:43:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 30D0A103C1C71;
-	Wed, 16 Dec 2026 17:43:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797439435; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jWB6Xu0nIUFhLvSSBtQSn+S5H6vBeYpxVG/d6Jdhgfo=;
-	b=WMfO9VEvj4uleE1oLlLuWUWEdj1FXnI46X7fF5otAnMGpOcRh3euz+1x0TKq5bVV9SGSnW
-	jQaXjEmDYaJv1Qt1PcSwkkncBfNnWBX9o8G4Gx/V95fEGlXEOD8T+I0XvZUvKIvi5Za3yX
-	ZFOJOcKBm16VG1tgMJOsZ6qPxjTOWd2EQexLkBFhIL44FXV/ejmgE9N5ZE+Zn0UcR+lEbU
-	j2A8SSJ3J4bGTh4tNdlAafwm8ZF07knKjYKUU3G2IBCU1QV47BXVOfopuQO7KuXN3wuqar
-	uDd5IUkbrzeVtzOgy08k+RrihWckUTql8ufaX7VL8udfT0o0lJF81+RXfgB5og==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 15/21] phy: cadence-torrent: unify link configuration in the
- probe
-Date: Wed, 16 Dec 2026 17:43:52 +0100
-Message-ID: <eDVOSQJDT0OzFbf_4_L9xw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261802@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-15-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261802@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VudS94/y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35A61F00936;
+	Wed, 16 Dec 2026 16:44:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439447;
+	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VudS94/yxg4TDHEezVpu+dkKcTuKiAPqt0qsFC6Uxgj1BKF5Z76cJLBPj5K2aor1Q
+	 vjP30fJBJTDCex9CuH+2ZI2QN9gWtDzuLbJZ2ggRB5Sog1CPNo5Z1ulZqx0K/Q/3k1
+	 JFrYuPVba5tU3fTs1zedcLoFLw9AY00MsndnHQ7LWGOnzqjBxS6FupIheicQgh8vkm
+	 OqQsIOIrDheVUTHhUsS2ZF/eRee/G3TlVxU3SDqLpyS4oAcwETfIYijupqoantAK5F
+	 sYDy8AhX5qOHgkxQs+nGne8iBS9jtn8yBNMLaWmWLZ/KdTtLn8Uh6eipTqVT4xz66m
+	 hAlhgP+eELaKg==
+Message-ID: <sashiko-outbox-273509@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+ <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,263 +60,139 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Wed, 16 Dec 2026 16:44:06 +0000
 
-On Thursday, December 10, 2026 at 7:03=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> phy: cadence-torrent: unify link configuration in the probe
->=20
-> This commit moves single-link PHY register configuration from phy_init()
-> into probe and resume via tp_configure_links(), restricts reset handling
-> to tp_phy_on() and tp_phy_off() using a mutex-protected nb_phy_on counter,
-> and reworks DisplayPort bring-up so tp_dp_run() runs from phy_power_on()
-> and active reconfigurations.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 2c8971388688b..40ebddcce821a 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -1069,15 +1108,25 @@ static int tp_dptx_set_power_state(const struct=
- tp_data *tp_data, u32 mlane, u32
-> >  		break;
-> >  	}
-> > =20
-> > +	/* Do not got to power state A3 if the associated lanes are in reset =
-*/
-> > +	reset_msk =3D 0x0F;
-> > +	if (powerstate =3D=3D POWERSTATE_A3)
-> > +		reset_msk &=3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> > +
-> >  	/* Select values of registers and mask, depending on enabled lane cou=
-nt. */
-> >  	for (u32 i =3D 0; i < num_lanes; ++i) {
-> > -		value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
-> > +		if (reset_msk & BIT(mlane + i))
-> > +			value |=3D value_part << PHY_POWER_STATE_LN(mlane + i);
-> >  		mask |=3D PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mla=
-ne + i);
-> >  	}
-> > =20
-> >  	/* Set power state A<n>. */
-> >  	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
-> > =20
-> > +	/* If not power state change was requested */
-> > +	if (!value)
-> > +		return 0;
-> > +
-> >  	/* Wait, until PHY acknowledges power state completion. */
-> >  	addr =3D tp_data->base + PHY_PMA_XCVR_POWER_STATE_ACK;
-> >  	ret =3D readl_poll_timeout(addr, read_val, (read_val & mask) =3D=3D v=
-alue, 0,
->=20
-> [Severity: Medium]
-> Should the mask update also be inside the if (reset_msk & BIT(mlane + i))
-> block?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: audio-iio-aux: OF-only gain-ranges parsing breaks
+  fwnode/!OF probe
+- [Medium] ASoC: audio-iio-aux: INT_MIN..INT_MAX gain-ranges overflows
+  32-bit counts
+- [Medium] ASoC: audio-iio-aux: signed int overflow in
+  audio_iio_aux_get_volsw()
+--
 
-No, it should not be.
+commit 381f8b767029ca074a4c75f2126b6cc19b81b0d2
+Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-> tp_dp_set_rate() now passes link->max_lanes here.  When link->num_lanes is
-> less than link->max_lanes, lanes held in reset in PHY_RESET are omitted
-> from value, but mask still includes them.  readl_poll_timeout() then
-> requires PHY_PMA_XCVR_POWER_STATE_ACK to read 0 on those skipped lanes,
-> which would time out with -ETIMEDOUT if a reset lane reports non-zero bit=
-s.
+ASoC: audio-iio-aux: Support gain-ranges
 
-When a lane is in reset, the associated bit in PHY_PMA_XCVR_POWER_STATE_ACK
-is equal to 0. So this is not a bug, this is intended, and was tested.
+This commit adds support for the optional gain-ranges property to
+audio-iio-aux using the shared gain range helpers, exposing controls
+ordered by increasing gain with dB TLV metadata.
 
-> > @@ -1460,25 +1454,28 @@ static void tp_dp_set_voltages(const struct tp_=
-data *tp_data, const struct tp_li
-> > =20
-> >  static int tp_phy_configure(struct phy *phy, union phy_configure_opts =
-*opts)
-> >  {
-> > -	struct tp_link *link =3D phy_get_drvdata(phy);
-> >  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> > +	struct tp_link *link =3D phy_get_drvdata(phy);
-> > +	bool run_needed =3D false;
-> >  	int ret;
-> > =20
-> > +	guard(mutex)(&tp_data->lock);
-> > +
-> >  	if (tp_data->already_configured)
-> >  		return 0;
-> > =20
-> > +	if (link->phy_type !=3D TYPE_DP)
-> > +		return -EINVAL;
-> > +
-> >  	ret =3D tp_dp_verify_config(link, &opts->dp);
-> >  	if (ret) {
-> >  		dev_err(&phy->dev, "invalid params for phy configure\n");
-> >  		return ret;
-> >  	}
-> > =20
-> > -	if (opts->dp.set_lanes) {
-> > -		ret =3D tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-> > -		if (ret) {
-> > -			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
-> > -			return ret;
-> > -		}
-> > +	if (opts->dp.set_lanes && opts->dp.lanes !=3D link->num_lanes) {
-> > +		tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-> > +		run_needed =3D true;
-> >  	}
-> > =20
-> >  	/* ignore rate configuration if the reference clock frequency is unkn=
-own
-> > @@ -1487,14 +1484,19 @@ static int tp_phy_configure(struct phy *phy, un=
-ion phy_configure_opts *opts)
-> >  	if (opts->dp.set_rate && tp_data->ref_clks_initialized) {
-> >  		ret =3D tp_dp_set_rate(tp_data, link, &opts->dp);
-> >  		if (ret) {
-> > -			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
-> > +			dev_err(&phy->dev, "Set rate failed\n");
-> >  			return ret;
-> >  		}
-> > +		run_needed =3D true;
-> >  	}
->=20
-> [Severity: High]
-> Can tp_dp_set_rate() succeed right after tp_dp_set_lanes() resets the
-> lanes and clears PHY_PMA_XCVR_PLLCLK_EN?
->=20
-> cdns_mhdp_link_training_init() sets both set_lanes and set_rate in a
-> single phy_configure() call.  When the lane count changes,
-> tp_dp_set_lanes() now resets the lanes, leaves active PHY_RESET bits at 1,
-> and clears PHY_PMA_XCVR_PLLCLK_EN without waiting for PHY_PMA_CMN_READY.
+> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-ii=
+o-aux.c
+> index 82dbba56ec610..08339c44f52f2 100644
+> --- a/sound/soc/codecs/audio-iio-aux.c
+> +++ b/sound/soc/codecs/audio-iio-aux.c
 
-This change was clearly intended. The lanes are restarted in tp_dp_run(),
-which enable the PLL back and wait for PHY_PMA_CMN_READY.
-=20
-> tp_dp_set_rate() then requests POWERSTATE_A3 on those freshly reset,
-> unclocked lanes and times out polling PHY_PMA_XCVR_POWER_STATE_ACK,
-> breaking DisplayPort link training.  Running tp_dp_set_rate() before
-> tp_dp_set_lanes() or skipping the A3 teardown after a reset avoids this.
+[ ... ]
 
-When POWERSTATE_A3 is requested, we first check whether the lanes are in
-reset. If they are, there is no need to go to POWERSTATE_A3, and this
-part is skipped.
-This remarks looks wrong. This was properly tested on hardware.
-Maybe you are confused by PHY_RESET bits. If the associated lane bit is
-equal to 0, then the lane is in reset, when the bit is equal to 1 the
-lane is no longer in reset.
+> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol=
+ *kcontrol,
+>  	if (ret < 0)
+>  		return ret;
+> =20
+> +	if (chan->gain_ranges) {
+> +		const struct snd_soc_gain_ranges *ranges =3D &chan->gain_ranges->table;
+> +		unsigned int index =3D 0;
+> +		unsigned int i;
+> +
+> +		for (i =3D 0; i < ranges->nb_ranges; i++) {
+> +			const struct snd_soc_gain_range *range =3D &ranges->tab_ranges[i];
+> +
+> +			if (val >=3D min(range->min.io_val, range->max.io_val) &&
+> +			    val <=3D max(range->min.io_val, range->max.io_val)) {
+> +				ucontrol->value.integer.value[0] =3D index +
+> +					(range->min.io_val <=3D range->max.io_val ?
+> +					 val - range->min.io_val :
+> +					 range->min.io_val - val);
+> +				return 0;
+> +			}
+> +			index +=3D range->nb_points;
+> +		}
+> +		return -ERANGE;
+> +	}
 
-> [Severity: Medium]
-> Does tp_phy_configure() work when called with set_rate while
-> phy->power_count is 0?
->
-> After tp_dp_phy_init(), active lane bits in DPTX PHY_RESET are 1 while
-> link->lnk_rst and tp_data->phy_rst are still asserted.  tp_dp_set_rate()
-> still runs and polls PHY_PMA_XCVR_POWER_STATE_ACK and PHY_PMA_CMN_CTRL2
-> while the PHY is in reset, timing out with -ETIMEDOUT.
->=20
-> When phy->power_count is 0, reprogramming the PLL directly with
-> tp_dp_update_pll_freq() without the live PMA handshakes avoids this.
+[Severity: Medium]
+Can the subtraction here overflow signed int when a gain range spans more
+than INT_MAX?
 
-Indeed, that part currently does not work.
+audio_iio_aux_parse_gain_ranges() allows endpoints across INT_MIN..INT_MAX,
+while val and range->min.io_val are signed 32-bit ints.  Unlike
+snd_soc_gain_ranges_to_value(), which widens to s64, subtracting them
+directly triggers signed integer overflow.
 
-This will not be fixed in this commit in v4, but in a later commit of the
-series after commit "rework suspend/resume to restore link config" which
-provide the `rst_asserted` field which is a better check that relying on
-phy->power_count value.
+On 32-bit kernels, assigning the unsigned int result to signed long
+ucontrol->value.integer.value[0] also yields a negative value whenever the
+index exceeds LONG_MAX.
 
-This should not be an issue since the only consumer of that DisplayPort
-phy is cdns-mhdp8546 and the phy_power_on() is realized before calling
-phy_configure().
+[ ... ]
 
+> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
+> +					   struct audio_iio_aux_ranges *ranges)
+> +{
+> +	unsigned int initial;
+> +	int ret;
+> +
+> +	ret =3D snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
+> +					INT_MIN, INT_MAX, &ranges->max, &initial);
+> +	if (ret)
+> +		return ret;
+> +	ranges->initial_raw =3D snd_soc_gain_ranges_to_value(&ranges->table, in=
+itial);
+> +	return 0;
+> +}
 
-> [Severity: Low]
-> This isn't a bug, but tp_phy_on() introduces both guard(mutex) and
-> goto-based error handling in the same function, which goes against the
-> cleanup.h convention.  Using explicit mutex_lock()/mutex_unlock() or
-> moving the locked body into a helper would avoid mixing the two styles.
+[Severity: Medium]
+Does passing INT_MIN and INT_MAX to snd_soc_gain_ranges_parse() overflow
+the 32-bit point counts in gain-ranges.h?
 
-In v4 tp_phy_on() will be refactored to prevent mixing guard(mutex)
-and goto-based error handling.
+sound/soc/codecs/gain-ranges.h:snd_soc_gain_ranges_parse() {
+    ...
+		range->nb_points =3D abs_diff(range->min.io_val, range->max.io_val) + 1;
+		*kctrl_max +=3D range->nb_points;
+	}
+	*kctrl_max -=3D 1;
+    ...
+}
 
-> > @@ -1553,112 +1574,79 @@ static int tp_phy_off(struct phy *phy)
-> >  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
-> >  	int ret;
-> > =20
-> > -	if (tp_data->nb_links !=3D 1)
-> > -		return 0;
-> > +	guard(mutex)(&tp_data->lock);
-> > =20
-> > -	ret =3D reset_control_assert(tp_data->phy_rst);
-> > +	ret =3D reset_control_assert(link->lnk_rst);
-> >  	if (ret)
-> >  		return ret;
-> > =20
-> > -	return reset_control_assert(link->lnk_rst);
-> > +	if (tp_data->nb_phy_on =3D=3D 1) {
-> > +		ret =3D reset_control_assert(tp_data->phy_rst);
-> > +		if (ret)
-> > +			return ret;
-> > +	}
->=20
-> [Severity: High]
-> Won't asserting link->lnk_rst and tp_data->phy_rst when
-> tp_data->already_configured is true break pre-configured SERDES links?
+abs_diff() preserves signed int, so a span of INT_MAX or more overflows
+signed 32-bit arithmetic.  For INT_MIN..INT_MAX, nb_points wraps to 0 and
+*kctrl_max underflows to UINT_MAX, making snd_soc_gain_ranges_to_value()
+hit WARN(1) during probe (with wrong initial_raw) and on every write.
 
-Asserting the reset does not un-configure the torrent PHY. All the
-registers keep their configuration.
+Multiple ranges can also wrap *kctrl_max and corrupt the TLV bounds.  Even
+without 32-bit wraparound, a ranges->max above LONG_MAX overflows
+uinfo->value.integer.max to a negative long on 32-bit kernels and makes
+audio_iio_aux_put_volsw() reject indices above LONG_MAX.
 
-> nb_phy_on only counts links powered on by Linux, so powering off the last
-> Linux link on a shared TI K3 SERDES asserts phy_rst (driving phy_reset_n
-> low across all lanes) and tears down active remote-core links.  tp_phy_on=
-()
-> likewise deasserts both resets before checking already_configured.
+[ ... ]
 
-`nb_phy_on` is also incremented in tp_phy_on() if the phy is already
-configured. phy_power_off() cannot be called if phy_power_on() was
-not previously called.
-I really do not understand this remarks, which looks wrong.
+> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_devi=
+ce *pdev)
+>  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-ran=
+ge\n");
+>  	}
+> =20
+> +	if (device_property_present(dev, "gain-ranges")) {
+> +		ret =3D audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
+> +	}
 
-> Even without a remote core, tp_phy_off() leaves already_configured set, so
-> a later tp_phy_on() jumps to started and skips tp_dp_run() and
-> PHY_PCS_ISO_LINK_CTRL polling after the reset.
+[Severity: Medium]
+Will this break probe on non-OF platforms or builds without CONFIG_OF?
 
-Indeed this could be an issue. In v4, the already_configured flag will
-be cleared in tp_phy_off().
-=20
-> > +
-> > +	tp_data->nb_phy_on--;
-> > +	return 0;
-> >  }
->=20
-> [Severity: Medium]
-> If reset_control_assert(tp_data->phy_rst) fails when nb_phy_on is 1, does
-> tp_phy_off() leave link->lnk_rst asserted while software still treats the
-> link as powered on?
->=20
-> Returning the error skips both decrementing nb_phy_on and decrementing
-> phy->power_count in phy_power_off(), without rolling back the earlier
-> reset_control_assert(link->lnk_rst).
+audio_iio_aux_probe() uses device_property_present() and
+SND_SOC_AUDIO_IIO_AUX has no OF dependency, but snd_soc_gain_ranges_parse()
+reads dev->of_node with of_property_* helpers.  On a software_node or ACPI
+device (or with CONFIG_OF=3Dn), probe fails with -EINVAL or -ENOSYS.
 
-Rolling back the link reset action is not that simple. Yes the link is
-going to be "broken" after this, but I prefer to keep the code as simple
-as possible. A later phy_power_off() might successfully put everything in
-reset.
+Converting snd_soc_gain_ranges_parse() to device_property_* helpers would
+keep the driver firmware-agnostic.
 
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-phy-cade=
-nce-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com?part=3D15
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
+t.chleroy@kernel.org?part=3D4
