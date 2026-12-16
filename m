@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455809;
-	b=KZMGyJTJBFK0zctpO8NyLTHQgrFV32D3tN8I1b68WShoitasSFFLWLaLKUaxXnkaa8m3
-	 JaB4yiZO6f1YepT/SlmjKjdXrT/xXnfPuna57xWHz8ykUKrNK8/gXkX24YXPHi7xYv3/S
-	 QMp9RXeMrkQerVHZaUoL+r4T7BaHwNIyEDSS+QADuUI620t8H2drkYIJgG3gw6lQDUtdT
-	 ZZVJRPDD5D9FLvp9D0/4lA+JiSHvDYel0shh3/qyIi2CBe5P7yrv3NcRBKAh9k95/c+je
-	 +K0IcmFm8nLd4HmW7+9Ejbe84zHuTAfERIxe1xTmqR9Ol4A+yRyPtdyW66XZLrfa+NQ==
+	t=1797455888;
+	b=zjL0cZD4laXPtj3fP4+lEd/xHPAOhB7CyqmQVeHIdbmNpHgMbAZX/RHz1yRHdLaftPqI
+	 3rS3Lz8h8Au1rQHcSJGpjC3NCireXVPwRtjtVzalE1tnhn0LXMyL4cs1KmyUFByrnHf5K
+	 TwdHmSiBVX4qGprPJHmNFY2aMKobwYU6bDAUM0pFCFyzXh4uxWE6xLpmVnolGeTkxpgKS
+	 usSqGiEuedGF1DHKjmATUVkVWcGHeR11c3MgZmTKB+3LwEyfpqyIfzI7RvyynqKLvvGXo
+	 XVPIj5KYspT35OZ3po/dXyR8T1yfvvnC89UZ+WYvlq49Nz7G5kihLAGOP5y3FbgL3+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YgMosoraTxrZ17ZqcyOwLmXXm/oZKVpD7ZCsHOKe2F0=;
-	b=hnhvZqx7A9Gc2aP8UY6p7bN9/Av2aMfmcrPsUMGOJ0CQLnfv9HzF9L0jmuT6YYw6Qm1d
-	 kkqHzN9XCguNL3bYo3eptv+O7uL5ATaQL5PWYksHCWGsy24N6fS6MsDq282dA+gtYfVS3
-	 NFpvd2+lYWXoHAxVUBEb/BvXko8aNvUcslDlZAmH7LwFWp/n0i0ovpOYpOvyzmk87agbM
-	 5tf0aJzuRAhehPXrJEHPahc0wJPzK6ONoTVKInenNgHNGy9Xi67FvtQ08VWW7DV9XxlIK
-	 M99RCAS/0cIPkAHSxNWeo+r1lMQ2ApMJRJzs13XbubFgm0xQQIsip6YuUDFF2owDMNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455888;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OSJU3E9LfldZvCZzySlAk+eopH2Tpo2jp5yAvytHQwk=;
+	b=xSRW0dInQcYHvxbFqarutvB5X0Y1hd8A4wkHOaWVq5Y3VM/hcDtwAx+jDE2Kd8fQkKlE
+	 SWozZ1qpxLYAcEGUxEB+xd6jy8FodIoKz4mqqcEwyrd75nckz0fzzzjY/9aHPBffc1OFq
+	 DT5uDGVBWcG9u2nPHfjPFAc20LS0n607hbF/EoaoUSrrmhJLFiKvcGKOvy+axQeBtyi2n
+	 JhhSDKZpgckxixKt7LhU6BwZiu7MCChMX5qxgs2ie9g7hOt7O89tprGvp64u/VbrsNMYk
+	 NPiRmW/1X84WYwgQYonAaCUxcty3ZhoJKJJXuGPPtGUkyYLlP0BMewOMkrfDi6tCZUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZPLuH0EV;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXiblBaQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04814606A6A1
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04814606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB4B606A31D;
+	Wed, 16 Dec 2026 21:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZPLuH0EV
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso8875a12.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:16:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797455807; x=1798060607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YgMosoraTxrZ17ZqcyOwLmXXm/oZKVpD7ZCsHOKe2F0=;
-        b=ZPLuH0EVVW/1sJAhHQyySERLpu2wRAK4W3Bz2ND0HE3wWmaGq7Gnsf60s6ubqO5izU
-         1sXvSMeqUNSEF64+9wgZG+C1vohde/PVOcyox/41nnTCsMruNVwRKf5o0nDwBp5UvNW9
-         G+rOokRBQ2Gow+tpWhEGLtf047go8KlAqwoedCPwtnkFzmN+kIEgK/GKD2g7VKCC6K0Q
-         pfxYfDg1JKo4dDy5iGMLlK+nmYedYaMIfLxgN3LP5sytwisSlQpXks0R4Og+SGDHhRCK
-         wYMn0oxHSGvVHi8SE4gRdQA0LY8//mJCRea2Chjs/0wHkHuIVUktoWZTbs77wRHzyTFm
-         hOOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455807; x=1798060607;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YgMosoraTxrZ17ZqcyOwLmXXm/oZKVpD7ZCsHOKe2F0=;
-        b=wUOKQENg69EcBJdju/jdVhou3wq3jPhgnxnky40YDOXGRhSqkgpIW8rEmlcELJBUX/
-         8F4UA+rVd5lc2cSh7PSCTT57aQdLj2E9i3xbwvgDNXRjTwCuq76kDyTIt3EeUkqzXxvR
-         bPShCEThHGmvo1A5lGncG0AbnGagA+WR8x2s/3PE7MR/a08RZDDYiOEEbYFr/AZwN3lh
-         af/UtDM+g1vnPBBagLXawLo6CtmhQYwE7gJagFy5/IEbfJe9mkjvXQoNGZJeYDdDu+r2
-         M+ldkFICIhk6chHYqyNRRfMJsP3uupYlnJJotT/R7TsJojkagl3gReNFWaeT2KbiZQVc
-         xfZw==
-X-Forwarded-Encrypted: i=1; AL+hErEA1vPm3XDuJ/vXAYsUGM82N69ZzbjmRQwa6gMqh/vil5XEP0FLHwdm6jUnqHo2LG0kSjThVBAZpS7I@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUsh75Cgv+LQucvqKxpPiiaBr+nRKMLQ/acIor0SuFWMaGbkfW
-	+IuoaFuNV0AbF9SWCRjbJbqbB9nI/HEGcb+gIhKjrpIMOGEyZTr0B7um
-X-Gm-Gg: AZFdTZfxP8NKSNaUGYw5OFTsS7oaY/AD3Z/KAgcNHmO9pGsMIxEiklSN9LP8jHkqhmG
-	X085G89F10LoCZ57aAT7QAxmibvHAHwypOP5B4m7eCTF7eG6ll5SXU0VjDhAS5wH5S32u7jksKs
-	dnNS4HvboMqTgLBzoVUD0O/uK6AaZsEBzDx84a+kLKc7q6LqbTToLgjOd61RhO9lOd8CrdJx5jD
-	mEkkb9K0AggPCcj0Rlrgbrikv8mg6XKVqPBVQua3pTyzLUQpKy9eOrm1xjWyKClpf3QWc9sy7LQ
-	CNIMneKxQaL1uOfGpt3jslbqfOM2qXwt10ebPFghluivPfgKdWZVcFERafeji98yFCbaMApGR2w
-	KVSZVGx2VS28qFgUoHEM2nLkS+C8ajZBnZ1E2jhsotRWDZjLft1QzGisq83Y3VKFJo4jaFUaPfQ
-	PWcOOlnuCSfxhsXt5oLKzR8p3Z+f7l1HTHheD8leVgDA5P8JzcvRHKCsHg0QPkZuNepKZ4IAqdl
-	9sUWfRTiTUXkZLHXhP8fIlbdblCAjXTz8AKZR6dYyKRQRUZBoumKRLCrO8cFjElxeD8kMJ8JSnd
-	8Yadw0VO0yCBFqY7stFlss2BN+t3kLMzzo4fGoOKkuymel7s
-X-Received: by 2002:a05:6402:42c2:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6c961ea0dc9mr2689720a12.21.1797455807166;
-        Wed, 16 Dec 2026 13:16:47 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28675sm2113024a12.20.2026.12.16.13.16.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:16:46 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	zajec5@gmail.com,
-	johannes@sipsolutions.net,
-	arend.vanspriel@broadcom.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2 09/10] bcma: core: Pulse FGC after reset on d11 rev 128 to 132
-Date: Wed, 16 Dec 2026 22:16:45 +0100
-Message-ID: <20261216211645.225059-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABOQOSXgp1RWbsW+JUeAUB6p1Wvk5mDf4iLoH132TRFjcYxyMQ@mail.gmail.com>
-References: <20261215223908.177979-1-wafgo01@gmail.com> <20261215223908.177979-10-wafgo01@gmail.com> <CABOQOSXgp1RWbsW+JUeAUB6p1Wvk5mDf4iLoH132TRFjcYxyMQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXiblBaQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73361F01562;
+	Wed, 16 Dec 2026 21:18:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797455888;
+	bh=OSJU3E9LfldZvCZzySlAk+eopH2Tpo2jp5yAvytHQwk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mXiblBaQ0rsXwe1oDb4ivE2hBAQzYh/4FNpzphttTCwFsOoctH7VG8btA9EDM6dex
+	 STlymFBxFEgrkfFgHTwSA4gpti61+5gVqAus/hzG5KnEQE0D9SmuTZCuY36Vhqsc0O
+	 gRaxUJ1xlSUgDuHXVeMmV/nKWsM5uY6ImAQFdqaSNYVOd9jjZOfL1AZRGfRD+jRhV6
+	 rrFUzbxl47KmYXNBSOwxKI2GIP2Sg8uei2rCDaGxhbUvvAI+bC5dCjGY8Nm9Pw9YaO
+	 N7oydiZ3eKwmuymWSqTv4Um9b5MWlzwYPPhnCaRARFVRg7jKFVq0WPKonsqAUYSWus
+	 ZxhyTuZRObAYg==
+Message-ID: <sashiko-outbox-273927@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 03/16] ASoC: mediatek: mt8192: Restore the AFE
+ registers after system sleep
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-aries-audio-v3-3-d756b6ec56c3@yahoo.com>
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-3-d756b6ec56c3@yahoo.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,21 +61,240 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 21:18:07 +0000
 
-Hi Jie,
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] ASoC: mt8192: component suspend/resume bypasses runtime PM
+  state
+- [High] ASoC: mt8192: mt8192_afe_component_resume() skips SETUP streams
+- [High] ASoC: mt8192: UAF on dangling memif->substream in component
+  resume
+- [High] ASoC: mt8192: unlocked substream->runtime race in component
+  resume
+- [Medium] ASoC: mt8192: mt8192_afe_component_resume() ignores resume
+  failure
+- [Medium] ASoC: mt8192: resume omits volatile TDM and CONNSYS I2S
+  registers
+- [Medium] ASoC: mediatek: mt8192: double runtime_suspend in
+  mt8192_afe_pcm_dev_remove()
+--
 
-On Tue, 15 Dec 2026 23:27:31 -0800, Jie Feng wrote:
-> > +       if (fgc_pulse) {
-> > +               udelay(1);
-> Existing code uses udelay, but I think usleep is better to avoid busy waiting.
+commit 600af39ff1363c1d6a9c8f20519cd021ff433add
+Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-These are 1 us waits. Documentation/timers/delay_sleep_functions.rst
-says to use udelay() for very short delays; usleep_range() goes through
-an hrtimer and a context switch, which costs more than the 1 us itself.
-The rest of bcma_core_enable() also uses udelay(1), so I would like to
-keep it the same here.
+ASoC: mediatek: mt8192: Restore the AFE registers after system sleep
 
-Thanks,
-Wadim
+This commit wires up mtk_afe_suspend() and a new mt8192_afe_component_resum=
+e()
+callback on the MT8192 AFE component driver so AFE registers are saved and
+restored across system sleep, and rewrites volatile memory interface buffer
+address registers for suspended streams on resume.
+
+> diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/media=
+tek/mt8192/mt8192-afe-pcm.c
+> index c3ff1567bcb6c..49daf9e4b844f 100644
+> --- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+> +++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+> @@ -2159,10 +2159,48 @@ static const dai_register_cb dai_register_cbs[] =
+=3D {
+>  	mt8192_dai_memif_register,
+>  };
+> =20
+> +/*
+> + * The card suspends the streams first, so the registers only need to go
+> + * through the cache, as on a runtime suspend: the AFE stays runtime act=
+ive
+> + * while a stream is open, but its power domain is turned off.
+> + */
+> +static int mt8192_afe_component_resume(struct snd_soc_component *compone=
+nt)
+> +{
+> +	struct mtk_base_afe *afe =3D snd_soc_component_get_drvdata(component);
+> +	bool suspended =3D afe->suspended;
+> +	int i, ret;
+> +
+> +	ret =3D mtk_afe_resume(component);
+> +	if (ret || !suspended)
+> +		return ret;
+
+[Severity: Medium]
+Can mt8192_afe_component_resume() run mtk_memif_set_addr() while the AFE
+clocks are off and afe->regmap is still cache-only?
+
+mtk_afe_resume() unconditionally returns 0, both when it skips resuming
+because pm_runtime_status_suspended(dev) is true and when
+afe->runtime_resume(dev) returns an error.  Because suspended was
+snapshotted before the call, mt8192_afe_component_resume() cannot tell
+that resume was skipped or failed and still enters the loop.
+
+When afe->regmap is cache-only, _regmap_write() silently drops writes to
+volatile AFE_*_END registers and returns 0, and mtk_memif_set_addr()
+ignores all regmap return values and always returns 0, leaving the DMA
+end addresses unrestored while reporting success.
+
+> +	/*
+> +	 * The end address registers of the memory interfaces are volatile, and
+> +	 * a suspended stream is only prepared again: write the buffer addresses
+> +	 * of the suspended streams back.
+> +	 */
+> +	for (i =3D 0; i < afe->memif_size; i++) {
+> +		struct mtk_base_afe_memif *memif =3D &afe->memif[i];
+> +		struct snd_pcm_substream *substream =3D memif->substream;
+> +
+> +		if (!substream || !substream->runtime ||
+> +		    substream->runtime->state !=3D SNDRV_PCM_STATE_SUSPENDED)
+> +			continue;
+
+[Severity: High]
+Can this loop dereference a freed substream after the sound card is
+unbound and rebound?
+
+mt8192_afe_pcm_dev_probe() sets afe->memif[i].const_irq =3D 1 for every
+memif, so mtk_afe_fe_shutdown() skips clearing memif->substream on
+stream close.  If the machine driver or a sibling codec unbinds while
+mt8192-audio stays bound, snd_pcm_free_stream() frees every
+snd_pcm_substream, leaving dangling pointers in afe->memif[i].substream.
+
+On a later suspend/resume after the card rebinds with another stream
+open, this loop dereferences substream->runtime on the freed substreams,
+causing a use-after-free.
+
+[Severity: High]
+Can substream->runtime be freed concurrently while
+mt8192_afe_component_resume() checks its state?
+
+snd_soc_resume() schedules card->deferred_resume_work asynchronously, so
+mt8192_afe_component_resume() runs after userspace is unfrozen.
+snd_pcm_open() does not call snd_power_wait(), so a concurrent open() on
+another memif that fails in substream->ops->open() can detach and free
+substream->runtime while this loop reads it without pcm->open_mutex or
+snd_pcm_stream_lock:
+
+CPU0                              CPU1
+                                  snd_pcm_open()
+                                    snd_pcm_attach_substream()
+                                      substream->runtime =3D runtime
+snd_soc_card_resume_deferred()
+  mt8192_afe_component_resume()
+    if (!substream->runtime ...)
+                                    substream->ops->open() /* fails */
+                                    snd_pcm_detach_substream()
+                                      substream->runtime =3D NULL
+                                      kfree(runtime)
+    substream->runtime->state  <-- NULL deref / use-after-free
+
+An unprivileged user with access to the PCM device can hit this window
+on resume to trigger a NULL pointer dereference or use-after-free.
+
+[Severity: High]
+Does filtering on SNDRV_PCM_STATE_SUSPENDED skip open streams that were
+left in SNDRV_PCM_STATE_SETUP across system sleep?
+
+snd_pcm_suspend_all() skips SNDRV_PCM_STATE_SETUP streams because
+snd_pcm_pre_suspend() returns -EBUSY for them.  Their volatile
+AFE_*_END registers still reset to 0 when MT8192_POWER_DOMAIN_AUDIO
+powers off, while regcache_sync() restores AFE_*_BASE on resume.
+
+After resume, userspace can call prepare() and start() from
+SNDRV_PCM_STATE_SETUP without re-calling hw_params().  Because
+mtk_afe_fe_prepare() does not rewrite the buffer addresses and the
+MT8192 AFE has no IOMMU, DMA runs past the ring buffer into adjacent
+physical memory.
+
+> +		ret =3D mtk_memif_set_addr(afe, i, memif->dma_area,
+> +					 memif->dma_addr, memif->dma_bytes);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Are other volatile registers configured only in hw_params() also lost
+when the audio power domain turns off?
+
+mt8192_is_volatile_reg() marks AUDIO_TOP_CON3 and AFE_ASRC_2CH_CON2..5
+volatile, so regcache_sync() skips them as well.  mtk_dai_tdm_hw_params()
+is the only place BCK_INVERSE is written to AUDIO_TOP_CON3, and
+mtk_dai_connsys_i2s_hw_params() is the only place ASRC rate, calibration,
+and channel settings are written to AFE_ASRC_2CH_CON2..5 (while
+mtk_dai_connsys_i2s_trigger() sets I2S_BYPSRC on suspend without clearing
+it on resume).
+
+Because hw_params() does not re-run for suspended streams, TDM streams
+with inverted BCK and CONNSYS_I2S streams lose their configuration after
+system sleep.
+
+[ ... ]
+
+> @@ -2293,9 +2331,15 @@ static int mt8192_afe_pcm_dev_probe(struct platfor=
+m_device *pdev)
+>  	afe->runtime_resume =3D mt8192_afe_runtime_resume;
+>  	afe->runtime_suspend =3D mt8192_afe_runtime_suspend;
+> =20
+> +	platform =3D devm_kmemdup(dev, &mtk_afe_pcm_platform, sizeof(*platform)=
+, GFP_KERNEL);
+> +	if (!platform)
+> +		return -ENOMEM;
+> +	platform->suspend =3D mtk_afe_suspend;
+> +	platform->resume =3D mt8192_afe_component_resume;
+
+[Severity: High]
+Can calling mtk_afe_suspend() and mtk_afe_resume() directly race with
+runtime PM and invoke mt8192_afe_runtime_suspend() twice?
+
+mtk_afe_suspend() calls mt8192_afe_runtime_suspend() directly while
+leaving runtime PM status RPM_ACTIVE.  If system suspend starts while
+afe->dev is RPM_ACTIVE without an open PCM stream (for example, within
+pmdown_time while DAPM holds a runtime PM reference), device_prepare()
+pins usage_count >=3D 1, so DAPM's pm_runtime_put() during
+snd_soc_suspend() leaves afe->dev RPM_ACTIVE and mtk_afe_suspend()
+suspends the AFE directly.
+
+On resume, snd_soc_resume() queues card->deferred_resume_work
+asynchronously, and device_complete() immediately drops its runtime PM
+reference:
+
+CPU0                              CPU1
+device_complete()
+  pm_runtime_put(afe->dev)
+    mt8192_afe_runtime_suspend()  <-- second suspend, clock underflow
+                                  snd_soc_card_resume_deferred()
+                                    mt8192_afe_component_resume()
+                                      mtk_afe_resume()
+                                        /* sees RPM_SUSPENDED, skips */
+
+If the second mt8192_afe_runtime_suspend() runs first, it underflows
+clock enable counts, polls volatile AFE_DAC_MON while regmap is
+cache-only, and sets RPM_SUSPENDED; mtk_afe_resume() then returns 0
+without clearing afe->suspended, wedging afe->suspended true permanently.
+
+Separately, when an open stream keeps afe->dev RPM_ACTIVE while
+afe->suspended is true during deferred resume, a concurrent
+snd_pcm_open() sees pm_runtime_get_sync() return 0 immediately and runs
+mtk_afe_fe_startup() while clocks are still off.
+
+[Severity: Medium]
+Can unbinding mt8192-audio before deferred resume finishes invoke
+mt8192_afe_runtime_suspend() a second time?
+
+Because mtk_afe_suspend() calls mt8192_afe_runtime_suspend() while
+leaving runtime PM active and snd_soc_resume() defers component resume
+to card->deferred_resume_work, afe->suspended can still be true when
+mt8192_afe_pcm_dev_remove() runs:
+
+sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:mt8192_afe_pcm_dev_remove() {
+	if (!pm_runtime_status_suspended(&pdev->dev))
+		mt8192_afe_runtime_suspend(&pdev->dev);
+}
+
+Without checking afe->suspended, mt8192_afe_pcm_dev_remove() calls
+mt8192_afe_runtime_suspend() again while clocks are already off and
+regmap is cache-only, causing unbalanced clk_disable_unprepare() calls
+and a 1-second poll timeout on AFE_DAC_MON.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-aries-audi=
+o-v3-0-d756b6ec56c3@yahoo.com?part=3D3
