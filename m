@@ -1,79 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797420256;
-	b=rUqE2x2qwBLw7twqLjX+A2iI3HcclVHIYoL2S5/U7YHbZedETW42RIXcBYF1ajqS5Yu/
-	 A1Bxfls0m8GUEQWoFre7HpZ+ZzILuaqhWvgZNcKSuDT7dt6Ggn41kJXSe64OsKRIIpypP
-	 Mb0znE/RoTcXWBcteykQPzz/yFgSXdSqUXCvslKewVbgv0SBZRsyPbEmeOKxUmjDciMMW
-	 K+ya5ofuZ0FMnzS813i8Dey2hFEvA8XMgPHn2bEe5XvgioALVz7KNAHqYeEKuMdjaYDTZ
-	 UjC1UEwiNTNh7dy/U8eOeVlKvIZTgzuWhYSpZlgsVo3HUiCLhdvhs6vx/wMcTEytT9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420256;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SMBMRFBodmw9x5wpDwB0R0F2RZt4315S2L7CnjoiVs4=;
-	b=UPgaGtKJK9Udd9uRWk/AK5IdMSf1uMHjBJVhT0g+33is6m8HtnEcS+0Q/9HN2SaxxKeO
-	 ix/JmQF9/DLpJ9pIq4+vCOcA77dsBBcnFGybVT88+OXRjggAhgQ7fqS3P/jIU50J4sBZ5
-	 XuJ80XAgMr8sCS30VKFeWf2AuHGE9O9mWkw8OjEQdrKSkVEvQ2Pn7yINNZDEMNUpLCl+Z
-	 oDAGlxj45Z1PygMl3T7FNfS4HDUaZagJcaVixabJ2RxNgQ+7V1l5J8PSNRF057f23nGj8
-	 CREW3E4sPU/LVDPx6Xlgl8wdYlYBnF5bw42yGo9PeeYLidL10a/AAcr6IIIQaPmm7iQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nD0rz8Iv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76958606A6A1;
-	Wed, 16 Dec 2026 11:24:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nD0rz8Iv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797420256;
-	b=jTHe0CXuRB8ZO1dzSk1xLWS3gZXT7lTvShvbnpHg3bfnwVF0oV+wN5WwM2TLPATlCEI6
-	 RahW9TCx86pbiPs0OTZERk9NeaVwJSR9R6U4M/D0UG9C3TgT/Q5+cg1KtdjBXgXjxZSyh
-	 9OUcsLqsdWqi1wF5zUbMSo7eW2R1DaqOLq1et8gDH1qOs1t8r2zB5yaRbGzBTiYZQSwU4
-	 QYhquoV/mObsOWxqCpRyXKyqgdEZ84ZR2XGp++QRy4lQSyPtuEATbD/SdZCrjPQ/CsdGQ
-	 /X5lwRmVZin9juR2PpQ/804YvqpZbdHPEuR/hmsB/lVFfsid6D3usWWa0D+qbx6mz3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420256;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SMBMRFBodmw9x5wpDwB0R0F2RZt4315S2L7CnjoiVs4=;
-	b=IsJgI2C9EZhSg0e8XiXeqTF4E2G5tWkEPBjKsWpgm/gI4GW3h6m+VTE4gOcvS6MajGDY
-	 dGGWbvTQM1Tgbkc1LHZF4MGEuFY73rjtSM4o3O5Y1paq/TGDRF1pwtCGBwfaBiZbZSKw4
-	 VUYF14bpE3JUmLS//7OWvNd5+6nqZ6Wfb3rkmBpqFzHFwpzcgdAv7LRPx4U3Wr48dPBIB
-	 lXeLQSufUThDj95bQZ35zZKtkV3br8UGZCEf0QCAhk7szABcSTem4s9NN2O00B0KXm2OL
-	 WKZkLWFCvXhH6VNbn/+Qz/EdLC3I22sX5zY8E2MoJeyWcO4RLZDqe4kjkgEps9Btt8Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797420303;
+	b=txTUIwFyVDQ0PPGDGJfSfZreDnnFWDptBHo+elPRv9NkbgmWz7L0z8Y4hhvMmZtk9AmT
+	 OCQ3R6kf81EBK7ZIg0Q8Nx7H8DIaXRn6QAUT5kY2RYklvs6lz5d4sibefmvJifHuZ14AW
+	 VR/RRWG5TKu51PgSwo1y3DANAPDSEtlstHKhp182t234cc8AMtkGPdKewHG4wFr3R+H+g
+	 YmSQg9cZvROBWmlUPdmPhiGKEYAvfdKiyOFoufzmOCzFdCrviUhxgt/CtVoDcGF/iOcwr
+	 ZIPV2UqKHuRiN54PA2iOuNrHj+BhMJMX3ZirpDUqDFo/JfMsuoG9ZAfxmYBCNRqo3lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420303;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=kVGUMxom/N9IxGhADeqve2D3qiOQthY/s6br+cqwGW0=;
+	b=jfuM+/610uUI5YPkCAspqVvJXjgxquSm2cn/UBF7mWXPNCc2IUv3hQou+qJ09sUKwToP
+	 nLa1LzpbwDlukkYvfi+llBIilhbgltrzosT0juTnaGfHxgDvlZ40+z+/cUrrDcwq7fZBU
+	 M0N13S+7t4+IfMfZJ1Lg1y8j3DFvZ9OpzDq0aJisvT3JSIDl9gbIkVyNu9uK730MFf55c
+	 kVxLAQJO6yu0OfAQ+PRnNOXmBZpC5Kmx20mRLYOmgCSDCbKnyzwpdfVSoa8xL7lMVmflH
+	 +0DW+/PBrNs+EoS2cMlR7FrcACKgHoSZYqo+bF7MpYr4t5HYOJEHwtn6JKOA3kiBcPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="fR0RSi/R";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MeuWM3gs;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C4E271F01565;
-	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420256;
-	bh=SMBMRFBodmw9x5wpDwB0R0F2RZt4315S2L7CnjoiVs4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nD0rz8IvVBviL8960+GGnfoej+ETEBtkzwOzAZ2bBd13tfxKzC3+Z3ss7T4qtR9kG
-	 fQAi4KOjcmvqSB1vfEuBuSIPh1wp+nYc2ERryRUfX18TS16bMHA7AgXEZDnjvweZyh
-	 SWI5J4QE2v5vZFjvA8SYm4lS/u2KNgJfwnoOVatsS+qyBjj6yR4+zMf0hASvBth6Zq
-	 dLX7kodl50k2zsSiGX0jJIDBEUifqUPzct9665c5sm/mEOhmxAIKTD1N643ak9ELQX
-	 cfITf5tXY7wFX9IypTqTyKan3nnu4Lw0J52ljyxJvPY/a7FIAXpuyHKQ3xx532mXyt
-	 qXjdCkw4P5+LA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4ACC654653;
-	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
-From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Wed, 16 Dec 2026 12:23:47 +0100
-Subject: [PATCH v2 2/7] arm64: dts: qcom: Split IdeaCentre Mini into a
- common DTSI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EAA606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EAA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fR0RSi/R;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MeuWM3gs
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGB01RH019702
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:25:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=kVGUMxom/N9IxGhADeqve2D3
+	qiOQthY/s6br+cqwGW0=; b=fR0RSi/RUIB+omktOQkRUxNRU5Q8e81lBJsXt06J
+	JuxRMXkhvSnl1q57A5+SWFNy3AS/KuP8+8rjePnvnwQEwP/dmI90qtcDQHcf6RXz
+	775BEZq2wViSjEL7LtwnfV4k/PTVHI5uPjmKh4b1uaQHswfmrV/CfacRfviwAMAK
+	wDH1KgQP2DatM7BFPm9UDzzRFgZAWebGy0rUHkoMTIyV7ESW4fCbmIDZQWRP1Apz
+	rk+kph8PjnEsYgZdkcshqQYwaa8b6GF9Fio362C9MASmKkLzaNdMZaYBxBxu/5rc
+	yeq/USdP1tP+jpZ8LnnZgZf5J/XkFgIGLJFWeKEbJOxqTA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscsr3s1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:25:02 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55eaf4e4f92so3149011cf.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:25:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797420301; x=1798025101; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kVGUMxom/N9IxGhADeqve2D3qiOQthY/s6br+cqwGW0=;
+        b=MeuWM3gsG7FM769D43W5kQpiKRhWRnjFpV7+3kMQ/k+HKY2+B7/Z+Mm8uSR+eebMYe
+         9sxjVfoHYN4f3uNu+iZOQ9URZEWThO0DHnhwEyZ82usclto9xt96Aws3O1KE0IEBz11J
+         SVKueMEkiHw0QPauyzE/G9Jn+8uJg3Qip7WnKipKk14k8zohBXOINaE0iezym+zzwLSL
+         LjYrf7XjvNpQas/Q0rBtyzxyZ/AAh0bzHVyBlnhDUO8omi4BTb8CuQTzI8hRlbI3Wdt3
+         fyR6Reg9jy/LSVhopL0cazGY55ecB1zyzv0CmGuBdiNSrOk406IfVpi3LY3fg9Yi6XZJ
+         XFqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797420301; x=1798025101;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kVGUMxom/N9IxGhADeqve2D3qiOQthY/s6br+cqwGW0=;
+        b=b7iXPNoBSUnmZwltn/WGYWhzM5/Z6Wp9l+n1d5QqVIPDoFRiqUrgR6xXrxwZj8YN/D
+         l0uUPTyhQ1yHpBQrMzdWKmqVo0GXg2iw2NxVX5knuAXWRW541EwKoWDUQuywPi6XDuUe
+         KsiQQlW20sT48teObPNzCbmQZzlQ3iGs/4mHf28Rs9E6BcvMQPlH5J6d9vtqZdcAcKU3
+         v3zKv53fqYLh8yL1uhplepjSdVL4PH4R/5JIA7Hxj0ah9gbHsgWm9oyWx/Yf0woO3CxD
+         zqY4jdcGGTwewF4KiZlAe6l3v1oRQwiD3Ww6YwltT/eq2NZKBd4HL9spQE58LCqCUcw3
+         FPgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDn6xZffSW0Ft0dr2vWh8ylOvCOB8fPVqDt5izmKX5mguJSSVhb1Ma8qSpLM7jg1CqUJUmI3XgxCr5@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrV1XG/mJfZ0hSDLFH+e/r0tDNojdG5PYsY9O9u4wXOqVZefG8
+	M5X5G71sFFvI1g5g2B4KVk9s6TKl/F1QUxCRfiRAkxV4G+yhoie0yJrNcaRdjc00blZqqPMqBud
+	ZSeVoILApNdHvIometaz2lAAZlwdOQsfLY6vIFN64HWGiiTLL4L0h0G6hdrNiNwxK
+X-Gm-Gg: AZFdTZfTv2GqEKmB95UB24zNN+sG9ZJzU7WUsbtCdA63ltRtCiHc+y4js93kHzx8i+T
+	hvLBGcRkqFYTG49O2rU84H6uvRHqVgkErJC2H+Oxl4U2ZZBYjH8c64/bN/HE0weQSH6axOOiZRe
+	0txo5j4gZAzay0Jc3hik3OwFfSrud2HsmVNlmP6N9QJke4/KsvTI/OIKY1mPxbJX7CjcaLa+HcP
+	EDckrrauJ7vnj0IWdEYMZAAg4zyMLYNzmZS7Iv43Fs7aQoh0Yia/MDRysXFLj7xeHZmoXSrPe/z
+	v5oM6rMBFZCDoTQ12GuJaHaom+hmYuqW5FNNVpeZp9N41K7HoimbEsahm1aTaYzOvUP0/2kWYAj
+	+28D7TzusYDKtRXT6z8biXlY9IvzHl7WXtP4I/93zC7PLTPTtwN4Q4hECmYC4TgPauFV1txnyqf
+	6ZCKQphDzcrl9xDYR6nthXevnde3sgjovvCcPISB+EmAM27VR7xHwJg7mc9bqxQ1oWxvQFniLc
+X-Received: by 2002:a05:622a:17cb:b0:535:70b4:3f83 with SMTP id d75a77b69052e-5603dd1d417mr35828931cf.73.1797420300619;
+        Wed, 16 Dec 2026 03:25:00 -0800 (PST)
+X-Received: by 2002:a05:622a:17cb:b0:535:70b4:3f83 with SMTP id d75a77b69052e-5603dd1d417mr35828511cf.73.1797420299936;
+        Wed, 16 Dec 2026 03:24:59 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9df374c7esm5795991fa.38.2026.12.16.03.24.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:24:58 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:24:55 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Luca Weiss <luca.weiss@fairphone.com>, linux-arm-msm@vger.kernel.org,
+        iommu@lists.linux.dev, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 06/12] iommu: qcom_iommu: support non-TZ-managed instances
+Message-ID: <zxkhd3uytuswubndlqs6racplzss42ri22schi43moeyhi5y74@mlgaoepn54sl>
+References: <20260809-msm8974-iommu-upstream-v1-0-87f5cd492560@oss.qualcomm.com>
+ <20260809-msm8974-iommu-upstream-v1-6-87f5cd492560@oss.qualcomm.com>
+ <08bc7c0c-4e15-4e76-8ed0-34dbee36a6ce@oss.qualcomm.com>
+ <a2fy6smhao73nr4od6wo443622ym5exlj6qp4nb6wdfzgx7nkb@35a3nyftkhur>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,1385 +130,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-2-83980f537640@oldschoolsolutions.biz>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=29325;
- i=jens.glathe@oldschoolsolutions.biz; s=20240919;
- h=from:subject:message-id;
- bh=6jWY0xgBgBI1bZYTWJxDKFID9rcTU8a68VjlA26iXLU=;
- b=v6k3TWqV4rZB+UWv+1XyG6L0kaISzcyayNAk+reJjd8ukXi4iKIpzzUHyAGy+Qsl+4ezASjtM
- H5irbGdHXnkCos8ucRlucZ500SNhJyz43Tbwve8G3fkVJ8j8x8oX2xn
-X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
- pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
-X-Endpoint-Received: by B4 Relay for
- jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
-X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Reply-To: jens.glathe@oldschoolsolutions.biz
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a2fy6smhao73nr4od6wo443622ym5exlj6qp4nb6wdfzgx7nkb@35a3nyftkhur>
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b22750e cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=WnQ_bxl267RmYzO9YWkA:9
+ a=CjuIK1q_8ugA:10 a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-GUID: kvCQvvKzxCrcxatQ48OTPpD4KVM5jzeL
+X-Proofpoint-ORIG-GUID: kvCQvvKzxCrcxatQ48OTPpD4KVM5jzeL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX9pbusEpdwrbj
+ UgL8O6xIdQfijLJ+bfbAtXaFNUkxIcdEQH/VKzJ/qy+S/xnC1CmWG42IVDxVph6voY+EiSwLw1l
+ pMBsk5xtx1nwQ0wNxiWfUGffHQabguH6pIADD/Y4R9JhYjN0sFGM4mWhkEdeb3K576NA2aqG0+4
+ wCPI5dPoQ8aPmkaXRMU3Zm0HLY2Aa4+57niryCFXWIYWbCQAmuDQGEv6zZ3lJzb5kDArA17B+m5
+ /ZFiMvBkFCiz2dryr5/BpMUDOG4n9klGX2kmJKUcBxY3Bs0iffBD4Pbhm5swAGLLxp6Uyrz9DXo
+ WjPoEXwnLVvm7QOMdKE0UrogVfa4+cePviAMVOMAlLtg2GHX42aoIPPGHVBQ0vdZkDVunaublxi
+ PEzn5g0xSUiWzEDUdHr03HecPV6LZYLPcSQACfc83zJIViimzhc3kHALO1nw9hU4S5fd3xmUO7i
+ Q+3d1vUKsC6xv/oZNGA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX47RBQpITg1rp
+ 6okkChDz9VK93f/ZP8LzfApGcbnR/vhLOjGo4E7tS8VMUXuZyZFDi0SrKA0rAWpu2VjZHxrpnq6
+ V0jWj6TeCaublg0FQrKj4YTHtg4nkxE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+On Tue, Sep 08, 2026 at 04:27:52PM +0300, Dmitry Baryshkov wrote:
+> On Mon, Aug 17, 2026 at 01:40:43PM +0200, Konrad Dybcio wrote:
+> > On 8/9/26 10:15 PM, Dmitry Baryshkov wrote:
+> > > The GPU on MSM8974 has never been usable upstream because its IOMMU
+> > > cannot be driven: unlike the MSM8916-style instances this driver
+> > > supports, where the secure world owns the SMMU global register space
+> > > and the OS programs just the context banks after a restore_sec_cfg SCM
+> > > call, the MSM8974 GPU IOMMU is not managed by TZ at all. Nobody sets
+> > > up its stream mapping, so attaching a domain leaves every transaction
+> > > unmatched and the GPU faults on its first memory access. Verified on
+> > > the APQ8074 dragonboard: restore_sec_cfg is only accepted for the
+> > > secured instances, while the GPU instance exposes its ID registers to
+> > > the OS (IDR0 0x78034404 / IDR1 0x10000003).
+> > > 
+> > > Add a non-secure programming mode, derived from the downstream
+> > > msm_iommu-v1.c driver. When qcom,iommu-secure-id is absent, reset and
+> > > program the global space at runtime resume instead of calling into TZ:
+> > > clear sACR/sCR2 and the global fault state, invalidate the TLB and all
+> > > SMRs, install the per-instance stream mapping (SMR/S2CR/CBAR, with the
+> > > downstream MEMATTR/NSCFG/VMID/IRPTNDX values) and enable the SMMU with
+> > > fault reporting enabled and stalling disabled (sCR0.STALLD, matching
+> > > the downstream terminate model). The stream ID map is per-instance
+> > > configuration data since it is not discoverable from the hardware; the
+> > > SMR index allocation keeps ASID == context bank index, which this
+> > > hardware requires (downstream msm-3.10 commit 4d92ea10aac3 ("iommu:
+> > > msm: Use CB index as ASID")). Also set CB_ACTLR to redirect cacheable
+> > > requests to the L2 slave port, as the downstream driver does for every
+> > > context on this IP generation - on MSM8916 TZ owns CB_ACTLR, so the
+> > > driver never needed to touch it before.
+> > 
+> > At this point, would it make more sense to retrofit this atop
+> > arm-smmu-qcom.c given all of the differences vs 8916?
+> 
+> I'll take a look.
 
-The IdeaCentre Mini 01Q8X10 chassis is shared by Hamoa (X1E80100) and
-Purwa (X1P42100) SKUs. Move the board description into
-x1-lenovo-ideacentre-mini-01q8x10.dtsi and leave
-hamoa-lenovo-ideacentre-mini-01q8x10.dts as a thin wrapper that includes
-the SoC DTSI and the common board file.
-
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- .../qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts  | 1262 +-------------------
- ....dts => x1-lenovo-ideacentre-mini-01q8x10.dtsi} |   29 -
- 2 files changed, 41 insertions(+), 1250 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts b/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts
-dissimilarity index 97%
-index 75ce8b0c94d2a..0fa0916c6f9e9 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts
-+++ b/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts
-@@ -1,1221 +1,41 @@
--// SPDX-License-Identifier: BSD-3-Clause
--/*
-- * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-- */
--
--/dts-v1/;
--
--#include <dt-bindings/gpio/gpio.h>
--#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
--
--#include "hamoa.dtsi"
--#include "hamoa-pmics.dtsi"
--
--/ {
--	model = "Lenovo IdeaCentre Mini 01Q8X10";
--	compatible = "lenovo,ideacentre-mini-01q8x10", "qcom,x1e80100";
--	chassis-type = "desktop";
--
--	aliases {
--		serial0 = &uart14;
--	};
--
--	wcd938x: audio-codec {
--		compatible = "qcom,wcd9385-codec";
--
--		pinctrl-0 = <&wcd_default>;
--		pinctrl-names = "default";
--
--		qcom,micbias1-microvolt = <1800000>;
--		qcom,micbias2-microvolt = <1800000>;
--		qcom,micbias3-microvolt = <1800000>;
--		qcom,micbias4-microvolt = <1800000>;
--		qcom,mbhc-buttons-vthreshold-microvolt = <75000 150000 237000 500000 500000 500000 500000 500000>;
--		qcom,mbhc-headset-vthreshold-microvolt = <1700000>;
--		qcom,mbhc-headphone-vthreshold-microvolt = <50000>;
--		qcom,rx-device = <&wcd_rx>;
--		qcom,tx-device = <&wcd_tx>;
--
--		reset-gpios = <&tlmm 191 GPIO_ACTIVE_LOW>;
--		mux-controls = <&us_euro_mux_ctrl>;
--
--		vdd-buck-supply = <&vreg_l15b>;
--		vdd-rxtx-supply = <&vreg_l15b>;
--		vdd-io-supply = <&vreg_l15b>;
--		vdd-mic-bias-supply = <&vreg_bob1>;
--
--		#sound-dai-cells = <1>;
--	};
--
--	dp-connector {
--		compatible = "dp-connector";
--		type = "full-size";
--
--		pinctrl-0 = <&usb1_dp_hot_plug_detect>;
--		pinctrl-names = "default";
--
--		port {
--			dp_port_in: endpoint {
--				remote-endpoint = <&usb_1_ss1_qmpphy_out_dp>;
--			};
--		};
--	};
--
--	hdmi-bridge {
--		compatible = "parade,ps185hdm";
--
--		pinctrl-0 = <&usb2_dp_hot_plug_detect>;
--		pinctrl-names = "default";
--
--		ports {
--			#address-cells = <1>;
--			#size-cells = <0>;
--
--			port@0 {
--				reg = <0>;
--
--				hdmi_bridge_in: endpoint {
--					remote-endpoint = <&usb_1_ss2_qmpphy_out_dp>;
--				};
--			};
--
--			port@1 {
--				reg = <1>;
--
--				hdmi_bridge_out: endpoint {
--					remote-endpoint = <&hdmi_con>;
--				};
--			};
--		};
--	};
--
--	hdmi-connector {
--		compatible = "hdmi-connector";
--		type = "a";
--
--		port {
--			hdmi_con: endpoint {
--				remote-endpoint = <&hdmi_bridge_out>;
--			};
--		};
--	};
--
--	us_euro_mux_ctrl: mux-controller {
--		compatible = "gpio-mux";
--		pinctrl-0 = <&us_euro_hs_sel>;
--		pinctrl-names = "default";
--		mux-supply = <&vreg_l16b>;
--		#mux-control-cells = <0>;
--		mux-gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>;
--	};
--
--	pmic-glink {
--		compatible = "qcom,x1e80100-pmic-glink",
--			     "qcom,sm8550-pmic-glink",
--			     "qcom,pmic-glink";
--		orientation-gpios = <&tlmm 121 GPIO_ACTIVE_HIGH>;
--
--		#address-cells = <1>;
--		#size-cells = <0>;
--
--		connector@0 {
--			compatible = "usb-c-connector";
--			reg = <0>;
--			power-role = "dual";
--			data-role = "dual";
--
--			ports {
--				#address-cells = <1>;
--				#size-cells = <0>;
--
--				port@0 {
--					reg = <0>;
--
--					pmic_glink_port0_hs_in: endpoint {
--						remote-endpoint = <&usb_1_ss0_dwc3_hs>;
--					};
--				};
--
--				port@1 {
--					reg = <1>;
--
--					pmic_glink_port0_ss_in: endpoint {
--						remote-endpoint = <&usb0_retimer_out>;
--					};
--				};
--
--				port@2 {
--					reg = <2>;
--
--					pmic_glink_port0_sbu_in: endpoint {
--						remote-endpoint = <&usb0_retimer_sbu_out>;
--					};
--				};
--			};
--		};
--	};
--
--	vreg_nvme1_3p3: regulator-nvme1-3p3 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "VREG_NVME1_3P3";
--		regulator-min-microvolt = <3300000>;
--		regulator-max-microvolt = <3300000>;
--
--		gpio = <&tlmm 18 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&nvme_reg_en>;
--		pinctrl-names = "default";
--
--		regulator-boot-on;
--	};
--
--	vreg_nvme2_3p3: regulator-nvme2-3p3 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "VREG_NVME2_3P3";
--		regulator-min-microvolt = <3300000>;
--		regulator-max-microvolt = <3300000>;
--
--		gpio = <&tlmm 18 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&nvme_reg_en>;
--		pinctrl-names = "default";
--
--		regulator-boot-on;
--	};
--
--	vreg_v0p9: regulator-v0p9 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "V0P9";
--		regulator-min-microvolt = <906000>;
--		regulator-max-microvolt = <906000>;
--
--		gpio = <&pmc8380_5_gpios 8 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&usb0_pwr_1p15_reg_en>;
--		pinctrl-names = "default";
--
--		regulator-boot-on;
--	};
--
--	vreg_vdd1v8: regulator-vdd1v8 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "VDD1V8";
--		regulator-min-microvolt = <1800000>;
--		regulator-max-microvolt = <1800000>;
--
--		vin-supply = <&vreg_l15b>;
--
--		gpio = <&pm8550ve_9_gpios 8 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&usb0_1p8_reg_en>;
--		pinctrl-names = "default";
--
--		regulator-boot-on;
--	};
--
--	vreg_vdd33_rtmr: regulator-vdd33-rtmr {
--		compatible = "regulator-fixed";
--
--		regulator-name = "VDD33_RTMR";
--		regulator-min-microvolt = <3300000>;
--		regulator-max-microvolt = <3300000>;
--
--		gpio = <&pm8550_gpios 11 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&usb0_3p3_reg_en>;
--		pinctrl-names = "default";
--
--		regulator-boot-on;
--	};
--
--	vreg_wcn_0p95: regulator-wcn-0p95 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "VREG_WCN_0P95";
--		regulator-min-microvolt = <950000>;
--		regulator-max-microvolt = <950000>;
--
--		vin-supply = <&vreg_wifi_3v3>;
--	};
--
--	vreg_wifi_3v3: regulator-wcn-3p3 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "WIFI_3V3";
--		regulator-min-microvolt = <3300000>;
--		regulator-max-microvolt = <3300000>;
--
--		gpio = <&tlmm 214 GPIO_ACTIVE_HIGH>;
--		enable-active-high;
--
--		pinctrl-0 = <&wcn_sw_en>;
--		pinctrl-names = "default";
--	};
--
--	vreg_wifi_1v8: regulator-wifi-1v8 {
--		compatible = "regulator-fixed";
--
--		regulator-name = "WIFI_1V8";
--		regulator-min-microvolt = <1800000>;
--		regulator-max-microvolt = <1800000>;
--
--		vin-supply = <&vreg_l15b>;
--	};
--
--	reserved-memory {
--		linux,cma {
--			compatible = "shared-dma-pool";
--			size = <0x0 0x8000000>;
--			reusable;
--			linux,cma-default;
--		};
--	};
--
--	sound {
--		compatible = "qcom,x1e80100-sndcard";
--		model = "X1E80100-LENOVO-IdeaCentre-Mini";
--		audio-routing = "IN1_HPHL", "HPHL_OUT",
--				"IN2_HPHR", "HPHR_OUT",
--				"AMIC2", "MIC BIAS2",
--				"TX SWR_INPUT1", "ADC2_OUTPUT";
--
--		wcd-playback-dai-link {
--			link-name = "WCD Playback";
--
--			cpu {
--				sound-dai = <&q6apmbedai RX_CODEC_DMA_RX_0>;
--			};
--
--			codec {
--				sound-dai = <&wcd938x 0>, <&swr1 0>, <&lpass_rxmacro 0>;
--			};
--
--			platform {
--				sound-dai = <&q6apm>;
--			};
--		};
--
--		wcd-capture-dai-link {
--			link-name = "WCD Capture";
--
--			cpu {
--				sound-dai = <&q6apmbedai TX_CODEC_DMA_TX_3>;
--			};
--
--			codec {
--				sound-dai = <&wcd938x 1>, <&swr2 1>, <&lpass_txmacro 0>;
--			};
--
--			platform {
--				sound-dai = <&q6apm>;
--			};
--		};
--
--		displayport-0-dai-link {
--			link-name = "DisplayPort0 Playback";
--
--			codec {
--				sound-dai = <&mdss_dp0>;
--			};
--
--			cpu {
--				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_0>;
--			};
--
--			platform {
--				sound-dai = <&q6apm>;
--			};
--		};
--
--		displayport-1-dai-link {
--			link-name = "DisplayPort1 Playback";
--
--			codec {
--				sound-dai = <&mdss_dp1>;
--			};
--
--			cpu {
--				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_1>;
--			};
--
--			platform {
--				sound-dai = <&q6apm>;
--			};
--		};
--
--		displayport-2-dai-link {
--			link-name = "DisplayPort2 Playback";
--
--			codec {
--				sound-dai = <&mdss_dp2>;
--			};
--
--			cpu {
--				sound-dai = <&q6apmbedai DISPLAY_PORT_RX_2>;
--			};
--
--			platform {
--				sound-dai = <&q6apm>;
--			};
--		};
--	};
--
--	wcn7850-pmu {
--		compatible = "qcom,wcn7850-pmu";
--
--		vdd-supply = <&vreg_wcn_0p95>;
--		vddio-supply = <&vreg_l15b>;
--		vddaon-supply = <&vreg_wcn_0p95>;
--		vdddig-supply = <&vreg_wcn_0p95>;
--		vddrfa1p2-supply = <&vreg_wifi_1v8>;
--		vddrfa1p8-supply = <&vreg_wifi_1v8>;
--
--		wlan-enable-gpios = <&tlmm 117 GPIO_ACTIVE_HIGH>;
--		bt-enable-gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
--
--		pinctrl-0 = <&wcn_wlan_bt_en>;
--		pinctrl-names = "default";
--
--		regulators {
--			vreg_pmu_rfa_cmn: ldo0 {
--				regulator-name = "vreg_pmu_rfa_cmn";
--			};
--
--			vreg_pmu_aon_0p59: ldo1 {
--				regulator-name = "vreg_pmu_aon_0p59";
--			};
--
--			vreg_pmu_wlcx_0p8: ldo2 {
--				regulator-name = "vreg_pmu_wlcx_0p8";
--			};
--
--			vreg_pmu_wlmx_0p85: ldo3 {
--				regulator-name = "vreg_pmu_wlmx_0p85";
--			};
--
--			vreg_pmu_btcmx_0p85: ldo4 {
--				regulator-name = "vreg_pmu_btcmx_0p85";
--			};
--
--			vreg_pmu_rfa_0p8: ldo5 {
--				regulator-name = "vreg_pmu_rfa_0p8";
--			};
--
--			vreg_pmu_rfa_1p2: ldo6 {
--				regulator-name = "vreg_pmu_rfa_1p2";
--			};
--
--			vreg_pmu_rfa_1p8: ldo7 {
--				regulator-name = "vreg_pmu_rfa_1p8";
--			};
--
--			vreg_pmu_pcie_0p9: ldo8 {
--				regulator-name = "vreg_pmu_pcie_0p9";
--			};
--
--			vreg_pmu_pcie_1p8: ldo9 {
--				regulator-name = "vreg_pmu_pcie_1p8";
--			};
--		};
--	};
--};
--
--&apps_rsc {
--	regulators-0 {
--		compatible = "qcom,pm8550-rpmh-regulators";
--		qcom,pmic-id = "b";
--
--		vreg_bob1: bob1 {
--			regulator-name = "vreg_bob1";
--			regulator-min-microvolt = <3008000>;
--			regulator-max-microvolt = <3960000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l2b: ldo2 {
--			regulator-name = "VREG_L2B";
--			regulator-min-microvolt = <3072000>;
--			regulator-max-microvolt = <3072000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l4b: ldo4 {
--			regulator-name = "VREG_L4B";
--			regulator-min-microvolt = <1800000>;
--			regulator-max-microvolt = <1800000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l13b: ldo13 {
--			regulator-name = "VREG_L13B";
--			regulator-min-microvolt = <3072000>;
--			regulator-max-microvolt = <3072000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l15b: ldo15 {
--			regulator-name = "VREG_L15B";
--			regulator-min-microvolt = <1800000>;
--			regulator-max-microvolt = <1800000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--			regulator-always-on;
--		};
--
--		vreg_l16b: ldo16 {
--			regulator-name = "VREG_L16B";
--			regulator-min-microvolt = <2504000>;
--			regulator-max-microvolt = <2504000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--	};
--
--	regulators-1 {
--		compatible = "qcom,pm8550ve-rpmh-regulators";
--		qcom,pmic-id = "c";
--
--		vreg_l3c: ldo3 {
--			regulator-name = "VREG_L3C";
--			regulator-min-microvolt = <912000>;
--			regulator-max-microvolt = <912000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
--
--	regulators-2 {
--		compatible = "qcom,pmc8380-rpmh-regulators";
--		qcom,pmic-id = "d";
--
--		vreg_l1d: ldo1 {
--			regulator-name = "VREG_L1D";
--			regulator-min-microvolt = <880000>;
--			regulator-max-microvolt = <920000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l2d: ldo2 {
--			regulator-name = "VREG_L2D";
--			regulator-min-microvolt = <912000>;
--			regulator-max-microvolt = <912000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l3d: ldo3 {
--			regulator-name = "VREG_L3D";
--			regulator-min-microvolt = <1800000>;
--			regulator-max-microvolt = <1800000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
--
--	regulators-3 {
--		compatible = "qcom,pmc8380-rpmh-regulators";
--		qcom,pmic-id = "e";
--
--		vreg_l2e: ldo2 {
--			regulator-name = "VREG_L2E";
--			regulator-min-microvolt = <880000>;
--			regulator-max-microvolt = <880000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l3e: ldo3 {
--			regulator-name = "VREG_L3E";
--			regulator-min-microvolt = <1200000>;
--			regulator-max-microvolt = <1200000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
--
--	regulators-4 {
--		compatible = "qcom,pm8550ve-rpmh-regulators";
--		qcom,pmic-id = "i";
--
--		vreg_l3i: ldo3 {
--			regulator-name = "VREG_L3I";
--			regulator-min-microvolt = <880000>;
--			regulator-max-microvolt = <920000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
--
--	regulators-5 {
--		compatible = "qcom,pm8550ve-rpmh-regulators";
--		qcom,pmic-id = "j";
--
--		vreg_l1j: ldo1 {
--			regulator-name = "VREG_L1J";
--			regulator-min-microvolt = <912000>;
--			regulator-max-microvolt = <912000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l2j: ldo2 {
--			regulator-name = "VREG_L2J";
--			regulator-min-microvolt = <1256000>;
--			regulator-max-microvolt = <1256000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l3j: ldo3 {
--			regulator-name = "VREG_L3J";
--			regulator-min-microvolt = <880000>;
--			regulator-max-microvolt = <880000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
--};
--
--&i2c3 {
--	clock-frequency = <400000>;
--
--	status = "okay";
--
--	typec-mux@8 {
--		compatible = "parade,ps8833", "parade,ps8830";
--		reg = <0x08>;
--
--		clocks = <&rpmhcc RPMH_RF_CLK3>;
--
--		vdd-supply = <&vreg_v0p9>;
--		vdd33-supply = <&vreg_vdd33_rtmr>;
--		vdd33-cap-supply = <&vreg_vdd33_rtmr>;
--		vddar-supply = <&vreg_v0p9>;
--		vddat-supply = <&vreg_v0p9>;
--		vddio-supply = <&vreg_vdd1v8>;
--
--		reset-gpios = <&pm8550_gpios 10 GPIO_ACTIVE_LOW>;
--
--		pinctrl-0 = <&usb0_reset_n>;
--		pinctrl-names = "default";
--
--		retimer-switch;
--		orientation-switch;
--
--		ports {
--			#address-cells = <1>;
--			#size-cells = <0>;
--
--			port@0 {
--				reg = <0>;
--
--				usb0_retimer_out: endpoint {
--					remote-endpoint = <&pmic_glink_port0_ss_in>;
--				};
--			};
--
--			port@1 {
--				reg = <1>;
--
--				usb0_retimer_in: endpoint {
--					remote-endpoint = <&usb_1_ss0_qmpphy_out>;
--				};
--			};
--
--			port@2 {
--				reg = <2>;
--
--				usb0_retimer_sbu_out: endpoint {
--					remote-endpoint = <&pmic_glink_port0_sbu_in>;
--				};
--			};
--		};
--	};
--};
--
--&i2c5 {
--	clock-frequency = <400000>;
--
--	status = "okay";
--
--	eusb3_repeater: redriver@47 {
--		compatible = "nxp,ptn3222";
--		reg = <0x47>;
--		#phy-cells = <0>;
--
--		vdd3v3-supply = <&vreg_l13b>;
--		vdd1v8-supply = <&vreg_l4b>;
--
--		reset-gpios = <&tlmm 6 GPIO_ACTIVE_LOW>;
--
--		pinctrl-0 = <&eusb3_reset_n>;
--		pinctrl-names = "default";
--	};
--
--	eusb6_repeater: redriver@4f {
--		compatible = "nxp,ptn3222";
--		reg = <0x4f>;
--		#phy-cells = <0>;
--
--		vdd3v3-supply = <&vreg_l13b>;
--		vdd1v8-supply = <&vreg_l4b>;
--
--		reset-gpios = <&tlmm 184 GPIO_ACTIVE_LOW>;
--
--		pinctrl-0 = <&eusb6_reset_n>;
--		pinctrl-names = "default";
--	};
--};
--
--&iris {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcvss8380.mbn";
--
--	status = "okay";
--};
--
--&gpu {
--	status = "okay";
--};
--
--&gpu_zap_shader {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcdxkmsuc8380.mbn";
--};
--
--&mdss {
--	status = "okay";
--};
--
--&mdss_dp0 {
--	status = "okay";
--};
--
--&mdss_dp0_out {
--	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
--};
--
--&mdss_dp1 {
--	status = "okay";
--};
--
--&mdss_dp1_out {
--	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
--};
--
--&mdss_dp2 {
--	status = "okay";
--};
--
--&mdss_dp2_out {
--	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
--};
--
--&pcie3 {
--	pinctrl-0 = <&pcie3_default>;
--	pinctrl-names = "default";
--
--	vddpe-3v3-supply = <&vreg_nvme2_3p3>;
--
--	status = "okay";
--};
--
--&pcie3_phy {
--	vdda-phy-supply = <&vreg_l3c>;
--	vdda-pll-supply = <&vreg_l3e>;
--
--	status = "okay";
--};
--
--&pcie3_port0 {
--	reset-gpios = <&tlmm 143 GPIO_ACTIVE_LOW>;
--	wake-gpios = <&tlmm 145 GPIO_ACTIVE_LOW>;
--};
--
--&pcie4 {
--	pinctrl-0 = <&pcie4_default>;
--	pinctrl-names = "default";
--
--	status = "okay";
--};
--
--&pcie4_phy {
--	vdda-phy-supply = <&vreg_l3i>;
--	vdda-pll-supply = <&vreg_l3e>;
--
--	status = "okay";
--};
--
--&pcie4_port0 {
--	reset-gpios = <&tlmm 146 GPIO_ACTIVE_LOW>;
--	wake-gpios = <&tlmm 148 GPIO_ACTIVE_LOW>;
--
--	wifi@0 {
--		compatible = "pci17cb,1107";
--		reg = <0x10000 0x0 0x0 0x0 0x0>;
--
--		vddaon-supply = <&vreg_pmu_aon_0p59>;
--		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
--		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
--		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
--		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
--		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
--		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
--		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
--		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
--	};
--};
--
--&pcie5 {
--	pinctrl-0 = <&pcie5_default>;
--	pinctrl-names = "default";
--
--	status = "okay";
--};
--
--&pcie5_phy {
--	vdda-phy-supply = <&vreg_l3i>;
--	vdda-pll-supply = <&vreg_l3e>;
--
--	status = "okay";
--};
--
--&pcie5_port0 {
--	reset-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
--	wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
--};
--
--&pcie6a {
--	vddpe-3v3-supply = <&vreg_nvme1_3p3>;
--
--	pinctrl-0 = <&pcie6a_default>;
--	pinctrl-names = "default";
--
--	status = "okay";
--};
--
--&pcie6a_phy {
--	vdda-phy-supply = <&vreg_l1d>;
--	vdda-pll-supply = <&vreg_l2j>;
--
--	status = "okay";
--};
--
--&pcie6a_port0 {
--	reset-gpios = <&tlmm 152 GPIO_ACTIVE_LOW>;
--	wake-gpios = <&tlmm 154 GPIO_ACTIVE_LOW>;
--};
--
--&pmc8380_5_gpios {
--	usb0_pwr_1p15_reg_en: usb0-pwr-1p15-reg-en-state {
--		pins = "gpio8";
--		function = "normal";
--		power-source = <1>;
--		bias-disable;
--		input-disable;
--		output-enable;
--	};
--};
--
--&pm8550_gpios {
--	usb0_reset_n: usb0-reset-n-state {
--		pins = "gpio10";
--		function = "normal";
--		power-source = <1>;
--		bias-disable;
--		input-disable;
--		output-enable;
--	};
--
--	usb0_3p3_reg_en: usb0-3p3-reg-en-state {
--		pins = "gpio11";
--		function = "normal";
--		power-source = <1>;
--		bias-disable;
--		input-disable;
--		output-enable;
--	};
--};
--
--&pm8550ve_9_gpios {
--	usb0_1p8_reg_en: usb0-1p8-reg-en-state {
--		pins = "gpio8";
--		function = "normal";
--		power-source = <1>;
--		bias-disable;
--		input-disable;
--		output-enable;
--	};
--};
--
--&qupv3_0 {
--	status = "okay";
--};
--
--&qupv3_1 {
--	status = "okay";
--};
--
--&qupv3_2 {
--	status = "okay";
--};
--
--&remoteproc_adsp {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcadsp8380.mbn",
--			"qcom/x1e80100/LENOVO/91B6/adsp_dtbs.elf";
--
--	status = "okay";
--};
--
--&remoteproc_cdsp {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qccdsp8380.mbn",
--			"qcom/x1e80100/LENOVO/91B6/cdsp_dtbs.elf";
--
--	status = "okay";
--};
--
--&smb2360_0 {
--	status = "okay";
--};
--
--&smb2360_0_eusb2_repeater {
--	vdd18-supply = <&vreg_l3d>;
--	vdd3-supply = <&vreg_l2b>;
--};
--
--&swr1 {
--	status = "okay";
--
--	/* WCD9385 RX */
--	wcd_rx: codec@0,4 {
--		compatible = "sdw20217010d00";
--		reg = <0 4>;
--		qcom,rx-port-mapping = <1 2 3 4 5>;
--	};
--};
--
--&swr2 {
--	status = "okay";
--
--	/* WCD9385 TX */
--	wcd_tx: codec@0,3 {
--		compatible = "sdw20217010d00";
--		reg = <0 3>;
--		qcom,tx-port-mapping = <2 2 3 4>;
--	};
--};
--
--&tcsr {
--	vdda-qrefrpt0-0p9-supply = <&vreg_l3c>;
--	vdda-qrefrpt1-0p9-supply = <&vreg_l3i>;
--	vdda-qrefrpt2-0p9-supply = <&vreg_l3i>;
--	vdda-qrefrpt3-0p9-supply = <&vreg_l3j>;
--	vdda-qrefrpt4-0p9-supply = <&vreg_l1d>;
--	vdda-qrefrx0-0p9-supply = <&vreg_l3c>;
--	vdda-qrefrx1-0p9-supply = <&vreg_l3i>;
--	vdda-qrefrx2-0p9-supply = <&vreg_l3i>;
--	vdda-qrefrx3-0p9-supply = <&vreg_l3j>;
--	vdda-qrefrx4-0p9-supply = <&vreg_l1d>;
--	vdda-qreftx0-0p9-supply = <&vreg_l3j>;
--	vdda-qreftx0-1p2-supply = <&vreg_l2j>;
--	vdda-qreftx1-0p9-supply = <&vreg_l3j>;
--	vdda-qreftx1-1p2-supply = <&vreg_l3e>;
--	vdda-refgen0-0p9-supply = <&vreg_l3i>;
--	vdda-refgen0-1p2-supply = <&vreg_l3e>;
--	vdda-refgen2-0p9-supply = <&vreg_l3j>;
--	vdda-refgen2-1p2-supply = <&vreg_l2j>;
--};
--
--&tlmm {
--	gpio-reserved-ranges = <44 4>,  /* SPI11 (TPM) */
--			       <76 4>,  /* SPI19 (TZ Protected) */
--			       <238 1>; /* UFS Reset */
--
--	eusb3_reset_n: eusb3-reset-n-state {
--		pins = "gpio6";
--		function = "gpio";
--		drive-strength = <2>;
--		bias-disable;
--		output-low;
--	};
--
--	nvme_reg_en: nvme-reg-en-state {
--		pins = "gpio18";
--		function = "gpio";
--		drive-strength = <2>;
--		bias-disable;
--	};
--
--	us_euro_hs_sel: us-euro-hs-sel-state {
--		pins = "gpio68";
--		function = "gpio";
--		bias-pull-down;
--		drive-strength = <2>;
--	};
--
--	wcn_wlan_bt_en: wcn-wlan-bt-en-state {
--		pins = "gpio116", "gpio117";
--		function = "gpio";
--		drive-strength = <2>;
--		bias-disable;
--	};
--
--	usb1_dp_hot_plug_detect: ub1-dp-hot-plug-detect-state {
--		pins = "gpio124";
--		function = "usb1_dp";
--		bias-disable;
--	};
--
--	usb2_dp_hot_plug_detect: usb2-dp-hot-plug-detect-state {
--		pins = "gpio126";
--		function = "usb2_dp";
--		bias-disable;
--	};
--
--	pcie3_default: pcie3-default-state {
--		clkreq-n-pins {
--			pins = "gpio144";
--			function = "pcie3_clk";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--
--		perst-n-pins {
--			pins = "gpio143";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-pull-down;
--		};
--
--		wake-n-pins {
--			pins = "gpio145";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--	};
--
--	pcie4_default: pcie4-default-state {
--		clkreq-n-pins {
--			pins = "gpio147";
--			function = "pcie4_clk";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--
--		perst-n-pins {
--			pins = "gpio146";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-disable;
--		};
--
--		wake-n-pins {
--			pins = "gpio148";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--	};
--
--	pcie5_default: pcie5-default-state {
--		clkreq-n-pins {
--			pins = "gpio150";
--			function = "pcie5_clk";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--
--		perst-n-pins {
--			pins = "gpio149";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-disable;
--		};
--
--		wake-n-pins {
--			pins = "gpio151";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--	};
--
--	pcie6a_default: pcie6a-default-state {
--		clkreq-n-pins {
--			pins = "gpio153";
--			function = "pcie6a_clk";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--
--		perst-n-pins {
--			pins = "gpio152";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-disable;
--		};
--
--		wake-n-pins {
--			pins = "gpio154";
--			function = "gpio";
--			drive-strength = <2>;
--			bias-pull-up;
--		};
--	};
--
--	eusb6_reset_n: eusb6-reset-n-state {
--		pins = "gpio184";
--		function = "gpio";
--		drive-strength = <2>;
--		bias-disable;
--		output-low;
--	};
--
--	wcd_default: wcd-reset-n-active-state {
--		pins = "gpio191";
--		function = "gpio";
--		drive-strength = <16>;
--		bias-disable;
--		output-low;
--	};
--
--	wcn_sw_en: wcn-sw-en-state {
--		pins = "gpio214";
--		function = "gpio";
--		drive-strength = <2>;
--		bias-disable;
--	};
--};
--
--&uart14 {
--	status = "okay";
--
--	bluetooth {
--		compatible = "qcom,wcn7850-bt";
--		max-speed = <3200000>;
--
--		vddaon-supply = <&vreg_pmu_aon_0p59>;
--		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
--		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
--		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
--		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
--		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
--		vddrfa1p8-supply = <&vreg_pmu_rfa_1p8>;
--	};
--};
--
--&usb_1_ss0 {
--	dr_mode = "host";
--
--	status = "okay";
--};
--
--&usb_1_ss0_dwc3_hs {
--	remote-endpoint = <&pmic_glink_port0_hs_in>;
--};
--
--&usb_1_ss0_hsphy {
--	vdd-supply = <&vreg_l3j>;
--	vdda12-supply = <&vreg_l2j>;
--
--	phys = <&smb2360_0_eusb2_repeater>;
--
--	status = "okay";
--};
--
--&usb_1_ss0_qmpphy {
--	vdda-phy-supply = <&vreg_l1j>;
--	vdda-pll-supply = <&vreg_l2j>;
--
--	status = "okay";
--};
--
--&usb_1_ss0_qmpphy_out {
--	remote-endpoint = <&usb0_retimer_in>;
--};
--
--&usb_1_ss1_qmpphy {
--	vdda-phy-supply = <&vreg_l2d>;
--	vdda-pll-supply = <&vreg_l2j>;
--
--	/delete-property/ mode-switch;
--	/delete-property/ orientation-switch;
--
--	status = "okay";
--
--	ports {
--		port@0 {
--			#address-cells = <1>;
--			#size-cells = <0>;
--
--			/delete-node/ endpoint;
--
--			usb_1_ss1_qmpphy_out_dp: endpoint@0 {
--				reg = <0>;
--
--				data-lanes = <3 2 1 0>;
--				remote-endpoint = <&dp_port_in>;
--			};
--		};
--	};
--};
--
--&usb_1_ss2_qmpphy {
--	vdda-phy-supply = <&vreg_l2d>;
--	vdda-pll-supply = <&vreg_l2j>;
--
--	/delete-property/ mode-switch;
--	/delete-property/ orientation-switch;
--
--	status = "okay";
--
--	ports {
--		port@0 {
--			#address-cells = <1>;
--			#size-cells = <0>;
--
--			/delete-node/ endpoint;
--
--			usb_1_ss2_qmpphy_out_dp: endpoint@0 {
--				reg = <0>;
--
--				data-lanes = <3 2 1 0>;
--				remote-endpoint = <&hdmi_bridge_in>;
--			};
--		};
--	};
--};
--
--&usb_mp {
--	status = "okay";
--};
--
--&usb_mp_hsphy0 {
--	vdd-supply = <&vreg_l2e>;
--	vdda12-supply = <&vreg_l3e>;
--
--	phys = <&eusb3_repeater>;
--
--	status = "okay";
--};
--
--&usb_mp_hsphy1 {
--	vdd-supply = <&vreg_l2e>;
--	vdda12-supply = <&vreg_l3e>;
--
--	phys = <&eusb6_repeater>;
--
--	status = "okay";
--};
--
--&usb_mp_qmpphy0 {
--	vdda-phy-supply = <&vreg_l3c>;
--	vdda-pll-supply = <&vreg_l3e>;
--
--	status = "okay";
--};
--
--&usb_mp_qmpphy1 {
--	vdda-phy-supply = <&vreg_l3c>;
--	vdda-pll-supply = <&vreg_l3e>;
--
--	status = "okay";
--};
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+
-+#include "hamoa.dtsi"
-+#include "x1-lenovo-ideacentre-mini-01q8x10.dtsi"
-+
-+/ {
-+	model = "Lenovo IdeaCentre Mini 01Q8X10 (Hamoa)";
-+	compatible = "lenovo,hamoa-ideacentre-mini-01q8x10",
-+		     "lenovo,ideacentre-mini-01q8x10",
-+		     "qcom,x1e80100";
-+};
-+
-+&iris {
-+	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcvss8380.mbn";
-+
-+	status = "okay";
-+};
-+
-+&gpu_zap_shader {
-+	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcdxkmsuc8380.mbn";
-+};
-+
-+&remoteproc_adsp {
-+	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcadsp8380.mbn",
-+			"qcom/x1e80100/LENOVO/91B6/adsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-+&remoteproc_cdsp {
-+	firmware-name = "qcom/x1e80100/LENOVO/91B6/qccdsp8380.mbn",
-+			"qcom/x1e80100/LENOVO/91B6/cdsp_dtbs.elf";
-+
-+	status = "okay";
-+};
-+
-diff --git a/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-similarity index 97%
-copy from arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts
-copy to arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index 75ce8b0c94d2a..1af97c5f86fd3 100644
---- a/arch/arm64/boot/dts/qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -3,17 +3,12 @@
-  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
- 
--/dts-v1/;
--
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- 
--#include "hamoa.dtsi"
- #include "hamoa-pmics.dtsi"
- 
- / {
--	model = "Lenovo IdeaCentre Mini 01Q8X10";
--	compatible = "lenovo,ideacentre-mini-01q8x10", "qcom,x1e80100";
- 	chassis-type = "desktop";
- 
- 	aliases {
-@@ -666,20 +661,10 @@ eusb6_repeater: redriver@4f {
- 	};
- };
- 
--&iris {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcvss8380.mbn";
--
--	status = "okay";
--};
--
- &gpu {
- 	status = "okay";
- };
- 
--&gpu_zap_shader {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcdxkmsuc8380.mbn";
--};
--
- &mdss {
- 	status = "okay";
- };
-@@ -857,20 +842,6 @@ &qupv3_2 {
- 	status = "okay";
- };
- 
--&remoteproc_adsp {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qcadsp8380.mbn",
--			"qcom/x1e80100/LENOVO/91B6/adsp_dtbs.elf";
--
--	status = "okay";
--};
--
--&remoteproc_cdsp {
--	firmware-name = "qcom/x1e80100/LENOVO/91B6/qccdsp8380.mbn",
--			"qcom/x1e80100/LENOVO/91B6/cdsp_dtbs.elf";
--
--	status = "okay";
--};
--
- &smb2360_0 {
- 	status = "okay";
- };
+I gave it a try. The GPU SMMU works with the arm-smmu driver. The only
+concern is the VFE IOMMU, which can be either OS-managed or TZ-managed
+depending on the firmware. But, I guess, if we ever get to that point,
+we can let the board select the "hardware" compat string.
 
 -- 
-2.53.0
-
-
+With best wishes
+Dmitry
