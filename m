@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420561;
-	b=2F+MqfIeH+bVlyPkJQuwAJkdv2COhaMeJIhr6zzSdYf4TMFdj1SnWkMBrQBxC91SbrBz
-	 ACaZM4mcXrO1VxJnpJ2AdOBV0e6sz4GcdfDjtpDDRrFwGvpLfB1gBZrGiBJ7L5IzeMkMz
-	 +Iaj9AmdmxwU8muPS5lmBXBTVu5j1ZE6+NrfW++/ZtsqcEPqSy8eLAr+z4EJZFC1b9Aed
-	 tFtPuFyyE6iiANAFUW+sF5y1pqVgrENYZKfLyvFt+tIJYL7hn/fS7amOElCSRRJvClIpL
-	 WSUDziPxfO5KfSTkwjIOEUuNS2Tat/FM5eMR4pI6pUOsr1PlaKQd8/juwhJfWqYcaqA==
+	t=1797420617;
+	b=yUaVHd3ApcEFds7d5CMjWJzMg2usAcfa5/x/EIeee+dmU9N42wVzgJHBjebujkWzEeR7
+	 UgixrYfmknRcnyfM6XdxvFkiPliQac3pkobSWhbeCKh5XoRv/DuY+Q2ePK2yVvLItwb8Z
+	 gS87bagK2hqGqZ1+mgcBQdYAMVbb3uk6n1Fxsg5jCOb3WPzABpmwX45oju2pItZoI9O+4
+	 oeoL5GI1l7CdRtL9zCTqTFR3NvZ6944gFPTMAmjlG3pvhUlRqVKR65ZHmix/2HB7zqEhI
+	 mHbYTylMT02vG5o/rwAuVMLjMixFFVDt6m/h6EXRvqzR8u2gZe9p7xm1EGLSrWw8GYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=d72S+n3rtacDY03/1n60fTj/w9K76JC7a6mAVB5Sbe8=;
-	b=EKsU+VpxgJZkwBQY2of8hQhdAwS1in9HcSWKh3XfEHglpvvTgAjGkPEKK6TMVexJwIvg
-	 SJLlkRBXNEMY9b+EnnldVLhYM9vioSKX69s2Grv7aA5Y/yj1TGavt1j2UuIzHKaDL1Rj6
-	 cri4eCL44S2MXG2wTLM+yk9BVDFPQUmxBQXG5kVQH6pS7hWXqVl1MmCQHMoESDJt74rMt
-	 64Jiz5FrQxjxy40ZpBDUoScRCscOtck+rU85KgXA1U1dDNIXLH+YsDC4XBAnPh0d8Ova/
-	 C4g/D/qaKoP84Ry3zvqZhxl/PSujkKLAyPAL8/Kg0SSJtsQ4PCU3zcR7yEa7KxfB4AA==
+	bh=MDtk78PX9pg0VYFIq2q4zHfUWpOgxw0s+/rjPSkTqUM=;
+	b=YF8Iq2XyBGwj5RDo9TZm69dsxiS+bNie6H6yYvyLYZh0Oy9+gpTyUfRgeeTYD/UbfdcI
+	 sa/FhRAEQG0jgtKKLSmpzXEvFGtTBkPRrWtyTxlVnR4BTIpR3k6VfvTvVArftpaxGf6tN
+	 e35K6K7DuHVYzLe1DP5+01FWV50hzEeuVtOHIxGavWUrHJ//MjIrxrlq4xLqwjU4FVLkZ
+	 IL7Vy/0J5MpkdJBR8bTZQbcE51Tun41r7NBE41eH0Kh3aRoFcXq10GU7DTOZFjmG6zO17
+	 1I4ZlKfEfEPNTEFWOs2FdUNvnRaiOg0fVTGRryh50Z0/JY0zzsr5JaKVjfItwyuEE6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcougqZK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqGwPCum;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273A2606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2AA606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcougqZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09DF1F01562;
-	Wed, 16 Dec 2026 11:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqGwPCum
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F471F00936;
+	Wed, 16 Dec 2026 11:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420561;
-	bh=d72S+n3rtacDY03/1n60fTj/w9K76JC7a6mAVB5Sbe8=;
+	s=k20260515; t=1797420616;
+	bh=MDtk78PX9pg0VYFIq2q4zHfUWpOgxw0s+/rjPSkTqUM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GcougqZKkyB/ZMRXGTdbGQDDXSRbLOZLbUSUvnA/Es0tfpKEoQnAbDhUYIrWTXTXs
-	 9r8XDhELKQ/mEmxoaxeSaRSZl5oFGTnlQ/Gmfu11AD4dTmvdVCY0URbQWZiy9Ok8AT
-	 +A+gbLq4UDbgbBGlplayMgCmlz2wdeUAECbdyVq6Kk5n6g+f5xgQQPo9jsF7ig01/g
-	 i0fSUaEzYqW8LjF0m1Mt/tgp5Z+GQW/6YjQvCtbBYj0LpV/BPJuJ/LHqKA2ROuGj/K
-	 bMfHrYceDMBg2Mp3YA7XzEvL0pBm0NCsR8INk5oJrttVIsaXsyOfw7P6pdASFWMDCi
-	 CealH6/vMs1Zg==
-Message-ID: <sashiko-outbox-272894@kernel.org>
+	b=fqGwPCum90mNsfHRfRAcRX9jDWBnkEC3rto2NqcPM8VlacPdVBPkwbkghNvkZFvBh
+	 efm2tV8Hr4kxQkuYZlWDeslNLPkdInUsNmSmi03s1hHjKUoKHrRSaKZLbnC3+ACAFF
+	 Ut6b1qokxJ8FfyLqH0wRJvvrXNVdKV+fSF3Lbxw2llPZNvwheDyKXCLxVfCs3tspBC
+	 aZUqfvf5slfWv17JSuDo1sdnaoQtD1uJqvgoEsBs4SlCdLiM4pW9CV8PaOwQvS/C7i
+	 Ox8B1KOr13NichSdJfo+QKF9jOtNIL/CIUyJaLbx24yX7WtRr8z5RxRi3iKYRpVNJN
+	 ojAj6k5G7BgXQ==
+Message-ID: <sashiko-outbox-272896@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] arm64: dts: qcom: ideacentre-mini: Use one 3V3
- rail for both M.2 slots
+Subject: Re: [PATCH v2 6/7] arm64: dts: qcom: ideacentre-mini: Set the VA
+ macro DMIC sample rate
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-5-83980f537640@oldschoolsolutions.biz>
+In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-6-83980f537640@oldschoolsolutions.biz>
 References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
- <20261216-x1-ideacentre-mini-prettify-v2-5-83980f537640@oldschoolsolutions.biz>
+ <20261216-x1-ideacentre-mini-prettify-v2-6-83980f537640@oldschoolsolutions.biz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,41 +61,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:29:20 +0000
+Date: Wed, 16 Dec 2026 11:30:16 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for duplicate NVMe 3V3
-  regulators
+- [Low] arm64: dts: qcom: fabricated dmic-sample-rate on DMIC-less board
 --
 
-commit 5cd3c8ab42e18d61a43c20916dd2921ecb364f50
+commit a57e60b6c2b36f045425194b7f3b5eae79b7a029
 Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-> arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail for both M.2 slots
->
-> TLMM 18 switches the 3.3 V rail for both M.2 slots. Driving it low on
-> the sibling IdeaPad Slim 3 15Q8X10 (same q8x10 board) makes both NVMe
-> drives, in pcie6a and pcie3, stop responding within a second, with
-> completion timeouts on both root ports [1].
->
-> Drop vreg_nvme2_3p3, rename vreg_nvme1_3p3 to vreg_nvme_3p3 and use it
-> as vddpe-3v3-supply for both pcie6a and pcie3.
->
-> Tested on the Purwa IdeaCentre Mini 01Q8X10 with both M.2 slots
-> populated; both links come up Gen4 x4.
->
-> [1]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
->
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+arm64: dts: qcom: ideacentre-mini: Set the VA macro DMIC sample rate
+
+This commit sets qcom,dmic-sample-rate to 2400000 on lpass_vamacro in the
+IdeaCentre Mini 01Q8X10 common dtsi.
+
+> diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.d=
+tsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
+> index 38ab540d6e74b..84aba32e99fdb 100644
+> --- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
+> @@ -649,6 +649,10 @@ &gpu {
+>  	status =3D "okay";
+>  };
+> =20
+> +&lpass_vamacro {
+> +	qcom,dmic-sample-rate =3D <2400000>;
+> +};
+> +
+>  &mdss {
+>  	status =3D "okay";
+>  };
 
 [Severity: Low]
-This fixes a pre-existing bug where vreg_nvme1_3p3 and vreg_nvme2_3p3 both
-claimed TLMM GPIO 18 and the nvme_reg_en pinctrl state.  Should this
-include:
+Should qcom,dmic-sample-rate be omitted here since this board has no onboard
+digital microphones?
 
-  Fixes: af241225893a ("arm64: dts: qcom: Add the Lenovo IdeaCentre Mini X")
+qcom,dmic-sample-rate is optional in qcom,lpass-va-macro.yaml.  In
+sound/soc/codecs/lpass-va-macro.c, va_macro_probe() still succeeds and
+registers the fsgen output without it, and va->dmic_clk_div is only used
+by va_dmic_clk_enable().
+
+Encoding a non-existent microphone sample rate in Devicetree to silence the
+dev_err() in va_macro_probe() misdescribes the hardware.  If that log
+message is the issue, downgrading or removing it in va_macro_probe() would
+be the cleaner fix.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-x1-ideacen=
-tre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz?part=3D5
+tre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz?part=3D6
