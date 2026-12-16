@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414652;
-	b=u57bE5kItWPXk443su206TvvkOomqVoQhxnsPEUstc3ytQ2euUMQsNpOItk0r+CPQA3u
-	 XaMOlhO9W/oYHlCwm/DRANkSsOKD11H4XwGT+PocqOIIPuw8Zy4Lv7oYPwZ/MPg8R7e5B
-	 ZL4cWVvNUeLqSMuQb9ado754BFIAU1Y/5xBGL61vj5RILWBzfqV0qBPwkRme5dfMDTU7o
-	 q4YjTA1EQR8kE/QMEnWq+M7Kj5a3gFHx4ikhHZtVk+ZAJGjk3WGG8eGKb+XNKbWnE/AIL
-	 nbPVPh6mkh31WLfdgo9su3JjpFDrKGrZU8+nps65jGip9JVFUbuU3izT7BfOL6H/r3w==
+	t=1797414693;
+	b=gu1cRADGp7p5L8TE9djaJ4DXhEjNcsnlbLfzn/G4vDjagkFHm2uI/qu1zkUIGmvc13vW
+	 apHBlKTCVMHQTlbQrQhKbNceh8076qoszu4noLwx2F1JdSSG90olcE4JO3SnWYesU1sjD
+	 6/rqzfJUou44Nmsfu8EvTePbIL/e8BdwomN1mHpGXREaldanPLNTdap2UtFr0AFLHfrMk
+	 Vec2vUZAdZX2Hn2OfN67MNwz8mhxiBQldb5LJJx/uqiPIepOnZw2+eA16mFwjfQvGq1Bf
+	 dRqbkxVjD8i9w3WDEVAGh9S8sta5dcuxNQLUz8DJlZD+oM+Q+Wz4SVElkS0yok+3+WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414652;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5g3SgfjdDR0bjdmhRKgVM5wOVoawpr5qOEK9PvPNExc=;
-	b=2AjtqsOxtY36ly21zDeFQcoJ7CWaYHYst7ANy1HHlpxjIvOOI/xUJlRBJwOdm5G56WyX
-	 04CqaTNUlHxElrPW6unY0JiiC6w2923iL3Qv15RtxSOYJxM1lMLDYOSWC3DdQddl+xSaj
-	 tcQCoE7OC88nELl5DqyEYjCt8MgABbXigEKxxv4/FM9O7UjCAepzsTeGo5w5iUn+RNNVq
-	 YsIxEeaE+HF9bmrePPmi6LNq42DT6bmnFlgF9C8bOSm2pQHbArZhVTHJuDf7B2OAExtrn
-	 gplpTsPuERE3ljqeAcz3KcYQukHaxVSSZdJ79bma+YzJEn8eTUbsls11AfaCAVWL+VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=1Cb9dncsdUp7tHDHdQlef2MQHBllRIMQdNwROipR9LA=;
+	b=EPqOuhyMqqkOjAs2mRiKXWGtIWHaV8kO/rnS6Qzo6RpPdzjn5auceFZ0/BKxU7t5gpJP
+	 n8wuXerfAu7/ameqPIrNqcANHIGFKB1L7tqCj7av3TkRVD76UuBqgjSK3uTZbZy+ZjNzg
+	 n5jKHo0leLvBANAmgdfZtgC6GeEbnB86vPdYbmj49qMj3uiwdZOfhBwZykN0xqvDmnYiL
+	 fme9dflrgAtgzPkJydEsTot52qc60Y7or2vPSlyUchGMrWzRZ2sUNk2un9ejfvpJzvVLS
+	 WAR1M/Cml4VgTcMeiep3Z7hckZ94+mwm40e7NUG9Jb9/nOFl5R+tMxDxeV2J+8Nk2pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PozVyQNh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="G//S85Jo";
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371CB606A326
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:50:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6754606A322
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6754606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PozVyQNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DEE31F01565;
-	Wed, 16 Dec 2026 09:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414651;
-	bh=5g3SgfjdDR0bjdmhRKgVM5wOVoawpr5qOEK9PvPNExc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PozVyQNh+KaCf26OYZL6i250sY0eRu4Wn4/9l/uqlplaC/nVBj3dUCNyZ7WEjgHVW
-	 NC+74LEXWNrfY8U8THApSfRMRhhDgR2TyK2BNme95CRtU1TxEm8FiPHy40XorfoVZq
-	 Y/BTZehY5kbae/J70bdiyaorqK2vH26ARDfFo8CgJy/LnxOXx5TthQsnYopspi4AIU
-	 2yayQEUCNRqetTGve7gWxpSjFGMZyzXAenAw+eLyFutcJeru5Pg+yEwEMIMxO59Oqw
-	 gL9KD/Joey66derjflYCHDIn4oa6YLa4NX0yFbRVi6UiRxrmWZJLGkZy1H6iMz3M5v
-	 zu9aFbNm6Jkhg==
-Message-ID: <sashiko-outbox-272678@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support
- for Vdd and Vpwr power supply
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S29yeSBNYWluY2VudCAoQWRkU2VjdXJlKQ==?= <kory.maincent@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
- <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G//S85Jo
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo151746f8f.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:51:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414691; x=1798019491; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Cb9dncsdUp7tHDHdQlef2MQHBllRIMQdNwROipR9LA=;
+        b=G//S85JohtJhkP37w4q3QDc8vgLamF4qaV9xIcHszXUgePy39ZcS+iwDLxPAbjvAaN
+         qimGidj4FRYqgfjUwbNDp5kidohhRipLCgMu+8BOL/yJbKKwvYTNgDIqohOtKXbHDLgh
+         dBOuduSD8QP27IAiZMj96QMyQAB4R6li6QMVkHF5/Jz3w9jTAweKsC2eHzPj0z9fG3u6
+         q/UFARNkxjM1EjknxvwwH+4SU9LtgEvyrp6xp2YoqGJZT+kXQiC59AFxz5L8WdunbOvR
+         pjYwkT6pZa8O400j81ba598FDFS1z+uITJmBZfdBnI8/ccit9xIidBR7VZJtH7aQmV4O
+         SQpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414691; x=1798019491;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Cb9dncsdUp7tHDHdQlef2MQHBllRIMQdNwROipR9LA=;
+        b=ZWge1Jqy3cSc0UrNyI12GMABYcFSR+UFAyJFbCRYc19iwksrgHEHSjYzzlOq4KTUtt
+         iYAh/i/t/OJkImtk+bok/FW1tQJG+jMak8LpTNqK4rarQTZxakeRCw9wAcRuyiApwOC5
+         eiJJ9U8MOOickDrZK+B0f1+s4DJx8dJgiYLIcc+dByzbMdwCLw1dcNBx+uHs1Y1SYJtk
+         L5Uf0PnE5RdN6EvlkT1nJMofcjZV1Ycn+lFH5WNtMaQ+J9WzPWk+mhRy7YQhQUUXoyQv
+         vdm4cOxByvhW9iYfyLaNewDo5i5SVdP8YEXsqGOiQvulUpY0wdLx7u2QmKG3ueElfcr6
+         1dcg==
+X-Forwarded-Encrypted: i=1; AL+hErG7xS3qkKDyKGKHNvhxMamK/Scz3Md9iyVxPDienyqny+cgDjjdLQHvzXQFxfgwfndZW8YNc+3AFZvT@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/ViCRA4V1U2w1JUOq1KQLZ/fREvBCYOWOjBgWU+0cfoRKbow/
+	E2N2j2DYB8tPM/KYBNMi4Lwt2+xMbKqmqILqkQOZCqA9yfHH7wcAJ2+R
+X-Gm-Gg: AZFdTZfDhHxTs9pvgbTISXykFYzsuUYiEXbko9UcDyL025E3Ycx5PLGbW7NmWyVqe7R
+	e65gP8dwwcCsse/1uGTBV1WfYmkck/TBI5Am/zLMZzbriyCdtaUpkfeVXrt97GorSyegjWvAb6u
+	2IN0X51Rcw/usUzl9GxJvfJdwGhFjXDBwMFmF1tVpYN3VFLQqyA99loDjEe8dpqN8+iqPC9Z1YX
+	uZyn/XWnR2ffw8HAi8tiM3m67z+OeZt64H0ZhYOz9+5lDx+rLmHJ28v0dh5x1/HhPgTV7AXgmca
+	C2X6r8E9DMlP/Jh8eBE1z8U6g1yzUAKNztXRDvOIAOJjwC5nJWeG17whr/J+GF2cyXX8FdPGpWV
+	2WZFtBRAMF1INuq6QlSLVSW3LlBVSsxsLi7uDPIqtY+z2zmhXWrg/ZLdnIQG5vbGRZ1RHkMMnWv
+	BTKrKT4faOkW2G4YvQLHsiC5vBkTI8AWddeLlwG0/Wqtnf3S4YbNVyJ3MuNZYTP6ngdtICKBP5X
+	RZKua01y/1PSOxKrcexwqxqKUTh/crRRlMlf4t/u0AX/0YEmuqs4h5HUQkye5iZDuYy4Ef/llyY
+	xJgwxRInXBuYTgd4IMpsw+BHUJ4HICUk54NC3O54a9ALf1sMMhiTvbaUcqIBbSl4BdqUbGf4zk9
+	eaR8E9DScvXxB/cXidpP/QncYoLiM2hH6UcOqHpl+uWa3vtp1rFvop/s=
+X-Received: by 2002:a5d:59c4:0:b0:4c4:64b0:9378 with SMTP id ffacd0b85a97d-4ea807b3f21mr2943492f8f.56.1797414691286;
+        Wed, 16 Dec 2026 01:51:31 -0800 (PST)
+Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6f9bsm4357519f8f.54.2026.12.16.01.51.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:51:30 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:51:25 +0000
+From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
+	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
+	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+ <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+ <20261214183126.d5b222dc3a747a44@analog.com>
+ <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+ <20261215113012.50ff92155b256a65@analog.com>
+ <20261216004707.59454aeb@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,103 +108,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 09:50:51 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216004707.59454aeb@jic23-hlaptop>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: pse-pd: tps23881: regulators enabled before reset GPIO
-  acquisition
-- [Medium] net: pse-pd: tps23881: active PIs left on at power-off
-  without reset-gpios
---
+On 16/12/26 00:47, Jonathan Cameron wrote:
+> 
+> > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
+> > > > > +	{
+> > > > > +		.name = "calibphase",  
+> > > > 
+> > > > We already have calibbias and caliboffset so maybe this can be supported
+> > > > though the "usual" mechanics? I can see Jonathan wanting at least a
+> > > > second user of it though...  
+> > >
+> > > admv1013 also has a calibphase attr, but in a differential channel.
+> > > Then, maybe I could have it documented under:
+> > >
+> > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
+> > 
+> > Also meant that maybe it's time to move it to a normal channel attr
+> > mask. Up to Jonathan though.
+> 
+> This one is 'natural' enough that I think that is a good idea.
+> However I think we just ran out of space.
+> So we'd need to add a new set of info_mask_* and the available
+> counter parts.
+> 
+> I don't have a particularly clean solution for that.
+> 
+> Can either go u64 for each of them and have to bounce
+> them through bitmap_from_u64() to use the iterators or
+> add more unsigned longs.  I guess the first 32 lasted us
+> quite a while so another 32 bits should take us through
+> a few years.  After that we'll have to just add additional
+> elements and have some.  So my preference is use u64 and
+> have slightly more complex core code and set with BIT_ULL()
+> for the upper bits.
+> 
+> Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> no impact on 64 bit systems.
+> 
+> Whilst I have been assuming we'd need to do that sooner or later
+> it feels a bit mean to make it Rodrigo's problem.
 
-commit bc73092c153219e303392cdd0bf6758726acaac7
-Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+I would not bother. However, read_raw() and write_raw() callbacks use:
 
-net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+	long mask
 
-This commit adds support for enabling the Vdd and Vpwr regulators during
-tps23881 probe, and moves the 50ms initialization sleep outside the optional
-reset GPIO block.
+as parameter. That would be a massive refactoring, unless new callbacks
+are introduced and the old ones deprecated. Maybe that would require a
+separate patch series. And I suppose it would need to be done carefully,
+for instance, instead of using val and val2, I would have an "union iio_val"
+to cover multiple formats in a single type, rather than having this integer
+breakdown.
 
-> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 1b868e9aa3be3..de78cca508772 100644
-> --- a/drivers/net/pse-pd/tps23881.c
-> +++ b/drivers/net/pse-pd/tps23881.c
+With all the above, that might be too much for now.
 
-[ ... ]
+> 
+> Of course, maybe I can't count and we aren't there yet.
+> 
+> Jonathan
+> 
 
-> @@ -1449,6 +1450,7 @@ static void tps23881_reset_assert(void *data)
-> =20
->  static int tps23881_i2c_probe(struct i2c_client *client)
->  {
-> +	static const char * const regulators[] =3D { "vdd", "vpwr" };
->  	struct device *dev =3D &client->dev;
->  	const struct tps23881_info *info;
->  	struct tps23881_priv *priv;
-> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *c=
-lient)
->  	if (!priv)
->  		return -ENOMEM;
-> =20
-> +	ret =3D devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-> +					     regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
-> +
->  	reset =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->  	if (IS_ERR(reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get rese=
-t GPIO\n");
+-- 
+Kind regards,
 
-[Severity: Medium]
-Should the reset GPIO be acquired before devm_regulator_bulk_get_enable()?
-
-With this order, devres LIFO teardown runs tps23881_reset_assert(), then
-devm_gpiod_release(), and only then devm_regulator_bulk_disable().  On
-controllers whose gc->free() releases pin drive, a pull-up can de-assert
-reset while vdd and vpwr are still on.
-
-At probe time this also powers the chip before reset is asserted and
-power-cycles both rails on -EPROBE_DEFER from devm_gpiod_get_optional().
-Acquiring the reset GPIO before devm_regulator_bulk_get_enable() while
-keeping de-assertion and devm_add_action_or_reset() after it fixes both.
-
-> @@ -1481,17 +1489,17 @@ static int tps23881_i2c_probe(struct i2c_client *=
-client)
->  					       reset);
->  		if (ret)
->  			return ret;
-> -
-> -		/* TPS23880 datasheet indicates the minimum time after power on reset
-> -		 * should be 20ms, but the document describing how to load SRAM ("How
-> -		 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
-> -		 * indicates we should delay that programming by at least 50ms. So
-> -		 * we'll wait the entire 50ms here to ensure we're safe to go to the
-> -		 * SRAM loading procedure.
-> -		 */
-> -		msleep(50);
->  	}
-
-[Severity: Medium]
-What turns off active PIs before powering down the supplies when
-reset-gpios is not provided?
-
-reset-gpios is optional (the DT binding example configures vpwr-supply
-without it), and on unregister neither pse_controller_unregister() nor
-regulator_unregister() disables active PIs in hardware.
-
-When reset is NULL, devm_regulator_bulk_disable() then powers off vdd
-before vpwr while the port outputs are still enabled, leaving the
-back-powering hazard from commit "net: pse-pd: tps23881: Add reset assert
-action on unregister" unhandled.
-
-Registering a fallback devm action when reset is NULL, such as disabling
-ports via TPS23881_REG_PW_EN or issuing an I2C software reset via
-TPS23881_REG_RESET, would ensure PIs are turned off before the supplies
-are disabled.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-feat_tps23=
-861-v3-0-a6c9edeaf9e8@bootlin.com?part=3D10
+Rodrigo Alencar
