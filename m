@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419795;
-	b=o11/RSZvZaDC1mRrHgQSz52kzsIEM7Bd779JGijMn3oEGJiwzHwe94+KZik55hoQ5WfG
-	 AvsNqvOQfiKNWSDlohrQ1BPb/SdAhrjySd8GZShIZf+86Labb+l+h9s6MYvJEav7NGs3B
-	 DE1aLwZdNxksmN2vlMhIFcqDHqYK06C493ghZm2DGQIP3a5PUsICV4OVSqwax1fWM+tU1
-	 C08aqYGGAHWh9UQbxuK1vzT3Z3O1b2S1mYlQH2iRl20H+fsBYXmjb7ULFUpwqOgZXgMme
-	 TQ61NcmErGw07w9xaK98gVKG/f822qJWGpDc/xAOs/AdsXQVWiA9rF+QXE8y/mCb8UQ==
+	t=1797419797;
+	b=XFnGxEetre5XCKfCJkhY9UV1PQzXr+IBH3IKnBrUFtvR9WnXmn18PsmC91Fa2ZdRUgQ5
+	 V0qg6/rp8ama78BbCZ1IR38aGBjJtfF306uHhuVzaJ/7D/ufC/9RFgULESmBmKE7f6/it
+	 MmF1tUsQoZIV98GANp0m85nSOlL6CZ3/BhNv9HfSJusZBMdpEsAjAft0m6s6wrTVjwprH
+	 UyTwXe5gCNEaHV8e6QuY4U8lwoAh5wmw9jGvpl9wbnOAm6PIo1OZrM4PFRbZ/0gG9qMfu
+	 g8MLCHy4tcZvaATwGcQnM89oxeT9ffK1A/4ftl+pMwP7+/M2OjI5VOXSVOIWfEjEwvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419797;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-	b=sWb0rYqt5PRL045vxt9pnB9XVQpI+kit5dhoX5ZgtAnftK7HRKNKokvjuDtTPC3gKRBQ
-	 476u2ZCjpcFVlMtjYcE4lVK/b63SxcXppwMS6iNlmUFrCvcRv0T7PUH278fY6NzyDMV2s
-	 clsZv75lI7QhUr0ZzBbjJUYfFJ42uWFKh4tCLHh6Zc2xcEvrGj60OoDxiJ06/JPdkhLE8
-	 1L4pEHRR04VCWs6GS2ueBRznHdFbvhgqwJgn3GlLJ6wZmhM8SqysFDcMnI7HVXk9CX4ak
-	 UanqXbbM21/ncMBEM8J0rn0nwIzEEvxF2TNm4DYTdM6jdJaiuNWO9L9gsur5u+Iyj9w==
+	bh=DtTC7P5NV+IKY055rg02dBLw8HnvC0Y0EzTbwQ5jtRk=;
+	b=x1pq9+XoUQP+XyhK3pqjdfXUtW32NKNQzelWVEENQE78dKhfWuRoj1L2gG8p7XqpY01p
+	 s7M9AGxm+WOOd4GQirKOXnQ6vuv3tlyul4flnDTI/UhdosWIKbiGWsryADFuGzgkDJB1R
+	 zKrDw9iiaLSPqnSEkE7hlyE4/OcnHQox/SEAVjT/TQqb9FcTKJ2KEVR2G7kiJwKRTym9A
+	 z4Kb92m3l5Zx3fLc6CxWGNegBNqSEgk+5NhuKMmm3cIuneUfRszdgCCSE8++TQnqEUpfX
+	 hPxC+sdYOujPrGRfO7HTOXpUTMRVsfVhAl2mJ++FGj/zQcTzDEU2V+R/SyrGw+PRddA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OpPUjkNI;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mTPy8z4G;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528FD606A327
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 528FD606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6422606A332
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6422606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OpPUjkNI
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1128457f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:16:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mTPy8z4G
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15940305e9.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:16:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797419794; x=1798024594; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797419795; x=1798024595; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=OpPUjkNIKLVde5VMwx0AkbvWBjYf1SPzPQLqab3VEoM+X/3bIbdM/97yusf+kq96Qe
-         FcqJtIS9C/m0ztIUrSSxwbI4czyiobBt0eS1+EEloRxIgqoTaO9WPrY/aB3mL99DQ7Dp
-         cbzIcEyYgFp2jVHEEV4cidMQfGTWQNw34ZpdHmgiANgZEOXVKLCIADUvgPx2+H4eF9PN
-         laXGga/2a+3AwcbYsGBXxWBaVE+pBmxlOarFkoa7eCOfwGuVvHGuclXq6dfJBoDZz3vu
-         JbabyOdj2cblv82++S6IYr6MLMldm2bKZpOT2rnDH/pjFoASSaAfIEWGYnVTJwDbfSqY
-         DXwA==
+        bh=DtTC7P5NV+IKY055rg02dBLw8HnvC0Y0EzTbwQ5jtRk=;
+        b=mTPy8z4GBKmQh4hQgCu7l1ZL6FroiTtICixFBYEKofvpjTwv6xWLQoKAeLPbpm+03y
+         9ilZJdxwUFb1JGfhOZlLOEC514GioC77aRFEjTFTWjUrwO7xMrTowNJROh46e59LDkJh
+         bP/qQRJt/FBRIX9q4qPkJHxfqYXJozbGBKWjkMQaSgTBVfzgWTDIOzCeQffaNJgP6ihw
+         0dV4NXWIJ64J1SPBzcM8OiVgrdtN5gybAzk91du5RHiqQiJ6yRFL92pPdKtNtn0Jq4fv
+         TAqMO9j7+PnGnF39m6WqCYVZP5wNx7V77xIxEEaXfFkU8dQhuCfvJHnveybeYjpp3DDk
+         YF7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419794; x=1798024594;
+        d=1e100.net; s=20260707; t=1797419795; x=1798024595;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eOcbsyHNfsjK/ZIoPN96hQ0ffU4qJzlWXLwf+YHCU3g=;
-        b=SmHaCkBYxEdQJ2qWozflhoW0/RokxQZvQW2ZK7YBRjNtMWgF2CpNYPnAefb5K6WdCd
-         CX8YvnRg+RURJTN52Wf+Ycd74ZWbg5nOsVANQ0ENeT6sAgR18cM/Xgy0/igRdXo7P4sb
-         TioAawCI+LA4TOgm3uEhRUCnrqf847u+6mgDduI1i5P2yHMjM5za+JuJwmAVwKBjmg+Y
-         DBJhUM33twK3xcEUvPmtxkV4aDarzXdkgBsDtFyKZw+Bl/6C6UqN2P/AUFB1sHMHMqu/
-         eoFPvvTVONAM9CxZgN7Y8XT1S4DgfB2APeWhEosnxBCZe63EIXIm7iqVDM7Lc/Z0g2n7
-         LK8A==
-X-Forwarded-Encrypted: i=1; AL+hErGkEq7+hbu3QZSndbH3JVzwfKFurKpVDWv14OpaIlQ5ECN5l3YxXF8sDZqPGDj1bX7/cqQEatv3DLLl@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvCUldzgyp4yWqBF4vjUIopkR5HU5p8By2LYsBukmltZN3BUMJ
-	+2y9fgYjKHUkNQ9t0CqJpGG67alFcfFI1l2CTWmkx+oQeeWtKvCefxUZNZCarfn++JY=
-X-Gm-Gg: AZFdTZcJF1t76fmfaSFQYOz7M+gmtGAzoMpxNxukDZ6VVTzC8dwgCwKIIvUG7qpe/UB
-	B8mL9hEuOeBSrtBXlWemhEWLtSi7/3AT9DPVW/NxLpt2WC5doNVtn7MLsEyJcgO56crz8mSORTc
-	yldRampNJD251Qy+TWwCxWkq4Slcpo8a/zktSGda3pDjguln8Y634ncJEWx9O9343EhjgQB+xf+
-	y+oclYbhkTT2IJzaDHxuvC7AN7Y3LV6Vvjj+rs0/v9XP6pK36N4VuCY2dKsw2hA2G7fObSkhnpx
-	HygN2anlm+gQEbnEE7+2zNX60JG5ZnTQfpJFOGZeHS0J42ANozlx8nUb8BHQl22Lo1txHCN3lfw
-	qZht6p4xaAfRJ5U8RTm+fD/BR19NY+Kyk/o5MyR9TRNZJZCPPjukR9lJwEy9yEPyN1TQCMuoYSn
-	jeiAR71O3yk0yF33kEi4HsWA1XU/XKI8rdLHRPvsaEzEnDFCMOOSfeUOztEGIhdqtT+kNBtZgdu
-	578m4CTmy8dJhmulhELnhyxUTA1W1ycKQ6JQdSKf0oQAsF8uuYlAPW2bye7/0byjoAi+xvQZjEL
-	CXJjLbTRZ10+ZIbf5eZGoCJ21cEAuOpXcu6ZpEj816Oo6F4=
-X-Received: by 2002:a05:6000:27c5:20b0:4e5:5137:a642 with SMTP id ffacd0b85a97d-4ea5bb7e173mr3489648f8f.12.1797419793668;
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        bh=DtTC7P5NV+IKY055rg02dBLw8HnvC0Y0EzTbwQ5jtRk=;
+        b=XidlaGnRgqvTs2YvRpMJY7SxScbV7cdkCy1pAJqf4v3Lm06SvJd5u6jKDLRvOa/fkS
+         VGKMUPZ79mp0fLJ8rzqqBlzZjO4+c98DC3n19w6BWW7k+cZiWHVtya/7BhhW4QYm3j4e
+         lso+OTZJxWZ2IBDiml+N3zWNbqbZIukyQurRTNVcaZqVLxrpVnIwbStMLa+eMfYibQsv
+         AY4ezcdwSgNooxqaWGekGXiV+ResHBmghawY+KUmW2WCVfPl9ddJyjh+Db+IEKt6ocVs
+         9FKlneINJ0f7jg2W1JV6YtNz1RdzUgbY1StjWKf6HDj9XHLjWZ0PIk91SUqwkG6qz3qP
+         zrgw==
+X-Forwarded-Encrypted: i=1; AL+hErEqANkUKhdMmR0pJ2AK/znIpRNFUpGXBY9xvoldzuViCLucB5Yp1ThF6qsB19Kh6imXC0YdCrG2dvcC@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjA6VCLxdXFO6+40h14AzmsyZOarPpD4p2amhHnyqecxbDuMvB
+	imoOWdVkn7JRvU66ec6YxpRlCprs8SdAZNS/Evt9BU+Uzdrr+X4T+ce6WTlchvm6+T4=
+X-Gm-Gg: AZFdTZdHzrST2u14EOmxdoRrZh96VkunPNULWaTO3B6vL+ZnQGvk+vtdGBtd96/hB7m
+	jIs5ZCqIs04bF0fKpHOepZUW3P9Ux0v68bDDWcs5RgtYkfj1SO9R2eqtv7Pg2FK9qKBl7dpB/1d
+	GatLoSKDGLIPpOc2oW5sEtFgM51TmJMeHTWCqu3XjW9sDn6A1l695zw3Wqz2YB57XuWPuoDj/o6
+	/K8+wpLp6dI2PxDEP8Bb7UX5GJ0WO9MBU3ZcUdbRI3+QdiMXdar7QzRaqYG5hRVByr0KXXSPKO8
+	3oLoPsbkFVMiaQLiv3UCIcijwyFv9VNLDI0QsGi/mTVwMjQJ6+1x5OH579weKFq3svt9nyzYjp9
+	2RV7NaYsGBlTSc4tHLto3jpSs9KHg5/t1uFZXOyHzCf2U4BnKNBQA+4jdvFnxa88tOeRCEKk8xP
+	6CWNs16Zz8iVpKaeFAI2QbZGJygDOadXdgqHSaJU5QNKz95wWMD/m5YQu1oo8NGe2NTmdfb9END
+	03mlEb9VpGKmCk44vQuPJJmucpl+zX4CpDeAo9MhRxkNSGhVWgOSStb2SzJhUeHI56tkxF0DHRL
+	v/SpF+Qelolp5i2ZfxDf39HXW4xibkGasfedHIx2q0KoqF8=
+X-Received: by 2002:a05:600c:8b6f:b0:4bc:36c7:7882 with SMTP id 5b1f17b1804b1-4bd936c3df2mr35972695e9.21.1797419794915;
+        Wed, 16 Dec 2026 03:16:34 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:16:33 -0800 (PST)
+        Wed, 16 Dec 2026 03:16:34 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Wed, 16 Dec 2026 12:16:21 +0100
-Subject: [PATCH v6 3/7] ASoC: meson: aiu-encoder-i2s: ensure clk divider
- gets disabled in hw_free
+Date: Wed, 16 Dec 2026 12:16:22 +0100
+Subject: [PATCH v6 4/7] ASoC: meson: add AUDIN driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,8 +93,8 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-audin-v6-3-8589dad916ff@baylibre.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261216-audin-v6-4-8589dad916ff@baylibre.com>
 References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 In-Reply-To: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -110,71 +109,919 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2507; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=kQsKTrzimpNVbFJe8eoL6eDhQnzqUkUfZdxwJpDxaho=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdwPdih6zUz8eE47Zc8X0QLVEs7OA18cfocve+72w
- NE7baJbRykLgxgXg6yYIgvL9Hu/C0rVHhonnCyAmcPKBDKEgYtTACYy243hv1vnxX2cooYO8/un
- TRESn7ZsdWnl4fB3V1+YS8vm8W7nW8jI0Cb++ZOmp03Z/fu3f99+XPyk/M+UoJhXf6Rn71j04vv
- 8TTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=30391; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=pT74zKo3XCBWVc4E6XEIqRcnvPBairld5ZAZHh5hIDE=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxdxtLZb8d0z7LnTM2KGVyyrM2KMm8G2WJc8/wauP/
+ LY9+3Wio5SFQYyLQVZMkYVl+r3fBaVqD40TThbAzGFlAhnCwMUpABN5qsTwP5snIELhJXNM/rmu
+ WQFHNU7X3bz0TfBYoe9BRU+zS0L2JowMn6/Y3n7NfHSLTNlhZwn3+F2Zlzkm8tde7J/mIh7zRdO
+ LCwA=
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 
-A recent Sashiko review [1] on this code revealed the following problem:
+AUDIN provides audio input support to the Amlogic GX based platforms
+(GXBB/GXL). It is the counterpart of AIU for capture and it strictly
+follows the same structure:
+- It takes the ownership of the entire register range;
+- It sets up peripheral clock and handles the reset;
+- It adds support for I2S data formatter through a widget;
+- It instantiates each of the FIFOs as component's DAI.
 
-  If a user opens both streams so snd_soc_dai_active(dai) evaluates to 2,
-  and explicitly calls SNDRV_PCM_IOCTL_HW_FREE before closing them,
-  snd_soc_dai_active(dai) remains 2. This skips disabling the clock
-  divider.
-  When the streams are subsequently closed, the ALSA core skips invoking
-  hw_free again because the state was already changed to
-  SNDRV_PCM_STATE_OPEN. This would leave the clock divider permanently
-  enabled, potentially draining battery or blocking system suspend.
+Both I2S data formatter and FIFO code live in separate files
+('audin-formatter-i2s' and 'audin-fifo', respectively) for a better
+code organization. Unfortunately it wasn't possible to add them as
+independent devices due to the messy register layout organization that
+has been implemented by the manufacturer on this platform.
 
-This commit resolves this problem by using the 'clk_enabled' field of
-'struct gx_stream'. In particular when 'hw_free()' is called on a stream
-the code check what is the status of the other stream and then only if
-both are off the clock divider is disabled.
+This component could ideally handle multiple input sources (SPDIF, I2S,
+PCM, HDMI), but for the time being only I2S is added and has been tested.
 
-[1]: https://lore.kernel.org/all/20260917212019.4ECE61F00893@smtp.kernel.org/
+Note: due to default register configuration, at boot all FIFO input sources
+are set to "SPDIF". In order to be able to test I2S they must be switched
+to "I2S". This can easily be achieved with:
 
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+  $ amixer sset 'AUDIN FIFO0 SRC SEL' 'I2S'
+
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
-This patch is unchanged since v4 because, as I mentioned in my reply [2],
-based on my understanding the race condition should not happen. In case
-I missed some corner case please let me know and I'll be glad to fix it.
+ sound/soc/meson/Kconfig               |   9 +
+ sound/soc/meson/Makefile              |   4 +
+ sound/soc/meson/audin-fifo.c          | 405 ++++++++++++++++++++++++++++++++++
+ sound/soc/meson/audin-formatter-i2s.c | 174 +++++++++++++++
+ sound/soc/meson/audin.c               | 189 ++++++++++++++++
+ sound/soc/meson/audin.h               |  30 +++
+ 6 files changed, 811 insertions(+)
 
-[2]: https://lore.kernel.org/all/d90324be-c43d-4d28-9f1a-e28e437031e8@baylibre.com/
----
- sound/soc/meson/aiu-encoder-i2s.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-
-diff --git a/sound/soc/meson/aiu-encoder-i2s.c b/sound/soc/meson/aiu-encoder-i2s.c
-index 58dce9f08c9d..70ea39c77b32 100644
---- a/sound/soc/meson/aiu-encoder-i2s.c
-+++ b/sound/soc/meson/aiu-encoder-i2s.c
-@@ -219,16 +219,14 @@ static int aiu_encoder_i2s_hw_free(struct snd_pcm_substream *substream,
- 				   struct snd_soc_dai *dai)
- {
- 	struct gx_stream *ts = snd_soc_dai_get_dma_data(dai, substream);
-+	struct gx_stream *other = snd_soc_dai_dma_data_get(dai, !substream->stream);
- 	struct snd_soc_component *component = dai->component;
+diff --git a/sound/soc/meson/Kconfig b/sound/soc/meson/Kconfig
+index 4c40bf60dc4e..9d8589b5a88f 100644
+--- a/sound/soc/meson/Kconfig
++++ b/sound/soc/meson/Kconfig
+@@ -17,6 +17,14 @@ config SND_MESON_AIU
+ 	  Select Y or M to add support for the Audio output subsystem found
+ 	  in the Amlogic Meson8, Meson8b and GX SoC families
  
--	/*
--	 * If this is the last substream being closed then disable the i2s
--	 * clock divider.
--	 */
--	if (snd_soc_dai_active(dai) <= 1)
--		aiu_encoder_i2s_divider_enable(component, 0);
--
- 	if (ts->clk_enabled) {
-+		/* Disable the clk divider only if also the other stream is not using it */
-+		if (!other || !other->clk_enabled)
-+			aiu_encoder_i2s_divider_enable(component, false);
++config SND_MESON_AUDIN
++	tristate "Amlogic AUDIN"
++	select REGMAP_MMIO
++	select SND_MESON_GX_FORMATTER
++	help
++	  Select Y or M to add support for the audio input subsystem found
++	  in the Amlogic GX SoC family. Currently only I2S input is supported.
 +
- 		clk_disable_unprepare(ts->iface->mclk);
- 		ts->clk_enabled = false;
- 	}
+ config SND_MESON_AXG_FIFO
+ 	tristate
+ 	select REGMAP_MMIO
+@@ -113,6 +121,7 @@ config SND_MESON_GX_SOUND_CARD
+ 	tristate "Amlogic GX Sound Card Support"
+ 	select SND_MESON_CARD_UTILS
+ 	imply SND_MESON_AIU
++	imply SND_MESON_AUDIN
+ 	help
+ 	  Select Y or M to add support for the GXBB/GXL SoC sound card
+ 
+diff --git a/sound/soc/meson/Makefile b/sound/soc/meson/Makefile
+index 1b1fbe8a0458..4af75df0d19b 100644
+--- a/sound/soc/meson/Makefile
++++ b/sound/soc/meson/Makefile
+@@ -10,6 +10,9 @@ snd-soc-meson-aiu-y += aiu-fifo.o
+ snd-soc-meson-aiu-y += aiu-fifo-i2s.o
+ snd-soc-meson-aiu-y += aiu-fifo-spdif.o
+ snd-soc-meson-gx-formatter-y := gx-formatter.o
++snd-soc-meson-audin-y := audin.o
++snd-soc-meson-audin-y += audin-formatter-i2s.o
++snd-soc-meson-audin-y += audin-fifo.o
+ snd-soc-meson-axg-fifo-y := axg-fifo.o
+ snd-soc-meson-axg-frddr-y := axg-frddr.o
+ snd-soc-meson-axg-toddr-y := axg-toddr.o
+@@ -30,6 +33,7 @@ snd-soc-meson-t9015-y := t9015.o
+ 
+ obj-$(CONFIG_SND_MESON_AIU) += snd-soc-meson-aiu.o
+ obj-$(CONFIG_SND_MESON_GX_FORMATTER) += snd-soc-meson-gx-formatter.o
++obj-$(CONFIG_SND_MESON_AUDIN) += snd-soc-meson-audin.o
+ obj-$(CONFIG_SND_MESON_AXG_FIFO) += snd-soc-meson-axg-fifo.o
+ obj-$(CONFIG_SND_MESON_AXG_FRDDR) += snd-soc-meson-axg-frddr.o
+ obj-$(CONFIG_SND_MESON_AXG_TODDR) += snd-soc-meson-axg-toddr.o
+diff --git a/sound/soc/meson/audin-fifo.c b/sound/soc/meson/audin-fifo.c
+new file mode 100644
+index 000000000000..52c3794c8b7b
+--- /dev/null
++++ b/sound/soc/meson/audin-fifo.c
+@@ -0,0 +1,405 @@
++// SPDX-License-Identifier: GPL-2.0
++//
++// Copyright (c) 2026 BayLibre, SAS.
++// Author: Valerio Setti <vsetti@baylibre.com>
++
++#include <linux/bitfield.h>
++#include <linux/dma-mapping.h>
++#include <linux/hrtimer.h>
++#include <linux/math64.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++#include <linux/wordpart.h>
++#include <sound/pcm_params.h>
++#include <sound/soc.h>
++#include <sound/soc-dai.h>
++
++#include "audin.h"
++
++/* FIFO registers */
++#define AUDIN_FIFO_START	0x00
++#define AUDIN_FIFO_END		0x04
++#define AUDIN_FIFO_PTR		0x08
++
++/* FIFOx_CTRL1 registers and bits */
++#define AUDIN_FIFO_CTRL1			0x18
++#define  AUDIN_FIFO_CTRL1_DIN_BYTE_NUM_MASK	GENMASK(3, 2)
++#define  AUDIN_FIFO_CTRL1_DIN_POS_01_MASK	GENMASK(1, 0)
++
++/* When the FIFO is full the data is bulk transferred to memory. */
++#define AUDIN_FIFO_LANE_SIZE		8 /* bytes */
++#define AUDIN_FIFO_I2S_BLOCK		(AUDIN_FIFO_LANE_SIZE * 32) /* 256 bytes */
++
++static const struct snd_pcm_hardware audin_fifo_pcm_hw = {
++	.info = (SNDRV_PCM_INFO_INTERLEAVED |
++		 SNDRV_PCM_INFO_MMAP |
++		 SNDRV_PCM_INFO_MMAP_VALID |
++		 SNDRV_PCM_INFO_BLOCK_TRANSFER |
++		 SNDRV_PCM_INFO_PAUSE),
++	.formats = SNDRV_PCM_FMTBIT_S16_LE,
++	.rate_min = 5512,
++	.rate_max = 192000,
++	.channels_min = 2,
++	.channels_max = 2,
++	/*
++	 * The FIFO only moves data to the memory once it is full, so its pointer
++	 * progresses one block at a time.
++	 */
++	.period_bytes_min = 2 * AUDIN_FIFO_I2S_BLOCK,
++	.period_bytes_max = UINT_MAX, /* Bounded by buffer_bytes_max */
++	.periods_min = 2,
++	.periods_max = UINT_MAX,
++	/*
++	 * It's 1 MB. There is no physical constraint for this; it's only meant to
++	 * provide some decently large buffer size where to store incoming data
++	 * and fit various period_bytes requests.
++	 */
++	.buffer_bytes_max = 4096 * AUDIN_FIFO_I2S_BLOCK,
++};
++
++struct audin_fifo_dai_data {
++	/*
++	 * The AUDIN peripheral has an IRQ to signal when data is received, but
++	 * it cannot grant a periodic behavior. The reason is that the register
++	 * which holds the address which triggers the IRQ must be updated
++	 * continuously. This creates a risk of overflow if for any reason the
++	 * ISR execution is delayed. Using a periodic timer is therefore simpler
++	 * and more reliable.
++	 */
++	struct hrtimer polling_timer;
++	struct snd_soc_dai *dai;
++	struct snd_pcm_substream *substream;
++	unsigned int period_bytes;
++	unsigned int byte_rate;
++	unsigned int last_pos; /* Position inside the allocated read buffer. */
++	bool running;
++};
++
++static unsigned int audin_fifo_pos(struct snd_soc_dai *dai,
++				   struct snd_pcm_runtime *runtime)
++{
++	unsigned int ptr = lower_32_bits(runtime->dma_addr);
++
++	regmap_read(dai->component->regmap, dai->driver->base + AUDIN_FIFO_PTR, &ptr);
++
++	return ptr - lower_32_bits(runtime->dma_addr);
++}
++
++static ktime_t audin_fifo_bytes_to_ns(struct audin_fifo_dai_data *data,
++				      unsigned int bytes)
++{
++	return div_u64((u64)bytes * NSEC_PER_SEC, data->byte_rate);
++}
++
++static int audin_fifo_dai_trigger(struct snd_pcm_substream *substream, int cmd,
++				  struct snd_soc_dai *dai)
++{
++	struct audin_fifo_dai_data *data = snd_soc_dai_dma_data_get_capture(dai);
++	struct snd_soc_component *component = dai->component;
++	int ret;
++
++	switch (cmd) {
++	case SNDRV_PCM_TRIGGER_START:
++	case SNDRV_PCM_TRIGGER_RESUME:
++	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
++		/*
++		 * Trigger runs in atomic context: use regmap directly since
++		 * snd_soc_component_update_bits() takes the component io_mutex.
++		 */
++		ret = regmap_update_bits(component->regmap,
++					 dai->driver->base + AUDIN_FIFO_CTRL,
++					 AUDIN_FIFO_CTRL_EN, AUDIN_FIFO_CTRL_EN);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to enable FIFO on trigger");
++
++		WRITE_ONCE(data->running, true);
++		hrtimer_start(&data->polling_timer,
++			      audin_fifo_bytes_to_ns(data, data->period_bytes),
++			      HRTIMER_MODE_REL_SOFT);
++		break;
++	case SNDRV_PCM_TRIGGER_SUSPEND:
++	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
++	case SNDRV_PCM_TRIGGER_STOP:
++		WRITE_ONCE(data->running, false);
++		/*
++		 * PCM stream lock is held here so we cannot call hrtimer_cancel()
++		 * which might block if timer's callback is running. Timer is
++		 * properly stopped in sync_stop() and shutdown() callbacks.
++		 */
++		hrtimer_try_to_cancel(&data->polling_timer);
++		ret = regmap_update_bits(component->regmap,
++					 dai->driver->base + AUDIN_FIFO_CTRL,
++					 AUDIN_FIFO_CTRL_EN, 0);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to disable FIFO on trigger");
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int audin_fifo_dai_prepare(struct snd_pcm_substream *substream,
++				  struct snd_soc_dai *dai)
++{
++	struct audin_fifo_dai_data *data = snd_soc_dai_dma_data_get_capture(dai);
++	struct snd_soc_component *component = dai->component;
++	struct snd_pcm_runtime *runtime = substream->runtime;
++	dma_addr_t dma_end = runtime->dma_addr + runtime->dma_bytes - AUDIN_FIFO_LANE_SIZE;
++	unsigned int val;
++
++	data->last_pos = 0;
++
++	/*
++	 * Setup memory boundaries.
++	 * Note: DMA has a 32-bit mask, so it's OK to take lower 32 bits.
++	 */
++	snd_soc_component_write(component, dai->driver->base + AUDIN_FIFO_START,
++				lower_32_bits(runtime->dma_addr));
++	snd_soc_component_write(component, dai->driver->base + AUDIN_FIFO_PTR,
++				lower_32_bits(runtime->dma_addr));
++	snd_soc_component_write(component, dai->driver->base + AUDIN_FIFO_END,
++				lower_32_bits(dma_end));
++
++	/* Load new addresses (both LOAD and UG are self-clearing). */
++	val = AUDIN_FIFO_CTRL_LOAD | AUDIN_FIFO_CTRL_UG;
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL, val, val);
++
++	/* Reset (RST is self-clearing). */
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL,
++				      AUDIN_FIFO_CTRL_RST,
++				      AUDIN_FIFO_CTRL_RST);
++
++	return 0;
++}
++
++static int audin_fifo_dai_hw_params(struct snd_pcm_substream *substream,
++				    struct snd_pcm_hw_params *params,
++				    struct snd_soc_dai *dai)
++{
++	struct snd_soc_component *component = dai->component;
++	struct audin_fifo_dai_data *data = snd_soc_dai_dma_data_get_capture(dai);
++	unsigned int val;
++
++	/*
++	 * The I2S input decoder passes 24 bits of left-justified data
++	 * but for the time being we only support 16 bit formatted samples
++	 * which means that we drop the LSB.
++	 */
++	val = FIELD_PREP(AUDIN_FIFO_CTRL1_DIN_POS_01_MASK, 1);
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL1,
++				      AUDIN_FIFO_CTRL1_DIN_POS_01_MASK,
++				      val);
++
++	/* Set sample size to 2 bytes (16 bit) */
++	val = FIELD_PREP(AUDIN_FIFO_CTRL1_DIN_BYTE_NUM_MASK, 1);
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL1,
++				      AUDIN_FIFO_CTRL1_DIN_BYTE_NUM_MASK,
++				      val);
++
++	/*
++	 * This is a bit counterintuitive. Even though the platform has a single
++	 * pin for I2S input which would mean that we can only support 2
++	 * channels, doing so would cause samples to be stored in a weird way
++	 * into the FIFO: all the samples from the 1st channel on the 1st half
++	 * of the FIFO, then samples from the 2nd channel in the other half. Of
++	 * course extra work would be required to properly interleave them
++	 * before returning to the userspace.
++	 * Setting a single channel mode instead solves the problem: samples
++	 * from 1st and 2nd channel are stored interleaved and sequentially in
++	 * the FIFO.
++	 */
++	val = FIELD_PREP(AUDIN_FIFO_CTRL_CHAN_MASK, 1);
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL,
++				      AUDIN_FIFO_CTRL_CHAN_MASK, val);
++
++	/*
++	 * FIFO is filled line by line and each of them is 8 bytes. The
++	 * problem is that each line is filled starting from the end,
++	 * so we need to properly reorder them before moving to the
++	 * RAM. This is the value required to properly re-order samples stored
++	 * in 16 bit format.
++	 */
++	val = FIELD_PREP(AUDIN_FIFO_CTRL_ENDIAN_MASK, 6);
++	snd_soc_component_update_bits(component, dai->driver->base + AUDIN_FIFO_CTRL,
++				      AUDIN_FIFO_CTRL_ENDIAN_MASK, val);
++
++	/* Used by the polling timer to convert a byte count into a delay. */
++	data->period_bytes = params_period_bytes(params);
++	data->byte_rate = params_rate(params) * params_channels(params) *
++			  params_physical_width(params) / BITS_PER_BYTE;
++
++	data->substream = substream;
++
++	return 0;
++}
++
++static int audin_fifo_dai_startup(struct snd_pcm_substream *substream,
++				  struct snd_soc_dai *dai)
++{
++	int ret;
++
++	snd_soc_set_runtime_hwparams(substream, &audin_fifo_pcm_hw);
++
++	ret = snd_pcm_hw_constraint_step(substream->runtime, 0,
++					 SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
++					 AUDIN_FIFO_I2S_BLOCK);
++	if (ret < 0) {
++		dev_err(dai->dev, "Failed to set constraint on buffer_bytes %d\n", ret);
++		return ret;
++	}
++
++	ret = snd_pcm_hw_constraint_step(substream->runtime, 0,
++					 SNDRV_PCM_HW_PARAM_PERIOD_BYTES,
++					 AUDIN_FIFO_I2S_BLOCK);
++	if (ret < 0) {
++		dev_err(dai->dev, "Failed to set constraint on period_bytes %d\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void audin_fifo_dai_shutdown(struct snd_pcm_substream *substream,
++				    struct snd_soc_dai *dai)
++{
++	struct audin_fifo_dai_data *data = snd_soc_dai_dma_data_get_capture(dai);
++
++	hrtimer_cancel(&data->polling_timer);
++}
++
++static int audin_fifo_dai_pcm_new(struct snd_soc_pcm_runtime *rtd,
++				  struct snd_soc_dai *dai)
++{
++	int ret;
++
++	ret = dma_coerce_mask_and_coherent(dai->dev, DMA_BIT_MASK(32));
++	if (ret) {
++		dev_err(dai->dev, "Failed to set DMA mask %d\n", ret);
++		return ret;
++	}
++
++	ret = snd_pcm_set_managed_buffer_all(rtd->pcm, SNDRV_DMA_TYPE_DEV,
++					     dai->dev,
++					     audin_fifo_pcm_hw.buffer_bytes_max,
++					     audin_fifo_pcm_hw.buffer_bytes_max);
++	if (ret) {
++		dev_err(dai->dev, "Failed to set PCM managed buffer %d\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static enum hrtimer_restart audin_fifo_timer_cb(struct hrtimer *timer)
++{
++	struct audin_fifo_dai_data *data =
++		container_of(timer, struct audin_fifo_dai_data, polling_timer);
++	struct snd_pcm_substream *substream = data->substream;
++	struct snd_pcm_runtime *runtime = substream->runtime;
++	unsigned int curr_pos;
++	unsigned int delta, elapsed_periods_bytes, extra_bytes, sleep_bytes;
++
++	/*
++	 * Take the stream lock to prevent userspace from issuing a quick
++	 * PAUSE_PUSH -> PAUSE_RELEASE transition while we're running this
++	 * callback. Doing so would cause "hrtimer_forward_now()" to be called
++	 * (see below) while the timer is already enqueued.
++	 */
++	guard(pcm_stream_lock_irqsave)(substream);
++
++	/* Stopped, or a trigger already re-armed the timer while we waited. */
++	if (!READ_ONCE(data->running) || hrtimer_is_queued(timer))
++		return HRTIMER_NORESTART;
++
++	curr_pos = audin_fifo_pos(data->dai, runtime);
++	delta = (curr_pos >= data->last_pos) ?
++		curr_pos - data->last_pos :
++		(runtime->dma_bytes - data->last_pos) + curr_pos;
++	extra_bytes = delta % data->period_bytes;
++	elapsed_periods_bytes = delta - extra_bytes;
++
++	/* Report only when the period is completed. */
++	if (delta >= data->period_bytes) {
++		data->last_pos = data->last_pos + elapsed_periods_bytes;
++		if (data->last_pos >= runtime->dma_bytes)
++			data->last_pos %= runtime->dma_bytes;
++		snd_pcm_period_elapsed_under_stream_lock(substream);
++	}
++
++	/* Reporting the period might stop the stream on XRUN. */
++	if (!READ_ONCE(data->running))
++		return HRTIMER_NORESTART;
++
++	/* Sleep until the period is completed. */
++	sleep_bytes = round_up(data->period_bytes - extra_bytes, AUDIN_FIFO_I2S_BLOCK);
++	hrtimer_forward_now(timer, audin_fifo_bytes_to_ns(data, sleep_bytes));
++
++	return HRTIMER_RESTART;
++}
++
++static int audin_fifo_dai_probe(struct snd_soc_dai *dai)
++{
++	struct audin_fifo_dai_data *data;
++
++	data = kzalloc_obj(*data);
++	if (!data)
++		return -ENOMEM;
++
++	data->dai = dai;
++
++	hrtimer_setup(&data->polling_timer, audin_fifo_timer_cb, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_REL_SOFT);
++
++	snd_soc_dai_dma_data_set_capture(dai, data);
++
++	return 0;
++}
++
++static int audin_fifo_dai_remove(struct snd_soc_dai *dai)
++{
++	kfree(snd_soc_dai_dma_data_get_capture(dai));
++
++	return 0;
++}
++
++const struct snd_soc_dai_ops audin_fifo_dai_ops = {
++	.trigger	= audin_fifo_dai_trigger,
++	.prepare	= audin_fifo_dai_prepare,
++	.hw_params	= audin_fifo_dai_hw_params,
++	.startup	= audin_fifo_dai_startup,
++	.shutdown	= audin_fifo_dai_shutdown,
++	.pcm_new	= audin_fifo_dai_pcm_new,
++	.probe		= audin_fifo_dai_probe,
++	.remove		= audin_fifo_dai_remove,
++};
++
++snd_pcm_uframes_t audin_fifo_component_pointer(struct snd_soc_component *component,
++					       struct snd_pcm_substream *substream)
++{
++	struct snd_pcm_runtime *runtime = substream->runtime;
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	struct snd_soc_dai *dai = snd_soc_rtd_to_cpu(rtd, 0);
++
++	return bytes_to_frames(runtime, audin_fifo_pos(dai, runtime));
++}
++
++/*
++ * sync_stop() is called before hw_params(), hw_free(), suspend(), prepare().
++ * Cancelling the hrtimer here ensures the timer is really stopped even in
++ * case the stream is run->stop->prepare->start.
++ */
++int audin_fifo_sync_stop(struct snd_soc_component *component, struct snd_pcm_substream *substream)
++{
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	struct snd_soc_dai *dai = snd_soc_rtd_to_cpu(rtd, 0);
++	struct audin_fifo_dai_data *data = snd_soc_dai_dma_data_get_capture(dai);
++
++	hrtimer_cancel(&data->polling_timer);
++	WRITE_ONCE(data->running, false);
++
++	return 0;
++}
+diff --git a/sound/soc/meson/audin-formatter-i2s.c b/sound/soc/meson/audin-formatter-i2s.c
+new file mode 100644
+index 000000000000..8bbb5cdb52dc
+--- /dev/null
++++ b/sound/soc/meson/audin-formatter-i2s.c
+@@ -0,0 +1,174 @@
++// SPDX-License-Identifier: GPL-2.0
++//
++// Copyright (c) 2026 BayLibre, SAS.
++// Author: Valerio Setti <vsetti@baylibre.com>
++
++#include <linux/bitfield.h>
++#include <linux/regmap.h>
++#include <sound/soc.h>
++#include <sound/soc-dai.h>
++
++#include "audin.h"
++#include "gx-formatter.h"
++
++/* I2SIN_CTRL register and bits */
++#define AUDIN_I2SIN_CTRL			0x40
++#define  AUDIN_I2SIN_CTRL_I2SIN_DIR		BIT(0)
++#define  AUDIN_I2SIN_CTRL_I2SIN_CLK_SEL		BIT(1)
++#define  AUDIN_I2SIN_CTRL_I2SIN_LRCLK_SEL	BIT(2)
++#define  AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV	BIT(3)
++#define  AUDIN_I2SIN_CTRL_I2SIN_LRCLK_SKEW_MASK	GENMASK(6, 4)
++#define  AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV	BIT(7)
++#define  AUDIN_I2SIN_CTRL_I2SIN_SIZE_MASK	GENMASK(9, 8)
++#define  AUDIN_I2SIN_CTRL_I2SIN_CHAN_EN_MASK	GENMASK(13, 10)
++#define  AUDIN_I2SIN_CTRL_I2SIN_EN		BIT(15)
++
++static struct snd_soc_dai *
++audin_formatter_i2s_get_be(struct snd_soc_dapm_widget *w)
++{
++	struct snd_soc_dapm_path *p;
++	struct snd_soc_dai *be;
++
++	snd_soc_dapm_widget_for_each_source_path(w, p) {
++		if (!p->connect)
++			continue;
++
++		if (p->source->id == snd_soc_dapm_dai_out)
++			return (struct snd_soc_dai *)p->source->priv;
++
++		be = audin_formatter_i2s_get_be(p->source);
++		if (be)
++			return be;
++	}
++
++	return NULL;
++}
++
++static struct gx_stream *
++audin_formatter_i2s_get_stream(struct snd_soc_dapm_widget *w)
++{
++	struct snd_soc_dai *be = audin_formatter_i2s_get_be(w);
++
++	if (!be)
++		return NULL;
++
++	return snd_soc_dai_dma_data_get_capture(be);
++}
++
++static void audin_formatter_i2s_enable(struct regmap *map)
++{
++	regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++			   AUDIN_I2SIN_CTRL_I2SIN_EN,
++			   AUDIN_I2SIN_CTRL_I2SIN_EN);
++}
++
++static void audin_formatter_i2s_disable(struct regmap *map)
++{
++	regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++			   AUDIN_I2SIN_CTRL_I2SIN_EN, 0);
++}
++
++static int audin_formatter_i2s_prepare(struct regmap *map,
++				       const struct gx_formatter_hw *quirks,
++				       struct gx_stream *ts)
++{
++	unsigned int val;
++	int ret;
++
++	/*
++	 * I2S decoder always outputs 24 bits to the FIFO according to the
++	 * manual. The only thing we can change through
++	 * AUDIN_I2SIN_CTRL_I2SIN_SIZE_MASK is the following:
++	 * - 0 -> output[23:0] = {original[23:8],8’d0}
++	 * - 1 -> output[23:0] = {original[23:6],6’d0}
++	 * - 2 -> output[23:0] = {original[23:4],4’d0}
++	 * - 3 -> output[23:0] = {original[23:0]}
++	 *
++	 * We use 3 here and, in case of 16 bit format, we filter unnecessary
++	 * bytes at FIFO stage.
++	 * Note: data is left-justified, so in case of 16 bits samples, this
++	 *       means that the LSB is to be discarded at FIFO level and the
++	 *       relevant part is in bits [23:8].
++	 */
++	val = FIELD_PREP(AUDIN_I2SIN_CTRL_I2SIN_SIZE_MASK, 3);
++	ret = regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++				 AUDIN_I2SIN_CTRL_I2SIN_SIZE_MASK, val);
++	if (ret)
++		return ret;
++
++	/*
++	 * The manual claims that this platform supports up to 4 streams
++	 * (8 channels), but currently only 1 stream (2 channels) has been
++	 * tested and it's supported.
++	 */
++	val = FIELD_PREP(AUDIN_I2SIN_CTRL_I2SIN_CHAN_EN_MASK, 1);
++	ret = regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++				 AUDIN_I2SIN_CTRL_I2SIN_CHAN_EN_MASK, val);
++	if (ret)
++		return ret;
++
++	/*
++	 * Use clocks from AIU and not from the pads since we only want to
++	 * support master mode.
++	 */
++	val = AUDIN_I2SIN_CTRL_I2SIN_CLK_SEL |
++	      AUDIN_I2SIN_CTRL_I2SIN_LRCLK_SEL |
++	      AUDIN_I2SIN_CTRL_I2SIN_DIR;
++	ret = regmap_update_bits(map, AUDIN_I2SIN_CTRL, val, val);
++	if (ret)
++		return ret;
++
++	switch (ts->iface->fmt & SND_SOC_DAIFMT_INV_MASK) {
++	case SND_SOC_DAIFMT_IB_NF:
++		val = AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV;
++		break;
++	case SND_SOC_DAIFMT_NB_IF:
++		val = AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV;
++		break;
++	case SND_SOC_DAIFMT_IB_IF:
++		val = AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV | AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV;
++		break;
++	case SND_SOC_DAIFMT_NB_NF:
++		val = 0;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	ret = regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++				 AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV |
++				 AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV, val);
++	if (ret)
++		return ret;
++
++	switch (ts->iface->fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
++	case SND_SOC_DAIFMT_I2S:
++		val = 1;
++		break;
++	case SND_SOC_DAIFMT_LEFT_J:
++		val = 0;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	val = FIELD_PREP(AUDIN_I2SIN_CTRL_I2SIN_LRCLK_SKEW_MASK, val);
++	ret = regmap_update_bits(map, AUDIN_I2SIN_CTRL,
++				 AUDIN_I2SIN_CTRL_I2SIN_LRCLK_SKEW_MASK,
++				 val);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static const struct gx_formatter_ops audin_formatter_i2s_ops = {
++	.get_stream	= audin_formatter_i2s_get_stream,
++	.prepare	= audin_formatter_i2s_prepare,
++	.enable		= audin_formatter_i2s_enable,
++	.disable	= audin_formatter_i2s_disable,
++};
++
++const struct gx_formatter_driver audin_formatter_i2s_drv = {
++	.ops		= &audin_formatter_i2s_ops,
++};
+diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
+new file mode 100644
+index 000000000000..058e256883cc
+--- /dev/null
++++ b/sound/soc/meson/audin.c
+@@ -0,0 +1,189 @@
++// SPDX-License-Identifier: GPL-2.0
++//
++// Copyright (c) 2026 BayLibre, SAS.
++// Author: Valerio Setti <vsetti@baylibre.com>
++
++#include <linux/clk.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <sound/soc.h>
++
++#include <dt-bindings/sound/meson-audin.h>
++#include "audin.h"
++#include "gx-formatter.h"
++
++#define AUDIN_FIFO0_BASE	0x80
++#define AUDIN_FIFO1_BASE	0xCC
++#define AUDIN_FIFO2_BASE	0x114
++
++static const char * const audin_fifo_input_sel_texts[] = {
++	"SPDIF", "I2S", "PCM", "HDMI", "Demodulator"
++};
++
++static SOC_ENUM_SINGLE_DECL(audin_fifo0_input_sel_enum, AUDIN_FIFO0_BASE + AUDIN_FIFO_CTRL,
++			    AUDIN_FIFO_CTRL_DIN_SEL_OFF,
++			    audin_fifo_input_sel_texts);
++static SOC_ENUM_SINGLE_DECL(audin_fifo1_input_sel_enum, AUDIN_FIFO1_BASE + AUDIN_FIFO_CTRL,
++			    AUDIN_FIFO_CTRL_DIN_SEL_OFF,
++			    audin_fifo_input_sel_texts);
++static SOC_ENUM_SINGLE_DECL(audin_fifo2_input_sel_enum, AUDIN_FIFO2_BASE + AUDIN_FIFO_CTRL,
++			    AUDIN_FIFO_CTRL_DIN_SEL_OFF,
++			    audin_fifo_input_sel_texts);
++
++static const struct snd_kcontrol_new audin_fifo0_input_sel_mux =
++	SOC_DAPM_ENUM("FIFO0 Input Source", audin_fifo0_input_sel_enum);
++static const struct snd_kcontrol_new audin_fifo1_input_sel_mux =
++	SOC_DAPM_ENUM("FIFO1 Input Source", audin_fifo1_input_sel_enum);
++static const struct snd_kcontrol_new audin_fifo2_input_sel_mux =
++	SOC_DAPM_ENUM("FIFO2 Input Source", audin_fifo2_input_sel_enum);
++
++#define AUDIN_WIDGET_I2S_FORMATTER	0
++
++static struct snd_soc_dapm_widget audin_dapm_widgets[] = {
++	[AUDIN_WIDGET_I2S_FORMATTER] =
++		SND_SOC_DAPM_PGA_E("I2S Formatter", SND_SOC_NOPM, 0, 0, NULL, 0,
++				   gx_formatter_event,
++				   (SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_PRE_PMD)),
++	SND_SOC_DAPM_MUX("FIFO0 SRC SEL", SND_SOC_NOPM, 0, 0,
++			 &audin_fifo0_input_sel_mux),
++	SND_SOC_DAPM_MUX("FIFO1 SRC SEL", SND_SOC_NOPM, 0, 0,
++			 &audin_fifo1_input_sel_mux),
++	SND_SOC_DAPM_MUX("FIFO2 SRC SEL", SND_SOC_NOPM, 0, 0,
++			 &audin_fifo2_input_sel_mux),
++};
++
++static const struct snd_soc_dapm_route audin_dapm_routes[] = {
++	{ "FIFO0 SRC SEL", "I2S", "I2S Formatter" },
++	{ "FIFO0 Capture", NULL, "FIFO0 SRC SEL" },
++	{ "FIFO1 SRC SEL", "I2S", "I2S Formatter" },
++	{ "FIFO1 Capture", NULL, "FIFO1 SRC SEL" },
++	{ "FIFO2 SRC SEL", "I2S", "I2S Formatter" },
++	{ "FIFO2 Capture", NULL, "FIFO2 SRC SEL" },
++};
++
++static struct snd_soc_dai_driver audin_dai_drv[] = {
++	[AUDIN_FIFO_0] = {
++		.name = "FIFO0",
++		.base = AUDIN_FIFO0_BASE,
++		.capture = {
++			.stream_name	= "FIFO0 Capture",
++			.channels_min	= 2,
++			.channels_max	= 2,
++			.rates		= SNDRV_PCM_RATE_CONTINUOUS,
++			.rate_min	= 5512,
++			.rate_max	= 192000,
++			.formats	= SNDRV_PCM_FMTBIT_S16_LE,
++		},
++		.ops = &audin_fifo_dai_ops,
++	},
++	[AUDIN_FIFO_1] = {
++		.name = "FIFO1",
++		.base = AUDIN_FIFO1_BASE,
++		.capture = {
++			.stream_name	= "FIFO1 Capture",
++			.channels_min	= 2,
++			.channels_max	= 2,
++			.rates		= SNDRV_PCM_RATE_CONTINUOUS,
++			.rate_min	= 5512,
++			.rate_max	= 192000,
++			.formats	= SNDRV_PCM_FMTBIT_S16_LE,
++		},
++		.ops = &audin_fifo_dai_ops,
++	},
++	[AUDIN_FIFO_2] = {
++		.name = "FIFO2",
++		.base = AUDIN_FIFO2_BASE,
++		.capture = {
++			.stream_name	= "FIFO2 Capture",
++			.channels_min	= 2,
++			.channels_max	= 2,
++			.rates		= SNDRV_PCM_RATE_CONTINUOUS,
++			.rate_min	= 5512,
++			.rate_max	= 192000,
++			.formats	= SNDRV_PCM_FMTBIT_S16_LE,
++		},
++		.ops = &audin_fifo_dai_ops,
++	},
++};
++
++static const struct snd_soc_component_driver audin_component = {
++	.dapm_widgets = audin_dapm_widgets,
++	.num_dapm_widgets = ARRAY_SIZE(audin_dapm_widgets),
++	.dapm_routes = audin_dapm_routes,
++	.num_dapm_routes = ARRAY_SIZE(audin_dapm_routes),
++	.pointer = audin_fifo_component_pointer,
++	.sync_stop = audin_fifo_sync_stop,
++};
++
++static const struct regmap_config audin_regmap_cfg = {
++	.reg_bits	= 32,
++	.val_bits	= 32,
++	.reg_stride	= 4,
++	.max_register	= 0x3fc,
++};
++
++static int audin_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	void __iomem *mmio;
++	struct regmap *regmap;
++	struct clk *clk;
++	int ret;
++
++	ret = device_reset(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to reset device\n");
++
++	mmio = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(mmio))
++		return dev_err_probe(dev, PTR_ERR(mmio), "Failed to ioremap memory\n");
++
++	regmap = devm_regmap_init_mmio(dev, mmio, &audin_regmap_cfg);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
++
++	clk = devm_clk_get_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk), "Failed to get clock\n");
++
++	ret = gx_formatter_create(dev, &audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER],
++				  &audin_formatter_i2s_drv, regmap);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to allocate formatter\n");
++
++	ret = devm_snd_soc_register_component(dev, &audin_component,
++					      audin_dai_drv, ARRAY_SIZE(audin_dai_drv));
++	if (ret) {
++		gx_formatter_free(&audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER]);
++		return dev_err_probe(dev, ret, "Failed to register component\n");
++	}
++
++	return 0;
++}
++
++static void audin_remove(struct platform_device *pdev)
++{
++	gx_formatter_free(&audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER]);
++}
++
++static const struct of_device_id audin_of_match[] = {
++	{ .compatible = "amlogic,gxbb-audin" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, audin_of_match);
++
++static struct platform_driver audin_driver = {
++	.driver = {
++		.name = "gx-audin",
++		.of_match_table = audin_of_match,
++	},
++	.probe = audin_probe,
++	.remove = audin_remove,
++};
++module_platform_driver(audin_driver);
++
++MODULE_DESCRIPTION("Meson GX AUDIN driver");
++MODULE_AUTHOR("Valerio Setti <vsetti@baylibre.com>");
++MODULE_LICENSE("GPL");
+diff --git a/sound/soc/meson/audin.h b/sound/soc/meson/audin.h
+new file mode 100644
+index 000000000000..7f3b58a780c0
+--- /dev/null
++++ b/sound/soc/meson/audin.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: (GPL-2.0 OR MIT) */
++/*
++ * Copyright (c) 2026 BayLibre, SAS.
++ * Author: Valerio Setti <vsetti@baylibre.com>
++ */
++
++#ifndef _MESON_AUDIN_H
++#define _MESON_AUDIN_H
++
++#include "gx-formatter.h"
++
++/* FIFOx CTRL registers and bits */
++#define AUDIN_FIFO_CTRL			0x14
++#define  AUDIN_FIFO_CTRL_EN		BIT(0)
++#define  AUDIN_FIFO_CTRL_RST		BIT(1)
++#define  AUDIN_FIFO_CTRL_LOAD		BIT(2)
++#define  AUDIN_FIFO_CTRL_DIN_SEL_OFF	3
++#define  AUDIN_FIFO_CTRL_ENDIAN_MASK	GENMASK(10, 8)
++#define  AUDIN_FIFO_CTRL_CHAN_MASK	GENMASK(14, 11)
++#define  AUDIN_FIFO_CTRL_UG		BIT(15)
++
++extern const struct gx_formatter_driver audin_formatter_i2s_drv;
++
++extern const struct snd_soc_dai_ops audin_fifo_dai_ops;
++extern snd_pcm_uframes_t audin_fifo_component_pointer(struct snd_soc_component *component,
++						      struct snd_pcm_substream *substream);
++extern int audin_fifo_sync_stop(struct snd_soc_component *component,
++				struct snd_pcm_substream *substream);
++
++#endif
 
 -- 
 2.47.3
