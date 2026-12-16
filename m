@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797400133;
-	b=HgIjQzex9u2omuxWTbpYzaTuTIKtZDUiVZPEeIAB2/BnrtEsUUPd4gD/tsP9NK6HDjXr
-	 r3g4MiPQyCzxGwr7dum8yMXB9taLdgkZmAfBd5+zcBCVrFhz6baQVtsDGWCLxXuKf3jyb
-	 klGsKTgbElNloE4kFYfwDaHBh9geGPwNEHVqp3E9VcEpXoIKxhmjuIzH6+v5SEwRcjasp
-	 TtmXLIAD0ygxiBbWvEDWRPOcLX9+NSJLE16ovyzDI3lDjsOvm4nWdc1708WpCXxRby0x8
-	 kVS5Lq/L77JgPbv0VfjdnfqURetGVfAFlP6FcCyturyCLDrfwE79K1dlrZGiHR17Oig==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400133;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
-	b=iIw0d1NphQn2qz3+pVXpCQpabWviyeVk+wANk+u05l5KpzoZsTX/S5vtGtPh4+LBSN7Z
-	 raGmb1I1Aeb3ql44cLhW/yxSRN8pSnwpZso4OzcgPz6Vu8wGusl0hwOZnRDjf2iVIQf9U
-	 5JEXzCAJVzsSU76VHxHiVKJieIghUCvAV19jqK8HPVGelF8uXIrcp5sBDG2pu7/DJCftt
-	 mXK4uZ2Fzwb6w2WeGK+HRiZo8JWlU79zqgh280vUKfYNNPbilLUfVGxvRyRL7d/FGVgRw
-	 FRGOmU//e2HO1PTBJtONGGYdGEb5sYO3UXL2yTRGHOPqo/hwmyifyji0gwrG8gO9i1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.116
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2116.outbound.protection.partner.outlook.cn [139.219.17.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797400525;
+	b=LyFayjq6VNMQr/L7veCTI+KZsvcKcLvHDiLGuZoAfrboni33lD9otHlgNrQDCcPZNn0b
+	 g1hfQB0zK7GU0b4R8seMCyqwOG02/QLWMyR8SMs/oQ/kUUcEz5ewKybRKPT5g4QnmkD6N
+	 uJlwuHbtD1Gks4Qt7sYkz3xjmj4v/9PjWpeh6wWbo3F3YYc95AP7c9kEIW0TQJTa5Ha1F
+	 YOBGs66+5tE7Su8HSub3gB6p1dhyHC+ISxPcxRXWWvxjj+IdCstuzQxS2C6lvcmKrHqV4
+	 vcOiHpr+9Cng88F71ZOSmc7g3UN3zu1oS3zoquKzTl1PXNGi7z8Uv+s/fXSPvUwmY6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400525;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=86+tTEHsJrVj54dLNBDkjoqBWtp4gu0Svm33TR3/18k=;
+	b=ZIXFx2RR+hrbSKmgdpBblK3F66BlyMpGl3F2yIs/6bp/qFtcLHO4Fj4elXBxm6xqq0ib
+	 5eQoaMRo1TfgggmYRuMndoTn7UGAEpcWt0+nYWLNNVvLkx4vrLBOt+p9T98B1+z15jd+X
+	 OVCgfR1jHd75IBWCOqSr8+JRRfjnkXPujGKAGwosEEns8vXvepTxhD1GaR5tvwYmkMMoQ
+	 xAEgYcrQv0anVg8SHc7w76mYO60Mr6uM8JMivyXYwp329zzr5zp7RpC2L8oIzRcC9LdeN
+	 EURgInRvQtGkUG2f4kMGNrLV9zEEuUACiifD8GJIqZa4z9EbUc1sUG5mSzxYzUK6Jjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf27cKIa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90E4606A32C;
-	Wed, 16 Dec 2026 05:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90E4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=CqMkQtZ3hU5rCDcmWmupZcgfQv4lZN+LK1jJftZAoz2sa4+DAsQwpeEzqSEiEd3fkgQyQ7+bTRc51QhgFvvre+LmnO2teX0laEIfKWSjtHHIiERwuHTN5TqOfI2ZTjHoyG1Zf72CoZ+u9dyeQxIDddAzgcehkT+vC21brclmquyhXWLN7EL2sEF7JIZwCIcehI9eDWrohosGcly9y7E0b6gJgSQx7xDF0346qoOoHnLFkbbX191P2+n7cl04SqdWIiBY75uRJGA2YniZnnlRItXUZcwvfZ/Y6fllkkWqtrFfDzW+cyQXuYFd2hmLTnsYyoBgACH2ClNxCFOvRQCQeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hQEXg+4fQSXgLfsEj3A9oDaQbKrHdmTkDOIcnWAEws0=;
- b=VGgueDvWdM/O5gswOwuldmnQCQ/e6zjt5qnYmenNTi1W/EYtyQ1hN+/KmWWffjYmdjiC/PV1Slp82s+75AUzfRTizNyKMxmnCgd8MLDas9NQ8KeMw5AsmClIeQ9Ke8CAzmEYX+jm1czenBosXt8Cg/PeFGqC95JNVvADFOYjYKd4yoCOjtK/87J9kWFk//nFz5Lgwqm/MiGsm5aFE/ucMbHygLy0Qa7FiFUFRwfa4z3AxOI9NGq8QW26g609DoHfob27HKgwl/RzYE8T+EWdCJBT3roGMpo+zAyUnlCfB0J2W17ZOL5Wcu1l39fv6xXa4SN1IdykjseqIEvQmnIL6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12) by BJSPR01MB0708.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:1e::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:48:39 +0000
-Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- ([fe80::c362:8d6f:de71:524d]) by
- BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
- with mapi id 15.21.0688.018; Wed, 16 Dec 2026 05:48:37 +0000
-From: Mason Huo <mason.huo@starfivetech.com>
-To: Lee Jones <lee@kernel.org>,
-	Corey Minyard <corey@minyard.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	openipmi-developer@lists.sourceforge.net,
-	Mason Huo <mason.huo@starfivetech.com>
-Subject: [PATCH v3 1/3] dt-bindings: mfd: Add StarFive JHB100 SuperIO
-Date: Wed, 16 Dec 2026 13:48:27 +0800
-Message-ID: <20261216054829.2287291-2-mason.huo@starfivetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-References: <20261216054829.2287291-1-mason.huo@starfivetech.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SHXPR01CA0011.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:1b::20) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:d::12)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6249F606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:55:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf27cKIa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5CD31F00936;
+	Wed, 16 Dec 2026 05:55:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797400525;
+	bh=86+tTEHsJrVj54dLNBDkjoqBWtp4gu0Svm33TR3/18k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pf27cKIawceCzq78O+CE1gdjMvcRarqFiZqFHuOuQhJ7xI9At8ZfUEVv0ruLf3n/r
+	 F26E5YLSN/miEsZl2AKdSaNe3p2gHwPkOc+0VZjDmC2PhRjpNJfsq1e9I0pykXnVxQ
+	 NTLIDXOeHYd8RGX8kjUfn6EaDpifKMeyhOPNBjjYMYktSMoGJ8xSVnwYZjmEXgGWws
+	 TaZGwftveLUHGqWV5J4VuhoatFSpS2ByJhzefpZdZyYihCKNQLwdGvv+XTnLSle1mp
+	 PehFURKIWRkY9D8GJ/MCeVPrl00a2qiFs8dO8kNFxQWP7NMMw5ZEwmK86zkTrS2g/X
+	 vTcNhYqu0gMDg==
+Message-ID: <sashiko-outbox-272218@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 1/3] dt-bindings: nvmem: layouts: add Qualcomm EUI-48
+ address layout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-nvmem-byte-mask-for-split-macaddr-v7-1-4dfa1b4e15d3@oss.qualcomm.com>
+References: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
+ <20261216-nvmem-byte-mask-for-split-macaddr-v7-1-4dfa1b4e15d3@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,158 +61,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0708:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|52116014|376014|366016|18002099003|22082099003|10067099003|261026121527099003|38350700014|261009223027099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Qq9uwTNORAKsEYNnQhzE/ZhxPYU404cqvOzT+8VaGaoBBxobDUTdVRpRsbDu4dGQfbhvE8lNvvxu+6LaRV2hwEAofOzZFA4k07ctRrYSLVEiVoiQl5R0REQLL5Y4g00R4+8YiIFt0zJBWwVijvz6ghV++SRNWNBavOWz4KAMpNHvBIpYlYnYk/bwgiiSKb/m4kzAS8OwCn0DV3ZzL9Ww4xotHMKIbiZBHJMZ9noMKosDLc1JHX0dlnAqxA6WYkvrUdmuTglXvqoHFKyD2O/fuG1y8hly7A0h4/KL3+fbHaOXjcLakPNPtNeLhFXNrJ7z9ewzQ5J+tLhbuojZfc1wwk98Wv0X3dAHY9LOvXcQ8OisbWy3GDBbmAWIKAk4164/0W9o6JRc849wfudwrOisMarMcHbAaLG0t78UoKWS2DFEHRSScfBf5JIRq6AHzWRr23OgpusLRdD0kIoaqe+0erXtTUIM71+TY2LvA2DBVFlVD0m7OyN8ohMgFZA1pBMi0uAIVILwO0O0Ki8VtworT3V+hLNKXrnvXHS1m15x8UDc1sGgEFmOSeZ/yOaLEDG0
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(38350700014)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?kmK75oa7dOi8KpRakTRS0/UVgRC00oYLU0hzfpUhfXkACJdLTkRPDwGy/xyJ?=
- =?us-ascii?Q?mvtfwe2Bizf7HFi9hRCn84XA7uI47tgdJyiPfZ6FKfXIjgnRuOpgj5zjMM1i?=
- =?us-ascii?Q?LMeAGl6sFdVONsCzhKMo6tRssuXfkduSSU8Nqu27/esXXadCVb1S1Cw9vjZl?=
- =?us-ascii?Q?020Ygw+i5N/+EfLgB1Oa9flAmSFEB1oVvIdx+3Za4XiS7zrcpnavyBOzfAw1?=
- =?us-ascii?Q?rLGxuuxKr1b0pIzhI0tLh7sRJTVcGK88drr/2nrR77/PLAoI8hB8I2Cx+yBl?=
- =?us-ascii?Q?bEAZanW1Sa/T0RfsObZC0lr5BO6DZinuwgf89AUQpc4xcDyK7bs0vIAcdfI/?=
- =?us-ascii?Q?wgrOzu14LC/r2VA9UQbpeIsj8yb1jKyCPKnlSlvpkEhrZbCNwF0rQfXOVPfL?=
- =?us-ascii?Q?D0xgCTAxQofGOi10RBCsl6oSMpAqb64UBtGMqMFkYi0X8/TgBU0h+8t243/e?=
- =?us-ascii?Q?PAYYkaaLLLRp/JmsKI/mpnRjHsEKlqe3ksBufhnSakMq3hN2jPnoYr46YAqE?=
- =?us-ascii?Q?cFEsVs2ZKO04uerr4IQnblDM5uDyia9NgochEf3V1Rhydgpn/BfsdybEYlpu?=
- =?us-ascii?Q?THZ2iQUQLY1C3dsNFNKxW21SP9zw7PAnD3wWGE3Jrb1FR0tHXOvlhT9H4+k4?=
- =?us-ascii?Q?5yw+VUDxll05gwTyzW4XQjo03HqzDLciNG1tqsGDs/p1YmRNWVWrh8ruewqN?=
- =?us-ascii?Q?4m0R9v2iZUAdGDUW51bMLgk8WX4Gd0wtF2HsH8Dg2IMwO3sLUEq+aLxTXxLC?=
- =?us-ascii?Q?1HMdzpK1+9m0vf9VXXBTS9adZIRuAKsEoPFhV1xR8CZuRLSCEK9yIUBCLeu5?=
- =?us-ascii?Q?2Qh5xv98+TlXD0zOn27ktMv2h3HzMCb1PX7Xmt/wEmQ4Mj4fWV3tgdnINAUW?=
- =?us-ascii?Q?vkOuNHnobKdaSx/HOvGjRJPpkCB3bJSzMGRdu29j+kKSx6xv9fbzHSm54lVy?=
- =?us-ascii?Q?El+zweko+L2dDAJ03hoewQNT86/HVkCBGlaWCkIV01sThS0wFGq42PSw7V9l?=
- =?us-ascii?Q?9ZXHkbta8KMXMscwZM81iOHIRDlCOhWOp4Uosi2m4uaAJ9NW2UcH9tCoJC67?=
- =?us-ascii?Q?uPXzDernXysB6mrxEA4lQoX/vi6u7PeuVMVBoy8JiG9qgUCammxchgaq9ble?=
- =?us-ascii?Q?ujRbHy/P1a82oRyxLksiFaA2t2NCFeuXVpOwVqq4a83cwBdnySp5JLiM8pda?=
- =?us-ascii?Q?EbPAYkvzPvfB5TUV1XmUftZaP7PXdRtsrABrdadHOOehyBjTMIvHmtyupEAR?=
- =?us-ascii?Q?J82F5ChJmaDgsuusqFkPM7v+YjSx+vUAZGn66jFdwyzHd8y8Qg8FOFeBfVtw?=
- =?us-ascii?Q?li1+Ci6c+vFo6ZxwRZXl/nDH3mTutpn/pZZJ4qZVetdTh0Ctr3Kw5rHw9ZqI?=
- =?us-ascii?Q?5vGQWKZCG/PlPU+OpEpuwDhakWe6t8xBRCWOoSuLjtftCOBDq/cRl8iyrBBs?=
- =?us-ascii?Q?eCR18BX8wL35ZStPH9BsRdaZYH+/VYe6kx7G9znZbTfC4qgWRD3teM/E7AIZ?=
- =?us-ascii?Q?5S29nBeigKllh1SxasSOaHLYj33U/Tj2ft7Z1SMQ5+h6DEmWahafORzX5dhq?=
- =?us-ascii?Q?AOWCIqdPlu0RGt+ced6Wy3x8UCJkBVDm73mCDBzFtJrjGL8DRihpmhJie0To?=
- =?us-ascii?Q?L6OIu/NgqlKREtH3sehveiELCavMt25xHDj9VedbXXbTNyhrwsKckhodWQ1e?=
- =?us-ascii?Q?RdvOzvyUNvwOlGRakNdK6yzqNBljINtsI2mPCKc0pUqc6rnxRtC702dbGbcR?=
- =?us-ascii?Q?OKar10TFnGWgjlH72lk8R+1KxPjv0MM=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7daf7d53-8a30-48f1-9961-08df5b383b0b
-X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 05:48:37.7925
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +YsL+42cTmI92JmdGXlRpVJt57MMniWudXgxapOlhT+AE9OeAR2LKn08DA5XO0rtVwpFl1PlG+c6EoizdYji1CiDZHT9i16Pncg1+MSoxvU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0708
+Date: Wed, 16 Dec 2026 05:55:24 +0000
 
-The StarFive JHB100 BMC SoC has one SuperIO (SIO) block per eSPI
-controller, which the host accesses over the eSPI bus. Each block
-provides two IPMI Block Transfer (BT) channels, four IPMI Keyboard
-Controller Style (KCS) channels, a mailbox, a Post Code Capture (PCC)
-unit and a watchdog interface in a single register window. Every
-function has its own interrupt, and one more interrupt signals the
-de-assertion of the eSPI bus reset.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: nvmem: EUI-48-only layout blocks other QFPROM
+  cells
+- [Low] dt-bindings: nvmem: undocumented and 0-7 capped cell
+  unit-address suffix
+- [Low] dt-bindings: nvmem: contradictory zero-fill wording for
+  qcom,byte-mask
+--
 
-The layout of the block is fixed, so describe it as a single node. Its
-driver instantiates the functions.
+commit 6aa91820e2623026d6e7d1522205c8531e3829cd
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-Signed-off-by: Mason Huo <mason.huo@starfivetech.com>
----
- .../bindings/mfd/starfive,jhb100-sio.yaml     | 75 +++++++++++++++++++
- 1 file changed, 75 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
+dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
 
-diff --git a/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-new file mode 100644
-index 000000000000..dd618206bfe2
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mfd/starfive,jhb100-sio.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mfd/starfive,jhb100-sio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: StarFive JHB100 SuperIO Controller
-+
-+maintainers:
-+  - Mason Huo <mason.huo@starfivetech.com>
-+
-+description:
-+  The JHB100 BMC SoC has one SuperIO (SIO) block per eSPI controller, which
-+  the host accesses over the eSPI bus. Each block provides several host
-+  facing functions in a single register window, two IPMI Block Transfer (BT)
-+  channels, four IPMI Keyboard Controller Style (KCS) channels, a mailbox, a
-+  Post Code Capture (PCC) unit, which snoops the writes of the host to I/O
-+  port 0x80, and a watchdog interface, each with its own interrupt.
-+
-+properties:
-+  compatible:
-+    const: starfive,jhb100-sio
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: BT channel 0 interrupt
-+      - description: BT channel 1 interrupt
-+      - description: KCS channel 0 interrupt
-+      - description: KCS channel 1 interrupt
-+      - description: KCS channel 2 interrupt
-+      - description: KCS channel 3 interrupt
-+      - description: Mailbox interrupt
-+      - description: Post Code Capture interrupt
-+      - description: Watchdog interface interrupt
-+      - description: eSPI bus reset de-assertion interrupt
-+
-+  interrupt-names:
-+    items:
-+      - const: bt0
-+      - const: bt1
-+      - const: kcs0
-+      - const: kcs1
-+      - const: kcs2
-+      - const: kcs3
-+      - const: mbox
-+      - const: pcc
-+      - const: wdi
-+      - const: espi
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-names
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        superio@10582000 {
-+            compatible = "starfive,jhb100-sio";
-+            reg = <0x0 0x10582000 0x0 0x1000>;
-+            interrupts = <280>, <281>, <282>, <283>, <284>, <285>, <286>,
-+                         <287>, <288>, <57>;
-+            interrupt-names = "bt0", "bt1", "kcs0", "kcs1", "kcs2", "kcs3",
-+                              "mbox", "pcc", "wdi", "espi";
-+        };
-+    };
--- 
-2.50.1
+This commit adds the DT binding schema for the Qualcomm EUI-48 address NVMEM
+layout, registers it in nvmem-layout.yaml, and adds the qcom,nord-qfprom
+compatible to qcom,qfprom.yaml.
 
+> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout=
+.yaml b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+> index 3825070606511..66ebda995c58f 100644
+> --- a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+> +++ b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
+> @@ -21,6 +21,7 @@ oneOf:
+>    - $ref: fixed-layout.yaml
+>    - $ref: kontron,sl28-vpd.yaml
+>    - $ref: onie,tlv-layout.yaml
+> +  - $ref: qcom,eui-48-addr.yaml
+>    - $ref: u-boot,env.yaml
+
+[Severity: Medium]
+Does making qcom,eui-48-addr a top-level nvmem-layout prevent other QFPROM
+cells from coexisting on the same qcom,qfprom node?
+
+An NVMEM provider allows only one nvmem-layout container
+(of_nvmem_layout_get_container()), making qcom,eui-48-addr mutually
+exclusive with fixed-layout.  Because every child is restricted to an EUI-48
+cell without properties like bits, other QFPROM cells cannot share the node.
+
+Carving out a sub-range qcom,qfprom node (as in the 8-byte efuse@360d4320
+example) collides with qfprom_probe()'s exclusive MMIO request on a full
+QFPROM node and creates a synthetic node solely for a driver.  Supporting
+fixed cells alongside masked EUI-48 cells would avoid this ABI restriction.
+
+> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-=
+addr.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-add=
+r.yaml
+> new file mode 100644
+> index 0000000000000..fe5cb0a3bafef
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.ya=
+ml
+
+[ ... ]
+
+> +description:
+> +  Layout for reading 6-byte EUI-48 addresses (Ethernet, Wi-Fi, Bluetooth)
+> +  from Qualcomm QFPROM. Each cell node declares the physical offset via =
+reg.
+> +  An optional qcom,byte-mask property selects which physical bytes contr=
+ibute
+> +  to the 6-byte output address; selected bytes are compacted in ascending
+> +  bit-index order and unset positions are zero-filled. Without qcom,byte=
+-mask,
+> +  reg[1] contiguous bytes are read and the remaining output bytes are
+> +  zero-filled.
+
+[Severity: Low]
+Should "unset positions are zero-filled" say "remaining output bytes are
+zero-filled" instead?  Unset bits in qcom,byte-mask are skipped during
+compaction rather than zero-filled in place, and only trailing output bytes
+are zero-filled as described under qcom,byte-mask below.
+
+[ ... ]
+
+> +patternProperties:
+> +  "^[a-z][a-z0-9-]*@[a-f0-9]+(,[0-7])?$":
+> +    type: object
+> +    description: EUI-48 address cell
+
+[Severity: Low]
+What does the optional (,[0-7])? unit-address suffix denote here, and why is
+it capped at 0-7?
+
+In fixed-layout.yaml that suffix encodes the 0..7 bit offset for the bits
+property, but this binding operates on whole bytes and has no bits property.
+In the example, eth1-mac@0,1 selects byte 0 (bit 0 of 0x5f), so the suffix
+only acts as an undocumented disambiguator.
+
+Capping it at 0-7 also rejects a ninth overlapping cell at the same base
+offset even though qcom,byte-mask is 32 bits wide.  Documenting the
+unit-address convention for overlapping cells without the 0-7 cap would
+avoid this mismatch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nvmem-byte=
+-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com?part=3D1
