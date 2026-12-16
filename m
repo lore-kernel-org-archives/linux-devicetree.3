@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443195;
-	b=wXgpFttLK+R3h1Y6l/NUq9O2VBA3G9PGKXAQIIlqTjyEPVOrDuBByVDqtfxVjYA/ezwY
-	 RZKR1lhvR2vWBjcKW6K/0ZtOlHfGpfCVcZec7Lt3hdvfRGlO5x6muoNVfaYhYnNd3Soem
-	 CzUJ326+LwE/OEx8tvwMj70Ac0zttLo0SF/t7bw+qYofn3lLpiBNdiFfv/YS8e5IsfH5c
-	 Z5Fn0zZ5WzAKV930RERXufN+uARHVqq+XOHQyZFi0D3qrutcJA++NLkU+To0wIG4NGxsP
-	 eHGBLN6WDaCLEeJvE8+K0mopvzh9mb0BPTvKRN5Sw+Bck1WA9ay6sqM12F3yGzVYGGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Subject:From:To:Cc:In-Reply-To:References:Date:
-	 Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
-	b=OCx1hPuOw1srmoMGpd9sDof0ffYm6nR++dmhSZwWn83/ngaIcocG6lBBh9AEHbvemVOG
-	 Hd3/9w0SubjTYOX4QqvIz+dsplAAw2WctOgwlsLGygj4fKIbP7Dxd17bi8qC5vAAqfo4s
-	 DAIhKwHAbNWwbSk24+Y2x3Jbde/RMpjMwGbhldIbZ+d0Xa11lhiFPK4Ayd1dYRMkgV95w
-	 OYtLscx01clOzNGBm//r+cvQoULOVpmqTFCFtt145zii89tXcVyUwXoV7JtDDAFcax15a
-	 QGRmOtPpM4EzCSbaQhdD08wA/Xq/uBZeimR0F9bKGsUD5PsZrgs8l3/BdN5ASvna2Dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rivian.com;
-	spf=pass smtp.mailfrom=rivian.com;
-	dkim=pass header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=ojowZIxD;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797444184;
+	b=00hJPtEbt3edH6aM8t14AwnLPH5hPpXp2QrSK6Fu4j62Ej3t8ttSQwfkz63dBxvWXrgZ
+	 huO6hXlMCvaf5TM54XEWggO3Z2UHpZUyDmxppIS8QnCvQ5D5+t8NwGmdf1L2yxbQ+JQjm
+	 VJ5QgJYrYlqeOLLqrYLrs3VXpltRjTHBa4UVzOIE4ZGXUj5HBoQVcIfSiu/lDIdGSIyD7
+	 Rz1S+h1WWfxbLEkscmr3EzReNYGxEvqepFCwy4gVQTZQEk+A9ZTxB2UtQFHLVElfJ6PUD
+	 pJpQO0GjCodeVUZ1P3gx0FT9ziy7gBmkiTM8VdepAyxNTrHl9b5SDNdM1eV1lbU/Q6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444184;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sPCjwXfmUW87Z0jiqs6z3fBnDI9k+NhnA0fCXnt7aZI=;
+	b=mxnS8pdq9cpTlcH005ji884WaE4bO14iEA3rodkZxXbw6APf4GPzy21prlk4pOIxZAx4
+	 zUFUSK5DbQSJVQYuzpBEHH3PLw+zvFeNZyz/EXCdBzC/OsLp1EVXpcO0/CX9wCJF5OaUk
+	 jRUYzqbp+hkS1QH+cXjqPucOFewXxrhWi31stZNwg4Zn85c/SDiJSILDC39M/bqW7MXb0
+	 4lh3icwqrhVIv2pp6YyZEo9uIoJPj9rmK2n2tzVEQcAPp4FX10M4BMWiCiBxgIwMWSiFy
+	 C2PjsmnrMaYyVcqao45y6JG9scroMdr6Goo4z5Je3SVN0aR8xH+gKrukQdVY18uBThw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ToN5MXZw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.65
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010065.outbound.protection.outlook.com [52.101.46.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25627606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25627606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rivian.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rivian.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFF8606A32D;
+	Wed, 16 Dec 2026 18:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFF8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=ojowZIxD
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f07a960666so16156015ad.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rivian.com; s=google; t=1797443194; x=1798047994; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:message-id:date:references
-         :in-reply-to:cc:to:from:subject:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
-        b=ojowZIxDjR+JJR2YTrmRyFfdIAmCj4zhTx5i5GmSmlfLNjx+fP4U0SFxz6LJdvm6wa
-         /7pOmGVrkabpLYW5JZ0RnBTSwbnjlSRq41h7K4ZFCRBa9tilRm/QIU2/OxZnOzgTtvMm
-         eXKugODUEP88Hyxk1hePVFC2oX8B/J6UcKkwrQO/hdAK/ksZMLzSsQFmUOkUGls7nZWy
-         29g17sMKPfyIOt6bheJYSx7Auh2rkJhDSCIVilJYsWxZ9GAYaHkhDDOT8nmP+QsINUp3
-         Znmgyt/Auz9suUSNXC6dz5RHENr3UVC6KG/RR0OTgluzqAp7pz56XBhUOI4j27ZTeELs
-         q4ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797443194; x=1798047994;
-        h=content-transfer-encoding:content-type:message-id:date:references
-         :in-reply-to:cc:to:from:subject:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
-        b=eGgVDDDBy/j76Ybek2Zy5ItR8dN2DnihGGdXdlnoxEEIFvtFQQjFmZtt0IICCR/yLJ
-         Kv+UJC4sy8CaOklB0cdw9pjBOjPmoWRYe3uYEQUJZk8n0XE0VaKqhgc4UYXJfmBh9c8w
-         iB4ovh2HlUF5GS0IOn+Wjpt0t7mdChYWQNH9hoXg3vpLq+b2w2/lXOYM0t6Ih0ifKujx
-         0LRNf61cTguJOzYgQyqWYBOYw3m1Fg6EdRMXxec3AFkCj2o9hicX4KxDIEy7U+dRwshT
-         IG6NsqLhwQ526p1+uAdCynSv72lwAYvvV51CdFVULUIshq5/SFW+e0Gtx0eJzythEhDP
-         748Q==
-X-Forwarded-Encrypted: i=1; AL+hErFLnMyRV6pmZZ/tHyn6BKCAFPuE40Mlg0HnEiO4KeGk1hALKjwnmRkHZgm8fahCKsy6Vd20bexR946E@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMGET/HMUO7FgIofi/WhkOUdu/gWH0ig5iy1SkZS9Jr9mIr4O2
-	VWTnvFx1Z80dUTS8NaH/Hpi1vozV6bFHoZ5C1iXqK4ii1T1tmSevb11Blw836grRV/FvlXj7Hde
-	0i6ZuyijCY9hLq1hj77BthcSkKE5uXP1DeTipkbhj0JfhAjTkrGUJxzk3
-X-Gm-Gg: AZFdTZfIKfoZnA9pag34GKU6AZEWljP0CXJcQlOrdM+1BieuyCVS1NoN6VhOvxCSHkV
-	keHDvDoGRWPE3LRblBL4ZhewaxpsNiB2OOT8jRd8xiGjY89C7yGyAtln4/KTo/esOLh/uFAQUxC
-	KojK61HUI2oLljIob9J3uDwqKBFapaEjvTi2msTkRS3hUuTMbzYtJSVHNg4AaRmeQgcNpW0HQKZ
-	lQV+qjVAWrtw5V3FtTcnsmmkocwiBkKV4BEfUIwJwKptfviez8HgIomqO/D7twm04fpYzXn/sCB
-	z9ZHUwa2MqqZ9DUA5bwoMx8K10HlddzWuQTwYBjsRxQSNyODEwXnQsKPuzDHHnJoszJcfeS7NgU
-	fSSJJycNYlzMGe5jyhuPV5DRUlUE8PsCkkiOl1bL7y2AytPyksSqWXgKtNQ0Y8EDaMN05GpgvK9
-	gmUk4qeKMx9xQ/eFbB/akC6qt7RrnUGrU/3HvG4zR3U3LIyb9m2t6gvFosoWF10Mo1kHA1aRZOC
-	VasqpyTHrwjirbgGDftOSN9hzLEBmNi8fMfKucWCgBmDKWkb1iaZCmhVuGf1nCMN2qJw0Trfk3O
-	n2PCR6qOZcaoLmBvGRglGJ8qUg5llhid2/qrpyCfGisMlEKgitSYEXmNWCsN3gkTslrcY3YReVI
-	L0+zefNnLfcMyB8m9cVYMFH5eDLiFWCY4jj2xbhumJ3DEuZuyPSVmwoK47ELoIaAjZWF8oyGahm
-	4FxA==
-X-Received: by 2002:a17:902:dacb:b0:2f1:4efb:5636 with SMTP id d9443c01a7336-2f52129f84fmr31656775ad.61.1797443194255;
-        Wed, 16 Dec 2026 09:46:34 -0800 (PST)
-Received: from ip-10-198-159-19.us-west-2.compute.internal (ec2-44-232-128-107.us-west-2.compute.amazonaws.com. [44.232.128.107])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a58521sm51971495ad.36.2026.12.16.09.46.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:46:34 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ToN5MXZw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h5c8EQeKVmDv7ZtJVEfrJYg07rZkxngn8mnlyUe+lY7U3yDItPeM74/XJ/4KtKLL9Dsxai5s+ZzPXEQYH0Hw+OR4OJEJM7iPMaFUDpWbDu+TrcpGRUoN9rN4Ts3SbZE2DanWz4nFmatcKW2WXoxz1MJ9ZcyyCL5eehUla/qEwpHRpYGuTwDkRyIEAQOaWreeN6z3gJ87Jj0PLiz6TSEMVRLC9dOmxkJGKvcDkYUTzqLc3uhgdbmcngigTY+fI3wyQV4LrJ6F4CECFFWpeUURJAQxrepmNdxD4otOIpZIgRTAf88wG5w1TmRK4r46+krCUmnSxKCDU3BTGm2chMIg2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sPCjwXfmUW87Z0jiqs6z3fBnDI9k+NhnA0fCXnt7aZI=;
+ b=MknnxbX733ZZymkVXAabhs8HQ8m1RBVDjUkzrJX9B6cxB3QOeU45Y9g41kv2xdd8LL76970Tnu8gM3JFwSZbYpi2QB6ZAXpghNXW2hKf35j0yGIl2FjgF6WCC2J9v64h5XEspnYRjm1q6Wrc3NifIaGyRlW3Dvz8KH+CiXN1mmphwwN9wKBzy4wAorfUE60+hZpWFUJYCbcZszRvpJ0wGlBxNXI9I3xCuOfXwvOa3mZnnQWzYYUpQOm8NhRT732LVzrIqKZbgCJ3KzmsU97Tekw11a7cGpitIoM+cC1dcxunwh3Zi44s036BQgPlkfnh0AvUWVwNlHcYRkYSkBQ39w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sPCjwXfmUW87Z0jiqs6z3fBnDI9k+NhnA0fCXnt7aZI=;
+ b=ToN5MXZwkh0+ubmvU120Fb2fnOOF0ZGVYCu2C3cQONDNgyNbpCAwsW07roouuywBlZrzVaKyx45E7iXsRrI9ygBpoinQkVygNxbAVQeY/+e4r3RSWuK3HYQIi05gK6ogEUvKx+l1jKOprl+T0EAirnXfz444n03ILrPnFnnfBeM=
+Received: from SJ0PR03CA0045.namprd03.prod.outlook.com (2603:10b6:a03:33e::20)
+ by DS7PPF758100970.namprd12.prod.outlook.com (2603:10b6:f:fc02::947) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 18:03:01 +0000
+Received: from CY4PEPF000392D7.namprd03.prod.outlook.com
+ (2603:10b6:a03:33e:cafe::3b) by SJ0PR03CA0045.outlook.office365.com
+ (2603:10b6:a03:33e::20) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.11 via Frontend Transport; Wed,
+ 16 Dec 2026 18:03:00 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CY4PEPF000392D7.mail.protection.outlook.com (10.167.247.117) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:03:00 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 12:02:02 -0600
+Received: from xhdsneeli40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 16 Dec 2026 12:01:57 -0600
+From: Srinivas Neeli <srinivas.neeli@amd.com>
+Date: Wed, 16 Dec 2026 23:31:03 +0530
+Subject: [PATCH net-next v5 6/8] net: xilinx: tsn: add the endpoint RX data
+ path
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,92 +103,469 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v4 1/2] dt-bindings: dma: snps,dw-axi-dmac: add
- snps,axi-dma-2.03a
-From: Roland Dreier <rolanddreier@rivian.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Baineng Shou <shoubaineng@gmail.com>, vkoul@kernel.org, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com, 
- Frank.Li@kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261214-durable-toucanet-of-masquerade-4fc345@quoll>
-References: <20261210065513.429109-1-shoubaineng@gmail.com>
- <20261210065513.429109-2-shoubaineng@gmail.com>
- <20261214-durable-toucanet-of-masquerade-4fc345@quoll>
-Date: Wed, 16 Dec 2026 17:46:31 +0000
-Message-Id: <179744319136.1414552.517727044591802108.b4-reply@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261216-patches_v2_external-v5-6-94be9c41fec7@amd.com>
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+In-Reply-To: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+To: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>, Andrew Lunn
+	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, Richard Cochran <richardcochran@gmail.com>, "Michal
+ Simek" <michal.simek@amd.com>, Sebastian Andrzej Siewior
+	<bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, "Steven
+ Rostedt" <rostedt@goodmis.org>, Eric Dumazet <edumazet@kernel.org>, "Eric
+ Dumazet" <edumazet@kernel.org>
+CC: <netdev@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-rt-devel@lists.linux.dev>, Srinivas Neeli <srinivas.neeli@amd.com>,
+	<git@amd.com>, <neelisrinivas18@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797443191; l=1807;
- i=rolanddreier@rivian.com; s=20260814; h=from:subject:message-id;
- bh=f8h0KgZtWDxs69P56qMp+1oByswsN1b8MkaAi2TgrsI=;
- b=vavPTvQ5cqniaZmxGK3ab8w40Cm3cvQRyyo9juJ9FTdcCyGxPdQQjMF1J6GmKxx3zX5bz3iEA
- Py2gNDs2jBYCZUdf/7r4CVtTBc+lDqGpiwq8H+bPUgCr7ZKzE8c7ToW
-X-Developer-Key: i=rolanddreier@rivian.com; a=ed25519;
- pk=C7SBXsDIlarq7BpINqyDL67XV/AGNqNt09NCCpFcExk=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY4PEPF000392D7:EE_|DS7PPF758100970:EE_
+X-MS-Office365-Filtering-Correlation-Id: e9afc9d6-64ca-4fd7-48f7-08df5b9ed273
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|7416014|376014|82310400026|18002099003|22082099003|921020|10067099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261022113327099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	I71f7WqMYV0Vf4S619n9mskRAx0oGih0AeN7SYomsA5zpwdreSR00fMPBgmB+/5IHJJpF47G/P7JMhXTKJUgIrCRfsYbl3Tmdyo5UbnMWAgn8LAQ3kQ7NuN4FCiE1Y9vynXKN2jILds/tsD9N5HPDwY/5PlQYpkwM7/y2RZDw1+8gAl7la1/wgVvyKxQDfy5XFvPm1Iczi4hhYjdyf+hdewYVSuCysiHlL+xx4/joIAwwjvETZJOvG21XF5+qYcVjWNVn7UgMBLFSF9es8pAQJEIDfqwBOjKlALyBc44FCuS92pM63hLbs2OYteHGI7C4JCJbQEPDsHnWLf9ZR4Gg+pIZlFZf8XntAPwtgTW3+FE6fyxbet+5uizsHuNWCpPz8jt+yqw6BRuV73LLgbeINmnArJFe4uPmf9ICOVBPSOM/Hyciw8KUPAewHu7QP7ZCuw1J6PSNYnI/JnTGUMkCEnstVZpw3ry+1N2SN/NaN+4GWyMthKEbh30r4Tqz7ngiG0a1nA7b9b/lqfHuDEi8OBWVL0DOtatAoNudBEIG7fM7tq19/DNLuNxLdT2h33OilXw8ZubdfbltVW3NvqP/r2o/5AaW/+8ppqqi7lvsQjMTwJM08/pEe2IELkLTfw81xOtqUpJeGleMAgKqJb7/vyFPdSvN7HnqN5wDatXYBUpkjIaVOaQtYP2TPQtSUnZy3a/c5e5Ff98VQyl+ZOQE8dAkI83a2UW+PNGZydQZgNxqVn6v1trEy34f75zY7/A
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(7416014)(376014)(82310400026)(18002099003)(22082099003)(921020)(10067099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022113327099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	k70T5jo3CYbD9HoIVXjA0IhxOecb87WMD9CKZUOZvkLBfGAnV5HLo98ITtDw28w1BMCHrKIA/kw+rSzwByC4n+gyQgCznPYjDq9z7s2q3xQUNNC8mSMcvXHR/vaoyT4N0whX070yZWqlUHGGzm5BCunHu5wec5qzkctyN1EnIjG0C+KpPrCHCBpnSn3JNzH8JjjKKcJ52ljnfeYnXh/7ujDTi2Acs2cSn5i4HSV5zUUAqPan9qOYezRMheu68Iyeqpifi4GgzXDZ0nKNcnORkOk+7G35Zpo7P7mGXHTPUzMpj1xPH0q6bmo6lV3aLDKm/TKnxjgP2kZaLwjcLu9rjCkNZez7plMapo8WbBy1r2vmWVduPU1bJ0EJtCndpMeyVzyQHOPxJFXMiEKqxNioVHG/KWQcjJDsEkbDzDcxK1eI3bHCGkAnVHpO5bFJalyN
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:03:00.2975
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e9afc9d6-64ca-4fd7-48f7-08df5b9ed273
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY4PEPF000392D7.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PPF758100970
 
-On 2026-12-14 11:29 +0100, Krzysztof Kozlowski wrote:
-> On Thu, Dec 10, 2026 at 02:55:12PM +0800, Baineng Shou wrote:
-> > Add the snps,axi-dma-2.03a compatible for the 2.03a IP, which carries
-> > the CHx_CFG SRC/DST_OSR_LMT fields absent from the 1.01a register map.
->=20
-> I think more of non-soc implementations are discouraged. You kind of
-> received already feedback that a specific compatible is expected.
+With the RX channels armed, the endpoint can start receiving frames.
 
-We have another SoC using DW_axi_dmac where this would help, but just
-increasing SRC_OSR_LMT and DST_OSR_LMT alone isn't enough. In our case
-the IP was synthesized with unique AXI IDs enabled, so we need to
-increase RD_UID and WR_UID too.
+Post RX buffers to every RX channel on open and reap them from the
+completion callback. Each inbound frame carries a TUSER port_id in the
+descriptor sideband. Accept frames from MAC1 (port_id 1) and MAC2
+(port_id 2) and pass them up the stack. Drop any other port_id, since
+the bridged-only model never produces it. Drop and count frames with
+bad descriptor status, an invalid length or no metadata pointer.
 
-Does X5 have unique IDs enabled in its engine?
+Refill each slot from the completion callback unless the interface is
+closing, which keeps the ring full without a separate refill worker.
 
-Definitely interested in getting this work into the kernel - we saw
-these big improvements (MB/sec) increasing read/write limits (both OSR
-and UID) and doing single-channel 4MB memcpy:
+Serialise the RX refill against teardown. The completion callback re-arms
+the ring, so ndo_stop() sets a closing flag before teardown and the refill
+tests it under the per-channel lock. ep_free_dma_chan() then takes that
+lock as a barrier, so any refill already past the closing test finishes
+and no later one submits or arms the timer before the channel is
+terminated. No descriptor is submitted once teardown has begun, so a single
+dmaengine_terminate_sync() is enough to quiesce the channel.
 
-                                1/1     4/1     1/8     4/8
-    Local DRAM to local DRAM   1826    2084    1826    5164
-    PCIe host to local DRAM     850    2118     849    3157
-    Local DRAM to PCIe host    1836    2022    1848    5866
+The RX path uses __netif_rx() from the dmaengine completion callback
+rather than NAPI. dmaengine owns the RX interrupt and ring and delivers
+one descriptor per callback, so there is no poll context to run NAPI or
+GRO, and the per-packet counters use the dev->stats atomics.
 
-(just changing SRC_OSR without RD_UID, or vice versa did not move perf
-for us, because we need both outstanding reads and UID slots)
+Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
 
-What do you think of adding SoC-specific match data, maybe something like
+---
+Changes in v5:
+- Issue each RX descriptor as it is submitted. The MCDMA provider sets the
+  channel IRQ coalescing threshold to the number of descriptors pending at
+  issue time, so a batched issue could hold received frames until that
+  many frames had arrived.
 
-    struct dw_axi_dma_soc_data {
-            unsigned long flags;
-            u8 max_outstanding_reads;
-            u8 max_outstanding_writes;
-    };
+Changes in v4:
+- Return true from ep_rx_refill() when this call submitted at least one
+  descriptor. The completion callback advances ring_tail without rx_lock,
+  so a descriptor could complete before the ring_head != ring_tail test
+  and make ndo_open() fail with -ENOMEM.
+- Use dev_dbg_ratelimited() for the unexpected port_id message, so it does
+  not consume the shared net_ratelimit() budget, and replace the redundant
+  CHECKSUM_NONE store with skb_checksum_none_assert().
 
-so we could set appropriate limits plus add a flag for whether or not
-UID is needed for each SoC, although I think maybe the UID fields are
-ignored if the IP is synthesized without unique ID support?
+Changes in v3:
+- Check the dmaengine_submit() cookie in ep_rx_submit_desc(). Store the skb
+  and submit, then advance ring_head only once dma_submit_error() is clear.
+  On a submit failure clear the slot, unmap and free the buffer and return
+  the error, so a failed descriptor can no longer pin its buffer or be read
+  back by a later completion.
+- Use scoped_guard() instead of guard() in ep_rx_refill() for the rx_lock,
+  per the netdev cleanup.h guidance (guard() is discouraged in functions
+  longer than 20 lines).
+- Introduce the closing flag here (field, kernel-doc and the
+  ndo_open/ndo_stop writes), together with its first reader in the RX
+  refill path. It was added in the MCDMA bring-up patch before it had a
+  consumer. Add the circ_buf.h and spinlock.h includes here, where
+  CIRC_SPACE() and spinlock_t are first used.
+- Reword the commit message to describe how the closing flag is published
+  and tested, rather than stating that ndo_stop() sets it under the
+  per-channel lock.
 
-Happy to prepare a patch for V5 with this if that's useful.
+Changes in v2:
+- Serialise the RX refill against teardown under a per-channel rx_lock. The
+  completion callback re-arms the ring, so ndo_stop() sets a closing flag under
+  the same lock and ep_free_dma_chan() takes it as a barrier before terminating.
+- Recover a drained ring with a refill timer instead of leaving RX dead after
+  an allocation failure.
+- Fail ndo_open if a channel cannot arm any RX descriptor.
+- Set the closing flag on the ndo_open error path too, before tearing the
+  channels down.
+- Take the ring size from the channel instead of a compile-time constant.
+- Note in the commit message why RX is not NAPI based. dmaengine owns the RX
+  interrupt and ring and delivers one descriptor per callback, so there is no
+  poll context for NAPI or GRO, and the counters use the dev->stats atomics.
+- Shut the refill timer down with timer_shutdown_sync() at teardown rather than
+  relying on timer_delete_sync() plus the closing flag.
+- Return true from ep_rx_refill() when at least one descriptor is armed, false
+  otherwise, following the usual bool convention.
+- Init the refill timer and rx_lock only for RX channels.
+---
+ drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c | 230 +++++++++++++++++++++++-
+ 1 file changed, 229 insertions(+), 1 deletion(-)
 
-Thanks!
-  Roland
+diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+index 52d2da04a5d8..7993bd597b91 100644
+--- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
++++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
+@@ -5,7 +5,9 @@
+  * Copyright (C) 2026 Advanced Micro Devices, Inc.
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/bitops.h>
++#include <linux/circ_buf.h>
+ #include <linux/dma/xilinx_dma.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
+@@ -21,7 +23,9 @@
+ #include <linux/platform_device.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
++#include <linux/spinlock.h>
+ #include <linux/string.h>
++#include <linux/timer.h>
+ #include <linux/types.h>
+ 
+ #include "xilinx_tsn.h"
+@@ -39,6 +43,19 @@
+ #define TX_BD_NUM_DEFAULT		64
+ #define RX_BD_NUM_DEFAULT		128
+ 
++#define EP_RX_REFILL_RETRY		msecs_to_jiffies(10)
++
++/*
++ * The DMA descriptor sideband status word packs TID/TDEST/TUSER together;
++ * TUSER occupies the low byte, TID/TDEST sit in the upper bits.
++ */
++#define TSN_TUSER_MASK			GENMASK(7, 0)
++/* TUSER Input Port ID field (bits [5:4] of the TUSER field) */
++#define TSN_TUSER_PORT_ID_MASK		GENMASK(5, 4)
++#define TSN_TUSER_PORT_EP		0x0
++#define TSN_TUSER_PORT_MAC1		0x1
++#define TSN_TUSER_PORT_MAC2		0x2
++
+ /**
+  * struct skbuf_dma_descriptor - skb container for each in-flight DMA descriptor
+  * @sgl: scatter-gather list backing the DMA mapping
+@@ -64,6 +81,8 @@ struct skbuf_dma_descriptor {
+  * @ring_head: producer index
+  * @ring_tail: consumer index
+  * @ring_size: number of slots in @skb_ring
++ * @rx_lock: serialises @ring_head between the RX callback and the refill timer
++ * @rx_refill_timer: retries RX refill after an allocation failure
+  * @is_tx: true for TX channels, false for RX
+  */
+ struct xlnx_tsn_ep_dma_chan {
+@@ -74,6 +93,8 @@ struct xlnx_tsn_ep_dma_chan {
+ 	u32 ring_head;
+ 	u32 ring_tail;
+ 	u32 ring_size;
++	spinlock_t rx_lock;	/* serialises @ring_head */
++	struct timer_list rx_refill_timer;
+ 	bool is_tx;
+ };
+ 
+@@ -90,6 +111,7 @@ struct xlnx_tsn_ep_dma_chan {
+  * @rx_dma: dmaengine RX channels, held from probe until remove
+  * @tx_chans: array of TX channels (size @num_tx_queues)
+  * @rx_chans: array of RX channels (size @num_rx_queues)
++ * @closing: set in ndo_stop so the RX completion callback stops re-arming
+  */
+ struct xlnx_tsn_ep {
+ 	struct net_device *ndev;
+@@ -105,6 +127,7 @@ struct xlnx_tsn_ep {
+ 	struct xlnx_tsn_ep_dma_chan **tx_chans;
+ 	struct xlnx_tsn_ep_dma_chan **rx_chans;
+ 
++	bool closing;
+ };
+ 
+ static inline struct skbuf_dma_descriptor *
+@@ -113,6 +136,181 @@ ep_get_desc(struct xlnx_tsn_ep_dma_chan *xchan, int idx)
+ 	return xchan->skb_ring[idx];
+ }
+ 
++static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result);
++
++static int ep_rx_submit_desc(struct xlnx_tsn_ep_dma_chan *xchan)
++{
++	struct dma_async_tx_descriptor *dma_rx_desc;
++	struct skbuf_dma_descriptor *skbuf_dma;
++	struct xlnx_tsn_ep *ep = xchan->ep;
++	struct sk_buff *skb;
++	dma_cookie_t cookie;
++	dma_addr_t addr;
++
++	skbuf_dma = ep_get_desc(xchan, xchan->ring_head & (xchan->ring_size - 1));
++	if (!skbuf_dma)
++		return -ENOSPC;
++
++	skb = dev_alloc_skb(ep->max_frm_size);
++	if (!skb)
++		return -ENOMEM;
++
++	sg_init_table(skbuf_dma->sgl, 1);
++	addr = dma_map_single(xchan->dma_dev, skb->data, ep->max_frm_size,
++			      DMA_FROM_DEVICE);
++	if (unlikely(dma_mapping_error(xchan->dma_dev, addr))) {
++		if (net_ratelimit())
++			dev_warn(ep->dev, "DMA mapping error on RX submit\n");
++
++		goto err_free_skb;
++	}
++	sg_dma_address(skbuf_dma->sgl) = addr;
++	sg_dma_len(skbuf_dma->sgl) = ep->max_frm_size;
++	dma_rx_desc = dmaengine_prep_slave_sg(xchan->chan, skbuf_dma->sgl,
++					      1, DMA_DEV_TO_MEM,
++					      DMA_PREP_INTERRUPT);
++	if (!dma_rx_desc)
++		goto err_unmap_skb;
++
++	skbuf_dma->dma_address = sg_dma_address(skbuf_dma->sgl);
++	skbuf_dma->desc = dma_rx_desc;
++	dma_rx_desc->callback_param = xchan;
++	dma_rx_desc->callback_result = ep_dma_rx_cb;
++
++	skbuf_dma->skb = skb;
++	cookie = dmaengine_submit(dma_rx_desc);
++	if (dma_submit_error(cookie)) {
++		skbuf_dma->skb = NULL;
++		goto err_unmap_skb;
++	}
++	xchan->ring_head++;
++
++	return 0;
++
++err_unmap_skb:
++	dma_unmap_single(xchan->dma_dev, addr, ep->max_frm_size, DMA_FROM_DEVICE);
++err_free_skb:
++	dev_kfree_skb(skb);
++	return -ENOMEM;
++}
++
++static bool ep_rx_refill(struct xlnx_tsn_ep_dma_chan *xchan, bool arm_timer)
++{
++	int avail, i;
++
++	scoped_guard(spinlock_bh, &xchan->rx_lock) {
++		if (READ_ONCE(xchan->ep->closing))
++			return false;
++
++		avail = CIRC_SPACE(xchan->ring_head, READ_ONCE(xchan->ring_tail),
++				   xchan->ring_size);
++		for (i = 0; i < avail; i++) {
++			if (ep_rx_submit_desc(xchan))
++				break;
++			dma_async_issue_pending(xchan->chan);
++		}
++
++		if (i > 0 || xchan->ring_head != READ_ONCE(xchan->ring_tail))
++			return true;
++
++		if (arm_timer)
++			mod_timer(&xchan->rx_refill_timer,
++				  jiffies + EP_RX_REFILL_RETRY);
++	}
++
++	return false;
++}
++
++static void ep_rx_refill_timer(struct timer_list *t)
++{
++	struct xlnx_tsn_ep_dma_chan *xchan = timer_container_of(xchan, t,
++							       rx_refill_timer);
++
++	ep_rx_refill(xchan, true);
++}
++
++static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
++{
++	struct xlnx_tsn_ep_dma_chan *xchan = data;
++	struct skbuf_dma_descriptor *skbuf_dma;
++	size_t meta_len, meta_max_len, rx_len;
++	struct xlnx_tsn_ep *ep = xchan->ep;
++	struct net_device *ndev = ep->ndev;
++	struct sk_buff *skb;
++	u32 port_id, tuser;
++	u32 *metadata;
++
++	skbuf_dma = ep_get_desc(xchan, xchan->ring_tail & (xchan->ring_size - 1));
++	WRITE_ONCE(xchan->ring_tail, xchan->ring_tail + 1);
++	skb = skbuf_dma->skb;
++	skbuf_dma->skb = NULL;
++
++	dma_unmap_single(xchan->dma_dev, skbuf_dma->dma_address,
++			 ep->max_frm_size, DMA_FROM_DEVICE);
++
++	if (result->result != DMA_TRANS_NOERROR) {
++		if (net_ratelimit())
++			dev_warn(ep->dev, "RX DMA transfer error %d\n",
++				 result->result);
++
++		dev_kfree_skb_any(skb);
++		DEV_STATS_INC(ndev, rx_dropped);
++		DEV_STATS_INC(ndev, rx_errors);
++		goto submit_new;
++	}
++
++	metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc,
++						   &meta_len,
++						   &meta_max_len);
++	if (IS_ERR_OR_NULL(metadata)) {
++		if (net_ratelimit())
++			dev_warn(ep->dev, "Failed to get RX metadata pointer\n");
++
++		dev_kfree_skb_any(skb);
++		DEV_STATS_INC(ndev, rx_dropped);
++		DEV_STATS_INC(ndev, rx_errors);
++		goto submit_new;
++	}
++
++	/* MCDMA metadata: [0] = status, [1] = sideband (TID/TDEST/TUSER), [2..] = app */
++	tuser = metadata[1] & TSN_TUSER_MASK;
++	rx_len = ep->max_frm_size - result->residue;
++
++	if (rx_len > ep->max_frm_size || rx_len < ETH_HLEN) {
++		if (net_ratelimit())
++			dev_warn(ep->dev, "Invalid RX length %zu (max=%u, min=%u)\n",
++				 rx_len, ep->max_frm_size, ETH_HLEN);
++
++		dev_kfree_skb_any(skb);
++		DEV_STATS_INC(ndev, rx_dropped);
++		DEV_STATS_INC(ndev, rx_errors);
++		goto submit_new;
++	}
++
++	port_id = FIELD_GET(TSN_TUSER_PORT_ID_MASK, tuser);
++	if (port_id != TSN_TUSER_PORT_MAC1 && port_id != TSN_TUSER_PORT_MAC2) {
++		dev_dbg_ratelimited(ep->dev,
++				    "RX dropping unexpected TUSER port_id=%u\n",
++				    port_id);
++
++		dev_kfree_skb_any(skb);
++		DEV_STATS_INC(ndev, rx_dropped);
++		goto submit_new;
++	}
++
++	skb_put(skb, rx_len);
++	skb->dev = ndev;
++	skb->protocol = eth_type_trans(skb, ndev);
++	skb_checksum_none_assert(skb);
++	__netif_rx(skb);
++
++	DEV_STATS_INC(ndev, rx_packets);
++	DEV_STATS_ADD(ndev, rx_bytes, rx_len);
++
++submit_new:
++	ep_rx_refill(xchan, true);
++}
++
+ static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device *ndev)
+ {
+ 	dev_kfree_skb_any(skb);
+@@ -128,6 +326,8 @@ static int ep_open(struct net_device *ndev)
+ 	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
+ 	int ret;
+ 
++	WRITE_ONCE(ep->closing, false);
++
+ 	ret = ep_init_dmaengine(ep);
+ 	if (ret) {
+ 		netdev_err(ndev, "failed to initialize DMA engine\n");
+@@ -145,6 +345,7 @@ static int ep_stop(struct net_device *ndev)
+ 	struct xlnx_tsn_ep *ep = netdev_priv(ndev);
+ 
+ 	netif_tx_disable(ndev);
++	WRITE_ONCE(ep->closing, true);
+ 	ep_exit_dmaengine(ep);
+ 
+ 	return 0;
+@@ -201,6 +402,10 @@ ep_alloc_dma_chan(struct xlnx_tsn_ep *ep, struct dma_chan *dma_chan,
+ 	chan->ep = ep;
+ 	chan->ring_size = ring_size;
+ 	chan->dma_dev = dmaengine_get_dma_device(chan->chan);
++	if (!is_tx) {
++		spin_lock_init(&chan->rx_lock);
++		timer_setup(&chan->rx_refill_timer, ep_rx_refill_timer, 0);
++	}
+ 
+ 	return chan;
+ }
+@@ -212,8 +417,21 @@ static void ep_free_dma_chan(struct xlnx_tsn_ep_dma_chan *chan)
+ 	if (!chan)
+ 		return;
+ 
+-	if (chan->chan)
++	if (chan->chan) {
++		if (!chan->is_tx) {
++			/* ep_stop() sets closing before teardown. Take rx_lock
++			 * so any refill that already passed the closing check
++			 * finishes and no later one submits or arms the timer,
++			 * then shut down the timer so it cannot be rearmed
++			 * before the channel is freed.
++			 */
++			spin_lock_bh(&chan->rx_lock);
++			spin_unlock_bh(&chan->rx_lock);
++			timer_shutdown_sync(&chan->rx_refill_timer);
++		}
++
+ 		dmaengine_terminate_sync(chan->chan);
++	}
+ 
+ 	if (chan->is_tx) {
+ 		while (chan->ring_tail != chan->ring_head) {
+@@ -306,9 +524,19 @@ static int ep_init_dmaengine(struct xlnx_tsn_ep *ep)
+ 		rx_allocated++;
+ 	}
+ 
++	for (i = 0; i < ep->num_rx_queues; i++) {
++		if (!ep_rx_refill(ep->rx_chans[i], false)) {
++			dev_err(ep->dev, "RX channel %d: no descriptors armed\n",
++				i);
++			ret = -ENOMEM;
++			goto err_free_chans;
++		}
++	}
++
+ 	return 0;
+ 
+ err_free_chans:
++	WRITE_ONCE(ep->closing, true);
+ 	while (--rx_allocated >= 0)
+ 		ep_free_dma_chan(ep->rx_chans[rx_allocated]);
+ 	while (--tx_allocated >= 0)
 
+-- 
+2.43.0
 
---=20
-*CONFIDENTIALITY NOTE:*=C2=A0This electronic message (including any attachm=
-ents)=20
-may contain information that is privileged, confidential, and proprietary.=
-=20
-If you are not the intended recipient, you are hereby notified that any=20
-disclosure, copying, distribution, or use of the information contained=20
-herein (including any reliance thereon) is strictly prohibited. If you=20
-received this electronic message in error, please immediately reply to the=
-=20
-sender that you have received this communication and destroy the material=
-=20
-in its entirety, whether in electronic or hard copy format. Although Rivian=
-=20
-has taken reasonable precautions to ensure no viruses are present in this=
-=20
-email, Rivian accepts no responsibility for any loss or damage arising from=
-=20
-the use of this email or attachments.
