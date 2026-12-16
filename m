@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426252;
-	b=04IaYVSydQ2e/pCfjE9TmhwNuqCcvvf0MtOyuZpSN3D3lWsukhl+aGrTA+pFjHraUYiR
-	 3GkxMG4OZ3fgb1u4KVmmrUstM5relxJ9bljIF7mwM0O2DAHNhZ8tMS66jNQcCWcbbgMwz
-	 PE0leCBh9XD2Wzz/5ivsVuktwhVFi8l/LUhEEpqsebedoS8nn7G2Mit1Y2uED9NbC8ol1
-	 oRtf2OagDbRzW6l9AmU/N+lfhUoSa86QCjRLhl5JcbEzXq0LQT5xqOjeDj9PN/ySfey0R
-	 S0emZMXBhtIfpVPfSc7xutgClkIeoYNwUhdVPjnaP07A2M7hCm+TKvYyuWOTXGaPn0g==
+	t=1797426526;
+	b=DH/65jM1G/+yWg6w86wwAAlmVb698IhrHrqSmoux+6Wp9cz2604Aabf4MTZa2eJyViRl
+	 RPY9SSMzKb404mO7XIdvVr5zF/oEmcrxXYlnp+BgKTOOyrJnZhZ6Zfm1LIHdZpbinsSdZ
+	 UXDGbwyQNeTi86Y3R65XA4wzM20Mzw9rGS/0ehaDp8omDQ2ii55U47TPCvaGS1zECZ8HS
+	 FNfyiOB2Z27C3F0ay5Er2qUjhViyzgMBaFbn7EP7tBahX+s8L/tmgjibw2AO7/z5aUuQJ
+	 fkUJoN+g8z47WKutRwcBxq+ueokNpGGVHR+rkIL1+7bY8QpCyP9HV8t5pPTdKFXiH9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426252;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=i5MzWzzeIjHl6SPPnBpGFG6gtldLsiFnCq/GAlaeZxk=;
-	b=3SoJm4N0m3hx2eW6OVsq+WJ9Z9hiGsYaqGIcn4Yfk+ivV6eU3c1pOf3fuOMzQaxlOVbv
-	 rJ+rnmoTUhwi3HLU4vxmQknfkgaNzTmEUBHjLOqb7NcOgNLE19aoKorZEYIueGnAvSv8U
-	 Q+OQbAKVkHvJiOPOwCwuiR9+zCzfNMnCthCXHa/Cuf4RDx6qtv6ILL875Ai+zI9aP6nMH
-	 X+DtWDnm/2wNkD2asQp17CHBrz9IwI3CRFo5Dfs/KnmCCyGUiGKvX6gWBFx+rsKOBueM+
-	 eYvjdesTjaJTwhz1pv26lXJZrM82IblzJ+8lbPHGWc6PhjTID1gTuLQBGAM1+RLM+Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426526;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=9R9qoxk9++dk17YJQ4lbXQjmcTQVoTbWPhf6RZQD9C4=;
+	b=MfjinEx7bN4uOawYA9AwMvnqnvaG8faSGZ6ElmBLK8pMcssNIU5/on/FD9Rf62hQekJF
+	 PUXmlKKtuosubYGPI7dI9J9xuuYsEhGF4ESR4ELm1KXSgMGcaojzky9OVuftE1zWZF5xG
+	 Sf9PYbLAIqUT4GMQNwhvj8+gTj4fPAZm6cHXT8f0nBpHp9muV7e8aAHwWkCmxP6PDwkYN
+	 8v2BSi+cXifvCESe+3ogCvVftr7LZ+OR9c4ug1wMQuMyN6M2U+hg8sOYdCdcHzBd5U3ec
+	 tWaFqABkCJrgFq0d6etY7vlE8Jf86kQM9XOpmVX5oXimrswUKr+DV90PmwcPh2X1sBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IouD2w8d;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dyGUjmb5;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=O7YSntkU;
+	arc=none smtp.remote-ip=212.227.17.10
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.17.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A237606A32C
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A237606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA67606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:08:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IouD2w8d;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dyGUjmb5
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbOCI2030893
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:04:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	i5MzWzzeIjHl6SPPnBpGFG6gtldLsiFnCq/GAlaeZxk=; b=IouD2w8dXf2e1Pjc
-	8dm7DgjBiG2vXj1zEd6xxCkJIGc5mCDZBF/8RcmZdP3ltIQVkAmYcrXYgrOauA+w
-	meRXiii8pjVGsHnDCIiZq/D/OfPeIcxfbq999Q+VTA3cFOe9fjDgy+E3HrZ7NEG4
-	Y3QRrHgCkvWNnUn5G/DwY/oQgR/hHr/oIUJqAQw81/Po0YEPZroGdysy1S9hPqLh
-	xbMhKTqrxxYeZQNRMQTfNcglnMvTO7+SZ5tghIZUB0NjjKyQEHm+qQtp3GW9j0tW
-	Q53U7UHMQkZVPM0v4TX8hnUFC+aqOvOdeAnjtoiKKRDO9UkqloRD6aLpO8+2+Q/s
-	PnBusg==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhhjjjfy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:04:10 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f0282786c5so133695e0c.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:04:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=O7YSntkU
+DKIM2-Signature:  i=1; m=1; t=1797426517;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:z3Omd4Pyk/cPxnbLEsVnWwlpNjVM
+   MCpdF7SN0GGilLK7u4VpT6pzNy6ski0MGz+siayJcojO9ZBE7LZ+5Y5VHXJhr5XIHGh4zgkA0QQ
+   OvjrdKbZGd8LUgtcWMNppGEeCy7nqiZRwixv8fvbc0rTfaHAG1SOyAkYxJm+AOlzt9vcKZ6YHY6
+   PrlWdi/2Nkojut6e9+LNA0fQp4UEbCRVk5hIM93QUOoWiQv13WNFK9+rgYmkPRrtYPx62D/BSOn
+   00keG9XwvdB1Y/5sA0gqnNL1NqGyxLe4VO6zLD+FG//i5UZOsVU6bbruAkcz3mjWojPo676FaKA
+   JXb/TmjXprrDOA==;
+Message-Instance:  m=1;
+ h=sha256:
+   I40fEAUH9fSO95vrJKlnGfkbYCnddPVZ5v3m/1TaAzs=:
+   9R9qoxk9++dk17YJQ4lbXQjmcTQVoTbWPhf6RZQD9C4=,
+  sha512:
+   /6qlsriUHgQ0C9cEHxftBd9FUDO0mCiphYmvNCWdujJsXrjpGUKcoSXvLqNmB1bZG17p54I3Lqs1dWggh6KCBg==:
+   n5/tJHtiHBGlVUeH0w2YvhgX8owl9FhI/v80YZzjxxou1jnZvwOcbG1JjVL5qptIh5BGvRbXBGOpZKSsVAQe0w==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797426248; x=1798031048; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i5MzWzzeIjHl6SPPnBpGFG6gtldLsiFnCq/GAlaeZxk=;
-        b=dyGUjmb5Xec2Y6tOdbfwvlL8s9NwQ1rBdNYHmTs5xlben+P2naPm/I16sdzttdMmHR
-         fGoTCeom0xgs7xOeB6Nf/5ZO0MMzNBzpKu9IMrZgM3ZvDfQsi1hwGFH2CZ48c+BzykJI
-         Cd2PP9GxcsuBa1KeXvAR6vt/DLIqdPLN3a1dhZhGOcN6pRkt3Yc9MAdGBppe4xAKGU2S
-         6nwZj7sV5ua3PnIhH+7mYdO6BLPYmWC2wuXCGmGjYaSCm+INLTmtyhjeaL4hj34+C6eU
-         whWlqMDDqh7ekZ8FKwKJRqldluUBTlR9CGik3NBYdaA/hyNnZ4QIYgeKeynT4AK9kGNJ
-         Phow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797426248; x=1798031048;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i5MzWzzeIjHl6SPPnBpGFG6gtldLsiFnCq/GAlaeZxk=;
-        b=PCpD2h46wG+5bsYAXw68CB0Tur6rn/mqiGvTsUGXWHn6+eJtRnhmClkZg2awV5DZOq
-         lmfWyLqAs24SueYwQFIlHSg6diMQSQhMqwLWtb053v22neyGU/hOdgFjl2TWBJq672D/
-         YK7pv2qM0jo192gIz0N94qLDz7i+QqImuNUTbjmAnrdyD1coHVQmKMlkcqzSL2gtbz/y
-         bzfS/7h/7HBJ7t7gbyTGQz9fNewbpx4lwnQwAWgAvtGJmhlgAUFaLXAaQhivhg/h29sV
-         RIFbpdW4wxlohYcspw9GxtC0Mcvu58+zxHivVJxXfvh16T43Ov+2vhx0XVJiPDDB7brw
-         2p7w==
-X-Forwarded-Encrypted: i=1; AL+hErGEphGQVRZEqTz63SVfJXptljwdVuccXpqyTrc7G99u94m9FEnlDx1V49yUxr2Ul1idprGOtqnDCJIL@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF8XAA3Dlx0K0NfCkEqgCcn4vIzufRpTQO0pP+GmDLfl+Hbo4F
-	LFQ1XJxWVdYemzHA/Tj0Yqd1Rk8lW8N+vPsqhzjm2Z1Ew6q9+enEldNqHCc0H9R5EKLgySnSOYV
-	xTd51UO5NeGBnIKnyGYbzu9czXWAKOgVxlHrDeHsBXtq3DSlSof8XlwPW77d2mooeGwMscARD
-X-Gm-Gg: AZFdTZfz1aNY4LuLXZV1PXNg96zNTPGOQDoL7hdWeNyR+qvVPlsJhJWheb6DjKb9d2f
-	uh3EgiUuJK5YWHzHHILNvEe4kVb4oNafqYjiWh462hC1rAb1z1HdcTuwbEVdSP9g9PDrHYI3TlT
-	z5vQQz/nqTm8cQqVPwNzVjf0GuH6TUP8MmIrHsYrZnnIu2M0OWpIFnfiY2H3BxNSDVi61e9M7GS
-	LWHrroWtCv+cAWpN8itA1uGIe1aHL2gR2KCpgdtoZ8SSl0DU8FrpZl8dF/aqulzEO1In0XrAN2D
-	1Biqk/rrpFWMocxCDOfmAYV86GOxkcQJVy4T/lqfHmPxp6g2kQbngSS3jqVMPqlUD0z9KOQyHZs
-	/Vdm1BuUk2MUXMshKPuY4OkimUxwgU94ZoXQcwFEAF92hNd1erAlyDET9XpsW4AWj32OM3+Jdfs
-	hta3OYdg==
-X-Received: by 2002:a05:6122:e003:10b0:5f1:b43c:5aab with SMTP id 71dfb90a1353d-5f1b43c6061mr224619e0c.3.1797426248421;
-        Wed, 16 Dec 2026 05:04:08 -0800 (PST)
-X-Received: by 2002:a05:6122:e003:10b0:5f1:b43c:5aab with SMTP id 71dfb90a1353d-5f1b43c6061mr224542e0c.3.1797426247855;
-        Wed, 16 Dec 2026 05:04:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ec3sm77983366b.73.2026.12.16.05.04.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:04:06 -0800 (PST)
-Message-ID: <bbd36df7-ea7b-4c1d-a6bf-1c5ee2c5f205@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 14:04:03 +0100
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1797426515; x=1798031315;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=9R9qoxk9++dk17YJQ4lbXQjmcTQVoTbWPhf6RZQD9C4=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=O7YSntkUlAI2eaWuesgVpO1mWsMo/y1r43IrlAKDWWd195zA3mYYkJzmE+s93gnC
+	 uNLHCj1qNQjtwMrp/BTAWauAfIFxoYwylze7KSYIXU3pKhuQWlOu81KXNzYkN36Aw
+	 GK9dzULz738dybsB2mvElWzD3VjzhXptVRdXt1TnmF4AIOjC17Jm7964DWfAAZNkZ
+	 2N0S44g48Zoefy9oynHLrNl9sbt9TOZNVtu04t8cl9cBP2amS4Jsm9HyAe79xCYzd
+	 UbQRAkmJTGcUReMkBB9cTS8zbUG9CQlw+yqNJC7w7IqUtbjUee6PVZ9R1cl60SGp4
+	 H7hQN2gFSiAYEUAwqQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue106
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1M8hIl-1xiVZT3lcv-002Lt0; Wed, 16
+ Dec 2026 14:08:35 +0100
+Message-ID: <a88576dc-2842-4267-82d5-7f0ea6bbaa65@oldschoolsolutions.biz>
+Date: Wed, 16 Dec 2026 14:08:33 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,263 +83,99 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/6] drm/msm/adreno: Program the SMMU aperture when the
- secure world can't
-To: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar
- <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Sumit Garg
- <sumit.garg@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261118-adreno-scm-fallback-v1-0-e99cdbf3121d@oss.qualcomm.com>
- <20261118-adreno-scm-fallback-v1-4-e99cdbf3121d@oss.qualcomm.com>
+Subject: Re: [PATCH v2 5/7] arm64: dts: qcom: ideacentre-mini: Use one 3V3
+ rail for both M.2 slots
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>
+References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+ <20261216-x1-ideacentre-mini-prettify-v2-5-83980f537640@oldschoolsolutions.biz>
+ <c76734a3-0321-45c1-a3a7-b98493604966@oss.qualcomm.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261118-adreno-scm-fallback-v1-4-e99cdbf3121d@oss.qualcomm.com>
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <c76734a3-0321-45c1-a3a7-b98493604966@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: tT1qz-bBwcx4JTqk7zo2hUKlrGAw_Lf-
-X-Proofpoint-ORIG-GUID: tT1qz-bBwcx4JTqk7zo2hUKlrGAw_Lf-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX7LB/3DNDRGjO
- kEy/xC4FDz4MbszSYjHtg0OXdVpoeb5GLJWZTHk47ItFfhgSV46xVBkTOuYOG5cF/3nDkoRgeA2
- QHZsCAmSZNEEHwRQZJUppPsX0Qno9I4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX6ZDpW0MdoS8S
- POOzgQCwvFpbQMeW+sZowv07EsNAMyqE0wNfJkisQm6LkubihWVsFLF8LteY//Uqn1HNoHoOc7z
- XOlocIw/HbFnUvHAZX7mNzlRyIQdMRHMiz3KJw1hcRNcm1sRJxlnqRzkDQcF4AoqAyG2I659x/T
- KGZX1V0xEUNihb0z55bGiJ68nRvANVmB7yKRo69b24C7qsDwBZt9scQrMTeKyVZisL5M0qkiRri
- D8lg6fdl/FLhBi+AZnOxpK6q5bQMLNh/rNkfNEqGka+E5YZzY+xRLUy1gHsPOf6XocFidRVJtSk
- N6Z4ZFfISj721Mg6L7F2KwJmIiJLCpkyXN1u5kNj8JQO72ku8wyGeWs5JeklBOwBWrPDFw97QdY
- Efhc8+UlOce3GKq1mBGp49hsnwK13aZMswbeWC2w029c01YiS5bs00v39L+Km9zFPz1lr7tBs5b
- mDa0V0dUntISvQc6i+g==
-X-Authority-Analysis: v=2.4 cv=M/bYuCws c=1 sm=1 tr=0 ts=6b228c4a cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=tbUVMzGWZ8bGTt1F5tgA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 adultscore=0 malwarescore=0 spamscore=0
- suspectscore=0 impostorscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160051
+X-Provags-ID: V03:K1:o8ByBr4HaHPg0St0klQjR5DFRPqrV4kl9PLfeRnB+axEa2Iwwml
+ uMhdd2KupubAT0EZHELok7pO2jCgN4AZHDJcyQ7lOQmnuGs95IWSsqn4DBCHSaPf+MBEjPS
+ RBEzlL8DX2jvc9VWbfVV8uVeUNnx5E2YgFq2mCsRVdfES3JJKUmwj1Q8X5d0boLdqCGu/rt
+ ZFFI7gC2wyiP7/9YvUUHg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:MrP2h6+DbiU=;Ai4159OwUIOoV4J6+/yXxGL47Pp
+ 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
+ admpzCdtNQ==
 
-On 11/18/26 2:08 PM, Puranam V G Tejaswi wrote:
-> The CP switches pagetables by writing the GPU SMMU context bank
-> registers itself. It reaches them through the CX SMMU aperture, a
-> register block in the GPU, which has to point at context bank 0. The
-> secure world normally owns this block and programs it when
-> adreno_hw_init() calls qcom_scm_set_gpu_smmu_aperture().
-> 
-> Some platforms have a secure world that does not implement this. Nothing
-> programs the aperture on these platforms, so the CP cannot switch
-> pagetables.
-> 
-> If the SCM call is not supported, program the aperture from
-> adreno_hw_init() instead. Point the GC aperture at context bank 0 and,
-> on GPUs with LPAC, the LPAC aperture at context bank 1, the same way
-> the secure world does. Disable the other apertures. The SCM call is
-> still used whenever it is supported.
-> 
-> The values depend on where context bank 0 sits in the GPU register
-> space, which differs between GPUs, so they come from a register list in
-> the GPU catalog. The aperture region comes from DT. If DT describes the
-> region but it cannot be mapped, fail probe. Add the lists for A702,
-> whose entry Shikra's GPU also uses, and for A753.
-> 
-> Signed-off-by: Puranam V G Tejaswi <puranam.tejaswi@oss.qualcomm.com>
-> ---
+Hi Konrad,
 
-Rob, Sumit - how does this fit in with the secure mode work?
+On 12/16/26 13:31, Konrad Dybcio wrote:
+> On 12/16/26 12:23 PM, Jens Glathe via B4 Relay wrote:
+>> From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+>>
+>> TLMM 18 switches the 3.3 V rail for both M.2 slots. Driving it low on
+>> the sibling IdeaPad Slim 3 15Q8X10 (same q8x10 board) makes both NVMe
+>> drives, in pcie6a and pcie3, stop responding within a second, with
+>> completion timeouts on both root ports [1].
+>>
+>> Drop vreg_nvme2_3p3, rename vreg_nvme1_3p3 to vreg_nvme_3p3 and use it
+>> as vddpe-3v3-supply for both pcie6a and pcie3.
+>>
+>> Tested on the Purwa IdeaCentre Mini 01Q8X10 with both M.2 slots
+>> populated; both links come up Gen4 x4.
+> More importantly, did you do a negative test? Do both fail if
+> you toggle the leftover pin?
 
-Konrad
+Yes I did, TLMM18 ->0. Read I/O was running on both drives.
 
->  drivers/gpu/drm/msm/adreno/a6xx_catalog.c |  9 ++++++++
->  drivers/gpu/drm/msm/adreno/a7xx_catalog.c | 10 +++++++++
->  drivers/gpu/drm/msm/adreno/adreno_gpu.c   | 37 +++++++++++++++++++++++++++++++
->  drivers/gpu/drm/msm/adreno/adreno_gpu.h   | 21 ++++++++++++++++++
->  4 files changed, 77 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> index 4ef2bd6e7ad2..fe1902b8de16 100644
-> --- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> +++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-> @@ -736,6 +736,14 @@ static const struct adreno_reglist a702_hwcg[] = {
->  	{}
->  };
->  
-> +/* GPU aperture: GC to CB0, other apertures disabled */
-> +static const struct adreno_reglist a702_aperture_reglist_regs[] = {
-> +	{ 0x00, 0x000a8000 }, /* GC: CB0 */
-> +	{ 0x08, 0x00000000 }, /* CTRL: GC only */
-> +};
-> +
-> +DECLARE_ADRENO_REGPAIR_LIST(a702_aperture_reglist);
-> +
->  static const struct adreno_info a6xx_gpus[] = {
->  	{
->  		.chip_ids = ADRENO_CHIP_IDS(0x06010000),
-> @@ -1198,6 +1206,7 @@ static const struct adreno_info a6xx_gpus[] = {
->  		.quirks = ADRENO_QUIRK_HAS_HW_APRIV,
->  		.funcs = &a6xx_gmuwrapper_funcs,
->  		.zapfw = "a702_zap.mbn",
-> +		.aperture_reglist = &a702_aperture_reglist,
->  		.a6xx = &(const struct a6xx_info) {
->  			.hwcg = a702_hwcg,
->  			.protect = &a650_protect,
-> diff --git a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c b/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> index 9465ffa3dd12..43d681aa3c2e 100644
-> --- a/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> +++ b/drivers/gpu/drm/msm/adreno/a7xx_catalog.c
-> @@ -279,6 +279,15 @@ static const struct adreno_reglist_pipe a7xx_dyn_pwrup_reglist_regs[] = {
->  
->  DECLARE_ADRENO_REGLIST_PIPE_LIST(a7xx_dyn_pwrup_reglist);
->  
-> +/* GPU aperture: GC to CB0, LPAC to CB1, other apertures disabled */
-> +static const struct adreno_reglist a753_aperture_reglist_regs[] = {
-> +	{ 0x00, 0x000c0000 }, /* GC: CB0 */
-> +	{ 0x04, 0x000c1000 }, /* LPAC: CB1 */
-> +	{ 0x08, 0x00000002 }, /* CTRL: GC and LPAC */
-> +};
-> +
-> +DECLARE_ADRENO_REGPAIR_LIST(a753_aperture_reglist);
-> +
->  static const struct adreno_info a7xx_gpus[] = {
->  	{
->  		.chip_ids = ADRENO_CHIP_IDS(0x07030001),
-> @@ -465,6 +474,7 @@ static const struct adreno_info a7xx_gpus[] = {
->  			  ADRENO_QUIRK_PREEMPTION |
->  			  ADRENO_QUIRK_IFPC,
->  		.funcs = &a7xx_gpu_funcs,
-> +		.aperture_reglist = &a753_aperture_reglist,
->  		.a6xx = &(const struct a6xx_info) {
->  			.protect = &a730_protect,
->  			.pwrup_reglist = &a7xx_pwrup_reglist,
-> diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> index 54f337475231..c3c84629c5f4 100644
-> --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> @@ -675,6 +675,13 @@ int adreno_hw_init(struct msm_gpu *gpu)
->  		ret = qcom_scm_set_gpu_smmu_aperture(0);
->  		if (ret)
->  			DRM_DEV_ERROR(gpu->dev->dev, "unable to set SMMU aperture: %d\n", ret);
-> +	} else if (adreno_gpu->aperture) {
-> +		const struct adreno_regpair_list *list =
-> +			adreno_gpu->info->aperture_reglist;
-> +
-> +		for (int i = 0; i < list->count; i++)
-> +			writel(list->regs[i].value,
-> +			       adreno_gpu->aperture + list->regs[i].offset);
->  	}
->  
->  	for (int i = 0; i < gpu->nr_rings; i++) {
-> @@ -1193,6 +1200,32 @@ int adreno_read_speedbin(struct device *dev, u32 *speedbin)
->  	return nvmem_cell_read_variable_le_u32(dev, "speed_bin", speedbin);
->  }
->  
-> +/*
-> + * Map the GPU aperture, so that adreno_hw_init() can program it when
-> + * the secure world does not.
-> + */
-> +static int adreno_gpu_aperture_init(struct platform_device *pdev,
-> +				    struct adreno_gpu *adreno_gpu)
-> +{
-> +	struct resource *res;
-> +	void __iomem *base;
-> +
-> +	if (!adreno_gpu->info->aperture_reglist)
-> +		return 0;
-> +
-> +	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "aperture");
-> +	if (!res)
-> +		return 0;
-> +
-> +	base = devm_ioremap_resource(&pdev->dev, res);
-> +	if (IS_ERR(base))
-> +		return PTR_ERR(base);
-> +
-> +	adreno_gpu->aperture = base;
-> +
-> +	return 0;
-> +}
-> +
->  int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
->  		struct adreno_gpu *adreno_gpu,
->  		const struct adreno_gpu_funcs *funcs, int nr_rings)
-> @@ -1238,6 +1271,10 @@ int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
->  
->  	adreno_gpu_config.ioname = "kgsl_3d0_reg_memory";
->  
-> +	ret = adreno_gpu_aperture_init(pdev, adreno_gpu);
-> +	if (ret)
-> +		return ret;
-> +
->  	adreno_gpu_config.nr_rings = nr_rings;
->  
->  	ret = adreno_get_pwrlevels(dev, gpu);
-> diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-> index 2911d440ab17..021802c6830c 100644
-> --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-> +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-> @@ -88,6 +88,19 @@ struct adreno_reglist {
->  	u32 value;
->  };
->  
-> +struct adreno_regpair_list {
-> +	/** @regs: List of register offset and value pairs **/
-> +	const struct adreno_reglist *regs;
-> +	/** @count: Number of registers in the list **/
-> +	u32 count;
-> +};
-> +
-> +#define DECLARE_ADRENO_REGPAIR_LIST(name)	\
-> +static const struct adreno_regpair_list name = {		\
-> +	.regs = name ## _regs,				\
-> +	.count = ARRAY_SIZE(name ## _regs),		\
-> +}
-> +
->  /* Reglist with pipe information */
->  struct adreno_reglist_pipe {
->  	u32 offset;
-> @@ -129,6 +142,11 @@ struct adreno_info {
->  	 */
->  	struct adreno_speedbin *speedbins;
->  	u64 preempt_record_size;
-> +	/**
-> +	 * @aperture_reglist: Optional GPU aperture register values. Used if
-> +	 * the secure world does not program the aperture.
-> +	 */
-> +	const struct adreno_regpair_list *aperture_reglist;
->  };
->  
->  #define ADRENO_CHIP_IDS(tbl...) (uint32_t[]) { tbl, 0 }
-> @@ -250,6 +268,9 @@ struct adreno_gpu {
->  
->  	bool has_ray_tracing;
->  
-> +	/* GPU aperture, if the driver may need to program it */
-> +	void __iomem *aperture;
-> +
->  	u64 uche_trap_base;
->  };
->  #define to_adreno_gpu(x) container_of(x, struct adreno_gpu, base)
-> 
+[ 1330.516273] pcieport 0006:00:00.0: pciehp: Slot(0-2): Link Down
+[ 1330.516292] pcieport 0003:00:00.0: pciehp: Slot(0-1): Link Down
+[ 1332.772808] qcom-pcie 1bd0000.pcie: Device not found
+[ 1333.844677] qcom-pcie 1bf8000.pcie: Device not found
+
+with best regards
+
+Jens
+
