@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412787;
-	b=p9F9Jv+T1ClBBODgo9iLqSC3xXl1aeCBFXgFEn/V9+68Zp9zx1mbwffJzy367nGTlsWF
-	 o+ITWWbTsBYms5MzAyYglHPmzWuozQh156QXGgYd9XLxr6N+5wpAgvKWE8a46saLWMEnh
-	 5PvBoyVdBBCjPKmbulD6Ape90JyDNfBJqUjDqbfN5CLO/qL3OpDIC+kGBuKZjnXb040Wg
-	 wuxaZ1Ssfu1970dlVV+9Hla6HyUOZP9pu9qFwLrU6TmMPJcMeJxdZKhbLGfBgXtIi+ShS
-	 l4tKhAXw3VbnUMHFaOk24b/M9Jo13MbjxFAKHuj09/19WMxjdBpKvtbWH62o+5Dn0XA==
+	t=1797412817;
+	b=vFpXkn6O8m/2POtqHnh/+kl2b3/0DFdRrRqG7Vm9tvFHlmVzSaZfxdTU3nN9URbWxFy4
+	 zNkcekw5lIXX8+oxC4AwNRgH570YjDFR2Gmj4K4pK/Z+9jagYce1LmToLqJ6fvtntfi04
+	 uTyf3EHjdqrtHyee3qHBd6nTN1A11bsemovQwLPk/qRaC6IjBRGO4/RCztMo/72Sq9s8e
+	 zW3bojlB6k17QLOLqMoypOgfwzYxUUcENhBsHtaE2Qny+Qfb1M+PbaVXU7xDc2dGjLXiz
+	 /y/gsxIfzxA5pLITfJeajVWGqECpVxtRrrNnHrjmwXz8KqKQzP0u0AfRkJj+YW1/j7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412817;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=KOfFGUO4fbbxYsxssssoxuhee4gCG4m1KT7KIctwyws=;
-	b=CWXLbcG+tMFMB1c9oOllSFF2bTQ9bT9DpOiG3LgjkW1lFOfV5op8UnUzHTL0yL7mau4q
-	 +7dU+aHqvSsU+30a6Erw+azIhOD4aOBl8hHJLIQoIYbgvwx0uLtK/QIw98t5gb44sQqeI
-	 odHFKn4/AwW/ZtPszUDHTsjRme/qhMmwPchaFyv4ef4ce44iXQnNdl7BbEsXgWmRI6Jmi
-	 du6Hc+Z3ScoieLrf76Am07JuQvwhGl9AaHxeppaK9ZkQoj8fdSxbRljPnZ9BwaN8LqFlt
-	 +FoBPcpPeQcV5kxOginmLujD9UmcuEbC8Qm8QDvxgZiApLqa35w5z4mejgDua8LNkjA==
+	bh=evUHSWvsykEZQEAAJwvY9QJ+Y6TOy39KsEf5+OxNT6M=;
+	b=xrs2GXknaUiCiJj/W65MJh4AqdlKFZQRM3W+IyCDyf0bF5FcjqzzQGd+qz7pyPB+s3on
+	 5xSV1Vs6KmJQjWwpgpl/uW1Ro9uXSKqih0Ixmku0rwrg6zPX2tVtC7jzDRUKZk87zyPaL
+	 Q911hfzPZSzCJMHmU3dP7ag67ujZSS0r0Rj1cPUBY5RlYV4/dqo4F8G3832TndV5fjHgg
+	 q0pb67+Q+oh5aopIvh686Z6kH8wKYsGYB+rFaB4+5+du3ANNOhOJrYlyiF9r8m5GYx/Md
+	 Ku8Ognt65YQed0gZ2Sb/WuKGytZ3MV91IKNcajmsNVyLgAMpMmtvIV+Ujgj9VlO3Fpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvqInpFT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEpZOICv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8C1606A322;
-	Wed, 16 Dec 2026 09:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19864606A31F;
+	Wed, 16 Dec 2026 09:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvqInpFT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D481F01562;
-	Wed, 16 Dec 2026 09:19:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEpZOICv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23B91F00936;
+	Wed, 16 Dec 2026 09:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412787;
-	bh=KOfFGUO4fbbxYsxssssoxuhee4gCG4m1KT7KIctwyws=;
+	s=k20260515; t=1797412816;
+	bh=evUHSWvsykEZQEAAJwvY9QJ+Y6TOy39KsEf5+OxNT6M=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=fvqInpFTl8XRWhERzFA182g3kg1RZP8vYfqZ4SOho5NiBHW5zdf3PsYbYCRdcH866
-	 kR9eZP8e7LZr4lH5BmrXgtg13ZauozX/LDQf75b46CHipMb3pdA/JPgJJtae8ou3yN
-	 pTmWEqoEVBstb1dq+r8X1YKDa6KonG6obbOB38BC/ICMYQoPbMvC+7alAMR3yVgzrT
-	 DXm9Y7eb9DrynW7tqIsJ+fmtI6+3SUldb5ZSelAz/kDkUMAD6PGidEFA7xrkpR9Oq5
-	 nuHK4kpIjAkuOZVxOtSfPsoRFD7kX43WJnlWRNQ58RQp4Jz0n1uKuC2nXMm1Ix+1Js
-	 QLG5r9/4DX1DA==
+	b=lEpZOICvJSoRgU+H9R1L04YLTw3Yv6KSByESkEtJ7yr2ROd5JtA9rkKmHxJ1rNTTF
+	 WXQRl5vSBLBnlebBiMbjac8A51u2NBjN635DQYnhp3FB6HfWfP37tW/4UipcBG4Eza
+	 8r6xDJtLR7KnvmzzpJ1+6Cpbh7wtwC5+Gzc5be3P9YdvpXZq0n1d94jrucwZ0BUBJu
+	 UnfT26Cvtsvemo9xbKONLNL1SDJxdgc2Zm5Q1zq2kioyZMfuwKRiH+TKyBpkL7LdAL
+	 6wN1ncXThr/ZEk60Z4+CWPDs6MXogz1+nedaxaGLbQhSjKsl7lpmwzk51NTINMDqOK
+	 4QW6t4l8IcWxw==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,35 +51,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
+Subject: Re: [PATCH] dt-bindings: soc: qcom: eud: document the Seca EUD
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+Cc: Souradeep Chowdhury <quic_schowdhu@quicinc.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
  devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
-References: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 10:19:43 +0100
-Message-Id: <179741278357.18224.1634271520004680559.b4-reply@b4>
+In-Reply-To: <20261215-seca-eud-v1-1-d8ba3e2eaab3@oss.qualcomm.com>
+References: <20261215-seca-eud-v1-1-d8ba3e2eaab3@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 10:20:13 +0100
+Message-Id: <179741281345.18224.5120559531520275876.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-15 16:19 +0100, Bartosz Golaszewski wrote:
-> Document the TCSR register block on the Qualcomm Seca SoC.
+> Document the Embedded USB Debugger on the Qualcomm Seca platform.
 > 
 > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
-> This depends on the series fixing the compatible for the Seca TCSR Clock
-> Controller[1].
+>  Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+>
 
-Then please stack them together rather, so dependency will be explicit
-and Lee could ack it so everything will go via one tree.
-
-Also this would answer my earlier question about the missing TCSR
-compatible (which 1 hour later I found here).
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Feedback from Sashiko looks reasonable.
 
 Best regards,
 Krzysztof
