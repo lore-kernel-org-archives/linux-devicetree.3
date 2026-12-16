@@ -1,56 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392363;
-	b=3EPHJ0IEyVgOvixCYQVFEF849i7Ynn359ZVDoAwoWeAz39WxvozJ4e/88QY9q0uWxXyU
-	 UqyPil/0xfwQSjEAsSz9o4xv1qd8DQZXUmX0yOAFCskCvERyRGiNeP2ZrQn7fnGtGhMQd
-	 GSVjU7UZKcB9CMPVXNiesB3DZt3bfY/o6BesO/tpn3Ce/J0HSASgpI98oOtu8k/94OmHH
-	 F9+4t/dQByWOtQZYHRqeUpA/qxxez4EdtK1AFsQVoUM9NIORROx+Ri5MW9HWphLiesS+7
-	 b8ngB4ZIdF7Oh/Ou0BG7lrFuj1HNa3NF2cM2w3hzFv3lP+lLxP0DSwmEewgt9oIV3Tg==
+	t=1797392673;
+	b=qv66jI01IWNlOps5fw6kZ6kj3gQQPHD0iCehmXNR8zrCMOq8A4tN6B2hDD8eCVQNfoSA
+	 nzNVfNy1Y+zlZF+Y538hEhlykjEoxIhaBJEOXl4iWNb/TCFeul1kXz50CwfeFd0zXVo8w
+	 ztVtIQJmWk4Kd9wTU2CFaABA7hM8nRcpw+FqKkHZPIjVSDE1FCYuSMWtwpmq9SQ9DuoyJ
+	 5/zKbydPgg2dIdsIg/1mxV9YSiByJjchjGsn1Pwq6rcOpeAp7tZyq7QTT1U8Wr5WLz5z9
+	 2uEfZoBPVpufcmI2bUt/XdSmnbWiaZznRR253fLJMl88V8ooFObVP/Z3BcCxZreT3Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392363;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LpS+bWJ4sR3jmD7tnLVIMvrkfzahVCfUJxdD3DC6e1E=;
-	b=gR6lWocCWdqKNwlYLBb9KDsyyo7FzaLOXW9fEo7MM8k/sxPm00OWWC1v4WVeP0Z0guKZ
-	 vrnHeDESFk4PDrBt6dczt7RohO+ySBi6/IaqRczmf7BdxWcFmkiY1CiMXjGmu9Ipwhzc6
-	 5WnKaftgakE8xmx5H10MGJGpjYw0M5pHOBMym6gE+qpPcQHJcbnYfNI41p7RMLMvC4ZPp
-	 LgHN02bZRyxuNkTTkUWbn3jEumuDdU2HS4t5uukwc4vn/VUJfDVCNLkD6Xie0WDjdhMPl
-	 wjUObhsOu2VR9N3YGXWXQ828RY2xAEiDOvvujyr+h/b3h8kysAZ9jlpErsYcOVKUe1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392673;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=UThh684DHQywWTVICwj8nFiarPIzRXmCB/pvexaG9LQ=;
+	b=dLqZTO5UV10Msnj9eOMFua8VbCyWMxZ4EcXA4yI+D7i7QqVt3zJibUf5HBwLwiAvAZsp
+	 gx2O5Y1rhHJ1WbkdCo6j1h7yAfoOYH9WjZhz8Bnu8LrHPI7hMKxzP4KAtCRzJtrwdT1Cp
+	 ddIHYLzFouRq/XNRZN2Czo/hxgcdxxRk4OlDllRUOK5Gc8KCphZcfjXWpDv68cgstbTeT
+	 SgHQ/D5kEkH+1gSdNrzKlNrRwnPjzKM8yOyByD8qZjfo/ntBugK7IrJ0XOgihD6Y8DCDc
+	 vGsmur4VD8Vow0orH/nMH+RvRqN2Aj8pM+DkuCjfFIDT9HSEyVl8WpZtrIeMo5bAJEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj6V2Z+4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=X07Uioov;
+	arc=none smtp.remote-ip=160.236.52.124
+Received: from mail-m16023652124.xmail.ntesmail.com (mail-m16023652124.xmail.ntesmail.com [160.236.52.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4D6606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5FE606A31F;
+	Wed, 16 Dec 2026 03:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vj6V2Z+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCC9F1F00936;
-	Wed, 16 Dec 2026 03:39:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392363;
-	bh=LpS+bWJ4sR3jmD7tnLVIMvrkfzahVCfUJxdD3DC6e1E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vj6V2Z+4eV+oFK3sfdmrWPDixDuDWR4Ve6Jeq9JMGoAbvS/pDUGLZDfCMywmgnqHD
-	 VUxzfx4ReU4LHBglMmLIvExwU8/4L4Va07ke3QcO5VxZQzqk1YIwncqmmUwNmgiQ61
-	 af15mHtVbVKto3oeTlLIEE74QRzYEyuou4viBefhKJiScbvkweK+/pccT1plgHguIc
-	 3HGLO3IiPA3L0bI3dfiLCn4NEnHCa7wEpWTnkCuyspafUSd+ACv3g2WEqd9M0C6Bmq
-	 junUxTo7YwrTIgb3VdOJlo1dxHp/a6V+fenZfJY0mjGpTj/F745NZw8DvqZVErmopj
-	 YAKIPJmQ4h4RA==
-Message-ID: <sashiko-outbox-272000@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/2] mailbox: Add ASPEED AST2600 SWVIC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Prasanth Kumar Padarthi" <prasanth.padarthi10@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216032818.40643-3-prasanth.padarthi10@gmail.com>
-References: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
- <20261216032818.40643-3-prasanth.padarthi10@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=X07Uioov
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71178f279;
+	Wed, 16 Dec 2026 11:44:19 +0800 (GMT+08:00)
+Message-ID: <8c3175d2-6161-44ee-bf70-15544c8adaa6@rock-chips.com>
+Date: Wed, 16 Dec 2026 11:44:17 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,166 +48,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:39:22 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 14/15] iommu: rockchip: Use a 32-bit DMA mask for RK3568
+ v2 IOMMUs
+To: MidG971 <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Simon Xue <xxm@rock-chips.com>,
+ tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org, joro@8bytes.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+References: <20261215104332.1959585-1-midgy971@gmail.com>
+ <20261215104332.1959585-15-midgy971@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261215104332.1959585-15-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27cf373c103a7kunme649320c8dd830
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTE4ZVhhMQx1LSUxLS01IH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=X07UioovTzHpQY3FXaU2Wwdeo7NS/cUqXeQc1xmmzkGIZausxnqTji4ch93uYOancu2R8w8KD4VqkPPS8lhrH3y1xI7ExbvoiAyarxU2pHhXu/eCYIyks3n2Omvfbc7iV9yhYB36JHhVTl4oveTgfvvYa8Yfc3oqqAH3y7DFTzE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=UThh684DHQywWTVICwj8nFiarPIzRXmCB/pvexaG9LQ=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mailbox: aspeed_swvic_rx() clears RX latch before
-  mbox_chan_received_data()
-- [Medium] mailbox: aspeed_swvic_send_data() missing busy check and
-  -EBUSY return
-- [Medium] mailbox: aspeed_swvic_shutdown() clears TX latch while
-  poll_hrt is active
-- [Medium] mailbox: aspeed_swvic_send_data() missing readback after
-  SWVIC_CM3_PENDING
---
+Hi,
 
-commit e60e6429c08a07f9bdfecfbfaf56dbe974768303
-Author: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-
-mailbox: Add ASPEED AST2600 SWVIC driver
-
-This commit adds a mailbox controller driver for the ASPEED AST2600
-software interrupt controller (SWVIC) to exchange doorbells between the
-Cortex-A7 and Cortex-M3 processors.
-
-> diff --git a/drivers/mailbox/aspeed-swvic.c b/drivers/mailbox/aspeed-swvi=
-c.c
-> new file mode 100644
-> index 0000000000000..376e3eb3839a8
-> --- /dev/null
-> +++ b/drivers/mailbox/aspeed-swvic.c
-> @@ -0,0 +1,168 @@
-
-[ ... ]
-
-> +static void aspeed_swvic_clear(struct aspeed_swvic_chan *line)
-> +{
-> +	writel(line->mask, line->base + SWVIC_CA7_CLEAR);
-> +	writel(line->mask, line->base + SWVIC_CM3_CLEAR);
-> +	/* Complete the clears before changing channel ownership. */
-> +	readl(line->base + SWVIC_CA7_PENDING);
-> +}
+On 12/15/2026 6:43 PM, MidG971 wrote:
+> From: Midgy BALON <midgy971@gmail.com>
+> 
+> The RK3568 MMU page walkers are 32-bit AXI masters. With the generic
+> v2 ops (40-bit DMA mask, no GFP_DMA32) the page table is allocated
+> above 4 GiB on boards with more than 4 GiB of RAM and the walker cannot
+> fetch the DTE, so the first translation faults (BUS_ERROR). Select
+> 32-bit ops on RK3568 machines; RK3576/RK3588 keep the 40-bit v2 ops.
+> 
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/iommu/rockchip-iommu.c | 25 +++++++++++++++++++++++++
+>  1 file changed, 25 insertions(+)
+> 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b1..c967d4b64 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1214,6 +1214,9 @@ static const struct iommu_ops rk_iommu_ops = {
+>  	}
+>  };
+>  
+> +static struct rk_iommu_ops iommu_data_ops_v2;
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568;
 > +
-> +static irqreturn_t aspeed_swvic_rx(int irq, void *data)
-> +{
-> +	struct mbox_chan *chan =3D data;
-> +	struct aspeed_swvic_chan *line =3D chan->con_priv;
+>  static int rk_iommu_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev = &pdev->dev;
+> @@ -1233,6 +1236,13 @@ static int rk_iommu_probe(struct platform_device *pdev)
+>  	iommu->num_mmu = 0;
+>  
+>  	iommu->rk_ops = of_device_get_match_data(dev);
 > +
-> +	if (!(readl(line->base + SWVIC_CA7_PENDING) & line->mask))
-> +		return IRQ_NONE;
+> +	/* The RK3568's MMU page walkers are 32-bit; keep their page tables
+> +	 * below 4 GiB so the walker can fetch the DTE on >4 GiB boards. */
+> +	if (iommu->rk_ops == &iommu_data_ops_v2 &&
+> +	    of_machine_is_compatible("rockchip,rk3568"))
+> +		iommu->rk_ops = &iommu_data_ops_v2_rk3568;
 > +
-> +	/* Clear first so a new doorbell during the callback can retrigger. */
-> +	writel(line->mask, line->base + SWVIC_CA7_CLEAR);
-> +	readl(line->base + SWVIC_CA7_PENDING);
-> +	dev_dbg(chan->mbox->dev, "CA7 doorbell mask=3D%#x received on IRQ %d\n",
-> +		line->mask, irq);
-> +	mbox_chan_received_data(chan, NULL);
+>  	if (!iommu->rk_ops)
+>  		return -ENOENT;
+>  
+> @@ -1370,6 +1380,21 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>  	.gfp_flags = 0,
+>  };
+>  
+> +/*
+> + * RK3568 variant: the MMU page walkers are 32-bit AXI masters, so the
+> + * page table itself must live below 4 GiB.  On boards with more than
+> + * 4 GiB of RAM the generic v2 ops allocate the DTE above 4 GiB and the
+> + * walker cannot fetch it, so the first translation faults (BUS_ERROR at
+> + * the faulting IOVA).
+> + */
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+> +	.pt_address = &rk_dte_pt_address_v2,
+> +	.mk_dtentries = &rk_mk_dte_v2,
+> +	.mk_ptentries = &rk_mk_pte_v2,
+> +	.dma_bit_mask = DMA_BIT_MASK(32),
+> +	.gfp_flags = GFP_DMA32,
+> +};
 > +
-> +	return IRQ_HANDLED;
-> +}
 
-[Severity: High]
-Should SWVIC_CA7_CLEAR be written after mbox_chan_received_data() returns
-rather than before it?
+Simon told me that although the DTE is 32bit, you can still use a 40bit PA.
 
-Because SWVIC carries no in-band payload, clients read message data from
-shared memory inside rx_callback.  Clearing and flushing SWVIC_CA7_CLEAR
-first signals completion to the Cortex-M3 immediately, letting it overwrite
-shared memory before the client reads it.
+Perhaps he has a better way to help you handle this:
 
-mbox_chan_received_data() requires controllers to ACK RX only after it
-returns.  Moving the SWVIC_CA7_CLEAR write and readback after that call
-honors the contract while still deasserting the IRQ before returning.
+Cc: Simon Xue <xxm@rock-chips.com>
 
-[ ... ]
+>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>  	{	.compatible = "rockchip,iommu",
+>  		.data = &iommu_data_ops_v1,
 
-> +static void aspeed_swvic_shutdown(struct mbox_chan *chan)
-> +{
-> +	struct aspeed_swvic_chan *line =3D chan->con_priv;
-> +
-> +	free_irq(line->irq, chan);
-> +	aspeed_swvic_clear(line);
-> +}
+-- 
+Best, 
+Chaoyi
 
-[Severity: Medium]
-Can clearing SWVIC_CM3_CLEAR in aspeed_swvic_shutdown() race with
-txdone_hrtimer() while a transmission is still in flight?
-
-mbox_free_channel() calls ops->shutdown() before mbox_clean_and_put_channel=
-()
-clears chan->active_req and chan->cl.  If poll_hrt fires after
-SWVIC_CM3_CLEAR is written, aspeed_swvic_last_tx_done() returns true and
-txdone_hrtimer() completes the aborted message:
-
-CPU0                              CPU1 (<hardirq>)
-mbox_free_channel()
-  aspeed_swvic_shutdown()
-    free_irq(...)
-    aspeed_swvic_clear()
-      writel(mask, CM3_CLEAR)
-                                  txdone_hrtimer()
-                                    aspeed_swvic_last_tx_done() -> true
-                                    tx_tick(chan, 0)
-                                      msg_submit()  <-- re-latches TX
-  mbox_clean_and_put_channel()
-    chan->cl =3D NULL
-                                      chan->cl->tx_done()  <-- NULL deref
-
-This reports false TX completion, can re-latch queued doorbells into
-SWVIC_CM3_PENDING after shutdown, and can NULL pointer dereference chan->cl.
-Since aspeed_swvic_startup() already clears both latches, shutdown only
-needs to clear SWVIC_CA7_CLEAR.
-
-> +
-> +static int aspeed_swvic_send_data(struct mbox_chan *chan, void *data)
-> +{
-> +	struct aspeed_swvic_chan *line =3D chan->con_priv;
-> +
-> +	writel(line->mask, line->base + SWVIC_CM3_PENDING);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should aspeed_swvic_send_data() check aspeed_swvic_last_tx_done() and return
--EBUSY if the previous doorbell is still pending?
-
-When a blocking mbox_send_message() times out, tx_tick() clears
-chan->active_req and calls msg_submit() even though the Cortex-M3 has not
-cleared SWVIC_CM3_PENDING.  Unconditionally writing SWVIC_CM3_PENDING
-coalesces the new doorbell into the already-latched bit.
-
-When the Cortex-M3 later clears the timed-out doorbell, last_tx_done()
-immediately reports the second message as complete even though it was never
-delivered separately.
-
-[Severity: Medium]
-Does aspeed_swvic_send_data() need a readl() readback after writing
-SWVIC_CM3_PENDING to prevent premature TX completion on SMP?
-
-On ARMv7, writel() has no trailing barrier to flush a posted Device write
-before subsequent Normal memory stores.  msg_submit() immediately stores
-chan->active_req =3D data, while txdone_hrtimer() polls all channels without
-chan->lock:
-
-CPU0                              CPU1 (<hardirq>)
-msg_submit()
-  aspeed_swvic_send_data()
-    writel(mask, CM3_PENDING)
-      [posted write buffered]
-  chan->active_req =3D data
-                                  txdone_hrtimer()
-                                    sees chan->active_req !=3D MBOX_NO_MSG
-                                    aspeed_swvic_last_tx_done()
-                                      readl(CM3_PENDING) -> 0
-                                    tx_tick(chan, 0)  <-- premature TX done
-
-If CPU1 polls SWVIC_CM3_PENDING before the posted write reaches the
-peripheral, it reads 0 and completes the transmission before the doorbell is
-latched.  Reading SWVIC_CM3_PENDING before returning flushes the write, as
-aspeed_swvic_clear() and aspeed_swvic_rx() already do.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216032818.4064=
-3-1-prasanth.padarthi10@gmail.com?part=3D2
