@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410501;
-	b=EDwgAp4zXRu7CircrJrDwEQGSYBTGpSWcE5tixts3N0qyGOK4xWe5VfnqVUy/vQsl5NR
-	 1ymVVSZqV/UU565Q+OhOvvvUHIdK3uNWf8lKfFushpVzwyiPIwaMdt3zL6osB0OR4djme
-	 XnBfYGWoweZ0u4tvSrOgexeRKYSQBt0OHd+aYaxZTWgBM2yQO28kVfCyA26x4Qen+l+Zg
-	 3K1xP8PzXiCag5XOweAjpMU8FuHU/BzDdmL7Txc3v4RPACiW78/9pS7bf5Yw0xzfdk9rs
-	 PuK11+Wz/he+o68OvM61X3Dyh1/6+cfT+gmhgs5bC95uJnYwC7nyfg49Z5gt6aSoKCA==
+	t=1797410502;
+	b=Kf0rQjA2u1MpCNyZLbECpWCE42/TG73nrFnl1AZesli/qEDWlM4oYoAJ4mgOakPi4mKD
+	 WW5B329KZyC8uWvbk+iFkHAmodb1X/J2YdC9jyZJpaiLOR9Lua4qz2e5F5JJSfZbNik3j
+	 xzXZ24NmtzFIETMeFQpvuM5M8dC0c1gUgfR/QNIiMWAxu7hjbIoRVwfRMGCrd9lU3k5kA
+	 pfW6tiW/RiNOFrTU0UQt/d19vnXhG4hoIRqc0jtDLZYSz8GEW9AqJT6KkvF0SnuWwh2TO
+	 phK3QsRVvrE1FSZnvrT3hDOUgFtDZjye1x6X++aaCXJpgv5jK8wMoml6g1yxpe/4xEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410502;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aIUzBqoTur22iRUv+D+Dy5bcI5VRk+2aQ1EQhFdK7V0=;
-	b=BtEGNZpUAonJVOjb3z8ZHWsDPCN8AuXhJf9UIFC0SXVTxeBrG55jwc1Sbcwdj1tstImn
-	 ZsVFXZlJueEHkRxG9t69uzv/dFCHJumy10ejcI4hNHNsPFLPfmZpM0m7Jpj5R//3YVZSj
-	 LtADmWHqhcqlV0SpezRuaGqtALQnBbeBdpw6wximS4CkbuwtttVpdb4yNTb2FZJleMLY/
-	 LfM5hS7e6yvEMxMt5JmUccv4YNUEX9fTR/DrGAj8hVTTT5jmd3LIwTMZk95SbutQKNPuL
-	 +N+8S50JlxH/GPXKcbz8qbEHHI5wJJr1/b9XG4N1TE+ZcajnA+ZugJto88z9lzcEbHA==
+	bh=xwcRsWq7+hLC3hurUUJSZWX7ekRvY/z9OBf8V7qTecs=;
+	b=0KJbXQGy0QNkf46zJAcFroYnK7Igg7Gm1nNL8H33QXvEAwgnWgM1ur1PBf5Bdzqgj6Yy
+	 exoRP50XrepAaEIoduqCwm9VucTnOYsqqNVw1Z4jzCVPpysD/VGUo4QNLSSL/zNms19N8
+	 fVx3ctSGB0dR/aC8ap1ZoUs2TOdoTtwl+Neel5QpMNyb7rmeJnb9jMyg5Mowf/6oxM1IX
+	 2OBI6k6wP7PxhnWDtso4VjnXWEG7YP+4wBCweifLdkZtdKT4+8ZXBpZsKeXoCOaVn4PAN
+	 Ib0gBFQm7uTdSRP25IPnlMAIO7ueXP5QjDKJFWfRFjaRAb32ZTHCDZKH9wmKXgvvnAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knr3ZocV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XEpBYh/s";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2676606A31F;
-	Wed, 16 Dec 2026 08:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A10606A31F;
+	Wed, 16 Dec 2026 08:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Knr3ZocV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1951F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XEpBYh/s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA721F00936;
 	Wed, 16 Dec 2026 08:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410501;
-	bh=aIUzBqoTur22iRUv+D+Dy5bcI5VRk+2aQ1EQhFdK7V0=;
+	s=k20260515; t=1797410502;
+	bh=xwcRsWq7+hLC3hurUUJSZWX7ekRvY/z9OBf8V7qTecs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Knr3ZocVmoM+uEOGU6jlk9KfFf5ZtpfyNGCzWMbS1vg6MZdGSzbvTPhog2ENJO3K8
-	 w/dEwrLc/rQ5ylMYwArPYGv6S0tG60+EH6Li8bC4ZGsxMUsA6v9qrQj2aC3n9qacoC
-	 GF37fvEvVDTiCqYWMxeOBfM2USa2D2x52Uier2igd2dabeGYN7X1Ez6cFbE35sf2Ax
-	 KiOzcUnjo9HEPr0OcLSvLV/7nQqw1+Cp5j7uzHDcBpdK2Qqt7MZVaDUkRDoI4g+1QO
-	 x3Huw5/NsX1g8Bz5KDCFZHKkIt1bNcDcm3R2wTYoD8N1nM5Dy3pX3iV4nycdjC2bgQ
-	 xmiBuBtt8gv1g==
-Message-ID: <sashiko-outbox-272537@kernel.org>
+	b=XEpBYh/sfDdqd30WIMzkDDvukpwNegxElmeceJDXC7aS5wwX/WsQQPUVwN9jvm3M8
+	 /5bnfJ/DrVFML5YjAAQMWlC+T37zAQL7BNV1NgXg1V184V97GpYwhYJCWC3S7WWtt4
+	 JV+D3ig8b9T6hKE/KgKCKIRA6Gszj1qRdR3Xp+y6Lpw4R3iE6wkqnlUBBaAlPKPGXm
+	 feMXQREmK24JdifdPHZgpqYoSLXSmRIIgNjrZYdsE/m5+MOz2iAtK5jyekKDUK0R8a
+	 tHKDqjVbosP1oKvhsiImtjcSlsogG1qdM8fjVQb9qFrFCCLqrUvwZn5IEarFvA+HVA
+	 cIKxqoYmRL3rQ==
+Message-ID: <sashiko-outbox-272538@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/6] Input: add Jadard JD9365TX in-cell touchscreen
- driver
+Subject: Re: [PATCH v6 22/25] ASoC: qcom: x1e80100: register WSA speaker
+ thermal zones for speaker protection
 Reply-To: sashiko-reviews@lists.linux.dev
-To: Hefei <3066883572@qq.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
-References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
- <tencent_A2E9571CB57A1CEE83CD4AFF7B9590F3C905@qq.com>
+To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216080323.19893-23-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261216080323.19893-23-srinivas.kandagatla@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,348 +61,231 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:41:40 +0000
+Date: Wed, 16 Dec 2026 08:41:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 12 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] input: jadard: zero frames emit 10 phantom touches in
-  jd_report_touches()
-- [Medium] input: jadard: permanent regulator enable blocks shared rail
-  power-off
-- [Medium] Input: jd_hw_init() clobbers resolved coord_addr on recovery
-  failure
-- [Medium] Input: asymmetric reset GPIO and regulator teardown in
-  jadard_tp_probe()
-- [Medium] Input: unbounded synchronous jd_hw_init() retries in
-  jd_poll() stall workqueue
-- [Medium] Input: power-on order, missing POR delay, and reset glitch in
-  jadard_tp_probe()
-- [Low] input: jadard: jd_poll() leaves active touches stuck on
-  I2C/power failure
-- [Low] input: jadard: jadard_tp_probe() silently drops valid
-  poll-interval
-- [Low] MAINTAINERS: JADARD JD9365TX entry is out of alphabetical order
-- [Low] Input: naming conventions, manual endianness, and unused code in
-  jadard_jd9365tx
-- [Low] Input: missing min and max sysfs poll interval bounds in
-  jadard_tp_probe()
-- [Low] Input: Kconfig claims IRQ mode fallback while driver
-  unconditionally polls
+- [High] ASoC: qcom: deadlock on qcom_apr_rx via
+  audioreach_get_sp_vi_t0()
+- [Medium] ASoC: qcom: x1e80100_snd_init() leaks dangling tz pointers on
+  jack setup error
+- [Medium] ASoC: qcom: unsynchronized calibration mode and watchdog
+  races in audioreach
+- [Medium] ASoC: qcom: audioreach_vi_calibration_event() caches 0 degC
+  T0 when unread
+- [Medium] ASoC: qcom: NULL tz slots clobber calibration T0 and warn if
+  !THERMAL
+- [Low] ASoC: qcom: x1e80100 omits WSA_CODEC_DMA_RX_1 from SP thermal
+  map
 --
 
-commit 2f48a544ec43ec33bd4273f5c4438295aaa5fcdf
-Author: Hefei <3066883572@qq.com>
+commit c12bccac93665277ba1450fc2e3308bc21308b5c
+Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-Input: add Jadard JD9365TX in-cell touchscreen driver
+ASoC: qcom: x1e80100: register WSA speaker thermal zones for speaker protec=
+tion
 
-This commit adds a polling I2C touchscreen driver for the Jadard JD9365TX
-in-cell controller, along with Kconfig, Makefile, and MAINTAINERS entries.
+This commit looks up the thermal zones of WSA884x VI DAIs on the
+WSA_CODEC_DMA_RX_0 link in DT order, registers them with
+audioreach_sp_register_speaker_map() during link init, and clears the
+map on link exit.
 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index fcfe563623703..e56c8811f9873 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14322,6 +14322,7 @@ M:	Hefei <3066883572@qq.com>
->  L:	linux-input@vger.kernel.org
->  S:	Maintained
->  F:	Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.y=
-aml
-> +F:	drivers/input/touchscreen/jadard_jd9365tx.c
+> diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
+> index 582136b39fefa..18c0265d2fc6a 100644
+> --- a/sound/soc/qcom/x1e80100.c
+> +++ b/sound/soc/qcom/x1e80100.c
+
+[ ... ]
+
+> @@ -162,6 +164,49 @@ static int x1e80100_add_wsa_chmap_ctls(struct snd_so=
+c_pcm_runtime *rtd,
+>  	return 0;
+>  }
 > =20
->  JOURNALLING FLASH FILE SYSTEM V2 (JFFS2)
+> +/*
+> + * Register the thermal zones of the link's wsa884x VI DAIs, in DT order,
+> + * which is the VI channel order.
+> + */
+> +static void x1e80100_register_sp_speakers(struct snd_soc_pcm_runtime *rt=
+d)
+> +{
+> +	struct thermal_zone_device *tzs[MAX_SP_VI_SPEAKERS];
+> +	struct snd_soc_dai *codec_dai;
+> +	unsigned int num =3D 0;
+> +	int i;
+> +
+> +	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+> +		struct snd_soc_component *component =3D codec_dai->component;
+> +		struct thermal_zone_device *tz;
+> +		struct sdw_slave *slave;
+> +		char tz_name[THERMAL_NAME_LENGTH];
+> +
+> +		if (strcmp(codec_dai->name, "VI"))
+> +			continue;
+> +		if (!component || !component->dev)
+> +			continue;
+> +		if (num >=3D ARRAY_SIZE(tzs))
+> +			break;
+> +
+> +		/* The name wsa884x registers its thermal zone under */
+> +		slave =3D dev_to_sdw_dev(component->dev);
+> +		scnprintf(tz_name, sizeof(tz_name), "wsa-%d-%u",
+> +			  slave->bus->id, slave->id.unique_id);
+> +		tz =3D thermal_zone_get_zone_by_name(tz_name);
+> +		if (IS_ERR(tz)) {
+> +			dev_warn(rtd->dev,
+> +				 "no thermal zone '%s' for %s (%ld); SP T0 kcontrol will read 0 for =
+this slot\n",
+> +				 tz_name, dev_name(component->dev),
+> +				 PTR_ERR(tz));
+> +			tz =3D NULL;
+> +		}
+> +		tzs[num++] =3D tz;
+> +	}
 
-[Severity: Low]
-This isn't a bug, but the JADARD JD9365TX TOUCHSCREEN DRIVER section is out
-of alphabetical order in MAINTAINERS.  It sits after JAILHOUSE, JFS, and JME
-instead of before JAILHOUSE HYPERVISOR INTERFACE.
+[Severity: Medium]
+Can registering NULL thermal zone slots overwrite userspace-configured
+calibration T0 values with 0 degC?
 
-> diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscree=
-n/Kconfig
-> index 9b9ae8ac3f7fd..3061aee366f91 100644
-> --- a/drivers/input/touchscreen/Kconfig
-> +++ b/drivers/input/touchscreen/Kconfig
-> @@ -527,6 +527,18 @@ config TOUCHSCREEN_IPROC
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called bcm_iproc_tsc.
+Because tzs[num++] =3D tz increments num even when tz is NULL,
+audioreach_get_sp_vi_t0() writes 0 for those slots while still returning
+min(count, sp_speaker_map.num).  In audioreach_vi_calibration_event(),
+the loop checks i < n and unconditionally overwrites
+sp_vi_r0t0_cfg.t0_cali_q6[i] with 0 instead of keeping the T0 userspace
+wrote.
+
+In addition, without an IS_ENABLED(CONFIG_THERMAL) guard,
+thermal_zone_get_zone_by_name() always returns ERR_PTR(-ENODEV) when
+CONFIG_THERMAL is disabled, logging a dev_warn() for every VI speaker on
+each card bind and registering all-NULL slots.
+
+> +
+> +	/* Also drops the zones of a previous bind when none are found */
+> +	audioreach_sp_register_speaker_map(tzs, num);
+> +}
+
+[Severity: Medium]
+Can registering the wsa884x thermal zones cause
+audioreach_vi_calibration_event() to cache 0 degC as T0 during
+calibration?
+
+On a freshly booted system before any PA-off temperature read has been
+cached, wsa884x->temperature is 0 while wsa884x->pa_on is true during
+calibration playback, so wsa884x_get_temp() returns -EAGAIN and
+thermal_zone_get_temp() returns -ENODATA.  audioreach_get_sp_vi_t0()
+then writes 0 into vals[i] while still returning sp_speaker_map.num, so
+audioreach_vi_calibration_event() stores 0 degC in
+sp_vi_r0t0_cfg.t0_cali_q6[] and sends it in PARAM_ID_SP_TH_VI_R0T0_CFG
+on later Normal-mode playbacks.
+
+[Severity: High]
+Can calling thermal_zone_get_temp() on a wsa884x zone from
+audioreach_vi_calibration_event() deadlock the qcom_apr_rx workqueue?
+
+Both q6apm (graph_callback()) and q6prm (prm_callback()) run serially on
+the single-threaded qcom_apr_rx workqueue.  If any registered wsa884x has
+pa_on false and is runtime-suspended when the calibration event arrives,
+reading its temperature triggers a synchronous q6prm clock prepare on
+that same workqueue:
+
+qcom_apr_rx:
+  graph_callback() -> audioreach_vi_calibration_event()
+    audioreach_get_sp_vi_t0()
+      thermal_zone_get_temp() -> wsa884x_get_temp()
+        pm_runtime_resume_and_get() -> swrm_runtime_resume()
+          clk_prepare_enable(ctrl->hclk)
+            q6prm_send_cmd_sync()
+              wait_event_timeout(&prm->wait, ...)  <-- self-deadlock
+
+This stalls all ADSP GPR traffic for 5 seconds per q6prmcc clock until
+timeout and causes T0 readback to fail and record 0 degC.  A concurrent
+userspace read of the Speaker Protection T0 control can also hit an ABBA
+deadlock if it holds sp_speaker_map_lock while waiting in
+q6prm_send_cmd_sync() for qcom_apr_rx, while qcom_apr_rx dequeues the
+calibration event first and blocks on sp_speaker_map_lock.
+
+[Severity: Medium]
+Are the calibration mode and watchdog transitions in
+sound/soc/qcom/qdsp6/audioreach.c missing serialization?
+
+Because audioreach_sp_cal_watchdog_fn(),
+audioreach_trigger_sp_calibration(), and
+audioreach_sp_finish_calibration() do not share a lock or generation
+counter, a concurrent finish from an earlier run can cancel and reset a
+newly triggered calibration:
+
+CPU0 (watchdog / finish)              CPU1 (new calibration trigger)
+audioreach_sp_cal_watchdog_fn()
+  cmpxchg(&sp_operation_mode,
+          CAL, NORMAL)
+                                      audioreach_trigger_sp_calibration()
+                                        cmpxchg(&sp_operation_mode,
+                                                NORMAL, CAL)
+                                        schedule_delayed_work(...)
+audioreach_sp_finish_calibration()
+  cancel_delayed_work_sync(...)
+  WRITE_ONCE(sp_operation_mode,
+             NORMAL)                  <-- cancels and resets new run
+
+Three related races exist in the same state machine:
+audioreach_sp_finish_calibration() running between cmpxchg() and
+schedule_delayed_work() in audioreach_trigger_sp_calibration() leaves an
+orphaned watchdog that aborts a later run early;
+audioreach_sp_cal_watchdog_fn() flipping sp_operation_mode to NORMAL
+before calling audioreach_sp_close_vi_run(NULL) can abort a newly armed
+run while leaving its mode in CALIBRATION; and error unwinds in
+audioreach_speaker_protection_vi() and audioreach_set_media_format()
+ignore the return value of audioreach_sp_close_vi_run() and
+unconditionally call audioreach_sp_finish_calibration().
+
+>  static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+>  {
+>  	struct x1e80100_snd_data *data =3D snd_soc_card_get_drvdata(rtd->card);
+> @@ -172,6 +217,8 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runti=
+me *rtd)
 > =20
-> +config TOUCHSCREEN_JADARD_JD9365TX
-> +	tristate "Jadard JD9365TX in-cell touchscreen"
-> +	depends on I2C
-> +	help
-> +	  Say Y here if you have a Jadard JD9365TX in-cell touchscreen.
-> +	  The driver polls over I2C when no interrupt line is wired.
+>  	switch (cpu_dai->id) {
+>  	case WSA_CODEC_DMA_RX_0:
+> +		x1e80100_register_sp_speakers(rtd);
+> +		fallthrough;
+
+[Severity: Medium]
+Can x1e80100_snd_init() leave dangling struct thermal_zone_device
+pointers in sp_speaker_map if qcom_snd_wcd_jack_setup() fails?
+
+thermal_zone_get_zone_by_name() returns a raw pointer without taking a
+reference, and when x1e80100_snd_init() returns an error from
+qcom_snd_wcd_jack_setup(), ASoC never sets rtd->initialized and skips
+x1e80100_snd_exit().  If a wsa884x device later unbinds and unregisters
+its thermal zone, audioreach_get_sp_vi_t0() passes the freed pointer to
+thermal_zone_get_temp(), causing a use-after-free.  Registering the
+speaker map only after qcom_snd_wcd_jack_setup() succeeds (or clearing
+it on error) would avoid this.
+
+[ ... ]
+
+> @@ -220,6 +267,9 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runt=
+ime *rtd)
+>  		break;
+>  	}
+> =20
+> +	if (cpu_dai->id =3D=3D WSA_CODEC_DMA_RX_0)
+> +		audioreach_sp_register_speaker_map(NULL, 0);
+> +
 
 [Severity: Low]
-Does the Kconfig help text match the driver implementation?
+Should WSA_CODEC_DMA_RX_1 also be included in the speaker thermal zone
+map?
 
-jadard_tp_probe() never inspects client->irq and always sets up polling via
-input_setup_polling(), even on boards that wire the optional interrupt GPIO
-documented in jadard,jd9365tx.yaml.  Either support interrupt mode when
-client->irq is present or state that the driver always polls over I2C.
-
-> diff --git a/drivers/input/touchscreen/jadard_jd9365tx.c b/drivers/input/=
-touchscreen/jadard_jd9365tx.c
-> new file mode 100644
-> index 0000000000000..1f8936459d9cb
-> --- /dev/null
-> +++ b/drivers/input/touchscreen/jadard_jd9365tx.c
-
-[ ... ]
-
-> +static int jd_get_chip_id(struct i2c_client *client, u16 *id)
-> +{
-> +	u8 rbuf[2];
-> +	int ret;
-> +
-> +	ret =3D jd_read_reg(client, JD_SOC_CHIP_ID2, rbuf, sizeof(rbuf));
-> +	if (ret)
-> +		return ret;
-> +
-> +	*id =3D (u16)((rbuf[1] << 8) | rbuf[0]);
-> +	return 0;
-> +}
-
-[Severity: Low]
-A few minor convention and cleanup items across this file:
-
-Input subsystem convention prefers naming error-only variables "error" or
-"err" (as jadard_tp_probe() does), while jd_get_chip_id(),
-jd_resolve_coord_addr(), jd_hw_init(), and jd_poll() use "ret".
-
-This file already includes linux/unaligned.h, so jd_read_reg() can use
-put_unaligned_be32() and jd_get_chip_id() and jd_section_ready() can use
-get_unaligned_le16() instead of manual byte shifts.
-
-Finally, struct jadard_tp stores reset and poll_interval_ms even though they
-are only used inside jadard_tp_probe(), i2c_set_clientdata() is never read,
-and the linux/of.h and linux/slab.h includes are unused.
-
-[ ... ]
-
-> +	if (jd_section_ready(ts->client) && !jd_resolve_coord_addr(ts))
-> +		return 0;
-> +
-> +	ts->coord_addr =3D JD_DEFAULT_COORD_ADDR;
-> +	ts->touch_data_size =3D JD_TOUCH_DATA_SIZE;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can jd_hw_init() permanently clobber a previously resolved ts->coord_addr
-during runtime recovery?
-
-Inside jd_section_ready(), a single transient I2C read error aborts the
-wait loop and returns false.  jd_hw_init() then overwrites ts->coord_addr
-and ts->touch_data_size with JD_DEFAULT_COORD_ADDR and returns 0.
-
-Because 0x20011120 is readable ERAM once the backdoor is open, jd_poll()'s
-retry read succeeds and never retries jd_hw_init().  On firmware whose
-coordinate table is not at JD_DEFAULT_COORD_ADDR, touch input is lost or
-corrupted until driver reload.
-
-[ ... ]
-
-> +static void jd_report_touches(struct jadard_tp *ts, const u8 *buf)
-> +{
-> +	u8 finger_num =3D buf[JD_FINGER_NUM_ADDR];
-> +	unsigned int i;
-> +
-> +	/* Discard obviously invalid headers instead of clamping to max. */
-> +	if (finger_num > ts->max_points)
-> +		return;
-> +
-> +	for (i =3D 0; i < ts->max_points; i++) {
-> +		const u8 *c =3D buf + JD_TOUCH_COORD_INFO_ADDR +
-> +			      i * JD_FINGER_DATA_SIZE;
-> +		u16 x =3D get_unaligned_be16(c);
-> +		u16 y =3D get_unaligned_be16(c + 2);
-> +		u8 w =3D c[4];
-> +		bool down;
-> +
-> +		/*
-> +		 * Slots are fixed; inactive contacts report 0xFFFF/0xFFFF.
-> +		 * Do not gate on finger_num, or a lower slot lift drops a
-> +		 * still-active higher slot.
-> +		 */
-> +		down =3D x !=3D 0xFFFF && y !=3D 0xFFFF &&
-> +		       x <=3D ts->prop.max_x && y <=3D ts->prop.max_y;
-
-[Severity: Medium]
-Will an all-zero coordinate buffer emit 10 phantom touches at (0, 0)?
-
-When jd_hw_init() falls back to JD_DEFAULT_COORD_ADDR before ERAM is
-initialized with 0xFFFF sentinels, buf reads back as all zeroes.
-finger_num =3D=3D 0 passes the header check, and down evaluates to true for=
- all
-10 slots because 0 !=3D 0xFFFF and 0 <=3D max_x/max_y.
-
-Gating down on finger_num > 0 avoids phantom contacts on zero-filled frames
-while still releasing lifted lower slots when higher slots remain active.
-
-[ ... ]
-
-> +static void jd_poll(struct input_dev *input)
-> +{
-> +	struct jadard_tp *ts =3D input_get_drvdata(input);
-> +	u8 buf[JD_TOUCH_DATA_SIZE];
-> +	int ret;
-> +
-> +	ret =3D jd_read_reg(ts->client, ts->coord_addr, buf, ts->touch_data_siz=
-e);
-> +	if (ret) {
-> +		/* Panel/power cycle drops backdoor mode; re-open it. */
-> +		if (jd_hw_init(ts))
-> +			return;
-> +		ret =3D jd_read_reg(ts->client, ts->coord_addr, buf,
-> +				  ts->touch_data_size);
-> +		if (ret)
-> +			return;
-> +	}
-> +
-> +	jd_report_touches(ts, buf);
-> +}
-
-[Severity: Medium]
-Can repeated jd_hw_init() retries in jd_poll() flood the I2C bus and stall
-system_freezable_wq?
-
-When the display panel is blanked or I2C fails persistently while userspace
-keeps the input device open, jd_poll() runs jd_hw_init() synchronously every
-16 ms with no backoff or rate limit.  If backdoor entry and chip-ID succeed
-while ERAM is not ready, jd_section_ready() sleeps up to 100-150 ms across
-50 I2C reads on each poll.
-
-Because input_open_device() runs poller->poll() under input->mutex and close
-or sysfs poll updates wait in cancel_delayed_work_sync() under input->mutex,
-these stalls also block input lifecycle operations.
-
-[Severity: Low]
-Does jd_poll() leave active touches stuck down when I2C fails?
-
-If the panel enters sleep or asserts reset while a finger is down,
-jd_hw_init() or the retry read fails and jd_poll() returns early without
-releasing active MT slots.  Those contacts stay pressed in userspace until
-the controller responds again.
-
-[ ... ]
-
-> +static int jadard_tp_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev =3D &client->dev;
-> +	struct jadard_tp *ts;
-> +	struct input_dev *input;
-> +	static const char * const supplies[] =3D { "vdd", "iovcc" };
-> +	u32 val;
-> +	int error;
-> +
-> +	ts =3D devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-> +	if (!ts)
-> +		return -ENOMEM;
-> +
-> +	ts->client =3D client;
-> +	ts->max_points =3D JD_MAX_POINTS;
-> +	ts->poll_interval_ms =3D JD_DEFAULT_POLL_MS;
-> +	ts->touch_data_size =3D JD_TOUCH_DATA_SIZE;
-> +	ts->coord_addr =3D JD_DEFAULT_COORD_ADDR;
-> +
-> +	error =3D devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(supplies),
-> +					       supplies);
-> +	if (error)
-> +		return error;
-> +
-> +	ts->reset =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-> +	if (IS_ERR(ts->reset))
-> +		return PTR_ERR(ts->reset);
-> +
-> +	if (ts->reset) {
-> +		gpiod_set_value_cansleep(ts->reset, 1);
-> +		usleep_range(10000, 11000);
-> +		gpiod_set_value_cansleep(ts->reset, 0);
-> +		usleep_range(20000, 21000);
-> +	}
-> +
-> +	error =3D jd_hw_init(ts);
-> +	if (error)
-> +		return error;
-
-[Severity: Medium]
-Is the power-on and reset sequence safe when the touch driver powers cold
-rails?
-
-When reset-gpios is omitted (the common FPC case), jd_hw_init() runs
-immediately after enabling the regulators with no power-on stabilization
-delay, whereas the companion panel-viewe-jd9365tx.c waits msleep(150).
-
-Also, supplies[] enables vdd before iovcc (opposite to
-panel-viewe-jd9365tx.c and panel-jadard-jd9365da-h3.c, which enable
-iovcc/vccio first), and requesting reset with GPIOD_OUT_LOW before setting
-it to 1 briefly glitches an already-asserted reset line deasserted.
-
-[Severity: Medium]
-Does probe failure or driver unbind leave the reset GPIO deasserted while
-vdd and iovcc are powered down?
-
-There is no devm cleanup action to assert ts->reset before
-devm_regulator_bulk_disable() disables the supplies, so LIFO devres
-teardown leaves reset driven deasserted (electrically HIGH for active-low
-reset) while powering off the chip, risking back-powering the IC.
-
-Requesting reset-gpios before enabling supplies also avoids power-cycling
-the regulators on -EPROBE_DEFER, and explicit regulator enable/disable
-allows reverse-order power-down (devm_regulator_bulk_disable() disables in
-forward order).
-
-> +	if (!device_property_read_u32(dev, "poll-interval", &val) &&
-> +	    val >=3D 8 && val <=3D 100)
-> +		ts->poll_interval_ms =3D val;
-
-[Severity: Low]
-Should out-of-range DT poll-interval values be warned about or rejected
-rather than silently dropped?
-
-jadard,jd9365tx.yaml inherits the unconstrained uint32 poll-interval
-property from input.yaml, so a board specifying a value below 8 ms or above
-100 ms silently falls back to 16 ms with no diagnostic.
-
-[ ... ]
-
-> +	error =3D input_setup_polling(input, jd_poll);
-> +	if (error)
-> +		return error;
-> +
-> +	input_set_poll_interval(input, ts->poll_interval_ms);
-
-[Severity: Low]
-Should jadard_tp_probe() also call input_set_min_poll_interval() and
-input_set_max_poll_interval()?
-
-Without them, input_dev_poller_finalize() leaves poll_interval_min at 0
-(allowing root to set a 1 ms poll interval via sysfs that saturates the I2C
-bus) and caps poll_interval_max at the initial poll_interval_ms, rejecting
-slower intervals up to 100 ms.
-
-[ ... ]
-
-> +static struct i2c_driver jadard_tp_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "jadard-tp-jd9365tx",
-> +		.of_match_table =3D jadard_tp_of_match,
-> +	},
-> +	.probe =3D jadard_tp_probe,
-> +	.id_table =3D jadard_tp_id,
-> +};
-
-[Severity: Medium]
-Does holding vdd and iovcc permanently enabled prevent shared panel rails
-from powering off during display blanking and system suspend?
-
-jadard_tp_probe() enables vdd and iovcc via devm_regulator_bulk_get_enable()
-and jadard_tp_driver provides no PM sleep callbacks or open/close regulator
-gating.  On boards where the in-cell touch controller shares vdd and iovcc
-with the JD9365TX DSI panel, regulator_disable() in
-panel-viewe-jd9365tx.c:jd9365tx_unprepare() can never drop the regulator
-use count to zero while this driver is bound.
+x1e80100_add_be_ops() enables VI multi-direction codec support for both
+WSA_CODEC_DMA_RX_0 and WSA_CODEC_DMA_RX_1, whereas x1e80100_snd_init()
+and x1e80100_snd_exit() only register and clear the map for
+WSA_CODEC_DMA_RX_0.  If a DT places VI codecs on WSA_CODEC_DMA_RX_1 or
+splits them across both links, those speakers are never registered and
+their T0 control reads 0; aggregating VI zones at the card level in
+late_probe and clearing them on card remove would cover both links
+without overwriting the global map per link.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9D9FD0E629E=
-BB713B56F5CE163C12AFFDB05@qq.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
+3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D22
