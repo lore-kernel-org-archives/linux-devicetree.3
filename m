@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391749;
-	b=IPQYFwbAJif4Hqg9Cw0d88I7oGCDwUZsmaNQvCkROhn+US3o6MmbAsT73a7GG/Vru9AQ
-	 lWZalAAPJALZ4j03LP/l4p/kis9kYDMv8pkIwoZMI3K6+oEOiomG5WzOA033hSKCgps9Y
-	 eHlXvJ50aAY5dLqAhIDXDKgsyA3tr3SAzKa3OmEMV0P9QrRsJs9qQL9NaltapL7lMyM/m
-	 3mqpQBLoOV7zyIbaDCb4pO6tuRLOefmb/mc3Spmj+g/g9eiRbD9/rh1X8RQXo80GLf9m7
-	 jqGGlGiAM/ztsJlzgpau8sZb1+SFT3118cMR5szPFIzP870/BaRnmnHKnYas4lbB5AA==
+	t=1797391751;
+	b=I1Jvgk+5IxwNTHZMuPPtazpLrhjmPb0LUJkNnDip6PSY71LNgm+wI+EvoJMEixNzBJy/
+	 Rvj514UDKYNKab+U08WiC/U8BtpkPWigrt1cyjlMhcqQ5r0CRMZITk7Pnfx107hUfFh7y
+	 DRi/TPKq8PjWTBJlIuxwZeZZZcGP+h3Ptq8rIsHZ5t1RVdlgbii0s5nAaajRx0AUaXbwP
+	 3ObVbcMfFXRAldYFA73IbCsHdxz899x5vM9XgrnjaQjh6w+dCoY1r8NiNRBIgVYujilnb
+	 g3qEpmPldaecBEg4Q9C1rrzdjjdv1yW7Cz/UR8U1/XY0JzYaawaVK+LZ877Vb1GKLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-	b=39FxAee4mKrgk8jJ4ki4TRJxufIQ0enRCFriwCUmHTDLl/Mj00g9Oj7hdufT874xFsz4
-	 YZL5vH2y5HN/H7rtjJ4KNt/+upCRmhAfGc9F35oTI+T2FSeLsR3xGMcR4Ro4tiSDiRfQf
-	 /0yO6Q5IOIV9sIaeGIDt3CTeQkAe1VOjig6nbkO84tj1bA1dMlaV8ib4n2w3hhmy7luIP
-	 1Y5hDcs0ki92PEq8xG2VWvWpMsWHAKO3IintRZt2qj4BmtaQh8U2DqnF6CMcvQ1/SzT2D
-	 qmEsJp5sn4a+Qkszn0a9u5lBDtqH7eVwkvqZ4m9TLxuDnMmkE3/5PKxLzJon6i9Z1wA==
+	bh=YDpc5ddaZBq7hvUSPQynKoWN7xvPaM4UqFEnOjGoyXs=;
+	b=qquczxlwWBeLfBe3v/lQHBBHpiiYYUx6yveNGCCWSHTR4pJ99X9fmTTyxEDBsdRYfAFZ
+	 3ZPB8DlJhejzPX8AiT2nviyR30ww4kuprODHTPgdz7maSx8fZMFKtkigc4fMSoU4Yu13i
+	 Ru0HrdNUtg4QTtHuHnkxYAlBE6h7uUQmObeqekmqAs0JD8FYDS3kTeeBMckGXswHNOieT
+	 /k5HDO5vOOTCNbLpiPKK5J28aMfoB+k4jJs0lNZWVlWMfs2FcDLiWOgIa/57LBTJtarrm
+	 t072gz4FU5zk11EqH3V8q5OWc0qeXugqMj6tnlQWgrfeXbiIlfdcWuTPjMO5Lq3ZCUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edLVVV4D;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rrvn32EH;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41252606A331
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41252606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D9D606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D9D606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edLVVV4D
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-864b9327831so836078a34.3
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:29:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rrvn32EH
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8661bde0190so185323a34.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:29:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797391748; x=1797996548; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797391749; x=1797996549; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-        b=edLVVV4DSw/uiqBsT/iQhzuOewNUmgwh3tvqAY7CwxNIkbYhgAAG3kvukeTVgyp6SA
-         AHGVX+gh1jTbs7VfKnFcdZUv9kqP4wXHT8EMIOUTabgPIwPpGMrJP6fEZhsOnPW+p1lR
-         RN3c0uPUmEwY1EVvauY3WbaxPeIz3sDL8vDNxDPWsyY1yTEDZnmbbF8fkGYpBUt/s0q5
-         hlwm84Bvgf2QZitYpOWJxlVfvAqNLm5+Ls8WtQ08MAhnHKIEAoPuVhY9laOY16X2c9pW
-         2sTqzFJWHWNKMvynA0K0wS1cXw0z8VPoamIc/qfPztjbj8JEj7YwXlAJwINTJhwuUxZ4
-         TNUg==
+        bh=YDpc5ddaZBq7hvUSPQynKoWN7xvPaM4UqFEnOjGoyXs=;
+        b=Rrvn32EHYDzxTTY6GfZcGy4HHoEERAd0EN0Yu4qTlRpQEvgX6zoKdtCBPOiaXMa3uR
+         m6YnmMPEOLpZeFx7Y2R8A4U+je8UxMBgafEYyqIW1InLBFu5ZVdr3Tv+wt2xbH9ETeNI
+         bt5YSbC5w8YJcUszaC1/panZWIDSFuwUzrJHbbPlPE9z+VDDbBEPQ9HzkHgQ9W/gX7zF
+         ku5qV16Yq5M+bxuPLpuUPXYobT+oqBUIWWxIKwCxNnmZ5CoAw8sOHwHS3PehQRYD7xid
+         YMI8We9rXS1ovib45pUhAx2fGPmIWtGJfO5aRjNkCtJtZlZ7ADIFg1N7Hgzb+hmjgkR7
+         yrMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391748; x=1797996548;
+        d=1e100.net; s=20260707; t=1797391749; x=1797996549;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cd7v0qpF6tzafvJoffaEcuBfB9V7eEc1aMmoGEIb4qY=;
-        b=grmi/hRG8m/SEbiReCbwaJuhBEI30jCbTjhH084cMpPxJzekypL6wkVczWOhVxSr76
-         nRZm6ZIql95PKDP2IfOizhZjkN6otVxlQIwNh9vD9pUeKA36r1bfPFuzRBbWotstlZ2f
-         4DF4rh0cwGNFvIAQGtdfjZRScx/B2Mes1LKDZ9r5iRbTihq1FEZj6MrGFcth7UCjw7EO
-         Hb1yHgIHzwj8uCxrBUmKBJbrGIbqThDrfCqWINBX6LQCSXyjooYlgo3uuzyxjc7q2voi
-         HpwR4CLiC9mImsq1Rv5N9x9xp9jjTEHKRZ8PIhBgPhDyTQ78JYQyiBTxRJkqQVTBUpSD
-         EhGg==
-X-Forwarded-Encrypted: i=1; AL+hErFycgGhqJ5ebsbmc6D7OD60jDqtiuTdk+XquTCoMsfEqXWd+iJBE3LoIYPgVJlfkDiVKgu9AYpXyfr2@vger.kernel.org
-X-Gm-Message-State: AB4q+uGi0t9x446jdO/lIqNeSZNiP546BfnUxoKFBwAzBg2CiWBUA/Lm
-	hZhCtDvJnpy52TC2ywb6eVlX7U8DLAeBtS4rau5qdUI9eSaECZV2z/h6
-X-Gm-Gg: AZFdTZf9c9odkfTbTDjSML8v0A7OoV6ygsElg83o6YFkwdt06tABmjDC2m4WudslEEa
-	hsJpTEntMfEwuYGaxdYlr7CJgD4BoeQr3XXvM7RXdToE0D4pp7vRRepB9CmxR7NOf93LcxD5PWg
-	Qp6QxZnI06HlAcYB90wmljQ1RyfTBIC+vhN2TPy3+lffgS336aBehfH4WwALCKZ1ui4rlz56xIv
-	0BvfCRpVMeD5nW53+Sdl5o47hVLXFv/I57q1p5plzSFlzGit/HOZbocoRDxvSFnenAM69lvE4Mi
-	lK4Q+whCSl4TQIKQTcVdHHIcT34HArO/fB+J1xYNoXabGznRhG7H5rjd2hm+svvE+4sAYJstzvl
-	wc2rLgevIlJJ5yRzIjoiRPg6rXr+iNnuEECGzasj+ya0eebmnvFnyIp3rOpAT04P67Evz13aOgx
-	K45Qg1nmK+igmoI75rtrrQh+35mk3TOW7NBLtiv/0IE4/bgr4Sz1EGBCphKok6DzDdin4F2UAZe
-	qaYvYgm3akRxhGnL1ww7wOChwDTKO7w/TQ/j99ObfQR7FmtowPcSwsLrMtQ1DG9XzfqFbYykbWo
-	o4pZasPcci8DhtISDlh3Xi/iMTC3k7KAdILhUE49sXCJP2UzP8FVD3hj+fdwEvE7cQ6wJz3l1vt
-	Pg7snEpIy0JSS1mv02ZAzepGQkxOViE/KpH9FzeqGDMiMj+RW6rEVg3r4WI4EZq+chUnHG3nP1Z
-	97FzDMQbG417gtOiDseeJ8TWLobp1p/SLbGQpu/f1E0s6aO/GXN9S/cGcsld8XS/OF6cghrFb54
-	MM=
-X-Received: by 2002:a05:6830:2b0a:b0:862:b4c2:d179 with SMTP id 46e09a7af769-8661ccd8387mr752184a34.30.1797391747975;
-        Tue, 15 Dec 2026 19:29:07 -0800 (PST)
+        bh=YDpc5ddaZBq7hvUSPQynKoWN7xvPaM4UqFEnOjGoyXs=;
+        b=OmevboNyC5Lke/GpkuEzQAzSGbdRXgDw0gYaIp4Zi6wCiqWfAnkb/hyYHb2Z5eZGH5
+         vHwZMTrVsWcPGCtU+Jji0DvaT/MtW57u2hjgMtj3PryhRd5cRNKbXQDT9gaxZZzjLyfL
+         3H3sSds8lqvvLJOL1FZa3OmLRblpabXA5jtNyOogCvsCXnKiowe6ly1lRbXCXzzcRgNH
+         ILfHMRYRMNAFAqSNUEvVnHD1RuOt2tDRNLGSyiKSHuIO/vZZEG+JbSh+/N5eoECs25qd
+         B8FHa5Pul7C9ji294qvzTuu87U3S0tfhAEVREsgFY0e8tCKntqx53rt1jYFybg0w19N7
+         N/Tg==
+X-Forwarded-Encrypted: i=1; AL+hErFTX+G4CvoS3HG0aRpjWW5BthtkulPFkf+pzOMHwnEU2uHpy/IbUfOwwSxU4xKOvylk4EJNEavlV/oe@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4RK2faa67JoflrFjxlczrErcvmFrBccyifnoPvcOEnz1TB8BD
+	z7eYgDqSjJ7xed44ADoSRMIUQQixmAgpiJXObj0N3T8fhJhhrzLzWAji
+X-Gm-Gg: AZFdTZcAw2FNMMdmRPeTZYpqze3uH38OSpvFH143WDaMYsiyOIOzUp7PRCWVFCCvoco
+	p4hAFPs5gFz/PPCU0pWYjNHkhHRQowGDGbFsJf/ZHl9iONkyQn+b4O4asBca79AoywwWodPY1xo
+	eCXhVP8OaqEFdVAMQ85hNesV8LLSxl2pCGhR968nVLDJn6eumXnAK3+qtvNc7XXUdWJX0RTUHXs
+	ymKjck7HO1gZaYUbQzHIDuMKXrJDJmjkYW1uyP8IxE64habterDSDoShvphZ1JP9hUn/H8fdwFJ
+	5WMsU6Fg5GXZK1Zug+e8zJJCZkE/Mjj7zkZtAn4orDT0Lxv4jc3ak80UcvJU0RMF1okf6/6TQHc
+	Zs1vohmV6AM4lB0hJy2oXE9DwffDv/hQLDKFOCHb1spK96VTZmvBWsEi8pqG9G7sl97IGLrnBT2
+	4xUHbDKcgSGuC5Oov3kAiFoJT6jTSInUC9PzAKj8I1FAYt9knzeeDWYUxuvTvaN4MrQSxeJ+rdW
+	5WJq++qbr7MfK4U1GcjqEOyutSyuk8XNu0vZqCImDK9jRGwgoUakZ2muGWfSWEzbnm8Oi7/oZET
+	7g19TTa8oKNgjcdqRWsPlCPXJ99U7+IOCe4uuXa4ISTGC2gUG/ZBPfEfJCqQeXfY0GNnWXD+BLw
+	4KjKVnVipT9PG8TVufzgrj7EHTTcD3ZgK/dlzBBi/gC99Js13Try6bw+uOn9sz8osxYEeKnU5BP
+	yxhHH8cHB3zK72ZJgxPO4TQ257cnvMwX0olAUMLROqZBgzsjO6N1bgb0gfofe/3EPTqSvtlSk53
+	SY=
+X-Received: by 2002:a05:6830:640d:b0:824:e29:e00e with SMTP id 46e09a7af769-8661cc8ee3fmr651927a34.20.1797391749234;
+        Tue, 15 Dec 2026 19:29:09 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm4039854a34.23.2026.12.15.19.29.06
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm4039854a34.23.2026.12.15.19.29.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:29:07 -0800 (PST)
+        Tue, 15 Dec 2026 19:29:08 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 20:28:58 -0700
-Subject: [PATCH v14 01/13] serial: 8250: stop at the first unused RX
- trigger entry
+Date: Tue, 15 Dec 2026 20:28:59 -0700
+Subject: [PATCH v14 02/13] serial: 8250_mxpcie: bound the RX trigger by the
+ hardware FIFO size
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-h616-uart-fifo-v1-v14-1-5236b215cfdb@gmail.com>
+Message-Id: <20261215-submit-h616-uart-fifo-v1-v14-2-5236b215cfdb@gmail.com>
 References: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
 In-Reply-To: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
@@ -116,37 +116,43 @@ Cc: Crescent Hsieh <crescentcy.hsieh@moxa.com>,
  linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Writing 4 or more to rx_trig_bytes on an Airoha AN7581 HSUART
-succeeds, but reading the value back returns -EOPNOTSUPP.
+If TIOCSSERIAL raises the configured FIFO size above 128 bytes, a
+write to rx_trig_bytes can select a threshold the MUEx50 receive FIFO
+can never reach.
 
-The HSUART table defines only the 1-byte and 4-byte thresholds. The
-search skips over the two trailing zero entries and falls back to
-UART_FCR_R_TRIG_11. The getter rejects this encoding because its
-table entry is zero.
+The driver checks only port->fifosize, which uart_set_info() can replace
+with the user-supplied xmit_fifo_size. Check the physical FIFO depth as
+well as the configured size before writing RTL or updating the cached
+trigger.
 
-Stop the search at the first zero entry so requests for 4 bytes or
-more select UART_FCR_R_TRIG_01, the 4-byte trigger.
-
-Fixes: 92a8133c44de ("serial: 8250: Add Airoha SoC UART and HSUART support")
+Fixes: 4412f9d0df9d ("serial: 8250_mxpcie: implement rx_trig_bytes callbacks via MUEx50 RTL")
+Cc: Crescent Hsieh <crescentcy.hsieh@moxa.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_port.c | 3 ++-
+ drivers/tty/serial/8250/8250_mxpcie.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 462441237a90..0d7ffdedf339 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2993,7 +2993,8 @@ static int bytes_to_fcr_rxtrig(struct uart_8250_port *up, unsigned char bytes)
- 		return -EOPNOTSUPP;
+diff --git a/drivers/tty/serial/8250/8250_mxpcie.c b/drivers/tty/serial/8250/8250_mxpcie.c
+index 0a3fb63991c1..3be75d2da1e0 100644
+--- a/drivers/tty/serial/8250/8250_mxpcie.c
++++ b/drivers/tty/serial/8250/8250_mxpcie.c
+@@ -48,6 +48,7 @@
+ /* UART */
+ #define MOXA_PUART_BASE_BAUD		921600
+ #define MOXA_PUART_OFFSET		0x200
++#define MOXA_PUART_FIFO_SIZE		128
+ #define MOXA_PUART_TX_TRIG_DEFAULT	0
+ #define MOXA_PUART_RX_TRIG_DEFAULT	96
+ #define MOXA_PUART_RX_FLOW_LOW_DEFAULT	16
+@@ -261,7 +262,7 @@ static int mxpcie8250_set_rxtrig(struct uart_port *port, unsigned char bytes)
+ {
+ 	struct mxpcie8250 *priv = dev_get_drvdata(port->dev);
  
- 	for (i = 1; i < UART_FCR_R_TRIG_MAX_STATE; i++) {
--		if (bytes < conf_type->rxtrig_bytes[i])
-+		if (!conf_type->rxtrig_bytes[i] ||
-+		    bytes < conf_type->rxtrig_bytes[i])
- 			/* Use the nearest lower value */
- 			return (--i) << UART_FCR_R_TRIG_SHIFT;
- 	}
+-	if (bytes > port->fifosize)
++	if (bytes > MOXA_PUART_FIFO_SIZE || bytes > port->fifosize)
+ 		return -EINVAL;
+ 
+ 	serial_port_out(port, MOXA_PUART_RTL, bytes);
 
 -- 
 2.53.0
