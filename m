@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414778;
-	b=sLuIhUgSTTyhyLEsuOb/Tg2a91Nnb5rAx3qDaThNy66Gq6T5K2+ZLIxN+X3hSC9X3T35
-	 1v/Cpc3mjB5KT+UUo6+nxYtDHRZAYcZ9tjhvhbWd0PLuDEs+VSbQ+U+OcsjH8PPudfoLp
-	 PfzMnYMidTUQpQhqLxh3lELpowyq6GwRKCr+lkDA0HYeIXNpLMLp5GsvJnxgMBLed9/py
-	 MsYoWTda13k9xroJngnyjxNX7qeTnQNsN3xY/CNRwhP1T1HVmIhrn5z1Q4F4tXgiPivEf
-	 3H1VqRhHwRc2zrDpYC5lnHeQ3XHqO8uan6fJ8SDjW7RM0rIvjwRrFBf1uhZQhYofegA==
+	t=1797414826;
+	b=HVDKf62DkY+O92DDHo9FrFa63cYZ1jhKJ6B3lnJU5FDx2aL3diUuTl6JU5wkJyLMXail
+	 AfwwIm/tZaUQjLVdzod0SMKRx0PKjWHVesuhDDQDX2mXI6zHLC80sxIGNYgq6celWm5tM
+	 /EGnj2itbFJI/O8xD4UzSEaluXHkL6SrlhvCYxg/8tKtubKkcXPot63YJLS3imv4ebD0w
+	 FOl34SfVIO/F6tNXoviEHuFcgmTUToPFL5Cd5diJVurFxjRtsY59qkShh4v2284NthCzQ
+	 NYoCxsXSj04chg03BO5VPvT6p4qdrc/A0JyV1hWpXnRN8RaAw3m8u0Y72ju7gRhR4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414778;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9/iH6JNvDlCli5VJS6rD+NEVS0Bv6mMwB+9/tF5y22s=;
-	b=0jG+pd1ZM7CO+ovP9ZHm9TOnYt7pKRupTnJoPJR/VVeHDDyw0IuRHiQhC3DdQhdxUUJR
-	 6O2wt2H1ClQaMSLcI0CXVg8FSzyE0dAmxp0No6vwd77nRo+z4ARvMOUw7vKXruXVdIkog
-	 emS47ibrkwQ01SLt4e+kJda02l3MKVkWpfmV22WwuhGHN+s30lYz8XET8ns3M+sPigDWT
-	 LpJX/3R83fsDYkjzcpy4BnAlJE+GFFTVDFqHlQsBwSZZd9p5efm1XND1t4kUB5iPdu+AQ
-	 e3FpqELtfYwiZj8Mz6/oMu9cEAZNbTs7q95vnKb4I9KSzFYWszeloGSH6Q2T0Y3+2yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f4Zsl4jj/xbtwe0kiLnIG0RSbJdHVzAo3VxQtguq0LA=;
+	b=LUCXczGUPQfj3nAeswKwj35d6G8+U4s9guPZwzQOeXHjZeSz1jlrWxmPo3N8ZMS3bnaD
+	 USpe4tkpi3iUQAUnDoGhgJC/x6cllzRYCQjeYpddrYVvtLtCMLpsXRK4Eeuj/ro0moHfJ
+	 0gyoeVqbDug5DQBMYepbEw8pfMP8berLG/hFsJL5ailsoKGiOzsNfUdAq2wG8NedYHIsI
+	 zfgScNrSOTrnrpelevIwjwZ6K5liB7wKoxn1BAmgklD9pui2jOg9Y1rgU6MPkgJDtIMEE
+	 kHOfRVXjRJRu1aIcuNV6wp5DLCfeAi4m7oHoxCcapOEuOtA9kqT8pqj6qXIuD6bkjew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73544606A321;
-	Wed, 16 Dec 2026 09:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73544606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Yf2pxd;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FF7606A320
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21FF7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8F031143D;
-	Wed, 16 Dec 2026 01:52:52 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.93.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDB7B3F86F;
-	Wed, 16 Dec 2026 01:52:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797414775; bh=bt0JaQK2+fft3EbgaeBUx38DBE0bakM1fjX+uDB61tI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=g+80zifX3o2ACCZvY5uh/D1cvbLHJv0zO0mjbX1bBdsHgdvSQkDbjXuSKlfaIKydd
-	 zUaYuP4T9fNZ0u/tdJQlTJ8KGFSQeZ5GQYbizGrsPOUoQMBAtg26aWhQ552VwiIhLL
-	 ebWgip3X1VvgrHRAsqJqcMWMPlz5CL+hmaRGjgp0=
-Message-ID: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
-Date: Wed, 16 Dec 2026 09:52:46 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Yf2pxd
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so14586985e9.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:53:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797414824; x=1798019624; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f4Zsl4jj/xbtwe0kiLnIG0RSbJdHVzAo3VxQtguq0LA=;
+        b=u9Yf2pxdaUxBpxJLdQU74ITXi9A0nag9i/DDwESbaBIihpeM/Mz1NY+HKXIUwNDsuZ
+         MshrTaMOe8DyIjh9G7YyBbX4bXnF1to2vnGstjMmEtYmb/Wb1uOijdTSsuxLGfCJ4awm
+         QSTw3QZ5l6pBwdJQ3VDGIA1TlTp/wOuL1AOj+N3qENQFtf8E9r8T7i7TiM0xzfHktutB
+         z73l14PYNtCwKPICDAIKxn8hkJFUK1MHlNicUmruSxxFimGbAu7y4W4IEh4XyxfIM/o9
+         8+a70QnnqkgJQOqlIyLzlgjvAVfkj/jBF4BweKylCZBLgsOAQICXjmPIRNdsACjhlsuZ
+         9w9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414824; x=1798019624;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f4Zsl4jj/xbtwe0kiLnIG0RSbJdHVzAo3VxQtguq0LA=;
+        b=RNHby2g9AjEBpjFhrlOba8Bwka/xpJLmeG8+xrO8rrj1n0bFn+gPL0g7oAjyNjQinL
+         z7keOSV7NIJ1nT6wosBMfSRNqXm5cYWGjU+vZhsmQIXNpNh3wdlBztu03Wps9HUWpW7r
+         mHHNSCo34wY9ilPCx1hYQAP3ucowYpesxDXUFx1C/JHpJlqCuIOmr2Hw6nEQAkL6g2NJ
+         zsPT1sR///4Kflq4LjT0gJJYP/peAKZkhiZxetVogybk4iSVa/5pErEhwsu7cF7Xrbrx
+         UEFXvggSKqVgWepR3rweH3BeEMeGbKORt2QVKZ+Iq94dWM4/r3zfaSgdD1MmX/qLh6Jp
+         /U/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFzyl83F4dKQcacpg/Pwi/gAJWMt9k5RSrD34L+LeqXj8/XueP1QdrhdAuRpQUDN6CqASHq2BwAuRsh@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7d2rT7ptxegCTfPOeeUSlFUECju1IybI3u6CaPLi4068ABACZ
+	WXaWIGuqYT07Rke7b+sSVYcXhqt+rFHPD279Gti/OcZszIoBHtnO404F
+X-Gm-Gg: AZFdTZe/5AruOGBwEG/zPbQKc9M3lEN0pTZA/pjHzTvNaTxSOEDqfoWlJjz7DFHxt8T
+	efgHGQW9o4k5z/ZI5JfRJLhgZ6vucEeStgxudqH/dM9eMKsJj5RHj4QL/sPCLahClTMrcze3n4W
+	T/CUInhcKKXwstIAjbB0kYT0WaUljEyZC1qP8loyfinlySpT6G7fLG53W0fVpFwq0MMmkRfg2C6
+	oIuV1QjqETHZbfwWiBNd1FZTL8TSamOCa6zU7y0scNx8f/dXKLMLlp9ithmWTXrL6e3cYb2+5LX
+	I2lQvK8/NlY5DqJ8QDrG7obRqG2T1s2nYdnGZupYVqQ8dqPOWooR1LmKKJ8g7h1PdsQN4DqIOiz
+	F3eMnltKQLOaA7nJ3Mtqkeuqu6bDpotaMZ9xOE5Y5x6AlIm++aswtb9kC1iQ0gfU10EKS6+7d0Z
+	JJqvQCgNOBpwEZ4YIpSqmWohB1w+BBKfEmSWujPRzED8dM0Fz3PQ04swaZkcfPacLMzsXkxi+KR
+	2OpabC5KfODBmBaTZ1Uzb+MxKkap9GxNq0s93YeHKpIPnmd6U0EQmV9erFJY5tszm5AxMXO1qy/
+	ckPxFdWqTUuDwH/R/bQC92gAr5gTrpvMY4YuRGo7O4VSL1JMK6Qu5Ws81NASx1as7MukXXO4jV2
+	OHRGjozXneSNSzvtkxvQI
+X-Received: by 2002:a05:600c:470d:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bd936bde9bmr31410385e9.20.1797414824202;
+        Wed, 16 Dec 2026 01:53:44 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm38005115e9.3.2026.12.16.01.53.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 01:53:43 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH 00/13] RK3568 NPU support for the rocket accelerator (RFC v7)
+Date: Wed, 16 Dec 2026 10:53:30 +0100
+Message-Id: <20261216095343.2504526-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,170 +108,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
- DT platforms
-To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
- Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
- Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
- <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
- trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
- ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
- <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
- <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Yin,
+RFC v7 of the RK3568 NPU support for the mainline rocket accelerator,
+addressing the sashiko review of v6, same base (v7.4-rc4).
 
-On 16/12/2026 01:45, Yin Li wrote:
-> 
-> 
-> On 12/15/2026 6:57 PM, Ben Horgan wrote:
->> Hi Yin,
->>
->> On 14/12/2026 14:55, Yin Li wrote:
->>> From: Shanker Donthineni <sdonthineni@nvidia.com>
->>>
->>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
->>> cannot be probed yet.
->>>
->>> Add support to discover memory-controller MSCs from the device tree:
->>> derive the component id from the NUMA node and create a 'memory' class
->>> RIS, and treat a memory parent as accessible from all CPUs.
->>>
->>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
->>> [ morse: split out of a bigger patch, added affinity piece ]
->>> Signed-off-by: James Morse <james.morse@arm.com>
->>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
->>>    for component_id and compare against ~0U; drop the arm,mpam-memory
->>>    handling (a phandle to an external memory node), unsupported by
->>>    arm,mpam-msc.yaml ]
->>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
->>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
->>> ---
->>>   drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
->>>   1 file changed, 29 insertions(+), 15 deletions(-)
->>>
->>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
->>> index bc8d45a3a392..51cb7e691e1a 100644
->>> --- a/drivers/resctrl/mpam_devices.c
->>> +++ b/drivers/resctrl/mpam_devices.c
->>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
->>>                     u8 ris_idx)
->>>   {
->>>       int err = 0;
->>> -    u32 level = 0;
->>> -    u32 cache_id;
->>> +    u32 class_id = 0;
->>> +    u32 component_id = 0;
->>>       struct device *dev = &msc->pdev->dev;
->>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
->>>       struct device_node *cache __free(device_node) = NULL;
->>>       struct device_node *parent __free(device_node) = of_get_parent(np);
->>>         if (of_device_is_compatible(parent, "cache")) {
->>>           cache = of_node_get(parent);
->>> +        type = MPAM_CLASS_CACHE;
->>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
->>> +        type = MPAM_CLASS_MEMORY;
->>>       } else {
->>> -        /* For now, only caches are supported */
->>> -        cache = NULL;
->>> -        return err;
->>> -    }
->>> -
->>> -    err = of_property_read_u32(cache, "cache-level", &level);
->>> -    if (err) {
->>> -        dev_err_once(dev, "Failed to read cache-level\n");
->>> +        /*
->>> +         * For now, only caches and memory controllers are
->>> +         * supported.
->>> +         */
->>>           return err;
->>>       }
->>>   -    cache_id = cache_of_calculate_id(cache);
->>> -    if (cache_id == ~0U) {
->>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
->>> -        return -ENOENT;
->>> +    /* Determine the class and component ids, based on type. */
->>> +    if (type == MPAM_CLASS_CACHE) {
->>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
->>> +        if (err) {
->>> +            dev_err_once(dev, "Failed to read cache-level\n");
->>> +            return err;
->>> +        }
->>> +        component_id = cache_of_calculate_id(cache);
->>> +        if (component_id == ~0U) {
->>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
->>> +            return -ENOENT;
->>> +        }
->>> +    } else if (type == MPAM_CLASS_MEMORY) {
->>> +        err = of_node_to_nid(np);
->>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
->>> +        class_id = MPAM_CLASS_ID_DEFAULT;
->>>       }
->>>   -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
->>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
->>>   }
->>>     static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
->>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
->>>       } else {
->>>           if (of_device_is_compatible(parent, "cache"))
->>>               get_cpumask_from_cache(parent, &msc->accessibility);
->>> +        else if (of_device_is_compatible(parent, "memory"))
->>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
->>
->> How does this work? I thought you were allowing the memory MSC to be at root level.
->>
-> 
-> Hi Ben,
-> 
-> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
-> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
+Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) so
+each maintainer can pick theirs; happy to split into separate series if
+preferred.
 
-What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
-memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
-the binding.
+Changes since v6 (series-id 20261216081143.2332759-1-midgy971@gmail.com):
 
-Thanks,
+- 01: single if/then/else with "sram-supply: false" in the else branch
+  instead of a second if + "not: required:".
+- 03: regulator-enable-ramp-delay is an enable time in microseconds, not
+  a slew rate like regulator-ramp-delay: set to 500 us (RK809 enable
+  ramp) instead of copying the 6001 uV/us value, which added ~6 ms of
+  synchronous latency on every PD_NPU power-on.  NPU phandle overrides
+  moved into alphabetical order; trailing blank line at EOF removed.
+- 08: rocket_core_reset() now runs with a runtime PM reference held, so
+  autosuspend cannot gate the clocks while the reset lines are asserted,
+  and rocket_ioctl_create_bo() fails with -EAGAIN while a reset is
+  pending on any core, so a concurrent iommu_map_sgtable() cannot issue
+  IOMMU MMIO while the AHB/AXI reset is asserted.
+- 09: all detach sites go through the new rocket_core_detach_vm();
+  rocket_core_fini() stops the scheduler first, then resumes the device
+  (which also resumes the IOMMU through the device link), masks and
+  synchronizes the IRQ and resets the core before detaching, so no DMA or
+  IRQ can race the detach.  rocket_postclose() detaches the closing fd's
+  VM from any core still holding it, so its page tables are not pinned
+  until the next job on that core.  (The remaining sashiko notes on this
+  patch -- the stall handshake now only happening on VM switch, and
+  TLB zaps under IRQ-off on BO map/unmap -- are the inherent cost of
+  keeping the domain attached and are left as-is.)
+- 11: GFP_DMA32 requires CONFIG_ZONE_DMA32 (the page allocator BUG_ONs
+  otherwise): fall back to GFP_DMA when only ZONE_DMA exists, and
+  fail with -ENOMEM when the kernel has no low-memory zone at all.
+- 12 (Jiaxing Hu's patch, kept as author with his Signed-off-by): map
+  -EINTR/-ERESTARTSYS from drm_gem_lock_reservations() to -EAGAIN, so the
+  DRM core does not restart the ioctl with unchanged parameters and
+  replay the jobs already queued in the batch.
+- 13: ops selection moved from a probe-time of_device_is_compatible()
+  override to the match table: "rockchip,rk3576-iommu" and
+  "rockchip,rk3588-iommu" are listed explicitly (plain v2 ops) ahead of
+  "rockchip,rk3568-iommu" (GFP_DMA32 + 32-bit DMA mask), because the
+  RK3576/RK3588 DT nodes list "rockchip,rk3568-iommu" as a fallback
+  compatible and would otherwise have been downgraded too.  The RK3568
+  DMA mask is 32 bits since the DTE address field is 32-bit; the PTEs
+  themselves can still carry a 40-bit PA (rk_mk_pte_v2).
 
-Ben
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB), booted as extlinux l19 with this
+series (branch v7) plus the Ethernet PHY LED dtb pick: conv2d-cal int8 maxdiff=1
+(computes), MobileNetV1 int8 top1 match (class 550), maxdiff=1, exact=99.2%,
+122.5 ms NPU vs 156.6 ms CPU (single run incl. delegate setup; NPU clock is the
+DT-assigned 200 MHz), 20x open/close of /dev/accel/accel0 after submits: 0
+WARNING/BUG in dmesg, no BUS_ERROR, no job timeouts.
 
-> 
-> I missed the "memory" parent check. I'll drop it in v7.
-> 
-> Thanks,
-> Yin
-> 
->> Thanks,
->>
->> Ben
->>
->>>           else
->>>               dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
->>>       }
->>>
->>
-> 
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
 
+*** BLURB HERE ***
