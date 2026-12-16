@@ -1,58 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440109;
-	b=tZ0/yPGd5ULsaLNUF2KFnMS0tNP/eTlGfxhUju98L7GjLOHYcSqR7oFxRMXBqrLIAGPJ
-	 +HLY1Z/w8uZqVp91P6EpU1PEHTmBHxViy7HCfym7IXFrEE2ct3rNLqhX6MgxHEUE2fkqy
-	 o6r5Fb1WcbzB+lQbBP5NH9Ljnts4SYOVxL9m7dUSidOSCCrClVqErd3ti+IYrIbQjs0t1
-	 G4MvS3p/U7LkD2286oxivHI+KgvEo0DzEefLZhys5V/qUCpGFEnHgi6bk7lr70HZAy1QP
-	 ZKANgII8SOA8PsnTmnQczYZAn7u0Qvs//NUr7qz7emZcMglul7JHkQAn+Rgc6N+vteg==
+	t=1797440149;
+	b=UQqBYNVnSZc9NJWe3ryJXtHLx6Va0p48GdcSbzOncwNMsi/UCP6nwxIZ7i6EzpnQ5rg8
+	 mWYskBFavJiEeofym+z2vsYpX2HkMOLCL5ANJDzVxESJKAcdiut/X2EvXXeTdLdUu+m79
+	 YjLN5UOShbyZ47/apHhur/3gmdmPZ8pJqP4APEAIYJvvngjB9F4jLIaaLOsR3Of56lr+F
+	 SjKc333U8QypYAZpDQOX6uuOg+mUm3l3DGtBPJ8RTdGpNI7K7Y1ENBnkqQCe/nma0G9rO
+	 edUFFtpMtx8Uqu33x7/AKksjhBQ25eSUFeO8yMD/OkD7lqJ8lRDAjr1quvED6PNnRnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440109;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440149;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=eMmgxy70UFbKXLQnw/xwnNezrOiJEgna2h6k1cR4DIM=;
-	b=b05ow5jU1x43qdEpEpdJSncRK5mtOqRRVhI7bWG+E+P/VZ8XptrhqQ/1hboBvKdJXVAk
-	 bFCJj3eOWnrrg3Mw3lWfuyGpfDR5j4cMkYLMb1XRfR8ZbVDwM6w+LEYTPCfeYPB/my2av
-	 6wcf5RSzTRwdnhdhyIvI65OL09MnqyMSyzPEehNk5QvDao+faYWYz4CISF7tkREezMhy5
-	 IVxmDkwstIRVyd6OqudTvir4ubJl2Q1bSMQVYQvj7PBExw4eKIsZ0SMoF+L2eKBFH/ZL7
-	 uEzvKHgFuAE93GA0p8BDFcFRNHIpJTfaGMjJf/lCRevEHw1dEaoSscD2qrN9HR3W+hg==
+	bh=Lk0fQYMT+t4xA6VhmygtMIhp/g9Hsw6H4+OeZ1NPx5s=;
+	b=Rn4bPL+2GEpgaFq4D+G95K13EUY5qiV4sN13vdubpqaD5S46OvOqOK4Bvpn15ioJFNRp
+	 i7LLGS5gkAuqB2Rwke+hzikCbQfsX4y8MDtW7DCzbs2/M8/PNhfoWDgq0cLVkm4iqZnBa
+	 iXCtjyfXig+lMz7GO86cURmvVxafOqd9nA6flcKZWgBitYQI57IZvPbG0a6yagyC8dLuE
+	 d0BFJp9uDXqq2VPehbGbtA3zd5i/M/ZQBTQ1/Ur36N8ooYuNlTelLdEXX2N++WJLtX45J
+	 Anc0dxjP/dTGBoJFDTajjDFyLEpCHUbMHVX99JyKTxSnrEMv/xhy2pM/oLRrrAs9TMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ItToS71z;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=duiJWcxJ;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1C1606A320;
-	Wed, 16 Dec 2026 16:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1C1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5279606A322;
+	Wed, 16 Dec 2026 16:55:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5279606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ItToS71z
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=duiJWcxJ
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 44FD81A1AE3;
-	Wed, 16 Dec 2026 16:55:07 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7544D1A1AE3;
+	Wed, 16 Dec 2026 16:55:47 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 12EA560887;
-	Wed, 16 Dec 2026 16:55:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 83B3F103C0FF9;
-	Wed, 16 Dec 2026 17:55:01 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 48DF360887;
+	Wed, 16 Dec 2026 16:55:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A4BF5103C1CC6;
+	Wed, 16 Dec 2026 17:55:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797440104; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=eMmgxy70UFbKXLQnw/xwnNezrOiJEgna2h6k1cR4DIM=;
-	b=ItToS71zXG2T8S1bk2D6vw9DOW9e97ukjx0OuLEVigxuSKyqX2wUDP5/BYMGpF79MVOXcQ
-	l5FEUVmPJxat7tfCb5eLjRISZrL1XBy3e6geqrS5L8zFdbZ7dhVnUS0P43fMQyIhubm9QM
-	tfJfUp/Z6Hu8LClnN44CCMZYn3kT/se6QtOuP4Nt62/G0cxdIzjgfdVGdRdb11i5xnHRXB
-	EghvjtVRgKxE1E6a77ObfDMPcsAMmfSJkU6haWpv0l47G9uIK2AmP2lBw7Ku/ZrUjQuAW1
-	GA79dddEZwhUA8sfgyAzIssKMssdc8txXqzytdsHu1k1uzcTAiDOaijAz4/dUA==
-Message-ID: <26aa8763-86f9-480b-a764-2cfed94cf994@bootlin.com>
-Date: Wed, 16 Dec 2026 17:55:01 +0100
+	t=1797440142; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Lk0fQYMT+t4xA6VhmygtMIhp/g9Hsw6H4+OeZ1NPx5s=;
+	b=duiJWcxJLvsn9sByPyWjls56vTZFhdijN/B8JgbQKAyiB2Ay/TFEd1t6PzwsL/DFx8fyAl
+	IIHDD9oVyAb5rsBu9x3fS/b/W0BQI+aWfwMKtmtchELDClsGWQDV/skmcVhWKsAhf8fzFA
+	dTxlMfemyL6Z+Y29OF+mIi67INcRnOSgVNXGr6lad3M+ExI3C410w5FQpsHzX+UBxqg72v
+	PiDDY8KJCEagoMRnd3bsb/6KfcSnomMV3wpob04sn3D+T8kcBYfVdaj9nfiQHVLg5UF03w
+	k9f+Gm4CevLA5v5eilbSul7maTig5rnwrScPtxHrUdJfsWnGl7Rs6nICS/T7vQ==
+Date: Wed, 16 Dec 2026 17:55:33 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: David Gibson <david@gibson.dropbear.id.au>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>, Frank Li <Frank.Li@nxp.com>, David
+ Lechner <dlechner@baylibre.com>, Ayush Singh <ayush@beagleboard.org>, Geert
+ Uytterhoeven <geert@linux-m68k.org>, devicetree-compiler@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 06/22] dtc: Skip possible FDT_NOP before the root
+ node and before FDT_END tag
+Message-ID: <20261216175533.661a1b99@bootlin.com>
+In-Reply-To: <ayDYtQFfs3CGWVs5@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+	<20261126112239.636284-7-herve.codina@bootlin.com>
+	<ayDYtQFfs3CGWVs5@gractus.seuss>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,91 +82,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v14 14/15] net: phy: dp83867: Use
- genphy_loopback_no_speed()
-To: Selvamani.Rajagopal@onsemi.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>,
- Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Richard Cochran <richardcochran@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>,
- Piergiorgio Beruto <piergiorgio.beruto@gmail.com>,
- Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Jerry Ray <jerry.ray@microchip.com>, Ciprian Regus <ciprian.regus@analog.com>
-References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
- <20261214-s2500-mac-phy-support-v14-14-75475944266b@onsemi.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261214-s2500-mac-phy-support-v14-14-75475944266b@onsemi.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+Hi David,
 
-On 12/15/26 00:38, Selvamani Rajagopal via B4 Relay wrote:
-> From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
-> 
-> Replace dp83867_loopback() with genphy_loopback_no_speed(), which
-> does the same. No functional change.
-> 
-> Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+On Tue, 15 Dec 2026 17:05:42 +1100
+David Gibson <david@gibson.dropbear.id.au> wrote:
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+...
 
-Maxime
+> > @@ -597,6 +597,11 @@ dtc_tests () {
+> >      tree1_tests_rw dtc_tree1.test.dtb
+> >      run_test dtbs_equal_ordered dtc_tree1.test.dtb test_tree1.dtb
+> >  
+> > +    # Check that FDT_NOP are well skipped and not present in the generated dtb  
+> 
+> Nit: either s/well/correctly/ or drop it entirely, "well skipped"
+> reads strangely in English.
 
-> 
-> ---
-> changes in v14
->   - No change
-> changes in v13
->   - No change
-> changes in v12
->   - No change
-> changes in v11
->   - Moved the vendor changes into its own patch.
->   - New patch in v11.
-> ---
->  drivers/net/phy/dp83867.c | 11 +----------
->  1 file changed, 1 insertion(+), 10 deletions(-)
-> 
-> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
-> index b4b4931c6f8c..dc00484c6c7a 100644
-> --- a/drivers/net/phy/dp83867.c
-> +++ b/drivers/net/phy/dp83867.c
-> @@ -1057,15 +1057,6 @@ static void dp83867_link_change_notify(struct phy_device *phydev)
->  	}
->  }
->  
-> -static int dp83867_loopback(struct phy_device *phydev, bool enable, int speed)
-> -{
-> -	if (enable && speed)
-> -		return -EOPNOTSUPP;
-> -
-> -	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
-> -			  enable ? BMCR_LOOPBACK : 0);
-> -}
-> -
->  static int
->  dp83867_led_brightness_set(struct phy_device *phydev,
->  			   u8 index, enum led_brightness brightness)
-> @@ -1291,7 +1282,7 @@ static struct phy_driver dp83867_driver[] = {
->  		.resume		= dp83867_resume,
->  
->  		.link_change_notify = dp83867_link_change_notify,
-> -		.set_loopback	= dp83867_loopback,
-> +		.set_loopback	= genphy_loopback_no_speed,
->  
->  		.led_brightness_set = dp83867_led_brightness_set,
->  		.led_hw_is_supported = dp83867_led_hw_is_supported,
-> 
+"well" will be dropped in the next iteration.
 
+Best regards,
+Hervé
