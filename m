@@ -1,45 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433205;
-	b=Rlolxe+sVGTmOObmwzUaYEnb9gUDtg4qfR1YPoh7OmDhK4OdVWVOI5zM0vbXbVxiU2Eu
-	 iGyEA4yr0+tVq7mjYfdrrt8tTS0NUtw0P00QS/TLBKzRRmKgCHvxcL4dIcSsdVM81DgOv
-	 mqrmQ5r3Ay04TbUTV3qZmBLJ3gIkhgo6sjlzTlRiL9R63dVbwuetyhWt6y0u+21Dailtu
-	 IWXl7slNeZX1ZiT7G+eaQZW3XfjHBebXzaGQV2+FdfEtz6GQSuH0lY2vVQLwltsDP9aCE
-	 XRmS//v/Nr3CHAuU8Pb2NfYbc3Z461ZfFUKU3+fw18nWv4rrcqhRDDfp8o7l0fT4+sg==
+	t=1797433494;
+	b=LVZ2xHEoaGbVV19TPO2KWfX/TQRhvoyTjLz8q/kkApPKrg6r6KaVepx+pMVQBeg+Ise4
+	 qYXu9MmgbMDipCRYwWu+RBbUA6ByRceX8Imha0Cs3fDjXWBZUvzg9bqFoXRgW8/pG8UdU
+	 HVsyVkfamkt35qZ4hvdYfYQ49K1I+JWD2tJx5U64vKdNgAaNII1MapY5Y+0HMQs1HwXu+
+	 HsR7w7D3DfBk4hH9ieul5JXVzI4YRRpNeE7+YhRRudBD4XPx4mLeQYQ1a+kpNumT9NLp8
+	 wfP832LZXED8pWaxLCIW0C0fU6c6CDH3VxgM77EIDoGpbsAWmU6R9fXGeCPgeKzYREw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433205;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=GoSqRclEk9L975ouIwvgJe3R1NLyBGuuDgIXk3JlDg4=;
-	b=s1hxJCDlmYdInIV3bAA/dwkrjMXBzOpp4NTZ/V+TT2NmyaWKOt2IrdML8nXp+lk46eZo
-	 v/22Uu/JhfFEmP+rjVTq/OMGpQytoglVZocKStRDUVm9brcr8mQShw/0V/wCQF7r329PV
-	 SgEfFmWAQX2FJVWc+75jyjTw0Z9hSUEp/3HD6Wre4VYR2E0E6G7zXzi6q5pNwIAQ68ikn
-	 OMbD3L0SHEX4FTZ9RJR7uE9IYKTsagjK6j9CPz6qQlDLVKNH4mPK26TAqa/mbYTzAkdbD
-	 fuXXDB3xm+0zshAqOY4P/RXeLDp2N8tY6R9Kq3gp8gWu8zhsQXeL7RszPbJ05+ynlvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433494;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=FLEhzGhD3+5oZ9JyoDiOeqbpjUZTbVoQrmVmtRojHFk=;
+	b=yDgeHrsVkzob0pjwRKDqnXwmTJu2gLUS1NQIuwoYIDf/gYkuMf/mat0cAzqnXVHItIju
+	 qsaUq9AIv/rRwnmFn3CFbYI9USPjJiz4B9ZkKUGr5oUjfcErqsfvfeEKqKATxa8DXrN1j
+	 7BLiF5ETfnHeVLMGgvktWgzP0bN8d7U2LegedDod17PIxOHO+ho0YG2DOtS0XZdrV4ejG
+	 zoyOn6bsfmmxtlT/Gii6y2mrb3GuJE9WU2KzC+FOTe8PBkIB4uTz3AQVbyKXaB1RMY2xu
+	 yRrYQ3UvpL+y9//8MdnJTiuTXY0la03qcLrlasAQlG48NVqkTZt2i1kqQrP1S11b7cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKcPuTLT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="TTcTu+/b";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBEE606A326;
-	Wed, 16 Dec 2026 15:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E999D606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 15:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E999D606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKcPuTLT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11A401F01566;
-	Wed, 16 Dec 2026 15:00:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433205;
-	bh=GoSqRclEk9L975ouIwvgJe3R1NLyBGuuDgIXk3JlDg4=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=lKcPuTLTv9JIFBGfdBTaxGAQYdAkzMEzQunRH2ojRz1ZhU0c7N8QyA7k7jeDNxUat
-	 LkBht+EoiP7PNc5TylLbFrtkJgWlc62MI4Jldp2vgrwzDvNg6eNunUk5HoOCo1YNFe
-	 NmEQymHeXFXgpjqCnhpFfLIMcOSwmYC/uOL8okx9q8/3Rlz7cfPa5aVHBJt5YPcte1
-	 nh/Rns3QX9s408aKKmRzsUt2newzsr1DuWWxlcfcbAAMb6Yb5wud+s4+Ji8hpYJVbD
-	 I09vIENjmnn0Oi38aSJ/xOxFGMGSexbhZAKmOOfJKhbVk86Ak9rxSExUKex3gWoGIB
-	 PvK7JYs00uXeg==
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=TTcTu+/b
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-490d59c3edaso94796f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 07:04:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797433492; x=1798038292; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FLEhzGhD3+5oZ9JyoDiOeqbpjUZTbVoQrmVmtRojHFk=;
+        b=TTcTu+/b0nhyvImLIN7FXcIXMgx6yGI8KY9GhtfgJxYpdCW2kdpY/A9GNnkkUKx2mo
+         aSRIzbvxLrq5+xJTjUMeMY7E3BCyJtxPHB+IiRkGAC783otpAt9bje7oIlk/lSK/PQYb
+         ok9QfduzVCxTWOxXKLT4c4AUcnBS3aj8fbdWyTrEGQggT647vZ6Mq+GLmrtIvA16mc3P
+         SSJmpbn1/KxNhaYZl2xr7nWB/4/IDC5YFz6kmMCwQEIYGNz1WwtVHwGL6kN/GI7DoeF3
+         LtWyRSR2kwwOCzWEMZpHAgQvXt/10ra04DDhMgfv+GduFmyj9x8QGN/AX9xAQSX5hEub
+         7ufQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797433492; x=1798038292;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FLEhzGhD3+5oZ9JyoDiOeqbpjUZTbVoQrmVmtRojHFk=;
+        b=iveJPIzJjZJTwiYVd7il70/wj9h0Htd+pxp9VSXionE3rUxJbAOJQ7BBjQ8vHAv/mp
+         jbMkHNQwqx5fFbpzfHtGd0pb8QNfO2Uxy8Ja8jrGP2InlKl7JQQDoHItNUGsm+1Z2rqH
+         CkonqxhNvZeMvo+w7rGdrjjJiOpmp7zBiFvJrjHygiJ0LR4uZkv0wtgR4qi+l0S/YaVV
+         3MCs4q+zkNEJisMnqvMEFG8olJ05tSap0Cn5UQ54kl9xINr7kpwmWJxpq76dU2ju8m8R
+         e6R1AzIofNJVFoRWUfHzTlcvEsmeZRHhM7PZgHK0Co3SshUZNUPo5eZgnsAlCeH79iOB
+         cj7g==
+X-Forwarded-Encrypted: i=1; AL+hErG41PUB5ouvgIOjSamwrDzA6yDpgCcnV1mhUKERV2y9y6g/LRcnrlFv2Nkf15YbMxRczCi7UinfOqCa@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMZutHuGBp9o2g976AozEoETjPA0UHUNF3AXEUXV1exZGImI4m
+	+4u+8idlJOYAfcaWw4wUZd7at77pPgzgRGTgEx6rYLS3oFXWRfD8giXSdz6oQOt0og==
+X-Gm-Gg: AZFdTZdK5bZwi1EafntVbHTNjWZAycsDpsG0wKg/5Y5CThu4tKDfuSCSCDsm2Ld6FTk
+	entu05X5VV+Ae8tBHx+WFDVEWHmu+CuY9T04LZ/5UgeU4SQEDccpN2UUn1Pr7wYUKY+/7FR+C2b
+	NOTnsyoD0jifPPYZXOV4sabT6YBcHH0y38vzwvwu2Fs29YxvkCnKKpTW2JGXXQ1A1qabtElEA/m
+	4dxCjLHri+U2q7L29Gt3TAvdhDtdylWsxRLjPYiH3xwvxZI4BuRMf2mymtOB9Q3i8KXNy/wTGt/
+	Dbf2JYSKiXxHCRtAcKh8bTbsffQ59q2vx3Jmo6naWGVz3TmH3kMHgKNrOjSqm1rEPdLhJkzOwf+
+	gbeyNl2nGv/Dpsssp4t6Fi4MMB6oIvuxfdvS2CJSDzu+visrFo+x7sL5JOvRdvQcHr8Nh4oZvOf
+	lNGgTwgbXRgvGc2sUccrfnajSD63LrGkZPYPMI/NA0cBQ/aF8RJpUl385TI9Md2c5glHre1/0Sd
+	AcBOiGsGaF67tqOpt9rGjWqdfXlDNod42MzJqY+vjiYCNP2SJOp2cCr/eQNfCySr2cOtlGwWahD
+	xMiuayZHGfl/tSmzgY64FLkmFVRoG+KZxte6B7vy99TYYiNf+m8aotJVjXSLEQI/tMZUg5WSePz
+	VbA==
+X-Received: by 2002:a05:6000:4a1a:b0:4e3:212b:2031 with SMTP id ffacd0b85a97d-4eb83cae112mr601698f8f.10.1797433492146;
+        Wed, 16 Dec 2026 07:04:52 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6f9bsm5950153f8f.54.2026.12.16.07.04.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:04:51 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,141 +91,134 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 15:59:59 +0100
-Message-Id: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, "Rob Herring" <robh@kernel.org>, "Saravana Kannan"
- <saravanak@kernel.org>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Igor Korotin" <igor.korotin@linux.dev>,
- <rust-for-linux@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <luca.ceresoli@bootlin.com>
-To: "Albert Esteve" <aesteve@redhat.com>, "Maxime Ripard"
- <mripard@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
- <ayJZZTkXJJR-2kD1@houat>
-In-Reply-To: <ayJZZTkXJJR-2kD1@houat>
+Date: Wed, 16 Dec 2026 16:04:49 +0100
+Message-Id: <DNM8ZTWZXPD7.2C7XZ731TKN6Y@9elements.com>
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <179743125681.3136.18174532911063210337@kernel.org>
+In-Reply-To: <179743125681.3136.18174532911063210337@kernel.org>
 
-On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
->>  impl Bridge {
->> +    /// Allocates and initialises a new bridge, together with its drive=
-r
->> +    /// data.
->> +    ///
->> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semantic=
-s: the
->> +    /// initial reference count is dropped when `dev` is unbound, and `=
-T` is
->> +    /// dropped at that point too. Use [`Registration::register`] to ad=
-d the
->> +    /// bridge to the global bridge registry.
->> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: ConnectorT=
-ype) -> Result<ARef<Self>> {
->> +        // SAFETY: `dev` is valid by its type invariants;
->> +        // `BridgeFuncsVTable::build()` returns a valid, static
->> +        // `drm_bridge_funcs` pointer.
->> +        let container =3D from_err_ptr(unsafe {
->> +            bindings::__devm_drm_bridge_alloc(
->> +                dev.as_raw(),
->> +                core::mem::size_of::<BridgeContainer<T>>(),
->> +                offset_of!(BridgeContainer<T>, bridge),
->> +                BridgeFuncsVTable::<T>::build(),
->> +            )
->> +        })? as *mut BridgeContainer<T>;
->> +
->> +        // SAFETY: `container` is a valid pointer to the block allocate=
-d by
->> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
->> +        // initialised yet.
->> +        unsafe {
->> +            core::ptr::write(
->> +                core::ptr::addr_of_mut!((*container).data),
->> +                ManuallyDrop::new(data),
->> +            );
->> +        };
->> +
->> +        // SAFETY:
->> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
->> +        // - `container.cast()` is a valid pointer to the initialised
->> +        //   `BridgeContainer<T>`.
->> +        to_result(unsafe {
->> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on f=
-ailure,
->> +            // so `data` is dropped even if this registration fails.
->> +            // Registering after `__devm_drm_bridge_alloc` ensures devr=
-es LIFO
->> +            // order: `drop_bridge_data` runs before the initial bridge
->> +            // reference is dropped, and thus before the container is f=
-reed.
->> +            bindings::devm_add_action_or_reset(
->> +                dev.as_raw(),
->> +                Some(drop_bridge_data::<T>),
->> +                container.cast(),
->> +            )
->> +        })?;
+On Wed Dec 16, 2026 at 3:27 PM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
 >
-> I don't think that's correct. In their data, bridges might have two
-> different types of data: the ones used related to their underlying
-> device (clock, interrupts, etc.), and the ones to make the DRM driver
-> work (things like mutexes, workqueues, timers, connectors possibly,
-> etc.)
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
 >
-> The two kinds have different lifetimes. The device ones indeed need to
-> be dropped when the device goes away and their access gated by
-> drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
-> there and be dropped only when the last refcount to the bridge is
-> dropped.
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The binding in Documentation/devicetree/bindings/net/hpe,gxp-
+>   umac.yaml has no valid way to describe the UMAC that hosts the shared=
+=E2=80=A6
+>
+> --
+>
+> dt-bindings: net: add HPE GXP UMAC Ethernet controller
+>
+> This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
+> MDIO bus. One UMAC connects to an external SGMII PHY through an internal
+> SGMII PCS, and that PCS sits on the NC-SI UMAC's MDIO bus.
+>
+>> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
+ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> new file mode 100644
+>> index 0000000000000..9cde099faaea9
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>
+> [ ... ]
+>
+>> +allOf:
+>> +  - $ref: ethernet-controller.yaml#
+>> +  - if:
+>> +      required:
+>> +        - use-ncsi
+>> +    then:
+>> +      properties:
+>> +        phy-mode: false
+>> +        phy-handle: false
+>> +        pcs-handle: false
+>> +    else:
+>> +      required:
+>> +        - phy-mode
+>> +        - phy-handle
+>> +        - pcs-handle
+>
+> [Severity: Medium]
+> How should a board describe the UMAC that hosts the PCS MDIO bus if
+> that UMAC is used for neither NC-SI nor an SGMII PHY?
+>
+> This block allows only two forms for a UMAC node. Either use-ncsi is
+> set, or phy-mode, phy-handle and pcs-handle are all present.
+>
+> The use-ncsi description says the property "implies that the physical
+> connection is present and should be used". The top-level description
+> says the PHY/NC-SI split is only "typically" the case. So boards
+> without the NC-SI connection seem to be expected.
+>
+> On such a board, the second UMAC can't truthfully set use-ncsi. It also
+> has no PHY to point phy-handle at. The only schema-valid choice left is
+> to disable the node.
+>
+> If that node is disabled, umac_probe() never runs for it, so
+> devm_of_mdiobus_register() never registers its MDIO bus. The
+> dedicated-PHY UMAC, using the driver added later in this series, would
+> then hit this path:
+>
+> drivers/net/ethernet/hpe/gxp_umac.c:umac_setup_phy() {
+>     ...
+> 	umac->pcs_phy =3D of_mdio_find_device(pcs_np);
+> 	of_node_put(pcs_np);
+> 	if (!umac->pcs_phy)
+> 		return -EPROBE_DEFER;
+>     ...
+> }
+>
+> It would defer probe forever, and dt_binding_check would still accept
+> the DT.
+>
+> I couldn't find an in-tree GXP DTS with UMAC nodes, so I couldn't
+> confirm that a board like this exists.
 
-Yes, there's two lifetimes that need to be decoupled. The lifetime of the c=
-ore
-data structure and the lifetime of the associated private data of the drive=
-r.
+There exists no such board.
 
-The core code should take care of this by synchronizing core callbacks that
-provide access to the associated driver's private data, such that they can'=
-t
-reach the driver anymore after the bridge is removed.
+>
+> Could the binding allow a configuration where the node only hosts the
+> PCS/MDIO bus? One option is to relax the else branch when the node has
+> no PHY. Another is to model the MDIO/PCS block as a separate node.
 
-As Maxime mentions, drm_bridge_{enter,exit}() and drm_bridge_unplug() shoul=
-d be
-used for this. Currently, the C code leaves this synchronization to individ=
-ual
-drivers, but eventually it should be done by the subsystem, as this is a co=
-re
-lifetime constraint of the kernel's driver model.
+Modeling MDIO as a separate block would be worse IMHO, since UMAC block
+and the MDIO share the reset line.
 
-In terms of implementation details, please have a look at how the driver mo=
-del
-is implemented in Rust. I.e. we use Rust's native lifetime and ownership mo=
-del
-to represent the corresponding constraints given by the driver mode.
+>
+> The binding text also doesn't say that one MAC's PCS can live on the
+> other MAC's MDIO bus. It doesn't say which ethernet-pcs@N address
+> belongs to which MAC either.
+>
+> In the example, ethernet@c0004000 uses pcs-handle =3D <&int_pcs0>, which
+> is ethernet@c0005000/mdio/ethernet-pcs@0. Nothing references
+> ethernet-pcs@1.
+>
+> Right now this relationship is only described in the commit message.
+> Could it be documented in the binding itself?
 
-The implementation of the drm::Registration [1] should provide a good refer=
-ence
-for that. I also recommend my Kernel Recipes talk [2] from this year, where=
- I
-also talk about how this compares to the options we have in C to express th=
-is,
-and the follow-up from LPC [3].
+Sure.=20
 
-(Sorry for having to reference talks, I'm also working on a document to
-summarize everything; I hope to get to it when things cool down a bit towar=
-ds
-the end of the year.)
-
-Thanks,
-Danilo
-
-[1] https://rust.docs.kernel.org/kernel/drm/driver/struct.Registration.html
-[2] https://kernel-recipes.org/en/2026/schedule/enforcing-device-driver-lif=
-ecycle-rules-at-compile-time/
-[3] https://youtu.be/3A2vGbc_rxs?t=3D672
+>
+> [ ... ]
