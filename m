@@ -1,54 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452679;
-	b=UBpQTZ0pbTAH107lNF1kx9OlsQqUfPlOlItux6+26jtU5W4YJhayWVBurCHQxNAJhjcs
-	 V4IPY+uvndn9W08oHQsbLSg/Ywo/wLvYDft1lxvM01pqD1JLUuLCeI6IE5YvYFp+v3mwP
-	 R+F3/Cdwe1w2sVYiRQogRGAEPUQsVDr6BTqaDMdv2NvpV+7ljy4WKtbnO1c2vjSgp97FB
-	 C6rZEH3phnmkJkW3nj4sbJE0RHDHDIp5xIlKW4/E2QdxqtsZYYqCWQWV6gI7eNRTb+pgG
-	 wqL8JLxp/Ge7gYcqUJ+wfIFQGMQZy1nYhf5kupoXlWGKSRgsS589OvUnPeHzlY8QLdA==
+	t=1797452739;
+	b=rgzbYYFiGncAHjXiOPvaJlaDoEEQMIKXcbc9abmfGIz6ZvkcLPVmxYV4tRsrWXuUWsJN
+	 NzoH9po+t8Vw3oa/ZrvgJ9skWdiHM7wLK/JudyFfWOE52dEs+LLJCmSleHO/wbh0Irm1f
+	 V1L48sz+lnbANMwDO2zuAPZCfzNwSblD8ouLZ294dxkZlvnOgPC0/J9rMAWHTqFCDaMeS
+	 an5jHQEVbVkTIYQWqeA8bZPYMimGBnv3CF1u0yW5xUoFYZWNGEudhpBiLLw3SFbWbbD0C
+	 3obqQKJ5ptubt6XKL9fIKWwGDTFUy5+krABm2Ro4NEVLS73mxoczkqrN7Ej7UA70H+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452679;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
-	b=lFcIxXRiY8H7O+LZ/Wtt3Tbr8PnPW2TgKVPXpMWtzyPCfSZIcvlOxyrsOs6aiGWQVS3g
-	 YoaM53VHiUbOrUjmAVoRF2zb4OJjIp6qSafPV2hUuOckCst5OSMc5f4EuaJsnby/mrcVY
-	 eTcmWH7aGL6AC8I5QBdsk24xaJcPBKgWwYxgZBkQE+SjMWaRg5Nw3re7o5Zk7UbVqjC3b
-	 t24hLuJRoaHDfK3LMXRWeCgytXAhjoDwPC6vtl93bFmh+Ybm1qkKQPv9W2NfNRCTuVt/J
-	 Y3OcPw3uEXNde4QsdzesDjFObJm4ckxGudbdz/yyGYtQWgGX0H3Fai1fR2PBuYU2L2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452739;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=;
+	b=O4+LUu3vWBdGeosAWanbkOQ/pDpeRKx0vFengl1rELL1dTxXhZYKRespfv8kaNGzFqpn
+	 AsHhJT5H/ijC3yjFp+CCzkTcCd+ncKN0GkXK2gJZudkgBAyoRzbpZI4neko023X0am3km
+	 lsMai2lULwscuI16lE8c93RYCEQWNGSmCR99PGHkWYOMJNdh+m3HsBlhVKtaMJN4ZjIAR
+	 0dgjTyoAHXrvGT0WyAMGAMEnaiwea8+NTLM+dBLenCLYbM3wDfBLgzzV5iZvhyFk5r3F1
+	 B+xpxwHv6kzoDUS+xIqsrjHj3Kzf5B8bOa1a7fwZfrfdVvBKrg+ZZ06ud+Fh294njXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB186606A339;
-	Wed, 16 Dec 2026 20:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3DC606A33B;
+	Wed, 16 Dec 2026 20:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3DC606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVEhsx87
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85531F00936;
-	Wed, 16 Dec 2026 20:24:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452679;
-	bh=7IU1bavushGn54J4cpnOtNrCyLFemSXo9M4b2UeZom4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aVEhsx87NbwroItbMqxVrS7YOC4ExmiLqT5UBsG+vYLaAdmJx/DO9FP3yFsKXOa/g
-	 PO9dhqBUfGoUs6Sa5rhLb2DFRZ4I3jDRgjDfG+Hc+e7G+aD5jHxDHIb33JFQPhpKBs
-	 W42ZX1QgHc/EqpVr4mm+Fsy7rfoOOjopn9EzYEQ4Jlgzdln9x8y1HOaRERU0K5P42O
-	 J9v5lv3mV/Voy21uqTdm2GsXQpTjBBuOGu9enDw3ii8VO5sgB6T//Zw2fuKWDKGtAa
-	 brYQP4Np3GtQBwOG3xrOvfaRC5pNTrzHdyWnL7/OQrJKnyuh5QRgeXMsRVTWrgK054
-	 iMCM8U3le+d+g==
-Date: Wed, 16 Dec 2026 14:24:37 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Hari Nagalla <hnagalla@ti.com>
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	mathieu.poirier@linaro.org, conor+dt@kernel.org, krzk+dt@kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
- Single-CPU mode requirements
-Message-ID: <179745267710.4075335.10820246579927174328.robh@kernel.org>
-References: <20261207091133.2114692-1-hnagalla@ti.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MBCQYhfX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=LkJO/UFX4yETD9+WAZqNZj2xwrGq2mEa4WATZOohReo=; b=MBCQYhfXPT4wOavC1JygyZfJVL
+	3WAHGvd/hxcP+NeDHs6R8kjQYYfu/WFlC554RteLIXcJSev2NUFFZKyHMAl+3ezSH3YbTg8LOsNoM
+	iu13mV5b5Dg+m55aHKMkeRUU6S8UECh7sFsuxApktlcyNm1eV9JN92GFNTghTUxhE5Ow=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdvZ3-005ZDe-Uh; Wed, 16 Dec 2026 21:25:29 +0100
+Date: Wed, 16 Dec 2026 21:25:29 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Luo Jie <jie.luo@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
+	quic_linchen@quicinc.com
+Subject: Re: [PATCH net-next v2 2/2] net: mdio: Add AHB MDIO driver for
+ IPQ5210 SoC
+Message-ID: <73ba8762-f9b2-4289-b598-bdd8b58bc21e@lunn.ch>
+References: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
+ <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,22 +77,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
+In-Reply-To: <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
 
+> +static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
+> +{
+> +	bus->name = "ipq5210_ahb_mdio";
+> +	bus->read_c45 = ipq5210_ahb_mdio_read_c45;
+> +	bus->write_c45 = ipq5210_ahb_mdio_write_c45;
+> +	bus->parent = dev;
+> +	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
 
-On Mon, 07 Dec 2026 03:11:33 -0600, Hari Nagalla wrote:
-> Improve documentation clarity for the mboxes and memory-region properties
-> by explicitly mentioning AM64x Single-CPU mode in R5F Core0 configuration.
-> 
-> The updated comment specifies that these properties are mandatory for R5F
-> Core0 in LockStep, Split, and Single-CPU modes, while for R5F Core1 they
-> are only mandatory in Split mode and unused in LockStep and single-CPU modes.
-> 
-> Signed-off-by: Hari Nagalla <hnagalla@ti.com>
-> ---
->  .../devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml    | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
+You can set phy_mask here to limit which addresses will get scanned
+for devices.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Otherwise this looks good.
 
+	  Andrew
