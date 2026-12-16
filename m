@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430498;
-	b=GujdQPtN92TXBlViiWE3Ffn4rpE011Je6H44VgsSGcBrUwd5Xv56mrq8BlKVOrkWBxLS
-	 g7UU25fJR2uBmd/YDw2xKuvYyV75h5pOjxCUo8iuPbXd0fd45pekZAQyNh6BM+xiU1Bb6
-	 nWneAtyNaYwTKlzDO7k9qZOAi3kSx8A4BVVmFEA6dbr8vru23VWaCjiqRqDsw7KlIXKJI
-	 1P0vu088iuxRGR8JwShbIYlZQqSukoP1qoyR0ZID13HfoDb0i3I1oUom6FAHqZfUPI+q5
-	 jRrD+pMnVswYg3E2t2MnPLTxUfDcqYO+AaGmUqdfWB4AhIEs9NwUnSSOXjgT9gLAlhA==
+	t=1797430631;
+	b=DRFngVPO7nClB4NlABGVwuwE+MUl7VAUKi31fQfDTyvxtWyKYMUn8PvmEqogRivrNwur
+	 5ZYoOHkl+V7xuCVb3svPzHRV9xA+emE9cbOCYxUhHoh8zPE0UPehVx+ILZpEbKuTO0i93
+	 0eZF4mj9cGfdtEUTpjFFxJ/rvETNeaNrWWWxO6GTHmf9ARu7TM8Y9L/LwpQUgOAuiDvwb
+	 gr1KpsdWauNAlqy0MyODCa8dP4r+do85+0EFGhi/9OCJIrmhD7F+XWM8Tp7TwQX3jGqRq
+	 VO7vRqD1RX/ur80JttlDKOYpKsKIACgqVAhbKbwiydz+lwto0VaB/YOafBfIeyM45dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430498;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C4SI6vE74q745KF6f74qdBQILtWCIo66enuEUj2xs8I=;
-	b=u6jLr5ebauJr6u18ey7ltXqeXdULHBziQXTq7ldjD6sY7AgSEncjqsSKpOaYof5RPVeu
-	 nsd6tKthk9sMwIOO2HPhYMPfcstJODFAlgXSpSBx1T5vGhLkfwWvLj8aefkbHRbDIaPdo
-	 LUQI2k0FM4QtEEBspWLMtrZ35kmFB65UJFmLnukZcDUKtpqV79jeoYWJIMhal7MvTTV1K
-	 HprsiTfhxAEGW8+BDYQlvkkTWw5vGLVUr3MBDe4/Y3MQAzDZ/sn+OIGfRdzGyYnKCsz7h
-	 /UWDNS82AlM83zDYl2k1p4SVos1QzcAlg4pT9//kdTE6O4tsDUv7hXfO1Ns+ZE9nuww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430631;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ovquiysfL911VAtGS19O9AU9bq0z349J1//Dtko2lZ0=;
+	b=EkhDM9vTt9eBwyeshC8KWnsPfVfJI6uNt1ZAkUTBg7WHdFDit8EfxZMET+avj41Yr0Jl
+	 MYM0AFwUseA25hRaPEINyc5eHCioX8On+D5cwaOtPYCDdXKcKT2oeog4n+AgYADpW3RHN
+	 qds6xw0WsQALB+dZo0jxHjf8B1fhKHNSdA2N3Y2La1M0AuEYnbCZ4Nce1tvh1aibhMm3H
+	 eyFMQr+UZYcnojXQ/xpFuL2peWe2FCc4/ZvqSsbL7K8epU/p3IpiNghGRyJu125TrXvZS
+	 92tKSE/r2NgSA05WJ6HEQQScZmJxygwF0JyHSYCxIpM3+DfqgDKb3Bq0kdJb1qbvbPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SIGJO5Z/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc7A6X+x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E74606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FE4606A31D;
+	Wed, 16 Dec 2026 14:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIGJO5Z/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18CDC1F00936;
-	Wed, 16 Dec 2026 14:14:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qc7A6X+x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DAC01F01565;
+	Wed, 16 Dec 2026 14:17:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430498;
-	bh=C4SI6vE74q745KF6f74qdBQILtWCIo66enuEUj2xs8I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SIGJO5Z/PW0LwZ4JgzIl7+fe9rF7urf7TPdWIkSs5GdwUd+TXTNjwP38sZanSwLAk
-	 L+LVqO0Lt6BPAbDxn+YOSe8WYcBNdJxbCiLOdblldlKkMaukPIqYvfYQ/WSj7BRLC6
-	 gNUGE1tmprjBbUiwk92DDrFfyUeayOQ8GJQ97UI21zXoUVnS9j9FZBPkuQ/1ILgKqa
-	 YxtPCwjmB839rRXw4l6HMTCAoiWou4Umeceuh5K0Xt8wzq1njzqQ4kZ56F0hFO/6+Y
-	 nbGkv1XmyNbpDhAY72OYQd0VDUvHFNpRTY9MfoFILvkngEtt7MiU1aGKStedu6+hDA
-	 F60bCErLEnnTQ==
-Message-ID: <sashiko-outbox-273187@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weihong Guan" <weihong.guan@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
-References: <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-5-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797430630;
+	bh=ovquiysfL911VAtGS19O9AU9bq0z349J1//Dtko2lZ0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Qc7A6X+xngOjzGNIaDWfDwQMmaZXuS/+7tRr7u9vTdkV3bRahkgFYujHEuMAiW2tG
+	 DMP+fHYvqWFnlNl4bqjx01fVMqYmo0kN99iAhM0ePVL/RvxjFl0obda9J2Oal1BrYi
+	 iAKj/p7fzBB+4rnCn83tN9mXKnkskM046z0dM2pmHxOpksJZFqId08aJm8CnaEW7S1
+	 mOpYRTLIVPiDt+kR3VkOGgWBFxT9FORe9OAKMDucYkoKY77Ij4DnS977026ci9YkTg
+	 6ofIUIQp3sQJC24JOtj1z0vBGPpBWrD2uYb9ubNuSlvVY0zqEJtcPoPVXhBvRfFBTn
+	 gRnX4DHsNEkUg==
+From: Mark Brown <broonie@kernel.org>
+To: Neo Chang <YLCHANG2@nuvoton.com>
+Cc: lgirdwood@gmail.com, perex@perex.cz, robh@kernel.org, 
+ krzk+dt@kernel.org, linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ alsa-devel@alsa-project.org, neo.chang70@gmail.com, kchsu0@nuvoton.com, 
+ sjlin0@nuvoton.com
+In-Reply-To: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
+References: <20261215012157.3453280-1-YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH 0/2] ASoC: nau8310: Propagate clock config error and
+ support NAU83G10VGT
+Message-Id: <179742522775.5654.4311434451719668803.b4-ty@b4>
+Date: Wed, 16 Dec 2026 12:47:07 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,193 +61,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:14:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1556; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Cqn+IeYkYxKMnc4N+HGY+Ou3VfKCqLIprOLaZpxBlFg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKV5iY9XF7MYeP2e95ahuWOB+S0eN/zStuHsc1U27Vh5
+ 1fjm29ud5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAij34w/BXclP7iZL+vTZna
+ BKV8x9eKjYeXHF34gY3Xp7qcZ8n9PasY/gpwP8pfePG/hY3UxjeH7WONtNVvl/8qUtrIeiA59+r
+ 6PWwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] dts: rockchip: es8326 jack detect and headset mic broken under
-  simple-card
-- [Medium] dts: rockchip: usb_host1_xhci undisclosed and u2phy1_otg
-  lacks phy-supply
-- [Medium] dts: rockchip: regulator-always-on on vcc_3v3_sd_s0 breaks
-  UHS-I reset
-- [Low] dts: rockchip: non-generic root node names charge-leds and dc-in
-- [Low] dts: rockchip: contradictory cap-mmc-highspeed and no-mmc on
-  sdmmc
-- [Low] arm64: dts: rockchip: missing sram-supply on gpu node for
-  vdd_gpu_mem_s0
---
+On Tue, 15 Dec 2026 09:21:55 +0800, Neo Chang wrote:
+> ASoC: nau8310: Propagate clock config error and support NAU83G10VGT
+> 
+> This series addresses a minor error-handling issue and adds support for
+> the NAU83G10VGT silicon revision in the NAU8310 codec driver:
+> 
+> - Patch 1 returns the error code from nau8310_clock_config() directly in
+>   nau8310_hw_params() instead of overwriting it with -EINVAL.
+> 
+> [...]
 
-commit fdcfe04943d79145f32102b49a90289eca7d953e
-Author: Weihong Guan <weihong.guan@gmail.com>
+Applied to
 
-arm64: dts: rockchip: Add YourLand CodeBook
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-This commit adds the devicetree for the YourLand CodeBook, a 14-inch
-RK3588-based laptop, and adds it to the Rockchip Makefile.
+Thanks!
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
-arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> new file mode 100644
-> index 0000000000000..57e1d1632d292
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+[1/2] ASoC: nau8310: Propagate error code from nau8310_clock_config()
+      https://git.kernel.org/broonie/sound/c/bc5d89e8c20e
+[2/2] ASoC: nau8310: Add support for NAU83G10VGT
+      https://git.kernel.org/broonie/sound/c/c79f125919b5
 
-[ ... ]
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> +	/* The charge indicator by the power jack, white and green */
-> +	charge-leds {
-> +		compatible =3D "gpio-leds";
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-[ ... ]
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-> +	/*
-> +	 * The 12 V jack: it powers the system and charges the battery on a
-> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
-> +	 * low.
-> +	 */
-> +	dc-in {
-> +		compatible =3D "gpio-charger";
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
-[Severity: Low]
-Should these root nodes use the generic devicetree names leds and charger
-instead of charge-leds and dc-in?  Devicetree sources convention expects
-generic device-class node names.
+Thanks,
+Mark
 
-[ ... ]
-
-> +&gpu {
-> +	mali-supply =3D <&vdd_gpu_s0>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should &gpu also specify sram-supply =3D <&vdd_gpu_mem_s0>?
-
-vdd_gpu_mem_s0 is defined on pmic@0 as a separate rail coupled with
-vdd_gpu_s0, but no consumer references it.  panthor_devfreq_init() uses
-devm_regulator_get_enable_optional(dev, "sram") to acquire and enable the
-GPU SRAM supply; while regulator-always-on currently keeps the rail on,
-omitting sram-supply leaves the hardware description incomplete and drops
-panthor's enable reference if always-on is later removed.
-
-[ ... ]
-
-> +&i2c3 {
-> +	status =3D "okay";
-> +
-> +	es8326: audio-codec@19 {
-> +		compatible =3D "everest,es8326";
-> +		reg =3D <0x19>;
-> +		clocks =3D <&cru I2S0_8CH_MCLKOUT>;
-> +		clock-names =3D "mclk";
-> +		assigned-clocks =3D <&cru I2S0_8CH_MCLKOUT>;
-> +		assigned-clock-rates =3D <12288000>;
-> +		interrupt-parent =3D <&gpio1>;
-> +		interrupts =3D <RK_PD0 IRQ_TYPE_EDGE_RISING>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&hp_det>;
-> +		everest,jack-pol =3D /bits/ 8 <0x07>;
-> +		#sound-dai-cells =3D <0>;
-> +	};
-> +};
-
-[Severity: High]
-Can jack detection and analog headset microphone capture work when es8326
-is bound as a codec DAI under simple-audio-card?
-
-simple_util_init_aux_jacks() only calls snd_soc_component_set_jack() for
-auxiliary devices that implement .get_jack_type, not DAI codecs, and
-es8326 does not implement .get_jack_type.  As a result es8326_set_jack()
-is never called and es8326->jack stays NULL, so es8326_irq() immediately
-returns without scheduling jack_detect_work.
-
-Because es8326_init() leaves ES8326_ADC1_SRC and ES8326_ADC2_SRC set to
-DMIC inputs and es8326_jack_detect_handler() is the only path that
-switches them to analog input, headphone/headset jack detection,
-OMTP/CTIA polarity detection, and analog headset mic capture all remain
-non-functional.
-
-[ ... ]
-
-> +&sdmmc {
-> +	bus-width =3D <4>;
-> +	cap-mmc-highspeed;
-> +	cap-sd-highspeed;
-> +	cd-gpios =3D <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
-> +	disable-wp;
-> +	no-mmc;
-> +	no-sdio;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&sdmmc_bus4 &sdmmc_clk &sdmmc_cmd &sdmmc_det_pin>;
-> +	sd-uhs-sdr104;
-> +	vmmc-supply =3D <&vcc_3v3_sd_s0>;
-> +	vqmmc-supply =3D <&vccio_sd_s0>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should cap-mmc-highspeed be dropped here?  This microSD slot also sets
-no-mmc, which disables MMC probing and makes MMC_CAP_MMC_HIGHSPEED
-contradictory dead state.
-
-[ ... ]
-
-> +			vcc_3v3_sd_s0: pldo-reg4 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt =3D <3300000>;
-> +				regulator-max-microvolt =3D <3300000>;
-> +				regulator-ramp-delay =3D <12500>;
-> +				regulator-name =3D "vcc_3v3_sd_s0";
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +				};
-> +			};
-
-[Severity: Medium]
-Does regulator-always-on on vcc_3v3_sd_s0 break UHS-I card power cycling?
-
-&sdmmc enables sd-uhs-sdr104 with vmmc-supply =3D <&vcc_3v3_sd_s0> and is
-the rail's only consumer.  With regulator-always-on set,
-_regulator_disable() skips turning the rail off during MMC_POWER_OFF in
-dw_mci_set_ios() -> mmc_regulator_set_ocr().
-
-On UHS-I error recovery, card re-initialization, or warm reboot, the card
-cannot be power-cycled back from 1.8 V to 3.3 V signaling while
-vqmmc-supply resets to 3.3 V, causing card re-enumeration to fail.
-
-[ ... ]
-
-> +&u2phy1_otg {
-> +	status =3D "okay";
-> +};
-
-[ ... ]
-
-> +&usb_host1_xhci {
-> +	dr_mode =3D "host";
-> +	status =3D "okay";
-> +};
-> +
-> +&usbdp_phy1 {
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-What physical port does usb_host1_xhci serve, and is u2phy1_otg missing a
-phy-supply property?
-
-The commit message describes only the camera on USB host 0 and the
-internal USB 2.0 hub on USB host 1, while leaving the USB-C port for
-later.  Unlike u2phy2_host and u2phy3_host, u2phy1_otg omits phy-supply,
-and neither vcc5v0_host nor vcc5v0_hub is always-on.
-
-If usb_host1_xhci feeds a port powered through vcc5v0_host or vcc5v0_hub,
-it holds no VBUS regulator reference and can lose power when the other
-USB PHYs are suspended, unbound, or probe later; if it belongs to the
-deferred USB-C port, forcing dr_mode =3D "host" may misconfigure that port.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135757.2179=
-563-1-weihong.guan@gmail.com?part=3D4
