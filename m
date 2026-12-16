@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410109;
-	b=Lwc0OLlcpl1gjans609i4b1HVEp+jiAfBBzcPOFbSjfTXiWmYI4Ep+KI821ONSjgNMcp
-	 f3zHHQZp9uOMT8x5RdFfZTNVvGQ24OfqCSoCkOqCTE9I8w2Y4q79+Ul7r8YY+mEZcjmut
-	 ShxjXG5mAzdGobHeImdmUbkUFqkcJEkKqq5UrGeCko1xyonov77EseHVE4aOsndY5tqzo
-	 GnMAGfnRBXKKquhRt1i8OaglhMCpgQc1JszLG143n/d7Z1CXe35gId15X8kzCavsvKGMx
-	 beKujUuG4nO6e95wOSDkEY07+xxsLtoVhHsMeWT1kZJs0CkKuzzSd3zMHtwnjpXUaiA==
+	t=1797410162;
+	b=DPTUIjZwdwrzkDJEdSWmpYPx21ODAFTS/sl9unetGCFbKNSsPBw48pzMhKZIOalp8eZc
+	 BDZx3AF9Yz1bz0pwFhgF6UkyC1sSikvF0P6t2V9WpXTta9NkKbxcXQoCAU2p0UJwKDcS6
+	 Uyk7RdZBLFF2Xmc9rUMX20RwifUr2wYH0jCXYdhY1n8SrGkd64+VX5dd5+BphsD7kj6iv
+	 jiAXIGwYHfOEc7jA788aAIiJhyVDFfJ83z2pFkTCssn0WyDxFHJrAAy3h6ZJ3kbgkATsh
+	 rb81DwtPnvehzjgYAXSnO3nxtKJBcK90MA3PeaRCu/As8bpc70Q5oJwqNkDCHPsQaGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5+w5A+CjkzcuxjU5rWKHm9GY7k8cM/6Z1c8IpPoHnxs=;
-	b=VnPJoLTIH8jNf0A3jfpu4Nl2eSnfZkGTYG882rsTG8WfdQy+U4fd+vmKi6AUfa/zaqR3
-	 gpZkE7AQ2weoIS7c5p20EeGR76HAsd+PNdGSASnbSgEjuGdioGdE+MwZ2BMGMurFh8A/M
-	 SuzEgtqxxVI0SOj8r02w9aoO0YpRGEUm4bxQ9MOhR2AAU/wqX/VsPfP84amev1Hl8UgsJ
-	 m4oA0nbNXn6ZXqwq1UkMtaeXtBixbnslVrmBPJuVmxuKqRmyJUd4oi+Qxsqkv1vHpZv32
-	 RRdyqnF2g1PfrEdyjU1m4sz0/jK9V0kGbYs5FUjwoupdZGeTnOhLmeRdRPuG/SYHw6Q==
+	bh=putpm4UhUIktYjFSLcYu5QEzcCcX7MZnpdyWUM6WZ1c=;
+	b=ocE6gs3GDaPvFTwkFxjPoU0ssUwE62RG7a7cm1AHl+BSrjZSr7wAU/J3CMaimkjeepMh
+	 7JFi/lp8NzpvJbPQF6bDU9LSyeKd6xyEQraOfr3WM+aUp4U4i+S4AG+e1WJKVV2G9bF4D
+	 /IyVRyzt+p7YS7i77WXL+5LrJj90nT7HWGFlgsp5h2YCvSJLLpyD3arMT82mgO6U6iL9M
+	 Q+7IrVwLg71GnePix/1XRYSh1mOQyaX7D8mS0GbhIfEjQbYe+gLh90+oOI3jg48QBuwpU
+	 mxv7KXMYVkXlVi+oS9EwN6XSC2oONjPBnVfYAjIzgHSfzXNNwTBrxJ/+NqnsldGIkzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI7tepjA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCAofuy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87576606A321;
-	Wed, 16 Dec 2026 08:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A666D606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:36:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI7tepjA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C7B1F01562;
-	Wed, 16 Dec 2026 08:35:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCAofuy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 176541F01562;
+	Wed, 16 Dec 2026 08:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410109;
-	bh=5+w5A+CjkzcuxjU5rWKHm9GY7k8cM/6Z1c8IpPoHnxs=;
+	s=k20260515; t=1797410162;
+	bh=putpm4UhUIktYjFSLcYu5QEzcCcX7MZnpdyWUM6WZ1c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZI7tepjAjxmwVbtwVPQbeQDCqakmAmThsSx4yh9vg7/FL3CTsQTmsbW/TfWsIKNGO
-	 hL/QyGPqkNfxZiW4s1RtDr4MYtvldDSPwSzRXgmWy/LmUYvtX0xcDakwO4P+Y+yxQC
-	 0kQSSyPwePeoYql7YoKUcn3jZqvwL3DE9TAaUO5a8txGVtxLy+ZnnPAuFlYjANquOp
-	 8NIcvM5LdHJcbNT1QlY12clgKt1pjkJkPvGn1Bk2N2ELyqfgriXt+7ECc/OIwyQ2gC
-	 X9jm9MFI0DJCMDaZMDzUhbK7Kwq3RSflOnLBTjyGFG2YGyoBpMzK9Ij19SVJqmQJwi
-	 GmV/lqyuMR6nQ==
-Message-ID: <sashiko-outbox-272521@kernel.org>
+	b=dCAofuy0MjxmFXdv1gGJE5FaFr4hWkQsc9VG8mJq1FCLRXO56SGDnRiBMZyDRhh5h
+	 cgSrd8IaixAgbTRD11/OSx0ZXvU065TnyG8ydxwC8aZoqZPf8EP4ffIBVUg+Z7u/L2
+	 5pGrMTBZuhLHJa3+7K/pu/uRuKBGH0vKi3e7QPqlPN3gPFLE3HlRQFrFWstq6ddwip
+	 gN0q1KXMOo2s7U8Q5/wrO9Jq7gy03grext47q+HM8P45kCW7ILtkzEWm7lZJ2ErSbF
+	 C9sNXk4aNlONX2bi5tV3r7wowKXSSzOfIsARb6rIlH2D8vuqn7ArdLejlwOtvpvcXr
+	 ngnBqjxw1vEaw==
+Message-ID: <sashiko-outbox-272523@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 21/25] ASoC: qcom: x1e80100: carry WSA VI feedback on
- the WSA Playback BE link
+Subject: Re: [PATCH 08/13] accel: rocket: Reset the NPU before detaching the
+ IOMMU on timeout
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-22-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-22-srinivas.kandagatla@oss.qualcomm.com>
+To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216081143.2332759-10-midgy971@gmail.com>
+References: <20261216081143.2332759-1-midgy971@gmail.com>
+ <20261216081143.2332759-10-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,90 +61,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:35:07 +0000
+Date: Wed, 16 Dec 2026 08:36:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] ASoC: qcom: zero-port VI master registration leaks SoundWire
-  m_rt_count
+- [Medium] accel/rocket: concurrent IOMMU/NPU MMIO accesses during
+  rocket_core_reset()
 --
 
-commit 497bfc090d7a30365fdee7d55b9914c5fb99eb23
-Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+commit c2bc1d581de840f4b9a239bfc9cf456ad3875508
+Author: Midgy BALON <midgy971@gmail.com>
 
-ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA Playback BE link
+accel: rocket: Reset the NPU before detaching the IOMMU on timeout
 
-This commit enables multi_direction_codecs and installs a capture params
-fixup on WSA and WSA2 playback backend links when they carry VI codec DAIs.
+This commit moves iommu_detach_group() out of core->job_lock and after
+rocket_core_reset() in rocket_reset() so the NPU AXI master is reset before
+the IOMMU stalls transactions.
 
-> diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-> index 4fe86ec062c40..582136b39fefa 100644
-> --- a/sound/soc/qcom/x1e80100.c
-> +++ b/sound/soc/qcom/x1e80100.c
-
-[ ... ]
-
-> @@ -386,6 +423,19 @@ static void x1e80100_add_be_ops(struct snd_soc_card =
-*card)
->  			link->be_hw_params_fixup =3D x1e80100_be_hw_params_fixup;
->  			link->ops =3D &x1e80100_be_ops;
->  		}
-> +
-> +		/*
-> +		 * WSA and WSA2 playback links also carry the VI codec DAIs
-> +		 * when DT wires them in. Only advertise multi_direction_codecs
-> +		 * then, so stock setups without VI feedback do not pay the
-> +		 * extra TX startup/prepare path.
-> +		 */
-> +		if ((link->id =3D=3D WSA_CODEC_DMA_RX_0 || link->id =3D=3D WSA_CODEC_D=
-MA_RX_1) &&
-> +		    x1e80100_link_has_vi_codec(link)) {
-> +			link->multi_direction_codecs =3D 1;
-> +			link->multi_direction_params_fixup =3D
-> +				x1e80100_wsa_vi_params_fixup;
-> +		}
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index 454d465a39e37..9bc66dbdc36e0 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+> @@ -424,14 +424,18 @@ rocket_reset(struct rocket_core *core, struct drm_s=
+ched_job *bad)
+>  	scoped_guard(mutex, &core->job_lock) {
+>  		put_job_ref =3D core->in_flight_job;
+> =20
+> -		iommu_detach_group(NULL, core->iommu_group);
+> -
+>  		core->in_flight_job =3D NULL;
 >  	}
->  }
+> =20
+> -	/* Proceed with reset now. */
+> +	/*
+> +	 * Reset first: a wedged AXI master would make the IOMMU detach stall
+> +	 * time out.  The reset also wipes the page-table base, so the attached
+> +	 * domain is dropped below to force re-attach.
+> +	 */
+>  	rocket_core_reset(core);
+> =20
+> +	iommu_detach_group(NULL, core->iommu_group);
+> +
+>  	if (put_job_ref)
+>  		pm_runtime_put_autosuspend(core->dev);
 
-[Severity: High]
-Can enabling multi_direction_codecs here leak stream->m_rt_count on the VI
-capture SoundWire stream when VISENSE Switch is off?
+[Severity: Medium]
+Can rocket_core_reset() now race with concurrent IOMMU and NPU MMIO accesses
+while the AHB/AXI reset lines are asserted?
 
-With VISENSE Switch off (its default state in wsa884x),
-wsa884x_vi_hw_params() returns 0 without calling sdw_stream_add_slave().
-Each qcom_swrm capture DAI on the controller still runs
-qcom_swrm_stream_alloc_ports() -> sdw_stream_add_master() with nports =3D 0:
+Before this patch, iommu_detach_group() unlinked the IOMMU from
+rk_domain->iommus and masked RK_MMU_INT_MASK before rocket_core_reset() ran.
+With the detach moved after the reset, the IOMMU stays attached to the
+client's domain and runtime-PM active across the 10 us reset pulse:
 
-drivers/soundwire/stream.c:sdw_stream_add_master() {
-	...
-	if (!sdw_master_port_allocated(m_rt)) {
-		ret =3D sdw_master_port_alloc(m_rt, num_ports);
-		if (ret)
-			goto alloc_error;
+CPU0                              CPU1
+rocket_reset()                    rocket_ioctl_create_bo()
+  rocket_core_reset()               iommu_map_sgtable()
+    reset_control_bulk_assert()       ...
+    udelay(10)                          rk_iommu_zap_iova()
+                                          pm_runtime_get_if_in_use() > 0
+                                          rk_iommu_zap_lines()
+                                            <-- MMIO write during reset
+    reset_control_bulk_deassert()
+  iommu_detach_group()
 
-		stream->m_rt_count++;
-	}
-	...
-}
+Because RK_MMU_INT_MASK also stays enabled on the shared IRQ line, an IOMMU
+fault interrupt can similarly enter rk_iommu_irq() and
+rocket_job_irq_handler() while srst_a and srst_h are held asserted.
 
-Because num_ports =3D 0 leaves m_rt->port_list empty,
-sdw_master_port_allocated(m_rt) stays false for the second capture DAI on
-the same controller and increments stream->m_rt_count again for the same
-m_rt.  On hw_free, sdw_stream_remove_master() frees that m_rt and
-decrements stream->m_rt_count only once, leaking the extra count while the
-PCM remains open.
-
-On SWRM v2.0.0 and newer, bus->multi_link is true and
-bus->hw_sync_min_links is 3, while qcom_swrm_ops has no .xfer_msg_defer.
-Once stream->m_rt_count reaches 3 (after hw_free cycles, or on first
-prepare when VISENSE Switch is off on one bus of a dual-bus setup),
-sdw_bank_switch() calls sdw_transfer_defer() and returns -ENOTSUPP,
-breaking speaker playback prepare until the PCM is closed and reopened.
-
-Skipping sdw_stream_add_master() when nports is 0 in
-qcom_swrm_stream_alloc_ports(), or incrementing stream->m_rt_count only
-when allocating m_rt, would avoid the leak.
+Issuing MMIO accesses to the IOMMU or NPU register block while their reset
+lines are asserted violates hardware reset sequencing and can stall the SoC
+interconnect or trigger an SError.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D21
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
+759-1-midgy971@gmail.com?part=3D8
