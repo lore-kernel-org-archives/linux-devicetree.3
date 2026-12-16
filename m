@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797420255;
-	b=w37OTgu0yhl/E2Nz2qC34RuV2fTfRWa1tZerQuMDrv0/z+LnNvrYPkimuH08+qeruVx+
-	 n+ziU3I+/XbTqIE1bVqftCPeH7cQnHI5tC1hQNDevXIw6wNWIB9jx+IcSYGy+WSn2mYx2
-	 MzhcMgHYe1aufaiNWvs69pu+rwy5G14kSldIe6w1nDzMNGCMVNrjX08rcYxXQotfDMjWr
-	 fPXV2t8UVF7zifwLqtlzqzFzZgYwLkxCaD1GSGctS8d8/10vv5rrRIn9N7McaU2AUlTzu
-	 lo2DfIFzxDQO0sTMUu7LhaBV1WCltktUUcBv7ksP1zsKmflOdjOcYF1Mer4+0sbCOrQ==
+	b=wIC+8M1wWW0LkgEjvTMip0DXDfImvJXCW+nvNwmBmKuQ8u2qH73vQCdkghJRcjRqxWxd
+	 LaOxWB8VUMv9//zNRu5fP2/WJOrqDL0M+GN21UR8JgY0hYTf4e1hA41Vkh+2EWVdyXIF+
+	 j7NdsS8g309OmN+2Ff6lbAAlt+jVB74aMsTJpEqAGipy7VgInjuLOm/6edQHw9sH4zDqw
+	 qBJpLqrlk2j9fWDq/MdfKQOGY0fh51A25f5yPYlTZT8qKq5cjOkLEhwMvAsgKZMDoHpFn
+	 4PLOrwPjxGXUOrvElV9ee22t76mTgD1n4ybgmNj94UPvY55pwnxUp6vbxhlFE+oq5SA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797420255;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
-	b=1US1207jYfhEoXdiVwjRvu7x1BtJszn+beucCOQSwgrE/k7TyZogrNA7SLVeuTtwWH9u
-	 wA3hBV4upAluLswTHI69XDvUZRjiUCRbJSyqkxtkpyw4KzWP72jwQ8DVa/gdTefq0nbrU
-	 rXg82UcQ2/k9BS5KHxnNyG1E9+y5UaHxmW2cSDxd6x8QHbgI/Y9j3wIeP7eFZz0Ue/h50
-	 Y7nbUYmpa8n0lXt8EMCIepaMxehm1OM6XGjwGa24BRgNWd17RGKxEMr1vR4VNSgOJ9Vbl
-	 8TDaYjA4yApF2zmdJjDDL8fyFrNLzI7iNkZ3uNrcs3DXDqI4tTtp1ao5h0o2Z0UrGIw==
+	bh=pygASc2B2ilww8wMrm9f9K69HkiWVgyYGv8PCNlgN98=;
+	b=ZsQyk6BSfXH08isBS5MmaD13UYhv985COsB/f/UNEvCwpINMqO1aMext0JPgUdi3G4JV
+	 /ubhhsrK1zPkLRqnhKE5u0dxaZ+gi2udKpZb8dyHAiEzXyXTYxuDJq9o4PkiUnvQLdzCD
+	 xcKp7oms2CoOpGraOZSzjKpsAAuCfmVawoTMCeB/Ux6642LGnpjh6siZ7RvcgnpVv/q+I
+	 pGVpW+PCHxFC2N6gMK5P1hnbzEUarjkS9rAZT6mnyYWz9wLuShtTdDmessI7hDOR9krva
+	 8r9SqKE4ph62YBS+rpMAxdeA9o6nZoJQTxNO2V4RhPNX/FgkXVEi5mN44tZ1SyWhCyg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAEFkwcF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw8JFOEX;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4892606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62D2606A33B;
 	Wed, 16 Dec 2026 11:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAEFkwcF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw8JFOEX
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797420255;
-	b=twwA23ANWALyZRlJPcvdOYz2cHcQR3y017wB3UD6xEwHjNlQlWQ8ebV79wIqvwHce3yd
-	 nYLEBzSv3eEUquqjzwcN0oeB9DPyjwJLVYlyqU9d+3SWcpixKSv4JgfCscN8eQyVk+hV7
-	 HbnmSOje2U0hNxgYR6pckxMyjN3ywU/YUy8kX538H1N0kNa+oZxTl6aheODRfyiLaa+pu
-	 TeXtIHh2cgjqmQtYNO5lLBzKSs7HNbxlzTw8kE5WbD0dkux/ldJQzIJZPy0HLM9dhh1PD
-	 yDXgRGrxmerLSIdmkhCC27EmBbXbHUr+4WRTg2OZRQG78Dktp8xYBun2K+A9FcihSXA==
+	b=mOglgPCBrQVuJRTebNdRkkXbqWAX8R+RJ4YUY6+xnW5x++kNLRECRIwx9guZ05IVimG4
+	 cKLrFUnGge9EyQKuh8X4uBLTY05nPKXcLX0M+eHgRgpVynCloYSmHHeMxukLmon9UhZgw
+	 TlliNKnC+3bGVy2CTMRWTqaCQj+eTqY+SGiZq/NohiggmbkMTYAezb9I+JYfVkkp+9Kwd
+	 0DHN29XbomqfX2rqHL0hBDeWqhQ69Rd4widezTYPE3VkoWlrsTVORwsJdkUpYcSajFIL3
+	 Ph0T1cZ2hm4V3/MDtCi8V5qbXYxiGFMxb8w8GIi0k1glj4bGguLOtJYBaVCOx4j351A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797420255;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
-	b=d+gcQX6yddV3bGPJlibAGWQgx/+6RG+DHZLVNOH9KKn6mIT/0mHVzcJ+daSizuBFyoPM
-	 fo/eIG+fbnh8hORmoZx+4vSRB66LBc7JuewpP4+kyDEH28P8ilmNl8dQHumiU84tiYiXU
-	 PhisukKT5xfTMkmoo2n1qW+yeeOuxJwHrAVjbVw8kZGnDHuYRHZx/GIXwepZUOtptl+NG
-	 7c4yThxKn4TQ+76ePcanIQWOTy8l04erWbLVK2qWASDh+aS4TNvpM6hs7n3d0RnNCkwTC
-	 71BrU1l3/kktDyJiiNKbXVBGAEc1cUZqhQoYmVAQG0jM1NjDHf7D3Fvc+2XoOG/hw/A==
+	bh=pygASc2B2ilww8wMrm9f9K69HkiWVgyYGv8PCNlgN98=;
+	b=KJigITcr1j4RPkAMLrPPjsGG1ZQQLJO+3UbEQhUgSIlh515/fIx4Yj4v5DBqqaUS8wnI
+	 c+vSFiP4RY2aZEk3ZPff1OZDo+z1h1UZ9pco4SH1F6SzrHwTiGl6rVusf0B8ROvOsAkti
+	 vbiRIpW+AJ5iOYr3pZ9y0iJOnS0u7O5whr1GKCKTeJ4p94Ton3Op51z+4nc0MNB79oqjV
+	 mLpOzj9T8PHValpgckMWXFFZrPw2t3pdeFJENkUtC/1mxbZnHpZ35ogvNMX+5JlwV7vqq
+	 qVa9oRrt9pW2h5dwEpN8HSf652mNu7W9t7i/x7GUeiS+AJyIyFpCR3O7R2THjWmDCeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9E491F0156A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 3A2B41F01567;
 	Wed, 16 Dec 2026 11:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797420255;
-	bh=zYbhE6dEU14ptVp17FjPy+PMcBpzszf//BrwYgiltjM=;
+	bh=pygASc2B2ilww8wMrm9f9K69HkiWVgyYGv8PCNlgN98=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AAEFkwcFeLwL7AUw1xuJ3UQfqNO/B2Cop6Q0b7dysjbSXlCO5iqxcadwAU0uiDev3
-	 oTFjHUPWCucgLavvHWBDC9L6pm5+BfnjGnFAeMbNtS4+7siuCUJzVMV8hgSl3Tm/G6
-	 XAofvRtKT7J2zAqoH2ndbqFOZCQFB/peoTD35XABzQwb8kiOFfFAmq6Ueqv9FDfO64
-	 ezHw0a4iSoRD+Zmah2lxakzEfJMJaXsBeZK3n1cy0oT6PI0fFIL/cXHmuZkFwJ8gsv
-	 DZnnqpQUPUZ9LlfNHKLxafAhOycecII6jRP3YvvpHpiuSVeLwae1IhFzbslKPakCOC
-	 4ojsPat5dqlZg==
+	b=Hw8JFOEXHIMMtRzBm0kkhOrS3Ds4U/6Ae4upripeITUcS05pHiW6WXU4zvzwtmAAQ
+	 ZIqmY1bFYso+YWYN2VGo90w1Rz+QCdjm/jbRbN7kJs7otcByJdHnjBMYY9xn/Rbjga
+	 +LLSXat0fZ/H/geWmbPqBbhnrBBW0bjnhBw6FuoZPZ7yyPnQ/5rJaYgH5MWwR8TwAx
+	 weBdrrzx7xFRRUWEzWEbmkWnkyheoIQg1P67JW7OFQilNFFTJWzelciGdV7DPAgGu9
+	 WAsBgyi0VOWlafOKZMBdkBvtOZG4/KFqIkXcnAX/NGLroqQ9qBId0wnuB2/iBCpHw9
+	 nke5DYhqvhy0g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2DF2654662;
-	Wed, 16 Dec 2026 11:24:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B7FA45465B;
+	Wed, 16 Dec 2026 11:24:13 +0000 (UTC)
 From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Wed, 16 Dec 2026 12:23:51 +0100
-Subject: [PATCH v2 6/7] arm64: dts: qcom: ideacentre-mini: Set the VA macro
- DMIC sample rate
+Date: Wed, 16 Dec 2026 12:23:49 +0100
+Subject: [PATCH v2 4/7] arm64: dts: qcom: ideacentre-mini: Build the Hamoa
+ EL2 DTB
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-6-83980f537640@oldschoolsolutions.biz>
+Message-Id: <20261216-x1-ideacentre-mini-prettify-v2-4-83980f537640@oldschoolsolutions.biz>
 References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
 In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -93,14 +93,15 @@ To: Bjorn Andersson <andersson@kernel.org>,
  Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mostafa Saleh <smostafa@google.com>, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=902;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797420251; l=1193;
  i=jens.glathe@oldschoolsolutions.biz; s=20240919;
  h=from:subject:message-id;
- bh=KrB4hG9fRdRpcPjwOatFA04mX0X6lB18TmBDUd59/Cg=;
- b=LKDulQXUxAfnr4Hf3Q5PPN1l44Lfw+r/vwgbezpY4bN2le4UTQ1RFgS8BdslhHZ4q5Ol+PmXB
- Ll9+7cRXMx6Dnl6qxJwYUqbjosZL2iPmTjDgGxcKAMNhBvn1moAL6ZL
+ bh=G1y0/OXE0wUSbj4Gw0kws/jjK4C9ud777dOaKpqHzvc=;
+ b=rDc9j4EPp9OFRc9wcXZhkEOCHKuuCQSJQ1ZwYTXuUUaEo9VVYcIlnMRw8YpfzetdwPvEqAuYX
+ uoT7D1AaofeADuT8oZQlnSLDRc6iffWoYpIKNibf5Tn6zF8+ImDv5rI
 X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
  pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
 X-Endpoint-Received: by B4 Relay for
@@ -111,32 +112,33 @@ Content-Transfer-Encoding: 7bit
 
 From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-Set qcom,dmic-sample-rate on the LPASS VA macro. This chassis has no
-onboard DMICs, but the macro still provides the fsgen clock to tx_macro
-and rx_macro.
-
-Tested on an IdeaCentre Mini 01Q8X10, Purwa (X1-26-100).
+Other Hamoa boards combine the board DTB with x1-el2.dtbo. Do the same
+for the IdeaCentre Mini so the EL2 overlay is produced alongside the
+normal image.
 
 Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index 38ab540d6e74b..84aba32e99fdb 100644
---- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -649,6 +649,10 @@ &gpu {
- 	status = "okay";
- };
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 5451d4f00c96d..658d1c1418607 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -40,7 +40,12 @@ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-iot-evk-edp.dtb
+ hamoa-iot-evk-el2-dtbs	:= hamoa-iot-evk.dtb x1-el2.dtbo x1-el2-pas.dtbo
  
-+&lpass_vamacro {
-+	qcom,dmic-sample-rate = <2400000>;
-+};
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-iot-evk-el2.dtb
 +
- &mdss {
- 	status = "okay";
- };
++hamoa-lenovo-ideacentre-mini-01q8x10-el2-dtbs	:= hamoa-lenovo-ideacentre-mini-01q8x10.dtb x1-el2.dtbo
++
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-lenovo-ideacentre-mini-01q8x10.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-lenovo-ideacentre-mini-01q8x10-el2.dtb
++
+ dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-som-db5830.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= hawi-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= ipq5018-rdp432-c2.dtb
 
 -- 
 2.53.0
