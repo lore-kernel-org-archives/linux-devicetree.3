@@ -1,105 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425960;
-	b=eKEy+2nLFIQCEyzkuH7aGDoJK3aN8FvKG7rI3kllYxs2G4Ydv2XeL5Slr9pRwgv4qLnl
-	 XgCal71IL2/+qc/eZ5dkLtbhDuoky15LygSesvuqj1RvP4evmJd9WqPVF69WsjV34PlAp
-	 XnpZP6nFEfTPlf2yt2+LqJo5tyZa/IKQjVRC203OzgHhve143TaeY4XswcnHsg2DD9N1a
-	 4u2CqPddmKvsyCrJ3gNGgQD/ZwA5NkSTUKwGnN7EdPVmLRi097jAqVXff18rqwBeUl9vk
-	 6tBe+JoBpTyHeyPC4HgFeFiXOiH8LcTKYu67pukMVOYFjv8gTfbQ/iYXEjpQAXyD/ag==
+	t=1797426033;
+	b=1bXtadMyqiVbaOTmp730J9w6Rbky605QTr2e8ssj5Bwuwgf2lSr5OBkHJJYHLotXSCz+
+	 As4yrYhv8JSbt2kF2YX1vFXeE3m3jAn1Zo0h0NplGMrJThsQjVym66WzrzXjvvJgAlrtm
+	 izPiCbIa2znGDKpepOCXvupG8l5WwWQ9+SdGLw0BP+hQT699hSASecGnhdxQvX/jv3NX9
+	 LzWN+zg1kkyRLxNZhYp6sATGH+TGfWgPnwF8+EmIjcyHREL4PiyzkKqAZ76UOqfgL0yz+
+	 OVULULulfqoZNU1gp/rcBaneVbbkFVN3lYPE03W0ioi9ZTIMGMNKX1BKdPcv7mpcpWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425960;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-	b=1BwVZtMAL0twNdhvbMwif8mEQ7B935oFCQ1My6YPAbWaIGMLzvNP6zSzyVSNVDac2V4g
-	 Axe3UoJiv+aTUtL9HlIFmp7vfUIfuWjGl0Kt4EMUebHMhHbwY+JrO7xE+vAuRahsspiLu
-	 u1GppXzcnMnIRfrmnTy5Jb2egt2FgkgEAcM87KCErg6RA9tYBPuBd9lw0h2Da1u2dxOdC
-	 eBoaXHTFqel4qJTCS4/Y90QhyJXzC3eypaFqrE1LN58It494DzL40YF1ZlAAimazVErlV
-	 qu82RhFJFl7ws66OnZ9ZDm2Jm6IYdX/3tJmk86r8raH66byrHCMmtyMME18YX+80raA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426033;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
+	b=NKd/rsKNg0KobkyMihjqlcDDv3VP5hUoqYcDkQHDVPqphQC3NnhHaQaJe5a9yeqNh7Pt
+	 oO0DJ2TiFgmjIi+IWEzyPnqZaJchGMsxCPRYNAvWMZ2QDppxJ7bLemMjAa153abTbtLM1
+	 fjo5x2HVSHhAEVuDqQI/iZ++8wynsqLwkDguMNrOHR8Tkkn5WDqmt7Rj08AYWIt0VMbZR
+	 LtdUlcNWLlo704ZqgPAJP1gijP7d/Xbo/vlvqyFE5Bpe8iEdryxM8p9FGeYQs1VHtbEjz
+	 jV8TYmk9vVWW1/AZ/fUBMDinNqxbY5qx4fj0XF6I2dM9U9wvH13VrC5G6F6zLDxRAQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z4iUd+gH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NjXe1hAx;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C626606A322
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 12:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C626606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88630606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88630606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dIBYzTRu
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so1228358f8f.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 04:59:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z4iUd+gH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NjXe1hAx
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbFOO2331049
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:00:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=; b=Z4iUd+gHTZHGBiku
+	4UtbgGw406h8hKlkgTdeXdZkt7GzauirxWpq0H0Tly34YwZQBp9GAGOM7ctn9dSF
+	GsUuasTQLwLeW529nWm7na61lKiAHGFVlyfrgOOytBE9bHwVF1ppqgjCQ6SWEFhx
+	I9PLv7yI/XETKrjOiSnpOrG5G2ztNoJ0T3d6TkcN2WJYZ+tQGmR6baoR5btkGbhO
+	68ulHGhArgTU2cNRIP+qOJkKexjR43sYRkheHFUBr+NSaWciwP6VVo0r24HG4lEn
+	Xi1GQApYAbvXlYF06/3rc9budRvbTbcRu0//aVddVb5zi/ALhNvTU+qXvUACMm9Q
+	he8XNA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbn53uyj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:00:31 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55e7c8ba388so2693611cf.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:00:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797425958; x=1798030758; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=dIBYzTRucXB1jtiRlpQ2rX4QRJqbOWHhlnbJDkoSWvtzVSepZfa24t1xmUJOkyyxTc
-         hWiY+rF5C6EOKsfUUxxlETpha2TxAz7COvF4JAgdvLFNYZhXmKPrbvLRArCk0b0m3i3J
-         loDPwMFateLpIMhHHKwLNcyB3NSvKmb5KofyJAilmJ9mjwAykCo5++nMxD8HjejFvRnn
-         82m/mCUKh6ggsU/WLIi9chmTrFNtKZOqfQz7T1fkoigQkLjxoJeYSlT72tpEXaqwTAqe
-         lMC2qTmBvST4dP+MP5cXsuq3h4IhbD9KC1eSWQ2nkPT6rN0aNbUKV+Sqg1AR8xHrujGr
-         4Hbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797425958; x=1798030758;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797426030; x=1798030830; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7eVQg0nn4eUubhDVJ/+tE6ptT6qGOku8/q/srsp9LUM=;
-        b=InaPcOiC209T0MTvCNaMduzCZ0ETt+4P+81IrP+M6hjzH8Y9z5/Cfi5eAv8LWyictT
-         6K/N5kfhy+thxwO48ukQF7MCuLA/EiIui324IK+dYy23WU7uoJosFpBzP6DvzzltO1b8
-         blQos5X/XAnhk8A65Dnc6j/XyCojVv4tK0HxdLt707cqOFP+3uGTxVOvC6rbKn5NsZha
-         P3g50XstXB6VQaDAgkTHcZFwQWjdZTFsRiu9XdqnekegTTCn2xhvOfakudcyDWcjK9lm
-         sJJQ21ZtoHuiJc7BmGQxw4uU+5fOzY7QPo9VDzbfOgIX3qoEMM/grQt+SI8frPgTYSLl
-         AoMA==
-X-Forwarded-Encrypted: i=1; AL+hErFkjeH3kIqRWcw6slENaNDRfUoGjpPtLR8TfGZqayUrrtlZgTKEsKbiFdHSd8hRu+QuZ8joXBZeNR8j@vger.kernel.org
-X-Gm-Message-State: AB4q+uH03P0egeKjM3M5VNjPdpMgboo74SQ+kDM+OvLXKzEFASrpMEfh
-	ObzX39Zy97xbC1cf4u+acUr6R952uAS0k6jjs2OmAAk9b7CTWBqhTLaX
-X-Gm-Gg: AZFdTZeRcFegEglr5SUsWUSLla/c3NQXiz8O8OUVhvsjTH7jknWCS/tN6LCHTsc56Gi
-	H4pzG2KJOmkb2t5Ts5moMpPk5Ygvk92mjTanCBcbti2mZKqFPiNIhmivgbD09AlAk33+HdFMT9L
-	A/o7XA+dbiivmLWochvTT8ZriOtKiwJW6FMCAuoyh/bv17v1nNNkCO+ROswRthBM1D8b8RhsCN3
-	m06HLQoEfp19SOGL8VH3ybAuQvdnRiDxOeOjQbP0PtbqaKjnhlkubEEUqPX8DzCrfEG6CCKrPVp
-	bY6GGbEE9vXXaoYV+r/IRtc3arMIiPYzmHNbPCgedZJxSEp1PGCsLCY5fRp7nhvsIOgxDwFIoF0
-	NEVzTE4npB49iLXfYkxex1dgrwJCX9R195Na3KUlpQdWjcqPH859cBaYVWfEIN9fy6fiKISSR9L
-	KfieYce0SGzeqVERt5jZUiHxx19Wt6U2CaIu6T+a7wNwfTypCflpSBl9nE0XEftlTuXlsl0RkCe
-	4PgG5iNYTbBn39k3ucsafRMbRindVJ5cvY3qyiqLMD0bHS7QxxMb7ZXZRkr1+yl3+ZR/CleiJbX
-	GBU76ETMzk1e0IzAqG1wwohL1rV0NOSVA+ogOvgWqQC1jBxXvJ2ofx17Z4nnxxmV4Vpq2x1n9/P
-	4qByHybXWYvo0p36xGkwXQTPL6av+iuGuTVQkVQxqR33OcBn/9snw7it/
-X-Received: by 2002:a05:600c:5020:b0:4bd:867b:6940 with SMTP id 5b1f17b1804b1-4bd92d08f74mr47439725e9.12.1797425958242;
-        Wed, 16 Dec 2026 04:59:18 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.131.netskope-rdns.com. [24.206.116.131])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd030cesm131335225e9.0.2026.12.16.04.59.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:59:17 -0800 (PST)
-Date: Wed, 16 Dec 2026 12:59:12 +0000
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
-	David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214183126.d5b222dc3a747a44@analog.com>
- <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
- <20261215113012.50ff92155b256a65@analog.com>
- <20261216004707.59454aeb@jic23-hlaptop>
- <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+        bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
+        b=NjXe1hAxG1LC8sPsX0zUWWaw9Qvb4BCHWxJAV9ctIKpmOKJK0uZjWopAv0T5vl/8pJ
+         cPlzJdnpw3ZhZo6Nm/Ukcd4FdI0SN9pZeIHX2tLagYsGYjVZ7+qLe98/37e4McV2FuPK
+         dKshh1B/zUZKhTB0rW5Z0g24vIp68rUASurVGpH5fnNs+4pmsWXTpiOarN9dCH83G+sb
+         dUHm47X8tWy6VfKV89hSokee7OdVMfrRwRdl46WWRZ9BECPZQbiu5KVKpbEXKH5sm1xB
+         oipFjxgnzI8wyEnJe+9YZ0sMq33nCBkgqNDaoXUbJtmBC74i/ursPTU+l4MqfchpFm3R
+         OJwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797426030; x=1798030830;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KyTP+WwgsHooBWY2tiKOoOLLLCd8gGmdCX/tDtqqMPw=;
+        b=0dkQS+6UGCVmSpiyW4hfZHrXxI3/frELLCDJ6AgLrJorerCd+375RtI49TXoNHzkCO
+         PEi2GS8HeTLUiHQ83osSvOFCGODqb5PY8FyYEhrFmOQS8ehKKvI9WhoGipLN9rm0Sk8U
+         M/WgoaXLsGBBDQadyLvhgpOWa2hnR0iIh4ofiUq/fxJ8Hz8tRU8/1l8ldsvfdpr0LsI0
+         i7SFdnol+0WYhgFct8niQpueMTvzmuuUdOkOfBniIIFPjNTJB3niI5Fy6rGXIQAGJ1IJ
+         QLvo08TZ2iewbmJx1wGOxAOkY+dPqeOds+JatrTZTWlNLZGGINtvxRIH4RV0D1M0MZ0w
+         D2sA==
+X-Forwarded-Encrypted: i=1; AL+hErGPyc6/6pZQUtA3/P+SNnEggVjIG+dB45hLrNUwYiswyQvl6O7YEarZ7LEFFH9zgrNWQkpLP1N5zHjr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxVXCc9f64Zu4tmzKBF2RRFNNoRBPt+v2ApbD+BZB5OMN7c5sm
+	fAAVo786DHxdvSnpkYWvCDbRiQUhYzswyYK1ElJg+RDVhj0gps4fPKghCU2mRZsIwbde49G0gWz
+	t5YW50VviiF2FG4g5++JlK12Y3uoTXacztdOBWmfcUx296bfbabP/X5YeiD8WefOq
+X-Gm-Gg: AZFdTZdjB+ibm6YbfKDSLxprmt4legSdwasQtOgVAfDzu72I9brl4VldlaJZ+SFY0Kt
+	BJqaF4vd9wC/cFua7t5BUGdDaQq993jrO4uOdCq3vaYDgCZXDQsGTcoA2S7JlwLtS3d4qtUIohs
+	LplyT0WEl0neRVXKS/1dm4IHcoZKo4J2n95AdwDjVawKZdYUvDUVMZcyTUEUhNPm2qAmar0p+O+
+	Aous4S0a9DgOwuN3xs5iM4NEjLNSRJBzOg7qN+Q7d3392rpnUzgI5ZejJa4rBefxId7S69KLfaB
+	iIgzbbX6VhKTQGGn6dQqN68/nKdvuYM764YAc5xYIz2nsYh/I9BowY7qMF/T4r7qUwfZQ7q2sGN
+	jaHhX22I/MtnNCEIwewWU8kD/7BXWoAbNImFubWu+ZcZ5kJ+OKXCLxeZIUJwDB08KcI3+WajeCb
+	rBFBgYEA==
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48553491cf.0.1797426028876;
+        Wed, 16 Dec 2026 05:00:28 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:538:40e2:ba55 with SMTP id d75a77b69052e-5603dae6231mr48548911cf.0.1797426025691;
+        Wed, 16 Dec 2026 05:00:25 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5eacsm76678266b.71.2026.12.16.05.00.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 05:00:24 -0800 (PST)
+Message-ID: <ca8e1fe0-b849-4301-8363-66d4b528f2c2@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 14:00:22 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,132 +116,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 2/2] arm64: dts: qcom: sm8750-lenovo-elden: add Lenovo
+ Legion Y700 Gen4, a Qualcomm SM8750-based tablet
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>, andersson@kernel.org,
+        konradybcio@kernel.org
+Cc: abelvesa@kernel.org, mitltlatltl@gmail.com, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126052057.1544590-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261126052057.1544590-3-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: CfdmAoV-mft7_NvWyTgnFCmLd3byq6ZG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfXy2Q0P6akd/yj
+ jdCivUTYb/uAmW5BFVOec/gkl+ySmhkjjH47rtGxZ4zp9+8wTSA2ZJfdx7Nylmg19t6nxCr/woN
+ CGsoJR9N5yGalRe01oyWIkNHT099tjw=
+X-Authority-Analysis: v=2.4 cv=YJsKWhGx c=1 sm=1 tr=0 ts=6b228b6f cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=Zmd0VXE0YId7WjPWGW4A:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfXzWiWDxwwCfqj
+ nys3r0EHx5n2i0+hTRXo1KfGNvNgjNG0P6mSm6nynVTgcko21ekWeEmC/b4TOnzingUSfe2HvP+
+ cisO2OUbecV6HkRXSv74Dx1eDMODwKiyBerlQJG8DrxE366xgdjMfOAlv+W17DKJOMSfpX0gdTJ
+ Uj8n3yBRw0u+ZxOXY1gAIcj20eUrJLmV9EDwr0zbmkqs8di8M8GG34vy+QZxwSJ5+E0nNA3RI6N
+ sRiYCT2NRK+NmrrrtJwiFq1hc2UKbMo06/0sEyk0gb8Jl6MkeqvOXKM6sBy27iMEUv58jVbnBjp
+ Bmd0Y4XRPSfP4qIGjei2ZLj+4ho473C4mPcr2y29nxy8fTM6ZGhhH1S66FSY7dqjKXF66hM9Ytt
+ L/hnaZGW3G6sPO457tq+LCf3ByMolUf66L+Rzjx5C5Kc1AAAUn4KebEJT+0aVlIEh/pag1TiwN5
+ mo3JZ64BxxTYV1rwqVg==
+X-Proofpoint-ORIG-GUID: CfdmAoV-mft7_NvWyTgnFCmLd3byq6ZG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0 malwarescore=0
+ phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160051
 
-On 16/12/26 09:51, Rodrigo Alencar wrote:
-> On 16/12/26 00:47, Jonathan Cameron wrote:
-> > 
-> > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > > > > > +	{
-> > > > > > +		.name = "calibphase",  
-> > > > > 
-> > > > > We already have calibbias and caliboffset so maybe this can be supported
-> > > > > though the "usual" mechanics? I can see Jonathan wanting at least a
-> > > > > second user of it though...  
-> > > >
-> > > > admv1013 also has a calibphase attr, but in a differential channel.
-> > > > Then, maybe I could have it documented under:
-> > > >
-> > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency  
-> > > 
-> > > Also meant that maybe it's time to move it to a normal channel attr
-> > > mask. Up to Jonathan though.
-> > 
-> > This one is 'natural' enough that I think that is a good idea.
-> > However I think we just ran out of space.
-> > So we'd need to add a new set of info_mask_* and the available
-> > counter parts.
-> > 
-> > I don't have a particularly clean solution for that.
-> > 
-> > Can either go u64 for each of them and have to bounce
-> > them through bitmap_from_u64() to use the iterators or
-> > add more unsigned longs.  I guess the first 32 lasted us
-> > quite a while so another 32 bits should take us through
-> > a few years.  After that we'll have to just add additional
-> > elements and have some.  So my preference is use u64 and
-> > have slightly more complex core code and set with BIT_ULL()
-> > for the upper bits.
-> > 
-> > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
-> > no impact on 64 bit systems.
-> > 
-> > Whilst I have been assuming we'd need to do that sooner or later
-> > it feels a bit mean to make it Rodrigo's problem.
+On 11/26/26 6:20 AM, Qianhui Xu wrote:
+> The Lenovo Legion Y700 Gen4 (TB322FC) is an SM8750 tablet.  Add its
+> devicetree with the board compatible, the chassis type, the GPIOs the boot
+> firmware reserves and the board clocks, which the SM8750 dtsi consumes: the
+> XO and sleep clocks and the two divided CXO derivatives, as on the other
+> SM8750 boards.
 > 
-> I would not bother. However, read_raw() and write_raw() callbacks use:
+> The camera devices are powered by a WL2868C camera PMIC on i2c10: LDO1
+> feeds the rear sensor DVDD, LDO2 the front sensor DVDD, LDO3 the front
+> sensor AVDD, LDO4 the rear sensor AVDD, LDO5 the VCM VDD, LDO7 the DOVDD of
+> both sensors and the VCM VDDIO, all at fixed voltages including the offsets
+> programmed by the stock firmware.  LDO6 is not wired out on this board.
 > 
-> 	long mask
+> The camera PMIC has five inputs on this board: VSYS, which powers its
+> control logic and its I2C interface, and VIN12, VIN34, VIN5 and VIN7, which
+> feed the LDOs in use.  The SPMI PMICs that generate those rails are not
+> described yet, so all five are modelled as one always-on fixed regulator
+> standing in for them; the board's actual input wiring is not documented in
+> the sources this file was derived from.  VIN6 is left out together with
+> LDO6.
 > 
-> as parameter. That would be a massive refactoring, unless new callbacks
-> are introduced and the old ones deprecated. Maybe that would require a
-> separate patch series. And I suppose it would need to be done carefully,
-> for instance, instead of using val and val2, I would have an "union iio_val"
-> to cover multiple formats in a single type, rather than having this integer
-> breakdown.
+> This is one logical action - "add this new hardware" - so the board and the
+> regulators it carries are described in a single commit.
 > 
-> With all the above, that might be too much for now.
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
 
-You can ignore my overthinking.
+This device tree seems a bit useless as-is - no USB, no serial,
+no framebuffer
 
-I could not help but give it a thought. I suppose that the following scales
-better:
 
-/*
- * struct that covers both standard and extended attrs
- * (we dont need read/write func pointers for each attr)
- */
-struct iio_chan_attr_info {
-	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not NULL for ext_info 
-	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_info private value
-	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_INT_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
-	enum iio_shared_by shared;
-	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE = 0 to skip available attr)
-};
+> +		regulators {
+> +			/* Voltages include the offsets programmed by stock firmware. */
 
-struct iio_chan_spec {
-	/* ... */
-	union {
-	        const struct iio_chan_attr_info *attr_info; // new pointer     
-	        const struct iio_chan_spec_ext_info *ext_info;
-	}
-	/* ... */
-	unsigned int combined_attr_info:1; // choose between attr_info or ext_info
-};
+This comment is superfluous
 
-union iio_val {
-	s64 integer64;
-	s64 decimal64;
-	struct {
-		s32 integer;
-		s32 fract;
-	};
-	struct {
-		s32 numerator;
-		s32 denominator;
-	} fractional;
-	struct {
-		s32 numerator;
-		s32 exponent;
-	} fractional_log2;
-	char character;
-};
+[...]
 
-struct iio_info {
-	/* ... */
-	int (*read_chan_attr)(struct iio_dev *indio_dev,
-			      struct iio_chan_spec const *chan,
-			      struct iio_chan_attr_info const *info,
-			      union iio_val *val);
-        int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
-				    struct iio_chan_spec const *chan,
-				    struct iio_chan_attr_info const *info,
-				    const union iio_val **vals,
-				    size_t *length);
-	int (*write_chan_attr)(struct iio_dev *indio_dev,
-			       struct iio_chan_spec const *chan,
-			       struct iio_chan_attr_info const *info,
-			       union iio_val const *val);
-	/* ... */
-};
+> +&tlmm {
+> +	gpio-reserved-ranges = <39 1>, <74 1>;
 
-There are trade-offs involved, but all of that should cover every attribute
-we may have at the moment, plus, it works as an extension without driver
-refactoring.
+Do we know what they correspond do? It's commongly NFC eSE, FP
+scanner etc. If you do, please add a comment like the one in
+glymur-crd.dtsi
 
--- 
-Kind regards,
-
-Rodrigo Alencar
+Konrad
