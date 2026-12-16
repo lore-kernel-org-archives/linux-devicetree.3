@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439665;
-	b=R9GeeBTizgF3WnwfzzF428vLgRd8Atu3E+yb8jl6VctDDxfT+6dTwTGl39SoVycnAEf+
-	 TeVfF4OSE1CfurKwo+DxDyPKFq3rbhQRKLmuImaJ5cd70MEAWRdWKPoc8/arThfKl7yTF
-	 7CGJcVlVgOj7B7qDUkpZBhiCCNS+hyIb8CqlWEL34to3+0gCDz/1uvpb9UatGoPfbOrkV
-	 kDCr0kO2OFSOCcm1/fm39beQhNl1rYNNjezA7PeC+JFxFIidUI5TQC8+1+kLtPv6PkQs7
-	 i+SYCbrUjNn1NV0vlwS3kmBvRB1/OP37C8vwYGxSEGgQOMKWwgjearTDCjKwYdlEklw==
+	t=1797440086;
+	b=cXCaxbyvnPoD3M+yzwCeiqlwS7POHJ8SYHGr2S/DJ04AKlJwaGfkvJrCGf8azoQ4BK66
+	 X4KKQGOs53UFaD/1tKQfKgv+N2LeNTVOh1yTEK8UNc6ihy1veX+tOTO7zc3xKnNMVlnSD
+	 2cXIt2I6M/OW20PQw1U168HJtnPcpolAQd1/IWD3VGwGWi9XdDfh/tipwT9dM9OXv2310
+	 Wk1k9cIL/qCr7qECk+DufoY+gMGbfPFJhxtThDNQNQJ/aRGU9ehJFm41jhqjWOPv6wRJb
+	 YIQT+aHsULki0SMm0dAGLZTmSYeW7o+0e/hvJ9+3gWAVsVLaAOiPx+5hbgIRl4eOp0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439665;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=HcoH5dM2xgB9ePFTMVZo9E93W9NDL4byTl0kKLUFDLI=;
-	b=wBp9h08YhDcdNDpjD3KpSlc9S1MqmSgiH0aQ7X1yWVipPai7uzW53G2vBJwY/7UCrjpi
-	 3Frz9NzNvl7wdSG9W2FTipqpppUWeg3pGcehanudME39nd5pm0Y8O4TbuQS0OUG19SVOQ
-	 /eV0p2WwgopuKKSEFn5VGHq3Op5k3p/1PDAO/x0X0RtjSa2jhRq0dKiOhby8HRIC33Axa
-	 t5FrLmLeP/VPqAIapKpDiKJ04yUKMQmX/BWGtB3IrfoJpLjkcNBH0ptmG6jzw3Iw71RYM
-	 kdl5sdypHZyfXBMY00CTXsUiL0bjPIw11+hjDF45PTZYN2akId5ebXSNVsA6Siyf2Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440086;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=iHiERCEFlZEsROw3LZjYrlwaj99GYcoxT5n4K3I9404=;
+	b=F6AAAU5tCfkVl073DZbmiAeQzEU6XJuIEpybKIliZ4rPQiPE2zTZ9Hqd+Bc2SJAoT/pD
+	 LDurfbCWIet5Bdm2ZSq8ngBgW3MDV9xbmFON+syMC8Xt93Y6otUrBbXXVK8qavJZr2MUh
+	 ZoBVY9xd3LFTpnMpNK9B0Mdtro9oDWa0NofPwWd10Ocx1mQkjK32QPfC25rEpxtkFd6am
+	 qn4CL3s5dO+0uuYRMIWBcL22xfrbIhWxaaXsItCdDqvaOc3ngQD8a+968rXETvSsTcSYk
+	 DXj/RUWoyFeByMehkK/z1AX/bYHAEPhIjzoADwX6QL+GIiigH6J031/OCZQimXP5d/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U9sORPxl;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G2pCELz1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBB7606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBB7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5421606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5421606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U9sORPxl
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=G2pCELz1
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 346FE1A1AE3;
-	Wed, 16 Dec 2026 16:47:43 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2AE424E419EC;
+	Wed, 16 Dec 2026 16:54:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 022FC60887;
-	Wed, 16 Dec 2026 16:47:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F20DD103C105B;
-	Wed, 16 Dec 2026 17:47:39 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EF21060887;
+	Wed, 16 Dec 2026 16:54:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F0C04103C107F;
+	Wed, 16 Dec 2026 17:54:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797439662; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=HcoH5dM2xgB9ePFTMVZo9E93W9NDL4byTl0kKLUFDLI=;
-	b=U9sORPxlOaUga+IiAhp9nYU8q6B+vg2RipBmjo7y3ggERgR2oBg89k1Fm/Q9jpTCbXDHOo
-	RwaB8KJsusDWhujJcNaQHNGqrXPldNc2bzd+OHH1B/3XzMV3L0dOEVudqONTIHL95yMw5B
-	0ZqluzYfHIfLpAcrxlbbN5t557EeVicZJgkvxcRvJ1d9ahirKO7xNRCer90L9C0MgStVto
-	ZuBvO+BGPIW0mryUxkceceKrZABaB9lQGUBK3IlvjBnxjJUrZgkOkQrNbdbmVl8oYedIom
-	Ls9TquFAvEVKOZ72+XSzZWptxTdQtLl2nDTtDWEyF6LEF5Lc7BXZMsN0YB4iYg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 05/21] phy: cadence-torrent: rename symbols to prepare for
- rewrite
-Date: Wed, 16 Dec 2026 17:47:39 +0100
-Message-ID: <RmRrup0ISyGd-U5bPpaLvw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261530@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-5-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261530@kernel.org>
+	t=1797440081; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=iHiERCEFlZEsROw3LZjYrlwaj99GYcoxT5n4K3I9404=;
+	b=G2pCELz1pWxOKU4SQsMgnuqZBvj/DkJvNVHs3YWHFTVicUtgAd5K20ULjZoGQlUdlxw2Ch
+	aSMASU7FDni9eCWvaOTXgcoGYDHiGOZghs28Km/ZADiAlXdRwAhA8DWFSPIl5PSuayN0/O
+	rDkLdldtkMweGDPvI7nD6IUuQuCd3gpDUPsm1/UdkV6S4+fMOXkN2mAdshV0WyOMlSNv9/
+	P2qdoPXd+XqxYUIGBenk33D3fPNAQ4FONhG4O4zOGyNvDVzAhv5oGARmBYZl/tDdd4tYA5
+	Z8W60wKkwMBmLLjKhPwQmj/iDrs1dMUBEaUFqsw3pE4i//mZvDVvvNFUrTR2xA==
+Message-ID: <6e5e06e4-3e5c-4563-b4e3-dfca6e74f4d3@bootlin.com>
+Date: Wed, 16 Dec 2026 17:54:32 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,56 +62,137 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v14 12/15] net: phy: Add helper to modify only
+ the PHY loopback bit
+To: Selvamani.Rajagopal@onsemi.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Richard Cochran <richardcochran@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, Eric Dumazet <edumazet@kernel.org>,
+ Piergiorgio Beruto <piergiorgio.beruto@gmail.com>,
+ Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ Jerry Ray <jerry.ray@microchip.com>, Ciprian Regus <ciprian.regus@analog.com>
+References: <20261214-s2500-mac-phy-support-v14-0-75475944266b@onsemi.com>
+ <20261214-s2500-mac-phy-support-v14-12-75475944266b@onsemi.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261214-s2500-mac-phy-support-v14-12-75475944266b@onsemi.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thursday, December 10, 2026 at 4:59=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] phy: cadence-torrent: commit message contradicts diff on moved
->   helpers
-> --
->=20
-> commit 8282713248a559f6715551dab3399b398bcc2861
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rename symbols to prepare for rewrite
->=20
-> This commit renames structs, fields, and functions in the Cadence Torrent
-> PHY driver to shorter tp_ names and adds section-header banners in
-> preparation for a driver rewrite.
->=20
-> > Move clock-provider, reset, power management, port configuration and
-> > DisplayPort helpers into functional groups to make subsequent changes
-> > easier to follow.
->=20
-> [Severity: Low]
-> Is this paragraph accurate about what the patch moves?
+Hi,
 
-The commit message is indeed no longer accurate.
+On 12/15/26 00:38, Selvamani Rajagopal via B4 Relay wrote:
+> From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
+> 
+> Add a generic helper function, genphy_loopback_no_speed(), to modify
+> the loopback bit of the PHY only, without setting the speed. This will
+> help the PHY drivers, like 10BASE-T1S or any other PHYs that want to
+> handle the loopback bit only.
+> 
+> Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-> None of the clock-provider, reset (tp_of_get_reset()), power management
-> (tp_suspend_noirq(), tp_resume_noirq()), or port configuration
-> (tp_phy_init(), cdns_torrent_phy_configure_multilink()) helpers are
-> relocated in this commit.
->=20
-> The only code moves are relocating the three refclk struct definitions
-> and shifting tp_dptx_wait_pma_cmn_ready() above tp_dp_run(), alongside
-> inserting four section-header banners.
->=20
-> Later patches in the series (commit "phy: cadence-torrent: unify link
-> configuration in the probe" and commit "phy: cadence-torrent: rewrite
-> Torrent PHY driver") finish reorganizing the file, so this commit message
-> should describe only what this patch actually moves.
+Small, and usable by multiple in-tree driver,
 
-This will be fixed in v4
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Maxime
 
-
+> 
+> ---
+> changes in v14
+>   - No change
+> changes in v13
+>   - No change
+> changes in v12
+>   - No change
+> changes in v11
+>   - Made the changes to phy core into a separate patch. Previously
+>     changes were in a patch that also had vendor code changes.
+>   - Documentation in the comments section is made accurate.
+> changes in v10
+>   - No change
+> changes in v9
+>   - replaced "fixed_speed" with "no_speed" for the API.
+>   - Improved the comments to be specific about not setting the
+>     speed.
+> changes in v8
+>   - No code change. Changes were in two different patches.
+>     Merged into one.
+> changes in v7
+>   - No change
+> changes in v6
+>   - No change
+> changes in v5
+>   - No change
+> changes in v4
+>   - Moved the onsemi implementation to a new, genphy API to
+>     make it vendor agnostic.
+> changes in v3
+>   - Added loopback functionality for onsemi's PHY driver
+>   - First patch
+> ---
+>  drivers/net/phy/phy_device.c | 24 ++++++++++++++++++++++++
+>  include/linux/phy.h          |  2 ++
+>  2 files changed, 26 insertions(+)
+> 
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 4730105b15f1..1ce1aeffd046 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+> @@ -2944,6 +2944,30 @@ int genphy_resume(struct phy_device *phydev)
+>  }
+>  EXPORT_SYMBOL(genphy_resume);
+>  
+> +/**
+> + * genphy_loopback_no_speed - Enable or disable PHY loopback, speed unchanged
+> + * @phydev: The phy_device struct
+> + * @enable: Flag to enable or disable the PHY level loopback.
+> + * @speed: Speed setting. Not supported: -EOPNOTSUPP is returned if it is
+> + *         non-zero when enabling loopback. Ignored when disabling.
+> + *
+> + * Description: Only BMCR_LOOPBACK is modified. It fails with -EOPNOTSUPP if
+> + * @speed is non-zero when enabling loopback, or with the error from the
+> + * BMCR access.
+> + *
+> + * Returns: 0 if successful, negative error code on failure.
+> + */
+> +int genphy_loopback_no_speed(struct phy_device *phydev, bool enable,
+> +			     int speed)
+> +{
+> +	if (enable && speed)
+> +		return -EOPNOTSUPP;
+> +
+> +	return phy_modify(phydev, MII_BMCR, BMCR_LOOPBACK,
+> +			  enable ? BMCR_LOOPBACK : 0);
+> +}
+> +EXPORT_SYMBOL(genphy_loopback_no_speed);
+> +
+>  int genphy_loopback(struct phy_device *phydev, bool enable, int speed)
+>  {
+>  	if (enable) {
+> diff --git a/include/linux/phy.h b/include/linux/phy.h
+> index f1b1ad1dd82f..38a60ad4f68e 100644
+> --- a/include/linux/phy.h
+> +++ b/include/linux/phy.h
+> @@ -2318,6 +2318,8 @@ int genphy_read_status(struct phy_device *phydev);
+>  int genphy_read_master_slave(struct phy_device *phydev);
+>  int genphy_suspend(struct phy_device *phydev);
+>  int genphy_resume(struct phy_device *phydev);
+> +int genphy_loopback_no_speed(struct phy_device *phydev, bool enable,
+> +			     int speed);
+>  int genphy_loopback(struct phy_device *phydev, bool enable, int speed);
+>  int genphy_soft_reset(struct phy_device *phydev);
+>  irqreturn_t genphy_handle_interrupt_no_ack(struct phy_device *phydev);
+> 
 
