@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438798;
-	b=2JR772yJTnc3SBldUzUhLj3SX8SnthoTnc/QNjtZipuSDq+k6ph1mFJjT0Kwl++LF+hn
-	 Tzx9N//XZZJRKVdD3AAhMYx28kkwCEfLdECUz9Efif4f3jHTQXw0YP08MNSU5DabBrRRm
-	 1Nwp6IVLDI1EZhjg/06Yr01lqq+5ijcPrh7NbhJiNQKOjCNLnlvZ4mzZDa1gUMVfPyRSP
-	 s1xL1NAogTZTbTL9v/67Ifs/Us1wabIMN5n5+d1nrmjA2g2yXxWInAvpFE1mkAd8vIVVz
-	 ZCXJR2upYACsZcNEyWd2v2m+F3YxgmvSwFUtOx9uN89BQiaPoko8s24BLmVR5pLLtQQ==
+	t=1797438810;
+	b=Ya0UcRmEm2tyJixG2Y76T2iJKeFpJQXAfWp/Wn9DH8ZbVDZs/lpvAtcvdMEwYWaEiFrZ
+	 fX0MoC2PBMHLED43ztwXKWfVifnaxuD/007UmYDnXbt69XVsTEtVJp6qqd1Oe044BUU2M
+	 dpXisaDbFrxx0ZgK+hLGG4pNhmIjeoQwq9f/VlRf5dXiQqdQT5JCagZUX09fx1Du0ibzq
+	 1Jd7HVgCTfJlPqjHsgKi/Auz4lkY2W2QxMY9Fl43GaNJZDVkyaqR/p3kt+3AiK/Sgz8T5
+	 LvKiKYa+RhWptaWdsmhGBGYEPj/jBz5Bskei1H18YvOU4K2Fer+JfgB0jUhaCZevhQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438810;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=;
-	b=m490+s1RMTCksr2V5AZRzsvciRQD4Lpx6x/lA+Yk0LmMxWLzNK4MBGMgAWuL+iWOLSWQ
-	 t4hMgGBtMUwR+oaNliiRyISIrHtUU02g5IzKsFFKeKyNgMeYchB7645y+duil8mLgIms4
-	 2MpJ9RYM/r1zg73l4Zol7cK2NgJ3Z+e+eMBJ27Ha8FXMAJJoMJt6OJPhsPfhmfru3MqfQ
-	 nawc0P8dSIjXPl/dWpmEfLdtwhGRNRZHpbLBbqqcgFXaxlplXsXK5DrYkssWQhB3uPtKz
-	 wpp7guAkrjUeqWF/iU6t2xLDUj+Q3zThxOuJU1du3DiDX9p5ZoFgHrcwgLEif2wp/CA==
+	bh=J4+Kjz4GFH6hSgVKzIICu4dOY+en8lQRBm3YAcp498Y=;
+	b=LCBWL0b6ahB5o6JhY8rzYw4XmKclNRnMI2uaTh3sZ6BXZWgXdZ7S9MK1GXCoHbiMGE4I
+	 S8fIGwwIKV7jSq+mi9dxT/45HvlkVA5qLfk1GflPPSJKmHnC4/7ZNPRgjWiQdpVAaZs7B
+	 C8vGBkF/L16xfaQoIx2WnRlosQejRM1TFGt2ceaJPelBqsQ6P+lhe8HUWPIuJ6MqF6ml9
+	 5mDzbkV4Rnzis0i5eZb8hpHiwfZLzw9fkcjMx6JVPTPHAw0V48OSA4GKxAfFFbNBKVSnl
+	 sE/yzijmkE1+/DSX4+Qkd3VDKjaKVaXRjP2O3Rb28Zk1DqTqFCLnEjlbTpTE0AGBlvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kXSU6IK2;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p4BTwuDj;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73034606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73034606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E963C606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E963C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kXSU6IK2
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so19276275e9.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:33:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p4BTwuDj
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4eb32d2d94bso326096f8f.1
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:33:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797438797; x=1798043597; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797438808; x=1798043608; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=;
-        b=kXSU6IK2MXUHxrNXsee9hNnWv4wGobU5jDld8Cm/IFmES7yb73MBR59KKsB/tlA95t
-         jstXheKMFEYgLNtjU7lSEw55SanrgT16zLcG9JcA+z+Cj84yg3xe/chGK58YkurBiEpR
-         CVC4s9vnaCRmwlnchc01AN5HZ0IpjCU9wMdFTEkufW8iU9CIxX+YdCVfQA0o/dIuhyug
-         KErGVsR+aIuxTGD7WqM87KMdZ2B0LHze/RtLv7rFOEFrG0cyZWRj4sdrW0y1Z7973gto
-         U1aYV/Xjl5DhYGMQoC6u86IKLwK09zDaVW6ybWYhaptjLaaEhVoG90d5eHfdl9FKw7cF
-         P2aA==
+        bh=J4+Kjz4GFH6hSgVKzIICu4dOY+en8lQRBm3YAcp498Y=;
+        b=p4BTwuDjf+w+EEr6tD1leuZVv4JemxtCyJOb3GM4YuFOmV/EDYuFNfMfHHSHloO6AK
+         7JTpvAkSGhvlrc4GfYi0HM0qFToKU0eDzLv+gT48y071BPHRn24feV7ZB2AE5ePBrtik
+         mJ/cSrqbB2v8UGR3C+53MG6aEGVLoFmjmPNTzqP9eVBoW7oqKBSqMSIXe9NYo5TTyiMi
+         7fv/x0qg1vthWsUhzE8EabAjjp4mtukLRYD5cuXggBZys79wUYqKpLyw4D8igx2kZlRV
+         yOtTgJTscpPyI/qckfYdu29rpOW7icdVwRYCLl2VrAIJraxUVyWBcVu/LGeTDT+Xk1Up
+         D44A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438797; x=1798043597;
+        d=1e100.net; s=20260707; t=1797438808; x=1798043608;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zR/nvBsWHF4oPqH6nhgV0V8poind3swEhNlq4+TewBs=;
-        b=Xx7KrMyPcZFGbBbOFC47awpyV3+c5rfHQ1k7JT+dbKIg3xPwnTF7o/s21KZ0fvtivi
-         t9RHPocCcD5Lf3GiOAlcRr8TsT/TrUrOFIw6Jx6IkpziwXeIeL1hqMwBX2135Hk74b0t
-         RMKF0lpBsTJVHPeKQzH/h6vbXYRLZfm/Iv1g8FiY97SdnQbCWigYWHlVPyQYMpVGcxEH
-         Xy/PWQ79/LtdD7RHWNPX8v++cbeouNz/pY+vOjiGzH6RckWUHJWXGNoG2fIw6tAzvZrG
-         GTEvvMTVMnKQN/cVbraJUVBrm4NVxbxxngGnuP/pYXQiOBowKNFH20yhEACRa+AHVMl0
-         gvZg==
-X-Forwarded-Encrypted: i=1; AL+hErFokhIrIajT6Uub3lg6k0CYnD7mXR1Qc7l31HqSSagDFN+9Vd7PZolChQtXN0KwgJlTR9N+7S4gObC6@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgdK6sy4iLauAkMTEFWoQ4ftBzRnRFmMNLjDR+ImK9j/Y+SUQj
-	keYz0gpBAb6dl9HuKHIJlG+j+TTCorv5XwjgpQVTmQSCvo1n7CaOmnNcC95a+ZOnYko=
-X-Gm-Gg: AZFdTZehvDLYg74/mar5aVQbouc9tTbivFMFjklPwEZxbmyxdyOLKes0ixkuc5b8Xja
-	btvcf+Bpl0REupFH86Tgny0RDM3xBRzTOqGTmk52BOonljRLmQj0d6H/27jPelAXSPhcOZmOymH
-	E/OD3rjD4rhnolgWivQCNNIovXbQFRC1hUKLFqoP3gZPQRf5j4gDUeUkYgsyWoE6iiiBIn3Is3N
-	kj1hlAOKq0s9JJcW/bCZ+oJAjuAi3c8gpKNU2BTw2yea7BXgQNFAI63gk/Z8hveI/6F9GjGZOUq
-	yQ9Qfq+pNqjIqyzK2yB6QnQqqRwzRS/gL5E1YtXyYT0RRSTeCI1JDbigl2HzlcTw1d6tVE4ZanV
-	PvmyNOLwTz7QxotdL/QmBUzRCqiVFecHNwweRA72Y6URQHBee6D15V/hJy8r03mUz8C4rG+o105
-	kJysSMf341ZN0cS1RFmHTjy00DyrKOQUu5pJcpKIWvGz/KoSyGIV/mmvnNlQxadohS3Ym1ZXIrE
-	805m4SSGc9yq7mwv8vSvOTzCA8qqtRTOEkE3UTaVuQcIDjQFWI679Ies9/U9dzckA552MO/LRXh
-	9s/V8RKx13iTAfzKxNsplpRBZ+B3QGJ9RWkMNfjDW7TV/2/CJ9lYGBVVvu67u5jGzlXQX0+wFY5
-	ChKinA0SyKqgiTUVlj4ssFnVny6fXXQ==
-X-Received: by 2002:a05:600c:350e:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bd936bde51mr56210555e9.18.1797438796607;
-        Wed, 16 Dec 2026 08:33:16 -0800 (PST)
+        bh=J4+Kjz4GFH6hSgVKzIICu4dOY+en8lQRBm3YAcp498Y=;
+        b=ISY3BkqQOEAmyHTAYez42h0g8tk3BI9JXACwmtnau1ZMG7E4RJxZ5zbas3gmx2twxF
+         NG5x50LapNRccNooKtfuotMb/7miPX8NhCT7psWjGkg9/W5ox3tbtzVSRfVNGnuzuEtd
+         Vol1X9jY4Du/PwSVJXLHZjkGdLND6tOv07zEY8EUduImI7jNhI3Vc0rR1tjULs4X9cs/
+         tgFrBAD6IXzaCpHnIlj8tWWpLsnO2E3GYMumL3p+RkwEmVGMEnwfLzMQttQC0/9Cu0fI
+         uFIH2s/JrUYghDCxftx54SiGE/giRttaZhKv0fQjUAmcNPe7HaHloXNfKQbHRE/nUC4s
+         jOqg==
+X-Forwarded-Encrypted: i=1; AL+hErFzZknJxSQg555zQtJVQTIAxcyJyUEp3WA56lhQbbFXv4yZQFYIJofp0YmNfFKBZdqI9Kkyqihgqg0+@vger.kernel.org
+X-Gm-Message-State: AB4q+uEl/Z232Y8Bxi6H5vDptFDp8NYAazTAeBN9y0GEstcleX45Zp+t
+	hR29RNF7AExPFq5NrBaXiv9rrSMVLbIEFxkKdbocr/8rwizREIu0BIdxEYYD+qKuMYE=
+X-Gm-Gg: AZFdTZcPOBIqm1QkTwhlOSO5VfXBd3XuqiVz/+vxggSRraLDK+P/mxDVV/OhPK1xRNT
+	yQ9R40fqivxov2nrH9xtkcm+ztfFgYa5YHXHdOLdjG5H+Xw/7pPfp0NT9QOClRTiAM+cAQe3xIi
+	g5E/5gqNWmMW396VRTjL90PIeVeBq887koISqSquoHfclJZKw0EJ8msSpW0fnYH1UAIruIre9m0
+	eVWwJHs8ACQYtlC1+HowhabzimVibwu/F/Os74TCEj0dZVR+NobjT6LagLkpxSbeGqIuKk43j+G
+	/VVjYV4n+C9WuxU0NqvGEc7hT3UuglFx+ehANRUw5fWgn/gWjA0OPvEFe2eeAron0A8X6Biah0G
+	jjtwFeOZxm58dGpCWOcVbhAlFzir0CaeKkW1Us8tdo9IKbbyAhtpqLVu9RfKDqqevVKtvq+kq9C
+	kvsa91pFKnmGvAf+ig1CJlUIAn23fTuvZIfLcMUqt10Zn12enIS8MxElLG37LW2w3EDTT1wdE8L
+	gX4hdrpBdUz/bA628EDpyYe1B4fv4B3qL3Nyyji0lkFHTwcCspsIvNcoQZAlo2GkcjqiD7YH4S6
+	RLGAxm1T3nQgp27US3zV4uUYhPMMIopHH82q43LmaZ1OO6+T8CmlGykokTAZsyqKmqokA72yOIc
+	U2zUR053mfI+5IqVGSv2lkgqSPg9psM/qtn6ZCECE3i8kPU2mpa+5
+X-Received: by 2002:a05:6000:2f8a:b0:4e9:c152:4235 with SMTP id ffacd0b85a97d-4ea5ccbefe6mr6275437f8f.54.1797438808023;
+        Wed, 16 Dec 2026 08:33:28 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:77a8:e8de:7c85:22dd? ([2a01:e0a:106d:1080:77a8:e8de:7c85:22dd])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm119731915e9.9.2026.12.16.08.33.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm6991352f8f.10.2026.12.16.08.33.27
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 08:33:16 -0800 (PST)
-Message-ID: <d3e6a01f-87f3-40d1-8112-a6c8e20f5ffe@linaro.org>
-Date: Wed, 16 Dec 2026 17:33:15 +0100
+        Wed, 16 Dec 2026 08:33:27 -0800 (PST)
+Message-ID: <9e14e6cc-3a85-4fe2-9ae0-2240068cbf8b@linaro.org>
+Date: Wed, 16 Dec 2026 17:33:26 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 2/3] soc: amlogic: clk-measure: enable the bus clock
+Subject: Re: [PATCH 3/3] arm64: dts: amlogic: t7: add the clock measurer bus
+ clock
 To: Lucas Tanure <tanure@linux.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>
@@ -105,7 +106,7 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-amlogic@lists.infradead.org
 References: <20261216161258.1715473-1-tanure@linux.com>
- <20261216161258.1715473-3-tanure@linux.com>
+ <20261216161258.1715473-4-tanure@linux.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -132,53 +133,33 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261216161258.1715473-3-tanure@linux.com>
+In-Reply-To: <20261216161258.1715473-4-tanure@linux.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/16/26 17:12, Lucas Tanure wrote:
-> On the T7, nothing enables the clock measurer bus clock, so it is
-> turned off at the end of boot as an unused clock. After that, every
-> clock in debugfs reads 0 Hz. Enable the clock when the device tree
-> gives one.
+> The clock measurer node has no clock, so its bus clock gate is turned
+> off at the end of boot. After that, every clock in
+> /sys/kernel/debug/meson-clk-msr reads 0 Hz.
 > 
+> Fixes: d0a92020bb87 ("arm64: dts: amlogic: t7: Add clk measure support")
 > Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->   drivers/soc/amlogic/meson-clk-measure.c | 7 +++++++
->   1 file changed, 7 insertions(+)
+>   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 1 +
+>   1 file changed, 1 insertion(+)
 > 
-> diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
-> index 645da75f3675..78d73006564b 100644
-> --- a/drivers/soc/amlogic/meson-clk-measure.c
-> +++ b/drivers/soc/amlogic/meson-clk-measure.c
-> @@ -7,6 +7,7 @@
->   #include <linux/of_address.h>
->   #include <linux/platform_device.h>
->   #include <linux/bitfield.h>
-> +#include <linux/clk.h>
->   #include <linux/err.h>
->   #include <linux/seq_file.h>
->   #include <linux/debugfs.h>
-> @@ -2000,6 +2001,7 @@ static int meson_msr_probe(struct platform_device *pdev)
->   	struct dentry *root, *clks;
->   	struct resource *res;
->   	void __iomem *base;
-> +	struct clk *clk;
->   	int i;
+> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> index aacdd0db1ca2..a44fdab1cd97 100644
+> --- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
+> @@ -738,6 +738,7 @@ pwm_ao_gh: pwm@32000 {
+>   			clock-measurer@48000 {
+>   				compatible = "amlogic,t7-clk-measure";
+>   				reg = <0x0 0x48000 0x0 0x1c>;
+> +				clocks = <&clkc_periphs CLKID_SYS_MSR_CLK>;
+>   			};
 >   
->   	priv = devm_kzalloc_obj(&pdev->dev, struct meson_msr);
-> @@ -2026,6 +2028,11 @@ static int meson_msr_probe(struct platform_device *pdev)
->   	if (IS_ERR(base))
->   		return PTR_ERR(base);
->   
-> +	clk = devm_clk_get_optional_enabled(&pdev->dev, NULL);
-> +	if (IS_ERR(clk))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(clk),
-> +				     "failed to get clock\n");
-> +
->   	meson_clk_msr_regmap_config.max_register = resource_size(res) - 4;
->   	priv->regmap = devm_regmap_init_mmio(&pdev->dev, base,
->   					     &meson_clk_msr_regmap_config);
+>   			pwm_ab: pwm@58000 {
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
