@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440500;
-	b=v7yRLgwKUypyDhkf48hHsjMgWP5RnZdzclZT7+698Qh7EF/AubuCYwFoUJMk7WzKZT+B
-	 ytdmCl8ag35YUH94Bfty0/fOIML2u9EyYFNEqTjDfDo75rTB92q7wtp+Sv/da3nmV5Un2
-	 sTZRiJn3HxS40xf9SzLMP3iluHcCbaTjLyHCpLLBZGJTdhD4WM/Y1Yky4/ty9YoU8MBwc
-	 gFGGWnSquaN/Rx25Jgr4GfJudZeQ17xG/Z9oQME2pzzEQgWRbWNO4nLzJGQ+19zYup5gx
-	 O1szHCcovK0kQ57HFYcQ3KJpuGrvmJV1ZnQuDX2k+wzqqTUg/S2isCD7d0F0H/vwm3w==
+	t=1797440533;
+	b=0nbaulMQ7bX0Nojbmtu200MiNv7Lg22enLf4OwWLgzIyESo0f4Wc1JMq3tTey0Jf4C5M
+	 Xnj/Y20K6FKk5V8rgB685G1JtJCIX65gAao2xP8rEHv2tK5WT7CUzEDk2LTA27pZgOQ29
+	 FuRmX6QmxEqZ0Ebu3anyuQuIUD+XZ6EAAaNBk8GPSr6s8UQnDPBCMIu0oSrLWCEH0BaFo
+	 vemNhvr4qrMFZTx1UBI1qCI/Wk9El+trnCC5N+/qJ3HrIIXWa2btzb2XuQndZTBQz3rcN
+	 fwmwAsTv96EG6nh3idqTOy8sc0UHpx7F0DpHEfE1/TC3nxQY88kNAHyyV6k9je1phMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440500;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
-	b=JxVWuE8lKMUfng5fDX3Dxb2g2pfK3ZAArzOkcC5Wj099fq8m7sR6aZ157LxBwPtiF/DG
-	 i9nCIL83qhfXe6iv/RD6ffi1OIwh1Iin4UVQtI4ffpVI23F/mAxgaGyp3IcGdQtgusfLO
-	 PZrF+MNbTbp0ZTsPTgzUYLzZfnP6CFD23xJ+SiGBFNBWvxOMoPm4fmF8RqYleZvIJpKKh
-	 i21KS8vX7rJeBPeBa3xYpO9bOi3+1s+Le1+Sihi7GRNlQUVd0XkA2nm1kr+jsY0cwBReP
-	 dRx8dzbxmTmYuTXSTylN7WSnIBsadNVZ1Kcu+f0Qy9SXIWP4ZSDfneaw+l1ZoA2SDKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440533;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=dna2jSvG7UsyVRAmu6caaB0n+pjF4xnlLe3LSZRUubc=;
+	b=MODfW2y4Hh6tPcuMo9XCx8TVW5h2nbX6CklelJlG7WAHGHkAnYiadxmQ+tbI6QlNumB7
+	 i/odny0LgmBzkQqajnFeHnSBqwNHnXn5rAGfqE0LnmYMZUQcvJrT8Ymg31SYbZnWwh0wx
+	 cN4L8cXD9QRY/q7w6ipoFKpATSjOWBMaDDgJEnIR/lViWOdcanB/Nhee2MU5FGUha4CyV
+	 N0YP2if1u7f4I3H0MChbBJKgwiuBR9180GJw3oVeYJZp04mfER6a/5DT1rexbWQJ5oYkk
+	 2GrnBDaEmK9+UNBCMqJqyXXBk3PNpm6hQlZF7FUDjlXxxMJqEAOpefnnvrV++mXEtvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZvl1z8k;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeDv6yhY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59B4606A32C
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59B4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71658606A31D;
+	Wed, 16 Dec 2026 17:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JZvl1z8k
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so950230a12.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:01:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440499; x=1798045299; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
-        b=JZvl1z8kW2V2bOD4se95DIgiX7PtCEaE2ShKg/PNFQY7EzKCavvtvrRolwE6uqEDIs
-         3ekD0ono+4sS6TdHvca3jj7ztHb31puWFM5xrc75Vz3kcQQtjysmhvjn5JDFUBlhcaTL
-         XIc8yY7PBLBJSxv1hYPybNNDlDlT5QY3LOLF61HoV6ey2EWC/YPZ6aLnLVQuLqIwWkQ4
-         8/FiE1ozbvRMkdnW0YR/743amhe0P1hD/Sl74pQFo/Wu+L7QRgGWQifpvSt0yKTIMggU
-         ZDyf8uTIKQvHwpxkalqd1iLleH3W+8GHzxhLnPGg+oN5tTf4uu300yLvljo43cagMdOW
-         xKSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440499; x=1798045299;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TeZAIAo3nx1oOLfDmyEhpvVVddDhP53lljBbPUBqtgc=;
-        b=rOm6aL493CNDOWtmrT/ufNja864VF7oTdWGx+T8zuOnG3mZpwdzkIGQ/c7RjIR4OvW
-         AJ9X2QUhevYKiHIy8d/6fwo0M1X3eDc5ATPJgcH7POJBv5z9B1O4agrv3Ws6LsExdKVz
-         KKjJ86JaM1/1apZXjMqd/0E2jVNrH03gOoKl9YxZHU5oGIKiglJE9QbyLXLUQFElFtr2
-         d8+N7yqiVzMvjwrX7H4rIrLx+dks8wxUa0Zve07rtnk43WkZhwmPupyXXewKa9GovEQH
-         Sr0liC1zkTVLHAm2btmjncZl4/uZG8TH8HXlAF2jj4wvGApeTBOvhTBrCcXE3t3bZ4cq
-         jCUw==
-X-Forwarded-Encrypted: i=1; AL+hErH5Hpc2TxFCc4/c3o0asrMLXGOpxxoAKFPBueDrLVKMM9e3OUrN89Hfc/NRWNL3lQh51vExbl2jcxB/@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqkIIeJhpecQRVph41xHJekJvGsMhzZccWkFSzVhoxHJo+hnA1
-	hGi9Dtzd5UtSJq/B9NYAF1M42+foHEuVwT12Pu3HZMORZEoORBR2ql1KC35AdrgR
-X-Gm-Gg: AZFdTZcBiQHh4uiwhKPDfzIgBmGDt9qHGUSf6jsT3K4jl35petbVLunUa9+aFFu48w9
-	m0RMR/Ra9weKcE+Bqjr3grf8sOnHk6D7eIvPxa2lSjwRwEshAadxNNY4jsofNOKRk1kwg/zjlox
-	GmFvAgQfgSxSuV6Ldn69ITmTO2W5HEYN+IP8bHMt7R2INEbraMxD8BIVHlTXOU5DBI5HJVbieKe
-	5ErrWDArD7APdofsPfh2Vdmx2S9wu4md2U2MtKRMkKXh03wCCxUDGwOFOgvY1qk1NThTsbCCJcE
-	5em/iHJsH/QZghrtW8mKoVwA8iXVKvkmvGkxKQArnldAIStF+v4pbCH9HnMUfcnIG+/ze12biwe
-	RX2aMw7fQH+f+pOPovpkLZizYLnGd4FHFRjosO/XHHW6oNjy4W+Y5PTbvzePOGa1Ag0qvoaBJJO
-	1jThRByPXxDpjV0ACDCWP/KieFj+2Mk5qJATEhaRck5iGsfJcwCeBw6/XRL5cPPcs/+qBVHW3dE
-	LWtWW+PdPSo8J0/nQoUf7ZSatcILMR+C/puQnvZfv8laggcPyuBe/SYpRT0WhCKqCgB8OetWT8o
-	GiQTtN2aH3LSHP7adEJ9TzjPWX+n86a2gOrzUDRXFdG4FY4=
-X-Received: by 2002:a17:90b:2252:b0:3b0:d35d:bb86 with SMTP id 98e67ed59e1d1-3b94c958c4cmr2430184a91.15.1797440497489;
-        Wed, 16 Dec 2026 09:01:37 -0800 (PST)
-Received: from duge-G3-3500 ([138.199.21.229])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm11263364a91.14.2026.12.16.09.01.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:01:37 -0800 (PST)
-Date: Thu, 17 Dec 2026 01:01:17 +0800
-From: Jiayu Du <duge1256@gmail.com>
-To: Iker Pedrosa <ipedrosa@redhat.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, me@ziyao.cc, 
-	linux-riscv@lists.infradead.org, robh@kernel.org, alex@ghiti.fr, lukasz.luba@arm.com, 
-	dlan@kernel.org, rui.zhang@intel.com, devicetree@vger.kernel.org, 
-	conor+dt@kernel.org, aou@eecs.berkeley.edu, srini@kernel.org, 
-	linux-pm@vger.kernel.org, spacemit@lists.linux.dev, krzk+dt@kernel.org, 
-	linux-kernel@vger.kernel.org, shuwei.wu@mailbox.org, palmer@dabbelt.com, 
-	troy.mitchell@linux.spacemit.com, p.zabel@pengutronix.de, pjw@kernel.org, aurelien@aurel32.net
-Subject: Re: [RFC PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3
- temperature sensor
-Message-ID: <7ingpfz6ervv3feiyuegkvnnsshkc6ralcmsnhll26nxgxvutn@cjirstucn4re>
-References: <20261204142313.137015-1-duge1256@gmail.com>
- <20261204142313.137015-2-duge1256@gmail.com>
- <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeDv6yhY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169061F01562;
+	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440533;
+	bh=dna2jSvG7UsyVRAmu6caaB0n+pjF4xnlLe3LSZRUubc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OeDv6yhY/ZSJZsabbN+J7YwMPksuL7eRyj68pMWlTbIek4eo2Kz1BJTzAbZ6jgrRE
+	 Z08v0WDl+ipEj4g9sLTc2Fw6VvL94FB/KtQVpDkCh5pWMc4vwupACXoEq6j3fsbgGe
+	 BM1h4fBH87S7/EOl0eDEQwhXC54n7Hxytl4Qt/ZWXGPD90QuHAmN03Ab0dGQtwgY91
+	 kpBTT/ga+LSsBfsbjEEpcwsU8xUX9lX8rrgWZaKXI9k9vqBZuoYoX+L3y5kyghJoag
+	 SjZsUB6JlFfCiJpUC3Xdf+U1Jm9N98XbrZ/3efymUCPcuI0DJhuuSOgvlGWfNPKARP
+	 jepnaYTTt3pBw==
+Subject: Re: [PATCH net-next 1/2] dt-bindings: net: airoha,en8811h: add
+ AN8811HB and airoha,surge-5r
+From: netdev-bot+sashiko@kernel.org
+To: weiting.lee@airoha.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, kuba@kernel.org,
+ edumazet@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bjorn@mork.no, ericwouds@gmail.com, frank-w@public-files.de,
+ joseph.lin@airoha.com, wenshin.chung@airoha.com, lucien.jheng@airoha.com,
+ albert-al.lee@airoha.com
+Date: Wed, 16 Dec 2026 17:02:11 +0000
+Message-ID: <179744053160.3136.16064484241230019335@kernel.org>
+In-Reply-To: <20261214015912.4000720-2-weiting.lee@airoha.com>
+References: <20261214015912.4000720-2-weiting.lee@airoha.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,50 +67,163 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <03623d72-1f56-4d32-b97b-23d0c8d2e2a5@redhat.com>
 
-Hi Iker,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On Sun, Dec 13, 2026 at 06:50:08PM +0100, Iker Pedrosa wrote:
-> On 4/12/26 15:23, Jiayu Du wrote:
-> > +required:
-> > +  - compatible
-> > +  - reg
-> > +  - clocks
-> > +  - clock-names
-> > +  - interrupts
-> > +  - resets
-> > +  - nvmem-cells
-> > +  - nvmem-cell-names
-> > +  - "#thermal-sensor-cells"
-> 
-> There is a bit of a mismatch across the series regarding interrupt
-> handling: the binding marks "interrupts" as required and the dtsi wires
-> up IRQ 61, yet the driver never requests an IRQ and the Kconfig help
-> text explicitly notes that threshold interrupts are not supported.
-> 
-> Could you clarify the intended approach here? If hardware threshold
-> interrupts are only planned for the future (or not going to be used),
-> "interrupts" should probably be dropped from the required list or left
-> as an optional property if the hardware line is genuinely present and
-> you want to describe the hardware completely in the DT.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-This series uses polling only, so the driver doesn't request an IRQ.
-The DT binding guidelines recommend describing the interrupt even
-in that case [1].
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Since TSEN is wired to APLIC input 61 on K3 [2], I'd prefer to keep
-"interrupts" required for this compatible.
+- [Medium] The new AN8811HB compatible (ethernet-phy-idc0ff.04a0) does
+  not limit `reg` to the range the hardware supports, and the new…
+- [Low] The new `airoha,surge-5r` property reads as a software mode
+  switch, not a description of board hardware.
+- [Low] The new AN8811HB compatible picks up the deprecated
+  `airoha,pnswap-rx` and `airoha,pnswap-tx` properties, but the AN8811HB…
 
-[1] https://docs.kernel.org/devicetree/bindings/writing-bindings.html#overall-design
-[2] https://github.com/spacemit-com/docs-chip/blob/3ea42a6af47f2595428e2870122829dc5e8fc856/en/key_stone/k3/k3_docs/k3_usermanual/07_interrupts.md#L82
+--
 
-Best regards,
-Jiayu Du
+dt-bindings: net: airoha,en8811h: add AN8811HB and airoha,surge-5r
 
-> 
-> -- 
-> Best regards,
-> Iker Pedrosa
+This adds the AN8811HB PHY ID (ethernet-phy-idc0ff.04a0) as a compatible
+to the airoha,en8811h binding. It also documents a new boolean property,
+airoha,surge-5r, which enables the 5R surge protection mode. The property
+is allowed only for AN8811HB.
+
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> index 0de6e9284fbc4..e5ecca0a8e6e3 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en8811h.yaml
+> @@ -17,11 +17,21 @@ description:
+>  allOf:
+>    - $ref: ethernet-phy.yaml#
+>    - $ref: /schemas/phy/phy-common-props.yaml#
+> +  - if:
+> +      not:
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              const: ethernet-phy-idc0ff.04a0
+> +    then:
+> +      properties:
+> +        airoha,surge-5r: false
+
+[Severity: Low]
+Should the binding also forbid airoha,pnswap-rx and airoha,pnswap-tx for
+ethernet-phy-idc0ff.04a0?
+
+The new compatible can still use those deprecated properties. However,
+only en8811h_config_serdes_polarity() reads them, as a fallback default:
+
+	default_pol = PHY_POL_NORMAL;
+	if (device_property_read_bool(dev, "airoha,pnswap-rx"))
+		default_pol = PHY_POL_INVERT;
+
+an8811hb_config_serdes_polarity() only calls
+phy_get_manual_rx_polarity() and phy_get_manual_tx_polarity(). It has no
+legacy fallback.
+
+An AN8811HB node with airoha,pnswap-rx or airoha,pnswap-tx therefore
+passes schema validation. At most it gets a deprecation warning. The
+SerDes polarity is left unchanged and no error is reported.
+
+The new compatible has no legacy device trees to support. Could a
+separate conditional set airoha,pnswap-rx: false and
+airoha,pnswap-tx: false when the compatible is ethernet-phy-idc0ff.04a0?
+
+[ ... ]
+
+> @@ -44,6 +54,11 @@ properties:
+>        Documentation/devicetree/bindings/phy/phy-common-props.yaml
+>      deprecated: true
+>  
+> +  airoha,surge-5r:
+> +    type: boolean
+> +    description:
+> +      Enable the 5R surge protection mode of the AN8811HB PHY.
+> +
+
+[Severity: Low]
+This isn't a bug, but the description reads like a software mode switch
+rather than a description of the board hardware. What board-level
+condition makes this property correct, and when would a board leave it
+off?
+
+Documentation/devicetree/bindings/writing-bindings.rst says: "Bindings
+should be based on what the hardware has, not what an OS and driver
+currently support."
+
+The later driver patch in this series ("net: phy: air_en8811h: add surge
+protection 5R option for AN8811HB") sets AIR_PHY_CONTROL_SURGE_5R
+whenever the property is present. Perhaps "5R" refers to something like
+the MDI series-resistor population. If so, could the description say
+that, so board authors know when to set it?
+
+Separately, the allOf conditional above forbids this property for
+ethernet-phy-id03a2.a411 without saying why. Does the EN8811H silicon
+lack this mode?
+
+>  required:
+>    - reg
+>  
+> @@ -62,4 +77,9 @@ examples:
+>              reg = <1>;
+>              rx-polarity = <PHY_POL_INVERT>;
+>          };
+> +        ethernet-phy@2 {
+> +            compatible = "ethernet-phy-idc0ff.04a0";
+> +            reg = <2>;
+
+[Severity: Medium]
+Is reg = <2> a valid address for an AN8811HB? The comment in
+an8811hb_probe() in drivers/net/phy/air_en8811h.c says the strapping
+only allows 8-15:
+
+	/*
+	 * The AN8811HB PHY address is restricted to 8-15 (decimal),
+	 * depending on the board hardware strapping.
+	 * This means the PBUS address is only in the range 16-21 (decimal),
+	 * so we do not need to handle the case
+	 * where the PBUS address exceeds 31 (decimal).
+	 */
+	mdiodev = mdio_device_create(phydev->mdio.bus,
+				     phydev->mdio.addr + EN8811H_PBUS_ADDR_OFFS);
+
+The binding has no reg constraint for ethernet-phy-idc0ff.04a0, so only
+the 0-31 range from ethernet-phy.yaml applies. A reg value of 24-31
+passes dt_binding_check.
+
+The compatible carries an explicit PHY ID, so
+fwnode_mdiobus_register_phy() creates the phy_device without reading
+the ID from the hardware, and the AN8811HB driver binds. With reg >= 24,
+the call chain is:
+
+an8811hb_probe()
+  mdio_device_create(bus, addr + 8)    /* 32..39 */
+  mdio_device_register()
+    mdiobus_register_device()
+      mdiodev->bus->mdio_map[mdiodev->addr] = mdiodev;
+
+mdio_map[] has PHY_MAX_ADDR (32) entries. Wouldn't this write past the
+end of mdio_map[] into the following struct mii_bus fields, such as
+phy_mask, phy_ignore_ta_mask and irq[]?
+
+Could the AN8811HB compatible get a reg constraint of minimum: 8 and
+maximum: 15, with the example using an address in that range? Another
+option is for the driver to check the computed PBUS address against
+PHY_MAX_ADDR.
+
+The driver comment's arithmetic also looks off: 8-15 plus an offset of
+8 gives 16-23, not 16-21.
+
+> +            airoha,surge-5r;
+> +        };
+>      };
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214015912.4000720-1-weiting.lee%40airoha.com
