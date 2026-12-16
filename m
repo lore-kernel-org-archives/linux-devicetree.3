@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797436967;
-	b=V9IBdMJjfWZ9SACJyGaxr6NjXXh1zyupa+TTfs3GDNj3o/8DQlrELpPN7hDiZ6ue/gDP
-	 RSHvcxY3bswsxNnMqQhd2/jzpd/KIZsXxuRSdlKvUqMLDdVFJI/jsc8WjuSoTlhWLYhhg
-	 1WhwqivZq2jwdDc6HVv3W3Og6qhJ7zIxEiv6BRCVGoV3wds89exrnjLB3AO9rF26s8xvE
-	 wRs9AyMB174EIlEP7xcWK3u/MSfa86uWW8kvgeCOaDmGoiSlY7pwGTs/jcwVig6nGnikF
-	 H31VyblAgGfplX8S8BTVRFFdPR8j4vu6i5FSLoDCqiJ92LmN1NNPWenRso+NyZcUXnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436967;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
-	b=e8Lyf8w2uWgh3y1a1iLKLGMS/f/thKJR321lFTx7zojPIkSRObnmHqYRqPDQ3rV1qaAl
-	 QUXhKVTjvspX3gSN1rrUX3EA2lkSCQhqAe/tIfhI7mTGjnbnx2LSJ7obVRDWke/ckRj2Y
-	 Yo1fXOXWaZhMv82P8K+kREEe4mnG5Y3NpGK5n6JGGyUMOhP+UVvzDpe9mWeK7r4Zf3POE
-	 7ZTLJOWbsVDquHq7FMwC8TfVtKMzVFzNmbiCt3ZCpHcXWnVP0/UyDlwtbzXJK+t169ebo
-	 4Rhyp0OXcB7s4DdzGWqvLZijjyNika+1f8tVexSkCuj48djFVuAXwkdTydZ133UJGtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9izgDKv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29BC606A6B0;
-	Wed, 16 Dec 2026 16:02:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9izgDKv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797436967;
-	b=u5dD+ZUoy4rSQ4046iRlUDjynuDHmShzsPAwk0HicnTSvAHUPksmdN0LPI3Pj8u4Iqxe
-	 W3hOiWfQk5kIjcraOHjNmuSs00S+EK2p6uDYVubWSKOL2NYdwrFqWyprPEiGtjnqV02CE
-	 Mn79v5IgOMoLjv0sHk2Q6eijFGb7Qk2zAs6p7bzC3rNWWgsqEyjc57bLIYsXNHuDDZNjM
-	 gRGW1bRxBWjgT+k/76ZdIuANBLZqBMSWErhoHNNOzTSP0jT1trOqerzuhqNxsOKas/5YH
-	 MOIwGdvmZV3BYCnFck9bY6wQgt/8KlZ1HFUxzd32eUcAprI29P4oXugJqOszSnM6LPQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797436967;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
-	b=ycMoYnXkJlJQF1wz9+M1kXMk3WcwxhqkvmJRJJD12JbtKlNHFYSqUYtusEPzStyhMz6l
-	 JjU+S9QJV65RfD6vUxgI1SDZQ3jGIFqQEHHGdcK8fsb682y/H12XxRHBsbuLgigjnEKZs
-	 CD/EbqvRqcolW918hsx7oo/go1pqRagR6Adc0xuFXwJJpWmQgfz/NjRy0YgWuBwAyHahS
-	 KcnA0oSadtwDDz6sxITYTXzgeZ/uEI9BEfYFF7SnCrAjPSuVBvv4cCaP/+NEzMaR768ca
-	 uRRxAyFzAkfLs5OVllrmeczglPV/+wiICYVC6leEBHMmIGPRAS+vpCTp6gkofLx/SbQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797436991;
+	b=iRLBwVTfyjvoUxbsei5QE6g7wXYaPpQ72MK3LFY34x49MUe8wSyDQ8YY8p1TyR7JIvv4
+	 FaXDfU+e1M+NP7xKmpNYrOzH2I9Js21ps4t2+hRnO4aP9a45EK0VSmLGhH2JxIj4Rh/jo
+	 g1M6y2vES9a77TTpRa25mSsY9GjWiqCaepWLUirxT5/WrB4A6HvTX6eO4DAGfNL3HB3RP
+	 YGAGBHCXWGnutOV0LQZ7Bof/RGZkJXl6CbS5sDYjwFHdjA1PrMYysnt71GecG1x9kkyMB
+	 Gi8cDLy66dvp3l6wAzHCYrW+cAV2RQQaE5Kx4/1fYf5w8US7BkPtVycrPScALVHmetA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:Message-ID:To:CC:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BuP/ItuVB4SpVgfYxlCA9YsExlicFdhMrEwOpknvQ28=;
+	b=Dnjb5YkPKC8pvwjoi3CcvvJjwqNSgfIkl7PI4YwXP1aAkyUvooVZRoE85RvzGn+zgcir
+	 PFa+ZnWg7xENqSwEQlk02r8lDdCzMnArwk64/FBsNGsDnSJbQl6xYq2t/FwvyvilToUSk
+	 nnYRGpaei7GG05NypXNGjA8uWu8p04PiV+r1PURree7FECW4NteK7NIras9mbBZBDj3UE
+	 16LHkQtbPCnHUWM1yJ/488RvGl1PSCQFVUCHVfFpR44FOXsWYIgau2KQ5/K4yWEgy3hcf
+	 K9sg/uFukYzy6EXYr5EYmBrAREJqjbU4mhIWpiN1kGO2O6YYqsVRm8NKIDcHAgFTDXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2s9y8XU;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 907601F01577;
-	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436967;
-	bh=TzVbJLUAe0MpZmqabB4TF0c4NscIXXM7cLJGc1JQge4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C9izgDKvdTm1w1KRhP8WGJQcYE3S+bh0poW1703h735H3IqFClwyu7GOP8XyyhCGe
-	 S+O2wXYK3vlWziQJx2fjm8WUjN6wEPf7bmBpxadmH7kukGaPW38argPNJN6jQr6n52
-	 SNqyEYB/je3A37eQT9imnxTvvmPnJKJ7y9mrtLF0kLVgsXfDqYw7CkP540ME5jvE8s
-	 bXXskyQSFtYCUONRSdmm8/5S3iN6B9UDGNMzkTbV7HEkOoH2orR0/KlrVTojreFUUg
-	 cb0/gHlfWJT+6Zo0+b9P5s1abq6gZMyF9F+iIS551NwkjAim/0qDqtmh9m4zQNRKw0
-	 Z5yMzPn25sfwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20DBA547ED;
-	Wed, 16 Dec 2026 16:02:46 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Wed, 16 Dec 2026 21:32:52 +0530
-Subject: [PATCH v2 12/14] ASoC: codecs: tfa9865: Get the chip data from the
- match table
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28080606A33C
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28080606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a2s9y8XU
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a79f3793so1903533e87.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797436989; x=1798041789; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
+         :message-id:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BuP/ItuVB4SpVgfYxlCA9YsExlicFdhMrEwOpknvQ28=;
+        b=a2s9y8XU6FxZSCJmRqoM2oGJmdBuV1Tu8BrR7b/zAJ7rFIarBVjdZH4U+sWgrq1BZW
+         HSEqisMrZkYGtxuyp11S6okBSVJso6uKF0HffkbYhmnlQErthBFeLWQY0bzT8vVTMLvj
+         /wBzX1DiI31VN+8RIo0btZhPDBWIS0ezENQdkziXG7c9uryAEGhonicSjI9zpwjxZmcH
+         Fm/Ry4tRKiQzY8NRmdSdno2W4uA4LfptBnJyH7NKOf4gueAHnpiDtL6V9ZNTcoVF8OuW
+         hl80BVqs6vGPsYzolJDDQL5YhMUMwMyRibfXlRsoWMW6g3MZFNngASTJT58EoUEqsjWJ
+         Vnpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436989; x=1798041789;
+        h=content-transfer-encoding:content-type:mime-version:subject:cc:to
+         :message-id:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BuP/ItuVB4SpVgfYxlCA9YsExlicFdhMrEwOpknvQ28=;
+        b=rZO3OCnjnBVOsI4YYkoNmx06JKUo6G8RuJt1NtT0Vh+YNv4y1oX6wKDovBJP8I7Hew
+         gPBOpDgX+H9zrS0LJr4YehmPUDv35pNvAdOU7XNg8eVr17i5LYO546RLJMjKNbT4friW
+         SyY5CaKUexKuTGbnaSInDEtmMadLUfuU8r5xsu2cy+DWbPpPL+S5jSckfRuWOj/Cub+7
+         MhCXgHShzjl+s9+8JYV8pC6d03kXfdnXMt/6MwsW/gbGM/BtZM/DNedoR7K3FPwdy2bh
+         FoygKmvYFDOKaAUtYU3xWQu55dgDdGKqNn8RbwtcU1Z03fkHscsaQJHeIl/N4LVsEvtQ
+         wNZg==
+X-Forwarded-Encrypted: i=1; AL+hErHmRWk+av1lTVHDRlgYKJ5799GzALE6/rYzBonhHhuarGwLv+yhKxbWHuPV+tQXIIZSbk6rrzG9y3FF@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXb4GzkLxLROjLCG9lepAwhJj54HhIhnMP0G4xgesCMvlRlNNR
+	CwhfCs/25SJi9hGl2kuaLNul0Vh629/o1Cuu1EgR87t9+j6ngjbbKSdX
+X-Gm-Gg: AZFdTZclJ44P7g53r/RwBmXkPvWLbmHE/gQnxoYXfGtKwCUaYePhN/k4WAfgkHU1KYq
+	V+VzRefWL1NMxBHr0wfDMh1m2NuTKeg+x+AWkHuml7ZpQtjo0QSdQ+NLhMORyA83lox9IXvmiN4
+	v3NXeEwqIFGe+xhtnimFB3owj1FqBKT+3zSaDUt7EY2665gVpThtPlRrw1r254XfSWQFxMU0w/W
+	Ctt5RD8FrPd+sNOcXSZPvQ/auIRF6DQLpIGolfhSJRaBKYVcxGmaSmHC2pB9DNkPcVfUwW/NAh8
+	uQ3h+kFsyydbmI0F9+o2TDRqpnKnkoA7XPeAx7Y9QEMcZgYAQF0/FdDlvTHQXDRshu6mzi1vGh1
+	UUQBn6HxBPtOh701JXPSCAqIDXX39Pml9NRfKzSpfFc48nWgNIFV4DUad4k3q6mrie4F7/g8anj
+	peDXZeo9al/QPB0WHBOFzHHF/trUYxznwJr74bZwSGaNBGUcS3t353+ngbu/KUAhIIRa7fEUz4Q
+	tJSrGXTLefB1r3tNFFpmJn/4M+IyJuabWfolDhNxnuRjQXHKCDMni9+V26hknrDhV9gHjcDM/Is
+	YK9lOu1oy3x6w+HT8ZwAzQ3AAEJDMJsvVqIBoLQj4VU6BWEQquKbAigL5A==
+X-Received: by 2002:a05:6512:6485:b0:5c1:445e:280a with SMTP id 2adb3069b0e04-5c54bde0a34mr894694e87.14.1797436988893;
+        Wed, 16 Dec 2026 08:03:08 -0800 (PST)
+Received: from ACME.lan ([178.184.250.4])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5404005b0sm1295932e87.35.2026.12.16.08.03.06
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:03:08 -0800 (PST)
+Date: Wed, 16 Dec 2026 23:41:04 +0800
+From: Nikolay Vostrikov <anergo@gmail.com>
+Message-ID: <162956978.20261216234104@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+CC: Alexey Charkov <alchark@flipper.net>, Jonas Karlman <jonas@kwiboo.se>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2] arm64: dts: rockchip: Fix USB Type-A wiring on NanoPi NEO3 Plus
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,168 +97,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-aries-audio-v2-12-1bfa21fab238@yahoo.com>
-References: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
-In-Reply-To: <20261216-aries-audio-v2-0-1bfa21fab238@yahoo.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797436961; l=4397;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=yXn9vQsQ5KSpyHI5sUplYCzsv1of6BdUCCiIXDZZEKQ=;
- b=UKsFgBQOrpyhfN1PhyrQUcpZwkrdhZNeHjUBUGxM3H+L9tyVJqUhAeRoU1r9E/+VTOOZzMpXO
- clgIOmDS4xrBLwb7E8d7BeJuNGxjLxmAITAUKSqGNb2FhgvHN3pLdHY
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+The NanoPi NEO3 Plus routes the USB 2.0 data lines of its USB1
+Type-A connector to the OTG port of the USB2 PHY used by DWC3.
+R3922 pulls the ID pin low for host operation.
 
-Move the identification and initialization of the TFA9865 into a
-callback, and take it, the regmap configuration and the component and
-DAI drivers from the OF match data, to support more chips of the family.
+The USB_HOST_5V switch supplies VBUS on USB1, but the DTS assigns
+it to the separate PHY port used by EHCI and OHCI. As a result,
+VBUS depends on that unrelated port being powered up.
 
-No functional change.
+Describe the connector with usb-a-connector and use vbus-supply
+to let the onboard USB device driver enable USB_HOST_5V. Set DWC3
+to fixed host mode and drop the extcon reference.
 
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Fixes: 6782665f70d6 ("arm64: dts: rockchip: Add FriendlyElec NanoPi NEO3 Plus board")
+Link: https://wiki.friendlyelec.com/wiki/images/a/ae/NanoPi_NEO3_Plus_2601_SCH.pdf#page=15
+Suggested-by: Alexey Charkov <alchark@flipper.net>
+Link: https://lore.kernel.org/r/CAKTNdwHmi=3jKMuZBzWEVKMOvSD=zt_3Lde2OdvgjtSTQ_RdYw@mail.gmail.com
+Signed-off-by: Nikolay Vostrikov <anergo@gmail.com>
 ---
- sound/soc/codecs/tfa9865.c | 75 ++++++++++++++++++++++++++++++++--------------
- 1 file changed, 53 insertions(+), 22 deletions(-)
+In v2, move VBUS control from phy-supply on usb2phy_otg to
+vbus-supply on the Type-A connector, as suggested by Alexey.
+DWC3 stays in host mode without extcon.
 
-diff --git a/sound/soc/codecs/tfa9865.c b/sound/soc/codecs/tfa9865.c
-index ca1a458e6f65..37d51769a9a6 100644
---- a/sound/soc/codecs/tfa9865.c
-+++ b/sound/soc/codecs/tfa9865.c
-@@ -64,6 +64,14 @@ struct tfa9865 {
- 	bool unmuted;
+v1: https://lore.kernel.org/r/6b204aeb.f2bb4143.1bef7e.878e@mx.google.com
+
+This patch is based on the Rockchip v7.5-armsoc/dts64 branch.
+The onboard-usb-dev driver (CONFIG_USB_ONBOARD_DEV) controls VBUS.
+
+I tested v2 on a NanoPi NEO3 Plus (RK3528A, PCB 2601) with Linux
+v7.4-rc7, CONFIG_USB_ONBOARD_DEV=y and the stock USB2 PHY driver.
+I kept the VO bus active with a separate workaround for an early
+boot failure.
+
+With the port empty, usb-a-connector-vbus was the only consumer of
+usb_host_5v. A DN2101 enumerated at 480 Mbit/s and an RTL9201 at
+5000 Mbit/s. I read 64 MiB from the SSD after hotplug and repeated
+the read after both a warm reboot and a cold boot with the SSD
+attached. I did not test the Type-C data path.
+
+The DTB passed dt-validate with the Rockchip board binding from the
+base commit. The existing W=1 warning about /soc in rk3528.dtsi
+is unchanged.
+
+I used OpenAI Codex to help check the schematic, prepare the DTS
+change and commit message, build the test image and review UART logs.
+
+ arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+index 26f7aa4fe1ae..c12758832ede 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3528-nanopi-neo3-plus.dts
+@@ -43,6 +43,12 @@
+ 		regulator-max-microvolt = <5000000>;
+ 		vin-supply = <&vcc5v0_sys>;
+ 	};
++
++	usb-a-connector {
++		compatible = "usb-a-connector";
++		label = "USB 3.0 Type-A";
++		vbus-supply = <&usb_host_5v>;
++	};
  };
  
-+struct tfa9865_data {
-+	const struct regmap_config *regmap_config;
-+	const struct snd_soc_component_driver *component;
-+	struct snd_soc_dai_driver *dai;
-+	/* identifies the chip and brings it to its initial state */
-+	int (*init)(struct tfa9865 *tfa9865, struct device *dev);
-+};
-+
- /*
-  * The amplifier is enabled only while the output path is powered and the
-  * stream is unmuted. Enabling it before the I2S clocks run makes it pop.
-@@ -322,13 +330,53 @@ static int tfa9865_init(struct tfa9865 *tfa9865)
- 	return regmap_set_bits(regmap, TFA9865_SYS_CTRL1, TFA9865_SYS_CTRL1_MANSCONF);
- }
- 
-+static int tfa9865_b0_setup(struct tfa9865 *tfa9865, struct device *dev)
-+{
-+	unsigned int val, devrev;
-+	int ret;
-+
-+	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read revision number\n");
-+
-+	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
-+	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
-+		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
-+
-+	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
-+	if (ret)
-+		return ret;
-+
-+	/* Only the B0 init sequence is known */
-+	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
-+	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
-+		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
-+
-+	ret = tfa9865_init(tfa9865);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to initialize\n");
-+
-+	return 0;
-+}
-+
-+static const struct tfa9865_data tfa9865_data = {
-+	.regmap_config = &tfa9865_regmap,
-+	.component = &tfa9865_component,
-+	.dai = &tfa9865_dai,
-+	.init = tfa9865_b0_setup,
-+};
-+
- static int tfa9865_i2c_probe(struct i2c_client *i2c)
- {
- 	struct device *dev = &i2c->dev;
-+	const struct tfa9865_data *data;
- 	struct tfa9865 *tfa9865;
--	unsigned int val, devrev;
- 	int ret;
- 
-+	data = i2c_get_match_data(i2c);
-+	if (!data)
-+		return -ENODEV;
-+
- 	tfa9865 = devm_kzalloc(dev, sizeof(*tfa9865), GFP_KERNEL);
- 	if (!tfa9865)
- 		return -ENOMEM;
-@@ -353,36 +401,19 @@ static int tfa9865_i2c_probe(struct i2c_client *i2c)
- 		usleep_range(1000, 2000);
- 	}
- 
--	tfa9865->regmap = devm_regmap_init_i2c(i2c, &tfa9865_regmap);
-+	tfa9865->regmap = devm_regmap_init_i2c(i2c, data->regmap_config);
- 	if (IS_ERR(tfa9865->regmap))
- 		return PTR_ERR(tfa9865->regmap);
- 
--	ret = regmap_read(tfa9865->regmap, TFA9865_REVISIONNUMBER, &val);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to read revision number\n");
--
--	if (FIELD_GET(TFA9865_REVISIONNUMBER_FAM, val) != TFA9865_FAMILY ||
--	    FIELD_GET(TFA9865_REVISIONNUMBER_REV, val) != TFA9865_REVISION)
--		return dev_err_probe(dev, -ENODEV, "unknown revision number %#x\n", val);
--
--	ret = regmap_read(tfa9865->regmap, TFA9865_DEVICE_INFO, &val);
-+	ret = data->init(tfa9865, dev);
- 	if (ret)
- 		return ret;
- 
--	/* Only the B0 init sequence is known */
--	devrev = FIELD_GET(TFA9865_DEVICE_INFO_DEVREV, val);
--	if (((devrev >> 2) & 0x3) != 1 || (devrev & 0xf0))
--		return dev_err_probe(dev, -ENODEV, "unsupported device revision %#x\n", devrev);
--
--	ret = tfa9865_init(tfa9865);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to initialize\n");
--
--	return devm_snd_soc_register_component(dev, &tfa9865_component, &tfa9865_dai, 1);
-+	return devm_snd_soc_register_component(dev, data->component, data->dai, 1);
- }
- 
- static const struct of_device_id tfa9865_of_match[] = {
--	{ .compatible = "nxp,tfa9865" },
-+	{ .compatible = "nxp,tfa9865", .data = &tfa9865_data },
- 	{ }
+ &combphy {
+@@ -78,7 +84,7 @@
  };
- MODULE_DEVICE_TABLE(of, tfa9865_of_match);
+ 
+ &usb_host0_xhci {
+-	extcon = <&usb2phy>;
++	dr_mode = "host";
+ 	status = "okay";
+ };
+ 
+@@ -87,7 +93,6 @@
+ };
+ 
+ &usb2phy_host {
+-	phy-supply = <&usb_host_5v>;
+ 	status = "okay";
+ };
+ 
 
--- 
-2.56.1
-
+base-commit: 3130811628a9e030116ea98c9802da48f3a0ba19
 
