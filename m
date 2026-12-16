@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408230;
-	b=DoQaprI27yjzUypPzE3WBf62FxvjA0ijkL9MgUJXfXxQPkoiw3MOf+5Max4r1fTdS3qJ
-	 dzoJa+qPuyzPD1a7D8VpKD8j0i7ibGi0YYZjIpqweRTWYdXzAwq9Uyi7+z0ctfsoEGF82
-	 gbXKP3aF5YOvCgdtNhmhEI6KsUARDD04H8MhoNojIwen8TABNNe+pDngSsbrD2uAwhs78
-	 I9WzhCXfds4fY+6AtounnGlHd6xaoBdm6VjUwGMZM/RiKXM8/afeUDDlj3AFg/dcOw7JK
-	 TVEx5qiULiujDtW3Fwz/be/GlLsGsMKXAIqdzFusjrWwBOw8tPXELxVO//MEc6JBmyw==
+	t=1797408232;
+	b=yu+Yb9Yx8cdaVZArTz1u+rESajVcXL+dsHL9vIfFoGTjKzMQ9Sx2LTQ0YM6RZAKz3YGy
+	 AwIldwMuTSWqNHbBhJi6lXA2+sCeThlRiVffzL7fwsexgiqWQsafW9BbxuGYzLBMKxaI2
+	 XARcgVUFrnbmh7v05g4peXc/fmfrKp0gTEm8ox/GHEVek5ghxYJUepmaD3FMQ8SWH94Y3
+	 dC4NCwaF0iLNCgNi7VIV51AN42iXGN1ueR5xC1kAu5D3WKlO7E1zh86rtQsd4n+l8r2LN
+	 +LM+IbnK7NiO09dtQ7vdstQJYDtwtRSUA1cYCA4qi6b9FTJ2wV34nzOP9RZaZKrGg/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408232;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UnvI5gRP6W5+mOM3togEdPtEBHaybySo2wCE5nU7Xco=;
-	b=JK2VxyDRbDJq+yfZ6B7TSCog13T2dL9cEfw49yg7ktWj/ALSArCvgipURysRgjlAdoA8
-	 4BJJNOy9x/MKYas/gIgcGianIW0Oh1Qp89I+FrQDTwp7xju+N5J5IidXrY2m5UPVlD0IK
-	 AhwOEpbzPqLJgQkM+Hh3NbTpbDeITiDOpRwSOwZaI7lpwhuITB1XjVr2pyN/M6LHl7SGx
-	 FCgvYQf0+TqSUN70vLEBeZG4nTEIHveZRqddo7y8ihlAosjx4iaTI6GCmOmkr5WcEWI4s
-	 7v4UR4RuIUXXTHSUg5Wsbt4AVz0HXRDNBtSr3A8QDBpBDTBXl65kbOPnkftIgPBREgw==
+	bh=o01sWxfbkjWYVxUxTC0JgtBYLtqOz7UssU1qdh9PkU8=;
+	b=Odua58Y+8c6GLLgNZPTZqExUUdzkjGGxZsFCNX2QaPhL+wZvT0LazUNbdQMCITeaF0aR
+	 i9dKOYDIEEXziudCm55SvJJrKR4npwUCdOHkYxQArXQ4bCwTHmrp3k/MqtMwG4uqWBUkg
+	 OWSEJHbqmsmOiuq/Y0DXcyac1Rafo8tfJpzLNKNsXLCFs0tdpA2cBKoNw9QWL33iDIcc8
+	 7MXfqVOdEs5+oLDieuTwLgf7n6pR2CPrpzLLKCNEypcSRhy48MgYstRTc+p+xu2rmfAdE
+	 62Ub4NVdzh+otniKHDj1eAN7Snd6dAhFwjAUzZeDvl0GSluNtwjeuEHhAUkGTd30T7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FZnoenB0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aya6uq9L;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FJj8Nyhb;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WVFWlSCS;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A476A606A68B
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A476A606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF6C606A33C
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF6C606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FZnoenB0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aya6uq9L
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG5rbsr106526
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FJj8Nyhb;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WVFWlSCS
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7QcbD1744287
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=UnvI5gRP6W5
-	+mOM3togEdPtEBHaybySo2wCE5nU7Xco=; b=FZnoenB0SCTdDiQDNoSBQN1PA75
-	OCDku3qCEjNvo6JF8L3YL4Cf+zF3RSOZePIomCUqR1lHmwtaegh/wwTvUS8DM7E4
-	hov2THMhvRqxjwTfKQ4KhOmEqnCN6wYWejCtkTFgCW4AIm3blRLgI7Eg0SfxZ3aK
-	ELxX3kEfbT9qlIIWxHkNaAVILtnLntRuJeXkGX/3SLdhheFrm3D2oCFpW5Gihybb
-	s/X/oW+kmtB0YLKjCvEyZkARBvpT0riXJli1A2xZh5pdP1NpkpAljvECP/2dUhwQ
-	JTj1Xh2xdWbV4cCClr8wOfZHtlzFJyWjN31pxmLjI6EU1dUB9J7axJJ/3Cw==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1rgrd-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=o01sWxfbkjW
+	YVxUxTC0JgtBYLtqOz7UssU1qdh9PkU8=; b=FJj8NyhbbLyCAJ3xFvyzkClb9He
+	FW68fJjNQkz+MI3mNLdSbnjpbxN+1vCg9z3As2BVKfGbS/Ak64OJtRWWY8kPipkf
+	cpLVfi/QiP4I5LGJ6s17l55wo5K8Kec5ZBvWek4AQ2mh+0KzR8qJiOrY/M2DPjrk
+	ajAadV8ZEFxRhnnTiddGyvHQVXYm+7lT505C67L11yPLLZEXZcxK7fSIrhnwqWGD
+	DyVDK467Jij9pzDJmOyWxGtkszNSAEIshLj3TSkPaFEiCcn8TocS9y87nf7C/tEs
+	EnGR8mYuptIJFAHjWvcGodJQ0v7N/OcJreuLi14YW1FtluKQ3ken9fmIPTg==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftnb0-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:48 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-990ca9607c3so728238241.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:03:48 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:50 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2ec691518so1521867137.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408228; x=1798013028; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797408230; x=1798013030; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UnvI5gRP6W5+mOM3togEdPtEBHaybySo2wCE5nU7Xco=;
-        b=aya6uq9L9KXyApheskC/0A02rp3BFh7jQ6wIs0RIPFM5tBdg6TwuW7n2yMG8sxS0az
-         +FSHh6ojyVx8ghNuT8+r+VKUcgnUGkCBilY1yaZNAHZmbm+Mm7bgQ+IuvH+nsggCJNhY
-         e0Ib/tg045Y10cp6ZAVgdKeNHg/L7kkvmdITny8UNxKm3j0DGo1pmvrlBJxnC7iv6ler
-         SYRX+QDXHqbVEMT5TGRW7qkgGrp2HdHfMEhLI/aE4W9WaBSHT/9WXRndksnYxRut1Qng
-         FEg4iO/wQ76EBmYEFyNzgJ1sdcd45dSUL6zzijO+sJAGYgywi1eQOMfAqzbjAWEBVVdO
-         VHqA==
+        bh=o01sWxfbkjWYVxUxTC0JgtBYLtqOz7UssU1qdh9PkU8=;
+        b=WVFWlSCSe4vr+MWtu/zMlApHR9ZIy4R9LRRSwPjXB6YCm88SIuJlNrmNmqkZBL0j7g
+         lqf29NXTNo2cn3FLrOckjQy0iCORAD/noBTu3n28wSnxRGb3sI/POsORsJZ9/pRHNKF5
+         RSKh3t9+6B8bst69W9kNBEURMkJUzo5doN8mRvpWdjs/2VkZfE3rwBdps1vNjh6ctwL2
+         rIZzPxnuEDLoe7NKwpZRoLXEB92DWwyAbaVHqLYzbY/PMrvj8MLGMB4s5X6lykpS4yFl
+         doJGv8OtowVsYrh/ocsdqpEiREmo6Qmf2ew+//tkwnw22nVO1MLZUTmmoGWhemenOWJI
+         fixA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408228; x=1798013028;
+        d=1e100.net; s=20260707; t=1797408230; x=1798013030;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UnvI5gRP6W5+mOM3togEdPtEBHaybySo2wCE5nU7Xco=;
-        b=x2KfOlUS0uj7rPRebUXYcq/R4nKdGaB1Xo/YWVFyiXKDqyjgjy2MA/atXRtJgAcTS9
-         OwYfIeQLssfNeuBEO94/uTef6pMohlRZ2ks68eUTOmFT7QFn05vZx81XueCvZuxfJW5V
-         vqKsaAWsBw53376YvGIclC06bQdjcTOiExdHnJnvfVc5DB8r3VbFamN2RgeABzqmjRXM
-         wiGvbBDGlJLhcXkqkne60VnFBQvmO2dbVRLMmfPmIwWnKFQMsUYgrrKAR04pG1w1SNtQ
-         WoCbGJajY6x6IwdYTkkBL1ChoTOhAG9JLx+y3YABivbEmtElrFPqTJEktlV0+P/5rYHP
-         bgtw==
-X-Forwarded-Encrypted: i=1; AL+hErHpnaj7IakNm+jt/itlpUCQQAcaAVEfyRbZdKsWsgKbr+/4otwhE59dfAwPTZ3bnluM5V7jqkeJaO+D@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHWnPN3KnSY5G6W94nHlmzbAM5BlC7d9SsdFaH3X1rFOL2mh51
-	t+3PSgfKtvMWZYGGUbmNqSFwma+dGqyB2pn2IfNYV/BTREg89kyO/H+uX5T8MYkACsobIUWexLh
-	zO1/33YDLBcLsc7HLXxDgKhSBQ6e/RSKhg1hZFq95WGa8jRXQVWxBazcfHtzm+xct
-X-Gm-Gg: AZFdTZc6sveLek0rH5ffU5nFwnwphevm2l9sfkyStW7GoOmaHYLpnA7gjxM44Hat4L1
-	0xJOue3bbNCFkTdpo9SwDRhZM4mKQXzQISx6D+4NhUY+5jZui11PEJNur1+uyg/2YEehlEcB/OI
-	iCbA+O8iiTkwHe++8hajC4Z5kmu6JgGPUtRkCt/dQfD7r6vmfK/qb/iFFGePgfOQGJK6D5vXt2/
-	8yvlJrbVYadsRuGsgJG2fc3aWNuPP3GfFiOjelmGa3jUDqXah9v9bus7JCtUAT4NQuHUiT/3bvE
-	gmnheRIb3TdSflHC8EZ7TxcwjeEiNMvQJCWWZK2V71odZOKUJeDSSCIENaFmvKA8PQD1QolKu4A
-	Frcp+V7FUFaUvfZ7V26P9Hd4A1Kzm2bA/+J4MkrayAzKI3wKFuk736lEg8KsteAdvf5axlYidb7
+        bh=o01sWxfbkjWYVxUxTC0JgtBYLtqOz7UssU1qdh9PkU8=;
+        b=oZlQwFGUpBnFFUAPsxy2jWJ7wzCNP6wa70M8q2zzRP5HMPLAejXUMVvHxTGltEauHd
+         TyMpCRXCG9rrDp0czRmMFsxnKwZEpLFLRJ6N7iR8YMYIrmX2Tc5zSdm5NOkqdJppnrS2
+         fqBL0ZHNz8QCeI9vpCVqYZZvIl+JhYRdPoHVHnDPEAWyJjXsJps6oRzI0kq936XpZEXu
+         PSCjcyDn53P/QZwBxfWCvTcEibfDEAMKOUeSpOtqp6yvLaaTSLuf7OXDKKG3MZ9Si7xO
+         +E9ThJWYp0Kye1AfmbgABZohTQjmZy+vrXrwa0euSeUoz5fQMfnqGS/bHnz1JEF7I59F
+         9TTQ==
+X-Forwarded-Encrypted: i=1; AL+hErEubFdULQZ97dFRnn4gxQSj0rgM4I8OCVKqKtx4lGln0Rg7aEr0UEHstQbQ0iFfd6Gk8kn8SR0Gd0ax@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPkF224RgMTdDjBhf9LltKP7kAOx7xEDDHQ4Ob5uznWIMQVUHp
+	0Hizd/xqpc3qqWeW7ROGJjR17UHnpK6CFYkRZLE9qRMNcPcDewdxyYhlNCP077i3+Sgp30w69sc
+	pM2RgO+pcM3yGnWrBz/8Mvf5b2FhgyqMnIXc8AVDfg+7476VCLwmEMIscIx0Z4ea6
+X-Gm-Gg: AZFdTZcMKTwNOoaUx1BmfTK1mNcO2wILtIFqtANiZ4mVuTmw3cTc9QGVHFrxZICv8Pt
+	Uo0LeSTbMNpL9fObydoaIItq2HhxcmRnEGAvuj1T4WZoU/1pmWFbsxUfjOuvBk78Pkxz3o4BT2O
+	KmnINN6S+6tP4K5oDuuhodIV+iuB1hNL1QWP55+IB1BpwwcAGYFR8NFo742bd+RhK5ussXkAGQs
+	leVT6PlwCfa3UQG5Ea8rNQLbSx36lxQltELeSWwR1LU4szwVrUTns4oR4fU0Bnou1mb30FUe3KS
+	tgC3hfcwbeTNlluG7kjZNdri/L3I39I7+FTKBhnudcyCIS8hbE7PVmL0pVR+WXql7/R5csgSs+S
+	lOXOG265CPg03Yj5//+Cv64prgvHywxkrS1Wp+YqvLu8G/xdWq5YndkdesZl1YQlc8dnag1+4+3
 	4=
-X-Received: by 2002:a05:6102:580a:b0:7d0:57e3:d480 with SMTP id ada2fe7eead31-7dbd019e9fcmr1050060137.11.1797408228099;
-        Wed, 16 Dec 2026 00:03:48 -0800 (PST)
-X-Received: by 2002:a05:6102:580a:b0:7d0:57e3:d480 with SMTP id ada2fe7eead31-7dbd019e9fcmr1050055137.11.1797408227749;
-        Wed, 16 Dec 2026 00:03:47 -0800 (PST)
+X-Received: by 2002:a05:6102:a50:b0:7db:30d6:df10 with SMTP id ada2fe7eead31-7dbd24427a8mr328249137.23.1797408229712;
+        Wed, 16 Dec 2026 00:03:49 -0800 (PST)
+X-Received: by 2002:a05:6102:a50:b0:7db:30d6:df10 with SMTP id ada2fe7eead31-7dbd24427a8mr328235137.23.1797408229216;
+        Wed, 16 Dec 2026 00:03:49 -0800 (PST)
 Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.46
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:03:47 -0800 (PST)
+        Wed, 16 Dec 2026 00:03:48 -0800 (PST)
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
@@ -118,9 +118,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
         devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
         linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v6 03/25] ASoC: soc-dai: export snd_soc_dai_stream_valid
-Date: Wed, 16 Dec 2026 08:03:01 +0000
-Message-ID: <20261216080323.19893-4-srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v6 04/25] ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
+Date: Wed, 16 Dec 2026 08:03:02 +0000
+Message-ID: <20261216080323.19893-5-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
 References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
@@ -134,55 +134,457 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX7m9WJ02HcB0o
- sXoKAt24MjXXAtCYRxGopJwYLCkzNCBweM3CbWyBGAYswI9DZQvKhG+WLOFJY5EAyNz47ToJnIx
- ykzYekAt2sPWswUtJWvIxWlz4uPudmKJFeas77VfB9ZKeUeHMWpHCEjOzFTvTGMRDjKZ1h8H3+0
- yT1cmoozz6EsylIt1mmlW7rlKFv9ct+G9tthbHkzntkMLUd6Bj4IMtuB9miCUXDRkikOrUIcBOp
- KhHnigTjqVghRTdjX1kUbah3aJa0P1jgMVJ75Z2KRzaPBhN24iFtQmrRIpqzSFm/fSMLDPi7ixR
- IilH/cyXzmjXhLa7JRIn745IFo6Ct4e1QEEqvW60G/vBSRj9grtFAlgUZ3oEIWjV9OOMfXTZCgg
- GUXOq4+j0cqZwnty+h38UVmuYVeQKBnZf60gr2grboorAKgaAZN5jHN102kEQxfaOI6NUag921q
- gAccNykNnS0A40PvX0w==
-X-Proofpoint-ORIG-GUID: nk2TbALgr9iTfGyrMYQxSAlT94N8nJAF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX2/WZT/hPUk4u
- JOf2cyz8JiffK+YlNUGCAKhAzMdSZI9gVzQ/RRBgFlzTNgGy8KTMFtvpkg3yuy1UskZtorBMAGD
- QBPODhtXlxVLbCbgrk/BPhYt/58YSA0=
-X-Proofpoint-GUID: nk2TbALgr9iTfGyrMYQxSAlT94N8nJAF
-X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b2245e4 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b2245e6 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=cE0UM4t--Vybx2cbpv4A:9 a=TOPH6uDL9cOC6tEoww4z:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=2TSobB62UadS9aKJQWQA:9 a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-GUID: Pg57K7zTIs8dakXTu874f8o-W_7jIEGT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX7qlgEpvlcAEE
+ S7+yf6+doI68+hPBsorS7IYLPggMdtdteM90l7qtALsWxc/712j0TuD9RmQMjeYsxexxbyt2CV4
+ rfW/tDeWGmFO0SlYFjSpXZuuBRsEpCIOVjIXR7b4bw/ZFb7Yn91IfZtGU/p6+ItH3Yh49j1pUdd
+ DuHhpIUmxuvPYGu+mosiO1FW60jInVIOpQ9XUQTuiKCEEp8XNJibUXVPGo9cYgD3WlSNrK0P4t0
+ 0eSNaqapxnscTfPlbY8zFw28KWDgjZcL7kAPTBu1VxL81X8w0b6uy8p0pAtK8vzt7qF/0N5h/wA
+ qYrc7F0eKPWUO+XE0LRPvYERWDGuaI6Xz6g5BWt9koUJUXCkdi04ZC6gBXnIR3VpqcpH1aDDmb5
+ h+NDuVJLBt8ofHqT3a62Mf47wZ9nKhmt9X+uQboHCbzGoRiA6sgP7J5ldZlO5YeSDp8XoISUVwo
+ QDG/2BTYPnAiMEihgoQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX3SsPpeIU3Ai/
+ eOLi9SlHo6UKp0b5S8/CNyzYGzePa4d7cNtPoJDCq2xfyJ7eR7ISaUcUYO9QTrOk0WEmWlM7xZm
+ 2CKHRYmSEZHt8G3UOaDij1YhLpBOvTU=
+X-Proofpoint-ORIG-GUID: Pg57K7zTIs8dakXTu874f8o-W_7jIEGT
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
 
-Modular users outside soc-core need this helper to filter DAIs by
-direction (e.g. the qcom SoundWire machine driver, which iterates
-codec DAIs on a multi_direction_codecs BE link to handle each
-direction's stream runtime). Export it.
+A SoundWire BE link that sets multi_direction_codecs carries codec DAIs
+of both directions on the same cpu DAI, and each direction needs its own
+sdw_stream_runtime.
+
+Introduce qcom_snd_sdw_setup_dir() and qcom_snd_sdw_prepare_dir() and
+call them for both directions when multi_direction_codecs is set. The
+first in-tree user is the x1e80100 WSA Playback BE link (added in a
+later patch).
+
+On every SDW link the stream is now named <cpu-dai>-Playback or
+<cpu-dai>-Capture so debug output stays unambiguous when two runtimes
+coexist; qcom_snd_sdw_alloc_stream() does the kasprintf() and
+qcom_snd_sdw_release_stream() frees it alongside sdw_release_stream().
+
+Also skip codec DAIs that are not valid for the current direction when
+walking set_stream() and set_channel_map(); previously both were called
+on every codec DAI regardless of direction. Codec drivers that lacked
+set_stream support quietly returned -ENOTSUPP, so this is behaviour
+cleanup, not a fix.
+
+qcom_snd_sdw_get_stream() no longer has any in-tree callers and is
+dropped. Lookups now go through qcom_snd_sdw_find_dir_stream(), which
+filters by direction.
 
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 ---
- sound/soc/soc-dai.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/qcom/sdw.c | 272 ++++++++++++++++++++++++++++++++-----------
+ sound/soc/qcom/sdw.h |   1 -
+ 2 files changed, 203 insertions(+), 70 deletions(-)
 
-diff --git a/sound/soc/soc-dai.c b/sound/soc/soc-dai.c
-index 6db677df91b6..9c61efbf1840 100644
---- a/sound/soc/soc-dai.c
-+++ b/sound/soc/soc-dai.c
-@@ -706,6 +706,7 @@ bool snd_soc_dai_stream_valid(const struct snd_soc_dai *dai, int dir)
- 	/* If the codec specifies any channels at all, it supports the stream */
- 	return stream->channels_min;
- }
-+EXPORT_SYMBOL_GPL(snd_soc_dai_stream_valid);
+diff --git a/sound/soc/qcom/sdw.c b/sound/soc/qcom/sdw.c
+index b071d2a79788..c070e158c2ea 100644
+--- a/sound/soc/qcom/sdw.c
++++ b/sound/soc/qcom/sdw.c
+@@ -5,10 +5,56 @@
+ #include <dt-bindings/sound/qcom,lpass.h>
+ #include <dt-bindings/sound/qcom,q6afe.h>
+ #include <linux/module.h>
++#include <linux/slab.h>
+ #include <sound/soc.h>
+ #include "common.h"
+ #include "sdw.h"
  
- void snd_soc_dai_active_update(struct snd_soc_dai *dai, int stream, int action)
++static struct sdw_stream_runtime *
++qcom_snd_sdw_alloc_stream(const char *cpu_name, int dir)
++{
++	const char *suffix = (dir == SNDRV_PCM_STREAM_PLAYBACK) ?
++			     "Playback" : "Capture";
++	struct sdw_stream_runtime *sr;
++	char *name;
++
++	name = kasprintf(GFP_KERNEL, "%s-%s", cpu_name, suffix);
++	if (!name)
++		return NULL;
++
++	sr = sdw_alloc_stream(name, SDW_STREAM_PCM);
++	if (!sr) {
++		kfree(name);
++		return NULL;
++	}
++	return sr;
++}
++
++static void qcom_snd_sdw_release_stream(struct sdw_stream_runtime *sr)
++{
++	if (!sr)
++		return;
++	kfree(sr->name);
++	sdw_release_stream(sr);
++}
++
++static struct sdw_stream_runtime *
++qcom_snd_sdw_find_dir_stream(struct snd_soc_pcm_runtime *rtd, int dir)
++{
++	struct snd_soc_dai *codec_dai;
++	struct sdw_stream_runtime *sr;
++	int i;
++
++	for_each_rtd_codec_dais(rtd, i, codec_dai) {
++		if (!snd_soc_dai_stream_valid(codec_dai, dir))
++			continue;
++		sr = snd_soc_dai_get_stream(codec_dai, dir);
++		if (!IS_ERR(sr) && sr)
++			return sr;
++	}
++	return NULL;
++}
++
+ static bool qcom_snd_is_sdw_dai(struct snd_soc_pcm_runtime *rtd)
  {
+ 	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
+@@ -53,102 +99,165 @@ static bool qcom_snd_is_sdw_dai(struct snd_soc_pcm_runtime *rtd)
+ 	}
+ }
+ 
+-/**
+- * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC audio card
+- * @substream: The PCM substream from audio, as passed to snd_soc_ops->startup()
+- *
+- * Helper for the SoC audio card (snd_soc_ops->startup()) to allocate and set
+- * Soundwire stream runtime to each codec DAI.
+- *
+- * The shutdown() callback should call sdw_release_stream() on the same
+- * sdw_stream_runtime.
+- *
+- * Return: 0 or errno
++/*
++ * Allocate a stream runtime for one direction and set it on the codec DAIs
++ * of that direction.
+  */
+-int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
++static int qcom_snd_sdw_setup_dir(struct snd_soc_pcm_runtime *rtd, int dir)
+ {
+-	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+-	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
++	const char *cpu_name = snd_soc_rtd_to_cpu(rtd, 0)->name;
+ 	struct sdw_stream_runtime *sruntime;
+ 	struct snd_soc_dai *codec_dai;
++	u32 rx_ch[SDW_MAX_PORTS], tx_ch[SDW_MAX_PORTS];
+ 	u32 rx_ch_cnt = 0, tx_ch_cnt = 0;
++	bool used = false, any_accepted = false;
+ 	int ret, i, j;
+ 
+-	if (!qcom_snd_is_sdw_dai(rtd))
++	for_each_rtd_codec_dais(rtd, i, codec_dai) {
++		if (snd_soc_dai_stream_valid(codec_dai, dir)) {
++			used = true;
++			break;
++		}
++	}
++	if (!used)
+ 		return 0;
+ 
+-	sruntime = sdw_alloc_stream(cpu_dai->name, SDW_STREAM_PCM);
++	sruntime = qcom_snd_sdw_alloc_stream(cpu_name, dir);
+ 	if (!sruntime)
+ 		return -ENOMEM;
+ 
+ 	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+-		ret = snd_soc_dai_set_stream(codec_dai, sruntime,
+-					     substream->stream);
++		if (!snd_soc_dai_stream_valid(codec_dai, dir))
++			continue;
++
++		ret = snd_soc_dai_set_stream(codec_dai, sruntime, dir);
+ 		if (ret < 0 && ret != -ENOTSUPP) {
+ 			dev_err(rtd->dev, "Failed to set sdw stream on %s\n", codec_dai->name);
+-			goto err_set_stream;
++			goto err;
+ 		} else if (ret == -ENOTSUPP) {
+-			/* Ignore unsupported */
+ 			continue;
+ 		}
++		any_accepted = true;
+ 
+ 		ret = snd_soc_dai_get_channel_map(codec_dai, &tx_ch_cnt, tx_ch,
+ 						  &rx_ch_cnt, rx_ch);
+ 		if (ret != 0 && ret != -ENOTSUPP) {
+ 			dev_err(rtd->dev, "Failed to get codec chan map %s\n", codec_dai->name);
+-			goto err_set_stream;
+-		} else if (ret == -ENOTSUPP) {
+-			/* Ignore unsupported */
+-			continue;
++			goto err;
+ 		}
+ 	}
+ 
+-	switch (cpu_dai->id) {
++	/* No codec DAI stored the stream; nothing to track via get_stream(). */
++	if (!any_accepted) {
++		qcom_snd_sdw_release_stream(sruntime);
++		return 0;
++	}
++
++	switch (snd_soc_rtd_to_cpu(rtd, 0)->id) {
+ 	case RX_CODEC_DMA_RX_0:
+ 	case TX_CODEC_DMA_TX_3:
+ 		if (tx_ch_cnt || rx_ch_cnt) {
+ 			for_each_rtd_codec_dais(rtd, j, codec_dai) {
++				if (!snd_soc_dai_stream_valid(codec_dai, dir))
++					continue;
+ 				ret = snd_soc_dai_set_channel_map(codec_dai,
+ 								  tx_ch_cnt, tx_ch,
+ 								  rx_ch_cnt, rx_ch);
+ 				if (ret != 0 && ret != -ENOTSUPP)
+-					goto err_set_stream;
++					goto err;
+ 			}
+ 		}
+ 	}
+ 
+ 	return 0;
+-
+-err_set_stream:
+-	sdw_release_stream(sruntime);
+-
++err:
++	qcom_snd_sdw_release_stream(sruntime);
+ 	return ret;
+ }
+-EXPORT_SYMBOL_GPL(qcom_snd_sdw_startup);
+ 
+-int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
+-			 bool *stream_prepared)
++/**
++ * qcom_snd_sdw_startup() - Helper to start Soundwire stream for SoC audio card
++ * @substream: The PCM substream from audio, as passed to snd_soc_ops->startup()
++ *
++ * Allocate a sdw_stream_runtime for the substream direction and set it on
++ * each codec DAI that is valid for that direction. On a dai_link that sets
++ * multi_direction_codecs a second stream is also allocated for the opposite
++ * direction.
++ *
++ * Pair with qcom_snd_sdw_shutdown(), which releases both runtimes along with
++ * their allocated names.
++ *
++ * Return: 0 or errno
++ */
++int qcom_snd_sdw_startup(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct sdw_stream_runtime *sruntime;
+ 	int ret;
+ 
+-
+ 	if (!qcom_snd_is_sdw_dai(rtd))
+ 		return 0;
+ 
+-	sruntime = qcom_snd_sdw_get_stream(substream);
+-	if (!sruntime)
+-		return 0;
++	ret = qcom_snd_sdw_setup_dir(rtd, substream->stream);
++	if (ret)
++		return ret;
+ 
+-	if (*stream_prepared)
++	/* Also set up the stream of the other direction on such links */
++	if (rtd->dai_link->multi_direction_codecs) {
++		ret = qcom_snd_sdw_setup_dir(rtd, substream->stream ^ 1);
++		if (ret) {
++			struct sdw_stream_runtime *sr;
++
++			sr = qcom_snd_sdw_find_dir_stream(rtd, substream->stream);
++			qcom_snd_sdw_release_stream(sr);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(qcom_snd_sdw_startup);
++
++static bool qcom_snd_sdw_stream_preparable(struct sdw_stream_runtime *sr)
++{
++	return sr && (sr->state == SDW_STREAM_CONFIGURED ||
++		      sr->state == SDW_STREAM_DEPREPARED ||
++		      sr->state == SDW_STREAM_DISABLED);
++}
++
++/* Prepare+enable the SDW stream for one direction. */
++static int qcom_snd_sdw_prepare_dir(struct snd_soc_pcm_runtime *rtd, int dir)
++{
++	struct sdw_stream_runtime *sruntime;
++	int ret;
++
++	sruntime = qcom_snd_sdw_find_dir_stream(rtd, dir);
++	if (!sruntime)
+ 		return 0;
+ 
+ 	ret = sdw_prepare_stream(sruntime);
+ 	if (ret)
+ 		return ret;
+ 
++	ret = sdw_enable_stream(sruntime);
++	if (ret) {
++		sdw_deprepare_stream(sruntime);
++		return ret;
++	}
++	return 0;
++}
++
++int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
++			 bool *stream_prepared)
++{
++	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
++	int ret;
++
++	if (!qcom_snd_is_sdw_dai(rtd))
++		return 0;
++
++	if (*stream_prepared)
++		return 0;
++
+ 	/**
+ 	 * NOTE: there is a strict hw requirement about the ordering of port
+ 	 * enables and actual WSA881x PA enable. PA enable should only happen
+@@ -156,60 +265,85 @@ int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
+ 	 * accumulated resulting in Click/Pop Noise
+ 	 * PA enable/mute are handled as part of codec DAPM and digital mute.
+ 	 */
+-
+-	ret = sdw_enable_stream(sruntime);
+-	if (ret) {
+-		sdw_deprepare_stream(sruntime);
++	ret = qcom_snd_sdw_prepare_dir(rtd, substream->stream);
++	if (ret)
+ 		return ret;
++
++	if (rtd->dai_link->multi_direction_codecs) {
++		struct sdw_stream_runtime *sr_opp =
++			qcom_snd_sdw_find_dir_stream(rtd, substream->stream ^ 1);
++
++		/*
++		 * Only prepare the opposite direction when it is in a state
++		 * that sdw_prepare_stream() accepts. ALLOCATED means no slave
++		 * ever attached (e.g. VI feedback off); RELEASED can happen
++		 * after a prior hw_free removed the last master.
++		 */
++		if (qcom_snd_sdw_stream_preparable(sr_opp)) {
++			ret = qcom_snd_sdw_prepare_dir(rtd,
++						       substream->stream ^ 1);
++			if (ret) {
++				struct sdw_stream_runtime *sr =
++					qcom_snd_sdw_find_dir_stream(rtd, substream->stream);
++				if (sr) {
++					sdw_disable_stream(sr);
++					sdw_deprepare_stream(sr);
++				}
++				return ret;
++			}
++		}
+ 	}
+-	*stream_prepared  = true;
+ 
+-	return ret;
++	*stream_prepared = true;
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(qcom_snd_sdw_prepare);
+ 
+-struct sdw_stream_runtime *qcom_snd_sdw_get_stream(struct snd_pcm_substream *substream)
++void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct snd_soc_dai *codec_dai;
+-	struct sdw_stream_runtime *sruntime;
+-	int i;
+ 
+ 	if (!qcom_snd_is_sdw_dai(rtd))
+-		return NULL;
++		return;
+ 
+-	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+-		sruntime = snd_soc_dai_get_stream(codec_dai, substream->stream);
+-		if (sruntime != ERR_PTR(-ENOTSUPP))
+-			return sruntime;
+-	}
+-	return NULL;
+-}
+-EXPORT_SYMBOL_GPL(qcom_snd_sdw_get_stream);
++	qcom_snd_sdw_release_stream(qcom_snd_sdw_find_dir_stream(rtd, substream->stream));
+ 
+-void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream)
+-{
+-	struct sdw_stream_runtime *sruntime = qcom_snd_sdw_get_stream(substream);
++	if (rtd->dai_link->multi_direction_codecs) {
++		struct sdw_stream_runtime *sr;
+ 
+-	sdw_release_stream(sruntime);
++		sr = qcom_snd_sdw_find_dir_stream(rtd, substream->stream ^ 1);
++		qcom_snd_sdw_release_stream(sr);
++	}
+ }
+ EXPORT_SYMBOL_GPL(qcom_snd_sdw_shutdown);
+ 
+ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *substream, bool *stream_prepared)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+-	struct sdw_stream_runtime *sruntime;
++	struct sdw_stream_runtime *sr;
+ 
+ 	if (!qcom_snd_is_sdw_dai(rtd))
+ 		return 0;
+ 
+-	sruntime = qcom_snd_sdw_get_stream(substream);
+-	if (sruntime && *stream_prepared) {
+-		sdw_disable_stream(sruntime);
+-		sdw_deprepare_stream(sruntime);
+-		*stream_prepared = false;
++	if (!*stream_prepared)
++		return 0;
++
++	sr = qcom_snd_sdw_find_dir_stream(rtd, substream->stream);
++	if (sr) {
++		sdw_disable_stream(sr);
++		sdw_deprepare_stream(sr);
++	}
++
++	if (rtd->dai_link->multi_direction_codecs) {
++		sr = qcom_snd_sdw_find_dir_stream(rtd, substream->stream ^ 1);
++		if (sr && sr->state != SDW_STREAM_ALLOCATED &&
++		    sr->state != SDW_STREAM_RELEASED) {
++			sdw_disable_stream(sr);
++			sdw_deprepare_stream(sr);
++		}
+ 	}
+ 
++	*stream_prepared = false;
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(qcom_snd_sdw_hw_free);
+diff --git a/sound/soc/qcom/sdw.h b/sound/soc/qcom/sdw.h
+index 061a63f1ac52..4a65f32b509e 100644
+--- a/sound/soc/qcom/sdw.h
++++ b/sound/soc/qcom/sdw.h
+@@ -10,7 +10,6 @@ int qcom_snd_sdw_startup(struct snd_pcm_substream *substream);
+ void qcom_snd_sdw_shutdown(struct snd_pcm_substream *substream);
+ int qcom_snd_sdw_prepare(struct snd_pcm_substream *substream,
+ 			 bool *stream_prepared);
+-struct sdw_stream_runtime *qcom_snd_sdw_get_stream(struct snd_pcm_substream *stream);
+ int qcom_snd_sdw_hw_free(struct snd_pcm_substream *substream,
+ 			 bool *stream_prepared);
+ #endif
 -- 
 2.53.0
 
