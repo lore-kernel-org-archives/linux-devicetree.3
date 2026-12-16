@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797454815;
-	b=aVb1NnhWFrT9I9YAnu/U1C1L4z6u0V0CyfttXMvEsDhmlMEWHaZZErgtggkFjmCsjyVs
-	 Lk1BID/v6f0GuVcwp6ps567P/9AqJrT12+GPVCXe9JS26AdMfj1BlxM/+MWxni9UTAv33
-	 otsQe2rwz0d2A9o/giLYcK2+LyR7xJY5bgXoCNkY3upl6EltBQjUCgvlZUmTMq9MGtfps
-	 QAKTEcfJSbK/8VczSKtgO+y+iIf7+CLijdsNjIcyCrUaj/SaA/7+h9oyu1b4H03tk7ojc
-	 xsj3ab4yO88EOl8Q4WS27IWEZC9+gTKNialwuzVAO4vDK6rzlkxWJW4OYp+gIoBEOnA==
+	t=1797454816;
+	b=jbkN4K/1VuPdWqPbEkQ1IZVWZzDGmxnH6iMW5ijjXRvttOEdF+Gav/ocX5mKrLuv+4IV
+	 9Mc+zEJkKjW9dcwrfO76f69NQjvN53QlIm2uWj3bLpE3T2N5iNMey2NLqyDMa6ksgki7w
+	 yf/IJxhxkn4vJKVocvlXx+vbx1aDzT31II3DJCch1C/AwtiKxRNg180Gl37r4ncoWuRLY
+	 KT1HGlVMhb+fl/puNkUOgbYElBKLBwUxjHz2+OZExK50INJnh4T4J61FkQ1Zj8ZvmUB8Y
+	 8hO7/Xm4m+ltEWBOJQqNSupk8FMHEjVFvwi6ElVpMgKyRRATXjYIpTWo4cUpnIMJlMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454816;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
-	b=IHp9/gDqbiTjRP8bnrWUTPy8iEZCceZ5gHj/xKGHbRvoM6UH9dQ5Wwqv+iyQScL+q7ig
-	 ZCExYu0QGtKSaLnw1Qiz39I82QbX7uIMLuM6+/MPjD6P1pB5QVrjih2tA8a10uoBEGWaZ
-	 eP6aBZUz+O0OVFPOLRgQIyezm/Gnq2P59NA01T25mfoql3p3/S3Q3ZeZmhKeEu3g8R9iM
-	 Je1vVxvS+WG4CXevUOpjdiqJzMHKCoy5eYwh5F3VMeEEOyOg1rkOUUsK3irtq6twkLsZ9
-	 39fhD94t+FbMsSzRqYlTKYtv3yr4b03IyZtjEz7AWs4cm5yyVaFjs9TUUlceGN9Pf4w==
+	bh=w9NMTICgPPLDDMqXaCbjzm7i9PdDutHYbWCcMRNflW8=;
+	b=uSerqiqJQ4cnOcW46QpEeSpg8Tulb9Opvv6XccZscejPRvym5cAPr/DWM+0vKGOXMeUH
+	 s+hoU3/ou4aT1b9fO4f7Kye/+YDYYa7xUMHSvuKgERKj0z+4SW6d3S3gfvDOxufJ5mrT4
+	 TZkPIQw1z1snOpIVkCNpKutV0p6us6wqoXNewq0Sd/fjAznD0btAcF4Wm2SqoEKcJxccX
+	 Pg6GSrn7WeyAbptSnAPHb9VLd5Uk9Ty+ZkSmfqrvEgojuAcxFOJEnqRatNabZzt3PbZgO
+	 gSnPk/bJGYdtmfekWlRDaiMPdL48hyXuJ3nM7PSqQamccIrn+1IvIBA37Obm87WRgTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKLWBsaK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwrNT9nh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94EB1606A695;
-	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B92D606A6AF;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKLWBsaK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwrNT9nh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454815;
-	b=R0ZGYoZbWLa7kNg0dFHmWSIBLk5hAlyi2M8XRkp2+TC+cYCLzmUGfwjm4s21HaSMxAAv
-	 iWeZGiFTscFDicBLZiUMjJ+RW86Vwl60lMWBogFW4REPDnspND4dB0ZDLD6URMqIWogiV
-	 otP1xivUUkRZgX5/tkMI1uyWAtawlEWr3plyk28o48sS5AYiW5wN4Ut7XtewOPPt8+wco
-	 tQjrUX8qgMePvdZK3+fu4g0EZ5bLTVk/knEYe+hX2o5dk+qZReKvADTDbTrPEg3aJVUQ9
-	 eMMDXLKXHDSouz034PqlyE51UlnzeLrpUrSP0h2c5c6JUBAJ88fpa4CoDlLXIFIHLGw==
+	t=1797454816;
+	b=rgpPC10KSKASRiZVD/dm+iQjsTZsKPsJa9tkAkr0xm0V0FC+fo8QVz7q7XrkbE0LvjMI
+	 wJzVE/+sSI1r9oktQVlnVdGJKGtOTCLamjkalDlPpvFWdWKaBtBOJMhsEv7h8xDtUyoEn
+	 BND0R3tWKQJFvzVyEO2q/FgNN8R9L2yykGze7jXtgOxY8VabctgpdDFgx20+wmHDrMaoT
+	 UI/Y+vaUwzy3Xroqftc0J278r1rlS12EdZx4EQYiv1aAS041xKoi9Bih02Rb4jAI90GO9
+	 pCDAmc19P5PfFNyx4434Z3yZo09QMwwnDt6b+EowF/RoMYPxqHifg0VCpCIpRfEu3Og==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454815;
+	c=relaxed/relaxed; t=1797454816;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
-	b=XufuiwtPuiL9AV7Dd+4ml4zg52zbQ4IBn1P8+vRnH5bar/N6BKNvHomi0zkAqYYA2PSC
-	 DnQQ1raEUa7wT4XpCj8e6M33R2Xi3e78rYjG8XKBc5QFM7kDpYCDsKbXANFiHhTGUfeeS
-	 a0P40e3h5sdo6fS5/SiyslydmiCORU1x59oJJi9dXAU6sNkWKhXTFR1QRw40+kiln7lL/
-	 Ehslquo4YbbPBL3OXAP/4hGIoCk0XieDUnGQDn1dY27mqWRt3/HbQgYwonKesGZxwMY7J
-	 BGxuAIDiYiC8Pgime6ascY/K/XGRS8dq9Is1XVLAfOtyk1hCA+44bc9sXU41KHSnsMg==
+	bh=w9NMTICgPPLDDMqXaCbjzm7i9PdDutHYbWCcMRNflW8=;
+	b=A2PeOKwBlYHyz94MxYMCHcGIMEdUc3GkSghU5LrcFAA3h0BjsQgD3f2T9baoLim8a9yS
+	 E0axlW0L0548VSLuppdTUYrV4fDEhl8wSh/pgHiDGwdOlpQfSckqJ/sy1Na2EyYFMaeMm
+	 mb5bmPiq+u9b3g1SPeDMiD84PTJQST4feQ8tKpcGCx9njlYzjQhCIZHuQXo1U5eS8nOav
+	 7KC/T1Jilqu74Zq2NmHp6kXcRAjgiCYpi4/+FRYSaoUmPg3A7KWaBClwf835EKOipVrvm
+	 Ph749GNUDc6MRSiX5yZVT+FLvfIFXO68lrg2B31u80r7PXl41fNaFg8uRiENY2Uus/A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A8DFA1F01572;
-	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A9951F0156E;
+	Wed, 16 Dec 2026 21:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454815;
-	bh=ZfQ9lzHIjkbrCmaVfOZ9Sfeww2uA9W4QtGtdfFJ4HEg=;
+	s=k20260515; t=1797454816;
+	bh=w9NMTICgPPLDDMqXaCbjzm7i9PdDutHYbWCcMRNflW8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PKLWBsaKJ+54OqWsKzs8GvK9Ly7EBmtl7OQcwqSZQn6hxoJuH742i6T7zSVaRH5SH
-	 pRRJTL+/19iUPXFRmIKt4BPrNkp2Ii8bVVJiCzti3hPBI9AmCbtK6Z05K21lQ9CU15
-	 TSbalA2hzyzJtVBmgxik7rNeuFSEQFlX9zqoRR1Hs4/zjeOn2QdLsCX+0hn/1H7cOX
-	 qPD529Bge8cvH2jrtZ3XybUzPygloxjSVUdZbG5z68WlX2iHzhebDz5eLWkCe8UF/0
-	 QY7TTwmD71LsiFPXRRmBmwoHc+OrnbCsTWEUn2x/YWNd9gMWlNsBQF+HgA7u8Iagox
-	 DSL1B20QwaDxA==
+	b=XwrNT9nhPKeDviA6W8jRzeD4/GKrye4BjLrzeaLs1ZCuP1QeyYP4WihdaZSTOUXhT
+	 j4oamHgIIivQyo+haVQhIWL+tXQAPnRkL+oj93+BIszZyXIQVOmAXLEi+10TadY7oF
+	 /22RTolJbyST8TpWlRZrk7CcNzehtWS1kq7klz3cXFHu3xBtIQVVlUeM0gDNXVX2cD
+	 C5CSeJcYcp1b8BNfTlqu9/nP3gb1uieJ8YBaZvRi5FMgYt/zZ/7lZ/my4R0XHI6Hi+
+	 aZxnxmPVA01xorV/MhMJlwNYZJ79LIsYhxeXOvkAG07Qz5fE/l8FX1BcAtZ+hgBNpl
+	 1oHrv2uKz87xw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3493A5490A;
+	by lkml.kernel.org (Postfix) with ESMTP id CE5E454914;
 	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:16 +0530
-Subject: [PATCH v3 07/16] ASoC: dt-bindings: nxp,tfa9865: Add TFA9873 and
- TFA9874
+Date: Thu, 17 Dec 2026 02:30:19 +0530
+Subject: [PATCH v3 10/16] ASoC: mediatek: mt8192: Allow a private regmap
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-7-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-10-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -102,11 +101,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=2283;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=4614;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=lT/IVhaewGMXQiIrUMINg7eZO/6v0/hnX666oPiuIzU=;
- b=5mzlbuqubRqeIgmLRVkwuMVmWGTmwidpngXupuu+FVAO6GlUMlvgWkeCP+CHqFpIHXX/aq4Zf
- k8UnZ4QsrwIAUKuAJztmi/LntCqKF5bRFiwGr1pCVMmd979HGjLyBhC
+ bh=f/60jtOuDU4B+e8tBTitC+VuMY1Fc9woNAXb23yihlI=;
+ b=d5utrL+QeWwE6VEY6cm6VKKT/aJ/gldKunvoNG2HHlxhNaUcIoMjz3zrPomTAyrwZac1G9Ci5
+ 1XpA5o1+G3yBVHju8DwZSM1X6Kl/7Tnh7yYYAy8gWYtrxMhHn1kbioS
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -117,74 +116,115 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-The TFA9873 and TFA9874 are mono class-D speaker amplifiers of the same
-family as the TFA9865, with the same control interface and supplies.
+The AFE shares the syscon regmap of its parent audsys node, and attaches
+its register cache to it. On MT6983 the audsys clock gates live in the
+same register space and are written through that regmap: with the cache
+in cache only mode while the AFE is suspended, the gate writes done
+while resuming are swallowed.
 
-Unlike the TFA9865 ones, their board settings come from an NXP container
-file, which firmware-name can name.
+Allow the AFE to map the registers and create its own MMIO regmap
+instead, once its clocks and power domain are on, since creating it
+reads the registers. The AUDIO_TOP_CON registers are updated by the
+clock gates too, and aren't cached: go on writing them through the
+syscon regmap, whose lock the clock gates take as well.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- .../devicetree/bindings/sound/nxp,tfa9865.yaml     | 29 ++++++++++++++++++----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ sound/soc/mediatek/mt8192/mt8192-afe-common.h |  2 ++
+ sound/soc/mediatek/mt8192/mt8192-afe-pcm.c    | 37 ++++++++++++++++++++++-----
+ sound/soc/mediatek/mt8192/mt8192-dai-tdm.c    |  2 +-
+ 3 files changed, 34 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-index ff8fd35d9d10..6a7ccf7cb44d 100644
---- a/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-+++ b/Documentation/devicetree/bindings/sound/nxp,tfa9865.yaml
-@@ -4,22 +4,35 @@
- $id: http://devicetree.org/schemas/sound/nxp,tfa9865.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-common.h b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+index 8c08ac6a6cab..6ccb739d7f28 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-common.h
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-common.h
+@@ -133,12 +133,14 @@ struct clk;
+  * @max_register: highest AFE register
+  * @has_audiosys_reset: the AFE has an "audiosys" reset
+  * @has_infra_dcm: the bus DCM of the AFE is controlled in infracfg
++ * @own_regmap: the AFE has its own MMIO regmap, not the one of its parent
+  */
+ struct mt8192_afe_data {
+ 	unsigned int memif_enable_reg;
+ 	unsigned int max_register;
+ 	bool has_audiosys_reset;
+ 	bool has_infra_dcm;
++	bool own_regmap;
+ };
  
--title: NXP/Goodix TFA9865 Audio Amplifier
-+title: NXP/Goodix TFA9865, TFA9873 and TFA9874 Audio Amplifiers
+ struct mt8192_afe_private {
+diff --git a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+index 40656725cdcc..46afaf29c5e2 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c
+@@ -2277,10 +2277,27 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	regmap_config.max_register = afe_priv->data->max_register;
+ 	regmap_config.num_reg_defaults_raw = afe_priv->data->max_register;
  
- maintainers:
-   - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
- 
- description:
--  The TFA9865 is a mono class-D speaker amplifier with an integrated boost
--  converter and voltage/current sensing. It is controlled over I2C and
--  receives audio over I2S/TDM.
-+  The TFA9865, TFA9873 and TFA9874 are mono class-D speaker amplifiers with
-+  an integrated boost converter and voltage/current sensing, and no on-chip
-+  DSP. They are controlled over I2C and receive audio over I2S/TDM. The
-+  board specific settings of the TFA9873 and TFA9874 come from an NXP
-+  container file.
- 
- allOf:
-   - $ref: dai-common.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: nxp,tfa9865
-+    then:
-+      properties:
-+        firmware-name: false
- 
- properties:
-   compatible:
--    const: nxp,tfa9865
-+    enum:
-+      - nxp,tfa9865
-+      - nxp,tfa9873
-+      - nxp,tfa9874
- 
-   reg:
-     maxItems: 1
-@@ -33,6 +46,12 @@ properties:
-   vddd-supply:
-     description: Digital supply (1.8 V)
- 
-+  firmware-name:
-+    maxItems: 1
-+    description:
-+      Name of the NXP container file holding the board settings, if not
-+      tfa98xx.cnt.
+-	afe->regmap = afe_priv->audsys;
+-	ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++	if (afe_priv->data->own_regmap) {
++		struct resource res;
 +
-   '#sound-dai-cells':
-     const: 0
++		/*
++		 * Keep our cache out of the syscon regmap: in cache only mode
++		 * it would swallow the clock gate writes done while resuming.
++		 */
++		ret = of_address_to_resource(dev->parent->of_node, 0, &res);
++		if (ret)
++			return dev_err_probe(dev, ret, "could not get registers\n");
++
++		/* Shared with the syscon, so not requested */
++		afe->base_addr = devm_ioremap(dev, res.start, resource_size(&res));
++		if (!afe->base_addr)
++			return dev_err_probe(dev, -ENOMEM, "could not map registers\n");
++	} else {
++		afe->regmap = afe_priv->audsys;
++		ret = regmap_attach_dev(dev, afe->regmap, &regmap_config);
++		if (ret)
++			return dev_err_probe(dev, ret, "regmap_attach_dev fail\n");
++	}
+ 
+ 	/* enable clock for regcache get default value from hw */
+ 	afe_priv->pm_runtime_bypass_reg_ctl = true;
+@@ -2290,12 +2307,20 @@ static int mt8192_afe_pcm_dev_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, ret, "failed to resume device\n");
+ 	}
+ 
+-	ret = regmap_reinit_cache(afe->regmap, &regmap_config);
++	if (afe_priv->data->own_regmap) {
++		afe->regmap = devm_regmap_init_mmio(dev, afe->base_addr,
++						    &regmap_config);
++		ret = PTR_ERR_OR_ZERO(afe->regmap);
++		if (ret)
++			afe->regmap = NULL;
++	} else {
++		ret = regmap_reinit_cache(afe->regmap, &regmap_config);
++	}
+ 	pm_runtime_put_sync(dev);
+ 	afe_priv->pm_runtime_bypass_reg_ctl = false;
+ 
+ 	if (ret)
+-		return dev_err_probe(dev, ret, "regmap_reinit_cache fail\n");
++		return dev_err_probe(dev, ret, "regmap init fail\n");
+ 
+ 	regcache_cache_only(afe->regmap, true);
+ 	regcache_mark_dirty(afe->regmap);
+diff --git a/sound/soc/mediatek/mt8192/mt8192-dai-tdm.c b/sound/soc/mediatek/mt8192/mt8192-dai-tdm.c
+index 8867389b2f7f..9a9e8c1137c8 100644
+--- a/sound/soc/mediatek/mt8192/mt8192-dai-tdm.c
++++ b/sound/soc/mediatek/mt8192/mt8192-dai-tdm.c
+@@ -563,7 +563,7 @@ static int mtk_dai_tdm_hw_params(struct snd_pcm_substream *substream,
+ 
+ 	/* set tdm */
+ 	if (tdm_priv->bck_invert)
+-		regmap_update_bits(afe->regmap, AUDIO_TOP_CON3,
++		regmap_update_bits(afe_priv->audsys, AUDIO_TOP_CON3,
+ 				   BCK_INVERSE_MASK_SFT,
+ 				   0x1 << BCK_INVERSE_SFT);
  
 
 -- 
