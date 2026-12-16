@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797454821;
-	b=V7/qWDxzjp4h7xi9h8apfEiIpbFmBdtJcFdagn2d6fAiNeW+rAAuz4wNixytNObBXzUN
-	 3t1qFrn20ZxO1HU6Ner3fop+5RycFkVq9ksobRvFkVtyGdBX6vuZ4rrL/qU28/HD0yzZW
-	 7FgoKx8ckclyc2zWMF4YdV0q2SgewqXSp9uNfvic+sXcMyyC4v1FlxOso3AhlKezWHMcD
-	 xVTDAhPtd37l1R/hDuzdeRKEp2nIW3ywVC2bUv/P13EiiSOd+duWJE+m0Y2wnd1TY9eim
-	 /fYEnkOS8QZDF4aJaVM4o6U4P8syb+nK6muRawp5FWqw+faALNW98Ggi36koY6wT3LA==
+	t=1797454816;
+	b=IVGb/Igpd955YNYJ9yMPbIwIaZ46e/pS0eDt6RKdBQzb2UNCPiSZN0niJvC2Oz/HqSTn
+	 8xH/VhwklRRnbAVrX89llBFHqVxLADWYwwF5Rf6tQ8LO+EpARsd0yqw0sp9Q1L4GLHVxm
+	 wLyEzN3DYlVhv6M9JZfuRwOj4fXJcRNkKJp4f2sNNKLF+TPKTVvlSBQjgYJlw8+1YfhQC
+	 cr+qIwa0M/jGYZUNXPQG5AqSTGmbJ2TMG4DeQwaKqgHdRtC5I/Y2f8t5lmxTv9dckQSC9
+	 411RkiqlugZBwUQcDcRh7Y7xbpF+7KWnrOarzNS+NkAnZ4SdgE2f9RcAri7fUk9wl8g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454816;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=;
-	b=LH5AxdKN88RORaaTvbfPpP7QyenI0d4AjO8CTacSUhnL+trRAYYIOne91SRIadOizJDS
-	 XYfVR9V6CDZwepCszIQUB4moVWu+/sOzQwX2SRrsJL/IFDp/xYXXMf1lbsGo1ubKR5Ku0
-	 LmgAC9sTGQQXyveKTCir7lRy3sQkbZ0oHkKbaZ1Em1GjE02on0Z6hEWwHmgSp4pSLXK9R
-	 AQqr0D1GLzd6y31lUYQoAOMrB9Wm8eIxA/2tzB/c3mmPem0JNv9QaVZP9v64FZ0UXYXSl
-	 fxwuDFtDwvixejr7v6/q79OPCZJSLqxYv187A/ek2LRKP1YVpIzg0XKwM+zE0e6gc6Q==
+	bh=/oLx38B3usT9nRoAM0ZDzpZcw3gRqo6Wg5huepQk6Os=;
+	b=vcvSxrtkLjWaPtrdA71V0lcuj2kdbdWNob1g8KtGs8w+ouLG+XL1tCJ43tnRuqiwuj9P
+	 GYOKCsXRJpmS35vdXLu88crfLspWIQInVLv12IoGPkfc5BqWUZM9bXWkkrNNZuDbocMsE
+	 K5rm2InSLyVFcxnTZLE64AVoqe/de1AZTLMiYRhX6HxkOTZG0Ac7Qs05yQuJ3EFkruk36
+	 oEGazIxGES6xB+Io9TjLC6G/Mff7IkCogbWv04lnWU1RIQFkjA/+f/b7sAIQpYAgUDPCh
+	 Gt2Vez/j2RAXTDPyeGyYkt6zFZn9UtnMtd9vc/XQ5W+5Pi7Ud2qvy+EC5A2aT1gt3FQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glC914Zz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrON9r2W;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EADA4606A69C;
-	Wed, 16 Dec 2026 21:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F20606A69D;
+	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glC914Zz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrON9r2W
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797454820;
-	b=HM5lL8HUo0NWDDyYMtrM447zUx9rP5s372mwzrb5L7dLYpywGgfnTk1jRYpg9hf1RN+O
-	 Rkzo8NjkR5t2fTUQODNvpRosqMRaQeHH0k3gxyTgYBY4wHqnn+iqoVx9KCQtxWujGT1ap
-	 tg0PS8DwBhrRWIywXjgWs/fv8DOfovyoVlz3qFGpolAEItES9xEhDUukT1g0lDQvOjfZM
-	 QTJCmFvkTcxCpXnZuhYQRbdB/bexAL1ad5ocDc9c+xiJZEwBh03QiGQ+RYl2ap7zsR8qD
-	 zSfTUClTj00+SFX0zrkUYbhyXJNGwBLyfbWiBhdelorwk7zFd4k3clPdjA3W9d3Ab2g==
+	t=1797454815;
+	b=NoYBdXIuVGg19F+79yKry/J9WwIpy2dLgN+FkFcEh/O6yYrb184udfdYLhkqBgXRRVb8
+	 BkhP7R4TAIPM4utismlUeFuyn5NeyO0bBUtabIYquOsnm6iNapIzeleUVFzLU4N3PI9VG
+	 cPriPLWjeGNZ+ZhQl07ttivUU2Bh7ZU41k+07xMV7qpCzrqMUruWnij/9GeMUhfPenllF
+	 m3AOLFwryvxukAjOlgNBbO5HcbKXGAr/YBtgdLeJg5sfIK2BQTkUzTp7EGx1ZFbo48hi4
+	 vasclhzn+PVRFh4Ilew16QJRvN05AimviNUmSRAwfrDemd3YcpunJaTnnRk63m4DTUA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797454820;
+	c=relaxed/relaxed; t=1797454815;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=;
-	b=FXzdLYyMNsg96DPMBO8Ea8f6hZOnWyOopy3AMftWnXvhf3JsVIGe5Ei0jGZLRTaTVZy3
-	 tDHVJqfDaZDiBjHNSyi8IiK3xkr7TvDEQKOwkuzJOUqZJnww7nQWoBvOneS03qVHiGS7w
-	 G9p5Dziv8a+7az5RTc8LVCbISS/ecoopYe3L5YtsYPAxiXpFsq7WXx1ArqtCtQytGZzHp
-	 xtUhX4CSeHfS6d/ReTevbPzj4lAkv6GTmGryNTW13IPsMvbCP27ZguQ/khzRYLbThOYof
-	 ZVV5bPs0G9Hz8GTZ7Vyi3RU3wG1N1Y5W7yScR61qiQJYPXZ704LBqCGzctTH4TVFp7Q==
+	bh=/oLx38B3usT9nRoAM0ZDzpZcw3gRqo6Wg5huepQk6Os=;
+	b=r0/tweXpEdcltp67vbVBwgeIRXpCG5HbGmLGoTzIZwVSDsSa7p/uvbqVD6kBfEAUrgvM
+	 DdIBcjIi+T1iofDTzbNB96OWwnT45JpwxVSJmOV47p3zw2GS3EbIVQjR5ja2aifuDa+J6
+	 JdRyggDhXlDtabuYhYecXAOq6Yi7Rp6ZtsyicMv/5c2h4PeaDtzrEABkWxOA7tUEAxfmN
+	 mdvLiM+Z6X4h/Pg3esPINGx7BgW1ZR41uWvI0LZgLPS0DH/tIkQNVNi7oiEG34yC5XQWu
+	 VBZR0JA00rVcNEFtMiIsM0d/xM/pbbNy+C3sOA+KwjRXbf/HE9PcbCs/2gOyTymkK0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DEA21F0156E;
-	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D7BA1F00936;
+	Wed, 16 Dec 2026 21:00:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454820;
-	bh=puNbtBfi9fLDzphvKZe639o0ugshQb8HampTnVhJxeQ=;
+	s=k20260515; t=1797454815;
+	bh=/oLx38B3usT9nRoAM0ZDzpZcw3gRqo6Wg5huepQk6Os=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=glC914ZzAgTI/+PWQpI4lt5qe9DSaVd2hxYRC21pH46hRLHUi9a593XbpKMBsucox
-	 eiJ9ZSdo1o/JFRCh+kykPNuQ6jVe3m3yISHHaVOOpNqk9z0k4mD08SngYd6U2TJi1M
-	 u/xLCdby3Fo/so9MzrpuTNK1JgqF27wQ8GB1VThVpJdtjYTYYR97J2mRnRjdmNVB34
-	 I1q+uHH9h2Of7SKRRedCWyrZow0pqLqGFKffJu90SsizxRKzP4lWhB3G+KQSP3sdDR
-	 PdxsabzKNX8PfIAmEFraGuGyZwuKTTlGVTwLXGiPhqBho+89BDMKQ+pPoz+94kjn0n
-	 QVl3iWftbyJ5w==
+	b=PrON9r2WXod7Tje3ueQpZrU/O9rARWBM16cS9iTeZARshptf1eDbaJtLoYWEp7w5g
+	 FJS3MxbwnnVlOfU6qv2+ZUUPunWCGrnTq3mY7oYsbFm86H54oY7bK2y7e4BpXFyUt+
+	 F/NrflB7dToIMiMXeyBT/nst5QazIEZEQ6TDtNypSzxi29YVpl3NGMSEWrZBdp9OVI
+	 gsm+Q67IoV0C2XhOkRrDK3/3ZoskWZAGRfkG0AkDrbXSTDvFhcxNIYq5WorGWKCny4
+	 66EVQCribA2WHlGdVzcOcrTneBpd0xyw/Dkpm3Xs95idhVgqMoksPxVlaW0ozKMBdk
+	 e4TxOHJI8ZY4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 293D654928;
-	Wed, 16 Dec 2026 21:00:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A6B8D54903;
+	Wed, 16 Dec 2026 21:00:13 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 02:30:25 +0530
-Subject: [PATCH v3 16/16] ASoC: mediatek: Add MT6983 sound card
+Date: Thu, 17 Dec 2026 02:30:14 +0530
+Subject: [PATCH v3 05/16] ASoC: dt-bindings: Add MediaTek MT6983 AFE
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-audio-v3-16-d756b6ec56c3@yahoo.com>
+Message-Id: <20261217-aries-audio-v3-5-d756b6ec56c3@yahoo.com>
 References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 In-Reply-To: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -101,11 +101,11 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  David Heidelberg <david@ixit.cz>, Stephan Gerhold <stephan@gerhold.net>, 
  Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=8919;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797454810; l=11723;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=iES0h6M0XTLxtPTkdePabddepk4RsFWCbdEVkOWUGA4=;
- b=sNzJ1jh01okU66GQCr1PPDdUl+sioopoOwxyEZPScHPMALD9tYdvaOIOPUrGvssnbjU3W91LZ
- RRihQWuCidkCr6lREDeKaqkbNDPXfN7FKwo++c3b6VttZW135x6dHpo
+ bh=2UMLYJw9RpuKhsrgf2TNoeTHHY9kv+7ywf7AFVMWJdk=;
+ b=KqJaE2/NhaClEfgLao8AgqHxgQzq4LyabC3sHgtkRmuraiTONIRu6rRaIPsc4ti7tj67j5b1M
+ ulsVc2tKJ2NCK/JBeJkfRqSLWC5wAHF4mIaV/+UE1bAYcI9/dy6M1lR
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -116,286 +116,316 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a machine driver for MT6983 (Dimensity 9000) boards with speaker
-amplifiers on the enhanced TDM output, which expect four 32 bit slots at
-48 kHz, and analog microphones on an MT6338 codec.
+The AFE of the MT6983 (Dimensity 9000) is close to the MT8192 one, but
+it has no audiosys reset, its bus DCM isn't controlled in infracfg, it
+has no infracfg audio clocks, and it has an audio SRAM for its capture
+buffers.
 
-The capture links are only added when the board describes the ADDA_IN_BE
-link.
+Its clock list is the MT8192 one without the two infracfg clocks in the
+middle of it (aud_infra_clk and aud_infra_26m_clk), so describe it in
+its own schema rather than as a variant of the MT8192 one. The clock
+names are kept from MT8192, as the AFE driver is shared with it. The
+audio SRAM is referenced with the generic sram property.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- sound/soc/mediatek/Kconfig               |  11 ++
- sound/soc/mediatek/mt8192/Makefile       |   1 +
- sound/soc/mediatek/mt8192/mt6983-sound.c | 229 +++++++++++++++++++++++++++++++
- 3 files changed, 241 insertions(+)
+ .../bindings/sound/mediatek,mt6983-audio.yaml      | 288 +++++++++++++++++++++
+ 1 file changed, 288 insertions(+)
 
-diff --git a/sound/soc/mediatek/Kconfig b/sound/soc/mediatek/Kconfig
-index b294f8548737..fb581aff669c 100644
---- a/sound/soc/mediatek/Kconfig
-+++ b/sound/soc/mediatek/Kconfig
-@@ -322,6 +322,17 @@ config SND_SOC_MT8192
- 	  Select Y if you have such device.
- 	  If unsure select "N".
- 
-+config SND_SOC_MT6983_SOUND
-+	tristate "ASoC Audio driver for MT6983 boards with TDM speaker amplifiers"
-+	depends on SND_SOC_MT8192 && I2C
-+	select SND_SOC_MT6338
-+	select SND_SOC_TFA9865
-+	help
-+	  This adds the ASoC machine driver for MediaTek MT6983 boards
-+	  with speaker amplifiers on the enhanced TDM output.
-+	  Select Y if you have such device.
-+	  If unsure select "N".
-+
- config SND_SOC_MT8192_MT6359_RT1015_RT5682
- 	tristate "ASoC Audio driver for MT8192 with MT6359 RT1015 RT5682 codec"
- 	depends on I2C && GPIOLIB
-diff --git a/sound/soc/mediatek/mt8192/Makefile b/sound/soc/mediatek/mt8192/Makefile
-index 242fd7e5b580..98bb887433e4 100644
---- a/sound/soc/mediatek/mt8192/Makefile
-+++ b/sound/soc/mediatek/mt8192/Makefile
-@@ -15,3 +15,4 @@ snd-soc-mt8192-afe-y := \
- obj-$(CONFIG_SND_SOC_MT8192) += snd-soc-mt8192-afe.o
- obj-$(CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682) += \
- 	mt8192-mt6359-rt1015-rt5682.o
-+obj-$(CONFIG_SND_SOC_MT6983_SOUND) += mt6983-sound.o
-diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediatek/mt8192/mt6983-sound.c
+diff --git a/Documentation/devicetree/bindings/sound/mediatek,mt6983-audio.yaml b/Documentation/devicetree/bindings/sound/mediatek,mt6983-audio.yaml
 new file mode 100644
-index 000000000000..6a5bf818e5ba
+index 000000000000..5024ce244d5f
 --- /dev/null
-+++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
-@@ -0,0 +1,229 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * MediaTek MT6983 ALSA SoC machine driver for ETDM speaker amplifiers
-+ * and MTKAIF microphone capture.
-+ */
++++ b/Documentation/devicetree/bindings/sound/mediatek,mt6983-audio.yaml
+@@ -0,0 +1,288 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/sound/mediatek,mt6983-audio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/sizes.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
++title: MediaTek MT6983 AFE PCM controller
 +
-+#include "../common/mtk-soc-card.h"
-+#include "../common/mtk-soundcard-driver.h"
++maintainers:
++  - Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +
-+static int mt6983_etdm_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
-+				       struct snd_pcm_hw_params *params)
-+{
-+	/* the amplifiers expect four 32 bit slots at 48 kHz */
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->min = 48000;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE)->max = 48000;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->min = 4;
-+	hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS)->max = 4;
-+	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
-+			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
-+	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
++description:
++  The audio front end of the MediaTek MT6983 (Dimensity 9000), a variant
++  of the MT8192 one. Its registers are in the audsys syscon, the parent
++  node, which also provides the audio clock gates.
 +
-+	return 0;
-+}
++properties:
++  compatible:
++    const: mediatek,mt6983-audio
 +
-+/*
-+ * The playback memory interfaces feed ETDM_OUT_BE without a sample rate
-+ * converter, so the front ends have to run at the 48 kHz of the back end.
-+ */
-+static int mt6983_playback_startup(struct snd_pcm_substream *substream)
-+{
-+	int ret;
++  clocks:
++    items:
++      - description: AFE clock
++      - description: ADDA DAC clock
++      - description: ADDA DAC pre-distortion clock
++      - description: ADDA ADC clock
++      - description: ADDA6 ADC clock
++      - description: Audio low-jitter 22.5792m clock
++      - description: Audio low-jitter 24.576m clock
++      - description: Audio PLL1 tuner clock
++      - description: Audio PLL2 tuner clock
++      - description: Audio Time-Division Multiplexing interface clock
++      - description: ADDA ADC Sine Generator clock
++      - description: audio Non-LE clock
++      - description: Audio DAC High-Resolution clock
++      - description: Audio High-Resolution ADC clock
++      - description: Audio High-Resolution ADC SineGen clock
++      - description: Audio ADDA6 High-Resolution ADC clock
++      - description: Tertiary ADDA DAC clock
++      - description: Tertiary ADDA DAC pre-distortion clock
++      - description: Tertiary ADDA DAC Sine Generator clock
++      - description: Tertiary ADDA DAC High-Resolution clock
++      - description: Mux for audio clock
++      - description: Mux for audio internal bus clock
++      - description: Mux main divider by 4
++      - description: Primary audio mux
++      - description: Primary audio PLL
++      - description: Secondary audio mux
++      - description: Secondary audio PLL
++      - description: Primary audio en-generator clock
++      - description: Primary PLL divider by 4 for IEC
++      - description: Secondary audio en-generator clock
++      - description: Secondary PLL divider by 4 for IEC
++      - description: Mux selector for I2S port 0
++      - description: Mux selector for I2S port 1
++      - description: Mux selector for I2S port 2
++      - description: Mux selector for I2S port 3
++      - description: Mux selector for I2S port 4
++      - description: Mux selector for I2S port 5
++      - description: Mux selector for I2S port 6
++      - description: Mux selector for I2S port 7
++      - description: Mux selector for I2S port 8
++      - description: Mux selector for I2S port 9
++      - description: APLL1 and APLL2 divider for I2S port 0
++      - description: APLL1 and APLL2 divider for I2S port 1
++      - description: APLL1 and APLL2 divider for I2S port 2
++      - description: APLL1 and APLL2 divider for I2S port 3
++      - description: APLL1 and APLL2 divider for I2S port 4
++      - description: APLL1 and APLL2 divider for IEC
++      - description: APLL1 and APLL2 divider for I2S port 5
++      - description: APLL1 and APLL2 divider for I2S port 6
++      - description: APLL1 and APLL2 divider for I2S port 7
++      - description: APLL1 and APLL2 divider for I2S port 8
++      - description: APLL1 and APLL2 divider for I2S port 9
++      - description: Top mux for audio subsystem
++      - description: 26MHz clock for audio subsystem
 +
-+	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_RATE, 48000);
-+	if (ret < 0)
-+		return ret;
++  clock-names:
++    items:
++      - const: aud_afe_clk
++      - const: aud_dac_clk
++      - const: aud_dac_predis_clk
++      - const: aud_adc_clk
++      - const: aud_adda6_adc_clk
++      - const: aud_apll22m_clk
++      - const: aud_apll24m_clk
++      - const: aud_apll1_tuner_clk
++      - const: aud_apll2_tuner_clk
++      - const: aud_tdm_clk
++      - const: aud_tml_clk
++      - const: aud_nle
++      - const: aud_dac_hires_clk
++      - const: aud_adc_hires_clk
++      - const: aud_adc_hires_tml
++      - const: aud_adda6_adc_hires_clk
++      - const: aud_3rd_dac_clk
++      - const: aud_3rd_dac_predis_clk
++      - const: aud_3rd_dac_tml
++      - const: aud_3rd_dac_hires_clk
++      - const: top_mux_audio
++      - const: top_mux_audio_int
++      - const: top_mainpll_d4_d4
++      - const: top_mux_aud_1
++      - const: top_apll1_ck
++      - const: top_mux_aud_2
++      - const: top_apll2_ck
++      - const: top_mux_aud_eng1
++      - const: top_apll1_d4
++      - const: top_mux_aud_eng2
++      - const: top_apll2_d4
++      - const: top_i2s0_m_sel
++      - const: top_i2s1_m_sel
++      - const: top_i2s2_m_sel
++      - const: top_i2s3_m_sel
++      - const: top_i2s4_m_sel
++      - const: top_i2s5_m_sel
++      - const: top_i2s6_m_sel
++      - const: top_i2s7_m_sel
++      - const: top_i2s8_m_sel
++      - const: top_i2s9_m_sel
++      - const: top_apll12_div0
++      - const: top_apll12_div1
++      - const: top_apll12_div2
++      - const: top_apll12_div3
++      - const: top_apll12_div4
++      - const: top_apll12_divb
++      - const: top_apll12_div5
++      - const: top_apll12_div6
++      - const: top_apll12_div7
++      - const: top_apll12_div8
++      - const: top_apll12_div9
++      - const: top_mux_audio_h
++      - const: top_clk26m_clk
 +
-+	return 0;
-+}
++  interrupts:
++    maxItems: 1
 +
-+static const struct snd_soc_ops mt6983_playback_ops = {
-+	.startup = mt6983_playback_startup,
-+};
++  memory-region:
++    description: memory region for audio DMA buffers
++    maxItems: 1
 +
-+static int mt6983_capture_startup(struct snd_pcm_substream *substream)
-+{
-+	int ret;
++  power-domains:
++    maxItems: 1
 +
-+	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_RATE, 48000);
-+	if (ret < 0)
-+		return ret;
++  sram:
++    maxItems: 1
++    description:
++      Phandle of the audio SRAM, used for the capture buffers.
 +
-+	ret = snd_pcm_hw_constraint_single(substream->runtime, SNDRV_PCM_HW_PARAM_CHANNELS, 1);
-+	if (ret < 0)
-+		return ret;
++  mediatek,apmixedsys:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: The phandle of the mediatek apmixedsys controller
 +
-+	/* the VUL12 buffer is in audio SRAM */
-+	ret = snd_pcm_hw_constraint_minmax(substream->runtime, SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
-+					   0, SZ_32K);
-+	if (ret < 0)
-+		return ret;
++  mediatek,topckgen:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: The phandle of the mediatek topckgen controller
 +
-+	return 0;
-+}
++required:
++  - compatible
++  - clocks
++  - clock-names
++  - interrupts
++  - power-domains
++  - mediatek,apmixedsys
++  - mediatek,topckgen
 +
-+static const struct snd_soc_ops mt6983_capture_ops = {
-+	.startup = mt6983_capture_startup,
-+};
++additionalProperties: false
 +
-+/* FE */
-+SND_SOC_DAILINK_DEFS(playback1,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("DL1")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
 +
-+SND_SOC_DAILINK_DEFS(playback12,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("DL12")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+SND_SOC_DAILINK_DEFS(capture1,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("UL1")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+/* BE */
-+SND_SOC_DAILINK_DEFS(etdm_out,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("ETDMOUT")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+SND_SOC_DAILINK_DEFS(adda_in,
-+		     DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
-+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
-+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-+
-+enum {
-+	MT6983_PLAYBACK1,
-+	MT6983_PLAYBACK12,
-+	MT6983_ETDM_OUT,
-+	MT6983_CAPTURE1,
-+	MT6983_ADDA_IN,
-+};
-+
-+static struct snd_soc_dai_link mt6983_dai_links[] = {
-+	[MT6983_PLAYBACK1] = {
-+		.name = "Playback_1",
-+		.stream_name = "Playback_1",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
-+			    SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.playback_only = 1,
-+		.ops = &mt6983_playback_ops,
-+		SND_SOC_DAILINK_REG(playback1),
-+	},
-+	[MT6983_PLAYBACK12] = {
-+		.name = "Playback_12",
-+		.stream_name = "Playback_12",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
-+			    SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.playback_only = 1,
-+		.ops = &mt6983_playback_ops,
-+		SND_SOC_DAILINK_REG(playback12),
-+	},
-+	[MT6983_ETDM_OUT] = {
-+		.name = "ETDM_OUT_BE",
-+		.no_pcm = 1,
-+		.playback_only = 1,
-+		/* default when the board only sets dai-format */
-+		.dai_fmt = SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF |
-+			   SND_SOC_DAIFMT_CBC_CFC,
-+		.be_hw_params_fixup = mt6983_etdm_hw_params_fixup,
-+		SND_SOC_DAILINK_REG(etdm_out),
-+	},
-+	[MT6983_CAPTURE1] = {
-+		.name = "Capture_1",
-+		.stream_name = "Capture_1",
-+		.trigger = {SND_SOC_DPCM_TRIGGER_PRE, SND_SOC_DPCM_TRIGGER_PRE},
-+		.dynamic = 1,
-+		.capture_only = 1,
-+		.ops = &mt6983_capture_ops,
-+		SND_SOC_DAILINK_REG(capture1),
-+	},
-+	[MT6983_ADDA_IN] = {
-+		.name = "ADDA_IN_BE",
-+		.no_pcm = 1,
-+		.capture_only = 1,
-+		SND_SOC_DAILINK_REG(adda_in),
-+	},
-+};
-+
-+static const struct snd_soc_dapm_widget mt6983_widgets[] = {
-+	SND_SOC_DAPM_SPK("Speakers", NULL),
-+	SND_SOC_DAPM_MIC("Internal Mic", NULL),
-+};
-+
-+static const struct snd_kcontrol_new mt6983_controls[] = {
-+	SOC_DAPM_PIN_SWITCH("Speakers"),
-+	SOC_DAPM_PIN_SWITCH("Internal Mic"),
-+};
-+
-+static struct snd_soc_card mt6983_card = {
-+	.driver_name = "mt6983",
-+	.owner = THIS_MODULE,
-+	.dai_link = mt6983_dai_links,
-+	.num_links = ARRAY_SIZE(mt6983_dai_links),
-+	.dapm_widgets = mt6983_widgets,
-+	.num_dapm_widgets = ARRAY_SIZE(mt6983_widgets),
-+	.controls = mt6983_controls,
-+	.num_controls = ARRAY_SIZE(mt6983_controls),
-+};
-+
-+static struct mtk_platform_card_data mt6983_card_data = {
-+	.card = &mt6983_card,
-+};
-+
-+static const struct mtk_soundcard_pdata mt6983_pdata = {
-+	.card_name = "mt6983-sound",
-+	.card_data = &mt6983_card_data,
-+};
-+
-+static const struct of_device_id mt6983_sound_dt_match[] = {
-+	{ .compatible = "mediatek,mt6983-sound", .data = &mt6983_pdata },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, mt6983_sound_dt_match);
-+
-+static bool mt6983_has_link(struct device_node *np, const char *name)
-+{
-+	const char *link;
-+
-+	for_each_available_child_of_node_scoped(np, child)
-+		if (!of_property_read_string(child, "link-name", &link) &&
-+		    !strcmp(link, name))
-+			return true;
-+
-+	return false;
-+}
-+
-+static int mt6983_sound_probe(struct platform_device *pdev)
-+{
-+	bool capture = mt6983_has_link(pdev->dev.of_node, "ADDA_IN_BE");
-+
-+	mt6983_card.num_links = capture ? ARRAY_SIZE(mt6983_dai_links) : MT6983_CAPTURE1;
-+	/* The microphone widget and its switch come last */
-+	mt6983_card.num_dapm_widgets = capture ? ARRAY_SIZE(mt6983_widgets) : 1;
-+	mt6983_card.num_controls = capture ? ARRAY_SIZE(mt6983_controls) : 1;
-+	return mtk_soundcard_common_probe(pdev);
-+}
-+
-+static struct platform_driver mt6983_sound_driver = {
-+	.driver = {
-+		.name = "mt6983-sound",
-+		.of_match_table = mt6983_sound_dt_match,
-+		.pm = &snd_soc_pm_ops,
-+	},
-+	.probe = mt6983_sound_probe,
-+};
-+module_platform_driver(mt6983_sound_driver);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 ALSA SoC machine driver");
-+MODULE_LICENSE("GPL");
++    audio-controller {
++        compatible = "mediatek,mt6983-audio";
++        clocks = <&audsys 0>,
++                 <&audsys 7>,
++                 <&audsys 8>,
++                 <&audsys 6>,
++                 <&audsys 18>,
++                 <&audsys 1>,
++                 <&audsys 2>,
++                 <&audsys 4>,
++                 <&audsys 3>,
++                 <&audsys 5>,
++                 <&audsys 9>,
++                 <&audsys 10>,
++                 <&audsys 15>,
++                 <&audsys 16>,
++                 <&audsys 17>,
++                 <&audsys 19>,
++                 <&audsys 22>,
++                 <&audsys 23>,
++                 <&audsys 24>,
++                 <&audsys 25>,
++                 <&topckgen 100>,
++                 <&topckgen 101>,
++                 <&topckgen 12>,
++                 <&topckgen 124>,
++                 <&apmixedsys 6>,
++                 <&topckgen 126>,
++                 <&apmixedsys 7>,
++                 <&topckgen 118>,
++                 <&topckgen 1>,
++                 <&topckgen 119>,
++                 <&topckgen 4>,
++                 <&topckgen 154>,
++                 <&topckgen 155>,
++                 <&topckgen 156>,
++                 <&topckgen 157>,
++                 <&topckgen 158>,
++                 <&topckgen 159>,
++                 <&topckgen 160>,
++                 <&topckgen 161>,
++                 <&topckgen 162>,
++                 <&topckgen 163>,
++                 <&topckgen 164>,
++                 <&topckgen 165>,
++                 <&topckgen 166>,
++                 <&topckgen 167>,
++                 <&topckgen 168>,
++                 <&topckgen 174>,
++                 <&topckgen 169>,
++                 <&topckgen 170>,
++                 <&topckgen 171>,
++                 <&topckgen 172>,
++                 <&topckgen 173>,
++                 <&topckgen 131>,
++                 <&clk26m>;
++        clock-names = "aud_afe_clk",
++                      "aud_dac_clk",
++                      "aud_dac_predis_clk",
++                      "aud_adc_clk",
++                      "aud_adda6_adc_clk",
++                      "aud_apll22m_clk",
++                      "aud_apll24m_clk",
++                      "aud_apll1_tuner_clk",
++                      "aud_apll2_tuner_clk",
++                      "aud_tdm_clk",
++                      "aud_tml_clk",
++                      "aud_nle",
++                      "aud_dac_hires_clk",
++                      "aud_adc_hires_clk",
++                      "aud_adc_hires_tml",
++                      "aud_adda6_adc_hires_clk",
++                      "aud_3rd_dac_clk",
++                      "aud_3rd_dac_predis_clk",
++                      "aud_3rd_dac_tml",
++                      "aud_3rd_dac_hires_clk",
++                      "top_mux_audio",
++                      "top_mux_audio_int",
++                      "top_mainpll_d4_d4",
++                      "top_mux_aud_1",
++                      "top_apll1_ck",
++                      "top_mux_aud_2",
++                      "top_apll2_ck",
++                      "top_mux_aud_eng1",
++                      "top_apll1_d4",
++                      "top_mux_aud_eng2",
++                      "top_apll2_d4",
++                      "top_i2s0_m_sel",
++                      "top_i2s1_m_sel",
++                      "top_i2s2_m_sel",
++                      "top_i2s3_m_sel",
++                      "top_i2s4_m_sel",
++                      "top_i2s5_m_sel",
++                      "top_i2s6_m_sel",
++                      "top_i2s7_m_sel",
++                      "top_i2s8_m_sel",
++                      "top_i2s9_m_sel",
++                      "top_apll12_div0",
++                      "top_apll12_div1",
++                      "top_apll12_div2",
++                      "top_apll12_div3",
++                      "top_apll12_div4",
++                      "top_apll12_divb",
++                      "top_apll12_div5",
++                      "top_apll12_div6",
++                      "top_apll12_div7",
++                      "top_apll12_div8",
++                      "top_apll12_div9",
++                      "top_mux_audio_h",
++                      "top_clk26m_clk";
++        interrupts = <GIC_SPI 448 IRQ_TYPE_LEVEL_HIGH>;
++        power-domains = <&spm 13>;
++        sram = <&audio_sram>;
++        mediatek,apmixedsys = <&apmixedsys>;
++        mediatek,topckgen = <&topckgen>;
++    };
 
 -- 
 2.56.1
