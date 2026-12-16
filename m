@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458748;
-	b=f6zFC//Gir9P6w82UBadxKcFgPqqmgjCewpp2togKsBcrFWoaHfjFg/226EmJ2Y35Myh
-	 sPpvvX2xN77E8C3sjwg7rnlq7/6JFaccoCf8ImjDS/vl3RjMdxeA3d06owPPDGAcJJn/x
-	 eZYCOYDYlDzxrn3DuZAJGfOCXWJ0rnsVy2Mp13XrOaws9QtycD5jI9pdLcgiHMdvxu2Nl
-	 2y42CF1oaJnkHd8ebKT82jgu2sgjKoLkvA7Ld0bI5t3vKhgg6RgNa4tvvdj80wz8mhHia
-	 4qM9uXrW4yb0rvXwWk9kBRDO5OZMxgWksGFHI2W5dkzS2VMHZ7FECUjV7InbZbji7fQ==
+	t=1797458743;
+	b=TcakxMcKlSIxAg7VsP4aj3wAuvyuCuE2x2HS4ahHiR1rKv0j4DPChXtkFqGbCAmzw82Q
+	 t+BCN2ybNPVypvWicjsZ30PjzIxBNeBeP6agtfT3QSHtz3LQY6GJTauKk01aYi22wXpAC
+	 4s1MkhEI3+TVPsutLTcaHlZLGxGjgrDo4qi5KPFCco17zyT7NCzKMK3iT/y5anBIBS1NN
+	 N/PPX/nw9dRnAoniIG8djilxsoB+pXkJkubbeFVtUvEIvPwS/PWE70VCfI61ro4fjP0g/
+	 uFb8zEr62areHiplYoIUcpjJW59NL6EcPFwE40jh2zENIaujxBiFlhbv0HgzxWEkGkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-	b=WUnMi78kQE0v3zetvTXoYb8oi98kazuQ2O3qvUe120jK/u6jeN3EG16HiGI7O3tkc6OP
-	 w97POi4SqAgiaJkjP7Le2qPMrwYhubxc8T2oHA922LB3YVmRiEs0Z0sBLMvBdoIoXfUox
-	 dx5d+kGBO+vcfRILZ121ON6/FxqlNAZ/R7pGHwB0RXylrCbvimxX+fsJ2Ieg4PrMBMPyp
-	 mkrJOfG4dc0mUBBzrJEgcwgBCqDnKKSSdW/xBYLUI2SH1H90gniTnZaavYp6OWLzF36DT
-	 BxiEJMu00dMEP1l8rGOzHQgsidghuadxWTLCqtJifD5wLc4mN4vZF5qze9+YTA2GLwA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dK/ThTHoyOP3dUQNmdWHruHdntN15SCeEM0SRiQQCqs=;
+	b=pmFBwrVgys75BNi9cDYs/qOOZI8rwjY7BjUXJ6wn2Tcs9lhX3B9wQw1F8uXuCf76J5Rv
+	 7EWLMdNXZexgOWmnsihf7uhPt35KNcmLf003OOxHTpWlldgtox2eavlwL9/FPjvdI5WlD
+	 4Dvn6goLytGJJTYpFGJbVZbYdS2xLKrt55TeE/wleBmwJSeH7+T0ezRalhS7/BTbsAfee
+	 hupme4JK8ki7+z//Fbh2RtdlR+d/88AxwC8Cx33U9CLJwwYWFlE/l3kIxKCJRZ4YhnMVi
+	 f1Qi3q3rkfwkvr5AbY6QCpRDJWV3hKvLd1+5YsP9msGC6SU6/zRxgI3EL9GZjLcFoIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alDbx1Tn;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5jUSyO7;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE453606A6BC
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 22:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE453606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD3C606A322
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 22:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD3C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alDbx1Tn
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5578d07096so88475066b.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:05:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5jUSyO7
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so42947a12.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:05:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797458746; x=1798063546; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-        b=alDbx1TnVnCjfAr+3ASNGhX7N1zj/gXukVz6FN8Lbjlpc3r7bmhoOfq6ynbaW7eQ84
-         nDFOASuIyKROcfS8qctZXJNUW/2WuVa2wCKSi+XBeF1E9/dsa9ht501kzV5Cw6IbvS8g
-         0FLu2jHf1P0I9UtaOZkS/M2MMaVATaoepuYbAV14zXMGtHBYbOsn8V988ONYxI0zmEOX
-         unwNRalE566OMGmcGOkffvjNO095WTm9eDW2uew2HEoJ09YAIM0LhqlQSdOQOhmu3huo
-         r/LZEmRXZ00ESSySTEi7ObZHaMDNg2B0urzPJr7l8zTTi09AVgd1YWB5Q6KcI0Wbvspl
-         GI2w==
+        d=gmail.com; s=20260707; t=1797458741; x=1798063541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dK/ThTHoyOP3dUQNmdWHruHdntN15SCeEM0SRiQQCqs=;
+        b=v5jUSyO7BdYvnRqqnJTtjqxvOGHTP8+FH/vm/5sAbBUCkhq2a0jE1Aw4AE6hCT7nvI
+         lFIzcBdsSBfHR9sPlez0WpGtLE/7EZ8YpoGHvjHSNjYk6TyJS3r9DAWeXrJSFrU8NyIL
+         TnV0xtYh9dLg3ZiKfmU9EFh/fv/tPhHp73EHesWl/w489paZoEWrR2qYqLSRaBBihOFM
+         L64Bh8o0E3XjLESVuu8XLxttk6XfP+AkdNlNNIN9sc0wONioIGrC0GMA/g/LbwaBA/Wt
+         wKxbp5XX6HDaV/yWBxJ+Eg94EbLCVGPdjhIzv6PVX1qe6etkdYlJbOUWa8Jire0nmj6X
+         rdGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797458746; x=1798063546;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=75SU3F76+8bq+iSmhr8gBaIvrWdb8he2M2B7kYsla/Q=;
-        b=hMLafztWjxPxCyAfJV94RZx8DF5n9gErkrgGb+XdSwy/RCE9Dxh8Cenugsj/TVUaW+
-         zf5Y2YbUC0gSM27QnbPQIsoWmxKjc6d6aPUMlxe88IvNdBYWMD/vk8Co8ioc5RqPB/Ir
-         30HIi0p2T6vRa7S/NxGV12Cw/XHrN1xyffApSck5FBkPbG5GHwzC66SzrvBgEzZ3Ojmt
-         lrNGmkRjtfiPclY0csrFuZNcZ+siv+HxG9oNqM5831v5NjdhI6OJRXjrkT/CvV+8fVMO
-         IKd0eWd0bPgfjyucCw0X7dLd8a0aTe4AWA7u6EmIfs+XFefHzZpnU88SkR4N+V+sqreA
-         6ePw==
-X-Forwarded-Encrypted: i=1; AL+hErEj4wPgSVy7+WiewFo/33cC4ys8Sgb5M3+mLQ90xwW0TRrEBd4y3trhtrVWJQqjw4TqUZBhgmwE59ts@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/FYV89Qyr+ODfvmEuHWxZHaLdqsnfPTqrU0dnZewAWKkVIJDM
-	VMH/Ad9UsG1R96r+NttaLXYZYg5M6sPUe0dPGttEOFOno6pfXx640xkE
-X-Gm-Gg: AZFdTZe77fwjkF43ZQaDY17WCe5fbuaYjnYLBz6YkHQOjofz4UBDPDbRsKofJCnmDjG
-	fO0vCo+1ecVIymu0k6yUZ9vFk056LgAnwxsbVgadLCfXZ7mUcwMTkqmUma18646MUR2FYm9Oi1l
-	FdpBPMj+xWt2oWUB1v4jSYtD1VfADxYZmOFRp5ZJ+84wElvZ3vfvLR0Ebm3SPwLU4X36cATr+SP
-	EEHFoaK5lFiy07044VxLBpV+NcJXWOFZ0RxATGOMZ9RgSvl4wgU8lWwv4PgWX+c3zsxhfuFpr53
-	DSHcqD4W06CInm2T5jVUmWDvCu5V0Vxdgpe+v+A309z7hagaf5BKCDT4PXkGrcBcnof0qGG0Neo
-	aJwhp5pUcGwJB7XA7A6pPthNok6t8L+KM9mPBUE6Bin9/cd8oHPIzLrysVhaOVcom/lPy33vn63
-	1y9PsqiiWsnxCX8Tw+7z4wDnszrBa6CVEsZW/OgnuVZTLGvzoO60b6OKFfacNaQG3q5B43zz0qs
-	KI6Pn38Jn74mGnD9f+bsX2hhLt5cJTZs9i1S8UCKhRNbwOmcj2QJySlJwFbPRm7931fNscmrqME
-	6rFg5WFdb2xFv1d1yQK/UxHlqip208X6f1UO5IpqxnG1d3jR
-X-Received: by 2002:a17:906:31c1:b0:c56:7f75:dd5d with SMTP id a640c23a62f3a-c56915cdcfamr83622166b.6.1797458745825;
-        Wed, 16 Dec 2026 14:05:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797458741; x=1798063541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dK/ThTHoyOP3dUQNmdWHruHdntN15SCeEM0SRiQQCqs=;
+        b=QfZ9IVMwMr/ijUkeesq0iISbeZsLGd2P1vjWO1Sui5gltfgEAtmh2jc6X5+YrPMU93
+         pb8Bm9FhT6rWWDjcMYRByNiIoSfmFnAlJnpK2kLwSaymj7NOqwBE5+2fDc1Kw51cI/PN
+         B9LIVUTYi54c1rS+fU/oI+2p1zXb1bTsl9czdYVc96L4FctDSUZ03RjXBbZAGa/rz9NE
+         Ij5iVwDCYupJMkNY16cnrWdH9kqqjgFB9H1mLM2KPxDcnn8pVuOGHZt0Ha7wyBxyUwL7
+         mOdvsUqWlBzHYPXqqnaeUs/6RIRBrrgEil0/4yVJJBmO0SnDIKZaVi1slQi6/QgZzETC
+         7GlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvEu6thlaE6aHtd9zWVL8tDwJ6ncXj98L2P/21Isds/Ex8j9CiuD1Fk1hGdUC+zPFu8iHJgpFSO9dA@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPfSkuerVj6r6nnrVTdhQEcu8fLCfTuBg1ZHw9xsfkDiWXy4o0
+	JRyToNgyDMFttJakg/R8cm0bQuw29WZzhmL5tWXyrTGY67PwTjVH41Dp
+X-Gm-Gg: AZFdTZcwWQzRvTes0e8MQyu3VtFN3BXe84fY0fdzkYcpi9n4kUqP/3j+cKAz1IQZzSU
+	plR0Tt1aJyBR8CLNgEI5Hf4XfHN7jYL5fJvMhaXm7AlBWSlclaajsrPFHZoYx4HlNHMMrHC2CWS
+	urg4Q7yUuFtziODrrrdjYhm3wOT5YT5Ws5TzCKeGzaO/7IMholebskdJSGTfqUuBtngurTd6LbL
+	70z4XxPjbiyokSbswaIJoXUurxx7AlA+FB4NLI2wWOLz21xmeiLQWiSVUbqyPHy7+yTk+50JUGB
+	kxQCXkEju3UQ2wm2kN5QkhSBXY7mOiKQIGDCuJhUJkfw8ld57+6VWwL3H7RMK13weDQYErmxK1S
+	ht6hRMGuAe52wStRsgnpOloFmf8QJMD2EpawsNyvoRFKvRvhZj178YZAasZn0yMQaESxGknsIB6
+	BdbHE4BP5+Uf1P1xjtAiRMDuRAm1uK8vIihsRu26DcE0aMD3XVTiKI1YzUlskcvS2d84Gyxxtlo
+	ypSi/21w/h5ZBh7zNVC+kkxhrhIbXEOc/8w9GhrJkEhXt9N0b+Yr6g334xo/a/Wrx9Ks6lvW0kY
+	pmbvl4djG9c3oigZm2VhOwvlKSFvR+vnExS0HHv4I+l7XQo=
+X-Received: by 2002:a05:6402:a0ca:b0:6ba:4a8b:96ca with SMTP id 4fb4d7f45d1cf-6c96067cceemr2155723a12.8.1797458741255;
+        Wed, 16 Dec 2026 14:05:41 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c90202cf7bsm1520017a12.10.2026.12.16.14.05.44
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8fa90f3d4sm1531391a12.1.2026.12.16.14.05.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:05:45 -0800 (PST)
+        Wed, 16 Dec 2026 14:05:40 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: netdev@vger.kernel.org,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -97,12 +96,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH net-next v3 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
-Date: Wed, 16 Dec 2026 23:05:36 +0100
-Message-ID: <20261216220536.320251-5-wafgo01@gmail.com>
+Subject: [PATCH net-next v3 0/4] net: dsa: b53: BCM53134 reset GPIO and 2.5G IMP
+Date: Wed, 16 Dec 2026 23:05:32 +0100
+Message-ID: <20261216220536.320251-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216220536.320251-1-wafgo01@gmail.com>
-References: <20261216220536.320251-1-wafgo01@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,372 +111,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The IMP port of BCM53134 is a SerDes. Until now it worked only
-because CFE did set it up. After a switch reset it is in default
-mode and no traffic passes.
+On ASUS RT-AX56U (BCM6755) a BCM53134 switch is connected to the SoC
+with 2500base-x on the IMP port. The switch reset is a SoC GPIO.
 
-The SerDes is the same block as on Northstar Plus, but it is reached
-through the port 4 MII page and has only one lane. Use the existing
-b53_serdes PCS for it in the MDIO driver and add the 53134 specific
-setup from the vendor driver: set DETECT2P5_CTRL, put the SerDes in
-fiber mode, force 2.5G and restart the PLL sequencer. Check that the
-PLL locks. If the SerDes already runs at 2.5G, do nothing.
+Until now the IMP link only worked because CFE did set up the switch.
+With these patches b53 can reset the switch from DT and set up the
+IMP SerDes itself, like the vendor driver does.
 
-The CPU port needs phy-mode "2500base-x" and a fixed-link, like the
-vendor driver forces the IMP port up. The SerDes is forced, so there
-is no in-band AN. For in-band mode the PCS still reports the link
-from the SGMII status register, polled by phylink because the MDIO
-host has no link interrupt. No serdes_link_set: a powered down
-SerDes would never report link again.
+Patch 2 changes the reset GPIO to logical values. The BCM47xx GPIO is
+marked active low, so the behaviour there does not change. I could not
+test BCM47xx, I have no such board.
 
-Warn if the SerDes can not be set up, e.g. when B53_SERDES is not
-enabled.
+Tested on RT-AX56U after cold and warm boot: switch reset by GPIO,
+SerDes PLL locks, 2.5G IMP link, ping (also 1472 bytes) and iperf3
+~930 Mbit/s both ways on lan1, link down/up of the SoC side. Without
+CONFIG_B53_SERDES there is no traffic after the switch reset. The
+board DTS and the SoC side (SYSTEMPORT driver) are sent separately.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- drivers/net/dsa/b53/Kconfig      |   4 +-
- drivers/net/dsa/b53/b53_mdio.c   |  27 ++++++
- drivers/net/dsa/b53/b53_serdes.c | 141 +++++++++++++++++++++++++++++--
- drivers/net/dsa/b53/b53_serdes.h |  24 ++++++
- 4 files changed, 189 insertions(+), 7 deletions(-)
+Florian, in v2 you asked to move b53_serdes_init() into
+b53_switch_register(). I kept it in the MDIO probe, because
+B53_SERDES can be a module while b53_common is built in, the same
+reason srab calls it from its own probe. If you still prefer it, I
+can add an optional callback in b53_io_ops for v4.
 
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff5..2008aeabade0 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -21,6 +21,7 @@ config B53_SPI_DRIVER
- config B53_MDIO_DRIVER
- 	tristate "B53 MDIO connected switch driver"
- 	depends on B53
-+	depends on B53_SERDES || !B53_SERDES
- 	help
- 	  Select to enable support for registering switches configured through MDIO.
- 
-@@ -46,4 +47,5 @@ config B53_SERDES
- 	depends on B53
- 	default ARCH_BCM_NSP
- 	help
--	  Select to enable support for SerDes on e.g: Northstar Plus SoCs.
-+	  Select to enable support for SerDes on e.g: Northstar Plus SoCs
-+	  and the BCM53134 IMP port.
-diff --git a/drivers/net/dsa/b53/b53_mdio.c b/drivers/net/dsa/b53/b53_mdio.c
-index fc1ce57a80a3..f676306756b4 100644
---- a/drivers/net/dsa/b53/b53_mdio.c
-+++ b/drivers/net/dsa/b53/b53_mdio.c
-@@ -26,6 +26,7 @@
- #include <net/dsa.h>
- 
- #include "b53_priv.h"
-+#include "b53_serdes.h"
- 
- /* MII registers */
- #define REG_MII_PAGE    0x10    /* MII Page register */
-@@ -268,6 +269,16 @@ static int b53_mdio_phy_write16(struct b53_device *dev, int addr, int reg,
- 	return mdiobus_write_nested(bus, addr, reg, value);
- }
- 
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+static u8 b53_mdio_serdes_map_lane(struct b53_device *dev, int port)
-+{
-+	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT)
-+		return 0;
-+
-+	return B53_INVALID_LANE;
-+}
-+#endif
-+
- static const struct b53_io_ops b53_mdio_ops = {
- 	.read8 = b53_mdio_read8,
- 	.read16 = b53_mdio_read16,
-@@ -281,6 +292,10 @@ static const struct b53_io_ops b53_mdio_ops = {
- 	.write64 = b53_mdio_write64,
- 	.phy_read16 = b53_mdio_phy_read16,
- 	.phy_write16 = b53_mdio_phy_write16,
-+#if IS_ENABLED(CONFIG_B53_SERDES)
-+	.phylink_mac_select_pcs = b53_serdes_phylink_mac_select_pcs,
-+	.serdes_map_lane = b53_mdio_serdes_map_lane,
-+#endif
- };
- 
- #define B53_BRCM_OUI_1	0x0143bc00
-@@ -342,6 +357,18 @@ static int b53_mdio_probe(struct mdio_device *mdiodev)
- 
- 	dev_set_drvdata(&mdiodev->dev, dev);
- 
-+	/* The SerDes setup needs to know the chip */
-+	if (b53_switch_detect(dev))
-+		return dev_err_probe(&mdiodev->dev, -EINVAL,
-+				     "failed to detect switch\n");
-+
-+	if (dev->chip_id == BCM53134_DEVICE_ID) {
-+		ret = b53_serdes_init(dev, B53_CPU_PORT);
-+		if (ret)
-+			dev_warn(&mdiodev->dev, "IMP SerDes not set up: %pe\n",
-+				 ERR_PTR(ret));
-+	}
-+
- 	ret = b53_switch_register(dev);
- 	if (ret)
- 		return dev_err_probe(&mdiodev->dev, ret,
-diff --git a/drivers/net/dsa/b53/b53_serdes.c b/drivers/net/dsa/b53/b53_serdes.c
-index 7460122f6abc..bf0394cfaeea 100644
---- a/drivers/net/dsa/b53/b53_serdes.c
-+++ b/drivers/net/dsa/b53/b53_serdes.c
-@@ -7,6 +7,7 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/kernel.h>
- #include <linux/phy.h>
-@@ -22,19 +23,31 @@ static inline struct b53_pcs *pcs_to_b53_pcs(struct phylink_pcs *pcs)
- 	return container_of(pcs, struct b53_pcs, pcs);
- }
- 
-+static u8 b53_serdes_page(struct b53_device *dev)
-+{
-+	/* The BCM53134 IMP SerDes is reached through the port 4 MII page */
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return B53_PORT_MII_PAGE(4);
-+
-+	return B53_SERDES_PAGE;
-+}
-+
- static void b53_serdes_write_blk(struct b53_device *dev, u8 offset, u16 block,
- 				 u16 value)
- {
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_write16(dev, B53_SERDES_PAGE, offset, value);
-+	u8 page = b53_serdes_page(dev);
-+
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_write16(dev, page, offset, value);
- }
- 
- static u16 b53_serdes_read_blk(struct b53_device *dev, u8 offset, u16 block)
- {
-+	u8 page = b53_serdes_page(dev);
- 	u16 value;
- 
--	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
--	b53_read16(dev, B53_SERDES_PAGE, offset, &value);
-+	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
-+	b53_read16(dev, page, offset, &value);
- 
- 	return value;
- }
-@@ -46,8 +59,10 @@ static void b53_serdes_set_lane(struct b53_device *dev, u8 lane)
- 
- 	WARN_ON(lane > 1);
- 
--	b53_serdes_write_blk(dev, B53_SERDES_LANE,
--			     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
-+	/* The BCM53134 SerDes has only one lane */
-+	if (dev->chip_id != BCM53134_DEVICE_ID)
-+		b53_serdes_write_blk(dev, B53_SERDES_LANE,
-+				     SERDES_XGXSBLK0_BLOCKADDRESS, lane);
- 	dev->serdes_lane = lane;
- }
- 
-@@ -65,6 +80,83 @@ static u16 b53_serdes_read(struct b53_device *dev, u8 lane,
- 	return b53_serdes_read_blk(dev, offset, block);
- }
- 
-+/* Force the BCM53134 IMP SerDes to 2.5G fiber mode, sequence from the
-+ * vendor driver.
-+ */
-+static int b53_serdes_53134_config(struct b53_device *dev, u8 lane,
-+				   phy_interface_t interface)
-+{
-+	unsigned int timeout = 10;
-+	u16 ctrl, sts;
-+	u32 reg;
-+	int ret;
-+
-+	if (interface != PHY_INTERFACE_MODE_2500BASEX)
-+		return -EINVAL;
-+
-+	/* do not restart the PLL when it already runs at 2.5G */
-+	ret = b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
-+			 &sts);
-+	if (ret)
-+		return ret;
-+	ctrl = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_MISC1,
-+			       SERDES_DIGITAL_BLK);
-+	if ((sts & SGMII_STATUS_PLL_LOCK) && (ctrl & MISC1_FORCE_2P5G))
-+		return 0;
-+
-+	ret = b53_read32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL,
-+			 &reg);
-+	if (ret)
-+		return ret;
-+	reg &= ~DETECT2P5_CTRL_VALUE_MASK;
-+	reg |= FIELD_PREP(DETECT2P5_CTRL_VALUE_MASK, 1);
-+	ret = b53_write32(dev, B53_53134_SGMII_PAGE, B53_53134_DETECT2P5_CTRL,
-+			  reg);
-+	if (ret)
-+		return ret;
-+
-+	ctrl = b53_serdes_read(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			       SERDES_XGXSBLK0_BLK);
-+	ctrl &= ~XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
-+			 SERDES_DIGITAL_BLK,
-+			 FIBER_MODE_1000X | SIGNAL_DETECT_EN |
-+			 INVERT_SIGNAL_DETECT | COMMA_DET_EN);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL_MISC1,
-+			 SERDES_DIGITAL_BLK,
-+			 MISC1_REFCLK_SEL_50MHZ | MISC1_FORCE_2P5G);
-+	b53_serdes_write(dev, lane, B53_SERDES_DIGITAL5_MISC6,
-+			 SERDES_DIGITAL5_BLK, MISC6_OS2_MODE);
-+	b53_serdes_write(dev, lane, B53_SERDES_MII_REG(MII_BMCR),
-+			 SERDES_MII_BLK, BMCR_FULLDPLX | BMCR_SPEED1000);
-+
-+	ctrl |= XGXS_CONTROL_START_SEQ;
-+	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
-+			 SERDES_XGXSBLK0_BLK, ctrl);
-+
-+	do {
-+		ret = b53_read16(dev, B53_53134_SGMII_PAGE,
-+				 B53_53134_SGMII_STATUS, &sts);
-+		if (ret)
-+			return ret;
-+		if (sts & SGMII_STATUS_PLL_LOCK)
-+			break;
-+		usleep_range(1000, 2000);
-+	} while (--timeout);
-+
-+	if (!timeout) {
-+		dev_err(dev->dev, "IMP SerDes PLL did not lock\n");
-+		return -ETIMEDOUT;
-+	}
-+
-+	dev_dbg(dev->dev, "IMP SerDes status 0x%04x\n", sts);
-+
-+	return 0;
-+}
-+
- static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 			     phy_interface_t interface,
- 			     const unsigned long *advertising,
-@@ -74,6 +166,9 @@ static int b53_serdes_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	u8 lane = pcs_to_b53_pcs(pcs)->lane;
- 	u16 reg;
- 
-+	if (dev->chip_id == BCM53134_DEVICE_ID)
-+		return b53_serdes_53134_config(dev, lane, interface);
-+
- 	reg = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_CONTROL(1),
- 			      SERDES_DIGITAL_BLK);
- 	if (interface == PHY_INTERFACE_MODE_1000BASEX)
-@@ -99,6 +194,22 @@ static void b53_serdes_an_restart(struct phylink_pcs *pcs)
- 			 SERDES_MII_BLK, reg);
- }
- 
-+static void b53_serdes_53134_get_state(struct b53_device *dev,
-+				       struct phylink_link_state *state)
-+{
-+	u16 sts;
-+
-+	if (b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
-+		       &sts)) {
-+		state->link = false;
-+		return;
-+	}
-+
-+	state->link = !!(sts & SGMII_STATUS_LNK_STAT);
-+	state->speed = sts & SGMII_STATUS_SPD_2P5G ? SPEED_2500 : SPEED_1000;
-+	state->duplex = DUPLEX_FULL;
-+}
-+
- static void b53_serdes_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
- 				 struct phylink_link_state *state)
- {
-@@ -106,6 +217,11 @@ static void b53_serdes_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	u8 lane = pcs_to_b53_pcs(pcs)->lane;
- 	u16 dig, bmsr;
- 
-+	if (dev->chip_id == BCM53134_DEVICE_ID) {
-+		b53_serdes_53134_get_state(dev, state);
-+		return;
-+	}
-+
- 	dig = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_STATUS,
- 			      SERDES_DIGITAL_BLK);
- 	bmsr = b53_serdes_read(dev, lane, B53_SERDES_MII_REG(MII_BMSR),
-@@ -156,7 +272,18 @@ void b53_serdes_link_set(struct b53_device *dev, int port, unsigned int mode,
- }
- EXPORT_SYMBOL(b53_serdes_link_set);
- 
-+static unsigned int b53_serdes_inband_caps(struct phylink_pcs *pcs,
-+					   phy_interface_t interface)
-+{
-+	/* the BCM53134 IMP SerDes is forced to 2.5G, no in-band AN */
-+	if (pcs_to_b53_pcs(pcs)->dev->chip_id == BCM53134_DEVICE_ID)
-+		return LINK_INBAND_DISABLE;
-+
-+	return 0;
-+}
-+
- static const struct phylink_pcs_ops b53_pcs_ops = {
-+	.pcs_inband_caps = b53_serdes_inband_caps,
- 	.pcs_get_state = b53_serdes_get_state,
- 	.pcs_config = b53_serdes_config,
- 	.pcs_an_restart = b53_serdes_an_restart,
-@@ -239,6 +366,8 @@ int b53_serdes_init(struct b53_device *dev, int port)
- 	pcs->dev = dev;
- 	pcs->lane = lane;
- 	pcs->pcs.ops = &b53_pcs_ops;
-+	/* without a link interrupt phylink has to poll */
-+	pcs->pcs.poll = !dev->ops->irq_enable;
- 
- 	return 0;
- }
-diff --git a/drivers/net/dsa/b53/b53_serdes.h b/drivers/net/dsa/b53/b53_serdes.h
-index 3d367c4df4d9..04e856c37b57 100644
---- a/drivers/net/dsa/b53/b53_serdes.h
-+++ b/drivers/net/dsa/b53/b53_serdes.h
-@@ -91,12 +91,36 @@
- #define  RXFIFO_ERR_DET			BIT(14)
- #define  TXFIFO_ERR_DET			BIT(15)
- 
-+/* SERDES_XGXSBLK0_XGXSCONTROL */
-+#define B53_SERDES_XGXS_CONTROL		B53_SERDES_MII_REG(0)
-+#define  XGXS_CONTROL_START_SEQ		BIT(13)
-+
-+/* SERDES_DIGITAL_MISC1 */
-+#define B53_SERDES_DIGITAL_MISC1	B53_SERDES_MII_REG(8)
-+#define  MISC1_FORCE_2P5G		BIT(4)
-+#define  MISC1_REFCLK_SEL_50MHZ		(0x3 << 14)
-+
-+/* SERDES_DIGITAL5_MISC6 */
-+#define B53_SERDES_DIGITAL5_MISC6	B53_SERDES_MII_REG(0xa)
-+#define  MISC6_OS2_MODE			1
-+
- /* Block offsets */
-+#define SERDES_XGXSBLK0_BLK		0x8000
- #define SERDES_DIGITAL_BLK		0x8300
- #define SERDES_ID0			0x8310
-+#define SERDES_DIGITAL5_BLK		0x8340
- #define SERDES_MII_BLK			0xffe0
- #define SERDES_XGXSBLK0_BLOCKADDRESS	0xffd0
- 
-+/* BCM53134 IMP SGMII registers */
-+#define B53_53134_SGMII_PAGE		0xe6
-+#define B53_53134_DETECT2P5_CTRL	0x00
-+#define  DETECT2P5_CTRL_VALUE_MASK	GENMASK(7, 0)
-+#define B53_53134_SGMII_STATUS		0x40
-+#define  SGMII_STATUS_LNK_STAT		BIT(0)
-+#define  SGMII_STATUS_SPD_2P5G		BIT(9)
-+#define  SGMII_STATUS_PLL_LOCK		BIT(11)
-+
- struct phylink_link_state;
- 
- static inline u8 b53_serdes_map_lane(struct b53_device *dev, int port)
+Changes in v3:
+- patch 1: add Reviewed-by from Florian and Krzysztof
+- patch 2: on BCM47xx only -EPROBE_DEFER is fatal again, other GPIO
+  request errors mean no reset GPIO, like before (Sashiko)
+- patch 3: say 2500base-x instead of SGMII, mention that SPEED_2500
+  is now handled for all chips (Sashiko)
+- patch 4 (all Sashiko):
+  - check the return value of the register reads in the 53134 setup
+  - warn if the SerDes can not be set up
+  - do not restart the PLL when the SerDes already runs at 2.5G
+  - no in-band AN on 53134 (pcs_inband_caps), link state from the
+    SGMII status register, poll the PCS on the MDIO host
+  - no serdes_link_set on the MDIO host: in in-band mode it powered
+    the SerDes down on link down and the link never came back
+    (tested with a local in-band DT)
+
+Changes in v2:
+- patch 2: use gpiod_set_value_cansleep(), return GPIO lookup errors
+  (e.g. -EPROBE_DEFER), BCM47xx returns NULL for an invalid GPIO
+- patch 3: add Florian's Reviewed-by
+- patch 4: rework as Florian suggested: use the b53_serdes PCS with a
+  lane map for the IMP port, port 4 MII page, one lane; only the 53134
+  specific setup is new; check PLL_LOCK; DETECT2P5_CTRL as 32-bit
+  read-modify-write; no magic values
+- needs CONFIG_B53_SERDES for the IMP SerDes setup
+
+v2: https://lore.kernel.org/all/20261209213540.409737-1-wafgo01@gmail.com/
+v1: https://lore.kernel.org/all/20261207221352.64396-1-wafgo01@gmail.com/
+
+Wadim Mueller (4):
+  dt-bindings: net: dsa: brcm,b53: Add reset-gpios
+  net: dsa: b53: Get reset GPIO from device tree
+  net: dsa: b53: Allow 2.5G on BCM53134 IMP port
+  net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
+
+ .../devicetree/bindings/net/dsa/brcm,b53.yaml |   4 +
+ drivers/net/dsa/b53/Kconfig                   |   4 +-
+ drivers/net/dsa/b53/b53_common.c              |  27 ++--
+ drivers/net/dsa/b53/b53_mdio.c                |  27 ++++
+ drivers/net/dsa/b53/b53_priv.h                |  15 +-
+ drivers/net/dsa/b53/b53_serdes.c              | 141 +++++++++++++++++-
+ drivers/net/dsa/b53/b53_serdes.h              |  24 +++
+ 7 files changed, 221 insertions(+), 21 deletions(-)
+
+
+base-commit: b7b7a42a794cd3db87b993dd6ae806271a039263
 -- 
 2.56.1
 
