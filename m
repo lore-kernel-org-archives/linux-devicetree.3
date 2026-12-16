@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416435;
-	b=qh2gSZKOez3jsHBng3fPQcJniE8kVgSpSk7i+iCCUUvn3NoqfxqnSinndIes/VY/YDI4
-	 tjHGtpDK5t/MlVldhEAfL/eplFzGFTxdh6dwKDZYykVf7JhNyElwiUifUCTO8W5M9MVho
-	 oEc4HXB7yiX8OHVNXMm3q/bEh3dqNXFFq03O+vfDy3W2aaUGCeGVWkW+H9j5aXQHCILZC
-	 W8n13daTOwlabX8LfDAFakZp1IQiphUaIoPbpd7c5H+3MUjwgoJI2TEwcZNOU4gUaJF8O
-	 lU++CcEOzaE1338EsBrsWYo/zdFF2lPJP+P2JqcHnxRhKCJlOcwhTVKLIRcBQO8cBgg==
+	t=1797416518;
+	b=HxcEEnKhGvpjlsXv1yCEa+Rz4NJyp5qymJy6BKB8EK1bF7XPspH6Vf1I1fDkAkWBk8zx
+	 Ci+ePQGFpzpsVMuVIN904Hgt9XtY9te7YB9MOQcGu56C5r0W6ckOjMgF/1YKyJ8k4ogCz
+	 miAHe5fYjgR7pnpJG/vt5IUJl8Y6qNLcdbOM9GSqBDbv2Lb3JdpW3HW9OyxeoEQdPqKGg
+	 K/MoLyKpJF+Kr06PT8CBLNl+yfhKBLBtyTL8HwZSq66jhSTFwWZHQOKqdj5EMvfZqOKsJ
+	 bUdmTYmg163U0b74W+XcMQhzmGwlIRkmdGQq0NFufVImjn3RkQZQZnn2xuFCdZlIX6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416435;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	b=DCFUr3Ct9iZby9WvFtGWh3HVeMbMwq1/8mUILBHVm2yf1b62tHN8Ca7c/vsOzmy2iAw5
-	 ATGq+HzqsQdYHBz5WkJhxUeU4y/gklYCDeSG9Czm+y0ibrKyhJUkKQUEx5j8TC5xlToyH
-	 ew676zeEGEoywA4Z55visplQBDW/l6UBPNTXE3u/0iTfA7kitAVNF5QDrTXHW1WqU65YZ
-	 iBHPv8ie7UgfAxKf4MQ1OEEkIHc3bmb0pnTSBbgE84Vws83TeiR5lZD/fwN/taAbuv7B7
-	 pl8aH+ICUNcrH6AVL1RzVq6DN2tmNMPUuhPLMVCHYaNcOUhw5R1pQ0CQ/NQUphgg02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416518;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6vAdC/vIQrJUidgKOS1OPCQBkmtTAzFtY8ODQEgnKtk=;
+	b=5cScbTi/ElqNXP5bfICOwXD18TmjjssskwhLC5eiSZ5hvMY7AMmHUEeQmKj26ndHHxcp
+	 1tvHXojxEmL2zDLNx1xBkzF39bCh5UJkqQpnK0ftrU/5Pgyiiq+zPeogaanOlYlhYfGB1
+	 XigA0CaXYiUbxgTcLOM6V80DotJ+TuDOXCrYu8UNSXUZ2yp/L8xSh5pONedBhutqkIhIL
+	 tD160epLg+RF7Lp8N04ZBDQmofUTCIO8cJyY4x1jxOGfFnttMAuJf8sGcYZpyGKU+fN6c
+	 qV2KYySzPAWZPfvfEIRhbC93Jpsopz2mrf8DaxHE5Fup2to0O2/Afby1IZpJB4DiaFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlp+ROsa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33B4A606A320;
-	Wed, 16 Dec 2026 10:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B4A606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 10:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1KLfBVs
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D76D41F01562;
-	Wed, 16 Dec 2026 10:20:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nlp+ROsa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07F71F00936;
+	Wed, 16 Dec 2026 10:21:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416434;
-	bh=o9lShr/EmoEUD2EFdP+duJtonyP7dK41M2UvdTPFn5Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d1KLfBVsjBxjcd7YOKZTrd5J4TIr31Cls3/H5p7+O91hNp7I5UqorpOJgVBb/92sF
-	 9VET1T5j8HXDDnIeMRgOgxMuuu8vnZpMpCvTtUfZCysoXh4nW3Zsj2lllM90Xm2sTg
-	 nBjGJKTuL3hfGxulay3Psj5HKp1ETVm2ZeUY+cf4X/+HAMISuwtLWw0CmJP2sJ/quc
-	 9l5oyGXFTJvCQ07tBzymzsqKwAvfXfd6BWUEy6pQE+L61Rgt0y0h3ssxrAlYdCssJw
-	 klHB1NGbR6irKTV3fCrBH9iLop2VGqXTd/FAWQ3XnrC6iIsfotKTaVh60gxgnlOn7e
-	 JeCOUyn5sNuSQ==
-Date: Wed, 16 Dec 2026 11:20:30 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: mfd: qcom,tcsr: document the Seca TCSR
-Message-ID: <th3ef237o6kymr4fbazh7xaknchv67nn6qvx7chlhmqfhyl6pf@du2nhb7vtns3>
-References: <20261215-seca-tcsr-v1-1-80a26802d220@oss.qualcomm.com>
- <179741278357.18224.1634271520004680559.b4-reply@b4>
+	s=k20260515; t=1797416518;
+	bh=6vAdC/vIQrJUidgKOS1OPCQBkmtTAzFtY8ODQEgnKtk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Nlp+ROsal+H0dozAxav2zKBsvDQUdTpt5v10DUEKucX4+ICmh7KmO5/dDTWSCfPpq
+	 odqcVIqEf9o1KDHbVWl+BktC29J+vfHE91Y0VZHcMUlPodm2X5Uxo4JJkyFWxxBpnt
+	 5udGo2Q87s/tbd3xOrxlAiyVdcCPWfU95gclmPG+JnBXGjsixUFgRAcFO2LBZU8OOt
+	 NgXIWQEBSuLmhYuPSLjTLBlu1QoQ3y6YO0w7TfIRTfWhguuJO8SozvpZz4SjX9k+kV
+	 62q/LxB+EVG7fdOXkMO1MpHVReVIBRvq6S6m34+4Txd+e9/l9xjvwlyGClVnlukt5c
+	 7Eo3/7OBOjAGg==
+Message-ID: <sashiko-outbox-272737@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/13] accel: rocket: Keep GEM buffer pages below 4 GiB
+ on 32-bit NPU SoCs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216095343.2504526-12-midgy971@gmail.com>
+References: <20261216095343.2504526-12-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,36 +60,184 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179741278357.18224.1634271520004680559.b4-reply@b4>
+Date: Wed, 16 Dec 2026 10:21:57 +0000
 
-On Wed, Dec 16, 2026 at 10:19:43AM +0100, Krzysztof Kozlowski wrote:
-> On 2026-12-15 16:19 +0100, Bartosz Golaszewski wrote:
-> > Document the TCSR register block on the Qualcomm Seca SoC.
-> > 
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
-> > This depends on the series fixing the compatible for the Seca TCSR Clock
-> > Controller[1].
-> 
-> Then please stack them together rather, so dependency will be explicit
-> and Lee could ack it so everything will go via one tree.
->
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] accel/rocket: drm_gem_shmem_object_free() bypasses kref, racing
+  with mmap
+- [Medium] accel/rocket: unconditional -ENOMEM without DMA zones on <=3D 4
+  GiB boards
+- [Medium] accel/rocket: UAF on devm rdev->cores during unbind in
+  create_bo/postclose
+- [Medium] accel/rocket: TOCTOU race between reset.pending check and
+  iommu_map_sgtable()
+- [Low] accel/rocket: commit log and comment misattribute GFP_DMA32
+  BUG_ON
+--
 
-Why though? This is targetting a different tree, Lee should take it.
-This is not a fix, it's v7.6 material while the compatible fix should go
-into v7.5. Isn't it what b4 dependencies are for after all?
+commit f78cc466de883b2b8c83a7343b7556f66702f7fc
+Author: Midgy BALON <midgy971@gmail.com>
 
-Bart
+accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
 
-> Also this would answer my earlier question about the missing TCSR
-> compatible (which 1 hour later I found here).
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> Best regards,
-> Krzysztof
-> 
-> -- 
-> Krzysztof Kozlowski <krzk@kernel.org>
+This commit restricts shmem backing pages for rocket GEM buffers to low
+memory on SoCs whose NPU AXI master has 32-bit DMA addressing, falling back
+from GFP_DMA32 to GFP_DMA and returning -ENOMEM if neither zone is enabled.
+
+> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
+ket_gem.c
+> index 7ce991771fc2e..09361f17d9ab9 100644
+> --- a/drivers/accel/rocket/rocket_gem.c
+> +++ b/drivers/accel/rocket/rocket_gem.c
+
+[ ... ]
+
+> @@ -74,6 +76,35 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
+d *data, struct drm_file *
+>  	if (IS_ERR(shmem_obj))
+>  		return PTR_ERR(shmem_obj);
+> =20
+> +	/*
+> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
+> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
+> +	 * the NPU fetches them through the IOMMU and truncates addresses
+> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
+> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
+> +	 * soc_data cached in the DRM device (refcounted, alive while any
+> +	 * fd is open) rather than the devm-allocated cores array, which is
+> +	 * freed on unbind.  GFP_DMA32 requires CONFIG_ZONE_DMA32 (the
+> +	 * allocator BUG_ONs otherwise): fall back to GFP_DMA when only
+> +	 * ZONE_DMA exists, and fail with -ENOMEM when there is no
+> +	 * low-memory zone at all.
+> +	 */
+
+[Severity: Low]
+Is the explanation of GFP_DMA32 without CONFIG_ZONE_DMA32 in this comment
+and the commit message accurate?
+
+When CONFIG_ZONE_DMA32 is disabled, include/linux/gfp.h defines
+OPT_ZONE_DMA32 as ZONE_NORMAL, so gfp_zone(GFP_DMA32) returns ZONE_NORMAL
+without triggering a page-allocator BUG_ON.  Instead, shmem silently
+allocates from ZONE_NORMAL (ignoring ZONE_DMA even if enabled) and
+drm_gem_get_pages() hits its own BUG_ON on 4 KiB pages when a folio PFN is
+at or above 0x100000.
+
+[Severity: Medium]
+Does this series still dereference the devm-allocated rdev->cores array
+without synchronizing against unbind?
+
+As this comment notes, rdev->cores is freed by devres_release_group() in
+rocket_remove() while open fds can still run ioctls and close handlers.
+Both the reset.pending loop later in rocket_ioctl_create_bo() (added in
+commit "accel: rocket: Reset the NPU before detaching the IOMMU on
+timeout") and the attached_vm loop in rocket_postclose() (added in commit
+"accel: rocket: Keep the IOMMU domain attached across jobs") read
+rdev->cores without drm_dev_enter()/drm_dev_exit() or locking:
+
+CPU0 (create_bo / postclose)         CPU1 (rocket_remove)
+for (i =3D 0; i < rdev->num_cores; i++)
+                                     rocket_core_fini(&rdev->cores[core])
+                                     rdev->num_cores--
+                                     rocket_device_fini(rdev)
+                                     devres_release_group(..., rdev_group)
+                                       kfree(rdev->cores)
+  rdev->cores[i].reset.pending
+    <-- use-after-free
+
+In addition, on multi-core SoCs (RK3588), rocket_remove() decrements
+rdev->num_cores without compacting removed slots, so removing a non-last
+core leaves a torn-down slot in 0..rdev->num_cores - 1 while skipping
+active higher-index cores.
+
+> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
+> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
+> +		gfp_t mask =3D mapping_gfp_mask(mapping);
+> +
+> +		if (IS_ENABLED(CONFIG_ZONE_DMA32))
+> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
+A32;
+> +		else if (IS_ENABLED(CONFIG_ZONE_DMA))
+> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
+A;
+> +		else {
+> +			drm_gem_shmem_object_free(&shmem_obj->base);
+> +			return -ENOMEM;
+> +		}
+
+[Severity: High]
+Can calling drm_gem_shmem_object_free() here cause a use-after-free with a
+concurrent mmap()?
+
+drm_gem_shmem_create() already published obj->vma_node via
+drm_gem_create_mmap_offset().  Another thread calling mmap() on
+/dev/accel/accelN with the fake offset can acquire a kref on the object in
+drm_gem_object_lookup_at_offset() before drm_gem_shmem_object_free()
+unconditionally frees shmem_obj without checking obj->refcount:
+
+CPU0 (create_bo)                     CPU1 (mmap)
+drm_gem_shmem_create()
+  drm_gem_create_mmap_offset(obj)
+                                     drm_gem_object_lookup_at_offset()
+                                       kref_get_unless_zero(&obj->refcount)
+                                       drm_vma_offset_unlock_lookup(...)
+drm_gem_shmem_object_free(obj)
+  kfree(shmem_obj)
+                                     drm_vma_node_is_allowed(node, ...)
+                                       <-- use-after-free
+                                     drm_gem_object_put(obj)
+                                       <-- use-after-free / double free
+
+The pre-existing err label at the end of rocket_ioctl_create_bo() has the
+same direct drm_gem_shmem_object_free() call, which is reachable on default
+kernels whenever a later step fails.  Releasing the object with
+drm_gem_object_put() (after teaching rocket_gem_bo_free() to handle a NULL
+bo->vm), or checking zone availability before creating the GEM object for
+this branch, would avoid bypassing the refcount.
+
+[Severity: Medium]
+Should this check whether system RAM actually extends above 4 GiB before
+failing with -ENOMEM?
+
+On an RK3568 board with 4 GiB or less of RAM and an ARM64 kernel built
+under CONFIG_EXPERT with both CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32
+disabled, all physical memory is already below 4 GiB in ZONE_NORMAL, yet
+every DRM_IOCTL_ROCKET_CREATE_BO call will fail with -ENOMEM.  Since
+rocket_device_init() already sets the 32-bit DMA mask on dev->dev via
+dma_set_mask_and_coherent(), gating this block on
+dma_addressing_limited(dev->dev) would avoid breaking <=3D 4 GiB boards.
+
+> +
+> +		mapping_set_gfp_mask(mapping, mask);
+> +	}
+> +
+>  	gem_obj =3D &shmem_obj->base;
+>  	rkt_obj =3D to_rocket_bo(gem_obj);
+
+[Severity: Medium]
+Later in rocket_ioctl_create_bo(), does the unlocked reset.pending check
+added by commit "accel: rocket: Reset the NPU before detaching the IOMMU on
+timeout" have a TOCTOU race with rocket_core_reset()?
+
+Nothing serializes the atomic_read(&rdev->cores[i].reset.pending) check
+and iommu_map_sgtable() (or iommu_unmap() in rocket_gem_bo_free()) against
+rocket_job_timedout():
+
+CPU0 (create_bo)                     CPU1 (rocket_job_timedout)
+atomic_read(&core->reset.pending)
+  /* reads 0 */
+                                     atomic_set(&core->reset.pending, 1)
+                                     rocket_reset(core, sched_job)
+iommu_map_sgtable(vm->domain, ...)
+  rk_iommu_zap_iova_first_last(...)
+                                       rocket_core_reset(core)
+                                         <-- AHB/AXI reset during MMIO
+
+Because rocket_core_reset() asserts the AHB/AXI reset lines while the
+domain is still attached, concurrent IOMMU MMIO zap writes can be lost or
+stall the bus.  Serializing IOMMU map/unmap against rocket_core_reset()
+with a shared lock (such as an rw_semaphore) would close this window.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216095343.2504=
+526-1-midgy971@gmail.com?part=3D11
