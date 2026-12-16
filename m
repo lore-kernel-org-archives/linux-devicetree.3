@@ -1,143 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420875;
-	b=MCMqhuXMhZJXK9byUaiNYuoU7JxFDUDvW8B0AgUQuf8A1fu2h9AhdfvYVMVM4sNllJ69
-	 1z03WmKz9sybutjCKD5q4ZJyURnSL+zM/4TbmrYQStLEjCVTl13QU0x+U5JtjeOecAljh
-	 g9JuHz8I99MIO2aoKahYVyod34pOH709Cp4ocecJ2peOo06yqwmDLvYMvCYQ152vyNin/
-	 ZdbDIPltBCzN2HKViAPc6lFvTU/aocCZw1aDKbckhO4NADDgrXSmrk1TBNY3JdgWypca6
-	 8Aa6g1wz2hoClByL62tOnH+4NxjVi5HdmYzmZRqf2mhGGaw0BpLjTa6eZ5IqU2k+sUg==
+	t=1797420959;
+	b=C5ZJXgO9RiuUhGVrj0vpGIZPrXYl1NlBAqX+HpA77b7kmOh39AsN7AEq5VQmtM2IfuAv
+	 riQt9wtMTlnHegPwKU/rdZoPP5jZmEjAaJhXKYJ+Ui7obk7rnKfa9LGhEsQgn2sBNNRUM
+	 HJvHnsb9dd4OnC40rXuGhzyRdm90iSdjQXQUA9bmD8lQtH9h3RjE5c6mUH8tmiunvaUhj
+	 PD0pua6VyvM2xriYOpPCeaW66qpadVumYa+JlO+up4w0fkB0RRj4/F/+rzcTme2kpO4Eu
+	 IEaXqQsY54I4yDif457YqPa6ZY3BwEXthRcYmaBxK35Bto2lcP11/G9qcrf2yxK2y/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420875;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rhZJTQk5uPz6hD+ml4xvZHd+5QMT5lyrZ9MZQ8vLiRI=;
-	b=fr0DQ21UQS9wKfhgEvTvuxHw5KUyOXFnwHCjl4+TyTolz9CHYADQmD6dg1oPuMak+a7k
-	 yu/B4tCvmnaIw6o99Ez1DnpzWEbc0pcPgYhC4vZTDAqGmiK1F5ebxIAbUxfGGP0MBav0g
-	 IRAR3vj5JZK4yj+AeuyPz2586WgW+58Bay2WhbNcZeIeqE7n6vY8dvk3At3GQszGyiSzQ
-	 zpWGnW9IMonuVvwn4R3lkDOcJSMsv+Lit6QfhgbvFlkYUvTjG7WKbHRewT4bPUFJwkc7L
-	 PyuRzstOPSL+LanQjxcqpojR64tXRgGx8mCc3MQLmhp8A8Lm5HITyCMXwS8Jc27ixhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420959;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/Or0ah64Jf0WG46bMtyAfCjh8/2bnnMPPG1VXUgYOOI=;
+	b=3ksxtDAP9aazvakzM8WvcVfoXqDDgkQW4Pu98CbRXwVZnW78BCJZU5qVRVUAY+pJQ29c
+	 UB8uoGgsHtsA8YTTXdvCUUQ9UtGd0l1C0EaSZsx2+HGSvGzshR+58iCUIRbTMWfiE+jqx
+	 pFM/iVez4sdThJgNZytYxjplIM0veQIyAd8OTc6/B4T1DXjkGiFJLLuMJB9GE60TD+60s
+	 /qE3wUTzODudao3eEv2Ta8CH0uRNQOmZ1495OyohRdSsslQuE0KGarS4+0g6Og0n4KNo6
+	 DgM+mMsuac/C4p6cbvUe75MGhgTL7zvnrV9Lw3tz47mauQhpV9ZOVSvLQvG73nkMQqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BdKy329L;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kiJvUZ0t;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8Bbv1IW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3194B606A321
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3194B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A534E606A321;
+	Wed, 16 Dec 2026 11:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BdKy329L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kiJvUZ0t
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B7pD1859964
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:34:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=rhZJTQk5uPz6hD+ml4xvZHd+
-	5QMT5lyrZ9MZQ8vLiRI=; b=BdKy329LsKYTuvLmbku+TbGWXRbPDeuovkz2ezIs
-	1cTcbvYJSibmjXdSX7T8YIKsM4OEC079SjQqoAaOqlObidgDhPWv/OHARZYgM2Yk
-	cgqRNP11Eie/PSkl04FitH24CRHnavTRTOxCUBLc1uZn1pXoJ4E7EFFzjoFHvNOt
-	NIaj/RJlQCzwQFkYVsN6NTEPFG6sp5KqifsD+ks6956jPCbnmthTedUiaeQa0/em
-	Ev0XLtK9cL5y6lFZZpXEGYmDooaxRDun+G9j0CFOk+JtsdxWUdqkR5X0ssIRwcPi
-	jTb9tELeGJIcZ+IHXAB0aU268tKfsRRPbA8tp7/kbWm49Q==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbn53jb0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:34:34 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5602505b32aso18213141cf.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:34:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797420873; x=1798025673; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rhZJTQk5uPz6hD+ml4xvZHd+5QMT5lyrZ9MZQ8vLiRI=;
-        b=kiJvUZ0tJpoS/WeFEewPDi+uzdcuDgoMZfZDVbb66regOHl3zPUifvO6JOSadvkYvV
-         cNQQODYVIyQj+Cp7vkbzMozb/y+D+ymh9c4jkaqmjL/UCN+5MHNpShNbpl++p8uCEpxZ
-         ycTSATxyTapNoNJXYhseWQHKnSFM9ar8N7bPBU1TIBCUXcLRbRVy74G+LbhpO0XAo2UE
-         iCN4wLqQSitk78EipHoF6OcnPNntLFa5nXY8dBvHKZJx+Juv+Fd4CXJfsqsdSbZrXSsy
-         TVKukA77rf5yDcu6aD00EPIawIJxrZ1/s9rBAQYZUzzgvu3GmsZ4LQupGalLAHJ2q/xi
-         yEjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420873; x=1798025673;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rhZJTQk5uPz6hD+ml4xvZHd+5QMT5lyrZ9MZQ8vLiRI=;
-        b=heM+lXwCHyWThb8ZwYN2I2sGGRoyMciKacolUZbfh/NWV3D4sioVJwmcRW5g3uSdV6
-         R2EWSvvNRL092WciVwHn6IJUNzYHNlv4q1xtZJbX0xu9ggvrorSHqrc6tx2MVTeQAHar
-         CiOzVqR1DydEoQ5n5HRkoOQEm1Mwy4pYvI8+PhXK5tg7VVYvkSH27rGgnH6B2CHKNa57
-         cowxnV1+9EEhj+JJb3hAHIJwx4GxjnzPXxj0mfDqxrCrNsYONK+9sJcY2LO5q5Gt0KG9
-         TKuDvc4WhHTLp44Dl3s5PoMoUMHD3MH0SPb98pkjpAGT70TACpVziN75TUnWD+0xBxJb
-         1RpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZN5prUBsE90hr1j/+3Qj0cGQH4Urr3BhNTQ5UkGdNKZHC99pT+7AkRJTEgMs4eyo3fETxFUGQYTVX@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkCEUHHtuc/uU/QWkmdMvXXzgKhIwISD8XmBkovNg1EWPtQMq+
-	y2J5E+XrywHcGoLE9IP9CD6zzX0B464n+Zquk5QqDXIO54uH5yA0tSuZ9WY9Z99sjSDRiMY1MyU
-	ja8c9yC++qCxeiYkm5g+VUZrgIEjFanSpfhXpp+L4P7STvLy4kqzZLqA1Sq/pVjTf
-X-Gm-Gg: AZFdTZfqS36Lx+33yR+MLJ1oxwiCbKXDOyikBt8DS4LZ9FPSecmLi45xD0A3aToX4yh
-	Os5qb1/QZZGG7aHZX1Z4bfUBgKBHHkxvSEHcEoo46WMsGQxp01uDl4Aur+T9Wc3IfQCdJw7Wl7r
-	U/lic+y+Bz6X5yNNgtZUtw76Zuofe/t0K6febfcABap22z6CG9FH6yBxTu02fPiG2LlIOu1EArK
-	Ya4sKb58+7aneqOvIELOwN31qcI2JCr244dvlp6asHZSZ4WS81sNWRMHugSB6CC6mObUtUqIyIL
-	YcUi7kutUu6wvjZjmeJXRvz5l8ljPniirfZH/yRmexz5H0UQz1K5O+nzFldYM73eF4U4xbOFat7
-	7w3GlK8zvEpus0N2UxUblavCD76W618/7zMZEYP7hKts4xWEmHRiThyFnV3LPqEgfsIUmB1h9SY
-	Y=
-X-Received: by 2002:a05:622a:34a:b0:55e:638e:b464 with SMTP id d75a77b69052e-5603fe44ec4mr27209461cf.29.1797420873008;
-        Wed, 16 Dec 2026 03:34:33 -0800 (PST)
-X-Received: by 2002:a05:622a:34a:b0:55e:638e:b464 with SMTP id d75a77b69052e-5603fe44ec4mr27209021cf.29.1797420872321;
-        Wed, 16 Dec 2026 03:34:32 -0800 (PST)
-Received: from oss.qualcomm.com ([209.198.149.98])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb891csm115733105e9.3.2026.12.16.03.34.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:34:31 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:34:28 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Subject: Re: [PATCH v2 11/17] arm64: dts: qcom: hawi: Drop invalid GXCLKCTL
- fallback
-Message-ID: <hc5lq2u7d3neekqstmbnqazblzfvlilelbckelaaebg3lwagvl@pv3gm5aawppp>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-11-25da554ab8bb@oss.qualcomm.com>
- <af6o6tmfr45oxt7zft3gdppcer2v27twsavpsgurp3e2z5nt2f@3va7vii2cwdy>
- <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8Bbv1IW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A61D1F00936;
+	Wed, 16 Dec 2026 11:35:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420959;
+	bh=/Or0ah64Jf0WG46bMtyAfCjh8/2bnnMPPG1VXUgYOOI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=V8Bbv1IWfIDhzQ8T3R9Azi8YxVAESZQHmC+RNemJYeNldEa11PexEXrGp7J7E6kP7
+	 NRF4XE9VJCnH25giQy4k+8uLEedbcnLeNwW084Nsy5PNwYj5Sb2CgiUSWnwlv98UMw
+	 jfsJZkBYYx0Q1byBI6F4YECF+6sTRcv8ARkP17vGKPi3njREcnH1946dmk45JnKFua
+	 rEThGT94pNkc3JXD5C3nSza8QvseK4q918YrdnT9E7Rn5zssawZvl7yHNlVz4J6MSM
+	 5lvFQ+1YxKW3/e4uEPWTg/beKK97BlcvVOKfdNBqVFgvof0Uy0aivU3KH6YqmUav21
+	 asmPdZ9m0lb1Q==
+Message-ID: <sashiko-outbox-272906@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/7] ASoC: meson: add AUDIN driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Valerio Setti" <vsetti@baylibre.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261216-audin-v6-4-8589dad916ff@baylibre.com>
+References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
+ <20261216-audin-v6-4-8589dad916ff@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -147,59 +60,199 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-flying-meerkat-of-acceptance-b51e0a@quoll>
-X-Proofpoint-GUID: zyHwTtLkHHqI0ZXTL7MasAzgoDQBVa7w
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfXxuMhYYmFg7HY
- 57/g0CumtjlO/ezaKLrcIiQ17UQVvpt1MaWJMuRmcpZT2WPhU1VKsZeWLWixv00znDEGcBLg4hg
- VhmHKYnSnFdxQD1LDZSaOUdfJ/15I4c=
-X-Authority-Analysis: v=2.4 cv=YJsKWhGx c=1 sm=1 tr=0 ts=6b22774a cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=nW3Zyfb0vyv1VB91SdDDGA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=RinT45Mr5fC8sfKEf8IA:9 a=CjuIK1q_8ugA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX1Vwogb5m+aAu
- DInqceUNAH8aZTwcKUNOY3h6gaqs/SEjMZBMK45RZaGZJBDjaSJDfeCD7ZI3lc+9gnePZ1mVE6M
- /5bm/V5oc9E11ztRFyVRe1LgGBtrs0WhBiySzyet4iwD7Bz3aBxXg2Gc3ypHAHgksHX3ACoBrVT
- aZFikZj1AZ+/gzgBIhxhZeAz//3ECuzs8VyKTM+X5xd1HkqJO2xkrnVFauNDfKUR5jLhE12gEZo
- PHAaMCyLyb2mBuhDQ3KMOfdwvHT6twU7BC+LY4up7UnUBEyEgVUz+hAkHWaRXPx2uoPuigxJfsg
- 617qPQoefgFCgDBQ0K1S07VVdkMYsJd+TKkJMCN1NNjLEkHT6Hn5LC0iGG/oV955niZ8LiYEdgo
- 5FC2UPjMjPaYsWRNfjcNyWurFA0DXxAoK5iTvSUtiWiu0aYsyz6TGqLfECV7ULa4jZy4fLcvnaY
- /yNku6HbetAVISI0LQA==
-X-Proofpoint-ORIG-GUID: zyHwTtLkHHqI0ZXTL7MasAzgoDQBVa7w
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0 malwarescore=0
- phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
+Date: Wed, 16 Dec 2026 11:35:58 +0000
 
-On 26-12-16 10:07:39, Krzysztof Kozlowski wrote:
-> On Tue, Dec 15, 2026 at 08:37:02PM +0200, Abel Vesa wrote:
-> > On 26-12-15 19:00:36, Akhil P Oommen wrote:
-> > > From: Taniya Das <taniya.das@oss.qualcomm.com>
-> > > 
-> > > Hawi GXCLKCTL does not share Kaanapali's register layout. Remove the
-> > > Kaanapali fallback compatible so the node is bound only by the
-> > > Hawi-specific driver descriptor.
-> > > 
-> > > Fixes: 6045db811eb4 ("arm64: dts: qcom: Introduce Hawi SoC")
-> > > Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> > > Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-> > 
-> > Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> > 
-> 
-> Commimt msg is not sufficient to justify broken bisectability and users
-> of the DTS (including CURRENT user, so the branch where this is going to
-> be applied). Please do not accept such compatible renames with such poor
-> explanations.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: meson: wrong hrtimer delay on PAUSE_RELEASE in
+  audin_fifo_dai_trigger()
+- [Medium] ASoC: meson: audin_remove() clears static widget priv before
+  component unbind
+- [Medium] ASoC: meson: missing I2S/LEFT_J LRCLK polarity adjustment in
+  audin formatter
+--
 
-Really, register layout difference doesn't warant this fix then?
+commit eb9aa8df3696d897cdd0e5be3c0155a683f6845f
+Author: Valerio Setti <vsetti@baylibre.com>
 
-Or do you want a better explanation than just "register layout
-difference" ?
+ASoC: meson: add AUDIN driver
+
+This commit adds the Amlogic Meson GX AUDIN audio input driver,
+implementing I2S capture formatting and three FIFO DAIs with hrtimer-based
+period polling.
+
+> diff --git a/sound/soc/meson/audin-fifo.c b/sound/soc/meson/audin-fifo.c
+> new file mode 100644
+> index 0000000000000..52c3794c8b7b7
+> --- /dev/null
+> +++ b/sound/soc/meson/audin-fifo.c
+
+[ ... ]
+
+> +static int audin_fifo_dai_trigger(struct snd_pcm_substream *substream, i=
+nt cmd,
+> +				  struct snd_soc_dai *dai)
+> +{
+> +	struct audin_fifo_dai_data *data =3D snd_soc_dai_dma_data_get_capture(d=
+ai);
+> +	struct snd_soc_component *component =3D dai->component;
+> +	int ret;
+> +
+> +	switch (cmd) {
+> +	case SNDRV_PCM_TRIGGER_START:
+> +	case SNDRV_PCM_TRIGGER_RESUME:
+> +	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+> +		/*
+> +		 * Trigger runs in atomic context: use regmap directly since
+> +		 * snd_soc_component_update_bits() takes the component io_mutex.
+> +		 */
+> +		ret =3D regmap_update_bits(component->regmap,
+> +					 dai->driver->base + AUDIN_FIFO_CTRL,
+> +					 AUDIN_FIFO_CTRL_EN, AUDIN_FIFO_CTRL_EN);
+> +		if (ret < 0)
+> +			return snd_soc_ret(component->dev, ret,
+> +					   "Failed to enable FIFO on trigger");
+> +
+> +		WRITE_ONCE(data->running, true);
+> +		hrtimer_start(&data->polling_timer,
+> +			      audin_fifo_bytes_to_ns(data, data->period_bytes),
+> +			      HRTIMER_MODE_REL_SOFT);
+> +		break;
+
+[Severity: Medium]
+Should PAUSE_RELEASE arm polling_timer for the remaining bytes to the next
+period boundary rather than a full data->period_bytes?
+
+audin_fifo_pcm_hw advertises SNDRV_PCM_INFO_PAUSE with periods_min =3D 2,
+and data->last_pos only advances in audin_fifo_timer_cb().  If userspace
+pauses when AUDIN_FIFO_PTR is already near data->last_pos + period_bytes,
+sleeping a full period on unpause lets the pointer wrap past last_pos.
+
+audin_fifo_timer_cb() then computes delta < data->period_bytes, skips
+snd_pcm_period_elapsed_under_stream_lock(), and silently overwrites a full
+buffer of captured audio without reporting an XRUN.
+
+[ ... ]
+
+> diff --git a/sound/soc/meson/audin-formatter-i2s.c b/sound/soc/meson/audi=
+n-formatter-i2s.c
+> new file mode 100644
+> index 0000000000000..8bbb5cdb52dc8
+> --- /dev/null
+> +++ b/sound/soc/meson/audin-formatter-i2s.c
+
+[ ... ]
+
+> +	switch (ts->iface->fmt & SND_SOC_DAIFMT_INV_MASK) {
+> +	case SND_SOC_DAIFMT_IB_NF:
+> +		val =3D AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV;
+> +		break;
+> +	case SND_SOC_DAIFMT_NB_IF:
+> +		val =3D AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV;
+> +		break;
+> +	case SND_SOC_DAIFMT_IB_IF:
+> +		val =3D AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV | AUDIN_I2SIN_CTRL_I2SIN_LRCLK=
+_INV;
+> +		break;
+> +	case SND_SOC_DAIFMT_NB_NF:
+> +		val =3D 0;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret =3D regmap_update_bits(map, AUDIN_I2SIN_CTRL,
+> +				 AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV |
+> +				 AUDIN_I2SIN_CTRL_I2SIN_BCLK_INV, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	switch (ts->iface->fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
+> +	case SND_SOC_DAIFMT_I2S:
+> +		val =3D 1;
+> +		break;
+> +	case SND_SOC_DAIFMT_LEFT_J:
+> +		val =3D 0;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+
+[Severity: Medium]
+Does AUDIN_I2SIN_CTRL_I2SIN_LRCLK_INV need to account for the opposite
+normal LRCLK polarities of SND_SOC_DAIFMT_I2S and SND_SOC_DAIFMT_LEFT_J?
+
+In ASoC, normal LRCLK starts the left channel on the falling edge for I2S
+and on the rising edge for LEFT_J.  aiu_encoder_i2s_set_fmt(), which drives
+the AIU clocks selected here, XORs AIU_CLK_CTRL_LRCLK_INVERT for I2S
+relative to LEFT_J (as axg_tdm_lrclk_invert() also does).
+
+Because audin_formatter_i2s_prepare() sets I2SIN_LRCLK_INV solely from
+SND_SOC_DAIFMT_INV_MASK, I2S | NB_IF and LEFT_J | NB_NF program opposite
+inversion bits despite having the same LRCLK polarity on the bus, swapping
+left and right channels on captured audio.
+
+[ ... ]
+
+> diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
+> new file mode 100644
+> index 0000000000000..058e256883cca
+> --- /dev/null
+> +++ b/sound/soc/meson/audin.c
+
+[ ... ]
+
+> +	ret =3D gx_formatter_create(dev, &audin_dapm_widgets[AUDIN_WIDGET_I2S_F=
+ORMATTER],
+> +				  &audin_formatter_i2s_drv, regmap);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to allocate formatter\n");
+> +
+> +	ret =3D devm_snd_soc_register_component(dev, &audin_component,
+> +					      audin_dai_drv, ARRAY_SIZE(audin_dai_drv));
+> +	if (ret) {
+> +		gx_formatter_free(&audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER]);
+> +		return dev_err_probe(dev, ret, "Failed to register component\n");
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static void audin_remove(struct platform_device *pdev)
+> +{
+> +	gx_formatter_free(&audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER]);
+> +}
+
+[Severity: Medium]
+Can audin_remove() cause a NULL pointer dereference in gx_formatter_event()
+by clearing audin_dapm_widgets[AUDIN_WIDGET_I2S_FORMATTER].priv before the
+devm-registered ASoC component is unregistered?
+
+On driver unbind, __device_release_driver() runs audin_remove() before
+device_unbind_cleanup() triggers devm_component_release():
+
+CPU0                                CPU1
+__device_release_driver()
+  audin_remove()
+    gx_formatter_free()
+      w->priv =3D NULL
+                                    snd_soc_bind_card()
+                                      snd_soc_dapm_new_controls()
+                                        /* copies w with priv =3D NULL */
+                                      gx_formatter_event()
+                                        formatter =3D drvdata; /* NULL */
+                                        formatter->drv  <-- NULL deref
+  device_unbind_cleanup()
+    devm_component_release()
+
+Because audin_probe() never sets drvdata, gx_formatter_event() falls back
+to NULL when w->priv is NULL and crashes in gx_formatter_power_up().
+Mutating the static audin_dapm_widgets[] template also corrupts priv if
+more than one AUDIN device is probed.
+
+Storing the formatter in platform_set_drvdata() (as gx_formatter_probe()
+does) avoids both the teardown race and mutating the static widget array.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-audin-v6-0=
+-8589dad916ff@baylibre.com?part=3D4
