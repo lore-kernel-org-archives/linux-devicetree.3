@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410162;
-	b=DPTUIjZwdwrzkDJEdSWmpYPx21ODAFTS/sl9unetGCFbKNSsPBw48pzMhKZIOalp8eZc
-	 BDZx3AF9Yz1bz0pwFhgF6UkyC1sSikvF0P6t2V9WpXTta9NkKbxcXQoCAU2p0UJwKDcS6
-	 Uyk7RdZBLFF2Xmc9rUMX20RwifUr2wYH0jCXYdhY1n8SrGkd64+VX5dd5+BphsD7kj6iv
-	 jiAXIGwYHfOEc7jA788aAIiJhyVDFfJ83z2pFkTCssn0WyDxFHJrAAy3h6ZJ3kbgkATsh
-	 rb81DwtPnvehzjgYAXSnO3nxtKJBcK90MA3PeaRCu/As8bpc70Q5oJwqNkDCHPsQaGg==
+	t=1797410260;
+	b=P0shFRKkF9xp1vsni2CW0Fps7q/g/0zotddD9xrEJAhRYkANGPBFXxoIdFdb1S+uB1V1
+	 WHU4yFYKvHOyOWNpN7S7dkg6Zf7g0nlrMsP0oGGCnPFG6cwSKANLk+XBBWUg2+Xp2I13u
+	 WaisMdQ148LMjbsdvolo1HQZPLHnd6AiiKDF1hbdm/UsO+6hactgnuhIGjQhxTI75CnDd
+	 KhziFf9dD/W105ttZg31yCMyTrL9DupVWuatcHTMubb1ooEHsoaDmfRUYMMDW/ran0NPM
+	 vKhBKwo58sctBhrSZCzAf95M3bRioFLiAEE68M+iQdUAhtqAG+iOVre7YLXoFMYTzBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410162;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=putpm4UhUIktYjFSLcYu5QEzcCcX7MZnpdyWUM6WZ1c=;
-	b=ocE6gs3GDaPvFTwkFxjPoU0ssUwE62RG7a7cm1AHl+BSrjZSr7wAU/J3CMaimkjeepMh
-	 7JFi/lp8NzpvJbPQF6bDU9LSyeKd6xyEQraOfr3WM+aUp4U4i+S4AG+e1WJKVV2G9bF4D
-	 /IyVRyzt+p7YS7i77WXL+5LrJj90nT7HWGFlgsp5h2YCvSJLLpyD3arMT82mgO6U6iL9M
-	 Q+7IrVwLg71GnePix/1XRYSh1mOQyaX7D8mS0GbhIfEjQbYe+gLh90+oOI3jg48QBuwpU
-	 mxv7KXMYVkXlVi+oS9EwN6XSC2oONjPBnVfYAjIzgHSfzXNNwTBrxJ/+NqnsldGIkzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410260;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MZoq75uIviMS/uvvKd+iScOr7MW+Vp2dkfN+Gzzd3tE=;
+	b=3JPB7A4TEr1gTaL8wmNOjkB2/yJOy4QD0KQnOTbCoWcs32d57RmSo7NP8sLdv1BMBJCX
+	 hkDKljY6D3aGgfW18TVQ6IcSFMBJxF8rx7899QUmrKHABVpU8U/RZFdmvmLXq2AHK4OsA
+	 8AelNxH6z8XAoqPaC94si52pyy3CKZB+hIMQuZn5tr8tzpd3kBj+88PPJuBNrOWNLEv7v
+	 oAbzjdANdQ6HvyC/Vj3kU6pLeB/W7WURim/4+LcVQtt3frYmKguHvSm/oRQRfJhXgcwRk
+	 49UClIahRtNrAXvsw4aLvsxx6qnuGFxsmkMjMb64INpNp44LDm0d6tZldfu9AyZjlDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCAofuy0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t8E7vJ7t;
+	arc=none smtp.remote-ip=91.218.175.59
+Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A666D606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A464606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A464606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCAofuy0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 176541F01562;
-	Wed, 16 Dec 2026 08:36:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410162;
-	bh=putpm4UhUIktYjFSLcYu5QEzcCcX7MZnpdyWUM6WZ1c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dCAofuy0MjxmFXdv1gGJE5FaFr4hWkQsc9VG8mJq1FCLRXO56SGDnRiBMZyDRhh5h
-	 cgSrd8IaixAgbTRD11/OSx0ZXvU065TnyG8ydxwC8aZoqZPf8EP4ffIBVUg+Z7u/L2
-	 5pGrMTBZuhLHJa3+7K/pu/uRuKBGH0vKi3e7QPqlPN3gPFLE3HlRQFrFWstq6ddwip
-	 gN0q1KXMOo2s7U8Q5/wrO9Jq7gy03grext47q+HM8P45kCW7ILtkzEWm7lZJ2ErSbF
-	 C9sNXk4aNlONX2bi5tV3r7wowKXSSzOfIsARb6rIlH2D8vuqn7ArdLejlwOtvpvcXr
-	 ngnBqjxw1vEaw==
-Message-ID: <sashiko-outbox-272523@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/13] accel: rocket: Reset the NPU before detaching the
- IOMMU on timeout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: MidG971 <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216081143.2332759-10-midgy971@gmail.com>
-References: <20261216081143.2332759-1-midgy971@gmail.com>
- <20261216081143.2332759-10-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t8E7vJ7t
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XYIeME+Yw0o0kbLCyjAfAUB9tNBFzG5GWNqcATYWTtA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797410252; v=1; x=1798015052;
+ b=t8E7vJ7ty+kaLbFbTJ02Sk0ZQPjqMijVxKSBmKLbtwegbNs8Euvm3Hl5ONWNv3mKD9SShlvP
+ BxgXUVwS+sTAPyKNvwN3NjQ3mUGKLBannc+skVftC2xdNQjK9RovCxZPU6ek+/8QOCbZ1xPFFsn
+ AU/Sl6V7S3Ez01Ujlb79lX3U=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 85fbae40607bdecd;
+	Wed, 16 Dec 2026 08:37:31 +0000
+X-Mizu-Trace-ID: 85fbae40607bdecd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <69a037b4-95ac-40fa-8f63-1f9e6b2b82ba@linux.dev>
+Date: Wed, 16 Dec 2026 00:37:24 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,79 +58,92 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:36:01 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
+ extension support
+To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
+Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
+ will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
+ robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+ <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
+ <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
+ <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
+ <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] accel/rocket: concurrent IOMMU/NPU MMIO accesses during
-  rocket_core_reset()
---
 
-commit c2bc1d581de840f4b9a239bfc9cf456ad3875508
-Author: Midgy BALON <midgy971@gmail.com>
+On 12/14/26 5:32 AM, yunhui cui wrote:
+> Hi Atish,
+>
+> On Mon, Dec 14, 2026 at 5:24 PM Atish Patra <atish.patra@linux.dev> wrote:
+>>
+>> On 12/11/26 7:40 PM, Paul Walmsley wrote:
+>>> Hi Atish,
+>>>
+>>> On Fri, 11 Dec 2026, Atish Patra wrote:
+>>>
+>>>> Hi Paul,
+>>>> I have sent a v10 based on riscv/for-next that you can apply directly after
+>>>> dropping the existing patches.
+>>>> If it is too much hassle, please let me know. I can send the fix commits for
+>>>> appropriate original commits that
+>>>> you can squash as well. Please let me know whatever you prefer.
+>>>>
+>>>> Thanks for rebase and queuing the patches!
+>>> Thank you for updating the series so quickly.  I went ahead and replaced
+>>> the rebased v9 with your v10 in riscv/for-next.
+>>>
+>> Thanks. Sashiko found couple of minor regression against mainline this time
+>> due to previous rebase errors. I will send a separate fix for that. If
+>> you can squash
+>> it, that would be great.
+>>
+>> The other sashiko review comment/proposed fixes are new corner case bugs
+>> that I will
+>> send a separate series that can be merged later.
+>>
+> Thanks for the update and for working on the fixes.
+>
+> Sashiko review:
+> https://sashiko.dev/#/patchset/20261211-counter_delegation-v10-0-f1cf3eba83ab%40meta.com
+>
+> Some of these are real functional issues, including:
+>
+> - Patches 6/10 and 8/10: with perf_user_access=2, a cycles event can be
+> assigned to hpmcounter3 and advertised as readable from userspace,
+> but reading it causes SIGILL.
+Yes. I am working on all the functional fixes and will try to send it 
+tomorrow.
 
-accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+> ...
+>
+> Personally, I'd suggest sending a v11 incorporating the functional
+> fixes along with the rebase corrections, so the complete series can
+> be reviewed and tested together before it is sent upstream.
 
-This commit moves iommu_detach_group() out of core->job_lock and after
-rocket_core_reset() in rocket_reset() so the NPU AXI master is reset before
-the IOMMU stalls transactions.
+IMO, these are just fixes and can go in separately. Some of them exist 
+mainline while some present in v10.
+I could group together the fixes based on various esoteric use cases 
+Sashiko comes up
+so that it would be easier to review and we can land everything before 
+7.5 release.
+If squashed into the v11, it would be just lost in the big series.
 
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 454d465a39e37..9bc66dbdc36e0 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-> @@ -424,14 +424,18 @@ rocket_reset(struct rocket_core *core, struct drm_s=
-ched_job *bad)
->  	scoped_guard(mutex, &core->job_lock) {
->  		put_job_ref =3D core->in_flight_job;
-> =20
-> -		iommu_detach_group(NULL, core->iommu_group);
-> -
->  		core->in_flight_job =3D NULL;
->  	}
-> =20
-> -	/* Proceed with reset now. */
-> +	/*
-> +	 * Reset first: a wedged AXI master would make the IOMMU detach stall
-> +	 * time out.  The reset also wipes the page-table base, so the attached
-> +	 * domain is dropped below to force re-attach.
-> +	 */
->  	rocket_core_reset(core);
-> =20
-> +	iommu_detach_group(NULL, core->iommu_group);
-> +
->  	if (put_job_ref)
->  		pm_runtime_put_autosuspend(core->dev);
+But I would go with whatever Paul prefers as I suggested in the other 
+thread.
 
-[Severity: Medium]
-Can rocket_core_reset() now race with concurrent IOMMU and NPU MMIO accesses
-while the AHB/AXI reset lines are asserted?
-
-Before this patch, iommu_detach_group() unlinked the IOMMU from
-rk_domain->iommus and masked RK_MMU_INT_MASK before rocket_core_reset() ran.
-With the detach moved after the reset, the IOMMU stays attached to the
-client's domain and runtime-PM active across the 10 us reset pulse:
-
-CPU0                              CPU1
-rocket_reset()                    rocket_ioctl_create_bo()
-  rocket_core_reset()               iommu_map_sgtable()
-    reset_control_bulk_assert()       ...
-    udelay(10)                          rk_iommu_zap_iova()
-                                          pm_runtime_get_if_in_use() > 0
-                                          rk_iommu_zap_lines()
-                                            <-- MMIO write during reset
-    reset_control_bulk_deassert()
-  iommu_detach_group()
-
-Because RK_MMU_INT_MASK also stays enabled on the shared IRQ line, an IOMMU
-fault interrupt can similarly enter rk_iommu_irq() and
-rocket_job_irq_handler() while srst_a and srst_h are held asserted.
-
-Issuing MMIO accesses to the IOMMU or NPU register block while their reset
-lines are asserted violates hardware reset sequencing and can stall the SoC
-interconnect or trigger an SError.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216081143.2332=
-759-1-midgy971@gmail.com?part=3D8
+> Thanks,
+> Yunhui
+>
+>
+>>> - Paul
