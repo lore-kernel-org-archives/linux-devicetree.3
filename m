@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457290;
-	b=DkO2dHqOMmXHaI5dhZldbuWWcO2YFXtU2hEtr48UpL3xugbF3BNBSb18yL0FpnU6JKfV
-	 tmOk/GLhtWm+5PX7I2+X/Awe7vGRo1saPT7o4vvUdDTPy2NFEKYqEASJuis6v/lkl5LpI
-	 OdxihcxoaSY9QhTvOevvwKdin57Mf8YCR9dPwcyzVty8cBr6tffttFYetl9rP/uGANRdG
-	 GtvmvgyrQThdTCLf8xGfe3okxcitqLs2ytLFUrn8+N2En/+tR4avi24E3NBb1Is2BxQvr
-	 +aBoucAPVsuziFeoQGbYpbefV2oZSQzc0o3K7SfWgaxXpbHFsYCqR9hibI5QBCDLScw==
+	t=1797457627;
+	b=Du+zQmCOsMmUQyNo8WxZ4ReIzp5S+ytvTZ7oIRtoo3gj6w+/xZSSDohCrew+tDO7jodF
+	 xSBEp9AYZ693vuZbwRm2woIqtuTmS5wZySYTF+Xt2b7GdrSmK52Mlk7MqyfOftSVFR6Kj
+	 LGuvexuDa9w2O0yy7JaRtBUbJxgEFl/+wXWBEYZDKR1182eS7hraGE3MXrVn7Hndhr9rN
+	 szb4LtSOGAL06tZCDiP2q4bS3SaMOYjqJfLhmBZbe8iztf+UuX/U5nHzvQ/MFEGI24M4X
+	 eCnpTq+7W2bPWtPgqeOtnJGIH7xILR0czo1c7lKKK6UFf3fK5EHHtF3213Qeih/sGow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457290;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F1vmxAN6wFyfO3EH/j2EhUv84+oiAOQAPWoo32RTRrM=;
-	b=pgNg54ckzazem/zkpLZqxgKepwNKIiw5rA0QH/A1IrN2IikoIjRUakkFfBrmKZxJu4lI
-	 rSB1rNUtvQSNIBcdjInOlNCGIQ20DSzN3rDAWpUsJRxexXHpjckeqDzTWCzis3tw6blSJ
-	 I6U57HxD+xT/tyke36xRiTNlrntT78qPNUFoRuV5Hh7V3u2W5cjIM6g96+tyVLxMowcIv
-	 /NDDPdE+ESnAeiCTvT06QLWiiL0f/mR8iMv5lQG6jbg1BHB73cs9TEpeyPQU0wjVReiNL
-	 wI9fvFgNHLufAizvm1BoX5G/7cDoEEaI4t37alRY52NBhjc/EtHOjFZs6jPaR1/hE+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457627;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=;
+	b=U2qxOfYGI3b9D7yjgbKrqGoNWfPuT+1v3lggX2ok6VdSNBAuUXElKqN4S7nx6RMKAry+
+	 DjyGzlH5k7aLmv8a6+86zuXHs0yo1ZXgulMWM24hIDiu+LTHK9Ag5Z9swrydLJ/mqc06z
+	 a73RDoltMTsi4xCcoe/Miz+j3jgZmjzv+X/F/oGpQKDwjNUkmbsq0bRnDWnfEYtqtDGuq
+	 2Iu6AkLFAFxTEuYEIed9yr7Uxd5soQ/MOLrMFZNCyvdIqBq/PmgsrdbrUhMJdB5PCDttZ
+	 AtH2tYpzPz1bHHHu72rJhQ4XjDBJimZJo2bTyDCiKM6z7nWKgNDfpyOzfvr1DK3HDig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4dGTzbX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA20606A685;
-	Wed, 16 Dec 2026 21:41:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4dGTzbX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B0021F00936;
-	Wed, 16 Dec 2026 21:41:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457289;
-	bh=F1vmxAN6wFyfO3EH/j2EhUv84+oiAOQAPWoo32RTRrM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C4dGTzbXNXPtkheTGQY89SmbAmiFnVWDGHypJZDjwxC4WLPG6N86tS9aFPrEXLmGb
-	 3Xt1va5KC9NcaoOxChyRjZ/XmY9O/tyR8+Qdhm4aAWqliZ5sWTrKwARoAwTfGLhkNs
-	 Kwp/LlRuxKSoQYMQOeR5Cu7SJFWCIW5bStNB7NvY4hFM/rBmF71+r3i2Rndnc//0Rf
-	 KrOkTlFlVFb/GyvM6TzxBS77nDOcf99YG3Wvo10um3lTMc7TN9USpaa+aEBAseGo4R
-	 vufDs2gE3rIyJs/bX1mfOpgFzvk3Jcurg5trZwXn3sJyniXx6zFwgXXdqaZVTLAaZq
-	 t8FUQMhCvkl2A==
-Message-ID: <sashiko-outbox-273982@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 16/16] ASoC: mediatek: Add MT6983 sound card
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Venkat Yadlapati" <venkat.yadlapati@yahoo.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-aries-audio-v3-16-d756b6ec56c3@yahoo.com>
-References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
- <20261217-aries-audio-v3-16-d756b6ec56c3@yahoo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D2E606A324
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D2E606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso1067695e9.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 13:47:06 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457625; x=1798062425;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CukeYUDb99ckCA74RGFKI1yCIdcyM5REeVdGXbPoetA=;
+        b=hLbxSiw4aRe2EUhf+uVRquv2zBAgv0p2BpkljgZETelGLH4/QM6ZCYOMaWGd4ryWjh
+         sr0WEdYsIFo+ER3Mffqa6pnLdILYHdU8QusvkZtSJZDOZlGnuTY53NufIiMdgP2Y7Tch
+         aVmIzwuRDux/bePCPb1/xC91ywZCLaidzXrpOO8sQhWwcpP/vqT5jbuPxJ+xZgFvsyIB
+         IkYnA0ETQq+k/yeH2ZcxJ9eZEC5hXRxeLLIhSliavMUqD6fpoWReVmGzsHcX8wPxhMGt
+         cPD0sXDhnn3hjqA8I1bNMDqHwRYui5EIeav1tvCYVM0DUXD839KS7bju5G+hfI5h2ng7
+         4GTw==
+X-Forwarded-Encrypted: i=1; AL+hErE43BHbQI+2lmWDeUUpZdwDyW3NSFwcoyNh3eMoUBS9PACGsxR+uFQ6bPxN6rtrqzpe6h/hWU5MW7eO@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7BQ2Y3sf8bqnydn/RbIr56PGsup/dcTy5uS0pVzjNyVC5dRDt
+	QDaTyQ9KP25Ib1H9VsFWPFfxQx3dqxEwpKeNzrsrepTpfS8GE5PcDdqQ
+X-Gm-Gg: AZFdTZfbTijBHfDlxIXg2TlDp4ai/+Ae6c8dQN1Tt84zGnyW0ulJ1yNJguD9hbmX4Tn
+	aoWCNExSOBZZPEcj5ysrTMN6v/yV1J2DxoNgeXxn+YGDBiSwQRM7s90jMaJrLdkA09R1MdtbxXU
+	He9jAkjayGGmsRfEdRexZxzvuJixNMlT1jDB6bzWIAIv9OjjfLZ9K3uEw4dbSWGQr05NPIfIZfE
+	TSevU6bb1qIjJy3g7OtxxUoDhqUJV+UYA+EaDylt/shK494IVrSbxRZneFsqv2KJVDcMuYmeQhs
+	w6Njw8CTwC5EA/y6cruDa0Siuj5N7ctWOAOBSONFIZfCFEtc2hEdlDvX+JWVCIbmWSS5CHEAt7L
+	d16/P55m3BtmZUTInxK6RO5HXh/nbE22OLn/aOLrwLNVl/WcTa+9V3B0PtJ7hPEJSDa2bHjCCPx
+	+EcFJRt1qts7/CNd2sPUJcgyth5HSxIozDluI/ZTMezpGovjNTX+5zDWYiW07tIV6E+BJWiGEU0
+	QyS99tU6vOTXeezIN1goRdA0bHYUBwgvTZTCj5cZRClIuWw64rG2HUAvFbVkTvjDLKGf+yr65OD
+	drLuvt82d/oleGo0mpgDsq/8NvAVrUM1M7/ZVyP7BiHWNLXnuV+ZV2HqKKkTES8cEF8oh8Xutfn
+	dFFwOt5SUYdikBYJv7qtszvyHqJI/tH9RnjnCG0jDUCxiBA==
+X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr66132235e9.25.1797457625044;
+        Wed, 16 Dec 2026 13:47:05 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm8493886f8f.53.2026.12.16.13.47.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:47:04 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	linux-pwm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH v5 0/3] Add T7 PWM bus clock support
+Date: Wed, 16 Dec 2026 21:47:02 +0000
+Message-ID: <20261216214702.1919282-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,95 +96,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:41:29 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: mediatek: mt6983: static card and dai_link singletons
-  cause UAF
---
+Hi Ronald,
 
-commit a24a88868bffeb78d85c48117a6d415b8c763656
-Author: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+On 14/12/26 20:59, Ronald Claveau wrote:
+> The PWM controllers on the Amlogic S4 SoC have a system clock that
+> controls access to the controller, in addition to the two input
+> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+> this third clock too.
 
-ASoC: mediatek: Add MT6983 sound card
+Tested on the Khadas VIM4 (T7), on next-20261215, without
+clk_ignore_unused.
 
-This commit adds an ASoC machine driver for MediaTek MT6983 boards with
-speaker amplifiers on ETDM and optional analog microphone capture over
-ADDA_IN_BE.
+Without this series, the PWM A/B bus clock is switched off as unused at
+boot, the 32 kHz pwm-clock for the WiFi module (BCM43752 on SDIO) stops,
+and brcmfmac fails with "brcmf_sdio_htclk: HT Avail timeout". With it,
+the firmware loads, and WiFi scans, connects (WPA2) and gets an address.
 
-> diff --git a/sound/soc/mediatek/mt8192/mt6983-sound.c b/sound/soc/mediate=
-k/mt8192/mt6983-sound.c
-> new file mode 100644
-> index 0000000000000..6a5bf818e5bae
-> --- /dev/null
-> +++ b/sound/soc/mediatek/mt8192/mt6983-sound.c
-> @@ -0,0 +1,229 @@
+Tested-by: Lucas Tanure <tanure@linux.com>
 
-[ ... ]
-
-> +static struct snd_soc_card mt6983_card =3D {
-> +	.driver_name =3D "mt6983",
-> +	.owner =3D THIS_MODULE,
-> +	.dai_link =3D mt6983_dai_links,
-> +	.num_links =3D ARRAY_SIZE(mt6983_dai_links),
-> +	.dapm_widgets =3D mt6983_widgets,
-> +	.num_dapm_widgets =3D ARRAY_SIZE(mt6983_widgets),
-> +	.controls =3D mt6983_controls,
-> +	.num_controls =3D ARRAY_SIZE(mt6983_controls),
-> +};
-> +
-> +static struct mtk_platform_card_data mt6983_card_data =3D {
-> +	.card =3D &mt6983_card,
-> +};
-> +
-> +static const struct mtk_soundcard_pdata mt6983_pdata =3D {
-> +	.card_name =3D "mt6983-sound",
-> +	.card_data =3D &mt6983_card_data,
-> +};
-
-[ ... ]
-
-> +static int mt6983_sound_probe(struct platform_device *pdev)
-> +{
-> +	bool capture =3D mt6983_has_link(pdev->dev.of_node, "ADDA_IN_BE");
-> +
-> +	mt6983_card.num_links =3D capture ? ARRAY_SIZE(mt6983_dai_links) : MT69=
-83_CAPTURE1;
-> +	/* The microphone widget and its switch come last */
-> +	mt6983_card.num_dapm_widgets =3D capture ? ARRAY_SIZE(mt6983_widgets) :=
- 1;
-> +	mt6983_card.num_controls =3D capture ? ARRAY_SIZE(mt6983_controls) : 1;
-> +	return mtk_soundcard_common_probe(pdev);
-> +}
-
-[Severity: Medium]
-Can sharing the static mt6983_card and mt6983_dai_links across probes
-cause a use-after-free on dai_link->codecs?
-
-During mtk_soundcard_common_probe(), parse_dai_link_info() ->
-snd_soc_of_get_dai_link_codecs() allocates dai_link->codecs with devm and
-stores the pointer and num_codecs in static mt6983_dai_links[].
-
-When probe fails after an earlier link succeeds (for example, ETDM_OUT_BE
-succeeds and ADDA_IN_BE returns -EPROBE_DEFER), clean_card_reference() ->
-snd_soc_of_put_dai_link_codecs() only clears component->of_node without
-resetting dai_link->codecs or num_codecs before devres frees the buffer.
-
-A later probe of a node omitting that child dai-link leaves the entry
-untouched, so soc_dai_link_sanity_check() reads the freed codecs array and
-clean_card_reference() writes into it.
-
-In addition, dai_link->platforms->of_node and dai_link->dai_fmt remain
-stale across probes because mtk_soundcard_common_probe() only populates
-platforms->of_node when NULL and set_dailink_daifmt() mutates dai_fmt in
-place.
-
-If two mediatek,mt6983-sound devices bind concurrently, the second
-mt6983_sound_probe() mutates the live mt6983_card and re-runs
-snd_soc_register_card() on it, corrupting active card state and causing a
-use-after-free when either device unbinds.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-aries-audi=
-o-v3-0-d756b6ec56c3@yahoo.com?part=3D16
+Thanks,
+Lucas
