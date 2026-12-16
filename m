@@ -1,86 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437586;
-	b=qAAUMEVAipjZsYXmBLCBuviqPftgE63QJkJWX8J/XqiTrcjW1aCQ+ttFw2bzgWn2pPgv
-	 cFVJ8z6QRev/Z9yiVgRwBhI4153MNFAZZEefJNhlaF5V1WH/YzQg7J4HUhvPltucrY5Gq
-	 i7/wv822WwvoDBS0Pt+7dCceMdoYPlt+0CYewbSNlvhYDugRjpV2BlPG2Rk2QAcpP05LH
-	 32JQLr2D0NXgXoAXrBVPE/5m9Zjg8CoWt/bW//gCx0YPyYyVzAV2ZqfbcslUB69fdUEyr
-	 /Yfh/DsxZpvOYvq4y4qn09i2IFNa33rg12957qzJcLVdBQ9zTCOrfEub3H49rroWRMQ==
+	t=1797437625;
+	b=lRQGCMyplNBL+jpyR4M4FOMMwJDQDs1B3Wfph4m+XxWuM00JgDTQEETnSIUeKVqG9mpv
+	 PFmid9sMKCO6+vGR263jT3AdlZ0tlkDcf5S1vwFueDLm6JvFOy5085nWwxtN7GsF1/Dk0
+	 zZP3L1YriXlc4Sz5fnjf6VhXBfcWkt9HJ7YZGDfhMMHat7fa3Zuyh8eAznY75WuM7F6iV
+	 +vqxccIkZIR9MlnRU9Vwr+P5cIRaPN9pGSaQAMS2/AzJ9yrLpFnXoNQUixhvONoM+X2NU
+	 1y8R/1YXj6ptypHVhbohmpnt1Rzl4dpgT3bUOY2qF4slTOeMOcaTyQahrnyMY6Fedlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437586;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UlibIamAEI7F+rUK+O4rmmzr38tGs0CKvqXfVEOYTwQ=;
-	b=5MSmLpkRUs8pvg+jyEYn3zH/V40SJ8U/3XSDEqD7hTwCCm4o3eQtydpojTFVo6AmWBeJ
-	 yeyMy7w8+XgBAsp8a5bnJbCqxuCKkiNbXMTFY7WH730ecpgiuOnTXS6/PER0OZj6e9kLI
-	 E0szLeMm7FR5Nhxvd8JNztwDNxkz9XsPvwTg1Ol+dZfp5LPlWfA/+rr3WNZfXm++ke7Mx
-	 66VOAz7PUOnyAZdD4rOqRAXbpzpqqOoKv4/8WRYSrRewmhIqFZVglQqVWxMS1GTj/dniH
-	 CaHC8cecbnCfbxDh867ZIxlk+iYeT+8a8KOQicfaPfk5oH+f1TcNSex0mwZQr2FxyNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437625;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
+	b=kKgtR7E9VgoOvTTO6AkH5JTSJaKJdTCvNrHl8/I55+q5gE57Bi1FdsINQjHhL/KgZymu
+	 295uZOpjhgzATQK10+hIFc/4CAv1Sziw92zsl7xrILGyP5RbDqQe8ttEZ3vfi7REQyOZ5
+	 UpWI6MEUuapwZJ6TzTG3Mx9W1Nc1x0LntN6yzRzq0DhiCUDBFuaBh4GlvyE46BmXrlW9a
+	 xp91tmXX52Dk5G3OfJTPjgDs3ELb3sGmmFswZ/SzoYEX/AonQ+jruXViyAw322D0+Rzn/
+	 WQM36Or+VE89pP9LOr6SPdeAYFY7mLi+ibbFISY80lJITlSoBVEF8LoRIJYKGBwlbtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6CD606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:13:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491846221ffso1542749f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:13:06 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437585; x=1798042385;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UlibIamAEI7F+rUK+O4rmmzr38tGs0CKvqXfVEOYTwQ=;
-        b=XW7x1J2rRLT3Wrh5/9hPogUhJxPuDVyrBgCE+BAl79Dt9gQdaFC6uk3kqBKbRPVvy3
-         5S/PBpyGkbJWoloYC6K3WHgtq1zAEKLJsqGA12nsF0EhtwJcsWhlvow2Cs+HgZsk6JXf
-         go9S9ytTUU49myCsvVvFvfWV7eF7xI/WHUCTS8tOYvBGj0WtExh6w1x2DeMgLK1ftVWE
-         HdD5QKEPHJKx1vFjvrGWvncplDNgJSqUSWzAPy6+m/yRqqzhRtXC/Ci6vg5d+rPhCz+B
-         PEB4t7ZkbLvrkDKW6ObP8B7VhzukQ0dRx170hiUL7/zhuM5V2K5dxNxQB4eu5f/pMbuc
-         /xKg==
-X-Forwarded-Encrypted: i=1; AL+hErFbzOtMPD7qgRSSAsFtDA66SVRPFfVhL9tnGIAyeaF08j6L3MdUpBPPODhYxvm3OvoSDL72oJ4hSsMR@vger.kernel.org
-X-Gm-Message-State: AB4q+uHu5rFVXRp88Jo4CR+BhpYK9QYBPjr7mUBbdmeZHzt53pFjO9/f
-	pmbJBL4DTMcxF6qIc4hZbHiymv7OmUyZu0sBbIWjomS+O1dustH1XfHe
-X-Gm-Gg: AZFdTZfkB7plfKP5uJDnRS+CyIO9xyOpmpwCOiB+pqW/35jOQyvTRZenIIL9gjF3Qyh
-	pzkZP+vniXdDW334T8ys9l3Hw2i0DZWBN11VO3xDj0+j11atscPs4G96yOek4VBwY/+5fWVlbhl
-	qB6fENhXVruSX90Ye0lIBQDp5lQiuz5buXLeNHqdlSXO8Jleiuhz7qgWwXuFjwu67UvyAshF5Ja
-	rspd9B0jb3FFO/umwChRkuqlV4WR315C4ovS6dUKcIBgST0lDVww5tn2N9wN2+Er+93sEi+0GEx
-	wP9fQD25Tr6l2P2JTtadNrBDKdkj8Lb2IsTLeeK2p3TXG2yDMG5o2os7ErFOKyO0YREtx2NGWR1
-	GQQTv61QfCEdlrlR4orH4xhktd3eDQ/HKHlx/xgka+ZCZu8Eu7+TSOXpwghfclTrm0cHtFKR+vH
-	ylBgJ4VMFLaRvY81oHlO4Q2GRqUYPfX18uLdsA9QFoMjSz5PcPwc510VavFQ/dP+mE3KfAeReAH
-	md9bJCzHKtJx0svpFXFol/WMdsRjSS2HvEyxib1qPM7BABRCevLe1dMNEi7PzL81TzGg181zkAS
-	qrXFS1XnOkMp/XBW5Wrr7RgZksCa7aIKU7Wqmf2T1oluTHqxZqymgeSCl0d1X4iCG63V4DlBBhT
-	ml7XVVloSUEcwAOoHWKtcOhVxAA0Rrmm/SszghK4n5F5BodA=
-X-Received: by 2002:a05:600c:4e88:b0:4bd:828c:22fc with SMTP id 5b1f17b1804b1-4bd92c7787emr59921455e9.3.1797437584467;
-        Wed, 16 Dec 2026 08:13:04 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm146677675e9.0.2026.12.16.08.13.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:13:04 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH 3/3] arm64: dts: amlogic: t7: add the clock measurer bus clock
-Date: Wed, 16 Dec 2026 16:12:58 +0000
-Message-ID: <20261216161258.1715473-4-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216161258.1715473-1-tanure@linux.com>
-References: <20261216161258.1715473-1-tanure@linux.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26782606A333;
+	Wed, 16 Dec 2026 16:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26782606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mB5l4cMF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6E9994E419E2;
+	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 28E0360887;
+	Wed, 16 Dec 2026 16:13:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 29B9E103C1F79;
+	Wed, 16 Dec 2026 17:13:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797437616; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3Q8HK9hIIS20HbXP38CNpptcLaNUNIQ7VEc9vSMv3+c=;
+	b=mB5l4cMF7y88U2iHABdPYhbYy9q6Q2t8L/KBGBoXjdJM4z4GrslVOkZNwBtEfgP+ajaSaQ
+	zGCyO3JxT/17TSubLVAQHiDBJBIkEHn10+I/DrhfSJVY7zNsU81XcGalbdFLc8Av5LLva1
+	tQM9pZbP09+cljL1mL7nIwO1Pj3Wnu2accmtWEytc2ehJDmi68zrAfP41o9oVp5q4R2zkN
+	EaSdYCkC+93JVItRzQC7C+d2M4F26/cKmCpvYYNIwZwIcJsl0jRIm9RzT0CQptasT0+113
+	ckBjA9sS0NMHqgMkyfxuh8mh+dEboYPCkn4/D/5dsEoyQwko19kykfLKWrd3NQ==
+Date: Wed, 16 Dec 2026 17:13:28 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: David Gibson <david@gibson.dropbear.id.au>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Laurent Pinchart
+ <laurent.pinchart@ideasonboard.com>, Kieran Bingham
+ <kieran.bingham@ideasonboard.com>, Frank Li <Frank.Li@nxp.com>, David
+ Lechner <dlechner@baylibre.com>, Ayush Singh <ayush@beagleboard.org>, Geert
+ Uytterhoeven <geert@linux-m68k.org>, devicetree-compiler@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree-spec@vger.kernel.org, Hui Pu <hui.pu@gehealthcare.com>, Ian Ray
+ <ian.ray@gehealthcare.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is
+ available at offset 0
+Message-ID: <20261216171328.42fb53ee@bootlin.com>
+In-Reply-To: <ayDVjzC26dZ4Xl2T@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+	<20261126112239.636284-2-herve.codina@bootlin.com>
+	<ayDVjzC26dZ4Xl2T@gractus.seuss>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -90,30 +82,190 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-The clock measurer node has no clock, so its bus clock gate is turned
-off at the end of boot. After that, every clock in
-/sys/kernel/debug/meson-clk-msr reads 0 Hz.
+Hi David,
 
-Fixes: d0a92020bb87 ("arm64: dts: amlogic: t7: Add clk measure support")
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+On Tue, 15 Dec 2026 16:52:43 +1100
+David Gibson <david@gibson.dropbear.id.au> wrote:
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..a44fdab1cd97 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -738,6 +738,7 @@ pwm_ao_gh: pwm@32000 {
- 			clock-measurer@48000 {
- 				compatible = "amlogic,t7-clk-measure";
- 				reg = <0x0 0x48000 0x0 0x1c>;
-+				clocks = <&clkc_periphs CLKID_SYS_MSR_CLK>;
- 			};
- 
- 			pwm_ab: pwm@58000 {
--- 
-2.56.1
+...
+> > diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
+> > index 05903e39..1a4b3aec 100644
+> > --- a/libfdt/fdt_ro.c
+> > +++ b/libfdt/fdt_ro.c
+> > @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
+> >  		while (*p == '/') {
+> >  			p++;
+> >  			if (p == end)
+> > -				return offset;
+> > +				goto terminate;
+> >  		}
+> >  		q = memchr(p, '/', end - p);
+> >  		if (! q)
+> > @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, const char *path, int namelen)
+> >  		p = q;
+> >  	}
+> >  
+> > -	return offset;
+> > +terminate:
+> > +	/*
+> > +	 * Return a single canonical offset for the root node: if the path
+> > +	 * resolved to offset 0 but the blob has FDT_NOP tags before the root,
+> > +	 * report the real root offset instead.
+> > +	 */
+> > +	return offset ? offset : fdt_root_offset(fdt);  
+> 
+> It would be more natural to unconditionally initialise offset to
+> fdt_root_offset() at the top of the function rather than special
+> casing this for path=="/".  With this draft it gets handled here for
+> path=="/" but for other cases fdt_root_offset() is still called, but
+> hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
+> Clearer to always do it up front.
 
+Yes indeed, it will be changed in the next iteration.
+
+...
+
+> > @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffset, char *buf, int buflen)
+> >  		return -FDT_ERR_NOSPACE;
+> >  
+> >  	if (!can_assume(VALID_INPUT)
+> > -	    && ((err = fdt_check_node_offset_(fdt, nodeoffset)) < 0))
+> > +	    && ((err = fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
+> >  		return err;
+> >  
+> > -	for (offset = 0, depth = 0;
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;  
+> 
+> I don't think you need to add the temporary and separate check...
+> 
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> ... if you set offset = fdt_root_offset() here, then...
+> 
+> >  	     (offset >= 0) && (depth >= 0) && (offset <= nodeoffset);  
+> 
+> ... the offset >= 0 should catch failures from fdt_root_offset() just
+> like it does for fdt_next_node().
+
+Not directly offset = fdt_root_offset() in the for (...) but offset = root_offset.
+
+I don't want to call fdt_root_offset() several times and I need it to:
+  a) start the loop
+  b) Update nodeoffset if the caller has passed nodeoffset == 0. Otherwise
+     the check offset <= nodeoffset in the for(...) is not correct.
+
+With that in mind, a temporary root_offset variable makes sense and so
+checking its validity as soon as possible (i.e. right after the assignment)
+makes sense too.
+
+> 
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+> >  		while (pdepth > depth) {
+> > @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fdt, int nodeoffset,
+> >  {
+> >  	int offset, depth;
+> >  	int supernodeoffset = -FDT_ERR_INTERNAL;
+> > +	int root_offset;
+> >  
+> >  	FDT_RO_PROBE(fdt);
+> >  
+> >  	if (supernodedepth < 0)
+> >  		return -FDT_ERR_NOTFOUND;
+> >  
+> > -	for (offset = 0, depth = 0;
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> Same comments as for fdt_get_path()
+
+Same reason related to why the root_offset variable is useful and
+why it is checked as soon as possible.
+
+> 
+> >  	     (offset >= 0) && (offset <= nodeoffset);
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+> >  		if (depth == supernodedepth)
+
+...
+
+> > @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
+> >  {
+> >  #if FDT_PARENT_MAX_DEPTH
+> >  	int supernode[FDT_PARENT_MAX_DEPTH];
+> > -	int offset, depth;
+> > +	int root_offset, offset, depth;
+> >  #endif
+> >  	int nodedepth;
+> >  
+> >  #if FDT_PARENT_MAX_DEPTH
+> >  	FDT_RO_PROBE(fdt);
+> >  
+> > +	root_offset = fdt_root_offset(fdt);
+> > +	if (root_offset < 0)
+> > +		return root_offset;
+> > +
+> > +	if (!nodeoffset)
+> > +		nodeoffset = root_offset;
+> > +
+> >  	/*
+> >  	 * Walk the tree once, remembering the most recent node seen at each
+> >  	 * depth. On reaching the target node, its parent is the last node
+> > @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
+> >  	 * happens when nodeoffset does not name a node. Fall back in that
+> >  	 * case, so that the checks below reject it
+> >  	 */
+> > -	for (offset = 0, depth = 0;
+> > +	for (offset = root_offset, depth = 0;  
+> 
+> Same comments as for fdt_get_path().
+
+Same reason.
+
+> 
+> >  	     offset >= 0 && offset <= nodeoffset;
+> >  	     offset = fdt_next_node(fdt, offset, &depth)) {
+
+...
+
+> > @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int parentoffset,
+> >  
+> >  	FDT_RW_PROBE(fdt);
+> >  
+> > +	if (!parentoffset) {
+> > +		parentoffset = fdt_root_offset(fdt);
+> > +		if (parentoffset < 0)
+> > +			return parentoffset;
+> > +	}
+> > +  
+> 
+> Won't fdt_subnode_offset_namelen() already do the equivalent of this?
+
+We need parentoffset later in the function to insert the subnode at the
+correct offset. fdt_subnode_offset_namelen() won't help to get this
+offset.
+
+> 
+> >  	offset = fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
+> >  	if (offset >= 0)
+> >  		return -FDT_ERR_EXISTS;
+> > diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
+> > index c69a18ed..7a1915a5 100644
+
+Best regards,
+Hervé
