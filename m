@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431287;
-	b=FGqnx+3LLVTwBEy96TEHBl2bQbA6BVjqIwGmfZztU8f7f9y8UycxnILiv9PCWAaJL4Ch
-	 /Odw8FK0ltO9g4sOcsHueyS7elwM/sWOor2+Qnc0V5v81oFYj2dStXWeJDWIPttmEEpqw
-	 S2/VYgAfVmSdSqiC2CV1AO8GKgN7ZpBs/hLR1yZ17VCrZ5ebyai+xmjZfIg7d23VBAIa/
-	 X1dawLcu8xjkIc3Hh2vUneb4c4C9MRRDObFfcAYK7OrDESj59/puSShI8Tjr8ZnKS0acm
-	 O3nDPhAQAt3rybqG5vEz0Cyk1OhW4EMIZsITjDzOm+YE49fSMcBBVdOOhQh1Ll04w0w==
+	t=1797431330;
+	b=5RcGjV7HDk1r0s8M2VfBhJlP37a5TCrmKaDa9pZRx6pYGE5lYwHkPgBxVkW+oOeySOOo
+	 kifN/9pIqyaGORHDWm10/hClJbTUDXyho5y5hqc/PB05JdfpHlRCE7taC7Xqqrla3/f0z
+	 pwMO9SNkCNSRPW127OcN92Z5w5X1S8acgIBJmcuESTi1dlxOAJLmX1BtKZ9KhXHd4xMc2
+	 /bfHaBSU5OHDNl5A725vLCBKp2LaYQfU25OtMae7KNZDbBXh7Lxy4XVh5gizRoRpT2wfe
+	 +qhBiE2PA+9QpXiWaSWgvvxwl6vOOee/DPkOHHZF4PgsUNRyNIj7lk1aK03kZrm4eMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431287;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3OZutSa/4Bofi7ks6eQD3J8I65WhI6iSjFPun50pgD4=;
-	b=Ed8tE/1uKmBSF1kLQteyz2wN/FazskUufKhrWMM0kGC7DDXgQGpucbZ5GhdohA+cpPwK
-	 bnorozLyR2xn3RfpwY7dCAEJnVZL5aNx2Yf5W+3JE9YXuxnykQvUilV4TgHNIdmEXAS7Y
-	 C/fQr4e4FgTYlfd3GE7YcAyiTwioDCAxFvd6xZqeltitZA+p8sOkeM1LnX4WjvG8413D5
-	 uROb4Ih9CECFP4MF/4LbDpnEBnBANImRCQOjEjSy25dKwnI45xXCggcvhJpW85IrjTNWz
-	 271nGT+R5uSqBfMa+1CchQk4SyU6wm3TI5tARkpdvixaBvEcel9UYjmdbMQZAIsJDtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431330;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=TcZ37URX/+XBYV9j2dSEI0Iz76P7yVadKZt3pPxcGy4=;
+	b=PZUusRRpOdHAPcgduP2wdrtoNoesNLlTqFN5cQMe7DR4E57D6Ur+3xQPygIioL1paKxM
+	 kkw0X/c7h0H0iQfMniNgUzeusrP/FxpHj9cnsWcFGgQr0oEWymSYYG+oeLKiCvuY70Bw7
+	 hSuoqFHTzJF+gxDGXQ6ikHDJ+ZVLiPLsc+pDJF2CnlOrJAOWhM45j+McB0eLSfoGkpV2e
+	 eBCfSLZw3jtiF7iVIsZo5j+htRyHh9rAtmdCFhqRt6jrK/X5S44aOxMyBeraVtACNF6Ib
+	 beUfNzzewVWViMsMGWZCmsSmcq7ICOmP/hOTE4+w3NZBak0sUg5aWhEU8jHdgoBjZCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cZVbGN+n;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Hf2Xh3zh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck+OjuBk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189C2606A324
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189C2606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79C5606A31D;
+	Wed, 16 Dec 2026 14:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cZVbGN+n;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Hf2Xh3zh
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGEHTKW2686180
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:28:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3OZutSa/4Bofi7ks6eQD3J8I65WhI6iSjFPun50pgD4=; b=cZVbGN+nyR5QZceM
-	atUrqJg8qsKoTASe/LOnOtkSYLZYHnGan6TvqjAPBOOFQkAJJX7KSCghazzlmqY7
-	emYO+nUKgf6Z3oLDtaIFA68y/uXieGLoS5s4FodesfmrL8pyYGCRVuy3r+O6ZYHa
-	r5SzKu/3gVmj3/W08kd9UI3NimLJR+G1Oe7ttsdToUfBhvdYPAteGhjvz3AfW35l
-	J38X3w8nvu2U7pzbH1mpuPoR3YH8McLlRN9S0qHlUIUu0IfW/WEUxsMbVaBKIOg6
-	Meg8C8kRFV5Lwrbb4iQ314AGHU5qVy2sTYdhqREv4Pt5W6XlsYosi2jJAL69FmEk
-	Gj5Zew==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cr1fc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 14:28:05 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1210f6638so164455e0c.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 06:28:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797431284; x=1798036084; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3OZutSa/4Bofi7ks6eQD3J8I65WhI6iSjFPun50pgD4=;
-        b=Hf2Xh3zhm5A4R3WdEvsneQGL8iiSg413BKRxe+6kN8lOCTjHEQyY2sNYIZYg+8aHU/
-         wtU7968NWdGF7mlX/CMK2eP7BkgqxGnIbSsO1tFgl8bPucgLi8KO52PyAAQVecEMO8Cq
-         xSDHsm8Kvz5l+VuJ7tf8LHIwgOtBy9iffPvCOflCFZpYC8ATkx/ZqyPCa+ySCyrGk9QS
-         jUIk2QhdhILRvpjrH3H9Py3O+1L6zzzHxrzBszypSApTdRdRdKeXnQOCofZAvxNfV9xy
-         LNSm8nHkaxUXHPIe+Xjv2jqs8xJQFXqv/8tbNwn9+JBTRevn00PQwS8R1WibhXtFbOEq
-         XQCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431284; x=1798036084;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3OZutSa/4Bofi7ks6eQD3J8I65WhI6iSjFPun50pgD4=;
-        b=zNNji5EWynQ8zF9TOpz9iGRRMZKLmAAdC4glirOiazzm9CGtz7YvNW0v9VL70VH6lw
-         a1CiLSxsUELP91Ob3CZKKUkblq2qYe4KvL5XLTru4NQcwlQOApFf9NEfSe2NazfpYRT3
-         78EmdCsxCt3dO64Gswy/KbCRb4QzxOgG0H7u64chBSyb1KYZPtAie37rmGZHgZcqdVh/
-         yvcv4vIOvuW7gYn3sqZ2oiyRwWxBhteZOuhnkfN1gV/85bN4qjk2TZmRtY3B6G8cmymL
-         i6DQl3APn4JdWpg4Vmhp486by+FGtHU1Sm++7cQFPTPvyaaVZm2QrSGUkYJ+rCvM/Kxw
-         zjAw==
-X-Forwarded-Encrypted: i=1; AL+hErEqLhTbPWU9/9QaVUCD01ssqf2moi/XSgROb2NGB3HybMH2mhGSj+Zl4GK+U1x5Tbee7KvzFykb9+f8@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJIHd6isN79JDg/Yf2buu7Vs8kUmVRVW6bC0ctWVqllmveKkzN
-	Ik0awzsOwXZQgonq9b0ESktb4usfNVW1Zx815llGkPtuYxNYGoglVcuYtn5FpBIlyGLCGtS8QqW
-	71OvM8OXzKh3wNkOtsvXvtiZ1kDAhAV68So4/2agly1dXiXgWo6LiiyCX8w7VLJIX
-X-Gm-Gg: AZFdTZeix+gK/IVzfLeD7BdlRZzQ2Se+/3uCSKYuR9B2KBCN+2V68KkkA30QZNQPp6H
-	QUi4sBbeEr/B+U1Lg4eAAP/j27b/MjiOOyerZTfO7nxQfsoa8JD3OD6ziZQcgT+zeg3pwj6hGjh
-	W/GdKaAUPzC9xEM6DCDHXeLHINpzB/1+O9/sm/oaXEJ54LXvyhR+B7HRXPYa9U0L9yZt9YyhhHp
-	syvLGoAtc7noz/3WF4sHUZoDclAzMtue0CJfgBcW4o3dU/MebqAiF//KQ0IqRMfHV+hzfshbWDH
-	/uJ8pX7bHK0xw5OggFp5ehF1DuRGMyrOTQq6MSKix8NYnLDueBMIALv2WUICEvLb7R0o3AmMpOX
-	lSSpWeNJ0wmklZ8ztBs/2ISm/m+fx5+7QBLVbQo2NJU0HqQLtv5Rk9E1oHFBH6pIAS/rs75JhOx
-	dpeZ/UdQ==
-X-Received: by 2002:a05:6122:489c:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f1ab3de103mr1947137e0c.1.1797431284280;
-        Wed, 16 Dec 2026 06:28:04 -0800 (PST)
-X-Received: by 2002:a05:6122:489c:b0:5ea:b7b5:454 with SMTP id 71dfb90a1353d-5f1ab3de103mr1947098e0c.1.1797431283838;
-        Wed, 16 Dec 2026 06:28:03 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90714sm84111366b.13.2026.12.16.06.28.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:28:02 -0800 (PST)
-Message-ID: <ea2004a7-4c8e-48e6-b967-48f1f36d8ac4@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 15:27:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck+OjuBk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31041F00936;
+	Wed, 16 Dec 2026 14:28:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431329;
+	bh=TcZ37URX/+XBYV9j2dSEI0Iz76P7yVadKZt3pPxcGy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ck+OjuBkR/Q52sbU/2Ulnj2c+OgIJjvQyIeNY2pX8BnpjHspy8u/kktEHkFRYW5T1
+	 u7qru3fDjuhLFI3b6gn7fsySHMLSUjir+fgdcYu7hs0IZs66g9wfHAYHMu18qeYr0I
+	 p1Y4Nhs2n84eQ/EIbwZGe5s8IF5nP3ksCjcvQwLW262qu0TXpeZFP1CU1oidgeWIBp
+	 N6Wb8kQeFGiQ+qCuF8PBKBHUET9+Z6YSlqyX4YyTJHw7D95Y/LWUNs2EwPC4qsZv2o
+	 KV86V4i1xVYQ0m+8ZfUe0WbbWOilRHqwBt9FVsGjKXXXr1Iiw43Mm8eYR/h3ZE97X3
+	 /Lv1S6jGsGIsg==
+Date: Wed, 16 Dec 2026 22:08:20 +0800
+From: Jisheng Zhang <jszhang@kernel.org>
+To: sashiko-reviews@lists.linux.dev, p.zabel@pengutronix.de
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH v3 2/2] reset: add Synaptics SL2610 reset controller
+ support
+Message-ID: <ayKbVMh0nfa9IC6y@xhacker>
+References: <20261214151910.16693-1-jszhang@kernel.org>
+ <20261214151910.16693-3-jszhang@kernel.org>
+ <sashiko-outbox-268940@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,76 +59,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] remoteproc: qcom_wcnss: Request the MX and PX
- regulators on pronto-v1/v2
-To: arapaille@atlr-engineering.com, Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Val Packett
- <val@packett.cool>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Luca Weiss <luca@lucaweiss.eu>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-        Luca Weiss <luca.weiss@fairphone.com>, stable@vger.kernel.org
-References: <20261202-pronto-v1-send-v1-0-dff86afc652f@atlr-engineering.com>
- <20261202-pronto-v1-send-v1-1-dff86afc652f@atlr-engineering.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202-pronto-v1-send-v1-1-dff86afc652f@atlr-engineering.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b229ff5 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=Knk3v0qlAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=CGHat5Dru42spuiElNQA:9
- a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22 a=L2g3GqtBoyQv0ocsUjqh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfXysr67GDKo/Nx
- bbcExgm8wvdm7w4S1ANP2kF6YJ9SRK6V7sYRRva1k+lEeAzeooEte6+B4P9fNtg9dDTLK0ThBtt
- kAnYnEloHPU9gcYt989VSJTyE444eLQ=
-X-Proofpoint-ORIG-GUID: j5Nqy81lRTmt32fSgLnBXSBXCq_m3tHX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1NyBTYWx0ZWRfX23Ug7KX/r07E
- +MY7I5Rz4XxmMj6jipKszI967fGMGheqqvSm7tAfnrOKybfkleo8iHRjo6cvwAUsoXjFET5ydnV
- IpKfnJoU90NJHKYURE0ebw3NdeMcHQEOy9CZpoTYU94bPvRyqX7rQnzhKBwTE255rBe1zVwgPTU
- /N2/gZQL+/5XWI09BTArLWtTEdm6ZFMBRZWfBfR4qPZRKJT090Tcxb1lHE5uU33qqWO6c4dTOtZ
- St/gFshe0zur0CH0zeq8XTGsE0nNkPrJTaUqWNS8o1RUpKYhvkpD4Jisq1Px3Wbtyc5Tzt38tuC
- l8VFYI2rTV54A0z34E2PAn7OQQ4bnNoadSatFj1B3rgc43Gwy+EnonaDPs1SqqQJ4fIJnmr2uGe
- uyWVF51+BKjdtkJO+ZZQT+C9veYz2uXDpj/RfamfKdmtehbkODAYQBL/KOPNpWy0i/DE4SBPDMv
- FncaAOKli9AlfrBxFcg==
-X-Proofpoint-GUID: j5Nqy81lRTmt32fSgLnBXSBXCq_m3tHX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160057
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-268940@kernel.org>
 
-On 12/2/26 2:49 PM, Alexandre Rapaille via B4 Relay wrote:
-> From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+On Mon, Dec 14, 2026 at 03:57:30PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] reset: sl2610_reset_assert() returns -ENOTSUPP on shared
+>   pulse lines
+> --
 > 
-> The pronto-v3 check added by commit 3dbc90b9c22e ("remoteproc:
-> qcom_wcnss: Fix handling the lack of PD regulators in v3") compares the
-> number of power domain names with num_vregs, which counts only the
-> non-PD regulators. On pronto-v1/v2 that is 2 >= 1, so the PD regulators
-> are skipped there too: the driver requests only the first entry,
-> "vddcx" (a dummy when CX is a power domain), and never votes VDD_MX or
-> VDD_PX.
+> commit 81e724acaaf7cf2ea4417338ad86671c0c5ee03d
+> Author: Jisheng Zhang <jszhang@kernel.org>
 > 
-> Only skip when the vregs list has no PD regulators. Reverting that commit
-> would bring back the pronto-v3 out-of-bounds read it fixed.
+> reset: add Synaptics SL2610 reset controller support
 > 
-> Fixes: 3dbc90b9c22e ("remoteproc: qcom_wcnss: Fix handling the lack of PD regulators in v3")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> ---
+> This commit adds a reset controller driver for Synaptics SL2610 SoC and
+> MCU system controllers, supporting both pulse resets and sticky
+> assert/deassert resets via the parent syscon regmap.
+> 
+> > diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+> > new file mode 100644
+> > index 0000000000000..c5b65a176d5b8
+> > --- /dev/null
+> > +++ b/drivers/reset/reset-sl2610.c
+> 
+> [ ... ]
+> 
+> > +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+> > +			       unsigned long id)
+> > +{
+> > +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+> > +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+> > +
+> > +	if (!cfg->sticky)
+> > +		return -ENOTSUPP;
+> > +
+> > +	return regmap_clear_bits(priv->regmap, cfg->reg, cfg->bit);
+> > +}
+> > +
+> > +static int sl2610_reset_deassert(struct reset_controller_dev *rcdev,
+> > +				 unsigned long id)
+> > +{
+> > +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+> > +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+> > +
+> > +	if (!cfg->sticky)
+> > +		return 0;
+> > +
+> > +	return regmap_set_bits(priv->regmap, cfg->reg, cfg->bit);
+> > +}
+> 
+> [Severity: Medium]
+> Does returning -ENOTSUPP from sl2610_reset_assert() for non-sticky lines
+> break shared reset consumers?
+> 
+> sl2610_reset_deassert() returns 0 for pulse lines, so acquiring a shared
+> deasserted reset leaves deassert_count at 1.  __reset_control_assert()
+> only treats a NULL ops->assert as a shared no-op, so here it decrements
+> rstc->deassert_count to 0 and returns -ENOTSUPP without rolling it back.
+> 
+> For a shared consumer like dw_wdt on RST_SOC_APBWDT, dw_wdt_suspend()
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+SL2610 doesn't use a different IP.
 
-Konrad
+> fails suspend with -ENOTSUPP, and a later suspend retry or driver unbind
+> via devm_reset_control_release_deasserted() hits
+> WARN_ON(atomic_read(&rstc->deassert_count) == 0).
+> 
+> Since ops->assert does not know whether the reset is shared, either
+> __reset_control_assert() needs to treat -ENOTSUPP from ops->assert as 0
+
+Hi Philipp,
+
+For this issue, do you agree with below modification to reset core.c?
+
+Thanks
+
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -541,7 +541,12 @@ int reset_control_assert(struct reset_control *rstc)
+                }
+        }
+
+-       return rcdev->ops->assert(rcdev, rstc->id);
++       ret = rcdev->ops->assert(rcdev, rstc->id);
++       /* Mixed controllers may lack assertion support for individual lines. */
++       if (rstc->shared && ret == -ENOTSUPP)
++               return 0;
++
++       return ret;
+ }
+
+> for shared resets, or pulse lines need a separate controller without
+> ops->assert.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261214151910.16693-1-jszhang@kernel.org?part=2
