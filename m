@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399675;
-	b=K/OpsBKdo7LYrJbT4JuUo4VpMa+iTIXZ98wQ7KCxTxnmntEq/4do8FQ48NuSyKvsfsu2
-	 fmskDvK/VyjTpz8n9y2bXcarTVn00jkoEIm0jbgyb8BqwZi0IkFr5hkRqvx+JKp30vkac
-	 FC3BA5tjJqR24bfYbPwDeWbMqlK5GyrZjb4ZdmexsnDMayD4H14GygWn9PpJkeIuflJBn
-	 tS5HWekpribxkClXxiLSz+tR3xKkAGEhQWx3MTysp6mC2B5Rivmt/DT4JjLVArJwQwxDz
-	 gQBdvtXk6NS/93xacYY5ydmH66TEp/9FKnPa3zLSyjXC5MMrGT3U+1cUJkvvOcdeP5w==
+	t=1797399780;
+	b=iFZOA5gvIBdVo4n+tK9v0Rc3668jQKAFoIlr80fkXXm2c7g3fJII1qwoO31lMuViVuQg
+	 Y+mRXWECLkx6KhI12rMH2ygiW8aYJO3rNMhuzwd7qGqFFGdlPz35kM9zYT7+E9uSy6z2a
+	 9CJmqMYTprOa1ePvcGIsahaGohyBjqYZqubgPl4yApoXl2hxjdNJYuLfQ5hxr+8NJs76O
+	 2GxeJD5iJxhih5ftMBVNpx4UDUNTfhV+sJUKhNRNF6NbHMbMOfXPl520vu3S/3fEU470F
+	 c9j4KWLBX2Hb3oZtou4fuG6unMtyQXoo8r+2McxRhUI/hOFhad8QMLgvPofN3U3h7WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399675;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=f9kZ92y35t2/HOvMdCEq3VCWw17F8yD4JKGxFzZ1Q/0=;
-	b=RduW4fnsya+RQkgWO8rIPAtKVLLyyUvbUpjjGU1hGybW/GkWvUdeQU+TAUUOgjSb39pc
-	 l/0hVCMxsPnwwpgSUoIrQKaYpfYEOe+X7zbuTPE+RbFwD3TKvwYLouDF/wa1XFPnpt68b
-	 WWrc7ZQ7opGp304sRb1XWQdfgvdiPGPbKLlaMj8Czdsqf5Wnk5YorR4A9j5kQYQWqrgjt
-	 XY91Ol6/w4xbRbA7N419pthWBU+Ev3IoLwKJWgvSK/dR/+iKBy0FH3VzJbHja0ZXRhgTR
-	 iGqBNedXl02L/u2ONenaw7tHyG5ySrPirTqD668YjfKkdXqAASoIxpSTwkjodBTi/Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399780;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=tS+4jnCjt1vU+X2M4Nx7cMbsALGMv212AwHGBozvXqg=;
+	b=TipM927cv+VDjDaHz890ndC/1jrUmfg/Q7e9OzJDJI1gU3lOnOpMp1agFubv0dmuTsXt
+	 omSz6bIWON/UXf/BRJFos4IZO4WRHutoDD75j3UTmDcQS8yTvbSOnKVDUIvyZkc1YIp/B
+	 UfXd8ybFS08hxKWgVzXKnt7X7/9FX0O4w5+ayJCIBigqJiX1pdxWeFOhguO2/YCkXFzMg
+	 Maf36qQzqXAUera+NvbAKpZQK6MmSxYBI3VEPrXqHiMY+IVMjpJ8a+uNoaPjdwYZ6h1/5
+	 vDM1lpSOL5Yxc9VA6jy+314KPwYNQ+zpSHiuBys0SLPD7wV3JxDCTp8al6hBxq2TWNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN5S38aH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+ZxwOys;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+IVwVmY;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8474606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65636606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65636606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN5S38aH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901111F01562;
-	Wed, 16 Dec 2026 05:41:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399674;
-	bh=f9kZ92y35t2/HOvMdCEq3VCWw17F8yD4JKGxFzZ1Q/0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JN5S38aHy1uWm3MS6vuv8nbCxB9+7c9gBgaqNM6tb/n9rvsz2+3pQPT+hGuiJKTWM
-	 KMc7tIiOzMZxhQpnBQsAHiioE/RCQqzaILomPdc4eBpxfzp1UdnOPvvPhA3v5f0CpQ
-	 Hsk2ff/FyEI2l+Bue4USBhReYDNPKf/RN5R+TDWMgSb38mVKuo9TJvclnxxD24dpFj
-	 NWdbM2WqBZddRdWIQIlMZqv4gwIzg3GvP4pi/kcVECplBh4/JYMTQC1GOCb8RRUtX4
-	 4A37bMG/nvc/pejwqZfnABNfMlYnFVIAcF/iNaJNBtN08A/Cao4HDoCNjVS2JTps3J
-	 ygd+RpvmfAHRg==
-Message-ID: <sashiko-outbox-272191@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v26 7/8] coresight: ctcu: enable byte-cntr for TMC ETR
- devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jie Gan" <jie.gan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-enable-byte-cntr-for-ctcu-v26-7-56c63b2edb47@oss.qualcomm.com>
-References: <20261216-enable-byte-cntr-for-ctcu-v26-0-56c63b2edb47@oss.qualcomm.com>
- <20261216-enable-byte-cntr-for-ctcu-v26-7-56c63b2edb47@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+ZxwOys;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+IVwVmY
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bKc2088294
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:42:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=tS+4jnCjt1vU+X2M4Nx7cM
+	bsALGMv212AwHGBozvXqg=; b=F+ZxwOys1CrIofH6Hf51N2qtdeiA+6LMbX2rv3
+	r4Vj9e2UbctnHzj7Gpry091B7ZQccSM4NvCQFcwLjXb5s5WpkjKHd3+dOMfmRfGK
+	tyKzyGAMVlm9EbjUC6uBgS8yvZ2XIHaRVw1dRhRGUDoKBgZQxHzpc6sou4D+eLTX
+	0FmHpGvijmBzKABa9ru7GF5JjwAYvXXCFS43TF1YCpMSFYa1l2+VbOnKdywZTV/a
+	SB0WRuWmyQNEJQmb0U/3byKLYqH0cHnDJieVCYrkeSvfGRyDgOeG2u3K3cpo6+q6
+	882xijyQ4LSPwaDci6cRzu/W1T9ux4r/vlNCWhcVsqkXFaNQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbqvj0bj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 05:42:57 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41333cb47so1632067a91.0
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 21:42:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797399777; x=1798004577; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tS+4jnCjt1vU+X2M4Nx7cMbsALGMv212AwHGBozvXqg=;
+        b=f+IVwVmYbIReGGQPkK4ONoXZm3ubHI8uJwizNwtgoQrAunPCF8Y1GJ13khoRFr0l8n
+         tzMqQv055rodjEFyMsft73MZiIz2T/uq/WeufNRX9vcn4ucyBtiTQvFqfr5XKn/DctQ8
+         9LwvvNjckJMpmYe/HGK45jb4jmT4YuGBZObp7dATaHwYdHOze0v6fevIsRQERFzZdqhN
+         DvriKPcdBNzStT7tYqY3x0c6bDxahgVdDslL3rHNddpwgmTWkc+vMvd7+5Y4bvDCbX7f
+         Ff+9JSvFiBwR+ZFLsicJ5ATA+gV4gg0bhZhKoSOAXP8gezPr5oqGI6Hi2l4AfzKiSLm4
+         XJyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797399777; x=1798004577;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tS+4jnCjt1vU+X2M4Nx7cMbsALGMv212AwHGBozvXqg=;
+        b=k97+J41xZKy4a5WyWRYV2BlNA5kMnPAnTut45jd5qRKysMv5Eolu+kwvVpOAMR6sIc
+         aCmKDhngyUAyjDbfHlwR6fsuNl08j90OwP232nV1XcOzQHo/IHVLhA9Or6o4uld/l1dw
+         Ss/IyoE0Vu80kdRDPrpi1DIdTaM/h4uzOjsrCIAQE/Xq2kfk0awQHy9QoIMEM1WcbBns
+         L9fGxIC1gl6WCWihVuGHxJFn6cNoqlUFR2RH2JAXs8lD7QgTCDL2oqjblKNnPuP7YD5h
+         UgUMyiLKGWCEUkQcrj10tu+fCtAHVHYunBvZuA8D5YqJkNody8VGUmHO4qBi/ReLYSVk
+         i3Ug==
+X-Gm-Message-State: AB4q+uFu6g/c85VSPhbDs4C4hehzusn8j1nMWRGHPuIuQrgLUd1Cs45Z
+	dCceHC/csrSWZmqtkfRH5FCcTTJzmH+kkQGidyNBkGoH9RE04nHv4Nq6TTyKWjyDy9JsL4iOtX3
+	ftYF+Tzq8XINUmvAsUU7kTQ+RrRQa4SJcQe/WlU2bgT/QAg4Zuz1DOokrUOB4e8b/b3bIP8nDvu
+	0=
+X-Gm-Gg: AZFdTZdZZmYwr9T7DpgAq3jEobuogoRpRA8FkA54ub0NmDh/45+x6mWyOCz1J+st97P
+	ZhdG0dZ3mMdolXM9vy1WaG6Hojq1JuXpLzhYrQO8LmiDb0cgDsvKp7WxPqJxjUg5kZ+0pU5Hhbi
+	2NAAKD4Uo69MtUEUbq+669jOn2NOGQqkchXp07V7imk3stNYZOfIRAbnzFlhBsoShB8/bI4sJZV
+	zZtSYIfpvnogcXWqu75ucFlL/VqQAlcjkGiLRh0c6/DoN0F3wP2DXxDtfuthoh+pu981dBp3OeO
+	7Nm9omZ0xdspWYDM+/kpPeAL8+8QVtmBrPApHLrhTYnx5fuVCZXUXqLvyyCOYryDHDiBWWV3Dll
+	PCgFbVe1eW0n12GOojCNW9C1gkugpYtSMBsUlT2hvFr/h1TX1qx9UJEu94AlsvN/JG4ZA3RRKz8
+	fgmvHvJ5S+BN2i1BD+
+X-Received: by 2002:a17:90b:2252:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b94ca0b629mr882241a91.48.1797399776932;
+        Tue, 15 Dec 2026 21:42:56 -0800 (PST)
+X-Received: by 2002:a17:90b:2252:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b94ca0b629mr882223a91.48.1797399776370;
+        Tue, 15 Dec 2026 21:42:56 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1aede0sm3924415b3a.35.2026.12.15.21.42.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:42:55 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH v7 0/3] nvmem: add Qualcomm EUI-48 MAC address nvmem layout
+ driver
+Date: Wed, 16 Dec 2026 13:42:43 +0800
+Message-Id: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,475 +115,203 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:41:14 +0000
-
-Thank you for your contribution! Sashiko AI review found 14 potential
-issues to consider:
-- [Medium] coresight: ctcu: unlocked size read races buffer_size_store()
-  and allows zero
-- [Medium] coresight: ctcu: hardirq wake_up() storm and missing min
-  buffer_size guard
-- [Medium] coresight: tmc: full DMA sync under raw spinlock in
-  tmc_etr_switch_buf_node()
-- [Medium] coresight: tmc: tmc_read() converts negative byte-cntr errors
-  into EOF
-- [Medium] coresight: ctcu: UAF of unrefcounted CTCU device during
-  ctcu_platform_remove()
-- [Medium] coresight: ctcu: TOCTOU race in tmc_read_prepare_etr() leaves
-  byte-cntr enabled
-- [Medium] coresight: ctcu: premature read_lock release races with
-  concurrent read()
-- [Medium] coresight: tmc: per-read global lock and graph walks in
-  byte-cntr reads
-- [Medium] coresight: tmc: missing dma_sync_single_for_device() on ETR
-  buffer reuse
-- [Low] coresight: ctcu: unlocked enable/irq_enabled reads and buf_node
-  lock mismatch
-- [Low] coresight: ctcu: unbounded signed 32-bit atomic_t overflow of
-  irq_cnt
-- [Low] coresight: ctcu: mix of goto and scoped_guard() in
-  tmc_read_prepare_byte_cntr()
-- [Low] coresight: ctcu: IRQCTRL registers not cleared on probe or
-  system shutdown
-- [Low] coresight: ctcu: ctcu_program_register() writes MMIO with
-  __raw_writel()
---
-
-commit d7ec969d7b8e4a581b6367b6614950b884eac89b
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
-
-coresight: ctcu: enable byte-cntr for TMC ETR devices
-
-This commit adds CTCU byte-cntr support to stream trace data from TMC ETR
-devices to userspace using double-buffered etr_buf switching driven by
-CTCU threshold interrupts. It also exposes per-port irq_enabled sysfs
-attributes on CTCU devices and hooks byte-cntr sysfs read operations into
-the TMC ETR driver.
-
-> diff --git a/drivers/hwtracing/coresight/coresight-ctcu-byte-cntr.c b/dri=
-vers/hwtracing/coresight/coresight-ctcu-byte-cntr.c
-> new file mode 100644
-> index 0000000000000..270ec8e3393ef
-> --- /dev/null
-> +++ b/drivers/hwtracing/coresight/coresight-ctcu-byte-cntr.c
-
-[ ... ]
-
-> +static irqreturn_t byte_cntr_handler(int irq, void *data)
-> +{
-> +	struct ctcu_byte_cntr *byte_cntr_data =3D data;
-> +
-> +	/* The reader only waits for the etr_buf to be almost full */
-> +	if (atomic_inc_return(&byte_cntr_data->irq_cnt) >=3D MAX_IRQ_CNT - 1)
-> +		wake_up(&byte_cntr_data->wq);
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Low]
-Can byte_cntr_data->irq_cnt overflow signed 32-bit atomic_t if tracing
-runs for a long time without a reader resetting it?
-
-Because ctcu_byte_cntr_start() enables periodic interrupts as soon as the
-path is enabled and tmc_read_unprepare_byte_cntr() leaves them running,
-unbounded increments can wrap irq_cnt to INT_MIN. Once negative, the
-signed >=3D checks in byte_cntr_handler() and tmc_byte_cntr_get_data()
-evaluate false, delaying wakeups until the 3-second timeout and
-suppressing the data overwrite warning. Capping irq_cnt at MAX_IRQ_CNT
-would prevent wraparound.
-
-[Severity: Medium]
-Does calling wake_up() for every irq_cnt >=3D MAX_IRQ_CNT - 1 cause
-unnecessary hardirq spinlock traffic when no reader is resetting irq_cnt?
-
-wake_up() unconditionally acquires and releases wq->lock even when the
-waitqueue is empty. Checking =3D=3D MAX_IRQ_CNT - 1 (or guarding with
-wq_has_sleeper()) would avoid taking wq->lock on every subsequent
-interrupt while tracing without an active or caught-up reader.
-
-Separately, ctcu_byte_cntr_start() programs IRQCTRL with
-(etr_drvdata->size / MAX_IRQ_CNT) / 8 without enforcing a minimum
-threshold. For a valid PAGE_SIZE (4096-byte) buffer_size, this programs
-IRQCTRL to 25 (a hardirq every 200 bytes), which can cause an interrupt
-storm under active tracing.
-
-[ ... ]
-
-> +wait_buffer:
-> +	if (!byte_cntr_data->buf_node) {
-> +		ret =3D wait_event_interruptible_timeout(byte_cntr_data->wq,
-> +				(atomic_read(irq_cnt) >=3D MAX_IRQ_CNT - 1) ||
-> +				!byte_cntr_data->enable,
-> +				BYTE_CNTR_TIMEOUT);
-> +		if (ret < 0)
-> +			return ret;
-> +		/*
-> +		 * The current etr_buf is almost full or timeout is triggered,
-> +		 * so switch the buffer and mark the switched buffer as reading.
-> +		 */
-> +		if (byte_cntr_data->enable) {
-
-[Severity: Low]
-Are the plain reads of byte_cntr_data->enable here (and irq_enabled in
-irq_enabled_show()) data races against locked writes under
-byte_cntr_data->spin_lock?
-
-ctcu_byte_cntr_stop() and ctcu_platform_remove() clear enable under
-spin_lock, while tmc_byte_cntr_get_data() reads it without spin_lock or
-READ_ONCE(). Likewise, irq_enabled_show() reads irq_enabled without
-spin_lock or READ_ONCE() while irq_enabled_store() updates it under
-spin_lock.
-
-Also, tmc_read_prepare_byte_cntr() and tmc_read_unprepare_byte_cntr()
-clear byte_cntr_data->buf_node under byte_cntr_data->spin_lock, but
-tmc_byte_cntr_get_data() accesses buf_node only under
-byte_cntr_data->read_lock, so spin_lock does not serialize buf_node
-against readers.
-
-[ ... ]
-
-> +			byte_cntr_data->buf_node =3D
-> +				tmc_etr_switch_buf_node(etr_drvdata);
-
-[Severity: Medium]
-Does calling tmc_etr_switch_buf_node() on every buffer switch hold
-drvdata->spinlock (raw_spin_lock_irqsave) across full DMA cache
-invalidation?
-
-tmc_etr_switch_buf_node() calls __tmc_etr_disable_hw() under
-raw_spin_lock_irqsave(&drvdata->spinlock) before restarting ETR capture on
-the next buffer. On non-coherent platforms, __tmc_etr_disable_hw() runs
-O(nr_pages) linear scans in tmc_pages_get_offset() and per-page
-dma_sync_single_for_cpu() across the entire multi-MB buffer, causing
-millisecond-scale IRQ-off latency spikes and trace capture blackouts on
-every switch. Sampling RRP/RWP/STS under the spinlock and deferring the
-DMA cache sync until after restarting the ETR and releasing the lock would
-avoid this.
-
-[Severity: Medium]
-Is dma_sync_single_for_device() missing before handing a buffer back to
-ETR DMA in tmc_etr_switch_buf_node()?
-
-A freshly allocated flat buffer from dma_alloc_noncoherent() has dirty CPU
-cache lines from zeroing in dma_direct_alloc_pages(), and a previously
-read buffer has been synced for CPU via dma_sync_single_for_cpu() and may
-have barrier packets written to it by tmc_etr_buf_insert_barrier_packet().
-Restarting ETR DMA on picked_node without calling
-dma_sync_single_for_device() can let dirty cache lines evict to DRAM and
-silently corrupt captured trace data on non-coherent ARM64 systems.
-
-[ ... ]
-
-> +	/* Setup an available etr_buf_list for byte-cntr */
-> +	ret =3D tmc_create_etr_buf_list(etr_drvdata, 2);
-> +	if (ret)
-> +		goto err_reading;
-> +
-> +	/*
-> +	 * The byte-cntr register is configured and the interrupts are counted
-> +	 * since the path was enabled, so irq_cnt is not reset here.
-> +	 */
-> +	scoped_guard(raw_spinlock_irqsave, &byte_cntr_data->spin_lock)
-> +		byte_cntr_data->buf_node =3D NULL;
-
-[Severity: Low]
-This isn't a bug, but tmc_read_prepare_byte_cntr() mixes scoped_guard()
-with goto-based error handling (goto err_reading) for a single error site.
-Handling the failure inline in the if (ret) branch would avoid mixing the
-two styles.
-
-[ ... ]
-
-> +	/*
-> +	 * Configure the byte-cntr register to enable IRQ while the path is
-> +	 * enabled, the CTCU is powered then. The configured size is 5% of the
-> +	 * buffer_size.
-> +	 */
-> +	ctcu_cfg_byte_cntr_reg(byte_cntr_data->ctcu_drvdata,
-> +			       etr_drvdata->size / MAX_IRQ_CNT,
-> +			       byte_cntr_data->irq_ctrl_offset);
-> +	byte_cntr_data->enable =3D true;
-
-[Severity: Medium]
-Can etr_drvdata->size race with buffer_size_store() here or be 0 when
-programming IRQCTRL?
-
-coresight_enable_path_from_to() enables the CTCU helper before the ETR
-sink allocates sysfs_buf, and buffer_size_store() updates drvdata->size
-without locking and accepts 0. A concurrent buffer_size write can program
-IRQCTRL for the wrong buffer size, and a size of 0 writes 0 to IRQCTRL
-(disabling hardware interrupts) while still setting
-byte_cntr_data->enable =3D true.
-
-> diff --git a/drivers/hwtracing/coresight/coresight-ctcu-core.c b/drivers/=
-hwtracing/coresight/coresight-ctcu-core.c
-> index d3aea32f822b0..0a3849e57c67f 100644
-> --- a/drivers/hwtracing/coresight/coresight-ctcu-core.c
-> +++ b/drivers/hwtracing/coresight/coresight-ctcu-core.c
-
-[ ... ]
-
-> +void ctcu_program_register(struct ctcu_drvdata *drvdata, u32 val, u32 of=
-fset)
-> +{
-> +	guard(raw_spinlock_irqsave)(&drvdata->spin_lock);
-> +	CS_UNLOCK(drvdata->base);
-> +	ctcu_writel(drvdata, val, offset);
-> +	CS_LOCK(drvdata->base);
-> +}
-
-[Severity: Low]
-Does ctcu_program_register() write byte-swapped IRQCTRL values on
-big-endian kernels?
-
-ctcu_writel() expands to native-endian __raw_writel(), whereas CS_UNLOCK()
-and CS_LOCK() (and other CoreSight drivers) use little-endian
-writel_relaxed(). On CONFIG_CPU_BIG_ENDIAN, this writes a byte-swapped
-threshold into IRQCTRL and breaks byte-cntr interrupts. Switching
-ctcu_writel()/ctcu_readl() to writel_relaxed()/readl_relaxed() would fix
-the mismatch.
-
-[ ... ]
-
-> @@ -195,7 +301,12 @@ static int ctcu_probe(struct platform_device *pdev)
->  			for (i =3D 0; i < cfgs->num_etr_config; i++) {
->  				etr_cfg =3D &cfgs->etr_cfgs[i];
->  				drvdata->atid_offset[i] =3D etr_cfg->atid_offset;
-> +				drvdata->byte_cntr_data[i].irq_ctrl_offset =3D
-> +					etr_cfg->irq_ctrl_offset;
->  			}
-> +			ret =3D ctcu_byte_cntr_init(dev, drvdata, cfgs->num_etr_config);
-> +			if (ret)
-> +				return ret;
->  		}
->  	}
-
-[Severity: Low]
-Can stale non-zero IRQCTRL values from firmware or a kexec'd kernel cause
-spurious byte-cntr interrupts after probe?
-
-ctcu_probe() calls ctcu_byte_cntr_init() (which unmasks the IRQ via
-devm_request_irq()) before drvdata->base and drvdata->spin_lock are
-initialized and without clearing the IRQCTRL registers to 0. ctcu_driver
-also lacks a .shutdown callback to clear IRQCTRL on kexec/reboot, so
-subsequent non-byte-cntr tracing can trigger continuous interrupts into
-byte_cntr_handler().
-
-[ ... ]
-
-> +		/* Wake up the blocked reader, then wait for the session to end */
-> +		wake_up_all(&byte_cntr_data->wq);
-> +		wait_for_completion(&byte_cntr_data->session_done);
-> +
-> +		/*
-> +		 * The ending session completes it with the lock held. Take the
-> +		 * lock once more, to be sure that it has released the lock
-> +		 * before byte_cntr_data is freed.
-> +		 */
-> +		raw_spin_lock_irqsave(&byte_cntr_data->spin_lock, flags);
-> +		raw_spin_unlock_irqrestore(&byte_cntr_data->spin_lock, flags);
-> +	}
-> +
-> +	/*
-> +	 * No byte-cntr session is left and a new one can't start now. Stop the
-> +	 * tmc driver from calling the byte-cntr ops before the CTCU device is
-> +	 * unregistered and freed.
-> +	 */
-> +	ctcu_byte_cntr_put_ops(drvdata);
-
-[Severity: Medium]
-Can ctcu_platform_remove() free csdev and drvdata while an in-flight
-byte-cntr ops caller still holds an unrefcounted pointer to them?
-
-tmc_etr_get_byte_cntr_ops() only pins ops->owner (a no-op when
-CONFIG_CORESIGHT_CTCU=3Dy, and insufficient when one of multiple CTCU
-devices is removed dynamically), and tmc_etr_get_ctcu_device() returns a
-raw coresight_device pointer without holding coresight_mutex or taking
-get_device():
-
-CPU0                                  CPU1
-tmc_read_prepare_byte_cntr()
-  ctcu =3D tmc_etr_get_ctcu_device()
-  byte_cntr_data =3D ctcu_get_byte_cntr()
-                                      ctcu_platform_remove()
-                                        wait_for_completion(&session_done)
-                                          /* already complete */
-                                        ctcu_byte_cntr_put_ops()
-                                        ctcu_remove() -> frees csdev/pdata
-                                        devres frees ctcu_drvdata
-  raw_spin_lock(&byte_cntr_data->spin_lock)  <-- use-after-free
-
-Because session_done starts out completed, wait_for_completion() returns
-immediately if CPU0 has not reached reinit_completion() yet, leaving CPU0
-to dereference freed ctcu and byte_cntr_data memory.
-
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hw=
-tracing/coresight/coresight-tmc-etr.c
-> index 73310a44eec8d..261470fa0640b 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-
-[ ... ]
-
-> +	byte_cntr_ops =3D READ_ONCE(drvdata->reading) ? NULL :
-> +			tmc_etr_get_byte_cntr_ops();
-> +	if (byte_cntr_ops) {
-> +		ret =3D byte_cntr_ops->get_trace_data(drvdata, pos, len, bufpp);
-> +		tmc_etr_put_byte_cntr_ops(byte_cntr_ops);
-> +		/*
-> +		 * -EINVAL means byte-cntr has no active read session. 0 means
-> +		 * byte-cntr has no more data because the sink has stopped, the
-> +		 * last etr_buf is read by the generic read. Anything else is
-> +		 * the result of the byte-cntr session.
-> +		 */
-> +		if (ret !=3D -EINVAL && ret !=3D 0)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Does every byte-cntr read() syscall pay a global spinlock, module
-refcounting, and two CoreSight topology scans unnecessarily?
-
-Because drvdata->reading stays false for the entire byte-cntr session
-(including while draining the tail buffer after tracing stops), every
-read() acquires the single global byte_cntr_sysfs_ops_lock, runs
-try_module_get()/module_put() even though tmc_read_prepare_byte_cntr()
-already pinned the module, and scans out_conns[] and in_conns[] in
-tmc_etr_get_ctcu_device() and ctcu_get_byte_cntr(). In ETR_MODE_ETR_SG
-mode, tmc_sg_table_get_data() caps each read to PAGE_SIZE, multiplying
-this global lock contention across 256 calls per MB. Caching the resolved
-session state on open() would remove this overhead from the read hot path.
-
-[Severity: Medium]
-Does tmc_read() silently convert all negative error codes returned here
-into 0 (EOF)?
-
-tmc_byte_cntr_get_data() returns -ERESTARTSYS, -EINTR, -ENOMEM, and
--ENODEV, and tmc_etr_get_sysfs_trace() propagates them, but tmc_read()
-still has:
-
-drivers/hwtracing/coresight/coresight-tmc-core.c:tmc_read() {
-    ...
-	actual =3D tmc_get_sysfs_trace(drvdata, *ppos, len, &bufp);
-	if (actual <=3D 0)
-		return 0;
-    ...
-}
-
-Any signal arriving during the 3-second wait_event_interruptible_timeout()
-is turned into clean EOF instead of restarting the syscall or returning
--EINTR, prematurely truncating live trace capture. Propagating actual < 0
-from tmc_read() will also need clamping pos >=3D len to 0 in
-tmc_etr_read_sysfs_buf() and tmc_etb_get_sysfs_trace().
-
-[ ... ]
-
-> +bool tmc_etr_update_buf_node_pos(struct tmc_drvdata *drvdata, ssize_t si=
-ze)
-> +{
-> +	struct etr_buf_node *nd, *next;
-> +
-> +	if (drvdata->config_type !=3D TMC_CONFIG_TYPE_ETR)
-> +		return false;
-> +
-> +	list_for_each_entry_safe(nd, next, &drvdata->etr_buf_list, link) {
-> +		if (nd && nd->reading) {
-> +			nd->pos +=3D size;
-> +			return true;
-> +		}
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: Medium]
-Can concurrent read() calls on the same open /dev/tmc_etr* fd race across
-the released read_lock and corrupt data or buffer positions?
-
-tmc_open() uses nonseekable_open(), so VFS does not serialize concurrent
-read() calls with f_pos_lock. tmc_byte_cntr_get_data() drops
-byte_cntr_data->read_lock upon return, before tmc_read() runs
-copy_to_user() and calls tmc_etr_update_buf_node_pos() completely
-unlocked:
-
-CPU0                                  CPU1
-tmc_byte_cntr_get_data()
-  lock(read_lock)
-  bufp =3D node0 + pos
-  unlock(read_lock)
-tmc_read()
-  copy_to_user(bufp, actual)
-                                      tmc_byte_cntr_get_data()
-                                        actual =3D=3D 0 on node0
-                                        node0->reading =3D false
-                                        tmc_etr_switch_buf_node()
-                                          /* ETR DMA writes to node0 */
-  ... copying from node0 ...  <-- DMA overwrite during copy_to_user()
-  tmc_etr_update_buf_node_pos()  <-- updates wrong node or *ppos
-
-Two concurrent readers on the same node can also both add to nd->pos so it
-overshoots sysfs_buf->len, making tmc_etr_read_sysfs_buf() return a
-negative byte delta that can collide with the -EINVAL fallback sentinel in
-tmc_etr_get_sysfs_trace() and read the live unsynced DMA buffer.
-
-[ ... ]
-
->  int tmc_read_prepare_etr(struct tmc_drvdata *drvdata)
->  {
->  	int ret =3D 0;
->  	unsigned long flags;
-> +	const struct tmc_sysfs_ops *byte_cntr_ops;
-> =20
->  	/* config types are set a boot time and never change */
->  	if (WARN_ON_ONCE(drvdata->config_type !=3D TMC_CONFIG_TYPE_ETR))
->  		return -EINVAL;
-> =20
-> +	byte_cntr_ops =3D tmc_etr_get_byte_cntr_ops();
-> +	if (byte_cntr_ops) {
-> +		ret =3D byte_cntr_ops->read_prepare(drvdata);
-> +		tmc_etr_put_byte_cntr_ops(byte_cntr_ops);
-> +		/*
-> +		 * -EINVAL and -ENODEV mean byte-cntr is not applicable to this
-> +		 * read, use the generic read. Return anything else, including
-> +		 * the errors of a byte-cntr session that failed to start.
-> +		 */
-> +		if (ret !=3D -EINVAL && ret !=3D -ENODEV)
-> +			return ret;
-> +
-> +		ret =3D 0;
-> +	}
-> +
->  	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
-
-[Severity: Medium]
-Can a TOCTOU race between byte_cntr_ops->read_prepare() returning -EINVAL
-and acquiring drvdata->spinlock leave byte_cntr_data->enable stuck true
-after the CTCU is clock-gated?
-
-CPU0                                  CPU1
-tmc_read_prepare_etr()
-  tmc_read_prepare_byte_cntr()
-    sink is CS_MODE_DISABLED -> -EINVAL
-                                      coresight_enable_sysfs()
-                                        ctcu_byte_cntr_start()
-                                          IRQCTRL !=3D 0; enable =3D true
-                                        tmc_enable_etr_sink_sysfs()
-  lock(&drvdata->spinlock)
-  drvdata->reading =3D true
-  unlock(&drvdata->spinlock)
-                                      coresight_disable_sysfs()
-                                        tmc_disable_etr_sink() -> -EBUSY
-                                        ctcu_byte_cntr_stop()
-                                          sink is CS_MODE_SYSFS -> returns
-                                        CTCU runtime PM suspends apb_clk
-
-Because tmc_disable_etr_sink() returns -EBUSY when drvdata->reading is
-true (and coresight_disable_sink() ignores -EBUSY), ctcu_byte_cntr_stop()
-exits early without clearing IRQCTRL or byte_cntr_data->enable before the
-CTCU clocks are gated. After that, irq_enabled_store() fails with -EBUSY
-and a later open that hits -EINVAL in tmc_read_prepare_byte_cntr()
-err_reading writes to IRQCTRL on the clock-gated CTCU.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-enable-byt=
-e-cntr-for-ctcu-v26-0-56c63b2edb47@oss.qualcomm.com?part=3D7
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANQkImsC/43QTWrDMBAF4KsEraug0b+z6j1KF5IsNWpjO5Uc0
+ xB898oupV7UoM3Ag+F7wzxQ9in6jE6HB0p+ijkOfQnq6YDc2fRvHse2ZEQJlQBAcD91vsP2Pnr
+ cmfyBw5Bwvl7iWKIzbZuw4bLRBqgmQqHiXJMP8WvteHn9yflm370bF3jZOMc8Dum+HjHBsvfbx
+ yr6JsAEA9NBgQigHTwPOR8/b+bihq47loGW2oluYVkD0wI3MnBDHNFU8h2YbWFVA7MCO0JBKSl
+ 0kHIH5n9wGTUwLzBhTQBLTPDO7MBiC/MaWKw/dkBN0zDNwg4st3DVK2SBDRWNtsCNtfYfeJ7nb
+ +MCvVCoAgAA
+X-Change-ID: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>,
+        loic.poulain@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+        mohd.anwar@oss.qualcomm.com
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797399772; l=6999;
+ i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
+ bh=jWEjDZNwdQb3+z7SMyItpdPEXuu3syjkKF5sTWpC5dA=;
+ b=9KIFa6vlwp1pef3Ueqmz9pgYEfWguu2QC18EXH979Cwb9Vn2bMeQkzIM/1bQFcsZ6X2CGbXwI
+ Q00JJ1rCUIaCivyP4OBSzTonmIOtTBE4JQEJjGj09LZWiK8Rfq2bkPX
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMiBTYWx0ZWRfXwpkUvIAW+nf2
+ HyRJt5HIgS4n9RgSoeM2A9+rN5lOEWQnw1e7Y8K9i1piK/Hx6+gnkF0KXyq9t/V61nYEHLb9rxc
+ nMjpaDJyI2gJsvg+if0c2OLJWDY6Jiw=
+X-Authority-Analysis: v=2.4 cv=bb3+w+PB c=1 sm=1 tr=0 ts=6b2224e2 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=k7RDWn3of4RUgN19HO0A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: vqLJxJI8ySfgrw1CptnRjXwl8XFoWY9X
+X-Proofpoint-GUID: vqLJxJI8ySfgrw1CptnRjXwl8XFoWY9X
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMiBTYWx0ZWRfX/vO7+nPWl94p
+ 2eSDwiqnW/k4SSj2OYEb9H1Y1T443LAbZbEmTmc5wamxNiiUVQ1+Rrj0VCgsl656Yn1EI5QExWl
+ WssfMqx+Bsq8EBjhsfsrbdYYCLXf+seWkOHbE7ziLQX7BCZy+9lm1ecliD4ypRmI4e+1aERZdfd
+ GSx5KuRN+io6sT52HOd6/CdRSOrdPUq2eYB2YKHBMEOws4ugamRvMP9sextv/Vq3vEYsPznZkB6
+ eN7hKW3JFuJyhPBFBs119oBI+qTCdMFCxnKzfuAwKAnVNIyobvQimXqsuxmcY+Lt1kJJhSKJhHH
+ nXv2Olc9ZuxM6Y8hZC4Sbe+6gezrpuoXoi8a+5LDzktqSltoMTSC1LkPnsz+y8WptzAhvKO4tre
+ Az1aNLD8aD2fYlIFK8eeLIZ51CF9nW82V8gSZTQWic3ry70uoWgIrhqiDlMpiwAnixi8r/Ae79S
+ WVBe2BuaWvDcrbOCw6A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 phishscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 malwarescore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160022
+
+Qualcomm QFPROM may store EUI-48 MAC address bytes uncontiguously, for
+example, bytes 0–4 and 6 of a 7-byte region, skipping byte 5 which
+belongs to a different device.
+
+This series adds an nvmem layout driver (qcom,eui-48-addr) to handle
+this. Each cell node in the device tree specifies its physical eFuse
+offset via reg, and an optional qcom,byte-mask property selects which
+bytes within the span contribute to the 6-byte output MAC address. 
+Selected bytes are compacted in ascending bit-index order; unset
+positions are zero-filled. Without byte-mask the cell is read as a
+plain contiguous reg[1] block.
+
+An example: assume a MAC address is assembled from efuse registers
+0x360d4320[31:0] (bytes 0-3), 0x360d4324[7:0] (byte 4), and
+0x360d4324[23:16] (byte 6), with 0x360d4324[15:8] skipped (byte 5).
+Map the efuse region as an 8-byte nvmem device and define the cell
+skipping byte 5:
+
+  efuse: efuse@360d4320 {
+    compatible = "qcom,nord-qfprom", "qcom,qfprom";
+    reg = <0x0 0x360d4320 0x0 0x8>;
+
+    nvmem-layout {
+      compatible = "qcom,eui-48-addr";
+      #address-cells = <1>;
+      #size-cells = <1>;
+
+      eth0_mac: eth0-mac@0 {
+        reg = <0x0 0x7>;
+        qcom,byte-mask = <0x5f>;
+      };
+    };
+  };
+
+  ethernet0: ethernet@1a00000 {
+    nvmem-cells = <&eth0_mac>;
+    nvmem-cell-names = "mac-address";
+  }
+
+  With qcom,byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
+  (byte 5 is skipped), forming the 6-byte MAC address output.
+
+Patches:
+  1/3: dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+  2/3: nvmem: layouts: add Qualcomm EUI-48 address layout driver
+  3/3: MAINTAINERS: add entry for Qualcomm EUI-48 MAC address nvmem layout driver
+
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+---
+Changes in v7:
+- remove deconfig and dtsi changes as nord ethernet node is not enabled
+  yet, will re-enable after nord ethernet node is enabled in later patch
+- change cell unit address to @0,0 @0,1
+- split cell format/parameter check and child parse into 2 separate APIs
+- perform strict malformed qcom,byte-mask property and bound checks to
+  avoid unexpected execution
+- driver to make sure the offset is 4-byte aligned rather than strictly
+  reject any reg[0] directly which is not 4-byte aligned
+- Change contiguous MAC selection to read reg[1] contiguous bytes
+  instead of fixed 6 bytes
+- store the byte-mask info to the pointer priv directly instead of heap
+  allocating memory to avoid use-after-free error
+- Link to v6: https://patch.msgid.link/20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com
+
+Changes in v6:
+- dt-bindings: rename byte-mask to qcom,byte-mask (vendor prefix required)
+- dt-bindings: add minimum: 1 constraint on qcom,byte-mask
+- dt-bindings: add $ref: qcom,efuse-eth-mac.yaml to nvmem-layout.yaml oneOf;
+  select: false without this reference caused the schema to never be validated
+- dt-bindings: update patternProperties regex to ^eth[0-9]+-mac@[0-9]+$ to
+  avoid duplicate unit-address warnings
+- dt-bindings: remove labels from binding example
+- driver: rename byte-mask to qcom,byte-mask in of_property_read_u32
+- driver: add fls(byte_mask) > reg[1] bounds check (highest referenced byte
+  must not exceed declared reg span)
+- defconfig: change =y to =m
+- defconfig: move entry to correct savedefconfig position after
+  CONFIG_NVMEM_LAYOUT_SL28_VPD
+- dts: rename cell nodes from eth0-mac@0/eth1-mac@0 to eth0-mac@1/eth1-mac@2
+  to avoid duplicate unit-address warnings
+- dts: update byte-mask property to qcom,byte-mask
+- Link to v5: https://patch.msgid.link/20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com
+
+Changes in v5:
+- Moved byte-mask handling out of the nvmem core and into a standalone
+  nvmem layout driver (qcom,efuse-eth-mac) instead.
+- Dropped the nvmem core byte-mask patches; the layout driver is
+  self-contained and requires no core changes.
+- Updated dt-binding to describe the layout node and its properties.
+- Link to v4: https://patch.msgid.link/20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com
+
+Changes in v4:
+- Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
+  MAC address cells using the new byte-mask property
+- Update cover letter usage example to use nvmem-layout style
+- Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
+
+Changes in v3:
+- Align cell->raw_len to word_size in byte-mask branch to avoid false
+  unaligned error log
+- Remove redundant nvmem_validate_byte_mask() call from
+  nvmem_add_cells_from_dt(); validation already happens inside
+  nvmem_cell_info_to_nvmem_cell_entry_nodup()
+- Fix DT binding commit message: remove misleading "multiple reg
+  entries" comparison
+- Update cover letter description for bits property limitation
+- Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
+
+Changes in v2:
+- Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
+   is rejected even when nbits is set (mutual exclusion bypass fix).
+ - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
+   so the provider callback can adjust cell info before validation.
+ - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
+   limiting the physical read to only the bytes needed; avoids large
+   allocations and read failures on providers with protected trailing regions
+   (e.g. sec-qfprom).
+ - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
+   word-alignment cannot push the read past the device end.
+ - Zero-fill output bytes beyond the last selected byte with memset.
+ - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
+   since raw_len is now bounded by fls(byte_mask) <= 32.
+- Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
+
+---
+Hongmei Xu (3):
+      dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+      nvmem: layouts: add Qualcomm EUI-48 address layout driver
+      MAINTAINERS: add entry for Qualcomm EUI-48 MAC address nvmem layout driver
+
+ .../bindings/nvmem/layouts/nvmem-layout.yaml       |   1 +
+ .../bindings/nvmem/layouts/qcom,eui-48-addr.yaml   |  98 +++++++++
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |   1 +
+ MAINTAINERS                                        |   6 +
+ drivers/nvmem/layouts/Kconfig                      |  11 +
+ drivers/nvmem/layouts/Makefile                     |   1 +
+ drivers/nvmem/layouts/qcom-eui48-addr.c            | 234 +++++++++++++++++++++
+ 7 files changed, 352 insertions(+)
+---
+base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
+change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+
+Best regards,
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+
