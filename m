@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406528;
-	b=2TmyhI+RUyh56tYcI8H7olAx7Ai81jFmQvGjGYLCc13DKtLQ72u/wQ7/aCrOhSMXSKOE
-	 Wg02nD+YfO9FiSewopg8tOA9fr2oZH4EUbuxP03LS1xVHFaCUP/DSaL9gTL+X2arHyB9Q
-	 bT5WFsNHiXwhc8Uw4pnx6vtvNWMCB22BsbwPTjR1EfwpBd7uBYdXI/RI1DfLlWaGfSfDV
-	 KvBz81Z9y87ochz+875lTLBrzP1A51sj2eThwE2St9GozKqbYWj5sPKO8iUEHE7IYWKcw
-	 7zwGfHEaPfPAvzESMh7KwOlV6oCF3678F1QpJflJJjfqKZC+Pe8mfX348LUBYi9zWCQ==
+	t=1797406781;
+	b=JiHfZy3ngowk6jEGyXw61thC6DmYoGfBZAt9fqqFfv+C/38QJSHQhEp89AGuzKqfxUHn
+	 rYJBlh2sufdcyfP7auuWW6n8DIZ3wMxo/xe8685HwBBAjgBC/HqOEsH5A+xVaD4YC/fBj
+	 Kvbs8jDdOHWwN6LOVij6Hwtx1u1MnvSxM0+YlxNlQMgzJV/yp4SyZeX+8VhpffU65axGT
+	 N8Qfy2SyhJAJxTLKMf3CoLAIxRM1kcLKz7KX6yytlQ9sU+ZAZafa+UyR1AJy7QIIcZYfX
+	 QymI29NOpIb0GiWg/vf+5KmJW1gJ5QURzrBF7VPw7/D4RmRnIDYDY/d+M7Jy2sk7tJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406781;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=FYQ/AxPFrwCusY40tlQCzC2Cf1AHnYRHhVb2wMSMqKI=;
-	b=jmdq7XUTcaXdQIk/OfUFIgC/Glzjkp3+T+epy7Rc11sY9KZRN3heQrjduU5xxI6mOP0v
-	 WT0z5dUvvrUsW0VYqmVYAj23ogW4IVGCj8dHA/mg++ozqLunpk4/PXSZr0JLWsDU9INM0
-	 rxRfWtD3tXKF91/xegx/uW9dOLL5OMdVhI8SsJbmhsDsnvtjgXd+YwlSyuqZD33Nc8yHt
-	 1GgbRlxVK57lsZSm9J7+cqq+TCAPCSrRKR8hTintR5VSD7WHufclEdmsWdiyxCmHVB/8k
-	 63ZcneiRPVPGsC0RJ8Zr6RerVmCP3eUBINr7aXUwD+QosBLJzgwKd8873VDmm1aHDRg==
+	bh=m0Z2l1S4yhx7Hmf8+o64tlm7spss7VN4E6iD6rPIPyo=;
+	b=2s5TSOroSZ+CZIie9ZlaRxr/IAmJnDbTFMhNFsnlbN37n6S58Lg1jg0k6u5osd59cpii
+	 ae3XY9HxoW1An2IfMLZNiZLWUVuyA6+nd6ib3MzgqnVb60rIPEjBjlzOsrzFDTV+cKXXY
+	 6S3FrMDdSFaX7UHURCJNluyQWM6YHohGbyk1dzaBucyGh8bIJBgFfK67kqODO67bTeDAu
+	 aZSOz9lTNnoKc1I09uR6go/UD1oHJSa+uCEPxVCaV83TGD8LP6X4TJuELAfjNAfQCiina
+	 UgDIdZwzB+la+BXXgDnetymwxlmeZLqRKQ/b4QxuvAYmlVIWN5Ak/E6hxznR0v/GEog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUPnyqAn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHIfr0VQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166FD606A31F;
-	Wed, 16 Dec 2026 07:35:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428F3606A31D;
+	Wed, 16 Dec 2026 07:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUPnyqAn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413B61F00936;
-	Wed, 16 Dec 2026 07:35:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eHIfr0VQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82091F00936;
+	Wed, 16 Dec 2026 07:39:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406527;
-	bh=FYQ/AxPFrwCusY40tlQCzC2Cf1AHnYRHhVb2wMSMqKI=;
+	s=k20260515; t=1797406781;
+	bh=m0Z2l1S4yhx7Hmf8+o64tlm7spss7VN4E6iD6rPIPyo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bUPnyqAndldaFk40XmqIee7Na6w8KSWjEoaOiLDPuovgiyCdAHqyjMO0YXi5TOlZ2
-	 PH1xuRczz0luIMuoSudDdULXDDB4/gX3wPbJAACHKg0Xep+rqnvALpuD/va/JQbri5
-	 o4lLDc2dKuaMXefilL9EvHMVEdt2VCzSq90gji62wiU+MacHhTGd7l5xNcEsJrIXy/
-	 8nLB/P48j4FArKLC1W8SzV5yTJTLLmjpnVJ1+KSR/2orVCNMGpnGZjrAF3M+8v13T/
-	 Aw3sISfy2Tp0uDt1oGWk7arvxIQHUoyFFQMydo6+mhufjZM7txiJDAE6L5vTqVpykJ
-	 PZqt5bRr9faCA==
-Message-ID: <1d476e43-c8c6-42d6-b128-da8a248a935c@kernel.org>
-Date: Wed, 16 Dec 2026 08:35:17 +0100
+	b=eHIfr0VQ22N9gd+xwCP0LN651a/IS8qX/pIeH9O+wDgJyq9d/XLA0qtD3xFcqzw3o
+	 tD/58p+OZt5QOSTh63AI/nM9D0BKIKndP3M9yT6iOckImqooIZL3sAVZEIXs25X0/k
+	 V9I1b0VWxhnLxK2IH6+QDsoso6uxJtOaae2quMjZXJhem2sjyFYOybLqmvdVr7VKyN
+	 dL2tK2LSNA4EwQEW+iRnAt9FrjYpGBDOwM4AltJ8M1rdjiYRxpCJbMAq/Ly5E728HG
+	 Z0RS2l8SVrmnjNxuRM/E+aHihq5z0RRvU16waykX5/M50mM0p7lrDgwysRDgUeu4z1
+	 8iKa4PAw2toVw==
+Message-ID: <1922ae41-1f04-44d0-9f66-a8481670cc27@kernel.org>
+Date: Wed, 16 Dec 2026 08:39:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,33 +52,18 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 5/6] dt-bindings: cache: Add qcom,nord-l2-cache binding
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
- Shanker Donthineni <sdonthineni@nvidia.com>, Ben Horgan
- <ben.horgan@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
- Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Andre Przywara <andre.przywara@arm.com>,
- Drew Fustini <fustini@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, trilok.soni@oss.qualcomm.com,
- aiqun.yu@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-5-d66399ede171@oss.qualcomm.com>
- <20261215-petite-garrulous-capybara-bc37c1@quoll>
- <495dddbc-8dde-4722-bcf8-e635716876e2@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
+ abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>
+ <20261215-married-asp-of-artistry-bc5aed@quoll>
+ <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -124,35 +109,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <495dddbc-8dde-4722-bcf8-e635716876e2@oss.qualcomm.com>
+In-Reply-To: <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 08:03, Yin Li wrote:
->>> +        msc@0 {
->>> +            compatible = "arm,mpam-msc";
->>> +            reg = <0x0 0x2000>;
->>
->> So the same address space as parent meaning it is not a separate device.
->>
->> No need for child node at all.
->>
+On 15/12/2026 06:51, Qianhui Xu wrote:
+>> Some platforms provide more than one reset for the MDSS hardware block.
 > 
-> Hi Krzysztof,
+> Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
 > 
-> On Nord, the MSC is a hardware sub-block of the L2 cache, and that
-> window contains only MSC registers.
+>> Only some? But you change it for everyone. You need to restrict such
+>> properties per each variants.
+> 
+> The shared mdss-common schema describes one or two resets, and each
+> variant states its own bound: the other 28 platform schemas set
 
-How exactly can it be sub-block, if parent has no address space, but
-child does?
+Really, where? I see no such code.
 
-> 
-> I propose keeping the MSC child to reflect that hardware relationship
-> and dropping reg from the cache node. The parent would use ranges only
-> for address translation, and the child would be the only node with a
-> reg property for that window.
+> maxItems: 1 and SM8750 sets minItems: 2.  dt_binding_check passes, and
+> dt-validate rejects two resets on sm8650 and one or three on sm8750.
+> This is in the next revision; it is not posted yet.
 
-> 
 
 
 Best regards,
