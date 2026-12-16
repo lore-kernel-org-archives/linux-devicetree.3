@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450449;
-	b=RmTMovdzL/lcOqpegPx4DRUCZy2G6F+32QUyW6YBctWx+M9re3yirnS3lDkwPy+/KSKF
-	 1w8D+QRQhIz7zcHrJKcPocYdo2Vb/E5Zf8Xw6Qa5mCVay6thiWAhkWtTiI/9MLYis4g4H
-	 snD58aBmp/sZ5AtedNz2hxHrtogSTX0xcbgDRSv6nOiIo+Crk5MDsDGfA145dr3TgG4KH
-	 74dWm2X93G92V2sQNZCdn3DR+vMxWSiIYtslJe9Tzq/pbgzrVWglC/mWgnBodXcYqb/np
-	 +I7wEqbF+fmtkLDN3O85SSIe4XCzpGLIM9whK/CZuN9Bj4u7VDym9V25i64kpPMi2sg==
+	t=1797450459;
+	b=lSK09ELJZweGaDVy/WZy7YVS0D3vlaXJAm47RYAgZpuiw3iWvxmYLEdlGTUbdwbL2QzH
+	 0fJ4SqTurC5ICynvZ5XTTsllmwFVju8d0MDcHR2wGZnI8OlkJPR0/WsncoMoihqLJ2G68
+	 Ph9sYGHj6+yOp3czDW79R4g0SdVbLi3PJ06YxnnQHTunexOxR87socSuq4cspI4F3Qp0y
+	 A/yBSkSF7d1sGoW+qBWlo9cazlJ5ec0LH8yJiaC2opeAMtx48LV74GQ4enoKUpivZG5bj
+	 PhaO6OUpfM2HOd3VfxEyc8uPBDREC2WCUTRj3xwAdjE3kyPR3Vcx0Zonf7Swp9ruiww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450449;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3hddL/YSqrnpCbi3JPPMQI+7DE2ekvGD+0LZnegZqp4=;
-	b=NeN4P2KqM7ikhfxCF6kltxXR5FUPhigPlfUA0Rw+f39iAjESNTJZYsKcrQHkz2/Gx77h
-	 h+1MH37+2CQDV6Oa/a04h9ovPwMEyyXsofhioqgvKiquGFF6WP9wgIX975DMbfD09Kvr9
-	 ZTY1AZ5a036NUgGwL+iECrwNYCULabFE0a/r+eD9XnHQB/m8Hj8N3eHyz+s1ES5j472dt
-	 TCKIY3Pm2T+cymfmA+15SENYv4Ctw0tEJ0Iz65fVsUdzsqMuXD8YIvtILsJqPH5Bmesea
-	 xUxPVRQOc2QUJIi8rwWUleSOk2AX8HTOPUF871+zVgRZt7gc1tw+kwsxyc/iTl5HxiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450459;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s706xB1ev89q1vGvs2K8Uwgy6EWBNhEJX0zajz32S4Y=;
+	b=Lqwcsrr+/TKztzM4LtAwH7blvlUHiaeXnHAK1Rw0MFz1+5VOJPXkoBlSOFQZmLk8moMg
+	 vnCh73S1tmEEmOjwjtgXY68aGb1qHM2eUU33SiDlkKjLYaiCRiyOGjpdAJ2/UQH901Xip
+	 dVhDaTL6ak4YYBzhmf8Tk+tvvGFrPajHJecs+8d2k9Db6V9lwCqZd/XS5Uv0HwsGuf11N
+	 LhAEioN1EflRSpnSIwdcq8PQpgYW0cNTjL7oP6kYri9Yg9xmN3PUFqPkpMLhqOC8p6cxo
+	 ferVPFzoDy0YC5UBzJlpppzUArk/E8D4vun7ou1+lNAPpLdvwvtm3ApZXZe6GHJr8pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="bk3+6i3/";
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYa9GtU4;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A76606A320;
-	Wed, 16 Dec 2026 19:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A76606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399B7606A324
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:47:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 399B7606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bk3+6i3/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797450436; x=1797709636;
-	bh=3hddL/YSqrnpCbi3JPPMQI+7DE2ekvGD+0LZnegZqp4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=bk3+6i3/nBe7LT+qAPyP4N0v4atMOuTRMsriZ329DHjkBnuncFmjmw/6ji0/YzfN5
-	 Z15CXB/2tHKmG+oUU1KlkNio+CCpdpUmdSeFmruOybhSl2VYQ/14/yUsxoqgEdQ96j
-	 939s6i6jqef1ra3OlIO4TTOsGceB83a3RPuOVZ9LQOMgwiBy911nyhGBcdizT6dol/
-	 jYW/HfClewHqnG+PwAQSNP1KlkAMTuie0wI3C9aP5PA04qgV5CpoiwMTabRk1L423T
-	 tbMfKgbUOP1tsA38odWhFAQoJcMNgMFz/S8hZlDLzLAEpMJXIpLc5QZDuewAgD3do1
-	 7qkCIGKhYyGlg==
-Date: Wed, 16 Dec 2026 19:47:06 +0000
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, angelogioacchino.delregno@collabora.com, sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, matthias.bgg@gmail.com, p.zabel@pengutronix.de, ehristev@kernel.org, chun-jie.chen@mediatek.com, devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
-Message-ID: <tXhSn7llKV2eNi4VbDRhWusJs2wZ4fa6Q-aADtfxhf1FO3RL4iRJcjXXFpDPcIrVZT9zux2cy4ZmheYm5NZ0VoJ7F-mx63EgYTtjY_JsSOk=@protonmail.com>
-In-Reply-To: <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
-References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com> <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 869797b7034f6abe74cb88619687f9ad0e459bcd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYa9GtU4
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso7635e9.3
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:47:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797450457; x=1798055257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s706xB1ev89q1vGvs2K8Uwgy6EWBNhEJX0zajz32S4Y=;
+        b=sYa9GtU4NFDQ/RBjYtCunjbZgnR0Q16WCJdg6UBsrBsjGgLuoaKH0S7Hf9kEAMFTqo
+         zMAB1cAk4BMfBbWWjRPmSI/uiOTDiOakGev7yPxsqqyW0qohVJi8f3TQMQLYa+YohyHF
+         0LoVVnZL3IVD8rUFIPBPcWkbCHdh81e+wE9ON9J1Ahq9cOnljBB/difcpd9BD9gEABIF
+         LnsLDZkV5hwS0DbCELggN8UsgY0I0uBZGkVCLcKSnQyXNEjPlSeIwtLUClY/AtRTvO90
+         dnHEVSCKKfPuwWXBhbOLbBvAcCkaHKg/zK3k/eyF7hyFK39I6tQQ5nlasroNozVhk8TK
+         uuLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797450457; x=1798055257;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s706xB1ev89q1vGvs2K8Uwgy6EWBNhEJX0zajz32S4Y=;
+        b=N5gfOObk0mIO967UDLTLxv+B9l/kik9SJnolsR9xFNs9H9PELRMJaJr7xqLNQcdB/T
+         I7hpiGnJFFl1MNnewxb5Pz/Tw8AefsqdUNJUb0IQqL4Hget/VS/OtAPdp5gs+7131+nk
+         ufPfYPdkcFTHbJbLNhdcy3TW2r1rqiRy8swA8FGuaV6B4+flKUS5klBzlmjwga1C1L4K
+         Z7A7eyQvB4RUVzgVwfEZ0V8Chu34x07Uzd2YlR3hkxOEA1cNRBD4MAZyWzCKTefwq8PB
+         +qcTIQ9lJ2KJ3yyAMHnzIUk6isFmKWsVsL6RG7xf75QD8kU5s7ueGpDaqhlO7yZPzUWs
+         3oYg==
+X-Forwarded-Encrypted: i=1; AL+hErFa1KHse0qVlb32E/S3FDkh8mPQsFP+gnQitMjFPNTvfiCEik9LpuO4zSZ+AAgSln7Yj9GyLV84B8q5@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2jae1H6M7qTIlCoPjWuFq7HKbm2wkB7dL98JLPnpIL2ssuaic
+	JEFbcy7jY2f1SwwVAHClnZo7/8LBC6UOMWdyqmqA75MQoiDDBgDL9zJj
+X-Gm-Gg: AZFdTZet+oZLJ1PwLJlejV4oiAzvQO00e2E5iUWu77d84VmJG4zVXK1dIeUHoFcoiJZ
+	l1LHSmkoD8wVuQhD5VJD+Ce/PtlMCZ9lmOKsUwwbNiXpUr3G1SO7YXo4UKOWiY1BqXRLAkbi6Jk
+	jI4pnk4C8QdeTu+EmUbYDDGBDUYClWNYxGNe1/RsJzY50vXXa3rnuH1Jzlml1v8t/dYNTjL9tTR
+	CL1w6Pa3p+TIxUx6CL1oYnFeXKrubr6OzZtkRloanseA/jrm0VV5BBu0isLiaEnceW+HEr3oiRo
+	qt4LAgk36Wh5hmnl7xVOVbaXbMl48Z+g7is0GxcshhS3+yMNb7bsHX8nO2dyECb7nxUmkQVgf0x
+	qpCvWyufTAPOyKjNQ4NV7l3UMcxEMZ9D/sTaiH62uJHfAljzIkdZZMhNBzzz6aSSK7HlBEVFS1K
+	eczmVqzNPSO27dM/t9x3MbprkEU0q4jQNpQid+IpYmKN7q2iXHHQPPENRZjNYwZWZej/ghIYIb1
+	O9o6qbzH+i1dx3ftWIShsjoUKzDUterGF9qtujmJuC7GqYqm3XfXhUa5mhnmZxP5gHjL74TZliL
+	yi+TkFj8dhnB1g6PUna4eLr5QsYH5KC25tF/YJTT8nZpQHseznVSLFnMhlzYLcuuCsuKaqeA9Il
+	fMEqfFfj9U1THY5BR0cWVmfaU6HqR9Dbv6sCQWPnqBiDhe7zw0BaY79q2TRs6m9S5h2HVk3RfWh
+	wcx0ynVSwID6o8
+X-Received: by 2002:a05:600c:5249:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bd92d37f51mr74716965e9.27.1797450457325;
+        Wed, 16 Dec 2026 11:47:37 -0800 (PST)
+Received: from iku.example.org ([2a00:23c8:254f:fd01:946:dcb7:a13:ef9c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93499b26sm30279455e9.4.2026.12.16.11.47.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:47:36 -0800 (PST)
+From: Prabhakar <prabhakar.csengg@gmail.com>
+X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH] dt-bindings: media: renesas,r9a09g057-ivc: Add RZ/V2N support
+Date: Wed, 16 Dec 2026 19:47:27 +0000
+Message-ID: <20261216194727.3026064-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,155 +109,38 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wednesday, December 16th, 2026 at 9:33 PM, Venkat Yadlapati <venkat.yadl=
-apati@yahoo.com> wrote:
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-> Hi Roman,
->=20
-> On Tuesday, December 15th, 2026, Roman Vivchar wrote:
-> > Hi,
->=20
-> Thanks a lot for the detailed review. v2 is out, rebased on clk-next
-> and with you on Cc:
-> https://lore.kernel.org/r/20261217-aries-clk-v2-0-139ceab08d3f@yahoo.com
->=20
-> >> +=09PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000=
-,
-> >> +=09    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
-> >> +=09    MMPLL_CON1, 0),
-> >
-> > Why this PLL is marked with PLL_AO?
->=20
-> The MediaTek kernel votes for mmpll, univpll and imgpll through a
-> hardware voter. I had used PLL_AO in place of that. In v2:
->=20
->  - imgpll loses PLL_AO. Only muxes that Linux enables itself use it.
->  - mmpll and univpll keep it, with a comment. mem_sub_sel is controlled
->    by firmware and never enabled by Linux, and it can select either PLL,
->    so nothing else would keep them running.
->=20
-> >> +=09PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, =
-22,
-> >> +=09    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
-> >> +=09PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL=
-_AO
-> >
-> > Same.
->=20
-> No topckgen mux uses mpll, so Linux has nothing to manage there. v2
-> doesn't register it.
->=20
-> > This SoC has no apmixed gates?
->=20
-> Not that I can find. The MediaTek kernel for MT6983 registers only PLLs
-> in apmixedsys, while MT8188 and MT8195 have the SSUSB 26 MHz enable
-> there.
+The IVC block on the RZ/V2N SoC is identical to one found on the RZ/V2H(P)
+SoC. Add a compatible string for RZ/V2N.
 
-There might be some random writel in the downstream... but given the
-complexity of newer SoCs... this is probably controlled by the bootloader
-or coprocessor.
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+---
+V2H and V2N SoCs have Mali-C55 ISP 9000043.31032022.0
+---
+ .../devicetree/bindings/media/renesas,r9a09g057-ivc.yaml   | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-> > I don't think this needs comment in the driver. You can put Link: tag i=
-n
-> > the commit message for vendor driver reference.
->=20
-> Done in v2.
->=20
-> > Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
->=20
-> Done in v2: one clock header per block, plus reset headers for
-> infracfg_ao and for the two ufscfg blocks.
->=20
-> > Remove _ck suffix in both bindings and name. The _ck in their downstrea=
-m
-> > simply means 'clock'. Same for _rg.
->=20
-> Done in v2. This gives apll12_divN and tl_p1_sel. The fmem gate is gone
-> entirely, see below.
->=20
-> >> +=09/* I2C bus clock, not part of the I2C binding */
-> >
-> > Should the binding allow this clock instead?
->=20
-> perao_iic and perao_ssusb_pclk are bus clocks of the whole I2C wrapper
-> and of the SSUSB APB interface, not of a single controller. As on MT8196,
-> v2 doesn't register them, so they stay as the bootloader left them, and
-> nothing is marked critical.
->=20
-> > Is clk26m a correct parent? If it's 250M, then it should be some PLL
-> > divider.
->=20
-> The MediaTek kernel says clk26m too, which can't be right for a 250 MHz
-> clock. It most likely comes from the PCIe PHY. Nothing uses PCIe on this
-> SoC yet, so v2 drops the PCIe gates. They can come back with PCIe support
-> and a correct parent.
->=20
-> > Is the ulposc clock defined anywhere?
->=20
-> Only as a fixed-clock in the board DT, which isn't part of this series.
-> v2 registers the 260 MHz oscillator in topckgen, as MT8188 does.
->=20
-> > These look identical. Consider having single disp_parents and then usin=
-g
-> > it for disp and disp1 muxes. Same applies to other parents.
->=20
-> Done in v2, for all identical arrays in topckgen and vlpckgen.
->=20
-> > Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
-> > clk_ignore_unused until the DT is mature, or model it as power domain,
-> > since mediatek driver allows to bind clocks for these.
->=20
-> The MM_INFRA power domain already takes mminfra_sel in the DT, so v2
-> just drops the flag.
->=20
-> v2 has no CLK_IS_CRITICAL at all:
->=20
->  - As on MT8196, the bus muxes and the muxes of firmware-run blocks are
->    registered without their gate.
->  - The infracfg_ao gates used only by the secure world and the memory
->    subsystem aren't registered.
->=20
-> I also booted without clk_ignore_unused, which I hadn't done before. Thre=
-e
-> more muxes must stay on, so v2 registers them without their gate too:
->=20
->  - mcu_acp_sel: turning it off hangs the SoC at once.
->  - peri_hf_fmem_sel: turning it off hangs the SoC at once.
->  - ap2conn_host_sel: turning it off makes the connectivity power domain's
->    bus protection time out.
->=20
-> >> +=09/* DVFS resource controller, not handled by Linux */
-> >
-> > Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or=
- SPM
-> > )
-> > controls it.
->=20
-> You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
-> takes this clock. It doesn't support MT6983 yet, though, so nothing would
-> enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
-> gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
-> become a normal gate that the dvfsrc node consumes.
+diff --git a/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml b/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
+index 75ecb47422b2..a56c88d09d8c 100644
+--- a/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
++++ b/Documentation/devicetree/bindings/media/renesas,r9a09g057-ivc.yaml
+@@ -15,7 +15,12 @@ description:
+ 
+ properties:
+   compatible:
+-    const: renesas,r9a09g057-ivc # RZ/V2H(P)
++    oneOf:
++      - items:
++          - enum:
++              - renesas,r9a09g056-ivc     # RZ/V2N
++          - const: renesas,r9a09g057-ivc
++      - const: renesas,r9a09g057-ivc      # RZ/V2H(P)
+ 
+   reg:
+     maxItems: 1
+-- 
+2.56.1
 
-I think it would be painful update clock drivers with each peripheral.
-I can't tell if it works, but you can say that DT needs clk_ignore_unused
-in the commit message or add bootargs property in the DT with this kernel
-option. Perhaps someone else has better idea.
-
-Best regards,
-Roman
-
-> >> +=09/* system timer (arch timer) */
-> >
-> > Are you sure about '(arch timer)' part? I think it's downstream comment=
-,
-> > but systimer doesn't feed arch timer on older SoCs.
->=20
-> No. It came from a downstream comment, and v2 removes it.
->=20
-> Best regards,
-> Venkat
->
