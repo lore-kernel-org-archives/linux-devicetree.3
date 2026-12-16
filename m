@@ -1,111 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448904;
-	b=SeORsw53CJEQII5PMQTfUvKLqvOCCsFrqc1AgHJOcKI7acB3afEIpWE+nkrpQTN0mITP
-	 CqO6xMigjtn+08nqJL9aYKgXFMF05hHUgk0pZtFF776fy5EUJnOz23jqgCk3FVpjtdcjH
-	 5aSxPB9S5Oey1XtN8XdO3bMofctH0QTJ5vF7tVOaTzakXTpwW2rVxyMOTE+4U4mHjc4iT
-	 k4nPoQgBFmoK/HKykTGV+uOg3C1JAzbzsJ3ASUXnNYDPMLoE01+x7MgykiEdSXyprkUPD
-	 T4nxA4xrl/NFLhs9Y7QcMOaKr8xwobgdtDXtlNCcbUld45doCGO9aNqC9TYAx75hpMQ==
+	t=1797449586;
+	b=TWaNZKAkMw0kEA0Fk7KVTEIp+ncTiw8vPaey48JWUOJby44nkp48jhrs0NaZvcokQm53
+	 NtoC3PYfuyBWqNt0GRblwMbhOq34ljc7SfmiIxsX9bDI8eok1uEBqeHBKqMB+7eCV5HKP
+	 eOyT9IHEx6b5hb3xNgLpzZvVDZ65PObIe+hYyhgvEKuNXF+MJLb70f5my/ZT1XLb0gOtV
+	 r1LajMo9goQ0ZuT2xLxjGhYLx1RlRryeI9QxWi+50tnqckKo8lyZy14eLGdsaqJi4ySMF
+	 AUfYSScPtv4k+/o0TW/sfBDnwTy4lPLGsNStgidZH0M6VdDiLW+irPyehicZnwftPHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448904;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PGxVRKHqR/hN6Mk4IgwAzN0Va9nQ6sNGGHakrCfjXfc=;
-	b=alWzUPpG0GcIOmNdD7Xzxbp7Zl07piuSOq4gcbmMDKo5lrfKAwZnow0q49j8yOrfb0mz
-	 I+YU0QXfirqVc1gijIE6KswUo6ZCFctEEfj91rz4QRkbjPLZgJ2BJ5ndeFvrdBgOULR+Z
-	 zbbYkm2oZAWmvAbPLjf7zkyDSbXhL0jNEYvHMRHkQpmSS4Knj5gD/Eg3oGzeQzrYoY0ZZ
-	 l/T6TF1/s94XgaX43rgQ6W5n9DpQdh+43bqhrLxRoD3vkAL8JnJFlP7tLuG6sDkzJ3yOy
-	 nivY8kbuvNOS4uUPsTdX6UEeadA0w1l5ZbmS9VdrTOtjXyXiCYxmhOxnt+S9T75P9jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449586;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=;
+	b=XZSycAjpyiMhfnJDAGkMBVy/VxsN95RjqBH7NsqwBdyEZYQrOxoGU2TmCeajxMNAmauc
+	 tK3FQSGlsQnWFePb8kYsEKeWt7kLT4mNHxKfkxBllFXiZ6D4T/LBsIEVjmGnKhKAx05gs
+	 ++khnSm83U6OyTssxriAFvLhb1lvPgG4gim91lUTT0Dp+U9KCWPjZq2Fcp4bCkvaZn08L
+	 NBh4vR00MsF6pWFwe02vwoJzbaIS/8dzkWG9DoHHN85WO6vt12MBUGNS41zFNlf8dqtVR
+	 Kt76pLSWbUnCyALCNtNF0eCzpRfbTE4oqDvj3qUlcTqP18iZDwCgo+dxjmc3tedsBfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JvmNRrfT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=irLhEzgx;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FhpQ8Gwx;
+	arc=none smtp.remote-ip=106.10.244.38
+Received: from sonic311-21.consmr.mail.sg3.yahoo.com (sonic311-21.consmr.mail.sg3.yahoo.com [106.10.244.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF86606A31D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3054A606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3054A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JvmNRrfT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=irLhEzgx
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGH5tSg053612
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:21:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=PGxVRKHqR/hN6Mk4IgwAzN
-	0Va9nQ6sNGGHakrCfjXfc=; b=JvmNRrfT8tsPPauEEelYUDE+mzmx2+w31ovacW
-	+vuAvzeCYuOn//sfRcZLGsmE1Wj9wW91yj/MVHclz/YJUqCtADjFDfq4I/93PnTd
-	Wapk4xVQWiIx4FqIc9TRpXHJVntMug3YVygMlKaKxzj2QNTo0s0QLCZL7HgAGDO1
-	I+epq2l+VMKofDVp01EZ3CCKjSt13s8KpDNO39whziisMWbtnQGh0EyYR06NJ9qV
-	RldLkzPAnsukycj23IIhp+J70UrU0a6V65abEC9WcTKdhEzmpC3QrsY3iu5+b0hC
-	l85pqrAjoDXMPwtpGP4btDpYUvUeNBOSxY/zo0nYeIuGidUQ==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbgk9m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 19:21:42 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f4b82a62caso4632015ad.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:21:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797448902; x=1798053702; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PGxVRKHqR/hN6Mk4IgwAzN0Va9nQ6sNGGHakrCfjXfc=;
-        b=irLhEzgxBOnXsWKp1XNF8SOJS10ffqh4a02h1sR+YyjGRVvfQ4dB0HSpOtfqrKBzPu
-         6eCsPnthdNhVhdFoXAbPq5sRfde1FgSvm6EisH9USzUhHQ2wenpopS0PZX2D7kNWr9f+
-         UvVRjAZ+4S839eL+jEYrn5nxZBBIeaDkNZXUWBdf90EsY1q4YnEeCCpv+H0b11dHmw/U
-         fw3/EJimedeUWrDfi4nAnWVWwp+6EEVmYFCyjFnhBjoxkBeOw1Vn8asz3FAzND9JNjCi
-         7aCZKZhCttw5KZC1hZbUcczaUoPNxwnxAgzaMgntE66NWF1WnJxEc9K5zYeQvZvi0XZR
-         gH3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448902; x=1798053702;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PGxVRKHqR/hN6Mk4IgwAzN0Va9nQ6sNGGHakrCfjXfc=;
-        b=Sxjac3oeUP44mfl77sf0GYxoshkRLmCsMoAsyWoepQzS0/61ztcaC0QWXwzc0wE51s
-         dg0HRxcMxM9CmlLSZJqq4if/Y1/5VglEvAblS5wqXFZ4vQG4mIoboN2IW2fZiwZ7qwwX
-         hr654fNTh6FDfZPh4aApNKiGY94aIRAdR2nfIIR2JCfwPhqfkFWtlQSga2REA8hEDUhM
-         kFhaeVZfDBSKqBqNQLY7NINoaXntBSLpeY64ovTQIAmd5XKdN/KwObGzzF0fPUOcNdgB
-         YOIgUlLoq49M2+NS79DiuFQASAXbENLLfdk45TWl/ZwLd7oXYa6pesjy0+ka+FhT1IPq
-         MEzQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4cuPf67etJRInEQUPI16now9UFRAbWxT3bn97tAtzVDfmU13gIaG+q48DdEDMnrJ15fF9tHdUCM36@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5FE+1f3eKgQFPZuLXzf384kzUs/EfHfVBfI/CoHihy/xF1dBs
-	Q1yNa/uLy2+i7uVj5wM8bZbPJYWnQ6vMGp/hNXPEgSTM7ZM7QOofO/yAzhn6h8WASuULHmALDqz
-	Y+VdNDOfK3kV/63bIeVuuCVPl7pWom6/lUxDiDLczO/R7vtJ4FiRstYmtb91ZWK8+
-X-Gm-Gg: AZFdTZdAbOVmG9fLj2tV+W3a5BcjcMymIrVk/5CgPCPdXdC9DSvtynzhdHNqtN7pLYt
-	2nYH1LkA275kCfvtsn+Mjk6Ou0o/gT96vgfDD1ZxdhVi7Jx2T4BsjTxseyW8nciUMqThzt7gPnB
-	rDoqtw2M+k1/xWc/LXhOOFgW9v76a6FNXK+OFz37nkR/ao1I7DzM0FjaKi4D+2TvCAMaxyaxCYD
-	bSrlPw41xC4/9fGwcDAShUHPXQ7H7DeGndEYgB1Ho/nb+QXiVXo6rBZtf3JvR8LQKJ+Ii/AofIo
-	oRL3AWLEhpWJaEhdQRHswXWeuHtXarht+wxe3o15Cd6nitB4pvzmTfRbxIdURH4tnVmpStnlfnX
-	+rfkipSRUKibBZ/a8P0CmGNaBjYYn29BqzICF1FuCtA2VGbVsXWowIRkDHmfTZ7VO7LJeCKNdkX
-	qGdN9znM/ei6Q51bEvN4R9pdQbnLhuBYBPJIJLS7TQLxTQ
-X-Received: by 2002:a05:7300:24d4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38a545bb83emr4851787eec.2.1797448561535;
-        Wed, 16 Dec 2026 11:16:01 -0800 (PST)
-X-Received: by 2002:a05:7300:24d4:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38a545bb83emr4851728eec.2.1797448560863;
-        Wed, 16 Dec 2026 11:16:00 -0800 (PST)
-Received: from gu-dmadival-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm14919116eec.10.2026.12.16.11.15.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:16:00 -0800 (PST)
-From: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Subject: [PATCH v5 0/3] media: iris: Add support for mahua platform
-Date: Wed, 16 Dec 2026 11:15:55 -0800
-Message-Id: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=FhpQ8Gwx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797449584; bh=0FamT5kEwTeC0et8XVnNf6QsZ0khoDPbiSDQ5tOXNAI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=FhpQ8Gwx9Vx1Yxd8SObF26yTbyxIBCGC9FCX6/mq20/hbdPBede/8fMzUcerE8VhR7D5Uiyxzm/
+ EvoZW9GqYK+TCxUWODuOeaBP3TMQQfhVeDiizwVy/anCnLDP7aG0Tl06ls970GNdBXolFu+0bhx1U
+ bGPZXBm5WDzVRJhm429Kc8jsTSLul9bPFEocR/f3eyRQgk8jm+xYrSC/T8C/XBfxnMiCYm1HrfBNL
+ i/yLfmsuNRYKPTfOUBr6NaQ28sOcN0hcE6Uin8YAKd0kbYlWP16/eVj0TG1xdmyKZGiqRGxsEfwrw
+ Fob6OXZg1o7LdEarBN7HBTrILLkpCWgEHB6Q==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797449584; bh=dzpEkc8MHd73/QZo7WGS72AYMYhwbWvvHYKEV3Cb0uI=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=L7GFLz+KepIk97njpnlLfQqaifq
+ fgKhoDTLl5IOzQ/WFzzQi50DdBbkSkL03GBR/YRLIyvqG0jnI9aPGjfp0tPlcV2FQICutAVdSUxY8
+ HTem2+AS9+U0HLazxrH6H322X3taoGzgVSLaBggDutRLA2KGkgbVArwf2ni5k4iw888WuCyOl+J5J
+ C4UPoooIWxsqFPTtH9Q/ILpjKwqjAqEZEGd4e5ThkKIGKxlUADVykG3ZNe+UbfV6EZ801/4MxENWP
+ BxBowREWaf/pZ1wzlkSvc8NSbelGnYeHEpk21rp75xK1EXGhRmKjTatJlDdB4cBex403mUrH48jfw
+ GRn3/5g==
+X-YMail-OSG: RfERQlsVM1nSPlZFyNfsQL0TBNp3zOsEkgmWpBkH0yu_emYAm161mAFSdYknJRt
+ 5qOgP62FQ9._iWoBb8kPT.j2iJYzwQ7qfdvgGw27pbPzlPsQqeQZ0Y6.0s7FSd2Xc.Vz7fMNSqd9
+ DWs_fY2gQTY.doHzquG6QgqYIDE0FTRZYaB0H0tgppEquubYFrDrUCN0oHqAuEQceLa_eZa3CSa.
+ IAVMw8UQHt0WeypMmNK68529RmeiilHPihC.8QqbUD4_us0OEas.I5RhHlh7hgewgQcrIodVDHN2
+ 93iiY9ebEE7iDYi7tOpOfYmD0pAgVnK.nJNmq9C00MD1_A2pWNXgHy11FB45EXfRCRnXCau0IuF4
+ b_LaHJjGIXG9CNp9Spa8euBFrmdyRtT.q_asg7MByAhqOM9PrG2gK9HMeCkk88VC7xczSvLtvOba
+ ue3UkG.PIBN60RgdWgLLUuMDhmba86gSK3H5FrZRrydLWHjnc_yYizeqMAmfNpl6eHbDpeaRE3mN
+ UTqwsK53D7NMnSO9gF_oUBFfckR7zMLVhnQHa9heSgFRTIGfo51b4VWqp.OeVTnfjJBJFVLzlwqd
+ MMlK6MvwzN1Lrx6nmsMKIBIVkiqRmkQKxZaO40HGhZKYgAslfXhd6UDj_LirycygmAJPwHZzBndi
+ d4sWyDbGyXbFEUJzONlW5rsqnCN4jsPb_EApRpwKTtXWREG.91LJ8ylGrGGuK8G.YECHETuetmRR
+ UQNLjrSvBIShLuYgwe.EHwmP9bUHU2RSwELI98brFBtr5pelhL5DxIbNMkz0p0yTMMc32Rt5dPqq
+ QYnNpCQlQNJKxzJHBPx9GPjvEuGxUFkd3wSHxdrW.nLiRRhDFXeX1DDBfzzWhJuNuxf0fNJXqOCb
+ So.pspyjgvfp_E9e1d4E32QMl8FwHMNFwDuILaiO5yDpDxX.j8jwxpQk9T2QPORntA9DzkGKP8wN
+ 9QvFGv9cHyJqEsGv8TVu5AuYkgbEVZt.rZx4bM5hLDtQeSk16VbzdZLPf7xIhtFslZK7ZbVyerc4
+ OcXRY0sZNXe0NVa.rqV6RTkusaRlM9t8UFq2tJcrzwaaCn.hJsGo81tKGoLrBs69u6lENZatTRWV
+ T5X_1z8nej0YCmvE3bfuMDQFvistXeN9VY7uocpbUnQIOwuJGojD0g4ZJ.Fy9GO7vYT2YzEAJPHz
+ zq1qoTLIGVjqkFO5zcK_i3l.u7HJrzyp3CI.f2wv.jIZ66tRVgQ0r9T_5ihtFQ0B7bjLE6LHRgT.
+ Cpck83aq2MIsjpGJAZMeLwJ5uTEumLzhGvXpCiO77qbjPKksXX1._Gl30fme54rQy15hQct2iNV7
+ rzzoYrSeTMrFjwLF1zPKP4Y_6n.mgWgI20gYVB7P_VS7gkzh1TYa8ucT2iwv2_O0SwCcJMW4FLp4
+ LObrWh8b7KcHwWK998KQzTzQ5LrxLxMXySxrR_i93arcACLf_2IIIzxwnzHCqRHzdQTvka976fI3
+ s1632W9tu2gpJd8RZ5ea_DJTo6lH4VZjDqlUj2SEZ..BbB5UNSOPhAdAh8hU4_MDo8wQhFMqALkR
+ t2ccr_3Sae1zz3Cg4BD8In1wRMafuedsjrdSaxY3_054L4R3oWaZargOL06imYBOeWjgzFQfvARY
+ Heq0efH0BW3i9qWtdoxVVZMEaL6MelzyoYdFT5vq.wHSVHDfmlPVdLpi6ovP5IBnLQGxNUpHUqHH
+ e8UAaRwuE8NwUIatEFLTwcVniHxDID4UEYVqMYDHNo54B9WDyzc_.6eemb1OKIrpWTV3JEg8XlHq
+ qAz1uoTdXmUAx.5kSb9Bd.44fo5ufuQ1LwwZENAYBNKh8c4AM2qbyRiZ91lYr1x_zJ3LUfZx5nl4
+ EGB0VRp3BIIPgRbEheXCQtB87tRuq6ZKY8Szhh5ZQ23p.3.55J64FtSwlohK_nLh2R.QJ4gyl6J_
+ YLkjb.lYZahG7A984jSZxiS3lUIzLUDWL0IAJU53UDzddJb2hrgfAEQUTS698gCex7SWhTyn9PG_
+ hWZN5mK3AQbHCdyWlYpDfEkur5GuGRXL0vXkz13BQ5jxtBuUW.7DM.RfxB2hGRABv.dE5eAI2mTC
+ _nJC4TxLlOjMprJKDmYpvFm3EqmtBmQvMRgoj.k22qMNkIMTIKI4TF.M73FsbiLUfa60rydoTqMV
+ yE5K3G12w2_EqvddqyZR3aAVO3j7DQlBDKKJXkjzzPykX2e_nzgOYajOdPPrbeQYrW3zuh4IYHfQ
+ yrcoyT.wG.2WnTSllkWQkW_bOSZ0QxNlANGvbbrwdWsiPHyzXWw--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 6e38801c-ba59-4c8d-b154-2fc515c418d8
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic311.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 19:33:04 +0000
+Received: by hermes--production-sg3-5ff9d6888d-5kb5h (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID f60a057e42b4ffd27c2a908b76926290;
+          Wed, 16 Dec 2026 19:32:59 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	angelogioacchino.delregno@collabora.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	matthias.bgg@gmail.com,
+	p.zabel@pengutronix.de,
+	ehristev@kernel.org,
+	chun-jie.chen@mediatek.com,
+	devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/4] clk: mediatek: Add MT6983 basic clock support
+Date: Thu, 17 Dec 2026 01:02:52 +0530
+Message-ID: <20261216193252.855398-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
+References: <r1C4oAZOdlJxURoBFgYTWowxqaLFbq73QyXk3-KYmrvg2g2cENK74vV3LWbEQymtPW3s26YpaikfAhFtFpVdYR5OmHK0yf0oB9T-Fdr6mdM=@protonmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,256 +120,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGzjImsC/33P32rDIBQG8FcJXs/iUfOvjLH3GKMc9dgKSbNqE
- 1ZK330mvVhh6W6E74g/v3NliWKgxLbFlUWaQgrDMYfypWD2gMc98eByZlLICgAU7/Ew4i7EkHZ
- 0RNMRb0jlS9QotGb53VckH74X8+PzniOdxkyf70PWU0q40NvidZZFCzXfd5d+jHwC4IKTsI2xL
- ehay/chpc1pxM4Ofb/Jx9v8jcFEfJ6E87YQrnXCGS+9c9b7silbV0lFrbBYK6tFqWVdEbC50CG
- k8xAvy84TLI3+WW+a65gaRE1gjUX8U2dBJ/kAyVVIzhAgVAYq9PYZpB4gJdYglSEF4J2BEgHoC
- aR/ISmaNUhnqEQnybjKSWxWoNvt9gNRsI6NJQIAAA==
-X-Change-ID: 20261113-mahua_iris_enable-8e3026a4a044
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797448559; l=8104;
- i=deepa.madivalara@oss.qualcomm.com; s=20250814; h=from:subject:message-id;
- bh=HAKVCng2VXjLxwMXdq3kk4ULiCAmKarKkdwzw+2WLZI=;
- b=ME8d30PbTqfDlTgU0jz0uWpZ4NjoMjkkwsXJyTiGLYaufXzG/+Bv7RkQXlS8wiVHw4cDlOm3W
- dTaGsZ2Kf/kDN3dQuvCJM+doBiX8SgdGZdWSnBVuIvbnjwhACklYkac
-X-Developer-Key: i=deepa.madivalara@oss.qualcomm.com; a=ed25519;
- pk=MOEXgyokievn+bgpHdS6Ixh/KQYyS90z2mqIbQ822FQ=
-X-Proofpoint-GUID: fcJQnRbhCALkv8dXodyF8mNoB49zz3Ri
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NyBTYWx0ZWRfXzful6qsLdHK2
- cSIX8X/atvwcAjJ76v8NxyI3gMf3OfljIeHfQ7160ByK7q4PcwXpjNdTeg/F27CVfauZfMjQTRp
- MK0JwlPTsdhKnDJqYft3qY69KThIo2Q=
-X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b22e4c6 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=NlngLaH3A2d4KlUMbl8A:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: fcJQnRbhCALkv8dXodyF8mNoB49zz3Ri
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NyBTYWx0ZWRfX4mY65hxUk8Ss
- wX+LopbqsR18BroD16IGT+bqy6dlr83UVX+DFtZcIMRuqP9g8YQI52qM6+3mpOHsElrAHVVNa6M
- TLf3w7XB9aL7uMHhTGr7QwkU55jWBAN7btSJFzMY9JS3njaZ2DUPicFtYQ2ZJjow8J7l0CXSFt2
- RCZimnYjj6CsedbHRL+qXZjJsfvdicXCuPm/eKnuCWq+lb0vOTB6fRDAcoRwp7FDlO/pffvXm4v
- SikdF/fX9qHIgZI4+ERS7iXHB3lMwGzpVGjUE1wspE9vb6v7MD6yS/UB3sEfwULzeLCF56piXNd
- APLUkBdo+ff43xy67gi2qChm8nTwY1OcGVUn7e4TEIBcNDRVEdRFDAxvRN3CSa7BaJ0LvluE1rz
- l8xBjvRRyJr/eVLFd5XiEPuCXj4FdOZXucm7mc5y50VWd2kEErgD+V5puUWfsj+N4tPt2oqKtfq
- kUrBj7epzeUPXttfP/Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160077
+Content-Transfer-Encoding: 8bit
 
-Mahua is a derivative of glymur video accelerator with single core.
-This series introduces qcom,mahua-iris video driver support.
+Hi Roman,
 
-This series depends on the Glymur Iris enablement series:
-https://lore.kernel.org/linux-media/20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com/
+On Tuesday, December 15th, 2026, Roman Vivchar wrote:
+> Hi,
 
-In particular, the qcom,glymur-iris compatible and the corresponding
-Iris driver is introduced by the prerequisite Glymur series. Therefore,
-this Mahua series must be applied on top of the Glymur series.
+Thanks a lot for the detailed review. v2 is out, rebased on clk-next
+and with you on Cc:
+https://lore.kernel.org/r/20261217-aries-clk-v2-0-139ceab08d3f@yahoo.com
 
-This series adds support for Mahua by:
- - adding the qcom,mahua-iris devicetree binding
- - adding Mahua Iris platform data for the single-core configuration
- - adding the Mahua devicetree changes required for vcodec0
-   clocks, resets, power domains and operating points
+>> +	PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
+>> +	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
+>> +	    MMPLL_CON1, 0),
+>
+> Why this PLL is marked with PLL_AO?
 
-The series was tested with the prerequisite Glymur series
-(and all glymur series' dependencies rebased) applied locally.
+The MediaTek kernel votes for mmpll, univpll and imgpll through a
+hardware voter. I had used PLL_AO in place of that. In v2:
 
-Compliance test for iris_driver device /dev/video16:
+ - imgpll loses PLL_AO. Only muxes that Linux enables itself use it.
+ - mmpll and univpll keep it, with a comment. mem_sub_sel is controlled
+   by firmware and never enabled by Linux, and it can select either PLL,
+   so nothing else would keep them running.
 
-Driver Info:
-        Driver name      : iris_driver
-        Card type        : Iris Decoder
-        Bus info         : plat:aa00000.video-codec:dec
-        Driver version   : 7.3.0
-        Capabilities     : 0x84204000
-                Video Memory-to-Memory Multiplanar
-                Streaming
-                Extended Pix Format
-                Device Capabilities
-        Device Caps      : 0x04204000
-                Video Memory-to-Memory Multiplanar
-                Streaming
-                Extended Pix Format
-        Detected Stateful Decoder
+>> +	PLL(CLK_APMIXED_MPLL, "mpll", MPLL_CON0, MPLL_CON3, 0, PLL_AO, 0, 22,
+>> +	    MPLL_CON1, 24, 0, 0, 0, MPLL_CON1, 0),
+>> +	PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, PLL_AO
+>
+> Same.
 
-Required ioctls:
-        test VIDIOC_QUERYCAP: OK
-        test invalid ioctls: OK
+No topckgen mux uses mpll, so Linux has nothing to manage there. v2
+doesn't register it.
 
-Allow for multiple opens:
-        test second /dev/video16 open: OK
-        test VIDIOC_QUERYCAP: OK
-        test VIDIOC_G/S_PRIORITY: OK
-        test for unlimited opens: OK
+> This SoC has no apmixed gates?
 
-Debug ioctls:
-        test VIDIOC_DBG_G/S_REGISTER: OK (Not Supported)
-        test VIDIOC_LOG_STATUS: OK (Not Supported)
+Not that I can find. The MediaTek kernel for MT6983 registers only PLLs
+in apmixedsys, while MT8188 and MT8195 have the SSUSB 26 MHz enable
+there.
 
-Input ioctls:
-        test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
-        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
-        test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
-        test VIDIOC_ENUMAUDIO: OK (Not Supported)
-        test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
-        test VIDIOC_G/S_AUDIO: OK (Not Supported)
-        Inputs: 0 Audio Inputs: 0 Tuners: 0
+> I don't think this needs comment in the driver. You can put Link: tag in
+> the commit message for vendor driver reference.
 
-Output ioctls:
-        test VIDIOC_G/S_MODULATOR: OK (Not Supported)
-        test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
-        test VIDIOC_ENUMAUDOUT: OK (Not Supported)
-        test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
-        Outputs: 0 Audio Outputs: 0 Modulators: 0
+Done in v2.
 
-Input/Output configuration ioctls:
-        test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
-        test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
-        test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
-        test VIDIOC_G/S_EDID: OK (Not Supported)
+> Split to dt-bindings/{clock,reset}/mediatek,mt6983-infracfg-ao.h
 
-Control ioctls:
-        test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
-        test VIDIOC_QUERYCTRL: OK
-        test VIDIOC_G/S_CTRL: OK
-        test VIDIOC_G/S/TRY_EXT_CTRLS: OK
-        test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
-        test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
-        Standard Controls: 12 Private Controls: 0
+Done in v2: one clock header per block, plus reset headers for
+infracfg_ao and for the two ufscfg blocks.
 
-Format ioctls:
-        test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK
-        test VIDIOC_G/S_PARM: OK (Not Supported)
-        test VIDIOC_G_FBUF: OK (Not Supported)
-        test VIDIOC_G_FMT: OK
-        test VIDIOC_TRY_FMT: OK
-        test VIDIOC_S_FMT: OK
-        test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
-        test Cropping: OK
-        test Composing: OK
-        test Scaling: OK (Not Supported)
+> Remove _ck suffix in both bindings and name. The _ck in their downstream
+> simply means 'clock'. Same for _rg.
 
-Codec ioctls:
-        test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
-        test VIDIOC_G_ENC_INDEX: OK (Not Supported)
-        test VIDIOC_(TRY_)DECODER_CMD: OK
+Done in v2. This gives apll12_divN and tl_p1_sel. The fmem gate is gone
+entirely, see below.
 
-Buffer ioctls:
-        test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK
-        test CREATE_BUFS maximum buffers: OK
-        test VIDIOC_REMOVE_BUFS: OK
-        test VIDIOC_EXPBUF: OK
-        test Requests: OK (Not Supported)
-        test blocking wait: OK
+>> +	/* I2C bus clock, not part of the I2C binding */
+>
+> Should the binding allow this clock instead?
 
-Test input 0:
+perao_iic and perao_ssusb_pclk are bus clocks of the whole I2C wrapper
+and of the SSUSB APB interface, not of a single controller. As on MT8196,
+v2 doesn't register them, so they stay as the bootloader left them, and
+nothing is marked critical.
 
-Streaming ioctls:
-        test read/write: OK (Not Supported)
-        Video Capture Multiplanar: Captured 465 buffers
-        test MMAP (select, REQBUFS): OK
-        Video Capture Multiplanar: Captured 465 buffers
-        test MMAP (epoll, REQBUFS): OK
-the input file is smaller than 7077888 bytes
-        Video Capture Multiplanar: Captured 465 buffers
-        test MMAP (select, CREATE_BUFS): OK
-the input file is smaller than 7077888 bytes
-        Video Capture Multiplanar: Captured 465 buffers
-        test MMAP (epoll, CREATE_BUFS): OK
-        test USERPTR (select): OK (Not Supported)
-                warn: ../utils/v4l2-compliance/v4l2-test-buffers.cpp(2223): Cannot test DMABUF, specify --expbuf-device
-        test DMABUF (select): OK (Not Supported)
+> Is clk26m a correct parent? If it's 250M, then it should be some PLL
+> divider.
 
-Total for iris_driver device /dev/video16: 55, Succeeded: 55, Failed: 0, Warnings: 1
+The MediaTek kernel says clk26m too, which can't be right for a 250 MHz
+clock. It most likely comes from the PCIe PHY. Nothing uses PCIe on this
+SoC yet, so v2 drops the PCIe gates. They can come back with PCIe support
+and a correct parent.
 
-Fluster test report:
+> Is the ulposc clock defined anywhere?
 
-77/135 while testing JVT-AVC_V1 with GStreamer-H.264-V4L2-Gst1.0.JVT-AVC_V1
-141/147 tests passed while testing JCT-VC-HEVC_V1 with GStreamer-H.265-V4L2-Gst1.0
-234/305 testcases passed while testing VP9-TEST-VECTORS with GStreamer-VP9-V4L2-Gst1.0
-200/242 tests passed while tesing AV1-TEST-VECTORS -d GStreamer-AV1-V4L2-Gst1.0
+Only as a fixed-clock in the board DT, which isn't part of this series.
+v2 registers the 260 MHz oscillator in topckgen, as MT8188 does.
 
-Signed-off-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
----
-Changes in v5:
-- Remove empty line. (Abel)
-- Link to v4: https://lore.kernel.org/r/20261208-mahua_iris_enable-v4-0-5ad2ebd6d2a8@oss.qualcomm.com
+> These look identical. Consider having single disp_parents and then using
+> it for disp and disp1 muxes. Same applies to other parents.
 
-Changes in v4:
-- Move child node definition(non-pixel) to the end of properties (Rob Herring)
-- Link to v3: https://lore.kernel.org/r/20261130-mahua_iris_enable-v3-0-311fdb15a11e@oss.qualcomm.com
+Done in v2, for all identical arrays in topckgen and vlpckgen.
 
-Changes in v3:
-- Update mahua.dtsi to keep style same as glymur (Konrad)
-- Delete node opp-table before overriding (Konrad)
-- Link to v2: https://lore.kernel.org/r/20261123-mahua_iris_enable-v2-0-b1a16b16afca@oss.qualcomm.com
+> Don't abuse CLK_IS_CRITICAL for this. You can tell users to use
+> clk_ignore_unused until the DT is mature, or model it as power domain,
+> since mediatek driver allows to bind clocks for these.
 
-Changes in v2:
-- Use iommu-ranges instead of memory-region (Vishnu)
-- Fix dt-bindings (Krzysztof)
-- Fix order of patches and iris entry order in mahua.dtsi (Krzysztof)
-- Update to maintain alphabetical order (Vishnu & Krzysztof)
-- Update cover letter (Krzysztof)
-- Rebase onto latest linux-next
-- Link to v1: https://lore.kernel.org/r/20261113-mahua_iris_enable-v1-0-b7107e1cbcaa@oss.qualcomm.com
+The MM_INFRA power domain already takes mminfra_sel in the DT, so v2
+just drops the flag.
 
----
-Deepa Guthyappa Madivalara (3):
-      dt-bindings: media: qcom,mahua-iris: Add Mahua video codec
-      media: iris: add mahua platform data and enable qcom,mahua-iris
-      arm64: dts: qcom: mahua: add iris video codec node
+v2 has no CLK_IS_CRITICAL at all:
 
- .../devicetree/bindings/media/qcom,mahua-iris.yaml | 201 +++++++++++++++++++++
- arch/arm64/boot/dts/qcom/mahua.dtsi                |  76 ++++++++
- drivers/media/platform/qcom/iris/Makefile          |   1 +
- .../platform/qcom/iris/iris_platform_common.h      |   1 +
- .../media/platform/qcom/iris/iris_platform_mahua.c |  44 +++++
- .../media/platform/qcom/iris/iris_platform_mahua.h |  14 ++
- .../media/platform/qcom/iris/iris_platform_vpu3x.c |  33 ++++
- drivers/media/platform/qcom/iris/iris_probe.c      |   4 +
- drivers/media/platform/qcom/iris/iris_vpu3x.c      |  10 +
- 9 files changed, 384 insertions(+)
----
-base-commit: 0d9d0dbf2fddcff5859d623e90ca73c4054276e1
-change-id: 20261113-mahua_iris_enable-8e3026a4a044
-prerequisite-message-id: <20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com>
-prerequisite-patch-id: c790c17f7113da72001a1b83fa0dc0fb82e22760
-prerequisite-patch-id: 5a2f89fdc7312d46f01aeb1507c3d179203c1357
-prerequisite-patch-id: 1e1b6daab984b81b7ad83108fb532ea25345638d
-prerequisite-patch-id: dc22e163717edf23b847a79af253c6b85bec58dc
-prerequisite-patch-id: 2cc01cddaccf18ead1c1e2506f0182193afc1dcf
-prerequisite-patch-id: a1e82173cdbb9c315bb6cce35108a7a4057cb235
-prerequisite-patch-id: 4ed1c23d97cb438c917ab31f4193c58e3deeecda
-prerequisite-patch-id: facfccd32a2f70f2bae3357106a3fe493b4c8c32
-prerequisite-patch-id: 59bcb5096aef6258f4732dc8f8789c3e846e16c0
+ - As on MT8196, the bus muxes and the muxes of firmware-run blocks are
+   registered without their gate.
+ - The infracfg_ao gates used only by the secure world and the memory
+   subsystem aren't registered.
+
+I also booted without clk_ignore_unused, which I hadn't done before. Three
+more muxes must stay on, so v2 registers them without their gate too:
+
+ - mcu_acp_sel: turning it off hangs the SoC at once.
+ - peri_hf_fmem_sel: turning it off hangs the SoC at once.
+ - ap2conn_host_sel: turning it off makes the connectivity power domain's
+   bus protection time out.
+
+>> +	/* DVFS resource controller, not handled by Linux */
+>
+> Is it? There's dvfsrc driver, unless you mean some coprocessor (SSPM or SPM
+> )
+> controls it.
+
+You're right, the comment is wrong: mtk-dvfsrc exists, and its binding
+takes this clock. It doesn't support MT6983 yet, though, so nothing would
+enable dvfsrc_sel. Until it does, v2 registers dvfsrc_sel without its
+gate, as MT8196 does. Once MT6983 support lands in mtk-dvfsrc, it can
+become a normal gate that the dvfsrc node consumes.
+
+>> +	/* system timer (arch timer) */
+>
+> Are you sure about '(arch timer)' part? I think it's downstream comment,
+> but systimer doesn't feed arch timer on older SoCs.
+
+No. It came from a downstream comment, and v2 removes it.
 
 Best regards,
--- 
-Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-
+Venkat
