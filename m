@@ -1,78 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415002;
-	b=Xtk2LRTbxsE8CFK/vnJC11hu801VLASSSPLchm5VN6yUO+x5GXbW5/G5QG1JssWYVSb5
-	 UIXqbOjtROD2x5kcIt2s0Fk2MbVCb4uTS4O7Rao0XnaECMpq0wuLnC3aOH9bHtYu5UCHE
-	 vbv6Wisg3VgOSe4fUcn6xAiIEMFxNd2OqpIUuEAh5UNWRvwZ0AGE0Zx7kq1ELERT1McPp
-	 R4Ik/PDxeSlfnUI/T6ARSNrQtDp7hKf7Wz5yIoC9FS56YXkTi7u6uoAyb1g+eEZuoXraF
-	 5ET74BUy7UeX4ku0kHHItipRam2wqf5Qq9LxAyKLl3CcueSdR2MoBxkKyDk0CPOLVEQ==
+	t=1797415073;
+	b=5FEO3OSIF9u0gDRGaDYj9PWvdQ+Ga8jMirQkkKz9je6pv41coGG2hKfaTFVNREOjFofu
+	 GtmsD9j/ODCUXWEvZksqac4n/VB6SXzv+HVEz47wAXl3lw2YVLxib4wS14zgzkjyzOOG+
+	 KnamJpRgkx6wlJy0ptovOn1Dh7faJFIJ/At7Tw7TcR8ysh61CflUzRZHkY7nwZo2tdD25
+	 K0puuAhTRt7XGEjB1kroYR/Lk1lR12NQj16he+9r9RdwibctbaktTaTs4CQSyNn/glhyY
+	 lJj0fulXInzw2iPxqSFgg767zlxpfPpuz5qvWLI8aY5FAqTtKKLpkSKII/XRWYoZoYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415002;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=IbRsEtoT77xCxCWLDSflhT7XYbXF+YWFygzvC4zulGM=;
-	b=W7RpluYz7HkioloZlmKVMCMS6p2QItrLxg8d4Z8UEFpWK1VzLAwR3IOIu58P5Y00wz/4
-	 5PvnnSz0zQ1ldXCXluUH/P3lmQcgVLHrAOLVD/SisucI7Q7f1g2Z03CSNKgUcaKX48/t+
-	 8OiGT3LIXECUBpYWzLJ7ppYIZDKyVgLFrpUDaBB7USTWfpWkurY8P7KTx08BNvd4d9HvI
-	 mgkPG/eAUBCm67O+JS1H0ZozHOqdBQW8S6CrKDbfjXsPSuE7Cx0QoMqn3NwkSQv4vTFwd
-	 N1hHX6LmJGdX6FRqxEX2EvcY7Y+sZgMSX5i/iRZXJn0JMbws//iQLP9v4lPovB0eK6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415073;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=qrEkMTW/IOJuTRlqF9TlCIjin+ihwZDN8qPwwJWZAd0=;
+	b=o4DDHN1/LvfRecqCJP5T6Bk2uCuucrJ2FoJIhYjk4wVcxARCaH2P7IZ+zwKF9x6B91sQ
+	 4m3HFx36z/qL+3EjAeKnspR6HUm7QBg/8XAOHtOOd8rIS6xEB45jWGQXZV+ybwbaul4hI
+	 QPBMEuyhPWobs+SUgC5kiFxW3cwJpZUhuA0VVCBvwCuwMQB6mhduKmdhgpkugFfmTzBz/
+	 YQp4QceilvT6M7n6SgpTBH9Nu60kf4la0Y2zPWgmkItClfKMnrh1O07LupIKAoF4l2xlP
+	 CwiKGB10d9yJeCrZZo0i1cMFi+dalbtRtSq+RZSp3EIRpyIYxfZIdwj+VcK7xya5Z3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=of4dxK+b;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9783606A31F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 09:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9783606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=eswincomputing.com;
+	spf=pass smtp.mailfrom=eswincomputing.com;
+	dkim=fail reason="signature verification failed" header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=Zo3OSNgG;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C28A606A333;
+	Wed, 16 Dec 2026 09:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C28A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=of4dxK+b
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5F9571476
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:56:38 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id CAFA43F86F
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 01:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797415001; bh=fX1cKoGiKiWZ8mVpzIhlWTMtszZxUgONZWBx2tH77Rw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=of4dxK+bbvQVFOpnIgo+SjNHIgJHN2nSuui4/P7uwKTb+dW+ZZJCrkFPIEdUY2x7l
-	 QVj0B4ZZE6WoWWXYjfLXWHNIB4vw/2Gs/wZN1Rd4TJ4iNbJ2Riorq39cX3pAYwnYqp
-	 +G2865ro8kOpP1wQnb4wwT4uhrA7WsyyNbsoq46k=
-Date: Wed, 16 Dec 2026 09:56:12 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: venkat.yadlapati@yahoo.com
-Cc: Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Akash Goel <akash.goel@arm.com>,
-	Karunika Choo <karunika.choo@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Ulf Hansson <ulfh@kernel.org>, dri-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: gpu: mali-valhall-csf: Add MT6983
-Message-ID: <ayJgPCNbij_Oc1k4@e142607>
-References: <20261213-aries-gpu-v1-0-dce6149d3a96@yahoo.com>
- <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=Zo3OSNgG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=eswincomputing.com; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=31pBZobyjrdxK8HKgmY9NPkirmdWpiM6x0vd
+	O0tzC0A=; b=Zo3OSNgGLT8EnSW/zEecbMK+5snI7uV2+BxgtlttLT9V+2sIg47l
+	Wbqw65HouzUFneSX9N8R8sEiKQVWJYn1qBS7IjZTRAiJBUda/m20QnrS0w7U2Ugp
+	877zoezC1p6993xDXPujVeN4UiWlvLlUDHDq0ew9DzZ25LlYzuq/Htc=
+Received: from dongxuyang$eswincomputing.com ( [10.12.96.14] ) by
+ ajax-webmail-app2 (Coremail) ; Wed, 16 Dec 2026 17:57:27 +0800 (GMT+08:00)
+Date: Wed, 16 Dec 2026 17:57:27 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Xuyang Dong" <dongxuyang@eswincomputing.com>
+To: krzk+dt@kernel.org,
+	=?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: robh@kernel.org, conor+dt@kernel.org, ben-linux@fluff.org,
+	ben.dooks@codethink.co.uk, linux-pwm@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	p.zabel@pengutronix.de, daniel.lezcano@kernel.org, tglx@kernel.org,
+	ningyu@eswincomputing.com, linmin@eswincomputing.com,
+	xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com,
+	pinkesh.vaghela@einfochips.com,
+	"Xuyang Dong" <dongxuyang@eswincomputing.com>
+Subject: Re: Re: Re: [PATCH v14 3/5] pwm: dwc: add of/platform support
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.2-cmXT6 build
+ 20241203(6b039d88) Copyright (c) 2002-2026 www.mailtech.cn
+ mispb-72143050-eaf5-4703-89e0-86624513b4ce-eswincomputing.com
+In-Reply-To: <38e1c29.13f8.1a24fcf4cdd.Coremail.dongxuyang@eswincomputing.com>
+References: <20260730111425.1680-1-dongxuyang@eswincomputing.com>
+ <20260730111553.1886-1-dongxuyang@eswincomputing.com>
+ <axGhs14H2rqx5Xed@monoceros>
+ <38e1c29.13f8.1a24fcf4cdd.Coremail.dongxuyang@eswincomputing.com>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,63 +75,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213-aries-gpu-v1-1-dce6149d3a96@yahoo.com>
+Message-ID: <42ff16e2.481.1a27e490f7f.Coremail.dongxuyang@eswincomputing.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:TQJkCgDXkhyHYCJrIxQFAA--.2199W
+X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/1tbiAQEDAmsha70Yu
+	gABs+
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Sun, Dec 13, 2026 at 02:04:38PM +0530, Venkat Yadlapati via B4 Relay wrote:
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> 
-> Add the Mali-G710 of the MediaTek MT6983 (Dimensity 9000), whose power
-> and frequency are managed by the GPUEB firmware like on MT8196.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-
-Best regards,
-Liviu
-
-> ---
->  Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> index 8eccd4338a2b..be2512873c0d 100644
-> --- a/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-valhall-csf.yaml
-> @@ -18,6 +18,7 @@ properties:
->      oneOf:
->        - items:
->            - enum:
-> +              - mediatek,mt6983-mali
->                - mediatek,mt8196-mali
->                - nxp,imx95-mali            # G310
->                - rockchip,rk3588-mali
-> @@ -127,7 +128,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: mediatek,mt8196-mali
-> +            enum:
-> +              - mediatek,mt6983-mali
-> +              - mediatek,mt8196-mali
->      then:
->        properties:
->          mali-supply: false
-> 
-> -- 
-> 2.56.1
-> 
-> 
-
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+PiAKPiA+ID4gKwlkd2MgPSB0b19kd2NfcHdtKGNoaXApOwo+ID4gPiArCj4gPiA+ICsJZHdjLT5i
+YXNlID0gZGV2bV9wbGF0Zm9ybV9pb3JlbWFwX3Jlc291cmNlKHBkZXYsIDApOwo+ID4gPiArCWlm
+IChJU19FUlIoZHdjLT5iYXNlKSkKPiA+ID4gKwkJcmV0dXJuIFBUUl9FUlIoZHdjLT5iYXNlKTsK
+PiA+ID4gKwo+ID4gPiArCWlmICghZGV2aWNlX3Byb3BlcnR5X3JlYWRfdTMyKGRldiwgInNucHMs
+cHdtLW51bWJlciIsICZucl9wd20pKSB7Cj4gPiAKPiA+IHMvInNucHMscHdtLW51bWJlciIvIm5w
+d20iLwo+ID4gCj4gCj4gQWdyZWVkLiBJdCB3aWxsIGJlIHJlbmFtZWQgaW4gdGhlIGJpbmRpbmcg
+YW5kIHRoZSBkcml2ZXIuIFNpbmNlIHRoZXJlwqAKPiBhcmUgbm8gaW4tdHJlZSB1c2VycyBhbmQg
+bm8gZHJpdmVyIGNvZGUgcGFyc2VzICJzbnBzLHB3bS1udW1iZXIiLMKgCj4gYSBwbGFpbiByZW5h
+bWUgaXMgc2FmZSBhbmQgYXZvaWRzIGNhcnJ5aW5nIGRlYWQgY29tcGF0aWJpbGl0eSBjb2RlLgo+
+IAoKSGkgS3J6eXN6dG9mIGFuZCBVd2UsCgpJbiBteSBuZXcgZHJpdmVyIHBhdGNoLCBVd2Ugc3Vn
+Z2VzdGVkIHJlbmFtaW5nIHRoZSBEVCBwcm9wZXJ0eSB0aGF0IGlzCmFscmVhZHkgZGVmaW5lZCBp
+biB0aGUgcmVsZWFzZWQgYmluZGluZzoKICBzLyJzbnBzLHB3bS1udW1iZXIiLyJucHdtIi8KClRo
+ZSBwcm9wZXJ0eSBjb21lcyBmcm9tOgowZjAzYmYzMDA4MzMgKCJkdC1iaW5kaW5nczogcHdtOiBE
+b2N1bWVudCBTeW5vcHN5cyBEZXNpZ25XYXJlIHNucHMscHdtLWR3LWFwYi10aW1lcnMtcHdtMiIp
+CgpJIGluaXRpYWxseSByZXBsaWVkIHRvIFV3ZSB0aGF0IGEgcGxhaW4gcmVuYW1lIHdvdWxkIGJl
+IGZpbmUgc2luY2UgdGhlcmUKYXJlIG5vIGluLXRyZWUgdXNlcnMgYW5kIG5vIGRyaXZlciBwYXJz
+ZXMgaXQgeWV0LiBCdXQgc2luY2UgdGhlIGJpbmRpbmcKaXMgQUJJIG9uY2UgcmVsZWFzZWQsIEkg
+ZG9uJ3QgdGhpbmsgYSBwbGFpbiByZW5hbWUgaXMgYXBwcm9wcmlhdGUgLS0gaXQKY291bGQgYnJl
+YWsgZXhpc3RpbmcvdmVuZG9yIERUUyB1c2luZyAic25wcyxwd20tbnVtYmVyIi4gU28gSSdkIHBy
+ZWZlcgp0byBhdm9pZCBhIHBsYWluIHJlbmFtZSBhZnRlciBhbGwuCgpDb3VsZCB5b3UgYWR2aXNl
+IHdoaWNoIHlvdSBwcmVmZXI6CsKgIChhKSBrZWVwICJzbnBzLHB3bS1udW1iZXIiIGFzLWlzIChp
+dCBhbHJlYWR5IGNhcnJpZXMgeW91ciBSZXZpZXdlZC1ieSk7Cm9yCsKgIChiKSByZW5hbWUgaXQg
+dG8gIm5wd20iIGluIGJvdGggdGhlIGJpbmRpbmcgYW5kIHRoZSBkcml2ZXIgLS0gSSB3b3VsZApz
+cGxpdCB0aGlzIGJpbmRpbmcgY2hhbmdlIG91dCBpbnRvIGEgc2VwYXJhdGUgcGF0Y2ggaW4gdGhp
+cyBzZXJpZXMuCgpVd2UsIHNvcnJ5IGZvciB0aGUgbm9pc2UgLS0gaGFwcHkgdG8gZ28gd2l0aCAo
+YSkgb3IgKGIpIG9uY2UgS3J6eXN6dG9mIHdlaWdocyBpbi4KCkJlc3QgcmVnYXJkcywKWHV5YW5n
+IERvbmcKCg==
