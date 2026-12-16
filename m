@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391105;
-	b=tBBH3653PU1bjJVzefYtvuDRffmiunMNy+64ryGYRMDpfqZj/S7NFo3oDAL+C5/X8eqx
-	 jTOewsuJquTBRiMwGjV0elLALVVulfAYvoPgi58JyT352dl8lO9hDOZQjn78Lo2PrYAzg
-	 +uWaq23wcF72Vw9dfIc1sgRgnZ++rpbO01iwWU3xXmCD6aIDBcwp4GtAoScdrFi2ppsyQ
-	 SDoKKmhxxPmpizI7vUHorGxlLt3EWGNbJ26BWHjcoerCecLjDqImeIBg0QJhEdZLLV0TS
-	 s1vBsvrFmKJAxhw4CagncyiAgu+mbsgtCNmVyiX7E8Cf6052+DQ/sraO1aLnckQIn1g==
+	t=1797391150;
+	b=qVvHmNTcfGm8FhrFWgr9f5l7UjZej6OigRrJtHHJy/HNzHWMp8lKVkxPE9MO19AeysBf
+	 4lLT2h8XsQrgr/j18BtI0Tbb5mGYZ4dTV8ax4Kr4vHVYth/U8W39luxN+HSRr6Y/peZ0O
+	 0/Gi6uj4gn/RGG7zohnVO45sgSKEGgXdWSQajTzevC+yq5PVu6ecRWgFBg5eIo8q1qZGP
+	 /vk+67R2iQ3XA3cJzbGKmd0ySZOYcy+rH8qA4YJWEbZkHjsfx1il/Vvc5VT9iRRxHXa3U
+	 RWqMtsKvc6o7MmKkdqjPOy/XRQuEzKyA3V5kwqlHXaRGnxYpOeP+s6uv9enonXn9w3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
-	b=0tMPDzPAEzx/4LbagkFSH5i63WlzP+PTvSZ4vYXHf+2J+UkNpEgBdBG5strgFh4/nkJC
-	 bxPY2B0YLejuDqA5WB62A5qWIfQKfZrqN8kmRjwKKev4OSU935IAqv4gMVHQxd0GlxRoR
-	 ve9WgOAW/kBOhG5TdRaYIMWGz39S0sGvNyS9wN99AmhwdECFebdvxXe9NzemgckWCgpMi
-	 0KDjJ2jR06OBAhGab+f0nq82Il00kr2mcgRF0OHtWrAKID3BF/r18FLOpo+ooB72ACfcZ
-	 RxmDu1lloCJgQALb/sliIrPkfelB4BtkdkC5BOYxH+ubgvp0/n41hERpTEYIH9NXh5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391150;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3AwQxc8O2++l47sw/OXjTpbxDLPohhUSxzCxkeEJg/U=;
+	b=OxecdaSuX2zqu3cjuhKLOMakLRwgemlSgQEXiFB91/QBpFAegZHH1noMgiZlfQ1OLQav
+	 lUs+voA76Ha8Myp1+CMa399B0koSIZhNzaLgE+rQwEF6HzRa8rDT9nWyS1/WBxZovA4xt
+	 AFgp8ycRtyF081OpCMHSvLW4163u9loBdosHFAxFH4wQuTbNWdOsptIym9awq2x65CsMA
+	 v0xSuEXHTXvH2wmreG3wUzD/kqKEgFiWFIxEtGAsXAyvfTfab6A/MH7HAcyhEc8CQqMcS
+	 dM8mETbp12rtdzP3Ol4ch77QhU+2Er1P+qLM3YZplMz79WXXmsIhd3nGKutCm2xZDGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8yunQ3w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B385606A31F;
-	Wed, 16 Dec 2026 03:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B385606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88077606A31F
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
-	Wed, 16 Dec 2026 03:18:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
-	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
-	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
-	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
-	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
-	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
-	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
-	Wed, 16 Dec 2026 03:18:09 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 03:18:08 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
-	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7C64758068;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Michael Ellerman <mpe@ellerman.id.au>,
-        Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-Date: Wed, 16 Dec 2026 08:47:59 +0530
-Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
-References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E8yunQ3w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D791F01562;
+	Wed, 16 Dec 2026 03:19:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797391150;
+	bh=3AwQxc8O2++l47sw/OXjTpbxDLPohhUSxzCxkeEJg/U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E8yunQ3w9R0LD7aGGsy0pLIzLPZ/ealqPMdx+3Sz7Vh0qimoyoZkXuh0IxCZG0pZV
+	 ZSm+/Emt9zonpITY8o0M5tnrtCPMDrctLgVglCuaYF9Iiz4O6qptCW14oHrDYakqNm
+	 oW4Ct49YtYg+fDx6jbWpczE1n44FboOfSTo7eXqbkuS26h7whaF/0HBKQv0Fgb4XW2
+	 cXNFzaIM4Q4uTZZRmStFYIpLOp6PONWXUSy/QdG6G+bWhlg8plVPDNolrIr19egFOq
+	 477iup8azJqtB5HNQg2v01mvBLLfMoX8pfDQJJHjInS0zovWcZkVCHZGAbFzUDgSj/
+	 yJyije4r8sa8Q==
+Message-ID: <sashiko-outbox-271943@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 5/6] arm64: tegra: Add the fuse clock to the Tegra210
+ GPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mikko Perttunen" <mperttunen@nvidia.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216-nouveau-fuse-clk-v3-5-9985d8d6ced4@nvidia.com>
+References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
+ <20261216-nouveau-fuse-clk-v3-5-9985d8d6ced4@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,52 +61,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
- F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
- Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
-X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
- zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
- PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
- 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
- 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
- F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
- pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
- clf6TWstC4q046afsAg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160011
+Date: Wed, 16 Dec 2026 03:19:09 +0000
 
-On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
-> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
-> KSZ9031, at addresses 0–4. Since they are not described in the device
-> tree, qca8k accesses them through the switch's MDIO master.
-> 
-> Describe the PHYs and reference them from the switch ports so phylib
-> accesses them directly through the MDIO bus. This fixes intermittent
-> WAN link recovery failures on Turris 1.x.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: tegra: inaccurate Fixes trailer citing p2180 enablement
+  commit
+--
 
-Applied to powerpc/next.
+commit 3ac86b9542f099dcb55e58d717639421e766f5bd
+Author: Sasha Levin <sashal@kernel.org>
 
-[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
+> arm64: tegra: Add the fuse clock to the Tegra210 GPU
+>
+> The GM20B GPU on Tegra210 needs the fuse clock running while it is
+> powered. Describe it so that the GPU driver can keep it enabled.
+>
+> Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 
-cheers
+[Severity: Low]
+Should this Fixes tag point to 742af7e7a0a1 ("arm64: tegra: Add Tegra210
+support") instead of d1b725476104 ("arm64: tegra: p2180: Explicitly enable
+GPU")?
+
+The cited commit only added status =3D "okay" in tegra210-p2180.dtsi, where=
+as
+the gpu@57000000 node in tegra210.dtsi was introduced without the fuse
+clock in 742af7e7a0a1 ("arm64: tegra: Add Tegra210 support").  Citing the
+2025 board commit can cause stable tooling to skip older LTS kernels:
+
+  Fixes: 742af7e7a0a1 ("arm64: tegra: Add Tegra210 support")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nouveau-fu=
+se-clk-v3-0-9985d8d6ced4@nvidia.com?part=3D5
