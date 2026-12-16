@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408035;
-	b=ggVaDAyk+IJQzYSaUnvqL71xkeJXjF/gm2HpytIxud3IIEP/wddi8AMmCKsX6K1BPaA0
-	 Tx1RIcApd3UP3fqjjK7jDfIqVX8RaMiUnVQVaB7FoKkmMw+lPyISK1hrtRv+lU+i0/8iY
-	 Yjo5fLv+Wg3sMgsDmSlejOLj0H3oKhp68dSzQs4hhgeiu4sL8TR5ygj6uaedtjBIYF8Kw
-	 S0EPukSRXQf8bCSwZn+nkdnkLgzgwnxUERdTWF2v8O/GsM6MRogDFd9waraOesYN5hmRh
-	 LYrLWQFdvycLVBTHYkAD7u4eqDGRVVRYFUE1UX5+PFkQaF50HEI9+ogcZ4a/FbIyMig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408035;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=f7RHGiH3B2jG90LL5WQnNS1vSbQT9H58SpIL0nFhlx4=;
-	b=Ft6dsdsCa9JJJqAsyRijUC3yAVepHRQCe9LRFiGCGBhety3OG4cwwJYKV3xUoneGV/UY
-	 Ck5+4TeCKFjsKft0DGvEArT1sybV62h9U3kvnhVEaYJAwi63SGRARQgjqAROErI9uEg/0
-	 dPTk5sWFgwyPkdGvRe6FJVdYROtCgUdaGVdsU4WWeW3tN91Xg0L1QCwYdrhagRAm1WqDt
-	 kKS7tUUJmN5H8TAhOaMIFb2/4A4KXe8pWByrr0/AQiC9kO1Sf8hG/8zTsoWqNbytau/Up
-	 0783WGanA/jbvZpL6SCC60pdZKmZx+ZFNZtbnJGlMZY9KiLs32NV9Cf5bLTuQFc0HOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHrhumxY;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797408065;
+	b=ZMAzPdtZddlUpfWqArwsu60phs5qRBUlcdK2Mvmukio9Wok9dKfhfA5AE4MynF4z4ZKT
+	 yHkFsE6d/VKSu9/aC0q80v3Udz6w2BVhwSX1prU8CiLVGFb6rOzsPSb1hNzQOkZrkrP9+
+	 q6hi85s1Rt6g446ZIM4wgMkM9OKlmj9SNobIwj3DeuQQtW8GB5up0/30buCeAOfh4mgIs
+	 kASlaXMTbx+vPQOmyqB8V2xPprNUDja0lQ5CLx4YytrBZIDBxbCQHcZK+MUB2ryr0/EJq
+	 AmlCZt/FL1P9b/K4ze3LWX89GZ9IT9Cz/HKqxQyREBp2ywOeD15otYrtf6Y357PwQXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408065;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=omQc1T3PFqgHTEP/OuXYwTbs0wxrk+rJ8HBHjJNWfE0=;
+	b=lEysXVlxvIJRv/4L/icHigyMzEHNFXHckEj2EphlIc58KfRbRcUz/M1c55gpdw5mN0LT
+	 esUCwN7Rj11knxZmNOeRPHITxNg2iyPAV+P5+p9M+GtW6UAKu8JKoof2kUgV0qm65II/R
+	 KBPR2i95kGgc/M/E5l0zoFsaHaSXwpq/xChgd6JVKn8Vm4BQW2MKbeKtUFIw8kQg5iV3S
+	 wTRoW7hrNkpNE/8Z8fCYVVFeE+Ung7AnliC0gBBA1/HlsqXdydaZ+8nWJ/dIroVpZsaLH
+	 KqOsTHpqOmkswinhANujGU/muyQQcVdl1M7/FvTyPhHBkjcZV8JB8dd9Lnjy6GJrHSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxQqZQHY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEB5606A31D;
-	Wed, 16 Dec 2026 08:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359C4606A31D;
+	Wed, 16 Dec 2026 08:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHrhumxY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFDA1F00936;
-	Wed, 16 Dec 2026 08:00:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxQqZQHY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797408065;
+	b=2CDp+gIFiE5EHta6uPdda0ScP7asUKl51/kivyeVv61rbWKtSqHHF7UatT4UR7oaU7Tj
+	 UhHq3bjtaUjlK4BnJeZ5BrPk01nx1MahhcpKTJdJNxjIB5eCbiU3ia9wqKTLuIhTiQolK
+	 SiZadx9npWFzPLVuzey07iWxBH8z/o6tg2oAy9OqX8mK258Nmqgr4zQ4UGWiqmN9WiWe4
+	 jbK63LFNhiyZNf/AByOuRenHJktciUi8LpmX9DA2cKX4X9nyo9O13v2pY2L2H+sLAYzoO
+	 utWVfW7MWqsyGpbbR7nA9dCFjfBny7esPR669SLudjH5NGAwmdTP+DQC1rpqsRDahtg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797408065;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=omQc1T3PFqgHTEP/OuXYwTbs0wxrk+rJ8HBHjJNWfE0=;
+	b=Pgb3nZlSbh5yOKxQlKyZ73Z1VRHNQsydYyhcC5mxduHkth5IxIQDCQ513PjTLMQyrUbH
+	 5AGJw24PNqmMIU4KLmKAeWVJZz+D1Ob8P8Y9Hz8kJ8yIJfHzHPt1FUNSsYRpF16bVlFcY
+	 ntI70H4r/xxlrsfQ6dp2S7qt9do75YnXYjpAqSFJD1QGRoZjmTOtuMUb+Xl+CQ7kgIZ3h
+	 32jaVyYJ42MfSFp/7XqZ4EQks6X6vX+xwFiPKl5GIYzx1mt/gLPqIO8XosWkh1qosQIqQ
+	 xQb4WbjDUrn4Ui5+sPx5SgQS+h8mm+gPL0KunrKM8rtPOGqtvyiN2GVN/l/payWm/pA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 64D251F00936;
+	Wed, 16 Dec 2026 08:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408035;
-	bh=f7RHGiH3B2jG90LL5WQnNS1vSbQT9H58SpIL0nFhlx4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gHrhumxYb8qDQvFOAKM6GP2Br0QXOchwCdSphynWsardSsZ9Xx60SzYXw+3P5F5og
-	 jcs27anoG7DkZE/fmrnSp02kIxbMUSkFsSUytcylVaDg4o61DXgP93eA5G8mNwNTQa
-	 g4WDNz3tLdiweXnnS4NGZ0LYaC9rqpF1YWhqeVxbu4+uoqtkltTrMxqy/Mi2e/Gl4K
-	 veAD9kFgsNFEP5tVmBzxaY7jwMjf2lhp4pjIzk/9yNmlNpXscQ/psnVFz0fdcW0mnl
-	 DLVL4ZyBJ2lSnHhKm6ScB+aiciaLMJUEVhP3mtjNfW97FECe5kGVeYDEdK+JhVOo8I
-	 vTSAmeyaLcybQ==
-Message-ID: <c757ac23-1714-4adf-a2b8-ca057308eefc@kernel.org>
-Date: Wed, 16 Dec 2026 09:00:28 +0100
+	s=k20260515; t=1797408064;
+	bh=omQc1T3PFqgHTEP/OuXYwTbs0wxrk+rJ8HBHjJNWfE0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lxQqZQHY3A73RxvI3J/ohLRsvSkrHmTNhVzj3tbiOcWvuICu/alVcgW1gJDODMFaB
+	 YpCTz3VR4SsBM3m4cfxemcar9HM17Vgomjgtars/Tf+8OLovlHf8+j2vdJMTCyZupk
+	 C6XKGbaN+26XI+7fuwqO+q4GGC9ZTUl8tuDFOINEVTL4Qury6LrEiGF8P9E7HHfsUG
+	 GW8toDXeO8+/LxNYPalhQ0KP2ttqEH+DX5aGv7Zho0aJjE7ceAFRpOMy5d6tYiXGgA
+	 Cu7bf6AZjHWaq9XrF32mT8BkxUmxqLjj6jqUMeJzx3vh4LPbdTNMgtRvdlsVjFDJSY
+	 39nFxo20AOb7Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BBF3C54565;
+	Wed, 16 Dec 2026 08:01:03 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Subject: [PATCH v2 0/3] hwmon: (ds1621) convert to hwmon info API and add
+ DT support
+Date: Wed, 16 Dec 2026 16:00:59 +0800
+Message-Id: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,133 +84,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] arm64: dts: qcom: Introduce monaco-embedded.dtsi as a
- placeholder
-To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
- <20261216-monaco-gearvm-dts-v1-3-39a5230075c0@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261216-monaco-gearvm-dts-v1-3-39a5230075c0@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQrCMBBFr1JmbSQzNEVceQ/pok2mNoKNzdSil
+ NzdpG6Fv3nweH8D4ehZ4FxtEHn14sOUgQ4V2LGbbqy8ywykqUFCo5xgQ6hWVGjQugad5rqG7D8
+ jD/69t67tj+XV39kuJVCM0csS4mc/W7F4/7p5WjEPTDV1ZuhPl3k+2vCANqX0BWRC9SSxAAAA
+X-Change-ID: 20261215-ds1621-v1-151cd61d0e44
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Miao Tianzhong <3514767322@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797408062; l=1473;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=YE30Bl1kMu9DKKvgG1kfqDv+nWEfmMfvB4tWJdb6ZPk=;
+ b=YCVGtOJg/omrGFfaybPwG3EiZwhkSSNAPsua5s8hlpTX6kKKCmYfMGgq2vbJJdbvBthfzv9Pz
+ zKMOWQZmquSBnOnxm4dvxzsJ3YsqH0vPsJGav2UA/TEynrqehUGUpje
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
 
-On 16/12/2026 08:49, Ninad Naik wrote:
-> Monaco is a Qualcomm SoC family with two variants: the Embedded variant,
-> where platform resources such as clocks, regulators and interconnects are
-> managed by the operating system, and the GearVM variant, where they are
-> managed by a VM acting as SCMI server. The current monaco.dtsi covers the
-> Embedded variant only.
-> 
-> Introduce monaco-embedded.dtsi as a placeholder and switch the existing
-> Monaco boards to it. Later changes will move the Embedded variant settings
-> into it, so that monaco.dtsi can be shared with the GearVM variant.
-> 
-> No functional change.
-> 
-> Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/monaco-ac-evk.dts     | 2 +-
->  arch/arm64/boot/dts/qcom/monaco-embedded.dtsi  | 6 ++++++
->  arch/arm64/boot/dts/qcom/monaco-evk.dts        | 2 +-
->  arch/arm64/boot/dts/qcom/monaco-monza-som.dtsi | 2 +-
->  arch/arm64/boot/dts/qcom/qcs8300-ride.dts      | 2 +-
->  5 files changed, 10 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts b/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-> index 395489c65242..e138b592114f 100644
-> --- a/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-> +++ b/arch/arm64/boot/dts/qcom/monaco-ac-evk.dts
-> @@ -10,7 +10,7 @@
->  #include <dt-bindings/sound/qcom,q6afe.h>
->  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->  
-> -#include "monaco.dtsi"
-> +#include "monaco-embedded.dtsi"
->  #include "monaco-pmics.dtsi"
->  
->  / {
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi b/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi
-> new file mode 100644
-> index 000000000000..c2bb55cb9583
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/monaco-embedded.dtsi
-> @@ -0,0 +1,6 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include "monaco.dtsi"
+The DS1621 is a digital thermometer and thermostat with a thermal alarm
+output and nonvolatile TH/TL thresholds; the DS1625, DS1631, DS1721 and
+DS1731 are compatible variants.
 
-This is a pointless include
+The driver now uses the hwmon info API and regmap, exposes alarms and
+update_interval as standard hwmon chip attributes, and can be instantiated
+from devicetree. The conversion also fixes alarm reporting, I2C error
+handling and EEPROM write timing.
 
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a DS1621
+on i2c3, including the thermostat output on a GPIO input.
 
-> diff --git a/arch/arm64/boot/dts/qcom/monaco-evk.dts b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> index 539c9c80a808..6906b13213af 100644
-> --- a/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> +++ b/arch/arm64/boot/dts/qcom/monaco-evk.dts
-> @@ -10,7 +10,7 @@
->  #include <dt-bindings/sound/qcom,q6afe.h>
->  #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
->  
-> -#include "monaco.dtsi"
-> +#include "monaco-embedded.dtsi"
+Changes in v2:
+- Register access uses regmap; the local cache and private mutex are
+  gone, and alarms/update_interval are standard hwmon chip attributes.
+- Alarm reporting, I2C error handling and EEPROM write timing are fixed.
+- Devicetree support is in a separate patch.
 
-And this is a pointless rename.
+---
+Miao Tianzhong (3):
+      dt-bindings: hwmon: add DS1621 family to trivial-devices
+      hwmon: (ds1621) convert to hwmon info API and regmap
+      hwmon: (ds1621) add device tree support
 
+ .../devicetree/bindings/trivial-devices.yaml       |   8 +
+ Documentation/hwmon/ds1621.rst                     |   7 +-
+ drivers/hwmon/ds1621.c                             | 551 ++++++++++++++-------
+ 3 files changed, 381 insertions(+), 185 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261215-ds1621-v1-151cd61d0e44
 
 Best regards,
-Krzysztof
+--  
+Miao Tianzhong <3514767322@qq.com>
+
+
