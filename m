@@ -1,91 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391763;
-	b=dItsn7FvcHjKHnbzMs9Wmz1XplxjDhNqjxcQziH96ytxXyanBCDYE266FRtsdFI89lgH
-	 UQj8VdfjbMW5qvqrXWkusB4tf6ixc1YJWOwf5Pr2tDKoGdmYN6y1isxt3CgwwPLzTEQAR
-	 9w/XLmrOPdM5anp8AOF0QgQYIk5rnUt4DZFRLrcBly4AWsxhSy/1rIbfAPGEGGsxq4R+t
-	 8tElTM6udki0tKxoMM99c1hzJ6T2QaTPKYOLR9jGNm0RrcMwlmKLa6g9FoQqOXhU5SKiZ
-	 frOn0E0geh+zUQ+siOX/hI/9LHKlv7yfukn/vopI6Tzw6ljQtojSRDpoST2JN3DWNJA==
+	t=1797392240;
+	b=ObVUSrKemwZkZIvfF9c95PeQfVbxn8MnwtB0Mhwiu6fHvBkg+viX1KugLmv3J1YoHjpO
+	 DEZe//NW50MnMo59u+s+24SqQQ/iccOUcWUJgqi4oNZ6UCa7IMzSRPQME4fQ41v350U5V
+	 4zmRXPhlVMSAzGriYjkVFGsyWN9w/aSg2x8675YYmVSrMU024597gnFJ9gweSVmi87y2Q
+	 hpJe1Kmf5KyCOSSQECYHDe0g3j6uvJK7I/3dSbRK4b8qu9V3uFQRODhLF7jLb4d4m08Wr
+	 MTJvskP+0nBDocPFIZZAuSAdKbwCn8J1m+2Fech2JWKUzc+iEbVCDLmndNKRItzge3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392240;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZoZtJkMv1DmJcRBmwY6XQxUeOt5KbybuSK1gSxMk3Mo=;
-	b=HZkeA4u1Nz/XN1S+PiI9gfoIvR6aVRoBPoj+1kdyVaz9Hk99j+K91lGclz+6YDJXoBwC
-	 eg94zoMCcKB8yyRN30Q/cRpRnGR2j7vIHrRQZNNNVvwYctvOV2kzy3Uo16r6k4vYN5GDb
-	 SUOiTqjSLFtXk9XEsO/9+6cDusvjcdgfgCzJac7YCfdXfClufcdxHC28O+kFrSF91egTw
-	 4GkoOIg8397HaqD+26GFYpqUZ4ysY3LOirqNJNo03gkXT9TazCTd2UJST8SUVyT7wKA7+
-	 7U2Zyyo2VxsJ/ztPfdIAl0I3Fhz7bk9aYClfHo56iLZZ3667AJCN9g3YAEZqoLS78sg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ij0QQjN5YCs2BlNQ4j23VUoXasi7jqcmBH1q3Vm5lIc=;
+	b=mJyb7sniFRnb6X7bVQZEw/4rLiyWdkL/iTqMc+sllli6gvj8FbwV7GCk02pkgx0nGByh
+	 HzIBTeHfy/Ip017nkrsYM/26e6jiqoaUqIh9U9wWmdTxIcJ1w2i6KXzxdX/lSZZ21DGkr
+	 YPWASTSUgjv80Jg+jhro6H1Hjj2Tm+ApwCzxpLsPXHoy6rJZHX1TD/WswWbxCw65b+Z4y
+	 e1wsNf8aoR7oeqgHS5/YCIwbIEd00LoqI6sxOac7BCOUHoivw/A6jjDTGISgH3l0eqx+E
+	 sCskqwQY1TopGr63hHi28yMn5mVXL480vwtcN9XHg1TyQYJSf+SOlLcCa7n9WO0CPqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFXNo6Kg;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvkGIhDt;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1D5606A69D
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1D5606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0807D606A321
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0807D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFXNo6Kg
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8652e4a214bso1226002a34.0
-        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:29:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PvkGIhDt
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso871065a91.3
+        for <devicetree@vger.kernel.org>; Tue, 15 Dec 2026 19:37:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797391762; x=1797996562; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZoZtJkMv1DmJcRBmwY6XQxUeOt5KbybuSK1gSxMk3Mo=;
-        b=iFXNo6Kgo9Ga4v8r03/lLCdkwWajFnhDXvoJhI5MbnK5wfe2GgkuLWclMkHXwv4akG
-         NkegXRQE48/GIZYhFLBaKhZJP6P2curEh3xECY10Hx2JshHliIQfWOSUEJk4WnbawvAC
-         k0K2SQWotOoRdlUKcYXCFQJp/fWmPVODKBokLHlmk2ghTk9dMoXYyPlCStWe5EXy+sJc
-         RxwKCczLUePwDtPh2DddG7wH99L8I0BocAkEzXafivkiqzjAQvrvVGnqZnTCDeSfXBHG
-         LndoveTEuTuUUKwGsxDKInIlxEQWHQ/MAjSh7IYcizfKgCwIuxFGxj8WqDLEvsmsJtao
-         pGFQ==
+        d=gmail.com; s=20260707; t=1797392239; x=1797997039; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ij0QQjN5YCs2BlNQ4j23VUoXasi7jqcmBH1q3Vm5lIc=;
+        b=PvkGIhDtjjS5/ky+ftK3fg+1f1I+lnwqc+OSNnO9URmUZ95zIXeDBYGDkkhE0M8aY1
+         ydXc/burYF9LTMK0MM8X0b++jYTfGxCbN/8WO2YKs4+fReoGH76E9iFtSEhZn+vMR8MP
+         /hjswe9IrlB4LNsUzq+zgZNW1pB6FXuVeEeUqZSIwJr/hek2FM6ad8anE/7Zcfr+zh/I
+         L6aY5BqYnAAEZmXzM8I2A3Kr1TBlYIPBYtx2CvItpr/rAIWNVbmFcs3V7Jc4qZMQnhEo
+         FHUl1GA+ghd/rhNZbv1MhwibETYjLdlOoUV3gmp3/VhwlC9ciGe2GbWd/20GFQ/0RL7E
+         ZiiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391762; x=1797996562;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZoZtJkMv1DmJcRBmwY6XQxUeOt5KbybuSK1gSxMk3Mo=;
-        b=CYQa1k/65oaULQxzn7GkHqHKb4y2kwnLxAFDmySGiZ9pCYLj0aymZjdCzcthA42Azp
-         BUdfnCe9toMldIwzGPx1JkvHqvJCTKNEW1htO1PsE2eFxLNdNR9hPM/rmyqDPrFORTOQ
-         T+/fvFQPpJYIIkinO/swGQpBd+b4t3BABOmXiy0/U3rai7+MNXa3q0Z3h3j1VMVnvl+G
-         aai2RPRcSvj7Dufl3VBgdWNAGwi3o0k8qssNj+MczmBGLn/xr8byPbKZ8JXOd+wqpoBB
-         C//1JIJLAZ+OgeSD3KMGXprowfAVwmCGAwwjLzDpLqwFO9YEwB11m4/GYBcqvqQnHZu+
-         foGw==
-X-Forwarded-Encrypted: i=1; AL+hErE+nktuF6kLV/lhjF53aD1YFcCyYC/nhqUOjRzmxdGqTO85ybarj/RkNO8jmF9jw6oH3ZeEyrKhLnWS@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaGDMeGznH41frmbxEniEa15V3cae6Ed/+tdJL0I5VSjQHRJkD
-	Cx4qZl6WYaU+6296ZzMC6FsfYAWDxNiZFbdPwzYjtEILma+R3Dm8HCer
-X-Gm-Gg: AZFdTZdA9a0V92VqO0Lc7F8kSVEHtltKwsixSXCFgKnOjDqlWi0tapKA0tSHPajcaPH
-	BTcnl9moMDK3mrcyPakZzJcnyAZM/nxCNAgqclzoYNsbctOqX30THL/pSXb1BzVWrD4neXlY2KP
-	jfLMTkLaPsZ5LVPqau2fGs+zx4y0tqvN3GYqrDavAYF8bhTq+F8Klyv5xwYIfrnqbCEj0dJ/Zmi
-	/WZ43g3bBxsuIW283jvQgkxCQM7HIzRRhpR2ArnSxV0ps+CFXAhEclcQPbcBzSrl/LiYNWNFS3r
-	DhyNAD/2NQjyLbVK3XaG6odS05X99322oMlBdf5dIf+kXG62DZSFCcILO1cfsm/bw5Ue/YBE8As
-	TIYGnus3GUGTauXCroMhR29x7LBT4jCvDJFza+I5j2SgCDf1xvJiI1rGbmlqDLbPRtuK2gno1Oe
-	YqVhBDqhIcuBbzsXr44PhlGrMangEn3Eu5JI4KiBBzv6q50JI/RlUbU4mYAEDvsGznLHrY4W2n5
-	g1KGZFzJVPKqb2ur8nElmSa26WbaEkg+AakhIO/YTPv+D6ZrATOpJfYYRhtH833sbyFjUnWLNZr
-	b8/rqW8ZI7PqMhNTstGVn8asTGNJ4iQfJGl0ZL0qZpWL+4uD9bcahr0vAV+y3unxPpIEPLBe1is
-	TH+ZDk2XpUq4s4Bhf6UVQwwGaab7Ni0OUdmF/AaqTHSKf4kBnb3CYtQBXKEuPJAQMfXGkfw5BGt
-	MrNnYBzm38PqiKZqwaVFUaKAGppEQ5EUqx0W4GJwkcdnqvfyg9DGf1RAXROZpALF73TLzfvv54I
-	JA=
-X-Received: by 2002:a05:6830:a8b:b0:866:14ff:2619 with SMTP id 46e09a7af769-8661d618b97mr465283a34.17.1797391761834;
-        Tue, 15 Dec 2026 19:29:21 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e02a5sm4039854a34.23.2026.12.15.19.29.20
+        d=1e100.net; s=20260707; t=1797392239; x=1797997039;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ij0QQjN5YCs2BlNQ4j23VUoXasi7jqcmBH1q3Vm5lIc=;
+        b=GMSdqdAvmG2xZYGhCTorc7e4ArjdUhhwK3ZIJ7uovnCTtDIsxdpj7vZW0QBTe8rLna
+         Wh6rj8sfvhCphQje0UF6q3u+UhlDlHWrx+FB39cA+gE5+cpJbQe3OsRLa32jNvWM0+S9
+         PQAUGJ76fqmwDWnxfDYgQTmhJGAk2UTEsHbKjznL72oUbn6fn+O9ZHudVJPQOTx8D+Lk
+         in8pLyUxbS6/iEoH6GyRTPXXa1uOYiSicHQrWw3cHJL1dDgm8WXXQU53OcoHYr954pVS
+         PrE0BiNPrFsdqiReWnxN5ce9kRutm30rDrb4RAdm753u+fazBqboAH3xhLdoloZm875X
+         2gyg==
+X-Forwarded-Encrypted: i=1; AL+hErE4XBFs3dr1qvRk7umA4jHn56ZtAKwVzmrI4zGFgSNRYoZUmbE414/1FjNvktNu0TQrVpRrIGP2eDnu@vger.kernel.org
+X-Gm-Message-State: AB4q+uH90Rq6DqYXu2/Ja5LsfGuvI41e2eydpcuvrVERNGKv/HWRFtkT
+	9FHNA3CaPiFeoYYW5gEbToXJJ3fu1knowNFwer30uwLuv+ptQtxyC2ZN
+X-Gm-Gg: AZFdTZcrYfIJFuj7crn8afvADZ0Fj7iat0cQdP70zlZ33mwfwIcueSvKV9lz8KYd4up
+	iuOWVs4URbseo9Yfdtc3tPQmuvkbjCtXAnWbRLSKA4ab5XMpz7ZigVeT5j6PnocKoKooVX60qd0
+	lY3uvOuRMGUwd1sbzYbd8xlSQ2/qrq8T9OViQkQzN4sW76yiqwYs3lnvxyH/bh2D0v9sAZKt1cn
+	TJkIWlmmSY+R/KBxsNQvt37rLmiLacn/vmHz4ZSL/hHurrN/W4aufwFYCsIyy1OigG1Qi4yuZQb
+	MN5AsmPv4S4KdrlqKtmNIoqqCcbVDL+nhziLyNNBXkZtY8Yz1Gj2lsy/fRBoXniC2GeV/xtmqCs
+	PHD30HB0wX4H1UdVvTRcyTmw6d4B543YVg1b0wJPJd5wIsjUxEEvYp69Dbf1A48ERRpQydhMOfE
+	UJ9M31sNoyBntQ/yVuRoCs2dm2EpKKiHJvotwAYt+uGGpC6kkcObg9AlSTguWR/yooDXNO5/cUo
+	ltJyAw4apIDTDIYGJzBFOipj1LovMcbXe7c8dzGmv2YRLZ69b65VjMJShBWPvUJuLP/FXJOEM9I
+	ldM8gH/Q9XLbb15z1eCkZ5iqqXx8qoL5UjuCJ0/VeH0TqVLMSsOZO4P+jKIHdjCa6TPq
+X-Received: by 2002:a17:90b:4a4c:b0:3b9:4665:f82d with SMTP id 98e67ed59e1d1-3b94c73a06dmr635089a91.7.1797392239168;
+        Tue, 15 Dec 2026 19:37:19 -0800 (PST)
+Received: from debian.prasanth ([103.183.205.154])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b0a8bsm3671472b3a.39.2026.12.15.19.37.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:29:21 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 20:29:10 -0700
-Subject: [PATCH v14 13/13] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+        Tue, 15 Dec 2026 19:37:18 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
+Date: Wed, 16 Dec 2026 09:06:56 +0530
+Message-ID: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,96 +106,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-h616-uart-fifo-v1-v14-13-5236b215cfdb@gmail.com>
-References: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
-In-Reply-To: <20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Christian Marangi <ansuelsmth@gmail.com>
-Cc: Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+The AST2600 includes an on-chip Cortex-M3 Secondary Service Processor
+(SSP) that can run fault-isolated OpenBMC offload workloads alongside
+the Cortex-A7. This RFC series introduces the Devicetree binding,
+remoteproc driver, and disabled-by-default aspeed-g6.dtsi nodes for
+the SSP.
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+The SWVIC mailbox controller has been split out and submitted
+separately as [PATCH v1 0/2] ("ASPEED AST2600 SWVIC mailbox support"),
+which this series builds on.
 
-Firmware can supply a depth for which a trigger would be zero or too
-large for the table. Keep accepting such ports as before and skip the
-optional trigger controls rather than failing UART registration.
+This series remains RFC because firmware loading and start are still
+gated pending two hardware clarifications from ASPEED:
+1. When stopping or reloading an active SSP via SCUA00 (asserting CM3
+   reset / clearing enable), is a bounded settling delay (such as 1 ms)
+   sufficient to guarantee in-flight SSP DDR transactions have completed
+   or been canceled before Linux overwrites the DDR window, or is there
+   a status bit to poll?
+2. Does the SSP have a separate SCU clock gate that Linux should manage
+   via the clock framework, or is SCUA00 sufficient? (ast2600-clock.h
+   currently exports no SSP-specific clock or reset IDs.)
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+Changes since RFC v1:
+- Split the SWVIC mailbox binding and driver into a separate non-RFC
+  series.
+- Reordered standard properties before aspeed,scu and added a complete
+  example to aspeed,ast2600-ssp.yaml.
+- Cleaned up driver headers, Kconfig wording, and probe validation.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+Validation (Linux 7.4-rc6 base):
+- ARM and ARM64 COMPILE_TEST driver-object builds passed with W=1.
+- aspeed,ast2600-ssp.yaml and its compiled example passed dt_binding_check.
+- scripts/checkpatch.pl --strict reported zero errors.
+- A prior lab build on an ASRock Rack B650D4U (AST2600 A3) verified ELF
+  boot and bidirectional SWVIC doorbells using a cooperative-stop test
+  firmware.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 4937b87683cd..1c953b7520aa 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -737,6 +737,28 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	/* Keep the port usable even if its firmware depth precludes rx_trig_bytes. */
-+	ret = dw8250_setup_rxtrig(p);
-+	if (ret == -EINVAL) {
-+		dev_warn(p->dev, "Skipping RX triggers for FIFO size %u\n", p->fifosize);
-+		return 0;
-+	}
-+
-+	return ret;
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -1017,8 +1039,9 @@ static const struct dw8250_platform_data dw8250_a523_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+AI assistance was used for driver revisions and patch text. Hardware
+tests were run by the submitter.
 
+Prasanth Kumar Padarthi (3):
+  dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+  remoteproc: Add ASPEED AST2600 SSP driver
+  ARM: dts: aspeed-g6: Add SWVIC and SSP nodes
+
+ .../remoteproc/aspeed,ast2600-ssp.yaml        | 114 ++++++++++++++
+ arch/arm/boot/dts/aspeed/aspeed-g6.dtsi       |  29 ++++
+ drivers/remoteproc/Kconfig                    |  14 ++
+ drivers/remoteproc/Makefile                   |   1 +
+ drivers/remoteproc/aspeed_ast2600_ssp.c       | 146 ++++++++++++++++++
+ 5 files changed, 304 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
+ create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
+
+
+base-commit: 4083b4f1d813b8bf9ab46f41b85459b90a0e827d
 -- 
-2.53.0
+2.47.3
 
