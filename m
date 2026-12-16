@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411448;
-	b=sLkodb+WJTO2JAnTwbKdRyczq9v4By0zxIpWoE9qLlD0PNllqY639etGPt9pYutO2XHA
-	 Ihmxe5oqdULGHNBRjRkUgJRJW38Hu+anG2t7wK9Qva5miTCk25Z420Q8zzwWBAd5kffiM
-	 T308VCJFBsp7EqmjRmzIstHrWVkqskomn/PjayINSxNmqzOr6rCVd0PTyQcXjfiFyRZZH
-	 n9EeTGPpgbxBTz6fFfCfXRtnR733ckKhBlHOjVtJYaOX6ANnNGZYBRN2qGw+WNbG1Hd8L
-	 IC2oU/DsU6AqC3uifXtmLDXJ6HKu3MkKisPRBenXuBrFsCyUjljyhiCqbqX8FAFvTag==
+	t=1797411468;
+	b=ER5uueCxd6ytqGHTOqXyBR48mkT4oxFCGZaEaffgwFyb/vyV6t8b+8xBC4Uks2QY1yD/
+	 2CM+R++I3R0RIKvz3M9HMPKx20CzScsdxeRfc0Zy58Doo+pEvCK/wb34WOOWDWvjLV8wx
+	 +XzBqcunUKhG/MFvTPZJvUVtxKoABlxo+jeA+qlfqjxGB370Wwy5lJtPayTpzGyM9PZqP
+	 YubjuiH0d4JVwh/wWRK1wDDl0UmQYMccuoLnRZ2D0tcvGD42GODyX7hqcrBkc0MX9J9Bg
+	 Wii5RUiDGsf1c0V0/+7HZGh3LXyHst0mz81EDiBJwZ7JmR0TDOv362s/bi2PYf/2Nhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411448;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1lfV+JmELjccpCcpS4RjWnjWC6b7s/7t8PVIt2c2CYE=;
-	b=hbEVChWBc5t6z9aQqM1vzJICJz5wU9k2o5yc6s6jUYtOvHFNZnpuJGUWBqI8SQWE0W5J
-	 Uyr1s9oP4/ZIdqvOlMhMATZSZVH+32G/WWcDdImjmKsOswxqeYWielh52vvnXRWgs8grA
-	 TgYPKPtSrw/RG4xFAdcd9V5MZL50H1aUW+sh83PR4HII/hu4jPuV5e//pFBxUbZIjFEK5
-	 MJFUgKSCFZhF5cT4NJ7ERxQk+vsofnM3FOIimLsh/hnLd5VX72wrTKw95Y86Hel+cDLQ+
-	 FWwgUx/mLttqc3SlYqJCDKW3pdSvRji12+Tv9GjuWJWFUHiwpRpdq0l/mC7XHLMYRbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411468;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
+	b=dq+LKN0FYJ1fQcbW1dqWHS04z9wskxV+FQRqhdyFic6Kuop/1a2nzWFQoSkNJUUR7gHv
+	 b2BLsHBo7EUoSV/3Tcd+rB5faJQXYiL0uuWKUZMFML0SuyWJq0tpeKRdWqrprNpcKGRYm
+	 0yFk2IJX5rxhJKwBsli02i83MU02U6/d3u4bxZuqby8d8vjoeWYfvV2mF3ATfJ431GVpq
+	 zOSr1MJ+XN5QKTh1g9as1eMpH2go1jz3zuCnFQhRP+Khwrns35FxKvpFOWmJNiyVMgyiL
+	 blh7EK2C0rswEZMpAkcMjfApO233P76ZsKxU+jAOW9wj/le/CQ6uALqn4yHA/tSYaNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7DrkRH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LF/nIIZ1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206E2606A31F;
-	Wed, 16 Dec 2026 08:57:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60DB606A324
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7DrkRH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EC91F01562;
-	Wed, 16 Dec 2026 08:57:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LF/nIIZ1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9211F01566
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411447;
-	bh=1lfV+JmELjccpCcpS4RjWnjWC6b7s/7t8PVIt2c2CYE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B7DrkRH+yM0wI1gKapvLqYpyB4xyzmRNvVpMAgskHKCubrGG5dCRlRzUPvYGPyyj/
-	 Ff9B3bF/nm3LVuoBq1/28VVXzyWYCtKPyXTwJhJr3ii5UJS2S/PAFMDXIrcAnYcZ9S
-	 fiQ8JsnN03vdYarX1+JukapnvKanQtXscyRuzCymNojmoiFGcj0+hFMJ5fSlaMDhSQ
-	 AWyBFCHP6I9zF8H8yTCkoq/7DZ0ZyWKA0mrTCGPZuDAlRUPKAhrDfnGZ45qKSdlzAn
-	 gXc0UnukzCfVQiQSdBlZ5FQLO//ElakJAC98ahWIMekGzN4DoX7EGgsHF1wmPV53ho
-	 8QyB6vlwG0K0A==
-Date: Wed, 16 Dec 2026 09:57:24 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Gerard Marull-Paretas <gerard@teslabs.com>
-Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com, 
-	andy@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: iio: imu: bosch,bmi160: Allow both
- interrupt pins
-Message-ID: <20261216-fluffy-thundering-puma-d54fd5@quoll>
-References: <20261215123006.81937-1-gerard@teslabs.com>
+	s=k20260515; t=1797411468;
+	bh=xgM3+MxZIvV9K/v9PmhGZyQkSjEFT/E7l0G+zZHPd/s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LF/nIIZ1++5b6zL4bsJyhycpUTNb4g2lmkmbH6svpagEVLkthwdO/3A8Bi0hN0WUr
+	 Zphy+l21FAu9gv1qqnu5oznJzKS43gH+VROj7CZoMhcJBifHwva8ENeAq+gQzXq586
+	 Xmg0sq33qFOKV3jZ217IG4E5GAOgKgOMLGfAu1vESIw2I7IMqIBlNfz9OjIwyfil95
+	 9nI5EENylbWLKAEO+SHjxEauDHmuPNJlw8ObdXc7oaOyGpALPFf91BXsO/eUHBTq6y
+	 jYSKjk5mfJT3V/iVa5NgXVn9LCME0ogUmjJ2J9P/Ml9UohegHfrGVRvOhW2wVxb3u4
+	 mw9meXyJWCoYQ==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so1108107e87.1
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:57:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXTNWIkjuFnns5GEqlpYf8UjAF5MwO1rPKoyGpxfKL7rdB6apq2EJxjL5nx+ohkx/1Ir2jcxIJycDD@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdRQ3OIjIFZK94lCleCaNDCRX3mJQcMN5SUSoN7lR/m+nW5wN/
+	88PWWC6byfCzSM3BmiYgur+JXmHZy3gQIjxIocxOO4t1qDl9SHruR1mcielIYvwuq99Zfu2t39r
+	lfo/gaxCfZWUIrM+AS2pK0nY/gK06ajM=
+X-Received: by 2002:a05:6512:3b1e:b0:5bf:e540:85e6 with SMTP id
+ 2adb3069b0e04-5c54bfd9e76mr627525e87.24.1797411467223; Wed, 16 Dec 2026
+ 00:57:47 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,44 +59,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215123006.81937-1-gerard@teslabs.com>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com> <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261214170603.121255-5-gianfranco.mariotti94@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 09:57:33 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
+X-Gm-Features: Aa3M54rtI4XZSXFhZmycQuFRFuVFXbeoidX0-s0Mh27_5ytvrYb9ac0Cv9sL8Bw
+Message-ID: <CAD++jLkugvNnPN-8QRN5h6nTSrKJjKruXeTG54kafLAVYaGERA@mail.gmail.com>
+Subject: Re: [PATCH v2 4/5] gpio: fxl6408: Add pull-up and pull-down bias configuration
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Francesco Dolcini <francesco@dolcini.it>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 01:30:06PM +0100, Gerard Marull-Paretas wrote:
-> diff --git a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-> index 2cf8a0c7eb4c..a4a724a2bd03 100644
-> --- a/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-> +++ b/Documentation/devicetree/bindings/iio/imu/bosch,bmi160.yaml
-> @@ -26,15 +26,17 @@ properties:
->      maxItems: 1
->  
->    interrupts:
-> -    maxItems: 1
-> +    minItems: 1
-> +    maxItems: 2
->  
->    interrupt-names:
-> -    enum:
-> -      - INT1
-> -      - INT2
-> -    description: |
-> -      set to "INT1" if INT1 pin should be used as interrupt input, set
-> -      to "INT2" if INT2 pin should be used instead
-> +    description: Specify which interrupt pins are in use.
-> +    items:
-> +      enum:
-> +        - INT1
-> +        - INT2
-> +    minItems: 1
-> +    maxItems: 2
+Hi Gianfranco,
 
-Beside Conor's comment, also:
-minItems: 1
-items:
- - enum: []
- - const: INT2
+thanks for your patch!
 
- Best regards,
- Krzysztof
+On Mon, Dec 14, 2026 at 6:06=E2=80=AFPM Gianfranco Mariotti
+<gianfranco.mariotti94@gmail.com> wrote:
 
+> The FXL6408 and PI4IOE5V6408 GPIO expanders provide per-pin programmable
+> pull-up / pull-down resistor selection (register 0x0d) and enable
+> control (register 0x0b).
+>
+> Expose both registers in the regmap access tables and wire up the
+> gpio-regmap .set_config callback to support PIN_CONFIG_BIAS_DISABLE,
+> PIN_CONFIG_BIAS_PULL_UP, and PIN_CONFIG_BIAS_PULL_DOWN.
+>
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+(...)
+
+> @@ -51,6 +59,8 @@ static const struct regmap_range rd_range[] =3D {
+>         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+>         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+>         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
+> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
+> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+>         { FXL6408_REG_INPUT_STATUS, FXL6408_REG_INPUT_STATUS },
+>  };
+>
+> @@ -59,6 +69,8 @@ static const struct regmap_range wr_range[] =3D {
+>         { FXL6408_REG_IO_DIR, FXL6408_REG_IO_DIR },
+>         { FXL6408_REG_OUTPUT, FXL6408_REG_OUTPUT },
+>         { FXL6408_REG_OUTPUT_HIGH_Z, FXL6408_REG_OUTPUT_HIGH_Z },
+> +       { FXL6408_REG_PULL_ENABLE, FXL6408_REG_PULL_ENABLE },
+> +       { FXL6408_REG_PULL_UP, FXL6408_REG_PULL_UP },
+>  };
+
+But you clearly also have HIGH_Z also known as
+PIN_CONFIG_BIAS_HIGH_IMPEDANCE.
+
+> +static int fxl6408_gpio_set_config(struct gpio_regmap *gpio,
+> +                                  struct gpio_chip *chip,
+> +                                  unsigned int offset, unsigned long con=
+fig)
+> +{
+> +       struct regmap *regmap =3D gpio_regmap_get_drvdata(gpio);
+> +       unsigned int mask =3D BIT(offset);
+> +       unsigned int enable =3D 0, pullup =3D 0;
+> +       int ret;
+> +
+> +       switch (pinconf_to_config_param(config)) {
+> +       case PIN_CONFIG_BIAS_DISABLE:
+> +               break;
+> +       case PIN_CONFIG_BIAS_PULL_UP:
+> +               enable =3D mask;
+> +               pullup =3D mask;
+> +               break;
+> +       case PIN_CONFIG_BIAS_PULL_DOWN:
+> +               enable =3D mask;
+> +               break;
+
+So what about
+case PIN_CONFIG_BIAS_HIGH_IMPEDANCE:
+
+and
+case PIN_CONFIG_BIAS_DISABLE:
+for disabling the same.
+
+while you're at it?
+
+Rename the patch subject to something about implementing
+line config.
+
+Yours,
+Linus Walleij
