@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409316;
-	b=tdLMiJj3FnD1A8svDofRhLpAYnZLGIGGtYe0HJ/WBtkQiyxNqlezRxk4QZlTcyzrkfFj
-	 Mavqgt9KBHL79NHV7e2f5kVtYjXPv0JOXPNlH8ls3o79PFvczl+DLPIsZr5ExJiBdZNRP
-	 fRpg2A7YStFWmeFuEbP8sYixhsXQQHVJ5x+k0o+vRio7wRxcPuDmJ4QBu4K/q78gJ7QUH
-	 879KmwQFcsmtSZxtKACvv/AS8IfoOtyINZAASjCM0cVCpw62vOzheH5RSBMbXS/EXO3+M
-	 3fSCncm/Hp38BPs7AHggUuMvyomcz/YVFwTPX0DC9JlHwbWoy4hE3HVeg/sK8Lx4tAg==
+	t=1797409364;
+	b=APy+wTe6QGnHeixn532j0jaobPUKFv8PqdSi0CtS7eM3tcrEQaVip92bcAk/ba2hgjGE
+	 jE9ergLRSCH2AgEJa80rdkKcFuwMSC9/E793USHCAVr+OWSUwcRw8Mq8zt8KVaUJvnH1u
+	 CDPcxHE+OKQnCIE0fx+0GhWYeD2b6E/OwLzl319RuPZQ00w7tG7NkSpwRvs8S3m9CoXWn
+	 8EHGu0Cs8j6mJrdRgDJE1HVWu7Jh1dGehqRVHgOTClrg7VXFMTvO4lZ5NRl3mrAKJi4NT
+	 DiKCYNnuZKG+edGRyFxaRmfSgycuu/C6caT7SWWkmLP2juERzryyZmns4iEBzhxPZHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409364;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yxLWA3MwIDvbuZG+Cj2TJpSuhTx+f2jb7KvMYmR7N0w=;
-	b=1Ga235TTsla1dNxSw69J3IrG2CIgYYQx4DjOQz7xYEOA3uKa9YY4OfiH9LnMNyY3mcna
-	 2DlMBYTQz8r1NyIkrJUQDq4YjGqkkO2XZIeTn+urGomDiKqJi6ZwVSrhFiNO7LkPtNu+h
-	 z9vjGlLeQua9flU5rHTNLvNlizm3P64iqRGaqld+nThTYKmCcdYBs424OSTtjscxV2WNT
-	 vnr6GRDT++7vkVe+WptvvaB5eJWY2emAHOz4vWjSu2uwbqDuVBYu1WgvgADGv/lOcLUQu
-	 h/x6uJt5s6esQ+xhf8q8wx9/JRR4JjCHk5KczsJKJBlAkTRQE+WzcFdEPaJT+3m8gnA==
+	bh=qBhIDpH7uVMQYG9/4ho9rNb01f9DP9Iv81E2NyTAsTA=;
+	b=UmEhhggAZDZUTUeP6oqzH7UDtiIAVzeLGlQYS5WZvnRr+PIHAM88yjRB4hw5cLS7Xr+C
+	 BIsSRNDWobOnliUlapBIMtP7l9DwMrrLpD5aaV8GkGtuWFPTOFiDoMSTmZFfMNdBHAjYC
+	 UCcStfc744afRhCY6tY1NFHIiInpAK1iJmhc2SPQ4blj/ZIS9i2Wb/4i4P6hW4000BB+m
+	 JQ59BSaTGfq6IhrKj7B5+vxZBxCqrdvtVcMnpghV8MDpBohmwLhBd6rNy31bFknSqk1UL
+	 7fEfi2g7x9AgUSmNiy41YyybSPFVlECOlFSM/yUoa2fDi7l7mIV3YRGm9jEn75Gte3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCTXGKrg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADhk7Vic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4962606A31F;
-	Wed, 16 Dec 2026 08:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B663606A31F;
+	Wed, 16 Dec 2026 08:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCTXGKrg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7A71F01565;
-	Wed, 16 Dec 2026 08:21:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADhk7Vic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017D51F00936;
+	Wed, 16 Dec 2026 08:22:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409316;
-	bh=yxLWA3MwIDvbuZG+Cj2TJpSuhTx+f2jb7KvMYmR7N0w=;
+	s=k20260515; t=1797409363;
+	bh=qBhIDpH7uVMQYG9/4ho9rNb01f9DP9Iv81E2NyTAsTA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XCTXGKrgpaF01iKcDbJFhKqsWsM1JNJglXbPK0b17t0ojWPPbqDxyUjfoLELb7cQp
-	 4gqXuv/Js6NuIoscLsNLWJr56Lnnbb3Dkbnddd3DmcbT5FNl+2i5tGWux444LAF2qz
-	 6ZT+U3MgK4WNMEojRoDpkqSo2ewFI6oIb6l5l7GZM3GBPZaCExG5hsih/olOyzF4oL
-	 f7WKfuBpDLJLaPfo9HN82nrv/IpXLBdFsYrNy84dCLnZL0feNG/RV1+jaRYqxe+Bl1
-	 B0siGIZze/iPdQ0A6qGVz9cRu8inIlzpapNK27EmVvDx73IuXvOUY1VjEDP1naBL0R
-	 2g6WYYg5sCA3w==
-Message-ID: <sashiko-outbox-272484@kernel.org>
+	b=ADhk7Vic4yRqxlz5F/8SlXJaPYXK2AskdHMm7KeTFVrvcqSPdG8+NYfTb2cgLS0Ze
+	 ltZTCHKrzaSQ4Hv9RNwl5J/LRrF0P44A4LwJwGjafG+K4sr4xNprBzSTe8NO2woQ9o
+	 Kyk4w+P81oehnByMeXyWkjd35Cy7y1PFWWTMN+NFCApkSYk5/EkcRgxNCZ40AkG8I3
+	 PuFweohjt9ep6q1+eZOoe5uiPCxa6vxRz1ulmhRgtcosnO6c0tVtGO2s1ABrjSZBT/
+	 rRjlLd5MzYVEo0DUoIZxK4Sg9gVSqcsYmJJwqHHZrE+qJC0QOy6vWRv3wI5tXtWuUy
+	 VHT53T73FdIWg==
+Message-ID: <sashiko-outbox-272485@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 11/25] ASoC: qcom: audioreach: run VI module in
- calibration mode with per-speaker events
+Subject: Re: [PATCH v8 3/6] dt-bindings: backlight: add VIEWE 7KF82 I2C
+ backlight
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Kandagatla" <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216080323.19893-12-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261216080323.19893-12-srinivas.kandagatla@oss.qualcomm.com>
+To: Hefei <3066883572@qq.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
+In-Reply-To: <tencent_8E2CC2AF27DF5F1AD4EB719B0F6CABE4EF07@qq.com>
+References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
+ <tencent_8E2CC2AF27DF5F1AD4EB719B0F6CABE4EF07@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,57 +61,44 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:21:55 +0000
+Date: Wed, 16 Dec 2026 08:22:41 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ASoC: qcom: un-ratelimited dev_err() in
-  q6apm_vi_calibration_event()
+- [Low] MAINTAINERS: VIEWE I2C BACKLIGHT DRIVER entry out of
+  alphabetical order
 --
 
-commit 98cdbf734d56f1ea4300b53a10051a850fc7c5ee
-Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+commit eab7d7696145ec7718fbb60fcc80a2635965fa4f
+Author: Hefei <3066883572@qq.com>
 
-ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker =
-events
+dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
 
-This commit configures the speaker protection and VI modules for
-calibration mode with up to four speakers, registers for
-EVENT_ID_VI_PER_SPKR_CALIBRATION events, and dispatches them from
-q6apm's graph callback.
+This commit adds the Device Tree binding schema for the VIEWE 7KF82 I2C
+panel backlight and adds a MAINTAINERS entry for it.
 
-> diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-> index 968fb7898aa46..c410e2f6e6a3f 100644
-> --- a/sound/soc/qcom/qdsp6/q6apm.c
-> +++ b/sound/soc/qcom/qdsp6/q6apm.c
-> @@ -562,6 +562,29 @@ int q6apm_get_hw_pointer(struct q6apm_graph *graph, =
-int dir)
->  }
->  EXPORT_SYMBOL_GPL(q6apm_get_hw_pointer);
+[ ... ]
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 335f80bd4d2b2..56135e174eaf7 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -29587,6 +29587,12 @@ W:	https://linuxtv.org
+>  T:	git git://linuxtv.org/media.git
+>  F:	drivers/media/test-drivers/vimc/*
 > =20
-> +static void q6apm_vi_calibration_event(struct device *dev,
-> +				       const struct apm_module_event *event,
-> +				       int payload_size)
-> +{
-> +	const struct event_id_vi_per_spkr_calibration *cali;
-> +	u32 num_ch;
-> +
-> +	if (payload_size < 0 || payload_size < (int)(sizeof(*event) + sizeof(*c=
-ali))) {
-> +		dev_err(dev, "VI calibration event truncated (%d bytes)\n",
-> +			payload_size);
-> +		return;
-> +	}
+> +VIEWE I2C BACKLIGHT DRIVER
+> +M:	Hefei <3066883572@qq.com>
+> +L:	dri-devel@lists.freedesktop.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backligh=
+t.yaml
 
 [Severity: Low]
-Should this use dev_err_ratelimited() instead of dev_err()?
-
-EVENT_ID_VI_PER_SPKR_CALIBRATION is raised every audio frame in calibration
-mode, and graph_callback() handles it synchronously on the single-threaded
-qcom_apr_rx workqueue.  If mismatched or faulty DSP firmware sends short
-event payloads, an un-ratelimited dev_err() can flood the console and stall
-qcom_apr_rx, delaying other ADSP callbacks and PCM completions.
+Should this entry be placed between "VIDTV VIRTUAL DIGITAL TV DRIVER" and
+"VIMC VIRTUAL MEDIA CONTROLLER DRIVER" to keep MAINTAINERS in alphabetical
+order?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216080323.1989=
-3-1-srinivas.kandagatla@oss.qualcomm.com?part=3D11
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9D9FD0E629E=
+BB713B56F5CE163C12AFFDB05@qq.com?part=3D3
