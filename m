@@ -1,129 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408241;
-	b=UQ6MoQ3XvlKiWGWcprHG1jAPWKz9cyv63u11vm0Cjv8VPsVwlGTfd7l9AuDDcAlSHUxH
-	 WAVyPyhEzAv+vEUAuKY6tCgjrx5mE+y+4pfZu+kwx5aZ/NuUHjewSwwjGia8AlHo2kY4R
-	 ZvSQ/d4LS3GY7lmIvFPUdd9ePPUcoh21hEgfUU9enU9cvwjINufkwbVXfmkWXN4+CgkmW
-	 wPH5cEJct85ioXwyz4p8EZqq4MxFMzBRx4F+1aTan15xcrTaIqjeBPH8YuZT2r5GFAp8t
-	 pVmq9xpMS3/0I2tpSS297Pq8KlFpttae0/S5BVVqpCm0ARJLg4TpdaRnEP9mDBoQ5jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408241;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3yq9Qf4eu+Q+yDVJa11aQb+weCL6S4s16RGynoEyY74=;
-	b=atYY0BZ5vlz5p5gwPLadd9JY/eOk1pWN8OT9yGav9kbob9UKKe5NrgCd0sdyuwA+nf9q
-	 58qOfAZikw9Ko3Avm3XAypQsyE+ZpLNLFQe9B4ywZvU5DYwtBFfrmfYJlGDkL92XKlfig
-	 SVfoWsVHscQ32c5VBRPn26LbDB+YarBSncZpFV2kJ7lMsEyPi/L3Ui51y19bPQDBiOggE
-	 2BU3VMhsnmG+jEPj0B4zCan7jd//lsUPqsAm1ZdXsY0Lan+LceRMQtB3U0ahh6H1dr+F9
-	 cLiq3oHrlFdhq9vwGkpRxIMNqETLQmeETOBdAwq3V7Al54PMARqzlM25Fs0kgxpwnKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Iy0sHs8j;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="T032//JC";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797408242;
+	b=DZ4a2NL+/oU7LlrHsKXMuDf0sTu0P9cbKQzBKPk2cAG2uqHrp9gyQld5uPiJa4tnSxGo
+	 T4rE8J37/D6RbAc/9ZxKSS15WCgptS6ln5FVRvKbkPkwT3lTfX6+gT+XtgelFUG8yno1+
+	 TWnOwJWdTfC+Ay9PibPB9gebC5SqZHn/hKohA6gzfBtktSNRZj35Y2ydb04wfUgUSb9MG
+	 xMZ6KCIOnjUeUCAsutYxOFd//aFOYR4En0EzQrx9VoY6r4fqk9RfG4bNx1RY/G0MZcHCi
+	 a9jgNxyOdDJ0M1wdpjKjS3vgaKNunskc6lYOY1sHUzAl/nlnFWjh+fI/KdCSAIxIO6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408242;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d660gw6BUjXZib0iRQ/E7dv45lkCIBs1RO61TW5bTUs=;
+	b=FrUwqx1u8twlYYmBYQFsKODV+3+DVIPdYsIo28pa03Rwizhi05pCOD/2OEFcY+9WMNOV
+	 8Nb2dDCV6nbWpZA0WLNOhJIBspp8rUHJlqPFmNy92IPy1XXsyQxLzS98aKQZ6RGLtnvgb
+	 w+vf1PLA/P4Txo0uO8eC5BuA3EtVIPEyQ7zCf7d6DIgrq2cNfIQPPPwMGfJrzHb1NrVG4
+	 UWcUfs5ZoFFEX1jl41sTAGL2w2pceoWcW8k95htrF5dfE7h/T/faPfSKhfahsK75gC9L4
+	 7VyuV2AsUbkNyDI6OYnUkRXihi9avjO5UbHSIigyAU8Ib5ZuhcCOwYrf1Q1wwWuXe9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BvFCtmYW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD6D606A324
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD6D606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23A3606A333;
+	Wed, 16 Dec 2026 08:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23A3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Iy0sHs8j;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T032//JC
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7fZtD2939868
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:04:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=3yq9Qf4eu+Q
-	+yDVJa11aQb+weCL6S4s16RGynoEyY74=; b=Iy0sHs8jeD105ZXdjo69GhhbyCq
-	XUhkw7ckOo31wJxy1H9NzwK0HPulrSVm2NycPhXzB6h7kOlzmbQkLUKEuYbkb98m
-	InL/fjfQjNs/3DI0TyLMouUwQP+9RiHbb7mQnnf01hcGe01ZnNHTUDqqAfXCQ4iz
-	G+xtBVUZyqEPQgzQ9ei8Lx6qT5DM7pcqPwy3OiV+tWRz82Ti40jpgXusBML8Uf5l
-	yI0kjFggHe0wyXiHH7kdhjjoXTnrvRz1x928LZ+s4vDwJ0PlQ+OiIQ++gGezW21l
-	UqtAQcZwa3ehO56ILqAgjROruThj+27VxybnuRuNGg3aPA7VTJuTApTcTkw==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f2qxw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 08:03:59 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d2ef6a9f18so1228272137.2
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 00:03:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408239; x=1798013039; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3yq9Qf4eu+Q+yDVJa11aQb+weCL6S4s16RGynoEyY74=;
-        b=T032//JCx/9AvJ0hnSez9D0EM31hCJqH8+GxYAg/LtqIeTvHuZVy3FfVfQ/UI6BUSz
-         nfhEb2sRq9igkoXqWRaVeCm0lzYBAN/z4Si0YBwKMb3D02/n4DTmj4RapHUZYvd5uY5q
-         myPfVcANxBuvNdI7ZTdDsy3pLF41Fvak9tuhBF/JGjqKFeBVh1x4FEAzV6Cvhy31rnLB
-         m/6RqEqnZp+NQkhJl8gZA67gzMWUm4efqwzCd80gPQ3kf0UW4o/GUeQvs4FuE68Q13Jo
-         uD0tnTuOVJgpn2qMq+GdQZd9nBbAJhMYUMgfZHbQlythY834HomZXsYvbouYSpyPfoNk
-         za+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408239; x=1798013039;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3yq9Qf4eu+Q+yDVJa11aQb+weCL6S4s16RGynoEyY74=;
-        b=T7Swhufrgr0zzVnD0xfVweL2RkOaUfjBwPxewYBhP93zXOFpfkZ0vPY+kyak2JnvQ3
-         yvgF994DsZgL9+3Kzr9nxCV7q0VWEEGxOMZAPJSauOXJ803FprOI1eunf4DyyFgYGUwL
-         C//XpuNuV1L8+Z9mQFxfc2HxxSY4Sg1SlZcyzT5LCl57mBc5nr500tg25/c9iSntsFpl
-         ZCjU9Ou2ZgJ3oOEFzymelU0ujskN+xy8KTksZRjTh9gNnBUfMMCoHfoAfJ4o/XGLp6Pn
-         l7EnpIeJsFAPTa5RNDe9IJ3F2kj2h9idYPB+jBRsxKFYA7GILotYmOzzu+qbjfCIybmL
-         Jp3Q==
-X-Forwarded-Encrypted: i=1; AL+hErG6WTz80CdiVETB/UjDFIBifnBWAEGhGbIKByC7cHAnQG9rQb+2r03EfmKOANaC4jP3B48LfZMmwVVF@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHDBZ4JDvY4mT0v/tmBbCSNl+dPPTiWxvt/d/0uRFjZp2NNGZ/
-	Ul9Fb8Oc2brRxRKGE0+SvaUhnTQMoLtXjq/nw/iu3ijX5aAib5YdPTef404uEpSrUe40bMj4JnD
-	r5BUwdhO+LmUum02+OCIGbjqHfBdGTPSqJkeqItSt5sZKaqVVzBkKnJigpIkpyKuA
-X-Gm-Gg: AZFdTZdQEmeMURKcxCM6z2klXZsX6B8m+c5SQlbHIMxfCzTmKFBZ9Eb5wPLldBXLgX1
-	DX0Euj73X9AR1IVAiEWC1dftOfuPcly476qIIxNJlK0vHeby8rlR/JYXXM3/4okhcSUtTtOEkXw
-	qjyiMac01ss/e9emil0v3M8w0htduHEza70ti7EsHYbovgt0ayjA5vyQG55NwaPdtjJJYc+N0yq
-	R9B570ofN2uM0UxGSqy0fRFrDTCcxOA8t0gQYZqK1Njt8rucqzWLrzhrtFZ2+F+ybjIILQpTJWS
-	8BIKB/5Usntg8LGG6dgOV3FDudmdTpH13GjdN/8X9LIfAFb1fdqa+fPorQ8DMvpPJ2EhOAxQCz1
-	QWgATKsmTzRH2HVYb78F0Kpq+iuQVsAnmqILJ2Sy12nMEZkJcsrhIlnt57MCk+kgBcWt05mbhQI
-	I=
-X-Received: by 2002:a05:6102:c16:b0:7db:b79a:47db with SMTP id ada2fe7eead31-7dbd019fa0fmr1223710137.10.1797408238619;
-        Wed, 16 Dec 2026 00:03:58 -0800 (PST)
-X-Received: by 2002:a05:6102:c16:b0:7db:b79a:47db with SMTP id ada2fe7eead31-7dbd019fa0fmr1223702137.10.1797408238196;
-        Wed, 16 Dec 2026 00:03:58 -0800 (PST)
-Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:03:57 -0800 (PST)
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan <skhan@linuxfoundation.org>, William <william@mantly.vip>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: [PATCH v6 10/25] ASoC: qcom: audioreach: add control link support to graphs
-Date: Wed, 16 Dec 2026 08:03:08 +0000
-Message-ID: <20261216080323.19893-11-srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BvFCtmYW
+Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:a90e:9b50:4a3b:3407])
+	(Authenticated sender: fdi@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id F2072205A5E;
+	Wed, 16 Dec 2026 09:03:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797408238;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d660gw6BUjXZib0iRQ/E7dv45lkCIBs1RO61TW5bTUs=;
+	b=BvFCtmYWIV9GEoSwP84cw/otOUVP0repsowG1yd7Mxar1cLBfZSgQaJfY+DHsUY6nWKB5s
+	/WwAzl9JVVJfTVFkuGMXk89fKV3epjmxnHR2JxdQiE6tFbOy1/sc58hMF5pFX924dIf5dB
+	A5U8xEQ53aSjZ/2FyfMjEvYXtNoDwdMhkztcehEutJek8rECk31nOEgfckxlWKjsXDui8B
+	y4Fbs1K4jnjavDjaqOlqja/rhJEGDeE/WuP5ubT8WTgR4Pf+6iDSwVtUj5D1qgHJ0CQf5X
+	QrEH30Vcl+GPFMeJXXp6ZNvWfwUDZMVkUyqBkfdidDBZ1AfrkNlyQYrAKs49+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797408238;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d660gw6BUjXZib0iRQ/E7dv45lkCIBs1RO61TW5bTUs=;
+	b=BL0KCVd5AKIApw8lNmqGOIQKVbTGiFisDDOy0Yexmy5dEdh0/SdLBFLTFsxNtOPHxPbFo7
+	X81daV42ZwojIt8etCoKDaY/06nilwcwUZzSWaCuvLVLqp0xhLpRmEX5F+Tds3KGC0osHj
+	ZierG/JTGQ1MIUHu43l2ZgruX14x4lW80gi3DNV51SWGON2Mxr8FyR8eG3bm5x+kP/yVi6
+	a3WE1evMo6gmHzbO9GYT1LrsEdxD06R4uo55QdLZF15QN3aVr5DeyRUK2azGiFyyK1qGLB
+	3VoSxBctR5lPLMBDQDmKbvReMdsT2y5/+d5vSVNU0tCBRdl1+8xTua2G96TpFw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797408238; a=rsa-sha256;
+	cv=none;
+	b=H4Pk1FA/QFGH/rg2RbKgmBRGBuiN5rN/tpVoTazlNCsT2C+t9oytMpcQJvQV9zI4BDtyM4
+	6dgZ//97ReOsMAvTNvOXL6fG9+FyYp05mRSqVYPn2/HwvI2BzsGKdhqYmk4L5rT+F23cvO
+	cegYWCNxlWEP1Rp63u8g3LY8hCZ42kek8//WStMS1bnlivjPBfW0ZemYqEN2ACVkMFl3zk
+	LJaBBmtNlS/zbiLvBsUFK7K4h9mIoRIzEhtzZzlyQotfmJ838g9EeU0gnAZuoz7nB8rLvu
+	nKfXUBXhGovNTtphnj5xn+OhWVPtf5ExEfl2ZN0RIHcF+L04Mi/79jbgmgHYfw==
+From: Freimut Diener <f.diener@pengutronix.de>
+To: Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@linux.intel.com>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
+In-Reply-To: <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+ <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+Date: Wed, 16 Dec 2026 09:03:57 +0100
+Message-ID: <87a4m5tzwy.fsf@pengutronix.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -133,514 +96,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: Va2_a8ax7QB985v5RlXWKBokkfOXNCUq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX+wDGzzst25d4
- BsrTdoDmpkQlqC3W6Pquo7EbseR6d3x6pieFU/4NFJ+bons82CF7TPmdgDyMvn0MMOOhc4yzXZl
- HCoSFpHhb8u57UCbM8OVLDS9ZNa9IPlDU2d7rfmZ2snVYXwASdVbRJrtaCA4ctqJgHgW+996JDD
- QTx/kcMVxEnah9xtwh8XhTC2JYasZx92ySOO7RWKaf1MrVsRy1pT0QbzTMrulXPDgZmhMM/S1q2
- GyZsbM3ahi5qf78mrVtpKe2rMszyCdruCiWjzjgOXKsxHpRRyqxOIJKCvy6OFjOOFvEMUxJ+xDU
- sU4YhTC4lao9BC8zgKmk8P/S9wfquIQWueIx74OUIwOtcEzGkwtNipjfdiTmJ1ksBZdlOrRGKw/
- LIm1nkepW86FM9lPYDXELmhHsPgJJI3UxfCxGpv/33aZdpsTEtLNM2K96kfWh2YsfzY9G35AwXF
- gHXyNVWU7P0hMO9rcYQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX1VUsBUPeCuGF
- 4XRbpknFr0krwQaosYY2YewJsjuq3qjtyFbal7TiwQaZlHh7ymN8G/RQwB2tmHYMdmDgA2u0bsi
- y3a88xB7syyT9jNn6CJ5zTGmdfmVCPw=
-X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b2245ef cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=8-O9kgZlvKaYWh8tphcA:9 a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-GUID: Va2_a8ax7QB985v5RlXWKBokkfOXNCUq
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The speaker protection modules exchange calibration state over a
-control link, which the topology describes but the driver never sends
-to the DSP.
+On Di, Dez 15, 2026 at 12:47:43 +0100, Heiko St=C3=BCbner wrote:
+> Am Dienstag, 15. Dezember 2026, 12:23:12 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Chen-Yu Tsai:
+>> On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengutr=
+onix.de> wrote:
+>> >
+>> > Remove the DMA properties inherited from the SoC device tree
+>> > to avoid unnecessary DMA setup for the designated serial console.
+>> >
+>> > UART2 is routed to the debug UART pins on the GPIO header of
+>> > these boards and selected as the serial console via the
+>> > stdout-path property in the chosen node.
+>> >
+>> > The 8250 driver deliberately disables DMA for kernel console
+>> > ports, resulting in the following warning during boot on the
+>> > ROCK 5T:
+>> >
+>> >   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+>>=20
+>> You are pushing the operating system's decision into the device tree.
+>> Doesn't seem right.
+>
+> Yeah, the description is about a kernel-issue that is not hardware
+> related.
 
-Parse the control link tokens into a per-subgraph list and add them to
-GRAPH_OPEN. Both subgraphs of a link usually declare it and the DSP
-rejects a duplicate, so send each pair once.
+Thanks for the feedback.
 
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
----
- include/uapi/sound/snd_ar_tokens.h |  11 +++
- sound/soc/qcom/qdsp6/audioreach.c  |  98 +++++++++++++++++++-
- sound/soc/qcom/qdsp6/audioreach.h  |  18 ++++
- sound/soc/qcom/qdsp6/q6apm.c       |   1 +
- sound/soc/qcom/qdsp6/q6apm.h       |   1 +
- sound/soc/qcom/qdsp6/topology.c    | 143 +++++++++++++++++++++++++++++
- 6 files changed, 267 insertions(+), 5 deletions(-)
+If serial8250_do_startup() is the appropriate place to decide against
+using DMA for console ports, this seems to be expected driver behaviour
+and not an indication of a problem or misconfiguration.
 
-diff --git a/include/uapi/sound/snd_ar_tokens.h b/include/uapi/sound/snd_ar_tokens.h
-index cf8ab6b85e34..7ab8e11ca5c2 100644
---- a/include/uapi/sound/snd_ar_tokens.h
-+++ b/include/uapi/sound/snd_ar_tokens.h
-@@ -234,6 +234,17 @@ enum ar_event_types {
- #define AR_TKN_U32_SUB_GRAPH_DIRECTION		4
- #define AR_TKN_U32_SUB_GRAPH_SCENARIO_ID	5
- 
-+/* Control Link Tokens */
-+#define AR_TKN_U32_CONTROL_LINK_IID		50
-+#define AR_TKN_U32_CONTROL_LINK_PEER1_MOD_IID	51
-+#define AR_TKN_U32_CONTROL_LINK_PEER1_MOD_PORT_ID	52
-+#define AR_TKN_U32_CONTROL_LINK_PEER2_MOD_IID	53
-+#define AR_TKN_U32_CONTROL_LINK_PEER2_MOD_PORT_ID	54
-+#define AR_TKN_U32_CONTROL_LINK_INTENT0		55
-+#define AR_TKN_U32_CONTROL_LINK_INTENT1		56
-+#define AR_TKN_U32_CONTROL_LINK_INTENT2		57
-+#define AR_TKN_U32_CONTROL_LINK_INTENT3		58
-+
- /* Container Tokens */
- #define AR_TKN_U32_CONTAINER_INSTANCE_ID	100
- #define AR_TKN_U32_CONTAINER_CAPABILITY_ID	101
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index d439e2ba3ae0..6f3a62fb379f 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -109,6 +109,26 @@ struct apm_mod_conn_list_params {
- 
- #define APM_MOD_CONN_PSIZE(p, n) ALIGN(struct_size(p, conn_obj, n), 8)
- 
-+/* Control Links */
-+struct apm_control_link_obj {
-+	u32 peer1_mod_inst_id;
-+	u32 peer1_mod_port_id;
-+	u32 peer2_mod_inst_id;
-+	u32 peer2_mod_port_id;
-+	u32 num_props;
-+	struct apm_prop_data intent_data;
-+	u32 num_intents;
-+	u32 intent_id_list[MAX_INTENTS];
-+} __packed;
-+
-+struct apm_mod_control_links_params {
-+	struct apm_module_param_data param_data;
-+	u32 num_ctrl_link_cfg;
-+	struct apm_control_link_obj link_obj[];
-+} __packed;
-+
-+#define APM_MOD_CTRL_LINK_PSIZE(p, n) ALIGN(struct_size(p, link_obj, n), 8)
-+
- struct apm_graph_open_params {
- 	struct apm_cmd_header *cmd_header;
- 	struct apm_sub_graph_params *sg_data;
-@@ -116,6 +136,7 @@ struct apm_graph_open_params {
- 	struct apm_module_list_params *mod_list_data;
- 	struct apm_prop_list_params *mod_prop_data;
- 	struct apm_mod_conn_list_params *mod_conn_list_data;
-+	struct apm_mod_control_links_params *mod_control_links_data;
- } __packed;
- 
- struct apm_pcm_module_media_fmt_cmd {
-@@ -394,24 +415,26 @@ static void audioreach_populate_graph(struct q6apm *apm,
- 				      const struct list_head *sg_list,
- 				      int num_sub_graphs)
- {
-+	struct apm_mod_control_links_params *cl_data = open->mod_control_links_data;
- 	struct apm_mod_conn_list_params *mc_data = open->mod_conn_list_data;
- 	struct apm_module_list_params *ml_data = open->mod_list_data;
- 	struct apm_prop_list_params *mp_data = open->mod_prop_data;
- 	struct apm_container_params *c_data = open->cont_data;
- 	struct apm_sub_graph_params *sg_data = open->sg_data;
--	int ncontainer = 0, nmodule = 0, nconn = 0;
-+	int ncontainer = 0, nmodule = 0, nconn = 0, nlink = 0;
- 	struct apm_mod_prop_obj *module_prop_obj;
- 	struct audioreach_container *container;
-+	struct audioreach_control_link *clink;
-+	struct apm_control_link_obj *clink_obj;
- 	struct apm_module_conn_obj *conn_obj;
- 	struct audioreach_module *module;
- 	struct audioreach_sub_graph *sg;
- 	struct apm_container_obj *cobj;
- 	struct apm_mod_list_obj *mlobj;
--	int i = 0;
-+	int i = 0, j;
- 
- 	mlobj = &ml_data->mod_list_obj[0];
- 
--
- 	if (info->dst_mod_inst_id && info->src_mod_inst_id) {
- 		conn_obj = &mc_data->conn_obj[nconn];
- 		conn_obj->src_mod_inst_id = info->src_mod_inst_id;
-@@ -426,6 +449,55 @@ static void audioreach_populate_graph(struct q6apm *apm,
- 
- 		apm_populate_sub_graph_config(sg_cfg, sg);
- 
-+		list_for_each_entry(clink, &sg->control_link_list, node) {
-+			bool dup = false;
-+			int k;
-+
-+			/* Both subgraphs usually declare the link, send it once */
-+			for (k = 0; k < nlink; k++) {
-+				struct apm_control_link_obj *o = &cl_data->link_obj[k];
-+
-+				if ((o->peer1_mod_inst_id == clink->peer1_mod_inst_id &&
-+				     o->peer1_mod_port_id == clink->peer1_mod_port_id &&
-+				     o->peer2_mod_inst_id == clink->peer2_mod_inst_id &&
-+				     o->peer2_mod_port_id == clink->peer2_mod_port_id) ||
-+				    (o->peer1_mod_inst_id == clink->peer2_mod_inst_id &&
-+				     o->peer1_mod_port_id == clink->peer2_mod_port_id &&
-+				     o->peer2_mod_inst_id == clink->peer1_mod_inst_id &&
-+				     o->peer2_mod_port_id == clink->peer1_mod_port_id)) {
-+					dup = true;
-+					break;
-+				}
-+			}
-+			if (dup)
-+				continue;
-+
-+			clink_obj = &cl_data->link_obj[nlink++];
-+			clink_obj->peer1_mod_inst_id = clink->peer1_mod_inst_id;
-+			clink_obj->peer1_mod_port_id = clink->peer1_mod_port_id;
-+			clink_obj->peer2_mod_inst_id = clink->peer2_mod_inst_id;
-+			clink_obj->peer2_mod_port_id = clink->peer2_mod_port_id;
-+			clink_obj->intent_data.prop_id = APM_MODULE_PROP_ID_CTRL_LINK_INTENT_LIST;
-+			clink_obj->num_props = 1;
-+			clink_obj->num_intents = 0;
-+
-+			/* Pack the intents that are set into a dense list */
-+			for (j = 0; j < MAX_INTENTS; j++) {
-+				if (clink->intent[j])
-+					clink_obj->intent_id_list[clink_obj->num_intents++] =
-+						clink->intent[j];
-+			}
-+
-+			/*
-+			 * link_obj[] has a fixed stride (MAX_INTENTS slots
-+			 * reserved per object), so report the full payload so
-+			 * the DSP walks on to the correct next object.
-+			 */
-+			clink_obj->intent_data.prop_size =
-+				sizeof(clink_obj->num_intents) +
-+				sizeof(clink_obj->intent_id_list);
-+		}
-+
- 		list_for_each_entry(container, &sg->container_list, node) {
- 			cobj = &c_data->cont_obj[ncontainer];
- 
-@@ -461,12 +533,16 @@ static void audioreach_populate_graph(struct q6apm *apm,
- 			ncontainer++;
- 		}
- 	}
-+
-+	/* The dedupe above may have packed fewer links */
-+	cl_data->num_ctrl_link_cfg = nlink;
- }
- 
- void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- 				 const struct audioreach_graph_info *info)
- {
--	int payload_size, sg_sz, cont_sz, ml_sz, mp_sz, mc_sz;
-+	int payload_size, sg_sz, cl_sz, cont_sz, ml_sz, mp_sz, mc_sz;
-+	struct apm_mod_control_links_params *clink_params;
- 	struct apm_module_param_data  *param_data;
- 	struct apm_container_params *cont_params;
- 	struct audioreach_container *container;
-@@ -478,6 +554,7 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- 	struct audioreach_sub_graph *sgs;
- 	struct apm_mod_list_obj *mlobj;
- 	const struct list_head *sg_list;
-+	int num_control_links = 0;
- 	int num_connections = 0;
- 	int num_containers = 0;
- 	int num_sub_graphs = 0;
-@@ -495,6 +572,7 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- 
- 	list_for_each_entry(sgs, sg_list, node) {
- 		num_sub_graphs++;
-+		num_control_links += sgs->num_control_links;
- 		list_for_each_entry(container, &sgs->container_list, node) {
- 			num_containers++;
- 			num_modules += container->num_modules;
-@@ -510,13 +588,14 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- 	num_modules_list = num_containers;
- 	sg_sz = APM_SUB_GRAPH_PSIZE(sg_params, num_sub_graphs);
- 	cont_sz = APM_CONTAINER_PSIZE(cont_params, num_containers);
-+	cl_sz = APM_MOD_CTRL_LINK_PSIZE(clink_params, num_control_links);
- 
- 	ml_sz = ALIGN(ml_sz, 8);
- 
- 	mp_sz = APM_MOD_PROP_PSIZE(mprop, num_modules);
- 	mc_sz =	APM_MOD_CONN_PSIZE(mcon, num_connections);
- 
--	payload_size = sg_sz + cont_sz + ml_sz + mp_sz + mc_sz;
-+	payload_size = sg_sz + cl_sz + cont_sz + ml_sz + mp_sz + mc_sz;
- 	pkt = audioreach_alloc_apm_cmd_pkt(payload_size, APM_CMD_GRAPH_OPEN, 0);
- 	if (IS_ERR(pkt))
- 		return pkt;
-@@ -568,6 +647,15 @@ void *audioreach_alloc_graph_pkt(struct q6apm *apm,
- 	params.mod_conn_list_data->num_connections = num_connections;
- 	p += mc_sz;
- 
-+	/* Control Links */
-+	params.mod_control_links_data = p;
-+	param_data = &params.mod_control_links_data->param_data;
-+	param_data->module_instance_id = APM_MODULE_INSTANCE_ID;
-+	param_data->param_id = APM_PARAM_ID_MODULE_CTRL_LINK_CFG;
-+	param_data->param_size = cl_sz - APM_MODULE_PARAM_DATA_SIZE;
-+	params.mod_control_links_data->num_ctrl_link_cfg = num_control_links;
-+	p += cl_sz;
-+
- 	audioreach_populate_graph(apm, info, &params, sg_list, num_sub_graphs);
- 
- 	return pkt;
-diff --git a/sound/soc/qcom/qdsp6/audioreach.h b/sound/soc/qcom/qdsp6/audioreach.h
-index 542775f493f1..ea8679e41488 100644
---- a/sound/soc/qcom/qdsp6/audioreach.h
-+++ b/sound/soc/qcom/qdsp6/audioreach.h
-@@ -172,6 +172,9 @@ struct apm_module_conn_obj {
- 	uint32_t dst_mod_ip_port_id;
- } __packed;
- 
-+#define APM_PARAM_ID_MODULE_CTRL_LINK_CFG	0x08001061
-+#define APM_MODULE_PROP_ID_CTRL_LINK_INTENT_LIST	0x08001062
-+
- #define APM_PARAM_ID_GAIN			0x08001006
- 
- struct param_id_gain_cfg {
-@@ -893,6 +896,19 @@ struct audioreach_graph_info {
- 	uint32_t dst_mod_ip_port_id;
- };
- 
-+#define MAX_INTENTS 4
-+
-+struct audioreach_control_link {
-+	uint32_t id;
-+	uint32_t peer1_mod_inst_id;
-+	uint32_t peer1_mod_port_id;
-+	uint32_t peer2_mod_inst_id;
-+	uint32_t peer2_mod_port_id;
-+	uint32_t intent[MAX_INTENTS];
-+	struct list_head node;
-+	struct audioreach_sub_graph *sub_graph;
-+};
-+
- struct audioreach_sub_graph {
- 	uint32_t sub_graph_id;
- 	uint32_t perf_mode;
-@@ -903,6 +919,8 @@ struct audioreach_sub_graph {
- 	struct audioreach_graph_info *info;
- 	uint32_t num_containers;
- 	struct list_head container_list;
-+	uint32_t num_control_links;
-+	struct list_head control_link_list;
- };
- 
- struct audioreach_container {
-diff --git a/sound/soc/qcom/qdsp6/q6apm.c b/sound/soc/qcom/qdsp6/q6apm.c
-index 4cb597d737b1..968fb7898aa4 100644
---- a/sound/soc/qcom/qdsp6/q6apm.c
-+++ b/sound/soc/qcom/qdsp6/q6apm.c
-@@ -900,6 +900,7 @@ static int apm_probe(gpr_device_t *gdev)
- 	idr_init(&apm->graph_info_idr);
- 	idr_init(&apm->sub_graphs_idr);
- 	idr_init(&apm->containers_idr);
-+	idr_init(&apm->control_links_idr);
- 
- 	idr_init(&apm->modules_idr);
- 
-diff --git a/sound/soc/qcom/qdsp6/q6apm.h b/sound/soc/qcom/qdsp6/q6apm.h
-index 9092359ccf90..96409075b294 100644
---- a/sound/soc/qcom/qdsp6/q6apm.h
-+++ b/sound/soc/qcom/qdsp6/q6apm.h
-@@ -67,6 +67,7 @@ struct q6apm {
- 	struct idr graph_info_idr;
- 	struct idr sub_graphs_idr;
- 	struct idr containers_idr;
-+	struct idr control_links_idr;
- 	struct idr modules_idr;
- };
- 
-diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index aa2ab2b058d0..3b5485d0f53a 100644
---- a/sound/soc/qcom/qdsp6/topology.c
-+++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -97,6 +97,7 @@ static struct audioreach_sub_graph *audioreach_tplg_alloc_sub_graph(struct q6apm
- 		return ERR_PTR(-ENOMEM);
- 
- 	INIT_LIST_HEAD(&sg->container_list);
-+	INIT_LIST_HEAD(&sg->control_link_list);
- 
- 	mutex_lock(&apm->lock);
- 	ret = idr_alloc_u32(&apm->sub_graphs_idr, sg, &sub_graph_id, sub_graph_id, GFP_KERNEL);
-@@ -113,6 +114,51 @@ static struct audioreach_sub_graph *audioreach_tplg_alloc_sub_graph(struct q6apm
- 	return sg;
- }
- 
-+static struct audioreach_control_link *audioreach_tplg_alloc_control_link(struct q6apm *apm,
-+							    struct audioreach_sub_graph *sg,
-+							    uint32_t control_link_id,
-+							    bool *found)
-+{
-+	struct audioreach_control_link *link;
-+	int ret;
-+
-+	if (!control_link_id)
-+		return ERR_PTR(-EINVAL);
-+
-+	mutex_lock(&apm->lock);
-+	link = idr_find(&apm->control_links_idr, control_link_id);
-+	mutex_unlock(&apm->lock);
-+
-+	if (link) {
-+		*found = true;
-+		return link;
-+	}
-+	*found = false;
-+
-+	link = kzalloc_obj(*link);
-+	if (!link)
-+		return ERR_PTR(-ENOMEM);
-+
-+	mutex_lock(&apm->lock);
-+	ret = idr_alloc_u32(&apm->control_links_idr, link, &control_link_id, control_link_id,
-+			    GFP_KERNEL);
-+	mutex_unlock(&apm->lock);
-+
-+	if (ret < 0) {
-+		dev_err(apm->dev, "Failed to allocate Control Link ID (%x)\n", control_link_id);
-+		kfree(link);
-+		return ERR_PTR(ret);
-+	}
-+
-+	link->id = control_link_id;
-+	link->sub_graph = sg;
-+	/* add to control link list */
-+	list_add_tail(&link->node, &sg->control_link_list);
-+	sg->num_control_links++;
-+
-+	return link;
-+}
-+
- static struct audioreach_container *audioreach_tplg_alloc_container(struct q6apm *apm,
- 							    struct audioreach_sub_graph *sg,
- 							    uint32_t container_id,
-@@ -348,6 +394,94 @@ audioreach_get_module_priv_data(const struct snd_soc_tplg_private *private)
- 	return NULL;
- }
- 
-+static void audioreach_parse_control_link_tokens(struct q6apm *apm,
-+						 struct audioreach_control_link *link,
-+						 const struct snd_soc_tplg_vendor_array *cl_array)
-+{
-+	const struct snd_soc_tplg_vendor_value_elem *cl_elem = cl_array->value;
-+	int tkn_count = 0;
-+
-+	while (tkn_count < le32_to_cpu(cl_array->num_elems)) {
-+		switch (le32_to_cpu(cl_elem->token)) {
-+		case AR_TKN_U32_CONTROL_LINK_IID:
-+			/* link->id is set by the allocator; skip to avoid clobbering it */
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_PEER1_MOD_IID:
-+			link->peer1_mod_inst_id = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_PEER1_MOD_PORT_ID:
-+			link->peer1_mod_port_id = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_PEER2_MOD_IID:
-+			link->peer2_mod_inst_id = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_PEER2_MOD_PORT_ID:
-+			link->peer2_mod_port_id = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_INTENT0:
-+			link->intent[0] = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_INTENT1:
-+			link->intent[1] = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_INTENT2:
-+			link->intent[2] = le32_to_cpu(cl_elem->value);
-+			break;
-+		case AR_TKN_U32_CONTROL_LINK_INTENT3:
-+			link->intent[3] = le32_to_cpu(cl_elem->value);
-+			break;
-+		default:
-+			dev_err(apm->dev, "Not a valid token %d for control link graph\n",
-+				le32_to_cpu(cl_elem->token));
-+			break;
-+		}
-+		tkn_count++;
-+		cl_elem++;
-+	}
-+}
-+
-+static void audioreach_parse_cl_tokens(struct q6apm *apm, struct audioreach_sub_graph *sg,
-+				       const struct snd_soc_tplg_private *private)
-+{
-+	const struct snd_soc_tplg_vendor_value_elem *cl_elem;
-+	const struct snd_soc_tplg_vendor_array *cl_array;
-+	struct audioreach_control_link *link;
-+	int link_id, tkn_count, sz;
-+	bool found = false;
-+
-+	for (sz = 0; sz < le32_to_cpu(private->size);) {
-+		u32 array_size, remaining = le32_to_cpu(private->size) - sz;
-+
-+		if (remaining < sizeof(*cl_array))
-+			return;
-+
-+		cl_array = (struct snd_soc_tplg_vendor_array *)((u8 *)private->array + sz);
-+		array_size = le32_to_cpu(cl_array->size);
-+		if (array_size < sizeof(*cl_array) || array_size > remaining)
-+			return;
-+
-+		cl_elem = cl_array->value;
-+		sz = sz + array_size;
-+		tkn_count = 0;
-+
-+		/* Module config blobs are not token tuples, stop here */
-+		if (le32_to_cpu(cl_array->type) == SND_SOC_AR_TPLG_MODULE_CFG_TYPE)
-+			break;
-+
-+		while (tkn_count < le32_to_cpu(cl_array->num_elems)) {
-+			if (le32_to_cpu(cl_elem->token) == AR_TKN_U32_CONTROL_LINK_IID) {
-+				link_id = le32_to_cpu(cl_elem->value);
-+				link = audioreach_tplg_alloc_control_link(apm, sg, link_id, &found);
-+				/* Skip on error or already parsed control link data */
-+				if (!IS_ERR(link) && !found)
-+					audioreach_parse_control_link_tokens(apm, link, cl_array);
-+			}
-+			tkn_count++;
-+			cl_elem++;
-+		}
-+	}
-+}
-+
- static struct audioreach_sub_graph *audioreach_parse_sg_tokens(struct q6apm *apm,
- 							       const struct snd_soc_tplg_private *private)
- {
-@@ -617,6 +751,8 @@ static int audioreach_widget_load_module_common(struct snd_soc_component *compon
- 	if (IS_ERR(sg))
- 		return PTR_ERR(sg);
- 
-+	audioreach_parse_cl_tokens(apm, sg, &tplg_w->priv);
-+
- 	cont = audioreach_parse_cont_tokens(apm, sg, &tplg_w->priv);
- 	if (IS_ERR(cont))
- 		return PTR_ERR(cont);
-@@ -1108,6 +1244,13 @@ static int audioreach_widget_unload(struct snd_soc_component *scomp,
- 		/* check if there are no more containers in the sub graph and remove it */
- 		if (list_empty(&sg->container_list)) {
- 			struct audioreach_graph_info *info = sg->info;
-+			struct audioreach_control_link *link, *tmp;
-+
-+			list_for_each_entry_safe(link, tmp, &sg->control_link_list, node) {
-+				idr_remove(&apm->control_links_idr, link->id);
-+				list_del(&link->node);
-+				kfree(link);
-+			}
- 
- 			idr_remove(&apm->sub_graphs_idr, sg->sub_graph_id);
- 			list_del(&sg->node);
--- 
-2.53.0
+Would it make sense to demote the console message to info level while
+retaining the warning for DMA channel acquisition failures?
 
+This would still inform the user of the deliberate decision to
+disable DMA without emitting a warning on a correctly configured
+system.
+
+Best,
+Freimut
