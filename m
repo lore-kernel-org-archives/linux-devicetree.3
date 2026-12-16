@@ -1,83 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423896;
-	b=gLk0vkymNDSUFca8n+sNDVO9hQwmsFm5wo1dETRRVrPF8II/Y8yncNVXsUOEBbjoa8JT
-	 /o9WTmib0MD9fnKLejB6R97Hrx/B7uOrIY0dY3X++zIro+29rUDsgve/TMXpE68zAFIHQ
-	 f4iarIPAGItWxrzm6OEP5D+a4tz2tdlUko4F8fEvBeRC7cV5fetaWlgjJ9x/C3MJ30X1a
-	 eboltYfgj6rKkd7DBkiY9BGwNMeqidrqKTvnnh3pgkykJDfodmZVfhbnxP7bZzibK1p64
-	 /4jLKXsXS9XQHvkboxMVJtolu/andXKdWQi5HVa+ioXfbYNMUYHIcEBX4TD/ld9vylA==
+	t=1797423951;
+	b=h4pKuRwqm7VzdSsINzijfOKW91ELqmbXt6ibGTyaGjulovuKiKtXVj8R6sX3kJv6u66M
+	 vRKYsdpwsPH0gr66hBcNkn+eZ8KkgyoTI1K72XFlDeLYoP0ZFONBEbrZ+Wt/9sXXUCzQW
+	 VB9C9iVI77lQ2+mBSBz87OIo4mkEEmlWe6CVQbq/Ke/TBbjXT2wF7Ktwsyw0YFcoR/pNt
+	 PyBqb88sXAzhyCe4kpibezSHjYKttnJ2WK2N0pOdhMa6jaKOWSiGy4bjB6ZeZKWNXrXF/
+	 vZ1pMJjWOOw4fc2s12SF348o/7ihJR7eQ0azeg8A2YDZIvUy3vPmjUJBZj7rzQEYOQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423896;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=HUQiEuWXuyAi2w8PjmU9zK6R+v/10a3r+R+2L3hNDXA=;
-	b=NU+ZzNrwa1ai5Tja9UllfJl2XNpraSLumRV6g7DbaSHL8bLBopBNVxO4WNOV90xV1xu6
-	 ZwaOY62A+zMN4YI4MlpDfRJCMiw5Hq8TdZ1mLlpJxc/aImr/o9vyNmh4vCxAPa0VYUmGX
-	 DtHoS5TQDQZgAMotOMjEo0TiKAuYE/PLnyW1Tdp6XNpuLWgjfBK/JLp2TBvliCuOGif4N
-	 MngQrHuioyomm+KDD5P9Ukd3pptwkh9uuO27UI6UWDEgUUi9jMon8NiVHQDNbHR0rO9lh
-	 xmrkeFVWSe2KgkIdTCnX5ZNbT9zFmuRJ9BJb68iJ49xVyxv6AERcALfiByMXJH8yEYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423951;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+	b=MOXVoWthFOL0s22gWNF0g0GN/VYchksQMD43QkGTXIQZIpEHBiKEMMSnRHK8FB+qSg7S
+	 86PfjIPFLPf0REu77J8wVmJlzv2lmve60D2HmsLh9kestXPS3qWJNIdXGBK3ugXEhGm2/
+	 Cbd9FNpdo7zj+QXqhGzOsx2KQEyoQYIqyd+gGbAM9+K/PPpype5j9pTf5aLcZUvYpzaZm
+	 CFj4gX3JyN3xofSspcmkOSBJZrjhNEYvNOMf0dlT+LzvR6jIIVin8B/LJ6tWNIf8PUV3H
+	 lBva92Rsx1+NHP6IqiLJH8DH1bjHufGFbQhVPLqO9NcpDnSLQ/9lWYZBXMRtNNMzvEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fktu8FFV;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYLiJMpk;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2NK40dW;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EDD606A31D;
-	Wed, 16 Dec 2026 12:24:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4EDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3367C606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 12:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3367C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fktu8FFV
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mYLiJMpk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2NK40dW
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbDnE088712
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 12:25:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=HbUTNGkwrl8Kq9EgIH2/KV
+	KnKSsXYUt5Jb1ZRj25D3Y=; b=mYLiJMpkpef10XAf/cCWxyB6csRIx0HJWTwzrN
+	WsMSBe25SQjv0CHhjXu3gN1TGZyNfZOL/k6WrLCj9QZkTE0ocuyZfAMc5/yHVf6u
+	eCRJrnvc9p5R0YiHkWgmFWeLK0RFnHtEGRIqHSm15XZOwBlYbd0fwACktO/JyZ/R
+	Bj1jPDDzEViN/PRUC4ClZdc1TanpBm5ov4f8aOVLv6TmmZYucApPNO1Wz+bMB5yI
+	5TX4LoUNh1+snjhBoiy5cOPxK83z4ltz1QET7JQYgAYh8lsb39CFD6g9n6a/RnDT
+	5iDVjTtEVPZE5YqnABA2hvYCBd1TtT/ZUmImgO0lHIwAot9w==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkhcs2ku1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 12:25:48 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f398eed127so26494775ad.1
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 04:25:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797423897; x=1828959897;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=HUQiEuWXuyAi2w8PjmU9zK6R+v/10a3r+R+2L3hNDXA=;
-  b=fktu8FFVbxlmfpHd9HNCfCgu/iNC19qnwENgkEbtYDyWj1+hT4L7ZnWo
-   468FtAMoo36XvH9fWZ39BVu/DMx2OMDZ75wm7IkHlXrl/AOagwxf/o8QT
-   bPINXFWRSf49trtHPsjbeYBh67HJ0hSjaOvx7T59fdKL2kfhnftKynDLR
-   7RLRhNre/TDver9sNonQQSeqqqEPZajuhulAnSqfABiq8GXj5oaMvjB+W
-   P0si5fOi1D9oc4AMfu7x1WFCX7CNPIYdwHJ6c3Mda1jnupAOtT2TyJIMT
-   ht1Xvq+kf+/JBT2hIp0hnBaBpdpJDq+QIhgosEVffjyn5skgRq66gsflJ
-   g==;
-X-CSE-ConnectionGUID: X6pej16SSGWEyPH9C8N99Q==
-X-CSE-MsgGUID: 1Sks1wInTHi0XouKklEINA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6509188"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6509188"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:24:56 -0800
-X-CSE-ConnectionGUID: 7G1CVeZjTLyoN6QWDcpRhw==
-X-CSE-MsgGUID: xyOcusDTS1yEQ6cMg+RPBA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17178540"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:24:52 -0800
-Date: Wed, 16 Dec 2026 14:24:49 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <ayKDEUYenMyJFyMD@ashevche-desk.local>
-References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
- <ayKCc4tuDE_2JWjg@ashevche-desk.local>
+        d=oss.qualcomm.com; s=google; t=1797423948; x=1798028748; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+        b=N2NK40dWgxpevesgW1fvMhgF+vrhfWsWudJNQkrz0PdUNsJO3/nyJapHzO04g5zC5p
+         xz8oZURCAL2bA8TY4k4V4IFT66UqJqnY4krWqFPKdmYMyrZ9GH/cDYI+3kJAvYFsKwh7
+         4G4CAVBDO6dNh9WX8kcPlLF9/nEelvxy/ZC1ctIGQz4UCZcSwL5mFbYu8K2AOob+DLVG
+         XKvc+6Ehsyv0RQpZPDFOehpwal0uNAl4RQkjSO/T9CTUFGVInON4IsuuuzE/wDmubdel
+         Yr98pacGxdoONH7JqcqH1Un4pYSzpxVn76k5vlFtsXh+iX+oOuTcsoOOe+CCmrKQyDAE
+         XqnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423948; x=1798028748;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=HbUTNGkwrl8Kq9EgIH2/KVKnKSsXYUt5Jb1ZRj25D3Y=;
+        b=gyKtwVafNoQCIvSpJf/FkVhej9p0yvsUgMGAxzjjeII4/mj//ooJjSP2Tm5lYGOgOx
+         oprdxmHRPC4FeQB+XU6VGjqvkIdes43godo7a9I5bT+ViJXJqkN87sbD9iWETgIz5WN8
+         lvBqeVM5kLv378heIJN2ZAbif/satDYlykmzF0XcUx9E30UKaC2y+gCAno9t0UIWaflY
+         kYzeHzb9sQ9A2PoFG4HK6d1J0/XdRKKDRaUYlhHvS1F6AiqWb1fP3FYcM/MCSzvtyggg
+         HtT2bJPwfX8AFGcWBrCAq9j66gh6gSCYdd66MS+lHaT9Xuo8AScmh1u7+817smaBQ3W/
+         CwBw==
+X-Forwarded-Encrypted: i=1; AL+hErEOYRZP955RHLijYhbT/495VKc6925sP1BxXy8paqmjw3VkZLiwLfRmY6KQSsH2CO9LEymefzFZlqOK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJpkFGLIs6w82rk7HKBZJXhUrlJRQtNlU+uM8AeW9oo0ja8HHI
+	MP0NB3Y9VeHOCuX10HkaNksCqIKyC7r93O3BQnPd+5+JAngvwwoDg7yn3nw6ZYs5c0HkT6/jBpd
+	VlYSO+lBwrXehEbANY/+WsM9J86pYvUIKrR3PtbSXzuvV6ShiKVans44pl0e5vGOm
+X-Gm-Gg: AZFdTZcurI1+9a+vqlhvR2SmjkuSX+P8mTGFojDJsGjReYxusr0Pn/0CWQ1YlFybyAx
+	JIr7EvuQA5XrH6ebVQtiHgEP+shQ7Z0YpNFEvZBTYdHGaj8QPhTf5pKZwR1u8U1+XPN5E6YnFD2
+	DDw32lBWZPQ+HGrbeScW/9gRKbuj+ty/oE2fQ3+QEcU7FbCgQm6k+QqL2WrRnOSX2/yaH+fCsai
+	74KI81IRgLpqpIwkk7RTixg85lOJf1Qnbbzr2+dDEzWdz3jdPYECWETtImJYIe4cVlSosSKw7o/
+	nWDdKNYek0R4I1pFJPJdOz7HDhSYVik+tF6q9wBfKbFJt3Xi65Rlb1Il5Ac5a/dEtbCSCyrqzMU
+	8SoN5nudVUzYUL6fd2y6AHtyWOH27oaKrV94wjfh5Ra4Ep+qSARpaj27ASs6jC6b+vcBnjZapfX
+	BR90fXfQ+BfSgiyeo=
+X-Received: by 2002:a17:90b:33c3:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b94c973c7fmr1766281a91.14.1797423947885;
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+X-Received: by 2002:a17:90b:33c3:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b94c973c7fmr1766254a91.14.1797423947418;
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+Received: from hu-imrashai-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm10253467a91.16.2026.12.16.04.25.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:25:47 -0800 (PST)
+From: Imran Shaik <imran.shaik@oss.qualcomm.com>
+Subject: [PATCH v3 00/10] Add support for Qualcomm TSCSS hardware
+Date: Wed, 16 Dec 2026 17:55:35 +0530
+Message-Id: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,38 +114,192 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayKCc4tuDE_2JWjg@ashevche-desk.local>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD+DImsC/22PQQ6CMBBFr0K6tqRTW0tceQ/jAttBmghIBxoN4
+ e4WRFduJvmTeS9/JkYYPBI7ZhMLGD35rk1hv8uYrcv2hty7lJkU8iCM0HwgS8SVAlcoZQHRsHT
+ 7CFj55+o5X1KuPQ1deK3aCMt2M0izGSJwwa+IDhQaqUGcOqK8H8u77ZomT4Mtoih/MIAovrBMs
+ NOVNlqAUNL8gedPrYD9mL4atm7z/AaU1ST28wAAAA==
+X-Change-ID: 20260705-tscss-441d844c1ee7
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=Y55tIReN c=1 sm=1 tr=0 ts=6b22834c cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8
+ a=J1Y8HTJGAAAA:8 a=20KFwNOVAAAA:8 a=CLs3rlwnB2RECI_rIAYA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22 a=FO4_E8m0qiDe52t0p3_H:22 a=y1Q9-5lHfBjTkpIzbSAN:22
+X-Proofpoint-ORIG-GUID: Mqpduqq7VdJI1v9ml4_ykkx6f0_IeHfi
+X-Proofpoint-GUID: Mqpduqq7VdJI1v9ml4_ykkx6f0_IeHfi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX4CWd1ClynMXq
+ 3TPP/PY2XN3hWOJpyRc8OkddJicn74yzxT8thQdFwWcpQzXx/wSUy7Yu7uumgE+WQS6N45bePrT
+ lK4ZjySmZTR0I0OStOVe68SXldH7yPA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX4AblyI6tTTpl
+ 72s6VYa+6e8gV5Qm3TGMJI2oBiB9Eg+PC3eXdQn6Pp+5woPy+kLbZkDtDp8nYZRtD9G+q36EuBh
+ 6/IQjj8vB7XBEsmU23JoO379iQ6BRq91skiqJ2j7MFvzBxTFR7vhoTt4uC5sKedn80bFK1ejobH
+ ifAPL1oM5+PeiOxIIOgmSiLM1rNAY4RwwoGY3T0uZEwYMV80U3DpGaZwdrsYI+gxT3AypvqwJxn
+ AhxP/NzgMjb1SsAGXbfBufyjr7tVMyVxhAVrNGxieqmlh/3AzALT4H6hnndlbcEGckfoMczEQsb
+ IbO11LaVA1mSy8pBGhfzEzXcgDWKSWRUQJ517vsW4EnqVAbSm4PaPuAu9TeoUY7d19NQRxLCoIb
+ syswMGOy5ZDLZlLU20oDgJAaeR0zCwmO1LR3kp2n6z/OeB4Zay0+KDJC5H4AlFP+rxcC8cr/QZL
+ B2gq4vmU/Rs0qwaT9cw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ impostorscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160049
 
-On Wed, Dec 16, 2026 at 02:22:17PM +0200, Andy Shevchenko wrote:
-> On Wed, Dec 16, 2026 at 12:01:43PM +0000, Nuno Sá wrote:
-> > The ad7793 driver can still only be configured through platform data,
-> > which nothing in tree provides anymore, and it refuses to probe without
-> > it. That leaves the driver unusable on any modern system. This series
-> > drops the platform data and adds a binding and firmware properties
-> > instead.
-> > 
-> > The ad7266, ad7887 and ad7791 patches from previous revisions were
-> > already applied, so only the ad7793 ones are left.
-> > 
-> > I want to keep the changes to a minimum and not end up with a big
-> > refactor.
-> > 
-> > This series was also prepared with the help of AI tools.
-> 
-> Wait a bit, really. This series has same issues in the first patch I just
-> pointed in the previous round a twenty minutes or so ago.
+This series introduces support for the Qualcomm Timestamp Counter Subsystem
+(TSCSS) hardware, a time synchronization subsystem present on Qualcomm
+Lemans, Monaco and QDU1000 SoCs.
 
-Ah, it's even worse, it looks like a dup of
-https://lore.kernel.org/linux-iio/20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com/
-But there is no nothing to explain why it was sent!
+TSCSS is composed of two main hardware blocks:
+ - Timestamp Counter (TSC): a free-running hardware counter that provides
+   continuous timekeeping for the SoC, and is functional with a GCC TSC AHB
+   config clock and a global counter clock. The TSC counter resolution and
+   supported functionalities vary across SoC variants.
 
--- 
-With Best Regards,
-Andy Shevchenko
+ - Event Timestamp Unit (ETU): It captures TSC counter timestamps against
+   external hardware events. Each ETU slice binds a slice identifier to
+   an external event selector, and the ETU additionally requires its own
+   clock, pinctrl along with either a per-slice interrupt (QDU1000) or
+   a single summary interrupt across all ETU slices (Lemans and Monaco).
 
+ +------------------------------------------------+  +------------------+
+ | Global clock controller - TSC AHB/CNTR/ETU CLK |  |  EVENT_IN[0:15]  |
+ +------------------------------------------------+  +------------------+
+                          |                                  |
+                          v                                  v
+ +----------------------------------------------------------------------+
+ |               Timestamp Counter Subsystem (TSCSS)                    |
+ |                                                                      |
+ |                   +----------------------------------------------+   |
+ |  +------------+   |         Event Timestamp Unit (ETU)           |   |
+ |  | Timestamp  |   |           0x01C90000-0x01C9FFFF              |   |
+ |  |  Counter   |   | +------------------------------------------+ |   |
+ |  |   (TSC)    |   | |               ETU Slices                 | |   |
+ |  |            |   | | [Slice 0]  [Slice 1]   [...]  [Slice 15] | |   |
+ |  | 0x1C80000  |   | | 0x1C90000  0x1C91000          0x1C9F000  | |   |
+ |  +------------+   | |                                          | |   |
+ |                   | +-----------+------------------------------+ |   |
+ |                   +-------------|--------------------+-----------+   |
+ |                                 |                    |               |
+ +---------------------------------|--------------------|---------------+
+                                   |                    |
+                                   v                    v
+                         +----------------------------------------+
+                         |    per-slice IRQ  (OR)  summary IRQ    |
+                         |      (QDU1000)            (Lemans)     |
+                         +----------------------------------------+
+                                             |
+                                             v
+                              +-----------------------------+
+                              |   Interrupt Controller      |
+                              +-----------------------------+
+
+The address offsets shown in the diagram above are specific to Qualcomm
+Lemans SoC.
+
+The Qualcomm Nord SoC additionally has a timer register region used to
+generate a periodic pulse in sync with the TSC counter.
+
+This series currently covers only the TSC block driver functionality; ETU
+driver support will follow in a later series.
+
+Signed-off-by: Imran Shaik <imran.shaik@oss.qualcomm.com>
+---
+Changes in v3:
+- Introduced common qcom,tscss.yaml ($ref'd from each per-SoC schema) [Krzysztof]
+- Updated reg handling to keep all the supported devices by default [Krzysztof]
+- Dropped TSC specific example and kept only the full example.
+- Moved ptp node to nord.dtsi and updated nord-embedded.dtsi with clock
+  resources [Shawn]
+- Rebased onto next-20261214
+- Link to v2: https://patch.msgid.link/20261108-tscss-v2-0-d5f575010427@oss.qualcomm.com
+
+Changes in v2:
+- Fixed SoC names, and updated bindings as per review comments on v1 [Krzysztof]
+- Added ARCH_QCOM in Kconfig, fixed the probe() and remove() order, and
+  used dev_err_probe [Krzysztof]
+- Dropped the unnecessary "inline" keyword [Jakub]
+- Added support for Nord and Shikra SoCs, which support continuous dynamic
+  dynamic drift correction.
+- Updated the clocks handling.
+- Link to v1: https://lore.kernel.org/r/20260727-tscss-v1-0-beed14e72510@oss.qualcomm.com
+
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Richard Cochran <richardcochran@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>
+To: "David S. Miller" <davem@davemloft.net>
+To: Eric Dumazet <edumazet@kernel.org>
+To: Jakub Kicinski <kuba@kernel.org>
+To: Paolo Abeni <pabeni@redhat.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>
+Cc: Imran Shaik <imran.shaik@oss.qualcomm.com>
+Cc: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: netdev@vger.kernel.org
+
+---
+Imran Shaik (10):
+      dt-bindings: ptp: Document the TSCSS on Qualcomm SA8775P and QCS8300 SoCs
+      dt-bindings: ptp: Document TSCSS hardware on Qualcomm QDU1000 SoC
+      dt-bindings: ptp: Document TSCSS hardware on Qualcomm Nord and Shikra SoCs
+      ptp: qcom: Add PTP driver for the Qualcomm TSC hardware
+      arm64: defconfig: Enable Qualcomm TSC driver
+      arm64: dts: qcom: lemans: Add support for TSCSS node
+      arm64: dts: qcom: monaco: Add support for TSCSS node
+      arm64: dts: qcom: qdu1000: Add support for TSCSS node
+      arm64: dts: qcom: shikra: Add support for TSCSS node
+      arm64: dts: qcom: nord: Add support for TSCSS node
+
+ .../devicetree/bindings/ptp/qcom,nord-tscss.yaml   | 120 +++++
+ .../bindings/ptp/qcom,qdu1000-tscss.yaml           |  99 ++++
+ .../bindings/ptp/qcom,sa8775p-tscss.yaml           |  97 ++++
+ .../devicetree/bindings/ptp/qcom,tscss.yaml        |  78 +++
+ arch/arm64/boot/dts/qcom/lemans-embedded.dtsi      |   9 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi               |   9 +
+ arch/arm64/boot/dts/qcom/monaco.dtsi               |  13 +
+ arch/arm64/boot/dts/qcom/nord-embedded.dtsi        |   9 +
+ arch/arm64/boot/dts/qcom/nord.dtsi                 |  10 +
+ arch/arm64/boot/dts/qcom/qdu1000.dtsi              |  14 +
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |  13 +
+ arch/arm64/configs/defconfig                       |   1 +
+ drivers/ptp/Kconfig                                |  11 +
+ drivers/ptp/Makefile                               |   1 +
+ drivers/ptp/ptp_qcom_tsc.c                         | 598 +++++++++++++++++++++
+ 15 files changed, 1082 insertions(+)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20260705-tscss-441d844c1ee7
+
+Best regards,
+--  
+Imran Shaik <imran.shaik@oss.qualcomm.com>
 
