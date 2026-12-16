@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439447;
-	b=Ci4u3U86yL7NkzsQHWH5Q52ZTKRRtRRuKYlJJ6CAA+0jkVIRni7FBM6L+01v18mawjKH
-	 A2Td9t0PGLAeY9/fCc61OLrP9g66QuCNHTW1+FYrgwqZitPGTCBRQfvTD7m5429JXM2cc
-	 hIgIFDLaRUC2y7WYnK/O0IMuw1JZM2S6gKnToLe4UlTJnTGFpQ/k/gnD74CXv30fadTUG
-	 OQ9+SFnIJExJF3yXBXh5wiu6kQAoF5XDatzDIXKbgzfc5ZlnwAXLIedSRR5PJIBQ8lXhr
-	 13CnFOtCT5fSnaOelC7J2jLUg4cm++wiCyvy4t5cV3em/CtulspnxJADsetibp7D3wQ==
+	t=1797439586;
+	b=idw3zXukwJ33m5/dl6Dc7412Xe7LD5QGRQ2LwS29IrzmwrsJEXs8b5JAKRxteLJ/GCXQ
+	 yjjBDVEo0Gu8lC4ejJm5qqsCl+v0hpseWExAM/XGK2pgZjIOWYU+oMv5JmbvhRBzkrh+7
+	 PYuZrRye+NXmDztZwVpR+m5etrDbYeQNmNmPe6eb0sG8lNhAEBkiOYcCwSUrfncLxpKJo
+	 sqOZzqCFF7jWM9so8LJi0v2yY/ZPO+knQvurs+EmxaVp6VFjrUbr/EcLziKQRYGxwSfez
+	 6OpsI2n/VfpgfZVbOUvuRySfKD9bEcCHxqHxhnsgadgSmK2v/2JUIiz7tzHy2+6dtpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439447;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
-	b=MoksTWmArkXlspg7jLQC9mvJYEPi/1dZG+3htQO+QywA8ABOx0mo4t24SJmTM2+A/ggQ
-	 g8zF5Wq0QVVlXqFeli/wVzFpnZspp/PtIp+ediC5dWkQey9x3KsR73+g3zVYn7JBoI/Fr
-	 O0bzcLHnnDRR+broPsZomIS+/BMH3Mu0i+qknlZF9UCz+KZhMY1DNPByvDg9hFKyh84tH
-	 2ujy4SwDXwR0pflJgJAdMlFySC85HspBkGuTbFI2741VPapgkShEzn4scHuKU0c3mC1d2
-	 Waw6sggmpB/ZLAQ+RfCq8CCTtqVPasdzooQ/fdWfCOjLMejz1r3QF/M+a+wKVq4vU/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439586;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=Bx0flRJjXCjMwEjQnjL+5FlH075RFVxG41vgTugbpKQ=;
+	b=0q3bY5kyOEe8iUVaKwi7EOq6LsRgFmRUBGjIhrlSSNgDz4s9TVnCq1uFhcuVH4BhccdC
+	 ct1nMht6mcF1CwRMEmXXTujXXXe0scf2bYToSyfH575QDqeRNXhMxdckhDLIJ7ZGIRH0t
+	 cTkvim1iSXXPanhJSoCd1pILM3dFiNqR9CIK6U0v5jp+2wGGDF77BEeb8PnqZTUGRjWAR
+	 ravRMLF5MmXG0z5tGCZOphrfPrqKmeApo0lOHLYBevFEj5s+3VpYe+q68PdP3Qd6myAdg
+	 C+uBlQHfWyDzEUZ39lu8de+TSQsJU/SomUdh+2fH9nn6dSlpIXRy4ZlR12dZ7mnOX6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VudS94/y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0+Pwxw9I;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413EA606A31D;
-	Wed, 16 Dec 2026 16:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B10D606A31D
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:46:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B10D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VudS94/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35A61F00936;
-	Wed, 16 Dec 2026 16:44:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439447;
-	bh=3kpuGL6Do+Og6h/kscvweGT0GcyYhTd2dhXhWTpXhEw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VudS94/yxg4TDHEezVpu+dkKcTuKiAPqt0qsFC6Uxgj1BKF5Z76cJLBPj5K2aor1Q
-	 vjP30fJBJTDCex9CuH+2ZI2QN9gWtDzuLbJZ2ggRB5Sog1CPNo5Z1ulZqx0K/Q/3k1
-	 JFrYuPVba5tU3fTs1zedcLoFLw9AY00MsndnHQ7LWGOnzqjBxS6FupIheicQgh8vkm
-	 OqQsIOIrDheVUTHhUsS2ZF/eRee/G3TlVxU3SDqLpyS4oAcwETfIYijupqoantAK5F
-	 sYDy8AhX5qOHgkxQs+nGne8iBS9jtn8yBNMLaWmWLZ/KdTtLn8Uh6eipTqVT4xz66m
-	 hAlhgP+eELaKg==
-Message-ID: <sashiko-outbox-273509@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 4/4] ASoC: audio-iio-aux: Support gain-ranges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
- <c766b1a7d76514a075efb4a95a8c15c802459703.1797436020.git.chleroy@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0+Pwxw9I
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6917BC07293
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:46:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3AF0E60887;
+	Wed, 16 Dec 2026 16:46:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CBB7E103C1F71;
+	Wed, 16 Dec 2026 17:46:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797439579; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Bx0flRJjXCjMwEjQnjL+5FlH075RFVxG41vgTugbpKQ=;
+	b=0+Pwxw9I2gRfyuZghEl8Re9EcaN3K5hbgFdU73ZFdXKJCkUrEO3NkGr80rldb+L4dPni8R
+	zlQYkBno0w6QIT437Mq3hHSzUS6a/DC1sJspLgQFYlPzBproZYXSJRhB9SIOkTky+KbC1V
+	W+xsthehBKxvoZqS7Im/RDDX64hZXUcN3ZVcmxiRogMheIYTpsLodadi4mp7Xi9wiGOd3J
+	5BZ2asA/ix/Kx2wxSxTxMct+jv4WwTgdyOQR0w2tpw9/bMcJXbfB+2DinWQU9GQ0NJVXH5
+	9+lksERHDg6/nwjjN0wKtrcgLit//dpfi/osqDDehe94NPb0KM0CozpN5+juXw==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v3 10/21] phy: cadence-torrent: use devm_of_clk_add_hw_provider()
+Date: Wed, 16 Dec 2026 17:46:17 +0100
+Message-ID: <g4xnC3EGS_qeyCBoNpnRnA@bootlin.com>
+In-Reply-To: <sashiko-outbox-261686@kernel.org>
+References:
+ <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-10-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261686@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,139 +73,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:44:06 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: audio-iio-aux: OF-only gain-ranges parsing breaks
-  fwnode/!OF probe
-- [Medium] ASoC: audio-iio-aux: INT_MIN..INT_MAX gain-ranges overflows
-  32-bit counts
-- [Medium] ASoC: audio-iio-aux: signed int overflow in
-  audio_iio_aux_get_volsw()
---
+On Thursday, December 10, 2026 at 5:56=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] phy: cadence-torrent: devm_of_clk_add_hw_provider() shadows
+>   parent clk node
+> --
+>=20
+> commit c8429e3c8510f91d98d5648d78b7f838bd789fe9
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: use devm_of_clk_add_hw_provider()
+>=20
+> This commit replaces of_clk_add_hw_provider() with
+> devm_of_clk_add_hw_provider() in tp_clk_register() and removes the manual
+> cdns_torrent_clk_cleanup() helper.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 50f5b8442f5f3..a9cc6fef87c7d 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+>=20
+> [ ... ]
+>=20
+> > @@ -2422,9 +2414,9 @@ static int tp_clk_register(struct tp_data *tp_dat=
+a)
+> >  		return ret;
+> >  	}
+> > =20
+> > -	ret =3D of_clk_add_hw_provider(node, of_clk_hw_onecell_get, data);
+> > +	ret =3D devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
+> >  	if (ret) {
+> > -		dev_err(dev, "Failed to add clock provider: %s\n", node->name);
+> > +		dev_err(dev, "Failed to add clock provider\n");
+> >  		return ret;
+> >  	}
+>=20
+> [Severity: High]
+> Can devm_of_clk_add_hw_provider() register on the parent device's DT node
+> and shadow its clock provider?
 
-commit 381f8b767029ca074a4c75f2126b6cc19b81b0d2
-Author: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Yes this is an issue.
 
-ASoC: audio-iio-aux: Support gain-ranges
+> Unlike of_clk_add_hw_provider(dev->of_node, ...),
+> devm_of_clk_add_hw_provider() calls get_clk_provider_node(dev), which fal=
+ls
+> back to dev->parent->of_node whenever dev->of_node omits #clock-cells and
+> the parent defines it.
+>=20
+> On TI J721E (arch/arm64/boot/dts/ti/k3-j721e-main.dtsi), serdes4 omits the
+> optional #clock-cells property under parent serdes_wiz4, which sets
+> #clock-cells =3D <1> and registers its own clock provider in wiz_probe().
+> Torrent's provider is then prepended to of_clk_providers for serdes_wiz4.
+>=20
+> When tp_of_get_clk() runs next, refclk (<&serdes_wiz4 TI_WIZ_PLL0_REFCLK>)
+> resolves to Torrent's own 0 Hz CDNS_TORRENT_REFCLK_DRIVER instead of the
+> WIZ clock, causing cdns_torrent_clk() to fail probe with -EINVAL.
+>=20
+> On teardown, devm_of_clk_release_provider() also calls
+> of_clk_del_provider() on serdes_wiz4, clearing fwnode_dev_initialized on
+> the still-active parent node.
+>=20
+> Guarding devm_of_clk_add_hw_provider() with
+> of_property_present(dev->of_node, "#clock-cells"), or pairing
+> of_clk_add_hw_provider() with devm_add_action_or_reset(), would preserve
+> the original behavior.
 
-This commit adds support for the optional gain-ranges property to
-audio-iio-aux using the shared gain range helpers, exposing controls
-ordered by increasing gain with dB TLV metadata.
+In v4, I am going to guard the call to devm_of_clk_add_hw_provider() with
+a call to of_property_present(dev->of_node, "#clock-cells")
 
-> diff --git a/sound/soc/codecs/audio-iio-aux.c b/sound/soc/codecs/audio-ii=
-o-aux.c
-> index 82dbba56ec610..08339c44f52f2 100644
-> --- a/sound/soc/codecs/audio-iio-aux.c
-> +++ b/sound/soc/codecs/audio-iio-aux.c
 
-[ ... ]
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-> @@ -57,6 +72,27 @@ static int audio_iio_aux_get_volsw(struct snd_kcontrol=
- *kcontrol,
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	if (chan->gain_ranges) {
-> +		const struct snd_soc_gain_ranges *ranges =3D &chan->gain_ranges->table;
-> +		unsigned int index =3D 0;
-> +		unsigned int i;
-> +
-> +		for (i =3D 0; i < ranges->nb_ranges; i++) {
-> +			const struct snd_soc_gain_range *range =3D &ranges->tab_ranges[i];
-> +
-> +			if (val >=3D min(range->min.io_val, range->max.io_val) &&
-> +			    val <=3D max(range->min.io_val, range->max.io_val)) {
-> +				ucontrol->value.integer.value[0] =3D index +
-> +					(range->min.io_val <=3D range->max.io_val ?
-> +					 val - range->min.io_val :
-> +					 range->min.io_val - val);
-> +				return 0;
-> +			}
-> +			index +=3D range->nb_points;
-> +		}
-> +		return -ERANGE;
-> +	}
 
-[Severity: Medium]
-Can the subtraction here overflow signed int when a gain range spans more
-than INT_MAX?
 
-audio_iio_aux_parse_gain_ranges() allows endpoints across INT_MIN..INT_MAX,
-while val and range->min.io_val are signed 32-bit ints.  Unlike
-snd_soc_gain_ranges_to_value(), which widens to s64, subtracting them
-directly triggers signed integer overflow.
-
-On 32-bit kernels, assigning the unsigned int result to signed long
-ucontrol->value.integer.value[0] also yields a negative value whenever the
-index exceeds LONG_MAX.
-
-[ ... ]
-
-> +static int audio_iio_aux_parse_gain_ranges(struct device *dev,
-> +					   struct audio_iio_aux_ranges *ranges)
-> +{
-> +	unsigned int initial;
-> +	int ret;
-> +
-> +	ret =3D snd_soc_gain_ranges_parse(dev, &ranges->table, "gain-ranges",
-> +					INT_MIN, INT_MAX, &ranges->max, &initial);
-> +	if (ret)
-> +		return ret;
-> +	ranges->initial_raw =3D snd_soc_gain_ranges_to_value(&ranges->table, in=
-itial);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does passing INT_MIN and INT_MAX to snd_soc_gain_ranges_parse() overflow
-the 32-bit point counts in gain-ranges.h?
-
-sound/soc/codecs/gain-ranges.h:snd_soc_gain_ranges_parse() {
-    ...
-		range->nb_points =3D abs_diff(range->min.io_val, range->max.io_val) + 1;
-		*kctrl_max +=3D range->nb_points;
-	}
-	*kctrl_max -=3D 1;
-    ...
-}
-
-abs_diff() preserves signed int, so a span of INT_MAX or more overflows
-signed 32-bit arithmetic.  For INT_MIN..INT_MAX, nb_points wraps to 0 and
-*kctrl_max underflows to UINT_MAX, making snd_soc_gain_ranges_to_value()
-hit WARN(1) during probe (with wrong initial_raw) and on every write.
-
-Multiple ranges can also wrap *kctrl_max and corrupt the TLV bounds.  Even
-without 32-bit wraparound, a ranges->max above LONG_MAX overflows
-uinfo->value.integer.max to a negative long on 32-bit kernels and makes
-audio_iio_aux_put_volsw() reject indices above LONG_MAX.
-
-[ ... ]
-
-> @@ -274,10 +376,23 @@ static int audio_iio_aux_probe(struct platform_devi=
-ce *pdev)
->  			return dev_err_probe(dev, ret, "failed to read snd-control-invert-ran=
-ge\n");
->  	}
-> =20
-> +	if (device_property_present(dev, "gain-ranges")) {
-> +		ret =3D audio_iio_aux_parse_gain_ranges(dev, &iio_aux->gain_ranges);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to parse gain-ranges\n");
-> +	}
-
-[Severity: Medium]
-Will this break probe on non-OF platforms or builds without CONFIG_OF?
-
-audio_iio_aux_probe() uses device_property_present() and
-SND_SOC_AUDIO_IIO_AUX has no OF dependency, but snd_soc_gain_ranges_parse()
-reads dev->of_node with of_property_* helpers.  On a software_node or ACPI
-device (or with CONFIG_OF=3Dn), probe fails with -EINVAL or -ENOSYS.
-
-Converting snd_soc_gain_ranges_parse() to device_property_* helpers would
-keep the driver firmware-agnostic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797436020.gi=
-t.chleroy@kernel.org?part=3D4
