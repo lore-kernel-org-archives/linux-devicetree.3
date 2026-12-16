@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419799;
-	b=vBW5wQEyq6veI42VNZLnmCSw+30bNaHLU/DHPopkA0qUKq/r/YqC1T5GOONRhniLo9l7
-	 JJ3MBN939thwPUWKNk93vLjo0wcD/EUNKxN9ZCN3j81q997jUwrD5cr8wofxsMoJXtpe6
-	 YRmzePY1KLDUf4ThGszSMoijt6hkg1Y9wn9KOIJSp6Rl12XfCIaA6uGrA1pu3q3lbRApJ
-	 f5uTS1/Xmy7rEa2iIh+iZcvoyWtntGB44cN4FMqdzHmLwCI/pZzJe0Sm4fRqAyCEJW0VR
-	 Q+ObGhDwRAdfQg1+GP4JV7oYiVJF76T+5MP3eXiD8W6oggI00hLxC4EMGK5d+qNpfbA==
+	t=1797419800;
+	b=rT115pA8yz4CtWVVdmMfVyPoq105Wxn/AThxN8D7dTOY7MGELedy8wH5zFosWujTVdPF
+	 JqPFxzEqzb8Q7GivgFSGH9W31YWXBI+W+c+eQbj92OWHYbEObhSk30NguQhm9K9Shr0VQ
+	 tcx3S1kZExXtByT2Cn2FcAYkWaDwyan5YoB9wNkpsvOFPA6mp7DwiuNugBbC2vVYGElS0
+	 iYGzRdi4e2doLiAeN6QrKP6hehMbAwow43T45mZkD8sM4tUaOk5VR+CjDlTWD7aI+0WH2
+	 hu/4oiHjIO6Uh9I+STvKIfdXlInej0puq5frvgL4qbct+kg3AtsoPXB2uz0nilH7Rhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419800;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=H7fZ9zZuHpF5ebq4/2Y7LxMado2rOXMprTEOu0oruwo=;
-	b=HNP9iTQoeo+Nvi8gMmq7T5aQMEkyEIBPF3u1b7wbT/uGNKrPLJhMiEUXPOdU7Vylbx5U
-	 THYVIErILhXcq2B2mI2BMEMU9Z9gRc6S2yYP5wluc/dVqGsDugfwbWqSfa0N5kvqZmjzx
-	 5KGwsL0wtvsU6C6gkDngFGu7GvuBnmTXNEsBsHXBr576Kiir6IvyAcivu0qztli26fq9w
-	 5gQ8FKKKteY1/QhTDqXhETUw+lXCjK0kjA+hdDsA9q7VyZhuxTL1e7kN05TJQnVJJgh9P
-	 KdaC+kyBAwbGHjV2IhfsxHlnGqSYVcf6Quxlm3G8ReDK+SZmOyfox4Wv168lA5ohdfA==
+	bh=iqaHzaexDEn7uu1cbhh2B4R0XJu70vLuGaaQU59tnXw=;
+	b=w3yK/EwA1zJRgFAXm5y+FV6AaSiaiZWC7q0W9FfS9XiJTamMY6b+meNLSGX09LbSsHcd
+	 JpMqCzv1Lsz5tKlIUj9J3eoUt0SP82ZfjwXzeIxWxJOZZ7D0K6/CHXx2rdgNZfPwcfhqw
+	 dhKsiOl1vHzBc3HigsK2jm7/s1GdK+CXUr1DVZncAUHm07p04H+E7424tSkZMMsVjI6Hf
+	 o7PcTvSzbC+1EIcPSw6yneUr1oCSou+HAFzY873Z2WErZGkZwxyGneSPkMgUgly7/GdWX
+	 mSBPnJrBT6h0JfFDyxUgysrsuLWUNfGvqdO7Pg75VOoiML2mJt6xmDPBkMG0OI/ocwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E7ClBgrp;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gnUk4nkD;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2AA606A69C
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE2AA606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E44606A326
+	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 11:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E44606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E7ClBgrp
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c516a192844so296351066b.1
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:16:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gnUk4nkD
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1281393f8f.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 03:16:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797419797; x=1798024597; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797419798; x=1798024598; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H7fZ9zZuHpF5ebq4/2Y7LxMado2rOXMprTEOu0oruwo=;
-        b=E7ClBgrpZa0aO8TqlIJrMJrV56ikP6SQMkYQUs2WumEhKQaN+mnmW+kOH/QlbXQsYg
-         UKpVld7uzc110uaE5XFR409POXjwORXnX38wRmxC6Zqusp2qwE5GMf+zqGWpLZJBlKgn
-         tFUdgWcZj5TOWjLwN54yYO8LaKhJVTR+pOQ5M1zPfJXQfprcMrQ9/HpvbYIDd0nEj9GS
-         LG+8A0IAESlNfbhdKI8GUqi/t947RPX6igsG+gyV4XyxpfXSnxZVgmo/apfirynXLac4
-         rRgV/252zYKMt1gKxoCndzQY2T2W4JHMrH0Ro3Gzg4LUMC5cB4u3xuN9fb3K+i3j887G
-         DI4w==
+        bh=iqaHzaexDEn7uu1cbhh2B4R0XJu70vLuGaaQU59tnXw=;
+        b=gnUk4nkDQC63oxETuqsvRaPFlt/DszDx3DC+2Y1hVnl4AmeIIDZqB2sFqi1XGCbTmG
+         g6JJEQWhzKonH1/ok5M0ikNveGwcNXhfpku3BRYJWZNt0XoEify7RUhtm6iDZ+UQkYt4
+         JwAZMEU6uULdnZSZCWsRpqDqEQ3ypGaUA6F7IJXmBZbZZPLXsZ2aUl3mUYzsmI59s0LL
+         HfMxTo1UyaopVWZb5j6MduQwFz4uRRY10GV3ovAxjekkG3K/b/K8BPHiBS48zjQ1uYET
+         j3qLnPOrMDRodaAKbiByU48vSh9zaV3u39fbAjB6fHeAXwerNXNxTxO1xRqAB8jGsvWD
+         SkWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797419797; x=1798024597;
+        d=1e100.net; s=20260707; t=1797419798; x=1798024598;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H7fZ9zZuHpF5ebq4/2Y7LxMado2rOXMprTEOu0oruwo=;
-        b=UDiV1z91srIJp38ROGZwokKibyanyTYx3aw8j2WFlq2EzeLMAgwzvPJsN6CWrxQu19
-         TPbUog7kPXTIlUuCOagU+3zA6epqgpLapE4cN1HobXnUnwcbHrpPS7mThH7hoINcMGPB
-         D/H7BZPBrOiNy4oNCxXbuMsq3dCQmRaZ2BW17fRffYLruqPyiV6c1d6Yz4mt7F9qm5+Q
-         s9Hdtv0BHmced+MIoCbsAoy4rAuC5kY4hwZnefxQhnV+bCHaJmFbhf1lALnno7ylc3uQ
-         hGIEdOfzVOQloZthInO6uzS4u1Tj+xbv/cZc4w6Ws1ApUHGom236HDT1K9jB6AR/6cBu
-         3DAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlQIlefBmGprbSsN7PdH5P30UWgCbY/1KAnhPF1swEQJA9r+An/VmW6J3ER5lllTFStiR6l15b9scs@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFhqIDiuhjKrSkzDaPaOPz+l0z5T4e7bLS1+CgHnv1YmuCZBu+
-	ajTB4M5iBAIWeXc+n4GwNskcMbr7YGyeuJFK1yikvNdwKH7ZBalcdRaOpbMUPch3xvE=
-X-Gm-Gg: AZFdTZcXcp6Ods1GbrTZVdri6qQakUOfQuabW7ovqq/DVqRRyzcaTWkcJQzpSvbswXY
-	syiohbiFQWKwFSdsje/PptdSD99Eou+v1+3HjXvbvnHyFGDsb3KA/Die6JdIDMPiupR/Kie3+fk
-	e2Mm1XVcw+IrTXqlHaO7bXkilvPxKWxztI+J3Hhrz0/qF9SQTFrbKndqfmQJVKeZXojdShHdRrW
-	huTMz1qenOsq51G0sHSmB6ojYptLmkM3GGSHkkOqqxw1CTDI9op6F03Pw05qHo8xTkGI99qohG4
-	bSKZthSSlISCTXnttrNgz11OYCyke7muDrupWXi5x6/SeAoxR+8THaZ21Ekf2efL2B+oRCb8VR4
-	UK4bvf/TA7eVk5Gvf6fhRO40EvhNmSAxHlvH8/pRtE9Tp0s+TqO11kXKx2h6cJP34KPuZeppzEj
-	LVfyT/wCyHzknonFB3JhEga49BUw4MZNPWKTiQCl7k8sEaIC01SosK9jMUad060tHfm2wHHpUlb
-	NQN5Nz9KpkRdtPC3gXPR8jdvK1EDK36l86dFaD47kNWzlUIf8sWGk54d2ioIri/V0zZKbM7+78L
-	pLMV36BJ5C6dkshoZKcKk6FTj6t7TFATo45fDhktJTGJlQ8=
-X-Received: by 2002:a17:907:3ea9:b0:c55:7046:e095 with SMTP id a640c23a62f3a-c566e429193mr213069866b.2.1797419797264;
-        Wed, 16 Dec 2026 03:16:37 -0800 (PST)
+        bh=iqaHzaexDEn7uu1cbhh2B4R0XJu70vLuGaaQU59tnXw=;
+        b=ovisqI+nAT7qg6sd6QaxP7nldbt6N9p95SXWmXIj3AMHqarpENFlt6+Xhurmuwr9es
+         xsXnPzKsDmSAMnj7+JchKsppP1X8iOA6H8pN17X9IQzB7ps3QRqFwEcLKmcU6o0n/rlA
+         L0v8rDnl4DFt3jzJ8Dw5ordyby3GC+cB48jKMldNe8HextZfCtRqRJIgotcfg/DvXJFq
+         Zo2F3G1NVHAfYL0Znb3rx8jbE9mU8G4yZTbIl9Kc6ruxwtQC4d7IlYNdp8qn4go8WJao
+         qZVxMPLFTGgn3VdND+1c03yrxgdlz8EyfW/z0D+48m+KUOYUeKrwJSldDDOrZx67TS8n
+         zNBg==
+X-Forwarded-Encrypted: i=1; AL+hErH78zIBpsJ5rOwx4fS8XNppLkO+MXP1yg88wB6iMN1zh9NFcZn1ufkkBNr9tvPIT+c8ZaIdz9nx2Kpu@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJ38mwztpEQ5/BbrpRLSna3j2/r+98g7dUGxavxE1+gwPgAZ+L
+	v5ndY3BwrorQWKsld/VBNhn82+/gqKR4+eSDlvc+APS++9zjd4O9ZA3Hx9auQiRHgSs=
+X-Gm-Gg: AZFdTZdVOjxDHC0TqkLU0HimjzQ5diNdGMxTROod8A909dPjLHeoECZF36jMVPuyk/k
+	KHF88/DIBeM0EedqKp6MNzDRW1CZjcdul9zw6kBtEapFVbkEGWHLVi0IjbiJe6fIl17JQyxzZhL
+	f4ZfAfOHeoxz3Zuhr5Xa95/K9ZptUbGd4yIgXrEScMB5bcjUY+fS0R0/ZirXawNpYmrxBrvrV5c
+	DbK6u4btpZiyBzJf8pWii77Fj0MVhELqd7sC8kKO+Xpc406p7LRS5PPef3Fu+fT/Q8QcatOKBCK
+	kCgyKpM25jaVg8yXuzTvjBBu//HohkKJakR+nq2o5tcArKfN+CVwdxw10Bl5RRJnj0Kf+5ujhBb
+	5vPSCstJmsmPZmwfCRFBw404jDujIX+ETUWgH03ggE1POa/tosm/FOhXjsTgX/0jdHjYzyIMp2Z
+	9cHOEKZ1PpefdOij/SUwAr/yCZa2ig94BtKVlemW+AvOfoXAf7L8AghM3g8/+OQjhX8cSLLDw/u
+	8CZrXI20qzyo7hhlwTZ8Lvhsf2nyN4DRjzRdcRA9PH6fvOMz/Op0jdqunkEJe+tnLdvQSL27S1n
+	nusavIrQGR7E0TpIeObznUrfLYJCeaD51vrczRgRAsAjAsWe
+X-Received: by 2002:a5d:64c4:0:b0:49c:192f:cf20 with SMTP id ffacd0b85a97d-4ea7a791e04mr3275780f8f.6.1797419798538;
+        Wed, 16 Dec 2026 03:16:38 -0800 (PST)
 Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7fdsm5015937f8f.30.2026.12.16.03.16.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:16:37 -0800 (PST)
+        Wed, 16 Dec 2026 03:16:38 -0800 (PST)
 From: Valerio Setti <vsetti@baylibre.com>
-Date: Wed, 16 Dec 2026 12:16:24 +0100
-Subject: [PATCH v6 6/7] ASoC: meson: gx-card: add support for audin FIFO
+Date: Wed, 16 Dec 2026 12:16:25 +0100
+Subject: [PATCH v6 7/7] arm64: dts: amlogic: gx: add AUDIN node
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-audin-v6-6-8589dad916ff@baylibre.com>
+Message-Id: <20261216-audin-v6-7-8589dad916ff@baylibre.com>
 References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 In-Reply-To: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
 To: Jerome Brunet <jbrunet@baylibre.com>, 
@@ -109,71 +109,112 @@ Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Valerio Setti <vsetti@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2209; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=llzBv11NHDcW4PlscjTwbkI6FuBtTd6N4cTFUZnvLc8=;
- b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxTwHo194nrxUu7HszubSztMsR39+3pe9JEjdS0Tvo
- MmHZSbOHaUsDGJcDLJiiiws0+/9LihVe2iccLIAZg4rE8gQBi5OAZjIS0uGvzKfP/xasO2kg9ys
- BKOzEy7zRl84w/JqffqSIz6erVpauucZ/nBcPfbnbq5Qmv6C5pCpfxvZ3dYoWLDbnV4osNZCdmp
- EDDsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3120; i=vsetti@baylibre.com;
+ h=from:subject:message-id; bh=X7Zh74NXo3niJ8L4QUD72uqNubbsMRjqTfQmienAoyY=;
+ b=owGbwMvMwCV2z3ty7kUrRgbG02pJDNlKxTw7qt+cEIxyNV1pF2B2eu3bDXtFZth/Oy9mGVqve
+ Xr3gxjbjlIWBjEuBlkxRRaW6fd+F5SqPTROOFkAM4eVCWQIAxenAEyES4Hhf+idK/Jfc3lmvj+l
+ ZlbDIZWXX2j2eFb5BY2zIoISXV5KBowM21x5Fjy9ustKJnVRotkapVTlc0YtoXw90z2v77VwcbF
+ hAgA=
 X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
  fpr=0497DEFB707526E13360C970DE4B936DD13A0100
 
-Slightly modify "gx_card_cpu_identify()" by making the compatible matching
-string an input parameter. This allows to easily support also AUDIN's FIFO
-with minimal changes.
+AUDIN provides audio input support to Amlogic GXBB/GXL SoCs.
+
+What's missing after this to get capture support working is to connect a
+capture capable codec to the SoC. For example to test these changes an
+NXP SGTL5000 chip has been connected to an OdroidC2 (GXBB) board using a
+custom hat board.
+
+The following additions/overlay are required on top of
+'amlogic/meson-gxbb-odroidc2.dts' to make that hat board to work:
+
+    #include <dt-bindings/sound/meson-audin.h>
+
+    &sound {
+            audio-routing = "AUDIN I2S Formatter", "AIU I2S Encoder Capture";
+
+            dai-link-1 {
+                    codec-1 {
+                            sound-dai = <&sgtl5000>;
+                    };
+            };
+
+            dai-link-3 {
+                    sound-dai = <&audin AUDIN_FIFO_0>;
+            };
+    };
+
+    &audin {
+            status = "okay";
+    };
+
+Then, from userspace:
+
+    $ amixer sset 'AUDIN FIFO0 SRC SEL' 'I2S'
+    $ arecord -l  # find the "FIFO Capture" device
+    $ arecord -D hw:0,<N> -f S16_LE -r 48000 -c 2 /tmp/in.wav
 
 Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 ---
- sound/soc/meson/gx-card.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi   | 9 +++++++++
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi | 5 +++++
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi  | 6 ++++++
+ 3 files changed, 20 insertions(+)
 
-diff --git a/sound/soc/meson/gx-card.c b/sound/soc/meson/gx-card.c
-index 026f8e9fb680..c99cc7adb92b 100644
---- a/sound/soc/meson/gx-card.c
-+++ b/sound/soc/meson/gx-card.c
-@@ -66,10 +66,10 @@ static int gx_card_parse_i2s(struct snd_soc_card *card,
- }
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+index c1d8e81d95cb..76ce1a561ab8 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+@@ -436,6 +436,15 @@ watchdog@98d0 {
+ 				reg = <0x0 0x098d0 0x0 0x10>;
+ 				clocks = <&xtal>;
+ 			};
++
++			audin: audio-controller@a000 {
++				compatible = "amlogic,gxbb-audin";
++				reg = <0x0 0xa000 0x0 0x400>;
++				interrupts = <GIC_SPI 7 IRQ_TYPE_EDGE_RISING>;
++				sound-name-prefix = "AUDIN";
++				#sound-dai-cells = <1>;
++				status = "disabled";
++			};
+ 		};
  
- static int gx_card_cpu_identify(struct snd_soc_dai_link_component *c,
--				char *match)
-+				const char *compatible_match, const char *dai_match)
- {
--	if (of_device_is_compatible(c->of_node, DT_PREFIX "aiu")) {
--		if (strstr(c->dai_name, match))
-+	if (of_device_is_compatible(c->of_node, compatible_match)) {
-+		if (strstr(c->dai_name, dai_match))
- 			return 1;
- 	}
+ 		gic: interrupt-controller@c4301000 {
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+index 5c2fe9dc4f80..4dee8ac71dae 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
+@@ -84,6 +84,11 @@ &aiu {
+ 	resets = <&reset RESET_AIU>;
+ };
  
-@@ -96,21 +96,23 @@ static int gx_card_add_link(struct snd_soc_card *card, struct device_node *np,
- 	if (ret)
- 		return ret;
++&audin {
++	clocks = <&clkc CLKID_I2S_SPDIF>;
++	resets = <&reset RESET_AUDIN>;
++};
++
+ &aobus {
+ 	pinctrl_aobus: pinctrl@14 {
+ 		compatible = "amlogic,meson-gxbb-aobus-pinctrl";
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+index f257fe3860f7..5b7c1addd30e 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
+@@ -100,6 +100,12 @@ &aiu {
+ 	resets = <&reset RESET_AIU>;
+ };
  
--	if (gx_card_cpu_identify(dai_link->cpus, "FIFO"))
--		return  meson_card_set_fe_link(card, dai_link, np, true);
-+	if (gx_card_cpu_identify(dai_link->cpus, DT_PREFIX "aiu", "FIFO"))
-+		return meson_card_set_fe_link(card, dai_link, np, true);
-+	if (gx_card_cpu_identify(dai_link->cpus, DT_PREFIX "gxbb-audin", "FIFO"))
-+		return meson_card_set_fe_link(card, dai_link, np, false);
- 
- 	ret = meson_card_set_be_link(card, dai_link, np);
- 	if (ret)
- 		return ret;
- 
- 	/* Or apply codec to codec params if necessary */
--	if (gx_card_cpu_identify(dai_link->cpus, "CODEC CTRL")) {
-+	if (gx_card_cpu_identify(dai_link->cpus, DT_PREFIX "aiu", "CODEC CTRL")) {
- 		dai_link->c2c_params = &codec_params;
- 		dai_link->num_c2c_params = 1;
- 	} else {
- 		dai_link->no_pcm = 1;
- 		/* Check if the cpu is the i2s encoder and parse i2s data */
--		if (gx_card_cpu_identify(dai_link->cpus, "I2S Encoder"))
-+		if (gx_card_cpu_identify(dai_link->cpus, DT_PREFIX "aiu", "I2S Encoder"))
- 			ret = gx_card_parse_i2s(card, np, index);
- 	}
- 
++&audin {
++	compatible = "amlogic,gxl-audin", "amlogic,gxbb-audin";
++	clocks = <&clkc CLKID_I2S_SPDIF>;
++	resets = <&reset RESET_AUDIN>;
++};
++
+ &apb {
+ 	usb2_phy0: phy@78000 {
+ 		compatible = "amlogic,meson-gxl-usb2-phy";
 
 -- 
 2.47.3
