@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520457;
-	b=kwf5wZFZR7GTHz0qnNC8ygIA9l5vjk04rnM7N2acAi4CxI1r42WcWIFUeG9E0T+SWlOL
-	 kDm2DqWqlqxn+uZHpLtPCAt44/iZOWpWHbIstDEQAbYSmOoboLf1tNIvomHOsvaOXUZyX
-	 NNskyWOGq6QiglJjpF34x4l3cLM31cGrEkmSgOlF8R2DzLYQno4eYieDr0STAFXQ8pKot
-	 0yz3LCO7iXKgy0xKJq68a2p+FRNJtATfrfNODggDOpai/IHnGi+hKe1VVsG+kq05BdP7G
-	 3AjReIE7dVxwCII2fAlYkcAzjUltGHDYbkp1HsBt2AeqSWAXiIIaZjNvMglmmr/zwtA==
+	t=1797520694;
+	b=kpGuTpJ8g3zG5vv1dStEJM48/apmjcd+OrKa7di00RapNrBo5l2DhyIBqqDE9OH/uekv
+	 aCY0+XBPOR8IpSzJ/v8RllAYg66FgUnizrAJOJzvHKUyGA5JmUF6KdG482iRyMRl4ATDn
+	 lDTOLxIdsX0ybT4gxpKXWcssBRwjB3lUfFUvhhZSzGHp+Kxze/IcGS0QR1L4PQEumqvRM
+	 mPxmhJrYqOljEb75bNI6xZS8Gv8ekRQx/5syCAwmgvAuvSkalpEiqI4/be6tXONJvk88T
+	 oMWWp+1UV+HQk7D/u0MS7miRW+tmfz0Ql6xKmwBgWlvi+DFftqoAxdvdXYWh+p8PNcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520457;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=2a4NqL0tox6XRSX7/EFxUu4qid0zj4TzzPmzp/e4w8Y=;
-	b=TXpo/3gte6WFQCas7gVVHisfHxfocSLIFWWQ8jqdY+UwiFOrT62ruobe+mMZNZtc5+i4
-	 7XwJhylDKYOap0R26NqAEZvuO/1/MCzWcZaR8dn7P9+OKArXboG6iBUG1fSyynHj058h6
-	 xPFtpOhXo1HSekMLFteum9wuEc60wcGxXE6M06SoGiNa4IGcEE5p8p0GP04UX396cNRsC
-	 mJyhckgaHVzFH2wzx6HiZ1NgzaMhWJ39C60GfnwKTIkD19qEAyZVn62+qzlF72cpwuosI
-	 1EHms4deWdC4iWiXwj8hIkHfadIJx3sDowH2sa97gh6iu4YBDJgm10Ep2xrYS5yRqGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520694;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GyGx/QVwIBTSFgcarBi70ijv7h3J/tT/Y3Hf3BSQFe4=;
+	b=RlZuY1Q5OzuxHxTR3wYI/Db4BDbQtrKAQEPnOarRqsJlczuNQ5OZtOQp5FH9wk6M52jl
+	 IgAHtmgOn5ddhLwTzM9SvVmnwxB+8v553FwLY0HFtFOMcn5KVgJMge2IuIJ9mIhiQCUSV
+	 lKQYEOL5sq5NPyKvnU6j2SPnNBpE3VWbU2SfDthnENRAljWHB5dTKFpaNueNznFlegytS
+	 2ZB+eV0aMqM89W6YEvhoeNvsZbMDWKY4nYAav05rYbn3qh2+nwmJ/7Ws6Wz9LMeNezRrx
+	 n1wlv5lbwvBPnI+5DxbrWBzqN9h186vU9z7wIvdVE4dLc0Kl14kY0v8w2tVtQ9LGA9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VnZXjRK5;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqSm+z2v;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37184606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 15:14:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37184606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACEF606A32E;
+	Thu, 17 Dec 2026 15:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VnZXjRK5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 8BB824E419FF;
-	Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5E670604ED;
-	Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 945B1103C1F34;
-	Thu, 17 Dec 2026 16:14:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520449; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=2a4NqL0tox6XRSX7/EFxUu4qid0zj4TzzPmzp/e4w8Y=;
-	b=VnZXjRK5xT/s76enV67ukx+G9MX3XuP3dfT/WX7MTDJBgjAKys41tMHEf58/E388uGbSg4
-	qCFr9HrnQ3TWSAgLAbRIt+3BFV5QjYrwHJGEwO5MlRShYr/VWs6TmxYODcn8fvuXr5Ss/+
-	oja7vecxfOQA9hYWb7vcd2R+dk5x5ExxK3C7ab+oWcBUm+CcQ0lpEhdzRkZIRMlsuCn/iR
-	wXee7JMNph0kuL6ZQnYDuAaUmrmosdZegXsCq+FrqbInBTAtbx2DqEN45BdlFZk1z9IOID
-	TEc+AZFWu4ijBfaGjSNOBdBtikUerACZyikkg6R+XE1YOBtwE2ntxH+tq139Og==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 16/21] phy: cadence-torrent: allow config on an
- already-configured DP link
-Date: Thu, 17 Dec 2026 16:14:06 +0100
-Message-ID: <kArCUN7XTVqGfo0caBNO4w@bootlin.com>
-In-Reply-To: <sashiko-outbox-261830@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261830@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EqSm+z2v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8DF1F000D9;
+	Thu, 17 Dec 2026 15:18:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520693;
+	bh=GyGx/QVwIBTSFgcarBi70ijv7h3J/tT/Y3Hf3BSQFe4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EqSm+z2vyg3t3YYjTDM4u0L5RpHduN2l2r0Qc3UP4NJWs3rdjCw410IfLqB9jSa+Y
+	 YgFxKT9z+phLjSGC3/kw71rOGS0QD/Y2VeZC8CWfw7lTLMpTCD3cuIBUkIOX1h2AZN
+	 timzZ7aOqJU6ywdDr1DjsDfJNoCRvrya8e1+9nu/dvAAvKKdbt/c/GyOjI6RIE53Dz
+	 1WpjPLCBtyJ+MdkBiZarrvzoykhO6A7UIb42SEKc2xDMNr5NHtGyFX48uMaiUjNC1k
+	 PriddiImnMl9rJBkRMVkIBzIcVvps5/sMbn46ZHNpSLGnhjY5xbIVWkwepw1wU4kE8
+	 gr7NIiGaEPOpw==
+Message-ID: <sashiko-outbox-275544@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/6] hwmon: (ds1621) check I2C access errors
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Tianzhong" <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-ds1621-v1-v3-3-f56f685d27f4@qq.com>
+References: <20261217-ds1621-v1-v3-0-f56f685d27f4@qq.com>
+ <20261217-ds1621-v1-v3-3-f56f685d27f4@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,137 +60,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 17 Dec 2026 15:18:12 +0000
 
-On Thursday, December 10, 2026 at 7:21=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: unpowered DPTX PHY_RESET read during
->   probe
-> - [Medium] phy: cadence-torrent: tp_dp_find_used_lanes() can store
->   invalid num_lanes
-> --
->=20
-> commit bb1430d76586f3c3bcfa50cb993fa295bcbd3d24
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow config on an already-configured DP link
->=20
-> This commit allows DisplayPort phy_configure() calls when the PHY was
-> already configured by the bootloader, and recovers the active DP lane
-> count from PHY_RESET during probe.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 40ebddcce821a..f9ca0d1f6699d 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -1338,6 +1338,27 @@ static int tp_dp_verify_config(const struct tp_l=
-ink *link,
-> >  	return 0;
-> >  }
-> > =20
-> > +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struc=
-t tp_link *link)
-> > +{
-> > +	u32 mlane =3D link->mlane;
-> > +	u32 used_lanes_mask;
-> > +	u32 all_lane_mask;
-> > +	u32 value;
-> > +
-> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
-> > +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> > +
-> > +	/* only keep the lanes not in reset */
-> > +	used_lanes_mask =3D value & all_lane_mask;
-> > +
-> > +	/* only keep the lanes with Tx differential output not into electrica=
-l idle */
-> > +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_=
-mask;
-> > +
-> > +	/* update the number of used lanes */
-> > +	used_lanes_mask >>=3D mlane;
-> > +	link->num_lanes =3D __ffs(~used_lanes_mask);
-> > +}
->=20
-> [Severity: Medium]
-> Can tp_dp_find_used_lanes() store an invalid lane count in link->num_lane=
-s?
->=20
-> tp_is_already_configured() checks the controller-wide PHY_PMA_CMN_CTRL1[0]
-> bit, so a multilink SERDES where the bootloader only brought up a non-DP
-> link leaves all DP lanes in reset or electrical idle.  __ffs(~0U) then
-> overwrites link->num_lanes with 0 (or 3 for partial masks).
->=20
-> If the system suspends and resumes before phy_configure() sets lanes,
-> tp_dp_phy_init() calls tp_dp_set_lanes(tp_data, link, 0), leaving all DP
-> lanes in electrical idle, and tp_dp_run() enables 0 lanes while returning=
- 0.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hwmon: (ds1621) commit message inaccurately claims temp_store()
+  locking fix
+--
 
-If the bootloader has not configured the DisplayPort link in a multilink
-SERDES case, the detected num_lanes will indeed be 0, and the DisplayPort
-will remain non-operational after suspend/resume until someone sets the
-lane count via phy_configure().
-This is expected: if neither the bootloader nor any consumer configured
-the link, it cannot work, which is normal.
+commit c483ba458ee731ca08f155223d0d38a4479acce5
+Author: Miao Tianzhong <3514767322@qq.com>
 
-> In that same multilink case, tp_phy_init() also skips tp_dp_phy_init() wh=
-en
-> already_configured is true, so PHY_AUX_CTRL and PHY_RESET bit 8 (0x0100) =
-are
-> never programmed before tp_phy_configure() runs.
+hwmon: (ds1621) check I2C access errors
 
-There is currently no use case for that. Still, it could become an issue in
-the multilink SERDES case where the bootloader configured the other link but
-not the DisplayPort one. This series is not going to add support for this
-use case to keep it as simple as possible.
+This commit checks I2C SMBus access return values in the ds1621 driver and
+propagates errors to callers, updating cached values only after successful
+writes.
 
-> > @@ -2803,6 +2831,9 @@ static int cdns_torrent_phy_probe(struct platform=
-_device *pdev)
-> >  		ret =3D tp_configure_links(tp_data);
-> >  		if (ret)
-> >  			goto cleanup;
-> > +	} else {
-> > +		dev_dbg(dev, "already configured\n");
-> > +		tp_init_already_configured_links_opts(tp_data);
-> >  	}
->=20
-> [Severity: High]
-> Is it safe to read PHY_RESET from tp_data->base during
-> cdns_torrent_phy_probe()?
->=20
-> On TI K3 J721E (arch/arm64/boot/dts/ti/k3-j721e-main.dtsi), dptx_phy at
-> 0x0a030a00 sits inside the mhdp/DSS_EDP0 block under exclusive power doma=
-in
-> k3_pds 151 and clock k3_clks 151 36, separate from serdes_wiz4 (k3_pds 29=
-7).
->=20
-> cdns_mhdp_probe() calls devm_of_phy_get_by_index() before
-> pm_runtime_enable() and pm_runtime_resume_and_get(), so Torrent PHY probe
-> must finish while MHDP is still powered off.
->=20
-> When tp_is_already_configured() is true because the bootloader initialize=
-d a
-> sibling non-DP link without powering on MHDP,
-> tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() reads
-> PHY_RESET unpowered and unclocked, risking an external abort or bus hang.
->=20
-> Deferring the PHY_RESET read to a phy_ops callback, after cdns-mhdp8546 h=
-as
-> powered on MHDP, would avoid touching the register window during probe.
+> The resolution is now read while holding the update lock in temp_store()
+> to avoid a race with update_interval_store().
 
-Indeed this might be an issue. In v4 tp_dp_find_used_lanes() will be called
-from tp_phy_init().
+[Severity: Low]
+Is this paragraph accurate?  temp_store() already held data->update_lock
+when reading data->zbits in DS1621_TEMP_TO_REG(), and this patch keeps the
+same lock scope while staging the register value in a local variable.
 
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-ds1621-v1-=
+v3-0-f56f685d27f4@qq.com?part=3D3
