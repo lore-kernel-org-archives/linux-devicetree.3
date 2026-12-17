@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533286;
-	b=fAwotpxtPSV56vF4X69exHpFnvQyERB/jeuSQJRQrhHzJlq59dd/ezVyD8bDV7DeKhmY
-	 SDV/m6YaV36Ejkig7kMn1FY0lTsh3Br3VeHtniV/eWiIMIWXKvyCMmg/SzzWwDRpyd5Un
-	 EcvZGzVSOL07rAKQd0GzJ9mfhLwHuNGS9KUqQAHUCgZxECWeLVUIKD1Q3Bqa1qNbNuQSE
-	 vxqhHHFvJFz+LF9bt7oo5QKi2xTR3IEwqqkkKzE6urEbeFNRzofrHZjjJO4xigZg3X5zQ
-	 CttpLzIVVlKRUhzeYi/y/ZIDcS/+OSlzWH3coTgxVOtlegSPFHEe/4HHVfr+XcSSlnQ==
+	t=1797533292;
+	b=ZRociMOfVVIRqCwDwwS2vm9bGMvsGA6TBTDW+y4wNST9JmsdiIq5zpfCEKV4pGUw3U/V
+	 2NWBDetJdBZk3AutmXvk0Fy26FnMUp0/TaYeZMrmiQprNfbkp0vbkCLBxkuQ1vU6NBzLE
+	 JSo2+fAqCbW26xwK0hUHsIO2n9RTQORb0enR/6nxKj3/HzsG5k6NJJXydBs7WyMvke4fH
+	 Y1tFHb5O9SUDX0agczrqsLcXMOrelvexGwyOQpBbrrr4+ENp/Fn5Fzqf97Q3kzLD5TPTO
+	 hUBRuCiLbDaOtoxChTIjLkb+WfRxvZGMWbJ/gIs3lLA+EfWFp+FIVAQmQ+juQ2OM9lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533292;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=L/noHVHM62BXLPmo07AKdIuhOMioABO9xnQa0g91SC0=;
-	b=yN2PASoMTDGVw05NBmMTUJJX1WLOY85ug4woRGDwBWPj3y1l568EaWHKPCHX+mRi7REN
-	 XZib7wBsBgrMqhkqmf+nFkr126H+DycI3qef+twXnB70pwoLcyEK7STcUXEbsiDEHl/Qc
-	 Pvl60RYxwizbLIWs+DFCZ5B84KR/p7ZHVERROKepJJb0VkQH9HI84UM0AOldNc0TBu385
-	 QNIBQhAEL65qMHrdGPgszpGQtI2lwhguehk3B/6bfsejJ5MyH+/YKLUxC4ApyiNoEi5/i
-	 5jLuNIX1Mwl9RdbP/WNuuz4Q1SF0T5I2jgIY6C+sgknJa5axbaF4IeOkxJWyMRLN2qQ==
+	bh=5lotVV8z9Pl9WAc5lfohLyTAFkBNoglaVTN5kk/vvLo=;
+	b=t3qXB0Etay+6Zrv47qSqXIgv6eCZJNrZ3yeL6vXfWknoJmyq/IcW//6fDP1Bpz7PlNta
+	 SZlM0rcmQAdjAefcNfbjDkqb3ofehO1TKXhV7eq+a+84xb2PpNfbhobWoDnDG+auGp8/r
+	 2PayPPOfGH/Fl1qLTJYifkzL/IOTyxM027Fr8b+wmHGvWQZwCggIk78ULn9UclvQjbdmk
+	 fkzg2Jp2hJjl29nQkwwoqou2lLwVY7Tmfd5m6fvFYP3RX2e3DLFC+yW3GRRhphepiMlcP
+	 PG4Bu8CltRawaQqL3teebHc+kULOpK67SOmU9tr1MyD0J3QhPS0YLHPOaYOt+iWTkkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nJzoK9gP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IoZPdVN6;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KZ4ZtPu7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JVdDRdua;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1A8606A6B8
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1A8606A6B8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5566B606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5566B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nJzoK9gP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IoZPdVN6
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8WiY4068245
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KZ4ZtPu7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JVdDRdua
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Wa22101060
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=L/noHVHM62B
-	XLPmo07AKdIuhOMioABO9xnQa0g91SC0=; b=nJzoK9gP8G0Ba8krpBXZ0NZt9oi
-	HSLuW0tFCNsh2KOSF55jd+XdysjwQsryJYOwL+3m6MTj22Ypejwelt6fo811I/3j
-	RBMZGdNFhJuBOK3iV3WMwzORmJC/wI/fBVKR6nj4oB11uHi6siiUEQBzRLbB0c8N
-	4l0C25gl2pSXJDav6VeFLYkjDQSIbm/SgHDVjOAMb9bDdiEvAFLPTdg5hH2DD6TJ
-	YYIglbbCFi1FCZ4y3vDVf6CWc4ucDH/yt5uHz9n65vSMITpJYQ3ntEF6MSBVqkBO
-	9bHjScBU6k+W7j2KFC3f6p0hicai0uqQwf+moDcL5a/JaoTdjSj+44U2JCA==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yjtua-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=5lotVV8z9Pl
+	9WAc5lfohLyTAFkBNoglaVTN5kk/vvLo=; b=KZ4ZtPu7eAvlmP36Zjo156NOoHA
+	bnFPdr8jZVkvZhHUR3UPxckGQ1iciQZggIUgrSD974wPjL19q3GtBMUoZGW/zwc1
+	kpJ9Q4u2zSo3yzDsxcxwyrsosg8Ww9/vuufX1OJifc618uQmo5jsTVnXvJMGwWg/
+	Eg+zcrLIBAMWx//aXfRigRCiOcU/vj0U5Pbph3l+Z5g3gUgW5bg9BAdEusW9f68o
+	UL0dL4gRUL/TlqenakCFlPBdDGzuJN/tecDZ6TfpvT2j8QQc8vJJ91Awsn15z7ch
+	BSfCodpZbdAQPhjlgrVfr3TTR6/dsHN6lBoJdKEtPYjMAxxBKRHiOZ8Tozw==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvejbay-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:05 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1426c0ee8so18201375ad.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:48:05 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:11 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so16318215ad.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:48:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533285; x=1798138085; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533291; x=1798138091; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L/noHVHM62BXLPmo07AKdIuhOMioABO9xnQa0g91SC0=;
-        b=IoZPdVN6RYNoL6PH1OAxBYTA6ZPpuDuc6+ggiptSNBlWXjMgSo4uWXmkCwDQX4KfvZ
-         jKibbTbMtNUjmd8FUjy0z1OtlF2xLFVOvharw90y2I4wZQdSQe5b6mIayICH9t0JiUsh
-         vkZr8ravPFNaMwzA3UDY03qjVEeSkmsX3K7tpWupEgwpuVRm1V7/KTVIWxAOgJB70+qB
-         slKePDN0fpSenoxop8SQf9UWWWHKy7wW3fug66CCGWcoxaov7fIdwLKSMUZa0ey0YMJN
-         IKwxF3LBRMGfwSEkNFfHRa2w2b/9IfbdllnCYOIJ10KLtEHNvrME6VQ6FsJ4A+kzgc9L
-         GGKQ==
+        bh=5lotVV8z9Pl9WAc5lfohLyTAFkBNoglaVTN5kk/vvLo=;
+        b=JVdDRduaJbs+d/MuvKMh9HHhUVLv+5uR+prah+LO51R1bO0c3o1/RmusL8Woz4hI4i
+         al/KU/Mtcm6H7lZiPGGziyQOrWbFJrQkH5w17D6GpHsgdaBCVFQIBZKzAhrZJQ3jo4u/
+         VxOWlg9P9mzq305QCNiYT+rFjjOrMu6vCB013tnqf7wenzXBCeJa9SKRIoHoZGqmqv1G
+         9l0yNuxbIgwiMxLFyrJNnvx0hAJXVOphFspPlxgQCcmzTrZiNtPsLPrkoe/0YDE6O0Rk
+         cvjHEoVmz/kvYNFdKqmhTdn9XQCd5biZKPGTbYnTc7SPrPseKgLPzAO8Nkeu3KscWpva
+         wwcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533285; x=1798138085;
+        d=1e100.net; s=20260707; t=1797533291; x=1798138091;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L/noHVHM62BXLPmo07AKdIuhOMioABO9xnQa0g91SC0=;
-        b=j2ioTmAotgeXMIstnPtArBY5RR3W6O9CJOe+GBZRYUoP5U2mCKxxMfZ6DprFfhM8gM
-         FSVLoTvHAyMmY3XOp8QpshJstUea7QWcSk5C+Gpvm2fTx2CrJAxv3zYHdI/SHXLQiysY
-         o0WS0U/2DFjKY9U1+rbjkAichWjW7vuawpjGbQIJdP+q4BNCUq11+U1mQKLmkMhXVcMO
-         kEbtKFRW3OeN18QFL0ohpnZXn1ycZNbWANajkNuU7sUttyrfTHy5wFUZlqoyBdsJe3f0
-         ayaQie5zd62/NgTHaPNeK3drmuGVH05i1G9KMgcdZDcnke/oODNrYrsoed1MT0FCIu7k
-         KJ6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHaE8nKDpgTeOSKgKx4Bhk6Blcrg19vNzDckv+zx8q9xDiE9Lu3V3sj5HW9V5MqlkSbZAN0RhVECea2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuu7Z306yyrgAPjOgtQ24dChZN+A3gRJl1f9wMbMrT+F4w3GYC
-	195BoW9oK3ApqNtkJAFnFehpdEvTKtZR28TmXe3RjnToi/6QiR0K3dzCFkmqTk7NIJYRQI+3MMs
-	AwSppBejtFYVU7wZE4/FKSzbAKLvGwoWl/1xqb3+EbqR84i8hVlymLNcD9Zw+bkRK
-X-Gm-Gg: AZFdTZeD37cvDiCNhoQz6CV8R+emZU032VAHWdCwqEgyk5xYFkZoXWrU8zhjGeoyFCY
-	XG6BSUK6P4kvdvaubRm0nLrZDDKgKbYyZPwuNnxjuyfsABm48IYYchMDakJsaw+60Z0P6bncw9V
-	5X+iqzvfqaQ69FFnuQvY8oE2YGJBZbGCTyZQBDfrRb8lTpk138NyEqi//Opx7mmI3lmW9KDTI75
-	xjxawHlAUP77CsVuRZS5vuKkr/Ts0q1svY+JMotvaxjiNfhJ0ZXDj1hFJkVKFJRSOaO8pdFVJ2w
-	la5aNN/WyRPFxRb8tae42N8+Q5svdohAW39YpYlmzm8HtgWkN5knDd057A2c5yoxkzryadzaa8N
-	wlaMk/7dlvvr16K01raOTwdP0E1Ehhrxfpg9P+/fsCvZ9dC4aNfnssPSa05843IH+QTg7hctesz
-	BqAV+22HDWZ7dj
-X-Received: by 2002:a17:903:22ce:b0:2e9:66f6:7894 with SMTP id d9443c01a7336-2f548fe9a37mr27322155ad.40.1797533284925;
-        Thu, 17 Dec 2026 10:48:04 -0800 (PST)
-X-Received: by 2002:a17:903:22ce:b0:2e9:66f6:7894 with SMTP id d9443c01a7336-2f548fe9a37mr27321915ad.40.1797533284421;
-        Thu, 17 Dec 2026 10:48:04 -0800 (PST)
+        bh=5lotVV8z9Pl9WAc5lfohLyTAFkBNoglaVTN5kk/vvLo=;
+        b=tzAvdOZXFzaaxcankqs4ZliACR108PgAc9lHszR4dJV7/MeV2z1F/5V7d9iiWaeCBk
+         9LZ2jnzwidGk39TJx/xsr7phMd37thO7sAT7/JJtWwSFacYLfaupcv8c9wqW5SLP6FyP
+         il4lSoQ/sYJkSH70iE7FljZENd70iSXI2L6VWuMDWOidqxbPF+mkxZQ8znTCVj5RZ3RU
+         G0Md+vTTY9PjifzW8hxwJsfm3FVdtM6efCp/uQ28gb77QEQqDtLl7iNPT+nlRowSF803
+         iN57cS+avgMh8afBxW7lTO7JZXy736mgN4iN6Fs9U/5anKpQLwVlxqSwhVjyve/fJwRq
+         Btmg==
+X-Forwarded-Encrypted: i=1; AL+hErGz7pYCtqsA5HvQftiu/W16E/rppt3eYsbrCb9Q3Ng+uXorBN9+SGyVr416UHyu29vbvh3246BYoEJ+@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJYcQzQv4pU36CQ8qNzDqTmLNjJC9QjPQ0kVrGQ2b92ej/RpYT
+	FQ+GnU1l0e7LWrlYX51rO0H9ii1G48ehsZGau2GVRdj5TWm+WrsQ6V09575H21allHB6jUCnOkp
+	RXMTZfsvK6+lQJqzZsKrqk97W4ZpLMOo9rFDDi9i1qSSt/gUU6O7oaOE2c4ypvhe0
+X-Gm-Gg: AZFdTZeAJum+q7j3ROyQujb2qu9oGs2OMqiXQCz4dyFQ3htAHcOAPP0dvdE8TCiw0zI
+	l/iuz6Ug5udM5EmD3odQxtOF/HbhiPHczXAz/uu9TaOfnzbswSYGZg0hTxVDDl9MCaljlvOZdlX
+	kL7PWFxm5clEJ8pDRoQPJFGCaCJkd6Dz51LBPIimhUaVka5i72KIWRfmdQpdJJh+h+hZwHcHmGi
+	kCTSofX0A9yD1YBFChl4DAYrMXIqqqSzjXmNvSWJ6D+1PS4BEPiq+JIWdjRAX9KsdCcCQ95BuWF
+	Os4dsK49BbFt6mNeaQ3wQgWHUFhM1drBola1HM0X5CPQxNFhFeQnQeE5PPOYOj5bwYFPbzODvnq
+	ZpC/OyudD/UYpXo3ME41aVMLhrdIDpo8Mzx1AW04f6akD16LqZCyHyTfgHcGsUunDa9UM45buTR
+	I+ZOouIqfd/e1K
+X-Received: by 2002:a17:902:ecd0:b0:2ef:ee1b:8e50 with SMTP id d9443c01a7336-2f548cab298mr27933565ad.18.1797533290576;
+        Thu, 17 Dec 2026 10:48:10 -0800 (PST)
+X-Received: by 2002:a17:902:ecd0:b0:2ef:ee1b:8e50 with SMTP id d9443c01a7336-2f548cab298mr27933355ad.18.1797533290072;
+        Thu, 17 Dec 2026 10:48:10 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.00
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.48.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:48:04 -0800 (PST)
+        Thu, 17 Dec 2026 10:48:09 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
@@ -108,9 +108,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 10/36] media: qcom: av1e: Allocate the HFI queues
-Date: Fri, 18 Dec 2026 00:15:58 +0530
-Message-ID: <20261217184700.2460913-11-dipayaan.roy@oss.qualcomm.com>
+Subject: [PATCH 11/36] media: qcom: av1e: Boot the VPU
+Date: Fri, 18 Dec 2026 00:15:59 +0530
+Message-ID: <20261217184700.2460913-12-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,424 +124,551 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b242e65 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX923kLnRMFOxi
+ dx0XNb8uWNVYIDDpLW5DHjWSLqJT6iR2ggOhvYPBqHMxeJaAxX86I4tXxjVUmGRLPr6oWFPpVtK
+ /8zJIrXDrEvTYJukk3DhQeGUbqPQfH8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX45EW187tt4ue
+ pxnC2hnTbXTwj/6h1/E+B8kih0knPHfQLBQpCAmr0hLkor+jw5KN7CxB56XEiG0WXlOLKWXLoWF
+ FSxthpfM/2x3xkw20RRBYsddrxjoBBPuCxiTMmrd0eqBjTYX33ki+hKtmVdpQR7b5ywFrg56vAk
+ 8cNqoYfxKMSiJX8hyJHNESfqATxyLQpRYP5L9oMSke8CpvsKilbNqPDHYJy1iiYL+bhN5IJyfF7
+ mmv7qSza8BFFq8ynNhyUvysR0e0aH6V2eTczX8aaXIVA2pmXMrnio1ydnH0xdz07Rl711KUKyf/
+ MNLuEHgTDqlwQmiX9sKDm3ACxV0c/RCDoh82F85Da/84ZECPT3vNlli1wPlF95bsFAGo41n587R
+ VzePxnBWhjE9r/tl9fuShooHDf+EB5OGXt034IXCVNPiPI6QGKGcewsVq1BrCpyRyo2u/enWv5F
+ YfCC/HbQXu9GP6JHpEQ==
+X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b242e6b cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
- a=ESY4-S9lr4hSx-fLhYEA:9 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX+Xxz1lMGBcdI
- QQs9+9mP2/fwde1sNaWh43/Py/0x9hQG2/ni2Du2KY1RUDdPI/KKiJYaN2iohIOqsuA1El3gBgZ
- zXkNDg5wAjEfYgxiF9DjM68g9HgjTpo=
-X-Proofpoint-ORIG-GUID: ko_2GSHuDG1I9pSagMpZmv9NXj4s3gDe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX+MKGp1Haj5UG
- xe67bV+W0OKb0f1xBE2r76xShgiR/xS2KWhSDp3xKEEnObpKRtJ6+1BqxZMVsTcjKqPausUHgW2
- J9cA7mBWKg1CRxh7jVReDIWP7YT3lzZJ5Fl/EbWxoYgJOAnA+7ZuAPBEGGWS6Xd2fdcoqHTrdc9
- Rk0KZoqfiwjCdPxM0Hgox0h/Aw+73Y3jS3I7JpDcZHfkc/auXxqh3y/H5jgumv+D6OoVjIyJWvI
- HeE/gcF8E1zW+dvfqMiaeYXj240RTMZDxj31cwISlU2uMpSVlPJqSRTm3x8G6hidZW2rCdbyVeN
- uy5HBM+4zBkuQG2mgmv7uZ6hxU2CIDaHHWLNSET8CGf/ccsn/rwCq0hEJsuqS10kmuitbG5TjbP
- ZFyTPCVLUANagA8+Hr9OImwadVo7lIYRDtNntZUmiVY+B3TnC7zv5PhOo/t53jL+Xm14YlIIhMM
- 1y3vRml+0IJxcdnC41A==
-X-Proofpoint-GUID: ko_2GSHuDG1I9pSagMpZmv9NXj4s3gDe
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=tKaO33RjSTbwvHZAeOQA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: LFrKvQ3mQDHzF9oj9QgpM7DdIoFCHP7s
+X-Proofpoint-ORIG-GUID: LFrKvQ3mQDHzF9oj9QgpM7DdIoFCHP7s
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-The host and the firmware talk through three HFI queues in shared
-memory: a command queue from the host and a message and a debug queue
-from the firmware. A queue table in front of them describes each queue
-to the firmware, and a buffer behind them receives the subsystem failure
-reason (SFR) text when the firmware crashes.
+After the firmware is loaded, boot the VCPU with the INIT_VPU register
+command, which also hands the firmware the addresses of the HFI queue
+table and of the SFR buffer. Then read the firmware and product
+identification with GET_VPU_INFO. Both commands are written to the
+command I/O space of the VPU and polled for completion; the host does
+not need the interrupt yet. INIT_VPU unmasks the VPU source in the TOP
+interrupt mask, so that the interrupt is there once the driver takes it.
 
-Allocate all of it as one DMA buffer at first open and free it at
-remove. The queue table is filled in and the SFR buffer cleared each
-time before the VPU boots, as the firmware is given their addresses at
-boot. The queue sizes and the SFR size are fixed in the driver, the
-firmware reads the size of each queue from its header.
-
-The firmware is not given the queues yet; that happens when the VPU is
-booted in the next patch.
+At remove, mask and clear the VPU interrupt and soft reset the VPU and
+V-CPU through the AON NOC reset handshake before the firmware is
+unloaded and the block is powered down.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/av1e/Makefile     |   1 +
- drivers/media/platform/qcom/av1e/av1e_core.c  |  23 +++-
- drivers/media/platform/qcom/av1e/av1e_core.h  |  47 +++++++
- .../platform/qcom/av1e/av1e_hfi_defines.h     |  61 +++++++++
- .../media/platform/qcom/av1e/av1e_hfi_queue.c | 120 ++++++++++++++++++
- .../media/platform/qcom/av1e/av1e_hfi_queue.h |  15 +++
- 6 files changed, 265 insertions(+), 2 deletions(-)
- create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
- create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
- create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
+ drivers/media/platform/qcom/av1e/av1e_core.c  |  38 ++-
+ drivers/media/platform/qcom/av1e/av1e_core.h  |   9 +
+ .../platform/qcom/av1e/av1e_vpu_common.c      | 275 ++++++++++++++++++
+ .../platform/qcom/av1e/av1e_vpu_common.h      |   5 +
+ .../qcom/av1e/av1e_vpu_register_defines.h     |  75 +++++
+ 5 files changed, 401 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/qcom/av1e/Makefile b/drivers/media/platform/qcom/av1e/Makefile
-index d3d5745e5ddb..c5d04945dcc7 100644
---- a/drivers/media/platform/qcom/av1e/Makefile
-+++ b/drivers/media/platform/qcom/av1e/Makefile
-@@ -1,6 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- qcom-av1e-y += av1e_core.o \
-              av1e_firmware.o \
-+             av1e_hfi_queue.o \
-              av1e_probe.o \
-              av1e_resources.o \
-              av1e_session.o \
 diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
-index c8824edab082..637211428946 100644
+index 637211428946..39b8b2c3d216 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_core.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-@@ -14,6 +14,7 @@
- 
- #include "av1e_core.h"
- #include "av1e_firmware.h"
-+#include "av1e_hfi_queue.h"
+@@ -17,17 +17,53 @@
+ #include "av1e_hfi_queue.h"
  #include "av1e_vpu_common.h"
  
++/* Load the firmware and boot the VPU: INIT_VPU, then GET_VPU_INFO */
  static int av1e_core_vpu_init(struct av1e_core *core, const struct firmware *fw)
-@@ -32,6 +33,17 @@ static void av1e_core_vpu_deinit(struct av1e_core *core)
- 		dev_err(core->dev, "PIL unload failed %d\n", ret);
+ {
++	int ret;
++
+ 	av1e_vpu_init_top_regs(core);
+ 
+-	return av1e_fw_load(core, fw);
++	av1e_vpu_init_cmd_io_space(core);
++
++	ret = av1e_fw_load(core, fw);
++	if (ret)
++		return ret;
++
++	ret = av1e_vpu_init_vpu(core);
++	if (ret) {
++		dev_err(core->dev, "INIT_VPU failed %d\n", ret);
++		/* The VPU interrupts are already enabled */
++		goto err_deinit_vpu;
++	}
++
++	ret = av1e_vpu_get_vpu_info(core);
++	if (ret) {
++		dev_err(core->dev, "GET_VPU_INFO failed %d\n", ret);
++		goto err_deinit_vpu;
++	}
++
++	return 0;
++
++err_deinit_vpu:
++	av1e_vpu_deinit_vpu(core);
++	av1e_fw_unload(core);
++
++	return ret;
  }
  
 +/*
-+ * HFI queues are initialised before the VPU is booted since INIT_VPU hands
-+ * the queue table and SFR addresses to the firmware.
++ * The firmware is always unloaded, even when DEINIT fails, so the TZ side is
++ * never left half torn down.
 + */
-+static int av1e_core_hwl_start(struct av1e_core *core, const struct firmware *fw)
-+{
-+	av1e_hfi_queues_init(core);
-+
-+	return av1e_core_vpu_init(core, fw);
-+}
-+
- static int av1e_core_power_on(struct av1e_core *core)
+ static void av1e_core_vpu_deinit(struct av1e_core *core)
  {
  	int ret;
-@@ -82,11 +94,15 @@ int av1e_core_init(struct av1e_core *core)
- 		goto exit;
- 	}
  
--	ret = av1e_core_power_on(core);
-+	ret = av1e_hfi_queues_allocate(core);
- 	if (ret)
- 		goto exit;
- 
--	ret = av1e_core_vpu_init(core, fw);
-+	ret = av1e_core_power_on(core);
++	ret = av1e_vpu_deinit_vpu(core);
 +	if (ret)
-+		goto err_queue_deallocate;
++		dev_err(core->dev, "VPU deinit failed %d\n", ret);
 +
-+	ret = av1e_core_hwl_start(core, fw);
+ 	ret = av1e_fw_unload(core);
  	if (ret)
- 		goto err_power_off;
- 
-@@ -100,6 +116,8 @@ int av1e_core_init(struct av1e_core *core)
- 
- err_power_off:
- 	av1e_core_power_off(core);
-+err_queue_deallocate:
-+	av1e_hfi_queues_deallocate(core);
- exit:
- 	release_firmware(fw);
- 	mutex_unlock(&core->lock);
-@@ -118,6 +136,7 @@ void av1e_core_deinit(struct av1e_core *core)
- 	if (core->state != AV1E_CORE_DEINIT) {
- 		av1e_core_vpu_deinit(core);
- 		av1e_core_power_off(core);
-+		av1e_hfi_queues_deallocate(core);
- 		core->state = AV1E_CORE_DEINIT;
- 	}
- 	mutex_unlock(&core->lock);
+ 		dev_err(core->dev, "PIL unload failed %d\n", ret);
 diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index 626c06565b33..5d4935894a43 100644
+index 5d4935894a43..24a9ea64243c 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_core.h
 +++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -11,6 +11,8 @@
- #include <linux/reset.h>
- #include <media/v4l2-device.h>
- 
-+#include "av1e_hfi_defines.h"
-+
- struct dev_pm_domain_list;
- struct device;
- struct icc_bulk_data;
-@@ -23,6 +25,50 @@ enum av1e_core_state {
- 	AV1E_CORE_INIT,
- };
- 
-+/*
-+ * One HFI queue: header, firmware address, kernel mapping and the size the
-+ * host allocated. The firmware can write the shared header, so the indexes
-+ * are bounded by q_size, not by qheader_q_size.
-+ */
-+struct av1e_iface_q_info {
-+	struct av1e_hfi_queue_header *qhdr;
-+	u32 engine_addr;
-+	u8 *kva;
-+	u32 q_size;
-+};
-+
-+/* A buffer in the HFI allocation, after the queues */
-+struct av1e_hfi_buf {
-+	u32 buffer_size;
-+	u32 engine_addr;
-+	u8 *kva;
-+};
-+
-+/* Layout of the HFI allocation */
-+struct av1e_hfi_queue_info {
-+	u32 sfr_offset;
-+	u32 num_queues;
-+	u32 qtable_size;
-+	u32 sfr_buffer_size;
-+	u32 max_pkt_size_per_cmd;
-+	u32 max_dma_queue_entries;
-+};
-+
-+/*
-+ * struct av1e_hfi_data - HFI state
-+ *
-+ * @alloc_kva/@alloc_daddr/@alloc_size: one DMA buffer, laid out as drawn in
-+ *	av1e_hfi_queue.c.
-+ */
-+struct av1e_hfi_data {
-+	struct av1e_hfi_queue_info queue_info;
-+	void *alloc_kva;
-+	dma_addr_t alloc_daddr;
-+	size_t alloc_size;
-+	struct av1e_iface_q_info queue[AV1E_IFACEQ_NUMQ];
-+	struct av1e_hfi_buf sfr_buffer;
-+};
-+
+@@ -72,6 +72,15 @@ struct av1e_hfi_data {
  /* struct av1e_vpu_info - VPU identification read at boot, kept for logging */
  struct av1e_vpu_info {
  	u32 hw_version;
-@@ -98,6 +144,7 @@ struct av1e_core {
- 	enum av1e_core_state state;
- 	bool removed;
- 	bool powered;
-+	struct av1e_hfi_data hfi;
- 	struct av1e_vpu_info vpu_info;
++	u32 fw_version;
++	u32 product_name;
++	u32 product_version;
++	u32 conf_feature;
++	u32 conf_date;
++	u32 conf_revision;
++	u32 conf_type;
++	u32 product_id;
++	u32 customer_id;
  };
  
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-new file mode 100644
-index 000000000000..b9be449b1366
---- /dev/null
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
-@@ -0,0 +1,61 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
+ /* Clocks, named in av1e_clk_names[] */
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+index 05bba0311e89..70ecfc4c6fad 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+@@ -7,12 +7,15 @@
+ 
+ #include <linux/bitfield.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ 
+ #include "av1e_core.h"
+ #include "av1e_resources.h"
+ #include "av1e_vpu_common.h"
+ #include "av1e_vpu_register_defines.h"
+ 
++#define AV1E_REG_POLL_TIMEOUT_US	(AV1E_REG_READ_SLEEP_US * AV1E_REG_READ_MAX_TRIES)
++
+ static void __iomem *av1e_reg(struct av1e_core *core, u32 offset)
+ {
+ 	if (offset >= AV1E_WRAPPER_TOP_PS_AV1E_BASE)
+@@ -23,6 +26,125 @@ static void __iomem *av1e_reg(struct av1e_core *core, u32 offset)
+ 	return core->reg_base + offset;
+ }
+ 
 +/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ * Checks if VCPU is busy or free to accept a command, not VPU status.
 + */
-+
-+/*
-+ * AV1E HFI (host firmware interface) definitions.
-+ *
-+ * These are the firmware interface: every value and structure layout must
-+ * stay bit-exact with the firmware. Names follow the firmware interface
-+ * definitions; structures get an av1e_ prefix.
-+ */
-+
-+#ifndef __AV1E_HFI_DEFINES_H__
-+#define __AV1E_HFI_DEFINES_H__
-+
-+#include <linux/types.h>
-+
-+/* Queue indexes in the queue table */
-+#define AV1E_IFACEQ_NUMQ				3
-+#define AV1E_IFACEQ_CMDQ				0
-+#define AV1E_IFACEQ_MSGQ				1
-+#define AV1E_IFACEQ_DBGQ				2
-+
-+/* Queue directions */
-+#define AV1E_IFACEQ_HOST_TO_ENGINE			0
-+#define AV1E_IFACEQ_ENGINE_TO_HOST			1
-+
-+#define AV1E_HFI_MAX_PKT_SIZE_PER_CMD			0x4000
-+
-+/* Queue table header */
-+struct av1e_hfi_queue_table_header {
-+	u32 qtable_version;
-+	u32 qtable_size;
-+	u32 qtable_num_queues;
-+	u32 reserved[5];
-+};
-+
-+/* Queue header */
-+struct av1e_hfi_queue_header {
-+	u32 qheader_version;
-+	u32 qheader_size;
-+	u32 qheader_qstart_addr;
-+	u32 qheader_q_size;
-+	u32 qheader_q_type;
-+	u32 reserved0[3];
-+	u32 qheader_read_idx;
-+	u32 reserved1[3];
-+	u32 qheader_write_idx;
-+	u32 reserved2[3];
-+	u32 qheader_tx_req;
-+	u32 reserved3[3];
-+	u32 qheader_rx_req;
-+	u32 reserved4[3];
-+};
-+
-+/* Queue table size: table header and one header per queue */
-+#define AV1E_IFACEQ_TABLE_SIZE	(sizeof(struct av1e_hfi_queue_table_header) + \
-+				 sizeof(struct av1e_hfi_queue_header) * AV1E_IFACEQ_NUMQ)
-+
-+#endif
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-new file mode 100644
-index 000000000000..dc2c8a4216c0
---- /dev/null
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-@@ -0,0 +1,120 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/*
-+ * HFI queue transport: CmdQ (host to FW), MsgQ and DbgQ (FW to host).
-+ *
-+ * Memory layout (single DMA allocation):
-+ *
-+ *   +--------------------+ alloc_daddr
-+ *   | queue table header |
-+ *   | 3 x queue header   |  qtable_size = AV1E_IFACEQ_TABLE_SIZE
-+ *   +--------------------+
-+ *   | CmdQ               |  max_pkt_size_per_cmd * max_dma_queue_entries
-+ *   | MsgQ               |
-+ *   | DbgQ               |
-+ *   +--------------------+ alloc_daddr + sfr_offset
-+ *   | SFR                |  sfr_buffer_size
-+ *   +--------------------+
-+ *
-+ * Read/write indexes are byte offsets from the start of each queue.
-+ */
-+
-+#include <linux/dma-mapping.h>
-+
-+#include "av1e_core.h"
-+#include "av1e_hfi_queue.h"
-+
-+#define AV1E_SFR_BUFFER_SIZE			0x1000
-+
-+/*
-+ * The queue depth is set by the host: the firmware reads the size of each
-+ * queue from its queue header. 8 entries of the largest packet take 128 KiB
-+ * per queue.
-+ */
-+#define AV1E_MAX_DMA_QUEUE_ENTRIES		8
-+
-+int av1e_hfi_queues_allocate(struct av1e_core *core)
++static bool av1e_vpu_is_vcpu_cmd_status_free(struct av1e_core *core)
 +{
-+	struct av1e_hfi_queue_info *qinfo = &core->hfi.queue_info;
-+	struct av1e_hfi_data *hfi = &core->hfi;
++	u32 val;
++	int ret;
 +
-+	qinfo->num_queues = AV1E_IFACEQ_NUMQ;
-+	qinfo->max_pkt_size_per_cmd = AV1E_HFI_MAX_PKT_SIZE_PER_CMD;
-+	qinfo->max_dma_queue_entries = AV1E_MAX_DMA_QUEUE_ENTRIES;
-+	qinfo->sfr_buffer_size = AV1E_SFR_BUFFER_SIZE;
-+	qinfo->qtable_size = AV1E_IFACEQ_TABLE_SIZE;
-+	qinfo->sfr_offset = qinfo->qtable_size +
-+			    qinfo->max_pkt_size_per_cmd * qinfo->max_dma_queue_entries *
-+			    qinfo->num_queues;
++	ret = readl_poll_timeout(av1e_reg(core, AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS), val,
++				 !(val & AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS_BMSK),
++				 AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
++	if (ret) {
++		dev_err(core->dev, "VCPU CMD status busy (0x%x)\n", val);
++		return false;
++	}
 +
-+	hfi->alloc_size = qinfo->sfr_offset + qinfo->sfr_buffer_size;
++	return true;
++}
 +
-+	/*
-+	 * The firmware is given the queue table and SFR addresses through
-+	 * INIT_QTABLE_BASE/INIT_SFR_BASE, so any 32 bit IOVA works.
-+	 */
-+	hfi->alloc_kva = dma_alloc_attrs(core->dev, hfi->alloc_size, &hfi->alloc_daddr,
-+					 GFP_KERNEL, DMA_ATTR_WRITE_COMBINE);
-+	if (!hfi->alloc_kva)
-+		return -ENOMEM;
++/*
++ * Checks if the command written executed successfully, returns the failure
++ * reason otherwise.
++ */
++static bool av1e_vpu_is_cmd_succeeded(struct av1e_core *core, u32 *fail_reason)
++{
++	u32 val;
++
++	val = readl(av1e_reg(core, AV1E_CMD_COMMON_RET_SUCCESS));
++	if (!(val & AV1E_CMD_COMMON_RET_SUCCESS_RUN_CMD_STATUS_BMSK)) {
++		*fail_reason = readl(av1e_reg(core, AV1E_CMD_COMMON_RET_FAIL_REASON));
++		return false;
++	}
++
++	return true;
++}
++
++static void av1e_vpu_int_enable(struct av1e_core *core)
++{
++	u32 val;
++
++	val = readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_ENABLE));
++	val |= AV1E_CONTROL_REG_VPU_VINT_ENABLE_CMD_DONE_BMSK;
++	writel(val, av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_ENABLE));
++}
++
++static void av1e_vpu_int_disable(struct av1e_core *core)
++{
++	u32 val;
++
++	val = readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_ENABLE));
++	val &= ~AV1E_CONTROL_REG_VPU_VINT_ENABLE_CMD_DONE_BMSK;
++	writel(val, av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_ENABLE));
++}
++
++static void av1e_vpu_int_mask(struct av1e_core *core)
++{
++	u32 val;
++
++	val = readl(av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
++	val &= ~AV1E_TOP_AV1E_IRQ_MASK_WAVE6VPU_MASK_BMSK;
++	writel(val, av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
++}
++
++static void av1e_vpu_int_unmask(struct av1e_core *core)
++{
++	u32 val;
++
++	val = readl(av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
++	val |= AV1E_TOP_AV1E_IRQ_MASK_WAVE6VPU_MASK_BMSK;
++	writel(val, av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
++}
++
++static void av1e_vpu_int_clear(struct av1e_core *core)
++{
++	u32 val;
++
++	writel(AV1E_TOP_AV1E_IRQ_CLR_WAVE6VPU_CLR_BMSK, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
++	writel(AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CMD));
++	writel(0, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
++
++	val = readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
++	val |= AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_CMD_DONE_BMSK;
++	writel(val, av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
++
++	writel(AV1E_CONTROL_REG_VPU_VINT_CLEAR_VINTCLR_BMSK,
++	       av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_CLEAR));
++}
++
++/*
++ * Soft reset of VPU and V-CPU through the AON NOC reset handshake, before the
++ * block is powered down.
++ */
++static int av1e_vpu_soft_reset(struct av1e_core *core)
++{
++	u32 ack_sel = AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_ACKSEL_BMSK;
++	u32 rst_req = AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_RSTREQ_BMSK;
++	u32 val;
++	int ret;
++
++	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
++	writel(rst_req | ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
++
++	ret = readl_poll_timeout(av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW), val,
++				 val & AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW_AV1E_RSTACK_BMSK,
++				 AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
++	if (ret)
++		dev_err(core->dev, "failed to get reset ack for soft reset\n");
++
++	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
++	writel(0, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
++
++	return ret;
++}
++
++void av1e_vpu_host_int_req(struct av1e_core *core)
++{
++	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VPU_HOST_INT_REQ));
++}
++
+ void av1e_vpu_init_top_regs(struct av1e_core *core)
+ {
+ 	struct av1e_vpu_info *info = &core->vpu_info;
+@@ -55,6 +177,159 @@ void av1e_vpu_init_top_regs(struct av1e_core *core)
+ 		readl(av1e_reg(core, AV1E_TOP_AV1E_NOC_CFG)));
+ }
+ 
++/*
++ * Initialize command IO space (0x200 - 0x5ff of the VPU register space).
++ */
++void av1e_vpu_init_cmd_io_space(struct av1e_core *core)
++{
++	static const u32 regs[] = {
++		AV1E_CMD_COMMON_COMMAND,
++		AV1E_CMD_COMMON_CMD_OPTION,
++		AV1E_CMD_COMMON_RET_SUCCESS,
++		AV1E_CMD_COMMON_RET_FAIL_REASON,
++		AV1E_CMD_COMMON_CMD_INSTANCE_INFO,
++		AV1E_INIT_VPU_CMD_INIT_HW_OPTION,
++		AV1E_INIT_VPU_CMD_INIT_QTABLE_BASE,
++		AV1E_INIT_VPU_CMD_INIT_SFR_BASE,
++		AV1E_GET_VPU_INFO_RET_FW_VERSION,
++		AV1E_GET_VPU_INFO_RET_PRODUCT_NAME,
++		AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION,
++		AV1E_GET_VPU_INFO_RET_STD_DEF0,
++		AV1E_GET_VPU_INFO_RET_STD_DEF1,
++		AV1E_GET_VPU_INFO_RET_CONF_FEATURE,
++		AV1E_GET_VPU_INFO_RET_CONF_DATE,
++		AV1E_GET_VPU_INFO_RET_CONF_REVISION,
++		AV1E_GET_VPU_INFO_RET_CONF_TYPE,
++		AV1E_GET_VPU_INFO_RET_PRODUCT_ID,
++		AV1E_GET_VPU_INFO_RET_CUSTOMER_ID,
++	};
++	u32 i;
++
++	for (i = 0; i < ARRAY_SIZE(regs); i++)
++		writel(0x0, av1e_reg(core, regs[i]));
++}
++
++/* Program the queue table and SFR base of the boot commands */
++static void av1e_vpu_set_qtable_sfr_base(struct av1e_core *core)
++{
++	writel(0x0, av1e_reg(core, AV1E_CONTROL_REG_VPU_REMAP_CTRL));
++	writel(0x0, av1e_reg(core, AV1E_INIT_VPU_CMD_INIT_HW_OPTION));
++	writel(core->hfi.alloc_daddr, av1e_reg(core, AV1E_INIT_VPU_CMD_INIT_QTABLE_BASE));
++	writel(core->hfi.sfr_buffer.engine_addr, av1e_reg(core, AV1E_INIT_VPU_CMD_INIT_SFR_BASE));
++}
++
++/*
++ * Common tail of the register commands: wait for the VCPU to consume the
++ * command, then check RET_SUCCESS.
++ */
++static int av1e_vpu_wait_cmd_done(struct av1e_core *core, const char *name)
++{
++	u32 fail_reason = 0;
++
++	if (!av1e_vpu_is_vcpu_cmd_status_free(core)) {
++		dev_err(core->dev, "VCPU didn't consume %s cmd\n", name);
++		return -EBUSY;
++	}
++
++	if (!av1e_vpu_is_cmd_succeeded(core, &fail_reason)) {
++		dev_err(core->dev, "%s failed, fail reason 0x%x\n", name, fail_reason);
++		return -EIO;
++	}
 +
 +	return 0;
 +}
 +
-+void av1e_hfi_queues_init(struct av1e_core *core)
++/* INIT_VPU boots the VCPU after the PIL load */
++int av1e_vpu_init_vpu(struct av1e_core *core)
 +{
-+	struct av1e_hfi_queue_info *qinfo = &core->hfi.queue_info;
-+	struct av1e_hfi_data *hfi = &core->hfi;
-+	struct av1e_hfi_queue_table_header *qtbl_hdr;
-+	struct av1e_iface_q_info *q;
-+	u32 q_size, offset, i;
++	int ret;
 +
-+	q_size = qinfo->max_pkt_size_per_cmd * qinfo->max_dma_queue_entries;
++	av1e_vpu_set_qtable_sfr_base(core);
++	av1e_vpu_int_unmask(core);
++	av1e_vpu_int_enable(core);
 +
-+	/* Version 0, empty queues, CmdQ type HOST_TO_ENGINE: only the rest is set below */
-+	memset(hfi->alloc_kva, 0, hfi->alloc_size);
-+
-+	qtbl_hdr = hfi->alloc_kva;
-+	qtbl_hdr->qtable_size = qinfo->qtable_size;
-+	qtbl_hdr->qtable_num_queues = qinfo->num_queues;
-+
-+	for (i = 0; i < qinfo->num_queues; i++) {
-+		q = &hfi->queue[i];
-+		offset = qinfo->qtable_size + i * q_size;
-+
-+		q->engine_addr = hfi->alloc_daddr + offset;
-+		q->kva = hfi->alloc_kva + offset;
-+		q->qhdr = hfi->alloc_kva + sizeof(*qtbl_hdr) + i * sizeof(*q->qhdr);
-+		q->q_size = q_size;
-+
-+		q->qhdr->qheader_size = sizeof(*q->qhdr);
-+		q->qhdr->qheader_qstart_addr = q->engine_addr;
-+		q->qhdr->qheader_q_size = q_size;
-+		q->qhdr->qheader_rx_req = 1;
++	if (!av1e_vpu_is_vcpu_cmd_status_free(core)) {
++		dev_err(core->dev, "VCPU not free to accept INIT_VPU cmd\n");
++		return -EBUSY;
 +	}
 +
-+	hfi->queue[AV1E_IFACEQ_MSGQ].qhdr->qheader_q_type = AV1E_IFACEQ_ENGINE_TO_HOST;
-+	hfi->queue[AV1E_IFACEQ_DBGQ].qhdr->qheader_q_type = AV1E_IFACEQ_ENGINE_TO_HOST;
++	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS));
++	writel(AV1E_HWIO_INIT_VPU_CMD, av1e_reg(core, AV1E_CMD_COMMON_COMMAND));
++	/* Cleared again right before the core start */
++	writel(0x0, av1e_reg(core, AV1E_CONTROL_REG_VPU_REMAP_CTRL));
++	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VPU_REMAP_CORE_START));
 +
-+	/* The first u32 of the SFR is the buffer size */
-+	hfi->sfr_buffer.engine_addr = hfi->alloc_daddr + qinfo->sfr_offset;
-+	hfi->sfr_buffer.buffer_size = qinfo->sfr_buffer_size;
-+	hfi->sfr_buffer.kva = hfi->alloc_kva + qinfo->sfr_offset;
-+	*(u32 *)hfi->sfr_buffer.kva = qinfo->sfr_buffer_size;
++	ret = av1e_vpu_wait_cmd_done(core, "INIT_VPU");
++	if (ret)
++		return ret;
 +
-+	/* Queue headers must be visible before the address is given to the VPU */
-+	wmb();
++	/* core->vpu_info is filled from GET_VPU_INFO, these are only logged */
++	dev_dbg(core->dev, "INIT_VPU product 0x%x/0x%x conf date 0x%x rev 0x%x type 0x%x\n",
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_PRODUCT_NAME)) &
++		AV1E_CONTROL_REG_RET_PRODUCT_NAME_BMSK,
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_PRODUCT_VERSION)) &
++		AV1E_CONTROL_REG_RET_PRODUCT_VERSION_BMSK,
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_CONF_DATE)),
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_CONF_REVISION)),
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_CONF_TYPE)));
++	dev_dbg(core->dev, "VCORE0_CFG 0x%x VCORE_PRESENT 0x%x UART status 0x%x tx 0x%x\n",
++		readl(av1e_reg(core, AV1E_CONTROL_REG_RET_VCORE0_CFG)),
++		readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_RET_VCORE_PRESENT)),
++		readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_DBG_SW_UART_STATUS)),
++		readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_DBG_SW_UART_TX)));
++
++	return 0;
 +}
 +
-+void av1e_hfi_queues_deallocate(struct av1e_core *core)
++int av1e_vpu_deinit_vpu(struct av1e_core *core)
 +{
-+	struct av1e_hfi_data *hfi = &core->hfi;
++	av1e_vpu_int_clear(core);
++	av1e_vpu_int_disable(core);
++	av1e_vpu_int_mask(core);
 +
-+	if (hfi->alloc_kva)
-+		dma_free_attrs(core->dev, hfi->alloc_size, hfi->alloc_kva,
-+			       hfi->alloc_daddr, DMA_ATTR_WRITE_COMBINE);
-+	hfi->alloc_kva = NULL;
++	return av1e_vpu_soft_reset(core);
 +}
-diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-new file mode 100644
-index 000000000000..6ecdc09eb102
---- /dev/null
-+++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
 +
-+#ifndef __AV1E_HFI_QUEUE_H__
-+#define __AV1E_HFI_QUEUE_H__
++int av1e_vpu_get_vpu_info(struct av1e_core *core)
++{
++	struct av1e_vpu_info *info = &core->vpu_info;
++	int ret;
 +
-+struct av1e_core;
++	if (!av1e_vpu_is_vcpu_cmd_status_free(core)) {
++		dev_err(core->dev, "VCPU not free to send GET_VPU_INFO cmd\n");
++		return -EBUSY;
++	}
 +
-+int av1e_hfi_queues_allocate(struct av1e_core *core);
-+void av1e_hfi_queues_init(struct av1e_core *core);
-+void av1e_hfi_queues_deallocate(struct av1e_core *core);
++	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS));
++	writel(0x0, av1e_reg(core, AV1E_CMD_COMMON_CMD_INSTANCE_INFO));
++	writel(0x0, av1e_reg(core, AV1E_CMD_COMMON_CMD_OPTION));
++	writel(AV1E_HWIO_GET_VPU_INFO_CMD, av1e_reg(core, AV1E_CMD_COMMON_COMMAND));
++	av1e_vpu_host_int_req(core);
 +
-+#endif
++	ret = av1e_vpu_wait_cmd_done(core, "GET_VPU_INFO");
++	if (ret)
++		return ret;
++
++	info->fw_version = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_FW_VERSION));
++	info->product_name = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_PRODUCT_NAME)) &
++			     AV1E_GET_VPU_INFO_RET_PRODUCT_NAME_BMSK;
++	info->product_version = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION)) &
++				AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION_BMSK;
++	info->conf_feature = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_CONF_FEATURE));
++	info->conf_date = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_CONF_DATE));
++	info->conf_revision = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_CONF_REVISION));
++	info->conf_type = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_CONF_TYPE));
++	info->product_id = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_PRODUCT_ID));
++	info->customer_id = readl(av1e_reg(core, AV1E_GET_VPU_INFO_RET_CUSTOMER_ID));
++
++	dev_info(core->dev,
++		 "fw version 0x%x product 0x%x/0x%x conf feature 0x%x date 0x%x rev 0x%x type 0x%x\n",
++		 info->fw_version, info->product_name, info->product_version,
++		 info->conf_feature, info->conf_date, info->conf_revision, info->conf_type);
++
++	return 0;
++}
++
+ /*
+  * Bus vote, MMCX/MXC rails, OPP, AV1ECC core GDSC, then clocks. The block
+  * registers are only accessible once all of these are on.
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
+index 667239e422f6..9b051889178c 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
+@@ -10,7 +10,12 @@
+ 
+ struct av1e_core;
+ 
++void av1e_vpu_host_int_req(struct av1e_core *core);
+ void av1e_vpu_init_top_regs(struct av1e_core *core);
++void av1e_vpu_init_cmd_io_space(struct av1e_core *core);
++int av1e_vpu_init_vpu(struct av1e_core *core);
++int av1e_vpu_deinit_vpu(struct av1e_core *core);
++int av1e_vpu_get_vpu_info(struct av1e_core *core);
+ int av1e_vpu_power_on(struct av1e_core *core);
+ void av1e_vpu_power_off(struct av1e_core *core);
+ 
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+index c6e88d41eecb..f95ee940640a 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+@@ -61,6 +61,9 @@
+ #define AV1E_TOP_AV1E_IRQ_STATUS_AXIRRESP_DECERR_IRQ_BMSK	0x4
+ #define AV1E_TOP_AV1E_IRQ_STATUS_AV1ENOC_IRQ_BMSK	0x2
+ #define AV1E_TOP_AV1E_IRQ_STATUS_WAVE6VPU_IRQ_BMSK	0x1
++#define AV1E_TOP_AV1E_IRQ_CMD				(AV1E_WRAPPER_TOP_AV1E_TOP_BASE + 0x3c)
++#define AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK			0x10000
++#define AV1E_TOP_AV1E_IRQ_CMD_SET_BMSK			0x1
+ #define AV1E_TOP_AV1E_AXI_BURST_BREAKUP			(AV1E_WRAPPER_TOP_AV1E_TOP_BASE + 0x44)
+ #define AV1E_TOP_AV1E_AXI_BURST_BREAKUP_WR_EN_BMSK	0x10000
+ #define AV1E_TOP_AV1E_AXI_BURST_BREAKUP_RD_EN_BMSK	0x1
+@@ -69,8 +72,80 @@
+ #define AV1E_TOP_AV1E_NOC_CFG_NON_SECURE_BMSK		0x100
+ #define AV1E_TOP_AV1E_NOC_CFG_TOPO_ID_BMSK		0x1f
+ 
++#define AV1E_WRAPPER_TOP_AV1E_NOC_BASE			0x4000
++#define AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW		(AV1E_WRAPPER_TOP_AV1E_NOC_BASE + 0x8008)
++#define AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_ACKSEL_BMSK	0x100
++#define AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_RSTREQ_BMSK	0x1
++#define AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW		(AV1E_WRAPPER_TOP_AV1E_NOC_BASE + 0x8010)
++#define AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW_AV1E_RSTACK_BMSK	0x1
++
+ #define AV1E_WRAPPER_TOP_AV1E_UBWC_RD_BASE		0x40000
+ 
+ #define AV1E_WRAPPER_TOP_PS_AV1E_BASE			0x100000
++#define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x34)
++#define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_CMD_DONE_BMSK	0x8000
++#define AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_DBG_MSG_NOTIFY_BMSK	0x2000
++#define AV1E_CONTROL_REG_VPU_HOST_INT_REQ		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x38)
++#define AV1E_CONTROL_REG_VPU_VINT_CLEAR			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x3c)
++#define AV1E_CONTROL_REG_VPU_VINT_CLEAR_VINTCLR_BMSK	0x1
++#define AV1E_CONTROL_REG_VPU_VINT_ENABLE		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x48)
++#define AV1E_CONTROL_REG_VPU_VINT_ENABLE_CMD_DONE_BMSK	0x8000
++#define AV1E_CONTROL_REG_VPU_VINT_ENABLE_DBG_MSG_NOTIFY_BMSK	0x2000
++#define AV1E_CONTROL_REG_VPU_REMAP_CTRL			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x60)
++#define AV1E_CONTROL_REG_VPU_REMAP_CTRL_ENDIAN_BMSK	0xf0000
++#define AV1E_CONTROL_REG_VPU_REMAP_CTRL_REMAP_IDX_BMSK	0x3000
++#define AV1E_CONTROL_REG_VPU_REMAP_CTRL_REMAP_PSIZE_BMSK	0x1ff
++#define AV1E_CONTROL_REG_VPU_REMAP_CORE_START		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x6c)
++#define AV1E_CONTROL_REG_VPU_REMAP_CORE_START_BMSK	0x1
++#define AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x70)
++#define AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS_BMSK	0x1
++#define AV1E_CONTROL_REG_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x90)
++#define AV1E_CONTROL_REG_RET_PRODUCT_NAME_BMSK		0xf
++#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x94)
++#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION_BMSK	0xf
++#define AV1E_CONTROL_REG_RET_CONF_DATE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xa4)
++#define AV1E_CONTROL_REG_RET_CONF_REVISION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xa8)
++#define AV1E_CONTROL_REG_RET_CONF_TYPE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xac)
++#define AV1E_CONTROL_REG_RET_VCORE0_CFG			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xb0)
++#define AV1E_CONTROL_REG_VPU_RET_VCORE_PRESENT		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xc0)
++#define AV1E_CONTROL_REG_VPU_RET_VCORE_PRESENT_VCORE_PRESENT_BMSK	0xf
++#define AV1E_CONTROL_REG_VPU_DBG_SW_UART_STATUS		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xf0)
++#define AV1E_CONTROL_REG_VPU_DBG_SW_UART_STATUS_VPU_DBG_SW_UART_STATUS_BMSK	0xf
++#define AV1E_CONTROL_REG_VPU_DBG_SW_UART_TX		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0xf4)
++#define AV1E_CONTROL_REG_VPU_DBG_SW_UART_TX_VPU_DBG_SW_UART_TX_BMSK	0xf
++#define AV1E_CMD_COMMON_COMMAND				(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x200)
++#define AV1E_CMD_COMMON_CMD_OPTION			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x204)
++#define AV1E_CMD_COMMON_RET_SUCCESS			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x208)
++#define AV1E_CMD_COMMON_RET_SUCCESS_RUN_CMD_STATUS_BMSK	0x1
++#define AV1E_CMD_COMMON_RET_FAIL_REASON			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x20c)
++#define AV1E_CMD_COMMON_RET_FAIL_REASON_FAIL_REASON_BMSK	0xffffffff
++#define AV1E_CMD_COMMON_CMD_INSTANCE_INFO		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x210)
++#define AV1E_INIT_VPU_CMD_INIT_HW_OPTION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x22c)
++
++#define AV1E_INIT_VPU_CMD_INIT_QTABLE_BASE		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x230)
++
++#define AV1E_INIT_VPU_CMD_INIT_SFR_BASE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x234)
++#define AV1E_GET_VPU_INFO_RET_FW_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x300)
++#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x304)
++#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME_BMSK		0xf
++#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x308)
++#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION_BMSK	0xf
++#define AV1E_GET_VPU_INFO_RET_STD_DEF0			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x30c)
++#define AV1E_GET_VPU_INFO_RET_STD_DEF1			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x310)
++#define AV1E_GET_VPU_INFO_RET_CONF_FEATURE		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x314)
++#define AV1E_GET_VPU_INFO_RET_CONF_DATE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x318)
++#define AV1E_GET_VPU_INFO_RET_CONF_REVISION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x31c)
++#define AV1E_GET_VPU_INFO_RET_CONF_TYPE			(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x320)
++#define AV1E_GET_VPU_INFO_RET_PRODUCT_ID		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x324)
++#define AV1E_GET_VPU_INFO_RET_CUSTOMER_ID		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x328)
++
++/* Commands, written to AV1E_CMD_COMMON_COMMAND */
++#define AV1E_HWIO_INIT_VPU_CMD				0x0001
++#define AV1E_HWIO_WAKEUP_VPU_CMD			0x0002
++#define AV1E_HWIO_SLEEP_VPU_CMD				0x0004
++#define AV1E_HWIO_GET_VPU_INFO_CMD			0x4000
++
++#define AV1E_REG_READ_SLEEP_US				10
++#define AV1E_REG_READ_MAX_TRIES				2000
+ 
+ #endif
 -- 
 2.43.0
 
