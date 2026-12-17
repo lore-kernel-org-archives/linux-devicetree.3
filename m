@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547685;
-	b=tIjna1dChRq2O8omgHtCLrzYpEFK6+XniwpuQAsJNKexecz6hAtI4bPlQR3t9i8KMAtK
-	 J4/eQUp3GeocjNC0kbYJQR7IIKAZLnIHTwk6Lr4qL5GzyyU6OLaHa4zBAzRQVMm5e9DSm
-	 bntgEzfha7StLjrFcg64fPU3Pl5+XWOKRVdqOzwdIDGDLobfurHJeZ6VymqOk8JHXltN3
-	 hq+28w02cFIocLm2SRkiQAAiDAIsSxPbcPjS5Y80gpHGZlB/8s1Pgp/+MrVfKW4GeE3GW
-	 8yIvEErrvsYo6Y99Lll54Ex/MkIK3QodPF9ITPy4o7BOa3tl/kC9HKtwguCnp+nyZtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547685;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=K+6TIuQH+tw++3Ze7aT8CKMtFHV9fFOpuCevBDZeK00=;
-	b=jv9VXPSNjaItcFswclEnlQTbvCspzzAE+lBJL+LxJy5UPQaDFL6fKv1z7XtJECWPFBGJ
-	 c6/TMqFg00XdI4SxWY/usgFSRq5UsCOEADpTXgQIoL9SSPJITQVabNGilBcMOFkpLJ1T6
-	 ht8VF/g4928bj9k1gL1dU/mVhXbbbKXAo3qju3x9FGFudVyrFJLMIq9fgKU4oTrUxwljm
-	 5fqsq+49x4mLSnP5xMDULWNH9xxOxXpW+fqH08o4qTPRJ8K41QIQ1EF6Pfk6ErTugzKOp
-	 LL3P3dJSVbuEvDmqi6Qy6cRMjt21wndjWjgnSwrVnjZDrcET5E6dKsI11NvJTqdud7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FmBKYB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797548044;
+	b=HJ/Zi1K+CivxzOKsDKZfYbWHjlogIvsO7hRBc3AyvMFlT3ldjEvc7UFyaz2R4yxcGgtC
+	 MlXrAZ3DQQm20ImMt+x6rgkHxQ6jgPf404D3ha/zrV3ad+LL+P4T5hyTOAObAihwqwFpO
+	 1f3kz3R1vi4o+LJMkroOSTmrHBuVbM2rnlAvWTl/zDKn/yTu+YjE+TtfGBDa6c1wi4xLq
+	 B1BtOGKycXZwWRqYy1Fu+JaHU4U6HmhxvzP5Ogx1BsxU2pVC55FiDetzC97233FpQP8DH
+	 kVMz5Lj4q2lmojDnzkR50uZnDtV/8eLp/mU0OPiNiZJ0PEAZuB/diiymbLcnOUwlUVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548044;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+VNUoEuQxCmYCAwyZxmU5zWLk/dWD5+AF/H6VTW5xao=;
+	b=QsnWelDMHgM4iU19/cyRfkqQCBI2CeOCFGoTLVN357KCpManYd+A/66da/HzbxxvGEh7
+	 jML4rov+yI09GM5SlHQT0eF7QyPWnpkGuI0Jur5RotP1TlJV+GOe+zB99O4iohLj48oBk
+	 ZEg180bCEGYWl9DmlB35UXvUgU3bF6aRrUARxfN+BxSs9G9P0Yq3txxfT8/1r0fgou/l/
+	 aCnFomC983dgWb89CfyDSytxCRrMT0gZY4CLAsDj7fcJRtsgHpT+WzpRT8DkV1qcrCvDo
+	 7qQkiUb/Ke814oDQY3bPJjM+8dujF/6qOv8ZDqmjkOkbV3OdUMsTurHizFg2yx3FPBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MogvpL07;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 011BA606A31D;
-	Thu, 17 Dec 2026 22:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2939606A32E
+	for <Devicetree@vger.kernel.org>; Thu, 17 Dec 2026 22:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2939606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6FmBKYB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8691F000D9;
-	Thu, 17 Dec 2026 22:48:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797547684;
-	bh=K+6TIuQH+tw++3Ze7aT8CKMtFHV9fFOpuCevBDZeK00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k6FmBKYB6yLg8X+cWdTrNyTOOq/K5WDDXRORPY/yUdTUEKpcs9A0/f7Mb2ZeTFpKu
-	 VacPYYd4C1Qd8WVA4stOwSDA243OwT7soIlGb8qfPqxSfvWKjwscyidsYjZ1L8gmAV
-	 JfsPYIwjmlfiZoUClATMOVWK6/4MKW1p/p0lux3WmZFdzwQIaCJgQf7s6GKnrBmNw1
-	 Ij7xITeogq7/nZJwhraBwf17Hy2Kt6vwVu4UZnt0c5is0LBh2UxDbR7obccEx5kEFg
-	 XlZnFbsy1CAueNvi2hMT0o9GplMByRg5pTcJRAPkcI/GAzPr3gMkSFTfb2zJAPp0oL
-	 Nr+VSvhRE7G6A==
-Message-ID: <sashiko-outbox-276348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and
- resume support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=MogvpL07
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so1809432a12.3
+        for <Devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:54:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797548042; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cF5zPNnaqR4wCVMOMRMQijPEgduGRqAJYv5BgBP/aFqSakZRAdWlsirDiQ1TpEathN
+         4XSSDoPVWDoS9ehcG3DEGiT4LwDkuTfUKJmAi2hVnYwvjz4re99zHcDg8R/OJwdLlRCQ
+         kO4dNrglMm/CwTl1hETjQUY6zGqMySO17fUyfsG/f0NM/HsZHjqRWEMKNnMWmpWL8F+e
+         60KJTWl+SIZTiP7QiyBnCtO8KbPSkbyU2i/LY38p6vx4s/31PEktTsa7+bumpzFl8EPK
+         WgoJImVCBILYescrxDY7UHkHG+gAkrDX4Lfsm+THZq8SXndbmCnrLzCUhp2cR5ETVm0c
+         x6mA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=+VNUoEuQxCmYCAwyZxmU5zWLk/dWD5+AF/H6VTW5xao=;
+        fh=A80TgADHLXWmgT3ovBMbA8Cu/pB6v5x8eD8h1hfH2Z4=;
+        b=PswUnDIMpMrFqPgCSo/Py2KesY2PYTlBN8eO5osiN09z+mrajf8tnmWEs2XnONrKny
+         x0kfhTTR1Q3eHWMes4J4SSrBWg31Y6Pnohcf0CL/jKOtVd6q9cGpY9gMvwOTIBgJ3fE6
+         E0bbTWwb1628si6SxQLWlMerbz8OYpPOycX/+tgwmZij9JpuxdsSjd1sGsmsBl7TnVix
+         MrDFm/9TmamuSECQkdLN5zsmJJuuj1sdL14Y5GSfMJjxVDzSqyx2L6EXRkFb40OTo10o
+         LmBw8udFewIQSjLV1XCs39ZTvUWeHUpNqimTiIuiCrFjy0kAOs+aCTiiZeKjyt3z2VH2
+         sSNQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797548042; x=1798152842; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+VNUoEuQxCmYCAwyZxmU5zWLk/dWD5+AF/H6VTW5xao=;
+        b=MogvpL07pnwXrKZFsH/KPgrHADCFei7Z6oskC8/TQbdcHBb1XZ1Vn72MHycqr/BgT7
+         1GworE+8d/bujoZgzGjAHI0/uwn1WX6CO39yihFZP4JQy1k3S14TKK3VHiLYNZSb6+z5
+         PW0HfM1uKF1KY4uq+qjBc5i5wPVGUQPHzGDzE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797548042; x=1798152842;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+VNUoEuQxCmYCAwyZxmU5zWLk/dWD5+AF/H6VTW5xao=;
+        b=Sm+H5aaCGXuiCzBrQfrkQUaq2j5F180YcZGsoajfQdDocdAsMrIbpwcoLUCyj6qZzc
+         L9qI8fcYsO5sJ7Imyf0Kz38JCuWVONxQNwVuUxlPMKbvag0q4gC+U5qbdLhbuDLMrK+h
+         SneILGVjhQ+s/2SxTZrmP8p9xycxji3+AnxJP9jFiQDeYJ8YcsZrZmIgBcrHyq8hxUjp
+         E9/Ss0nfXnMRj87ax/UW78HrXFUh9hUJb9C3cDV8U+bBHWTyFNfZHwpIWmJJyJTjvQUL
+         1p40LmL64X/FjTB9AGZOM1qnnfBsgQlEw7ub6dwVwneklAY+sJjVT/h75Kjual4YgVeu
+         iBJw==
+X-Forwarded-Encrypted: i=1; AL+hErHZ0F9BdLKSSyzPc42G3/HOsEjBj2b/lgmw0GHPT5rA+o/ntb+j+DLByY/+PJSnDS14Jpvwc62T0FnT@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIbuV+XqVmdqImIIFpPritqW2RzD8yz8ff0Qd1wNElHzgWCiuI
+	jpZO8NWGRD+Mhxz70qh5e+GujtVjCFrYzcsEdXyIPoxxwAuVsJtmGl3vd3bjlhu2lPSQsDaVWA4
+	xkU5WGLyVYxv6FSjw6B3suCg930BoEb+eaiBmU8UC
+X-Gm-Gg: AZFdTZe+WghHlldBHJCGd+krZpbo8LHoGdQ7VSYtUNaBmL33YaF7403nQKp6o/Gs3y3
+	mzXvIuk9OaIqazztAkPfeXB3vIcO+VHOtrZZUhq43roS8wSX1hH70skd+QDzCTqr70D2HkGEhfP
+	KKbO61McKkxtmDJsKi38IsRqZx2sJ010wIWkEIospFICdkUayvS3yBXwt8ngKKjiJbq9bh5jy09
+	IXSxrQqb4s4G6xJofvELbPlqg8FpnE7KHO9WOe6hgoUZT1DyyBhvNvymLXZeG77c0uoDChWZsoY
+	Efz4lC+sRC2ni0eRzAxBefRirDiEwkhCyKAX/nsStT2dYBdNWzHBGUimZWtoqOlPWQUtD94KAiE
+	zWr9F0Kl9rfEalogL6Vfe6v24esXtzCLjcOCZxCGncGAV1aoPL2KdXhKwU2yJTpyNNVHLOz6FRt
+	6VLqEp4xRcrPDy+415
+X-Received: by 2002:a05:6402:5d3:b0:6c8:6d97:e61a with SMTP id
+ 4fb4d7f45d1cf-6cb35865dc3mr1940942a12.8.1797548042178; Thu, 17 Dec 2026
+ 14:54:02 -0800 (PST)
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 17:54:00 -0500
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 10:38:23 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,121 +105,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 22:48:03 +0000
+In-Reply-To: <20261113130858.RFC.v2.3.I4a691041bb6d31e5ab2fde8cd4139ca72ee72c5b@changeid>
+References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.3.I4a691041bb6d31e5ab2fde8cd4139ca72ee72c5b@changeid>
+From: Simon Glass <sjg@chromium.org>
+Date: Thu, 17 Dec 2026 17:54:00 -0500
+X-Gm-Features: Aa3M54rsxst6spubQHi0zkA_Ha-CfT9SmtXXzZI__pBEVzQEfAswRG5sNYCPRpc
+Message-ID: <CAFLszTjL_RkAgyWjn0MuCkpERKsz4r_UCwh82aQ4x2WOpMbLmQ@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 3/5] kbuild: fit: Add opt-in FIT_FACTOR_DTBS
+ support using fdtfactor
+To: dianders@chromium.org
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Poimboeuf <jpoimboe@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Manuel Ebner <manuelebnerli@mailbox.org>, Marco Elver <elver@google.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
+	workflows@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iio: adc: s2mpg10-meter: regcache_drop_region() fails on
-  REGCACHE_FLAT
-- [High] iio: adc: s2mpg10-meter: CTRL2 not volatile breaks
-  s2mpg10_meter_latch()
---
+On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+> kbuild: fit: Add opt-in FIT_FACTOR_DTBS support using fdtfactor
+>
+> When packaging many board DTBs from the same SoC family into a FIT
+> image, full per-board `.dtb` blobs duplicate the vast majority of the
+> SoC and board-family device tree across every FDT node in `/images`.
+> Because each FDT blob in a FIT image is compressed independently,
+> standard per-node compression cannot deduplicate those repeated common
+> nodes across boards. Factoring the common nodes into a shared base DTB
+> and small per-board `.dtbo` overlays yields substantial space savings
+> (for example, reducing the 47 LZ4-compressed `sc7180-trogdor` DTBs from
+> 1.71 MB to 213 KB, an 87.5% reduction). In addition, some bootloaders
+> (such as the Pixel 10 bootloader) specifically require a shared base DTB
+> plus per-board `.dtbo` overlays rather than monolithic per-board DTBs.
+>
+> Add opt-in support for factoring the DTBs inside a compiled FIT image
+> into shared base DTBs and per-board overlays using `fdtfactor` (from the
+> upstream `dtc` project [1]) when `FIT_FACTOR_DTBS=1` is passed to make:
+>
+> - When `FIT_FACTOR_DTBS` is set, pass `-@ -L` to `dtc` for the DTBs
+>   included in the FIT image so they retain `/__symbols__` and
+>   `/__local_fixups__` metadata needed for factoring.
+> - Run `$(FDTFACTOR) $(FDTFACTOR_ARGS) -F $@` (with `FDTFACTOR_ARGS`
+>   defaulting to `--strip-local-fixups`) at the end of `cmd_fit` when
+>   `FIT_FACTOR_DTBS` is set. `fdtfactor` transparently handles both
+>   uncompressed and compressed (e.g. `gzip`, `lz4`, `xz`) FDT image nodes
+>   inside the FIT.
+>
+> Because `fdtfactor` is a Python tool that depends on `pylibfdt` (similar
+> to `scripts/make_fit.py` itself) and Kbuild does not build `pylibfdt`
+> from `scripts/dtc/`, `fdtfactor` (along with a matching `pylibfdt`) is
+> an optional external host dependency documented in
+> `Documentation/process/changes.rst` and
+> `Documentation/kbuild/kbuild.rst`.
+>
+> [1] https://lore.kernel.org/r/20261101220224.1436242-1-dianders@chromium.org
+>
+> Signed-off-by: Douglas Anderson <dianders@chromium.org>
+>
+>  Documentation/kbuild/kbuild.rst   | 14 ++++++++++++++
+>  Documentation/process/changes.rst | 10 ++++++++++
+>  arch/arm64/Makefile               |  2 +-
+>  scripts/Makefile.dtbs             |  8 ++++++++
+>  scripts/Makefile.lib              |  7 ++++++-
+>  5 files changed, 39 insertions(+), 2 deletions(-)
 
-commit 3b5cb560fc82ab0b4872d2b62aa2f4087a856a07
-Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-
-iio: adc: s2mpg10-meter: add suspend and resume support
-
-This commit adds system suspend, resume, and hibernation PM callbacks to
-stop the S2MPG10 power meter on suspend and restart it asynchronously via
-delayed work on resume.  For hibernation, it restores the DSM trim offset
-before power-off and invalidates the regmap cache before reinitializing
-hardware on thaw and restore.
-
-> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
-ter.c
-> index 0c4624e4f1ccb..0a3fc465315fd 100644
-> --- a/drivers/iio/adc/s2mpg10-meter.c
-> +++ b/drivers/iio/adc/s2mpg10-meter.c
-
-[ ... ]
-
-> @@ -617,6 +663,30 @@ static int s2mpg10_meter_hw_init(struct s2mpg10_mete=
-r *st)
->  	return s2mpg10_meter_dsm_trim_init(st);
->  }
-> =20
-> +static int s2mpg10_meter_ensure_hw_init(struct s2mpg10_meter *st)
-> +{
-> +	int max_reg, ret;
-> +
-> +	lockdep_assert_held(&st->lock);
-> +
-> +	if (!st->needs_hw_init)
-> +		return 0;
-> +
-> +	max_reg =3D regmap_get_max_register(st->regmap);
-> +	if (max_reg >=3D 0) {
-> +		ret =3D regcache_drop_region(st->regmap, 0, max_reg);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret =3D s2mpg10_meter_hw_init(st);
-> +	if (ret)
-> +		return ret;
-> +
-> +	st->needs_hw_init =3D false;
-> +	return 0;
-> +}
-
-[Severity: High]
-Can regcache_drop_region() ever succeed on this regmap?
-
-In drivers/mfd/sec-acpm.c, s2mpg10_regmap_config_meter uses REGCACHE_FLAT,
-and regcache_flat_ops does not implement .drop, so regcache_drop_region()
-always returns -EINVAL.
-
-On hibernation thaw or restore, s2mpg10_meter_restore() sets
-st->needs_hw_init, so s2mpg10_meter_ensure_hw_init() fails before clearing
-it.  All subsequent reads and buffer enables then fail with -EINVAL, and an
-active buffer leaves s2mpg10_meter_resume_work() retrying every HZ forever.
-
-Switching the meter regmap in drivers/mfd/sec-acpm.c to REGCACHE_FLAT_S
-would allow dropping the cache across hibernation.
-
-[ ... ]
-
-> @@ -642,6 +712,57 @@ static void s2mpg10_meter_refresh_work(struct work_s=
-truct *work)
->  	schedule_delayed_work(&st->refresh_work, delay);
->  }
-> =20
-> +static void s2mpg10_meter_resume_work(struct work_struct *work)
-> +{
-
-[ ... ]
-
-> +	if (st->num_energy_slots) {
-> +		ret =3D s2mpg10_meter_latch(st, true);
-> +		if (ret) {
-> +			s2mpg10_meter_stop(st);
-> +			dev_err_ratelimited(st->dev,
-> +					    "failed to latch meter on resume: %d\n",
-> +					    ret);
-> +			schedule_delayed_work(&st->resume_work, HZ);
-> +			return;
-> +		}
-> +	}
-
-[Severity: High]
-Does s2mpg10_meter_latch() always time out because S2MPG10_METER_CTRL2 is
-not marked volatile?
-
-In drivers/mfd/sec-acpm.c, s2mpg10_meter_volatile_table only covers
-0x40..0x8a, omitting S2MPG10_METER_CTRL1 and S2MPG10_METER_CTRL2.  After
-s2mpg10_meter_latch() sets ASYNC_RD, regmap_read_poll_timeout() keeps
-reading the cached bit as set and returns -ETIMEDOUT.
-
-When energy channels are enabled, this causes s2mpg10_meter_resume_work() to
-stop the meter and reschedule itself every HZ forever without setting
-st->running, and s2mpg10_meter_suspend() fails to latch accumulators.
-
-Because CTRL1 and CTRL2 are non-volatile, regmap_update_bits() also bypasses
-the ACPM bus atomic update_reg callback and writes cached bytes instead,
-risking clobbering firmware-managed bits like NTC_SAMP_RATE.  Marking both
-registers volatile in drivers/mfd/sec-acpm.c would fix both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-s2mpg1x-od=
-pm-v2-0-662d53412758@linaro.org?part=3D12
+Reviewed-by: Simon Glass <sjg@chromium.org>
