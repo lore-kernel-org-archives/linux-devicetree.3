@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.12.200.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543439;
-	b=IJChvU6Wz4pmjqvxYEroJjMggSJLqhDb5VkKdvQAhTEEMgYQNwkS6/p+j60b1H3Gc0dD
-	 G0Nr8GwNLglbR0mnkrDw1EPuOIcJOBmDCAYzyGQMLU4skOYVOpMVDHkDPp/whWGpVYTzw
-	 xEnR8c9iY19Y/+/rqr5TLJVDTVX94ZMtv8m9NbRWgfqVx7VG+lWlqKbnfRsytA73GcZyQ
-	 OVTtxEhaCrO6gwGwdroylz2/QHQkvdqD+9j6neYcqBKkgj8f/HgLbtm+DruKcN6agCHqI
-	 NOR84aoH6oeZSFKndGrpRV8lBgB3gdNs4ZGbpfqwYXBEmGx6jmoA2TBH5LK+tpvnMhQ==
+	t=1797543624;
+	b=VV6IhtFRuZpS4ffecfi0TfxRcQqlG8VAjZBLFvSW/B3ONk4hb8uazTw/CebsEPMXV51S
+	 aPiBlRDNiyxj7QRXVAoa+yx9ePF8Up9KcofG+XkJhwlQdsS+hTlaa2Hx2a9uItNkrI9I9
+	 21fcYwWinlF0vaWeEYpXcDJFqt03eB+OxbLSFIbpQaXYJsQj2jTjI+YbF04+V/ylOus9x
+	 C0Gs/qgKwNjGEkegqyQwTD94xLNcCBaKk0khWFXfla3yK77YWalEePx76+uP9WXyVhYrW
+	 LYBI6dYklMzlDJKQo7rkeRkESjh+fsBxdvLs+HL5gmAECRiRq1GZ/DAWnoaz2+F7aVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543439;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Date:MIME-Version:Subject:To:
-	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Spamd-Bar;
-	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
-	b=VyHoSHE5wSd0cPU3pF0or28spfXYoO5ucTVojhKN8FwQ6OZvwERXKrhEvIfNsyoU05N3
-	 HWqrStZUO0AJbYjvWI7/Dc3Mjp2absfNuyqdRBl5MuYS6xJbARIbquc13jCbGWt5BO86s
-	 bF8MxntTq4MiPcSst9WouyuZY2NLiFrXQ4XNUh9WHv269MN+ZusLGADupS9NlmMO0GY8I
-	 DOhU/c09ndmUkpnU1fKkKJbW8o5zXc1Q4uiXIUugLUmUIBp18lw5zfKgJP8zung4ZYoNi
-	 rx3VWoGFeCDXkRddfaG2y6I5PkVsz5gFF/hDjHH6sr3dFdW5l4gUT12VmcRfUTOtMFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543624;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vTpYSYnLds8DzkNfIkccMtGZEnOZ/EAYjou9X9KOXOI=;
+	b=S4GaxiXbzSTZu0Zwz3DgHOK6r3H2QYJUHtFjvEmYnFOu62OAVAly/EBgrf5PTk1YrRTs
+	 lWZjsc3g9duUwBPvq0QRqUPcIKuDqYr+oQsLQrKuPddwtgzXvhNYw9UylhYm+vNnUXC8s
+	 1lQvC5yxOmpv06WrJyZnd4/2jT/J9wpvyqzsPm0EhUdOLptLjPdrSIqt3aTwhbnL9QrmS
+	 6KlBpzGzpul3TKFY3uuPpS1pFghfl5GRq5sm2IUpdsJ0QSmYmEmCsKo1OuISyPyLWC4bZ
+	 g79XlkUXeM+WZ1ObaxsNhwn8axmef0yEGIPzsBKRoRrovQ1U+E/sJpBv2aVfuRg2oNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rondom.de;
-	spf=pass smtp.mailfrom=rondom.de;
-	dkim=pass header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR;
-	arc=none smtp.remote-ip=49.12.200.44
-Received: from non.nonmodosedetiam.net (non.nonmodosedetiam.net [49.12.200.44])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T+X9dq/4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE2D606A323;
-	Thu, 17 Dec 2026 21:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE2D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rondom.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rondom.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB08606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 21:40:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rondom.de header.i=@rondom.de header.a=rsa-sha256 header.s=dkim header.b=cbCB2hlR
-Message-ID: <02ae1a4c-5414-40d1-a134-50c2a30782e6@rondom.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rondom.de; s=dkim;
-	t=1797543429;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3TWhUFvmCAivhqDBERKCtFj+UdPs3r+x6z2QPswSBbQ=;
-	b=cbCB2hlRcM+xPr2w+PVcNk+yzvUiqX0WfHE0PCvexS1uvbTFitzMP6xe0v3Gdc2GvhJ3mT
-	/bCDjeaqjU2/pbhYEAvmHku+bvdi4yk8zeyAjqU7Raznw6Q9HOz91+Hsq0pBordairisoW
-	EdH/u9lovxOU7a+iGNlGkXIdRP31b2tl5HY5QcTetN/2JEs8ZXLZhd4sGiCwL3+Ykp+b9J
-	HNMc+eSDdB/pSq11Q5Lp+leJk/UnUZkui6K5FtOL19xzQU8N/kMOnsubGlVhLwkY62ioW1
-	f3CJaNJvQjgKTcakUblAnK6eD77Ju1O0W2ceA8aobDk07PsnLLiG/xPXKDuZ9w==
-Authentication-Results: non.nonmodosedetiam.net;
-	auth=pass smtp.mailfrom=rondom@rondom.de
-Date: Thu, 17 Dec 2026 22:37:03 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+X9dq/4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971B81F000D9;
+	Thu, 17 Dec 2026 21:40:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797543623;
+	bh=vTpYSYnLds8DzkNfIkccMtGZEnOZ/EAYjou9X9KOXOI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T+X9dq/4LILvqxRTHvZIdWLJsbLp4tNbRgVdpcEuTz1bloupUTDwBvuuS7q3FyboN
+	 BLhxgz290kI5ny2Dk9mzKTHIr/xm9wLelrJGaXxbmcynbyLjKg1TR8qqDhi46V1wBI
+	 Np52LOP5JTp2OfFfkqL4P86yRLqJOMn9ibCOpbMxCBiRFlAvQzis0nAy4HWiQqrmiD
+	 TVJ77lPWeP8aVXlzeEUNikZoIe8w8JpGad+7Avat+3sNrne2n9uzcz1yA0KCnT4G85
+	 1r3tV8r5lnV27AiHSzhjXQqbNhv2c97JzogtoxKdmqpJGb5KRw+nHDxChLuBwTxC1A
+	 Jj7jQKtvjAR3A==
+Message-ID: <sashiko-outbox-276277@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v5 2/2] net: ethernet: broadcom: Add BCMBCA
+ SYSTEMPORT driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wadim Mueller" <wafgo01@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216214012.273316-3-wafgo01@gmail.com>
+References: <20261216214012.273316-1-wafgo01@gmail.com>
+ <20261216214012.273316-3-wafgo01@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,72 +61,136 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v4 3/3] ARM: dts: broadcom: Add ASUS RT-AX56U
-To: Wadim Mueller <wafgo01@gmail.com>, linux-arm-kernel@lists.infradead.org,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>
-Cc: Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>,
- Russell King <linux@armlinux.org.uk>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261212125311.1494299-1-wafgo01@gmail.com>
- <20261212125311.1494299-4-wafgo01@gmail.com>
-Content-Language: en-US
-From: Andreas Gnau <rondom@rondom.de>
-In-Reply-To: <20261212125311.1494299-4-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spamd-Bar: -
+Date: Thu, 17 Dec 2026 21:40:23 +0000
 
-On 12/12/2026 13:53, Wadim Mueller wrote:
-> BCM6755, 512 MiB RAM, 256 MiB NAND, CFE bootloader.
-> 
-> Working: serial, 4 CPUs, watchdog, reboot and NAND (read-only, stock
-> layout). The base MAC address in the CFE NVRAM is described as an NVMEM
-> cell for the Ethernet controller, which will be added together with its
-> binding.
-> 
-> CFE loads and starts the PMC firmware at 0x4000000, so this memory is
-> reserved.
-> 
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
-> <snip>
-> diff --git a/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] net: bcmbca_sysport: NAPI poll over-accounts budget and
+  defeats coalescing
+- [Medium] net: bcmbca_sysport: un-flushed writel_relaxed() IRQ mask/ack
+  before GIC EOI
+- [Medium] net: bcmbca_sysport: RX buffer size not programmed in
+  sysport_hw_init()
+--
+
+commit be79a502223b268e4138dde17ec95fc13c45e6b1
+Author: Wadim Mueller <wafgo01@gmail.com>
+
+net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+
+This commit adds the bcmbca_sysport Ethernet driver for the SYSTEMPORT
+controller in Broadcom BCM47622 family SoCs, supporting a single RX queue
+and TX ring with DDR descriptor rings and phylink.
+
+> diff --git a/drivers/net/ethernet/broadcom/bcmbca_sysport.c b/drivers/net=
+/ethernet/broadcom/bcmbca_sysport.c
 > new file mode 100644
-> index 000000000000..329b79bbcb1c
+> index 0000000000000..8ba0dbb34a2a9
 > --- /dev/null
-> +++ b/arch/arm/boot/dts/broadcom/bcm6755-asus-rt-ax56u.dts
-> @@ -0,0 +1,150 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * ASUS RT-AX56U (BCM6755, BCM47622 family)
-> + *
-> + * Author: Wadim Mueller <wafgo01@gmail.com>
-> + *
-> + * Stock CFE has no PSCI, so the SoC uses brcm,bca-smp for the secondary CPUs.
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "bcm47622.dtsi"
-> +
-> +/ {
-> +	model = "ASUS RT-AX56U";
-> +	compatible = "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcmbca";
-> +
-Not sure what others think, but given that you followed Williams 
-suggestion, wouldn't the following compatible represent things more 
-accurately:
+> +++ b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
+> @@ -0,0 +1,1230 @@
 
-     "asus,rt-ax56u", "brcm,bcm6755", "brcm,bcm47622", "brcm,bcmbca"
-?
+[ ... ]
 
- > <snip>
+> +static int sysport_rx_poll(struct napi_struct *napi, int budget)
+> +{
+
+[ ... ]
+
+> +	if (done < budget) {
+> +		/* ack first, a frame after the check raises the IRQ again */
+> +		intrl2_ack_sync(priv, 0);
+> +		if (lower_16_bits(sysport_readl(priv, RDMA_PINDEX(0))) !=3D
+> +		    priv->rx_cons)
+> +			return budget;
+> +		if (napi_complete_done(napi, done))
+> +			intrl2_unmask(priv, 0);
+> +	}
+> +
+> +	return done;
+> +}
+
+[Severity: Medium]
+Can returning the full budget here over-account netdev_budget and defeat
+interrupt coalescing?
+
+sysport_rx_poll() reads RDMA_PINDEX(0) once at entry.  With RX_COAL_FRAMES
+at 32 and NAPI_WEIGHT at 64, frames arriving during the poll hit the post-a=
+ck
+check and return full budget (64) without consuming the remaining budget.
+
+sysport_tx_poll() does the same with priv->csb[0], returning NAPI_POLL_WEIG=
+HT
+(64) from a TX-only NAPI whenever a new completion arrives while freeing the
+batch.
+
+In net_rx_action(), returning full budget charges 64 against netdev_budget,
+flushes GRO early, bypasses hardware coalescing, and triggers premature
+time_squeeze.  Looping to consume remaining budget in sysport_rx_poll() and
+draining new completions in sysport_tx_poll() would avoid this.
+
+> +static irqreturn_t sysport_rx_isr(int irq, void *data)
+> +{
+> +	struct bcmbca_sysport *priv =3D data;
+> +
+> +	if (!intrl2_pending(priv, 0))
+> +		return IRQ_NONE;
+> +
+> +	intrl2_mask(priv, 0);
+> +	intrl2_ack(priv, 0);
+> +	napi_schedule(&priv->rx_napi);
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Should this flush the posted INTRL2 mask and ack writes before returning?
+
+Both intrl2-0 and intrl2-1 are level-triggered active-high GIC SPIs.
+intrl2_mask() and intrl2_ack() use writel_relaxed(), and gic_eoi_irq() also
+writes GIC_CPU_EOI with writel_relaxed() to a separate AXI slave.
+
+If EOI completes before the posted writes deassert the level-high line, the
+GIC immediately re-raises the interrupt and intrl2_pending() returns IRQ_NO=
+NE.
+Calling intrl2_ack_sync() after intrl2_mask() here and in sysport_tx_isr()
+would flush both writes before EOI.
+
+[ ... ]
+
+> +static int sysport_hw_init(struct bcmbca_sysport *priv)
+> +{
+
+[ ... ]
+
+> +	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN | RDMA_RING_CFG,
+> +		    RDMA_RING_CFG_DDR_DESC);
+> +	sysport_writel(priv, 0, RDMA_CINDEX(0));
+> +	sysport_writel(priv, lower_32_bits(priv->rx_ring_dma),
+> +		       RDMA_DDR_DESC_RING_START_LO(0));
+> +	sysport_writel(priv, upper_32_bits(priv->rx_ring_dma),
+> +		       RDMA_DDR_DESC_RING_START_HI(0));
+> +	sysport_writel(priv, RX_RING_ORDER, RDMA_DDR_DESC_RING_SIZE(0));
+> +	sysport_writel(priv, LOCRAM_RING_EN |
+> +		       FIELD_PREP(LOCRAM_RING_SIZE, LOCRAM_RING_SIZE_VENDOR),
+> +		       RDMA_LOCRAM_DESCRING_SIZE(0));
+> +	sysport_writel(priv, FIELD_PREP(RDMA_INTR_TIMEOUT, RX_COAL_TIMEOUT) |
+> +		       FIELD_PREP(RDMA_INTR_THRESH, RX_COAL_FRAMES),
+> +		       RDMA_BUFDONE_INTR_CFG(0));
+
+[Severity: Medium]
+Does sysport_hw_init() need to program the RDMA RX packet buffer size
+register to RX_BUF_SIZE (2048)?
+
+RX descriptors carry no per-descriptor length, and bcmbca_sysport_probe()
+notes that CFE leaves RX DMA running into its own buffers.  sysport_hw_init=
+()
+only resets UniMAC and pulses the TOPCTRL flush registers, which does not
+reset RDMA configuration registers.
+
+If a bootloader or prior kexec kernel programmed a smaller RX buffer size,
+valid frames up to SYSPORT_MAX_MTU will be split across multiple descriptors
+and dropped as rx_length_errors in sysport_rx_poll().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216214012.2733=
+16-1-wafgo01@gmail.com?part=3D2
