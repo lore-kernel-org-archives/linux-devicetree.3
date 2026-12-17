@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477936;
-	b=eO5IKkMw2+H7zKpRC7aNtAMPlo91ST/B4qFbhzA2PciDxW68LaG7rgDl9fA97kkdtLUZ
-	 06lEIua4HrZNXRdINh5utA8mcYykrypDQ3cMxZhJk6PEE9nDhkTsAyfICEP6VmEF9STFP
-	 od9UQyA9HynYRfPpBp+7pA1DGjsljb4rpZGesf+GWfDFVeprA+LbzvXulMzsSNE+NXm7T
-	 foR1Khc9sL6upqTHKISGWgUTrWEUVedFMr+Pa44UBPN4sz91qRr5Vl7T7c6joolEG5w8/
-	 biEUJv39i+JZWAmVk3fvjMk5k7wxLqZmvQev7fdg+0oBx3tcGLVwN/aCCxqGx2ZUX4g==
+	t=1797477977;
+	b=qpyLgEM8YLKSOxNpll8O3If0G339uumG6mm05EJH9k5L0EIMrXU8piiCdOOvJEl/uKwg
+	 MpeawSf/ykk5+22+JMqeX2AmqyuZjp/6/o0O+yDiAA1eYaRAAwwIDcY3BtPxyQKyxlc56
+	 cI0+UQip3S5NHkLMDbFwMgT+vjXoxdwPdFIC9IVLgZsDrp8M8u8pN24QBoxK31NS7KX4f
+	 JaGjza1OzJEj4TxlFiHOeS/mMyGPpDwM2263nQOLgDyS2xlkzZ6BqyOQ5xDSmlLTicToz
+	 enootv+oEt+nTeD7+98dGAwSAF551wCJHK8xOvdgh8Sy4ENO6+K8p9GeE4EIx6MWYYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477977;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Vxh2uXadJ3oaIe4JCQPK5jv0jDu+r+BEyMSG4s6YAFs=;
-	b=OUsqS/dighXWKttx2uQcXWChs7s/l55AVC6Rp9XQ9jVYXpe6JlkyfRUDyIAugH1nvKzM
-	 7kxYI/Wd0Qssid1KIn9KmYtbNy2Wx7jkCm7gGQXQDmCjVycUGtJIZWSn0XH3yT6ql9fey
-	 Xoh/fPzGbcUc524uKTs3FR6B6w8YhKh4pwF1zhsvlwp1XiaN6Iu8/spwebYwkcH0ZD0tr
-	 YHpZh/qal5igmFBfdSzFpCZVAZJ/L6CT0UD5sotBOBLltEgdcUfIg0zwapEkSGLdrYek1
-	 OMXVZ8cA9ppcSu0gW1cugW/THWNqF9jpnXXDBCCg1YM3aY5pPiJHyNg8gD47Q3DUZlg==
+	bh=+/tiMYbDcSf24KQEqd5PxG+LyGucqdU48CuuWpReWB8=;
+	b=c7LobBI/8CMG7h6BkmcUhnYZQXvPwtUv0dWv6o6s2NY5ZFTd9sesY5fTTceA48p0W6oE
+	 Jz2MwXZEsW1jjjHZz7yrMVUVrP3Ps+Oo4IG6iOPkqcWc5XncePIDXZDnxn1yl4g4lKOZP
+	 2eFouQWWSWfkmLBSjp6dXWpTak1ZFPjL/PUVxezC88Al8GDRn8HhuLJWXzEKLjKHUu2Nm
+	 lTDIu3Es9ibAtgndi2Bm+ISyJZNp40NGwJozX600Era53koTgdk6n1fZHVxY4O0g4Xwll
+	 GXoYe1+X558ixJ6aNqN0MG1j1GqFhc3/e6PtIPlryuU3PJLbYsZHOTs5GQ+futf7aNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj1DAwyH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs1tpnAG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9DF1606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE071606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:26:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xj1DAwyH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6481F00936;
-	Thu, 17 Dec 2026 03:25:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs1tpnAG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35381F00936;
+	Thu, 17 Dec 2026 03:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797477935;
-	bh=Vxh2uXadJ3oaIe4JCQPK5jv0jDu+r+BEyMSG4s6YAFs=;
+	s=k20260515; t=1797477977;
+	bh=+/tiMYbDcSf24KQEqd5PxG+LyGucqdU48CuuWpReWB8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xj1DAwyHP5r1SW0Gmqn17Je+GTc90p2mjKSVYzubGQ++m/h7GBEsqXBbMh38QKekv
-	 1SNKD6I4yw7oBKhXh5FpEBBXk/iBmoDkRSfIu/eYX2TMojvivJGgTafskLGakKTxp8
-	 sETATJ+1vEZdSaxk6Hn/L7GBK/1kftaG1VvZupzheCg8VJgTlfC8THuLL9ChdwQXDm
-	 wjfurUOwpSBwLMgkD3d5DGtI2EuzbdeoCq/kk09h1sNmOXqG+Q1FLQpt2yfCL62O1k
-	 yiKewtq2yitApCN61b8xkF/BatGcNOhxML92LzQQXtWnB4s2QptV+/9zoTwGxc6ase
-	 YrQHxN+klGmsg==
-Message-ID: <sashiko-outbox-274400@kernel.org>
+	b=hs1tpnAGqTc0ndzlC//1nkU45DOuKBw0VSpiCTedwfDC1+2kQwV3oe83fSOAJI+n1
+	 Xdjx+VAZfl7Asj6+ooBqBoaPT+D5PNwaou+fPTUOJd1x0k8sVd6Xl89uPoMMboLUSy
+	 4zaxDmXb9Mf77EGpq2wrxppRexJs/uuWuYqZ9CKGVwG55gYHWYazwciGyS3xIfOglS
+	 5OI2RpsLZhCaRnRr1EYNO9R/eO60bgBlVtxo7i1KxJjzghkYopKTsEnc5OwPgx77mN
+	 bfJKg4X13ahJc1PMr3LLuAgOriynJotouQzYVegBank56pS2QwyD5cGGDU81fFgLUP
+	 hBdtsuFy7DBwA==
+Message-ID: <sashiko-outbox-274401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] dt-bindings: interconnect: add Qualcomm MSM8998
- NoC
+Subject: Re: [PATCH v2 5/6] arm64: dts: qcom: msm8998: add interconnect
+ provider nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
+In-Reply-To: <20261217-msm8998-icc-v2-5-b1179274bd6c@oss.qualcomm.com>
 References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
- <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
+ <20261217-msm8998-icc-v2-5-b1179274bd6c@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,93 +61,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 03:25:34 +0000
+Date: Thu, 17 Dec 2026 03:26:15 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dt-bindings: interconnect: qcom,msm8998: unconstrained child
-  node schema
-- [Low] dt-bindings: interconnect: qcom,msm8998: commit message
-  contradicts bus clock
+- [Medium] arm64: dts: qcom: msm8998: mnoc breaks probe/sync_state on
+  clamshell boards
+- [Medium] interconnect: qcom: msm8998: max_register exceeds DT reg size
+  causing OOB read
 --
 
-commit 85d599f858a1c159131935d29d24f22a3ee4b8b5
+commit 42ed489cd9df304df42fb9af3f1286c230350347
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-dt-bindings: interconnect: add Qualcomm MSM8998 NoC
+arm64: dts: qcom: msm8998: add interconnect provider nodes
 
-This commit adds the device tree binding schema and interconnect ID header
-for the eight Qualcomm MSM8998 NoC providers.
+This commit adds the eight NoC interconnect provider nodes (bimc, cnoc,
+snoc, a1noc, a2noc, mnoc, mnoc_ahb, and gnoc) to msm8998.dtsi.
 
-> Document the eight MSM8998 NoC devices.  Unlike the older RPM
-> interconnect bindings, the bus clocks of these providers are RPM
-> resources handled by the driver itself, so only the interface clocks
-> appear in the device tree.
-
-[Severity: Low]
-Is this accurate for qcom,msm8998-mnoc-ahb?
-
-The schema requires a device tree clock named "bus" for
-qcom,msm8998-mnoc-ahb, and the example supplies <&mmcc AHB_CLK_SRC>.
-qnoc_probe() looks up "bus" via devm_clk_get_optional() as a non-RPM bus
-clock, so the commit message should note that exception.
-
-> diff --git a/Documentation/devicetree/bindings/interconnect/qcom,msm8998.=
-yaml b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
-> new file mode 100644
-> index 0000000000000..10b6afbe1edf7
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
+> diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/=
+qcom/msm8998.dtsi
+> index bd8b69e323e12..3824ebcc5fbf2 100644
+> --- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,msm8998-a1noc
-> +      - qcom,msm8998-a2noc
-> +      - qcom,msm8998-bimc
-> +      - qcom,msm8998-cnoc
-> +      - qcom,msm8998-gnoc
-> +      - qcom,msm8998-mnoc
-> +      - qcom,msm8998-mnoc-ahb
-> +      - qcom,msm8998-snoc
+> @@ -859,6 +860,13 @@ qusb2_hstx_trim: hstx-trim@23a {
+>  			};
+>  		};
+> =20
+> +		bimc: interconnect@1008300 {
+> +			compatible =3D "qcom,msm8998-bimc";
+> +			reg =3D <0x01008300 0x77d00>;
 > +
-> +  reg:
-> +    maxItems: 1
+> +			#interconnect-cells =3D <2>;
+> +		};
+
+[Severity: Medium]
+Does the 0x77d00 reg size here (and the reg sizes on the other six MMIO
+NoC nodes) leave max_register past the end of the ioremap mapping?
+
+In commit "interconnect: qcom: add MSM8998 interconnect provider",
+msm8998_bimc_regmap_config sets .max_register =3D 0x80000, and the other
+six NoC regmap configs (cnoc, snoc, a1noc, a2noc, mnoc, gnoc) set
+.max_register equal to their full reg size instead of size - 4.
+
+qnoc_probe() passes desc->regmap_cfg directly to devm_regmap_init_mmio()
+without clamping max_register to resource_size(res) - 4.  Reading
+/sys/kernel/debug/regmap/<device>/registers accesses inclusively up to
+map->max_register, hitting the unmapped vmalloc guard page and oopsing.
+
+[ ... ]
+
+> +		mnoc: interconnect@1740000 {
+> +			compatible =3D "qcom,msm8998-mnoc";
+> +			reg =3D <0x01740000 0x10000>;
 > +
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 4
+> +			clocks =3D <&mmcc MNOC_AHB_CLK>,
+> +				 <&mmcc MNOC_MAXI_CLK>;
+> +			clock-names =3D "iface",
+> +				      "mnoc_bus";
 > +
-> +  clock-names:
-> +    minItems: 1
-> +    maxItems: 4
+> +			#interconnect-cells =3D <2>;
 > +
-> +  interconnect:
-> +    $ref: '#'
-> +    description:
-> +      The MMSS AHB NoC shares its register space with the MMSS NoC, so i=
-t is
-> +      described as a child of the latter.
+> +			mnoc_ahb: interconnect {
+> +				compatible =3D "qcom,msm8998-mnoc-ahb";
+> +
+> +				clocks =3D <&mmcc AHB_CLK_SRC>;
+> +				clock-names =3D "bus";
+> +
+> +				#interconnect-cells =3D <2>;
+> +			};
+> +		};
 
-[Severity: Low]
-Should qcom,msm8998-mnoc-ahb be defined inline under the interconnect child
-property instead of using $ref: '#' and listing it in the top-level
-compatible enum?
+[Severity: Medium]
+Does leaving mnoc enabled by default break probe and interconnect
+sync_state on the MSM8998 clamshell laptops?
 
-As written, the bare $ref: '#' lets any of the eight compatibles, including
-nested qcom,msm8998-mnoc nodes, validate under qcom,msm8998-mnoc.
+arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi disables &mmcc (and
+&mmss_smmu), so on those boards qnoc_probe() fails devm_clk_bulk_get()
+with -ENOENT for mnoc and never populates mnoc_ahb.
 
-Keeping qcom,msm8998-mnoc-ahb in the top-level enum also lets a standalone
-node pass validation, even though reg is forbidden and qnoc_probe() fails
-with -ENODEV when dev_get_regmap(dev->parent, NULL) returns NULL.
-
-Defining the interconnect child inline referencing qcom,rpm-common.yaml# (as
-in qcom,sm6115.yaml) enforces the topology, makes reg unconditionally
-required at the top level, and removes the mnoc-ahb branch and its duplicate
-required clocks/clock-names block.
+Because both nodes remain available in DT, of_count_icc_providers() still
+counts them into providers_count (8), leaving icc_sync_state() stuck at 6
+and preventing interconnect scaling across the other six NoCs.  Disabling
+&mnoc in msm8998-clamshell.dtsi would match &mmss_smmu.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-msm8998-ic=
-c-v2-0-b1179274bd6c@oss.qualcomm.com?part=3D1
+c-v2-0-b1179274bd6c@oss.qualcomm.com?part=3D5
