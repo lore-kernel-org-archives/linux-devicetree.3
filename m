@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512571;
-	b=inkxk+37cjwSa17oh1Rq9LEEwPisJLB2PD+WesMYqNit0b1OwdXIyVH71lv4H4vySwvs
-	 0M+POsiaDs3lpT85I0BJh8Oq9SxaJW5OEMNDAKpkAshslPq9lKCMVb7HbEUy37K0wZDum
-	 Z8IXaRNu6dUrEiwKPh7J15YLEvTKkHgv+6IF8vtX+m08BUuDnSZyrAeXSA4DcLOxwD7e6
-	 koqOlzfoJAgS5//sHRMjZwJUy+o1TM1pDxLizH7+qjyc4f5Rp3GMUpPnUwNoWvI4LMALJ
-	 c9C/ck4oC/qBsfd6KISw5WHcZ0e91E7CGWpL556uqUmh+juY92vqe0p6mKvlSlmEZtg==
+	t=1797512617;
+	b=iV/QeVtpl83wsRkAr5rONVKoyo0FowIIyWRWBLqy5ZoWtGY1rIMy30wEUthQKZlgSgIb
+	 87RocfRsz4qVe6p9E878JZCHJ01dDHqFGXEGV6bdYorC07vSFkFLIbUyDpux063U6b3Cp
+	 1OAWxHjUhFdtaPq8mdi4J6zE6H1VPcYLSrBrgmhwjP0xBvcd5Bw3nfREdEzmiPK/pO7nC
+	 N/mCK33tusoByC1KrbdXkj4q1iM1m6o6icNQHzSWv73XPWXNq2FTansndaKc2IaQ44BOe
+	 GIMJSCavVlZTYdjpRVay1BQEIpkkL9Nased6QzHixlfIRzs5r4abn666oOfzxrONBng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512571;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8H6099ivvS4aeYFMkXqQFa4su8ajBCAgef3QcOG7v74=;
-	b=ieszcTgO+56r5asWzZCMyp/wCdAAFaON07Sur+xVrRoMsS5bCbWTEQ2xRivYSF7RUzB4
-	 +kwK6k3NPbmCg+NS0bia27Emogx/ZUQx9W+9xRa05Strp6H8830ZoCEk0cKC7SwBIhpoT
-	 YO4/C1NH6E2u/y73wsEuSvgXR0ICk3QCnPfl0BH2hjpzB+lb9npQhB7kY2jcE/JzOMo3N
-	 xwDbzjyaH3k8VVMDiDDGZo0+HVXnYniSeJKgtmRWXc+TLP7FgH04R5q7PmkAPta3sfP2Y
-	 jybV+x38VBqkVLd7Zul7HBTo1GAEYg/AcbiABaj3NBMFYAeEbr+UiTyNyKDjaSfRwSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=czsgLwVtgJcgiwNSdUwwcb/6J9x1TIEZ4CCmk0r1WuQ=;
+	b=bQjmfDfKw8A8BLyL9oP05ety4r25jG94PgI2FTABtZmqUcfnKrXuIo9iFFw4H97+RCMd
+	 f9leCAXwi+PfACdqOwEOmUIrPZfa3f5ijz999/3+5GuFhX2t72yQx6Vkb3+gTnWaFTQH1
+	 1zlLSzKQuhHXn5U293JGsWUg1DUcgCTyQr3s7Pdoljf9eOs4RhD4kXzUv1wIw5lo7qOKO
+	 x1jugcJ5W4xdsGWzWc6/IbggHewhqvMbKd/ADSpi2V/L1VYZOVEB1onoxZPspb/ic/lAZ
+	 jIxFIgoTIRUiYHgbjrr81HCrsqGgSViujF1uFltYtF9MmY0iazwL2QoDhaxE6jm/ufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/+YOot4";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=p7MZ7EzW;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4749606A31D;
-	Thu, 17 Dec 2026 13:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65C3606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C65C3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/+YOot4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241611F00936;
-	Thu, 17 Dec 2026 13:02:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512571;
-	bh=8H6099ivvS4aeYFMkXqQFa4su8ajBCAgef3QcOG7v74=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H/+YOot4l4zOk8qQOzA7xHtKPUmOLk6zThksEU6DgpDSxOjlYQ3tS37Cev6lLyHac
-	 9jK4Mu3qEgQI3V+xt3H0/jpNUhA18fHW7f/QwDhQG3yiV/bKzmT/LmWVXxE7Ty5gP3
-	 n92A/aac84I4xbHYdPG2iA65osiVVzQt9Vlm8ak9035B5r7K6TORw8BrSLWQ70kpXU
-	 xonW25jMyCUJHem6AYNKlbrf3siAUjtQo/P/txrIDdul1TZF1ydLDy9Jeuedcr7q6B
-	 qc76Ztf3FLfFIr5o+k1krDy+0bsSHtKskLmENkRwiukBJd6sDE5ISO+Me8R5oE078x
-	 ntv8YUGCidgEg==
-Message-ID: <sashiko-outbox-275288@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/19] ARM: dts: imx6ull: Add DART-6UL on
- VAR-6ULCustomBoard
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <54269fe4e4daee1cae1de6471e2b727bd4d92570.1797508448.git.stefano.r@variscite.com>
-References: <cover.1797508448.git.stefano.r@variscite.com>
- <54269fe4e4daee1cae1de6471e2b727bd4d92570.1797508448.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=p7MZ7EzW
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-843b6f8e2c7so460181a34.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 05:03:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1797512615; x=1798117415; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=czsgLwVtgJcgiwNSdUwwcb/6J9x1TIEZ4CCmk0r1WuQ=;
+        b=p7MZ7EzW49j2fBrXCg/q1W1//gY/kw+l/Cc8EiRQshrUM3CCWIMpqvLuWCbzvz07gE
+         jN6BQQSarXSoHs0WHgNgHjYo6yQfRsgfNmzTwMJBI9jqI9y5XT/YsOO5KUjs3shwDD8E
+         lnfFdKkWOsIDi8+JGoVXpBQD4p/9F2HtXd7iYGdobb/DmpIS1SdH2wJiDifxqg7ql22I
+         EhWt01u1nmdae779k/OIIErkfI8gcanCaJ3EHfKm1uue12NYLjKSw+rSK+qWpET4S6Rp
+         BihpFJxb3+8YEnPRB+F+XmupKzGWZajX4jTVTbpuu5NemElUlG3PHU1l6wx/4VYrd3Ew
+         S9og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797512615; x=1798117415;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=czsgLwVtgJcgiwNSdUwwcb/6J9x1TIEZ4CCmk0r1WuQ=;
+        b=C/zkqfS4C/7UO1mr2eES7lh5nsy8qfB1nSf4ETUfv9PQgoMMzcQJGZvTzeLC5BKvHZ
+         /X9qO0/IEOGV4gcMdPqtOeGl5M/2EUTVzbvcQAgNyskPfJzDzwxjk63puwpGyMRdKATj
+         nIyiys+ba5N5a/qxqqHaVtSYcgxoXxZxfSIl/sOBlg+/pCV0R47gd2EZu/f3XPOxekeY
+         hZ4sIUhhu/WXMs2ygatfgTrKrd+CixlsLcYz3hFkwHyMlbJVVVKkzR/lgYdwBlEaLFNU
+         iqyYmE8OoUKtFzCRzH/jFxPuX8MVpL4qu/77dl56PhizX5hdr6kJBwb4Bp7OvKMYkabq
+         /gWg==
+X-Forwarded-Encrypted: i=1; AL+hErEIAApUT62Np9jywjJ5zrS+ejgahgB1Vrh7vXcqL+Y1ieBEUbHyZue9yyQChFRYccNDbimKibNbHJME@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKitz6uSuHRIH/Hor2CHv4/MmTQl56XqkwaBJW03LKRlOuFCES
+	easl8I5GPDa3Vzn1yo5wTVoPnELXjLRUzJ0hYULWO7ocA63uNb7wT29JzH/d3f7kVUo=
+X-Gm-Gg: AZFdTZf1+Q2amKFb61R5vLypiz9ktJmVVmufdSkpuU+s7EwG/nben63Gqpw9yv59n7P
+	YRQvBVXVl5X/sRglxbUlO619VimvGgJl+UHk5a+NXw6LSDi4QxVdetA8m2jCRmZNRf0MRR7L4SE
+	UtWt9QYL78xFGvLeKqvn/QN6H4juNuiiLOGo61mt1A7ciGsP5t5eOikD0ZeYGM7luoKBjBqeeeR
+	wStugL+iXXsNs/aTloGmXHko2sYmq9dSjsayYJLcMWkGtA06GUzncFHC5tpfYBX4Wn6TXrdsxKo
+	L+cWIdTv0JuRl0EG8wi2dKGe9KjUCoUqQ29mVBVkwh599QVO7QVm/gQX6ECSXy7/hiJQSDbNBka
+	cfd3P+ybh7BQkn/pyzoJYN6E3jK5ApiClI7Tiuda4AVKS03QMCATR+wsKkxiPR2ycKsb9VfDflW
+	qgUmeys6nm8+Criza/7aQ9Xl1XwsmAqKj+3KGmggZEBi/nwUNK3XTSBOsO0kCL8+eJBeQB8TLt8
+	+7O3Cg8asbIX2BQYt2evKoWzXsRdKKocHj6R+l7ukm3rALujrkJVcDJthBSeFaSskekw3k/J3K1
+	Az7a2agp/QyWVj9RPwu8r2hTQzS61wL6im7gHclIkHC2H+6cQE1s+VA=
+X-Received: by 2002:a05:6830:2708:b0:864:4c58:7c97 with SMTP id 46e09a7af769-866302e232fmr1291011a34.0.1797512615353;
+        Thu, 17 Dec 2026 05:03:35 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617c87esm8539880a34.11.2026.12.17.05.03.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 05:03:34 -0800 (PST)
+Message-ID: <56330ef2-be6c-4aa9-aa54-81378dde10db@riscstar.com>
+Date: Thu, 17 Dec 2026 07:03:33 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,63 +92,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:02:50 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
+ management
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ Daniel Thompson <daniel@riscstar.com>, ansuelsmth@gmail.com,
+ donggeunyoo.kernel@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ devicetree@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>
+References: <20261217001248.2558159-1-elder@riscstar.com>
+ <20261217001248.2558159-3-elder@riscstar.com>
+ <ayOGQ7+UwDTlsN6g@oss.qualcomm.com>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <ayOGQ7+UwDTlsN6g@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ARM: dts: imx6ull: pinctrl_enet1_gpio attached to fec1
-  instead of fec2
---
+On 12/17/26 12:50 AM, Mohd Ayaan Anwar wrote:
+> On Wed, Dec 16, 2026 at 06:12:47PM -0600, Alex Elder wrote:
+>> From: Daniel Thompson <daniel@riscstar.com>
+>>
+>> QCA8081 appears in embedded board designs paired with GPIO controlled
+>> regulators for its power rails. Add logic to allow these regulators to
+>> be turned on during a probe.
+>>
+>> In order to avoid the complexity of tracking state for suspend with and
+>> without WoL we take a tremendously simple "always-on" approach to
+>> regulator management, essentially relying on BMCR_PDOWN to conserve
+>> power when the phy device exists.
+>>
+>> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>> Co-developed-by: Alex Elder <elder@riscstar.com>
+>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>> ---
+>> v6: - Added Maxime's Reviewed-by tag
+>>
+>>   drivers/net/phy/qcom/qca808x.c | 29 +++++++++++++++++++++++++++++
+>>   1 file changed, 29 insertions(+)
+>>
+>> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
+>> index 59084c03e7a95..ec05b77b99542 100644
+>> --- a/drivers/net/phy/qcom/qca808x.c
+>> +++ b/drivers/net/phy/qcom/qca808x.c
+>> @@ -1,6 +1,7 @@
+>>   // SPDX-License-Identifier: GPL-2.0+
+>>   
+>>   #include <linux/phy.h>
+>> +#include <linux/regulator/consumer.h>
+>>   #include <linux/module.h>
+>>   
+>>   #include "qcom.h"
+>> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
+>>   		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
+>>   }
+>>   
+>> +static int qca808x_power_on(struct phy_device *phydev)
+>> +{
+>> +	static const char * const regulator_names[] = {
+>> +		"avdd18", "vdd", "vdd18", "vdd125"
+>> +	};
+>> +	struct device *dev = &phydev->mdio.dev;
+>> +	u32 count = 0;
+>> +	int ret;
+>> +
+>> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
+>> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
+>> +		if (!ret)
+>> +			count++;
+>> +		else if (ret != -ENODEV)
+>> +			return ret;
+>> +	}
+>> +
+>> +	if (count)
+>> +		fsleep(phydev->mdio.reset_assert_delay);
+> 
+> Nit: should we just do fsleep(23000) here? Since "reset-assert-us" is
+> not a required property in the binding.
+I do like that better, because the number was derived
+from information in the PHY's datasheet (so shouldn't
+need to be variable).  The delay also is not what that
+devicetree property represents.
 
-commit 3b0a50d41ba3f9f9dea80f078cb9ff7d660c90ac
-Author: Stefano Radaelli <stefano.r@variscite.com>
+I thought about making that change, but thought it might
+mean I should drop Maxime's Reviewed-by tag and left it
+the way it was, instead.
 
-ARM: dts: imx6ull: Add DART-6UL on VAR-6ULCustomBoard
+> I am fine with both approaches, so:
 
-This commit adds i.MX6ULL device tree support for the Variscite DART-6UL
-with eMMC and microSD on the VAR-6ULCustomBoard, configuring the Ethernet
-PHY reset and RTC interrupt pins through iomuxc_snvs.
+Thank you.  I'm going to give others some time to comment,
+but unless someone else objects, I will implement your
+suggestion.  Something like:
 
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi b/arch/arm/b=
-oot/dts/nxp/imx/imx6ull-var-dart.dtsi
-> new file mode 100644
-> index 0000000000000..369d5d4529135
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
-> @@ -0,0 +1,19 @@
+#define QCA808X_PHY_POST_RESET_DELAY	23000	/* usec */
 
-[ ... ]
+	if (count)
+		fsleep(QCA808X_PHY_POST_RESET_DELAY);
 
-> +#include "imx6ul-imx6ull-var-dart.dtsi"
-> +
-> +&iomuxc_snvs {
-> +	pinctrl_enet1_gpio: enet1-gpio-grp {
-> +		fsl,pins =3D <
-> +			MX6ULL_PAD_SNVS_TAMPER0__GPIO5_IO00	0x1b0b0
-> +		>;
-> +	};
-> +};
+					-Alex
 
-[Severity: Medium]
-Will pinctrl_enet1_gpio be applied before fec2 resets ethphy0?
+> Reviewed-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+> 
+> 	Ayaan
 
-In imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi, ethphy0 (with reset-gpios
-on gpio5 0) is on fec2's shared MDIO bus, while pinctrl_enet1_gpio stays
-on fec1.
-
-Because fec2 is under aips1 and fec1 is under aips2 in imx6ul.dtsi, fec2
-probes first and toggles gpio5 0 during of_mdiobus_register() ->
-mdiobus_register_device() -> mdio_device_reset() before fec1 probes.
-
-imx_pmx_ops does not implement gpio_request_enable, so requesting gpio5 0
-does not mux or configure SNVS_TAMPER0.  If the bootloader or reset
-defaults leave SNVS_TAMPER0 in another state, the ethphy0 reset pulse
-will not drive the pin as configured.
-
-Moving pinctrl_enet1_gpio from fec1 to fec2 in
-imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi would ensure iomuxc_snvs
-configures the pin before fec2 registers the MDIO bus.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D9
