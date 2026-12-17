@@ -1,58 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797467360;
-	b=SetBeYVKxtMbxUcidMelQvg3fADe6yzx1QmSSZnjq8lhnySA7NlwjpGFVBjeSEvn4MfJ
-	 kkcz0IPD2f0ZnGxVNm8YT3RVJxaQ2ZtZ6eynRNLiiG3FY7UN1O7XZdbK+X5vYkP1hz+uE
-	 cJO0OfHw81sWqKFCrtHc+kzUCgFPU8UfMjvJcESt5OLclQXQdaIzwBHMG52O6GHjWdLkJ
-	 W3LqY4P8CgQk17kfZuyu5yW4I4hE9ddq32q4uf9aUhBzNxEUkru9hd7phx9aBA2vmHbDK
-	 45ANr4i/droh1UX2v9TxmGvQIKYIlHc1mgteX9uYwNQ/c7oieQY3ksrjS4D4FXUEmzA==
+	t=1797467403;
+	b=EX3XkqLEj0vLud6Ug1SigFG79Dhqfc6q6nuX2U49kOXVdo+lQrD4rnZMrAZj5Dq0PtrY
+	 rfH/ENCMf2c3B0DsJhbHU5ffU/9562Zys5iixl8salgqsG4j+JBcIjq4BVNcA5izVn1vq
+	 JkXV/Me1dkuD529WaUcT0VrLUo85mrd+8DpcAh9TiNh+Efvy+D+aJb8ghOn759fo1DAdA
+	 IVft7pt6FuQnfMdyWJyrgmIdB5Yt5xmkY47xWo3L/jJPkXdmBjb2iQ889VgvgSbZzr5+K
+	 PjFh5Nl3CufVNWovlTP4VYvRiQaeyWBxzaZ/BmdhvX+Kta9Q94TgY38P8uGrQLm04+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797467360;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=AfQ0WD/6OAN/o0X3nUOwsExPIczWbnCAtZfHFqy4Da4=;
-	b=ST1dLbaLF4hoKSA9ZXk2wpXwAD0a1QIzqMfPZwEQw3oQ4DrWoqAP4Xo2tAV5XjJwxqfY
-	 ZYQbmZHQWVSVX8WHyuwgk4GSJo3oyaLcsM1O6vt2REDTPxPk+lNLJG7yMU5e/tAiJCk/u
-	 5ffQtTLCPujc+apyVkBIo7VpLXMtymyfRIo/GaqCWGXh/EIeDS1N30IEoeywsNFKtuIH4
-	 5u/lBMIfVTGja1sonO3RYK3NKrAI9zlWHKXCTSGjzXGCJfRezN3/sTy2FUwvctUNbYgpL
-	 wFeeCer3dOlZsIItq+Phd7whevlDJjMSfyS0OZKwiAixWMylzIJoMKgqDM41m2Wuuag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qu1MWWJ4v6RAh72XSQstLL0G/VDXiBYuzWLe50r/nVw=;
+	b=D4omBEWZcn0a/l3f80KeOqGzApSb0Y/UkoGiy6n/pulWNt8lG0txdLzZA5dHUZJWBIEl
+	 XDDncZ/gR00cG65j3QbRxXLzuvWlF2OTVh2o/WsZey0ykik+9RS28BBkJPtIasnsF5kHg
+	 Ul/RpQr9OBGXSE/KPEph++ltjeirN+/sN5EKTOLJdKhAy/h273G8wnOhqKsYsKIIyahZ7
+	 NNXbJ2aJm8/4UVYZUn5m3KGf5t7H4VTzlGahyKWDlGa/NSnDs9MGfYZkc6mPf9sp/Rkr3
+	 Gy0ZQFaZ2+c+F37EkjIDu4AiQUobQ3ARPHEken7u6E4m2hhLH4746D+GIqcFSdFrQaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsMV+8xA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnWkDVCC;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F6D606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F6E606A32A
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:30:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F6E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nsMV+8xA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31D461F00936;
-	Thu, 17 Dec 2026 00:29:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797467360;
-	bh=AfQ0WD/6OAN/o0X3nUOwsExPIczWbnCAtZfHFqy4Da4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nsMV+8xAXeYCTFIZrsxk1/5Km9zGQIopfuYVTf++JkT6d/SjoTOG/tJHrum2rPCLP
-	 ak2qMkoTpi2B0hmzc9ndUizfGc4YW/21zhnmYONcJCsiXELLfyj/Se6ejbWW6njH3L
-	 We/gv51HDzOX12SWCyLFJBR5LUB59yp0anVXVj5I81CZreIgG1DlCoyhIsRsKhEaof
-	 ocZ+99HZetWNgD+pX/CZZsWbSDsOWixvPwzeeSxd45LTs3sARnF8fSFyzA9Za5q3E+
-	 wzJtdEmYIRJhG+4O6yvFWv96uDMfIpQbkpq1+IZi+zge3Paf9HCVYd4aUO9L+QKqJN
-	 q+tLrfcdvPWwA==
-Message-ID: <sashiko-outbox-274258@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 02/13] arm64: dts: rockchip: rk356x: Add the NPU and
- its IOMMU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217001735.3242899-3-midgy971@gmail.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-3-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RnWkDVCC
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd81927addso1680555e9.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:30:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797467401; x=1798072201; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qu1MWWJ4v6RAh72XSQstLL0G/VDXiBYuzWLe50r/nVw=;
+        b=RnWkDVCCLkR9Q10KUbB8HwW/SbSHeq5/ev5ZTUTnvwpcQAz+iI9+enCLJHvYzokMKJ
+         a57Q8sW/zZ9LucCsNkv/8k+Ur+oD5LeZf1zrpVKOLMR4eCgzZMUdKPaUzRe/y9llIrBO
+         kT//4wOlQmcw/nhos7rpS7x+VqkUlBAXQqX582aUiB7WlWpw/0LYp6jZxzfT0b8lzmOQ
+         J7ft5TnHLmparfV2LTIZAT6LCWD7u3ncmSaJAT+dofXt4wuTLmO/+IEVryn4eZ0Jlp9l
+         kzQiH7viPyr6s+11Z6Hle4sy+cDgYcP/RGfo0+msJJvrOnmKOUXARIeviPCOu7ijNCzb
+         YQ+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797467401; x=1798072201;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qu1MWWJ4v6RAh72XSQstLL0G/VDXiBYuzWLe50r/nVw=;
+        b=Uopz0Z7hxrW/zjzd8sUB1ZI5NchklgnfaZmsgeWgPtFUzSfezzA5I9ro4Pxw2UQixV
+         SxJTYXb8ckiDgzadPfF32I7HB6S0sFRGzykmXLs5dpZ0G6nErdINlVm2wLVJR/07GPgR
+         Abvhgvyn4VsgsvDaqb6GTSR7Nbmkd8lry72nU816t0yf6F5/spIOoWSForNTDESPepWe
+         qXmQkcQmxiC+RbDrZl/3kQBNbgZ9Bn0H4vLiOjZJF+8TBiVrOy0K63cOX8nczEqL+sYg
+         Mv0p2U77ZuNV+5kM4mkO/biKP2qUWzaMmwY755P6wxPzHKniRyVMOdwSI9LCrH0MS0iw
+         T7hw==
+X-Forwarded-Encrypted: i=1; AL+hErHFZVqK+aECC+wtt8dlKVAlPZTk+Nizd78gzUSjYjGXFC+z9n/zvPTgahhiG7ZK+sjvsYDhhhFUUO3D@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzDxTcMqPsUrxLNRcKSKTILMPQ5PSr12y/slsSF4eOtPdTVLhD
+	jcvGGD8IK7Yx9v0w58x8jCNBiw4o7dQI6mS0vtL7RT2ZNkBnmVKRgkNa
+X-Gm-Gg: AZFdTZdR8DR02OcdnhoB1c6khRHn9IEPLcvvsNUB1jdZgqasQZyUbolVeLkXXRNFWri
+	LnoC8OZH84zBnHOgmOTnhqwkgPM2OpFzQwEEhim2s86EyD32Fi0/3dIhqIskAofrC4cNbPPEXt2
+	1kzyUDFK4By5/RpCL2GVabvKeULweivcejicoJ/XSN13spMOxZUSDx8NDBthHbo0KLgHsytt2r8
+	dY9FAbTDpKUWBtCM/c2zvUPuvNKTzoLEGp/96Ewt9xvsBQvztubLBkLYcKHBwFVIgfnkKBOytpL
+	QMJZp5dA+tpl5LINuoVMdIiFKDPcxEts0lR2rx++E7cb73/+q9BpIhWkdjYS3xeTdCSZrtDuKzx
+	DNkaZFbVPs51FZ16bPaGkiUZUO+vKrKQ6/TZhprRmM7LH1cSqKAwIQ7V89oCFcY8a8ifH/DSzU5
+	NpjQrPR0ag68RvbERVJo3PB3/xCuEeqc0UVOQaXchMfRipxmI/9xe1Ppp9CTVbNy89YDQYAFHZv
+	6UlCOumnJObmPIpHvT8VkadQSFRhaovSSFM/SHLfctgtGjQcvXaH8RgYD0+o6MF4jMPVTmZUqNU
+	1de3ypSI2A+pQghkiL/LySQWKr84sUat9wMI+z7Yjqy/6abxEYLzk5Uk/fdoD9GwyfGWsCqvcFv
+	yTvoIHrF+6NGiVK+wwzMQMX3ZdgIXs52znX4zbzDJPhvgoFnI4AlG541O
+X-Received: by 2002:a05:600c:4f4d:b0:4bd:9129:6750 with SMTP id 5b1f17b1804b1-4bd9e0dbf05mr2570655e9.23.1797467401494;
+        Wed, 16 Dec 2026 16:30:01 -0800 (PST)
+Received: from DavidArch.internal (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm234991625e9.4.2026.12.16.16.30.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 16:30:01 -0800 (PST)
+From: David Virag <virag.david003@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>
+Cc: David Virag <virag.david003@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: [PATCH v5] dt-bindings: usb: samsung,exynos-dwc3: Add Exynos7885 support
+Date: Thu, 17 Dec 2026 01:29:41 +0100
+Message-ID: <20261217002944.2283070-1-virag.david003@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,88 +107,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 00:29:19 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: rockchip: rk3566t inherits NPU nodes from
-  rk356x-base.dtsi
---
+Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
+existing Exynos glue layer. It is also compatible with the Exynos850
+variant. Document Exynos7885 compatible.
 
-commit ab625f4991d3c9408a69149010dde01609598c29
-Author: Midgy BALON <midgy971@gmail.com>
+Signed-off-by: David Virag <virag.david003@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+This patch is split from a set consisting of DWC3, PHY, and DT patches
+to support USB on the Exynos7885 SoC [1].
 
-arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
+[1] https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.david003@gmail.com/T/
 
-This commit adds the NPU (rknn_core_0), its IOMMU (rknn_mmu_0), and the
-VD_NPU power domain (pd_npu) to rk356x-base.dtsi.
+Changes in v2:
+ - Use samsung,exynos850-dwusb3 fallback compatible
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/b=
-oot/dts/rockchip/rk356x-base.dtsi
-> index 1a4562df20ee5..99d297167ff42 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> @@ -512,6 +512,15 @@ power-domain@RK3568_PD_GPU {
->  				#power-domain-cells =3D <0>;
->  			};
-> =20
-> +			/* These power domains are grouped by VD_NPU */
-> +			pd_npu: power-domain@RK3568_PD_NPU {
-> +				reg =3D <RK3568_PD_NPU>;
-> +				clocks =3D <&cru ACLK_NPU_PRE>,
-> +					 <&cru HCLK_NPU_PRE>,
-> +					 <&cru PCLK_NPU_PRE>;
-> +				#power-domain-cells =3D <0>;
-> +			};
-> +
->  			/* These power domains are grouped by VD_LOGIC */
->  			power-domain@RK3568_PD_VI {
->  				reg =3D <RK3568_PD_VI>;
-> @@ -572,6 +581,36 @@ power-domain@RK3568_PD_RKVENC {
->  		};
->  	};
-> =20
-> +	rknn_core_0: npu@fde40000 {
-> +		compatible =3D "rockchip,rk3568-rknn-core";
-> +		reg =3D <0x0 0xfde40000 0x0 0x1000>,
-> +		      <0x0 0xfde41000 0x0 0x1000>,
-> +		      <0x0 0xfde43000 0x0 0x1000>;
-> +		reg-names =3D "pc", "cna", "core";
-> +		interrupts =3D <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
-> +		clocks =3D <&cru ACLK_NPU>, <&cru HCLK_NPU>,
-> +			 <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;
-> +		clock-names =3D "aclk", "hclk", "npu", "pclk";
-> +		assigned-clocks =3D <&cru CLK_NPU>, <&scmi_clk SCMI_CLK_NPU>;
-> +		assigned-clock-rates =3D <200000000>, <200000000>;
-> +		resets =3D <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;
-> +		reset-names =3D "srst_a", "srst_h";
-> +		power-domains =3D <&power RK3568_PD_NPU>;
-> +		iommus =3D <&rknn_mmu_0>;
-> +		status =3D "disabled";
-> +	};
-> +
-> +	rknn_mmu_0: iommu@fde4b000 {
-> +		compatible =3D "rockchip,iommu";
-> +		reg =3D <0x0 0xfde4b000 0x0 0x40>;
-> +		interrupts =3D <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
-> +		clock-names =3D "aclk", "iface";
-> +		clocks =3D <&cru ACLK_NPU>, <&cru HCLK_NPU>;
-> +		power-domains =3D <&power RK3568_PD_NPU>;
-> +		#iommu-cells =3D <0>;
-> +		status =3D "disabled";
-> +	};
+Changes in v3:
+ - Use an enum with the exynos990 entry to keep the exynos850-compatible
+   entries together and keep code clean.
 
-[Severity: Low]
-Should rk3566t.dtsi delete pd_npu, rknn_core_0, and rknn_mmu_0?
+Changes in v4:
+ - Split DWC3 patch out of the set
+ - Add Reviewed-by tag
 
-rk356x-base.dtsi is included via rk3566-base.dtsi by rk3566t.dtsi, and
-commit e4832d190b4f ("arm64: dts: rockchip: Add new SoC dtsi for the
-RK3566T variant") notes that the RK3566T lacks a functional NPU.
+Changes in v5:
+ - Fix the accidental reversion of v3 change
 
-Without removing them in rk3566t.dtsi (for example with /delete-node/),
-RK3566T device trees expose non-functional NPU nodes to board files or
-overlays and unconditionally instantiate pd_npu at boot.
+ Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217001735.3242=
-899-1-midgy971@gmail.com?part=3D2
+diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
+index 8af0143c3e47..25536859e5dd 100644
+--- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
++++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
+@@ -25,7 +25,9 @@ properties:
+           - const: samsung,exynos8890-dwusb3
+           - const: samsung,exynos7-dwusb3
+       - items:
+-          - const: samsung,exynos990-dwusb3
++          - enum:
++              - samsung,exynos7885-dwusb3
++              - samsung,exynos990-dwusb3
+           - const: samsung,exynos850-dwusb3
+ 
+   '#address-cells':
+-- 
+2.56.1
+
