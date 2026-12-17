@@ -1,112 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496003;
-	b=eKA5yMASjYi4iuGf+dzEZq+1+/bQsxJ0M65s7TJo1UnRbLCMM0Mndpmy6lkurEnGafrD
-	 tqft1Tft4FCle9WhlqLGKMvoDNeNhj0pI6A32q7t6QfeSg78fy2xKVRTLL3W3o51rnzLE
-	 0irF63UsE1HQRMJ9k5bDcDI+Nb5HV1VwoflAmEJR5ukMEvpTT6fhwn2dLyYagNXckp+BR
-	 EzIfG4J3s36r1F1U3wkOeRHBxsN41M8kGJzahlmFWSGJ4Ec3MNj5KCGWYDVyxYXM0xutN
-	 lzM/e14HDMrAJ71AU19NnA4OuTfUeuCnMt6G5N7HNVfVI9+Z8QjjpxF693jzN3Wyrbg==
+	t=1797496056;
+	b=Dyf1SMGuxvapGVVWQFjHpAGU6yqlhEkqPXoC8zCTOJU359tVsgnjj0oYYUNUKMMF9JWQ
+	 lsvYjRJrDk/fiTD4iCcLaBE7F0T96HhskKoRQmvE8YsQ24+pwN6zUCGMPc72ruwpc08cM
+	 gQe5+XiY2Ay3qFyy6JwgSvpeN57pqAM1LRsRCr5lFAfVB2efNIRA+H7sEEghDHKt4ynIB
+	 6ERwlaFDZ5sEwwf8Di61CM0DaIQSf3zVDVmpddcKc/modvv5hGr93Qsohd65XLW62kWiI
+	 cqkBkub7cagqkho+18AX0XeGqWn+cHq1AqWnBT2DHNfDMI0Q1TGWUlbxxomKjgp/ffA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496056;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-	b=YzIMRPO9Oz7rpcTd6ORLNfri1kMpVWzCrf84uVtcW6yaAlJtIOXLlHT5h4QJqpmphviP
-	 2mhKSMF5fmjbvGrEWhrGNnh6pge5dyoC5ZN7FufiY9gIYD+s2EvVfZQIkhW9xNi90iqmI
-	 Im836MAhToCyUeBcVXuVjs6aktnw/8JpSRYztNi4f9L9otzEvCdKzixQLVVuYkf8gRkjt
-	 Q1b5LePTqYWRp5a9mrLNyWzn2XdNSshVHOlckutxP0u6i4hJAOlxX1HluUTA85tdgsNJ0
-	 STjk6Iv4lpQb5MPJrQRURxJOI2HcPP/p+Y49ky6UeKQ1B7RnmRMxFx8wRPGkRBDfpoQ==
+	bh=u8QrJbmrL9737cR5KN+rYu4CEKV8KtmQsWjrzXdwM7c=;
+	b=llHl1jRMMvKQUMmxzRoxjUKPm/Jd3XI2KxQK9KE2V8xCFAQDrvX/He+Jria3cU89+lmx
+	 q7Dvf6o8IqljgHZoTEAmACQ/lcVsregUiyTbS6hhKXnJmZtjKRQrORb/tV3AZY2jqlRQy
+	 U9oxqyNYkBYywOM80N4PNYw3ZVrrirbjm4Fgb1WFfdhYTgfyD3qE3jSXkQlxkJZnvBJPM
+	 NgUVTsPeaB1DkQmm/YzQQc73KzdrrEFCqM6o1VRN1Atag/YlkQBoJRxdd0/zg4PwkZ6lb
+	 vTkNVmaQ52CDTi0lTtLvePuShdyByIsmf4uEMTowVhsz8EvC+U3eWh7GjM1KMowtQ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A17RbW7C;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FZqPamaZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PWTzPs2I;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89C1606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89C1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605EA606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:27:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605EA606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A17RbW7C
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cTtD508762
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FZqPamaZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PWTzPs2I
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cW543571666
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:27:35 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=; b=Ye4UrA3SxiGiAlfT
-	vECJbij6JeMTtqTv7WO8TNfWducmR/jnQ5fCFbs0itANRQ80DK9N1rxiqCfVHIoU
-	8YvLA0L0ApRxTroebRYz+tUfGRKXQ8iNiOs1YZY4U0G3IR1jLujp5s93ZV3SD5rt
-	Y9yeRYbgZP8e7R2QR9aOhPMDrs9S04o4Cc4fHuH+AZIJmEghHIAczVlkEtJcF2h4
-	Aee37hSAMaWuM5xg+fv8vd+DOKObvFxKbK3rmgwvW9fhsysPgs9XmbN9QGC7ATKX
-	K2iMxFjRNOZAhatAuf5fo5v9kRzDs71dy3E04rhxUFPiKV2Sbwx2MQ1h8gN2Cg8s
-	2y8zBA==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn2ppa-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=u8QrJbmrL9737cR5KN+rYu
+	4CEKV8KtmQsWjrzXdwM7c=; b=FZqPamaZsERyVJtzij8XGEBI5HRVry6q/20eXX
+	/jcUDqeevLmtjrhHTVesC6yJibh0g7M3Tv0TwdD9UQEjNl4iwv49lLTtj2P7it9B
+	Smfy0mgMUoAnsSVlHcWbbg/3UFYm3mkQqfbPWhzZuPUi+q9Hq/L8t0PyGDq3Efye
+	xt2Kv/PGGeok3MQI28YVolDQ5pslCKYNRSSuz1ah9rZYL+kPzdgxhl0XzXEuyi4A
+	DoOTkA94QL4vHYfYR0qBeHvuLmSI+x435qly8rkjUF2Mt5cHUQlPhHvgfUGZ+YHQ
+	/SiPUDfp03OsQJ2IYRXDu2I5BYnaHsHuFaMZea3vx/rqi1jA==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01caxfp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:41 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cddf142187aso456550a12.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:26:41 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:27:34 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8bfe396acb4so381539b3a.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:27:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797496001; x=1798100801; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-        b=A17RbW7CGRqnziiBUnkniaTNfIt8CZD7+P40oJ6nS8l6OlyMIyS/f3mHK7Z5H7L9SS
-         m9+K8vj6AeDvdrW4EMXvUZiwqkzsu1z4dR51NmREYMPLcpHceT5ruEAIxRk9/qNwu/Uu
-         qPts3WM+D1Gi/q79hu68s9dNYjpkcEpSdRc03Etod+xXDVLxEXrHvJC6D/ZesL94MqKy
-         hI+xqVyHiHkQmKQTDOeyzFWXrFGhfNMfzWZomdF7NAZKgCSBuwsRSKKRFIMmgGcnAjOc
-         UbM97yewGuZUMZ+cyn3vjIapnQrHXlY+cQqrLzjjMzCCQwFmWd5SRPsodsooAfDfYBuL
-         ieiA==
+        d=oss.qualcomm.com; s=google; t=1797496054; x=1798100854; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=u8QrJbmrL9737cR5KN+rYu4CEKV8KtmQsWjrzXdwM7c=;
+        b=PWTzPs2IYwwYtr1zitZXbSWyrkemxJ4ys2iwEDKI9rx6HCo2tG+HVxMkVhAd7Az2Pv
+         WZSILHOwV71G7+YXxK0noYHHWkwleRKpwV9qUkLvhLQrY0bHgjCO6llN8C5mrhh4W5r4
+         u4zwrp4qbYz0/w67zNqW02cS5qNXh5izcHvnVgMQDXm0FZVXShtEL9O47DwAdaiScRsp
+         r6QzOWbHfQKwV4vPpQUg53HvRFIA3VC5Mtg87RJWmOvZqzMQOLeV2H6ocZXswevTOjNh
+         xGC8qzyFKbv5tPgfhod0f1XLBFjkOQss235tX7yJn4zs7eBeGrilOUa1x4GtdrtA22PX
+         GI7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496001; x=1798100801;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-        b=NO7AHULgDEsaiV6CKWCKR6D2AJXckhCSysjFbDQW2bbxwA/SjnB1GzzL2nrzn5YIhX
-         bQf93dFgV5fKFxQjKMQNgRLUhCbwQ8W2zPW+BuQkgQQbA1ahhGwZSkcP/zrEFDn1Ry26
-         9sVpH1HmuU0HqQLsutPZHpvwMADjlNkWZE8TtXSUrPIjvZFy8N+XOXNddJfgtDptQrqN
-         QY+qOqkCA19B/n8YfUXRsrc/07IdijMvMkorFI7TA1yhI6VPGXexuBoyqVYrvssRRAf8
-         gbJq8B3A7xHWcMGSKyZk0v6ivH2a1Gwnn0WfDaT2TZSoDWpNo3lCuQneHrzFOr2RoR4z
-         eRoQ==
-X-Forwarded-Encrypted: i=1; AL+hErETztuVVXakNjXS3D8HGA9qUf2MFk3WZe3hhRojyfgiP8mBuqFzhxNdUGdaH03mhnoF6vnJkCCd6lO4@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2RwbJFS2FcjbwJy3iLQlAAbgC/mYCxBlb3mgIsjcM8f/y57zq
-	1WMVlzEmCowoNo1GO41YYwNbcrNy2cwzGeauPXvAZXyJUzf6ve8vT3w9vzW/CD2KEgxkZQgH7El
-	GpKZE19tnCKtunF3TTqwftHfxkxhaEdI0RSqhl4916XueK9lbxSdIwZB4japTDRlt
-X-Gm-Gg: AZFdTZdfe9W+3fY8x9Q2bGkRmuBUkyCqBKx7UBbBQY0+7WGsAUhMswt0FClWLVYaoFM
-	0a4oSR7oW7gexrrg6BaT0JhAA1rqvk2NFHWpDsx5CDuc3bw/Pi1fAj+sZLZwuojL6+CSS6ADRl1
-	QCJZgxBvhVVPqT/CeF1ZgmCm3hQ69EExkoOXAZBZuLdpLq/vyQEIKVAZxahOFl4eAnUsEznK2XQ
-	qowuB+GtMWSftgfqXya6ju7Sh50iyA+mlYZXQ60bL7o+HSb/L+FuKO0EZgRvdNfTt9XK4H6gRpm
-	8nW6t4xKcQzcNyPXglcLuLABTqouvW2opcZqM5w8cW3lPVqCVwLGQvW7+UvxNZ96IxlAvYMcKTz
-	DPFsIGbLcdI+YSV4MpgUEkFOsxV6W76Jtmwc8lCe/S/87/dgaggHFARvqQ2NZy2Uzj6ci9FV8SV
-	g2e4rJBMjNfH5L6err1Vp/nd1SJrF1yaRWL2j/ZPh5AMImR+sjtNjC0g==
-X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483645ad.59.1797496001213;
-        Thu, 17 Dec 2026 00:26:41 -0800 (PST)
-X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483445ad.59.1797496000697;
-        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
-Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e389csm70267365ad.6.2026.12.17.00.26.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
-Message-ID: <6935beb0-6004-4e41-9946-8896a21db61b@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 09:26:35 +0100
+        d=1e100.net; s=20260707; t=1797496054; x=1798100854;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=u8QrJbmrL9737cR5KN+rYu4CEKV8KtmQsWjrzXdwM7c=;
+        b=U5HZwfp40Nr2w0NAiI9TVJcu0yJrGqRhqkkEb3QzGFFs0KoRqN3ON6JazkMAtqVxRi
+         cpBkoCiRSt42Q7CKiyMHId0B3mzmYkIKHiUlczLInUouBhWUAnrjyCGLEucaEuNwdCsS
+         3lygsb4xd9aSg16k3+EHIAZYgLXgD+QBfi70MLyMdXRGqIM6UR7zExUN7UBHWtjeC4gg
+         TAMje3jczMnytsSduEeCFmkvx9APEGI0mKzbzQLw1xooRXpt7Ybzm8cZQPwa8lFRvNru
+         rD0rAIG187pnZK3ZKdawUAz5iDvsRNQU0cLtGP/xJ/X1SfuTPd/1x8RBwScDfjhKicVS
+         eoMQ==
+X-Gm-Message-State: AB4q+uGl+9kcYee9wO9miSMo269eWbOgOK2Bf/BlGB87Z94xlixWYaws
+	mCy4JEAvM30LLnZmQnVIrx9XPeVyBzfzMduC5o0wZifJLk/f+YYznzvrQ/XS04vJT2qnDyb/fBP
+	830Lfk11fw6X72c4tkvR5L/OF3ddUqIhk1hz5hcOx0XOvAXggsHXrePRBolWWM9A4
+X-Gm-Gg: AZFdTZdat4mxidfV9L+M/FnvNaYtm//CNgND+UL8LP6M0lTHFO/vZYuJ1oWS1THmqDg
+	Mfgl8QdUq1sYfnEQiG+bkMm/6loS3IdL6MdoEyGS6YNX1AXtOnp1F5MEA779XMLRdAakyhH30vU
+	W1E4vJ+o5QCwhFqYPPxFZ6X2rnpxa6eDu0HZru3uZmONwXDJcLTTZHSYJOHjbpQrR91ffZ79PBJ
+	RrW1Pe/ezB0TExtlbhM2l+dY+6dbNI5fmoYS3zaV+U7nsPAKsa8zctGCaaeM4196WcEz3+TNCtW
+	3YY+mcGQwS3eXYVYSd9ZEiFvLt7x8PfhOO2FO/XFZZ2r3R556nxlbE19VxrSml4Io61JU6mBrwU
+	AH5tEr8tRsEpWb7fagWPh7C+L9qAxWczqOraBC7uIESlWaFrm8hxQwgaPxvgh63kF4w7xva3C9L
+	qqoDDW12p96q0RgwMk
+X-Received: by 2002:a05:6a00:170b:b0:8f0:55a6:3911 with SMTP id d2e1a72fcca58-8f21022f2d5mr930785b3a.20.1797496053789;
+        Thu, 17 Dec 2026 00:27:33 -0800 (PST)
+X-Received: by 2002:a05:6a00:170b:b0:8f0:55a6:3911 with SMTP id d2e1a72fcca58-8f21022f2d5mr930762b3a.20.1797496053231;
+        Thu, 17 Dec 2026 00:27:33 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm7529100b3a.22.2026.12.17.00.27.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:27:32 -0800 (PST)
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Subject: [PATCH v8 0/3] nvmem: add Qualcomm EUI-48 MAC address nvmem layout
+ driver
+Date: Thu, 17 Dec 2026 16:27:19 +0800
+Message-Id: <20261217-nvmem-byte-mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,139 +114,219 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/8] arm64: dts: qcom: eliza: Add HDMI display with
- HDMI PHY
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-7-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253366@kernel.org>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-253366@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: x6wpWjbaecJ-hguJPDGKh1L49TUWuPXZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfXwNOI1JDzu6J8
- 7GTLNiNYZXsi8RzCE84Z5IQCmV81wzoSEY27Hrvc8URq/Qg9KCoLRVdTeH+eM4TfAahDOQrB32A
- dg35Y3Mk8kCi5NrR/lF2G25S5W6hsLB6yaHqBlhm9xFysCU+gKU+5RXeMfmtEf6/RQPP8nBlzgv
- nMZCrcPxx42bekObKyV9LMtVV+o4bg+4al8ArOVn6x/MNoG/sQTTt1KmoU7TaQ0ZABZFSRRGre6
- L23Tnln4xoHKXq5YiKqyhmlDI3vuZ7r5as8QCNGsyLn3nygv59K7nm07EfRE7KFrH3Emdxw5kcY
- cGNg1HoouXhhjyadwJjOwIe3Yfx25se1o6k+t/sT/v4nQGk4hG3e3B9PnQtKhXzQCVfCKJexada
- Vue2kC2Nl+0yOiwya9KXk0cDc9+eTfCE7LrVXb1VL0bv1T+d74iC7OIdb6dW8Dzu8iJ1UQQDTRW
- Kba750b0kG33z7nx4MQ==
-X-Proofpoint-GUID: x6wpWjbaecJ-hguJPDGKh1L49TUWuPXZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX5Je6Or7XnGpq
- gIALgQWv6WQV/Fu1Cd6ZhLIvsiSf4FolWDLnT67dsZAri+LZw/U4QIl7heHzCocPPCwLjnhMokX
- SaXS8eZVSAwxtvXnubTeDG/7j67F8EM=
-X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b239cc1 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=wUVXLBlNjAIUu31doAsA:9 a=QEXdDO2ut3YA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAOecI2sC/43RTWrDMBAF4KsEraug0b+z6j1KFyNZatTGdmo5p
+ iHk7pVTSr2oQZuBB8P3xOhGchhTyOSwu5ExzCmnoS/BPu2IP2L/FmhqSyaccQ0AjPZzFzrqrlO
+ gHeYPGoeR5vMpTSV6bNuRotSNReCWKUOKcx5DTF+PjpfXn5wv7j34aYGXjWPK0zBeH4+YYdn77
+ RMVfTNQRkHYaEBFsB6eh5z3nxc8+aHr9mWQpXbma1jXwLzAjY4SmWeWa7kBizVsamBRYM84GKO
+ VjVpvwPIPLqMGlgVmoongGMbgcQNWa1jWwOpxYw8cm0ZYETdgvYarTqELjFw11oFE59wGbFZw3
+ eeZAss2IjgZQLXiH/h+v38Dl2RhkAEDAAA=
+X-Change-ID: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+To: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797496049; l=7750;
+ i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
+ bh=pxStk6kYk4R/z9BwN1UOHZeKP4BIvDCHFrBW8j9dAH4=;
+ b=LYiMzQM6K6okWFjEaauuRX9FI9ssabXXgSiWlAexsnlV91xPNIpe25EjAgqsjBRH5sofmMOVG
+ lHVUnEYSVm8DcrfymROdKprlUEFu1y96zfOns6j6V7/ZG4HnhMz/KGp
+X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
+ pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
+X-Proofpoint-GUID: bACsdh0fmcV_DoK9-lMlSY8si4x-3eSf
+X-Authority-Analysis: v=2.4 cv=LKPz05W9 c=1 sm=1 tr=0 ts=6b239cf7 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=L1zlSLLw2rqPq8kb7h8A:9
+ a=B-2GPEL0hD6BTpxe:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoOABgeZipijB_acs4fv:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX18SUZrP8iFFb
+ O7wmQ0UN3qUUPNmbrWsYIZ9Hi7JDUFJ72Rk5ubLWDQi8czPT3Bmqo4NbIgh0UzPXacy92lk7D+C
+ KeHtyfRR0cwnYQsc+SezDbOLSjKta9w=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfXzYUOgp+jrYyn
+ e9G+vlKsXvMruOEm7BqVT9h25fs6o5G66Z6oijbO1LfjGwP+BYv2w/EH5Av6V7jcEQ/zd17p0RE
+ d2zCzILQ9mzCrze7BUSEztGjFiRg4dxVmGXatOGh8nrnaxAz9W73HMKLg7+cW9c3ulcWe88ssz3
+ qtxxBdkzsBZuW0sumz/6KgSh0CeN1xmnIj3Buco+/sOLEW8S8qkpZPqSemjvg27TQY4ogR+zuwX
+ 4uzLv++nUvW7l1y5TqzI1TOLbkLMI/Ttf96IdV2tsLxt4kIpi1xR21ud3v7e4rZkwY/SKeNDOmA
+ RjlY88juJ3yb6WtoRCqvBgPTJISaEXPx5IIa1ltcxVxzeMm5HDhB/qaY80pvlhyRxGgTyfbGVsW
+ 0hIbeXryIw0fwLekpvBq5PBOsQbHK2UZeemRu6fyMWYfdl0aDOE//ueKIT2r0WrNWRrmpmvmn9T
+ j28Z4t/Glud8zdzCQQw==
+X-Proofpoint-ORIG-GUID: bACsdh0fmcV_DoK9-lMlSY8si4x-3eSf
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 impostorscore=0 spamscore=0
+ priorityscore=1501 phishscore=0 clxscore=1015 bulkscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170033
 
-On 07/12/2026 06:32, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] arm64: dts: qcom: eliza: mdss_hdmi_opp_table caps HDMI modes
->   at 300 MHz
-> - [Low] arm64: dts: qcom: eliza: misnamed dpu_intf4_out label for
->   INTF_11 HDMI
-> --
-> 
-> commit 2018c36248afd5c5402a7884f9c72af46e52ccb1
-> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> arm64: dts: qcom: eliza: Add HDMI display with HDMI PHY
-> 
-> This commit adds the HDMI controller and HDMI PHY device nodes to
-> eliza.dtsi, connects the DPU output endpoint to the HDMI input, and
-> wires the HDMI PHY clock to dispcc.
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/eliza.dtsi b/arch/arm64/boot/dts/qcom/eliza.dtsi
->> index 4a125ef386c02..289212c01c017 100644
->> --- a/arch/arm64/boot/dts/qcom/eliza.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/eliza.dtsi
->> @@ -3051,7 +3051,14 @@ dpu_intf0_out: endpoint {
->>  							remote-endpoint = <&mdss_dp0_in>;
->>  						};
->>  					};
->> -					/* TODO: HDMI */
->> +
->> +					port@3 {
->> +						reg = <3>;
->> +
->> +						dpu_intf4_out: endpoint {
->> +							remote-endpoint = <&mdss_hdmi_in>;
->> +						};
->> +					};
-> 
-> [Severity: Low]
-> Should this label be dpu_intf11_out instead of dpu_intf4_out?
-> 
-> In drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h, eliza_intf[]
+Qualcomm QFPROM may store EUI-48 MAC address bytes uncontiguously, for
+example, bytes 0–4 and 6 of a 7-byte region, skipping byte 5 which
+belongs to a different device.
 
-ack
+This series adds an nvmem layout driver (qcom,eui-48-addr) to handle
+this. Each cell node in the device tree specifies its physical eFuse
+offset via reg, and a mandatory qcom,byte-mask property selects which
+bytes within the span contribute to the 6-byte output MAC address. 
+Selected bytes are compacted in ascending bit-index order; remaining
+bytes in output are zero-filled.
 
-> has no INTF_4 and maps INTF_HDMI to INTF_11, while the sibling mdss_mdp
-> output endpoints (dpu_intf1_out, dpu_intf2_out, dpu_intf0_out) follow
-> the hardware INTF_<N> numbering.
-> 
-> This does not affect runtime binding, since the driver matches by
-> phandle and INTF_HDMI, but it misidentifies the hardware interface
-> block.
-> 
-> [ ... ]
-> 
->> +				mdss_hdmi_opp_table: opp-table {
->> +					compatible = "operating-points-v2";
->> +
->> +					opp-150000000 {
->> +						opp-hz = /bits/ 64 <150000000>;
->> +						required-opps = <&rpmhpd_opp_low_svs_d1>;
->> +					};
->> +
->> +					opp-300000000 {
->> +						opp-hz = /bits/ 64 <300000000>;
->> +						required-opps = <&rpmhpd_opp_svs>;
->> +					};
->> +				};
-> 
-> [Severity: Medium]
-> Does capping mdss_hdmi_opp_table at 300 MHz block all HDMI modes above
-> 300 MHz, including 4K@60Hz at 594 MHz?
+An example: assume a MAC address is assembled from efuse registers
+0x360d4320[31:0] (bytes 0-3), 0x360d4324[7:0] (byte 4), and
+0x360d4324[23:16] (byte 6), with 0x360d4324[15:8] skipped (byte 5).
+Map the efuse region as an 8-byte nvmem device and define the cell
+skipping byte 5:
 
-No, OPP does not block higher frequencies, but indeed we need NOM OPP
-level for 600 MHz.
+  efuse: efuse@360d4320 {
+    compatible = "qcom,nord-qfprom", "qcom,qfprom";
+    reg = <0x0 0x360d4320 0x0 0x8>;
 
-> 
-> msm_hdmi_dev_probe() binds this OPP table to the extp clock
-> (DISP_CC_MDSS_HDMI_PCLK_CLK).  msm_hdmi_bridge_tmds_char_rate_valid()
-> validates the full TMDS rate up to 600 MHz with
-> dev_pm_opp_find_freq_ceil() and returns MODE_CLOCK_RANGE on -ERANGE.
-> 
-> msm_hdmi_clk_prepare() also passes the full pixclock to
-> dev_pm_opp_set_rate() while dividing phy_iface by 2.  In
-> drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c, HDMI_PLL_MAX_FREQ is 600 MHz
-> and mpll_lut[] goes up to 594 MHz, making those modes unreachable.
-> 
-> Since 150 MHz and 300 MHz match the divided phy_iface rates
-> (pixclock / 2), should this table list the full extp rates up to
-> 600 MHz instead?
-> 
+    nvmem-layout {
+      compatible = "qcom,eui-48-addr";
+      #address-cells = <1>;
+      #size-cells = <1>;
 
+      eth0_mac: eth0-mac@0 {
+        reg = <0x0 0x7>;
+        qcom,byte-mask = <0x5f>;
+      };
+    };
+  };
+
+  ethernet0: ethernet@1a00000 {
+    nvmem-cells = <&eth0_mac>;
+    nvmem-cell-names = "mac-address";
+  }
+
+  With qcom,byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
+  (byte 5 is skipped), forming the 6-byte MAC address output.
+
+Patches:
+  1/3: dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+  2/3: nvmem: layouts: add Qualcomm EUI-48 address layout driver
+  3/3: MAINTAINERS: add entry for Qualcomm EUI-48 MAC address nvmem layout driver
+
+Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+---
+Changes in v8:
+- driver: make qcom,byte-mask mandatory; remove the optional contiguous
+  path that synthesized byte-mask from reg[1] when the property was absent
+- driver: reject cells that set both qcom,byte-mask and bits
+- driver: add label property support in parse_child; fall back to node
+  name when absent
+- dt-binding: add qcom,byte-mask to required
+- dt-binding: add not: required: [qcom,byte-mask, bits] to encode
+  mutual exclusion at schema level
+- dt-binding: change additionalProperties to true on cell nodes to
+  permit label and other standard NVMEM cell properties
+- dt-binding: add second example showing a plain fixed cell alongside
+  the EUI-48 layout node
+- Link to v7: https://patch.msgid.link/20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com
+
+Changes in v7:
+- remove deconfig and dtsi changes as nord ethernet node is not enabled
+  yet, will re-enable after nord ethernet node is enabled in later patch
+- change cell unit address to @0,0 @0,1
+- split cell format/parameter check and child parse into 2 separate APIs
+- perform strict malformed qcom,byte-mask property and bound checks to
+  avoid unexpected execution
+- driver to make sure the offset is 4-byte aligned rather than strictly
+  reject any reg[0] directly which is not 4-byte aligned
+- Change contiguous MAC selection to read reg[1] contiguous bytes
+  instead of fixed 6 bytes
+- store the byte-mask info to the pointer priv directly instead of heap
+  allocating memory to avoid use-after-free error
+- Link to v6: https://patch.msgid.link/20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com
+
+Changes in v6:
+- dt-bindings: rename byte-mask to qcom,byte-mask (vendor prefix required)
+- dt-bindings: add minimum: 1 constraint on qcom,byte-mask
+- dt-bindings: add $ref: qcom,efuse-eth-mac.yaml to nvmem-layout.yaml oneOf;
+  select: false without this reference caused the schema to never be validated
+- dt-bindings: update patternProperties regex to ^eth[0-9]+-mac@[0-9]+$ to
+  avoid duplicate unit-address warnings
+- dt-bindings: remove labels from binding example
+- driver: rename byte-mask to qcom,byte-mask in of_property_read_u32
+- driver: add fls(byte_mask) > reg[1] bounds check (highest referenced byte
+  must not exceed declared reg span)
+- defconfig: change =y to =m
+- defconfig: move entry to correct savedefconfig position after
+  CONFIG_NVMEM_LAYOUT_SL28_VPD
+- dts: rename cell nodes from eth0-mac@0/eth1-mac@0 to eth0-mac@1/eth1-mac@2
+  to avoid duplicate unit-address warnings
+- dts: update byte-mask property to qcom,byte-mask
+- Link to v5: https://patch.msgid.link/20261204-nvmem-byte-mask-for-split-macaddr-v5-0-13c12a99383f@oss.qualcomm.com
+
+Changes in v5:
+- Moved byte-mask handling out of the nvmem core and into a standalone
+  nvmem layout driver (qcom,efuse-eth-mac) instead.
+- Dropped the nvmem core byte-mask patches; the layout driver is
+  self-contained and requires no core changes.
+- Updated dt-binding to describe the layout node and its properties.
+- Link to v4: https://patch.msgid.link/20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com
+
+Changes in v4:
+- Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
+  MAC address cells using the new byte-mask property
+- Update cover letter usage example to use nvmem-layout style
+- Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
+
+Changes in v3:
+- Align cell->raw_len to word_size in byte-mask branch to avoid false
+  unaligned error log
+- Remove redundant nvmem_validate_byte_mask() call from
+  nvmem_add_cells_from_dt(); validation already happens inside
+  nvmem_cell_info_to_nvmem_cell_entry_nodup()
+- Fix DT binding commit message: remove misleading "multiple reg
+  entries" comparison
+- Update cover letter description for bits property limitation
+- Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
+
+Changes in v2:
+- Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
+   is rejected even when nbits is set (mutual exclusion bypass fix).
+ - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
+   so the provider callback can adjust cell info before validation.
+ - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
+   limiting the physical read to only the bytes needed; avoids large
+   allocations and read failures on providers with protected trailing regions
+   (e.g. sec-qfprom).
+ - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
+   word-alignment cannot push the read past the device end.
+ - Zero-fill output bytes beyond the last selected byte with memset.
+ - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
+   since raw_len is now bounded by fls(byte_mask) <= 32.
+- Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
+
+---
+Hongmei Xu (3):
+      dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+      nvmem: layouts: add Qualcomm EUI-48 address layout driver
+      MAINTAINERS: add entry for Qualcomm EUI-48 MAC address nvmem layout driver
+
+ .../bindings/nvmem/layouts/nvmem-layout.yaml       |   1 +
+ .../bindings/nvmem/layouts/qcom,eui-48-addr.yaml   | 137 ++++++++++++
+ .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |   1 +
+ MAINTAINERS                                        |   6 +
+ drivers/nvmem/layouts/Kconfig                      |  11 +
+ drivers/nvmem/layouts/Makefile                     |   1 +
+ drivers/nvmem/layouts/qcom-eui48-addr.c            | 233 +++++++++++++++++++++
+ 7 files changed, 390 insertions(+)
+---
+base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
+change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
 
 Best regards,
-Krzysztof
+--  
+Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+
