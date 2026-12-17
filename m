@@ -1,64 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500084;
-	b=jKqM4COqZIdB82gjccZYWAiTqeqSeRMX8Uk0h5ekqjdVqAI0LAGo3oEEVbUSRO/9yb27
-	 zFZ3cJ4ppjssLq5nNvOx1CyBip1G2p3jSHlqCsY2zhZzSnHrmmbyQnXMbhKKqrthi4oY0
-	 4p1z4CJcrYCrJRKjB9/yfYupDGT8WP6IJlQDEq0RhX/pVcFINOU+mntt5JM20zZjWln1h
-	 NBZ1zSXt1ruv6UJvh7ycXE2ZWiIJInymzctqXogrWMKjXDuBnmy6l0xLdeqrSjc99qLbi
-	 FsQyRuiIUUMANoS6pxs7k5dVu9QRUq82rTp59gwxZ+GDoU1nAOKkcBzXliy8CD/w6Dw==
+	t=1797500097;
+	b=4+lhWTSKOgItIbPzlisIDlMrLR6vxxJUW5QxGt8kE9V3oaWp9xj7zLHnOvraKOl/Pomt
+	 DrnuCODKF+nEkMNseZL2JwvbRbFC9lTRjgdusabH2FmJbpX0bnVQBhM8qxXxEFbE4jn75
+	 MFbtXN3xweE+HW/RAfeKEuAxw0WQDJlDO7g7+9aK1jMiVaEJKkkPKQVmhDGciiw1FzMlA
+	 V1+0fFvzhAaUKkvMyGqmZxGP9drOmZHXITJHgO2No3PGSmxFiykfC5TP2b4aF0YuQQjI6
+	 4mU9W7A1CYSCh/rXS+ioBlp2ckp87XYYqWb1gg7rtL19qYTshiuiR0mLmH7YhEkajxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500084;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=;
-	b=kx09GYmLN6lbh2pDTXBC/KQHWoCv1IR8C8B8BhIk+FfbnE1JT/PYAGr1eZixpPMeE37t
-	 YHgiedFU3ezY9R9TybtsX3X1KkFo0bQDJOofsVCy1rjLqSZ5v3wUYvukaJe+XKaq41ldy
-	 6TWlDHZxyTdlCQLKXWnrvO6kO4pJnf9n3fxFsiId3W0zkaf0N+CqyRFwiQjdu9+Q9p6pL
-	 pYtYzlaxFzSG4dPXvu9oVWP5O9IThX3zaSCrxc/FPDSYp8Xoem9UlH20DlSh80k6PKbSY
-	 54frLdJjgmsUA9/IbkrGcrCDnGLA4Nzb5LYhgp9hDW7jC0EpImRRKAJ2GABV7WpG2tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500097;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+	b=D1qIRhVICBlM9xK1ZK39TUfZnwIjDRPMvbh1zMLlaKDJUAFQhzo9joXEfpDDu2Hjh7t6
+	 wQfhoXgaaQPdsDYLP+oTJk7eVqdm1ctU3VSOXNFnw5CDoHLB70xc/IfOVeW8X7WRhlxjG
+	 iLBCqV82kxojnGgy/Jubfzp4Al0nQApovNR7qjAqaoItKyWwXBJPZYD1Dd6SB/hqSpRdL
+	 tOYZ4saKTlrbLGnzyGv4q6XUfgioMqYzNHB8zuKaRixszZq0sjjfMGCHVkLSpxh8WWd1i
+	 lEM7iu3CSLA2dG5iF8JAe51m7O8cij39mEKxC8dWyel9aEgNQRWzPB8nNm1cPM1U5KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2B6606A329;
-	Thu, 17 Dec 2026 09:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2B6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BAA606A332
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BAA606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=u4BmoWIW9FXkdqY5qXRug+t32w
-	7iWKtWlHwZAEqk8cSnLN6F10VfdKNEdSQxQwdnuiFC1zW9VHak5bfe2LlTF2s+MdT2vBQYLaB8CMr
-	z28SQ2YTw94oPfjvQzYWEEp9bS8uTQ6c3Fh13vmWW6lLRCAcz2UqfSbQrjL5nDARjeVL2emvdvmDJ
-	q5DqPSATwJxbuaLuv7gxuxfYCcu0xkLbAvkahClYAvkBNzUAeGwGTMHaV+TqlMgiXHg/SydImHXeH
-	ROwblmroomAezryj+7oZIirlktanowBKxPJ9pj7Iew7cdSy/WHNjFAaF9RnZGXLQ4EiBSMSkRG9H4
-	NbRTqSgg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
- Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- Weihong Guan <weihong.guan@gmail.com>
-Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-Date: Thu, 17 Dec 2026 10:34:34 +0100
-Message-ID: <sLQQKxCCQ_iefslWSo6VZw@sntech.de>
-In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
-References:
- <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-5-weihong.guan@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FXOrbKmu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M3tEH3Gk
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bw731860201
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:34:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=; b=FXOrbKmuWK/pYFUm
+	Pv+AdIhpEkLlDOlZFNetLT/3OEo6RQwTuI+yhC/tSQgoxNRSgEx/I7zSh+MSARnG
+	/NgFAchdjcrNE1NTn3X4vGnKhvQd5DF9eOjTK2pz9RRNVLiV8fssH36/SabTBmpK
+	+adUeiMvWcAAiGEr18osWSEZpWuJIfwbsokc8M20rlFYlSSr7AxMza2pUPd4Y9e2
+	hIeKscrsR0V5eSscTidiHqr5eQkC9c42rclkma3RDUQSSACxheH+VBQGW8r3/hOi
+	5m/JJt5/fnxlsoVqjvXxh1bcoVgoZ6d7+ZnuE0F1jDpI9+WX3XgvnXFQg19QUi7f
+	cI3zzA==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51chye2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:34:55 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-56033a7dc23so874731cf.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:34:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797500095; x=1798104895; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=M3tEH3Gk528Pjx4F3HrjlttYgqsEuNPgoR8dd3vg43MjBLt6yYpzQHg67J3WPeeUjH
+         gWcprFgnM2Bnpy5aXEkRaSNrDNj3O9/uuiiILmR6S0Ru4TBLtMWWFUDel4RW+Gre6qYm
+         YQoc7cF3Arj7YfoD0uA+MnhL12kOgylKvwM88Ag+FJNIhh6glj8Vf++b20lm5ntAEWP7
+         VrhvFTh1uq33QPanFNrlUfKkuF7Bnnc8UpAxPZcBKB0FeMUBSWWn8+MW3Ha75aw9X8d2
+         HDFtO/SBptRdIMkIR1YGm+Az7X5CZ5N/AsHvK3Z5Al/riy16kBnuBM6xJ9ui48UD+aHE
+         3WlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500095; x=1798104895;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ibLl14nDq0sh9DYejhQl2Bbe4XsW6sO97FzXo1VLIn4=;
+        b=QdQ2jy87Y9MchgnuTfWfotajWhJFQ5e+UmsSl1p2VqGsgwC0ODApPvHwTyY6Lht5k7
+         gW+0i1GTnQLC4eNIBqp6/Kg1HmuuZaQZTgvtSrhnV3Xb7htLjAhsTRGWOzvL5Gl3QVR4
+         dJGZ5xOruEdwyYWNxV/+6124rbnOf8LSvqfH8+COiR0BvZZyCMpLA5eskcSme9AiV6aI
+         2KoSYtrmc7GZSI4KIyJf26DfoJjdOIRv7Ow3WPsEAgafGvJjvhTqdzDDXjvzDkBcvgq6
+         3aGScnIx2y+68m/yBUGojJmRKGzK/Qu40/NKfbaAPo7MITU8udNBXA5hUCyuMiKmvkJG
+         zO4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHNUx3Se/Mk2kW+iqtGYzYPj7lt0wU0AToKB0zMhqytSc08/VjcBYuSGIAhf1RPYRldlUvSEe3do5gz@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvJ8J+KLd9udqiV32q47Xbavie6iyeuVMoVW27mnf+Qy6Qj79N
+	rpYGfg5GyCY0iw1pzAtHqSIrji/nMgCf/GT4PYHEBKGZB4z+MmCB7cP2XEPYCDcC2hdp3WtMd/6
+	ZlUqurAEBiqAQevgkpRA4W7oN/bmNVH6TwuneFT82NCysDAdPHWXHnlw29AxZCUG1
+X-Gm-Gg: AZFdTZeCv95bl6P53AmdOh1kFNWls6vMjRypsjPivE0BbN3bFttM8WMtEYftVf05koU
+	/YvHFcrW30sfCuTZNrN8EVVXdSpoYSRn4BbsUPdpIAJDlswfWEV+HIjaYhufSPuEWEubiavdwVb
+	bjKCDJf13YrqxcR3p9CU6xhtPglxglmWqiB+8ezd/M6SSLr4zxKn2n1YgvB40oKdpkA2gw5SMkg
+	4C6XQjwEUfvORtOR+FVEpee9Dl/LeTDVdbOeesGgc548gRkde2x//GdCYAaAyucb26sSTORYUyU
+	k30sQSqSeOwvjq/j/pHoWC1LJXd8JH5vRZK4IeXVJAwnPHhEMn6Sa65GZObfTJPmiQQ/L9XSaEc
+	u4xS2iN8Q2TZ4OJdHj3O8hFUjlxirFxeCDythm10uE3F6y85k8grgWNoXEbxOoBzA5GZosFUyVt
+	XpIk1uuA==
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587671cf.5.1797500094855;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+X-Received: by 2002:a05:622a:8595:b0:55c:2657:9cb8 with SMTP id d75a77b69052e-56050a87729mr19587431cf.5.1797500094396;
+        Thu, 17 Dec 2026 01:34:54 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f17920sm154081966b.84.2026.12.17.01.34.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:34:53 -0800 (PST)
+Message-ID: <93b2dded-7ca9-4b38-a242-97dbe1d26e8a@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:34:50 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,183 +116,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/3] media: iris: Add support for mahua platform
+To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX+EPycZlND48p
+ EQlRA/SmMH2g0ivZX3Fo0pA/0POtU+jyQ8z8/9RS53fYwB6blOdipWzeRlrN2/mDYLahTewRthT
+ k4HPVpm/kez9xJrwZ5mM4zJXef/B5FQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX8nWRvJJItcJA
+ L9kr/gCsIIxwM2Q1LoNFqLnp75cUUFFXmnDAoUNjKSn7TUisjntJTIIj33kY9WIqJhgq0guY25H
+ 5wKlh6HaLcElAsA4R3bBJicur2rVqvgkHtD70gd+3T4Oc872SJIKV81XnDzYuPt48IpPdHa4sEr
+ Fgeq3SoBiTiMkKfd16sC6b/S54HPv8Mi36LkIvfwiTU44BodT13muBYFYC9wVqj4BmVPnWeuzD8
+ bpBIMQ/4lLiHk980NRYS2Wejny9hEwsweKJcYgDWA3nMtABNM1QBzQB82f9ELmDHk2sLPV55oVX
+ mc0C6YMRFLx+4TcA+DfB9njMndX72mXng/qEc0hmihiPXr+tdVWN3sqrF78bGtaH//DEifdbPKE
+ gOFSWwx9eDwOxjOb9DO2MAf7A9vYV8txO1oX4SZzW8y77mJomuHQL/TmoAcvCoKGsU1Ngs2aNqn
+ dPUk1ZhpYdly4bEZsUQ==
+X-Proofpoint-ORIG-GUID: BxRFWz9qrGS5ve9nls11Qhbtqh_rMqjT
+X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b23acbf cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=zsi_aElMClTMOsyu0mcA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: BxRFWz9qrGS5ve9nls11Qhbtqh_rMqjT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170037
 
-Am Mittwoch, 16. Dezember 2026, 14:57:57 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Weihong Guan:
-> The YourLand CodeBook is a 14-inch laptop built around the Rockchip
-> RK3588. Add a devicetree for it, covering:
->=20
-> - two RK806 PMICs on SPI2
-> - CPU DVFS, the GPU and the NPU
-> - 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
-> - NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
-> - AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
-> - ES8326 audio codec: headphones, speakers through an amplifier,
->   internal and headset microphones
-> - an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
->   both USB-A ports; the camera on USB host 0
-> - HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
->=20
-> The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
-> EVB1; the machine's vendor devicetree takes them from the same file of
-> Rockchip's BSP (rk3588-rk806-dual.dtsi).
->=20
-> The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
-> CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
->=20
-> The battery charger, fuel gauge and USB-C PD controller are left for
-> later.
->=20
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
->  arch/arm64/boot/dts/rockchip/Makefile         |    1 +
->  .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
->  2 files changed, 1395 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook=
-=2Edts
->=20
-> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/=
-rockchip/Makefile
-> index 175c788e69..a740bb42e1 100644
-> --- a/arch/arm64/boot/dts/rockchip/Makefile
-> +++ b/arch/arm64/boot/dts/rockchip/Makefile
-> @@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-toybrick-x0.d=
-tb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-turing-rk1.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-axon.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-vaaman2.dtb
-> +dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-yourland-codebook.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-youyeetoo-yy3588.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-armsom-sige7s.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-coolpi-4b.dtb
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
-arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> new file mode 100644
-> index 0000000000..57e1d1632d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> @@ -0,0 +1,1394 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/input.h>
-> +#include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/pinctrl/rockchip.h>
-> +#include <dt-bindings/soc/rockchip,vop2.h>
-> +#include "rk3588.dtsi"
-> +
-> +/ {
-> +	model =3D "YourLand CodeBook";
-> +	compatible =3D "yourland,codebook", "rockchip,rk3588";
-> +
-> +	aliases {
-> +		mmc0 =3D &sdhci;
-> +		mmc1 =3D &sdmmc;
-> +		mmc2 =3D &sdio;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path =3D "serial2:1500000n8";
-> +	};
-> +
-> +	backlight: backlight {
-> +		compatible =3D "pwm-backlight";
-> +		enable-gpios =3D <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&bl_en>;
-> +		pwms =3D <&pwm15 0 25000 0>;
-> +	};
-> +
-> +	/* The charge indicator by the power jack, white and green */
+On 12/16/26 8:15 PM, Deepa Guthyappa Madivalara wrote:
+> Mahua is a derivative of glymur video accelerator with single core.
+> This series introduces qcom,mahua-iris video driver support.
+> 
+> This series depends on the Glymur Iris enablement series:
+> https://lore.kernel.org/linux-media/20260917-glymur-v11-0-e0c8bc914742@oss.qualcomm.com/
+> 
+> In particular, the qcom,glymur-iris compatible and the corresponding
+> Iris driver is introduced by the prerequisite Glymur series. Therefore,
+> this Mahua series must be applied on top of the Glymur series.
 
-please drop comments that don't add value.
-The nodes below contain all the necessary information the comment
-provides.
+As I told you the last time you sent this, we can't do anything
+with this submission for the forseeable future.
 
-> +	charge-leds {
-> +		compatible =3D "gpio-leds";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&led_charging_pin>, <&led_full_pin>;
-> +
-> +		led-charging {
-> +			color =3D <LED_COLOR_ID_WHITE>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +
-> +		led-full {
-> +			color =3D <LED_COLOR_ID_GREEN>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +	};
-> +
-> +	/*
-> +	 * The 12 V jack: it powers the system and charges the battery on a
-> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
-> +	 * low.
-> +	 */
+Please resend once that is cleared.
 
-in contrast, this provides additional information, keep it
-
-> +	dc-in {
-> +		compatible =3D "gpio-charger";
-> +		charger-type =3D "mains";
-> +		gpios =3D <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&dc_det>;
-> +	};
-> +
-> +	/* The lid's hall sensor: low with the lid shut */
-
-again not providing additional information
-
-> +	gpio-keys {
-> +		compatible =3D "gpio-keys";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&lid_switch>;
-> +
-> +		switch-lid {
-> +			label =3D "Lid";
-> +			gpios =3D <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
-> +			linux,input-type =3D <EV_SW>;
-> +			linux,code =3D <SW_LID>;
-> +			debounce-interval =3D <20>;
-> +			wakeup-source;
-> +			wakeup-event-action =3D <EV_ACT_DEASSERTED>;
-> +		};
-> +	};
-> +
-> +	hdmi0-con {
-> +		compatible =3D "hdmi-connector";
-> +		hdmi-pwr-supply =3D <&vcc5v0_hdmi0>;
-> +		type =3D "a";
-> +
-> +		port {
-> +			hdmi0_con_in: endpoint {
-> +				remote-endpoint =3D <&hdmi0_out_con>;
-> +			};
-> +		};
-> +	};
-> +
-> +	/* VBUS of the internal USB camera on USB host 0 */
-
-again not providing additional information - you get the idea,
-so I'll not comment on the rest :-)
-
-Rest of the dts looks ok.
-
-
-Heiko
-
-
+Konrad
