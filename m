@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526233;
-	b=vZOUaZfDTz+ecrSymCktcESzkm5OqPafLMiMnZA++qCJQ4Di6hM1NV38EfyaKQoasCqv
-	 1WkiNrTURgwDumHmXdkXwTqwuHFLmLLZNFCCi5HXZaTPFMpYhTI+c9ZXF3aJ9oI6aj5cg
-	 mt3lI98VwLaRMzzLCRYG5EFA7OE9QudhYOlfd1z87AQu2Y8RAJB10MR8sGFvsPF/f81td
-	 yX5soanewUC84eeKgg46MnRPFLlorx/eUAOCN3i3njqra4mq1ncyLTu9hUdsRUxfxiuPO
-	 8VERie5WxPMduz+T7peYiJKVEYSjMsY8pBR539pPM5y0Xkz0ewcoUFFXPTf8Tzl4ghA==
+	t=1797526351;
+	b=lFoWRdAuwEYnjQWa+Blye6IfbFrHtBBNiO9PqTadYlbBE7EJQNRR/zJBWe3uHNOZmlpE
+	 xvcngIlvkReGzckdQLaJoiGYUqNQZPTZ3lKV9seZ5qYwJfJ2NcfWdOdATkyMNa0oQ6TX8
+	 tEBUUcWKjv9ECtOkuvpm/uj1BP7Wsf1TuCP7bNPk8RryC+8xAhPAhs9a6X9jyGIBn+JOk
+	 3AzP+5dhCpB2ydQl36TxV0QNbDl/wmJFH/an1Fo95xvEOGollOCqgxxVx9H7ckkRdVfRA
+	 lKzt8uJaQ7Xl4yZg2U8TtMT4Gmu084mKFDCNKsk36qzHXv+ku+4KhY8dBhgbsbiFPuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526233;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OxN9NuuwkE/PL8ATkgE+WWKwjrRx0riy0En8iYtuUZU=;
-	b=vP9ra8w6eA2AXkxyKFcJeW0JyF5b2ZQLywRIu1WBc93dVSI4tMv4KnjfovN5y+NXcKXO
-	 He8jhP0HFJtjnhwnY5jlsmDBDOjOaPh7fjRj/ypf5mNj/4W5iYYBqFlcCDCOtOzDOJ066
-	 UoQiz7YRCbY3U47xpsCRMVCZ2fybAiT6lqWDvlvwSnYKpN+kBORVKvf0dn9eQTNI5TA1H
-	 sKLb9W0/GkNvcZ0CzM7w/ozi//V/DCvsw4tUgBsRNFoHxY96NWVT516woyoVD2IvKpR3k
-	 jTqBTBsC+fffoyjHHW+pX98IAELW7ck+eN2mowDOu66U1eL1U1unhanymTGO4C9UoWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526351;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DASzMNy6sFm3kyWWGQhXcqpeGR/IP4UBDHuEzxDAKY4=;
+	b=WO52OuabWsRIYigX130rPl/V1dtlGFyuqihJIHZmJUlrvYJ4dm8YOEQA8+enbDgtDuPR
+	 cW7UYSNvnVhdF1Wwyg1v+xAi3Qyv2y5KCXaqOyASHg0K0WoYKxUX89mSx90Wmlk6VM0pu
+	 FRgvBl1ausUe+u0lUsJ8RPSMw2/Oq6+EfbN0Vfc67d3m9fOKG5ITlcGCQQ1vqdKucF4YA
+	 sdXlWSxRkkDN1XI/Zh4Gq1kx5b8+xUBcQo5+mhHbeW4+h/oXEUpQpfwV4gkfAc3SFif/1
+	 ihv7NIaNs4iny3NerntPQMWCGz4jFSrpu9vyJQ8ueA8fPGqC3yhgbG+AYc7hyuIi/2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jExlOMDH;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqVhUjY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE7C60A2604;
-	Thu, 17 Dec 2026 16:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE7C60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C3E606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:52:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jExlOMDH
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9A5CB2072;
-	Thu, 17 Dec 2026 17:47:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526061;
-	bh=O+2e5SkogxhcywIMZ3+lB29Psx/NTfnEy+tjZ31NOQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jExlOMDHUMdyadJY8J65n9uEz89CYPkGIUvIA6LJCdTxeMeiXJC8RS3sV5K56oUFR
-	 K1ZTwSbSEORnL9igwAWG+O6zO854LAUziFQTRY3ioyRDokPiTyjO4R2wdSm+tg3ovQ
-	 HyNt6NX9DQQcFrVcDnqjwGTUrjcV1dAaK0RevHwE=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:58 +0200
-Subject: [PATCH v7 10/10] arm64: dts: ti: beagley-ai: Enable HDMI display
- and audio
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqVhUjY8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D72E1F000D9;
+	Thu, 17 Dec 2026 16:52:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797526351;
+	bh=DASzMNy6sFm3kyWWGQhXcqpeGR/IP4UBDHuEzxDAKY4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BqVhUjY8mw2UHIvl1Xopr3d/MdtvziIcaYJ64z+yJ9LuittH74WIKJXhN46DyRMNE
+	 iaP69VDyUOeS6kV4NaOL6i2xPk3NfT5i0Gy27497WsDS3eNtQF/QRKadLGfkyTrfNF
+	 mCKOJxWxBYRW7yxd2kvcm5L7hIz7UGJMKHyuvA98KTEFMQ2nx4aVd3f5SNzszWPWLh
+	 tcXhZCzeeh56wCSjIiRrSETwF9o2L619oYD3Um6tVMgS+GLTBg+QWq0P6c5EMVgZqz
+	 OqUPe4BBYjn8Om7+jSi/w++56HgGhK/CEoFuthYIyBg+KRKvpzqSOXb92BvOfuYq52
+	 mYfT57B21FY7w==
+Message-ID: <sashiko-outbox-275702@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/5] arm64: dts: qcom: shikra-cqs-evk: Enable sound
+ card support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-shikra_audio_dts-v6-3-d316a60a2e4e@oss.qualcomm.com>
+References: <20261217-shikra_audio_dts-v6-0-d316a60a2e4e@oss.qualcomm.com>
+ <20261217-shikra_audio_dts-v6-3-d316a60a2e4e@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,284 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>, 
- Andrew Davis <afd@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7330;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=r+iMUhfBdxMOzrzIeiuF3LsiLXh70dRdq0tKng7FViQ=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLHtX1+b4pIthA6bgCPxE//jy5IFK6YquofK
- J0GzQlr1KGJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxwAKCRD6PaqMvJYe
- 9R5AEACJ8IGoxbhPaOUuPeYYTPvZkb3BVR4Vfwhhv/3jm1XS/AcuXl4D2r2U1qR3H9z8L01vO40
- rEd5u0VcQDBjduOdeeesolFO/ZAcecflhJ7otNUptNKKLWuZOmnXzmv+GuCJVnVa+gR/JdMIHB4
- G2JvHU816N6KrCxAiBbmoSiagCsVEsoG3dPfSL55hgAmBmk99Q9S8yx9tB5jdZYSbNvtFU74gct
- XLPYU8ca+XQiHC5Dime2OtOUpDFm8Aye0b/cUE7KCoAVW3gpuKvvqJ9C/aDdBxgcoYj1dGPEArS
- 4IeqRKkXoNAx5e6dLSGkOO/eTLIWirsY7vxCE9wt9Anp3obnQfT9L5u8HTBWTnuzkqAoPaFhyav
- tf1jEdH4uXWrXrDSAvTznnWdm8vY1X0Rt/oGXtqrUFWxoKqhVK6k8VJF+IXOBxtxkQriEQlvlBj
- sUULXAi7+nIqjMNYStUC6fYDXJvelgjqp/BsnMwW59jBXp7/s8hWCqg/TG5YHpCs+GMdtUPFGOF
- 8nBP+xXq1o+TUu/8Yb3U1ypRor0yVJfUb9ebte/FIaj7gqA4SH1CX5srqBCqW2QBBvNXyRCbIDC
- kfNX0G+KSSCDi64/3btwuR8T9PRzBvkdwn2cZEtuFINlgAi4J6HNFTwRjhGIg/eMGYKpjxyl377
- AF0b+YI8J56nB3Q==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+Date: Thu, 17 Dec 2026 16:52:30 +0000
 
-From: Andrew Davis <afd@ti.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: shikra-cqs-evk: duplicate vamacro 0 on VA
+  capture links
+--
 
-Enable HDMI support for BeagleY-AI platform. The display controller used is
-TIDSS and the HDMI bridge used is IT66122.
+commit 3329f10517978b207c9c742d65b16dd0d05eff0a
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-Based on DT by: Robert Nelson <robertcnelson@gmail.com>
+arm64: dts: qcom: shikra-cqs-evk: Enable sound card support
 
-Signed-off-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: cosmetic fixes]
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts | 178 +++++++++++++++++++++++++
- 1 file changed, 178 insertions(+)
+This commit enables audio support on the shikra-cqs-evk board by adding the
+sound card node, PM4125 headset codec, WSA8855 speaker amplifier, LPASS
+macro and SoundWire nodes, and the required pinctrl and regulator entries.
 
-diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-index 8b4b3b80a29d..ef5205232e5d 100644
---- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-+++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-@@ -159,6 +159,34 @@ dsi_csi_mux: mux-controller {
- 		/* state = SEL + 2*OE : 0 = DSI0, 1 = CSI1, 2,3 = off */
- 		idle-state = <2>;
- 	};
-+
-+	hdmi0: connector-hdmi {
-+		compatible = "hdmi-connector";
-+		label = "hdmi";
-+		type = "d";
-+		port {
-+			hdmi_connector_in: endpoint {
-+				remote-endpoint = <&it66122_out>;
-+			};
-+		};
-+	};
-+
-+	sound0: sound {
-+		compatible = "simple-audio-card";
-+		simple-audio-card,name = "it66122 HDMI";
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,bitclock-master = <&hdmi_dailink_master>;
-+		simple-audio-card,frame-master = <&hdmi_dailink_master>;
-+
-+		hdmi_dailink_master: simple-audio-card,cpu {
-+			sound-dai = <&mcasp1>;
-+			system-clock-direction-out;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&it66122>;
-+		};
-+	};
- };
- 
- &main_pmx0 {
-@@ -205,6 +233,13 @@ J722S_IOPAD(0x0240, PIN_INPUT, 7) /* (B24) MMC1_SDCD.GPIO1_48 */
- 		bootph-all;
- 	};
- 
-+	main_i2c1_pins_default: main-i2c1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x01e8, PIN_INPUT_PULLUP, 0) /* (C24) I2C1_SCL */
-+			J722S_IOPAD(0x01ec, PIN_INPUT_PULLUP, 0) /* (A22) I2C1_SDA */
-+		>;
-+	};
-+
- 	mdio_pins_default: mdio-default-pins {
- 		pinctrl-single,pins = <
- 			J722S_IOPAD(0x0160, PIN_OUTPUT, 0) /* (AC24) MDIO0_MDC */
-@@ -254,6 +289,47 @@ vdd_3v3_sd_pins_default: vdd-3v3-sd-default-pins {
- 			J722S_IOPAD(0x0254, PIN_OUTPUT, 7) /* (E25) USB0_DRVVBUS.GPIO1_50 */
- 		>;
- 	};
-+
-+	dss1_pins_default: dss1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0100, PIN_OUTPUT, 0) /* (AB23) VOUT0_VSYNC */
-+			J722S_IOPAD(0x00f8, PIN_OUTPUT, 0) /* (AB24) VOUT0_HSYNC */
-+			J722S_IOPAD(0x0104, PIN_OUTPUT, 0) /* (AC26) VOUT0_PCLK */
-+			J722S_IOPAD(0x00fc, PIN_OUTPUT, 0) /* (AC27) VOUT0_DE */
-+			J722S_IOPAD(0x00b8, PIN_OUTPUT, 0) /* (W27) VOUT0_DATA0 */
-+			J722S_IOPAD(0x00bc, PIN_OUTPUT, 0) /* (W25) VOUT0_DATA1 */
-+			J722S_IOPAD(0x00c0, PIN_OUTPUT, 0) /* (W24) VOUT0_DATA2 */
-+			J722S_IOPAD(0x00c4, PIN_OUTPUT, 0) /* (W23) VOUT0_DATA3 */
-+			J722S_IOPAD(0x00c8, PIN_OUTPUT, 0) /* (W22) VOUT0_DATA4 */
-+			J722S_IOPAD(0x00cc, PIN_OUTPUT, 0) /* (W21) VOUT0_DATA5 */
-+			J722S_IOPAD(0x00d0, PIN_OUTPUT, 0) /* (Y26) VOUT0_DATA6 */
-+			J722S_IOPAD(0x00d4, PIN_OUTPUT, 0) /* (Y27) VOUT0_DATA7 */
-+			J722S_IOPAD(0x00d8, PIN_OUTPUT, 0) /* (AA24) VOUT0_DATA8 */
-+			J722S_IOPAD(0x00dc, PIN_OUTPUT, 0) /* (AA27) VOUT0_DATA9 */
-+			J722S_IOPAD(0x00e0, PIN_OUTPUT, 0) /* (AA25) VOUT0_DATA10 */
-+			J722S_IOPAD(0x00e4, PIN_OUTPUT, 0) /* (AB25) VOUT0_DATA11 */
-+			J722S_IOPAD(0x00e8, PIN_OUTPUT, 0) /* (AA23) VOUT0_DATA12 */
-+			J722S_IOPAD(0x00ec, PIN_OUTPUT, 0) /* (AA22) VOUT0_DATA13 */
-+			J722S_IOPAD(0x00f0, PIN_OUTPUT, 0) /* (AB26) VOUT0_DATA14 */
-+			J722S_IOPAD(0x00f4, PIN_OUTPUT, 0) /* (AB27) VOUT0_DATA15 */
-+			J722S_IOPAD(0x005c, PIN_OUTPUT, 1) /* (AC25) GPMC0_AD8.VOUT0_DATA16 */
-+			J722S_IOPAD(0x0060, PIN_OUTPUT, 1) /* (U26) GPMC0_AD9.VOUT0_DATA17 */
-+			J722S_IOPAD(0x0064, PIN_OUTPUT, 1) /* (V27) GPMC0_AD10.VOUT0_DATA18 */
-+			J722S_IOPAD(0x0068, PIN_OUTPUT, 1) /* (V25) GPMC0_AD11.VOUT0_DATA19 */
-+			J722S_IOPAD(0x006c, PIN_OUTPUT, 1) /* (V26) GPMC0_AD12.VOUT0_DATA20 */
-+			J722S_IOPAD(0x0070, PIN_OUTPUT, 1) /* (V24) GPMC0_AD13.VOUT0_DATA21 */
-+			J722S_IOPAD(0x0074, PIN_OUTPUT, 1) /* (V22) GPMC0_AD14.VOUT0_DATA22 */
-+			J722S_IOPAD(0x0078, PIN_OUTPUT, 1) /* (V23) GPMC0_AD15.VOUT0_DATA23 */
-+		>;
-+	};
-+
-+	main_mcasp1_pins_default: main-mcasp1-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_IOPAD(0x0090, PIN_INPUT, 2) /* (P27) GPMC0_BE0n_CLE.MCASP1_ACLKX */
-+			J722S_IOPAD(0x0098, PIN_INPUT, 2) /* (V21) GPMC0_WAIT0.MCASP1_AFSX */
-+			J722S_IOPAD(0x008c, PIN_OUTPUT, 2) /* (N23) GPMC0_WEn.MCASP1_AXR0 */
-+		>;
-+	};
- };
- 
- &cpsw3g {
-@@ -334,6 +410,13 @@ J722S_MCU_IOPAD(0x050, PIN_INPUT_PULLUP, 0)	/* (C6) WKUP_I2C1_SDA */
- 		>;
- 		bootph-all;
- 	};
-+
-+	hdmi_gpio_pins_default: hdmi-gpio-default-pins {
-+		pinctrl-single,pins = <
-+			J722S_MCU_IOPAD(0x0038, PIN_INPUT_PULLUP | PIN_DEBOUNCE_CONF6, 7) /* (D8) MCU_MCAN0_RX.MCU_GPIO0_14 HDMI_INTn */
-+			J722S_MCU_IOPAD(0x0034, PIN_OUTPUT_PULLUP, 7) /* (B2) MCU_MCAN0_TX.MCU_GPIO0_13 HDMI_RSTn */
-+		>;
-+	};
- };
- 
- &wkup_uart0 {
-@@ -435,6 +518,54 @@ rtc: rtc@68 {
- 	};
- };
- 
-+&main_i2c1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_i2c1_pins_default>;
-+	clock-frequency = <400000>;
-+
-+	it66122: bridge-hdmi@4c {
-+		compatible = "ite,it66122";
-+		reg = <0x4c>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hdmi_gpio_pins_default>;
-+		vcn33-supply = <&vdd_3v3>;
-+		vcn18-supply = <&buck2_reg>;
-+		vrf12-supply = <&ldo2_reg>;
-+		reset-gpios = <&mcu_gpio0 13 GPIO_ACTIVE_LOW>;
-+		interrupt-parent = <&mcu_gpio0>;
-+		interrupts = <14 IRQ_TYPE_EDGE_FALLING>;
-+		#sound-dai-cells = <0>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			/*
-+			 * HDMI can be serviced with 3 potential VPs -
-+			 * (DSS0 VP1 / DSS1 VP0 / DSS1 VP1).
-+			 * For now, we will service it with DSS1 VP0.
-+			 */
-+			port@0 {
-+				reg = <0>;
-+
-+				it66122_in: endpoint {
-+					bus-width = <24>;
-+					remote-endpoint = <&dss1_dpi0_out>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				it66122_out: endpoint {
-+					remote-endpoint = <&hdmi_connector_in>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &sdhci1 {
- 	/* SD/MMC */
- 	vmmc-supply = <&vdd_mmc1>;
-@@ -467,4 +598,51 @@ &main_i2c2 {
- 	status = "disabled";
- };
- 
-+&dss1 {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dss1_pins_default>;
-+
-+	clocks = <&k3_clks 232 8>,
-+		 <&k3_clks 232 0>,
-+		 <&k3_clks 232 4>;
-+
-+	assigned-clocks = <&k3_clks 241 0>, /* DSS1-VP0 */
-+			  <&k3_clks 240 0>, /* DSS1-VP1 */
-+			  <&k3_clks 245 0>; /* DPI Output */
-+
-+	assigned-clock-parents = <&k3_clks 241 2>, /* PLL 17 HDMI */
-+				 <&k3_clks 240 1>, /* PLL 18 DSI */
-+				 <&k3_clks 245 2>; /* DSS1-DPI0 */
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		/* DSS1-VP0: DPI/HDMI Output */
-+		port@0 {
-+			reg = <0>;
-+
-+			dss1_dpi0_out: endpoint {
-+				remote-endpoint = <&it66122_in>;
-+			};
-+		};
-+	};
-+};
-+
-+&mcasp1 {
-+	status = "okay";
-+	#sound-dai-cells = <0>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&main_mcasp1_pins_default>;
-+	op-mode = <0>; /* MCASP_IIS_MODE */
-+	tdm-slots = <2>;
-+	serial-dir = <  /* 0: INACTIVE, 1: TX, 2: RX */
-+		1 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+		0 0 0 0
-+	>;
-+};
-+
- #include "k3-j722s-ti-ipc-firmware.dtsi"
+> diff --git a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts b/arch/arm64/boo=
+t/dts/qcom/shikra-cqs-evk.dts
+> index 2ded25c4304e6..0d43901155ebd 100644
+> --- a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
+> +++ b/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
+> @@ -23,6 +23,139 @@ aliases {
 
--- 
-2.53.0
+[ ... ]
 
+> +		headset-capture-dai-link {
+> +			link-name =3D "Headphones capture";
+> +
+> +			codec {
+> +				sound-dai =3D <&pmic4125_codec 1>,
+> +					<&swr1 0>,
+> +					<&vamacro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_1>;
+> +			};
+> +
+> +			platform {
+> +				sound-dai =3D <&q6apm>;
+> +			};
+> +		};
+
+[ ... ]
+
+> +		va-dmic-dai-link {
+> +			link-name =3D "VA DMIC Capture";
+> +
+> +			codec {
+> +				sound-dai =3D <&vamacro 0>;
+> +			};
+> +
+> +			cpu {
+> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_0>;
+> +			};
+> +
+> +			platform {
+> +				sound-dai =3D <&q6apm>;
+> +			};
+> +		};
+
+[Severity: Medium]
+Should headset-capture-dai-link bind to <&vamacro 1> (VA_MACRO_AIF2_CAP)
+instead of <&vamacro 0>?
+
+Both headset-capture-dai-link and va-dmic-dai-link currently reference
+<&vamacro 0>, which wires both VA_CODEC_DMA_TX_1 and VA_CODEC_DMA_TX_0 to
+the same VA_AIF1 Capture widget, VA_AIF1_CAP Mixer, and active_ch_mask[0]
+in sound/soc/codecs/lpass-va-macro.c.
+
+DMIC and headset AMIC decimators then cannot be routed independently.  When
+both paths capture concurrently, va_macro_hw_params() overwrites sample-rate
+registers across both links, and stopping one stream skips
+va_macro_digital_mute() while clearing the shared widget's active state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-shikra_aud=
+io_dts-v6-0-d316a60a2e4e@oss.qualcomm.com?part=3D3
