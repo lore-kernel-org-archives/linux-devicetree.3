@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535762;
-	b=ujyDOncg/f5FLwdoxAMJVHrYyWMODme6+r8Fo21Ps5Zmb3jiYVzclpOzIvsYJstM9ILT
-	 Jjmi6h6GzhYYpeQno03LCmZJSlGVO62vWzD+uBQRAJU/epWb/MGUsVfzbBWOxZ62V9JXX
-	 9t52qlzRqKnDVK5lDrtit+gHpo5SwUtUQjvGMnL+C5HVB5joWMbrpirpgHasG2r7li5Yh
-	 oq+iDOuxdg6i9XN/Ht7hAEgN8a0bdGqToLEJ73AuHA19hKrJMSH9fnu3bzVgCzh7u6wwF
-	 l66weiY129zin6zpZnwzlWWsZVzfvjn+z/mrKMEwxOPRo6Y6l4Rk2+KbHdLyNPDx3hQ==
+	t=1797535765;
+	b=Kaw/vPLjXoAjWPZ/qpowDah0o5+YzWG+tYdf6mpGt5KPXpFDqWxFh+xmLpqLdbmaZ2QX
+	 1InEyIcZYXKfY6DDubDG+edayNj7H91SMih87mIn4J1D3zCXSDzAt2UfFzuMe1VnzqKNi
+	 wgK8E87SBShvLo+ylvsUifmz3fkV9SG77SbBhMx5I4/Y8d0DSoceJuOJaA0vyhbqcNT2s
+	 RQPxP0mfpHtUhzZAQr6FoMnKEID6nSEA7IHs+j2TfPtgu3Zy4UUC9/DVXL1H7ZlMvHk7M
+	 RE8yzL9vJJMuwiVhvnQnNFn5bOU/hRLHUDiBDUSCnvM2PamoaXN0fB8+9nIKLzSYPTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535762;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=M8gY1aEn9hnSmpspxsELAWWYUOBzqyI07IGKh+Z240A=;
-	b=tuveaxg5st2iwzsNzncZcgod1yTHtpvSrOWc8Ko0u5Py+EobYmaFaAg97G4qT671hFRC
-	 V3O+6KCju6p/RjHQ821Y9hFtimiMmYVGuH+ZojibMWukx2QHquG5E2VhLFpMoFc7ru1Nj
-	 qNtGuPLmLHg57scQbJPNihP1IOrNCBw6Jg6CzY75zko2Zj/XG7lcpXeFjWen0eBzY/Vq+
-	 MpmOQXxaDYNU6pZDBJNLyDhAyPC9KIAtjYw+jQnMeg1oJSdm1friiAXeE1LySUy+2ByIf
-	 JzObwXNkU3UPLoMvTsPwx2U+Z7MBY7OAt7c40gRgogIc6Td80c0FdCwcc00oSETRVbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535765;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zkJeRKjWJxzwTddFuFUnFN/BYh5mKxFp/QFMVPq1mQU=;
+	b=mEyTqrstgjMDkNPaEdf9GI6iw58fU9jGKbP1auWzJiA2ev5JYpZZ+af1bRv+CKOpdd5N
+	 ZAiDNSgivsEW6zuDskMRVKPZiq7DX61bgrPRYIOETsLg+f4mMD+FgA7VPpfKELiHWP411
+	 ggxMSvUDoK9m+0g0qcrV8QOGZtCpEq8TFmFViaj0sotQW2IjH82nfSf4RfhTIuT8AWAPE
+	 iKjfgrksWYA1A0yciZYJ33TKZcjrdmL86TCrn/hyaXFQ8wDhrK6OMuSfi/a5yJLsPDklU
+	 jw3m99orbVBaOsb+a2S4dwpaOT2nV4tFt79TQu7laTHYczkop1NhHp5QgFjEwpq6sYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKP6BwW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kw5+AWaW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B284606A6A5
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:29:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2AD606A6B7
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKP6BwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E48D1F000DB
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:29:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kw5+AWaW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E5631F000E4;
+	Thu, 17 Dec 2026 19:29:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535762;
-	bh=M8gY1aEn9hnSmpspxsELAWWYUOBzqyI07IGKh+Z240A=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=PYKP6BwW4EXRI5b9e0noNpuKVdlRG9esJHbylPmKwtPH82bSaqgpuDl0H7JfdIejW
-	 AFnOHlZb4GTNAaQh/p3mYZqaQsJ27BUFjGFdXrTfCEMUI5AWRxb0PB0wUTmDzxvFpW
-	 OhbnaArfNBXzV20zKRggb6CmS0nc1Sq22+gSfVB2TEVDEhcizMTQWrwZXOCWDfJ5tY
-	 xmmS4n6MW9bzxeTW2uK8M84CqTofbWbJ2+cTp6gLNRP94w5DWVkr7W1UyHszWB4RmV
-	 GM47OFA/nywNyv1mUlxwl/fmrXcyaN/VqAoJQ08wZdSFKL/uuR1yF76Z0WTE5WzZk0
-	 6nJVePtuJVeRA==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3aff917a861so9922511fa.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:29:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHMIBZiXB8tnjeDqbxRFpHCYJa4KCKAHNC54s0D7hyvGSqRB/HBVe8tnOz1A4K35thDY78Gm/gX0jXS@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSi2mLXIUbVd8YJ3Td8rbwbJvPiU14Is5kh4tvFOQpx+3ECTEH
-	cbdsl87dIew/WGAdX+e496gYwxYgmXQHpiMKXdDlD+EECdrP0ihmtJP8q4Lkpy/HO9XrRo5sTj6
-	WAHuPC7ypM1AQt043R/lBAX2I/OVIJ1g=
-X-Received: by 2002:a05:651c:4417:20b0:3ab:3bf3:1606 with SMTP id
- 38308e7fff4ca-3bba63c83a3mr5773811fa.24.1797535760609; Thu, 17 Dec 2026
- 11:29:20 -0800 (PST)
+	s=k20260515; t=1797535764;
+	bh=zkJeRKjWJxzwTddFuFUnFN/BYh5mKxFp/QFMVPq1mQU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Kw5+AWaWGtku5yTA8fg17XJyQO2be3bNcBv9Bd8QHEID1sumrWLYQCLG3dPeEVhWA
+	 cYfFdBK48EWZwsIAaCmWbqtyJZUYLGGo6SDTPRiG0GKTKNarAIZuf+Pj6K6Ea8cKDw
+	 0ffXiJeG0btY5Fw07VcszfWk5H1z9sI9DyMGwDl6vdqBp8S2fTklAWtS07sXjYOqSl
+	 6up2VhqgH4Papvjy6uRaJUkyFEBzIjd7JZ7TaFNfntBJe0sSoRHB6yH34ARBZcHRg8
+	 BZTcs3LiR5QiKL6U6pIHE7WOw/bBX+Fuft0wqjd4pS56hAVi3jWZ7BuNiFKSXnBB3e
+	 nuOrOkL6LMODQ==
+Message-ID: <sashiko-outbox-276053@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 17/36] media: qcom: av1e: Track the firmware fence
+ completion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217184700.2460913-18-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-18-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,135 +61,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com> <20261217-submit-h616-uart-fifo-v1-v15-6-61903c94db4a@gmail.com>
-In-Reply-To: <20261217-submit-h616-uart-fifo-v1-v15-6-61903c94db4a@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 03:29:07 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com>
-X-Gm-Features: Aa3M54pt1U7rlnTNVf6SMZoeusmH44lxF2A-VsavmZjfwPsDredfx8ZEZYekQ00
-Message-ID: <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com>
-Subject: Re: [PATCH v15 06/12] dt-bindings: serial: snps-dw-apb-uart: add
- Allwinner H616
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 19:29:24 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] media: qcom: av1e: missing ordering and TOCTOU race in
+  av1e_core_init()
+--
 
-On Fri, Dec 18, 2026 at 2:58=E2=80=AFAM James Hilliard
-<james.hilliard1@gmail.com> wrote:
->
-> The H616 UART has 256-byte transmit and receive FIFOs, but its DesignWare
-> component parameter register does not report the FIFO depth. Its optional
-> register layout also differs from the generic DesignWare integration.
+commit 22cca995989682468d2f2bd66c6ec424fdb6759f
+Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-I had my coding agent go through all the datasheets I have and also did
-some testing on the boards I have. It seems that the H6's and H616's
-UARTs are the same. So this generation should start with H6:
+media: qcom: av1e: Track the firmware fence completion
 
+This commit adds a sync buffer after the SFR in the HFI allocation, adds
+start and close fence packet builders, and updates the IRQ thread to wake
+fence_wq when a fence completes.
 
-  "allwinner,sun50i-h6-uart", "snps,dw-apb-uart"
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
+/platform/qcom/av1e/av1e_core.c
+> index 7cb181c5ca4f3..c26244a71e113 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_core.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+> @@ -176,6 +176,10 @@ int av1e_core_init(struct av1e_core *core)
+> =20
+>  	core->hwl_state =3D AV1E_HWL_STATE_UNINIT;
+>  	core->irq_events =3D 0;
+> +	/* The sync buffer is zeroed by av1e_hfi_queues_init(), fences restart =
+*/
+> +	core->last_fence_id =3D 0;
+> +	WRITE_ONCE(core->completed_fence_id, 0);
+> +	core->curr_sync_id =3D 0;
+> =20
+>  	ret =3D av1e_core_hwl_start(core, fw);
+>  	if (ret)
 
-  "allwinner,sun50i-h616-uart", "allwinner,sun50i-h6-uart", "snps,dw-apb-ua=
-rt"
+[Severity: Medium]
+Can the lockless fast path in av1e_core_init() expose stale or zeroed
+core->caps to a concurrent av1e_open() on arm64?
 
-I mostly mapped out the basics for all the SoCs for sunxi using the
-datasheets. I'd prefer if we have a bit more time to do all the SoCs
-together, and not have to have awkward ordering (in terms of the history
-of sunxi SoCs).
+av1e_core_init() returns early when READ_ONCE(core->state) =3D=3D AV1E_CORE=
+_INIT,
+and publishes core->state =3D AV1E_CORE_INIT with a plain store.  Without
+smp_store_release() and smp_load_acquire(), a concurrent first open can pass
+the fast path before the writes to core->caps are visible:
 
-Here's what the diff would look like based on the current information I
-have:
+CPU0                              CPU1
+av1e_open()
+  av1e_core_init()
+    av1e_core_hwl_start()
+      core->caps =3D ...
+    core->state =3D AV1E_CORE_INIT
+                                  av1e_open()
+                                    av1e_core_init()
+                                      READ_ONCE(core->state) =3D=3D INIT
+                                    av1e_dim_limits()
+                                      reads core->caps  <-- stale/zero
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -51,6 +51,30 @@ properties:
-   compatible:
-     oneOf:
-       - items:
-+          - const: allwinner,sun5i-a13-uart
-+          - const: allwinner,sun4i-a10-uart
-+          - const: snps,dw-apb-uart
-+      - items:
-+          - enum:
-+              - allwinner,sun7i-a20-uart
-+              - allwinner,sun8i-a23-uart
-+              - allwinner,sun8i-a83t-uart
-+              - allwinner,sun8i-h3-uart
-+              - allwinner,sun8i-r40-uart
-+              - allwinner,sun8i-v3s-uart
-+              - allwinner,sun9i-a80-uart
-+              - allwinner,sun50i-a64-uart
-+          - const: allwinner,sun6i-a31-uart
-+          - const: snps,dw-apb-uart
-+      - items:
-+          - const: allwinner,sun50i-h616-uart
-+          - const: allwinner,sun50i-h6-uart
-+          - const: snps,dw-apb-uart
-+      - items:
-+          - const: allwinner,sun60i-a733-uart
-+          - const: allwinner,sun55i-a523-uart
-+          - const: snps,dw-apb-uart
-+      - items:
-           - const: renesas,r9a06g032-uart
-           - const: renesas,rzn1-uart
-           - const: snps,dw-apb-uart
-@@ -59,6 +83,13 @@ properties:
-           - const: renesas,rzn1-uart
-       - items:
-           - enum:
-+              - allwinner,suniv-f1c100s-uart
-+              - allwinner,sun4i-a10-uart
-+              - allwinner,sun6i-a31-uart
-+              - allwinner,sun20i-d1-uart
-+              - allwinner,sun50i-a100-uart
-+              - allwinner,sun50i-h6-uart
-+              - allwinner,sun55i-a523-uart
-               - allwinner,sun60i-a733-uart
-               - ambarella,cv75-uart
-               - anlogic,dr1v90-uart
-<------- cut ------>
+av1e_open() then initializes the instance with stale or zeroed codec limits,
+and the plain stores to core->state in av1e_core_init() and
+av1e_core_deinit() also data-race with READ_ONCE(core->state).
 
+In addition, v4l2_open() drops videodev_lock before calling av1e_open(), so
+an in-flight open can hit the fast path while av1e_core_deinit() has set
+core->removed and is tearing down the hardware before clearing core->state,
+bypassing the core->removed check.
 
+Later in the series, commit "media: qcom: av1e: Recover from firmware
+exceptions" converts the plain core->state stores to WRITE_ONCE()/cmpxchg(),
+but still lacks release/acquire ordering and keeps the core->removed race
+window.
 
-> Add a specific compatible to identify this fixed configuration, retaining
-> snps,dw-apb-uart as a fallback.
->
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.ya=
-ml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> index f380cb0237a9..35555f3bd309 100644
-> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> @@ -59,6 +59,7 @@ properties:
->            - const: renesas,rzn1-uart
->        - items:
->            - enum:
-> +              - allwinner,sun50i-h616-uart
->                - ambarella,cv75-uart
->                - anlogic,dr1v90-uart
->                - brcm,bcm11351-dw-apb-uart
->
-> --
-> 2.53.0
->
->
+Dropping the lockless fast path in favor of core->lock (or pairing
+smp_store_release()/smp_load_acquire() on core->state with proper removal
+serialization) would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D17
