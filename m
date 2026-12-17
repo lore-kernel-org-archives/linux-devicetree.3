@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471113;
-	b=z+UGj4v6LSRdwve11i0Z+2iB8zKqQ/5wTE9kDRyCas5Z2GwyZ233RqiCJxKPFKNMcU9L
-	 btBDouInzJfJJTYFgIhYP2xqIwkxoInmp+Rm/B9Smz/dPAqUJPLL1oxqLnguttNC44Q1W
-	 5Ks7IyG3nnEbBZYr9sIzkQbVmXMAXhxQZl9v5JEzMyNUoptFFZCLT+Q9jhES98txrsJrA
-	 yCDd5KqnAW7zURF/xln1LnHktzo/rcuyElccCdghLyzIW3I2WNy9KKFzPvY5bkGb/v4Lk
-	 lUKNReznnGSQCigMBgATaMoxDU2gkAK0v5ibLaB1cNAGQA/8te1xQYfjEDl57z6jwcw==
+	t=1797471967;
+	b=EDaJibsNaQ1Ivv3Oy/BA38hNS6rrRByApYMRcgqH+uO6B3dLe/+NOHMB3OjltwKGAOpW
+	 bNYYYaT9DEpPEyhZ6cf2yv0NgYnjCz4DQhYO0W3pmidgdPohJkUpVkho9yxg/5Kh05NiK
+	 O93EwT8cdk6dwmyMImEZoZ07UGNkYlsuPUJS3OcOhOsN/kIyts88fiGduV43tQJ9jHvDJ
+	 jVZXpPwHQ6sJrjcl+n4X55cIIAPWn2TJ43J08MIiOHghtfvsc+Mg8Qz1HIY2gMRP3benm
+	 QDEuUpom5XYsPLBEpW7GT2sXmr5/LwgHxiUemhAY3bVFcOtCuBSBC9yxb5gejTveQvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471113;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-	b=xAZx/y+dcq+6W/euKqORpdw1RA/V+f/wkR2u74uZPdRGnsDy3V+DawOHy66+K1/6nSic
-	 HnPPySqJBGiYgXQwSKEk5IweQt5h8owSP7JyrYkZ9AR/0S+D40QuzRUd9yfUPbEvz9s7X
-	 faWpPjGg387OEdnOcEfCDwDJl37iY/NpS7yPS0rCFEt7z4A9V4JR2Aro1n60uux8HT6H0
-	 J4g9LZ93vJHj50YoMKWScIqflmYPtkGdS0dbImd9QAR6Tw1d+QV7an6brisFFBpXqG5vP
-	 DQJaYMrhG8L+vBGHNh/yFGOmXCtYD9f0fdKOtWXd1yaItxMonL9SeoOEnY2SUCrs66g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471967;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=sCVpIaRdii2vFXrv4Kvdetv0iSnCJZ2lIYUirJ0AI+s=;
+	b=3FzbOnwtYRxuWUugqt64dc/yJQFJMkqWUXWlqOqpEdVTnsO9YeLKhWKbVTr84t8VQIVq
+	 2+eCPo1QBtjrnhi01QqSt9KSb+7mUABJGPrxkVMNoaBBuIwZ21oYVoWByRtC56dhn/mZJ
+	 dgQdVNmb0Q22mWfqZzCYZ1YAWw6byYe7a/rEsRIRb0xzk4DLBJ71wfHhG6zA0LFPnPj5y
+	 W6jhm14AAz8aMxjb45DTcWs7eBc3MO+lORTK/z2D7uMFmqyrg4gg116MUV5li42auO4EZ
+	 rUUBi7FDZNTpK0/I3/mBfpyoJgvuiCuN9eV+3ZX8fHVJazovkFAkRGkxz07qJI289SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92F7606A33C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:31:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C92F7606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jusCxrtw
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so1589445e9.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 17:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797471111; x=1798075911; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=jusCxrtwotJjvQ0VBt8ycvbWG4PSqngqjjVQz21dLoH5TIPvbnoWRJqAjwJ/ohG0NY
-         MgKrviU5QUFUPXGIZHsLVpe40PvQsLaI98xIetR4lhAC2tfXQgGyIuZMrGSKEUlSZ/RX
-         N52XdssQ7ED+CDzF4JIHsGuocc4C1mDRiQKfJOoUxgLTxa/8Z1VUmgDnjZAtwPmybHRV
-         /QYlMtQ3OQ8UBV7xACsSKAoI6mgaRtiUToslFtOYSlNRqRxsT8klG8HaJwHDDIApGBEb
-         HKwhxJaloOjdcW7MAhyW4wPFi82XNS5ruPMG4DpGTCLeWWIdwYsqjyTecAsGyqY9cC/5
-         UjPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797471111; x=1798075911;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fNxHxoWoUtxI+OuYcQQG2mmhY19nlP/SwdMbqxIHnis=;
-        b=T9LBcsglFgPXU1/l12IaemNkYtPNvntsTnndNKF683AxWc0fc8ECOFADNDrDCCRp4z
-         oHM3vyVz0U4PTH3cdTmQcriqWuwFTNvYTbN9fpCvkjA9jxOPMkUs+FXnBjiWJtB+B3L9
-         8ER4CCHFi0wRsikuJvbKdTFw7LZz2f+8MITTYhOowJKlpZw0S8SY4EJGF70H6IyrrJde
-         Ywnib1FOKbTvQaqHJrASoJ3DoCIp0oFa4U6S4hOei0FantwxZYjm0xAkRm7xdfKc+/ls
-         Z3T/pQNSegoUZ7NrYgxWDcvWgnbgeSgIo/xa+tqCkLtDdoIX9E7R33Xic8rJlau5pWVi
-         S1ww==
-X-Forwarded-Encrypted: i=1; AL+hErElxQmddw3aQe2OyQZ9PhflkSk4yRutc1WqBAqELOmEc3CamdewW6QsVzDTxNDSTcFVse6eVW8BuuCh@vger.kernel.org
-X-Gm-Message-State: AB4q+uE54+y7/5OZwfk0q4YciNO9XXPjmq5W8Pl5Kxaare/Ndab/iKxF
-	giKvlTcfzJulkCyd5XKVXbIRFe1IhrSagTVwivVnj0D9pzLN33J3GeCg
-X-Gm-Gg: AZFdTZex+SyO9M+Ch/523eCUZw//+q+prNRz8khrlwtdk6Da/whHBFqeqNRME/btjMV
-	IBMeyNn2Oxxtt+t/Ylix9nkR2NcQ92hTJhdAE0M5TZPyxKpfexuaNwm/EPfQwczA1v4DI5IOI3c
-	eeU65SRthoi9t1L8e5iugIX2aKOGLf2ONu6xwj2vzsdtqYNbjWPg1ppR2TTnKjR/jvLtotSCX4/
-	4R1u9W7sGazio9qCs4vdAeh1/K1Iaky/FHEJXuZnpKnGal21eesIVSWkD2JszvKaavEIb5V3CQy
-	tjp5JH8r3sNMlm3/mi/xGGXWciyP6XZX5puBeRpxcAZfhiDYMTAdsnfi7Ec7XQDX/nyT7ukpHE3
-	G9T+nlwI55GmaPhAqyH9/qpMMgbUAKH2NVgQXlJOVmVIdJF6r1P4Xy01QU148FKsQCIxri65sqs
-	JCPig4HZVEWwR7w2GZLTn2o5o9dY2LfAhC6cRZnJiOOFWd7rJDy7XT0Oes5K5bAlmrBkqo3OXdt
-	sor6Mg0FYMfEQ9JmEGeXR4Fo8uTAKr6yVzkHmT/Ou2zp2miOkknM2eA5KDWhcmLC5A76sMAwseg
-	IdX2fuKGy4O5NJeyhjSJR25ac5LLat2ovSfUH8JTM1leuhYBBpCbufbVFOqYu7OfBUE/mGgJcD0
-	JUOv2Tj1hRc82Dc3VyUyZLSSGWjgbeWT1X/XFRAnVoNxjqPlfeg==
-X-Received: by 2002:a05:600c:5397:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bd9e0bbc6emr4477395e9.18.1797471111112;
-        Wed, 16 Dec 2026 17:31:51 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcacd4sm142621685e9.9.2026.12.16.17.31.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:31:50 -0800 (PST)
-From: David Virag <virag.david003@gmail.com>
-Date: Thu, 17 Dec 2026 02:30:33 +0100
-Subject: [PATCH v4 2/2] phy: exynos5-usbdrd: support Exynos7885 USB PHY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88A2606A320;
+	Thu, 17 Dec 2026 01:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88A2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xdyy6-000000008PB-0gWw;
+	Thu, 17 Dec 2026 01:45:50 +0000
+Date: Thu, 17 Dec 2026 01:45:43 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: [PATCH v3 0/7] x86: Initial support for MaxLinear Lightning Mountain
+Message-ID: <cover.1797469863.git.daniel@makrotopia.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,139 +67,182 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-linux-phy-next-7885_usb_phy-v4-2-ffd69bd78024@gmail.com>
-References: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-In-Reply-To: <20261217-linux-phy-next-7885_usb_phy-v4-0-ffd69bd78024@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
- Umer Uddin <umer.uddin@mentallysanemainliners.org>, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Virag <virag.david003@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Paul Menzel <pmenzel@molgen.mpg.de>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-The Exynos7885 SoC has an Exynos USB PHY that theoretically supports
-USB3 SuperSpeed, but all known devices using it only have USB2 and the
-vendor driver has USB3 function stubbed out, so we'll only support USB2.
+The MaxLinear (formerly Intel) Lightning Mountain SoCs, such as the
+URX641, are network processors built around Atom Airmont cores. They
+have no ACPI and no BIOS or UEFI: a U-Boot based boot loader passes a
+device tree to the kernel. Drivers for several of their peripherals
+have been in the tree for years (clk-lgm, reset-intel-gw, the Lantiq
+ASC UART, pinctrl-equilibrium, ...), while the tree has no device tree
+for any board using them.
 
-Apart from this mysterious USB3 capability, it's the closest to Exynos850
-out of those supported. Unlike other SoCs though, this one doesn't set
-the reference clock by default, so we have to set it manually.
-For this, create a set_ref_clk_rate property in drvdata that can be set
-to a predefined value to set the clockrate to.
+This series adds what is needed to boot the MxL25641-HDK-6 reference
+board (URX641, two cores) into a shell on the serial console:
 
-Co-developed-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Signed-off-by: David Virag <virag.david003@gmail.com>
-Tested-by: Umer Uddin <umer.uddin@mentallysanemainliners.org>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-Changes in v2:
- - Use unsigned long for set_ref_clk_rate
- - (from Umer Uddin:) Error-check clk_set_rate, and fail if returns an
-   error.
- - Add Umer Uddin's Co-developed-by: tag for his improvement.
+ - the "intel,lgm-asc" compatible, matched by the ASC driver, is
+   documented
+ - the HPET binding is converted to DT schema, so that the new device
+   tree passes dtbs_check without warnings
+ - SoC-specific compatibles for the HPET, the I/O APIC and the local
+   APIC, with the CE4100 ones as fallback
+ - root node compatibles, a platform Kconfig option and the device
+   trees themselves, in arch/x86/boot/dts
 
-Changes in v3:
- - Add Tested-by and Acked-by tags
+The clock controller only probes with a node which follows its binding
+once "clk: mxl: Look up the CGU regmap by device node" [1] is applied,
+which is in clk-next and in linux-next since next-20261208. The series
+builds and passes all checks without it.
 
-Changes in v4:
- - Rebase on, and fix compatibility with current linux-phy next tree,
-   and fix typo in commit message as suggested by Paul Menzel
- - Add Tested-by tag
----
- drivers/phy/samsung/phy-exynos5-usbdrd.c    | 27 +++++++++++++++++++++++++++
- include/linux/soc/samsung/exynos-regs-pmu.h |  3 +++
- 2 files changed, 30 insertions(+)
+The x86 device tree code already sets up the local APIC, the I/O APIC,
+the HPET and the secondary CPU from this device tree, and it finds them
+by their CE4100 fallback compatibles, so no change is needed there.
 
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 8718e8f01e46..1b6c3e4cac0e 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -484,6 +484,7 @@ struct exynos5_usbdrd_phy_drvdata {
- 	int n_clks;
- 	const char * const *core_clk_names;
- 	int n_core_clks;
-+	unsigned long set_ref_clk_rate;
- 	const char * const *regulator_names;
- 	int n_regulators;
- 	u32 pmu_offset_usbdrd0_phy;
-@@ -1848,6 +1849,15 @@ static int exynos5_usbdrd_phy_clk_handle(struct exynos5_usbdrd_phy *phy_drd)
- 			return dev_err_probe(phy_drd->dev, -ENODEV,
- 					     "failed to find phy reference clock\n");
- 
-+		/* Some SoCs (e.g. Exynos7885) leave the reference clock unset */
-+		if (phy_drd->drv_data->set_ref_clk_rate) {
-+			ret = clk_set_rate(ref_clk,
-+					   phy_drd->drv_data->set_ref_clk_rate);
-+			if (ret)
-+				return dev_err_probe(phy_drd->dev, ret,
-+						     "failed to set ref clock rate\n");
-+		}
-+
- 		ref_rate = clk_get_rate(ref_clk);
- 		ret = exynos5_rate_to_clk(ref_rate, &phy_drd->extrefclk);
- 		if (ret)
-@@ -2142,6 +2152,20 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
- };
- 
-+static const struct exynos5_usbdrd_phy_drvdata exynos7885_usbdrd_phy = {
-+	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-+	.phy_ops                = &exynos850_usbdrd_phy_ops,
-+	.pmu_offset_usbdrd0_phy = EXYNOS7885_PHY_CTRL_USB20,
-+	.clk_names		= exynos5_clk_names,
-+	.n_clks			= ARRAY_SIZE(exynos5_clk_names),
-+	.core_clk_names		= exynos5_core_clk_names,
-+	.n_core_clks		= ARRAY_SIZE(exynos5_core_clk_names),
-+	.regulator_names	= exynos5_regulator_names,
-+	.n_regulators		= ARRAY_SIZE(exynos5_regulator_names),
-+	.set_ref_clk_rate       = 50 * MHZ,
-+};
-+
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
- 	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
-@@ -2985,6 +3009,9 @@ static const struct of_device_id exynos5_usbdrd_phy_of_match[] = {
- 	}, {
- 		.compatible = "samsung,exynos7870-usbdrd-phy",
- 		.data = &exynos7870_usbdrd_phy
-+	}, {
-+		.compatible = "samsung,exynos7885-usbdrd-phy",
-+		.data = &exynos7885_usbdrd_phy
- 	}, {
- 		.compatible = "samsung,exynos850-usbdrd-phy",
- 		.data = &exynos850_usbdrd_phy
-diff --git a/include/linux/soc/samsung/exynos-regs-pmu.h b/include/linux/soc/samsung/exynos-regs-pmu.h
-index db8a7ca81080..73d9c509dae6 100644
---- a/include/linux/soc/samsung/exynos-regs-pmu.h
-+++ b/include/linux/soc/samsung/exynos-regs-pmu.h
-@@ -665,6 +665,9 @@
- /* For Exynos990 */
- #define EXYNOS990_PHY_CTRL_USB20				(0x72C)
- 
-+/* For Exynos7885 */
-+#define EXYNOS7885_PHY_CTRL_USB20				(0x674)
-+
- /* For Exynos7870 */
- #define EXYNOS7870_MIPI_PHY_CONTROL0				(0x070c)
- #define EXYNOS7870_MIPI_PHY_CONTROL1				(0x0714)
+As Krzysztof suggested, I would like the series to be merged through
+the SoC tree, as Documentation/process/maintainer-soc.rst describes
+for a new platform, and it is based on soc/for-next. Dave, Thomas,
+Ingo, Borislav: an Acked-by for the Kconfig patch would allow that.
 
+The device trees are in arch/x86/boot/dts, where the dtbs, dtbs_check
+and dtbs_install targets find them, which Krzysztof named as the
+preferred place. arch/x86/platform/ce4100/falconfalls.dts stays where
+it is: nothing builds it today, most of its bindings are still in text
+form, so moving it would only add dtbs_check warnings for a board I
+cannot test. Arnd has raised whether the CE4100 platform should stay
+at all; Andy would keep it for a while, as removing it later is easy,
+and its only maintenance cost is a quirk callback in the 8250 driver.
+
+Sebastian, the converted HPET schema names you as its maintainer, as
+you added the device tree support of x86 and the CE4100 device tree,
+and I have no CE4100 hardware. Please say if you would rather not be
+listed there.
+
+Booting: the vendor U-Boot (2022.01-MXL) starts a bzImage with the
+standard boot protocol and passes the device tree as SETUP_DTB:
+
+  tftpboot 0x8000000 mxl25641-hdk-6.dtb
+  tftpboot 0x8200000 bzImage
+  setenv fdtaddr 0x8000000
+  setenv bootargs mem=4G
+  zboot 0x8200000
+
+mem=4G is required with this boot loader, its e820 map reports RAM
+from 4 GiB to 17 GiB which the board does not have. The console is
+taken from stdout-path.
+
+Tested on a MxL25641-HDK-6 with v3 on top of soc/for-next plus "clk:
+mxl: Look up the CGU regmap by device node" from clk-next: boots with
+the procedure above into a busybox shell from an initramfs with both
+CPUs online, serial console input and output work, reboot resets the
+board through the RCU restart handler. The local APIC, the I/O APIC and
+the HPET are set up from their nodes, with the local APIC deadline
+timer as clockevent device. With TSC and with HPET as clocksource, the
+board's CLOCK_MONOTONIC stayed within 1 ppm of an NTP disciplined host
+over 15 minutes each, measured over the serial console, and a sleep of
+60 s lasted 60 s. The CGU reports its 40 MHz reference and the 2496 MHz
+PLL that matches the TSC frequency.
+
+Checks run on v3: dt_binding_check and dtbs_check with W=12 and
+DT_CHECKER_FLAGS=-m, dt-check-style --mode=stricter, yamllint -s with
+the bindings' .yamllint, dtc with all checks as errors, and
+checkpatch.pl --strict --codespell, without findings in what the series
+adds. dt-check-style reports unused labels in the examples the two APIC
+schemas already have, which v3 leaves as they are.
+
+Dave, Andy: the Kconfig help now names the SoCs, the devices and
+distributions they are used in, and says that no other x86 machine
+needs the option. It dates their commercial introduction to 2022, when
+MaxLinear announced the URX850, URX851 and URX641 (MxL25641) as
+available [2]. The design is older: Intel posted the first drivers for
+it in 2019, before MaxLinear took over Intel's Home Gateway Platform
+Division in 2020 [3].
+
+Conor: the HPET, I/O APIC and local APIC nodes now carry
+intel,lgm-hpet, intel,lgm-ioapic and intel,lgm-lapic, documented by two
+new patches, with the CE4100 compatibles as fallback.
+
+Known limitations, to be addressed separately:
+ - a panic or emergency restart hangs, as
+   native_machine_emergency_restart() never reaches the restart
+   handler of the reset controller
+ - the kernel probes for a CMOS RTC which the SoC does not have, which
+   costs about a second during boot; Andy pointed out that Intel MID
+   has the same issue, and a common solution for both is the plan
+
+Tool use: An LLM coding assistant (Claude Code) was used to find out
+which of our downstream changes mainline still needs for a console boot,
+by booting unmodified linux-next on the board and analysing the
+failures, and it drafted the patches and changelogs of this series.
+I personally review every line of code before submission, and test
+manually on the hardware, then add my SoB. LLM is producing drafts
+queued for human review and submission.
+
+Changes since v2:
+ - Acked-by from Conor on the ASC binding, the HPET conversion and the
+   root node binding
+ - new patches with SoC-specific compatibles for the HPET and for the
+   I/O APIC and local APIC, falling back to the CE4100 ones, used by
+   the device tree (Conor Dooley)
+ - Kconfig help: the SoC product names, their year of introduction, the
+   devices and distributions using them, and that no other x86 machine
+   needs the option (Dave Hansen)
+ - rebased onto current soc/for-next
+
+Changes since v1:
+ - patch 1 (clk: mxl: Look up the CGU regmap by device node) sent
+   separately to the clk maintainers [1]
+ - clocks and clock-names before interrupts in the ASC binding example
+   and in the ASC node, following dts-coding-style.rst (found by
+   Sashiko AI review)
+ - HPET schema: Sebastian Andrzej Siewior as maintainer, and the schema
+   listed in the HPET: x86 entry of MAINTAINERS
+ - rebased onto soc/for-next
+
+v2: https://lore.kernel.org/all/cover.1796654085.git.daniel@makrotopia.org/
+v1: https://lore.kernel.org/all/cover.1796234065.git.daniel@makrotopia.org/
+[1] https://lore.kernel.org/all/5f5e0a86b98ba0100f44e61fc9c950e1578ff6f8.1796650756.git.daniel@makrotopia.org/
+[2] https://www.cnx-software.com/2022/09/09/maxlinear-anywan-urx850-urx851-mxl25641-intel-atom-socs-target-broadband-routers-and-gateways/
+[3] https://www.phoronix.com/news/Lightning-Mountain-Code-2021
+
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+Daniel Golle (7):
+  dt-bindings: serial: lantiq,asc: Add Lightning Mountain
+  dt-bindings: timer: Convert intel,ce4100-hpet to DT schema
+  dt-bindings: timer: intel,ce4100-hpet: Add LGM compatible
+  dt-bindings: interrupt-controller: Add LGM APIC compatibles
+  dt-bindings: x86: Document MaxLinear Lightning Mountain
+  x86/platform: Add MaxLinear Lightning Mountain SoC option
+  x86/dts: Add MaxLinear MxL25641-HDK-6 board
+
+ .../intel,ce4100-ioapic.yaml                  |  6 +-
+ .../intel,ce4100-lapic.yaml                   |  6 +-
+ .../bindings/serial/lantiq,asc.yaml           | 46 ++++++++--
+ .../bindings/timer/intel,ce4100-hpet.yaml     | 41 +++++++++
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++
+ .../devicetree/bindings/x86/timer.txt         |  6 --
+ MAINTAINERS                                   |  7 ++
+ arch/x86/Kconfig                              | 22 +++++
+ arch/x86/boot/dts/Makefile                    |  2 +
+ arch/x86/boot/dts/maxlinear/Makefile          |  2 +
+ .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
+ .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
+ arch/x86/boot/dts/maxlinear/urx641.dtsi       | 13 +++
+ 13 files changed, 277 insertions(+), 16 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
+ delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+ create mode 100644 arch/x86/boot/dts/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
+ create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
+ create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
+ create mode 100644 arch/x86/boot/dts/maxlinear/urx641.dtsi
+
+
+base-commit: 626ed05adee16f2fe21787e602add4e2ba0c07d1
 -- 
 2.56.1
-
