@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797469181;
-	b=x6xaptryAOAfPgNIpIUs1WE6OENSsu55Os+ymheuvytVC1UgmflFRqzkLETrpk3OdjGq
-	 ARa9jF9vkVIbqbDWWoq0PnqmEoYF2JVMl9LUajIjWVI3TyIjmLX0hEOqy2PIesZyBnOx/
-	 EFwevyjQkYybRqgKMsMGlx6L/gHHYRssp5G+tVqhwwuyqnscudkGmlQcqgLjb2MhUgOhv
-	 YDZctShEeysrme0PMlfsjVrdz+jK+2K3MDp2HykLDPlEYvxefG3kcdqPMQYOB6DLLh91m
-	 58u+cuWDsrXO/VJf7DE/OnoOtJ19ji1tPrybHA95mQK/Bdcq+4pCqHmUlYQIaMHTcNA==
+	t=1797469304;
+	b=BUPEmvTguGUWiLHHUUpVBC+naQTQHpgslrMfgREZb08VzO9CsFGGYWIE7FtPC2bt3pxN
+	 clZgWvifNlIMU0nWqHgzx7sDBWcbn+V9cKqy3al3HFmegX+kcs2az6zKXEvlkxGiMad3S
+	 3aUUwfQURAZ5iiLd4PVHPu/zm43U42iKyZqFAtw+NohUbEE16mdpaia+3m6pO0a8tDfv/
+	 P41aF49Z9SR4+kDjeyAnhj5DPVZNP7Md688wbvkFzGYylamGBPXQVcJYxFbnjofWkYIlr
+	 9fmofTXk2VufRQeG0YmVbLu3k/GFyHNJJbkyOrq1wsquqoFf1XmbhuH4kDqjvop16zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797469181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469304;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XHgnKDuFf4iraGpmRKTrgwS5clreIXkhrbhs0L0hr6c=;
-	b=h0sbIzc5G8ppOZSSk7/Kt6sJJgpcM/HkQloD9NOlfBmFApnIERB5blwJzzY3eBRVWwlV
-	 EyRdQ9n3qqYhKgmWYCTdrbSN6iC5nKohhJb2tKsLJedDYVrXmlhFRWmUV0mG5gB0t1lgD
-	 YQOShzOypVSTJ7Ur1B+rcirgKww1TT/ABjxaXiZrcx1HhNEJCdVURrEmJQqsIi2Gnmno2
-	 qlZIez/kKcma3u+BjXy9bPORhNYRIjMof5jde4d3UE3KokfYjVNrnOWuH0my7k0No+4fT
-	 FD9a9Y0tLfTcVUXN0uBXGK4bmDtI5xIrpQf7yzfEDnL8nf8h7j7EkBDkjiVMHJoqGyw==
+	bh=e7kOvhJyVVooQF2cGQExo1CJpZ4iE88LOI9JuXnzOgw=;
+	b=2etvg3gRTedaBQU3yJ0K0UMyLxzfuQ5idVqQyoLUq0V6QosoyLRoxs2vuWx80h3+2kSA
+	 TVhNcmH2i6/1Qu2VK0IAeI8ghVlCttcFPI8D0SwUJyw8OxGxsrT6akDielyQsEIxSeoC5
+	 v2krNIkX0HuNaPxBXQto3KnZcmL223cfNfiYmGyVHu8fWC0JlhifZPITRGmsNy/6p4b4F
+	 YH5hBksLhlQEyzTTXDJWmXEqBzePkU9tQDf88bEaGBrn4erdpL9hC9JAHLWxU/sQ8jViH
+	 Htkibqb/vGAnDXA83e5n0qF0WYlb5om734mPcL7GWRZlixNmgLPoTZ9hISBN5c9pIrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/3Y4E8A";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Tn50xO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5CD606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F86C606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/3Y4E8A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F7161F00936;
-	Thu, 17 Dec 2026 00:59:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O+Tn50xO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFA21F00936;
+	Thu, 17 Dec 2026 01:01:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797469180;
-	bh=XHgnKDuFf4iraGpmRKTrgwS5clreIXkhrbhs0L0hr6c=;
+	s=k20260515; t=1797469304;
+	bh=e7kOvhJyVVooQF2cGQExo1CJpZ4iE88LOI9JuXnzOgw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B/3Y4E8Ab3vB2vtp4Gq97U69TX2jJfxQcVDNetXcl/wLGziEV3svuvr2Lw8m7/wsE
-	 aJmNRsJG+9olsmj7wkZvJmstU3bPO8OvLGk4KlywiYGeIe1lA6wO7v4VtPobrgvNx8
-	 gDw/9tX3oDGBdY1zDKYqkNZ837uwg9g6ctupOrreueW8pgtI1WA4cpBBIJif8jR3Cl
-	 LWo23doyyaSngjI5hGu3Eb5bBymdtGvGx4PD3vvsu9YhHsULU2Rsf11fsIHHdUCm0P
-	 9FAWGTtJ5pWgfCeqDa0PerbrVYeeSjsdzGbBpsq8Nz6/3LmdkHje5IhJwi/HOPQgFE
-	 h0pEbPX0o8lUw==
-Message-ID: <sashiko-outbox-274295@kernel.org>
+	b=O+Tn50xOtbRjd3dt/55wPt/i+rYAnW0davc6KWiiA5lGPpu9iZ5VQ1Fqj9OPgznK/
+	 M7tbpSJDv1qlM9ACWUH7iTt0K5Pd+9nm5nKsicQ1IuuUelWPtsZcn7xil5Bkajmu/W
+	 QwZbT+cl8LfMGWI4cPfhsrOBFpXZY88bB81c1pnz0kldvXK7jRblUDiJ5DreDOVXtr
+	 +1pnssKGNCSEUWwxaedT48c+2JRU9CSkx0o0Cr+0TRjCmgL+QJb4NrhBlvoO94Uzwv
+	 ZV1lvYK7lF2Nt+GVNMTEX3T6duRh1bq5HEkRq1pX42l6FivvkSqIUcE1jD67ashMmd
+	 GqtbkaQ7eZA8g==
+Message-ID: <sashiko-outbox-274298@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/13] accel: rocket: Keep GEM buffer pages below 4
- GiB on 32-bit NPU SoCs
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217001735.3242899-12-midgy971@gmail.com>
+In-Reply-To: <20261217001735.3242899-14-midgy971@gmail.com>
 References: <20261216095343.2504526-1-midgy971@gmail.com>
  <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-12-midgy971@gmail.com>
+ <20261217001735.3242899-14-midgy971@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -62,242 +62,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 00:59:40 +0000
+Date: Thu, 17 Dec 2026 01:01:43 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] accel/rocket: UAF from refcount-bypassing free in
-  rocket_ioctl_create_bo()
-- [Medium] accel/rocket: unconditional -ENOMEM on <=3D4 GiB systems
-  without DMA zones
-- [Medium] accel/rocket: devm_mutex_init() destroys
-  reset_lock/sched_lock on unbind
-- [Medium] accel/rocket: partial core unbind in rocket_remove() breaks
-  num_cores loops
-- [Medium] accel/rocket: rocket_probe() publishes num_cores before core
-  lock init
-- [Medium] accel/rocket: rocket_postclose() detaches VM without
-  rdev->reset_lock
-- [Medium] accel/rocket: missing reset_lock in rocket_ioctl_create_bo()
-  err_unmap
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iommu/rockchip: iommu_data_ops_v2_rk3568 function-pointer table
+  is non-const
 --
 
-commit 89c5b18229d5c3a4d02b79c1030c2d94f6bd9f9c
+commit 151a7c08446ac8e89cfadd26621d9c6953688262
 Author: Midgy BALON <midgy971@gmail.com>
 
-accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
 
-This commit constrains GEM shmem allocations to low memory on 32-bit NPU
-SoCs and switches rdev->cores from devm to drmm allocation so it stays
-valid while any DRM fd is open.
+This commit adds an RK3568-specific rk_iommu_ops table that restricts page
+table allocations to GFP_DMA32 and sets a 32-bit DMA mask, while matching
+RK3576 and RK3588 explicitly to keep them on the generic v2 ops.
 
-> Read dma_bits from the soc_data cached in the DRM device rather than
-> through the cores array.  The cores array is now drmm-allocated, so it
-> stays valid for as long as the DRM device (i.e. while any fd is open),
-> which also makes the reset-pending check in create_bo and the
-> postclose detach loop safe against unbind.
-
-[Severity: Medium]
-Does partial core unbind still break the rdev->num_cores loops in
-rocket_ioctl_create_bo() and rocket_postclose()?
-
-rocket_remove() tears down rdev->cores[core] and decrements
-rdev->num_cores without holding any lock or compacting rdev->cores[].
-On a multi-core SoC such as RK3588, unbinding core 0 leaves
-rdev->num_cores at 2 while cores[0] is torn down and cores[2] is still
-active.
-
-Both 0..rdev->num_cores loops then race with the unlocked decrement,
-inspect torn-down cores[0], and skip live cores[2].  That lets
-rocket_ioctl_create_bo() map into the IOMMU during a reset on cores[2]
-and leaves rocket_postclose() failing to detach the closing fd's VM from
-cores[2].
-
-[Severity: Medium]
-Can rocket_postclose() detach a VM while rocket_core_reset() is asserting
-the AHB/AXI reset lines?
-
-rocket_reset() clears core->in_flight_job before acquiring
-rdev->reset_lock and calling rocket_core_reset(), and only takes
-core->vm_lock afterwards to detach the VM (rocket_core_fini() likewise
-calls rocket_core_reset() under rdev->reset_lock alone):
-
-CPU0                              CPU1
-rocket_reset()
-  core->in_flight_job =3D NULL
-  lock(&rdev->reset_lock)
-  rocket_core_reset(core)
-                                  rocket_postclose()
-                                    lock(&core->vm_lock)
-                                    lock(&core->job_lock)
-                                    /* in_flight_job =3D=3D NULL */
-                                    rocket_core_detach_vm(core)
-                                      iommu_detach_group(...)  <-- races
-
-Issuing iommu_detach_group() MMIO while the reset lines are asserted can
-lose IOMMU writes or wedge the core.  Taking rdev->reset_lock outside
-core->vm_lock in rocket_postclose() would serialize the detach against
-core resets.
-
-> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
-rocket_device.c
-> index 82e796ea398f2..1c7beef4332b5 100644
-> --- a/drivers/accel/rocket/rocket_device.c
-> +++ b/drivers/accel/rocket/rocket_device.c
-
-[ ... ]
-
-> @@ -28,7 +29,7 @@ struct rocket_device *rocket_device_init(struct platfor=
-m_device *pdev,
->  	rdev->soc_data =3D soc_data;
->  	rdev->max_cores =3D soc_data->num_cores;
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iomm=
+u.c
+> index 45d78fca6758a..24d240b738922 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1390,13 +1390,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 =3D {
+>  	.gfp_flags =3D 0,
+>  };
 > =20
-> -	rdev->cores =3D devm_kzalloc_objs(dev, *rdev->cores, soc_data->num_core=
-s);
-> +	rdev->cores =3D drmm_kzalloc(ddev, array_size(soc_data->num_cores, size=
-of(*rdev->cores)), GFP_KERNEL);
->  	if (!rdev->cores)
->  		return ERR_PTR(-ENOMEM);
+> +/*
+> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
+> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
+> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+> + */
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 =3D {
+> +	.pt_address =3D &rk_dte_pt_address_v2,
+> +	.mk_dtentries =3D &rk_mk_dte_v2,
+> +	.mk_ptentries =3D &rk_mk_pte_v2,
+> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
+> +	.gfp_flags =3D GFP_DMA32,
+> +};
 
-[Severity: Medium]
-Should rdev->sched_lock and rdev->reset_lock also move from
-devm_mutex_init() to drmm_mutex_init()?
-
-When the last core is unbound while an accel fd is still open,
-rocket_remove() calls devres_release_group(), which runs mutex_destroy()
-on both locks even though rdev and rdev->cores stay alive until final
-drm_dev_put().  rocket_device_fini() also calls drm_dev_unregister()
-rather than drm_dev_unplug(), so ioctls keep entering
-rocket_ioctl_create_bo().
-
-Any subsequent rocket_gem_bo_free() on fd close or
-rocket_ioctl_create_bo() then locks a destroyed mutex, triggering
-DEBUG_LOCKS_WARN_ON splats under CONFIG_DEBUG_MUTEXES.  Using
-drmm_mutex_init() and pairing teardown with drm_dev_unplug() and
-drm_dev_enter() would keep the locks valid for the DRM device lifetime.
-
-[Severity: Medium]
-Can rocket_postclose() lock an uninitialized core->vm_lock while a
-secondary core is probing?
-
-On RK3588, core 0 calls drm_dev_register() before cores 1 and 2 probe,
-and rocket_probe() increments rdev->num_cores before rocket_core_init()
-initializes the new core's locks and scheduler:
-
-CPU0                          CPU1
-rocket_probe()
-  rdev->num_cores++
-                              rocket_postclose()
-                                for (i =3D 0; i < rdev->num_cores; i++)
-                                  lock(&core->vm_lock)  <-- uninitialized
-  rocket_core_init()
-    rocket_job_init()
-      mutex_init(&core->vm_lock)
-
-Because rdev->cores is zero-allocated by drmm_kzalloc(), CPU1 sees a
-zeroed struct mutex (and rocket_job_open() can similarly observe an
-uninitialized core->sched), triggering lockdep or wait_list corruption.
-
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 5443e4c167058..edd3c83baec11 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
-
-[ ... ]
-
-> @@ -78,6 +80,36 @@ int rocket_ioctl_create_bo(struct drm_device *dev, voi=
-d *data, struct drm_file *
->  	if (IS_ERR(shmem_obj))
->  		return PTR_ERR(shmem_obj);
-> =20
-> +	/*
-> +	 * On SoCs whose NPU AXI master is 32-bit (dma_bits <=3D 32), the
-> +	 * physical pages backing a GEM buffer must stay below 4 GiB:
-> +	 * the NPU fetches them through the IOMMU and truncates addresses
-> +	 * above 4 GiB.  Constrain the shmem allocation before the pages
-> +	 * are faulted in by drm_gem_shmem_get_pages_sgt() below.  Use the
-> +	 * soc_data cached in the DRM device (refcounted, alive while any
-> +	 * fd is open).  The cores array is drmm-allocated for the same reason,
-> +	 * so the reset-pending check below is also safe against unbind.
-
-[Severity: Medium]
-Does the err_unmap path in rocket_ioctl_create_bo() need to hold
-rdev->reset_lock around iommu_unmap()?
-
-Both the forward iommu_map_sgtable() call and rocket_gem_bo_free() hold
-rdev->reset_lock, but if drm_gem_handle_create() fails, err_unmap calls
-iommu_unmap() without it.  rk_iommu_unmap() -> rk_iommu_zap_iova() can
-then issue IOMMU TLB zap MMIO while rocket_reset() or rocket_core_fini()
-asserts the AHB/AXI reset lines.
-
-[ ... ]
-
-> +	if (to_rocket_device(dev)->soc_data->dma_bits <=3D 32) {
-> +		struct address_space *mapping =3D shmem_obj->base.filp->f_mapping;
-> +		gfp_t mask =3D mapping_gfp_mask(mapping);
-> +
-> +		if (IS_ENABLED(CONFIG_ZONE_DMA32))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A32;
-> +		else if (IS_ENABLED(CONFIG_ZONE_DMA))
-> +			mask =3D (mask & ~(__GFP_DMA | __GFP_DMA32 | __GFP_HIGHMEM)) | GFP_DM=
-A;
-> +		else {
-> +			drm_gem_shmem_object_free(&shmem_obj->base);
-> +			return -ENOMEM;
-> +		}
-
-[Severity: High]
-Can this direct drm_gem_shmem_object_free() call cause a use-after-free
-against a concurrent mmap()?
-
-drm_gem_shmem_create() -> __drm_gem_shmem_init() already publishes
-obj->vma_node in dev->vma_offset_manager before returning.  Because
-drm_gem_shmem_object_free() frees shmem_obj without going through
-obj->refcount, an unprivileged user racing mmap() against
-DRM_IOCTL_ROCKET_CREATE_BO can hold a live kref on freed memory:
-
-CPU0                          CPU1
-rocket_ioctl_create_bo()
-  drm_gem_shmem_create()
-    ...mmap_offset()
-                              drm_gem_mmap()
-                                drm_gem_object_lookup_at_offset()
-                                  kref_get_unless_zero(&obj->refcount)
-                                  drm_vma_offset_unlock_lookup(...)
-  drm_gem_shmem_object_free()
-    kfree(shmem_obj)
-                                  drm_vma_node_is_allowed(...)
-                                    read_lock(&node->vm_lock)
-                                      <-- use-after-free
-
-The existing err label in rocket_ioctl_create_bo() has the same
-refcount-bypassing drm_gem_shmem_object_free() call on all default
-configurations.  Checking low-memory zone availability before
-drm_gem_shmem_create() and releasing via drm_gem_object_put() on error
-paths (with rocket_gem_bo_free() tolerating partially initialized
-objects) avoids the use-after-free.
-
-> +
-> +		mapping_set_gfp_mask(mapping, mask);
-> +	}
-
-[Severity: Medium]
-Does checking only soc_data->dma_bits <=3D 32 break BO creation on 32-bit
-NPU boards with 4 GiB or less of RAM when DMA zones are disabled?
-
-Under CONFIG_EXPERT on arm64, both CONFIG_ZONE_DMA and CONFIG_ZONE_DMA32
-can be disabled.  On an RK3568 board whose entire RAM is already below
-4 GiB, ZONE_NORMAL satisfies the 32-bit DMA limit, yet this branch
-rejects every DRM_IOCTL_ROCKET_CREATE_BO call with -ENOMEM (and
-unnecessarily restricts allocations to ZONE_DMA when only
-CONFIG_ZONE_DMA is enabled).
-
-Gating this restriction on dma_addressing_limited(dev->dev) (as etnaviv
-does) would skip it whenever all system RAM already fits within the
-device's DMA mask.
+[Severity: Low]
+Can iommu_data_ops_v2_rk3568 be declared static const?  Every pointer to
+struct rk_iommu_ops in this driver is already const, and leaving this
+function-pointer table non-const places it in writable .data instead of
+read-only .rodata.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217001735.3242=
-899-1-midgy971@gmail.com?part=3D11
+899-1-midgy971@gmail.com?part=3D13
