@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533417;
-	b=bvJBOxs4Pw7c4fx6TszwYfq99Ft2UdgqaiQrJJPjhRTOx2mIUay5yt+4UkxTcdyI0qsl
-	 MduOJsp+/vIgo622ftojOjQ2+lHCo4mXPQxyjI3mJ1X3j1OnyV6u4Aaw6cFYTSTHzArpB
-	 fJk4FJ+dTLadPRam7iaizOWXEzSv316ohKQcV+ykSj1Dn3qFVTpLi105O/pmTcBY7v6aq
-	 eR4/nLj1/qeMsrr86+OKm3QnZu0TOehouGlzsY92efaAGMuUFm+fVy5XLwqEPO2tfWkov
-	 jGsZzCwI15usiL5EwMFmRq6L4wpYCip9d694bYlHAxJZ8ecEl6DDnq/h4EAXQFJvnVg==
+	t=1797533422;
+	b=mZTYKa+t0D+u67TpV29AsYfPxOZ3ZAF4tl56+HPn5TftoSnoMHA4DOSMd3nawZ67hYuT
+	 YS9aEdp2GmM8IZtx0CokT7iIoV9uPJKLd0FZxt7GPvXNOEpOPCurTqF/aMiBdOwEcR+ig
+	 6vBo0IdOHFVJFVungc4/ErwZvYqKVbQv7N3hCaYCABRHnwAAxu39pabD5f80b0dDtCutn
+	 +bJgpo7QpnP3X3+2U1B5fhciVesKHCdR0wCcp7kr0GZ8K2aF7+XQcfBGrKB++aDYLMNFC
+	 R6GY2bDDyRVL+UDTt/Uq/CoOES4Naq4yxS9dO10o//elxkJ4vpw/t+j8xdPJr4/OI8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533422;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=jxE0K8DmVwPD/PrHLCTu+3dzp1s4YiyhfQsiJM5L6Ic=;
-	b=5eiAgSrq0DABA9h9HLHqQri08KvQhRlYAnNfaWZzQJZNJwni6JeTW0asevp05P1wVquy
-	 45n9wIaa4qT/JTRNj5gIo9viS74PkSTn+yFQqa+u6b2Ecbs+DqQDBOYjVgc8btDhiE5OW
-	 6w7UE+0jL+Wtr8r0qRKPN7zZao+QVaCPEfeyySL4nthVBytHeylE7RqjxzPe0gxuCewaO
-	 SwtvahOuy+V+H+yaL+egPSTy2xE+WCsa4Trs6mBgbQMSnxPQ6J/VDyWaHkJV2XGSAGmGl
-	 awnMGY/xxX5RTVcjANqHnnbAZiUCldt+9z6kiz9J3nUWP315TVbvQBD6E7YY81ryzFA==
+	bh=QRlesiiKBMNJv+mIBKfQetwd3CRilhgJQ1COKLUvaws=;
+	b=evL2ES38tFGbY7S844cnEYkrJaidS1GpTPuvCWUipQ9Jvw80SLJ2Zx3VdD1+euzxJjnY
+	 RzhgxtMWfCEIBl8RAUn4Xv5g/qilqHGJhG0JhfMBGF1/m0HevoRrrIepGYUX0hWNf/D4p
+	 v6wDaPETVlN3wBRVyVOP6S/GvW34+NHQH66fUW+RS/q/o0kdqplIuGT/q1VYkY4BbsCrs
+	 XRU3JUNsPWfdYfbWqCdfjXklsUrw4J5/PoY0LIez/E70qIfSVjmGIahIqrIN9S6bztLkt
+	 qPvlPTMVDM0nLvoSm5BuyKrHBhn1oFZYCj90VC+Bo1dvwEPpWN+9FlEP/QiRvM8dtyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bWgEBgCE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CpbzgjSp;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FlNPvVAl;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="G1MU/kpU";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7DB60A5BCA
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB7DB60A5BCA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0813F60A2610
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0813F60A2610
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bWgEBgCE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CpbzgjSp
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8mR82714215
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:16 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FlNPvVAl;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G1MU/kpU
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8VQO891138
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=jxE0K8DmVwP
-	D/PrHLCTu+3dzp1s4YiyhfQsiJM5L6Ic=; b=bWgEBgCEpyEVYxSKZfyu4VpSuV/
-	pSjhgu65GpFgDPf9XpaLrWpvS9mBEXJ2xdf9PSMsO8qC0AKgmx0TyPOz51Dbu2tz
-	thyBtqelkT+yzvEiJ+FN3kd4CEXGxGKrTQNCm43pL8whTDNTQ3XdHG6VvZYh31zA
-	Rpa+kjOsX8Y0VIK67YJtrtwDHRNjsGN2yGGEJVVx20mN1sZ/3inCMtZ83Wh0cBzL
-	5xu2cfPHHZQBPFS3S5Jol1Vb1G0U0qd87n55jHGnZ6qcF5GZdS294shRef9Ab8eP
-	CiqL7WAfcsDz6zn6jnIhUu7AhfajLsAVFOKaeZGCFHLXBtTmJJtnpcusu7Q==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxu6nh-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=QRlesiiKBMN
+	Jv+mIBKfQetwd3CRilhgJQ1COKLUvaws=; b=FlNPvVAlnVsZos1w/iwKaSpMCiy
+	0RHCaVqljVvpLGqI/LP84IPgsm9T+6XWnCYvd3x+k/T9tsGHyZESo6GvZJEDtOwx
+	BZSDBOMyvaVWKWXSxNztuxQiO2kULzei7UYRxMvifiz3wP82W+FIG8E5CDUkzny9
+	bFE6ATfVOy+XXpzX1W1rP7qhStgj0jdaGIFK0klRsCqlCMhVg48I+tdLAUscW9dr
+	AxzDLK5Oqi9BNtwvl5kgzCH4Tc8C+Kk2R9whIx09heNaP+QKTF5mObb76Us+SnIR
+	IEMq1tYjwG7fz7SUgohXmDk/Ne+95aJxswSGCmZaVCZ3B4wsZzXp6VNG7sQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jme8s20ue-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:15 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f51aeea895so14350595ad.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:50:15 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:50:21 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f040c6e0ceso12173725ad.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:50:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533415; x=1798138215; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533420; x=1798138220; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jxE0K8DmVwPD/PrHLCTu+3dzp1s4YiyhfQsiJM5L6Ic=;
-        b=CpbzgjSpz/InJK4HfJ92PWmCI+ktnnQ/GKrnGc2oedpkemKmgO4VSlssptjvuiKHR3
-         3/qjdUSJTFLyo5cgB/TTUG363DEyqjVdV171AqFQ7SKXgX1QxleN1SKYA8oNyYNQ5Sku
-         2d+dZ5TbXsWkpYV/0zYRWhteKbZASVJxg9Q7StB+hCY3XwW5F1eT323EsA0X3CwZdZiZ
-         1SQhV1Ft/YoAzP3c0MI9MZ3M0TE4ACHprVH48UYacIkqsQrUHW9jJSNHcpnmbVV3/0nP
-         JRPt5nMIId3d2LOiX+oF9swoRMiajswoL/vIVzLpEJcO5IxHu+E5T2T2rr2Dy0lRjFHm
-         H9/A==
+        bh=QRlesiiKBMNJv+mIBKfQetwd3CRilhgJQ1COKLUvaws=;
+        b=G1MU/kpUExt93ynEH32eNTrB3Pg+ldOqGnJApB9xHNNUZ/UzuYw7ok2K6doHTsHmEN
+         gKyG5NnoXwpxszthJx3qxa9kWtWgE7oyDBCPCFuugRI3DA/7LGXMHVYfK8wYvPL008Ji
+         z0xQWarQ2wteutqwAiHEPMTfPbbJkQWSIvVtvgrcI+17zmMN39pH96PCUA4OYs8BnP5E
+         Jb0XZzf1kOxfKBHM1DkRkbPLgoQl6Bw90BwnQbniqtsyIgZHQNm8w7fsFI/Om02MDsRI
+         k7RDteCTcb4GWvBtiGHrvMhfUHj2q5YAPbRTLvGR8BIbfQOLgIGjEFSy186dSFxRbmHl
+         JGuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533415; x=1798138215;
+        d=1e100.net; s=20260707; t=1797533420; x=1798138220;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jxE0K8DmVwPD/PrHLCTu+3dzp1s4YiyhfQsiJM5L6Ic=;
-        b=0n4KmrRi7u62KLVUZhe+Sb+wqWnw6esqey8Lnb9xhz/SY0HYZJkuhVQqTb4AbZSk2q
-         bxjryXPWlFsgqs2qkRTtO/lsQYGRDZ1TClS1RiagnGAfw2qtjqUwteJHLrVBBr6P91kZ
-         /ZfLCizM/vtR7LLzlnJy7GlcYenXgEcrIikTuPaclp3N1HgWoXRulIvYeV+BVCzt5VU1
-         eZd32UlGs0JyKYAVQplThV1X8Ok8xS4eNJNNXgnDvDY5ClvbQSkpdERGcgI2kVfrveNF
-         g7dKFWp3r+iuisqVBeHohSMB7Qbpl4sRVLTyGPDt9pdxYExViWQ2ct5BMr2RwGMboTxI
-         HTsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEYKcbIS5XNHD51nQb+dBqfpUodZvhEMIZo/oTpk9r0kWn/k+uIl8rK3DNSu2ivSU+189qqmQnK5InZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4UdLDhFUjQjegsSQ/PTiS4bqvN5WWjDAlSi8iDlieaM011dQR
-	+SldAFmqA6UTv6LPNb4H8qEEt5kVxqfNIhYdE7rWPhaiBTs+EQztC36DAgr22Ngyhfi30O0S6qF
-	9a/QZXmO6Wew9WEJeD/ZKdMbQDog04aTBv6xu0S38jzf+1A4thIa2PZ9cFAmfnwOB
-X-Gm-Gg: AZFdTZdn89opwX5PA/YsuLNDs4Unt34QYSCV+03/MuBm4oq2ZSLvQC+z2BTWVroaJo5
-	31j+aZ+jSgxoaIo/mebNd2EbTqwriKaRv5mDwxABzQTcEEbQvjuVzodHgTFWNVujpxl/eDpFAKW
-	MlsyLGC1hKNRpnTDhy4A/VmPx/LasF2rkUXf6nCGz776C3uGcyBNXrGNZQc68emfTze2bYQ+lvs
-	CYqZwlVtn1k2vdjOoq0IMiP3XfV2iRopHg+4xIb6puPYts1TVTE1ICpDllvf06gzNTxY0QUsC1m
-	cdS8HY1Sz0v3q+xUhbZMwTgGMGhkirf83lwqrarHERVhtFyi62+ew2jB9+eqgBQmN6dDeHt2th4
-	HPrOSCQRlsFvCz/r00psqSKb7zJjN66JnvDs3QH5lTmPIz19jd7ds2RUmErldN35BLeMWAkJb31
-	UpDiVU66zt0n3E
-X-Received: by 2002:a17:903:3245:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f548b6ea15mr26979875ad.17.1797533414196;
-        Thu, 17 Dec 2026 10:50:14 -0800 (PST)
-X-Received: by 2002:a17:903:3245:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f548b6ea15mr26979495ad.17.1797533413379;
-        Thu, 17 Dec 2026 10:50:13 -0800 (PST)
+        bh=QRlesiiKBMNJv+mIBKfQetwd3CRilhgJQ1COKLUvaws=;
+        b=You5P5dVWSB86ZLMfKj9ZbwGGm+VY90eAKTlxYoHs6Jx/JqGAUeAEKLNEOV4K1VFNX
+         Dzmm/DhOzJ7GRMZnHgasjvyfzi5YCdE0tcHfhM6WqK5myZRHYSA7OA9vN7aRh4TU5qGr
+         mj9NMAjc50FyZ/i1n4/wL9np0QHCQAEZO5P1k/0uVkvs9WO17Qtfm5EYPQu0aUhj1ZXd
+         GCNVLdXr2AO0E970coaS3tl2AQuaFNTVvTpz4dE62+0K7uNNOMO3Hpwkq5JGXYKR8LoW
+         P+ejzzX/THgzOkvh90RFmq4FuryKZ9FTtaB+9MDOWmHcT7t64SK/YZAj4NpHkvHYibxL
+         bHCw==
+X-Forwarded-Encrypted: i=1; AL+hErEag5fAoDTRIp/CkyoAWi/hK37IYloXJ4wLvk+GGNj3O/JXxQWNrhejzY6RaZjFxv0ASQ5eP/B+thZ0@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKWONvRtKXJkWh8wtEdHD7sutkkWE7/5IDkvQPD/vpTrKu+R6D
+	bv7RWfvvlTxof6WDoEfqtEh6lO2AAJ9v5ankkZS4OvyrwJk1W8DEtw5NmpHLVvWzGvP+oNUyzux
+	mltyjhQnrITK8/EhKfA9I9njkpnuGF0EBY7IyBNBvN6g9UHp1QP7FMLJd6renQd6p
+X-Gm-Gg: AZFdTZc6SRpVxP/NS/39BOaVEqTFsB1tb5KmJgR2jUYm3wT455E4nu+dXlHT3OfsXBs
+	Wmo2YAJcaH0opZNfxnnmZ3RHd2LX8ZI8ztHJtpzbDtluc9J2pL/x0ojbZvbKc2fTVP6jSxXd7IN
+	i5axYgdUz/1yXzazLlCI/ZkVeVRrTmAN1fdbYymyyR681G8DQY21Q4VCDu5zC45qUzc06BJFy8B
+	I+JBAPAphp/v0UCQR89g3U6o8EyEbd7kfkfqZTc/cc6yhNeu96ggzCAEri+SWycMY13bsMqf37w
+	rFobdLm4PkGs5g+ed4e5PpmRc7ZVbd1AM+613Usv2ui7Mkai84r1RBTb3vwLKEY+QQcaz074BHp
+	8QRaH9Ok6bZ0HfpR17AijfPBLcKtbRIIOgfR3b6IhqggtLWoE778cqYqn5G2MiPPQjB/9aoqnoG
+	iFSNcGgjsOG4OR
+X-Received: by 2002:a17:902:cf05:b0:2ed:acb:aa95 with SMTP id d9443c01a7336-2f548b716b5mr22198515ad.32.1797533419945;
+        Thu, 17 Dec 2026 10:50:19 -0800 (PST)
+X-Received: by 2002:a17:902:cf05:b0:2ed:acb:aa95 with SMTP id d9443c01a7336-2f548b716b5mr22198165ad.32.1797533419372;
+        Thu, 17 Dec 2026 10:50:19 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.50.08
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.50.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:50:12 -0800 (PST)
+        Thu, 17 Dec 2026 10:50:19 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
@@ -108,9 +108,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 31/36] media: qcom: av1e: Add runtime PM and system sleep
-Date: Fri, 18 Dec 2026 00:16:19 +0530
-Message-ID: <20261217184700.2460913-32-dipayaan.roy@oss.qualcomm.com>
+Subject: [PATCH 32/36] media: qcom: av1e: Scale the clock and bandwidth with the load
+Date: Fri, 18 Dec 2026 00:16:20 +0530
+Message-ID: <20261217184700.2460913-33-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,976 +124,390 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b242ee7 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: 3tYGT8m61YJPTHS5DHSAn0cB_uT2OrXs
+X-Authority-Analysis: v=2.4 cv=abf0Dhot c=1 sm=1 tr=0 ts=6b242eed cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=hJEfYnx6OyETJKO_9-4A:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: -dpeHucpzlec8yG5q_LeZFyIve6q0AqZ
-X-Proofpoint-GUID: -dpeHucpzlec8yG5q_LeZFyIve6q0AqZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX4HyJFvRwUKTG
- r/jY0BwvoISwsFvyxIkTx3eE4Fxtldn4ePpMrLHi+l2UNv6RDuo9A9WR8jzcGlxopyFdRdsjGVd
- hR8+3/3RkRhwv52VKq4CEG9Y5jvqT6TZyP3IURl3SwZuThSa+hCKpCquf0ZbWos8t+n8xOKX+o4
- /T1fFy/1+Tw/YUURzXctEM5nIAfjlTlAkV689E8L0yn6JIt8AQjQKFBJ1k6s4fWxi1kLIuAVvHm
- oH3Mtw5zeau+jOCeLqS49IlRPLjhp+mOabsMqAGJaQLDS81XgzQ2N6ygqLGm1usVM2yVJynqMNL
- jicQiXT2X+PImTeW/pvbgJMeWIfkizHTWNiYEGqfZq01cu4Ua8y6Oo2MJBMYVyMg/gWsmsl8EdF
- phPleq7ZJQqZG0z/WrHJ4dLGlsVioymIKWbgw0SR0qGYZdl86SgEMWsMDzy6v+j7TshnAIklsao
- qRP1x3W/P0zwL4Cq4nQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX3/ymuPG+XhdL
- OVTUWOqmtaygQwiDci1NXi2TR7CwpFoNFk6CZa+WGxcipuFCAdhoSSN3oi5Y3LG35JfAOvTGZEC
- qNT9pYGo3XXntFsBke+ThfniB+VOemo=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=PbC414tzAsyNL-tNBicA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: 3tYGT8m61YJPTHS5DHSAn0cB_uT2OrXs
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX+CrUpIYQY2XR
+ +BaO/Tcx/ENcV+Tjs0+4WHhidooDprjXZl29MrABpmW3p4xmc3rCrQUBKgbXdqNQ7x/cbBI0QSK
+ KOE0z9a2wWUXzrcHDaFKWR1q6G49znlJFN2fiHPTJDkf76eztGlj9IZ7Bz/bbvNf542qAD11fXA
+ YAf73e5wTet/lQGZ7epizqWGVx/rszxZPEtRTlR1l5DKnh9tH3Zd8E/FJ0PZOUFMA0KHbBepmEd
+ sKxkfROj4+A8VCUqC9ZFgKSWWJpNcHWiTZ2T05JOW6KgR38DsC8IQoYmYdzbOfsymBc4/1OOis8
+ c60em0kZwCZncRbPtfJ2KIrTIJhxvLYkzzB7In422LQpJi/zrxiq5f/kYsTkAlmON+M/lDzLgX2
+ lzP/L/XA1hM1JFLYXGiykyrfvcYLoXr6fh9axMucouK1T8gVHpiV2v21zIVncIxd5A3ka/e8xqo
+ uC/QqOW0Up9HQcteaNg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX4800P9LqVJQO
+ Zepc9za5qSHzcPGwBYhV1FWkjH89BF2S2c7JtqeSHAxYHIlJfdVT/wURXZqgbPRaXOJn1gMP0La
+ zPV5ZMgLqLePUGKgXg7BfF9bZJQkDYo=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170074
+ malwarescore=0 spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ clxscore=1015 phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-Collapse the idle core with runtime PM. Runtime suspend sends SLEEP_VPU
-and switches the clocks and the GDSC off without the ARES pulse, the FW
-image, the HFI queues and the sync buffer stay in DDR. Runtime resume
-powers the block on, resumes it through TZ and sends WAKEUP_VPU, the
-fence and sync ids carry on. MMCX/MXC follow the device.
+The core clock and the interconnect votes are at their maximum whenever
+the core is on. Give each started session a load in macroblocks per
+second, from its frame rate and size, and scale the core clock and the
+DDR vote linearly with the sum, up to their maximum at the SoC limit,
+1944000 (3840x2160 at 60 fps) on Glymur. The DDR vote stays at least at
+its minimum and the cpu-cfg vote is fixed; with no load the clock is at
+its lowest OPP.
 
-A started session holds a runtime PM reference until it is stopped. The
-FW keeps input frames and answers a DRAIN long after the doorbell, so the
-core is not collapsed while a session streams, and it collapses after
-the autosuspend delay once the last one stopped. A core that fails
-SLEEP_VPU or the warm boot is failed and reset in the PM callback, as is
-a failed core that is suspended: the reset work is frozen during system
-sleep.
+The load is updated when a session starts or stops and when the frame
+rate changes, a collapsed core picks it up at the next power on.
 
-On system sleep the m2m jobs are suspended and the work that sends a
-DRAIN is freezable, the last submission is given the HW timeout to
-finish. An idle core is then collapsed with SLEEP_VPU as with runtime
-PM and warm booted at its next session start. The FW does not take
-WAKEUP_VPU after a SLEEP_VPU with a session started, so a core with a
-streaming session is shut down cold instead: the session fails, its
-queued and later buffers return with an error (-EIO to user space) and
-the next open boots the core cold. Hibernation restore fails a booted
-core, the SoC was off and the firmware is gone, so the next open boots
-it cold.
-
-Remove drops the references of the sessions still open, then disables
-runtime PM and drops MMCX/MXC before devres detaches the power domains.
+The boot and SysInit run at the full vote, the session load is applied
+once the core is up. The bandwidth is raised before the clock and
+dropped after it, a failed step votes the old load again. The load is
+summed in 64 bits and capped at the SoC maximum.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/av1e/av1e_core.c  | 229 +++++++++++++++++-
- drivers/media/platform/qcom/av1e/av1e_core.h  |  10 +
- .../media/platform/qcom/av1e/av1e_firmware.c  |  17 ++
- .../media/platform/qcom/av1e/av1e_firmware.h  |   1 +
- drivers/media/platform/qcom/av1e/av1e_probe.c |  61 ++++-
- .../media/platform/qcom/av1e/av1e_resources.c |   3 +
- .../media/platform/qcom/av1e/av1e_session.c   |  77 +++++-
- .../media/platform/qcom/av1e/av1e_session.h   |   6 +
- drivers/media/platform/qcom/av1e/av1e_vidc.c  |   3 +-
- .../platform/qcom/av1e/av1e_vpu_common.c      |  84 ++++++-
- .../platform/qcom/av1e/av1e_vpu_common.h      |   4 +-
- .../qcom/av1e/av1e_vpu_register_defines.h     |   2 +
- 12 files changed, 481 insertions(+), 16 deletions(-)
+ drivers/media/platform/qcom/av1e/av1e_core.c  | 42 ++++++++++++++
+ drivers/media/platform/qcom/av1e/av1e_core.h  |  7 +++
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  2 +
+ .../media/platform/qcom/av1e/av1e_resources.c | 57 ++++++++++++++++++-
+ .../media/platform/qcom/av1e/av1e_resources.h |  1 +
+ .../media/platform/qcom/av1e/av1e_session.c   | 25 ++++++++
+ .../media/platform/qcom/av1e/av1e_session.h   |  3 +
+ 7 files changed, 135 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
-index fa590150d75b..2e437ec7cd3f 100644
+index 2e437ec7cd3f..7e57f0163c1b 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_core.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-@@ -8,10 +8,14 @@
-  *
-  * av1e_core_init() is called on first open and brings the core up,
-  * av1e_core_deinit() undoes it at remove.
-+ *
-+ * In between, runtime PM collapses the idle core and warm boots it again.
-  */
+@@ -22,6 +22,7 @@
+ #include "av1e_hfi_command.h"
+ #include "av1e_hfi_queue.h"
+ #include "av1e_hfi_response.h"
++#include "av1e_resources.h"
+ #include "av1e_session.h"
+ #include "av1e_vpu_common.h"
  
- #include <linux/firmware.h>
- #include <linux/interrupt.h>
-+#include <linux/pm_runtime.h>
-+#include <media/v4l2-mem2mem.h>
- 
- #include "av1e_core.h"
- #include "av1e_firmware.h"
-@@ -130,13 +134,13 @@ static int av1e_core_power_on(struct av1e_core *core)
- 	return ret;
- }
- 
--static void av1e_core_power_off(struct av1e_core *core)
-+static void av1e_core_power_off(struct av1e_core *core, bool reset)
- {
- 	if (!core->powered)
- 		return;
- 
- 	WRITE_ONCE(core->powered, false);
--	av1e_vpu_power_off(core);
-+	av1e_vpu_power_off(core, reset);
- }
- 
- static void av1e_core_set_irq(struct av1e_core *core, bool on)
-@@ -154,6 +158,7 @@ static void av1e_core_set_irq(struct av1e_core *core, bool on)
- /*
-  * Undo av1e_core_init(). DEINIT_VPU is skipped when the FW is hung, the PAS
-  * shutdown and the ARES pulse at power off reset the core either way.
-+ * Called with a runtime PM reference held.
-  */
- static void av1e_core_teardown(struct av1e_core *core, bool fw_alive)
- {
-@@ -166,12 +171,17 @@ static void av1e_core_teardown(struct av1e_core *core, bool fw_alive)
- 	if (fw_alive) {
- 		av1e_core_vpu_deinit(core);
- 	} else {
-+		/* A failed core may have been collapsed, shut the PAS down powered */
-+		ret = av1e_core_power_on(core);
-+		if (ret)
-+			dev_err(core->dev, "power on for PIL unload failed %d\n", ret);
-+
- 		ret = av1e_fw_unload(core);
- 		if (ret)
- 			dev_err(core->dev, "PIL unload failed %d\n", ret);
- 	}
- 
--	av1e_core_power_off(core);
-+	av1e_core_power_off(core, true);
- 
- 	/* The core is in reset, nothing writes to these anymore */
- 	av1e_session_free_dead_bufs(core);
-@@ -225,10 +235,19 @@ static void av1e_core_reset(struct av1e_core *core)
-  */
- void av1e_core_reset_failed(struct av1e_core *core)
- {
-+	/*
-+	 * Fails after system suspend, the core is in reset then and
-+	 * av1e_core_init() resets it
-+	 */
-+	if (pm_runtime_resume_and_get(core->dev))
-+		return;
-+
- 	mutex_lock(&core->lock);
- 	if (!core->removed && core->state == AV1E_CORE_ERROR)
- 		av1e_core_reset(core);
- 	mutex_unlock(&core->lock);
-+
-+	pm_runtime_put_autosuspend(core->dev);
- }
- 
- /* Reset a failed core right away, so that the next open finds it off */
-@@ -298,12 +317,18 @@ void av1e_core_init_recovery(struct av1e_core *core)
-  * A core in AV1E_CORE_ERROR that av1e_core_reset_work() did not get to yet is
-  * reset here, then cold booted. Sessions of the failed boot may still be
-  * open, they only get to stop.
-+ *
-+ * The runtime PM reference is taken before @lock, the PM callbacks take it.
-  */
- int av1e_core_init(struct av1e_core *core)
- {
- 	const struct firmware *fw = NULL;
- 	int ret;
- 
-+	if (READ_ONCE(core->removed))
-+		return -ENODEV;
-+
-+	/* No power for a booted core, a collapsed one wakes at its next session start */
- 	if (READ_ONCE(core->state) == AV1E_CORE_INIT)
- 		return 0;
- 
-@@ -314,11 +339,18 @@ int av1e_core_init(struct av1e_core *core)
- 		return ret;
- 	}
- 
-+	ret = pm_runtime_resume_and_get(core->dev);
-+	if (ret) {
-+		release_firmware(fw);
-+		return ret;
-+	}
-+
- 	mutex_lock(&core->lock);
- 	if (core->removed) {
- 		ret = -ENODEV;
+@@ -365,6 +366,8 @@ int av1e_core_init(struct av1e_core *core)
+ 	if (ret)
  		goto exit;
- 	} else if (core->state == AV1E_CORE_INIT) {
-+		ret = 0;
- 		goto exit;
- 	} else if (core->state == AV1E_CORE_ERROR) {
- 		av1e_core_reset(core);
-@@ -361,16 +393,18 @@ int av1e_core_init(struct av1e_core *core)
+ 
++	/* Boot and SysInit at the full clock and bandwidth, the session load comes after */
++	core->load_mbps = core->soc->max_mbps;
+ 	ret = av1e_core_power_on(core);
+ 	if (ret)
+ 		goto err_queue_deallocate;
+@@ -392,6 +395,7 @@ int av1e_core_init(struct av1e_core *core)
+ 	dev_info(core->dev, "AV1E core initialised, HFI host 0x%x engine 0x%x\n",
  		 core->intf_ver.host_intf_ver, core->intf_ver.engine_intf_ver);
  
++	av1e_core_update_load(core);
  	mutex_unlock(&core->lock);
-+	pm_runtime_put_autosuspend(core->dev);
+ 	pm_runtime_put_autosuspend(core->dev);
  
- 	return 0;
- 
- err_power_off:
--	av1e_core_power_off(core);
-+	av1e_core_power_off(core, true);
+@@ -401,6 +405,8 @@ int av1e_core_init(struct av1e_core *core)
+ 	av1e_core_power_off(core, true);
  err_queue_deallocate:
  	av1e_hfi_queues_deallocate(core);
++	/* Powered off, this only goes back to the session load */
++	av1e_core_update_load(core);
  exit:
  	release_firmware(fw);
  	mutex_unlock(&core->lock);
-+	pm_runtime_put_autosuspend(core->dev);
- 
- 	return ret;
- }
-@@ -380,28 +414,37 @@ int av1e_core_init(struct av1e_core *core)
-  * close.
-  * They see the core leave AV1E_CORE_INIT and stop without touching the
-  * hardware.
-+ * The core is off afterwards, remove then disables runtime PM.
-  */
- void av1e_core_deinit(struct av1e_core *core)
- {
- 	enum av1e_core_state state;
-+	int ret;
-+
-+	/* Warm boot a collapsed core so that DEINIT_VPU can be sent */
-+	ret = pm_runtime_resume_and_get(core->dev);
- 
- 	mutex_lock(&core->lock);
- 	core->removed = true;
- 	/*
- 	 * Claimed from INIT with the interrupt off, a later av1e_core_fatal()
- 	 * does nothing. A failed core is reset as av1e_core_reset_work() would.
-+	 * So is a collapsed one that did not wake up.
- 	 */
- 	av1e_core_set_irq(core, false);
- 	cancel_delayed_work_sync(&core->hang_work);
- 	state = cmpxchg(&core->state, AV1E_CORE_INIT, AV1E_CORE_DEINIT);
--	if (state == AV1E_CORE_ERROR)
--		av1e_core_reset(core);
--	else if (state == AV1E_CORE_INIT)
-+	if (state == AV1E_CORE_INIT && !ret)
- 		av1e_core_teardown(core, true);
-+	else if (state != AV1E_CORE_DEINIT)
-+		av1e_core_reset(core);
- 	mutex_unlock(&core->lock);
- 
- 	/* A reset queued meanwhile sees @removed and does nothing */
- 	cancel_work_sync(&core->reset_work);
-+
-+	if (!ret)
-+		pm_runtime_put_noidle(core->dev);
- }
- 
- /*
-@@ -420,3 +463,175 @@ void av1e_core_fatal(struct av1e_core *core, const char *reason)
- 	av1e_session_error_all(core);
+@@ -464,6 +470,42 @@ void av1e_core_fatal(struct av1e_core *core, const char *reason)
  	queue_work(system_freezable_wq, &core->reset_work);
  }
-+
+ 
 +/*
-+ * The FW does not take WAKEUP_VPU after a SLEEP_VPU with a session started.
-+ * End the started sessions instead: their buffers are returned with an error
-+ * and the core is shut down cold, the next open boots it again. Not a FW
-+ * failure, so no register dump and no count towards the reset limit.
++ * Sum the session loads and rescale the clock and the bandwidth when the sum
++ * changes. Called under core->lock; a collapsed core picks the load up at the
++ * next power on.
 + */
-+static void av1e_core_end_sessions(struct av1e_core *core)
++void av1e_core_update_load(struct av1e_core *core)
 +{
 +	struct av1e_session *sess;
-+	u32 started = 0;
++	u64 sum = 0;
++	u32 load;
++	int ret;
 +
 +	lockdep_assert_held(&core->lock);
 +
 +	spin_lock(&core->sess_lock);
 +	list_for_each_entry(sess, &core->sessions, list)
-+		started += sess->pm_ref;
++		sum += READ_ONCE(sess->mbps);
 +	spin_unlock(&core->sess_lock);
 +
-+	/* Claimed from INIT, a later av1e_core_fatal() does nothing */
-+	if (!started || cmpxchg(&core->state, AV1E_CORE_INIT, AV1E_CORE_ERROR) != AV1E_CORE_INIT)
++	/* Past soc->max_mbps the clock and the bandwidth are at their maximum */
++	load = min_t(u64, sum, core->soc->max_mbps);
++	if (load == core->load_mbps)
 +		return;
 +
-+	dev_info(core->dev, "ending %u streaming session(s) for system sleep\n", started);
-+	av1e_session_error_all(core);
++	dev_dbg(core->dev, "load %u -> %u MB/s\n", core->load_mbps, load);
++	if (!core->powered) {
++		core->load_mbps = load;
++		return;
++	}
 +
-+	av1e_core_set_irq(core, false);
-+	if (core->powered && av1e_vpu_abort_vpu(core))
-+		dev_err(core->dev, "VPU abort failed\n");
-+	av1e_core_teardown(core, false);
-+}
-+
-+/*
-+ * System suspend: stop new submissions and let the FW finish the last one. An
-+ * idle core is then collapsed as runtime PM does, one with a started session
-+ * is shut down cold and its sessions fail with -EIO. A FW that does not finish
-+ * is failed, the core is then powered off cold.
-+ * The ioctls and the work items are frozen by now, only the m2m job queues
-+ * frames. v4l2_m2m_suspend() waits for the job that runs.
-+ */
-+int av1e_core_system_suspend(struct av1e_core *core)
-+{
-+	int ret;
-+
-+	v4l2_m2m_suspend(core->m2m_dev);
-+
-+	if (!wait_event_timeout(core->fence_wq, av1e_core_fw_idle(core),
-+				msecs_to_jiffies(AV1E_SESS_TIMEOUT_MS)))
-+		av1e_core_fatal(core, "submission pending at suspend");
-+
-+	/* The started sessions hold a runtime PM reference, the core is on */
-+	mutex_lock(&core->lock);
-+	av1e_core_end_sessions(core);
-+	mutex_unlock(&core->lock);
-+
-+	/* pm_runtime_force_suspend() re-enables runtime PM itself on failure */
-+	ret = pm_runtime_force_suspend(core->dev);
++	/* A failed step leaves the old load, the next update tries again */
++	ret = av1e_scale_resources(core, load);
 +	if (ret)
-+		v4l2_m2m_resume(core->m2m_dev);
-+
-+	return ret;
++		dev_warn(core->dev, "scaling to %u MB/s failed %d\n", load, ret);
 +}
 +
-+/*
-+ * System resume: a collapsed core is warm booted at its next session start, a
-+ * core that was shut down at its next open.
-+ */
-+int av1e_core_system_resume(struct av1e_core *core)
-+{
-+	int ret;
-+
-+	ret = pm_runtime_force_resume(core->dev);
-+	v4l2_m2m_resume(core->m2m_dev);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Restore from hibernation: the SoC was off, the FW and its TZ state are gone.
-+ * A booted core is failed with its sessions, the reset and the next
-+ * av1e_core_init() then boot it cold.
-+ */
-+int av1e_core_system_restore(struct av1e_core *core)
-+{
-+	if (READ_ONCE(core->state) == AV1E_CORE_INIT)
-+		av1e_core_fatal(core, "restored from hibernation");
-+
-+	return av1e_core_system_resume(core);
-+}
-+
-+/*
-+ * Collapse an idle core: SLEEP_VPU, then clocks and GDSC off without the ARES
-+ * pulse. The FW image, the HFI queues and the sync buffer stay in DDR, so the
-+ * fence and sync ids carry on after the warm boot. A core that is not running
-+ * is powered off as at teardown, a failed one is reset now: the reset work is
-+ * frozen at system suspend.
-+ * At runtime no session is started then, at system suspend
-+ * av1e_core_system_suspend() has ended the started ones.
-+ */
-+int av1e_core_runtime_suspend(struct av1e_core *core)
-+{
-+	int ret = 0;
-+
-+	mutex_lock(&core->lock);
-+
-+	if (core->state == AV1E_CORE_INIT && core->powered) {
-+		av1e_core_set_irq(core, false);
-+
-+		ret = av1e_vpu_sleep_vpu(core);
-+		if (!ret) {
-+			av1e_core_power_off(core, false);
-+			goto unlock;
-+		}
-+
-+		/* Retrying a FW that does not sleep would keep the core on for good */
-+		av1e_core_fatal(core, "SLEEP_VPU failed");
-+		ret = 0;
-+	}
-+
-+	if (core->state == AV1E_CORE_ERROR) {
-+		av1e_core_reset(core);
-+	} else {
-+		av1e_core_set_irq(core, false);
-+		av1e_core_power_off(core, true);
-+	}
-+
-+unlock:
-+	mutex_unlock(&core->lock);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Warm boot a collapsed core: power on, TZ resume, WAKEUP_VPU. On failure the
-+ * core is failed and reset, and 0 is returned so that the device stays
-+ * usable; the next av1e_core_init() cold boots it.
-+ * A cold boot is done by av1e_core_init() itself.
-+ */
-+int av1e_core_runtime_resume(struct av1e_core *core)
-+{
-+	int ret = 0;
-+
-+	mutex_lock(&core->lock);
-+
-+	if (core->removed) {
-+		ret = -ENODEV;
-+		goto unlock;
-+	}
-+
-+	if (core->state != AV1E_CORE_INIT || core->powered)
-+		goto unlock;
-+
-+	ret = av1e_core_power_on(core);
-+	if (!ret)
-+		ret = av1e_fw_warmboot(core);
-+	if (!ret)
-+		ret = av1e_vpu_wakeup_vpu(core);
-+	if (ret) {
-+		dev_err(core->dev, "power collapse exit failed %d\n", ret);
-+		av1e_core_fatal(core, "warm boot failed");
-+		av1e_core_reset(core);
-+		ret = 0;
-+		goto unlock;
-+	}
-+
-+	av1e_core_set_irq(core, true);
-+
-+unlock:
-+	mutex_unlock(&core->lock);
-+
-+	return ret;
-+}
+ /*
+  * The FW does not take WAKEUP_VPU after a SLEEP_VPU with a session started.
+  * End the started sessions instead: their buffers are returned with an error
 diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index b15b6aa49ba4..37b78bd95e5b 100644
+index 37b78bd95e5b..8a7f6f3e65e5 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_core.h
 +++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -191,6 +191,8 @@ struct av1e_soc_data {
-  * @pas_ctx: TZ PAS context for the firmware image
-  * @lock: serialises core init/deinit.
-  *	CmdQ writes are made under it too.
-+ *	So are the runtime PM callbacks, runtime PM references are taken
-+ *	before it.
-  * @state: written under @lock.
-  *	av1e_core_fatal() is the exception, it only moves AV1E_CORE_INIT to
-  *	AV1E_CORE_ERROR.
-@@ -200,6 +202,9 @@ struct av1e_soc_data {
-  *	until the last file is closed (@v4l2_dev release), but the hardware
-  *	must not be touched again.
-  * @powered: av1e_vpu_power_on() is in effect, under @lock.
-+ *	The device can be runtime active with the block off (cold boot not
-+ *	done yet, or the core failed and was collapsed), so this is tracked
-+ *	apart from runtime PM.
+@@ -166,11 +166,14 @@ enum av1e_icc_path {
+  * @fw_name: firmware image, unless DT has "firmware-name"
+  * @max_core_clk: core clock at the top OPP
+  * @ddr_max_kbps: peak DDR bandwidth vote
++ * @max_mbps: load at which the core clock and the DDR vote reach their
++ *	maximum, in macroblocks per second
+  */
+ struct av1e_soc_data {
+ 	const char *fw_name;
+ 	unsigned long max_core_clk;
+ 	u32 ddr_max_kbps;
++	u32 max_mbps;
+ };
+ 
+ /*
+@@ -206,6 +209,8 @@ struct av1e_soc_data {
+  *	done yet, or the core failed and was collapsed), so this is tracked
+  *	apart from runtime PM.
   * @irq_on: core->irq is enabled, under @lock.
++ * @load_mbps: sum of the session loads, under @lock. The clock
++ *	and the bandwidth are scaled from it.
   * @hwl_state: SysInit progress.
   * @irq_events: AV1E_IRQ_EVT_* bits set by the hard IRQ handler and consumed
-@@ -279,6 +284,11 @@ int av1e_core_init(struct av1e_core *core);
- void av1e_core_deinit(struct av1e_core *core);
- void av1e_core_fatal(struct av1e_core *core, const char *reason);
- void av1e_core_reset_failed(struct av1e_core *core);
-+int av1e_core_runtime_suspend(struct av1e_core *core);
-+int av1e_core_runtime_resume(struct av1e_core *core);
-+int av1e_core_system_suspend(struct av1e_core *core);
-+int av1e_core_system_resume(struct av1e_core *core);
-+int av1e_core_system_restore(struct av1e_core *core);
+  *	by the IRQ thread.
+@@ -254,6 +259,7 @@ struct av1e_core {
+ 	bool removed;
+ 	bool powered;
+ 	bool irq_on;
++	u32 load_mbps;
+ 	enum av1e_hwl_state hwl_state;
+ 	struct av1e_hfi_data hfi;
+ 	struct av1e_intf_ver intf_ver;
+@@ -289,6 +295,7 @@ int av1e_core_runtime_resume(struct av1e_core *core);
+ int av1e_core_system_suspend(struct av1e_core *core);
+ int av1e_core_system_resume(struct av1e_core *core);
+ int av1e_core_system_restore(struct av1e_core *core);
++void av1e_core_update_load(struct av1e_core *core);
  void av1e_core_init_recovery(struct av1e_core *core);
  void av1e_core_kick_hang_check(struct av1e_core *core, bool progress);
  
-diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.c b/drivers/media/platform/qcom/av1e/av1e_firmware.c
-index fc2c4e53af05..3b401030f099 100644
---- a/drivers/media/platform/qcom/av1e/av1e_firmware.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_firmware.c
-@@ -8,6 +8,7 @@
-  *
-  * The image is loaded with qcom_mdt_pas_load() and authenticated with
-  * qcom_pas_prepare_and_auth_reset(); qcom_pas_shutdown() unloads it.
-+ * qcom_pas_set_remote_state() resumes the core after a power collapse.
-  *
-  * When Linux runs at EL2 it owns the SMMU, and the carveout has to be mapped
-  * for the firmware stream (DT "video-firmware" child, its own SID) before TZ
-@@ -30,6 +31,9 @@
- /* Glymur TZ PAS ID */
- #define AV1E_PAS_ID				42
- 
-+/* TZ_SUBSYS_STATE_RESUME, argument of TZ_SUBSYS_SET_STATE */
-+#define AV1E_TZ_SUBSYS_STATE_RESUME		1
-+
- /*
-  * Register the "video-firmware" child and give the firmware SID a paging
-  * domain of its own. The default one may be an identity domain.
-@@ -212,3 +216,16 @@ int av1e_fw_unload(struct av1e_core *core)
- 
- 	return ret;
- }
-+
-+/* Resume the core through TZ (TZ_SUBSYS_STATE_RESUME) on power collapse exit */
-+int av1e_fw_warmboot(struct av1e_core *core)
-+{
-+	int ret;
-+
-+	ret = qcom_pas_set_remote_state(AV1E_TZ_SUBSYS_STATE_RESUME,
-+					core->pas_ctx->pas_id);
-+	if (ret)
-+		dev_err(core->dev, "warmboot failed %d\n", ret);
-+
-+	return ret;
-+}
-diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.h b/drivers/media/platform/qcom/av1e/av1e_firmware.h
-index 5ede584260e0..14c7599a686b 100644
---- a/drivers/media/platform/qcom/av1e/av1e_firmware.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_firmware.h
-@@ -14,5 +14,6 @@ void av1e_fw_deinit(struct av1e_core *core);
- int av1e_fw_request(struct av1e_core *core, const struct firmware **fw);
- int av1e_fw_load(struct av1e_core *core, const struct firmware *fw);
- int av1e_fw_unload(struct av1e_core *core);
-+int av1e_fw_warmboot(struct av1e_core *core);
- 
- #endif
 diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index ca738607023f..869831084964 100644
+index 869831084964..81417517ba99 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_probe.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -14,6 +14,7 @@
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
-+#include <linux/pm_runtime.h>
- #include <linux/reset.h>
- #include <media/v4l2-mem2mem.h>
- 
-@@ -221,6 +222,12 @@ static void av1e_remove(struct platform_device *pdev)
- 	/* Stop the FW and fail what is left, the core waits for the last close */
- 	av1e_core_deinit(core);
- 	av1e_session_error_all(core);
-+	av1e_session_put_pm_refs(core);
-+
-+	/* The core is off, drop MMCX/MXC before devres detaches them */
-+	pm_runtime_disable(core->dev);
-+	pm_runtime_set_suspended(core->dev);
-+	pm_runtime_dont_use_autosuspend(core->dev);
- 
- 	v4l2_device_unregister(&core->v4l2_dev);
- 
-@@ -301,15 +308,26 @@ static int av1e_probe(struct platform_device *pdev)
- 		goto err_free;
- 	}
- 
-+	/*
-+	 * Adding the firmware child resumes its parent, so do it while runtime
-+	 * PM is still disabled.
-+	 */
- 	ret = av1e_fw_init(core);
- 	if (ret)
- 		goto err_free;
- 
-+	/* The PM callbacks run as soon as runtime PM is enabled */
- 	platform_set_drvdata(pdev, core);
- 
-+	/* MMCX/MXC follow the device, the callbacks collapse the idle core */
-+	pm_runtime_set_autosuspend_delay(dev, AV1E_AUTOSUSPEND_DELAY_MS);
-+	pm_runtime_use_autosuspend(dev);
-+	/* Not devm, remove disables it once the sessions dropped their references */
-+	pm_runtime_enable(dev);
-+
- 	ret = v4l2_device_register(dev, &core->v4l2_dev);
- 	if (ret)
--		goto err_fw_deinit;
-+		goto err_pm_disable;
- 
- 	core->m2m_dev = v4l2_m2m_init(&av1e_m2m_ops);
- 	if (IS_ERR(core->m2m_dev)) {
-@@ -335,7 +353,9 @@ static int av1e_probe(struct platform_device *pdev)
- 	v4l2_m2m_release(core->m2m_dev);
- err_v4l2_unreg:
- 	v4l2_device_unregister(&core->v4l2_dev);
--err_fw_deinit:
-+err_pm_disable:
-+	pm_runtime_disable(dev);
-+	pm_runtime_dont_use_autosuspend(dev);
- 	av1e_fw_deinit(core);
- err_free:
- 	ida_destroy(&core->sess_ida);
-@@ -345,6 +365,42 @@ static int av1e_probe(struct platform_device *pdev)
- 	return ret;
- }
- 
-+static int av1e_pm_suspend(struct device *dev)
-+{
-+	return av1e_core_runtime_suspend(dev_get_drvdata(dev));
-+}
-+
-+static int av1e_pm_resume(struct device *dev)
-+{
-+	return av1e_core_runtime_resume(dev_get_drvdata(dev));
-+}
-+
-+static int av1e_pm_sys_suspend(struct device *dev)
-+{
-+	return av1e_core_system_suspend(dev_get_drvdata(dev));
-+}
-+
-+static int av1e_pm_sys_resume(struct device *dev)
-+{
-+	return av1e_core_system_resume(dev_get_drvdata(dev));
-+}
-+
-+static int av1e_pm_sys_restore(struct device *dev)
-+{
-+	return av1e_core_system_restore(dev_get_drvdata(dev));
-+}
-+
-+/* As SYSTEM_SLEEP_PM_OPS(), with a restore of its own */
-+static const struct dev_pm_ops av1e_pm_ops = {
-+	.suspend = pm_sleep_ptr(av1e_pm_sys_suspend),
-+	.resume = pm_sleep_ptr(av1e_pm_sys_resume),
-+	.freeze = pm_sleep_ptr(av1e_pm_sys_suspend),
-+	.thaw = pm_sleep_ptr(av1e_pm_sys_resume),
-+	.poweroff = pm_sleep_ptr(av1e_pm_sys_suspend),
-+	.restore = pm_sleep_ptr(av1e_pm_sys_restore),
-+	RUNTIME_PM_OPS(av1e_pm_suspend, av1e_pm_resume, NULL)
-+};
-+
- static const struct av1e_soc_data glymur_soc = {
- 	.fw_name = "qcom/vpu/qcav1e8480.mbn",
+@@ -406,6 +406,8 @@ static const struct av1e_soc_data glymur_soc = {
  	.max_core_clk = 600000000,
-@@ -367,6 +423,7 @@ static struct platform_driver qcom_av1e_driver = {
- 	.driver = {
- 		.name = "qcom-av1e",
- 		.of_match_table = av1e_dt_match,
-+		.pm = pm_ptr(&av1e_pm_ops),
- 	},
+ 	/* 5800000000 bytes/s */
+ 	.ddr_max_kbps = 5800000,
++	/* 3840x2160 at 60 fps */
++	.max_mbps = 1944000,
  };
  
+ static const struct of_device_id av1e_dt_match[] = {
 diff --git a/drivers/media/platform/qcom/av1e/av1e_resources.c b/drivers/media/platform/qcom/av1e/av1e_resources.c
-index 3cc90ade16b6..db20183f9a75 100644
+index db20183f9a75..5d10b72bf8b6 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_resources.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_resources.c
-@@ -77,6 +77,9 @@ static int av1e_opp_set_rate(struct device *dev, unsigned long freq)
-  * MMCX/MXC are linked to the device (PD_FLAG_DEV_LINK_ON) and on while it is
-  * active, the OPP votes their level. The AV1ECC core GDSC is switched by
-  * hand.
-+ *
-+ * The runtime PM core resumes MMCX/MXC before av1e_core_runtime_resume() and
-+ * drops them after av1e_core_runtime_suspend().
-  */
- int av1e_enable_power_domains(struct av1e_core *core)
- {
-diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
-index 8443d74c4a7a..b7f8149ba4e6 100644
---- a/drivers/media/platform/qcom/av1e/av1e_session.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_session.c
-@@ -25,6 +25,7 @@
- #include <linux/dma-mapping.h>
- #include <linux/interrupt.h>
- #include <linux/minmax.h>
-+#include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/string.h>
+@@ -19,6 +19,15 @@
+ /* Register access path vote, in kBps */
+ #define AV1E_CPU_CFG_KBPS			1000
  
-@@ -129,6 +130,7 @@ static int av1e_session_wait_fence(struct av1e_session *sess, u32 fence_id)
-  * Wrap @fn in start/close fences and ring the doorbell. The sync table has
-  * max_dma_queue_entries + 1 entries, at most max_dma_queue_entries
-  * submissions are outstanding.
-+ * Only for a started session, which holds the runtime PM reference.
-  */
- static int av1e_session_submit(struct av1e_session *sess, av1e_session_cmd_fn fn,
- 			       const void *arg)
-@@ -746,6 +748,51 @@ static bool av1e_session_state_left(struct av1e_session *sess, enum av1e_session
- 	return av1e_session_get_state(sess) != state || !av1e_session_alive(sess);
- }
- 
-+/*
-+ * The FW holds frames and answers a DRAIN long after the doorbell, so the
-+ * runtime PM reference covers the started session, not each submission.
-+ * Warm boots a collapsed core. Not under core->lock, the PM callbacks take it.
-+ * Once remove has dropped the session references, none is taken anymore.
-+ */
-+static int av1e_session_pm_get(struct av1e_session *sess)
++/* Lowest DDR vote while the core is on, in kBps */
++#define AV1E_DDR_MIN_KBPS			1000
++
++/* @max scaled by the load, the share of soc->max_mbps it uses */
++static u64 av1e_scale_by_load(struct av1e_core *core, u64 max)
 +{
-+	struct av1e_core *core = sess->core;
-+	bool removed;
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(core->dev);
-+	if (ret)
-+		return ret;
-+
-+	spin_lock(&core->sess_lock);
-+	removed = READ_ONCE(core->removed);
-+	if (!removed)
-+		sess->pm_ref = true;
-+	spin_unlock(&core->sess_lock);
-+
-+	if (removed) {
-+		pm_runtime_put_noidle(core->dev);
-+		return -ENODEV;
-+	}
-+
-+	return 0;
++	return min(div_u64(max * core->load_mbps, core->soc->max_mbps), max);
 +}
 +
-+/* Not under core->lock */
-+static void av1e_session_pm_put(struct av1e_session *sess)
-+{
-+	struct av1e_core *core = sess->core;
-+	bool held;
-+
-+	spin_lock(&core->sess_lock);
-+	held = sess->pm_ref;
-+	sess->pm_ref = false;
-+	spin_unlock(&core->sess_lock);
-+
-+	if (held)
-+		pm_runtime_put_autosuspend(core->dev);
-+}
-+
- int av1e_session_start(struct av1e_session *sess)
+ static int av1e_icc_vote(struct av1e_core *core, u32 cfg_kbps, u32 ddr_kbps)
  {
- 	struct av1e_core *core = sess->core;
-@@ -763,10 +810,16 @@ int av1e_session_start(struct av1e_session *sess)
- 	if (ret)
- 		return ret;
+ 	core->icc_tbl[AV1E_ICC_CPU_CFG].avg_bw = cfg_kbps;
+@@ -31,7 +40,11 @@ static int av1e_icc_vote(struct av1e_core *core, u32 cfg_kbps, u32 ddr_kbps)
  
--	ret = av1e_session_alloc_buffers(sess);
-+	ret = av1e_session_pm_get(sess);
- 	if (ret)
- 		return ret;
- 
-+	ret = av1e_session_alloc_buffers(sess);
-+	if (ret) {
-+		av1e_session_pm_put(sess);
-+		return ret;
-+	}
+ int av1e_set_icc_bw(struct av1e_core *core)
+ {
+-	return av1e_icc_vote(core, AV1E_CPU_CFG_KBPS, core->soc->ddr_max_kbps);
++	/* DDR follows the load, at least AV1E_DDR_MIN_KBPS */
++	u32 ddr_kbps = max_t(u64, av1e_scale_by_load(core, core->soc->ddr_max_kbps),
++			     AV1E_DDR_MIN_KBPS);
 +
- 	/* Before submitting, the OPEN response moves the session on */
- 	sess->boot_id = READ_ONCE(core->boot_id);
- 	av1e_session_set_state(sess, AV1E_SESS_STARTING);
-@@ -877,6 +930,8 @@ int av1e_session_stop(struct av1e_session *sess)
- 	mutex_unlock(&core->lock);
- 
- 	av1e_session_set_state(sess, AV1E_SESS_CREATED);
-+	/* Last, the FW is done with the session or the core was reset */
-+	av1e_session_pm_put(sess);
- 
- 	return ret;
- }
-@@ -983,6 +1038,26 @@ static void av1e_session_error(struct av1e_session *sess)
- 	spin_unlock(&sess->core->sess_lock);
++	return av1e_icc_vote(core, AV1E_CPU_CFG_KBPS, ddr_kbps);
  }
  
-+/*
-+ * At remove, after av1e_core_deinit(): drop the runtime PM references of the
-+ * started sessions, their stop then puts none.
-+ */
-+void av1e_session_put_pm_refs(struct av1e_core *core)
+ int av1e_unset_icc_bw(struct av1e_core *core)
+@@ -49,6 +62,12 @@ void av1e_disable_unprepare_clocks(struct av1e_core *core)
+ 	clk_bulk_disable_unprepare(core->clk_count, core->clock_tbl);
+ }
+ 
++/* Clock: with no load this is 0, which selects the lowest OPP */
++static unsigned long av1e_core_clk_rate(struct av1e_core *core)
 +{
-+	struct av1e_session *sess;
-+	u32 refs = 0;
-+
-+	spin_lock(&core->sess_lock);
-+	list_for_each_entry(sess, &core->sessions, list) {
-+		refs += sess->pm_ref;
-+		sess->pm_ref = false;
-+	}
-+	spin_unlock(&core->sess_lock);
-+
-+	while (refs--)
-+		pm_runtime_put_noidle(core->dev);
++	return av1e_scale_by_load(core, core->soc->max_core_clk);
 +}
 +
  /*
-  * Fail every session on a FW failure and at remove. A session that is not
-  * started has nothing in the FW, it starts again on the next boot.
-diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
-index 9ed2584cb629..80f62b75f3f1 100644
---- a/drivers/media/platform/qcom/av1e/av1e_session.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_session.h
-@@ -20,6 +20,8 @@ struct av1e_session;
- #define AV1E_MAX_SESSIONS			31
- 
- #define AV1E_SESS_TIMEOUT_MS			2000
-+/* Longer than a HW response, so that idle means idle */
-+#define AV1E_AUTOSUSPEND_DELAY_MS		(AV1E_SESS_TIMEOUT_MS + 500)
- 
- enum av1e_session_state {
- 	AV1E_SESS_INACTIVE,
-@@ -143,6 +145,8 @@ struct av1e_session_ops {
-  *	does not know the session, nor its fences.
-  * @drain_work: fails the core when a drain does not complete, restarted by
-  *	every frame the FW returns meanwhile.
-+ * @pm_ref: the session holds a runtime PM reference, from its start until
-+ *	it is stopped. Under core->sess_lock.
-  */
- struct av1e_session {
- 	struct av1e_core *core;
-@@ -162,6 +166,7 @@ struct av1e_session {
- 	u32 last_fence_id;
- 	u32 boot_id;
- 	struct delayed_work drain_work;
-+	bool pm_ref;
- };
- 
- void av1e_session_init(struct av1e_core *core, struct av1e_session *sess,
-@@ -180,6 +185,7 @@ int av1e_session_drain(struct av1e_session *sess);
- void av1e_session_process_msg_pkt(struct av1e_core *core, struct av1e_hfi_pkt *pkt);
- void av1e_session_process_fence(struct av1e_core *core);
- void av1e_session_error_all(struct av1e_core *core);
-+void av1e_session_put_pm_refs(struct av1e_core *core);
- void av1e_session_free_dead_bufs(struct av1e_core *core);
- 
- #endif
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index c52ed5774292..ad3a2d249a91 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -282,8 +282,9 @@ static void av1e_queue_work(struct av1e_inst *inst)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&inst->buf_lock, flags);
-+	/* Freezable, a drain is not sent while the system suspends */
- 	if (!inst->closing)
--		schedule_work(&inst->work);
-+		queue_work(system_freezable_wq, &inst->work);
- 	spin_unlock_irqrestore(&inst->buf_lock, flags);
- }
- 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
-index 8764d321d93a..4ae8e8f786f2 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
-@@ -62,6 +62,19 @@ static bool av1e_vpu_is_cmd_succeeded(struct av1e_core *core, u32 *fail_reason)
- 	return true;
- }
- 
-+static bool av1e_vpu_is_vpu_idle(struct av1e_core *core)
-+{
-+	u32 val;
-+
-+	val = readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_BUSY_STATUS));
-+	if (val & AV1E_CONTROL_REG_VPU_BUSY_STATUS_BMSK) {
-+		dev_err(core->dev, "VPU not idle (0x%x)\n", val);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static void av1e_vpu_int_enable(struct av1e_core *core)
- {
- 	u32 val;
-@@ -396,6 +409,63 @@ int av1e_vpu_get_vpu_info(struct av1e_core *core)
- 	return 0;
- }
- 
-+int av1e_vpu_wakeup_vpu(struct av1e_core *core)
-+{
-+	/* Reprogram the TOP wrapper, its state after the collapse is not relied on */
-+	av1e_vpu_init_top_regs(core);
-+	av1e_vpu_int_clear(core);
-+	av1e_vpu_int_unmask(core);
-+
-+	av1e_vpu_int_enable(core);
-+	av1e_vpu_set_qtable_sfr_base(core);
-+
-+	if (!av1e_vpu_is_vcpu_cmd_status_free(core)) {
-+		dev_err(core->dev, "VCPU not free to send WAKEUP_VPU cmd\n");
-+		return -EBUSY;
-+	}
-+
-+	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS));
-+	writel(AV1E_HWIO_WAKEUP_VPU_CMD, av1e_reg(core, AV1E_CMD_COMMON_COMMAND));
-+	writel(0x0, av1e_reg(core, AV1E_CONTROL_REG_VPU_REMAP_CTRL));
-+	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VPU_REMAP_CORE_START));
-+	av1e_vpu_host_int_req(core);
-+
-+	return av1e_vpu_wait_cmd_done(core, "WAKEUP_VPU");
-+}
-+
-+/*
-+ * Prepare and send the SLEEP_VPU command, then soft reset so the block can be
-+ * power collapsed.
-+ */
-+int av1e_vpu_sleep_vpu(struct av1e_core *core)
-+{
-+	int ret;
-+
-+	av1e_vpu_int_clear(core);
-+	av1e_vpu_int_disable(core);
-+	av1e_vpu_int_mask(core);
-+
-+	if (!av1e_vpu_is_vcpu_cmd_status_free(core)) {
-+		dev_err(core->dev, "VCPU not free to send SLEEP_VPU cmd\n");
-+		return -EBUSY;
-+	}
-+
-+	writel(0x1, av1e_reg(core, AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS));
-+	writel(AV1E_HWIO_SLEEP_VPU_CMD, av1e_reg(core, AV1E_CMD_COMMON_COMMAND));
-+	av1e_vpu_host_int_req(core);
-+
-+	ret = av1e_vpu_wait_cmd_done(core, "SLEEP_VPU");
-+	if (ret)
-+		return ret;
-+
-+	if (!av1e_vpu_is_vpu_idle(core)) {
-+		dev_err(core->dev, "VPU not halted, cannot be power collapsed\n");
-+		return -EBUSY;
-+	}
-+
-+	return av1e_vpu_soft_reset(core);
-+}
-+
- /*
-  * Read interrupt status, clear the interrupt if raised. Called from the hard
-  * IRQ handler. Exceptions return AV1E_VPU_IRQ_EXCEPTION so that the SFR is
-@@ -599,8 +669,12 @@ int av1e_vpu_power_on(struct av1e_core *core)
- /*
-  * The ARES resets are pulsed with the clocks off so the next cold boot starts
-  * clean.
-+ *
-+ * Without @reset, for a power collapse (runtime suspend), the block stays out
-+ * of reset: only the clocks and the GDSC are switched around SLEEP_VPU and the
-+ * warm boot.
-  */
--void av1e_vpu_power_off(struct av1e_core *core)
-+void av1e_vpu_power_off(struct av1e_core *core, bool reset)
+  * The lowest OPP at or above @freq, the highest one past the table. The table
+  * has a rate per clock, @freq is the one of the first (core) clock.
+@@ -85,7 +104,7 @@ int av1e_enable_power_domains(struct av1e_core *core)
  {
  	int ret;
  
-@@ -608,9 +682,11 @@ void av1e_vpu_power_off(struct av1e_core *core)
+-	ret = av1e_opp_set_rate(core->dev, core->soc->max_core_clk);
++	ret = av1e_opp_set_rate(core->dev, av1e_core_clk_rate(core));
+ 	if (ret)
+ 		return ret;
  
- 	av1e_disable_power_domains(core);
- 
--	ret = av1e_reset_controller(core);
--	if (ret)
--		dev_err(core->dev, "reset on power off failed %d\n", ret);
-+	if (reset) {
-+		ret = av1e_reset_controller(core);
-+		if (ret)
-+			dev_err(core->dev, "reset on power off failed %d\n", ret);
-+	}
- 
- 	av1e_unset_icc_bw(core);
+@@ -102,6 +121,40 @@ void av1e_disable_power_domains(struct av1e_core *core)
+ 	pm_runtime_put_sync(core->pd_dev);
  }
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
-index 21158121faa9..de1a9f5d3cdc 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.h
-@@ -54,10 +54,12 @@ int av1e_vpu_init_vpu(struct av1e_core *core);
- int av1e_vpu_deinit_vpu(struct av1e_core *core);
- int av1e_vpu_abort_vpu(struct av1e_core *core);
- int av1e_vpu_get_vpu_info(struct av1e_core *core);
-+int av1e_vpu_wakeup_vpu(struct av1e_core *core);
-+int av1e_vpu_sleep_vpu(struct av1e_core *core);
- u32 av1e_vpu_process_interrupt(struct av1e_core *core);
- void av1e_vpu_handle_sfr(struct av1e_core *core);
- void av1e_vpu_dump_status(struct av1e_core *core);
- int av1e_vpu_power_on(struct av1e_core *core);
--void av1e_vpu_power_off(struct av1e_core *core);
-+void av1e_vpu_power_off(struct av1e_core *core, bool reset);
+ 
++static int av1e_scale_step(struct av1e_core *core, bool bw)
++{
++	if (bw)
++		return av1e_set_icc_bw(core);
++
++	return av1e_opp_set_rate(core->dev, av1e_core_clk_rate(core));
++}
++
++/*
++ * Move a powered core to @mbps, under core->lock. The bandwidth goes up before
++ * the clock and comes down after it. On failure the old load is voted again
++ * and kept in core->load_mbps.
++ */
++int av1e_scale_resources(struct av1e_core *core, u32 mbps)
++{
++	u32 old_mbps = core->load_mbps;
++	bool bw_first = mbps > old_mbps;
++	int ret;
++
++	core->load_mbps = mbps;
++	ret = av1e_scale_step(core, bw_first);
++	if (!ret) {
++		ret = av1e_scale_step(core, !bw_first);
++		if (!ret)
++			return 0;
++	}
++
++	/* The first step may be half done, icc_bulk_set_bw() does not undo */
++	core->load_mbps = old_mbps;
++	av1e_scale_step(core, bw_first);
++
++	return ret;
++}
++
+ /* AV1ECC ARES / GCC_AV1E_BCR: put the block in a known state for the next boot. */
+ int av1e_reset_controller(struct av1e_core *core)
+ {
+diff --git a/drivers/media/platform/qcom/av1e/av1e_resources.h b/drivers/media/platform/qcom/av1e/av1e_resources.h
+index 6fb3828c12c1..bd52223441a7 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_resources.h
++++ b/drivers/media/platform/qcom/av1e/av1e_resources.h
+@@ -15,5 +15,6 @@ void av1e_disable_power_domains(struct av1e_core *core);
+ int av1e_prepare_enable_clocks(struct av1e_core *core);
+ void av1e_disable_unprepare_clocks(struct av1e_core *core);
+ int av1e_reset_controller(struct av1e_core *core);
++int av1e_scale_resources(struct av1e_core *core, u32 mbps);
  
  #endif
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-index 366af6ef8762..acb277d6fecb 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-@@ -109,6 +109,8 @@
- #define AV1E_CONTROL_REG_VPU_REMAP_CORE_START_BMSK	0x1
- #define AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x70)
- #define AV1E_CONTROL_REG_VCPU_CMD_BUSY_STATUS_BMSK	0x1
-+#define AV1E_CONTROL_REG_VPU_BUSY_STATUS		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x7c)
-+#define AV1E_CONTROL_REG_VPU_BUSY_STATUS_BMSK		0x1
- #define AV1E_CONTROL_REG_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x90)
- #define AV1E_CONTROL_REG_RET_PRODUCT_NAME_BMSK		0xf
- #define AV1E_CONTROL_REG_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_BASE + 0x94)
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
+index b7f8149ba4e6..10010f87cc2c 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_session.c
++++ b/drivers/media/platform/qcom/av1e/av1e_session.c
+@@ -438,6 +438,15 @@ struct av1e_session_frame_args {
+ 	struct av1e_dyn_props *dyn;
+ };
+ 
++/* Load in MB/s: fps * DIV_ROUND_UP(width, 16) * DIV_ROUND_UP(height, 16) */
++static u32 av1e_session_mbps(const struct av1e_session_prop *p)
++{
++	u64 mbps = DIV_ROUND_UP_ULL(p->frame_rate, 1 << 16) *
++		   DIV_ROUND_UP(p->input_width, 16) * DIV_ROUND_UP(p->input_height, 16);
++
++	return min_t(u64, mbps, U32_MAX);
++}
++
+ /* Dynamic properties, the subset V4L2 can change while streaming */
+ static int av1e_session_send_dyn_props(struct av1e_session *sess, struct av1e_dyn_props *dyn)
+ {
+@@ -450,6 +459,9 @@ static int av1e_session_send_dyn_props(struct av1e_session *sess, struct av1e_dy
+ 			return ret;
+ 		p->frame_rate = dyn->frame_rate;
+ 		dyn->frame_rate_chng = false;
++		/* Submitted under core->lock */
++		WRITE_ONCE(sess->mbps, av1e_session_mbps(p));
++		av1e_core_update_load(sess->core);
+ 	}
+ 
+ 	if (dyn->bitrate_chng && p->rc_mode != AV1E_RC_QUALITY) {
+@@ -748,6 +760,16 @@ static bool av1e_session_state_left(struct av1e_session *sess, enum av1e_session
+ 	return av1e_session_get_state(sess) != state || !av1e_session_alive(sess);
+ }
+ 
++static void av1e_session_set_load(struct av1e_session *sess, u32 mbps)
++{
++	struct av1e_core *core = sess->core;
++
++	mutex_lock(&core->lock);
++	WRITE_ONCE(sess->mbps, mbps);
++	av1e_core_update_load(core);
++	mutex_unlock(&core->lock);
++}
++
+ /*
+  * The FW holds frames and answers a DRAIN long after the doorbell, so the
+  * runtime PM reference covers the started session, not each submission.
+@@ -823,6 +845,7 @@ int av1e_session_start(struct av1e_session *sess)
+ 	/* Before submitting, the OPEN response moves the session on */
+ 	sess->boot_id = READ_ONCE(core->boot_id);
+ 	av1e_session_set_state(sess, AV1E_SESS_STARTING);
++	av1e_session_set_load(sess, av1e_session_mbps(&sess->prop));
+ 
+ 	ret = av1e_session_submit(sess, av1e_session_cmd_start, NULL);
+ 	if (ret)
+@@ -927,6 +950,8 @@ int av1e_session_stop(struct av1e_session *sess)
+ 			av1e_session_defer_buf(core, &sess->int_buffer[i]);
+ 		av1e_session_defer_buf(core, &sess->seq_hdr.buff);
+ 	}
++	WRITE_ONCE(sess->mbps, 0);
++	av1e_core_update_load(core);
+ 	mutex_unlock(&core->lock);
+ 
+ 	av1e_session_set_state(sess, AV1E_SESS_CREATED);
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
+index 80f62b75f3f1..1a3a608cf7dc 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_session.h
++++ b/drivers/media/platform/qcom/av1e/av1e_session.h
+@@ -141,6 +141,8 @@ struct av1e_session_ops {
+  * core->sess_lock.
+  * @last_fence_id: fence of the last submission for this session, waited on
+  *	before buffers the FW may still access are freed.
++ * @mbps: macroblocks per second while started, 0
++ *	otherwise. Written under core->lock.
+  * @boot_id: core->boot_id the session was started on. After a reset the FW
+  *	does not know the session, nor its fences.
+  * @drain_work: fails the core when a drain does not complete, restarted by
+@@ -164,6 +166,7 @@ struct av1e_session {
+ 	struct av1e_dma_buf int_buffer[2];
+ 	struct av1e_seq_hdr seq_hdr;
+ 	u32 last_fence_id;
++	u32 mbps;
+ 	u32 boot_id;
+ 	struct delayed_work drain_work;
+ 	bool pm_ref;
 -- 
 2.43.0
 
