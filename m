@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500580;
-	b=UjHOR1PMQFTgprj8j8LgFTFRlvy/RhhtJbTG5sdJrp46O6nhS1NaGtpXuFo15f+S5G5p
-	 mNsdOUDw4Zhgde+PTes1Yr1jSo7LjYYqYWcx7v+/akkjeNLLEnRck4nnK+d+1ra5NxQ8I
-	 KIOEn+G9BOoB2ShrEsYAYf0Bf2Wai4VIDsIG8yo3uiHobJ3p/XAaSFkpabF+X87RfkOD9
-	 uHy4gV1KpLEXej4zYKvk84Y50mTHg5V4Qu8QAWQV8h3mWLsxNIfwI+kOAjpduG8I0UUyM
-	 LjSU2Jtr+hk6Pm2Y/l+EFcqD3NT8PeUMbBH/gFoHOEUj52h9AMquUGxZlewRYnE397g==
+	t=1797500725;
+	b=tf2e/mTNdoL/99wyReDz75Nnu8ZF9x83S+L/yvo90GWneElkPACeJBFk6caa+GJViECQ
+	 Hyr94Q2fbHMOUGpHUaXQUTxzdYImL8uScAeSTIfCuN0Qa9rV9Ek4IdH3UtK58d5Py2dzZ
+	 5odawzdHvy1ItcmB8hik3qEEDQi+4Dtr621CQ4k7ut6MXa949rNi0Q5ig75BBvS6JWtpE
+	 7t77/FmRgESYQfy9MXdbOkOw9ldmPzkAcgFpZECkUHndJWGFy8kVEYyEQ85mMpCUkTmOO
+	 JBej7+MJyX2zQrYH1d7xyMxdqBY+R1GIWdG44EicsQB+kTFdrUXrsRYv7G/Z/dUYk2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500580;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oYQps7GF19wgtmUFX4QoP41lkTRzYO3MFDizypgSFOQ=;
-	b=XHlBvZbcLptVvm5FtT/+C7YL5AB+0WteQQCmxaP0O5Ha/FxDOQ4ePntW7gEdffQoutxD
-	 2xZcnK8qIfKp2ljMWJutMw8lq3H1uk+dujhqJP4tSS8pr8ixB3Yk262FzzvqxRjMaR7TX
-	 BNh8JHNyq2DSNgIGOMaYmqqOQd/C2k9h2LQ0+FT9sjhKSVfgff4+Cj2SGa0smlC9IELnc
-	 8Y8Qix1eSb6z1CKsKpRrtppQS1rH0kO5sNx615CIqGrS8iAodTSVQAy2nALDM+7gpE++Y
-	 F7uSIIML/EZlYfyYDVLQwwD3MKMMB1BBr6aZXpxO7uLQpDwxRPnNfLtEoy+YjvwUkwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500725;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jW9Ez9H5dludMyIA6b92aKY5ul+sUZPNpKmnEscSrvE=;
+	b=aPWimGGqY9iToykQmZUoWFlvZnd1OyuytpPwGNo2ifD4Sca7xGXUBn3/VpdRrCueKt1m
+	 Y1bcJ1YNFQoiENtnQCtuMm0dDwg8/XrnbC/+Jr2LfFWixdbw0vXFRvPsQqzQGu75UeJ7c
+	 Ae0hEZYpDoKBWNtRSWjb7jramEh0FYpphWz3vRdQ2sXZmlllTt9Qr8M/E6+5xZjQzxx1k
+	 g+QUsf2DI7+jxm8hFXqPTFm+7awddwnaTUcLGOrGCrC/yVgBxlGgf0rjE5vypr6ROk82i
+	 SjLz8p6mFdeQ7bu/VVwJPRH9qJi53u226hTZ9QsZ48FppZxGxCsHZclogCPtVpONlQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCP8dmT5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2Oi6rQs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iihiTntC;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6293E606A31D;
-	Thu, 17 Dec 2026 09:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F83606A338
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F83606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCP8dmT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2831F00936;
-	Thu, 17 Dec 2026 09:42:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500579;
-	bh=oYQps7GF19wgtmUFX4QoP41lkTRzYO3MFDizypgSFOQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bCP8dmT5QPUPjDbvQk+LPMV20o+CbMU6OOJ4ueK8oYpDNzg9+3eCVPdOUJVwbB1Z6
-	 hyiWfY+hLXEf5mFzihy/z/VqTICMIRhKt28icxX3Iu/0LDIWFWmHuCFuQiapubYeo+
-	 winKasyY7CCjK443+fy4NojrkRTkqZudgfZwPk2UsO6X6sOmc3IefzBsz0irO9QX22
-	 djtFxh6FQz389XXwkZe9Bs3BNe2WPxIQslZFCQ4h1yvsXpDzpo7YUp5QowhqEkq39f
-	 KKGA54dXi9BN9jK3zfHJR873fXJVr45JZ0vZiF80fvFUepdqoI9KOTbeyjMO2lso0Z
-	 HlaVD/8uVV3Vw==
-Message-ID: <sashiko-outbox-274912@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 12/15] ASoC: qcom: lpass-platform: fix the interrupt
- handlers race with close
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-12-e7923adc2ccc@linaro.org>
-References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
- <20261217-topic-sm8650-lpass-cpu-fixes-v2-12-e7923adc2ccc@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2Oi6rQs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iihiTntC
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3WQ2772844
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:45:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	jW9Ez9H5dludMyIA6b92aKY5ul+sUZPNpKmnEscSrvE=; b=b2Oi6rQsn1BqHqCB
+	4yU4n640hHujuUdzljNspfZUvS6DYv65Nf3IrgSZ0os0NptSP72ObAd/IewTlLFJ
+	QVMGBEsO8DyusThDPPmFaT5AnBTgznZLHPtHC9XWhpYYKT/Hem8F8Alhnia3H1TX
+	pjIUr0/Hpl2bzKBxJkmIJQbTjqZC7VPGlgY/cLKCcwC0MEdiGcV8wJqHasOXkVJp
+	ibapiqh9bDnV7sW9WKUgyFlXZ3qAllN9HAG232eo/DmEQsxhG02xfB0ddUdrYGeN
+	dWHUwq/auKbXp4hHcpt0lZxFWSpwA02votLnqAK6NLWVC9g6ZdsQ/EsXxTXBS3c9
+	AWwPOg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e38u5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:45:23 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-5360b8cf8f5so1571391cf.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:45:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797500723; x=1798105523; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jW9Ez9H5dludMyIA6b92aKY5ul+sUZPNpKmnEscSrvE=;
+        b=iihiTntCh7G3snVU9k+FV6g5EGQ7YJSRDUGJOSjxQSUV2pfv8OibxQuTz6op6hJ1sb
+         3FD8+WMW+jYiMkliHCW9Sgt82cBbSo5C5TnDrTxfogMMjoxFkYxNs60MdUEGQP3ChM3y
+         ZiTEkWdRctzr7uyTCiXdaQHG0orBLV3rsiWMFlPIj0TuoZe2pWuL+U4XPgengmSZahuY
+         p4/iIqaBLSmiM6lMpx6samhp/867jKiiNHxVDqLuhUWnJzS5iCW0fJ1jP5I0bRNE/ZiF
+         716p4u7B0iaWmAHPdoXn3mqegB2iSaZz3pFP1Y4V6BK8taiT+tvBoJ4A3x08IC+NcOF0
+         FfHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500723; x=1798105523;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jW9Ez9H5dludMyIA6b92aKY5ul+sUZPNpKmnEscSrvE=;
+        b=iflUJi1Nu79NLEezbzlTRYOmxc5cbsoBoakRbadGRPCEMubCI0/VNV5I0PLa3Ji/Sg
+         upoDZhHOSukn5AJUCoTHaXs6yUvNJB+NTCu7dUdyTQobnNUNIVnzqIRsz3fTpi79n852
+         gfKQW4Kwta70VDRJrCH3a1m2RcjJpcLeQmB3yFHiNbA9nwhywQSdwbmKbST4Dub9EZQQ
+         1TDy2gvdIRqww0Q3JO1zYOU42/GrWqHJ3IQgwAy+H6reG+sMrUYud8hpZGIN0C+qVkue
+         dQkYScMrD3PKaukXkrkQEu5L/gm/GnNP0AxH8kuZNQFPVjvcfTExPAEc+7xa18SQo3Ck
+         PvkA==
+X-Forwarded-Encrypted: i=1; AL+hErHpMP9u0Y2R2XgmM+zKMQQsXBztrK5jprVI+f4M/0LoVqBY3CFKPQUcicV/CrA5oUzfMcJzK6g5VdCB@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1/SpVD4vTSg2fX+kwD2a/I9wwTDNzuf+bSG30+CCmLSnR7473
+	iFiHidDuGe5LhHJLpFnsYGNmmah5Z2sZM0zXVeV1dSfTtjX4mAG19uNjN2rpwxdmXr7QAX6QRP9
+	QPuCQWOsAK31XT1QMCFRBIjeluwZ170ZAgAWdFDJmGFf59v0Mr9J0u4edrCPxZOnx
+X-Gm-Gg: AZFdTZdheipPcVdBlIFHMmRUE11tKyeZaJ3ZdOC5+FUEFOb8y4OGvCYJF4zCd4Zeqhx
+	atmvQm41sNn9avAVoOEMXiZM8llK/ac7XyyFWFfIeuNk32J86QJsu3oBDD8IVzr3EdCXcPFUiut
+	70PQb0xX0RgrYVsagovW4JA1SHdljDiZdr0N9nSR4qugEZznIrpzSLgsIw7hwu0BRumcrXzP88d
+	xIj8quYowtwIgfO31lEKm7o2M47FPynoGIIWBF+UDm/p4wBea1NkzKXBUQZZLf3XuCZ+r21k3jp
+	kWM7WwpDWd4C02GG2vW0kSv5WdWzS4TEaluFYd5DfpPK7vCjYXZ/4KJoDIOu2vVEGFdoH9xWE1A
+	JHHxPFnrMf/Q5/h2EJbLyz/Jf4snulL+SNOLV8JwZHKzLBfFeoHXfsEtQOtS0vCs9imOQb5DbSM
+	jmaxQlPw==
+X-Received: by 2002:a05:622a:17ce:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-56050793154mr21601431cf.0.1797500723040;
+        Thu, 17 Dec 2026 01:45:23 -0800 (PST)
+X-Received: by 2002:a05:622a:17ce:b0:54b:18a5:ce08 with SMTP id d75a77b69052e-56050793154mr21601021cf.0.1797500722443;
+        Thu, 17 Dec 2026 01:45:22 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e9083esm162273566b.18.2026.12.17.01.45.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:45:21 -0800 (PST)
+Message-ID: <15665ab5-f980-4fdf-8054-db89cb6b7e8b@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 10:45:19 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,133 +116,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:42:59 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/6] arm64: dts: qcom: glymur: Add camera MCLK pinctrl
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>
+References: <20261208-glymur_camss_dts-v3-0-29cfeb218683@oss.qualcomm.com>
+ <20261208-glymur_camss_dts-v3-3-29cfeb218683@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261208-glymur_camss_dts-v3-3-29cfeb218683@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23af33 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=E8diq5zZyDmVptx5oioA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-GUID: v3daCdCeMJQshWV7QMRJ0OsqcTPckQ45
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfXz8RXyKxxHw5B
+ JJF5rHNNiAOtfVtUTPSFpCM4n8WlGSm11piWtdr7YhphAtc2bOqat1TpxQOS8Omn5Vb42fd/Usp
+ iu9QfLIXbh7Fk8yn05+2dGzs76jthX8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOCBTYWx0ZWRfX4KpKuHA458RP
+ //K+l0XbVOY6JmjfRKkw2rv9Aro3HmfvGDB7Fx4psHNZfzArGEKYIBBxu1UtFBzyCVtPNsGbtnu
+ xy+hUKLcg06Amb3qYfKIYCJy0EPdMgvaPDQSEo3MiBU7l7aa9o4eXz8W4BKxWrdeVMnxxBTSbZx
+ feP4eth8L89JLiojrhGCgADXKTYXtSJvVCjaqU7BtJ61j2ULAdV0GH1DDwTK2CmFdJ+uhMqlLGV
+ w7o6hrz0tlyOW7R15yKBU/PlYLifBG7+e558Hf0hxkEz3xxOZJL4sdUgbLZ57+jvTX2W2ld0QJP
+ QwyCbH6JUUe8ySpLS9aJj3cXD4c/hj45S6C018QoviyU3SmS37XWOKvw001PciYdIEqZ7srP+MU
+ NbZOMZANwffQ6X7UEHtHxcSHtaovpqxsxDzrzYbnJ8ycjWRTCIzImSUW6C2zSZ4p5Ya8tHHdq5A
+ YXIeRqlt9KnXhDD+D6w==
+X-Proofpoint-ORIG-GUID: v3daCdCeMJQshWV7QMRJ0OsqcTPckQ45
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170038
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] ASoC: qcom: missing release/acquire ordering when publishing
-  substream in open()
-- [Low] ASoC: qcom: inaccurate Fixes tag c5c8635a0471 in commit message
-- [Low] ASoC: qcom: regmap_read() errno stored in irqreturn_t rv in CDC
-  DMA IRQs
---
+On 12/8/26 10:03 AM, Nihal Kumar Gupta wrote:
+> Add pinctrl definitions for camera master clock pins on Glymur.
+> 
+> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+> ---
 
-commit c675db0d2d502898719f90535228d450de9c1501
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-> ASoC: qcom: lpass-platform: fix the interrupt handlers race with close
->
-> The DMA interrupt handlers read the substream pointer twice without any
-> locking while lpass_platform_pcmops_close() clears it, and nothing waits
-> for a running handler before the substream runtime is freed, so a late
-> period interrupt can pass a NULL substream or use a freed runtime.
->
-> Load the substream once with READ_ONCE() in the core LPAIF, HDMI, RXTX,
-> VA and WSA interrupt handlers, only for the channels with a pending
-> interrupt, clear it with WRITE_ONCE() in close and wait for a running
-> handler with synchronize_irq() before releasing the DMA channel.
->
-> Open also published the substream before the channel and the runtime
-> were initialized, and left it set when failing, so publish it with
-> WRITE_ONCE() once open succeeded.
->
-> While at it, check the irqstat register read in the RXTX and VA
-> handlers like the other ones.
->
-> Fixes: c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver")
-> Fixes: 7cb37b7bd0d3 ("ASoC: qcom: Add support for lpass hdmi driver")
-> Fixes: 7d7209557b67 ("ASoC: qcom: Add support for codec dma driver")
-> Fixes: e3d64d34720b ("ASoC: qcom: lpass: add support for optional WSA int=
-erface")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/r/sashiko-outbox-250234@kernel.org
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-[Severity: Low]
-Commit c5c8635a0471 ("ASoC: qcom: Add LPASS platform driver") did not
-have the per-channel substream[] array, the double-read in
-lpass_platform_lpaif_irq(), or the open/close substream slot handling.
-Those were introduced in 4f629e4b8705 ("ASoC: qcom: Add ability to handle
-interrupts per dma channel") and 022d00ee0b55 ("ASoC: lpass-platform: Fix
-broken pcm data usage").  Should the c5c8635a0471 Fixes: tag be replaced
-with:
-
-  Fixes: 4f629e4b8705 ("ASoC: qcom: Add ability to handle interrupts per dm=
-a channel")
-  Fixes: 022d00ee0b55 ("ASoC: lpass-platform: Fix broken pcm data usage")
-
-> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platf=
-orm.c
-> index 7a264b0abf458..e77103702b925 100644
-> --- a/sound/soc/qcom/lpass-platform.c
-> +++ b/sound/soc/qcom/lpass-platform.c
-
-[ ... ]
-
-> @@ -376,6 +377,13 @@ static int lpass_platform_pcmops_open(struct snd_soc=
-_component *component,
->  		return -EINVAL;
->  	}
-> =20
-> +	/*
-> +	 * Publish the substream to the interrupt handlers only once the
-> +	 * channel and the runtime are initialized.
-> +	 */
-> +	if (slot)
-> +		WRITE_ONCE(*slot, substream);
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Can a concurrent DMA interrupt handler observe the published substream
-pointer before the preceding runtime and channel initialization stores
-become visible?
-
-CPU0                                 CPU1
-lpass_platform_pcmops_open()
-  runtime->private_data =3D data;
-  data->dma_ch =3D dma_ch;
-  ...
-  WRITE_ONCE(*slot, substream);      lpass_platform_hdmiif_irq()
-                                       substream =3D READ_ONCE(...);
-                                       lpass_dma_interrupt_handler(...)
-                                         ... <-- stale or NULL runtime
-
-On weakly-ordered ARM/ARM64 CPUs, WRITE_ONCE() does not order the prior
-stores to substream->runtime, runtime->private_data, and data->dma_ch
-before *slot becomes visible.  On a shared IRQ line (such as
-LPAIF_IRQ_HDMI_METADONE in lpass_platform_hdmiif_irq(), or an uncleared
-status bit while another channel is active), a handler reading the slot
-with READ_ONCE() can pass substream to lpass_dma_interrupt_handler() and
-dereference uninitialized runtime state.
-
-Using smp_store_release(slot, substream) here paired with
-smp_load_acquire() in the five interrupt handlers would order the
-initialization stores before publication.
-
-[ ... ]
-
-> @@ -1254,16 +1281,25 @@ static irqreturn_t lpass_platform_rxtxif_irq(int =
-irq, void *data)
-> =20
->  	rv =3D regmap_read(drvdata->rxtx_lpaif_map,
->  			LPAIF_RXTX_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
-> +	if (rv) {
-> +		pr_err("error reading from rxtx irqstat reg: %d\n", rv);
-> +		return IRQ_NONE;
-> +	}
-
-[Severity: Low]
-Should regmap_read() store its return value in an int rather than
-irqreturn_t rv?
-
-regmap_read() returns a signed int errno, whereas rv is typed as
-irqreturn_t (an enum with values 0..2) in lpass_platform_rxtxif_irq(),
-lpass_platform_vaif_irq(), and the existing lpass_platform_wsaif_irq().
-Using a separate int variable for regmap_read() avoids storing negative
-error codes in enum irqreturn and passing it to %d.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
-50-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org?part=3D12
+Konrad
