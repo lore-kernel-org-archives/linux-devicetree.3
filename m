@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489479;
-	b=tFa5hFebph1y6r/di3tJN4WeIHE9o/0YJtdpbJSlCqaIsIHlyRi1xZQJk9ZnuMO8mi2A
-	 /Uw6ehtogR1aluhkd9ucnzjFUICzpNnyodXAb0BFB4wP1jOIkbHiGDaPvBmXYRl5wqxGM
-	 pgC4HaXSPx5l49MspJHGTs18UbY7a8OEUsB2D9zjOg+bZHzE7iRokvR5wVKFO5cEXDMea
-	 M0KGopkOZoaqWpzzCb4Xaoe4Ehj06gwwOIqQgjwobGPwsJYhhn+770vNmVdGOkqJ0TBjN
-	 jxSkLkSOEqYEkNqr6Ut9ogo4W5CKbf6THZVWQGrK4j6J4MzNBwPhv1yMKk9+ZBi5hRw==
+	t=1797489492;
+	b=FAI44NFTSEZ0BlFGDR4HDMtFRDuv5D5qBIhFzQInwUfO0e92TNzPnM1YELriQTMP7Coj
+	 9L91ulpHq2+N1TOgyROQjpS0BsQhPMB3jF2RKlQsxBvH3o8FFOfBakbebU+v6oYh5d3CW
+	 AxS+fxlPK/MH9v6xGOlYDiOnhv+bxCqXk4riZH5iTYxQrPCTgnszp6z8uJImBq8XaZMVw
+	 eiqJpxf6VyULBJ0NBMaTzcBOwqwCFiteqD3aTXsEg7JOMf0R4I4VYRTN/6d8ci5QoCPJx
+	 FbTAxJ+z3cajvLstotCj/LLjlI2SUzp4N89De7KX+pvtzEK5PXX83TZfn1IhRAOfejQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489479;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
-	b=fwGu0JFLu1Nzfgu4bDZVfjpEfFj71dXFjPyb/qF2cHs0RNTHOau/UwehK1ROT4+CGKvV
-	 v57g0W9GsxftbFajtQrRR6EiGRc7HZqj+Z+D3mgceogB7RD/5bdw1niWGWisY+3p5gWlF
-	 MjVYGrKl6rTAM4hKwhGbAUSxwMxEnzr12lW3NQq7vE1Vb/Zg9O44OQD5zmbUT44F7lmG6
-	 2XKVuP/vbkDriTmoe1hMZt5pKNIqv2txcCrkpCchuejWbCjlmXIQcpG6d0Krsu8ruZ8L4
-	 vRSFroChRfXtk/c3nMNQHlNjy4yQ2pQ1L4zJU9kOlAnQW55nq1FrTp8O4/0pS51g4PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489492;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6HAOxRDid4zLvuSyo02vJ60ZNV80hzf5qJlKru3ASXo=;
+	b=XkOs1xxUxk0U3BdbfzQKjx4pDo0v9Q158T+a1AcCrTeEydl8qsvsq8t0vHC2pnwFEKCF
+	 6mCvnxABV1jgKQoM+1vdVw5qi4mUifDGD7N0vhlUK7EjMfB+/1NjSVhZKt1esznhNcQcV
+	 zYZRR1gMJlDuItMgfUA1RUEQIQ6bIdmDvQ+hC5NDRAhP09kIRN1de9a1y3nI3uB5IHusT
+	 U7cION9X0N8JTmPEJti/XXlvrJ6Zap09mkFPVCV9jwsDextqwHDzPf2hVw6M5sZSl55jG
+	 5fAQqbyLp1Z6l+xxnnKJMUWWzRq61BGkKimq2l6d8E6BFTkPYPrLMmbqkmq8rJnGaww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hg4GND2M;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NNOYvKVM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyR8qZMq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE50C606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE50C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EB8606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:38:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hg4GND2M;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NNOYvKVM
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bMu91451928
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:37:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=; b=hg4GND2M4QkoLU7E
-	wLr7rMfB9qsl/4yL6WPlteVi1Vpmoab0s3TeXnsqt5URr9W3HS62IL8b4XpwYMDA
-	4pU+dLtgLZjNIBh2HiLyr9rip9J8UwsFe5/BJ9ZI58aqbWTEXNG9YIz3hDp3YWMF
-	9UExiaq34CYXyETZG1m/IrenXR6yl/CVII1r+oannGFATkkcSfqUDa6ZnMd74Cef
-	ZnmzjYJXa8xHsQ1jTU7xxydGl6TVSjBd4lZfEVSYT3/QMPLkImoZHX6l8/oggEWN
-	iq92wrIsjj+EJULN2o6BDI3M79IPCxP9WzdZz68WfEcq41Xgv3rM+1keQmYcxnfX
-	7gNC3A==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkxrbjwaf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:37:57 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so402852a91.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 22:37:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797489477; x=1798094277; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
-        b=NNOYvKVM0fYJF7fGl9PU3xR5U3sCjPXs/g7dziD/N+MJry2hAPZW8dNpp182Ga6VbH
-         nJPWsgvuSrgn2N6f5V1XeQDfiF/1H90Oy6DZjmzi4v+m+Buf5K7t9J0cOfmr9I7NF/g3
-         ZebPQ+Af/HF9IJTr38Lgein25PhNDPEHeL/m6fo1m2zWQYHvFp6W9K/D9X7fDl8MSX6y
-         soI9xJwls/8tEdlP90G021PCYxtJ4HbMwRY8kHXPOGbmceyQRxQ3Nga8GCeu3/65YHXN
-         ViFxoaBPjK5W22jtwb/9dUgd5oYPKP+xCK9MgRSzaWR58B58UK+wfZz2KzeZAwKNsq7h
-         lKKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489477; x=1798094277;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=upvmvP+asZebzKz3ErxYRx/Ir/dJjNWxpJivBgWUISw=;
-        b=VIYmZrlVNI1oGnug7rDYGAiNXRy3yIdlej5BLRSjoc3m6FhvtbVjhNcSZW6Mfu5Suo
-         QEcHyndA5P81Nmul+gD9ZofndPYSMNUfSAloSgDMCul37kNg2SvMj0lTKBapfBlo1xas
-         gHxHp36NYDvsVmaOVo4Yyu/Vm+xPmV4gzePC48nTWj9swbztH3KL9zXLEAe9gooTXGZo
-         GLaTe0pfJchekOLVYNKcc30GNzRlG0FrcdL8ccL7jjcOdt5V9f4S5D1RrjOgCnRBz3ef
-         1P7LUmIfHEfffL/XtF/7vwNdgyr7yBKAPoah4lYshO3uIftGpjnR5KdJf9yyFDmW0cRG
-         qs9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHfk0XTooBrZkwO7HbRzzudN5OSXdkgOsBXkEqeikrrGhLptyfC2pu93Ay/WgXB9co/ppG4KubNFPkv@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjWLO0RhSNSyaIJZob5NFFhzLvG7jQgWcHWVf3Xk7+BRnf7yX/
-	BNJTpR7aKX0Q0Yq8ay+iqSJRAx2HCr9WZSqofWsxrAzrB8YD4kEtaG+/H9/Kw2oNFTEco+zilUG
-	8/2EwbxGkzBN2ebRL3IzYf/ifFP0b1DHpJ1JTTxOUa1pL0vJAl9rpGHca9XYKK3qd
-X-Gm-Gg: AZFdTZdJndOtw6bwht9SS2n2zg9fXymJPVhqhvNn5lnwBW7NkAR5/2MLTZBT/tRWmKm
-	CkddgoJA5Z9FF2d161+sGUpGaNw78/RneU+XXOf56w1fQjEJcKtxDaQvWHU02dLIjOKzWZcULKk
-	H7Y8W5DvuVWCqQhYgEZJPi8uKvEKDbA2Dl74ieudg449Yna2WFwQb68kTWQRNpTDHOauGYg/Zz1
-	5+cKDpUKCM0ysiAwPhYDDORa0AbHImj3ZlntQ0lJjMGSoLIKAWARS1K2WVTfznLwndx7zMY8voP
-	hpGEd/thxvbUSV+ESV3LkaxevXPW3DFDNKZXIbV3BuplqUr1d4PCPzrwAv/0xlIRiu1au1+0OlC
-	hKBCuwuPj8kejlKNdM3PYPmAED+gt8EPLTEMe5nExZgUWjP50evaQc3nZIHfbbnEL+odnhW1Dv/
-	PrFIgLrCosryUqatrvnUMt3qLNZzJhmQT/Wb5VCz5focltQ4o34GgOog==
-X-Received: by 2002:a17:90b:530b:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b9702ecdb3mr625325a91.54.1797489476650;
-        Wed, 16 Dec 2026 22:37:56 -0800 (PST)
-X-Received: by 2002:a17:90b:530b:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b9702ecdb3mr625299a91.54.1797489476138;
-        Wed, 16 Dec 2026 22:37:56 -0800 (PST)
-Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm13901316a91.17.2026.12.16.22.37.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 22:37:55 -0800 (PST)
-Message-ID: <e671314c-10f3-4f91-8cb2-63e509f9addb@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 07:37:49 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyR8qZMq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FE31F00936;
+	Thu, 17 Dec 2026 06:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797489492;
+	bh=6HAOxRDid4zLvuSyo02vJ60ZNV80hzf5qJlKru3ASXo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IyR8qZMqSgR0Zd+7eJlY14S/+LkN41wyosAzzxztY2FxlrsjO2Sk96NDvsf4Dmdab
+	 n2yZLUzfOtvKwUBrhjDedT4AExyEu6QJwkMGkSibLbvPy+GI1Yb5hq+cxuG7yTVOAK
+	 5IOnWParbDJ8DDE183N+in76WlAteixZcwdVGGtV4wFxT7w5CaObv3MgusF6giuy3N
+	 ffjb2si0JG1LQCFiM9JrSCj61ooX8RW1rK8XuvrJ1Ayuky03rcpF0hDTwicTxSzOK7
+	 Cq/6bIevgK12KnzdamNLWnIlpRpVlN163xSNikTxHN59mPIEK6O3vs/76BAvNbtMSs
+	 nXsNazkfgtDuw==
+Message-ID: <sashiko-outbox-274610@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive
+ devfreq scaling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Marangi" <ansuelsmth@gmail.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261216063717.1771359-3-ansuelsmth@gmail.com>
+References: <20261216063717.1771359-1-ansuelsmth@gmail.com>
+ <20261216063717.1771359-3-ansuelsmth@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,104 +61,198 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
- hardware
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Troels Vognbjerg <hekatombe@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
- <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
- <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
- <4a844159-3d2e-49be-a834-af210e955d7b@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <4a844159-3d2e-49be-a834-af210e955d7b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: Vfm4WqDnEH6cGco_AcxI_eNYZMOAZCdq
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyNiBTYWx0ZWRfXw9ujx0v5oyBI
- AWaCM/5Qbg0Y/9UYdv0kvTEiVdluXPSB/0Kh0VrM0b/GMYWdEw2cZvDXvi0/jCah3J9ogn+oQsM
- YR6WW7YUw9CoavA+sS9Q3f+HrkskVYc=
-X-Authority-Analysis: v=2.4 cv=BLgmP1QG c=1 sm=1 tr=0 ts=6b238345 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=XtZBYczjblesILEFfuEA:9 a=QEXdDO2ut3YA:10 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-ORIG-GUID: Vfm4WqDnEH6cGco_AcxI_eNYZMOAZCdq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyNiBTYWx0ZWRfX3/5VQm+rIYnA
- tEh4EmW6mtOzLtVe9jFSfeq/dmTI54odJd4804e6s/UQeU8wKjfcdbXYlYSgfG62g87p2lzY4V6
- oO6CvXw0KQC8IapBD6bpR8Q8cPkiArrqh54mrUAqFFfkDrGOUH8dXcimKlxqpsBzh2pd9sJXCXt
- d5ml3INHw6bLdJVON29aje5hYn7/Y5Vr0AovSujiVITCtC8zIWbnCdabukvY5XKkasuGqegKTbX
- tQcQu2a80ebsyGi6YrEB7/ahDpm2Fzeq4r0ayw9YUIdc5CaDwMC59ZLwG1c2geodWZ9q+x7U6g6
- BNTNdJzGEzkNRLMVmujKHj+Vn6saemGGHhcAtN2NG3HapSDEkt9f8LaXH9k65K3f3/a1mV5jMFC
- 5j3bbSe2YmTV2/2TgUqrhVVlKfUBfnfUBvD7murmPtDxsp/Ejgn1fanEAah9pUNplYi7ttsvZ7v
- mSsp+F0VY0QRoBCQtSg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 lowpriorityscore=0 adultscore=0
- impostorscore=0 bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170026
+Date: Thu, 17 Dec 2026 06:38:11 +0000
 
-On 16/12/2026 13:32, Daniel Lezcano wrote:
-> 
-> Hi Krzysztof,
-> 
-> On 12/16/26 08:43, Krzysztof Kozlowski wrote:
->> On 15/12/2026 16:13, Manaf Meethalavalappu Pallikunhi wrote:
->>> The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
->>> that provides power monitoring and limiting capabilities for various
->>> power domains in Qualcomm SoCs.
->>>
->>> SPEL enforces power consumption limits to prevent thermal overload,
->>> maintain system stability, and comply with platform power budgets.
->>> It provides:
->>> - Hardware-enforced power capping with configurable power limits
->>> - Time window controls for power averaging
->>> - Energy counter monitoring for each power domain
->>> - Automatic throttling when power limits are exceeded
->>>
->>> The hardware supports multiple power domains including system (SYS), SoC,
->>> CPU clusters, GPU, memory, and peripheral subsystems, each with independent
->>> energy monitoring. Configurable power limits are currently supported on the
->>> SYS and SoC domains.
->>>
->>> Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
->>>
->>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
->>> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->>> Tested-by: Abel Vesa <abel.vesa@oss.qualcomm.com> # ThinkPad T14s Gen 7
->>> Tested-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com> # Asus ZenBook A16
->>
->> Drop both.
->>
->> Please drop the tag, this did not happen.
-> 
-> make ARCH=arm64 -s -j 32 dtbs_check 
-> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
-> 
-> make dt_binding_check 
-> DT_SCHEMA_FILES=Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
-> 
-> They are not applicable for the Tested-by ?
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] net: airoha: mandatory devfreq/OPP breaks airoha_npu_probe()
+- [High] net: airoha: npu: optional DT/Kconfig absence breaks probe or
+  uses NULL clk
+- [High] net: airoha: npu: devfreq/clk probe after NPU boot lacks halt
+  rollback
+- [High] net: airoha: npu: premature drvdata publish before devfreq
+  probe causes UAF
+- [Medium] net: airoha: npu: target() ignores flags, OPP rounding and
+  *freq update
+--
 
-That's a build command, just like running 'make CC=llvm W=1
-allyesconfig'. We do not add tested-by for compiler stuff, which is the
-same here. We credit tested by for people who actually test on hardware.
+commit e0e53b3eb7a1d06a7f91267b1df4850debd13b33
+Author: Christian Marangi <ansuelsmth@gmail.com>
 
-Best regards,
-Krzysztof
+net: airoha: npu: attach passive devfreq scaling
+
+This commit acquires the optional NPU clock, parses the device's OPP table,
+and attaches a passive devfreq device in airoha_npu_probe() so the NPU
+frequency scales with the CPU.
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
+net/airoha/airoha_npu.c
+> index edec6b1118956..533c97b74dfdf 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+
+[ ... ]
+
+> @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
+>  }
+>  EXPORT_SYMBOL_GPL(airoha_npu_put);
+
+[ ... ]
+
+> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *=
+freq,
+> +				     u32 flags)
+> +{
+> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> +
+> +	return clk_set_rate(npu->clk, *freq);
+> +}
+
+[ ... ]
+
+> +static struct devfreq_dev_profile airoha_npu_devfreq_profile =3D {
+> +	.target =3D airoha_npu_devfreq_target,
+> +	.get_dev_status =3D airoha_npu_devfreq_get_dev_status,
+> +	.get_cur_freq =3D airoha_npu_devfreq_get_cur_freq
+> +};
+
+[Severity: Medium]
+Should airoha_npu_devfreq_target() use devfreq_recommended_opp() to round
+*freq according to flags and update *freq with the chosen or achieved rate?
+
+devfreq_update_target() clamps frequencies against sysfs min_freq/max_freq
+using DEVFREQ_FLAG_LEAST_UPPER_BOUND, and governor_passive falls back to
+linear interpolation when required-opps are absent.  Without rounding *freq
+to a valid OPP, devfreq_set_target() passes an unrounded rate to
+devfreq_update_status(), which fails devfreq_get_freq_level(), logs
+transition warnings, and stores the unrounded rate in devfreq->previous_fre=
+q.
+
+Also, airoha_npu_devfreq_profile.initial_freq is left at 0, so previous_freq
+and last_status.current_frequency start at 0 instead of the initial clock
+rate.  In addition, EN7523_CLK_NPU is registered as a fixed-rate clock in
+drivers/clk/clk-en7523.c, so clk_set_rate() returns 0 without changing the
+hardware rate, causing devfreq to report transitions that did not happen
+unless *freq is updated from the actual rate.
+
+> +static int airoha_npu_devfreq_probe(struct device *dev)
+> +{
+> +	struct airoha_npu *npu =3D dev_get_drvdata(dev);
+> +	struct devfreq *devfreq;
+> +	int ret;
+> +
+> +	npu->clk =3D devm_clk_get_optional_enabled(dev, NULL);
+> +	if (IS_ERR(npu->clk))
+> +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n");
+
+[Severity: High]
+Should this return early when npu->clk is NULL instead of continuing to
+register devfreq?
+
+Both clocks and operating-points-v2 are optional in
+Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml.  If a DTB
+provides operating-points-v2 without clocks, devm_clk_get_optional_enabled()
+returns NULL and devfreq registers on a NULL clock where clk_get_rate(NULL)
+always returns 0 and clk_set_rate(NULL, *freq) silently succeeds as a no-op.
+
+Conversely, on existing DTBs that omit operating-points-v2,
+devm_pm_opp_of_add_table() returns -ENODEV and aborts airoha_npu_probe(),
+breaking DT backwards compatibility and Ethernet PPE / mt76 WLAN offload.
+
+> +	ret =3D devm_pm_opp_of_add_table(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n"=
+);
+> +
+> +	npu->gov_data.parent_type =3D CPUFREQ_PARENT_DEV;
+> +	devfreq =3D devm_devfreq_add_device(dev, &airoha_npu_devfreq_profile,
+> +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
+> +
+> +	return PTR_ERR_OR_ZERO(devfreq);
+> +}
+
+[Severity: High]
+Can missing Kconfig options or CPUfreq policies prevent airoha_npu_probe()
+from binding at all?
+
+NET_AIROHA_NPU does not select or depend on PM_OPP, PM_DEVFREQ,
+DEVFREQ_GOV_PASSIVE, CPU_FREQ, or ARM_AIROHA_SOC_CPUFREQ.  When
+CONFIG_PM_OPP or CONFIG_PM_DEVFREQ is disabled, devm_pm_opp_of_add_table()
+returns -EOPNOTSUPP and devm_devfreq_add_device() returns -ENOSYS; when
+CONFIG_DEVFREQ_GOV_PASSIVE is disabled, governor lookup fails; and when
+CONFIG_CPU_FREQ or CONFIG_ARM_AIROHA_SOC_CPUFREQ is disabled,
+cpufreq_passive_register_notifier() permanently returns -EPROBE_DEFER
+because airoha,en7581 and airoha,an7583 are blocklisted in
+drivers/cpufreq/cpufreq-dt-platdev.c.
+
+Because airoha_npu_probe() propagates these errors, the NPU never binds and
+both airoha_ppe_offload_setup() and mt76_npu_init() fail to acquire it,
+demoting hardware-offloaded traffic to the CPU software path.  Making
+passive devfreq attachment optional or aligning Kconfig and degrading
+gracefully would avoid breaking core NPU probing.
+
+[ ... ]
+
+> @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_device *p=
+dev)
+> =20
+>  	platform_set_drvdata(pdev, npu);
+> =20
+> -	return 0;
+> +	return airoha_npu_devfreq_probe(dev);
+>  }
+
+[Severity: High]
+Does running airoha_npu_devfreq_probe() after booting the NPU cores leave
+them running without rollback on failure or deferred probe?
+
+By this point airoha_npu_probe() has already uploaded firmware into DRAM
+and REG_NPU_LOCAL_SRAM, slept over 200ms, started all 8 NPU cores via
+REG_CR_BOOT_TRIGGER, and issued a mailbox command, all before npu->clk is
+acquired and enabled.  During normal boot,
+cpufreq_passive_register_notifier() routinely returns -EPROBE_DEFER while
+airoha-cpufreq asynchronously registers cpufreq-dt.
+
+On error or deferral, devres tears down IRQs, MMIO mappings, and npu
+without halting or resetting the 8 running cores.  Each deferred probe retry
+then overwrites live instruction DRAM and local SRAM via memcpy_toio()
+while the cores are executing, and repeats the firmware upload and sleeps.
+Acquiring npu->clk before MMIO/firmware setup and halting the cores on
+rollback (or decoupling deferrable devfreq setup from NPU boot) would avoid
+this.
+
+[Severity: High]
+Can calling platform_set_drvdata() before airoha_npu_devfreq_probe() cause a
+use-after-free on struct airoha_npu?
+
+CPU0                                CPU1
+airoha_npu_probe()
+  platform_set_drvdata(pdev, npu)
+  airoha_npu_devfreq_probe()
+    /* sleeps, then returns err */
+                                    mt76_npu_init()
+                                      airoha_npu_get()
+                                        platform_get_drvdata(pdev)
+                                        device_link_add(...)
+  really_probe()
+    device_links_no_driver()
+    device_unbind_cleanup()
+      devres_release_all()
+        /* frees npu */
+                                      npu->ops.*()  <-- use-after-free
+
+airoha_npu_get() reads platform_get_drvdata(pdev) without holding
+device_lock(&pdev->dev) or checking device_is_bound(&pdev->dev), and
+device_link_add() succeeds while the supplier is still probing.  When
+airoha_npu_devfreq_probe() then fails or returns -EPROBE_DEFER,
+device_links_no_driver() only marks the link DL_STATE_DORMANT without
+unbinding consumers, and devres_release_all() frees npu and its regmap and
+MMIO mappings while the consumer still holds and dereferences npu.
+
+Since devfreq callbacks also use dev_get_drvdata(), airoha_npu_get() needs
+to serialize with probe (for example via device_lock() and
+device_is_bound()) or separate consumer publication from internal drvdata.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216063717.1771=
+359-1-ansuelsmth@gmail.com?part=3D2
