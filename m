@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507613;
-	b=iJzdjGCOAFssGrLc/h+JpiDaRAj074gxK88FHaQTzJNO19IDFWi9mWAuYs1CHWUE/4z2
-	 Mm3oDNM5J4HEpLunO8Ayxi0/ryxdMskO59mpcNZqoQUmLqbXBxmezrj/IHH40fwk75Urt
-	 ZDZp89tlGj5Yb4IVdYF0efNEBq7FL9d6tA0lw06M3N2n3UdvaDrfVVthxqAnHxKBwiUyJ
-	 ojZHSVY/ZxwJ3y0x6cI4oosvBxHskfDplAm2W9MufUq0AY3OlopUpmSC414WPP8aOxLay
-	 L7+h4xxE66m1sU1hXewIvBBsQgM1uZrmfIiqyoDbzQun6e2Ih2A/T651Q8lCtMivAUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507613;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=dLDBl2tkwQs4/GQZzEEDFDHcCiVhiWF27kcKAQjIGOE=;
-	b=Yp970AuZ493q297di9WmtTchRYjGuFpWs9JUY9r2XNDMlc2aEm5ykQKkTD8P54vAavaM
-	 cUuxa9I/J1OlKEHHhaC84ENpJohKPEmfyDNVLOR172Qb109vuPchw69F22zIf3Xull2LP
-	 574AOpQnc0zB9rqjYk39c0WjvFbjWyC1lVoBQ/07Cr+cq+985bQvjCeYOqWntO+TOupR6
-	 173e8BQHSCBtJW4AGGZPNGnRlQGj3HO1qVvLJe7hXcUI2hX0TWtfjPleIyBPRhM1EJUcc
-	 HA8C/SaGKMK0AG1ZUA8hxzuV5mx5BUJd/PX+9X+UGCLdAVo6NJMbkyoNMYVq8QnPSXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR0NxIRF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797507710;
+	b=TpnoZqNb6QjwiIV9lUaLR2Qa7XZ22bz6mW66ySM66ER7fY82M/AmwHmrGDMVWJcnX9KE
+	 wAUxuijUOminpxHtDZmVqVG65lZG1ZXOZqtX0rrHKq5qv4YiurIFhgs9oOBZReJV+lNXy
+	 p0RuSvyR/ji06Snb3T9inV888HtbGqp/+Y6EMHxrElJVpk1bOdwwJIDRhmu9uzdlNG7qj
+	 A+FcBp27mwqdZvHNTUZt3uqReygEAqLweAccKpCBlSe2CsJC9aJboOv4DVyBOijIOEMzx
+	 yASIN/RYVga6WQ+i29K6g82h+CybBMNYM2S0gUNKVfBAr+mdANOHccP5dhtEJIP3+Uw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507710;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
+	b=3O8sV7ZlBnqPv95MS9n6wiBe1whdStl36X+gW2GFW+PYfXPLO5ww9NIRQi5/ePhh7Rj+
+	 AT570IMEdfp1sMLW3cpEbbac2cSmOXO2i91MuPuQqkA8x8WSfV4byPhbI1JD8t+LEAggO
+	 P/fSwKr2Nd5p11Za5cGajk/1TcxBbzcDxY5BXIqh030otf0p+jDOsY0Zn7cGyt6o0fy7S
+	 0LNGICeauyx32rr7dsmlp0uENccULqVOfqcy/J1ogOeDWZkkbu8DO8IpfaswmEf8fSVYa
+	 dk8iN+8GNvAWT4EFQqyT6/y+7+TgkyN3DvVGsMzRzNz1DCEc5o/bok8S+mUqn2OhaMA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="gihU1/7B";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 162DC606A682;
-	Thu, 17 Dec 2026 11:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28AB606A329;
+	Thu, 17 Dec 2026 11:41:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28AB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR0NxIRF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2904A1F01577;
-	Thu, 17 Dec 2026 11:40:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507612;
-	bh=dLDBl2tkwQs4/GQZzEEDFDHcCiVhiWF27kcKAQjIGOE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MR0NxIRFw6C/3jwiU7MOkZ9R5dcruB+liEA6D3uuxrZfn2qHzSz/fK/kOEA8Bnfja
-	 w5IxSpd1scW9hhadOSKYZyXNoZbL0mSlVg+/ngmjzv+bvLAbW7zelFuoiVIKTfnHhm
-	 cYoE6016S12aJ4ZIDCSzyJKnw7Xh+BEY8S7Kg1YIcxZ0C7K/JTvJC6RyFkEGYxiQTp
-	 N8NjnIdYMxc/zonGh6d6zC0jWZYq/485Hj9lz+U3iPdJcuwvWUIdhm4gx3F/I8vv+V
-	 CuMiSLVr4L4BQcQ3MyKQw1RBpkbIozw1n7Pdst/JxaxMRDcSZyZoP/a/HTzZDxSW9C
-	 HezARbT6YYwJw==
-From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Thu, 17 Dec 2026 12:39:50 +0100
-Subject: [PATCH v3 3/3] arm64: dts: qcom: sdm845-tama: Declare touchscreen
- as a panel follower
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=gihU1/7B
+Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:b1aa:19a7:7038:191f])
+	(Authenticated sender: fdi@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 38A402004F0;
+	Thu, 17 Dec 2026 12:41:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797507706;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
+	b=gihU1/7Bnw952XH0ysFzzPWEK6qKw4qHydSCU7mJhtj/9OiOFaP20bgBh1BJI7VvH2mdER
+	iRX+Dz7ThY3Aqo/7+7ykYOeJE/UK+w3fI2IngtvvAiPhb+CObmZdUDxsKjMILdMPckNjmI
+	BLw44fh/hM7lExXTTW7dySzpzJWRrVlRNlAyo4hx6vOsNoPCS3n9H2rnUIRunXjmvJZA3S
+	XKJwZd+IU5Kl50Ys5CWs1c5NvyxoyZMME0cExyKUOAgiHqAw1AODVAzXYnpcRMe21boye4
+	8Z57smAfqdD6lrSZf/DAJ8L1z6ITgfTLatWRj69QPftRMlveMT+PtIoIawaemw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797507706; a=rsa-sha256;
+	cv=none;
+	b=VqUREd6jut098I2BUfwHSr6X6v1D+BTqaUYFH++sKuwP5DmxhxJUVlEabdcHHxKBD1g/l8
+	x+GcrmBKcW92lfTFf3M1zSdCjuUlTspa/kH1GkpakkeNQRxd+yxiKQY8CtzMK0IBCSgwzN
+	eoRge+rc0D7NXISoYyungtbGKuaclSVRCnVydkn/JPlhR+PIEDmQ14pe/xKbFEAx8TdLld
+	a7pkHXHslcU4sAAv2DjAv6aR81FtaEFPyIdEAI1XF9XYTAy0nx0tRWLlY+5INzsE5C6Bol
+	O1cxRfpYbi2vSgZtKts0pqJh3olvlRws9CikmjupcYJlrHRk1yCpe4+iODmUnw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797507706;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Us/LtKWqM9Py2uMe7mPhyfH0ILDMi7i0+31qscTLdhc=;
+	b=WCY+z+vBQ5JeBvUtdXwK5xrRWiRJ7qON1fRI6jIgSxf2NsDOTYiuN29/9dYS6k1BiNyhvG
+	24dgXI/qnpOh9Yx6y16qEaVI0+5ihOqmLzVpq13HRVfK/FZ2WTtE81Ecm9VUoz+LnI9vAR
+	OGQtmRGhHvD1dQ2I9+m2Md1a8PvCes04ne/O+V5kZeGQTtCuV4robLx1kwH9bFtxa7qhnq
+	+uA+wQcGs9doQeM9g2SA5wgNxXCXnt3BLDN82eIWvicTe0n1hynDTlErwkGI6uRTWrcu6u
+	LutC2M0j7APf158lbLje8OBPuk8DLe5M+GELmgMXKQI3Jjpl9WCIYGegMekVew==
+From: Freimut Diener <f.diener@pengutronix.de>
+To: wens@kernel.org
+Cc: Heiko =?utf-8?Q?St=C3=BCbner?= <heiko@sntech.de>, Rob Herring
+ <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andy Shevchenko
+ <andriy.shevchenko@linux.intel.com>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
+In-Reply-To: <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+ <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
+ <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com>
+Date: Thu, 17 Dec 2026 12:41:45 +0100
+Message-ID: <877bh8t9qe.fsf@pengutronix.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,68 +99,35 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-topic-rmi4_panel_follower-v3-3-8e5d1067ebdd@oss.qualcomm.com>
-References: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
-In-Reply-To: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
- Vincent Huang <vincent.huang@tw.synaptics.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Shujath Mohd <shujath@outlook.in>, Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797507590; l=1463;
- i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=N6/HNmuhZplRy6ZB5q2ZdkbMvclL0eklmw+pcZy99Wg=;
- b=Y64tqyMeS8VekVQ8vU3yEayDV5H5V/Xr/e8Hjfd9gPEPn1TgSH3R7YzDoWy09GdjM03iHidrc
- f1H8MeQEQa8DgXFVGhGNmTvIMEsze0DBIbCMHqapgIJi3wn1FMcc972
-X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
- pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
+> On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengutro=
+nix.de> wrote:
+>>
+>> Would it make sense to demote the console message to info level while
+>> retaining the warning for DMA channel acquisition failures?
+>>
+>> [...]
+>
+> I would go further and also demote the DMA channel failure message to
+> info level. There are platforms with dw-abp-uart that should have DMA
+> but don't have it wired up due to reasons (*cough* RK3399). It doesn't
+> impact actual usage so it shouldn't alarm the user.
 
-Currently, the touchscreen relies on the idiosyncrasies of Linux and
-fw_devlink, wired up via a totally fake supply reference to keep the
-driver probe order in check.
+Regarding the second warning, if the RK3399 example refers to the
+PL330 limitations discussed in 2021 [1], I wonder whether a change
+along the lines of my 8250_dw patch could address this case as well.
 
-Resolve that properly by declaring the touchscreen as a panel follower
-of the in-cell display panel.
+With a firmware-independent way to check for named DMA mappings via
+a DMAengine API extension, as discussed with Andy [2], we could avoid
+the warning on systems without DMA mappings while retaining it for
+failures to acquire described channels.
 
-Fixes: 3ab8216de2fa ("arm64: dts: qcom: sdm845-tama: Add Synaptics Touchscreen")
-Tested-by: Shujath Mohd <shujath@outlook.in>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Would that be a reasonable approach?
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi b/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-index f13ed815c318..678727326c6d 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm845-sony-xperia-tama.dtsi
-@@ -443,12 +443,8 @@ touchscreen: touchscreen@2c {
- 
- 		interrupts-extended = <&tlmm 125 IRQ_TYPE_EDGE_FALLING>;
- 		vdd-supply = <&vreg_l14a_1p8>;
--		/*
--		 * This is a blatant abuse of OF, but the panel driver *needs*
--		 * to probe first, as the power/gpio switching needs to be precisely
--		 * timed in order for both the display and touch panel to function properly.
--		 */
--		incell-supply = <&panel>;
-+
-+		panel = <&panel>;
- 
- 		syna,reset-delay-ms = <220>;
- 		syna,startup-delay-ms = <1000>;
+[1] https://lore.kernel.org/linux-kernel/2163516.Xs4XyuuM7S@phil/
+[2] https://lore.kernel.org/all/ayEsfsfHKgkOdvaJ@ashevche-desk.local/
 
--- 
-2.56.1
-
+Freimut
