@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478147;
-	b=qeSGkvGAIS0I8o/NY2qbENgmqndDbiHGjUXptqBXj6iWQUyaZGVwQ6zxD42Bx2zhJyLM
-	 K7F2DtgSrqqmUoE9opbwg9f+rgMjbXNpzILpwbYu4lNJI45kLcW97tHRG7LWidNYpErb9
-	 Rn0ZYlJCFgUTOj/V3c7gj2c80aRWoOITLwILMVOOmXNyLl7LgvdRF9pPVFnwLRILe7NDS
-	 eKC6FHij/jIYKjZv40MuPrp/0PUITsavjTw+Cf3RP2lPSCFlsUlH0H9+YSgUFPjmnB9nt
-	 zQB/axb/10QsucxIMNHjEIKlM4oKVYFCktfUJUSUZ3gOFdWL5i6F9EeS2LbUdy7eJNg==
+	t=1797478156;
+	b=uDpJxRw+IYi7Q+x5/cbacvEl/srMLmawSCweu6VKJk14KCuvnkNd05345zCjnnglcetG
+	 O8liz6yIYlyaxb4HRHZ5d2lbrGRxPeE8LwbyktcqNvSorxxSHKCsswehP/854/9OEXDlf
+	 HSOtnwdQJDUrLwHN/bW4D9L74yfOKuip9uwkcBLtbNTjIDKt5UBVhNsxLz363IgNaN6aB
+	 L4GS9AQiU+8Z/rMKsix1UZDD/Xw+1+ZI7qXvWgbwsd24rZXcEAFiGZ2Y6hpceUhyx5tcJ
+	 XTdzzM4QGayz4VWdDWE1kANSWhW5oavbZisGdxdrbEcCzkA6/irVWzK0MeJ1Bsu2aLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478147;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
-	b=Rmt3nnkvnKRxgetoaZ1QMK9uNQg2gyWowzqWt9EFDY/nrp99jCanyx3+P8f4Vwy5X5/p
-	 /YK8l2G7NhfpwmiBZQq7VsEZAZn5kVNTrh8r+e9SxbBpHKPh44yWGFjl+gMeKc8eIl85N
-	 FbANUuA1sbwbkPXDXICXgn1+XJmiS4l3H8NJbCuC4CUFbQ7YrUQ1da7da1jYG+8YgJb3W
-	 h7TR6me+1UVq/CC6/SooR7eVLGRDLL8vwNlSYWrX1xFOpbQggCVx2IIUGgz4/MzF62V+m
-	 u1EXw4EHVps2Z6Ohesg+0supeRpB5d7bzW9cY73CKGLTwQxuqGePDSIaxpKu9LuDpIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478156;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iYeTLic/wTBaTob4ru4H4qNyjVgT9DY+6JO8BrXHgiE=;
+	b=PBZ0cDOHgHuN+YsjdefY814pASEpe5fry4EDt+VO2ebqqSCC/0SPv5naVeIxx28LrDst
+	 U5x0i9bnk/jYuD7c+Pab18hsfQv1jq8oIYiW+GpkcS1FMR3Qwlk5jgOe+AedsPaETYnkn
+	 NpSlpn46Wsv0v5JFqqgkHmOgdrHCEB+BLjlOidRi/7CEEk+yG/lX477f8FE2c3kJbxBRo
+	 eLmHxULwAQX2klbptam0m5FAKKnYswCEayxy6SB4EWi07gyxu4BOU94oAIxXVlnkeBh6y
+	 RlDhmC/C13t93rcn3BkdaqCayRVhhWcTefVGa76ef2DXBdoEXei594/mF702K+5wx4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLQ5kTTO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874E0606A320;
-	Thu, 17 Dec 2026 03:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874E0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD754606A339
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d0Lyyl3M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797478147; x=1829014147;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=G4prNHD/BftmBxLdhhmPweazTs1UTS15qpSBG/xjttE=;
-  b=d0Lyyl3MLnbL+zsn2++fghEBDjTf+NyxNUyy+Xlk3WBDlzSMZQ6uAF8g
-   bvW6B/15pX9PRlvNq9xqXZq9IjCDaJh6nJoJvC6SbqPqk9bcsHTOBkRSU
-   O7ECj55faT85K0vjPvEcDutYvSOYRT+07Xg3YEe+0ptrjk4ySpSFLeTRE
-   LmH0BZAzhc2HFYCXEArnm+jj/wgalk3b1g1cLu5F505SBvkYeluIibAGG
-   2CXwelH+0ejNY/fUz/6SrlFj1/2U8whSeSATH0is1y36NTXJ1S51xWnz2
-   PlSuuyztqeGnBHZKolfpxCxju3c6+EQkimz4/Maw7gIadhUbyKavfbI5n
-   g==;
-X-CSE-ConnectionGUID: A21WxObsQ2a/17/8bN+y8g==
-X-CSE-MsgGUID: j6woATRZTOKY1HWxjVDMTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6633352"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6633352"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:29:06 -0800
-X-CSE-ConnectionGUID: KjcuhM88TRO/LvUxcQfnMw==
-X-CSE-MsgGUID: 3y0kkmyZRe+UfE5zMwWy4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18239655"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa010.fm.intel.com with ESMTP; 16 Dec 2026 19:29:02 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xe2At-00000000MGx-3xOM;
-	Thu, 17 Dec 2026 03:28:59 +0000
-Date: Thu, 17 Dec 2026 11:28:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Justin Yeh <justin.yeh@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
-	Project_Global_Chrome_Upstream_Group@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Justin Yeh <justin.yeh@mediatek.com>
-Subject: Re: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face
- detection driver
-Message-ID: <20261217111836.UrsmM4ng-lkp@intel.com>
-References: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLQ5kTTO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 630141F01564;
+	Thu, 17 Dec 2026 03:29:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797478156;
+	bh=iYeTLic/wTBaTob4ru4H4qNyjVgT9DY+6JO8BrXHgiE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CLQ5kTTOI2sev2m2HL/6PPBSWQRiOrZP8Sp/TXlXiv7ffUU/xOLYowv83vnlEki7J
+	 7rU/H9YyCq9pFcT6CFZZziUSFJD40Q1JAUCq2RiU5toiiv7HmCojQhFud7yBvE+8h7
+	 IqUEE7Y9wOMmfEjcmF6NGjIc1SM6uovTw7KeT15sJsO7Do5oo59wDjHoxVrh6f2LsA
+	 U0WVf20w79+Tk0SZiqtNP/otYMJexM+dt/o19EUfMOMY/LEEnhqjYzfp+Cfy9lI1ak
+	 PDT+YOEgRWTouy+jfYYrGSJyUHzkuogJzuUiB1jTMHItl090DfwzIS05Fn9DoYEhnr
+	 ncbGnConW7NgQ==
+Message-ID: <sashiko-outbox-274408@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/6] interconnect: qcom: add MSM8998 interconnect
+ provider
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-msm8998-icc-v2-4-b1179274bd6c@oss.qualcomm.com>
+References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
+ <20261217-msm8998-icc-v2-4-b1179274bd6c@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,123 +61,139 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216103924.1202381-3-justin.yeh@mediatek.com>
+Date: Thu, 17 Dec 2026 03:29:15 +0000
 
-Hi Justin,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] interconnect: qcom: msm8998 max_register exceeds mapped MMIO
+  windows
+- [Low] interconnect: qcom: msm8998 descriptors and node arrays miss
+  const
+- [Low] interconnect: qcom: msm8998 has 10 unused SDM660 enum entries
+- [Low] interconnect: qcom: msm8998 mas_crypto sets bogus buswidth of
+  650 bytes
+--
 
-kernel test robot noticed the following build warnings:
+commit e80ca48dd586ea7b12ce93dc3acd041027b40bbf
+Author: Konrad Dybcio <konradybcio@kernel.org>
 
-[auto build test WARNING on 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0]
+interconnect: qcom: add MSM8998 interconnect provider
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Justin-Yeh/dt-bindings-media-mediatek-Add-MT8188-AIE/20261216-183904
-base:   25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-patch link:    https://lore.kernel.org/r/20261216103924.1202381-3-justin.yeh%40mediatek.com
-patch subject: [PATCH v8 2/5] media: platform: mediatek: Add MT8188 AIE face detection driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261217/20261217111836.UrsmM4ng-lkp@intel.com/reproduce)
+This commit adds the Qualcomm MSM8998 SMD RPM interconnect provider driver
+with its NoC descriptors, node definitions, QoS settings, and Kconfig/Makef=
+ile
+entries.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261217111836.UrsmM4ng-lkp@intel.com/
+> diff --git a/drivers/interconnect/qcom/msm8998.c b/drivers/interconnect/q=
+com/msm8998.c
+> new file mode 100644
+> index 0000000000000..bdbd6409e38d6
+> --- /dev/null
+> +++ b/drivers/interconnect/qcom/msm8998.c
+> @@ -0,0 +1,1984 @@
 
-All warnings (new ones prefixed by >>):
+[ ... ]
 
-   In file included from include/linux/io.h:12,
-                    from drivers/media/platform/mediatek/aie/mtk_aie.h:10,
-                    from drivers/media/platform/mediatek/aie/mtk_aie_drv.c:9:
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c: In function 'aie_execute_face_attr':
->> drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:54: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                                                      ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2323:17: note: in expansion of macro 'writel'
-    2323 |                 writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-         |                 ^~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:49: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                                                 ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2325:17: note: in expansion of macro 'writel'
-    2325 |                 writel((u32)(fd->reg_cfg.rs_adr >> 32),
-         |                 ^~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:49: warning: right shift count >= width of type [-Wshift-count-overflow]
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                                                 ^~
-   arch/sh/include/asm/io.h:30:83: note: in definition of macro '__raw_writel'
-      30 | #define __raw_writel(v,a)       (__chk_io_ptr(a), *(volatile u32 __force *)(a) = (v))
-         |                                                                                   ^
-   arch/sh/include/asm/io.h:45:66: note: in expansion of macro 'ioswabl'
-      45 | #define writel_relaxed(v,c)     ((void)__raw_writel((__force u32)ioswabl(v),c))
-         |                                                                  ^~~~~~~
-   arch/sh/include/asm/io.h:55:43: note: in expansion of macro 'writel_relaxed'
-      55 | #define writel(v,a)             ({ wmb(); writel_relaxed((v),(a)); })
-         |                                           ^~~~~~~~~~~~~~
-   drivers/media/platform/mediatek/aie/mtk_aie_drv.c:2327:17: note: in expansion of macro 'writel'
-    2327 |                 writel((u32)(fd->reg_cfg.fd_adr >> 32),
-         |                 ^~~~~~
+> +enum {
+> +	MSM8998_MASTER_IPA,
+> +	MSM8998_MASTER_CNOC_A2NOC,
+> +	MSM8998_MASTER_SDCC_2,
+> +	MSM8998_MASTER_SDCC_4,
+> +	MSM8998_MASTER_BLSP_1,
+> +	MSM8998_MASTER_BLSP_2,
+> +	MSM8998_MASTER_UFS,
+> +	MSM8998_MASTER_USB_HS,
 
+[ ... ]
 
-vim +2323 drivers/media/platform/mediatek/aie/mtk_aie_drv.c
+> +	MSM8998_SLAVE_CDSP,
 
-  2296	
-  2297	/*
-  2298	 * Start the FD or the attribute engine. Both modes program the same set of
-  2299	 * registers; attribute mode is selected by passing nr_pyramid == 0.
-  2300	 */
-  2301	static void aie_execute_face_attr(struct mtk_aie_dev *fd, u32 nr_pyramid)
-  2302	{
-  2303		u32 loop_num, loop_reg_val;
-  2304	
-  2305		writel(0x0, fd->fd_base + AIE_START_REG);
-  2306		if (nr_pyramid) {
-  2307			writel(0x00000111, fd->fd_base + AIE_ENABLE_REG);
-  2308			loop_num = FD_LOOP_NUM / 3 * nr_pyramid;
-  2309			loop_reg_val = (loop_num << 8) | (nr_pyramid - 1);
-  2310			writel(loop_reg_val, fd->fd_base + AIE_LOOP_REG);
-  2311		} else {
-  2312			writel(0x00000101, fd->fd_base + AIE_ENABLE_REG);
-  2313			writel(0x00001A00, fd->fd_base + AIE_LOOP_REG);
-  2314		}
-  2315		writel(0x1, fd->fd_base + AIE_INT_EN_REG);
-  2316		writel((u32)fd->reg_cfg.rs_adr, fd->fd_base + AIE_RS_CON_BASE_ADR_REG);
-  2317		writel((u32)fd->reg_cfg.fd_adr, fd->fd_base + AIE_FD_CON_BASE_ADR_REG);
-  2318		writel((u32)fd->reg_cfg.yuv2rgb_adr,
-  2319		       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_REG);
-  2320	
-  2321		if (fd->variant->hw_version == 31) {
-  2322			/* The base address registers only hold the low 32 bits. */
-> 2323			writel((u32)(fd->reg_cfg.yuv2rgb_adr >> 32),
-  2324			       fd->fd_base + AIE_YUV2RGB_CON_BASE_ADR_MSB);
-  2325			writel((u32)(fd->reg_cfg.rs_adr >> 32),
-  2326			       fd->fd_base + AIE_RS_CON_BASE_ADR_MSB);
-  2327			writel((u32)(fd->reg_cfg.fd_adr >> 32),
-  2328			       fd->fd_base + AIE_FD_CON_BASE_ADR_MSB);
-  2329		}
-  2330	
-  2331		writel(0x1, fd->fd_base + AIE_START_REG);
-  2332	}
-  2333	
+[Severity: Low]
+Can the 10 unused enumerators in this file-local enum be dropped?
+MSM8998_MASTER_USB_HS, MSM8998_MASTER_PIMEM, MSM8998_MASTER_BIMC_SNOC,
+MSM8998_MASTER_GNOC_SNOC, MSM8998_SLAVE_A2NOC_SMMU_CFG, MSM8998_SLAVE_USB_H=
+S,
+MSM8998_SLAVE_GNOC_SNOC, MSM8998_SLAVE_MNOC_MPU_CFG,
+MSM8998_SLAVE_CSI_PHY_CFG, and MSM8998_SLAVE_CDSP are never referenced and
+appear to be leftovers from sdm660.c.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+[ ... ]
+
+> +static struct qcom_icc_node mas_crypto =3D {
+> +	.name =3D "master_crypto_c0",
+> +	.id =3D MSM8998_MASTER_CRYPTO_C0,
+> +	.buswidth =3D 650,
+> +	.mas_rpm_id =3D 23,
+> +	.slv_rpm_id =3D -1,
+> +	.links =3D master_crypto_c0_links,
+> +	.num_links =3D ARRAY_SIZE(master_crypto_c0_links),
+> +};
+
+[Severity: Low]
+Should mas_crypto use .buswidth =3D 8 instead of 650?  struct qcom_icc_node
+defines buswidth in bytes and qcom_icc_calc_rate() divides aggregated
+bandwidth by it, while adjacent A2NoC nodes (slv_crvirt_a2noc and
+mas_crvirt_a2noc) and the other SMD RPM drivers use 8 bytes for mas_rpm_id
+23.  This is masked today because slv_crvirt_a2noc shares the msm8998_a2noc
+provider and dominates qcom_icc_bus_aggregate(), but it would under-clock by
+roughly 81x if mas_crypto ever gets its own clock or provider.
+
+[ ... ]
+
+> +static struct qcom_icc_node *msm8998_a1noc_nodes[] =3D {
+> +	[MASTER_PCIE_0] =3D &mas_pcie_0,
+> +	[MASTER_USB3] =3D &mas_usb3,
+> +	[MASTER_UFS] =3D &mas_ufs,
+> +	[MASTER_BLSP_2] =3D &mas_blsp_2,
+> +	[SLAVE_A1NOC_SNOC] =3D &slv_a1noc_snoc,
+> +};
+
+[ ... ]
+
+> +static struct qcom_icc_desc msm8998_a1noc =3D {
+> +	.type =3D QCOM_ICC_NOC,
+> +	.nodes =3D msm8998_a1noc_nodes,
+> +	.num_nodes =3D ARRAY_SIZE(msm8998_a1noc_nodes),
+> +	.regmap_cfg =3D &msm8998_a1noc_regmap_config,
+> +	.bus_clk_desc =3D &aggre1_clk,
+> +	.intf_clocks =3D a1noc_intf_clocks,
+> +	.num_intf_clocks =3D ARRAY_SIZE(a1noc_intf_clocks),
+> +	.qos_offset =3D 0x9000,
+> +};
+
+[Severity: Low]
+Can the eight node pointer arrays and eight qcom_icc_desc definitions be
+const?  struct qcom_icc_desc expects struct qcom_icc_node * const *nodes and
+qnoc_probe() takes const struct qcom_icc_desc *, so omitting const places
+these read-only tables in writable .data instead of .rodata, unlike the oth=
+er
+drivers in drivers/interconnect/qcom/.
+
+[ ... ]
+
+> +static const struct regmap_config msm8998_bimc_regmap_config =3D {
+> +	.reg_bits	=3D 32,
+> +	.reg_stride	=3D 4,
+> +	.val_bits	=3D 32,
+> +	.max_register	=3D 0x80000,
+> +	.fast_io	=3D true,
+> +};
+
+[Severity: Medium]
+Can max_register here and in the other six regmap_config tables cause
+out-of-bounds MMIO reads past the mapped window?
+
+regmap treats max_register as an inclusive byte offset, so reading
+/sys/kernel/debug/regmap/<dev>/registers calls regmap_read_debugfs() up to
+and including max_register and issues readl(ctx->regs + i) past the end of
+the devm_ioremap_resource() mapping, hitting the unmapped guard page and
+causing a kernel data abort.
+
+For BIMC, the DT binding maps 0x77d00 bytes (valid 32-bit offsets
+0x0..0x77cfc), so 0x80000 reaches over 32 KiB past the mapping.  The other
+six configs (a1noc, a2noc, cnoc, gnoc, mnoc, and snoc) also set max_register
+equal to the region size instead of size - 4.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-msm8998-ic=
+c-v2-0-b1179274bd6c@oss.qualcomm.com?part=3D4
