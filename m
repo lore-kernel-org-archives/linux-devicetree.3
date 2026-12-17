@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468403;
-	b=q0Re5V4FKA0xL3LVje7GHCJrP1pgnXf/wCTVDr4vkv82gQlo58SoZicXd/7k6UfBLfmY
-	 l4v0GgmT4BXVKcIBi80RzSfcuMAE0QqCavL78hquXXZbwQY2bnY9y39384DVX60KZ5SGV
-	 PCbGvKpDQmMtoM51f63arDy26jeGDwpoaAF3eVMgKhEtnAFlvj1sgGuzf3pHuZRWlMMyT
-	 +NqIFudAhEE5APSXoXKn0wdujkJsfaLQQjkBWuIrYJD/GkeyRyYbcEHR8dUsQi1Ui7Ou+
-	 izVpz/VtnLJYmSi9ItoQiF5IPTnI/0FlzJnXNZCjDJ23aBVBU8U7pzripOMutT6LkHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468403;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1fvRWqhguTkK5OYaPornwHu0tPODgUkFEd4LQEGYjV4=;
-	b=kjk7784VHrg86ictgLowR8msZuqrn5mGyKccfsM9RojU9eVfIY/ED/SFJHAZ27x6H8Ii
-	 /VKd+PGRB7ihIxz86rr1KURcDzNEzM87pJKCQZJjtRUL8vUl3IOE3sxgethE7Deeyml4o
-	 kGANRnBSbUCVQ3IouOQpJAwqG1r780WHQqv4d/9X6FPJvTEaibcTEzRTxFe3+iFDtfDNN
-	 VtM9++XrRrR6/G9JKZXO0fx5A27b2lwixHfa4U2w0FkcVT6RVhqDO8H7KiLJrVN0aVdjd
-	 4rwOO6fOhFcohwEx4l6XqlfotWQE8r6hA/aAff743XNL6MNdWx4h96jcj/zKDclXd9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fer8BRud;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797468435;
+	b=DRNWhAOxY6gEQLJYmX3DBfxnqSlhVoPzW5s98VFuUCllJrr3tP2GDkywE1tHpVPf5yi1
+	 fhmrnYCvCVUydwFZIgICellfm2dytKYAwuLIADQdL836UPUEdUGfKb9MdgbLXr1nvIClX
+	 zp6I3fCyJaoBagWfoy/rl6cIff6axUbJ7ZPTg/qknaIMMmULw4z1SmFmRdJwlKqp+HjbI
+	 ezdJnwNWdAWHwlZ9LIRyYat+oChk7x6GfyNGkZUdKeVBTy+zlPkfjEK7A9vH7HOcE74uD
+	 oZIwyeOY+KRmGm2iTqXwES/YPnbC4mQa9z7dAV7uMMaz/I7RA82YZ23WcW8/6/rAp2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468435;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VIX3du+8AENlsvVtJohq4YhXLsNKzgpfsVINjIa1/wo=;
+	b=C2RS29S8uWfRL1sXyxNoqQY02wok4D6PVe6rhq0sOI9KNKuJtSsK1PuPbA8zQLLOjH4K
+	 f2Zrl0dotV/PTR7llHZ1RQ+fL+1rHyVB+AZMH9ePGgtEB9Ktf/Y9xrwHoxBnqrvb4CPrq
+	 3TC6KwGSCWmU8eSslPtAncPXfhS+rGzkaQ7DD4j09MyI0O22dvQGnvuy3zB+mzoSE8ar1
+	 Q8KnEO5R41YyAR007qXac+tIb7CeAgWxX7Etqv3FfXzxaxgCh/A+iTrxmFKN8XMLyrmvO
+	 8oMxgpRK6Prtl5Sk/p1rb63OZitzhwOpHN69mpcK2GWDocbSUk+R1dk+gHGx+rmoo7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.138
+Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2138.outbound.protection.partner.outlook.cn [139.219.17.138])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AC2606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fer8BRud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7A91F00936;
-	Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797468403;
-	bh=1fvRWqhguTkK5OYaPornwHu0tPODgUkFEd4LQEGYjV4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fer8BRud/POXhNgZ7UyomLiZ8Zjk+FsLajAPotlHTynATcGXo+vEJ5/4pjIjuD7bw
-	 Hu7dEtRaMYLo29/AbFObGXk8lCjKoXxOdTGm//PGW+IoR0TAMxtYCrN/LRvn1slYuX
-	 YTz7+VcqzU2WIjjGOJQtB96/qop6Y/k8c8FPXFTKWL3p3WYa+BXX6LHwtOO8qn1LX0
-	 wu2xUgMWvI/TyqUFGuYegdbBc4q4FMJykaz/K+SANBf84JZpDghojVe52Y6i4eCkTo
-	 BEdlV/MWSS2YuZcvJOMBLLR/z49ETg1uQ7Rc1/BEF+jt7fTuNqXH11Qm8FmL+DJreL
-	 V/sH6+78IrptQ==
-Message-ID: <sashiko-outbox-274280@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 08/13] accel: rocket: Reset the NPU before detaching
- the IOMMU on timeout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217001735.3242899-9-midgy971@gmail.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-9-midgy971@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6114F606A31D;
+	Thu, 17 Dec 2026 00:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6114F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=HLw5BxL6hv8E9jQotqQRVliSZpd18T6Jy/jq3b2gSgmCrcnoN8FFqPILE/4Yb5mnQ4V60eZQG0A7szQ/62E361zMe7rE1ETASEJV62IRTo5x+APnMjRuN37p3s+jWnLAHNRbNPo6OYAO7JqcQWdNxaU3/pDoPvqIEE0KXfFcSOOba87yYDzlP+JXhv6dZgkocvSTa6YetpeOM1hqK+RByje9jStXNSkWnd7Bsw/tWfrBvm2Oaa2hA3dCUNQ5kune70Q5b44W4loJltIuPPsZ17g2GgkomhjG2PO15u9ClpzDQwE4YymUTlp0OeAQXY+ey60c3q6ip1UnGz8bXYoGKQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VIX3du+8AENlsvVtJohq4YhXLsNKzgpfsVINjIa1/wo=;
+ b=HZyEwqYQT1yRUx6PQjyO4QlfV+rcmFhjKuQlKqEtIdRLtX2K47aOBS/rHvX/w9I806cD2OAYj0YgHkxsHhTRI22q52ON7B3cS/nLTYjwrC4VpZgQIdFQ0kgoq7cnQmWJDUyDX3IPwcTeSZEsdjzRcu8tH3T9fcyVXqGBHkLGwj/D3zzMmR3oXl2MtrhMSP+nqvBTzCNxBLbVM1DvPvh3MbBNF1DlkkSnSYpD3LJSgGMSOh5g+KlMUDFHhZErKglqaf3OhZ2a2mR5mORyrClalh6qm1o/4W0D/81J+A1Si6597UMRL1e9Lh32uZ5b1qIJzwsizOFHJZZ0e2Dfi2x24A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12) by BJSPR01MB0548.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:10::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Thu, 17 Dec
+ 2026 00:47:03 +0000
+Received: from BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ ([fe80::c362:8d6f:de71:524d]) by
+ BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn ([fe80::c362:8d6f:de71:524d%7])
+ with mapi id 15.21.0688.018; Thu, 17 Dec 2026 00:47:03 +0000
+From: Mason Huo <mason.huo@starfivetech.com>
+To: Lee Jones <lee@kernel.org>,
+	Corey Minyard <corey@minyard.net>
+Cc: mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	openipmi-developer@lists.sourceforge.net,
+	Mason Huo <mason.huo@starfivetech.com>
+Subject: [PATCH v1 0/2] ipmi: Add StarFive JHB100 BT BMC driver
+Date: Thu, 17 Dec 2026 08:46:49 +0800
+Message-ID: <20261217004651.3318830-1-mason.huo@starfivetech.com>
+X-Mailer: git-send-email 2.50.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: ZQ0PR01CA0017.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:5::18) To BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:d::12)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,293 +88,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 00:46:42 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BJSPR01MB0577:EE_|BJSPR01MB0548:EE_
+X-MS-Office365-Filtering-Correlation-Id: 210e3449-5adb-46c6-a4c5-08df5bd74427
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|376014|23010399003|366016|1800799024|18002099003|38350700014|10067099003|261021135927099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	4E1t12XIe7fGAyiWEh6nmBqoT3WBaip+Kse5ImHChTShLSSZ6k2o/+1ocXaHvky/nQn0lt3aZC0zziisvGCCHU+fPnT/xRaZcdZR20enzgFaSgUyG2dzynAe2hoEBTlTQsBDq94hJXOepSbQ1EyloElArns+rh+kylseDbjNktMRN30O2zHx/lhdofbJKW8G3Q8eZjYndWhyI1iDVngeRszsgbYkytK3UphkWCfESLxZoxWbsO46D0kyAYx4S4nsjxR1Wi2DVMafZgYu98Z6V22yIgI2G5P2i19/xlyd7nokHgz4ogQkGDcOV1E2uQWRIoOuxIqZXpnuq6iJkkJaicz1FyRCfOHJRhQnWdbhSRrEDPToxcrsWZ3hqIqoYBwaR4KM1jjfYoljBds36icoX7cBDd4g/D05e5/4HbUWPn270NL5w8Uv+cJgjG4qCyPNJJZALROuaZPrjQn976yJAnpXhwsewfG3fmOlfhfrWWxJqA4hNtJFSbaw78iClMouaW2GH0u6IJKeGd4Oj8WFB/+CqzgsJnIC2qTe3PlDUp6eCrUrkTuujgpu7a+wvUZx
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(23010399003)(366016)(1800799024)(18002099003)(38350700014)(10067099003)(261021135927099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?K3ltxlRNxZ3JuzW2lzj07OkT0RZYsrLAXE+Ruhbm/OBxOdVkQPFpaUNz+uik?=
+ =?us-ascii?Q?KLpZIo8oNP8ZtA01i1QbudEEdSoDmk7JWZAf6s0fypoaku8XO7sTRGw2cVeg?=
+ =?us-ascii?Q?z35ty3Zl/spfj8v9omUgVKskfK1IY8ngfw1JvCX1HWY31B0zxE/6w0evB48E?=
+ =?us-ascii?Q?ykxYkdQ7KbIpJe30V8/YI9sHKQZuX6Lf+4Ll2A1Sc380+XxLPOvqgZ+xwfbc?=
+ =?us-ascii?Q?owdmw81cAh3bIuEuJciILBUkUXY5jtlsRtWdFSDTvTZzZvVYrWFBcP//Ic0F?=
+ =?us-ascii?Q?PM8iABMdf8M3vxTxGzQ6gZVOXLx9RT5F6yxK5KuM5ARf8bwzoazY5cwL0ugX?=
+ =?us-ascii?Q?65H3f6finG0MJAqzG9kcoI08vDmv6vX28dQjXf9MF1WXSsxUOZ38C9TcuO7p?=
+ =?us-ascii?Q?lg3BceLm04AfGxlqbNiK7zr+j0dMpSdyzaq9JCxn2C9qjBuEnLUJhPBQDw/i?=
+ =?us-ascii?Q?XcPRWEKXBm492mZIJNexjQIBAQjuArVXoSetpK2cMlX3R81uHkpU5f1LD46r?=
+ =?us-ascii?Q?dytZGUsuliurvqSQEBpQQA2uMtV5/e6wTBbr2bgF3FBpsS+Qih++XAptMPVT?=
+ =?us-ascii?Q?YnHTznS9n4LYIceSkuj7kd8Ag9mu3HTPGARAed8ffibvcXFobB22GfVkubSa?=
+ =?us-ascii?Q?Uan/LBD4lCEaUfdoASFwBVfk++mC1A5YzPZDODF3kvIpKUvthpz4ebOdlihV?=
+ =?us-ascii?Q?0iA8V8hmTlFL9d8nHviSOhOihGS6SXQCVNn4qXJ+oTVD7bpFLTSGfc6t9gy4?=
+ =?us-ascii?Q?61f2RwMQy9l1Yf3chRiH2hR/1IevjPZuO7Jg40+8+u4M+1QiXj1LI0sXn9tn?=
+ =?us-ascii?Q?sfBnE3QF5m1ZWboDxI+reSfZQxD5AIB/G3xgZ/PjISNflEkFVj6lTjPRF6Ep?=
+ =?us-ascii?Q?nqzbgcS0TSWXSW4jlETsttmjG9PKgrF+R7L0N+yKooVLnGyuCf/M1XRv3oLH?=
+ =?us-ascii?Q?seHN4PKl0ttTw/okJkr3tSTbMaSCDlrz7YlEm8LvmXLRPqvOplUFxWXaaeGf?=
+ =?us-ascii?Q?4bQUP8HmGHhHSU/TMvpB63FSb1qYZnM1cfCgiZIfc3R4R/aJ3dbRQWMzU2tE?=
+ =?us-ascii?Q?cks4WNpTIDDBSf4V+pRea4ckta3P4UBKwG2GZYbrsfDGZ66JCqmd5+MUrHGr?=
+ =?us-ascii?Q?IqERiVQu1LIgGj6JFZolR9od/oLL3fgJT3Yg8Cfu6KboU6FTf55ODjr0GxZe?=
+ =?us-ascii?Q?gP0+5kSyj1o7fbfPzmP97jN+k3+bwBiF+Z3q6B31hFSEspE+GP2YbMsL6/bC?=
+ =?us-ascii?Q?rp0LKv5WcWbuSG3wby5+3byvq68ew2QhC2GderOgezaNMeHMBEA0gFFwMe8o?=
+ =?us-ascii?Q?X28UpbtNc+MDm9jkMzSb+qQmjdfcULMQSSDr6Drb9kxF4/inMZg0XBz3LFGw?=
+ =?us-ascii?Q?Zx0V6Z/+AHlOseEjjas52iDIUDTzLzj/eT85Efl8xShCjiTAGTKiHi5b1fVT?=
+ =?us-ascii?Q?Qr/a2vh2cfAclI/Z6ExsDFcIwEmVOmRwjQq+LylON+wdFQKl5KYtAojoalOo?=
+ =?us-ascii?Q?ywBrLdHFb8VAyx/2hcxhXqkxRETWEh5cEaHUMCvKhFN2GCwT8oOZzkOeD4GB?=
+ =?us-ascii?Q?m8UvJBUZ0I6rkjCOPrA9dQVMWwAdenDTj2WeZSZaKB5n0uJmHYXCDjyYOod/?=
+ =?us-ascii?Q?UobB4JZPohOz01tYgM+dcF/5zCQZ/tzBb/EmFbzMz/89hYpcMEyzso+hte8I?=
+ =?us-ascii?Q?ftaodhYBDedHbQQ8DUqt7EBvhFk5yNK+JdKQ6QXKmPXlYHS3FFSrP6rGn93H?=
+ =?us-ascii?Q?FIeVFgpDXutJN8d+dngS8hOjxVlMIEM=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 210e3449-5adb-46c6-a4c5-08df5bd74427
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0577.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 00:47:03.0306
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XJzrB8cJo9YwngZlKqrBMjEKhZQVndxFPIWgax0ut0QhBNyDJojnzIW+2Y/nRT+bbhxBGwqn3G29I+lmWUvc/xSNDVHyLavWz6tmOC8Pqvs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0548
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] accel/rocket: rocket_reset() omits rdev->reset_lock around core
-  reset
-- [Medium] accel/rocket: missing reset_lock on err_unmap in
-  rocket_ioctl_create_bo()
-- [Medium] accel/rocket: rocket_ioctl_create_bo() loops on num_cores
-  instead of max_cores
-- [Medium] accel/rocket: devm_mutex_init() destroys reset_lock before
-  DRM device release
-- [Medium] accel/rocket: create_bo() allocates and discards shmem pages
-  on -EAGAIN retry
-- [Medium] accel/rocket: exclusive reset_lock serializes all concurrent
-  BO map/unmap ops
-- [Medium] accel/rocket: unconditional rocket_core_reset() when core is
-  not RPM_ACTIVE
-- [Medium] accel/rocket: unmasked shared rk_iommu/NPU IRQ races with
-  rocket_core_reset()
---
+This series adds support for the BT (Block Transfer) interface of the
+StarFive JHB100 SoC, a RISC-V SoC used as a BMC on server boards. BT is
+used for in-band IPMI communication between the host and the BMC.
 
-commit 5092eea07ab3b14816f80f62a135267f08f7a326
-Author: Midgy BALON <midgy971@gmail.com>
+Every SuperIO (SIO) block of the JHB100, which the host accesses over
+the eSPI bus, provides two BT channels. The first patch registers them
+as cells of the SIO MFD driver, the second one adds the BMC-side BT
+driver. It exposes each channel as a misc device, ipmi-bt-host<n>, 
+with the same read/write/poll and BT_BMC_IOCTL_SMS_ATN interface.
 
-accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+The series is depends on the StarFive SIO series:
+("Add StarFive JHB100 SuperIO and KCS BMC drivers")
+https://lore.kernel.org/lkml/20261216054829.2287291-1-mason.huo@starfivetech.com/
 
-This commit moves iommu_detach_group() after rocket_core_reset() in
-rocket_reset(), holds a runtime PM reference across the reset, and adds a
-per-device reset_lock to serialize BO IOMMU map/unmap operations against
-core resets.
+Mason Huo (2):
+  mfd: starfive-jhb100-sio: Add the BT channels
+  ipmi: add an StarFive BT BMC driver
 
-> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
-rocket_device.c
-> index 6753faca95f71..82e796ea398f2 100644
-> --- a/drivers/accel/rocket/rocket_device.c
-> +++ b/drivers/accel/rocket/rocket_device.c
-> @@ -42,6 +42,10 @@ struct rocket_device *rocket_device_init(struct platfo=
-rm_device *pdev,
->  	if (err)
->  		return ERR_PTR(-ENOMEM);
-> =20
-> +	err =3D devm_mutex_init(dev, &rdev->reset_lock);
-> +	if (err)
-> +		return ERR_PTR(-ENOMEM);
+ MAINTAINERS                         |   5 +
+ drivers/char/ipmi/Kconfig           |  13 +
+ drivers/char/ipmi/Makefile          |   1 +
+ drivers/char/ipmi/bt_bmc_starfive.c | 568 ++++++++++++++++++++++++++++
+ drivers/mfd/Kconfig                 |   4 +-
+ drivers/mfd/starfive-jhb100-sio.c   |  16 +-
+ 6 files changed, 604 insertions(+), 3 deletions(-)
+ create mode 100644 drivers/char/ipmi/bt_bmc_starfive.c
 
-[Severity: Medium]
-Can devm_mutex_init() destroy rdev->reset_lock while userspace still holds
-open file descriptors or GEM BOs?
+-- 
+2.43.0
 
-rdev is allocated with devm_drm_dev_alloc(), so struct rocket_device stays
-alive until the final drm_dev_put().  When the last core is unbound in
-rocket_remove(), devres_release_group(&drm_dev->dev, rdev_group) runs
-immediately and calls mutex_destroy(&rdev->reset_lock).  Any subsequent
-rocket_gem_bo_free() or rocket_ioctl_create_bo() then locks an already
-destroyed mutex, triggering CONFIG_DEBUG_MUTEXES warnings.
-
-Using drmm_mutex_init(ddev, &rdev->reset_lock) would tie the mutex lifetime
-to struct drm_device.
-
-> diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/=
-rocket_device.h
-> index 922d667cb58c5..5a60bfdfe32a1 100644
-> --- a/drivers/accel/rocket/rocket_device.h
-> +++ b/drivers/accel/rocket/rocket_device.h
-> @@ -16,6 +16,7 @@ struct rocket_device {
->  	struct drm_device ddev;
-> =20
->  	struct mutex sched_lock;
-> +	struct mutex reset_lock;
-
-[Severity: Medium]
-Does an exclusive device-wide mutex serialize all concurrent BO map and unm=
-ap
-operations across independent clients?
-
-Each open DRM file has its own iommu_domain, and both iommu_map_sgtable() a=
-nd
-iommu_unmap() are O(BO size) operations; rk_iommu_zap_lines() issues an MMIO
-write for every 4 KiB page.  Holding reset_lock exclusively across those
-calls stalls unrelated clients' CREATE_BO ioctls and drm_sched free_job
-teardowns in rocket_job_cleanup() even when no reset is happening.
-
-Since map and unmap only need exclusion against the rare core reset path, a
-rw_semaphore (or percpu_rw_semaphore) with shared locking on map/unmap and
-exclusive locking on reset would preserve concurrency.
-
-> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
-ket_gem.c
-> index 8f802df3e0f14..5443e4c167058 100644
-> --- a/drivers/accel/rocket/rocket_gem.c
-> +++ b/drivers/accel/rocket/rocket_gem.c
-
-[ ... ]
-
-> @@ -94,10 +100,26 @@ int rocket_ioctl_create_bo(struct drm_device *dev, v=
-oid *data, struct drm_file *
->  	if (ret)
->  		goto err;
-> =20
-> -	ret =3D iommu_map_sgtable(vm->domain,
-> -				rkt_obj->mm.start,
-> -				shmem_obj->sgt,
-> -				IOMMU_READ | IOMMU_WRITE);
-> +	/*
-> +	 * Don't program the IOMMU while a core reset is in progress:
-> +	 * rocket_core_reset() asserts the AHB/AXI lines and concurrent IOMMU
-> +	 * MMIO can be lost.  Hold the reset lock across the check and the map
-> +	 * so the reset cannot start in between; fail with -EAGAIN so
-> +	 * userspace retries.
-> +	 */
-> +	scoped_guard(mutex, &rdev->reset_lock) {
-> +		for (i =3D 0; i < rdev->num_cores; i++) {
-> +			if (atomic_read(&rdev->cores[i].reset.pending)) {
-> +				ret =3D -EAGAIN;
-> +				goto err_remove_node;
-> +			}
-> +		}
-
-[Severity: Medium]
-Can iterating up to rdev->num_cores race with probe/remove and miss active
-cores?
-
-rocket_probe() and rocket_remove() mutate rdev->num_cores without locking,
-and rocket_remove() decrements it without compacting rdev->cores[].  On a
-multi-core SoC such as RK3588, unbinding core 0 drops rdev->num_cores to 2
-while core 2 remains active at rdev->cores[2], so this loop skips checking
-core 2's reset.pending.
-
-Iterating up to immutable rdev->max_cores avoids both issues, as unused slo=
-ts
-are zero-initialized and sibling helpers find_core_for_dev() and
-sched_to_core() already do the same.
-
-[Severity: Medium]
-Does returning -EAGAIN here cause userspace retry loops to repeatedly
-allocate and discard BO backing pages?
-
-This check runs after drm_gem_shmem_create() and
-drm_gem_shmem_get_pages_sgt() have already allocated, pinned, and DMA-mapped
-all backing pages for args->size.  Because reset.pending stays set across a=
-ll
-of rocket_reset() (including drm_sched_stop() and synchronize_irq()), a
-libdrm drmIoctl() retry loop will thrash full buffer allocations until the
-reset finishes, and direct ioctl callers see an undocumented -EAGAIN even on
-unrelated clients.
-
-Since rocket_core_reset() only asserts reset for udelay(10), holding
-reset_lock around iommu_map_sgtable() (as rocket_gem_bo_free() already does
-for iommu_unmap()) avoids -EAGAIN altogether; if -EAGAIN is kept, the pendi=
-ng
-check should run before allocating backing pages.
-
-> +
-> +		ret =3D iommu_map_sgtable(vm->domain,
-> +					rkt_obj->mm.start,
-> +					shmem_obj->sgt,
-> +					IOMMU_READ | IOMMU_WRITE);
-> +	}
-
-[Severity: Medium]
-Should the err_unmap unwind path later in rocket_ioctl_create_bo() also hold
-rdev->reset_lock?
-
-If drm_gem_handle_create() fails after the lock is dropped, err_unmap calls
-iommu_unmap() without reset_lock:
-
-drivers/accel/rocket/rocket_gem.c:rocket_ioctl_create_bo() {
-    ...
-err_unmap:
-	iommu_unmap(vm->domain,
-		    rkt_obj->mm.start, rkt_obj->size);
-    ...
-}
-
-That leaves an unserialized rk_iommu_zap_iova() MMIO path against
-rocket_core_reset().
-
-> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
-ket_job.c
-> index 454d465a39e37..288bd6452fd2f 100644
-> --- a/drivers/accel/rocket/rocket_job.c
-> +++ b/drivers/accel/rocket/rocket_job.c
-
-[ ... ]
-
-> @@ -424,13 +424,22 @@ rocket_reset(struct rocket_core *core, struct drm_s=
-ched_job *bad)
->  	scoped_guard(mutex, &core->job_lock) {
->  		put_job_ref =3D core->in_flight_job;
-> =20
-> -		iommu_detach_group(NULL, core->iommu_group);
-> -
->  		core->in_flight_job =3D NULL;
->  	}
-> =20
-> -	/* Proceed with reset now. */
-> +	/*
-> +	 * Reset first: a wedged AXI master would make the IOMMU detach stall
-> +	 * time out.  Hold a runtime PM reference while asserting the reset
-> +	 * lines so autosuspend cannot gate the clocks mid-reset.  The reset
-> +	 * also wipes the page-table base, so the domain is detached below to
-> +	 * force re-attach.
-> +	 */
-> +	pm_active =3D pm_runtime_get_if_active(core->dev) > 0;
->  	rocket_core_reset(core);
-> +	if (pm_active)
-> +		pm_runtime_put_autosuspend(core->dev);
-
-[Severity: High]
-Does rocket_reset() omit acquiring rdev->reset_lock around the core reset?
-
-Neither rocket_reset() nor rocket_core_reset() acquires rdev->reset_lock in
-this commit, directly contradicting the commit message.  With
-iommu_detach_group() moved after rocket_core_reset(), the resetting core's
-rk_iommu stays attached and powered on while srst_a and srst_h are asserted,
-so a concurrent rocket_gem_bo_free() calling iommu_unmap() (or a create_bo
-passing the pending check before reset.pending is set) executes
-rk_iommu_zap_iova() -> rk_iommu_zap_lines() during reset.
-
-Commit "accel: rocket: Keep the IOMMU domain attached across jobs" later ad=
-ds
-scoped_guard(mutex, &core->rdev->reset_lock) in rocket_reset(), but omitting
-it here breaks bisectability and any standalone backport of this Fixes
-commit.
-
-The commit message also refers to rocket_gem_bo_free() as
-rocket_gem_free_object().
-
-[Severity: Medium]
-Can rocket_core_reset() still run while runtime suspend is gating clocks or
-after the core is already suspended?
-
-pm_runtime_get_if_active() returns 0 immediately without waiting whenever
-runtime_status is RPM_SUSPENDING or RPM_SUSPENDED, yet rocket_core_reset()
-is called unconditionally:
-
-CPU0                              CPU1
-rocket_reset()
-  drm_sched_stop()
-    /* credit_count -> 0 */
-  <irq> rocket_job_handle_irq()
-    pm_runtime_put_autosuspend()
-    core->in_flight_job =3D NULL
-                                  pm_runtime autosuspend
-                                    /* RPM_SUSPENDING */
-                                    rocket_device_runtime_suspend()
-                                      rocket_job_is_idle() -> true
-  pm_runtime_get_if_active() -> 0
-  rocket_core_reset()               clk_bulk_disable_unprepare()
-    reset_control_bulk_assert()       <-- clocks gated mid-reset
-
-Asserting and deasserting synchronous srst_a and srst_h lines with clocks
-being disabled or off can leave the NPU core improperly reset or hung.  Usi=
-ng
-pm_runtime_resume_and_get(core->dev) (or synchronizing with suspend before
-deciding whether to reset) would prevent this race.
-
-> +
-> +	iommu_detach_group(NULL, core->iommu_group);
-
-[Severity: Medium]
-Can a shared rk_iommu/NPU interrupt fire and issue MMIO while
-rocket_core_reset() holds the AHB/AXI reset lines asserted?
-
-Previously, iommu_detach_group() ran rk_iommu_disable() and cleared
-RK_MMU_INT_MASK before rocket_core_reset().  With detach moved below the
-reset, rk_iommu interrupts remain enabled on the shared GIC_SPI line (shared
-between each rknn_core_X and rknn_mmu_X with IRQF_SHARED on RK3588 and
-RK3568) without disable_irq(core->irq):
-
-CPU0                              <hardirq>
-rocket_reset()
-  synchronize_irq(core->irq)
-  rocket_core_reset()
-    reset_control_bulk_assert()
-                                  rk_iommu_irq()
-                                    rk_iommu_read(..., RK_MMU_INT_STATUS)
-                                  rocket_job_irq_handler()
-                                    rocket_pc_readl(..., INTERRUPT_RAW_STAT=
-US)
-                                      <-- hardirq MMIO during AHB/AXI reset
-
-Because hardirq handlers cannot take rdev->reset_lock, bracketing
-rocket_core_reset() with disable_irq(core->irq) and enable_irq(core->irq)
-would prevent concurrent IRQ MMIO during reset.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217001735.3242=
-899-1-midgy971@gmail.com?part=3D8
