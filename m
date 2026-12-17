@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489771;
-	b=TQhk0VfWl9mw/PRHdy6TCeuTiuV9gocD+nbWDhWFteuR3SdYAc8BYAshDPxLs9EZYFr8
-	 w+vcTjAlj/NqUwM6B7b1PUpt7HT+zlIAlaRN0FYJlBXfn6Zh/VOmf43yg9GYcpmWCDv+u
-	 fPg0gRnsS1amct01XEi6J+Hmgd2EFwK5nJklhMrLPMoi2ifGw0kzvtErlITfYMqw43thh
-	 CWZrOVn4rAag2dzHJY+r/YdPwBbqyyOGsimvx6fFdaaNJT3RTfoFADNtQ9gKS/mGE4ZU0
-	 Dbx1NdWw8f4pxSll1ko9GtrSO9onlduTlQWqkj/sjKeWp0qnAk0DrYYMdhbt4nCd9Lw==
+	t=1797489812;
+	b=pe11hm0HpmFPwrGyPlg+tPVWVjDO0bA+EbBtuDZKg/9pZag0xYWC12Zns2OliqBjfdnd
+	 os266ZxX984RDW8WisKbemqkI6L9r9M8I4Rbv15+rJtpmW9JQdjY1eQbqISpTH1tqFjVd
+	 113K5LVHfa6ifhiCG2Wkij5Qm3+7KDBElg14XbcoazV8cmH9idSZA4KA2372Zwd+d2CIi
+	 KyB/92uxN/OB8cDsChfZLU+pDYa4eIY5S4f3jcPCe7ivdaTcqoOG4p7ejT1kzxWLE4SaJ
+	 saX943jdN/pS/SX7U+z1GSSrD4bGg7m+4Em+eDVpVaPk04Cnpkuvj3uFq0XB95O63pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489812;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=;
-	b=JBzatBt1Qi5enJnm/1yJpXneaNAaImKJU4AlWehXlK6M4LH1EJbZv2OPEuiroUuLc8S6
-	 3N28Rbm7C84F5KbPNyrmyUfhuJGVEuW9/Wq2TElnfPGhEpv2tr5h/dEACQwZeGnvqaMAG
-	 RlIXCbVQZhrr4g7NT+hHIvRHChSyybiw2rGEi13icU268lBYbBNEBnSqE3ONs6O3++5E2
-	 4nU9AU1G+jizrXyiYIPLE/Ws+INw5L/XCXnGJcDkobvpU1sOw3z1WYF27LxbMuaUNV3Sg
-	 HiXJlo+4J7v8+EqnEjIEIdw3MlWiMYN0MEXRLEB1ebjzjSfSOm7h6T4RJYMxEBVCecQ==
+	bh=zC8pc6++Qt05EzzPDJCTEKwOZmP5DyWaIuZ6Up8Hgx8=;
+	b=zvVgoo2CacwHfgMm6ifNydWvdouc4kkDKt0LfgyqluafDDSM9erd8Oo/L0Ttdbq69YHv
+	 CLqlZr9RZri3pEU7K/m2O/8r/u0aoDXbRaE8N5GeDYEzv2TBNg3OGUrY0Kv/n8n/Clf6p
+	 YF8VIxDARIZpMxGu3mOPNz9ALoGXe+26REEUVMwnk9W9xthgn0HGjcZx/aBDHqhZ96AEC
+	 50YI4we1rzV6G7ws+gfMhOXwwa6trDpP2x1MCQPrDTrmbCz8RZkwbLkcVTThrfCj/00g9
+	 6RTm+gskiCBCwZE9LV00oCmH32mjWRB5Y0VWR0a4xpd/8O/0lstJvI/F+w1dNUv4pMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+OzUhRy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYhWDEil;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE92606A329;
-	Thu, 17 Dec 2026 06:42:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899C0606A31D;
+	Thu, 17 Dec 2026 06:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+OzUhRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40EF1F00936;
-	Thu, 17 Dec 2026 06:42:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYhWDEil
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9374E1F00936;
+	Thu, 17 Dec 2026 06:43:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489770;
-	bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=;
+	s=k20260515; t=1797489812;
+	bh=zC8pc6++Qt05EzzPDJCTEKwOZmP5DyWaIuZ6Up8Hgx8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=d+OzUhRyRkEr+HQhtq4xCUNhX6JIzOvevwweuBF2J6YUCcbrpsb6Wq1P+6UMe7VS7
-	 Ed2AsYmfeNgofCIVAQYZYTdEgjLouXlKKRX02lo0lcexbSSlAP2WTyZxyzPIN53l2c
-	 epAc/r5l0CZcC0U1PKTHhGJoXj+5AyLypbPkEyevxe6DX0dwMMRhIrYxnQt2M/5Q0y
-	 OHWH8xwJQJJJjNZWx9TxNqjOhZnrPQdVyLW7WISgAm8uX+XI1nCWSoUAYNlhDgVeIJ
-	 t5R9QpiAZdvqolS7WDcfgkAVToX2xtbxVR5/ZkbjaX0Gd0g/+lUd1vpRkeYYw6amOS
-	 MovyPia+KEAlw==
+	b=nYhWDEilBmSfUQ0e27Lf4YPExK3+4NPD3WY4ReCCXbfOL0MLhShdf9sTAvyyI5Msc
+	 frjDbnhWHNwKMVve+QyZUCvPj98CjCd2sPbFr7BZTSH4u7Jf6TsiPH6JxgXKWgxnZ+
+	 Q/BQkMyBCFkyG2xTyR3xfFjPUzpfucu74ZvwirsqrkUtCXvQ26nftGvHrX3GwPb4V2
+	 yFaoOJGke01NzUo/N68Bsnx0M09o+APtgSkzSEqvfBwPpqdR3YB6d9+AOcGzq0ms87
+	 LnEv5Icsa/ak0YCgzdhLbEZ0K5bMChcEd+apujsYj2DfniAtjW2PWED9J7tF0OPZE3
+	 6jUe/ge9WOmqA==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,74 +51,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
- controllers
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add
+ R-Car X5H support
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
- Chun-Jie Chen <chun-jie.chen@mediatek.com>, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- phone-devel@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-References: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
- <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-Date: Thu, 17 Dec 2026 07:42:47 +0100
-Message-Id: <179748976721.16237.14142335855575691752.b4-reply@b4>
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org, 
+ devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216163820.25441-5-wsa+renesas@sang-engineering.com>
+References: <20261216163820.25441-4-wsa+renesas@sang-engineering.com>
+ <20261216163820.25441-5-wsa+renesas@sang-engineering.com>
+Date: Thu, 17 Dec 2026 07:43:29 +0100
+Message-Id: <179748980924.16237.16974115651166335328.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-17 01:05 +0530, Venkat Yadlapati wrote:
-> Document the clock controllers of the MediaTek MT6983 (Dimensity 9000):
+On 2026-12-16 17:38 +0100, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family. This instance
+> utilizes 2 resets, but only 1 interrupt and clock.
 > 
->  - apmixedsys, topckgen, vlpckgen, infracfg_ao and pericfg_ao provide
->    the PLLs, the muxes and the infrastructure and peripheral gates, like
->    on MT8186;
->  - the three imp_iic_wrap blocks gate the I2C controllers, and the two
->    ufscfg blocks hold the UFS host controller gates and resets. The
->    gates are not described by the MediaTek kernel, so only the resets
->    get indices for now;
->  - audsys gates the audio front end;
->  - camsys, the two vdecsys and the two vencsys blocks gate the camera,
->    video decoder and video encoder subsystems. They are only accessible
->    while their power domain is on, so they get their own binding, which
->    requires one.
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> ---
 > 
-> Add one clock index header per block, a reset index header for
-> infracfg_ao and one for the ufscfg blocks. The display subsystems
-> (dispsys0 and dispsys1), whose clocks are registered by the mmsys driver
-> like on the other MediaTek SoCs, get a clock index header too; their
-> mmsys compatibles come with the display series.
+> Change since v1:
+> * add else-branch to enforce old settings for Gen3/4
 > 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>  .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
+>  1 file changed, 37 insertions(+)
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-<form letter>
-This is an automated instruction, just in case, because many review
-tags are being ignored. If you know the process, just skip it entirely
-(please do not feel offended by me posting it here - no bad intentions
-intended, no patronizing, I just want to avoid wasted efforts). If you
-do not know the process, here is a short explanation:
-
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here ('b4 trailers -u ...').
-However, there's no need to repost patches *only* to add the tags. The
-upstream maintainer will do that for tags received on the version they
-apply.
-
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/process/submitting-patches.rst#L591
-</form letter>
 
 Best regards,
 Krzysztof
