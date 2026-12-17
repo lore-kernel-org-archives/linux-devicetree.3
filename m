@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538567;
-	b=MojCJIM991e398YPzIApO2zy+k1xn4J9/5eMMvQzngssFd0mgyJYIxp/tgFjQAE21mG0
-	 yRfAVDEgOQy6OmOfqmu6roOMSan24mna7YeF7jIQ7b1nVe3Njn2/KfLNbSpj6UI4R/+g5
-	 L8X589BEmRwQ8I3T05qbNpGg2XpTta7W3APMKHZyUMPPHJ8YOkWkbxt/U8kk5k9UkhSvm
-	 LRHsclLrLaEJm2OuVIgMaL/j5t0PQOLRGwcZtVb+nWOyFs5XfIZBU54imhB1ZIZK6LmVR
-	 EHxUmfsRAHohceQGoJYWUjfzZtQ9yXSOXezsLq9uMQr+0DdUXnhoGLKEPPalMo4ixYw==
+	t=1797538585;
+	b=n9xQ7nxXhbIfTpY1Zz/mLf5BRbFOLY1wM2BvOQW1repKCn2DYoVX2Tl7ExuZNyjY9anm
+	 A1Kw5+hBNS6h31o9jY8xSxP2LHiQY9318hdKv3lVbUqsDOIROLHgix/9LTSdDms7OvlvV
+	 gjYNc7Tq83l3WITsoifTCk9LZgqsdFk3cOw7DLGmVFpleJpsWWFryjwZnvvT7ROCXpU+4
+	 BOIbXfLugRgmCFejSseENJHN9mrrtDez/tQNARWKc4W9IJ2KhOR6+YeUiPpBnf1BW3oyi
+	 wv+slCVi728cMDxTQS8Utcc18DIsHognDTgzl05S5kILy5bxFDC1u5pNqG4+OYdWWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538585;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3335zyihfL+6H0a4CZwQlb2zomdI0R58IawbLWS0L44=;
-	b=pvID+8/XscWd2cP0G4tpcxLnWZ7nKnaa1TugyiRiNKtwl199NzdzfHXbamtO/2+ZTnpX
-	 4x2ODx2SVizg1z/zOpsFcvU/NU6LnwzutwdR9y9tiNqqyAc9wSYnIRMOGJEt91pMpT5Dw
-	 /FVC+iS13lR2dyyE3mKfeigJkfWHe/yIp50QQZFUBEecOqWGuicalZIet+YYR8J6982hx
-	 pSiXrLvZmbsR8Sx4n2HeZcJ31mgqhVmYaDntxywXOIz8BEPpuQBMIAW5qMC0bKrbAf3cX
-	 z6ACTB70mQf2psuogX+VeMq5iw2Bx376s1Lr3XPbJ8fIGWzuAOscIYvW+uO2EGHyeDg==
+	bh=DE0+90sSzJzp9NPZKpl3Xr7A+gy4bMeZv8GSkAqHtiA=;
+	b=Z9T91IznnN7dvx4qbDvpCGyUTfp/QiK1fp0Dl5hDqKFRvI2uU+kMndE+JhkK8Jyr4pHu
+	 8BCEocET8O7xMRQU0x569cmv+0/pv73xYgw+KWTCVyqAq0kggF0Swy1lKlSNA7L6unJq4
+	 3C01n3KwBdQtkSQtmQVCn7zu6PTcCnHV3Dy91iKNNwX373CVTtw1WR3e+vTDgrK0qlxuk
+	 8NrSoZhsj1kY2vWV+lWgFCTtJ8VevZlmQ8dB3COhtu2EN40OCbjDP38k0dOGBIX9mcdJG
+	 JJWR3M+cdHjntClwQgGppKgi4EaP8eIRW/TzqPf3dNQVWIexfqYhPNjGjMVcZHy6h/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYPF75bK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhYrmU0f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6CE606A31D;
-	Thu, 17 Dec 2026 20:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16698606A323;
+	Thu, 17 Dec 2026 20:16:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYPF75bK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C69FE1F000D9;
-	Thu, 17 Dec 2026 20:16:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhYrmU0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E391F000D9;
+	Thu, 17 Dec 2026 20:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538567;
-	bh=3335zyihfL+6H0a4CZwQlb2zomdI0R58IawbLWS0L44=;
+	s=k20260515; t=1797538584;
+	bh=DE0+90sSzJzp9NPZKpl3Xr7A+gy4bMeZv8GSkAqHtiA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CYPF75bK5g1iMztWZ2t8KfMB8GUtsWAqydawjI/XB4UJ6v5H6T+zj/nfT1Y3SZeL0
-	 RkWO9SglBCdPpbqCQ64756n+BK8MLI6CvE7Veth9wpfIk9HRHKSdWE/SDptKdNbzP1
-	 4PlUOkzSKd/o6RMuQ6GLSqEhtgRthLlOMtbWkvtAFMyUW2AklBNvilB2+Gtvrkoqkk
-	 4hPb6v/3KyRuIYaG6pDq2/6cExw3PDWaKizu8expMDgtZ0EbEctaviSFebntXi0fvT
-	 mQv0aXo184rVPGCqClNmfJXDzbZZA9cPzzJGN0CZa7J/DICqF8Q64fBwt5YfHuUA36
-	 fwLAR81WCjX5g==
-Date: Thu, 17 Dec 2026 20:16:02 +0000
+	b=bhYrmU0fZF9sgrO4cqh5et7psnLqrzIHmM/UN0F7FIwOD6wCZGUI7D4H+rP9m7jfm
+	 UHlBPRzH9diEz5NI4NB7rZnCKipJjUyq4E4Sb1ePOqT4q4JFReAw/vbJwS1bjVJioj
+	 8mqzEPwxgoUR41p19T6HwRMbHGqbz+dXppNYZKG4g4iBEeAFrZZkqdabI0NvGHeNZW
+	 q23msNQq+OQkWapSkA2won+TVDsH38s48HIbddpU6/hmfB1kKAAwA36UL1P5LMlawY
+	 s0/d0iPTzAs1nFBXRItExDjs5gfwlaS20JzcEVIIr9zWCJJt0dExvSpmVbUX5BS58i
+	 FlQoLymUpIyWw==
+Date: Thu, 17 Dec 2026 20:16:20 +0000
 From: Conor Dooley <conor@kernel.org>
-To: rva333@protonmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+To: David Lishchyshen <david@daika.dev>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: iio: accel: kionix,kx022a: add
- KX120-1089
-Message-ID: <20261217-amendable-speller-91cda5602cf8@spud>
-References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
- <20261217-6768-kx022-v1-2-490d0ccd4c57@protonmail.com>
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 1/2] dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
+Message-ID: <20261217-headlamp-running-1ac585e7fc2d@spud>
+References: <20261217123324.454337-1-david@daika.dev>
+ <20261217123324.454337-2-david@daika.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,91 +64,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dad9OeVfzWOcWBlz"
+	protocol="application/pgp-signature"; boundary="kZB1PLRHKPyqzT4Z"
 Content-Disposition: inline
-In-Reply-To: <20261217-6768-kx022-v1-2-490d0ccd4c57@protonmail.com>
+In-Reply-To: <20261217123324.454337-2-david@daika.dev>
 
---dad9OeVfzWOcWBlz
+--kZB1PLRHKPyqzT4Z
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 03:30:59PM +0200, Roman Vivchar via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
->=20
-> KX120-1089 is an accelerometer supporting +/- 2G, 4G and 8G ranges with
-> 2048-byte FIFO, found in smartphones such as Realme C3. Add compatible
-> string for it.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Please note in your commit message why a fallback compatible is not
-suitable, or use one.
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
->=20
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> ---
->  .../devicetree/bindings/iio/accel/kionix,kx022a.yaml          | 11 +++++=
-+-----
->  1 file changed, 6 insertions(+), 5 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.ya=
-ml b/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-> index 2e2b516c9e5f..76c191cda2d8 100644
-> --- a/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-> +++ b/Documentation/devicetree/bindings/iio/accel/kionix,kx022a.yaml
-> @@ -4,22 +4,23 @@
->  $id: http://devicetree.org/schemas/iio/accel/kionix,kx022a.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
-> =20
-> -title: ROHM/Kionix KX022A, KX132/134-1211 and KX132/134ACR-LBZ Accelerom=
-eters
-> +title: ROHM/Kionix KX022A, KX120-1089, KX132/134-1211 and KX132/134ACR-L=
-BZ Accelerometers
-> =20
->  maintainers:
->    - Matti Vaittinen <mazziesaccount@gmail.com>
-> =20
->  description: |
->    KX022A, KX132ACR-LBZ and KX132-1211 are 3-axis accelerometers supporti=
-ng
-> -  +/- 2G, 4G, 8G and 16G ranges. The KX134ACR-LBZ and KX134-1211 support
-> -  +/- 8G, 16G, 32G and 64G. All the sensors also have variable output
-> -  data-rates and a hardware-fifo buffering. These accelerometers can be
-> -  accessed either via I2C or SPI.
-> +  +/- 2G, 4G, 8G and 16G ranges. The KX120-1089 supports +/- 2G, 4G and =
-8G,
-> +  while KX134ACR-LBZ and KX134-1211 support +/- 8G, 16G, 32G and 64G. Al=
-l the
-> +  sensors also have variable output data-rates and a hardware-fifo buffe=
-ring.
-> +  These accelerometers can be accessed either via I2C or SPI.
-> =20
->  properties:
->    compatible:
->      enum:
->        - kionix,kx022a
-> +      - kionix,kx120-1089
->        - kionix,kx132-1211
->        - kionix,kx134-1211
->        - rohm,kx132acr-lbz
->=20
-> --=20
-> 2.56.1
->=20
->=20
-
---dad9OeVfzWOcWBlz
+--kZB1PLRHKPyqzT4Z
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRDAgAKCRB4tDGHoIJi
-0rz4AP97dGV+nu7lXvfAR/20PzxHx+Fr3gst+xzBiTrsz5MzyAD+If3pGEsA9OXj
-fQZyXWZNl/1BzOhgbgzDoOjER3WZTAc=
-=qxkz
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRDFAAKCRB4tDGHoIJi
+0lsVAP44KTTr49+m54BFZDdqMosaamymD8QdSPzQz1G1XzaGBwD/ZqBaFwSvKHsm
+EuSaF3UufstvizdyHSN7X2Z7Is7DOAQ=
+=yYKg
 -----END PGP SIGNATURE-----
 
---dad9OeVfzWOcWBlz--
+--kZB1PLRHKPyqzT4Z--
