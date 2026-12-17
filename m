@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511906;
-	b=YvWCLXgNM1p9IPbfCfUxIf5Pksz65sCCVVuoiiPM2zlxWZtndWO1xqX0VLLCmmsExVTP
-	 O+ezXaPSC1/rPswkpV0vP2jMwZwLYegyUlGWpynLFyO4hX074FS4672c3Edbl81Uj/PKH
-	 LgXIAsX6HozlIeub/zTdmlVc/jdLmOqMLn8HRrhA2qmfl/59wcNUX04ZThV0enKDa2R42
-	 WPm+Z0dbjKX+271s93vRsAc0eFL0QuXIzQ+4J1ubR/8ShqUwbF9mJg+9HXx8Va168A0Wn
-	 yqG6M4EoBYyRx4tvLi4tymmepbTF6Xnytvoe78TB4u7EMB6FyZkRBpHULaSU7V3vlOA==
+	t=1797511981;
+	b=AqrSygPdYBxhCd3Wqw60LgWghyotLjFGEQOzL+EeLN/fsHtMJ/mflce1JAD8s1nPLBUk
+	 MaBLyBt8LpiVTPDFntNpiao84NV8rJIkunmoS816rQNxvIF1kT2eSwnHKSNBSVK4FYSiY
+	 jIJKzZ9Za6xajCn6NwC5P+sMlWuy2ZV3vjxoR84I+oOZV6dyMYoDXkK8vVzcdz9Sa2OpL
+	 KsLnrg5D05OT0pQwNxG3CT4R7b2b0hMgU9HwVDvTHBYWhKiVu2kS4MPq792xU7Tp+zimY
+	 9nXwWuV4c18Yi/aFizQZa26wenC8zr3uqbS5riABVufj8xoTy+hc4zuJrcNOzqLsrMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511906;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
-	b=ncnPqHazLPQ/sztoa+0Br1KVqZiVec8ZGkXmmPWGfgSZWIgVmMw7ci3SKmWPgdSQKNBw
-	 x6E5yP3i0Rw9YRzoTj8wZytZOBEDIE/AwvMxtBUice1BY8WixJjrrfCVAxXxEw79IjucA
-	 XT33B0FrrWUCOkAySvmjfrvvZMNWnuvXZNp0LPw6LppJidBazuz3p097J+GxoIYnJAuba
-	 l9kwDHkoZFTn4yayygJVDJ5JWt83PUK9lVi7rA/4r7VajnsEpFd8H65RuCljFueCqsHgm
-	 kt/jgWX2ihm0LqWasn4bP2inwiSmhiKcYnE/mlDgm9hSQRpZGOvWh0MRz1Ea08JAuXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511981;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:X-Mailer:From:
+	 To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
+	b=TI77kKnke6wbu529fcErqgOl3r3E4epgZ/KhYgG24D4QQzWL3LjauT3edyZhwRsETaHv
+	 k2qlmwzif4Zm3vbvUahWNW8XCWkAckgSckhra7bBLgXPxPNCGcMTh1f/P95CIv2EPsBF1
+	 SE35PRHaw8IroVmML8rI5t1JHdbgMgu7TIFJ6JGO244Jt8LhU7tUZU7v+xpdB5XP8bfn/
+	 2Ab0tPh67W9hKlE38QnSzCJRC8jkc6BaZzqp8seK6rgaEOg8JQ6V/5pHKu3dyJegKsy0q
+	 o0AEwGnCf7FQrmlrDBbgwklkyCz4miGKDHD2CaGIexUwg0+uTQ4nEsiOV54jgnaq8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=dilyn8Bv;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RVomqQjN;
+	arc=none smtp.remote-ip=54.240.48.54
+Received: from a48-54.smtp-out.amazonses.com (a48-54.smtp-out.amazonses.com [54.240.48.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB9C9606A31D;
-	Thu, 17 Dec 2026 12:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E463606A31D;
+	Thu, 17 Dec 2026 12:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E463606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5jpuRlJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487B71F00936;
-	Thu, 17 Dec 2026 12:51:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511906;
-	bh=QUUBc0/XVpTz40TfoI/Tn3tYmKZOwquSwvt92YSV0mY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=L5jpuRlJDxtE5Ip39xr6RozZ72NMnku47Hj272JAstRX0dj2VgvwSgdI/1hXAEJQ8
-	 C3WqnwJWYLw7lfxMlkqneX+GT2JMl/FGKW10h8g2R/dFstcXDUdmZ/Sux3PzEADO0A
-	 hoeqsTu8iG/G41rSd3QoFVKmNTMVOK9cf6ZxkiG7iB8uY9gKG3H1obU+OhyXsfQIBV
-	 xp/X6xiejogRFCZs9nsXW+nqoLOQiPHeZpy+Vho0svVrNDanbiB4cqImt/KijLdqzM
-	 elVHC1zCHvqU0LAFdIFlqx450n50thiPxTxBxKM01CmzfBX+NY+fzLvzM7YqJIwt4K
-	 WSsv4ltXdyxPQ==
-Date: Thu, 17 Dec 2026 12:51:39 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-	Kiran Gunda <quic_kgunda@quicinc.com>,
-	Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=dilyn8Bv;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=RVomqQjN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797511979;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
+	b=dilyn8BvxQtOyzCdNrZsYJPzzPqaCNSDLafG0YhZfz6Y319sh3YGe/fe9PANDNo8
+	SBjMzkes8zWfYt9q4DkfU9JDv22W7/8Sts0xUTvVTmd6PTFWAKT8pOXWwmNpuuI2eRI
+	pKIll/SilRo7l3oOqdjBgyW3CmIpO7GWxgEMN8pA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797511979;
+	h=In-Reply-To:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=9CSqaV+ByK6u2zlHjojqlpkyGxRL1UtYe9W/BgVdN5M=;
+	b=RVomqQjNn3jPGJcGH+cozzF62xXINI6FUPUAJ+HLO0CxCT4gPf+dkjBa48ghTa2F
+	CtCS8GlCqu/N46/PkInnIdKHnK96HYMqZy4sZd2Ntql9jo06NWgGTHUlML/RQ3JVHx6
+	sTX3+oXsKCyZPso5kuTXGfWcPFkIhzsFh6fI1G3w=
+In-Reply-To: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Arthur Saylor <me@asailor.org>
+To: heiko@sntech.de, conor@kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, shawn.lin@rock-chips.com, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 12:52:59 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,46 +70,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nQkUqiSuk1efJBiM"
-Content-Disposition: inline
-In-Reply-To: <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
-X-Cookie: You are magnetic in your bearing.
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.17-54.240.48.54
 
+On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
+> I _think_ this could also be one of these cases, where just an existing
+> thing was copied.
 
---nQkUqiSuk1efJBiM
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Heiko,
 
-On Thu, Dec 17, 2026 at 12:08:58PM +0200, Dmitry Baryshkov wrote:
-> The short-circuit handler is meant to restart the module up to ten
-> times within a second and keep the outputs off after that. However the
-> window start is moved to the time of every fault, so the handler only
-> looks at the gap since the previous fault: occasional faults coming
-> less than a second apart, e.g. one every 0.8s, never reset the counter
-> and eventually turn the outputs off for good. On top of that the limit
-> is checked with a '>' before the counter is incremented, allowing
-> eleven restarts.
->=20
-> Start the window at the first fault only and stop at ten restarts.
+Thanks, that's a fair point.
 
-This looks like a random fix that's mixed in with this series for some
-reason, is there a dependency I'm missing?
+I looked a bit further into the history of the board. XiGuaPi appears
+to be a community-driven DIY hardware project in China, originally
+offered through small group buys [1]. There may not be a conventional
+company or commercial brand behind it.
 
---nQkUqiSuk1efJBiM
-Content-Type: application/pgp-signature; name="signature.asc"
+One possible explanation for the =
+name is that the organizer's online
+handle contains "=E5=8A=AA=E5=8A=9B" =
+(Nu Li in Mandarin), whose initials are "NL".
+The same name also appears in=
+ the project's official QQ group (a
+Chinese messaging platform), where the =
+firmware repository [2] was
+shared as the official source.
 
------BEGIN PGP SIGNATURE-----
+This is only a possible explanation, though, and I haven't been able
+to confirm the origin of the name directly.
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj2toACgkQJNaLcl1U
-h9Bczgf/RbIWqj42fc+xLCE3puhwSAq0jAVelWopoWybNS1woPvUmdyi1iA4B04J
-CpCq+ADY8zSPFGmDg4JlWJbJLGXm++iDae2qDv2KiZHzU4Ozm82Ts7nJo7p3c9Aw
-bQTykb9gcxFYFWlNM/hm6dWxDNd2FpC8MD3enk35cpCJlpn4CZ+LwX18tktF8PXI
-ZMGrKDzqIQ02bSexKDYHfVk2F9FxIx2DIQo7BJvW88R4Cf7h+WbMqr9Ll8P88j+x
-F/lbDL6de8x8y+u7o50bMguuuh5GQWBgJA0CRSyzGtqx6PHN8rdrWSuZUVw7JJAk
-4+DuXgI9ryEt8M2ltJf4Ntrt4A4bDQ==
-=muPf
------END PGP SIGNATURE-----
+The NLnet name dates back to =
+the original board support in April 2023
+[3]. I'd prefer to retain the =
+existing compatible for consistency with
+downstream users, provided the =
+prefix is appropriate.
 
---nQkUqiSuk1efJBiM--
+Given the community-driven nature of this project, =
+how would you
+suggest we handle the vendor prefix in this case?
+
+Thanks,
+Arthur
+
+[1] https://www.right.com.cn/forum/thread-8302811-1-1.html
+[2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
+[3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d29a=
+abd02922
