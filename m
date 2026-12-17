@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537524;
-	b=XToGC1hcKuS/6MKhBBeZqkT1CX9uYoqsYyEerhWbQ4RTwC9nxglgIdGh+Y0SBZ5dQOXM
-	 15gUiDfNi4+4voimJEzHPHPGiQwdY/NAIQDrAmp81YbTVuh+CYdLqMjWcmf/bNiYzwXSc
-	 hQEJhIp1z/PG/hR1Uoxyk19wPyA4cVRPjUrZ5DeFLG4f/muhstHrDj8QXj5pv0HM+XJ24
-	 bJqxiEK0EHiM1gqR9buI4kOFLspNGY+DIXkE7bF6oMot3OFx8z9ibYkLGIIULEbw2a2W/
-	 oQHabRAv1PcNQbfdktguiH9ZfS/zBcsAacbuY7Pv3IW2fnEZhV8iLb5/v6Tl4exdG6w==
+	t=1797537582;
+	b=WjVWAHIwU7KHj6MopFJUlumsSDv/U2HLEmXOa5O2q0olQ1MBvBNAH4hGv8nsXP9UdI91
+	 WUek4qHXiB2rxKgBcGNN0tg+yRycMAdU/tzgv6KN+95J5OvXaEYM44NerU//fhr8Acewz
+	 VEhjkJeHOeKKfUTEnmx24KFJGn8m/JfrvXjd+eCi33BFz5AGyZv1OWShnmKEhhwqobxiC
+	 pMi02OstsoKLNXOks1fn5CjKbUtfyAfIfjSh/J3hRsx2W0hrHJkfIpMupj+26JaiA30Ub
+	 Xm8ZKdHEkJoSzsscb/Z92mYyQFhd3f0oyL7NssR0CG4XT0t+oeQ7jAVw2Od1/DIoNRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537524;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eLTqfg9N09jvTWLFtmF97cL1Vn6bnS86AIprlLm9SzA=;
-	b=M7seWWxlQNFXT1Cw0q+vH3SQSKZ838H6c8Anv5ZfqEYjqESEONKVOAl5GzHe/Ii6Tt/K
-	 NOU2ERY8xOswJuAjA1i0KI1QB0E/4YYDYMvIM3Mhw3taa2bAoxHM6m6fC6WVSWw2Hkghe
-	 Fx7yQvUIRBMSwo7SOGPR4vtKRUWwIQWqPT+tHoeARU9NxnXlRHOj6R0g1Nr7sd8pXVDVV
-	 v3IgGaaeMOXf4EBDLw7z1Wcg97fhpVsovjKHIezfikA5S37+P0UlA5gJuqe6xXYGtKP2/
-	 TKkt372tQOrawNeCIZz6ckIZ/ICs88F83Xa3SgK+GcW6pFtb004CEYqpLKvwjokruuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537582;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7M2iuDFZb+YCYBxgYIQWgorr11yABqCC1xyi8/+k9+s=;
+	b=Jc/8x7VvWSi0k+lteJhuq23zl878XEDe9Ejtph4vC/ow1jCHK/qzCzlUnFIoikt0t7/c
+	 wsLW/LaK3q8iDxoZDbviQBztD7ZHcAGJcbgI0flucdojLJ4PslKJRI/wwPGsXifSx/Dz/
+	 AwO2sLozrbZVj6FCcUSNu/o1PiG+SWetTxHvpVYjxTfxDvXq9RxWdYNGbB+EZ6OAQOxmT
+	 CJnHv4QJixRAUcVGEfiCud5fworziyqKgBEcuvC6OhKwI8jOhOkYFW8HgrZwCEB1qkU+7
+	 A0spCxmHwV81yi9SD4m58Pz1g9ynl7OYqsE21qDw/r+5UFKQgtdDolageRBQm2WYU0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmCPkUgZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqRU0fx+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDDF606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:58:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D8C606A31D;
+	Thu, 17 Dec 2026 19:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmCPkUgZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29441F000DA;
-	Thu, 17 Dec 2026 19:58:43 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqRU0fx+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2A51F000DA;
+	Thu, 17 Dec 2026 19:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537524;
-	bh=eLTqfg9N09jvTWLFtmF97cL1Vn6bnS86AIprlLm9SzA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UmCPkUgZ3H9m4OYSNSaCEjlpz/z7/ouawKoKs0eAxQEjaT0EAY3/L9aKHm1cEBlpX
-	 asqnRc8kxHnIeIBAKTuGJBpbQ2HoShVVObZV6dmjF+JjfuoBncMStcR5QDHuqBwg9B
-	 k1UBX4H/06ETpq0ECyOTIhW9LGtAVNIfgIVNmG027GNY3yiBZigLJ0+wuYjjfisry0
-	 t+YV8ACV+spxCXXqrPuoTsuwIHyPtAsBL54/Mj/VMz57aqTwPbRlEhZ9RldTGqLr4R
-	 8A5OW/jFaVP+SFvS9ypkr5iTUK51RChTvsDt+dDDZbCMChF31dPUa4nugm0XcWlxJn
-	 mpyD5fl9iXM1A==
-Message-ID: <sashiko-outbox-276101@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] iommu/arm-smmu-qcom: Offset the SLPI IOVAs on
- SDM845 and SM8150
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-sdm845-slpi-v2-1-f1c3ef227739@oss.qualcomm.com>
-References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
- <20261217-sdm845-slpi-v2-1-f1c3ef227739@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797537582;
+	bh=7M2iuDFZb+YCYBxgYIQWgorr11yABqCC1xyi8/+k9+s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZqRU0fx+7P248zJQDdezbnoUNdsinV83wY5WjT49RslCXPQBPMZB6rEeoEhSQr1pM
+	 ryGLckZLnfswaDX0TJK7KQdTjTLeCrNpGzsgPjWh1WgtBggsvCqEh4dpB6sX8TLVRy
+	 uzAqbGnvIh9MFQfjL0Df4zgOgPnKGInhUAoFNkLurCJRQ6QxP1Ku3xKwNWsI9xVp/Y
+	 KdYVbU1pekeVlvt429pVpho8CTkXKSyk16eRHv07hBbFF8DPa7Bh8TM1+Doj+FHvpw
+	 8neud6fRBDIKG5TIUqAf6C2EZPJCvgnNHQcvRH1oPgLhtBHRBr0D3woG2WE6D7d8EJ
+	 98aNbGFOul2hQ==
+Date: Thu, 17 Dec 2026 19:59:37 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Piotr Kubik <piotr.kubik@adtran.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, Chad Monroe <chad.monroe@adtran.com>,
+	John Crispin <john@phrozen.org>
+Subject: Re: [PATCH net-next 1/4] dt-bindings: net: pse-pd: skyworks,si3474:
+ add interrupts
+Message-ID: <20261217-mossy-unluckily-277abe3b3c81@spud>
+References: <cover.1797515533.git.daniel@makrotopia.org>
+ <a19ffa423789977f8ab22a425a39d30970f95a5b.1797515533.git.daniel@makrotopia.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,83 +68,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:58:43 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="IikaexPBtESGKiwL"
+Content-Disposition: inline
+In-Reply-To: <a19ffa423789977f8ab22a425a39d30970f95a5b.1797515533.git.daniel@makrotopia.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iommu/arm-smmu: missing iova_offset check in
-  arm_smmu_attach_dev()
-- [Low] iommu/arm-smmu: stale iova_offset on
-  arm_smmu_init_domain_context() error
---
+--IikaexPBtESGKiwL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-commit b55899ee773e6c6aef4f700375848e88dc829ca2
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-iommu/arm-smmu-qcom: Offset the SLPI IOVAs on SDM845 and SM8150
+--IikaexPBtESGKiwL
+Content-Type: application/pgp-signature; name=signature.asc
 
-This commit adds a per-domain iova_offset to arm_smmu_domain for SDM845
-and SM8150 SLPI streams and applies it when computing aperture_end,
-mapping/unmapping pages, and translating IOVAs.
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/a=
-rm/arm-smmu/arm-smmu-qcom.c
-> index 583bd58fc7b5c..9b279ed7d3815 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayQ/KAAKCRB4tDGHoIJi
+0gY6AQCTecle4Ze0oevPGAWspl/TQI+86o1c/zeJ4yf/L1hGOwD9ECMoGjdJwy9q
+NhglgfnYv3Ym1gXoBG8E1gMUpj9KAwg=
+=u0x1
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> @@ -463,6 +478,7 @@ static int qcom_smmu_init_context(struct arm_smmu_dom=
-ain *smmu_domain,
->  	int cbndx =3D smmu_domain->cfg.cbndx;
-> =20
->  	smmu_domain->cfg.flush_walk_prefer_tlbiasid =3D true;
-> +	smmu_domain->iova_offset =3D qcom_smmu_iova_offset(qsmmu, dev);
-
-[Severity: Medium]
-Can a second device with a different required iova_offset attach to an
-already-initialized domain?
-
-Once smmu_domain->smmu is set, arm_smmu_init_domain_context() returns
-early without calling init_context(), and arm_smmu_attach_dev() only
-checks smmu_domain->smmu !=3D smmu before installing S2CRs.
-
-Callers such as vfio_iommu_type1_attach_group() merge groups on the same
-SMMU into a shared domain whenever attach succeeds.  The second device
-then uses page tables shifted by the first device's offset, causing DMA
-faults or misdirected DMA accesses.
-
-[ ... ]
-
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/ar=
-m-smmu/arm-smmu.c
-> index d233781dfa227..0a6f03ad45ad2 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> @@ -835,7 +835,8 @@ static int arm_smmu_init_domain_context(struct arm_sm=
-mu_domain *smmu_domain,
->  		domain->geometry.aperture_start =3D ~0UL << ias;
->  		domain->geometry.aperture_end =3D ~0UL;
->  	} else {
-> -		domain->geometry.aperture_end =3D (1UL << ias) - 1;
-> +		domain->geometry.aperture_end =3D (1UL << ias) - 1 -
-> +						smmu_domain->iova_offset;
->  	}
-
-[Severity: Low]
-Should out_clear_smmu in arm_smmu_init_domain_context() also reset
-smmu_domain->iova_offset to 0?
-
-If alloc_io_pgtable_ops() fails after qcom_smmu_init_context() sets a
-non-zero iova_offset, out_clear_smmu clears smmu_domain->smmu so the
-domain can be reused, but leaves the stale offset behind.
-
-If an unattached domain from iommufd_hwpt_alloc() is then attached to a
-device using qcom_adreno_smmu_init_context(), which never writes
-iova_offset, the stale value shrinks aperture_end and shifts all
-mappings and iova_to_phys() lookups.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-sdm845-slp=
-i-v2-0-f1c3ef227739@oss.qualcomm.com?part=3D1
+--IikaexPBtESGKiwL--
