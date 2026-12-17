@@ -1,102 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797530279;
-	b=GFARhtFwJjElXPY0L30sF/32fykZwT67M8achaX5n+O0VLY6dbbzSaDJWxiZLLZ231GK
-	 Hs6KJ7hKniI/WoDc92+xTR1Wa25lF1zGadCws5S93c2ntHCsXxQ+5gr7EFjcATa96V6QV
-	 o4xPaITnZ9YY6ZzOdQQhLI5Vq37us7eTT+FhqOcPIAW6vbwUBf97Wrv5O0TvgeyYtXL35
-	 we9J0M/j2QSL1jNtwA+TTQYUnBphPhNmo6zLNKEeT+55nzJ5nPRL5puoWOQcEyQ3vpYXZ
-	 Rf8bMHK5YfEdHZWSRdL15t/PcrEPwgIX+SNFZgz5N8PL0rWOO7oDsSt6N1GaHl5g2bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530279;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
-	b=jpadhvzaNvv+34/3qKm5HMngsc1mvF12RULjy8jMe/ivzYssmQc+SNsHKpjkDeUUiWF1
-	 t7a5bd6W/s2hBojyIrDzX3nkdvVikBlz4WwTbiagv6NrjbJikqDf/mmbMVt7oafTesLNI
-	 0J7Ga17COA2oJNb4H3lnAwQO5HjVnVXf7mi+eITj4/tjmhFTvJVXoj5rLaOBlGILp+XoI
-	 3J8ZFYijXEyOnow3+JP6Hx7VB2i/HcAtLfuv6XqAbY7NNeug5tLDalP5tykFYdAgnVePo
-	 Dmw/4F2Qy0OfKqfVhuhBwcS/qt+PQAPZsm+A9N4Hooo64fQpAIpNml3Ly+/3ShTJhAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SI5Rc/WI";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530393;
+	b=Lw00aLZewgHBsBIi1CAnkqaJdPIQNpZO8lJqQ7rQF+gg4Ka0TO31PfDAorxPXKosYZlf
+	 hHJY888T9m9SmpfOJoCdsMaplMz+WdpYqF7Z21QN7jpVb/MnXyLhzyUQhJBmmtb2pRRw+
+	 wqSzV7Kzi4GFlFVokUisKzkmPuRWJ6iEpsjtwHfUqwq6Dg7Zec/4Pkuw1RBGbsNGYWJ4r
+	 ZGrwCt1nEn5Bd8XEwIhM3OUZfaSjKwC+G9TVmIsvir30czA/x4il98gdEpecft253rp3c
+	 7PW4G7IeMw27ZWN+VRQi6rHjDtg++Gv8s+F4Ze/WpvXwLoVdOQ6q7ncKfu+UUim56nQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530393;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5z8ouqdURll4SdD7IQ4mXj6w1LHKSsAbYmNiMxGokAo=;
+	b=STYmfbA4YG70ES8o/104Dbe1zhAbtek8+gPYJJ48ZjHAy4YqlI5q2l35fSqyO40Axf6M
+	 5UkGud/GNh5l9M2HjUTryvgAJkOJXhNDQqEegxCKidc/0NDbyUb/Cw2tX2yUQCjL64Dfk
+	 T063eHPsA7EIRf3D06WPNw9HIVu6Ogal1gA/ef0M60JMVZOOymIAwofTT5lra7kmsI06J
+	 choKpjnoFc5CN53Xbo06r3G9eDX9DGi3mvDk/hiPTylEfEtENYMI4/84n2wBsgb0fAbHL
+	 JScn+T6IzPGnkD+ClTeZTJaKMngaeuAEeRb6rn/+inulKVslsSYrcUexOXyY+WyuQ/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeQalt0k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96A2606A32C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D96A2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC050606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SI5Rc/WI
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f19b8bba8fso706004e0c.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:57:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797530278; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WArori7P3YoFqpmRx3RXO7Mjkt4A2N6fmOY7Xu3+CMsG1+IcRHH0n2icJgT2+bxLrh
-         FZ6dVf3b/UV4Fja6yh5RG/LitvsCP3Kvt8nHOgBatj6iSkzFK1dSSgC4kQ8R/5q/tscZ
-         WyFgAbr7kG6EkoAy/Qx43MXJL8+TU1n8IVKWV1vseAwqdGdwVG4gX2ikIIFhwjn7rQBZ
-         EbTDuHrr6MQTmbumnxLTvZTSwD97eCGPZvU8hJC1fxstBIVzl0ygYUg5Xqm4UnW2mePP
-         94dA2mLFvQB20BuH92X361f2Z2qq9P1tHadOh9VybinbpvZKy7yCVvD2vm2ykgIR0/0F
-         yWbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
-        fh=uZ1n36NWoZWykwsXO/MboQKS+7zWqdk5823OpAIVBCE=;
-        b=XphfcsQwFr58q1Pcr5+kQkppoFsBp7aWcrr6SP3cHDrrizdU0Eb5lQBopLZ1+sOmSe
-         YtefpsbnQ6e97vfd58amDHX2lGT4FYIPCRE9PETB8qFCU7tARbaYcDeBxigzuIfT3Nof
-         Z959NG0VGCL7QTFisWqTdTNMNXKa4xLqjIUc07p4m7pk0RQQkhmrujmpuMBcgPwhf9LC
-         Z7cGEq84NqHl+zjvkbpUwL7JdWxwWGshJmR36zZDT/ZqpqQsftbso4P4lSpwxUu14kKs
-         XvofLaCPVDfmwNMrpOIviHr1JHPOlDfXr2Tee7HaeJeNMxQuswwRRS6BkjZ65laaROdc
-         LwaA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530278; x=1798135078; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
-        b=SI5Rc/WI+bc7SHTudCaGXmdIT/xfllxK+89AEPs+NkZpvnst7jCuv4BnIivRhJXHdV
-         Qku84cKkOYIIOOPQ+TdwyqO3YhYF2+fziNXgiOVaLuSSCep8ExGvhXtmwRrUxsUMGOIG
-         ItPXwrJZqimCv4QTA9/sfvmeWI2rfnFG5KTVSbHJiTp1u7iBHiWUNx/mAI/7TP4d9HGx
-         CTK1fKiyH36lBrojcnCpCVJoFnP1l0IjIp12JaIeLi+wBFrVhLW5c8u9xYnJphkX8XbS
-         Tr/46I4CQDHcSdzzzKj+OwhcJldv70GNdU4pZxt5aXL4PXVSPEjmJwkh2nk1T+Fk0YLl
-         Vm6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530278; x=1798135078;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5c+qinrOyk2YdiRvVBmR20iAyTAXdLiQ/zQ1n5vt9ZQ=;
-        b=uEIqRaXBLVFzON4lB22LAr3pPgf7H2Jw0kzN3zCYeCnwCU0KmAQHQiTJv/i2yveC5C
-         wbN+65D1gN8yX7H9Ya2KMtvwxX3j3B4JuZ59dVqQPriXkD2agOFniqUx+ZPrTRRZcWZr
-         Ya/vfF4T1J8gfradlzJylVNKHUbh6diuHQXUTYAHuX4IrhutRBd1zzVx/vHpewWYz4TQ
-         rQgupy+hfKSrtVAeiAhYsJwJGdk9V/cFiGwrZSUvZiqumNH3n9wy9ztTxJFTjqGLvMwS
-         HpDJaBXDlzGMLS75/2rbpFellFWvR0hzxMyGnTdWDdWmgJkIQf6w8IhHxmNd8G4TGL9y
-         Dkmw==
-X-Forwarded-Encrypted: i=1; AL+hErFtQZHVOm3X957ttBGK1gtw2EGUuDUsgIUm37nwHAsa7CtymfbOch9hm9EirLEhWDNZn6fq7qyOGcOl@vger.kernel.org
-X-Gm-Message-State: AB4q+uGutqP9z9MH4YLsZd/avXBMhZNuzXt3ssSm48BisoLeYhTB34Zf
-	QHq4gNVXswk7mJJ42OJmE5zbB076lXDuUfm9q7EB69feksdkb6OC0pRehGTOkQsEb/lpK3RUiKD
-	HFncUqxAg3ehErjdgByc+FF268CJDHMA=
-X-Gm-Gg: AZFdTZdOfNjDn9YMj6HfEhpUYEz/07CCqMabn+M8MpscqKqm8t0iyhdYOQfmJJRgVBF
-	dLTvYqTU+eKo/Zc36JjXxex3VGwSrAuojSdJwwvobFT9d0CxJv7f10J56mOFTu8TI37Xv8+yVbM
-	xdVi3eG7VkLZhOMu2EClrhxJVLyoIBp4DMyvxpKCSpFd4FyB2/4LXeiFcu2SP1eqUjIKYYwZpET
-	ANn4rSCcCCPSrB/gOULr94pHvJGQaJN/Sjct9h/cNYKJ5aKAfr9IMitC1La7gmfVWCcBDtMiN07
-	h8iqVbeD5SON0rRiOpsmA9GTps7iINnuVpVmI/ig8WRuCqaOKZBNA4OQ4Uu1snhfBFFRs6P5Tdg
-	ETW+U8EEmlKYUHYkAJB/EDVtX3F3IPtzcs/lryDHSAOdtQjGWlGWKGqVYsjJpjb8L1Q2jyySuFq
-	I+M1OFh8kr5J8ySdk49zgjbVsU+4WzbXEIxbgVvd7yMe9JynaHg5tfemPgOBPojrBYYLlGyLG+t
-	6Tjx9y6NLmpayhNDGn5syKW6/hznoC8uCUxEYeABjgSdPJVdwO7EXLo+N83aQjFEXidr0eleA==
-X-Received: by 2002:ac5:c910:0:b0:5f1:c7d9:b2ed with SMTP id
- 71dfb90a1353d-5f1c7d9b422mr426801e0c.2.1797530277751; Thu, 17 Dec 2026
- 09:57:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeQalt0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5965B1F000D9;
+	Thu, 17 Dec 2026 17:59:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530393;
+	bh=5z8ouqdURll4SdD7IQ4mXj6w1LHKSsAbYmNiMxGokAo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OeQalt0kuz7975OjSWCIs1yVU5G/oUlcnxAaZ3CpemyUyJ4wWmWnIVeaDiDGtG/JX
+	 DYN1wzNXvJULLgKA9G80lpLh0IKhNtHmUPg9rDyeWsaQqD7cqJA0IZFMoFKgQdRc06
+	 nX4i0+HIU1mRfi4kmwiRLRpZzigibNMW+aS/6wFoXBH7NR+gc4fOsGH2XckhBSiBUd
+	 2W7IS2BA0BmW0EuRYp6C+zJhbeOhzc6cbQ1xFfPsLzQiPVe3qItL8Z/OLVZXKv/zKw
+	 WKvCSI4tsBCnN6gMRMi+icyVdNdxV77wafqOFt72cBOcQ7C6FKggVsARNvuGjcwv/H
+	 jA+TtNTyMFemA==
+Message-ID: <sashiko-outbox-275849@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC ath-next v2 3/3] wifi: ath12k: do not register a
+ band without a usable channel
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christopher Griffin" <christophergriffin05@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-b4-ath12k-of-freq-limit-v2-3-8aedc1cd6c90@gmail.com>
+References: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+ <20261217-b4-ath12k-of-freq-limit-v2-3-8aedc1cd6c90@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,46 +61,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
- <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
- <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
-In-Reply-To: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 10:57:46 -0700
-X-Gm-Features: Aa3M54pSiIgMnWS20eapquljBlhshlGv0ltwlN65erVv2cF4kdDarTkZdlouGNM
-Message-ID: <CADvTj4p9_wJG9N3x6sJ0MAcPawo76uZMtXu-XYMimEbHvxW=FQ@mail.gmail.com>
-Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 17:59:52 +0000
 
-On Thu, Dec 17, 2026 at 2:25=E2=80=AFAM Angelo Compagnucci
-<angelo.compagnucci@gmail.com> wrote:
->
-> On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
-> <james.hilliard1@gmail.com> wrote:
-> > This seems like it might overlap with what this series of mine does?:
-> > https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-52=
-36b215cfdb@gmail.com/T/
->
-> Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
-> H616 patch, but without the RX trigger work.
->
-> The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
-> reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
-> A523 setup as it is, with only a new compatible.
->
-> Would you like to add the D1 to your series, or should I send it on top
-> of your series?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] wifi: ath12k: dropping one band disables
+  SINGLE_SCAN_ON_ALL_BANDS
+- [Low] wifi: ath12k: missing wiphy->bands NULL check in
+  ath12k_mgmt_rx_event()
+--
 
-I can add it to my series.
+commit f8e6143dda003eb57d06c33de719ae134f342f26
+Author: Christopher Griffin <christophergriffin05@gmail.com>
+
+wifi: ath12k: do not register a band without a usable channel
+
+This commit adds ath12k_mac_drop_unusable_bands() and calls it during
+ath12k_mac_hw_register() to clear wiphy->bands[] entries whose channels
+are all disabled, unless every band on the wiphy is unusable.
+
+> diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless=
+/ath/ath12k/mac.c
+> index 0f187d586fae3..9a7d470bbf3d5 100644
+> --- a/drivers/net/wireless/ath/ath12k/mac.c
+> +++ b/drivers/net/wireless/ath/ath12k/mac.c
+> @@ -15183,6 +15183,40 @@ static int ath12k_mac_setup_register(struct ath1=
+2k *ar,
+
+[ ... ]
+
+> +static void ath12k_mac_drop_unusable_bands(struct ath12k_hw *ah)
+> +{
+
+[ ... ]
+
+> +	for (band =3D 0; band < NUM_NL80211_BANDS; band++) {
+> +		if (wiphy->bands[band] &&
+> +		    !ath12k_mac_band_usable(wiphy->bands[band]))
+> +			wiphy->bands[band] =3D NULL;
+> +	}
+> +}
+
+[Severity: Low]
+Can clearing wiphy->bands[band] here trigger a WARN_ON in mac80211 if
+firmware emits a management RX event for that dropped band?
+
+Unlike ath12k_dp_rx_h_ppdu() and ath12k_dp_mon_rx_merg_msdus(), which
+check wiphy->bands[band], ath12k_mgmt_rx_event() derives status->band
+from firmware metadata, reads ar->mac.sbands[status->band] (which stays
+populated), and passes the skb to ieee80211_rx_ni().
+
+In ieee80211_rx_list(), a NULL wiphy->bands[status->band] hits an
+unthrottled WARN_ON(!sband) before dropping the frame.  Checking
+wiphy->bands[status->band] and dropping the skb in ath12k_mgmt_rx_event()
+would avoid this.
+
+[ ... ]
+
+> @@ -15257,6 +15291,8 @@ static int ath12k_mac_hw_register(struct ath12k_h=
+w *ah)
+>  		mbssid_max_interfaces +=3D TARGET_NUM_VDEVS(ar->ab);
+>  	}
+> =20
+> +	ath12k_mac_drop_unusable_bands(ah);
+> +
+>  	wiphy->available_antennas_rx =3D antennas_rx;
+>  	wiphy->available_antennas_tx =3D antennas_tx;
+
+[Severity: Medium]
+Does dropping an unusable band here disable SINGLE_SCAN_ON_ALL_BANDS
+when a single-radio tri-band device still has two usable bands?
+
+Later in ath12k_mac_hw_register(), the flag requires all three bands:
+
+drivers/net/wireless/ath/ath12k/mac.c:ath12k_mac_hw_register() {
+    ...
+	if (ah->num_radio =3D=3D 1 &&
+	    wiphy->bands[NL80211_BAND_2GHZ] &&
+	    wiphy->bands[NL80211_BAND_5GHZ] &&
+	    wiphy->bands[NL80211_BAND_6GHZ])
+		ieee80211_hw_set(hw, SINGLE_SCAN_ON_ALL_BANDS);
+    ...
+}
+
+If ieee80211-freq-limit excludes one band on a single-radio tri-band
+device, two usable bands remain but the check fails.  Without
+SINGLE_SCAN_ON_ALL_BANDS, mac80211 splits multi-band scans into
+sequential per-band hardware scans instead of one combined WMI scan.
+
+Checking whether at least two bands are registered on a single radio
+would preserve SINGLE_SCAN_ON_ALL_BANDS for two-band configurations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-ath12k-=
+of-freq-limit-v2-0-8aedc1cd6c90@gmail.com?part=3D3
