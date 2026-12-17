@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539365;
-	b=gidkf/N0iSlqrnjKdVn6UVS3CT01P4eAUpZVAuJMp3YQqhjZtaQNlOTc+8pe4CmKWgBe
-	 CSbH7noLJzvgCcb4adgOtFROMyUf67ZrYhIQuXn7dXjwx53Iu24/vMFkZKcjp60C2AVio
-	 SqHuEBrMPi6yUJ85YeVrJA0SaHNR/JYNsW61/JauHaLPqcgp7SXVyfcKNTxcEMTmplIDg
-	 E6e5NFyzTKEhXl1BINUQGZvvSCJMiaQZ5YuYjrY3d656mPWEG4vZo6ipxYnTRmVCRfFMq
-	 66tDwJpi9mndyqxjAGrIvtqZz/usq3rmSxeokGhSYZL445CF4WY7NiT+rJ6DJ/jlM8w==
+	t=1797539498;
+	b=IVM9Ubun0uy5/9x/XhaVuPTex3v4HL8U8caXPMpxnHsBxRw9KuoOBlanROjfnLV8mhRc
+	 Q7xokogioT3G4+/fJ/HQeXGPJbYcIi+hTO6gx5x2OtUBjsOq998iSyxxWWeGhSh+0amCh
+	 ATV0RKkQEK+9Zym0CyW25yoTm1iBESxPH10Fx9TJ8WZAxtPt/s2gaR+DfBVzrD+Yk/mgo
+	 Ua+vq3fnMu+twgCUjyvYoz16/qRVIQ3NvYAImQiqTFCr+mdjZ2lyFHRvS5bw8SkJn360y
+	 ly9kuJ2JQ9bNARBwsvqWaQU6kYLP8zWFK98boM+Oqu/lzKHHfp8bnWtxrVUylBP61Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539498;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b8Wb934ZlwJLM4GOL8AiFrpfaFhsPFPkdtE1do1wR9A=;
-	b=LG1cnxpzvxBYxozPPXoBfe2FyXHVMDxVdIHwaocu85m9ixF4kZUGJZXH9xWyN/yfAcGl
-	 Hfn4iPphgG38kwUlR9XMoQgzE7f+muAHI21rYsAsWqnZVOs9MGr/lE69x8vhSNl+8v6QZ
-	 w7R/fNFhZqng8hXEmbvuTECuhuSVkmTWzMJHs9Zao7pvCAWEWYdHt369udzL67tBa/y68
-	 F+RXwF7AEd/fh3vmyCUHllBoqHv8z9W1bE0pgDMUyax/JlraVSiiwRC2uc/qkrd0yvp9Q
-	 OcORfLG7GQET6XpLyclnkzFg0c8VoHujZIkfvYRWXeFBOTtymkdDq8OlAQUlf+PF3hg==
+	bh=fc5tSIMJDbMpxeeLLwnp8SeFKaoEHjdUP+ZkUMKYAQA=;
+	b=mExl9lZrZC5xhAERaS9tiGHSJ83E2tyPnnnfAs0Hzpuxh+gquCvLzfk82N58VsNsVqwn
+	 KS8JEjaetROeZA/CfCSyWblVd95CUgwTuV53kO9gsBt/RHquYKX6e3spadqgsWAEFaBvq
+	 ywsAfidNBq1t5jTDvjs0M/i+03MIy+y5Mv/DSHBwRUUOOb+G/BXiGHwhah+oMdOk/dlS4
+	 0vnFKCptEgbNS5eQI/Mahv9u21mv/XzL/yK0pD0YwLxmqueB5V2Brie6oKi7zfLxDUAS0
+	 DemO3OC5Ob/Atpa+Z2zQLM2JcWMp5FXPjoLWgvGGJ+7YzXXqJw16K/6T8LodFH6ipRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTQsqJor;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQZrxuyf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A148606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 20:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038CF606A323;
+	Thu, 17 Dec 2026 20:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTQsqJor
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF821F000DA;
-	Thu, 17 Dec 2026 20:29:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQZrxuyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4D51F000D9;
+	Thu, 17 Dec 2026 20:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539365;
-	bh=b8Wb934ZlwJLM4GOL8AiFrpfaFhsPFPkdtE1do1wR9A=;
+	s=k20260515; t=1797539497;
+	bh=fc5tSIMJDbMpxeeLLwnp8SeFKaoEHjdUP+ZkUMKYAQA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BTQsqJorUi6CW/JUvWCeEehwPzZta0OyRv6B/sqVHQYsVHmJyE/EGDj1aLl3flmT3
-	 oassd7sfZw8o4HI5Lf+SH0H6d6nrhOON+Txt2GdDZGSCDjj7PJ4dUNyJYZX33AHDJl
-	 nExwCGQhhOSr4MLWuhjmxdzCsy3n46ljOdseBMaPSiGdUXx5Hb6dHARCBuxJgxlxAi
-	 X0kb8L8jdJxmeyDVpheOrG/I1J/ntYyKndiq8nrQNeKtyjdEWkhztr6IoBk3gb9aNE
-	 cd3UZzYY6NWi1sAwi5rIwKR9y2Rv/vlk5LsGiN9CPdbi9tDKzaJ1P39F9AT6jnNjUZ
-	 W1i9Ksq45w5DQ==
-Date: Thu, 17 Dec 2026 20:29:20 +0000
+	b=SQZrxuyfJwfsv/IyyqvdaWWgEp7yUcvhOPM03U2aeUkk2cWW8xXLg06G9p+Y8uIar
+	 DpjkpJ9p2dtIp3vgosWRYJq1jWisdYLDxIccq9eyvkS0g9JcanfxeBDUJBih1AVR/7
+	 nmPSmjz/hL8luJxBnvBZF1YC6jJ0xHwm5yKKwsa3mOqRtp+OpXmBAxPXaE+b82z2Rg
+	 AtsfDkJI8BrMgzRIJkvl/iKHAmNbFq6BN1IvGqDbxoxFXFCIxQcdaGy1SYoCoKiWwX
+	 CKPPnKxWAhjXnUlLJDG2zAKyUFzV6xcPIXwtaTwO0KktAupGADxWNTVBMP2bU6scnQ
+	 cHzfWXzBlE41Q==
+Date: Thu, 17 Dec 2026 20:31:33 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Minase Ray <nemu1.2500.o.o@gmail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: display: bridge: adi,adv7511: Fix DDR input
- clock value
-Message-ID: <20261217-unlit-precook-0471e0afaebf@spud>
-References: <20261217-adv7511-ddr-v1-1-3ba99e0a677f@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org,
+	Sheng-Yuan Huang <syhuang3@nuvoton.com>
+Subject: Re: [PATCH 4/6] dt-bindings: hwmon: smsc,emc1403: Add Nuvoton
+ NCT7719W
+Message-ID: <20261217-supernova-matron-2e1f66459910@spud>
+References: <20261217200924.989903-1-linux@roeck-us.net>
+ <20261217200924.989903-5-linux@roeck-us.net>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,26 +62,81 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="w5xGNBf9FepnwC8X"
+	protocol="application/pgp-signature"; boundary="hKvIOMoCaiSUTtR6"
 Content-Disposition: inline
-In-Reply-To: <20261217-adv7511-ddr-v1-1-3ba99e0a677f@gmail.com>
+In-Reply-To: <20261217200924.989903-5-linux@roeck-us.net>
 
---w5xGNBf9FepnwC8X
+--hKvIOMoCaiSUTtR6
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+On Thu, Dec 17, 2026 at 12:09:22PM -0800, Guenter Roeck wrote:
+> Add compatible string nuvoton,nct7719 for the Nuvoton NCT7719W 3-channel
+> (1 local, 2 remote) thermal sensor, which shares the EMC1403 register
+> layout for temperature monitoring, limits, status, and fault reporting.
 
---w5xGNBf9FepnwC8X
+Please note in your commit message why a fallback compatible is not
+suitable, or use one.
+
+Perhaps this is obvious to you, as a hwmon expert, but not to me!
+
+pw-bot: changes-requested
+
+Thanks,
+Conor.
+
+>=20
+> Cc: Sheng-Yuan Huang <syhuang3@nuvoton.com>
+> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+> ---
+>  Documentation/devicetree/bindings/hwmon/smsc,emc1403.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/hwmon/smsc,emc1403.yaml b/=
+Documentation/devicetree/bindings/hwmon/smsc,emc1403.yaml
+> index d7873a37c329..124df07ec3b0 100644
+> --- a/Documentation/devicetree/bindings/hwmon/smsc,emc1403.yaml
+> +++ b/Documentation/devicetree/bindings/hwmon/smsc,emc1403.yaml
+> @@ -4,7 +4,7 @@
+>  $id: http://devicetree.org/schemas/hwmon/smsc,emc1403.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> =20
+> -title: SMSC EMC1402/1403/1404/1428 thermal sensors
+> +title: SMSC EMC1402/1403/1404/1428 and compatible thermal sensors
+> =20
+>  maintainers:
+>    - Svyatoslav Ryhel <clamor95@gmail.com>
+> @@ -13,6 +13,7 @@ properties:
+>    compatible:
+>      oneOf:
+>        - enum:
+> +          - nuvoton,nct7719
+>            - smsc,emc1402
+>            - smsc,emc1403
+>            - smsc,emc1404
+> @@ -104,6 +105,7 @@ allOf:
+>          compatible:
+>            contains:
+>              enum:
+> +              - nuvoton,nct7719
+>                - smsc,emc1403
+>      then:
+>        patternProperties:
+> --=20
+> 2.45.2
+>=20
+>=20
+
+--hKvIOMoCaiSUTtR6
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRGIAAKCRB4tDGHoIJi
-0ikvAQDel/7OQhoP0cHhpQgk1MoOLOC4Bd0v1O5ET+w3LHPyLQD+M85Beae6cSdJ
-szkDfGTByO/2RAwdq/BANZpc0T3oowA=
-=9jmI
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRGpQAKCRB4tDGHoIJi
+0l+PAQCPTvWfQGEtrCW8SOUinhHKTKirZ63ngx9P3lWhpxCgPgEAoRqKWyiXSLFX
+QZuXFxdP3LGft1Y7pXFWH6SO6d06xw4=
+=cN2q
 -----END PGP SIGNATURE-----
 
---w5xGNBf9FepnwC8X--
+--hKvIOMoCaiSUTtR6--
