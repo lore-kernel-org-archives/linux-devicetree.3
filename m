@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518000;
-	b=HJ4gJ0E9WcDzt2P5uCDqIx/Xl2ba7FDKjE8gbLCseEMNd8k6QpMkCUe8OvE+DltsuBPU
-	 fGwL126FraI9jYP6Zn+e821zsO8vszJ2E/8ICXBwT5KxG42V5p1i+MzdeRHAbfs3sE3uq
-	 auUuX4y8Rh81SQV0+F/UOJfzEBrk1t12zVCDdSBbC2vuzkHJPHVaAM4dLI/cmh1QcdaIA
-	 4DA8T9dAw9cW89f2leBb83Oq2L5rO7IbjPlJ02Mc52tM43arh82qIdsBTcxzidcwxim2M
-	 z4TvJE2MelJW9NeNmi6RMn3UEv396P1P75Twh99WQytPezfq3qbB95DHd8VmuapIeJA==
+	t=1797518071;
+	b=b275p5PLuWdVcLYRoiTdq1UM6i6SrzhAm7nEWJZLqwXFXqLTnUoPhGqkLdkxd9itt3AG
+	 cFmdjO5Tj/iuydq910uNPUMvHPVvotTHvmBnpK6Sfp1oskSvKtoeHjXsTXdpVWdh2w8u+
+	 ya95jH5ekFWQM3dRQZvhFOeCflW5gP3XWZtrXCeFNX9mZwaSOXr5iUi1Ol8+NUOZEDLwb
+	 JCf2MX3WTCiskfb2B2Okg4VavANQKmtrmn0Hf8TpxmNSyVCbhCwADKQ+fAhtZZJpbMnrR
+	 JG+OhN33k5NbX9q+AxGpgmKNLHctZTzF0nUK4gBSZtmAUMyqeiCbv43Rn+dQ32pZ4DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518000;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
-	b=Rlj8NQXuJalqwOBOFbGn5pszyrYH+gMRVWRGYf74l8u/mHY5jrsT/AkJV1fnemDFcn28
-	 oPo0k9gAEtZniYl9hEAMZUEVBgYiXwrmKSdtsCMZT2T4y1ZHurVSZHc4Y1wkPhMhWZALb
-	 qbQmLeUli+xM973Rqmv/k3wzi4P3gfZygeTONnq87j+fuUqCrTkk5En5IA5xgKW3rqqnU
-	 EcEBrHM6LL83VddS9kM3k+HO76/wElx9+sSlnkU6Fcx/MEnU7BLe4UYm1cPm1LBmLRESk
-	 a0EYTvYvb7D7nR+T9ffVRN70W0KZaWR2A4/F15I/dIAAacdBbNSvxjYNlsblpijWcqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518071;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=G8h8NANZ4itJ8hx3URQ1Axfe4AqNLYJ26DpKgFzeXD0=;
+	b=gDXzLhIS82symhDb1BKAa1jx0pphtbenLP3xGIDB+J2iH8xCm6oUG2wBIsDCgIElMd3o
+	 +mmjoHIdC5aHR3ci++VAmokKjcHmsxcWjJ8qGIvRCOOPBigRGB7RLSYHjDqZsVWLhICHu
+	 jAmkJRNF2mH9gEQEeu9/B9ujcUMWmNOk4oQ4JzHJju6BOSgaAPUc4Pg1elKv0GKs7pxA2
+	 CHd2pf1A2lXS6A7O2SQ60xPdz7YvhU1MPvjPH04fq6Pl0qCMODWCeABkY8rQ3QS6qR55G
+	 3qn3r1pLJeIBP+AgGhDKgDzdv/ANAPHAjNNpOvwkUMT8OigMinu1h6WMHfEd4jlcezw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=M+RFbHVl;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E49606A31D;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7375B606A31D;
+	Thu, 17 Dec 2026 14:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7375B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568FD1F00936;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517999;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AZE7jb9mE6jVGUg+MhxA3hf4Bkqj5+RbXb1T51jeggAfFiufTPIIdKCTSYxyOPN5F
-	 FysSPfKjShwIODpO3JBiGJwFvIe1nL3k/97P7l3kdf3P4mB+NIO8TUaBQdKGHG0lM8
-	 B0xVGA9HGsUQ69PDASPP/4JY24d65MG3R5Aj0hcSOlbAz4v60QD1kfkgduClFS+HOS
-	 KwXcRte8DFN27LNaPpd81YfqRuE316MLZiSo8HiBOJ2+OHX9Q/gT+h8NIWrkVhKuk5
-	 6GdBpbLDZUi/iGGbd/QQWxuBkFrG4EEcHb3ogFl0TUX747ozvYDUPdr5SGwihtwdvd
-	 gFu7/AnbPoKXw==
-Date: Thu, 17 Dec 2026 08:33:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, joel@jms.id.au,
-	ryan_chen@aspeedtech.com, conor+dt@kernel.org,
-	linux-kernel@vger.kernel.org, andrew@codeconstruct.com.au,
-	srini@kernel.org, linux-aspeed@lists.ozlabs.org,
-	billy_tsai@aspeedtech.com, ndesaulniers@google.com,
-	morbo@google.com, nathan@kernel.org, krzk+dt@kernel.org,
-	justinstitt@google.com, llvm@lists.linux.dev,
-	devicetree@vger.kernel.org, neal_liu@aspeedtech.com
-Subject: Re: [PATCH v5 1/2] dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM
- provider
-Message-ID: <179751799741.72688.8402936282395252045.robh@kernel.org>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
- <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=M+RFbHVl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=G8h8NANZ4itJ8hx3URQ1Axfe4AqNLYJ26DpKgFzeXD0=; b=M+RFbHVlHJpdcjoPpbm9RftdaJ
+	zjRZ0CF6WLseha1IAxw9jiZ9woJ2d8CGp/coQPiOHPQbjAozz6rAd2pDDlYE07rZFgNbByaxpb+QR
+	s4+rmRqpZFLic6ava+/Ob5JA36GBRnq1B7VTOPimbQRjD6e8NYxEB73EjM+AZ/QdlsJ5VeKoIkckq
+	L+pcF3/d1M44i1jExh8kSj+/ekTgx0eIeiXRFmAI7lDvWx9eSW4QO6g6jhqbXmPtP1yfXHb5mDu7i
+	modycer/lL08cGK+2zgcu/8bXql6MWWW8vtCamdGQ2aze8LFhimfH7E35rG3Tke2Ks80/IG2sq/0c
+	WaouPL/Q==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xeCYm-000LvQ-1i;
+	Thu, 17 Dec 2026 15:34:20 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xeCYm-000EYh-1H;
+	Thu, 17 Dec 2026 15:34:20 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Richard Leitner <richard.leitner@linux.dev>
+Cc: Richard Leitner <richard.leitner@linux.dev>,
+ Gyula Kelemen <gyula.kelemen@advasolutions.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] Add Vision Components MIPI Camera Module support
+Date: Thu, 17 Dec 2026 15:34:18 +0100
+Message-ID: <17105258.O9o76ZdvQC@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,29 +80,132 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28214/Thu Dec 17 07:29:34 2026)
 
+Hi Richard,
 
-On Fri, 11 Dec 2026 07:52:26 +0530, Prasanth Kumar Padarthi wrote:
-> The AST2600 secure boot controller also provides access to its OTP data
-> region. Reference the NVMEM provider schema and use unevaluatedProperties
-> so common NVMEM properties are accepted while unknown properties remain
-> rejected. Cell offsets address OTP data rather than controller registers.
-> 
-> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Am Donnerstag, 17. Dezember 2026, 13:20:51 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Richard Leitner:
+> This series adds support for Vision Components MIPI camera modules by
+> adding a device driver for the controller chip found on those modules.
+>=20
+> The controller is an I2C-accessible FPGA that provides three main
+> functions for the attached image sensor:
+>=20
+>  - power sequencing and control of the module supply
+>  - a fixed clock output used as the sensor input clock
+>  - routing of I2C traffic between the host and the sensor
+>=20
+> The initial version of this driver was written by Laurent Pinchart and
+> is available at: gitlab.com/ideasonboard/nxp/linux.git in the
+> v7.0/sensors/vcmipi branch. Therefore I've added Laurent and me as a
+> maintainer for this driver and left Laurent as MODULE_AUTHOR. If that's
+> incorrect or not desired, please feel free to reach out! Thanks
+>=20
+> This series was tested using ov9282 camera modules from Vision
+> Components. Those were flashed with different FPGA firmware versions and
+> connected to an i.MX8MP SoC.
+>=20
+> Any feedback is warmly welcome.
+>=20
+> Thanks!
+>=20
+> Link: https://lore.kernel.org/all/20260728092856.GB1494774@killaraus.idea=
+sonboard.com/
+> Link: https://gitlab.com/ideasonboard/nxp/linux/-/commits/v7.0/sensors/vc=
+mipi
+> Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
+
+Thanks for the update. My remarks are dealt with. The FPGA and the sensor a=
+re
+both marked as used on the parent-i2c and on the vc-i2c bus.
+
+=46or the whole series:
+Acked-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+Tested-by: Alexander Stein <alexander.stein@ew.tq-group.com> # TQMa8MPxL/MB=
+a8MPxL + IMX327.
+
+Thanks again and best regards
+Alexander
+
 > ---
-> Validation: dt-doc-validate and the selected dt_binding_check target passed.
-> The binding target used dtschema 2026.4 with a local diagnostic lookup fix
-> for trailing # in schema IDs. No validation rules were disabled. Two
-> unrelated TI type diagnostics remain; no SBC diagnostics were emitted.
-> The valid example passed, and an unknown-property negative control failed
-> as expected.
-> 
->  .../devicetree/bindings/arm/aspeed/aspeed,sbc.yaml     | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
+> Changes in v3:
+> - bindings: fix strict dt-check-style findings and example clock rate
+> - vc-mipi.c: fix missing rollback on vc_mipi_regulator_enable() errors
+> - vc-mipi.c: remove unneeded flash disable from vc_mipi_regulator_disable=
+()
+> - vc-mipi.c: take i2c parent functionality into account for i2c tunnel
+> - vc-mipi.c: inherit the parents i2c quirks and apply max_read_len on top
+> - vc-mipi.c: verify dts and i2c xfer against sensor i2c address from the =
+ROM
+> - vc-mipi.c: set vc-mipi-ctrl i2c parent to parent bus
+> - Thanks to Alexander for the feedback!
+> - Link to v2: https://patch.msgid.link/20261210-vc-mipi-ctrl-v2-0-3c9b6ee=
+2c497@linux.dev
+>=20
+> Changes in v2:
+> - vendor-prefixes: Fix alphabetical order
+> - bindings: Rename downstream I2C node to i2c-tunnel and fix its bindings
+> - bindings: Improve the description
+> - vc-mipi.c: Simplify i2c-tunnel of child node parsing
+> - vc-mipi.c: Change clk setup to devm_ helpers
+> - vc-mipi.c: Let the regulator core switch vcc & get rid of runtime_pm
+> - vc-mipi.c: Remove unneeded external flash trigger disable in vc_mipi_re=
+gulator_disable
+> - vc-mipi.c: Fix device node handling of i2c-tunnel
+> - vc-mipi.c: Use devm_kasprintf() instead of fixed-len array for clk name
+> - Thanks to Krzysztof, Laurent and Gyula for their feedback.
+> - Link to v1: https://patch.msgid.link/20260915-vc-mipi-ctrl-v1-0-8a42b69=
+3d889@linux.dev
+>=20
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Mauro Carvalho Chehab <mchehab@kernel.org>
+> To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+> To: Richard Leitner <richard.leitner@linux.dev>
+> Cc: Alexander Stein <alexander.stein@ew.tq-group.com>
+> Cc: Gyula Kelemen <gyula.kelemen@advasolutions.com>
+> Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-media@vger.kernel.org
+>=20
+> ---
+> Richard Leitner (3):
+>       dt-bindings: vendor-prefixes: add Vision Components GmbH
+>       dt-bindings: media: i2c: Add vision-components,mipi-module-controll=
+er
+>       media: i2c: vc-mipi: add Vision Components MIPI Module Controller
+>=20
+>  .../vision-components,mipi-module-controller.yaml  | 100 +++++
+>  .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+>  MAINTAINERS                                        |   8 +
+>  drivers/media/i2c/Kconfig                          |  14 +
+>  drivers/media/i2c/Makefile                         |   1 +
+>  drivers/media/i2c/vc-mipi.c                        | 486 +++++++++++++++=
+++++++
+>  6 files changed, 611 insertions(+)
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20260903-vc-mipi-ctrl-6d442cefcc40
+>=20
+> Best regards,
+> -- =20
+> Richard Leitner <richard.leitner@linux.dev>
+>=20
+>=20
+>=20
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
 
