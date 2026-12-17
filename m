@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538757;
-	b=zFxJmFGDmiaAGjEVuBlE+IYUoc6XAmcC0DFHiM8CvTxKzrXSWGunZc/6BbZskdc21Dib
-	 AWillhAEm1QZ+w0SIAruzaw7V5SEsSD9yU+RT/yApOWR+KBX3/UwrebElQQEhSwMdg4XR
-	 6gYDU0XJnVJ4/Ex75PkSrz8WMfiYYX2yzez8pqM1OGLraqgLXIaBsrUBxK+vYUc1jUP80
-	 /qlVt2cA1TZPS1QA19wS/LagovwVd4HPutZ3QLIQps2IUfpuHjRxVZCc4IT63Jpovz0XA
-	 oDfEuj2SWET7zYHt4+CqO3n3UQMuh6kF3ucgrOEmJTed0W5BFuoI79NflqWf6STDUhA==
+	t=1797538815;
+	b=o3YhAo0JdjgyJff6RJR5GqSR096m4v5EdefGWvR+wS1XBQ+jfEiuXDYaCoNYNFOqsR0O
+	 noYMy9dcXUSWI9eKAJsgOaBnZ0dpMOtnUB0W3y8Vzmpb69Taf0b96EL2Xy7lNYYGE+ikc
+	 tNXcyPSDYXkO8/aKcPRBP1+oXJJaI8jQ7c9APSf+jCf0Uveig9AmSXuzgo2z/AbUiOg8G
+	 GwDNVQ97YYFkM/JwpJ8OwYqPqA/V4x9NIVgv6rKqtlm84gF8fRucCTAvlTHzsyl79SD1X
+	 VYTqO1i7paxObpk5hg/gLf5r0ewDK1xcVOEwsXpF7+AL1Usq5C/e1ifDhQeWhldFyCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538757;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s5rcmj9buJ5hBD3oxiBGDh+Yd/XxSGTlfEWGFELrhI0=;
-	b=nRdzPloy39W9TNyWc2KnGZ4i3AhRf+8MVjZl2fxR24sguogi1KR6vJhNPxm4wkUwRULd
-	 8Yyj3Gh9GYZFPCGiGpGyetzXd2zbYAflJSgnTBMzClaEsOCHPeYpABABlxPmIcXDXwTuP
-	 9BXKObkDmfxYNULzQSobaVAO/9vVnm1MlLfBXftbxeKDnPUzs9GnaCL1dpQi8CKkTmHEx
-	 qMp+vkyWKS3K1QA/SDul51dioKdE6v3nW0u0g8XRcv+6T2zaNuyrwJ/6zd2grHOUpUoS/
-	 o+ZBGJnRRceJIYOvRK3OfJayk6QOH8ntG3yXT1PKdOZpSFZ1949VQK0YOuSq9a9muqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538815;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
+	b=3hnEdBJF7QqPHFjVoNLdKxRKTwjp8w7eJjoNPnwWF4lExH6XgQ4hvwKiaBsUc3Jc1X10
+	 fAEouKLHwBl2KUOz/3fkxvbnhEgaE7soGaai+0bSb177HD1/YSjA6OWdieR253R6X5gWQ
+	 Is0i34JGxc0uQoXOZ5A+lwAqDnLLxPODGb0I7zSoeLekQ3IZtev3Q6yIKDFBDhmxR0AEj
+	 I8zGQE3wCpExJyt/0JFRjtrC6nSn866DKxbePXWfcBRf/cL/LPSLOFpnqSWC7kiEmFQpx
+	 t+S5D88InmvETiPOtM45HXnjBt8qUW2VrzOJ5FPICoWz34eeupziLa//+G0LkEn6EMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuBO8kz+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0693606A33C;
-	Thu, 17 Dec 2026 20:19:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFF6606A32D;
+	Thu, 17 Dec 2026 20:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuBO8kz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03D971F000D9;
-	Thu, 17 Dec 2026 20:19:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA301F000D9;
+	Thu, 17 Dec 2026 20:20:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538757;
-	bh=s5rcmj9buJ5hBD3oxiBGDh+Yd/XxSGTlfEWGFELrhI0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UuBO8kz+7/sexoSqCa/tmEzA7+Va4SnZkqckxB7e7UCG0+Qnx1nhZTmKp0074+lJ/
-	 lTirrbjP6xOrwYqz8JqvAhtf+pQwCVToFFfRllKDfbm7KzgOcRDoRtwJrsIzE/aHH1
-	 VOjzs0KxOnqab5iU4wQQa8d8iz/tE1vMR5aSq4IGCvYejrAH3qAIZp1eFJgp7nHQ8E
-	 0UuS196f941GMgePoBRkDohlBMzN1vZSnVfvJWv3tmuuhJ+ThRX+ePmjW4R0uvGLP3
-	 tJqeiE1owyzPlkgx4R1Row7cp0qNk6nm74cpfkLLZbXtt+H0TjsW+wLeHE50KdAgnk
-	 h7Dljf9l3um1Q==
-Message-ID: <sashiko-outbox-276156@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: allwinner: cubie a7a: add SPI-NOR
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jerome Brunet" <jbrunet@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>
-References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
- <20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797538814;
+	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IScGSO7p5N1TS5BU9bQG6oz/HUWNiU7fSn6qb0NEDPVuJM2gfeBbuN3+URhxmE7D8
+	 HUn2FS2oq/HH5p+xZilmD/+5vxYQyfNSigBTJd39QBWqhpvKHJDIwBDf+aTskU1WFY
+	 E5E/fclJBqwCPPhpW+OQnyJxsiVu34z4zsh/LchM81PC37x5mYasuPcAViWJrCKn13
+	 FRRciMOqV7wYU7t9fhzVn1c5LYZvBU2XES5BDTUATtlRgT9Hk6THY6rBjF/ZjuH6Fd
+	 0CL1NTloIkxhr01+fl1lKagK8gcEr30XYcWfSDfNmYGDXhEcVnZDsX5OJiJJEarzHi
+	 855LaeT0mHAjQ==
+Date: Thu, 17 Dec 2026 20:20:10 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Alexander Stein <alexander.stein@ew.tq-group.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Michal Simek <michal.simek@amd.com>,
+	Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: usb: microchip,usb5744: add support
+ for USB5734 hub
+Message-ID: <20261217-handwrite-unselect-e5335a98b3f9@spud>
+References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
+ <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,53 +67,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:19:16 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xDjK/CpgEhbjsHvX"
+Content-Disposition: inline
+In-Reply-To: <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: allwinner: deprecated #address-cells/#size-cells in
-  flash@0
---
+--xDjK/CpgEhbjsHvX
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-commit 9bbc657612d5309e4e2f3c94047ddfa6122f4817
-Author: Jerome Brunet <jbrunet@baylibre.com>
+On Thu, Dec 17, 2026 at 08:57:02AM +0100, Alexander Stein wrote:
+> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+>=20
+> USB5734 has nearly the same features and interfaces. The main difference
+> is special Mode allowing to reverse the direction of the upstream and the
+> first downstream port ("Flex Connect"). This feature is accessible at pow=
+er
+> up time per hardware design or at runtime. Runtime support can be added l=
+ater
+> if needed.
+>=20
+> Add the USB5734 as compatible.
+>=20
+> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 
-arm64: dts: allwinner: cubie a7a: add SPI-NOR support
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-This commit enables spi0 and describes the connected SPI-NOR flash on the
-Radxa Cubie A7A board.
-
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-> index d3f2709d6de23..4584146f313ed 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-> @@ -372,6 +372,21 @@ &rtc {
->  	clock-names =3D "bus", "hosc", "ahb", "ext-osc32k";
->  };
+> ---
+> Changes in v3:
+> * Updated description for new USB hub
+> * Added the new HUB to the property constraints
+>=20
+>  .../devicetree/bindings/usb/microchip,usb5744.yaml   | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
+ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> index c68c04da33998..37a106e91d41f 100644
+> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> @@ -4,7 +4,7 @@
+>  $id: http://devicetree.org/schemas/usb/microchip,usb5744.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
 > =20
-> +&spi0 {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&spi0_pins>, <&spi0_cs0_pins>;
-> +	status =3D "okay";
-> +
-> +	flash@0 {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <1>;
-> +		compatible =3D "jedec,spi-nor";
-> +		reg =3D <0>;
-> +		spi-max-frequency =3D <40000000>;
-> +		vcc-supply =3D <&reg_cldo5>;
-> +	};
+> -title: Microchip USB5744 4-port Hub Controller
+> +title: Microchip USB5744 / USB5734 4-port Hub Controller
+> =20
+>  description:
+>    Microchip's USB5744 SmartHubTM IC is a 4 port, SuperSpeed (SS)/Hi-Spee=
+d (HS),
+> @@ -13,7 +13,8 @@ description:
+>    (LS) USB signaling, offering complete coverage of all defined USB oper=
+ating
+>    speeds. The new SuperSpeed hubs operate in parallel with the USB 2.0
+>    controller, so 5 Gbps SuperSpeed data transfers are not affected by sl=
+ower
+> -  USB 2.0 traffic.
+> +  USB 2.0 traffic. USB5734 is a similar hub with additional FlexConnect,=
+ which
+> +  allows switching upstream/downstream direction on port 1.
+> =20
+>  maintainers:
+>    - Michal Simek <michal.simek@amd.com>
+> @@ -22,6 +23,9 @@ maintainers:
+>  properties:
+>    compatible:
+>      enum:
+> +      - usb424,2734
+> +      - usb424,5734
+> +      - microchip,usb5734
+>        - usb424,2744
+>        - usb424,5744
+>        - microchip,usb5744
+> @@ -61,7 +65,9 @@ allOf:
+>        properties:
+>          compatible:
+>            contains:
+> -            const: microchip,usb5744
+> +            enum:
+> +              - microchip,usb5734
+> +              - microchip,usb5744
+>      then:
+>        properties:
+>          reset-gpios: false
+> --=20
+> 2.55.0
+>=20
+>=20
 
-[Severity: Low]
-Can #address-cells and #size-cells be dropped from flash@0?
+--xDjK/CpgEhbjsHvX
+Content-Type: application/pgp-signature; name=signature.asc
 
-Documentation/devicetree/bindings/mtd/mtd.yaml (referenced by
-jedec,spi-nor.yaml) marks both properties as deprecated on MTD flash
-nodes, and flash@0 defines no child nodes anyway.  Keeping them triggers
-warnings under dtc/dtbs_check.
+-----BEGIN PGP SIGNATURE-----
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-a733-dma-s=
-pi-v1-0-6c4db198b44e@baylibre.com?part=3D3
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRD+gAKCRB4tDGHoIJi
+0qiZAP9t/exXs5jqyDQhJG4G15Dxkq4mPTaM+Eptsj0poUPb5QEA/iZSMLCxsTtb
+n6llqf5hYKyuof7n+wxoQ+xKdxf2OAM=
+=uXma
+-----END PGP SIGNATURE-----
+
+--xDjK/CpgEhbjsHvX--
