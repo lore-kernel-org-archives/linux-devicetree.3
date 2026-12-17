@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494374;
-	b=4h2SmlSh5yu1WxQ9j0IZSWI0RKe1g6A02zHnw0liew8yzvSBxob9XSqoEUXeCiOsPiF5
-	 wRbY2KUCyI8B67LQb5ry418D0iv+/zSZOnUhjuqeuxmrel7dzUBE5WneIHxpbmQzAesnU
-	 t5cBzB5RuROa3zlVi9N6vzxSj5/TMXJeLIdzm0wcCKoJkV6pMCIf0xfswxa1PlI+b24OO
-	 MV+0Im2Ca73BgLcU/2bFcRsEbBkE07htw9bO6a184tF0YtsOoSI0abZDpa62ejY0BtvCO
-	 DccZvnDj9ZW5PZ2grr3XYCnPR2MgAEJcvLrLwBICMsTEs1yixxBfrPYc0wZy5g6YZ/g==
+	t=1797494802;
+	b=dMntPJF6QhtMv1GYTDMWR/DmoYRlTF7ixm2VWS/Zw6EfmTdXvXVJkjkJ9eD8f4R2RHGu
+	 DMh5f1+OfXw8/6jNUMneMrE1KqzzzmPhJsb98ENfXEKCrtJv3qmCL5TKQbj+sYZmeHK7T
+	 eozsx3b4Unh1ONbhr4VNPPGbkmeFYKi7nPfH4Wpj8e2nrwlcoqdDRLt/s0mc4XZDwvt6o
+	 0SzO6+hida84lxvKRgt+zTnQL25sUMfHsk6vacZJSGobZkHpQt0564o94fJHmkPK/hklL
+	 EEmUJ+1dpYdO87ktDEwayjq4rtUNyTpcylfAZKqEnzQfaPLGXnv9lDRK6KVynisLLWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494374;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	b=suwRruMEtOU1L6d+6YMA/N1csvdDfm5H6aC3QUjKYehtuSMXHo2SIIYO54y7SVZLlJ+d
-	 moX9rC5Rrvz8joFRe5X9RJvB/oe1cvSzypc2l3e7gJm8AnSuOcR0KgGOXYIqTQQIkCFwx
-	 yFYO8Ejbb+Hk2TICStNxxkIjPSttGsUCWixXnjnRZCmhTkzMQ3IbU5oqz2jMfc2xlQ2ro
-	 04WPrw07XC3YKhqFPiyepS5UVGpW6gVM1mwx4h4RqGNSi/cSj/h7E1/bq7tJbn8lrXpXq
-	 ZjKrSO4ntVWmTTjvE4FAh2G363FWbpUtTcKYvF81Pj976kGBZUngYE/IytiDIdDTJ7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494802;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=nwW2xe4z9sfM8BCwPPhiRi0jl2PrEj1gk0r9E0pFP6c=;
+	b=3JMag4tOR6f9GWnTMqtEp1tkcE9EqkXJ3TA5Lvm/juekRykdsnVJ+wCcgl91KgbelOVh
+	 QaJL1wSQSIdkEvHonaORCwCWnnYr7V4lTJCEWDZT1KOnCepd/A6aFOwUfE/XY5zU0JySg
+	 W1EqfaX3OYLD/CCpxYvrvnN3PdGIFVq/TvIYuiYK9k1cxLh0NW+vAlygv6LFgCvbamMjb
+	 oU0qRCNOIT//RnjaUSyGcHRHj6/BUyhAfu+/uabzPSQYqrpf4DFTU8Z9KDyEIKESbQG0N
+	 M44/DHsKfIJhobRUZqk2CevCmEz/yDmGur+TPQyhlGG2/pwiYtGR1oQ/td08axhvyOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJMnnbMw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CF0606A329;
-	Thu, 17 Dec 2026 07:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 273F1606A31D;
+	Thu, 17 Dec 2026 08:06:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LjYfZWYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2978B1F01564;
-	Thu, 17 Dec 2026 07:59:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJMnnbMw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2E31F00936;
+	Thu, 17 Dec 2026 08:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494373;
-	bh=zpDYDyR1uUUNuR8baChNFEfwIFKSymRr0EKQtjsOyrk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=LjYfZWYGwe8R23WNKjoFyQ2WGu6z9+p25g/WSuyxZH/Xn5I2X6j3tpZAY2ttfHQBP
-	 QMY6uCWgQoTt0IEYAlLRQ8IlCTi/PEUWkdQCEt6nm4bxDhufjAH+LcTE/7rVRxR6Da
-	 k/meEmGoFN91uRl+VgTpbWEdmnIlRF/YMAOMaw2V06uEFI8XHGOwfGA1u24qj6GW/2
-	 4m5CYXiWHgPhWakix11+WEJlFCV8fT/hiA0eNA/dFoMywGcpGe5wAMF4CNfP3NsKFX
-	 QF7Fh3sum1UvEyEXLV4pqULwwASFrd7iGqzxWjMlmHGk4KtaUM+n1cjeYuTPjJRO5Z
-	 lwNxyiH7J4Ozg==
-Message-ID: <ce4ec7fa-ac32-4952-85d0-638906a53a5a@kernel.org>
-Date: Thu, 17 Dec 2026 08:59:22 +0100
+	s=k20260515; t=1797494801;
+	bh=nwW2xe4z9sfM8BCwPPhiRi0jl2PrEj1gk0r9E0pFP6c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bJMnnbMwhDvb29SVpATIOj54dzGNZdeu77w8xWnNGY4TuxrOLMg9+AJsx2U3xGhZn
+	 Kj1lR4rkALKFbNzFu/tdsV1y2i97JcyGxF2pOGvduQfCV9APINjt5iradr/oOvlYt+
+	 D7Ka5MySP/9IW94ox8DCu77awCYxVfweT9LTEdWXd+FLkehvkOVXMAEub7SEoiNCdi
+	 IvYmTZeIqnTIB5OpFDRHQEDFzArDCJXzMphzMhHqvBUWj7NBKrIiGSVEffJwmFJp9Y
+	 7SSYn5/9UkOnt5aMtwmA3TWgapQKtuH2uSTYbOgr+d8Zlb20CKPg0jEpGiq2zBEysJ
+	 XHi6hGPbIAnow==
+Message-ID: <sashiko-outbox-274750@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] usb: misc: onboard_usb_dev: Add support for
+ Microchip USB5734
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Stein" <alexander.stein@ew.tq-group.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217075706.3505976-3-alexander.stein@ew.tq-group.com>
+References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
+ <20261217075706.3505976-3-alexander.stein@ew.tq-group.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,125 +61,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kuogee Hsieh <quic_khsieh@quicinc.com>,
- Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
- Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261211-nord-drv-dt-v5-0-e33a86730caa@oss.qualcomm.com>
- <20261211-nord-drv-dt-v5-5-e33a86730caa@oss.qualcomm.com>
- <ba4ca3fd-c49c-4b9f-9851-861483ad06f2@oss.qualcomm.com>
- <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Language: en-US
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 08:06:41 +0000
 
-On 11/12/2026 12:08, Konrad Dybcio wrote:
-> On 12/11/26 12:05 PM, Konrad Dybcio wrote:
->> On 12/11/26 11:53 AM, Nabige Aala wrote:
->>> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
->>> MDSS revisions used by Nord.
->>>
->>> This adds:
->>> - INTF_9 and INTF_10 to enum dpu_intf
->>> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
->>> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
->>>
->>> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
->>> which matches how MDP_INTFn_INTR(intf) derives the index.
->>>
->>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
->>> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
->>> ---
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c | 20 ++++++++++++++++++++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.h |  2 ++
->>>  drivers/gpu/drm/msm/disp/dpu1/dpu_hw_mdss.h       |  2 ++
->>>  3 files changed, 24 insertions(+)
->>>
->>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> index 5b7cd5241f45..c9c297ca080c 100644
->>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->>> @@ -206,6 +206,16 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
->>
->> But DPU7.0/SM8350 only goes up to INTF5..
->>
->> DPU8-12 go up to INTF8
->>
->> Only MDSS13 gets INTF9/10
-> 
-> Correction, 12.1 (Nord) does too and so does 12.2 (Glymur)
-> 
-> 12.4 (Eliza) gets up to INTF11
-> 
-> But then 13.0 (Kaanapali) gets up to INTF10 only, again.. perhaps
-> we can't have a if (ver > X) for this
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] usb: onboard_usb_dev: commit message cites wrong models USB5735
+  and USB5745
+- [Low] usb: onboard_usb_dev: Kconfig USB_ONBOARD_DEV_USB5744 omits
+  USB5734 support
+--
 
-If I understood correctly your suggestion, I split my patch for HDMI
-Eliza into two patches - INTF9-11 and Eliza HDMI - which should
-supersede this one.
+commit 99ae75c4345dbc65f0d1bc8bd33738eed636cfe5
+Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-Best regards,
-Krzysztof
+usb: misc: onboard_usb_dev: Add support for Microchip USB5734
+
+This commit adds DT compatibles, USB device IDs, and SMBus initialization
+checks for the Microchip USB5734 hub in the onboard_usb_dev driver.
+
+> USB5735 and USB5745 are almost identical, add it as a compatible. The IDs
+> need to be checked as well when initializing using the SMBus.
+> Support for dynamically reversing direction of upstream and first downstr=
+eam
+> port can be added when needed. Both models share the same annotation
+> note AN1903 for configuration.
+
+[Severity: Low]
+Should "USB5735 and USB5745" be "USB5734 and USB5744" to match the subject
+line and the device IDs added in the diff?  Also, "annotation note AN1903"
+looks like a typo for "application note AN1903".
+
+> diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboar=
+d_usb_dev.c
+> index 20ae3fbbf6f9b..3979b28b179b5 100644
+> --- a/drivers/usb/misc/onboard_usb_dev.c
+> +++ b/drivers/usb/misc/onboard_usb_dev.c
+> @@ -496,7 +496,9 @@ static int onboard_dev_probe(struct platform_device *=
+pdev)
+>  			goto err_power_off;
+>  		}
+> =20
+> -		if (of_device_is_compatible(pdev->dev.of_node, "usb424,2744") ||
+> +		if (of_device_is_compatible(pdev->dev.of_node, "usb424,2734") ||
+> +		    of_device_is_compatible(pdev->dev.of_node, "usb424,2744") ||
+> +		    of_device_is_compatible(pdev->dev.of_node, "usb424,5734") ||
+>  		    of_device_is_compatible(pdev->dev.of_node, "usb424,5744")) {
+>  			err =3D onboard_dev_5744_i2c_init(client);
+>  			onboard_dev->always_powered_in_suspend =3D true;
+
+[Severity: Low]
+Should the prompt and help text for USB_ONBOARD_DEV_USB5744 in
+drivers/usb/misc/Kconfig also mention USB5734?
+
+Both of_find_i2c_device_by_node() and onboard_dev_5744_i2c_init() are gated
+by CONFIG_USB_ONBOARD_DEV_USB5744, which defaults to n.  Someone configuring
+a kernel for a USB5734 hub with an i2c-bus property has no indication in
+Kconfig that this option must be enabled for SMBus initialization to work.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217075706.3505=
+976-1-alexander.stein@ew.tq-group.com?part=3D2
