@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527855;
-	b=fvf67YPFwOw4CDSqCefoQh511kb4YlAakRtkjML3AGl7KaqXjdvn+9V7YlyeIH1zF5aB
-	 HhC/cX1f5Y2pQbpmQQ2WRa8SWvQhUtgFe+gIf9U+0QEVg0u6nKRkp+HloSeuPxUXyp8m9
-	 9TAH2SOe6/8Q6dgSJ3rxBiaIM2/ivG7OdHRyiTkuAlGhtcPoEibqP8Cgyw8U4p6dN08tw
-	 mbiSitXY8Wnrff5q3UtXnbaCGg3Z7ZTe3111TvobsRrXUHO16HolGGp1ifmEm+c58OKmY
-	 qenvqq31IHSfm/yplWueCzw0zlNiDkqfns4oFC2emm41g9MnJr8E1XwAs1bW8sktrog==
+	t=1797528085;
+	b=AAjEvjtM8XmqUfMU+fgNaPuEqK8uluGSdWOV3Hirffjw8lsqyF3WbiKd2FXSfvQIXnhZ
+	 6CrwW5ikXNoQqIHNM6id4Ug5sqrWWioccCCpDyjEL0SDqmM6zA7h6wCTVsDKOBN2nojO9
+	 QlRI4bdvfVSjkrXxiw2JHPydXpHyyMe3LhyQqCtlCY4JNkPx5EVzJCoxkagYtTRm0w3BR
+	 PUjobFNAHe1TKtgM9GHBotUepsiel/Vaw8RGnsxMe3f+mGX+MVIteGEu1tdjf3R1N1GwE
+	 RT5KRi27y8zOfvLJh72WF1sXOJIFAiKblQRhAxDsldrmz4+O37NIcjtxwUJWw2AjlMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527855;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+Nl7iu+uAYQLWRiFiUbiZvMelKIeu6S7Ei0N/VxipH4=;
-	b=BOvXzdad3ZlvVheMsydRamiwmJM3Z/cHDGSAw3SsqaD6oFA0v3YCqAOQCZqvMBA8KzfJ
-	 7ko4ty7XNQfxQJk3KsiK0l3InfRDtqiCua4aQriEkQcneaRvKT0WCzS6IEqvhIk04Wks2
-	 xdv0Csami1dWxcBSn3Azf9cIxZdL3Qapcphkc0RDiTsObfV6rkT3BAuLxr3fZTgM+Fi9j
-	 dObI3exMHsUZFfU3+ygzDnYNrTiuHLSaQd2ink9kCOPsyw2u2AD7y9H0IhWPkbrC/hM+K
-	 My1EjatW7QWwVbHcJyqjwdI2hciVHZuLpblrI6UndKonXMq3popozSgorosFMMhIEdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528085;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=bGAaGSbTeVj15Vx8VmsXITVKJKxbdj6+naUJp9y/L4M=;
+	b=JVJZSCYAjdSQzReEZVEoxVr585rQXyjYsF60lFs3tFIFijji0kwHJf87K7/VKzCorFmJ
+	 oVePNvBmi8dk/yG/Gfu286NwbYA6bXgFd7KkbTZoMWv/dC0/BxmMxfewiG46VhdFicOcK
+	 VaOKjU8YbnrhxuUykyFKg0L5Z6Goxwi74llHmteSIABkOWXcYS+YlBNXdAJwCHNWmhj3N
+	 nIIGKEkw3bYV1y6fgdEJBVDuIRIuA0qR2FHj0mc9v7Lx9y/CTSMs416I1H1pvV8NPmadX
+	 gUmIm9tgGbwpFvX5hox/6TxX7PGBawxV8Ak4hKJ8vfNwyJT/Ev9CDVhHans5SK1WAoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kneb5jsd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=e2otw6SJ;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2B3606A336
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:17:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4D2606A680
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4D2606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kneb5jsd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99BF01F000D9;
-	Thu, 17 Dec 2026 17:17:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527854;
-	bh=+Nl7iu+uAYQLWRiFiUbiZvMelKIeu6S7Ei0N/VxipH4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kneb5jsd4ZO5+ABa9XzsNJt3n0G/vFTZNKlkvTU16xdcsBRdm7EG2ISdUWDvY+Phd
-	 e7f0CCUMY4QEwFhWpuoMpnZKKMdTJnafcJPHzKOsNJaXkXAz7qEqgWsqTw5DA/USZ6
-	 2Dz3d2uLWTTeugjXdLj5B8ZmUf8cZ6aNKezrs0J9iIin07/CYl5UFInEwqHSgbd9QA
-	 ccnGDdwR8se5lig8i+JpKwU0JancS8y9UB51s1QFAm7T2HLsREd+y0Sphchpga5dzs
-	 R3x2e0xw93F6wGQ4YhgPr3sQbwHrSwOQnwhD2ox4Vaa85g2Tv4KOc1lmGKS9/4aQcG
-	 OOsrYogxUIwVw==
-Message-ID: <sashiko-outbox-275748@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/10] arm64: dts: ti: beagley-ai: Enable HDMI
- display and audio
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
- <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=e2otw6SJ
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec721089f9so631907f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:21:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1797528083; x=1798132883; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bGAaGSbTeVj15Vx8VmsXITVKJKxbdj6+naUJp9y/L4M=;
+        b=e2otw6SJhGElxkXlE/NcteBupvc6Vilwy9kpS2yjRFTZ9kFGt04CvFn/fO6375l77Z
+         hO6Acc5X2FsFoewN2uJklAl7m1q3PfbHPG9cNEkcmoQ+UWlU+cXVqF686pyxVFL7ryj4
+         Fv6mumG8QlyZxiKNvTdcPj2RaNO0YBp8knFto0Z9aHGojMptqD5Rh4QenjWAAONwpLJu
+         mdiIr/GrEOZOoPYI39jMOYvp7zjNclwscTW/gxjYRoaRlmM8+PzpBU2Ov7s8xPnE/K9p
+         CelaKTMK6pDW3G7HLTpTamPxSrBMeeVuyVs153hkTuVvg8RJs/4uRxN8ADC4Bcqf8Xiv
+         G0xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797528083; x=1798132883;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bGAaGSbTeVj15Vx8VmsXITVKJKxbdj6+naUJp9y/L4M=;
+        b=Ct9ufLbWqfkPXHExaTY33N65ySngRrmKxgmC6515V6mKZ0tFc6MvK3ejQGMqh7epnM
+         wGHF/ND195ogGF+3YBDJEDhK+rJgR7rGUqpI0HD8N8JD/3Awo9l2NfN6PZOeAjQhtYVg
+         8uikN3mzsoEQG9NBW+AbQk4isAVZQ/Dqg2edX2RcW9W7NX0Y/g2azAGrf2Z+ZT3QfwAm
+         Fk0x2EkVOon5nbw3ygL/L58aUo3nzx3BP2n8xYFrPDM6JpL1actvYaN56gRo9i0nM9+g
+         eYCE6hah87CPJgi5+KDXYxs+9NMaVsJ7HX0ljcyM3Ake+EfuahxnB2ub7l77JVybOfyt
+         t8Vw==
+X-Forwarded-Encrypted: i=1; AL+hErFvh+7x7ma4VLz/wAg3ZJA/nI3nF/wOqXgAIXPPMUXwL9sU5XfbAu6J+INnOsck1I0ynJzzD2zjcmmI@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIOYxn+7JahLRLaHaUCvQ2ZVeqLx7ipLSBC+ylMv5/WIv2cMsm
+	+K63XiB1rSL3PKIUwJsQVhPY970jqh0wKwHC/8pQWn4CZHuTqEn/Oik0zGe3oeUcjA==
+X-Gm-Gg: AZFdTZcB4s79WvMwIcQAdyh02F1qGkheL4d8gJYzSH4pHSX7EYFKPHaU9yt6KjDCDpU
+	RHP3qPztssV9X6ZVOqrCtaF6FcjcbG5B5pd2BjFUQHqsqx0K9Jq+bEoBfbl/eYhTR/lnPtplezR
+	gUIafvdrLud305asmd8qwD1r6kec4otTbw79xYjAWXKYFr+A79zRrXBgVOSsa7zAFJ5EMSoPcU3
+	VrtxQXsWivR3kGQ/4KgyOnizqHeBeniTdcspBX5QKOWPM9ZlmrudpJxXHX7Ke8d1ruDyG9bUPO4
+	cRZWJ81MM+WnqQ5F2wnVUYqZ7lulldt7rHjqXWsvzTZmybpagYuOxyUxO/xAnIGSWn4vt22HSeo
+	DGzIsevy9W5gDFoD+uoDawgDDF/u8e1ASp5mQ5U9M62UHkpdmQbskYcssxcOIhQzrHA61MyKUq3
+	bQdEO536SGnFVQIJ949WWH9wuXo89nRtsi4DuJ2w5RtocCAu0xI7tdg6SvG0orbHDZ3vbGIMeB2
+	+o1X1hAVyA+wV8+BFGRLrdqBGy7CAGIyK98dDxiBHxMR54RFbG9Ndio6pLQ/xQeq99x8BluBcTo
+	XCBEMhjZgZ5RG+lEI5jDUrd8syoOKVg/aYZU9oOzaHo7V0W8c3g4YMSZo9CMj/5Xg95palYQJVk
+	zHZs=
+X-Received: by 2002:a05:6000:238a:b0:4ab:1d39:92c3 with SMTP id ffacd0b85a97d-4eb84e00274mr8485553f8f.20.1797528082836;
+        Thu, 17 Dec 2026 09:21:22 -0800 (PST)
+Received: from localhost ([151.241.171.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e21fbsm9918963f8f.47.2026.12.17.09.21.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:21:22 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,82 +88,26 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:17:34 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 18:21:19 +0100
+Message-Id: <DNN6IVVJ7N2D.3GEDP49AA2LOG@9elements.com>
+Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+ <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: <netdev-bot+sashiko@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <179743125681.3136.18174532911063210337@kernel.org>
+ <DNM8ZTWZXPD7.2C7XZ731TKN6Y@9elements.com>
+In-Reply-To: <DNM8ZTWZXPD7.2C7XZ731TKN6Y@9elements.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: ti: beagley-ai: mcasp1 missing auxclk-fs-ratio or
-  48 kHz clock
---
-
-commit 3f753a491afb6bc8b7b7b4e73e73ce580993d38a
-Author: Andrew Davis <afd@ti.com>
-
-arm64: dts: ti: beagley-ai: Enable HDMI display and audio
-
-This commit enables HDMI display and audio on the BeagleY-AI board by wiring
-up DSS1, the IT66122 HDMI bridge on I2C1, McASP1 for I2S audio, and the HDMI
-connector and simple-audio-card nodes.
-
-> diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/=
-boot/dts/ti/k3-am67a-beagley-ai.dts
-> index 8b4b3b80a29d9..ef5205232e5dc 100644
-> --- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-> +++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
-
-[ ... ]
-
-> +	sound0: sound {
-> +		compatible =3D "simple-audio-card";
-> +		simple-audio-card,name =3D "it66122 HDMI";
-> +		simple-audio-card,format =3D "i2s";
-> +		simple-audio-card,bitclock-master =3D <&hdmi_dailink_master>;
-> +		simple-audio-card,frame-master =3D <&hdmi_dailink_master>;
-> +
-> +		hdmi_dailink_master: simple-audio-card,cpu {
-> +			sound-dai =3D <&mcasp1>;
-> +			system-clock-direction-out;
-> +		};
-> +
-> +		simple-audio-card,codec {
-> +			sound-dai =3D <&it66122>;
-> +		};
-> +	};
-
-[ ... ]
-
-> +&mcasp1 {
-> +	status =3D "okay";
-> +	#sound-dai-cells =3D <0>;
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&main_mcasp1_pins_default>;
-> +	op-mode =3D <0>; /* MCASP_IIS_MODE */
-> +	tdm-slots =3D <2>;
-> +	serial-dir =3D <  /* 0: INACTIVE, 1: TX, 2: RX */
-> +		1 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +		0 0 0 0
-> +	>;
-> +};
-
-[Severity: Medium]
-Does &mcasp1 need auxclk-fs-ratio or a 48 kHz-divisible clock parent?
-
-sound0 configures mcasp1 as bitclock and frame master with
-system-clock-direction-out.  &mcasp1 inherits <&k3_clks 191 2> (the 96 MHz
-main_1_hsdivout6_clk) from k3-am62p-j722s-common-main.dtsi, which
-simple_util_parse_clk() passes to davinci_mcasp_set_sysclk().
-
-Without auxclk-fs-ratio, davinci_mcasp_hw_rule_format() checks the fixed
-96 MHz sysclk against DAVINCI_MAX_RATE_ERROR_PPM (1000 ppm).  With
-tdm-slots =3D <2>, 48 kHz (as well as 32, 96, and 192 kHz) exceeds 1000 ppm
-for every shared HDMI PCM format, so hw_params fails with -EINVAL.
-
-Other K3 boards using mcasp1 as I2S clock master for HDMI audio (such as
-k3-am625-beagleplay.dts) set auxclk-fs-ratio =3D <2177> here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
--display-v7-0-cc226a0642d0@ideasonboard.com?part=3D10
+pw-bot: cr
