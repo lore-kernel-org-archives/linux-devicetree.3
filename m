@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510426;
-	b=J1TZEuE2n5XGwKVpmY1xo1GPFtU3GzYMiJIVhXQMVJXpOTPTnu/Dsmz4iJOZ1Nb5Zcwv
-	 MyCSWGIyWKNkW/YE/bh/u6CQTQfk+O0pthpoRzv2jdLlX/667huGCfvlzSUeX16u9Vsbu
-	 Y/AWFXg/8UUUO79ebw0pmaoN0J185tI1M75Y6Y2ma9U7TFdWHOy16OjDvWFz1yeHDONi5
-	 VZWF65FRipBupePy5wYfH0O1JdctQ3Gur4SQfv78V9IHIQdsn76x5s6AyzfgrcFcBM6X7
-	 o7Ms2EVQ1nguDd6qXoEOK0fsm2cfx8iMwsaO6XrbdOtca7ZZs3ByUILQxVN9zBAFXsw==
+	t=1797510587;
+	b=31i7tlrk3s1ub2UDCdMNO27Tczwem1DbR7bFexXUertEjc8fzC0ELTJ7PS7LyYGE6ViI
+	 kUecfW2IEimRFlCuC5gm7syZuquUZjlLmQ4i06ekV5m1SliCSCTeEmhgabwTVNFe46aVQ
+	 zkcm1ewHEWs3oHThlXMsqeIVg0mhkqMa+jtqwSIAJPMks6ETz0KOahpRGXdL/1RpoSqvK
+	 BTK2V9FXPqcRXGePTxPkHpdtzdrlCNJOdme1KyRgsy4mobj2+IaNOsLIaJFffMVWZODq5
+	 b7cQ/j6Z8GuXuCQYrnxvwhXrkTSC6Rzwrkh337+Wcwb2XAipOD9rI8k95zK0rDllq+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510426;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y/txUUQrmvdD2eUj6W9BIcSrMmvCmTIni7q1FgiXJhs=;
-	b=ScjlMwDr+fM45YlCp1XuxmbdpcOMqqiwXoERmnsHavEQSEMVqU4YbSsfFlXiaqPw7s64
-	 SQnlJAeBhd6ZtOLGet5JrNd7JAqnQfGrhmAiNSKYs4IE5iKtY0mLrF254TmEeXLm5hlOA
-	 4aEjF8aFiLGOMAnbG2I9SQ+X2O4qM6TZftKfD7WOmnjv3E9l3h/Q1kqY05GUPEQJVgpGs
-	 4AdgTaO/K0hzgP8ipWfbpden+lkeayDzttQ2maUQRndme1NTL39OHUydUbANtHLRmrBBd
-	 VaOenhONaxn7wjm14wWYGEB4dqYfjbNcY7N1FSzpRT/ihYEo9exCklK9UdGAoLWn/kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510587;
+	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
+	bh=i9ndSicHecyOglJkPAmrRBHumpzPikWXmylGhEo72Xw=;
+	b=SGavhTh4vrWJSf4cuLlVuT/5W5aRev95MhrAq+52CALWwPmIL/SJnbBFo78/9MOVkLbV
+	 28lcwSoO3cnoYuff5QR7CmHd2kJYaqJ2auVCjiCIsL+LM/OW51X84mRuzrF4Ug0SI+raY
+	 gPPlob8FZN4f0w95Q4njNL69UkC3d9OIUHmty+ZiueptTEAIYvtaw3cVkG7hqXkbGtQiK
+	 VbEJTtHzhF2/ajmPlcWktgb45FCxtyBZAg+6R5UFfZ2w5l70S29z/0mbZWGV0JWJcyiCG
+	 4S+bsHb5PrBzcGr32bMxr74dSFeO279NEdiPZjBnj5VSMqyPLm6YXBfavwuLp1/1jYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU9YW7Ms;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyTWif6K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D94606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:27:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71A9606A31D;
+	Thu, 17 Dec 2026 12:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU9YW7Ms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8501F01566;
-	Thu, 17 Dec 2026 12:27:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyTWif6K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A9E1F01566;
+	Thu, 17 Dec 2026 12:29:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510426;
-	bh=y/txUUQrmvdD2eUj6W9BIcSrMmvCmTIni7q1FgiXJhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nU9YW7Ms31EpWJjM7GAO1kBzknpD0PgX6feGjYB/rTV4SHyKdDfpQrgXG9pwL0g13
-	 a/y+1e4eK/jgskuXMzO3OiCNxaHpLVVLYaEW7fUEuvHx3gVwIBpg89mlUWqEtS7/b0
-	 Yp3NYhP0ESZ1K9S/KeP2Z3FHpalZa47LdBZucePWhb8lCICobvttK2w/Cx45AaRuJD
-	 hUD0Pi7kA/OAdBXIdBVcpUwKxxGIucAkmGxL1A0Eb6oqb4s3qeAcRIK/zitB/tZ03o
-	 ZmWyQIO9BwJwlheQ3Q/0JQsAGMeCVTxkzMvo7BdmjzzdwoQN93VVOqDHKnIbfy5cWP
-	 10A+E9DBtce3A==
-Message-ID: <sashiko-outbox-275216@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/10] arm64: dts: qcom: nord: Add support for TSCSS
- node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Imran Shaik" <imran.shaik@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-tscss-v3-10-28cc093b4321@oss.qualcomm.com>
-References: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
- <20261216-tscss-v3-10-28cc093b4321@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797510587;
+	bh=i9ndSicHecyOglJkPAmrRBHumpzPikWXmylGhEo72Xw=;
+	h=Date:From:Cc:To:In-Reply-To:References:Subject;
+	b=fyTWif6Km/lxC75/leODzA+gAfeuPDe75V16BTgaKc0z+MfMvF2lqBdQb9IAw7Eyq
+	 0cXZkveWSdsLgsOJSp3SUhTZamZnN4rt/aJz5OqlAfI0+jwAyyBydV9bWG9gDgVg4h
+	 dVwDDTh4ojwotASbzcitJmUg8s1g1jNC/AM7X1Ox3EXXRh+7p7dyWkM36xB2qZgfTP
+	 Ya0xeDNE6kb9ylQ6TJYnit+PJm2I8CI4Ua4vJ4UPUnWiIHEw14qmbQ5SZ6YIPPxJwl
+	 JH2FuK+SjrMoSguKYliFh59o2Kiox7ueAFGC5FjWWYkbIGpKftke+qKVF8r0L118y9
+	 TjTR2QLpW3N7Q==
+Date: Thu, 17 Dec 2026 06:29:46 -0600
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,94 +51,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:27:06 +0000
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Conor Dooley <conor+dt@kernel.org>, 
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Srinivas Kandagatla <srini@kernel.org>, devicetree@vger.kernel.org, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+In-Reply-To: <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
+References: <20261217-nvmem-byte-mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com>
+ <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
+Message-Id: <179751037721.2824968.14348740136148532525.robh@kernel.org>
+Subject: Re: [PATCH v8 1/3] dt-bindings: nvmem: layouts: add Qualcomm
+ EUI-48 address layout
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: nord tscss node disabled in all DTBs
-- [Low] arm64: dts: qcom: nord-embedded &tscss override placed out of
-  order
-- [Low] arm64: dts: qcom: nord: tscss node omits fixed SoC etu_summary
-  interrupt
---
 
-commit 029f41a3a5b1873b686fc4571798b9f694610869
-Author: Imran Shaik <imran.shaik@oss.qualcomm.com>
+On Thu, 17 Dec 2026 16:27:20 +0800, Hongmei Xu wrote:
+> Add a device tree binding for the Qualcomm EUI-48 address NVMEM layout
+> driver. The layout handles cells whose physical bytes in QFPROM may not
+> be contiguous. Each cell node specifies the physical span via reg and
+> must carry qcom,byte-mask to select which bytes within that span
+> contribute to the 6-byte output address; selected bytes are compacted
+> in ascending bit-index order. The bits property is incompatible with
+> qcom,byte-mask and must not be set on layout cells.
+> 
+> Plain fixed cells that do not require byte-selection should be placed
+> directly under the NVMEM device node alongside the nvmem-layout node;
+> the NVMEM core handles them independently.
+> 
+> Also add qcom,nord-qfprom to the QFPROM compatible list; this SoC uses
+> the layout and its compatible is referenced in the binding example.
+> 
+> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+> ---
+>  .../bindings/nvmem/layouts/nvmem-layout.yaml       |   1 +
+>  .../bindings/nvmem/layouts/qcom,eui-48-addr.yaml   | 137 +++++++++++++++++++++
+>  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |   1 +
+>  3 files changed, 139 insertions(+)
+> 
 
-arm64: dts: qcom: nord: Add support for TSCSS node
+My bot found errors running 'make dt_binding_check' on your patch:
 
-This commit adds the Timestamp Counter Subsystem (TSCSS) node to nord.dtsi
-and configures its clocks in nord-embedded.dtsi.
+yamllint warnings/errors:
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi b/arch/arm64/boo=
-t/dts/qcom/nord-embedded.dtsi
-> index bedbdac1dbde6..e22332cbc29e0 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
-> @@ -2674,6 +2674,15 @@ &clk_virt SLAVE_QUP_CORE_0 QCOM_ICC_TAG_ALWAYS>,
->  	pinctrl-names =3D "default";
->  };
-> =20
-> +&tscss {
-> +	clocks =3D <&segcc SE_GCC_TSCSS_AHB_CLK>,
-> +		 <&segcc SE_GCC_TSCSS_CNTR_CLK>,
-> +		 <&segcc SE_GCC_TSCSS_ETU_CLK>;
-> +	clock-names =3D "ahb", "cntr", "etu";
-> +	assigned-clocks =3D <&segcc SE_GCC_TSCSS_CNTR_CLK>;
-> +	assigned-clock-rates =3D <250000000>;
-> +};
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.example.dtb: efuse@784000 (qcom,qfprom): compatible: ["qcom,qfprom"] has less than 2 items
+	from schema $id: http://devicetree.org/schemas/nvmem/qcom,qfprom.yaml
+Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.example.dtb: efuse@784000 (qcom,qfprom): compatible:0: "qcom,qfprom" is not one of "qcom,apq8064-qfprom", "qcom,apq8084-qfprom" or 47 other candidates
+	from schema $id: http://devicetree.org/schemas/nvmem/qcom,qfprom.yaml
 
-[Severity: Medium]
-Should &tscss set status =3D "okay" here?
+doc reference errors (make refcheckdocs):
 
-tscss is marked status =3D "disabled" in nord.dtsi, and no Nord board DTS
-enables it.  Without status =3D "okay" in nord-embedded.dtsi (as done for
-&crypto), the device stays disabled in all compiled Nord DTBs and
-ptp_qcom_tsc never probes.
+See https://patchwork.kernel.org/project/devicetree/patch/20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com
 
-> +
->  &uart3 {
->  	clocks =3D <&segcc SE_GCC_QUPV3_WRAP0_S3_CLK>;
->  	clock-names =3D "se";
+The base for the series is generally the latest rc1. A different dependency
+should be noted in *this* patch.
 
-[Severity: Low]
-Should &tscss be placed alphabetically between &tlmm and &uart0?  Right now
-it splits the &uart0..&uart20 block between &uart2 and &uart3, which
-breaks the alphabetical phandle-override ordering used in
-nord-embedded.dtsi and recommended by dts-coding-style.rst.
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
 
-> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qco=
-m/nord.dtsi
-> index ed6ef7bdc4961..5068ab031620a 100644
-> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> @@ -2161,6 +2161,16 @@ pcie3_port0: pcie@0 {
->  			};
->  		};
-> =20
-> +		tscss: ptp@1c80000 {
-> +			compatible =3D "qcom,nord-tscss";
-> +			reg =3D <0x0 0x01c80000 0x0 0x2000>,
-> +			      <0x0 0x01ca0000 0x0 0x20000>,
-> +			      <0x0 0x01c87000 0x0 0x1000>;
-> +			reg-names =3D "tsc", "etu", "timer";
-> +
-> +			status =3D "disabled";
-> +		};
+pip3 install dtschema --upgrade
 
-[Severity: Low]
-As reported by Krzysztof Kozlowski on v2 [1], should this node also
-include the SoC-level etu_summary interrupt via interrupts and
-interrupt-names?
+Please check and re-submit after running the above command yourself. Note
+that DT_SCHEMA_FILES can be set to your schema file to speed up checking
+your schema. However, it must be unset to test all examples with your schema.
 
-Nord TSCSS has a single fixed etu_summary GIC SPI in qcom,nord-tscss.yaml,
-and this patch already adds the other SoC-level ETU resources.  Omitting
-it forces any board DTS enabling qcom,etu-slice to duplicate SoC-level GIC
-interrupt wiring.
-
-[1] https://lore.kernel.org/r/20261109-formidable-outgoing-warthog-e6ab6c@q=
-uoll
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tscss-v3-0=
--28cc093b4321@oss.qualcomm.com?part=3D10
