@@ -1,106 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533390;
-	b=ojRmnzxX1FprisvAwbDc79fsCqKxCCQD90ffCoMV1SaCQepuOkI2mko8Jnys+OGZA/53
-	 fF5h5/M3Z0kfOntrXM/fd0cM4Kcdmq2U6zNzh/f2nOAyHosExhXUQGY4fJY6zUlKYhS1T
-	 mgxlUOr+5vUMOi4ot9kFD9U3zz1Oi1AXBGisQKa5PjLaUuCgIcaNRg6NDjUJgAm4EExAy
-	 0Ww9UZjvZ4K6XHaVACYY9mNbEdVdTqGZR0ySMFH11ToI+23ccpvjAiZCO/hGA0oTxNzaO
-	 UoIqUZFohd6QaXHFYVyTL98ywbSIlte4qCKNrN1RAaSTlnXz64YNvZntoJhrumM13uQ==
+	t=1797533397;
+	b=MbsWa8vQ7HchmyUbibPUWTKnT2JqW5D42QWmb3YtbpOupCxoSV2dQHykjH+tdIEL8mn7
+	 iav9jCJTOtAksegUQrcKHfBZdO9rNmmIO3dk8i3Cmy0fvElVMbCjiNZQYK7I9H/avX3j+
+	 6znCzJcNQ3osyAk8F8C9LCtbooHU9mGvITvE20/qjJsIJ3XDiKFCqRBCo8pYBVKKNmEhy
+	 qngG5uTH/Fh/EcgEv98zwMReR6zP/wEaFIf/ZNLTYGegpgodJouWB2HahpJxWygyvdys/
+	 G7B3at4wOfVkqNoNl7iYnpWED2+kfR7NG54n9X1Y6zplfRYHfM+Tgb3kF1TWKlK0n9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533397;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-	b=Ja1gJd2NRr2OHHi5O+x0HRZEkMNGO5dXAUdeVYiveVSiq1c1RQMIQWuqS3jioXEJTRO6
-	 v3y7QNjP1fcKjpJAC4lDvdfNSsVthOrO5R7YpukDxtWJUllvymD2gaSOINILznLi8r3CS
-	 0fVL9D09wjIYb1omcCbjUUGBVvebkNoYg7+/46EgO2uEB5kZkwGg9mMRWR3IHWHySuykP
-	 gqKNx778UMhtECwuv5az4hsE8tGRXpUoTj/oWA/mG5fTb/0ZYBrSq5JC6BOVFcuFLzAEZ
-	 KlVD2/MaK+qHBsz98/WjJnqqL5ssJhI20igFPA465edH+v2zx42kFUOYqtvXJGCYHrQ==
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=F6ZZ3OWWPiAxeDCKbF83rj7pkBL9vO/HnLIKdtqcVU8=;
+	b=HyUlnIIlNPH0ur5hWuXHvJZVtsIKYhFxZBP0Ani6v8veiTv6e6EIwCi5u1u7Ruly0vw8
+	 ceYC6udD23H9j2FtUjBDIUICmA5zDxqMMleVimMNZNvWK4H1TEOdd8m689x38QWf9a7xI
+	 mBlFRCUQNPCkcv/P2MzPD3kt92mcM6CHFj/BTNKeztRZf66XyvZO8rvSuhqtDuizuRxea
+	 FZG78CMi4i9mbjTSJA5u1JCnbZW+SI6PLkz+2K6z4qWEUkllNeYuo4I0BKt7GNAaIenqn
+	 OuRnIYzpHt8ASbIEQwqrNxdwbuWwLCU8IdWOaHQdexGEEavYkHTdRiPQSvBGURMbSMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ouEP0QQE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EvNuotkY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aFACnef8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jei0ieu9;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D84756073428
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D84756073428
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE24606BB8E
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE24606BB8E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ouEP0QQE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EvNuotkY
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Ype3155963
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:49 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aFACnef8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jei0ieu9
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH99vT046507
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=bB6BI9RAI5d
-	Rwue+UTu89ShECAPmkGnH3zfPnhAiZIY=; b=ouEP0QQEUTOlOdZLpbELkVVSsyW
-	CXbs9b3opKRyZcwRwQBAQINSeBzcXswP5YQGK4Mimg9oxPujN5tpMMZzAXeeS/JK
-	mBBiWf8qGdC8ZV8yTy64b4vJVLkwGlLpwz0FZrGVP2wpqcKInlJfRFGIY28G2ZQm
-	o1Q9RHO16t81Hqu9tP/kPOewoHGiciat7OiFxMbwBqQoPJroQ5UPM0HKqZ24Rq04
-	orsDmqdJWi9M2ZBM2cRaNP/eTxeTOYMlOVq9c9QLYTdTh7COyGKCDUjP5KXkoZGw
-	uAGnWGy0cjSny5vKETRM2r9EhRoKRfPlVSQi6nw1eLE7K4rhTPHFnNfOWcg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51cm7xf-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=F6ZZ3OWWPiA
+	xeDCKbF83rj7pkBL9vO/HnLIKdtqcVU8=; b=aFACnef857LVbmz8ZMweVnQmj/R
+	xQdXIw42gkDcaXm8hYyU2514Ras04jq1H3W0Cr9E5o5yQU/tQW+JyAq2WScTBisp
+	JQxiAuZ5qvjGwxh7nF+aIQ1QcLBmxgdQVaxptYr0P9QzmbqQpb1Amh5YWoeB24XG
+	+cNfPFNwFIleTjqFzw7ZrXTXMRzqY7Na9pN084u0b1q4NiVnT22uunY7tsZGYROj
+	AKnJqGzKi6rZckwLh3YdNcn5EJ0Der6b/H7d82AUZDrnA8wj22vZmjpwQ26QTnyu
+	93xAu/nOvlYJmT7Shg7WiRFkGorVOWEb6LsipSyUg5d1Dh/ecy5Yb32aRmw==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgknsb-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:49 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f0717e54b0so9183805ad.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:49:49 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:49:56 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f1e7e3d078so9738295ad.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:49:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533388; x=1798138188; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533395; x=1798138195; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-        b=EvNuotkYZmp8HCmdtXn4+RGq0zqruLXI3O2ec/U5YqUpm95FJgPyPdJ543RyJB3YWa
-         9+phxOSEQDyJDtgvOXFxQ8k2I2DcOulpEXk+8kcSGxWlvi+IEKK+4sk1UwWmpOG7zPM4
-         S1/0l3EmXxYzrH0KrA9WDh1DYHT8Z11UYVTUUqvbGJzKNoZmjExiE3qoX2YV2iBts3KQ
-         y+p0FqWWBVTJ5Ef8VXnWsG76c3V/SmNQBkkstE8Z0V0MQFREnjQhAymQomk15xsX2eIh
-         +ki03OM+qjcsY5Wpr0scid6/m/WKAredvm5ApGQfaMP/PtxlJVXZAGHUfozBr7VwiJhz
-         oTkg==
+        bh=F6ZZ3OWWPiAxeDCKbF83rj7pkBL9vO/HnLIKdtqcVU8=;
+        b=Jei0ieu9Sjh9h5lOSNSInYIc1+iIwUNY1mvTKgEmESzwJSgXWO0zkwZ2O2AAUybDqJ
+         pqLiR2k9iiyT8AKjeOKW3AdHCBoP+InxiKZ1G2j/mIKLlzi+84o6dG2015l8xLwMc8gu
+         VkvW0weWfDgvPRICkXDbCDgVT9z+k3COK3L5ExgK6c2GEo7CNaXDewBaojflM2Lw+HAd
+         A8TJEix75If1Tg5UGPqlpBkiF1WUAbzIcSrjADGeu9Yrd4OlU1AFsOpJb7Cu0FOOuYIr
+         lvM4DA+WFcC87uZHAIPKptkBCoAOtvXb+sNtbn6+qvQvN2jYboIH5cGPKXYtHiYlECNp
+         o0kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533388; x=1798138188;
+        d=1e100.net; s=20260707; t=1797533395; x=1798138195;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bB6BI9RAI5dRwue+UTu89ShECAPmkGnH3zfPnhAiZIY=;
-        b=jIiUArBEtV3TvWoDKniHIv/aPxQjG+3QgEM1z1MqWxkia6dRMhJfSijTzuATmVJnyO
-         1b7ja9h29zafWB0YoPeHypEh/D8lpS0ElGwcDb9mQQmO64Rw8zz5EizIjYyW/5FCnqJC
-         OCVp3AAleqz3U8bCWzLf3HlsCQ7xhf0NHhsKQwJIw8BnxTEyQ0F8EoiliXxywetU9Etv
-         4C18UHcMwRrKjY35GTiAKzVVFeIiOeeDgKmCwlKikU+7i+pBeBoGh+c4ER/D4BnZ7BNg
-         zDRG4f6MNm7oK9hfOa+zW/TyEywrbQ+TLc8onarPqzKHsvB8BUszDyD/Om0K/iw/74hC
-         UJTw==
-X-Forwarded-Encrypted: i=1; AL+hErE3uQeosZ4m9IpKeoUdnGyo2mRX4feS/KF2ImmJUvEh//KW+EnlnjdjvE/t6k6XQf38dRFN0DsOEUmm@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfJKG+8fFPKh/Lghi3uZl+q3XnJFGFlhN83n6LZNrYAqBxskE9
-	NWZ8SrIS/gp+N/lzJILEDYJXV04cXTBRCQUoyUnj9D2ELRXnrQE0F4wGql2dV1YRatQkXofuNB5
-	OY+thJXrAJrDLZLqm0+VvqiC2kmmsrZ5Jxd/eoe8iKK/mGr+KGct+c+C51KMgn1XU
-X-Gm-Gg: AZFdTZcVSHlhoNEKv8cQG3A5deynIHMK9NFz4z2yZ48/tGrrmhVMIOqyn89XAADevNK
-	h9e7qDYAWA0dOc4uKKYh0xLu1Lj/5BxIYC1O6ZkT5ONz4KTm41Ss43H7j8G6GfS6JSOPdetr7zt
-	d1fAM00ZL6SMkfxs+2GxQ/py16DndvJbXGqxDWIjRjemOLVNNkRCecNJH2GnUMz/kGJxWY5yDOD
-	nv9rlxRy60glw3isb+51CAsRCkfYPehvbwJe4lFjd8j8ihOCB3IIKpAJGsjqJPvcYhFFk8F5UAC
-	bO1+IlTRfLpdClAPyQkDfpW/qBLwluSQf1+wtkzeBMpuwAS2qG1OpGcGUKHMwMLHlPpuajto0S3
-	QDmdiOlUfgMUSJU+um/DFzIX8lsOvFDD/V2KKdJ/aB2uEIe8dn1AYMwIK9+H6F5YBfu2t5PZ6Ue
-	QR6lIO43OuPMDV
-X-Received: by 2002:a17:903:2a8e:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f54871f14cmr24253475ad.0.1797533388419;
-        Thu, 17 Dec 2026 10:49:48 -0800 (PST)
-X-Received: by 2002:a17:903:2a8e:b0:2e9:787c:8e68 with SMTP id d9443c01a7336-2f54871f14cmr24253245ad.0.1797533387895;
-        Thu, 17 Dec 2026 10:49:47 -0800 (PST)
+        bh=F6ZZ3OWWPiAxeDCKbF83rj7pkBL9vO/HnLIKdtqcVU8=;
+        b=FIrtPo1W5yxVo1aFKsA5pSDN6IuVLQXzfrP1i8JdtXSI6AuQzwxW4kgqxmwOWHYiP+
+         NGgWV6f+gFn3IMhsYgEWMxrlT4/R1b425kagSv8uldmamczSe3UiT45sxzp6lOZh09+e
+         idfTCgr4CvMdP3CItw31nZQeBtJouLMefHJIY49HPVDMPdBmQhwgOAqEqunVMG74awle
+         bhKhAyMx9gA3FS4WicYEQgqI8HVSWLvbbJZvQ1iqK1V0FdUd6dMmLtNPQoO/xYjfiXun
+         Y2mIrdI4YjkgtGDccuwCdAZa9X5coW3CcNYJDTCwUvWWrSJveHk0TMIUmr/wBxbh/ygA
+         YRqQ==
+X-Forwarded-Encrypted: i=1; AL+hErH4yrc9DeUezTpyL8AT5rcSqFqx5AJ3neuDtEb/WIFWzGdBUL8xkYg0vJr6nu4bSo0WrDhEgZPTBSMN@vger.kernel.org
+X-Gm-Message-State: AB4q+uHr7XuoL82Cm97yZA9VseYJ0GbYZJGzRv7zbupw4jOFKSbe+ZEQ
+	/jTXFFk66QqnMk+KA/TDnO+Kb9F1x47Xezsc3ut5Ji4sZYafocL0RpzptI9/aWtv+NI5qjO3z27
+	11iTiJPV+fMEoJnkhlbzCnlJQeZq4wyVQ/rsaJPBkkuImDKUn3VGkahylum73eung
+X-Gm-Gg: AZFdTZcr2lEMLMUraFd2B244rFV06/NxwV7bJ4ZIqF5HeLQKVTC/ZJxN+obuBN05r8n
+	NrwJNrx5aDZg6636PmPzuXXpK0LFX/UkyM2c9Gav+j7IUSy5dcR8idfDP1rhXqrEfJOiDvELZro
+	FP9LOOKdm+0fR1A9RerThsEtSMXxmzjEdHYdLGS5iNpgGMfWEdT6NcmSzuWU+ngyFOO1r9fxWJG
+	oZ8bCmrHkIx2GovMLIwamINWpgcM3DZHYXGcUSC2fBSQ/imxAU7xKXAJ+o6tjjsdkbGezlbwloj
+	4v19k3cbYMqnQaf9jZR+Vp++CmOggPwc4Sx83grfnmsPIGfEqp2ab2spVAizWAXco3BCkJUO/YQ
+	psOEGDYUVPo2n97U1m9+fQphLBY9Hbc/RNrLdqCNn9d4iotrwFj5RJVGxnUbhM7r67DefkfiVZE
+	cZMZWwDevFEv8+
+X-Received: by 2002:a17:903:1acc:b0:2f5:358a:79b5 with SMTP id d9443c01a7336-2f5488e24cemr25243855ad.3.1797533394770;
+        Thu, 17 Dec 2026 10:49:54 -0800 (PST)
+X-Received: by 2002:a17:903:1acc:b0:2f5:358a:79b5 with SMTP id d9443c01a7336-2f5488e24cemr25243565ad.3.1797533394195;
+        Thu, 17 Dec 2026 10:49:54 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.43
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.49.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:49:47 -0800 (PST)
+        Thu, 17 Dec 2026 10:49:53 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
@@ -108,9 +108,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 27/36] media: qcom: av1e: Add crop and frame rate setting
-Date: Fri, 18 Dec 2026 00:16:15 +0530
-Message-ID: <20261217184700.2460913-28-dipayaan.roy@oss.qualcomm.com>
+Subject: [PATCH 28/36] media: qcom: av1e: Log the firmware debug messages
+Date: Fri, 18 Dec 2026 00:16:16 +0530
+Message-ID: <20261217184700.2460913-29-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,187 +124,393 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX/KBMX5rxeMqK
- 8dxgcLqDFkIxggzPLY1ADK4dVQIDNSS03faVxmwdlHrZ055ihwHZNWf+eoUT6zf9MalPmFGRLBF
- +AgHS5By2a3gGeu68oqDMW89grPiBYQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX6NGDwnrlU5zg
- xOMdPFX2XQPQzrsybxInNdEyNo0n0pmXksdSLg3dJIFWVcgEvlNuf/kDJGX0RnncpDHL0wyUcBP
- M7e2VbRCuIYZ87LaWoHa52jqew+ibGTzOTk+DASSNX7uJ3s26GzpE+oTYlM/e+gFYRhudeQ8u+e
- v/ZtbHcjbrdXEwlzYPlJywwLa+8eGtvclgr6BaYuk1iAJJ1Y1+YRleP3GvpiSEufnKGeGD5yoqG
- vNMM63oX09owwq3h6e78KrPGdi1eRShZAcU6n++x46qMmAXOW7yNVt7u1Lec3eo99A4i1Me2vBT
- FpexLYpBxAIGLuDYKqtnrtZqIlVqCq8NCDulOqOD13LxPFOC9BdeOu4zimI0IPEOBvSEuokIMC7
- Ll7gSXiqTZ/KJ4zFfDF/SAKXodmAT9+UVJ+tbRsyf4lQyrehMTI/96OiUdpQZ3XcZcemgKvhjd1
- Wb9eweEn1deQBqgRzMw==
-X-Proofpoint-ORIG-GUID: N78DLptSA4RM-IqCDi88V-72a_e9hX0f
-X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b242ecd cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: HKJj1DHKNweOfruJFyFUKV3LCBFDb6zp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX791tXZyot63j
+ eOSWRrAz2SKqOdeHyy3UUruc4a3hpQahkZ2OQjwCMUJ12VOAT4iagQEPgU24+fOc3sFDVyNr/CE
+ +vSk34H1syfJkGgp/cLv1FbGiJdDWVn8Lh4DNpgrUfzEjCvKTuqZ1LEA2LqzvIXbCIPIaiFZtY4
+ MvSLZAQTIeSxoOhciY2762Qwx+oWgghBq0SDwunRtqW4W1O3/N4AHW5MZNQjiP5haRsG0y9NPTK
+ Ejbc0NBNkTN8thLdAer5pO6ZKrhJ3U9USZ/mH2PbXCBZEFZ0jiy2ibP32CNysJ7Aze8jbL4qWff
+ pN01bX3kpU9CAHcZsbZKFfQ8rJRA54NrzrvED2CVDfVMzbumBDK2zFU1nlVqUBPlt4pmHBISnmp
+ WBVNST33AxoMHJLrfc5lg/+eeLDxpbrhis/GqBDbXv4LreEXayoEpMBI1vb3KEVa0l4jLQ70VnM
+ 63mwNOWsrMhv3jLO7sA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX2boDn6+G563E
+ kItcrrDS/CGxJuDbBgMOfycX5SmlvxQAe9IJzBEsBIpTis93kF1m6s8fR9mywqKdRyd3TxzhdBN
+ bZ+ssTnuncprR43BqlTzltHoXgx6+Hc=
+X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b242ed4 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=quTAxaJA8hW8urJSp8AA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: N78DLptSA4RM-IqCDi88V-72a_e9hX0f
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=0G7nOVEH2LQ0f6O3AA0A:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: HKJj1DHKNweOfruJFyFUKV3LCBFDb6zp
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
+ spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-Support VIDIOC_G/S_SELECTION on the OUTPUT queue for the crop rectangle,
-which is what gets encoded inside the source frame, and VIDIOC_G/S_PARM
-for the frame rate. Both are sent to the firmware when the session is
-configured on STREAMON. A frame rate set while streaming goes to the
-firmware with the next frame as HFI_PROP_FRAME_RATE. S_PARM reports
-back the rate the firmware gets, from 1 fps up to the firmware limit.
+The firmware writes its log to the DbgQ. Set the log level once SysInit
+is done, ERROR and FATAL unless the fw_log_level debugfs file asks for
+more, and the debug config written to fw_debug_config. Both are sent at
+each core boot.
+
+The IRQ thread drains the DbgQ after the MsgQ and on a firmware
+exception, the messages go to dev_dbg(): the firmware tags its routine
+traces as ERROR too. A failed boot drains it before the VPU is shut
+down.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/av1e/av1e_vidc.c | 124 +++++++++++++++++++
- 1 file changed, 124 insertions(+)
+ drivers/media/platform/qcom/av1e/av1e_core.c  | 11 ++++++
+ drivers/media/platform/qcom/av1e/av1e_core.h  |  9 +++++
+ .../platform/qcom/av1e/av1e_hfi_command.c     | 30 ++++++++++++++
+ .../platform/qcom/av1e/av1e_hfi_command.h     |  2 +
+ .../platform/qcom/av1e/av1e_hfi_defines.h     | 22 +++++++++++
+ .../platform/qcom/av1e/av1e_hfi_packet.c      |  2 +
+ .../media/platform/qcom/av1e/av1e_hfi_queue.c | 10 ++++-
+ .../media/platform/qcom/av1e/av1e_hfi_queue.h |  1 +
+ .../platform/qcom/av1e/av1e_hfi_response.c    | 39 ++++++++++++++++++-
+ .../platform/qcom/av1e/av1e_hfi_response.h    |  1 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  8 ++++
+ 11 files changed, 133 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-index 551cd35a989f..c52ed5774292 100644
---- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
-@@ -1466,6 +1466,126 @@ static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
+index cb4ae834e643..a04885ad345e 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.c
++++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+@@ -97,9 +97,20 @@ static int av1e_core_hwl_start(struct av1e_core *core, const struct firmware *fw
+ 	if (ret)
+ 		goto err_vpu_deinit;
+ 
++	ret = av1e_hfi_send_dbg_msg_level(core);
++	if (ret)
++		goto err_vpu_deinit;
++
++	if (core->fw_dbg_config) {
++		ret = av1e_hfi_send_dbg_config(core, core->fw_dbg_config);
++		if (ret)
++			goto err_vpu_deinit;
++	}
++
+ 	return 0;
+ 
+ err_vpu_deinit:
++	av1e_hfi_process_dbg_queue(core);
+ 	av1e_core_vpu_deinit(core);
+ 
  	return ret;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
+index 93fa80400a27..5deab9be9fd7 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_core.h
++++ b/drivers/media/platform/qcom/av1e/av1e_core.h
+@@ -17,6 +17,7 @@
+ 
+ #include "av1e_hfi_defines.h"
+ 
++struct dentry;
+ struct dev_pm_domain_list;
+ struct device;
+ struct icc_bulk_data;
+@@ -82,6 +83,7 @@ struct av1e_hfi_queue_info {
+  *	av1e_hfi_queue.c.
+  * @cmd_scratch: CmdQ packet build buffer.
+  * @msg_scratch: MsgQ read buffer.
++ * @dbg_scratch: DbgQ read buffer.
+  */
+ struct av1e_hfi_data {
+ 	struct av1e_hfi_queue_info queue_info;
+@@ -93,6 +95,7 @@ struct av1e_hfi_data {
+ 	struct av1e_hfi_buf sync_buffer;
+ 	u8 *cmd_scratch;
+ 	u8 *msg_scratch;
++	u8 *dbg_scratch;
+ 	u32 curr_header_id;
+ 	u32 curr_packet_id;
+ };
+@@ -190,6 +193,9 @@ struct av1e_soc_data {
+  * @hwl_state: SysInit progress.
+  * @irq_events: AV1E_IRQ_EVT_* bits set by the hard IRQ handler and consumed
+  *	by the IRQ thread.
++ * @fw_dbg_msg_mask_req/@fw_dbg_config: requested firmware log level mask,
++ *	firmware debug config. Set through debugfs, sent at each core boot.
++ * @debugfs: the "av1e" debugfs directory.
+  * @m2m_dev: shared by all encoder instances, the VPU runs one job at a time.
+  * @sess_lock: protects @sessions and every session state. Taken by the
+  *	IRQ thread, which never takes @lock.
+@@ -232,6 +238,9 @@ struct av1e_core {
+ 	struct av1e_codec_caps caps;
+ 	struct av1e_vpu_info vpu_info;
+ 	unsigned long irq_events;
++	u32 fw_dbg_msg_mask_req;
++	u32 fw_dbg_config;
++	struct dentry *debugfs;
+ 	struct v4l2_m2m_dev *m2m_dev;
+ 	spinlock_t sess_lock;		/* @sessions, session states */
+ 	struct list_head sessions;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_command.c b/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
+index 58a714b3dbaa..f6dba09def60 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_command.c
+@@ -70,6 +70,36 @@ int av1e_hfi_send_sys_init(struct av1e_core *core)
+ 	return 0;
  }
  
-+static int av1e_g_selection(struct file *filp, void *fh, struct v4l2_selection *s)
++#define AV1E_HFI_DEBUG_LOG_ALL		(HFI_DEBUG_LOG_ERROR | HFI_DEBUG_LOG_FATAL | \
++					 HFI_DEBUG_LOG_PERF | HFI_DEBUG_LOG_HIGH | \
++					 HFI_DEBUG_LOG_MEDIUM | HFI_DEBUG_LOG_LOW)
++
++/*
++ * Send the firmware log level mask (fw_dbg_msg_mask_req, set through debugfs),
++ * ERROR and FATAL when it has no known level. No host interrupt is raised
++ * here, the firmware picks the packet up together with the next command that
++ * rings the doorbell.
++ */
++int av1e_hfi_send_dbg_msg_level(struct av1e_core *core)
 +{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	u32 dbg_msg_mask;
 +
-+	if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
-+		return -EINVAL;
++	lockdep_assert_held(&core->lock);
 +
-+	mutex_lock(&inst->lock);
-+	switch (s->target) {
-+	case V4L2_SEL_TGT_CROP:
-+		s->r = inst->crop;
-+		break;
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+		s->r.left = 0;
-+		s->r.top = 0;
-+		s->r.width = inst->in_width;
-+		s->r.height = inst->in_height;
-+		break;
-+	default:
-+		mutex_unlock(&inst->lock);
-+		return -EINVAL;
-+	}
-+	mutex_unlock(&inst->lock);
++	dbg_msg_mask = core->fw_dbg_msg_mask_req & AV1E_HFI_DEBUG_LOG_ALL;
++	if (!dbg_msg_mask)
++		dbg_msg_mask = HFI_DEBUG_LOG_ERROR | HFI_DEBUG_LOG_FATAL;
 +
-+	return 0;
++	return av1e_hfi_send_cmd_prop(core, HFI_PROP_DEBUG_LOG_LEVEL, dbg_msg_mask, 0);
 +}
 +
-+static int av1e_s_selection(struct file *filp, void *fh, struct v4l2_selection *s)
++int av1e_hfi_send_dbg_config(struct av1e_core *core, u32 dbg_config)
 +{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	u32 min_w, max_w, min_h, max_h;
-+	int ret = 0;
++	lockdep_assert_held(&core->lock);
 +
-+	if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT || s->target != V4L2_SEL_TGT_CROP)
-+		return -EINVAL;
-+
-+	av1e_dim_limits(inst->core, &min_w, &max_w, &min_h, &max_h);
-+
-+	mutex_lock(&inst->lock);
-+	/* The crop sets the CAPTURE size, as S_FMT it waits for the CAPTURE buffers to go */
-+	if (vb2_is_streaming(v4l2_m2m_get_src_vq(inst->fh.m2m_ctx)) ||
-+	    vb2_is_busy(v4l2_m2m_get_dst_vq(inst->fh.m2m_ctx))) {
-+		ret = -EBUSY;
-+		goto unlock;
-+	}
-+
-+	/* The FW encodes from the top left corner of the input */
-+	s->r.left = 0;
-+	s->r.top = 0;
-+	/* Clamp first, ALIGN() of a huge size wraps. The input size is even */
-+	s->r.width = ALIGN(clamp(s->r.width, min(min_w, inst->in_width), inst->in_width), 2);
-+	s->r.height = ALIGN(clamp(s->r.height, min(min_h, inst->in_height), inst->in_height), 2);
-+	inst->crop = s->r;
-+	inst->fmt_dst.width = s->r.width;
-+	inst->fmt_dst.height = s->r.height;
-+unlock:
-+	mutex_unlock(&inst->lock);
-+
-+	return ret;
++	return av1e_hfi_send_cmd_prop(core, HFI_PROP_DEBUG_CONFIG, dbg_config, 0);
 +}
 +
-+static int av1e_g_parm(struct file *filp, void *fh, struct v4l2_streamparm *a)
-+{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+
-+	if (a->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-+		return -EINVAL;
-+
-+	mutex_lock(&inst->lock);
-+	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
-+	a->parm.output.timeperframe = inst->timeperframe;
-+	mutex_unlock(&inst->lock);
-+
-+	return 0;
-+}
-+
-+static int av1e_s_parm(struct file *filp, void *fh, struct v4l2_streamparm *a)
-+{
-+	struct av1e_inst *inst = av1e_file_to_inst(filp);
-+	struct v4l2_fract *tpf = &a->parm.output.timeperframe;
-+	u32 max_q16 = inst->core->caps.max_frame_rate;
-+	unsigned long flags;
-+	u32 q16;
-+
-+	if (a->type != V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-+		return -EINVAL;
-+
-+	if (!tpf->numerator || !tpf->denominator) {
-+		tpf->numerator = 1;
-+		tpf->denominator = AV1E_DEF_FPS;
-+	}
-+
-+	/* Report back the rate the FW gets, 1 fps up to the FW limit */
-+	q16 = av1e_fps_q16(tpf);
-+	if (q16 < 1 << 16) {
-+		tpf->numerator = 1;
-+		tpf->denominator = 1;
-+		q16 = 1 << 16;
-+	} else if (max_q16 && q16 > max_q16) {
-+		tpf->numerator = 1 << 16;
-+		tpf->denominator = max_q16;
-+		q16 = max_q16;
-+	}
-+
-+	mutex_lock(&inst->lock);
-+	inst->timeperframe = *tpf;
-+	a->parm.output.capability = V4L2_CAP_TIMEPERFRAME;
-+
-+	spin_lock_irqsave(&inst->buf_lock, flags);
-+	if (inst->started) {
-+		inst->dyn.frame_rate = q16;
-+		inst->dyn.frame_rate_chng = true;
-+	}
-+	spin_unlock_irqrestore(&inst->buf_lock, flags);
-+	mutex_unlock(&inst->lock);
-+
-+	return 0;
-+}
-+
- static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
+ int av1e_hfi_send_multi_payload(struct av1e_core *core, u32 cmd_prop, const void *payload,
+ 				u32 sess_id)
  {
- 	struct av1e_inst *inst = av1e_file_to_inst(filp);
-@@ -1666,6 +1786,10 @@ const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
- 	.vidioc_try_fmt_vid_cap_mplane = av1e_try_fmt_vid_cap,
- 	.vidioc_s_fmt_vid_out_mplane = av1e_s_fmt_vid_out,
- 	.vidioc_s_fmt_vid_cap_mplane = av1e_s_fmt_vid_cap,
-+	.vidioc_g_selection = av1e_g_selection,
-+	.vidioc_s_selection = av1e_s_selection,
-+	.vidioc_g_parm = av1e_g_parm,
-+	.vidioc_s_parm = av1e_s_parm,
- 	.vidioc_enum_framesizes = av1e_enum_framesizes,
- 	.vidioc_reqbufs = v4l2_m2m_ioctl_reqbufs,
- 	.vidioc_querybuf = v4l2_m2m_ioctl_querybuf,
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_command.h b/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
+index 517da38dffab..5230fa10ed3d 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_command.h
+@@ -18,5 +18,7 @@ int av1e_hfi_send_cmd_buffer(struct av1e_core *core, u32 buf_type, bool secure,
+ int av1e_hfi_send_start_fence(struct av1e_core *core, u32 fence_id);
+ int av1e_hfi_send_close_fence(struct av1e_core *core, u32 fence_id, u32 sync_id, u32 sync_flags);
+ int av1e_hfi_send_sys_init(struct av1e_core *core);
++int av1e_hfi_send_dbg_msg_level(struct av1e_core *core);
++int av1e_hfi_send_dbg_config(struct av1e_core *core, u32 dbg_config);
+ 
+ #endif
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+index b950648fa5da..cd63b4086054 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+@@ -91,6 +91,21 @@
+ #define HFI_VIDEO_ARCH_LX				0x1
+ #define HFI_VIDEO_ARCH_DX				0x2
+ 
++#define HFI_PROP_DEBUG_CONFIG				0x0300000a
++#define HFI_DEBUG_CONFIG_DEFAULT			0x00000000
++#define HFI_DEBUG_CONFIG_CLRDBGQ			0x00000001
++#define HFI_DEBUG_CONFIG_WFI				0x00000002
++#define HFI_DEBUG_CONFIG_ARM9WD				0x00000004
++
++#define HFI_PROP_DEBUG_LOG_LEVEL			0x0300000b
++#define HFI_DEBUG_LOG_NONE				0x00000000
++#define HFI_DEBUG_LOG_ERROR				0x00000001
++#define HFI_DEBUG_LOG_FATAL				0x00000002
++#define HFI_DEBUG_LOG_PERF				0x00000004
++#define HFI_DEBUG_LOG_HIGH				0x00000008
++#define HFI_DEBUG_LOG_MEDIUM				0x00000010
++#define HFI_DEBUG_LOG_LOW				0x00000020
++
+ #define HFI_CODEC_DECODE_AVC				1
+ #define HFI_CODEC_ENCODE_AVC				2
+ #define HFI_CODEC_DECODE_HEVC				3
+@@ -221,6 +236,13 @@ struct av1e_hfi_buffer {
+ 	u32 reserved[5];
+ };
+ 
++/* struct hfi_debug_header */
++struct av1e_hfi_debug_header {
++	u32 size;
++	u32 debug_level;
++	u32 reserved[2];
++};
++
+ /* HFI_CMD_START_ACTIVE_FENCE_PACKET */
+ struct av1e_hfi_cmd_start_active_fence {
+ 	u32 size;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+index 5ac48efcc42f..75a47e5f8b31 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+@@ -92,6 +92,8 @@ int av1e_hfi_build_cmd_prop(struct av1e_hfi_data *hfi, u8 *scratch, u32 scratch_
+ 	case HFI_CMD_STOP:
+ 		host_flags = HFI_HOST_FLAGS_RESPONSE_REQUIRED;
+ 		break;
++	case HFI_PROP_DEBUG_CONFIG:
++	case HFI_PROP_DEBUG_LOG_LEVEL:
+ 	case HFI_PROP_DX_ARCH_VERSION:
+ 	case HFI_PROP_PROFILE:
+ 	case HFI_PROP_LEVEL:
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
+index e25265e26178..2735203ffc18 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
+@@ -169,6 +169,11 @@ int av1e_hfi_msgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *rea
+ 	return av1e_hfi_iface_read(core, AV1E_IFACEQ_MSGQ, buf, buf_size, read_len);
+ }
+ 
++int av1e_hfi_dbgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *read_len)
++{
++	return av1e_hfi_iface_read(core, AV1E_IFACEQ_DBGQ, buf, buf_size, read_len);
++}
++
+ /* Free bytes in the CmdQ, as av1e_hfi_queue_try_write() counts them */
+ u32 av1e_hfi_cmdq_space(struct av1e_core *core)
+ {
+@@ -232,7 +237,8 @@ int av1e_hfi_queues_allocate(struct av1e_core *core)
+ 
+ 	hfi->cmd_scratch = kzalloc(AV1E_HFI_SCRATCH_SIZE, GFP_KERNEL);
+ 	hfi->msg_scratch = kzalloc(AV1E_HFI_SCRATCH_SIZE, GFP_KERNEL);
+-	if (!hfi->cmd_scratch || !hfi->msg_scratch) {
++	hfi->dbg_scratch = kzalloc(AV1E_HFI_SCRATCH_SIZE, GFP_KERNEL);
++	if (!hfi->cmd_scratch || !hfi->msg_scratch || !hfi->dbg_scratch) {
+ 		av1e_hfi_queues_deallocate(core);
+ 		return -ENOMEM;
+ 	}
+@@ -298,8 +304,10 @@ void av1e_hfi_queues_deallocate(struct av1e_core *core)
+ 
+ 	kfree(hfi->cmd_scratch);
+ 	kfree(hfi->msg_scratch);
++	kfree(hfi->dbg_scratch);
+ 	hfi->cmd_scratch = NULL;
+ 	hfi->msg_scratch = NULL;
++	hfi->dbg_scratch = NULL;
+ 
+ 	if (hfi->alloc_kva)
+ 		dma_free_attrs(core->dev, hfi->alloc_size, hfi->alloc_kva,
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
+index fcc926f34b6b..dae7da42e424 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
+@@ -12,6 +12,7 @@ int av1e_hfi_queues_allocate(struct av1e_core *core);
+ void av1e_hfi_queues_init(struct av1e_core *core);
+ void av1e_hfi_queues_deallocate(struct av1e_core *core);
+ int av1e_hfi_msgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *read_len);
++int av1e_hfi_dbgq_read(struct av1e_core *core, void *buf, u32 buf_size, u32 *read_len);
+ u32 av1e_hfi_cmdq_space(struct av1e_core *core);
+ int av1e_hfi_cmdq_write(struct av1e_core *core, const void *pkt);
+ 
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
+index ff0581fa321e..359e267ac1e5 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
+@@ -124,6 +124,40 @@ int av1e_hfi_handle_sys_init_resp(struct av1e_core *core)
+ 	return err;
+ }
+ 
++/* Drain the firmware debug queue into the kernel log */
++int av1e_hfi_process_dbg_queue(struct av1e_core *core)
++{
++	struct av1e_hfi_debug_header *hdr = (void *)core->hfi.dbg_scratch;
++	char *dbg_data = (char *)core->hfi.dbg_scratch;
++	u32 read_len;
++	int ret;
++
++	/* Until the queue is empty, a failed boot may have logged before the level is set */
++	for (;;) {
++		/* One byte is kept for the NUL */
++		ret = av1e_hfi_dbgq_read(core, hdr, AV1E_HFI_SCRATCH_SIZE - 1, &read_len);
++		if (ret == -ENODATA)
++			return 0;
++		if (ret) {
++			dev_err_ratelimited(core->dev, "DbgQ read failed %d\n", ret);
++			return ret;
++		}
++
++		if (read_len < sizeof(*hdr)) {
++			dev_err_ratelimited(core->dev, "debug packet too short %u\n", read_len);
++			continue;
++		}
++
++		/* Null terminate at the length that was checked, not at hdr->size */
++		dbg_data[read_len] = '\0';
++
++		dev_dbg(core->dev, "FW_MSG:<0x%x:0x%x>: %s\n", read_len, hdr->debug_level,
++			dbg_data + sizeof(*hdr));
++	}
++
++	return 0;
++}
++
+ /* Drain the MsgQ and dispatch each packet */
+ void av1e_hfi_process_msg_queue(struct av1e_core *core)
+ {
+@@ -182,12 +216,15 @@ irqreturn_t av1e_hfi_isr_handler(int irq, void *data)
+ {
+ 	struct av1e_core *core = data;
+ 
+-	if (test_and_clear_bit(AV1E_IRQ_EVT_EXCEPTION, &core->irq_events))
++	if (test_and_clear_bit(AV1E_IRQ_EVT_EXCEPTION, &core->irq_events)) {
+ 		av1e_vpu_handle_sfr(core);
++		av1e_hfi_process_dbg_queue(core);
++	}
+ 
+ 	if (test_and_clear_bit(AV1E_IRQ_EVT_CMD_DONE, &core->irq_events)) {
+ 		av1e_session_process_fence(core);
+ 		av1e_hfi_process_msg_queue(core);
++		av1e_hfi_process_dbg_queue(core);
+ 	}
+ 
+ 	return IRQ_HANDLED;
+diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.h b/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
+index a18db340f408..bce77e676b0a 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
++++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.h
+@@ -11,6 +11,7 @@
+ struct av1e_core;
+ 
+ int av1e_hfi_handle_sys_init_resp(struct av1e_core *core);
++int av1e_hfi_process_dbg_queue(struct av1e_core *core);
+ void av1e_hfi_process_msg_queue(struct av1e_core *core);
+ irqreturn_t av1e_hfi_isr(int irq, void *data);
+ irqreturn_t av1e_hfi_isr_handler(int irq, void *data);
+diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
+index 00a70426f9db..b7ad007b56fe 100644
+--- a/drivers/media/platform/qcom/av1e/av1e_probe.c
++++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/debugfs.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/firmware/qcom/qcom_pas.h>
+ #include <linux/interconnect.h>
+@@ -211,6 +212,8 @@ static void av1e_remove(struct platform_device *pdev)
+ 	if (!core)
+ 		return;
+ 
++	debugfs_remove_recursive(core->debugfs);
++
+ 	/* No new open or ioctl, files already open only get to close */
+ 	video_unregister_device(core->vdev_enc);
+ 
+@@ -317,6 +320,11 @@ static int av1e_probe(struct platform_device *pdev)
+ 	/* From here on the core is freed by the last v4l2_device_put() */
+ 	core->v4l2_dev.release = av1e_v4l2_release;
+ 
++	/* HFI_DEBUG_LOG_* and HFI_DEBUG_CONFIG_* masks, sent at the next core boot */
++	core->debugfs = debugfs_create_dir("av1e", NULL);
++	debugfs_create_x32("fw_log_level", 0600, core->debugfs, &core->fw_dbg_msg_mask_req);
++	debugfs_create_x32("fw_debug_config", 0600, core->debugfs, &core->fw_dbg_config);
++
+ 	return 0;
+ 
+ err_m2m_release:
 -- 
 2.43.0
 
