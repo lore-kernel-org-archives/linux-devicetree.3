@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515829;
-	b=BFbSEYcSHNyNEL0No4Ezb+Qg31admh7EDdUk34u4qwdwG1lkh6PMW5Kjv9GvuoaWh7TV
-	 ARKhSuD42PSNe3sH1qxTk4Wg70axik3L/Yn+ZCLxxZOv89E5fYenUcHO7Tlld+TtpnnGe
-	 XKMfd+k4/IWAKXFNraqFX1gfql/Tix9+tuBmlG/Trr41thDUNe9S6UaiZ0zG1flnMsPMc
-	 cz5cxv1P3WLkIoPFG31TSxEdJcq+pJCMjrG+EX0x9K25wVsktgUzWZG0amts4m5RoyYUh
-	 CI5SpKYklLObT94DqfvMFzHN5nPW/De8mA5QEiUXZ+7uwcp3w80t3NbcTZf8zPddvqA==
+	t=1797515890;
+	b=D6NXUWcz2W+lCDbQaK0coagpbANGHryxOvwBMilho2SAILqIHPKbbDIDuarWv0rGiq7H
+	 s1S2+b2jqjdWnmK3TkusfxrbJLO0czouzpvm9DuufLV84UeHaQDobeVXqG9yeufZJYCkc
+	 RmVN+hiiwWJSqsf1gpb+GYOXGQxGc/laSg/GwTTh5jlZQhh0Ge09P+qbudl3Ym/9vILdJ
+	 esxo90qwfBZXzmwviXRcyztBy/uo6DwCKJiaJvHoRkcqJn4mpdPfmE0XIKyz/zIXbptKB
+	 dDQk2clISX8LaAQD1tP6WNcHctBMM2hd76MaUXepu6mm0I0JPoeKUOVH+lcxrzV00kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515890;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
-	b=frjJbovfCouiuhGOdq5NSKQUZrtbjj7SlguzqiTwVKrwCNGNgk+HYmrhuCCAXH2wsIH8
-	 cwOpM/oJPeg2eZwmPKaxsoWuTOZ5z0VVxj/jrFNuT7qMnUmv7eRoL3a4Ia+Yx8kfVyF7m
-	 GwP77IEqjeELRXXipBoPWHd9d4ymWQ3wNafaCbeJxsNYipzeu4vIxjI53NZQ0lSbI7Qdg
-	 i0MHGL0XhuapU9sb7Dbc5g9q0LuuBX5gij+sYO53CVcsvbE1I5esZxWtIAq5udeBKAQZb
-	 iCWhRzaocJUMmBPZpCU7MkHRcMvkqyEJCJOSE8IboaItLt6BOoXauzCUx3yBhOGy9tQ==
+	bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=;
+	b=k1UeMhn0zilihQU+wQ6jVkrCSmVag1VWAS2NQYNiiDvsNC4wlEuWoz1XNmTd4Tuz0taq
+	 72nglC6O/NWZfE8jLiKbAV4ruPSZK83xmX65HcO9SzZFvJ4M6+B7eFiCJO7E7u1C+XIle
+	 egMF7wkEFHSi2G01eDT8Jzw/wQxr6Lhgcb1TrjejUs+JsXUqYBDp1NdyRfZfdjA+fbV3r
+	 JFHxEgWVb9SywJ3YVi9C6kaztRAWMcaPo02C8ITkzFjx7L/NCI81aADdhS/aiS6mRZFDU
+	 ALAZQay1dXvKxBQravkZMXTzZPJxMorAc9lQjTjtEOEkiLZgSvlc9H1VkRbENd6vF2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wfk/z6qv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B6F606A31D;
-	Thu, 17 Dec 2026 13:57:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0068606A31D;
+	Thu, 17 Dec 2026 13:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PhcNDvNF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979EE1F00936;
-	Thu, 17 Dec 2026 13:57:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfk/z6qv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469531F01564;
+	Thu, 17 Dec 2026 13:58:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515829;
-	bh=85K4zwbiKxu77R1pJ41w6vqE2PzySUJOeTWxZxRo960=;
+	s=k20260515; t=1797515889;
+	bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PhcNDvNFdL1sWokSdVAF+lES1LH4ulTwvpoo63jKeZ9ndykPZjogJAiuRus64FYIC
-	 8Pyn6jKW0dKZPzcESehlh2XEYPISkhl49aaSp5IbHCU9040116nnxkMUOSzs4Di1Gf
-	 YOXdPDpXweKBqfJMNqC4NluvJGPRLJmmriJpa1jpy+vmhsqnByhmzEZBqYSnDXGztW
-	 OmMbRY1HMorKIi+cKpvEr1O/VARL6K1OkrexW59Eig2Pxf8YGssAolgpDCq8bV/r7/
-	 iy+E1K11DTLsNrYwNqvPPbrsDNh5ky7WsxkDhIU/V/N8K6rA/xYz588n9vnduLdIjY
-	 7QNVIYo6np3Zg==
-Message-ID: <71f844ed-6325-4b6a-8c88-e8cd620d807a@kernel.org>
-Date: Thu, 17 Dec 2026 14:57:01 +0100
+	b=Wfk/z6qvrWiaGtZAaX3ahjbaoW9qwwDXyNK0GjgNgriSzbPGL4ucnkNWMuo/iz/tf
+	 iBgKW+RVuwgbKP5RdBx7VU4dWvTKDlr7O53Mb9cE0fRp4lDx/5ARgyCzYm45+qTvI/
+	 uCVPAWz8wyiGtXuV0VQ1gEK1ouEPHd6RodoBwJ1Tv84+l9G4uaxQid/jbvp3ByxDQh
+	 Ud5voJFc/1I3q5EfAbj0j+gJx39keAEn70HyUXA5377i47C4dOHKlq9ym4p/dsVihc
+	 jRcG1hWjMvfY7XhUupPPEfYoh/4yWKR3Dl8joa4uED5mWpWLAZPzxpYt6AKDzRXUQO
+	 ERqb1tztAEyPw==
+Message-ID: <2ba04577-fe7d-4f9d-b859-b3417d3c708a@kernel.org>
+Date: Thu, 17 Dec 2026 14:57:59 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,20 +52,25 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] dt-bindings: interconnect: add Qualcomm MSM8998
- NoC
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
+Subject: Re: [PATCH v2 3/3] riscv: dts: allwinner: d1s-t113: Add UART
+ compatible
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Vladimir Kanishchev <grenudi@gmail.com>
-References: <20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com>
- <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261217100130.2445917-1-angelo.compagnucci@gmail.com>
+ <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,36 +116,26 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261217-msm8998-icc-v2-1-b1179274bd6c@oss.qualcomm.com>
+In-Reply-To: <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 17/12/2026 04:13, Dmitry Baryshkov wrote:
-> The MSM8998 interconnect provider driver has no device tree schema, so
-> the provider nodes it binds to can neither be described nor validated.
+On 17/12/2026 11:01, Angelo Compagnucci wrote:
+> Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
+> "snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
+> of each UART from its FIFO Clock Control register: 64 bytes on UART0,
+> 256 bytes on the others.
 > 
-> Document the eight MSM8998 NoC devices.  Unlike the older RPM
-> interconnect bindings, the bus clocks of these providers are RPM
-> resources handled by the driver itself, so only the interface clocks
-> appear in the device tree.  The MMSS AHB NoC has no register range of
-> its own - it shares the register space of the MMSS NoC - and is
-> therefore described as a child of the latter.
+> The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
 > 
-> Co-developed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> Tested-by: Vladimir Kanishchev <grenudi@gmail.com> # Pixel 2 (walleye)
-
-Please drop the tag, not applicable here.
-
-
-> +  interconnect:
-> +    $ref: '#'
-> +    description:
-> +      The MMSS AHB NoC shares its register space with the MMSS NoC, so it is
-> +      described as a child of the latter.
-
-Valid comment from Sashiko. Either MMSS AHB is this device or the child
-of other interconnect.
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>  arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
+DTS cannot be combined in this patchset and must be split. Don't mix
+patches from independent subsystems when you send something explicitly
+targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
 
 
 Best regards,
