@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535803;
-	b=nCMEzP2tnltExci7T2P4BgjgqEueBINx+HZKugss7eLHGPzhM5vD5Vx3sE+GhF0c5rQo
-	 jVHTThWyO/baL2ShIK6uYWidPwiwFVOyMampogP/A/emQMs42RAtmFxyT25m1AowCzujw
-	 16iSQetWWcGRRvHaRwM7CwcOMvUyu3Jyo3FdI7fGFH9sPA/6rZXhnfONDrz3BysrhHKFy
-	 GcR05HPkEHEjbyHZWahyBk25dk116OO9sfUxYb8aNjSzarcofl8HKkU350qAWnhEB1rDa
-	 6EiOn+zBADOMddTsiz6ylsPPCL0PXcmiJGh7Dy3YsUH7Tmwrziy0NvL8WxFG1crY2jQ==
+	t=1797535805;
+	b=ogLljrjuwgvknS/ASZR+deXW1WPaNaikmfn7Tc1BCx5pL8pmK+n3fb2wbm/5/1oF8pmk
+	 brX1SCyzgPn5adVqtPs7kbA+4LZzl4bcLpHNFWp0Jn1qTJA6D8MpGdee3b9Jll5w2I0Vk
+	 hiZiRSgF37bwktTiOruT8THv6nt6L6LIsNo3XBtubXpO9Wicodn3tsvauLpOwvQwJA3OT
+	 k4Dgji7Azk73JD7cClyNQ6xYuM9ZIOPJvE+ljULTRI3ncJ+NyBvLu4I1Q784Nd5EhWBRh
+	 VcqnZhMdd9elRhCZDHxmsxJY4FhkSXvcebIK8Knv4z5WPzB5KjZkITiwkfKu1NtcEMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535803;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=;
-	b=DwgZafh2G1Pgj/dw8DGqp6Nd4E9qtNKkSvakDi+1LMPHzhV+3hlZW52hgDd1oJrwP8cI
-	 B+CXEaWVwvmVWdkZ6R2M3Q/AWgpSexuUEzvAiOOLHHPRDI2gTdM967CxeQPzUKQ4XQ1Mq
-	 7alOLszd4V2/son4HK+nkPc5UEiqCo+WH7LF2YNecFY7yuZTPW5KLAgMcUgtHZkTWcZQZ
-	 UstsE0ijNpDpLzkSqFWTAoO44dLix1qj3VatxY6HweaXCf/9hfpEUBrSZ3ixRAUhUTYXX
-	 CTMjo5Sdw5yynqHfUE8SWOCkJhDtLNhOK1cvn2+phEuh8A73wZ/ORVZsk2W43qFUy5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535805;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BxT5o49HXea+iMWWUUHF49FkRfDOArFdfTrfLf7Calc=;
+	b=yXAgBstgOdhrzMxR6+g4xnWqqMtXhSAfCD+vajIAgSo01+98GYB82ejyVNQN+9xS5iU3
+	 2rliCZ9xOKKrTpMYeinanWUpqZZE9fjZsZmSC7sBb6cX5DW6D49o/LwsbChGDYbd1Du/S
+	 Et4Hw6LxSgc2vn5YIZ/vqCsHukL7KwVPNo+xEK6xQ/Il1+KzPa33tyT67KjNGIHbuTY8J
+	 uPXNW1A9ynPoYo/mB1U41OzWG4jF5mVm0aCiFGKQYVNkB9YkBp0ywW5v7QGb9a9XInCq5
+	 N1rLNJHJTlNW8jRrasY3sf57BpxRSrxKh65EK6XQig6OJqUEDRndxsxyeFWUTPYrJRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cjj9F9Fa;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YnV1N/cl";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6DA606A6B2
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6DA606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7112606A689;
+	Thu, 17 Dec 2026 19:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cjj9F9Fa
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso1348273a12.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:29:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797535798; x=1798140598; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=;
-        b=Cjj9F9FanYlikzG3X06yGWzCpROAYeOeiOAykfvcHnwrG34iOEZlR+7w/ALV6XmjBL
-         oaS/Bz43RYIGuzOPF27BHU0OI9IyMb53mZ6e70J6wM7bCkPOtobUco8M5K71hLqkjwob
-         4lCjaVnwyx0PGd4RMMcl4H8GqM2FXNWXVJCevjF6IJLxeXGBJp/reS2BGTrcSeo1Ylw5
-         z+rpSFHv02D0Iqb1OaIExd09TPkmIojrXfonmO92ceJ2qzYQbQRMwdQjjA0JNPnMilq9
-         efRLzRjAhpk5r3/PjgBEZJDey3fz6p3MAyJQYaZtCPwh6EzMpu7XJuBIJMDnE8HPpaBd
-         BPSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535798; x=1798140598;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=27yS4AG2g11GoBR/xO/mKswTdc7hlLKr7YRvzY1YRzE=;
-        b=qBeW2BLzl6eXHGiokaKSwqwFDKES2MUlrCAWSGls+7ytMiKyWyuqhlXMM+jUBjPeck
-         FVW+zNDXWJgK9QKFrojl96PW+HU65Q3VOKQQbTsCyqWS6iCFjuXHJRWtnek9F50adTkW
-         4xpbh2VpSBie+tGQYIYzQGSY/YfVYdJnovbIh01TsuCKPXBcZz2FSrrvR4IPRqEMPpXi
-         xl5qHMCFp/XzSMIF9jXaxqAUCTBdhktRNrXnKPV5s9WFeXtmT0RnRHm7lKD7ysBdjnGe
-         xeXK59vQ8xpYK++grDXeEFVVcCojzb1E/unJ/kXFuKdAzaVJYB0lWntXQ0Vc27Wo7YT0
-         W5ow==
-X-Forwarded-Encrypted: i=1; AL+hErFAPuFdeua3KxzXqBrffmisZShBCjWs8dGj1oEQn6WEGXpbL6lEzHxAh5UKGTI1PyOqQyl4qETtVOk4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtqbOob1YQ5n2Er1mMcg0AHYfXBx+sbJOx0MQuF8m0yiR8QoEV
-	h2bZn0PsLCqitRZVlkPPTUowuFQ+BKbal7E7Fn4UUzUjBoF2E3MB+5AG
-X-Gm-Gg: AZFdTZd+ozLns1XnPkm32r7Xu/O3GT6QaMc03JGxBcx8HXepjbgXk+gSePPyQv7GZV3
-	6pXqRo7Yk9Xvk2QqHqVkYzxvPam65k41TE1YyRFB6vkE7Et2cVAZo5IfcX0mPUTXnjC/Aa5NCjH
-	9XuGvEeBHST7wTYhsFkC+sTmLhECsXm32cg3OIqK0aWC3Vrvub1W6ZkdhW5YBbB3MkkfeckVoAe
-	De2383Y/W5ZvDzI+h043/np4NwdhFs0jhPDl+m/aIeZo81akHqFbEt7xCTlSzkEJurAVAumsUjN
-	eW7DCgcRE7bTiH8lebsrc8DgzWg0atfy/0A+Z4pb3eJuytUXCQeAUbrj2qQNuNhZePmpLRU83Zo
-	RV3UH7m102RHQITfGJIinCzuw1qUxlI9teRj4UYY/GSw9CNXCvFKvB1Pgng73thfFFjMKtMEN4I
-	IHEhPoXjw3+YNFCQ0QxghNZLHDD97uY/HwfvEa3CB+Xf38Hctqf0R1SnpGmn9uxMNv5hPOD6y5s
-	MfoLxq8+DAhR6QFOggr1tQ3KqecY3M5he7cAEfe28VXDVH9fgCqzNwGelKOD56vbtyPMxM7AueG
-	KyUaKONSZbWu88lgkgiSz7b9GI3ygqgltuf5WyHDV2459Td6b45j9ygeIjXNv/zdJh0tmMx8wF3
-	EcVpfjF4b5e9FxH70ouQe9/o9hcULxU6DBy7ywruy6VPcupuD//WUMu5JtVm7kZ7mdZ6tiBZfWB
-	u6+JuYLVI=
-X-Received: by 2002:a05:6402:1e93:b0:6bd:304c:688f with SMTP id 4fb4d7f45d1cf-6cb3548300amr1819828a12.8.1797535797584;
-        Thu, 17 Dec 2026 11:29:57 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3276060a12.21.2026.12.17.11.29.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:29:57 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergio Paracuellos <sergio.paracuellos@gmail.com>,
-	"Chester A . Unal" <chester.a.unal@arinc9.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnV1N/cl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 287D41F000D9;
+	Thu, 17 Dec 2026 19:30:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535805;
+	bh=BxT5o49HXea+iMWWUUHF49FkRfDOArFdfTrfLf7Calc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YnV1N/clHRjTwmCaW+vl3Ntn8nQ7hhnZkai9ori1A/I68hw4XuBhLWprgi5Hxloyb
+	 ShyHfVmPH5kn5rIQF1ON3Qiw31MH05zGgnhW6/t+9U+YtEXKw73X0P+a9HIr2FzVAl
+	 VCoysrHOs3i6JdlD1iNBZBhEe5nnqzYkouk61L+2+0asnVQypnhgYp8B8D7fO3CXJG
+	 2izxOxI+/474EQpfcTgluRXqINYiDzE7AD6UBDOsx1RfOjO3trdxYrTSfzn/1sxSaA
+	 vAL4hQq4m/XBTbKFsRpNI1Zr910rwoXaqPp2VbZmzvRhzn9csEdxAc7EoKS8S2rc9S
+	 oFv1k8LkoGMBg==
+Date: Thu, 17 Dec 2026 19:30:01 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-usb@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH 0/2] usb: xhci / MT7621: optimize USB 3.0 throughput and latency
-Date: Thu, 17 Dec 2026 22:30:24 +0300
-Message-ID: <20261217193026.24565-1-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
+	Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: arm: rockchip: Add YourLand CodeBook
+Message-ID: <20261217-churn-proving-54f2996beaf0@spud>
+References: <20261217165244.2284702-1-weihong.guan@gmail.com>
+ <20261217165244.2284702-3-weihong.guan@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -110,37 +61,27 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sYXkMDYtePlX/WIW"
+Content-Disposition: inline
+In-Reply-To: <20261217165244.2284702-3-weihong.guan@gmail.com>
 
-This series optimizes USB 3.0 (xHCI) throughput and latency on MediaTek
-MT7621 SoCs without changing compilation flags, disabling features, or
-altering block device max_sectors:
+--sYXkMDYtePlX/WIW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-1. Avoid two redundant uncached MMIO reads of the ERDP register in
-   xhci_update_erst_dequeue() whenever clear_ehb is true (every xHCI
-   interrupt handler exit).
-2. Set imod-interval-ns = <0> on the MT7621 xHCI DT node, eliminating
-   the 40 us hardware interrupt moderation delay per IRQ (due to MTK's
-   8x IMOD tick) that stalls synchronous USB 3.0 Mass Storage (BOT)
-   command/data/status phases.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Tested on a Xiaomi Mi Router 3G v1 (MT7621) with a 64 GB USB 3.1 flash
-drive (SuperSpeed BOT, O_DIRECT):
-  - Raw sequential read (256 MiB, bs=1M): 103.16 -> 114.41 MB/s (+10.9%)
-  - Direct file read (256 MiB, bs=1M):    111.30 -> 116.93 MB/s (+5.1%)
-  - Direct file read (64 MiB, bs=64k):     59.83 ->  98.13 MB/s (+64.0%)
-  - Direct file read (16 MiB, bs=4k):       8.76 ->  13.39 MB/s (+52.9%)
-  - Direct file write (256 MiB, bs=1M):    58.61 ->  77.16 MB/s (+31.6%, 1st run)
-  - Direct file write (64 MiB, bs=64k):    12.20 ->  19.65 MB/s (+61.1%, 1st run)
+--sYXkMDYtePlX/WIW
+Content-Type: application/pgp-signature; name=signature.asc
 
-Herman Semenoff (2):
-  usb: xhci: avoid unnecessary ERDP register read when clearing EHB
-  MIPS: dts: ralink: mt7621: set xHCI imod-interval-ns to 0
+-----BEGIN PGP SIGNATURE-----
 
- arch/mips/boot/dts/ralink/mt7621.dtsi | 2 ++
- drivers/usb/host/xhci-ring.c          | 8 +++++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayQ4OQAKCRB4tDGHoIJi
+0vN1AP94vBzlHj9yyecgJe0OlHsQOICCEeunyCbpbMHvw9StVAD/bsSe6KRF7wF6
+XDOQx7kkq36yhZxtGPCxkjoaWmxCYAk=
+=KEmZ
+-----END PGP SIGNATURE-----
 
--- 
-2.55.0
-
+--sYXkMDYtePlX/WIW--
