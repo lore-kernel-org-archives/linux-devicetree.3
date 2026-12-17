@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517583;
-	b=qNYN+JcdM5KmVlo6lY1i7yDsOzB7RcLaOk83O8xXNVAAslU1cr3vTMd7wjyHd0q/E7T7
-	 M0CjkMGfoEktliG+U4ndAiLmBIdOCT61hhmAU8yMr2QudEkaouBO2bH22H19KVztYyoCb
-	 rNlhhR8FBeKXZchgKVU0n0bnnsCTQFA5uIy7xCfZ88P0HaOl1463RsDU6bF+7bSlNd7tT
-	 2N1M6R0zGDR2w0FBM1SVQBu4ebuEp9Etlw5ArVqXqtVvztMo9+szyo8+X4llKCsIYhYjJ
-	 YO4XENVLaIh8huLJvJzxuifC3bmlpNpGiM7Uzfdgejb8brgtMGQjhgYBXR9lem5j2KQ==
+	t=1797517804;
+	b=n4t4u5WLRgiAdprZINtTNlG4B2gVUqh4FpeyOWrWxeWZrsi+aqm5Sai/0chmJQILnx9b
+	 L2Ezl1KB58dZBPGKCdHA9+XSNEx9Dnoyq7swT1YlajOfkgecc/WBLNDQm8Y/KuiJuvpUK
+	 AOICM6Rhu5AQjPdMOvdBh85iaOgMmw24LbCcPlBbODdwvYnNiq56t/YIjt0K7NJwOH8iZ
+	 eCl3c+PWOoV1LJFv+RlRslXf4957ahiK7pyNW0B44kyMQcbG3I5IBx8Xlf8EHTWFmx3JP
+	 YbowUf8IqLdGX4Gns0c5jdTTGMbcUjTwJvYJYb4ZEkY+SpT0MuzcMtjiQzhOBVTHIjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517804;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
-	b=nhFanwM9dwHYj1FTgU4g2DWeTq0j1dMo85JS0XuU0zOmteRI1az0owN3yhCPpbIedWIk
-	 ZtP3xmgR6lqsPf1n2uoN973/nsH6sMqxpbXrvqi29bFOhj6+AUOV9hbtIJegGePJWpn8T
-	 1dnW7NPRQ/MK1/f+ASYjwapXEE32acR3vWH+paJ+618KSfaFHl6AAPhPQa04ZyVGKnbSM
-	 wSEB5DrosVp6keUThfriYVYLsQrLIBZOv2o+68yHT39dJP8jkYM3cCM5aRhDAC3txdmhg
-	 q5CUXOz17ulsyGVZA8BdPAJdh/ZSOL4Ece3VVk6tCfXkKzLgCfM5yu69vJQ2au2rdUQ==
+	bh=4q89LPfRCEZKuvjgiNicSKC2pe1M3sw1iX6Ezx8n37A=;
+	b=i47ntp4yW0u8jTaXOpnarbcjXWtL3Y3YiWG1kfHIWewC3rZyuZfHlrlBOzovCbtdemCp
+	 oE8Erw10tuk3btn81H/ki3RekvBHNcK0K5zfImZquQcf/nzPLBu1ptOHEm7UKSnlskYKP
+	 60fsC1JsT3h7rjz0d+uLWVuAtgb7E2h8XIDCNKTjvYn97IXXXzldcT1yS6K/n5ATgvV4f
+	 /x1RNfxjlx6J8Uw71kanPjO2+6rVv/aLobbm4l1jMXy5f6qZC3JzqRp9REHLytmyOIsq5
+	 qw2d8wQ/7Bc1cjhmAXfMnkI6kWOX7yZZcKSWADNZYkYIHHtMiVcQTZHWwIheN1izr7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BP/hJJgR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDGVLxv7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CB1606A329;
-	Thu, 17 Dec 2026 14:26:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C29606A32D;
+	Thu, 17 Dec 2026 14:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP/hJJgR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B981F01564;
-	Thu, 17 Dec 2026 14:26:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RDGVLxv7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887231F01567;
+	Thu, 17 Dec 2026 14:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517583;
-	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
+	s=k20260515; t=1797517803;
+	bh=4q89LPfRCEZKuvjgiNicSKC2pe1M3sw1iX6Ezx8n37A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BP/hJJgRAmMnzdlsn2n+fmQaUsXcDEBUJzHIYlwSjq7rDQ5a5CHETfJQvH6DaTyB/
-	 Y0h0r0IBkb9IQPiqnQnterG2j8dF63fWrs7CCAWI8i1Ezw62GNK90C8r2edDCcOPde
-	 mxLqiXd6d6aU8JdEbJVvndWWnBXRYQFOjjj9euxtdcM15fAWSRSjhP0Qa4b3/v5tnz
-	 yLPVNzG1zHyjG/jeQcqPxGD8/CW0B1GRiaogYid5bMLAqafbcOfrWTWtwJyroocQLv
-	 axTUvQxVgA4G7XxvDs3VildQzAoHJwoRpAdde7uEPJa45nq+AMyotjAak4t+y66hzz
-	 YiZofw4O4e1/Q==
-Date: Thu, 17 Dec 2026 08:26:21 -0600
+	b=RDGVLxv7COjV7z8t4gI5e6+6zflZyuOQlML0gWTgGtlU6aYCHx2tDb2iRZUG8bWft
+	 43xJtPKrr+I25DqwSgKM/rDLGoxUoL9NSgXB1vtT8OObBb6u+UfAp9acVxeu3rJ6nW
+	 MKbJiR+pxSA5vvyz/kK21JVnFNaJAp4rKL5rxHsSrdnx79YKgsLFqqJxkRqXXuuoYn
+	 kJZbDsOW2cz/irGiOGyh0CzXHRRMO08i/xa7xV+iBZoYJMkKqEkTAA0dmphSMIKT24
+	 RHkRpMCtuT64A9YZ2IycrcvM2o+osZN0tO3cZpE/BpyMdyIBaKuyvTbgcDs/SEzzPO
+	 T+uedY7hEFDrA==
+Date: Thu, 17 Dec 2026 08:30:02 -0600
 From: Rob Herring <robh@kernel.org>
-To: Suraj Gupta <suraj.gupta2@amd.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, git@amd.com
-Subject: Re: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add
- Xilinx XXV 10G/25G Ethernet
-Message-ID: <20261217142621.GA4026176-robh@kernel.org>
-References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
- <20261217072114.3620317-3-suraj.gupta2@amd.com>
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
+ audio clock controllers
+Message-ID: <20261217143002.GA4152499-robh@kernel.org>
+References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
+ <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,197 +66,211 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217072114.3620317-3-suraj.gupta2@amd.com>
+In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-1-1007373cf031@linaro.org>
 
-On Thu, Dec 17, 2026 at 12:51:11PM +0530, Suraj Gupta wrote:
-> The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
-> PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
-> external AXI DMA or MCDMA controller referenced through dmas/dma-names.
+On Thu, Dec 17, 2026 at 11:02:36AM +0100, Neil Armstrong wrote:
+> The SM8650 LPASS HM, core, audio and AON clock controllers need to be
+> described to drive audio from Linux without the ADSP firmware.
 > 
-> Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
-> 25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
-> clock for the GT reference, for boards where Linux manages it.
+> Document these clock controllers and add their clock & power domain ids.
 > 
-> The statistics counters are an optional build option of the IP and,
-> unlike the 1G MAC, no register reports whether they are present, so add
-> "xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
-> needs to bound the MTU.
-> 
-> The subsystem has no MDIO bus and its PCS is in-core, so disallow
-> phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
-> and constrain managed to in-band-status.
-> 
-> Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
->  .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 149 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+>  .../bindings/clock/qcom,sm8650-lpasscorecc.yaml    | 174 +++++++++++++++++++++
+>  .../dt-bindings/clock/qcom,lpassaudiocc-sm8650.h   |  47 ++++++
+>  .../dt-bindings/clock/qcom,lpasscorecc-sm8650.h    |  30 ++++
+>  3 files changed, 251 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
 > new file mode 100644
-> index 000000000000..0f969f480f63
+> index 000000000000..deb51ba4c7e8
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-> @@ -0,0 +1,148 @@
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8650-lpasscorecc.yaml
+> @@ -0,0 +1,174 @@
 > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 > +%YAML 1.2
 > +---
-> +$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
+> +$id: http://devicetree.org/schemas/clock/qcom,sm8650-lpasscorecc.yaml#
 > +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +title: Xilinx XXV 10G/25G Ethernet Subsystem
+> +title: Qualcomm LPASS Core & Audio Clock Controllers on SM8650
 > +
 > +maintainers:
-> +  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> +  - Suraj Gupta <suraj.gupta2@amd.com>
+> +  - Neil Armstrong <neil.armstrong@linaro.org>
 > +
-> +description:
-> +  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
-> +  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
-> +  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
-> +  Ethernet Consortium specification. Because the PCS/PMA is integrated into
-> +  the IP, the subsystem has no MDIO bus master and is not managed through an
-> +  external MDIO PHY; link state is read from the MAC's own status registers.
-> +  As there is no PHY to manage, the link is always managed in-band.
-> +  Any SFP module management (e.g. I2C) is handled by separate IP outside this
-> +  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
-> +  controller referenced through the "dmas" property.
+> +description: |
+> +  Qualcomm LPASS HM, core, audio and AON clock controllers provide the clocks
+> +  and power domains of the Low Power Audio SubSystem (LPASS) on SM8650, used
+> +  when LPASS is driven by Linux instead of the ADSP firmware.
+> +
+> +  See also:
+> +    include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h
+> +    include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
 > +
 > +properties:
 > +  compatible:
-> +    const: xlnx,xxv-ethernet-1.0
-
-Where does 1.0 come from?
-
-Maybe I asked, but I'll keep asking if this patch doesn't answer the 
-question.
-
+> +    enum:
+> +      - qcom,sm8650-lpassaoncc
+> +      - qcom,sm8650-lpassaudiocc
+> +      - qcom,sm8650-lpasscorecc
+> +      - qcom,sm8650-lpasshm
 > +
 > +  reg:
 > +    maxItems: 1
-> +    description: MAC control and status register space.
 > +
 > +  clocks:
-> +    minItems: 3
-> +    items:
-> +      - description: RX AXI4-Stream clock.
-> +      - description: GT helper (dclk) stable clock.
-> +      - description: AXI4-Lite register clock.
-> +      - description: GT transceiver reference clock (refclk).
+> +    minItems: 1
+> +    maxItems: 3
 > +
 > +  clock-names:
-> +    minItems: 3
+> +    minItems: 1
 > +    items:
-> +      - const: rx_core
-> +      - const: drp
-> +      - const: s_axi
-> +      - const: ref
+> +      - const: bi_tcxo
+> +      - const: iface
+> +      - const: tx_mclk
 > +
-> +  phy-mode:
-> +    enum:
-> +      - 10gbase-r
-> +      - 25gbase-r
+> +  power-domains:
+> +    maxItems: 1
 > +
-> +  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
-> +  # an external PHY nor an external PCS can be attached. phy and phy-device
-> +  # are the deprecated spellings of phy-handle. The link state always comes
-> +  # from the in-core PCS, so a fixed link cannot be described either.
-> +  phy-handle: false
-> +  phy: false
-> +  phy-device: false
-> +  pcs-handle: false
-> +  fixed-link: false
+> +  required-opps:
+> +    maxItems: 1
 > +
-> +  managed:
-> +    const: in-band-status
+> +  '#clock-cells':
+> +    const: 1
 > +
-> +  xlnx,rxmem:
-> +    description:
-> +      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
-> +      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
-> +      device can accept.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +
-> +  xlnx,has-statistics-counters:
-> +    description:
-> +      The statistics counters are an optional part of the IP, selected by the
-> +      "Include Statistics Counters" build option, and the subsystem does not
-> +      advertise whether they were included. Present when the design was built
-> +      with them, in which case the driver reports the MAC counters through
-> +      ethtool and ndo_get_stats64.
-> +    type: boolean
-
-vendor properties go after common properties.
-
-> +
-> +  dmas:
-> +    minItems: 2
-> +    maxItems: 32
-> +    description:
-> +      TX and RX DMA channel phandles, one per entry in "dma-names".
-> +
-> +  dma-names:
-> +    minItems: 2
-> +    maxItems: 32
-> +    items:
-> +      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
-> +    allOf:
-> +      - contains:
-> +          const: tx_chan0
-> +      - contains:
-> +          const: rx_chan0
-> +    description:
-> +      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
-> +      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
-> +      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
-> +      is one name per entry in "dmas", in the same order.
+> +  '#power-domain-cells':
+> +    const: 1
 > +
 > +required:
 > +  - compatible
 > +  - reg
 > +  - clocks
 > +  - clock-names
-> +  - phy-mode
-> +  - xlnx,rxmem
-> +  - dmas
-> +  - dma-names
+> +  - power-domains
 > +
 > +allOf:
-> +  - $ref: /schemas/net/ethernet-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpasshm
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names:
+> +          maxItems: 1
+> +        '#clock-cells': false
+> +      required:
+> +        - '#power-domain-cells'
 > +
-> +unevaluatedProperties: false
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpasscorecc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 1
+> +        clock-names:
+> +          maxItems: 1
+> +        required-opps: false
+> +        '#power-domain-cells': false
+> +      required:
+> +        - '#clock-cells'
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpassaoncc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 2
+> +          maxItems: 2
+> +        clock-names:
+> +          minItems: 2
+> +          maxItems: 2
+> +        required-opps: false
+> +      required:
+> +        - '#clock-cells'
+> +        - '#power-domain-cells'
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,sm8650-lpassaudiocc
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 3
+> +        clock-names:
+> +          minItems: 3
+> +        required-opps: false
+> +        '#power-domain-cells': false
+> +      required:
+> +        - '#clock-cells'
+> +
+> +additionalProperties: false
 > +
 > +examples:
-> +  # Single AXI DMA channel pair
 > +  - |
-> +    ethernet@80000000 {
-> +        compatible = "xlnx,xxv-ethernet-1.0";
-> +        reg = <0x80000000 0x10000>;
-> +        clock-names = "rx_core", "drp", "s_axi";
-> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-> +        dma-names = "tx_chan0", "rx_chan0";
-> +        dmas = <&axi_dma 0>, <&axi_dma 1>;
-> +        phy-mode = "25gbase-r";
-> +        managed = "in-band-status";
-> +        xlnx,rxmem = <0x8000>;
-> +        xlnx,has-statistics-counters;
+> +    #include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
+> +    #include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
+> +    #include <dt-bindings/power/qcom,rpmhpd.h>
+> +
+> +    clock-controller@6bc0000 {
+> +        compatible = "qcom,sm8650-lpassaudiocc";
+> +        reg = <0x06bc0000 0x38000>;
+> +        clocks = <&bi_tcxo_div2>, <&lpass_aon LPASS_AON_CC_MAIN_RCG_CLK_SRC>,
+> +                 <&lpass_aon LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC>;
+> +        clock-names = "bi_tcxo", "iface", "tx_mclk";
+> +        power-domains = <&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
+> +        #clock-cells = <1>;
 > +    };
-> +  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
-> +  - |
-> +    ethernet@80010000 {
-> +        compatible = "xlnx,xxv-ethernet-1.0";
-> +        reg = <0x80010000 0x10000>;
-> +        clock-names = "rx_core", "drp", "s_axi";
-> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-> +        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
-> +        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
-> +               <&axi_mcdma 16>, <&axi_mcdma 17>;
-> +        phy-mode = "10gbase-r";
-> +        managed = "in-band-status";
-> +        xlnx,rxmem = <0x8000>;
+> +
+> +    lpass_aon: clock-controller@6e00000 {
+> +        compatible = "qcom,sm8650-lpassaoncc";
+> +        reg = <0x06e00000 0x30000>;
+> +        clocks = <&bi_tcxo_div2>, <&lpass_core LPASS_CORE_CC_CORE_CLK>;
+> +        clock-names = "bi_tcxo", "iface";
+> +        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
+> +        #clock-cells = <1>;
+> +        #power-domain-cells = <1>;
 > +    };
+> +
+> +    lpass_core: clock-controller@7b00000 {
+> +        compatible = "qcom,sm8650-lpasscorecc";
+> +        reg = <0x07b00000 0x58000>;
+> +        clocks = <&bi_tcxo_div2>;
+> +        clock-names = "bi_tcxo";
+> +        power-domains = <&lpass_hm LPASS_CORE_HM_GDSC>;
+> +        #clock-cells = <1>;
+> +    };
+> +
+> +    lpass_hm: clock-controller@7e00000 {
+> +        compatible = "qcom,sm8650-lpasshm";
+> +        reg = <0x07e00000 0xc000>;
+> +        clocks = <&bi_tcxo_div2>;
+> +        clock-names = "bi_tcxo";
+> +        power-domains = <&rpmhpd RPMHPD_LCX>;
+> +        required-opps = <&rpmhpd_opp_nom>;
+> +        #power-domain-cells = <1>;
+> +    };
+> +...
+> diff --git a/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+> new file mode 100644
+> index 000000000000..1e37ea2cbef9
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h
+> @@ -0,0 +1,47 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +/*
+> + * Copyright (c) 2021, The Linux Foundation. All rights reserved.
 
-One example is enough.
+Is that correct? This chip existed in 2021?
 
 Rob
