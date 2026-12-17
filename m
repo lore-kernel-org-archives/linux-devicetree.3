@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500805;
-	b=1Xu2Uv02iIfSivp9Ce3EkGcKM1Ba8r4l157T9THOVkp45rzt7zpm2UYez/KcSocGymJQ
-	 yqTZ3+JiCkNe3DgGzTw2HmI/8OTxgpUsKWPi6tfKXADjtAjjcffuIcXJioNBwXcdsFkfa
-	 bQm55+o/HTkBGNS2GxGAkLWcR6j2pd6Irbxp99n6mLAbyqdCBO2CkRBGRRMLmiHN7SgOa
-	 DPC4RdROgsarnGTnfKmQD6O9zoNTnaxBM3+YmtuaPLCRQIEHPUdc1lSTLogrNyNRrjvgL
-	 IeByxc7Zb374PIm+4wykbZSWykk9j7y9yVPciWcya2cp1p32WKFJvKeQdITr9outoDg==
+	t=1797500941;
+	b=lRrvIPPlgDFafQneM9vZAtf5nfMwI/0hqD3z3saSggbWY/zoIRfu52sWU5na4CA0UVND
+	 8rpeAFQU8jWvAmbfEKEe2/c1Jdl2qvCN27JpTWPd3yWJpKC3KqAHfS7mczwW6bo3O4c1M
+	 h4nic9BnumNjMqA2/Y1kvT0EuQOx/pDUc5Uf0gGxV2hVClx6w5Esj/eFpOJntVa3bg6fh
+	 XTrVsYEfMggRhaUXegJvu/LkNxz3xJhNQGn/o1j3Daq8u+yxEuyjgu2uYp+VW4CsGK15d
+	 JABszfhivwzQYRA4FQiKvChAZXQIZtGC1jRBYeDDTvoARolpZVN9lwT09Emyz46OIvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500805;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vSW+qkmiKz2tnkLRjwgT0I6J5xrDBQCnpKpScTgeMek=;
-	b=YxmuDVTGbllgfhv/5RJR9YQiU6+3JYt9D3f8Am9qbIuqyWEIwqznMi7XiSP8OwBjnzek
-	 YFUFbrOPUHa8Xb3zNTnX4fDI55HEwxVZ5gjUF0G+tVjhg83mEqUgzTleJrvE9gCU68+eP
-	 60JTrilF2bNqk8KNSVtUFpFYu8tFzZ5+JuA1OF+RH/imQnnwbvzXGhf9ar8HcZU+RNayu
-	 0vu+SWv60Afvto/SuQmUZeu18SRJQtmMObWP0AE0fXtXrSsBBZI3EqMDbNjXZzhfr6tX0
-	 qRJDRbbc3+oD1sAM9WF/Via+O8x7uHYWa07dkx1sj9NXXEqEiYuWrZMF/F/gbDlkMpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Sq7pFeFoOO32QAi2ycDxJVkTDP+6z69Jdijp7yC7FQ0=;
+	b=a2fSPHzGCHnheZKMBTAODt5wUaJW0G7AlyYodIqllmJhvBWEo0QH0cZTE9/VYgAsjIGu
+	 50KfUEzWt9tlZx1ihSblTBdLtrYVXXkmuxszspgIT5LX0WiKyCgqt/ZpPk8J7dws1ItBK
+	 FDZc2mFUOBt4WFt04H74RBq/3r9rM4UqrYPZSuU9nw5JbxXNUxRZrNMWLerTix2ydRCpF
+	 s3x9dOfGLBQ77OMM8C/wwlezSJVojWsc8ZWwsZ8CGeWfKoItNoMLeU0CDliVmMmHtSil0
+	 gu6kKiClQ1d4+Xt2iOh2u0pp6dZOM9Ld5sdTdCPGNQzKFz01We3qEETqDh6aMr29UDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlO0eEeR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nTo0ECcd;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67FE606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31BC606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:49:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D31BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlO0eEeR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF24B1F01566
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:46:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500804;
-	bh=vSW+qkmiKz2tnkLRjwgT0I6J5xrDBQCnpKpScTgeMek=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mlO0eEeRrpnlnMcCVswLtJJwjZYH6tHmqH+E17W1ULDvRx/EuwL16QCI6sp7GCs5g
-	 0TX420G8RaPscxGd42AyrvMnCA0OPy9Sv1SMwMMK1oFCS/VLIaGpXHmAHNrIBLvhtk
-	 fjCTPqX9jjprVcysxEi137FiLSQ+1QuVuDCeMaF7/MMoYSAXmoSQD9mNtMoDRGY/cv
-	 fUSlbjJ3rIy07jLTbfE7ojsXipi5aOHXvObGJf81ZKDdF3nOlpOwxtPM1z5XxC1kX2
-	 DG2AIBvBmPWtkxenKLWxlKBzyI7xrfqL4w75T6gMg5MgwrnzCYOksx7uRdGSgIj7CV
-	 wVx0D4aH5C7Fw==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso5311961fa.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:46:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0rS10MDy+uUThoJJ+2D6odXJ5kHp24tiNfY0J3Ccc3X7giUyeapA3AKAwXWJVioSdCA9c5/1e71KG@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCMZeHDRvvlTu8UC35CVkHC1f1RXkvhS5LMot6K2sANHB1/Soz
-	N5AsH5EconVTeF/cBz17kfcEGA7+M3PumtedgZcL49sx9ng5yf5zm4pdCEpTZCEMBpraXNNcP+X
-	d6hc7Zmwz6XEvcQGOFArmmryGOLd7hOY=
-X-Received: by 2002:a05:6512:8001:10b0:5c4:fead:5f31 with SMTP id
- 2adb3069b0e04-5c55ac84d96mr254957e87.28.1797500803331; Thu, 17 Dec 2026
- 01:46:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nTo0ECcd
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so3594045e9.2
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:49:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797500939; x=1798105739; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sq7pFeFoOO32QAi2ycDxJVkTDP+6z69Jdijp7yC7FQ0=;
+        b=nTo0ECcddmjn58kncxEfwcTiSLGgtMtU9Fl68h2Dlcv3zj/rTfW1qwqKEFrmWl/odH
+         GPa5SNyB+di63Apfp7kG9ZyoPRE35sVMtBlwGci/vvvUIeB8aoBIH2KwZSOAVHyo33le
+         BlCn2YJmQ/s3fRCuX/kZR/KpaHyfoXrLWc15s+6eRQ/rDUY2mHneEQ1lBC/z5Goc6dpl
+         e0w5zrOhD7jmJM20kzFR81M6r4W81kJVRWyU0g2osDIy8bwMLF7qvQY42LFfeHZfmL2+
+         Ey9y+lfuMt7E9lu1eC9q0aKIDkHobSpmlO7cKCZNcNaf8yTc57NteUustAuD6566d7ld
+         WLKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500939; x=1798105739;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sq7pFeFoOO32QAi2ycDxJVkTDP+6z69Jdijp7yC7FQ0=;
+        b=R8WGg6jxsTa+dW1EaQfoTAkHHgsO9LSe8G46ad1w2HPzYfKXFhWxEjKjzCeD67GegH
+         NN9jrdshVvQia4fN68A7RJjX9jDRfDsLjd/x2zQqtmY1HLCx0pqFeQaLjj/Z+9IMLZsj
+         0zJ5aLmDjwbpgCI+i+OALzrK9s74/Cf7+YuAblsTBWLwYcZvlz4F3ZhFt3KnmOI6Y5by
+         Po72ZkDbVtW1+o/A/UU1pZC3lkLMvMKp4ZErgYuS1CdQmfP8smpbDUTADM50a7AoWCTL
+         QmR+OA+TDTTt9seFzxp3MJZcXT4Sd6ibLFUALm3MNIvq5JrjoUDuVNIp1qUGohVuQT5I
+         8Wuw==
+X-Forwarded-Encrypted: i=1; AL+hErGuKYyxhuqgjCcN+7zAu/yL/TtbASKtnQ8MT0ieSYYW+un6YoKZvlDfLfAmfhCejROFJe45hpVckGZJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvgbtttcFyz46T6BvEPvPK+8qkZssMrJQRHnJLlJpwIZUWDO0Q
+	XrqXkVu7GaazTh9P0zNg31FNHFprgCftU3BDJ2N1ONth2eJFUiJbXoFXLmeZg9f63OI=
+X-Gm-Gg: AZFdTZd6UBE28P4ZLHwKpe+oLD2hnsFtI94GAICfSTvdYJHadMbcmCKP97kn4Tt+ewL
+	++BOiBsNjJA381/cxc7Ntxa2gUIbkqIluDPAsJ8/5vQmh9/NN+9JOYp+npRDFESwjxeOpCCk5al
+	BBlUOkNFE/2gCQQF64nLguRpLGOJpz0z1NRvi5xbSlS0dXlPaX9yhiqVsgcoe3LsdMNi/1LDwPZ
+	mFIMq8lVy6bkS4995UjNSG61j0RXw98TLYTSwar5oUcybZBVYItxBJ3kwaC7eFsPN2rcS4rPERS
+	sTMN175WdvKtzoQY4J5KxnbEhZogmJRrZXEXzX3qecvxp3CwZLECc84y49V4Ui1mRoh71gfYpLf
+	DquOhCnKLVe93YnarXMi4lDozaIEHZrCQ3mTYcbqAQ5yxO3cioxvJXBrwlsTXon96EfUlZOCo8I
+	90Nv9kX6yLbtp15p0rGcBcHsNelzJq9HHqsnMp4Gd1R8MQ1I7dZXk5C29PqnRgGYpku18GE9G8X
+	syReCgEUZBaVB/fb2gIaiJ5itkz48aE2QdzPwwQTqsOBS+9AqxdX+84OuyDXzfSSklsi+cUr16T
+	U035sOFIhO0N+x1+y3cPQ1Pv1SCsQDXmDcDGsTRIJCf4ksnKZigzTRjqz6AS6bnpUIzEDAr/tGB
+	5/nlSv99IeeQ95Dn9ZfeaKKCsSWfyNQ==
+X-Received: by 2002:a05:600c:5247:b0:4bc:ae4:81f3 with SMTP id 5b1f17b1804b1-4bd9e0ec4bamr22286395e9.32.1797500939082;
+        Thu, 17 Dec 2026 01:48:59 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790912sm230480085e9.7.2026.12.17.01.48.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:48:58 -0800 (PST)
+Message-ID: <74a44ee4-428e-4316-88a9-78d3b3d3890e@linaro.org>
+Date: Thu, 17 Dec 2026 10:48:58 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,52 +93,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213174812.54542-1-adilov@disroot.org> <20261213174812.54542-3-adilov@disroot.org>
- <CAD++jLnOAKZ4mk+RDXfDjDbZNvhVeOufY53vt48adRA7Q779DA@mail.gmail.com> <db2a003998b317a5cf13a330cd13899f@disroot.org>
-In-Reply-To: <db2a003998b317a5cf13a330cd13899f@disroot.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 17 Dec 2026 10:46:31 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0ce9NRVY1DnaA4BhsoKZJSV_xNUsBFQiMKjJiQJE8Lg@mail.gmail.com>
-X-Gm-Features: Aa3M54o3MZj8IO0aGxr6XxZvjXhEs3_TxE4TQr4nIW9Db-fyQ_44qroDUqd7668
-Message-ID: <CAD++jLm0ce9NRVY1DnaA4BhsoKZJSV_xNUsBFQiMKjJiQJE8Lg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 2/6] net: dsa: realtek: add new mmio
- interface for drivers
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Luiz Angelo Daros de Luca <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 05/15] ASoC: qcom: sc8280xp: fix the lpass-cpu links
+ handling
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
+ <20261217-topic-sm8650-lpass-cpu-fixes-v2-5-e7923adc2ccc@linaro.org>
+ <sashiko-outbox-274895@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-274895@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 3:36=E2=80=AFPM Rustam Adilov <adilov@disroot.org> =
-wrote:
+On 12/17/26 10:33, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] ASoC: qcom: common: omit qcom,lpass-cpu-apq8016 in lpass-cpu
+>    match table
+> - [Low] ASoC: qcom: duplicate lpass-cpu detection with hardcoded DT
+>    compatible table
+> --
+> 
+> commit 441042a11fcdcc681d89fbdf7ce1f567dad6924c
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
+> 
+> ASoC: qcom: sc8280xp: fix the lpass-cpu links handling
+> 
+> This commit adds qcom_snd_is_lpass_cpu_dai_link() to match the CPU DAI
+> node compatible against known lpass-cpu compatibles, and uses it in
+> sc8280xp_add_be_ops() to attach the lpass-cpu callbacks before the DSP
+> backend condition.
+> 
+>> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
+>> index aafe12981cced..5d1cfb195dd0a 100644
+>> --- a/sound/soc/qcom/common.c
+>> +++ b/sound/soc/qcom/common.c
+> 
+> [ ... ]
+> 
+>> @@ -366,6 +367,26 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
+>>   }
+>>   EXPORT_SYMBOL_GPL(qcom_snd_parse_of);
+>>   
+>> +/*
+>> + * Match the lpass-cpu cpu dai node compatible instead of looking up the
+>> + * lpass-cpu component, which can be unregistered at any time, to keep
+>> + * the result stable for the card lifetime.
+>> + */
+>> +static const struct of_device_id qcom_snd_lpass_cpu_of_match[] __maybe_unused = {
+>> +	{ .compatible = "qcom,lpass-cpu" },
+>> +	{ .compatible = "qcom,apq8016-lpass-cpu" },
+>> +	{ .compatible = "qcom,sc7180-lpass-cpu" },
+>> +	{ .compatible = "qcom,sc7280-lpass-cpu" },
+>> +	{ .compatible = "qcom,sm8650-lpass-cpu" },
+>> +	{}
+>> +};
+> 
+> [Severity: Low]
+> Should qcom_snd_lpass_cpu_of_match[] also include "qcom,lpass-cpu-apq8016"?
+> 
+> lpass-apq8016.c still binds on that deprecated compatible in
+> apq8016_lpass_cpu_device_id[] and probes through
+> asoc_qcom_lpass_cpu_platform_probe().  Omitting it makes
+> qcom_snd_is_lpass_cpu_dai_link() return false on legacy APQ8016 DTBs,
+> disagreeing with qcom_snd_is_lpass_cpu_link().
 
-> >> Add a new interface driver for MMIO connected realtek switches.
-> >> That is platform driver just like realtek-smi but uses the syscon
-> >> to get its regmap.
-> >>
-> >> Signed-off-by: Rustam Adilov <adilov@disroot.org>
-> >
-> > It's really a syscon connection in Linux terms.
-> >
-> > The fact that the syscon is actually MMIO-mapped is an
-> > implementation detail so keep it out of these files.
->
-> Oh i see. I was under the assumption that since syscon is MMIO-mapped
-> under the hood, the mmio would be more correct and also kind of matching
-> with mt7530-mmio. Though really syscon is there just for convenient regma=
-p
-> initialization and we could just as well use the regmap_config rc (with
-> some modifications obviously). But i am fine with renaming.
+It's deprecated and has it's own audio card that doesn't use soundwire,
+so let's leave it alone.
 
-I'm fine with renaming all *mmio* to *regmap* as well if you prefer
-that, the point is that the abstraction is all the driver sees, regmap
-can be pretty much any kind of bus apart from MMIO.
+> 
+> [ ... ]
+> 
+>> diff --git a/sound/soc/qcom/sc8280xp.c b/sound/soc/qcom/sc8280xp.c
+>> index 2fdde4d2da37f..5287c0d57c2d8 100644
+>> --- a/sound/soc/qcom/sc8280xp.c
+>> +++ b/sound/soc/qcom/sc8280xp.c
+>> @@ -676,6 +676,18 @@ static void sc8280xp_add_be_ops(struct snd_soc_card *card)
+>>   	int i;
+>>   
+>>   	for_each_card_prelinks(card, i, link) {
+>> +		/*
+>> +		 * lpass-cpu links are plain CPU <-> codec links like the
+>> +		 * Shikra QAIF ones, but their cpu dai ids overlap with the
+>> +		 * DSP ones.
+>> +		 */
+>> +		if (qcom_snd_is_lpass_cpu_dai_link(link)) {
+>> +			link->init = sc8280xp_lpass_snd_init;
+>> +			link->exit = sc8280xp_lpass_snd_exit;
+>> +			link->ops = &sc8280xp_lpass_ops;
+>> +			continue;
+>> +		}
+> 
+> [Severity: Low]
+> Is a second exported helper with a hardcoded compatible table needed here,
+> when commit "ASoC: qcom: identify lpass-cpu links by their cpu dai
+> component" already introduced qcom_snd_is_lpass_cpu_link()?
 
-Yours,
-Linus Walleij
+qcom_snd_is_lpass_cpu_link doesn't check the compatible but a driver name
+
+> 
+> Maintaining a separate compatible list in common.c means any omitted or
+> future lpass-cpu compatible silently falls through to the DSP callbacks
+> with overlapping DAI IDs.  In sc8280xp.c, sc8280xp_lpass_ops and
+> sc8280xp_be_ops only differ in .hw_params, and ASoC only invokes
+> be_hw_params_fixup for DPCM backends (link->no_pcm == 1).
+> 
+> Could sc8280xp_snd_init(), sc8280xp_snd_exit(), and
+> sc8280xp_snd_hw_params() dispatch via qcom_snd_is_lpass_cpu_link(rtd)
+> instead, avoiding the compatible table and the new exported symbol?
+> 
+
+No at the probe time the driver name may not be available, as reported on v1
