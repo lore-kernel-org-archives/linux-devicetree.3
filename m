@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519647;
-	b=ky74Muig/GAOZ3jxrKfYC3Imqc3ytkrc38UFFdSJFf//sFZqOjtTEEt5GtizxnmWwTSS
-	 95JjHGc9ZATk/kZp39ZnLtKlXMIgrwfMaNuUDxrUUaTmBRm42QPN/qlN9PI5o6qg65t7F
-	 G3jH+SDNO15/dA4sBmh5NUzKIpq7chbVdkNtfuYSxnszGAQCANMuuFSWWc6e7/EK3Cchj
-	 ovfi6jvgQcAGnDLzv9u06uovAXYuGGsYgsW8qglXMQSkunX3u2BERuqEt4AOvjgLDPnBC
-	 /C4a9l3lrzjx5O1GAz8CbOaTwOAw4AaZNPaT1r+g2f9oPq5kGuRDGaofrYkIAqTlaDw==
+	t=1797519777;
+	b=zPvUNjdOBrTV+4EFyWa/ZrrVMjc/VCRqIlSht9uZxNxhDGKB/8mDe/Azry4JZGvl0zWS
+	 5m/auCUo5R6UOF/zvsD7rRqJo7pwIR0hzWRArFuK6Jq3Pj86iJvufXCfS+yNVFV85QHel
+	 mJ812CRp4BLkmDRF0KVyKLaBr4OS3bNHscHtgAqqTCx9FsjqD5W+pzhzjC1aaQXKaglIP
+	 GewSS1Il/KoEKwKss4d5UFx6YY8fbqYPqyWoRgn8fsu56OCegwRLZ3Q4ZZyScJyEg1GBQ
+	 OXiMq6E0fWsuUfVthmgZoXosIr+Kh1YX+kZE7bcVuEiy6c6vJRT9nnwR8W7KpOVufJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519647;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:Message-ID:
-	 References:X-Pmail-ID:From:To:Cc:Subject:Content-Transfer-Encoding:
-	 Date:MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=eoK4duXVacP23HPyLKsPi70WInQYpj4OykGhfVv6Tt4=;
-	b=QfwpQ+FS5ZXjV7GjrrHQ9uBPClIJGoZaTAYghBhHeBiQjvs6ig3mMJSyXuzEi4kiY2KW
-	 0RDaUPJHyippuBkuXYo+EEc7N1nkChfakgrHl0IAGE30+cUiunK55IFUUE2Nscos2s7Ck
-	 f/edgrUQpHtmvEHTPSVWSKOafSqLDr4VyI6j2Qg0cWKkLZxw+EfLg46xwbXoBTQkLC7mv
-	 uh36x0xc8vQnSW53GcnH5VTM1JF36s3QHP1dqUPymdy4NFCc2ug8raDm/BeTAZT492Hk7
-	 cyjgLEGnbdbH3FWMfA6dnXZEIClniqtz9g4TL8yP0h9kFdJmwWefEI/SAdoxLEzO4Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519777;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
+	b=WhSC+dlKhKsN7QnhsvB+VH/tBnbwKHhuXsrf11l9Wqr6MgJPGjKJ19Y+7gby9flurdzl
+	 HinfiAW/Q+/P9Ok45qnPNl+Fs3EMu6ob2SKeT6bwQJUaz6R7rWnDqVy6la+Z3kmWzMukq
+	 JIDQwsTBCNPHmOEMWZhnK/3PSrW/fKnVWeLyD/crc0JhCrlRoxNIuvxM2TJ1E8G0DrUtj
+	 iRIDqXxU8uJMzN/wyTK1y1+qP6azX62yy+qGgdAsipXlezWlFcw3MFzsVKPqF4aTrfbim
+	 45NmP7QrQ71g2cRO9reAHqwLyrt6epEkINImBoHLTn4aQy+jHfGsBEL9WSrkhNfFLxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=brar.si;
-	spf=pass smtp.mailfrom=rsend.brar.si;
-	dkim=pass header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=lWLN2S5l;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=tNslpO8u;
-	arc=none smtp.remote-ip=23.251.234.50
-Received: from e234-50.smtp-out.ap-northeast-1.amazonses.com (e234-50.smtp-out.ap-northeast-1.amazonses.com [23.251.234.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640AD606A31D;
-	Thu, 17 Dec 2026 15:00:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640AD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=brar.si
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.brar.si
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A01C606A329
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=brar.si header.i=@brar.si header.a=rsa-sha256 header.s=resend header.b=lWLN2S5l;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=tNslpO8u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=brar.si; t=1797519646;
-	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=Kf1XZFwiPABB7bnO+6bq2m3eeU2ibMJk3raaMMylnv4=;
-	b=lWLN2S5l9kcomBY7kV72K/7CIMdPFJg+u5EPDx8bY7u9Pdu/dMNdwW+0z4PXaBki
-	LRMS4mk0CsSpVchmQ90uBPofKVgI14aabP9nHH8NFyqAUKp8xT2EZMwq46LYlZL99CB
-	hUdvwbEexz+TuQAmyg4EmuFI758VsKvPaLqjz6Io=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797519646;
-	h=In-Reply-To:Message-ID:References:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=Kf1XZFwiPABB7bnO+6bq2m3eeU2ibMJk3raaMMylnv4=;
-	b=tNslpO8uYa+byhecsr4Vuhc0iVHYCLAPicVWCFZvI6KDQppGLtW56A6J2+BgFdHx
-	XKl3doMj7TNlkYnvc5dESUAhRleVTlzDS5pBDefi3IUS9ZTltSplxlKYljdH4jD6sb0
-	OsZUN1BbPbg2C44vY8ACN9G/ytAf5X2OVlDqV39w=
-In-Reply-To: <c082bd36-0892-4644-8e88-29be67034bc7@oss.qualcomm.com>
-Message-ID: <010601a284851ca0-db3cfd26-a476-4d3a-a8df-717ff9a36d19-000000@ap-northeast-1.amazonses.com>
-References: <20261216-adreno-a620-v5-0-7c05c2aee974@brar.si>
- <20261216-adreno-a620-v5-3-7c05c2aee974@brar.si>
- <c082bd36-0892-4644-8e88-29be67034bc7@oss.qualcomm.com>
-X-Pmail-ID: <1797519645337.62eae5177b6b@brar.si>
-From: Ishu Brar <patches@brar.si>
-To: konrad.dybcio@oss.qualcomm.com
-Cc: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev, 
-	jesszhan0024@gmail.com, sean@poorly.run, 
-	marijn.suijten@somainline.org, maarten.lankhorst@linux.intel.com, 
-	mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, konradybcio@kernel.org, 
-	akhilpo@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] drm/msm/a6xx: Program the PDC sequencer on
- Adreno 620
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 17 Dec 2026 15:00:45 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVywE5cc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014D51F0156C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 15:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519777;
+	bh=RjukrjeN5h0NuPU8bzgoM4b8x1fm8P+mrKbtftgBmDE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OVywE5ccaeojjGlqS1uMb4FBNHHN+d3VhijiuxxOuyxIuL/hz3AugO3/FzcxFLIr6
+	 BOgJ/vRGcYHy4QMu1tQfCZh9KcKE33qGHu1probcw8+vTCUZxmZYVbn+OlXiUUcbnY
+	 1ZW/NHWlKSATqtX85JtWV2cFxN8o77S8B6TMSnvm+ysS2FyJu/ANCcDD3k7ha7Z9Ed
+	 RM7rcyonjWCcy0Hxvnwq0iWwJwzt+IV9GTR//4A+NS+QDsH6ZW0vD5HPxYXGOq6epp
+	 dltoMRdozn+xN0e9xiAhXWcmtHiC7C8SMpPGOgtPdB/qVZv8kIgJ7eAd7xe2Cx6k+E
+	 nb2L1j68MDN3w==
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso961227a12.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 07:02:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2aDowgm+knoz1JCV0xo/zgbYhh6ckvlBS/JfYBo6NRyhW1vH4AdyOqnQ5Hs8ITAChF2OaFzrgduEt@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7JcKdCPXOpiZK3mwXWOOps8UwHK0uMxlWBG/bxQUg7ebbIMlA
+	c67XtXFORDpOAFBH+YpwOiwuIuOwjbSzEl9R9SNF4B0DSIJwiJi4suVHWrYjzQKx0N2yE2xQUih
+	RnTfpOq6LoQI6t0oEjfoYLKzOZlLsqA==
+X-Received: by 2002:a05:6402:2710:b0:6bc:a8dc:54d9 with SMTP id
+ 4fb4d7f45d1cf-6cb345d6ad2mr1192111a12.22.1797519775598; Thu, 17 Dec 2026
+ 07:02:55 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -79,71 +59,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.5YL5VvZ+qZ0e19wo5UdMspzrKjMAjMWs/SlfuwHJq77JVCQWpVGwyETo7FaXf+sztO4bYMxF6WHssrYHSY+K7X2T1EZhOskwm44pQQStdKG0Jdj3d5ybzIXFkMTcPBXllY63oWIrFhJN26LFqLzTuHiXuqj9UCHxIuFhxi7IM0GCfceBHtKocmWdFsR9dK9X:1.ap-northeast-1.TOS0vxEE3Ar6ai29fkp2i/jb+l2iigajCGeLfF7S3sk=:AmazonSES
-X-SES-Outgoing: 2026.12.17-23.251.234.50
+References: <20261216102159.1434-1-kazuruuni@gmail.com>
+In-Reply-To: <20261216102159.1434-1-kazuruuni@gmail.com>
+From: Rob Herring <robh@kernel.org>
+Date: Thu, 17 Dec 2026 09:02:43 -0600
+X-Gmail-Original-Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+X-Gm-Features: Aa3M54qUiNoYaPa3HnDqLZs3V2C7gLPvsiDIeewj5bCLoUuaYMnuVAMsLQu30Nc
+Message-ID: <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
+Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property name
+To: Seke Kazuru <kazuruuni@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Pratyush Yadav <pratyush@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org, 
+	linux-mm@kvack.org, devicetree@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, regressions@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 17 Dec 2026 10:28:22 +0100, Konrad Dybcio wrote:
-> On 12/16/26 4:48 PM, Ishu Brar via B4 Relay wrote:
->> From: Ishu Brar <patches@brar.si>
->>=20
->> Unlike the rest of the A650 =
-family, the A620 does not get its PDC set up
->> by AOP (the downstream =
-devicetree has no pdc_in_aop for it). Without the
->> sequence, the RSC =
-never acks the second power-up ("Unable to power on
->> the GPU RSC") and the device hangs.
->>=20
->> Program the sequence from =
-the driver on A620. Like the downstream kgsl
->> driver, also program the =
-VRM command when cmd-db has a vrm.soc
->> resource. Add adreno_is_a620() for=
- the selection.
->>=20
->> Signed-off-by: Ishu Brar <patches@brar.si>
->> ---
+On Wed, Dec 16, 2026 at 4:22=E2=80=AFAM Seke Kazuru <kazuruuni@gmail.com> w=
+rote:
 >
-> The Sashiko comment claiming this write end up being inert on the
-> RPMH side is intriguing..
+> Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
+> renamed the /chosen property that carries the KHO boot memory range,
+> from "linux,kho-scratch" to "linux,kho-bootmem". The writer
+> (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
+> together, so a kernel only finds the range when the previous kernel
+> uses the same name.
 >
-> For a quick test, if you drop this commit, =
-do you observe any
-> change in behavior?
+> The property is part of the handover between two different kernels.
+> A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
+> "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
+> returns without calling kho_populate(). The new kernel then boots as
+> if from a cold boot, and the preserved state is lost without a
+> message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
+> The KHO and LUO compatible strings are equal in both kernels, so
+> nothing refuses the pair. x86 is not affected, since it passes the
+> range in setup_data.
 >
-> Konrad
+> The /chosen binding in dt-schema documents "linux,kho-scratch", and
+> no released kernel writes "linux,kho-bootmem". Restore the old name in
+> both places, with a comment so that the name is not changed again. The
+> rest of the rename stays.
+>
+> Tested on QEMU arm64 (virt) with the liveupdate selftest
+> luo_kexec_simple: with this patch the preserved session is retrieved
+> after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
+> direction retrieves it.
+>
+> The fault was found with a cross-version live update test harness
+> written for an ongoing study. The harness, this patch and its
+> changelog were prepared with an AI coding assistant (Claude Code,
+> Anthropic) and reviewed by the submitter.
 
+The incompatibility was discussed during review of the rename and it
+was a conscious decision that compatibility was not needed. Are you
+saying that was wrong and there's real users in production?
 
-Tested both on next-20261215.
-
-With this commit dropped, first GPU power-up=
- works, second one fails:
-
-  adreno_gmu 3d6a000.gmu: [drm:a6xx_gmu_resume] =
-*ERROR* Unable to power on the GPU RSC
-
-and phone hangs after it, so =
-sequence itself is needed.
-
-Sashiko comment is only about VRM command, and =
-I think it's right.
-Enable mask stays 7, so 4th command is never sent. kgsl=
- does same, it
-writes cmd3 for vrm.soc but leaves PDC_GPU_TCS1/3_CMD_ENABLE=
-_BANK at 7,
-I copied it as is. v1 of this patch had no VRM command at all =
-and GPU
-worked same.
-
-I also tried mask 0xf when vrm.soc is there (0x43400 =
-on this phone),=20
-I can see any difference, GPU power cycles and system =
-suspend/resume work
-same as with 7.
-
-Should i drop VRM command, or keep it =
-with mask fixed?
-
-Thanks,
-Ishu Brar
+Rob
