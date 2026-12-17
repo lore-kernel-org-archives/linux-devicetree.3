@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529655;
-	b=xbiq7mbq55naAPm4IK8w6cFhLwUFo20tfyjU93Vv/TcLdYTR6ktdimFcM3aTlw36uCIK
-	 cr1HVVENPH6YNPjRfFAaYBo/FvUWKG/FU/eqRhNoeJ6xTnXpX6FZ16UBD4/klEP6jwqRo
-	 J469v4NeU3+y3kKOuB2TAhdzGmT6cxf9b0+vWfNeRtTd7czwOCZioFKBzdm6w/x/5F4o7
-	 KbIcL0AgnKcToDigKOtehr6e3J8/T7eeFccRKfuLDlKaIR7Z9zQNDE9/zT0vMOX+snmIn
-	 EDw+e5VrqxSXnGurj78v5Ww5PGhgGdQPSPVAe8J+EP4MC2GKMGvP44Iz7VwP95zHCog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529655;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=;
-	b=Qp/ktnsbFg82EjZPJNdG+8j6S05uOb+G/6NAjt/oy4bCbWSp4786ntnVwQLAaGZuMimd
-	 gP9W55aimifuQhOW6rahhkKAOSkDYDVBobDL1aGQPd6B7e9Z4l8jbJ2Luz1J4qM75vOZz
-	 0LVNA5LreleCjX5nX7IMKb1xoWnqAtmF+3n+71RMLcYNoVa1eCDf/gkd8H4XakOEhIp7R
-	 eJ8VLo9K7v0q/W8fP+24J0VvEaSSCUqAflbLxwqElAbY1BryBHgqHHNfXDH2wgpW/9+VO
-	 RdmKxjq3CamkiDVr1vTPBJY7mRWOxa+IkA9ypEuPbnE+IAiRmmSpbFYFvtQ2dzsN0LA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F1nr/eHu";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797529990;
+	b=Ef2gnUDxIVnaxagBPYUOP+Br2cYS/DGpSl5XZK0MRt6LD2XxqWmazq4Wb1ZVqhIE8MnZ
+	 rYw/h+LxtaXgwSA1+Hk8afwefF64RkrPpI9IEO9r48HmWUm3APQ3X7dsL2b0gnrtLWnjt
+	 n6VKWvuvIVy7bi0jq4cqumHqL/FgRRBzlBm/9jE6/LD0aexoMkTDj5sNADdIHQrZIYpGk
+	 JVLjb4r2omJGjdvPONVDQI/PhzVXtzakMhWUQjjdRts73V5VK0Eufx6WEOKg5RhZgPNUL
+	 10NoXWCMJrxuqmXDRYzUTPELdULf0G3Vxu/P+i6fHvS1NwLtXTtLMivgzCcooWYoSzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529990;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NwYnIMpIDjJIoG/ntfwvYxIwj+15Mt8teAgYfr5szto=;
+	b=Ptqj6TFEH4G6fDJjbsx2F6z8Ez38r5Bbz+YF/ikOzfsuHcrmM5zD7s4lRLPYTNlVvL18
+	 LJYSkbLVEWgTGSd9kz1c7WIU+oIIPmdqB1WhsdQPACdI3k68AWLmw2+6p6iCBj6pM0vjW
+	 HwFw8lqGzCRj8uSjxaS6Gy/9nTmxDz1WyvhPNkiAxbGoHmhGgXOz5IGTJl/I17L3vUVYl
+	 Wpw/RttQyT4h2GGKMgwGVmzY0WCg4VqXFzoRKB4EFZfcq87BNjGAqUrUIslKINk7HSo7t
+	 wicgz+1JbyV72YsnQ9T+mytv/6Pxu7vjuSqSJshTNbWPb0tQMrjZtT6DrV2H41OZfyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTC6FDf9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58DFE606A33F;
-	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BA5606A32D;
+	Thu, 17 Dec 2026 17:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1nr/eHu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797529655;
-	b=OUFNrRWLl4Ad+AKWNIvbzhi6HJLgOXWpGBzrgBIPQLEo+TT4NHo+cCXvqJlYWfowj9BI
-	 hRRbATmjHCHffzyTy0NNpaw3ESD9+knMhaCeNgsDmJO8rjJNrA9BXdSzl1EnI28b9kIib
-	 7QAVya8HpepIhWVrOjTXQn618tGbPj9BQZ+W4BkucuTHI5CHWgt4ybxIeLDjEtYb9VlYa
-	 iwSuzVknuqy1lPsGbr1BLhVqQ6VXlv2z41nQTGS5StJdg8qZ553Y0aJ4juZuwV9tw5oEd
-	 qIGeQqpNJPhBQgv7UMR6JGZe8SJHzF/Rfq4TatTpyQlNcj1hhLuauIqlYay1punkD3Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797529655;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=;
-	b=lJQmIGfJx5LW0Kje3nyd03kxWZkyMj327KPv9WHQhFxjw11+C68svcumA13vkNghhgk1
-	 sMb0ScecP+HAXoqFZ3OD0zwuuKkcs423P4tW4tXe2Bv2xaoJnECG1szhGvhEFmCJNedZ3
-	 NbQNjQYQRgOQe83NGMn+/HQebbHuRgD6aE0HLYlRg94Nj6XlCM3GUCQrZBtLZIQeG9Bxo
-	 6K7Cz+S9fc4OqXyu4uD4Felko3BCxgZPI6vZnoU1L3KszKpkr+2FFKrjU/NhmBs+kbFhq
-	 ujP6Y1qz1iezqJI6xzjGU0qKy3tHyUewb02REJ8H0OM68JJlpk2xVuHg9XaQjZbeQ8g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 953A21F000D9;
-	Thu, 17 Dec 2026 17:47:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTC6FDf9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D151F000DA;
+	Thu, 17 Dec 2026 17:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529655;
-	bh=HXskl8RV3Ew0hANW5Ybjk+Yp9uTRZfy3/gf2slkTTSw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=F1nr/eHu2MhWrT8CKRYFkvL/XShM/VwsVCeoLsL9djw6c8RqPNLWlQ+FjaZI9qPS3
-	 9fUxldhNa6rf7T767+xOeIKeThxaqkL6uNhm310VpuevMspbsGCkC9tfFOmJcB8j8c
-	 Q+X1zbepXkRrTJjZY0iiUVQOkAq7wgKddwIbErt5Us5OQZIfS/zPaipVqUAuywzIHa
-	 eCJjqXUWR6r5Y3CYZN3yuu2Pi51eRYLtNfbewl60h71BpMiE1JH38Sy9i8uvmoWa36
-	 QmA23CiX+27rDEHGRDbwhSrYOJGc3ekXG6mK0GdZIlima6LWfqGC8NvBgJPrdF60XQ
-	 32EPcheg1vM4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E873241191;
-	Thu, 17 Dec 2026 17:47:33 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH RFC ath-next v2 0/3] wifi: ath12k: the DT
- ieee80211-freq-limit property, per device
-Date: Thu, 17 Dec 2026 11:47:33 -0600
-Message-Id: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+	s=k20260515; t=1797529990;
+	bh=NwYnIMpIDjJIoG/ntfwvYxIwj+15Mt8teAgYfr5szto=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jTC6FDf9S6Q7jeeZAzNSdX5aIEhY4hiq6oYyQTyPil6W7evpgho8/7urvYgHCbNrW
+	 H8n7/jK62KP8jiopDxQuKdsk7OA++mZYbYRmr/bHBJWzvvVifmv13kU2EqZVvosINz
+	 2vktxUc4FBGS/U/NWTcET48D3AUZa02Acmy0+JkY/Djln62RIVFimGHFqDAehmAx7g
+	 sZwicMwfZY4oqQ4rmS1suenCYJ8yoonWPxS4ATb/pr9aYTjdQt95RZjqzs+dzQOFH5
+	 aI0nvlj/my4HiJxyaX9eZD6IYhhKmZm1YXoaSd/RRS1Z6HPJQI3xQTrnUDDOIW/EVj
+	 +ZJzcBWxMISRQ==
+Message-ID: <sashiko-outbox-275833@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/4] pinctrl: qcom: Warn if requesting an IRQ remuxes
+ the pin
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-rb2-bt-fix-v3-2-e7cffd2cbdb8@oss.qualcomm.com>
+References: <20261217-rb2-bt-fix-v3-0-e7cffd2cbdb8@oss.qualcomm.com>
+ <20261217-rb2-bt-fix-v3-2-e7cffd2cbdb8@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,147 +61,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADUgJGsC/3WOzQ6CMBCEX4Xs2TVtEYKeTEx8AK+GA/QHVvnRt
- hIM4d0tcPY4u/PNzAROW9IOTtEEVg/kqO+CELsIZF10lUZSQYNgIuWCZVgesPA1F0/sDRqr39h
- QSx6lYolKOI9TpSDQL6sNjWvyHW7Xy3ILIHZ69JBvBvcpH1r6JX951+R8b7/rloGv4FbL2d/ag
- SNDGYbFR1PKzCTnqi2o2cu+hXye5x/DVUPt4QAAAA==
-X-Change-ID: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- devicetree@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529653; l=5728;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=3dRU2jdma6tmuSvitIVihjaoWirCLD6SLZ3V0s3eB2I=;
- b=RgBASk+KdkMiLfOFOJbz46/Cc7WAiGb7m9W2cpyW7kmuQiFWrIHp6x+zH8ve5gkbMouqwwDEM
- uv9oz1PMKVcCOZA5SmMhURU5NKG7/Rl1d+eGw50a+AbYZCwXX2ZEGjk
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
+Date: Thu, 17 Dec 2026 17:53:10 +0000
 
-ath9k, ath10k, ath11k and mt76 let the DT node of a device limit it to
-the frequencies its front end serves. ath12k has no such thing, and I
-need it for an IPQ5332 access point with two QCN9274 hw2.0 cards: the
-2.4 GHz card runs as a single MAC, its board data announces 2.4, 5 and
-6 GHz, and a scan that includes 5 GHz channels on it makes the
-firmware (WLAN.WBE.1.6-01243) assert on about every second run.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] pinctrl: qcom: stale func_muxed after msm_pinmux_free()
+  causes false dev_WARN
+- [Low] pinctrl: qcom: unchecked u8 mux_claims decrement in
+  msm_pinmux_free()
+--
 
-This is an RFC because the simple form, the call of
-wiphy_read_of_freq_limits() that ath11k has, does not fit ath12k: that
-function reads the node of the wiphy's device and limits every band of
-the wiphy, and an ath12k wiphy can hold the radios of several devices,
-each with a node of its own. The series reads the property per device
-and applies it to the bands and the frequency range of that device's
-radios only.
+commit 3ce3217d3eda2562fea61b095468850128a4260d
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Patch 1 lets the four ath12k bindings carry the property. Patch 2
-reads it and applies it. Patch 3 leaves a band out of the wiphy when
-no channel of it is usable, which is what a limit to one band does to
-the other two.
+pinctrl: qcom: Warn if requesting an IRQ remuxes the pin
 
-Questions:
+This commit tracks pinctrl mux claims and non-GPIO muxed pins in
+pinctrl-msm and emits a warning if an IRQ request remuxes a claimed
+non-GPIO pin to GPIO.
 
-- The parser is in the driver, 40 lines that cfg80211 already has in
-  net/wireless/of.c, because nothing there takes a node or a single
-  band. Would a cfg80211 helper for that be preferred, with ath12k as
-  its first user?
-- ar->freq_range is one range per radio, so a property that leaves a
-  radio two pieces of one band gives it the span of both, and a second
-  radio of the wiphy that serves the gap would not be picked for it.
-  cfg80211 takes several ranges per radio; should ath12k keep a range
-  per piece? I know of no board like that.
-- ar->supports_6ghz, ah->use_6ghz_regd and what follows from them in
-  ath12k_mac_hw_register() still go by what the firmware announces. On
-  the board above the 2.4 GHz wiphy so keeps the 6 GHz feature flags
-  without a 6 GHz band. Nothing came of it in the tests; say so if it
-  should follow the limit.
+> diff --git a/drivers/pinctrl/qcom/pinctrl-msm.c b/drivers/pinctrl/qcom/pi=
+nctrl-msm.c
+> index 7230780ee8d29..9d856ad6bc647 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-msm.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-msm.c
 
-Tests, on the IPQ5332 access point with OpenWrt (Linux 6.18, ath12k
-from backports 7.2 with the same driver changes). On ath-next the
-series is compile-tested only (x86_64, W=1, with and without
-CONFIG_OF).
+[ ... ]
 
-- The 2.4 GHz card, limited to 2.4 GHz, registers band 1 only, through
-  regulatory changes and a forced firmware crash with an AP up.
-- A limit that ends inside 5 GHz channel 52 (5265 MHz): the 5 GHz
-  radio reports 5170-5250 MHz. v1 reported 5170-5265.
-- A limit that leaves the dual-MAC card's 6 GHz radio no channel: with
-  MLO, one wiphy with the 5 GHz band only; with MLO off (a module
-  parameter added for the test only), two wiphys and one warning. v1
-  failed there: a WARN in wiphy_register(), and both of the card's
-  wiphys gone.
-- No limit, and a limit to 5170-5330 MHz, on the dual-MAC card: the
-  channel lists, 20 scans per radio with three APs up, and one forced
-  firmware crash per card are as with v1.
+> +static int msm_pinmux_free(struct pinctrl_dev *pctldev, unsigned int off=
+set)
+> +{
+> +	struct msm_pinctrl *pctrl =3D pinctrl_dev_get_drvdata(pctldev);
+> +	unsigned long flags;
+> +
+> +	raw_spin_lock_irqsave(&pctrl->lock, flags);
+> +	pctrl->mux_claims[offset]--;
+> +	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+> =20
+>  	return 0;
+>  }
 
-OpenWrt's ath12k also carries two patches of its own for a pdev that
-covers 5 and 6 GHz (the NAKed change linked below, in two parts). By
-the code they do not act on the radios tested: the dual-MAC card has
-one 5 GHz and one 6 GHz pdev, and the other card is limited to 2.4 GHz.
+[Severity: Medium]
+Should msm_pinmux_free() clear the func_muxed bit when mux_claims[offset]
+drops to zero?
 
-Not tested: a wiphy with the radios of more than one device, and two
-radios of one wiphy in the same band. My boards have neither, so the
-parts of patch 2 for them rest on reading the code.
+If a pin previously muxed to a non-GPIO function is released, func_muxed
+remains set.  When pinmux_enable_setting() later claims that pin for a
+gpio or egpio state, msm_pinmux_request() increments mux_claims[offset]
+and drops pctrl->lock before msm_pinmux_set_mux() clears func_muxed:
 
-dt_binding_check (dtschema 2026.9) passes for the four bindings, also
-with the property added to their examples, and it reports a value of
-three cells there.
+CPU0                                CPU1
+pinmux_enable_setting()
+  pin_request()
+    msm_pinmux_request()
+      mux_claims[pin]++ (0 -> 1)
+                                    msm_gpio_irq_reqres()
+                                      msm_pinmux_mux_pin(..., true)
+                                        stolen =3D true  <-- false dev_WARN=
+()
+  ops->set_mux()
+    msm_pinmux_mux_pin(..., false)
+      clear_bit(pin, func_muxed)
 
-The patches, their messages and this letter were written with Claude,
-an AI coding assistant.
+This fires a spurious dev_WARN() even though pinctrl is moving the pin to
+gpio or egpio, and would turn into a spurious IRQ rejection once warnings
+become errors.  Clearing func_muxed when mux_claims[offset] reaches zero
+closes this window while preserving the bit across overlapping handoffs.
 
----
-Changes in v2, from the Sashiko review of v1:
-- Patch 1: qcom,qcn6432.yaml allows the property too; it sits after
-  the resources of each node.
-- Patch 2: the frequency range of a radio is narrowed to the channels
-  the limit leaves, so a channel it disables, at the edge of a range,
-  does not route to the radio. A radio that the limit keeps out of a
-  band no longer sets up the wiphy's band, with its caps, before a
-  radio that serves it.
-- Patch 3: a wiphy whose bands the limit all empties keeps them and
-  warns. With v1, wiphy_register() refused it and the group's other
-  wiphys went with it.
-- Not changed: a limit to 5 GHz on a pdev that covers 5 and 6 GHz
-  leaves it no frequency range, so it does not start. ath12k sets such
-  a pdev up for 6 GHz, and the change that would give it 5 GHz as well
-  was NAKed as unsupported:
-  https://lore.kernel.org/all/20250313-ath12-wideband-caps-v1-1-23ac4247cd8a@8devices.com/
-- The AI disclosure is in this letter only, not in the changelogs.
-- Rebased on ath-next.
-- Link to v1: https://patch.msgid.link/20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com
+[Severity: Low]
+Can pctrl->mux_claims[offset] underflow to 255 here if pin_request() races
+on a reserved pin?
 
----
-Christopher Griffin (3):
-      dt-bindings: net: wireless: ath12k: allow ieee80211-freq-limit
-      wifi: ath12k: support the DT ieee80211-freq-limit property
-      wifi: ath12k: do not register a band without a usable channel
+In drivers/pinctrl/pinmux.c, pin_request() drops desc->mux_lock after
+incrementing desc->mux_usecount and before calling ops->request(), while
+desc->mux_setting is still NULL.  Two concurrent pinmux_enable_setting()
+calls for the same invalid pin (!gpiochip_line_is_valid()) can interleave:
 
- .../bindings/net/wireless/qcom,ath12k-wsi.yaml     |   5 +
- .../bindings/net/wireless/qcom,ath12k.yaml         |   5 +
- .../bindings/net/wireless/qcom,ipq5332-wifi.yaml   |   5 +
- .../bindings/net/wireless/qcom,qcn6432.yaml        |   5 +
- drivers/net/wireless/ath/ath12k/core.c             |  48 +++++++
- drivers/net/wireless/ath/ath12k/core.h             |   7 +
- drivers/net/wireless/ath/ath12k/mac.c              | 148 ++++++++++++++++++++-
- 7 files changed, 219 insertions(+), 4 deletions(-)
----
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
+CPU0                                CPU1
+pin_request()
+  desc->mux_usecount++ (0 -> 1)
+  unlock(desc->mux_lock)
+                                    pin_request()
+                                      mux_setting =3D=3D NULL -> gpio_ok =
+=3D true
+                                      desc->mux_usecount++ (1 -> 2)
+                                      return 0
+  msm_pinmux_request() -> -EINVAL
+  desc->mux_usecount-- (2 -> 1)
+                                    pin_free()
+                                      desc->mux_usecount-- (1 -> 0)
+                                      msm_pinmux_free()
+                                        mux_claims[pin]--  <-- 0 -> 255
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+Once wrapped to 255, mux_claims[offset] stays non-zero, corrupting claim
+accounting for that pin and risking spurious dev_WARN() splats on later
+IRQ requests.  Guarding the decrement (or fixing the race in
+pin_request()) avoids the underflow.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-rb2-bt-fix=
+-v3-0-e7cffd2cbdb8@oss.qualcomm.com?part=3D2
