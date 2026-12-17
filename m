@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500273;
-	b=speuz0vxSTr+TzQMwovWbA9OdlZVL6CrdSryizc9VrblwUo3w8cW99BXqK+Qq/NUiH7q
-	 MyCHb7G3p5Ivrfpz1s3LsutQwK+CpXCDWRBzB6wrqLFC3KxaiRyZht1gIUUqxxhlaKUpj
-	 Q/8DyfVfHOtzsmVKzkomMYqBImWpLneePnGmy7iT5Gso8PD3ox8RVw6uOBoADoPx663o/
-	 QZxgYZUIJnkUswIcdbhvKLpPWC8MWpIuH7jZbKRRVbxBzbOViEQB/74JSUHMtqgpQ2Tbd
-	 UX4aDKc4vdOcwEZewBRhEfxnfThRk+AxMFj+/KscSNUCMALWIHJphgcs1GXwTGWxAtg==
+	t=1797500274;
+	b=L5B/5xsgJm1ilmCBx18lGY8GqTGEeN8aIYu8vA++GqB0s8AGJcvdDdspUWBEBOk1U64t
+	 lyofkGfOuIULyB9Q0wyoJUCFKGSbNrMii7/frV1jwRvgZaOmDjykoA3IAEKCivUN9nuA7
+	 NFLff9G9nnLry1c1Vb89R2ZTon4W/M4Bm+IJXZ2sBuILA89R768MlZ4h6vQvYwp65cXhF
+	 g+GSjLC+WPiBaWq5oNOaHxdz6X9A0QWkR3WBUdteuT8fxfqBGzWwsbKIKDubGfs3KDv1i
+	 BD4fNHQuw4GwrU0pN4/IusNTtIX8T4kKGGeyI8Q2iv7qMh8rmiqdmop+xdhO4DaEl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500274;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=Os4Va+NtG3pmHyJmJASfRsiT3IToZXSZ8zhZOung81Q=;
-	b=r2bKcV9UoFT4NC7HKhsOMq+EfnUXrb+MTIv+PGnCv1N75vG21UFPk/fl2hmLv9otAycT
-	 uEEakmYQ4/eVFzXQ9VBai5PS2NDlAGCARHPULbMQoJSGHqxTpYNhP66SYLhS24bM9G8up
-	 xMxvWpeK9rzMDtvjtEMG5wL4bXk5AO2KL/Mt9dlF7wA+8vqMZAy3TY93TektpSaPV3LuO
-	 tjnnmPd5DDup4q1mSVUJCEKAem5GQjxEi3E9Buq6OD6SWEGVNTjhEclTjxGpcvM97jXS3
-	 Oa3mIZ6JrMYJ1TClrdCx0TIjyh7csDzi5pxw7YXaBpkYho4F1IPMVcD+KQSEiiM3yGA==
+	bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
+	b=Pmg86mvwAKjzOmwLiOLIEyI1Vwu2g5dPOyDEYSZoknlwGTlhATPNeTjeVAqk05PUNmfk
+	 BDYSuirOSamERmwEJ1oxO6jIdOUpPFCBNQy2VO5AhJhdAN3ShHFY9LTDLU9SFGfvnr74S
+	 Y4rxhY6K7ytIoLUzK152nvJEWsT3LIPiHHMhmYGZ85o6urIfsWkU1erqI/P5nU8c5Vn/v
+	 vqdUzQ2LCEboh6iGmoUWDrQIKYe7BP9V2OLSt+UwtM9qlD7g0DV7pEBEWvWGs63OBs8i6
+	 uTSOUeF4qVNthFgqUGKaWKmtR9d76TTfi7CO4TKnGipVaiW/C3VBLNRbSAa/eXj7F2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yPjku6lS;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKBna5Xq;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7D6606A32D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:37:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7D6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB8606A684
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yPjku6lS
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so4628775e9.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:37:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jKBna5Xq
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so5784195e9.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797500271; x=1798105071; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Os4Va+NtG3pmHyJmJASfRsiT3IToZXSZ8zhZOung81Q=;
-        b=yPjku6lSlJqQ9ZG2xHExtfOs5zJ8W9nCvGtuSUBbcAIEyz/b1e0yXHsQ89QjSNZFHI
-         yRrQaXWjj96eH1tVuCVavmPhstpapFaeqTNa0God3MV0Nppj3mkD4wyD8wTh7XX3aRkr
-         gSPQ2Wu8eYjla6qnozTUvyG6lbuET6SiUrkZjaQ65Bt3WnNweNrUckuyGuxT65UgyHCk
-         9qJb8FtmWZRSQhPo5q2+5dG4AGf7L0xGMNPCZn6BUMgmsUf28hN0WRATZOwAe7gHdmXP
-         RpjWfrG5ZCRLbE7Zho8bATipbieHcKiscCCkcidTsmUbSZGV+c2vtYsY74kjFGyzdzIl
-         25ug==
+        d=linaro.org; s=google; t=1797500272; x=1798105072; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
+        b=jKBna5XqGpXbQgtFYJa6g4lGHVSkHyDsVBsh1DNB+YGGp/g2koB3B1yTtKaSWVSBHP
+         Pb7ioEFqCXi2hco3AD+BCYFpb+JiYlYyC6pCQdUjiEw6/v2bHDRKC2xSRFSq580pH4AV
+         6oTBaPL8nIb+0TGXOm4NL10aoKFhI0IlxL0YnQicMlIRZfQQOSFnlJCWMtW9F0X7B/4b
+         wulalyy5pqYbOLlB2alR1X1yM7k24X1LYGB5ntjFxrBeBisf2IYjMjG+hlxFskkNPgUg
+         wllK48fkr+oprPKR6q+cW30EvvvA/t10Zd57eCB5VcCe3yW5Su0v2tptP7aa8vqFmhHz
+         3G5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500271; x=1798105071;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Os4Va+NtG3pmHyJmJASfRsiT3IToZXSZ8zhZOung81Q=;
-        b=XUEZyySMPAd5Tx8nZNDteJU1d7Q/YwNHw9WF53OZaQeOxi5ont6RZ7l7evq0F4FQIG
-         TGvHMJmnKEtL1kia7bARixgQ3qwAV0YiPKV2Fs95lv0HaVxHprIO9lS0qcGPiFsvrv7S
-         3AND4Aao686hwpl+/0mdb0eiNKeXaVqGQnD6I8eA0rQNrWc/ibstsJsyXrcU4IiotZmD
-         4zzd2rhMKDTc/CtWsaK4+xnr7+ngtkDKEFfmdfZ/ACZYtLE0M1dAu3pB0G1hRorrDaUt
-         bPa2cFdIcquyzfbIXDbAJHu+4Te3jaP3A0I8YYQP7vXlzP5cuiVASW0erMEdwZPKm2oQ
-         I25A==
-X-Forwarded-Encrypted: i=1; AL+hErHhVHE1aQg4SR/MS3Bhn+hbs0QyDi2y1I1Yo6UPlTuh0/dDVS64nzD9GsfZ3KlFYSEFBiWcOcY5q2ez@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwi7gZn3+jwO52YTKum9Fel5ZuajVCp6C2u9VDvDypvWiwkoGn
-	BvIAWO1K/tad8VjoFaqLtFbK/EyOWlA+O7nyIgwqlrGeCZXx2rrfpOBwJnC+IKL3tMc=
-X-Gm-Gg: AZFdTZff8weQt3cBO/EFeUd13EJJ4dLYtpnobkBJ+6wk8TAODPjyS9Dgk6PBauikMc6
-	XTeoWf5sAh3A7FzRMu7497youAknZz7NuSsQQ6oYaa8qKFWSYQSSuQzli5cGrNWMTm6KjLwqlhY
-	+FFXF4ZRW894NO2RD4GgLVlCQpklOcTRsLM//LLnu16pVbHU6ztzFlNnWzFXjNVQsTturI52DII
-	4ejmEgroCTPbrz5qScYRfz5KkUBJLANA0nqKF8mxLVh+EyskExoGeUZiIwMDMysuw8gRvx6X+BG
-	y55Opw/k15OGcUC/e8ZG9yOmV//l0Q1d8xUwyCreH4wC6pgCPadl9Vj1NVhCkjX6ZGVq4pyvx6B
-	6GcG8F3dkrKG+DuTz9/kWo4GT/f48M9B2SElla8f83Wfxz8TRqbCpGWL+4QF9CDm1BZ1dQOGYNT
-	fOBMT21lO+keGS+69J1W2g1aOGWzh/k+6RVpvFaLjSCSIGlUazjohMr5EJaAD44ErUyViUnXipn
-	U4ZR5n+LnJQ5RnrGBzmpvv3CbAtGx5E8W+3VrMvkyYV1ZWEIji8tyH+d+mCmNRRAcD/Fzky8Zaw
-	90tyHISwpyyxYAJmjHi3oJ3C4Nk077cBsxUbRR3X/65arCckw8ET5cWp8yXcT8Kwv7ZJ/pI=
-X-Received: by 2002:a05:600c:3e1b:b0:4bc:c059:a349 with SMTP id 5b1f17b1804b1-4bd9e0aede9mr20451465e9.7.1797500270496;
-        Thu, 17 Dec 2026 01:37:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797500272; x=1798105072;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7Sju4GGWP+sCKOYsr4jqY0uKi4LqtjQtVceUshXOVh4=;
+        b=n/c2vzXMNbPa3/Hq8Iu+1AQV8ESgMdxMVzL99mifqYlM73QtpovE7FgM55FVIZ+k7m
+         oulY/B0HMD1YF+Bh+cywteqrduKz7kCMa0mrELtEjoIM5XgY9VrkKjdrhnQq9185RI3O
+         m8+MdZ2UdE4HUyLqEa57Z2z3ENcJhatiz0Y1ACzjzmbds3xYTI6fN89HcZdDrQb8CvPc
+         29h1cLBSgnQbqkBuGiKbxRBUgz6w1wKkVIlLsmJDlWeoJBsvO9LgnnZyRyTVDI9qmGqM
+         aFFQTpUf1KW/1EotasafryGTjPbQry13ArdClUiSKC7ik5DrKmRlNKP/T++AX9deEdzY
+         Rk0Q==
+X-Forwarded-Encrypted: i=1; AL+hErH7CpvDc+Df4f0oG14gPgflYU4XxJwNterr6n01d7wpaXsqx/eB1FC+RuawDu+wUdCiJ8AHRLXGIVIu@vger.kernel.org
+X-Gm-Message-State: AB4q+uGGQggl7rIWZTlAO+MvdrPGY2f10XHDdNZpVrjn6Y3ozrmM+K1g
+	8t/0EFA8ELiZu5zUGVXY8J4WIaCsPObEGb8LTNpRMiji494zLVCqJ/iLJA5UeVkysAU=
+X-Gm-Gg: AZFdTZcQ9Z3XURiTWGVTELGFD+NeV7eoKgAgrQyvdmotSoWAVE6Q0WdwtHvnWlCBdi1
+	ACbW+dpV4fk9JUpp3252U2h26k55rAhxWHnRchL43JFPVNs5A6fzXXS8IFfBLMkwdOeE2mc1Q4z
+	48V/YZJhNPn4ProVvZKahRDBzcYIu6UcXKdRcIzR8gBqkH9Ie5zS7R8HALKrxHC122RuIQ3OopV
+	ttE+oH8hwXg1FYLJ2ukZNMnZFVR8wVJfYibKVmoCasm2PFRcwew07q/7Pdui6xhv04oeyG+IqwB
+	aYeThx6BKD1zbgz0Jd383WZ8vKscoAPp8fhNcexgXANni3TV5tPtZbuLeCCsnWOCkePeOh9Fa9U
+	n4cV6OaZm1fNcSCtMSDGlUQOCgjgYxX8GwrYm0Gu2LFQP/IrCaMh9/5aX+k0j9TGXW8uIeOSCbG
+	Z7ZotRlR5sWcqzi4Fx6hb9ZO+mwf9+g6VG69nxMkARO2RhJzN8CeFbSg2+hwbx5JrmbJ5pD+hkA
+	nOz8josB2K72GrF3yRbpqNTMczDHoyk9bmaxm5Oq7Am3HozBUXAXXBVQIuFREvf6a0CJYsV3sCx
+	69GFyp9MRjq8fMlY8otiNlCHFn7IlPsZNUiIO+xHdPBa4dEqw62huip3uvpIlDJCEuQuvV3w
+X-Received: by 2002:a05:600c:871a:b0:4bd:8c0a:3193 with SMTP id 5b1f17b1804b1-4bd9e0a5ed6mr21844565e9.9.1797500272115;
+        Thu, 17 Dec 2026 01:37:52 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm92862075e9.4.2026.12.17.01.37.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm92862075e9.4.2026.12.17.01.37.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:37:50 -0800 (PST)
+        Thu, 17 Dec 2026 01:37:51 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [PATCH v2 0/2] arm64: qcom: sm8650-valve-deckard: enable the
- MAX34417 Power Accumulators
-Date: Thu, 17 Dec 2026 10:37:46 +0100
-Message-Id: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
+Date: Thu, 17 Dec 2026 10:37:48 +0100
+Subject: [PATCH v2 2/2] arm64: defconfig: enable the MAX34417 Power
+ Accumulator driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,11 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGqtI2sC/5WOQQ6CMBBFr2K6dkw7UFBX3sOwaMsAo0JJiwRDu
- LuAJ3D5kpf//iwiBaYorodZBBo5su9WwONBuMZ0NQGXKwuUmClUEgbfs4PYnjMtoST3NKEEZg+
- tmZI0VTloTKy9oDa5TcW60weqeNob9+LH8W0f5IZteDMajoMPn/3EqDbvn96oQEImkXRiM6x0f
- ntxZ4I/+VCLYlmWL9YOeTPlAAAA
-X-Change-ID: 20261210-topic-sm8650-deckard-iio-max34417-523bb925a7b4
+Message-Id: <20261217-topic-sm8650-deckard-iio-max34417-v2-2-ed354fefd742@linaro.org>
+References: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
+In-Reply-To: <20261217-topic-sm8650-deckard-iio-max34417-v2-0-ed354fefd742@linaro.org>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -108,57 +106,45 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1318;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=735;
  i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=CUxzRfsW2FFWTQUOP5nOkp9RkOai2IJrZi4niziB/E0=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI61sGqgynEW2RsFeHIt7J1L1/kzfVYT1nhqgbvcn
- te3GCHWJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOtbAAKCRB33NvayMhJ0fQSEA
- DFc34kZGcPMzfASQrJAN9nb2ODLA+ZHKfE4mQG+nKo8ZnsvUhcysbqSb/5KRacvzvP2LEYcEiPAnwy
- B+GTijnMu0TPp7+bYPcM/yknGYTtzbn6zKC+GwvqEg+sem5AzJilEX4jcCyOSAvdFUO08TTYZPw965
- WmtNioUz5hiJxvDKslJ0ijEc87cvPwd/2y1fjoaPK52ZuX3kJVW/ieIJA+sb/ab8qyQzBgcLiKw5HC
- cTlh42qs3Cb9XLZUetHvqqut9tKn0TLSiN8EAYiG8U+ReM1Pq7VZ0mxKZB5Pf/5clFmvClUkMq42hS
- uX6B0LneBQ2F32BsGLjLksSz6Zg0V9a5uHdZzmoWkGcphkHgLyr++jmSxVc0nerOzRHIozxHSXwjWe
- qGw2cuFMUoq4Fcdo6ayYfIeLeum0FOSKMLrfWpugitGP0XeIlowH/ve7ye/9SKBN/2Xopwukb10bbl
- 3uaK2r42MuweAVVhk2TxqGdiq9EA7AfxAJ+XULq6H4xPNE5vBNhXVNQWkKyrSip9VWjKoBu5hpnK8i
- GZffLR5k1yPzKXtgmLpqR+A95JJ39ZMi3SOLPMRZHUWv66xPeCoQWKL0+A3s2W7+hrVKrGHL2yDJz4
- W035QouHoK5dIV7+MxNE4b3sxOewM88QQgy6FCNCFdd6oLim2r66bMKrYRvA==
+ bh=+O9sksb9FhfYJ3H144aevux+xig7gO8ykU2Wol3xg3s=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI61tagTf7cJt62Ln9EOwfKqjH4FBjrSzxQhjlq19
+ Yugy8LWJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOtbQAKCRB33NvayMhJ0TZ9D/
+ 9h0LMeiUo0KEqUBg7jcNtFUKNc1a0sSGkdE8abnKNwzcRBpSY6Y+J8P9+eJ6vz22caQZ+oiQbOJUOH
+ n1gGK8WLBh2+cPWiwlfD2ekyjJU7CTyxgwdsgLxfZW6VJORzxndcWhGQlUtjymlLHsU+ZiTgwRbczV
+ AxmbEkPKZyDJNYnMtbIzo7lfZkvYxJUzHie1jOGqEPzHmstPuzTvI6NMe/meW/BXwtOMJObD6w9IDM
+ CTe9c+KQB+tGYziSC3bPo47jyzJ2Hmbl4RK+TjiBxIE2xQ+ne10/zi+5kd9J/EawrgJKzzpbXSlyRL
+ SpalqbSexOcrdP5twyA0r9tGeqSMxQB3pemwAEbQScA1XjQbbDwFy1zVgDbEO336URD/DewzMHFd3q
+ FqS46hBdUsg67Mk4Vm66wWr83SN2Mk91NzESlmpTSMcSir7chOKbftm3aHGVI/16peUEutuIr/6udB
+ 2zd6DdHeDksNbSz3LX258FesY95HI0ej00BiMCFbaLVt5y24iDbIeJ+Ku+rfZxl1d/ukJ1XrfUS+Og
+ 9kajOkseZzsrrxlhS3s06IAJnLmbMXEicwz4tFajFHPrVm+bHnRfImnW0mKa+fCGSP3r7JNgcTu5QP
+ r3pc6Lyi04QlpKOC/DYJEHSxVpVlnFgoupuhc1unFrRf/boH1FCqO+Yjy5lw==
 X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
  fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-Add the MAX34417 Power Accumulators nodes and enable
-the driver as module in the arm64 defconfig.
+Enable the MAX34417 Power Accumulator as module being used on
+the Valve Deckard headset to monitor the system power rails.
 
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
-Changes in v2:
-- Reordered nodes according to i2c address
-- Moved #address/size-cells after supply properties
-- Collected review tag on patch 2
-- Link to v1: https://patch.msgid.link/20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index b1d57aa26cff..e162c945068d 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1593,6 +1593,7 @@ CONFIG_IIO=y
+ CONFIG_EXYNOS_ADC=y
+ CONFIG_IMX8QXP_ADC=m
+ CONFIG_IMX93_ADC=m
++CONFIG_MAX34417=m
+ CONFIG_MAX9611=m
+ CONFIG_MEDIATEK_MT6359_AUXADC=m
+ CONFIG_MEDIATEK_MT6577_AUXADC=m
 
----
-Neil Armstrong (2):
-      arm64: dts: qcom: sm8650-valve-deckard: Add the MAX34417 nodes
-      arm64: defconfig: enable the MAX34417 Power Accumulator driver
-
- arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts | 101 ++++++++++++++++++++++
- arch/arm64/configs/defconfig                      |   1 +
- 2 files changed, 102 insertions(+)
----
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
-change-id: 20261210-topic-sm8650-deckard-iio-max34417-523bb925a7b4
-
-Best regards,
---  
-Neil Armstrong <neil.armstrong@linaro.org>
+-- 
+2.34.1
 
