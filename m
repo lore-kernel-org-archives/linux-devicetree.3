@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538585;
-	b=n9xQ7nxXhbIfTpY1Zz/mLf5BRbFOLY1wM2BvOQW1repKCn2DYoVX2Tl7ExuZNyjY9anm
-	 A1Kw5+hBNS6h31o9jY8xSxP2LHiQY9318hdKv3lVbUqsDOIROLHgix/9LTSdDms7OvlvV
-	 gjYNc7Tq83l3WITsoifTCk9LZgqsdFk3cOw7DLGmVFpleJpsWWFryjwZnvvT7ROCXpU+4
-	 BOIbXfLugRgmCFejSseENJHN9mrrtDez/tQNARWKc4W9IJ2KhOR6+YeUiPpBnf1BW3oyi
-	 wv+slCVi728cMDxTQS8Utcc18DIsHognDTgzl05S5kILy5bxFDC1u5pNqG4+OYdWWeQ==
+	t=1797538757;
+	b=zFxJmFGDmiaAGjEVuBlE+IYUoc6XAmcC0DFHiM8CvTxKzrXSWGunZc/6BbZskdc21Dib
+	 AWillhAEm1QZ+w0SIAruzaw7V5SEsSD9yU+RT/yApOWR+KBX3/UwrebElQQEhSwMdg4XR
+	 6gYDU0XJnVJ4/Ex75PkSrz8WMfiYYX2yzez8pqM1OGLraqgLXIaBsrUBxK+vYUc1jUP80
+	 /qlVt2cA1TZPS1QA19wS/LagovwVd4HPutZ3QLIQps2IUfpuHjRxVZCc4IT63Jpovz0XA
+	 oDfEuj2SWET7zYHt4+CqO3n3UQMuh6kF3ucgrOEmJTed0W5BFuoI79NflqWf6STDUhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538585;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DE0+90sSzJzp9NPZKpl3Xr7A+gy4bMeZv8GSkAqHtiA=;
-	b=Z9T91IznnN7dvx4qbDvpCGyUTfp/QiK1fp0Dl5hDqKFRvI2uU+kMndE+JhkK8Jyr4pHu
-	 8BCEocET8O7xMRQU0x569cmv+0/pv73xYgw+KWTCVyqAq0kggF0Swy1lKlSNA7L6unJq4
-	 3C01n3KwBdQtkSQtmQVCn7zu6PTcCnHV3Dy91iKNNwX373CVTtw1WR3e+vTDgrK0qlxuk
-	 8NrSoZhsj1kY2vWV+lWgFCTtJ8VevZlmQ8dB3COhtu2EN40OCbjDP38k0dOGBIX9mcdJG
-	 JJWR3M+cdHjntClwQgGppKgi4EaP8eIRW/TzqPf3dNQVWIexfqYhPNjGjMVcZHy6h/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538757;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=s5rcmj9buJ5hBD3oxiBGDh+Yd/XxSGTlfEWGFELrhI0=;
+	b=nRdzPloy39W9TNyWc2KnGZ4i3AhRf+8MVjZl2fxR24sguogi1KR6vJhNPxm4wkUwRULd
+	 8Yyj3Gh9GYZFPCGiGpGyetzXd2zbYAflJSgnTBMzClaEsOCHPeYpABABlxPmIcXDXwTuP
+	 9BXKObkDmfxYNULzQSobaVAO/9vVnm1MlLfBXftbxeKDnPUzs9GnaCL1dpQi8CKkTmHEx
+	 qMp+vkyWKS3K1QA/SDul51dioKdE6v3nW0u0g8XRcv+6T2zaNuyrwJ/6zd2grHOUpUoS/
+	 o+ZBGJnRRceJIYOvRK3OfJayk6QOH8ntG3yXT1PKdOZpSFZ1949VQK0YOuSq9a9muqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhYrmU0f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuBO8kz+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16698606A323;
-	Thu, 17 Dec 2026 20:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0693606A33C;
+	Thu, 17 Dec 2026 20:19:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhYrmU0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54E391F000D9;
-	Thu, 17 Dec 2026 20:16:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UuBO8kz+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03D971F000D9;
+	Thu, 17 Dec 2026 20:19:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538584;
-	bh=DE0+90sSzJzp9NPZKpl3Xr7A+gy4bMeZv8GSkAqHtiA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bhYrmU0fZF9sgrO4cqh5et7psnLqrzIHmM/UN0F7FIwOD6wCZGUI7D4H+rP9m7jfm
-	 UHlBPRzH9diEz5NI4NB7rZnCKipJjUyq4E4Sb1ePOqT4q4JFReAw/vbJwS1bjVJioj
-	 8mqzEPwxgoUR41p19T6HwRMbHGqbz+dXppNYZKG4g4iBEeAFrZZkqdabI0NvGHeNZW
-	 q23msNQq+OQkWapSkA2won+TVDsH38s48HIbddpU6/hmfB1kKAAwA36UL1P5LMlawY
-	 s0/d0iPTzAs1nFBXRItExDjs5gfwlaS20JzcEVIIr9zWCJJt0dExvSpmVbUX5BS58i
-	 FlQoLymUpIyWw==
-Date: Thu, 17 Dec 2026 20:16:20 +0000
-From: Conor Dooley <conor@kernel.org>
-To: David Lishchyshen <david@daika.dev>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
-Message-ID: <20261217-headlamp-running-1ac585e7fc2d@spud>
-References: <20261217123324.454337-1-david@daika.dev>
- <20261217123324.454337-2-david@daika.dev>
+	s=k20260515; t=1797538757;
+	bh=s5rcmj9buJ5hBD3oxiBGDh+Yd/XxSGTlfEWGFELrhI0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UuBO8kz+7/sexoSqCa/tmEzA7+Va4SnZkqckxB7e7UCG0+Qnx1nhZTmKp0074+lJ/
+	 lTirrbjP6xOrwYqz8JqvAhtf+pQwCVToFFfRllKDfbm7KzgOcRDoRtwJrsIzE/aHH1
+	 VOjzs0KxOnqab5iU4wQQa8d8iz/tE1vMR5aSq4IGCvYejrAH3qAIZp1eFJgp7nHQ8E
+	 0UuS196f941GMgePoBRkDohlBMzN1vZSnVfvJWv3tmuuhJ+ThRX+ePmjW4R0uvGLP3
+	 tJqeiE1owyzPlkgx4R1Row7cp0qNk6nm74cpfkLLZbXtt+H0TjsW+wLeHE50KdAgnk
+	 h7Dljf9l3um1Q==
+Message-ID: <sashiko-outbox-276156@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] arm64: dts: allwinner: cubie a7a: add SPI-NOR
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jerome Brunet" <jbrunet@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>
+References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
+ <20261217-a733-dma-spi-v1-3-6c4db198b44e@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,27 +61,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kZB1PLRHKPyqzT4Z"
-Content-Disposition: inline
-In-Reply-To: <20261217123324.454337-2-david@daika.dev>
+Date: Thu, 17 Dec 2026 20:19:16 +0000
 
---kZB1PLRHKPyqzT4Z
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: allwinner: deprecated #address-cells/#size-cells in
+  flash@0
+--
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+commit 9bbc657612d5309e4e2f3c94047ddfa6122f4817
+Author: Jerome Brunet <jbrunet@baylibre.com>
 
---kZB1PLRHKPyqzT4Z
-Content-Type: application/pgp-signature; name=signature.asc
+arm64: dts: allwinner: cubie a7a: add SPI-NOR support
 
------BEGIN PGP SIGNATURE-----
+This commit enables spi0 and describes the connected SPI-NOR flash on the
+Radxa Cubie A7A board.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRDFAAKCRB4tDGHoIJi
-0lsVAP44KTTr49+m54BFZDdqMosaamymD8QdSPzQz1G1XzaGBwD/ZqBaFwSvKHsm
-EuSaF3UufstvizdyHSN7X2Z7Is7DOAQ=
-=yYKg
------END PGP SIGNATURE-----
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+> index d3f2709d6de23..4584146f313ed 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+> @@ -372,6 +372,21 @@ &rtc {
+>  	clock-names =3D "bus", "hosc", "ahb", "ext-osc32k";
+>  };
+> =20
+> +&spi0 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&spi0_pins>, <&spi0_cs0_pins>;
+> +	status =3D "okay";
+> +
+> +	flash@0 {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +		compatible =3D "jedec,spi-nor";
+> +		reg =3D <0>;
+> +		spi-max-frequency =3D <40000000>;
+> +		vcc-supply =3D <&reg_cldo5>;
+> +	};
 
---kZB1PLRHKPyqzT4Z--
+[Severity: Low]
+Can #address-cells and #size-cells be dropped from flash@0?
+
+Documentation/devicetree/bindings/mtd/mtd.yaml (referenced by
+jedec,spi-nor.yaml) marks both properties as deprecated on MTD flash
+nodes, and flash@0 defines no child nodes anyway.  Keeping them triggers
+warnings under dtc/dtbs_check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-a733-dma-s=
+pi-v1-0-6c4db198b44e@baylibre.com?part=3D3
