@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537985;
-	b=2uIYAItsTgSrmCJ2FO3JIxXWtQETgg2zpVJFR7yq7VGvNEhfOcmp9kEfL/huKuy0+KWb
-	 2WHkPXnjHHfSmUDn7ewFtTwVHUol1MV4rI1acgi+/Pvzxifjs4Uql/DJ3GfW8oPrLKldS
-	 4RdNd2WfEeM8+TSjmVT+j25HcNMEvoxSeb3V2ssiB488Ql54A1VKjIFC2ngbBi6uGUjia
-	 arGYaO7qWJTqSkHNre0SH3mXNBuUPDoHPCuETNk2rPQaE93zIho39Gq91H8Ev4+BZg07Q
-	 CO3g5Ib9F8qVPFr4D37NSy5Q5NrkDAEXqsl4EuRtLnflQPRSyObasayZyD/VnM2nXrA==
+	t=1797538168;
+	b=45cLbwsHpj8pZCBIHcU9E/K3eNWeLjMuDbhJGI2DfdRyAJ57+qlc6cTWkzE7DRW1GU3U
+	 LJ7UrgJNJgQhqpKwp7uwp/CHty0wj26MQdJyK2KFv2qOz4IkpuxBRPH+T15kiXuie5E+B
+	 fkDZuSlHOY7lvkQb83IMyYJ1c6hzcUep45Sb0OpU5QOMgdQo4LRSdPJrWkomO7lt9E6Lh
+	 5kO6yjhXkiLd80TPOBZhYclqrGheoUFpZW/CAx/kxqZmPd9mdZOnufjEiuXDU0cnTEcYR
+	 mNVPGJ1iqZAu+4HZRIwCrU0ANOuEIHp2NocBdVcxKOaXS45ksDeGDLDo5re9GaT9tQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537985;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pr1ZGZlGhLrfD3Qf67+6WfjFAQWxeGmb4kNZyS4DV7I=;
-	b=Ut4B+B12C0VohxCQ5eVWOK1xHDbdtkSMPl5mtNOZyznAWKJjrikkXGn0jJch92xWTR8T
-	 z553GN1vEj2f9GjuyVfICpUtlue2nuOv6iTStyoNLv1xquResLvECNPTfpCMSscYzPCk8
-	 Zla1ufIwfqJfl4DA+XMxP2g0PYCZFMLgm7XA0WaJ9EdJCpq0ulAPQWRFTalAjZ9EAHowe
-	 tCu57VAESM3XGTsaaX5rxXOYnXTJLIwS/S0+IP+QFnXiGmJBotn5YV33Afl0X4qKGHJ7I
-	 JHiS9tZCCJg0yjEibUbT8Ldgr04R4j+tZDbz7/sgeyB26oKNh/6EHheB80x/vxRhzbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538168;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Z6vwfYSorf4t7qtbpthtIyaHcVjNc5GKkF2JwWb0S+s=;
+	b=LukhIva2lvsPzK+gLU7iiXD/zO6+FrLMECIymaZi21Y9/8CZTZy4vAx4PPl0X8scm68j
+	 w2Ol4OMzX2s6qUz5Ix/E07LDsfLxLsr+ZwAa08H/UotdISkcx4CIu5q5M3Wg4rnqJZLa/
+	 yXheG4dqyb6TAdZs3RKgQZLHDLTSq98fs1p5l+vRQpYfojIt9qLMmCvAFA9tKlzzocpiD
+	 kYfEhgF3I+hH86DOW+rpC5C+je+/trAzzexuQyQf9TL3TMeyBxyTPUdOnZKi0ZVZVpCi7
+	 IFmLnhXBAKI4Q3qHEGL/11dXLbVF24pN04A6QEHF86UooPvCPqmwCcO2J5jpz7e2tHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+Fyu8xt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5ENhQIST;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50680606A32C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 20:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A23606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 20:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A23606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+Fyu8xt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE171F000D9;
-	Thu, 17 Dec 2026 20:06:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537984;
-	bh=pr1ZGZlGhLrfD3Qf67+6WfjFAQWxeGmb4kNZyS4DV7I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H+Fyu8xt1L3zcqdh+7BzKib14TzUGDKHVMDBF5dvUGSRGdwJHbrAZ6kXYqAI2No4H
-	 9CdFMX2oXtEWiBDfWcH20yBQfEuN+LW+/lPwnQ9V1wfnNvzfgOPnFjItGs6GzK9xV8
-	 QHgMmxACJmPSyKHd++/GUQMIy8f+fXKA1IRoSi2CwIY9ztch9iLQtEYJdOzUP47NR+
-	 R+jut05+Ec1drH+GBcTS778ptYWYBB8U/iVIt24I2Fb+yHJbbJ3GBIGgzGLtojUJfx
-	 xoYrBcmXA88W6Z56e8pD+svnUw06spDYISeitXi7+t4VH79jJA7xIj+ZbGnx93oka7
-	 EpDDaLRYRDA9A==
-Message-ID: <sashiko-outbox-276111@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 32/36] media: qcom: av1e: Scale the clock and bandwidth
- with the load
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-33-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-33-dipayaan.roy@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5ENhQIST
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id eCxmx3i96V16IeHn4xBOEL; Thu, 17 Dec 2026 20:09:26 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eHn4xJxJsqJ31eHn4xeDhb; Thu, 17 Dec 2026 20:09:26 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b244176
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=MO0KxLtrXCYdb8DCExkA:9
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Z6vwfYSorf4t7qtbpthtIyaHcVjNc5GKkF2JwWb0S+s=; b=5ENhQISTiAkaHmjx2cQYDpjMLu
+	l9aS1LfAUBCJUjDICctutGFtl0kPMAgOnoKQTUanvzNL+Bbz7hbcBG7Wy1RK/bDd8v8aJD7LdIjuI
+	8r8WCtoSmnkvC96zQJr87SMH9VnbK96oTr+H8NGBx5ZwZv55TcqiusiQOJzCelmJcTYNcrz2iOBjU
+	89SB+cFZ/E0kTEw72jESCOEnhcOW7JN0On1hH8i0GFC4jhp1puhFP9BEfFTWliZjy2Uva6ys7TPxo
+	jlIUbWxVgkL+//IuahiifVFP4IK+hLu+psaokfXZcGuUtICT7/U0IGhIQeNtim9exGB46QjDCc1XC
+	YqIPLy3A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35806 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeHn3-000000049yW-34BF;
+	Fri, 18 Dec 2026 01:39:25 +0530
+From: Guenter Roeck <linux@roeck-us.net>
+To: linux-hwmon@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	devicetree@vger.kernel.org,
+	Sheng-Yuan Huang <syhuang3@nuvoton.com>
+Subject: hwmon: (emc1403) Add support for Nuvoton NCT7719W
+Date: Thu, 17 Dec 2026 12:09:18 -0800
+Message-ID: <20261217200924.989903-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,73 +84,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:06:24 +0000
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeHn3-000000049yW-34BF
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35806
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfA+od4xsAAM4tXNrwrlpKOPiFkMkYNlVSTaEF5FByGGe4KrW4y4GlfisJGuK1QKmtzSGdfHa4PONxIoLtrsUG9rkF35VDp0RnKAv5hqSshqNec/hJzdQ
+ /m/1zF568fWh08Dbxo80MOlpgFuaSnIi5TayFrxaaGLyaFXNkqAqDWPIAPWzXr3DLf4GUkOv+5EYQ1LU3qAqNm4SNH85UCoYbaqGl8Ru7UE9GRgf5FVvbEkB
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: qcom: av1e: stale sess->mbps inflates load after reset
-  or suspend
---
+This series adds support for the Nuvoton NCT7719W 3-channel (1 local,
+2 remote) thermal sensor to the emc1403 driver, along with bug fixes and
+preparatory cleanups identified during development and review.
 
-commit 6df1268e7c3b97c720a599ea96eb561e77a522df
-Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+The NCT7719W shares the EMC1403 register layout for temperature inputs,
+limits, status, fault, hysteresis, and conversion rate registers, with
+separate write addresses (reg + 6) for registers 0x03..0x08, signed two's
+complement values (8-bit local, 11-bit remote), 5-bit critical-only
+hysteresis, and conversion rates up to 16 Hz.
 
-media: qcom: av1e: Scale the clock and bandwidth with the load
+Patch overview:
 
-This commit tracks each started encoder session's load in macroblocks per
-second and scales the AV1E core clock OPP and DDR interconnect vote
-linearly with the total load across active sessions.
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
-/platform/qcom/av1e/av1e_core.c
-> index 2e437ec7cd3fc..7e57f0163c1bd 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_core.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-
-[ ... ]
-
-> @@ -464,6 +470,42 @@ void av1e_core_fatal(struct av1e_core *core, const c=
-har *reason)
->  	queue_work(system_freezable_wq, &core->reset_work);
->  }
-> =20
-> +/*
-> + * Sum the session loads and rescale the clock and the bandwidth when th=
-e sum
-> + * changes. Called under core->lock; a collapsed core picks the load up =
-at the
-> + * next power on.
-> + */
-> +void av1e_core_update_load(struct av1e_core *core)
-> +{
-> +	struct av1e_session *sess;
-> +	u64 sum =3D 0;
-> +	u32 load;
-> +	int ret;
-> +
-> +	lockdep_assert_held(&core->lock);
-> +
-> +	spin_lock(&core->sess_lock);
-> +	list_for_each_entry(sess, &core->sessions, list)
-> +		sum +=3D READ_ONCE(sess->mbps);
-> +	spin_unlock(&core->sess_lock);
-
-[Severity: Medium]
-Can this loop count stale sess->mbps values from dead sessions after a
-core reset or system suspend?
-
-sess->mbps is only cleared in av1e_session_stop().  When
-av1e_core_teardown() resets the core after a firmware error, aborted
-sessions stay on core->sessions with their old sess->mbps until userspace
-stops or closes them.
-
-Once another client reboots the core and bumps core->boot_id,
-av1e_core_update_load() still counts those dead sessions, pinning the
-core clock OPP and DDR bandwidth vote at an inflated level.
-
-Filtering by sess->boot_id =3D=3D core->boot_id here would prevent dead
-sessions from carrying their load across boots.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D32
+  1/6: Fix diode fault reporting on EMC14x2 chips, which report external
+       diode fault status in bit 2 of register 0x02 rather than register
+       0x1b (regression from the with_info API conversion).
+  2/6: Fix negative 8-bit temperature limit writes (masking regval with
+       0xff) and signed hysteresis clamping (lowering the minimum bound
+       to -255000 mC) on EMC1428/1438.
+  3/6: Add the nuvoton,nct7719 compatible string to the smsc,emc1403
+       devicetree binding.
+  4/6: Clear the standby bit (register 0x03 bit 6) during probe so
+       conversions are active even if the sensor was left in standby mode.
+  5/6: Centralize per-chip capabilities in static const descriptor structs
+       attached via I2C/OF match data, removing scattered enum checks.
+  6/6: Add driver support, I2C detection, Kconfig text, and documentation
+       for the Nuvoton NCT7719W using a custom SMBus regmap_bus.
