@@ -1,57 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535413;
-	b=G/vO1+zMwkUwrDhf4uA/i+cKZRE0o+rvxqy9PMuJI2Oro/uKb8hSZ/1YxrQMtJnWT1LO
-	 cA/7BzbDMSnSV+fXeIyyx7mdyAg+GT5fn3jAu/emcgdtWTczlHhUn3fdWNnZpSQJV1msE
-	 SX/y3weMdsgMda0VmrAl/BXZOyJYQOKhiwPbzj7vcocLLIptqV9mEmqPLq4IUMuTBV2qi
-	 cfNPqFbuAuXbisddggYUTLhy5gO3RgDqRN74mlxOYX7FOPaCPB6ngf0MlCvLmxvBR8Mj4
-	 yBg73peMPlZhAS6ZXSF0ePyLjySfjTT9uItF5R1Br6vSotoNiALqMuAOGEgsAdrQ9Ww==
+	t=1797535516;
+	b=sqxfJmEmlC1QQpPDkepJb5uePhkrjiWksRCtAe583VPEpE29PLDw1pmzMZXzDegYt8NV
+	 kkU6UFzbkHFekodwEnwO1vrPr5Aw9omphe8ocAJQ1YvSi6i1pfHMRcrwM04ow8MEDa3ew
+	 HtMvK99KYgNtJyNlrYC3yH298tp+wmkSTy+XjWtLZdXjnTWEK4q7usAJ1x7jW/ugm3086
+	 5w5hNGS0WbgLzPxPqkl5Hi2mFXXvCifNbEnCDgz+2YiIGTaJRoz0gk2VgGoeQxgcYQI2l
+	 Qz+9cljwxIXXfB+HhAW9tCzoyR5+f0EolIr1n0hVbhaqkomjNFEe+dTFuW2d6nbNL3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535413;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MZq7pJzpzYcu33Ln961R0HC5xbtIFdkwg73yBhQI2JE=;
-	b=LhECAePK6Tg1Jd+/cd9xc7rl3XSCrZRpyY3BjgP4PS00dOlLz3+mhFH0qa9YHZ5lsgdk
-	 jJPsDUhY7Z6jLdy6vrDIV8BvazNRIMzsKrWMvTCspD7N7m7cQQ5fG8hzdEaJ1p8dQK9Pt
-	 atoB4ec0oMK9feZlKORMMbDBSd158U0BfLS5m9+ob4dDdUQRKwNOq0n1J2pudyo0gPAOy
-	 wLUyWGlAIKvvChCi3U7gXcKJWVxwQnVvyANd4bxOmfQqd/lmLpZYL9HuExvWuRjVcZw9L
-	 CVl2ikSanH5RF4gydQZedgPEjWZHTZBZXH5cHtiCzJjvNMBVDUgfRKdyjoPamSDVZmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535516;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=xUEJgB0wXlXu3ngpEo9uq8Irrf1Do+dzzyml1vjCcqQ=;
+	b=LyPFZuH8ERoqwkyu3UCb3yxsTu1Y8vGlacvIIpglbtIZSesCSeSAWaH8To5DZlL5vtTD
+	 NPwmfY0JyeP+FT6WAMG39Hnh/vUbImQxrNQGzfysS0zjYOT9YKqi3cWvKjD6iGVMTflbl
+	 Oge6FoKVXLuS5A2KltP2Hz22WNI/UAY1VRESGdJ8kSwJDU2BWUuN6LXZvySNZ6t17kWo6
+	 cQzvlo8YVZcWGxlx1KWBgHmcOlG+v8eGZ0MSqQCyvFJglfujbnZYM46gbpiVZui/AMbJM
+	 iKjecDfgIyD0tXxZ4l0rhVrYdTZ6wh5j8ot+Xsv8Kb5tTPm9EVy+P5LcZ/IB+whAmMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzOHe0Ce;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ee5OeC2t;
+	arc=none smtp.remote-ip=209.85.216.100
+Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959D3606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEBC606A32E
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBEBC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzOHe0Ce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35BE61F000D9;
-	Thu, 17 Dec 2026 19:23:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535413;
-	bh=MZq7pJzpzYcu33Ln961R0HC5xbtIFdkwg73yBhQI2JE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LzOHe0CeAiFAaZyd07/XW0gFRqU1ZZQaWUJcjPhcm11AQ4WVdTg+pMptS/YlMR0dg
-	 VjgbQptJcqvxmvZXzDlcocLzncsqHbpRiy2q/kYhUHFzNSItJ/ReegOfMgkHs4Fndp
-	 bS6s2ReC18PnwQl44N6hDcyh4+kmNhyTxyREX76BlHxSXRZMTVGfqipNG9UWhqBYAL
-	 A4glQzPkTZosfDbz2iMcek0sfYvzV/8l2wZLEcXiQjru2S9FuEQpWfODjUMwp9xHxj
-	 2nohUqeoBfymWWeBDDwJTYifFbgcNgFqXXzJXma2kuIs+79Y9tOrm32ComrGAamSPO
-	 d1rB5jJK+yCcw==
-Message-ID: <sashiko-outbox-276045@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 14/36] media: qcom: av1e: Wait for the HFI system init
- responses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-15-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-15-dipayaan.roy@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ee5OeC2t
+Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so521829a91.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:25:15 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797535515; x=1798140315;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xUEJgB0wXlXu3ngpEo9uq8Irrf1Do+dzzyml1vjCcqQ=;
+        b=tr0cHCBLOuhXvwFMKp3sXcSw8cDs8F/6r+JkORxpfJGP1lfONcFgQqdPooLwY16elm
+         cKR7W+uep7V4P16m/QSmgRxGmCWERcuGb94NgX71I396pCZsNvXqUYBzCVsZgym+0lJM
+         7Set388t6bx0QVw4bUFtnihDTwDLeUZ63HOUzVGps9qlcJvj8cC+8ll1WPBjslvsAmGl
+         S5OIVx29RPOKCqGKT6J1xKagqve+E3B/0AQXza3ukQsRBAL238ltJxSEjQKqmDLZdxba
+         Pf9a3DswpC2MMHZqMoOM8C3SdJ31N/i7LqEBIhB665K6MpynTRvidIcs+Sbci0j6WT0l
+         aBoQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCwJBezYJi4HucGPhMDvrzTH2wQaIiAqwKwb9sL9IQG7Tp/aQWQ5WO1PgbSCq4AhyFG8yEsPVfrtBG@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBAbChyRhssFp0RBzkgN8QR6t6KbuR4gGctWZlCgATVmNL0F/q
+	gentcne0Oq0lppy5S6w2Q5WlkOy5hg7MFrEI0WxSlyoPgnrakmE7XvpD7i4sApvEBTGfc2UywTT
+	LXakMg/gTe/45JvW8o7XkiyWYAI1nfz1wEhTho9h+Mn81FtyBmVRUfMHAW7MLNkCQu4NYIXc8bg
+	bd9qdXDURH1QNCtw0HowXusNjV99lXvoS3WHTHO3xGTsTjv89Z4z1Dly86Df7aabF/YE06+Sz+3
+	Q/79hq8wlUJPNhG4+u1jA==
+X-Gm-Gg: AZFdTZc8ILbwMpKYyb7hX4/5LkicXoXio/ae+Tkr9H2Uip6DN+ttdDYSzWOD//drfFI
+	yeVKKR/tAI3nG6Ly8Z0JE5JdG9dVrpWwQUGhNYh7PWFsxfmD+K+9aicc/ZoXAeSCVuA7ykLs08X
+	FjgiA4brkipwJ5QxpBAVq2dZatZXMwnAewqb12MeaELnTGQ8tdWYqggNjAWDA94Bfn5wzXEkH8G
+	IkBA7aNsCvjzc2rO3rId/mJXNhRGtJmBkm+8k0gyff0v1VpoE6+z41bD36Q4YumJM/GzD+FrdNW
+	UvHHh2sOY7NBIkBPX9vFk1dMZuwrUrf5vOr/N3IzIBCwu3ei1A9neS8h1uVteT7UucTBlzibd2Z
+	0ZFysAlFjArtM8COQBo0VERvQVDgKDoNuu4Cg9EJ3enEh/5r5a/Aurx81WDC0hXz8iujeAkvzbu
+	aPIJGXEgoGvTnF4B2/wNXVokLOtat6vUjLkBG4awairY92Oo0RHOU=
+X-Received: by 2002:a17:90b:52c8:b0:3b4:1982:473b with SMTP id 98e67ed59e1d1-3b96fe34bb9mr1879105a91.18.1797535515075;
+        Thu, 17 Dec 2026 11:25:15 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b96b148b36sm1255847a91.3.2026.12.17.11.25.14
+        for <devicetree@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:25:15 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55effa881b1so17179341cf.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:25:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797535514; x=1798140314; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xUEJgB0wXlXu3ngpEo9uq8Irrf1Do+dzzyml1vjCcqQ=;
+        b=Ee5OeC2tTXrm9fGMcukit49tYVMnjRaWGKpxxbcoaRFJntqDx7eRjKmbVPtceZXsOm
+         coi3LWvKBgqP0zxhh2GY8qv4jmojDd/7FUKl1qKGcgP/8FdhzGEqKICuLVZWnayRvmP7
+         FX2OMpNZKPkfiUz+kjvntsgtG12k3DaKl84MI=
+X-Forwarded-Encrypted: i=1; AL+hErHznhVMLlmY0jsUQJWbvsnF8h0qHnXGY5c295p/oi+ZEgpsQ3QQrlJmeLw//p2kBV8hU7QqAEypJcrX@vger.kernel.org
+X-Received: by 2002:a05:622a:1788:b0:55e:b02a:12b5 with SMTP id d75a77b69052e-56050ab9676mr50891321cf.46.1797535513212;
+        Thu, 17 Dec 2026 11:25:13 -0800 (PST)
+X-Received: by 2002:a05:622a:1788:b0:55e:b02a:12b5 with SMTP id d75a77b69052e-56050ab9676mr50890481cf.46.1797535512545;
+        Thu, 17 Dec 2026 11:25:12 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bea5bsm50486466d6.4.2026.12.17.11.25.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:25:11 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	andrew+netdev@lunn.ch,
+	andrew@lunn.ch,
+	bcm-kernel-feedback-list@broadcom.com,
+	bridge@lists.linux.dev,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	coreteam@netfilter.org,
+	davem@davemloft.net,
+	devicetree@vger.kernel.org,
+	edumazet@kernel.org,
+	f.fainelli@gmail.com,
+	fw@strlen.de,
+	horms@kernel.org,
+	idosch@nvidia.com,
+	jonas.gorski@gmail.com,
+	krzk+dt@kernel.org,
+	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	olteanv@gmail.com,
+	pabeni@redhat.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
+	rafal@milecki.pl,
+	razor@blackwall.org,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org,
+	willemb@google.com
+Subject: [PATCH net-next v4 0/8] Add Northstar FA TCP/UDP NAT offload with per-flow bridge validation
+Date: Thu, 17 Dec 2026 11:24:49 -0800
+Message-ID: <20261217192457.2164510-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,299 +137,172 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:23:32 +0000
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] media: qcom: av1e: missing release-acquire ordering on
-  core->state
-- [Medium] media: qcom: av1e: qheader_rx_req left cleared after MsgQ
-  drain
-- [Medium] media: qcom: av1e: missing mb() after qheader_read_idx update
-- [Low] media: qcom: av1e: missing packet framing checks in
-  av1e_hfi_check_sys_resp()
-- [Low] media: qcom: av1e: stale msg_scratch read on short SysInit
-  packet
-- [Low] media: qcom: av1e: unaligned u32 dereference in
-  av1e_hfi_queue_try_read()
-- [Low] media: qcom: av1e: equal out-of-range queue indices masked as
-  -ENODATA
-- [Low] media: qcom: av1e: missing linux/types.h include in
-  av1e_hfi_queue.h
---
+Add nftables flowtable offload for the original flow accelerator in
+BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
+and exception paths, cached-owner validation, per-flow bridge cache
+revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
+and a qualification guide.
 
-commit fa35bb75d00fe331900d902ae4ac8f6708af26ca
-Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Support a standalone WAN opposite an untagged LAN bridge with wired
+ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
+and UDP SNAT/DNAT can use FA; software members keep software forwarding.
+Two standalone DSA router ports remain supported. Require distinct
+LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
+network namespace. Include only physical wired DSA ports in that table.
 
-media: qcom: av1e: Wait for the HFI system init responses
+GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
+and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
+exceptions outside FA. Both protocols require the auxiliary connection.
+Shared source-MAC guards force continued tuples arriving on another
+physical port through Linux learning. Resource exhaustion preserves
+software forwarding. Existing device trees must explicitly opt in.
 
-This commit adds message queue reading and polls for the firmware's HFI
-system init responses (interface version, codec caps, and HFI_CMD_INIT)
-before marking the AV1E core initialized.
+Changes in v4:
+  - Rebase onto net-next/main at 06497eda6e95 ("net: dsa: netc: Hide
+    multicast entries from FDB dump").
+  - Add Reviewed-by: Rob Herring (Arm) <robh@kernel.org> to the binding
+    patch. Its schemas are unchanged from the reviewed v3 version.
+  - Drop the prepended Broadcom tag link-local prerequisite, now upstream
+    as ae8e5ef9fa9e. Keep the four remaining independent prerequisites
+    separate from the eight FA feature patches.
+  - Adapt the ownership prerequisite to the synchronous flowtable purge
+    introduced by net-next. Retain one-shot teardown and release the
+    admission bit after inline destruction as well as normal GC. Add a
+    regression that fails before this adaptation and passes afterwards.
+  - Allocate DSA_TAG_PROTO_BRCM_FA value 39, following the new upstream
+    LAN9645X and RZ/T2H protocol allocations. Resolve the B53 and test
+    integration against the new baseline.
+  - Preserve the edited v3 commit messages, refresh per-patch changelogs
+    and repeat build, KUnit, binding and exported-mail validation.
 
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
-/platform/qcom/av1e/av1e_core.c
-> index 27173bc6d133d..8af93bba7f9d2 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_core.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+Changes in v3:
+  - Replace the FA-only binding fragment with a complete BCMA GMAC
+    schema referencing Ethernet and MDIO common schemas. Reject unknown
+    properties and remove the exact unit-address constraint.
+  - Replace global FDB notifications and namespace-wide generations with
+    per-flow bridge-path validation during GC and admission. Retain
+    validation-only routes for software bridge caches, including
+    hardware-capacity fallback; leave other MACs and bridges cached.
+  - Keep bridge learning and packet lookup unchanged. Document recovery
+    through GC and queued hardware deletion, including transient loss
+    while a moved client's old owner retires.
+  - Split the cached-owner API, bridge GC and STP accessor preparation.
+    Pair the STP accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
 
-[ ... ]
+Changes in v2:
+  - Support the usual bridged-LAN router layout and software members,
+    with shared source guards and ordinary LAN switching preserved.
+  - Validate actual cached routes and neighbours without creating entries;
+    obtain the authoritative reverse peer MAC for ingress guards.
+  - Strengthen TCP control, next-hop, route-policy, low-MTU, exception
+    guard and notifier lifetime handling, and expand qualification.
 
-> @@ -164,6 +171,9 @@ int av1e_core_init(struct av1e_core *core)
-> =20
->  	core->state =3D AV1E_CORE_INIT;
-> =20
-> +	dev_info(core->dev, "AV1E core initialised, HFI host 0x%x engine 0x%x\n=
-",
-> +		 core->intf_ver.host_intf_ver, core->intf_ver.engine_intf_ver);
-> +
->  	mutex_unlock(&core->lock);
+Dependencies:
+The base-commit trailer identifies the net-next snapshot. The four
+prerequisite-patch-id trailers identify the independent fixes supplied
+in the accompanying dependency bundle, applied in this order:
 
-[Severity: Medium]
-Does publishing core->state =3D AV1E_CORE_INIT here need release-acquire
-ordering with the unlocked fast path at the start of av1e_core_init()?
+  net: ethernet: bgmac: validate RX length against the DMA packet capacity
+  netfilter: flowtable: do not forward frames not addressed to the host
+  netfilter: flowtable: retain offload ownership until deletion completes
+  net: ethernet: bgmac: update netdev MTU after changing the MAC
 
-av1e_open() calls av1e_core_init() without holding core->lock, and the fast
-path checks READ_ONCE(core->state) =3D=3D AV1E_CORE_INIT without an acquire
-barrier:
+Fresh validation of v4:
+  - 39/39 combined QEMU KUnit cases, including the synchronous-purge
+    regression, cached-route/FDB checks, source guards, RCU STP reads
+    and Broadcom tags. The standalone ownership suite passes 4/4.
+  - ARM W=1 module image, full module link/modpost and targeted built-in
+    and FA/bridge-disabled builds. Existing unrelated full-build warnings
+    are recorded separately; changed files introduce no warnings.
+  - Binding meta-schema, YAML lint/style and both compiled examples.
+    Both schemas match the reviewed v3 content byte-for-byte.
+  - All eight feature patches pass checkpatch.pl --strict without
+    suppressions. All four dependencies and eight features replay in
+    order and reproduce every intermediate tree and the final source.
 
-CPU0                                CPU1
-av1e_core_init()                    av1e_open() -> av1e_core_init()
-  core->caps.codec =3D ...
-  core->state =3D AV1E_CORE_INIT;
-                                      READ_ONCE(core->state) =3D=3D AV1E_CO=
-RE_INIT
-                                      return 0;
-                                    /* reads stale or zero core->caps */
+Earlier hardware qualification on BCM953012ER / BCM53012 ran on December
+2, with binding qualification extended on December 9. It covered TCP/UDP
+SNAT and DNAT in classic, software-flowtable and hardware modes; payload,
+checksum, TTL and raw-key checks; unrelated FDB churn; continued-tuple
+movement; mixed software/hardware forwarding; and ingress guards.
+That hardware campaign has not been repeated on the v4 rebase. No fresh
+24-hour soak or actual WLAN-radio test is claimed. The prior software
+bridge member was emulated with veth. BCM4708/BCM53011 hardware, every
+physical LAN port, FA2/FA+, PPPoE and maximum throughput remain outside
+this qualification. Register access still depends on the bootloader's
+GMAC3 state as documented.
 
-On weakly ordered architectures such as ARM64, a concurrent opener can
-observe AV1E_CORE_INIT before the initialization stores to core->caps and
-core->intf_ver are visible.  Commit "media: qcom: av1e: Recover from
-firmware exceptions" later converts this store to WRITE_ONCE(), which still
-leaves the ordering gap; pairing smp_store_release(&core->state,
-AV1E_CORE_INIT) with smp_load_acquire(&core->state) closes it.
+v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
 
-[ ... ]
+OpenAI Codex assistance covered implementation, tests, documentation,
+lab orchestration and submission preparation. For v4 this included the
+requested rebase, conflict resolution, the purge-path regression and
+adaptation, validation and this cover letter, using kernel sources,
+the existing series and supplied review feedback.
 
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c b/drivers=
-/media/platform/qcom/av1e/av1e_hfi_packet.c
-> index 2e876e478b8b5..d38c55fbe7c20 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+Florian Fainelli (8):
+  dt-bindings: net: describe the Northstar flow accelerator
+  net: dsa: add Broadcom FA metadata and IPv4 exception paths
+  net: flow_offload: allow drivers to validate and invalidate cached
+    paths
+  netfilter: flowtable: revalidate cached bridge destinations during GC
+  net: bridge: allow RCU readers of the port STP state
+  net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
+  net: add KUnit coverage for FA and flowtable path validation
+  docs: net: document Northstar FA setup and NAT qualification
 
-[ ... ]
+ .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
+ .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
+ .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
+ .../device_drivers/ethernet/index.rst         |    1 +
+ MAINTAINERS                                   |    7 +
+ drivers/net/dsa/b53/Kconfig                   |   12 +
+ drivers/net/dsa/b53/b53_common.c              |  520 +++-
+ drivers/net/dsa/b53/b53_fa_test.c             |  124 +
+ drivers/net/dsa/b53/b53_priv.h                |   16 +
+ drivers/net/dsa/b53/b53_regs.h                |   39 +
+ drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
+ drivers/net/ethernet/broadcom/Kconfig         |   39 +
+ drivers/net/ethernet/broadcom/Makefile        |    1 +
+ .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
+ drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
+ drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
+ drivers/net/ethernet/broadcom/bgmac.c         |   30 +
+ drivers/net/ethernet/broadcom/bgmac.h         |    2 +
+ include/linux/dsa/brcm.h                      |   34 +
+ include/net/dsa.h                             |    2 +
+ include/net/flow_offload.h                    |   14 +
+ include/net/netfilter/nf_flow_table.h         |   11 +-
+ net/bridge/br_stp.c                           |    9 +-
+ net/dsa/Kconfig                               |   23 +
+ net/dsa/tag_brcm.c                            |  166 +-
+ net/dsa/tag_brcm_test.c                       |  200 ++
+ net/netfilter/Kconfig                         |   15 +-
+ net/netfilter/nf_flow_table_core.c            |   22 +-
+ net/netfilter/nf_flow_table_core_test.c       |  274 ++
+ net/netfilter/nf_flow_table_offload.c         |  174 ++
+ net/netfilter/nf_flow_table_offload_test.c    |  243 ++
+ net/netfilter/nf_flow_table_path.c            |    3 +
+ net/netfilter/nft_flow_offload.c              |    6 +-
+ 34 files changed, 5771 insertions(+), 34 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+ create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+ create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+ create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
+ create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
+ create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
+ create mode 100644 net/dsa/tag_brcm_test.c
+ create mode 100644 net/netfilter/nf_flow_table_offload_test.c
 
-> @@ -94,3 +95,87 @@ int av1e_hfi_build_cmd_prop(struct av1e_hfi_data *hfi,=
- u8 *scratch, u32 scratch_
->  					 cmd_prop, host_flags, payload_info,
->  					 &hfi->curr_packet_id);
->  }
-> +
-> +/*
-> + * Checks shared by the SysInit responses: no session, at least min_size=
- and
-> + * at most the bytes read from the MsgQ, then the firmware flags, which =
-are
-> + * separate bits.
-> + */
-> +static int av1e_hfi_check_sys_resp(struct av1e_core *core, const char *n=
-ame,
-> +				   const struct av1e_hfi_pkt *pkt, u32 read_len, u32 min_size)
-> +{
-> +	u32 flags =3D pkt->packet.flags;
-> +
-> +	if (pkt->header.session_id || pkt->header.size < min_size ||
-> +	    pkt->header.size > read_len) {
-> +		dev_err(core->dev, "%s resp: unexpected session_id %u / size %u (min %=
-u read %u)\n",
-> +			name, pkt->header.session_id, pkt->header.size, min_size, read_len);
-> +		return -EBADMSG;
-> +	}
 
-[Severity: Low]
-Should av1e_hfi_check_sys_resp() also validate pkt->header.num_packets =3D=
-=3D 1,
-pkt->packet.size, and pkt->header.size =3D=3D read_len?
-
-If the firmware packs multiple packets into one message or sets
-pkt->packet.size smaller than min_size - AV1E_HFI_HEADER_SIZE, callers such
-as av1e_hfi_process_prop_caps_resp() read trailing bytes or the next packet
-header as payload words and silently discard any remaining packets in the
-message.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c b/drivers/=
-media/platform/qcom/av1e/av1e_hfi_queue.c
-> index f05813f73c680..72cd42c03e947 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
-> @@ -27,6 +27,81 @@
-> =20
->  #include "av1e_core.h"
->  #include "av1e_hfi_queue.h"
-> +#include "av1e_vpu_common.h"
-> +
-> +static int av1e_hfi_queue_try_read(struct av1e_iface_q_info *q, u32 buf_=
-size, u8 *buf,
-> +				   bool *tx_req_set, u32 *read_len)
-> +{
-
-[ ... ]
-
-> +	/* Queue is empty: ask for an interrupt with the next packet, then look=
- again */
-> +	if (read_idx =3D=3D write_idx) {
-> +		WRITE_ONCE(qhdr->qheader_rx_req, 1);
-> +		/* The FW sees rx_req before the write_idx read, a packet it adds is n=
-ot missed */
-> +		mb();
-> +		write_idx =3D READ_ONCE(qhdr->qheader_write_idx);
-> +		if (read_idx =3D=3D write_idx)
-> +			return -ENODATA;
-> +	}
-> +
-> +	if (read_idx >=3D q_size || write_idx >=3D q_size)
-> +		return -EINVAL;
-
-[Severity: Low]
-Should the read_idx >=3D q_size || write_idx >=3D q_size check happen befor=
-e the
-read_idx =3D=3D write_idx empty-queue branch?
-
-If both indices in shared DMA memory are corrupted to the same out-of-range
-value, this writes qheader_rx_req =3D 1 and returns -ENODATA instead of
--EINVAL, causing av1e_hfi_handle_sys_init_resp() to spin for the full
-timeout instead of failing immediately.
-
-[ ... ]
-
-> +	if (read_idx + sizeof(u32) > q_size) {
-> +		for (i =3D 0; i < sizeof(u32); i++)
-> +			size_bytes[i] =3D qstart[(read_idx + i) % q_size];
-> +	} else {
-> +		pkt_size =3D *(u32 *)(qstart + read_idx);
-> +	}
-
-[Severity: Low]
-Can *(u32 *)(qstart + read_idx) perform an unaligned 32-bit dereference?
-
-Neither read_idx nor pkt_size is validated for 4-byte alignment, and the
-wrapping branch above explicitly anticipates an unaligned read_idx.  For an
-unaligned read_idx with read_idx + sizeof(u32) <=3D q_size, this cast is
-undefined behavior and triggers CONFIG_UBSAN_ALIGNMENT reports; using
-get_unaligned() or memcpy() avoids it.
-
-[ ... ]
-
-> +	/* Payload reads are done before the slot is released. */
-> +	mb();
-> +	WRITE_ONCE(qhdr->qheader_read_idx, new_read_idx);
-> +
-> +	/* clear qheader_rx_req since the queue is not empty */
-> +	if (new_read_idx !=3D READ_ONCE(qhdr->qheader_write_idx))
-> +		WRITE_ONCE(qhdr->qheader_rx_req, 0);
-
-[Severity: Medium]
-Can qheader_rx_req stay cleared to 0 after the message queue is drained?
-
-av1e_hfi_queue_try_read() clears qheader_rx_req while packets remain queued,
-but never re-arms it to 1 when the final packet empties the queue.  Because
-the firmware batches the three SysInit responses, reading the first response
-clears qheader_rx_req, and after consuming HFI_CMD_INIT,
-av1e_hfi_sys_init_step() returns 0 without an extra empty read to set
-qheader_rx_req back to 1.
-
-The -EBADMSG drop path earlier in av1e_hfi_queue_try_read() likewise sets
-qheader_read_idx =3D write_idx without restoring qheader_rx_req.  Leaving
-qheader_rx_req cleared on an empty queue can suppress firmware interrupts
-once IRQs are enabled.
-
-> +
-> +	*tx_req_set =3D READ_ONCE(qhdr->qheader_tx_req) =3D=3D 1;
-
-[Severity: Medium]
-Is an mb() missing between updating qheader_read_idx and reading
-qheader_tx_req (and qheader_write_idx)?
-
-The queue headers are mapped with DMA_ATTR_WRITE_COMBINE in
-av1e_hfi_queues_allocate().  On ARM64, the load of qheader_tx_req can be
-reordered ahead of the store to qheader_read_idx:
-
-CPU0                                VPU firmware
-WRITE_ONCE(qheader_read_idx, new)
-  (buffered in write-combine)
-                                    qheader_tx_req =3D 1
-                                    read qheader_read_idx (stale, full)
-                                    wait for HOST_INT_REQ
-READ_ONCE(qheader_tx_req) =3D=3D 0
-  skips av1e_vpu_host_int_req()     <-- missed wakeup
-
-When tx_req_set is false (or on the -EBADMSG drop path, which also skips
-checking qheader_tx_req), no barrier drains the write-combined header stores
-either.  Adding an mb() after writing qheader_read_idx, mirroring the empty
-queue path above, orders the store before the qheader_tx_req check.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h b/drivers/=
-media/platform/qcom/av1e/av1e_hfi_queue.h
-> index b0169984bab2e..66d904aec0612 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
-> @@ -11,6 +11,7 @@ struct av1e_core;
->  int av1e_hfi_queues_allocate(struct av1e_core *core);
->  void av1e_hfi_queues_init(struct av1e_core *core);
->  void av1e_hfi_queues_deallocate(struct av1e_core *core);
-> +int av1e_hfi_msgq_read(struct av1e_core *core, void *buf, u32 buf_size, =
-u32 *read_len);
->  int av1e_hfi_cmdq_write(struct av1e_core *core, const void *pkt);
-
-[Severity: Low]
-av1e_hfi_queue.h now uses u32 without including <linux/types.h>, which
-breaks compilation if it is included before a header that pulls in
-<linux/types.h>.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c b/drive=
-rs/media/platform/qcom/av1e/av1e_hfi_response.c
-> new file mode 100644
-> index 0000000000000..bc88567c17a48
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
-
-[ ... ]
-
-> +static int av1e_hfi_process_sys_init_resp(struct av1e_core *core, struct=
- av1e_hfi_pkt *pkt,
-> +					  u32 read_len)
-> +{
-> +	int ret;
-> +
-> +	switch (pkt->packet.type) {
-> +	case HFI_PROP_INTERFACE_VERSION:
-> +	case HFI_PROP_CODEC_CAPS:
-> +	case HFI_CMD_INIT:
-> +		break;
-> +	default:
-> +		dev_warn(core->dev, "sys init: skipping packet 0x%08x\n", pkt->packet.=
-type);
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Can this switch read stale bytes from msg_scratch when the firmware sends a
-short packet?
-
-av1e_hfi_queue_try_read() accepts packets as small as sizeof(u32) and copies
-only read_len bytes into the reused msg_scratch buffer.  Checking read_len
-against AV1E_HFI_HEADER_SIZE + AV1E_HFI_PACKET_SIZE before inspecting
-pkt->packet.type prevents silently skipping a truncated packet or returning
--EPROTO based on leftover bytes from the previous message.  Similarly,
-av1e_hfi_check_sys_resp() reads pkt->packet.flags and logs
-pkt->header.session_id before verifying read_len >=3D min_size.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D14
+base-commit: 06497eda6e95608178ea0fa6a64214e4936ebee2
+prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
+prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
+prerequisite-patch-id: cca662d83a3dd8c491d79fb30258117d2e73d74d
+prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
