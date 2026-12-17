@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525382;
-	b=LXD4QyijM5OvGsOmKxD7pcotHEOtULYoWVEF0hxR0zmLYaMF6mmqMRNTf0eSE44rLbFt
-	 ln+fhmRnCgZzpWENkU2F6ukiG1dM4BeIMxXbFFYmLtJG1NFcS8Nm0HfaBAFkx7/PLPPyc
-	 JaXV5ITjvKdsobwGsSPfl2W6g/RKmZyYdINtAcqpuCpOohCxWZId9DoumGSZUy6XfS/NS
-	 FplBjyrGn/XEPDqW+nulz5jCzOxu5Wpn6y+xxS+rz24+orEinehq5D/1FsWOiaRGAqrps
-	 PPTAHOXZCL8vnFAG9SjON4l0s9awOVPmWAdKCgE0jII8WM/yGhh4p2PtaY8qokyHdlQ==
+	t=1797525865;
+	b=XwFf2AYCBetE1a7mo5vcFGaOFJeX2kWzQfsG9LK+XL1RvqGuvmlWY9BF7Zh+7u+anYzN
+	 jEzsutUifhEHnmPsrirnSjWLxA29EN+EMbPL1Ka2oz9l/i6CJMe2hq+hhzVL08JNzA2Zy
+	 xGf4p9u2OIYMVGcDWTa42/RhR7BJLU8zJGg5KW+BUYCiSCh7Yf8zdzDN4SzBLohZD6YSR
+	 x6fWqqFBVw3BjztKnE5ZnBLXE+YbQgIcd9/1AoQVHVlHeaqE3k/ThTOutB1lVzDvLi//t
+	 IgEZ6OWAtj4ik+iF62NJ8QtL2QKuWFkJR0aXeQB7QCYP0yrqst4NPo9f2RNQyUerZ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525382;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=h8TzqmNnf+u2LKFJJXXQtUN/cv1EZLd6Z5HQpwMztqw=;
-	b=MOFFLzsfveznLuElqDSEnzMxGNNeAI7pEX17rr08F3RzEhYY4L+pm1y7r9EIkSQ89R82
-	 z97gYeuIh2pHd5OqtGWs2+UpHfTY9GePjY3jpXJBPUc7RZhgwX1+DZjZ7zYzw+W4rewgE
-	 gC1b5Sgr35v2KCKGTVTHAO+zVtdIoAsI99C5B056IJ8ZUodG29+N1/oJc614iDlsoQ8KG
-	 8GzHUvuHnHNxGsK+aYZUVfptkIQOpEj4aWZlp/I24VnRsDiGV8hcpnr6PzQ/86Ldrryut
-	 +U2q9y7mMbH07e+x1Bqj+EBNIf5/fQ4Sy7/WMmYHcgXeZhJxPsnRZuy0bB6cHmymGUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525865;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UkqNlt3eELKPsIrl9gfVCIZB2VVvWFEbT8sfvMcTXTk=;
+	b=3MqYGYUcQpesNwIJql7fg+8IPBoXQFsLWVMSX/RaTEnDtpr+t/JqTNDdcT2TyYzyIbvQ
+	 9YKexhrq7RiQQ8R+cv5FZFdY1auQGrwuV6vcqbdP7h/rDa/8QSuHXXWcScVV8uZvGhzCe
+	 HMoYeNawfS77LzRcHnrKpBnridtFSEyPZZDTBJOH0/PIQgxI1E1xJ4RYPqqsIbT81IV6y
+	 eDr5JK6EISgyCP81iCCD65YU3OvEPz8fqm1cfhMpMvFbh48KXjlnos6TDE5U9sCzQ7Qm4
+	 UwVu99urt4B0HqF068Vh4jYEI0Oc7/09gPqyhpWfyUP6GbNyWNeiH/4ou/pWHJ4YZ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ;
-	arc=none smtp.remote-ip=91.218.175.142
-Received: from mta0.migadu.com (out-142.mta0.migadu.com [91.218.175.142])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewmOpE84;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCFA606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:36:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCFA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171B9606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=noWHeSNKGxwVh3J9Ek/nfEzkHrzSnwPA2oNDGdpBtZQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797525379; v=1; x=1798130179;
- b=AH1HFVRZphl5OwQFVKACCb68TViLqYk6WVaMohBATyY5I3Be8RI0i0q8vLzEeMAb0Q+cA6ex
- 6elAZwDiQim31lIdvE+rxPLQES1Wx6cDgpn0GyCIWvsJRCzGgcpjkrlSqLn++0jZe54B6X1m9bx
- D1r95IGirUX+iU3WUyFEH7Fw=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 43e9ee7edc57dc6d;
-	Thu, 17 Dec 2026 16:36:19 +0000
-X-Mizu-Trace-ID: 43e9ee7edc57dc6d
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewmOpE84
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F641F000DA;
+	Thu, 17 Dec 2026 16:44:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797525864;
+	bh=UkqNlt3eELKPsIrl9gfVCIZB2VVvWFEbT8sfvMcTXTk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ewmOpE84cfOVsXHqETIwNDTwK3onDwWDHX4/PIE9U/BvWzL3n4kCQ2afRTZ2RlIJs
+	 XZ31KfEqsTxYbPZgLD6h61hKfZWcfbpjCKas+jheq6/6Dq/ROVuBZtd2jUDsPh2N7u
+	 Ssh0WUPfH8CglDWHtApbryQdKmM+G81TWkqLzOzjp1A93G1Zsuq4wxVngwBZ2HsXmx
+	 Rvw2364ShWG7yEJA7VfadDjKl+Kj8GQvIOw5MIpgoQ+6lpV39JeFoS/Oj5HAKnd3ix
+	 a3BurQ9jPwYq7X1l1tzkFCJw4rB09lZDCcgqX5L3+0ERAe+MP8eLG7UDBlP75FZ6gh
+	 h6joYgAoeZ9SA==
+Message-ID: <sashiko-outbox-275685@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/5] arm64: dts: qcom: shikra: Add soundwire and
+ macro nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-shikra_audio_dts-v6-1-d316a60a2e4e@oss.qualcomm.com>
+References: <20261217-shikra_audio_dts-v6-0-d316a60a2e4e@oss.qualcomm.com>
+ <20261217-shikra_audio_dts-v6-1-d316a60a2e4e@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,103 +60,63 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 00:35:40 +0800
-Message-Id: <DNN5JXKYN2F2.1UT4BZ38XW2H5@linux.dev>
-Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
- APB clock
-From: "Ze Huang" <huang.ze@linux.dev>
-To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev> <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev> <sashiko-outbox-273571@kernel.org>
-In-Reply-To: <sashiko-outbox-273571@kernel.org>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 16:44:24 +0000
 
-On Thu Dec 17, 2026 at 1:10 AM CST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] dt-bindings: pinctrl: requiring clocks breaks K230 DT ABI
->   compatibility
-> - [Low] dt-bindings: pinctrl: Fixes tag predates canaan,k230-clk.h
->   header
-> --
->
-> commit 3fa2da2e8188f6ae70f3903a698d033849b71c28
-> Author: Ze Huang <huang.ze@linux.dev>
->
->> dt-bindings: pinctrl: canaan,k230: Require the APB clock
->>
->> The K230 IOMUX registers cannot be accessed with the APB clock gated.
->> Require the clock in the binding so DTs describe the hardware
->> dependency.
->>
->> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 =
-SoC")
->> Signed-off-by: Ze Huang <huang.ze@linux.dev>
->
-> [Severity: Low]
-> Should the Fixes tag pointing to 561f3e9d21a1 ("dt-bindings: pinctrl: Add
-> support for canaan,k230 SoC") be dropped?
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: shikra: swr0 and swr1 use deprecated
+  din/dout-ports
+--
 
-I'd keep the Fixes tag. It points to the binding that omitted the APB
-clock. A backport would also need the clock binding header introduced
-by 44730eac1778.
+commit 85ab2b5c9fdb01316aebeb956169ee456e3f1f9a
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-> The updated example includes dt-bindings/clock/canaan,k230-clk.h and
-> K230_SYSCTL_IOMUX_APB_GATE, added in 44730eac1778 ("dt-bindings: clock: A=
-dd
-> Canaan K230 clock controller").  Backporting this patch to trees without
-> that commit will fail make dt_binding_check on the missing header.
->
->> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinct=
-rl.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yam=
-l
->> index 0b462eb6dfe16..ffc3a8e148b67 100644
->> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->
-> [ ... ]
->
->> @@ -103,14 +107,18 @@ patternProperties:
->>  required:
->>    - compatible
->>    - reg
->> +  - clocks
->
-> [Severity: Medium]
-> Does adding clocks to required break DT ABI compatibility for existing K2=
-30
-> DTBs?
->
+arm64: dts: qcom: shikra: Add soundwire and macro nodes
 
-Older DTBs without clocks will fail validation against the updated
-schema. The driver still accepts a missing clock specifier.
+This commit adds the SoC-level SoundWire master (swr0, swr1) and LPASS
+RX/VA macro nodes to shikra.dtsi, along with DMIC and SoundWire pinctrl
+states.
 
-As discussed in v1, the APB clock is required for IOMUX register access.
-I'd keep it required in the binding.
+> diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/q=
+com/shikra.dtsi
+> index 6860db1756982..3e2d5467f4dee 100644
+> --- a/arch/arm64/boot/dts/qcom/shikra.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
 
-Thanks,
-Ze
+[ ... ]
 
-> The canaan,k230-pinctrl binding has been published since 561f3e9d21a1
-> ("dt-bindings: pinctrl: Add support for canaan,k230 SoC") without clocks,
-> and pinctrl@91105000 in arch/riscv/boot/dts/canaan/k230.dtsi omits clocks=
- at
-> this commit, causing make dtbs_check to fail.
->
-> Later in this series, commit "riscv: dts: canaan: Supply the K230 IOMUX A=
-PB
-> clock" updates k230.dtsi and commit "pinctrl: k230: Enable the IOMUX APB
-> clock" uses devm_clk_get_optional_enabled() for older DTBs, but deployed
-> DTBs remain invalid against this schema.
->
-> Keeping clocks optional under properties would preserve backwards
-> compatibility and avoid breaking make dtbs_check if binding and DTS patch=
-es
-> merge separately.
+> @@ -4192,6 +4256,114 @@ qaif_cpu: audio@a000000 {
 
+[ ... ]
 
+> +		swr0: soundwire@a060000 {
+> +			compatible =3D "qcom,shikra-soundwire";
+
+[ ... ]
+
+> +			qcom,din-ports =3D <0>;
+> +			qcom,dout-ports =3D <5>;
+
+[ ... ]
+
+> +		swr1: soundwire@a080000 {
+> +			compatible =3D "qcom,shikra-soundwire";
+
+[ ... ]
+
+> +			qcom,din-ports =3D <4>;
+> +			qcom,dout-ports =3D <0>;
+
+[Severity: Low]
+Should qcom,din-ports and qcom,dout-ports be dropped from swr0 and swr1?
+
+Both properties are marked deprecated in
+Documentation/devicetree/bindings/soundwire/qcom,soundwire.yaml.
+qcom_swrm_get_port_config() reads the port counts from SWRM_COMP_PARAMS
+and only checks these properties for legacy DTBs, overriding the
+hardware-reported values and logging an error if they differ.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-shikra_aud=
+io_dts-v6-0-d316a60a2e4e@oss.qualcomm.com?part=3D1
