@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508664;
-	b=U9UgFS3YPj1jShX1gAQO6qq2N1EWIhK4EQaxRe/qWh+0yGoAvufMcw/YH9OAS8KpF5I5
-	 FSMHplTU/cWFcJ96D7EuxmnwVKR2BFgazPsUe22VMPSxNDrgZJNSrB6tK45xjXpCqDxkY
-	 TpqtR0mT5KG3khcatFjHGUDCxxMwQA25XBCAjSieH9wihxqXY6BZLzS5UP9vTkT2+UKVa
-	 JPaYT7gGCS4OmPKy4Qcl3KYPRoVBBcB3gtvRRLVA1bLT6lg7UtDc/bbTthlJrFgOgVpVE
-	 ZMpdMc/CvONBJtv+axS+xp828tm0ggRASnqiZz+2Tuhc1S6eaWxKJ7qT2JD4pkts42w==
+	t=1797508676;
+	b=qVmj4DymB3loS93586+Su4eSDyxUKAiWsba9jQU/WCvdZQhA1Mv97ngU/dBE9T6URsTO
+	 b6zkdZujzruWJdUTMYIO6kzzeWJAgHtQnjkPX8aCDf+1pTfsxHeWb4oLstkAO8JTF43l4
+	 L9V/El8IKVg6md8biXsuR44vhK752EzOUpnw8aHmbaXHBnoN+V0X5ykFifRQW/yAE/BCv
+	 UF3CPNbaV1Q7yV60t4dXGPI2pgEx/OmJfRLhXz2SmM2qn0fRCbtzuR4pkqp4HK3GElDJi
+	 Hql8ulI7+lqYe3/zn6e/dIZ3UMqq/2huT8JtmNz0xElHZRnyVQIsKcSegt8OBVyzL4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508664;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q95E5p3XYufcxJbam0osHTI1SeWlcHtTs26exwVAbYM=;
-	b=B7qzeU2jfQ+V/oASx+B9JdS8sjoZGfhlIC5NUrSqoWr6fH+ni16jTOtd01AWsUYMt4on
-	 HorwgeTRM5P4s/goedJGbeSU2UPX69zkJBXFKEB60+HhLzj3oQxaaje9L6cs4iDsiXEHR
-	 0VlWkiX1w88/I2Dbzp+8U8c+MCRwJDJpYKtSJo4JxbPdfn0oIl1Jt3v8/0fK7qe8q3RMk
-	 IHX6aqg778D0yUCfXGvlPULOOJokM/17LVrPMhnMVo8X+EdXxe0+kniLFHKnSqm6Vizc5
-	 EHCcjxuKrUpGbBNa2YHOekUJgdWA6JfHBCXuE40bnn+8fq1DxOo0Sn/dxSm5P/W4ZRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508676;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Qz1UhejbNGXdDiTovxzdNH1OmcX/VfSPtO3qeVBk3H0=;
+	b=lA3hU7sMxNu3v6DAenaQIcJ/j8P+jiAtiSa5uERRnTnTrwl85hMzHZENwp3qkUizrB9N
+	 igU+EgJJRX8QZjvv891PCXxXJ6YsYBX3dNFl8JRquGCEyPmG8Wo2TxnNtNKeaurqHPKlN
+	 KmoWJUyKB09CgkPIiWXU6cqsPLk0csWCnLzPIGjLiHdGYc8Gv06GeheV3PSQ4hDZ0s7aY
+	 Hiz2HmI7KWgSptxOIpqdu4C029vyKDm9cNc3ackl3T9POGECAsmyRnlRYxCFxeTgjQVLd
+	 R/uEsXK9STSWekL1xNU7ka8Z0YTXKYB/N5NYsnfqiZ2DRh45t0qcWn9ky4Lf+hwud2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md2FzMCj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA90606A31D;
-	Thu, 17 Dec 2026 11:57:43 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EUM6HwJN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0878606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:57:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0878606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Md2FzMCj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E701F00936;
-	Thu, 17 Dec 2026 11:57:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797508663;
-	bh=Q95E5p3XYufcxJbam0osHTI1SeWlcHtTs26exwVAbYM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Md2FzMCjsMI4AhNaMcCqytBtxHz8UVO5O7n3Sxjgc8WEqR6kE6oHXZ8IuiIcRsThO
-	 lBlZwhu63eg3TWEGjkMmPNbAMU/vO+CnyMmrwhMJAcJezztqhuGZ44EexJGD+fOB2M
-	 dJe9T082ubjmmyNF0J1uVgHym7lKyPmVwBI3lci7s3Uw3NzL1FIo8eQaOYu77BYMgs
-	 OrDqwUzQuFEjltXBKSReZ4vCtf8/FiSJf5ZPTV1zV+zHhv7PdG6RHWFWBBVKkDC+2v
-	 Uac9S3rcDMT50q4gWffl71UjURBMFq2BjW5ot1zdQZvlgxDMooz+4Dwq+sgOqb+ViM
-	 ZTNIB0wYni4sw==
-Message-ID: <sashiko-outbox-275179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] Input: synaptics-rmi4: Support
- drm_panel_follower
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <20261217-topic-rmi4_panel_follower-v3-2-8e5d1067ebdd@oss.qualcomm.com>
-References: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
- <20261217-topic-rmi4_panel_follower-v3-2-8e5d1067ebdd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=EUM6HwJN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DB3441476;
+	Thu, 17 Dec 2026 03:57:50 -0800 (PST)
+Received: from [10.41.4.145] (e142021.arm.com [10.41.4.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1AB803F86F;
+	Thu, 17 Dec 2026 03:57:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797508673; bh=ak4nLFjnDbESbKdAUOsxd99oYxYPgxdlihCmCqVOsSc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=EUM6HwJN/4Q9xYAvShAQP/APEPIMT36bsn7VxCBqRCZnAI4rMeaT4denwzM8Ycjof
+	 KnQBlVet2X8fA+twRLINKbkUgQTB6IJXG8oU8rjr+UnlMFlcl+Ud1IiyvVoECTPdMz
+	 Q7sgcgHKNFHItE/opxqEKEpNqa3nlep6rRMq3Z8M=
+Message-ID: <228b6779-9262-4b73-9864-d887da78fd0e@arm.com>
+Date: Thu, 17 Dec 2026 12:57:49 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,214 +53,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 11:57:43 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/7] arm64: dts: broadcom: reorganise the bcm2712 dts
+To: Artem Martus <artemmartus2012@gmail.com>,
+ Peter Robinson <pbrobinson@gmail.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren
+ <wahrenst@gmx.net>, Gregor Herburger <gregor.herburger@linutronix.de>,
+ =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
+ devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Peter Waller <Peter.Waller@arm.com>
+References: <20261209153639.727669-1-pbrobinson@gmail.com>
+ <20261214102017.132957-1-artemmartus2012@gmail.com>
+ <20261214104358.138226-1-artemmartus2012@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261214104358.138226-1-artemmartus2012@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] input: rmi4: panel follower callbacks race against bind,
-  unbind, and fw update
-- [Medium] input: rmi4: synchronous rmi_i2c_panel_prepared() stalls
-  drm_panel_prepare()
-- [Low] input: rmi4: PM callbacks inspect internal
-  drm_panel_follower.panel field
-- [Low] input: rmi4: cleanup mixing in rmi_i2c_panel_prepared() and
-  probe duplication
-- [Low] input: rmi4: rmi_i2c_panel_prepared() leaks powered state across
-  lock drop
---
+Hi,
 
-commit dbb5fdde6d3656106a4520f7933319c72c192ec7
-Author: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On 12/14/26 11:43, Artem Martus wrote:
+> Hi Peter,
+> 
+> On Mon, 14 Dec 2026 12:20:17 +0200, I wrote:
+>> - The stock firmware (bootloader 2025/11/27) didn't start the kernel
+>>    with my CM5 dtb until I set os_check=0 in config.txt. I haven't
+>>    checked whether the 5B and 500 dtbs are affected too.
+> 
+> It looks like the check wants "brcm,bcm2712" in the root compatible.
 
-Input: synaptics-rmi4: Support drm_panel_follower
+It's not only the stock firmware, mainline U-Boot also looks for that 
+specific SoC compatible string, to select the memmap (between 
+RPi{2,3,4,5}. And it breaks with that commit (when the kernel DT gets 
+imported into U-Boot) as Peter Waller reported.
 
-This commit adds drm_panel_follower support to the RMI4 I2C transport
-driver so that touchscreens on in-cell panels defer power-up and transport
-registration until the DRM panel is prepared.
+> With os_check enabled, my CM5 dtb boots once "brcm,bcm2712" is added
+> after "brcm,bcm2712-d0", and nothing else in the dtb changed. Without
+> it the board doesn't come up and needs a power cycle. The vendor DT on
+> this CM5 (D0) has "brcm,bcm2712" as its only SoC compatible.
+> 
+> The D0 5B and 500 dtbs in this series also end in "brcm,bcm2712-d0"
+> alone, so I expect the stock firmware to refuse them in the same way,
+> but I don't have those boards to check.
+> 
+> The binding doesn't allow "brcm,bcm2712" after "brcm,bcm2712-d0" at
+> the moment. In next-20261211 the only kernel code that matches
+> "brcm,bcm2712" but not "brcm,bcm2712-d0" is the broken EL2 virtual
+> timer workaround in arm_arch_timer.c. My CM5 doesn't reach it with or
+> without the extra string, because bcm2712.dtsi doesn't describe the
+> EL2 virtual timer interrupt.
+> 
+> Dave, Phil: is the firmware meant to require "brcm,bcm2712" on D0
+> boards? If so, should the mainline D0 dts files list it as a fallback,
+> or is os_check=0 the intended setting for them?
 
-> diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
-> index b0b36ddb2760d..3e4ea474d548d 100644
-> --- a/drivers/input/rmi4/rmi_i2c.c
-> +++ b/drivers/input/rmi4/rmi_i2c.c
+I don't know what os_check is about, but changing the fallback 
+compatible sounds like an ABI break to me. Apparently it worked with the 
+old string before, so why do we need a new one? Who, apart from the 
+bootloaders, looks at that string anyway? And do they need to behave 
+differently on that generic level?
+Aren't any differences between C and D steppings already covered by the 
+DT nodes and properties being different? After all this is what DT is 
+about, and not just machine ID in disguise.
 
-[ ... ]
+So can we either drop the -d0 suffix, or at least use that *in addition* 
+to the existing "brcm,bcm2712"?
 
-> +static int rmi_i2c_panel_prepared(struct drm_panel_follower *follower)
-> +{
-> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
-> +						    struct rmi_i2c_xport,
-> +						    panel_follower);
-> +	int error;
-> +
-> +	scoped_guard(mutex, &rmi_i2c->page_mutex) {
-> +		error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> +					      rmi_i2c->supplies);
-> +		if (error)
-> +			return error;
-> +		rmi_i2c->powered =3D true;
-> +
-> +		msleep(rmi_i2c->startup_delay);
-> +
-> +		/* The page-select register is reset when the sensor loses power. */
-> +		error =3D rmi_set_page(rmi_i2c, 0);
-> +	}
-> +	if (error)
-> +		goto err_power_off;
+Cheers,
+Andre
 
-[Severity: Low]
-Can a concurrent I2C transfer slip in while rmi_i2c->powered is true if
-rmi_set_page() fails?
+> Best regards,
+> Artem
 
-When rmi_set_page(rmi_i2c, 0) fails during panel re-prepare, scoped_guard()
-drops page_mutex while powered is still true.  Before err_power_off
-re-acquires page_mutex, a concurrent caller of rmi_i2c_write_block() can
-pass the powered check and issue I2C transfers as power is about to be cut.
-
-Setting powered =3D true only after rmi_set_page() succeeds, and disabling
-the regulators inside the scoped_guard() on error, avoids the gap.
-
-> +	if (rmi_i2c->transport_registered) {
-> +		error =3D rmi_driver_resume(rmi_i2c->xport.rmi_dev, false);
-> +		if (error) {
-> +			dev_warn(&rmi_i2c->client->dev,
-> +				 "Failed to resume device: %d\n", error);
-> +			rmi_driver_suspend(rmi_i2c->xport.rmi_dev, false);
-> +			rmi_i2c_regulator_bulk_disable(rmi_i2c);
-> +		}
-> +		return error;
-> +	}
-> +
-> +	dev_info(&rmi_i2c->client->dev,
-> +		 "registering I2C-connected sensor\n");
-> +
-> +	error =3D rmi_register_transport_device(&rmi_i2c->xport);
-> +	if (error)
-> +		goto err_power_off;
-
-[Severity: Medium]
-Should the touchscreen power-up and probe in rmi_i2c_panel_prepared() be
-offloaded to a workqueue?
-
-drm_panel_prepare() invokes panel_prepared() synchronously under
-panel->follower_lock before drm_panel_enable() turns on the display.
-Sleeping for startup_delay (up to 1000 ms in DT) and probing the RMI4
-transport (with mdelay() in rmi_initial_reset()) stalls every screen wake.
-
-Offloading this to a workqueue and cancelling it with cancel_work_sync() in
-rmi_i2c_panel_unpreparing(), as i2c-hid-core.c does, would avoid blocking
-display bring-up.
-
-[ ... ]
-
-> +static int rmi_i2c_panel_unpreparing(struct drm_panel_follower *follower)
-> +{
-> +	struct rmi_i2c_xport *rmi_i2c =3D container_of(follower,
-> +						    struct rmi_i2c_xport,
-> +						    panel_follower);
-> +	int error =3D 0;
-> +
-> +	if (rmi_i2c->transport_registered && rmi_i2c->powered) {
-> +		error =3D rmi_driver_suspend(rmi_i2c->xport.rmi_dev, false);
-> +		if (error)
-> +			dev_warn(&rmi_i2c->client->dev,
-> +				 "Failed to suspend device: %d\n", error);
-> +	}
-> +	rmi_i2c_regulator_bulk_disable(rmi_i2c);
-> +
-> +	return error;
->  }
-
-[Severity: Medium]
-Can rmi_driver_suspend() and rmi_driver_resume() from the panel follower
-callbacks race with sysfs bind/unbind or F34 firmware updates?
-
-Previously rmi_i2c only called these during system sleep with userspace
-frozen (runtime PM is not enabled).  Calling them during normal runtime
-without device_lock(&rmi_dev->dev) allows concurrent unbind to free the
-RMI4 driver data and function list while they are being traversed:
-
-CPU0                              CPU1
-rmi_i2c_panel_unpreparing()       sysfs unbind (rmi4_physical)
-  rmi_driver_suspend()              device_lock(&rmi_dev->dev)
-    dev_get_drvdata() !=3D NULL       rmi_driver_remove()
-                                      rmi_free_function_list()
-                                      devres_release_all()
-    rmi_suspend_functions()
-      walk data->function_list  <-- use-after-free
-
-The same unlocked callbacks also race with rmi_driver_probe() (which sets
-drvdata before initializing enabled_mutex and IRQs), rmi4_f11 unbind, and
-rmi_firmware_update() (which frees and rebuilds data->function_list).
-
-[ ... ]
-
-> +	error =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
-> +				      rmi_i2c->supplies);
-> +	if (error)
-> +		return error;
-> +	rmi_i2c->powered =3D true;
-> +
-> +	msleep(rmi_i2c->startup_delay);
-> =20
->  	/*
->  	 * Setting the page to zero will (a) make sure the PSR is in a
->  	 * known state, and (b) make sure we can talk to the device.
->  	 */
-> +	mutex_lock(&rmi_i2c->page_mutex);
->  	error =3D rmi_set_page(rmi_i2c, 0);
-> +	mutex_unlock(&rmi_i2c->page_mutex);
->  	if (error) {
->  		dev_err(&client->dev, "Failed to set page select to 0\n");
-> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
->  		return error;
->  	}
-> =20
-> @@ -274,14 +414,10 @@ static int rmi_i2c_probe(struct i2c_client *client)
->  	error =3D rmi_register_transport_device(&rmi_i2c->xport);
->  	if (error) {
->  		dev_err(&client->dev, "failed to register sensor: %d\n", error);
-> +		rmi_i2c_regulator_bulk_disable(rmi_i2c);
->  		return error;
->  	}
-> -
-> -	error =3D devm_add_action_or_reset(&client->dev,
-> -					  rmi_i2c_unregister_transport,
-> -					  rmi_i2c);
-> -	if (error)
-> -		return error;
-> +	rmi_i2c->transport_registered =3D true;
-
-[Severity: Low]
-Can this non-panel-follower bring-up path share a helper with
-rmi_i2c_panel_prepared() and drop the redundant disable calls?
-
-Both paths repeat the same regulator enable, startup_delay, rmi_set_page(),
-and rmi_register_transport_device() sequence, and the error paths here
-manually call rmi_i2c_regulator_bulk_disable() even though
-devm_add_action_or_reset() already registered that cleanup earlier.
-
-Also, rmi_i2c_panel_prepared() mixes scoped_guard() with goto
-err_power_off, which goes against the cleanup API convention not to mix
-scope-based cleanup with goto error handling in a new function.
-
-[ ... ]
-
-> @@ -292,12 +428,14 @@ static int rmi_i2c_suspend(struct device *dev)
->  	struct rmi_i2c_xport *rmi_i2c =3D i2c_get_clientdata(client);
->  	int ret;
-> =20
-> +	if (rmi_i2c->panel_follower.panel)
-> +		return 0;
-
-[Severity: Low]
-Should the four PM callbacks check a driver-owned flag instead of
-rmi_i2c->panel_follower.panel?
-
-struct drm_panel_follower.panel is an internal field managed by the DRM
-panel core (and drm_panel_remove_follower() does not clear it).  Storing a
-boolean from drm_is_panel_follower() in rmi_i2c_probe(), as i2c-hid-core.c
-does, avoids depending on DRM panel internals.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-rmi4=
-_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com?part=3D2
