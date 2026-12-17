@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520988;
-	b=rjAui+rKJyzwNsDVATkPRhPhQ+qmgrvi3m1v6+Lk3df5Om4NJbRVprpuwZx/noLmXsRV
-	 Ex1svjzDRRuKpY+gs3jD52BJL4WCa97o50h9NQZD0h38km34w7kT55MDwJQpvkhN/z/SJ
-	 Gn4KTugViM0XUxh04luWM2m1Gv8KT+JORVIPmA45zy7ljI6jcEZqGu7Tv82K6fPTo0KH8
-	 5bqhqw9PkXujGjWP5bKhjJjnjLJHdZb0t6lMgh07hvr+6qnisZbpSjSISb0vRoj6RLWx6
-	 hgLAoQAa6IJdFuzeoKY97BIeaMQX9oAjGT17FZmTdVwwZXfJ/1/D5iC10+M/QF/vbPg==
+	t=1797521186;
+	b=5I2qDex3y5IccZUEEOLgEiYvaEjeKlRLyiqPlxeQ3gRcKvuF18bE1hbrkhoc40218nmr
+	 Tusn9dP9FTfzS+9Of9Xu++M6AxUlwZd9gy8q4OjNlgYJc1KvQe5Mu3pawdMNzz93KnJnX
+	 +MX+tlMakGkuZXoqf6ZXwHvnliVffh+x20d6n0PTW0BRnI17ISSQz1WsAdX0Ola7yqu1I
+	 I9lAOSIxhLBcesY+SZ/y3QOdtQFtEXGkf5kzDo8uPwnr4jSbNkYZCO9cLUWnRsPimbwVp
+	 SLFPb43FVOtCjA091pqfQpqaMHQhj4wTgqh9eoSWi4VxwBjTF2jIN2S7ZkD5w2C9TBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-	b=dQmsAizXG2LX+QDfUNyQ3EoB2E5wIZw7jyUeIrynHz/D4pW3YNLbU4QD3dsuC/4ZVI5Q
-	 IhEDwYm5WWxa9Rj3A3MCQHgx3FIj3CTSlCX/3f2PLdoYr3d3q0FHY4ho56DBRjpXNJHJe
-	 7GriXWM/CJMawQXi0g6fvo6B52dDBjoU1lTDk/YTWDz+rSL3kmAY7HqFsRMnBvxDzJLbB
-	 xLruSx4Cm3hMYLQSw1vdfyEtvHUNsdFAMwbdsEQqwmuyJv9gqsajM2i23Q3TuTsHW+Q5C
-	 CQPjI/QRS32lyE2WaCJ+axKG6f5n86tcezNeCjE635Sb/Yk4v5nGYMJWlaZYG5nwumQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521186;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zzRDOpVNmToC+JKx9abnIfXMMZNuX+zNjxaBjmXpaxg=;
+	b=pujYBeeuaNUi71O/XyCNa64z7QVV/MdSV/KqQlEU4ZRr7RTBM7ibYkZDFIzlfbS/nDb4
+	 GCY1TYeXqtcb3MW585YYl7s9H3vuYu9r4jRCaL6avgm3jWuLebYs2F/94bphHP/QzbhYU
+	 wQrNRer4RLUiDXEWYqfa1WVEar2pyVmoWaimnz1j4WdlorsNSAZFywSHy1gvk0hho4qLk
+	 CdcjQ9yElKWEYQIQHSYLyInMTgFjlBtk8wwsk464kvhq4y8Uffp+yc4pHyGUmoz9LEjje
+	 4qRwhY5ghySPNwFapcgcVtSVmQAJ4CiF695qDfDLkRtBW9+Uta43JRPdWfVkLY+NxzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c3vW8HSU;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxuHI+Gl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7D9606A332
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 15:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7D9606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B52606A31D;
+	Thu, 17 Dec 2026 15:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=c3vW8HSU
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f3f8e00920so4539575ad.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 07:23:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797520987; x=1798125787; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-        b=c3vW8HSUoyo22cZLv7UfX2BQIxui3ju2nT7xb6WuyKYX3/wgFfSKh4IdQPIGS+5VGp
-         YuhntnWXhn9mzSz0w/O5cY0oTVboxMTl/tPMXT2K6guf9HjwO11OGGsdN/T4JCMRtwuH
-         WViIZoqjPRskELd7A2l3zuAbTpE9nxgcXRhNKpHI5hexZ3WkFk/4RLjJvg7d0YDMriMr
-         F14RMvj6JjGkdkv8gzlWvbnlMalL7DVlEKY6OdTpHCbVfeTr36kYs4dr2e6RUELXrt6D
-         NVHbHytm7aEvcMsJMV7HTPL8x7rgIsufgkgSHScqJ5o0RQ2xhfimDDkmWTIuvXIPko38
-         fS/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520987; x=1798125787;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XsLJGSTH2eMGkOP96wOvIjwd2lVxdtDFJnguVJA2wfY=;
-        b=BGkVhO4iRsyxira7KVpPloa3zQZnXfpc8w0UZqncaIwf7NOqdq/nLSQhxddnx+9Apy
-         YzmULyFGIeCDvn4WLYhMEaI2izxJ65NcOWxFMO9BVFIrD5TBollG3ozNZ18Vv9NH9lar
-         ieQAw7mOhN95oyo55I1lUocvflvgXlf8HYgrFfLVugSdhyJkQ6du39CeM0PAKkYhUBtg
-         tEbVPNueHQlmNTttkA4rGwttguHhuvUPFBXaCrcsF6g3waJSqMniXlDUF3mvLn4QMC6m
-         E1SE24teI2+eGxwpAhkvfDPA2jVEwPl3NNpvicSN4hVc+NbPTGrKyzJMbkRgiq8RF49d
-         GEXg==
-X-Gm-Message-State: AB4q+uEJqRpnsDPMa2HdYI/Tr5oyjb2491Bbmm53SAmB8RLkIb/ZiYmP
-	Zy0YV0O/EilXg2jQCKNtGRg87IM7v+TeXWyyxnxlZX1DyHlE7dhHYDS836+nHy2FTSWkXBCaWHT
-	IOK60
-X-Gm-Gg: AZFdTZe2xb5AITuNDlxFHQfdarkVmy2hn6zVeTlPPH/kL9SNS3hVMZIo27mKct0oU8Z
-	CXF0Kv4HRjVMD9oQZsHDBijUSmLiUMTpFSitsEIOVdU13i6dF/hiBw3KJsgG48qs1+UeRjDsW2L
-	tKDpu00Fl9EsPAofp0C7G98i28QR1bwb0aJBuZC354EqOLz//ZugpEuXgPfvbXkNNL/5gZ1aWNb
-	NvsFkZn8t2uwtChLzVj4put50MXZbPpiyOv4ecU+3F6SFsL2ma/ffnemhusFsh6nHXOxM+Mkx2R
-	m4MQxbGejbfl9xO8rutUrfv1wQSMd193kZ6ID50GnryspDZZC+niGgUXOlkLPSJdgT1KlVrpvMP
-	LByQpKAdS1hpR00U7CNQPWUUnfKu8DC6nzBsxcdRJnrM+noR7kKaaRULFCC9Pie/cO/NaWwbr+b
-	fOSy8FmK+jLeaX3B/CMmnxhXK8yxU0s2BqAQGX5aEIpOhE/sdERwbwDUH1dkDMIPr+0KRL9jmIO
-	IxmxCiv6Z+QJlPH6laGV75tzsChcKPR5txDOTYN0nbCFJJ4Fiy/U3X0W6/N73NmLlpe9kunZmg+
-	FH6O9vPwBwBWyeM4vxlcAAn7TSEyDkIf7HUOnRJCnZivcSK1HRE4Hg==
-X-Received: by 2002:a17:902:c94a:b0:2f3:e277:448c with SMTP id d9443c01a7336-2f548eb7122mr15226795ad.35.1797520987463;
-        Thu, 17 Dec 2026 07:23:07 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm85498905ad.31.2026.12.17.07.23.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:23:07 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:23:05 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Hari Nagalla <hnagalla@ti.com>
-Cc: devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andersson@kernel.org
-Subject: Re: [PATCH] dt-bindings: remoteproc: ti,k3-r5f-rproc: Clarify AM64x
- Single-CPU mode requirements
-Message-ID: <ayP-WXG7yxqJPwUo@p14s>
-References: <20261207091133.2114692-1-hnagalla@ti.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxuHI+Gl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A931F000DA;
+	Thu, 17 Dec 2026 15:26:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521185;
+	bh=zzRDOpVNmToC+JKx9abnIfXMMZNuX+zNjxaBjmXpaxg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GxuHI+GlF++5Y3hmVXl7gXbIerjOR6Yeb2Bft3LnWip7pynaAXD1/f2kBIu3fzTmg
+	 ylundCQHevW9aR+LSNyly8EZ60CYGkfqFvPyKCxw50/AT03K/aqGuDAusgEKMBCBDb
+	 Tjo1jVrrr31uUldAeQMYQ9k1ENqrvSZKcukwZwYIjme9fHWc3leJejDX3obNE8CuEp
+	 H0m8RsMks3xTYC3Cbs0IBnoRIXujpmd+iw1z/jEbaxnmbUz7cZ/0uBBTvJU7T1AZTt
+	 sho0nJJ+LHyeOedL+lt/V7RsdSKdAXGMGm2f5hi0p2tGr9R+xOOknZ9yrNSCKeIwrc
+	 2ebDB076AtvPg==
+Message-ID: <sashiko-outbox-275567@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/6] hwmon: (ds1621) wait for nonvolatile writes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miao Tianzhong" <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-ds1621-v1-v3-4-f56f685d27f4@qq.com>
+References: <20261217-ds1621-v1-v3-0-f56f685d27f4@qq.com>
+ <20261217-ds1621-v1-v3-4-f56f685d27f4@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -98,47 +60,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207091133.2114692-1-hnagalla@ti.com>
+Date: Thu, 17 Dec 2026 15:26:25 +0000
 
-On Mon, Dec 07, 2026 at 03:11:33AM -0600, Hari Nagalla wrote:
-> Improve documentation clarity for the mboxes and memory-region properties
-> by explicitly mentioning AM64x Single-CPU mode in R5F Core0 configuration.
-> 
-> The updated comment specifies that these properties are mandatory for R5F
-> Core0 in LockStep, Split, and Single-CPU modes, while for R5F Core1 they
-> are only mandatory in Split mode and unused in LockStep and single-CPU modes.
-> 
-> Signed-off-by: Hari Nagalla <hnagalla@ti.com>
-> ---
->  .../devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml    | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hwmon: ds1621_init_client() and write paths skip pre-write NVB
+  wait
+--
 
-Applied.
+commit d00dfddfc72eb3b458c418ede0263660194998e1
+Author: Miao Tianzhong <3514767322@qq.com>
 
-Thanks,
-Mathieu
+hwmon: (ds1621) wait for nonvolatile writes
 
-> 
-> diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> index 14e6b2f817b3..49012e50ab2c 100644
-> --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-r5f-rproc.yaml
-> @@ -140,9 +140,10 @@ patternProperties:
->            Should contain the name of the default firmware image
->            file located on the firmware search path
->  
-> -# The following properties are mandatory for R5F Core0 in both LockStep and Split
-> -# modes, and are mandatory for R5F Core1 _only_ in Split mode. They are unused for
-> -# R5F Core1 in LockStep mode:
-> +# The mboxes and memory-region properties are mandatory for R5F Core0 in LockStep,
-> +# Split, and Single-CPU modes. The mboxes and memory-region properties are mandatory
-> +# for R5F Core1 _only_ in Split mode. They are unused for R5F Core1 in LockStep and
-> +# single-CPU mode.
->  
->        mboxes:
->          description: |
-> -- 
-> 2.34.1
-> 
+This commit adds ds1621_wait_nvb() to poll the NVB bit after nonvolatile
+register writes in ds1621_init_client(), temp_store(),
+ds1621_read_alarm_flags(), and update_interval_store().
+
+> diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
+> index 0af860545886a..a993ac7b6e438 100644
+> --- a/drivers/hwmon/ds1621.c
+> +++ b/drivers/hwmon/ds1621.c
+
+[ ... ]
+
+> @@ -137,6 +138,26 @@ static inline u16 DS1621_TEMP_TO_REG(long temp, u8 z=
+bits)
+>  	return temp;
+>  }
+> =20
+> +static int ds1621_wait_nvb(struct ds1621_data *data)
+> +{
+> +	struct i2c_client *client =3D data->client;
+> +	int i, conf;
+> +
+> +	if (data->kind =3D=3D ds1721)
+> +		return 0;
+> +
+> +	for (i =3D 0; i < 20; i++) {
+> +		conf =3D i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
+> +		if (conf < 0)
+> +			return conf;
+> +		if (!(conf & DS1621_REG_CONFIG_NVB))
+> +			return 0;
+> +		usleep_range(1000, 1500);
+> +	}
+> +
+> +	return -ETIMEDOUT;
+> +}
+> +
+>  static int ds1621_init_client(struct ds1621_data *data,
+>  			      struct i2c_client *client)
+>  {
+> @@ -161,6 +182,9 @@ static int ds1621_init_client(struct ds1621_data *dat=
+a,
+>  						new_conf);
+>  		if (err)
+>  			return err;
+> +		err =3D ds1621_wait_nvb(data);
+> +		if (err)
+> +			return err;
+>  	}
+
+[Severity: Low]
+Should the nonvolatile write paths also wait for DS1621_REG_CONFIG_NVB to
+clear before issuing a write?
+
+In ds1621_init_client(), if a bootloader or prior bind started an EEPROM
+write within the last 10 ms, NVB can already be set.  Writing new_conf
+immediately can drop the update while ds1621_wait_nvb() returns 0 once the
+earlier write finishes, leaving the chip misconfigured.
+
+The same can happen at runtime if ds1621_wait_nvb() exits early on a
+transient I2C read error while an EEPROM write is still active: the next
+temp_store(), ds1621_read_alarm_flags(), or update_interval_store() writes
+without waiting for NVB first and can lose its write.
+
+Waiting for NVB before nonvolatile writes (or checking
+DS1621_REG_CONFIG_NVB when DS1621_REG_CONF was already read) would close
+both gaps.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-ds1621-v1-=
+v3-0-f56f685d27f4@qq.com?part=3D4
