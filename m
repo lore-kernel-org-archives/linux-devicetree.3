@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524259;
-	b=DKrQ4K/8iF5Uc2oNOSi6xgC1dlHxT0eVOehyLNinGSeya7Z4BaSPpc8uLIQGUSKDANNP
-	 FGh04TY5BNNmoWwMVMy0PX5cnz+egGzLw276WWXep17VkSofO79MOjnNNl0j4LVDNUJKs
-	 /Z3buzDnIY6FEdKA2dTjrYxQ287+V5CeUBU9Yc2NyLjA8ykjkuLNwzm6/+P3vqS3S7aFS
-	 XF/Us8Eno5z73Z/DF6v1udWh7bzFXv3jj2//t2KG8qLwYvGe15IqtL9/UfwIby3KH6os9
-	 nN7sD5duLFKng5+nCxAxotJDz82a+ge0FyFROOS5Unj5gFUu0AfbEn2bZpd+K8ee3Hw==
+	t=1797524339;
+	b=g8fgVWjX06E0gDodd7kzVTTobEVusHAzvo2lb5a6l2G4uZ5mXfnKGQkFiIuv29pitYX+
+	 5ShB//OF5DWEq7LNDqHiiWpm/ojKI4pc6tX/y34sPLdFpNeZXatLCE6qqeqhql05ZmQEz
+	 34wqqxIYLpfbsTL8LlYfF6qlMlpYxA/ED5QqVTjML/0lsdXbGseqnNxLseMizHlT+HiUP
+	 5OemdA58JbQbfO/I1ZGGPKb85UpioyNsx/ZfYQSKVVsuIZiJdDDfoQ9xmU2NO64+FK9sA
+	 37J+smYKF95JUx6wAjqJcejZhnES0XusbCrHMdFayXn8qdW5BMUkDJ5APvagvm5oWRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524259;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FT/u1qvMdzPvh7hkG4UolazjYSUwTOLvAfdTadZegIQ=;
-	b=ub6GYkU78EQJ6iUjowX6sOGp97FrD3Y50fEkNEzbCaWnFvVtrZxDcawEMyUEPvFmSwhh
-	 4MChHxwX4UKeCtN/M3QICQjZba9rGeVa2sAyW/RnC6Z2bdOGHekEfEL/MQx7fHVwNHlmu
-	 a3PMvNM0QjJXJFLY3dYrVQWDl5tCGJQbZHM5GG80rW3PWhttgbCQkLwYxicngwvFpFKTB
-	 sydC2yVMcw512XWupNU/2+MhZlk6Ff3qpOjSfFk74Fxg8wGA3aWfg36uhrGlfU0zpD5Qo
-	 dbVM4bdWsboYqo6HIqts3F3Y/uVeTJ1zQo/X4+sVNx/Be0+AUzrNgmtkwHh/5IsMzzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524339;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3ddfOI71yw4x2seHQItgrU5ZVKEJs4euC263lH0Fygg=;
+	b=ffvO62aoGaewHm0RI6Gjd0/TN8dpCyDCwKGzIR2UdeYqUr9tukbh9rfC5ll0CZI3SfIF
+	 BKS7fwJUiqsJOacd9QW8Z0+vgs7fMW5778/VXeXIxmMlK+I6qNODB0DdPMiHcwEk9Qsb/
+	 SgX3s4jEZnFWjZkjvFRPMQpPgkTUYBmMU5DYDt3H+q674vJibOG09imnk84QO2RPpscqq
+	 Yv1wIRJxaY65fwhR+i13Wgo6ycq1tWWrLFL77yN8b1s4iOYlYNNyjbJN0Z5LSvGLFHtdG
+	 dMPKbCjrwJzMPUcFq2Lu0NR+K2ssNcYmQIOMcXxE+NiKXh6gC6o29xeQ7uzuyS7BDHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P0QyIb7G;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gmgdp3zQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1501606A32D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1501606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1484606A323
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P0QyIb7G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=FT/u
-	1qvMdzPvh7hkG4UolazjYSUwTOLvAfdTadZegIQ=; b=P0QyIb7G7JP+0wgbhIkO
-	XA9B3sJma1mf2aC9jcq8e7G7bm9lafE3trtCzc5ky+pVkaGjFN4yPw0KzntL/QNf
-	qbl1yJOek/5dyg2i4+AHFg9PvQ2fDAI8qOYJrXJmabOyT5OH6qE6OzimQmUa21vo
-	4A/fuI2EyaaFPH3MP/8DYrXxifLDhK4KBKVlKxPnwtBWI6NaX4Nt5zAtWfWw9RwV
-	D7BFUmdHxB6yFEPmQcapOqHwcs9BnHgiu8Abzj86lUsEBGEIyVsnr/j9ePejX0IW
-	45mjQ85ZAy/V4j0vOrJ3QIqSNc3FcbKV84ALcxLkpxRJBlwSlsHDAiG2iAShcIbH
-	aw==
-Received: (qmail 2145346 invoked from network); 17 Dec 2026 17:17:27 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 17:17:27 +0100
-X-UD-Smtp-Session: l3s3148p1@82g8utZiutUujnuN
-Date: Thu, 17 Dec 2026 17:17:26 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Conor Dooley <conor@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
- support
-Message-ID: <ayQLEmTslNv2t6iR@ninjato>
-References: <20261216111528.5204-4-wsa+renesas@sang-engineering.com>
- <20261216111528.5204-5-wsa+renesas@sang-engineering.com>
- <20261216-stable-armband-4ce0434a3c39@spud>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gmgdp3zQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872DB1F000D9;
+	Thu, 17 Dec 2026 16:18:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524338;
+	bh=3ddfOI71yw4x2seHQItgrU5ZVKEJs4euC263lH0Fygg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Gmgdp3zQx0xrU5YTMglDgCjNaW/8NOxqZa4lkj7ZpNTNOJXPLCxFPF6Qppe1Vwe9U
+	 L62M+C9pK0bHLqQrINWAEhl85cUqOHEaUJEhksrzYYhstjkfSZglhZBtyXqe7rwV6c
+	 khBxv87s0qR0y0Ydq0QteHKwn5XR+FGu0ReAs6WtbVIWLqgXxa7uZpUDYbDjf4Jxzj
+	 7ydbKhkjg5XMcc8d31HJW8TtIMLynWuGHfKBXOUFLAvk/NylWLezJDsDZxhXzjWb/g
+	 +SKIDFnEeA/YUlaLSW0GY5Ai//WjOApHNj1/59+Rhx2N3DxtdSXvdWMgD3R2B8Cb0n
+	 7bHdSl/PXi8FQ==
+Message-ID: <sashiko-outbox-275635@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] arm64: dts: qcom: qcs8550-ayaneo-pocket-ds: set
+ chassis-type
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-pocketds-additions-v1-1-f7bb09360b0a@gmail.com>
+References: <20261217-pocketds-additions-v1-0-f7bb09360b0a@gmail.com>
+ <20261217-pocketds-additions-v1-1-f7bb09360b0a@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,60 +61,41 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Wlmi/OAo3xAPJM4e"
-Content-Disposition: inline
-In-Reply-To: <20261216-stable-armband-4ce0434a3c39@spud>
+Date: Thu, 17 Dec 2026 16:18:58 +0000
 
---Wlmi/OAo3xAPJM4e
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: chassis-type placed before compatible in root
+  node
+--
 
-Hi Conor,
+commit 863cf9584475c2bc1c305ff3db377eb02667aaa3
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            enum:
-> > +              - renesas,rcar-gen5-wdt
-> > +    then:
-> > +      properties:
-> > +        resets:
-> > +          minItems: 2
-> > +        reset-names:
-> > +          minItems: 2
-> > +      required:
-> > +        - reset-names
->=20
-> Same here, "else: properties: resets: maxItems: 1".
+arm64: dts: qcom: qcs8550-ayaneo-pocket-ds: set chassis-type
 
-"reset-names", too, I'd think?
+This commit sets the chassis-type property to "handset" in the root node
+of the qcs8550-ayaneo-pocket-ds devicetree.
 
-Thanks for your support!
+> diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts b/arch=
+/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
+> index 72c81667c085a..044c25ef27531 100644
+> --- a/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
+> +++ b/arch/arm64/boot/dts/qcom/qcs8550-ayaneo-pocket-ds.dts
+> @@ -30,6 +30,7 @@
+> =20
+>  / {
+>  	model =3D "AYANEO Pocket DS";
+> +	chassis-type =3D "handset";
+>  	compatible =3D "ayaneo,pocket-ds", "qcom,qcs8550", "qcom,sm8550";
 
-   Wolfram
+[Severity: Low]
+Should chassis-type be placed after compatible here?  Per
+Documentation/devicetree/bindings/dts-coding-style.rst, compatible
+precedes standard properties like chassis-type, and sibling boards such
+as arch/arm64/boot/dts/qcom/sm8650-ayaneo-pocket-s2.dts keep model and
+compatible together with chassis-type below them.
 
-
---Wlmi/OAo3xAPJM4e
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmskCxIACgkQFA3kzBSg
-Kbb5UhAAtO4CPiok+/BU5XLeFrQ7VDoj1u8UqX9aUDki5vP02NJ5f/5MI5MGUGhh
-mZ0lFa+hNO3plgnBTe/lFSfEOXSqNdrPiWXxOYmbICc2II6qUxNsNPc8GmFvQDcR
-0aJgsWV2U0q7AqCZHMluVtt/UV1VZlBgjyqcklQMYSeWwRYa8tAqHhVoU9SuMBNN
-JrOcRp8FRWxiImw45dvaAfHUCHP9PuRls0V16LkNWpgucP1YBarGCXZCaW10XGAV
-49Wkpd9REuUbFl7hyqqxz2tJohNhodf9ueOy5x0Gk49BC33OSOeB+gBJTHM8qvPL
-jY9qsrclqP56OaEz3X90+Kzt0Mnj25XXYiSXbvHf5kROn+3XWMjjARacJGRYXtBz
-/0cihWmxxBOGLvA/HBowdwOSBp+avnnQcHz7PmQSUeQaBRlY+HxCpziSHVSFqF5+
-WeznTu3PqwIEkMCjvNPnYmlO8iUv0ySC6POZEOWXKttk0D6t2959kk6y2lR5hZrq
-9Z1plMbS9fN5+tENLqg17FEMo80B2JJZebStRdNVhOI3/pp+wC9OUSrahh3lWWXl
-3VmO8n2OriPgJcp6g9Ir9Wu+nxb49LBe8ISHlRGiW5MqIpi8QYTR5GnQ5msrAhqf
-OEfGQsoN4+qXpWUDWgwJKkoV/KUhSEVbMa1zc5OWEWk/y3tg7tU=
-=jFHk
------END PGP SIGNATURE-----
-
---Wlmi/OAo3xAPJM4e--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-pocketds-a=
+dditions-v1-0-f7bb09360b0a@gmail.com?part=3D1
