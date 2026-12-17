@@ -1,119 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533281;
-	b=AP5PIsmh5NOh9aUS4TjmecP2Xp4IcQJWQWEQRot3VnRX8Qgvztgcwy6XWkTdFK0FSOLJ
-	 pJsrdIwx9QQsESx4LMUS2sVjj9liLf5ayxIfhNF8FJ/AcgWgqwPCbp4jp+J8H7iy8Tajv
-	 XKiPEjoTDuvQJ82ZoLsIFsDflAIBydg3a4qpaeZ3+pcw3NMr66Cu/ZFH1uuTz1GqoVS9e
-	 tURPte8s09fD7yjIsLMEaLgx9rU7DY8XY7sn3LWs+Sakvu9zYZfva4LC0l+l+me3XaCK7
-	 ViDsuGtSR0urSYs86jt0kPUoFQx1IUfas2lgdAtJ50lWj+HUR+uN8jXTuaXY/GfTqhA==
+	t=1797533283;
+	b=VIhychKlj1YVfTlPH0LzqTUQkB1IbG2lK031gMaicdf+7SpdXVgLNk17Q6V1SdBZSfN8
+	 /wG7SevGpEejHNcHwgBFB3aLfz6bUljbZZznrtBYmzNGRSv0PXR2mn5Ww34ejKfcg2+kq
+	 8QnWUMLelLV0nfrHosRSqB7G2/CUduG7eUZ+P88tXDGxcrUvjyuHW1emZJ4K7GBKxVfQo
+	 0PH0HpVz265B1TsZubl8FXTnleRVmz5aXhxLjxBQ5y8ehw3g8IvUPXXfhuDuhHR1Y2Ewx
+	 kWXuUjrd0lCh9699E0iPKvKn1CK8TiFATKm/JOQ3xnNFFbt+3ANYlyNO0rY21WBWDcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533281;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
-	b=2MMvBk7zE/GQ0p4Ax1IlryXyfW1hsWs6tw69SNap/5uF3igqLUJD8v6tjTkPSpuJ9S95
-	 XweBenw1i+Sfn3o17ObyyE6gLkyWZQsiGhqc5C81LP6ikVzc8uG4kqbzIq33/ZzKQWabq
-	 WxeOoEG6bZncdSkoTkf27DryzN+0npipEFwfzGtQujdqpsmE22UrDJdTSZLmeGVv8j/Lr
-	 jGt3jIqf4E5N8a1bk6SlRaSDnhgSG837DorKBCpmvk5+YnBFtGoXH22mIyhBKJZ0s7ZvV
-	 HQf9S3KfRoC7iYNWbDJiW6oDFm7Cr0j+gfSWbs//O1n7fpUrYCEM7WS3UBizD5kAygg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533283;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=;
+	b=MFlVw9UL+OSsXoteQwkfI8ZeyMxdL19wUqMFo9KcsIq/Jlk3ZClZc2IwOXLm6rh1/Gyn
+	 UvBOzVO4dSKTv0XicEVUHngdEvsKj0hq3C9i1Csu/TwMJH8y3CK6JNsVwmVucTVrDJACL
+	 n+3oDSZqxXPyMRQlBJJj8esT78nJM2dlDlDlAKXOIT8Ns6na+tYAMKs3kSBsmGaplJr1N
+	 v3NtMA+4gXC3zpzaTcnbpMZzeyfCQOSilKnDiTzhQ39W4IB0SBrCfAb7mGu5Gq+4n6PCQ
+	 ckzXWkAZ7GpV5nHZDGhgoZyA4Q08N2rbvUccnnWxCAJ3A52NKhehCEXyVTmsNcuT8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pUoBb7HV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=abDC2ezj;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Hf/Zhnam";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lAvVjbOV;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA00606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA00606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C361606A337
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C361606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pUoBb7HV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=abDC2ezj
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8cE82714000
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=+zVPzUhgaJ4
-	9KI6iTuXun8zdM4s2nLH41itahLmyo/I=; b=pUoBb7HVHgdKi6e2RRSNUzmNfA9
-	1wtM0wZr3dUYCvZTG8JwmkR4ERCAFuvMuVHFROdrwcGBdtqy+4gcvBrMyqxlSbuz
-	RF0LKXQvnZePSzhuwEFrdB+ygOkS2fSuLwfsRLNRBmwIjil8jzH6sHnKg3G1YJu/
-	1uh+C8wBUirf6vvjmI5OaBhiiNSXqnk9AMAs0+EZ7nBRkFzc7BT0fGie8kWafSrX
-	J7w4MrlHi0W5Mm/mWU92TQ5o/lE1FvdyrAYGbIZ3HBLTK5qLSIPqVzx+ur/4+5/1
-	07d1imD1X9H/XTVvzMNKqwtsk6h6hv3sABQvZYAcQ6la/BobYiHtx815cAw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxu68d-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:48:00 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f5319947d3so15674245ad.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:48:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533279; x=1798138079; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
-        b=abDC2ezjQb3ltilI5aQRAOsSXXeo9WN3ZhP62xieNpNnpq244kU0P/yLxQLntTH+UX
-         6kr2XBH4655pN7TPrmpFb3IpEgawWbg2bp9QQjIot/GapEyZ4tc2hUZUWI09+LTFr3io
-         xFiex1j0Dx8Y6ibP2I9eaKPAhrXajHAxxhihUvkZL65tJpUj4YS0zMJ4L+inFUjCE6pm
-         zMGl7vnRuLagT+F49GiH2UY7OhhC3oW3JIZJTdGYxbvWo5TpMYxlEmV7DanUtweiDXBK
-         GwSSCOtThu02PY+JU7o4np2oHT7Z8nZFGA8yYRyk2EWQeeYsYkhDmgK2e1bncmpCRxC+
-         C2RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533279; x=1798138079;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+zVPzUhgaJ49KI6iTuXun8zdM4s2nLH41itahLmyo/I=;
-        b=N8YTYtvk9jde3Lx0tA7bj2yWPsvEd6azoc4ijKNJnDtNeRYQdMcVqxuoJOxvIkOBxr
-         PC9aq6pDTtv5qxB4W8MHbhlFtVv2V32PADfwqu+uRyvwHsofHRfvFQkS2gtn1b23Aa77
-         Ye0X9XxT+KlypNA9xZIXs9U67RR7Un7HwrD1Qm/r9m2qLQglFlj+34iPZ1crLsROLwo0
-         Rk0SR1sPwIh09wgD79SO5yh10dygWuyi2masHaSY35R4ha5j3yBmcfK4dzJEqL4iNNFm
-         8ooc3FF/ASYLai8DVGCxnlpqXE6xdlOO6ARzfhdrzQoBLpGDlC1h6ABI5nxFWfftOE43
-         f0AA==
-X-Forwarded-Encrypted: i=1; AL+hErHaCjYRSsZ3XOKHpPideovAYMAHJ7RKr/bi2dYnqvqiP72lomExj703+lor2JucIqrHFnuX3siT2QDS@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSWYrVTAb1o2+W/Qux9+ibWKL4kPRYlY0Xta44Z1VZJUKhfj5Z
-	dX+evzYk8o2RisHQ+JSP9gcTif6YAc22ZIlJNUsKfMBBgEXhNjLxTOcz/n6uYO3YYNgGybp/HGh
-	QKc59Lnsr7bvWO1dfLPIbYSMYuhzpiO6gf2pwto0dzYp/lYIEEcj9k4c4KK5wV3Es
-X-Gm-Gg: AZFdTZfoBqVILI6zKahPQrxOvkc13I+8Fgp/OYLWFeS2ykDIIxxPBmJOcMMracxwegm
-	pWdgbIltJ4mnr3pbyqTHd5pBmlWlan0B5Gr0r7lUOEcIDy/qNnk5SBw6neQ0je++LxxWK7HXR9j
-	p24B3pT1z4IJTB2FD8ToAT2jw2R4lAdmEFzk3eZu6S/JwilisIKhT21X4/uS1bZm0wZ+kyjscjZ
-	ohUQoj7u2KybU1O4qekMZ4qmFF3Zcd1b86PqlkZaqyJfGC13AYHbb4gXs1LXutHxyTRMViPTr1N
-	OUKzIMlDy7H5O/kQPMZpaqXCPRlrOvteGww8IWdbSd0eG5umYjmL1kRwD22R33nNg/XOOchxi5v
-	81SvEiK9WIWO4+w2D9HGvp1HOCnEYddbaugnNrMzxz9yop01v6VwGahwU2RmZo8WXDKx3V/wwmb
-	mVSTnw1ikpGoXr
-X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id d9443c01a7336-2f559dc29f9mr15221755ad.33.1797533279098;
-        Thu, 17 Dec 2026 10:47:59 -0800 (PST)
-X-Received: by 2002:a17:902:e890:b0:2f5:59dc:2441 with SMTP id d9443c01a7336-2f559dc29f9mr15221635ad.33.1797533278644;
-        Thu, 17 Dec 2026 10:47:58 -0800 (PST)
-Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:47:58 -0800 (PST)
-From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
-To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
-Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
-        abelvesa@kernel.org, linux-media@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 09/36] media: qcom: av1e: Load the firmware
-Date: Fri, 18 Dec 2026 00:15:57 +0530
-Message-ID: <20261217184700.2460913-10-dipayaan.roy@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
-References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Hf/Zhnam;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lAvVjbOV
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 1F1C913803AD
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:48:02 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 13:48:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797533276;
+	 x=1797536876; bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=; b=
+	Hf/Zhnam8W5I0FZF+DHFHaO+aEFIpbktp/NYdDgMjNbeu5Toqx8CksFPqn6PXFMa
+	eRpslRsSTa8R2YvJX+W2tvplHh5QExZEkyscKdcqRB8d3DPjmt1QiLg8ZFHdErqs
+	UHkF9LuROIRlz2AoeFW4RHDSQej0yuKasFUQtAG0kdJHcLJGD5ocQ1fMHxPby7Nm
+	WjkWc7QjFC0uppA4YjQAONpeABWvZ9C9rj7hJueR0g8m4lluxxj74RflqSzUukp6
+	OPaEVzuqZP1dLgeoVMxLgdW5ZekoENnE8jit9BKHJaMoiQD8wEmcwb86H6CxHqIR
+	NekK543Ep7FtO8qgWyrTWA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797533276; x=
+	1797536876; bh=su9Fdp0FQmY86bkcm+bEUnzB9tGsWbf13tpJWjXYKhQ=; b=l
+	AvVjbOVbzU37QQdmnwGCGy2FmjTgPCWoK/pZl8VfSFxEdNxVTGNaETbU5UEB94vv
+	KPnbpWwZcgcpn5C6beFxZHUJiUfFxWACNcdmvgLKidEO8mTjSh6gb/KDk9GHm9KY
+	PX+e901v15lNy/ut9q8lqxWo0eUUGnUVCzhKxS7J6iE0x2AqobLZIfDGpIIicw/N
+	11mjy1Bl+t2OwY73q+ttWBEeaR07KByUamsF/Pv/44A0be6poYNiMf7mOn59K8jc
+	/OIKoTx6VmNqbik7qvxDbXyXZZVd6zNoZyKEgYBpm/h2Q/j/40MZvi87AQiZbGpz
+	8GnHBa/O9FO7tSN1wmOdA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797533276; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:HTaV9t7runQSvslW5lMEGnUL0+45uRQ9KIgGIvDIf+rQCPd
+	yoQoXfe+36bAjbFSkt/fuOgVXMq6iY6NmMZ0DyQif59OqVH5fHZ5tnU7dCjC3m5O
+	hGkdJu0wNLJcH8gIEVobdRTX09VDgvVFo01kuoss/niK8y7yF8rK9sN8ObxoqLAI
+	XJUyeucovKy6hk2vIFPaS21i6jHX5+lEYmTMchvbUbqHIpjOMcBv0gClY2o4GXFD
+	bUEreWs5RGIs2tVMz/2KTjqB9VmScJdOznj97TOwQlByeP7JrN+osjU+CYF8uQK0
+	HS4KhbYPldpbk95SNU1s1eM0FknqevnxNs1dELg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:0mqPs07IdW1LpT6esHvAPeY8KwHVT/VBzHUjsRa8w2g=:lxHBNzgy8wlHYAfOj7U77pP17oYNgBLKQE3kBbzgIIk=;
+X-ME-Sender: <xms:WS4kayCrhl_o5HAt_gOWrbDJFCYHCllP7oBvuAGot1N1qsty8hJFeA>
+    <xme:WS4ka3VwJAdkivsTDihO7YsuD7uZ_tA_Ow5rBfvb_DE_ya0j_JUYvh1tbEDeHloxf
+    z0qIH90dGZLy9HBHRPFH6Z5ljcUQr-rJCD4Ob_QIiePvKMlLsjQ0mDs>
+X-ME-Proxy-Cause: dmFkZTFmIvvwzKM7OWdxKKHsEQxSkus/1MKAKMVoiGWul9nGxX1CqkQj/oBM7OOmyGlydz
+    kcApF6gG7XFg6KeF4zJcshXrg03lsDu1T5emlHm5/6EYTGGIIz8Hs7+e+6IwBDeGS/ZjvU
+    DeNqfvsz5zkRcCCokjKOK3+fY/wcEN3M6Gb34ioMc4H34KnTvqLvVYRFfIUnPBwwzOc2OS
+    42y5O3VmV/7PCHFM9iTYp0NWpMVfEcxTNCIsGjR8CswVJhLRuz4tXO4S8WH0qSJJ6RLpiT
+    z0MeChre7OVohDjxKLKPeFl5SV7mpmhmgSwe9muFqMaLS/gAQqGPDnsyxBD6IfswIisYnF
+    pQJsRLdmKaubj5CffctzlDqj6CVI5sai7Jz3dNRxWj5tKw1/97ShLZiEsUQ3uMQO3gKJs4
+    xPqk6vW/mCMxKCEsFuP4r67glYxaQmftbJTdi5vDtDaSE2liCEI75+pvManqh4UY12lNYV
+    fuDpMfJiLHBD7Cfh9Sort+hWhJA7YCO8dmZ9ekveWVLyaQLI7FsxjDWJVCFGSpltqMxTfJ
+    kxB1XE+zLhbj2NNVhPI2iZaOSBp5/tIO7lRTpF046b+YWZlUgmXYn21S62rH1Ph3sNzEG4
+    75TRVeRY8c7A5dmPY19kKS0/DDLy5Ygohd3chzvCyYqv6ZmaSA/2ggx+5c7A
+X-ME-Proxy: <xmx:Wy4kayI4xdJlbxJOykRx9MoYJzer0TUcNnu498p1PvH6OA6W3CKUVA>
+    <xmx:Wy4ka6QDe2z7jSHMF0J4ssrDzVSt_DFV5bb8qcsLL2Nzpby46CT4SA>
+    <xmx:Wy4ka6L5CtDlnsGR_lTnQ2PtGPbXVv9wj8Wy1eLdSNncKzHB8RwemA>
+    <xmx:Wy4ka991ErvkivfoCvp-i9vOu7BTnI6dV75CzpUZgM_o7k8We8BJoA>
+    <xmx:XC4kaxHjhX5EPK2ZImbVmmJ8KfE6qQxtB3tR-whUDyKZL6j_db5OD0ED>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 723E5F8009E; Thu, 17 Dec 2026 13:47:53 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -123,331 +115,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b242e60 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=M-r2i_GoMZJScrraQ9wA:9 a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: zgcgqiqK8NaaNOULlBB3YZuY35AXxxix
-X-Proofpoint-GUID: zgcgqiqK8NaaNOULlBB3YZuY35AXxxix
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX8CduO3HNdV1V
- 0UmUsy5A05H2IvlY2kFb5TTnfeKm3P+UyiTGAm521jvjSw1EKbVHkql+3VcVG+//54t3pcQ6v7q
- 0YsDdoplJVtFTg9kLgkQdMuDzkT3ZnsFakX/httd/1NQ0gceAFH7wOiLRuHhgPiTAwy0pb8NSY9
- EUQpDVQ3TQDtdSGjh1JuuW6xbiMoYdDczQFmAcXXg0js8Tgu95/oySga4EVtLASd0AXg0l3ZE3R
- AossUrmCQ+37EdofPfJ0HsrF3HemApS/Bs8jXIxIFxMmuaEdmS3KYgLKB7Sos7wMUH34Tx/W1QV
- aPiQ3d3+AzjTpXzbYnehBZGN7CzRFCGPbqNeglgL86th5NftTNa3QHwL0XEuRiy/zz6WYU1Oc7E
- LAviZl8nis3rUP99JwnYkA8Ipqa6lPkojerNZ7MceUnaFEWY05Wo6ioQ6zjYxvljEQTWOt9rDnc
- kQ9kNEbSgcix01AGKGw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX87daaLS86tnu
- 4F21vTsVp4gexzoAJIS8bKaCkGpWnzrZ7loL+gMWYThfb5phOtpeFWI49ZiC6+rME/2KSwhnbCD
- 3QTuJnmCauiUMjpw62DJJt2bimb0Wxw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170074
+X-ThreadId: AL2s5nwxafrw
+Date: Thu, 17 Dec 2026 19:47:30 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Message-Id: <41e8ccb5-fd10-4c9c-8ff6-c501218f88bb@app.fastmail.com>
+In-Reply-To: <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-2-7d98125dce02@bp.renesas.com>
+Subject: Re: [PATCH 2/2] serial: sh-sci: Add support for RZ/T2N RSCI
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Request the firmware image at first open, before the block is powered,
-so that a missing image costs no rail vote. The request is made
-outside the core lock, a missing image can take the loader timeout. The
-default name comes from the per-SoC match data and can be overridden
-with the DT "firmware-name" property.
+Hi Biju,
 
-Once the block is on, the MDT image is loaded into the reserved memory
-region and authenticated through TZ PAS, which takes the core out of
-reset. With Linux at EL2 the carveout is first mapped in the IOMMU
-domain of the firmware device. At remove the firmware is shut down
-through TZ PAS before the block is powered off.
+Thanks for your patch!
 
-The firmware is not told to start yet; the VPU boot handshake comes in
-the next patch.
+On Sat, Dec 5, 2026, at 17:56, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> The RSCI IP on the RZ/T2N (R9A07G076) SoC is similar to that on the
+> RZ/T2H (R9A09G077) SoC, but its serial clock is connected to a CPG mux
+> that selects between the PLL1/PLL4 dividers and an external clock input.
+> The driver can determine from the clock frequency it obtains whether the
+> external clock is in use, so no extra DT property is needed to describe
+> that.
 
-Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
----
- drivers/media/platform/qcom/av1e/Kconfig      |  1 +
- drivers/media/platform/qcom/av1e/av1e_core.c  | 47 ++++++++-
- drivers/media/platform/qcom/av1e/av1e_core.h  |  2 +
- .../media/platform/qcom/av1e/av1e_firmware.c  | 95 +++++++++++++++++++
- .../media/platform/qcom/av1e/av1e_firmware.h  |  4 +
- drivers/media/platform/qcom/av1e/av1e_probe.c |  2 +
- 6 files changed, 149 insertions(+), 2 deletions(-)
+Currently the driver doesn't handle the muxing on RZ/T2H yet, right?
+I believe this can be implemented using clk_round_rate() for both RZ/T2N
+and RZ/T2H, so there is no need for special handling in the driver.
 
-diff --git a/drivers/media/platform/qcom/av1e/Kconfig b/drivers/media/platform/qcom/av1e/Kconfig
-index fffc710ec0d9..14a0703571c1 100644
---- a/drivers/media/platform/qcom/av1e/Kconfig
-+++ b/drivers/media/platform/qcom/av1e/Kconfig
-@@ -5,6 +5,7 @@ config VIDEO_QCOM_AV1E
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on IOMMU_DMA || COMPILE_TEST
- 	depends on PM
-+	select QCOM_MDT_LOADER
- 	select QCOM_SCM
- 	select QCOM_PAS
- 	select PM_OPP
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media/platform/qcom/av1e/av1e_core.c
-index 576a48c0553a..c8824edab082 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-@@ -10,9 +10,28 @@
-  * av1e_core_deinit() undoes it at remove.
-  */
- 
-+#include <linux/firmware.h>
-+
- #include "av1e_core.h"
-+#include "av1e_firmware.h"
- #include "av1e_vpu_common.h"
- 
-+static int av1e_core_vpu_init(struct av1e_core *core, const struct firmware *fw)
-+{
-+	av1e_vpu_init_top_regs(core);
-+
-+	return av1e_fw_load(core, fw);
-+}
-+
-+static void av1e_core_vpu_deinit(struct av1e_core *core)
-+{
-+	int ret;
-+
-+	ret = av1e_fw_unload(core);
-+	if (ret)
-+		dev_err(core->dev, "PIL unload failed %d\n", ret);
-+}
-+
- static int av1e_core_power_on(struct av1e_core *core)
- {
- 	int ret;
-@@ -42,7 +61,18 @@ static void av1e_core_power_off(struct av1e_core *core)
-  */
- int av1e_core_init(struct av1e_core *core)
- {
--	int ret = 0;
-+	const struct firmware *fw = NULL;
-+	int ret;
-+
-+	if (READ_ONCE(core->state) == AV1E_CORE_INIT)
-+		return 0;
-+
-+	/* Not under @lock, a missing image can take the loader timeout */
-+	ret = av1e_fw_request(core, &fw);
-+	if (ret) {
-+		dev_err(core->dev, "firmware request failed %d\n", ret);
-+		return ret;
-+	}
- 
- 	mutex_lock(&core->lock);
- 	if (core->removed) {
-@@ -56,10 +86,22 @@ int av1e_core_init(struct av1e_core *core)
- 	if (ret)
- 		goto exit;
- 
--	av1e_vpu_init_top_regs(core);
-+	ret = av1e_core_vpu_init(core, fw);
-+	if (ret)
-+		goto err_power_off;
-+
-+	release_firmware(fw);
- 
- 	core->state = AV1E_CORE_INIT;
-+
-+	mutex_unlock(&core->lock);
-+
-+	return 0;
-+
-+err_power_off:
-+	av1e_core_power_off(core);
- exit:
-+	release_firmware(fw);
- 	mutex_unlock(&core->lock);
- 
- 	return ret;
-@@ -74,6 +116,7 @@ void av1e_core_deinit(struct av1e_core *core)
- 	mutex_lock(&core->lock);
- 	core->removed = true;
- 	if (core->state != AV1E_CORE_DEINIT) {
-+		av1e_core_vpu_deinit(core);
- 		av1e_core_power_off(core);
- 		core->state = AV1E_CORE_DEINIT;
- 	}
-diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index 0c519cfe2ba8..626c06565b33 100644
---- a/drivers/media/platform/qcom/av1e/av1e_core.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -44,10 +44,12 @@ enum av1e_icc_path {
- /*
-  * struct av1e_soc_data - per-SoC data, from the DT match
-  *
-+ * @fw_name: firmware image, unless DT has "firmware-name"
-  * @max_core_clk: core clock at the top OPP
-  * @ddr_max_kbps: peak DDR bandwidth vote
-  */
- struct av1e_soc_data {
-+	const char *fw_name;
- 	unsigned long max_core_clk;
- 	u32 ddr_max_kbps;
- };
-diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.c b/drivers/media/platform/qcom/av1e/av1e_firmware.c
-index 7fec5f6ad1ac..fc2c4e53af05 100644
---- a/drivers/media/platform/qcom/av1e/av1e_firmware.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_firmware.c
-@@ -6,18 +6,23 @@
- /*
-  * Firmware handling through TZ PAS.
-  *
-+ * The image is loaded with qcom_mdt_pas_load() and authenticated with
-+ * qcom_pas_prepare_and_auth_reset(); qcom_pas_shutdown() unloads it.
-+ *
-  * When Linux runs at EL2 it owns the SMMU, and the carveout has to be mapped
-  * for the firmware stream (DT "video-firmware" child, its own SID) before TZ
-  * releases the core from reset, as qcom_q6v5_pas does for remoteprocs.
-  */
- 
- #include <linux/dma-mapping.h>
-+#include <linux/firmware.h>
- #include <linux/firmware/qcom/qcom_pas.h>
- #include <linux/iommu.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/platform_device.h>
-+#include <linux/soc/qcom/mdt_loader.h>
- 
- #include "av1e_core.h"
- #include "av1e_firmware.h"
-@@ -117,3 +122,93 @@ void av1e_fw_deinit(struct av1e_core *core)
- 	core->fw_dev = NULL;
- 	core->fw_iommu_domain = NULL;
- }
-+
-+static const char *av1e_fw_name(struct av1e_core *core)
-+{
-+	const char *fw_name;
-+
-+	if (of_property_read_string_index(core->dev->of_node, "firmware-name", 0, &fw_name))
-+		fw_name = core->soc->fw_name;
-+
-+	return fw_name;
-+}
-+
-+/*
-+ * The image is requested with the per-SoC name, overridable with the DT
-+ * "firmware-name" property. Called before the block is powered so a missing
-+ * image costs no rail vote.
-+ */
-+int av1e_fw_request(struct av1e_core *core, const struct firmware **fw)
-+{
-+	return request_firmware(fw, av1e_fw_name(core), core->dev);
-+}
-+
-+static int av1e_load_fw_to_memory(struct av1e_core *core, const struct firmware *firmware)
-+{
-+	struct qcom_pas_context *ctx = core->pas_ctx;
-+	ssize_t fw_size;
-+	int ret;
-+
-+	fw_size = qcom_mdt_get_size(firmware);
-+	if (fw_size < 0 || ctx->mem_size < (size_t)fw_size)
-+		return -EINVAL;
-+
-+	ret = qcom_mdt_pas_load(ctx, firmware, av1e_fw_name(core), NULL);
-+	qcom_pas_metadata_release(ctx);
-+	/* TZ may have taken the image before the load failed */
-+	if (ret)
-+		qcom_pas_shutdown(ctx->pas_id);
-+
-+	return ret;
-+}
-+
-+/* Load and authenticate the image, then take the core out of reset */
-+int av1e_fw_load(struct av1e_core *core, const struct firmware *fw)
-+{
-+	struct qcom_pas_context *ctx = core->pas_ctx;
-+	int ret;
-+
-+	ret = av1e_load_fw_to_memory(core, fw);
-+	if (ret) {
-+		dev_err(core->dev, "firmware download failed %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (core->fw_iommu_domain) {
-+		ret = iommu_map(core->fw_iommu_domain, 0, ctx->mem_phys, ctx->mem_size,
-+				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL);
-+		if (ret) {
-+			dev_err(core->dev, "firmware IOMMU map failed %d\n", ret);
-+			goto err_shutdown;
-+		}
-+	}
-+
-+	ret = qcom_pas_prepare_and_auth_reset(ctx);
-+	if (ret) {
-+		dev_err(core->dev, "auth and reset failed: %d\n", ret);
-+		goto err_unmap;
-+	}
-+
-+	return 0;
-+
-+err_unmap:
-+	if (core->fw_iommu_domain)
-+		iommu_unmap(core->fw_iommu_domain, 0, ctx->mem_size);
-+err_shutdown:
-+	qcom_pas_shutdown(ctx->pas_id);
-+
-+	return ret;
-+}
-+
-+int av1e_fw_unload(struct av1e_core *core)
-+{
-+	struct qcom_pas_context *ctx = core->pas_ctx;
-+	int ret;
-+
-+	ret = qcom_pas_shutdown(ctx->pas_id);
-+
-+	if (core->fw_iommu_domain)
-+		iommu_unmap(core->fw_iommu_domain, 0, ctx->mem_size);
-+
-+	return ret;
-+}
-diff --git a/drivers/media/platform/qcom/av1e/av1e_firmware.h b/drivers/media/platform/qcom/av1e/av1e_firmware.h
-index 54d798a6bbfe..5ede584260e0 100644
---- a/drivers/media/platform/qcom/av1e/av1e_firmware.h
-+++ b/drivers/media/platform/qcom/av1e/av1e_firmware.h
-@@ -7,8 +7,12 @@
- #define __AV1E_FIRMWARE_H__
- 
- struct av1e_core;
-+struct firmware;
- 
- int av1e_fw_init(struct av1e_core *core);
- void av1e_fw_deinit(struct av1e_core *core);
-+int av1e_fw_request(struct av1e_core *core, const struct firmware **fw);
-+int av1e_fw_load(struct av1e_core *core, const struct firmware *fw);
-+int av1e_fw_unload(struct av1e_core *core);
- 
- #endif
-diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index 6ed7cbbd0def..990a3ffc493c 100644
---- a/drivers/media/platform/qcom/av1e/av1e_probe.c
-+++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -303,6 +303,7 @@ static int av1e_probe(struct platform_device *pdev)
- }
- 
- static const struct av1e_soc_data glymur_soc = {
-+	.fw_name = "qcom/vpu/qcav1e8480.mbn",
- 	.max_core_clk = 600000000,
- 	/* 5800000000 bytes/s */
- 	.ddr_max_kbps = 5800000,
-@@ -328,4 +329,5 @@ static struct platform_driver qcom_av1e_driver = {
- 
- module_platform_driver(qcom_av1e_driver);
- MODULE_DESCRIPTION("Qualcomm AV1 encoder driver");
-+MODULE_FIRMWARE("qcom/vpu/qcav1e8480.mbn");
- MODULE_LICENSE("GPL");
--- 
-2.43.0
+> Because of this difference, a separate compatible is required. Add the
+> OF match entry and earlycon declaration for RZ/T2N, reusing the RZ/T2H
+> RSCI data.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
+> --- a/drivers/tty/serial/rsci.c
+> +++ b/drivers/tty/serial/rsci.c
+> @@ -727,6 +727,7 @@ static int __init 
+> rsci_rzt2h_early_console_setup(struct earlycon_device *device,
+>  	return scix_early_console_setup(device, &of_rsci_rzt2h_data);
+>  }
+> 
+> +OF_EARLYCON_DECLARE(rsci, "renesas,r9a07g076-rsci", 
+> rsci_rzt2h_early_console_setup);
+>  OF_EARLYCON_DECLARE(rsci, "renesas,r9a08g046-rsci", 
+> rsci_rzg3l_early_console_setup);
+>  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g047-rsci", 
+> rsci_rzg3e_early_console_setup);
+>  OF_EARLYCON_DECLARE(rsci, "renesas,r9a09g077-rsci", 
+> rsci_rzt2h_early_console_setup);
+> diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
+> index 73639b974c27..3056955ade59 100644
+> --- a/drivers/tty/serial/sh-sci.c
+> +++ b/drivers/tty/serial/sh-sci.c
+> @@ -3692,6 +3692,10 @@ static const struct of_device_id of_sci_match[] 
+> __maybe_unused = {
+>  		.data = &of_sci_scif_rzv2h,
+>  	},
+>  #ifdef CONFIG_SERIAL_RSCI
+> +	{
+> +		.compatible = "renesas,r9a07g076-rsci",
+> +		.data = &of_rsci_rzt2h_data,
+> +	},
+>  	{
+>  		.compatible = "renesas,r9a08g046-rsci",
+>  		.data = &of_rsci_rzg3l_data,
+
+As per my comments on the DT bindings, I think none of this is needed.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
