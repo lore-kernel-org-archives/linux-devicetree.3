@@ -1,104 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480900;
-	b=Pj71F2rdT/b3nUMrHvDJlIu93p/RKa0EpgtSRlDcxTODeo49jWKHHXgTLy6OjAEq/S+H
-	 pQTMWZV/vYUswKHlCquunBxp8mrqMs6GGdtQVAZdluh5aIHEC1gXCPR8af6aal6VfaZEw
-	 B9cWHCA58LcvtB+JzFBuhHEPFSa13eGjgjiHYCASsxHcIPXW0npTlykZ8dsU4jiTuJHpU
-	 4a4nT6KlHFBNA3+kAFpeZOEhlKiiQ5ZCa8GR/cgpsgomFoWTNXoRRzmcYyrzwz/VmskXR
-	 D2mV+4vt4aPN8duswbBNbdM/EXzzuuPyp/JER0h6eCsqmlYBJr53OtneVkk9JpfmDdw==
+	t=1797481049;
+	b=e+VD/eUulStKp4DIX5c6o5XaQvAkgR4LMtpXjM3mGo47imuQSXGotHKDCRgJBiQa695X
+	 Fr+ZrcCIYTfefsDAufbsBZmEQLVT7pkSTxlrozNddWaUfULPnGn/ahj6APQN0TG+EC466
+	 K49in9pibY1NNKrCy5zyMsVf27OQhK1LRsB6EzzXtGMGxdkRSAz3iVm2BZX1/Xi2BNTuk
+	 WTjeQTX2xZCiKaq/y+ZpDQvz/cQjzFiG9GtrI9zDZm0T4cyyOpd3X+onyNosEAvE17Xnp
+	 gdRCDYdJ6NHYJg6arpbzHsypNWQq9wDes4ONwiPiQtGB+xvOshVoOXG4RpbzUIRHhnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480900;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-	b=lMbDIDg0/xHkD9qiNoCD7uu9Wz0dXzh5CF4IYnr8njaXjOEduY2470rdYbB1KlFYR8s1
-	 8yRNn6c+MfwzbVRCRV4B0CJu9wUh7WJeEPMqlhsaE8BAYBu9L7iX+Z+Xck5mcGWyR6nG6
-	 sKbxGwtWvAead7kjDZYlFqMEnEqact7hgRwHK+XHFSw3LuvaMYCKUbxIReaOTaEdJrauU
-	 PIgyo9/L1L7HTzmgm62XQrUk2eAclZFPi8nHBok+7P4BL7CzgUAKLy+4Ys0FYDu0MkJ8M
-	 TtRk+peK784yezMKY4U2EqWhUjLqgBSi2+t2TAubDEak2AcfHyhUqTJuC5EAeX6aL5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797481049;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=d+evjXKUOaVwo6z/SaQsLP32SMHOH93Ulxy6IswbNgY=;
+	b=tjQ/T5FEdRz7fyk/JoXWS6XDhOVofbswzpp/GH8m7kKXa6HPcYfMkE5MzhoKqh1+9Ofk
+	 vdjkpDcmYAG+4mYjObgIcP9Ji6d8bRNCSWGML9jiWbJ4a7FvFCbI+KM6apBjmiI3RUouH
+	 YNE1o2ftZYlMnMS1kyCq2K010y20S0s+oPlvVF8DAOkJ8WHIKsOS98CoWs4RV8wpbU6OY
+	 8cM3uSYgY3RfDcJg+JnXXykrBrO+SRCdLVXC7erz63dRi35YSdGi4tzw4oG++AsXPALxS
+	 sxFpL2zJNjWIYZNo8tQ5AwChLhg2uNmTl2fP1YPLfI01nuaL/IhzLGTb023Kxl3y/pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gdYUfcWG;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGU0fDO;
+	arc=none smtp.remote-ip=91.218.175.239
+Received: from mta0.migadu.com (out-239.mta0.migadu.com [91.218.175.239])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE72606A321
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE72606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2C5606A322
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF2C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gdYUfcWG
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389abda70cbso403930eec.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 20:14:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480899; x=1798085699; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=gdYUfcWGojsy+E8HZ1Jbbq0D0bcHdLT4NB3hK8H7Cm73NaOFTrP51OBcnIcUulnmtc
-         86a0g0mEU1YWC4AXfGSzG7Any9C0ZMe/8chIkK0R03xUjhTGfBm28y/7kcO9TSJPkWN6
-         rqdCXcIqRPyGw68Abta95mwCxgGobRnAoJoNuOVZ0Y2tpeEFu45lZShVgd/6MsAcHVRl
-         kiUGxK0yDoRC1IYz93nwNVqNcbL54v4OLQSUMjtXOk56jwZWFjE9eAAgTgEXWavfXanU
-         vsnceKtI4LkQrzPedVI7q2VFvRC717uGbrJAgaDfpVBuyXVEMybNgd31C96OCWroSqjz
-         x4mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480899; x=1798085699;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=fgXu15aQIfH1OgarliFdwxwSi0LQce/Fw3D5cz1jhnEdVXcQmpfbiiPJVx0bZ/hbik
-         cVcntOoSl4fNLoS3JbdKfGu+AOXj21hkAfeZuZKNSrHY33u/HI6QFGruL1ghnlaykY5R
-         sZ/7nJrXfwYikrDesAsV5t/uKaLgolHk5aqpeZyvJm399k/Q38OpFiXBJH2fAGfhne9f
-         odt8WyfjQaxEaPQ6zCmx5pMJqTi8F80xRkJPALVpm9IkW1eZxXdEzzDseKwV94jQA9w2
-         Wui1+6/MHejamcJ2FneRTtLy+qT6Onctt2XLAXhfmfth2tpj8qVAscG9N8N8XLDo+wla
-         OGSQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJFAHzh1ftKtWR48auCQQBDjfIvSsMU6zULASIJSg0HyJHrqiR2XVDCZlageUJCmImNMylsvkILPVB@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjndcL5p/4q5E1XtlxX+ra4V9Rp57z+d6LUGXqcyswQw5ybzjp
-	byx+tMDgkOyOhrOc4IDwES/RGnpQtMPmmmMKxpbpxKPFaW4u84gSh0k5
-X-Gm-Gg: AZFdTZd2Z5wO8PQSmj40Oix+mS4iWT7ojVLN1+g10q9WuvvXjtSOz6d7TXCAuSV0Tgt
-	zZjjfvmFQo7kg9vdVmvQo1gaNNPTiBLzs+IDwtvkAHI2z5gzQ4T983UaN5OmFFqxz1Eyrs2cPjp
-	ya5IEEFNb5j+i4sdSbzu3v2h5hjCrHM6YE1GqXaQVfAC45abFiDQennDzongihrzSe2IN3xPxc7
-	MS/4RCRVjXEAkptjmLgPVTkSK7yIKYSADziTggSj4T1ILNQfnhdkC+/iv7ZwvlRMzoQC3uqXd/I
-	rJwPrBcw69hLbtQZPPrjwz58+a3J9UHPCZzViVDpUdUCpYsmKaxn+UaLKDrrpravmavsYODPUHz
-	mvk/rSUVegPdhNU7UZhg2Fmfud8344HH/ZmEhQCE1hLgcZQ18bwUri4wu8EQvag8taAerDQBJi5
-	njUlRp0PHY6kv/5xYI9xBCMOse7OK0EoGG+7fLygle/3Qloz9RbSc174DalhE7pKoH8sqgAbXZr
-	qLJvHBzV4tXP+vx16fFGgvrGTGW7eq35o9BrDdd+NyhcYMck1YZive4EvapMPvdaiNkS/pcmZom
-	eFDU+sfcjwbEqV2g9JtdzTzJ31nAFi1O54bU00+N1HjhtitohJA6avotp9IxPWSZSVi4PyRVENZ
-	Acl9/sNzeJjB97A==
-X-Received: by 2002:a05:7300:2306:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a725a51bamr545473eec.6.1797480898848;
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-From: Yaozhong Li <yaozhonguwl@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Chris Zhong <zyw@rock-chips.com>,
-	Zhang Qing <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-Date: Thu, 17 Dec 2026 12:14:26 +0800
-Message-ID: <20261217041427.926-4-yaozhonguwl@gmail.com>
-In-Reply-To: <20261217041427.926-1-yaozhonguwl@gmail.com>
-References: <20261217041427.926-1-yaozhonguwl@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lRGU0fDO
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=W4YOgNHLaD1EBEnsDhZkHQXsSM/MlpIEaCurH9/hB+A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797481046; v=1; x=1798085846;
+ b=lRGU0fDOMPitEb96s6P8KR9FzK41GN/XJPJscNJ/uxq/lp/6qu3h0+QR3t+Q/5h52rB1lwIo
+ f6qka9h5UHk1ZCz1HncZbdn/csH1ZJRzRerj+9NisEvjK2Tajv/c7ClGtMn9xAy8p/HQLEDpXZe
+ GfoaShdvsxx0WS/m3R/LdtdM=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 361facf7fce424a6;
+	Thu, 17 Dec 2026 04:17:25 +0000
+X-Mizu-Trace-ID: 361facf7fce424a6
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 17 Dec 2026 04:17:15 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <20261217041715.GA2070727@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <20261213033954.06af8851@jic23-hlaptop>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,46 +69,141 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213033954.06af8851@jic23-hlaptop>
 
-poweroff on this board drops the rails and immediately brings them back
-up, so it reboots instead of staying off and U-Boot reports a power-on
-reset.
+On Sun, Dec 13, 2026 at 03:39:54AM +0000, Jonathan Cameron wrote:
+> On Fri, 11 Dec 2026 04:11:55 +0000
+> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+> 
+> > This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+> > dioxide) sensor driver in IIO subsystem. 
+> 
+> Sashiko raises a possible race
+> https://sashiko.dev/#/patchset/cover.1796958811.git.akhilesh.patil%40linux.dev
+> 
+> If that's wrong, then just reply here to say why.
+> I haven't looked into this one.
+> 
+> thanks,
+> 
+> Jonathan
 
-Firefly's BSP drives GPIO1_D0 high while the system runs and low during
-shutdown, before writing the RK808's shutdown bit. Mainline does not
-describe GPIO1_D0 at all, so nothing drives it and the shutdown does not
-stick. Describe it in the PMIC node, with the settle time the vendor
-uses.
+Sashiko had raised the same concern on v2.
+I had analyzed it at:
+https://lore.kernel.org/linux-iio/20261211035925.GA486261@u5ce4748bae3b54.ant.amazon.com/
 
-The BSP releases GPIO1_B5 in the same sequence, and in testing the board
-came back up when that pin was still high as the shutdown bit was
-written. Mainline describes GPIO1_B5 as the backlight enable GPIO.
-pwm-backlight drives its enable GPIO low whenever it turns the backlight
-off, including from its shutdown callback in device_shutdown(), which
-runs before the PMIC's power-off prepare handler. When pwm-backlight is
-not bound, nothing claims the pin; on this board it is then an input
-reading low, which also lets the shutdown stick, although that is not
-guaranteed on every board. The pin is therefore left to the backlight.
+It will most likely raise the same on next revision - v4. 
 
-Claude Code and OpenAI Codex assisted with this patch.
+This race is theoretically possible, however timing window is very 
+narrow, and with my judgement it is very rare and less likely.
+So, according to me, it is - rare and self-recovering even if happens.
 
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Signed-off-by: Yaozhong Li <yaozhonguwl@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 ++
- 1 file changed, 2 insertions(+)
+There was a buffer overflow finding raised by sashiko on v1, that was 
+applicable and got fixed in v2.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64..4de9adad 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -343,6 +343,8 @@ rk808: pmic@1b {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pmic_int_l>;
- 		system-power-controller;
-+		power-hold-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
-+		power-hold-delay-ms = <200>;
- 		wakeup-source;
- 
- 		vcc1-supply = <&vcc_sys>;
+Regards,
+Akhilesh
+
+> 
+> > 
+> > Patch 1: Adds bindings for this hardware
+> > Patch 2: Adds driver code for acd10 under drivers/iio/chemical
+> > 
+> > Why new driver under iio/chemical ?
+> > I have checked existing chemical drivers from iio/chemical.
+> > Many of the drivers are for other vendors and are I2C based with
+> > different register layout. They do not match with serial interface of
+> > acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+> > with a different protocol. There are few drivers with serial
+> > interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+> > command positions, padding, checksum calculation, supported commands, reply etc,
+> > all differ from acd10. Given the above differences from existing drivers,
+> > it is my judgement to add a new driver for it.
+> > 
+> > Quick overview of acd10: 
+> > - This is CO2 sensor based on NDIR technology.
+> > - Can measure CO2 concentration up to 5000ppm
+> > - Supports serial interface over UART with 1200 baud rate. 
+> > 
+> > Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+> > 
+> > Protocol: 
+> > acd10 defines 4 types of UART frames - read co2, get software version,
+> > get instrument number and set single point calibration.
+> > Frame format: fixed header, length of data, command code, Actual data,
+> > checksum. Response from the sensor follows same format. 
+> > Total length of each tx and rx frame for 4 commands is fixed and defined in
+> > the datasheet. Driver uses this information to write and read from
+> > sensor for each command over serdev interface.
+> > 
+> > Testing: 
+> > Driver is tested on Texas Instruments am62x sk board with sensor
+> > connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+> > bidirectional logic translator is used to interface with 3.3v IOs of
+> > am62x. Values are read using iio sysfs interface. Also I have blown into
+> > the sensor to observe sensor output increase due to CO2 in my exhale.
+> > Waveforms for read co2, get sw rev and get ins num commands are
+> > validated on logic analyzer. 
+> > 
+> > Slight deviation from datasheet: 
+> > For command get software version, datasheet mentions frame length of 16
+> > bytes including D11 reserved, however it is observed that sensor sends
+> > 15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+> > bytes. Hence, this is handled in the driver.
+> > 
+> > Scope of this series:
+> > Driver supports reading co2, getting sw version and instrument number(serialnumber).
+> > As sensor serial protocol is fairly simple, I have intentionally kept receiver
+> > implementation simple. Single point calibration and preheat implementation is left for
+> > future contributions and are maked as TODO items in the driver file.
+> > 
+> > Changes in v3:
+> > - Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
+> > - Coding standard/style changes: remove extra commas
+> > - Removed sw_rev[] member from driver state structure due to it's
+> >   limited usage.
+> > - Directly printed sw rev from drv_state buffer and printed it as %.10s
+> > - Made vcc-supply as required property in device tree bindings, updated
+> >   example accordingly. 
+> > - Split MAINTAINERS file entry between dt-bindings patch and driver
+> >   patch.
+> > - Reviewed AI tool Sashiko reports.
+> > - Link to v2:
+> >   https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
+> > 
+> > Changes in v2:
+> > - Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+> > - Added regulator support in driver.
+> > - Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+> > - Dropped device.h from include files.
+> > - Initialized all enum acd10_cmds members explicitly.
+> > - Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+> > - Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+> > - Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+> > - Removed obvious comments from acd10_serdev_transfer().
+> > - Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+> > - Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+> > - Used guard() instead of scoped_guard() inside acd10_read_raw()
+> > - Arranged _probe function's local variables as per reverse xmas tree convention.
+> > - Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+> > - Used dev_err_probe() to handle err during probe wherever applicable.
+> > - Clean up of devm_iio_device_register() call from _probe function.
+> > - Added section "Why new driver" in cover letter of the patch series.
+> > - Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
+> > 
+> > Akhilesh Patil (2):
+> >   dt-bindings: iio: chemical: Add aosong acd10
+> >   iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+> > 
+> >  .../bindings/iio/chemical/aosong,acd10.yaml   |  36 ++
+> >  MAINTAINERS                                   |   7 +
+> >  drivers/iio/chemical/Kconfig                  |  10 +
+> >  drivers/iio/chemical/Makefile                 |   3 +
+> >  drivers/iio/chemical/acd10.c                  | 384 ++++++++++++++++++
+> >  5 files changed, 440 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> >  create mode 100644 drivers/iio/chemical/acd10.c
+> > 
+> 
