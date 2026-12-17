@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527819;
-	b=nyItWGMlWLXKqMbjgnnngyolXMyhjlA/yQm4qvduhWpfDUMNO5miPX6sOAjQWURWL0O7
-	 /H6KnubPcZ2zeMxhV4sjwEkGyxIucaVYKcyvV9Xy4cF6pyuyJnQWVIpSZ9SonRx+jq3Q8
-	 rLdzpAz4kzml3yEBBIPigJtkxZZUxrqdGJRSDCMbIIsIWaaD2iiDuTD24BgH+vzNjwuPo
-	 +vYaz4pk8ykyChVJu6fWH4bMYCyoKQUz1KlQ00QJrRtPyU24E2Az6aM7XiypLOeo7GMgk
-	 tLd643vKFHFIIluHIZH3HLXDn56fZK/RoulN2KA5dvPeuMEFtpeK1OtiDWVRU73yZ9Q==
+	t=1797527855;
+	b=fvf67YPFwOw4CDSqCefoQh511kb4YlAakRtkjML3AGl7KaqXjdvn+9V7YlyeIH1zF5aB
+	 HhC/cX1f5Y2pQbpmQQ2WRa8SWvQhUtgFe+gIf9U+0QEVg0u6nKRkp+HloSeuPxUXyp8m9
+	 9TAH2SOe6/8Q6dgSJ3rxBiaIM2/ivG7OdHRyiTkuAlGhtcPoEibqP8Cgyw8U4p6dN08tw
+	 mbiSitXY8Wnrff5q3UtXnbaCGg3Z7ZTe3111TvobsRrXUHO16HolGGp1ifmEm+c58OKmY
+	 qenvqq31IHSfm/yplWueCzw0zlNiDkqfns4oFC2emm41g9MnJr8E1XwAs1bW8sktrog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527855;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=N+JsMlOEWlOKGvUfYgKsNiPINiG54h12vWAw9jLVy84=;
-	b=GoECpV+jpzNYIygofanjHtNBT4O+bAZoDB9W2G5NVY1wwpovRkNBbgsH7nxTkm54LoiC
-	 /aSLX0aiYHlLxeqhBavBp/GltALsK5vfuwi0tJHeCIHGiloiDd6oirqF/jXiBkTNQ1jjx
-	 eglTrmWV/GjkCqcEYyvFtNhCalXRL023w3xWi8NIUhLqxHPLtwrZfgDMIARg9u7AwHNpb
-	 tcLUFXYl4devX73hvS8VQsKKEkW3jD7cEwc5qs4vsHbKKH9f+2my9e3vhMqcLTJPwzp+N
-	 5uVfGIHhYZPBugoX4A4K3PZ1JYtpJKhk0dKdYIF1tjgcNVRJcd7ZQ9zV6m+irb8aGXw==
+	bh=+Nl7iu+uAYQLWRiFiUbiZvMelKIeu6S7Ei0N/VxipH4=;
+	b=BOvXzdad3ZlvVheMsydRamiwmJM3Z/cHDGSAw3SsqaD6oFA0v3YCqAOQCZqvMBA8KzfJ
+	 7ko4ty7XNQfxQJk3KsiK0l3InfRDtqiCua4aQriEkQcneaRvKT0WCzS6IEqvhIk04Wks2
+	 xdv0Csami1dWxcBSn3Azf9cIxZdL3Qapcphkc0RDiTsObfV6rkT3BAuLxr3fZTgM+Fi9j
+	 dObI3exMHsUZFfU3+ygzDnYNrTiuHLSaQd2ink9kCOPsyw2u2AD7y9H0IhWPkbrC/hM+K
+	 My1EjatW7QWwVbHcJyqjwdI2hciVHZuLpblrI6UndKonXMq3popozSgorosFMMhIEdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVSwG+2S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kneb5jsd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E3E606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2B3606A336
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVSwG+2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81571F000D9;
-	Thu, 17 Dec 2026 17:16:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kneb5jsd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99BF01F000D9;
+	Thu, 17 Dec 2026 17:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527818;
-	bh=N+JsMlOEWlOKGvUfYgKsNiPINiG54h12vWAw9jLVy84=;
+	s=k20260515; t=1797527854;
+	bh=+Nl7iu+uAYQLWRiFiUbiZvMelKIeu6S7Ei0N/VxipH4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bVSwG+2SZGC549iPzS5vjjffSvgrWtZoVYCp5zznF4N/VjWf3AZNl3XvSMzKuM1QT
-	 cn+pQlK4e9uUxGhbMBfFiDGsNuOwdTJU+ykH/kxSM2MPoeR6GKCQr0uKOAxU8+7RYp
-	 2u0xkEoBK4vI2AvTJNNBZDYxyZRTdUNXopImWQaXrqK7Ju0GVGizVrOSwpS12gO313
-	 4E71UocDDg5GTSNq+oIG12MG5coq0D2jI7X9jL+0QVVed4czfQt0f6/oxAjWG5ff+T
-	 I4ywqx5vreBPSMtumV8LBV+CvSDjEw1TGX1+LhlfBc9x23VQV1ZYJl1rcUYNrE0cvP
-	 RHz1R4X6BhBhg==
-Message-ID: <sashiko-outbox-275746@kernel.org>
+	b=kneb5jsd4ZO5+ABa9XzsNJt3n0G/vFTZNKlkvTU16xdcsBRdm7EG2ISdUWDvY+Phd
+	 e7f0CCUMY4QEwFhWpuoMpnZKKMdTJnafcJPHzKOsNJaXkXAz7qEqgWsqTw5DA/USZ6
+	 2Dz3d2uLWTTeugjXdLj5B8ZmUf8cZ6aNKezrs0J9iIin07/CYl5UFInEwqHSgbd9QA
+	 ccnGDdwR8se5lig8i+JpKwU0JancS8y9UB51s1QFAm7T2HLsREd+y0Sphchpga5dzs
+	 R3x2e0xw93F6wGQ4YhgPr3sQbwHrSwOQnwhD2ox4Vaa85g2Tv4KOc1lmGKS9/4aQcG
+	 OOsrYogxUIwVw==
+Message-ID: <sashiko-outbox-275748@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/10] drm/tidss: Add support for AM62P display
- subsystem
+Subject: Re: [PATCH v7 10/10] arm64: dts: ti: beagley-ai: Enable HDMI
+ display and audio
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
+In-Reply-To: <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
- <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
+ <20261217-beagley-ai-display-v7-10-cc226a0642d0@ideasonboard.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,59 +61,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:16:58 +0000
+Date: Thu, 17 Dec 2026 17:17:34 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/tidss: data race on global dispc_common_regmap across dual
-  DSS instances
+- [Medium] arm64: dts: ti: beagley-ai: mcasp1 missing auxclk-fs-ratio or
+  48 kHz clock
 --
 
-commit 65efa00793498b8fb6a1e37907fdde76d655a567
-Author: Swamil Jain <s-jain1@ti.com>
+commit 3f753a491afb6bc8b7b7b4e73e73ce580993d38a
+Author: Andrew Davis <afd@ti.com>
 
-drm/tidss: Add support for AM62P display subsystem
+arm64: dts: ti: beagley-ai: Enable HDMI display and audio
 
-This commit adds the "ti,am62p-dss" compatible string to tidss_of_table,
-reusing dispc_am625_feats to enable the dual-instance DSS on TI AM62P.
+This commit enables HDMI display and audio on the BeagleY-AI board by wiring
+up DSS1, the IT66122 HDMI bridge on I2C1, McASP1 for I2S audio, and the HDMI
+connector and simple-audio-card nodes.
 
-> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
-dss_drv.c
-> index a16101fb9ad99..9aa463b81b869 100644
-> --- a/drivers/gpu/drm/tidss/tidss_drv.c
-> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
-> @@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] =3D=
- {
->  	{ .compatible =3D "ti,am625-dss", .data =3D &dispc_am625_feats, },
->  	{ .compatible =3D "ti,am62a7-dss", .data =3D &dispc_am625_feats, },
->  	{ .compatible =3D "ti,am62l-dss", .data =3D &dispc_am62l_feats, },
-> +	{ .compatible =3D "ti,am62p-dss", .data =3D &dispc_am625_feats, },
+> diff --git a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts b/arch/arm64/=
+boot/dts/ti/k3-am67a-beagley-ai.dts
+> index 8b4b3b80a29d9..ef5205232e5dc 100644
+> --- a/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
+> +++ b/arch/arm64/boot/dts/ti/k3-am67a-beagley-ai.dts
 
-[Severity: Low]
-Can enabling two concurrent DSS instances on AM62P trigger a data race
-on the global dispc_common_regmap pointer?
+[ ... ]
 
-In drivers/gpu/drm/tidss/tidss_dispc.c, dispc_common_regmap is a
-file-scope global written with an unmarked store in dispc_init().  Once
-the first DSS instance finishes tidss_probe(), its IRQ handler reads
-dispc_common_regmap via REG() while the second instance probes:
+> +	sound0: sound {
+> +		compatible =3D "simple-audio-card";
+> +		simple-audio-card,name =3D "it66122 HDMI";
+> +		simple-audio-card,format =3D "i2s";
+> +		simple-audio-card,bitclock-master =3D <&hdmi_dailink_master>;
+> +		simple-audio-card,frame-master =3D <&hdmi_dailink_master>;
+> +
+> +		hdmi_dailink_master: simple-audio-card,cpu {
+> +			sound-dai =3D <&mcasp1>;
+> +			system-clock-direction-out;
+> +		};
+> +
+> +		simple-audio-card,codec {
+> +			sound-dai =3D <&it66122>;
+> +		};
+> +	};
 
-CPU0 (dss0)                        CPU1 (dss1)
-tidss_irq_handler()                tidss_probe()
-  ...                                dispc_init()
-    dispc_k3_clear_irqstatus()         dispc_common_regmap =3D
-      dispc_read(...,                    dispc->feat->common_regs;
-                 DISPC_IRQSTATUS)        <-- data race
+[ ... ]
 
-Both AM62P instances reuse dispc_am625_feats and store the same
-tidss_am65x_common_regs pointer, so register offsets are not corrupted.
-However, the unmarked concurrent read and write will trigger KCSAN
-data-race reports under strict configurations (CONFIG_KCSAN_STRICT).
+> +&mcasp1 {
+> +	status =3D "okay";
+> +	#sound-dai-cells =3D <0>;
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&main_mcasp1_pins_default>;
+> +	op-mode =3D <0>; /* MCASP_IIS_MODE */
+> +	tdm-slots =3D <2>;
+> +	serial-dir =3D <  /* 0: INACTIVE, 1: TX, 2: RX */
+> +		1 0 0 0
+> +		0 0 0 0
+> +		0 0 0 0
+> +		0 0 0 0
+> +	>;
+> +};
 
-Removing the global dispc_common_regmap and indexing
-dispc->feat->common_regs directly from struct dispc_device would keep
-each instance isolated.
+[Severity: Medium]
+Does &mcasp1 need auxclk-fs-ratio or a 48 kHz-divisible clock parent?
+
+sound0 configures mcasp1 as bitclock and frame master with
+system-clock-direction-out.  &mcasp1 inherits <&k3_clks 191 2> (the 96 MHz
+main_1_hsdivout6_clk) from k3-am62p-j722s-common-main.dtsi, which
+simple_util_parse_clk() passes to davinci_mcasp_set_sysclk().
+
+Without auxclk-fs-ratio, davinci_mcasp_hw_rule_format() checks the fixed
+96 MHz sysclk against DAVINCI_MAX_RATE_ERROR_PPM (1000 ppm).  With
+tdm-slots =3D <2>, 48 kHz (as well as 32, 96, and 192 kHz) exceeds 1000 ppm
+for every shared HDMI PCM format, so hw_params fails with -EINVAL.
+
+Other K3 boards using mcasp1 as I2S clock master for HDMI audio (such as
+k3-am625-beagleplay.dts) set auxclk-fs-ratio =3D <2177> here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
--display-v7-0-cc226a0642d0@ideasonboard.com?part=3D8
+-display-v7-0-cc226a0642d0@ideasonboard.com?part=3D10
