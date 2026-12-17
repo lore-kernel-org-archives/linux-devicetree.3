@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499044;
-	b=W6FoABoM10hwpRDbMTL7wXyjO0PTJ5ZFKpjHkWDZRH2sVwDZ7i5ax386INTWXdbsgqsu
-	 Dod0KiP8pyYVnddKLBUcgfftyVmjnChWjJECsriFaMv0AlW8+V74lnbhQ2mdz9d2Ul9eH
-	 +/L4hzebMr9D5cKu7EQX9wc1YLY7G1L04ioKkgSVggW/dLNYAvICwG530+mQLeJ090dO+
-	 U2r6Zb52h0LnmjmMocE7MQHsn53cKGL55QUxv2GXGiPsHm7XXuAwXAykMNk627Dl1hiuL
-	 gdEL3w63Q67NAWjrpxiUjA/g7QTR5dq8ot/umpng3H/rpmbiYRiMmWHtdOJcltdbedg==
+	t=1797499159;
+	b=p5V/zIfCK0E27wRYu33F9WORX7KD5Qb7h4T/C5mMYsfhi2TpIWiSPVbSzmP+NCSjUWx5
+	 2/O/rNuJWzgdTt1tBa2IS46kCot3JxNPAnkQoHFrAu2Q6TRBz3F8Y69rMGfTEMo2EpR7L
+	 IGKCxYJwpODh439pc8K2+fPlVTQTH+jPH8QZM1Ys5z5I3zlnYqwc87LgO3r9CzuAsKixE
+	 MMZSy8MjahDSzHgnE5PUvf3nl9em9T0YVKbL/2Wfacgw6cpTBE1S0CiXaubg2P9q8sXaM
+	 0jQF00zKFjXkG17zIGj8n71NxUNDQZTFFR8RMQpSLmwk6/BfV6+7dKuRYWpobjA2VmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499044;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-	b=T6ZewzAijmwxaKB62hqG0NWPR1shsae+7YGmM20jvUTx1Ug5NoYMuV1O7BcxsqneWyo/
-	 YUYPwPVFK8fud6CmqTgNn09eG4+3C19R4OLyMbSFMRhAomNfD8Y9x0BYfpZvZziGHVChe
-	 Cq69jwpQQa7fUNEaKElnVzHMtdGIj11XJG1IcNP8Bi5dV8K/dIfevvn4nvab1iobou7U5
-	 t8G+4My+q4zjfV3c4ixUiQkVRJ60eb124ZeTFy/8EwbTQKL9Mki9mOqkmLeslUN61sf1Z
-	 hpPUxYJU6BIAwdAFz9ZeAd6yDy1c3iSo8F8sxkaQMxla+EfbhCu4NTLGzrdIfm4EFPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499159;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
+	b=5RHGK+ZnQ4qTx2CPMXRmd3+ycqzo2nMcHnyTSYhWPtIb8YeRXIwK1vQpHsKrgixWf5U/
+	 78+gRkJrTuL/DyyS8i3jTvqNjJCIFZ6lOdxWcLbX8/1fdyqqwSq8Q80qsNcKUZma8li0n
+	 7fsjUCDgnYqbq8/z7gXjRKkblFiTGAiOVUP5zRvI5uWqMZOblgBEdKxB7IjSwwBtwxjM7
+	 XYlrCekz1KiwQIrE5znvbpBmpjg0ZsJCJkQZ5HmFK1zxxx+m/LndOcynqlzdDlJDnitN0
+	 /gEn2IrYtrS+fbkdEr1p+KawmP0DE2dv5j4+JVJ18yEx4uVXm0GDf0uR5S3KozfJQGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tWrl5Ypk;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA5E606A6BB
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA5E606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E9A606A32D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E9A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tWrl5Ypk
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so506323a12.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:17:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499042; x=1798103842; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-        b=tWrl5YpksAxheP/h930wGiRNw/PfcSkaBm1TMo854NlbFcKn99cMuhXunpLong/qBt
-         1qXn0XooKUanGJgPMIJ9iXBctM/xX5+X4d57gjLZQftTzyZcmAcG1ES4z5RaXA1z4ZSF
-         cwtofV6NiRF7uVaWiBnOkSLCuhFNalJTl+f8HO9pWslGI7DQr2PNkgOZ8ir5w7CJdMYk
-         2Iw3Mz8+yOqaQIpMJpv/1ERH1ppud/XNk3eavaDDn4GWfsA8CtlKBuef23oom79cm7GW
-         uRXkLP6M2q24bZWhH7+bJ6QQDz9h6PE8rlVahA8CkGFTT9v4XkHvSwzRhLi71VS/myD9
-         ZsJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499042; x=1798103842;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/TxWZgbqwnrVVDHjMdeXUuG1MiunzeOum2j2I8Y6DE=;
-        b=IAd2HP/scQEMpLuo4Z6PRJRWon5PGz7wO8nsHA4bJYlzLzfle8T6roegubgNqCjpiC
-         krx2+0Z1DZRLW/+Yz8/BcXPQKREetQDWM2pHLlRPdRBk09oZScnuwSoN01pd7bJhVEBe
-         oWU0e8QjUFREIT+aXciLizpykeleOUr/WiRCcM9wKJ0x0i6b6fkRbsSwF9Ly6f/v/TbR
-         KwyX8ZIUKh7Hi2u/+Y2qwCbi32AikdXB6Op8nE/IWJUalVaf28vGgh26FLlYhI3WR9YN
-         GJDBo6rBQqa+81OkcuGtk0EJffir7hpSCeUP8/ZFySVN765W+QO3Uhxs5azconVe+BKU
-         F9FA==
-X-Forwarded-Encrypted: i=1; AL+hErFd2wPBqtU8tVI82ZFMhk49432OWPQu2oN+reB8bxqfxnR3TLYcmznHPM+tjjo6DXLFM9yo7Ljb443W@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjsEWzvzBe/DE12ywZwvG1xKnwI+y+iVLoduEFZZXaSzzg7PjN
-	sT//8kKlgkMBIomNEH5dycY4I+V8+t/KQu/8ABEnx3Dk8zZEcL6g4L5Zx6izm3KygaWy8AfWqnq
-	9CoiMbns=
-X-Gm-Gg: AZFdTZc/4BwwzUPGS6wuKS3th6MwE0uIHjt/xaULCjl6SXTcw//6gsID48NWsTZLbRZ
-	KGiOi2x9cEAWgFu+SnbTFSX986I2YPv10o8qJMdy3KZIQrd5toX0XpF/U4K1DRy++CjUYaoTNL2
-	gg8L/veyGn44boWoT9g05/zErhgWzYiR3nuJ3nlr/I12dDKgXFiV7afbl/yVEz8RT8V85Phmnj8
-	v7AzNncnTdLTN0AvsrxvWUpgS1jr1MBaY5epetofRTVaXVy7yvs6lyzdEaYSVDvjjQpSGQOPDOE
-	iyMAW/lnqX3HGoiy92VGIBg5x1dM2g/i6w46pK3wwA3pa80LlBl8S0b1nNqnLcCYzper7zEdY4W
-	svIdz9M4sVxhMfVXgSjVaIb+FUOfeELoXvf/FFSd/bXD2j5h6BXyH5Ha6TxL429Fj3LzyNKVxwr
-	8xS0TcCB0030Zapz/Ivwd5goVcjMp57GhuNfC9/ymKOOyIJ/Bbsr18gSO4ax3YJTjORSsSerM1q
-	svX7uKOzHWZQ09bedar1aBmy5EaN96KxcyTCUUB41f4LkoYaybwkSW/1Je9O6gU10k3jM+hWarm
-	YxvhJAPQIkYKr/9sRw/Kv+J5Ga7qHIF1/wchogR9xymR7TsQVZGshqOLRxXr3DOQYfKBlvCPbtK
-	WyWOSijbu
-X-Received: by 2002:a05:6402:4598:b0:6c4:3497:40e0 with SMTP id 4fb4d7f45d1cf-6cb36342160mr605061a12.27.1797499041701;
-        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
-Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:17:21 -0800 (PST)
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Thu, 17 Dec 2026 10:16:24 +0100
-Subject: [PATCH v2 3/3] clocksource/drivers/arm_arch_timer: Allow ARMv7
- timer without interrupt
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pWGOtRcP
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261217091910euoutp01c45872c9f5cf0d74d8e5dbcce3a48251~x--QZ4GsQ3190131901euoutp01l
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:19:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261217091910euoutp01c45872c9f5cf0d74d8e5dbcce3a48251~x--QZ4GsQ3190131901euoutp01l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797499150;
+	bh=BqmGpF+RvjyALykioNcrpAdq6su1lB6zSxPFRxwkTbw=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=pWGOtRcPrXxu9VdAWrxEwoeE0magt4CErgV3jCYv1sxWoiQwfGiMdkaqusweErVPf
+	 q/kUX1jN7yEy6Ai8RmSW1P5K1f4tD4qB8D4fLtmSNHjQQYqKIjgPr5bvxF3JvR3W7k
+	 L6BpblBmY24fSlSZp45AQ/taalJ+V8TV3KeSjNmA=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675~x--P6OPzg2946929469eucas1p1J;
+	Thu, 17 Dec 2026 09:19:09 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261217091908eusmtip2955732435a26a5cfb1f35bc957a33273~x--OupLAt1460414604eusmtip2c;
+	Thu, 17 Dec 2026 09:19:08 +0000 (GMT)
+Message-ID: <706a8e72-39cc-435d-a5a9-0a69e886ca48@samsung.com>
+Date: Thu, 17 Dec 2026 10:19:08 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,259 +64,146 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [RFC PATCH 0/2] s5p-mfc: Firmware IOVA window with IOMMU-DMA on
+ arm64
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Robin Murphy
+	<robin.murphy@arm.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Christoph
+	Hellwig <hch@lst.de>, Krzysztof Kozlowski <krzk@kernel.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+	Verkuil <hverkuil@kernel.org>, Thierry Reding <thierry.reding@kernel.org>,
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Ajay
+	Kumar <ajaykumar.rs1989@gmail.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <cover.1797370235.git.pmenzel@molgen.mpg.de>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261217091909eucas1p1e9e587097494d7db256ea2858e2cc675
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm-arch-timer-mmio-early-v2-3-2e3365a99012@linaro.org>
-References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
-In-Reply-To: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
-To: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
-X-Mailer: b4 0.15.2
+X-RootMTR: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
+X-EPHeader: CA
+X-CMS-RootMailID: 20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe
+References: <CGME20261215224227eucas1p1b6aeffe2de3ec393d574923db2246bfe@eucas1p1.samsung.com>
+	<cover.1797370235.git.pmenzel@molgen.mpg.de>
 
-On Qualcomm MDM9607 the architected timer is present in the ARM Cortex-A7
-CPU core, but testing shows no corresponding timer interrupt at the GIC.
-The vendor software uses the memory-mapped architected timer for
-interrupts and does not describe the per-core timer.
+On 15.12.2026 23:41, Paul Menzel wrote:
+> Dear Robin, dear Marek,
+>
+>
+> In 2022 the DMA_ATTR_LOW_ADDRESS series for s5p-mfc ended with Robin’s
+> point that a driver with such constraints should not rely on the order
+> of a generic allocator, and Marek’s question whether drivers could mark
+> parts of their IOVA space as reserved [1]. I ran into the same
+> constraint while porting the MFC v11 of the Exynos7885 (Samsung Galaxy
+> Tab A 10.1, SM-T510) to mainline. This RFC proposes using the
+> iommu-addresses property of reserved-memory nodes for it, and I would
+> like to know whether you would accept this direction.
+>
+> What I measured with the vendor firmware (MFC v11.2, 2019-02-08):
+>
+> 1.  The firmware rejects buffers below its base address. With IOMMU-DMA
+>     the firmware block, the first allocation of the device, gets the
+>     highest IOVA, and parsing the first header fails with error 0x37
+>     (the firmware image contains the string "Illegal address").
+>
+> 2.  Allocating the firmware block with a small coherent DMA mask puts it
+>     at the bottom, but the allocator continues downwards from there, so
+>     the next buffer lands right below it (block at 0x04000000, buffer at
+>     0x03e00000, error 0x37 again).
+>
+> 3.  The firmware also rejects buffers far above its base (block at
+>     0x00800000, buffer at 0xffe00000). The vendor kernel gives the MFC
+>     the window 0x10000000-0x7fffffff (dma-window = <0x10000000
+>     0x70000000>) with the firmware at its bottom.
+>
+> The two patches:
+>
+> -   Patch 1: s5p-mfc looks up its reserved regions with
+>     iommu_get_resv_regions(), takes the end of the reservation starting
+>     at IOVA 0, and allocates the firmware block with the coherent DMA
+>     mask set to base + size - 1 for that one allocation, so it can only
+>     land at the base. Without such a reservation nothing changes.
+>
+> -   Patch 2: exynos7885.dtsi reserves the IOVAs outside the window for
+>     the MFC:
+>
+>         mfc_iova: mfc-iova {
+>                 iommu-addresses = <&mfc 0x0 0x10000000>,
+>                                   <&mfc 0x80000000 0x80000000>;
+>         };
+>
+> With both, the firmware block is at 0x10000000, all buffers are below
+> 0x80000000, and H.264, HEVC, VP8 and VP9 decode bit-exact with ffmpeg’s
+> software decoders.
+>
+> So nothing depends on the allocation order any more, only on the
+> reservation and on the mask being honoured. Questions:
+>
+> 1.  Is describing the window in the device tree like this acceptable,
+>     or is it policy rather than hardware description? The limits come
+>     from the firmware, not from the bus.
+>
+> 2.  Is lowering the coherent DMA mask for one allocation acceptable, or
+>     would you prefer another way to get the firmware block to a given
+>     IOVA, for example an IOMMU_RESV_DIRECT region with reg and
+>     iommu-addresses, which costs a fixed carve-out of physical memory?
+This is exactly the issue I've pointed in this thread:
+https://lore.kernel.org/all/874f643c-7958-4685-9b27-f185e976bc13@samsung.com/
 
-The architected timer itself is functional (CNTV_CTL has ISTATUS asserted
-when the timer condition triggers), but it cannot be used as clock-event
-device without an IRQ at the GIC.
+IMHO this is a driver/firmware design detail, not a strict hardware limitation,
+thus I'm not really keen on exposing those arbitrary IOVA values in device-tree
+and, like Robin already pointed long time ago, hacking the DMA mask to force
+allocations in given IOVA range. It would be much clearer if DMA-IOMMU would
+provide an API to mark some DMA ranges as reserved (for whatever reasons) to
+let driver shape the IOVA layout according to its preference.
 
-Nevertheless, allowing the timer to operate in "counter-only" mode without
-interrupt has multiple advantages for Linux:
+I've already tried other workarounds while trying to get ARM 32bit and legacy
+Exynos multimedia drivers working with generic DMA-IOMMU glue long time ago:
+https://lore.kernel.org/all/20200925141218.13550-1-m.szyprowski@samsung.com/
 
- 1. Calibrating the delay loop during early boot requires a timer
-    interrupt, but the memory-mapped architected timer on MDM9607 that
-    provides the interrupt is probed too late. With the CP15 timer
-    available as counter, the calibration is skipped and the counter is
-    used as delay timer.
 
- 2. Userspace programs can access the counter directly through the vDSO.
+> 3.  Marek, the Exynos5433 (MFC v8) also runs with IOMMU-DMA on arm64.
+>     Does s5p-mfc work there today? If not, the same reservation in
+>     exynos5433.dtsi might be needed.
+Fortunately the MFC v8 uses absolute addressing and works fine with any ordering
+of firmware and video buffers in the IOVA space, but older MFC variants required
+the firmware to be allocated below the video buffers (like v11 according to Your
+research).
 
- 3. Event stream generation can be enabled for periodically waking up CPUs
-    from WFE loops.
 
-Refactor the driver and add checks where necessary to allow operation
-without interrupt. Register the clocksource, but skip per-CPU clock event
-setup. Keep the CPU hotplug and power-management setup for counter access
-and event stream support.
-
-Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
-Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
----
- drivers/clocksource/arm_arch_timer.c | 75 ++++++++++++++++++++++++------------
- 1 file changed, 51 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/clocksource/arm_arch_timer.c b/drivers/clocksource/arm_arch_timer.c
-index cc9a8b399004..f5e4d30ca6b4 100644
---- a/drivers/clocksource/arm_arch_timer.c
-+++ b/drivers/clocksource/arm_arch_timer.c
-@@ -52,6 +52,7 @@ static const char *arch_timer_ppi_names[ARCH_TIMER_MAX_TIMER_PPI] = {
- };
- 
- static struct clock_event_device __percpu *arch_timer_evt;
-+static bool arch_timer_probed __initdata;
- 
- static enum arch_timer_ppi_nr arch_timer_uses_ppi __ro_after_init = ARCH_TIMER_VIRT_PPI;
- static bool arch_timer_c3stop __ro_after_init;
-@@ -766,7 +767,7 @@ static int arch_timer_evtstrm_dying_cpu(unsigned int cpu)
- 
- static int __init arch_timer_evtstrm_register(void)
- {
--	if (!arch_timer_evt || !evtstrm_enable)
-+	if (!arch_timer_probed || !evtstrm_enable)
- 		return 0;
- 
- 	return cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_EVTSTRM_STARTING,
-@@ -820,7 +821,7 @@ static u32 check_ppi_trigger(int irq)
- 	return flags;
- }
- 
--static int arch_timer_starting_cpu(unsigned int cpu)
-+static void arch_timer_setup_irq(void)
- {
- 	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
- 	u32 flags;
-@@ -835,6 +836,12 @@ static int arch_timer_starting_cpu(unsigned int cpu)
- 		enable_percpu_irq(arch_timer_ppi[ARCH_TIMER_PHYS_NONSECURE_PPI],
- 				  flags);
- 	}
-+}
-+
-+static int arch_timer_starting_cpu(unsigned int cpu)
-+{
-+	if (arch_timer_evt)
-+		arch_timer_setup_irq();
- 
- 	arch_counter_set_user_access();
- 
-@@ -958,9 +965,8 @@ static void arch_timer_stop(struct clock_event_device *clk)
- 
- static int arch_timer_dying_cpu(unsigned int cpu)
- {
--	struct clock_event_device *clk = this_cpu_ptr(arch_timer_evt);
--
--	arch_timer_stop(clk);
-+	if (arch_timer_evt)
-+		arch_timer_stop(this_cpu_ptr(arch_timer_evt));
- 	return 0;
- }
- 
-@@ -1007,6 +1013,24 @@ static void __init arch_timer_cpu_pm_deinit(void)
- }
- #endif
- 
-+static int __init arch_timer_setup_pm(void)
-+{
-+	int err;
-+
-+	err = arch_timer_cpu_pm_init();
-+	if (err)
-+		return err;
-+
-+	/* Register and immediately configure the timer on the boot CPU */
-+	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
-+				"clockevents/arm/arch_timer:starting",
-+				arch_timer_starting_cpu, arch_timer_dying_cpu);
-+	if (err)
-+		arch_timer_cpu_pm_deinit();
-+
-+	return err;
-+}
-+
- static int __init arch_timer_register(void)
- {
- 	int err;
-@@ -1051,21 +1075,12 @@ static int __init arch_timer_register(void)
- 		goto out_free;
- 	}
- 
--	err = arch_timer_cpu_pm_init();
-+	err = arch_timer_setup_pm();
- 	if (err)
- 		goto out_unreg_notify;
- 
--	/* Register and immediately configure the timer on the boot CPU */
--	err = cpuhp_setup_state(CPUHP_AP_ARM_ARCH_TIMER_STARTING,
--				"clockevents/arm/arch_timer:starting",
--				arch_timer_starting_cpu, arch_timer_dying_cpu);
--	if (err)
--		goto out_unreg_cpupm;
- 	return 0;
- 
--out_unreg_cpupm:
--	arch_timer_cpu_pm_deinit();
--
- out_unreg_notify:
- 	free_percpu_irq(arch_timer_ppi[arch_timer_uses_ppi], arch_timer_evt);
- 	if (arch_timer_has_nonsecure_ppi())
-@@ -1081,6 +1096,7 @@ static int __init arch_timer_register(void)
- 
- static int __init arch_timer_common_init(void)
- {
-+	arch_timer_probed = true;
- 	arch_timer_banner();
- 	arch_counter_register();
- 	return arch_timer_arch_init();
-@@ -1109,6 +1125,8 @@ static bool __init has_broken_el2_vtimer(void)
- 
- /**
-  * arch_timer_select_ppi() - Select suitable PPI for the current system.
-+ * @counter_only: True if the result is only used to select which counter
-+ *                register to access.
-  *
-  * On AArch32, if HYP mode is available, we know that the physical
-  * timer has been configured to be accessible from PL1. Use it, so
-@@ -1129,7 +1147,7 @@ static bool __init has_broken_el2_vtimer(void)
-  *
-  * Return: a suitable PPI type for the current system.
-  */
--static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
-+static enum arch_timer_ppi_nr __init arch_timer_select_ppi(bool counter_only)
- {
- 	if (is_kernel_in_hyp_mode()) {
- 		if (arch_timer_ppi[ARCH_TIMER_HYP_VIRT_PPI] &&
-@@ -1140,7 +1158,8 @@ static enum arch_timer_ppi_nr __init arch_timer_select_ppi(void)
- 		return ARCH_TIMER_HYP_PPI;
- 	}
- 
--	if (!is_hyp_mode_available() && arch_timer_ppi[ARCH_TIMER_VIRT_PPI])
-+	if (!is_hyp_mode_available() &&
-+	    (arch_timer_ppi[ARCH_TIMER_VIRT_PPI] || counter_only))
- 		return ARCH_TIMER_VIRT_PPI;
- 
- 	if (IS_ENABLED(CONFIG_ARM64))
-@@ -1158,15 +1177,18 @@ static void __init arch_timer_populate_kvm_info(void)
- 
- static int __init arch_timer_of_init(struct device_node *np)
- {
-+	bool counter_only, has_names;
- 	int i, irq, ret;
- 	u32 rate;
--	bool has_names;
- 
--	if (arch_timer_evt) {
-+	if (arch_timer_probed) {
- 		pr_warn("multiple nodes in dt, skipping\n");
- 		return 0;
- 	}
- 
-+	counter_only = IS_ENABLED(CONFIG_ARM) &&
-+		       !of_property_present(np, "interrupts") &&
-+		       !of_property_present(np, "interrupts-extended");
- 	has_names = of_property_present(np, "interrupt-names");
- 
- 	for (i = ARCH_TIMER_PHYS_SECURE_PPI; i < ARCH_TIMER_MAX_TIMER_PPI; i++) {
-@@ -1196,9 +1218,9 @@ static int __init arch_timer_of_init(struct device_node *np)
- 	    of_property_read_bool(np, "arm,cpu-registers-not-fw-configured"))
- 		arch_timer_uses_ppi = ARCH_TIMER_PHYS_SECURE_PPI;
- 	else
--		arch_timer_uses_ppi = arch_timer_select_ppi();
-+		arch_timer_uses_ppi = arch_timer_select_ppi(counter_only);
- 
--	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
-+	if (!counter_only && !arch_timer_ppi[arch_timer_uses_ppi]) {
- 		pr_err("No interrupt available, giving up\n");
- 		return -EINVAL;
- 	}
-@@ -1207,7 +1229,12 @@ static int __init arch_timer_of_init(struct device_node *np)
- 	arch_counter_suspend_stop = of_property_read_bool(np,
- 							 "arm,no-tick-in-suspend");
- 
--	ret = arch_timer_register();
-+	if (!counter_only) {
-+		ret = arch_timer_register();
-+	} else {
-+		pr_warn("No interrupt available, registering clocksource only\n");
-+		ret = arch_timer_setup_pm();
-+	}
- 	if (ret)
- 		return ret;
- 
-@@ -1221,7 +1248,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
- {
- 	int ret;
- 
--	if (arch_timer_evt) {
-+	if (arch_timer_probed) {
- 		pr_warn("already initialized, skipping\n");
- 		return -EINVAL;
- 	}
-@@ -1247,7 +1274,7 @@ static int __init arch_timer_acpi_init(struct acpi_table_header *table)
- 		return ret;
- 	}
- 
--	arch_timer_uses_ppi = arch_timer_select_ppi();
-+	arch_timer_uses_ppi = arch_timer_select_ppi(false);
- 	if (!arch_timer_ppi[arch_timer_uses_ppi]) {
- 		pr_err("No interrupt available, giving up\n");
- 		return -EINVAL;
-
+> The patches apply on top of the Exynos7885 MFC support (clocks, power
+> domain, MFC v11 variant, device tree node), which I have not posted
+> yet; I will post everything as one series after your feedback.
+>
+> Tool use: I used an LLM, Claude Code (claude-opus-5-5), in a long
+> interactive session asking it to port the MFC to the SM-T510. It
+> compared the vendor driver, wrote the code and the commit messages, ran
+> the test kernels on the device and analysed the logs. I reviewed the
+> result.
+>
+> [1]: https://lore.kernel.org/all/27b927de-4523-1327-b850-aa389c8c8638@samsung.com/
+>
+>
+> Kind regards,
+>
+> Paul
+>
+> Paul Menzel (2):
+>   media: s5p-mfc: Put the firmware right above the reserved IOVAs
+>   arm64: dts: exynos: exynos7885: Reserve the IOVAs outside the MFC
+>     window
+>
+>  arch/arm64/boot/dts/exynos/exynos7885.dtsi    | 17 ++++++++
+>  .../media/platform/samsung/s5p-mfc/s5p_mfc.c  | 39 +++++++++++++++++++
+>  2 files changed, 56 insertions(+)
+>
+Best regards
 -- 
-2.54.0
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
