@@ -1,111 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532963;
-	b=UAKth+mFRV+DEHxhQlB9+1cKTI/8xm1i8tFoDRLJPTmgfP+Nl7Ge0S/DiqXW/AZugi4P
-	 R197A8dVEsYNayiTXG0o5jRFI4jh/o5jwBnq0W33DD+8ykv9glphKcJJM2pC0xpnE4XfN
-	 +q7r4RlJkFiW32ZqGDB3Xj3FMiNZtdLPCB/JRLXkgnhLdEVTcQxlFOxY8MHJUlZ3+1kTw
-	 wEJfh7c7V+F6WaTm3Ur9D9CdBVLYu1c9ss0/z7gTyPnysYv5oB+FGXNlH6wPoAOtucp87
-	 sHv5L2b18gamwV7KFhiQPrhfVf5IyR9WWqei30js/4RTsun+59VFcto73iibIToz2nQ==
+	t=1797532995;
+	b=VIzCVo9+xGua3eS6OwojpLGLsVlvteauOnWrPjB0r4/QLGUc37BCfjla5SJJBk9G8/o8
+	 pBFnQkxsFUnzLNFLOLEQ/1KIMFX5Ph51DVM6A9Gb/1uDGDERWzo6SUbMrTFJAeXTeq+tC
+	 eDsY/jP0Z2Gvh1I0HiDa7xrfoq572p+pSMuASjJVWUKSZpnGQPAEKB+DXsKBzeiR4e46E
+	 fKy480UjrAXTHOVTZ2wiDnQko6as9Gffz3IpqowC4BwkUTZgQ51Hc2u9Lbtp9avaOlMq8
+	 v36WCbBQWnmDdIUjM0eJAGjgIZNsOqxbYBV6QXvoeN2XCGPS/DI8Mlc6cCHdj2PDFqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532963;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=;
-	b=TXGGisCkt5CG3Ye0j4Bv9z5SsEQtMwCdq1d1JqnJ8eEvml+Lz8RiI4PwEcqDF9n2l3Jg
-	 clp8S4MnsrVyoMpDUjZJiyDE3jdBXap7l3u88ZNeGRgN9FIeCiQifIzTRGAkXF/ooP3Un
-	 vtU71DoxRw6VCqq7uvtVsn2OTAMehvg1VtgMlZ/wAd879vXx9/Tlw3w4+Hc1Iqxmuaz5N
-	 TsLvcXXZ77PFpW3+NmUM41GSyT0a9oBbnINMd3XXhJ/fO9GFP8jzLaMI2d2UmcWwSa8M9
-	 d8JDMCdWi7WuKjrqLLbT0UubEHT/BzXSVSnt7Z4PTMGOBWnSFci4jCtyyqwdjGONH8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532995;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5JrAUCEE0QtqHvb2PxlsuKLnRmlLWGWRf12BYaXcgeA=;
+	b=yY8cjDwrMbDrDhY8LO/16BMFzQhQM4fjY+goTijBAWBnaE3UmDiO9ex0UwmYUV0uTT6A
+	 TPrI9hAjUjcqV8RyLJ+IlIwHDJ3y+gaUXrq2dgSYXJTHM9V8eXQJEWpwxnfJnu6Y0Mei3
+	 DXX01JzuU8kkl52v1q3gMBD29r+SVwbCBPAIJB8Ye/VouWYGqi0ZM/PMcqh3hdJLs4g2p
+	 BEVfwl0t7U5fQKOyXlS8FbieTtVATfFrmSQKwRlNR6gBcFfUKCzoEAsXJxcneRibmdV66
+	 AFxHPJBYpP07Yw+yLSZ8Zi3rh4ni/fsvNLeycutpRA3J7B1k02NIbqDhcZwhiWe8CdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dLzpp67Q;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kRrzHb6H;
-	arc=none smtp.remote-ip=103.168.172.139
-Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXc7MVHN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C972606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:42:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C972606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9665F606A32C;
+	Thu, 17 Dec 2026 18:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dLzpp67Q;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kRrzHb6H
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id C5A401380A31
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:42:40 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 13:42:41 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797532955;
-	 x=1797536555; bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=; b=
-	dLzpp67QA9IFqTPmuq/p9wboVg6tWvjabJ5VBm2tXUdppfzh9IsbLwDl3HU4YVi2
-	sStnxMJYlcm9C4SHJXVVuxOUfqcjkXq/OxwRiT85LkKErS+l0fvtbwx6yDZtmaON
-	KiFcGnu2Va5h5+XnElc718IOQxNLQ3SpJm3SmY63brV+QgNw7fl09aK7+qN5TL0v
-	Sg+74S7fN7MW2Cxnv8AxhnnMOVDDF6an7C/Hh/stfwJzxE9P37NIfOMpo33mMmfE
-	x0U+xcp+PZ7QVkCdd8sGAJwYnWO0TvfTwllhhWDGaNmoqdzN7Jgjx4Od0vJn5/yr
-	CPqX8mCFb/tdlEwZ3Zym1g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797532955; x=
-	1797536555; bh=CjiVLGaWTsbHmQeZWDBbWpqEiQeAiCByT8I4LhwBSkk=; b=k
-	RrzHb6HgsQYoLw3n03/cHJDJJJqHe11K6wpVics0fdR8PecF/GcCKfjvDmNKT8AG
-	RK/HSwYDZmC+6PA2/4MMMSFroPDEw0r6tX0456llqk/oGDWjXpnohpk+UUTrUW9z
-	+hRFTV86ehsGvfBgXDDYzc6mTNwiX+6RaZYgHBgv4/qOh2gstQ4kIO1YwWS5FioW
-	mWN0wAvS1SzaO7eyVOqDDNkQUPzLmeUzkfgzboQm1dI2gOjfEJGNR+lpkTqhOOSi
-	LKYivoRcgtD564xvZ0aotZbsXrfrjx/ZKsfYXiA01YH1g0/96UJ+JReeu75N0hng
-	OFE5vVGXxTToMqxqGeF1w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797532955; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:ZbD4muGhLPyBfssy2R3cvUhyY7tskgZv9QQo2iBdSmc+d2k
-	TK8U0Y6RTl58eoBtdUZsHsUcSXuv+yVZm95JPRbTs91rSqjF5d0H2eNf1XOirCvB
-	8LcQD0dXmTi1hoY5SB2XHHHXyV2CvjMXXlAsKVR7Z9iT1mkOTlzQparlgHsVwp9E
-	cwtlcqTQjsOuPJNlQwf2S0uNvA9llNP04gzgpEON8fKr+iXsNjeOVEm2Y7YF3GZX
-	C7VUyS//rgJ7wzVe4Q76ljWUcEa4dfXy1CIiJR9KkadGXto1S8E528TX0S+rioFO
-	4Vz5hy6uZU5qPzAPv5fQg5MHnqxlpW6pPLKQEOQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Ou2Qn9dU9hFMeMT4fE5ZiV73nvu5AR/WdKrBxcl3Ud8=:EMfR8z55fDBz3gqklPj2iAgi2XfEPfrODvKMxXVD0qE=;
-X-ME-Sender: <xms:GC0kaw8WxStv6n_C9LAasud7dDZdv4QL1A6DTkBcSXWiRfNQkJpX3A>
-    <xme:GC0kaziyHujJusZlp1zjZDwzEj0DdSC8A-Koyty4OarUpadnUuEuI337rh6zEyeQ7
-    vvAoeKossMPOs4KFZJzJ-WikWOBLB9VL58L5HHaH_ZLeNITRFHfgLU>
-X-ME-Proxy-Cause: dmFkZTGZasUghRluUwq1iEq6jYUj+9iwdjMJXiHS6JOnczZdpJxQwnWzPR7XM6zj/HuBOF
-    oN1mGeWxsvJkXV1sEn08cKq+miU1yme2zXyyIejdxwc0ywqvWb+5+vNEpdGf6SyWAOb/AC
-    c67boz9jhU2Z7cArqN5yLHgso68OWmEbMZRQVvPoyog/VG7Udd36AxYimqHFq9+EfSn441
-    kTZKDF1nj8VquNkH2+o54vvz3iM1rkntvEPDqGRcDZ9ChFeLw09U8AWslIbkEWprjGCwOg
-    9kgUUMBEjwoJpGt2nbwYsUvfkcfsBHWznwwxgSFhMHrYQb0OTZfQapfbcyquAT3Gr1FdFy
-    8/pGDQ/+UAXUjNUonWS3tMrS3+d9wncK4ewnpJXHnaV1ftEsG2K+9T7C1WIpgJU8TRtoa2
-    bSHV/eqGihSsGIqsTqlEDkCTj+/wbzvhwqXIZ5QxMQzeS57C/kDFk9BNso02NyxqXLxKgd
-    rVxenTbQvVgzZHeA7MPq38s5I5jo2cKi09C7lMOoFpCaPN4bSsFCSylulsV/el577G0KrN
-    F1B/FsWI1UZFXIZEuGr2zu33W8ufPl14Vv+Tm19Fpt0w9EotIcxeyVw7YFjuA39oLc0fA6
-    7FQ0jW5YZ2wfrUaUhqn7NfneKH7iLPP1eLT+YCW3lINl1ZuHm94/8QOZ/ANQ
-X-ME-Proxy: <xmx:Gi0kawO1mTdnh9OZi0dZFdJJYzNI2QpAjlpr0cB1zydQ5878qlLyTg>
-    <xmx:Gi0kazVEt36dRJ6_eHR3Pt9RD4GudYuLn1KP5C99-xwlZbKpmagYWA>
-    <xmx:Gi0ka7s557QRxxkLAyClWx2rse3TmT25MKTIo3Mow5efvxW9f-oTtw>
-    <xmx:Gi0ka22r6q2tY036Ff7-ybcJ2RY2kszPhwgGFWhVq--MGguYq9P0VA>
-    <xmx:Gy0ka3Xn7ik-P-LovGcm-iPxz1Zjra09l36WbUcZGCcF31Jfq3bimMj9>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1CF3CF8009C; Thu, 17 Dec 2026 13:42:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXc7MVHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDBC1F000DC;
+	Thu, 17 Dec 2026 18:43:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797532995;
+	bh=5JrAUCEE0QtqHvb2PxlsuKLnRmlLWGWRf12BYaXcgeA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NXc7MVHNejagyo7B5PaGmeCZHbkNZrfO/bEjvOvfNs8Y2LBHu6yvsud832zVJptzD
+	 qTSTP1BbHN9u+jNVgg0iMali28jm2IkL8A+++Of1Wf80NQsA5Ci/TYDeaLQQXQZ/jh
+	 psCSFriR+nzJbfvFS5jmiiHf/eMQmx7ii3zyOqDftiaUIu9PYw4LcvCGBZH6tdosVo
+	 4N3YZYCNNhwo8lim8NFyqfCxmOkdIFe2Xg8uHRraRp8uz5bnw/sv1OfCv7w1xvj1+C
+	 FumGTmq4+X8mNwfii8VfQtXVu69uXoqXvX4M8Btc5sd+Mo7diTgtcOPonisnqOqk+l
+	 TLDoLRhXY9LpA==
+Date: Thu, 17 Dec 2026 12:43:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: James Clark <jjc@jclark.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: altr,socfpga-stmmac:
+ add altr,f2h-ptp-aux-trig
+Message-ID: <20261217184312.GA670774-robh@kernel.org>
+References: <cover.1797033254.git.jjc@jclark.com>
+ <4c662383153b4c2a9045a70d50da90ea60f55743.1797033254.git.jjc@jclark.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,96 +70,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: APN8NE9fMq4R
-Date: Thu, 17 Dec 2026 19:42:11 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Message-Id: <e1c10d98-2828-4fee-a48b-51984023c4b9@app.fastmail.com>
-In-Reply-To: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
-Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4c662383153b4c2a9045a70d50da90ea60f55743.1797033254.git.jjc@jclark.com>
 
-Hi Biju,
+On Sat, Dec 12, 2026 at 07:29:03AM +0700, James Clark wrote:
+> On Agilex 5, the trigger input that an EMAC uses for external
+> timestamps, auxiliary snapshot trigger input 1, comes either from an
+> HPS pin or from the FPGA fabric. The ppstrig_sel bit of the EMAC's tsn
+> register in the System Manager selects which. Which one is right
+> depends on the board's FPGA design. On the Terasic DE25-Nano, the
+> trigger can only come from the FPGA.
+> 
+> Add a boolean property for an EMAC whose trigger input 1 is driven by
+> the FPGA design. As the FPGA design is often loaded at run time, the
+> property will usually be set by the overlay that goes with the design,
+> which has to be applied before the EMAC is probed.
 
-On Sat, Dec 5, 2026, at 17:56, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Document the serial communication interface (RSCI) found on the Renesas
-> RZ/T2N (R9A07G076) SoC.
-
-Thanks for your patch!
-
-> The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but its
-> serial clock (SCK) is not a fixed bus clock. It is fed by a CPG mux that
-
-s/SCK/PCLKSCIn/
-
-> selects between the PLL1/PLL4 dividers and an external clock input. Since
-
-The RZ/T2H serial clock is also fed by a mux, but that mux lacks the
-external clock input (SCIEXTCLK), and only selects among PLL1/PLL4
-dividers (4 dividers instead of 3).  On both SoCs, the mux is part of
-the CPG, i.e. external to the SCI.
-
-> the clock topology and the resulting clock handling differ from RZ/T2H,
-> add a separate compatible instead of reusing the RZ/T2H one.
-
-Comparing the SCI chapters of RZ/T2N and RZ/T2H, I see no
-differences in the SCI block itself.  Hence I think you should list
-renesas,r9a09g077-rsci as a fallback...
-
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-> index 85ebb3056066..4fc9a7b0a9e8 100644
-> --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-> @@ -14,6 +14,7 @@ properties:
->    compatible:
->      oneOf:
->        - enum:
-> +          - renesas,r9a07g076-rsci # RZ/T2N
-
-... hence  this compatible value should be added to the RZ/N2H and
-RZ/T2H block below...
-
->            - renesas,r9a08g046-rsci # RZ/G3L
->            - renesas,r9a09g047-rsci # RZ/G3E
->            - renesas,r9a09g077-rsci # RZ/T2H
+This is somewhat outside the scope of this binding and a problem for the 
+OS, but how do you expect that to be handled? Linux has zero support for 
+dealing with this and is one major reason why we've never added a 
+general userspace interface for applying overlays. The only solution I 
+know of is manually control the order of loading modules which isn't 
+great.
 
 
-> @@ -102,7 +103,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: renesas,r9a09g077-rsci
-> +            enum:
-> +              - renesas,r9a07g076-rsci
-> +              - renesas,r9a09g077-rsci
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-... and this part can be dropped.
-
->      then:
->        properties:
->          interrupts:
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+> 
+> Signed-off-by: James Clark <jjc@jclark.com>
+> ---
+>  .../devicetree/bindings/net/altr,socfpga-stmmac.yaml   | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+> index a6ffd7b98c1d..83128d962604 100644
+> --- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+> +++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+> @@ -133,6 +133,14 @@ properties:
+>        Should be the phandle to the emac splitter soft IP node if DWMAC
+>        controller is connected an emac splitter.
+>  
+> +  altr,f2h-ptp-aux-trig:
+> +    type: boolean
+> +    description:
+> +      If present, indicates that the FPGA design drives auxiliary snapshot
+> +      trigger input 1 of the EMAC (ptp_aux_ts_trig_i[1], used for external
+> +      timestamps). Otherwise, the input is taken from the HPS I/O pin
+> +      multiplexer.
+> +
+>    altr,f2h_ptp_ref_clk:
+>      $ref: /schemas/types.yaml#/definitions/phandle
+>      description:
+> @@ -201,6 +209,8 @@ allOf:
+>          interrupt-names:
+>            maxItems: 1
+>  
+> +        altr,f2h-ptp-aux-trig: false
+> +
+>          dma-coherent: false
+>  
+>  unevaluatedProperties: false
+> -- 
+> 2.56.1
+> 
