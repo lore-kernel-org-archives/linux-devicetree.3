@@ -1,64 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530907;
-	b=hzI/yHNWTt3nli6/SMWPEcUTkMFrzT3XMV9txjpI/bZBn8LVlG43hOBZBID8KhS9xUrQ
-	 RKdwx8auu/e3JoRtMHO6mA+YbU9JaLLsjNsI46xtG92C5eeN0g/2c0PReJ8UhMZysZ7pv
-	 yI3O0Iyf+KC4+UaKFkPBdKa2XOaP26ROZSVEUNMPg0aGuCE7fkrRf3bz+wT6onONUckS1
-	 0T0WKyJEPb6iCatT+qmWmr13F+JTRosjjBEYufRZXZ1nmcGmcjsxdef14Tbr2TEOIVuf+
-	 zfjRaTFUtX24j+OgfCV/pvGc36t6b5c2R4iEIEkuVEUgn3p52HLPt0YjypoRQo2b6VA==
+	t=1797531004;
+	b=W2tpAUeYGfny2/M7yOf3rrHfzIGsq6VXkVyZVF+sVFESEHS9FkpeCb4lX27ArOm8xLpk
+	 i+qNHw073GdWfzfWIOqHoJ5LHmK/k/1+OSw6yOlM+WITs35lIghfDs402WgpJz3g2lBy7
+	 dHTty8BuJHmsuXKOr3DLeCo5wX/+dscd+VdblN/NBAejNmz+QL945O/TLTDE35lOuJv3A
+	 r4wObrW179ZrY0sI1n5k7Vo4JvzXDKF+r/MxNsOvPaftokhyj0xC+ZaXUBLNJ6rP3f3vf
+	 zfQbUoR7N+R9vrTEtqrn6xRFE+wWJNmL4BnTKIXys1ydkx0rUw22wtyHAhLt+7rXWrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531004;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
-	b=UPoj0zXPo9sLvC6hm9rv3LbBtroRYSaF9yUAu7cGV+eZINc9NjOBFdVEzTfx20H8d6UW
-	 QFt06G4wEpub4tYt/RQ4RugWHlqY5k/RBBJqZGZlr7rW3XZTSiarM1IW+SHsjcUhXc8Wj
-	 1JMG8v7kQ/Z3bv+3SNTxCAGdgmwM5MZ4SWFcNfFY3WMt+flwK+eIc+Wa+fueh6nKzbPkd
-	 etujwK8Op6vLZ7+RZaAtUos3NOcu3qHJop4y6msmvvunhYdWkWBGJwQ1hCom59Sw3wCvR
-	 da7yNFAh3oUsb+F8fPXr5Kk+BmOlLvVkCaJcn1pDxw44qGjStipMqKSAMOtoVraeUkw==
+	bh=ZQkQKyOy1iIt7dEQRirrWzdAv4uanS9fPzJwgB9LZxg=;
+	b=DxHhA47BjyRAD4rex/buCRS/JFTL5sjt/WMjkBw/obY9r4uHCLD9EcM/csNQYN16hWt0
+	 B08GTDWzxRTCqa0bWwGkoCEPcqOXguIG9sGHlw7SdD6Brv14s4mkHXf0vq3938E+U6THG
+	 OA+Fk/FfHmYVBUPYAfFXgNp7cOutVYurmqmKPqr9/H4fq8/fQeYN5TRR7VYJhai07ennd
+	 9W/wII+ogZNAXQros4qDriyUEMYE3ZiwyibPEOztohJFoR2wyn0PYDes7RnRVmKL5fABE
+	 5EV/UmvGORFV7gQVjwju4hvjQs24FP7gyML4XbWGRug6X7XYRpRJepGbRs/aNqJZpFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCUG6FyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9912606A31D;
-	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EEF8606A323;
+	Thu, 17 Dec 2026 18:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ5cq9vy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430601F000D9;
-	Thu, 17 Dec 2026 18:08:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCUG6FyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91B4D1F000DA;
+	Thu, 17 Dec 2026 18:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530907;
-	bh=yMvWUSGZfNCxKjxOsTOIdYjQZhKsCrtL10t3w9DyUw4=;
+	s=k20260515; t=1797531003;
+	bh=ZQkQKyOy1iIt7dEQRirrWzdAv4uanS9fPzJwgB9LZxg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MQ5cq9vyU+yopcI9Af70hUUgTdP4+FAu11crkxeMsIAUO97+3Sma/WlOmyDIQE9AX
-	 058eORbRRrno/ypL24INug3IYYw/PL5UOJzeibxpyExL8+NtRZcH54iPtbpYDTPfTb
-	 4C5w753Xwmw6t3mj+/s4gFGqVY4eSEc6EiVoZgMKtu3ECbEUlSDWQPFmKkqa+xsJEF
-	 c6u0hXI9yGziWr4GPXNpHF2kRuYRq5jCh2gkhLg6/Fd0troFyhrvCAJrAV0ziP9kQ7
-	 d53avA5ySF/nYPnsmguJC0OBC/gmPcFq5uW2EEaUCE7ipm59IJiPAwRFspu0g+1nmR
-	 jKJklk/sVQzZw==
-Date: Thu, 17 Dec 2026 12:08:25 -0600
+	b=KCUG6FyYuY9t9j+CCJbGKuATM+waqVmXoN1tkxqBuruxG+BLqdtiHB9Ar/UHb0g/q
+	 mRIpQY1+UqOk37zIN/dFTQrFeyoim0IAzm5ssnwJSfzMdM01ArhbYviNhxo4qOMk+x
+	 LUx7EDiXO9CR8YzMgGjLr7PMhbQNqD6vvzj7Rn+88lEOIWPuBcGqB5AkzRfsUkhHtP
+	 ApNOtSbmXfFMwPBCL668zp35dHX6YiB1MYScRKXT4rU48SCjJ/WfEu1wHTC37uRnhm
+	 hDllIFMbv8ORtHby9QxrsO0QLCzIPQUD7N5mKemTAg5Y0CYDvALH4vCYPIU6GXEm0a
+	 NMK6UE68S29uQ==
+Date: Thu, 17 Dec 2026 12:10:01 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: kuba@kernel.org, netdev@vger.kernel.org, idosch@nvidia.com,
-	rafal@milecki.pl, conor+dt@kernel.org,
-	bcm-kernel-feedback-list@broadcom.com, davem@davemloft.net,
-	pablo@netfilter.org, phil@nwl.cc, linux-doc@vger.kernel.org,
-	jonas.gorski@gmail.com, linux-kernel@vger.kernel.org,
-	andrew+netdev@lunn.ch, bridge@lists.linux.dev,
-	skhan@linuxfoundation.org, krzk+dt@kernel.org, fw@strlen.de,
-	rdunlap@infradead.org, andrew@lunn.ch, corbet@lwn.net,
-	edumazet@kernel.org, coreteam@netfilter.org, olteanv@gmail.com,
-	horms@kernel.org, razor@blackwall.org,
-	netfilter-devel@vger.kernel.org, devicetree@vger.kernel.org,
-	pabeni@redhat.com
-Subject: Re: [PATCH net-next v3 1/8] dt-bindings: net: describe the Northstar
- flow accelerator
-Message-ID: <179753090441.622476.8926834397978768592.robh@kernel.org>
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
- <20261209203411.1103378-2-florian.fainelli@broadcom.com>
+To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>, devicetree@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v3] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
+Message-ID: <179753100103.629657.13853189163421791210.robh@kernel.org>
+References: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,46 +61,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209203411.1103378-2-florian.fainelli@broadcom.com>
+In-Reply-To: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
 
 
-On Wed, 09 Dec 2026 12:34:04 -0800, Florian Fainelli wrote:
-> Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
-> the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
-> 8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
-> (IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
-> the inline lookup. Keep existing boards unchanged unless their topology
-> explicitly opts in.
+On Thu, 10 Dec 2026 16:31:04 +0530, Ankit Khushwaha wrote:
+> Convert the Nokia CBUS GPIO controller bindings from legacy text
+> format to modern dt-schema (YAML).
 > 
-> The accelerator registers belong to the AXI MAC + flow accelerator block
-> and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
-> described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
-> so select the controller schema when the FA phandle is present.
-> Describe the complete node using the common Ethernet schema, one
-> required register range and the optional MDIO child. Reject unknown
-> properties and inherit the common Ethernet node-name constraints;
-> document GMAC2 eligibility without encoding its unit address.
-> 
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+> Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 > ---
 > Changes in v3:
->   - Address Rob Herring's review by replacing the FA-only fragment with a
->     complete BCMA GMAC controller schema. Reference the common Ethernet and
->     MDIO schemas, require one register range, and reject unevaluated
->     properties.
->   - Remove the exact ethernet@26000 node-name constraint and use plain
->     descriptions. Keep the GMAC2-only physical connection documented and
->     add a complete GMAC example.
->   - Validate both examples, 176 GMAC nodes from 44 existing Northstar board
->     DTBs, standard MAC/NVMEM/PHY/MDIO properties and malformed cases,
->     including the old unknown-property acceptance reproducer.
+> - drop linux reference from description.
+> - use GPIO_ACTIVE_HIGH instead of raw 0 in example
+> - Link to v2: https://lore.kernel.org/linux-devicetree/20261210103020.539494-1-ankitkhushwaha.linux@gmail.com
 > 
->  .../bindings/net/brcm,bcm4708-fa.yaml         | 52 ++++++++++++++++++
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      | 55 +++++++++++++++++++
->  MAINTAINERS                                   |  2 +
->  3 files changed, 109 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+> Changes in v2:
+> - fix GPIO specifier descriptions.
+> - correct DTS example formatting.
+> - Link to v1: https://lore.kernel.org/linux-devicetree/20261210080256.479846-1-ankitkhushwaha.linux@gmail.com/
+> ---
+>  .../devicetree/bindings/i2c/i2c-cbus-gpio.txt | 27 ----------
+>  .../bindings/i2c/i2c-cbus-gpio.yaml           | 54 +++++++++++++++++++
+>  2 files changed, 54 insertions(+), 27 deletions(-)
+>  delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
+>  create mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
