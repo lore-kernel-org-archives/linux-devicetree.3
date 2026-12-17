@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534801;
-	b=p5a/2cWSMKeDEWA/6m6sJJXNOPvdkdl1yrGb7+Iml1XzR+5rfuekudvDKyV51HYRKuVI
-	 HNfBNvr4Mb0MKrSlXGlcVyDE4couez2LVlV1nkuzcLaa/5ACWdzlGXtE0msy7qaDV4z5Z
-	 s7uFcSPVlDcQU/VxutzZD/2Boy2YuXDN3EnbqlpCDZtKmA+4wa7k3RDB/j1kF7BYBSToV
-	 9+/wrCkP2Cq+LXOLkC33v7RX8qzck1TO9O4zcMnpbaN66yh4fc+/mpqVbtc/XZB+ZkkT2
-	 OFFAYHbBrwD23Q66fjpTdr/Q/9mBVgXHHqJqdIrkFRdvkJ0IZknoHPkCN5XxORWjmNA==
+	t=1797534881;
+	b=TkSmovW063HdSd7fCqL4q12OKi43LpIOW0xFV+psgBPuNfaNAopu2do6yzW617KtebTb
+	 FFks31SI68MChNe4V9R13qXDn3QneKT/UcRhGz6+AhDey+Xm8SaSJPUNPQPos+UvzyDgr
+	 WRufcvm4hLT53Im7kWTOy1rW+Ie3vXNLiRer6EVclHkCMnYqsCm71hZLXQ8eTr8DZUyzg
+	 pPRU+G9gM5gswwN8uw6FaaObgSQHkefcyPutxrFKleU6wrmqQyTJZJlR0ZyK1LC3gqQIO
+	 GPBa1gqDVpdvOCMfjSytmlLRUjrIDGd9kY8hkBCN80/bake71SXmPwJiIrACpCubMcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534881;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CtApyRj5Xw3BiHGSB2lor+Z6Jg9Q6eNuLEsrZDMrek4=;
-	b=TTY40Br0eTgxRw/ZgBqrvotAChc0ZY3E6+XzMSPhE3DEyKTRVstEpFrj9ITK4POLrqux
-	 3kGvB8mc7RlRHEhV6zzkk+H6wlfgbpF/DMCfOHVU1U/Vmf0smJXYFB3bWza9c+mdy2D7M
-	 SH7rDQqXkNJMistfYfgvCJfcRqJ/lMatX8yJQ0DxzHdg2pyRv+FViIaqpT4Ej/9L4LXFJ
-	 wqKrJDr59o2EEK7e8SP2DDfD3l8LFyQF0jbzwWtBqeT5Aypwjhhx0n7e9ZhYPTdi7hXxZ
-	 /fKc9NAM1lDzDYvS9ndPawJrqPq/+o1XFYzH+5Sdoq/MjyK8o/TAlYJsfxRZ4FA9eJw==
+	bh=6dno7yUqnwkuWG53DDsmiVZ8zsMKsFlMz8NzE9NBjLU=;
+	b=1seOQr6+CBYWDTi22ipF6dFz4M2DnGSi2qVdREwEHhyPBXSc4bNlJoHrnQkCRKkkzF8v
+	 EhinHS6P4wiDeGNt1jBi64kyjlXjC+aR0gTldGMssYAoLlBbZsA++UZ0cWeNVf3MF45wA
+	 Hd/PHUv+NCRpRnnTjdvdtba07aH6eCcDfQlL3jOgwZsv9Jk96stgOoNjNU7f2oppMWE+3
+	 VcwKe90BXAkM36vmgVhz7auUZ/HiNw6MfxVS8U3PHSGw8iDgOP/wSj6EffC1uXdOYJ5+c
+	 HgRWdh54yymi2UxH/CIDe8WXrS0eRKLEbSkXi0v+gryf5hrRe6AZ8ohK8mfycPKP0kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0VzF9uO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiVlBRX9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2C8606A323
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DBB606A691
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0VzF9uO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF77F1F000D9;
-	Thu, 17 Dec 2026 19:13:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiVlBRX9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF0A1F000D9;
+	Thu, 17 Dec 2026 19:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797534801;
-	bh=CtApyRj5Xw3BiHGSB2lor+Z6Jg9Q6eNuLEsrZDMrek4=;
+	s=k20260515; t=1797534881;
+	bh=6dno7yUqnwkuWG53DDsmiVZ8zsMKsFlMz8NzE9NBjLU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a0VzF9uOh90onrY/Orv8g/PhgNDczOkAarjgKPwDLZlT0xiUyKNISiwtBHGRzInxJ
-	 4WIVFYjEJ2+6COcmuzza8JP2upHCU8xCo5ClSD/5sGQJ2Ykg+KafRp0Yg0KYpb0Nut
-	 LGNoP4UqL99CXJaccSkCiRuhRbbBjw07EQBCIBkU8haVuGDGVhhSKZ0v8+mR07EyZy
-	 RXipb0aGGiwGemJsq7a7lxfXszJxqGqk2cAeH0AA72Uht0UdVkfIIFkpgrSaqIm1RO
-	 NwCKUchWRnNDISbk3RyJqLY1mzYMjnLzaKbolYIkmqwbjjRAmrNI+MEDfw22nwQmPt
-	 +OfKPr8E9Arqw==
-Message-ID: <sashiko-outbox-276017@kernel.org>
+	b=hiVlBRX9bL1l4G6yYr8CpC33ZJ241N5zxviKyh6XFHo5tjg7br3EaYvT2beW46gz4
+	 meiVJOh2Lyu+fvSXUfhKOypiS12JRhpUdB3qCFK5hwRZlt8ww+cllfoCNvKM05cxea
+	 XEYqmnzN0Hdz8s0oQjAUK9i3Q8SrI2TyBEVvJYpQYWNIA1vcP1qpHnHUoEjL+kEiIP
+	 jRBJPFXAc3k7STBzl1zFGJiS8fiP2rMbl+YHL4bCrMYWBLBSMAHzQLu9YbdDJbRxao
+	 qaOECh8jYwG+SWZkQJFskvsxkkrlaIgJHxglLfuugYeZA/QlQzIeX9a+M+lTbSY53R
+	 HgEoTJ9iUuEkA==
+Message-ID: <sashiko-outbox-276023@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/36] media: qcom: av1e: Dump the VCPU and VCORE state
- on boot failure
+Subject: Re: [PATCH 10/36] media: qcom: av1e: Allocate the HFI queues
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-13-dipayaan.roy@oss.qualcomm.com>
+In-Reply-To: <20261217184700.2460913-11-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-13-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-11-dipayaan.roy@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,100 +60,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:13:20 +0000
+Date: Thu, 17 Dec 2026 19:14:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: qcom: av1e: data race and missing release-acquire on
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: qcom: av1e: missing acquire/release ordering on
   core->state
+- [Low] media: qcom: av1e: host-endian u32 fields in shared firmware HFI
+  headers
 --
 
-commit c2eeebccb536eb335d8977c519aa6527d701a66a
+commit b828263340d96e311d5569b40096558de5a3aca9
 Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-media: qcom: av1e: Dump the VCPU and VCORE state on boot failure
+media: qcom: av1e: Allocate the HFI queues
 
-This commit adds av1e_vpu_dump_status() to log VCPU debug registers and
-VCORE status registers through the FIO window when INIT_VPU or
-GET_VPU_INFO fails during VPU boot.
+This commit adds DMA allocation and initialization for the HFI queue
+table, the three command/message/debug queues, and the SFR buffer,
+wired into av1e_core_init() and av1e_core_deinit().
 
 > diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
 /platform/qcom/av1e/av1e_core.c
-> index 39b8b2c3d216b..44c29ab439103 100644
+> index c8824edab0820..6372114289466 100644
 > --- a/drivers/media/platform/qcom/av1e/av1e_core.c
 > +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-> @@ -33,6 +33,7 @@ static int av1e_core_vpu_init(struct av1e_core *core, c=
-onst struct firmware *fw)
->  	ret =3D av1e_vpu_init_vpu(core);
->  	if (ret) {
->  		dev_err(core->dev, "INIT_VPU failed %d\n", ret);
-> +		av1e_vpu_dump_status(core);
->  		/* The VPU interrupts are already enabled */
->  		goto err_deinit_vpu;
+
+[ ... ]
+
+> @@ -82,11 +94,15 @@ int av1e_core_init(struct av1e_core *core)
+>  		goto exit;
 >  	}
-> @@ -40,6 +41,7 @@ static int av1e_core_vpu_init(struct av1e_core *core, c=
-onst struct firmware *fw)
->  	ret =3D av1e_vpu_get_vpu_info(core);
->  	if (ret) {
->  		dev_err(core->dev, "GET_VPU_INFO failed %d\n", ret);
-> +		av1e_vpu_dump_status(core);
->  		goto err_deinit_vpu;
->  	}
+> =20
+> -	ret =3D av1e_core_power_on(core);
+> +	ret =3D av1e_hfi_queues_allocate(core);
+>  	if (ret)
+>  		goto exit;
+> =20
+> -	ret =3D av1e_core_vpu_init(core, fw);
+> +	ret =3D av1e_core_power_on(core);
+> +	if (ret)
+> +		goto err_queue_deallocate;
+> +
+> +	ret =3D av1e_core_hwl_start(core, fw);
+>  	if (ret)
+>  		goto err_power_off;
 
 [Severity: Medium]
-Does the lockless fast path on core->state in av1e_core_init() lack
-release-acquire ordering and race with plain stores?
-
-av1e_core_init() checks core->state with READ_ONCE() outside core->lock,
-while the store that publishes AV1E_CORE_INIT under core->lock (and the
-store clearing it to AV1E_CORE_DEINIT in av1e_core_deinit()) are plain
-assignments:
-
-drivers/media/platform/qcom/av1e/av1e_core.c:av1e_core_init() {
-    ...
-	if (READ_ONCE(core->state) =3D=3D AV1E_CORE_INIT)
-		return 0;
-    ...
-	core->state =3D AV1E_CORE_INIT;
-
-	mutex_unlock(&core->lock);
-    ...
-}
-
-On weakly ordered architectures such as arm64, a concurrent av1e_open()
-caller can observe AV1E_CORE_INIT without acquire ordering with respect
-to fields initialized under core->lock:
+Does core->state need acquire/release ordering to publish core->hfi and
+the rest of core initialization to concurrent callers of
+av1e_core_init()?
 
 CPU0                            CPU1
-av1e_open()
-  av1e_core_init()
-    mutex_lock(&core->lock)
-    av1e_hfi_queues_allocate()
-    av1e_core_hwl_start()
-    core->state =3D AV1E_CORE_INIT
-                                av1e_open()
-                                  av1e_core_init()
-                                    READ_ONCE(core->state)
-                                      =3D=3D AV1E_CORE_INIT
-                                    return 0
-                                  read core->vpu_info / core->hfi
-                                    <-- may see stale values
-    mutex_unlock(&core->lock)
+av1e_core_init()
+  av1e_hfi_queues_allocate()
+  av1e_hfi_queues_init()
+  core->state =3D AV1E_CORE_INIT
+                                av1e_core_init()
+                                  READ_ONCE(core->state) =3D=3D AV1E_CORE_I=
+NIT
+                                  return 0
+                                /* reads core->hfi */  <-- unordered
 
-The plain stores to core->state also form a data race against the
-concurrent READ_ONCE(core->state).
+On arm64, a control dependency after READ_ONCE(core->state) does not
+order subsequent loads.  A concurrent open taking the lockless fast path
+can observe AV1E_CORE_INIT before seeing the writes to core->hfi (and
+later core->caps and core->boot_id), causing stale limits or -EIO.
 
-A later patch in this series, commit "media: qcom: av1e: Recover from
-firmware exceptions", converts the plain stores to WRITE_ONCE() and
-cmpxchg(), fixing the unmarked-write data race, but the missing
-release-acquire ordering remains while concurrent callers in av1e_open()
-and av1e_start_streaming() read core->caps and core->boot_id without
-holding core->lock.
+At this patch, the plain stores to core->state in av1e_core_init() and
+av1e_core_deinit() also race with READ_ONCE(core->state).  Commit
+"media: qcom: av1e: Recover from firmware exceptions" later in this
+series converts them to WRITE_ONCE(), but leaves the ordering missing.
 
-Publishing core->state with smp_store_release() and checking it with
-smp_load_acquire() in the fast path would establish the needed
-happens-before ordering.
+Pairing smp_store_release() on core->state with smp_load_acquire() on
+the fast path (or checking under core->lock) would fix this.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h b/driver=
+s/media/platform/qcom/av1e/av1e_hfi_defines.h
+> new file mode 100644
+> index 0000000000000..b9be449b1366b
+> --- /dev/null
+> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+
+[ ... ]
+
+> +/* Queue table header */
+> +struct av1e_hfi_queue_table_header {
+> +	u32 qtable_version;
+> +	u32 qtable_size;
+> +	u32 qtable_num_queues;
+> +	u32 reserved[5];
+> +};
+> +
+> +/* Queue header */
+> +struct av1e_hfi_queue_header {
+> +	u32 qheader_version;
+> +	u32 qheader_size;
+> +	u32 qheader_qstart_addr;
+> +	u32 qheader_q_size;
+> +	u32 qheader_q_type;
+> +	u32 reserved0[3];
+> +	u32 qheader_read_idx;
+> +	u32 reserved1[3];
+> +	u32 qheader_write_idx;
+> +	u32 reserved2[3];
+> +	u32 qheader_tx_req;
+> +	u32 reserved3[3];
+> +	u32 qheader_rx_req;
+> +	u32 reserved4[3];
+> +};
+
+[Severity: Low]
+Should these shared DMA header fields use __le32 instead of host-endian
+u32?
+
+av1e_hfi_queues_init() writes these fields and the leading SFR buffer
+size word in host byte order without cpu_to_le32(), while
+VIDEO_QCOM_AV1E in Kconfig does not depend on !CPU_BIG_ENDIAN.  On a
+big-endian arm64 kernel, the byte-swapped headers break HFI init.
+
+Either converting these shared fields to __le32 or adding a
+!CPU_BIG_ENDIAN dependency in Kconfig would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D12
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D10
