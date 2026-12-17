@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471967;
-	b=oS2RkQ+S1h/foP7RParXYr5Se1IGjNExa84YSFFLmGYv0LT4Yb7fSC3TwaQAu2MZITae
-	 lOrWVs26cWLlMkXmaIoIC751Gpn025zyNa+lUQTwUT8rQk3bB+oBo1ahH6/AuDK7Ftnnx
-	 TKRQPZOBVdFI+WsF+bVCb9nGclqbVSfwswoFuSZIZPJTpxTCDNdKQ3KKXrZVpUexDC6+J
-	 QoY++i12TMxRTd+a3XsM9rdg5hvKI0/MqpdvdxsBuZWu0yb/6t/YCGI3hZOXYZEhkIEar
-	 lN6F4Ng5qlnqHbxHHQFgkuyeDA7nMniiwFvUo6+lmQ6mdQ4OCNzPYvrtGuC9Ox6Rd+g==
+	t=1797471974;
+	b=tAE82R+N/CIXxJq5s0QKB9CTjDrRycvKDvoh8Vl8r12mWNlPhpYDtBHvhopbaxngE+W+
+	 OY2gRd5sSwhtrgiHDUTAJ2qcv2DACwO+B28lC/UBCalyhCVoXB0fWvcCM5jIHaThve3Jo
+	 9ziNxRH4cLU9x+yzShE2rPjZl9L+UbbS1akWrssCK9LoGlU6n6MLRp2nBjWF7ES+Hsoe2
+	 Tx/iQ28F08z4LziMInj1OCxeReMxsKrHlgBuXQrdHolJph8G4PXGDhf50QkNlS4MqRRdv
+	 LNXE4h8ROEI1MIAZyr45KU+8w1jN9YVekxVbuDe698TIinFJgKtfbF1/UF5CDZAaMfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471974;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t9AKW6XfZcen70bUQRReHQZ5m5xTt5obyhwIrgpZ2VA=;
-	b=Nxv6IyXY1IDLboONwQKCOEUrCx9PGBsbK4auKEAmj9TDFb4rCsASn947wVHAtwrXGsgn
-	 GHiql3HQYDDEB71lM+WoKVaPm/Rgcbk5z66f1gQBKo4UlPRfruenweYxESGqiWjBAEAIj
-	 mItIDr8PQf1w2E6J+qCbfbV4CAek7hk4HUkq/UxxjWjahAxBRouMIoNmKQmebVx5EtMof
-	 Q9orUQKLVeQH6G1mHRK5z0M6qesm64m1B8WlVAnGz6Q51ee7l2dqMGP0oSu9JTNjQ/wGo
-	 kPKX0VDIo7KAAQMgck6iW8Y/EKgAk7VnHCyC690Rk9hvBFJ6t8FnRrdc+7kTWaFqf4A==
+	bh=rEuUAdlh27jtECPgIn5hVYUHjkgoIHeD2uypX9SgmhA=;
+	b=iTZSAFLMlwl97hLRgv+193frVsI761zJEAmEern9yha0lGY1caljDP6GR1GKmbXqBlF+
+	 fvFw3xJs2xm1kuUaAQ/7OQkBXcjvM0tOtrkGIOlB8rT2NuBuAXTH2914bQiwNyev1OZoG
+	 VonEM+EXRjL/aOQPmEaWMAMHM7LTEM5b5VNjILZiThl/WQ0z2O4iKjmOPI52Ib/OiP8FZ
+	 J7N10RwQa5yflRr8LFLgYF7UsqkeYQ9cEFirBp4vHSVpw0GKQmHxgA+no9U9hd7YKYATP
+	 I+rx032YsCNaQv45S4gxtQzLLRWLFDnWZVOmX2iRzrLwcXLMlAoXdIq9SKs+BWU5l0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,18 +24,18 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8778606A31D;
-	Thu, 17 Dec 2026 01:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8778606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85045606A334;
+	Thu, 17 Dec 2026 01:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85045606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xdyyH-000000008PX-0b3T;
-	Thu, 17 Dec 2026 01:46:01 +0000
-Date: Thu, 17 Dec 2026 01:45:58 +0000
+	id 1xdyyP-000000008Py-2XZo;
+	Thu, 17 Dec 2026 01:46:09 +0000
+Date: Thu, 17 Dec 2026 01:46:06 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	Rob Herring <robh@kernel.org>,
@@ -56,9 +56,9 @@ To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
 	linux-serial@vger.kernel.org
 Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v3 1/7] dt-bindings: serial: lantiq,asc: Add Lightning
- Mountain
-Message-ID: <3ca588bdee5e191373e216430165fe74e5a4c888.1797469863.git.daniel@makrotopia.org>
+Subject: [PATCH v3 2/7] dt-bindings: timer: Convert intel,ce4100-hpet to DT
+ schema
+Message-ID: <72835d5a64fe3b9df74e0d55bcd552d7b517b167.1797469863.git.daniel@makrotopia.org>
 References: <cover.1797469863.git.daniel@makrotopia.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -73,99 +73,98 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <cover.1797469863.git.daniel@makrotopia.org>
 
-The ASC of the Intel (now MaxLinear) Lightning Mountain SoC is matched
-by the driver as "intel,lgm-asc". It signals TX, RX and errors through a
-single interrupt and takes its frequency and gate clocks from the CGU.
+Convert the binding of the HPET found in device tree described Intel
+SoCs to DT schema, so that device trees using it can be validated. The
+reg property, which the kernel reads to find the timer, becomes
+required.
 
-Add the compatible, describe its single interrupt and require the
-clocks for it.
+Sebastian Andrzej Siewior, who added the device tree support of x86
+and the CE4100 device tree, is listed as maintainer of the schema,
+and the schema is added to the x86 HPET entry of MAINTAINERS.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
 v3: no changes
 v2:
- - clocks and clock-names before interrupts in the example, following
-   dts-coding-style.rst (found by Sashiko AI review)
-v1: https://lore.kernel.org/all/86ca83a8bf7adaa37e2f2cd8eaabb00739714a5a.1796234065.git.daniel@makrotopia.org/
+ - Sebastian Andrzej Siewior as maintainer of the schema in place of
+   me, as I have no CE4100 hardware
+ - schema added to the HPET: x86 entry of MAINTAINERS
+v1: https://lore.kernel.org/all/1f0ed22909f5051d243b02678e5ebc047e7119ae.1796234065.git.daniel@makrotopia.org/
 
- .../bindings/serial/lantiq,asc.yaml           | 46 +++++++++++++++----
- 1 file changed, 38 insertions(+), 8 deletions(-)
+ .../bindings/timer/intel,ce4100-hpet.yaml     | 37 +++++++++++++++++++
+ .../devicetree/bindings/x86/timer.txt         |  6 ---
+ MAINTAINERS                                   |  1 +
+ 3 files changed, 38 insertions(+), 6 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+ delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
 
-diff --git a/Documentation/devicetree/bindings/serial/lantiq,asc.yaml b/Documentation/devicetree/bindings/serial/lantiq,asc.yaml
-index 96e8c79cb0478..03e883b74bc23 100644
---- a/Documentation/devicetree/bindings/serial/lantiq,asc.yaml
-+++ b/Documentation/devicetree/bindings/serial/lantiq,asc.yaml
-@@ -10,21 +10,18 @@ maintainers:
-   - John Crispin <john@phrozen.org>
-   - Songjun Wu <songjun.wu@linux.intel.com>
- 
--allOf:
--  - $ref: /schemas/serial/serial.yaml#
--
- properties:
-   compatible:
--    const: lantiq,asc
-+    enum:
-+      - intel,lgm-asc
-+      - lantiq,asc
- 
-   reg:
-     maxItems: 1
- 
-   interrupts:
--    items:
--      - description: TX interrupt
--      - description: RX interrupt
--      - description: Error interrupt
-+    minItems: 1
-+    maxItems: 3
- 
-   clocks:
-     items:
-@@ -41,6 +38,29 @@ required:
-   - reg
-   - interrupts
- 
-+allOf:
-+  - $ref: /schemas/serial/serial.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: intel,lgm-asc
-+    then:
-+      properties:
-+        interrupts:
-+          items:
-+            - description: Combined TX, RX and error interrupt
-+      required:
-+        - clocks
-+        - clock-names
-+    else:
-+      properties:
-+        interrupts:
-+          items:
-+            - description: TX interrupt
-+            - description: RX interrupt
-+            - description: Error interrupt
+diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+new file mode 100644
+index 0000000000000..38e5b93c0ed79
+--- /dev/null
++++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/timer/intel,ce4100-hpet.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- unevaluatedProperties: false
- 
- examples:
-@@ -54,3 +74,13 @@ examples:
-                      <GIC_SHARED 105 IRQ_TYPE_LEVEL_HIGH>,
-                      <GIC_SHARED 106 IRQ_TYPE_LEVEL_HIGH>;
-     };
++title: Intel High Precision Event Timer (HPET)
++
++maintainers:
++  - Sebastian Andrzej Siewior <bigeasy@linutronix.de>
++
++description:
++  The HPET of Intel SoCs which are described by a device tree. Like other
++  generic devices of these SoCs it carries the ce4100 name in its compatible
++  because it first appeared in the CE4100 SoC.
++
++properties:
++  compatible:
++    const: intel,ce4100-hpet
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
 +  - |
-+    #include <dt-bindings/clock/intel,lgm-clk.h>
-+
-+    serial@e0a00000 {
-+        compatible = "intel,lgm-asc";
-+        reg = <0xe0a00000 0x1000>;
-+        clocks = <&cgu0 LGM_CLK_NOC4>, <&cgu0 LGM_GCLK_ASC0>;
-+        clock-names = "freq", "asc";
-+        interrupts = <128 1>;
++    timer@fed00000 {
++        compatible = "intel,ce4100-hpet";
++        reg = <0xfed00000 0x200>;
 +    };
++
++...
+diff --git a/Documentation/devicetree/bindings/x86/timer.txt b/Documentation/devicetree/bindings/x86/timer.txt
+deleted file mode 100644
+index c688af58e3bdb..0000000000000
+--- a/Documentation/devicetree/bindings/x86/timer.txt
++++ /dev/null
+@@ -1,6 +0,0 @@
+-Timers
+-------
+-
+-* High Precision Event Timer (HPET)
+-  Required property:
+-     compatible = "intel,ce4100-hpet";
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 7a760d923d151..5f36482e1606a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12252,6 +12252,7 @@ F:	include/uapi/linux/hpet.h
+ 
+ HPET:	x86
+ S:	Orphan
++F:	Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
+ F:	arch/x86/include/asm/hpet.h
+ F:	arch/x86/kernel/hpet.c
+ 
 -- 
 2.56.1
