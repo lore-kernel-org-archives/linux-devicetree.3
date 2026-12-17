@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500049;
-	b=ETR3IqqUOPHkVURfMjzMWxtlwyZN1T/ruYFwdqMH6XUskAhQ+mR33N0hLZdZkFSMt6gV
-	 Wfp01z2WTNz1tTeCWQeOzj7BHHA0yDqIU2pR60XyIqHVQM9IlL4Rw8XTxj4dfM9QnMF2U
-	 RO4Y7Uk/Bmp0fcrLw8HpmCFizelS7UY++Z2P/1wmLHeHYj7HAhvtXiDO0r5QYeuKUMF8Q
-	 QHo60LksJSDy3TNxsssGpBdMV2QBMeEuE0KMp89g/12ZywtlBsbjXxRLdYPNRdlEJbOjX
-	 tpNhhLf1Gq3SJYm9QUefMoGSJ+bwX02TdFlTVcSmHN5dblCQ+wvybcfF+kB4eQWAMww==
+	t=1797500084;
+	b=jKqM4COqZIdB82gjccZYWAiTqeqSeRMX8Uk0h5ekqjdVqAI0LAGo3oEEVbUSRO/9yb27
+	 zFZ3cJ4ppjssLq5nNvOx1CyBip1G2p3jSHlqCsY2zhZzSnHrmmbyQnXMbhKKqrthi4oY0
+	 4p1z4CJcrYCrJRKjB9/yfYupDGT8WP6IJlQDEq0RhX/pVcFINOU+mntt5JM20zZjWln1h
+	 NBZ1zSXt1ruv6UJvh7ycXE2ZWiIJInymzctqXogrWMKjXDuBnmy6l0xLdeqrSjc99qLbi
+	 FsQyRuiIUUMANoS6pxs7k5dVu9QRUq82rTp59gwxZ+GDoU1nAOKkcBzXliy8CD/w6Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500049;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FFxFzp5L8qjjnijYBwX3p0n5l8Jf2xqT5JKOgCBW4WA=;
-	b=tfxtYJ6WPF9TXVf+PUoJdA/zW5+lCeIbBhA9xRfu1aOMFHt1I12NlR3kXjhqAoFVuiGJ
-	 QTDSy/J5u2iST80HBVKpPcObgnriqqVV3gFW6mAUUHsP/u6wwxCuUY8MCAv3WmhasdHkd
-	 Vwhb30KPM/39ranygfzYOvu97lHrlbEbZ63AGhuygWHkm3p/WDfOnUwcRtbmfJUVW19WR
-	 iVKq0RhxD8uscIKKxFqRwePDnKm0GsjNmvYl6biomIEEDjTF2HayevUOtjz9bzIyZZpOp
-	 vX9AaDQuWn6eBB7PVRqzjNjYkQnCluUVD2POudISCQxpqesPEZUzBcEIEVnUkDwkx6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500084;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=;
+	b=kx09GYmLN6lbh2pDTXBC/KQHWoCv1IR8C8B8BhIk+FfbnE1JT/PYAGr1eZixpPMeE37t
+	 YHgiedFU3ezY9R9TybtsX3X1KkFo0bQDJOofsVCy1rjLqSZ5v3wUYvukaJe+XKaq41ldy
+	 6TWlDHZxyTdlCQLKXWnrvO6kO4pJnf9n3fxFsiId3W0zkaf0N+CqyRFwiQjdu9+Q9p6pL
+	 pYtYzlaxFzSG4dPXvu9oVWP5O9IThX3zaSCrxc/FPDSYp8Xoem9UlH20DlSh80k6PKbSY
+	 54frLdJjgmsUA9/IbkrGcrCDnGLA4Nzb5LYhgp9hDW7jC0EpImRRKAJ2GABV7WpG2tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgTB4Rya;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AF1606A31D;
-	Thu, 17 Dec 2026 09:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A2B6606A329;
+	Thu, 17 Dec 2026 09:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A2B6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgTB4Rya
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C557D1F00936;
-	Thu, 17 Dec 2026 09:34:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500049;
-	bh=FFxFzp5L8qjjnijYBwX3p0n5l8Jf2xqT5JKOgCBW4WA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VgTB4RyaJVoMtzzgZpahDS9ZI3FSO6DMvLXVVW03E8RdTY+Y5mbUb66RNx/R5ctGs
-	 9o7xfEPO8uoJD0t0kCSgzJoy/PRZIry9pt08btWZshLlK269aHiZphIbiOWGd85eBN
-	 H0M8AEAWshb1pc9L9AGn/+tOO40bkhyBhpeKak1yqVQOxhCCvzjaQuNNrdBhqzkVud
-	 Jh0aenpyN/62kcAA/qzfkuAV2pvjycd8u/WcsntbkP+saluOPLCk31jN8LLGwYZeeq
-	 2W1i+EcAi4oBqiSRapfYhgUgZFBe039xZ/0ggZ0foyDYDzP0VKR9jgI65URzM1WC7P
-	 wOr3ul6XQcpTg==
-Message-ID: <sashiko-outbox-274896@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/15] ASoC: qcom: lpass: only map the RXTX & VA
- LPAIFs when used
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-7-e7923adc2ccc@linaro.org>
-References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
- <20261217-topic-sm8650-lpass-cpu-fixes-v2-7-e7923adc2ccc@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=u4BmoWIW9FXkdqY5qXRug+t32w
+	7iWKtWlHwZAEqk8cSnLN6F10VfdKNEdSQxQwdnuiFC1zW9VHak5bfe2LlTF2s+MdT2vBQYLaB8CMr
+	z28SQ2YTw94oPfjvQzYWEEp9bS8uTQ6c3Fh13vmWW6lLRCAcz2UqfSbQrjL5nDARjeVL2emvdvmDJ
+	q5DqPSATwJxbuaLuv7gxuxfYCcu0xkLbAvkahClYAvkBNzUAeGwGTMHaV+TqlMgiXHg/SydImHXeH
+	ROwblmroomAezryj+7oZIirlktanowBKxPJ9pj7Iew7cdSy/WHNjFAaF9RnZGXLQ4EiBSMSkRG9H4
+	NbRTqSgg==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+ Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Weihong Guan <weihong.guan@gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
+Date: Thu, 17 Dec 2026 10:34:34 +0100
+Message-ID: <sLQQKxCCQ_iefslWSo6VZw@sntech.de>
+In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
+References:
+ <20261216135757.2179563-1-weihong.guan@gmail.com>
+ <20261216135757.2179563-5-weihong.guan@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,78 +68,183 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 09:34:08 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: qcom: lpass: missing probe guard for unenabled CDC DMA
-  DAIs
---
+Am Mittwoch, 16. Dezember 2026, 14:57:57 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Weihong Guan:
+> The YourLand CodeBook is a 14-inch laptop built around the Rockchip
+> RK3588. Add a devicetree for it, covering:
+>=20
+> - two RK806 PMICs on SPI2
+> - CPU DVFS, the GPU and the NPU
+> - 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
+> - NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
+> - AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
+> - ES8326 audio codec: headphones, speakers through an amplifier,
+>   internal and headset microphones
+> - an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
+>   both USB-A ports; the camera on USB host 0
+> - HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
+>=20
+> The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
+> EVB1; the machine's vendor devicetree takes them from the same file of
+> Rockchip's BSP (rk3588-rk806-dual.dtsi).
+>=20
+> The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
+> CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
+>=20
+> The battery charger, fuel gauge and USB-C PD controller are left for
+> later.
+>=20
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+> ---
+>  arch/arm64/boot/dts/rockchip/Makefile         |    1 +
+>  .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
+>  2 files changed, 1395 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook=
+=2Edts
+>=20
+> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/=
+rockchip/Makefile
+> index 175c788e69..a740bb42e1 100644
+> --- a/arch/arm64/boot/dts/rockchip/Makefile
+> +++ b/arch/arm64/boot/dts/rockchip/Makefile
+> @@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-toybrick-x0.d=
+tb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-turing-rk1.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-axon.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-vaaman2.dtb
+> +dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-yourland-codebook.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-youyeetoo-yy3588.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-armsom-sige7s.dtb
+>  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-coolpi-4b.dtb
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
+arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+> new file mode 100644
+> index 0000000000..57e1d1632d
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
+> @@ -0,0 +1,1394 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/input/input.h>
+> +#include <dt-bindings/input/gpio-keys.h>
+> +#include <dt-bindings/leds/common.h>
+> +#include <dt-bindings/pinctrl/rockchip.h>
+> +#include <dt-bindings/soc/rockchip,vop2.h>
+> +#include "rk3588.dtsi"
+> +
+> +/ {
+> +	model =3D "YourLand CodeBook";
+> +	compatible =3D "yourland,codebook", "rockchip,rk3588";
+> +
+> +	aliases {
+> +		mmc0 =3D &sdhci;
+> +		mmc1 =3D &sdmmc;
+> +		mmc2 =3D &sdio;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path =3D "serial2:1500000n8";
+> +	};
+> +
+> +	backlight: backlight {
+> +		compatible =3D "pwm-backlight";
+> +		enable-gpios =3D <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&bl_en>;
+> +		pwms =3D <&pwm15 0 25000 0>;
+> +	};
+> +
+> +	/* The charge indicator by the power jack, white and green */
 
-commit 1396e6037c09538ce159794be3455ef3b987e605
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+please drop comments that don't add value.
+The nodes below contain all the necessary information the comment
+provides.
 
-ASoC: qcom: lpass: only map the RXTX & VA LPAIFs when used
+> +	charge-leds {
+> +		compatible =3D "gpio-leds";
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&led_charging_pin>, <&led_full_pin>;
+> +
+> +		led-charging {
+> +			color =3D <LED_COLOR_ID_WHITE>;
+> +			function =3D LED_FUNCTION_CHARGING;
+> +			gpios =3D <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
+> +			default-state =3D "off";
+> +		};
+> +
+> +		led-full {
+> +			color =3D <LED_COLOR_ID_GREEN>;
+> +			function =3D LED_FUNCTION_CHARGING;
+> +			gpios =3D <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
+> +			default-state =3D "off";
+> +		};
+> +	};
+> +
+> +	/*
+> +	 * The 12 V jack: it powers the system and charges the battery on a
+> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
+> +	 * low.
+> +	 */
 
-This commit adds an rxtx_enable flag and only maps registers, requests
-interrupts, allocates dmactl fields, and reserves LPM buffers for the RXTX
-and VA LPAIFs when one of their DAIs is described in DT.
+in contrast, this provides additional information, keep it
 
-> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
-> index a68ca4d4d63c7..a49ffdbca0b9a 100644
-> --- a/sound/soc/qcom/lpass-cpu.c
-> +++ b/sound/soc/qcom/lpass-cpu.c
+> +	dc-in {
+> +		compatible =3D "gpio-charger";
+> +		charger-type =3D "mains";
+> +		gpios =3D <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&dc_det>;
+> +	};
+> +
+> +	/* The lid's hall sensor: low with the lid shut */
 
-[ ... ]
+again not providing additional information
 
-> @@ -1342,14 +1344,19 @@ int asoc_qcom_lpass_cpu_platform_probe(struct pla=
-tform_device *pdev)
->  	of_lpass_cpu_parse_dai_data(dev, drvdata);
-> =20
->  	if (drvdata->codec_dma_enable) {
-> -		drvdata->rxtx_lpaif =3D
-> +		if (drvdata->rxtx_enable) {
-> +			drvdata->rxtx_lpaif =3D
->  				devm_platform_ioremap_resource_byname(pdev, "lpass-rxtx-lpaif");
-> -		if (IS_ERR(drvdata->rxtx_lpaif))
-> -			return PTR_ERR(drvdata->rxtx_lpaif);
-> +			if (IS_ERR(drvdata->rxtx_lpaif))
-> +				return PTR_ERR(drvdata->rxtx_lpaif);
-> +		}
-> =20
-> -		drvdata->va_lpaif =3D devm_platform_ioremap_resource_byname(pdev, "lpa=
-ss-va-lpaif");
-> -		if (IS_ERR(drvdata->va_lpaif))
-> -			return PTR_ERR(drvdata->va_lpaif);
-> +		if (drvdata->va_enable) {
-> +			drvdata->va_lpaif =3D
-> +				devm_platform_ioremap_resource_byname(pdev, "lpass-va-lpaif");
-> +			if (IS_ERR(drvdata->va_lpaif))
-> +				return PTR_ERR(drvdata->va_lpaif);
-> +		}
+> +	gpio-keys {
+> +		compatible =3D "gpio-keys";
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&lid_switch>;
+> +
+> +		switch-lid {
+> +			label =3D "Lid";
+> +			gpios =3D <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
+> +			linux,input-type =3D <EV_SW>;
+> +			linux,code =3D <SW_LID>;
+> +			debounce-interval =3D <20>;
+> +			wakeup-source;
+> +			wakeup-event-action =3D <EV_ACT_DEASSERTED>;
+> +		};
+> +	};
+> +
+> +	hdmi0-con {
+> +		compatible =3D "hdmi-connector";
+> +		hdmi-pwr-supply =3D <&vcc5v0_hdmi0>;
+> +		type =3D "a";
+> +
+> +		port {
+> +			hdmi0_con_in: endpoint {
+> +				remote-endpoint =3D <&hdmi0_out_con>;
+> +			};
+> +		};
+> +	};
+> +
+> +	/* VBUS of the internal USB camera on USB host 0 */
 
-[Severity: Medium]
-Does asoc_qcom_lpass_cdc_dma_dai_ops need a .probe callback to reject
-unenabled RXTX, VA, and WSA DAIs?
+again not providing additional information - you get the idea,
+so I'll not comment on the rest :-)
 
-asoc_qcom_lpass_cpu_platform_probe() still registers every codec DMA DAI in
-variant->dai_driver, even when rxtx_enable or va_enable is unset and its
-regmap, dmactl fields, and LPM offset are left uninitialized.  Unlike MI2S
-with lpass_cpu_daiops_probe(), CDC DMA has no probe or open guard.
+Rest of the dts looks ok.
 
-If a machine driver references a codec DMA DAI omitted from the lpass DT
-child nodes, lpass_platform_prealloc_cdc_dma_buffer() runs memremap() at
-LPM offset 0 (aliasing another LPM user or physical address 0), and PCM
-open succeeds with NULL regmap and dmactl pointers.
 
-At this commit, lpass_cdc_dma_daiops_hw_params() fails with -EINVAL.  After
-commit "ASoC: qcom: lpass-platform: restore the codec DMA registers on
-resume", the hw_params error path calls lpass_platform_pcmops_hw_free() and
-hits a NULL pointer dereference on dmactl->enable.
+Heiko
 
-Adding a .probe callback to asoc_qcom_lpass_cdc_dma_dai_ops that checks
-rxtx_enable, va_enable, and wsa_enable would reject unenabled DAIs cleanly.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
-50-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org?part=3D7
