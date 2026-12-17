@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526351;
-	b=lFoWRdAuwEYnjQWa+Blye6IfbFrHtBBNiO9PqTadYlbBE7EJQNRR/zJBWe3uHNOZmlpE
-	 xvcngIlvkReGzckdQLaJoiGYUqNQZPTZ3lKV9seZ5qYwJfJ2NcfWdOdATkyMNa0oQ6TX8
-	 tEBUUcWKjv9ECtOkuvpm/uj1BP7Wsf1TuCP7bNPk8RryC+8xAhPAhs9a6X9jyGIBn+JOk
-	 3AzP+5dhCpB2ydQl36TxV0QNbDl/wmJFH/an1Fo95xvEOGollOCqgxxVx9H7ckkRdVfRA
-	 lKzt8uJaQ7Xl4yZg2U8TtMT4Gmu084mKFDCNKsk36qzHXv+ku+4KhY8dBhgbsbiFPuA==
+	t=1797526357;
+	b=l69ZaEDzP9spoq+OGJjFJrerbJVkB10ee64VyPHfN5ymQGcJ23OXYBwYZHXjKsZd5cmi
+	 IfgO32LS7YjuGDNkgpg2yM2ZQlDdw7HO8as8guqkpMHnCoJWzOffN32MaQG4pRH8C6sKa
+	 LBQHHjCcea2ytkBy8RJyCdc2+WXzo1zRdEhsxrkDWLWMeigCNelmIj0oiqYHypSvr3jf3
+	 mR4g5NEGV2i1DsSATyY4tMB75wyww6JC0WSIIBJgE/Za1iJImTPVjSsmwULlPSaB/RSy3
+	 y8CjzL+5UPLVW7eko2dOVHBFQR6rtl2MQ0/E1SYQ8dYPV/Nsg4HlQtv9p8U8GoMe+qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526351;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DASzMNy6sFm3kyWWGQhXcqpeGR/IP4UBDHuEzxDAKY4=;
-	b=WO52OuabWsRIYigX130rPl/V1dtlGFyuqihJIHZmJUlrvYJ4dm8YOEQA8+enbDgtDuPR
-	 cW7UYSNvnVhdF1Wwyg1v+xAi3Qyv2y5KCXaqOyASHg0K0WoYKxUX89mSx90Wmlk6VM0pu
-	 FRgvBl1ausUe+u0lUsJ8RPSMw2/Oq6+EfbN0Vfc67d3m9fOKG5ITlcGCQQ1vqdKucF4YA
-	 sdXlWSxRkkDN1XI/Zh4Gq1kx5b8+xUBcQo5+mhHbeW4+h/oXEUpQpfwV4gkfAc3SFif/1
-	 ihv7NIaNs4iny3NerntPQMWCGz4jFSrpu9vyJQ8ueA8fPGqC3yhgbG+AYc7hyuIi/2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526357;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
+	b=CAG+6fyRnsP+wf1RpXAxBIm3dsMbJ/FNL+rWn8/2R1zBhCLmmPLFWn9X78IXzywYfiI7
+	 gwjMpqkYVQ/YQN5acKGad2IoFP/za0H88jSj7S3Fbjf6Es2ZwQhLAX1xEZcGIkSWGIc4K
+	 dnGoDTF7afHYFfTwi+51UNRI088/81kiLi89PPX/rhx7mqfmic2/P7HgVpqygLPptD0oc
+	 aKZdjGCLkGmjNg8oWMPhPCpxi5ExN03MsergYGaR2ynGBlLrCYxwaG2z1ZmnfpNRZmbtx
+	 /jXFlsje72hwf6tj/cpiWOvdMAI8Pj1gKQwv6Q2qgpx3GrHgBU5af+M1NA/N9foAh6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqVhUjY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obTpj1JV;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C3E606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80646606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80646606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BqVhUjY8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D72E1F000D9;
-	Thu, 17 Dec 2026 16:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526351;
-	bh=DASzMNy6sFm3kyWWGQhXcqpeGR/IP4UBDHuEzxDAKY4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BqVhUjY8mw2UHIvl1Xopr3d/MdtvziIcaYJ64z+yJ9LuittH74WIKJXhN46DyRMNE
-	 iaP69VDyUOeS6kV4NaOL6i2xPk3NfT5i0Gy27497WsDS3eNtQF/QRKadLGfkyTrfNF
-	 mCKOJxWxBYRW7yxd2kvcm5L7hIz7UGJMKHyuvA98KTEFMQ2nx4aVd3f5SNzszWPWLh
-	 tcXhZCzeeh56wCSjIiRrSETwF9o2L619oYD3Um6tVMgS+GLTBg+QWq0P6c5EMVgZqz
-	 OqUPe4BBYjn8Om7+jSi/w++56HgGhK/CEoFuthYIyBg+KRKvpzqSOXb92BvOfuYq52
-	 mYfT57B21FY7w==
-Message-ID: <sashiko-outbox-275702@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/5] arm64: dts: qcom: shikra-cqs-evk: Enable sound
- card support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-shikra_audio_dts-v6-3-d316a60a2e4e@oss.qualcomm.com>
-References: <20261217-shikra_audio_dts-v6-0-d316a60a2e4e@oss.qualcomm.com>
- <20261217-shikra_audio_dts-v6-3-d316a60a2e4e@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obTpj1JV
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so11937eec.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:52:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797526356; x=1798131156; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
+        b=obTpj1JVsmKLSeOw7XaRXJz/elyYlASFXKjqe7ylQFigM+TSZy3VtAvj6sY04eqg3E
+         1Ap0zZtyk1fGTPS/YQ/k1KuAZ3k2gRwpx97/kslcJTqYAerlkSaQCKl2jHEWX8NpFBUE
+         e+AsLKpa9ztPGQzBLHBTQJ8ALuNp646tt2q25a0iME4jsrkp87hJGc5WhRdxDFYAEB3Q
+         Oy+0BJA3YZZY123iM991rL4ErjLfArUWTIGJuTVtpWaZ0E6bQ5gde8GLKUsUfhkFEgt4
+         dERD+mCY0BYC8NYh3Cfy1fkr50GWyOn330wziRViNLVCb07TBWPcg3tDw4y01lP03iIn
+         0W4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526356; x=1798131156;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PEgJlFWyecu6VRgOQXW0AQ+3hubcTKFQXn3JliSRXv8=;
+        b=F5Kx6hxUfPAn0ImEI/W1CDcyopgClwpfiK1XwL6mfcOVAN9ODZpNP1qxY3gjokMqZb
+         Fk0l6Ur0UMDMzyLBPpyEJmdOHWpRRZ6nRd5pPFYj32D4RW39qAKgnY6gWz8X0nnYOG9f
+         lwz1n71e4PGi83qIusCTjZSQVtkhnXrTMqsT8hH7JH0I+bSV/id0mUWnoswX0PunKD96
+         LprNWuAYLduNa7hlAYNMLrn6Cgebp8ub4h3FGoama9il3vrHoUKaWeZzUU+fAXRmhum9
+         UZZdcHi+PVkRWUiHvJEs76jYyTo1tQP/o0b0SqWSIc8l5xVanCKPZ24XbESuPIDMCKrS
+         xTfg==
+X-Forwarded-Encrypted: i=1; AL+hErFrULz2mlW9xY4E2QjcESSGgy3FoN2ETZMWO4SGG2hjWOV7f2XdHQ4uFVzKQ3M4Uju2IkJxE1Ajb++F@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxejTwMq2ih3bdGirRbRK3Rh91v2Lv44FjK7I5PWrS5fV8m7KD
+	xS4phhD4AjSbDNYb79xGp0TVHO+BdAKrr6/adjoLUmWLjIdWj1W8FkRe
+X-Gm-Gg: AZFdTZdHaaBmuqANtd9JARM5ABqjYRk9U5RGXcy1g8h8SCRDYthlydqo/Dou1BKQoVP
+	XGN/nSaPf8n2I13dMVxdbJ0mCSXFKCam0fph4XELKtJAv/Oa8GbLViTWIbNbOEk/oYZc2cuq+z/
+	Iek+BM6+lrPavzJ4zFtW8SGzwCwmeExGSROe4KpOGtU2PCDVk/bfAsOxjeaYssNUdVdVrJjGHth
+	QAXMq/EuyLiKs0Jm7pA+7tZzQCXy+qhMcREond2suggBqJi+EJMPJEZyI1UM9IJ51zgAcyQFMtq
+	0TyZMaQX15TOaPWn1wGcJP3NQWJwI8kyN8ZP4w8usYa1exUbWxyHuzbitfpmclf0qNdL6LEJkQg
+	5bixR9JV+lvP9hZFp9jNzbKC4m7LPSjeGGhjPvKHH7RKdKMQdg+yO9TiAP8HpHCg6MmeKeisgh8
+	vHWmt+PHGqXbzmCj/TiKQZCB8iy8jmB4H+NCygfbFDsueOqLXEwt7FQTEF2Qj4Zrgc9VWQfHS/A
+	ls6MpVaw0UhLhCw2nwKhsRZG2IAPIr0S+qJAyjxKlkT8Z6PCvOKBxivMLN0uVRqycEigGeofCnc
+	cQvzSpYU9o23vU3CXxx70HE6bZciCGD7IOoHBfC18GnYpbBQEaat47aYOOT0WfM5A+esoXY1xuH
+	75yM7ePXgiwznA+RNyEux
+X-Received: by 2002:a05:7300:7b92:b0:382:8358:9e03 with SMTP id 5a478bee46e88-38a725d9be0mr3159413eec.17.1797526356499;
+        Thu, 17 Dec 2026 08:52:36 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm22408543eec.10.2026.12.17.08.52.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:52:35 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
+	linux-bluetooth@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Weihong Guan <weihong.guan@gmail.com>
+Subject: [PATCH v2] dt-bindings: bluetooth: brcm: Add BCM43752
+Date: Thu, 17 Dec 2026 16:51:57 +0000
+Message-ID: <20261217165157.2284544-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +105,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:52:30 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: shikra-cqs-evk: duplicate vamacro 0 on VA
-  capture links
---
+Document the Bluetooth part of the BCM43752, as found in the AP6275S
+module. It needs no driver data of its own, so allow it with
+brcm,bcm4329-bt as the fallback, like infineon,cyw43439-bt.
 
-commit 3329f10517978b207c9c742d65b16dd0d05eff0a
-Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+This takes over an earlier posting that added the compatible to the
+driver and the binding: the review asked for a binding that permits a
+fallback instead, which makes the driver change unnecessary.
 
-arm64: dts: qcom: shikra-cqs-evk: Enable sound card support
+Link: https://lore.kernel.org/all/20260628095500.29810-2-hugo@whynothugo.nl/
+Link: https://lore.kernel.org/all/20260629-cope-hazing-0523f9387b0b@spud/
+Cc: Hugo Osvaldo Barrera <hugo@whynothugo.nl>
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+---
+Changes in v2:
+- sent on its own, out of the YourLand CodeBook series (Heiko: some
+  trees apply a series whole or not at all)
+- subject prefix as the file's latest commit; no change to the patch
+- Link to v1: https://lore.kernel.org/r/20261216135757.2179563-4-weihong.guan@gmail.com
 
-This commit enables audio support on the shikra-cqs-evk board by adding the
-sound card node, PM4125 headset codec, WSA8855 speaker amplifier, LPASS
-macro and SoundWire nodes, and the required pinctrl and regulator entries.
+Sashiko noted on v1 that with brcm,bcm4329-bt as the fallback, the
+allOf rule on reset-gpios doesn't reach this compatible; the same holds
+for the existing infineon,cyw43439-bt. Tightening that is a separate
+change.
 
-> diff --git a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts b/arch/arm64/boo=
-t/dts/qcom/shikra-cqs-evk.dts
-> index 2ded25c4304e6..0d43901155ebd 100644
-> --- a/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
-> +++ b/arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts
-> @@ -23,6 +23,139 @@ aliases {
+The patch was written with the help of an AI coding assistant (Claude);
+I reviewed it, ran dt_binding_check on it, and the board runs
+Bluetooth with this compatible (on the fallback's driver data).
 
-[ ... ]
+ .../devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml        | 1 +
+ 1 file changed, 1 insertion(+)
 
-> +		headset-capture-dai-link {
-> +			link-name =3D "Headphones capture";
-> +
-> +			codec {
-> +				sound-dai =3D <&pmic4125_codec 1>,
-> +					<&swr1 0>,
-> +					<&vamacro 0>;
-> +			};
-> +
-> +			cpu {
-> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_1>;
-> +			};
-> +
-> +			platform {
-> +				sound-dai =3D <&q6apm>;
-> +			};
-> +		};
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
+index 5c44d84591..82890f5fc7 100644
+--- a/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
++++ b/Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml
+@@ -17,6 +17,7 @@ properties:
+     oneOf:
+       - items:
+           - enum:
++              - brcm,bcm43752-bt
+               - infineon,cyw43439-bt
+           - const: brcm,bcm4329-bt
+       - enum:
 
-[ ... ]
+base-commit: e3671e6b14eca4a112a8f4ea8bc6e43b31f5131a
+-- 
+2.47.3
 
-> +		va-dmic-dai-link {
-> +			link-name =3D "VA DMIC Capture";
-> +
-> +			codec {
-> +				sound-dai =3D <&vamacro 0>;
-> +			};
-> +
-> +			cpu {
-> +				sound-dai =3D <&q6apmbedai VA_CODEC_DMA_TX_0>;
-> +			};
-> +
-> +			platform {
-> +				sound-dai =3D <&q6apm>;
-> +			};
-> +		};
-
-[Severity: Medium]
-Should headset-capture-dai-link bind to <&vamacro 1> (VA_MACRO_AIF2_CAP)
-instead of <&vamacro 0>?
-
-Both headset-capture-dai-link and va-dmic-dai-link currently reference
-<&vamacro 0>, which wires both VA_CODEC_DMA_TX_1 and VA_CODEC_DMA_TX_0 to
-the same VA_AIF1 Capture widget, VA_AIF1_CAP Mixer, and active_ch_mask[0]
-in sound/soc/codecs/lpass-va-macro.c.
-
-DMIC and headset AMIC decimators then cannot be routed independently.  When
-both paths capture concurrently, va_macro_hw_params() overwrites sample-rate
-registers across both links, and stopping one stream skips
-va_macro_digital_mute() while clearing the shared widget's active state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-shikra_aud=
-io_dts-v6-0-d316a60a2e4e@oss.qualcomm.com?part=3D3
