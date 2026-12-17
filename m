@@ -1,124 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495884;
-	b=CfrCDL6wNVOMGoNTrDJZN30Xdjpg6USyMllb+OxcurVFD7Po5FtmBatLfl6/9j/nLRgF
-	 ltgiRk3FAUepQGO7SEZcuX/XKs6NmGTzFR5taG3Qi9AaUEIc693MkVHABY/1UhZ1nSfog
-	 e0MReomYBN0LNRO1RJvpJ6k1gAsK5E+Dyb5xN8tMXNJ/yiNEN38ZLeS19kuM1Pjf5SyIa
-	 dxKYM8k4fzlTSyjAiOJPNZNM8yDtuSrCvbJrXlKTLMBYOnXGKAPwh0w/LZWHTGHCaay3O
-	 jrYVwQty9rMkoGwrDZQG0y9iT1n26osYFB67gjoUDiCn2ZH6Y62fzgrIYyFlTdTy8Vw==
+	t=1797496003;
+	b=eKA5yMASjYi4iuGf+dzEZq+1+/bQsxJ0M65s7TJo1UnRbLCMM0Mndpmy6lkurEnGafrD
+	 tqft1Tft4FCle9WhlqLGKMvoDNeNhj0pI6A32q7t6QfeSg78fy2xKVRTLL3W3o51rnzLE
+	 0irF63UsE1HQRMJ9k5bDcDI+Nb5HV1VwoflAmEJR5ukMEvpTT6fhwn2dLyYagNXckp+BR
+	 EzIfG4J3s36r1F1U3wkOeRHBxsN41M8kGJzahlmFWSGJ4Ec3MNj5KCGWYDVyxYXM0xutN
+	 lzM/e14HDMrAJ71AU19NnA4OuTfUeuCnMt6G5N7HNVfVI9+Z8QjjpxF693jzN3Wyrbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496003;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PdluBXDTitx69YQlTuI0JgdcIkWJYVm1RSbcB9xoSK4=;
-	b=vpCiXt+xoBOiQKzyU7qtjoGDOSksY7C/3RPtz+8PTLXqUpCoYF3qpr5ohzukD82O2ToI
-	 56GWaSgekUvQvFCAG6xT+rWKanYyoysQ18dvxPpGw6gCajhvWWqnxr27yugxU1MYLxh7K
-	 KAruOMl5zqlF8eXBZyjtWh401k0GQTLxKdC6IPYVHROSqbhvAPtOn0XoNdhqKmH8nGOao
-	 6QiATsSUktQj+0b78+ZqIRr88PMgbkgDPBMvAZHHO+yGdVxNFZMF3EN6Fv+JsA8hhMa7s
-	 vlycG4XjM+Y81lPtCYRgqDYJJWH+iZywJOT67at2yA89DOgcJ1mUCZfGQisCwL72tLQ==
+	bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
+	b=YzIMRPO9Oz7rpcTd6ORLNfri1kMpVWzCrf84uVtcW6yaAlJtIOXLlHT5h4QJqpmphviP
+	 2mhKSMF5fmjbvGrEWhrGNnh6pge5dyoC5ZN7FufiY9gIYD+s2EvVfZQIkhW9xNi90iqmI
+	 Im836MAhToCyUeBcVXuVjs6aktnw/8JpSRYztNi4f9L9otzEvCdKzixQLVVuYkf8gRkjt
+	 Q1b5LePTqYWRp5a9mrLNyWzn2XdNSshVHOlckutxP0u6i4hJAOlxX1HluUTA85tdgsNJ0
+	 STjk6Iv4lpQb5MPJrQRURxJOI2HcPP/p+Y49ky6UeKQ1B7RnmRMxFx8wRPGkRBDfpoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EdTrSyJN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rj5X+Wju;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A17RbW7C;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D279C606A32E
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:24:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D279C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89C1606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C89C1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EdTrSyJN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rj5X+Wju
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bcSU2773748
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:24:43 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A17RbW7C
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7cTtD508762
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=PdluBXDTitx69YQlTuI0Jgdc
-	IkWJYVm1RSbcB9xoSK4=; b=EdTrSyJNfYVejix9LUt28vh3I6kbb+tojRScOKkb
-	3TduIN2jcQ68vKiuNFQsM5xfhr+qy5SYbxdt/3xqP93q55s5q5h/InIwMTBiCjMH
-	HD+xjegJveA+1aYG5y+S094WYQElrnJL/d7W8mIzq3yuP1RfaLB9GO2qdADBLnbF
-	cwosvSoLpCiDFwCUDSE+qaHQNotONOY60DNhGPVap23aFImtvw5dPet6fWSwidAj
-	7SuECCGzEgJ6NOImyzZ2NVTI+6QT/4uuiGStWsKKEAQq9TdX2JlLO+hH5OJYAHNG
-	gUkc50YaI7ISuyZnWoNWc+C31dBdKfrtGoPoFouiSApEiA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0yg9b0-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=; b=Ye4UrA3SxiGiAlfT
+	vECJbij6JeMTtqTv7WO8TNfWducmR/jnQ5fCFbs0itANRQ80DK9N1rxiqCfVHIoU
+	8YvLA0L0ApRxTroebRYz+tUfGRKXQ8iNiOs1YZY4U0G3IR1jLujp5s93ZV3SD5rt
+	Y9yeRYbgZP8e7R2QR9aOhPMDrs9S04o4Cc4fHuH+AZIJmEghHIAczVlkEtJcF2h4
+	Aee37hSAMaWuM5xg+fv8vd+DOKObvFxKbK3rmgwvW9fhsysPgs9XmbN9QGC7ATKX
+	K2iMxFjRNOZAhatAuf5fo5v9kRzDs71dy3E04rhxUFPiKV2Sbwx2MQ1h8gN2Cg8s
+	2y8zBA==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn2ppa-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:24:43 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-934963b2bc0so111736085a.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:24:42 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:26:41 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cddf142187aso456550a12.2
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:26:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797495882; x=1798100682; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PdluBXDTitx69YQlTuI0JgdcIkWJYVm1RSbcB9xoSK4=;
-        b=Rj5X+Wjur1NcN8iQtTMfEFNaIZ2YYMeE9HuoQQvl50aH33CUf+8AFIeMSa0th89bmy
-         /6PF9e5uGwZ81iIB5diIt4elyZKmsRMtpgZXTyIF/YBMrFnAX6PcXbDfn30Tc3zVY/a4
-         nwDRO8UEI9Yjb3kCGP40g93GSg79S6i/ePUvkpPqwZITTKnV+nMbhDmh5Z/Jo3D95Se2
-         8TjXoOzdqfmzNg/yQJvLOaDVM9ES9rZLeiXnajrBglrDHSWvfDRudGT+MKimHb1iSIZT
-         4+kjeh0+55PGxey25NEkdtXvpcGk76mJY64w1a6r+LXgETBNF72y8YrwgZ4oP1Kuqn03
-         TQSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495882; x=1798100682;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797496001; x=1798100801; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PdluBXDTitx69YQlTuI0JgdcIkWJYVm1RSbcB9xoSK4=;
-        b=nlIVME/jl7jXA1dsNcTE9RTTtleDsZHKM1EMzpW9jO15vq6OhOPVXb/9pc0AsKYyKO
-         cvXtHzr2dVUWi3AKXzqGNBmeu7qdu+1UnF4FhGZ42orE0jWeHn8WU0fUczhdfzo01KS9
-         74mIaiDJFQZ9QmqQAYH6g+YRbYXNZJkQ8puqpcEpx0HDg3SuFQwda7lkcXt15UYA6CBI
-         qqhr4bQ9S3pvNiGn2fDuHkuvP38PBoWmcoLt2I+CiMSNe/v2KJsfZ9UxPRZPcBRsXsc/
-         kV1f8hQ1DE5owuQED2r3PpkUlnrxn6MfYApBOyBvABG4C4f6UFJLSHi19Ls49C1MaGvp
-         Zalw==
-X-Forwarded-Encrypted: i=1; AL+hErHpEl975Mfpf7p0yf2MHtTpxjJWWXrluDocBR2WlKMuNvR+cp+qBoLzBLDELnGrNm3PmH2XSPYwdgy8@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpaIReUSjWxymW3cc/y24uFc4Oun4e16AyNyNbiF42rBiLIajt
-	y2jWNoGl7A3hprnnDzqCvJF5AiqMwAyo2QK2mRI9CKl4nMUG9T9Mpp+ntDmdaFENkO3qi/R3/za
-	mmrgAoqAzvoVCNXWXPlNcWsO6xr4pJmioPhgHj3wr8PwGqR7b4YNtms/W7ebofqf3
-X-Gm-Gg: AZFdTZfbSKs6tt210YoSwYUoUrCvHmI1ccfMDD5+srDC/1XXqb1R7kZ1unAwr2dA4uM
-	xCI8cjdEsmcqkZ75aRIHudN0lj8v4SjrMxRIvZ1ZP+RlUD5ucpWDRpCBYJ83kDUl3ulk0w2syoA
-	9a2opITXGjag7CDNKVvCB8a60hTghIsFHlHbE23i8VyM44JIXXpvhrJMVNcuMXhTL2+7aHleSIf
-	Hgqw4DIO07Q0IqwCsT+Hx+juyHkubCOIRPOosow558oJSe+rg/zLJ8z4V/1HeXJy8hofpmPLGuh
-	C2sUJ2Fww6vM0WZ5W+QTwxzla/KGvka82L+Xr/cziybTLEIcLQ8voNkyir39IyhB+Ak/9Ft89uE
-	WdJ5KIq84TgBxCfwsaeNa+NtTCYvsTbaFwJEpxEK6zgOO+x+ZUCdgD/Q4lHvh3uJA3NYWljOcNo
-	c=
-X-Received: by 2002:a05:620a:f02:b0:93f:5ab9:fda7 with SMTP id af79cd13be357-94f126c797bmr165789985a.42.1797495881832;
-        Thu, 17 Dec 2026 00:24:41 -0800 (PST)
-X-Received: by 2002:a05:620a:f02:b0:93f:5ab9:fda7 with SMTP id af79cd13be357-94f126c797bmr165785585a.42.1797495881118;
-        Thu, 17 Dec 2026 00:24:41 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c7cesm10962561f8f.24.2026.12.17.00.24.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:24:40 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:24:39 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Alex Elder <elder@riscstar.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-        kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, hkallweit1@gmail.com,
-        linux@armlinux.org.uk, Daniel Thompson <daniel@riscstar.com>,
-        ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
-        mohd.anwar@oss.qualcomm.com, devicetree@vger.kernel.org,
-        netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
- management
-Message-ID: <ayOcR8qO5-814Y_r@lore-desk>
-References: <20261217001248.2558159-1-elder@riscstar.com>
- <20261217001248.2558159-3-elder@riscstar.com>
+        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
+        b=A17RbW7CGRqnziiBUnkniaTNfIt8CZD7+P40oJ6nS8l6OlyMIyS/f3mHK7Z5H7L9SS
+         m9+K8vj6AeDvdrW4EMXvUZiwqkzsu1z4dR51NmREYMPLcpHceT5ruEAIxRk9/qNwu/Uu
+         qPts3WM+D1Gi/q79hu68s9dNYjpkcEpSdRc03Etod+xXDVLxEXrHvJC6D/ZesL94MqKy
+         hI+xqVyHiHkQmKQTDOeyzFWXrFGhfNMfzWZomdF7NAZKgCSBuwsRSKKRFIMmgGcnAjOc
+         UbM97yewGuZUMZ+cyn3vjIapnQrHXlY+cQqrLzjjMzCCQwFmWd5SRPsodsooAfDfYBuL
+         ieiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496001; x=1798100801;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
+        b=NO7AHULgDEsaiV6CKWCKR6D2AJXckhCSysjFbDQW2bbxwA/SjnB1GzzL2nrzn5YIhX
+         bQf93dFgV5fKFxQjKMQNgRLUhCbwQ8W2zPW+BuQkgQQbA1ahhGwZSkcP/zrEFDn1Ry26
+         9sVpH1HmuU0HqQLsutPZHpvwMADjlNkWZE8TtXSUrPIjvZFy8N+XOXNddJfgtDptQrqN
+         QY+qOqkCA19B/n8YfUXRsrc/07IdijMvMkorFI7TA1yhI6VPGXexuBoyqVYrvssRRAf8
+         gbJq8B3A7xHWcMGSKyZk0v6ivH2a1Gwnn0WfDaT2TZSoDWpNo3lCuQneHrzFOr2RoR4z
+         eRoQ==
+X-Forwarded-Encrypted: i=1; AL+hErETztuVVXakNjXS3D8HGA9qUf2MFk3WZe3hhRojyfgiP8mBuqFzhxNdUGdaH03mhnoF6vnJkCCd6lO4@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2RwbJFS2FcjbwJy3iLQlAAbgC/mYCxBlb3mgIsjcM8f/y57zq
+	1WMVlzEmCowoNo1GO41YYwNbcrNy2cwzGeauPXvAZXyJUzf6ve8vT3w9vzW/CD2KEgxkZQgH7El
+	GpKZE19tnCKtunF3TTqwftHfxkxhaEdI0RSqhl4916XueK9lbxSdIwZB4japTDRlt
+X-Gm-Gg: AZFdTZdfe9W+3fY8x9Q2bGkRmuBUkyCqBKx7UBbBQY0+7WGsAUhMswt0FClWLVYaoFM
+	0a4oSR7oW7gexrrg6BaT0JhAA1rqvk2NFHWpDsx5CDuc3bw/Pi1fAj+sZLZwuojL6+CSS6ADRl1
+	QCJZgxBvhVVPqT/CeF1ZgmCm3hQ69EExkoOXAZBZuLdpLq/vyQEIKVAZxahOFl4eAnUsEznK2XQ
+	qowuB+GtMWSftgfqXya6ju7Sh50iyA+mlYZXQ60bL7o+HSb/L+FuKO0EZgRvdNfTt9XK4H6gRpm
+	8nW6t4xKcQzcNyPXglcLuLABTqouvW2opcZqM5w8cW3lPVqCVwLGQvW7+UvxNZ96IxlAvYMcKTz
+	DPFsIGbLcdI+YSV4MpgUEkFOsxV6W76Jtmwc8lCe/S/87/dgaggHFARvqQ2NZy2Uzj6ci9FV8SV
+	g2e4rJBMjNfH5L6err1Vp/nd1SJrF1yaRWL2j/ZPh5AMImR+sjtNjC0g==
+X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483645ad.59.1797496001213;
+        Thu, 17 Dec 2026 00:26:41 -0800 (PST)
+X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483445ad.59.1797496000697;
+        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
+Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e389csm70267365ad.6.2026.12.17.00.26.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
+Message-ID: <6935beb0-6004-4e41-9946-8896a21db61b@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 09:26:35 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,139 +116,139 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="IspHDxWifUO842Le"
-Content-Disposition: inline
-In-Reply-To: <20261217001248.2558159-3-elder@riscstar.com>
-X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b239c4b cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 7/8] arm64: dts: qcom: eliza: Add HDMI display with
+ HDMI PHY
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-7-844fad3d958d@oss.qualcomm.com>
+ <sashiko-outbox-253366@kernel.org>
+Content-Language: en-US
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-253366@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: x6wpWjbaecJ-hguJPDGKh1L49TUWuPXZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfXwNOI1JDzu6J8
+ 7GTLNiNYZXsi8RzCE84Z5IQCmV81wzoSEY27Hrvc8URq/Qg9KCoLRVdTeH+eM4TfAahDOQrB32A
+ dg35Y3Mk8kCi5NrR/lF2G25S5W6hsLB6yaHqBlhm9xFysCU+gKU+5RXeMfmtEf6/RQPP8nBlzgv
+ nMZCrcPxx42bekObKyV9LMtVV+o4bg+4al8ArOVn6x/MNoG/sQTTt1KmoU7TaQ0ZABZFSRRGre6
+ L23Tnln4xoHKXq5YiKqyhmlDI3vuZ7r5as8QCNGsyLn3nygv59K7nm07EfRE7KFrH3Emdxw5kcY
+ cGNg1HoouXhhjyadwJjOwIe3Yfx25se1o6k+t/sT/v4nQGk4hG3e3B9PnQtKhXzQCVfCKJexada
+ Vue2kC2Nl+0yOiwya9KXk0cDc9+eTfCE7LrVXb1VL0bv1T+d74iC7OIdb6dW8Dzu8iJ1UQQDTRW
+ Kba750b0kG33z7nx4MQ==
+X-Proofpoint-GUID: x6wpWjbaecJ-hguJPDGKh1L49TUWuPXZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX5Je6Or7XnGpq
+ gIALgQWv6WQV/Fu1Cd6ZhLIvsiSf4FolWDLnT67dsZAri+LZw/U4QIl7heHzCocPPCwLjnhMokX
+ SaXS8eZVSAwxtvXnubTeDG/7j67F8EM=
+X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b239cc1 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=ee_2aqc6AAAA:8
- a=P-IC7800AAAA:8 a=EUspDBNiAAAA:8 a=wZnfNr3Lboi4g5QMqMAA:9 a=CjuIK1q_8ugA:10
- a=cDelEVnsuZ4R-Awk3sYA:9 a=PEH46H7Ffwr30OY-TuGO:22 a=VOpmJXOdbJOWo2YY3GeN:22
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX7gG3/QmspfpY
- 3T8jxJeJoDrN6cy/DP6pYj/At0icfc5RjTJ+ZMudi7oA898fljMLtxHzvH+C5uPUKSxWbBwhi3I
- WJxSmywruzJ3Y3mbjoqmnz8AI6D+FJM=
-X-Proofpoint-ORIG-GUID: JNwII5INzEYdtLDVIksiDHugPXx--RM7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX2TNZGt30DG8h
- xqTTngDQegCxKS0jqIoNN8W1plGOJY8MFpTvAwGro8BpsMh9TBs1X9aXf4tUt47kKjH0xiIWIrN
- QmROtYu5mkWHgAP1QWFs2O90j4BXSBfL+luRDtZgVIJafsz4AIRXAxLjsnDGbG7lm3IuTvH6mIY
- qjHoFUoDY7SwL6NbRPGxdo586sQ8NqZFYyAZskqaF8qZNywRmA5kvgHeEST/GNesR8k/DhLooiS
- YzHUgeA6Mukw67PrV/dygHARrLL0Ba476zb9/G9RB/9vTlouhv2XlLdDOKGwBJPlwrsX9XGqnQh
- vNJW0CRSqrRRfDL78igmjQl1t2xjiAOzDuYJeZZKJsaRBic4xErV5KkT8iFhdGqvxUdDXeeo54G
- QZxTo53eCXlGfRGBT9/ZsEqwYcLm9+6HDOoyJW1EGurg9PxsV8tF2jENyus0jyiQA61YOs5v2/l
- Z4NrXTriHaRvG2s2GZA==
-X-Proofpoint-GUID: JNwII5INzEYdtLDVIksiDHugPXx--RM7
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=wUVXLBlNjAIUu31doAsA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170033
 
---IspHDxWifUO842Le
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 07/12/2026 06:32, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] arm64: dts: qcom: eliza: mdss_hdmi_opp_table caps HDMI modes
+>   at 300 MHz
+> - [Low] arm64: dts: qcom: eliza: misnamed dpu_intf4_out label for
+>   INTF_11 HDMI
+> --
+> 
+> commit 2018c36248afd5c5402a7884f9c72af46e52ccb1
+> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> arm64: dts: qcom: eliza: Add HDMI display with HDMI PHY
+> 
+> This commit adds the HDMI controller and HDMI PHY device nodes to
+> eliza.dtsi, connects the DPU output endpoint to the HDMI input, and
+> wires the HDMI PHY clock to dispcc.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/eliza.dtsi b/arch/arm64/boot/dts/qcom/eliza.dtsi
+>> index 4a125ef386c02..289212c01c017 100644
+>> --- a/arch/arm64/boot/dts/qcom/eliza.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/eliza.dtsi
+>> @@ -3051,7 +3051,14 @@ dpu_intf0_out: endpoint {
+>>  							remote-endpoint = <&mdss_dp0_in>;
+>>  						};
+>>  					};
+>> -					/* TODO: HDMI */
+>> +
+>> +					port@3 {
+>> +						reg = <3>;
+>> +
+>> +						dpu_intf4_out: endpoint {
+>> +							remote-endpoint = <&mdss_hdmi_in>;
+>> +						};
+>> +					};
+> 
+> [Severity: Low]
+> Should this label be dpu_intf11_out instead of dpu_intf4_out?
+> 
+> In drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h, eliza_intf[]
 
-> From: Daniel Thompson <daniel@riscstar.com>
->=20
-> QCA8081 appears in embedded board designs paired with GPIO controlled
-> regulators for its power rails. Add logic to allow these regulators to
-> be turned on during a probe.
->=20
-> In order to avoid the complexity of tracking state for suspend with and
-> without WoL we take a tremendously simple "always-on" approach to
-> regulator management, essentially relying on BMCR_PDOWN to conserve
-> power when the phy device exists.
->=20
-> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> Co-developed-by: Alex Elder <elder@riscstar.com>
-> Signed-off-by: Alex Elder <elder@riscstar.com>
+ack
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> has no INTF_4 and maps INTF_HDMI to INTF_11, while the sibling mdss_mdp
+> output endpoints (dpu_intf1_out, dpu_intf2_out, dpu_intf0_out) follow
+> the hardware INTF_<N> numbering.
+> 
+> This does not affect runtime binding, since the driver matches by
+> phandle and INTF_HDMI, but it misidentifies the hardware interface
+> block.
+> 
+> [ ... ]
+> 
+>> +				mdss_hdmi_opp_table: opp-table {
+>> +					compatible = "operating-points-v2";
+>> +
+>> +					opp-150000000 {
+>> +						opp-hz = /bits/ 64 <150000000>;
+>> +						required-opps = <&rpmhpd_opp_low_svs_d1>;
+>> +					};
+>> +
+>> +					opp-300000000 {
+>> +						opp-hz = /bits/ 64 <300000000>;
+>> +						required-opps = <&rpmhpd_opp_svs>;
+>> +					};
+>> +				};
+> 
+> [Severity: Medium]
+> Does capping mdss_hdmi_opp_table at 300 MHz block all HDMI modes above
+> 300 MHz, including 4K@60Hz at 594 MHz?
 
-> ---
-> v6: - Added Maxime's Reviewed-by tag
->=20
->  drivers/net/phy/qcom/qca808x.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
->=20
-> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808=
-x.c
-> index 59084c03e7a95..ec05b77b99542 100644
-> --- a/drivers/net/phy/qcom/qca808x.c
-> +++ b/drivers/net/phy/qcom/qca808x.c
-> @@ -1,6 +1,7 @@
->  // SPDX-License-Identifier: GPL-2.0+
-> =20
->  #include <linux/phy.h>
-> +#include <linux/regulator/consumer.h>
->  #include <linux/module.h>
-> =20
->  #include "qcom.h"
-> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct=
- phy_device *phydev)
->  		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
->  }
-> =20
-> +static int qca808x_power_on(struct phy_device *phydev)
-> +{
-> +	static const char * const regulator_names[] =3D {
-> +		"avdd18", "vdd", "vdd18", "vdd125"
-> +	};
-> +	struct device *dev =3D &phydev->mdio.dev;
-> +	u32 count =3D 0;
-> +	int ret;
-> +
-> +	for (u32 i =3D 0; i < ARRAY_SIZE(regulator_names); i++) {
-> +		ret =3D devm_regulator_get_enable_optional(dev, regulator_names[i]);
-> +		if (!ret)
-> +			count++;
-> +		else if (ret !=3D -ENODEV)
-> +			return ret;
-> +	}
-> +
-> +	if (count)
-> +		fsleep(phydev->mdio.reset_assert_delay);
-> +
-> +	return 0;
-> +}
-> +
->  static int qca808x_probe(struct phy_device *phydev)
->  {
->  	struct device *dev =3D &phydev->mdio.dev;
->  	struct qca808x_priv *priv;
-> +	int ret;
-> =20
->  	priv =3D devm_kzalloc_obj(dev, *priv);
->  	if (!priv)
->  		return -ENOMEM;
-> =20
-> +	ret =3D qca808x_power_on(phydev);
-> +	if (ret)
-> +		return ret;
-> +
->  	priv->led_polarity_mode =3D QCA808X_PHY_LED_UNSET;
-> =20
->  	phydev->priv =3D priv;
-> --=20
-> 2.53.0
->=20
+No, OPP does not block higher frequencies, but indeed we need NOM OPP
+level for 600 MHz.
 
---IspHDxWifUO842Le
-Content-Type: application/pgp-signature; name=signature.asc
+> 
+> msm_hdmi_dev_probe() binds this OPP table to the extp clock
+> (DISP_CC_MDSS_HDMI_PCLK_CLK).  msm_hdmi_bridge_tmds_char_rate_valid()
+> validates the full TMDS rate up to 600 MHz with
+> dev_pm_opp_find_freq_ceil() and returns MODE_CLOCK_RANGE on -ERANGE.
+> 
+> msm_hdmi_clk_prepare() also passes the full pixclock to
+> dev_pm_opp_set_rate() while dividing phy_iface by 2.  In
+> drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c, HDMI_PLL_MAX_FREQ is 600 MHz
+> and mpll_lut[] goes up to 594 MHz, making those modes unreachable.
+> 
+> Since 150 MHz and 300 MHz match the divided phy_iface rates
+> (pixclock / 2), should this table list the full extp rates up to
+> 600 MHz instead?
+> 
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayOcRwAKCRA6cBh0uS2t
-rMHXAP4lGWsb4MF98qohAqgAw1ZE85AzJtOuXS0GYh2ybmiiwQEAtRS7PdlC8g8S
-WhffxOwPB8dBr8yokHp5EvO39EYHzQk=
-=lgNG
------END PGP SIGNATURE-----
-
---IspHDxWifUO842Le--
+Best regards,
+Krzysztof
