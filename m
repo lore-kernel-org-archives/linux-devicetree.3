@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489812;
-	b=pe11hm0HpmFPwrGyPlg+tPVWVjDO0bA+EbBtuDZKg/9pZag0xYWC12Zns2OliqBjfdnd
-	 os266ZxX984RDW8WisKbemqkI6L9r9M8I4Rbv15+rJtpmW9JQdjY1eQbqISpTH1tqFjVd
-	 113K5LVHfa6ifhiCG2Wkij5Qm3+7KDBElg14XbcoazV8cmH9idSZA4KA2372Zwd+d2CIi
-	 KyB/92uxN/OB8cDsChfZLU+pDYa4eIY5S4f3jcPCe7ivdaTcqoOG4p7ejT1kzxWLE4SaJ
-	 saX943jdN/pS/SX7U+z1GSSrD4bGg7m+4Em+eDVpVaPk04Cnpkuvj3uFq0XB95O63pg==
+	t=1797489891;
+	b=frh2qJAdBhie1QY4x/7WRvbSxB5uphI0RbRcR8mOwqamF3jQPYrtjCRbNZfik1MVdfYJ
+	 8ZW7dh0xm4XajzC6JbBJBDCOSX7f/WG41o9sAsFQ9RMLXrKb4bpRLx4Aper4x4UUIKTBy
+	 3xpj3udbFj1ra08wsIg8JNX2IuSJt+Dr81Dt3u4WqKJdulhLXFVnDBZAy07RzD0T23FLa
+	 p+IH/v3FGCsnmHZ0MqrcMHl3Zi8GM++gLB+jNiY3vvEi5eo+HuL2osabSWv9T/Tyjmv0U
+	 5bzGFRhAz6j45wBNZ7hnzqhogiX2rNOOz0be8XEk4xHVZM1C2JrjjlcG7mk93dy2q2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489891;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=zC8pc6++Qt05EzzPDJCTEKwOZmP5DyWaIuZ6Up8Hgx8=;
-	b=zvVgoo2CacwHfgMm6ifNydWvdouc4kkDKt0LfgyqluafDDSM9erd8Oo/L0Ttdbq69YHv
-	 CLqlZr9RZri3pEU7K/m2O/8r/u0aoDXbRaE8N5GeDYEzv2TBNg3OGUrY0Kv/n8n/Clf6p
-	 YF8VIxDARIZpMxGu3mOPNz9ALoGXe+26REEUVMwnk9W9xthgn0HGjcZx/aBDHqhZ96AEC
-	 50YI4we1rzV6G7ws+gfMhOXwwa6trDpP2x1MCQPrDTrmbCz8RZkwbLkcVTThrfCj/00g9
-	 6RTm+gskiCBCwZE9LV00oCmH32mjWRB5Y0VWR0a4xpd/8O/0lstJvI/F+w1dNUv4pMg==
+	bh=kKiOMfCyfzeG6d0W/S0LD1vLG2cXIAWOHbofRgTLil0=;
+	b=Tb/ITL8VM59oUW2EAkG8j3vv9TzCv8XsegOttmGHN9jYqd3vr+18bZPqxnCcKA9Qdxzh
+	 TrA2EnRV7rxrnN9BZVKiXsiwG56jv6ND0Pm9W1KdTOgqi+2hVBMWFsq9a1VMJY0sj1eUd
+	 +r+4uG9j22X8tJf5pIh4Y8CysRMcdWZfCzVOGV3nbhvjdPW+7iViwN7vHJJaySarbbZAe
+	 dlLw4DBOiXaYAd9V7GwynQQhVepK6yAf79Xt724kgXrIzZffTlQ2HD/vMdmPdqc78SQH8
+	 kbF2FcSymIW7JpkHOd6P38BbZ0tfG2uTVh8O7cH6mfv3yqVYkQ9vequW8xGsuv9qlNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYhWDEil;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck9dtUBF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899C0606A31D;
-	Thu, 17 Dec 2026 06:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 411DD606A320;
+	Thu, 17 Dec 2026 06:44:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYhWDEil
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9374E1F00936;
-	Thu, 17 Dec 2026 06:43:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ck9dtUBF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E311F00936;
+	Thu, 17 Dec 2026 06:44:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489812;
-	bh=zC8pc6++Qt05EzzPDJCTEKwOZmP5DyWaIuZ6Up8Hgx8=;
+	s=k20260515; t=1797489891;
+	bh=kKiOMfCyfzeG6d0W/S0LD1vLG2cXIAWOHbofRgTLil0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nYhWDEilBmSfUQ0e27Lf4YPExK3+4NPD3WY4ReCCXbfOL0MLhShdf9sTAvyyI5Msc
-	 frjDbnhWHNwKMVve+QyZUCvPj98CjCd2sPbFr7BZTSH4u7Jf6TsiPH6JxgXKWgxnZ+
-	 Q/BQkMyBCFkyG2xTyR3xfFjPUzpfucu74ZvwirsqrkUtCXvQ26nftGvHrX3GwPb4V2
-	 yFaoOJGke01NzUo/N68Bsnx0M09o+APtgSkzSEqvfBwPpqdR3YB6d9+AOcGzq0ms87
-	 LnEv5Icsa/ak0YCgzdhLbEZ0K5bMChcEd+apujsYj2DfniAtjW2PWED9J7tF0OPZE3
-	 6jUe/ge9WOmqA==
+	b=Ck9dtUBFa45Uy0i1GFhgdxMxFWPNHBs2DzN9BOY2n0B40nBWzuAUUike+s28eU3Kv
+	 v04NHUsaMROkhTkn4cbPylsYsHMXirhceiKgSVdiI+UfId1S9T0mKpRiRpRZPnXjzJ
+	 77Whfxe0w24eAFrIbtC7Po45YiLO/tkaMyMb0OkCTzMC/ikWc8LF+kvqIr0Cqj7w2j
+	 XwaYvasnydwEupwVXg+umTRpC9iCwDausqNL8G3Eac3ssH5V3BaLhi+5GdTlyoZO97
+	 /wqPdlpF+96xQiDFp36wgbERTWG5i9kqFtSSZJzyf6YoRS27xNhVzYhRb9eGlFbu7x
+	 KrR2DYtKjOs8Q==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,39 +51,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add
- R-Car X5H support
+Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add
+ SM7250
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: linux-renesas-soc@vger.kernel.org, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+To: Ishu Brar <patches@brar.si>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org, 
- devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216163820.25441-5-wsa+renesas@sang-engineering.com>
-References: <20261216163820.25441-4-wsa+renesas@sang-engineering.com>
- <20261216163820.25441-5-wsa+renesas@sang-engineering.com>
-Date: Thu, 17 Dec 2026 07:43:29 +0100
-Message-Id: <179748980924.16237.16974115651166335328.b4-reply@b4>
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, David Wronek <david@mainlining.org>, 
+ Jens Reidel <adrian@travitia.xyz>, Taniya Das <taniya.das@oss.qualcomm.com>, 
+ Danila Tikhonov <danila@mainlining.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
+References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
+ <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
+Date: Thu, 17 Dec 2026 07:44:47 +0100
+Message-Id: <179748988753.16237.6395546553084742552.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-16 17:38 +0100, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family. This instance
-> utilizes 2 resets, but only 1 interrupt and clock.
-> 
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> ---
-> 
-> Change since v1:
-> * add else-branch to enforce old settings for Gen3/4
-> 
->  .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
->  1 file changed, 37 insertions(+)
+On 2026-12-16 21:38 +0530, Ishu Brar wrote:
+> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
+> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
+> layout, input clocks, power domain and clock, reset and GDSC indices as
+> SM7150, so the existing header is reused.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+If it has the same register layout, then the same clocks, no? Why
+devices are not compatible then? There must be some differences.
 
 Best regards,
 Krzysztof
