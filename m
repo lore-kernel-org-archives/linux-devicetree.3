@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526882;
-	b=Qw8fLNKsbKFCA8V86HSZz3252B6AI7BM5Fba3yS2X4FXiSGbCtHIf4xMVFDmH/pPgsBD
-	 WbzR+kSFHx6UydYD9uvkiVcvJ1MjY2SnvPqM0LM8bQrL4mUZXtqqrfWH1RwSUDlNkagbb
-	 S8gKXjv64OCMBQCDuPuGfr9laXUBdz3u/GI1HX6ea8oR6CVYP7IuY6DFmd523lAE9ouO0
-	 ZrW7wqtXsBVzV1Jq7B6KhACme2IYeADd2eGpnpnc7UCuEPN2k3Ar2qsa7thF6edFnI2Ol
-	 xrDnrb1NOWtd/f5WFpsqxzfJTpMTZqV87vPnjfEjSUIDDFqs+ZeDZyRbb2+xqwwPS+g==
+	t=1797527152;
+	b=nknRKHj5/A3DbAPja5gWS7mHXkWiL4SOGZDmN7avN3N67oNdcQ4JFSm5FCDxplnU/GuG
+	 /dycDv2OTJdVipg9TeGasJcx6UObgGZkcPreNCC6kxUSgrt3spB+9+aexiwzivMK+eRJ5
+	 qFIz4zwEJ0zmCgbGjw2cTphLZ42Z/Ryp4/av1UxyqP74ZhCoMuJJFgKOG2H+ZaoJD1QSB
+	 bSobEuxOvA1uCQWMiVldZdgUHqQIq9BGaX429lN9122ZivHisxu2mep7Xl5ORuJxq6GIi
+	 0q/Cr5ln55YfKusH1tMDrylv699uDdTRUs0w8RRfTKQZ50LjrzI1F/IS26zPsjBGRUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526882;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:Received-SPF:Received:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
-	 X-CMAE-Envelope;
-	bh=2ebwJjDm+rEwwe12Dxa9H3ITgW8oBUJDH7Mcix0qDpQ=;
-	b=Lk9ReEU55k5xaKV+zEo2b9xtIjc1UUKpOAkZWukQTbmr6nx9Ev1pXMnJIb86NlDRUItE
-	 +JCfhvlCsbjQ9G6bA+nnBVp/2shxNcVAMiwKZ1GRzKsHjjVeSpbjICzVEgDazJAVThM+C
-	 7SDLeV0L/JumOYFKWGisW8SMZSMJnZQXSQUrM+AZNmVZp37tlL+YPvcvXwLzyHEAteHyJ
-	 aY825nDU+iRIymo0XO8JbMjZFpQA4xXk6qQ5oENcy94RHC1tskM+nKl/XioJV391Wy5X4
-	 3rGyaAsiLm/H528OPM9qQOxHAyrIWy+FryhIYo2y4AMvjTkwhJpIwT3dX2qEUo20CXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527152;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Z393D9x8IiLUq73CBcBCDz/JBzOzBqniBLDSgQYdUNM=;
+	b=3fVmI9yTvbsxGdrDIdjperCppNiU9TiyqOE59UASLdLQexdezRTEVNaB28E06dwSipJK
+	 aHyvOWHWcscnmjfvxPY231nXk+59RB8sywD5bkSzd00lefXxoODuQwf4bz1bpNETyThub
+	 Ggoqc0BOnpNBaElrqsZ5axCHgDhi7/MElCUfAWZm1hMYI2uo/ZYkdlJSxTnz+Gk87xSyw
+	 uAtNCE+4QwLHuVM4MEdpJ4zaa9UiMYpQBou9CegZo/kkU0LeA0nNeG3PeKw6UyPZM0/u/
+	 UAffUL4N6ohRVyjzrRxXhEDQ/lJlCi9QuJIKRFOCuzB9p8PWRNGuvy+9OCIcTE1Ou/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ronetix.at;
-	spf=pass smtp.mailfrom=ronetix.at;
-	arc=none smtp.remote-ip=92.204.71.251
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.251])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqnGYRZg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95C6606A334
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:01:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D95C6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ronetix.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ronetix.at
-Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
-	by : HOSTING RELAY : with ESMTPS
-	id eEpvxYoH0VYepeEpwxcKNx; Thu, 17 Dec 2026 17:00:12 +0000
-X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=d6tgWhjE c=1 sm=1 tr=0 ts=6b24151c
- a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=LW9cNjHqm6Rms-ohjTEA:9
-Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 7DF4BD053B;
-	Thu, 17 Dec 2026 18:00:11 +0100 (CET)
-Authentication-Results: 231.29.205.92.host.secureserver.net;
-	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
-Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B4012C2BFE;
-	Thu, 17 Dec 2026 18:00:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
-	t=1797526810; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=2ebwJjDm+rEwwe12Dxa9H3ITgW8oBUJDH7Mcix0qDpQ=;
-	b=R9ADXAdLDfhINJTqzMcKlp44RL9AoCzE4vn6QqnsMv5wD6EVSByqpfYamwEE1PO8wJh9IE
-	tbrhr8K5zO9snwN/nqZADpKRGO6kps+0teHM6KdXDMcBqmh/7+gUH7y6gb+g+OlyXL1xD4
-	dH701KdIrv7r2ykglXtWbejCCM/o1Y8rg0rSz6V97RdOcG34+495SqxygGkF14b8IkNWRj
-	40UsSCxnjjYO61UkaIDAN2NskDZ3dRHND0cWwlxSuP20K+diliyMsZfRfKpXROdWaTaJlY
-	SXE2KkCrTfpWmJmqC9HqFbcPYOh+D27PaTEgzPw2QNNf2Ozm5sKnUmVnLZZQpg==
-From: Ilko Iliev <iliev@ronetix.at>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Ilko Iliev <iliev@ronetix.at>
-Subject: [PATCH 1/2] dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
-Date: Thu, 17 Dec 2026 18:00:03 +0100
-Message-ID: <20261217170004.835405-2-iliev@ronetix.at>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217170004.835405-1-iliev@ronetix.at>
-References: <20261217170004.835405-1-iliev@ronetix.at>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16154606A323
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:05:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqnGYRZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E71D1F000D9;
+	Thu, 17 Dec 2026 17:05:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797527151;
+	bh=Z393D9x8IiLUq73CBcBCDz/JBzOzBqniBLDSgQYdUNM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hqnGYRZg9chmlpYerb53FuTlp8gnLw+HQUj2+e3l5d3E1KRmiDAjMx40U0knL7eeA
+	 sGQNwG7Z7HjGMSzzs6TAxDLhxf2yptAsPAD8nNLms/vzGzpIn8j89MIkVlDDzaif7u
+	 xFaQ1MlcAjRUvT41PFu1J/O04DnTHINd+dkz7j/vimvuT6zapzC0MhTJi9Ex3EU9MX
+	 G9WqJFHYHRWGFsggtL7dGa4uabko/x3SXI7HpdpWihmw7q7ml4itFUNhS2Jp9qO4WI
+	 QT/LSreEmf7SnL4Yloly6JROTQ6qOHyFkBfQmWvEXATQIa7Gmw5FP81fXcvHozNs4I
+	 6tzSNT/ciPI7w==
+Message-ID: <sashiko-outbox-275729@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: rockchip: Add YourLand CodeBook
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Weihong Guan" <weihong.guan@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217165244.2284702-4-weihong.guan@gmail.com>
+References: <20261217165244.2284702-1-weihong.guan@gmail.com>
+ <20261217165244.2284702-4-weihong.guan@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,40 +60,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfMUbrElXE/TGSlM7ZdBZ+wzJI43yw/ISeVj/kC4AR5z26jGZ6E0egzC/gJZ9y6p4vMROPF8FFsERmNBK5yTIILrBrAFjaWGlG4Wz3r96Ib44FTIdzM7l
- 9KtLHRngVtaRUmoQxXRsdeR+zMA5rHa+iaZXF1E74m14zpUHIR29skA/NKkhvWq/5RIUve3QbfQFYQndey1h2eYdXjoc1E52dwP7fuW4A58+8kfJ+PGNOqpa
- EG87k6rrFIxOHfMujs1XGo2Gl5za7V5/iH0uFL+XEh2IduGz0PwB7tt0l4vijdiD3f69OLqVifslGlf8rVDutwsB1Lx7kymDC6KdHmWUFnD7at8XrplnkDoG
- t79h/svPZAEOP7CcOOwWhvaxWRdrlVbPgq9FJCGqQ5XRyUBh8+SGiKAlX6xnzd8MiJzZqEBeD5V5VVK6/AUQnb7kWYwBxeT8Jn9YQx+pX72xC7qAfE5hxhXa
- hAObcWh3L1ayf7PImOsa7eThV94FZQw14BWNR18/f8zlSdz4kVa1wXR2dm+EIiZFSzX1wI7XTRgqybTdXny+rzQiaF1Bvhzpde0esg==
+Date: Thu, 17 Dec 2026 17:05:51 +0000
 
-Add compatible strings for the Ronetix RNX-iMX93-SMARC, a SMARC system
-on module with the NXP i.MX93 SoC, and for the module on the Ronetix
-RNX-SMARC-CARRIER board.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: rockchip: undocumented brcm,bcm43752-bt compatible
+  on uart1
+--
 
-Signed-off-by: Ilko Iliev <iliev@ronetix.at>
----
- Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+commit 8f2442b11de0aae5398a6ba04d1891bd27024013
+Author: Weihong Guan <weihong.guan@gmail.com>
 
-diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
-index ec0ef6d1f..b4dd47379 100644
---- a/Documentation/devicetree/bindings/arm/fsl.yaml
-+++ b/Documentation/devicetree/bindings/arm/fsl.yaml
-@@ -1790,6 +1790,12 @@ properties:
-           - const: kontron,imx93-osm-s    # Kontron OSM-S i.MX93 SoM
-           - const: fsl,imx93
- 
-+      - description: Ronetix RNX-iMX93-SMARC SoM based boards
-+        items:
-+          - const: ronetix,imx93-smarc-carrier # RNX-iMX93-SMARC on RNX-SMARC-CARRIER
-+          - const: ronetix,imx93-smarc         # RNX-iMX93-SMARC SoM
-+          - const: fsl,imx93
-+
-       - description:
-           TQMa95xxLA is a series of SOM featuring NXP i.MX95 SoC variants,
-           designed to be soldered on different carrier boards.
--- 
-2.53.0
+arm64: dts: rockchip: Add YourLand CodeBook
 
+This commit adds the devicetree for the YourLand CodeBook, an RK3588-based
+14-inch laptop, and adds it to the Rockchip devicetree Makefile.
+
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts b/=
+arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
+> new file mode 100644
+> index 0000000000000..07252125163cb
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588-nanocode-codebook.dts
+> @@ -0,0 +1,1418 @@
+
+[ ... ]
+
+> +&uart1 {
+> +	pinctrl-names =3D "default";
+> +	pinctrl-0 =3D <&uart1m1_xfer &uart1m1_ctsn &uart1m1_rtsn>;
+> +	uart-has-rtscts;
+> +	status =3D "okay";
+> +
+> +	bluetooth {
+> +		compatible =3D "brcm,bcm43752-bt", "brcm,bcm4329-bt";
+
+[Severity: Low]
+Does "brcm,bcm43752-bt" fail dtbs_check schema validation here?
+
+Documentation/devicetree/bindings/net/bluetooth/brcm,bluetooth.yaml does
+not list brcm,bcm43752-bt and only allows a two-element compatible list
+for infineon,cyw43439-bt.
+
+Should brcm,bcm43752-bt be added to the binding in a prerequisite patch,
+or can this node use an already-documented compatible string such as
+brcm,bcm4329-bt?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165244.2284=
+702-1-weihong.guan@gmail.com?part=3D3
