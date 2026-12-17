@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538226;
-	b=aHhOdaLksivdmFyKBwBhZ85XRJgIrPJydPdJKu5NKO53OKENnkNruJVUUCb9w7vrpzET
-	 hztfDAs9dEqbGyl2NtNaeN1jJOS3uVqSc4o2dAUhXQY4dypgX5ToZ7O6hNW+jpUEnDA7j
-	 ZYYKY+MQ2pV+Lztr1VvZI3s74vC58CRMRlRwyBtE4Wm8paztg9OnP7vQEtdSYvw+PvLnX
-	 RDjbn8Ly5++xBLciH2QZ5zbsleEx2dVQBR2EJ+OUDHeCDRBs3Ut0JgQqon9EzdCMx03jh
-	 X7nIcIRoOPrbk2OsY7t81f9oscwvJp/bVQ/9SkRbOKiMUNCiHn5h6YjLnsz2fDkwpLg==
+	t=1797538247;
+	b=iFJ5Pb+QFBu+94vJgu1VmT+XDKRG+WGgNUuz7v1e0YU/jxGlJ20P9/NzYnPqusTYaFDB
+	 Mc10Y8WfMV0lApkZdi0mphNqccDQRtqSlV/FY/ciWz5EsnRK1bfwKWLQDWaZiTreGoQMQ
+	 R7PVkw1e6sMMcQO6G/f5VUJcwC0odSedxXsTr4pr7kXLj7T0w6ww8s3w++0T7l+w52r8Q
+	 P2hymxwm3hM1gNO1dzPa6HxrvTfDnzK1BJ7omccvkuIIPKTUHlOmU4XQtcO47UB5/xtl1
+	 0LqgUMy6CTg0M7NpcGamqztlcNh/tqdTC4vEGuS2YmatEJfRJzrf+a6AAXeUCQJOKSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538226;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7exL87kJ7rVnTt82frWtRU+0X37lzQ0pichh1wuzokc=;
-	b=CeiC1uHOSe1rhWw8VbkW43wKEmUiMvyXKS84wLdTQBJ0avtTwdL1vjSXxaYLEV90DGUJ
-	 FYqVWXrRJEqcda1UgSaZxoj4QROSYKdLmkEX0+OkrzD1NS5OfyfoqsdRzp2RwTumcvhiW
-	 A/fv9XVwk6vK/LQCzwYCUV60/fpR3/a1d3dGQxaUvVnI/eEkm9E46oVhzc45RFBUhmkuX
-	 Vs49cKH7Ed1BTgNJpS9O1qnUKLCrGR3b4mZjKisnARMN8luptBlBTVOJrTHC3k24VBX9V
-	 WhvUn631XjNtcQJyLmAjsbPI81LJLasLtgj3haE68r/z3tmt3L5YHI4E7OxZ2qhMtow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538247;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=i3QhXVJB3dmvgeiCjPzfybwvlBqBisaeXiHflf5Sj8U=;
+	b=AT60ROK/RQAZuKjVbCYq967Ta+zWyo1BcO+fluENFR+UHZlqMC88QCVXkDkaByTQnPrK
+	 Q+xgadZ8HnLLiaLw+MLRxW+WMhQx8tKh3HXxGgaN243mez1UbGEmkOaH3p7+LW43duTg9
+	 qZtuHNgLKxmbXb0dWC4t2QxncJoqfWwDM3j0u/hmMG8TPdt0AZOryGn4nowSBQ2gTEr7/
+	 VdXL2vZEyDH7oP0D3k7/yxF/leTzeozvE8NjXsOl2PcZkObkFiEbIOnBv3vtu2uJyCUpr
+	 zcvW8rGmEh5R9J9Sp0t63GCy1/mvQd/7GKx9wkPMw1pysIZH0niolnZ+eDBp4Bd/rIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDqCUROz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZLpr8rp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD6BA606A31D;
-	Thu, 17 Dec 2026 20:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73413606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 20:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDqCUROz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FDE11F000D9;
-	Thu, 17 Dec 2026 20:10:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZLpr8rp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C175E1F000D9;
+	Thu, 17 Dec 2026 20:10:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538226;
-	bh=7exL87kJ7rVnTt82frWtRU+0X37lzQ0pichh1wuzokc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QDqCUROzioPtUcuDKu5hVJwAjCfVJmnN9oI5tPsg/TLKn8lJrjwCGXqgvZQaPdfPN
-	 RHbVco+tL3GM6Aa2qHBHoluiDpNYXLmCqbSf5gstumxlOwhFL4dJjWQJV4UZzHk2Ms
-	 RpfQJFMOhOYRq0blj4Hode6EsDWOGhaFIhn8dbVVFNBJ3E//GIPkG8EOfq7yhpUfbH
-	 Mfmpe11s3rc3zHy2D/zubpLBKqBsvi6FDirszmqgedUGJbOapTbm5tn+nGZwio1wQ/
-	 1ffF/MiKnLMVKHnEAciPeZcCSphTPQ4RTwYPzIBbFGw0RLKT2rK4LW9Xm/+muROKp6
-	 4NYlHvHgnz+vA==
-Date: Thu, 17 Dec 2026 20:10:22 +0000
-From: Conor Dooley <conor@kernel.org>
-To: lyf98405@gmail.com
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG
-Message-ID: <20261217-carbon-chokehold-f3fb8d2b1840@spud>
-References: <20261217-b4-hi3516cv610-clk-v2-0-f51053c3d8b1@gmail.com>
- <20261217-b4-hi3516cv610-clk-v2-1-f51053c3d8b1@gmail.com>
+	s=k20260515; t=1797538247;
+	bh=i3QhXVJB3dmvgeiCjPzfybwvlBqBisaeXiHflf5Sj8U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EZLpr8rpp+uBSCDK5gwRFnaf9qzXHYsyYmmRPpgFvXE/7HN8zA5M5Mjf850iVTbi9
+	 PpDSLI3+pV/moPKq8vSQlFoS9dZqKO5kshBmd7Yth44QddIX4+VWDb5ygbCcEX7538
+	 o8Fj9TiGsAuJJQl34ycuOE2Gw/4DaPf/aeMy2JBLupLbXANwgJBlAM33yNJT4No2iQ
+	 kHIkoUG72+XoMnSPBXBGDxvWvPgs/jcm8frfGHCYT8e4EUerSzngxrmRDMliej1rEG
+	 +3YqmGKervYCkHWOIUpUBeKdZeNyq5e+wxnTy5h5zVUSFEE1HhCUDWNVn4hiel+Qus
+	 UHyx5ZLLgbGxQ==
+Message-ID: <sashiko-outbox-276143@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 29/36] media: qcom: av1e: Recover from firmware
+ exceptions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217184700.2460913-30-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-30-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,222 +61,366 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oqEQwpMoNBzKXO+r"
-Content-Disposition: inline
-In-Reply-To: <20261217-b4-hi3516cv610-clk-v2-1-f51053c3d8b1@gmail.com>
+Date: Thu, 17 Dec 2026 20:10:46 +0000
 
---oqEQwpMoNBzKXO+r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Medium] media: qcom: av1e: missing release/acquire barriers on
+  core->state publication
+- [Medium] media: qcom: av1e: unbounded DbgQ drain before VPU abort in
+  av1e_core_reset()
+- [Medium] media: qcom: av1e: unmasked IRQ and ungated CMD_DONE after FW
+  exception
+- [Medium] media: qcom: av1e: av1e_session_error_all() clobbers
+  AV1E_SESS_STOPPED
+- [Medium] media: qcom: av1e: av1e_session_error_all() poisons
+  AV1E_SESS_STARTING queue
+- [Medium] media: qcom: av1e: av1e_core_deinit() fails to disable
+  reset_work
+- [Low] media: qcom: av1e: plain core->state reads race with lockless
+  cmpxchg()
+- [Low] media: qcom: av1e: av1e_core_init() requests firmware before
+  checking gave_up
+- [Low] media: qcom: av1e: av1e_vpu_stop_axi_traffic() duplicates FIO
+  read helper
+--
 
-On Thu, Dec 17, 2026 at 10:00:01PM +0800, Liu Yufei via B4 Relay wrote:
-> From: Liu Yufei <lyf98405@gmail.com>
->=20
-> Add Devicetree binding schema and clock/reset ID definitions for the
-> HiSilicon Hi3516CV610 Clock and Reset Generator (CRG).
->=20
-> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
-> ---
->  .../clock/hisilicon,hi3516cv610-clock.yaml         | 65 +++++++++++++++++
->  include/dt-bindings/clock/hi3516cv610-clock.h      | 84 ++++++++++++++++=
-++++++
->  2 files changed, 149 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv61=
-0-clock.yaml b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv61=
-0-clock.yaml
-> new file mode 100644
-> index 000000000..e9648cb8b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv610-clock=
-=2Eyaml
-> @@ -0,0 +1,65 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/clock/hisilicon,hi3516cv610-clock.yam=
-l#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: HiSilicon Hi3516CV610 Clock and Reset Generator (CRG)
-> +
-> +maintainers:
-> +  - Liu Yufei <lyf98405@gmail.com>
-> +
-> +description: |
-> +  The HiSilicon Hi3516CV610 Clock and Reset Generator (CRG) provides clo=
-ck
-> +  muxing, gating, and software reset control for the SoC peripherals.
-> +
-> +  See also:
-> +    dt-bindings/clock/hi3516cv610-clock.h
-> +
-> +properties:
-> +  compatible:
-> +    const: hisilicon,hi3516cv610-clock
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    maxItems: 1
-> +    description: External 24 MHz reference oscillator
-> +
-> +  '#clock-cells':
-> +    const: 1
-> +
-> +  '#reset-cells':
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - '#clock-cells'
-> +  - '#reset-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    osc24m: oscillator {
-> +        compatible =3D "fixed-clock";
-> +        #clock-cells =3D <0>;
-> +        clock-frequency =3D <24000000>;
-> +    };
+commit 88f8bd9d38b4a66254b2eec30db5f6e91920e250
+Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-Get rid of this, we don't put providers in examples. The tooling will
-insert one during testing.
+media: qcom: av1e: Recover from firmware exceptions
 
-Otherwise, this looks okay.
+This commit adds recovery from firmware exceptions by moving the core to
+AV1E_CORE_ERROR, failing active sessions, and resetting the core so the
+next open cold boots it.
 
-pw-bot: changes-requested
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
+/platform/qcom/av1e/av1e_core.c
+> index a04885ad345e9..809d914dc18e3 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_core.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+> @@ -151,9 +151,102 @@ static void av1e_core_set_irq(struct av1e_core *cor=
+e, bool on)
+>  	core->irq_on =3D on;
+>  }
+> =20
+[ ... ]
+> +	av1e_core_set_irq(core, false);
+> +	if (core->powered) {
+> +		av1e_vpu_dump_status(core);
+> +		av1e_hfi_process_dbg_queue(core);
+> +		if (av1e_vpu_abort_vpu(core))
+> +			dev_err(core->dev, "VPU abort failed\n");
+> +	}
 
-Thanks,
-Conor.
+[Severity: Medium]
+Can av1e_hfi_process_dbg_queue() loop indefinitely here while holding
+core->lock?
+
+av1e_hfi_process_dbg_queue() drains DbgQ in an unbounded loop until
+-ENODATA, and av1e_hfi_iface_read() rings av1e_vpu_host_int_req() when
+tx_req_set is set.  Because this runs before av1e_vpu_abort_vpu() stops
+the VPU, misbehaving firmware that keeps advancing qheader_write_idx
+will wedge reset_work on system_freezable_wq and stall all callers of
+core->lock (including av1e_core_deinit() and av1e_session_stop()).
+
+Since DbgQ lives in host DMA memory until av1e_hfi_queues_deallocate(),
+aborting the VPU before draining DbgQ and bounding the drain loop would
+avoid this.
+
+[ ... ]
+
+> @@ -176,6 +269,13 @@ int av1e_core_init(struct av1e_core *core)
+>  		goto exit;
+>  	} else if (core->state =3D=3D AV1E_CORE_INIT) {
+>  		goto exit;
+> +	} else if (core->state =3D=3D AV1E_CORE_ERROR) {
+> +		av1e_core_reset(core);
+> +	}
+
+[Severity: Low]
+Do these plain reads of core->state race with the lockless cmpxchg() in
+av1e_core_fatal()?
+
+av1e_core_fatal() updates core->state from AV1E_CORE_INIT to
+AV1E_CORE_ERROR without holding core->lock, while av1e_core_init(),
+av1e_core_reset_failed(), and av1e_session_stop() perform unmarked loads
+of core->state under core->lock.  Sampling READ_ONCE(core->state) once
+into a local variable here, and using READ_ONCE(core->state) in
+av1e_core_reset_failed() and av1e_session_stop(), avoids the data race
+and prevents compiler reordering from falling through both branches.
 
 > +
-> +    soc {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <1>;
+> +	if (core->gave_up) {
+> +		ret =3D -EIO;
+> +		goto exit;
+>  	}
+
+[Severity: Low]
+Should core->gave_up be checked before av1e_fw_request()?
+
+Once the core exceeds AV1E_MAX_RESETS and sets core->gave_up, it stays
+in AV1E_CORE_DEINIT until the next probe.  Every later open() or
+STREAMON will miss the AV1E_CORE_INIT fast path, run request_firmware()
+to load the firmware image from storage, acquire core->lock, and then
+immediately release the firmware and return -EIO.
+
+Checking READ_ONCE(core->gave_up) before av1e_fw_request() (paired with
+WRITE_ONCE(core->gave_up, true) in av1e_core_reset()) would avoid the
+repeated firmware I/O and allocation overhead.
+
+[ ... ]
+
+> @@ -199,10 +299,12 @@ int av1e_core_init(struct av1e_core *core)
+> =20
+>  	release_firmware(fw);
+> =20
+> +	/* Before the interrupt, so that av1e_core_fatal() takes an early excep=
+tion */
+> +	WRITE_ONCE(core->boot_id, core->boot_id + 1);
+> +	WRITE_ONCE(core->state, AV1E_CORE_INIT);
 > +
-> +        clock-controller@11010000 {
-> +            compatible =3D "hisilicon,hi3516cv610-clock";
-> +            reg =3D <0x11010000 0x5000>;
-> +            clocks =3D <&osc24m>;
-> +            #clock-cells =3D <1>;
-> +            #reset-cells =3D <1>;
-> +        };
-> +    };
-> +...
-> diff --git a/include/dt-bindings/clock/hi3516cv610-clock.h b/include/dt-b=
-indings/clock/hi3516cv610-clock.h
-> new file mode 100644
-> index 000000000..f88a5906e
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/hi3516cv610-clock.h
-> @@ -0,0 +1,84 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+>  	/* SysInit is polled, the interrupt is only needed from here on */
+>  	av1e_core_set_irq(core, true);
+> -	WRITE_ONCE(core->boot_id, core->boot_id + 1);
+> -	core->state =3D AV1E_CORE_INIT;
+
+[Severity: Medium]
+Does publishing AV1E_CORE_INIT with plain WRITE_ONCE() miss release and
+acquire ordering against core->caps and core->boot_id?
+
+On ARM64, the unlocked fast path in av1e_core_init() uses plain
+READ_ONCE(core->state) =3D=3D AV1E_CORE_INIT before returning to av1e_open()
+and av1e_start_streaming(), and av1e_session_alive() performs two plain
+READ_ONCE() loads of core->state and core->boot_id.  Without release and
+acquire barriers, a concurrent reader can observe AV1E_CORE_INIT with
+zeroed core->caps on first boot or a stale core->boot_id after a reset,
+causing wrong V4L2 limits or spurious -EIO failures on STREAMON.
+
+Pairing smp_store_release(&core->state, AV1E_CORE_INIT) here with
+smp_load_acquire(&core->state) in the av1e_core_init() fast path and
+av1e_session_alive() would order those updates.
+
+[ ... ]
+
+> @@ -225,19 +327,44 @@ int av1e_core_init(struct av1e_core *core)
+[ ... ]
+>  void av1e_core_deinit(struct av1e_core *core)
+>  {
+> +	enum av1e_core_state state;
+> +
+>  	mutex_lock(&core->lock);
+>  	core->removed =3D true;
+> -	if (core->state !=3D AV1E_CORE_DEINIT) {
+> -		av1e_core_set_irq(core, false);
+> -		av1e_core_vpu_deinit(core);
+> -		av1e_core_power_off(core);
+> -		/* The core is in reset, nothing writes to these anymore */
+> -		av1e_session_free_dead_bufs(core);
+> -		av1e_hfi_queues_deallocate(core);
+> -		core->state =3D AV1E_CORE_DEINIT;
+> -	}
+> +	/*
+> +	 * Claimed from INIT with the interrupt off, a later av1e_core_fatal()
+> +	 * does nothing. A failed core is reset as av1e_core_reset_work() would.
+> +	 */
+> +	av1e_core_set_irq(core, false);
+> +	state =3D cmpxchg(&core->state, AV1E_CORE_INIT, AV1E_CORE_DEINIT);
+> +	if (state =3D=3D AV1E_CORE_ERROR)
+> +		av1e_core_reset(core);
+> +	else if (state =3D=3D AV1E_CORE_INIT)
+> +		av1e_core_teardown(core, true);
+>  	mutex_unlock(&core->lock);
+> +
+> +	/* A reset queued meanwhile sees @removed and does nothing */
+> +	cancel_work_sync(&core->reset_work);
+> +}
+
+[Severity: Medium]
+Can a non-IRQ caller of av1e_core_fatal() queue core->reset_work after
+cancel_work_sync() returns, causing a use-after-free of core?
+
+av1e_core_fatal() is documented as callable from process context or a
+work item without core->lock (and commit "media: qcom: av1e: Detect a
+hung firmware" adds such callers).  disable_irq() only synchronizes with
+the IRQ thread, and cancel_work_sync() does not prevent a late
+queue_work():
+
+CPU0                          CPU1
+av1e_core_fatal()
+  cmpxchg(state, INIT, ERROR)
+  /* preempted */
+                              av1e_remove()
+                                av1e_core_deinit()
+                                  core->removed =3D true
+                                  av1e_core_reset(core)
+                                  cancel_work_sync(&core->reset_work)
+                                v4l2_device_put(&core->v4l2_dev)
+  queue_work(..., &reset_work)
+                              /* last fd closes */
+                              av1e_v4l2_release()
+                                mutex_destroy(&core->lock)
+                                kfree(core)
+                              av1e_core_reset_work()
+                                mutex_lock(&core->lock) <-- use-after-free
+
+Using disable_work_sync(&core->reset_work) here instead of
+cancel_work_sync() would suppress any late queue_work() from an
+in-flight av1e_core_fatal().
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c b/drive=
+rs/media/platform/qcom/av1e/av1e_hfi_response.c
+> index 359e267ac1e58..7e45d7297b8d1 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_response.c
+> @@ -219,6 +227,9 @@ irqreturn_t av1e_hfi_isr_handler(int irq, void *data)
+>  	if (test_and_clear_bit(AV1E_IRQ_EVT_EXCEPTION, &core->irq_events)) {
+>  		av1e_vpu_handle_sfr(core);
+>  		av1e_hfi_process_dbg_queue(core);
+> +		/* Does not take core->lock, which is held around disable_irq() */
+> +		av1e_core_fatal(core, "FW exception");
+> +		return IRQ_HANDLED;
+>  	}
+> =20
+>  	if (test_and_clear_bit(AV1E_IRQ_EVT_CMD_DONE, &core->irq_events)) {
+
+[Severity: Medium]
+Can the VPU keep firing interrupts and running the CMD_DONE path after
+av1e_core_fatal() moves the core to AV1E_CORE_ERROR?
+
+av1e_core_fatal() defers disable_irq() to reset_work, while the
+exception path returns without masking the VPU interrupt or clearing
+AV1E_IRQ_EVT_CMD_DONE, and the CMD_DONE branch does not check
+READ_ONCE(core->state) =3D=3D AV1E_CORE_INIT.  Until reset_work acquires
+core->lock and disables the IRQ, a faulting VPU can re-trigger the
+interrupt repeatedly or drain MsgQ against the crashed core, causing
+HFI_CMD_DRAIN to emit a spurious V4L2_EVENT_EOS and HFI_CMD_CLOSE to
+overwrite AV1E_SESS_ERROR back to AV1E_SESS_STOPPED.
+
+Masking the VPU interrupt and clearing AV1E_IRQ_EVT_CMD_DONE on
+exception, and gating the CMD_DONE branch on
+READ_ONCE(core->state) =3D=3D AV1E_CORE_INIT, would prevent post-fatal IRQ
+and MsgQ processing.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/me=
+dia/platform/qcom/av1e/av1e_session.c
+> index 2fcd626aabbc9..fd52d2e126f6e 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_session.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_session.c
+> @@ -933,6 +941,23 @@ static void av1e_session_error(struct av1e_session *=
+sess)
+>  	spin_unlock(&sess->core->sess_lock);
+>  }
+> =20
 > +/*
-> + * Copyright (c) 2026 Liu Yufei <lyf98405@gmail.com>
+> + * Fail every session on a FW failure and at remove. A session that is n=
+ot
+> + * started has nothing in the FW, it starts again on the next boot.
 > + */
+> +void av1e_session_error_all(struct av1e_core *core)
+> +{
+> +	struct av1e_session *sess;
 > +
-> +#ifndef __DT_BINDINGS_CLOCK_HI3516CV610_H
-> +#define __DT_BINDINGS_CLOCK_HI3516CV610_H
+> +	spin_lock(&core->sess_lock);
+> +	list_for_each_entry(sess, &core->sessions, list)
+> +		if (sess->state !=3D AV1E_SESS_INACTIVE && sess->state !=3D AV1E_SESS_=
+CREATED)
+> +			av1e_session_error_locked(sess);
+> +	spin_unlock(&core->sess_lock);
 > +
-> +/* Mux clocks */
-> +#define HI3516CV610_CPU_MUX		0
-> +#define HI3516CV610_FMC_MUX		1
-> +#define HI3516CV610_MMC0_MUX		2
-> +#define HI3516CV610_MMC1_MUX		3
-> +#define HI3516CV610_UART0_MUX		4
-> +#define HI3516CV610_UART1_MUX		5
-> +#define HI3516CV610_UART2_MUX		6
-> +#define HI3516CV610_I2C0_MUX		7
-> +#define HI3516CV610_I2C1_MUX		8
-> +#define HI3516CV610_I2C2_MUX		9
-> +#define HI3516CV610_ETH_MUX		10
-> +#define HI3516CV610_PWM1_MUX		11
-> +
-> +/* Gate clocks */
-> +#define HI3516CV610_FMC_CLK		12
-> +#define HI3516CV610_MMC0_CLK		13
-> +#define HI3516CV610_MMC0_HCLK		14
-> +#define HI3516CV610_MMC1_CLK		15
-> +#define HI3516CV610_MMC1_HCLK		16
-> +#define HI3516CV610_UART0_CLK		17
-> +#define HI3516CV610_UART1_CLK		18
-> +#define HI3516CV610_UART2_CLK		19
-> +#define HI3516CV610_SPI0_CLK		20
-> +#define HI3516CV610_SPI1_CLK		21
-> +#define HI3516CV610_I2C0_CLK		22
-> +#define HI3516CV610_I2C1_CLK		23
-> +#define HI3516CV610_I2C2_CLK		24
-> +#define HI3516CV610_ETH0_CLK		25
-> +#define HI3516CV610_FEPHY_CLK		26
-> +#define HI3516CV610_EDMAC_AXICLK	27
-> +#define HI3516CV610_EDMAC_APBCLK	28
-> +#define HI3516CV610_GPIO0_CLK		29
-> +#define HI3516CV610_GPIO1_CLK		30
-> +#define HI3516CV610_GPIO2_CLK		31
-> +#define HI3516CV610_GPIO3_CLK		32
-> +#define HI3516CV610_GPIO4_CLK		33
-> +#define HI3516CV610_GPIO5_CLK		34
-> +#define HI3516CV610_GPIO6_CLK		35
-> +#define HI3516CV610_GPIO7_CLK		36
-> +#define HI3516CV610_GPIO8_CLK		37
-> +#define HI3516CV610_GPIO9_CLK		38
-> +#define HI3516CV610_GPIO10_CLK		39
-> +#define HI3516CV610_LSADC_CLK		40
-> +#define HI3516CV610_PWM1_CLK		41
-> +#define HI3516CV610_TIMER01_APBCLK	42
-> +#define HI3516CV610_TIMER01_CLK		43
-> +#define HI3516CV610_TIMER23_APBCLK	44
-> +#define HI3516CV610_TIMER23_CLK		45
-> +
-> +/* Resets */
-> +#define HI3516CV610_RST_CPU0_CORE	0
-> +#define HI3516CV610_RST_CPU1_CORE	1
-> +#define HI3516CV610_RST_EDMAC		2
-> +#define HI3516CV610_RST_MMC0_CRG	3
-> +#define HI3516CV610_RST_MMC0_DLL	4
-> +#define HI3516CV610_RST_MMC0_SAMPLE	5
-> +#define HI3516CV610_RST_MMC0_CARD	6
-> +#define HI3516CV610_RST_MMC1_CRG	7
-> +#define HI3516CV610_RST_MMC1_DLL	8
-> +#define HI3516CV610_RST_MMC1_SAMPLE	9
-> +#define HI3516CV610_RST_MMC1_CARD	10
-> +#define HI3516CV610_RST_ETH0		11
-> +#define HI3516CV610_RST_FEPHY		12
-> +#define HI3516CV610_RST_UART0		13
-> +#define HI3516CV610_RST_UART1		14
-> +#define HI3516CV610_RST_UART2		15
-> +#define HI3516CV610_RST_I2C0		16
-> +#define HI3516CV610_RST_I2C1		17
-> +#define HI3516CV610_RST_I2C2		18
-> +#define HI3516CV610_RST_SPI0		19
-> +#define HI3516CV610_RST_SPI1		20
-> +#define HI3516CV610_RST_PWM1		21
-> +#define HI3516CV610_RST_LSADC		22
-> +
-> +#endif /* __DT_BINDINGS_CLOCK_HI3516CV610_H */
->=20
-> --=20
-> 2.53.0
->=20
->=20
+> +	wake_up_all(&core->fence_wq);
+> +}
 
---oqEQwpMoNBzKXO+r
-Content-Type: application/pgp-signature; name=signature.asc
+[Severity: Medium]
+Can av1e_session_error_all() clobber a session that is already in
+AV1E_SESS_STOPPED?
 
------BEGIN PGP SIGNATURE-----
+If a firmware exception or device removal runs after HFI_CMD_CLOSE sets
+sess->state to AV1E_SESS_STOPPED but before av1e_session_stop() checks
+the state, av1e_session_error_locked() overwrites it to AV1E_SESS_ERROR
+and calls av1e_session_err().  That makes av1e_session_stop() report a
+spurious -EIO failure and calls vb2_queue_error() on both queues,
+leaving a still-streaming sibling queue stuck with q->error set during a
+single-queue STREAMOFF.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRBrgAKCRB4tDGHoIJi
-0kl7AQDfiZ9z/vBpWIPrgXbXH8wjSEQ7zyoX5j67m+wOgyvIEwEA2izBdscUx+wQ
-LRRSu5kNZi5C5+sjoArSjjlPkhc43Qk=
-=qpj1
------END PGP SIGNATURE-----
+Excluding AV1E_SESS_STOPPED here would avoid failing already-closed
+sessions.
 
---oqEQwpMoNBzKXO+r--
+[Severity: Medium]
+Does calling av1e_session_error_locked() on a session in
+AV1E_SESS_STARTING leave q->error permanently set on the non-streaming
+queue?
+
+When a firmware exception fires while another instance is waiting in
+av1e_start_streaming() -> av1e_session_start(), av1e_session_err() calls
+vb2_queue_error() on both queues while the starting queue still has
+q->streaming =3D=3D 0.  av1e_start_streaming() then fails STREAMON without
+clearing q->error, and vb2_core_streamon() never clears q->error on a
+later retry, so QBUF, DQBUF, and poll keep failing with -EIO or EPOLLERR
+until userspace explicitly issues STREAMOFF on that queue or closes the
+fd.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers=
+/media/platform/qcom/av1e/av1e_vpu_common.c
+> index 1eb18222006f2..8764d321d93ab 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+> @@ -150,6 +150,53 @@ static int av1e_vpu_wait_fio_ready(struct av1e_core =
+*core)
+>  				  AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
+>  }
+> =20
+> +/*
+> + * Request to stop initiation of new AXI traffic and acknowledge abort o=
+f any
+> + * ongoing AXI traffic.
+> + */
+> +static int av1e_vpu_stop_axi_traffic(struct av1e_core *core)
+> +{
+[ ... ]
+> +	while (true) {
+> +		writel(AV1E_VCORE_BUS_STATUS &
+> +		       AV1E_CONTROL_REG_VPU_FIO_ADDR_FIO_ADDR_BMSK,
+> +		       av1e_reg(core, AV1E_CONTROL_REG_VPU_FIO_ADDR));
+> +		ret =3D av1e_vpu_wait_fio_ready(core);
+> +		if (ret) {
+> +			dev_err(core->dev, "read access of indirect FIO failed\n");
+> +			return ret;
+> +		}
+> +
+> +		fio_data =3D readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_FIO_DATA));
+> +		if (!fio_data)
+> +			break;
+> +
+> +		if (count >=3D AV1E_REG_READ_010_TRIES) {
+> +			/* Not fatal, the PAS shutdown and the ARES pulse reset the core */
+> +			dev_warn(core->dev, "AXI transactions did not stop (0x%x)\n", fio_dat=
+a);
+> +			break;
+> +		}
+> +		usleep_range(AV1E_REG_READ_SLEEP_US, AV1E_REG_READ_SLEEP_US * 2);
+> +		count++;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Could this reuse av1e_vpu_read_fio_data() instead of open-coding the
+indirect FIO read of AV1E_VCORE_BUS_STATUS?
+
+Moving av1e_vpu_read_fio_data() above av1e_vpu_stop_axi_traffic() would
+avoid duplicating the FIO read sequence.  Also, checking count >=3D
+AV1E_REG_READ_010_TRIES before incrementing count executes 11 reads
+instead of 10, and av1e_vpu_stop_axi_traffic() can return void since its
+only caller, av1e_vpu_abort_vpu(), ignores the return value.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D29
