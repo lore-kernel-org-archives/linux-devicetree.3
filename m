@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536523;
-	b=lpnOEwG3aC4tPw6pwkd3vJHsUSKPaHFhXnaCNTiTdXzmLb4zDEK9/xowZmKr+/XGkYAt
-	 9rcwfj0N36ggoMcSW+/xGuAp4yYUUj+HEckrUPGU0XGE+h32C48/svGgOWCvuqQ08iE54
-	 wY9kKQIdiyKktTqHRFb7dBKGfovPv5b8waPgi7scqSLyjkK1Zy2LTaRXpbP2z+JuqalXY
-	 Y9DMqjPgvQdDmWt1ZWIq5hpe/7kPliFqQLUBUSYLRaf1/1h4qQzKAUDTnINCNqyYnneWh
-	 idMW6PLZZoQ1dzoYuSA36CcV2dxZPIi+JhRif9Afxjg41Z21o8P23cf0T6NSuqK/LFw==
+	t=1797536721;
+	b=jCxmbyEixU83iz0wxfckL6ksmBu+jvKzKUmT9M2mMiqCJKNO4/3CesCaKbkwuEMm7hsW
+	 AeYVhtK1dX43kY6fimoqkC8zVlAIlbuKRfUPYs2QmrjrnBIxRvsRb8VRl7Sgge4W1cOxi
+	 KRCkhfC/x0USY4rQzn4cpbVhc1QSYeRg+dM05hnMuX0KiprPpZpjMFK4x6I+qOlQC7hXT
+	 9Jpenq1FjlNM5UvGW/ZTUTVD16qRSkoMJvZUGqwE0sBhoguwj0kkJo2w3mzQQj7Ja9Bm1
+	 JVEsWr9K5OhonjI2s08CKQfw73/F9rhHo+Mqyubl8CuovFqR4c+almymG5en7A4DV7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536721;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hiLPWQjj+fq0bcwZSWZP2hB2KDoP1PX+dWpOwHTGl3M=;
-	b=TMN+lWXBeliN0lF9MCyvCB5QMztuslZ3CxzXt3tcuegDeDmsxpA3f8PTftWq2XIFF7uT
-	 8odFUaBjXn+IXRlL3yEzVsk/Aam3c9kDhWvtFNn95mSbZgPEDnMvRyKz7Og56ckWv/JZ/
-	 B56QI5gROWbFEOGT1t5WwhEc9fWfyddUyMsNB8U5VA5/Z0juR3BYwltSDMmjiicsTZaJq
-	 fSmE21aLGbEPiZgP+dPEINKVvv5FpX2CX5BrTmCrwu7Wl5iTtpKE3m6eVG84Z3ZLvGFOP
-	 ytKRzFJTDRU/31o0/yVIw9++tpe6JQYoEYNI01rOe3Xa/8ImsMoQhN64XTWpobJXk+A==
+	bh=LrrapcMB/Rh7ltHFJGJBcTxRdSfpHObDEiUhV7KHshc=;
+	b=TL7xUk31tT7uIUszcEgB3WO9rPmezUULejKbOYDaQtuiyvnOjzejZtAyhyxpWI8jOFMB
+	 nMS1mvuhScbCS1tRwQdZGNaJPewHZbFyFIxE1J16ttM3vHYkv4RdWog0KjYRWJD52ELaq
+	 hzSK77VivbIaeb1itywhGeazlDOCEaTRDWhiNjuDDZcpFvb/ABz3EM5UFufeYi0dRdfF0
+	 nYM66/uUzdrDrB8X31+mFPolaFWNgBoHmQelbPnnjC6b57O4WWhquEynNAU0KfoUt+Wco
+	 8SJA1CJgytRur775QBXvc53ONI4fenTO6L2onSPw1EJ3CsvynxRpwwcYWw1JYmvi0sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOWaugsM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEMImAGV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27368606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3AD606A338
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOWaugsM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CD21F000D9;
-	Thu, 17 Dec 2026 19:42:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEMImAGV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03A71F000D9;
+	Thu, 17 Dec 2026 19:45:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536522;
-	bh=hiLPWQjj+fq0bcwZSWZP2hB2KDoP1PX+dWpOwHTGl3M=;
+	s=k20260515; t=1797536721;
+	bh=LrrapcMB/Rh7ltHFJGJBcTxRdSfpHObDEiUhV7KHshc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HOWaugsMDcjAy2z5r1ReHbM/GK82aN2a9O0V9la9ytrzCGqMsjmUtfp/H4h5/XCIb
-	 ZBnste0QMzR9SgVbF/eAQ/D41mzm8WSMCECRJrw7kEix9tiOJwiIHXzKhLCjqJaLRx
-	 Oz3jXX0dNc6sw1Xc/LQJG8a1Iq9QWjnDEwGBt/9C3h1XXVKl6BrNToz8lG9bmx4X19
-	 9gAOF6L9QjU3WtXtcF1z5dhdyiDBmFP/rku2oj2nwsblsg96KDg5fwAy2rpsPwTlOA
-	 o7h6cgi8I3CuZA0DTdTqXZ7chUkJidUeOFyvCCH57B6jLuhIJ24MpoH1u1Vj5ccscT
-	 AxDDJiwVmrh1w==
-Message-ID: <sashiko-outbox-276063@kernel.org>
+	b=KEMImAGVfTr6nAuYyVU25Kag7S/2/L7qkfBFt0kU5dvcawdW5p8hFmlvZoxtsoWQW
+	 ooVnHCzLNd1vE2oYHfySqsKHI9vLucsujjkJHqUNRYw9EC7jXvW2xHZre3JEWX4jJb
+	 Xxla/3SJxfFHYduC7Er+a5RFkp5eI/+drTm73eROQaRQlIeRKgUVyu+RGD7LoCcKSz
+	 w7C4O/L0KxZnilY95S4fdOTr9b9XcA558hMutYB86XnVspHYIVuqqcPoVQCQser8OT
+	 E7ZC8ZjZSBzi24mZ7sFvpR8JH29zYexOViRXJF/a/o98Qr7uLgLH/2/pBZx4GTGAJw
+	 6IdX5DhOJvQqQ==
+Message-ID: <sashiko-outbox-276070@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 22/36] media: qcom: av1e: Queue frames to the firmware
+Subject: Re: [PATCH 23/36] media: qcom: av1e: Return the encoded frames
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-23-dipayaan.roy@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-23-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-24-dipayaan.roy@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,191 +60,300 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:42:02 +0000
+Date: Thu, 17 Dec 2026 19:45:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] media: av1e: missing acquire/release on core->state in
-  av1e_core_init()
-- [Medium] media: qcom: av1e: av1e_start_streaming() ignores peer queue
-  error state
-- [Medium] media: qcom: av1e: av1e_session_err() flags non-streaming vb2
-  queue
-- [Low] media: qcom: av1e: unsynchronized data race on inst->error
+- [High] media: qcom: av1e: UAF in av1e_frame_done() on missing IRQ sync
+  at stop
+- [High] media: qcom: av1e: deadlock from DMABUF fence wait in shared
+  IRQ thread
+- [Medium] media: qcom: av1e: av1e_fixup_bitstream() emits keyframes
+  without seq header
+- [Medium] media: qcom: av1e: 32-bit overflow in av1e_fixup_bitstream()
+  total check
+- [Medium] media: qcom: av1e: DMA direction mismatch on CAPTURE DMABUF
+  CPU sync
+- [Medium] media: qcom: av1e: heavy bitstream fixup stalls shared core
+  IRQ thread
+- [Low] media: qcom: av1e: av1e_device_run() does not reserve
+  AV1E_BITS_HEADROOM
+- [Low] media: qcom: av1e: unconditional workqueue wakeup in
+  av1e_frame_done()
 --
 
-commit 2957b10d178ef6a25976d15228c71dc8ea4c9da1
+commit 0e891e626c92a607991b093ff43abc35101676e4
 Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-media: qcom: av1e: Queue frames to the firmware
+media: qcom: av1e: Return the encoded frames
 
-This patch wires the AV1E encoder to V4L2 mem2mem and videobuf2, starting
-a firmware session once both queues stream and submitting frames through
-HFI_CMD_SESSION_ENC_FRAME.
+This commit wires up the encode frame completion callback to look up and
+return OUTPUT and CAPTURE buffers, prepend temporal delimiter and sequence
+header OBUs to CAPTURE bitstreams, and reschedule jobs via a work item.
 
 > diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media=
 /platform/qcom/av1e/av1e_vidc.c
-> index 74c7d39fa2cf9..8e84066d013c6 100644
+> index 8e84066d013c6..c4041f2368f8f 100644
 > --- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
 > +++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
 
 [ ... ]
 
-> @@ -156,6 +216,430 @@ static int av1e_set_src_fmt(struct av1e_inst *inst,=
- u32 width, u32 height)
->  	return 0;
->  }
-> =20
-> +/* Atomic context, core->sess_lock held */
-> +static void av1e_session_err(struct av1e_session *sess)
+> +static u8 *av1e_cap_begin_cpu(struct av1e_inst *inst, struct vb2_buffer =
+*vb,
+> +			      enum dma_data_direction dir)
 > +{
-> +	struct av1e_inst *inst =3D sess->priv;
-> +	struct v4l2_m2m_ctx *ctx =3D inst->fh.m2m_ctx;
+> +	struct dma_buf *dbuf =3D NULL;
+> +	u8 *vaddr;
+> +	int ret;
 > +
-> +	WRITE_ONCE(inst->error, true);
-> +	vb2_queue_error(v4l2_m2m_get_src_vq(ctx));
-> +	vb2_queue_error(v4l2_m2m_get_dst_vq(ctx));
-> +}
+> +	if (vb->memory =3D=3D VB2_MEMORY_DMABUF)
+> +		dbuf =3D vb->planes[0].dbuf;
+> +
+> +	if (dbuf) {
+> +		ret =3D dma_buf_begin_cpu_access(dbuf, dir);
 
-[Severity: Medium]
-Can this call vb2_queue_error() on a queue that has not finished starting
-streaming?
+[Severity: High]
+Can calling dma_buf_begin_cpu_access() synchronously inside the shared IRQ
+thread deadlock the encoder core?
 
-When the second queue calls VIDIOC_STREAMON, vb2_core_streamon() invokes
-av1e_start_streaming() before setting q->streaming =3D 1.  If the firmware
-rejects HFI_CMD_OPEN or HFI_CMD_START during av1e_session_start(),
-av1e_session_err() marks both queues in error.
+av1e_frame_done() runs inside av1e_hfi_isr_handler(), which services fence
+completions and MsgQ replies for every session on the device.
+dma_buf_begin_cpu_access() waits on dma_resv fences with
+MAX_SCHEDULE_TIMEOUT, and an IRQ kthread cannot be interrupted by userspace
+signals:
 
-Because vb2_core_streamon() does not cancel the queue or clear q->error
-when start_streaming() fails, the non-streaming queue stays wedged with
-q->error set, causing later QBUF and DQBUF calls to fail with -EIO until
-STREAMOFF or file close.  Videobuf2 requires drivers not to call
-vb2_queue_error() before streaming has started.
+IRQ thread (av1e_hfi_isr_handler)     Task (av1e_close / unbind)
+av1e_frame_done()
+  av1e_cap_begin_cpu()
+    dma_buf_begin_cpu_access()
+      dma_resv_wait_timeout(...)
+      [blocks on unsignaled fence]
+                                      av1e_session_destroy()
+                                        synchronize_irq(core->irq)  <-- han=
+gs
+
+If an imported CAPTURE DMABUF carries an unsignaled fence, all sessions on
+the core stall, any cross-session fence dependency deadlocks permanently,
+and av1e_close() or driver unbind hangs uninterruptibly waiting on the IRQ
+thread.  Offloading bitstream fixup and DMABUF CPU access to a per-instance
+work item avoids blocking the shared IRQ thread.
 
 [ ... ]
 
-> +static int av1e_job_ready(void *priv)
+> +static u32 av1e_fixup_bitstream(struct av1e_inst *inst, u8 *base, u32 ca=
+p, u32 offset,
+> +				u32 len, bool key)
 > +{
-> +	struct av1e_inst *inst =3D priv;
-> +	unsigned long flags;
-> +	int ready;
+> +	struct av1e_seq_hdr *seq =3D &inst->sess.seq_hdr;
+> +	u32 td_len =3D 0, seq_len =3D 0, seq_skip =3D 0, hdr_len, payload, tota=
+l;
+> +	const u8 *seq_data =3D seq->buff.kva;
+> +	u8 *data =3D base + offset;
+> +	bool has_seq =3D false;
+
+[ ... ]
+
+> +	if (key && !has_seq && seq_data) {
+> +		seq_len =3D READ_ONCE(seq->len);
+> +		if (seq_len && av1e_obu_type(seq_data) =3D=3D AV1_OBU_TEMPORAL_DELIMIT=
+ER)
+> +			seq_skip =3D av1e_obu_len(seq_data, seq_len);
+> +		seq_len =3D seq_len > seq_skip ? seq_len - seq_skip : 0;
+> +	}
+
+[Severity: Medium]
+Can this emit a keyframe without a sequence header OBU if
+HFI_CMD_SESSION_GET_SEQ_HEADER failed or has not populated seq->len yet?
+
+av1e_session_start() only waits for HFI_CMD_OPEN, and
+av1e_session_process_msg_pkt() logs and breaks on a short or failed
+HFI_CMD_SESSION_GET_SEQ_HEADER reply without failing the session, leaving
+sess->seq_hdr.len at 0.  When key && !has_seq evaluates with seq_len =3D=3D=
+ 0
+or NULL seq_data, av1e_fixup_bitstream() still returns a non-zero total, so
+av1e_frame_done() completes the buffer with V4L2_BUF_FLAG_KEYFRAME and
+VB2_BUF_STATE_DONE, delivering an undecodable AV1 bitstream.
+
+> +	payload =3D len - td_len;
+> +	hdr_len =3D td_len ?: sizeof(av1e_td_obu);
+> +	total =3D hdr_len + seq_len + payload;
+> +	if (total > cap) {
+> +		dev_warn_ratelimited(inst->core->dev,
+> +				     "session %u: no room for OBU headers (%u > %u)\n",
+> +				     inst->sess.id, total, cap);
+> +		return 0;
+> +	}
+
+[Severity: Low]
+Can the firmware consume the AV1E_BITS_HEADROOM reserved for these OBU
+headers?
+
+av1e_calc_fmt() adds AV1E_BITS_HEADROOM on top of bits_size, but
+av1e_device_run() passes the full vb2_plane_size(&dst_vb->vb2_buf, 0) as
+frame.output_len.  If the firmware writes within seq_len +
+sizeof(av1e_td_obu) bytes of cap, total > cap triggers here and drops the
+frame with VB2_BUF_STATE_ERROR.  Reserving AV1E_BITS_HEADROOM from
+frame.output_len in av1e_device_run() would prevent that.
+
+> +	/* The FW TD lands below its payload, so it moves first */
+> +	if (td_len)
+> +		memmove(base, data, td_len);
+> +	memmove(base + total - payload, data + td_len, payload);
+
+[Severity: Medium]
+Can hdr_len + seq_len + payload overflow 32-bit total and cause an
+out-of-bounds write in memmove()?
+
+Neither av1e_queue_setup() nor av1e_buf_prepare() caps the CAPTURE plane
+size, so cap can approach U32_MAX via VIDIOC_CREATE_BUFS or
+VB2_MEMORY_DMABUF.  Unlike av1e_frame_done(), which checks
+(u64)done->start_offset + len > cap in 64-bit arithmetic, total is u32: if
+non-conforming firmware returns len near cap so total wraps below cap, the
+capacity check passes and (base + total) - payload underflows below base.
+Computing total as u64 and writing to base + hdr_len + seq_len avoids the
+overflow.
+
+[ ... ]
+
+> +static u32 av1e_finish_bitstream(struct av1e_inst *inst, struct vb2_v4l2=
+_buffer *vbuf, u32 cap,
+> +				 u32 offset, u32 len, bool key)
+> +{
+> +	struct vb2_buffer *vb =3D &vbuf->vb2_buf;
+> +	u8 *vaddr;
 > +
-> +	/*
-> +	 * The core fence space is not checked here. A fence completes once
-> +	 * the FW has read its submission, av1e_session_submit() waits briefly.
-> +	 */
+> +	vaddr =3D av1e_cap_begin_cpu(inst, vb, DMA_BIDIRECTIONAL);
+> +	if (!vaddr)
+> +		return 0;
+> +
+> +	len =3D av1e_fixup_bitstream(inst, vaddr, cap, offset, len, key);
+> +	av1e_cap_end_cpu(vb, DMA_BIDIRECTIONAL);
+
+[Severity: Medium]
+Does syncing CAPTURE DMABUFs with DMA_BIDIRECTIONAL mismatch the direction
+they were mapped with?
+
+av1e_queue_init() leaves dst_vq->bidirectional unset, so VB2 sets
+dma_dir =3D DMA_FROM_DEVICE and vb2_dc_map_dmabuf() maps imported DMABUFs
+with DMA_FROM_DEVICE.  Heap exporters such as system_heap forward
+DMA_BIDIRECTIONAL directly to dma_sync_sgtable_for_cpu() and
+dma_sync_sgtable_for_device(), tripping CONFIG_DMA_API_DEBUG check_sync()
+on every non-empty DMABUF frame and risking bounce-buffer sync mishandling.
+Setting dst_vq->bidirectional =3D 1 in av1e_queue_init() aligns the mapping
+and sync directions.
+
+[ ... ]
+
+> +static void av1e_frame_done(struct av1e_session *sess,
+> +			    const struct av1e_hfi_cmd_encode_frame_done *done, bool error)
+> +{
+
+[ ... ]
+
 > +	spin_lock_irqsave(&inst->buf_lock, flags);
-> +	ready =3D inst->started && !inst->error && !inst->closing &&
-> +		inst->num_src_inflight < AV1E_MAX_INFLIGHT &&
-> +		inst->num_dst_inflight < AV1E_MAX_INFLIGHT;
-> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
+> +	if (done->output_buffer) {
+> +		dst =3D av1e_find_buf(&inst->dst_inflight, done->output_buffer, 0, fal=
+se);
+> +		if (dst) {
+> +			list_del_init(&dst->list);
+> +			inst->num_dst_inflight--;
+> +		}
+> +	}
 > +
-> +	return ready;
+> +	if (released !=3D AV1E_INPUT_NOT_RELEASED) {
+> +		src =3D av1e_find_src(inst, released);
+> +		if (!src) {
+> +			miss =3D true;
+> +			src =3D av1e_find_buf(&inst->src_inflight, 0, done->tag, true);
+> +		}
+> +		if (src) {
+> +			list_del_init(&src->list);
+> +			inst->num_src_inflight--;
+> +		}
+> +	}
+> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
+
+[Severity: High]
+Can av1e_frame_done() use-after-free dst, vb->planes[0].dbuf, and
+sess->seq_hdr.buff.kva when streaming stops concurrently?
+
+av1e_frame_done() unlinks src and dst from the inflight lists and drops
+inst->buf_lock before running av1e_finish_bitstream() and
+vb2_buffer_done().  Neither av1e_session_stop() nor av1e_stop_streaming()
+synchronizes with core->irq, and av1e_close() also runs
+v4l2_m2m_streamoff() before av1e_session_destroy() calls
+synchronize_irq():
+
+CPU0 (IRQ thread)                     CPU1 (STREAMOFF / REQBUFS(0))
+av1e_frame_done()
+  spin_lock_irqsave(&inst->buf_lock)
+  list_del_init(&dst->list)
+  spin_unlock_irqrestore(...)
+  av1e_finish_bitstream()
+    dma_buf_begin_cpu_access()
+    [sleeps]
+                                      av1e_stop_streaming()
+                                        av1e_session_stop()
+                                          av1e_session_free_buffers()
+                                            dma_free_attrs(seq->buff.kva)
+                                        av1e_return_buffers() [misses dst]
+                                        __vb2_queue_cancel()
+                                      VIDIOC_REQBUFS(0) [frees av1e_buf]
+    av1e_fixup_bitstream()
+      memcpy(..., seq_data, ...)  <-- use-after-free
+    av1e_cap_end_cpu()
+      dma_buf_end_cpu_access(dbuf)  <-- NULL deref / use-after-free
+  vb2_buffer_done(&dst->...)  <-- use-after-free
+
+Because av1e_return_buffers() misses the already-unlinked buffers,
+__vb2_queue_cancel() hits WARN_ON(owned_by_drv_count) and releases the
+queue, allowing REQBUFS(0) or close() to tear down the buffers and DMABUF
+while av1e_frame_done() is still using them.  Synchronizing with the IRQ
+handler before freeing session buffers and returning from
+av1e_stop_streaming() would close this race.
+
+[ ... ]
+
+> +		vbuf->vb2_buf.planes[0].data_offset =3D 0;
+> +		if (len) {
+> +			len =3D av1e_finish_bitstream(inst, vbuf, cap, done->start_offset, le=
+n, key);
+> +			if (!len)
+> +				state =3D VB2_BUF_STATE_ERROR;
+> +		}
+
+[Severity: Medium]
+Does running av1e_finish_bitstream() inline in av1e_frame_done() stall the
+shared IRQ thread across all sessions?
+
+av1e_hfi_isr_handler() is a single core-wide IRQ thread serving all
+sessions and the 8-slot CmdQ fence pool.  For VB2_MEMORY_MMAP on
+non-coherent hardware, dst_vq allocates uncached memory, so
+av1e_fixup_bitstream() copies the whole bitstream payload over uncached
+memory on every keyframe or non-zero offset; for VB2_MEMORY_DMABUF,
+av1e_cap_begin_cpu() and av1e_cap_end_cpu() perform two full-buffer cache
+sweeps plus dma_buf_vmap_unlocked() inline.  While the IRQ thread is
+occupied, fence wakeups and MsgQ draining for every other session block.
+
+[ ... ]
+
+> +	av1e_queue_work(inst);
 > +}
 
 [Severity: Low]
-Is there a data race on inst->error?
+Does av1e_frame_done() need to schedule inst->work unconditionally on every
+frame completion?
 
-av1e_session_err() writes inst->error with WRITE_ONCE() from the IRQ thread
-under core->sess_lock without holding inst->buf_lock, and
-av1e_start_streaming() also uses WRITE_ONCE() without inst->buf_lock.
-Meanwhile av1e_job_ready() and av1e_device_run() read inst->error plainly
-under inst->buf_lock, and av1e_stop_streaming() clears it with a plain
-store.
-
-Either all accesses to inst->error should take inst->buf_lock, or all
-readers and writers should use READ_ONCE() and WRITE_ONCE() consistently to
-avoid KCSAN data races.
-
-[ ... ]
-
-> +/* Session properties from the V4L2 state */
-> +static void av1e_fill_session_prop(struct av1e_inst *inst)
-> +{
-> +	struct av1e_session_prop *p =3D &inst->sess.prop;
-> +	const struct av1e_codec_caps *caps =3D &inst->core->caps;
-
-[ ... ]
-
-> +	p->frame_rate =3D av1e_fps_q16(&inst->timeperframe);
-> +	if (caps->max_frame_rate)
-> +		p->frame_rate =3D min(p->frame_rate, caps->max_frame_rate);
-
-[ ... ]
-
-> +	p->min_qp =3D caps->min_qp;
-> +	p->max_qp =3D caps->max_qp;
-> +	p->initial_qp =3D (caps->min_qp + caps->max_qp) / 2;
-> +}
-
-[Severity: Medium]
-Can the lockless fast path in av1e_core_init() let av1e_fill_session_prop()
-and av1e_session_start() read stale core->caps and core->boot_id values on
-arm64?
-
-CPU0                              CPU1
-av1e_core_init()
-  av1e_core_hwl_start()
-    /* writes core->caps */
-  WRITE_ONCE(core->boot_id, ...)
-  core->state =3D AV1E_CORE_INIT
-                                  av1e_start_streaming()
-                                    av1e_core_init()
-                                      READ_ONCE(core->state) =3D=3D INIT
-                                    av1e_fill_session_prop()
-                                      /* reads core->caps */  <-- stale
-                                    av1e_session_start()
-                                      READ_ONCE(core->boot_id) <-- stale
-
-av1e_core_init() publishes AV1E_CORE_INIT with a plain store and checks it
-with READ_ONCE(), with no acquire/release ordering.  A concurrent caller
-taking the fast path can observe AV1E_CORE_INIT before the writes to
-core->caps (including max_frame_rate, min_qp, and max_qp) and core->boot_id
-are visible, configuring a session with zeroed capabilities or a stale
-boot_id that makes av1e_session_alive() treat the session as dead.
-
-av1e_core_deinit() also writes core->state =3D AV1E_CORE_DEINIT with a plain
-store concurrently with READ_ONCE(core->state).  Later commit "media: qcom:
-av1e: Recover from firmware exceptions" converts those plain stores to
-WRITE_ONCE(), which resolves the plain-store data race but still leaves the
-missing smp_store_release()/smp_load_acquire() pairing on core->state.
-
-[ ... ]
-
-> +static int av1e_start_streaming(struct vb2_queue *q, unsigned int count)
-> +{
-> +	struct av1e_inst *inst =3D vb2_get_drv_priv(q);
-> +	struct v4l2_m2m_ctx *ctx =3D inst->fh.m2m_ctx;
-> +	struct vb2_queue *other;
-> +	unsigned long flags;
-> +	int ret;
-> +
-> +	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
-> +		inst->sequence_out =3D 0;
-> +		other =3D v4l2_m2m_get_dst_vq(ctx);
-> +	} else {
-> +		inst->sequence_cap =3D 0;
-> +		other =3D v4l2_m2m_get_src_vq(ctx);
-> +	}
-> +
-> +	if (!vb2_is_streaming(other))
-> +		return 0;
-
-[Severity: Medium]
-Should av1e_start_streaming() check whether the peer queue is still in
-error state before starting a new firmware session?
-
-After a runtime session error, av1e_session_err() marks both queues with
-vb2_queue_error().  If userspace calls VIDIOC_STREAMOFF on only one queue,
-av1e_stop_streaming() clears inst->error and vb2 clears q->error on that
-queue, while the peer queue keeps other->streaming and other->error set.
-
-A subsequent VIDIOC_STREAMON on the stopped queue then sees
-vb2_is_streaming(other) true and starts a new firmware session even though
-the peer queue permanently rejects QBUF, PREPARE_BUF, and DQBUF with -EIO
-until it is streamed off.  Returning -EIO when other->error is set would
-prevent starting a session against a failed peer queue.
+v4l2_m2m_qbuf() and v4l2_m2m_job_finish() already keep scheduling ready
+buffer pairs until a queue is empty or av1e_job_ready() hits
+AV1E_MAX_INFLIGHT.  Calling av1e_queue_work() unconditionally re-acquires
+inst->buf_lock and wakes a kworker to run v4l2_m2m_try_schedule() (taking
+the core-wide m2m_dev->job_spinlock twice) even when the pipeline was not
+at AV1E_MAX_INFLIGHT, no buffers are ready, or the session is stopped or
+errored.  Scheduling only when inst->started && !inst->error and a full
+inflight slot was just freed would avoid these extra wakeups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D22
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D23
