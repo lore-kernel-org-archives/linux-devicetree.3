@@ -1,104 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466795;
-	b=sMf5Pfc/xsoUWE4CGAwRAsJ5tJYP1GBfoxDUX5j/PFl0f7U5/6FazKKm/iXvZqz44iMk
-	 UpmTIBAInvxk2hGaHHlRlcNq1QQILk2BI2+MJS1zUqBZb3QMOJm8CN+/PLPvuSez3ztjR
-	 oMKASxMpvIomX1y15iI6F42zfsfRNM7lApIl0wkoJ7UxV8b1PVVHQAcx1P6nQiC0YcMKI
-	 zfPf3sQsUtdr0vxnM3Ckkg9jbpqi6WJAuldwTlR7+c4eByPyUGqTkYAM36ohTrEfTPCsw
-	 L6qGrPq+OcpeW0vwPFsatY5uz8VUZAYeQgxDQlkAOkgMpF3DjOSTqHzI6FoctcL/qhA==
+	t=1797467223;
+	b=HfJTrsuUci9xU7AD2ON6tDZoSGwnfKdR3UBVzKmm7VKC46oBZj9HHKw3yPRlT1ENVWsc
+	 7LDGG/mYHFPhvnJvrqIj4Bz6vn7rpnjVis6SHmHjl85vK7c5Cc8SvhG9EyY6dBIKYi7hQ
+	 eQUbK27eCUvkHzh2olvK3+jg99E660MTPmvx43bnhInAb1hC6hAUf3cH4NUKsb0UejYDZ
+	 3UOLceNUhDZM2u0DatmarTu9AYkHn4cBMxJlhDt4zpNJMwbhYir4OUsnSUV1CMM15fnNE
+	 2+jy8NwVHrPgfj59nfcmOWwnjesBmChB/+Es1d7iGBXK9b//VN2Xu2ryKsGElMxhVtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-	b=TsUxD2Ie7CD2EWqQt1tKlGeo7RMkIv0ayeNisBtiD8qYtUhGx9cyU2oBNcjqKn25D2Kd
-	 ioNldpUdzusW5FnEago4fB3bOS8eQwyVDybk0SmIVutBd+Sz94QrqpLCePBAHDkFixqBN
-	 TrzvxG5mXKIg9g4bT7YjhIH3o6IyNQDlOWB7v661cZbl+YkvXBNO8skk4Ywq5OV5qgKv9
-	 +LMOQeB5dFhd7206yK87OgiyEo83UqO6bif8WKCQd5E/6qO0BFnQAVr4h5zD/9EWZoGmK
-	 q5Q2hD5IVG2g7+3hnB0J5/GMguYPV8H9OBlMW4R89+mcRgMr6GJU6PwhnLKc8Tb3dbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z1qL9Vqgc+5UB5o9vbQvODuOQq+pfNGZP6uElkdkVZ8=;
+	b=PiL15aVvQRc9GGfUkApUERcBheyekv9IIzmw2/OTDBxF14eF+26B8wB+0vuNnUeczQWA
+	 kKw7EdFp4CHwHcmApeGtkbxGt1Zp77oG8noiw7JqT6VxZ3pyTeI4da/ebAW1v8a0tZEXQ
+	 ZPJG/ttab9Ft4ZwU8lhvPvyPui2lq2xrvnfGUhsGULSWI6erYGm/up7vCrsko0nlKLahq
+	 kZkAevmZ8xIE5Y0+TZ530UaetLKdqTmhuwQE6QCWtayPxGwmv4QWjsYuiOA6xwccwak7i
+	 dC/V2bdHp7h5taqbvA95A2pE3IUyhBWagHXdyg9XH7NNgaQ96bXjGy5tixcvihlFtNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5w1mabA;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4LzZOKs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E32606A324
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E32606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EDB606A320;
+	Thu, 17 Dec 2026 00:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5w1mabA
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so85701f8f.3
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:19:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466793; x=1798071593; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-        b=F5w1mabAzd2rFcBMHwDCvsTqIOZKgtip6hqqh3njmFrhluDShk9IydcoOgtmLBsfzp
-         dIUilpbqC0f3EMuWy2WPu0mdo1VKQ46vliPZyenFrGov1dfGqTGAjCP4ic1bB8dHP7yV
-         UV5+MEMvbwDxrezNoI3V+4njFCiIrKmtFDNOUrft1kSwUiP6liPtdDYcULScrAd4MhGC
-         ithYMMxUBR0r/NuI9lXCZ45eSolxnt0MCAVxoz6nYC2K1MrMrFxdr/KzVrP6KQGk+jJ1
-         7GWIosvMx8dKbQJHdoQJkVAIa2LiJYsS73TnO/eL9MKGfzqOFxq5dPpefET0HLFAespg
-         O0IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466793; x=1798071593;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vg9FnoFw0cztYaI8+xwoxWAsyGrR73hDMz9ayzF8w9k=;
-        b=XUXdlpg4MAqP8RINqdlGkbl1jT9RexD6upiTRaXDx1326aXfG1aOukQx1m5JxNg8z0
-         ucch9gG/MSLK+5Vxfd6gdw6D8y2Yn2dFSTjJDriLuamv5dWEdHhox/mLD498aZUGM34l
-         Lkb+tT/Vx7uIlupJ0oOT6FQmfvMzm4JX2NsUuF8B7lpIHV6806JmdEa+Ul5OBNR//Qw6
-         +zuF1fMerucoOvI8y7EgUZ7X7czoHVhEjE/y1xdxkvUFiiR7+Nw9Fs9ViXg6/cJxxlps
-         iQTLELNH+G2rnmxdFZIlW0hRFZbpYO9nQ+7WSgkQ0raPMXw9dzMxlh4twkrwPTlRJB0m
-         rv3w==
-X-Forwarded-Encrypted: i=1; AL+hErF7WPZ542SwomtCN2QDar7uF1ccsgs7CX2CJHokFcJDHSe1Bkj82yk4+BGM5s+yM0ok6JrPD7Ni2TbH@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgGihGI3y8i002ZJ59GYE65/DcYAGdRcm4bjUnZ8crh2dPXmvX
-	I3/FBKu9FT79RtBtLxrbETo9BQLs5KNcnZyUoVKhNcAG+4gVjmgtqGd/
-X-Gm-Gg: AZFdTZfpSZi80y/cUnh1/QQGPeJoZzOECyXKJsgdhe06Ay0G2SVV4Qnk4OH4cM9A0mQ
-	HPeVeKoxTD/i02lUqRvEL6vSzANhtAeqYeGvgmja4qqWCr5JmP7jHitRU4vQMr0KrbdeXqw3pQa
-	ZtDyWmRRzRUtOupo3MvSYpP2X+K9jtUrE0wwT216BVSjVtyilNhk4khKJSTzUCb1mO0NVdOlz1A
-	nn6/WTajYtVsTt2By6wFs6XotTEGwBWSI9p8FcdZm/h7JMmOS6d6EFiThrob7j8EALMLIJgZaUK
-	enGr3mp7rAvj+zRTAmXJ44KcE+xzUqRiCHlV9JH5HaesglC+HepCLAtlXDs/EhhV8eeG0rpBE9o
-	30/vjvPXey0DyixOyyDBNvRINLI+B7XX995WRV6vlm4pSOou5qE81S50XHWXdaRwCVsKKwfQSLX
-	yhJkcquqwkD9llzVAA0UfFwU3CmTl2U5H2tfQ5AetXE9iVmGI+MCx2cJwtmhk8B+xxzeX4DF8NP
-	y4Z1PhHitunu3k36hYsCfVPyAOmjrs+l3SF0oJcD8qXyI/Bcs3FnPIjisrrfpsujKcvEirZvg3g
-	EKpI6OuMpSio0FbMTeMJ8HAN9CMQb0zp3aXU7f1LHY+DiE6e+vW8Hgqn8d8vpu1iw2I/bZMbDZO
-	X19XJgwvmZy4bBYFH9dde2sY6iU0UZr2oHKpUm/pLeNrv16x48Q==
-X-Received: by 2002:a05:6000:22ca:b0:4d7:a608:379e with SMTP id ffacd0b85a97d-4ec1ebe0914mr191359f8f.25.1797466793042;
-        Wed, 16 Dec 2026 16:19:53 -0800 (PST)
-Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm10116178f8f.14.2026.12.16.16.19.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:19:52 -0800 (PST)
-Message-ID: <0dd77aad62380f13239d4fd8b0b09d0d588c2187.camel@gmail.com>
-Subject: Re: [PATCH v4] dt-bindings: usb: samsung,exynos-dwc3: Add
- Exynos7885 support
-From: David Virag <virag.david003@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
- Akhtar	 <alim.akhtar@samsung.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Umer Uddin
-	 <umer.uddin@mentallysanemainliners.org>, linux-usb@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	phone-devel@vger.kernel.org
-Date: Thu, 17 Dec 2026 01:19:51 +0100
-In-Reply-To: <20261217000926.2255516-1-virag.david003@gmail.com>
-References: <20261217000926.2255516-1-virag.david003@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4LzZOKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C0061F0156F;
+	Thu, 17 Dec 2026 00:26:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797467223;
+	bh=Z1qL9Vqgc+5UB5o9vbQvODuOQq+pfNGZP6uElkdkVZ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=a4LzZOKsRyY70+t61zysIHL1lHbNO88XocgcWnMxS4Juzn/QBFyE6z7B0vXf7BhDH
+	 Xl8cCReDGHcumdxGzgfv2G1hHfKMi208raaAGM35yIARUmvsaPRV76fNbQB0vY2Sp+
+	 iRcWwnJPcuryctnMFqo0hKdmbmhENx3b5q4U1zTweNUy/4s67sGoAxP9LxZl3RBMoX
+	 ApvbuK/QBopGs54orpQtFr2tZ+NrXPXP/0Vgr5JG95Yb6mfValYBRSGT5o8JT86fL4
+	 womcwJm3p9TEbyuDVMQg6USn1/ddRBHZxk/qVMABEeY1d3qg7Au9U+atIFJ8vKukcy
+	 8YxA7LVRkAmuQ==
+Date: Thu, 17 Dec 2026 00:26:55 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Olivier MOYSAN <olivier.moysan@foss.st.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org, linux-sound@vger.kernel.org
+Subject: Re: [PATCH v2 01/11] dt-bindings: iio: adc: add stm32mp2 mdf filter
+Message-ID: <20261217-slip-perplexed-232c0536bfcd@spud>
+References: <20261118-upstream_mdf_v2-v2-0-7939d3c3720a@foss.st.com>
+ <20261118-upstream_mdf_v2-v2-1-7939d3c3720a@foss.st.com>
+ <20261123-barbecue-trickily-4ae8d9f01b3d@spud>
+ <a11d734e-3c08-405b-86ac-96cc10bd6a34@foss.st.com>
+ <20261203-acuteness-front-db9dccc3746e@spud>
+ <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -108,63 +81,255 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gPFBeCAOvFBCo++2"
+Content-Disposition: inline
+In-Reply-To: <6c9a9a78-efb2-462d-83ac-459335fab323@foss.st.com>
 
-On Thu, 2026-12-17 at 01:09 +0100, David Virag wrote:
-> Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse
-> the
-> existing Exynos glue layer. It is also compatible with the Exynos850
-> variant. Document Exynos7885 compatible.
->=20
-> Signed-off-by: David Virag <virag.david003@gmail.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-> ---
-> This patch is split from a set consisting of DWC3, PHY, and DT
-> patches
-> to support USB on the Exynos7885 SoC [1].
->=20
-> [1]
-> https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.=
-david003@gmail.com/T/
->=20
-> Changes in v2:
-> =C2=A0- Use samsung,exynos850-dwusb3 fallback compatible
->=20
-> Changes in v3:
-> =C2=A0- Use an enum with the exynos990 entry to keep the exynos850-
-> compatible
-> =C2=A0=C2=A0 entries together and keep code clean.
->=20
-> Changes in v4:
-> =C2=A0- Split DWC3 patch out of the set
-> =C2=A0- Add Reviewed-by tag
->=20
-> =C2=A0Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml | 3
-> +++
-> =C2=A01 file changed, 3 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-
-> dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-
-> dwc3.yaml
-> index 8af0143c3e47..f62e3ed82257 100644
-> --- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-> +++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-> @@ -24,6 +24,9 @@ properties:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos8890-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos7-dwusb3
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: samsung,=
-exynos7885-dwusb3
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: samsung,=
-exynos850-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - items:
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos990-dwusb3
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: sam=
-sung,exynos850-dwusb3
+--gPFBeCAOvFBCo++2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I seem to have accidentally sent an older version of the patch with the
-new commit message/changelog. Apologies for the noise, I am sending v5
-to fix it!
+On Wed, Dec 16, 2026 at 05:27:34PM +0100, Olivier MOYSAN wrote:
+
+> > > > > +patternProperties:
+> > > > > +  "^sitf@[0-9]+$":
+> > > > > +    type: object
+> > > > > +    description: |
+> > > > > +      Serial interface configuration, managed by the MDF core. P=
+in control
+> > > > > +      states for the serial interface pins belong to the MDF par=
+ent node.
+> > > > > +
+> > > > > +    properties:
+> > > > > +      reg:
+> > > > > +        description: Specify the SITF serial interface instance
+> > > > > +        maxItems: 1
+> > > > > +
+> > > > > +      clocks:
+> > > > > +        description: |
+> > > > > +          Serial interface clock (optional depending on interfac=
+e mode)
+> > > > > +        maxItems: 1
+> > > > > +
+> > > > > +      st,sitf-mode:
+> > > > > +        description: |
+> > > > > +          Select serial interface protocol
+> > > > > +          - spi: SPI mode
+> > > > > +          - lf_spi: low frequency SPI mode for low power applica=
+tions
+> > > > > +        $ref: /schemas/types.yaml#/definitions/string
+> > > > > +        enum:
+> > > > > +          - spi
+> > > > > +          - lf_spi
+> > > > > +
+> > > > > +    required:
+> > > > > +      - reg
+> > > > > +      - st,sitf-mode
+> > > > > +
+> > > > > +    additionalProperties: false
+> > > > > +
+> > > > > +  "^filter@[0-9]+$":
+> > > > > +    type: object
+> > > > > +    description: Digital filter path child node
+> > > > > +
+> > > > > +    properties:
+> > > > > +      compatible:
+> > > > > +        enum:
+> > > > > +          - st,stm32mp25-mdf-dmic
+> > > > > +          - st,stm32mp25-mdf-adc
+> > > >=20
+> > > > These two compatibles don't represent different hardware, just diff=
+erent
+> > > > roles from the same hardware, right?
+> > > >=20
+> > >=20
+> > > Yes, both compatibles refer to the same MDF filter hardware. They
+> > > distinguish two uses of that filter: IIO data acquisition and digital
+> > > microphone audio capture through ASoC framework.
+> >=20
+> > Different compatibles for the same hardware for different use cases like
+> > this is not something we permit. Seems like you should be able to
+> > differentiate use case based on whether you have dai or iio properties
+> > in the node. The main iio or w/e driver should be able to set the kernel
+> > up to deal with whether not the iio or asoc code paths should be taken
+> > without probing individual drivers from DT for each node. On top of
+> > that, compatibles for channels like this isn't something we want either.
+> >=20
+>=20
+> Ok. The #sound-dai-cells property is mandatory in audio use case, to decl=
+are
+> the node as a DAI. I think, that this property can be used to discriminate
+> between audio and analog UC.
+>=20
+> > >=20
+> > > > > +
+> > > > > +      reg:
+> > > > > +        description: Specify the MDF filter instance
+> > > > > +        maxItems: 1
+> >=20
+> > I also wonder if this reg property is implemented incorrectly.
+> > It feels like this should be size cells of 0, address cells of 1, to
+> > match the numbering in the documentation. Binning compatibles for these
+> > nodes, and therefore not actually probing a mmio driver based on them,
+> > means the driver could translate a 1 into whatever offset that actually
+> > represents.
+> > It's the same for the SITFs too. Numbers matching the docs are also much
+> > more natural for anyone actually implementing something using this
+> > binding, rather than having to look at the register map to figure out
+> > what the right reg entry is for the setup they have.
+> >=20
+>=20
+> SITFs and filters both use hardware indices from 0 to 7.
+
+You're getting the short post-midnight reply, because I had intervals to
+do and ran out of time earlier...
+
+> I wonder how to preserve this numbering without duplicating unit-addresse=
+s.
+> Would separate sitfs and filters container nodes be acceptable ?
+> Or may I keep current binding ?
+
+tbh, I have never tested this, I would have assumed that sift@0 and
+fitler@0 were both okay but I guess not.
+
+> Something like:
+>     sitf {
+>         #address-cells =3D <1>;
+>         #size-cells =3D <0>;
+>=20
+>         sitf0: sitf@0 {
+>         }
+>     }
+>=20
+>     filters {
+>         #address-cells =3D <1>;
+>         #size-cells =3D <0>;
+>=20
+>         filter0: filter@0 {
+>         }
+>     }
+
+This looks okay to me.
+
+
+> > > > > +      st,sitf:
+> > > > > +        $ref: /schemas/types.yaml#/definitions/phandle-array
+> > > > > +        items:
+> > > > > +          - items:
+> > > > > +              - description: Phandle of the serial interface con=
+nected to the digital filter
+> > > > > +              - description: |
+> > > > > +                  The phandle's argument selects the bitstream o=
+n the falling or rising edge
+> > > > > +                  of the serial interface clock:
+> > > > > +                  - 0: rising edge
+> > > > > +                  - 1: falling edge
+> > > > > +                enum: [0, 1]
+> > > > > +                default: 0
+> > > > > +        description:
+> > > > > +          Should be phandle/bitstream pair.
+> > > >=20
+> > > > Can this ever be more than a single phandle?
+> > > >=20
+> > >=20
+> > > Each MDF filter selects a single bitstream from one serial interface.=
+ The
+> > > property contains only one phandle plus one argument that selects the=
+ rising
+> > > or falling clock edge.
+> >=20
+> > How does this differ from what the channels property is doing? I don't
+> > understand what the channel property actually represents, since this
+> > seems to be pointing at the mdf input that this filter uses.
+> >=20
+>=20
+> In audio mode, the channel node mainly provides an optional label and
+> settling time. I plan to remove the explicit IIO provider/consumer link f=
+rom
+> the DT. I wonder whether the channel node should also be removed, as its
+> purpose may indeed be confusing. For audio, perhaps a default settling ti=
+me
+> could be hard coded instead.
+
+Could just name the "sitf"* node "channel" instead and import adc.yaml
+there directly? Although I note that filter/sitf run 0-9 and channel
+runs 0-7. The docs say there are 8 "DFLTx" and "SITFx". What are
+filter/sitf 8 and 9?
+
+*or filter node, depends on which this channel actually is - I think
+it's the sitf but not entirely sure...
+
+Or the other option is just to import the two properties that you want
+(properties can be referenced individually, and I think label is
+globally available with just "label: true") without pretending that any
+part of this device is actually an adc?
+
+>=20
+> > >=20
+> > > > > +
+> > > > > +      mdf-dai:
+> > > > > +        type: object
+> > > > > +        description: Audio interface for the MDF filter
+> > > > > +
+> > > > > +        properties:
+> > > > > +          compatible:
+> > > > > +            const: st,stm32mp25-mdf-dai
+> >=20
+> > The "mdf-dai" node doesn't seem like it actually even represents a
+> > device and exists just as another convenience for probing a linux drive=
+r.
+> >=20
+>=20
+> Yes, the mdf-dai node does not represent a real hardware.
+> I will remove the st,stm32mp25-mdf-dai compatible and move audio properti=
+es
+> (e.g. #sound-dai-cells) and audio graph port to the filter node.
+> This should not avoid to preserve the IIO/ASoC driver separation.
+>=20
+> > > > > +
+> > > > > +          "#sound-dai-cells":
+> > > > > +            const: 0
+> > > > > +
+> > > > > +          io-channels:
+> > > > > +            description:
+> > > > > +              From common IIO binding. Used to pipe external sig=
+ma delta
+> > > > > +              modulator or internal ADC output to MDF channel.
+> >=20
+> > Especially if the example is accurate and this just points to its own
+> > parent node...
+> >=20
+>=20
+> Currently in audio mode, io-channels property allows the AMDF driver to
+> retrieve the filter=E2=80=99s IIO device and its IIO channel. AMDF driver=
+ uses the
+> IIO consumer APIs to configure the sampling rate, control acquisition and
+> set the buffer watermark.
+> An IIO device is associated with each filter to share the acquisition
+> control between analog and audio use cases. (DMA management ...)
+>=20
+> I think that an internal IIO mapping could replace the self-referencing
+> io-channels property while retaining the existing consumer APIs.
+
+If you can, that would be neat.
+
+Feel free to dump a new dt-binding here as a reply rather than doing a
+resubmission if you want feedback on the WIP.
+
+Cheers,
+Conor.
+
+--gPFBeCAOvFBCo++2
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayMsTwAKCRB4tDGHoIJi
+0snFAP9Mt3hQPe6DjB+knKjDQzMbeztNkg2djl8TbnlFz9xgrwEAyrK541acslaI
+G3N9/smZi/x/6Dyg3fxXW0vNgwjFyA8=
+=FY8u
+-----END PGP SIGNATURE-----
+
+--gPFBeCAOvFBCo++2--
