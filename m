@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521793;
-	b=PXwVK9BhJcOB5zuVnWW80lWCMLmjjYWR8cym7GgBi8neC3sJLVIyNJXBGGGYfgcbYgzo
-	 MRQYZSlUjXYyVl3+fWgcJEqk24k+YPhsPFuq5L+EifhVDoa1ZC7ABb3gtRCm/HyAPQPlR
-	 gc6JuW1ekSnbrWPpDsDeHlRk4ZIn4qqdLR/FKc5RiqpKXvKEamT9aQidUTUz+Tf7wohwv
-	 G7T2TTiUtC/f1Y9t8Oknlk875ALNX5WA5RATZ/o/OqCCh4jMMnYmz4aL9NJv6mWPKLxrQ
-	 2/E6pFUmu2ft/yTMCXSjULxp0V4uExR2Aitkq16pn6ayzETjoueDpfADChANwQT9jjg==
+	t=1797521970;
+	b=12M9Zak2o68W3PnrlvCBTJJ43nYzd5H96Ij3TpOt6OZMiEibDrY+7/vvllQGtB4D3evn
+	 YYG9MZ09tiXRY5SSigy4XXH1eIk5w7M3pnFnIdZ2VyWXSX4p8VS3c0PFIWdr9feJu8U2e
+	 LSzkSw2zh6AY5lMcdMfqmgZzJBCNc6xHmBiBT8wDNJpH00VeBJIa1gxeiOnE/LrChPCik
+	 Tmpk4EFu1Mk2lWk/2HTk84tF1LzhMB/F1ZcQE/UR5hxlt38akx1mU5p1eCZzCzO/ONoF+
+	 ssrKBFoTRU3TMTYB75TFZOSERdvgAJdd7B2qsXPieM7gIH87o+MRNWsAmVnL+trTiAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521970;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hzM2ls6vLRPD2RKR1iXRWmpyhxVKzny5TfiYOQvPFdI=;
-	b=jzUzh7PkpQHK14Ckj/GZ5HNyv0ZBznm0/v1X0GLlBrs5TR3zmxkBc48p8nVvduGIZpzR
-	 jA2LynsFq/gcsKKTdKhNqnSaz251XJ8FeimNuzJ73187E1EcBUAOC4vYJXmxP/xW0o6xc
-	 mnLC/iD9yYmJzee3RIK2Q1dBbJAuDvcmNbJ3aC0XbF5IkacTciB5IXU3h9TmE2BK7kc9p
-	 KruaZNNmBTVDpjc9Xga3kAmWTepPd8xY6Z5t0dPOk3zuA/SHbV4mW6ff+A9SSPmGjYUth
-	 fWu48BwSCU9b00PbVNck+gZIQhLCDFqAsyAglZZ+GyBCcgXuDtqC35AVVU1dt2aBEDQ==
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
+	b=Z0PHYei8TIh7587L/rlTe3LbOAoUnYS9En30U96KSaflgyip42c/JugV5I/jYmTlashY
+	 qlJw03UgBi5uEB8bmdZPfPREVHmMpm6mCeLXFnXNEaY/RYfc6ip1A4XWOJugjlt2SvoWK
+	 ykwWvVIjsSwQIzFi9QMkQipl5yEr/l12upD+OwWLYx5wWVbemG9dFT7TTbPNBKUJk8eYG
+	 8gZmuNa33oB00FT9skyUH6yhx6oBQV3/uKAceGR0kV//+EzPFKZSwBBdbReHh4NUo5hLT
+	 PHvqrqrC38KoS0VzEa7cWyIvqMxPUDZONB7BPkgjJjkfVtZjNW+PFmnY4ehi+OLrwlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlGkDw+9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A2B606A31D;
-	Thu, 17 Dec 2026 15:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF0C606A31D;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlGkDw+9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3EB11F000D9;
-	Thu, 17 Dec 2026 15:36:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIQpye6V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFA21F000DA;
+	Thu, 17 Dec 2026 15:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521793;
-	bh=hzM2ls6vLRPD2RKR1iXRWmpyhxVKzny5TfiYOQvPFdI=;
+	s=k20260515; t=1797521969;
+	bh=dfVgAXHUktXVxSHZ52YJBIU0cK85/KzOT7M0TWUOdSE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nlGkDw+9z520q21W/o2wiCUOnqTKJcbZ3PcSiZ4BiQ/uodZ8rV7nF4fxIbJcdMUvu
-	 PHoG/w6SYQFk/WLb8M8XWcpyWIGJJRUIWMPFIK4GfQ9Hmr9eSVnMNXxrC/9lX9yqIp
-	 TM4TctdkG2HHMVeQQAx68UpI/x6pFSR3ZpXg7cpAdMs4PXWa1I6DaxofLFUkBTXUIC
-	 5rXq11rMxtE28y8KjOWFFoEtlEo11fuAGV01MvzGWMpUESuYlIKK/8qqX/0dZnqaQP
-	 kb30caZ0aijUZWZOZNv1FdMIfDBtvfi88Q2dN/pAaEiKtLjM/JL8Jm+A6Rmd3P4ZZ1
-	 dsgWePjO8wU9g==
-Date: Thu, 17 Dec 2026 09:36:31 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Frank Li <Frank.Li@nxp.com>,
-	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>,
-	linux-i3c@lists.infradead.org,
+	b=dIQpye6V7XaVD3/x/kR6QM+Ml3LkkYWVXsz53a/w5rkygnc0NRTrvbxmGKrSMpbNT
+	 PIAdj26hxDypnXRNM2hWZGntmoEpEIFbVLlidCvkiJdPBan7B+/I7ZVjRbn6m7lZjs
+	 41BluIK4ZDzE3UliTdhc/c8pZmuM088PaielV3k+B35rfdj2o3UJBWEEqIqCo7nMsn
+	 jxoggBCvdEwMNLZqoUfdw6hQlM82xK0o6Ml5/xl5ZTj+ldr7zZDG3jxC03D+Z2rhXx
+	 JSpzRPLW6gdb9i2DBE6D1EI/iwjmpxUwh30SyiTyQRaucZy6fXc67O9kaxLPt6l5i7
+	 FvwigbTnBQqWQ==
+Date: Thu, 17 Dec 2026 09:39:28 -0600
+From: Rob Herring <robh@kernel.org>
+To: Anatoliy Oleinikov <admin@wizle.tech>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	devicetree@vger.kernel.org,
-	"Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-Subject: Re: [PATCH v4] dt-bindings: i3c: Document generic bus timing
- properties
-Message-ID: <179752179095.334814.13470096058777937695.robh@kernel.org>
-References: <20261211-i3c-bus-timing-binding-v4-1-28f730952557@aspeedtech.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Robert Marko <robert.marko@sartura.hr>,
+	Bartosz Golaszewski <brgl@bgdev.pl>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: gpio: Describe enable GPIOs
+Message-ID: <20261217153928.GA335147-robh@kernel.org>
+References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
+ <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,68 +66,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-i3c-bus-timing-binding-v4-1-28f730952557@aspeedtech.com>
+In-Reply-To: <20261215-gpio-wdt-enable-gpios-v4-1-864dc3536a14@wizle.tech>
 
-
-On Fri, 11 Dec 2026 18:54:10 +0800, Billy Tsai wrote:
-> The push-pull SCL period is normally derived from i3c-scl-hz, and the
-> tCAS/tCBP periods around START and STOP conditions from the SCL low
-> period of the applicable bus context. The open-drain SCL period, the
-> push-pull SDA output hold time and the clock-stalling SCL low period
-> come from controller defaults. Board-level trace length, pull-up
-> strength and capacitive loading can require different values than
-> these produce for a given board.
+On Tue, Dec 15, 2026 at 04:34:19AM +0000, Anatoliy Oleinikov wrote:
+> Some boards gate the reset output of a GPIO-fed watchdog with GPIOs: it
+> resets the system only while those lines are asserted. The TPV706 on
+> the TP-Link SG2218 switch needs two active-low lines.
 > 
-> Document properties to override these, naming them after the MIPI I3C
-> Basic Specification v1.1.1 timing parameters they adjust:
+> Describe them as enable-gpios. They have to stay deasserted until the
+> watchdog is fed, so a gpio-hog cannot drive them.
 > 
->  - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
->    tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
+> The common GPIO consumer schema allows a single enable GPIO; allow two
+> for linux,wdt-gpio, as it allows more reset GPIOs for mmc-pwrseq-simple.
 > 
->  - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
->    tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
-> 
->  - i3c-pp-sda-hold-ns
->    tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
-> 
->  - i3c-cas-period-ns, i3c-cbp-period-ns
->    tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
->    Parameters). These carry the protocol minima as constraints.
-> 
->  - i3c-sr-p-scl-low-period-ns
->    The SCL low period held while a Controller stalls the clock in
->    the T-Bit phase before a STOP or repeated START, per Section
->    5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
->    specification describes this requirement qualitatively and does
->    not assign it a dedicated timing symbol, unlike the other
->    properties above.
-> 
-> The SCL high and low periods together define the SCL period and duty
-> cycle, so each push-pull or open-drain pair is overridden as a whole:
-> setting one property of a pair requires the other. Any property left
-> out keeps its default.
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Anatoliy Oleinikov <admin@wizle.tech>
 > ---
-> These board-level I3C timing overrides were posted as part of the
-> AST2700 I3C HCI series. The DesignWare I3C master driver needs the same
-> properties [1], so the binding is posted on its own here and the
-> AST2700 series will be resent on top of it.
+>  .../devicetree/bindings/gpio/gpio-consumer-common.yaml | 18 +++++++++++++++++-
+>  .../devicetree/bindings/watchdog/linux,wdt-gpio.yaml   |  8 ++++++++
+>  2 files changed, 25 insertions(+), 1 deletion(-)
 > 
-> [1] https://lore.kernel.org/r/c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com
-> 
-> Changes in v4:
-> - Post separately from the AST2700 I3C HCI series
-> - Use folded block scalars for the new property descriptions
-> - State in the commit message where each default comes from and that
->   the SCL high and low period overrides are set in pairs
-> - Collect Frank's Reviewed-by
-> - Link to v3: https://lore.kernel.org/r/20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com
-> ---
->  Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
+> diff --git a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> index fa0148758b4b..3be0412ed230 100644
+> --- a/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> +++ b/Documentation/devicetree/bindings/gpio/gpio-consumer-common.yaml
+> @@ -18,7 +18,6 @@ select: true
+>  
+>  properties:
+>    enable-gpios:
+> -    maxItems: 1
+>      description:
+>        GPIO connected to the enable control pin.
+>  
+> @@ -60,5 +59,22 @@ allOf:
+>        properties:
+>          reset-gpios:
+>            maxItems: 1
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - linux,wdt-gpio
+> +      required:
+> +        - compatible
+> +    then:
+> +      properties:
+> +        enable-gpios:
+> +          minItems: 1
+> +          maxItems: 2
+> +    else:
+> +      properties:
+> +        enable-gpios:
+> +          maxItems: 1
+>  
+>  additionalProperties: true
+> diff --git a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> index ae85f1b39206..c56f2f32d2be 100644
+> --- a/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> +++ b/Documentation/devicetree/bindings/watchdog/linux,wdt-gpio.yaml
+> @@ -18,6 +18,13 @@ properties:
+>      description: gpio connection to WDT reset pin
+>      maxItems: 1
+>  
+> +  enable-gpios:
+> +    description:
+> +      GPIOs that gate the reset output of the watchdog. It resets the system
+> +      only while all of them are asserted.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Just rename this to something else. The semantics of this are different 
+than any other enable-gpios user.
 
+Rob
