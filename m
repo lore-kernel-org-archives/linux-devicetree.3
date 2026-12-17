@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535103;
-	b=fKpKhafDlhCWRYsoSZjne27TLap7gDLmqVbPR0aogb5P6a19WfRRpIPHj4UBRVng5r+s
-	 Se9v0l3mR6fSHMzRP5uSUSAWPeOz6C1gCkBV6gsOaOnYP7rbIlFfJHI8OZadd/6bE3m/2
-	 Gw/y/4ZTcyAa/etZeCRn/TGDWP2DhcLieYAt6YU7CYyzaHZHDwxp2SEkpqewIp8hKCqSN
-	 sFpmYiYFwDrYybpYThqSck3AFowsifadXjduSF0xWOXuLRrPRHggEl6FQTaTrjitlqTU2
-	 APuK5VVVHiCtaQobw9e7WWIY0gglyLHz/TXBc2KzFGMD1/jDuwHXV7SieK1SIFnkWQw==
+	t=1797535104;
+	b=aaZ0Vpfwc7NiaDhn4R/FmRFhYzBVJYZ5X+tMvp1XG6nwl7Bk4cs4jlU4Jdiuyi+8tER1
+	 5WEoCO0qrY6cVpyGlsH9TR7PJ1jSYfaFgb0v/ltiQYyx6nvSpNlydVCnw/4nTAaIuVEMf
+	 luSBXZ3UFXe5jTSfB2XMm5oaJ5u6scZkqR7VzdBhVTr2qaYD0ReEm+94vLyK/a9OAYFLi
+	 rEHPikgo3yX25Bm65dkVR6srU1Xy9E6K8XvkaVdFKx2N/WO7iPBclChB35AI+lPRiT/vd
+	 HWEcFYaN5+C7ptRU9J7uY4jwCTs98LKWeStEMONXAJK2Dzp1dw7/X0FQGLXXtyYzUcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535103;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=;
-	b=4RspUaYhG/2+xn4Y2hdXmSzPDFvWwoiv3wd4rZUjCpzi0sGrz2rN+R+IqM6cmWsU41LO
-	 /PUSZr+MnHItmGQC6RgH3U5M7nzei5qkHGXfec8NN5UJMZJPbfq1X/iEgzVhxC3+Amsvk
-	 cjlCQ54S/GW/J0t+7qu9hGlQrp4vAxAa87Qf2UORT+IQSgf+phb59VfsH1QvGPU8J1+QK
-	 jQnWC9QTZv4XUuWSN3RLT6bMe7kOqQyKLL3DBLpyydLYD+3kJvdsRym3i2cb9AWIRZiNy
-	 YqiE+8y62JJONLcQ/5AVf0wcvawUC+mQDMFtCpiu8CwIFJ05HBPhhPEz/qaBdq0U7+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lzW3/5nwU1W81j5ejAdtgC5NKADiZ6mk7aw3T9wAr8k=;
+	b=aj16hhyChs/BprXe2f3/3T61VNhtnKMl3Bs9lclakEXuSD+ZliYpiilAy3WImlTjVemL
+	 INayvi8TxXdt/sv+Rm+bIp7qP8+K9vDXNZfZrpmUhoYU9GsS9wxyAB1fGBf0bzr28Z8Dy
+	 9qAIQfl+mD6cwt7irk4upInI94EtguT0fpc+ARGznkVJqbCCmh2aH0wNSMul2YbfQ2IsO
+	 //pm3F7o6d78orDhLaKPNYuTnKVc/dOdq1rJYQ3fNJzbXAVgyuWapVeqUBV9xci5jujoY
+	 j3wz/mQbIaBADp3RAcQnKPP3UmHPI3XWnQsMsN9Aby1RqkrN65Jkkzu2UXJWzKTuHYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=h7wnLWdY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B1+7uWmg;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFr51rJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0288B606A323
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0288B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF81606A687
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=h7wnLWdY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=B1+7uWmg
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id DE38713806FB
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:18:20 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:18:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797535094;
-	 x=1797538694; bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=; b=
-	h7wnLWdYwciYHVbOTuRFhAWK1Cth+s+HMCjGDZp2qMtLRRfjiiIRRSEMrBuNN6ZP
-	RWGhcmz7tZMKv0Vw/384akyJ3m58W7lSti89w+AzuYajrKF9H+/3fxK8HwIuPF8d
-	9nxLlO0THl4+YmRkVQ+0T4ZQ7x4LPCv+mCB8WOHWlB+2KzoKopQ7Ti0XUPOMvLNF
-	w3bcCDjNq5E2ueHe3JTynNa4U5ccJI4cJMayVSqGZr/5fIto0VDkiMemsSe0QSWh
-	vTwQIKP/w+qLke828MposDHR67iTlRNHrjnPys5mFqCEvgJ2hek1nt/rzb+MKjS8
-	EeIrkefHuNCEk7c41bZYyQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797535094; x=
-	1797538694; bh=GcPDTaNR8a2khjbLRkFlZdsv0Y+bcbrlAknkxCNj4iM=; b=B
-	1+7uWmgjkxjxG7v1Je8C3DY67zFecZABaOir7oxCrjvRE+HBqaH0K6MTROd1Lwr/
-	35V8xz3GKnnD8dwfKk1WM/94GC9VR+xHqStI4nJq0ByM6OQ7OuoaOVjB8YuItN9g
-	+kvTUoZ7kMxru7INXWJ/o7NNGMeJbkgmvHv7TSVKDt5U4OCWJ1o7a+r/Lf6ydm1l
-	5sRJyapjzuYdOy932DLkO2wwIoYOkVA8l+j0UObLgnX+qATLSfx/mtNbCdysfwQn
-	fZOn38EzEaPPKyASokt1Yr6tnLTlRn/sFkwjwCZf9uGXW3RPNeT8W6161snF6j9B
-	aCoXJNOCmdj3czKof6W/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797535094; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Cur6JRB6cG/yew90YNtzsJNlmAtnJTu7kPMuuuY+cYY0Ef/
-	KiwrqSdqTw5ti1JBstkn4qNiMl5bajW4quPugawKshjlWUguvJep7xlk7vkPQm83
-	Vx4rtCvXd3O9+ix2KaOMouSPOgs1hkLCwwLQivA/F38UA3f27iWsM1A/X8T3f4n4
-	3FXa8e5MV8vyHJPsAnTAg9H1ZeoCnzuxYwtKeckYEC2vWuqGR9p1h4x3C/38HXYY
-	Bwr3l5TLl92p3ea4/yBmilnLkhHGV11G/roPaNzntsdQX2kzZl4MYlXp6iFAAVT+
-	QKXN4wh7kBfDDhPAGoiloZb5YHPFWyyAYnJh3AA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:NcInxaOyFAfc/SLNFV+6eRffHnXb4E1hRgLGrJ3eAkQ=:UE4wwWrNBNmq8XBh9thwTUCjUCDSFsaaYuZg2jooYD8=;
-X-ME-Sender: <xms:cjUka-o8xaAabaFjQgCNX7fnTK36AOIlmPGr_0_ng8DKM2iCz26wsg>
-    <xme:cjUka3f_-5fw0KMhXQo7wFN5VailREv1U6DjwhtUVolW7lOfmyzw0NT3EioRi1IS1
-    zL2XQbP3dTeGbbZNrzuk1pEqjDfvSJZ5kqThAzxB4OZHTuv2H1C5FM>
-X-ME-Proxy-Cause: dmFkZTFiyuj8OCF1qmFv2NLwv3lS8GCX75dpJRImi8S5lru/1k3+I/7PI86ZBaSfeQBJc3
-    UPQaKfPqbh33guMHMY5jHPnqVQh0RdLpbukfgXG1HUfAJ+YfZxNj1JjvL/4FmGUjkOnvEa
-    X09BJiWUuuuNwkSaYa81IwOhjmzJurhfAqKDweFuzgObkyNSn7XOB+E2fMQiiMBGic2ApZ
-    lFnapHQG39TgPOCpi7aF8b7aju7vTavo1VciExbgdd+hZbiXosHaU0sjKWDV901qbgACoE
-    GkrCg9rV9lzzXfmBlN1WwnuvBqJYmWAATwKaRMHaaW1r2+CV5yxwbBtfzKaD/R2S9LZfUm
-    +qSJOFPdNvMITrKbEr/uQHqSweUoFLU38vZy26uUtYhthY4k1jtM42w6JUnWURWLCiPkWN
-    qFsAmSzDJttPLW1Q/r/B6OB8rJBDIY78VhbFgGdgSmfqHB6p+Dlq0Z5OPbF0nxdrefi1qe
-    aW5n7N4glu5BMANDdQUoaI8B6GfY/O2loi5ab8k9gw30nBkopnQXc5wWOYjktaqA65bAVR
-    +XHiIxuP/nRM8hPc06jARPWdoNZ+HMLR5zavJPcty9V4d2gFhlyx7Mr1HfEIaO/E8mU+sp
-    bKPBa65/VFY2eFUM20/RQDa4ZszDKOuS2k2+amICHidKV/RgMrngpJ7+1GeA
-X-ME-Proxy: <xmx:dDUka0pbNwHiw31NRHpAAcV7SQhG6Ep7olUOMHgy2hfk083loUP-WA>
-    <xmx:dDUka28kUEJQikYKKlD5CU0yPIkVmHwKnMlbn-xxAgdktW0oLDLwbA>
-    <xmx:dDUka63fJM_ykqE9i1cwNo8AFq4V8-moqrAbpPhjYEoWVzq5VxyKwg>
-    <xmx:dDUka5BpadYvSEnp0JkkyzBnpKpqeLYSDbvz48C2l5wy-IVMkbJppQ>
-    <xmx:djUkazDdHznd7ZzGeHgNWfswoLFgZ4ws1nRZ_k9EVYG9QjdUbyApNHNc>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 89C2EF8009C; Thu, 17 Dec 2026 14:18:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFr51rJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A9E1F000D9;
+	Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535103;
+	bh=lzW3/5nwU1W81j5ejAdtgC5NKADiZ6mk7aw3T9wAr8k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kiFr51rJWJcGQIG4FlHyM4ySmx2jdajsZpK9Pzshx2dMychU7hx0tcEJVzAsSgGoh
+	 07s045xt/17N+X2nHpzAPa6b5Tca4Q0G/wGU2K7sGMLq1OdKweQKKo94qqrRQqCZP5
+	 FG95amqWnSLhVo5YhuRhhhVjMOEXNv/X/zXNUg0W+AjBs5L/defuUMkP94ulX86RO5
+	 xLM2LjOvPL2MfpyojMC2J1VehATB3hPkzNSrG9YInnkjm9OT+wCr+l+OcM9AHf4ueg
+	 LLheeuqiVYYkXGJcZXB8rj2q2o4/yLt8Xj6wHkHJcdxOr4SN8i1DS3LlarHoyF4fw0
+	 j6We9Y4LO6/Pg==
+Message-ID: <sashiko-outbox-276032@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/36] media: qcom: av1e: Boot the VPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217184700.2460913-12-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-12-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,134 +60,287 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlcNyVgdaXXB
-Date: Thu, 17 Dec 2026 20:17:19 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Message-Id: <cc4eedaf-626d-428b-b1c2-ed0922e3488d@app.fastmail.com>
-In-Reply-To: <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
-Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 19:18:23 +0000
 
-Hi Biju,
-
-On Mon, Dec 7, 2026, at 19:31, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-> binding.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-Thanks for your patch!
-
-> index 655154534c0f..1db1d1c70229 100644
-> --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> @@ -52,6 +52,7 @@ properties:
->        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
->        - renesas,r8a779g0-cpg-mssr # R-Car V4H
->        - renesas,r8a779h0-cpg-mssr # R-Car V4M
-> +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
->        - renesas,r9a09g077-cpg-mssr # RZ/T2H
->        - renesas,r9a09g087-cpg-mssr # RZ/N2H
-> 
-> @@ -75,6 +76,7 @@ properties:
->          - extal     # All
->          - extalr    # Most R-Car Gen3 and RZ/G2
->          - usb_extal # Most R-Car Gen2 and RZ/G1
-> +        - sciextclk # RZ/T2N
-
-Missing "tck"?
-
-> 
->    '#clock-cells':
->      description: |
-> @@ -108,6 +110,21 @@ required:
->    - '#power-domain-cells'
-> 
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,r9a07g076-cpg-mssr
-> +    then:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          minItems: 2
-
-3
-
-> +        clock-names:
-> +          items:
-> +            - const: extal
-> +            - const: sciextclk
-
-Missing "tck".
-
->    - if:
->        properties:
->          compatible:
-
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> @@ -0,0 +1,24 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-> +#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__
-
-..._CPG_MSSR_H__ (also at the end)
-
-> +
-> +#include <dt-bindings/clock/renesas-cpg-mssr.h>
-> +
-> +/* R9A07G076 CPG Core Clocks */
-> +#define R9A07G076_CLK_CA55C0		0
-> +#define R9A07G076_CLK_CA55C1		1
-> +#define R9A07G076_CLK_CA55S		2
-> +#define R9A07G076_CLK_CR52_CPU0		3
-> +#define R9A07G076_CLK_CR52_CPU1		4
-
-R9A07G076_CLK_CR52_C0 and R9A07G076_CLK_CR52_C1?
-Cfr. Table 7.2 ("Specifications of clock generation circuit (internal
-clock)").
-
-> +#define R9A07G076_CLK_CKIO		5
-> +#define R9A07G076_CLK_PCLKAH		6
-> +#define R9A07G076_CLK_PCLKAM		7
-> +#define R9A07G076_CLK_PCLKAL		8
-> +#define R9A07G076_CLK_PCLKH		9
-> +#define R9A07G076_CLK_PCLKM		10
-> +
-> +#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_H__ */
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] media: qcom: av1e: premature PAS metadata release before
+  firmware auth
+- [Medium] media: qcom: av1e: lockless core->state read race and missing
+  ordering
+- [Medium] media: qcom: av1e: inverted IRQ teardown and clear order in
+  av1e_vpu_deinit_vpu()
+- [Medium] media: qcom: av1e: missing IRQ_CMD strobe in
+  av1e_vpu_init_top_regs()
+- [Medium] media: qcom: av1e: missing RSTACK deassertion poll in
+  av1e_vpu_soft_reset()
+- [Low] media: qcom: av1e: 0xf masks truncate RET_PRODUCT_NAME and
+  RET_PRODUCT_VERSION
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 6f6f9e8432a475e5cc0dbd9ea012a0fa8c6e9b8f
+Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+
+media: qcom: av1e: Boot the VPU
+
+This patch adds the INIT_VPU and GET_VPU_INFO boot commands to the
+Qualcomm AV1E driver after firmware loading, along with interrupt
+mask/clear helpers and an AON NOC soft reset on teardown.
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
+/platform/qcom/av1e/av1e_core.c
+> index 6372114289466..39b8b2c3d216b 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_core.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
+> @@ -17,17 +17,53 @@
+>  #include "av1e_hfi_queue.h"
+>  #include "av1e_vpu_common.h"
+> =20
+> +/* Load the firmware and boot the VPU: INIT_VPU, then GET_VPU_INFO */
+>  static int av1e_core_vpu_init(struct av1e_core *core, const struct firmw=
+are *fw)
+>  {
+> +	int ret;
+> +
+>  	av1e_vpu_init_top_regs(core);
+> =20
+> -	return av1e_fw_load(core, fw);
+> +	av1e_vpu_init_cmd_io_space(core);
+> +
+> +	ret =3D av1e_fw_load(core, fw);
+> +	if (ret)
+> +		return ret;
+
+[Severity: High]
+Does av1e_fw_load() release the PAS metadata buffer before TrustZone
+authenticates the firmware?
+
+In commit "media: qcom: av1e: Load the firmware", av1e_load_fw_to_memory()
+frees the metadata right after loading the segments:
+
+drivers/media/platform/qcom/av1e/av1e_firmware.c:av1e_load_fw_to_memory() {
+	...
+	ret =3D qcom_mdt_pas_load(ctx, firmware, av1e_fw_name(core), NULL);
+	qcom_pas_metadata_release(ctx);
+	/* TZ may have taken the image before the load failed */
+	if (ret)
+		qcom_pas_shutdown(ctx->pas_id);
+	...
+}
+
+As established in 3a99f121fe0b ("firmware: qcom: scm: Introduce
+pas_metadata context"), TrustZone on post-SM8450 SoCs requires the
+metadata buffer to stay mapped from init_image() until auth_and_reset()
+completes.  Freeing it before av1e_fw_load() calls
+qcom_pas_prepare_and_auth_reset() (or before qcom_pas_shutdown() on error)
+lets the tzmem or coherent DMA buffer be reused while TrustZone still
+references it, risking a TrustZone use-after-free or authentication
+failure on cold boot.
+
+Moving qcom_pas_metadata_release() to after
+qcom_pas_prepare_and_auth_reset() (and after qcom_pas_shutdown() on error)
+would match qcom_pas_start().
+
+[ ... ]
+
+>  static void av1e_core_vpu_deinit(struct av1e_core *core)
+>  {
+>  	int ret;
+> =20
+> +	ret =3D av1e_vpu_deinit_vpu(core);
+> +	if (ret)
+> +		dev_err(core->dev, "VPU deinit failed %d\n", ret);
+> +
+>  	ret =3D av1e_fw_unload(core);
+>  	if (ret)
+>  		dev_err(core->dev, "PIL unload failed %d\n", ret);
+
+[Severity: Medium]
+Can a concurrent open() race with av1e_core_deinit() or observe partially
+initialized core state through the lockless fast path in av1e_core_init()?
+
+In commit "media: qcom: av1e: Power the core on at first open",
+av1e_core_init() returns early on READ_ONCE(core->state) =3D=3D AV1E_CORE_I=
+NIT
+without holding core->lock, while av1e_core_deinit() leaves core->state at
+AV1E_CORE_INIT across VPU teardown:
+
+CPU0                              CPU1
+av1e_core_deinit()
+  mutex_lock(&core->lock)
+  core->removed =3D true
+  av1e_core_vpu_deinit()
+                                  av1e_open()
+                                    av1e_core_init()
+                                      READ_ONCE(core->state) =3D=3D INIT
+                                      return 0  <-- bypasses removed
+  av1e_core_power_off()
+  av1e_hfi_queues_deallocate()
+  core->state =3D AV1E_CORE_DEINIT
+
+In addition, core->state is written plainly without smp_store_release() in
+av1e_core_init() and read without smp_load_acquire(), creating a data race
+and allowing a concurrent arm64 opener to observe stale core->hfi or
+core->vpu_info fields.  Later commits "media: qcom: av1e: Recover from
+firmware exceptions" and "media: qcom: av1e: Add runtime PM and system
+sleep" switch the writes to WRITE_ONCE()/cmpxchg() and check
+READ_ONCE(core->removed), but the missing acquire/release pairing remains.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers=
+/media/platform/qcom/av1e/av1e_vpu_common.c
+> index 05bba0311e89b..70ecfc4c6fadc 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+
+[ ... ]
+
+> +static void av1e_vpu_int_clear(struct av1e_core *core)
+> +{
+> +	u32 val;
+> +
+> +	writel(AV1E_TOP_AV1E_IRQ_CLR_WAVE6VPU_CLR_BMSK, av1e_reg(core, AV1E_TOP=
+_AV1E_IRQ_CLR));
+> +	writel(AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK, av1e_reg(core, AV1E_TOP_AV1E_IRQ=
+_CMD));
+> +	writel(0, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
+> +
+> +	val =3D readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
+> +	val |=3D AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_CMD_DONE_BMSK;
+> +	writel(val, av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
+> +
+> +	writel(AV1E_CONTROL_REG_VPU_VINT_CLEAR_VINTCLR_BMSK,
+> +	       av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_CLEAR));
+> +}
+
+[Severity: Medium]
+Should av1e_vpu_init_top_regs() also strobe AV1E_TOP_AV1E_IRQ_CMD when
+clearing stale TOP interrupts at boot?
+
+av1e_vpu_init_top_regs() writes 0x3ff to AV1E_TOP_AV1E_IRQ_CLR without
+strobing AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK or clearing AV1E_TOP_AV1E_IRQ_CLR
+back to 0:
+
+drivers/media/platform/qcom/av1e/av1e_vpu_common.c:av1e_vpu_init_top_regs()=
+ {
+	...
+	writel(0x3ff, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
+	writel(0, av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
+	...
+}
+
+Without the IRQ_CMD strobe used in av1e_vpu_int_clear(), latched TOP
+interrupts are not cleared before av1e_vpu_init_vpu() unmasks WAVE6VPU,
+and AV1E_TOP_AV1E_IRQ_CLR stays stuck at 0x3ff until the first
+av1e_vpu_int_clear().
+
+> +
+> +/*
+> + * Soft reset of VPU and V-CPU through the AON NOC reset handshake, befo=
+re the
+> + * block is powered down.
+> + */
+> +static int av1e_vpu_soft_reset(struct av1e_core *core)
+> +{
+> +	u32 ack_sel =3D AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_ACKSEL_BMSK;
+> +	u32 rst_req =3D AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_RSTREQ_BMSK;
+> +	u32 val;
+> +	int ret;
+> +
+> +	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
+> +	writel(rst_req | ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_RE=
+Q_LOW));
+> +
+> +	ret =3D readl_poll_timeout(av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_A=
+CK_LOW), val,
+> +				 val & AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW_AV1E_RSTACK_BMSK,
+> +				 AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
+> +	if (ret)
+> +		dev_err(core->dev, "failed to get reset ack for soft reset\n");
+> +
+> +	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
+> +	writel(0, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does av1e_vpu_soft_reset() need to poll
+AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW for AV1E_RSTACK to clear before
+clearing ACKSEL?
+
+Writing ack_sel to deassert RSTREQ and immediately writing 0 skips waiting
+for the AON NOC reset release handshake to finish, unlike the four-phase
+handshake in iris_vpu3_power_off_hardware().  Clocks and power domains can
+then be cut while the reset release is still in flight, risking a stuck
+NOC state on the next boot.
+
+[ ... ]
+
+> +int av1e_vpu_deinit_vpu(struct av1e_core *core)
+> +{
+> +	av1e_vpu_int_clear(core);
+> +	av1e_vpu_int_disable(core);
+> +	av1e_vpu_int_mask(core);
+> +
+> +	return av1e_vpu_soft_reset(core);
+> +}
+
+[Severity: Medium]
+Is the interrupt teardown order inverted in av1e_vpu_deinit_vpu() and
+av1e_vpu_int_clear()?
+
+av1e_vpu_deinit_vpu() clears interrupts before disabling the VPU interrupt
+and masking the TOP wrapper interrupt while the VCPU is still running,
+which contradicts the commit message ("mask and clear the VPU interrupt")
+and leaves a window for a new interrupt to latch before masking.
+
+Inside av1e_vpu_int_clear(), the outer TOP wrapper interrupt is also
+cleared before the inner Wave6 VINT source
+(AV1E_CONTROL_REG_VPU_VINT_REASON_CLR and
+AV1E_CONTROL_REG_VPU_VINT_CLEAR).  Because the wrapper IRQ is level-high,
+clearing the outer register first allows the still-asserted Wave6 line to
+keep or immediately re-latch the TOP status; additionally,
+AV1E_CONTROL_REG_VPU_VINT_REASON_CLR only clears CMD_DONE_BMSK rather than
+all pending reason bits.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h=
+ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+> index c6e88d41eecbd..f95ee940640a5 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+> +++ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+
+[ ... ]
+
+> +#define AV1E_CONTROL_REG_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BAS=
+E + 0x90)
+> +#define AV1E_CONTROL_REG_RET_PRODUCT_NAME_BMSK		0xf
+> +#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_=
+BASE + 0x94)
+> +#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION_BMSK	0xf
+
+[ ... ]
+
+> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BA=
+SE + 0x304)
+> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME_BMSK		0xf
+> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E=
+_BASE + 0x308)
+> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION_BMSK	0xf
+
+[Severity: Low]
+Do these 0xf masks truncate the product name and version registers?
+
+In drivers/media/platform/chips-media/wave5/wave5-hw.c
+(setup_wave5_properties()), RET_PRODUCT_NAME is a 32-bit 4-byte ASCII
+identifier and RET_PRODUCT_VERSION is a full 32-bit register.  Masking
+both CONTROL_REG_RET_PRODUCT_* and GET_VPU_INFO_RET_PRODUCT_* with 0xf in
+av1e_vpu_init_vpu() and av1e_vpu_get_vpu_info() discards bits 31..4 in
+core->vpu_info and the boot logs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D11
