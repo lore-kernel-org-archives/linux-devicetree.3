@@ -1,66 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532995;
-	b=VIzCVo9+xGua3eS6OwojpLGLsVlvteauOnWrPjB0r4/QLGUc37BCfjla5SJJBk9G8/o8
-	 pBFnQkxsFUnzLNFLOLEQ/1KIMFX5Ph51DVM6A9Gb/1uDGDERWzo6SUbMrTFJAeXTeq+tC
-	 eDsY/jP0Z2Gvh1I0HiDa7xrfoq572p+pSMuASjJVWUKSZpnGQPAEKB+DXsKBzeiR4e46E
-	 fKy480UjrAXTHOVTZ2wiDnQko6as9Gffz3IpqowC4BwkUTZgQ51Hc2u9Lbtp9avaOlMq8
-	 v36WCbBQWnmDdIUjM0eJAGjgIZNsOqxbYBV6QXvoeN2XCGPS/DI8Mlc6cCHdj2PDFqQ==
+	t=1797533232;
+	b=R1ONZbS5ZsR+VpgLt1mOB4Uq1U159iZDFC01wekWPmvsMIwp3pTnN6Ajb5pX5CLMPuFw
+	 aOHnaqwC+nsU2qsOw8g1ztqDcbcdgvf5gdEX7xN3nroEYM4a22AlQHw0Bhsj9SLPal9Pj
+	 OfOQF+a/F3zaZDQu9RhPoon8FmKYDitCtV8iE4yGiMEVOlX6WPB3sq6gsdeZza3Gv1dV8
+	 xC7XxZqwKXjAtJv4pztZqDe9rdWWqb6VeHFQucOPRMAxhRxP/eZ7C/f8Jg5sR2scq/jil
+	 Dq/HRZHNrbKyv4743xGqFVHlBoR4wgCslqGsuOS0BGVzpl4nqOwqz19oR2IKzmxIIXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532995;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5JrAUCEE0QtqHvb2PxlsuKLnRmlLWGWRf12BYaXcgeA=;
-	b=yY8cjDwrMbDrDhY8LO/16BMFzQhQM4fjY+goTijBAWBnaE3UmDiO9ex0UwmYUV0uTT6A
-	 TPrI9hAjUjcqV8RyLJ+IlIwHDJ3y+gaUXrq2dgSYXJTHM9V8eXQJEWpwxnfJnu6Y0Mei3
-	 DXX01JzuU8kkl52v1q3gMBD29r+SVwbCBPAIJB8Ye/VouWYGqi0ZM/PMcqh3hdJLs4g2p
-	 BEVfwl0t7U5fQKOyXlS8FbieTtVATfFrmSQKwRlNR6gBcFfUKCzoEAsXJxcneRibmdV66
-	 AFxHPJBYpP07Yw+yLSZ8Zi3rh4ni/fsvNLeycutpRA3J7B1k02NIbqDhcZwhiWe8CdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533232;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=hpwFKL8knZd7EALI93k710tTYfrovSx1H9SVqTQ5Cq8=;
+	b=t9vEPDbn5Qh0qB+GZfD7HAJHDFYEl5dp9KqFHLB1vuaeHUWdlwsS/5tBOJlz1qx6fHHd
+	 XsZCjAmkaoP81U2jU6r2UZos0Kg657e6Xt0QxtxZGqCuw2zF1bAJcblHl/tWAXgFN2BYL
+	 +qBY+LiA6jHTvAEYEEimPM+Gh3bE7xL3k5OFXTSqyTGhIPWo/8i6E84gWX2CVJrxn2uiL
+	 QOdqTG/p1BlBjsC1ZRRwct+sEC9hVDQg36BWEn91dd/fLc2FeuykWUWUmWuhG8qRl5TBB
+	 ODWQ+9Ofy7n5WZDHOX8HgQPedzRkSEWgF9EGWEwsgpHlfd6IQ81bC/ZWP6dNnUpAWjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXc7MVHN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L0ZNR9j8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dyR0ow0a;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9665F606A32C;
-	Thu, 17 Dec 2026 18:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5997606A331
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5997606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXc7MVHN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDBC1F000DC;
-	Thu, 17 Dec 2026 18:43:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532995;
-	bh=5JrAUCEE0QtqHvb2PxlsuKLnRmlLWGWRf12BYaXcgeA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NXc7MVHNejagyo7B5PaGmeCZHbkNZrfO/bEjvOvfNs8Y2LBHu6yvsud832zVJptzD
-	 qTSTP1BbHN9u+jNVgg0iMali28jm2IkL8A+++Of1Wf80NQsA5Ci/TYDeaLQQXQZ/jh
-	 psCSFriR+nzJbfvFS5jmiiHf/eMQmx7ii3zyOqDftiaUIu9PYw4LcvCGBZH6tdosVo
-	 4N3YZYCNNhwo8lim8NFyqfCxmOkdIFe2Xg8uHRraRp8uz5bnw/sv1OfCv7w1xvj1+C
-	 FumGTmq4+X8mNwfii8VfQtXVu69uXoqXvX4M8Btc5sd+Mo7diTgtcOPonisnqOqk+l
-	 TLDoLRhXY9LpA==
-Date: Thu, 17 Dec 2026 12:43:12 -0600
-From: Rob Herring <robh@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: altr,socfpga-stmmac:
- add altr,f2h-ptp-aux-trig
-Message-ID: <20261217184312.GA670774-robh@kernel.org>
-References: <cover.1797033254.git.jjc@jclark.com>
- <4c662383153b4c2a9045a70d50da90ea60f55743.1797033254.git.jjc@jclark.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L0ZNR9j8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dyR0ow0a
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8mkj674072
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=hpwFKL8knZd7EALI93k710tTYfrovSx1H9S
+	VqTQ5Cq8=; b=L0ZNR9j8wRax+bSssQr2BYq/yZ19juNTgJ7Ef5y1IU5p7VwRvr9
+	S5eaunLF5NR56YitL0pWR5DsJpG6rQ8M3O+AkdxZHMI0SlUsjVDjpi19Cj/NUHyN
+	t548zzegpcOwO0gx9BtudHOdDIjR/i4od6T9oqhhC6vY886KfJcDpIwYjzFY+Lc+
+	KYfaH0dS3RnQ7/OXdqfkeGM5OXAwAk1QI9a0Ni6uHlGIblFV/vbxLU6Ij0Nb3O5I
+	Ft9IHBcUWnR++anhF/EX93wecFpWLYt9J6+C6tdpRZvhWpMVlWHXUE7roeZzeVeZ
+	yrTTlg/bjxK5jnpfIFeQDwHgwJDcH9k0n8Q==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdcea6g7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:09 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f040c6e0ceso12149795ad.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:47:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797533228; x=1798138028; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hpwFKL8knZd7EALI93k710tTYfrovSx1H9SVqTQ5Cq8=;
+        b=dyR0ow0a0fog8NEswCWHbbMSuhHwW03czX8Gb81yZOAJAD01pT0Z1Ptg02MLQ4Fn6X
+         6hetPSit5HXEFzPgk88QT/D2SOr2NxmJNqwr+C9LLXPYAv3ijBaQQi7NGmJYxeu82f9+
+         esCAHLKIks40DfxxlfztC0KJvTFMFEajm70APkNLdnM8SKJ4Wad9BVYM1dwBCCksrnXt
+         tCo/lqiuZUWcTQpzFf+RABxjNj+55ns6MbxOlDaqPKSabn9HT+h84ay8vTIyKIgn7bNU
+         IIY5/BnFDPfI7dBvRHiqMuY2/gajhlUy1ViSRSQ9rgfEgrPiypwEPWLazjaw8Kso+3FK
+         uSTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533228; x=1798138028;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hpwFKL8knZd7EALI93k710tTYfrovSx1H9SVqTQ5Cq8=;
+        b=zzgkr+zYlx3QyuYrgsuQlaLyHBEbS6r1Gj+tP46Gcnp+6FzNUYiTe7n6m5/MyvTFgT
+         E5CVO1hiJz7lWO1wn0TJKS1llHRQcw3bXwGRgA7FF4+vHL9r7uNEbXCtFw93hpICXdZW
+         ojkJXfu36T8Ia1cPMcZfcOC9WVoKjYNJhXb4P+Dylyjp6E20sKhpsG7Qa6CzwHcYr4IU
+         FbTI9P/D0P0FlI3V1LAAoV3MoojUh84Gf+kiN1wqLqb1iIWia9LBgI5kO/BZcFbTMMYK
+         KWT4zg5MSGAzIv33zvjB9Sb8hI4NOUZPo1LrU9ocSpytOgJWgR1AV0uM26fh47Ej1Jqv
+         xRtg==
+X-Forwarded-Encrypted: i=1; AL+hErHTh7jntdt6lqCe283chff3CVEIDQPQYiOrtk6jqJkAPd+jIpUjtDOoUs80RVxPUgI1mCclJXbqNXcY@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi8n1g8vKicW4EDC7620pzIqlIhq2b36awbwBKN6cnUgjx/aYh
+	Nll3P/06995fGyhUpSRdCMINXA3DgLh99GYg0oIdU7s5jfWSLGN0263AfPMsjPSmrdol0sn6w7V
+	dDx8ArXt03rndlnlvy7kubm7Er7ZTIHuK8C/dmQO9nItiKrUjZdSrlL+Jc0zsQ8SU
+X-Gm-Gg: AZFdTZeHJyNRAZZ303oiGfcLXBNfFV9wIK/e/9FwDqfncXyg8nFjG6WaGX4MEW8jYr6
+	sl8P6bEAgIceH9SNWjfyyMTgU6mozcL8BDFbA7BSWOKaqUgwVEIpoTQmZj5p3smbP0+1Ir8g3GH
+	bNLZZ2HUkOosRC9ZEXs7k2iHrDNJ/63JF5jaF0O2CtNC6z+6N0M3kRzEKW1lycRF3oW9x8fNm72
+	eUuQlA7H/DKQGMcUK1f2EToLHpFPynFhHpzxhuNY6Mo0op58W8caRYtYez4tc9V41pqRxkVVUKP
+	vjySO/z9rOB8pJBYjifVmeRnC53vBx2/7yKbWJmN4Vq7o+kdf/Z+4pFG39ew/2gqB5s6/g98cKh
+	rOFl/dAraE+o0x92V8/UnrgwlPHmhB3JU3DHDDrFDH5xVy04M4rrkIfke0WWzBrS06Tabpx81LQ
+	FDtLZnooFsBLvk
+X-Received: by 2002:a17:902:f712:b0:2f5:63ca:fd82 with SMTP id d9443c01a7336-2f563cafe3emr6519485ad.40.1797533227778;
+        Thu, 17 Dec 2026 10:47:07 -0800 (PST)
+X-Received: by 2002:a17:902:f712:b0:2f5:63ca:fd82 with SMTP id d9443c01a7336-2f563cafe3emr6519285ad.40.1797533227078;
+        Thu, 17 Dec 2026 10:47:07 -0800 (PST)
+Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:47:06 -0800 (PST)
+From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+        conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
+Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
+        abelvesa@kernel.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 00/36] media: qcom: Add Qualcomm Glymur AV1 encoder (AV1E) driver
+Date: Fri, 18 Dec 2026 00:15:48 +0530
+Message-ID: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,67 +120,656 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <4c662383153b4c2a9045a70d50da90ea60f55743.1797033254.git.jjc@jclark.com>
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b242e2d cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=e5mUnYsNAAAA:8 a=Ock1nMDY5HKLO4wg_vIA:9
+ a=GvdueXVYPmCkWapjIL-Q:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-ORIG-GUID: jhjSrRyaDHG4re4JxwLoPhbbIsl6y6m4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX4orQFZ6r+HYB
+ LTUAvsbHZRlqwb0LM1IQbGSPMO3I1+lZf9DQH2QJLWJPmBN8NadHqnGWOIG7n3Th+7UdFl8BnKu
+ LFFlkDy0cCDL9wdRsQ3L2sjvke5/J2c=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX3dXjMf2RXMGT
+ DN0HllJ0v/E0CfkCyMtcNHli1nXegpaaQNLwUPg8NP7+OgIsICF6O97izeHaX3/ha1Wk8oThKON
+ XaT+Q1fhGlStQBC9oc5sGTJC3usjsa7RJ8M8jWigCURTQOUbxiVoi2/n79UnU9rPfY9j4cvKRJ/
+ F/r7qGDePz6cZ4/UdLTw5sQ3b1FyZtNJh2EGcW1iko4beAt8kklTs+PBHdKIe6G6tvEO+xtDaz3
+ OoAET3qvGY/w6o4wNJiGuqs+Ie9CCCkDRe/RlbEip5BtnvCWjC5W5ztsHdtASF9RU+D90Fe/i41
+ oTqGyww1UaaTIsRNYM4U3dvOoEt6RoLHm9mgIkczHLj6DeK61jrNUV016lDW5eoZ37uS13LQMM/
+ lYWRmU+BppEhyp8GJXwtthBTKNrGpcEgjXg7GTLC3SVAvX6p33Atg+rCEOLwN4Saa0OR2IhlbQW
+ 1/3hqQRHfbHDdPFYTbw==
+X-Proofpoint-GUID: jhjSrRyaDHG4re4JxwLoPhbbIsl6y6m4
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1011 phishscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170074
 
-On Sat, Dec 12, 2026 at 07:29:03AM +0700, James Clark wrote:
-> On Agilex 5, the trigger input that an EMAC uses for external
-> timestamps, auxiliary snapshot trigger input 1, comes either from an
-> HPS pin or from the FPGA fabric. The ppstrig_sel bit of the EMAC's tsn
-> register in the System Manager selects which. Which one is right
-> depends on the board's FPGA design. On the Terasic DE25-Nano, the
-> trigger can only come from the FPGA.
-> 
-> Add a boolean property for an EMAC whose trigger input 1 is driven by
-> the FPGA design. As the FPGA design is often loaded at run time, the
-> property will usually be set by the overlay that goes with the design,
-> which has to be applied before the EMAC is probed.
-
-This is somewhat outside the scope of this binding and a problem for the 
-OS, but how do you expect that to be handled? Linux has zero support for 
-dealing with this and is one major reason why we've never added a 
-general userspace interface for applying overlays. The only solution I 
-know of is manually control the order of loading modules which isn't 
-great.
+This series adds a V4L2 driver for AV1E, the hardware AV1 encoder on the
+Qualcomm Glymur SoC.
 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Hardware
 
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
->  .../devicetree/bindings/net/altr,socfpga-stmmac.yaml   | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-> index a6ffd7b98c1d..83128d962604 100644
-> --- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-> +++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
-> @@ -133,6 +133,14 @@ properties:
->        Should be the phandle to the emac splitter soft IP node if DWMAC
->        controller is connected an emac splitter.
->  
-> +  altr,f2h-ptp-aux-trig:
-> +    type: boolean
-> +    description:
-> +      If present, indicates that the FPGA design drives auxiliary snapshot
-> +      trigger input 1 of the EMAC (ptp_aux_ts_trig_i[1], used for external
-> +      timestamps). Otherwise, the input is taken from the HPS I/O pin
-> +      multiplexer.
-> +
->    altr,f2h_ptp_ref_clk:
->      $ref: /schemas/types.yaml#/definitions/phandle
->      description:
-> @@ -201,6 +209,8 @@ allOf:
->          interrupt-names:
->            maxItems: 1
->  
-> +        altr,f2h-ptp-aux-trig: false
-> +
->          dma-coherent: false
->  
->  unevaluatedProperties: false
-> -- 
-> 2.56.1
-> 
+AV1E is a standalone encoder block. It has its own clock controller
+(AV1ECC) and its own power domains: the core GDSC and the MMCX and MXC
+RPMh rails, which are scaled with the core clock through an OPP table. It
+has two interconnect paths (register access and memory), one interrupt,
+and its own firmware. The firmware runs on a small VPU inside the block
+and is loaded and authenticated by the secure world. The driver talks to
+it through shared memory queues (HFI).
+
+
+Dependencies
+
+The series is based on the media-committers next branch. It depends on
+the AV1E clock controller series, which is accepted in the qcom tree
+(clk-for-7.5, arm64-for-7.5) and is in linux-next:
+
+  https://lore.kernel.org/all/20261104-glymur-av1ecc-v2-0-7c25a73fe811@oss.qualcomm.com/
+
+The driver patches (2-32) build without it. The DT binding example
+(patch 1) and the DT patches (34-35) use the AV1ECC clock header and node
+from that series.
+
+The firmware is qcom/vpu/qcav1e8480.mbn. It is the same binary that Glymur
+uses on Windows, with the same DXHFI interface, so one firmware supports
+both operating systems.
+
+
+The driver
+
+A stateful V4L2 mem2mem encoder that follows the V4L2 encoder interface,
+so standard user space works with it unchanged. Supported and tested:
+
+  - NV12 input on the OUTPUT queue, AV1 bitstream on the CAPTURE queue
+  - AV1 Main profile; 256x128 up to 3840x2160 tested
+  - Controls: BITRATE_MODE (VBR, CBR), BITRATE, BITRATE_PEAK, GOP_SIZE,
+    FORCE_KEY_FRAME, AV1_PROFILE, AV1_LEVEL; bitrate changes while
+    streaming
+  - Frame rate with S_PARM, crop with S_SELECTION
+  - MMAP and DMABUF on both queues
+  - Drain with V4L2_ENC_CMD_STOP
+  - Several sessions at the same time
+  - Runtime PM and system suspend/resume
+  - Recovery from firmware crashes and hangs
+
+Later phases are planned to add B frames, 10-bit, UBWC input, intra
+refresh, long-term references and film grain.
+
+
+How the series is laid out
+
+The driver is built up one piece at a time, and every patch compiles on its
+own (W=1 clean):
+
+  0001        DT binding (qcom,glymur-av1e.yaml)
+  0002-0005   Platform driver: clocks, resets, power domains with OPP,
+              interconnects
+  0006-0008   V4L2 encoder device, firmware memory, power up at first open
+  0009-0018   Firmware load, HFI queues, VPU boot, boot dump, HFI system
+              init, frame size limits, interrupt handling, fences, session
+              packets
+  0019-0027   Encode sessions: configuration, encode and drain, frame
+              queueing, encoded frames, V4L2_ENC_CMD_STOP, controls,
+              timestamps, crop and frame rate
+  0028-0030   Firmware debug messages, crash recovery, hang detection
+  0031-0032   Runtime PM and system sleep, clock and bandwidth scaling with
+              the load
+  0033        MAINTAINERS entry
+  0034-0035   Glymur DT node and enablement on the CRD board
+  0036        arm64 defconfig
+
+Patches 1-33 are for the media tree. Patches 34-36 are for the qcom tree.
+
+
+Testing
+
+Tested on the Glymur CRD, the driver built as a module. v4l2-compliance
+passes with no failures or warnings, including streaming from a file and
+DMABUF import. v4l2-ctl encodes at different rate control, GOP and level
+settings decode in full with dav1d, at 42-46 dB PSNR against the input.
+A live 1280x720 30 fps capture from vivid encodes in real time (30.0 fps,
+no dropped frames). Also tested: the controls, forced key frames, drain,
+several sessions, resolutions up to 4K, runtime and system PM, firmware
+fault recovery (tested with a local fault injection debug patch), and
+unbind. No oops, WARN or SMMU faults in the kernel log.
+checkpatch --strict, sparse, smatch, dt_binding_check and CHECK_DTBS are
+clean.
+
+GStreamer testing depends on the v4l2 AV1 encoder plugin patch:
+https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13478
+
+The logs from the device follow (trimmed, the full log is in a reply):
+
+Setup:
+
+$ chmod +x /root/test/bin/* /root/test/tools/*.sh; export \
+      PATH=/root/test/bin:$PATH; for b in v4l2-ctl v4l2-compliance \
+      dav1d av1e_psnr gst-launch-1.0; do echo "$b: $(command -v $b)"; \
+      done; v4l2-ctl --version; dav1d --version
+v4l2-ctl: /root/test/bin/v4l2-ctl
+v4l2-compliance: /root/test/bin/v4l2-compliance
+dav1d: /root/test/bin/dav1d
+av1e_psnr: /root/test/bin/av1e_psnr
+gst-launch-1.0: /bin/gst-launch-1.0
+v4l2-ctl 1.33.0
+1.5.4-0-g54706fc
+
+$ uname -r; modinfo -n qcom_av1e
+7.3.0-rc6-gc7896917e523-p38
+/lib/modules/7.3.0-rc6-gc7896917e523-p38/kernel/drivers/media/platform/qcom/av1e/qcom-av1e.ko
+
+$ dmesg | grep -i av1e
+[    8.367049] qcom-av1e 15200000.video-codec: fw version 0x59578 product 0x5/0x0 conf feature 0x2000 date 0x1348941 rev 0x3fb31 type 0x0
+[    8.367513] qcom-av1e 15200000.video-codec: AV1E core initialised, HFI host 0x30000 engine 0x30000
+...
+
+$ v4l2-ctl --list-devices
+Iris Decoder (plat:aa00000.video-codec:dec):
+        /dev/video1
+
+Iris Encoder (plat:aa00000.video-codec:enc):
+        /dev/video2
+
+Qualcomm AV1 encoder (platform:15200000.video-codec):
+        /dev/video0
+
+vivid (platform:vivid-000):
+        /dev/video3
+...
+
+$ v4l2-ctl -d /dev/video0 --list-formats
+ioctl: VIDIOC_ENUM_FMT
+        Type: Video Capture Multiplanar
+
+        [0]: 'AV01' (AV1 OBU Stream, compressed)
+
+$ v4l2-ctl -d /dev/video0 --list-framesizes=NV12
+ioctl: VIDIOC_ENUM_FRAMESIZES
+        Size: Stepwise 256x128 - 8192x4608 with step 2/2
+
+$ v4l2-ctl -d /dev/video0 --list-ctrls-menus
+
+User Controls
+
+   min_number_of_output_buffers 0x00980928 (int)    : min=1 max=1 step=1 default=1 value=1 flags=read-only, has-min-max
+
+Codec Controls
+
+                 video_b_frames 0x009909ca (int)    : min=0 max=0 step=1 default=0 value=0 flags=update, has-min-max
+                 video_gop_size 0x009909cb (int)    : min=1 max=2147483647 step=1 default=60 value=60 flags=has-min-max
+             video_bitrate_mode 0x009909ce (menu)   : min=0 max=1 default=0 value=0 (Variable Bitrate) flags=update, has-min-max
+                                0: Variable Bitrate
+                                1: Constant Bitrate
+                  video_bitrate 0x009909cf (int)    : min=1 max=160000000 step=1 default=10000000 value=10000000 flags=has-min-max
+             video_peak_bitrate 0x009909d0 (int)    : min=1 max=160000000 step=1 default=20000000 value=20000000 flags=has-min-max
+                force_key_frame 0x009909e5 (button) : value=0 flags=write-only, execute-on-write
+                    av1_profile 0x00990b8f (menu)   : min=0 max=0 default=0 value=0 (Main) flags=has-min-max
+                                0: Main
+                      av1_level 0x00990b90 (menu)   : min=0 max=13 default=13 value=13 (5.1) flags=has-min-max
+                                0: 2.0
+                                1: 2.1
+                                2: 2.2
+                                3: 2.3
+                                4: 3.0
+                                5: 3.1
+                                6: 3.2
+                                7: 3.3
+                                8: 4.0
+                                9: 4.1
+                                10: 4.2
+                                11: 4.3
+                                12: 5.0
+                                13: 5.1
+
+
+v4l2-compliance:
+
+$ v4l2-compliance -d /dev/video0
+v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
+...
+Total for qcom-av1e device /dev/video0: 48, Succeeded: 48, Failed: 0, Warnings: 0
+
+$ v4l2-compliance -d /dev/video0 -s
+v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
+...
+        test DMABUF: Cannot test, specify --expbuf-device
+Total for qcom-av1e device /dev/video0: 54, Succeeded: 54, Failed: 0, Warnings: 0
+
+$ v4l2-compliance -d /dev/video0 -s \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv
+v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
+...
+        test DMABUF: Cannot test, specify --expbuf-device
+Total for qcom-av1e device /dev/video0: 54, Succeeded: 54, Failed: 0, Warnings: 0
+
+$ [ -d /sys/module/vivid ] || modprobe vivid multiplanar=2; sleep 1; cut \
+      -d, -f1 /sys/module/vivid/parameters/multiplanar; cat \
+      /sys/class/video4linux/video0/name \
+      /sys/class/video4linux/video3/name
+2
+qcom-av1e-encoder
+vivid-000-vid-cap
+
+$ v4l2-ctl -d /dev/video3 -v width=1920,height=1080,pixelformat=YUYV
+
+$ v4l2-compliance -d /dev/video0 -s --expbuf-device=/dev/video3
+v4l2-compliance 1.33.0, 64 bits, 64-bit time_t
+...
+        test DMABUF (select): OK
+Total for qcom-av1e device /dev/video0: 55, Succeeded: 55, Failed: 0, Warnings: 0
+
+
+Hardware encode, 300 frames, interrupt count and runtime PM:
+
+$ grep -E 'av1e' /proc/interrupts; cat \
+      /sys/bus/platform/devices/15200000.video-codec/power/runtime_status \
+      /sys/bus/platform/devices/15200000.video-codec/power/runtime_active_time
+239: 22053 ... GICv3 771 Level av1e
+suspended
+478578
+
+$ time v4l2-ctl -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-loop --stream-count=300 \
+      --stream-to=/root/cl_out/hw_proof.av1
+...
+ 133.31 fps
+ 128.20 fps
+...
+real    0m2.310s
+
+$ grep -E 'av1e' /proc/interrupts; cat \
+      /sys/bus/platform/devices/15200000.video-codec/power/runtime_status \
+      /sys/bus/platform/devices/15200000.video-codec/power/runtime_active_time
+239: 22355 ... GICv3 771 Level av1e
+suspended
+483751
+
+$ sleep 5; cat \
+      /sys/bus/platform/devices/15200000.video-codec/power/runtime_status
+suspended
+
+
+Encode: Default (VBR, GOP 60):
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-to=/root/cl_out/default.av1
+...
+cap dqbuf: 0 seq:      0 bytesused: 48651 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+cap dqbuf: 0 seq:     32 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/default.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 32/32 frames (100.0%) - 74.14/25.00 fps (2.97x)
+RESULT frames=32 ref_frames=32 y_avg=45.50 y_min=44.21 min_frame=1 u_avg=45.14 v_avg=46.43
+
+
+Encode: GOP 30, 90 frames:
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-loop --stream-count=90 \
+      --stream-to=/root/cl_out/gop30.av1 --set-ctrl video_gop_size=30
+...
+cap dqbuf: 0 seq:      0 bytesused: 48264 field: None (keyframe, ts-copy, ts-src-eof)
+...
+cap dqbuf: 2 seq:     30 bytesused: 67043 field: None (keyframe, ts-copy, ts-src-eof)
+...
+cap dqbuf: 0 seq:     60 bytesused: 67623 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+...
+cap dqbuf: 2 seq:     90 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/gop30.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 90/90 frames (100.0%) - 60.03/25.00 fps (2.40x)
+RESULT frames=90 ref_frames=32 y_avg=46.02 y_min=43.73 min_frame=2 u_avg=45.64 v_avg=46.88
+
+
+Encode: CBR 8 Mbps:
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-to=/root/cl_out/cbr_8M.av1 --set-ctrl \
+      video_bitrate_mode=1,video_bitrate=8000000,video_peak_bitrate=8000000
+...
+cap dqbuf: 0 seq:      0 bytesused: 61398 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+cap dqbuf: 0 seq:     32 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/cbr_8M.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 32/32 frames (100.0%) - 101.99/25.00 fps (4.08x)
+RESULT frames=32 ref_frames=32 y_avg=44.40 y_min=43.32 min_frame=2 u_avg=44.08 v_avg=45.50
+
+
+Encode: VBR 4 Mbps, peak 8 Mbps:
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-to=/root/cl_out/vbr_4M.av1 --set-ctrl \
+      video_bitrate_mode=0,video_bitrate=4000000,video_peak_bitrate=8000000
+...
+cap dqbuf: 0 seq:      0 bytesused: 48003 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+cap dqbuf: 0 seq:     32 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/vbr_4M.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 32/32 frames (100.0%) - 103.61/25.00 fps (4.14x)
+RESULT frames=32 ref_frames=32 y_avg=42.03 y_min=40.01 min_frame=31 u_avg=41.83 v_avg=43.45
+
+
+Encode: Level 4.1:
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-mmap --stream-out-mmap \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-to=/root/cl_out/level41.av1 --set-ctrl av1_level=9
+...
+cap dqbuf: 0 seq:      0 bytesused: 48651 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+cap dqbuf: 0 seq:     32 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/level41.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 32/32 frames (100.0%) - 65.49/25.00 fps (2.62x)
+RESULT frames=32 ref_frames=32 y_avg=45.50 y_min=44.21 min_frame=1 u_avg=45.14 v_avg=46.43
+
+
+Encode: DMABUF on the CAPTURE queue:
+
+$ v4l2-ctl --verbose -d /dev/video0 \
+      --set-fmt-video-out=width=1280,height=720,pixelformat=NV12 \
+      --set-selection-output target=crop,width=1280,height=720 \
+      --set-fmt-video=pixelformat=AV01 --stream-out-mmap \
+      --stream-dmabuf --export-device=/dev/video0 \
+      --stream-from=/root/test/data/simple_nv12_720p_90frms.yuv \
+      --stream-to=/root/cl_out/dmabuf.av1
+...
+cap dqbuf: 0 seq:      0 bytesused: 48651 field: None (keyframe, ts-copy, ts-src-eof)
+...
+STOP ENCODER
+EOS EVENT
+cap dqbuf: 0 seq:     32 bytesused: 0 field: None (last, ts-copy, ts-src-eof)
+
+$ dav1d -i /root/cl_out/dmabuf.av1 -o /root/cl_out/dec.yuv && av1e_psnr \
+      /root/test/data/simple_nv12_720p_90frms.yuv /root/cl_out/dec.yuv \
+      1280 720
+Decoded 32/32 frames (100.0%) - 72.05/25.00 fps (2.88x)
+RESULT frames=32 ref_frames=32 y_avg=45.50 y_min=44.21 min_frame=1 u_avg=45.14 v_avg=46.43
+
+
+GStreamer:
+
+$ gst-inspect-1.0 | grep av1
+typefindfunctions: video/x-av1: av1
+video4linux2:  v4l2av1dec: V4L2 AV1 Decoder
+video4linux2:  v4l2av1enc: V4L2 AV1 Encoder
+videoparsersbad:  av1parse: AV1 parser
+
+$ gst-launch-1.0 videotestsrc num-buffers=300 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc output-io-mode=4 capture-io-mode=4 ! filesink \
+      location=/root/cl_out/gst_av1enc.av1
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.387561490
+
+$ dav1d -i /root/cl_out/gst_av1enc.av1 -o /dev/null
+Decoded 300/300 frames (100.0%) - 77.34/25.00 fps (3.09x)
+
+$ gst-launch-1.0 -v videotestsrc num-buffers=3000 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc output-io-mode=4 capture-io-mode=4 ! fpsdisplaysink \
+      text-overlay=false sync=false video-sink="fakesink sync=false" \
+      2>&1 | grep -E 'average|Execution ended'
+/GstPipeline:pipeline0/GstFPSDisplaySink:fpsdisplaysink0: last-message = rendered: 110, dropped: 0, current: 218.93, average: 218.93
+...
+/GstPipeline:pipeline0/GstFPSDisplaySink:fpsdisplaysink0: last-message = rendered: 2915, dropped: 0, current: 216.57, average: 214.56
+Execution ended after 0:00:13.979516231
+
+$ gst-launch-1.0 -e videotestsrc num-buffers=300 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc ! av1parse ! matroskamux ! filesink \
+      location=/root/cl_out/gst_av1enc.mkv
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.390493436
+
+$ gst-launch-1.0 -e videotestsrc num-buffers=300 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc ! 'video/x-av1,level=(string)3.1' ! av1parse ! mp4mux \
+      ! filesink location=/root/cl_out/gst_av1enc.mp4
+Got EOS from element "pipeline0".
+Execution ended after 0:00:01.374618840
+
+$ gst-launch-1.0 -v filesrc location=/root/cl_out/gst_av1enc.mkv ! \
+      matroskademux ! fakesink silent=false 2>&1 | sed \
+      's/codec_data=[^,]*, //' | awk \
+      '/fakesink0.GstPad:sink: caps/ && !c { sub(/.*caps = /, "caps: "); print; c = 1 } /last-message = chain/ { n++; l = $0 } END { sub(/.*pts: /, "last pts: ", l); sub(/, offset.*/, "", l); print "frames:", n; print l }'
+caps: video/x-av1, stream-format=(string)obu-stream, alignment=(string)tu, width=(int)1280, height=(int)720, framerate=(fraction)30/1, interlace-mode=(string)progressive, colorimetry=(string)bt601, chroma-site=(string)mpeg2
+frames: 300
+last pts: 0:00:09.967000000, duration: 0:00:00.033333333
+
+$ gst-launch-1.0 -v filesrc location=/root/cl_out/gst_av1enc.mp4 ! \
+      qtdemux ! fakesink silent=false 2>&1 | sed \
+      's/codec_data=[^,]*, //' | awk \
+      '/fakesink0.GstPad:sink: caps/ && !c { sub(/.*caps = /, "caps: "); print; c = 1 } /last-message = chain/ { n++; l = $0 } END { sub(/.*pts: /, "last pts: ", l); sub(/, offset.*/, "", l); print "frames:", n; print l }'
+caps: video/x-av1, stream-format=(string)obu-stream, alignment=(string)tu, width=(int)1280, height=(int)720, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt601
+frames: 300
+last pts: 0:00:09.966666666, duration: 0:00:00.033333334
+
+$ gst-launch-1.0 -q filesrc location=/root/cl_out/gst_av1enc.mkv ! \
+      matroskademux ! av1parse ! \
+      video/x-av1,stream-format=obu-stream,alignment=tu ! filesink \
+      location=/root/cl_out/demux_mkv.av1 && dav1d -i \
+      /root/cl_out/demux_mkv.av1 -o /dev/null
+Decoded 300/300 frames (100.0%) - 79.29/25.00 fps (3.17x)
+
+$ gst-launch-1.0 -q filesrc location=/root/cl_out/gst_av1enc.mp4 ! \
+      qtdemux ! av1parse ! \
+      video/x-av1,stream-format=obu-stream,alignment=tu ! filesink \
+      location=/root/cl_out/demux_mp4.av1 && dav1d -i \
+      /root/cl_out/demux_mp4.av1 -o /dev/null
+Decoded 300/300 frames (100.0%) - 77.13/25.00 fps (3.09x)
+
+
+Live 720p30 capture from vivid:
+
+$ [ -d /sys/module/vivid ] || modprobe vivid multiplanar=2
+
+$ grep -H . /sys/class/video4linux/video*/name
+/sys/class/video4linux/video0/name:qcom-av1e-encoder
+...
+/sys/class/video4linux/video3/name:vivid-000-vid-cap
+...
+
+$ grep av1e /proc/interrupts
+239: 26870 ... GICv3 771 Level av1e
+
+$ gst-launch-1.0 -v v4l2src device=/dev/video3 num-buffers=900 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc capture-io-mode=4 ! fpsdisplaysink text-overlay=false \
+      sync=true video-sink="fakesink sync=true" 2>&1 | grep -E \
+      'average|Execution ended|ERROR|WARN'
+/GstPipeline:pipeline0/GstFPSDisplaySink:fpsdisplaysink0: last-message = rendered: 17, dropped: 0, current: 32.04, average: 32.04
+...
+/GstPipeline:pipeline0/GstFPSDisplaySink:fpsdisplaysink0: last-message = rendered: 871, dropped: 0, current: 29.98, average: 30.04
+/GstPipeline:pipeline0/GstFPSDisplaySink:fpsdisplaysink0: last-message = rendered: 887, dropped: 0, current: 30.18, average: 30.04
+Execution ended after 0:00:30.050097353
+
+$ grep av1e /proc/interrupts
+239: 27773 ... GICv3 771 Level av1e
+
+$ gst-launch-1.0 -e v4l2src device=/dev/video3 num-buffers=900 ! \
+      video/x-raw,format=NV12,width=1280,height=720,framerate=30/1 ! \
+      v4l2av1enc capture-io-mode=4 ! av1parse ! matroskamux ! filesink \
+      location=/root/cl_out/vivid_30fps.mkv
+Got EOS from element "pipeline0".
+Execution ended after 0:00:30.015521475
+
+$ gst-launch-1.0 -q filesrc location=/root/cl_out/vivid_30fps.mkv ! \
+      matroskademux ! av1parse ! \
+      video/x-av1,stream-format=obu-stream,alignment=tu ! filesink \
+      location=/root/cl_out/vivid_30fps.av1 && dav1d -i \
+      /root/cl_out/vivid_30fps.av1 -o /dev/null
+Decoded 900/900 frames (100.0%) - 203.31/25.00 fps (8.13x)
+
+
+Kernel log after all runs:
+
+$ dmesg | grep -iE \
+      'av1e.*(error|fail|fatal)|oops|warning|call trace|smmu.*fault|context fault'
+(no output)
+
+Thanks,
+Dipayaan Roy
+
+
+Dipayaan Roy (36):
+  dt-bindings: media: Add Qualcomm Glymur AV1E video encoder
+  media: qcom: av1e: Add the AV1E platform driver
+  media: qcom: av1e: Get the clocks and resets
+  media: qcom: av1e: Get the power domains and the OPP table
+  media: qcom: av1e: Get the interconnect paths
+  media: qcom: av1e: Add the V4L2 encoder device
+  media: qcom: av1e: Set up the firmware memory and device
+  media: qcom: av1e: Power the core on at first open
+  media: qcom: av1e: Load the firmware
+  media: qcom: av1e: Allocate the HFI queues
+  media: qcom: av1e: Boot the VPU
+  media: qcom: av1e: Dump the VCPU and VCORE state on boot failure
+  media: qcom: av1e: Send the HFI system init packets
+  media: qcom: av1e: Wait for the HFI system init responses
+  media: qcom: av1e: Use the firmware frame size limits
+  media: qcom: av1e: Handle the VPU interrupt
+  media: qcom: av1e: Track the firmware fence completion
+  media: qcom: av1e: Add the HFI session command packets
+  media: qcom: av1e: Add the encode sessions
+  media: qcom: av1e: Configure the encode session
+  media: qcom: av1e: Encode frames and drain the session
+  media: qcom: av1e: Queue frames to the firmware
+  media: qcom: av1e: Return the encoded frames
+  media: qcom: av1e: Drain the encoder on V4L2_ENC_CMD_STOP
+  media: qcom: av1e: Add the encoder controls
+  media: qcom: av1e: Copy the timestamp flags to the encoded frames
+  media: qcom: av1e: Add crop and frame rate setting
+  media: qcom: av1e: Log the firmware debug messages
+  media: qcom: av1e: Recover from firmware exceptions
+  media: qcom: av1e: Detect a hung firmware
+  media: qcom: av1e: Add runtime PM and system sleep
+  media: qcom: av1e: Scale the clock and bandwidth with the load
+  MAINTAINERS: Add an entry for the Qualcomm AV1E video encoder
+  arm64: dts: qcom: glymur: Add AV1E video encoder
+  arm64: dts: qcom: glymur-crd: Enable AV1E video encoder
+  arm64: defconfig: Enable Qualcomm AV1E video encoder
+
+ .../bindings/media/qcom,glymur-av1e.yaml      |  245 +++
+ MAINTAINERS                                   |    9 +
+ arch/arm64/boot/dts/qcom/glymur-crd.dtsi      |    6 +
+ arch/arm64/boot/dts/qcom/glymur.dtsi          |   93 +
+ arch/arm64/configs/defconfig                  |    1 +
+ drivers/media/platform/qcom/Kconfig           |    1 +
+ drivers/media/platform/qcom/Makefile          |    1 +
+ drivers/media/platform/qcom/av1e/Kconfig      |   21 +
+ drivers/media/platform/qcom/av1e/Makefile     |   14 +
+ drivers/media/platform/qcom/av1e/av1e_core.c  |  679 +++++++
+ drivers/media/platform/qcom/av1e/av1e_core.h  |  302 +++
+ .../media/platform/qcom/av1e/av1e_firmware.c  |  231 +++
+ .../media/platform/qcom/av1e/av1e_firmware.h  |   19 +
+ .../platform/qcom/av1e/av1e_hfi_command.c     |  174 ++
+ .../platform/qcom/av1e/av1e_hfi_command.h     |   24 +
+ .../platform/qcom/av1e/av1e_hfi_defines.h     |  398 ++++
+ .../platform/qcom/av1e/av1e_hfi_packet.c      |  442 ++++
+ .../platform/qcom/av1e/av1e_hfi_packet.h      |   35 +
+ .../media/platform/qcom/av1e/av1e_hfi_queue.c |  316 +++
+ .../media/platform/qcom/av1e/av1e_hfi_queue.h |   19 +
+ .../platform/qcom/av1e/av1e_hfi_response.c    |  242 +++
+ .../platform/qcom/av1e/av1e_hfi_response.h    |   19 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  436 ++++
+ .../media/platform/qcom/av1e/av1e_resources.c |  171 ++
+ .../media/platform/qcom/av1e/av1e_resources.h |   20 +
+ .../media/platform/qcom/av1e/av1e_session.c   | 1261 ++++++++++++
+ .../media/platform/qcom/av1e/av1e_session.h   |  194 ++
+ drivers/media/platform/qcom/av1e/av1e_vidc.c  | 1808 +++++++++++++++++
+ drivers/media/platform/qcom/av1e/av1e_vidc.h  |   17 +
+ .../platform/qcom/av1e/av1e_vpu_common.c      |  692 +++++++
+ .../platform/qcom/av1e/av1e_vpu_common.h      |   65 +
+ .../qcom/av1e/av1e_vpu_register_defines.h     |  190 ++
+ 32 files changed, 8145 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
+ create mode 100644 drivers/media/platform/qcom/av1e/Kconfig
+ create mode 100644 drivers/media/platform/qcom/av1e/Makefile
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_core.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_core.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_firmware.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_firmware.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_command.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_command.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_defines.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_packet.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_packet.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_queue.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_response.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_hfi_response.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_probe.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_resources.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_resources.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vpu_common.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vpu_common.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+prerequisite-patch-id: 22aa121bd7bfc65daa8852a15acd4837d1ae62a5
+prerequisite-patch-id: 6665d1e6710b6cefc8db4ce612ce0ec654f2f66c
+prerequisite-patch-id: ed38da05bd080c686c095f122f57e318cacadf76
+prerequisite-patch-id: 2b36db0c34b1a5a82503e1ab10d1b39f1caefa2e
+-- 
+2.43.0
+
