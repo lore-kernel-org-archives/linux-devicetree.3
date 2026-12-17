@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510966;
-	b=FY3AQACpyFEVMvrrAGNjxksAdej5TOxzHnJ6sl0+sZFPCa9yBTcB+F5cW88MOGLw6EsJ
-	 L83FOWSAPy2YYuyR1hLj1A9FwDUlFWuS94AxBsu3OacWGQZEMtGG5mU7d6h0dyYD2NPXY
-	 luHRHMN7a8aE42cDClEMyEZfetIk+dA75suxEu89bfCUoUq1hXcqFSXicmcnQFLHcVwSD
-	 5jXj+pH4t/DqOq1Jef8cRt4YsWXqzasNnzUG6CpYoSQyS1PAls5XKw4y2FxB5A8ixwtpe
-	 XufmKiJ2IL5vTS2ulGRVMCrcZaEAqN7bVOXniqzhGhTom5PG01eAairDGYty8hBnvIQ==
+	t=1797511413;
+	b=NsqtQBzGqq7+Gx0sf5xzpKAw2DH99/g1P36FeUKp2YGLKnk6W2AhOYVM7ZoURzyZ9afA
+	 a3rkX4tzpIybry8WSJOIjCkeeT+heWHfOT1jnRU0NG4HAod+tQ45bsMTG4GVv862sTiC3
+	 86b003L3hVcvfiWNLZ4CaYUAyi2ZZhgedrxHkpkjnTYG3NiQ5oIojVuC+lOpvya1u3eY5
+	 YZp+Ni1ZD7ZFBrHa8wp5kkh48EOn1JhgEUdpCZALc2bwfG7NxJ+829eClP4sSUD8wGz8s
+	 Q4Q6Uw66/hWBwoYrC6KZuWiW+ZoFJ+9VGVBkdyXUXrjSIGTfeZop2orRGpY7Zoj3PAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511413;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J4CjYLqMJunekmyQnsI+MA0XwyZP1SXlpmmVmlHp62g=;
-	b=yZSfoNrQHQza4KXmkcv/dqSfWQIF2DAUwAyk1wIyCf+7t9ZggczYyfrj/gNI4xQdlt1L
-	 znr7c/gMii10OCu7CmLZrq8VZ7f0P/avV6FNCjxS9DZVcWTEfAQB0LfmEU9Ezan4I3n7V
-	 3mFhV8imcIck3PijAp74FDLrd7DLMbrZYaQxn5uDoTjDQn8ZgDlNDPcrTRMBc2rxx/CYM
-	 xTcIY5TtBgkk5vPxQjPopzbRWREJ8uRLJJkIxwhKH6Hxg6qUyw7v3pWwFiYyaSQYzHN94
-	 g8z4qnr+WGQZC3dBkSbXIlUA3gC0e681wxL7BMy1/3SPdKHSB3ofYdMvYH9cNMx/piQ==
+	bh=D8gLheEPNwmGHvzVaicvMB37p0np0xj/YA77QsJBP4g=;
+	b=hbLvepvv4B8dcPwBXUnRK2LoVlAesMeKqUlYUW0v6AXq267W0+HOr8wHV8C0n1IVYimS
+	 hXsfnzL0Qjj90Bvvk7CkPov8Nh367fDRzF252uxsUbz7RnA4HL2nEIDTDWakBtOzRAAct
+	 FUqkBA0pJc/7qyStu/wyZUlBwK0oTVhsTdv8X3i3r8EEBOyyEs9FXqpw4zHfO56smOUaa
+	 PaVGsVlFA4VHQ15fui5IUdXpWmKkCQ5hR5qZABIHs/zy+obAFex9GeFIafw5RUS8wC5VK
+	 5EU6t75kpsoXzbp5HXHE5wMvgHLFUi/VfdmF3Hf1hWMZSl5GSt6OgrXZ+7veyfJt9pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsaasgXu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+E5PLBl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9AF606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357B3606A339
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsaasgXu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669991F01564;
-	Thu, 17 Dec 2026 12:36:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+E5PLBl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD461F01569;
+	Thu, 17 Dec 2026 12:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510965;
-	bh=J4CjYLqMJunekmyQnsI+MA0XwyZP1SXlpmmVmlHp62g=;
+	s=k20260515; t=1797511412;
+	bh=D8gLheEPNwmGHvzVaicvMB37p0np0xj/YA77QsJBP4g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GsaasgXuE5ojCyR1sH4LtQWRT0MR/c5pulNmBMAph5XXoDNB57NVSw2iKGOS/s12X
-	 Znw6ERr17Jag9tQpm1mL2QKADvvudb7IZypucLkMheD181gl6HWomaqa0lybVnC6DQ
-	 G8LqoeuQ/VjPQn8LSKnOMLz/ezZ7mGTCuh6/PA9aFEdLbj96IvT/+Kw+S4mARQfu5v
-	 Ru9LdHJgqkAGxObiKrxGLPObsCXA58iRzN5mrfVaURyAuKQQd43xkXrZqmGPlOwmfF
-	 NLJt+qIi8ncRpxkH39QOHq9xROInYAPEZEGX6VMuq26xE+wL1BcIORN0bnzf7OjpSq
-	 tzhG454OKDsow==
-Message-ID: <sashiko-outbox-275237@kernel.org>
+	b=Y+E5PLBlMnwI6hwafdtghUYPC9V17zmghFC9lXuY8CoMWD+YatBTJ8uYhEZH8uvQ2
+	 VCmaYTMjbFMIjEDWyk5pFaLY18Rg0jUQWZa8aeBCDyoJVutzH3u/dmNYppJPtB9FeP
+	 7F9nxQwDWi7yMqijUFZuCWo/wkcrB1z3xhEN02dCmgO00PW/9ChBhWwbUgBea+O2ob
+	 OW3o8CwYbwY3kWqqWnUFEgiJlhqlvKbXgqmYB4NJ5LU9WL3h3mwgACG63sVz/EuGX5
+	 mmXDM9hoB2R6VRlTsSpR/YhZeZJ7XnnU7hWAjjXA+0f2ESqen+b3KU484I9NifCvIc
+	 WmoOxfMkB8gxg==
+Message-ID: <sashiko-outbox-275242@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] media: i2c: vc-mipi: add Vision Components MIPI
- Module Controller
+Subject: Re: [PATCH 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Leitner" <richard.leitner@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217-vc-mipi-ctrl-v3-3-f3ae3b8cf5ff@linux.dev>
-References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
- <20261217-vc-mipi-ctrl-v3-3-f3ae3b8cf5ff@linux.dev>
+To: "David Lishchyshen" <david@daika.dev>
+Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261217123324.454337-3-david@daika.dev>
+References: <20261217123324.454337-1-david@daika.dev>
+ <20261217123324.454337-3-david@daika.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,258 +60,129 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:36:04 +0000
+Date: Thu, 17 Dec 2026 12:43:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] media: vc-mipi: inherited I2C_AQ_COMB quirks bypass
-  max_read_len =3D 1
-- [Medium] media: vc-mipi: vc_mipi_identify() ROM read breaks on
-  chunked/quirky adapters
-- [Medium] media: vc-mipi: vc_mipi_regulator_disable() clears enabled
-  state on error
-- [Medium] media: vc-mipi: tunnel functionality advertises unsupported
-  10-bit/SMBus ops
-- [Medium] media: i2c: vc-mipi: probe leaves hardware state out of sync
-  on always-on vcc
-- [Low] media: i2c: vc-mipi: parent bus busy checks skipped without
-  CONFIG_I2C_MUX
-- [Low] media: vc-mipi: vc_mipi_regulator_enable() logs wrong error on
-  reset failure
-- [Low] media: vc-mipi: probe lacks parent I2C_FUNC_I2C check for
-  i2c-tunnel
-- [Low] media: i2c: vc-mipi: broken tunnel lock_ops and open-coded
-  i2c_transfer()
+- [Medium] arm64: dts: amlogic: permanent gpio-hogs for MT7663U power
+  and BT reset
+- [Medium] arm64: dts: amlogic: vddcpu uses vin-supply instead of
+  pwm-supply
+- [Medium] arm64: dts: amlogic: pwm_ij missing pinctrl-0 binding for
+  pwm_j_pins
+- [Low] arm64: dts: amlogic: vddcpu mixes pwm-dutycycle-range with
+  voltage-table
+- [Low] arm64: dts: amlogic: non-generic pwm-leds node name instead of
+  led-controller
 --
 
-commit c7b173a0f2606cf90031e6e2b0837c032093a6d4
-Author: Richard Leitner <richard.leitner@linux.dev>
+commit 6d246b584b3c56454e0ebd7c1840e20e83f6ec45
+Author: David Lishchyshen <david@daika.dev>
 
-media: i2c: vc-mipi: add Vision Components MIPI Module Controller
+arm64: dts: amlogic: add Xiaomi TV Stick 4K
 
-This patch adds a driver for the Vision Components MIPI camera module
-controller, exposing its regulator, fixed input clock, and tunneled I2C
-adapter for the downstream image sensor.
+This commit adds the initial Device Tree for the Xiaomi TV Stick 4K (soul),
+an Amlogic Meson S4 S905Y4 based streaming stick, and adds it to the
+amlogic dtb Makefile.
 
-> diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-> index 11c30252540e9..a2798931f387a 100644
-> --- a/drivers/media/i2c/Kconfig
-> +++ b/drivers/media/i2c/Kconfig
-> @@ -891,6 +891,20 @@ config VIDEO_T4KA3
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called t4ka3.
-> =20
-> +config VIDEO_VC_MIPI
-> +	tristate "Vision Components MIPI Module support"
-> +	select REGMAP_I2C
-> +	depends on OF && I2C && REGULATOR && COMMON_CLK
-
-[Severity: Low]
-Should VIDEO_VC_MIPI also depend on or select I2C_MUX?
-
-vc_mipi_i2c_tunnel_add() parents ctrl->i2c_tunnel directly under
-i2c->adapter->dev, but i2c_parent_is_i2c_adapter() unconditionally returns
-NULL when CONFIG_I2C_MUX is disabled.  Without it, i2c_check_addr_busy() and
-i2cdev_check_addr() skip checking the parent bus, so registering a sensor at
-an address already owned on the parent bus will not fail with -EBUSY.
-
-> diff --git a/drivers/media/i2c/vc-mipi.c b/drivers/media/i2c/vc-mipi.c
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts =
+b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
 > new file mode 100644
-> index 0000000000000..f1fcfd05543d4
+> index 0000000000000..16b25681f3bee
 > --- /dev/null
-> +++ b/drivers/media/i2c/vc-mipi.c
+> +++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+> @@ -0,0 +1,192 @@
 
 [ ... ]
 
-> +err_reg_enable_reset:
-> +	if (vc_mipi_reset_power_down(ctrl))
-> +		dev_err(dev, "Failed to reset on error during enable: %d\n",
-> +			ret);
-> +	return ret;
-> +}
+> +	pwm-leds {
+> +		compatible =3D "pwm-leds";
 
 [Severity: Low]
-Does this log the earlier enable failure in ret instead of the error
-returned by vc_mipi_reset_power_down()?  Saving its return value in a
-separate variable would report the actual reset failure while still
-returning ret.
-
-> +
-> +
-> +static int vc_mipi_regulator_disable(struct regulator_dev *rdev)
-> +{
-> +	struct vc_mipi_ctrl *ctrl =3D rdev_get_drvdata(rdev);
-> +
-> +	ctrl->enabled =3D false;
-> +	return vc_mipi_reset_power_down(ctrl);
-> +}
-
-[Severity: Medium]
-Should ctrl->enabled only be cleared after vc_mipi_reset_power_down()
-succeeds?
-
-If the regmap write fails, _regulator_disable() aborts the disable and keeps
-both use_count and the parent vcc supply enabled, while
-vc_mipi_regulator_is_enabled() already reports the regulator as disabled.
+Should this node be named led-controller instead of pwm-leds?  Devicetree
+guidelines prefer generic node names, and leds-pwm.yaml uses led-controller
+for compatible =3D "pwm-leds".
 
 [ ... ]
 
-> +static int vc_mipi_i2c_tunnel_xfer(struct i2c_adapter *i2c_adapter, stru=
-ct i2c_msg *msgs, int num)
-> +{
-> +	struct i2c_client *i2c =3D i2c_get_adapdata(i2c_adapter);
-> +	struct vc_mipi_ctrl *ctrl =3D i2c_get_clientdata(i2c);
-> +	struct i2c_adapter *parent =3D i2c->adapter;
-> +	int i, ret;
+> +	vddcpu: regulator-vddcpu {
+> +		compatible =3D "pwm-regulator";
+> +		regulator-name =3D "VDDCPU";
+> +		regulator-min-microvolt =3D <689000>;
+> +		regulator-max-microvolt =3D <1049000>;
+> +		vin-supply =3D <&main_5v>;
+
+[Severity: Medium]
+Should this be pwm-supply instead of vin-supply?  pwm_regulator_desc sets
+.supply_name =3D "pwm", so regulator_resolve_supply() looks up pwm-supply a=
+nd
+ignores vin-supply, leaving vddcpu unlinked from main_5v and falling back
+to the dummy regulator (or deferring probe without full constraints).
+
 > +
+> +		pwms =3D <&pwm_ij 1 1500 0>;
+> +		pwm-dutycycle-range =3D <100 0>;
+> +
+> +		regulator-boot-on;
+> +		regulator-always-on;
+> +
+> +		/* Voltage Duty-Cycle */
+> +		voltage-table =3D <1049000 0>,
+
+[Severity: Low]
+Can pwm-dutycycle-range be dropped here?  When voltage-table is present,
+pwm_regulator_probe() takes the table path and never reads
+pwm-dutycycle-range, which is only used in continuous voltage mode.
+
+[ ... ]
+
+> +&gpio {
 > +	/*
-> +	 * The FPGA only tunnels transactions addressed to the sensor; reject
-> +	 * other addresses so they cannot reach unrelated devices on the parent
-> +	 * bus.
+> +	 * The onboard MediaTek MT7663U USB Wi-Fi/BT combo chip requires
+> +	 * power-enable and BT reset lines to be asserted high to enumerate
+> +	 * on the internal USB2 bus.
 > +	 */
-> +	for (i =3D 0; i < num; i++) {
-> +		if ((msgs[i].flags & I2C_M_TEN) ||
-> +		    msgs[i].addr !=3D ctrl->sensor_addr)
-> +			return -ENXIO;
-> +	}
+> +	bt-reset-hog {
+> +		gpio-hog;
+> +		gpios =3D <GPIOD_10 GPIO_ACTIVE_HIGH>;
+> +		output-high;
+> +		line-name =3D "bt-reset";
+> +	};
 > +
-> +	i2c_lock_bus(parent, I2C_LOCK_SEGMENT);
-> +	ret =3D __i2c_transfer(i2c->adapter, msgs, num);
-> +	i2c_unlock_bus(parent, I2C_LOCK_SEGMENT);
-
-[Severity: Low]
-Can this use i2c_transfer(parent, msgs, num) instead of open-coding the
-parent lock and __i2c_transfer()?
-
-Because vc_mipi_i2c_tunnel_algorithm has no master_xfer_atomic, an atomic
-transfer falls back here and calls the sleeping i2c_lock_bus() instead of
-__i2c_lock_bus_helper()'s trylock path.
-
-Separately, vc_mipi_i2c_tunnel_add() leaves i2c_adapter->lock_ops NULL, so
-the default lock_ops ignore I2C_LOCK_ROOT_ADAPTER and never lock parent.
-Delegating lock_ops to parent would fix both.
-
-[ ... ]
-
-> +static u32 vc_mipi_i2c_tunnel_functionality(struct i2c_adapter *i2c_adap=
-ter)
-> +{
-> +	struct i2c_client *i2c =3D i2c_get_adapdata(i2c_adapter);
-> +	u32 func =3D i2c_get_functionality(i2c->adapter);
-> +
-> +	if (!(func & I2C_FUNC_I2C))
-> +		return 0;
-> +
-> +	return func & ~(I2C_FUNC_SLAVE | I2C_FUNC_SMBUS_HOST_NOTIFY);
-> +}
+> +	wifi-power-hog {
+> +		gpio-hog;
+> +		gpios =3D <GPIOD_6 GPIO_ACTIVE_HIGH>;
+> +		output-high;
+> +		line-name =3D "wifi-power-en";
+> +	};
+> +};
 
 [Severity: Medium]
-Does this advertise 10-bit addressing and multi-byte SMBus read capabilities
-that the tunnel cannot support?
+Should these two gpio-hogs be omitted until USB support is added?
 
-vc_mipi_i2c_tunnel_xfer() rejects I2C_M_TEN with -ENXIO, yet
-I2C_FUNC_10BIT_ADDR is passed through from the parent.  With .smbus_xfer
-unset, SMBus calls are emulated over vc_mipi_i2c_tunnel_xfer() under
-max_read_len =3D 1.
+Because meson-s4.dtsi does not yet have USB controller nodes, hogging
+GPIOD_6 and GPIOD_10 keeps the MT7663U powered on and out of reset with no
+driver to manage or suspend it.
 
-As a result, i2c_smbus_read_i2c_block_data_or_emulated() attempts multi-byte
-block or word reads that fail with -EOPNOTSUPP instead of falling back to
-single-byte reads, and emulated SMBus block reads (I2C_M_RECV_LEN) bypass
-max_read_len =3D 1 to issue multi-byte wire reads.
-
-Masking out I2C_FUNC_10BIT_ADDR, I2C_FUNC_SMBUS_PEC, and the multi-byte
-SMBus read/proc-call flags would keep the advertised capabilities accurate.
+gpiod_hog() also permanently claims both lines for the GPIO chip, baking a
+workaround into the Devicetree ABI that prevents future regulator,
+power-sequencing, or btusb reset-gpios consumers from requesting them.
 
 [ ... ]
 
-> +	if (i2c->adapter->quirks)
-> +		ctrl->i2c_tunnel_quirks =3D *i2c->adapter->quirks;
-> +	ctrl->i2c_tunnel_quirks.max_read_len =3D 1;
+> +&pwm_ij {
+> +	status =3D "okay";
+> +};
 
 [Severity: Medium]
-Can combined reads bypass max_read_len =3D 1 when the parent adapter sets
-I2C_AQ_COMB?
+Is pwm_ij missing pinctrl-0 =3D <&pwm_j_pins> and pinctrl-names =3D "defaul=
+t"?
 
-In i2c_check_for_quirks(), a 2-message transfer on an I2C_AQ_COMB adapter
-checks max_comb_1st_msg_len and max_comb_2nd_msg_len and skips the
-max_read_len check.  On parents like i2c-mt65xx (max_comb_2nd_msg_len =3D 3=
-1),
-multi-byte register reads reach the FPGA and hit the firmware bug.
-
-Separately, reads with I2C_M_RECV_LEN pass with len =3D 1 even without
-I2C_AQ_COMB.  Clamping max_comb_2nd_msg_len to 1 for I2C_AQ_COMB_READ_SECOND
-and rejecting I2C_M_RD messages with len > 1 or I2C_M_RECV_LEN in
-vc_mipi_i2c_tunnel_xfer() would enforce the limit in both cases.
-
-[ ... ]
-
-> +static int vc_mipi_identify(struct vc_mipi_ctrl *ctrl)
-> +{
-> +	struct vc_mipi_descriptor_rom rom;
-> +	unsigned int addr;
-> +	int ret;
-> +
-> +	ret =3D regmap_raw_read(ctrl->regmap, VC_MIPI_REG_ROM, &rom, sizeof(rom=
-));
-> +	if (ret < 0) {
-> +		dev_err(ctrl->dev, "Failed to read ROM: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	if (memcmp(&rom.magic, "mipi-module", sizeof(rom.magic))) {
-
-[Severity: Medium]
-Does this 75-byte regmap_raw_read() break on host I2C adapters with read
-length quirks?
-
-When the parent adapter sets max_read_len < 75, regmap_raw_read() splits the
-transfer into chunks and advances reg by the chunk size.  On Qualcomm CCI
-(max_read_len =3D 12), the firmware's duplicated first byte drops ROM[11]
-across the chunk boundary and fails the magic check with -EINVAL.
-
-For 13 <=3D max_read_len < 75, later ROM fields are silently corrupted at e=
-ach
-chunk boundary, and on I2C_AQ_COMB adapters with max_comb_2nd_msg_len < 75
-(such as i2c-mt65xx) the unchunked read fails with -EOPNOTSUPP.  Reading the
-ROM byte-by-byte with regmap_read() would avoid all of these cases.
-
-[ ... ]
-
-> +	ctrl->regmap =3D devm_regmap_init_i2c(i2c, &vc_mipi_regmap_config);
-> +	if (IS_ERR(ctrl->regmap)) {
-> +		return dev_err_probe(dev, PTR_ERR(ctrl->regmap),
-> +				     "Failed to init regmap\n");
-> +	}
-
-[Severity: Low]
-Should vc_mipi_i2c_probe() check i2c_check_functionality(i2c->adapter,
-I2C_FUNC_I2C) and return -EOPNOTSUPP early?
-
-devm_regmap_init_i2c() can fall back to SMBus reg16 transport on SMBus-only
-adapters, so probe can succeed and register a non-functional i2c-tunnel
-whose functionality() returns 0 and whose transfers all fail with
--EOPNOTSUPP.
-
-[ ... ]
-
-> +	ret =3D vc_mipi_identify(ctrl);
-> +	regulator_disable(ctrl->supply);
-> +	if (ret < 0)
-> +		return ret;
-
-[Severity: Medium]
-Can this leave the FPGA out of reset while ctrl->enabled is false when
-vcc-supply is always-on or shared with another consumer?
-
-If the module was already active before probe (such as after a warm reboot),
-regulator_disable() does not remove power and regulator_disable_unused()
-skips it because ctrl->enabled is false.  A later vc_mipi_regulator_enable()
-then writes 0 to VC_MIPI_REG_RESET without ever asserting reset.
-
-Calling vc_mipi_reset_power_down(ctrl) before regulator_disable(ctrl->suppl=
-y)
-would keep hardware state in sync with ctrl->enabled.
+vddcpu uses pwm_ij channel 1 (PWM_J on GPIOE_1), and meson-s4.dtsi already
+defines pwm_j_pins.  Without binding it here, Linux relies on bootloader
+pinmux state and leaves GPIOE_1 unclaimed by pinctrl, allowing another
+consumer to claim and remux the CPU voltage control pin without conflict.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-vc-mipi-ct=
-rl-v3-0-f3ae3b8cf5ff@linux.dev?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217123324.4543=
+37-1-david@daika.dev?part=3D2
