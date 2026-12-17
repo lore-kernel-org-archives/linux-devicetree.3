@@ -1,57 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485355;
-	b=CWRN14s7A9k8RUe5LYErixvkZ3agjgWgvrjicd6X/kxqMOeK7siIbKJE0Uen2cmhlRvB
-	 3qhj/7xbrgpkQJzUFlZI+GKz3PF0GJe9rj1Kk66QLLUBhsBhN35jRpQD17XKLOkBWI8ks
-	 k1DOixaHuviGcLx05UJ4GJSRpuNChfuieh/3oFk3q+d+2KeaS56QJhCTvDIzZb2Sc2Ujl
-	 LXtxIAN0JVrnkrQYTRtZzPoDy/dZDVh4EEWetgFKyoXJRQLd5Mn3HB6dcV/PDIyNrcr12
-	 uzq84rALNjjuh9cA/+SF7fV8tIGtIhRW7XrjENpgFFQEbKOkOi/i2ipZKLpUqoaMxNA==
+	t=1797487930;
+	b=3CQlcuR1kImHQIK/BUtbyLIDfi3sc4xWsPLum5qJtVu3N3bwDkIP/5zSR9/yst8cDQVZ
+	 i2SUKeETcfdd6nAodMIHxUUbxF8Xqq8sAXGDCncetvu7AjLBdmvssjPlNiNGXLIotR2HJ
+	 yPqemN7Rg+7IG0Zu4Bgx4EQkvhgQw0MhCIdgU9WcyxCzGuWcn2rFiREeSyJWr/8PbMiXB
+	 2Pxmv4Eud2YxDB8lKNHbtcAYsHvNLseHIqzwE8PivjMFY8nSJBjEog3fGqafpRDL9utpf
+	 pUKErYL/YAEm5FzU6BAheT9HFiyEqb6Yo0FGoKCDf0NaOZiSAMcD37soEJwhyrP3Uwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485355;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9YKibQet0fujaig8GNlYVS7Na1oM71Si3QXCvTBsIN4=;
-	b=z56lNqHYySVeLqj1hsT+U2WKaAKNer52cl2IrBr39b7WuL2EyDvZOuEF0HsgpWOZEPpZ
-	 qYL8VTqwASeJZNEpWmi7t+at3x4OiEn5+SdJ+gtXMpWaGf87Va0iSl4C00mWRh3MERTXn
-	 csUsgT6HeLVNSoLUoBQTwM4LUpfgf7csnGIUdnSej33c1xR24gxovJ1wvUIk6SAt/VuIr
-	 v37tgTLEhYZ2mDi7f9gWRVJNe2ULequ6cIMvQFUMWY2R/GJSxYK/+P1nBxjhKAfaM3mQ3
-	 oYQ2CfzQaJ2rhkbN/p6Ps5yHE1wvccg2N8N3cd8dAbjFSlEQXvrM362rx1kQpqlURnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
+	b=s4uqvdbsW/8gVYL4I3Zlpn2uy1ria5nWBdEH4WX1uOHZ8viKsLI/G9hfNl8T1TK9OirJ
+	 KNytflaUb+oe8sXSFsB0dtmSoupIpWEGvoU5aVCBNvJI7x9o6szwumlfp9n1kXAeFJyYu
+	 iW4zKM4jTfKSSkSf/tPt/lTzFIV2mZBh3McRNVIPduBuXB0Hi5L69+YCSzNPNXXwXOb2b
+	 KMwwbE51d50k9k74VkWeSJ+gsYhN2Bh9zbUC5Kys10P2utcA7QbVd2DYUkrjFdCQrdstj
+	 z8QQfRL1Xq+Frnygdt8WjQKw1FoXV9d+eiC0AtpDAmaKVQcZ1NRk5QdemNp8AISjn+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WZMv/wTr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4031A606A320;
-	Thu, 17 Dec 2026 05:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602B2606A31D;
+	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZMv/wTr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73991F0156B;
-	Thu, 17 Dec 2026 05:29:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14E21F00936;
+	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797485354;
-	bh=9YKibQet0fujaig8GNlYVS7Na1oM71Si3QXCvTBsIN4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WZMv/wTrn9xCKoo772DPnl5aJPBZRmxiYrjN+1m/8BuJ6sFgZVkKn1/kPU0rvzUsN
-	 2br5G7CK920NtnwOw4Ty4YjiT9KAcHq0gfrLt5TMj+Bs3InBHxHUAyyUVljzydY/YZ
-	 06BZflfYVA0zedXkM/MPVqP7+ArRyBx8KkM6bsPuryeodRVHfojvyRXuRPPG+THcAx
-	 eX79Rvh8E5sT5SXhVdWR+w5rvQOgJlyAqBVj9Z0hQfrG3YJZQd5DHLdPxfua1Eromq
-	 gPGEfS4r5zAEV8gMcEJlL2CwUgxf9oQto93Xjv8Pn2+xDXu5T1xAoJgcz8YFW+p6wC
-	 roMSjooMjiO/Q==
-Message-ID: <sashiko-outbox-274508@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haipeng Lin" <jimmie.lin@gmail.com>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
- <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797487929;
+	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NkDZs4dk/HKSRMzWIuIcZRVuzYy+O+6gUclRBWFpajyNNGBdWnar14Somei5Kagxj
+	 QLBdC4XiQJ4Oyb3Rks2i//3wteq1ofk11CBpC/MtQ0XuRMPdTn1TwX92kJ9nmMYn5j
+	 LXV5xWgn85xEcum9ZFe0QA6v0mmgATmVYxe7L2ov6wo1VwLSFOrdumefZhl7C6wGHq
+	 pvztPKuF722+s7/ESOyKDGZBXz5JVGUb4TgFunQj05QYvxNGSX3PNU2bzEKTQEV6Kd
+	 UcE9vMrKsDJ+ENoQebamQsod7fU4en7pT+VPCF6/4PfXHnLbbCvX67KKvykI0zRV9Z
+	 7n6edlrA7DbYg==
+Date: Wed, 16 Dec 2026 22:12:09 -0800
+From: Kees Cook <kees@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Alejandro Colomar <alx+linux-hardening@kernel.org>,
+	Alejandro Colomar <alx@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-hardening@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Andreas Schwab <schwab@linux-m68k.org>,
+	Daniel Scally <djrscally@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Len Brown <lenb@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <202612162211.49F25A7F0@keescook>
+References: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,49 +81,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 05:29:14 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: pinctrl: stale reference and redundant text in
-  #gpio-cells
---
+On Thu, Dec 17, 2026 at 12:25:32AM +0100, Danilo Krummrich wrote:
+> (Intentionally dropping In-Reply-To and References for visibility. I noticed
+> that some replies reference both the v1 and v8 cover letters, causing some mail
+> clients to thread v8 under v1.)
+> 
+> On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
+> > I think it's not clear from the cover letter what the merging strategy is for
+> > this series. I'd suggest an Ack from Kees and have it go through the driver
+> > core tree but it's not explicitly said anywhere.
+> 
+> Kees, if this is fine with you I'd queue this up in the driver-core tree.
 
-commit 71b4024146d508f6d6748e605b0e6aa3f13bfd55
-Author: Haipeng Lin <jimmie.lin@gmail.com>
+Yes, sorry for the delay! Go ahead. :)
 
-dt-bindings: pinctrl: add MediaTek MT6835 pin controller
+Reviewed-by: Kees Cook <kees@kernel.org>
 
-This commit adds the devicetree binding schema for the MediaTek MT6835 pin
-controller.
-
-> diff --git a/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pi=
-nctrl.yaml b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinc=
-trl.yaml
-> new file mode 100644
-> index 0000000000000..3488cc9cdb1fa
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pinctrl/mediatek,mt6835-pinctrl.y=
-aml
-> @@ -0,0 +1,199 @@
-
-[ ... ]
-
-> +  '#gpio-cells':
-> +    description:
-> +      Number of cells in GPIO specifier. Since the generic GPIO binding =
-is used,
-> +      the amount of cells must be specified as 2. See the below mentione=
-d gpio
-> +      binding representation for description of particular cells.
-> +    const: 2
-
-[Severity: Low]
-Can this description be dropped?  It restates the const: 2 constraint and
-points to a gpio binding representation section below that does not exist in
-this file.  Recent sibling bindings such as mediatek,mt6858-pinctrl.yaml
-define '#gpio-cells' with just const: 2.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-mt6835-pin=
-ctrl-v1-0-d20dbbb65f03@gmail.com?part=3D1
+-- 
+Kees Cook
