@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503717;
-	b=yyrj+Dwm0UhIpzwg4RNPey9xYIlqP0+1FJMfAA5TGT1Au1q6uYOP7v4CxibwU/GDmXg7
-	 UY7ysK67PXZUNSSOQqgoLuyNbOJ2DhZ7W5LCFM0hSxq9JXhIOOn1ffGBLr1rCLAhLFCZi
-	 ro9x910cBJiCgrrKxbnKp/DwvBoo0XmafYukmNEndY/DVoxs41qgqFa5wPwFQug9q4sXK
-	 OeFeHtfRnc6aQ0NEy3+LswhNgoQCNIkROyhk3sve08pQv6R4bxu9jmr3yfqbza8aexufO
-	 JAFPAhQdmayx2Nsbs3RCz8dhlpx1o6vzCzSJxWRLtaOv3MPmWsk4UyQkp7A2JTfVkLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503717;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=w5cgjDcBJGKGXVatB0gbD1N7c4U5sBo1MC9faeunlhg=;
-	b=3JIq4JDvxeYFrbis2A6+xo4bOcFmKsOV7fmrfL17ZEccq4rjQMzgrzs/wuQiOmO3b3SS
-	 kdQB32G5FjdRx8brp1MwnPAGZvmSmiNu7BLJpXWz6mMkeMrm6C2OIBN8M0rJoEVvdbslo
-	 tfodv0sOIamIlzvYvopTNRgkS3YvW/bjH8SlYNPzMkxmBmyznwqvvK/UttFDrk7lIlFrC
-	 FpqLd9G5VL9q33LWejCWVGFUgyZ/HPxtXCs9XpcanFpK7z6qqhAgeAp/J6mrrEikX3Rqa
-	 sj1nmtJGevphFb/aFpEJGt8rYXhXQ3Pz3CXm+MqSd7fmEieRGAjdDVT6ws41ajApfIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFtsLe7l;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MZEBTCCx;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797503888;
+	b=ammTTKB2eKxn3BIFC0y0RTqo+7lVUiO3zEsFGMZVlIgIHE8Hms9gBkp0hRpsTbs5hFpV
+	 rXH5i0C+tEQyYyMCK6u0xR+PjIbXV9zsBH1vwxryiNgrdYdUecArrVsWfD81n9uJ6oyeP
+	 RpW36E9r6Vy2JFnivqoLi5DV9SXNsFCfzWOo4FaKuNN5V1R/dpgMMdKO9bfuQv8oIy93c
+	 uCFD64gk5d/W8IjL0nufqsE0CwRyWG8ARkMvxxGSjI0YkKfkRJ159hkKYr4A/0vq59uI3
+	 NhM8ZLEj+367JNcbOxsEv2gU0EYX3ncd6/ob3p52FUlPoH95NFVLozwZ2gqUxXj1PAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503888;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
+	b=WS5DTODf1R8PPyi89DQnI3A7CQkK/p+Nrumk6ZhSruJiZjPAk7/QUnWBileSDj1tdSha
+	 nKvu43Eqw8VBx2oQZ+UHyVwilpgP6uGzEl71wkgqjHEKPVyJrbKOy8I0gjrbKG5tK5xWg
+	 Rv9CKoeFPd0ZeNxOnj/5NjOP4S9gTz4ubrvZyKESy5Owe+BBdZAjwvE8qnT6VdhqgijvA
+	 QVFNS3GXw1vQfqFJilvyn8VRhpmJCIHVxHEeXnAVHs7dwu35naYyWy90UVYdu1HZrPfVV
+	 Z15Pr53Se7fsInOHDlH9Et32yfh7lQXaIo8YPJ1GyqJKsLGDj8WbZYc3kCWKc6EiqEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZvgqOSX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A38E606A31D;
+	Thu, 17 Dec 2026 10:38:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZvgqOSX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797503887;
+	b=A2Unc+JbQaNiXG+9gTC892aP3PDd7GcZGyIDqM0CQxNdRbzqyPw3yiO6d3nEEglk4Uu9
+	 1/4zMF/2EtavqrJhcYe5nK3kRsaPU+9CCfpT1JlmMjwoxXaHnlvNmVO5w3OK20Aibm2IZ
+	 e4VfdqPNcKX+Em/8A6hPMGVI+o+lkxe/rDyGt1RLqYWTw0VH7FTp4qMILOG6yQA4rjFDy
+	 Ud+2VmCZ1mK2OeLDF3JhX5aENCz2ZMlTGuyZB/H5c99zydSMMQBCMIpo4lIS9rZRLevFT
+	 fhsjVAxvONgtZKlpG04/UTK39wauzW2bGJaSTn7d9q0PXOAVPHOLGEVSPW31p63/aiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797503887;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
+	b=HPqXy87ruwcVyQZ6K9n7q6r7yPHdBqObAUx8bodVHmDEBah88vd1xM8fM1kMT3MoLmMH
+	 toENah1+g52pfj4RXEGCezpHZgusu3E4QdVhpYYyX5Jk/hVO/cFJpuGyjjwcJoTB4p2v0
+	 +TIzeCf4HzRVxBjWME56++R77xbK8LfYwPOnmyNAsEr6QT1wP5pBfkbUekLsEu/bq6y+l
+	 IxseNPzQoYWxwmU667kAMK4nJ2Rtie5SU0IuWfSoEm2UlADuzJ4zM/qPyBgRlRCPoa7+W
+	 s0zJaZwMBWSxPH1gzgAKzqoK5r3ZzPPiZnGTBH1/LGvlI0yVCd7IH7wbG3T2plNPstA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1739C606A32C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:35:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1739C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFtsLe7l;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MZEBTCCx
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3g02772848
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:35:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	w5cgjDcBJGKGXVatB0gbD1N7c4U5sBo1MC9faeunlhg=; b=oFtsLe7lqlZm0iX5
-	Uab3fuVu03FFsi+wmOvwnki0KOCAR74re1EbVF2fU3GOVVAFIiVDHVv9Y/dsdw4O
-	6Bc8gQPazOnQ6GZBZR13Prfe9xY/c42fzC9iuFG7/cHSdxgwlyjPKGmFLHamWf05
-	7yASkBMYRRTq8YCHcHYmH1OWDFw6k+K/1Q2VuT4NRejtvzO4BIcxEQnoqjmIew3M
-	pXg7zn8kBwEyWIckhzQVE6HMj16iotUORoUR02TKsnVANHoY1iZhIYiNu/NKrovk
-	Dd/3qlYjHfB3+ycFnecOPzoypYdIvNICSm4K4+U2g87Ruq9swqDBFIfwISxj3ti+
-	ajjYGA==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e3gc4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:35:15 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-934963b2bc0so127006185a.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 02:35:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797503715; x=1798108515; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w5cgjDcBJGKGXVatB0gbD1N7c4U5sBo1MC9faeunlhg=;
-        b=MZEBTCCxSuMe/vsJhzSrwDTyb3pfSIno5JBL1njL3w/Thll0mPSa9LBiX6EPBADh6Q
-         5Ds3MQ95eoCy+tHU0NkHkD9y1UovHh0f3YY3ylLYKoPiel2h3iNNzM2RkM8RMoF1QlP+
-         l2gGYNhB7aBHiyJRfX3IwvwTU+Z/q1oIHBZ7FMTHs7nz2BNclT793fHHk5S4SfpNUaS1
-         nEJnaj8P8OAG1iO081M9cIUcnI6RJ9lu4QlAW3CJaXHvYdMM0czdc9AS0iBcAMASKzYN
-         XEe23bqGchth4Avgh5NYGtNhACEVUds4rUQZIbB+OBW8w7XZ+xuVdHV0sBO+AX6mrVUN
-         aXDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503715; x=1798108515;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w5cgjDcBJGKGXVatB0gbD1N7c4U5sBo1MC9faeunlhg=;
-        b=ETP4xciVFkKcwk+EroJil2wFpE+/lFKoUeXF3c1NRzcccwyX+D3U0x35lZ3Dv7Vn7z
-         Yii5LS8pZY9cL2AsJRRlESJje7By/I/a3BudyvWvuZUtUMyMXbFcXj+bgnxDQFZ0qGRQ
-         89PZWzxzz0iAuXdn0hFzsww6g9ZriDyk0jK4fXCTNhQqXi30na74jxlXiASp0FrURA3r
-         edS43S0ysu0if6Rz9n3Eqm6bDwNTKgLDdN5PTMivHYfAXKeCmZ+PU4yKZwy/j3vgstMU
-         PtpfJPv9hXSr+aq12rW8v2f0XmV5cGtYkZSQm4nOgWWvKMPi6UhsymzblfJ396Qp/okT
-         +xVg==
-X-Forwarded-Encrypted: i=1; AL+hErHZa4+IedQ3+1H7E7Z3JqtiY9L3bZ+sGuG/+QbOcJhYrETauVrbkFF1BjtgoYBeWe10toYi5Qiw+Kn7@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQmRyseUPJ65t20pduRc/Ed6NJ/2gd9vFnU+SJSr3dOOxs/4eS
-	0dqm8QSVKV39NaDe3PXQ3Ci+TjlXFCkClJjCqfkIxXxUdjGMNFbF1lvj9PlxoloendJC51ETZyA
-	pXy0+dLY7mkVLYv85qap64VXqWNgagRml7mMhJAsClUE88y9hgrIvksMmaWgOMHzu
-X-Gm-Gg: AZFdTZc4Wphd+MQbcxqSacegmX585msTm4/G0kV8iFyY2UzNquFi9FkYv6oGeCMgL0L
-	QhzlFbE3IlGmV6aVqtshr/YHGMqQ3oFpA8HqNG1YMCn0igt1xz7qR2qecn7ddQfO1mWDdryQOxi
-	Wd5nDTdKF9FcNch+OIYUQ0XN7uXNMVvrbxmayx3UfIYeqThOFdbhDN63aQpxr7N3cgS2ygQqHMS
-	mXWTaRfDjTu04tQpozDx7Y0S8Y/LDwnEH6A9iWEJqRgY6Wrh7dGc2Ub8I/cRGBDLFxHJt0ZXghY
-	EPLVLIi0gmhISLrDVK18eeMpxaYuaNna1WiBdzi4P2+hO8pDADU6u6gPQVM540iHazTLUFvG05l
-	2lsyZQEipwJIPsYqK7nESbfLP3osZIRTcJZDxotg85rTvxPf2I86DDaqVNdMiKPd+jyo4uhjsGO
-	b8B4eqRtFfHQgU+6+Lz5OLQ21nTqhy5r3en8Cy6O6AW/OGuw==
-X-Received: by 2002:a05:620a:398c:b0:949:8119:6702 with SMTP id af79cd13be357-94f0e97a40bmr157664185a.10.1797503715047;
-        Thu, 17 Dec 2026 02:35:15 -0800 (PST)
-X-Received: by 2002:a05:620a:398c:b0:949:8119:6702 with SMTP id af79cd13be357-94f0e97a40bmr157661485a.10.1797503714515;
-        Thu, 17 Dec 2026 02:35:14 -0800 (PST)
-Received: from ?IPV6:2a05:6e02:1041:c10:2ac4:854a:c10b:98ac? ([2a05:6e02:1041:c10:2ac4:854a:c10b:98ac])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm12226126f8f.8.2026.12.17.02.35.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:35:13 -0800 (PST)
-Message-ID: <933657ec-0789-43ae-8843-3f316d0b3224@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:35:12 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 35E6E1F00936;
+	Thu, 17 Dec 2026 10:38:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797503887;
+	bh=SjgSxXn0OsGnd8GDgnN9H9hzGzOl9EkIUh5RF+RVO+g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=VZvgqOSXut+tRp37G67XC4JxXACp6d4YEGJG8Bf2k6Ks6F6GZtEVmwCzYQTZ50/C5
+	 xXO3LpACREpuv9gau7qr/agtfgNBsFn5BS3BqlgA0AE+GYcxVP0nKqlh5LTyp19smg
+	 x/AYRJixd1M7UAXCtDoDIfcBWIKZGBT3mFTMy0PpyZk9fLp+JVrCNNAgbmBPysVpaX
+	 oyyBuQpFbu50SgzYcKiR/ZTthhmlZB9soqj7uDtRnTEaOM2+fqtdOrRhqeKeGMcVHd
+	 b+ykph/FUcc1qjItuFXQEPaQ7l8bK97zBqd8R+b8g8NBpcojtzOSJMCrETCKr90rJQ
+	 kPuN/4LCJRhCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA16654BA9;
+	Thu, 17 Dec 2026 10:38:06 +0000 (UTC)
+From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
+Date: Thu, 17 Dec 2026 10:38:09 +0000
+Subject: [PATCH v2] arm64: dts: qcom: sm8350: Add SoundWire and LPASS
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,143 +82,299 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v12 0/5] clocksource/timer-econet-en751221: Support
- irq number per timer
-To: Caleb James DeLisle <cjd@cjdns.fr>, linux-mips@vger.kernel.org
-Cc: conor+dt@kernel.org, daniel.lezcano@kernel.org, devicetree@vger.kernel.org,
-        krzk+dt@kernel.org, linux-kernel@vger.kernel.org, naseefkm@gmail.com,
-        robh@kernel.org, tglx@kernel.org, grandmaster@al2klimov.de
-References: <20261204222334.1085123-1-cjd@cjdns.fr>
-Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <20261204222334.1085123-1-cjd@cjdns.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-sm8350-sound-v2-1-06b464cfa067@fromdisposition.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOzQ6CMBCEX4Xs2TVtrQqcfA/DAfoDawIlXSAaw
+ rtb8OzxS2a+mRXYRXIMZbZCdAsxhSGBOmVgunpoHZJNDEqom5RCY6OR+/xyFchhHiy6ulGF0Mr
+ 4vIDUGqPz9D6Mz+rHPDcvZ6Zdsyc64inEzzG5yD33375IFKhNflfWq0L7+uFj6C3xGJim9PUcY
+ gvVtm1fVRVjrcoAAAA=
+X-Change-ID: 20261104-b4-sm8350-sound-eab29042cf89
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Demeter Barna <me@fromdisposition.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797503896; l=8225;
+ i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
+ bh=F+1edjPyXPx/GtuJyC7TlMtmro3TTUtb1nslszP3rYY=;
+ b=qD2If7P8EdJwPhDFtu9LXo1lJkMkvRELAv1q8tk9MOpE2Km0wHEfFFEsHXhLwxgvj666GrKMf
+ GrBCBcXGfGPCZ0d3xp8f184KjKnV96jcKQXlc9GuZCar3mI1baig88L
+X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
+ pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
+X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
+ auth_id=1163
+X-Original-From: Demeter Barna <me@fromdisposition.org>
+Reply-To: me@fromdisposition.org
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23bae3 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=c92rfblmAAAA:8 a=HCG1g8phNPD3FzQWi2UA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: yV1Dlhojvqp7HwaHb0q0zYapwCPMASMM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX5lg5MJOaRPCg
- LQspnAPm54DPR7BtLdV4+g5hz+LaaSNEKS15nOeM6JrRGl/tGrlZxwpzeBZ1TTY8XaQK4OGga6A
- OAVXOTqbn6rR/H8IoICkZKBV22XNPTE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXzP4u1+J7QnP1
- XgQgwpJvSsHClA9c2IuaFhnHgyVu6tvK84W/wbmM6XRYzcA8TAzOMFZXSaFIwMgUvtNdb2fFxv9
- rabTaxxKrscsM5oTB8rLGZmk27KB3P8vZUYXvm8qzayptT46SBBTgDqok4y1cPdBH8KgsyHR38V
- kwdh1W/U61Qe65JGP9cnIS66Q2OfLZ9vTmRoDRpesP1mD3+dhBeJNbuPa4IvpFocI9XEr9Q9fCe
- nhE4W16BzyeC4Rf89QFGZJTkEtirGSwTMq/v3aNbhaJv/4Dyey/9STotR+JqrpbMdp9Ak4W5VtK
- /1Y/ZpfNXkVkKBRhk+5tLdV4vAtb4VaxbJ9q9Z2OQuU/Md+kUvJqtdh87alsbgJ6W7mZbHwG0jM
- 38E9i4alGzWEGV3Yd0cNo5dlcf7rbuAeoVWWymWvN62/0Zm3dftL8nXYDSdKuQRDEAMXAFrRWc/
- JOsYfnhpsitFY4Kemzw==
-X-Proofpoint-ORIG-GUID: yV1Dlhojvqp7HwaHb0q0zYapwCPMASMM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
- suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170041
 
-On 12/4/26 23:23, Caleb James DeLisle wrote:
-> Hello all,
-> 
-> I haven't seen any activity on this patchset from NOV 17:
-> Link: https://lore.kernel.org/linux-mips/20261117095117.173316-1-cjd@cjdns.fr/
-> It seems that it still applies cleanly so I'm re-sending now. Any
-> attention would be most appreciated.
+From: Demeter Barna <me@fromdisposition.org>
 
-There are still outstanding sashiko findings
+Add the LPASS RX, TX and VA macros, the RX and TX SoundWire controllers
+with their audio CSR resets, and the LPI pin states for SoundWire and
+the DMICs.
 
-https://sashiko.dev/#/patchset/20261204222334.1085123-1-cjd%40cjdns.fr
+The port tables have one entry per port reported in SWRM_COMP_PARAMS
+(RX: 6 out, 1 in; TX: 4 in). The RX values are from the downstream
+SM8350 table (lahaina-port-config.h), the TX values from SM8450, which
+has the same TX macro and three TX data lanes. The macros are clocked
+from the TX core clock, as on SM8250.
 
-> 
-> This timer appears on both the EcoNet EN751221 (34Kc) and on the
-> EN751627 / EN7528 (1004Kc) SoCs. On the 34Kc the interrupt controller
-> uses a percpu interrupt while on the others it uses an individual
-> IRQ number for each CPU timer. Add support for EN751627 and EN7528.
-> Add support for IRQ number for each CPU timer under the
-> econet,en751627-timer compatible.
-> 
-> Changes since v11:
-> * Update to tip/timers/core Nov 1, see base-commit.
-> 
-> Changes since v10:
-> * Unconditionally setup clock_event_device for all possible CPUs so
-> that error log will not access uninitialized data. Identified by:
-> Link: https://sashiko.dev/#/patchset/20261015145331.453837-1-cjd@cjdns.fr?part=4
-> 
-> Changes since v9:
-> * Use dynamic size irq and iomem block arrays based on DT
-> * Update commit message explicating that CPU hotplug is intentionally
-> not supported
-> 
-> Changes since v8:
-> * Actually git commit changes from v7. Guys, I sincerely apologize for
-> the spam.
-> 
-> Changes since v7:
-> * Use %zd for logging with ARRAY_SIZE to avoid compiler errors if
-> test-compiling on 64 bit.
-> 
-> Changes since v6:
-> * Rebase to tip/timers/core (base-commit below)
-> 
-> Changes since v5:
-> * Integrate patch fix refcount leak from:
-> Link: https://lore.kernel.org/linux-mips/20260526184105.18962-3-grandmaster@al2klimov.de/
-> * NULL econet_timer.membase after unmapping
-> * NULL check dev->event_handler in case clockevents_config_and_register
->    failed to fully register.
-> * v5: https://lore.kernel.org/linux-mips/20260516233943.49502-1-cjd@cjdns.fr/
-> 
-> Changes from v4:
-> * Fixed incorrect compatible in DT schema
-> * Bracing in out_irq_free if statement
-> * I did not move cpuhp_setup_state past the point of no return
-> * v4: https://lore.kernel.org/linux-mips/20260516215720.4160831-1-cjd@cjdns.fr
-> 
-> Changes from v3:
-> * off-by-one in out_irq_free
-> * Gracefully fail if too many address resources are provided in the DT
-> * Allow fewer actual timers than num_possible_cpus, as long as they
-> never start
-> * v3: https://lore.kernel.org/linux-mips/20260516182648.3987792-1-cjd@cjdns.fr
-> 
-> v3 note:
-> 
-> I decided to take this patchset in a slightly different direction from
-> v2. There is a certain amount of initialization that once it has run,
-> it cannot be reverted in case of error. The original driver init was a
-> mixture of revertible and non-revertible code which made it too easy
-> for code which is designed with best practices in mind to in fact
-> introduce a bug. Therefore I start by making the init process more
-> legible but without any business logic changes, then fix a race
-> condition by keeping IRQ disabled until after cevt is setup, then
-> finally add non-percpu IRQ support.
-> 
-> * v2: https://lore.kernel.org/linux-mips/20260514000601.3430262-1-cjd@cjdns.fr
-> 
-> Changes from v1:
-> * Split changes over 3 refactoring patches + main patch
-> * Remove driver discussion from dt commit message
-> * v1: https://lore.kernel.org/linux-mips/20260416175101.958073-1-cjd@cjdns.fr/
-> 
-> Caleb James DeLisle (5):
->    dt-bindings: timer: econet: Update EN751627 for multi-IRQ
->    clocksource/timer-econet-en751221: Init teardown on error if possible
->    clocksource/timer-econet-en751221: Disable IRQ until cevt registered
->    clocksource/timer-econet-en751221: Support EN751627 without percpu IRQ
->    clocksource/timer-econet-en751221: Do not use NR_CPUS for resource
->      array size
-> 
->   .../bindings/timer/econet,en751221-timer.yaml |  31 ++-
->   drivers/clocksource/timer-econet-en751221.c   | 206 ++++++++++++++----
->   2 files changed, 181 insertions(+), 56 deletions(-)
-> 
-> 
-> base-commit: 0359ecff58853a491dd0f09792fea8e87235ae06
+The SoundWire pin states are on the controllers, as on SM8450 and later,
+with the pin settings of SM8550 and the downstream SM8350 boards.
+
+Signed-off-by: Demeter Barna <me@fromdisposition.org>
+---
+Changes in v2:
+- One entry per line in clock-names and interrupt-names
+- Rebased on next-20261216
+- The other six patches of v1 are applied; only this one is resent
+- Link to v1: https://patch.msgid.link/20261104-b4-sm8350-sound-v1-0-4c872df294fa@fromdisposition.org
+---
+ arch/arm64/boot/dts/qcom/sm8350.dtsi | 207 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 207 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8350.dtsi b/arch/arm64/boot/dts/qcom/sm8350.dtsi
+index a4ef0cd7f..cb83645fe 100644
+--- a/arch/arm64/boot/dts/qcom/sm8350.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8350.dtsi
+@@ -9,6 +9,7 @@
+ #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+ #include <dt-bindings/clock/qcom,gcc-sm8350.h>
+ #include <dt-bindings/clock/qcom,gpucc-sm8350.h>
++#include <dt-bindings/clock/qcom,lpassaudiocc-sc7280.h>
+ #include <dt-bindings/clock/qcom,rpmh.h>
+ #include <dt-bindings/clock/qcom,sm8350-videocc.h>
+ #include <dt-bindings/dma/qcom-gpi.h>
+@@ -2388,6 +2389,144 @@ compute-cb@5 {
+ 			};
+ 		};
+ 
++		rxmacro: codec@3200000 {
++			compatible = "qcom,sm8350-lpass-rx-macro",
++				     "qcom,sm8250-lpass-rx-macro";
++			reg = <0 0x03200000 0 0x1000>;
++
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&vamacro>;
++			clock-names = "mclk",
++				      "npl",
++				      "macro",
++				      "dcodec",
++				      "fsgen";
++
++			#clock-cells = <0>;
++			clock-output-names = "mclk";
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		swr1: soundwire@3210000 {
++			compatible = "qcom,soundwire-v1.6.0";
++			reg = <0 0x03210000 0 0x2000>;
++			interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "core";
++
++			clocks = <&rxmacro>;
++			clock-names = "iface";
++			resets = <&lpass_audiocc LPASS_AUDIO_SWR_RX_CGCR>;
++			reset-names = "swr_audio_cgcr";
++			label = "RX";
++
++			pinctrl-0 = <&rx_swr_active>;
++			pinctrl-names = "default";
++
++			qcom,ports-sinterval =		/bits/ 16 <0x03 0x1f 0x1f 0x07 0x00 0x18f 0xff>;
++			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x0b 0x01 0x00 0x00 0xff>;
++			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x0b 0x00 0x00 0x00 0xff>;
++			qcom,ports-hstart =		/bits/ 8 <0xff 0x03 0xff 0xff 0xff 0x08 0xff>;
++			qcom,ports-hstop =		/bits/ 8 <0xff 0x06 0xff 0xff 0xff 0x08 0xff>;
++			qcom,ports-word-length =	/bits/ 8 <0x01 0x07 0x04 0xff 0xff 0x0f 0xff>;
++			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0x00 0x01 0xff 0xff 0x00 0xff>;
++			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff 0x00 0x00 0xff>;
++			qcom,ports-lane-control =	/bits/ 8 <0x01 0x00 0x00 0x00 0x00 0x00 0xff>;
++
++			#address-cells = <2>;
++			#size-cells = <0>;
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		txmacro: codec@3220000 {
++			compatible = "qcom,sm8350-lpass-tx-macro",
++				     "qcom,sm8450-lpass-tx-macro";
++			reg = <0 0x03220000 0 0x1000>;
++
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_CLK_ID_TX_CORE_NPL_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&vamacro>;
++			clock-names = "mclk",
++				      "npl",
++				      "macro",
++				      "dcodec",
++				      "fsgen";
++
++			#clock-cells = <0>;
++			clock-output-names = "mclk";
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		swr2: soundwire@3230000 {
++			compatible = "qcom,soundwire-v1.6.0";
++			reg = <0 0x03230000 0 0x2000>;
++			interrupts-extended = <&intc GIC_SPI 166 IRQ_TYPE_LEVEL_HIGH>,
++					      <&pdc 130 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "core",
++					  "wakeup";
++
++			clocks = <&txmacro>;
++			clock-names = "iface";
++			resets = <&lpass_audiocc LPASS_AUDIO_SWR_TX_CGCR>;
++			reset-names = "swr_audio_cgcr";
++			label = "TX";
++
++			pinctrl-0 = <&tx_swr_active>;
++			pinctrl-names = "default";
++
++			qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x01 0x03 0x03>;
++			qcom,ports-offset1 =		/bits/ 8 <0x00 0x00 0x01 0x01>;
++			qcom,ports-offset2 =		/bits/ 8 <0x00 0x00 0x00 0x00>;
++			qcom,ports-hstart =		/bits/ 8 <0xff 0xff 0xff 0xff>;
++			qcom,ports-hstop =		/bits/ 8 <0xff 0xff 0xff 0xff>;
++			qcom,ports-word-length =	/bits/ 8 <0xff 0xff 0xff 0xff>;
++			qcom,ports-block-pack-mode =	/bits/ 8 <0xff 0xff 0xff 0xff>;
++			qcom,ports-block-group-count =	/bits/ 8 <0xff 0xff 0xff 0xff>;
++			qcom,ports-lane-control =	/bits/ 8 <0x01 0x02 0x00 0x00>;
++
++			#address-cells = <2>;
++			#size-cells = <0>;
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
++		lpass_audiocc: clock-controller@32a9000 {
++			compatible = "qcom,sm8350-lpassaudiocc";
++			reg = <0 0x032a9000 0 0x1000>;
++			#clock-cells = <1>;
++			#reset-cells = <1>;
++		};
++
++		vamacro: codec@3370000 {
++			compatible = "qcom,sm8350-lpass-va-macro",
++				     "qcom,sc7280-lpass-va-macro";
++			reg = <0 0x03370000 0 0x1000>;
++
++			clocks = <&q6afecc LPASS_CLK_ID_TX_CORE_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
++				 <&q6afecc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>;
++			clock-names = "mclk",
++				      "macro",
++				      "dcodec";
++
++			#clock-cells = <0>;
++			clock-output-names = "fsgen";
++			#sound-dai-cells = <1>;
++
++			status = "disabled";
++		};
++
+ 		lpass_tlmm: pinctrl@33c0000 {
+ 			compatible = "qcom,sm8350-lpass-lpi-pinctrl";
+ 			reg = <0 0x033c0000 0 0x20000>,
+@@ -2400,6 +2539,74 @@ lpass_tlmm: pinctrl@33c0000 {
+ 			gpio-controller;
+ 			#gpio-cells = <2>;
+ 			gpio-ranges = <&lpass_tlmm 0 0 15>;
++
++			dmic01_default: dmic01-default-state {
++				clk-pins {
++					pins = "gpio6";
++					function = "dmic1_clk";
++					drive-strength = <8>;
++					output-high;
++				};
++
++				data-pins {
++					pins = "gpio7";
++					function = "dmic1_data";
++					drive-strength = <8>;
++					input-enable;
++				};
++			};
++
++			dmic23_default: dmic23-default-state {
++				clk-pins {
++					pins = "gpio8";
++					function = "dmic2_clk";
++					drive-strength = <8>;
++					output-high;
++				};
++
++				data-pins {
++					pins = "gpio9";
++					function = "dmic2_data";
++					drive-strength = <8>;
++					input-enable;
++				};
++			};
++
++			rx_swr_active: rx-swr-active-state {
++				clk-pins {
++					pins = "gpio3";
++					function = "swr_rx_clk";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-disable;
++				};
++
++				data-pins {
++					pins = "gpio4", "gpio5";
++					function = "swr_rx_data";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-bus-hold;
++				};
++			};
++
++			tx_swr_active: tx-swr-active-state {
++				clk-pins {
++					pins = "gpio0";
++					function = "swr_tx_clk";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-disable;
++				};
++
++				data-pins {
++					pins = "gpio1", "gpio2", "gpio14";
++					function = "swr_tx_data";
++					drive-strength = <2>;
++					slew-rate = <1>;
++					bias-bus-hold;
++				};
++			};
+ 		};
+ 
+ 		gpu: gpu@3d00000 {
+
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20261104-b4-sm8350-sound-eab29042cf89
+
+Best regards,
+--  
+Demeter Barna <me@fromdisposition.org>
+
 
