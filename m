@@ -1,130 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517535;
-	b=dDVjQGjJGJ8oc+8fKRd8QRr58LcON+2dYMFlxK8s+67393zIeUqYjpON29bW6eEaR9Rp
-	 aE70+9sGZizgTtLgHRSyeN0G+9GfuYYF7SBDRNPyBrenrliE/c/L6svvsZJympB0jNJ/o
-	 044irWdp0WMjvIk12Iw7Mu4agns9C7fOX9trvQMzLW27B2x7GKShshHAOsVURT65mREWE
-	 nuaikCULzIbyadZEtfepsBqrXToQHI9whKQmtKDh0QWs3ncRrjeWiz6JGOlT3KGT6Z0nd
-	 t+BniGJU6XYJ07q3nXd5+UCxfjQj4mOPHG2LqAZjrGT2FFOHeMAhB2XPr5AxMq3A/eg==
+	t=1797517583;
+	b=qNYN+JcdM5KmVlo6lY1i7yDsOzB7RcLaOk83O8xXNVAAslU1cr3vTMd7wjyHd0q/E7T7
+	 M0CjkMGfoEktliG+U4ndAiLmBIdOCT61hhmAU8yMr2QudEkaouBO2bH22H19KVztYyoCb
+	 rNlhhR8FBeKXZchgKVU0n0bnnsCTQFA5uIy7xCfZ88P0HaOl1463RsDU6bF+7bSlNd7tT
+	 2N1M6R0zGDR2w0FBM1SVQBu4ebuEp9Etlw5ArVqXqtVvztMo9+szyo8+X4llKCsIYhYjJ
+	 YO4XENVLaIh8huLJvJzxuifC3bmlpNpGiM7Uzfdgejb8brgtMGQjhgYBXR9lem5j2KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517535;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lQRSP/I+AhdywIb6BE7+X8jceGN9Du8hTQmyPviiT/U=;
-	b=Ruj7unnCIVdT5wKy54ydXPklXI8SdsOptx7G2kCCCNrdw5uPuOiPe3uA9cBJ9MLMUYyl
-	 Pz6PsHIWOOe2L2Vi+MyMdiUfHi2bbVjw6P3GLp8ts63Oy6x3G+PCbhBOQG/94G3VRyur6
-	 YRM4/CTEB66VDYLKyCwjnCqE1Dcq3bFLmUBGnkEpvzL0V+q0CgXq1cyTtBcXOcMpqoPqW
-	 TlucELfNAB6NR3kXF3OrgZIxBD/BwBnzoAhFMS6ZV1XDGkpT4ua8b7cqX391JwEumJXMh
-	 NVmi68/dZf/YMjrlRdS6TET+qUQCxMPYQpCG+zvDjJnG6t/hVUDfxlx6z/E+NMo3oTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517583;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
+	b=nhFanwM9dwHYj1FTgU4g2DWeTq0j1dMo85JS0XuU0zOmteRI1az0owN3yhCPpbIedWIk
+	 ZtP3xmgR6lqsPf1n2uoN973/nsH6sMqxpbXrvqi29bFOhj6+AUOV9hbtIJegGePJWpn8T
+	 1dnW7NPRQ/MK1/f+ASYjwapXEE32acR3vWH+paJ+618KSfaFHl6AAPhPQa04ZyVGKnbSM
+	 wSEB5DrosVp6keUThfriYVYLsQrLIBZOv2o+68yHT39dJP8jkYM3cCM5aRhDAC3txdmhg
+	 q5CUXOz17ulsyGVZA8BdPAJdh/ZSOL4Ece3VVk6tCfXkKzLgCfM5yu69vJQ2au2rdUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hvk16mmq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gfxI1nCC;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BP/hJJgR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98530606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:25:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98530606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CB1606A329;
+	Thu, 17 Dec 2026 14:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Hvk16mmq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gfxI1nCC
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQgQR3463655
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:25:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=lQRSP/I+AhdywIb6BE7+X8jc
-	eGN9Du8hTQmyPviiT/U=; b=Hvk16mmquqBmUoNA2r5T0RtJMBJ/FlRWxG81NJVH
-	VMgzmuipfJjA23Vp91PYxkipIl1ePQJGLNQKDpZh9EEbfdms4OnIRuIZoBPdtLCU
-	zimYAQ2LJA+j/1Nj0V9qtd+PTrnBBIVPXzipPSs1qM6FfnUqzZ+kj9lMZXtU38Vk
-	BIc0J03tNZhbDTLuUQLdxRsoThmdH6Z+ps0cFQFvQ1dtBZijWl5KM7eMZBV4ssiw
-	Qo6VpGIhTCeMxlWCPiDBKjWVSp+Pbwo+rjs7ZK4e2DDNQej1x3n4B8FAy3tCXVoa
-	3EAEytBPSQtEuQxooJ/UeN5H/968wZ/g6/WAk71x2WVtRw==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgjgrk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:25:33 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc36b97a77so87425137.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:25:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797517533; x=1798122333; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lQRSP/I+AhdywIb6BE7+X8jceGN9Du8hTQmyPviiT/U=;
-        b=gfxI1nCCxcPA2CdfS5OkqHjYpMMVIERxXrTNf89RktXKhYvPxJNO70zo7dAV14CtrI
-         Wyvoix6WuA98o0pk31gkmm6fkh5dP/lYGTN6PRTEEw7sDM1z3mDc3SMWpSt2M0ZtcstS
-         Bo3ags+v0jw5NmEl5NZhxTSe0EHAatsj31QG7bTb+0IwC0XSAsPBbG+qJK2PCGtDrwRH
-         ONivxTd+QsPgwAO8dCNJFSwegZa+kh+RH49Q672po4SEh4ydMCHE37c23Zl7YYieAZFE
-         TtgBT3BznU5OCdmf1S/Sp7wQoUE8zBBGmNpX8R+1TZjMKLHOSN2lI3wVu9TAZtseKQSb
-         5Lrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517533; x=1798122333;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lQRSP/I+AhdywIb6BE7+X8jceGN9Du8hTQmyPviiT/U=;
-        b=xVfVciH0ZX9N0gDH/fwPW+ZxL9I6+qwjkg8hprSXrWwjMxKCmTQtIWlXoHd0e72DX7
-         6V9qetGkT+wCp77D3EkQUzfkR7nOxlK5IobNgTXQxZUFzXU3sE6Gqhkclxwk4hsbZb9i
-         kSzexQJI5UrmMne83sKVYkpHX0tQX9CC57IHuMtzohv7236MqQBevm+/7sJUSGZRKBQT
-         0fZN6Jw0bnjSdgbwbM4e7gCp6NfrZoYaqyIb/GN2BPQIQiolKO6+Y3Lc2fn6c9KjA6bN
-         FZ6NWdocM8coP4ZC4MG/DodS+J10ZQiVkuiq3y9Dee0myXDQ3eqrJnG5L9fpd9vPgQho
-         nlnA==
-X-Forwarded-Encrypted: i=1; AL+hErEf3X6c8TzmipBRr5bLClldIt4nNndd4DMX/xuQgVJ6Bzi7nGMkyrZS33HSolcAGfBV3uDBU+XKSE8W@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+lgizCDUUnKUHWsa26wH51eG9qJqXvylaC/bdtFn0iGdSX5iS
-	AiksTD+JZTQU5AxnDtn5UNEEftBCoEqSmFjNouEPrQtgpgT1F22xOqU+13IfVQloZLQk3DWUiHG
-	B6SbFmMJ13IHU3OX39YrJjjTrjwMQX5jrNKY/AXStVjPNJ8n4zfeBDJTOyKPGl55r
-X-Gm-Gg: AZFdTZfWQe6oVXnSaSKnQgibvri5gMX+BpJMHEVNsk61bglGNyyBajlSvp0q3Apz18O
-	rJzEzWjVehZCPiMUlf3QwymWEEXd1u5wMqo7s/5v5RX3bjtzrnWCjps+hzcDnipCvxI5g9w70+6
-	CtrKCsGKnBn32xl41jO0ND97z2dv9lKdyFfxAYJiP+Euoj/C72AYnCbWywS8URproHECT6xSsgn
-	Br3Jwty4Ttyiib0po9eg6Lzw8rpA9Q+BAX6njp2fF7vbUp1m4/9VIXOzQtzXbKjWVw8RnkvIz+A
-	VIerlBE2cXquYISqka/XvFrQMiOveKHt9Tq3JPiZugtMkS7CJz2Poknjp2OITZGrLP9ls6Gj1Wm
-	o+F/W7kqJx0neMLtx51lMGOA5tfPNNDmeyH3/s0zX4nQgJ/t7maqsNbtMhf1ZJg42vU55fp2Fqq
-	73
-X-Received: by 2002:a05:6102:370c:b0:7d2:7c63:5a08 with SMTP id ada2fe7eead31-7dd6c311dcbmr626509137.32.1797517532487;
-        Thu, 17 Dec 2026 06:25:32 -0800 (PST)
-X-Received: by 2002:a05:6102:370c:b0:7d2:7c63:5a08 with SMTP id ada2fe7eead31-7dd6c311dcbmr626446137.32.1797517531790;
-        Thu, 17 Dec 2026 06:25:31 -0800 (PST)
-Received: from oss.qualcomm.com ([188.27.161.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm217028585e9.11.2026.12.17.06.25.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:25:30 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:25:29 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Maksym Holovach <nergzd@nergzd723.xyz>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Pengyu Luo <mitltlatltl@gmail.com>,
-        Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: qcom: kaanapali: Add the second DSI
- controller and PHY
-Message-ID: <wnpnf2d7kceyrenbt5xu2pl7bhqexa2hggtcvo2eljqtcmnve6@wqxn2v4wtbb6>
-References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
- <20261216-iceland-upstream-v1-5-2476ee171ea2@nergzd723.xyz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP/hJJgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B981F01564;
+	Thu, 17 Dec 2026 14:26:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797517583;
+	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BP/hJJgRAmMnzdlsn2n+fmQaUsXcDEBUJzHIYlwSjq7rDQ5a5CHETfJQvH6DaTyB/
+	 Y0h0r0IBkb9IQPiqnQnterG2j8dF63fWrs7CCAWI8i1Ezw62GNK90C8r2edDCcOPde
+	 mxLqiXd6d6aU8JdEbJVvndWWnBXRYQFOjjj9euxtdcM15fAWSRSjhP0Qa4b3/v5tnz
+	 yLPVNzG1zHyjG/jeQcqPxGD8/CW0B1GRiaogYid5bMLAqafbcOfrWTWtwJyroocQLv
+	 axTUvQxVgA4G7XxvDs3VildQzAoHJwoRpAdde7uEPJa45nq+AMyotjAak4t+y66hzz
+	 YiZofw4O4e1/Q==
+Date: Thu, 17 Dec 2026 08:26:21 -0600
+From: Rob Herring <robh@kernel.org>
+To: Suraj Gupta <suraj.gupta2@amd.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, git@amd.com
+Subject: Re: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add
+ Xilinx XXV 10G/25G Ethernet
+Message-ID: <20261217142621.GA4026176-robh@kernel.org>
+References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+ <20261217072114.3620317-3-suraj.gupta2@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -136,41 +69,197 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-iceland-upstream-v1-5-2476ee171ea2@nergzd723.xyz>
-X-Proofpoint-GUID: 1PyuEHleGaLG5ZI5Q9KIvbuSxuZhrAhi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NyBTYWx0ZWRfX+F10TYrYe2Ec
- 6t5JS4k8bTMm532FPteMgdD0ZIVht2Tl2sdk9ih9ohPy0lF7GBDCBC4zl+jb7XRhS0dHzq7cZiv
- DRdACTcJ7qeQCyNhBva4G52u/+5te3LpO5SgNNBsoimswOEIfNfngerWrR8VY9PL5Af+uByh78B
- MJzhPQObFgmIGoUwRaTdzCtzFtASqjjHrNi6otMUx1XZ6FNwkWd1Q+98uQewtjb683MQ1uU+bj8
- pksRl1Qs42OipShCzimQSTvQKHsWKkstfoqgBc5pYiH8EGInUgebBcnL1F53KvkfW0Kr0aRz58P
- /6CfbtA001OMf99TNuWUL0rcvD81WHYRdNc2NadGA5066XNE9DKPj2vx8/n8B1Rh11CRkMCPxoq
- hRpqCtEFzHhIA3wT2DlYPHlwB1WRaJf1DJPzmwfLqBro6D5yCexsUp3ebQAh+nzEW1wBGQ/gJmq
- J7N8OLP3gsvzm/4H/Mg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NyBTYWx0ZWRfX1WcPOsYNet5B
- auxbqqAXCCsbl63kYvy3BidQVRmjJas+N9qK17cNTUQ8Lp7ny2gxyPwJDk9iB8+j38+5VJ6l2R4
- CSXQXc99SuFwLu9zy68SKZccvILAxCE=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b23f0dd cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=_rQJ6ve5AAAA:8 a=EUspDBNiAAAA:8 a=alfxzDfSl764oHwQ5EAA:9 a=CjuIK1q_8ugA:10
- a=crWF4MFLhNY0qMRaF8an:22 a=7rFmtgtqtz3bGJy_kAKm:22
-X-Proofpoint-ORIG-GUID: 1PyuEHleGaLG5ZI5Q9KIvbuSxuZhrAhi
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 clxscore=1015 phishscore=0
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170057
+In-Reply-To: <20261217072114.3620317-3-suraj.gupta2@amd.com>
 
-On 26-12-16 12:27:07, Maksym Holovach wrote:
-> Kaanapali has a second DSI controller at 0x9ac3000 with its PHY at
-> 0x9ac4000, fed by INTF2 of the DPU. Describe them and pass the PHY's
-> byte and pixel clocks to the display clock controller, so boards with a
-> dual-link DSI panel can use both links.
+On Thu, Dec 17, 2026 at 12:51:11PM +0530, Suraj Gupta wrote:
+> The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
+> PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
+> external AXI DMA or MCDMA controller referenced through dmas/dma-names.
 > 
-> Signed-off-by: Maksym Holovach <nergzd@nergzd723.xyz>
+> Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
+> 25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
+> clock for the GT reference, for boards where Linux manages it.
+> 
+> The statistics counters are an optional build option of the IP and,
+> unlike the 1G MAC, no register reports whether they are present, so add
+> "xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
+> needs to bound the MTU.
+> 
+> The subsystem has no MDIO bus and its PCS is in-core, so disallow
+> phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
+> and constrain managed to in-band-status.
+> 
+> Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
+> ---
+>  .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
+>  MAINTAINERS                                   |   1 +
+>  2 files changed, 149 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> new file mode 100644
+> index 000000000000..0f969f480f63
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+> @@ -0,0 +1,148 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Xilinx XXV 10G/25G Ethernet Subsystem
+> +
+> +maintainers:
+> +  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> +  - Suraj Gupta <suraj.gupta2@amd.com>
+> +
+> +description:
+> +  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
+> +  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
+> +  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
+> +  Ethernet Consortium specification. Because the PCS/PMA is integrated into
+> +  the IP, the subsystem has no MDIO bus master and is not managed through an
+> +  external MDIO PHY; link state is read from the MAC's own status registers.
+> +  As there is no PHY to manage, the link is always managed in-band.
+> +  Any SFP module management (e.g. I2C) is handled by separate IP outside this
+> +  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
+> +  controller referenced through the "dmas" property.
+> +
+> +properties:
+> +  compatible:
+> +    const: xlnx,xxv-ethernet-1.0
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Where does 1.0 come from?
+
+Maybe I asked, but I'll keep asking if this patch doesn't answer the 
+question.
+
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description: MAC control and status register space.
+> +
+> +  clocks:
+> +    minItems: 3
+> +    items:
+> +      - description: RX AXI4-Stream clock.
+> +      - description: GT helper (dclk) stable clock.
+> +      - description: AXI4-Lite register clock.
+> +      - description: GT transceiver reference clock (refclk).
+> +
+> +  clock-names:
+> +    minItems: 3
+> +    items:
+> +      - const: rx_core
+> +      - const: drp
+> +      - const: s_axi
+> +      - const: ref
+> +
+> +  phy-mode:
+> +    enum:
+> +      - 10gbase-r
+> +      - 25gbase-r
+> +
+> +  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
+> +  # an external PHY nor an external PCS can be attached. phy and phy-device
+> +  # are the deprecated spellings of phy-handle. The link state always comes
+> +  # from the in-core PCS, so a fixed link cannot be described either.
+> +  phy-handle: false
+> +  phy: false
+> +  phy-device: false
+> +  pcs-handle: false
+> +  fixed-link: false
+> +
+> +  managed:
+> +    const: in-band-status
+> +
+> +  xlnx,rxmem:
+> +    description:
+> +      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
+> +      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
+> +      device can accept.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +
+> +  xlnx,has-statistics-counters:
+> +    description:
+> +      The statistics counters are an optional part of the IP, selected by the
+> +      "Include Statistics Counters" build option, and the subsystem does not
+> +      advertise whether they were included. Present when the design was built
+> +      with them, in which case the driver reports the MAC counters through
+> +      ethtool and ndo_get_stats64.
+> +    type: boolean
+
+vendor properties go after common properties.
+
+> +
+> +  dmas:
+> +    minItems: 2
+> +    maxItems: 32
+> +    description:
+> +      TX and RX DMA channel phandles, one per entry in "dma-names".
+> +
+> +  dma-names:
+> +    minItems: 2
+> +    maxItems: 32
+> +    items:
+> +      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
+> +    allOf:
+> +      - contains:
+> +          const: tx_chan0
+> +      - contains:
+> +          const: rx_chan0
+> +    description:
+> +      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
+> +      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
+> +      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
+> +      is one name per entry in "dmas", in the same order.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - clock-names
+> +  - phy-mode
+> +  - xlnx,rxmem
+> +  - dmas
+> +  - dma-names
+> +
+> +allOf:
+> +  - $ref: /schemas/net/ethernet-controller.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  # Single AXI DMA channel pair
+> +  - |
+> +    ethernet@80000000 {
+> +        compatible = "xlnx,xxv-ethernet-1.0";
+> +        reg = <0x80000000 0x10000>;
+> +        clock-names = "rx_core", "drp", "s_axi";
+> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
+> +        dma-names = "tx_chan0", "rx_chan0";
+> +        dmas = <&axi_dma 0>, <&axi_dma 1>;
+> +        phy-mode = "25gbase-r";
+> +        managed = "in-band-status";
+> +        xlnx,rxmem = <0x8000>;
+> +        xlnx,has-statistics-counters;
+> +    };
+> +  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
+> +  - |
+> +    ethernet@80010000 {
+> +        compatible = "xlnx,xxv-ethernet-1.0";
+> +        reg = <0x80010000 0x10000>;
+> +        clock-names = "rx_core", "drp", "s_axi";
+> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
+> +        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
+> +        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
+> +               <&axi_mcdma 16>, <&axi_mcdma 17>;
+> +        phy-mode = "10gbase-r";
+> +        managed = "in-band-status";
+> +        xlnx,rxmem = <0x8000>;
+> +    };
+
+One example is enough.
+
+Rob
