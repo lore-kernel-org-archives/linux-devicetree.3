@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502523;
-	b=vqbT36A1da5vGKyfaCeBj/tHYm94AEqWzBbBjh765x+Ua3I4Pd5BoV7cF1gkoqH823uA
-	 +UDjmSM49Omnqnl0RRJoXkcQa1PIfxRkW0z6qcWcD6UMGJxLPddDxyWIkuO8WIwCSm1+X
-	 wzot4C8q8Y4Ni9bXJ4tTNwYsQoVABh9EX0MSelBpIM8K9xo/nzUE2U5e69hvj+bFfoSYj
-	 3oyOl+yHHb92dYy5T9mnJsMJOVxTEVpwXJ1mUuyI1bdtcRw/QmPOkhyE5mPfJCr0ZTP49
-	 wUaqelxAnscx+cHg5/KW1Kb7EZ0oSnzl0k/CduEjNQo0b4lt0NcBTYjOVMy0cCzkf6g==
+	t=1797502597;
+	b=0Z2HvNl6+THC95VGV/v1VuAwZMumEJsbKJydQelcoCmGiMtvFkaiP+582mLebl/TtCKi
+	 /U59TzsixIYksVR/mb7L1KSBMs2Es2s7eOzwxW8TWXjSHVlBEEW61fka7vUM8vCeFkLec
+	 Av9euNnQj2PvRCePMpTK7oVBtDiZqg5P9yZWSYVlL0Z7CXOle882mdcLmm0Wy3PuLOFpn
+	 udkdsv4BnmOg3YGibq2S5QcK2+jQ8I9JR1O6UUc9osAQpvVqJIWSwXK5lY29ZmLfVhx1P
+	 66npArBg2m3dKdx48t5R6NEpYaAfJKNenGaf8ln3Hy9EjjCeK3rWEsmnC61/z9NcH2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502597;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EblVokkW1fqINgz1EMIBHPwubCKE6vENmErmMvp1ufM=;
-	b=GfGRc9uoqflLyWO13hFENlcUZJdqL4yjgGKIt5PhGJykEZqw9d2XVAS2rUGrfPBn0WJm
-	 c2lpa4l5ihnIox9n4l6EwLGDNZBrcNSWkP4n0M53pWsHMOfczCnKD59aV05QMfMPh8JwI
-	 oHyF4vCD6GFUyOstA9dzsy8GPvHM3qhWQSboOh7Ejqd/nzZgyJWEtOcJo+N2X9CPIHkyU
-	 8vMM0J6hdgAapfRaXsgCKqVrZUz2yF9yK9HatDavQMXnEIyF1dxtvqBcATGGqmZgYXm0f
-	 0//uLyNuOMTqmX+z5mUpl6qsFT1TTDVrYBvOWAGvIFS+71NnEG9v14v6k7CX1+uSnug==
+	bh=AeNGBOhfLuLsVbilb4JqcsK08QJ8LEzl38pCC9GpON0=;
+	b=QyocbWzkg5RUAHholW9fmrPiIhHoHVPJqMGz236jLmVF4Rr7Y9P8tMCcUZpkGA0oak33
+	 ydJtClbdJcmMxYlbUtVLkVXDxyjnGmWk2U2HujH47r0VlMrSP0dnux347oHh0RpccyYOd
+	 ZRjt3k7kXm8KSWRpNfjMQrhhXc1TW3xTWpmnd+IaX+S4mC5YZIJaLRf8H8XJaCaLb3pGg
+	 T6vNN6HQqVDL3j1eLTOqTWGRawTM1BljkvzBa6xEqcgwJx5prhpAd2EgH6g6LeF6LVw3Q
+	 btMa7MGEQ5Rkiq0cgiMgNg+5zUJvYlSfRgRxQjhZmopNauq/iZiGgBE0PTDvWLEfHfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRe8wttI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVdrVNeB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB1D606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8671606A31D;
+	Thu, 17 Dec 2026 10:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRe8wttI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5C01F00936;
-	Thu, 17 Dec 2026 10:15:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XVdrVNeB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717251F00936;
+	Thu, 17 Dec 2026 10:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502522;
-	bh=EblVokkW1fqINgz1EMIBHPwubCKE6vENmErmMvp1ufM=;
+	s=k20260515; t=1797502597;
+	bh=AeNGBOhfLuLsVbilb4JqcsK08QJ8LEzl38pCC9GpON0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jRe8wttIcdFfCsYsitDGR7N0gf4rYHncjkoUvebXyqtw5v81lOPCMFJIlWrWeyc7P
-	 Xlr8R9JzqVJoVTC7obEXsmmj5MIZcRggsiclg51qMxGJXzUIjCI7shDogrQXWo+Ejd
-	 1zM6ALKZaZI1BYA6M2zmX/JSbLjtaAiPEM6BQ3B2DEllhG6Q+edwiEMCSZdIeGcJ1O
-	 yGJaUsb1HlDfQE3k5It79aqatc4WEp13VwT7T9QNxxFvm/pwqeEOJQf9mj1m0hHmA1
-	 wqhvo7YYLNrQ466UW01miTRa6mV8A715Y8okxh0l79yeH2iBiboxya871CGmYNjdTn
-	 IC8c13XIfFc0w==
-Message-ID: <sashiko-outbox-274966@kernel.org>
+	b=XVdrVNeBMQS5roq8jO2QzKpIlaeKfA829wwyi4fJj+t1mG8p4B3uyMUKbrWiJuYqf
+	 PihWeVBpTxXxB5NIxOL3LGthDJ9XsVpjwJhnGj992Egdza9Qgd2o0X+S0KQSaSN7bR
+	 YyLFXNiI/WFr1plvrzvcFm7qVM5lnhDtKMzROzqjeX1P0+V6bIkyPrWSJFpZaa9/BG
+	 5/Eh47nmYPmihPmZq20OJruUB7NozRrUUgrAXIUmVqgvIRgu3vudBUnuh+5I5p0IHu
+	 sklclUiIPvxiY6/B7Utud9uMMiRnKtkK1EJbNqyuFnUvLHfi7ho53Lyw52qisJSY9s
+	 fCOjT3VAjDbQQ==
+Message-ID: <sashiko-outbox-274967@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v27 2/8] coresight: tmc: add create/clean functions for
- etr_buf_list
+Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
+ restarts to ten per second
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jie Gan" <jie.gan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-enable-byte-cntr-for-ctcu-v27-2-a74e60dc9011@oss.qualcomm.com>
-References: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
- <20261217-enable-byte-cntr-for-ctcu-v27-2-a74e60dc9011@oss.qualcomm.com>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
+References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
+ <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,52 +61,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:15:21 +0000
+Date: Thu, 17 Dec 2026 10:16:37 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] coresight: tmc-etr: data race on drvdata->etr_mode with
-  tmc_create_etr_buf_list()
+- [Medium] regulator: qcom-lcdb: qcom_lcdb_handle_sc() leaves sc_time 0
+  in first second
 --
 
-commit c851c28c076db94a9b6fb9c5bbe690269204b5b4
-Author: Jie Gan <jie.gan@oss.qualcomm.com>
+commit 61d68eff0698a27d61e13b6fb2f18d83b4231468
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-coresight: tmc: add create/clean functions for etr_buf_list
+regulator: qcom-lcdb: limit short-circuit restarts to ten per second
 
-This commit adds tmc_create_etr_buf_list() and tmc_clean_etr_buf_list()
-to allocate, wrap, and clean up a list of ETR sysfs buffers, and blocks
-generic sysfs reads and buffer replacement while the list is in use.
+This commit updates qcom_lcdb_handle_sc() to only advance the short-circuit
+window timestamp when resetting the counter, and changes the restart limit
+check from '>' to '>=3D' so the outputs are kept off after ten restarts.
 
-> diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hw=
-tracing/coresight/coresight-tmc-etr.c
-> index 361a433e6f0c5..c32cec14477d7 100644
-> --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-> +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-[ ... ]
-> @@ -1918,6 +1920,205 @@ const struct coresight_ops tmc_etr_cs_ops =3D {
-[ ... ]
-> +int tmc_create_etr_buf_list(struct tmc_drvdata *drvdata, int num_nodes)
-> +{
-[ ... ]
-> +	etr_mode =3D READ_ONCE(drvdata->etr_mode);
-> +	if (etr_mode =3D=3D ETR_MODE_RESRV || etr_mode =3D=3D ETR_MODE_CATU)
-> +		return -EINVAL;
+> diff --git a/drivers/regulator/qcom-lcdb-regulator.c b/drivers/regulator/=
+qcom-lcdb-regulator.c
+> index bb2d4ee23ad5c..f7731f4e7ba54 100644
+> --- a/drivers/regulator/qcom-lcdb-regulator.c
+> +++ b/drivers/regulator/qcom-lcdb-regulator.c
+> @@ -356,14 +356,14 @@ static bool qcom_lcdb_handle_sc(struct qcom_lcdb *l=
+cdb)
+> =20
+>  	if (ktime_us_delta(ktime_get(), lcdb->sc_time) > LCDB_SC_RESET_CNT_DLY_=
+US) {
+>  		lcdb->sc_count =3D 0;
+> -	} else if (lcdb->sc_count > LCDB_SC_CNT_MAX) {
+> +		lcdb->sc_time =3D ktime_get();
+> +	} else if (lcdb->sc_count >=3D LCDB_SC_CNT_MAX) {
+>  		dev_err(lcdb->dev, "persistent short circuit, keeping the outputs off\=
+n");
+>  		lcdb->sc_disabled =3D true;
+>  		return true;
+>  	}
+> =20
+>  	lcdb->sc_count++;
+> -	lcdb->sc_time =3D ktime_get();
 
-[Severity: Low]
-Is there a data race on drvdata->etr_mode with concurrent sysfs writes to
-buf_mode_preferred?
+[Severity: Medium]
+Can this leave lcdb->sc_time at 0 if the first short-circuit fault occurs
+within one second of boot?
 
-tmc_create_etr_buf_list() reads drvdata->etr_mode with READ_ONCE() and
-calls tmc_alloc_etr_buf() unlocked, while buf_mode_preferred_store() and
-buf_mode_set_resrv() write it with plain stores.  tmc_alloc_etr_buf() also
-loads drvdata->etr_mode twice without READ_ONCE().
+qcom_lcdb_probe() zero-allocates lcdb, and qcom_lcdb_hw_init() sets
+enabled_mask immediately when the bootloader left LCDB_MODULE_EN asserted.
+If a fault arrives before uptime exceeds LCDB_SC_RESET_CNT_DLY_US, the
+delta from 0 stays within the window and lcdb->sc_time remains 0.
 
-Concurrent writes trigger KCSAN data-race reports and can let
-tmc_alloc_etr_buf() see two different modes.  Using WRITE_ONCE() on the
-writers and a single READ_ONCE() in tmc_alloc_etr_buf() and
-buf_mode_preferred_show() would avoid the race.
+Once uptime crosses one second, the next fault resets lcdb->sc_count
+prematurely, allowing up to 20 restarts in under a second before
+sc_disabled is set.  Checking !lcdb->sc_count alongside the delta using a
+single ktime_get() snapshot would anchor the window on the first fault.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-enable-byt=
-e-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-sm8150-dis=
+play-card-v3-0-19c16f1f2afe@oss.qualcomm.com?part=3D2
