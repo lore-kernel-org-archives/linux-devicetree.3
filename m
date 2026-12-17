@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480883;
-	b=rK1EmU1Nbv6PuASdOSDUFKO203ILY7Vz+g98Wccmmg3H8KXfoORTPF6WGLfRmMOBP3/+
-	 3HfG0lPK6us4Be7qkJS9q0StvYHL/GaHZe5BUvs8/EEvCEIFnORjpv+XkUqC2ouPOquKp
-	 00tYqPLF1fFwdE1vS98lZyeOCq5ZBmJMo7/ffu4NwL7vT+CLTfF2DiLbVVoGE5JQicU0R
-	 xOuvL9mCaw5N7FfIu10PQY+a7qIxEHmbIJAJQ75eY/j78j1NJ3mzqnyU62xRBBwp6AC3+
-	 I69Oou5vJ3b0JFDiqUXHlljmo/Ejn8BsbHcVvDYWk7kLDO2iYMlq731Ovz8rKklfvYg==
+	t=1797480886;
+	b=K31qm8KfZ30wBKuGYmBai7Dlj6wrOC35cKHh6RoH9BwT94Bol1sYhusjX+ux435IgpIq
+	 +FfZV8KpWxG7SFTTumNAjnrupmrgOu0HL6htP0NBgWi35+n8DBKGpgT+2za63dV/+hJlK
+	 cdC0lkNid+gfftak032DD3LMjyj7JxGL2oOXhOJUyzgmDApuAwl3ctlTv8HiF0+ryImpD
+	 V9r0Bj+iTNQ+HyK3jdxTjPK+89/y0ZamDlpnBuemux15CTWRtkN2CNsPu2ss4fD2r48I2
+	 Jh55Oyornm/VIxijXr/skSfwVmnNFIAGHcIapm1Sotk5Gdqkti/rlE60y9fSrpwa1bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
-	b=h5DHMEk2E8BDuxJDcIOOf7xgkT0Wi1j2+Yk54EQ+8Kgwd+FtOfBqvDxljOr4EgXRDOw6
-	 MAkXkBKR0ow8eP7XtYTe5UKsmAkBxVYu6/q2sRB1Y/44jzLLtxbeEO8P+2VVQVO+h+yc5
-	 4eZn3ReN22wDhYpvOVo3F2reUB3wkvIFEunrnuCyA6kqTaQFMwOghPDDzK7iGAEfsMgJl
-	 AGi2Eub1W49xmkOuBVnc74912r6JQExyD2i07c5DYelYkbzZKP3+3yOCxAJ6VerzoinBC
-	 ZraTj1hC4LcJO+ZNCNl5lpIwVJ0MPuwkHB8CuCFMbhZN6ACXe10Phlq/4LGOsPQ0jJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480886;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=i7SDrbjAQjoyPg6d6Y7a17wBLiZFl5IUrcaUpc/j18U=;
+	b=3KRFn9jiM1pJbAxcM9iapxEANvJ7T45gtZ2BeA3R8Gxms1Y8W7DUSOO7mQceyKuoxZVf
+	 5EpHpSbELeZgUkqJFTdbjIjkNlJcUkljO8HjTz3rcq99mo8EX6NNLd5B6jIaJuJekP/wW
+	 C3zyd7usPmW3G7FQ4S7j5m1kk2scAUWfVTLpuEoZsmZgy6i3NVVGETRHTem8DroeTUo4u
+	 sJ7FXml0R33ZaPiJPMqdKr0hgKq/44B3glTlh71YEqCWwWN9fT85rk4K4AlC41SL5p7My
+	 sQON4J7A8u50dCD/0wdJFVWFUE1TbGB+1EjMOZmWE0X39+bQjSK7GLjxXE3DvJX6wcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3dvX8VB;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyFpZBWH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAEC606A320
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BAEC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62D5606A31D;
+	Thu, 17 Dec 2026 04:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3dvX8VB
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso803826eec.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 20:14:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480882; x=1798085682; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
-        b=Q3dvX8VBVu2ywPBUt1e0xewVay7BjuFZLXscpJGlKp1YmIsP1koQAka+f6xiMlKyiu
-         siNjLlee1K1z7rWA+zr/ExQUG7PnrYf92ZIP7uJ7ERLUnglfPiJZbJ04OjKu/BtcrfZr
-         t3P2IP0F8VP4Xt+vz2GcXpQa3h5pOP+Vu4IDXlzgD9JU10S2QMA151N4VBiMTcmNJUyN
-         dJp8FGmlEGmDX/jkcOld097K19wOQRIwFSCv30feRo01Z/dH1rSr4cwgaBW9HiQy0zLF
-         JxxqWPDcEObngUFSgcWTrxDTadAsAngsW98VefXoNrUNnRsTu7E0KJsiyD/sXJL7xCHn
-         y/aA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480882; x=1798085682;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fxk4QCpJrUGZG4S9hTe9LB3jYSTTHAEkGlPJyb5VVqE=;
-        b=FmZHjwW1EiqdghVmIikGlAc8A9ou+4ElG9/9tD4LmEl1djHx5aPo5eDAFVcWKWUyEO
-         wCRa7BhqZ/mZsU/RB+yHShxYxWoLn/DHuBALFFnTbGMfaENWYqqcMJVGVjOUd1rH6Ftn
-         5L3Z4u29Ee4Qu1DvRcT0hG52gTGeLI1BSIySakv9FEpM2P4JIDc9j1t7X7Aq4Pakc5b0
-         SqPbqUMh9z9la5hUg+mDX0Wo9IUSBs/Gbi5mlGypYcWICrLTkyzfTnmUe/73OPCTjX0a
-         3RyvDa/H1DnEzlTrNl77R82DcfSJDdG0+74HR4o57fXBNvPpNrMCi5/jWser3e5QCH1U
-         BfSg==
-X-Forwarded-Encrypted: i=1; AL+hErGhqfETfuuomvzOzm2tbHuukppKopZzSeqoE93bPggRejHEbINnNbLqEXCVtoh37UduF4wXvMk4LRDP@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBKRIlaryYDF/V8z27ZwsmyakuU2/qmmmSvsGUitd5oiz9WQIs
-	E/QzAysMOMBWXmeCtXzNCKDE7IiC7cbxwoLWDyIzSPrXMKBgbdddmBUa
-X-Gm-Gg: AZFdTZelSIBzesY0P/P4Sz6NCDgfzFUbfP7XPLOHyBhRlImq2P0mT7qhRVOmEFIVt0G
-	EuuB+3E6pblc+2s9QIrZiUT/kOpx3DIJtKgAr1j+9VGNjC3jn3yljjdUmaGZWW/dptl+XcSiVQL
-	qiGTaZ5z4sQRq4UKRvE2c5Y7VLWffVdQeIVcmQ/PM+nhOfTlhW0gleMdDRBPKIFGWO3Hapoa5gi
-	e3TWzcAozyTMzp9iK8Br7o/k7L+qSsHzdEDWlIOucbQ4JI1ZII3f42TprSu8OqODXys6z6woOh5
-	vQDPZoI8oXj2A5JAB5cWb4lDEhm3C9J168+el385EJtD9TbhuLx6fnsHsbGA88nHlL/A2J43+Pg
-	3Y7ABRns0HmEhMfKRfmgY9xP+R7ggKxiP0lYClrWmiS8Yv076ynfFkc/wMoxME4p6OAg9mUo4dz
-	52/LDTxfROCl87uxekSPCj9c/5RxFPw4G+XNSniVv8VPQI3fc6/JSSei/0ZUVuN7l1MeRz1xFtW
-	IBX3Tnn+HlXUZ9IzDVRRd5ceza+RGzTCpoHouNmDHs6mX3StncRVsLd8HlLnEg8jZ9b47Q3YQgN
-	kE/rL3EYhLaUpV+inspTGSJeQTtFvaIj3ObBZE6+SMzZRShUEC8+/P4XOcvn9vwp8BdlaTPEsDP
-	7EZyiPppxlXCd/Q==
-X-Received: by 2002:a05:7300:2146:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38a7258570emr706282eec.5.1797480881734;
-        Wed, 16 Dec 2026 20:14:41 -0800 (PST)
-Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:14:41 -0800 (PST)
-From: Yaozhong Li <yaozhonguwl@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Chris Zhong <zyw@rock-chips.com>,
-	Zhang Qing <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 0/3] Fix poweroff restarting the board on Firefly-RK3399
-Date: Thu, 17 Dec 2026 12:14:23 +0800
-Message-ID: <20261217041427.926-1-yaozhonguwl@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YyFpZBWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B71F1F00936;
+	Thu, 17 Dec 2026 04:14:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797480886;
+	bh=i7SDrbjAQjoyPg6d6Y7a17wBLiZFl5IUrcaUpc/j18U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YyFpZBWHYNrQkqUtONsrLMgqPFUve0lyCH4PpGBS3xWkDtlTKhnMoZFRtC27nyjEN
+	 vbxpmE/1k6cM/u2vPPm+0O3TjKGo1HxrGNcHPutbudW1QV+59rTa99loAhu/Zy9ZQ/
+	 WqNCWWJr5beSvPQQQVvmGLfiwaC8ANmUhPbELXKjV8NiSUbw3zmsNLE148ABkVN6al
+	 hlNx8JGZp6YpBcwPKwm1l4FrQ/6qZYaru1Ll+h4xHczt53DxYk+DoowugY3tabsmS6
+	 2M0Y3U9oKqTwTwBTuOz3bg3JIOjYXApLhacum9V/rMWNCXrxQF7MvXcYGxmR64aQn/
+	 a/dLxGeefOXOQ==
+Message-ID: <sashiko-outbox-274457@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 12/12] clk: qcom: camcc-seca: Add Seca camera clock
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Taniya Das" <taniya.das@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-seca_clocks-v1-12-9ecfc2684fc9@oss.qualcomm.com>
+References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-12-9ecfc2684fc9@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,85 +61,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 17 Dec 2026 04:14:45 +0000
 
-On Firefly-RK3399, poweroff can bring the board straight back up.
-U-Boot reports a power-on reset. The vendor kernel drives GPIO1_D0
-high during normal operation and drops it before requesting shutdown
-from the RK808. This series describes that line and the vendor's
-200 ms settling time in the device tree.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] clk: qcom: camcc-seca: parent GDSC index breaks
+  gdsc_pm_subdomain_remove()
+- [Medium] clk: qcom: camcc-seca: postdiv num_post_div counts sentinel,
+  dividing by zero
+--
 
-GPIO1_D0 must stay asserted while the board runs. Releasing it
-prepares the board for the RK808 shutdown write. The PMIC still
-performs the power-off. A gpio-poweroff handler would pulse the
-line and expect that sequence itself to turn the board off.
-Keeping the GPIOs with the system power controller lets the driver
-acquire them at probe and release them in order before the write.
-The 200 ms delay follows the BSP. I have not measured the minimum.
+commit 52574d5c4da1f3332fb7b55d137778d64134208a
+Author: Taniya Das <taniya.das@oss.qualcomm.com>
 
-The vendor also releases GPIO1_B5. Mainline assigns that line to
-pwm-backlight, which deasserts it in device_shutdown() when bound.
-This series leaves that assignment alone.
+clk: qcom: camcc-seca: Add Seca camera clock controller
 
-Changes since v6
-----------------
+This commit adds the camera clock controller driver for the Qualcomm Seca
+platform, registering its PLLs, clocks, resets, and GDSCs.
 
-* As Heiko pointed out, the final power-off callback runs with
-  interrupts disabled. Move the GPIO operations and settling delay
-  to SYS_OFF_MODE_POWER_OFF_PREPARE. Keep the PMIC register write
-  in SYS_OFF_MODE_POWER_OFF.
-* Shorten the comment in the probe path shared by I2C and SPI.
-  Declare the loop counter outside the loop. Register the prepare
-  handler only when the power controller has power-hold GPIOs.
-* Carry Rob's Reviewed-by forward. The binding and board diffs
-  are unchanged.
+> diff --git a/drivers/clk/qcom/camcc-seca.c b/drivers/clk/qcom/camcc-seca.c
+> new file mode 100644
+> index 0000000000000..d1e9566700ef8
+> --- /dev/null
+> +++ b/drivers/clk/qcom/camcc-seca.c
 
-Testing
--------
+[ ... ]
 
-I built the arm64 Image and Firefly DTB and compiled the RK8xx core,
-I2C and SPI objects with W=1. I booted 7.4.0-rc3-firefly-v7-adb with
-CONFIG_DEBUG_ATOMIC_SLEEP=y on a Firefly-RK3399 with an RK808.
-I used a minimal initramfs and the installed Armbian DTB, which
-already describes the GPIO and delay from patch 3.
+> +static const struct clk_div_table post_div_table_cam_cc_pll0_out_even[] =
+=3D {
+> +	{ 0x1, 2 },
+> +	{ }
+> +};
+> +
+> +static struct clk_alpha_pll_postdiv cam_cc_pll0_out_even =3D {
+> +	.offset =3D 0x0,
+> +	.post_div_shift =3D 10,
+> +	.post_div_table =3D post_div_table_cam_cc_pll0_out_even,
+> +	.num_post_div =3D ARRAY_SIZE(post_div_table_cam_cc_pll0_out_even),
 
-With DC power connected and USB Type-C disconnected, the test
-recorded the RK8xx driver bound and GPIO1_D0 held high by the
-power-hold consumer immediately before requesting power-off.
-The activity LED went out and stayed off. The board did not reappear
-on the network during a two-minute observation window. This was one
-power-off trial. The log ended before the power-off syscall, so I
-could not check for atomic-sleep warnings during the final callbacks.
+[Severity: Medium]
+Can counting the trailing { } sentinel in num_post_div cause a division by
+zero in clk_alpha_pll_postdiv_fabia_recalc_rate()?
 
-The v6 cover letter describes the earlier comparison with and without
-the GPIO on a downstream kernel. The previous versions and review
-history are linked there.
+All six clk_alpha_pll_postdiv definitions (cam_cc_pll0_out_even,
+cam_cc_pll0_out_odd, and cam_cc_pll2..5_out_even) set num_post_div to
+ARRAY_SIZE() of a table ending in { 0, 0 }.  Their recalc_rate callback
+checks all num_post_div entries without skipping div =3D=3D 0:
 
-https://lore.kernel.org/all/20261101154053.3874-1-yaozhonguwl@gmail.com/
+drivers/clk/qcom/clk-alpha-pll.c:clk_alpha_pll_postdiv_fabia_recalc_rate() {
+	...
+	for (i =3D 0; i < pll->num_post_div; i++) {
+		if (pll->post_div_table[i].val =3D=3D val) {
+			div =3D pll->post_div_table[i].div;
+			break;
+		}
+	}
 
-Claude Code and OpenAI Codex assisted with the original analysis,
-patches and commit messages. For v7, Codex helped address the review
-comments, build the kernel, prepare the test harness and summarize
-the board results.
+	return (parent_rate / div);
+}
 
-Yaozhong Li (3):
-  dt-bindings: mfd: rk8xx: add board level power hold GPIOs
-  mfd: rk8xx: Release power hold GPIOs in power-off prepare
-  arm64: dts: rockchip: fix power-off on Firefly-RK3399
+If firmware leaves a PLL enabled with a post-divider field of 0 in
+PLL_USER_CTL, clk_lucid_ole_pll_configure() skips programming it, so
+recalc_rate matches the sentinel and divides parent_rate by zero.  Using
+ARRAY_SIZE(...) - 1 for num_post_div excludes the sentinel.
 
- .../bindings/mfd/rockchip,rk801.yaml          |  5 +-
- .../bindings/mfd/rockchip,rk805.yaml          |  3 +-
- .../bindings/mfd/rockchip,rk806.yaml          |  1 +
- .../bindings/mfd/rockchip,rk808.yaml          |  5 +-
- .../bindings/mfd/rockchip,rk816.yaml          |  5 +-
- .../bindings/mfd/rockchip,rk817.yaml          |  4 ++
- .../bindings/mfd/rockchip,rk818.yaml          |  5 +-
- .../mfd/rockchip,rk8xx-power-hold.yaml        | 42 +++++++++++++++++
- .../boot/dts/rockchip/rk3399-firefly.dts      |  2 +
- drivers/mfd/rk8xx-core.c                      | 46 ++++++++++++++++++-
- include/linux/mfd/rk808.h                     |  4 ++
- 11 files changed, 115 insertions(+), 7 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/mfd/rockchip,rk8xx-power-hold.yaml
+[ ... ]
 
+> +static struct gdsc *cam_cc_seca_gdscs[] =3D {
+> +	[CAM_CC_IFE_0_GDSC] =3D &cam_cc_ife_0_gdsc,
+> +	[CAM_CC_IFE_1_GDSC] =3D &cam_cc_ife_1_gdsc,
+> +	[CAM_CC_IPE_0_GDSC] =3D &cam_cc_ipe_0_gdsc,
+> +	[CAM_CC_IPE_1_GDSC] =3D &cam_cc_ipe_1_gdsc,
+> +	[CAM_CC_TITAN_TOP_GDSC] =3D &cam_cc_titan_top_gdsc,
+> +};
 
-base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
+[Severity: Medium]
+Does placing cam_cc_titan_top_gdsc after its four child GDSCs break
+gdsc_pm_subdomain_remove() on teardown?
+
+The four IFE and IPE GDSCs all set .parent =3D &cam_cc_titan_top_gdsc.pd.
+On unbind or probe rollback, gdsc_pm_subdomain_remove() iterates backwards
+from num - 1 down to 0 and tries to detach cam_cc_titan_top_gdsc from its
+parent power domains while those children are still in parent_links.
+
+pm_genpd_remove_subdomain() fails with -EBUSY, skipping link removal and
+genpd_sd_counter_dec().  genpd_remove() then unlinks the leftover
+child_links from live parent power domains without holding their genpd
+locks or decrementing sd_count, risking list corruption or leaking sd_count.
+
+Either CAM_CC_TITAN_TOP_GDSC should precede its children or
+gdsc_pm_subdomain_remove() should detach child GDSCs before root GDSCs.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-seca_clock=
+s-v1-0-9ecfc2684fc9@oss.qualcomm.com?part=3D12
