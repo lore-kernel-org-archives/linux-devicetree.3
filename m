@@ -1,103 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495761;
-	b=U93ugq/f/Nn/2vPAmnzsnK8pEyAqHG/ra2a4JF8cZMaEHsNA3wlD8hNZVcC1qhCwo8E2
-	 xmiLBGBu6mOK+twLK3F7i6z7sYuBd+P2Kx08H4BEdbxFvBDvjUtmK4z8hMNwzZS9RzymW
-	 1mrGQo/xM7meWo3hApMebL66QNeDd6/YL8b67a9N2ivLs2n+QhmsGxjeMlJPUg3JFq6L6
-	 DvsToq6cr1Gvr983I6tf0L6LAILxDOTlDt389+B111ZklvsniVgK535s5zMczFzCDwE5i
-	 mhTHYZ4Lh6oiwe29qJCkFWwqDHFMB7D3Hm4p6L1o1/OqqMGNgPIzowpo8Mt2FFmXMYw==
+	t=1797495791;
+	b=AOZbtR0XKgh/K8CU6VVmfMzYnY01sGFCaZTvUV6Soy8Wd1u4p6XZ7zrrsojbIqW5GQCM
+	 ZIVDzlNYRxRG6xFQJxOv3l4P3TOjoU2GgTUGLjK6wBWp/fkMOqs4FO+NI6eVZdyHGE6ZL
+	 dF0mONYudsjZM+twmj3Iw/s4K0lhmkVLks/QD0NVh9HCluoodRX5ofQCNjvoFVBh0a6tX
+	 cVH0iFlYIdfrzrzXoXdSk2GSNoZWeeIB/1/+Evbjnj5Y7xZHyEmWo0TW0WUqCM5+CuuEP
+	 jd1QKiWml3Xl+MuMjdwk00ylXXKenJ2wHx7nqWrn1Pl1mEnTsZShVZisMS1+Yatgvbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
-	b=OuGQpwKRiwGvUBqIUaZBdZMJmsnZgS33KaypKSp16VUpjYpEVy2UY+9+dCw5O742upv9
-	 sGhi3+JmuYgonr8xXsHZOFPLuGVNtcNkAan99frPGBHyTy+BBo/rGTiZum+lq45/clo/T
-	 7p6huR5oBLfS5CTRxGdIR4Mnbfmwkuei+xs87vGWPhGdoqeax8pIQi4dckRuT/AhAKeP5
-	 0CmKc0Zm25/WP/pn365Pwk9pRkviKKqMoVdXZdEfQtuw1SCKAaS3AabwdJH26EjJPwBq2
-	 Bd1Z4KHvstx7Xu1L7R1icFZoUdGp39cN6yrriDMEyA4Rwvd2L434qOd7DfBqE+oFIQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495791;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Tgd5+IGYq9b3Rry8i1h1sKpzkjg+xMX+PO7y8u+U5hk=;
+	b=OmokYXqVzDogKptEYe8oNlqvELgDPwQpA1cZmMDcUZZbnjwj/E7ZmDEvP2AgW7s6/LIJ
+	 ZtBC45mBP8IH6dhIgIktYSN0Gy0e44pQ7A+EceI+EnKlpmHW2ukVIueS/raIffq0GbKmV
+	 nX5ppZnQUO4mCR5QlQiAsLkQh6d8nj/Z6oYTwGNFYoKDzSHsI2us8coPfo2eChuTZ9frb
+	 cgzZlE0doQw4FwRG94nZblPQldxwox71jmWUn+sKkw5qlamk0APr7NCz8Zdtl8J7Mg2ja
+	 T4yKCObYj6zGCigR1vPQEyxfuc8HO7Bm7ao9n/+XzNWNaqkZgijG0043NK/hU6uHUqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIKYVfIs;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.125
+Received: from out28-125.mail.aliyun.com (out28-125.mail.aliyun.com [115.124.28.125])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C804606A32D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C804606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIKYVfIs
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b959916493so57470a91.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:22:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495761; x=1798100561; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
-        b=EIKYVfIscqnvCjVJmLCUbhF366zbbrsqhzxO2BvidxR+9Ckr2MUmHkQVhF0Sx12twI
-         SBe/fcZeAVvmMEES7bBAVzztgdViYzh827XQgEhuXCIjQTvEuzjJmOwHg0iQVxGvP00z
-         5FG2E8PGNJNoMauQc0Oe6HXBDmVZVg+0ozmpHZpRmAjZs6SsmMZaro8RSkPrEebDAm3Y
-         bAIP7+BvXA8ZnIYMJM0ity4YVwFhmbddUQq3Zh2XzRlkr2XW2eYiSnFmFYyherav2nSG
-         BE3pPAbPJ+ZZWytZ6cNx+OyCRLDe8nO6pM1cnCYCeQYgN9Cv4w5ieJXbZiTBkRmPIc0b
-         AKKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495761; x=1798100561;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
-        b=aFhpfKBV6zEodbdZXXpzDdNgg+D2+1HpFPWSL3WBLOiAl7Jgh3RCAPeuZUGNCOOWLI
-         /EKvPUvENEiF3wJY3iGquss/tcJMODysin1/MT8M32mptEc+VTIBjhmMnbg4ekBckoaP
-         FcPPeahJkEd6CjPIcb9FrV9CF+LLKKXyL4OaADuB3D5+2yOOb+faYKy0atTG8GOGDO27
-         8obpM87WzFL1uj9DhcIvph2NYeDOnfSRYmtpvo9vey/UY10uxBzvWVIWqmBDnTa/Jwbx
-         aSSds/8KF4RFxKvI9F+jJsexsPUXu6EunbiUa6MK+fhbJat4U1BnOe1cIzNBurfQE8/g
-         uLPg==
-X-Forwarded-Encrypted: i=1; AL+hErGvci4bbLHFmZiHCJEesfucuZnM4xKHXGD0g3+q+2sLhrIJaXRfAD7ONOE1qgMeZ9mnBWdzRejmuH0i@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAyjWbtEbAb7+yeDtVYPWdu2C5M9ZO5LcFBdVYW3gtB8wrC2TB
-	16I93fP+igiEWSi8pi1cc7Q6MDcg+UZjOUv+N2TErKVafG9f0K1SSPno
-X-Gm-Gg: AZFdTZetkOMZrj25tPtCOYbhlVQoxGjrMOBwu2CLr7ZDbSyhY8OA4esuiA0oymYblKI
-	19F0g1ZPQRzE/2Ul9lhaOiXp2brRdW8fOhJPD8jnK+yNRFH5yLFyy1WVY0YIA4zKv1bbkxcAe91
-	xwTFHc6OXisQZWGmyjdNj4UYd4CFVNeNbwWFIyIHYUsacg+C3yFP3qM5d+HSlBzLAPJ0OTezcV6
-	CjgMLYGpNlz141EIMQJbUsGrw92/teMHxLe0w9+JNcXQLVC99693UU2eu+wSPj3JggpVXLBoh9X
-	9IBTpi8LEfsMgkIi1soKo7IXeqMmZ+4lgmdQha/CpCLzuU4NEZvkSTHojxlryXntS7/VByWTAN+
-	s5Vl6wAM/NEOTCM9zKjtMIeBq+7lKBvxvUnl4zi3b2Up4iWovA6CSeck96wNpBKlhLi+YhFeFWS
-	pSRbWk03An0PtIk7nsR0ry7elcUs1ItBQfTNL17RZjHtZpiV93eI+9nkdKdKl3QgQcyeFVuDrBP
-	7spnGYRysaJbSm/wBa0FX226Tgku21PvldvkxD9Elp8HesSHGWk+tIgVK6jNwGGAexBqevg/6eB
-	EaCxujC/F/O/RNaODCbbCq/82q+LnKHTAFGQ68HR5icYLGdGt66Lrp8=
-X-Received: by 2002:a17:90b:1642:b0:3b5:dd3e:8fc8 with SMTP id 98e67ed59e1d1-3b96f197969mr1462964a91.0.1797495760676;
-        Thu, 17 Dec 2026 00:22:40 -0800 (PST)
-Received: from localhost.localdomain ([240e:36d:b07:b1e0::a60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c3esm7417094b3a.11.2026.12.17.00.22.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:22:40 -0800 (PST)
-From: Jianfeng Liu <liujianfeng1994@gmail.com>
-To: linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: lujianhua000@gmail.com,
-	fshao@chromium.org,
-	Jianfeng Liu <liujianfeng1994@gmail.com>,
-	Alexander Sowarka <alexander.sowarka@linaro.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Rudi Heitbaum <rudi@heitbaum.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Subject: [PATCH v2 2/2] usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
-Date: Thu, 17 Dec 2026 16:21:57 +0800
-Message-ID: <20261217082218.451648-3-liujianfeng1994@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217082218.451648-1-liujianfeng1994@gmail.com>
-References: <20261217082218.451648-1-liujianfeng1994@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22993606A31D;
+	Thu, 17 Dec 2026 08:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22993606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2667141|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.14604-0.00078381-0.853176;FP=10546175614916143124|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kPyp.Au_1797495779;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPyp.Au_1797495779 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:23:01 +0800
+Message-ID: <abc67fa6-c328-42dd-8a57-647efee95f13@motor-comm.com>
+Date: Thu, 17 Dec 2026 16:22:59 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,70 +45,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: David Yang <mmyangfl@gmail.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
+ wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
+ willemb@google.com, mail@tioan.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+ <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
+Content-Language: en-US
+From: Kyle Switch <kyle.switch@motor-comm.com>
+In-Reply-To: <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-The Elish keyboard MCU is a Nanosic WN8031F that enumerates as
-3206:3ffc. It needs two supplies enabled before enumeration: 3.3 V
-on VDDH and switched 1.8 V on DVDDH_BE1.
 
-Register it with onboard_usb_dev so the platform side enables both
-supplies. As a non-hub device it remains powered during system sleep.
-
-Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
----
-
-Changes in v2:
-- Name the USB vendor constant for Nanosic, per Fei Shao.
-- Split the board DTS and the functional HID driver from the USB series.
-
- drivers/usb/misc/onboard_usb_dev.c | 2 ++
- drivers/usb/misc/onboard_usb_dev.h | 6 ++++++
- 2 files changed, 8 insertions(+)
-
-diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
-index 20ae3fbbf6f9b..e264dd2c184b4 100644
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -585,6 +585,7 @@ static struct platform_driver onboard_dev_driver = {
- #define VENDOR_ID_GENESYS	0x05e3
- #define VENDOR_ID_JMICRON	0x152d
- #define VENDOR_ID_MICROCHIP	0x0424
-+#define VENDOR_ID_NANOSIC	0x3206
- #define VENDOR_ID_PARADE	0x1da0
- #define VENDOR_ID_PROLIFIC	0x067b
- #define VENDOR_ID_REALTEK	0x0bda
-@@ -697,6 +698,7 @@ static const struct usb_device_id onboard_dev_id_table[] = {
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x4604) }, /* USB4604 HSIC HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_NANOSIC, 0x3ffc) }, /* Xiaomi Elish keyboard MCU */
- 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
- 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x55a1) }, /* PS5511 USB 2.0 */
- 	{ USB_DEVICE(VENDOR_ID_PROLIFIC, 0x2775) }, /* PL2775 USB 3.0 SATA bridge */
-diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
-index d08f1778647fd..d353cf000d878 100644
---- a/drivers/usb/misc/onboard_usb_dev.h
-+++ b/drivers/usb/misc/onboard_usb_dev.h
-@@ -177,6 +177,11 @@ static const struct onboard_dev_pdata rockchip_rk1808_data = {
- 	.is_hub = false,
- };
- 
-+static const struct onboard_dev_pdata xiaomi_elish_keyboard_data = {
-+	.num_supplies = 2,
-+	.supply_names = { "vddh", "dvddh" },
-+};
-+
- static const struct of_device_id onboard_dev_match[] = {
- 	{ .compatible = "usb-a-connector", .data = &usb_a_conn_data, },
- 	{ .compatible = "usb424,2412", .data = &microchip_usb424_data, },
-@@ -225,6 +230,7 @@ static const struct of_device_id onboard_dev_match[] = {
- 	{ .compatible = "usb20b1,0013", .data = &xmos_xvf3500_data, },
- 	{ .compatible = "usb2207,1808", .data = &rockchip_rk1808_data, },
- 	{ .compatible = "usb2207,180a", .data = &rockchip_rk1808_data, },
-+	{ .compatible = "usb3206,3ffc", .data = &xiaomi_elish_keyboard_data, },
- 	{ .compatible = "usb3431,6241", .data = &corechips_sl6341_data, },
- 	{ .compatible = "usb3431,6341", .data = &corechips_sl6341_data, },
- 	{ .compatible = "usb5986,1198", .data = &bison_intcamera_data, },
--- 
-2.47.3
-
+On 12/15/26 21:09, David Yang wrote:
+> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
+>
+>> +/* yt922x register lists */
+>> +#define YT92XX_PAGE_SELECT     0x1e
+>> +#define YT92XX_PAGE            0x1f
+>> +/* CTRL: force op to make soft configuration effective */
+>> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
+>> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
+>> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
+>> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
+>> +#define  YT922X_PORT_FC_AN                     BIT(11)
+>> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto negotiation */
+>> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link status */
+>> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-duplex back pressure mode */
+>> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
+>> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
+>> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
+>> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
+>> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
+>> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
+>> +#define YT922X_PORT_SDSn               0x400
+>> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
+>> +#define   YT922X_SERDES_MODE(x)                                FIELD_PREP(YT922X_SERDES_MODE_M, (x))
+>> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
+>> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
+>> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
+>> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
+>> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
+>> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
+>> +#define YT922X_PORT_NUM                        9
+>> +#define YT922X_PCS_LINK_CTRL           0x11
+>> +#define YT922X_PCS_LINK_STATUS         BIT(10)
+>> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
+>> +#define YT922X_PCS_WRITE_PROTECT    0x4be
+>> +
+>> +#define YT922X_LAG_NUM                 4
+> Do not mix constants within the register list.
+okay,  The next patch will optimize the layout of the macro definitions.
+>> -       /* Ports with integral GbE PHYs, not including MCU Port 10 */
+>> +       /*
+>> +        * internal_mask marks ports with integrated PHYs,
+>> +        * excluding the MCU port.
+>> +        * YT921x integrates 1Gbe PHYs
+>> +        * YT922x integrates 2.5Gbe PHYs;
+>> +        */
+> Just "integral PHYs" for short.
+Okay.
+>
+>> +#include "chip.h"
+>> +#include "mdio_bus.h"
+>> +#include "pcs.h"
+>> +#include "smi.h"
+>> +
+>> +#define to_device(priv) ((priv)->ds.dev)
+> yt921x_priv_to_device().
+okay,The next version will always follow the existing definitions.
