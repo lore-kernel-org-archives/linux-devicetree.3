@@ -1,80 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797520276;
-	b=ebrWhL+TBeSAl7rJgzX+KIsYWsacyXOOoPBQWr24frNOBpX8QhyB2A7waW/VKt6RVaHX
-	 UA8MAYvrk4DCXRU39J4TiszUEa5/UlCSnAllO8cNNLIGyHksxAi8elEecujmx7OYWyt01
-	 ZLVrWpUWTOVjeMxqukXQu47pNAVwSdDlzKfUP9v175MwMDXvt/Hz9JQH7Oi6tvxqyXrAD
-	 vvVlwC7pgzSZ+20FaggUnUdApm1vgKOsF8DR+gvZrModNY4S2fVKo5n7AOT1wU4fLFCIw
-	 vkNOKkoqinf7I3UE5O6BqE6L6joH7NYF5M5RP+E+2co3E4IuMe/zJphZD0Wn8eyNwEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520276;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=z7bnlmRMQt3gSne7ovM2+H1KV5VQb85TT+wqJbhjjp0=;
-	b=45vhD5utBxB2tT8qhOatyS5k5JkJlGa/ZvnWigFdxvZemEGEmAluz8C5NL9QJUY5MJUX
-	 gE4tWrUqihFRL8jQITxTXfGhR2JbW7ej9YgOCiQJo8zq3TzlosFdS/WfoHTPnvLACymLu
-	 ndTsCRPgR+c2hHwHhheg1BgJ/2wTMNRqTMIYb4YLmVFQfmnIiZ91blPcdetTp+Axnij8Y
-	 Mktt/bs3Yg4JYXCz8kUtW7aCiNjemtwGWTgrZnZojckNGcdw7XIo/xb8sYDgTGIkYeYCB
-	 q5wMp6PHE+YE4MZDm7rNnWc6jy/Xgb4J7IzHpNvDZ60kkL0fnSEzHNSdx6qM0bRcKmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ77O1H1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797520297;
+	b=LZVwrsh8KxL+TzZcZT3PahLBqFdOc4T++evh8wNsyGCP98cLrBugv95+Xa9LhLyrRYhV
+	 ozPNBjjvLBCTvttLTGFqn85gX9TdMPc7xMJVmlNe2uyiJo7Qu/G8t7fIsIxv1kyWSBoc3
+	 OJh9aUGohX2W/FY8j+IoBI4jn504Xpbuo1gnl8jU8ZwUPhXbe61cwJh6s0kLm669dNtcY
+	 NahfXarKKXnOm5ne2st9LmUG8jNyMxOeCf14KQlF5xyyt/jPf3V9Q8B4FcrMArUzN/ZxC
+	 l59ABQG7181iwig20chn/bX9nYUEnXT3/qtWCePQcIDV3d15qSfQpYlmmKlaKUb3dSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520297;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
+	b=jXX3EseOjU8mnE0m0wvNvdPco3Qe6NJcmmuvrnaBAqs8VuTNoG6Di26mN4cZwW0msHjH
+	 FrSrhf71PFeg6Dn/NU/VOFo4F/IjA3CsY7k/YojZ0U/7pl+YWZi8UHlMGnEfw0k+5+zUV
+	 CyjR7x33xze2BS+fGyx9w3Uu8ZzjxWJQ54yO+qvj8fjbp3wxjatl/4VFAOpojL5bLZQbn
+	 oDavDJPVA44ESQrPByMqNUa4gU8SsRC54AaCxKsU3vIyl4QlnWkkFLM37pq/vK/Wxykp8
+	 M3BfGKpM9wtx1kupiIfjwKDkUKJc7x52Ic3V9OFOF2tduot+ep1LA+yV9LzGRBv31Lg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6028C606A31D;
-	Thu, 17 Dec 2026 15:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBCC606A31D;
+	Thu, 17 Dec 2026 15:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBCC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ77O1H1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797520276;
-	b=kKteQzmBgAPl1J3ZiSxDWHAoqSrJ1WDTYgyEF8+36bWJvilpVraVDlrpyDyZ+3GMU+lq
-	 khNCt1PFLhW/oX/JCcIgNhed/g31lVeQQCBiDVShtoxS5Rt6Vsv6Hrk3pk9tbMJA3Pf/J
-	 0SJa3CDBVvL69CmRoqYj/wRwpE6k16YUsNZv80i/5a85CLQ/pQjxJHKHmD7o4fe28g7IZ
-	 c3Y93CW9wVtXpobLN40/I/MaJS7mXlPPWWWTdUJ+Kk8I6Fz/ODVjK4tk3xmNjpNxgzVbm
-	 xCSVZjyFl0a2g81Tx9otTMR2RJwbDxmoAKs1yeocmx4GyzCSoxHBIJtUJhbSdSsTCFQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797520276;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=z7bnlmRMQt3gSne7ovM2+H1KV5VQb85TT+wqJbhjjp0=;
-	b=c7XW85Sfqk8e1y0bfoab3XhQ7vf9gd+1w4aoKAhLwOfhZHUnr8DIr3JhibvMeTBX5tNr
-	 tfW2G7qExQmzgaZXwI9RWfIVAjreY7TCSnJeXUGjoEC/jrPaP+nzI5ydANdhApQ8tUen2
-	 BAIFUdwPCqnWOBPlIql3op7r1koj8Iwic6gXUyhO/O5FpMUlCf7hciajWplkl2OJtmpCX
-	 MBaWfVsPCAQseXssSKYyZsYTPb+b/V4kSN4opHlMPaS1WQ0rDizatyUkq7MjqR1bNqTOG
-	 mJREOEKdOY9UuYYggdAabZP5OBuP6iP6OOOITLxrP66Ezyg2YgMADRJ3qjwOrNP5XGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D4D11F000D5;
-	Thu, 17 Dec 2026 15:11:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520275;
-	bh=z7bnlmRMQt3gSne7ovM2+H1KV5VQb85TT+wqJbhjjp0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aJ77O1H1i4dw8EObaXlbZpzChBbW7f3it4JjRy8dqX0oQFsUECsamxIrayr5VF1LU
-	 s6qK9ZObs5JTihFDk7WwIliTWkUS8cgYtmZNggQAetMdtPaKe/qowqxAw4T/lFhj6d
-	 9afojV63JaEJXAPmO/9N8VGjh0ciLC4VoNRRlAI9kGNnzBd/Rvk1nbgnuAUPq4wF9Y
-	 qj7rBhbdaJyGIiZZL+P5ManHCUGhWeJRtv9u7ITFMN5zJOaIBCchFmm28pfkYNTUQo
-	 V41VUeCvrqdEfFnzUDgqTrOrjinB/1CZPPkYWtgqyO7Z7GJcbdOpwPmsW3zm9yZd0z
-	 eMxcH/DAHvpnA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C14C054D69;
-	Thu, 17 Dec 2026 15:11:14 +0000 (UTC)
-From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Subject: [PATCH v3 0/6] hwmon: (ds1621) convert to hwmon info API and add
- DT support
-Date: Thu, 17 Dec 2026 23:11:10 +0800
-Message-Id: <20261217-ds1621-v1-v3-0-f56f685d27f4@qq.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joKSnZav
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797520297; x=1829056297;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=kePjmNJMvwgp9BaOZYPtSAM5QlGMFW1PruOTSrmQCyw=;
+  b=joKSnZavYuGBpPcbVCmpYvofprTyCW/my7eMOnR8FqIXiLbes6S426mu
+   HFzllb6N8i4ux6ggwnrW+kx6zT0lA04fHFc1hEppRYL4TZ+wv4VKj+ue6
+   +mGm7NAt7rMCBNCyAGLRvGdD+fxFz57zmXD/tzdp9D/gITGuZY+QWzGZF
+   Ldi+668fz5d0/87DbyqNJjly7CIGwny7+buQcxH8sdGaUr1E7/FrAysKS
+   4GucdWMJRX03rlM3VA4U7Z6KWTmS5o+IXNQrDuRX7gis5Ppju8fXAQWpf
+   mhhKyxLIu/dRZ2Z7CcvvBGPhX7F5xqhBN14PJZsorsAWGYJYK4rarJL19
+   Q==;
+X-CSE-ConnectionGUID: NKJ7NoOKRSupVnlkH6cjoA==
+X-CSE-MsgGUID: B0Cz0vaCSJ+a3LTEq3irog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6571675"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6571675"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:36 -0800
+X-CSE-ConnectionGUID: lhGkpQORSzahqdbq1HWkeg==
+X-CSE-MsgGUID: juonjYd2SM6Ap5DGxwEcOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18231908"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.110.135]) ([10.125.110.135])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:11:35 -0800
+Message-ID: <d971476f-55a8-4135-9e31-89cf4d284ba9@intel.com>
+Date: Thu, 17 Dec 2026 07:11:29 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,75 +73,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+To: Daniel Golle <daniel@makrotopia.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ Rahul Tanwar <rtanwar@maxlinear.com>, John Crispin <john@phrozen.org>,
+ Songjun Wu <songjun.wu@linux.intel.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-serial@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+References: <cover.1797469863.git.daniel@makrotopia.org>
+ <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbQ0zQCOuvIdxAe1UaiJIi42Gc
- HdbTAwLk9m85L83M3h2lj0csxkcB+vt0EcodhmorumvLKyODJSTRMJKaI+SUAQUWKHSEnXOZQl
- x/3Bs7GttnS9f9s/2xmpKgbTorJ8G916fBUy7f914uWA2TCU1lWkPp3Hcq+EOKRpoq8mtRlFDj
- U0tlWmLmn7asiwf6jycKOgAAAA=
-X-Change-ID: 20261215-ds1621-v1-151cd61d0e44
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Miao Tianzhong <3514767322@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797520272; l=1819;
- i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=APIWmHJIC0muewvQ4uvvvPsJUOdWO3M1911wlfNVmHw=;
- b=xkAMO3PQRBVISZQu592swxELDemoJ6P8mZaZYgsTXveoTTZO9HN0e6Gg5r7HKKG6O06thTFux
- VoXEo53seEoAg9xYtVozWjCT83eo7Ee0HjGkIjmrywlv3RS6kGsiEh1
-X-Developer-Key: i=3514767322@qq.com; a=ed25519;
- pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
-X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
- auth_id=1791
-X-Original-From: Miao Tianzhong <3514767322@qq.com>
-Reply-To: 3514767322@qq.com
 
-The DS1621 is a digital thermometer and thermostat with a thermal alarm
-output and nonvolatile TH/TL thresholds; the DS1625, DS1631, DS1721 and
-DS1731 are compatible variants.
+On 12/16/26 17:47, Daniel Golle wrote:
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 
-The first patch adds the compatible strings. The next three fix alarm
-flag handling, I2C error handling and the wait for nonvolatile writes on
-the existing driver. The last two convert the driver to the hwmon info
-API and regmap, and add devicetree support.
+The x86 bits are looking fine-ish to me. Having:
 
-I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a DS1621
-on i2c3, including the thermostat output on a GPIO input.
+	arch/x86/boot/dts/maxlinear/
 
-Changes in v3:
-- Move the alarm, I2C error and EEPROM write fixes into separate patches
-  before the conversion.
-- Select REGMAP in Kconfig, clear only the changed alarm bits and check
-  the match data in the conversion.
-- Add Krzysztof's Acked-by to the binding patch.
+also seems consistent with other architectures.
 
-Changes in v2:
-- Convert the driver to regmap and standard hwmon chip attributes.
-- Add devicetree support in a separate patch.
+One nit, though. This needs to be :
 
----
-Miao Tianzhong (6):
-      dt-bindings: hwmon: add DS1621 family to trivial-devices
-      hwmon: (ds1621) fix alarm flag handling
-      hwmon: (ds1621) check I2C access errors
-      hwmon: (ds1621) wait for nonvolatile writes
-      hwmon: (ds1621) convert to hwmon info API and regmap
-      hwmon: (ds1621) add device tree support
+	// SPDX-License-Identifier: (GPL-2.0-only)
 
- .../devicetree/bindings/trivial-devices.yaml       |   8 +
- Documentation/hwmon/ds1621.rst                     |   7 +-
- drivers/hwmon/Kconfig                              |   1 +
- drivers/hwmon/ds1621.c                             | 557 ++++++++++++++-------
- 4 files changed, 387 insertions(+), 186 deletions(-)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261215-ds1621-v1-151cd61d0e44
-
-Best regards,
---  
-Miao Tianzhong <3514767322@qq.com>
-
-
+You can distribute it however you want, but if you want it distributed
+in the kernel, in arch/x86, I prefer a single license.
