@@ -1,56 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527497;
-	b=zas3CnVBT49DGgBhMy/2YD5LYDygpRFSl4sZDQwcvgYzM5xkLpBLolZZxrCoGZ798U+g
-	 4JSMB4bnes9TTqpsSoKlqZfdLXQr9n66YyODn8AjUiPN+9ZtSN4vUZS08wgUVm6htfUvu
-	 KbCyv+BBb9UrxDUF+M+JiKAPUaITdc63PpsS9LwC1XW0TTL2cN6w9rz5+s76DaDhrNW9o
-	 93lyGofWVbI2HAJHnlWnE7q4N/OWfX/nPj2NfQLYGvPGM+/wn33Yh5VDECIKdgxgMrd4A
-	 9m1B4uHG3j/SkaXxChOLvN84/KC2oCENA0ctOeulRQPQ48ANR/YkQdKOb4AamII/04Q==
+	t=1797527557;
+	b=YIclzJuhengSytqORPro0jRtgfzudAdJ99VuZXdCdZmWInGcS2huP51xecSCZ7pD9oWa
+	 Wdcqk3HXiY5w9PN3hV3M3wW189sTniFWtcS/EucKqQiUZ+trrFYtCfCX8k+2MQ7XnwmRJ
+	 exg1domDnXTR6UHxNqhGqroD1181LsqFpQok6jQe6Itcwn+jaBfrRynvmXqZfyh/Q6UN2
+	 owCE2Jvyv66w2RNt5AZAoAiDMI0mXsq8X6F3qdxNIcaWhXlR7TovHmihRbIxjrR/zD+C4
+	 Sz2LnElWgSx+Eif3nj1puwa1WdA5xvXQLoDZoFEWFEvSHC/LDXzw0DwYLHR4AsnHM4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527497;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s8FoYfaS+8S4rOTH0owh7A/FZ8iwAXvfD4Wu6V5nnzw=;
-	b=yrZc3Xlg2SaEyeEeVJQOMYgiStvufQckxwFXpS/rIVDeffjDM8aNqc2s2jUsaDrEKjt2
-	 KDcxknGlWCm9vjDig/A/CbG6ffBGkOB3vOgfBEvREbqvszbN26+wH4Hm1pn3yLD+cIpQ4
-	 biI7oJb6B6LLMUtaeYGj5vy4DvK4MAhyP1xnhcxa9uck1S/pmIzoHHbjnFd2A4C5qOCAB
-	 L2YEa0feVsiqQ4sr1dm2SebYGqqwcp6bXbX+mwq7OtZr8GyupyX1M5q4KvDUlG2r0zlr6
-	 7hrV79iNBdEYc4KAQ3elr4+hpzpzwTuvxHZxf3hdLx2+l06XyOzjjpuL3Rc5fuC3dtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527557;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=+1OjQ8cJh4x7MbwnBJ9pczzzCR3UY6w8iOI4qxj9o8Q=;
+	b=m3OKCl6cJj+c+cCOSUOr9kvwM7UdliU9tTpdkP3tFmt+zlTO/K/lT1l69lE9stGPSPKV
+	 cORvOTSEkaY4NWyshqERedt40ByW2R2jLKR7UW2Hh03be0IukOfsNq7HcSfJs5Pz98hkZ
+	 Bhp5812aftQLaIRw1lwJQxUAfkYHPFBojN+tGEVHQRQ2D08uQJ8/fytdaqfQePzgE9VuX
+	 c12c7fChQqOiuXb6O03ru40M/R0ym7vSXqQn2087XjMqfWFFfUaaFeG7S4Zjtcq2DnJwo
+	 SaUWVHsBEJjt5tt+XhcT+bhl3D7LoraTYzp3TGsrpFlqpwh7VaxaeE+BUn/HH0Xx16w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEajPd0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jN9lVMxp;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6931360A2628;
-	Thu, 17 Dec 2026 17:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2133606A331
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2133606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEajPd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5051F00AC4;
-	Thu, 17 Dec 2026 17:11:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527497;
-	bh=s8FoYfaS+8S4rOTH0owh7A/FZ8iwAXvfD4Wu6V5nnzw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hsEajPd07AFuBI3bhMkfsZVGowFteBq07s2y2bn/Ry2hVLYEEXlQnZ07ywkgD4UOx
-	 QuD7bBtPN7k8zdyU4m1m+Ls01B8+4/0SccI0BL38qchJDSLF3WOrR2S/p4KiVZCd/q
-	 nnfHho+f16MNsKAzcQSz03C9arv8YcQnnX60Zk13agpqiVjCRaf4oMg1mNofPyq9iD
-	 pKnp04r0hA4jXPZn9ULDMjiSPXDDVBrnHHf4qaSKSIgLST6hnZ35i4cZGeOwdJG7PR
-	 I6DoaEQei4zk1C76PMLRlHIqag37W7bi32WSGtcBuaEUsf1il0BMnV5bCVsIRiuSrS
-	 wgkqAlx6Tr3Lw==
-Message-ID: <sashiko-outbox-275739@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ilko Iliev" <iliev@ronetix.at>
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261217170004.835405-3-iliev@ronetix.at>
-References: <20261217170004.835405-1-iliev@ronetix.at>
- <20261217170004.835405-3-iliev@ronetix.at>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jN9lVMxp
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id e67QxZoAYOOJneF1wxOiHq; Thu, 17 Dec 2026 17:12:36 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eF1vxFXKEqJ31eF1vxaEJu; Thu, 17 Dec 2026 17:12:35 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b241803
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=LDBv8-xUAAAA:8
+ a=EUspDBNiAAAA:8 a=_jlGtV7tAAAA:8 a=Jtc6Ns7svj0kFZak-FgA:9 a=CjuIK1q_8ugA:10
+ a=DZeXCJrVpAJBw65Qk4Ds:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=+1OjQ8cJh4x7MbwnBJ9pczzzCR3UY6w8iOI4qxj9o8Q=; b=jN9lVMxpmsZqhsQdwHFMKES6W9
+	fAz6zcKp0QKbJri0A2UzzjlgJij68IzXViG7KDNShwYMljF9v0SpooDNu0uWdl34N+pBRufZMU65K
+	JIUSdiTnGgpw7ixEfZ3lsBjw0oq3n4Xs0xV9ktSAlgncU5SG41MCyPi2aDY1O58/9EZxApmTnJ/Ml
+	C3kuk+foDygS9bf/put7CyNYZedOpHnEOvKC8fQCJFoCFnt9v8vLomME+e0OnJ7fNFbVhfO5z50g1
+	IR9FYy/Kg9MPVR6YTRM7q6Y+7jD6jmY2Jg6Qi0PTCUJI1K4sT4nap5CRgBP9J8utxvb5mdYf/FZpU
+	TPJq8oug==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52228 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeF1u-00000002qEL-0Wco;
+	Thu, 17 Dec 2026 22:42:34 +0530
+Date: Thu, 17 Dec 2026 09:12:33 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car
+ X5H support
+Message-ID: <e6645eaf-eab9-453a-bbee-8c5ab91665c0@roeck-us.net>
+References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+ <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,122 +91,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:11:36 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeF1u-00000002qEL-0Wco
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:52228
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 12
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNU9rQuy4j87XBBhXmBoX97BKAJ6Wt3IBXKIBw0TBnWlLH+bZsiJnVYPm7DwNEjouhF3MRTXfYQeAZAwvtHXTa0lEU9FH27S+h4LBhh5pf5n+fD+v27B
+ R3Yk6nU5QIYpYz2TlZ1IBuHojRoDx7jp9l9K59l6wrtEftAysfEZ9plNuNJAkG8O4bADVDxnbDlTQYb2rYz5I6WiF4tL6viuTBjKSjCeiMmp3GAjOHUKPetE
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: imx93-rnx-smarc: shared PHY reset GPIO on eqos
-  breaks fec ethphy2
-- [Medium] arm64: dts: imx93-rnx-smarc: wrong edge IRQ trigger type on
-  pca9451a pmic@25
---
+On Thu, Dec 17, 2026 at 12:43:30PM +0100, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family. This instance
+> utilizes 2 resets, but only 1 interrupt and clock.
+> 
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit c733ed923f24f7c5b0a70989b6c8cbe6ba9f3581
-Author: Ilko Iliev <iliev@ronetix.at>
+For my reference:
 
-arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 
-This commit adds the device tree for the Ronetix RNX-iMX93-SMARC SoM and
-RNX-SMARC-CARRIER board, enabling the debug UART, eMMC, SD card, dual
-Ethernet, USB, heartbeat LED, and carrier RTC.
+I'll apply the patch after the upcoming commit window closes.
 
-> diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi b/arch/ar=
-m64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-> new file mode 100644
-> index 0000000000000..91f561ef55850
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-> @@ -0,0 +1,322 @@
-
-[ ... ]
-
-> +&eqos {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_eqos>, <&pinctrl_eth_rst>;
-> +	phy-mode =3D "rgmii-id";
-> +	phy-handle =3D <&ethphy1>;
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		compatible =3D "snps,dwmac-mdio";
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		clock-frequency =3D <5000000>;
-> +		/* Resets both PHYs, ethphy2 on the FEC MDIO bus included */
-> +		reset-gpios =3D <&gpio2 29 GPIO_ACTIVE_LOW>;
-> +		reset-delay-us =3D <15000>;
-> +		reset-post-delay-us =3D <100000>;
-> +
-> +		ethphy1: ethernet-phy@1 {
-> +			compatible =3D "ethernet-phy-ieee802.3-c22";
-> +			reg =3D <1>;
-> +		};
-> +	};
-> +};
-> +
-> +&fec {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_fec>;
-> +	phy-mode =3D "rgmii-id";
-> +	phy-handle =3D <&ethphy2>;
-> +	fsl,magic-packet;
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +		clock-frequency =3D <5000000>;
-> +
-> +		ethphy2: ethernet-phy@2 {
-> +			compatible =3D "ethernet-phy-ieee802.3-c22";
-> +			reg =3D <2>;
-> +		};
-> +	};
-> +};
-
-[Severity: High]
-Can attaching the shared PHY reset line exclusively to the eqos MDIO bus
-break ethphy2 on fec?
-
-fec precedes eqos in imx91_93_common.dtsi and the two MAC drivers probe
-independently with no shared reset coordination.  If fec probes first while
-gpio2 29 is asserted, __of_mdiobus_parse_phys() logs ethphy2 as missing and
-returns 0 instead of -EPROBE_DEFER, leaving ethphy2 permanently unregistere=
-d.
-
-If ethphy2 is initially out of reset when fec probes, eqos later pulses
-gpio2 29 active for 15 ms in __mdiobus_register(), resetting ethphy2 out
-from under fec and wiping its configured RGMII delay and PHY state.  If eqos
-later fails registration or is unbound, mdiobus_unregister() also leaves
-reset-gpios asserted, holding ethphy2 permanently in reset.
-
-Should this shared line be modeled with a shared reset controller (such as
-reset-gpio) referenced by both PHYs instead of an eqos-only mdio reset-gpio=
-s?
-
-[ ... ]
-
-> +	pmic@25 {
-> +		compatible =3D "nxp,pca9451a";
-> +		reg =3D <0x25>;
-> +		interrupt-parent =3D <&pcal6416>;
-> +		interrupts =3D <0 IRQ_TYPE_EDGE_FALLING>;
-
-[Severity: Medium]
-Should this interrupt use IRQ_TYPE_LEVEL_LOW instead of
-IRQ_TYPE_EDGE_FALLING?
-
-The PCA9451A INTB line is active-low level-triggered, and pcal6416 supports
-IRQ_TYPE_LEVEL_LOW in pca953x_irq_set_type().  On initial probe,
-pca9450_i2c_probe() requests IRQF_TRIGGER_LOW | IRQF_ONESHOT, overwriting
-the mapped virq trigger type to IRQ_TYPE_LEVEL_LOW.
-
-If the driver is later unbound and rebound, i2c_device_remove() clears
-client->irq without disposing the irqdomain mapping, so
-irq_create_fwspec_mapping() rejects the DT IRQ_TYPE_EDGE_FALLING with a
-type-mismatch warning and returns 0, disabling PMIC fault and thermal
-interrupts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217170004.8354=
-05-1-iliev@ronetix.at?part=3D2
+Thanks,
+Guenter
