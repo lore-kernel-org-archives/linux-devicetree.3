@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494234;
-	b=0aui7brWkAq08x8iM8mKmaSLWmJLVPgo/4hq5HEgR5F29RoCVqcSWToAb5+BJIMvU3T4
-	 JxPzLRXbdNVAcbz1G8f3Dwms73mQG3r+fa8mK11Pllh1Xd7LN06Esdm4aUvBufKaDbgpX
-	 OdyJvkK7wQ58HIjabUZqA+bTm9/gWfvveaJfeIQ6633WjGlR5qFVlgRsu/H16ycK9SujE
-	 3EwdeEouuLW7QA6YrVNzg+LqnhmAdUCuo90SU4QA6mibAN6IrnObJ6/hvLUGnDR7lzXyd
-	 A5WhHYJprkBpSvjNGGLk/FyY9UJGFgZU5kfdrYpvhhLrrIy9WyA+OeuOkrAyXmKVubA==
+	t=1797494235;
+	b=gAiIGfp240uzt+69l3PwBzlU0Wvo7+sktt4JkJ+70zV2fhYw1FnF4rlK8IWectBtALi1
+	 Qy6SY0Zl1plNeauEBMMjKnNBr72jxjazItKdE302VSork3eAxO5ZMs2zCt+t3HhJyVR+R
+	 LDWCFWB8yX5gWwN4NPnYomsT6uL+yNyK4XrIchfVbiv9b+oviL+RFOiC+SwNpbf9oPZup
+	 b9Jzc2YS0Sb4mpI/bjcoyLlPQMbq/zMkIxlM3UFRtxBUARRbY4A6OTAmSeoGEOCbPw3Pu
+	 ITGx/WuQYVpruJROx4IHGlrlDIAZKhtkNJFC/V5WvPERCi+dMxb5jLA2TxKE/EvSS+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494235;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=LU9LH2O9S4dlI0cF9X6eRizE9dL1utZEdj1RBMuKD8A=;
-	b=uejOJHjnRaroeStwj1pQUlRP6n8JnvjChG+AzvDCbRvgcgvHD49kBvpv6rfSces+KPk5
-	 rsXAxfhL3CqRjOIBHLXolMSj5TimFzTGdRcnptGQEZ8pKuA8GFKQ7TQPHgoDZ5f6nqm21
-	 eym/j0eOxNaADqyG+I5kExAEgSWCJTDdLEcRuL9Dbnj3X300Mo6y3JYqy8SK3GdUut+kD
-	 gcucv75sVL+1Nd33On0rRzqGKa0uXArBbC7NHvfdafj3NOk9NMXHuYQfzdw6KV6tf2H0g
-	 8/iG0xqg48uLgCK0uuNLmi/ItHpox2wNmP3uUYS46+KsZhaZOm2704RH46Hok2D+WLg==
+	bh=ZleLRTw+9CILZXc3g6XqZGAs7FoqnLTEmItGm7FkHrA=;
+	b=pn/yTdeEN2QHPWuiDQNMTTuyasz31s838M+UNePgZGl/fjL9UGVKmi/4TQr5UR9eOgGX
+	 cOeba2KZ9+FrdJqN6O1B3IXb881KkZsW7jfBIlzpWUxdB7Y2nHwaQqvo1X6ogwJMD8xiF
+	 ZqN2paDqaMTuBLuAad0Cf4okzEo6JuYVdNow1mEn7RzhwQ/67+ruVKN0N+pDuRSomQLtk
+	 jj7A8zbnzEdk5+cYYSDtFc9rbGy6hENrvbodP0m8vLZp3y4Kk4H+LTP2rbv6FKYWvo9aL
+	 EeZmYI7kkn8Zbj1QJIpiyS6QSElLcJ4bfIrONXnpuXQvBi4mfnMM+bALPK5JFSKig2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ew.tq-group.com;
 	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=OiQvJSXx;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KVB4lAgg;
 	arc=none smtp.remote-ip=188.40.3.216
 Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B84606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E57606A32D;
 	Thu, 17 Dec 2026 07:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B84606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E57606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=OiQvJSXx
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=KVB4lAgg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=LU9LH2O9S4dlI0cF9X6eRizE9dL1utZEdj1RBMuKD8A=; b=OiQvJSXxC+WYAJTmgoxWJ6GpMS
-	xRYRGLKu2CEA0mXch2Zr6aKtf0SUzDHl63/UDWf0vvFmTZLu7JOtxxXheVXi370tfttFaFmohhUvw
-	2s/v92Tvgih32YSkDZloWXdnqFFro/m6zEj9/3ryv9XXiWQIbsheZzt3eJMnNfdKaQfxi2c/1WS2u
-	vaDDpNgdcyXqpJk2xHzH16XYwAQ7zYwOniyYS0txcKbT5VsMkHrVHLCOSqoaUrAAK01VXb+z2GmKi
-	XqX+jgma1GctqEZCdNEmMRvuD+QMwl29zWUPL5r3vB8iMNEq1FpZAbwqBhtxGYAemyjNOZPhyOMoM
-	76Cb5cdw==;
+	bh=ZleLRTw+9CILZXc3g6XqZGAs7FoqnLTEmItGm7FkHrA=; b=KVB4lAggnojNWXt2Unh7ilz/ZT
+	iowLrCOG4EbPtzVTox7PX+x5sfWZsWEV3LBFqdJqxaNey4+zDu//WUxel95ugx8PH8xz6DeLsHB9R
+	UZ8Q/jHaUWlvnyo0b1OvKWVNtFI9SFMgE3eVe8tWtihgIwnHVYS8eUekgmO3CnlpBE0P0cFac846c
+	fN8a1GfrFAzO6uYxbLyMKCEOq3vXq9UM6zrJ2w3GSDFsVSNhN9hEnMRzUN0Q7Elvi08WiYYJ6ETWs
+	r12/4PqLuJBS9TJMoy8/qR3xeBVOBj9eukXtxaUCtVMON9CA6Sn87P9LLnD1jdUuNhIXdMm679lnN
+	5XY+1wUQ==;
 Received: from sslproxy02.your-server.de ([78.47.166.47])
 	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96.2)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xe6MS-000FFg-0J;
-	Thu, 17 Dec 2026 08:57:12 +0100
+	id 1xe6MR-000FFW-2O;
+	Thu, 17 Dec 2026 08:57:11 +0100
 Received: from localhost ([127.0.0.1])
 	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xe6MR-000H1a-3A;
+	id 1xe6MR-000H1a-1z;
 	Thu, 17 Dec 2026 08:57:11 +0100
 From: Alexander Stein <alexander.stein@ew.tq-group.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -69,9 +69,9 @@ Cc: Markus Niebel <Markus.Niebel@ew.tq-group.com>,
 	linux-usb@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Alexander Stein <alexander.stein@ew.tq-group.com>
-Subject: [PATCH v3 3/3] usb: misc: onboard_usb_dev: USB5734/USB5744: increase reset-us time
-Date: Thu, 17 Dec 2026 08:57:04 +0100
-Message-ID: <20261217075706.3505976-4-alexander.stein@ew.tq-group.com>
+Subject: [PATCH v3 2/3] usb: misc: onboard_usb_dev: Add support for Microchip USB5734
+Date: Thu, 17 Dec 2026 08:57:03 +0100
+Message-ID: <20261217075706.3505976-3-alexander.stein@ew.tq-group.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
 References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
@@ -89,41 +89,64 @@ X-Virus-Scanned: Clear (ClamAV 1.4.7/28214/Thu Dec 17 07:29:34 2026)
 
 From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 
-While there is no requirement for a delay between
-power on and reset the reset pulse shall be at least 5 usec per RM
-if handled after powering up. Increase the reset-us time to
-10 usec.
+USB5735 and USB5745 are almost identical, add it as a compatible. The IDs
+need to be checked as well when initializing using the SMBus.
+Support for dynamically reversing direction of upstream and first downstream
+port can be added when needed. Both models share the same annotation
+note AN1903 for configuration.
 
-The value is documented in the RM for both types:
-
-https://ww1.microchip.com/downloads/en/DeviceDoc/USB5744-Data-Sheet-DS00001855G.pdf
-Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
-https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/USB5734-Data-Sheet-DS00001854H.pdf
-Section 10.6.3 RESET AND CONFIGURATION STRAP TIMING
-
-Fixes: 6972b38ca052 ("usb: misc: onboard-hub: add support for Microchip USB5744")
 Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
 Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
 ---
-Changes in v3:
-* Remove blank line bewteen tags
+Changes in v2:
+* Add device IDs to usb_device_id table as well
+* Add device IDs to initialization check
 
- drivers/usb/misc/onboard_usb_dev.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/misc/onboard_usb_dev.c | 6 +++++-
+ drivers/usb/misc/onboard_usb_dev.h | 2 ++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+index 20ae3fbbf6f9b..3979b28b179b5 100644
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -496,7 +496,9 @@ static int onboard_dev_probe(struct platform_device *pdev)
+ 			goto err_power_off;
+ 		}
+ 
+-		if (of_device_is_compatible(pdev->dev.of_node, "usb424,2744") ||
++		if (of_device_is_compatible(pdev->dev.of_node, "usb424,2734") ||
++		    of_device_is_compatible(pdev->dev.of_node, "usb424,2744") ||
++		    of_device_is_compatible(pdev->dev.of_node, "usb424,5734") ||
+ 		    of_device_is_compatible(pdev->dev.of_node, "usb424,5744")) {
+ 			err = onboard_dev_5744_i2c_init(client);
+ 			onboard_dev->always_powered_in_suspend = true;
+@@ -694,8 +696,10 @@ static const struct usb_device_id onboard_dev_id_table[] = {
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
++	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2734) }, /* USB5734 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x4604) }, /* USB4604 HSIC HUB */
++	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5734) }, /* USB5734 USB 3.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
+ 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x55a1) }, /* PS5511 USB 2.0 */
 diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
-index 5061a0e97bf20..51f18b40f3793 100644
+index d08f1778647fd..5061a0e97bf20 100644
 --- a/drivers/usb/misc/onboard_usb_dev.h
 +++ b/drivers/usb/misc/onboard_usb_dev.h
-@@ -38,7 +38,7 @@ static const struct onboard_dev_pdata microchip_usb4604_data = {
- };
- 
- static const struct onboard_dev_pdata microchip_usb5744_data = {
--	.reset_us = 0,
-+	.reset_us = 10,
- 	.power_on_delay_us = 10000,
- 	.num_supplies = 2,
- 	.supply_names = { "vdd", "vdd2" },
+@@ -183,8 +183,10 @@ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
+ 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
+ 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
++	{ .compatible = "usb424,2734", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,4604", .data = &microchip_usb4604_data, },
++	{ .compatible = "usb424,5734", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
+ 	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
+ 	{ .compatible = "usb451,8027", .data = &ti_tusb8020b_data, },
 -- 
 2.55.0
 
