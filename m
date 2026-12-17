@@ -1,108 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507182;
-	b=m1CYyy7ynTyEpsvNrxlIXaWVo5CPWkCgiRhB7JIqvZ/piXkYd+asLfbPC6Vap9s1uuFt
-	 ev35PPA+LJ6jJULF35N8CZf5EX6IUGxCmM8Qzlqej9ceu7+VDE0MdAhCkNjzPsm7MPCE4
-	 pHbZmc+WTBOsj0GMhdXLk9mDCj+ILws8cGOCbnuFjN186av5rw19MecZVXEMx/lBmZev3
-	 D0lftCU5UO8ftJ/2Q5/GHLKsK7f9YVd8sod57lhrz05WUgBgi5weJI6Fm5y+Bg9nQxDAP
-	 jsYiCQkQNGKsq9MgmoWOLGlkRqzhlMRxO8nAsbOpCON0/g+Dt/KbGE9Yf2/3xTPN+Kw==
+	t=1797507596;
+	b=qB8FqBp4r1sh2s+HuaEwzjfpRv2NbXo2ZX3073emj0Q0eQAslBydTcpy13nWRjjBRSuU
+	 uhCYZQR30P0EH14jKqjw35ELFYnB9PVWKJFEPe+SaMIGGQMvV5vt3U/2gcNP+lk/RT8WC
+	 nAqlA7N4905uTfhSKc9ZzvUEmsEuTwZ6pMW8sAOeHLwioF/FTMZByXReZDOTdwFf02nKs
+	 hCPcYykHjTrjSes+V1lNMLtTE95Mws0FfGHgYWpOb0ShMwC1+GZC8C9Y2tAR2cVAoac2n
+	 Pntwa6PHfd8dICXSd2og9tQWykxsffnxQDRZF4FhIMfcBKPHAibVMXd8156dPq9ydoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-	b=KBCTnIJEECIvkW+mDJZzjZM+aCUbDjNF9/IJ+9ny7qkT7hCHHzDeYlvDveMPbY9i5WBk
-	 N2Sfc9+rqZ+w5Q8QJ+1YaRk2ZlprtdF8dBTVwWWO+ahdLKRU0DIzNd0TF/P0NJVc2ilI/
-	 FPNnS5I6Thvp08XrJlEhPjudL01Y0liT2ZnRiI8S59RFjpO/5K7FZH+HxKp+LBQrdfZkp
-	 Z8Vb/0yPOVGT4SpOaQJHLcJG5PUFxg0i35rYkhGzgFLZCym4Fv5pyhr8eS0aMLfCwSHy9
-	 F8BVtOy+5R0TGKwhbaTLlLLPyeM20x7jvCniKKNHvPI6s6eGZgbfDQh3EpIwueduBiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507596;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	b=Xv2ifYhbZryZsbkSiUnm7qLa8wpYmB5ZvEMnFkExjcjief5YRZb1VcyBrKLdIX9ZnXQD
+	 Iib06DF8/ptPyfcwhlORIc2d/LSY73TymXFyZPKGr+SLxXSXID2j/CSbI34N7Rj4FuXiC
+	 UwH3WQz8nALpJJ89F+/DGV+fyqUyAjQWuNHZQ2b43Wky0O5ypRokFbsEHOUOwFckAQTQn
+	 QzfOwJGG1z7oiS+5UB838Es63WVBLTfPldpWFpGI/kapMUKk99Q1OFzEkTTIldJkZqBxK
+	 a1/z9NtUR8EivzlGW07YjEoS/WSwpe2J3QpzQPI2/DHhzbR8RcJyMDevtSwtz3O13UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=icB5v81H;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B153606A32D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:33:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B153606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86123606A31D;
+	Thu, 17 Dec 2026 11:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=icB5v81H
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so434427f8f.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:33:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797507180; x=1798111980; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-        b=icB5v81HHDLgXL0X+dbdfoiFk7zafyE54tKlQsL++36UvChZ9w4wNemXX54sFdKV+N
-         N5ZJGU6/EDK+T4ep8OF49aILXoqIrMtAKc2ceBE0MOZzrSWm2/R+WZjY+le2yED0E1K9
-         LJPLQa880peirHAze/jPOGezyGRrCPaL7XWfTasrIyWxouNsc2QmHhHFiM1IZU5ZDlm8
-         1uDr0zqWXFBzpU8m+6w4neUWcuh4Oy7vatDzm3RspFDyhi3YLr7j0LaQ3Y5m3IM0B40U
-         s1/D0075PeA6O0zARu1nTY+9X/Wrv/jYIeJH6L1sNp37ENoJSH0DwfD9RkLiHsYa4nwH
-         D0Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507180; x=1798111980;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dG7P1yyIIF9M3kxE2iIECSVdMCYE/zO49b55W/CR98E=;
-        b=XdUbqaDAewJ7fRLemXKPdZdBqSgVFUW8zjb9AalmwKkTsmW+8RD6juaLvRiEHf7Vkn
-         oDosuNk4nqvYEOp+3p3K6lc7mICpYcQo7d7ZyLj2U622ntG/y69IXjGYkusqziagPBG8
-         qGf069YHY9Qc1LqYCz7JcJS+vqYc/VYuT94MaX8hBZi6GgHueQREhsgMWrSGo2i5QsBe
-         tvBWsqoMPAS2BR2S0CehMU7Vtv63R6up3ykLVWrP5sAAZDoM8Fc+8IJPNmsEoXvmCaz7
-         hHI/P7sPvydccLIP/29YSl9OHZNwn0D3uSaSTzmWSh7oFRs865gy51wbiLXhHpA7nWCA
-         QUzA==
-X-Forwarded-Encrypted: i=1; AL+hErEvB3+iK0R2d2TBA7pnadxkOaz49ZzouM3HntSeKGXpHMn4S5cltMwA/iGcwLVhEsU5V4CTg/mh4eS9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS8WBVIOJAN4wMj7boQiNdbze2PAGVVWJC3Z04V5gjk4u2/ntO
-	B220uUUz15XMlTpf1hwRqLmbSR6CeJuAiPqXr2Usm5HErq/BvfFZt/Wz+tADRpG0mvk=
-X-Gm-Gg: AZFdTZei0g91ofH7wctUfHu2uAYJF/9UYJnCMw5N9j3A8csVDEe/K6TEdaUFE62T3cG
-	/sptyw1KpP2sPPLjmETPydnq0kZXaunp2wwGf2uWjav14mqd9lunVSjHIymIcjn6Wf9xHCDVyU8
-	9olh9zjry8IWoxgoxK5vwj+FIKq7s6oMJ9XMW4VaR7uD7F0adkXxzuIpxSYvXmR7O0nlKwde8f7
-	mnY7AWrRCwo/0W3XQPoxRIj7A5ri8YHrDDJKoy22U5b2ZR7fBshS3IBgsoPZR4rfa4CDjY4iVbV
-	CND9USIch6B5FYUVU//H0Px7qqtX8a+FLKB/n5vHhMws57MBgUgFGFJKprrciM7YDDQUwfxiF1T
-	Cfa9WGkoTRt+gY0XjEirFFPcau90zmQR5keXtjiOagQnrAON2WvxjlOtfbO0KOr7GdoLCRM8C+7
-	iltYucP/Utl0wDCxu1FlshKnfQN8xQSn+a4n7XyJRarxTJI5yFExDBukXiXM+xHvz2qQvz3TzQP
-	TDhm+FvEP4Z7ivlrEmzaqclORPLSEyz+JFYsjFFEex/KZlyiDAkz8Q/HwgTJH7xCMMhCA6DqnO0
-	D49lv7CZMAQA21dfXo1kgjQj7fjdq78MaMdeQSPnDn0InIi0eHheHrsHoYJNy3RF2k+kKNavNAg
-	cVg==
-X-Received: by 2002:adf:e197:0:b0:4e9:c425:3c9f with SMTP id ffacd0b85a97d-4ec20baf48cmr2722186f8f.57.1797507178866;
-        Thu, 17 Dec 2026 03:32:58 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm13389489f8f.4.2026.12.17.03.32.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:32:58 -0800 (PST)
-Message-ID: <d977902083e66f2c33960e7ae6f8b7f7767c7992.camel@linaro.org>
-Subject: Re: [PATCH 02/11] dt-bindings: iio: adc: add samsung,s2mpg10-meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Conor Dooley <conor@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
- <nuno.sa@analog.com>, Andy Shevchenko	 <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Vincent
- Guittot <vincent.guittot@linaro.org>
-Date: Thu, 17 Dec 2026 11:33:37 +0000
-In-Reply-To: <20261215-bring-brisket-683fb5f88e6b@spud>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-	 <20261215-s2mpg1x-odpm-v1-2-4e28d6b77caf@linaro.org>
-	 <20261215-bring-brisket-683fb5f88e6b@spud>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i54vz23m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04261F00936;
+	Thu, 17 Dec 2026 11:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507596;
+	bh=ygnLR1XxZLJaPfNLMWIBVMoytT/Cb0u68XieyCzEepo=;
+	h=From:Subject:Date:To:Cc;
+	b=i54vz23mglWDeaBjQeAGs215yKZAAP9MvWhyFqFfFZlsJyxaDvvRnO/30aOo8ulYe
+	 XZVr7+zewwtQPSS7FRDdRTj1S4EebTu4lgEZky7Q0W+NWz6JQhMKqgrKdGzpy2P7Pf
+	 6j2nK3MEi56iHLA3Cn7O6RYAVIz9HZLmLDVnD9YoQHzfssbehozP029gzhDQN0PZ2j
+	 JSODveW3MUOatvZ93f2C1vRb4trbkC9Eh8Vii0R94QrgomNB1b+azmKbTSYpSXWtkr
+	 j3c7o1S1l/x/hRcrSWzoZLkPWMk2tPkxGSgWr/Pl41hvzeMKQWc2pNfnBggy1hhAtO
+	 Sj3+l+RuJmBmA==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [PATCH v3 0/3] drm_panel_follower support for RMI4
+Date: Thu, 17 Dec 2026 12:39:47 +0100
+Message-Id: <20261217-topic-rmi4_panel_follower-v3-0-8e5d1067ebdd@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,74 +53,88 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NUQvCIBRG/0r4nEPvhrWe+h8RQ502Y5tLNyvG/
+ nu6oKeIXi4c+O45M/LKGeXRYTMjp4LxxvYR8u0GyYb3F4VNHRkBAUZKSvFoByOx60xRDbxXbaV
+ t29q7cpjxfa4FIaTkDMX/wSltHqv7dH6zn8RVyTEJ06IxfrTuucYDTbt/OoFigiUVIDWVtWBwt
+ N5nt4m30nZdFg9KuQAfIQVS/hJCFO6A8VLoGkhBvwiXZXkBvOa/aSwBAAA=
+X-Change-ID: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Shujath Mohd <shujath@outlook.in>, Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797507590; l=2245;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=T3o6ScjxTAnGsc3odri+rxVoUZ1p+0ec/nwW+7byfv0=;
+ b=96BRwOPMDZcDU49tRmeNUk0R95JHLPA+ko2wYEbIXGDPhS3Xc7ORFuxnB3Riig6EjgQfY0nUv
+ L2l0tlYJo2VBy1SgzKrZN8ZZKjLNCHW4tPPvtFQj0Lzy2Pi9KkKw66u
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-Hi Conor,
+RMI4 is often implemented on in-cell panels which require tight power
+sequencing. The kernel way to approach that is the panel_follower API.
 
-Thanks for your review.
+This series adds that in the RMI4 driver and wires it up on a
+Snapdragon 845-based Sony Xperia XZ2, also resolving the DT warnings
+stemming from the current hack.
 
-On Tue, 2026-12-15 at 19:11 +0000, Conor Dooley wrote:
-> On Tue, Dec 15, 2026 at 03:44:12PM +0000, Andr=C3=A9 Draszik wrote:
-> > The Samsung S2MPG10 and S2MPG11 PMICs contain a power meter that
-> > measures current and power using a multiplexed 12-bit ADC. Its inputs
-> > are the outputs of the PMIC's buck converters and LDOs, and three
-> > external rails per PMIC, each sensed across a shunt resistor. The power
-> > meter also measures the voltage on the VSEN_P pin of each external rail
-> > and the battery voltage. Up to eight inputs can be measured at a time.
-> >=20
-> > Add a binding and specifier header for the power meter covering optiona=
-l
-> > channel labels, shunt resistors on external sense inputs, and consumer
-> > references. All outputs of the PMIC's regulators can be measured
-> > without further description. A channel node gives an internal rail a
-> > label, or describes an external rail's label and the value of its
-> > shunt resistor. Consumers refer to a measurement of an input using two
-> > cells.
-> >=20
->=20
-> Please note in your commit message why a fallback compatible is not
-> suitable, or use one.
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Changes in v3:
+- Fix up some lifetime issues (Sashiko, local LLM)
+- Fix kerneldoc warning
+- Fix build warning on x86 (intel robot)
+- Rebase on next-20261216
+- Pick up tags
+- Link to v2: https://patch.msgid.link/20261209-topic-rmi4_panel_follower-v2-0-726a9bfd2041@oss.qualcomm.com
 
-Done in v2:
+Changes in v2:
+- Prevent a concurrent userspace access to an unpowered device
+  (Sashiko)
+- Pick up tags
+- Drop Assisted-by (deprecated)
+- Rebase atop next-20261208 (nop)
+- Link to v1: https://patch.msgid.link/20260911-topic-rmi4_panel_follower-v1-0-c1b2cf1cdb62@oss.qualcomm.com
 
-    samsung,s2mpg11-meter does not use samsung,s2mpg10-meter as a fallback
-    compatible because S2MPG11 has a shifted meter register map (an extra
-    control register shifts BUCKEN, MUXSEL and LPF registers, and moves
-    LPF_MODE from CTRL4 to CTRL5), a different set of internal regulators
-    with different current and power scales, and lacks S2MPG10's DSM offset
-    trim registers.
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Matthias Schiffer <matthias.schiffer@ew.tq-group.com>
+To: Vincent Huang <vincent.huang@tw.synaptics.com>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: linux-input@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
 
-Cheers,
-A.
+---
+Konrad Dybcio (3):
+      dt-bindings: input: syna,rmi4: Allow 'panel' property
+      Input: synaptics-rmi4: Support drm_panel_follower
+      arm64: dts: qcom: sdm845-tama: Declare touchscreen as a panel follower
 
-> > diff --git a/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-=
-meter.yaml
-> > b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.yaml
-> > new file mode 100644
-> > index 000000000000..9533915acd57
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/iio/adc/samsung,s2mpg10-meter.y=
-aml
-> > [...]
-> > +=C2=A0=C2=A0=C2=A0 properties:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 reg:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 description: |
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 The regulator m=
-eter input (S2MPG10_METER_BUCK* / S2MPG10_METER_LDO*):
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 4 .=
-. 13=C2=A0 - buck1m .. buck10m (S2MPG10), buck1s .. buck10s (S2MPG11)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 14 =
-.. 16 - buckd, bucka, buckboost (S2MPG11 only)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 17 =
-.. 31 - ldo1m .. ldo15m (S2MPG10), ldo1s .. ldo15s (S2MPG11)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 32 =
-.. 47 - ldo16m .. ldo31m (S2MPG10 only)
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 minimum: 4
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 maximum: 47
->=20
-> I think this should be presented in hex, to match the node address.
-> Otherwise this is going to be a massive source of confusion I think.
+ .../devicetree/bindings/input/syna,rmi4.yaml       |   4 +
+ .../boot/dts/qcom/sdm845-sony-xperia-tama.dtsi     |   8 +-
+ drivers/input/rmi4/Kconfig                         |   1 +
+ drivers/input/rmi4/rmi_i2c.c                       | 212 ++++++++++++++++++---
+ 4 files changed, 188 insertions(+), 37 deletions(-)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20260911-topic-rmi4_panel_follower-6a83fb0009a6
 
-Makes sense. I've changed this as well as the defines to hex for v2
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Cheers,
-Andre
