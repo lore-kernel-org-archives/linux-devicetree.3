@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502731;
-	b=lzt5xfXhDPtskqt39wrIOVKTfoHuaMroXMXMj2VSlt13XEfs7J6FobHKEl2oLyPnmsBY
-	 3b705quhYAIOsBZqH1L8Lz+MbK7aN+7+Pq8FEey4Y6Ojr+vKa0iJDynQ6hGuaq6TuE+x/
-	 iBFgsX6iOzAokL5fxPG78Iorb8pIgCVY7Cy7KIM8Yq8aZGNZmCpAqU3OH0m1ELUZuIXtQ
-	 nO2i8fx2zzei9ZljSpBz35nvo1eZRcS0EvPfft49y2foirtShthfJuB+O6szJ2ki5OqNz
-	 ZdRyjoP2HDv/vbPPczyEODXQBIuMg0Tlr6V9ow8RntdamZT3Q8q7iFXRdxGSBuzZpeg==
+	t=1797503042;
+	b=0DuP9A0qIsrD7RVl5z2nO/3iXrsVoPkk5zEhRJoJwZM8pR8Ivu8fuYlcsYs8ooVaRnVi
+	 yNRODGDPYSqO5SEKmOWfV+TRSRcLwNyH1XUlJbxhXqa7ydycD02C7jNwwnVTI/rrlExU5
+	 Pqr6STjHmOLqTBe2RXR3XsiZeYot/wTHhfxZ6ZmYBpd83+q2hPEknleVfgxcU5oMSebCx
+	 1zVRRmnjklHwPjBeLWZ8cbeFZPBNarqQyp+hVCfpyXS9t/ghHNK0TsEB1Zfrv1/oByzoX
+	 iKNQKxLrEdeqinQr3W4pOn/4zZ8NCpHhPd7JmqxGw3MxV9wHQpdAmqbEg1EIGEPh+2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503042;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6afb9+x9zI8LzFwniBTRluJg0ZOon3ZUR1bzum7gv+o=;
-	b=KAWBn3bK0I5bLjLBo5ohQPZcnysQqDI2eNdiR58ZvRFCBMYkn6CXHvhtOrCjX/YTVAa2
-	 HHFyLNUzxyLr7YEMJtV+yFCRcFDL0EfGuGS3rlht3iNLTB45NGcnUmqia6XNMZHYJKxKM
-	 UN1M7OzdDlzyoMu+JJhGohexWUl7MDT49QTDuPA1CRFzupqGE3bvCenLSHs5uTVOqzsFv
-	 AJZG0IHoBiE5QpOPIOBiHvSlX2FmasseUOl+aeT6fqPh9A2pcwhofpexOyxnzZM9ZReQj
-	 IaCn1HwaBoiYWJo4q5QjlMaquuvTUqP6cP7qNYmVePW+vzohNqhZpxhIUBkydYBduSg==
+	bh=9lA6Ezep/luQGfIKthMlcPnEgjl/axuoUaBlX3FTWro=;
+	b=OUhc7CqUo3gUhRmX3S9cnENVH0hd7JZQ2EZs87HGZnh4Ipc1qK/DxVnTe8LIDafUgoyS
+	 ziCyB0DxkEYpVrukCjBq3tPsqaw8ah8rNaR69mWXLrY+BIxImA2d1WtFTMh1up7b9zRYA
+	 tLLT3rGQhFf49Gno/3OyZukSfvChzL+x90Hu/VozhRTnj18cZZre5EnnnsPw6Ia9NUw6/
+	 TKQW9y9mWnTLnowRj8pmwjiRgTMUu/CSmuxNrzoD+S1mBzJF01D0e9VVQmw9qv1NW50Vp
+	 Kv/UNCMbmuLps8FI3yveQ0Pf2MHiw0rNxkpmCog9xCDcbdQ5wt/A5+KY09FXVsFJ81w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUuHRTSk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ6pXm5+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93503606A31D;
-	Thu, 17 Dec 2026 10:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBDC606A33F
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUuHRTSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D811F00936;
-	Thu, 17 Dec 2026 10:18:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ6pXm5+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FB4B1F00936;
+	Thu, 17 Dec 2026 10:24:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502731;
-	bh=6afb9+x9zI8LzFwniBTRluJg0ZOon3ZUR1bzum7gv+o=;
+	s=k20260515; t=1797503042;
+	bh=9lA6Ezep/luQGfIKthMlcPnEgjl/axuoUaBlX3FTWro=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BUuHRTSkmRTdjaZMu3VZ2lEsLefacKE12m/quRymUwNBd/NskDPWSEWYNfMgyRJ3H
-	 IRq0aINZyzUWoK2PZmMI1tjd/xeyQqfs3LMrb5abfA6xgkMYOnktRRiWI0zuITyaBh
-	 /h8wgBiQ4jBi5EJgVmrfHiAFS3EAYnUnNtFk30IJxT0EaKOjiTTYdHthvI1TmZ8lBc
-	 te2v4eiHLG9PaoyC82oGFSUc6+MuzyJwlR4XAQZM0Von8tBcItTZnaJ7oM85IELax2
-	 bTvstZg8a1angJzEq04+QWpfbEmEZsoyqPMjAPogsXbuRH3hmCAKdj02BGf63o+kR4
-	 JqJJZow/95FGQ==
-Message-ID: <sashiko-outbox-274971@kernel.org>
+	b=RJ6pXm5+/K+DJ0xsRliItxiFcA6Rr2RiQpW5KCqqNhyXTMVIhH7U26/CxGJUuYrXv
+	 b+8CXJUalmBp7EJFyVpxbFEC66Z1o2f8X0quhX7lFGinNWKH4muF0VJz5p+AQ4ukC2
+	 YBxzamkVUSM0YES4TMfdV9oyehZ3GNY8HSr483YQchBDQZAzkNO0op+5XIUyZCWGwa
+	 2MUKM8qnM9NS0oS882L1vuTT9xZRF9jYfui8zYqMZUI8bsLv//Bm836XxxkDWN4MfY
+	 ThRc6FW8B/bvM6P20py0D4FWQhOsbwmjo0mfFl3XcyPpni3wllaRf57KcLBy2yA7aT
+	 j/qkiOPs4Y8Dw==
+Message-ID: <sashiko-outbox-275033@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] clk: qcom: add SM8650 LPASS core & audio clock
- controllers
+Subject: Re: [PATCH v27 3/8] coresight: tmc: add a function to switch the
+ ETR to a free etr_buf
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-2-1007373cf031@linaro.org>
-References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
- <20261217-topic-sm8650-el2-clks-v6-2-1007373cf031@linaro.org>
+To: "Jie Gan" <jie.gan@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-enable-byte-cntr-for-ctcu-v27-3-a74e60dc9011@oss.qualcomm.com>
+References: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
+ <20261217-enable-byte-cntr-for-ctcu-v27-3-a74e60dc9011@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,204 +61,242 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:18:49 +0000
+Date: Thu, 17 Dec 2026 10:24:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] clk: qcom: AB-BA deadlock between prepare_lock and pm_clk in
-  lpassaudiocc
-- [Medium] clk: qcom: unclocked MMIO access to lpass_aon_cc GDSC while
-  suspended
-- [Medium] clk: qcom: divide by zero from sentinel in
-  lpass_core_cc_dig_pll_out_odd
-- [Low] clk: qcom: lockdep recursive clock_mutex in nested lpassaudiocc
-  pm_clk
+- [Medium] coresight: tmc: full-buffer DMA sync held under raw spinlock
+  on switch
+- [Medium] coresight: tmc: missing dma_sync_single_for_device() on ETR
+  buffer switch
+- [Medium] coresight: tmc: ETR left disabled in CS_MODE_SYSFS on switch
+  restart failure
+- [Medium] coresight: tmc_etr_get_sysfs_buffer() returns unpinned
+  etr_buf pointer
+- [Medium] coresight: tmc_etr_switch_buf_node() lacks runtime-PM check
+  before MMIO
+- [Low] coresight: tmc: undocumented locking contract for
+  tmc_etr_switch_buf_node()
 --
 
-commit 98998781df612d518afe3e65de60bf2d0bd16cfb
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+commit ec3bf55a4f5669dbdba0286ac9146ebfad4a736e
+Author: Jie Gan <jie.gan@oss.qualcomm.com>
 
-clk: qcom: add SM8650 LPASS core & audio clock controllers
+coresight: tmc: add a function to switch the ETR to a free etr_buf
 
-This commit adds clock and GDSC drivers for the SM8650 LPASS HM, core,
-audio, and AON clock controllers so Linux can manage LPASS clocks without
-ADSP firmware.  The audio and AON drivers use pm_clk and runtime PM to keep
-their iface clocks enabled while in use.
+This commit adds tmc_etr_switch_buf_node() to stop the ETR, switch
+drvdata->sysfs_buf and drvdata->etr_buf to a free node in etr_buf_list,
+and restart the ETR under drvdata->spinlock.  It also updates
+tmc_etr_get_sysfs_buffer() to snapshot drvdata->sysfs_buf before
+releasing the lock.
 
-> diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lp=
-assaudiocc-sm8650.c
-> new file mode 100644
-> index 0000000000000..194ca16350ae4
-> --- /dev/null
-> +++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
-
-[ ... ]
-
-> +static struct gdsc lpass_aon_cc_lpass_audio_hm_gdsc =3D {
-> +	.gdscr =3D 0x11090,
-> +	.pd =3D {
-> +		.name =3D "lpass_aon_cc_lpass_audio_hm_gdsc",
-> +	},
-> +	.pwrsts =3D PWRSTS_OFF_ON,
-> +	.flags =3D RETAIN_FF_ENABLE,
-> +};
-
-[Severity: Medium]
-Can lpass_aon_cc_lpass_audio_hm_gdsc access register 0x11090 while
-lpass_aon_cc is runtime-suspended?
-
-lpass_cc_sm8650_probe() runtime-suspends lpass_aon_cc via
-pm_runtime_put_sync() as soon as probe finishes, disabling its iface clock
-in pm_clk_suspend().  gdsc_register() only links the GDSC as a subdomain of
-lpass_aon_cc's parent power domain, and the default gdsc_enable() and
-gdsc_disable() callbacks do not runtime-resume lpass_aon_cc before
-accessing sc->gdscr.
-
-When a consumer such as lpass_audio_cc attaches during platform_probe(),
-__genpd_dev_pm_attach() calls genpd_power_on() -> gdsc_enable() while
-lpass_aon_cc is suspended.  Accessing 0x11090 with the iface clock disabled
-or parked risks an AHB bus hang, SError, or GDSC poll timeout.
-
-[ ... ]
-
-> +static int lpass_cc_sm8650_probe(struct platform_device *pdev,
-> +				 const struct qcom_cc_desc *desc)
-> +{
-> +	struct clk *iface;
-> +	int ret;
-> +
-> +	ret =3D devm_pm_clk_create(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	iface =3D clk_get(&pdev->dev, "iface");
-> +	if (IS_ERR(iface))
-> +		return dev_err_probe(&pdev->dev, PTR_ERR(iface),
-> +				     "failed to get iface clock\n");
-> +
-> +	ret =3D pm_clk_add_clk(&pdev->dev, iface);
-> +	if (ret) {
-> +		clk_put(iface);
-> +		return ret;
-> +	}
-> +
-> +	/*
-> +	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
-> +	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
-> +	 * iface clock, which can deadlock against a concurrent runtime
-> +	 * suspend. Same issue as the other pm_clk based clock controllers.
-> +	 */
-> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-
-[Severity: High]
-As reported by Abel Vesa on v5 [1], does this pm_clk setup still allow an
-ABBA deadlock between CCF prepare_lock and runtime PM on both suspend and
-resume?
-
-Both iface clocks (lpass_core_cc_core_clk with clk_branch2_aon_ops and
-lpass_aon_cc_main_rcg_clk_src with clk_rcg2_ops) lack .disable, so
-clk_is_enabled_when_prepared() returns true and pm_clk_suspend() /
-pm_clk_resume() call clk_disable_unprepare() / clk_prepare_enable(), taking
-prepare_lock.  Because devm_pm_runtime_enable() runs before
-qcom_cc_probe(), CCF enables runtime PM on all registered clocks and calls
-rpm_resume() while holding prepare_lock:
-
-CPU0                                CPU1
-lpass_cc_sm8650_probe()             clk_prepare()
-  qcom_cc_probe()                     clk_prepare_lock()
-  pm_runtime_put_sync()               clk_core_prepare()
-    rpm_suspend()                       clk_pm_runtime_get()
-      runtime_status =3D                    rpm_resume()
-        RPM_SUSPENDING                      wait on dev->power.wait_queue
-      pm_clk_suspend()                      <-- blocks forever
-        clk_disable_unprepare()
-          clk_prepare_lock()
-          <-- blocks forever
-
-This permanently wedges both threads and stalls all subsequent clock
-prepare, unprepare, and rate operations system-wide.
-
-> +	ret =3D pm_runtime_resume_and_get(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D qcom_cc_probe(pdev, desc);
-> +
-> +	pm_runtime_put_sync(&pdev->dev);
-> +
-> +	return ret;
-> +}
+> diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hw=
+tracing/coresight/coresight-tmc-etr.c
+> index c32cec14477d7..12384109fbdab 100644
+> --- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
+> +++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
+> @@ -1224,6 +1224,76 @@ static void __tmc_etr_disable_hw(struct tmc_drvdat=
+a *drvdata)
+> =20
+>  }
+> =20
+> +/**
+> + * tmc_etr_switch_buf_node - switch the ETR to a free buffer of the etr_=
+buf_list.
+> + * @drvdata:	drvdata of the TMC device.
+> + *
+> + * Stop the ETR, hand over the current buffer for reading, switch to a f=
+ree
+> + * buffer and restart the ETR. All of this is done with @drvdata->spinlo=
+ck held,
+> + * so it can't race with the sink disable path.
+> + *
+> + * Return: the node of the switched out buffer, or NULL if the sink isn'=
+t in
+> + * sysfs mode or has been shut down, there is no free buffer, or the ETR=
+ fails
+> + * to restart. The ETR is left untouched in the first two cases. If the =
+ETR
+> + * fails to restart, the switched out buffer is kept as the current one.
+> + */
 
 [Severity: Low]
-Can pm_runtime_resume_and_get() on lpass_audio_cc trigger a lockdep
-recursive-locking warning on psd->clock_mutex when booted without runtime
-PM device links (such as fw_devlink=3Don)?
+Could the kernel-doc here include an explicit Locking section like
+tmc_create_etr_buf_list() and tmc_clean_etr_buf_list()?
 
-Because both lpass_audio_cc and lpass_aon_cc have enabled_when_prepared
-iface clocks, pm_clk_op_lock() takes plain mutex_lock(&psd->clock_mutex)
-for both devices, and pm_clk_init() gives every device's clock_mutex the
-same lockdep class.  Without DL_FLAG_PM_RUNTIME links, resuming
-lpass_audio_cc holds its clock_mutex while preparing
-lpass_aon_cc_main_rcg_clk_src, which calls pm_runtime_resume_and_get() ->
-pm_clk_resume() on lpass_aon_cc and nests a second clock_mutex acquisition,
-tripping lockdep and disabling it for the rest of the boot.
+Saying "All of this is done with @drvdata->spinlock held" can be misread
+as a caller precondition, even though tmc_etr_switch_buf_node() acquires
+drvdata->spinlock internally and would self-deadlock if called with it
+held.  It would also help to document here and on struct etr_buf_node
+that callers must clear curr_node->reading once done reading and
+externally serialize tmc_etr_switch_buf_node(), reading clears, and
+tmc_clean_etr_buf_list(), which frees all nodes without checking
+nd->reading.
 
-[ ... ]
-
-> diff --git a/drivers/clk/qcom/lpasscorecc-sm8650.c b/drivers/clk/qcom/lpa=
-sscorecc-sm8650.c
-> new file mode 100644
-> index 0000000000000..20258d05f1fb5
-> --- /dev/null
-> +++ b/drivers/clk/qcom/lpasscorecc-sm8650.c
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_lpass_core_cc_dig_pll_o=
-ut_odd[] =3D {
-> +	{ 0x4, 5 },
-> +	{ }
-> +};
+> +struct etr_buf_node *tmc_etr_switch_buf_node(struct tmc_drvdata *drvdata)
+> +{
+> +	struct etr_buf_node *nd, *curr_node =3D NULL, *picked_node =3D NULL;
+> +	unsigned long flags;
 > +
-> +static struct clk_alpha_pll_postdiv lpass_core_cc_dig_pll_out_odd =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 14,
-> +	.post_div_table =3D post_div_table_lpass_core_cc_dig_pll_out_odd,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_o=
-dd),
-> +	.width =3D 4,
-> +	.regs =3D clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-> +	.clkr.hw.init =3D &(struct clk_init_data){
-> +		.name =3D "lpass_core_cc_dig_pll_out_odd",
-> +		.parent_hws =3D (const struct clk_hw*[]){
-> +			&lpass_core_cc_dig_pll.clkr.hw,
-> +		},
-> +		.num_parents =3D 1,
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_alpha_pll_postdiv_lucid_ole_ops,
-> +	},
-> +};
+> +	raw_spin_lock_irqsave(&drvdata->spinlock, flags);
+> +	/*
+> +	 * tmc_shutdown() stops the ETR and resets drvdata->etr_buf with the mo=
+de
+> +	 * left as sysfs, don't sync or restart it then.
+> +	 */
+> +	if (coresight_get_mode(drvdata->csdev) !=3D CS_MODE_SYSFS ||
+> +	    drvdata->etr_buf !=3D drvdata->sysfs_buf)
+> +		goto out;
 
 [Severity: Medium]
-Can setting num_post_div to ARRAY_SIZE() here cause a divide by zero in
-clk_alpha_pll_postdiv_fabia_recalc_rate()?
+Can tmc_etr_switch_buf_node() access ETR MMIO registers after the parent
+device has runtime-suspended?
 
-ARRAY_SIZE() includes the trailing { 0, 0 } sentinel, and
-clk_alpha_pll_postdiv_fabia_recalc_rate() loops up to pll->num_post_div
-matching post_div_table[i].val without checking div !=3D 0.  If firmware
-leaves lpass_core_cc_dig_pll already enabled with PLL_USER_CTL[17:14] equal
-to 0, clk_lucid_ole_pll_configure() skips writing user_ctl_val, so
-recalc_rate() matches the sentinel and divides parent_rate by zero,
-triggering UBSAN and reporting a 0 Hz rate on arm64.
+tmc_enable_etr_sink_sysfs() does not re-check drvdata->reading after
+tmc_etr_get_sysfs_buffer() drops drvdata->spinlock, so a concurrent
+generic /dev/tmc_etr* open can race in and leave the sink in
+CS_MODE_SYSFS after path teardown drops runtime PM:
 
-Using ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_odd) - 1 avoids
-matching the sentinel.
+CPU0                                  CPU1
+coresight_enable_sysfs()
+  tmc_etr_get_sysfs_buffer()
+    /* unlocks drvdata->spinlock */
+                                      tmc_open() -> tmc_read_prepare_etr()
+                                        drvdata->reading =3D true
+  tmc_enable_etr_sink_sysfs()
+    coresight_set_mode(..., CS_MODE_SYSFS)
+coresight_disable_sysfs()
+  tmc_disable_etr_sink() -> -EBUSY
+  coresight_release_path_locked()
+    pm_runtime_put(parent)
+                                      tmc_release()
+                                        drvdata->reading =3D false
+/* parent runtime-suspends */
+                                      tmc_etr_switch_buf_node()
+                                        __tmc_etr_disable_hw() <-- MMIO
 
-[1] https://lore.kernel.org/r/p7uly5cyijuc4qv7hebai2mfkntjzxfpaaexwuf73nv7s=
-afpwf@o5d2zuelxetu
+With the ETR clocks gated or power domain off, the MMIO accesses in
+__tmc_etr_disable_hw() and __tmc_etr_enable_hw() can trigger an external
+abort or bus hang.  Acquiring pm_runtime_get_if_active() on
+drvdata->csdev->dev.parent before taking drvdata->spinlock would guard
+against this.
+
+[ ... ]
+
+> +	__tmc_etr_disable_hw(drvdata);
+
+[Severity: Medium]
+Does calling __tmc_etr_disable_hw() here hold drvdata->spinlock with
+hard IRQs disabled across a full-buffer DMA cache sync?
+
+__tmc_etr_disable_hw() invokes tmc_etr_sync_sysfs_buf() ->
+etr_buf->ops->sync() while drvdata->spinlock (a raw_spinlock_t) is held
+and before __tmc_etr_enable_hw() restarts capture.  On non-coherent
+platforms, tmc_etr_sync_flat_buf() and tmc_etr_sync_sg_buf() invalidate
+the entire multi-megabyte buffer (with two O(nr_pages) scans in SG mode),
+stalling hard IRQs and keeping the ETR disabled for hundreds of
+microseconds to milliseconds on every periodic buffer switch.
+
+Deferring etr_buf->ops->sync() and barrier-packet insertion on the
+detached curr_node->sysfs_buf until after __tmc_etr_enable_hw() and
+raw_spin_unlock_irqrestore() would avoid both the IRQ-off latency spike
+and the extended trace blackout.
+
+> +	/* The switched out buffer is free again once it has been read */
+> +	curr_node->free =3D true;
+> +	curr_node->pos =3D 0;
+> +	curr_node->reading =3D true;
+> +	picked_node->free =3D false;
+> +	drvdata->sysfs_buf =3D picked_node->sysfs_buf;
+> +	drvdata->etr_buf =3D picked_node->sysfs_buf;
+
+[Severity: Medium]
+Does picked_node->sysfs_buf need a dma_sync_single_for_device() before
+__tmc_etr_enable_hw() starts ETR DMA into it?
+
+Non-coherent flat buffers are CPU-zeroed on allocation via
+dma_alloc_noncoherent() without syncing for device, and both flat and
+ETR-SG buffers are synced for CPU and written with 16-byte barrier
+packets in tmc_etr_sync_sysfs_buf() on overflow.  On non-coherent ARM64
+platforms, arch_sync_dma_for_cpu() only invalidates cache lines while
+arch_sync_dma_for_device() cleans them, so dirty CPU cache lines in
+picked_node->sysfs_buf can evict to DRAM over active ETR DMA writes and
+silently corrupt trace data.
+
+> +	if (__tmc_etr_enable_hw(drvdata)) {
+> +		dev_err(&drvdata->csdev->dev, "Failed to restart the ETR\n");
+> +		/*
+> +		 * The ETR is not programmed with the picked buffer, and it may
+> +		 * retain the pointers of the switched out one. Keep using the
+> +		 * switched out buffer, so a later sync matches the hardware.
+> +		 */
+> +		picked_node->free =3D true;
+> +		curr_node->free =3D false;
+> +		curr_node->reading =3D false;
+> +		drvdata->sysfs_buf =3D curr_node->sysfs_buf;
+> +		drvdata->etr_buf =3D curr_node->sysfs_buf;
+> +		curr_node =3D NULL;
+> +	}
+
+[Severity: Medium]
+If __tmc_etr_enable_hw() fails, doesn't this rollback leave the ETR
+hardware disabled while software still considers it active in
+CS_MODE_SYSFS?
+
+__tmc_etr_disable_hw() has already synced curr_node->sysfs_buf and
+cleared TMC_CTL, so when tmc_wait_for_tmcready() times out in
+__tmc_etr_enable_hw(), tracing silently stalls and later
+tmc_enable_etr_sink_sysfs() calls take the CS_MODE_SYSFS fast path
+without re-enabling hardware.  Subsequent disable, shutdown, or switch
+calls will also run __tmc_etr_disable_hw() again on an already-disabled
+TMC, flushing and re-syncing after TMC_CTL was already cleared.
+
+[ ... ]
+
+> @@ -1286,12 +1356,14 @@ static struct etr_buf *tmc_etr_get_sysfs_buffer(s=
+truct coresight_device *csdev)
+>  	}
+> =20
+>  out:
+> +	/* byte-cntr switches drvdata->sysfs_buf with the lock held */
+> +	sysfs_buf =3D drvdata->sysfs_buf;
+>  	raw_spin_unlock_irqrestore(&drvdata->spinlock, flags);
+> =20
+>  	/* Free memory outside the spinlock if need be */
+>  	if (free_buf)
+>  		tmc_etr_free_sysfs_buf(free_buf);
+> -	return ret ? ERR_PTR(ret) : drvdata->sysfs_buf;
+> +	return ret ? ERR_PTR(ret) : sysfs_buf;
+>  }
+
+[Severity: Medium]
+Can tmc_etr_get_sysfs_buffer() return an unpinned etr_buf pointer that is
+freed before the caller dereferences it?
+
+Now that tmc_etr_switch_buf_node() replaces drvdata->sysfs_buf while the
+ETR remains in CS_MODE_SYSFS, tmc_clean_etr_buf_list() frees any
+switched-out buffer that no longer matches drvdata->sysfs_buf.  If
+catu_enable_hw() calls tmc_etr_get_buffer() -> tmc_etr_get_sysfs_buffer()
+(for instance when coresight-catu is loaded while ETR is active and a
+second source is enabled), a concurrent byte-cntr switch and close can
+free the returned buffer before catu_enable_hw() reads etr_buf->mode:
+
+CPU0                                  CPU1
+catu_enable_hw()
+  tmc_etr_get_sysfs_buffer()
+    sysfs_buf =3D buf0
+    /* unlocks drvdata->spinlock */
+                                      tmc_etr_switch_buf_node()
+                                        drvdata->sysfs_buf =3D buf1
+                                      tmc_release()
+                                        tmc_clean_etr_buf_list()
+                                          tmc_free_etr_buf(buf0)
+  if (etr_buf->mode =3D=3D ETR_MODE_CATU) <-- use-after-free
+
+Taking a reference on etr_buf->refcount before dropping
+drvdata->spinlock (and releasing it once the caller is done) would keep
+the buffer alive across the dereference.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-topic-sm86=
-50-el2-clks-v6-0-1007373cf031@linaro.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-enable-byt=
+e-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com?part=3D3
