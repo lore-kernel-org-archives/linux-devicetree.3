@@ -1,57 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511799;
-	b=g/UgFAHp7Pjg07cyR5xOU4PQmfm7FhTPcPEwNzgRyPI7OEEwrV6vhoj1DmGmm9joYPcm
-	 kfmcIeAJNrh0QlgGZmnD+Qy3rNA611cyCFr2k/Zd8AZKposVJeRr/PWdUTPj3pqI8GIcs
-	 oOOZLUXqmqQ8ZFx8noZ6k2mXuDbQP914w0/eNJy96ZbDSgJ7oQPfP4tVTCPDjyJDjrJ7J
-	 kiZJYw9qApxp0rux1byNxQhcxlnVudOUEvjvqpc95FGFjzV3zmmTDbZ8Y4ypi8Cz1TFCc
-	 Xu+hPMKtblDZfk4Ls4v7bwwu3RAVIbTBd6o1fXlrmUYG+07AjXikH8gUEg7TOwC2A3Q==
+	t=1797511854;
+	b=hndxu6XYe9qsKY8/g/H7XsVivD50HA05K5TMUVodFepfXZGZ6LJ+dVzzcpb3zTHgq4G/
+	 1mIFZ3U7UlgDHXgDL+p0sew/5gVQEsMwKcUiWeDBOZxViPUfKaPFYG6y2FyoaET/7wO5z
+	 mEVmHpPyJS4wArupXTknTVRd3mqeHJmb8oF5bDKmiUQAP419XmhajONEd2t8k2gGSz2e9
+	 pfZQo82gv3CgMMr7DZGs3i8hn15BD9k0nQ1BUyVhSb/rhssx+UCxwkGeZeuxNblB4HxZR
+	 KtMimth5r6VtvpzwczEjFto5Eq0niN3NjK/GTBIi0+boi/EXVunK2Uf2E2za6bPtUjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511799;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
-	b=nj9sRy42vr7Fd9eBw606I9AkZWIgMs6t2J/IWJjkAp4jRQ6QVTntmA9LW5u0eQ4hjtod
-	 wmqSyZP8pEcHW+77p7PHtpbcWVzC3YVUYW0/j/y7s7o63t388GNALE1+v1dytq/K4unfV
-	 AUj1ftl+e/ENIA/q+dGx1RBpa4TV46T0+l4TIZebwqAQ+KEZmSygzpvcsMjt86Rq1fUK1
-	 ayJE2y5EOlvOjTIJLXt5UqFGC8fOUv96s4mPFhN5f5uizkyMb6IeytByqUEAoD/+Yhhjb
-	 WMnUD8UkE2vIquN6JHfHwR+wuFX0hB2H6Uf6FvUQXDOcqNDouivuuja1T0kQ023WXUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511854;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rpbUFqJh4asbpswTsgwu/Ngm4BOE/e99jOYiRgz8XcY=;
+	b=IXWVh28sxE1KLZoRcFvrE44bq7iC5cqsUu2Kdq6/1mfnUrWQbJk8jYZnykm/qsMVmZxL
+	 DftBpgLaAkWc2X0IuxaB5BOJym3T70o4xK13L66qSuQbQ+VjpFnWdBshZkOug8pjo+hQN
+	 HLD3LyrhpgjZBJJEXrUmW5gyGNueBA6Ij1H6kJ9FYBKqcCV/27N7XkK2rYThpRjPQUDeG
+	 e2lDXwXlMbUOb8f8UkG22szzNgUA2sjKJSFjXgCSBSq88tfr4TATv7LDXBghx85n3yE9B
+	 P15nq/Ak1aKr4c8A+dbLQl8g8uMFSqurTOtb8f/tfIoDlv7I4cO9HI5MVKry6x8Jb5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BTNRD/0K";
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172BD606A32D;
-	Thu, 17 Dec 2026 12:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FEB606A323
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FEB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIh1Cpcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65D821F0156D;
-	Thu, 17 Dec 2026 12:49:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511798;
-	bh=I3BDjJ6OZgnlSu+S6x7Tp78kBfiRzxGirbPoH310lkw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HIh1CpcnKN5VQDDI635QgN8bwV91P/Ijc1gvn15XA/uA589/mJ9qi4m7KdgGpKsOa
-	 BLGG0ZvVdEk0thoCn89l0h9FrQtD9kkU1veJO1fS8F1+jBpaEm/IFnlzH71DMQIc//
-	 JFWXlxBLQFrokiKOtkPLe64arZp5C+xOMlYuyD3ZboU1XjRMV2EuhhQgb2vVjAZhFQ
-	 HO5y4kFm8Ip7gYMxiNxzCjOwxc9Nf1Z+wjJ8E8APFs16pjK4GY9VrtvnlC78d0L/+7
-	 Czlmcnh4lG4BO5DgwIVaK+rjUZhxlaGddMZzCk38Gw+OngYiD/xTCEsmM+ZLjc3+lY
-	 oBuIy4DV4XMRw==
-Message-ID: <sashiko-outbox-275265@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/12] riscv: dts: sophgo: Add the Sophgo SG2042 Pisces
- board
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Han Gao" <gaohan@iscas.ac.cn>
-Cc: devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-11-f0466c2bda53@iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BTNRD/0K
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so415785f8f.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:50:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797511852; x=1798116652; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rpbUFqJh4asbpswTsgwu/Ngm4BOE/e99jOYiRgz8XcY=;
+        b=BTNRD/0KynqViCe5O/dW6zft+v+wSY7l6BdGxX6bTQUxw8vD9y4W1Eowz3DYhp9oD3
+         oRCm8XRCeSc3q8KAKgWpxe65KV6faWXCUvRj/4+M46tVkRXHBRJkoTBhwE4uFXn7qxWg
+         /R5XsM1vfjMTIoSzNI30IWLMnE10gX4YmzLxqxYYjurkIkW02c0l2Equ/svDzcpuVoZT
+         ks9H7/aZpv6sQSjkL/sFvVy8zg/zvf6gE+CGsQmpqeBvXZDl7FqWxVudPsY01vEoO06X
+         yQhQPkUGeiFGUADIVv44uK4FRN0B61kaEvXw86YdzKLJc0fiMlYpWdpmbFZ73uOtl8S7
+         VWsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797511852; x=1798116652;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rpbUFqJh4asbpswTsgwu/Ngm4BOE/e99jOYiRgz8XcY=;
+        b=1jaDaribXjDFNBC+S2mALmg0fDtqoSZ7sS8ge4MD9qtDS0XX8SvtnjD1BnMCEQMuue
+         B+HNgY9/llWaR7w/UKD7yx9tEDy4MqwAiz7JnQXHmwyYuO/Qosy7GeFD4DkLfA04fLA/
+         hgESfcyo6Q/MQ1R9LJyWxc4FIR8wuzBoGJ1aXq9LX6bWDOdJaAwfY2ZJg7XT92tF3eXr
+         0wQHCBezJ1Vu5J9Jt91neauKdSU3/DeCv5WskB3hZZWS++xssjS9pcagLkChY1+Ozymb
+         1KKruA0Ye8HWeSJKM/1UYS2mlCuG7nNUQtYmuEpyoy+8SZIXsJRLRlWk/B7YIXVX/5m5
+         vNLw==
+X-Forwarded-Encrypted: i=1; AL+hErH4lLsAYgN47C7pr1ow6zNs2K6tL74gmHAPtHPn5hikHJoTrsIAM3g2tKL2Ugus0tAhqtvOMSzDlyek@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQxs8EQyogwoGZ+uLG2c2biZoH8tPYVKP7uN9zBtQJXAlFLGLv
+	ORKA6q7+r5kka1oMomgxVkMZOmDfmX+VikSF2kbs4RWQ0CkXj9vMdHoU
+X-Gm-Gg: AZFdTZeG0+PJQy7eNyGxCZDmtDx/yvJ0jrOSaGuh30QOT7zJwlwxpwPMY0tgzulewIb
+	GZLF1MDyx6Kth+1K9MbW5c7PmitgQfynXcGF5mfQdxbEIOLxFAl3tRVVXhP2UnbrI0Xo+A3aQT/
+	kUH+o/1YNX7G9rM+LDN+ZhR2cXDZzE09TPhF5MtXvN/dTP3JMWX5RwRfv/OS7a5Lk/Ru8MgNfHU
+	C82TH/+drFhXfC2iVCAjfvKVdiB7mvpoxpVADIuCzuTtvZglI1XM/WAKnI1nhJf7X2ViF7gp5PN
+	JlYRrg/RS719t1clpvFdGJ9vUD/ZmTGBi1XIQ88Wqva9VtEcMkDezI3b3mWhq7Z+pXifiNM2aCT
+	XQBjGnsgYwg6AGkls0ep2CufkfBOzs1Gv3NpBJjQM3H6w4EtHJ6eWiAQ0Z8H59uQQw0q/xs8UFp
+	6U4sS8A+reFRMztz1gLTEAiaBaTwdjIowPXM4h8T+Uk+Hvx639FQXabWfOVjda5umEt1BaiP8ma
+	UCnZMPNK1/U90A3ZVxXId2f/Y2mLEHduy/lpXO8BTIfj8kC4qTW3IUeNc8u2qQfwKQZoFS/UBGu
+	UQRTwEnG2G1rDkLqaF2sHtPNFp5WuUnFiikJLl29y0qOl2kDAieg/yUYCTHQxylP2VMnYl/pIV6
+	XjJl2010EYCkCEnm4wO9eFl+mLWHLdvkndZqCkuJunc/PCsPiQBjqLlSBmsx/FevAcRTILPG/Ni
+	Ec5qy/bUI+3q1vwK4GnythNvP+hj52jNB1
+X-Received: by 2002:a05:6000:2c02:b0:4b7:8178:f7ea with SMTP id ffacd0b85a97d-4ec1e9f0d1fmr3406590f8f.51.1797511852040;
+        Thu, 17 Dec 2026 04:50:52 -0800 (PST)
+Received: from bojack.localdomain ([187.13.215.236])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.50.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:50:51 -0800 (PST)
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: pierluigi.p@variscite.com,
+	Stefano Radaelli <stefano.r@variscite.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Joseph Guo <qijian.guo@nxp.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
+	Benjamin Hahn <B.Hahn@phytec.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
+	Leonardo Costa <leonardo.costa@toradex.com>,
+	Antoine Gouby <antoine.gouby@toradex.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Qiu Guochang <guochang.qiu@cn.bosch.com>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Antonin Godard <antonin.godard@bootlin.com>
+Subject: [PATCH v7 00/19] ARM: dts: imx6ul: Extend VAR-SOM-6UL and add DART-6UL support
+Date: Thu, 17 Dec 2026 13:49:56 +0100
+Message-ID: <cover.1797508448.git.stefano.r@variscite.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,62 +121,368 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:49:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] riscv: dts: sophgo: pisces: sd and sd1 omit wp-inverted or
-  disable-wp
---
+This series extends VAR-SOM-6UL support on the Concerto-Board and
+adds support for the same module on the Symphony-Board. It also adds
+DART-6UL support on the VAR-6ULCustomBoard. Each carrier supports
+i.MX6UL, i.MX6ULL and i.MX6ULZ variants.
 
-commit d6bb0532a892954449cd38dd0487443aac66a6cd
-Author: Han Gao <gaohan@iscas.ac.cn>
+The modules come with either eMMC or NAND. The same USDHC port
+connects to a microSD slot or a Wi-Fi module, and the audio codec
+also varies between assemblies. The 90 new DTBs cover the reference
+configurations for these options. The four existing Concerto DTBs
+keep their names and compatible strings.
 
-riscv: dts: sophgo: Add the Sophgo SG2042 Pisces board
+Patches 1-3 document the board compatibles. Patches 4-6 fix the
+i.MX6ULL SNVS pin muxing and the Ethernet reference clocks on
+existing boards.
 
-This commit adds the device tree for the dual-socket Sophgo SG2042 Pisces
-board, enabling the eMMC, SD, PCIe root ports, SPI NOR flash, UART, and
-GPIO power/restart controls across both sockets.
+Patch 7 makes eMMC optional. Patches 8-10 add one DART-6UL board
+per SoC with eMMC and microSD. Each patch includes the board DTS
+and the module and carrier files it needs.
 
-> diff --git a/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts b/arch/r=
-iscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
-> new file mode 100644
-> index 0000000000000..2b61526849568
-> --- /dev/null
-> +++ b/arch/riscv/boot/dts/sophgo/sg2042-sophgo-pisces.dts
+Patches 11-14 add LVDS, ADC and WM8904 support and separate the
+Broadcom Wi-Fi option. Patches 15-16 update the Concerto boards
+and their Ethernet PHY reset timing.
 
-[ ... ]
+Patches 17-19 add the remaining variants by SoC, including the
+Symphony-Board. Patch 17 also adds the shared NAND, IW61x and WM8731
+files with the first boards that use them.
 
-> +&sd {
-> +	pinctrl-0 =3D <&sd_cfg>;
-> +	pinctrl-names =3D "default";
-> +	bus-width =3D <4>;
-> +	no-sdio;
-> +	no-mmc;
-> +	status =3D "okay";
-> +};
-> +
-> +&sd1 {
-> +	pinctrl-0 =3D <&sd1_cfg>;
-> +	pinctrl-names =3D "default";
-> +	bus-width =3D <4>;
-> +	no-sdio;
-> +	no-mmc;
-> +	status =3D "okay";
-> +};
+v6->v7:
+ - Split the i.MX6ULL SNVS fixes out of the board changes.
+ - Use the 50 MHz RMII clocks supplied by the SoC and keep the PHY
+   reset timing update separate.
+ - Start with a basic DART-6UL board for each SoC. Add LVDS, ADC and
+   audio separately and introduce the shared files with their users.
+ - Drop the CPU supply properties already present in the SoC DTSI.
 
-[Severity: Medium]
-Should &sd and &sd1 specify wp-inverted or disable-wp?
+v5->v6:
+ - Split the module and carrier changes by SoC. Include the first
+   DART-6UL board and its Makefile entry in each patch.
+ - Add the Symphony carrier files with the remaining 29 boards per SoC.
+ - Describe the NAND chip on CS0 and move its fixed partitions under
+   nand@0 to clear the W=1 warning on the GPMI controller.
 
-Both nodes enable PIN_SDIO_WP with bias-pull-up via sd_cfg and sd1_cfg,
-matching the other SG2042 boards (sg2042-milkv-pioneer.dts,
-sg2042-evb-v1.dts, and sg2042-evb-v2.dts), all of which set wp-inverted.
+v4->v5:
+ - Clarify that VAR-SOM-6UL support is extended, while DART-6UL support
+   is new, and explain the scope of the 90 additional DTBs.
+ - Reuse the existing modular VAR-SOM-6UL files instead of replacing
+   them. Update existing consumers in the same patches as the changes
+   to their shared descriptions, rather than in a later conversion patch.
+ - Retain the kernel-managed Broadcom regulator, MMC power sequence
+   and Bluetooth node. Rename the Wi-Fi file to identify Broadcom and
+   add keep-power-in-suspend.
+ - Preserve the original LVDS graph and panel timings. Move the panel
+   node into its existing option file, add the DART PWM1 wrapper and
+   omit display files on i.MX6ULZ.
+ - Reuse the original SAI2 file for both codec options. Extract eMMC
+   with its default, 100 MHz and 200 MHz pinctrl states intact, and
+   reuse the existing SD card option.
+ - Correct IW61x pinctrl to match GPIO5_IO02 and GPIO5_IO06, and use
+   SoC-specific SNVS pinctrl locations for the existing Concerto boards.
+ - Keep Ethernet options separate. Share the PHY reference clock for
+   Symphony and apply the validated reset timing to all Concerto variants.
+ - Order the new i.MX6ULZ fallback compatibles as fsl,imx6ulz followed
+   by fsl,imx6ull; leave the existing EVK and BSH entries unchanged.
+ - Collect Reviewed-by tags for the i.MX6UL and i.MX6ULL board bindings.
 
-Because sdhci_dwcmshc_sg2042_pdata does not set
-SDHCI_QUIRK_INVERTED_WRITE_PROTECT, sdhci_get_ro() reads the write-protect
-state without inversion unless wp-inverted is present in DT.  If Pisces
-shares that polarity, SD cards on both sockets will appear read-only.
+v3->v4:
+ - Split the board binding by SoC, keep the existing Concerto compatibles
+   while adding new variants, and use the binding's items/enum style.
+ - Drop the redundant -board suffix from new Concerto and Symphony
+   compatibles; keep the SoM options before the carrier name.
+ - Add each SoC's sorted DTB Makefile targets alongside its board DTS
+   files, replacing the separate Makefile patch.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-sg2042-pis=
-ces-v1-0-f0466c2bda53@iscas.ac.cn?part=3D11
+v2->v3:
+ - Specify the 3.3 V ADC reference supply voltage on both modules.
+ - Share identical storage and wireless option DTSI files between the
+   VAR-SOM-6UL and DART-6UL, and drop unused address and size cells from
+   the IW61x SDIO host.
+ - Move the Symphony Type-C interrupt pinctrl to the SoC-appropriate
+   IOMUX controller, specify falling-edge interrupts for the Type-C
+   controller and touchscreens, and disable the actual backlight node
+   on the i.MX6ULZ Concerto-Board.
+ - Update board includes for the shared option files and sort the
+   Variscite DTB targets in the Makefile.
+
+v1->v2:
+ - Share the WM8904 codec description between VAR-SOM-6UL and DART-6UL,
+   keeping the DART-specific microphone routing in a small wrapper.
+ - Consolidate the identical WM8731 descriptions into one shared DTSI
+   and update the board includes.
+
+Stefano Radaelli (19):
+  dt-bindings: arm: fsl: Add Variscite i.MX6UL board variants
+  dt-bindings: arm: fsl: Add Variscite i.MX6ULL board variants
+  dt-bindings: arm: fsl: Add Variscite i.MX6ULZ board variants
+  ARM: dts: imx6ull: Fix SNVS pin muxing on VAR-SOM-6UL
+  ARM: dts: imx6ull: Fix SNVS pin muxing on Variscite Concerto
+  ARM: dts: imx6ul: Fix RMII reference clocks on VAR-SOM-6UL
+  ARM: dts: imx6ul: Make eMMC optional on VAR-SOM-6UL
+  ARM: dts: imx6ul: Add DART-6UL on VAR-6ULCustomBoard
+  ARM: dts: imx6ull: Add DART-6UL on VAR-6ULCustomBoard
+  ARM: dts: imx6ulz: Add DART-6UL on VAR-6ULCustomBoard
+  ARM: dts: imx6ul: Add LVDS support to VAR-6ULCustomBoard
+  ARM: dts: imx6ul: Enable ADC1 on VAR-SOM-6UL and DART-6UL
+  ARM: dts: imx6ul: Add WM8904 audio to VAR-SOM-6UL and DART-6UL
+  ARM: dts: imx6ul: Identify the VAR-SOM-6UL Broadcom Wi-Fi option
+  ARM: dts: imx6ul: Update the existing Variscite Concerto boards
+  ARM: dts: imx6ul: Update Ethernet PHY reset timing on Concerto
+  ARM: dts: imx6ul: Add Variscite i.MX6UL board variants
+  ARM: dts: imx6ull: Add Variscite i.MX6ULL board variants
+  ARM: dts: imx6ulz: Add Variscite i.MX6ULZ board variants
+
+ .../devicetree/bindings/arm/fsl.yaml          | 122 +++++++-
+ arch/arm/boot/dts/nxp/imx/Makefile            |  92 +++++-
+ ...x6ull-var-dart-6ulcustomboard-sd-card.dtsi |  31 ++
+ ...mx6ul-imx6ull-var-dart-6ulcustomboard.dtsi | 238 +++++++++++++++
+ .../imx/imx6ul-imx6ull-var-dart-wm8904.dtsi   |  17 ++
+ .../dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi  | 193 ++++++++++++
+ .../dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi  |  64 ++++
+ .../dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi  |  67 +++++
+ ...imx6ul-imx6ull-var-som-symphony-board.dtsi | 274 ++++++++++++++++++
+ .../imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi    |  43 +++
+ .../nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi    |  50 ++++
+ .../nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi    |  68 +++++
+ .../imx/imx6ul-var-dart-6ulcustomboard.dtsi   |  18 ++
+ ...l-var-dart-emmc-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-emmc-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-emmc-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-emmc-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-emmc-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ .../nxp/imx/imx6ul-var-dart-lvds-panel.dtsi   |  30 ++
+ ...l-var-dart-nand-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-nand-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-nand-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-nand-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-nand-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ .../arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi |  44 +++
+ .../dts/nxp/imx/imx6ul-var-som-common.dtsi    |  90 ++----
+ .../imx/imx6ul-var-som-concerto-board.dtsi    |  38 +++
+ .../imx/imx6ul-var-som-concerto-common.dtsi   |  67 ++---
+ .../nxp/imx/imx6ul-var-som-concerto-full.dts  |   7 +-
+ .../dts/nxp/imx/imx6ul-var-som-concerto.dts   |   7 +-
+ ...ul-var-som-emmc-sd-card-concerto-board.dts |  22 ++
+ ...ul-var-som-emmc-sd-card-symphony-board.dts |  20 ++
+ ...som-emmc-sd-card-wm8731-concerto-board.dts |  22 ++
+ ...som-emmc-sd-card-wm8731-symphony-board.dts |  20 ++
+ ...-var-som-emmc-wifi-brcm-concerto-board.dts |  22 ++
+ ...-var-som-emmc-wifi-brcm-symphony-board.dts |  20 ++
+ ...m-emmc-wifi-brcm-wm8731-concerto-board.dts |  22 ++
+ ...m-emmc-wifi-brcm-wm8731-symphony-board.dts |  20 ++
+ ...var-som-emmc-wifi-iw61x-concerto-board.dts |  22 ++
+ ...var-som-emmc-wifi-iw61x-symphony-board.dts |  20 ++
+ .../dts/nxp/imx/imx6ul-var-som-enet1.dtsi     |   7 +-
+ .../dts/nxp/imx/imx6ul-var-som-enet2.dtsi     |  28 +-
+ .../nxp/imx/imx6ul-var-som-lvds-panel.dtsi    |  24 ++
+ ...ul-var-som-nand-sd-card-concerto-board.dts |  22 ++
+ ...ul-var-som-nand-sd-card-symphony-board.dts |  20 ++
+ ...som-nand-sd-card-wm8731-concerto-board.dts |  22 ++
+ ...som-nand-sd-card-wm8731-symphony-board.dts |  20 ++
+ ...-var-som-nand-wifi-brcm-concerto-board.dts |  22 ++
+ ...-var-som-nand-wifi-brcm-symphony-board.dts |  20 ++
+ ...m-nand-wifi-brcm-wm8731-concerto-board.dts |  22 ++
+ ...m-nand-wifi-brcm-wm8731-symphony-board.dts |  20 ++
+ ...var-som-nand-wifi-iw61x-concerto-board.dts |  22 ++
+ ...var-som-nand-wifi-iw61x-symphony-board.dts |  20 ++
+ .../boot/dts/nxp/imx/imx6ul-var-som-sd.dtsi   |  10 +
+ .../imx/imx6ul-var-som-symphony-board.dtsi    |  96 ++++++
+ ...ifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} |   1 +
+ arch/arm/boot/dts/nxp/imx/imx6ul-var-som.dtsi |  13 +
+ .../imx/imx6ull-var-dart-6ulcustomboard.dtsi  |  18 ++
+ ...l-var-dart-emmc-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-emmc-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-emmc-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-emmc-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-emmc-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ ...l-var-dart-nand-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-nand-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-nand-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-nand-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-nand-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ .../boot/dts/nxp/imx/imx6ull-var-dart.dtsi    |  44 +++
+ .../imx/imx6ull-var-som-concerto-board.dtsi   |  38 +++
+ .../nxp/imx/imx6ull-var-som-concerto-full.dts |   7 +-
+ .../dts/nxp/imx/imx6ull-var-som-concerto.dts  |   7 +-
+ ...ll-var-som-emmc-sd-card-concerto-board.dts |  22 ++
+ ...ll-var-som-emmc-sd-card-symphony-board.dts |  20 ++
+ ...som-emmc-sd-card-wm8731-concerto-board.dts |  22 ++
+ ...som-emmc-sd-card-wm8731-symphony-board.dts |  20 ++
+ ...-var-som-emmc-wifi-brcm-concerto-board.dts |  22 ++
+ ...-var-som-emmc-wifi-brcm-symphony-board.dts |  20 ++
+ ...m-emmc-wifi-brcm-wm8731-concerto-board.dts |  22 ++
+ ...m-emmc-wifi-brcm-wm8731-symphony-board.dts |  20 ++
+ ...var-som-emmc-wifi-iw61x-concerto-board.dts |  22 ++
+ ...var-som-emmc-wifi-iw61x-symphony-board.dts |  20 ++
+ ...ll-var-som-nand-sd-card-concerto-board.dts |  22 ++
+ ...ll-var-som-nand-sd-card-symphony-board.dts |  20 ++
+ ...som-nand-sd-card-wm8731-concerto-board.dts |  22 ++
+ ...som-nand-sd-card-wm8731-symphony-board.dts |  20 ++
+ ...-var-som-nand-wifi-brcm-concerto-board.dts |  22 ++
+ ...-var-som-nand-wifi-brcm-symphony-board.dts |  20 ++
+ ...m-nand-wifi-brcm-wm8731-concerto-board.dts |  22 ++
+ ...m-nand-wifi-brcm-wm8731-symphony-board.dts |  20 ++
+ ...var-som-nand-wifi-iw61x-concerto-board.dts |  22 ++
+ ...var-som-nand-wifi-iw61x-symphony-board.dts |  20 ++
+ .../imx/imx6ull-var-som-symphony-board.dtsi   |  96 ++++++
+ .../arm/boot/dts/nxp/imx/imx6ull-var-som.dtsi |  15 +-
+ .../imx/imx6ulz-var-dart-6ulcustomboard.dtsi  |  18 ++
+ ...z-var-dart-emmc-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-emmc-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-emmc-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-emmc-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-emmc-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ ...z-var-dart-nand-sd-card-6ulcustomboard.dts |  21 ++
+ ...art-nand-sd-card-wm8731-6ulcustomboard.dts |  21 ++
+ ...var-dart-nand-wifi-brcm-6ulcustomboard.dts |  21 ++
+ ...t-nand-wifi-brcm-wm8731-6ulcustomboard.dts |  21 ++
+ ...ar-dart-nand-wifi-iw61x-6ulcustomboard.dts |  21 ++
+ .../boot/dts/nxp/imx/imx6ulz-var-dart.dtsi    |  51 ++++
+ .../imx/imx6ulz-var-som-concerto-board.dtsi   |  38 +++
+ ...lz-var-som-emmc-sd-card-concerto-board.dts |  21 ++
+ ...lz-var-som-emmc-sd-card-symphony-board.dts |  21 ++
+ ...som-emmc-sd-card-wm8731-concerto-board.dts |  21 ++
+ ...som-emmc-sd-card-wm8731-symphony-board.dts |  21 ++
+ ...-var-som-emmc-wifi-brcm-concerto-board.dts |  21 ++
+ ...-var-som-emmc-wifi-brcm-symphony-board.dts |  21 ++
+ ...m-emmc-wifi-brcm-wm8731-concerto-board.dts |  21 ++
+ ...m-emmc-wifi-brcm-wm8731-symphony-board.dts |  21 ++
+ ...var-som-emmc-wifi-iw61x-concerto-board.dts |  21 ++
+ ...var-som-emmc-wifi-iw61x-symphony-board.dts |  21 ++
+ ...lz-var-som-nand-sd-card-concerto-board.dts |  21 ++
+ ...lz-var-som-nand-sd-card-symphony-board.dts |  21 ++
+ ...som-nand-sd-card-wm8731-concerto-board.dts |  21 ++
+ ...som-nand-sd-card-wm8731-symphony-board.dts |  21 ++
+ ...-var-som-nand-wifi-brcm-concerto-board.dts |  21 ++
+ ...-var-som-nand-wifi-brcm-symphony-board.dts |  21 ++
+ ...m-nand-wifi-brcm-wm8731-concerto-board.dts |  21 ++
+ ...m-nand-wifi-brcm-wm8731-symphony-board.dts |  21 ++
+ ...var-som-nand-wifi-iw61x-concerto-board.dts |  21 ++
+ ...var-som-nand-wifi-iw61x-symphony-board.dts |  21 ++
+ .../imx/imx6ulz-var-som-symphony-board.dtsi   |  30 ++
+ .../arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi |  51 ++++
+ 129 files changed, 3905 insertions(+), 137 deletions(-)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-wm8904.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-emmc.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-nand.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-som-symphony-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wifi-iw61x.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8731.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-wm8904.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-lvds-panel.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-nand-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-emmc-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-nand-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-symphony-board.dtsi
+ rename arch/arm/boot/dts/nxp/imx/{imx6ul-var-som-wifi.dtsi => imx6ul-var-som-wifi-brcm.dtsi} (98%)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-nand-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-emmc-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-nand-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-symphony-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-sd-card-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-brcm-wm8731-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-nand-wifi-iw61x-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-concerto-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-emmc-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-sd-card-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-brcm-wm8731-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-concerto-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-nand-wifi-iw61x-symphony-board.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som-symphony-board.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-som.dtsi
+
+
+base-commit: bb478272f99552bec6527344074eaa6811bdda1c
+-- 
+2.47.3
+
