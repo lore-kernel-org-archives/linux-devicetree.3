@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511862;
-	b=3QTENrEERqkz495a6QvTuZ0VaKsCRTnGJRlLml21Ggwmom6bbrUlHRa5ujCgAWef6Mh/
-	 p4nKXFpKYSCfOqu+r8CxrfHfbfsSISHvraqCUCuozO7Ha9FPuXqm+oMULO3Y6zciUrkqZ
-	 Lh1TtA22L00jUcTgQNRir2pvvhdiD9jlzz0lIww5qd5IBLgukDjFHQtVt8RgsN3hJHpha
-	 LppKSVdnWP3WfAJO5GtZxEkefKAcVfVqaTATDiSk6+ERbjluxfuIBPYZD5XIA4An5bdRA
-	 M0GP7G01wkgfQ575c4iP72iA3LprEBUDwUfzOdq/A/MHiJyqSb5LW51u/X2dtdIGY/w==
+	t=1797511864;
+	b=y3YyiTj2zdvimgbE40Rad5X5/RpGOrSRy+LuRtKpmQemMat3w2AEoz4GT4lKOFCDH6i2
+	 NzpW+vLAU2TLgQCfyAuZgtLPbVFwQMdrC2Xx0PoeFmwN6qrRuab6WXe0LkPPmatXMJoSP
+	 pXzVwN2k3FrAA/Y2JKG0o1MZTHgUQWLgpLvFHxm/awJDVRccnFWMvx5OUX491dhvCmzgW
+	 FFnkGmC7OZ2m4y7kg60d6sNCXS6kh3R/w0SAt+G+ZXetZjk1LsvOEzJVjAG2DcaRI5vjI
+	 H5rQNPzYQjuOYHkLVzGPzxoNRyQ79Rs/dfHN/KM9y5aJv8qtWAiMYCH+m9x7aFRM6FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797511864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hcDE4Rze8JXORs6mU1PUzZlQBwAt0ELwaywwH0qFLMo=;
-	b=UdU49amTb7t8c8NpozI2+sKfofL02LyUddKhfWaCyURBntrQlv8f9XvgbkO12fsKo8oD
-	 9pDE2L4OqBSpHrtyyfkF+tvH4nfsYTyogCYg1noJKPe4mUuKGThyrRHm/+DNOdB4Im9uW
-	 rzquR7FpsbwiZv9zrecgxEnMC4vtOU18rGz461l69SkiM72RlPCmbcTN0b13AsJewhaL0
-	 WsV6HEp5xzUITAe1UueIjnf5K6E0/W/3TpnmOnaY0OAgASNmhrfqW1lbs6/KBImmHfcMn
-	 TYnsqTz3/8lBwwDeuKUZwZszJTUcpEW+5fyodrWQ6Ae+wDWjDLIdyW7YTQCOPysf3Kg==
+	bh=ITqsl/UllAH47JEE9Q93M7rAVoaLwEJtYg4DTRMkXkM=;
+	b=ZeniKdl2r/8QBT1dlEpy177FYU4DDhAGMnwQ+uQiKbKilEqMEHzWuHyxU0ogYyuo/YJg
+	 hEQkshFqN5VDzboGl4K+CYkVIMUPNBTijGo/hvrrvtM6AYFmQccxxreoRgsDyk14TeVjY
+	 VF3H7WWeiycCY7P+JDA1+DjXFWGmQFSdnwqKgEkD46EkhnCbZnkyMChVwJPoqGwIiGyhQ
+	 rgCMyfT4gU2rnQqeG/ToGN6WhJfF8gTWJLC+lkmkzsvcpd0nMrCvJA0+duz6rjHsXMZ+N
+	 vybQwsGMsaqZ8gDNP6hWPQqQ1V2Jc8QLHd+50E85uMHLOVSmRiy0/lrc4oKFObXo2OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzvBpcxY;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGr6YxIu;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E683F606A333
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E683F606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82FC606A68D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A82FC606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzvBpcxY
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so544699f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:51:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGr6YxIu
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so378154f8f.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:51:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511860; x=1798116660; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797511862; x=1798116662; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hcDE4Rze8JXORs6mU1PUzZlQBwAt0ELwaywwH0qFLMo=;
-        b=mzvBpcxYIyEv0iCD9nUG3xoqqOJZ3t0OZlBL2PY+ZGjZ/w72+gf9eK0dFKxqttvCZJ
-         GkObSClC2OSvrMopwfywP+91AEPN0boOsxhfBdSXFs4BFnwTDXHCSU8mR+Z4TsZtrzia
-         5GfYtFdHCDZTRTlhWuzzZgfz9QFl6N6Dlb3l4kV6ASkI0bqyQPl0mxkxUNQt0OTOCGSk
-         Hif3S8xrD/I/KL6/RZEfO1L5G2b+BiA7ijPKDUQKVjCLqK6J6eXujnE/hpEs8pSgLIJF
-         NT8NS1oksDqLRMQuCgkcmknKAQAh3ZYlcJu8oiszsIamG616YdLPxYn5I63ts7asmlgP
-         lWiw==
+        bh=ITqsl/UllAH47JEE9Q93M7rAVoaLwEJtYg4DTRMkXkM=;
+        b=GGr6YxIuDPdUCbqIp4nv5ac0S2Oz/4P6gQl1bP1/9OGqyPcORZvaMBS6d5benmr12o
+         sSqnnvbbdoVOpaMxMQrdr3dpPeEXKxWS7uxNzqTi5JCf2G4LLdrCBJF8JWT9tMwUHr7U
+         sX6ICw5ptk24B+KotMhUR5ib5VZSFAVY1teo1VMK0/lfnSB4TmHHaT61fl33tGWQOEtY
+         ZnND7Oxb477LBm83sQ9R+ehEuYHjIMowwV4g3aG5oTnkt53Ce8pc2ZrQMm0zQ2WjNymf
+         HZkKXyZTL5mddoWizPPcJe4uE3VCybbjtpmliWGgeD0luqBbjFQU2gV0wNBFWuo3HyR0
+         4X+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511860; x=1798116660;
+        d=1e100.net; s=20260707; t=1797511862; x=1798116662;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hcDE4Rze8JXORs6mU1PUzZlQBwAt0ELwaywwH0qFLMo=;
-        b=YSDBfi3xcyrKHKjGT4ySQf8m+N2hrrCViEHgj+GYVEu03FZTmijARPfvdS47J2WfWP
-         Y26ZWwa9dBU2uTEWPRmW0QZ2iAnxAZz+8fdn+Ezci0q0tsBXTdGmCQYHTf6WnFJQDEpt
-         a+RVRPWtzuM/k0lL7EvUm99EoaFzg9AqEF/+TyzT7J5W7yXpd6VrFXLMUmqlG7Tam3c+
-         wfWEzloOE8C0Xwy5Q7/1rvVLuPzQrCkZ6NFZxgJo2xMy7QSrVi/omywAS2gXGiW8Y8EZ
-         wQA5m6wRFkFWugVOXkt54JmyCIJZqd31aNxSzaLg7wAjt8aFohgZVKB0PJYfqBWqeTag
-         T1nA==
-X-Forwarded-Encrypted: i=1; AL+hErFGzapvDK9oZlkTuWJznj6oazsfPoc3cZ7ZzMy0kacNAndlacwIkZeHK11yrki/T8SDRuya34p8M/tq@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjZbJJ+VGF0pYPA48jXDT/rmluWEOpmNMSLoct+Zl4/gAr1IZJ
-	XLNi9+a2YvNtn9MPcH5Ko8PuZd++pJNEvQrI17NR74+Tzz9XteRw6qPq
-X-Gm-Gg: AZFdTZeDNFUTWdIbUvshEKvfickjPPs+SSH4mT1UwIWiQZZ6fIsOjFe3gmiKJ/h39z0
-	NFnl0mIk5udK/UisGcq5hTiTWO3BXBWAe4yBbNPGdocmrX1nkuVwrYOjgSOVQyv3zODJaAKmbTs
-	9nWqUHu7n0LcgpC0Jx8DBh0cdOjzu4GHk1F8YLIz9khIX1GqgFu7izxFzUNNx6X0tuV+V5m4CPE
-	08GIlNt3BllPUijLRGcUfG5Kmqxou3pAu9d9XuxpanqDGOwnN/hmloovVNoTMIDmrbdgV4z+832
-	mCjAyRUxg+8ScQlGhK8NSAbOLWwUJy61wMZhYW+RO1BFCGl5WpdyaXklCOgqP4IcNF6zfZFLMod
-	luayxFExx1sTmhiLPo7kRNWfYC3mpoEosHylyREic7C7+YfSImxPwfKMYGDwRVaWHY+lXGrqB0X
-	bpvjhvz9njP5PvgemYjWuOXxfY3OtdCKPUddf0soOmPpZqpf1brtLer1bs7VKD4IyyoZjoks7Ze
-	IujARS4idu87TUi+5rms03Ty92LVr2BC1LokAQtDNhqIAeQ2+zzECSZ3TSPHpBOgfkvjzRtcSkw
-	hh9BlVdiruCwkUEnmYq0It73X7nVa9Q+xdK5LS1BY3VfrAo4vKI79xZC+v3sLkReQPDHJNxFEXV
-	JoopwFElENceHmZrlomFKtpm/LUt+kIbDbimtQt4Emy27jZD/btHJsBOXJwVnEX8T9iaMoX+bD+
-	e6wIiS2xIfco7SjWDnsqhAsqOdEWv9I3gKIA==
-X-Received: by 2002:a05:6000:29d8:b0:4e2:cf03:59a with SMTP id ffacd0b85a97d-4ec1e800a1dmr2146768f8f.47.1797511860364;
-        Thu, 17 Dec 2026 04:51:00 -0800 (PST)
+        bh=ITqsl/UllAH47JEE9Q93M7rAVoaLwEJtYg4DTRMkXkM=;
+        b=IeJJsineuQ488GNjr83PT0LYQxm/hZnfCGq8cVDxbRBD1D0+FXw4zbWBpxMoVrxOgi
+         l5Tf5yYNl6unhFH3a2zMfQ7demT7dm6vUz/HoC5LxX725JCeYUbXFm6tETZ+w/IA1ft1
+         KrihTtHJX3GdzU6DlnGnX1FtEsHk4wKXUMj3wQHhJ1GgPlu3oD3RvJAXQ5DkZwYYpxos
+         ASQMmr4AJEdYZhwJGwY52jIcdOW66lhRjcNns/kHo2GnbRThIquw47fN+RydoimBijfW
+         CedZI/fdByJxnpWwrPzbvObOtpZ1/VSp2BjiFzRn+YlKttMl3kXBLx8div9DAVoGs5SS
+         CQfA==
+X-Forwarded-Encrypted: i=1; AL+hErEDoKQcnq+F2YJY6u5cNkG311A5mQx7TU1B/wDJteR5WcafF5q/6yf/wc93NoDX+uCBXurFxxXxHAL4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwsBNQ0puVkvmKo68yDGuRRTx01SV/RlV2UHR9OTqfF4B3P2v5
+	cwbDm7GDIiLuP1Bfr2ZbJClUDw9y7hPh3wa44QMFCw8V6MFFjdw+0bZB
+X-Gm-Gg: AZFdTZfKwk/pDgqaNssY8aj9Vf9UwQQ+RC5OreCevboaEt2MgFkZioAPUMNKiw/LyAe
+	8bpqZRUvsrsh2NRC0bvouKRJFCStw+vFKoZVRDWjlo5PWPu8Xzx0MFAeEzKSQUZ0JF5HN4clUHf
+	ud1pyVsvHcsmjDEPZt6ZaOUigqO9BMaApA1ijVwVionbgzqLN4eJ1XBOlCLDsNfb8WA1tApERi7
+	QgkXzYYpYnVy0K9Ifm5Q7tSlOQGZ9DxpxHbonleXNx+hMKHM8YF86EHzMWa/WVlbVUiUVh6OW5v
+	/I+c5ulJvT4F/0qJdoLpUiqHhgPk6xXpWSwJTSMWGc5fuUcZ673n8Af0NH1ynyXjTZp2Zl/+u7Y
+	KO/1O2H2RMLzWtxlY5suuttsQ/LLExTPVKMIzuuhnEOeYSNHwLa6xUY4gZXevZJSF6BcEf2/Sbs
+	VieASGa24vLy80mEiBXI6kIHAHt5ozQTQDD7XF7zRg3w7LqeChviTXjnICwLymqkuGGTHH08jzM
+	5C13k6r584D38cy+7eFflCo5Le0ieraQGaxxgp/DsptQXYx4CEpnG+RnKwvcbR4MoNMoPf8fvu/
+	92gvN9q3g8ixOhLzTeoL5d9rLFmk7bXQMgtT8gVLAZmuxjIH5bkXd4SOpA4+7xLFGJS5hoOmH1P
+	6igehs6nSiylNv6MfB1qWmezzenZLnYzkGOnLTCormK112HFZAQY/Qfqj8iVQ/6cyt3Q1nBTDjr
+	Zt5zowo5P4J6k=
+X-Received: by 2002:a05:6000:430b:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4ec1edcb44cmr2860136f8f.27.1797511862037;
+        Thu, 17 Dec 2026 04:51:02 -0800 (PST)
 Received: from bojack.localdomain ([187.13.215.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.50.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:50:59 -0800 (PST)
+        Thu, 17 Dec 2026 04:51:01 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -108,10 +108,11 @@ Cc: pierluigi.p@variscite.com,
 	Marek Vasut <marex@nabladev.com>,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Shawn Guo <shawnguo@kernel.org>,
-	Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH v7 05/19] ARM: dts: imx6ull: Fix SNVS pin muxing on Variscite Concerto
-Date: Thu, 17 Dec 2026 13:50:01 +0100
-Message-ID: <577d77ba78e95df5f03880c7a3f9f730b41a21d3.1797508448.git.stefano.r@variscite.com>
+	Antonin Godard <antonin.godard@bootlin.com>,
+	stable+noautosel@kernel.org
+Subject: [PATCH v7 06/19] ARM: dts: imx6ul: Fix RMII reference clocks on VAR-SOM-6UL
+Date: Thu, 17 Dec 2026 13:50:02 +0100
+Message-ID: <7e203702f54a85fe6ab13699ee5c30dc3bb6caac.1797508448.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
@@ -128,197 +129,95 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-The Concerto carrier uses TAMPER5 for the ENET2 PHY reset and
-TAMPER8 for the wakeup key. The shared pin groups use the i.MX6UL
-pad offsets and the main IOMUX controller on both SoCs.
+The SoC supplies a 50 MHz RMII reference to each PHY through the
+corresponding ENET_TX_CLK pad. Both PHYs are on the FEC2 MDIO bus,
+but the PHY at address 1 gets its clock from ENET1 and the PHY at
+address 3 from ENET2.
 
-Move these groups into SoC-specific carrier files so i.MX6ULL
-uses the SNVS controller and the corresponding pad offsets.
+Use the respective ENET reference clocks and drop the fixed 25 MHz
+clock and the Micrel 25 MHz selection property. The old combination
+happened to give the same clock select bit in the Micrel driver.
 
-Fixes: 19435b532a13 ("ARM: dts: imx6ul-var-som-concerto: Factor out common parts for all CPU variants")
+Fixes: 9d6a67d9c7a9 ("ARM: dts: imx6ul: Add Variscite VAR-SOM-MX6UL SoM support")
+Fixes: 44b96e7a389c ("ARM: dts: imx6ul: Add Variscite Concerto board support")
+Cc: <stable+noautosel@kernel.org> # Micrel PHY clock selection is unchanged
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v6->v7:
- - Fix the Concerto SNVS pins separately from the other carrier
-   changes. Update the existing boards in the same patch.
+ - Use the 50 MHz RMII clock from each ENET interface and drop the
+   fixed 25 MHz clock.
+ - Move the PHY reset timing changes to a separate patch.
 
 v4->v5:
- - Move the Concerto SNVS pins into SoC-specific carrier files.
+ - Share the PHY reference clock with the Symphony carrier.
 
- .../imx/imx6ul-var-som-concerto-board.dtsi    | 24 +++++++++++++++++++
- .../imx/imx6ul-var-som-concerto-common.dtsi   |  7 +-----
- .../nxp/imx/imx6ul-var-som-concerto-full.dts  |  2 +-
- .../dts/nxp/imx/imx6ul-var-som-concerto.dts   |  2 +-
- .../dts/nxp/imx/imx6ul-var-som-enet2.dtsi     |  7 +-----
- .../imx/imx6ull-var-som-concerto-board.dtsi   | 24 +++++++++++++++++++
- .../nxp/imx/imx6ull-var-som-concerto-full.dts |  2 +-
- .../dts/nxp/imx/imx6ull-var-som-concerto.dts  |  2 +-
- 8 files changed, 54 insertions(+), 16 deletions(-)
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-board.dtsi
+ .../boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi    |  3 +--
+ .../boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi    | 15 ++-------------
+ 2 files changed, 3 insertions(+), 15 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
-new file mode 100644
-index 000000000000..b9d9acaca247
---- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-board.dtsi
-@@ -0,0 +1,24 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Variscite Concerto carrier board for VAR-SOM-6UL
-+ *
-+ * Link: https://variscite.com/carrier-boards/concerto-board/
-+ *
-+ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-+ */
-+
-+#include "imx6ul-var-som-concerto-common.dtsi"
-+
-+&iomuxc {
-+	pinctrl_enet2_gpio: enet2-gpiogrp {
-+		fsl,pins = <
-+			MX6UL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
-+		>;
-+	};
-+
-+	pinctrl_gpio_key_wakeup: gpio-keys-wakeupgrp {
-+		fsl,pins = <
-+			MX6UL_PAD_SNVS_TAMPER8__GPIO5_IO08	0x17059
-+		>;
-+	};
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
-index e5637310ba63..8cc345ea1a4e 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-common.dtsi
-@@ -5,6 +5,7 @@
-  *
-  * Copyright 2019 Variscite Ltd.
-  * Copyright 2025 Bootlin
-+ * Copyright (C) 2026 Variscite Ltd.
-  */
- 
- #include <dt-bindings/leds/common.h>
-@@ -109,12 +110,6 @@ MX6UL_PAD_NAND_CE1_B__GPIO4_IO14	0x17059
- 		>;
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+index 6b1e34347bec..4ac5e9b8d7ca 100644
+--- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet1.dtsi
+@@ -34,11 +34,10 @@ &mdio_enet2 {
+ 	ethphy0: ethernet-phy@1 {
+ 		compatible = "ethernet-phy-ieee802.3-c22";
+ 		reg = <1>;
+-		clocks = <&rmii_ref_clk>;
++		clocks = <&clks IMX6UL_CLK_ENET1_REF_SEL>;
+ 		clock-names = "rmii-ref";
+ 		reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+ 		reset-assert-us = <100000>;
+ 		micrel,led-mode = <1>;
+-		micrel,rmii-reference-clock-select-25-mhz;
  	};
- 
--	pinctrl_gpio_key_wakeup: gpio-keys-wakeupgrp {
--		fsl,pins = <
--			MX6UL_PAD_SNVS_TAMPER8__GPIO5_IO08	0x17059
--		>;
--	};
--
- 	pinctrl_gpio_leds: gpio-ledsgrp {
- 		fsl,pins = <
- 			MX6UL_PAD_UART3_RX_DATA__GPIO1_IO25	0x1b0b0	/* GPLED2 */
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-index 725f34d6b7ee..7d0cdc863ab0 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto-full.dts
-@@ -9,7 +9,7 @@
- /dts-v1/;
- 
- #include "imx6ul-var-som.dtsi"
--#include "imx6ul-var-som-concerto-common.dtsi"
-+#include "imx6ul-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-wifi.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-index c249e15772b8..7b36035b0eda 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-concerto.dts
-@@ -10,7 +10,7 @@
- /dts-v1/;
- 
- #include "imx6ul-var-som.dtsi"
--#include "imx6ul-var-som-concerto-common.dtsi"
-+#include "imx6ul-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-audio.dtsi"
+ };
 diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
-index b29fcdc079e3..f0ed71798617 100644
+index f0ed71798617..63e8c6b393f8 100644
 --- a/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
 +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-var-som-enet2.dtsi
-@@ -4,6 +4,7 @@
-  *
-  * Copyright 2019-2024 Variscite Ltd.
-  * Copyright 2026 Dimonoff
-+ * Copyright (C) 2026 Variscite Ltd.
+@@ -7,15 +7,6 @@
+  * Copyright (C) 2026 Variscite Ltd.
   */
  
- / {
-@@ -64,12 +65,6 @@ MX6UL_PAD_ENET2_TX_CLK__ENET2_REF_CLK2	0x4001b031
- 		>;
- 	};
- 
--	pinctrl_enet2_gpio: enet2-gpiogrp {
--		fsl,pins = <
--			MX6UL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0 /* fec2 reset */
--		>;
+-/ {
+-	rmii_ref_clk: rmii-ref-clk {
+-		compatible = "fixed-clock";
+-		#clock-cells = <0>;
+-		clock-frequency = <25000000>;
+-		clock-output-names = "rmii-ref";
 -	};
+-};
 -
- 	pinctrl_enet2_mdio: enet2-mdiogrp {
- 		fsl,pins = <
- 			MX6UL_PAD_GPIO1_IO06__ENET2_MDIO	0x1b0b0
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-board.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-board.dtsi
-new file mode 100644
-index 000000000000..609670c03a63
---- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-board.dtsi
-@@ -0,0 +1,24 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Variscite Concerto carrier board for VAR-SOM-6ULL
-+ *
-+ * Link: https://variscite.com/carrier-boards/concerto-board/
-+ *
-+ * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-+ */
-+
-+#include "imx6ul-var-som-concerto-common.dtsi"
-+
-+&iomuxc_snvs {
-+	pinctrl_enet2_gpio: enet2-gpiogrp {
-+		fsl,pins = <
-+			MX6ULL_PAD_SNVS_TAMPER5__GPIO5_IO05	0x1b0b0
-+		>;
-+	};
-+
-+	pinctrl_gpio_key_wakeup: gpio-keys-wakeupgrp {
-+		fsl,pins = <
-+			MX6ULL_PAD_SNVS_TAMPER8__GPIO5_IO08	0x17059
-+		>;
-+	};
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-index 1b7c1a3383ee..9423868d1eab 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto-full.dts
-@@ -9,7 +9,7 @@
- /dts-v1/;
+ &fec2 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&pinctrl_enet2>, <&pinctrl_enet2_gpio>, <&pinctrl_enet2_mdio>;
+@@ -30,23 +21,21 @@ mdio_enet2: mdio {
+ 		ethphy0: ethernet-phy@1 {
+ 			compatible = "ethernet-phy-ieee802.3-c22";
+ 			reg = <1>;
+-			clocks = <&rmii_ref_clk>;
++			clocks = <&clks IMX6UL_CLK_ENET1_REF_SEL>;
+ 			clock-names = "rmii-ref";
+ 			reset-gpios = <&gpio5 0 GPIO_ACTIVE_LOW>;
+ 			reset-assert-us = <100000>;
+ 			micrel,led-mode = <1>;
+-			micrel,rmii-reference-clock-select-25-mhz;
+ 		};
  
- #include "imx6ull-var-som.dtsi"
--#include "imx6ul-var-som-concerto-common.dtsi"
-+#include "imx6ull-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-wifi.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-enet1.dtsi"
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-index 9c9d16eb1a11..fef072fbec94 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-som-concerto.dts
-@@ -9,7 +9,7 @@
- /dts-v1/;
- 
- #include "imx6ull-var-som.dtsi"
--#include "imx6ul-var-som-concerto-common.dtsi"
-+#include "imx6ull-var-som-concerto-board.dtsi"
- #include "imx6ul-var-som-sd.dtsi"
- #include "imx6ul-var-som-enet2.dtsi"
- #include "imx6ul-var-som-audio.dtsi"
+ 		ethphy1: ethernet-phy@3 {
+ 			compatible = "ethernet-phy-ieee802.3-c22";
+ 			reg = <3>;
+-			clocks = <&rmii_ref_clk>;
++			clocks = <&clks IMX6UL_CLK_ENET2_REF_SEL>;
+ 			clock-names = "rmii-ref";
+ 			reset-gpios = <&gpio5 5 GPIO_ACTIVE_LOW>;
+ 			reset-assert-us = <100000>;
+ 			micrel,led-mode = <0>;
+-			micrel,rmii-reference-clock-select-25-mhz;
+ 		};
+ 	};
+ };
 -- 
 2.47.3
 
