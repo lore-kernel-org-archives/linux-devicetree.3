@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498163;
-	b=Cz8rA4AehCLo9GSyjuxt2KqyRhG7gCzxjDUw69IjG28xrTEZflO8asDGO3kgUkmo7/po
-	 9Aebto4LFC95WMKOHgvryLck2y/rf0PIwqf2WXo/dQ1pf6H8groLDoo7PeZRdoCcWK3DD
-	 TDafGUvXDnmaUy3bMkHdBneXTn9bd1lJwFBxuGSGe921hTIYkl0r+a6mb9ZP5+Bm8PSyP
-	 CMh8xtzOVMOWmGMGCXjcJ0LR29XGNxayQJU1Pg9+YeNRuhx6pziUfWm9zl0wa9LMLfCfE
-	 UsxuX3vRMpqPrg281qlKZ1x7pzO5295om407AfC3p5VpSkyC2LMjW9MS9FuuFHP6mtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498163;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
-	b=TtSXmYoWnCYcyGgQPKH4FVLnRTTL7u3PrY5sBror6lCR9a5rZfsY8XSRU8LnvY85vPCV
-	 rBxoRe91zoI3Fbp77clMDzPO071Eg9ojQP4kLWp3nqhmDcJ6goujMGIzaWvG8JzoqCv0l
-	 FOYHvflSkmx4Z5+rkcJDe0JXEuvuj9aWyhbRz30CTOLCwe7tGwZIy1iTWHE0cr73z82sp
-	 mjyG1AoAQyahp2rMxizVDnyi3PobM8kZ9dl0xKU1kKB//7yOGu1/bmBUWi6k2xqFxD0IL
-	 fbPEu5C7R1wR6r3n0AkCyll4OeSfWtZBUS0bIilZ31OWsaNHBuCpTXVuJ4jGfmCRxMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jU6I+955;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mc+pghuK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498251;
+	b=EvPHDuyEfOdvOZjNSFOe3go5Bsl70ws5c0RARR1oMP3LWtJN9pPOUFjHmNm6Xt8QAEgb
+	 UxkEbzN1Hm7DZNSydj22ZiaobUisUY6motZho1XGjhkXB2WiCWvKMrsjsy59h7Gn/iZHn
+	 +GPPkrefTGNWtqZhVZA+dP0UERoNn61E1KyzJOrkdwPb3CKL5tRSdXjeEMQUzOdFMz3e0
+	 swiCjW+F/M83/CV27hJ24oQYuFaZYfMCM+Yw6LU74O+wlHhXdCDR2HXARUOCk9ahU17Og
+	 52EfsPCiK3sbFvLW3JxH1nLN4kFXhFM4lyUrRB3bHsAk8J+mpZbevUNcRirJRTMQVaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498251;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BUvdvLLS25UCRnxpqQ6OO7CfWp1WstbIwG2opDydnjw=;
+	b=ieoBO/fc0A8eaJ7yYz7hVvfRt/zEUL/SkXBMHwVq18RNvLTzaV9bWV7JtInUmTAVvM8z
+	 8EDv2iX4p+8r7Wi7zyX/VTD5q2YYr3M4ZCvP9TOgahSVPpsrSioSIb7q7e7rRME6eHPQ5
+	 oRBvm4LgtxcgZAQI3WQA0np2x7KZ8rUJs89PtTQ1MSND9hokGhWRPIjJE9EAOf+V3Yi3l
+	 v5WNPaLFArZ40/8NPu1m3pOCEIUp0LOECBU9KXR6FW6a9GXiPN2OJ8hzRvR3b9DFNVs7m
+	 TAWJ8CoyVWM+yC4uSxRzX0ooQcJrpj060D3TyJwoZa51mHyql3BIt5Oe04Sm3zyuaLw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MzCiYMDH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.46
+Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 164D7606A33B
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:02:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 164D7606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D5D4606A682
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D5D4606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jU6I+955;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Mc+pghuK
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c4Yq806689
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:02:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=; b=jU6I+955oBqhHTXn
-	A3vMHhRJJJetqXCCWvMNVu96N1IkaHQYVPNLh/td+mvyeB8yCF5Z+NOVx2HIhvlv
-	vV1MOkX9zBYHfGumdv8PbM+jItWqsnhQb3nonvQo8qptYFPfVXSwDl2XRleCIZvK
-	rKXZhE2Yk7DKvSF1NI+elVZxlF6ygxr8+BpZyuysREPKwfAW+l7O02oA+Uusu09B
-	xaM2CkddcRWpamD/Q1wXuafY5kyMYETB7XymVylx1fdsTLOfNtU+NXl90JFUqczU
-	7r9QiZ7tG/d4lYusfJu8fEOAmlXoOfICpifPwCmSPys/4zus/5aVDszcs+zcOyjg
-	3j6mJQ==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cv6j1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:02:41 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so356801b3a.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:02:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MzCiYMDH
+Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-99e156fe905so686087241.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:04:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797498249; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LHIqL8idAGdaBVfz3IEtWljOMYbttIsFOrnSjT9kN8byG2yIxwOlIVFft3aPiNCsHM
+         BcKcjUjRZssU4rcwXdC+VRlI3dEIZdw0YC9KRgbbo4GasHA/ODpp4c76ywcavqSI/1GL
+         c75lEctD+h8lmhkH56LK8fUbmJ1WN6zcuTY4QZ2Twh7SW5X0wwkdXyI/AxgE2rnTdGJ2
+         voT37lkP1iBnPftMUWQDxY64uDL15bDAAT+xKiZ8VWQrpNsm7Uqs5YXfZk9h2QO7If51
+         och/ngSqTp4phEfMqJvE2IUbWNFLjOP8qIiUWzBTQDB7cK+E49pYfYKt/Xr0suCV3nQB
+         qj6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BUvdvLLS25UCRnxpqQ6OO7CfWp1WstbIwG2opDydnjw=;
+        fh=83oiYUqPmPkswPRJKgEtMJA2PF6m/SaEn5yPmorls9E=;
+        b=eTpdf4GAo9MD8IDYxKqA88sPgf0hIAMfFRdEsXDbCtMkpjNQzFbH1iNza4S5/X43f5
+         PDOW+RhkbaeDEzoF+fZIPeQZJxkIQqwjcXaNvXWPgVl9YH3kaNTi/PTEjJ6VavZCGVrz
+         QDIBCqzwSR4E6UOcZpti9oP9On+mAwXvV/5E13Uc9NnkWBawqHxEPaxqgcAWnbNarRXN
+         V1FXjQxK0fBF2uNLxGXI9p/ut714Q5xJ723AZmjEKXupwbyJdw9Gq1qopq3eCWp2/Cfi
+         BghwarjZEk2bHXCE6PuqiA8ITdoeWVzTkizrTuYFw+QPLsGB+KLEafICMWcWpyawdvBg
+         TR/A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797498161; x=1798102961; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
-        b=Mc+pghuKjYUV4MtD6x1qBxgA/G339oORVyLkdac1/XV3k6NGu9NiuKyPPfiiA3kDjj
-         Qagd8PN5u4wtSXO1+R7zoukypD5uhoSNZZpHGiWkYsszsVFIKu9Ya1Y8gK0lXCIiw8Ry
-         O5fqCHpf7QwqsdA3fhCYKA9M3mc9IBIEVYCMtlZ9UQm6osPgYI1croXv0k5y5v60pGm5
-         wwH0oGuv9rXkpYZy5S593hhz3ig21SRvNDBafs9Xdo1jUJMtchCSldwQNBd0MemjHlkh
-         +zcz3ps9U3X8vnwOr/tjuqBb4HL352rjOEwRIIZxwE4qyoP3Uury0xkb1jEg1ebJNbe6
-         nAgw==
+        d=gmail.com; s=20260707; t=1797498249; x=1798103049; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BUvdvLLS25UCRnxpqQ6OO7CfWp1WstbIwG2opDydnjw=;
+        b=MzCiYMDHHAu98czSWGgnHkvsiDNL94fgQTOUNI/qI1U/qHjCu9OeOShJxjkFG8m5f0
+         nhwb55JQVIEiy6v8C0y14ceZMzbS9Xn6WjgM1QCUZMajo60/tqRo0ZynndEh4hVxuwSx
+         vwMMNL8n4MXFFlTg1qIXwY9hNjzn+ykekrVnODUskB8R2nVCu4woD4ESWJzgK9P2V4Y5
+         m1pAP3/DiDzpVjpKxlm2rq+/piPLSwKgGY+BAkfWC0iZOmCjOWsDxQvK45LSkyaH1Xqk
+         iQ/KJw1VCAgZFfn1xKCuIwHeC4RbWn9FlIhTaoRzg9qU0WZPye4/Ylx/VWoz17qKUhlH
+         g6Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498161; x=1798102961;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
-        b=oz9oxJ4TNrXw6Dytwh21z2NQX60SM3risTtkCdz8ZUbU0vDxorqqU1H7UoNRh11HAZ
-         L9vBUBPywnGQr1PdrNT0NOZ/kMJUWlIAYTM9ZKfBtdcDIQ18EowhIlEBd34x+HFx81cI
-         kdaxh0o70GnB4eQJEJcRfCEECKV1L7RUjjYVXEELbg2/nx/25+Kg7owMwsNpPpI7Sbxb
-         bIvdaZP3UG38pyZ/GRjwTq08BrV82F4B96NA1w8DtIhbH91rzcrVxkRWkw05Hb9tHd4V
-         z0QAVFChGj3z+EB+FHtmVHiQgnM9pkNunNe3RBoU0T3GHfMrfKQNP2a6+6MmSqTzM4xA
-         mBIA==
-X-Gm-Message-State: AB4q+uG887NXf6VCqEo/ApEXZCz6syu35OcXEB/2THAQmDblzopGxaPb
-	p92BRnpEXkrybtzPTflqeWIl1tphx0pzV0jSCvSUwZPUmTVoO7k0pUzMzgkl/bmYFcvRm81590W
-	DmMomQ193DMxfGVEFIls3zTauK9k9DXzT19VcjVPq2x7g0AIy48uYgjsF6RLz5a+RuVKOgh2c
-X-Gm-Gg: AZFdTZfwQn4aQ8oX8c1C1K3IYSijM+dYZSurMWtCkmWofVwmTwn3pLLrHv7rFeSfYv8
-	aKGN1h9J7sVPnvW2xVjT4cTdKgG5YISBg0lMbdhg4lANwi+zQdizTK+GBEys1BV1jvbbkR8toag
-	zJxdtXLGcROqO7z2z7gYSAIEdbzLAFcEBmLe1pjGlN8EKfANXfCWgQ99gcwg6ItDVMIUk3bKKTd
-	Y/lpkMY7wblkl2SrgL9UcuvRgG0ygF8uR/LMnrHop0yiGGthtEut7kf0JRq0myoQOdHzrSaNDbW
-	BBe1lXeip+eoH4MF8DwcM1fb6ypPn3jbZsbvzA1cxGA0ORzy4BX4yaHeROI49UNtaCR8AI3HlDC
-	wjCFudn75bHEEQyU+dn3PiUYF9pmv7RVRr4HHKJ0fn0neams3KUH23NNcIhLEFMLOgfeZBhWX4p
-	w1laiH1h6LJJ5Lllc3qhDb54dO2aCT2i5eiZORmU1/kZpGUeFuRFbg7CEzPowzlW8h8SalPhtpx
-	cGJrBWDQGFB9w==
-X-Received: by 2002:a05:6a00:2e03:b0:8df:b7c9:8405 with SMTP id d2e1a72fcca58-8f210609597mr1152179b3a.26.1797498160435;
-        Thu, 17 Dec 2026 01:02:40 -0800 (PST)
-X-Received: by 2002:a05:6a00:2e03:b0:8df:b7c9:8405 with SMTP id d2e1a72fcca58-8f210609597mr1152141b3a.26.1797498159958;
-        Thu, 17 Dec 2026 01:02:39 -0800 (PST)
-Received: from [10.149.81.110] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c0b2sm7380139b3a.4.2026.12.17.01.02.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:02:39 -0800 (PST)
-Message-ID: <99dbd251-e7e6-4fc2-8f46-527bb2a5f1f3@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 14:32:36 +0530
+        d=1e100.net; s=20260707; t=1797498249; x=1798103049;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BUvdvLLS25UCRnxpqQ6OO7CfWp1WstbIwG2opDydnjw=;
+        b=oZICok1EJoi18Vm3qidF4ypqCG4FpIkmBrxF8i8QvzK5xXWsBn3CH9LHVO3UgucICW
+         2QI90dRzJzFvUEi/EFs7ynLFulbEZ5ataMDLxdZpLxmOTDbFTUXCJzN2Si/cdfHyMg0H
+         PT7/O4crFh6cMKOl2K5d5qRsQDENbWS+bYY8EUjuOYu81NHz7bbUAzC/9dzgpIyBt9xs
+         9ClD/TX1OHgXjWU8lRFosw776Rw17yVWW9HITTtUzcnHkUxHtkVEzYeXMUngMbwwArgw
+         s69qJk8oMnKy7N8D248vVACcfPA1Q4f20WwQrA21UrlIN5WZ8wbZYuN/4gEXjX7GDj43
+         SzUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFROrXsadBMRa1PcqAzU7JkVzTRd57G4ooRTVXl0M7rBOTLCFKIoCb5mQ8AJy/PH2glR+inoo/7C0pP@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS6dg4oenO9Oc71sFcUMI1Ltaljg0PWB85VBO+ZBRTSBer0nXj
+	r3FiAwmUdo+ZRavzuZZl4DUD62eQvFD6Cx+mnkNBmAuKefmL48Y/UaRu+i9owa2kgdgLfEhBEvk
+	tVBGYeQ5hKNN4l3FpBofEnksioJ/YXdE=
+X-Gm-Gg: AZFdTZcdTFMi66KjJi1B6TYC+GrbSxs3sX7qNUi8LOOODQRF6LgDlzPcmGN8Nk7ib2K
+	MNtkdVWI00V6SXsjKuOOjch9KMFBveO4pgDOYqjZX2w/KmrzigiL+Xw2lLQf8RZIVZ5n83NrjNn
+	S2bis8AmweqnNoZ+Iim1/OxljC2AA44NSPvFkmli6UWKYHwmd0hizLHlAyEFyJ7+ZUTyjMMm+qy
+	IBybIs70+eW7FqsamBxrFspEiWT2z0rpu18vDC1nBJwdoBdz/FpoGlz0W2ldChS71caubb9g3kR
+	jdjAfUxTBVCSA3pp6o6VfPQndadiabk4EhAoegLCWGjj6x0OUt1GDky/rSDDBFnB4etBUCnhd7e
+	MHxzpeK9fB6ydx2a2J93k0h4CW/7P5p6OlPjpVVvQVgugNIA2onN/ECi+7p8elMZGAyq2tfIsb1
+	FkI+IAibHU6huQlGtmRY9fMpBN66gu30J2NyV51rSF5/UegMjWBg+Ah3nl8uGjGOsCrVWN6Ib4I
+	WYmixZqB2d6b0h3t5Wl856zOpUruQQnlLqFB41DXtAJT4uRIKHt
+X-Received: by 2002:a05:6102:3747:b0:7ba:b5ea:c4b8 with SMTP id
+ ada2fe7eead31-7dd6bed8a48mr194683137.1.1797498249219; Thu, 17 Dec 2026
+ 01:04:09 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,144 +106,116 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: glymur: Add EUD node and route
- USB connector through it
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215-glymur-eud-support-v2-0-74c7dcad717c@oss.qualcomm.com>
- <20261215-glymur-eud-support-v2-2-74c7dcad717c@oss.qualcomm.com>
- <sashiko-outbox-272366@kernel.org>
-Content-Language: en-US
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-272366@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b23a531 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vDOcSIIOjpO8EeLAapoA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfX5R5L+BVRKofz
- k2fXXWVMAVbJe6X9e3bm/cv0ydcCTPee6T1L7QrHQYoCGcpzRe06kHc8QwBXz9dmBR14fq0lPX5
- 3QvKMmlZ1CMgMEyOaIcH8En1ijTvgi8=
-X-Proofpoint-ORIG-GUID: NHMMlYScXnjZ2MIhOU_s8MCfUTpvOO_A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfX0kAgdlLTB9l1
- 72zsxBQDcKaZdrvfZ67BdzxR/FrKL5+CUlmxIdam9ifHscOBiQYn68bAgb38qmtXoFzbcOWIK6L
- 9NRr9FORlUmFpHlk3gSsIBV9gcFXak+WGJ9/XPWRWpszOO6UnX39lH12uhzL/hDi44Qg0nxdDas
- 4rhNKcQimWixvlxDGlwxOdaUWk26jiYBfAGRQg1nd0/mS1QHh9KgKP41JIO3aGRd4Y0V/aCwxJ5
- a9rG4GNz2uQNsS0lBZe+VWqAPRam79ydyckG8l8m4duGo4+X2TM+EdBt59bglKjVe8LlMvyD7Gg
- 4n+LywEigLXGA35dvfqKhFHwsAT6OYfIVJDFE2Gt5EAQjGXHDS03Nr8eTLkwfdonlE3j+1Eae13
- mniNn0/Kp1FR0nhS3BQzlZ4Q+3FP61R1mtdPN2JiiGG4Td6ayHdbOyI+mhLnu35YgbzefEjHeF9
- eiGuKlVPIIV8AoL721A==
-X-Proofpoint-GUID: NHMMlYScXnjZ2MIhOU_s8MCfUTpvOO_A
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170035
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com> <20261217084023.1714215-4-angelo.compagnucci@gmail.com>
+In-Reply-To: <20261217084023.1714215-4-angelo.compagnucci@gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Thu, 17 Dec 2026 02:03:58 -0700
+X-Gm-Features: Aa3M54q_tB1UXvTN-tb4cMDQM2OvQG8qEL_VAF00MnD6NYJxOx3YPnvT7mgE5no
+Message-ID: <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Dec 17, 2026 at 1:43=E2=80=AFAM Angelo Compagnucci
+<angelo.compagnucci@gmail.com> wrote:
+>
+> The UARTs of the D1, D1s, T113 and R528 do not implement the CPR
+> register, so the FIFO size and the features can't be read from the
+> hardware. Add the "allwinner,sun20i-d1-uart" compatible to the six
+> UARTs, so 8250_dw can use fixed values. Keep "snps,dw-apb-uart" as the
+> fallback.
 
+This seems like it might overlap with what this series of mine does?:
+https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-5236b2=
+15cfdb@gmail.com/T/
 
-On 12/16/2026 12:52 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] arm64: dts: qcom: routing connector@0 via EUD breaks UCSI
->    without qcom_eud
+>
+> The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
+>
+> With 8250_dw, these UARTs become 16550A ports with a 64 byte FIFO,
+> auto flow control and DMA.
+>
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>  arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
+>
+> diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/ris=
+cv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> index 13b1e57166040..ab023fd1b26f8 100644
+> --- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> +++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+> @@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
+>                 };
+>
+>                 uart0: serial@2500000 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2500000 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
+> @@ -334,7 +334,7 @@ uart0: serial@2500000 {
+>                 };
+>
+>                 uart1: serial@2500400 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2500400 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
+> @@ -347,7 +347,7 @@ uart1: serial@2500400 {
+>                 };
+>
+>                 uart2: serial@2500800 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2500800 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
+> @@ -360,7 +360,7 @@ uart2: serial@2500800 {
+>                 };
+>
+>                 uart3: serial@2500c00 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2500c00 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
+> @@ -373,7 +373,7 @@ uart3: serial@2500c00 {
+>                 };
+>
+>                 uart4: serial@2501000 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2501000 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
+> @@ -386,7 +386,7 @@ uart4: serial@2501000 {
+>                 };
+>
+>                 uart5: serial@2501400 {
+> -                       compatible =3D "snps,dw-apb-uart";
+> +                       compatible =3D "allwinner,sun20i-d1-uart", "snps,=
+dw-apb-uart";
+>                         reg =3D <0x2501400 0x400>;
+>                         reg-io-width =3D <4>;
+>                         reg-shift =3D <2>;
 > --
-> 
-> commit 4b21518dffbc4018c80ce403793cb580a3df0bd6
-> Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> 
-> arm64: dts: qcom: glymur: Add EUD node and route USB connector through it
-> 
-> This commit adds the Embedded USB Debugger (EUD) node to glymur.dtsi,
-> enables it across the Glymur and Mahua board devicetrees, and re-routes
-> each board's primary USB Type-C connector high-speed endpoint through EUD
-> instead of directly to usb_0_dwc3_hs.
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> index 2e347c7e8f432..357457ac20645 100644
->> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> @@ -2550,6 +2550,43 @@ mdss_dp3_phy: phy@faac00 {
->>   			status = "disabled";
->>   		};
->>   
->> +		eud: eud@fd0000 {
->> +			compatible = "qcom,glymur-eud", "qcom,eud";
->> +			reg = <0x0 0x00fd0000 0x0 0x2000>,
->> +			      <0x0 0x00fd2000 0x0 0x1000>;
->> +			interrupts-extended = <&pdc 15 IRQ_TYPE_LEVEL_HIGH>;
->> +
->> +			#address-cells = <1>;
->> +			#size-cells = <0>;
->> +
->> +			status = "disabled";
->> +
->> +			eud-path@0 {
->> +				reg = <0>;
->> +				usb-role-switch;
->> +
->> +				ports {
->> +					#address-cells = <1>;
->> +					#size-cells = <0>;
->> +
->> +					port@0 {
->> +						reg = <0>;
->> +
->> +						eud_usb: endpoint {
->> +							remote-endpoint = <&usb_0_dwc3_hs>;
->> +						};
->> +					};
->> +
->> +					port@1 {
->> +						reg = <1>;
->> +
->> +						eud_con: endpoint {
->> +						};
->> +					};
->> +				};
->> +			};
->> +		};
-> 
-> [Severity: High]
-> Does routing connector@0 through eud-path@0 regress all USB Type-C
-> connectors on these boards when qcom_eud is disabled or not loaded in time?
-> 
-> Previously, pmic_glink_hs_in pointed directly to usb_0_dwc3_hs, which is
-> backed by built-in CONFIG_USB_DWC3=y.  With usb-role-switch on eud-path@0,
-> ucsi_register_port() -> fwnode_usb_role_switch_get() resolves to eud-path@0
-> and returns -EPROBE_DEFER until qcom_eud binds.
-> 
-> CONFIG_USB_QCOM_EUD is an optional tristate debugger driver (=m in arm64
-> defconfig) not selected or implied by UCSI_PMIC_GLINK or USB_DWC3_QCOM.
-> Because pmic-glink and eud mutually reference each other via
-> remote-endpoint, __fw_devlink_relax_cycles() relaxes the fw_devlink order.
-> 
-> On -EPROBE_DEFER from connector@0, ucsi_init() aborts registration for all
-> connectors on the board, including unrelated connector@1 and connector@2.
-> After 10 seconds (UCSI_ROLE_SWITCH_WAIT_COUNT retries in ucsi_init_work()),
-> UCSI permanently gives up and leaves every Type-C port non-functional.
-> 
-> This also breaks booting the updated DTB on kernels predating b18b71f3f5f8
-> ("usb: misc: qcom_eud: add per-path role switch support").  Would it be
-> better to keep EUD disabled on boards by default, or avoid making UCSI
-> depend on an optional debugger module?
-> 
-
-Thanks. The EUD node is already disabled by default in glymur.dtsi and
-only enabled on boards that route their connector through it. The
-dependency of UCSI on qcom_eud is intentional and the same as on Kodiak
-(CONFIG_USB_QCOM_EUD=m in the arm64 defconfig, noted in the commit
-message), so I would like to keep it as is.
-
-Thanks,
-Gopikrishna
+> 2.53.0
+>
+>
