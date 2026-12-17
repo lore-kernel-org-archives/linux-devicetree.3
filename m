@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535104;
-	b=aaZ0Vpfwc7NiaDhn4R/FmRFhYzBVJYZ5X+tMvp1XG6nwl7Bk4cs4jlU4Jdiuyi+8tER1
-	 5WEoCO0qrY6cVpyGlsH9TR7PJ1jSYfaFgb0v/ltiQYyx6nvSpNlydVCnw/4nTAaIuVEMf
-	 luSBXZ3UFXe5jTSfB2XMm5oaJ5u6scZkqR7VzdBhVTr2qaYD0ReEm+94vLyK/a9OAYFLi
-	 rEHPikgo3yX25Bm65dkVR6srU1Xy9E6K8XvkaVdFKx2N/WO7iPBclChB35AI+lPRiT/vd
-	 HWEcFYaN5+C7ptRU9J7uY4jwCTs98LKWeStEMONXAJK2Dzp1dw7/X0FQGLXXtyYzUcg==
+	t=1797535238;
+	b=x/BIVXNiTT9+ZBKQzd/Ui9oQKKQDQWmUJ4C+UX+vZciqEA4bxs/If1KM/CAQPiTAHTE2
+	 Cik/kKRvfd5Vgk+SSi9uFadkb3kXfJBsOXTDeFIs7XGrNkA96qvyJaBOqLOrw3j9svjpM
+	 Zt8G8bpmqRY+nEBgGXFb9yAOJEEWwECZ1+qXAgwksJCVIitQ+VrS6r3N3K1hZ5fJZg+dN
+	 GnYuSkSPWpqImHg9o+7n3SMbZYRP8VtxLFLovB5HqdbCHmg/I5u7MMSdDGfRQUqXUyXtV
+	 BruiEACMch0m9nETWTFBf7hfR2x7od8z6Yh92gHHTlVpUip0PFBX6vbVlh6BWioZE/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535238;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lzW3/5nwU1W81j5ejAdtgC5NKADiZ6mk7aw3T9wAr8k=;
-	b=aj16hhyChs/BprXe2f3/3T61VNhtnKMl3Bs9lclakEXuSD+ZliYpiilAy3WImlTjVemL
-	 INayvi8TxXdt/sv+Rm+bIp7qP8+K9vDXNZfZrpmUhoYU9GsS9wxyAB1fGBf0bzr28Z8Dy
-	 9qAIQfl+mD6cwt7irk4upInI94EtguT0fpc+ARGznkVJqbCCmh2aH0wNSMul2YbfQ2IsO
-	 //pm3F7o6d78orDhLaKPNYuTnKVc/dOdq1rJYQ3fNJzbXAVgyuWapVeqUBV9xci5jujoY
-	 j3wz/mQbIaBADp3RAcQnKPP3UmHPI3XWnQsMsN9Aby1RqkrN65Jkkzu2UXJWzKTuHYQ==
+	bh=4lxv4f8ALv1h6I6ZFTy+4nuUjVdVREG3F9gXE4n1qKU=;
+	b=tWcwKdpn++WCjJXXruDh9xD8N56DRon2E3tQwFI9IygmODlOkaLr7yqXfVhzqvKPWKQC
+	 Rf25xOkciXA2Dih+iGSiW+CDqISFYVjMrQkX6uewm9w2QJS7H3f3dVpl9ri910AV1Ztl6
+	 IVgptQRQMNJTI9skVg5AR9diZudhOTo+xcamUe3AgqopZ9nqjLmZbn22Fxo1rlYjtX4NS
+	 7n3ljcCSPOcvBmgdK7w8NORbRxGxzpPe9WdlnEWudj/GAWhWNlM1cNcsGZh7VftkpGCZ6
+	 LAiNh7KtIbXHa0Cc0bJ+0XPS31orpwCcmeGFRlTQEQ/1yUH3fCm5n+G0kWSPQpMMoow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFr51rJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M/uT0hgC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF81606A687
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC8B606A33B
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFr51rJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A9E1F000D9;
-	Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M/uT0hgC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DDE1F000D9;
+	Thu, 17 Dec 2026 19:20:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535103;
-	bh=lzW3/5nwU1W81j5ejAdtgC5NKADiZ6mk7aw3T9wAr8k=;
+	s=k20260515; t=1797535238;
+	bh=4lxv4f8ALv1h6I6ZFTy+4nuUjVdVREG3F9gXE4n1qKU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kiFr51rJWJcGQIG4FlHyM4ySmx2jdajsZpK9Pzshx2dMychU7hx0tcEJVzAsSgGoh
-	 07s045xt/17N+X2nHpzAPa6b5Tca4Q0G/wGU2K7sGMLq1OdKweQKKo94qqrRQqCZP5
-	 FG95amqWnSLhVo5YhuRhhhVjMOEXNv/X/zXNUg0W+AjBs5L/defuUMkP94ulX86RO5
-	 xLM2LjOvPL2MfpyojMC2J1VehATB3hPkzNSrG9YInnkjm9OT+wCr+l+OcM9AHf4ueg
-	 LLheeuqiVYYkXGJcZXB8rj2q2o4/yLt8Xj6wHkHJcdxOr4SN8i1DS3LlarHoyF4fw0
-	 j6We9Y4LO6/Pg==
-Message-ID: <sashiko-outbox-276032@kernel.org>
+	b=M/uT0hgCLVl7Jqg8q7BqCW2Q6qygy/5tEEp+EzzYPAaxdEwec35PPX2aip3BHiWHV
+	 zqdzQ3vh3hxIYJq/HG0lBX78UJPhvBWtWmKBS7UIdLTIDFbq9vg7Drh4cp94BuSfUQ
+	 32V1EnBw91Osm0RkruXurQMLaJ7dwed0EjsqZAPdMxYuUFNhqcBHKxNDSZwuCyzeGD
+	 Ce0wvgiRRIz2H+x1+5cdyDO5uBk468ktfGmdVJveW9iUN09R4RDhiLTdXq+TdpFhQu
+	 kJEV0L7eJAuFcoQHS+TMbxi7giHThvRQoAG/Ip/WhRHR/Zy1NelfBdKSs4h8fECBAp
+	 ZjwqTf0Jl6Ieg==
+Message-ID: <sashiko-outbox-276039@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 11/36] media: qcom: av1e: Boot the VPU
+Subject: Re: [PATCH 13/36] media: qcom: av1e: Send the HFI system init
+ packets
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-12-dipayaan.roy@oss.qualcomm.com>
+In-Reply-To: <20261217184700.2460913-14-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-12-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-14-dipayaan.roy@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,287 +61,178 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:18:23 +0000
+Date: Thu, 17 Dec 2026 19:20:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] media: qcom: av1e: premature PAS metadata release before
-  firmware auth
-- [Medium] media: qcom: av1e: lockless core->state read race and missing
-  ordering
-- [Medium] media: qcom: av1e: inverted IRQ teardown and clear order in
-  av1e_vpu_deinit_vpu()
-- [Medium] media: qcom: av1e: missing IRQ_CMD strobe in
-  av1e_vpu_init_top_regs()
-- [Medium] media: qcom: av1e: missing RSTACK deassertion poll in
-  av1e_vpu_soft_reset()
-- [Low] media: qcom: av1e: 0xf masks truncate RET_PRODUCT_NAME and
-  RET_PRODUCT_VERSION
+- [Medium] media: av1e: lockless core->state fast path race in
+  av1e_core_init()
+- [Low] media: av1e: missing barrier on qheader_tx_req in
+  av1e_hfi_queue_try_write()
+- [Low] media: av1e: missing READ_ONCE on write_idx in
+  av1e_hfi_queue_try_write()
 --
 
-commit 6f6f9e8432a475e5cc0dbd9ea012a0fa8c6e9b8f
+commit f1c83e08437d306e43571f62b8492e170883ffed
 Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-media: qcom: av1e: Boot the VPU
+media: qcom: av1e: Send the HFI system init packets
 
-This patch adds the INIT_VPU and GET_VPU_INFO boot commands to the
-Qualcomm AV1E driver after firmware loading, along with interrupt
-mask/clear helpers and an AON NOC soft reset on teardown.
+This commit adds the HFI packet builder and command queue write path, and
+queues the system init commands right after VPU boot.
 
 > diff --git a/drivers/media/platform/qcom/av1e/av1e_core.c b/drivers/media=
 /platform/qcom/av1e/av1e_core.c
-> index 6372114289466..39b8b2c3d216b 100644
+> index 44c29ab439103..27173bc6d133d 100644
 > --- a/drivers/media/platform/qcom/av1e/av1e_core.c
 > +++ b/drivers/media/platform/qcom/av1e/av1e_core.c
-> @@ -17,17 +17,53 @@
->  #include "av1e_hfi_queue.h"
->  #include "av1e_vpu_common.h"
-> =20
-> +/* Load the firmware and boot the VPU: INIT_VPU, then GET_VPU_INFO */
->  static int av1e_core_vpu_init(struct av1e_core *core, const struct firmw=
-are *fw)
+
+[ ... ]
+
+> @@ -77,9 +78,24 @@ static void av1e_core_vpu_deinit(struct av1e_core *cor=
+e)
+>   */
+>  static int av1e_core_hwl_start(struct av1e_core *core, const struct firm=
+ware *fw)
 >  {
 > +	int ret;
 > +
->  	av1e_vpu_init_top_regs(core);
+>  	av1e_hfi_queues_init(core);
 > =20
-> -	return av1e_fw_load(core, fw);
-> +	av1e_vpu_init_cmd_io_space(core);
-> +
-> +	ret =3D av1e_fw_load(core, fw);
+> -	return av1e_core_vpu_init(core, fw);
+> +	ret =3D av1e_core_vpu_init(core, fw);
 > +	if (ret)
 > +		return ret;
-
-[Severity: High]
-Does av1e_fw_load() release the PAS metadata buffer before TrustZone
-authenticates the firmware?
-
-In commit "media: qcom: av1e: Load the firmware", av1e_load_fw_to_memory()
-frees the metadata right after loading the segments:
-
-drivers/media/platform/qcom/av1e/av1e_firmware.c:av1e_load_fw_to_memory() {
-	...
-	ret =3D qcom_mdt_pas_load(ctx, firmware, av1e_fw_name(core), NULL);
-	qcom_pas_metadata_release(ctx);
-	/* TZ may have taken the image before the load failed */
-	if (ret)
-		qcom_pas_shutdown(ctx->pas_id);
-	...
-}
-
-As established in 3a99f121fe0b ("firmware: qcom: scm: Introduce
-pas_metadata context"), TrustZone on post-SM8450 SoCs requires the
-metadata buffer to stay mapped from init_image() until auth_and_reset()
-completes.  Freeing it before av1e_fw_load() calls
-qcom_pas_prepare_and_auth_reset() (or before qcom_pas_shutdown() on error)
-lets the tzmem or coherent DMA buffer be reused while TrustZone still
-references it, risking a TrustZone use-after-free or authentication
-failure on cold boot.
-
-Moving qcom_pas_metadata_release() to after
-qcom_pas_prepare_and_auth_reset() (and after qcom_pas_shutdown() on error)
-would match qcom_pas_start().
-
-[ ... ]
-
->  static void av1e_core_vpu_deinit(struct av1e_core *core)
->  {
->  	int ret;
-> =20
-> +	ret =3D av1e_vpu_deinit_vpu(core);
+> +
+> +	ret =3D av1e_hfi_send_sys_init(core);
 > +	if (ret)
-> +		dev_err(core->dev, "VPU deinit failed %d\n", ret);
+> +		goto err_vpu_deinit;
 > +
->  	ret =3D av1e_fw_unload(core);
->  	if (ret)
->  		dev_err(core->dev, "PIL unload failed %d\n", ret);
-
-[Severity: Medium]
-Can a concurrent open() race with av1e_core_deinit() or observe partially
-initialized core state through the lockless fast path in av1e_core_init()?
-
-In commit "media: qcom: av1e: Power the core on at first open",
-av1e_core_init() returns early on READ_ONCE(core->state) =3D=3D AV1E_CORE_I=
-NIT
-without holding core->lock, while av1e_core_deinit() leaves core->state at
-AV1E_CORE_INIT across VPU teardown:
-
-CPU0                              CPU1
-av1e_core_deinit()
-  mutex_lock(&core->lock)
-  core->removed =3D true
-  av1e_core_vpu_deinit()
-                                  av1e_open()
-                                    av1e_core_init()
-                                      READ_ONCE(core->state) =3D=3D INIT
-                                      return 0  <-- bypasses removed
-  av1e_core_power_off()
-  av1e_hfi_queues_deallocate()
-  core->state =3D AV1E_CORE_DEINIT
-
-In addition, core->state is written plainly without smp_store_release() in
-av1e_core_init() and read without smp_load_acquire(), creating a data race
-and allowing a concurrent arm64 opener to observe stale core->hfi or
-core->vpu_info fields.  Later commits "media: qcom: av1e: Recover from
-firmware exceptions" and "media: qcom: av1e: Add runtime PM and system
-sleep" switch the writes to WRITE_ONCE()/cmpxchg() and check
-READ_ONCE(core->removed), but the missing acquire/release pairing remains.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c b/drivers=
-/media/platform/qcom/av1e/av1e_vpu_common.c
-> index 05bba0311e89b..70ecfc4c6fadc 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
-> +++ b/drivers/media/platform/qcom/av1e/av1e_vpu_common.c
-
-[ ... ]
-
-> +static void av1e_vpu_int_clear(struct av1e_core *core)
-> +{
-> +	u32 val;
+> +	return 0;
 > +
-> +	writel(AV1E_TOP_AV1E_IRQ_CLR_WAVE6VPU_CLR_BMSK, av1e_reg(core, AV1E_TOP=
-_AV1E_IRQ_CLR));
-> +	writel(AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK, av1e_reg(core, AV1E_TOP_AV1E_IRQ=
-_CMD));
-> +	writel(0, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
-> +
-> +	val =3D readl(av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
-> +	val |=3D AV1E_CONTROL_REG_VPU_VINT_REASON_CLR_CMD_DONE_BMSK;
-> +	writel(val, av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_REASON_CLR));
-> +
-> +	writel(AV1E_CONTROL_REG_VPU_VINT_CLEAR_VINTCLR_BMSK,
-> +	       av1e_reg(core, AV1E_CONTROL_REG_VPU_VINT_CLEAR));
-> +}
-
-[Severity: Medium]
-Should av1e_vpu_init_top_regs() also strobe AV1E_TOP_AV1E_IRQ_CMD when
-clearing stale TOP interrupts at boot?
-
-av1e_vpu_init_top_regs() writes 0x3ff to AV1E_TOP_AV1E_IRQ_CLR without
-strobing AV1E_TOP_AV1E_IRQ_CMD_CLR_BMSK or clearing AV1E_TOP_AV1E_IRQ_CLR
-back to 0:
-
-drivers/media/platform/qcom/av1e/av1e_vpu_common.c:av1e_vpu_init_top_regs()=
- {
-	...
-	writel(0x3ff, av1e_reg(core, AV1E_TOP_AV1E_IRQ_CLR));
-	writel(0, av1e_reg(core, AV1E_TOP_AV1E_IRQ_MASK));
-	...
-}
-
-Without the IRQ_CMD strobe used in av1e_vpu_int_clear(), latched TOP
-interrupts are not cleared before av1e_vpu_init_vpu() unmasks WAVE6VPU,
-and AV1E_TOP_AV1E_IRQ_CLR stays stuck at 0x3ff until the first
-av1e_vpu_int_clear().
-
-> +
-> +/*
-> + * Soft reset of VPU and V-CPU through the AON NOC reset handshake, befo=
-re the
-> + * block is powered down.
-> + */
-> +static int av1e_vpu_soft_reset(struct av1e_core *core)
-> +{
-> +	u32 ack_sel =3D AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_ACKSEL_BMSK;
-> +	u32 rst_req =3D AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW_AV1E_RSTREQ_BMSK;
-> +	u32 val;
-> +	int ret;
-> +
-> +	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
-> +	writel(rst_req | ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_RE=
-Q_LOW));
-> +
-> +	ret =3D readl_poll_timeout(av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_A=
-CK_LOW), val,
-> +				 val & AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW_AV1E_RSTACK_BMSK,
-> +				 AV1E_REG_READ_SLEEP_US, AV1E_REG_POLL_TIMEOUT_US);
-> +	if (ret)
-> +		dev_err(core->dev, "failed to get reset ack for soft reset\n");
-> +
-> +	writel(ack_sel, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
-> +	writel(0, av1e_reg(core, AV1E_NOC_AV1E_AON_NOC_RESET_REQ_LOW));
+> +err_vpu_deinit:
+> +	av1e_core_vpu_deinit(core);
 > +
 > +	return ret;
-> +}
+>  }
 
 [Severity: Medium]
-Does av1e_vpu_soft_reset() need to poll
-AV1E_NOC_AV1E_AON_NOC_RESET_ACK_LOW for AV1E_RSTACK to clear before
-clearing ACKSEL?
+Can a concurrent av1e_open() observe AV1E_CORE_INIT via the lockless fast p=
+ath
+in av1e_core_init() before the fields initialized here are visible?
 
-Writing ack_sel to deassert RSTREQ and immediately writing 0 skips waiting
-for the AON NOC reset release handshake to finish, unlike the four-phase
-handshake in iris_vpu3_power_off_hardware().  Clocks and power domains can
-then be cut while the reset release is still in flight, risking a stuck
-NOC state on the next boot.
+In av1e_core_init(), core->state =3D AV1E_CORE_INIT is a plain store with no
+release barrier, while the fast path checks READ_ONCE(core->state) =3D=3D
+AV1E_CORE_INIT with no acquire barrier.  On arm64, another CPU opening the
+device concurrently can return 0 and read stale core->hfi or core->intf_ver
+state (and core->caps later in the series):
+
+CPU0                              CPU1
+av1e_open() -> av1e_core_init()
+  mutex_lock(&core->lock)
+  av1e_hfi_queues_allocate()
+  av1e_core_hwl_start()
+    av1e_hfi_send_sys_init()
+  core->state =3D AV1E_CORE_INIT
+                                  av1e_open() -> av1e_core_init()
+                                    READ_ONCE(core->state) =3D=3D AV1E_CORE=
+_INIT
+                                    return 0  <-- stale hfi / intf_ver
+
+Because v4l2_open() drops videodev_lock before calling av1e_open(), the same
+fast path can also bypass core->removed and return 0 while av1e_core_deinit=
+()
+is tearing down the VPU and HFI queues before clearing core->state.
+
+Later commits "media: qcom: av1e: Recover from firmware exceptions" and
+"media: qcom: av1e: Add runtime PM and system sleep" convert the core->state
+writes to WRITE_ONCE()/cmpxchg() before teardown and check
+READ_ONCE(core->removed), but the fast path still lacks
+smp_store_release()/smp_load_acquire() and core->removed =3D true remains a
+plain store.  Using smp_store_release()/smp_load_acquire() on core->state (=
+or
+checking core->removed and core->state under core->lock) would close the
+ordering and data races.
 
 [ ... ]
 
-> +int av1e_vpu_deinit_vpu(struct av1e_core *core)
+> diff --git a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c b/drivers/=
+media/platform/qcom/av1e/av1e_hfi_queue.c
+> index dc2c8a4216c0c..f05813f73c680 100644
+> --- a/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
+> +++ b/drivers/media/platform/qcom/av1e/av1e_hfi_queue.c
+> @@ -23,10 +23,66 @@
+>   */
+> =20
+>  #include <linux/dma-mapping.h>
+> +#include <linux/slab.h>
+> =20
+>  #include "av1e_core.h"
+>  #include "av1e_hfi_queue.h"
+> =20
+> +static int av1e_hfi_queue_try_write(struct av1e_iface_q_info *q, const u=
+8 *pkt)
 > +{
-> +	av1e_vpu_int_clear(core);
-> +	av1e_vpu_int_disable(core);
-> +	av1e_vpu_int_mask(core);
+> +	struct av1e_hfi_queue_header *qhdr =3D q->qhdr;
+> +	u32 pkt_size, read_idx, write_idx, empty_space, new_write_idx;
+> +	u32 q_size =3D q->q_size;
+> +	u8 *qstart =3D q->kva;
 > +
-> +	return av1e_vpu_soft_reset(core);
-> +}
-
-[Severity: Medium]
-Is the interrupt teardown order inverted in av1e_vpu_deinit_vpu() and
-av1e_vpu_int_clear()?
-
-av1e_vpu_deinit_vpu() clears interrupts before disabling the VPU interrupt
-and masking the TOP wrapper interrupt while the VCPU is still running,
-which contradicts the commit message ("mask and clear the VPU interrupt")
-and leaves a window for a new interrupt to latch before masking.
-
-Inside av1e_vpu_int_clear(), the outer TOP wrapper interrupt is also
-cleared before the inner Wave6 VINT source
-(AV1E_CONTROL_REG_VPU_VINT_REASON_CLR and
-AV1E_CONTROL_REG_VPU_VINT_CLEAR).  Because the wrapper IRQ is level-high,
-clearing the outer register first allows the still-asserted Wave6 line to
-keep or immediately re-latch the TOP status; additionally,
-AV1E_CONTROL_REG_VPU_VINT_REASON_CLR only clears CMD_DONE_BMSK rather than
-all pending reason bits.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h=
- b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-> index c6e88d41eecbd..f95ee940640a5 100644
-> --- a/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-> +++ b/drivers/media/platform/qcom/av1e/av1e_vpu_register_defines.h
-
-[ ... ]
-
-> +#define AV1E_CONTROL_REG_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BAS=
-E + 0x90)
-> +#define AV1E_CONTROL_REG_RET_PRODUCT_NAME_BMSK		0xf
-> +#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E_=
-BASE + 0x94)
-> +#define AV1E_CONTROL_REG_RET_PRODUCT_VERSION_BMSK	0xf
-
-[ ... ]
-
-> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME		(AV1E_WRAPPER_TOP_PS_AV1E_BA=
-SE + 0x304)
-> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_NAME_BMSK		0xf
-> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION		(AV1E_WRAPPER_TOP_PS_AV1E=
-_BASE + 0x308)
-> +#define AV1E_GET_VPU_INFO_RET_PRODUCT_VERSION_BMSK	0xf
+> +	pkt_size =3D *(const u32 *)pkt;
+> +	if (!pkt_size)
+> +		return -EINVAL;
+> +
+> +	read_idx =3D READ_ONCE(qhdr->qheader_read_idx);
+> +	write_idx =3D qhdr->qheader_write_idx;
+> +
+> +	if (read_idx >=3D q_size || write_idx >=3D q_size)
+> +		return -EINVAL;
 
 [Severity: Low]
-Do these 0xf masks truncate the product name and version registers?
+Should qhdr->qheader_write_idx be loaded with READ_ONCE() here?
 
-In drivers/media/platform/chips-media/wave5/wave5-hw.c
-(setup_wave5_properties()), RET_PRODUCT_NAME is a 32-bit 4-byte ASCII
-identifier and RET_PRODUCT_VERSION is a full 32-bit register.  Masking
-both CONTROL_REG_RET_PRODUCT_* and GET_VPU_INFO_RET_PRODUCT_* with 0xf in
-av1e_vpu_init_vpu() and av1e_vpu_get_vpu_info() discards bits 31..4 in
-core->vpu_info and the boot logs.
+Because the shared queue header is writable by the firmware, a plain load
+allows the compiler to refetch qhdr->qheader_write_idx after the bounds che=
+ck.
+If misbehaving firmware mutates it in between, the later memcpy(qstart +
+write_idx, ...) could write past the queue or underflow pkt_size -
+new_write_idx on wraparound.  Loading it with READ_ONCE() (or tracking a
+host-private write index in struct av1e_iface_q_info) prevents a double-fet=
+ch.
+
+> +
+> +	empty_space =3D (write_idx >=3D read_idx) ?
+> +		      (q_size - (write_idx - read_idx)) : (read_idx - write_idx);
+> +	if (empty_space <=3D pkt_size) {
+> +		/* No room: ask the FW for an interrupt once it reads from the queue */
+> +		WRITE_ONCE(qhdr->qheader_tx_req, 1);
+> +		return -ENOSPC;
+> +	}
+
+[Severity: Low]
+Is a memory barrier and a re-check of qheader_read_idx needed after setting
+qheader_tx_req to 1?
+
+hfi->alloc_kva is mapped with DMA_ATTR_WRITE_COMBINE, and on the -ENOSPC pa=
+th
+callers return without calling av1e_vpu_host_int_req(), so qheader_tx_req =
+=3D 1
+can remain in the CPU write-combining buffer instead of becoming visible to
+the VPU.  The firmware can also drain the queue before the store is visible
+and skip raising the TX interrupt:
+
+CPU0                              VPU
+READ_ONCE(qhdr->qheader_read_idx)
+                                  drains CmdQ, advances qheader_read_idx
+                                  reads qheader_tx_req =3D=3D 0  <-- skips =
+IRQ
+WRITE_ONCE(qhdr->qheader_tx_req, 1)
+return -ENOSPC
+
+Issuing mb() after WRITE_ONCE(qhdr->qheader_tx_req, 1) and re-reading
+READ_ONCE(qhdr->qheader_read_idx) flushes the write and closes the lost
+interrupt window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D11
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D13
