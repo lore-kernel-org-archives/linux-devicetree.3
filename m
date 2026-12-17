@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472208;
-	b=kA5iDsPVxIDRUGCQj2l+oQSBPRG3MkdU6bPSKcVLTQjG9bAssjE386kuUz0uk3tmK7Zk
-	 MQUtjUNDR8GqtT/1ScxpesL09ktWJMmt4pkELxVzBpnKsEIfcOh8fagNsfF0atS1hxk8z
-	 kSCcwrYuOK8INRwvscHOsciMUcJ8XTsl/fUMnr8TVMNxUrXsLie8akVESKxLwZgyzJJWP
-	 IIkoTM8OWP9id4asQRSUIq6NzoLIcwy160fBrVV5/0Gh8/w12JNOjk4ZG1oWIEJS9vSYo
-	 TsvT0+D/NstbBmcUrf6+NYtfLMBIuul6dh8x4/+OCRbFb5+hZDZqyL/6FML/oFgs9sw==
+	t=1797472711;
+	b=XGHzLP+frTDnAlGAAqKzurm9/4I6nqAXKxT6ZA16Xh2UHpyODgWOiseYR/kmll0KAQAQ
+	 md7rgmTTo06L3IdQG22mLZ0ZP1wvC7tN1fV6PUC0DjlaH0G1Y9VmuE2nFT9d+mwI8C8+P
+	 faucBFCrsfD5cSTsSsY9ZygX0VAA4F+RnoNFwtdpkgNW+5TKF21Lz8914ei/jWrsavKsr
+	 Ol2dUA8hTQcjxZHvdi7GJEZwdu7g5VnGU4U0jWneMEmaoX+2NFQd2d1nXDWSicz6HaFk+
+	 a16GSRu+mBZw225cSmLReZMBZYMftKY5aVwIdx8tFLYApj3RH4tarw2WqF4hTBCCygg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=VX+nqSkkFY73ZX9VODmAIld8t7HP3J6lVRNMRlAWZJE=;
-	b=Yvoll8kByPCgZRE1VPY0lqaReg8cNzAiKLWBKdGOlWkwiqqyF/INBwnXlFdN7ZZiwP9w
-	 +qpJAFyQn4+shcS+9IJQq6vwGCJ3Xcw0LYalXZJg/YliSdCxaU1Ky+ONqXdijECaS6AtM
-	 gRCOb2GrP+5rb5+zRLWitQ7ZFCc7YKwkhdO1cZqI8fXjxx40eZWkED+n5q+9SyDCC4MaZ
-	 iyhGY/g3QO0h/lH1znw4b/qyrUaLU0UZU/ceXwRHmROkyYYc6+wJmyFHqmmpqR1uOnqpi
-	 2ZU3ZCuVhQD2PelsTMU6XDnrKJzgWPaJcjBTP1/0TswrYXfOoFQdmETZyptPBMWWFzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797472711;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=98rsLIDJ6TdjAM8h9tXR+uplcrgTSGPOnsfCZoyKY/c=;
+	b=0rCCAB6UGgDlcASLxWZ5XPpFngFL7XoI94s+i3uYOU5JNlSPpi3XwjQUZaL3nySS1AID
+	 y+bCx+Zf/Ujzl4a+KDIOqY8rtBhQfxNbU2tURxcuDbwvnIjTlOd9eBbOO2egLrRCwiKwn
+	 vBTK4clXpRE1NlqlGNAGaR+Wi+EpQxXhRlnjxi5vhm25UKMvVSUpVKaHSHJdv2/L17zzk
+	 ShrOfFi0HjkyA1LQwxob01gukeSpd9ljRHCDKZkdGQ4p8ZI0f4vpKlfoJ19ZesmjPBw4r
+	 BACgTasFFFHFY2utu8YOlm+4jyQYpXtrtQC0kjNVzELzpdcDsr6NjhrfUj1pYYOIwpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEvbI6a8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gprdwJRs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDB4606A329;
-	Thu, 17 Dec 2026 01:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F7E606A320;
+	Thu, 17 Dec 2026 01:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SEvbI6a8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18711F01564;
-	Thu, 17 Dec 2026 01:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gprdwJRs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B771F00936;
+	Thu, 17 Dec 2026 01:58:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797472208;
-	bh=VX+nqSkkFY73ZX9VODmAIld8t7HP3J6lVRNMRlAWZJE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=SEvbI6a863S3r7aNZxMUnTAsiN27OYYJIdoMqqg5CfYceeS9AFqm7Qs5vmkJrInmX
-	 z+eqFcJZuIta6vjSM/UXqVJROWUXzgWcamFZTnx0cKK4s9uIKrNuEtEgDFapx//lxK
-	 EQHZyWXPAGT94DP4gLZvWnNposEqbezGt5/j6aG3ej+uR/mhyr6yhYIDG59rNQkyS7
-	 ECnZ/ZqGlIguKQVfyFfxcjXEK8c5zSgIn2kROAQE8SqB9QXePzlVN5BsuJfVAdOEpd
-	 Z7veZ8qYA8QkffcmgFOVBSEU1ASxJZVRWxdn7metjTtvrtL78K3nQ2zr6FiiYY1BDH
-	 HZCBqRIdO6xEg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96A3B3808236;
-	Thu, 17 Dec 2026 01:50:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797472711;
+	bh=98rsLIDJ6TdjAM8h9tXR+uplcrgTSGPOnsfCZoyKY/c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gprdwJRs8OdnreXCfJ9qMPQ+FCZBiy04MwfxpwGyBtpy8cCqMCSzHMiGy4DqY1wXE
+	 hnguJ7O4CmobBjB5AEeaxqgzryOVVwh8iTWMiDmWfHwDhXbCzfDrh7nxK1XoLYl0Dh
+	 ZkwrWpb+JZ+Eq8jDUgsqK5XnuWhrHgJALY6xzzu0UsImcfeVnzryRpGnfA7hei47z+
+	 tj8ng9Y5KsnToDbuHzfjS0b/8ZFsGxbrPdEsuotoOKaoDntJOV0mzwp9BhLc2ovDds
+	 STxcixNIQEPr9lW2XF6AALrZdZNpI8KLF4wxNhLXU1bYVwr/NbuHwTgkhpsn/6PUFh
+	 FH1wlFvx38gzg==
+Message-ID: <sashiko-outbox-274338@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Golle" <daniel@makrotopia.org>, devicetree@vger.kernel.org, linux-serial@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+References: <cover.1797469863.git.daniel@makrotopia.org>
+ <dc415c474bff756e1814429949d0fe990e2a71a1.1797469863.git.daniel@makrotopia.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,74 +60,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 00/13] net: ethernet: mtk_eth_soc: add support
- for
- RT3883 and related SoCs
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179747220714.2053709.18144025672235692283.git-patchwork-notify@kernel.org>
-Date: Thu, 17 Dec 2026 01:50:07 +0000
-References: <20261205172152.3142989-1-hjf3108@gmail.com>
-In-Reply-To: <20261205172152.3142989-1-hjf3108@gmail.com>
-To: Jie Feng <hjf3108@gmail.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, nbd@nbd.name, lorenzo@kernel.org,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- linux@armlinux.org.uk, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
+Date: Thu, 17 Dec 2026 01:58:30 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] x86/dts: cgu node cannot probe with clk-lgm
+  syscon_node_to_regmap()
+--
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+commit 29ffb1aa8a6ed94ef7014ed23822942675d45e44
+Author: Daniel Golle <daniel@makrotopia.org>
 
-On Sun,  6 Dec 2026 01:21:39 +0800 you wrote:
-> Adds support for RT3883 and related families to mtk_eth_soc. It is
-> similar enough to MT7628 that it can be added alongside the branches for
-> MT7628.
-> 
-> Tested on ASUS RT-N56U, RT3662F, an RT3883 family chip.
-> 
-> Not tested on the other chips added in the patch series, those patches
-> are RFT. If there are no testers for this,
-> I will remove it in later revisions.
-> 
-> [...]
+x86/dts: Add MaxLinear MxL25641-HDK-6 board
 
-Here is the summary with links:
-  - [net-next,01/13] net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring setup
-    https://git.kernel.org/netdev/net-next/c/cbfa75455e9b
-  - [net-next,02/13] net: ethernet: mtk_eth_soc: move PDMA TX ring registers to the register map
-    (no matching commit)
-  - [net-next,03/13] net: ethernet: mtk_eth_soc: add a per-SoC TX done interrupt mask
-    (no matching commit)
-  - [net-next,04/13] net: ethernet: mtk_eth_soc: complete PDMA TX on the right MAC
-    (no matching commit)
-  - [net-next,05/13] dt-bindings: net: mediatek,net: fix the ralink,rt5350-eth constraints
-    (no matching commit)
-  - [net-next,06/13] dt-bindings: net: mediatek,net: add ralink,rt3883-eth
-    (no matching commit)
-  - [net-next,07/13] net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
-    (no matching commit)
-  - [net-next,08/13] net: ethernet: mtk_eth_soc: add RT3883 support
-    (no matching commit)
-  - [net-next,09/13] net: ethernet: mtk_eth_soc: allow building for RT5350
-    (no matching commit)
-  - [net-next,10/13] dt-bindings: net: mediatek,net: add ralink,rt2880-eth
-    (no matching commit)
-  - [net-next,11/13] net: ethernet: mtk_eth_soc: add RT2880 support
-    (no matching commit)
-  - [net-next,12/13] dt-bindings: net: mediatek,net: add ralink,rt3050-eth
-    (no matching commit)
-  - [net-next,13/13] net: ethernet: mtk_eth_soc: add RT305x support
-    (no matching commit)
+This commit adds device trees for the MaxLinear Lightning Mountain SoC
+family, the two-core URX641 variant, and the MxL25641-HDK-6 reference
+board, along with the arch/x86/boot/dts Makefiles and a MAINTAINERS entry.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x=
+86/boot/dts/maxlinear/lightning-mountain.dtsi
+> new file mode 100644
+> index 0000000000000..258bf42b280fe
+> --- /dev/null
+> +++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
 
+[ ... ]
 
+> +		cgu: clock-controller@e0200000 {
+> +			compatible =3D "intel,cgu-lgm";
+> +			reg =3D <0xe0200000 0x33c>;
+> +			#clock-cells =3D <1>;
+> +		};
+> +
+> +		asc0: serial@e0a00000 {
+> +			compatible =3D "intel,lgm-asc";
+> +			reg =3D <0xe0a00000 0x1000>;
+> +			clocks =3D <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
+> +			clock-names =3D "freq", "asc";
+> +			interrupts =3D <128 1>;
+> +
+> +			status =3D "disabled";
+> +		};
+
+[Severity: High]
+Can the cgu clock controller probe with the in-tree clk-lgm driver?
+
+lgm_cgu_probe() in drivers/clk/x86/clk-lgm.c calls syscon_node_to_regmap(),
+which requires "syscon" in compatible to create a regmap.  Because cgu only
+lists "intel,cgu-lgm" (matching intel,cgu-lgm.yaml) and nothing registers a
+syscon regmap for it, lgm_cgu_probe() returns -EPROBE_DEFER permanently.
+
+Without the cgu clock provider, asc0 fails to get its freq clock in
+lqasc_probe() and the serial console cannot come up.  Either clk-lgm.c
+should use devm_regmap_init_mmio() or device_node_to_regmap(), or both
+intel,cgu-lgm.yaml and this node need "syscon".
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797469863.gi=
+t.daniel@makrotopia.org?part=3D7
