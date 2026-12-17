@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510064;
-	b=kHmtBnaxcxSm9ILyzRFfHRCd/g6HM91x/xwHYGE5eiulwxKJtYNHSkZ/Qy6AkLWOHXS9
-	 FH2cslokZCelehpWcptv/21QC4F7Y8pmko8Kio05SX2qlkJNxeukD9zBeXap61x47uKSk
-	 DubQ+tjBKCdMkU7tdTerUtoroiAobiwB2bHMpMqqjlZGyrxrNBSjM+zFEQTrcYeUF4hj6
-	 BSItEJCLccIdNffsECUaELyqYorujz5qh0TFwlqul0+fAa+tUG3/B9u27FyzZuwCaQo0o
-	 HfugI3Sb8yO8Dfl/wkuWn5pWGsrPiCrf9Ci3SdhRYNeQAyAokzf6NbIOCrOcbt/YOpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510064;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received;
-	bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	b=UCSFzoQ55Fdnwp0r2KPzWHDKymWU2bZbAN/OpS9h8hVyHZ9Gyfc0bMDeUyYxQUl6pRIZ
-	 8PPmLWgCSFnVufCehZ6gnSU1B1uGg2nQx2GHOQWj/RjT144kyTPirYaO4v/0zluqWY8R0
-	 tE8jLk/TSogktSVvO+xBwHBoTcmrt//IZYnX7JGPiQcLIKxjoWx86X6k3THfJ5Bb7tuRG
-	 ha44TiBrFmHoeEq7NZoIxSfLGms+lp8/4XIaKtUhKywHj8nwN6YphgxvNPPG+ElRCvqIq
-	 +0lZc2k2AFJfOe1AvZFRR/a4nTOiM8C5cxqTGNDTFtHWoU8vdVnt4vr58Z0yE6mZOcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=0R+REfoS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA2E606A31D;
-	Thu, 17 Dec 2026 12:21:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=korg header.b=0R+REfoS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797510064;
-	b=FyHaJnouEl5MlJbB8jBftEQHRwCgeNyGbhLFA1QdZuG3aFBpaN0OaOKrys1WUp5Wx04O
-	 Igy+rN0o39oWAF6UZqLq3v5SM8ZMIqSeeYBF66Lq0d8H4EnBDMb/wATDCp2eExWenbJ6c
-	 g4M7kf1q4hYE82HyftmqzzPI0s87b+acL/nyiVRa61ti+UBwp7fQ9afkK1A86wtLqgFrL
-	 0ytXSgVR1KsKBV8P6ApQNb12EMzsR7ZTmNKApW3KpBIlDATWww0f/gCSVZeqbsnJV23th
-	 vLqccpfc8jv2yuAGxmMsmVPMQ8xFgPAKhZPlrE2nxt2x5yB1c1a/TbDqZYIubzGhNSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510064;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received;
-	bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	b=0cDA2jt4HwuhgG+LvAJ+xj7oALuwFBKmfCwA8kZo8TXGehqrpW9J3aWcSXokqafOxYwg
-	 2BOcj3ZpCLkt80C0CaZOEhsLAg9ONfB4etdCh2WfefDKvFUuHBwIRqBEtQxFWmUU9kOvr
-	 SiPoAfIFRQR5BBqsW+E+TNTzuzCfbDLA5FCccicRBB5OppdvQGl7tRUWyhgyf2z0eYCqO
-	 WWmrp1T5T0Vd3CeoqiwO4gWzI6MkvibJcG3N9tMI1aHg9IN033H7iXAYYXweq0y6oEUU/
-	 kR1G3og9md577P3ElBJ4LNskGwR6PVgG02F/ldoYArKd4l3piIr0H2vNGA/JlXHHDog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510315;
+	b=vOLNCIs4l5OlMCZRROfzdGQKDvO0rafI5W2S+8owe89sUiCZ49JUc6i53U1u+rQeTnKd
+	 eX5oOtwa5D91f4BsbcY9EbuoPgNQktOqn8duJcDPZ3udhjzP1MqUE20eQW2g7m+6bMh42
+	 v7bFbKneHJJ1PuITiUUkoIyQZ8ML3uWo/9mtiSWNuNEEjf+gBObYl4YKY35Q20RGAUhqs
+	 xOGi4QVS+BhXX5+PFAnNbRD9+yk3nMYdxuWpMRgo0bWFJLYzQwKakv7mJIynwH8Llu7lG
+	 6q93sXEnOZGRCaj3NZPbSVwG0v1rROfOT4zBfrtE35JsyIxe19+1Fv+Xlk20svkNWgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510315;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
+	b=BIbRNu8T21wLectFolty2LgsgEBXyUEZT+wET/5cMINV2TsZrkwBnAPybGx2lLTitt+5
+	 ppBxcmzvAFSCSCMVOcBzKZK5i+76sBaoxte6uYUWwckxeqMlIhLCAvop6Y+svvPDfRxM3
+	 FsKznFS8EXCwAN1a83Mo+hxIPi05QgVmEQ81vceXJWjr0CHzriQa9geZjZwRoOW4gHG3L
+	 vi5n5DeYk5fR0IfeBnwvTXvZ/2GmgMbHgqOIhyNTmgkCsY8h8tXtTeKPHQjy5JOwoC2rk
+	 NEfucse4wSWWr3EfWS6kp1XtQgYKFDwvNIOZD532rzXUsCyT7kK8f5AbxmlLNUXzLNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 907651F01564;
-	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.dev; s=korg;
-	t=1797510064; bh=ijD2MCDdt3Z9/K7J5xeNM9ujA7kgMfR4OdjvCYL1aj4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=0R+REfoSMlKH+UMQH5nAryrr14MQjiJwWN2M880fDyQalGHJezi7B5PRjFtU3WPmn
-	 cFzlP6wzqUkne3LXQVUDN6PZ8sJmvSt+Vje/vyrEtbSRuTJ+wWTbvQV/EEBo7A6622
-	 GqTnRvs83W6xtxmclY+N+rwLwpbXKcp5sq8D4BOI=
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2251E54C3E;
-	Thu, 17 Dec 2026 12:21:03 +0000 (UTC)
-From: Richard Leitner <richard.leitner@linux.dev>
-Date: Thu, 17 Dec 2026 13:20:52 +0100
-Subject: [PATCH v3 1/3] dt-bindings: vendor-prefixes: add Vision Components
- GmbH
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A78606A31D;
+	Thu, 17 Dec 2026 12:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A78606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UQuPOWQZ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 422C54E419FB;
+	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F5AA604ED;
+	Thu, 17 Dec 2026 12:25:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37B01103C10E0;
+	Thu, 17 Dec 2026 13:25:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797510312; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=y2pBdZ8q508ou3FwVeRD+K/em6o2k64wcyO5BkHrZQs=;
+	b=UQuPOWQZlh+HMNCYEIEuqtZ6S6OFOt+AXgvyfkxeGvxyNf5PYaoHgxEwukScv1JO6rgHfl
+	pJNrlOlhePLOyajTRunV+HbBeaKj9sam+1QBd5RKjOn0ut8GCEsYZlJ0HUBhkg73qoLJwP
+	eSXRgKrN+fbgOMCKWGqn5mAKqpTtGH0vgjzZ/UtpmY/BWGQVjwRDOtLnKbjuDtGSvqya1q
+	7/+vAdk7gYAIp/RsqkCXSib4tdvSvuw/KmqiSSiYQSbHrqJxHUM+D8JUvVPcSSDOl9DD+C
+	F3PTr8BhajjFl01InrZmaX6I9ZVitQToZAFQq9e/LTOfucJcwuG21kXRlCUx/w==
+Date: Thu, 17 Dec 2026 13:25:06 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
+ Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
+ Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v1 2/4] ASoC: codecs: gain-ranges: Support signed I/O
+ values
+Message-ID: <20261217132506.74ed435a@bootlin.com>
+In-Reply-To: <e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
+References: <cover.1797436020.git.chleroy@kernel.org>
+	<e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,57 +77,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-vc-mipi-ctrl-v3-1-f3ae3b8cf5ff@linux.dev>
-References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
-In-Reply-To: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: Richard Leitner <richard.leitner@linux.dev>, 
- Alexander Stein <alexander.stein@ew.tq-group.com>, 
- Gyula Kelemen <gyula.kelemen@advasolutions.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797510062; l=1053;
- i=richard.leitner@linux.dev; s=20250225; h=from:subject:message-id;
- bh=kIyjk1VPxgVwiAAmNRC5TdhGp2L8q9aQNDdkU0Taho8=;
- b=NbHOo1y17hxponMUTPPAAiUp1TKxRXwYaGqKkHxrQINC/5HkbCWRc7v/7qHSqVieX8gbJU4XP
- Bx3Pr6RNSXGAcUUPP1IS+aZirbdTi4mBME4Xbbu0ta/GV5X5FQKrcqp
-X-Developer-Key: i=richard.leitner@linux.dev; a=ed25519;
- pk=8hZNyyyQFqZ5ruVJsSGBSPIrmJpfDm5HwHU4QVOP1Pk=
-X-Endpoint-Received: by B4 Relay for richard.leitner@linux.dev/20250225
- with auth_id=350
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Add vendor prefix for Vision Components GmbH, a manufacturer of camera
-modules. The prefix will be used in the Vision Components MIPI Camera
-Controller driver.
+On Wed, 16 Dec 2026 17:06:08 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-Link: https://www.vision-components.com
-Acked-by: Alexander Stein <alexander.stein@ew.tq-group.com>
-Signed-off-by: Richard Leitner <richard.leitner@linux.dev>
----
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+> IIO channels can expose negative raw values, whereas the gain range
+> helpers currently handle unsigned GPIO values only.
+> 
+> Use signed I/O values and accept explicit minimum and maximum bounds.
+> Update simple-amplifier to retain its existing GPIO bounds.
+> 
+> Use 64-bit intermediates for range lengths, point accumulation and
+> index-to-value conversion to handle the full signed input domain.
+> Reject ranges whose point counts cannot be represented by the existing
+> unsigned fields.
+> 
+> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+> ---
+>  sound/soc/codecs/gain-ranges.h      | 25 ++++++++++++-------------
+>  sound/soc/codecs/simple-amplifier.c |  2 +-
+>  2 files changed, 13 insertions(+), 14 deletions(-)
+> 
+> diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
+> index c16909d59f55..739fb1b80950 100644
+> --- a/sound/soc/codecs/gain-ranges.h
+> +++ b/sound/soc/codecs/gain-ranges.h
+> @@ -19,7 +19,7 @@
+>  #include <sound/tlv.h>
+>  
+>  struct snd_soc_gain_point {
+> -	u32 io_val;
+> +	int io_val;
+>  	int gain_db;
+>  };
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f10..f666bf8d34885 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1865,6 +1865,8 @@ patternProperties:
-     description: Used for virtual device without specific vendor.
-   "^vishay,.*":
-     description: Vishay Intertechnology, Inc
-+  "^vision-components,.*":
-+    description: Vision Components GmbH
-   "^visionox,.*":
-     description: Visionox
-   "^vitesse,.*":
+...
 
--- 
-2.53.0
+>  
+> -static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
+> +static inline int snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
+>  					       unsigned int kctrl_val)
+>  {
+>  	unsigned int index = kctrl_val;
+> @@ -184,8 +183,8 @@ static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges
+>  
+>  		if (index < range->nb_points)
+>  			return range->min.io_val <= range->max.io_val ?
+> -			       range->min.io_val + index :
+> -			       range->min.io_val - index;
+> +			       (s64)range->min.io_val + index :
+> +			       (s64)range->min.io_val - index;
 
+Why those casts?
 
+An int is returned anyway. Do I miss something?
+
+Best regards,
+Hervé
