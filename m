@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515980;
-	b=HQ8JM/JHvoiL/yiOEHd1f3s2voUtVe8+nRPYeSpwkdB6S5RUUr84GY/UjkHSBmARHIEi
-	 dkofHb79O5SxAuMJW/4EohYgzG8If5K5APRsR2rmxvfTXz6g3Phest/h24hYe4O1T9qO9
-	 ZOuynwspmQnP0A1F2VHeUG4uLuTbx3DRd14bnn+PqMNHSzl/EU86wPYuhbiDpe36FuZTd
-	 YCo0HQdmaMVXnGt1ipa8mjUARgYsr/ABxj2J5j57bFKupILKrwpNG3tKVvpiXAIH+EZTy
-	 NSMvWUYdunciadQwd6UsNRXJNy35UQkdQ9+3cEYZaoRPT831w2HHoebGgaMx8c85aIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515980;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=NmbuR/B8JdiK2tjrog3s1YmSO+uY7K4gElhWOypib0I=;
-	b=rm0At4gKEqUbj7K/U7zOW6yd5wmXTRuSgdu0Jh0MlKUrbpZoxYDVF47fMy0unnmAkB+0
-	 stewIMnn2KB5oifmPGBnnqkibOZ+S5UPG4u+1Hj8Tu7aNpW+aKAAKPYQkP801rm4hWx5o
-	 f+u4/5UyNKOeaVL4inWOv+xunNm/chBFLUvqfizGBzMLDUoRajOZc7WQgfhe29a5xESwE
-	 cauWmwOvVhk/iW2MPUGOk3IPpClZuMQBkokCAPQH69yVpuOGDxGKFiy7XqUa1bHfQNMCw
-	 4gGrqLKPW6J5z4DUqUQTH7S2PcKc+gc7XPsm8pcQPJLxuqzfaf2YBTLT+P9j6m6GeIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DHYYVoB7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eKOlPTAJ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797516005;
+	b=fAx/TS2lWwBF5G6k6JOBtqjbIOlkvbfRRYfKYpy6NjjQDmnt4Pov7Yf43UGf6a1a0gPG
+	 082RjUqYxjcLhZk1VOvjcpHNRZCb+ORxX9o6amzR93NE5hKz1tPd1Ghm2s0UhLCPD5Q6J
+	 zi3kWsH2TCuwWvLVZz2ca4KRHFjqZ+XiBKMV44HYn9vp1HE1I5Q7WtBwIcFkAk/37LmqM
+	 WfS68+OqFWGV4hNGVcJpM7omIbIwHyWMLSocCyOqbi3qA5ZOI2NCcopC83phQOWB525Ww
+	 M+VbGKmbKxaFNQhUBERbR7rUr0O3sunfeW1pHZmgVOd6aLY3XcwSSyZDVooz+Tz6kFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516005;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8H93iqmjNuaoZuxzRHFhnf1HwoaiI0dRoCqBR3uHi3s=;
+	b=M45TwpqsQhMPFNCFh/f21sSaYbnt80gYTz0OexJ482HSc7VvF67zNzigPcuqE2aVFcAH
+	 sgH0jZU5w7YVJkvYN3hr4aCwoV3FnJX5sI226K5d2Ji8yy/VB39qaqgfjoOHgIAbbtzsn
+	 mFeMzxqfGxAAWeI0H2G5w6MC/CUVpK+NXaWwnaeWptu+7GQwDahM21Skt70yFv9EX7mzX
+	 NGLEN7Q2EI3Ao+ZPP7mD+HDKP+IElxUClxe/PPiuvDNGEPsfOyj7ch7gqAj39rK4xUqSy
+	 RhRgSftq9ekyammtoe58AfIfpGEAI8qnEIJBerzWz3gmZNuMqYf2C6QGg/bq2cQ76pA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8ZZPvlw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428B1606A333;
+	Thu, 17 Dec 2026 14:00:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8ZZPvlw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797516004;
+	b=hem025ywCSy5F2waKNOG84n+OF7arFz+hvgFBXpWlsdJ0JQxR0jewnc44nSZJSZw7Zfp
+	 M8BuKRx9gQeF0dWtW55zhgB63RXjrrix/Ylaq4q8BCkDjlOaoJnhgpeu9LZ/hpbxWWyGR
+	 7DDPfwNI5yDR2o1Lnxzo4xarSq9MvH31rE18dx1b4hpGq5oEyY0I33b/CllcRW43wPJgZ
+	 tcfTB6AhR5D0XM+DYtiAfIp+ezOoBaPLpcaxKbNSllSO/g0MQC/KCgzs235g/JQkycu+K
+	 qp1HYyFJopyrpGpUg4SoVybf9wY5TbodnwtFlW3W2TbLq8dSOwpPfO3KW4hcZg0AF3w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797516004;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8H93iqmjNuaoZuxzRHFhnf1HwoaiI0dRoCqBR3uHi3s=;
+	b=2sVOIXIOuc9u/OgcUUaBjsTR+6E6UVpeZtG/RIWClnyw8VifgHuxRgwQHlT4pCj2f/YU
+	 avMOKyqyXmoLltItjZArkuwohrxp39WhIgQrjNZ1oQ+ZT5T0nvHhptdzQpYGHvCOM8BKB
+	 LUZkAMPP2HRDclrUcBN29avDNzj6yBD32JARFr3hY402vfvoEedrcr4Izi9GKnD/DOrVU
+	 ElreN2tWIBAy+wn+iESkSWDkWXkGirY4ECazdv7emnqJZf/Cxp+9i0Y/0qKd1Vk6uWP6n
+	 ltRirf5mgFItkGdFSQ+BegkA6tx7Lw2RmfjCB6m/5LtvhXs23tckmum2RMZSqaWc2Xw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B40606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B40606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DHYYVoB7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eKOlPTAJ
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQV4I1937711
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:59:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	NmbuR/B8JdiK2tjrog3s1YmSO+uY7K4gElhWOypib0I=; b=DHYYVoB7y3kwyVse
-	414FVZ5PvG/BC04Zp+rXVKf0lJcQ8bdWrwXrNvxaXhnvVhPMdu/FndUDTDrPsTOU
-	BXPqXebpE8s+JLViXsdnzCPRtiTSCF5gKyr6tz/qD9Y6LtcyrqNMpIlvpELMz6kl
-	mTyyGf4AyWd5lHtCSd/QGtFEjKRGBXAv6JjJaVKyHhCkaYlnjqiLCtbRNk4hQTaQ
-	4kkseg87/TlcHZcw2SakYSjuUQs7fykpkvKUoh/5gFuNAiJGUA4eaXAN0HMR22Zj
-	jcEIyiFjB1gdArojfmRYiv8y2N6Qko/jZXmijfKgPrnwM7ijEI6beMtZ/urlcKsB
-	dQ7j/w==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxsw5x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:59:38 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f1210f6638so37131e0c.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 05:59:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797515978; x=1798120778; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NmbuR/B8JdiK2tjrog3s1YmSO+uY7K4gElhWOypib0I=;
-        b=eKOlPTAJ7c+VO+wEE+K7mvIFz/oYpg3zLlru/7lehuqlGXycmrlJQlycPg3czN7TjA
-         tZC7EQUx3vzNxHzCZy0VyDr8r9m41d9z3PM8HI+eu7Td7BGKWAlb9nVxxciUwrP0JLSx
-         dUtt+0aiC6kNf4S9IVvXOzvRj59nF73qRK4+72OrfLehN4R04r6c3G8iE1+uq+HJ/vPc
-         b+fBewaDtf4xIX2AKJVVy/eiV6gl2wdZ4ZGkQbWhlWg/YUUkN74SemQi0qxWthu5T5/x
-         rj7pvbdj0QR6TQOacA77bnLM9TALilJzoeYqaafEtFCppmxu2C2YuNzFQetadwFlY0X6
-         m8Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515978; x=1798120778;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NmbuR/B8JdiK2tjrog3s1YmSO+uY7K4gElhWOypib0I=;
-        b=Nv6zmorM6akQIW2+cSG/lNXnGCy6Z5y8kpnYjzQBhyG2mBmZPbw4n0eWXJmEiytUTE
-         rRfETj9r68Lm4CuT9jVtYyaa+/w+XuhcLR1yrVic2XWJOa5eiVK4U/D/CR+wji/0mFGv
-         GTfTtq+j8z7ABf8ea1M7pLesxY9CGJS4vL8nnV+CH0nH6TiZq78GheSqrmbbe8BTWy5B
-         G36+OUn4RyPsrdHxWzHNt+IUh5zxOuw5/GufwOHjCdrZ6pDS/naMmVCfyvT5mfZQtLQL
-         yVSJ1ABlxrbXUOe20QDpCZ+u9xLaydKeKsIYF3Z+jw5hDqZnJQkNGHLsbHrE3DKeRtoF
-         9yzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFKXtXe+TZO/bZbg6TWcwm+9aVtzt650GTGJnS6SZFx7QntWmz5xEMnYK5ltEFAdth1L2a/Bdtvr9PS@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtFC89DKEnk2FSIwO8zsBlLqY7SQIFLodsk+te1oG5JE8TgF3u
-	XQMkYob7CzRoQCg09pjBdppdrD/dKK+af5qQpCOruQUyovhSmcdwf/SJredwf66Cy46baZg6MCV
-	C40x4On4oa2iqo/cKGjev5VkDht8/FmO5vUAye8UMqs+htVCz+ZJCE/oGeMrvxCtX
-X-Gm-Gg: AZFdTZdZXc13CtKgMN2cEPubGffXJQeH8Bzt68SH9fXXAKIyH3YlVBVxFSquyDwaBrW
-	Dd1PjnuVHR6ZWhE7gBzgZqaui+90v6nC2gXlEuqaUpv9z26IjRlRUkl0eCMLE5R8z8LhJOFd8UV
-	utJ+FSWd0+auVZZ9+4j7NV0FQ/qRf2I6SeYMBs+I+MVkpNrQgcfKhGCWV+DUFmZ3aDqfMo1XokC
-	Bex6o1CBF93CsmUdR2MBupcm79ge7+/paN6K8Cr58Rp/LB6SqvQZKeMTEulkQDUVkSeHIPcrjpg
-	Q+03kSzDqAEfZHDR0Q6sHp4aXQ7m3PIq0ESLzunZkRAyy+cAbJgPhw5otthU3uUeg5gsSrLLfAo
-	OAyfzWod/OSM5ZoSI7UFhT9KkQyRQBYOGrW4b0UBobT6SHjkiYW685MmTL2YEa1DQaRbY0MqUFc
-	DulYrR/w==
-X-Received: by 2002:a05:6102:8491:10b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dd6c309e45mr527095137.3.1797515977948;
-        Thu, 17 Dec 2026 05:59:37 -0800 (PST)
-X-Received: by 2002:a05:6102:8491:10b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dd6c309e45mr527067137.3.1797515977503;
-        Thu, 17 Dec 2026 05:59:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c90202cf7bsm2244754a12.10.2026.12.17.05.59.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:59:35 -0800 (PST)
-Message-ID: <a2d99d6f-2247-4e64-b45e-682af61087eb@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 14:59:32 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id DF2C21F01565;
+	Thu, 17 Dec 2026 14:00:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797516004;
+	bh=8H93iqmjNuaoZuxzRHFhnf1HwoaiI0dRoCqBR3uHi3s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=n8ZZPvlwxCMBqyJBi7DSdpFp2jO91uLkPbbCqpWVlcoviA+L7mmmRN3wxkqWmq3lT
+	 7EOAmfejq0UMnP1BnBH8GGIGvZegmEYSI7/KLlMiywx0fmqIVzMJoiI08cSZSwj/7/
+	 TEk0s+UlxPcWWoQPCuhftNU2KteB0yOhpdf1Pi4lUR8XILVpPlcdPYpNFA1JXGOK5B
+	 ZLj5MYDmt/SQuzxcBkyGNhoQJVIVGkmw0VB4WlhD0fe82ZhnL4fIrQQEC05gvV2EHP
+	 IyysRyVBK1ny7mbqNUS7wtXNkwwlKYYgQkS72WjxS+k9Z+VeuNl4TfgJoXJV2DPriq
+	 8Fi8ErCwTCEAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6DBAB54CD9;
+	Thu, 17 Dec 2026 14:00:03 +0000 (UTC)
+From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 22:00:01 +0800
+Subject: [PATCH v2 1/2] dt-bindings: clock: hisilicon: Add Hi3516CV610 CRG
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,91 +82,204 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] media: venus: vote the CX corner from the venus OPP
- table
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Stephen Boyd <sboyd@codeaurora.org>,
-        Andy Gross <andy.gross@linaro.org>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab
- <mchehab@kernel.org>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Stanimir Varbanov <stanimir.varbanov@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-media@vger.kernel.org
-References: <20261217-fix-8996-venus-v1-0-f84dc98cad59@oss.qualcomm.com>
- <20261217-fix-8996-venus-v1-3-f84dc98cad59@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217-fix-8996-venus-v1-3-f84dc98cad59@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-hi3516cv610-clk-v2-1-f51053c3d8b1@gmail.com>
+References: <20261217-b4-hi3516cv610-clk-v2-0-f51053c3d8b1@gmail.com>
+In-Reply-To: <20261217-b4-hi3516cv610-clk-v2-0-f51053c3d8b1@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516001; l=5252;
+ i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=p4mf+eRIodcA88xlfw+jT2nFFWAdI3fAF/jgK8/5N6U=;
+ b=zKoB/WGYI8MTf77aYv/pOZD1E7VYn2nojyaICtusJBykkarx3H1Z3XGqmVSmhwP7vdjfivk+z
+ Rl6Rcn+Q1+GBbugTDFuJ7NsCUw6GNLzos9wp/WyhAB+iju0LSCXdR3V
+X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
+ pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
+X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
+ auth_id=1873
+X-Original-From: Liu Yufei <lyf98405@gmail.com>
+Reply-To: lyf98405@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23eaca cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=t7f_R0eKAGQQdc0g3wMA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-ORIG-GUID: jBDIfzIgwXVyrpkP8zdPjaHv3Scv0-6_
-X-Proofpoint-GUID: jBDIfzIgwXVyrpkP8zdPjaHv3Scv0-6_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX7gOcz8qSoOku
- mkhz/N73mypXor8yjSzC74EzuE/Vxofhs5xLTadekyKsk4dDsJ5HmEYop1HPhiGi36EQaxHbjBF
- hs9uPlv0jCT89MwPLE1VlV9C8liiKGFmJNNSYTpTNggjPsHo5DUNSPV1dqOEpxSVKY+eewNK2DI
- oyykID9LM0ZB9m7AA3QbHpR8Jkrpjx62UMhcvJHIo5NTu3GpADVvHPAaGHxehC0cRcUHDjm77+8
- 1I0FniGIRdtJtbLSREiHOsn/Z6SueChDns9AuOYXuYKe/ZSGtHfYX6zWurCEjJBsB8iKBbpHMbH
- noHKks2VgaGrgL82A54AjDn0NtqN5FO/wjSTVrF+pibjD8GFJWIAfeuGKXmZVxSTNbXTtDw2Zr/
- voWi3j1W8LOf+tW/DXpKebgKFzYoCfq+cIl/w8tJkgphGu6fkKAScTt2pIcrcabgsV2w8xujUnN
- VpFAftEtHfiv66IWkRA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX+MlpmdPcRLE3
- j/lyTSOzPE+x68+TBnQC9F9znHzXgRO8PyhjMKOJR4VFUgowdGTDehTaMjgLnKYNKGL2Wi4kX8c
- f68y7Ph2K3aTzUh5caMwD9mz2Oi1qSA=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170055
 
-On 12/17/26 2:35 PM, Dmitry Baryshkov wrote:
-> MSM8996 casts no voltage-corner vote at all.  core_get_v1() only calls
-> devm_pm_opp_set_clkname(), so the OPP table stays empty and
-> dev_pm_opp_set_rate() degrades to a plain clk_set_rate(): the venus core
-> clock is taken up to 520 MHz for 4K without anything asking for the
-> corner that rate needs, and every genpd in the chain reports a
-> performance state of 0.
-> 
-> Consume an operating-points-v2 table in core_get_v1() so the OPP core can
-> translate the requested core clock rate into a performance state.  With
-> the MMSS clock controller made a consumer of the CX rail in the device
-> tree, gdsc_register() turns its top-level GDSCs into subdomains of CX, and
-> a performance state requested on the venus device propagates
-> VENUS_GDSC -> MMAGIC_VIDEO_GDSC -> CX.  This matches downstream, which
-> votes CX (pm8994_s1) for the whole MMSS clock tree and never votes MX from
-> MMSS at all.
-> 
-> -ENODEV is tolerated so that platforms without an OPP table in the device
-> tree keep working unchanged.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
+From: Liu Yufei <lyf98405@gmail.com>
 
-I hope we can make a switch soon.
+Add Devicetree binding schema and clock/reset ID definitions for the
+HiSilicon Hi3516CV610 Clock and Reset Generator (CRG).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+---
+ .../clock/hisilicon,hi3516cv610-clock.yaml         | 65 +++++++++++++++++
+ include/dt-bindings/clock/hi3516cv610-clock.h      | 84 ++++++++++++++++++++++
+ 2 files changed, 149 insertions(+)
 
-Konrad
+diff --git a/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv610-clock.yaml b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv610-clock.yaml
+new file mode 100644
+index 000000000..e9648cb8b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/clock/hisilicon,hi3516cv610-clock.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/clock/hisilicon,hi3516cv610-clock.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HiSilicon Hi3516CV610 Clock and Reset Generator (CRG)
++
++maintainers:
++  - Liu Yufei <lyf98405@gmail.com>
++
++description: |
++  The HiSilicon Hi3516CV610 Clock and Reset Generator (CRG) provides clock
++  muxing, gating, and software reset control for the SoC peripherals.
++
++  See also:
++    dt-bindings/clock/hi3516cv610-clock.h
++
++properties:
++  compatible:
++    const: hisilicon,hi3516cv610-clock
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++    description: External 24 MHz reference oscillator
++
++  '#clock-cells':
++    const: 1
++
++  '#reset-cells':
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - '#clock-cells'
++  - '#reset-cells'
++
++additionalProperties: false
++
++examples:
++  - |
++    osc24m: oscillator {
++        compatible = "fixed-clock";
++        #clock-cells = <0>;
++        clock-frequency = <24000000>;
++    };
++
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        clock-controller@11010000 {
++            compatible = "hisilicon,hi3516cv610-clock";
++            reg = <0x11010000 0x5000>;
++            clocks = <&osc24m>;
++            #clock-cells = <1>;
++            #reset-cells = <1>;
++        };
++    };
++...
+diff --git a/include/dt-bindings/clock/hi3516cv610-clock.h b/include/dt-bindings/clock/hi3516cv610-clock.h
+new file mode 100644
+index 000000000..f88a5906e
+--- /dev/null
++++ b/include/dt-bindings/clock/hi3516cv610-clock.h
+@@ -0,0 +1,84 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) 2026 Liu Yufei <lyf98405@gmail.com>
++ */
++
++#ifndef __DT_BINDINGS_CLOCK_HI3516CV610_H
++#define __DT_BINDINGS_CLOCK_HI3516CV610_H
++
++/* Mux clocks */
++#define HI3516CV610_CPU_MUX		0
++#define HI3516CV610_FMC_MUX		1
++#define HI3516CV610_MMC0_MUX		2
++#define HI3516CV610_MMC1_MUX		3
++#define HI3516CV610_UART0_MUX		4
++#define HI3516CV610_UART1_MUX		5
++#define HI3516CV610_UART2_MUX		6
++#define HI3516CV610_I2C0_MUX		7
++#define HI3516CV610_I2C1_MUX		8
++#define HI3516CV610_I2C2_MUX		9
++#define HI3516CV610_ETH_MUX		10
++#define HI3516CV610_PWM1_MUX		11
++
++/* Gate clocks */
++#define HI3516CV610_FMC_CLK		12
++#define HI3516CV610_MMC0_CLK		13
++#define HI3516CV610_MMC0_HCLK		14
++#define HI3516CV610_MMC1_CLK		15
++#define HI3516CV610_MMC1_HCLK		16
++#define HI3516CV610_UART0_CLK		17
++#define HI3516CV610_UART1_CLK		18
++#define HI3516CV610_UART2_CLK		19
++#define HI3516CV610_SPI0_CLK		20
++#define HI3516CV610_SPI1_CLK		21
++#define HI3516CV610_I2C0_CLK		22
++#define HI3516CV610_I2C1_CLK		23
++#define HI3516CV610_I2C2_CLK		24
++#define HI3516CV610_ETH0_CLK		25
++#define HI3516CV610_FEPHY_CLK		26
++#define HI3516CV610_EDMAC_AXICLK	27
++#define HI3516CV610_EDMAC_APBCLK	28
++#define HI3516CV610_GPIO0_CLK		29
++#define HI3516CV610_GPIO1_CLK		30
++#define HI3516CV610_GPIO2_CLK		31
++#define HI3516CV610_GPIO3_CLK		32
++#define HI3516CV610_GPIO4_CLK		33
++#define HI3516CV610_GPIO5_CLK		34
++#define HI3516CV610_GPIO6_CLK		35
++#define HI3516CV610_GPIO7_CLK		36
++#define HI3516CV610_GPIO8_CLK		37
++#define HI3516CV610_GPIO9_CLK		38
++#define HI3516CV610_GPIO10_CLK		39
++#define HI3516CV610_LSADC_CLK		40
++#define HI3516CV610_PWM1_CLK		41
++#define HI3516CV610_TIMER01_APBCLK	42
++#define HI3516CV610_TIMER01_CLK		43
++#define HI3516CV610_TIMER23_APBCLK	44
++#define HI3516CV610_TIMER23_CLK		45
++
++/* Resets */
++#define HI3516CV610_RST_CPU0_CORE	0
++#define HI3516CV610_RST_CPU1_CORE	1
++#define HI3516CV610_RST_EDMAC		2
++#define HI3516CV610_RST_MMC0_CRG	3
++#define HI3516CV610_RST_MMC0_DLL	4
++#define HI3516CV610_RST_MMC0_SAMPLE	5
++#define HI3516CV610_RST_MMC0_CARD	6
++#define HI3516CV610_RST_MMC1_CRG	7
++#define HI3516CV610_RST_MMC1_DLL	8
++#define HI3516CV610_RST_MMC1_SAMPLE	9
++#define HI3516CV610_RST_MMC1_CARD	10
++#define HI3516CV610_RST_ETH0		11
++#define HI3516CV610_RST_FEPHY		12
++#define HI3516CV610_RST_UART0		13
++#define HI3516CV610_RST_UART1		14
++#define HI3516CV610_RST_UART2		15
++#define HI3516CV610_RST_I2C0		16
++#define HI3516CV610_RST_I2C1		17
++#define HI3516CV610_RST_I2C2		18
++#define HI3516CV610_RST_SPI0		19
++#define HI3516CV610_RST_SPI1		20
++#define HI3516CV610_RST_PWM1		21
++#define HI3516CV610_RST_LSADC		22
++
++#endif /* __DT_BINDINGS_CLOCK_HI3516CV610_H */
+
+-- 
+2.53.0
+
+
