@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538815;
-	b=o3YhAo0JdjgyJff6RJR5GqSR096m4v5EdefGWvR+wS1XBQ+jfEiuXDYaCoNYNFOqsR0O
-	 noYMy9dcXUSWI9eKAJsgOaBnZ0dpMOtnUB0W3y8Vzmpb69Taf0b96EL2Xy7lNYYGE+ikc
-	 tNXcyPSDYXkO8/aKcPRBP1+oXJJaI8jQ7c9APSf+jCf0Uveig9AmSXuzgo2z/AbUiOg8G
-	 GwDNVQ97YYFkM/JwpJ8OwYqPqA/V4x9NIVgv6rKqtlm84gF8fRucCTAvlTHzsyl79SD1X
-	 VYTqO1i7paxObpk5hg/gLf5r0ewDK1xcVOEwsXpF7+AL1Usq5C/e1ifDhQeWhldFyCA==
+	t=1797538966;
+	b=Xndx0+6CxsZBeB+IpY7WtsEy1V24zCRYtBLA0OQXm3R03nGpYslNnseQHsZscQWvdZVy
+	 QW3ClXjd1D+MYw4DLB02k5wyMFfcCz3uowQXXdwMCZC7gB+k6jbKpZbutXHfk1iUdnZFg
+	 H/x0Rffy6GCnKED+PqCJOSkzsu1plYMWjbiZUzA5zzFwZ7Yp95o1HEH2N9FNu4YCz+mfh
+	 QKy5tSKsNrbB5svHJDaEdcx8EvGgFSCJymPN/WD17kuUKHZBMmAIZ+Dm6IAMwl5vR8zaX
+	 4zU3s0hDTnF+8SZI2v2k7LDKzlXM3+q8iUWDW5iGGIXhkzXAWUhO4eOolr3ofOFKsug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538966;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
-	b=3hnEdBJF7QqPHFjVoNLdKxRKTwjp8w7eJjoNPnwWF4lExH6XgQ4hvwKiaBsUc3Jc1X10
-	 fAEouKLHwBl2KUOz/3fkxvbnhEgaE7soGaai+0bSb177HD1/YSjA6OWdieR253R6X5gWQ
-	 Is0i34JGxc0uQoXOZ5A+lwAqDnLLxPODGb0I7zSoeLekQ3IZtev3Q6yIKDFBDhmxR0AEj
-	 I8zGQE3wCpExJyt/0JFRjtrC6nSn866DKxbePXWfcBRf/cL/LPSLOFpnqSWC7kiEmFQpx
-	 t+S5D88InmvETiPOtM45HXnjBt8qUW2VrzOJ5FPICoWz34eeupziLa//+G0LkEn6EMw==
+	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
+	b=yExN935sWWCS+YtzuOzkQMuGMNF+wABi6f1IpB56q/hc+lTeJS+l0ZmP2v9NydlTZADT
+	 RmKiwDN1Db2coiWnZwJyVh5Oina3b+geRu6vQjEmE5HLC5lmdFk49BJ92qxsDH4XZJHEI
+	 d9iTcvrcr03FE6wEf0A15tCM4xV6VmKmXHOKDov8wdoD+8hco83/rEHP5eeYqsTwxYete
+	 HhLIiwctVH1l0q242bBuFTEGBBQTQzecuVDl5Wj36D81nUzL+IQbtBHzStr7Mq3HQR+Mo
+	 KkLsH4nYNjVgK6qFWlZbIHq4vAgosFPvQRSmHDTyf27Id+RxWbN8nimY8QXB8WLJZ4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AFF6606A32D;
-	Thu, 17 Dec 2026 20:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D074606A31D;
+	Thu, 17 Dec 2026 20:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IScGSO7p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA301F000D9;
-	Thu, 17 Dec 2026 20:20:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD6A1F000D9;
+	Thu, 17 Dec 2026 20:22:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538814;
-	bh=DuSoKBM+HevRhIUOA8kdkZhdmwgAP5VMwndlVXEyJDY=;
+	s=k20260515; t=1797538966;
+	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IScGSO7p5N1TS5BU9bQG6oz/HUWNiU7fSn6qb0NEDPVuJM2gfeBbuN3+URhxmE7D8
-	 HUn2FS2oq/HH5p+xZilmD/+5vxYQyfNSigBTJd39QBWqhpvKHJDIwBDf+aTskU1WFY
-	 E5E/fclJBqwCPPhpW+OQnyJxsiVu34z4zsh/LchM81PC37x5mYasuPcAViWJrCKn13
-	 FRRciMOqV7wYU7t9fhzVn1c5LYZvBU2XES5BDTUATtlRgT9Hk6THY6rBjF/ZjuH6Fd
-	 0CL1NTloIkxhr01+fl1lKagK8gcEr30XYcWfSDfNmYGDXhEcVnZDsX5OJiJJEarzHi
-	 855LaeT0mHAjQ==
-Date: Thu, 17 Dec 2026 20:20:10 +0000
+	b=G6yek8V1wq+tFxz0sAm06EsY2NRUvM9SgeDFLZV5AGrfkc7WV2kAQdmB49n6E1Q17
+	 rI1rlIroaiCqg1+LxuFzM2S7FlyENthsduXRUQjFqzR3zq4YPRBrE5jEosz8k+Id25
+	 oXfHjowyjmgHNNY9AB9UrHxwzeHC4eriCDH22qarVgMzBn3+YhaX0DA0R6dXKkLTAa
+	 Bak3CFH//Ek52ntIHIu1SI01WeoZVtzTFOlnH5ptOQCmzo20/kYm+MXq6pkbuZh1HV
+	 H/NpiWS0rxTiP/3FbgvqP/9Z0Eu6NKoTuNwp7jiUL8vKpgxNKXusjfCxLtEi0aGbmv
+	 UcaHlmoaCaPuA==
+Date: Thu, 17 Dec 2026 20:22:41 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Alexander Stein <alexander.stein@ew.tq-group.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
+To: jimmie.lin@gmail.com
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Matthias Kaehlcke <mka@chromium.org>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: usb: microchip,usb5744: add support
- for USB5734 hub
-Message-ID: <20261217-handwrite-unselect-e5335a98b3f9@spud>
-References: <20261217075706.3505976-1-alexander.stein@ew.tq-group.com>
- <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
+Message-ID: <20261217-hardener-dividers-f9c7bbbc6af7@spud>
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+ <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,105 +66,71 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xDjK/CpgEhbjsHvX"
+	protocol="application/pgp-signature"; boundary="5JiFyNWAwJzbzw2n"
 Content-Disposition: inline
-In-Reply-To: <20261217075706.3505976-2-alexander.stein@ew.tq-group.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
 
---xDjK/CpgEhbjsHvX
+--5JiFyNWAwJzbzw2n
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 08:57:02AM +0100, Alexander Stein wrote:
-> From: Markus Niebel <Markus.Niebel@ew.tq-group.com>
->=20
-> USB5734 has nearly the same features and interfaces. The main difference
-> is special Mode allowing to reverse the direction of the upstream and the
-> first downstream port ("Flex Connect"). This feature is accessible at pow=
-er
-> up time per hardware design or at runtime. Runtime support can be added l=
-ater
-> if needed.
->=20
-> Add the USB5734 as compatible.
->=20
-> Signed-off-by: Markus Niebel <Markus.Niebel@ew.tq-group.com>
-> Signed-off-by: Alexander Stein <alexander.stein@ew.tq-group.com>
+On Thu, Dec 17, 2026 at 12:20:20AM -0500, Haipeng Lin via B4 Relay wrote:
+> +
+> +    pio: pinctrl@10005000 {
+
+nit: drop the label.
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
-> ---
-> Changes in v3:
-> * Updated description for new USB hub
-> * Added the new HUB to the property constraints
+> +        compatible =3D "mediatek,mt6835-pinctrl";
+> +        reg =3D <0x10005000 0x1000>,
+> +              <0x11b10000 0x1000>,
+> +              <0x11c40000 0x1000>,
+> +              <0x11d10000 0x1000>,
+> +              <0x11d30000 0x1000>,
+> +              <0x11d40000 0x1000>,
+> +              <0x11e30000 0x1000>,
+> +              <0x11eb0000 0x1000>,
+> +              <0x11ec0000 0x1000>,
+> +              <0x11e60000 0x1000>,
+> +              <0x11ee0000 0x1000>,
+> +              <0x11de0000 0x1000>,
+> +              <0x1c01e000 0x1000>;
+> +        reg-names =3D "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", =
+"rt",
+> +                    "eint-w", "eint-e", "eint-s", "eint-c";
+> +        gpio-controller;
+> +        #gpio-cells =3D <2>;
+> +        gpio-ranges =3D <&pio 0 0 213>;
+> +        interrupt-controller;
+> +        interrupts =3D <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        #interrupt-cells =3D <2>;
+> +
+> +        i2c1-pins {
+> +            pins-bus {
+> +                pinmux =3D <PINMUX_GPIO129__FUNC_SCL1>,
+> +                         <PINMUX_GPIO130__FUNC_SDA1>;
+> +                bias-pull-up;
+> +            };
+> +        };
+> +    };
 >=20
->  .../devicetree/bindings/usb/microchip,usb5744.yaml   | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml=
- b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> index c68c04da33998..37a106e91d41f 100644
-> --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
-> @@ -4,7 +4,7 @@
->  $id: http://devicetree.org/schemas/usb/microchip,usb5744.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
-> =20
-> -title: Microchip USB5744 4-port Hub Controller
-> +title: Microchip USB5744 / USB5734 4-port Hub Controller
-> =20
->  description:
->    Microchip's USB5744 SmartHubTM IC is a 4 port, SuperSpeed (SS)/Hi-Spee=
-d (HS),
-> @@ -13,7 +13,8 @@ description:
->    (LS) USB signaling, offering complete coverage of all defined USB oper=
-ating
->    speeds. The new SuperSpeed hubs operate in parallel with the USB 2.0
->    controller, so 5 Gbps SuperSpeed data transfers are not affected by sl=
-ower
-> -  USB 2.0 traffic.
-> +  USB 2.0 traffic. USB5734 is a similar hub with additional FlexConnect,=
- which
-> +  allows switching upstream/downstream direction on port 1.
-> =20
->  maintainers:
->    - Michal Simek <michal.simek@amd.com>
-> @@ -22,6 +23,9 @@ maintainers:
->  properties:
->    compatible:
->      enum:
-> +      - usb424,2734
-> +      - usb424,5734
-> +      - microchip,usb5734
->        - usb424,2744
->        - usb424,5744
->        - microchip,usb5744
-> @@ -61,7 +65,9 @@ allOf:
->        properties:
->          compatible:
->            contains:
-> -            const: microchip,usb5744
-> +            enum:
-> +              - microchip,usb5734
-> +              - microchip,usb5744
->      then:
->        properties:
->          reset-gpios: false
 > --=20
-> 2.55.0
+> 2.56.1
 >=20
 >=20
 
---xDjK/CpgEhbjsHvX
+--5JiFyNWAwJzbzw2n
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRD+gAKCRB4tDGHoIJi
-0qiZAP9t/exXs5jqyDQhJG4G15Dxkq4mPTaM+Eptsj0poUPb5QEA/iZSMLCxsTtb
-n6llqf5hYKyuof7n+wxoQ+xKdxf2OAM=
-=uXma
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayREkQAKCRB4tDGHoIJi
+0gpkAP9gtWlI/RUqkXHsgdh4ndmTm1NBEx/DYkoHGj2cuG1nvwEAmamDBxZhtQhr
+kq5/1O3hlWEMK7cbVBZqpTzMbJMF1g4=
+=+DCL
 -----END PGP SIGNATURE-----
 
---xDjK/CpgEhbjsHvX--
+--5JiFyNWAwJzbzw2n--
