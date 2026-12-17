@@ -1,124 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505475;
-	b=dKvebYWDXbW+GHqDsQQdMKl5+41507qjz2djhOSwHhd8CLTfnXc5imjlZU1SGnYnfWls
-	 eSB9q4bivH1FWd14RfnCJ1cFNWgkE2HVP9zaqp2vPK8B9V7jRN/MuwY6tD11z6BZwFhCF
-	 HSz2V5R1MqYdQaNnAz71SYxEALyuk9GsD0u7e5+Po2Be9rF3jl/flcL02LXjS7sO8GKMu
-	 Joqy88b7m+05r1LAstIE/JugAiZZhd+pipj8i3BIc/euzZJqttli/6vwBxiF69Slp1S8/
-	 /HGoECjhbdMXtYTabVIGKmCcWP85ulBDHzNzxobiW3AavGxik8MBd9Lm8xp11SZXgrA==
+	t=1797505695;
+	b=JYxupOQ4YAyPFq2M5i25nuGulz3FpYudCD3l+NqDPX9O1BUCUKk+nIMP/1GBTP6AXKLu
+	 2H3dSrDSVhu/iZQPTEIWuF5vukymz6hDafWbJ20TCEyQrp6H2FL1rYGrSCG9TqLYkNFQC
+	 1bNJXt/uyZG6dYa2znjT8UB363CyL2J+1TnedGAEWB2k32k1hDdlUM8P/FG1Z0vLKCOtK
+	 Q8Qet1F4c0+fm/hxZiOIt3Yf8hWPt8iHlKtlC2NRkMOxVwyPVt2eq/+g9b48gnHEGJdwS
+	 7aUu6u+/nOKyQ5eO+/OtT1g04mL6RrocVy5BFmnaaXmG/m5kswwXb220oQnb9EORjEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505475;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
-	b=kzKwcRktYGIZ8no8esknRl+3upgbRELMqWr5R4o+8XKVhdcnQvjDDs9jhh/kRDC43XLo
-	 Wv1cV8PbqwipvfUbqKYODJVVubt84HqLyIfVajPAGkdsqjAuB0EsbYYFwqY+u5Gg2ZedZ
-	 wpZVABdlzqpXZQFXWVkkQuT7pBq9zQQPqpo3JpIB9zAf3/dUKbLyu5+ngEE1ziOhfNlCA
-	 myc5hR1ZHB3UTQKajsdDqBfVAfkZhNvzEn+1lN/FB3rs+8CHE2EMpqVY5c23pzQNKF5zF
-	 95mRazYe3dmGQkvSAc63K5vIYWoslKQqCBVAMbBec/o6Fx1eg7zGirwfrrgDS25eYyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505695;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/Rx+bNSzzNuA8yaXaCrB6lUqaMRPqzdRsLF/z3FvEJM=;
+	b=bylIUCSIM7dvAO0944J44XEtuSOX2EesI2dBJZOrmeu7kA3f0OH4XekjJ1T7d7qxokSg
+	 maytdRTODDpLiHukRaAsrzbzKoU70iu/3H9OcxJCE/RRvuYXdJltK0Ghodh4KR/C3IuDj
+	 DvjsYfjdVM3gVkmbpLmaL/a9DpXycaABnMoUNDgDSDUcgFx16xJdSKxUXi1BSVOQ8TbR+
+	 gcRnXpZszb93hXMV3TlpX+0UgCSJGvEktTLl3HoOxLipP/z7KofLkL2zHG09iloympCWd
+	 QcSkHtcycaDb1A+KrQSf6HM7VdTLbJfiF96cqbTJjDnzsCNoN1st/oGZcNuXR2YNGGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="DdH/0WWe";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dfSt1W10;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0440606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0440606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B8zjHaTE;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33256606A31D;
+	Thu, 17 Dec 2026 11:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33256606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DdH/0WWe;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dfSt1W10
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797505473;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
-	b=DdH/0WWe1hS3zmev8rtb2VmzjjZm6oSwSeGQ9AmMy+4yL2Blj3+jD/Nq9LYjWX3Z9uH8MM
-	h0eme6/2d1vxc8KlkPtx3xOqNTelH5ke3gHlCoFqdwKKMJrJsh5/Uak5QR/ntoBZSRi5KW
-	SGb5zN8C7OpR2RDzEMEKYPpnSHbdkDA=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-645-p2vpelrsMAaIU2QxVSOaMw-1; Thu, 17 Dec 2026 11:04:32 +0000
-X-MC-Unique: p2vpelrsMAaIU2QxVSOaMw-1
-X-Mimecast-MFC-AGG-ID: p2vpelrsMAaIU2QxVSOaMw_1797505471
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4deca7972c7so563914f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:04:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797505471; x=1798110271; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
-        b=dfSt1W10FVEbHcfAR/2I8VB80ONQh2FI/mLdEA5LPvDPd6h1tZVOcmLbzgZPdkxnrC
-         otPrLIn6cGYCoZntv+UywQ3sxQTXG6ZfinWyTjUFP4bvMLQSQRAj2M+ESuy0c96gOgcP
-         LgScihYuVGixw/Fq5z18PQdgn5tO1VAgmaP8GBgWs8XoACee8E92YOJ1zUYdQ1xOJjsn
-         Vpx+aik/e9xNpOIaCmQf0JJ1aCX6jZiwfPHu3txvZQf43unhKB1mgG7Koh8Q5VdAEheF
-         4SGNI3zz9o3DSfRUFZaguZRSOZKJi7QaJfltoF6Jf11T2Cso/7O2bAobf2ROl7i8hlln
-         WMnA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797505471; x=1798110271;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kFjMzN3Z59m41J0Amlg1Lig9mvxnHCJqigC2Nuh6owc=;
-        b=ijK4Pz8TeBkdB1iPhA/6JOWiQG7VHZBuzIEvN7kHnhQFn7e6rnRAErOTvIsXFRE7Vx
-         zEu41oyXCGos319bzQ/tP6qjEvk7oPLPoPwB8V6K38Z5ZFR+tr4ZMZKRZGCgqN5nmFOi
-         xeWr14emXIORM//+YT78A315PCvdX0b2L15JgiVAqvpAjXsxx7ZCHYRDrAvPyxiqhsYx
-         M8WWAzqBLBR+C8geIcTspqOq11qBW1eE2c6XOD9LfOeeygeB89uk041JAkS6/33sbGPg
-         hku/Wmoa46Hv2bc955KIyP74ItOeN84Et2oDOMiJZAttG29dgCH3jNjn6d3vDbFQ1RCG
-         q8Sg==
-X-Forwarded-Encrypted: i=1; AL+hErEN8/R0Qv/vpV/H/qd/f5pmPqfaEtdi36q6qRq5YbEla1ShoqvuFIvsHl1DMR9wI2IyU5RdZI19kSmC@vger.kernel.org
-X-Gm-Message-State: AB4q+uET5wTkz8tIqH3UrnjtBPSkGDmvV9xH1dJWUsLFFYVkvkmGK27a
-	JyDmHdsqZE7rChi7CU6n5Tzw96dMk7M9DajgL5xjN/xIBzNcquRnlHzIVDROFidH8dQhRxOD6HJ
-	2RbBb7fCnMeYg962GP4ump8nZiYFvtailGXIsaKN4CkoG4bQXX1htFESuo03IiVw=
-X-Gm-Gg: AZFdTZdQDj0DMtSWtu/BKV7qU8d4M6vHsZiYKugxm33aoypGGZDsz3dxYnI4uFEjVBd
-	DeQkxq4H9EyTCuj8jOaTl5R28zxLANvBg6nZga45FBjK/LFwocE3jDZTJtEMWPiKa804f7FHd1W
-	SuWJ+4pmd+cARSwNv/3oxCrZNBIshXQajJJaqahU9KCy7MNNeBaInWSBX8yNZABcd4AuOVevXSC
-	43jF0pMYcq5DXdJYtuDzm16XUEj6RIufyInzS4Kuipvi9vE+Z0vyye7QzB7qio+DyFWEZEgIA4a
-	qUqSRFw7NydZTK8SxfYZSJnVy5QuihI2/eL9Fq448+C7YzlsRSRnoWGvQ+4WQL2tjkYbbNgL2KK
-	NrbDniBTxLelvDH4YIQj+ak0AeLZ6iWBLlzBqOKjKuFTfx4BHvyYw9jw7a7yPd2MPIDVusL6zHo
-	5mbPU0sMPB1AT64zBjaUnoB8WQ9UAQ0ZzEor4/KiPM4xoxF5/k6w==
-X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4ec1d79c43fmr2430770f8f.12.1797505470831;
-        Thu, 17 Dec 2026 03:04:30 -0800 (PST)
-X-Received: by 2002:a5d:6f0b:0:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4ec1d79c43fmr2430697f8f.12.1797505470154;
-        Thu, 17 Dec 2026 03:04:30 -0800 (PST)
-Received: from localhost (62-151-111-63.jazzfree.ya.com. [62.151.111.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm11719282f8f.31.2026.12.17.03.04.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:04:29 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Maarten
- Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: =?utf-8?Q?Nicol=C3=A1s?= Antinori <nico.antinori.7@gmail.com>, Brigham
- Campbell
- <me@brighamcampbell.com>, Christophe JAILLET
- <christophe.jaillet@wanadoo.fr>, Jori Koolstra <jkoolstra@xs4all.nl>,
- Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
- OLED controller
-In-Reply-To: <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
-References: <cover.1795008752.git.nico.antinori.7@gmail.com>
- <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com>
-Date: Thu, 17 Dec 2026 12:04:28 +0100
-Message-ID: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=B8zjHaTE
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ECD6E1476;
+	Thu, 17 Dec 2026 03:08:05 -0800 (PST)
+Received: from [10.41.1.20] (unknown [10.41.1.20])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9945E3F86F;
+	Thu, 17 Dec 2026 03:08:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797505688; bh=hVk2PS+RpS97OVH2y/1EuWUj2L2Ai58G1KFKUbeXmrU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=B8zjHaTEpm8vwTfmtIWRiDr9J0fjWWgQdIuVNiRQypgpsQvvwhxhS/B7EJG56DFA9
+	 ZyZYZgeSSfTPWDr9Sa667ipijuxKJaf7Pv5LiaeesyiP4Mqovwc/aVBo5W3KT7r98s
+	 hYDxdRpoFKARhskeM+OPzBPx5WfKgMYTS5n7wd3k=
+Message-ID: <0ceebb21-9321-4e54-84ce-2c11dbc0cc01@arm.com>
+Date: Thu, 17 Dec 2026 12:08:03 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,184 +53,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/6] firmware: smccc: Add support for Live Firmware
+ Activation (LFA)
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Salman Nabi <salman.nabi@arm.com>, Vedashree Vidwans
+ <vvidwans@nvidia.com>, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
+ Nirmoy Das <nirmoyd@nvidia.com>, vsethi@nvidia.com,
+ Varun Wadekar <vwadekar@nvidia.com>,
+ Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Mark Rutland <mark.rutland@arm.com>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>
+References: <20261214150734.984329-1-andre.przywara@arm.com>
+ <20261214150734.984329-3-andre.przywara@arm.com>
+ <dc3ee02d-b6ba-47dd-975d-bbabd0ff690f@arm.com>
+ <2026121506-state-pelvis-bf9d@gregkh>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <2026121506-state-pelvis-bf9d@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com> writes:
+Hi Greg,
 
-Hello Nicol=C3=A1s,
+On 12/15/26 13:29, Greg KH wrote:
+> On Tue, Dec 15, 2026 at 01:16:07PM +0100, Andre Przywara wrote:
+>> Hi Greg,
+>>
+>> can I pique your interest in this new sysfs interface I am proposing, under
+>> /sys/firmware? That's about an interface to trigger firmware updates without
+>> a reboot, described in an Arm spec called "Live Firmware Activation" [1].
+>> All we bascially need is a way for userland to trigger SMC calls to the
+>> platform firmware, which handles the magic.
+>>
+>> I am mostly interested in a high level view whether this interface makes
+>> sense, or if there is a better way to address this.
+>> Some overview is in the commit message below here, also in the top comment
+>> in the actual code, just a bit more below.
+>>
+>> Link for the whole series:
+>> https://lore.kernel.org/linux-arm-kernel/20261214150734.984329-1-andre.przywara@arm.com/
+>> [1] Spec: https://support.arm.com/documentation/den0147/latest/
+> 
+> Top posting?  Ick.
 
-> Chipwealth CH1115 is a controller for monochrome dot matrix OLED panels.
->
-> Add DRM support for this chip using i2c bus and the MAINTAINERS entry
-> for this driver.
->
-> Signed-off-by: Nicol=C3=A1s Antinori <nico.antinori.7@gmail.com>
-> ---
+Yeah, sorry, didn't know where to put it else, really, because it's a 
+top level question ;-)
 
-[...]
+> ANyway, no, I'm not looking at any new features until the new year, just
+> resend it then please.
 
-> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
-> +				  const struct iosys_map *vmap,
-> +				  struct drm_framebuffer *fb,
-> +				  struct drm_rect *rect,
-> +				  struct drm_format_conv_state *fmtcnv_state)
-> +{
-> +	unsigned int dst_pitch;
-> +	struct iosys_map dst;
-> +
-> +	dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
+Fair enough, I will need to send something after -rc1 anyway.
 
-I think this needs to be after you calculate the rect? And then do
+> 
+> And userspace shouldn't be triggering firmware loading, that way lies
+> deadlocks and other nightmares, you need to prove our existing api and
+> interface doesn't work properly for you today, in great detail why.
 
-        dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
-> +
-> +	rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
-> +	rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGHT)=
-, ch1115->height);
-> +
-> +	rect->x1 =3D (rect->x1 / 8) * 8;
-> +	rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch1115-=
->width);
-> +
-> +	iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect->=
-x1 / 8);
-> +	drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_state);
-> +}
-> +
+It's not about loading, that is done independently, with any of the 
+existing mechanisms.
+It's about triggering the "activation", so that the updated firmware 
+actually restarts, and the changes become available immediately, without 
+waiting for a reboot.
+Yes, that sounds whacky, but would be really restricted to fixes, like 
+CPU errata workaround or the like. And "firmware" is really wide here, 
+so might include board controller firmware and such.
 
-[...]
+Anyway, happy to wait for January to rekindle this discussion then.
 
-> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
-> +{
-> +	struct drm_device *dev =3D &ch1115->dev;
-> +	int ret;
-> +
-> +	ret =3D drmm_mode_config_init(dev);
-> +	if (ret)
-> +		return ret;
-> +
+Thanks,
+Andre
 
-Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
-think you need to allow the max width/height to be bigger. Otherwise the
-framebuffer can't be bigger than the panel size. I suspect things like
-console scrolling with fbcon to not work in this case.
-
-So you need something like the following:
-
-        dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width, =
-DRM_SHADOW_PLANE_MAX_WIDTH);
-        dev->mode_config.max_height =3D max_t(unsigned long, ch1115->height=
-, DRM_SHADOW_PLANE_MAX_HEIGHT);
-
-> +	dev->mode_config.min_width =3D ch1115->width;
-> +	dev->mode_config.max_width =3D ch1115->width;
-> +	dev->mode_config.min_height =3D ch1115->height;
-> +	dev->mode_config.max_height =3D ch1115->height;
-> +	dev->mode_config.preferred_depth =3D 24;
-> +	dev->mode_config.funcs =3D &ch1115_mode_config_funcs;
-> +
-> +	return 0;
-> +}
-
-> +static int ch1115_primary_plane_helper_atomic_check(struct drm_plane *pl=
-ane,
-> +						    struct drm_atomic_commit *state)
-> +{
-> +	struct drm_plane_state *new_plane_state =3D drm_atomic_get_new_plane_st=
-ate(state, plane);
-> +	struct drm_crtc *new_crtc =3D new_plane_state->crtc;
-> +	struct drm_crtc_state *new_crtc_state =3D NULL;
-> +
-> +	if (new_crtc)
-> +		new_crtc_state =3D drm_atomic_get_new_crtc_state(state, new_crtc);
-> +
-> +	return drm_atomic_helper_check_plane_state(new_plane_state, new_crtc_st=
-ate,
-> +						   DRM_PLANE_NO_SCALING,
-> +						   DRM_PLANE_NO_SCALING,
-> +						   false, false);
-
-Most drivers that use a shadow-buffer also do:
-
-
-	ret =3D drm_atomic_helper_check_plane_state(plane_state, crtc_state,
-						  DRM_PLANE_NO_SCALING,
-						  DRM_PLANE_NO_SCALING,
-						  false, false);
-	if (ret)
-		return ret;
-	else if (!plane_state->visible)
-		return 0;
-
-and I think you should add the same guard.
-
-> +}
-> +
-> +static void ch1115_primary_plane_helper_atomic_update(struct drm_plane *=
-plane,
-> +						      struct drm_atomic_commit *state)
-> +{
-> +	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
-ate(state, plane);
-> +	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
-state, plane);
-> +	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
-ne_state(plane_state);
-> +	struct drm_framebuffer *fb =3D plane_state->fb;
-> +	struct drm_atomic_helper_damage_iter iter;
-> +	struct drm_device *dev =3D plane->dev;
-> +	struct drm_rect damage;
-> +	struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
-> +	int idx;
-> +
-> +	if (!fb)
-> +		return;
-> +
-> +	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE))
-> +		return;
-> +
-> +	if (!drm_dev_enter(dev, &idx))
-> +		goto out_drm_gem_fb_end_cpu_access;
-> +
-> +	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
-> +	drm_atomic_for_each_plane_damage(&iter, &damage) {
-> +		ch1115_prepare_buffer(ch1115,
-> +				      &shadow_plane_state->data[0],
-> +				      fb, &damage,
-> +				      &shadow_plane_state->fmtcnv_state);
-> +
-> +		ch1115_fb_update_rect(fb, &damage);
-> +	}
-> +
-> +	drm_dev_exit(idx);
-> +
-> +out_drm_gem_fb_end_cpu_access:
-> +	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
-> +}
-
-I think the drm_dev_enter() should happen before the drm_gem_fb_begin_cpu_a=
-ccess().
-And same for _exit(), should happen after the _end_cpu_access().
-
-> +
-> +static void ch1115_primary_plane_helper_atomic_disable(struct drm_plane =
-*plane,
-> +						       struct drm_atomic_commit *state)
-> +{
-> +	struct drm_device *dev =3D plane->dev;
-> +	struct ch1115_device *ch1115 =3D drm_to_ch1115(plane->dev);
-
-why not just use dev since you already have plane->dev in that variable?
-
-Other than the things I pointed out, the driver looks good to me.
-So if you fix them in a new revision, feel free to add:
-
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-
---=20
-Best regards,
-
-Javier Martinez Canillas
-Core Platforms
-Red Hat
