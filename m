@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495756;
-	b=BClk5jMobNhQ5xdVbgtssrG/FxBzNgBVpujdz/ensfiMWtOUAxWCL7L++c8qMPrLZgC+
-	 EGs4Xr7ZhU/5cji2Z7kElFp0Y9rTYN4mIVyanus15WGQ/HkYsTjHUtY5tcwxrYhR+zaJh
-	 CzQnIHAM0/UrWZCoU38pe1ZZKjDLcWQ5azyMhaGPrj8gQbBK4tn6Yqw1cEyPiNFBcw/93
-	 aohXVxH9Ao0q8bK7UFtnFrf3XMqzAsjZ7KkkCzx+JXiaq5lU9M4GW7HK2IcFXXmMd1iFq
-	 TdxU18EvG20Dafn6sFAARFrEdsC5XHHEWl+BKa23u0vxrj7HyxlPNIfX4Ql9dlcN3nw==
+	t=1797495761;
+	b=U93ugq/f/Nn/2vPAmnzsnK8pEyAqHG/ra2a4JF8cZMaEHsNA3wlD8hNZVcC1qhCwo8E2
+	 xmiLBGBu6mOK+twLK3F7i6z7sYuBd+P2Kx08H4BEdbxFvBDvjUtmK4z8hMNwzZS9RzymW
+	 1mrGQo/xM7meWo3hApMebL66QNeDd6/YL8b67a9N2ivLs2n+QhmsGxjeMlJPUg3JFq6L6
+	 DvsToq6cr1Gvr983I6tf0L6LAILxDOTlDt389+B111ZklvsniVgK535s5zMczFzCDwE5i
+	 mhTHYZ4Lh6oiwe29qJCkFWwqDHFMB7D3Hm4p6L1o1/OqqMGNgPIzowpo8Mt2FFmXMYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495761;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-	b=LKPLYG+in/vC2dk3AUOegzOnLNEKMJiU5zEXxLBYjaJjSpIpU/5IxHUHWspEKj7meePb
-	 fFWEXTIHpYYAftQEsDZ2a5H2sJD9ZcL8Nn7uhxA4j/gxcmbHNXh/jd13Prhy+dT7DHxAG
-	 XuZnMBx/oKF+pV3gOSvXDC/xK3H9rYzR0zuL9fpK1gjNWHOjh34E9ELjuyts4Ajmdhz54
-	 qYtyhZfJXUfnn2eF+2xOJWsm8DE64ZDwquguyd/a5ixYPJDGojoCQdZaTn4dyKo2FoYC2
-	 boWEEfCGlsPrYuTsc9Jx3E7SpVf5IL15D0RwPAqWi8FVNIyf5npXZv5LB9Vg+qIceLQ==
+	bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
+	b=OuGQpwKRiwGvUBqIUaZBdZMJmsnZgS33KaypKSp16VUpjYpEVy2UY+9+dCw5O742upv9
+	 sGhi3+JmuYgonr8xXsHZOFPLuGVNtcNkAan99frPGBHyTy+BBo/rGTiZum+lq45/clo/T
+	 7p6huR5oBLfS5CTRxGdIR4Mnbfmwkuei+xs87vGWPhGdoqeax8pIQi4dckRuT/AhAKeP5
+	 0CmKc0Zm25/WP/pn365Pwk9pRkviKKqMoVdXZdEfQtuw1SCKAaS3AabwdJH26EjJPwBq2
+	 Bd1Z4KHvstx7Xu1L7R1icFZoUdGp39cN6yrriDMEyA4Rwvd2L434qOd7DfBqE+oFIQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyPoogHJ;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIKYVfIs;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643CA606A32F
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 643CA606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C804606A32D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C804606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyPoogHJ
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e12426e874so11089b3a.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:22:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EIKYVfIs
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b959916493so57470a91.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495756; x=1798100556; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797495761; x=1798100561; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-        b=zyPoogHJgx5Ap58kclBepD+1TOXpnhIs1+sMO9zxDzJCHaqC5wDKHKy5XUQaSEXPEQ
-         uLER7jc8B+uQZstPDoioUyE8/t4Plf7UsLeB3yVDQHSBRBIot4ijq5qNyX150KcAFZ0p
-         0k6LbI1mjVCX8IfTfW6piyYEEiQv+A5NP/uS9PMUsYTrMYrnD43dp7xIZysvUgHvfxIv
-         axtmRk4vBeWSCdpVF93s5twyt0ruOYKyEdttMGMbZESCWYreMjo/pSYQ3Zsff4+YkD7I
-         WQ83pikhKCUU730bqJfToIZcvsc3zqvBXOZuWiT+gTbuLJyv8nAP4uUu5A+U/KyGSqTR
-         qZQA==
+        bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
+        b=EIKYVfIscqnvCjVJmLCUbhF366zbbrsqhzxO2BvidxR+9Ckr2MUmHkQVhF0Sx12twI
+         SBe/fcZeAVvmMEES7bBAVzztgdViYzh827XQgEhuXCIjQTvEuzjJmOwHg0iQVxGvP00z
+         5FG2E8PGNJNoMauQc0Oe6HXBDmVZVg+0ozmpHZpRmAjZs6SsmMZaro8RSkPrEebDAm3Y
+         bAIP7+BvXA8ZnIYMJM0ity4YVwFhmbddUQq3Zh2XzRlkr2XW2eYiSnFmFYyherav2nSG
+         BE3pPAbPJ+ZZWytZ6cNx+OyCRLDe8nO6pM1cnCYCeQYgN9Cv4w5ieJXbZiTBkRmPIc0b
+         AKKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495756; x=1798100556;
+        d=1e100.net; s=20260707; t=1797495761; x=1798100561;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2Fzx0Qk0UC/dHxG9qELZ5WiADHzh4ICZy/XCqwOVhHo=;
-        b=DJJAQkPpVPD/EAToyzgw2gaijKLsmSW7pCyBIniPqGKi5lpivxYGtEw4ahyvwr781g
-         1JY8mkl85RlQ0sn6dzLrK55nFBx7WimLOUsHP+PSToJuag2pwGGkO9STprzUK2dRKYIs
-         jyaJ3WwdpKz6tO//t53CGcSVInbhC3Qzkjm7wXBz4i/kD2yCw1erx1YfV7yUvTK5mpGA
-         u/KhtaJvaZnXnCYySjvpk1agZWJEG1v/hzkfZ0Gz1aFid4SrpbbUeBvb81ltY2HAznFC
-         Hkq/Bq9tqi20ZTxXIVWSEz/MgKxMqQk6AuzKQB21pWoLD7YuJKFTcnZQziBBHu7rnXa6
-         DKzA==
-X-Forwarded-Encrypted: i=1; AL+hErE1tlhlE8IZap+11CtkWIkO5wWiqR9u7/V3J++wUPk1yltGK6RrYvYG5JkuECqr1FSMl7AztZdCoFKZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxW0XeyTbXpQT8MovTxfVa3jGXzGq8blkJKTcUdHoBFuBt56/Z
-	DywL/09mE1hPdvGqG9//Ag2wtWXDi3VdtD3w1Ld0NerKWgLKcQHhRVcr
-X-Gm-Gg: AZFdTZfIbu63hyeDM3uOVwxRXj3BEANJmJ4R0VvDw710LgkO03rCyJfYVSdh5gosLOr
-	uellNHJXfRm6XRIzOULufkL4N0Oebmdg++q5zcAjUY9YuioUJbTsyRF7Lkhtex1KQiR4OU14UOk
-	UvyWFZ3GIVzeFZmDMJcgV0mW7a/VaZwQRl2bFzFUL27Iiz7cUQvbSna6eXLBOGw74j7Ch+wt9pp
-	GRI+qWZYMjCVvG0d+ev8XvhW11+lbd3+OWawnsFaF3Y9/Ud9aRI6SWhFm7nU9AZBZZOyrYRsn56
-	o1w9EE4Un14R3R1qOWtjjtICmnQKDAPv1czvOqX2SXuTvevIzi65lySRt6oYTAvm4Ci9MQRgnxo
-	SSYeezHjyAC3sbueATKAF37p3zsTxI1q2erh4qgWzJg2Vy+pBOIZa9BG/V9wW8y9szxqtpkaYG7
-	M0luyQHaA++xIJHveIVraDzdh9ybg13PAwX4iK3MZOTdK3JO1R/kCaj2SQl8o2LrbzToltjYpCs
-	ReYqdqYcOJybKNHGiYYjFtdQFr/AmpUwUz5o6xsN50qMtlY5vLzNxuRsgT8ZrYxNDgrdhcCbH7m
-	k5HGKo9dfdPN+efq2alSlu58YIsse29Hmi63nkJWQtEdyKDnrDgDZw==
-X-Received: by 2002:a05:6a00:c2c2:10b0:8a0:8863:4427 with SMTP id d2e1a72fcca58-8f210f2d2d6mr1007013b3a.3.1797495755563;
-        Thu, 17 Dec 2026 00:22:35 -0800 (PST)
+        bh=rVx9vPGgtlAyvRMKDKuWf4DATpgX/yv02QzmOc0r/ws=;
+        b=aFhpfKBV6zEodbdZXXpzDdNgg+D2+1HpFPWSL3WBLOiAl7Jgh3RCAPeuZUGNCOOWLI
+         /EKvPUvENEiF3wJY3iGquss/tcJMODysin1/MT8M32mptEc+VTIBjhmMnbg4ekBckoaP
+         FcPPeahJkEd6CjPIcb9FrV9CF+LLKKXyL4OaADuB3D5+2yOOb+faYKy0atTG8GOGDO27
+         8obpM87WzFL1uj9DhcIvph2NYeDOnfSRYmtpvo9vey/UY10uxBzvWVIWqmBDnTa/Jwbx
+         aSSds/8KF4RFxKvI9F+jJsexsPUXu6EunbiUa6MK+fhbJat4U1BnOe1cIzNBurfQE8/g
+         uLPg==
+X-Forwarded-Encrypted: i=1; AL+hErGvci4bbLHFmZiHCJEesfucuZnM4xKHXGD0g3+q+2sLhrIJaXRfAD7ONOE1qgMeZ9mnBWdzRejmuH0i@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAyjWbtEbAb7+yeDtVYPWdu2C5M9ZO5LcFBdVYW3gtB8wrC2TB
+	16I93fP+igiEWSi8pi1cc7Q6MDcg+UZjOUv+N2TErKVafG9f0K1SSPno
+X-Gm-Gg: AZFdTZetkOMZrj25tPtCOYbhlVQoxGjrMOBwu2CLr7ZDbSyhY8OA4esuiA0oymYblKI
+	19F0g1ZPQRzE/2Ul9lhaOiXp2brRdW8fOhJPD8jnK+yNRFH5yLFyy1WVY0YIA4zKv1bbkxcAe91
+	xwTFHc6OXisQZWGmyjdNj4UYd4CFVNeNbwWFIyIHYUsacg+C3yFP3qM5d+HSlBzLAPJ0OTezcV6
+	CjgMLYGpNlz141EIMQJbUsGrw92/teMHxLe0w9+JNcXQLVC99693UU2eu+wSPj3JggpVXLBoh9X
+	9IBTpi8LEfsMgkIi1soKo7IXeqMmZ+4lgmdQha/CpCLzuU4NEZvkSTHojxlryXntS7/VByWTAN+
+	s5Vl6wAM/NEOTCM9zKjtMIeBq+7lKBvxvUnl4zi3b2Up4iWovA6CSeck96wNpBKlhLi+YhFeFWS
+	pSRbWk03An0PtIk7nsR0ry7elcUs1ItBQfTNL17RZjHtZpiV93eI+9nkdKdKl3QgQcyeFVuDrBP
+	7spnGYRysaJbSm/wBa0FX226Tgku21PvldvkxD9Elp8HesSHGWk+tIgVK6jNwGGAexBqevg/6eB
+	EaCxujC/F/O/RNaODCbbCq/82q+LnKHTAFGQ68HR5icYLGdGt66Lrp8=
+X-Received: by 2002:a17:90b:1642:b0:3b5:dd3e:8fc8 with SMTP id 98e67ed59e1d1-3b96f197969mr1462964a91.0.1797495760676;
+        Thu, 17 Dec 2026 00:22:40 -0800 (PST)
 Received: from localhost.localdomain ([240e:36d:b07:b1e0::a60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c3esm7417094b3a.11.2026.12.17.00.22.32
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c3esm7417094b3a.11.2026.12.17.00.22.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:22:35 -0800 (PST)
+        Thu, 17 Dec 2026 00:22:40 -0800 (PST)
 From: Jianfeng Liu <liujianfeng1994@gmail.com>
 To: linux-usb@vger.kernel.org,
 	devicetree@vger.kernel.org
 Cc: lujianhua000@gmail.com,
 	fshao@chromium.org,
 	Jianfeng Liu <liujianfeng1994@gmail.com>,
-	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Sowarka <alexander.sowarka@linaro.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] dt-bindings: usb: describe the Xiaomi Elish keyboard MCU
-Date: Thu, 17 Dec 2026 16:21:56 +0800
-Message-ID: <20261217082218.451648-2-liujianfeng1994@gmail.com>
+	Matthias Kaehlcke <mka@chromium.org>,
+	Rudi Heitbaum <rudi@heitbaum.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Subject: [PATCH v2 2/2] usb: misc: onboard_usb_dev: Add Xiaomi Elish keyboard MCU support
+Date: Thu, 17 Dec 2026 16:21:57 +0800
+Message-ID: <20261217082218.451648-3-liujianfeng1994@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217082218.451648-1-liujianfeng1994@gmail.com>
 References: <20261217082218.451648-1-liujianfeng1994@gmail.com>
@@ -106,86 +109,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Xiaomi Mi Pad 5 Pro connects its detachable keyboard cover through
-a Nanosic WN8031F MCU hard wired to a USB host port. The MCU firmware
-enumerates as 3206:3ffc.
+The Elish keyboard MCU is a Nanosic WN8031F that enumerates as
+3206:3ffc. It needs two supplies enabled before enumeration: 3.3 V
+on VDDH and switched 1.8 V on DVDDH_BE1.
 
-Describe its 3.3 V and 1.8 V supplies and optional notification
-interrupt. Use the common pinctrl properties for board pin states.
+Register it with onboard_usb_dev so the platform side enables both
+supplies. As a non-hub device it remains powered during system sleep.
 
 Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
 ---
 
 Changes in v2:
-- Identify the Nanosic WN8031F MCU.
-- Use common pinctrl properties, order interrupts after reg, and simplify
-  the example.
+- Name the USB vendor constant for Nanosic, per Fei Shao.
+- Split the board DTS and the functional HID driver from the USB series.
 
- .../usb/xiaomi,elish-keyboard-mcu.yaml        | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
+ drivers/usb/misc/onboard_usb_dev.c | 2 ++
+ drivers/usb/misc/onboard_usb_dev.h | 6 ++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-new file mode 100644
-index 0000000000000..081270f488ec5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
-@@ -0,0 +1,55 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/xiaomi,elish-keyboard-mcu.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+index 20ae3fbbf6f9b..e264dd2c184b4 100644
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -585,6 +585,7 @@ static struct platform_driver onboard_dev_driver = {
+ #define VENDOR_ID_GENESYS	0x05e3
+ #define VENDOR_ID_JMICRON	0x152d
+ #define VENDOR_ID_MICROCHIP	0x0424
++#define VENDOR_ID_NANOSIC	0x3206
+ #define VENDOR_ID_PARADE	0x1da0
+ #define VENDOR_ID_PROLIFIC	0x067b
+ #define VENDOR_ID_REALTEK	0x0bda
+@@ -697,6 +698,7 @@ static const struct usb_device_id onboard_dev_id_table[] = {
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x4604) }, /* USB4604 HSIC HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x5744) }, /* USB5744 USB 3.0 HUB */
++	{ USB_DEVICE(VENDOR_ID_NANOSIC, 0x3ffc) }, /* Xiaomi Elish keyboard MCU */
+ 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x5511) }, /* PS5511 USB 3.2 */
+ 	{ USB_DEVICE(VENDOR_ID_PARADE, 0x55a1) }, /* PS5511 USB 2.0 */
+ 	{ USB_DEVICE(VENDOR_ID_PROLIFIC, 0x2775) }, /* PL2775 USB 3.0 SATA bridge */
+diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
+index d08f1778647fd..d353cf000d878 100644
+--- a/drivers/usb/misc/onboard_usb_dev.h
++++ b/drivers/usb/misc/onboard_usb_dev.h
+@@ -177,6 +177,11 @@ static const struct onboard_dev_pdata rockchip_rk1808_data = {
+ 	.is_hub = false,
+ };
+ 
++static const struct onboard_dev_pdata xiaomi_elish_keyboard_data = {
++	.num_supplies = 2,
++	.supply_names = { "vddh", "dvddh" },
++};
 +
-+title: Xiaomi Elish keyboard MCU
-+
-+maintainers:
-+  - Jianfeng Liu <liujianfeng1994@gmail.com>
-+
-+description:
-+  The Nanosic WN8031F MCU on the Xiaomi Mi Pad 5 Pro is hard wired to a USB
-+  host port and connects the detachable keyboard cover to the host.
-+
-+allOf:
-+  - $ref: usb-device.yaml#
-+
-+properties:
-+  compatible:
-+    const: usb3206,3ffc
-+
-+  reg: true
-+
-+  interrupts:
-+    maxItems: 1
-+    description: MCU notification on KB_AP_I2C_INT_N.
-+
-+  dvddh-supply:
-+    description: Switched 1.8 V supply connected to the DVDDH_BE1 pin.
-+
-+  vddh-supply:
-+    description: 3.3 V supply connected to the VDDH pin.
-+
-+required:
-+  - compatible
-+  - reg
-+  - dvddh-supply
-+  - vddh-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    usb {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        keyboard@1 {
-+            compatible = "usb3206,3ffc";
-+            reg = <1>;
-+            dvddh-supply = <&vreg_s4a_1p8_mcu>;
-+            vddh-supply = <&vreg_kb_3p3>;
-+        };
-+    };
+ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb-a-connector", .data = &usb_a_conn_data, },
+ 	{ .compatible = "usb424,2412", .data = &microchip_usb424_data, },
+@@ -225,6 +230,7 @@ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb20b1,0013", .data = &xmos_xvf3500_data, },
+ 	{ .compatible = "usb2207,1808", .data = &rockchip_rk1808_data, },
+ 	{ .compatible = "usb2207,180a", .data = &rockchip_rk1808_data, },
++	{ .compatible = "usb3206,3ffc", .data = &xiaomi_elish_keyboard_data, },
+ 	{ .compatible = "usb3431,6241", .data = &corechips_sl6341_data, },
+ 	{ .compatible = "usb3431,6341", .data = &corechips_sl6341_data, },
+ 	{ .compatible = "usb5986,1198", .data = &bison_intcamera_data, },
 -- 
 2.47.3
 
