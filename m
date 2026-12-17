@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527692;
-	b=Vx1haNho8hpp1cNKjqVRLuzGvhs1iXJc8+Lnb2OqkQwqe1TmMtnwlSh5m94/Di97baIX
-	 xziAVSyNF8UTkGrmzF1GQ/d1L1ZLxuKs8UVhyIY1isUfQLhYIOlySGWfHTwUA3GMv2Wnn
-	 zdgjGHOcn1rAzRukezE6vbDK668cs/QvLabtn2y2jo2ZoeBOX9j6pBHfJy5hXHDFt7V0t
-	 5+tTnRIVISaXyke8h7JxEAWlOfQP6hdv5+NckdGX9dYO2zFIP3T0wu9RKBpGiuW0r4uA6
-	 4OqUpudQjJqO3J3zPmfwrZ2PN1LnJuFPmw08zJQS2UArjF2C5ffJN4amO+gZIx2tzBg==
+	t=1797527819;
+	b=nyItWGMlWLXKqMbjgnnngyolXMyhjlA/yQm4qvduhWpfDUMNO5miPX6sOAjQWURWL0O7
+	 /H6KnubPcZ2zeMxhV4sjwEkGyxIucaVYKcyvV9Xy4cF6pyuyJnQWVIpSZ9SonRx+jq3Q8
+	 rLdzpAz4kzml3yEBBIPigJtkxZZUxrqdGJRSDCMbIIsIWaaD2iiDuTD24BgH+vzNjwuPo
+	 +vYaz4pk8ykyChVJu6fWH4bMYCyoKQUz1KlQ00QJrRtPyU24E2Az6aM7XiypLOeo7GMgk
+	 tLd643vKFHFIIluHIZH3HLXDn56fZK/RoulN2KA5dvPeuMEFtpeK1OtiDWVRU73yZ9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527819;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5wzZR3tfiKK2uhVRls/nt01xfaE59Bty9beEix7YJfU=;
-	b=HrIiyOaAWMsHHrKYB6YKTHRrjMiJLqcJ75/xfLDvTYcQh7iIt8UcRxBm+Xt+bEnOkJlu
-	 xjrU4A6TGWPNhcEkXdW/EB6HGz6XF1cxeHefvP9RoyCiLxVwgEak1AtW/Dvk1NbxIfDDL
-	 xwwzbwJU+92BP3TA+OqO7QEjiQPxqZuiFAR4zz9VuJ3Za52TTt54ue49W00/H2bEJC0Np
-	 cDjQmhsFKi0eBMOA3eELjodMS4mN2n/OfrHPSOkUVIVn5sIvGhIXLj4Q5IseXDpJ7t/SU
-	 PG7DTLkHOjSvo4n2dM5TWdHqc5N5F/SaKfwMSg9DxkJEs2ZTWrv74lonlnsT1Ir8nWQ==
+	bh=N+JsMlOEWlOKGvUfYgKsNiPINiG54h12vWAw9jLVy84=;
+	b=GoECpV+jpzNYIygofanjHtNBT4O+bAZoDB9W2G5NVY1wwpovRkNBbgsH7nxTkm54LoiC
+	 /aSLX0aiYHlLxeqhBavBp/GltALsK5vfuwi0tJHeCIHGiloiDd6oirqF/jXiBkTNQ1jjx
+	 eglTrmWV/GjkCqcEYyvFtNhCalXRL023w3xWi8NIUhLqxHPLtwrZfgDMIARg9u7AwHNpb
+	 tcLUFXYl4devX73hvS8VQsKKEkW3jD7cEwc5qs4vsHbKKH9f+2my9e3vhMqcLTJPwzp+N
+	 5uVfGIHhYZPBugoX4A4K3PZ1JYtpJKhk0dKdYIF1tjgcNVRJcd7ZQ9zV6m+irb8aGXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe9o2XYB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVSwG+2S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F3EF606AB20
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:14:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E3E606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 17:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fe9o2XYB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2241F000DA;
-	Thu, 17 Dec 2026 17:14:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVSwG+2S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A81571F000D9;
+	Thu, 17 Dec 2026 17:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527691;
-	bh=5wzZR3tfiKK2uhVRls/nt01xfaE59Bty9beEix7YJfU=;
+	s=k20260515; t=1797527818;
+	bh=N+JsMlOEWlOKGvUfYgKsNiPINiG54h12vWAw9jLVy84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fe9o2XYBk6/Coo/NCJynoG1qGOZQQxHW8Ke3BrNQ6aNw1Vu67HZewRHaUEHe1mlUe
-	 Zd+K4z3Nq3KYBkFLFRObVCuL5i6VI6bGfPmxqFsNNZb4DLfWxRII5f92zDAYF473UM
-	 L5t0Nk1efY3sndWEjj+s90gbdES25KGIL9ywgcpweZXndPpDzHmqNtUqIKZrx19AAD
-	 vxIMlq1ETJTsNCFEwR3TJ1cF0A56hQTFpNKCP0oHscb2d/hxFlRQ06iPvzNXATpLvF
-	 C1ybMYODrbYUdVifPM4syneEc8ZWdtB5jf/ciWt8DCmVjKSuowYUQWgL/9TG1lxci8
-	 bF+/h1Dc/JkCQ==
-Message-ID: <sashiko-outbox-275742@kernel.org>
+	b=bVSwG+2SZGC549iPzS5vjjffSvgrWtZoVYCp5zznF4N/VjWf3AZNl3XvSMzKuM1QT
+	 cn+pQlK4e9uUxGhbMBfFiDGsNuOwdTJU+ykH/kxSM2MPoeR6GKCQr0uKOAxU8+7RYp
+	 2u0xkEoBK4vI2AvTJNNBZDYxyZRTdUNXopImWQaXrqK7Ju0GVGizVrOSwpS12gO313
+	 4E71UocDDg5GTSNq+oIG12MG5coq0D2jI7X9jL+0QVVed4czfQt0f6/oxAjWG5ff+T
+	 I4ywqx5vreBPSMtumV8LBV+CvSDjEw1TGX1+LhlfBc9x23VQV1ZYJl1rcUYNrE0cvP
+	 RHz1R4X6BhBhg==
+Message-ID: <sashiko-outbox-275746@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 09/10] arm64: dts: ti: k3-am62p-j722s-common-main:
- Add support for DSS
+Subject: Re: [PATCH v7 08/10] drm/tidss: Add support for AM62P display
+ subsystem
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tomi Valkeinen" <tomi.valkeinen@ideasonboard.com>
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-beagley-ai-display-v7-9-cc226a0642d0@ideasonboard.com>
+In-Reply-To: <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
 References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
- <20261217-beagley-ai-display-v7-9-cc226a0642d0@ideasonboard.com>
+ <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,226 +61,59 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 17:14:49 +0000
+Date: Thu, 17 Dec 2026 17:16:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: ti: missing required ports nodes on DSS, OLDI,
-  and DSI nodes
-- [Low] arm64: dts: ti: duplicate dss0_vp1_clk and dss1_vp1_clk across
-  SoC dtsis
-- [Low] arm64: dts: ti: non-generic node name oldi-io-controller@8600
-  for syscon
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/tidss: data race on global dispc_common_regmap across dual
+  DSS instances
 --
 
-commit 190730885af87f72b2eb2e462584b08107401969
-Author: Jayesh Choudhary <j-choudhary@ti.com>
+commit 65efa00793498b8fb6a1e37907fdde76d655a567
+Author: Swamil Jain <s-jain1@ti.com>
 
-arm64: dts: ti: k3-am62p-j722s-common-main: Add support for DSS
+drm/tidss: Add support for AM62P display subsystem
 
-This commit adds the DSS0, DSS1, OLDI, DPHY-TX, and DSI device tree nodes
-for AM62P and J722S, along with their bus address ranges and OLDI divider
-clocks.
+This commit adds the "ti,am62p-dss" compatible string to tidss_of_table,
+reusing dispc_am625_feats to enable the dual-instance DSS on TI AM62P.
 
-> diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arc=
-h/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-> index e93f4ddbb2ddc..378459164a91e 100644
-> --- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-> +++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-> @@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
->  			#clock-cells =3D <0>;
->  		};
-> =20
-> +		dss_oldi_io_ctrl: oldi-io-controller@8600 {
-> +			compatible =3D "ti,am625-dss-oldi-io-ctrl", "syscon";
-> +			reg =3D <0x8600 0x200>;
-> +		};
-> +
->  		phy_gmii_sel: phy@4044 {
->  			compatible =3D "ti,am654-phy-gmii-sel";
->  			reg =3D <0x4044 0x8>;
+> diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/ti=
+dss_drv.c
+> index a16101fb9ad99..9aa463b81b869 100644
+> --- a/drivers/gpu/drm/tidss/tidss_drv.c
+> +++ b/drivers/gpu/drm/tidss/tidss_drv.c
+> @@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] =3D=
+ {
+>  	{ .compatible =3D "ti,am625-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62a7-dss", .data =3D &dispc_am625_feats, },
+>  	{ .compatible =3D "ti,am62l-dss", .data =3D &dispc_am62l_feats, },
+> +	{ .compatible =3D "ti,am62p-dss", .data =3D &dispc_am625_feats, },
 
 [Severity: Low]
-Should this node use the generic syscon@8600 name instead of
-oldi-io-controller@8600?  The Devicetree specification and syscon.yaml
-expect syscon@<offset> for syscon nodes, matching the other syscon nodes
-in k3-am62p-j722s-common-wakeup.dtsi.
+Can enabling two concurrent DSS instances on AM62P trigger a data race
+on the global dispc_common_regmap pointer?
 
-[ ... ]
+In drivers/gpu/drm/tidss/tidss_dispc.c, dispc_common_regmap is a
+file-scope global written with an unmarked store in dispc_init().  Once
+the first DSS instance finishes tidss_probe(), its IRQ handler reads
+dispc_common_regmap via REG() while the second instance probes:
 
-> +	dss0: dss@30200000 {
-> +		compatible =3D "ti,am62p-dss";
-> +		reg =3D <0x00 0x30200000 0x00 0x1000>, /* common */
-> +		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
-> +		      <0x00 0x30206000 0x00 0x1000>, /* vid */
-> +		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
-> +		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
-> +		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
-> +		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
-> +		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
-> +		reg-names =3D "common", "vidl1", "vid",
-> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-> +		power-domains =3D <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
-> +		clocks =3D <&k3_clks 186 6>,
-> +			 <&dss0_vp1_clk>,
-> +			 <&k3_clks 186 2>;
-> +		clock-names =3D "fck", "vp1", "vp2";
-> +		interrupts =3D <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
-> +		status =3D "disabled";
-> +
-> +		oldi-transmitters {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +
-> +			dss0_oldi0: oldi@0 {
-> +				reg =3D <0>;
-> +				clocks =3D <&k3_clks 186 0>;
-> +				clock-names =3D "serial";
-> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
-> +				power-domains =3D <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
-> +				status =3D "disabled";
-> +			};
-> +
-> +			dss0_oldi1: oldi@1 {
-> +				reg =3D <1>;
-> +				clocks =3D <&k3_clks 186 0>;
-> +				clock-names =3D "serial";
-> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
-> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-> +				status =3D "disabled";
-> +			};
-> +		};
-> +	};
+CPU0 (dss0)                        CPU1 (dss1)
+tidss_irq_handler()                tidss_probe()
+  ...                                dispc_init()
+    dispc_k3_clear_irqstatus()         dispc_common_regmap =3D
+      dispc_read(...,                    dispc->feat->common_regs;
+                 DISPC_IRQSTATUS)        <-- data race
 
-[ ... ]
+Both AM62P instances reuse dispc_am625_feats and store the same
+tidss_am65x_common_regs pointer, so register offsets are not corrupted.
+However, the unmarked concurrent read and write will trigger KCSAN
+data-race reports under strict configurations (CONFIG_KCSAN_STRICT).
 
-> +	dss1: dss@30220000 {
-> +		compatible =3D "ti,am62p-dss";
-> +		reg =3D <0x00 0x30220000 0x00 0x1000>, /* common */
-> +		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
-> +		      <0x00 0x30226000 0x00 0x1000>, /* vid */
-> +		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
-> +		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
-> +		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
-> +		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
-> +		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
-> +		reg-names =3D "common", "vidl1", "vid",
-> +			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-> +		power-domains =3D <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
-> +		clocks =3D <&k3_clks 232 8>,
-> +			 <&dss1_vp1_clk>,
-> +			 <&k3_clks 232 4>;
-> +		clock-names =3D "fck", "vp1", "vp2";
-> +		interrupts =3D <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-> +		status =3D "disabled";
-> +
-> +		oldi-transmitters {
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +
-> +			dss1_oldi1: oldi@1 {
-> +				reg =3D <1>;
-> +				clocks =3D <&k3_clks 232 0>;
-> +				clock-names =3D "serial";
-> +				ti,oldi-io-ctrl =3D <&dss_oldi_io_ctrl>;
-> +				power-domains =3D <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-> +				status =3D "disabled";
-> +			};
-> +		};
-> +	};
-> +
-> +	dsi0: dsi@30500000 {
-> +		compatible =3D "ti,j721e-dsi";
-> +		reg =3D <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
-> +		clocks =3D <&k3_clks 231 2>, <&k3_clks 231 5>;
-> +		clock-names =3D "dsi_p_clk", "dsi_sys_clk";
-> +		power-domains =3D <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
-> +		interrupt-parent =3D <&gic500>;
-> +		interrupts =3D <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
-> +		phys =3D <&dphy_tx0>;
-> +		phy-names =3D "dphy";
-> +		status =3D "disabled";
-> +	};
-
-[Severity: Medium]
-Are dss0, dss1, their OLDI child nodes, and dsi0 missing their required
-ports subnodes?
-
-ti,am65x-dss.yaml validates oldi@0 and oldi@1 inline against
-ti,am625-oldi.yaml, which requires ports (with port@0 and port@1) even
-when the OLDI child is disabled.  Enabling dss0 or dss1 for DPI or DSI
-without populating unused OLDI children fails make dtbs_check.
-
-cdns,dsi.yaml similarly requires ports with port@1 on dsi0.  Adding
-skeleton ports subnodes with labels here, as in k3-am62-main.dtsi and
-k3-j721e-main.dtsi, keeps unused OLDI nodes schema-valid and lets board
-files attach endpoints by phandle.
-
-> diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/t=
-i/k3-am62p.dtsi
-> index 9d6266d6ddb82..08541e615fb6e 100644
-> --- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-> +++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-
-[ ... ]
-
-> @@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
->  		};
->  	};
-> =20
-> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
-> +		compatible =3D "fixed-factor-clock";
-> +		clocks =3D <&k3_clks 186 0>;
-> +		#clock-cells =3D <0>;
-> +		clock-div =3D <7>;
-> +		clock-mult =3D <1>;
-> +	};
-> +
-> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
-> +		compatible =3D "fixed-factor-clock";
-> +		clocks =3D <&k3_clks 232 0>;
-> +		#clock-cells =3D <0>;
-> +		clock-div =3D <7>;
-> +		clock-mult =3D <1>;
-> +	};
-> +
->  	#include "k3-am62p-j722s-common-thermal.dtsi"
->  };
-> =20
-> diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/t=
-i/k3-j722s.dtsi
-> index ca10c6904b69f..dd04accfc5189 100644
-> --- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-> +++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-> @@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
->  		};
->  	};
-> =20
-> +	dss0_vp1_clk: clock-divider-oldi-dss0 {
-> +		compatible =3D "fixed-factor-clock";
-> +		clocks =3D <&k3_clks 186 0>;
-> +		#clock-cells =3D <0>;
-> +		clock-div =3D <7>;
-> +		clock-mult =3D <1>;
-> +	};
-> +
-> +	dss1_vp1_clk: clock-divider-oldi-dss1 {
-> +		compatible =3D "fixed-factor-clock";
-> +		clocks =3D <&k3_clks 232 0>;
-> +		#clock-cells =3D <0>;
-> +		clock-div =3D <7>;
-> +		clock-mult =3D <1>;
-> +	};
-> +
->  	#include "k3-am62p-j722s-common-thermal.dtsi"
->  };
-
-[Severity: Low]
-Can dss0_vp1_clk and dss1_vp1_clk live once under a root / { ... }; node
-in k3-am62p-j722s-common-main.dtsi instead of being duplicated in both
-k3-am62p.dtsi and k3-j722s.dtsi?  Those two files are the only includers
-of k3-am62p-j722s-common-main.dtsi, which is the sole consumer.
+Removing the global dispc_common_regmap and indexing
+dispc->feat->common_regs directly from struct dispc_device would keep
+each instance isolated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-beagley-ai=
--display-v7-0-cc226a0642d0@ideasonboard.com?part=3D9
+-display-v7-0-cc226a0642d0@ideasonboard.com?part=3D8
