@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501766;
-	b=hDCy7il2Z0xLJaaar7nryUFgcq92v1G9DQS5GInAFT0p8pBzfJjAIGmMqKAhBKkKTSAa
-	 xprByx+DuYHMSvTmvo0khpf3hWgNoy6g9RtstvMeVrK4uK26y6VDl2OHcuZKQRT525sj+
-	 OQ8o4wExgir6vyjI1mijk/qEINxRS8F6dXL+10DCj4no+l1axnyXJvTsqPzluEXuMB1/z
-	 4b6lPrCnsnwpwMjTyhtxnced2/+ioEMgd1YIZrEtimy+vsAYMMLAZxAxB7PaXVbTkvSth
-	 k8wIRxbCnPgG2OXavtNc98K/4sUFU+YhWQuVzDTauPmcxviv2BsmV6aZi/exQ0FLwrw==
+	t=1797501845;
+	b=R2F7lwkYhECyRqUBjRbJcDWReRys1YOh+ORN4tChCGtB/goceWm1qLwTiZJaFvDI7ncx
+	 8evgXp9p2o9IJfB72UsVxL34IDQneJK5X9eVMSb9VTuKjp/rMGZpWZeXf3Cr7K8i9BgPI
+	 1lAUJBLN6zKhvsd4kohlz1dsRiuB2gls0V4ukhbV1QXq5mByJSz++IU8/kt9UjlLlBqu1
+	 37DKZOCCSiqt1Mhqal1JkNCa3cb3WEG+JPTL1lMJOCbjlreKO6Nt58m8jjc46AnyexYt6
+	 H/ZPj0embGkt+fxdM8Lj9YucUEn3yaNQPZkncwCUPH2se32QEHleWe+OcoVzCjUcyAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=vUWxKmGnjxkp0ddwWWlpY/OI2K70H5N2Xlj/vCenmjE=;
-	b=4sPRuN22LU3kE4WdyVi1QG9/1Ygr+8DmUIQ5BRZqcypMH6DGeNWhrZSxatBgRVEYfqTs
-	 Ph96a0/OKHVhHuziqN3FII7ON9NJse4qumscZy8BeALRwzzT5/WTvzJoAe66IzcJJlFvn
-	 UcqedU3i9nGHxySxB7xh6ZX660SJ/ZQqFmKu1nZe+NY+Fe3yH8ASUt5Ai6lrJc4aN75NL
-	 keSzPMBWgA5dyCcrODN9kgT24ESjpfHk5DFSJPRoN/6jDJn/4bld5OBHv/fIjZXtbvVeD
-	 gEqWGyPVUsPjKK90C2jP+fuYf1uIuVQCRKAAmCZQb/AAyqWajV3LgW7tTds164AqWwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ERB39PjScUh1iMIaQg053+yzm1ZcFhSJOwd7HH/Rbkc=;
+	b=R5RIX+w70EDj2viqONVfHlZ+FHu8RVw1M+7RWP09qa5UHVvjOw/ubbL0SixsyXuXa6iH
+	 etR2YNCZeR26Knd/UiZZbV/YH9CQiGRt/OOXlAzO/0H/hqh2spoL7oc7JbxLfSS7P7BRU
+	 9PwDsmrN1H6fmCrTfZrlYGvr2hUxiUT6nPMsX1DzRW77oNywhBRlCzgW/EVOXAmZ1XfN0
+	 KMtH4hjR4dBdmMHWcbyygNqljyYlJD6sqtJS/qa7pxrp5UOQA+VrkDxa/yt3+tJ2xRte4
+	 WoYw6ZgOExsxPAx/3vf6E5NrCec6Y3zcM5dONhPjjKPV0KtJcJsfA2ZzGY3trlHre5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TphtTjed;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BDOr107U;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iugyDbzG;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D73606A336
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D73606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBFD606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBFD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TphtTjed
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so291062f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 02:02:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BDOr107U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iugyDbzG
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3ge2772782
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:04:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=ERB39PjScUh1iMIaQg053+
+	yzm1ZcFhSJOwd7HH/Rbkc=; b=BDOr107UKv7f9eBuGo/FWlraqI48t2Yf+VJYqr
+	fTBNmLSpSXwcaB6OMRfVOK2p23Rq/x9xfzp48lCDzra+HUNHZtb5dVRIYKozggMT
+	JCRrodreyy7lN2IhREBm6unYMhDvJbFI2fvPdTxHSawHpXyA9JE1aYMco3ADNSW8
+	F4xUYGo0XR9WI9Jvm6t6OFPWisN+uCBDMUsVoogSWoatb8cDNdhZ9FKBAlX4nLBa
+	hK74avQ82oPyzoFnHPY1mcbJ4IKA4VgboKi9fNN0fOSfDLWOjkBUxzyLK2txsDGk
+	BWzzZEHh1ayImb0yJ4XHbpeBcRBRQqC6x7BWKWAD7M90pFIQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e3bwh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:04:02 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f533b196e9so7623055ad.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 02:04:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797501763; x=1798106563; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vUWxKmGnjxkp0ddwWWlpY/OI2K70H5N2Xlj/vCenmjE=;
-        b=TphtTjedY2tcZ8dudUMGp87rH2dxnfW00kYdba1049yF+EOSw35fYX91vDm49m59fD
-         bpMNtmz5YjLnqFacVlrQrV3OX7leQ1eHR2F4UKvHXefLnq7HG26uQn2rhG/EFyeMW3pE
-         cZfWxLPXmMPCYxtdhfakUAAdfy605lvqaGBqFZuiFrQ4DbjH6qWBQs16H8R3wnH6Pd8/
-         XksalpmaWVssjx7V42rIoAqsKuC7ck/n2Ce7dgZ3+tLe+Ljvq9lhj/QwGjj5rosNNB4U
-         +RI8IcJP9bHGI8MVHI4h07nsGWijNnF8hEAq95Sj3F92Dh3ZflSJc5iNYnwRV9r/blSg
-         Tejg==
+        d=oss.qualcomm.com; s=google; t=1797501841; x=1798106641; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ERB39PjScUh1iMIaQg053+yzm1ZcFhSJOwd7HH/Rbkc=;
+        b=iugyDbzGFL2vSaC0qPohAbybwj75BAwmZd246ImDTCrIXkVsCf7dZGj95rS14HBSSo
+         9gWno/PBhifgXmhaXIwnDRH9EGwMZC9wB/S6dyHjRG47aJ2bJrq6w9Fxcn+3VsYI5tRI
+         NDMkqDMXabEfMzX1MPjNWyIiZOWZrITTJvAV4LkxJ+4iskvZgqHy4EQp7o4euPyYb4OI
+         dn/Mny382AJFE+Ewp6z1PDixb1gLCmuvcc4XXZnwyD/G43E50Y/AB8HM7YETVuN6e2pv
+         iaB4/+AFLua+fgL6pDQxnZvXKIvwB2Q+Y75PbVVr5IwX3SzyEE3XTNc0zFc6+Hf1ylYt
+         mo0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501763; x=1798106563;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vUWxKmGnjxkp0ddwWWlpY/OI2K70H5N2Xlj/vCenmjE=;
-        b=P2CablEF4D0cHJOCvqlEBUUdJBRTCbiyVlxZ8UX2NAGqu212IBUghBTIPBtejK6xjU
-         4XuLOHnMtxADApqY/I0SgG4LoeGC0TasQTV2nZjBZ6QsU9oGpcubMKgCwXXYsQM/Mo3s
-         Ys+/s1wfXFlH3hKcEORTB8ENb5cDoZ/yNuDSiek10wWujYvYBuNG57aZftpbvtovqtzo
-         PRB4S+ZuEKKl6dJcCGntqtMnK3AHPHzMOvVemFOiR8Jshjg/u4dHsN/uYNIb1PS96NwM
-         ANrbWyO2F9HVzVqf7sab1a8TQ1dbt3kSJtSh65znkegl/9D1TOw7w7Mz767NhKF0v/rC
-         5umA==
-X-Forwarded-Encrypted: i=1; AL+hErGlILJwqWoxqkhMJWo70FDXZjwXPjsOzacxlgGWIKW0EgTzayeA+/tfjaKk1BuwqN8f5atQC7XeTZp+@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx1hCAen9AlzkdZ3idNlwSrTJF39Gg2G0f6kcWHOm5IWde/E+h
-	h5uf0Inc7Nn01kxdo0Bg1tO+l7yZ5tdZ0drProI30S4J9IwM2jF+jVenvnbec03LwEg=
-X-Gm-Gg: AZFdTZeVLO4LH8CuUVmTNoGqlk6j4jbu2+Vzkxl8MLEoWKOe1Za18+dzwjlbfwUIyFu
-	6eC5PG4i9OS3o2gjfbTcHdEwqp56Lt15ohYFlRhNQAFbbgY/wL+H297nBqN1vADUeNGdFDKR8su
-	yaNTK5Btl08JK9XQTfW1B2SpASFYxx8JykfbxHVdpbw/uWH1rtz+P/YOcizVjcQQcn6L9/m719i
-	fkdzcoad97MCdEdSQ1CiJgXDRisiFbMfYbanGdo1owDlkCdeRCpACESwZVw2WkOnCGdN3gcH0T6
-	c2QYf9qXl5o5YvcnJUzg0j+cXdXfCRazB946xVZbZ42mGc0nrfVpLc8teZO9xOtSeO1aOlA6M18
-	EhuLk1hUL2LVgxRKenL3U9VF6RyNyhbZSC0p1qJbNHkikyS/7uWqHFzyKJ3xWs08Sxo4+PCA46Y
-	h0CaYBotlxoNnZryh7YoV1+kHXM1HIEnitzrX94Z9XwcV++zhi9ApOZBzjDgfgcwszrEp25ZGE5
-	+Cf224PWD2gY9waNA1KTC5PRMwK0CbMqD8wQznyPQfbMMbE8htvrds3LjiGEGpkLBjn2Zy95Vrf
-	+mdpIBVQY9EtUPeZ5msOYby4cJy8K5YKYyFovDim8Qc94imrhUqBL5iKdFQzHqrbxFb1Fg5q
-X-Received: by 2002:a05:6000:26c1:b0:4a8:9836:90c3 with SMTP id ffacd0b85a97d-4ec1d79d739mr2232066f8f.16.1797501762862;
-        Thu, 17 Dec 2026 02:02:42 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm12174645f8f.51.2026.12.17.02.02.42
+        d=1e100.net; s=20260707; t=1797501841; x=1798106641;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ERB39PjScUh1iMIaQg053+yzm1ZcFhSJOwd7HH/Rbkc=;
+        b=KORXO43XDeYyEhmGrDJFXqV9TaFoHL9ABxvEI6N1ZQoCDM57GinBxwNmL1Vld6aAWI
+         +2W2GR2TmWMvZRFnGO570KnqvJBJirYCa90gSWOGOtFcCESG5qycsM/BJ/AFZmlzAJ7Z
+         8Fpt+XYvL1EtrP8qbpCl6jLdsCV9GGRAhxPh4FueYwfYnxp61koPP40WFlANmEW8PrSm
+         z/Cm0rlGOSihK+tNi/RC4AQEzk/2b3AavR+lrlh9tY2NYTZUqZ3AMqxUAj45vKinxWMe
+         yyxB7669B/0GYpichS7/2wdLGRRDiE3BYuvGOHpsZQk0oSxqsxotmK2iB7cquGIXd8z7
+         jrLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtMDWfggnWbtKe3Xz910vnsf18s4LBKV6oeCSwthiMlDnUKdj+wWYdGr59vWIsLBnU8y0oneogkrTL@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRfGTpQ+ft9GTi8gmhr+sbLI58By3NYqujDBKXfBL96EOT48E3
+	UFQP+QjimMFqyWDNbCPjA6EZzISlLg8ydJaLzxZEpPWVlrQ0oQrZW8ARhMRLI2AY6t0BegKD7dn
+	S7fHl8gv+xAEFGSR1nLmwiJLsKgM95oWVQ4blut+TaBguaFjdRvCoODh0FoTNaBbQ
+X-Gm-Gg: AZFdTZdKEyk0Na4MgZB0yIO4bZ+S5/lQ7ySayzDOUGOJOjD6aTzJv9A+QV3hwsbcc86
+	PBM+LuvlWZ7WwtOxVkPZdkDB1M/v+24RXdFSOQOlCxmC9F2E7A64SwnzEyU5EntCgfLqRVg0uy4
+	GU4HuvoTeuHvo0ZjJoC2SOqKiugywbhot+23WSckef26Eqtk+7c6ncz6OzRlACeXXopuUe5kfuq
+	W79deioxREelqYlWL0UcSUEgs/7gHeY2kRZ543QsnDvplB6cRX/6zCKFkxWnaoizAm4iYn9YpjS
+	fdqUzZWtcLHlXC0Uh80pg6T+EsCXYKKa0Wh186DQVzRMFZeun9BeupCT+SVBNBx1F4Aqdr0Zw0P
+	7K+zN4Sp+FkohCkgkNlFyMRiPfnOgnrGCFZp+C9ZgDzZGV5xLdh6EVmz0ySYboxpTscrA0qPa73
+	gWJ8WrxPtGBwi9oqznrCD4BWpJZCBq1hUoK5WOYXXk0AcVVj8QXQ==
+X-Received: by 2002:a17:902:f608:b0:2f5:550a:e884 with SMTP id d9443c01a7336-2f5550ae954mr8502145ad.26.1797501840991;
+        Thu, 17 Dec 2026 02:04:00 -0800 (PST)
+X-Received: by 2002:a17:902:f608:b0:2f5:550a:e884 with SMTP id d9443c01a7336-2f5550ae954mr8501715ad.26.1797501840275;
+        Thu, 17 Dec 2026 02:04:00 -0800 (PST)
+Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm71826335ad.9.2026.12.17.02.03.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:02:42 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Date: Thu, 17 Dec 2026 11:02:37 +0100
-Subject: [PATCH v6 2/2] clk: qcom: add SM8650 LPASS core & audio clock
- controllers
+        Thu, 17 Dec 2026 02:03:59 -0800 (PST)
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH v27 0/8] coresight: ctcu: Enable byte-cntr function for TMC
+ ETR
+Date: Thu, 17 Dec 2026 18:03:23 +0800
+Message-Id: <20261217-enable-byte-cntr-for-ctcu-v27-0-a74e60dc9011@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,1368 +117,629 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-topic-sm8650-el2-clks-v6-2-1007373cf031@linaro.org>
-References: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
-In-Reply-To: <20261217-topic-sm8650-el2-clks-v6-0-1007373cf031@linaro.org>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=41520;
- i=neil.armstrong@linaro.org; h=from:subject:message-id;
- bh=4yKw0OINKG5quXNSecffc66YgWXzUfJ59EeMmmmzevE=;
- b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrI7NAbFyk5KPwM4Mu7cE4/2E/vDXduY4GnQw70Vsb
- d6UKt4eJAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayOzQAAKCRB33NvayMhJ0Y5BD/
- oDmlEzuKviY9K2FMEZe4NNPbZEUqnikwB66sdX+GszjOtsVsT8Q6lmTijuo47Dw/1C19JABdiw8+zS
- LHprJjh1IngOMw4jgZbF+DNS2ADsBa5Of3hUgsVtwLre44yEEa4+k8qdB8H2qofKGuynWZnUNSleVw
- sOvSVB/Bx8zgJdpF0iSDj/IVUf91X8RnF3FetnF4OrvY/F4ClKLZ6uo8zY1O3yYYyoYi/MNWMIJurb
- YjNrRcMzrJdSkIxcLC6mO03FejCSoKuEtpBDsbg/MHiUxFW/dElWa2A0Q9+XbbqzQYKFcPph9DC6of
- UYn+HsojL/QJwfeh9owiZaXvGjTtdpiidR2U3fTBYHD0OHgoDWyO5wQ+sebRtUkw/cuCrPuWs0g9pQ
- XdFju33f0+1uK5QDj0GAcV2i62eP37ajBI67RVmaQp7j23ZfioNuUdLozjMM6TL3YqxakxDsBQE6Y/
- 4143t36knx6TqaO+W+oeMFxH+i5SrEACKAdlXkLo9Qsw1Q5jhP49BqwOV8LdvJX0KMW4WS6gzw819S
- a2iJoAoTiPwgJ5TM+qM1wHPUb00lx+PyJTDikYLZ3Y6WlyYuLsfjrJgOgDI8VmY3UOlJKhyh/bsOdE
- CfaEvjCov/dR0edIThihy/TQh6+OQRXX7LRgy6Z5aYEt0wh90Npqi/ZrXIUw==
-X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
- fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAG2zI2sC/43TzW7DIAwH8Fepch4VNmBgp73HtEP4WiN1zZa01
+ aqq7z6nhzWHgXZBwjI/LPTn2s15GvLcPW+u3ZTPwzyMB96gfdp0cdcf3rMYEhc6lEhSSS/yoQ/
+ 7LMLlmEU8HCdRxknEYzyJUhxlAu+CLR2f/5xyGb7v+Osb73fDfByny/2uM+il/B+WW4UUUTqHK
+ pveZXoZ53n7der3cfz42PLSLfwZzIoE1SQNk2CtLaBzUuBrJK1IbJPEpO01qIQAwaUaaR+kRmi
+ Slkkfi6JSjClR1kj3II20TdIxiQGT8VKT6lWN9A+S0DRJz6QrIRTE7JSDConwSwJIbJH8LDylg
+ izJB+tMbUrEFQmySSKT0iTtosyBm2ukWpOuSSomyZbkU6DAbI3UKxLbUy5Rx2Q9RgraVXOJj6g
+ D8v9okUvUVcBeBVDcWyVpTVKTXKJuKBKzOQVt/yBvt9sP5IUrsV0EAAA=
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+        Jie Gan <jie.gan@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.14.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797501831; l=31877;
+ i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
+ bh=0oMz0cCSFWuRi79rp1CuyqgBDQRjnV5nEXBfkX/B5/c=;
+ b=3H1k+8pZV/0dCcSvrTn+76LS6UkGXWUar8FNsCoVWoVpTE2FuNgxT3qUrKFyuRCASL76JGmtm
+ cR0rznpBJsVDTC+j8U3I8IhpzqthUZpLUyOvOf7mkc8GzAfbv78ejQk
+X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
+ pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23b393 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=OGgxLFPqzhw2MS6SULcA:9
+ a=XetZ6Yl5TPYUb_w_:21 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-GUID: ClvTq8f1bANOi3OZlTd3yoX32ZFv6xic
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfX/AbDeSK8Xvrv
+ Gl5ElDTXzwQGrMTssn1zOC7IoA3EmBtgakY5IOe1iGx7n9hQVmpkUVhujiVpbwbU4lP89yrMJ2b
+ R9tX7+6Et/hQ1QfR5ewhQsQ6SUZ+54I=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzOSBTYWx0ZWRfXybpOLN/uZqp9
+ MpdUFjxHVbgilQiZuOlVBMLqBmT9MuHQTxlFKGG32SigvkSbbvwEeM0VrzC5FVGbJ6iMDXw+zfw
+ Byey93MNW/XvJEYhP9rW3q/gkC/HuKV87pGj9p8R7LR48nEBorhBEIKS7fFPjY0DxU6hRl0mVVH
+ 9E8wEZfvpJEax3kbZ/YBOaJ8us40M2BO6FARXTHHX1t4iwMTksvhPmnHcraq0fr78vnfIMVVA3t
+ S4a7N4YBxswoTS43cF9nSja+q/B7dj4+w2Cbzmcl5bUrsEikZigBVIaTJev5Xs+xv5fClfhjdLE
+ zxJr2jy37tWNirh+Z5RZiYTs5zWJQh9wsjRP6y9ME6nOreOEljYAYhO3OGhG67v6KWVYGsKaYJT
+ UG/EZVcRomVlaxumFgdINPRsvAIIRL+NnpJet17hq/zeMu2KbZibdgreL8JqrQsaPp4cZmp9AeM
+ rQdvzCiixnHPUpsjVAQ==
+X-Proofpoint-ORIG-GUID: ClvTq8f1bANOi3OZlTd3yoX32ZFv6xic
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170039
 
-Without the ADSP firmware, the LPASS clocks (MI2S bit clocks, codec
-macro MCLKs, LPM memory clocks...) must be controlled by Linux.
+The byte-cntr function provided by the CTCU device is used to count the
+trace data entering the ETR. An interrupt is triggered if the data size
+exceeds the threshold set in the BYTECNTRVAL register. The interrupt
+handler counts the number of triggered interruptions.
 
-Add drivers for the SM8650 LPASS HM, core, audio and AON clock
-controllers, the HM, audio and AON controllers. With the audio
-and AON keeping their iface clock enabled while in use.
+Based on this concept, the irq_cnt can be used to determine whether
+the etr_buf is full. The ETR device will be disabled when the active
+etr_buf is nearly full or a timeout occurs. The nearly full buffer will
+be switched to background after synced. A new buffer will be picked from
+the etr_buf_list, then restart the ETR device.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+The byte-cntr reading functions can access data from the synced and
+deactivated buffer, transferring trace data from the etr_buf to userspace
+without stopping the ETR device.
+
+The byte-cntr read operation is integrated with the file node tmc_etr,
+for example:
+/dev/tmc_etr0
+/dev/tmc_etr1
+
+There are two scenarios for the tmc_etr file node with byte-cntr function:
+1. BYTECNTRVAL register is configured and byte-cntr is enabled -> byte-cntr read
+2. BYTECNTRVAL register is reset or byte-cntr is disabled -> original behavior
+
+Shell commands to enable byte-cntr reading for etr0:
+echo 1 > /sys/bus/coresight/devices/ctcu0/irq_enabled0
+echo 1 > /sys/bus/coresight/devices/tmc_etr0/enable_sink
+echo 1 > /sys/bus/coresight/devices/etm0/enable_source
+cat /dev/tmc_etr0
+
+Reset the flag of the BYTECNTR register for etr0:
+echo 0 > /sys/bus/coresight/devices/ctcu0/irq_enabled0
+
+Testing:
+The series is tested on QCOM Lemans/Hamoa/Purwa with CONFIG_PROVE_LOCKING,
+CONFIG_PROVE_RAW_LOCK_NESTING and CONFIG_DEBUG_ATOMIC_SLEEP enabled, and
+no kernel warning was reported.
+
+byte-cntr functional test, via sysfs and /dev/tmc_etrX with etm0 as the
+source and a 32 MiB ETR buffer (17 test cases, 65 checks passed, the
+reserved and CATU buffer mode cases skipped as the ETR has neither
+mode):
+- streaming the trace data across buffer switches without a data
+  overwrite, and the drain of the last buffer once the trace is stopped
+- the generic read of a stopped trace with irq_enabled set
+- mutual exclusion of the byte-cntr and the generic read sessions, also
+  once the trace is stopped, and the trace can't be restarted while a
+  byte-cntr session is open
+- irq_enabled is refused while the byte-cntr is armed or a session is
+  open
+- a blocked reader is terminated by a signal
+- a sysfs enable while the sink is used by perf doesn't arm the
+  byte-cntr
+- open/close and trace restart stress
+- the bind/unbind attributes of the CTCU driver are suppressed, rmmod is
+  refused while a session is open or the trace path is enabled,
+  rmmod/modprobe racing with open/close of the ETR, and module reload
+
+byte-cntr stress test (1 hour, etm7 as the source with the kernel
+excluded, a 32 MiB ETR buffer, cpuidle states 0-2 disabled on all CPUs,
+with the fix [1]:
+- concurrent workers with random timing: two byte-cntr readers with
+  random lifetimes and read sizes, open/close of the ETR, trace
+  enable/disable, irq_enabled toggles, readers stopped/continued and
+  terminated by signals, buffer mode changes, and perf sessions using
+  the same ETR as the sink
+- about 12.5 GB of trace data was read with 8126 byte-cntr interrupts,
+  sysfs and perf took turns on the sink for the whole run, no reader
+  hung, no kernel warning or memory leak in the CoreSight code was
+  reported, and the byte-cntr worked normally after the run
+
+[1] - https://lore.kernel.org/all/20261217-fix-tmc-random-crash-issue-v1-0-72d43527fa98@oss.qualcomm.com/
+
 ---
- drivers/clk/qcom/Kconfig               |  13 +
- drivers/clk/qcom/Makefile              |   1 +
- drivers/clk/qcom/lpassaudiocc-sm8650.c | 762 +++++++++++++++++++++++++++++++++
- drivers/clk/qcom/lpasscorecc-sm8650.c  | 504 ++++++++++++++++++++++
- 4 files changed, 1280 insertions(+)
+Changes in v27 - addressing Sashiko comments
+1. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Return the sysfs_buf read with the lock held in
+     tmc_etr_get_sysfs_buffer(), as the byte-cntr switches it.
+2. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Count the byte-cntr interrupts up to a full etr_buf only, so the
+     count can't overflow while no reader switches the etr_buf, and wake
+     up the reader only once the etr_buf is almost full.
+   - Don't start the byte-cntr for a buffer_size below 1 MiB, which
+     would raise the interrupt too often, the generic read is used then.
+     Read the buffer_size once, it can be written at any time. Document
+     the minimum buffer_size in the ABI of irq_enabled.
+   - Only reset the byte-cntr register on a failed read session setup
+     when the CTCU is powered, a generic read may have kept the sink
+     enabled when the path was disabled.
+   - Handle the failure of tmc_create_etr_buf_list() in place instead of
+     with a goto mixed with scoped_guard().
+   - Read enable, reading and irq_enabled with READ_ONCE() where they
+     are read without the lock.
+- Link to v26: https://lore.kernel.org/r/20261216-enable-byte-cntr-for-ctcu-v26-0-56c63b2edb47@oss.qualcomm.com
 
-diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-index 677e0edccda2..cdc9ad94133d 100644
---- a/drivers/clk/qcom/Kconfig
-+++ b/drivers/clk/qcom/Kconfig
-@@ -2075,6 +2075,19 @@ config SM_GPUCC_8750
- 	  Say Y if you want to support graphics controller devices and
- 	  functionality such as 3D graphics.
- 
-+config SM_LPASS_CORECC_8650
-+	tristate "SM8650 LPASS Core & Audio Clock Controller"
-+	depends on ARM64 || COMPILE_TEST
-+	depends on PM
-+	select SM_GCC_8650
-+	select QCOM_GDSC
-+	default m if ARCH_QCOM
-+	help
-+	  Support for the LPASS(Low Power Audio Subsystem) core and audio clock
-+	  controller on SM8650 devices.
-+	  Say Y if you want to use LPASS clocks and power domains of the LPASS
-+	  core clock controller.
-+
- config SM_LPASSCC_6115
- 	tristate "SM6115 Low Power Audio Subsystem (LPASS) Clock Controller"
- 	depends on ARM64 || COMPILE_TEST
-diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
-index c20a9817974b..513fe294bd49 100644
---- a/drivers/clk/qcom/Makefile
-+++ b/drivers/clk/qcom/Makefile
-@@ -224,6 +224,7 @@ obj-$(CONFIG_SM_GPUCC_8550) += gpucc-sm8550.o
- obj-$(CONFIG_SM_GPUCC_8650) += gpucc-sm8650.o
- obj-$(CONFIG_SM_GPUCC_8750) += gpucc-sm8750.o gxclkctl-kaanapali.o
- obj-$(CONFIG_SM_GPUCC_MILOS) += gpucc-milos.o gxclkctl-kaanapali.o
-+obj-$(CONFIG_SM_LPASS_CORECC_8650) += lpasscorecc-sm8650.o lpassaudiocc-sm8650.o
- obj-$(CONFIG_SM_LPASSCC_6115) += lpasscc-sm6115.o
- obj-$(CONFIG_SM_TCSRCC_8550) += tcsrcc-sm8550.o
- obj-$(CONFIG_SM_TCSRCC_8650) += tcsrcc-sm8650.o
-diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lpassaudiocc-sm8650.c
-new file mode 100644
-index 000000000000..194ca16350ae
---- /dev/null
-+++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
-@@ -0,0 +1,762 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Based on lpassaudiocc-sc7280.c:
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * Copyright (c) 2026 Linaro Ltd.
-+ */
-+
-+#include <linux/clk.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_clock.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/regmap.h>
-+
-+#include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
-+
-+#include "clk-branch.h"
-+#include "clk-rcg.h"
-+#include "clk-regmap.h"
-+#include "clk-regmap-divider.h"
-+#include "common.h"
-+#include "gdsc.h"
-+
-+enum {
-+	P_BI_TCXO,
-+};
-+
-+static const struct parent_map lpass_audio_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+};
-+
-+static const struct clk_parent_data lpass_audio_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+};
-+
-+static const struct clk_parent_data lpass_audio_cc_parent_data_1[] = {
-+	{ .index = 1 },
-+};
-+
-+static const struct clk_parent_data lpass_audio_cc_parent_data_2[] = {
-+	{ .index = 2 },
-+};
-+
-+static const struct parent_map lpass_aon_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+};
-+
-+static const struct clk_parent_data lpass_aon_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+};
-+
-+/* XO only for now: the ADSP plan also uses the audio CC PLLs for MCLKs */
-+static const struct freq_tbl ftbl_lpass_mclk_clk_src[] = {
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+/* XO only for now: the ADSP plan feeds these from the audio CC DIG PLL */
-+static const struct freq_tbl ftbl_lpass_cc_ext_clk_src[] = {
-+	F(1536000, P_BI_TCXO, 1, 2, 25),
-+	F(2304000, P_BI_TCXO, 1, 3, 25),
-+	F(3072000, P_BI_TCXO, 1, 4, 25),
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0xb004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_ext_if1_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static const struct freq_tbl ftbl_lpass_aon_cc_main_rcg_clk_src[] = {
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_main_rcg_clk_src = {
-+	.cmd_rcgr = 0x19000,
-+	.mnd_width = 0,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_aon_cc_main_rcg_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_main_rcg_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_aon_cc_tx_mclk_clk_src = {
-+	.cmd_rcgr = 0x1b004,
-+	.mnd_width = 0,
-+	.hid_width = 5,
-+	.parent_map = lpass_aon_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_aon_cc_tx_mclk_clk_src",
-+		.parent_data = lpass_aon_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_aon_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0x18004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if1_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if2_clk_src = {
-+	.cmd_rcgr = 0x19004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if2_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if4_clk_src = {
-+	.cmd_rcgr = 0x1c004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if4_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_ext_if5_clk_src = {
-+	.cmd_rcgr = 0x1d004,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_cc_ext_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_ext_if5_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_wsa_mclk_clk_src = {
-+	.cmd_rcgr = 0x2a004,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_wsa_mclk_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_audio_cc_rx_mclk_clk_src = {
-+	.cmd_rcgr = 0x2c004,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_audio_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_mclk_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_audio_cc_rx_mclk_clk_src",
-+		.parent_data = lpass_audio_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+/* MCLK = RCG / CDIV (reset value: divide by 2), the 2X clocks are the RCG */
-+static struct clk_regmap_div lpass_audio_cc_cdiv_rx_mclk_div_clk_src = {
-+	.reg = 0x2c0d0,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_audio_cc_cdiv_rx_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_audio_cc_rx_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_audio_cc_cdiv_wsa_mclk_div_clk_src = {
-+	.reg = 0x2a0d0,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_audio_cc_cdiv_wsa_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_audio_cc_wsa_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_aon_cc_cdiv_tx_mclk_div_clk_src = {
-+	.reg = 0x1b010,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "lpass_aon_cc_cdiv_tx_mclk_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_aon_cc_tx_mclk_clk_src.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem_clk = {
-+	.halt_reg = 0x2e000,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem_clk",
-+			.parent_data = lpass_audio_cc_parent_data_1,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_1),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem0_clk = {
-+	.halt_reg = 0x2e004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem0_clk",
-+			.parent_data = lpass_audio_cc_parent_data_1,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_1),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem1_clk = {
-+	.halt_reg = 0x2e010,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e010,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem1_clk",
-+			.parent_data = lpass_audio_cc_parent_data_1,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_1),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem2_clk = {
-+	.halt_reg = 0x2e01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem2_clk",
-+			.parent_data = lpass_audio_cc_parent_data_1,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_1),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_codec_mem3_clk = {
-+	.halt_reg = 0x2e028,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2e028,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_codec_mem3_clk",
-+			.parent_data = lpass_audio_cc_parent_data_1,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_1),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_rx_mclk_clk = {
-+	.halt_reg = 0x2c0d4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2c0d4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_rx_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_rx_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0x1801c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1801c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if2_ibit_clk = {
-+	.halt_reg = 0x1901c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1901c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if2_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if2_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if4_ibit_clk = {
-+	.halt_reg = 0x1c01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1c01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if4_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if4_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_ext_if5_ibit_clk = {
-+	.halt_reg = 0x1d01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1d01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_ext_if5_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_ext_if5_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_wsa_mclk_clk = {
-+	.halt_reg = 0x2a0d4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2a0d4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_wsa_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_wsa2_mclk_clk = {
-+	.halt_reg = 0x2d004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2d004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_wsa2_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_wsa_clk = {
-+	.halt_reg = 0x2a0f4,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2a0f4,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_wsa_clk",
-+			.parent_data = lpass_audio_cc_parent_data_2,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_2),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_rx_clk = {
-+	.halt_reg = 0x2c0e0,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2c0e0,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_rx_clk",
-+			.parent_data = lpass_audio_cc_parent_data_2,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_2),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_audio_cc_tx_mclk_wsa2_clk = {
-+	.halt_reg = 0x2d00c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x2d00c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_audio_cc_tx_mclk_wsa2_clk",
-+			.parent_data = lpass_audio_cc_parent_data_2,
-+			.num_parents = ARRAY_SIZE(lpass_audio_cc_parent_data_2),
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0xb01c,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0xb01c,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_audio_hm_h_clk = {
-+	.halt_reg = 0x11014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x11014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_audio_hm_h_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_main_rcg_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_aon_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_va_mem0_clk = {
-+	.halt_reg = 0x11060,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x11060,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_va_mem0_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_main_rcg_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_aon_cc_tx_mclk_clk = {
-+	.halt_reg = 0x1b014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1b014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_aon_cc_tx_mclk_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_aon_cc_cdiv_tx_mclk_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct gdsc lpass_aon_cc_lpass_audio_hm_gdsc = {
-+	.gdscr = 0x11090,
-+	.pd = {
-+		.name = "lpass_aon_cc_lpass_audio_hm_gdsc",
-+	},
-+	.pwrsts = PWRSTS_OFF_ON,
-+	.flags = RETAIN_FF_ENABLE,
-+};
-+
-+static struct clk_regmap *lpass_aon_cc_sm8650_clocks[] = {
-+	[LPASS_AON_CC_MAIN_RCG_CLK_SRC] = &lpass_aon_cc_main_rcg_clk_src.clkr,
-+	[LPASS_AON_CC_AUDIO_HM_H_CLK] = &lpass_aon_cc_audio_hm_h_clk.clkr,
-+	[LPASS_AON_CC_VA_MEM0_CLK] = &lpass_aon_cc_va_mem0_clk.clkr,
-+	[LPASS_AON_CC_TX_MCLK_CLK_SRC] = &lpass_aon_cc_tx_mclk_clk_src.clkr,
-+	[LPASS_AON_CC_TX_MCLK_CLK] = &lpass_aon_cc_tx_mclk_clk.clkr,
-+	[LPASS_AON_CC_CDIV_TX_MCLK_DIV_CLK_SRC] = &lpass_aon_cc_cdiv_tx_mclk_div_clk_src.clkr,
-+	[LPASS_AON_CC_EXT_IF1_CLK_SRC] = &lpass_aon_cc_ext_if1_clk_src.clkr,
-+	[LPASS_AON_CC_EXT_IF1_IBIT_CLK] = &lpass_aon_cc_ext_if1_ibit_clk.clkr,
-+};
-+
-+static struct gdsc *lpass_aon_cc_sm8650_gdscs[] = {
-+	[LPASS_AON_CC_LPASS_AUDIO_HM_GDSC] = &lpass_aon_cc_lpass_audio_hm_gdsc,
-+};
-+
-+static struct clk_regmap *lpass_audio_cc_sm8650_clocks[] = {
-+	[LPASS_AUDIO_CC_WSA_MCLK_CLK_SRC] = &lpass_audio_cc_wsa_mclk_clk_src.clkr,
-+	[LPASS_AUDIO_CC_RX_MCLK_CLK] = &lpass_audio_cc_rx_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_RX_MCLK_CLK_SRC] = &lpass_audio_cc_rx_mclk_clk_src.clkr,
-+	[LPASS_AUDIO_CC_WSA_MCLK_CLK] = &lpass_audio_cc_wsa_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_WSA2_MCLK_CLK] = &lpass_audio_cc_wsa2_mclk_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM_CLK] = &lpass_audio_cc_codec_mem_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM0_CLK] = &lpass_audio_cc_codec_mem0_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM1_CLK] = &lpass_audio_cc_codec_mem1_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM2_CLK] = &lpass_audio_cc_codec_mem2_clk.clkr,
-+	[LPASS_AUDIO_CC_CODEC_MEM3_CLK] = &lpass_audio_cc_codec_mem3_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_WSA_CLK] = &lpass_audio_cc_tx_mclk_wsa_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_RX_CLK] = &lpass_audio_cc_tx_mclk_rx_clk.clkr,
-+	[LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK] = &lpass_audio_cc_tx_mclk_wsa2_clk.clkr,
-+	[LPASS_AUDIO_CC_CDIV_RX_MCLK_DIV_CLK_SRC] = &lpass_audio_cc_cdiv_rx_mclk_div_clk_src.clkr,
-+	[LPASS_AUDIO_CC_CDIV_WSA_MCLK_DIV_CLK_SRC] = &lpass_audio_cc_cdiv_wsa_mclk_div_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF1_CLK_SRC] = &lpass_audio_cc_ext_if1_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF1_IBIT_CLK] = &lpass_audio_cc_ext_if1_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF2_CLK_SRC] = &lpass_audio_cc_ext_if2_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF2_IBIT_CLK] = &lpass_audio_cc_ext_if2_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF4_CLK_SRC] = &lpass_audio_cc_ext_if4_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF4_IBIT_CLK] = &lpass_audio_cc_ext_if4_ibit_clk.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF5_CLK_SRC] = &lpass_audio_cc_ext_if5_clk_src.clkr,
-+	[LPASS_AUDIO_CC_EXT_IF5_IBIT_CLK] = &lpass_audio_cc_ext_if5_ibit_clk.clkr,
-+};
-+
-+static const struct regmap_config lpass_audio_cc_sm8650_regmap_config = {
-+	.name = "lpasscc_audio",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x2f000,
-+	.fast_io = true,
-+};
-+
-+static const struct qcom_cc_desc lpass_audio_cc_sm8650_desc = {
-+	.config = &lpass_audio_cc_sm8650_regmap_config,
-+	.clks = lpass_audio_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_audio_cc_sm8650_clocks),
-+};
-+
-+static const struct of_device_id lpass_audio_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpassaudiocc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_audio_cc_sm8650_match_table);
-+
-+static int lpass_cc_sm8650_probe(struct platform_device *pdev,
-+				 const struct qcom_cc_desc *desc)
-+{
-+	struct clk *iface;
-+	int ret;
-+
-+	ret = devm_pm_clk_create(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	iface = clk_get(&pdev->dev, "iface");
-+	if (IS_ERR(iface))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(iface),
-+				     "failed to get iface clock\n");
-+
-+	ret = pm_clk_add_clk(&pdev->dev, iface);
-+	if (ret) {
-+		clk_put(iface);
-+		return ret;
-+	}
-+
-+	/*
-+	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
-+	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
-+	 * iface clock, which can deadlock against a concurrent runtime
-+	 * suspend. Same issue as the other pm_clk based clock controllers.
-+	 */
-+	ret = devm_pm_runtime_enable(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = qcom_cc_probe(pdev, desc);
-+
-+	pm_runtime_put_sync(&pdev->dev);
-+
-+	return ret;
-+}
-+
-+static int lpass_audio_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return lpass_cc_sm8650_probe(pdev, &lpass_audio_cc_sm8650_desc);
-+}
-+
-+static const struct dev_pm_ops lpass_cc_sm8650_pm_ops = {
-+	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+};
-+
-+static struct platform_driver lpass_audio_cc_sm8650_driver = {
-+	.probe = lpass_audio_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_audio_cc-sm8650",
-+		.of_match_table = lpass_audio_cc_sm8650_match_table,
-+		.pm = pm_ptr(&lpass_cc_sm8650_pm_ops),
-+	},
-+};
-+
-+static const struct regmap_config lpass_aon_cc_sm8650_regmap_config = {
-+	.name = "lpasscc_aon",
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x2f000,
-+	.fast_io = true,
-+};
-+
-+static const struct qcom_cc_desc lpass_aon_cc_sm8650_desc = {
-+	.config = &lpass_aon_cc_sm8650_regmap_config,
-+	.clks = lpass_aon_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_aon_cc_sm8650_clocks),
-+	.gdscs = lpass_aon_cc_sm8650_gdscs,
-+	.num_gdscs = ARRAY_SIZE(lpass_aon_cc_sm8650_gdscs),
-+};
-+
-+static int lpass_aon_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return lpass_cc_sm8650_probe(pdev, &lpass_aon_cc_sm8650_desc);
-+}
-+
-+static const struct of_device_id lpass_aon_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpassaoncc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_aon_cc_sm8650_match_table);
-+
-+static struct platform_driver lpass_aon_cc_sm8650_driver = {
-+	.probe = lpass_aon_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_aon_cc-sm8650",
-+		.of_match_table = lpass_aon_cc_sm8650_match_table,
-+		.pm = pm_ptr(&lpass_cc_sm8650_pm_ops),
-+	},
-+};
-+
-+static struct platform_driver * const lpass_cc_sm8650_drivers[] = {
-+	&lpass_aon_cc_sm8650_driver,
-+	&lpass_audio_cc_sm8650_driver,
-+};
-+
-+static int __init lpass_audio_cc_sm8650_init(void)
-+{
-+	return platform_register_drivers(lpass_cc_sm8650_drivers,
-+					 ARRAY_SIZE(lpass_cc_sm8650_drivers));
-+}
-+module_init(lpass_audio_cc_sm8650_init);
-+
-+static void __exit lpass_audio_cc_sm8650_exit(void)
-+{
-+	platform_unregister_drivers(lpass_cc_sm8650_drivers,
-+				    ARRAY_SIZE(lpass_cc_sm8650_drivers));
-+}
-+module_exit(lpass_audio_cc_sm8650_exit);
-+
-+MODULE_DESCRIPTION("LPASS Audio CC SM8650 Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/qcom/lpasscorecc-sm8650.c b/drivers/clk/qcom/lpasscorecc-sm8650.c
-new file mode 100644
-index 000000000000..20258d05f1fb
---- /dev/null
-+++ b/drivers/clk/qcom/lpasscorecc-sm8650.c
-@@ -0,0 +1,504 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Based on lpasscorecc-sc7280.c:
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * Copyright (c) 2026 Linaro Ltd.
-+ */
-+
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
-+
-+#include "clk-alpha-pll.h"
-+#include "clk-branch.h"
-+#include "clk-rcg.h"
-+#include "clk-regmap.h"
-+#include "clk-regmap-divider.h"
-+#include "common.h"
-+#include "gdsc.h"
-+
-+enum {
-+	P_BI_TCXO,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC,
-+	P_LPASS_CORE_CC_DIG_PLL_OUT_ODD,
-+};
-+
-+static const struct pll_vco lucid_ole_vco[] = {
-+	{ 249600000, 2300000000, 0 },
-+};
-+
-+static const struct alpha_pll_config lpass_core_cc_dig_pll_config = {
-+	/* 614.4 MHz */
-+	.l = 0x20,
-+	.alpha = 0x0,
-+	.config_ctl_val = 0x20485699,
-+	.config_ctl_hi_val = 0x00182261,
-+	.config_ctl_hi1_val = 0x82aa299c,
-+	.test_ctl_val = 0x00000000,
-+	.test_ctl_hi_val = 0x00000003,
-+	.test_ctl_hi1_val = 0x00009000,
-+	.test_ctl_hi2_val = 0x00000034,
-+	.user_ctl_val = 0x00010000,
-+	.user_ctl_hi_val = 0x00000005,
-+};
-+
-+static struct clk_alpha_pll lpass_core_cc_dig_pll = {
-+	.offset = 0x0,
-+	.config = &lpass_core_cc_dig_pll_config,
-+	.vco_table = lucid_ole_vco,
-+	.num_vco = ARRAY_SIZE(lucid_ole_vco),
-+	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-+	.clkr = {
-+		.hw.init = &(struct clk_init_data){
-+			.name = "lpass_core_cc_dig_pll",
-+			.parent_data = &(const struct clk_parent_data){
-+				.index = 0,
-+			},
-+			.num_parents = 1,
-+			.ops = &clk_alpha_pll_lucid_evo_ops,
-+		},
-+	},
-+};
-+
-+static const struct clk_div_table post_div_table_lpass_core_cc_dig_pll_out_odd[] = {
-+	{ 0x4, 5 },
-+	{ }
-+};
-+
-+static struct clk_alpha_pll_postdiv lpass_core_cc_dig_pll_out_odd = {
-+	.offset = 0x0,
-+	.post_div_shift = 14,
-+	.post_div_table = post_div_table_lpass_core_cc_dig_pll_out_odd,
-+	.num_post_div = ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_odd),
-+	.width = 4,
-+	.regs = clk_alpha_pll_regs[CLK_ALPHA_PLL_TYPE_LUCID_OLE],
-+	.clkr.hw.init = &(struct clk_init_data){
-+		.name = "lpass_core_cc_dig_pll_out_odd",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_core_cc_dig_pll.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_alpha_pll_postdiv_lucid_ole_ops,
-+	},
-+};
-+
-+static struct clk_regmap_div lpass_core_cc_dig_pll_out_main_div_clk_src = {
-+	.reg = 0x10008,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(struct clk_init_data) {
-+		.name = "lpass_core_cc_dig_pll_out_main_div_clk_src",
-+		.parent_hws = (const struct clk_hw*[]){
-+			&lpass_core_cc_dig_pll.clkr.hw,
-+		},
-+		.num_parents = 1,
-+		.flags = CLK_SET_RATE_PARENT,
-+		.ops = &clk_regmap_div_ro_ops,
-+	},
-+};
-+
-+static const struct parent_map lpass_core_cc_parent_map_0[] = {
-+	{ P_BI_TCXO, 0 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_ODD, 5 },
-+};
-+
-+static const struct clk_parent_data lpass_core_cc_parent_data_0[] = {
-+	{ .index = 0 },
-+	{ .hw = &lpass_core_cc_dig_pll_out_odd.clkr.hw },
-+};
-+
-+static const struct parent_map lpass_core_cc_parent_map_2[] = {
-+	{ P_BI_TCXO, 0 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN, 1 },
-+	{ P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 2 },
-+};
-+
-+static const struct clk_parent_data lpass_core_cc_parent_data_2[] = {
-+	{ .index = 0 },
-+	{ .hw = &lpass_core_cc_dig_pll.clkr.hw },
-+	{ .hw = &lpass_core_cc_dig_pll_out_main_div_clk_src.clkr.hw },
-+};
-+
-+static const struct freq_tbl ftbl_lpass_core_cc_core_clk_src[] = {
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	F(51200000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 6, 0, 0),
-+	F(102400000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC, 3, 0, 0),
-+	F(204800000, P_LPASS_CORE_CC_DIG_PLL_OUT_MAIN, 3, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_core_clk_src = {
-+	.cmd_rcgr = 0x25000,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_2,
-+	.freq_tbl = ftbl_lpass_core_cc_core_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_core_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_2,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_2),
-+		.ops = &clk_rcg2_shared_ops,
-+	},
-+};
-+
-+static const struct freq_tbl ftbl_lpass_core_cc_ext_if0_clk_src[] = {
-+	F(1536000, P_BI_TCXO, 1, 2, 25),
-+	F(2304000, P_BI_TCXO, 1, 3, 25),
-+	F(3072000, P_BI_TCXO, 1, 4, 25),
-+	F(9600000, P_BI_TCXO, 2, 0, 0),
-+	F(19200000, P_BI_TCXO, 1, 0, 0),
-+	{ }
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if0_clk_src = {
-+	.cmd_rcgr = 0x18000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if0_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if1_clk_src = {
-+	.cmd_rcgr = 0x19000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if1_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_if2_clk_src = {
-+	.cmd_rcgr = 0x1a000,
-+	.mnd_width = 16,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_if2_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_rcg2 lpass_core_cc_ext_mclk0_clk_src = {
-+	.cmd_rcgr = 0x28000,
-+	.mnd_width = 8,
-+	.hid_width = 5,
-+	.parent_map = lpass_core_cc_parent_map_0,
-+	.freq_tbl = ftbl_lpass_core_cc_ext_if0_clk_src,
-+	.clkr.hw.init = &(const struct clk_init_data){
-+		.name = "lpass_core_cc_ext_mclk0_clk_src",
-+		.parent_data = lpass_core_cc_parent_data_0,
-+		.num_parents = ARRAY_SIZE(lpass_core_cc_parent_data_0),
-+		.ops = &clk_rcg2_ops,
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_core_clk = {
-+	.halt_reg = 0x27000,
-+	.halt_check = BRANCH_HALT_VOTED,
-+	.hwcg_reg = 0x27000,
-+	.hwcg_bit = 1,
-+	.clkr = {
-+		.enable_reg = 0x27000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_aon_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if0_ibit_clk = {
-+	.halt_reg = 0x18018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x18018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if0_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if0_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if1_ibit_clk = {
-+	.halt_reg = 0x19018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x19018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if1_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if1_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_if2_ibit_clk = {
-+	.halt_reg = 0x1a018,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x1a018,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_if2_ibit_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_if2_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_lpm_core_clk = {
-+	.halt_reg = 0x26000,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x26000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_lpm_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_lpm_mem0_core_clk = {
-+	.halt_reg = 0x26004,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x26004,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_lpm_mem0_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_ext_mclk0_clk = {
-+	.halt_reg = 0x28014,
-+	.halt_check = BRANCH_HALT,
-+	.clkr = {
-+		.enable_reg = 0x28014,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_ext_mclk0_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_ext_mclk0_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct clk_branch lpass_core_cc_sysnoc_mport_core_clk = {
-+	.halt_reg = 0x2b000,
-+	.halt_check = BRANCH_HALT_VOTED,
-+	.hwcg_reg = 0x2b000,
-+	.hwcg_bit = 1,
-+	.clkr = {
-+		.enable_reg = 0x2b000,
-+		.enable_mask = BIT(0),
-+		.hw.init = &(const struct clk_init_data){
-+			.name = "lpass_core_cc_sysnoc_mport_core_clk",
-+			.parent_hws = (const struct clk_hw*[]){
-+				&lpass_core_cc_core_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
-+			.ops = &clk_branch2_ops,
-+		},
-+	},
-+};
-+
-+static struct gdsc lpass_core_cc_lpass_core_hm_gdsc = {
-+	.gdscr = 0x0,
-+	.pd = {
-+		.name = "lpass_core_cc_lpass_core_hm_gdsc",
-+	},
-+	.pwrsts = PWRSTS_OFF_ON,
-+	.flags = RETAIN_FF_ENABLE,
-+};
-+
-+static struct clk_regmap *lpass_core_cc_sm8650_clocks[] = {
-+	[LPASS_CORE_CC_CORE_CLK] = &lpass_core_cc_core_clk.clkr,
-+	[LPASS_CORE_CC_CORE_CLK_SRC] = &lpass_core_cc_core_clk_src.clkr,
-+	[LPASS_CORE_CC_DIG_PLL] = &lpass_core_cc_dig_pll.clkr,
-+	[LPASS_CORE_CC_DIG_PLL_OUT_MAIN_DIV_CLK_SRC] =
-+		&lpass_core_cc_dig_pll_out_main_div_clk_src.clkr,
-+	[LPASS_CORE_CC_DIG_PLL_OUT_ODD] = &lpass_core_cc_dig_pll_out_odd.clkr,
-+	[LPASS_CORE_CC_EXT_IF0_CLK_SRC] = &lpass_core_cc_ext_if0_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF0_IBIT_CLK] = &lpass_core_cc_ext_if0_ibit_clk.clkr,
-+	[LPASS_CORE_CC_EXT_IF1_CLK_SRC] = &lpass_core_cc_ext_if1_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF1_IBIT_CLK] = &lpass_core_cc_ext_if1_ibit_clk.clkr,
-+	[LPASS_CORE_CC_EXT_IF2_CLK_SRC] = &lpass_core_cc_ext_if2_clk_src.clkr,
-+	[LPASS_CORE_CC_EXT_IF2_IBIT_CLK] = &lpass_core_cc_ext_if2_ibit_clk.clkr,
-+	[LPASS_CORE_CC_LPM_CORE_CLK] = &lpass_core_cc_lpm_core_clk.clkr,
-+	[LPASS_CORE_CC_LPM_MEM0_CORE_CLK] = &lpass_core_cc_lpm_mem0_core_clk.clkr,
-+	[LPASS_CORE_CC_SYSNOC_MPORT_CORE_CLK] = &lpass_core_cc_sysnoc_mport_core_clk.clkr,
-+	[LPASS_CORE_CC_EXT_MCLK0_CLK] = &lpass_core_cc_ext_mclk0_clk.clkr,
-+	[LPASS_CORE_CC_EXT_MCLK0_CLK_SRC] = &lpass_core_cc_ext_mclk0_clk_src.clkr,
-+};
-+
-+static const struct regmap_config lpass_core_cc_sm8650_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0x56014,
-+	.fast_io = true,
-+};
-+
-+static struct clk_alpha_pll *lpass_core_cc_sm8650_plls[] = {
-+	&lpass_core_cc_dig_pll,
-+};
-+
-+static const struct qcom_cc_driver_data lpass_core_cc_sm8650_driver_data = {
-+	.alpha_plls = lpass_core_cc_sm8650_plls,
-+	.num_alpha_plls = ARRAY_SIZE(lpass_core_cc_sm8650_plls),
-+};
-+
-+static const struct qcom_cc_desc lpass_core_cc_sm8650_desc = {
-+	.config = &lpass_core_cc_sm8650_regmap_config,
-+	.clks = lpass_core_cc_sm8650_clocks,
-+	.num_clks = ARRAY_SIZE(lpass_core_cc_sm8650_clocks),
-+	.driver_data = &lpass_core_cc_sm8650_driver_data,
-+	.use_rpm = true,
-+};
-+
-+static const struct of_device_id lpass_core_cc_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpasscorecc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_core_cc_sm8650_match_table);
-+
-+static struct gdsc *lpass_core_hm_sm8650_gdscs[] = {
-+	[LPASS_CORE_HM_GDSC] = &lpass_core_cc_lpass_core_hm_gdsc,
-+};
-+
-+static const struct regmap_config lpass_core_hm_sm8650_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.max_register = 0xb004,
-+	.fast_io = true,
-+};
-+
-+static const u32 lpass_core_hm_sm8650_critical_cbcrs[] = {
-+	0x9000, /* LPASS_TOP_CC_LPASS_CORE_SWAY_AHB_LS */
-+};
-+
-+static const struct qcom_cc_driver_data lpass_core_hm_sm8650_driver_data = {
-+	.clk_cbcrs = lpass_core_hm_sm8650_critical_cbcrs,
-+	.num_clk_cbcrs = ARRAY_SIZE(lpass_core_hm_sm8650_critical_cbcrs),
-+};
-+
-+static const struct qcom_cc_desc lpass_core_hm_sm8650_desc = {
-+	.config = &lpass_core_hm_sm8650_regmap_config,
-+	.gdscs = lpass_core_hm_sm8650_gdscs,
-+	.num_gdscs = ARRAY_SIZE(lpass_core_hm_sm8650_gdscs),
-+	.driver_data = &lpass_core_hm_sm8650_driver_data,
-+	.use_rpm = true,
-+};
-+
-+static int lpass_core_cc_sm8650_probe(struct platform_device *pdev)
-+{
-+	return qcom_cc_probe(pdev, &lpass_core_cc_sm8650_desc);
-+}
-+
-+static struct platform_driver lpass_core_cc_sm8650_driver = {
-+	.probe = lpass_core_cc_sm8650_probe,
-+	.driver = {
-+		.name = "lpass_core_cc-sm8650",
-+		.of_match_table = lpass_core_cc_sm8650_match_table,
-+	},
-+};
-+
-+static int lpass_hm_core_probe(struct platform_device *pdev)
-+{
-+	return qcom_cc_probe(pdev, &lpass_core_hm_sm8650_desc);
-+}
-+
-+static const struct of_device_id lpass_hm_sm8650_match_table[] = {
-+	{ .compatible = "qcom,sm8650-lpasshm" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, lpass_hm_sm8650_match_table);
-+
-+static struct platform_driver lpass_hm_sm8650_driver = {
-+	.probe = lpass_hm_core_probe,
-+	.driver = {
-+		.name = "lpass_hm-sm8650",
-+		.of_match_table = lpass_hm_sm8650_match_table,
-+	},
-+};
-+
-+static struct platform_driver * const lpass_core_cc_sm8650_drivers[] = {
-+	&lpass_hm_sm8650_driver,
-+	&lpass_core_cc_sm8650_driver,
-+};
-+
-+static int __init lpass_core_cc_sm8650_init(void)
-+{
-+	return platform_register_drivers(lpass_core_cc_sm8650_drivers,
-+					 ARRAY_SIZE(lpass_core_cc_sm8650_drivers));
-+}
-+module_init(lpass_core_cc_sm8650_init);
-+
-+static void __exit lpass_core_cc_sm8650_exit(void)
-+{
-+	platform_unregister_drivers(lpass_core_cc_sm8650_drivers,
-+				    ARRAY_SIZE(lpass_core_cc_sm8650_drivers));
-+}
-+module_exit(lpass_core_cc_sm8650_exit);
-+
-+MODULE_DESCRIPTION("QTI LPASS_CORE_CC SM8650 Driver");
-+MODULE_LICENSE("GPL");
+Changes in v26 - addressing Sashiko comments
+1. coresight: core: refactor ctcu_get_active_port and make it generic:
+   - Describe the NULL check of in_conns in coresight_get_in_port() and
+     the port number check in ctcu_set_etr_traceid() in the commit
+     message.
+2. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Reject the etr_bufs of the CATU mode when the list is created, as
+     for the reserved mode, so that a byte-cntr open falls back to the
+     generic read when the CATU mode is used, e.g. as a fallback of the
+     auto mode.
+   - Read drvdata->etr_mode with READ_ONCE(), it's written from sysfs.
+3. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Don't switch the etr_buf after tmc_shutdown(), which resets
+     drvdata->etr_buf with the mode left as sysfs.
+   - Drop the CATU mode check of the switch, the list can't hold the
+     etr_bufs of the CATU mode now.
+4. dt-bindings: arm: add an interrupt property for Coresight CTCU:
+   - Add minItems: 1 to interrupts, for the CTCUs serving one ETR.
+5. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Return at once in ctcu_byte_cntr_stop() for a perf path, the
+     byte-cntr is never started for it and its disable runs in the
+     atomic context of perf, where wake_up() can't be called. This also
+     keeps a perf disable from stopping the byte-cntr of a sysfs trace
+     enabled meanwhile.
+   - Propagate -EPROBE_DEFER of of_irq_get(), don't log an error for an
+     absent IRQ as the interrupts are optional, and keep the trigger
+     type of the DT for the IRQ.
+   - Don't let a generic read session go through the byte-cntr ops in
+     tmc_etr_get_sysfs_trace().
+   - Only disable the IRQ wake on close if enable_irq_wake() succeeded.
+   - Wake up the reader only when the threshold is reached.
+   - Reset the IRQ count before the etr_buf is switched, so the
+     interrupts of the new etr_buf are not dropped.
+   - Use scoped_guard() for the lock in tmc_read_prepare_byte_cntr().
+   - Read etr_drvdata->etr_mode with READ_ONCE().
+- Link to v25: https://lore.kernel.org/r/20261214-enable-byte-cntr-for-ctcu-v25-0-3b2a3b132149@oss.qualcomm.com
 
+Changes in v25 - addressing Sashiko comments
+1. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Don't switch the etr_bufs of the CATU mode in
+     tmc_etr_switch_buf_node(), the CATU is only programmed with the
+     etr_buf in use when the path is enabled.
+2. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Check whether a byte-cntr read session is in progress before the
+     sink mode in tmc_read_prepare_byte_cntr(), so that the generic read
+     is rejected with -EBUSY while the etr_buf_list of the session is not
+     set up yet or is already cleaned, even if the trace has stopped.
+   - Don't start the byte-cntr in ctcu_byte_cntr_start() unless the sink
+     is disabled, so a sysfs enable while the sink is used by perf
+     doesn't program the byte-cntr register before the sink enabling
+     fails.
+   - Extend the comment in ctcu_byte_cntr_start() to explain why a
+     byte-cntr read session of the previous trace isn't checked.
+   - Pin the CTCU module while the tmc driver calls the byte-cntr ops, so
+     that unloading it can't free the CTCU device or the ops in use. Add
+     an owner field to tmc_sysfs_ops for the module providing the ops.
+   - Fix the comment of ctcu_platform_remove(), the device is only removed
+     by unloading the module as the bind attributes are suppressed.
+   - Document that concurrent readers of one file descriptor are not
+     supported by the byte-cntr read, as with the generic read.
+   - Update the Date and KernelVersion of the irq_enabled ABI entry to
+     December 2026 and 7.6.
+   - Don't reset the byte-cntr register in ctcu_platform_remove(). No
+     path can be enabled then as it pins the module, so the CTCU may be
+     unpowered, e.g. when the sink was left enabled by a generic read.
+     The register is reset by ctcu_byte_cntr_stop() when the path is
+     disabled.
+   - Don't start the byte-cntr for the CATU buffer mode.
+   - Rename the spinlock of the byte-cntr ops in the tmc driver, and fix
+     some comments.
+- Link to v24: https://lore.kernel.org/r/20261120-enable-byte-cntr-for-ctcu-v24-0-2d792c6b4819@oss.qualcomm.com
+
+Changes in v24
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Allocate all the nodes at once, as their number is known, and the
+     buffers first into a local list, and add the list to the
+     etr_buf_list in one critical section once the state of the sink is
+     checked again, instead of adding every node as it is allocated. The
+     array of the nodes is freed at once when the list is cleaned. The
+     drvdata is not touched on failure, so drop the special handling of
+     the live sysfs_buf when cleaning up.
+   - Don't set up the drvdata->sysfs_buf in tmc_create_etr_buf_list(),
+     it is done by the sink enabling only. The live sysfs_buf is wrapped
+     into the first node and the new nodes are free.
+   - Use a common helper to check the state of the sink and a single
+     exit path, instead of repeating the unlock, kfree and return.
+   - Fail with -EBUSY if the etr_buf_list already exists, as there must
+     be only one owner of the list.
+   - Rename the is_free of the etr_buf_node to free.
+   - Fix a typo in the commit message.
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Remove tmc_etr_reset_sysfs_buf(), __tmc_etr_enable_hw() programs the
+     RRP/RWP/STS.Full for the ETR retaining them, and the other ETRs
+     reset them when disabled.
+   - Rename the is_free of the etr_buf_node to free.
+   - Keep the switched out buffer as the current one if the ETR fails to
+     restart in tmc_etr_switch_buf_node(), as the ETR may retain its
+     pointers, so a later sync matches the hardware.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Drop the buf_node before the etr_buf_list is freed in
+     tmc_read_unprepare_byte_cntr(), so a reader entering while reading
+     is still set can't use the freed node.
+   - Stop the byte-cntr in tmc_read_prepare_byte_cntr() when it can't
+     serve the trace (e.g. the buffer is of the reserved mode) and the
+     generic read is used instead, so the enable flag and the byte-cntr
+     register are not left set if the path is disabled with the generic
+     read still open.
+   - End the byte-cntr reading with -ENODEV in tmc_byte_cntr_get_data()
+     whenever the byte-cntr is stopped while the sink is still running,
+     instead of checking the removing flag, which is not ordered with the
+     enable flag. The generic read can't be used for the unsynced buffer
+     in use.
+   - Start the byte-cntr even if the byte-cntr read of the previous trace
+     is still in progress: the sink can't be enabled while its
+     etr_buf_list exists, and ctcu_byte_cntr_stop() stops the byte-cntr if
+     the enabling of the path fails. A trace enabled while the read is
+     being finished or prepared now gets the byte-cntr.
+- Link to v23: https://lore.kernel.org/r/20261118-enable-byte-cntr-for-ctcu-v23-0-67fd9db6bc0e@oss.qualcomm.com
+
+Changes in v23 - addressing Sashiko comments
+1. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Serialize the readers of tmc_byte_cntr_get_data() with a per-port
+     mutex, so multiple readers of the same file descriptor can't race on
+     the buf_node and cause a NULL pointer dereference.
+   - Don't start byte-cntr for a sink in the reserved buffer mode, as the
+     reserved buffers share one memory region and can't be switched.
+   - Return -EBUSY from read_prepare() when a generic read session is in
+     progress, instead of marking byte-cntr as reading temporarily, which
+     misleads the reader of that session.
+   - Start the byte-cntr function only with the first path of a sink, by
+     checking the mode of the sink, instead of the enable flag. A path
+     enabled later can't start byte-cntr on a running sink, which would
+     otherwise leak the enable flag if the enabling of that path fails.
+   - Reject changing irq_enabled while the byte-cntr function is running,
+     so the generic read can't be forced on an armed byte-cntr. Update the
+     ABI file accordingly.
+   - Disable the byte-cntr IRQ in ctcu_platform_remove() when byte-cntr is
+     running, as ctcu_byte_cntr_stop() skips the register once the enable
+     flag is cleared.
+- Link to v22: https://lore.kernel.org/r/20261110-enable-byte-cntr-for-ctcu-v22-0-05d48c0eb110@oss.qualcomm.com
+
+Changes in v22 - addressing Sashiko comments
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Don't free the live sysfs_buf when tmc_create_etr_buf_list() fails,
+     even if the sink was disabled while the lock was dropped for the
+     allocation. The buffer holds the captured trace data.
+   - Fail with -EINVAL if the wrapped sysfs_buf or a newly allocated
+     buffer is of the reserved mode, as the reserved mode may be selected
+     after the sink was enabled or while the buffers are allocated.
+   - Allocate the buffers of the list with the size of the live sysfs_buf,
+     so all of them match, and match the IRQ threshold, even if the
+     buffer_size was changed after the sink was enabled.
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf:
+   - Don't pick a buffer which is being read when switching, so the ETR
+     can't be restarted into it.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Don't treat a zero-length read as the end of the buffer in
+     tmc_byte_cntr_get_data(), which dropped the unread data.
+   - Don't call the byte-cntr read_unprepare() when closing a generic
+     read session (drvdata->reading is set), so it can't tear down the
+     state of another session or unbalance disable_irq_wake() and
+     module_put().
+   - Return the errors of read_prepare() to open(), except the -EINVAL
+     and -ENODEV which mean byte-cntr is not applicable, instead of
+     falling back to the generic read, which stops the ETR.
+   - Start the byte-cntr function only once for a sink: a path enabled on
+     a running sink keeps the threshold programmed by the first path, and
+     no start while the previous byte-cntr read is still in progress.
+   - Return -ENODEV from tmc_byte_cntr_get_data() when the CTCU device is
+     removed while the sink is still running, instead of reading the
+     buffer in use which is not synced.
+   - Drop the byte-cntr ops after the sessions ended and before the CTCU
+     device is unregistered, instead of when the devres is released.
+     Each device drops its ops user only once.
+   - Make ctcu_byte_cntr_init() return the error of
+     devm_add_action_or_reset() and fail the probe.
+   - Describe in the ABI file when the irq_enabled takes effect.
+- Link to v21: https://lore.kernel.org/r/20261102-enable-byte-cntr-for-ctcu-v21-0-231e069b7853@oss.qualcomm.com
+
+Changes in v21:
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Make the byte-cntr read and the generic sysfs read of the TMC
+     exclusive: tmc_create_etr_buf_list() returns -EBUSY if a generic
+     read is in progress and tmc_read_prepare_etr() returns -EBUSY if the
+     etr_buf_list is not empty.
+   - Wrap the live sysfs_buf into the list only while the sink is enabled
+     in sysfs mode, and keep it in tmc_clean_etr_buf_list() only in that
+     mode, as the sink enable path may reuse or free the sysfs_buf
+     otherwise.
+   - Don't create the list in the reserved buffer mode, as all the
+     etr_buf of this mode share the same reserved region.
+   - Fixed the kernel-doc of struct etr_buf_node and
+     tmc_create_etr_buf_list().
+2. coresight: tmc: add a function to switch the ETR to a free etr_buf (new):
+   - Move the buffer switch out of the byte-cntr patch to a TMC helper,
+     which stops the ETR, swaps the etr_buf and restarts the ETR in one
+     critical section. The switch was done in three separate critical
+     sections before, so tmc_disable_etr_sink() could run in between and
+     leave drvdata->etr_buf out of sync with the hardware.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed the drain of the last etr_buf after the trace is stopped:
+     tmc_etr_get_sysfs_trace() falls back to the generic read when
+     byte-cntr has no more data (v20 returned EOF and lost the last
+     etr_buf). Other results of the byte-cntr read, such as the one of a
+     signal, are returned as they are.
+   - Program and reset the byte-cntr register when the path is enabled
+     and disabled, instead of in the read prepare/unprepare. The CTCU may
+     be powered off once the trace path is released, and accessing its
+     register from the read unprepare, which runs when the file is
+     closed after the trace is stopped, hangs the bus.
+   - Serialise the CTCU register programming with the ATID programming
+     with drvdata->spin_lock, as both unlock and lock the same register.
+   - Fixed the use-after-free of the byte-cntr data between
+     ctcu_platform_remove() and the read unprepare: the remove waits for
+     a completion which is the last access of the read unprepare, and a
+     new path can't start byte-cntr once the device is being removed.
+   - Wake up the blocked reader once the byte-cntr is stopped, instead of
+     waiting for the timeout.
+   - Start byte-cntr in ctcu_enable() only in sysfs mode and after the
+     trace ID is set.
+   - Check the interrupt returned by of_irq_get() against 0.
+   - Report the interrupt overwrite of the etr_buf which is handed over
+     for reading, instead of the one which is tracing.
+   - Make byte_cntr_sysfs_ops static and fixed the kernel-doc of the
+     structs in coresight-ctcu.h.
+   - Count the byte-cntr interrupts since the trace is started, and not reset
+     the count when the read session starts, so the first etr_buf is switched
+     at the right fill level for a reader which opens after the trace started.
+   - Ignore the ports which are not initialized by ctcu_byte_cntr_init().
+   - Updated the commit message.
+- Link to v20: https://lore.kernel.org/r/20261030-enable-byte-cntr-for-ctcu-v20-0-bd5c3ac9f916@oss.qualcomm.com
+
+Changes in v20:
+1. coresight: core: refactor ctcu_get_active_port and make it generic:
+   - Check the port number returned by coresight_get_in_port() against
+     ETR_MAX_NUM in ctcu_set_etr_traceid() to avoid an out-of-bounds
+     access of the per-port arrays with a bad DT port number.
+2. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Take drvdata->sysfs_buf and add the first node to etr_buf_list in
+     one critical section, and do all etr_buf_list updates (add and
+     delete) with drvdata->spinlock held.
+   - Return -EBUSY from tmc_etr_get_sysfs_buffer() while etr_buf_list is
+     not empty, so the ETR sink enable path cannot free or replace a
+     buffer that is still owned by the list during a byte-cntr session.
+3. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed a NULL pointer dereference in ctcu_get_byte_cntr() when the
+     opened ETR is not connected to a CTCU device, since the byte-cntr
+     sysfs ops are global to all the TMC ETRs.
+   - Fixed the sysfs read fallback: tmc_byte_cntr_get_data() now returns
+     -EINVAL unless a byte-cntr read session is active, and
+     tmc_etr_get_sysfs_trace() falls back to the generic read only for
+     -EINVAL. Errors and EOF of the byte-cntr read are returned as-is
+     instead of reading the live buffer.
+   - Fixed a race between the buffer switch and the sink disable path:
+     tmc_etr_enable_disable_hw() now checks the sink mode with
+     drvdata->spinlock held, so the ETR is not restarted after the sink
+     has been disabled.
+   - tmc_read_prepare_byte_cntr(): check irq_enabled with the
+     byte_cntr_data->spin_lock held, and clear reading under the lock
+     and wake up the waiter on the buffer list allocation failure path.
+   - Pin the module with try_module_get() for the duration of a byte-cntr
+     read session, so unloading the module fails with -EBUSY instead of
+     blocking in ctcu_platform_remove(). Documented that a manual unbind
+     still waits for the tmc_etr file to be closed.
+   - Dropped IRQF_SHARED from the byte-cntr interrupt: the handler does
+     not check the interrupt source.
+   - Read curr_buf with drvdata->spinlock held and handle a missing
+     current node in ctcu_byte_cntr_switch_buffer().
+   - Initialize the lock and waitqueue of every port before requesting
+     its interrupt, skip the ports without a registered IRQ in
+     ctcu_platform_remove(), and only expose irq_enabled for the ports
+     with a registered IRQ.
+   - Refcount the byte-cntr sysfs ops registration across CTCU devices
+     with a devm action, so removing one CTCU no longer disables
+     byte-cntr for the others. Replaced the single-CTCU-instance comment
+     on byte_cntr_sysfs_ops accordingly.
+- Link to v19: https://lore.kernel.org/r/20260625-enable-byte-cntr-for-ctcu-v19-0-8fbbf22e8381@oss.qualcomm.com
+
+Changes in v19:
+1. coresight: tmc: add create/clean functions for etr_buf_list:
+   - Simplified the kernel-doc "Locking:" note on tmc_create_etr_buf_list()
+     and tmc_clean_etr_buf_list() to state only the required contract
+     (caller must guarantee exclusive access to drvdata->etr_buf_list),
+     dropping the over-specific call-path details.
+   - Lock the required code block in create/clean functions.
+2. coresight: ctcu: enable byte-cntr for TMC ETR devices:
+   - Fixed a stale reading-state / double-free when irq_enabled was
+     cleared between prepare and unprepare: the byte-cntr read_unprepare
+     would return an error and tmc_read_unprepare_etr() would fall back
+     to the normal unprepare path, freeing drvdata->sysfs_buf while it
+     was still owned by the byte-cntr buffer list. irq_enabled_store()
+     now returns -EBUSY while byte_cntr_data->reading is set, so the flag
+     can no longer change mid-session, and tmc_read_unprepare_byte_cntr()
+     additionally guards on byte_cntr_data->reading.
+   - Moved enable_irq_wake()/disable_irq_wake() out of the
+     byte_cntr_data->spin_lock critical section in
+     tmc_read_prepare_byte_cntr()/tmc_read_unprepare_byte_cntr().
+     irq_set_irq_wake() may sleep on slow-bus irqchips, so it must not
+     be called under a raw spinlock. The threshold IRQ is already
+     disabled by the in-lock register write before disable_irq_wake() on
+     the unprepare path, so no wake event can race in the gap.
+   - Added a comment on the byte_cntr_sysfs_ops pointer documenting the
+     single-CTCU-instance-per-system assumption.
+- Link to v18: https://lore.kernel.org/r/20260507-enable-byte-cntr-for-ctcu-v18-0-2b2d590463a3@oss.qualcomm.com
+
+Changes in v18:
+1. add a NULL check for the in_conns instance in patch 1.
+2. fix a bug in patch 2: the tmc_alloc_etr_buf never return NULL and the
+   previous check for the return value is incorrect.
+3. add more kernel_doc description for tmc_clean_etr_buf_list function
+   in patch 2
+- Link to v17: https://lore.kernel.org/r/20260421-enable-byte-cntr-for-ctcu-v17-0-9cf36ff55fc0@oss.qualcomm.com
+
+Changes in v17:
+1. fix race issue during allocat buffer.
+2. fix user after free issue observed when remove module.
+- Link to v16: https://lore.kernel.org/r/20260323-enable-byte-cntr-for-ctcu-v16-0-7a413d211b8d@oss.qualcomm.com
+
+Changes in v16:
+1. Remove lock/unlock processes in patch "coresight: tmc: add create/clean
+   functions for etr_buf_list" because we are allocating/freeing memory.
+- Link to v15: https://lore.kernel.org/r/20260313-enable-byte-cntr-for-ctcu-v15-0-1777f14ed319@oss.qualcomm.com
+
+Changes in v15:
+1. add lockdep_assert_held in patch "coresight: tmc: add create/clean
+   functions for etr_buf_list"
+2. optimize tmc_clean_etr_buf_list function
+3. optimize the patch "enable byte-cntr for TMC ETR devices" according
+   to Suzuki's comments
+   - call byte_cntr_sysfs_ops from etr_sysfs_ops
+   - optimize the lock usage in all functions
+   - remove the buf_node parameter in etr_drvdata, move it to
+     byte_cntr_data
+   - move the tmc_reset_sysfs_buf function to tmc-etr.c
+   - add a read flag to struct etr_buf_node to allow updating pos while
+     traversing etr_buf_list during data reads.
+Link to v14: https://lore.kernel.org/r/20260309-enable-byte-cntr-for-ctcu-v14-0-c08823e5a8e6@oss.qualcomm.com
+
+Changes in V14:
+1. Drop the patch: integrate byte-cntr's sysfs_ops with tmc sysfs file_ops
+2. Replace tmc_sysfs_ops with byte_cntr_sysfs_ops in byte_cntr_start
+   function and restore etr_sysfs_ops in byte_cntr_unprepare function.
+3. Remove redundant checks in byte‑cntr functions.
+Link to V13: https://lore.kernel.org/all/20260223-enable-byte-cntr-for-ctcu-v13-0-9cb44178b250@oss.qualcomm.com/
+
+Changes in v13:
+1. initilize the byte_cntr_data->raw_spin_lock before using.
+2. replace kzalloc with kzalloc_obj.
+Link to V12: https://lore.kernel.org/all/20260203-enable-byte-cntr-for-ctcu-v12-0-7bf81b86b70e@oss.qualcomm.com/
+
+Changes in v12:
+1. Add a new function for retrieving the CTCU's coresight_dev instead of
+   refactor the existing function.
+Link to v11: https://lore.kernel.org/r/20260126-enable-byte-cntr-for-ctcu-v11-0-c0af66ba15cf@oss.qualcomm.com
+
+Changes in v11:
+1. Correct the description in patch1 for the function coresight_get_in_port.
+2. Renaming the sysfs_ops to tmc_sysfs_ops per Suzuki's suggestion.
+Link to v10: https://lore.kernel.org/r/20260122-enable-byte-cntr-for-ctcu-v10-0-22978e3c169f@oss.qualcomm.com
+
+Changes in v10:
+1. fix a free memory issue that is reported by robot for patch 2.
+Link to v9: https://lore.kernel.org/r/20251224-enable-byte-cntr-for-ctcu-v9-0-886c4496fed4@oss.qualcomm.com
+
+Changes in v9:
+1. Drop the patch: add a new API to retrieve the helper device
+2. Add a new patch to refactor the tmc_etr_get_catu_device function,
+   making it generic to support all types of helper devices associated with ETR.
+3. Optimizing the code for creating irq_threshold sysfs node.
+4. Remove interrupt-name property and obtain the IRQ based on the
+   in-port number.
+Link to v8: https://lore.kernel.org/r/20251211-enable-byte-cntr-for-ctcu-v8-0-3e12ff313191@oss.qualcomm.com
+
+Changes in V8:
+1. Optimizing the patch 1 and patch 2 according to Suzuki's comments.
+2. Combine the patch 3 and patch 4 together.
+3. Rename the interrupt-name to prevent confusion, for example:etr0->etrirq0.
+Link to V7 - https://lore.kernel.org/all/20251013-enable-byte-cntr-for-ctcu-v7-0-e1e8f41e15dd@oss.qualcomm.com/
+
+Changes in V7:
+1. rebased on tag next-20251010
+2. updated info for sysfs node document
+Link to V6 - https://lore.kernel.org/all/20250908-enable-byte-cntr-for-tmc-v6-0-1db9e621441a@oss.qualcomm.com/
+
+Changes in V6:
+1. rebased on next-20250905.
+2. fixed the issue that the dtsi file has re-named from sa8775p.dtsi to
+   lemans.dtsi.
+3. fixed some minor issues about comments.
+Link to V5 - https://lore.kernel.org/all/20250812083731.549-1-jie.gan@oss.qualcomm.com/
+
+Changes in V5:
+1. Add Mike's reviewed-by tag for patchset 1,2,5.
+2. Remove the function pointer added to helper_ops according to Mike's
+   comment, it also results the patchset has been removed.
+3. Optimizing the paired create/clean functions for etr_buf_list.
+4. Remove the unneeded parameter "reading" from the etr_buf_node.
+Link to V4 - https://lore.kernel.org/all/20250725100806.1157-1-jie.gan@oss.qualcomm.com/
+
+Changes in V4:
+1. Rename the function to coresight_get_in_port_dest regarding to Mike's
+comment (patch 1/10).
+2. Add lock to protect the connections regarding to Mike's comment
+(patch 2/10).
+3. Move all byte-cntr functions to coresight-ctcu-byte-cntr file.
+4. Add tmc_read_ops to wrap all read operations for TMC device.
+5. Add a function in helper_ops to check whether the byte-cntr is
+enabkled.
+6. Call byte-cntr's read_ops if byte-cntr is enabled when reading data
+from the sysfs node.
+Link to V3 resend - https://lore.kernel.org/all/20250714063109.591-1-jie.gan@oss.qualcomm.com/
+
+Changes in V3 resend:
+1. rebased on next-20250711.
+Link to V3 - https://lore.kernel.org/all/20250624060438.7469-1-jie.gan@oss.qualcomm.com/
+
+Changes in V3:
+1. The previous solution has been deprecated.
+2. Add a etr_buf_list to manage allcated etr buffers.
+3. Add a logic to switch buffer for ETR.
+4. Add read functions to read trace data from synced etr buffer.
+Link to V2 - https://lore.kernel.org/all/20250410013330.3609482-1-jie.gan@oss.qualcomm.com/
+
+Changes in V2:
+1. Removed the independent file node /dev/byte_cntr.
+2. Integrated the byte-cntr's file operations with current ETR file
+   node.
+3. Optimized the driver code of the CTCU that associated with byte-cntr.
+4. Add kernel document for the export API tmc_etr_get_rwp_offset.
+5. Optimized the way to read the rwp_offset according to Mike's
+   suggestion.
+6. Removed the dependency of the dts patch.
+Link to V1 - https://lore.kernel.org/all/20250310090407.2069489-1-quic_jiegan@quicinc.com/
+
+Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+
+---
+Jie Gan (8):
+      coresight: core: refactor ctcu_get_active_port and make it generic
+      coresight: tmc: add create/clean functions for etr_buf_list
+      coresight: tmc: add a function to switch the ETR to a free etr_buf
+      coresight: tmc: introduce tmc_sysfs_ops to wrap sysfs read operations
+      coresight: etr: add a new function to retrieve the CTCU device
+      dt-bindings: arm: add an interrupt property for Coresight CTCU
+      coresight: ctcu: enable byte-cntr for TMC ETR devices
+      arm64: dts: qcom: lemans: add interrupts to CTCU device
+
+ .../ABI/testing/sysfs-bus-coresight-devices-ctcu   |  15 +
+ .../bindings/arm/qcom,coresight-ctcu.yaml          |  11 +
+ arch/arm64/boot/dts/qcom/lemans.dtsi               |   3 +
+ drivers/hwtracing/coresight/Makefile               |   2 +-
+ drivers/hwtracing/coresight/coresight-core.c       |  27 ++
+ .../hwtracing/coresight/coresight-ctcu-byte-cntr.c | 539 +++++++++++++++++++++
+ drivers/hwtracing/coresight/coresight-ctcu-core.c  | 197 +++++++-
+ drivers/hwtracing/coresight/coresight-ctcu.h       |  99 +++-
+ drivers/hwtracing/coresight/coresight-priv.h       |   2 +
+ drivers/hwtracing/coresight/coresight-tmc-core.c   |  55 +--
+ drivers/hwtracing/coresight/coresight-tmc-etr.c    | 445 ++++++++++++++++-
+ drivers/hwtracing/coresight/coresight-tmc.h        |  47 ++
+ 12 files changed, 1363 insertions(+), 79 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260309-enable-byte-cntr-for-ctcu-ff86e6198b7f
+
+Best regards,
 -- 
-2.34.1
+Jie Gan <jie.gan@oss.qualcomm.com>
 
