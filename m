@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533934;
-	b=4SWK6sIXMutDPb8WPXuNgML3H4BZ5inZcmgV93IdKZPAYkvrLGEVVaEhjLD+rI3+gUkn
-	 o12A+6g5FGvoA4fkpysVJJpW69i0TWsd5YFdrxcQ/1V5gM3RJKUVHEf1MtmKOhxQqRA4K
-	 eTyB5CUectk33AOFQ4LVG2ZSxaqSBLnX9ZFSMn5KQhfQ8frlGn9a0KwssJ4n+KGyNgG5x
-	 f1XJW5S5dWvKuWlriwo2nE+neMwY1M8G1iUu8XcqfG2xxqctbVRP5k+eYsD9aPwgBF1AQ
-	 C3NXbNNb0hVSleJ//bewgFWw+775Wj2J2faWFwLs62ok9ZzUnpz5f/PME9hXlYjm1YA==
+	t=1797534124;
+	b=fs4/7JTTB7wXzE+WQB/5t8P1klQtUKfu60HQBf/mfmfyWmF0JZfZu3MLsDH5EInunR+s
+	 WwoMo3z1YkhPNsJJQuTZmOJn1yaq96vWgwycUyjBpJWAyysRvC+OCF5UjTSOM+sxoMoZf
+	 +YXZMUC3ZyaqJ8JR5Od0tzaGl6z0Jw4knKlBXJHJjOwT9ovFfJ5ppDegX/8gZ0dFYOQ+C
+	 SqzmZ5drsofDSa4mfcW8PdZ3sRbZ9ay6dHi1FrqpVZz9eKBtaUuPQCHmWAeTT2sDqP3/W
+	 7g6W6OxJ3u6Xbypho4eRiFmXkIsjsvR//5mSspFcNOy4Wp/piEOJBhDKwzjzT/9nEJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kGLy5c8DT3F3eVuDTJoF5+B1mvaiHIUeQGCxmlQbLS0=;
-	b=iMv5EKm6hpvth2X4gjNYCFWGhGdOho8Ujr/0ARA2oVYiuf/Wa+PsEcdwWgzEExTSYV22
-	 C8oMj3PTMsCPlFKWY/6DuUm5xcaPbPPPyGA03y2uGZIKN2stcCrDtLPZJP/6043bMBWu4
-	 cH1DaLnwwVJ5Jisbd22d/e09BrzSA09rG27G04vipOB1LULBzCjCGnCXfl13gh01Qy0Lc
-	 lUgdFbi5+DLYRnqRgS3wEANgAu0TYP6olS9biB0e6FNb+ukdMbqGQVxAHoYc4zccBTP69
-	 kSDRy4BIO+rdPyM3X17/k64w9dzZO4UzNbZdD4TivIPn2t4mGBCEL3XqgGdTOKCB9Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534124;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pt3cD56Ea6BUSUenoOMnI6nR6A0PnshhrXSY2wcMh/g=;
+	b=j/iQZIHBgKxdk22o9y+L7GNQJUaUvgePqVJ1VwZcyZ8SY7EhgGnQaqRKoalJzXUbS0RR
+	 J4fFRG2eND4Q1eVlahjkwMnoNWvcx90pplJYnTns0DPmw35r+e1oCOlkbISa8mV1ixMjX
+	 B7eVDUlrsUUrmPX8YDyiKFbWh/V7Do4U7p+hYnfAXtyZ8PXIMy8WbUb+a9SNOladvgOTg
+	 P0RbDdwzrciihd/K4S4p8vH95WHL0znluzjgOKRxu5pax/q3cvg1INjkqIF2RXPNylnYA
+	 sgQFkybg/ICeVN57byNN9b+LrIP0fsRD1u7zVtdQ14PCVns2K036jTgrvnSs5wN6LqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfS90OeU;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQTekKgp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456B560A3830
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456B560A3830
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB92E606A323
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:02:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfS90OeU
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-847ac7ccd85so902832a34.3
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:58:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533933; x=1798138733; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kGLy5c8DT3F3eVuDTJoF5+B1mvaiHIUeQGCxmlQbLS0=;
-        b=lfS90OeUrIwMqtxN/yUhOvGg6oTeLBRyz19ByME2w2MEWVbkR6SMwRzFV8Kv0we3nI
-         DM8GfWcAOb4lQT9knaopIjMlRp7NqtBx6MnQ5sUpKex+sYq/Zip2csgEjw6xKiOO7kq3
-         CwW60g7ImvFDXv1HTJ5ng5tUPOunYS6/+Vx1j5DxDsYYaXR2RuAMepVsciZbAOGHabor
-         nx/hI1MzinjWd2NhkZMC/4mmPmLJhv+lVu+2CvWiYsM3bMP5c2B3r65iIw38sllDOYUs
-         uRMBXYE/0yUfgAiBjtzWd4qj9Bkf5vwwkBil0p89bGvvjW9RypGlC8UZDlAO834cSPIa
-         q8Iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533933; x=1798138733;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kGLy5c8DT3F3eVuDTJoF5+B1mvaiHIUeQGCxmlQbLS0=;
-        b=zxUNVeJqTfnWytHLQlYOU8ECCYeDxMEQ8y3L9k6qqojHLszd3gVB2cic1wqCazaGbH
-         KHPOg/+lQTkCWu7z9DpfkCNVLhL5rAB4eY5T5ZYx9eslClXJAajEZwslIFOie+VBA45H
-         vs4wpK6Pl0udRJtSxTRWUqs8kciHMJmS87YjZsk5WyuSIfweTfyqMEuTWwHa2Y+sKzHI
-         UFzm/dmaXFhzkJgRFw8Rdb6sGXZtXqsYzAy0mORLiJEjd1TL/GCiQ3I04KvaPfdf9KPm
-         Q7HQqhuASN5ca/FfCyLhU6GP2jN3y9LNz1kTqI9GyFXKWRnKVHJHQOJmWamTe+tVtl11
-         tf1A==
-X-Forwarded-Encrypted: i=1; AL+hErE7ApiDsgzW8y/k2Dthfvn9dgbg88ZOywIjATPbFAaATSjvCyBHhhnyzPCLL81egwkuaL4NQiZ46/l3@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVtawkmy7ab1E+IhIcP0YQNco3Gszs30PfzHev/R0tejiFj0zr
-	8a76KPQ/ZTv9+h3avJRQ/k8J4p79D0rB8UpmTAKI8BseGxGVE9WMtcwM
-X-Gm-Gg: AZFdTZexj6lWJAAOo6D70bWMoifpKz/a0GYEk9muBsdwIERQ1vwitHbItlcfWntTyhp
-	3Wx2mPZ5rGoQu0g5lts9snYPsGshX4MOILaidZ9xRnN7XP4rIJC6DyWO/oaw4d3LYKs6NkjdNny
-	T1A1YPwIDKnyF53+81M8oLCEnofLsyqIje4QTWEy15wkRNkWl1tQ97a/ncXzac1bFP0Pki27eqC
-	LXGj3WGEFy2pBrt+SaNWeT65CmMM1x6CtQQQZNoCSOPHpiA49IvfACs0jDr60iutvkdWxBreliO
-	RZK3kR1g8nAyOpoMXBflrR59lD+A3Jd7jcQA0klGzJd2VIeZo+/4h5WXxeqrN3xGFQZ5ksxGSWC
-	toTGjk338uTbmu8g5xJ9Xja7riIyOB3QNRmQ0J9bgBWoXtBWJD7bwmQeRsTX90k9KaTPxX5NVWC
-	TPXGt/TDVKbuiZf12SIaXDVy58m7y4E3M6jEQ1bGNBdAhAQvk36MpvhPyFAA0wUgkWDDNl/lE4z
-	lHbxwwXoPMW/AW5uhWVhF3CepTlgEx69pLmQT0TZpZsxsKVExxPxp8iKRExRaZ+2Xipy5iXYTje
-	w3l6P7/oRTScS/zZ/pkF2yXH6AoUfHPnVzViwoaMpqLEwVxyDoK1gCWQlUZduR4MPh0k+UzQ0XM
-	kdf30G/rqKHOSLobEPDkVJssdTdv9EqIDMnSzkW71IuJWZW/J2zKj6Lf4uhWBFfPkQdV8gN+1Bb
-	1lbkeI7hOsEtbyFs4BXSDVVfzTDAS2o8OCaS34ffo/hPUwSM1IIyfOfab+TNBxFge3r9R3I5Oj9
-	4SX
-X-Received: by 2002:a05:6830:91b:b0:862:e9e6:6297 with SMTP id 46e09a7af769-86630421af4mr2196251a34.18.1797533933256;
-        Thu, 17 Dec 2026 10:58:53 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d84f2sm9286480a34.2.2026.12.17.10.58.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:58:53 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 17 Dec 2026 11:58:43 -0700
-Subject: [PATCH v15 12/12] serial: 8250_dw: configure RX trigger thresholds
- for Octeon
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQTekKgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544211F000DA;
+	Thu, 17 Dec 2026 19:02:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797534124;
+	bh=pt3cD56Ea6BUSUenoOMnI6nR6A0PnshhrXSY2wcMh/g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SQTekKgpdgoKp3W4v+PXVZz+9IJscUrauDk/wilhZ+bdlmmeDAjosmOadtIpfGbVy
+	 Z9ipmrOgDKLlJAAP7bu/PFZNdoJ9Zz2SxVTi5gLC64Kw6+L0xrUonww7ITYsvidJ8O
+	 bOpQK9YHCHeRRhdVNsq+jgvGnrVxqXYGEy3dw1LIBMfeBM7xKJGS/jLSvxwNWexUyq
+	 soOa5U3sg+qEIitJZVbN9osxDJELT1wu5uKI0R+rWFck5q3L64+Bui5TpSraLxYG1m
+	 g/yFsgafwqN3PPFkV1PzY8o1JCS2TJTEX1nwVmit3CofNzKFWxMRGdkt9RVf29eBWl
+	 /1MDoHaGhFWeQ==
+Message-ID: <sashiko-outbox-275974@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 01/36] dt-bindings: media: Add Qualcomm Glymur AV1E
+ video encoder
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,97 +61,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-submit-h616-uart-fifo-v1-v15-12-61903c94db4a@gmail.com>
-References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
-In-Reply-To: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Benjamin Larsson <benjamin.larsson@genexis.eu>, 
- Christian Marangi <ansuelsmth@gmail.com>
-Cc: Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
- Crescent Hsieh <crescentcy.hsieh@moxa.com>, linux-kernel@vger.kernel.org, 
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Date: Thu, 17 Dec 2026 19:02:03 +0000
 
-Octeon uses the DesignWare receive-trigger mapping with a 64-byte FIFO,
-giving thresholds of 1, 16, 32 and 62 bytes. Its setup bypasses
-dw8250_setup_port(), so it does not install the common trigger callbacks.
-PORT_OCTEON also has no static trigger table, so rx_trig_bytes is not
-exposed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: media: artificial video-firmware child node for
+  IOMMU workaround
+- [Low] dt-bindings: media: undocumented multi-entry opp-hz and
+  required-opps mapping
+--
 
-Supply the fixed depth from platform data when firmware has not provided
-one and initialize the common trigger table before port registration.
-This makes rx_trig_bytes available while preserving the Octeon port type
-and register accessors.
+commit b69a690b72f1adeee84d967a189a9b19fa1aea80
+Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-Firmware can supply a depth for which a trigger would be zero or too
-large for the table. Keep accepting such ports as before and skip the
-optional trigger controls rather than failing UART registration.
+dt-bindings: media: Add Qualcomm Glymur AV1E video encoder
 
-Select DMA before filling in the default depth, as before when the 8250
-core supplied that default during registration. Thus the new trigger
-setup preserves which ports attach DMA and their existing burst sizes.
+This commit adds the Devicetree binding schema for the Qualcomm Glymur
+AV1E video encoder block, describing its register regions, clocks, resets,
+power domains, interconnects, OPP table, and a video-firmware child node
+for the firmware SMMU stream ID.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c | 25 ++++++++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+> diff --git a/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yam=
+l b/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
+> new file mode 100644
+> index 0000000000000..add1829b91b40
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/qcom,glymur-av1e.yaml
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index ac93e47f152c..0723f224aae6 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -702,6 +702,28 @@ static int dw8250_setup(struct uart_port *p)
- 	return dw8250_setup_dma(p);
- }
- 
-+static int dw8250_octeon_setup(struct uart_port *p)
-+{
-+	struct dw8250_data *data = to_dw8250_data(p->private_data);
-+	int ret;
-+
-+	/* Preserve DMA selection before supplying the fixed FIFO depth */
-+	ret = dw8250_setup_dma(p);
-+	if (ret)
-+		return ret;
-+
-+	p->fifosize = p->fifosize ?: data->pdata->fifo_size;
-+
-+	/* Keep the port usable even if its firmware depth precludes rx_trig_bytes. */
-+	ret = dw8250_setup_rxtrig(p);
-+	if (ret == -EINVAL) {
-+		dev_warn(p->dev, "Skipping RX triggers for FIFO size %u\n", p->fifosize);
-+		return 0;
-+	}
-+
-+	return ret;
-+}
-+
- static int dw8250_sunxi_setup(struct uart_port *p)
- {
- 	struct dw8250_data *data = to_dw8250_data(p->private_data);
-@@ -982,8 +1004,9 @@ static const struct dw8250_platform_data dw8250_sunxi_fcc_data = {
- 
- static const struct dw8250_platform_data dw8250_octeon_3860_data = {
- 	.usr_reg = OCTEON_UART_USR,
-+	.fifo_size = 64,
- 	.quirks = DW_UART_QUIRK_OCTEON,
--	.setup = dw8250_setup_dma,
-+	.setup = dw8250_octeon_setup,
- };
- 
- static const struct dw8250_platform_data dw8250_armada_38x_data = {
+[ ... ]
 
--- 
-2.53.0
+> +  video-firmware:
+> +    type: object
+> +    additionalProperties: false
+> +    description:
+> +      Stream ID of the firmware. When the OS runs at EL2 it owns the SMM=
+U and
+> +      has to map the firmware carveout for this stream before the secure=
+ world
+> +      takes the core out of reset. The stream needs a domain of its own,=
+ apart
+> +      from the one the OS uses for the encoder's DMA buffers, which a se=
+cond
+> +      iommus entry in the parent cannot give, so it is described in this
+> +      child node. Not needed when a hypervisor manages the SMMU.
+> +    properties:
+> +      iommus:
+> +        maxItems: 1
+> +    required:
+> +      - iommus
 
+[Severity: Medium]
+Should the firmware stream ID be described directly on the AV1E node
+instead of introducing a synthetic video-firmware child node?
+
+As the description notes, there is no separate video-firmware hardware
+block; the child node exists only to work around Linux per-device IOMMU
+domain allocation at EL2, which encodes an OS limitation into permanent
+DT ABI.
+
+Commit 6d3926a237b6 ("dt-bindings: media: qcom,sm8550-iris: Do not
+reference legacy venus properties") and commit cc59dbb862ac ("media:
+dt-bindings: qcom-sc7180-venus: move video-firmware here") rejected this
+subnode for new Qualcomm video bindings and pointed to iommu-map instead.
+
+[ ... ]
+
+> +        av1e_opp_table: opp-table {
+> +            compatible =3D "operating-points-v2";
+> +
+> +            opp-300000000 {
+> +                opp-hz =3D /bits/ 64 <300000000 300000000 300000000>;
+> +                required-opps =3D <&rpmhpd_opp_low_svs>,
+> +                                <&rpmhpd_opp_low_svs>;
+> +            };
+
+[Severity: Low]
+Should opp-table document how the three opp-hz entries and two
+required-opps entries map to the ten clocks and three power domains, or
+use a single opp-hz entry instead?
+
+opp-v2-base.yaml leaves multi-clock opp-hz mapping and ordering to the
+device binding, and drivers/opp/of.c:_read_rate() returns -EINVAL if the
+opp-hz count does not match the driver's OPP clock list.  Leaving
+opp-table as an unconstrained type: object omits that positional contract.
+
+In addition, drivers/clk/qcom/av1ecc-glymur.c has only one scalable RCG
+(av1e_cc_av1e_core_clk_src) parenting four CLK_SET_RATE_PARENT branches
+(core, core-axi, core-apb, and noc-core-axi), so repeating the same
+frequency three times is redundant and omits the fourth branch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D1
