@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533257;
-	b=HLpSrdvOmo7k0xF+RaGTjrjVumQyiMbtISV9O+P2v0AIHw0dipfXavHX6XQbQt9k1ABH
-	 M83fuu8hMS8Pyd/RBv8BmgFn+0vUjfkg/MLOFWu0qiUQn3a5pqmqFO9tJn3jp0xf5wXgw
-	 IpUzDM20zRvMWesSsRtFAfggdBOG7cpsGkn7BYlVC7qzdqop3uYtZQ/W/KTGwo0LNVI93
-	 ZVw9a5oBL61zhf/xvmZRp67vHYeSUheaBYlJK1mq6pJ1lf1u5zPK4BMA6eMeoFRkX1qQM
-	 V5CnuBSUJl2IwknF6XgKRenIQO+TF2QocsjXHCk/CbVmOXuhlPKlIl6AgymmUeHYFwg==
+	t=1797533263;
+	b=UyrsU8+a4v5T9NAKf4ctr2fm1UOGMRe3Wt8Ri7yCDmC89j0D8oqg06VQx0A3R38m7+Zt
+	 Qeiw4yps6kq79j4s31XWRg9GNXIZVqWDKv6UiT/pWEHVmgjq5XRWBanbQzhu0SXZglPJY
+	 cifQf5cXzxMUvS6hCDieOWDnPiBJUkwXs2aToc8hX6qUGyZHgceZWUzEOD+hkF3qVu1FT
+	 7sIfdAdTgb5vTTwcVyMqTOYM7bQ+1lUzlG6xV222BEbgHhVn3mT55PhvLFffnRN9Di3L2
+	 u0ZKt5KuwuZMk+UqgCBaENz1Sv7WbMjbZwZPTpST1a2tbAaE692EWNSYlwNEn87pN7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533263;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,91 +16,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0+7wVrBGj4RimAiQh09q9elJf6rH639eITLRawd7bpA=;
-	b=SAnQ9e4YOA3Oq+Rjtk3q2Pb08hrzTwwvw15CoFKC5fmQ0Is5XgRL0if30/FFDnzo/dCg
-	 03bk00BmJyXK5RGr0hi+7r95O7FYMuTSiLh6Df9G7ikuPxA7G6kr8NyqXzjzaqQqFzdU9
-	 73yMC0ZiZlK09G2lyEUW1SHIfCs1WFrS0iu5wi3w0aA737kOTwp3gJsLJ+7+6M16bkfvX
-	 uqIjsTNsP2DZj4gaNVHVW9HKvNPOPRRyaZidk2E6a0+U+ozfftL2gy0N3DubF7iwi14Q4
-	 gQ5d+7LhCIeovh7mvVgzl2tEGOmXCfZ3EXqJUpxwysmFN5OkS5LwxI1Hb226qmeOdNw==
+	bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+	b=mBE8tkLPHyaD8iSGF4XkBmrggTMALiyYkqdCeUtHLCqP1peFvGtl+Husi1+voW+1PigK
+	 jex564Th/bDyDl/3wqv4l9IiVHhrUdg4YYCGBP4yz4PaGBXNTUvBQKc1dAuGXFI7dE6GV
+	 MyV1ZLWCwS6J6yrQZ+gXAqyN+eiwZuIz7fTEgTsPsnXUD3m0YAnwYMOjzuVpYSF4PVsy4
+	 e6qQE5L+7W0jDSiOCgu++4u5K4IbwfDrQj0eSNy/j602O3WdqEU/9TGc970Ph/R04YecT
+	 Pq0mhztElUhvPGWkEiYADtTD3IgTu8M4XoOPE2Yl9x2ZnYqv4YijCaBElTGj8yBKk5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZtXtB6i7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sgy9XD5s;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qes5VpCZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QF4poeLB;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898A1606A33E
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 898A1606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30534606A693
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30534606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZtXtB6i7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Sgy9XD5s
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qes5VpCZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QF4poeLB
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8boU045698
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:35 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8cxn045703
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=0+7wVrBGj4R
-	imAiQh09q9elJf6rH639eITLRawd7bpA=; b=ZtXtB6i7J5HZlswurrVhFIv5nca
-	Bw9YY5BkXzw04X4CQrtej7KTF3NCYmvfcCY1XV7DnstBfzR9f/3Ib+E0ICqGqK8e
-	7vgaxkmGjSatx8U4DDLDDlTy4JB4iHW/HuUH1NejOG5DXeKRXNbbDy+/ee7S+vnM
-	1hWsGt0ScKeGU1MkKCkHTqyKDHGl8kyEwWyPoG7TRZKQ1ZtIsTW/ELGmic6bBv3Z
-	zxFUZF19s/tF/pgWpBMUNpaw053axkhTqpYo9xM0EJpUwGjqoc3avOnxtboY6Je/
-	P8gLUHyGPyblKOwgiIfcSUAsV7DSmTxN+2JtIzC062rQs/ZiS5aJ+psNzmA==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgknbx-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Y0eueRN54KD
+	4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=; b=Qes5VpCZH+6NIDeQoJOyyq0KLDE
+	/Ris6cSU9Ezf3iO1gKU1eh9bqjSuk3Fss9zpsjWp0nVzrXaSIf458hS/Qk4OASAk
+	0W7arh7raheHAvfBXeeX0In0SYAhLUtq6TyAI91Sldy1MAcLFBy8G2HMjClM2Gcs
+	R2lzL8KJY4cBRo20vBaQNmxhPNUuhmAlyLRCKdnsudWsw9pF6VaUEk5bCcY6F3m9
+	KV2WyLrKamAEZBAMi2wjJoVEe5mSHyMNrAeJUdHyIUzXYLx19zizn18/9M5AAkxR
+	uy31wPA2+uN07uEDa9+Sy2LF4OTBlwzpxV77uYCkfePx/7bsSRArbdqeKwg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm7hgknch-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:35 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f3fd180b58so16310275ad.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:47:35 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:47:41 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f5319947d3so15669305ad.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 10:47:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797533254; x=1798138054; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797533261; x=1798138061; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0+7wVrBGj4RimAiQh09q9elJf6rH639eITLRawd7bpA=;
-        b=Sgy9XD5spqgGq+aVs0lvzNfwFYmEWNXOQzdGzWMJSPR+JHQU4IHxHvKYEEOkvOBrFw
-         tZ27N1JM3DNJohlbVc/RtCyxDDliL0uBzD+lS7FejAfsyEkl7G8HA8oVVqhN9CigFWwO
-         r22YitPEC1Aqwb9f0GC79KEglcvNy4KOkIvw4Df+CaacupGKhy5hFqEi3t0CdQQoGH/k
-         rgGhzncWNw4dPenHxAGgW/tqlkh+aSf7X9NtEWofNfauJjio31A0Ob1WdsFm21WDlIqP
-         CNWbb8S9bLfgW+o1kq+mlgUgm/zo1DDQ6qBjaRv3m1ABNEKb6XUbyS7YXmYJWTdcTlbq
-         JGGg==
+        bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+        b=QF4poeLBNj++ChI43HJ09H3ZmTQD4ivzCjeG/YdzjmLPxLaAXfJ8Qi9tOVjHiOAbVM
+         ZUgrFpUIkPurV2zySwaoP5CMbrrt0MUfE7oRWn5kEPpBJklCDG8HGAjpHjrnpIKNEvcq
+         IRrut+e5TOvQsi/hJMvybvkQHeZahre0p4hnrlBimcM1pRg+NtGAZCJXcqPEJwgIPHGj
+         GQ8zgtxQ2Ez/0OJzR7XAHxKCfNF++lpaIcrexQeomo78asITDY36cquyGAt8QPWc4Hu/
+         vsG+NstNh7SLmM8HdMdNm4pKvALrwmbXJ2P0+ZyOviTeZzgisxJzC6jmKPRWcqhWz3vD
+         iy5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533254; x=1798138054;
+        d=1e100.net; s=20260707; t=1797533261; x=1798138061;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0+7wVrBGj4RimAiQh09q9elJf6rH639eITLRawd7bpA=;
-        b=yD9TvWhcC6oetEVl46GT626HD9gG5WpXtAIUqD2/JHP/f3FzJYNyVEbZsFECZyJlqS
-         0z5mTLLMZ2Zdh5h87iQifBcecQ6WxazyTu2mfwgp4ZznITAyOoWqNIfbamxhpPPRK16h
-         fMIq7bq5jR21WzWy22eQMpNt+zWXAPF6qkrB8MnsKiV/17qzOS3jUY4qKMfW7GmqsLh6
-         FfdqKBrtbK7D8VUDYEFxmasB5B+bM1prrdnHn67bGFgrhxdKlFNehoT7d03VFKisD7CV
-         YnWx1E0rYoEMc2O0gIaGdaOtY1nQ0hxGZgPrpFoVR7BBE9J60T1A5MSQS+w5HbTYDM4D
-         UoOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPg0bSH7kvyjH6vLD13ttqikXUJoykvQvLmWGX9QNyfM6Rs3noWf9C8yfXt0x3SWHplAA5tUOnT4O1@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSG5bvBhNR7tgTuTIXqgQdfjC9nnganWhrTmUzBimbkZ2W7LVB
-	SRDqkHF9dBfe9RL1NvzUbwC39Jvh4eWaeu7tTegFB039UOPibN0rJT1bSjs08mfReHNnAg0uVTJ
-	KUazVb+nq8/JrwfVpCcqpZQRwZ/Bf/qgUwyMKmUoRR0vqbs25H8Xx5nMvrn9/XvAX
-X-Gm-Gg: AZFdTZdkWShsLPZ727z7Vts5IcdTbSBlVhHR+8Y1E2CZD5svEcZ9fd/oCYMA6vzMExH
-	9BuWAvByOEDxWnVKhQoh+3hqz8t1RI2zERv8JpcW15/cyjcZMqJLk0xl/1P3cm1dDKiigYppzgD
-	g54z8Pj/IxwQJopp6w8BQsNoeFaVwgFdMmSWcrLk7BRTRwDuE5sSPHR7IY4zn+IOj3IyZhwd4O0
-	5zJqVvw2a5BaM+G+i4BuAtWNuKcIl9CCUJ6xyyWf0oy7tlMVIghCaXbvQT4DhPr+DgL3Xp4cfcJ
-	Gqv5PZdbi5g17Qf1V6cjRrfBV08YUsCO8F/Gwzbgml/Irz9N4spvxxJOMG3gH6frEmjFoefiyRA
-	n03u2+3MSQSOinkhX9Mpb54NNMVbSpUAIKsV/nGnRIf9iAtkJj/ifgpSS5h90OCWCVuZ8yl85q/
-	9vKD4slPISGH2v
-X-Received: by 2002:a17:902:e747:b0:2f5:5c5d:c21c with SMTP id d9443c01a7336-2f55c5dc369mr14357345ad.6.1797533254309;
-        Thu, 17 Dec 2026 10:47:34 -0800 (PST)
-X-Received: by 2002:a17:902:e747:b0:2f5:5c5d:c21c with SMTP id d9443c01a7336-2f55c5dc369mr14356975ad.6.1797533253805;
-        Thu, 17 Dec 2026 10:47:33 -0800 (PST)
+        bh=Y0eueRN54KD4/0Y8irHfisO8L9jfBQHtycJNmdaqpaA=;
+        b=jMeiO9kaYFS/aj2x0JETQWsmUwjKLz+2eYyJss1SKtZPavrtdjer58d/158tZMIlzW
+         AzIKcuyzPfi2jO75gVJm+2IQDISypu60gGIS0Lw3Ud81s1AgI+K/94alpESc5MZNfNQZ
+         kTX2G1LWqgP5i8pymXkoI7sjNuqxzzF/RFGbPnUB+N6vQ9ZY9hknkidjtwL2Hi9EtvsF
+         FGU1LRzBVMGdvA6sBEgz+cLYoOjVszIKuHIr2tbVbw1aaYIXM5AF6t30AYbpcC8BjKf+
+         Oi8nzRkRdvSitbzCkSsEWNziOpfGVhTRkjVacvs+hpYRkcbe+PEG+gHpXG+NmY6tQndc
+         JiZw==
+X-Forwarded-Encrypted: i=1; AL+hErG2W0ummeoW4YxBJKSUKTxI/dRFwMKefYJ/ftSXtSkbPC88GqZoeZ3sR8TRATYwga7ulBWPnCXVJbIR@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAQgrGuKA0YeiFIiJxrZ3SYr93MlpxYfGDjWrtopPfq/msgQBY
+	e8R6GTCcLmSh/auuyJJlmSh+USa0ZrRc6kmtHEl1CVG2jynUCl2SNe7GzTjYP6eiIyUJjPMb29C
+	hzG41ffygpitlOkRMfo4tEykJ6QNNLIaUUuD8COxGcdLTHWWcBDlbg8Ei++to2fDh
+X-Gm-Gg: AZFdTZe6e80Lfb3ZhJ8iDqUj/N9k9S4q/uki+mXhaSPnwy24sGp2uM72V75TySUsnoX
+	UxTcB2EJGbmJLzEsUVRSSb1t/2c0GRcND522NHZk1r/T+agtGzZq/7uVeDocWBV6E2zpkk0Fc3U
+	vLDMOMs8ed/ZVA5ocV9lZAu7BzxT6YtxwC8rCoUknFhfIgmoz2UPlQBc/qE/Tg9WElTTxMlMyBe
+	6xCK9SI8Tt4Yj5y/17+HbIh/5rqj0IuVjDmw8Fx9lTxIJ1VqyLwyu0YzRGLiwinQhUuykuZCYh+
+	s1lP2TJbRF+I1PYEry7vquZ3KilXWQP+zv1U4ybBgZpEwbcqYJPggjrV9sGKS5bmOEZdTzUfWUP
+	v1ZInTkCIX63NBeqrvV8r/ipQXjVNqf2DITAreqfUWQmVPC2flLCHpZvBU3dvsDhe7Bu7KHSV98
+	WHKIA/otUq92Fb
+X-Received: by 2002:a17:903:2acc:b0:2f3:feb7:1cf8 with SMTP id d9443c01a7336-2f548fe94dfmr23803405ad.52.1797533260442;
+        Thu, 17 Dec 2026 10:47:40 -0800 (PST)
+X-Received: by 2002:a17:903:2acc:b0:2f3:feb7:1cf8 with SMTP id d9443c01a7336-2f548fe94dfmr23803035ad.52.1797533259825;
+        Thu, 17 Dec 2026 10:47:39 -0800 (PST)
 Received: from hu-diproy-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.29
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm83683545ad.7.2026.12.17.10.47.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:47:33 -0800 (PST)
+        Thu, 17 Dec 2026 10:47:39 -0800 (PST)
 From: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 To: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
         conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org
@@ -108,9 +108,9 @@ Cc: dmitry.baryshkov@oss.qualcomm.com, vikash.garodia@oss.qualcomm.com,
         abelvesa@kernel.org, linux-media@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
-Subject: [PATCH 05/36] media: qcom: av1e: Get the interconnect paths
-Date: Fri, 18 Dec 2026 00:15:53 +0530
-Message-ID: <20261217184700.2460913-6-dipayaan.roy@oss.qualcomm.com>
+Subject: [PATCH 06/36] media: qcom: av1e: Add the V4L2 encoder device
+Date: Fri, 18 Dec 2026 00:15:54 +0530
+Message-ID: <20261217184700.2460913-7-dipayaan.roy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
@@ -124,24 +124,24 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: OxaaRyHPc_XhHDCnPNOf1AEjJdCYl143
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfXyZyzxdaFwAJI
- hJsPaTWI/yREzW/iOAskNZnK+2z1/L7JNpDVUA2biNxASKIt4RZmaz6OiXvnEkJDho43y1+l1Di
- BKqug8TXFgm9DrHjntQDg0y421JtU0w4cw7vrnj9hHzbuoAErv0B1AHnvK4EMTo9TCQMcF4MZBx
- tLkegzuwt7in1/ArFFDw/vqLjw+123hLM49Qgx+/kctDnqNyVv18bSUh7hJdBqrifVvhl6w3icS
- apiTGpKBb1gQoP3yUSstcQnFNm/NUA8vLT5TnqHdWd6DmQ8eqTAZgn+oRKNKCZREGGZpVaSunl9
- DS1D6oOpo+4JGuTWXrDZppZ2MHoN1tvW/SCD7OiWSYWSHOkDcKuvEYEjeX2L4C3ZZLfmt0d3hlW
- so/cFRF4mfmHHoJTH0KPXAJgel8pEfqr11bIVh4EbRoqbg/Y1PBsMag/1GGbZKX9F8Nx1X3/wGM
- aEIPKodoOSNRz43KOhQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX7wcDnqjO5T1g
- oh/TjX1EhzzjU8BwKiElRhP9KaadkuvmiHY+VMBqjuv0gbifv9MPqqF2PqnRL3rmCWkEcPYpPh5
- 3/p2aVyv6ixLXI18XsxtYqve4pxYVnY=
-X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b242e47 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: KCeK5YLDtykC-GzMw4Z7wbKUo8R4h01O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX6vDFF4qOgi1o
+ JDfTUCXnyBYSKGDYDvhebBdykXHwOXrLglRANMl8YG6m8jsxnk9Me3VhyXvFrJ4KWprnLaS5KfP
+ BZWSCihEbWEW3GRLK+exBMHZkAUa//SD4kRNPOE0OmSn+zpB5DFEJhNNNFGHmPoUPVUsT36RuXO
+ w8FhblKKqbfZHedk8a3B6JrBapo5tsiXrJTZJwDI4pfElv0f+JPnuVr9+nijl8zRFyMDUXGyMnl
+ wuvuFBMJfLq6ogXvW1YwBoszaZgEzlrdWS4D1FrqTlSLol14Wqe+rVzQrSXfco+gPGruFL/MO0C
+ RnVUU/2Vd/eSV9tqgY06vR9lwSi6SvMLgkqrCuLuRoYqUbzA4vH1RZ9uxMxdsrqHebhE+uOJU4T
+ sx1PeZo7ra8TUdYhM5pB2GPur95yalcEb4JSh08P1490ZdHlchKL4Ayfwud7j3bmRDJ6ku3gcqm
+ 6dYiWjwsXpbh1T9LDkg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3NCBTYWx0ZWRfX8ro9NdR8Eeau
+ kpzZoIzyZKpg6FbQKg2QNUTXYR0to1FpllPGbQEiZ9X6kEA47q7rpVeln0jGI1oyYo94zneAD5e
+ 05LkxaASOLfKkuQe8l2yeMZN2gmix8Q=
+X-Authority-Analysis: v=2.4 cv=LdmpeTfi c=1 sm=1 tr=0 ts=6b242e4d cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=uK6bkYECGZ2e_7I4Au4A:9 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: OxaaRyHPc_XhHDCnPNOf1AEjJdCYl143
+ a=DjiKvAQY8EyhrhoJH8kA:9 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: KCeK5YLDtykC-GzMw4Z7wbKUo8R4h01O
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
@@ -151,105 +151,691 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170074
 
-AV1E has two interconnect paths: cpu-cfg for the register accesses and
-video-mem for the DMA traffic of the encoder. Get both by name at
-probe.
+Register a V4L2 device and a mem2mem video device for the encoder and
+implement the stateful encoder format negotiation: linear NV12 on the
+OUTPUT queue and AV1 on the CAPTURE queue, one temporal unit per CAPTURE
+buffer.
 
-With this the clocks, resets, power domains and interconnects of the
-binding are all taken at probe. No bandwidth is voted yet, that comes
-with the power on.
+The OUTPUT layout follows the firmware buffer requirements, which the
+driver computes itself: the strides and scanlines are aligned as the
+firmware needs and the CAPTURE size is derived from the frame size. The
+frame size is limited to 128..8192 until the firmware reports its own
+limits.
+
+Open files may outlive the platform device, so the core is no longer
+devm allocated and is freed by the V4L2 device release.
+
+Buffers and streaming come with the frame encoding, so the video device
+does not report V4L2_CAP_STREAMING yet.
 
 Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/av1e/av1e_core.h  | 10 ++++++++++
- drivers/media/platform/qcom/av1e/av1e_probe.c | 18 ++++++++++++++++++
- 2 files changed, 28 insertions(+)
+ drivers/media/platform/qcom/av1e/Makefile     |   4 +-
+ drivers/media/platform/qcom/av1e/av1e_core.h  |   3 +
+ drivers/media/platform/qcom/av1e/av1e_probe.c |  88 ++++-
+ .../media/platform/qcom/av1e/av1e_session.c   |  59 +++
+ .../media/platform/qcom/av1e/av1e_session.h   |  35 ++
+ drivers/media/platform/qcom/av1e/av1e_vidc.c  | 346 ++++++++++++++++++
+ drivers/media/platform/qcom/av1e/av1e_vidc.h  |  15 +
+ 7 files changed, 543 insertions(+), 7 deletions(-)
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_session.h
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.c
+ create mode 100644 drivers/media/platform/qcom/av1e/av1e_vidc.h
 
+diff --git a/drivers/media/platform/qcom/av1e/Makefile b/drivers/media/platform/qcom/av1e/Makefile
+index bc25d6a705c2..1d941e462a7d 100644
+--- a/drivers/media/platform/qcom/av1e/Makefile
++++ b/drivers/media/platform/qcom/av1e/Makefile
+@@ -1,4 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-qcom-av1e-y += av1e_probe.o
++qcom-av1e-y += av1e_probe.o \
++             av1e_session.o \
++             av1e_vidc.o
+ 
+ obj-$(CONFIG_VIDEO_QCOM_AV1E) += qcom-av1e.o
 diff --git a/drivers/media/platform/qcom/av1e/av1e_core.h b/drivers/media/platform/qcom/av1e/av1e_core.h
-index 598b8d25be2d..3b26cdbeb9a5 100644
+index 3b26cdbeb9a5..7f6c2094b478 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_core.h
 +++ b/drivers/media/platform/qcom/av1e/av1e_core.h
-@@ -10,6 +10,7 @@
+@@ -7,6 +7,7 @@
+ #define __AV1E_CORE_H__
+ 
+ #include <linux/reset.h>
++#include <media/v4l2-device.h>
  
  struct dev_pm_domain_list;
  struct device;
-+struct icc_bulk_data;
- 
- /* Clocks, named in av1e_clk_names[] */
- #define AV1E_NUM_CLKS				10
-@@ -17,6 +18,13 @@ struct device;
- /* Block resets, named in av1e_reset_names[] */
- #define AV1E_NUM_RESETS				5
- 
-+/* core->icc_tbl[] index */
-+enum av1e_icc_path {
-+	AV1E_ICC_CPU_CFG,
-+	AV1E_ICC_VIDEO_MEM,
-+	AV1E_NUM_ICC,
-+};
-+
- /*
-  * struct av1e_core - AV1E core
-  *
-@@ -24,6 +32,7 @@ struct device;
-  * @ubwc_base: UBWC_RD block (DT "ubwc-rd", wrapper offset 0x40000)
-  * @ps_base: Wave6 PS block (DT "ps", wrapper offset 0x100000). The register
-  *	offsets are all relative to the wrapper.
-+ * @icc_tbl: interconnect paths, indexed by enum av1e_icc_path
-  * @clock_tbl/@clk_count: clocks named in av1e_clk_names[]
-  * @resets: block resets named in av1e_reset_names[]
-  * @pmdomain_tbl/@pd_dev: AV1ECC core GDSC, switched by hand.
-@@ -33,6 +42,7 @@ struct av1e_core {
+@@ -42,6 +43,8 @@ struct av1e_core {
  	void __iomem *reg_base;
  	void __iomem *ubwc_base;
  	void __iomem *ps_base;
-+	struct icc_bulk_data *icc_tbl;
++	struct v4l2_device v4l2_dev;
++	struct video_device *vdev_enc;
+ 	struct icc_bulk_data *icc_tbl;
  	struct clk_bulk_data *clock_tbl;
  	u32 clk_count;
- 	struct reset_control_bulk_data *resets;
 diff --git a/drivers/media/platform/qcom/av1e/av1e_probe.c b/drivers/media/platform/qcom/av1e/av1e_probe.c
-index 7c8277f6ec6d..5e414890ad72 100644
+index 5e414890ad72..e3a2925b8e16 100644
 --- a/drivers/media/platform/qcom/av1e/av1e_probe.c
 +++ b/drivers/media/platform/qcom/av1e/av1e_probe.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/clk.h>
-+#include <linux/interconnect.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -13,6 +14,19 @@
+@@ -13,6 +13,7 @@
+ #include <linux/reset.h>
  
  #include "av1e_core.h"
++#include "av1e_vidc.h"
  
-+static int av1e_init_icc(struct av1e_core *core)
+ static int av1e_init_icc(struct av1e_core *core)
+ {
+@@ -157,40 +158,114 @@ static int av1e_map_registers(struct platform_device *pdev, struct av1e_core *co
+ 	return PTR_ERR_OR_ZERO(core->ps_base);
+ }
+ 
++static int av1e_register_video_device(struct av1e_core *core)
 +{
-+	core->icc_tbl = devm_kcalloc(core->dev, AV1E_NUM_ICC, sizeof(*core->icc_tbl),
-+				     GFP_KERNEL);
-+	if (!core->icc_tbl)
++	struct video_device *vdev;
++	int ret;
++
++	vdev = video_device_alloc();
++	if (!vdev)
 +		return -ENOMEM;
 +
-+	core->icc_tbl[AV1E_ICC_CPU_CFG].name = "cpu-cfg";
-+	core->icc_tbl[AV1E_ICC_VIDEO_MEM].name = "video-mem";
++	strscpy(vdev->name, "qcom-av1e-encoder", sizeof(vdev->name));
++	vdev->release = video_device_release;
++	vdev->fops = &av1e_v4l2_file_ops;
++	vdev->ioctl_ops = &av1e_v4l2_ioctl_ops_enc;
++	vdev->vfl_dir = VFL_DIR_M2M;
++	vdev->v4l2_dev = &core->v4l2_dev;
++	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE;
++	video_set_drvdata(vdev, core);
 +
-+	return devm_of_icc_bulk_get(core->dev, AV1E_NUM_ICC, core->icc_tbl);
++	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
++	if (ret) {
++		video_device_release(vdev);
++		return ret;
++	}
++
++	core->vdev_enc = vdev;
++
++	return 0;
 +}
 +
- /* Names from qcom,glymur-av1e.yaml, enabled in this order */
- static const char * const av1e_clk_names[AV1E_NUM_CLKS] = {
- 	"axi",
-@@ -158,6 +172,10 @@ static int av1e_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
++/* Last reference, all files are closed and the video device is released */
++static void av1e_v4l2_release(struct v4l2_device *v4l2_dev)
++{
++	struct av1e_core *core = container_of(v4l2_dev, struct av1e_core, v4l2_dev);
++
++	kfree(core);
++}
++
++static void av1e_remove(struct platform_device *pdev)
++{
++	struct av1e_core *core = platform_get_drvdata(pdev);
++
++	if (!core)
++		return;
++
++	/* No new open or ioctl, files already open only get to close */
++	video_unregister_device(core->vdev_enc);
++
++	v4l2_device_unregister(&core->v4l2_dev);
++
++	v4l2_device_put(&core->v4l2_dev);
++}
++
+ static int av1e_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct av1e_core *core;
+ 	int ret;
  
-+	ret = av1e_init_icc(core);
+-	core = devm_kzalloc(dev, sizeof(*core), GFP_KERNEL);
++	/*
++	 * Not devm, open files may outlive the device. Nothing devres releases
++	 * may point into it (the reset and ICC arrays).
++	 */
++	core = kzalloc_obj(*core);
+ 	if (!core)
+ 		return -ENOMEM;
+ 	core->dev = dev;
+ 
+ 	ret = av1e_map_registers(pdev, core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_icc(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_power_domains(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_clocks(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	ret = av1e_init_resets(core);
+ 	if (ret)
+-		return ret;
++		goto err_free;
+ 
+ 	platform_set_drvdata(pdev, core);
+ 
++	ret = v4l2_device_register(dev, &core->v4l2_dev);
++	if (ret)
++		goto err_free;
++
++	ret = av1e_register_video_device(core);
++	if (ret)
++		goto err_v4l2_unreg;
++
++	/* From here on the core is freed by the last v4l2_device_put() */
++	core->v4l2_dev.release = av1e_v4l2_release;
++
+ 	return 0;
++
++err_v4l2_unreg:
++	v4l2_device_unregister(&core->v4l2_dev);
++err_free:
++	kfree(core);
++
++	return ret;
+ }
+ 
+ static const struct of_device_id av1e_dt_match[] = {
+@@ -203,6 +278,7 @@ MODULE_DEVICE_TABLE(of, av1e_dt_match);
+ 
+ static struct platform_driver qcom_av1e_driver = {
+ 	.probe = av1e_probe,
++	.remove = av1e_remove,
+ 	.driver = {
+ 		.name = "qcom-av1e",
+ 		.of_match_table = av1e_dt_match,
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.c b/drivers/media/platform/qcom/av1e/av1e_session.c
+new file mode 100644
+index 000000000000..6a22c11dad52
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_session.c
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/*
++ * Encode sessions.
++ *
++ * The buffer requirements of the firmware are computed by
++ * av1e_calc_buffer_reqs().
++ */
++
++#include <linux/align.h>
++#include <linux/string.h>
++
++#include "av1e_session.h"
++
++/* Session buffer start alignment */
++#define AV1E_BUFFER_START_ALIGN			4096
++
++/* NV12 linear stride/height alignment */
++#define AV1E_NV12_STRIDE_ALIGN			256
++#define AV1E_NV12_HEIGHT_ALIGN			32
++#define AV1E_NV12_SIZE_ALIGN			128
++
++/*
++ * Linear NV12 only. Fills @r (input layout) and @bits_size, with no session
++ * so that the format ioctls can use it.
++ */
++int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
++			  u32 *bits_size)
++{
++	u32 y_size, uv_size;
++
++	if (!p->input_width || !p->input_height)
++		return -EINVAL;
++
++	memset(r, 0, sizeof(*r));
++
++	r->stride[1] = ALIGN(p->input_width, AV1E_NV12_STRIDE_ALIGN);
++	r->height[1] = ALIGN((p->input_height + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->size[1] = ALIGN(r->stride[1] * r->height[1], AV1E_NV12_SIZE_ALIGN);
++	r->height[1] *= 2;
++	r->size[1] *= 2;
++
++	r->stride[3] = ALIGN(p->input_width, AV1E_NV12_STRIDE_ALIGN);
++	r->height[3] = ALIGN((p->input_height + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->height[3] = ALIGN((r->height[3] + 1) / 2, AV1E_NV12_HEIGHT_ALIGN);
++	r->size[3] = ALIGN(r->stride[3] * r->height[3], AV1E_NV12_SIZE_ALIGN);
++	r->height[3] *= 2;
++	r->size[3] *= 2;
++
++	y_size = r->size[1];
++	uv_size = r->size[3];
++
++	*bits_size = ALIGN((y_size + uv_size) / 2, AV1E_BUFFER_START_ALIGN);
++
++	return 0;
++}
+diff --git a/drivers/media/platform/qcom/av1e/av1e_session.h b/drivers/media/platform/qcom/av1e/av1e_session.h
+new file mode 100644
+index 000000000000..ccd3e500ac4b
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_session.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __AV1E_SESSION_H__
++#define __AV1E_SESSION_H__
++
++#include <linux/types.h>
++
++/* Input buffer requirements, plane order is Y meta, Y, UV meta, UV */
++struct av1e_res_reqs {
++	u32 stride[4];
++	u32 height[4];
++	u32 size[4];
++};
++
++struct av1e_session_prop {
++	u32 input_width;
++	u32 input_height;
++};
++
++/*
++ * struct av1e_session - one FW encode session
++ */
++struct av1e_session {
++	struct av1e_session_prop prop;
++	struct av1e_res_reqs yuv_req;
++	u32 bits_buff_size;
++};
++
++int av1e_calc_buffer_reqs(struct av1e_session_prop *p, struct av1e_res_reqs *r,
++			  u32 *bits_size);
++
++#endif
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+new file mode 100644
+index 000000000000..a749f1241c73
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+@@ -0,0 +1,346 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++/*
++ * V4L2 stateful encoder interface.
++ *
++ * The OUTPUT queue takes linear NV12: Y plane of bytesperline x height
++ * followed by the UV plane, both aligned as the firmware requires. The
++ * CAPTURE queue returns one AV1 temporal unit (OBU stream, "Section 5" low
++ * overhead format) per buffer.
++ */
++
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <media/v4l2-fh.h>
++#include <media/v4l2-ioctl.h>
++
++#include "av1e_core.h"
++#include "av1e_session.h"
++#include "av1e_vidc.h"
++
++#define AV1E_DRV_NAME			"qcom-av1e"
++
++/* Frame size limits and default format */
++#define AV1E_DEF_MIN_DIM		128
++#define AV1E_DEF_MAX_DIM		8192
++#define AV1E_DEF_WIDTH			1280
++#define AV1E_DEF_HEIGHT			720
++
++/* Room for the temporal delimiter and sequence header added by the driver */
++#define AV1E_BITS_HEADROOM		4096
++
++/* Upper bound for a user supplied CAPTURE sizeimage */
++#define AV1E_MAX_BITS_SIZE		SZ_32M
++
++/*
++ * struct av1e_inst - one open file
++ *
++ * @lock: serialises the ioctls.
++ * @in_width/@in_height: OUTPUT format size, the height is the aligned Y
++ *	scanline count.
++ * @dst_min_size: CAPTURE sizeimage the FW needs for the OUTPUT format.
++ */
++struct av1e_inst {
++	struct v4l2_fh fh;
++	struct av1e_core *core;
++	struct mutex lock;		/* see @lock */
++
++	struct v4l2_pix_format_mplane fmt_src;
++	struct v4l2_pix_format_mplane fmt_dst;
++	u32 dst_min_size;
++	u32 in_width;
++	u32 in_height;
++};
++
++static struct av1e_inst *av1e_fh_to_inst(struct v4l2_fh *fh)
++{
++	return container_of(fh, struct av1e_inst, fh);
++}
++
++static struct av1e_inst *av1e_file_to_inst(struct file *filp)
++{
++	return av1e_fh_to_inst(file_to_v4l2_fh(filp));
++}
++
++/*
++ * Compute the OUTPUT layout for @width x @height with the firmware buffer
++ * requirements and the matching CAPTURE size.
++ */
++static int av1e_calc_fmt(struct av1e_inst *inst, u32 width, u32 height,
++			 struct v4l2_pix_format_mplane *src, u32 *dst_size)
++{
++	struct av1e_session_prop prop = {
++		.input_width = width,
++		.input_height = height,
++	};
++	struct av1e_res_reqs r;
++	u32 bits_size;
++	int ret;
++
++	ret = av1e_calc_buffer_reqs(&prop, &r, &bits_size);
 +	if (ret)
 +		return ret;
 +
- 	ret = av1e_init_power_domains(core);
- 	if (ret)
- 		return ret;
++	src->width = width;
++	/* Y scanlines, so that UV starts at bytesperline * height */
++	src->height = r.height[1];
++	src->pixelformat = V4L2_PIX_FMT_NV12;
++	src->field = V4L2_FIELD_NONE;
++	src->num_planes = 1;
++	src->plane_fmt[0].bytesperline = r.stride[1];
++	src->plane_fmt[0].sizeimage = r.size[1] + r.size[3];
++	memset(src->plane_fmt[0].reserved, 0, sizeof(src->plane_fmt[0].reserved));
++
++	if (dst_size)
++		*dst_size = bits_size + AV1E_BITS_HEADROOM;
++
++	return 0;
++}
++
++static int av1e_set_src_fmt(struct av1e_inst *inst, u32 width, u32 height)
++{
++	struct v4l2_pix_format_mplane *dst = &inst->fmt_dst;
++	u32 dst_size;
++	int ret;
++
++	ret = av1e_calc_fmt(inst, width, height, &inst->fmt_src, &dst_size);
++	if (ret)
++		return ret;
++
++	inst->fmt_src.colorspace = inst->fmt_src.colorspace ?: V4L2_COLORSPACE_REC709;
++	inst->in_width = inst->fmt_src.width;
++	inst->in_height = inst->fmt_src.height;
++
++	dst->width = inst->in_width;
++	dst->height = inst->in_height;
++	dst->pixelformat = V4L2_PIX_FMT_AV1;
++	dst->field = V4L2_FIELD_NONE;
++	dst->num_planes = 1;
++	dst->plane_fmt[0].bytesperline = 0;
++	dst->plane_fmt[0].sizeimage = dst_size;
++	inst->dst_min_size = dst_size;
++	dst->colorspace = inst->fmt_src.colorspace;
++	dst->xfer_func = inst->fmt_src.xfer_func;
++	dst->ycbcr_enc = inst->fmt_src.ycbcr_enc;
++	dst->quantization = inst->fmt_src.quantization;
++
++	return 0;
++}
++
++static int av1e_querycap(struct file *filp, void *fh, struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, AV1E_DRV_NAME, sizeof(cap->driver));
++	strscpy(cap->card, "Qualcomm AV1 encoder", sizeof(cap->card));
++
++	return 0;
++}
++
++static int av1e_enum_fmt_vid_out(struct file *filp, void *fh, struct v4l2_fmtdesc *f)
++{
++	if (f->index)
++		return -EINVAL;
++
++	f->pixelformat = V4L2_PIX_FMT_NV12;
++
++	return 0;
++}
++
++static int av1e_enum_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_fmtdesc *f)
++{
++	if (f->index)
++		return -EINVAL;
++
++	f->pixelformat = V4L2_PIX_FMT_AV1;
++	f->flags = V4L2_FMT_FLAG_COMPRESSED;
++
++	return 0;
++}
++
++static int av1e_g_fmt(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	f->fmt.pix_mp = V4L2_TYPE_IS_OUTPUT(f->type) ? inst->fmt_src : inst->fmt_dst;
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_try_fmt_out(struct av1e_inst *inst, struct v4l2_format *f, u32 *width,
++			    u32 *height)
++{
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	int ret;
++
++	/* Clamp first, ALIGN() of a huge size wraps */
++	*width = ALIGN(clamp(pix->width, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
++	*height = ALIGN(clamp(pix->height, AV1E_DEF_MIN_DIM, AV1E_DEF_MAX_DIM), 2);
++
++	ret = av1e_calc_fmt(inst, *width, *height, pix, NULL);
++	if (ret)
++		return ret;
++
++	if (pix->colorspace == V4L2_COLORSPACE_DEFAULT)
++		pix->colorspace = V4L2_COLORSPACE_REC709;
++	pix->flags = 0;
++	memset(pix->reserved, 0, sizeof(pix->reserved));
++
++	return 0;
++}
++
++static void av1e_try_fmt_cap(struct av1e_inst *inst, struct v4l2_format *f)
++{
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	u32 sizeimage = min_t(u32, pix->plane_fmt[0].sizeimage, AV1E_MAX_BITS_SIZE);
++
++	*pix = inst->fmt_dst;
++	/* Bigger than the FW minimum is fine, never smaller */
++	pix->plane_fmt[0].sizeimage = max(sizeimage, inst->dst_min_size);
++}
++
++static int av1e_try_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	u32 width, height;
++	int ret;
++
++	mutex_lock(&inst->lock);
++	ret = av1e_try_fmt_out(inst, f, &width, &height);
++	mutex_unlock(&inst->lock);
++
++	return ret;
++}
++
++static int av1e_try_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	av1e_try_fmt_cap(inst, f);
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_s_fmt_vid_out(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++	struct v4l2_pix_format_mplane *pix = &f->fmt.pix_mp;
++	u32 width, height;
++	int ret;
++
++	mutex_lock(&inst->lock);
++	ret = av1e_try_fmt_out(inst, f, &width, &height);
++	if (ret)
++		goto unlock;
++
++	inst->fmt_src.colorspace = pix->colorspace;
++	inst->fmt_src.xfer_func = pix->xfer_func;
++	inst->fmt_src.ycbcr_enc = pix->ycbcr_enc;
++	inst->fmt_src.quantization = pix->quantization;
++	ret = av1e_set_src_fmt(inst, width, height);
++	if (!ret)
++		*pix = inst->fmt_src;
++unlock:
++	mutex_unlock(&inst->lock);
++
++	return ret;
++}
++
++static int av1e_s_fmt_vid_cap(struct file *filp, void *fh, struct v4l2_format *f)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	mutex_lock(&inst->lock);
++	av1e_try_fmt_cap(inst, f);
++	inst->fmt_dst = f->fmt.pix_mp;
++	mutex_unlock(&inst->lock);
++
++	return 0;
++}
++
++static int av1e_enum_framesizes(struct file *filp, void *fh, struct v4l2_frmsizeenum *fsize)
++{
++	if (fsize->index)
++		return -EINVAL;
++
++	if (fsize->pixel_format != V4L2_PIX_FMT_NV12 && fsize->pixel_format != V4L2_PIX_FMT_AV1)
++		return -EINVAL;
++
++	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
++	fsize->stepwise.min_width = AV1E_DEF_MIN_DIM;
++	fsize->stepwise.max_width = AV1E_DEF_MAX_DIM;
++	fsize->stepwise.step_width = 2;
++	fsize->stepwise.min_height = AV1E_DEF_MIN_DIM;
++	fsize->stepwise.max_height = AV1E_DEF_MAX_DIM;
++	fsize->stepwise.step_height = 2;
++
++	return 0;
++}
++
++static int av1e_open(struct file *filp)
++{
++	struct av1e_core *core = video_drvdata(filp);
++	struct av1e_inst *inst;
++	int ret;
++
++	inst = kzalloc_obj(*inst);
++	if (!inst)
++		return -ENOMEM;
++
++	inst->core = core;
++	mutex_init(&inst->lock);
++
++	v4l2_fh_init(&inst->fh, video_devdata(filp));
++
++	ret = av1e_set_src_fmt(inst, AV1E_DEF_WIDTH, AV1E_DEF_HEIGHT);
++	if (ret)
++		goto err_fh_exit;
++
++	v4l2_fh_add(&inst->fh, filp);
++
++	return 0;
++
++err_fh_exit:
++	v4l2_fh_exit(&inst->fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return ret;
++}
++
++static int av1e_close(struct file *filp)
++{
++	struct av1e_inst *inst = av1e_file_to_inst(filp);
++
++	v4l2_fh_del(&inst->fh, filp);
++	v4l2_fh_exit(&inst->fh);
++	mutex_destroy(&inst->lock);
++	kfree(inst);
++
++	return 0;
++}
++
++const struct v4l2_file_operations av1e_v4l2_file_ops = {
++	.owner = THIS_MODULE,
++	.open = av1e_open,
++	.release = av1e_close,
++	.unlocked_ioctl = video_ioctl2,
++};
++
++const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc = {
++	.vidioc_querycap = av1e_querycap,
++	.vidioc_enum_fmt_vid_out = av1e_enum_fmt_vid_out,
++	.vidioc_enum_fmt_vid_cap = av1e_enum_fmt_vid_cap,
++	.vidioc_g_fmt_vid_out_mplane = av1e_g_fmt,
++	.vidioc_g_fmt_vid_cap_mplane = av1e_g_fmt,
++	.vidioc_try_fmt_vid_out_mplane = av1e_try_fmt_vid_out,
++	.vidioc_try_fmt_vid_cap_mplane = av1e_try_fmt_vid_cap,
++	.vidioc_s_fmt_vid_out_mplane = av1e_s_fmt_vid_out,
++	.vidioc_s_fmt_vid_cap_mplane = av1e_s_fmt_vid_cap,
++	.vidioc_enum_framesizes = av1e_enum_framesizes,
++};
+diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.h b/drivers/media/platform/qcom/av1e/av1e_vidc.h
+new file mode 100644
+index 000000000000..96d074e402f8
+--- /dev/null
++++ b/drivers/media/platform/qcom/av1e/av1e_vidc.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __AV1E_VIDC_H__
++#define __AV1E_VIDC_H__
++
++struct v4l2_file_operations;
++struct v4l2_ioctl_ops;
++
++extern const struct v4l2_file_operations av1e_v4l2_file_ops;
++extern const struct v4l2_ioctl_ops av1e_v4l2_ioctl_ops_enc;
++
++#endif
 -- 
 2.43.0
 
