@@ -1,72 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507756;
-	b=DIDJB+T4ENRLxeb62FxZfpdBYBkT7mzaPxCMZJM3DlKNvJCxdQtRKVenHojz2NqUpPaI
-	 fRUDaN252XIrxrxuiZxFCM7TK2dzvSrvJKCyv0anC3yrneeB+dWsyDFaLOdhssFOFvLxP
-	 hgSTtMf/obv8P9iLjv1dBWWFqp/CnLa6YUx6KV7bry8y/kNd/LEh8+4RhqAKZxliB4rAK
-	 Lx2GlH6m+YZ8zlgO2Qis1a1GPcZYBE3CVNCdMMfU1FNWG6PyRai8hQd+c2IIv9ofdAdJG
-	 cuDyVis8girvH6giiwpLFcdfxcEXC3WDoDIdObjCf/ERjhGcBfK+kOh0eDPQztOx1GQ==
+	t=1797507824;
+	b=YBvaJWiwIFhQwwEOyFJsDZA+hQmdd5CtQq492torojJlumICrzSjqhYVu8WYvJOUjZoA
+	 G+HXqiTAMONnWJh9Z+txZfWxBR28WiF6yc0dx/pc7D1g3M74jbaUQ6OnSu5IBJnFDYInZ
+	 sqVSoH/fWtu29o85TE7jn3PgC17/creDMi10iqWuOm8Jv6sQ4HUqAhlGyI6IH2zn/ckHB
+	 xVsuYEF1B8NTlao/blnucgLfx8vlTJ4gKuv2b2mPWzxxohlFMZTRbTASjUJM6POxDV5fv
+	 xaTpurEdgkjENkR0E3cduqknO8K5dAPIV+w5IvE7CHowqI1UxDVasnJXxcuGOzRJBTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507756;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=w1g1VXBnPlHQ+1l8UVaJB/80J10EEARa7UiiA5XfhbE=;
-	b=ylBMV5kZyL4YtqtgvZzOehh6Oj0ixtsW7LipklWGixu+ylQ2CbB9Aefq8sIEaCQKtMfN
-	 zVO+SYJLsTscszr0xf18pTM8U6NoLnUzdc5d+ZY5/GDTEa0L3T3C9PZ2bOJ+b/jTyOqZe
-	 LGt2FYRqODZumT4+hnGKQynmlCzXxBEaJMIOTKcDsJLXGsRz7MzoDGjbPyG40727XzsDy
-	 sig/U8t72cDGll8tq35DRut3XyKf57nF88nMhi6U5/NwSiHyNyCM7uAFjqqWdHrUnHVT1
-	 VfxYLxelWBb9GtsJQJJl2mI5buRc0ell3Z+c2qKguw4LiDxaQRL4WrkQ+pkHFF/UcsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507824;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=viiRtndpaEezn4zX5GvB89VXTHfWWd5LJI0vN1WN5ss=;
+	b=bVQ/NAx/MHurY8c5PsxuTMrXk6+KZOD2AbGVZKiHBNv35r6JCq2ZHKmm8I4baGa28w7h
+	 L7E7cQMMIZNDkUfk62oSiuyjjtspyhSU+brq9QFA53B7U9ionn6RrDayXt90OeHxOmFpY
+	 pLOuM31dXsQ8JiijXqtqpt86rLYqXnW8RkIKooUW4AiB/mAlPyZCRyGhlBzvCcyJRFLrS
+	 f7u+mqnQq+BquLoVysxdCCePJM90EEcPXV0pAFTd4VyNWk0hmVJRTOA7br8PaOvssG7gz
+	 HLHsY6Wf4YP53QN6E8eYtK6uRdqaB7OdrArqn7Ji1l4uSqIqKRK6MqBHUnPA+dIiN0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O2P78hxA;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BfMTSsXi;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A77BD606A32E
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A77BD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B42A606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 11:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B42A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=O2P78hxA
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id e8Fbx2N4RV16Ie9sZx5BFl; Thu, 17 Dec 2026 11:42:35 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id e9sXxecDs4Qrne9sXxFzli; Thu, 17 Dec 2026 11:42:33 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b23caaa
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=AmE_i0AzjiumN-eXh_IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=w1g1VXBnPlHQ+1l8UVaJB/80J10EEARa7UiiA5XfhbE=; b=O2P78hxAi1RR
-	mtJH/EiPZyhqj1IcPpXJiIdpz5/6ghaef4iQzP7TjSEvdWyI09PVr1JXsGF7IgzRjNthTLS9zagpQ
-	nUEoRIC2mxd0JUAUtehSkbCMeC12V2QHSdPACHHw1w/UUJVf10HbTzaPU6hXV1pMw9Q9gVxobGedG
-	x+rw6DW+uwfZS0AqaDARBzxcvyJFAk3YvF0K/RhmErjk7yTbhArCAZzp+hoMwjWklxGkckpI8J9Wn
-	65Xg6oLBfyZxcmYrPovFiOSi9+WDwqZ+O+0dKXTiOpqu1w/ixLNCTGi30PXocW3EQzIJoN5XmXYaA
-	Zn9yoKncF1C65sAf3aM+cg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51360)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xe9sT-000000049UN-0GUi;
-	Thu, 17 Dec 2026 17:12:29 +0530
-Message-ID: <f63d6b11-3286-4c5f-80f3-7c756da83a76@roeck-us.net>
-Date: Thu, 17 Dec 2026 03:42:23 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=BfMTSsXi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=from:to:cc:subject:date:message-id
+	:in-reply-to:references:mime-version:content-transfer-encoding;
+	 s=k1; bh=viiRtndpaEezn4zX5GvB89VXTHfWWd5LJI0vN1WN5ss=; b=BfMTSs
+	XiHr0lTBSRsgSZlFBr06UmpXlRxoEF9zn0VkWQMezrlKOzKxEd59EHCLn6/y4Muv
+	B20eLSwcQgiCGbkMlFdDJl9EpeSEDdMdmc24HciNz4JZB+sU3M6uXTl+tYjagALa
+	8ZJC5nMjLfMEnJnX3BPvcRhKM5ae5bKueMHJrDEbuejFTWMojo4JPzZylprguwnd
+	3bBf1BJr4gZZoMZIIrEHU5s/NeceqxRMNNK+ZBHu6WZNvjjGwQWbbWIxRoWBlS5m
+	uw6I5fiwvyyNc4RcoOnzU7kgS0Dza/I2wxN9MYxJUWRx2C+b8joFDsy5k6yy+ZAL
+	owkkGeRZ6PvqfS3g==
+Received: (qmail 1983961 invoked from network); 17 Dec 2026 12:43:38 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 12:43:38 +0100
+X-UD-Smtp-Session: l3s3148p1@oTUB59JiWMQujnuN
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: linux-renesas-soc@vger.kernel.org
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
+Date: Thu, 17 Dec 2026 12:43:30 +0100
+Message-ID: <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,129 +74,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 02/12] hwmon: Add Qualcomm PMIC BCL driver
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-References: <20261005-qcom-bcl-hwmon-v4-0-50b9a8c730b7@oss.qualcomm.com>
- <20261005-qcom-bcl-hwmon-v4-2-50b9a8c730b7@oss.qualcomm.com>
- <b7bc5c82-6812-4df6-9820-122a4c957036@oss.qualcomm.com>
- <f51b9be2-acbe-4d4f-9f81-bf5b289eab0c@oss.qualcomm.com>
- <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <5397149c-5ce0-4519-975f-fadd8d94e2df@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xe9sT-000000049UN-0GUi
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51360
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKRjKGVCd1u7eqeoJ4aGE4jZYS7NeMzoKMmHRYYQe39GTSqR/Fwmj8YIPl+JVx/i9+VNCOT6KbYSJK0vuT+8vHq91NO6OTcGQMdghGrlT0epcraxsd18
- /aciDjYB+vdkRDxaJKgd+neWvOMYEEBarwBfDgQ9hMOl3Wt+ahhnv4mgaWmebIwMMOETD6VVfwQTWFrfX3FUw05pm9V5zZaJkUNUVjAvzlhkta+ppvAlFkSy
 
-On 12/17/26 03:02, Konrad Dybcio wrote:
-> On 11/4/26 1:26 PM, Manaf Meethalavalappu Pallikunhi wrote:
->> Hi Konrad,
->>
->>
->> On 10/12/2026 4:59 PM, Konrad Dybcio wrote:
->>> On 10/5/26 2:24 PM, Manaf Meethalavalappu Pallikunhi wrote:
->>>> Add driver for Qualcomm SPMI PMIC Battery Current Limiting (BCL)
->>>> hardware monitor. The driver exposes battery voltage and current
->>>> monitoring through hwmon interface.
-> 
-> [...]
-> 
->>>> +static int bcl_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
->>>> +               u32 attr, int channel, long val)
->>>
->>> Do we expect userland to program these, or are the default limits
->>> sensible?
->>
->> There are some usecases where userspace needs to modify these settings
->> like in different ambient condition.
-> 
-> Can you elaborate more? You're adding an interface to let one
-> completely reshuffle these settings, so it'd make sense to give
-> some background
-> 
-Opposite question: Unless I am missing something, those are standard
-hardware monitoring attributes, which are traditionally writeable if
-supported by the chip. Why would this chip be different ?
+And with it, the family compatible for the Gen5 family. This instance
+utilizes 2 resets, but only 1 interrupt and clock.
 
-In other words, this is not an "added interface", this is expected
-functionality for a hardware monitoring driver. If writing the attributes
-is supported by the chip, it is expected to be implemented and does not
-require explanation. _Not_ implementing those attributes as writeable
-attributes would require explanation.
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
 
-Thanks,
-Guenter
+Changes since v1:
+* added tag (Thanks Krzysztof)
+
+ .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
+index ffafe9a6d3f5..fc235fba4171 100644
+--- a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
+@@ -26,25 +26,34 @@ properties:
+               - renesas,r8a779h0-wwdt  # R-Car V4M
+           - const: renesas,rcar-gen4-wwdt
+ 
++      - items:
++          - enum:
++              - renesas,r8a78000-wwdt  # R-Car X5H
++          - const: renesas,rcar-gen5-wwdt
++
+   reg:
+     maxItems: 1
+ 
+   interrupts:
++    minItems: 1
+     items:
+       - description: Pretimeout, 75% of overflow reached
+       - description: Error occurred
+ 
+   interrupt-names:
++    minItems: 1
+     items:
+       - const: pretimeout
+       - const: error
+ 
+   clocks:
++    minItems: 1
+     items:
+       - description: Counting clock
+       - description: Bus clock
+ 
+   clock-names:
++    minItems: 1
+     items:
+       - const: cnt
+       - const: bus
+@@ -83,6 +92,7 @@ allOf:
+             enum:
+               - renesas,r8a779a0-wwdt
+               - renesas,r8a779f0-wwdt
++              - renesas,rcar-gen5-wwdt
+     then:
+       properties:
+         resets:
+@@ -90,6 +100,33 @@ allOf:
+         reset-names:
+           minItems: 2
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - renesas,rcar-gen5-wwdt
++    then:
++      properties:
++        interrupts:
++          maxItems: 1
++        interrupt-names:
++          maxItems: 1
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++    else:
++      properties:
++        interrupts:
++          minItems: 2
++        interrupt-names:
++          minItems: 2
++        clocks:
++          minItems: 2
++        clock-names:
++          minItems: 2
++
+ additionalProperties: false
+ 
+ examples:
+-- 
+2.53.0
 
