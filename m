@@ -1,103 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466185;
-	b=LVcSv5CT4Cx2pvdW2kgxkoyfaq0e8m9Jx0+9tpjDV3D/bYAw1ivGE6gFCnKIKQ09epE1
-	 H7dZ0Qqjrxa0l1ZDpPgIyl3+iP3ldFuZsR+91guZADKogUhTS1NQk8JCSi+XBuv4VH79V
-	 K4ojSTCzEag6fTdEB4hnUycBwvWUnzaOx0q+qdEsrmYHSVAmvUG853tMInXMf49sZXwIk
-	 20tGiaLpNy2t2kBVLJ8WMehB0/0DgWZr0bIk3uWsIfWvpr+5Hn0PzkrBsbqgZ4xldiMHT
-	 x36jGxcHd7cMxZKtFCTzuNlmBEsFK+7wuXSr7o73AsI3mmn77uOJR6sQmKtaLI6o6aQ==
+	t=1797466373;
+	b=YNkjnzS9G1YVPUm6gosrtE4ll8lcUWBdMhdkuq3ipk6dVu3difl0zsdUIdbSV6/0KzpH
+	 O2LvpsHHgUJCrLJwg9WjukOHBFuFNl/XHoEh7pafVUT6b1yQn3/Twh/ZQR/dvifRCSEey
+	 bbOHd7Tfsb9/bZ/JtIOb/MSIH4m9dgvCM5d4pfGd5+kjzQRu4t7snVG2YloIDoS6350TB
+	 NMH33G51LkGECGdpetKexWixpoaX3iX82lAXKtu9vqJCMjuU/aKWkYJuKV4ywXPnu1VaO
+	 GKrAR0VitzmjlU/7fZF2pPUfV4U6e5JiBSF9pWhrqbMN1ROWd3C7Aq8qrdtsAgv91Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466373;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-	b=d+7oSUaKPHkuFSzh5k0KUtHuvEyDKccIb3MusFz68Med8SCPB7oZ+rIGUUSqibM5gJpT
-	 CiKuC4d/KVjROX2W6YMHJk+sjzq5NIE7SV0d39U+/gSmCZ9BsR66mcmy9AVtD4U2Tnn1o
-	 OYOJ7SVBneLnm6Yh4cqq2LcqiXFM8qCU8f5Y6gZ3RgapcrB//JE4zSI8mnUVp6MMho0Sr
-	 rS2If1VCAcmP9NvDUYZMXIy1twLV7UKCLJLUTNhmR611k+Ne0XRDzEf6a3Qhp4/zOZOqG
-	 X39iHqHr4BaZR/Cf9YvsURLigTQkaPStF2Ko96WLRoroOygeaVpymOjC9oa+0byPwFw==
+	bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
+	b=5fcq1+R1QxE6pdBiDnZwTd8zPKCtxt+F+HOC4/h6pTReo1DuyfSq6/5l97lb9PUFmVQK
+	 TussdktWiRVj323RCon9BpHoqMY/6j/Wf8OMr35X/L2r/afZSVLeYZ3ltEhorkI8eMUNb
+	 nQKpzfoejPAbZ9LNULY2Px2z/0TLixhteI3pRNO6ZP26P/88m8JF1vFiCP2EMDwnkLoYv
+	 e8TL+bpTR1MUto9y4jvkn31xkcg0AEFDlA8BPrGBI8e3cKeSlGj0o+gsCCn4hnQ6WwIBv
+	 jl9gVYwFZRNmw8iTuQy1/5km5OqgRPwmCwqz+b6ItjgXVDvaRh8oqhzcHIGJQn4DfWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebrqinVB;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lQzE9iyT;
+	arc=none smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E9F60A262C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:09:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E9F60A262C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C1B606A322
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:12:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C1B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebrqinVB
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so1306265e9.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:09:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lQzE9iyT
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-50bc4276797so80265fac.1
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 16:12:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466183; x=1798070983; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1797466371; x=1798071171; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-        b=ebrqinVB+D3pR6bISKFRDzkCVsUBGelvQe/4FmpdDAL0HnsJ50XOpTZu1et0JER4Gy
-         sMbMPFSgQ2YWqRtH588roQqRkr8/cMiPprzhFwnOBpUYgfqPAGt2Ne7dbuK7sA1/iETy
-         EV11iwvnynDHq/8MPtUcxtNXHf6Ap1X5EEcChCzFV8+d0X65JNTbFBCpZhEHBOYk9ZqH
-         XQhkCUFtxCUlymzy9zTY5D4luM47DT3ezwjJqOek8o5vRRWOk4rU/8HtxOKifnv1EK5I
-         LfzccuI/7/ZnIqyAvtjJd7ZPrOcvIELZH0LoCd6Lc413oJXYRoH1pOydtesnEtj7/VQ1
-         +wBQ==
+        bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
+        b=lQzE9iyTLtBG22UK7ztjzwxEO6nWfm38lCbIFAkbfib1+0NR++r6qCGD3FfFijg5hW
+         ta1plVo8Gymh0rBmbktSRo9OM5KN9q21NWEnedQFXYXeL/ist3NI39gpc/N0vGXNPYep
+         IP8t9+ri0WdrjTwsRnD2mULzCefT1AcdNDjCQUobNjO7BFkD8mvy2FoearaodhYDzk3t
+         uioDmxTHCaYXY+gKsg0APnVwyZ0eypExDkMMiHSxYmfaKvdAk74N36aqn6ID18cswhM/
+         L4igQ09bysB42efvEBXTyAGvO2y5ork00RT6HUwlUPWEwopA1k/eyH1dIjGnHLyxCr42
+         Wy9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466183; x=1798070983;
+        d=1e100.net; s=20260707; t=1797466371; x=1798071171;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZiSOOPLRHw8NjAZZDeWt/nNumt68ndiWHh9Byfh8PaQ=;
-        b=1ctV+frOBLyXRWeHErgmT/kf7fspLhuN4u+llvVJDoaUDEogfSaZYiYCEm+Ktrg/Cv
-         Qse2inRUM8cKamFdIqK0Yh6q1qoNMQ0R0ezHmFr7QzX4eikeSCAMSeh6gq2kFAJuDmiB
-         mTlTnk4DPLBqvFP9hHSLVU9CPg84U7FYo6KKvZiue8UPO8sTn2LDi/3li4kyVCGV06OU
-         JTTaJWPCef7ymy8V9PGgyHzYWEHKOM/5zs+nJbAigKFyBzACU0BIKG3zXlEAPspqtpc4
-         RfOpoMnNAYavEHVXniYCCcUm+HWnVQbIPfIFChpgiE3XGOsq9/2rd4IVdWhipH1k/MNG
-         VTDg==
-X-Forwarded-Encrypted: i=1; AL+hErE+oeUQ90hk6C4+vZwXW+b2hppbzCiGy6smtlhRjMkdRdUrI6YcL7ZmjzrTJJKF3bFxCESYKjnz9MJY@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj0BU/aTZWCXz8yUfdHS6av9ScM0gMMUP8e9KRgHlxdcvJLwXB
-	ktvMuhZ+rVEQYyi9Z74huFWZquPrbcxB1EdonJhgoSCgxYnFWwy9ssOJ
-X-Gm-Gg: AZFdTZcSWvmJTmS6+1zoXnheCcAedZOGAYaP6pPgdWxoDEry4IWgQikhc1P35d58BrU
-	zUoOpTe2nZ9vAUhy74X9v3LAW0mjC8EjuANhbr+GQJaX2/CBGWIQ5NiZ0OuirSONFwFSruaa9o4
-	+iGlZJUUYwpQsMP6BBRlDyRcCyU4X5PzW95flnK4yFDxHel6bj0WTSTaUFeCz8Bw3SqV61XcUBz
-	H4LQWpUNN5pen2DHqzzU9FSYxEr7WB6wskVlHfMiuF2ODE15VY8qdhEtfjfSB1jzGDcZP7Acuds
-	mgB32OHZLtI8e16XSjcgCHj6bJmDfWY8QITivV42sXWysSRw2gkkQQWw3zph71wTPM0dmzx/dd+
-	eo4IQ/zZ5Mu6pO0+q9nunkntHYm+seCjYo9H1x1k05u3hrEOUPTBrp7C7jJZp2w2Js0ggytKnZb
-	/peMW9XxygW0sepv93w9ycRVKT1hDVkjjWyixuXteJ79xDud1+qANW+H/MSbWnLSQ5f2DTxFL9t
-	R3N6Od5vVS74TMdVpg/YLdVoI+Y4d9gyObQKuOXMWrT41gz51T1tGV9LkOfOLAaJ/BRoQFPM9ky
-	/GErApynGi3xrV7M38+DBe30BznqL1qCulp5mjlwJ9dDumgUNZ4qqA06OezMNf/PGOijemX1X3P
-	l3wwmyR1QwXGr2t/k12UXVPrufnRRzGyyDLd3n+5liPil0mKOftS1Icc=
-X-Received: by 2002:a05:600c:4f0f:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bd9df4daa8mr2623555e9.3.1797466182747;
-        Wed, 16 Dec 2026 16:09:42 -0800 (PST)
-Received: from DavidArch.internal (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bd928130efsm69272545e9.0.2026.12.16.16.09.41
+        bh=ncTq2MK0nqsWCny8VQSQ9X9VceMxJked5XlJj9FBONc=;
+        b=OkFco5G/wfOmBFgQD6fYM2x9HeuCWT6n/o18HRcefhIveLHGdGeUWDhQNnOLFiUg4O
+         AaHdbwbD2E0SLkbtNKLTpIqoQF46lrpahs0g8VWjXVg08ff4VVMsKmzntRjkcHMvnfXN
+         xGhltJLLcIvfLy9gFI/5hfqAuyYBRzbsFzk7xyi+fQa/yiRRt+I7XQXWFyYPDBmSN3A6
+         8YvT1Nf+Qui3pwHsRCBUe/IJ3rU23Nzx9dPvkvWQ5tjQonNcqOu0Yu7k9+Kz9GTd2BhH
+         oXCN+V2bSdGRmj/uz1ceux/lhyzVaBGOflku0hTKJ1olg/6DLibbOOKOC9zscWLCQP24
+         XOBA==
+X-Forwarded-Encrypted: i=1; AL+hErGbbO2mqc4CMWAm2JhJ8Rrmhl59p5fZ4kB72Ykx5+VHQ6QTgIQVX919OeoFi4szeQE1IPFM/hHwrmf9@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvxHgZmltYltS8l9oCm5Fr8HH7hPhV/xNFnRbXtABh8Fb/UHgj
+	+ORLvYFhuwY+qtvq6WjEf5A3IETRfI7QHFGq7AAissfCxVzI0rjQ6RTwYCYjZQ0bK14=
+X-Gm-Gg: AZFdTZciVsKEvF5TqTj+UXj5jw9+Fda2thW/GpF5fGlWKRNdZV4MsyGQOCoSL8VtDdz
+	46oxVIQgigQqUd9GBIghUvucMvSqICVVQw9QtfaH2mfAN9E6TK6K9XJZf0x/mjYlCawJ8rbFvGJ
+	9QpOLqISJGL3uqly8XjzHPHcis835qFlmGyn9reAw1ESLN/2N2x3H+7ypuelbnfijwVCABv3DiQ
+	E6Yxdr0wH/1cPGmOnuThitHZI52l6H/cphgyZzvIOkl6I62LQlNHvXzr9tVaPgYRsBw3fQHOJZx
+	QoFBmFp5YgnuK2DTe43QIWyjMt74UgB6q9ltkWeT2m7seYt8ErBm1FnXQZPXvqaGUTwr9FvP3aJ
+	3BrZbzSIpmofVkKeyPnCoV/FNtOyTUHxAsG+lKiDCUXLVECsplDkaqYbL7AfP+9kSumEDR/kW6C
+	YHXWrCzRUKYMnsw1CRx17yScrAv6OjDp1UdcBrez5BGD7Iiz3bk0EZWulvzVWMOIyG/Ao9wE6Mn
+	v1clOCOb9BgvLAQw6IOvss0HK1gJX3um2IPunjZ30HSIWMhm8aaQsPTAs6XtfipCCbd+OD3sx/Y
+	8Sni5Lq49dfns3D1/kZwbuaEKrhix7DgsqJkCGdXsTynKPh6YDzFxqROCL6vq2NUGlDBRgKISsv
+	d1FQ=
+X-Received: by 2002:a05:6870:e249:b0:50b:3765:cf5 with SMTP id 586e51a60fabf-50c8bcb71d5mr45545fac.26.1797466371672;
+        Wed, 16 Dec 2026 16:12:51 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506b5d06f1esm6077088fac.2.2026.12.16.16.12.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:09:42 -0800 (PST)
-From: David Virag <virag.david003@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: David Virag <virag.david003@gmail.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-usb@vger.kernel.org,
+        Wed, 16 Dec 2026 16:12:51 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk
+Cc: ansuelsmth@gmail.com,
+	donggeunyoo.kernel@gmail.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	daniel@riscstar.com,
 	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH v4] dt-bindings: usb: samsung,exynos-dwc3: Add Exynos7885 support
-Date: Thu, 17 Dec 2026 01:09:24 +0100
-Message-ID: <20261217000926.2255516-1-virag.david003@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	netdev@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3 0/2] net: phy: qcom: add qca808x support
+Date: Wed, 16 Dec 2026 18:12:45 -0600
+Message-ID: <20261217001248.2558159-1-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -109,46 +113,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exynos7885 SoC has a DWC3 compatible USB controller, so it can reuse the
-existing Exynos glue layer. It is also compatible with the Exynos850
-variant. Document Exynos7885 compatible.
+The Qualcomm QCA8081 PHY (and compatible devices) has four power inputs
+available.  Not all designs need to control them, and some might connect
+multiple power inputs to the same rail.  This series makes it possible
+to optionally specify these regulators.
 
-Signed-off-by: David Virag <virag.david003@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
----
-This patch is split from a set consisting of DWC3, PHY, and DT patches
-to support USB on the Exynos7885 SoC [1].
+The four optional regulators are looked up by name, and each one
+that is defined is enabled.  When this process completes, if any
+regulators were successfully enabled, a delay is imposed.  The
+delay period is defined by the PHY's "reset-assert-delay" property.
 
-[1] https://lore.kernel.org/linux-samsung-soc/20261125145458.2594179-1-virag.david003@gmail.com/T/
+The datasheet indicates that 23 msec exceeds the worst case power-up
+time, so that is what will be used for the TC9564 board we have that
+uses this PHY.
 
-Changes in v2:
- - Use samsung,exynos850-dwusb3 fallback compatible
+					-Alex
 
-Changes in v3:
- - Use an enum with the exynos990 entry to keep the exynos850-compatible
-   entries together and keep code clean.
+Between version 2 and version 3:
+- Added Krzysztof's Acked-by tag to patch 1
+- Added Maxime's Reviewed-by tag to patch 2
 
-Changes in v4:
- - Split DWC3 patch out of the set
- - Add Reviewed-by tag
+Version 2 is available here:
+  https://lore.kernel.org/lkml/20261015143849.483339-1-elder@riscstar.com/
 
- Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+Between version 1 and version 2:
+- Add a devicetree binding update that was not provided in v1
+- Remove #ifdef CONFIG_OF from the body of qca808x_power_on()
 
-diff --git a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-index 8af0143c3e47..f62e3ed82257 100644
---- a/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-+++ b/Documentation/devicetree/bindings/usb/samsung,exynos-dwc3.yaml
-@@ -24,6 +24,9 @@ properties:
-       - items:
-           - const: samsung,exynos8890-dwusb3
-           - const: samsung,exynos7-dwusb3
-+      - items:
-+          - const: samsung,exynos7885-dwusb3
-+          - const: samsung,exynos850-dwusb3
-       - items:
-           - const: samsung,exynos990-dwusb3
-           - const: samsung,exynos850-dwusb3
+Version 1 is available here:
+  https://lore.kernel.org/lkml/20261014172300.292324-1-elder@riscstar.com/
+
+					-Alex
+
+Daniel Thompson (2):
+  dt-bindings: net: qca,qca808x: Add regulator properties
+  net: phy: qcom: qca808x: Add regulator management
+
+ .../devicetree/bindings/net/qca,qca808x.yaml  | 16 ++++++++++
+ drivers/net/phy/qcom/qca808x.c                | 29 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+
+
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
 -- 
-2.56.1
+2.53.0
 
