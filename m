@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544310;
-	b=qVaHqfw8oCvnS4llzcu74eoKzNlEmjk8JjaoXhUGmk7oLyQOZU/qr61kZxcPDu/BCJhQ
-	 zZQrYEOEbHG0jxbVnjScL8Eb1O/8UwWyfAeKsoLINUBMPvGciIzstl0eyvTTJR0thb4sI
-	 QVduM3nXkfx+rIxoplE8qiM0OJKTFxApnnIg0/TCgDV7/30zfXFVqc1SxBiRMxABC0mkp
-	 K9bjfUn1MQ5FTGrydDcc0f1jwGFKrPSdSMcPWfcSssxZJ9KqadYVWWFuZDjVk/coXCKfN
-	 ix/tl32lgQRhVGXzr+PPlctu181PXaXq+TePhPw3jM1RhENvtH3ogTekA+8or6Sugpw==
+	t=1797544808;
+	b=MibTO7a7oic75nenFAkxcJxeJO3IkNb5np/lcsWGR/PvCrbMmRwHFZrSQHF1q2WWUGMW
+	 FFMuotNXSkinutK++aONiwSERZ8rcOW1uk7waPzz9DV2vsDKzfa/fF/PzSzi6toOOUM+/
+	 1c6U+kixcdN5s9CNvoSbl0Y0nt2l+/tRAqTALspYHIJmT4z0R0XvUvH5TH7jemrJ8h6Yt
+	 4soO8gkXNIaOdaWuwCsLiGk3cgnbW9Ak/JHZAo1h61O3NKhCZe46z9rieaw5zERCMqZ5R
+	 5h2ukiIRn6+ix6s3fVnNFrzy2fP1zfuF7Xf9OeVngaB1Lj8oTt1hvMb4MNqgO1Vya6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544310;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=;
-	b=tjD8XuwYiOgiqieGIVET7XlAc4gstGgHjocTdqCPSspS9RaVK6J0t/LTrGCkfPmv+igD
-	 xKIYoztXce98G9L+5ErJ27WfeyPbFW62Bv2AkV7tvCHZ6GzfjoUIlIq3a3XSdJKOtoYZ0
-	 ZEEWuRdfdIAZdW6S8AhmUkXyQQ5eOBZaeAiq4IXiuI6Rd9g2Ur3tI/IvqzLSvAR0Dz1Kj
-	 FwnGLdSFFMewMOTPoVqDSog/YRN189GnRlTqb+xstZ6ivyaqqlka0Bgh71dGQcJbWDauP
-	 OBJU0ssKY0A3Fwj5gqthFV8dyJz+Fwwst9ig0trEaufI5KdhqlrSNC/X5AkrRdCNhTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544808;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
+	b=X3AAJR/ycG9YJzxO7fPK7Q9/vyQqfBtCchCehKW76//jwCkR43Ll+IM56eVo4P0WE6Ik
+	 GrMRh7rSkmBnPBkSZs/ZCe2j7hSq138oROqov+UUsHoXrPIO7gk/YZ79ThtOlBYc6PkfF
+	 t6eKfclxWNtFNCYuhlcc5O1mXlgiUQQD8vVLNc43UAV4m6FxwjrTkdw7ipBPJq7dK1U0X
+	 8g2ThULz53UZTTXEkcyrvSgrEljueJdIW3bnjVvze4JiCiGnK9gSAtpV2KkP2C1KWPxaR
+	 UPNwCe9rS0sXPeXKJ7rtImFkXY+UUzx4VysNxgsjCNltmlh9pe3Br0hGU6N72YEXkRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=A3jlRmKq;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDA6606A31D;
-	Thu, 17 Dec 2026 21:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDA6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A95606A339;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=A3jlRmKq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=A3jlRmKq78VYtVXoYOpuAosmR7
-	0dWPDcTjPM2WTDPeSQp2zGrH6i4NJDC1OH4oLgZ21IwMs7ZzgYOUQecNpo1LU2krKqPTeeCFjKNbl
-	wpCPSEvNUTPCrwPoVcA8pfMKww2BVmI4J2OO/eSBxpDZXXf+MF9KrB5iKZzyHM90Jo+YaN2CG3b3j
-	IvVzFRT44NMQ1TZmqcipjJ1lA45xL45r4bbFXfbfPkrJ8VUYifEbXcu65ZzMPYqGZb1JCqre8glYL
-	DjVXpHVduK8+Vv39SFyplri1HFyxl3dtJ7lPrXfOkR8N6I3L6ERnUTM/HckBbnGcmsKOIiAU3LVev
-	lHLBokPw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>
-Subject:
- Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-Date: Thu, 17 Dec 2026 22:51:40 +0100
-Message-ID: <iCFGN2_mQBaEzxSldAuyBg@sntech.de>
-In-Reply-To:
- <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
-References:
- <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
- <877bh8t9qe.fsf@pengutronix.de>
- <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4lrKpxw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029F11F000DA;
+	Thu, 17 Dec 2026 22:00:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797544808;
+	bh=xN7ZSc/8Vruu7flrnzDLX4Ke/n+HGuwfGPllkvCbiuY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=L4lrKpxw8L0DFxOvCiRKoSLlLygkHbYQ0wIw/dPaB+GLid/PG6TyNhz3dw1tEzZfl
+	 SFzwN6pA2n6RDVjIJreuqJI8zeCaBuGHHETYoguyrihZkfKktrDPLQdMatSGoqtKOb
+	 gu4TaMC3iliD67ZQTzKvjNtZ4sA233gUckK6PNPDfTZDcjz1Vpj+G5GkjKoo45h4cT
+	 JfSuD/fzK3tS1fUJAEwLUwE1pXXo/r9LrpMioovB493+ucuDCUR8JGT6rwAkD7L/RI
+	 stzu+kGECDz4ZX3p9sEzP6qYHlMYlmlYRmi7am2s4CAH3NH59754viQYj/gK6HD/my
+	 GLINaOgsEP1wA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9EE8380823D;
+	Thu, 17 Dec 2026 22:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,55 +53,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v8 0/2] net: stmmac: add SL2610 ethernet support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179754480648.737902.5864702009285769277.git-patchwork-notify@kernel.org>
+Date: Thu, 17 Dec 2026 22:00:06 +0000
+References: <20261215130541.17085-1-jszhang@kernel.org>
+In-Reply-To: <20261215130541.17085-1-jszhang@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ sebastian.hesselbarth@gmail.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ richard.genoud@bootlin.com
 
-Am Donnerstag, 17. Dezember 2026, 13:32:44 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Chen-Yu Tsai:
-> On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutro=
-nix.de> wrote:
-> >
-> > On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
-> > > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@peng=
-utronix.de> wrote:
-> > >>
-> > >> Would it make sense to demote the console message to info level while
-> > >> retaining the warning for DMA channel acquisition failures?
-> > >>
-> > >> [...]
-> > >
-> > > I would go further and also demote the DMA channel failure message to
-> > > info level. There are platforms with dw-abp-uart that should have DMA
-> > > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
-> > > impact actual usage so it shouldn't alarm the user.
-> >
-> > Regarding the second warning, if the RK3399 example refers to the
-> > PL330 limitations discussed in 2021 [1], I wonder whether a change
-> > along the lines of my 8250_dw patch could address this case as well.
->=20
-> It is, but I think ordering is the issue. If the UARTs came up and
-> hogged all the DMA channels, then the sound driver wouldn't probe.
->=20
-> > With a firmware-independent way to check for named DMA mappings via
-> > a DMAengine API extension, as discussed with Andy [2], we could avoid
-> > the warning on systems without DMA mappings while retaining it for
-> > failures to acquire described channels.
->=20
-> (CC-ing DMA engine folks)
->=20
-> Seems like a good idea to me. For many peripherals DMA helps lower CPU
-> usage, but is otherwise not critical. UART, I2C, SPI are among these.
-> On the other hand sound drivers almost must have DMA to be practical.
+Hello:
 
-the pl080 (and the now removed) s3c2443 dma driver can/could multiplex
-its dma channels i.e. just give a dma-request a free one.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-This topic of not enough dma channels came up multiple times in the
-past already, and I remember someone saying that nobody so far needed
-that multiplexing on the pl330, so it wasn't implemented there.
-See the comment at the top of amba-pl08x.c
+On Tue, 15 Dec 2026 21:05:39 +0800 you wrote:
+> This series add Synaptics SL2610 ethernet support.
+> 
+> A consolidated MAINTAINERS update will follow once the subsystem series
+> have merged, avoiding overlapping changes to the Synaptics entry.
+> 
+> since v7:
+>   - update the description to address the latest netdev-bot+sashiko
+>     issues.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net-next,v8,1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+    https://git.kernel.org/netdev/net-next/c/d01dbe76fed3
+  - [net-next,v8,2/2] net: stmmac: Add glue layer for Synaptics SL2610 SoC
+    https://git.kernel.org/netdev/net-next/c/74620ee31890
 
-Heiko
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
