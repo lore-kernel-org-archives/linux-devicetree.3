@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479931;
-	b=HHaQDJceZprIS7Y48UY0TuUA2zLtHjT5kJqXARceICJ8KWJZjDlEWm85mxUb/7nRdgf1
-	 tRCwdw4VPNi41wwEWf0KqSwMy2C3eTAWoMa362z9+eySpYME1B6mF/A02PVuVpA7gPvYq
-	 qLuXMES+//2yjB3X8eVlx7XmzELVRRKe29lTGNzWYh3PnExtgwtFerEBE96hqEVC0PRHo
-	 KEQ80BqjHclDdKNvBZGHIVCrbADiqAmIyZYWiMkOaIDTc5Ls6dlO0haz75NfITDegxvm3
-	 fyz4UeWG0mN15RE8clPm+rs7A7k62Z3JhSesmkN6zDBosyO+qqZjyYoQASVQKvg9Znw==
+	t=1797480213;
+	b=SPT+10G4nYgCIO6Y5gyGbJuTwB+4nnYMR7aN/AeCJ9yMvkbSVZ4nqgnevbZoqqDB2xWW
+	 biXJT9iLM+R5TGrL4jdpeyu47Kj0FwiXij+hN2Tue8G55PKDBXnY/kneqAfHmAZy4Xajj
+	 0N9i4WryUeSLEzxf99/yVHL8MIf45WZwtzfNkRQKIRa9zzA0tOlhXEdoI/o5T7cPwoRqq
+	 gBzGA3kACJFeHYfj2TBHbT0PYJ6bE9wiNs5iJqCiD+k+o8X/uvraGxjbY2x31fn3ShA7i
+	 kMCzH6cFqjOee6rlIklK3IMcXAKfpDcrJWoQlQe1z12jUYpAIriSsmg2DmcHAIky+jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479931;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=4vW3/slatI9Idzud4tfgwDLXE19u5CFRK9Xd3HRRdes=;
-	b=K8najAScaJ+Pus2st/lf1nHDfqRaV7nhtOmNVqfXMwZym09xMe8V7Cqdpti/ANhaHxVc
-	 G/qpKVnWaLq2njc5ksfMsGEqadnIIwBTFOmeCYckWbg2vJAhp9JZEi0JczYKuhMoMgXMC
-	 xOFDirgTIpOh2i0U35lsZeJyeSh0CNb4OGvZ+McVs5bCH92IYDieRAlbrL3S0B56DpMSG
-	 Q6vQwodHPQ1CZpOjoxCV64UPe1yPrAM8C6aPp/FWkYaiDlPtbWWxQMuC8deqNurbP9eV3
-	 OvjgO9wdfVvdwDrBZCASujzRCmr70vOxlpm+0icFbQsmxhQSyBusSa/j0UkzIXESO3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480213;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hHI3Gjy1aiG3XdZYaatLmA7WISUQr7NR4yD6NJ7l1ms=;
+	b=mZa428KAfyykGNU0GD6WWrPUifp/FW+Tyv0/7ZXWW57foY9BQcL/Zj3hzcDAKs2M1+Qu
+	 usCml4P8sknfDAgA0N9C7+IR06pkNuawjk1ozJfgwF4NRw93NbsTGmnL+lyopet07dBK/
+	 to6zNKWtiGN7kxz2Wf18Gg0xxS/DMImipIbrxDR1AREmjErR/9cZMgL0it7JmjshgoHRT
+	 XYgIJkeQyjR6caL9Ql+Ut2HiQTe77SxRZ5+gFUJ9hW3fzL0d7+SMwYDfI4HEA0JpN+RrG
+	 k3cSAsHuU8ZjWlunhqz/ih3lg5PsfM16FeGVuOYyc046FN1wUOuT+r3ybxTMN4MxMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NM518521;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4u5ziXu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D7A606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 03:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D7A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C4E606A681;
+	Thu, 17 Dec 2026 04:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NM518521
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id e0mpx01jlVK9Ue2dlxA0BU; Thu, 17 Dec 2026 03:58:49 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id e2dkxc5M8l0cZe2dlxMsNp; Thu, 17 Dec 2026 03:58:49 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b235df9
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=pGLkceISAAAA:8 a=BxgfbMJPAAAA:8 a=LY2z-V1JvFzg5VNqbtwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=-j4ASRGczZqhCHD74e4j:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=4vW3/slatI9Idzud4tfgwDLXE19u5CFRK9Xd3HRRdes=; b=NM518521zX1H
-	grvsd/fBcHa4aOCBFkaLYSEsBeAOEd3F8AObAEAEzQJGY6zUbbvEELf7paqFShJJCFHYNHCpPBL0E
-	OQ0cWNN0bgSmWrrR83Tjo8pnFcb0LEStJuoLmMr2SN1s7MuLuMwLHqZQ5WgFVMzJ1JRzGZUTn3wDz
-	Djj5EJ2MMdySOhGiK9HXmOq8sriskorV6TU1sydeZ91WOPXLMnh/89YOZN1weg6W9sVwrprEDslxe
-	9yL95lNgnuGf9FAteySsZwrnJBQUgh0HKN7dPlhj/cdmBhEoWK31rYy5U9iCz9vvzxsk43DHkCTvo
-	xUY0+VAnjlU88ZQxV35DoA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45056)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xe2dj-00000000Czc-0gLx;
-	Thu, 17 Dec 2026 09:28:47 +0530
-Message-ID: <2c64d7cb-45dc-42c1-8792-c61efe3bfb4d@roeck-us.net>
-Date: Wed, 16 Dec 2026 19:58:43 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4u5ziXu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543991F01565;
+	Thu, 17 Dec 2026 04:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797480212;
+	bh=hHI3Gjy1aiG3XdZYaatLmA7WISUQr7NR4yD6NJ7l1ms=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W4u5ziXunkc5OCv83LRvUI2/3rPN/QRgA3gWHJgVpUl/qFUE3QVmBRfSNaZf2YUFT
+	 71F8jQYU/C1xLnPnysU7DTKWoo4WPU4o6JgLlWlb/bCX16r2BuwbFosnABKYT9aM+e
+	 0UIftuHbFZ5O9tJy+sMAmgW7/N2e8icucDttUtnGRi5EA6eQEUxQ5xhQHOtlp9DlJe
+	 ThxLEQ9B2mt3JPAwsLBJnr1KEeMubcuZxHndzzHVL9oJK+DDbdUWcvgUtAsP99SVjt
+	 AFg2Y5AinEh9UiIJzF6NVdJqiULavd93b6RU12KrHdk4cH43dkIMPPBMevopGfStKy
+	 FkHgMI+xs5pAA==
+Message-ID: <sashiko-outbox-274440@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 03/12] dt-bindings: clock: qcom: Add Seca display clock
+ controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Taniya Das" <taniya.das@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-seca_clocks-v1-3-9ecfc2684fc9@oss.qualcomm.com>
+References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
+ <20261217-seca_clocks-v1-3-9ecfc2684fc9@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,124 +61,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
-To: Sheng-Yuan Huang <hsyemail2@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hwmon@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Sheng-Yuan Huang <syhuang3@nuvoton.com>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
- <20261203084635.5694-3-syhuang3@nuvoton.com>
- <4e2da860-7e01-4ddf-ad55-10ba666cfc60@roeck-us.net>
- <CACW=pY5xxR_NiRVDTO27QaFD4Q8GOii_6cm3GadcgzbbRcwk8A@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CACW=pY5xxR_NiRVDTO27QaFD4Q8GOii_6cm3GadcgzbbRcwk8A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xe2dj-00000000Czc-0gLx
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45056
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKAGu7mcfm4pW94lNVMIdeozeman1bIqKLy6R9OUvGQ3MOkDwz/Qj6EfzC46XFRrBFV1f13dtBbugKlwOBA9FapHN9XyGCDw6sXgo8L9f2bUa9gxypcF
- neIgJ95D//c4cfOwJLU8XXzJHIbUqQvVKmfCgq+PoIkNra/gJ/OsPNmnfACQXrXUfVlBM43p3nPAEY5Gf6YLZPoa0BKmVi2fHRdX1Yu+BrT/iOboRGOgdJBc
+Date: Thu, 17 Dec 2026 04:03:31 +0000
 
-On 12/16/26 17:04, Sheng-Yuan Huang wrote:
-> Guenter Roeck <linux@roeck-us.net> 於 2026年12月16日週三 下午1:56寫道：
->>
->> Hi,
->>
->> On Thu, Dec 03, 2026 at 04:46:35PM +0800, hsyemail2@gmail.com wrote:
->>> From: Sheng-Yuan Huang <syhuang3@nuvoton.com>
->>>
->>> The NCT7719W has one local and two remote temperature channels.
->>> It uses signed temperature values and requires separate SMBus byte
->>> accesses for the high and low bytes of remote temperatures and limits.
->>>
->>> Signed-off-by: Sheng-Yuan Huang <syhuang3@nuvoton.com>
->>
->> I finally got into this. It ended up being too difficult for me to
->> determine how to proceeed, so I ended up asking AI for advice. In short,
->> it recommends adding support for the chip to the emc1403 driver.
->> You will find the rationale below (best viewed with a markdown file
->> viewer). As added bonus it went ahead and implemented the changes.
->> You'll also find it below. Please feel free to use it as starting point
->> (or not, your call).
-> 
-> Thank you very much for the feedback. I'll look into folding this into emc1403
-> instead of tmp401.
-> Also, I'm busy with other work at the moment, so it may take a while before
-> I can send out the next version. I'll review emc1403 and work on the port as
-> soon as I have some time. Thanks for your patience.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: clock: missing Nord fallbacks for Seca dispcc
+  compatibles
+--
 
-No problem; it is too late for v7.5 anyway. Sorry it took so long
-to provide feedback.
+commit 1e962d9fbae770a1e40bdf0b8f97bbdfd7eabb7b
+Author: Taniya Das <taniya.das@oss.qualcomm.com>
 
-Alternatively, please let me know if you want me to submit the patches
-(after all, the AI did the work already). In that case all you'd
-have to do is to review and test the code.
+dt-bindings: clock: qcom: Add Seca display clock controllers
 
-Thanks,
-Guenter
+This commit adds the qcom,seca-dispcc0 and qcom,seca-dispcc1 compatible
+strings to the SM8550 display clock controller Devicetree binding.
 
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.y=
+aml b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> index 61f58fbd5bd21..b9a3514bc599f 100644
+> --- a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> @@ -29,6 +29,8 @@ properties:
+>        - qcom,nord-dispcc0
+>        - qcom,nord-dispcc1
+>        - qcom,sar2130p-dispcc
+> +      - qcom,seca-dispcc0
+> +      - qcom,seca-dispcc1
+>        - qcom,sm8550-dispcc
+>        - qcom,sm8650-dispcc
+>        - qcom,sm8750-dispcc
+
+[Severity: Medium]
+Should qcom,seca-dispcc0 and qcom,seca-dispcc1 use qcom,nord-dispcc0 and
+qcom,nord-dispcc1 as fallback compatibles instead of standalone enum entrie=
+s?
+
+The commit message states that the Seca display clock controllers match Nord
+in register layout and clock topology.  Per
+Documentation/devicetree/bindings/writing-bindings.rst, identical hardware
+should use a fallback compatible or explain why it is incompatible.
+
+Listing them as standalone enum entries prevents Seca devicetrees from
+specifying the Nord fallbacks without failing dtbs_check, and stops existing
+kernels with dispcc0-nord.c and dispcc1-nord.c from binding automatically.
+
+Converting compatible to a oneOf block pairing each Seca compatible with its
+Nord fallback (as in qcom,qcm2290-dispcc.yaml) would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-seca_clock=
+s-v1-0-9ecfc2684fc9@oss.qualcomm.com?part=3D3
