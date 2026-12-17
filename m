@@ -1,81 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524647;
-	b=i6ZMylac+3RWbwJ/l96SxDSs6Ouq/89kLv82gKFd+/CJCl1dNMMBn0SnKSThxlaAWmyJ
-	 XCYjPhqmgTTEZrH5S6TYTvRiHUVDLzJJP+NFLggSYnF4/RbFxYIWUptq4BPnBztut7JBf
-	 VUTpRLGfoFzkn1BilzXnqXVKbmx3ApMpSX7hkiBAbYMTEpc1H0QAaPvJD0LEV04iqp6NG
-	 prbn5HhF5mlx6hr416fRICf7k7sZMh20xNwoJtJKywOuvxxvbgdljRXJRG4m9aW0v3xUj
-	 ixqVWq+uJDpuSDqQBrC0U/cl8S5Z+diqG9O4Gk1Wk8GfAqbhQSHy7b7jVD5TSa2QG9Q==
+	t=1797525208;
+	b=GfQw006fu6Ok82KvBwE8rrKfCjOP+N6Gh7bwYF9Y+OIsEBgCQEWBSkrfVs5Y/E9cSaQ8
+	 GCXYx32+5ta17qSDnox0Yp6p3a57/PTRQ15rM5YHOLDHcVYKax18g6Syyfo4ipDJCXa3y
+	 LbFtHuDsOsBj5nGVRoT3xwNisyO+dOddI7aAyZWXruUoK8Dkfn5O2WE9fRx3QGpGhiSuC
+	 X9yMq+SXep7fbp8MxGHo/vxbk8C1ouTvq/tHRp8XtfbSRkoOWcet4fXEhP6mkQZKaKlu1
+	 zvB1GfUiTpJPoahIwyGnCp0Pv73NKPy/NPGVUxcliysKitDDQNfdqqf9zHqf1/XkjRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524647;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=A3u0XjvW6ysz/j7wkVisXBeTG1FUDpo4+1/3QXqCaL0=;
-	b=18xrDSjAiYTpbsMt40UsAJEpQ6MF8w6QNGE4u9nCipJdLSV4OUvnp5T9VpdfYOAMr5iC
-	 d5zwI7EybvJ2IXqFyHKqRgh+ZntFmv2sqQZleOzCXMrERIfpGnUAbEOWDk48WxtZwC+Fo
-	 u23WUVcGUxUCcS+1abO8g+RpxEjcpgqLdaV0s44nT3LS3J0ts+zR5WdWdHaSk7Cxc5M/4
-	 zWPYsW+7FGIn+516c6oUt9aCWSS6fFbQQ70jVgRtNBCYT80hVooCHJmAXEaL6oa3F4qHB
-	 rsYLhFAYKnmbug9qzXSYRU0HlaTwe9V9e+SN1rKFWdtA0HbCVoTh0Ki+7SDA1SQfDBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525208;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Ug/7t2s4bESEdsTC5sGAH4ooBXTw/lCVsmHSh7tGjq8=;
+	b=SuWBeDYhbPdPhMzyWnsbX8Y8X7xyW5wNAM2r6tpphlZKhA+G0Mc55aCEhnWTMhGEops6
+	 RwA4MBELvXDUMsLQViae8cem2/zgRawDTsKHCNIqqWISdRPkxQVrfLHGMWZ+Q2s0TraCD
+	 aWAdLdUF8ea8OEFCAteEYRYLQHNfZ7ipSIDCPw0VXd/0QdAhk1LaS9yqGRR+1A5hssChu
+	 PdsEn9zYOKaUZtXuVEPdgdXAoL2YJTeHL2JA7kSHWXNpcTT8iv21S62AhvO+jpadjl/xh
+	 nuI4BXL862eE4VaC4ks2bZPPsi8hYLpktgS7nCjSToOmRFuo9WAP+TSmC6WCruUKcjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ESVXHRnW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FjzgNUvH;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA9D606A31D;
-	Thu, 17 Dec 2026 16:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA9D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B83606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B83606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FMuRGBRx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797524647; x=1829060647;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=OGdVGSRhc/AvEnHgOeQrYtNYNO+2R7zLrx1YsUvvqL8=;
-  b=FMuRGBRxQglBe30BrpPLchUq+jsULpYnQB+ThkYah8VcKv2H9ZmsfI68
-   4rpUslexf7pbJd4ACEjoRsmQkPFdVtKxgCbnMvPqWDkuGaEY/yg1p3pj0
-   FdpkBjYBRdDRGXNCOmZidRL7CZTrt4UfZb0Fra1+j3TjsvPiqsM6cXrXG
-   ERLps6C8zvzNe5iyuHPkwQvDlVIH/QormG+Tbi28oa0osx5KZKqW4LHMx
-   v8P8gkJMP9JJONUd9JeJsPhx7ZKoDMrv3VTGL0b9FtzTEph/PG94gBkio
-   Wa01hnm0VGfGV7ctEbFFMwpl5aP5v63fLnvgvmgFACY9u59OzZFJ2PCUX
-   g==;
-X-CSE-ConnectionGUID: XlI4gfY6SzOhrP6/tkK4lg==
-X-CSE-MsgGUID: Jt/O7vrkT4uz5rLd9mZlYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="1416589"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1416589"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:06 -0800
-X-CSE-ConnectionGUID: H7/T4BpFR7+lOoRNDq2eSg==
-X-CSE-MsgGUID: 5J0mct6bSnCBu3MaLiPq4Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17711827"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:24:02 -0800
-Date: Thu, 17 Dec 2026 18:24:00 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <ayQMoO_tAeqsy_HG@ashevche-desk.local>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ESVXHRnW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FjzgNUvH
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcnFC3863348
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:33:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Ug/7t2s4bESEdsTC5sGAH4
+	ooBXTw/lCVsmHSh7tGjq8=; b=ESVXHRnWhfh7knWCgZSwYEwDS8VBOgkEbXqKP0
+	O4jqTdIGDVjMSxZPA/3Xqozx1HumuZGTnyOdG4S43zNhSccyhsh2cxyD7MV+iJES
+	CAzeWXDqbcoWqJ/9Kt8Crlsu8xfRnQ30xAN7t/XTgMpTC0KhJLUAcLkOZQs7eRzV
+	IM7y36mvqFrFaJaSUDGbKSXBqA7jBZg34HAWzbOsI7CfF93WPSGMjdZh4jXAqlp8
+	9PF7YJygcMEA0AFtSU0MpW+ggV9pC6FEtBsJXmtaVa11HVilPaeysnLcA+dgvmu0
+	u01PWBbYWivcsC77sy9nXeuSHHfAcmnIaOMhtPYxsr62U0iQ==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmhq68frg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 16:33:27 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so719768b3a.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:33:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797525206; x=1798130006; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ug/7t2s4bESEdsTC5sGAH4ooBXTw/lCVsmHSh7tGjq8=;
+        b=FjzgNUvHJeXWqmtPYbxQf7uuzsIms2QS2oasihwNqufk6sQXmTFWc0ymQX7J+z9Mjk
+         2kbzeog/XX3Ge0EsSs41lgwlrKqkXCgWS9IiHsPElbxmXTZWNWFPxS6EpGBtIhyF96kc
+         K/ABlu9umlupTL0lDTi83fXzsWmr0t5d3VxwgRb9iTLx5HuXeWIZkfycD/Wx8l+n2wpF
+         UiG4q6uI5m6mHecQcmJ0EZsoh43R6d4XVEHjtlk4n9Oubz71d9X0nm/yBtsAlP0S1TDP
+         slP/+wi8QT0pFwNgRMI5Fs9eZ7TwdS4ckgEboD+oWxacybQRI2KZ1c/omyTJYgRzpeuz
+         kOkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797525206; x=1798130006;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Ug/7t2s4bESEdsTC5sGAH4ooBXTw/lCVsmHSh7tGjq8=;
+        b=EzAayJVfyxnB0sLGgjDDqwqBoBE6ILuRXuN7TSX9+u7hnxOb/4mvvyUwA1v3mrv9t2
+         dSsulcsWspWL0+79qTrX9D1NcbbZxtYCdL8qeh0vnBTCjzn5JmMslBHyx5FLAz553lBo
+         GoRRQXc3pyghBGcee++VkJ4xzW1dAN7T3KYAOMlJs8X6Wl6icsw4cwxNRdmwiq43rnF6
+         puP0q/3PyjNBBZJcUIufaB6KW1ykCWbEUnE3P8NuOLCmk2GS1vyObab/hbCauz0oNcMS
+         yU13KTA0l+GNel4BsQd2V1NV/X8RGVwOUVXrwaApf/m2DmrUMjaRwhC1FUB2boD+2Vnw
+         tBfA==
+X-Forwarded-Encrypted: i=1; AL+hErG3afx09a1zHNPwovuVx4+r3PhfXS18zzqn7SStLeDTNuoiQeExmlTv7l5uGtQECIGkgW0Zly4ak/oA@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpNGeQz+6tyHlUbXoMH23+OMkGvstGmsC0fGTeTAQdYjZPeeHm
+	bL5NSfLtfbrPpC99ggKDGD705PajWzvSfG9JxOEJZuEHh4kwiYhuxSxEEud19OmTzznO38qEHf5
+	/TymUqWnUsE7eT0Z+HiZ2VnviNLV3jThrmHiZ7zzTVGc8Z85y3t/9Oy6H5Z5ya2Ad
+X-Gm-Gg: AZFdTZe/rTordz4wQTEL6YHGDFGBD/tPuHdXY7HGJutuJ0GxIYoOFtbV3/btapP9zcP
+	ej+jOVyYWl8CFmY+CY1DjTFxR4YOnEmvYoBZ5l/RR+mgA6KzESpJPkPUO/k4SvvzLnSjCSXBUHC
+	JJtIC3mCDa0TL4LCjnsUGw+BiurrnK3ZIRveYUGG3nhHaECRLl4yWY7e8zkjbRi4Z+0pllsNhnd
+	0rN4hPAcIGYdOq9u5TyJT07i319F+IPkum4laB9CBV2WM/m1Y2k3NEF2PlvRt/TIFobrdlAA9HV
+	kV7o0MLTAcrwB1EErOfm3l7I+EVZ26fMpkM6wVcZpkFI0oHsB36OzilH+4B1CvaYCwNpTf5AxPS
+	iuIpJUK1DcdthUQaHkVbELwm4EqkgT/oFXVWW1IM3II0RyZV3oB2Wrt95zG8IbkiqC9/RfSaM5B
+	vXwUjXFDZuJ4/s+E7NBxcm
+X-Received: by 2002:a05:6a00:1389:b0:8a3:df84:4c14 with SMTP id d2e1a72fcca58-8f2116134d2mr1656723b3a.57.1797525206018;
+        Thu, 17 Dec 2026 08:33:26 -0800 (PST)
+X-Received: by 2002:a05:6a00:1389:b0:8a3:df84:4c14 with SMTP id d2e1a72fcca58-8f2116134d2mr1656704b3a.57.1797525205509;
+        Thu, 17 Dec 2026 08:33:25 -0800 (PST)
+Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f7dsm8976692b3a.29.2026.12.17.08.33.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:33:24 -0800 (PST)
+From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Subject: [PATCH v6 0/5] arm64: dts: qcom: shikra: Enable audio on EVK
+ boards
+Date: Thu, 17 Dec 2026 22:02:51 +0530
+Message-Id: <20261217-shikra_audio_dts-v6-0-d316a60a2e4e@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -85,172 +116,144 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALMOJGsC/2WNQQ6CMBREr0L+2pK2gSKuvIchpLRVvgrVfiAaw
+ t0tGFduJnnJzJsZyAV0BIdkhuAmJPR9BLVLwLS6vziGNjJILpWQomDU4i3oWo8WfW0HYudC5zr
+ LmlLsOcTZI7gzvjblqfoyjc3VmWH1rI0WafDhvX1OYu399PJfP+WMM6FKrkpnhLHF0ROlz1Hfj
+ e+6NAZUy7J8AHP/SOLJAAAA
+X-Change-ID: 20261217-shikra_audio_dts-f7a5a44b9180
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797525201; l=4173;
+ i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
+ h=from:subject:message-id; bh=8yxcBArG3+xx2VVYasMIdQAthYcEFBKhwZvRKCOXxeM=;
+ b=FKGOBkRyIM+QdnebFJgmg4Y9CkczPUgcb4qXCR2UUP4xUbrL3HGUnr0+U//3gqm+vXU4ZJjyo
+ awp9AUV/B5jB+2Cv7t1IkZDNuRTQti5ctdL/hlKSL8gOliFjNff9znZ
+X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
+ pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX/Ft5BcPqRO3T
+ WedHVW68nzt12uaC/oB+hZuzVwG7e6SPFS2n8retf3CKNkK5IT4C1/TlZSyyortzOVfFhreig1C
+ el6c0XZV9ZzCYvZMteFnWYI2fHIcrYPTCVSsc+POOI9FeOlmN2UoMJaZSHk16omuCdWtXwyyiMe
+ ITHkNIasqoI92XXmxZpEm+vwzqbJXvjbwCLITDLb/GBgCbeIxF7faWhEdqDjhAkevRVDVicWVfW
+ xpK3HzvqeHZq5NCc9emM57hzlGCp+J20HDCbhMTJ74HojpZ63lmBj4zv1i7701d9j87yMpjH4yT
+ peQjdX8crETo6kf9xjfd4WmelQF/jIjkUGfxGGBAmGuI91AMHynBfzBRve8j8AmNQdlXyI6bcnv
+ GCkjCFqJitc3UTcp81R0u45T37vvAdd3tWhgwb/EavMGTnFxaAxTKHGyJIy2PgdsUhaZgImhuiC
+ IFffI5mw9cVnWgIXJ6Q==
+X-Authority-Analysis: v=2.4 cv=fK+sTpae c=1 sm=1 tr=0 ts=6b240ed7 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=cOPPlsfRk4OuOwDWfwQA:9
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2NSBTYWx0ZWRfX2M6FG2NrF5aG
+ Rsn11uUFLKFznikDvG4sgdEZfXH7Pu76Y8dI1NwNRwHhuUrxq1klZQL9x98e4C5rnwIjD5yr184
+ wi5mC4WXzRr4D4KKMUI96m4ztXhEDVc=
+X-Proofpoint-ORIG-GUID: KNycvOLLm_Q3jkTv84NG4z-U92e-pVCy
+X-Proofpoint-GUID: KNycvOLLm_Q3jkTv84NG4z-U92e-pVCy
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 impostorscore=0 suspectscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170065
 
-On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
-> Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-> Use serdev interface to communicate with sensor over UART.
-> Implement read co2, get software revision, get instrument number
-> commands.
-> 
-> Tested on TI am62x sk board on UART5 with 1200 baud rate.
+This series enables the Shikra audio path on EVK targets by adding the QAIF
+CPU endpoint, GPR/APM/PRM services, SoundWire and LPASS macro nodes, and
+board-level sound card wiring for CQM, CQS and IQS variants.
 
-...
+Shikra EVK variants use different audio components and processing
+architectures:
+- CQM/CQS use an I2S-based path with WSA885x amplifiers and
+  PM4125 + Rouleur codec components.
+- CQS uses modem-DSP based audio processing.
+- IQS uses a third-party MAX98091 codec with modem-DSP support.
 
-> +CONTEXT_ANALYSIS_acd10.o := y
+Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+---
+Changes in v6:
+- Fixed the issues reported by Sashiko.
+- cqm-evk, cqs-evk, iqs-evk: describe the DMIC ELDO rail as a
+  regulator-fixed with an enable GPIO and feed it to the VA macro
+  through vdd-micb-supply, instead of forcing the pin high from
+  pinctrl. Drop output-high from the pin state and rename it to
+  dmic-eldo-en-state.
+- cqm-evk: correct the QAIF AIF unit address, aif@b5 -> aif@b7, to
+  match reg = <AIF_TDM_RX_2>.
+- cqs-evk: correct the q6apmbedai unit address, dai@183 -> dai@b7.
+- iqs-evk: correct the q6apmbedai unit addresses, dai@153 -> dai@99 and
+  dai@154 -> dai@9a, and fold the two &q6apmbedai overrides into one.
+- cqm-evk, cqs-evk: override the PM4125 codec through the
+  &pmic4125_codec label from pm4125.dtsi instead of re-describing
+  audio-codec@f000 under &spmi_bus.
+- cqs-evk: add the missing dai-tdm-slot-tx-mask to the WSA speaker cpu
+  node and order the capture link before the playback link.
+- Link to v5: https://patch.msgid.link/20261212-shikra_audio_dts-v5-0-169069ec1cd7@oss.qualcomm.com
 
-Why?
+Changes in v5:
+- Rebased on the latest upstream tip, as all dependent driver patches have been applied.
+- Added QAIF defconfig changes, as the QAIF driver has been applied.
+- Dropped patches 1, 2, and 7 from v4, as they have already been applied.
+- Link to v4: https://patch.msgid.link/20261026-shikra_audio_dts-v4-v4-0-cfebe0809467@oss.qualcomm.com
 
-...
+Changes in v4:
+- Rebased onto the latest tip, as the SoundWire changes and new QAIF DAI IDs have been merged.
+- Added Reviewed-by tags from v2.
+- Fixed need-pick issues reported by Konrad.
+- Updated the commit description as suggested by Abel.
+- Link to v3: https://lore.kernel.org/all/20260917-shikra_audio_dts-v3-0-9a49e1ca6370@oss.qualcomm.com/
 
-> +#include <linux/array_size.h>
-> +#include <linux/bits.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/completion.h>
-> +#include <linux/dev_printk.h>
-> +#include <linux/errno.h>
+Changes in v3:
+- Rebased on top of AudioCoreCC/CSR dependency series (v5)
+- Dropped v2 patch 2 and moved it to the driver series.
+- Updated the defconfig patch description for better clarity.
+- Link to v2: https://patch.msgid.link/20260910231642.1794948-1-mohammad.rafi.shaik@oss.qualcomm.com
 
-> +#include <linux/iio/iio.h>
-> +#include <linux/iio/sysfs.h>
+Changes in v2:
+- Added GPR node for audio IPC
+- Added QAIF CPU node
+- Link to v1: https://patch.msgid.link/20260910231642.1794948-1-mohammad.rafi.shaik@oss.qualcomm.com
 
-Move it to a group...
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-> +#include <linux/jiffies.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/serdev.h>
-> +#include <linux/string.h>
-> +#include <linux/sysfs.h>
-> +#include <linux/types.h>
-> +#include <linux/unaligned.h>
-> +
+---
+Mohammad Rafi Shaik (5):
+      arm64: dts: qcom: shikra: Add soundwire and macro nodes
+      arm64: dts: qcom: shikra-cqm-evk: Enable sound card support
+      arm64: dts: qcom: shikra-cqs-evk: Enable sound card support
+      arm64: dts: qcom: shikra-iqs-evk: Enable sound card support
+      arm64: defconfig: Enable Qualcomm QAIF driver
 
-...somewhere here.
+ arch/arm64/boot/dts/qcom/shikra-cqm-evk.dts  | 206 +++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra-cqm-som.dtsi |   5 +
+ arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts  | 235 +++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts  | 170 +++++++++++++++++++
+ arch/arm64/boot/dts/qcom/shikra.dtsi         | 172 ++++++++++++++++++++
+ arch/arm64/configs/defconfig                 |   1 +
+ 6 files changed, 789 insertions(+)
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+change-id: 20261217-shikra_audio_dts-f7a5a44b9180
 
-> +#define ACD10_SERIAL_BAUDRATE		1200
-> +#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
-
-...
-
-> +struct acd10_state {
-> +	struct serdev_device *serdev;
-> +
-> +	/* Lock to acquire during CMD/RESP sequence */
-> +	struct mutex lock;
-> +	struct completion buf_ready;
-> +
-> +	/* Single buffer to hold tx and rx data */
-> +	u8 buf[16];
-> +	u8 buf_idx;
-> +	u8 rx_expected_len;
-> +
-> +	u8 inst_num[10];
-
-__nonstring
-
-> +};
-
-...
-
-> +static const struct acd10_cmd_info cmd_info[] = {
-> +	[ACD10_CMD_READ_CO2] = {
-> +		.cmd_code = 0x01,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 9,
-> +	},
-> +
-> +	[ACD10_CMD_CAL] = {
-> +		.cmd_code = 0x03,
-> +		.tx_frame_len = 7,
-> +		.tx_data_len = 2,
-> +		.rx_frame_len = 5,
-> +	},
-> +
-> +	[ACD10_CMD_READ_SWREV] = {
-> +		.cmd_code = 0x1E,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		/*
-> +		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
-
-SW rev
-
-or even
-
-SWREV
-
-(assuming this is the acronym used in the datasheet for this register).
-
-> +		 * However, sensor actually sends only D1-D10 (10 bytes).
-> +		 * Hence, rx_frame_len is 15 and not 16.
-> +		 */
-> +		.rx_frame_len = 15,
-> +	},
-> +
-> +	[ACD10_CMD_READ_INS_NUM] = {
-> +		.cmd_code = 0x1F,
-> +		.tx_frame_len = 5,
-> +		.tx_data_len = 0,
-> +		.rx_frame_len = 15,
-> +	}
-> +};
-
-...
-
-> +	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-
-Be consistent and do *not* rush. I already commented on previous version which
-is not addressed here. Wait at minimum 24h for the simple changes and a few
-days like for this. I would *not* expect to see any new version before Monday.
-
-...
-
-> +static size_t acd10_receive_buf(struct serdev_device *serdev,
-> +				const u8 *data, size_t len)
-> +{
-> +	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-> +	struct acd10_state *acd10 = iio_priv(indio_dev);
-> +	size_t consume;
-> +
-> +	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-
-This requires minmax.h.
-
-> +	for (unsigned int i = 0; i < consume; i++)
-> +		acd10->buf[acd10->buf_idx++] = data[i];
-> +
-> +	acd10->rx_expected_len -= consume;
-> +
-> +	if (acd10->rx_expected_len == 0) {
-> +		acd10->buf_idx = 0;
-> +		complete(&acd10->buf_ready);
-> +	}
-> +
-> +	return len;
-> +}
-
-...
-
-> +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-
-> +	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
-
-Do we really need this? The below check and error message already enough to
-tell the same information (just needs to be deducted from: driver probed
-successfully, driver didn't spill the below error message).
-
-> +	if (baudrate != ACD10_SERIAL_BAUDRATE)
-> +		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-> +				     ACD10_SERIAL_BAUDRATE, baudrate);
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+--  
+Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
