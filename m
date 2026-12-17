@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496621;
-	b=SXmVAU7uqTo8ILBOcunqzRofNg7u9gR3yk7xIXYrAYLHMvk7snJOvdJg7WGwUbdthrw6
-	 6QgV4ggRptLEjcLbPJ/KKGcD/KpgPE8uiiSoVyDX7WHV6BortyipeKysUpAWCGWYYXenZ
-	 CnztSQkBL1sy+RaR5Alvd49WugkpJIhTTCnVJxGMMomIBhW/mAwp3Dh2Q8kjZV6222zuj
-	 hV/qpE41DrMjkQMHnOezEj4Exuy1u2FpjkZYTm80bIx2jSj96Kno0ySNpslgspAaCB7Fd
-	 wY0fyTTyKqp5BIM44x8ldYHpbB7/bZ/rdUD9VnF2z8u+wsHvoBSZP9D1KffKntdhWSQ==
+	t=1797496833;
+	b=GdbdSGoN9DS7W5ISUKmPw07K/xhIA9CyGlnW1Bm9mcw9G01p1lhr/RTxHuz7sVOtufTF
+	 3hWmMeXFCkOCE+iQRJUb9hsHSi2eOF6aJYVNIQAkRw0I7CXiv41w8AOnVa9518D4iYT+4
+	 i0AUDGTMmJHLrZCjnKLvIEd9wbzsmpx+vnAsO9TmG5wzhqi+AmyQOkBmsDNDHECO4HwgP
+	 wcJky2yPTmBdP608wd7JLbLhfXOgf2ohQqhSeoDZbo7UojB4jFeaJDVE4eU2ugx5sqXWn
+	 5a1qjFkH4S3vOs2n2s9AeNPC5s6112JU4S9OOpwzQWmULkevegEQp9OWTdv0GSHMTGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496621;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xvllM/otcF5t5/iX45nM96jUJGczm1oWz8PCRkrtn4o=;
-	b=42Znr5Q24gO0i+bO39G7phxA/w2ChiiVNjK9w5AKdrZpOOJkZH8bq4nqr8RthmR5DzpR
-	 GHudJNdfGsK5Y6MV8GGvvdPGed+ZGhcNDiaj92dVkqse+zop6+0jhesZsKeRe6JK2WChb
-	 7XXqYaLLriXR6Q2XgJWSzbBZdPY2qDRtDQU6+k74HeV/0y8oGcLUgRvUZgAtzygtzSDrZ
-	 /7+ftvIgENNjAtIcnw7hQF/s3ovuw7JMOZ7fLygXdCn57q+b8arwdPqz1ojacb88u1B0v
-	 dfmxiL71OZEso4l8dHW78WMI0huHRyUrDcIhbxljmCkpKMkWFV+viz8NhEMNjWZ6CFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+	b=rCH5JmBo1m4uvcIjPSpOLiTkurJsgG/P1LVsUwUVo77iwpAwHc/kz7b0QFApeMFC/IKt
+	 KxfzinKSMJ66VS4mjTv52K/OIcw8/4DkzjWCSydAVvfG9h9YcoLfjsXVKfrus+mUv9a+r
+	 S4phC2iZDm1IJgwILwlVLzfn2nf4yvEZyTHYr9A0wzfSlQCBz6rj0lu2DLOwkDUnUZu4C
+	 N8U7bGkiM98BLq4TxAj1CJpSQZfKmvbDKt9nuKkCTLznF29Als5BXEzmkHsLl1jZptS+4
+	 JA3l3GdnCYNqq/LOlMQKWVAsxxK36Fn8j46TRzw3PqVYMDfUjqxgKxhAJHlo9bvG1dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNiCheT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ol/t2YWN";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68793606A683
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD61606A6B5
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 08:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DD61606A6B5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNiCheT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD3D21F00936;
-	Thu, 17 Dec 2026 08:37:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797496621;
-	bh=xvllM/otcF5t5/iX45nM96jUJGczm1oWz8PCRkrtn4o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oNiCheT4Quv0LIgQgXkNhcGXpr+K8tU+vdB3pF3SA+mKdIZKI/Wi6Qr2d6DlULHEX
-	 eluAk0sjK+tjLXpy+uVFoJRIdngfTBepTSTCMisVSp/JMKnd16iXatszRr7z93k0Sp
-	 bU6VoYy1u2XOcYKP/ZmekjE6UAOPb+Y0ddqEM42YUyoHyR7hf3eelthFgIb6+q5c8x
-	 qExbbUqvguYLdCzrjrpO9Kc6k4I+KZb0ygEtdKBz7lchQgGmul9uyo4mMZV4mjeDOf
-	 MzVdAOFJUa21RVSimmLPLarnUjktXPBI/teC3Yvxsh38K6GJ4SbZVcaDL2QysnOfFw
-	 AuiK6CRDhNcRA==
-Message-ID: <sashiko-outbox-274789@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/3] dt-bindings: nvmem: layouts: add Qualcomm EUI-48
- address layout
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
-References: <20261217-nvmem-byte-mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com>
- <20261217-nvmem-byte-mask-for-split-macaddr-v8-1-fe594aaa9653@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ol/t2YWN
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so2969335e9.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:40:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797496830; x=1798101630; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=ol/t2YWNtcZoqoWssRKriuczvKcnzuUVcPjXal/rRsdxm1IxxVdpZbmf7kzrf/LyV4
+         rGRF33NRVPfYezdSXdaV1snerkvtus9MGEP/KX7bbHWaUpFAHozjzJn3poBmiMy8oGUr
+         gcEtTYKHetSTBA0LXDlyqsE2uR7MfH8a4xuXUtEwls9W9sM9MFJahwMsaovJoqs2r/fZ
+         p1yNV3LEetm7D+bx7zq5COhNuazzVMTmF1wJwp+k+kA6CUFouGnVf8XeO0JVCD7wWPAK
+         wWLyxWYlvyKRXZVg5o64Pczxg/W6dp830WMOVv5EpW7I9K/qx8sbEDuVi5ZoT3wK/tWl
+         tSjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496830; x=1798101630;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=lByhpF90ufaS8NDxgkuxUjRDIoNLQLp+EYamIAtnkVHujcOwv8HswPs8sMfxKKiTf0
+         YK5Q42Fe7oBtXUA6lVWlyO5X68aA0w5+Px4r/mnld+z76TZ4YWNOz8DXzz+z3evFrXTL
+         fvuwbc7ka/CBYU5bwHXtytcd3/5kFk6spo7p4g+C0PIGfJGYWsaDsMCVkUx9tAvndUZZ
+         EtFByeAtP6c9UNRCUK0il2Vyg2SCbO+YRkCX8N+z2yHx9yBE43SPFEaCLfqsthJBRewo
+         T71CAUu7QXTp9DRXffZrbKC7qWbJSPpv7ShPOcJrg+Gt+pZ61OOV3CA589Bgui8giSSD
+         5ddQ==
+X-Forwarded-Encrypted: i=1; AL+hErEXg+9PLbS+eaCwM2bcznI8QkH2LaSLP9WW5AJCZxePZjAA4lGA4hBjr6spA/r8yoyuoCh9ZLUhgj/R@vger.kernel.org
+X-Gm-Message-State: AB4q+uErk6CJzO85z/KjnBlzqOkJ679axRHHI8ui2vG+kYGxQ7qSCae+
+	/FdzP5EiIPte2pfrDdOa1VmNiAWvLAmpJl84E3T2Nz2mKrtcYfaJW3j1
+X-Gm-Gg: AZFdTZdjU+xlhxTL1FS/gUkgI17RSB5fdbiWMaEzgWAtjjYaZGKFi+8vt0LVBouCu2X
+	22QZ9jHXK0fK51qysUx6ResP7Ml48/yepyaUkVUId0Vsj4Pahri5s5UDG04XZKw5Pdsnr9nzjsg
+	61I8nNVcPVPjzsABUiFBVblUQqPfRRvF2SV5Kd+CeYKWh61iK81forPKVezs3CeBFjMm/3pguXa
+	Q/3NIZfkAjT/azWnf06H+AikUrD+LQCLQwXLaStim3+gtNOqZiNP3VuXvFJooOf0rlMSCJ+OPG6
+	zeQuJsjv40p/z5qoVvf3m6IK6JReNPTB2q/nYhDzRvsYB042fwXdnSEf0z7JzwNGkKoZFLoU73Y
+	cj9LqsJQjemukh7bhlwvNFNpE8W0Ifjywe7Dl/y+EqM/1RovRuKEWxSqkd416QCspNiC6ChF01O
+	i9EcaU6WHs8KqnQcONCuSA9q1qO8z1uSdpPEtuSrmz1oe3NHexZjyWLN6xQfxaw7Yw84H6SYNZx
+	CKvF7ZCiIdp+qsivQi5UEDVE1b3QZcEemWbZOarKAeq7MdMZpHKgnOT+S/AKdTUKPQr4T7JHEn+
+	uU4Zl2Ywno5haDjW1EtH32WYWWgDtUCeu4fBuCKl88l2Mpp1maHbGBatYCYgyb1CQ6tyb2xK7w=
+	=
+X-Received: by 2002:a05:600c:4f0f:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bd9df4daa8mr20584175e9.3.1797496830221;
+        Thu, 17 Dec 2026 00:40:30 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm189737125e9.0.2026.12.17.00.40.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:40:29 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH 2/3] serial: 8250_dw: add Allwinner D1 CPR value
+Date: Thu, 17 Dec 2026 09:40:22 +0100
+Message-ID: <20261217084023.1714215-3-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,120 +116,81 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 08:37:00 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: nvmem: exclusive layout relies on deprecated
-  broken direct cells
-- [Medium] dt-bindings: nvmem: bare qcom,qfprom compatible in Example 2
-  fails validation
-- [Low] dt-bindings: nvmem: cell nodes use additionalProperties true and
-  omit label
---
+The UARTs of the Allwinner D1, D1s, T113 and R528 do not implement the
+CPR register: it reads 0. The port type is then not fixed, so
+autoconfig() runs and detects a 16550A with a 16 byte FIFO.
 
-commit cfff88a41d76d76276c4bbc3b2e1b804cda195af
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Give a fixed CPR value for these UARTs. From the T113-S3 manual and
+from register reads on a T113-S3:
 
-dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
+- UART0 has a 64 byte FIFO, UART1 to UART5 have 256 bytes. One value
+  covers all of them, so use 64.
+- The AFCE and SIRE bits of MCR and the PTIME bit of IER are writable.
+- USR, TFL and RFL are there.
+- There are no shadow registers.
 
-This commit adds a DT binding schema for the Qualcomm EUI-48 address
-NVMEM layout, registers it in nvmem-layout.yaml, and adds
-qcom,nord-qfprom to qcom,qfprom.yaml.
+The FIFO sizes were read from TFL, with the TX FIFO filled in loopback
+mode at a low baud rate, on all UARTs but UART3.
 
-> diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-=
-addr.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-add=
-r.yaml
-> new file mode 100644
-> index 0000000000000..68b868a9e3895
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-addr.ya=
-ml
-> @@ -0,0 +1,137 @@
+Only UART1, UART2 and UART3 have RTS/CTS pins and auto flow control.
+The other UARTs have no flow control pins, so the AFCE bit is unused
+there.
 
-[ ... ]
+The port is now a 16550A with a 64 byte FIFO, auto flow control and
+IrDA SIR, and autoconfig() no longer runs for it at boot. So the port
+also keeps UART_CAP_NOTEMT, which autoconfig() used to clear: RS485
+with a GPIO DE line now drops DE at the end of a frame. The generic
+fix for that is in [1].
 
-> +description:
-> +  Layout for reading 6-byte EUI-48 addresses (Ethernet, Wi-Fi, Bluetooth)
-> +  from Qualcomm QFPROM. Every cell node under this layout must carry
-> +  qcom,byte-mask which selects which physical bytes within the eFuse span
-> +  contribute to the 6-byte output address; selected bytes are compacted =
-in
-> +  ascending bit-index order and remaining output positions are zero-fill=
-ed.
-> +  Even cells whose bytes are contiguous must set qcom,byte-mask explicit=
-ly
-> +  (e.g. <0x3f> to select all six bytes in order). Plain fixed cells that=
- do
-> +  not require byte-selection (chip IDs, calibration data, etc.) should be
-> +  placed as direct children of the NVMEM device node alongside the
-> +  nvmem-layout node; the NVMEM core handles them independently.
+With the FIFO size known at probe, the driver also sets up DMA for
+these UARTs, as their nodes have the dmas property. The burst is 16.
+The console still doesn't use DMA.
 
-[Severity: Medium]
-Does requiring qcom,byte-mask on every cell under this exclusive layout
-force DT authors onto the deprecated direct-child cell syntax, and does
-the NVMEM core actually handle both independently?
+Measured and tested on a T113-S3 board only.
 
-An NVMEM provider supports at most one nvmem-layout child, and
-nvmem-layout.yaml makes qcom,eui-48-addr mutually exclusive with
-fixed-layout.  Direct child cells violate nvmem-deprecated-cells.yaml,
-which forbids that deprecated syntax in new bindings.
+Link: https://lore.kernel.org/r/20261216200927.3603489-1-angelo.compagnucci@gmail.com [1]
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ drivers/tty/serial/8250/8250_dw.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-The NVMEM core does not handle direct legacy cells and nvmem-layout
-independently.  Once nvmem_register() exposes direct cells and sets
-sysfs_cells_populated, a modular layout driver probing later returns early
-in nvmem_populate_sysfs_cells() and leaves all EUI-48 cells out of sysfs.
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 38130521534fb..5795ff0cfaf9b 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -894,6 +894,22 @@ static const struct dw8250_platform_data dw8250_octeon_3860_data = {
+ 	.quirks = DW_UART_QUIRK_OCTEON,
+ };
+ 
++/*
++ * CPR is not implemented. UART0 has a 64 byte FIFO, the other UARTs
++ * 256 bytes: use 64 for all of them.
++ */
++static const struct dw8250_platform_data dw8250_allwinner_d1_data = {
++	.usr_reg = DW_UART_USR,
++	.cpr_value = FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
++		     DW_UART_CPR_AFCE_MODE |
++		     DW_UART_CPR_THRE_MODE |
++		     DW_UART_CPR_SIR_MODE |
++		     DW_UART_CPR_ADDITIONAL_FEATURES |
++		     DW_UART_CPR_FIFO_STAT |
++		     DW_UART_CPR_FIFO_MODE_FROM_SIZE(64),
++	.quirks = DW_UART_QUIRK_CPR_VALUE,
++};
++
+ static const struct dw8250_platform_data dw8250_armada_38x_data = {
+ 	.usr_reg = DW_UART_USR,
+ 	.quirks = DW_UART_QUIRK_ARMADA_38X,
+@@ -951,6 +967,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
+ 
+ static const struct of_device_id dw8250_of_match[] = {
+ 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
++	{ .compatible = "allwinner,sun20i-d1-uart", .data = &dw8250_allwinner_d1_data },
+ 	{ .compatible = "ambarella,cv75-uart", .data = &dw8250_ambarella_cv75_data },
+ 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
+ 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
+-- 
+2.53.0
 
-In addition, of_nvmem_cell_get() calls nvmem_layout_module_get_optional()
-unconditionally when nvmem->layout is present, so direct-cell consumers
-fail with -EPROBE_DEFER if the layout driver is disabled or not yet bound.
-
-Carving out an 8-byte efuse@360d4320 sub-range node as in the first
-example also hits -EBUSY against a full-block qcom,qfprom node because
-qfprom_probe() claims exclusive MMIO ownership.  Supporting plain fixed
-cells alongside masked cells inside the layout would avoid both issues.
-
-[ ... ]
-
-> +    required:
-> +      - reg
-> +      - qcom,byte-mask
-> +
-> +    not:
-> +      required:
-> +        - qcom,byte-mask
-> +        - bits
-> +
-> +    additionalProperties: true
-
-[Severity: Low]
-Should these leaf cell nodes use additionalProperties: false instead of
-additionalProperties: true, and document the label property?
-
-No separate schema matches and closes these cell nodes, so
-additionalProperties: true allows arbitrary or misspelled properties such
-as qcom,bytemask without failing validation.  The layout driver also reads
-an optional label property that is currently missing from properties:.
-
-Because qcom,byte-mask is already required, the not: required: block only
-serves to exclude bits.  Adding label to properties: and switching to
-additionalProperties: false would document label, reject bits and unknown
-properties, and drop the redundant not: block.
-
-[ ... ]
-
-> +        efuse@784000 {
-> +            compatible =3D "qcom,qfprom";
-> +            reg =3D <0x0 0x784000 0x0 0x1000>;
-
-[Severity: Medium]
-Does this example fail make dt_binding_check against qcom,qfprom.yaml?
-
-qcom,qfprom.yaml requires a two-item compatible list with an SoC-specific
-compatible before "qcom,qfprom", so a bare "qcom,qfprom" fails full schema
-validation.  Prefixing an SoC-specific compatible such as
-"qcom,sdm845-qfprom" or "qcom,nord-qfprom" fixes it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-nvmem-byte=
--mask-for-split-macaddr-v8-0-fe594aaa9653@oss.qualcomm.com?part=3D1
