@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535957;
-	b=fOenVUwMscUdt/0QDQzEh32XiBGYe83wvWuF5mp+pybOv8gldcgLvxUgk5n7dIxqXqEY
-	 EhVo1rRMuKw0k2RZ/Crd5kjv9BeB7wX5fdRkt1cMWA638qNA0JqN49FC8LqXODUs2nwxs
-	 j1NhD6gMaOAqPHfwcP4iO7HcnRLhk8QsBSEP+cFFtZZ/IwY6xd+XjJECoflZseqqaRKhv
-	 R3ZdJvZDOFi1GCLVN29zAjFImg7Q/VM9ZO5nlxjTlS6nSYXi0mG9yl/qRqMSXjxOZ1JHP
-	 lVMSL94nnR84ntOxXRvcRCp5D9Y9ncyE9dRmr/tSRR3EiXatyKM8HVOJ7+FxqsaVwlw==
+	t=1797536298;
+	b=qjPXfBquELpRSKuIAZ+yHSvi930oUwHDXgEUefW84LIpGBaHnWRwQyqVPp7BwBM2nIL5
+	 kTWCp0lktMCFQ7xWHfANIss7Gj8KS//h8TAUhmbc/kK//dOvisPjon5C/SNZGKOaxQanH
+	 uJ9BnyaujVu8kf9eiGQruRtSNRjD3sYTSkYT9XcMp7oHT+YBtAn0xcKWvcs1dKMFgeFm/
+	 C/DI+8LOPJ/u8zatR92BxVoYMKAnyLbIHgb08q7X700OKzpasPleZWzo8500sf1MugdK2
+	 zGOoaVGvN5tu3nIwbItUDAxh60rZ/1Juk8zl5xj8Tm7wwPBF4yJCnyhOsGTP/apdatQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535957;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=;
-	b=HWrvyNPRtycic6+2CaQKVIZQW/3yQaYGWHli+/+Y+qwZP7ZMEnrlUFVQ1EiEWZgsyxRg
-	 KKVp1hqdw345Y3SSncEdsZYkvdOVKj0YA8gloHqz+9n0sGdoCWH4o9OVDZBbDGE++mVww
-	 OF8VuzUu/anyVvSE3cu0i6rIGYxP7nKLVZj/V/hLW7bo+mldgBRHqtZJHMP2SZ3NeOhix
-	 Uiaahhso5cYnIDrWKT7xgf2KjdzNtn+4ytHLroUeupqZTgheO77UVv2tsCtwQFmSbMC81
-	 XdpcLAg64mLf/nROt0z2Az/HkPc4jw7ZrUaX4vfgj0h5tng2x5UkKptue10R/bC+qEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536298;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=LtbzTeICdf+YZmGKUsRuApiewzdd9QX8PH3Myz392M4=;
+	b=bo6D7n1AEk153GhVtFlp08R6tm0v6RhDkyvrTNEDjOloV/LikdiYH2ohDbSn9WMzBidv
+	 lj87D9yxJhD8iXKvAGrvISvMhAY2i+atW8U/kcp5DmMrxsHy1YdmYvWN/Uu0KYqr8OZFu
+	 ptcToWC/IUWjb0NLs9GH5gWpwC7oQv9u2vVhvMKidL3FqmCrdMrv2aAiO5KCzlJ9+ket2
+	 jP0q9997z7sF+7/pflXuqBu/d/D4kfzMq5J+ae75EkbulpkndRpsGfO9K6tHUoyYo4bXv
+	 p4pSLMR/wSSDJ728Tv17gvJnB/Og6uX0VQcX5nH/h/AgQzc5THjxBJfEYTByfnzVlXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HYv2rZ3I;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dA0ZNGEF;
-	arc=none smtp.remote-ip=103.168.172.141
-Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlWPQlo8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A832F606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A832F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578AB606A31D;
+	Thu, 17 Dec 2026 19:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HYv2rZ3I;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dA0ZNGEF
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id D71FB1380421
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:32:35 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 14:32:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797535950;
-	 x=1797539550; bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=; b=
-	HYv2rZ3IxGyb4YUSy4JwSYl9VwVPcW8UGGnQ2rmZE0H80D9l5YNGCTPShlFyTZm2
-	Gc+lOSzVokG6UuQEEsKJc0F7BYvJQaHy6x2ExONqMOhVXtJaodBzIBiLPBBLco0t
-	Itim5wntsams4c5ymfYE0ceMYaWxSaPmgD6Tf0Zyv9rCno481fRFLERIC3y/HAvZ
-	bRC7HoNiK/SYjO/B/mn4jTIsrqUA/ajcqAeAqLZ3LiwQbT1mhygaqTdBUilBkoF0
-	+JkkwyeT/liGfHiaLDEOKESMbmFbSiyNHFj93DvTrvDf8pELhaYwn1GGQKdqDa8v
-	RAuNWIgMVIOy+B44qvdSWg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797535950; x=
-	1797539550; bh=jIMQcN7amSdJUa6sWKKZeG2Cv0kxqoGsVIeb5kC0s00=; b=d
-	A0ZNGEFAU0Km77SZX82UiUNo4f1eynPkKAPjaMjTJLlt6v/EIVtvEkVoaO4MGzjj
-	BTfXqU6g/sHyiOLYBwXeMbftkeTKOgnj49lRoLe9xmp8Bxl/lxD+nAI1yn9494/u
-	XIXFIiwyIJSS9L0jZ7SgXJzbl7OmZUhX0BnVM1eD+kWiSwr4hspGu9+7NIwUzOo9
-	HnUXcSKJRQ3v5Q2kGThx/RQNRtsnXy1qldNRhk9NbxuDzOls4L5XwFs5fhiHr8PF
-	o1HU86xvyZFok170ghyCTR67Sq8mPYP+Oa8l0L/7mVGmeQtwirr0lK7siud5Uvxw
-	dwQpe5MRYBDca6GwrcScQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797535950; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:MxHJeYKEsaJfPLcDvhAuwepVQo8LsKHmqX6pXYeCLNT9Jsv
-	OBHm8LuQ74M3+q/L3WIv9aTPyFgTVJSqQ2xHa4aNaNlYxTmB8BHsY4iE6E2be1FO
-	oDY3P7y/zeUGJCQBVNw50Z7x19iyOA/Fl+rLa1dcS043y3mHjxJtqe2Vi/tPj6zs
-	QsWqUyt00saAJS3F43KhkQxiUwdOgS5Djm7k4R9Usg0eyXAXisXM3eklHCFbj4q3
-	XbXOoX0lO31xE489Ajx4gizGfztHJ9mcAIQbfpc2bGeGbiZVCd6/V+R3mMIURaNM
-	TPpoXLrsBgT7gRrpjOT2FJrMTJh4sm/ChQJ8+lg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZB7zr+pxszIzL/DHRPkn9OVQtPPW7ckj/y93Vy6Mx7U=:uZIy03XbTcF5Rh52rV/QQWTUo6066fQVhh0jhzlRzDs=;
-X-ME-Sender: <xms:yjgkaxbPy9Dm8ZpF_mFejxfTLGomVAgoIwL8zq9whvRnE9a_GmiQIA>
-    <xme:yjgkazPEq9o-tNq-V1zvVsQmqEQSLZnGoCBCyyjwDshhF402-b3ZZV9t_P8CEeS4v
-    gsA0jJwGCrxc6LI13AQfze622aCcw0KyPtS8rGTSuaCP9mhxCJNCxZQ>
-X-ME-Proxy-Cause: dmFkZTGT48BJOjOpTu9UwIU40gXIN6nGEkg+b3C3Ne/reFTWE65RsZkag/su1WCXkYkjB3
-    hfVnx2NPTSl+7oGNZyTNTvlYW39jPlbFUwmGQfsGauWEcBw5mN88WKvA2tMXJq6RM9sOAl
-    hH624Fng6FkPCRbNtSm4OV5XMfXD+s0ugG+6u6cckGFtSczp7p7lxYi6NNU49csaMT+/C7
-    Z80Rsclq6RiqfIFveEikrpkjmaFIw/40duBxvptRtqXOCNuBQlTYftqdjQy3vc8GYISUKL
-    OnRafc1mwvK6eCejZogYjOsAfdpNJOCbdP6KSSj26KzyGIANPhDUn1LxtKuKoyBrBrCBBg
-    XItm6/81EvgS8HUpzgfDhxjpLosccC7dzwE844PujuCqFnPzIocOREK3kijYbLSUobtHo/
-    LYhnA/po9cIs080iEWG0Ff9taMd2pvUEPtv+AZ1SFVs4YmaME98gHsaQYpiWiXJZIE3rEe
-    hyavsuWkGY86L/5+hWUkQcp285EocUYOeELBEd4sR9fEPzFr0KIghP2XYVjas491I6rvGP
-    iTlixX37/qeTRNlJhMAxmn2f+EgOJa9olUOL6eD7fVGEX8sxHxrioEq+r1BNecE7lXckOS
-    ZqVpcGnl9ZHhnXaF3b20rmXsEnW/b9+PlsYuIEdvZUFxjUa7ztiif4woD+fg
-X-ME-Proxy: <xmx:zDgka5ZLtVayDOQXsN7E8wQW2y9YZ7vG0_ulVrnxh-EBeZ5PZFGevw>
-    <xmx:zDgka8u84zwA5djQ9k7AmEkSN3rQ7BmSiof-4IuhGX-MdTC9D5d7dg>
-    <xmx:zDgka9lmr1dq4tfi0mLpaW-hNZzseEiO9AnnH4PgE9CxZEldz1gL6w>
-    <xmx:zDgka0x_ZjOA7ZGP0I898r5AXqU2F1hQHWrce9KfPU3GyIaSsmKbhQ>
-    <xmx:zjgkazxUsnFGfxG0ams4opt6Ds0LHN9rfyA9PXhCryg7SKCo2Qp8YBnd>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 09D19F8009C; Thu, 17 Dec 2026 14:32:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlWPQlo8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFF691F000D9;
+	Thu, 17 Dec 2026 19:38:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797536298;
+	bh=LtbzTeICdf+YZmGKUsRuApiewzdd9QX8PH3Myz392M4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YlWPQlo8ZXlwQiRU4100I/BpvA8B2LVOYTf3XRcxvV9uF95nlMf929vcFh2yL8eFz
+	 ffO5alYrXafOn+rl+WxAej7wFwmYgciZiyHbRQkQZb4Q5gy1I7DKPuDt74hjCTN2GZ
+	 bowYlYK4BpWTGD8CqUNS1lJ1eKJQhpLEQVeXKBgxdBtgr/35QWYjY9+0p7mXfAUhSy
+	 vq8Glppdd4xpLG6VQOS9VnhBwqfEQpDcWyfa+y5SipjmMrracH4Dv22lhOUJSh8yX0
+	 vGYXj/o07+QqMA3Z2lEEuvJjALAl7bbq1+JN9Eg9xmSj73v0C4/dOxvFaidyoHcZDw
+	 8B6ZBM7e5pRMg==
+Message-ID: <sashiko-outbox-276058@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] usb: xhci: avoid unnecessary ERDP register read
+ when clearing EHB
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Herman Semenoff" <germanaizek0@gmail.com>
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217193026.24565-2-GermanAizek@yandex.ru>
+References: <20261217193026.24565-1-GermanAizek@yandex.ru>
+ <20261217193026.24565-2-GermanAizek@yandex.ru>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,56 +61,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARod8RlPbObc
-Date: Thu, 17 Dec 2026 20:32:05 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Message-Id: <f423ced7-24fc-48d7-97cd-de0ae8bb2fa6@app.fastmail.com>
-In-Reply-To: <20261207-t2n_bringup-v1-5-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-5-16d01baa330a@bp.renesas.com>
-Subject: Re: [PATCH 5/8] clk: renesas: rzt2h: Move common CGC/CLMA code to a shared
- file
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 19:38:17 +0000
 
-On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> The RZ/T2H CPG driver (r9a09g077-cpg.c) contains the register
-> configuration encoding macros (RZT2H_REG_CONF(), CONF_PACK(), etc.) and
-> the divider/mux clock registration helpers. The same code is needed by
-> the RZ/T2N clock driver, which uses the same CGC/CLMA register scheme.
->
-> Move these into a new rzt2h-cgc-clma.{c,h}, built under the new
-> CLK_RZT2H family symbol, and rename the helpers to
-> rzt2h_div_clk_register() and rzt2h_mux_clk_register(). Select CLK_RZT2H
-> from the RZ/T2H and RZ/N2H clock configs.
->
-> This is a preparatory change for RZ/T2N support, with no functional
-> change.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] usb: xhci: Author and Signed-off-by email addresses do not
+  match
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit fdcf3aa32da0c82ff0338835be5ef91d9738f878
+Author: Herman Semenoff <germanaizek0@gmail.com>
+
+> usb: xhci: avoid unnecessary ERDP register read when clearing EHB
+>
+> In xhci_update_erst_dequeue(), xhci_read_64(&ir->ir_set->erst_dequeue)
+> is currently performed unconditionally at function entry. However, when
+> clear_ehb is true, the early-return check ((temp_64 & ERST_PTR_MASK) =3D=
+=3D
+> (deq & ERST_PTR_MASK) && !clear_ehb) can never trigger and temp_64 is
+> immediately overwritten before writing ERDP.
+>
+> Skip reading ERDP when clear_ehb is true, avoiding two redundant
+> uncached MMIO reads on every xHCI interrupt handler exit.
+>
+> Measured on a Xiaomi Mi Router 3G v1 (MediaTek MT7621, MIPS 1004Kc)
+> with a 64 GB USB 3.1 flash drive (SuperSpeed BOT) on top of
+> imod-interval-ns=3D0 (with 6.6.119 xhci-hcd/xhci-mtk-hcd):
+>   - Raw sequential read (256 MiB, bs=3D1M): 107.07 -> 111.87 MB/s
+>   - Direct file read (64 MiB, bs=3D64k):    92.21 -> 98.13 MB/s
+>   - Direct file read (16 MiB, bs=3D4k):     12.51 -> 13.39 MB/s
+>   - Direct file write (64 MiB, bs=3D64k):   17.52 -> 18.54 MB/s
+>
+> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+
+[Severity: High]
+The Author email address (germanaizek0@gmail.com) does not match the
+Signed-off-by email address (GermanAizek@yandex.ru), which triggers a
+checkpatch.pl warning and fails kernel patch submission checks.  Should
+the Author header or Signed-off-by trailer be updated so both match?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217193026.2456=
+5-1-GermanAizek@yandex.ru?part=3D1
