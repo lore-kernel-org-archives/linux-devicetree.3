@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490613;
-	b=KhDGJcn2ODqtpXGEPigQnJ439nFUVfqLVQkR6A9t/inlW4yjguIUcASp3taktrlxssCS
-	 rNSKQ5ZUI+cfLQweQ4DoB8aGe/csFCAPkodTj9CJRW0kAvUdNV+UDRCVMvfzBWju/qi6f
-	 vD95cWHNaMpKbVSmQpBQg2IcwNJs0VYDg9VZ0DwxA/QAxTNkcincrWd03Pl1cZVo5Jd4p
-	 FJsqsK75x4Ni4uDO2jMgB6nvr2mqeyB+b+6cW29oJNYeIoDDhi5iyHaIPCB1KMYeLdSvw
-	 95ftK09V8Mr36OR6p72vlUm45yy6ABDhynlnOknqokGuuL7zzjiStx5BNVSjX5jO+Ig==
+	t=1797490789;
+	b=BY40KahhLGavZC4wJ1voaZgG3QimX/vAjvGbYqPme+YVwpCGdOdix2tfKPLODiukCHjh
+	 L/LoHgyf98F59DBmwPcQBji3S4t+DNHNu0uiSsIVGn9IPaOrtjkQL4f92DdK+gDJUnhw1
+	 j9cKqbdExhEvzYBCVzUwIiqIrYKbxxCCz7YZB25z1c4SHaF6J96A1IWeCCTu8mYcUzygK
+	 fSdsxzLmd8mtIhw+cuIgn0FSOADOQTOJlNIBRxiLaeFTKhtYGHMIjexM7wR8Bomi47UOo
+	 kuKzF0g/WAghdkgrYEU+UQg7ZbF17t9opwAdlZw6HQu/oBkkCHhzVJPYJNXTRDPvIgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490613;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=+AqX2FCPBIDyCo/TSG1bjxw637gj6ABOIk4uc6ZdQ3g=;
-	b=IDw4pCmOSCYwPwAi8s//J7QhqbFjmZaF/wLehKLKa/puh9hwo3AyVimQyIg9jaGfCT0A
-	 XKLEWpW/zd6pJ2TcSmNKRu/FmjJC7bbvXv0agdHaB78NhN3bMAsGkVAGe+y1/4DG715kY
-	 iMW9POS/DZWvXDB4Q5ZpXinDS3+e/akroTa/97u/eeOyo81UXlfYJm8N/xGA4+affZc7I
-	 +UfLM964aTUob5TxC59Paxfe+SvH+lD2rCEk2W6Z2CClf1+NGgwLjWlB5/sE2/8Tlr6sz
-	 cLxaTS3iWLgQwaVcVhjF/ZV8qwDsc2zGytaoiv191kQeViz7S4ErFefop9NUq2AQ6cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+	b=fInv2CcksSWQNDbwWCq/VEYude7RK9fDrWSd7dMYlb4QXi6F7Hpkg/VwZNo6NAVpOtCJ
+	 Q3sVd7Z5ilFfIW4fFTKqkc3lNofR1b8ycYgTsHCCAblcMXVlWijI/U9lAqphQnNQ6x798
+	 Ek6KTB75KiChuSVKuq4FQku3EdhH30by29WQXHtylsujyJ74a76y/4GNLSLEikh6WqRIk
+	 O9FQLeoJyM1ldPcFygHeu9mnb8wW4Ynrt8M3sxwJ6r8cdt4QSBNirS4H43ok40z8SLztC
+	 cMPZ+uxWElfdukvEuKV4scZSpZYpR8W2sLa/Zw67kR9s0q4c8140Y2udsYn0oKu4VPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQtHhLBc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kG4mw+dL;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A0E606A32C;
-	Thu, 17 Dec 2026 06:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA15606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 06:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQtHhLBc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4305C1F00936;
-	Thu, 17 Dec 2026 06:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490613;
-	bh=+AqX2FCPBIDyCo/TSG1bjxw637gj6ABOIk4uc6ZdQ3g=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=dQtHhLBcQhW77uE1N1HmQ6YP5NYJOVvM3emnFUCdRd4//9SDupVGifpWWvaKTpnWg
-	 IA3Xd9eAHH4CYMp80PhgP19M3oHTLVm6Wb/mNM3O2knDAa+M/s8N/IpXSMhgVJaePk
-	 vJmpdLVSiWvVj+8i8wgWXgGXRYLCJjdBZpCUPvkIkZ19EAKGTs98TilgTx22G08q2p
-	 HoEnHxJIU0311UGFdQHkiDwkTIWu+LiadAilASEnCeCBncsxlsIbYLmCIPHnsmxPwm
-	 aX5UotpBArhuq9DUc5BCYjGzj+3q+8DfF7a5X6iqIV330Pay6jbuPbuPpodV0JcQsm
-	 APgENOH97acmQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kG4mw+dL
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f20c3aaa5so39993185a.2
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 22:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797490788; x=1798095588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=kG4mw+dLdSfjfM31c299OonJ1KFgzZuZwHR0nG33AfDQ5HDAEvMkQqqDjOcBRav6Du
+         WnsPvM7aWiTVQfFyLRE8mYVV7ZtsLz++Db64IKati8fa4jnTntAlHdAYIrMEu9h+R0ay
+         B4UzC9sf4c6fSdFPCADk83CfnKPK6uYOXVWUH9bQ2aSAtH0oDS4u3rG+kwNuwvh7/+gp
+         7CRWBYjw9MnkL+jGYq+zXC8m1QX7uGrblqT97YWB7Ujs9sTm49G2vRgOCaSEQMC/SmMk
+         gBYhrbojl7QGXRGD5f0G7jlcAOfiYW1YpqODmSOrZFt7ipZ1mdyeV0oUe7pU4ZXiB2xW
+         P4sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797490788; x=1798095588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n/IeKCQjNBsEqwHvUkqyIy9x0JesDSHxJ3SpmJmqIyw=;
+        b=Eq5+RIskhXKErUvRJpiDFoBpSrd91hDeQ2w9wYei9Xi9LFBaAQoZB+TuNpvfNoV2M7
+         TayAtFw5n3Nfoz8EIGMNsrII62PXmoJIiJIclYHcL4HamWeuASJmKtmvNyUTsJtCeGyB
+         s6Y6GhXcEYni4Mru6XsqlieHlnKp4HGc+jxX7XP950IfMznypa4amWSSvsne87HHP9Qz
+         sE0Z1hhE7NjJD18TCXxNTc2lVaAS4VLZdJchZ7xqFDaxdKOu+xS8/6tyGOFBEst53d6T
+         7t/8EOe0WWY4WP1sPpomcDRcBxN5DIvJ7mV13xDCQb7Z+aXm3P3wt7PtzgWhnHY01aEr
+         o+uw==
+X-Forwarded-Encrypted: i=1; AL+hErF+8zI6Grnk93e0dOk1LmeBKSvQekqHq0j3Q52UwPDGi1KU7yvym4rUcTcRJBkhV8FdiEXQhfRA3txn@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXU6LTiVNIx/Ha1uQswQQ4zBzERexhmwxTcAFgsIXMnsnR8uY9
+	VqmbtFktTeUh0ovQyNW7NdtsIzZrto1CzswlRHueLQihHdm9ywpI3rPK
+X-Gm-Gg: AZFdTZfce4GDoP0O0pgOV1BfZM2kQsLKGu6W0KcfW8GuwJhpI0OfRQK0CdoS1UDns/u
+	fkvNRd1IairpaH2WGfVVVSU9FvvfGDZmUL/KE4nAVywqfk/xkIg5yY+x5RbfKlxwPX4ndMXbdq0
+	37yhiitM20i8HK+m/kAkEpJeOk0M3JMlxbj9J76QwPz7NRyZ2CvI+TPRSeFgoRZpRmpbs1qQh+w
+	/PEhgxtPM7LpYMfIRt9kspdtsnJJ/H8azXb7/x3V8il/3WGlR56qUGdd8hApDdkJGqNomg8g6VL
+	pNIFHSy3OIOd6vXIFnGF+lYDWtlmlG4qlCOqQ2eYTfqwEDArbdhuGAhhrvliFTUKyERHPWxy5bl
+	a4O/Sa8SqZ+a8DWKgFKcXl7EhxXcJZp5VsosSS1yatEPOmvAhbPb8+2Oc6U4dexP7CSF+PMPbnX
+	AUSc0s/Pn+STDBryObLc2qKt0B2yaSOFnUHz3le/ysc1pA7/ML5PuwvBDFWy9lssUFdk8meb0n4
+	f7Kn73+iQwYFBF2GUP3C19BkMSV17JVQm1RYQuIhMNEfAUK74PKp4BVZtXHiV0BeZZOaTdi2T9o
+	3Vm54TYjSDfGDx1Vcjvy/wZTDe3UrJPElPyG+D8Qim5zNxke/9eDd49zsz2BAZT7MLcy9zWXaLz
+	k0rwWOjakdwGcmUNFs/MO/xfJGQv0S9tj3PrZe2EDCUQ93xz8CI911wScepCai6nnxY1dE+/LQg
+	==
+X-Received: by 2002:a05:620a:40c5:b0:94d:7587:2d63 with SMTP id af79cd13be357-94f120f337dmr144168685a.37.1797490787720;
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm308135185a.39.2026.12.16.22.59.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 22:59:47 -0800 (PST)
+Message-ID: <c1f5b0af-5bb6-4727-a868-8d01fbd03201@gmail.com>
+Date: Thu, 17 Dec 2026 01:59:46 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -49,44 +94,40 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
+ controller
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@kernel.org>
+Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
+ <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/2] dt-bindings: embedded-controller: Add HP
- OmniBook 5 16 EC
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Rahul Pon <theflyingrahul@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216215233.1962-2-theflyingrahul@gmail.com>
-References: <20261216215233.1962-1-theflyingrahul@gmail.com>
- <20261216215233.1962-2-theflyingrahul@gmail.com>
-Date: Thu, 17 Dec 2026 07:56:49 +0100
-Message-Id: <179749060962.16237.11869016435096360229.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-17 03:22 +0530, Rahul Pon wrote:
-> The HP OmniBook 5 16 (Snapdragon X2) has an embedded controller on I2C
-> at address 0x76. It runs the fan and the keyboard backlight, reports the
-> fan speed and its thermistor temperatures, and signals hotkeys and
-> backlight changes on an interrupt line.
-> 
-> Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
-> ---
->  .../hp,omnibook-5-16-bf1xxx-ec.yaml           | 54 +++++++++++++++++++
->  1 file changed, 54 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+On 12/17/26 12:20 AM, Haipeng Lin via B4 Relay wrote:
+> From: Haipeng Lin <jimmie.lin@gmail.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+[...]
+> +  '#gpio-cells':
+> +    description:
+> +      Number of cells in GPIO specifier. Since the generic GPIO binding is used,
+> +      the amount of cells must be specified as 2. See the below mentioned gpio
+> +      binding representation for description of particular cells.
+> +    const: 2
 
-Best regards,
-Krzysztof
+[...]
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Sashiko alerted me to this stale reference. My apologies I missed it
+during cleanup, will remove this description: entirely in v2 as it
+is redundant.
+
+Haipeng
