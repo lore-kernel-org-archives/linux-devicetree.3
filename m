@@ -1,57 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530688;
-	b=MN94l1n6/TSN+6Xh6VUcZGVsEP7Acz035I1XKBTZMpsmGEfFGR2IP1KMERW3VwgM5xv0
-	 wkloed8RHsuH+/WuLeN+4ffulnqvv/RsscgNJ1fsJAGtDY/24c07d8+tz4iDQb8ftZRvc
-	 nILhZ55ZkGeeXVQztU7thTUW7Nsbovy/OftuGUBd1uDc4Mc1euwRE+BKV+AKqNQnl9PLZ
-	 eo/+ztjALRsjm4BDKfX7DMWEO+HbgQ6lh0kvh9Iy0ANSs6BKLv2C3VJU8v/dCU96NSX2j
-	 DX5r3suGhUfPvU9xxhlxrMLUIuzxaNG7h9QFp/78SloVYwpQDOb2bSPlPYqH7F9kafw==
+	t=1797530740;
+	b=GIjQaUnQ7zPn2+ziQWW5yOg1kOJy071kZ+yPdc43Q8GbV0Sh/Lyb1d6AOPE3FK8kMWCr
+	 Z1y3QBzRtjQEo8/uZrRTHUVuBqUKQsmxJSUcLckGwv7zg8PO4+fNAXCtRzXv4Amdcea6l
+	 lzEYbddbwf5h6lr4ztTMSO/jevqZxXXaJ0o9MOucHYQ5N3yPJnDm6A/2ahUf07Lzt77sW
+	 KrS1bQkmaxi1C6zsDu7rosLT2NwaB9URdMW36udzlP4s7y2velaKGoWsCktbNHvsaOhWh
+	 4MTo0G+kVInSmx6+uIwNc/+/GJa1kXXuoDTZyCYqf2++GpYmNGWpa041lZXLuKsQGkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530688;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FsJeYeRnsziCxYWeMTQNQo5KFMdYGRZjA/r8pSOPzEs=;
-	b=5mt3MC5z6K+dk9nONJFpVkQNLpl7ByJ//dsUBcSbS72CbQOyOqaxnYHRYg5V9fcL0Fc8
-	 eEF39vcu6CZXQ8UK/p5cRTf8iT3bv4h2hUS+5lwDMJyEn2ZT+mEzPceuhxIw2dYj/OHGp
-	 4PHv38zKNqkS7v9yS+NqZlmyqIYKEYTyJsGvUmVWLX0e9OoyEj8vQcRDLAj874hqW/L2e
-	 z3zY3xuZYbKKUA9RH7o4KF1VeGtBB7NCA7sIN05hEYsxA+4NxCI6kYD5yR21RG1fYv2oB
-	 X9mg8Vj8J46qOG1acRUDz6DXj0VHllmetAgVrOaTYqG4cm/DNrNOlYqY6qa1x30oMlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530740;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9Z7Zis2Ts4CH//1OAx2wdcGSplw13uLstzOtii0fdgM=;
+	b=YVHiPhaCZhqNbZKbr27yCWG7sbea1f3PYfPeErX2NEv/KJObJXGenrimRLQ/w9oHEEZU
+	 7pjv2zHUleKt9lX/MuML7UPL6n0EB5/nLpH56GPbK/q0E7tch3TivYM6SeTWpAXRKWgWs
+	 m8Aq9gUqAyolAMfvL+5GFSmU8AwoR+V01WSz38witu9nrhtyv92+E8R5LzlfHmZDfd3sf
+	 fJeRevCKIkMPmtDWqseJ+qoRVVW1TJ9B2J2RmzHMv5QhGjRWlI+BDbhXZjO8MVFKARMeQ
+	 TcJIuZzs8+Y/w74BJfcbKHunR7QXuxUhy0txmozrzSoT+6hQR7ocfL6L1lt7rnC8Nig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFo26wqI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GroWVSwI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C621606A68E;
-	Thu, 17 Dec 2026 18:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3177B606A32F;
+	Thu, 17 Dec 2026 18:05:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFo26wqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2231F000E7;
-	Thu, 17 Dec 2026 18:04:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GroWVSwI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840071F000D9;
+	Thu, 17 Dec 2026 18:05:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530688;
-	bh=FsJeYeRnsziCxYWeMTQNQo5KFMdYGRZjA/r8pSOPzEs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LFo26wqIMstbKszJ60F5EXINswOmf9462cFCrekP4/0L10TYSlvgB3BnI/TPn7hLO
-	 cO0L941Tv/Izf4++GOI1kFKy8xbH0++Nw0w+9OUqO2tqNNCxkhCb0OVmt1QECOLe+5
-	 d5YoI1DSaRRe5CUX1IwPWgsazTYy0/rcQsDBxUFOeXvb4SUiUSInuQlPJnmKchAnqF
-	 hFRpQtqOsEHhRbTziB+AOPWL1AAPTqeDq3ADhic5JrtDwchDVvU2JW2kX+AF3ppTGZ
-	 dlHNYdubAqPyB4Tj8uP1jFm851Z23aE1hAMxG+za4ueticJdeE2xYcoxmLkXjEieMI
-	 JsRIXrNO1czYA==
-Message-ID: <sashiko-outbox-275862@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v5 7/8] net: xilinx: tsn: add the endpoint TX
- data path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Srinivas Neeli" <srinivas.neeli@amd.com>
-Cc: devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-patches_v2_external-v5-7-94be9c41fec7@amd.com>
-References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
- <20261216-patches_v2_external-v5-7-94be9c41fec7@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797530739;
+	bh=9Z7Zis2Ts4CH//1OAx2wdcGSplw13uLstzOtii0fdgM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GroWVSwIPgaU8r58E3WQoj4VohnAEiTNQy18CnXbBCsCcGDPntBHRY2b8p5wozMsJ
+	 LzeEPVNwPyYzvY5BX86/aHaC6I8jJ1pMAF17xnF7EqKRBXtE8182ce1qUnPI6G/R3S
+	 nRm79RMxwf/VjICn5SQ4q6pGQ+S4QdCPZCza6cm0KA1nSv0w5mMnEXA9BTRUr8Cm6C
+	 U1qvB6hfCd/nnpGo3C9Itqst9adPKGY2++bKinukhftYKVhqySkMtFFW0uCVAgK5X+
+	 jJED3d9L7fSe1O1sN1lNtrjUzK1SZMwViYvfn858+QOMoCQ5v4UI+gmXpwoKnsHSuD
+	 RGwGvjB+Tdo7Q==
+Date: Thu, 17 Dec 2026 12:05:33 -0600
+From: Rob Herring <robh@kernel.org>
+To: Karunika Choo <karunika.choo@arm.com>
+Cc: dri-devel@lists.freedesktop.org, nd@arm.com,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
+	Akash Goel <akash.goel@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 01/17] dt-bindings: gpu: panthor: Add v15
+ virtualization driver schemas
+Message-ID: <20261217180533.GA343408-robh@kernel.org>
+References: <20261209161518.3540772-1-karunika.choo@arm.com>
+ <20261209161518.3540772-2-karunika.choo@arm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,244 +69,624 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:04:47 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209161518.3540772-2-karunika.choo@arm.com>
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] net: xilinx: tsn: zero-len skb triggers dma_map_sg() warn in
-  ep_start_xmit()
-- [Medium] net: xilinx: tsn: excessive IRQ-off tx_lock use on TX hot
-  path
-- [Medium] net: xilinx: tsn: ep_start_xmit() ignores 512-segment MCDMA
-  pool limit
-- [Medium] net: xilinx: tsn: missing TX DMA error recovery and
-  ndo_tx_timeout
-- [Medium] net: xilinx: tsn: ep_stop() fails to drain ep_start_xmit()
-  after TX terminate
-- [Low] net: xilinx: tsn: spurious TX timestamp on submit failure in
-  ep_start_xmit()
---
-
-commit a73ad1590eeac696c820c9ac640c15a94f1d3aae
-Author: Srinivas Neeli <srinivas.neeli@amd.com>
-
-net: xilinx: tsn: add the endpoint TX data path
-
-This commit implements the endpoint transmit path, mapping outgoing frames
-to scatterlists, submitting them to per-queue MCDMA TX channels, and
-handling TX completions and queue stop/wake flow control.
-
-> diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/ne=
-t/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> index 7993bd597b91b..65d52fce1ff21 100644
-> --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-
-[ ... ]
-
-> @@ -311,8 +317,155 @@ static void ep_dma_rx_cb(void *data, const struct d=
-maengine_result *result)
->  	ep_rx_refill(xchan, true);
->  }
-> =20
-> +static void ep_dma_tx_cb(void *data, const struct dmaengine_result *resu=
-lt)
-> +{
-
-[ ... ]
-
-> +	scoped_guard(spinlock_irqsave, &xchan->tx_lock) {
-> +		skbuf_dma =3D ep_get_desc(xchan,
-> +					xchan->ring_tail & (xchan->ring_size - 1));
-> +		if (!skbuf_dma || !skbuf_dma->skb)
-> +			return;
+On Wed, Dec 09, 2026 at 04:14:53PM +0000, Karunika Choo wrote:
+> Mali 5th-Gen AM GPUs expose privileged register blocks outside the job
+> submission window. Add a system binding for AM_SYSTEM and for AM_ASSIGN
+> (on partition-capable GPUs). Add an arbitration binding that identifies
+> the PARTITION_CONTROL and RESOURCE_GROUP register ranges and interrupts
+> by hardware index.
+> 
+> Add a separate binding to describe GPU resource assignments.
+> 
+> - Static assignment of partition controls, slices, and access windows to
+>   resource groups, as well as the AXI bus for each resource group.
+> - Initial assignment of access windows and slices to partitions.
+> 
+> The system node references resource group configurations through
+> arm,resource-assignments, and the arbitration node references partition
+> configurations through arm,partition-assignments. Each entry pairs a
+> phandle with the global resource-group or partition-control ID.
+> 
+> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+> ---
+> v3:
+> - Squash the AM_SYSTEM and arbitration binding patches.
+> - Require the Zena CSS compatible followed by the generic Mali
+>   compatible on system and arbitration nodes.
+> - Move resource-group and partition configurations into a separate
+>   arm,mali-gen5-am-assignments binding. Each arm,resource-assignments
+>   or arm,partition-assignments entry pairs a configuration phandle with
+>   a global resource-group or partition-control ID, respectively.
+> - Document that a partition's slices and access windows must belong to
+>   its resource group. Each nonzero partition slice mask must be
+>   contiguous. A zero or omitted slice mask leaves that partition
+>   inactive at boot.
+> - Document that the AM_SYSTEM and GPU nodes must describe the same DMA
+>   coherency, either explicitly or through their DMA parents.
+> - Require matching reg and reg-names counts on the system node. Clarify
+>   that arbitration reg-names and interrupt-names must contain the same
+>   names, but may list them in different orders.
+> - Limit #address-cells and #size-cells on system and arbitration nodes
+>   to one or two. Correct the GIC interrupt specifiers in the examples.
+> - Add a partitioned GPU example showing the system, arbitration and GPU
+>   nodes together.
+> 
+> v2:
+> - Add an optional AM_ASSIGN register range and require it when the
+>   assignments node is present.
+> - Describe resource-group assignments for AXI buses, partition controls,
+>   slices and access windows. Add a four-resource-group example.
+> - Allow gpu-arbitration children under the system node and describe
+>   #address-cells, #size-cells and ranges.
+> - Drop the panthor-system node-name restriction and remove gpu-supply
+>   from the system schema and example.
+> - Use named register and interrupt arrays for arbitration resources,
+>   with pc0 through pc3 and rg0 through rg3 on partition-capable GPUs.
+> - Add partition child nodes for initial access-window and slice masks.
+>   Add a partition-capable arbitration example.
+> - Reference arm,mali-gen5-am.yaml for GPU child nodes and move the
+>   MAINTAINERS update to the GPU binding patch.
+> 
+>  .../gpu/arm,mali-gen5-am-arbitration.yaml     | 167 +++++++++++++
+>  .../gpu/arm,mali-gen5-am-assignments.yaml     | 152 ++++++++++++
+>  .../bindings/gpu/arm,mali-gen5-am-system.yaml | 229 ++++++++++++++++++
+>  3 files changed, 548 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
+>  create mode 100644 Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
+> new file mode 100644
+> index 0000000000000..c827197fe0d2f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-arbitration.yaml
+> @@ -0,0 +1,167 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +# Copyright 2026 ARM Limited. All rights reserved.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-arbitration.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +		skb =3D skbuf_dma->skb;
-> +		sgl =3D skbuf_dma->sgl;
-> +		sg_len =3D skbuf_dma->sg_len;
+> +title: ARM Mali 5th-Gen GPU Arbitration Device
 > +
-> +		dma_unmap_sg(xchan->dma_dev, sgl, sg_len, DMA_TO_DEVICE);
+> +maintainers:
+> +  - Liviu Dudau <liviu.dudau@arm.com>
+> +  - Boris Brezillon <boris.brezillon@collabora.com>
 > +
-> +		skbuf_dma->skb =3D NULL;
-> +		WRITE_ONCE(xchan->ring_tail, xchan->ring_tail + 1);
-> +	}
-
-[Severity: Medium]
-Does xchan->tx_lock need to be held with IRQs disabled across
-dma_unmap_sg() here and twice per packet in ep_start_xmit()?
-
-The descriptor at ring_tail cannot be reused until ring_tail advances, so
-dma_unmap_sg() does not need tx_lock; holding spinlock_irqsave across
-cache maintenance or IOMMU teardown adds IRQ-off latency and blocks
-ep_start_xmit() on every completion.
-
-In ep_start_xmit(), the network stack already serializes per-queue TX via
-txq->_xmit_lock (without NETIF_F_LLTX), so the first tx_lock section
-around CIRC_SPACE() and netif_txq_try_stop() is redundant.  The second
-wraps dmaengine_submit(), which in xilinx_dma_tx_submit() nests chan->lock
-and can run xilinx_dma_chan_reset() (polling atomically for up to 1 second
-when chan->err is set) with IRQs disabled.
-
-Updating ring_head and netdev_tx_sent_queue() before dmaengine_submit(),
-similar to xilinx_axienet_main.c, avoids tx_lock on the TX hot path.
-
-[ ... ]
-
-> +	if (unlikely(result->result !=3D DMA_TRANS_NOERROR)) {
-> +		DEV_STATS_INC(ndev, tx_errors);
-> +		dev_kfree_skb_any(skb);
-> +	} else {
-> +		DEV_STATS_INC(ndev, tx_packets);
-> +		DEV_STATS_ADD(ndev, tx_bytes, len);
-> +		dev_consume_skb_any(skb);
-> +	}
-
-[Severity: Medium]
-Can an AXI MCDMA TX error permanently wedge a queue or desynchronize
-xchan->ring_tail?
-
-When xilinx_mcdma_irq_handler() sets chan->err,
-xilinx_mcdma_start_transfer() stops starting transfers and
-xilinx_dma_complete_descriptor() breaks at the first incomplete BD, so
-ep_dma_tx_cb() never runs to advance ring_tail or wake a stopped queue.
-Without an ndo_tx_timeout callback in ep_netdev_ops to terminate the
-channel, drain skb_ring, and reset the subqueue, a stopped TX queue stays
-wedged until the interface is brought down and back up.
-
-Even if a later ep_start_xmit() triggers xilinx_dma_chan_reset(),
-abandoned descriptors that never invoke ep_dma_tx_cb() break the 1:1 FIFO
-assumption here, causing later completions to unmap and free the wrong skb
-and skew BQL accounting.
-
-[ ... ]
-
->  static netdev_tx_t ep_start_xmit(struct sk_buff *skb, struct net_device =
-*ndev)
->  {
-
-[ ... ]
-
-> +	sg_init_table(skbuf_dma->sgl, sg_len);
-> +	ret =3D skb_to_sgvec(skb, skbuf_dma->sgl, 0, skb->len);
-> +	if (ret < 0)
-> +		goto err_drop_skb;
-> +	sg_len =3D ret;
+> +description:
+> +  The arbitration device manages GPU partition-control and resource-group
+> +  blocks. Register and interrupt names pcN and rgN identify their hardware
+> +  indices. reg-names and interrupt-names must contain the same set of names
+> +  but the order may differ.
 > +
-> +	nents =3D dma_map_sg(xchan->dma_dev, skbuf_dma->sgl, sg_len, DMA_TO_DEV=
-ICE);
-> +	if (!nents)
-> +		goto err_drop_skb;
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - arm,zena-css-mali-arbitration
+> +      - const: arm,mali-gen5-am-arbitration
+> +
+> +  reg:
+> +    minItems: 2
+> +    maxItems: 8
+> +
+> +  reg-names:
+> +    minItems: 2
+> +    maxItems: 8
+> +    items:
+> +      enum: [pc0, pc1, pc2, pc3, rg0, rg1, rg2, rg3]
+> +    allOf:
+> +      - contains:
+> +          enum: [pc0, pc1, pc2, pc3]
+> +      - contains:
+> +          enum: [rg0, rg1, rg2, rg3]
+> +
+> +  interrupts:
+> +    minItems: 2
+> +    maxItems: 8
+> +
+> +  interrupt-names:
+> +    minItems: 2
+> +    maxItems: 8
+> +    items:
+> +      enum: [pc0, pc1, pc2, pc3, rg0, rg1, rg2, rg3]
+> +    allOf:
+> +      - contains:
+> +          enum: [pc0, pc1, pc2, pc3]
+> +      - contains:
+> +          enum: [rg0, rg1, rg2, rg3]
+> +
+> +  arm,partition-assignments:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    minItems: 1
+> +    maxItems: 4
+> +    description:
+> +      Initial partition assignments. Partition-control IDs must be unique.
+> +    items:
+> +      items:
+> +        - description:
+> +            Phandle to an initial partition assignment configuration child of a
+> +            "arm,mali-gen5-am-assignments" compatible node.
+> +        - description: Global partition-control ID.
+> +          minimum: 0
+> +          maximum: 3
+> +
+> +  "#address-cells":
+> +    enum: [1, 2]
+> +
+> +  "#size-cells":
+> +    enum: [1, 2]
+> +
+> +  ranges: true
+> +
+> +patternProperties:
+> +  "^gpu@[0-9a-f]+$":
+> +    $ref: arm,mali-gen5-am.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - interrupt-names
+> +
+> +allOf:
+> +  - if:
+> +      not:
+> +        patternProperties:
+> +          "^gpu@[0-9a-f]+$": false
+> +    then:
+> +      required:
+> +        - "#address-cells"
+> +        - "#size-cells"
+> +        - ranges
+> +
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    gpu-arbitration@50000 {
+> +        #address-cells = <1>;
+> +        #size-cells = <1>;
+> +
+> +        compatible = "arm,zena-css-mali-arbitration",
+> +                     "arm,mali-gen5-am-arbitration";
+> +        reg = <0x50000 0x10000>,
+> +              <0xc0000 0x10000>;
+> +        reg-names = "pc0", "rg0";
+> +        interrupts = <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "pc0", "rg0";
+> +        arm,partition-assignments = <&pc0 0>;
+> +        ranges;
+> +
+> +        gpu@100000 {
+> +            compatible = "arm,zena-css-mali", "arm,mali-gen5-am";
+> +            reg = <0x100000 0x480000>;
+> +            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
+> +                         <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
+> +                         <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
+> +            interrupt-names = "job", "mmu", "gpu";
+> +            clocks = <&gpu_clk>;
+> +        };
+> +    };
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    gpu-arbitration@40000 {
+> +        compatible = "arm,zena-css-mali-arbitration",
+> +                     "arm,mali-gen5-am-arbitration";
+> +        reg = <0x40000 0x10000>,
+> +              <0x50000 0x10000>,
+> +              <0xc0000 0x10000>;
+> +        reg-names = "pc0", "pc1", "rg0";
+> +        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "pc0", "pc1", "rg0";
+> +        arm,partition-assignments = <&pc0 0>, <&pc1 1>;
+> +    };
+> +
+> +    gpu-arbitration@60000 {
+> +        compatible = "arm,zena-css-mali-arbitration",
+> +                     "arm,mali-gen5-am-arbitration";
+> +        reg = <0x60000 0x10000>,
+> +              <0x70000 0x10000>,
+> +              <0xd0000 0x10000>;
+> +        reg-names = "pc2", "pc3", "rg1";
+> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH>,
+> +                     <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
+> +        interrupt-names = "pc2", "pc3", "rg1";
+> +        arm,partition-assignments = <&pc2 2>, <&pc3 3>;
 
-[Severity: Medium]
-Can a zero-length skb trigger a WARN_ON_ONCE() in __dma_map_sg_attrs()?
+Do reg-names, interrupt-names, and arm,partition-assignments always 
+match (i.e. same pcN)? If so, that's a lot of redundant information.
 
-A TC egress BPF program calling bpf_skb_change_tail(skb, 0, 0) on a raw
-AF_PACKET frame can deliver an skb with skb->len =3D=3D 0 to ep_start_xmit(=
-).
-skb_to_sgvec() returns 0, which passes the ret < 0 check and calls
-dma_map_sg() with sg_len =3D=3D 0, hitting WARN_ON_ONCE() in
-__dma_map_sg_attrs().  Checking ret <=3D 0 avoids mapping an empty
-scatterlist.
+> +    };
+
+These examples are incomplete on their own, so please drop. Just one (or 
+more) complete example (so the system one).
 
 > +
-> +	dma_tx_desc =3D dmaengine_prep_slave_sg(xchan->chan, skbuf_dma->sgl,
-> +					      nents, DMA_MEM_TO_DEV,
-> +					      DMA_PREP_INTERRUPT);
-> +	if (!dma_tx_desc)
-> +		goto err_unmap_sg;
-
-[Severity: Medium]
-Can multi-fragment scatter-gather traffic exhaust the MCDMA hardware
-descriptor pool and silently drop frames here?
-
-ep_start_xmit() only stops the TX queue based on the 64-slot software
-ring, allowing up to 62 frames in flight regardless of fragment count.
-Each AXI MCDMA channel only allocates 512 hardware BD segments
-(XILINX_DMA_NUM_DESCS), so 29 in-flight frames with 18 scatterlist entries
-exhaust the pool before the software ring fills.
-
-When xilinx_mcdma_prep_slave_sg() runs out of segments,
-dmaengine_prep_slave_sg() returns NULL and ep_start_xmit() drops the frame
-with NETDEV_TX_OK instead of stopping the queue to apply backpressure.
-Tracking in-flight scatterlist segments against the channel's BD pool
-would stop the queue before dmaengine_prep_slave_sg() fails.
-
-[ ... ]
-
-> +	skb_tx_timestamp(skb);
+> +...
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
+> new file mode 100644
+> index 0000000000000..6eafdc98b4185
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-assignments.yaml
+> @@ -0,0 +1,152 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +# Copyright 2026 ARM Limited. All rights reserved.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-assignments.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
 > +
-> +	spin_lock_irqsave(&xchan->tx_lock, flags);
-> +	cookie =3D dmaengine_submit(dma_tx_desc);
-> +	if (dma_submit_error(cookie)) {
-> +		spin_unlock_irqrestore(&xchan->tx_lock, flags);
-> +		skbuf_dma->skb =3D NULL;
-> +		goto err_unmap_sg;
-> +	}
-
-[Severity: Low]
-Can this deliver a spurious software TX timestamp when dmaengine_submit()
-fails?
-
-skb_tx_timestamp() immediately queues the timestamp onto the socket error
-queue, so if dmaengine_submit() returns an error and the frame is dropped
-at err_unmap_sg, userspace still receives a TX timestamp for a packet that
-was never submitted.  Calling skb_tx_timestamp() after dma_submit_error()
-succeeds, while still holding xchan->tx_lock, avoids both the false
-timestamp and a concurrent free from ep_dma_tx_cb().
-
-[ ... ]
-
-> @@ -343,10 +496,17 @@ static int ep_open(struct net_device *ndev)
->  static int ep_stop(struct net_device *ndev)
->  {
->  	struct xlnx_tsn_ep *ep =3D netdev_priv(ndev);
-> +	unsigned int i;
-> =20
-> -	netif_tx_disable(ndev);
->  	WRITE_ONCE(ep->closing, true);
-> +	netif_tx_disable(ndev);
-> +	for (i =3D 0; i < ep->num_tx_queues; i++)
-> +		dmaengine_terminate_sync(ep->tx_chans[i]->chan);
+> +title: ARM Mali 5th-Gen GPU HW Resource Assignments
 > +
-> +	netif_tx_stop_all_queues(ndev);
->  	ep_exit_dmaengine(ep);
+> +maintainers:
+> +  - Liviu Dudau <liviu.dudau@arm.com>
+> +  - Boris Brezillon <boris.brezillon@collabora.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: arm,mali-gen5-am-assignments
+> +
+> +patternProperties:
+> +  "^resource-group-[0-9]+$":
+> +    type: object
+> +
+> +    description:
+> +      Resource-group assignment configuration. The target resource-group ID
+> +      is supplied by the referencing arm,resource-assignments property.
+> +
+> +    properties:
+> +      arm,axi-bus:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 1
+> +        default: 0
+> +        description:
+> +          Static resource-group to AXI bus assignment. Valid field values are 0
+> +          for AXI_A and 1 for AXI_B.
+> +
+> +      arm,partition-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0xf
+> +        default: 0
+> +        description:
+> +          Static partition-control to resource-group assignment. Bit N selects
+> +          partition control ID N. Mask must be disjoint across resource groups.
+> +          Unassigned partitions will be assigned to resource group 0 by default.
+> +
+> +      arm,slice-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0xff
+> +        default: 0
+> +        description:
+> +          Static slice to resource-group assignment. Bit N selects slice ID N.
+> +          Mask must be disjoint across resource groups. Unassigned slices will
+> +          be assigned to resource group 0 by default.
+> +
+> +      arm,access-window-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0xffff
+> +        default: 0
+> +        description:
+> +          Static access-window to resource-group assignment.  Bit N selects
+> +          access window ID N. Masks must be disjoint across resource groups.
+> +          Unassigned access-windows will be assigned to resource group 0 by
+> +          default.
+> +
+> +    additionalProperties: false
+> +
+> +  "^partition-[0-9]+$":
+> +    type: object
+> +
+> +    description:
+> +      Partition assignment configuration. The target partition ID is supplied by
+> +      the referencing arm,partition-assignments property. Access windows and
+> +      slices assigned to a partition must belong to the same resource group as
+> +      that partition.
+> +
+> +    properties:
+> +      arm,access-window-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0xffff
+> +        default: 0
+> +        description:
+> +          Initial access window assignment mask. Bit N selects global
+> +          access window ID N. Masks must be disjoint across partitions.
+> +          If omitted on partitioning-capable GPUs, no access windows are
+> +          assigned by default. Non-partitioning GPUs will have all AWs
+> +          assigned to pc0 if value is 0 or not defined.
+> +
+> +      arm,slice-mask:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0xff
+> +        default: 0
+> +        description:
+> +          Initial slice assignment mask. Bit N selects global slice ID N.
+> +          The set bits in each nonzero mask must be contiguous. Masks for
+> +          different partitions must be disjoint. A zero or omitted mask leaves
+> +          this partition inactive at boot. Only partition-capable GPUs support
+> +          this property.
+> +
+> +    additionalProperties: false
+> +
+> +required:
+> +  - compatible
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    gpu-assignments {
+> +        compatible = "arm,mali-gen5-am-assignments";
+> +
+> +        partition-0 {
+> +            arm,access-window-mask = <0xf>;
+> +        };
+> +    };
+> +  - |
+> +    gpu-assignments {
+> +        compatible = "arm,mali-gen5-am-assignments";
+> +
+> +        resource-group-0 {
+> +            arm,axi-bus = <0>;
+> +            arm,partition-mask = <0x3>;
+> +            arm,slice-mask = <0x3>;
+> +            arm,access-window-mask = <0xff>;
 
-[Severity: Medium]
-Can netif_tx_stop_all_queues() leave an in-flight ep_start_xmit() running
-across ep_exit_dmaengine()?
+Looks to me like this is just the OR of partition-0 and partition-1 
+arm,access-window-mask, so it is redundant. Same for arm,slice-mask.
 
-CPU0 (tx cb)           CPU1 (ep_stop/open)       CPU2 (xmit)
-__netif_txq_completed_wake()
-  ep->closing =3D=3D false
-                       ep->closing =3D true
-                       netif_tx_disable()
-                       dmaengine_terminate_sync()
-  netif_tx_wake_queue()
-                                                 HARD_TX_LOCK()
-                                                 ep_start_xmit()
-                       netif_tx_stop_all_queues()
-                       ep_exit_dmaengine()
-                         ep->tx_chans =3D NULL
-                       ...
-                       ep_open()
-                         ep->closing =3D false
-                                                 READ_ONCE(ep->closing)
-                                                 ep->tx_chans[queue]
-                                                   <-- NULL deref
+> +        };
+> +
+> +        resource-group-1 {
+> +            arm,axi-bus = <0>;
+> +            arm,partition-mask = <0xc>;
+> +            arm,slice-mask = <0xc>;
+> +            arm,access-window-mask = <0xff00>;
+> +        };
+> +
+> +        partition-0 {
+> +            arm,access-window-mask = <0xf>;
+> +            arm,slice-mask = <0x1>;
+> +        };
+> +
+> +        partition-1 {
+> +            arm,access-window-mask = <0xf0>;
+> +            arm,slice-mask = <0x2>;
+> +        };
+> +
+> +        partition-2 {
+> +            arm,access-window-mask = <0xf00>;
+> +            arm,slice-mask = <0x4>;
+> +        };
+> +
+> +        partition-3 {
+> +            arm,access-window-mask = <0xf000>;
+> +            arm,slice-mask = <0x8>;
+> +        };
+> +    };
+> +
+> +...
+> diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
+> new file mode 100644
+> index 0000000000000..69e4e71aa2062
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/gpu/arm,mali-gen5-am-system.yaml
+> @@ -0,0 +1,229 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +# Copyright 2026 ARM Limited. All rights reserved.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/gpu/arm,mali-gen5-am-system.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: ARM Mali 5th-Gen GPU System Device
+> +
+> +maintainers:
+> +  - Liviu Dudau <liviu.dudau@arm.com>
+> +  - Boris Brezillon <boris.brezillon@collabora.com>
+> +
+> +description:
+> +  The AM_SYSTEM and GPU nodes must describe the same DMA coherency. On coherent
+> +  systems, specify dma-coherent on both nodes unless they already inherit
+> +  coherency from their DMA parents.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - arm,zena-css-mali-system
+> +      - const: arm,mali-gen5-am-system
+> +
+> +  reg:
+> +    minItems: 1
+> +    maxItems: 2
+> +    description:
+> +      The "system" register region contains GPU system control registers.
+> +      Partition-capable GPUs additionally require the "assign" register
+> +      region for hardware resource assignment.
 
-A completion that read ep->closing as false before ep_stop() can wake a
-stopped queue after the initial netif_tx_disable(), letting a
-qdisc-bypassing sender such as generic_xdp_tx() enter ep_start_xmit()
-before netif_tx_stop_all_queues() sets DRV_XOFF.  Because
-netif_tx_stop_all_queues() does not acquire txq->_xmit_lock, ep_stop()
-frees ep->tx_chans without draining that sender, and a subsequent
-ep_open() clears ep->closing before ep_init_dmaengine() allocates
-ep->tx_chans.
+The partition capable GPU binding is quite different. I think it should 
+be a different schema and compatible.
 
-Calling netif_tx_disable(ndev) instead of netif_tx_stop_all_queues(ndev)
-after dmaengine_terminate_sync() acquires each txq->_xmit_lock and drains
-any ep_start_xmit() that entered on a re-woken queue.
+> +
+> +  reg-names:
+> +    minItems: 1
+> +    items:
+> +      - const: system
+> +      - const: assign
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+> +
+> +  dma-coherent: true
+> +
+> +  "#address-cells":
+> +    enum: [1, 2]
+> +
+> +  "#size-cells":
+> +    enum: [1, 2]
+> +
+> +  ranges: true
+> +
+> +  arm,resource-assignments:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    minItems: 1
+> +    maxItems: 4
+> +    description:
+> +      Resource-group assignments. Resource-group IDs must be unique.
+> +    items:
+> +      items:
+> +        - description:
+> +            Phandle to a resource-group configuration node whose parent is
+> +            compatible with "arm,mali-gen5-am-assignments".
+> +        - description: Global resource-group ID.
+> +          minimum: 0
+> +          maximum: 3
+> +
+> +patternProperties:
+> +  "^gpu-arbitration@[a-f0-9]+$":
+> +    $ref: arm,mali-gen5-am-arbitration.yaml#
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - reg-names
+> +  - interrupts
+> +  - clocks
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        reg-names:
+> +          minItems: 2
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +    else:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +  - if:
+> +      required:
+> +        - arm,resource-assignments
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +  - if:
+> +      not:
+> +        patternProperties:
+> +          "^gpu-arbitration@[a-f0-9]+$": false
+> +    then:
+> +      required:
+> +        - "#address-cells"
+> +        - "#size-cells"
+> +        - ranges
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    gpu-system@68000000 {
+> +        compatible = "arm,zena-css-mali-system", "arm,mali-gen5-am-system";
+> +        reg = <0x68000000 0x10000>;
+> +        reg-names = "system";
+> +        interrupts = <GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH>;
+> +        clocks = <&mali_gpu_clk>;
+> +        dma-coherent;
+> +    };
+> +
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    / {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        interrupt-parent = <&gic>;
+> +
+> +        gic: interrupt-controller {
+> +            interrupt-controller;
+> +            #interrupt-cells = <3>;
+> +        };
+> +
+> +        gpu-system@650800000 {
+> +            #address-cells = <2>;
+> +            #size-cells = <2>;
+> +
+> +            compatible = "arm,zena-css-mali-system", "arm,mali-gen5-am-system";
+> +            reg = <0x6 0x50800000 0x0 0x10000>,
+> +                  <0x6 0x50810000 0x0 0x10000>;
+> +            reg-names = "system", "assign";
+> +            interrupts = <GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH>;
+> +            clocks = <&gpu_clk>;
+> +            arm,resource-assignments = <&rg0 0>, <&rg1 1>;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-patches_v2=
-_external-v5-0-94be9c41fec7@amd.com?part=3D7
+Why can't these phandles just be child nodes here?
+
+> +            ranges = <0x0 0x0 0x6 0x50800000 0x0 0x4900000>;
+> +
+> +            gpu-arbitration@40000 {
+> +                #address-cells = <2>;
+> +                #size-cells = <2>;
+> +
+> +                compatible = "arm,zena-css-mali-arbitration",
+> +                             "arm,mali-gen5-am-arbitration";
+> +                reg = <0x0 0x40000 0x0 0x10000>,
+> +                      <0x0 0x50000 0x0 0x10000>,
+> +                      <0x0 0x60000 0x0 0x10000>,
+> +                      <0x0 0x70000 0x0 0x10000>,
+> +                      <0x0 0xc0000 0x0 0x10000>,
+> +                      <0x0 0xd0000 0x0 0x10000>;
+> +                reg-names = "pc0", "pc1", "pc2", "pc3",
+> +                            "rg0", "rg1";
+> +                interrupts = <GIC_SPI 558 IRQ_TYPE_LEVEL_HIGH>,
+> +                             <GIC_SPI 557 IRQ_TYPE_LEVEL_HIGH>,
+> +                             <GIC_SPI 556 IRQ_TYPE_LEVEL_HIGH>,
+> +                             <GIC_SPI 555 IRQ_TYPE_LEVEL_HIGH>,
+> +                             <GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH>,
+> +                             <GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH>;
+> +                interrupt-names = "pc0", "pc1", "pc2", "pc3",
+> +                                  "rg0", "rg1";
+> +                arm,partition-assignments = <&pc0 0>,
+> +                                            <&pc1 1>,
+> +                                            <&pc2 2>,
+> +                                            <&pc3 3>;
+
+Why can't these phandles just be child nodes here? Or put the properties 
+directly here.
+
+Overall, this binding looks overly complicated. It looks like if you 
+want different partitioning, then you have completely re-arrange the DT 
+nodes. But different partitioning isn't different h/w. It would be much 
+better if the partitioning could be changed with minimal DT changes. If 
+partitions are assigned into VMs, then the partitioning should perhaps 
+not even be in DT as it would be an OS/hypervisor decision.
+
+Rob
