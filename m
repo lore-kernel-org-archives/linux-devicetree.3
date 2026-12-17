@@ -1,64 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523048;
-	b=Zvp2GXSi4wjhy0Jb0Urws+JLxfZf3J/wNqXcRIGtWyuW8KB/H9tYO7ysijhF/0lk0MED
-	 buoMsM8ERc/K24oYz9X3WqjTa3RfYLC5yEtzVqbDnl37Y+UvDMrZILjMyNLSIUXjhcSk/
-	 tPYB2hGEAs/4d755A2olociySJWBfQPcDEsPyVBq667NBqptnMnpkbhvMUInbguIqgtXG
-	 /97WBX9mLkmYCWiBcmfcrAIpFFCJ7gejNOVP97RhmzhrPlfmdSH+qweEbdnoe07zdNsOJ
-	 oNcWep/QXx3uIWXoEVVDjcIBY576diWH3mnmdmEzgaYz98qGRiGhY7YgQdYMMUREmcQ==
+	t=1797523515;
+	b=qq7+rsPTa0KvOW7/pClsoTLwrefLyQf+E8wLSjb8rF/V9UDniD4yyRw1F/u8dtz9Vyqn
+	 /TVS4wtbd060cPjGCic4RxTAomZkqj6ovpWF4oe7narZlYBeMzTtVBOtWvrtVmDnkE1yT
+	 KUlXDblzaEFitP9/GBWSBYC0o0SEgnBFA37WGfs9eogJS/c54r4dP1GuUVNOwGw9QvHnk
+	 fa2OGeFmh77BEZBdMopyd002nzNboDmd5XZiUvG3EZySjMLcnDZ1HrY4zcRF6+VckzvqZ
+	 57TSoAJRG0j4bDD0t99UHqYoQsMI2Z/NtHet8K7akkrZgnmM91Z+geDO3bn5BLHpw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523048;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ONsqEeeDCfbkRX4nKRl1ZRYcQmst3T4fx1mNeKA4ZZw=;
-	b=hoFiPWA2HCVNEp/j34wWPYYhp4rH1DiJ+p/EeHydzgLylk1l1/CqTLO8+d7rCe0OoKGb
-	 NSqWcNfuqX31AJDHalL2ksSRBjqTJbdBH7Z/ghsRmIDxSlex+Cyfe9X6sL5jGsQU5P/kd
-	 Jb/Z4sDcCUa7CNYtbQCeDt1sUs4taHJ/NJZUa6pRhhDsCuFaEUqqTAmV9/PfN5Qghp1MY
-	 EOMAqmge2GP20vzpA5OdoNPmvPOQSTv43gaA50p/tS5LcTv9qZhUpicrNCWWLh4hwyrx9
-	 AFuGQ7G5BWn48F6NjdKnSQJsxZFFsg6dv5St137Gn5+8A98ePXrIM0eWpnh3wjXpgFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523515;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=qCrpZOSQ4kPirI6/pJrn1/P77CyQd8Ezr3H031SxgJo=;
+	b=pF3EgCX28ym767U4yp6uv7l/u7lWxuN6BFXQR9o4Nm4xozkhCxftpaewMZ13AIn1Conf
+	 6ZSbrvooSTC1VK/hSNGMq2rfjSx5UasqE7V4mgWzbT17g9fQ0cj/hlOSkZlYxMR5pfUuW
+	 qxzAOk4BGG6dNPlQCdPIcba0voYnHl/fuDoDW9n3YUJXJS1mTNgXvfApALRG1lI8kJO0W
+	 0FoZXBQ7JhhszIlMkQEDKElm340P90mXMzMymDSD/OgKJDJZwRFVy9PIjsVYvdYTegttH
+	 qGtlBFMRkOKScqWIc8DWqoiF2qJckvhtLaw87kqxG5LHIumX2gRb13fPt71T8/bQnrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+39ca3z;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFUm58D8;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0D5606A32C;
-	Thu, 17 Dec 2026 15:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0D5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23202606B7E9;
+	Thu, 17 Dec 2026 16:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23202606B7E9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+39ca3z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ON
-	sqEeeDCfbkRX4nKRl1ZRYcQmst3T4fx1mNeKA4ZZw=; b=F+39ca3zyzRj5qCgzF
-	fwLZqojkBPMWhloVsdWK9KxRj1f5g6ZyizxSv8ibpO/7hU581djKM8B1Ow6POsk/
-	N8t6dMmKBgUeFp6P0gxbpF+jmP+26ZqPKPBqe7UPpS/k4IEmhUl5hKbeZfA6JrUh
-	vKlPGZ44qxRaQgxFkrYoNz0u8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3__5FBiRrNH2JPA--.435S2;
-	Thu, 17 Dec 2026 23:56:55 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Subject: [PATCH v4 1/2] dt-bindings: mmc: marvell,dove-sdhci: make clocks required
-Date: Thu, 17 Dec 2026 23:56:51 +0800
-Message-ID: <20261217155652.552816-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216-division-muck-85748442da43@spud>
-References: <20261216-division-muck-85748442da43@spud>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hFUm58D8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797523514; x=1829059514;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qCrpZOSQ4kPirI6/pJrn1/P77CyQd8Ezr3H031SxgJo=;
+  b=hFUm58D8Tsbk3qmOybe/bAZ3H3m+Z8lVcuVI5deh73Tf2+U38d+qC1H3
+   K5RHWOiEWo1tha0kl5JlfaWhx5rXnitqv0OUYTqEJgYH2vhqR3slE1N1G
+   9ZA5AYZAFz3XtqEquiBOi/6hccrtGF/9riFvFgw8zZsJxaGofjKVbjAeU
+   r3xv+oLnEEnI+QYN6g1ADEp0tjz85DGZafBZDnfHTWTH9LLCZFejZhdkU
+   5rub5LAcMRFYqeY8EJQZLKwYWxbBDxS+PhnvkQ+hf8eVvCP1PGWOYyWjH
+   zuMITTpngeOBq2sOmhIM0fHaWGIsncx1Z6HSokwjkcwMCMftICLw7opgl
+   g==;
+X-CSE-ConnectionGUID: llSYHE0fTWKqjYMRyYtTQg==
+X-CSE-MsgGUID: rQ/wD9rHSI+5LHZ+3zZfGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6561059"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6561059"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:05:13 -0800
+X-CSE-ConnectionGUID: z9CFlpFdT6u5R6h1pTIfig==
+X-CSE-MsgGUID: AcqX3wBFR7SwqbKTdbiKIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17968674"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.243])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:05:10 -0800
+Date: Thu, 17 Dec 2026 18:05:07 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Akhilesh Patil <akhilesh.patil@linux.dev>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
+	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v3 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
+ sensor
+Message-ID: <ayQIM-vAKuE6MoCT@ashevche-desk.local>
+References: <cover.1796958811.git.akhilesh.patil@linux.dev>
+ <64775cd3c3b72d532c7029a840ecfbc652a6c162.1796958812.git.akhilesh.patil@linux.dev>
+ <axwoSf5fnPYJHDlm@ashevche-desk.local>
+ <20261217034738.GB2022537@u5ce4748bae3b54.ant.amazon.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,51 +87,28 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3__5FBiRrNH2JPA--.435S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7urWDGw43CFyxJFy7Jr1xGrg_yoW8WryxpF
-	W7Cr4UGr1qqryruaykK3Wxua42gw1DW3W2gr4kJr1xJF45WF9YvF4Sk3sYgF98GFZ7uFZa
-	vry8WF1rta4qvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDcTdUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qd2xmskBkeVPgAA3-
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217034738.GB2022537@u5ce4748bae3b54.ant.amazon.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The Marvell Dove SDHCI controller requires its gated peripheral clock
-to be enabled in order to operate and cannot function without a clock
-input. Both controller nodes in arch/arm/boot/dts/marvell/dove.dtsi
-have provided the clocks property since commit 5b03df9ace68
-("ARM: dove: switch to DT clock providers"), and the binding example
-already includes clocks.
+On Thu, Dec 17, 2026 at 03:47:38AM +0000, Akhilesh Patil wrote:
+> On Fri, Dec 11, 2026 at 06:43:53PM +0200, Andy Shevchenko wrote:
+> > On Fri, Dec 11, 2026 at 04:13:19AM +0000, Akhilesh Patil wrote:
 
-Mark clocks as a required property in the schema.
+...
 
-Suggested-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v3 -> v4:
-- Explain the hardware requirement for the clock rather than justifying
-  the schema change solely from existing in-tree dtsi usage
-  (Conor Dooley).
+> > > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > 
+> > You may make this shorter by calling it simply acd10.
+> 
+> OK. Changed drv_state --> acd10 variable naming in this function.
 
-v3: https://lore.kernel.org/r/20261216084636.416904-1-zihengw03@163.com
-v2: https://lore.kernel.org/r/20261204093013.1769384-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
- Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Why only here? Be consistent across the whole code base.
 
-diff --git a/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml b/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-index 7c9c652ad..8c070e5ec 100644
---- a/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-+++ b/Documentation/devicetree/bindings/mmc/marvell,dove-sdhci.yaml
-@@ -31,6 +31,7 @@ required:
-   - compatible
-   - reg
-   - interrupts
-+  - clocks
- 
- unevaluatedProperties: false
- 
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.43.0
+With Best Regards,
+Andy Shevchenko
+
 
