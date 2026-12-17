@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514916;
-	b=MXzESxmYqJdcgc4b8sjF75xEinYhdgA4N151K5+s/21W68E09L8Qli4Yw/BwVJnXAeGQ
-	 EiiDeZrX5MTKWNLNewVXK3nDoDzj+kagema2cA//56Esazce9SvJJ3n4ZkLEHEkjikCMi
-	 V3xT/LlSu7G2Qs7AdyN0KpY1rGwrIWa5b9zCYKeBPBe9nSdcixsAEoeit/3x3qh4p21eC
-	 DUo9C1aEaWr130SUqvCY2Jq8TnefdNXDIEOa0FIUR7vK/uOr5YTZZaMTkfAoxAHo49mCz
-	 dEKLH6Kog8EGhf1vDnenrIZNQo+2QqOX12DMyngRwiTjl2F/k59EW1y8raNJ81Z5x0A==
+	t=1797514925;
+	b=3wUDiObwsUfcv1dxMHvjzyYJdevGOMhpyUcMlNUPxkxJaSAQj6R8/Xn0nTPXOjjl6IHg
+	 kxzhbsbZEzTivREL/x543nNnZWZGWDb2vcf435VeghE8wUp53s0TyXrjLryChRCAD5agj
+	 NSrhIbDjADfGChLSrRjTop5SbbaVc3Rh7AtKVUV/dquLokLySmDC8ZpAF+su0jtS9TXBJ
+	 mk6aJtJCYOO3y9V/9fuHMOPpvNWe2nFFezxU8536iCbD/q0nmwMfph8sAZkRPb77oOxyr
+	 bTfWGGPFXR8ekE64Z81o9OYQsHCnybCGIl7takrL7cKJRym/Buc8mdAIFefW6woQ2ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514925;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=aXrs0STG17mp6yA7cvEA9e7dT3PhIwXoFYrZNm1zxCY=;
-	b=SRNe753XEPP/UJsH7u7+eCaikhw8K8nw3I/9+FR6IZamTKj6Dclxy4ce10dvaW/OlLgn
-	 Dq3Ya2ltiGoXcuzOBpJZ4Jwhg+CRYYWI4xSmnltcZ6qWh/9QCMlevfcZ2wHUywOqoKm2f
-	 96jcAheSiq2mQUnx4cJP2lZpBXgSV/wpIrzfuwSSUWRRLDWvtwPlwhlo9bjsr3fAlP1mw
-	 q24fC7Ibc8lCzriPD1AP5pHKhRwjb2+DJ4rW1i8Cnee9g0PuvwEf/MpYR0wn6ZQcT7g8+
-	 S4xVQ9RcZAjt5kS/kfnHzWx3g13bf5XxXVqKK2tTfuNXWoW/F0qCR9ZoJSUnXXSx+6g==
+	bh=fZgehVh4ktk8DDT/iRTu4pxSEnQDyAS+7xm8Lf6cZsY=;
+	b=stiNuMdn6ci5ouzmm44ALANEtQY6ZX8qWw0LR0RcblT9iys8bM4NzCfQdZeQnuC04EH/
+	 6Nc4DxITjbw0jGonO95HrBg1d3PMwWlDCXRmlRQ6npmujRfdUS74drXcjrv5dNC8ZjgcF
+	 IKxk8aIegGJrJXMxLw0btEztfQ+XU2BxSSf0gLtETQDaxClx9b0Lk4F8vKpumlnOXTadb
+	 VNTvVv3JRJHxB5FJsjECEPu6yoTP4kB5mU7QC+FhRPGqUSFzQbFJIAsNFJaJ9u6ao80yo
+	 jpfrYXnFwhFVuvpNP6DoW4n6xVVKV9UdIsWNaZ3bUWYvlvfOWTrDNM7zZ7p9XvewKSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,24 +26,24 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4282A606A339
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4282A606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A06606A693
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90A06606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BHDff88036855
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6BHDfiTS036916
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 17 Dec 2026 21:41:41 +0800 (+08)
+	Thu, 17 Dec 2026 21:41:44 +0800 (+08)
 	(envelope-from cl634@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 17 Dec
- 2026 21:41:41 +0800
+ 2026 21:41:44 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 17 Dec
- 2026 21:41:41 +0800
+ 2026 21:41:44 +0800
 From: CL Wang <cl634@andestech.com>
 To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -58,9 +58,9 @@ CC: <linux-i2c@vger.kernel.org>, <devicetree@vger.kernel.org>,
         Tim Shih-Ting Ouyang
 	<tim609@andestech.com>,
         CL Wang <cl634@andestech.com>
-Subject: [PATCH v6 3/4] MAINTAINERS: Add entry for Andes ATCIIC100 I2C
-Date: Thu, 17 Dec 2026 21:41:24 +0800
-Message-ID: <20261217134125.370158-4-cl634@andestech.com>
+Subject: [PATCH v6 4/4] riscv: dts: andes: qilai: add I2C controller
+Date: Thu, 17 Dec 2026 21:41:25 +0800
+Message-ID: <20261217134125.370158-5-cl634@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261217134125.370158-1-cl634@andestech.com>
 References: <20261217134125.370158-1-cl634@andestech.com>
@@ -77,43 +77,55 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BHDff88036855
+X-MAIL:Atcsqr.andestech.com 6BHDfiTS036916
 
 From: Ben Zong-You Xie <ben717@andestech.com>
 
-Add an entry for the Andes ATCIIC100 I2C driver.
+Add the I2C controller node and its APB clock to the QiLai DTS.
 
 Signed-off-by: Ben Zong-You Xie <ben717@andestech.com>
 Signed-off-by: CL Wang <cl634@andestech.com>
 ---
 Changes in v6:
-  - Renamed the entry to ANDES ATCIIC100 I2C DRIVER and updated the
-    file path.
-  - Changed the maintainer to CL Wang.
+  - Added a 100 MHz APB clock and referenced it from the I2C node.
 
- MAINTAINERS | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/riscv/boot/dts/andes/qilai.dtsi | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ce3843db600c..a450a6f60839 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2041,6 +2041,12 @@ S:	Supported
- F:	drivers/clk/analogbits/*
- F:	include/linux/clk/analogbits*
+diff --git a/arch/riscv/boot/dts/andes/qilai.dtsi b/arch/riscv/boot/dts/andes/qilai.dtsi
+index de3de32f8c39..52a26b7f16d1 100644
+--- a/arch/riscv/boot/dts/andes/qilai.dtsi
++++ b/arch/riscv/boot/dts/andes/qilai.dtsi
+@@ -120,6 +120,12 @@ cpu3_intc: interrupt-controller {
+ 		};
+ 	};
  
-+ANDES ATCIIC100 I2C DRIVER
-+M:	CL Wang <cl634@andestech.com>
-+S:	Supported
-+F:	Documentation/devicetree/bindings/i2c/andestech,ae350-i2c.yaml
-+F:	drivers/i2c/busses/i2c-atciic100.c
++	apb_clk: clock-100000000 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <100000000>;
++	};
 +
- ANDES ATCSPI200 SPI DRIVER
- M:	CL Wang <cl634@andestech.com>
- S:	Supported
+ 	soc {
+ 		compatible = "simple-bus";
+ 		ranges;
+@@ -182,5 +188,13 @@ uart0: serial@30300000 {
+ 			reg-io-width = <4>;
+ 			no-loopback-test;
+ 		};
++
++		i2c: i2c@30800000 {
++			compatible = "andestech,qilai-i2c",
++				     "andestech,ae350-i2c";
++			reg = <0x0 0x30800000 0x0 0x100000>;
++			interrupts = <6 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&apb_clk>;
++		};
+ 	};
+ };
 -- 
 2.34.1
 
