@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468346;
-	b=f+a9ujUXzPwfrjJbrgu0hXZCGWa3+8+k+NntvO6dqJ4sFlLYkgYBjgnewNrcNtHHUSGS
-	 Fr//BDjZEi3jZbuX4wmphAtA+HAJn4trhrjMmS7oWr4W7P/vyXEaKmbs4VhBw1gYSEN89
-	 YMQS4gdme7L90G5rLmv2cz0LMmIx8viitp1p7pbR1uait41Yw2HwpWE93wgNFVIgmqpCa
-	 JxUJJxGpRIFUN1sVEBzo/V+uD5R/1eI1INJ62h9mnZ7n1jQqgZGrKATNcCiwR63bRj+Q8
-	 4MKSf2ubbswjvUJ4zEs8i8DdQi+xOMk+E2NLhO5KM88XHhDCv0LUrYZa40eCNAxAsPw==
+	t=1797468403;
+	b=q0Re5V4FKA0xL3LVje7GHCJrP1pgnXf/wCTVDr4vkv82gQlo58SoZicXd/7k6UfBLfmY
+	 l4v0GgmT4BXVKcIBi80RzSfcuMAE0QqCavL78hquXXZbwQY2bnY9y39384DVX60KZ5SGV
+	 PCbGvKpDQmMtoM51f63arDy26jeGDwpoaAF3eVMgKhEtnAFlvj1sgGuzf3pHuZRWlMMyT
+	 +NqIFudAhEE5APSXoXKn0wdujkJsfaLQQjkBWuIrYJD/GkeyRyYbcEHR8dUsQi1Ui7Ou+
+	 izVpz/VtnLJYmSi9ItoQiF5IPTnI/0FlzJnXNZCjDJ23aBVBU8U7pzripOMutT6LkHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468346;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=l52uej+DtdGyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=;
-	b=Lc+9MXFCld0nwh9NRUl3VN6DPw0xVi4RDIUNW7xY4ihrF77eaKAWntAQ08q2I1deBwEW
-	 hUVQLOtUz7vnlNnKINNShfJJKTU3tgL3aQIF+QgMtziitqHp6xwvqZlEz4v6ZoL7fhari
-	 Tk91RdAj9p0j0vyaR93Y5h5mv1B7H1nChNIl+sefk1j4jd18745RBOB2dx36UwmxbiC+S
-	 TOe+K6Om9PTLggwxiLIDT7hL6y0czjjkppbibFk41ZUOiPF+fYo4QOjVVp5Ol/5J8YoHp
-	 zv6TiWeNUQl/KoArCNsz14AIdTzJbF+qPmpSZXUTzJWfHa+rqarmLGgT1x3zHbM02VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468403;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1fvRWqhguTkK5OYaPornwHu0tPODgUkFEd4LQEGYjV4=;
+	b=kjk7784VHrg86ictgLowR8msZuqrn5mGyKccfsM9RojU9eVfIY/ED/SFJHAZ27x6H8Ii
+	 /VKd+PGRB7ihIxz86rr1KURcDzNEzM87pJKCQZJjtRUL8vUl3IOE3sxgethE7Deeyml4o
+	 kGANRnBSbUCVQ3IouOQpJAwqG1r780WHQqv4d/9X6FPJvTEaibcTEzRTxFe3+iFDtfDNN
+	 VtM9++XrRrR6/G9JKZXO0fx5A27b2lwixHfa4U2w0FkcVT6RVhqDO8H7KiLJrVN0aVdjd
+	 4rwOO6fOhFcohwEx4l6XqlfotWQE8r6hA/aAff743XNL6MNdWx4h96jcj/zKDclXd9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADBBE606A31D;
-	Thu, 17 Dec 2026 00:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADBBE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fer8BRud;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AC2606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Mte4lyPP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=l52uej+Dtd
-	Gyc68rd8rcU1NQE4qWlX9sBXnbUFfBDxQ=; b=Mte4lyPPdYJatqzoE4/UXRlR43
-	7dpsIucVEB7KYLDrrm3nOCeloHG5F7PLZdo2G6iAnPtu3C7tHfBxYkoYqW7RKoMe
-	OXKR/L+gYpPzumnTJi3g2HoRHL7Pxdx3vRypA7pK2Cx2C4TIJMjbwjI46KWykNvi
-	paYRtDD5Fih2MEOtw=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.190.185])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn1CipMCNrdDZwAQ--.1191S2;
-	Thu, 17 Dec 2026 08:45:35 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
-	Rocky Liao <quic_rjliao@quicinc.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6] Bluetooth: dt-bindings: qcom,wcn7850-bt: add WCN7861 fallback
-Date: Thu, 17 Dec 2026 08:45:29 +0800
-Message-ID: <20261217004529.1011194-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fer8BRud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7A91F00936;
+	Thu, 17 Dec 2026 00:46:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797468403;
+	bh=1fvRWqhguTkK5OYaPornwHu0tPODgUkFEd4LQEGYjV4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fer8BRud/POXhNgZ7UyomLiZ8Zjk+FsLajAPotlHTynATcGXo+vEJ5/4pjIjuD7bw
+	 Hu7dEtRaMYLo29/AbFObGXk8lCjKoXxOdTGm//PGW+IoR0TAMxtYCrN/LRvn1slYuX
+	 YTz7+VcqzU2WIjjGOJQtB96/qop6Y/k8c8FPXFTKWL3p3WYa+BXX6LHwtOO8qn1LX0
+	 wu2xUgMWvI/TyqUFGuYegdbBc4q4FMJykaz/K+SANBf84JZpDghojVe52Y6i4eCkTo
+	 BEdlV/MWSS2YuZcvJOMBLLR/z49ETg1uQ7Rc1/BEF+jt7fTuNqXH11Qm8FmL+DJreL
+	 V/sH6+78IrptQ==
+Message-ID: <sashiko-outbox-274280@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 08/13] accel: rocket: Reset the NPU before detaching
+ the IOMMU on timeout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Midgy BALON" <midgy971@gmail.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217001735.3242899-9-midgy971@gmail.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261217001735.3242899-9-midgy971@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,107 +62,293 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBn1CipMCNrdDZwAQ--.1191S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr1xWr1ftF4rXry8Xr17Awb_yoW5XrW5pF
-	W5JFs5urW8Kr12q3y2ya10kayrX395urW5uryUJ34fZF90gFs2qFWUKwn5AF15CFZ7JFW3
-	KFWjqry3tFn5C3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2
-	IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v2
-	6r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67
-	AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jwiSdUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaVpSwAvs7
+Date: Thu, 17 Dec 2026 00:46:42 +0000
 
-WCN7861 runs the WCN7850 UART protocol and needs the same regulators, so
-boards list it as a fallback pair.  The fallback is usable: with the
-required firmware-name the driver loads the given NVM and rampatch files
-instead of the WCN7850 defaults, the same way QCA6698 boards use
-firmware-name with the WCN6855 compatible today (86029c6025292).
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] accel/rocket: rocket_reset() omits rdev->reset_lock around core
+  reset
+- [Medium] accel/rocket: missing reset_lock on err_unmap in
+  rocket_ioctl_create_bo()
+- [Medium] accel/rocket: rocket_ioctl_create_bo() loops on num_cores
+  instead of max_cores
+- [Medium] accel/rocket: devm_mutex_init() destroys reset_lock before
+  DRM device release
+- [Medium] accel/rocket: create_bo() allocates and discards shmem pages
+  on -EAGAIN retry
+- [Medium] accel/rocket: exclusive reset_lock serializes all concurrent
+  BO map/unmap ops
+- [Medium] accel/rocket: unconditional rocket_core_reset() when core is
+  not RPM_ACTIVE
+- [Medium] accel/rocket: unmasked shared rk_iommu/NPU IRQ races with
+  rocket_core_reset()
+--
 
-firmware-name is mandatory for that pair: without it the driver loads
-the WCN7850 default firmware images.  Two entries are required because
-the driver reads firmware-name as an array of two strings and falls back
-to the WCN7850 rampatch when only one is given.  File names are bare
-because the driver prepends "qca/" to each one.
+commit 5092eea07ab3b14816f80f62a135267f08f7a326
+Author: Midgy BALON <midgy971@gmail.com>
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- .../net/bluetooth/qcom,wcn7850-bt.yaml        | 26 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 4 deletions(-)
+accel: rocket: Reset the NPU before detaching the IOMMU on timeout
 
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line and checked every claim against the tree; the
-design decisions and any errors are the author's.
+This commit moves iommu_detach_group() after rocket_core_reset() in
+rocket_reset(), holds a runtime PM reference across the reset, and adds a
+per-device reset_lock to serialize BO IOMMU map/unmap operations against
+core resets.
 
-diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-index 8108ef83e99b9..ad811ed28c4f4 100644
---- a/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-+++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,wcn7850-bt.yaml
-@@ -4,7 +4,7 @@
- $id: http://devicetree.org/schemas/net/bluetooth/qcom,wcn7850-bt.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
- 
--title: Qualcomm WCN7850 Bluetooth
-+title: Qualcomm WCN7850 and WCN7861 Bluetooth
- 
- maintainers:
-   - Bartosz Golaszewski <brgl@bgdev.pl>
-@@ -13,8 +13,14 @@ maintainers:
- 
- properties:
-   compatible:
--    enum:
--      - qcom,wcn7850-bt
-+    oneOf:
-+      - items:
-+          - enum:
-+              - qcom,wcn7861-bt
-+          - const: qcom,wcn7850-bt
-+
-+      - enum:
-+          - qcom,wcn7850-bt
- 
-   enable-gpios:
-     maxItems: 1
-@@ -73,6 +79,17 @@ allOf:
-   - $ref: bluetooth-controller.yaml#
-   - $ref: qcom,bluetooth-common.yaml
-   - $ref: /schemas/serial/serial-peripheral-props.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,wcn7861-bt
-+    then:
-+      properties:
-+        firmware-name:
-+          minItems: 2
-+      required:
-+        - firmware-name
- 
- unevaluatedProperties: false
- 
-@@ -80,8 +97,9 @@ examples:
-   - |
-     serial {
-         bluetooth {
--            compatible = "qcom,wcn7850-bt";
-+            compatible = "qcom,wcn7861-bt", "qcom,wcn7850-bt";
- 
-+            firmware-name = "nvm.bin", "rampatch.bin";
-             max-speed = <3200000>;
-             vddaon-supply = <&vreg_pmu_aon_0p59>;
-             vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
--- 
-2.53.0
+> diff --git a/drivers/accel/rocket/rocket_device.c b/drivers/accel/rocket/=
+rocket_device.c
+> index 6753faca95f71..82e796ea398f2 100644
+> --- a/drivers/accel/rocket/rocket_device.c
+> +++ b/drivers/accel/rocket/rocket_device.c
+> @@ -42,6 +42,10 @@ struct rocket_device *rocket_device_init(struct platfo=
+rm_device *pdev,
+>  	if (err)
+>  		return ERR_PTR(-ENOMEM);
+> =20
+> +	err =3D devm_mutex_init(dev, &rdev->reset_lock);
+> +	if (err)
+> +		return ERR_PTR(-ENOMEM);
 
+[Severity: Medium]
+Can devm_mutex_init() destroy rdev->reset_lock while userspace still holds
+open file descriptors or GEM BOs?
+
+rdev is allocated with devm_drm_dev_alloc(), so struct rocket_device stays
+alive until the final drm_dev_put().  When the last core is unbound in
+rocket_remove(), devres_release_group(&drm_dev->dev, rdev_group) runs
+immediately and calls mutex_destroy(&rdev->reset_lock).  Any subsequent
+rocket_gem_bo_free() or rocket_ioctl_create_bo() then locks an already
+destroyed mutex, triggering CONFIG_DEBUG_MUTEXES warnings.
+
+Using drmm_mutex_init(ddev, &rdev->reset_lock) would tie the mutex lifetime
+to struct drm_device.
+
+> diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/=
+rocket_device.h
+> index 922d667cb58c5..5a60bfdfe32a1 100644
+> --- a/drivers/accel/rocket/rocket_device.h
+> +++ b/drivers/accel/rocket/rocket_device.h
+> @@ -16,6 +16,7 @@ struct rocket_device {
+>  	struct drm_device ddev;
+> =20
+>  	struct mutex sched_lock;
+> +	struct mutex reset_lock;
+
+[Severity: Medium]
+Does an exclusive device-wide mutex serialize all concurrent BO map and unm=
+ap
+operations across independent clients?
+
+Each open DRM file has its own iommu_domain, and both iommu_map_sgtable() a=
+nd
+iommu_unmap() are O(BO size) operations; rk_iommu_zap_lines() issues an MMIO
+write for every 4 KiB page.  Holding reset_lock exclusively across those
+calls stalls unrelated clients' CREATE_BO ioctls and drm_sched free_job
+teardowns in rocket_job_cleanup() even when no reset is happening.
+
+Since map and unmap only need exclusion against the rare core reset path, a
+rw_semaphore (or percpu_rw_semaphore) with shared locking on map/unmap and
+exclusive locking on reset would preserve concurrency.
+
+> diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/roc=
+ket_gem.c
+> index 8f802df3e0f14..5443e4c167058 100644
+> --- a/drivers/accel/rocket/rocket_gem.c
+> +++ b/drivers/accel/rocket/rocket_gem.c
+
+[ ... ]
+
+> @@ -94,10 +100,26 @@ int rocket_ioctl_create_bo(struct drm_device *dev, v=
+oid *data, struct drm_file *
+>  	if (ret)
+>  		goto err;
+> =20
+> -	ret =3D iommu_map_sgtable(vm->domain,
+> -				rkt_obj->mm.start,
+> -				shmem_obj->sgt,
+> -				IOMMU_READ | IOMMU_WRITE);
+> +	/*
+> +	 * Don't program the IOMMU while a core reset is in progress:
+> +	 * rocket_core_reset() asserts the AHB/AXI lines and concurrent IOMMU
+> +	 * MMIO can be lost.  Hold the reset lock across the check and the map
+> +	 * so the reset cannot start in between; fail with -EAGAIN so
+> +	 * userspace retries.
+> +	 */
+> +	scoped_guard(mutex, &rdev->reset_lock) {
+> +		for (i =3D 0; i < rdev->num_cores; i++) {
+> +			if (atomic_read(&rdev->cores[i].reset.pending)) {
+> +				ret =3D -EAGAIN;
+> +				goto err_remove_node;
+> +			}
+> +		}
+
+[Severity: Medium]
+Can iterating up to rdev->num_cores race with probe/remove and miss active
+cores?
+
+rocket_probe() and rocket_remove() mutate rdev->num_cores without locking,
+and rocket_remove() decrements it without compacting rdev->cores[].  On a
+multi-core SoC such as RK3588, unbinding core 0 drops rdev->num_cores to 2
+while core 2 remains active at rdev->cores[2], so this loop skips checking
+core 2's reset.pending.
+
+Iterating up to immutable rdev->max_cores avoids both issues, as unused slo=
+ts
+are zero-initialized and sibling helpers find_core_for_dev() and
+sched_to_core() already do the same.
+
+[Severity: Medium]
+Does returning -EAGAIN here cause userspace retry loops to repeatedly
+allocate and discard BO backing pages?
+
+This check runs after drm_gem_shmem_create() and
+drm_gem_shmem_get_pages_sgt() have already allocated, pinned, and DMA-mapped
+all backing pages for args->size.  Because reset.pending stays set across a=
+ll
+of rocket_reset() (including drm_sched_stop() and synchronize_irq()), a
+libdrm drmIoctl() retry loop will thrash full buffer allocations until the
+reset finishes, and direct ioctl callers see an undocumented -EAGAIN even on
+unrelated clients.
+
+Since rocket_core_reset() only asserts reset for udelay(10), holding
+reset_lock around iommu_map_sgtable() (as rocket_gem_bo_free() already does
+for iommu_unmap()) avoids -EAGAIN altogether; if -EAGAIN is kept, the pendi=
+ng
+check should run before allocating backing pages.
+
+> +
+> +		ret =3D iommu_map_sgtable(vm->domain,
+> +					rkt_obj->mm.start,
+> +					shmem_obj->sgt,
+> +					IOMMU_READ | IOMMU_WRITE);
+> +	}
+
+[Severity: Medium]
+Should the err_unmap unwind path later in rocket_ioctl_create_bo() also hold
+rdev->reset_lock?
+
+If drm_gem_handle_create() fails after the lock is dropped, err_unmap calls
+iommu_unmap() without reset_lock:
+
+drivers/accel/rocket/rocket_gem.c:rocket_ioctl_create_bo() {
+    ...
+err_unmap:
+	iommu_unmap(vm->domain,
+		    rkt_obj->mm.start, rkt_obj->size);
+    ...
+}
+
+That leaves an unserialized rk_iommu_zap_iova() MMIO path against
+rocket_core_reset().
+
+> diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/roc=
+ket_job.c
+> index 454d465a39e37..288bd6452fd2f 100644
+> --- a/drivers/accel/rocket/rocket_job.c
+> +++ b/drivers/accel/rocket/rocket_job.c
+
+[ ... ]
+
+> @@ -424,13 +424,22 @@ rocket_reset(struct rocket_core *core, struct drm_s=
+ched_job *bad)
+>  	scoped_guard(mutex, &core->job_lock) {
+>  		put_job_ref =3D core->in_flight_job;
+> =20
+> -		iommu_detach_group(NULL, core->iommu_group);
+> -
+>  		core->in_flight_job =3D NULL;
+>  	}
+> =20
+> -	/* Proceed with reset now. */
+> +	/*
+> +	 * Reset first: a wedged AXI master would make the IOMMU detach stall
+> +	 * time out.  Hold a runtime PM reference while asserting the reset
+> +	 * lines so autosuspend cannot gate the clocks mid-reset.  The reset
+> +	 * also wipes the page-table base, so the domain is detached below to
+> +	 * force re-attach.
+> +	 */
+> +	pm_active =3D pm_runtime_get_if_active(core->dev) > 0;
+>  	rocket_core_reset(core);
+> +	if (pm_active)
+> +		pm_runtime_put_autosuspend(core->dev);
+
+[Severity: High]
+Does rocket_reset() omit acquiring rdev->reset_lock around the core reset?
+
+Neither rocket_reset() nor rocket_core_reset() acquires rdev->reset_lock in
+this commit, directly contradicting the commit message.  With
+iommu_detach_group() moved after rocket_core_reset(), the resetting core's
+rk_iommu stays attached and powered on while srst_a and srst_h are asserted,
+so a concurrent rocket_gem_bo_free() calling iommu_unmap() (or a create_bo
+passing the pending check before reset.pending is set) executes
+rk_iommu_zap_iova() -> rk_iommu_zap_lines() during reset.
+
+Commit "accel: rocket: Keep the IOMMU domain attached across jobs" later ad=
+ds
+scoped_guard(mutex, &core->rdev->reset_lock) in rocket_reset(), but omitting
+it here breaks bisectability and any standalone backport of this Fixes
+commit.
+
+The commit message also refers to rocket_gem_bo_free() as
+rocket_gem_free_object().
+
+[Severity: Medium]
+Can rocket_core_reset() still run while runtime suspend is gating clocks or
+after the core is already suspended?
+
+pm_runtime_get_if_active() returns 0 immediately without waiting whenever
+runtime_status is RPM_SUSPENDING or RPM_SUSPENDED, yet rocket_core_reset()
+is called unconditionally:
+
+CPU0                              CPU1
+rocket_reset()
+  drm_sched_stop()
+    /* credit_count -> 0 */
+  <irq> rocket_job_handle_irq()
+    pm_runtime_put_autosuspend()
+    core->in_flight_job =3D NULL
+                                  pm_runtime autosuspend
+                                    /* RPM_SUSPENDING */
+                                    rocket_device_runtime_suspend()
+                                      rocket_job_is_idle() -> true
+  pm_runtime_get_if_active() -> 0
+  rocket_core_reset()               clk_bulk_disable_unprepare()
+    reset_control_bulk_assert()       <-- clocks gated mid-reset
+
+Asserting and deasserting synchronous srst_a and srst_h lines with clocks
+being disabled or off can leave the NPU core improperly reset or hung.  Usi=
+ng
+pm_runtime_resume_and_get(core->dev) (or synchronizing with suspend before
+deciding whether to reset) would prevent this race.
+
+> +
+> +	iommu_detach_group(NULL, core->iommu_group);
+
+[Severity: Medium]
+Can a shared rk_iommu/NPU interrupt fire and issue MMIO while
+rocket_core_reset() holds the AHB/AXI reset lines asserted?
+
+Previously, iommu_detach_group() ran rk_iommu_disable() and cleared
+RK_MMU_INT_MASK before rocket_core_reset().  With detach moved below the
+reset, rk_iommu interrupts remain enabled on the shared GIC_SPI line (shared
+between each rknn_core_X and rknn_mmu_X with IRQF_SHARED on RK3588 and
+RK3568) without disable_irq(core->irq):
+
+CPU0                              <hardirq>
+rocket_reset()
+  synchronize_irq(core->irq)
+  rocket_core_reset()
+    reset_control_bulk_assert()
+                                  rk_iommu_irq()
+                                    rk_iommu_read(..., RK_MMU_INT_STATUS)
+                                  rocket_job_irq_handler()
+                                    rocket_pc_readl(..., INTERRUPT_RAW_STAT=
+US)
+                                      <-- hardirq MMIO during AHB/AXI reset
+
+Because hardirq handlers cannot take rdev->reset_lock, bracketing
+rocket_core_reset() with disable_irq(core->irq) and enable_irq(core->irq)
+would prevent concurrent IRQ MMIO during reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217001735.3242=
+899-1-midgy971@gmail.com?part=3D8
