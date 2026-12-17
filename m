@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537295;
-	b=lLMIWSVjhYETeqJ2pa1bOfm9HggN6iBLJgPgQ3caAlyP/s+miH6m+16Tg5xyoCrml22h
-	 wWIm46oDAM2qxfeqbgB0a20pmFMBWDGNJ+RaWJ2sonh4qSmKUgKG3Ck38nRW+84PDArvk
-	 XDLqITP8sP6AQxL5zJDY7P9U/PY6brcpNxWoN61W/snwgn3EDxVCynYB0L7pVuRaO0DC5
-	 6oKxHoEUwKruWhwUJeei94AABNxyBCP5IzJv5TNXihWo4ocp9NZLtp1M0AHXW2bTrrB+Y
-	 /jEgs11eFzDF6vwrLf+PjMZoefSDiXqtzWH6dRMdfJ+yIYHyJJ8G4yS10AV6GRnNJBQ==
+	t=1797537379;
+	b=hJ5zxAHF8AVcz6S0ixClol2T2Eq5T/pwoPMvqiOMWQX8EDKqK4dNy2E2cdJjKqKCTbpR
+	 hyQnN0VuMUNwEdGfsNY8Kfy+AexgU0Z2iwQOhlk2KoMkVdxvVG8QcvaqxG/m+E8pcxYs3
+	 Ii1WGsydGFMokiN3yPxbnTxsEmq4ROpIKVD1/eYdtB0HXkmHgh9i/UEUWUOqAXP5EPNLw
+	 G9LQnHLVaFhDW5UGhfXQYbsALNwu+wZOyqpER5erj95L7Gpa8FzuozVtx/vbXh5E3iq3D
+	 +bsz/sYy93Ttwk1n+GHq04u+8A/gQOVKfA78q/VQqexEWENll9EWKJkuWVy+IaUl6JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537379;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=D5jCbOUvDgqEHR7hUmCbgG9EUxR2elGThI0n4Z92Uws=;
-	b=4PoabEdF8jzJMffY7R1kFsYvVZNxeP9Qdm5K53A0PcLviO9cLf0ONVWbmNwIqHHcMJda
-	 unx2EzHfCyG+hGWclV3Kw4zC0qEFIgQnzMjb7PrQR5ctIs+H6sgmQyVf33/7duwFSjs+E
-	 fHDlq9zUpSJbGL9QiGs1upOax736PBdBYJiX7VVdqzzq3r3cREqptQDAecKIcETzcL2IS
-	 mTiUo+ngTzuYIC84xp9vgJVgQEuCJ53h83q7lUb2l5KEYs7FQ7XwkxNCwN6RWfe3GIXl7
-	 Jtg9ffiyt4da04BbF1PvUxEXMe2qvEA1PpQoBKEVqlwAanyfgBVFu/rhhLYDcRaMrWg==
+	bh=uxHTFwP/yti78wYn0sfV0wExce2ccZVi0yyUCFFBk+s=;
+	b=lWBy0PUm4qMpTMu9Kq/vO+Kg6voImo+fWzBD6sLUwJtWT+wpWpK5fsHHOuTqprKMEkzy
+	 a+ffkJSEzQGF9JO28hrd8iqfsJtWo0pI2qyaYC5LchyW/v95I0SFIB+bZIisoFZ6w5Pxo
+	 vrHzJVP2WLnRLxTHwFIZmhxufr+Ng7mw2S9GctQF6fsFCqwPs9rfSpChYkK6L8r3rzgxb
+	 F8ZfRP1Ue22dALQvLEgTtQJDkDuExq0B+Z47l/A4MAneYaZS2E7dJ8rJlENexlcUKooPV
+	 sMsQimAFAbfM67793iTBKru0+4szBuCLqjprzDa4KGnNaTqafKqPFmww87E3DXuYBvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AKSKdj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW6yRoAq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A3606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE4A606A329
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:56:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AKSKdj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160681F000D9;
-	Thu, 17 Dec 2026 19:54:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW6yRoAq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61F21F008B4;
+	Thu, 17 Dec 2026 19:56:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537295;
-	bh=D5jCbOUvDgqEHR7hUmCbgG9EUxR2elGThI0n4Z92Uws=;
+	s=k20260515; t=1797537378;
+	bh=uxHTFwP/yti78wYn0sfV0wExce2ccZVi0yyUCFFBk+s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q5AKSKdjyVflyRU9IgUCR83WikT0KIGm+RMMBYeeAAs7JM+tNVmGTLmmjHQ5i44or
-	 AmqLIJZZC4WgoklJaFechWlyXuJECr/DMIe9hPSPxNcGAPPZbmVvfnxFDlgN9LQ0ho
-	 HoRLahPsY3HwuK8uywrPLh1P18GC+quw0FmGFy0Du0RR6DKUl7rVCB8xuUINq0vhGZ
-	 toT5Fma0JUTBOMroAK4pA1FzJAQ6c7vCad3rEhhFme6KiWC0qoT5gFidMUPh+iCiuy
-	 ar09g6UVYLKHUX0v9OSg05yw8YAFKCwoadjcWlFseDmXW0B2FCMndOiSTD0W52zOCQ
-	 R2AxMByKe+H+A==
-Message-ID: <sashiko-outbox-276090@kernel.org>
+	b=cW6yRoAqgkvk1z96Gvm/NB8O+2okqHvP46K4O21fGQPZ4H3ETljIwYrtKss/UNxU8
+	 +pDAXDh+DagNnaKNksvpehNs/LEagtw2hFUYDbNN3tDLdAei3SZ1IT83SSpFuX+kOX
+	 DfzVcQsr8oSgyLU+d9yqLLYO8OoAKL+OJniLs74+b1Wmzl14NXYb/UVPkFC8SJ/NdE
+	 XqZ0+kBMCA/bJeD4MpIt5f28wQya4+B0UdJITIvSwNhF3Rz1bUuPH/b0legMZUpPPE
+	 o8Q7q97jdPJkGkO6T//YiZ6kb03oUBlrE/9AA9pSspe09EtVCWEXMwbuqVVKSY2Ptx
+	 9kHCA1ZW0LvGA==
+Message-ID: <sashiko-outbox-276094@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 24/36] media: qcom: av1e: Drain the encoder on
- V4L2_ENC_CMD_STOP
+Subject: Re: [PATCH 27/36] media: qcom: av1e: Add crop and frame rate
+ setting
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-25-dipayaan.roy@oss.qualcomm.com>
+In-Reply-To: <20261217184700.2460913-28-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-25-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-28-dipayaan.roy@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,302 +61,158 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:54:54 +0000
+Date: Thu, 17 Dec 2026 19:56:18 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] media: qcom: av1e: av1e_work() drain races with STREAMOFF and
-  STREAMON
-- [Medium] media: qcom: av1e: av1e_stop_streaming() loses last_pending
-  on OUTPUT
-- [Medium] media: qcom: av1e: premature vb2_clear_last_buffer_dequeued()
-  on start
-- [Medium] media: qcom: av1e: unlocked gap clearing drain_sent before
-  setting error
-- [Medium] media: qcom: av1e: av1e_drain_done() races with
-  V4L2_ENC_CMD_START
-- [Medium] media: qcom: av1e: unchecked sub->id in
-  av1e_subscribe_event()
-- [Medium] media: qcom: av1e: spurious EOS on STREAMOFF(OUTPUT) after
-  drain error
+- [Medium] media: qcom: av1e: missing release-acquire on core->state in
+  av1e_core_init()
+- [Medium] media: qcom: av1e: crop height in av1e_s_selection() can
+  exceed max_h
+- [Low] media: qcom: av1e: av1e_s_parm() leaves outputmode and
+  writebuffers uncleared
+- [Low] media: qcom: av1e: av1e_s_parm() misses Q16 saturation clamp in
+  timeperframe
 --
 
-commit 98649bb1fdb0b799d015a615f243fac2b73d0ff8
+commit 6e1abe651df0c6229b5596544e3b0fa79b4abc43
 Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-media: qcom: av1e: Drain the encoder on V4L2_ENC_CMD_STOP
+media: qcom: av1e: Add crop and frame rate setting
 
-This commit implements stateful encoder draining via V4L2_ENC_CMD_STOP and
-V4L2_ENC_CMD_START, submitting HFI_CMD_DRAIN from the work item and
-signaling V4L2_BUF_FLAG_LAST and V4L2_EVENT_EOS on completion.
+This commit adds VIDIOC_G/S_SELECTION support on the output queue for the
+encoder crop rectangle and VIDIOC_G/S_PARM support for configuring and
+updating the frame rate.
 
 > diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media=
 /platform/qcom/av1e/av1e_vidc.c
-> index c4041f2368f8f..9695e6d0bb38d 100644
+> index 551cd35a989fb..c52ed57742922 100644
 > --- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
 > +++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
+> @@ -1466,6 +1466,126 @@ static int av1e_s_fmt_vid_cap(struct file *filp, =
+void *fh, struct v4l2_format *f
 
 [ ... ]
 
-> @@ -519,6 +534,45 @@ static void av1e_frame_done(struct av1e_session *ses=
-s,
->  	av1e_queue_work(inst);
->  }
-
-[ ... ]
-
-> +static void av1e_drain_done(struct av1e_session *sess)
+> +static int av1e_s_selection(struct file *filp, void *fh, struct v4l2_sel=
+ection *s)
 > +{
-> +	struct av1e_inst *inst =3D sess->priv;
-> +	struct vb2_v4l2_buffer *vbuf;
-> +	unsigned long flags;
+> +	struct av1e_inst *inst =3D av1e_file_to_inst(filp);
+> +	u32 min_w, max_w, min_h, max_h;
+> +	int ret =3D 0;
 > +
-> +	spin_lock_irqsave(&inst->buf_lock, flags);
-> +	/* Late, a STREAMOFF since then has ended the drain */
-> +	if (!inst->drain_sent) {
-> +		spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +		return;
-> +	}
-> +	inst->drain_sent =3D false;
-> +	inst->stopped =3D true;
-> +	vbuf =3D v4l2_m2m_dst_buf_remove(inst->fh.m2m_ctx);
-> +	if (!vbuf)
-> +		inst->last_pending =3D true;
-> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +
-> +	dev_dbg(inst->core->dev, "session %u: drained\n", sess->id);
-> +
-> +	if (vbuf)
-> +		av1e_signal_last(inst, vbuf);
-> +}
-
-[Severity: Medium]
-Can av1e_drain_done() deliver a stale V4L2_BUF_FLAG_LAST buffer onto a
-stream already resumed by V4L2_ENC_CMD_START?
-
-Because inst->buf_lock is released after setting inst->stopped and before
-calling av1e_signal_last(), a concurrent V4L2_ENC_CMD_START can resume the
-encoder in between:
-
-CPU0 (IRQ thread)                 CPU1
-av1e_drain_done()
-  spin_lock(&inst->buf_lock)
-  inst->drain_sent =3D false
-  inst->stopped =3D true
-  vbuf =3D v4l2_m2m_dst_buf_remove()
-  spin_unlock(&inst->buf_lock)
-                                  av1e_encoder_cmd(V4L2_ENC_CMD_START)
-                                    inst->stopped =3D false
-                                    vb2_clear_last_buffer_dequeued()
-                                    av1e_queue_work(inst)
-  av1e_signal_last(inst, vbuf)      <-- queues EOS + FLAG_LAST after START
-
-When userspace dequeues that late buffer on the resumed stream, vb2_dqbuf()
-sets last_buffer_dequeued again, causing subsequent capture VIDIOC_DQBUF
-calls to fail with -EPIPE.
-
-[ ... ]
-
-> @@ -658,11 +730,38 @@ static void av1e_device_run(void *priv)
-
-[ ... ]
-
->  static void av1e_work(struct work_struct *work)
->  {
->  	struct av1e_inst *inst =3D container_of(work, struct av1e_inst, work);
->  	struct v4l2_m2m_ctx *ctx =3D inst->fh.m2m_ctx;
-> +	unsigned long flags;
-> +	bool drain =3D false;
-> +	int ret;
-> +
-> +	spin_lock_irqsave(&inst->buf_lock, flags);
-> +	if (inst->started && av1e_at_drain(inst) && !inst->submitting) {
-> +		inst->drain_pending =3D false;
-> +		inst->drain_sent =3D true;
-> +		drain =3D true;
-> +	}
-> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +
-> +	if (drain) {
-> +		ret =3D av1e_session_drain(&inst->sess);
-> +		if (ret) {
-> +			dev_err(inst->core->dev, "session %u: drain failed %d\n", inst->sess.=
-id,
-> +				ret);
-> +			spin_lock_irqsave(&inst->buf_lock, flags);
-> +			inst->drain_sent =3D false;
-> +			spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +			WRITE_ONCE(inst->error, true);
-
-[Severity: Medium]
-Is there an unlocked window here between clearing inst->drain_sent and
-setting inst->error?
-
-After spin_unlock_irqrestore(), another CPU sees inst->started true with
-drain_sent, stopped, and error all false, so av1e_device_run() can submit
-post-STOP buffers or av1e_encoder_cmd() can accept a new drain instead of
-returning -EIO.  Setting inst->error under inst->buf_lock closes this gap.
-
-> +			vb2_queue_error(v4l2_m2m_get_src_vq(ctx));
-> +			vb2_queue_error(v4l2_m2m_get_dst_vq(ctx));
-> +		}
-> +	}
-
-[Severity: High]
-Can the drain submission in av1e_work() race with VIDIOC_STREAMOFF and
-VIDIOC_STREAMON?
-
-av1e_work() drops inst->buf_lock before calling av1e_session_drain()
-without holding inst->lock, and av1e_stop_streaming() never cancels or
-flushes inst->work:
-
-kworker                           CPU1
-av1e_work()
-  spin_lock(&inst->buf_lock)
-  inst->drain_sent =3D true
-  spin_unlock(&inst->buf_lock)
-                                  av1e_stop_streaming()
-                                    inst->started =3D false
-                                    av1e_session_stop(&inst->sess)
-                                    inst->error =3D false
-                                    __vb2_queue_cancel()
-                                      q->error =3D 0
-  av1e_session_drain(&inst->sess)
-    returns -EINVAL
-  WRITE_ONCE(inst->error, true)
-  vb2_queue_error(src_vq)
-  vb2_queue_error(dst_vq)           <-- poisons queues after STREAMOFF
-
-Because vb2_core_streamon() does not clear q->error, this leaves the
-still-streaming capture queue (on an output-only STREAMOFF) or a later
-restarted stream permanently errored.
-
-If STREAMOFF and STREAMON both complete before av1e_session_drain() runs,
-the stale HFI_CMD_DRAIN is sent to the restarted session instead, moving it
-to AV1E_SESS_DRAINING and causing new frames to fail with -EINVAL.
-
-[ ... ]
-
-> @@ -825,6 +937,8 @@ static int av1e_start_streaming(struct vb2_queue *q, =
-unsigned int count)
->  	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
->  		inst->sequence_out =3D 0;
->  		other =3D v4l2_m2m_get_dst_vq(ctx);
-> +		/* Encoding resumes after a drain, CAPTURE dequeues past the LAST buff=
-er */
-> +		vb2_clear_last_buffer_dequeued(other);
->  	} else {
->  		inst->sequence_cap =3D 0;
->  		other =3D v4l2_m2m_get_src_vq(ctx);
-
-[Severity: Medium]
-Should vb2_clear_last_buffer_dequeued(other) wait until after
-av1e_session_start() succeeds?
-
-av1e_core_init(), av1e_session_create(), and av1e_session_start() can all
-fail below.  On failure, the output queue does not start streaming, but
-other->last_buffer_dequeued has already been cleared and is never restored,
-so blocking capture VIDIOC_DQBUF calls hang instead of returning -EPIPE.
-
-[ ... ]
-
-> @@ -874,12 +992,17 @@ static void av1e_stop_streaming(struct vb2_queue *q)
->  {
->  	struct av1e_inst *inst =3D vb2_get_drv_priv(q);
-> +	struct vb2_v4l2_buffer *vbuf =3D NULL;
->  	unsigned long flags;
-> -	bool started;
-> +	bool started, draining;
-> =20
->  	spin_lock_irqsave(&inst->buf_lock, flags);
->  	started =3D inst->started;
-> +	draining =3D inst->drain_pending || inst->drain_sent;
->  	inst->started =3D false;
-> +	inst->drain_pending =3D false;
-> +	inst->drain_sent =3D false;
-> +	inst->last_pending =3D false;
->  	spin_unlock_irqrestore(&inst->buf_lock, flags);
-
-[Severity: Medium]
-Does clearing inst->last_pending unconditionally here drop the pending
-V4L2_BUF_FLAG_LAST signal on an output VIDIOC_STREAMOFF?
-
-If av1e_drain_done() finishes with no capture buffer queued, it clears
-inst->drain_sent and sets inst->last_pending.  When userspace then calls
-VIDIOC_STREAMOFF on the output queue before queueing that final capture
-buffer, draining is false and inst->last_pending is wiped out.
-
-The next capture buffer queued in av1e_buf_queue() is then enqueued
-normally instead of being returned with V4L2_BUF_FLAG_LAST and
-V4L2_EVENT_EOS, stalling userspace in VIDIOC_DQBUF or poll().  Preserving
-inst->last_pending across output STREAMOFF avoids losing the EOS signal.
-
-[ ... ]
-
-> @@ -912,8 +1035,18 @@ static void av1e_stop_streaming(struct vb2_queue *q)
->  	}
-> =20
->  	spin_lock_irqsave(&inst->buf_lock, flags);
-> +	inst->stopped =3D false;
->  	inst->error =3D false;
-> +	/* STREAMOFF(OUTPUT) ends a drain at once, the next CAPTURE buffer is L=
-AST */
-> +	if (draining && V4L2_TYPE_IS_OUTPUT(q->type)) {
-> +		vbuf =3D v4l2_m2m_dst_buf_remove(inst->fh.m2m_ctx);
-> +		if (!vbuf)
-> +			inst->last_pending =3D true;
-> +	}
->  	spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +
-> +	if (vbuf)
-> +		av1e_signal_last(inst, vbuf);
->  }
-
-[Severity: Medium]
-Can this send a spurious V4L2_EVENT_EOS and V4L2_BUF_FLAG_LAST buffer when
-a drain fails with a firmware error?
-
-When HFI_CMD_DRAIN fails in av1e_session_process_msg_pkt(),
-av1e_session_err() sets inst->error without clearing inst->drain_sent.
-Calling output VIDIOC_STREAMOFF before capture VIDIOC_STREAMOFF then sees
-draining true and calls av1e_signal_last() (or sets inst->last_pending).
-
-Because V4L2 events queued on inst->fh survive STREAMOFF on both queues,
-that spurious V4L2_EVENT_EOS leaks into a subsequent encoding session on
-the same file handle.  Checking !READ_ONCE(inst->error) when computing
-draining avoids signaling a clean EOS after an error.
-
-[ ... ]
-
-> @@ -1127,6 +1260,66 @@ static int av1e_enum_framesizes(struct file *filp,=
- void *fh, struct v4l2_frmsize
->  	return 0;
->  }
-
-[ ... ]
-
-> +static int av1e_subscribe_event(struct v4l2_fh *fh, const struct v4l2_ev=
-ent_subscription *sub)
-> +{
-> +	switch (sub->type) {
-> +	case V4L2_EVENT_EOS:
-> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
-> +	default:
+> +	if (s->type !=3D V4L2_BUF_TYPE_VIDEO_OUTPUT || s->target !=3D V4L2_SEL_=
+TGT_CROP)
 > +		return -EINVAL;
-> +	}
-> +}
+> +
+> +	av1e_dim_limits(inst->core, &min_w, &max_w, &min_h, &max_h);
+
+[ ... ]
+
+> +	/* Clamp first, ALIGN() of a huge size wraps. The input size is even */
+> +	s->r.width =3D ALIGN(clamp(s->r.width, min(min_w, inst->in_width), inst=
+->in_width), 2);
+> +	s->r.height =3D ALIGN(clamp(s->r.height, min(min_h, inst->in_height), i=
+nst->in_height), 2);
+> +	inst->crop =3D s->r;
+> +	inst->fmt_dst.width =3D s->r.width;
+> +	inst->fmt_dst.height =3D s->r.height;
 
 [Severity: Medium]
-Should the V4L2_EVENT_EOS case reject a non-zero sub->id with -EINVAL?
+Can s->r.height exceed max_h here?
 
-V4L2_EVENT_EOS has no event source ID, yet v4l2_event_subscribe() allocates
-a struct v4l2_subscribed_event for every distinct (type, id) pair without a
-cap and walks fh->subscribed linearly under fh->vdev->fh_lock.
+av1e_calc_buffer_reqs() aligns the Y scanline height up to 64 and
+av1e_calc_fmt() stores that value in src->height (copied to inst->in_height=
+),
+so for a non-64-aligned firmware max_height such as 2160, inst->in_height
+becomes 2176.  Passing that height (for example from V4L2_SEL_TGT_CROP_BOUN=
+DS)
+to VIDIOC_S_SELECTION lets inst->crop.height exceed max_h, which is sent to
+the firmware in HFI_PROP_BITSTREAM_RESOLUTION at VIDIOC_STREAMON and can
+cause session start failure.
 
-A local user with video device access can loop over distinct sub->id values
-to exhaust kernel memory or stall that IRQ-disabled spinlock until the fd
-is closed.
+Clamping the upper bounds to min(inst->in_width, max_w) and
+min(inst->in_height, max_h) keeps the crop within firmware capability limit=
+s.
+
+[ ... ]
+
+> +static int av1e_s_parm(struct file *filp, void *fh, struct v4l2_streampa=
+rm *a)
+> +{
+> +	struct av1e_inst *inst =3D av1e_file_to_inst(filp);
+> +	struct v4l2_fract *tpf =3D &a->parm.output.timeperframe;
+> +	u32 max_q16 =3D inst->core->caps.max_frame_rate;
+
+[Severity: Medium]
+Can this lockless read of inst->core->caps observe stale zeroed capabilities
+on arm64?
+
+av1e_core_init() publishes core->state with a plain store and checks it on
+the fast path with READ_ONCE() rather than an smp_store_release() /
+smp_load_acquire() pair:
+
+CPU0                              CPU1
+av1e_open()
+  av1e_core_init()
+    av1e_core_hwl_start()
+      /* writes core->caps */
+    core->state =3D AV1E_CORE_INIT;
+                                  av1e_open()
+                                    av1e_core_init()
+                                      READ_ONCE(core->state) =3D=3D AV1E_CO=
+RE_INIT
+                                  av1e_s_parm()
+                                    inst->core->caps.max_frame_rate
+                                      <-- may read 0 before caps are visible
+
+Without release-acquire ordering, CPU1 can observe AV1E_CORE_INIT before the
+writes to core->caps and core->boot_id become visible, leaving the racing
+instance with zeroed capability limits.  At this commit, the plain stores to
+core->state in av1e_core_init() and av1e_core_deinit() also race with
+READ_ONCE(core->state); commit "media: qcom: av1e: Recover from firmware
+exceptions" later in the series switches those stores to
+WRITE_ONCE()/cmpxchg(), but still leaves out the release-acquire ordering.
+
+[ ... ]
+
+> +	/* Report back the rate the FW gets, 1 fps up to the FW limit */
+> +	q16 =3D av1e_fps_q16(tpf);
+> +	if (q16 < 1 << 16) {
+> +		tpf->numerator =3D 1;
+> +		tpf->denominator =3D 1;
+> +		q16 =3D 1 << 16;
+> +	} else if (max_q16 && q16 > max_q16) {
+> +		tpf->numerator =3D 1 << 16;
+> +		tpf->denominator =3D max_q16;
+> +		q16 =3D max_q16;
+> +	}
+
+[Severity: Low]
+Does av1e_s_parm() report back an unclamped timeperframe when max_q16 is 0
+and the requested rate saturates Q16.16?
+
+If the firmware reports caps->max_frame_rate as 0 and userspace requests a
+rate of 65536 fps or higher (for example 1/100000), av1e_fps_q16() saturates
+q16 to U32_MAX, but neither branch updates tpf.  inst->timeperframe and the
+returned struct then keep the unclamped fraction even though the firmware
+receives U32_MAX in HFI_PROP_FRAME_RATE.
+
+> +
+> +	mutex_lock(&inst->lock);
+> +	inst->timeperframe =3D *tpf;
+> +	a->parm.output.capability =3D V4L2_CAP_TIMEPERFRAME;
+
+[Severity: Low]
+Should av1e_s_parm() zero a->parm (or clear outputmode and writebuffers)
+before populating capability and timeperframe?
+
+Unlike VIDIOC_G_PARM, v4l_s_parm() preserves V4L2_MODE_HIGHQUALITY in
+a->parm.output.outputmode and leaves a->parm.output.writebuffers untouched.
+Because this driver does not support V4L2_MODE_HIGHQUALITY or
+V4L2_CAP_READWRITE, those values are echoed back as accepted, contradicting
+av1e_g_parm() and failing v4l2-compliance.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D24
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D27
