@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499039;
-	b=WIF/94TTFQnQwzskyudSZ8eQBqYIyzC+u3YezCkIkptC3ujvNvb/1G8Wpf5ZBZJ989eu
-	 UhsF2Exg5nHQP7kFpJ+4ELRc4/8gKyMb6dpNrIBz9kDDNGisibd4iIhCHepuqGwt3mrYX
-	 34ZEHj9kdJM0fGzIrlXbVgXhzcPKDz7BNqdBa5cZyWvd2a/3SaV01CwpLvOni6F959X6Y
-	 73uTXH9h7jv1ddx5l8PH52nExjmndIXnRBk2lsx+6fOzdVmAlVxpMzVVB+8gqQAurLB9O
-	 B9O7Tp6ogvZOoeSPd07sjxadvyWiXIMLdgVaLd3JMkp21Q0EVEJL3WSvozHEQ/uKtdg==
+	t=1797499041;
+	b=HO4iji27A8vK2UvfF+K8Bw76zK/BcE91aFmB/72UJb4u3uVWddf6M42g2ZTxrQH9bLin
+	 pjUzbDs8DSj5bLeFmfk//zzuiUuIzPci2zr8JSDI3FEFWkqLrQzNCi4qdKBsTLfa5s9x9
+	 ZySzGskr/3LSh/6dniP7zIn9M3qjEosG4NsrKAExtijkN98YAV6684Yj9bVqnMcx5+w1Q
+	 7WzhIUpJdPbo01pWZxuThFq3k1vhVOq9RdVQtpPwbMWD4c6ObbP1yB3Y4ghbBrs24HiNM
+	 wBsv/A5D0WzmDM+Fd1xUxl97BL4uSnEmbSczruNrordIPZ5Hovd5Bx3vCdQISh7s1FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=yIY3mXoEoygql4LKU9Lmp4Uf9aHOjUS107RAq3kH9KI=;
-	b=5HqgFijWzdKFfZ0b6dIOuuopQnJ0MxndmY542D2+V0VVKLin7PpE6kWnHW2ZkPlYrI5Z
-	 8otlsePj/D3t7GOYnuouWEiuyBPRfSENxMyGUYwbOLilORtVP2wm22l0RbZ7Xpm3Suhc9
-	 kIeVrJAZXwdTPTZhbdbMNRoq+V/SE5f10iI5p2WGS0UJRwekUnZ4USwVSCZA/A4u1XMC6
-	 jtY11BxzVlE0UPjGwPWB0he7XOXwY/Z0hdhifgS+Ppxp8O0sVzK/2rVrG5Z5e8CbT5J6k
-	 5PI7ckSB724zMhZPq9gCfSwshECmQBi+lwHu8LHVvTCWrEuGpnRpQUcfGq995FuD+7Q==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=;
+	b=UM+A8uV5gf/r5QBV7jTZiAAcnYS9F5KBAc9KgthQdRJXmu2xerJHNg5773oxttcgWj6X
+	 KdEr5Vfjauu1U4VwwvaV++traJbNXwldikZf7EczPA7TeMYp8YEHYpoVJqk3gFtDpEhrD
+	 LejtOzYvT5l8BO4VDIceKKXYtBp/stKL+nZa8JpxhjzTf16wXOCzERblnxXsVAg4+Y25U
+	 DXsF/cDZ8uRHJ1nd6cbzLoeEWXk/DDQrufaDXcftrc11SZOThHI2IPQUsPAMY4axiDmpm
+	 dfqhJq0IJo5AeO7BSHtAJxSoVKCBUE+wnCnh+6iLTvJiaOP+ZH+3Wiwcmwtjd/RV1pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cinFmKlD;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMtraaNi;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C25D606A68F
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C25D606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75394606A692
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 09:17:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75394606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cinFmKlD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so372835f8f.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:17:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AMtraaNi
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ec2a0d4014so227587f8f.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 01:17:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499038; x=1798103838; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yIY3mXoEoygql4LKU9Lmp4Uf9aHOjUS107RAq3kH9KI=;
-        b=cinFmKlDLUmbjWLMSxIXm9Tkui+zwzbK2j+u4iYMFD8VKWtX2nhF61u4zjPjlxv+/s
-         BO4q5aOKhs9+7z6ZyPBgJ7Qp+5ZRYspKDADH947sc5md7oWcAW/GhS6YPULIMZJPtduU
-         EM7Iu8N6Acmzo8SBJ4BF8cTn4D3ZBrqFKg3KgvAi9IksaejZLOQirWRsm8Qvi3qvo9gH
-         EB3zgMt6qHOpSCIvS73yvishYO/wlxSWw+aA/iMb68Hz0bZLm0C57iXp3nBwDuAGXz+I
-         GL2nmtyt1WRV/Or0fAa2OQnfJVw8DHf6Wxefviu3Z9RMYhclLGKbx79XJzwxcXs2rLt4
-         z5vQ==
+        d=linaro.org; s=google; t=1797499040; x=1798103840; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=;
+        b=AMtraaNin0/rnuxxskbVKGJWbL8VbRJFrffl4Ic8xLobXP1LmFJ9yUhTrxIbQ5wpEa
+         xaGyoaSxZYyjEkhZvYS7TcRFO8PuKdjLLZdv5TZfLB1nRZVsME/P1qO3T4kyt9xOpMLp
+         5PI/cdtL3wBgPUh1nRD4LNTosV6Hz/NqYbl/dG2TcpmcVAdq+xl2Gk3A1niNrlJbAfJP
+         ZadJZe2m8c0I3UcL2fUetzJoS32XXeR/uKfn0nr77k1LlOEk73YhAxfeZDqGbx3rJ5tK
+         MrFfDgysB5+igD0MMi0jGW+txeQuLqnKNbWVXbdfxrrOJAX4NCj+CSIf1GoBxplEiUon
+         avVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499038; x=1798103838;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yIY3mXoEoygql4LKU9Lmp4Uf9aHOjUS107RAq3kH9KI=;
-        b=fKe41n/IGnCzMWzQC1wor+STpRayvFbP+Kle0VAG/PRE8lVskRZjyqt20G3xF39FCQ
-         Zmt2qj+Tiv5KESE/rKTDCGAdmQtn8OC0WE7cxGHQlZZ2lNCw1OxEPNb0mCFTymSqhheE
-         Rn28t0+FBiayzHmztqAh421p9xbi5xRlxyiyz/5nfIdw2jTg6SCc7YYdZqd3X3TIgGBu
-         Zte6LJLYMbKe/R90UEMFPwlUy1VUbzbM/f9PXVY7Nridu6HcH9yVGBmk6y4KabXV3V0w
-         ID961lkyiz5PGKlNGAcuWNHupy3dofTfw/ybGUwHnBWi/oXVYoedntZb/RdqIoZjFXH/
-         /BUg==
-X-Forwarded-Encrypted: i=1; AL+hErFusuHiCRCI/XnnwR+AYkW5gV8973FEHqpIZB0ofOimMOD2FeLkfOEfn9jDi1KaLqWgSY7iHz0poyJP@vger.kernel.org
-X-Gm-Message-State: AB4q+uHecC479VGi04VHO4p27P7tT53g2eRUxgzV/EJ8xwYN7haoLoBR
-	bubKRyJSDeNGAoLlmUzneN+t/5jfrwXgRgY1sBZ0dqkiNkDsGKkwYvxIgLihS6KfKthro2imbIS
-	zEHPoLB4=
-X-Gm-Gg: AZFdTZdwBV1IuTrXvrbUmYhiplKvHn4hP3MS0rRP8rCqQyGhCarxPpoggJqZL2/N/BC
-	OUqjpiFwgmXrG3u6mTgPQCykykv/K4M4vKphxJbrx4jNALYKTnp5ne3lb5hYyN6jN41Fe3UCsQe
-	rqTULC0yO5XnUa1teCnL6xdv+IU7jt7i36thLoDH5/xv5EOKf6vsgHoZaR8LPH4oDj+n2Ftuqnj
-	pqqSiG3VvKScB2/bI9mMXxF4FPWUWtAegZzNa8oGH0FXJhGlQUFWSiq/xgRRg/cGSyF4mJePcbi
-	ZrZ0auP8NxcArbkLwTYzVSGv/1g1ysPmwHjL0eFQ09RtSCOoYKhRD++1EqGRg7lav5Jyo9JMarb
-	ZlcznFO4Aa3a8tEGD6KOIHkupR2sDunO0Je8Pa+c2vmOO+8A0o+vfQ4ChZuffkDSKZWpDKBnXiS
-	Wd4Y3e7UXj3U2KLnQjfP+YSkcCV7VOpua4/pt6ZMaQq/rBLnnZV29bfwyqi/hFQKECKt/I1aq0g
-	PiKJmZHK9e8BjWLhV5yxuy1W3jf0Vt5Hd2+ELj2sRQUwz+fAsjgCXG4MFKe4LlOZFYON83EyIr8
-	Px02R8S0DFgSIO2m7/g5j7zk03kvR5251D7+UusJd91LuRcVVHXWMfgUbcjgDCk=
-X-Received: by 2002:a5d:5946:0:b0:48e:5550:c64c with SMTP id ffacd0b85a97d-4ec1f58441dmr1433329f8f.14.1797499037773;
-        Thu, 17 Dec 2026 01:17:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797499040; x=1798103840;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=;
+        b=XcjEYzOIsFVv1c3gZRx06i46ezur/Yd5Gr/ZEbDe7ONnOj4Z0L2tBz7hIkLtPIqP+R
+         7hnXfbDfslvYJNVyIXhfMz3WedEeZzyBA3+9goYyIXvSDY8nD3duPZ34V0I1oMfBwxbe
+         +TEmRfptdWJOSa69Y49aoZGbaspDWpGBbvXINfin1AvmgdGbNbUzrtrpWM6mDDTtdwV3
+         +Evvmm5GY/A0KEP7tHqSnQL8IKGfIRAh7mXqv/3jyZ28kbW+UvCC+mllDyqvvJmPZptW
+         Fs/qB5J8a84fY+V7hiV+knlF4a8E5BJmKSeYw2WpNC2e5bAQYpPGxVgyhG1S9pLBZ8xz
+         QxLg==
+X-Forwarded-Encrypted: i=1; AL+hErGGL182cbtxMjpW26QR8Zel3qt3Cc2xajToUXNyJZcbJGKXOikk5aMX0vsasROpGGkZsY/BAUkzmZpY@vger.kernel.org
+X-Gm-Message-State: AB4q+uF63kqqJFp213WvTrsnIRCKYsslJYNISoz8qfOYOlyk232WswoH
+	lVRxSdn4pQVd7Xylr984kfdlTdUVS1XXdfb1GC/VF/lpxNlHukMqwfYaOBIwTuxGya1ty+ZomK/
+	5h5cfgWc=
+X-Gm-Gg: AZFdTZcKzo/s7HGIsjfdkCp+l7MGsW4qtGxY/LKYojIHQ7b52uarzbsImNExlTBEdHS
+	5AmorIUiKlZ1UHPi+5n5Sz3M3wvmwKzrvTSxE/xKlwuL9yVeChmgE7ZahuhyS4RyHhWjziCQDWr
+	0Tyd4+N6FWexiCFk+r0dE/JptL4sDKRbZJORQtWTw5RFPyTJ+naEFKN7veF/4WrFsz1RvjAMMoK
+	cFrTkB2eT/+hxXMNsTpVgGXcP2ElzHTMv7Tt+0nU89eZV+Lo56FkM4oNzdXDJHde957mrNWl32+
+	y1iEag1DlsYHjyObeP2HajIhg7dbPaGKFg7GRp6Yt06h/AXlc2GEAVU10aKgfYdDZTX8bBim3Sq
+	FEAA6W4D0Eq0dkYSXms9RRy0OgJDa6Go9zGrcObXqSKyZQagTFQtxEVQ2iDYEb0mYozK8hXgy0u
+	0xKJXeYP4uZyA/t89MlkucX/EOFvx6ux0vqGNeicdss/cQsTA/omOifR27GLEzD6sOLd7kI88cd
+	S3C9rJNJam1Cv6ObS/itdP1RuuPtAdlqLItkx4fi+x8jgyZZ5VtRJMEVtXm133lcwmaXfDBPrhJ
+	jEpkzIStgTDgOCmIQ0e7zYkN0vZIdqcTaI9I6bTBDImI821xoNLvaPewsUe5PPQ=
+X-Received: by 2002:a05:6000:1869:b0:4e6:ec77:668c with SMTP id ffacd0b85a97d-4ec1e8fb166mr2259236f8f.48.1797499039797;
+        Thu, 17 Dec 2026 01:17:19 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:17:17 -0800 (PST)
+        Thu, 17 Dec 2026 01:17:18 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Subject: [PATCH v2 0/3] clocksource/arm_arch_timer(_mmio): Make timer work
- on Qualcomm MDM9607
-Date: Thu, 17 Dec 2026 10:16:21 +0100
-Message-Id: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
+Date: Thu, 17 Dec 2026 10:16:22 +0100
+Subject: [PATCH v2 1/3] clocksource/drivers/arm_arch_timer_mmio: Register
+ driver earlier
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,11 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGaoI2sC/32Nyw6CMBBFf8XM2pq28nTlfxgWpYwwhlIzRSIh/
- LsFXbuYxcnce88CAZkwwOWwAONEgfwQQR8PYDsztCioiQxa6kxmshSGXTzbiZEcsnCOvEDD/Sw
- aLHOVpuW5wARi/8l4p/e+fau+HF71A+24DW6JjsLoed7lk9pyP4+SfzyTEvFtVa5Vgbaok2tPg
- 2F/8txCta7rBxn9MGTVAAAA
-X-Change-ID: 20260609-arm-arch-timer-mmio-early-de97155938e4
+Message-Id: <20261217-arm-arch-timer-mmio-early-v2-1-2e3365a99012@linaro.org>
+References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
+In-Reply-To: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
 To: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, 
  Thomas Gleixner <tglx@kernel.org>
@@ -109,73 +107,49 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
 X-Mailer: b4 0.15.2
 
-While working on adding support for Qualcomm's MDM9625 modem platform, Jack
-reported that MDM9625 stopped booting, bisected to commit 0f67b56d84b4
-("clocksource/drivers/arm_arch_timer_mmio: Switch over to standalone
-driver"). The same problem exists on MDM9607. These platforms rely on an
-obscure timer setup where the global memory-mapped architected timer
-(arm,armv7-timer-mem) provides the CPU timer interrupts. This setup used to
-work fine before TIMER_OF_DECLARE() was removed when moving to the
-standalone MMIO driver. Without a timer, calibrating the delay loop never
-completes. These platforms are not fully upstream yet, so this is not a
-regression.
+On Qualcomm MDM9607 the CP15 counter can measure elapsed time, but due to a
+hardware limitation the memory-mapped architected timer must be used for
+timer interrupts to advance the jiffies counter and wake timed waits.
 
-Per discussion on v1, the goal is to avoid restoring the TIMER_OF_DECLARE()
-code path in the MMIO driver. The delay loop calibration can be bypassed
-using the "lpj=" parameter on the kernel command line. However, with the
-MMIO driver registered at device_initcall(), MDM9607 still hangs in
+With the current setup, registering the MMIO driver at device_initcall()
+can cause earlier initcalls and built-in drivers to run before a timer is
+available. For example, on MDM9607 this causes the USB driver to hang in
 ci_hdrc_msm_probe() -> usleep_range() between asserting and releasing
-reset. Patch 1 addresses this by moving the arm_arch_timer_mmio
-registration to core_initcall(), while leaving the actual probe code as-is.
+reset. The same setup boots with registration at core_initcall().
 
-In addition, MDM9607 has a working architected timer (arm,armv7-timer) in
-the Cortex-A7 core. Unfortunately, I was not able to identify any
-interrupts for it in the GIC. I suspect it is not wired from CPU to GIC:
+Register the platform driver at core_initcall() so the MMIO timer can probe
+early before most other drivers.
 
- 1. The downstream/vendor device tree does not describe an arm,armv7-timer.
-    Only the MMIO architected timer is used.
+This also helps for MDM9625, which has only the MMIO timer available (and
+no CP15 counter), although booting with lpj= on the kernel command line is
+required in this case.
 
- 2. The CP15 counter advances and CNTV_CTL.ISTATUS is asserted when the
-    virtual timer expires, but none of the typical PPI assignments deliver
-    a timer interrupt. Scanning all GIC pending bits via GICD_ISPENDR shows
-    no corresponding pending interrupt either. I repeated this experiment
-    multiple times, in different configurations, always with the same
-    result. The same setup always finds the timer PPIs on other platforms.
-
- 3. The little available hardware documentation does not list any obvious
-    match either.
-
-Patches 2 and 3 add a counter-only / no interrupts fallback to the
-dt-bindings and arm_arch_timer driver. Enabling this on MDM9607 lets Linux
-skip delay calibration without specifying "lpj=" and enables vDSO counter
-access and the event stream generation.
-
-[1]: https://lore.kernel.org/r/46A20F89-E208-4091-8B6E-B5C38BF82B42@jackmatthe.ws/
-
+Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
+Link: https://lore.kernel.org/r/46A20F89-E208-4091-8B6E-B5C38BF82B42@jackmatthe.ws/
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
-Changes in v2:
-- Register the MMIO platform driver in core_initcall() to enable the timer
-  early for built-in drivers that need timer interrupts during probe.
-- Add counter-only support for the architected per-core timer, to allow
-  using it without interrupts on MDM9607.
-- Link to v1: https://patch.msgid.link/20260610-arm-arch-timer-mmio-early-v1-0-ac17218ec8b4@linaro.org
+ drivers/clocksource/arm_arch_timer_mmio.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-Stephan Gerhold (3):
-      clocksource/drivers/arm_arch_timer_mmio: Register driver earlier
-      dt-bindings: timer: arm,arch_timer: Allow ARMv7 timer without interrupt
-      clocksource/drivers/arm_arch_timer: Allow ARMv7 timer without interrupt
+diff --git a/drivers/clocksource/arm_arch_timer_mmio.c b/drivers/clocksource/arm_arch_timer_mmio.c
+index 975c31ff5cfd..cf5f1c861a45 100644
+--- a/drivers/clocksource/arm_arch_timer_mmio.c
++++ b/drivers/clocksource/arm_arch_timer_mmio.c
+@@ -428,7 +428,12 @@ static struct platform_driver arch_timer_mmio_drv = {
+ 	},
+ 	.probe	= arch_timer_mmio_probe,
+ };
+-builtin_platform_driver(arch_timer_mmio_drv);
++
++static int __init arch_timer_mmio_init(void)
++{
++	return platform_driver_register(&arch_timer_mmio_drv);
++}
++core_initcall(arch_timer_mmio_init);
+ 
+ static struct platform_driver arch_timer_mmio_acpi_drv = {
+ 	.driver	= {
 
- .../devicetree/bindings/timer/arm,arch_timer.yaml  |  9 +++
- drivers/clocksource/arm_arch_timer.c               | 75 +++++++++++++++-------
- drivers/clocksource/arm_arch_timer_mmio.c          |  7 +-
- 3 files changed, 66 insertions(+), 25 deletions(-)
----
-base-commit: bd97f3b85fea74b184905bea1b8d8ea683fd691e
-change-id: 20260609-arm-arch-timer-mmio-early-de97155938e4
-
-Best regards,
---  
-Stephan Gerhold <stephan.gerhold@linaro.org>
+-- 
+2.54.0
 
