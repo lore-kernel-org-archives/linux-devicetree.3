@@ -1,133 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797475380;
-	b=ju9dCybwUZVHg2Pxp+myi7TX0w1hxCczkRRT9vr/PVArUrOGoI2z4i1TxePz/MLmR9hT
-	 3Ki1LOcRxp9s84sZDj0Gcb/eWCzqr8AxzeFhEwoT50mVhQnv5bZOWU4pswCnLZyFZTyaf
-	 MpH03okx/f8Bug/9snGWZs3F6Edz1GhkknrdGS62t4R4VFZZSIUpyGJ9pu/80tn+cDvUB
-	 FuypundJYiD6bWkSnq2fUJ+cncZIpG3o7xiIAA1xgNbO/Lynsc56OY9o+MFg12Kb0IF4h
-	 FAuwYcabdWV/yF0yDU+avtoVz3P23EcZsLlHmLoyOQA3zwHFzkxmfOVzy66kpQGsSfg==
+	t=1797475499;
+	b=3ouI/dz9oPVi9rs4QAmG8z5AaiUeH2xVYRCl/GOhUW8Ir84sIoKNl4Nb/BRQY+USVJlH
+	 RT2o5u8VASB4btUMuZdSdkXbqEh0phQwy6kDJhLa7pZ4UF6w1TNUzuq8JKQAuUcyU97H/
+	 JesZVLTjE6FQLkRz0wO/jWzjWA7+NcHJmKuh3/z81kFpZtYP6wpmlxu+Eov9P0FZGq8Aj
+	 lcOy+vYrPMfuLyqxzAJ8hm3C4C4MVBWixBDS/HlxM5EfHMhjpZUdoivKBneBaEQqAFiPA
+	 jn8PPRUO99t93O3LXsQVuAQuSsgpIz9sox+YRd44Iu+fnvIOKpuQvN2oTbjPWMsmzXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797475380;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=;
-	b=pYClIhQs7MgJObSn3PYnaBgZIRLNgwTxiFuqQpMhpR7/WCXwg2Fs+aKMFzwHSd0R/Jm3
-	 EKzxHl1aZJvHd8CR4l+gIQMt5xYkXFV2EHNmze2vUm3C+ELC/oKEOUtXqPwo9gPzuw4oN
-	 s5y7QEpRV4LTU1rOCmBleSZ+S/KJS40mxiC7UVqNWMvDLiJXjhlcmyQVvz8h91f6aZEfu
-	 83NX1NJpGe26BxQVXUacGIM4ZYobetkk5d0gS5f5V5n9jY//jZPMt8w1UKYLJKpX+XsZs
-	 wXF5s5wpYIY73xIgTh1RVSytbVoxBPqq7LhVNteb/YCNTlnI9zyOxRZUwbakAEk4cPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797475499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+	b=nzdyyt0z3NX1meWn0mVtgaFxajarkbkjqo6jtwEB0nBvoW3GmDM3U7jN/VXVP0vvxohx
+	 HwGwzicRL4iYlxONMAm0l/bS7oxijkUH/iEbwCbVaj7pwpVQrbUC8oQ5Eh5pZIjxySQfO
+	 NUj8N+Nb6LuRaR/1aJ43J2WJNhcFriS5lVh/9gJ4HOCUCe4PJ+EB2EU6WA9S9UxuThXCf
+	 TQGJupI9KyCUeTT7Z25qZTaaXtJjBgyBqgYKa76XmF0Y20fn4s3zurI3SQPxxvfSLvwdE
+	 7OYuoBhZJj5QcN4V7LTnpezOv5n+fGGUbU4FR3m1x+YzwXq3KPi1ug8mU1gVDFKCOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gahingwoo.com;
-	spf=pass smtp.mailfrom=gahingwoo.com;
-	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=W1qAKM2J;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="306WL/0K";
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B55E606A320
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 02:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B55E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBB7606A321
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 02:44:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBB7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm2 header.b=W1qAKM2J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=306WL/0K
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 4E379EC025C
-	for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 21:42:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 21:42:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797475379; x=
-	1797561779; bh=ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=W
-	1qAKM2J259xCOOTjXBUPBEmrrAfvAwXTxHsxYatnKpzzFhxrX2y/eMDQT8V44ZDG
-	10bcCkIkmtQ3YiIsFyraWAcEGBV69u9/iqfE+wNZXxpjYyDjo8zgV6YJy8QkICsF
-	06QT14I+ArIjLMapiscTysy67q0+Lb0QSghGvuo9D0tug1z3LdBzJmZ59E5zmlzZ
-	C/BANO6RFAZYzOfhv07x93YSUtgCR0YjunHA0tZDkvE9NSdNFtvWPy731OHc6nv7
-	Tgi8GRdMe/MRORqbur4nIpEvzo/zSjWHcNKyuNsSJEV9YPJse4izG+22JmNddJMB
-	SDhwrcseQlfg9xNoc0dUg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797475379; x=1797561779; bh=n
-	tsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=; b=306WL/0Kr6rJFh/po
-	TfMWNzYZvLNNoo01Pby2rLxFvCQoPlmGvgUOJfXr8QTRiDUyqAk+LZbahgNvwCX7
-	ScPSqEvwz8nRmQ9BLdOwntaQP4l9uGPRxxcDkBwCPctglhzihqPmnwri6L7k4WBy
-	Bc2wwcdhWNYV3BfRuSY6IGEkTK38utJPSYrDT5QJYP1vB8hq5Lq5Mgvlh3/FGaAw
-	cFITu++9RDu95REVte3h5zKSH9bb+NhP40quILWMoL2dXE6bnXzAr4W/OU+6rUF5
-	AeL+/zjvzzmSCPRsBi0kRCovTRZqavYYtD3OCkDfpsI651IUc4N4OwoP+TYF77KI
-	p+KyA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797475379; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm2:rsa-sha256:JzfFqKkv4wrsEvZe2TnxPKgpyXPDOVKWuxDX/fc35Jy2p4z
-	5DWnX49d4XTuEkNAJkJjnOCr9uJtmOVSLn8dz4CJwTRBvQV02Pa6r7u4Gmx4zyYZ
-	k+594kqhQOSPEVNUB9hKWzEg2Psz8q0Yc7Jsmm/GL8kyvBf46JM5EJ1Ubx8+whGC
-	3Bi/dx6z+fJi8AN5lQdq6W/care+sSdA7nys1b0kuDDp+e8/6YivCyQ+/0c503iC
-	Z0u3ZMU7vMwJpwhZlipSh6/OcultPYOQ+QMvf1qqlXshDY8wWDdA2vaQUUY3PdDs
-	sYqNpgDqj4UY9+nXft9kKfFhjubVgmH5eH3xwNg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:KQHjNYNguDXczqKYGVygMAtOW3Gov4FsimhfRMbsWTc=:ntsbsZpdYYjMvCoSb0WZLfjpMcTUO2w2/LaUL8EVFrg=;
-X-ME-Sender: <xms:MUwja_DjBSvIyp6k2ffAp_HJrP0scUy-bZlUfr4kRYbLAPesOrzmyg>
-    <xme:MUwja-748a5MV8QHHLCI0ju16VpnO20al9Ef7ffeaVVauBDNm3QRTRbg2VH2mJPB_
-    yRfPOZrbkwp7flvH_TnONKeCxW-5WnjDw2xP4CRTECNCP6gFmKvFt4>
-X-ME-Received: <xmr:MUwjazEPFJKvA5M8A7D7rNFW-k6Ct52uTvTx9chDmVWlHpuKSdr4zBvpqacuTDO7Xx9KczT7KIWp0ZKlwKiYE_1uE057OE0YvJG6H2FGWQ>
-X-ME-Proxy-Cause: dmFkZTFwBIBbTrXzj3xivXUhVMSdpliVCOnJFkNb6RnuTMBmCG6HowCIhuRkP/okTRtj7T
-    xAizMa62nHXb6OSRqmzQ2dL9Uv0OkXU2hTMAiCZS/eUsW5WDCnn2UXqi5LJ9wEziBS+IDZ
-    ZeW2PYNj6YYzaK6454jGEA54LB8PU1f4IQRrPHzBDPlqOptTNldd+a48+nbQ/A55raXgtU
-    fVGaGrg0TaEavGqYQRgXpIWtPEdISTrHzm/LSZWFl4oPwNVXBac/Q4kNXBjKC5mhqv3Uql
-    EHkPZkcDa6Hl2P5opLdEe7dgYKXZmn8eQ5X0TFQQ/d+Rzo9+xKsJA7K8edCLltMiMfMiQv
-    WEO5zAAy4B0DL17IMBQkJVnHCpg27LIddiBXXkFV89o5m0RD/Pj/gu1XKFpguf7JS3OZwk
-    szcidKRy9c1l9jrY+0JKmCRiXntnnCuCl9UNZrQR/80eOKbqfcwx1sjVUfc4VhjfZFKhLz
-    ABWn7oSAv6fzm4B8zSyTd8EF4IP8Qykf0sCu1IGVr/JSzi+9HXqyqKh78UuwYzGtdnWbHG
-    t8mAmdari4Mq+22yll9GUR30WArXd+Ind10TS1DHy0VFnefYscZ8srj4CMDJ0rmTJIsafI
-    Mjntx7TgdvaCkJn0vNSABj971Yxx6OLzD7YBHNwxYBumBB8wtevJvDUwRtFw
-X-ME-Proxy: <xmx:MUwjaxT8lPMClE6um71JZLKtaGQ25R1e-CR2dAuEA6djSAyEC1F2fA>
-    <xmx:MUwja1dSBioVehDI8qbNn2VCIrTz4RkeX5hvyQ2hRc8zMGvRsM5bow>
-    <xmx:MUwja_gCYZraZR0w-rALArg7nWVnRCOpdI9RnyAOxUQtdb2lNY8ckg>
-    <xmx:MUwjawK2jmr13M8lojah-GgovkbrUN0ktnrYk3M5kd4ElUSxKVyn7Q>
-    <xmx:M0wja6Jj0wZX2Rzrke2Jo3xLwyTiGdH0uo-m01kCqtbFqFn3cL4DiXIn>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 21:42:52 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>
-Subject: Re: [PATCH v8 12/13] accel: rocket: Return the error when a job of a submit fails
-Date: Thu, 17 Dec 2026 15:42:30 +1300
-Message-ID: <20261217.reply-v8-12-sob-2@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217001735.3242899-13-midgy971@gmail.com>
-References: <20261217001735.3242899-1-midgy971@gmail.com> <20261217001735.3242899-13-midgy971@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kH77UFqp
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so2176925e9.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 18:44:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797475498; x=1798080298; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=kH77UFqpHA+qyhG2TcT7XOnm7CfJB67kG5kV+yfl3VYcRsIvyteID87u2JejSLVdY+
+         Q3cUSP8XOpXclcuuuzEj7mQy/QkG9AVMaidTXhDZlOEdyzGxBom7epVAPQMWcMS4zg0A
+         3UBM5FZXh1kdurfrNF3wQ2O67ReH5EmsA2UT+4D4TA8j4dnuaNqQkTu6zuchX93rccMy
+         44ZpP/1MDV6FuLoLj30SGfDjgiDso9EPwJeEms5wmiv+0cGNGYpgDYgiWK9NQiG5G7hi
+         dgEODoEdI9W9yZowcZisj260mY/hA+R5v8/0fMYjtltU15ZekmOteKSfo8NGkT39ltz8
+         acgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797475498; x=1798080298;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u/Qa5GpHJGl32psSelKjdnB8DMYDUQIbzLRwYGdBH4s=;
+        b=kM+EkM+iXtXHFS1HQl20JkRYLogvM3wHt4ABLqEbmjHdbOd1VZzBAW8l9jMzLpB7Cg
+         nVkX3vfVfTJ/ux5NqAKHtr6w9HUkWWvReSLMcW4hCHqtVLj3ghG6Cp8ioKt7S8g5MU3U
+         yKDrx2MjMIf9jvaX/+d6Tz2ORC536CUtdjIW8pC88mEhWFDE6XxYS9iA/jeZxjIDV7S3
+         BUAUYVZIi+5Z9DkW4vyPkQvaBL39zT5R7kH249yO7FBCTDUJm0Fx8GPnbRgz9RHewtqh
+         i9asuW7pbx0zm8U1S2pB5r6TEwvrC4U/4e4EFASEu/hkFyO+lDyStipQvz0ifQL8aN+e
+         xS6g==
+X-Forwarded-Encrypted: i=1; AL+hErFhgBNFefSn65rpe08SWmoKuXtqLg/6KCWeeM47Ioo65ldMb7giFaGLnhea7Jmb/d/lismkttCko2lO@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz67AEGXdK6oIPkOnqJn8PpfndJHl34hRnvWyHpKJV8wi0w44s
+	oeXzSA+lOTUwhgHeGcXgVQ9oP4XJ7Up7GqUoUXmYHwERW5IfpZqG1zivyXu/bfP5470=
+X-Gm-Gg: AZFdTZeTBcuH76chYY58Vu8sr3qsZQwwWCKEFkwZANdXl4SI5ox/Zy9ptKBUFPHnCpQ
+	bnpXD5AZghPA7KuQENkRM71bL/Lpd8Ei+kJTivWzK0T8tb9Vmc4JIVxUyOhmjCDP/ic1FobUKrc
+	XNujSQ3koUhQ9tNxXDHaWJT2c6HbxTXgd0usUfMY14y6LdvhhbB8b1EpzTcfZWKaE128kP+RSaQ
+	+jBocGIicVD2/jThyV1uU2dax3Sqd1xTv9+ufwHL1c3CXFyVoKK9yXZEOk0fKOl16IVntZ5wZLA
+	Dr5M039QvNFjGvr0hVIk8YL7NmQ0Xn1XQN2vq59EpaN5Fg3QGSTyQhBG571RltDxRrtI7hc3n/3
+	sS2QfeHBAFWL9m81XM1eEZvfaPnEFxvlp8S+cOdAewQ2ZqzCtKb21dcECQT1BF1e19iGn1dwKWK
+	daqpS/E4JtAzFFJmyyaewr7YivmGA66XUh9he/k6vFzLUNYJmSeERcuYc1MDyn9otYyYmC2DcVH
+	IBm2XtfDjjGOWP0j74kk49fpuc9MjDnxmCo0+9CapPldC52j3LavTVK+b/79c28Y7lUElagKo/E
+	OFKUBG0KxifQAqkm3MJNjg8TN4/AH0VZz3gDQyAWuFbaOHSOxzF3ur3qNzDxZsK4v84Sfb040E6
+	6RCZ3PKwE8rTiG1PquvShXCTJGlY4Ru4WqsXvjuHrUsD3/AukSQJeSwkPIZRiGeBPxjvtiaE=
+X-Received: by 2002:a05:600c:46cc:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bd9e139c9amr6810865e9.33.1797475497836;
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
+Received: from [192.168.0.10] (catv-78-139-0-46.catv.fixed.one.hu. [78.139.0.46])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9281374esm46556505e9.0.2026.12.16.18.44.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 18:44:57 -0800 (PST)
+Message-ID: <3ba843337e865b11718f41720c48bf9010569c44.camel@gmail.com>
+Subject: Re: [PATCH v2 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
+From: David Virag <virag.david003@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Van Sebroeck	
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Krzysztof
+ Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim
+ Akhtar	 <alim.akhtar@samsung.com>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Umer
+ Uddin <umer.uddin@mentallysanemainliners.org>,
+ linux-watchdog@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-samsung-soc@vger.kernel.org
+Date: Thu, 17 Dec 2026 03:44:56 +0100
+In-Reply-To: <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+References: <20261214211201.1020786-2-pmenzel@molgen.mpg.de>
+	 <20261214211201.1020786-6-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -137,26 +107,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Midgy,
+On Mon, 2026-12-14 at 22:11 +0100, Paul Menzel wrote:
+> The Exynos7885 has two watchdogs, WDT_CLUSTER0 at 0x10050000 and
+> WDT_CLUSTER1 at 0x10060000. Both are controlled through the same PMU
+> registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET 0x40c,
+> RST_STAT 0x404), with bit 23 for cluster 0 and bit 24 for cluster 1.
+> Select the variant with samsung,cluster-index, as on Exynos850.
+>=20
+> Samsung=E2=80=99s vendor kernel for the Galaxy Tab A 10.1 (2019) uses onl=
+y
+> the
+> cluster 1 watchdog, through its "samsung,exynos8-wdt" variant (mask
+> and
+> reset status bit 24), and that kernel=E2=80=99s log on the SM-T510 shows =
+it:
+>=20
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 ffffffff,
+> MASK_WDT_RESET reg val: ffffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:=C2=
+=A0 feffffff,
+> MASK_WDT_RESET reg val: feffffff
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set fals=
+e done,
+> mask =3D 0
+>=20
+> The cluster 0 watchdog runs from reset (WTCON 0x8021) with its reset
+> masked by bit 23; clearing that bit and letting it expire resets the
+> SoC with RST_STAT 0x00800000.
+>=20
+> Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
+> both watchdogs enabled and `s3c2410_wdt.tmr_atboot=3D1
+> s3c2410_wdt.tmr_margin=3D60`: both probe,
+>=20
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10050000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+> =C2=A0=C2=A0=C2=A0 s3c2410-wdt 10060000.watchdog: watchdog active, reset =
+enabled,
+> irq disabled
+>=20
+> and DISABLE_WDT and MASK_WDT_RESET then read 0xfe7fffff. Closing one
+> of them without the magic character, while the other is still petted,
+> resets the SoC 60 s later; in the next boot, RST_STAT reads
+> 0x00800000
+> for cluster 0 and 0x01000000 for cluster 1, against 0x20000000 after
+> a
+> software reset.
+>=20
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
-12/13 in v8 went out with you as author and my Signed-off-by first,
-over the new -EAGAIN hunk I didn't write. If you rework my patch,
-please either keep me as author with a bracketed note before your SoB,
-or take authorship and change mine to Co-developed-by once I've seen
-the code. As is, I can't sign off on that hunk.
+Tested-by: David Virag <virag.david003@gmail.com>
 
-It also doesn't fix the issue: Mesa rocket (rkt_ml.c) uses drmIoctl(),
-which loops on both EINTR and EAGAIN, so mapping -ERESTARTSYS to
--EAGAIN still replays queued jobs. (My v6 wording was wrong too, since
-drm_gem_lock_reservations() can return -ERESTARTSYS.) The real fix is
-the two-phase submit you mentioned.
+Tested on jackpotlte (Samsung Galaxy A8 (2018)/SM-A530F) with both
+watchdogs enabled in DTS, both with soft_noboot=3D0 and soft_noboot=3D1.
 
-For v9, I'd just send v6's patch 12 with the commit message fixed to
-note the -ERESTARTSYS replay risk, and save the two-phase rework for a
-follow-up. If you keep the -EAGAIN hunk, please drop my SoB.
-
-13/13 looks good now, thanks.
-
-Jiaxing
+Best regards,
+David
