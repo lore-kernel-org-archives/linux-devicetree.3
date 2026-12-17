@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510422;
-	b=QoyLPxJLimyhfHSQ+yX95xp7/59FxAZPxsjUs/cVNViVE8zT+O2voyejsgqZyU63Jarq
-	 IzMtl4V7RbvR14yhTnFIaMvJCU57zADATk6g7PXi66sW5hzT/kfO6Ak7v11FWpnPqugq8
-	 nebVYK+SlIuGK80zaHTmMupEbw6DSIBSmEc2fJvvmrZyZ7oUsk6IXryM/ucYpqi5Mcm16
-	 Lv0PMD48hasXf4QIUSdM+Tkv1kqekIZBQr/qunQqgvkK3XF1EiUTdmdqfSuaHH/QVPKn9
-	 l8/20ytVIZzeCcOwe84zql9A/WLXRnsV/INXVn8ohjur50k1FdxKOWZPnGIzukc3uvw==
+	t=1797510423;
+	b=MMdWrXa/kO/WfWE5bg1JfR+xrnFRrB1MOcmOwu07fwUQZ+WgF+vlL9XEpM9F+QfX48E5
+	 o5FVyS3NFJKtylSLDJJo602a/pGAIGvpB9tyy7AY7nztSEzmLkZqYTg8hoWjkhv4An5kz
+	 JAK6T4sOX0I73wBb1An/Xpa03llRgBOO8CFKC1ceqXSx2KDTcWz9NSW4D8+XpIu88HNz5
+	 XAD2GcGfhe1zKD3hhpIKhXqvlMo9x2GuX7nvHSzaYEWhi0pDSY0iHXjHuldr+vwuZE8O+
+	 YD/YXF++3mon6l0OK/BaF4Hda++2RB6dAEQLZSd+jfDS9UTZWQ9a3oICYuuSIS/iAXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510423;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VWywL1s1S19AvTpGh3AVqXknCZ18/FrO4nmurt4K938=;
-	b=mDVvngNyP8f1QPzt326l7ves2rG2Lo/5xpkl8gotp6YSv4n9Cl/uY1rEohPSFh3mIX3L
-	 2ejcSimhpntFthjsW1YR9lxHvoGVVIPmgg9arNOxIOJiDF0DGNwaIg9dW3lt0Uv1a8H2k
-	 mGf4n0KfLzpDA8Wzo6GgFbVH4HzgplyItBiOQSYHBnkxM2/HtDncYPCSE99XCFgFjXovJ
-	 QNUFT2eUjYV/UHinl/zX3KmH7Yj36k7LuSbl/N0TJgmthJeb4znz72Zdqtuz3QdssjV8s
-	 oXtYqIbuS6p/UZHyzAi1ukh61StervPmj+h1Sh/Iw7o4jyrXSad6iQoy31UUuW2Bi+A==
+	bh=5zq8UOqqvh5vBcNDbG8ppyOI9s7E/+eWKOMcfNQRfgY=;
+	b=oOoGnT1xhQ8loPkyJSc0cCAtjBVRmumNrsyzwIvXG4NWIePEO01wB7lYKeXY8s6IEiiR
+	 iQ+hcCVtseMKnSTxaYQ6iES1N2mDK0KQo+2XtVeubYb1Izlu6DMmJfd5BY36tB9h0FqBP
+	 1rXBloBQ8rJpL5Pk3xzKziT6sznHG52/+YzPGWFnY48wbHcUeZeaGPsk0znal3Z9MhXET
+	 9ZD/GNXRwHfDUnxsfjwI4aD8Wkgs/dD3Q5mLCWUSaXVQ5v4TLS4Nz2XCRuqOqJnEtKDcv
+	 lFmJJD/Qg7vqECWa2LQjL11Dfqt0KTmnTbWRud0JAlI3ea8W9RZOywmJKLJQy6OEJ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7QqfGhP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BInRYR1l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE4F606A32C
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B4E606A32C
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7QqfGhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF041F01564;
-	Thu, 17 Dec 2026 12:27:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BInRYR1l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112551F01564;
+	Thu, 17 Dec 2026 12:27:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510422;
-	bh=VWywL1s1S19AvTpGh3AVqXknCZ18/FrO4nmurt4K938=;
+	s=k20260515; t=1797510423;
+	bh=5zq8UOqqvh5vBcNDbG8ppyOI9s7E/+eWKOMcfNQRfgY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H7QqfGhPG/NyRiUzAF9rq6IeRSG+lK3cwPx58wJ/+PwiZYc3RWSjG2lGqCnF5jYce
-	 Vf36U1WzcdFdvp8799PlhzEwn6WuI2Z7W10IlxVBIDnvVdWjOVI/2pyRIJpCfM8iIv
-	 tpo8wIf7+071Lrf2TXGT9cbzH7g6NV3R7Rm9hVlSUGumwBqTD72Bxx3Hls3DTTZVOn
-	 IqqZicLNImathdo8HZ+7Bs78KXXKLpR9GOeFI3zzhE+PvJHD6hb2Ga1z1X0U1wjwAC
-	 Y7Th9LZXlbEuOk9+acClRzryf9ApN1Z37omUXMYscmlYb6h6ZLcgh+LQr7GIVNB3ei
-	 gKOuCbXZKTwwQ==
-Message-ID: <sashiko-outbox-275208@kernel.org>
+	b=BInRYR1lZ/QeZt1DsW718tTLjnZfc/q5MSfEVP5iQUbvFKxKDLM3NJlRxqrr+heI+
+	 2kE+aqrdWBMX+CA3sPSpfmKnt4exBnBDrMvsjGOuIoPVDFmCvPet6xHySbAgVBI+YS
+	 SBw30rPh55UAdMmzoEvzqSh7dl/sAr/HPTl0hja0pTa7YLlNUEJIwbZVHw4qCXlMe/
+	 TH4ok1JAVwFviTBUAxLwcUmNOhI11BacTHqmbObrieyD+7FTxsjCg6MehAGjLtJywl
+	 Be0WxF9HGml7C/7k7lBQ1pWZuOto3HiFmcax/D4HjNzAyh3QNtSc7WTRpVvDkBRX65
+	 4IBAEInt5/rMQ==
+Message-ID: <sashiko-outbox-275209@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 02/10] dt-bindings: ptp: Document TSCSS hardware on
- Qualcomm QDU1000 SoC
+Subject: Re: [PATCH v3 03/10] dt-bindings: ptp: Document TSCSS hardware on
+ Qualcomm Nord and Shikra SoCs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Imran Shaik" <imran.shaik@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-tscss-v3-2-28cc093b4321@oss.qualcomm.com>
+In-Reply-To: <20261216-tscss-v3-3-28cc093b4321@oss.qualcomm.com>
 References: <20261216-tscss-v3-0-28cc093b4321@oss.qualcomm.com>
- <20261216-tscss-v3-2-28cc093b4321@oss.qualcomm.com>
+ <20261216-tscss-v3-3-28cc093b4321@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,135 +63,125 @@ Precedence: list
 MIME-Version: 1.0
 Date: Thu, 17 Dec 2026 12:27:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: ptp: misuse of mutually exclusive pinctrl states
-  per ETU slice
-- [Low] dt-bindings: ptp: missing bounds, uniqueness, and slice indexing
-  on QDU1000
-- [Low] dt-bindings: ptp: asymmetric ETU dependency rules allow orphaned
-  properties
-- [Low] dt-bindings: ptp: coupling fixed QDU1000 slice IRQs to
-  board-level ETU subset
+- [Low] dt-bindings: ptp: invalid qcom,nord-tscss fallback and variant
+  split
+- [Low] dt-bindings: ptp: wrong 0-cell gcc clocks in qcom,nord-tscss
+  example
 --
 
-commit 460df7226d2d7b92c35c90a735a878302d3a5d91
+commit 0f90d0dba55611b2a127d3d4b1be4f3f54181a44
 Author: Imran Shaik <imran.shaik@oss.qualcomm.com>
 
-dt-bindings: ptp: Document TSCSS hardware on Qualcomm QDU1000 SoC
+dt-bindings: ptp: Document TSCSS hardware on Qualcomm Nord and Shikra SoCs
 
-This commit adds the Device Tree binding schema for the Timestamp Counter
-Subsystem (TSCSS) on the Qualcomm QDU1000 SoC, defining its register region=
-s,
-per-slice ETU interrupts, pinctrl names, and ETU slice properties.
+This commit adds the Devicetree binding schema for the Timestamp Counter
+Subsystem (TSCSS) on Qualcomm Nord and Shikra SoCs, declaring
+qcom,nord-tscss as the fallback compatible for qcom,shikra-tscss and
+documenting the register regions, interrupt, and example node.
 
-> diff --git a/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yam=
-l b/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yaml
+> diff --git a/Documentation/devicetree/bindings/ptp/qcom,nord-tscss.yaml b=
+/Documentation/devicetree/bindings/ptp/qcom,nord-tscss.yaml
 > new file mode 100644
-> index 0000000000000..e0eccdec41de8
+> index 0000000000000..1678a05960729
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/ptp/qcom,qdu1000-tscss.yaml
+> +++ b/Documentation/devicetree/bindings/ptp/qcom,nord-tscss.yaml
+> @@ -0,0 +1,120 @@
 
 [ ... ]
 
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 16
-> +    description:
-> +      Per slice interrupt raised based on an external event mapped to
-> +      that ETU slice.
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - const: qcom,nord-tscss
+> +      - items:
+> +          - const: qcom,shikra-tscss
+> +          - const: qcom,nord-tscss
+
+[ ... ]
+
+> +allOf:
+> +  - $ref: qcom,tscss.yaml#
 > +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 16
-> +    items:
-> +      pattern: "^slice[0-9]+$"
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,shikra-tscss
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: TSC register region.
+> +            - description: ETU register region.
+> +        reg-names:
+> +          items:
+> +            - const: tsc
+> +            - const: etu
+> +        pinctrl-names:
+> +          minItems: 1
+> +          maxItems: 8
+> +        qcom,etu-slice:
+> +          minItems: 1
+> +          maxItems: 8
+> +        qcom,etu-event-sel:
+> +          minItems: 1
+> +          maxItems: 8
+> +    else:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: TSC register region.
+> +            - description: ETU register region.
+> +            - description: Timer register region.
+> +        reg-names:
+> +          items:
+> +            - const: tsc
+> +            - const: etu
+> +            - const: timer
 
 [Severity: Low]
-Should the 16 hardwired QDU1000 ETU slice interrupts be declared in a fixed
-order rather than as a variable-length subset coupled to qcom,etu-slice?
+Can qcom,shikra-tscss safely use qcom,nord-tscss as a fallback compatible
+when Shikra is a reduced subset of Nord?
 
-Because qcom,tscss.yaml pairs interrupts and interrupt-names 1:1 with
-board-wired qcom,etu-slice entries, this prevents listing all 16 GIC SPI
-lines in the SoC DTSI and forces SoC interrupt numbers into board DTS
-files.  example-schema.yaml also discourages pattern-matched interrupt name=
-s.
+Shikra omits the mandatory timer region and limits ETU slices to 8 instead =
+of
+32.  A driver binding to qcom,nord-tscss and expecting the timer region or
+more than 8 slices would fail to probe or access unimplemented hardware on
+Shikra, violating Documentation/devicetree/bindings/writing-bindings.rst.
 
-Declaring all 16 interrupts in fixed order in the schema and SoC DTSI would
-decouple SoC interrupt wiring from board-level slice selection.
+Combining both variants also adds an if/then/else block overriding five
+properties instead of using a flat schema like qcom,sa8775p-tscss.yaml.
+Should qcom,shikra-tscss be a standalone compatible in its own
+qcom,shikra-tscss.yaml schema (or invert the fallback if Nord is compatible=
+)?
 
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+
+[ ... ]
+
+> +        clocks =3D <&gcc_tscss_ahb_clk>,
+> +                 <&gcc_tscss_cntr_clk>,
+> +                 <&gcc_tscss_etu_clk>;
+> +        clock-names =3D "ahb", "cntr", "etu";
 > +
-> +  pinctrl-names:
-> +    minItems: 1
-> +    maxItems: 16
-
-[Severity: Medium]
-Can multiple ETU slice pin configurations stay active at the same time when
-each slice is modeled as a separate pinctrl state?
-
-pinctrl-names inherits the ^slice[0-9]+$ pattern from qcom,tscss.yaml, and
-the example assigns separate states (pinctrl-0 through pinctrl-2) for slice=
-1,
-slice5, and slice6.  In drivers/pinctrl/core.c:pinctrl_commit_state(), each
-pinctrl handle keeps only one active state and releases pinmux ownership of
-the old state on every switch.
-
-Because Qualcomm TLMM sets .strict =3D true in msm_pinmux_ops, releasing
-ownership of an earlier slice's pins allows another consumer or GPIO request
-to claim them.  Restricting pinctrl-names to ^slice[0-9]+$ also forbids the
-standard "default" state looked up by pinctrl_bind_pins() before probe, as
-well as power-management states like "sleep".
-
-Placing all concurrently active slice pin phandles in a single "default"
-state (pinctrl-0 =3D <&tod_pps>, <&gps_pps>, <&hardsync_pps>) avoids both
-problems.
-
-> +
-> +  qcom,etu-slice:
-> +    minItems: 1
-> +    maxItems: 16
-> +
-> +  qcom,etu-event-sel:
-> +    minItems: 1
-> +    maxItems: 16
+> +        assigned-clocks =3D <&gcc_tscss_cntr_clk>;
+> +        assigned-clock-rates =3D <250000000>;
 
 [Severity: Low]
-Should qcom,etu-slice, qcom,etu-event-sel, and interrupt-names define value
-bounds, uniqueness, and whether slice numbering is 0-based or 1-based?
+Should this example use the Nord segcc 1-cell clock specifiers instead of
+0-cell &gcc_tscss_*_clk phandles?
 
-Neither this schema nor qcom,tscss.yaml specifies whether QDU1000's 16 ETU
-slices are indexed 0..15 or 1..16, and the example (qcom,etu-slice =3D <1 5=
- 6>
-with GIC SPIs 329, 333, 334) fits either convention.
-
-Without per-item minimum/maximum bounds and uniqueItems: true on
-qcom,etu-slice, out-of-range values and duplicate slice numbers pass
-validation.  The unbounded ^slice[0-9]+$ pattern on interrupt-names similar=
-ly
-accepts out-of-range names, leading zeros like slice01, and duplicates.
-
-qcom,etu-event-sel also lacks item bounds and any description of valid
-QDU1000 event selector values.
-
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-
-[Severity: Low]
-Can orphaned ETU properties such as interrupts without interrupt-names or
-qcom,etu-slice pass schema validation here?
-
-qcom,tscss.yaml only enforces a one-way rule from qcom,etu-slice to
-interrupts, interrupt-names, and qcom,etu-event-sel, and this schema adds
-no reverse checks.  With a variable 1..16 slice subset, orphaned interrupts,
-interrupt-names, pinctrl-names, or qcom,etu-event-sel entries all validate.
-
-Adding dependentRequired rules across these properties would catch incomple=
-te
-ETU configurations during validation.
+On Nord, TSCSS clocks are provided by the segcc controller in
+arch/arm64/boot/dts/qcom/nord-embedded.dtsi (#clock-cells =3D <1>), and the
+SE_GCC_TSCSS_AHB_CLK, SE_GCC_TSCSS_CNTR_CLK, and SE_GCC_TSCSS_ETU_CLK IDs
+already exist in include/dt-bindings/clock/qcom,nord-segcc.h.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-tscss-v3-0=
--28cc093b4321@oss.qualcomm.com?part=3D2
+-28cc093b4321@oss.qualcomm.com?part=3D3
