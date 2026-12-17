@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547399;
-	b=Oq+xGSw7wQW+2aIwmv1nCFgbN5ZtRD35zVkA/ejI+/9Ns3v9g4ZXsbV/wWDHdYnzYG8d
-	 u4cQi87W397D8lfxRLi1XNJgjzCSGwu03MQpXnVs7ohAiDdanp5VnqQeKGp5oaM+RvO0X
-	 fKl5r/Hsn+lxul8Yc7M5NlXURXcny9wbZs8mUqP9VOQdzoorL5W+sR8rPrU18F9EHoeAv
-	 aBNhNA288RoYY8c9ejRhHB1X8uFNt6iMljEmNd19erVrNCrtLfSY0h6TlxLuowk2GyFS9
-	 C03lU3Eo4rV8t8swUc90y8zNm3mMNARdLFWXM7+SzEOi2Gx4TBcJjF9iKXjHYpd556w==
+	t=1797547486;
+	b=SqbfdcpxQQvQeDWPQVT4F86BQEei1FsrHHSi4+droSRxkvsS5ZIZDAVbemJB3kuCaedZ
+	 6DFbknVWToysXDzjQ5uvpQpaBhak0plfPbfbH4HjatyGAy7Q456Y3JPf6YWHSO6d+t8Xy
+	 JiEjBvkfLGc6HeCtbO9QJgZ3xZmPPwm4FIShHOSYMjxBFzjyX8a2MvcemKQXoEXd5FLKa
+	 A+KvPXm74muumCuN9tXS5lRcQC/lI4UQRYSck2K3XEXhqr1t3c6fUCkBJsWDIgr4kLiOA
+	 p49TCDrr7+GPBAfI4mtxubhVkPjpZ3tARlFdep3U1Ykf9wo1l9nddrAOqpgx6l0NHCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TU99r51yDV3m67o3kvp5T/Yn/K3ATEtVz0RrwVps6Y0=;
-	b=ivU1KM84XAKfBKbWej+BCwRxOntwnBC1rdfdjpNaAC082h30xqwEMSmcF8laNs9jd5jT
-	 avyKbnecfHbQzDh8L7HgkaUIzVRxtuBvnY1eF3GaRjSTZzoFwD/yOFFNUARmfhAa6ZhLp
-	 1v1jOeofpLspJPr7SMHuPm4hsIWBJ6V3RcEfxEhMMZ4opHBbBrnGSK06ymnVqPbZRQhDt
-	 nwcMrBPwimzO6arPftC5O9D/gvO1krI0OARQdFc2KxyZeTb5vo6dM2jnh7ChfwbnhG7UA
-	 Q5y7XhseeAOj7YF57mX0pVtIcfh0zWQtiIhkrxzhKF6YEgYR2EgmXaoF4UONCTnCDcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547486;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qbHMzdlIIQH/10qa7D6aYaoLL8ZzXz8e75MOmNQPdJg=;
+	b=ipwpzV584ZOFUCm/LSJx9zS6ojDsdqqP4rJhcyOdMqaZzVtjSbM++9X+gpPJQw67Ed4M
+	 UoQcZ8DTv/1962//fUixdvRvZJbm/woDI5Yheh/6uMXTEonm3v0RaCpgjUDm8J6aUXwZ9
+	 MUU0pjagbwZVrHO/2zTfZU8w9v5W6Swi0lkY7ThUHc6wNk0pJ+hzpCJxAD/VLhwXyfeAl
+	 RCZZmc+2rFYlMiHhLAkUZYhSeH2cQH2XWRWmzVoXo9H8hbsWAirUWO8VvAF9TxBuVTJ/+
+	 GauwQxr+WNzn6JJOR6chg6Hl93YFoUrfXkqNiAVBWOZ02SuoSn6dtOOdQI03NL6Bjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IS4MiMpM;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFVsisX1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C85606A331
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 22:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C85606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFA4606A323;
+	Thu, 17 Dec 2026 22:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IS4MiMpM
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c56afafe3aso197892e87.0
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:43:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797547397; x=1798152197; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TU99r51yDV3m67o3kvp5T/Yn/K3ATEtVz0RrwVps6Y0=;
-        b=IS4MiMpMvOe+tGmIS+kfq0TFzqhc4yxb0RYu06+q/eRuAmulWhjJdLiYa7q/TqiUla
-         RMQjlcO3QxrD6ypJGpA/VqLJsPcs9E7kjPWWpcZ2MG8KMKC5aya4DtWlxu8kQ/a5xo4u
-         fh0Uv3+C4VzbcDJ171IyzqZvmEMjNQA+l+EBk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797547397; x=1798152197;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TU99r51yDV3m67o3kvp5T/Yn/K3ATEtVz0RrwVps6Y0=;
-        b=tECLIehx0+o1IrhLOQIIMmjmDi2pkn3AEniwDnXGf5EWfBFs0IKchQvOrDhQbQ+4R5
-         +JGCZ6NsI6wA5pXpmI3UJw2aPEqRan1FWVAzyO0g0i14dwR1Y9vjJE7VemtHBgg3HQF1
-         CRvjfMgmvN02/AkGtoAaClSL3xtTFcoi7OG2tFnfd0DWQwAlqFySKp23cvpzQ/Q4h2NA
-         Rm7KYfkkoYzcuGHaPzuPBblhvGgIPmhGKPOPyeFzhYNXjAAMOXHQjQDzoZDaMvv5flyP
-         1BUPzQvNtlbQJ4FrN1vIAxkwD7g+UBB+iDbmZGKrk952FIcZJ58PKPM3KipQeFThdx4V
-         vIJA==
-X-Forwarded-Encrypted: i=1; AL+hErHML3GbhkrAtrboLdfDUM9Baz34zFPPXKD3qVXG9j0VcqiG/NgHq95YcrFMCNLMDj5QFh54nVknupsb@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDuGTsPKBY0NdxjCll4lQZrn47Z3bu1QRN4XgrqSe9XEur/qEC
-	jZ5MktaWI2BlTB1AHDIVtrvA9t8HZfGGCF7viQCjs6bbnlF93X89fiQYqsVK/dMk8Bf1FHmsvJd
-	aV+AIMKhN
-X-Gm-Gg: AZFdTZdq3vfZDwNHu09NAQLVotzaAwGN6b/pR2qCLPSxJLEMMXbbJe44AmxGJtGOOp4
-	+3lfJEmxYf3g2cE95OXSGi1G/473CK074FhC8vpZzBwfqKEkHt02azB+XwoB93bwj70MWY32Jfr
-	/HdRjWOLwTuObM+Va7tkjhFAYW/zkEBP35M67W/fFiy0jACoNNAJPxKkhpJlhU6mtYBDHYnYZb3
-	UHIkRh/1+4E1pxXVvcHQ5WL6hViQqXD6yNvZqWkf62f68w6WS3FJUO1dnoLCnWP5JQA/buNH1MJ
-	XOzWF8NMZHxNEhe96oILfFTr3ivNU0NCncjmPQF25P//JSXjrbpwDNszRlPwtgR6mya1pP7mIsI
-	2yxehWU6l6TEQHWDuKeZquJ1eS+Y/0gfbslc4vvhT+QLoiIqW8l7G3xrDTp2g/kb/aRco2uiOrY
-	UrnmaoAkuG4JhRWDX4jzptTuI0hptHG1wfdK2Yoe6j+C8OuZgQR1Af0YSU4kPWs788B0mFpmnuW
-	xbOPHHo2+V8o28h6wTjwGRd6h8d/cQZg+fBU27jM3krq3nZmz0tHBDFLwCv9wNhnEimU5U9rV0C
-	gRixijNxE6uwbJHTDImMtXwG4fMalgrGLq7mPdWU2vRuspDahwZbdlbzuL5XtwdZcM2IrdEqXR0
-	MP6cuxpW3gnGicg==
-X-Received: by 2002:a05:6512:32ce:b0:5c3:36ad:3736 with SMTP id 2adb3069b0e04-5c55aec2962mr904368e87.52.1797547396693;
-        Thu, 17 Dec 2026 14:43:16 -0800 (PST)
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com. [209.85.167.54])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bb95f581e7sm6579091fa.9.2026.12.17.14.43.16
-        for <devicetree@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:43:16 -0800 (PST)
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso839515e87.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 14:43:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF0xOKOpK9swSaEDq75jsOK3VCdEHDWsOZtAv4YR0h37dvCGpGbGBysvTLGnyLVnw6t8LwT6kU1s+4E@vger.kernel.org
-X-Received: by 2002:a5d:5d85:0:b0:4e5:1d33:66b7 with SMTP id
- ffacd0b85a97d-4ec1d6a4e11mr5463947f8f.34.1797547047902; Thu, 17 Dec 2026
- 14:37:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFVsisX1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58F01F000D9;
+	Thu, 17 Dec 2026 22:44:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797547486;
+	bh=qbHMzdlIIQH/10qa7D6aYaoLL8ZzXz8e75MOmNQPdJg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aFVsisX1hR9QcQq2HZZ9gWijpTnr+RGEHQJxV3f6j6H1hTh/XVh3VinpW0nsETlFx
+	 IN78xbGhT1Wtbvpa2jDuWHOHg33MbFUxrLHwZDldGDScAZyimZsl9mnwAVw7rLie6I
+	 70zxlR5SWo8iZm1lQVrp9ZjEu4AVsGce5QkRmwvVtG6i2NSOe20QpNlRhNmVi2CRLR
+	 gMX//d5QRYdIVXw7JmFyRV1LkGnMRzNUA9Kgq/vwZFLeus9c1M1V2FsDG28tS4MEAL
+	 8GiyGUkV5GXQWWH8/bHCwJDUKRecLcGkb2A0aqTVq6wVqfFKZNdEXn6Jgdm/FXJfu7
+	 vFGFJwn9sLXgQ==
+Message-ID: <sashiko-outbox-276343@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 11/18] iio: adc: s2mpg10-meter: add accumulated
+ energy channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QW5kcsOpIERyYXN6aWs=?= <andre.draszik@linaro.org>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -95,161 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216094143.440240-1-vamshigajjela@google.com> <20261216094143.440240-3-vamshigajjela@google.com>
-In-Reply-To: <20261216094143.440240-3-vamshigajjela@google.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Thu, 17 Dec 2026 14:37:16 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WkVrrvjX75=jTzdaJ97e1vWkUA4OGmvn9zqR+ta-wBoQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pwS210mVn7LuxwH9GpibhCGCosc_IatCT_rGHbDfjZjIDOY6ZnPR-6GMg
-Message-ID: <CAD=FV=WkVrrvjX75=jTzdaJ97e1vWkUA4OGmvn9zqR+ta-wBoQ@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] spmi: Add SmartDV SPMI controller driver
-To: Vamshi Gajjela <vamshigajjela@google.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Peter Griffin <peter.griffin@linaro.org>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Jim Wylder <jwylder@google.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, google-soc@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 22:44:45 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] iio: adc: s2mpg10-meter: non-volatile CTRL2 breaks
+  s2mpg10_meter_latch()
+--
 
-On Wed, Dec 16, 2026 at 1:44=E2=80=AFAM Vamshi Gajjela <vamshigajjela@googl=
-e.com> wrote:
->
-> +static void smartdv_spmi_read_err_status_dump(struct smartdv_spmi *sdrv)
+commit 817775d1e7d96d0e4431423c5512a62a0018da19
+Author: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+
+iio: adc: s2mpg10-meter: add accumulated energy channels
+
+This commit exposes the PMIC's hardware power accumulators as
+buffered-only IIO_ENERGY scan elements, using a delayed work item to
+latch them before the 20-bit sample counter overflows.
+
+> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
+ter.c
+> index eb75d273d8053..0c4624e4f1ccb 100644
+> --- a/drivers/iio/adc/s2mpg10-meter.c
+> +++ b/drivers/iio/adc/s2mpg10-meter.c
+
+[ ... ]
+
+> +static int s2mpg10_meter_latch(struct s2mpg10_meter *st, bool discard)
 > +{
-> +       dev_dbg(sdrv->dev, "No response frame & parity error: %#x\n",
-> +               smartdv_spmi_readl(sdrv, REQ_RD_STATUS));
-> +       dev_dbg(sdrv->dev, "Read data frame error: %#x\n",
-> +               smartdv_spmi_readl(sdrv, RD_ERR_INDEX));
-
-It feels weird that the above two calls are dev_dbg(). Presuambly this
-can't be some expected/common error since the only time it's called is
-right after you've already made a dev_err() call. Should you promote
-those to dev_err() to match?
-
-
-> +static void smartdv_spmi_read_req_data(struct smartdv_spmi *sdrv, u8 *bu=
-f, size_t bc)
-> +{
-> +       u32 addr =3D REQ_DATA0;
-> +       size_t len;
-> +       u32 reg;
+> +	u8 acc_buf[S2MPG10_METER_NUM_SLOTS * S2MPG10_METER_ACC_BYTES];
+> +	u8 cnt[S2MPG10_METER_ACC_COUNT_BYTES];
+> +	u64 elapsed_ns, now;
+> +	unsigned int val;
+> +	u32 count;
+> +	int ret;
 > +
-> +       while (bc) {
-> +               len =3D min(bc, sizeof(reg));
-> +               reg =3D smartdv_spmi_readl(sdrv, addr);
-> +               memcpy(buf, &reg, len);
-> +               buf +=3D len;
-> +               bc -=3D len;
-> +               addr +=3D sizeof(reg);
-> +       }
-> +}
-
-Officially, the above is broken on big-endian, even if it'll probably
-won't ever run on big-endian. I think it's slightly better as:
-
-    __le32 reg;
-
-    len =3D min(bc, sizeof(reg));
-    reg =3D cpu_to_le32(smartdv_spmi_readl(sdrv, addr));
-    memcpy(buf, &reg, len);
-
-
-> +static void smartdv_spmi_write_req_data(struct smartdv_spmi *sdrv, const=
- u8 *buf, size_t bc)
-> +{
-> +       u32 addr =3D REQ_DATA0;
-> +       size_t len;
-> +       u32 data;
+> +	lockdep_assert_held(&st->lock);
 > +
-> +       while (bc) {
-> +               data =3D 0;
-> +               len =3D min(bc, sizeof(data));
-> +               memcpy(&data, buf, len);
-> +               smartdv_spmi_writel(sdrv, addr, data);
-> +               buf +=3D len;
-> +               bc -=3D len;
-> +               addr +=3D sizeof(data);
-> +       }
-> +}
-
-Similar to the read function, the above is slightly better as:
-
-    __le32 data =3D 0;
-
-    len =3D min(bc, sizeof(data));
-    memcpy(&data, buf, len);
-    smartdv_spmi_writel(sdrv, addr, le32_to_cpu(data));
-
-
-> +static int smartdv_spmi_build_ctrl_reg(struct device *dev,
-> +                                      const struct smartdv_spmi_config *=
-cfg,
-> +                                      unsigned long clk_freq, u32 *ctrl_=
-reg)
-> +{
-> +       u32 max_scl =3D cfg->max_scl_freq ?: SMARTDV_SPMI_MAX_SCL_FREQ;
-> +       u32 prescaler =3D 0;
+> +	ret =3D regmap_set_bits(st->regmap, S2MPG10_METER_CTRL2,
+> +			      S2MPG10_METER_CTRL2_ASYNC_RD);
+> +	if (ret)
+> +		return ret;
 > +
-> +       if (max_scl < SMARTDV_SPMI_MIN_SCL_FREQ || max_scl > SMARTDV_SPMI=
-_MAX_SCL_FREQ)
-> +               return dev_err_probe(dev, -EINVAL,
-> +                                    "max_scl_freq %u Hz out of range\n",=
- max_scl);
+> +	now =3D ktime_get_ns();
+> +	fsleep(S2MPG10_METER_ASYNC_RD_US);
 > +
-> +       if (clk_freq < SMARTDV_SPMI_MIN_SCL_FREQ)
-> +               return dev_err_probe(dev, -EINVAL,
-> +                                    "i_clk rate %lu Hz below minimum SCL=
- %lu Hz\n",
-> +                                    clk_freq, SMARTDV_SPMI_MIN_SCL_FREQ)=
-;
-> +
-> +       if (clk_freq > max_scl) {
-> +               u64 div =3D DIV_ROUND_UP_ULL(clk_freq, 2U * max_scl);
-> +
-> +               if (div > FIELD_MAX(SPMI_CONTROL_PRESCALER_MASK))
-> +                       return dev_err_probe(dev, -EINVAL,
-> +                                            "i_clk rate %lu Hz too high =
-for max SCL %u Hz\n",
-> +                                            clk_freq, max_scl);
-> +               prescaler =3D div;
-> +       }
-> +
-> +       *ctrl_reg =3D FIELD_PREP(SPMI_CONTROL_VERSION_MASK, cfg->spmi_ver=
-sion) |
-> +                   FIELD_PREP(SPMI_CONTROL_PRESCALER_MASK, prescaler);
+> +	ret =3D regmap_read_poll_timeout(st->regmap, S2MPG10_METER_CTRL2, val,
+> +				       !(val & S2MPG10_METER_CTRL2_ASYNC_RD),
+> +				       100, S2MPG10_METER_ASYNC_RD_TIMEOUT_US);
 
-FWIW, the fact that we're jamming a "spmi_version" into the hardware
-based on a "compatible" string feels really odd to me.
+[Severity: High]
+Will regmap_read_poll_timeout() always time out here because
+S2MPG10_METER_CTRL2 is cached?
 
-I did a little bit of research here, and it sounds like:
-* The controller actually supports talking in both "v1" and "v2" mode,
-which is why we program this.
-* Whether we're talking in v1 or v2 depends on what else is sitting on
-the bus. This is more of a "board-level" decision. Thus, it doesn't
-_truly_ fit something decided based on compatible.
-* I guess you had a property for this in v1 but you were asked to remove it=
-.
+In drivers/mfd/sec-acpm.c, s2mpg10_regmap_config_meter uses REGCACHE_FLAT
+and its volatile_table only covers 0x40..0x8a, leaving S2MPG10_METER_CTRL2
+(0x01) non-volatile.  regmap_set_bits() caches ASYNC_RD as set, and the
+poll reads that cached value instead of the hardware, returning -ETIMEDOUT.
 
-Realistically, nobody will ever use "v1" here. I would say it's
-slightly better to simply hardcode the "v2" protocol here and take it
-out of the "smartdv_spmi_config". If someone ever comes back and has a
-reason to use the "v1" protocol, we can evaluate what to do then.
+As a result, enabling buffered capture with any IIO_ENERGY channel fails
+in s2mpg10_meter_postenable().  Leaving ASYNC_RD set in the cache also
+causes later non-forced regmap_set_bits() calls to skip the bus write.
+Marking S2MPG10_METER_CTRL2 volatile in drivers/mfd/sec-acpm.c fixes both.
 
-
-Probably nothing I've said warrants a v4 spin?
-
-I am nowhere near an SPMI expert (this is the first SPMI driver I've
-ever looked at) and I haven't manually compared the driver to the
-downstream driver or datasheets. However, the driver looks clean and
-well-written and I can't spot anything wrong with it. I've also run
-this through some amount of AI review and it is similarly happy. I'm
-happy enough with:
-
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-s2mpg1x-od=
+pm-v2-0-662d53412758@linaro.org?part=3D11
