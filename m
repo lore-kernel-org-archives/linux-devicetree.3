@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797537275;
-	b=aWv/PiUFu6n3TYlt0EOM84QMHGsmwTmaXpq5lhMT0RCeBqqcAIas+J9NmWNamOWRieU1
-	 8D05uRxbetNQjmxolz0pVzf7xX7IPMLWYFnEFrXolr3gQHi/e0PI/qOC+0c1Yz8sroYns
-	 85WHishfAos1A42CwnRBZhhAn+PCPHgTgKnGVF85uHdpC1Y+Xb/VK98LRaHWKwRzYIKHJ
-	 tajW15pY73fAO4hOLzR3Shy9xBAjXpc+68PWKxNA4sfKZ1y+EBICcbkaDD2Y4r8xyLph1
-	 X9wrdGeqzQfmFmx0Aewxoeb/sIEz2Hw6D5E6DLXe61ANWpxjmdIeMRTXFkVZAgZqNjA==
+	t=1797537295;
+	b=lLMIWSVjhYETeqJ2pa1bOfm9HggN6iBLJgPgQ3caAlyP/s+miH6m+16Tg5xyoCrml22h
+	 wWIm46oDAM2qxfeqbgB0a20pmFMBWDGNJ+RaWJ2sonh4qSmKUgKG3Ck38nRW+84PDArvk
+	 XDLqITP8sP6AQxL5zJDY7P9U/PY6brcpNxWoN61W/snwgn3EDxVCynYB0L7pVuRaO0DC5
+	 6oKxHoEUwKruWhwUJeei94AABNxyBCP5IzJv5TNXihWo4ocp9NZLtp1M0AHXW2bTrrB+Y
+	 /jEgs11eFzDF6vwrLf+PjMZoefSDiXqtzWH6dRMdfJ+yIYHyJJ8G4yS10AV6GRnNJBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797537275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537295;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=fqA1v9mjnPfBm5OJ+V39vwD5kc06goA/rlUSi9bF2lg=;
-	b=ei44w8zfSYrylp1KsP3DBjtCNoOgHihrKYS8aEPMlmg4bkRtqKhcFBCEcr9OnW18VZ6y
-	 tZHAZhmSmJsAW0JVy1FUBwC6qkk9qAJ1vAcsCeNLTBQbShdg6h1WNNfAMlgahCo/pLe5/
-	 cehuPdeZJa2tu+CdJ4Yxx9Wlk+laqAjSJAx7sqcbZ3LqRhGnCsAsUV+98oy6/1wAHN23M
-	 7D7i0DRZrJgg9RtzKwgyYUVWtS+pUCAtGXv64AKKAWgDlol5x34+2MvrGdWarlMAYHrge
-	 R6xhhiV0CFvbrtmJCUGIGxBBBDyiPdxiPoo/2BRI1o7xJRwlG86ZCykKD+ALJQTJRHw==
+	bh=D5jCbOUvDgqEHR7hUmCbgG9EUxR2elGThI0n4Z92Uws=;
+	b=4PoabEdF8jzJMffY7R1kFsYvVZNxeP9Qdm5K53A0PcLviO9cLf0ONVWbmNwIqHHcMJda
+	 unx2EzHfCyG+hGWclV3Kw4zC0qEFIgQnzMjb7PrQR5ctIs+H6sgmQyVf33/7duwFSjs+E
+	 fHDlq9zUpSJbGL9QiGs1upOax736PBdBYJiX7VVdqzzq3r3cREqptQDAecKIcETzcL2IS
+	 mTiUo+ngTzuYIC84xp9vgJVgQEuCJ53h83q7lUb2l5KEYs7FQ7XwkxNCwN6RWfe3GIXl7
+	 Jtg9ffiyt4da04BbF1PvUxEXMe2qvEA1PpQoBKEVqlwAanyfgBVFu/rhhLYDcRaMrWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2wRuYn0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AKSKdj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C9A606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A3606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 19:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2wRuYn0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B3B1F000DA;
-	Thu, 17 Dec 2026 19:54:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5AKSKdj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160681F000D9;
+	Thu, 17 Dec 2026 19:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797537274;
-	bh=fqA1v9mjnPfBm5OJ+V39vwD5kc06goA/rlUSi9bF2lg=;
+	s=k20260515; t=1797537295;
+	bh=D5jCbOUvDgqEHR7hUmCbgG9EUxR2elGThI0n4Z92Uws=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d2wRuYn0aZcYv+ddu74V7W948nZbgRizQaM+6LQZ2VDGmON6fmmcZo0G0K3oheotN
-	 p3RJKeHru+6zy9m9ZN7I71ge/pmiIhyLoxEYnxjwg15R6/F/KERA6j+ucTnoHZNGZI
-	 1ZAwZSmXKfuhpulTfOQx9fudcRCq/px9DrlCiBGwIwZ2EdH20tJ11V5dr3kr9nlxBj
-	 r9JZ6FkobcMB1dknj9xUcwRUppKFJTEmhmXL81kJSjU+Ycw7iTubfLpLdI5JvP23Te
-	 2uZGFojBowPi/kolJu43aqwUquJqPnF2LHjJlEyMA+592NgKH/Tp1HZeqNQZANDHI9
-	 nbQh2i6Nr72XQ==
-Message-ID: <sashiko-outbox-276089@kernel.org>
+	b=Q5AKSKdjyVflyRU9IgUCR83WikT0KIGm+RMMBYeeAAs7JM+tNVmGTLmmjHQ5i44or
+	 AmqLIJZZC4WgoklJaFechWlyXuJECr/DMIe9hPSPxNcGAPPZbmVvfnxFDlgN9LQ0ho
+	 HoRLahPsY3HwuK8uywrPLh1P18GC+quw0FmGFy0Du0RR6DKUl7rVCB8xuUINq0vhGZ
+	 toT5Fma0JUTBOMroAK4pA1FzJAQ6c7vCad3rEhhFme6KiWC0qoT5gFidMUPh+iCiuy
+	 ar09g6UVYLKHUX0v9OSg05yw8YAFKCwoadjcWlFseDmXW0B2FCMndOiSTD0W52zOCQ
+	 R2AxMByKe+H+A==
+Message-ID: <sashiko-outbox-276090@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 25/36] media: qcom: av1e: Add the encoder controls
+Subject: Re: [PATCH 24/36] media: qcom: av1e: Drain the encoder on
+ V4L2_ENC_CMD_STOP
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dipayaan Roy" <dipayaan.roy@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217184700.2460913-26-dipayaan.roy@oss.qualcomm.com>
+In-Reply-To: <20261217184700.2460913-25-dipayaan.roy@oss.qualcomm.com>
 References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
- <20261217184700.2460913-26-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-25-dipayaan.roy@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,192 +61,302 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:54:33 +0000
+Date: Thu, 17 Dec 2026 19:54:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] media: qcom: av1e: missing acquire-release barriers on
-  core->state
-- [Medium] media: qcom: av1e: stale peak bitrate after lowering CBR
-  bitrate
-- [Medium] media: qcom: av1e: av1e_try_ctrl() mutates grabbed
-  BITRATE_PEAK without sync
-- [Low] media: qcom: av1e: unclamped u32 firmware bitrate caps wrap s32
+- [High] media: qcom: av1e: av1e_work() drain races with STREAMOFF and
+  STREAMON
+- [Medium] media: qcom: av1e: av1e_stop_streaming() loses last_pending
+  on OUTPUT
+- [Medium] media: qcom: av1e: premature vb2_clear_last_buffer_dequeued()
+  on start
+- [Medium] media: qcom: av1e: unlocked gap clearing drain_sent before
+  setting error
+- [Medium] media: qcom: av1e: av1e_drain_done() races with
+  V4L2_ENC_CMD_START
+- [Medium] media: qcom: av1e: unchecked sub->id in
+  av1e_subscribe_event()
+- [Medium] media: qcom: av1e: spurious EOS on STREAMOFF(OUTPUT) after
+  drain error
 --
 
-commit dc2e9235d9b2072caf9d25d2062a766fca9c5657
+commit 98649bb1fdb0b799d015a615f243fac2b73d0ff8
 Author: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-media: qcom: av1e: Add the encoder controls
+media: qcom: av1e: Drain the encoder on V4L2_ENC_CMD_STOP
 
-This commit adds V4L2 encoder controls for rate control mode, bitrate,
-peak bitrate, GOP size, B-frames, AV1 profile and level, forced key
-frames, and minimum output buffers, deriving bitrate and level limits
-from HFI_PROP_CODEC_CAPS.
+This commit implements stateful encoder draining via V4L2_ENC_CMD_STOP and
+V4L2_ENC_CMD_START, submitting HFI_CMD_DRAIN from the work item and
+signaling V4L2_BUF_FLAG_LAST and V4L2_EVENT_EOS on completion.
 
 > diff --git a/drivers/media/platform/qcom/av1e/av1e_vidc.c b/drivers/media=
 /platform/qcom/av1e/av1e_vidc.c
-> index 9695e6d0bb38d..e7258c4ce05fb 100644
+> index c4041f2368f8f..9695e6d0bb38d 100644
 > --- a/drivers/media/platform/qcom/av1e/av1e_vidc.c
 > +++ b/drivers/media/platform/qcom/av1e/av1e_vidc.c
 
 [ ... ]
 
-> @@ -1089,6 +1135,128 @@ static int av1e_queue_init(void *priv, struct vb2=
-_queue *src_vq, struct vb2_queu
->  	return vb2_queue_init(dst_vq);
+> @@ -519,6 +534,45 @@ static void av1e_frame_done(struct av1e_session *ses=
+s,
+>  	av1e_queue_work(inst);
 >  }
-> =20
-> +/*
-> + * Called for the BITRATE cluster whichever of the two was set, with both
-> + * new values. A peak raised here is committed with the bitrate.
-> + */
-> +static int av1e_try_ctrl(struct v4l2_ctrl *ctrl)
+
+[ ... ]
+
+> +static void av1e_drain_done(struct av1e_session *sess)
 > +{
-> +	struct av1e_inst *inst =3D container_of(ctrl->handler, struct av1e_inst=
-, ctrl_handler);
-> +	struct v4l2_ctrl *peak =3D inst->rate_ctrls[1];
+> +	struct av1e_inst *inst =3D sess->priv;
+> +	struct vb2_v4l2_buffer *vbuf;
+> +	unsigned long flags;
 > +
-> +	if (ctrl->id =3D=3D V4L2_CID_MPEG_VIDEO_BITRATE && peak->val < ctrl->va=
-l)
-> +		peak->val =3D ctrl->val;
+> +	spin_lock_irqsave(&inst->buf_lock, flags);
+> +	/* Late, a STREAMOFF since then has ended the drain */
+> +	if (!inst->drain_sent) {
+> +		spin_unlock_irqrestore(&inst->buf_lock, flags);
+> +		return;
+> +	}
+> +	inst->drain_sent =3D false;
+> +	inst->stopped =3D true;
+> +	vbuf =3D v4l2_m2m_dst_buf_remove(inst->fh.m2m_ctx);
+> +	if (!vbuf)
+> +		inst->last_pending =3D true;
+> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
 > +
-> +	return 0;
+> +	dev_dbg(inst->core->dev, "session %u: drained\n", sess->id);
+> +
+> +	if (vbuf)
+> +		av1e_signal_last(inst, vbuf);
 > +}
 
 [Severity: Medium]
-Can av1e_try_ctrl() mutate V4L2_CID_MPEG_VIDEO_BITRATE_PEAK while it is
-grabbed, leaving V4L2 state out of sync with the firmware?
+Can av1e_drain_done() deliver a stale V4L2_BUF_FLAG_LAST buffer onto a
+stream already resumed by V4L2_ENC_CMD_START?
 
-While streaming, av1e_grab_ctrls() marks V4L2_CID_MPEG_VIDEO_BITRATE_PEAK
-with V4L2_CTRL_FLAG_GRABBED.  When userspace sets V4L2_CID_MPEG_VIDEO_BITRA=
-TE
-above the current peak, try_or_set_cluster() skips the grabbed check on the
-unchanged cluster sibling (!ctrl->is_new), so av1e_try_ctrl() raises
-peak->val, av1e_s_ctrl() stores it in inst->peak_bitrate, and V4L2 emits
-V4L2_EVENT_CTRL_CH_VALUE for the grabbed control.
+Because inst->buf_lock is released after setting inst->stopped and before
+calling av1e_signal_last(), a concurrent V4L2_ENC_CMD_START can resume the
+encoder in between:
 
-If userspace then lowers V4L2_CID_MPEG_VIDEO_BITRATE back below the original
-peak before av1e_device_run() submits the next frame, inst->dyn.bitrate is
-overwritten and av1e_session_send_dyn_props() never raises
-HFI_PROP_TOTAL_PEAK_BITRATE.  VIDIOC_G_CTRL then reports the raised peak
-while the firmware still enforces the old one.
+CPU0 (IRQ thread)                 CPU1
+av1e_drain_done()
+  spin_lock(&inst->buf_lock)
+  inst->drain_sent =3D false
+  inst->stopped =3D true
+  vbuf =3D v4l2_m2m_dst_buf_remove()
+  spin_unlock(&inst->buf_lock)
+                                  av1e_encoder_cmd(V4L2_ENC_CMD_START)
+                                    inst->stopped =3D false
+                                    vb2_clear_last_buffer_dequeued()
+                                    av1e_queue_work(inst)
+  av1e_signal_last(inst, vbuf)      <-- queues EOS + FLAG_LAST after START
 
-Either av1e_try_ctrl() should avoid modifying a grabbed peak control, or
-struct av1e_dyn_props should track the peak update independently.
+When userspace dequeues that late buffer on the resumed stream, vb2_dqbuf()
+sets last_buffer_dequeued again, causing subsequent capture VIDIOC_DQBUF
+calls to fail with -EPIPE.
 
-> +
-> +static int av1e_s_ctrl(struct v4l2_ctrl *ctrl)
-> +{
-> +	struct av1e_inst *inst =3D container_of(ctrl->handler, struct av1e_inst=
-, ctrl_handler);
+[ ... ]
+
+> @@ -658,11 +730,38 @@ static void av1e_device_run(void *priv)
+
+[ ... ]
+
+>  static void av1e_work(struct work_struct *work)
+>  {
+>  	struct av1e_inst *inst =3D container_of(work, struct av1e_inst, work);
+>  	struct v4l2_m2m_ctx *ctx =3D inst->fh.m2m_ctx;
 > +	unsigned long flags;
+> +	bool drain =3D false;
+> +	int ret;
 > +
-> +	switch (ctrl->id) {
-> +	case V4L2_CID_MPEG_VIDEO_BITRATE_MODE:
-> +		inst->rc_mode =3D ctrl->val =3D=3D V4L2_MPEG_VIDEO_BITRATE_MODE_CBR ?
-> +				AV1E_RC_CBR : AV1E_RC_PEAK_CONSTRAINED_VBR;
-> +		break;
-> +	case V4L2_CID_MPEG_VIDEO_BITRATE:
-> +		/* The cluster master, BITRATE_PEAK is set with it */
-> +		inst->bitrate =3D ctrl->val;
-> +		inst->peak_bitrate =3D inst->rate_ctrls[1]->val;
-> +		spin_lock_irqsave(&inst->buf_lock, flags);
-> +		if (inst->started) {
-> +			inst->dyn.bitrate =3D ctrl->val;
-> +			inst->dyn.bitrate_chng =3D true;
+> +	spin_lock_irqsave(&inst->buf_lock, flags);
+> +	if (inst->started && av1e_at_drain(inst) && !inst->submitting) {
+> +		inst->drain_pending =3D false;
+> +		inst->drain_sent =3D true;
+> +		drain =3D true;
+> +	}
+> +	spin_unlock_irqrestore(&inst->buf_lock, flags);
+> +
+> +	if (drain) {
+> +		ret =3D av1e_session_drain(&inst->sess);
+> +		if (ret) {
+> +			dev_err(inst->core->dev, "session %u: drain failed %d\n", inst->sess.=
+id,
+> +				ret);
+> +			spin_lock_irqsave(&inst->buf_lock, flags);
+> +			inst->drain_sent =3D false;
+> +			spin_unlock_irqrestore(&inst->buf_lock, flags);
+> +			WRITE_ONCE(inst->error, true);
+
+[Severity: Medium]
+Is there an unlocked window here between clearing inst->drain_sent and
+setting inst->error?
+
+After spin_unlock_irqrestore(), another CPU sees inst->started true with
+drain_sent, stopped, and error all false, so av1e_device_run() can submit
+post-STOP buffers or av1e_encoder_cmd() can accept a new drain instead of
+returning -EIO.  Setting inst->error under inst->buf_lock closes this gap.
+
+> +			vb2_queue_error(v4l2_m2m_get_src_vq(ctx));
+> +			vb2_queue_error(v4l2_m2m_get_dst_vq(ctx));
 > +		}
-> +		spin_unlock_irqrestore(&inst->buf_lock, flags);
-> +		break;
+> +	}
 
-[Severity: Medium]
-Does lowering V4L2_CID_MPEG_VIDEO_BITRATE while streaming in CBR mode leave
-the firmware peak bitrate stuck at the previous higher value?
+[Severity: High]
+Can the drain submission in av1e_work() race with VIDIOC_STREAMOFF and
+VIDIOC_STREAMON?
 
-At session start, av1e_session_send_rc_prop() sets
-HFI_PROP_TOTAL_PEAK_BITRATE equal to p->bitrate for AV1E_RC_CBR.  During
-streaming, av1e_session_send_dyn_props() only updates
-HFI_PROP_TOTAL_PEAK_BITRATE when the bitrate increases:
+av1e_work() drops inst->buf_lock before calling av1e_session_drain()
+without holding inst->lock, and av1e_stop_streaming() never cancels or
+flushes inst->work:
 
-drivers/media/platform/qcom/av1e/av1e_session.c:av1e_session_send_dyn_props=
-() {
-    ...
-	if (dyn->bitrate_chng && p->rc_mode !=3D AV1E_RC_QUALITY) {
-		/* Raised first, the FW never has a bitrate above the peak */
-		if (dyn->bitrate > p->peak_bitrate) {
-			ret =3D av1e_sess_send(sess, HFI_PROP_TOTAL_PEAK_BITRATE, dyn->bitrate);
-			if (ret)
-				return ret;
-			p->peak_bitrate =3D dyn->bitrate;
-		}
+kworker                           CPU1
+av1e_work()
+  spin_lock(&inst->buf_lock)
+  inst->drain_sent =3D true
+  spin_unlock(&inst->buf_lock)
+                                  av1e_stop_streaming()
+                                    inst->started =3D false
+                                    av1e_session_stop(&inst->sess)
+                                    inst->error =3D false
+                                    __vb2_queue_cancel()
+                                      q->error =3D 0
+  av1e_session_drain(&inst->sess)
+    returns -EINVAL
+  WRITE_ONCE(inst->error, true)
+  vb2_queue_error(src_vq)
+  vb2_queue_error(dst_vq)           <-- poisons queues after STREAMOFF
 
-		ret =3D av1e_sess_send(sess, HFI_PROP_TOTAL_BITRATE, dyn->bitrate);
-    ...
-}
+Because vb2_core_streamon() does not clear q->error, this leaves the
+still-streaming capture queue (on an output-only STREAMOFF) or a later
+restarted stream permanently errored.
 
-When userspace lowers the bitrate in CBR mode, HFI_PROP_TOTAL_BITRATE is
-updated while HFI_PROP_TOTAL_PEAK_BITRATE and p->peak_bitrate remain at the
-higher value.  In AV1E_RC_CBR mode, HFI_PROP_TOTAL_PEAK_BITRATE should also
-be lowered after HFI_PROP_TOTAL_BITRATE.
+If STREAMOFF and STREAMON both complete before av1e_session_drain() runs,
+the stale HFI_CMD_DRAIN is sent to the restarted session instead, moving it
+to AV1E_SESS_DRAINING and causing new frames to fail with -EINVAL.
 
 [ ... ]
 
-> +static int av1e_init_ctrls(struct av1e_inst *inst)
+> @@ -825,6 +937,8 @@ static int av1e_start_streaming(struct vb2_queue *q, =
+unsigned int count)
+>  	if (V4L2_TYPE_IS_OUTPUT(q->type)) {
+>  		inst->sequence_out =3D 0;
+>  		other =3D v4l2_m2m_get_dst_vq(ctx);
+> +		/* Encoding resumes after a drain, CAPTURE dequeues past the LAST buff=
+er */
+> +		vb2_clear_last_buffer_dequeued(other);
+>  	} else {
+>  		inst->sequence_cap =3D 0;
+>  		other =3D v4l2_m2m_get_src_vq(ctx);
+
+[Severity: Medium]
+Should vb2_clear_last_buffer_dequeued(other) wait until after
+av1e_session_start() succeeds?
+
+av1e_core_init(), av1e_session_create(), and av1e_session_start() can all
+fail below.  On failure, the output queue does not start streaming, but
+other->last_buffer_dequeued has already been cleared and is never restored,
+so blocking capture VIDIOC_DQBUF calls hang instead of returning -EPIPE.
+
+[ ... ]
+
+> @@ -874,12 +992,17 @@ static void av1e_stop_streaming(struct vb2_queue *q)
+>  {
+>  	struct av1e_inst *inst =3D vb2_get_drv_priv(q);
+> +	struct vb2_v4l2_buffer *vbuf =3D NULL;
+>  	unsigned long flags;
+> -	bool started;
+> +	bool started, draining;
+> =20
+>  	spin_lock_irqsave(&inst->buf_lock, flags);
+>  	started =3D inst->started;
+> +	draining =3D inst->drain_pending || inst->drain_sent;
+>  	inst->started =3D false;
+> +	inst->drain_pending =3D false;
+> +	inst->drain_sent =3D false;
+> +	inst->last_pending =3D false;
+>  	spin_unlock_irqrestore(&inst->buf_lock, flags);
+
+[Severity: Medium]
+Does clearing inst->last_pending unconditionally here drop the pending
+V4L2_BUF_FLAG_LAST signal on an output VIDIOC_STREAMOFF?
+
+If av1e_drain_done() finishes with no capture buffer queued, it clears
+inst->drain_sent and sets inst->last_pending.  When userspace then calls
+VIDIOC_STREAMOFF on the output queue before queueing that final capture
+buffer, draining is false and inst->last_pending is wiped out.
+
+The next capture buffer queued in av1e_buf_queue() is then enqueued
+normally instead of being returned with V4L2_BUF_FLAG_LAST and
+V4L2_EVENT_EOS, stalling userspace in VIDIOC_DQBUF or poll().  Preserving
+inst->last_pending across output STREAMOFF avoids losing the EOS signal.
+
+[ ... ]
+
+> @@ -912,8 +1035,18 @@ static void av1e_stop_streaming(struct vb2_queue *q)
+>  	}
+> =20
+>  	spin_lock_irqsave(&inst->buf_lock, flags);
+> +	inst->stopped =3D false;
+>  	inst->error =3D false;
+> +	/* STREAMOFF(OUTPUT) ends a drain at once, the next CAPTURE buffer is L=
+AST */
+> +	if (draining && V4L2_TYPE_IS_OUTPUT(q->type)) {
+> +		vbuf =3D v4l2_m2m_dst_buf_remove(inst->fh.m2m_ctx);
+> +		if (!vbuf)
+> +			inst->last_pending =3D true;
+> +	}
+>  	spin_unlock_irqrestore(&inst->buf_lock, flags);
+> +
+> +	if (vbuf)
+> +		av1e_signal_last(inst, vbuf);
+>  }
+
+[Severity: Medium]
+Can this send a spurious V4L2_EVENT_EOS and V4L2_BUF_FLAG_LAST buffer when
+a drain fails with a firmware error?
+
+When HFI_CMD_DRAIN fails in av1e_session_process_msg_pkt(),
+av1e_session_err() sets inst->error without clearing inst->drain_sent.
+Calling output VIDIOC_STREAMOFF before capture VIDIOC_STREAMOFF then sees
+draining true and calls av1e_signal_last() (or sets inst->last_pending).
+
+Because V4L2 events queued on inst->fh survive STREAMOFF on both queues,
+that spurious V4L2_EVENT_EOS leaks into a subsequent encoding session on
+the same file handle.  Checking !READ_ONCE(inst->error) when computing
+draining avoids signaling a clean EOS after an error.
+
+[ ... ]
+
+> @@ -1127,6 +1260,66 @@ static int av1e_enum_framesizes(struct file *filp,=
+ void *fh, struct v4l2_frmsize
+>  	return 0;
+>  }
+
+[ ... ]
+
+> +static int av1e_subscribe_event(struct v4l2_fh *fh, const struct v4l2_ev=
+ent_subscription *sub)
 > +{
-> +	const struct av1e_codec_caps *caps =3D &inst->core->caps;
-> +	struct v4l2_ctrl_handler *hdl =3D &inst->ctrl_handler;
-> +	u32 max_bitrate =3D caps->max_bit_rate ?: AV1E_DEF_MAX_BITRATE;
-> +	u32 max_peak =3D caps->max_peak_bit_rate ?: max_bitrate;
+> +	switch (sub->type) {
+> +	case V4L2_EVENT_EOS:
+> +		return v4l2_event_subscribe(fh, sub, 2, NULL);
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
 
 [Severity: Medium]
-Can av1e_init_ctrls() read stale core->caps fields on weakly ordered
-architectures like ARM64?
+Should the V4L2_EVENT_EOS case reject a non-zero sub->id with -EINVAL?
 
-CPU0                                CPU1
-av1e_open()
-  av1e_core_init()
-    mutex_lock(&core->lock)
-    av1e_core_hwl_start()
-      core->caps.max_bit_rate =3D ...
-    WRITE_ONCE(core->boot_id, ...)
-    core->state =3D AV1E_CORE_INIT
-                                    av1e_open()
-                                      av1e_core_init()
-                                        READ_ONCE(core->state) =3D=3D INIT
-                                      av1e_init_ctrls()
-                                        caps->max_bit_rate  <-- stale
+V4L2_EVENT_EOS has no event source ID, yet v4l2_event_subscribe() allocates
+a struct v4l2_subscribed_event for every distinct (type, id) pair without a
+cap and walks fh->subscribed linearly under fh->vdev->fh_lock.
 
-In av1e_core.c:av1e_core_init(), the slow path publishes
-core->state =3D AV1E_CORE_INIT with a plain store and the lockless fast path
-reads it with READ_ONCE().  Without smp_store_release() and
-smp_load_acquire(), a concurrent av1e_open() can observe AV1E_CORE_INIT
-before the writes to core->caps or core->boot_id become visible, setting up
-the instance with wrong control limits or a stale sess->boot_id.
-
-Using smp_store_release(&core->state, AV1E_CORE_INIT) and
-smp_load_acquire(&core->state) orders the publication with lockless readers.
-
-[ ... ]
-
-> +	inst->rate_ctrls[0] =3D v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops, V4L2_CID=
-_MPEG_VIDEO_BITRATE,
-> +						1, max_bitrate, 1,
-> +						min_t(u32, AV1E_DEF_BITRATE, max_bitrate));
-> +	inst->rate_ctrls[1] =3D v4l2_ctrl_new_std(hdl, &av1e_ctrl_ops,
-> +						V4L2_CID_MPEG_VIDEO_BITRATE_PEAK, 1, max_peak, 1,
-> +						min_t(u32, 2 * AV1E_DEF_BITRATE, max_peak));
-
-[Severity: Low]
-Should max_bitrate and max_peak be clamped to S32_MAX before creating these
-V4L2_CTRL_TYPE_INTEGER controls?
-
-av1e_hfi_process_prop_caps_resp() stores the raw u32 firmware values into
-caps->max_bit_rate and caps->max_peak_bit_rate.  If the firmware reports a
-value above S32_MAX (for example U32_MAX for no limit), ROUND_TO_RANGE() in
-v4l2-ctrls-core.c casts ctrl->maximum to a negative s32 and clamps positive
-user bitrates to that negative value, and VIDIOC_QUERYCTRL truncates maximum
-to a negative __s32.
+A local user with video device access can loop over distinct sub->id values
+to exhaust kernel memory or stall that IRQ-disabled spinlock until the fd
+is closed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217184700.2460=
-913-1-dipayaan.roy@oss.qualcomm.com?part=3D25
+913-1-dipayaan.roy@oss.qualcomm.com?part=3D24
