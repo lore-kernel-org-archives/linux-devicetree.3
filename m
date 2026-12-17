@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510755;
-	b=kZCQpeBBW9Zhc0M6SJIR8FWZL2f5+xi6xkzDROX+FMJAYJXok+Xo3Bc8mwCN7BZeNUj7
-	 y6jZ2MHC9AEw0SkMhgjt2QHQvbkUtN4SFzcOt+guM/wjCm5p1q+u57H7EogFkMxU9zTVM
-	 OOwWe1DobFDoye8qJkH33TwSGCM1AsiOa18UzLegYJBEassv0BI9LLLWBF4zpqIxLIkHo
-	 wkfzteeGf3I212QVE7OvuJLSq5KSeACGBqENHBTr95Bh4HqQ0b+vi99Y41OpOd3Zmau79
-	 acG/RfVdvNDz6zwB2YCVVKCclRiz/Ob80p7QS9go+OqsEAxLpe+yd1oZIPnuT4qDnxg==
+	t=1797510781;
+	b=r+Ow/Vo3Sgkb5kUjVocB8+nhDp4jEvtMzDLBkIIGfpVdLUIBQVfYRSTR+JKq1kefNmPU
+	 g/JjeoNd+6SY/fAAJ2KFQ7dEOyQq2Ghc9Ou+5tI8wvHgnBs5SaoiR6mjwpOtjxnTwI29j
+	 ZDRiMwRWTLkpyxHMjVkud+nceGYjaVHw83wAsMxH7/09dDlXHovjGLtS3eqEIKNCA106y
+	 tqQIJ2LtGSgAg40Pd/4WPdyT3ht/7f02GnBZ2jdwChnUfaUk+GhJX6ankVSmWTunKwEhg
+	 /xSRnV+FOX7VIu2C7Nj46epiKxcgvnk9QEKjNJDemaQZg9qqIvisypz5Gf4L/CVpm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510755;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PjvCkfzIyIZpbgKyjUDkjuxBdTgOhgjv4XvMluSQyLs=;
-	b=l2goV0Gh76DrGmDx9cYR2sptDQ7Dr0NUNUzjrJsPyZO4UuaMa8twV2bO3jrXJ6UEi7AS
-	 M0wUi2ac+pTpUO0eG+V2sAqQGu4An0gz/dpdDOEk46utVbO6C/XgIkpPBHZ6FUklRPYTr
-	 qAn4fyTTdOT7h6j8emHRKGnlmxvee3ENymQE4G05vbNwzmt+CFWhA0pkYOEAUy2SDuIJW
-	 MoMfkbNDfYRr9vyfYCvycd54a5GMkudLBwwoA8d10dvljMgNMEiKR1JI1GX9efwm1dXDb
-	 rN5Wojj9J7zFvHCzIvrsg/KO2ilrcGjYp82eT++WDiuICLldaCUzP5GHbgQtS37m/pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510781;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=;
+	b=3VmO6DYsnHJuVGQK1x34apfFEBnMENYb7nePgiHCyqrEztoO7wM6Sdxmv13RBBjXZcSG
+	 BV6pDsjPqAAxTuLEDPd9PLIx40YZANZaAbG9L41brCVAF6rDegrWY2dmLx8WBK5SlIAua
+	 /zZA4fBG6M8AI0rOS1Iwcfq1SD8yQaFFIFTJ9GR9iJ92wb3HWr9Hrxh3pXDGz8nuTjV5U
+	 kjbOpwPytbIWzgH7lymItB3wUuPpGIBqJxfibYtGpQUN29hOiGtY60zRJ+bmtDie6NSd6
+	 HVuwFi4IY4iWtt1gB/3yjPd0yxcitMj557SAJtymyQu1m1SqbNe1UWuSZrSZXKFW/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVUgWE5O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5NadCYg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129A2606A31D
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF47606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVUgWE5O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EFBC1F00936;
-	Thu, 17 Dec 2026 12:32:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5NadCYg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141311F01567
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:33:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510754;
-	bh=PjvCkfzIyIZpbgKyjUDkjuxBdTgOhgjv4XvMluSQyLs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CVUgWE5O19XvorZln49xyz4C1r+is0j18QvRiV/tS0T95l0H7Y3BfF15DV2XlAZUk
-	 BaVm1OiSOB1Haej1WcHwAVDf0y88szkGlcvx16BbwNPpUXzBg/Zl/gLeGoR3UlFXNj
-	 7a0esK/tUiD1QOx31ugMym32r9mJJbho/ac3yAnMNsSF/LvXk+LWBr5H7FEUJO8Xig
-	 23+UTpU8OmsDQXjlF+emYopvuA/D4T3hGcQUm8wd/6eyYJr38VeIiZzZmHT/m8rw36
-	 +F58QsKB6iN0VDh2MRi0maM5zFA+27GhHvMtHOaNQ/tYQfLe5m7L04xvKIX96basPj
-	 p3uYSdgh7UlCw==
-Message-ID: <sashiko-outbox-275228@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] dt-bindings: media: i2c: Add
- vision-components,mipi-module-controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Leitner" <richard.leitner@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
-References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
- <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797510781;
+	bh=4weA8jKVp32KSCs+R7kTIRULXT6VLdAywhi2JtubKzw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=O5NadCYgUDSjQFqbiUZndaZp/p5MkTKgKhUoS9JXoVcCS9vm0w1J8nzY1W0h88n/J
+	 paPV+obkxv8Tb78LJkxUPfGCzsvtfdA6O1/ikZoV5xRqLoKx1djsW2UyeQqXgC0TE9
+	 1TvesIdiJvnCe7g1cCf/pV4YNY4kiAWmc5EecC9WQ5F/omgigeWdm9fmbEAXdHOLgH
+	 2Y49Y6RevKvP2jTLk9XF0JmHqqMXKP5CunjJVFKLGvZdMnDfrD9Zd63Mhxj1dG7L54
+	 +mEEBefun4R6xBXcWzb5ldPaQo9TCg+FIlHO+0eDk2DLqYGrjxIMHJqh0MGNNmnMrm
+	 6YT3uzMeeyXQw==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso6708361fa.1
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:33:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGMvbVra4CYJbjPBfZJODbwogJI14rHPCY6yOpJihH60+lYyWjzIi0w9jiyO8M8f9PgWZqzSlXBpMWb@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3YB25DwyodkoEz6UezscDUr4kModOO4s9vStgg8+lFR4PVNQf
+	dY5Zb7UvS08OIhpkhJ5gMf9J8Oa7OWsLainSLf1FPOSgiqotk28CtkWO3HVxMV5waIi5JFWH4fW
+	Ux3YagDg0G9iV6Cjh+bZ+6DlcKUFCoCs=
+X-Received: by 2002:a05:651c:1613:b0:3ad:de02:e9a6 with SMTP id
+ 38308e7fff4ca-3bba5b02571mr4425921fa.16.1797510779529; Thu, 17 Dec 2026
+ 04:32:59 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,49 +59,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 12:32:34 +0000
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+ <oYWO2mrqSriK2pQE3wW81Q@sntech.de> <87a4m5tzwy.fsf@pengutronix.de>
+ <CAGb2v66+T8uqk4x_JX9v_cV7Q0zcz3FFpEy4-ezwB80Tc1QSGQ@mail.gmail.com> <877bh8t9qe.fsf@pengutronix.de>
+In-Reply-To: <877bh8t9qe.fsf@pengutronix.de>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 17 Dec 2026 20:32:44 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+X-Gm-Features: Aa3M54peuw3gO8XWqbUsblUZ0Aq77Ir43ctq6LfP3tx-2MH-Pr7Pt8q4YlueeYY
+Message-ID: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: media: i2c: generic-only compatible omits
-  specific module IDs
---
+On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
+x.de> wrote:
+>
+> On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
+> > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@pengut=
+ronix.de> wrote:
+> >>
+> >> Would it make sense to demote the console message to info level while
+> >> retaining the warning for DMA channel acquisition failures?
+> >>
+> >> [...]
+> >
+> > I would go further and also demote the DMA channel failure message to
+> > info level. There are platforms with dw-abp-uart that should have DMA
+> > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
+> > impact actual usage so it shouldn't alarm the user.
+>
+> Regarding the second warning, if the RK3399 example refers to the
+> PL330 limitations discussed in 2021 [1], I wonder whether a change
+> along the lines of my 8250_dw patch could address this case as well.
 
-commit 687e65355f991741b8d1860a45f0ee2632ab2f83
-Author: Richard Leitner <richard.leitner@linux.dev>
+It is, but I think ordering is the issue. If the UARTs came up and
+hogged all the DMA channels, then the sound driver wouldn't probe.
 
-dt-bindings: media: i2c: Add vision-components,mipi-module-controller
+> With a firmware-independent way to check for named DMA mappings via
+> a DMAengine API extension, as discussed with Andy [2], we could avoid
+> the warning on systems without DMA mappings while retaining it for
+> failures to acquire described channels.
 
-This commit adds the Devicetree binding schema and MAINTAINERS entry for
-the Vision Components MIPI camera module controller.
+(CC-ing DMA engine folks)
 
-> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
-s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
-/vision-components,mipi-module-controller.yaml
-> new file mode 100644
-> index 0000000000000..80c5cf346f450
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
-module-controller.yaml
+Seems like a good idea to me. For many peripherals DMA helps lower CPU
+usage, but is otherwise not critical. UART, I2C, SPI are among these.
+On the other hand sound drivers almost must have DMA to be practical.
 
-[ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: vision-components,mipi-module-controller
+ChenYu
 
-[Severity: Medium]
-As reported by Krzysztof Kozlowski on v1 [1], should compatible include
-module- or sensor-specific strings rather than only the generic
-vision-components,mipi-module-controller?
-
-Documentation/devicetree/bindings/writing-bindings.rst requires specific
-compatibles, with a generic fallback when devices share a programming
-interface.  A generic-only compatible leaves deployed DTBs unable to
-distinguish module variants if hardware or FPGA differences arise later.
-
-[1] https://lore.kernel.org/r/20260916-daft-relaxed-mouse-9bfaf4@quoll
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-vc-mipi-ct=
-rl-v3-0-f3ae3b8cf5ff@linux.dev?part=3D2
+> Would that be a reasonable approach?
+>
+> [1] https://lore.kernel.org/linux-kernel/2163516.Xs4XyuuM7S@phil/
+> [2] https://lore.kernel.org/all/ayEsfsfHKgkOdvaJ@ashevche-desk.local/
+>
+> Freimut
