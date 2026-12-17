@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512680;
-	b=a7QF5jGq2UJygyUh9h2YeFt4I+sopulkYVtqi58wTTlPPUq8KWcjyZoP8gL75b+HjPRh
-	 wpNP8XyS5BBFAc6UpPYtz036boxKEry4TaDEmhWTnXnT0/7326nj1lnDqWHev755iCFf8
-	 nbdQmPBIzQcpnzIedDNYTjP9+WouuHCybKkETWX1Gvro2zNX46O2IvV1dJb00AiIi8zM9
-	 qGylLGs/Q5QTLSaZuatmICp9h7ki3PScHNeJuI+XEvIptoLV3xufQ8nyVVUS8M28YD5E8
-	 6as3T/LanRc3aXENdN15FOrHKNg5OaJH7MJRvlFZqZFDeWBpLB4pG/lYW9zeVR4I5eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512680;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D+1UY5qxNe2pA5fXEjAkxkCnbJ5cmaCuoSSkly8NIaU=;
-	b=rGm4M1uz2SDGxcAw7LCJh2tSJjShMrZJBRyoIK1dzc9IexmpJ/NYCk6dBYCkESSsoKQa
-	 X7dY3AAIidlAlQ8vdnNepebEQOgjE6NU8gm186Lmp+3JzwdBGT5PKnFLW1coud6skAnZv
-	 SKy/rb74bm/SWw5vmpKs2byPKO/agBre7Ch1mB+2uAyMNMx3nOiFEW+QEHNQm6jR0JHMy
-	 bah+H+7djXQEQHdDTTP/1HPXDVbVuO2ooN44VwkU4lzKNjwXG3LZxG1UhGViY1me6LfPz
-	 H+DTDN6sZGLAGk6AyPcap5BGP7sfTJstFuJz+aMoEk/FcSp7mSY3fjy0+nfmyuHkA+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSFgtlo5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797512834;
+	b=ysZ0EIvjQzA437ZBrWxjzKGU+lTeUpH2JWH/aaoBgi6H8llxIT1rnmgdY92tdwBpjFRi
+	 Cp+ZPkTeG8TvGqLsBgwRpCdsYRXD0+XNYsMKPO9d9xWfDzk+qvaFqU+bF2fSMWEfnON08
+	 06CYUan0yPygB8lTYHcYHzSG69aZB47HRrvGIBrK1iqLYS+sjL4ggVhAdTeM5R/iNXOlv
+	 e322JI92AE1EH95umoel4TWP4aUdTB8zAPuPYjMI1+147nLotfJuS4mhsqI52DVXoFXoT
+	 LObi3YKRdfC79CgGZM6NCAF+onv6QPWp4lwiTT7s9611xD1lQ+Ojfan0d7Hps39/vEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IjriHrdgTKEj3wAPQ3AgS+xY+OfNH94OU/lF9At+TR0=;
+	b=SrpIBnmj3qIVDJrdd4C8RhXXPxFq7wExLjeQBuVaeAjy/fQxep+S/mnakxo/88og1Z+X
+	 69rFDz+PLVyIkHW1dZ0nZJsNTYh7n9loilJPK9tuKTwHV9suIL3ZmjsX/G1EaAeg2nfOb
+	 u7eVkYK0kqeV4MEX4IPNejOJL7Lxa1Tf9Mva/qTMsdy+juJDEPJmQACDjvz85ZwG7n/l7
+	 HNCjFrMCuZYHabSzsLe7vQ/U+XogpBV4ixziJX32axe4QiIlRs6r9FrH9kPIlESq1dCi0
+	 nW4Atzj/Ld+JTNqcdRJ7l8EL2Bfdcu6lr4CpcYAILGSJ8avaFvF99LENIIZFZiksLjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xARjquQ9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6C5606A32D;
-	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC4E606A329
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 13:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AC4E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSFgtlo5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED681F00936;
-	Thu, 17 Dec 2026 13:04:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512680;
-	bh=D+1UY5qxNe2pA5fXEjAkxkCnbJ5cmaCuoSSkly8NIaU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XSFgtlo5ttRTHdtkqu7ZxY5a3OQu65hdh7VkOZL9VLKYpujsxxJmbOQuloFxvwMMs
-	 ZXhX55chPoDY2ljUY1W2uP5BxgvNDCANPweAx2jgHReGoyp+O5r6HUmJs9f4cP134S
-	 AjZ2uBOZiTsc/YGaMTdDBXj1iU7//ajBZJlrDfHwmW8LKskjffd6UObkQxZ/jh6GD7
-	 QPuaXUDuSyqzlcWBERQp/oM3VBiZUSCD3CL2C7MRoHS6VQGsVtNvuRNx1BzEjBZ/GC
-	 Zzy9/rQnZP3466yn+0Ch2QxoCVMoLGKeBUFjEKxUqIHhk++qUjGFLyA0kIPGehZqeY
-	 YU1cEmUuxpu9w==
-Message-ID: <sashiko-outbox-275290@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 08/19] ARM: dts: imx6ul: Add DART-6UL on
- VAR-6ULCustomBoard
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Stefano Radaelli" <stefano.radaelli21@gmail.com>, devicetree@vger.kernel.org, imx@lists.linux.dev
-Cc: robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <363568c7c52aea1c762ad191bef27f6ae2552c4f.1797508448.git.stefano.r@variscite.com>
-References: <cover.1797508448.git.stefano.r@variscite.com>
- <363568c7c52aea1c762ad191bef27f6ae2552c4f.1797508448.git.stefano.r@variscite.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xARjquQ9
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso600540e87.0
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 05:07:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797512833; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pPZFFTI5FzM0iGW1J8XnkWjqVAoeDgm4k1e+E/CH5HkvUDE7oHSI+mRWIxgvILehEk
+         59FC/gK350lkOYn1ixVcNE2c2Idxhq02tyT4GS4TPUET4yHBfUKiRFra2SDoNONfbieP
+         gJfLEDEhhLojsI95zCP2c74+FTo0o1XmGbo7UJSqmsIqvgv2SD0AVgZ65MufAn9uLSUa
+         TtTB5H0Zl2wluhkFwGgHyD4alH1DY0MgnkQoDOOTR+1Ls01P2XQHmQKMZY0TUtJamdOG
+         DElyHthUmdj3X2QZr1oqvG6CYPSOVlUM+jPgwak3ZVe9Ytdpp8dxxvXjN+cpXaF4aFpR
+         RRdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IjriHrdgTKEj3wAPQ3AgS+xY+OfNH94OU/lF9At+TR0=;
+        fh=OUmpOATEKU4SywofkYZGrlx/+YzF3g4stdyhkvXHfdU=;
+        b=ak2UEe1xmlDruWQ0fn0IKDDi83CcCU52VdsC9JWUAuRP75fR8M1EOsU25ESJTOMwKu
+         6sDEUANjVyRsE2tL4zxhm0PDlatck6BlPkTQuVzpveQPw/ZdMtWkqTkf+Xdx71zt5JaX
+         qFJ0S5CW+kTCdhrQVPQgskuDFjgEboQRwXZFqn/ZsorIjJytR+y3ymOuJto4JONg5cwI
+         vcE4qRvY3cQEUucJv+EVY0TCXR6pHMyByeq3LshOe1ETi0wO+3E5Ao2N0u9GNVqLTMNt
+         h9aGrx1ShMKqQrakYQL/ZS8oE/m3Eudg9FYtJ2XkswSat9TE+/0haG0om+7+fgoLSv8F
+         YlPA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797512833; x=1798117633; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IjriHrdgTKEj3wAPQ3AgS+xY+OfNH94OU/lF9At+TR0=;
+        b=xARjquQ9vRCk3PxJgFMLr3dS+lMvmYKqgG2OW+yt7JqUi00M8feYV1TcKZy36ATCIP
+         s/T0T12pfNUHsdP12eYUH5kN0ZlytLsIj2K3iD7bI2M9bGb+E/0zNc7U7oYW4nCYaZjb
+         8qeT1AT+L3Ltyf/061KaDI1xLzYLniV4a/P6w0/3GWiDxDiLGMIrwvvxZY0Al1oNiLRI
+         MpgJQIuIt6GZ+R2MJK5GwQ/hYpIqO5evnehDItPouiF2L/R5EAqzFwWluI+1bOZ6DuTV
+         kVViefDurRtEGz+F+0LLmsCmt0XazvuS8/2hW+udjKUBZKOILRMfkVxrTinZs7Udm+zS
+         lvcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797512833; x=1798117633;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IjriHrdgTKEj3wAPQ3AgS+xY+OfNH94OU/lF9At+TR0=;
+        b=tE9k7nVqp9iR1Ip6C2bA0nfC28psQsbytHm1IuOGnzCPOGBBoe/orwjlxBg+99B/1v
+         MOs4J2IBtBVabNY7LRv4BWDj+/t8N/PepJh+al3gA+l/3WIm3XbXOuwn7t/6qFQARABX
+         Z82ODzbV8YbXp7VXRoDseARYBxpNC3R8dY55jD6t4ow3YQKJTPsp1bQHvqk+BAHx18XJ
+         Y28RBoO4zBfdz/iMvYSMoIrNHE9IhQh8ihPMA+6FrPYVNNzXOk1XffE1qqIna3cTs+gW
+         xPeykQyVjCtcfuYWMTH9sDP7g6Jrluxt5wzSP158VdhWK3vYLMExkQlkCAhovwcENrb2
+         CwTQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4DLobX2IN1c4m10Rpxvjk+GP86ERxUOFTi7g+ydnOL1+Qx9a2S/rfoKb2D5xql+RAH24mmt2llAI6@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWXDcJraH7WFgHidLUM9u5jRLKm30xE4VnUioeIVhXkmp2s/L9
+	uRkCNG1L7cxWJeQ+Cmo/JeB1Fkfbuiivwx7645JeY1EqQsmsK0jRFSuX4It4rFmH786fCJQ0uKl
+	0XSYaZvPHZQ5WMOCnHWQ7l4ekuebjHJE=
+X-Gm-Gg: AZFdTZe4OftT/eTfwAcMeoP/V0ygU77LD6W1ikj2JWB/WGuu2GORHJOGV8o99irVLNB
+	XOLMI0DVZsDGNIL57Wf7G5Ld/EpxX7/XQhXZQIcCjlaBuy+72pl3zfk7Sf5Uw6ZBPFRZ9kpM9M2
+	GLGKFitOsCaCPR/XcHSqRv4lu6hOM52y+tYu5rci6emNyqk7dvvfSPdj7DbwdmQY8TpKJYxgeWP
+	FHv9Zj4lHYpdE+gAW9DsNm2kFJbBRF/mUrOwzNFfcieRIIYsCUCcY/0J872lGHeT2jYAVdsUJOy
+	xs5p4mItRP9RxazrNia6M/o3E5aSh47y8P/1mYYFRAgbhZAtuPfN3WsOnChp70WJbDRHKPcr/OJ
+	sjQvt3LIwdwR/qRAp8F1GdULw8HYzeceKdb2ifJayRwMMbYCzHohLDQP41eP8MG0F3UJkNGa7hX
+	Rwwt7CJdgdbxtPSZyoEkDJ45PY3tCt46b+W+eImPu3+sn4xtl0e6PTytqPvaEcnLRbnu2/
+X-Received: by 2002:a05:6512:224c:b0:5c3:80c9:2b91 with SMTP id
+ 2adb3069b0e04-5c55af1987fmr682443e87.54.1797512832446; Thu, 17 Dec 2026
+ 05:07:12 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,189 +105,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:04:39 +0000
+References: <cover.1797508448.git.stefano.r@variscite.com> <90c7d94f8a1f4e476caf3ae1d571c66ce004bd08.1797508448.git.stefano.r@variscite.com>
+In-Reply-To: <90c7d94f8a1f4e476caf3ae1d571c66ce004bd08.1797508448.git.stefano.r@variscite.com>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 17 Dec 2026 10:07:00 -0300
+X-Gm-Features: Aa3M54q0fNvJqo_VZtCTKpAUe0m82tkMAcbwpy5_SF38fh1skeTYsRrhDWpdTx8
+Message-ID: <CAOMZO5DiThvK=LOUUnS2ri1cC1Rr2nmq-6wvAQeV1N87Mx1oUA@mail.gmail.com>
+Subject: Re: [PATCH v7 11/19] ARM: dts: imx6ul: Add LVDS support to VAR-6ULCustomBoard
+To: Stefano Radaelli <stefano.radaelli21@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com, 
+	Stefano Radaelli <stefano.r@variscite.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Daniel Baluta <daniel.baluta@nxp.com>, Joseph Guo <qijian.guo@nxp.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, 
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, Benjamin Hahn <B.Hahn@phytec.de>, 
+	Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Leonardo Costa <leonardo.costa@toradex.com>, 
+	Antoine Gouby <antoine.gouby@toradex.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
+	Marek Vasut <marex@nabladev.com>, Qiu Guochang <guochang.qiu@cn.bosch.com>, 
+	Shawn Guo <shawnguo@kernel.org>, Antonin Godard <antonin.godard@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] ARM: dts: imx6ul: unused reg_gpio_dvfs claims and drives
-  gpio4 13 high
-- [Medium] ARM: dts: imx6ul: pinctrl_enet1_gpio on fec1 probes after
-  fec2 mdio
-- [Medium] ARM: dts: imx6ul: usbotg1 and usbotg2 omit
-  disable-over-current
-- [Low] ARM: dts: imx6ul: usdhc1 omits vmmc-supply for reg_sd1_vmmc
---
+On Thu, Dec 17, 2026 at 9:51=E2=80=AFAM Stefano Radaelli
+<stefano.radaelli21@gmail.com> wrote:
 
-commit a04761a241113305c075c961ff0083cb9c14c24a
-Author: Stefano Radaelli <stefano.r@variscite.com>
-
-ARM: dts: imx6ul: Add DART-6UL on VAR-6ULCustomBoard
-
-This commit adds devicetree support for the Variscite DART-6UL SoM with
-eMMC and microSD on the VAR-6ULCustomBoard carrier, along with the shared
-i.MX6UL/i.MX6ULL DART-6UL and carrier .dtsi files.
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomb=
-oard-sd-card.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcu=
-stomboard-sd-card.dtsi
-> new file mode 100644
-> index 0000000000000..f6cec58f5a4e4
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard-sd=
--card.dtsi
-> @@ -0,0 +1,31 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
-> + */
+> +       lvds_panel: lvds-panel {
+> +               compatible =3D "sgd,gktw70sdae4se", "panel-lvds";
+> +               data-mapping =3D "jeida-18";
+> +               width-mm =3D <153>;
+> +               height-mm =3D <86>;
 > +
-> +/ {
-> +	reg_sd1_vmmc: regulator-sd1-vmmc {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "VSD_3V3";
-> +		regulator-min-microvolt =3D <3300000>;
-> +		regulator-max-microvolt =3D <3300000>;
-> +	};
-> +};
-> +
-> +&usdhc1 {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_usdhc1>, <&pinctrl_usdhc1_gpio>;
-> +	cd-gpios =3D <&gpio4 19 GPIO_ACTIVE_LOW>;
-> +	no-1-8-v;
-> +	keep-power-in-suspend;
-> +	wakeup-source;
-> +	status =3D "okay";
-> +};
+> +               panel-timing {
+> +                       clock-frequency =3D <35000000>;
+> +                       hactive =3D <800>;
+> +                       vactive =3D <480>;
+> +                       hback-porch =3D <40>;
+> +                       hfront-porch =3D <40>;
+> +                       vback-porch =3D <29>;
+> +                       vfront-porch =3D <13>;
+> +                       hsync-len =3D <48>;
+> +                       vsync-len =3D <3>;
+> +                       hsync-active =3D <0>;
+> +                       vsync-active =3D <0>;
+> +                       de-active =3D <1>;
+> +                       pixelclk-active =3D <0>;
 
-[Severity: Low]
-Is vmmc-supply =3D <&reg_sd1_vmmc> missing from &usdhc1?
-
-reg_sd1_vmmc is never referenced anywhere in the devicetree, leaving it
-orphaned while mmc_regulator_get_supply() falls back to controller
-capability bits and a no-op SDHCI_POWER_CONTROL write in
-esdhc_writeb_le().
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomb=
-oard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboar=
-d.dtsi
-> new file mode 100644
-> index 0000000000000..db5fe20154331
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart-6ulcustomboard.dt=
-si
-
-[ ... ]
-
-> +&fec1 {
-> +	pinctrl-0 =3D <&pinctrl_enet1>, <&pinctrl_enet1_gpio>;
-> +	/delete-node/ mdio;
-> +};
-> +
-> +&fec2 {
-> +	pinctrl-names =3D "default";
-> +	pinctrl-0 =3D <&pinctrl_enet2>, <&pinctrl_enet2_gpio>, <&pinctrl_enet2_=
-mdio>;
-> +	phy-mode =3D "rmii";
-> +	phy-handle =3D <&ethphy1>;
-> +	status =3D "okay";
-> +
-> +	mdio {
-> +		#address-cells =3D <1>;
-> +		#size-cells =3D <0>;
-> +
-> +		ethphy0: ethernet-phy@1 {
-> +			compatible =3D "ethernet-phy-ieee802.3-c22";
-> +			reg =3D <1>;
-> +			clocks =3D <&clks IMX6UL_CLK_ENET1_REF_SEL>;
-> +			clock-names =3D "rmii-ref";
-> +			reset-gpios =3D <&gpio5 0 GPIO_ACTIVE_LOW>;
-> +			reset-assert-us =3D <10000>;
-> +			reset-deassert-us =3D <100000>;
-> +			micrel,led-mode =3D <1>;
-> +		};
-
-[Severity: Medium]
-Can ethphy0 fail to reset or probe when pinctrl_enet1_gpio stays on
-&fec1?
-
-In imx6ul.dtsi, fec2 precedes fec1, so fec2 probes first.  During fec2's
-MDIO registration, fec_enet_mii_init() -> fwnode_mdiobus_register_phy()
-probes ethphy0 via get_phy_device() and then mdiobus_register_device()
-requests and toggles gpio5 0 before fec1 has probed to apply
-pinctrl_enet1_gpio (SNVS_TAMPER0 -> GPIO5_IO00) or enable
-IMX6UL_CLK_ENET1_REF_SEL.
-
-Because imx_pmx_ops does not implement .gpio_request_enable, requesting
-gpio5 0 does not mux the pad.  Unless the bootloader already muxed
-SNVS_TAMPER0, released ethphy0 reset, and enabled the reference clock,
-the reset does not take effect or MDIO detection fails with -ENODEV,
-leaving fec1 unable to attach to ethphy0.  Moving pinctrl_enet1_gpio to
-&fec2 (or ethphy0) ensures the reset pin is muxed before ethphy0 is
-registered.
-
-[ ... ]
-
-> +&usbotg1 {
-> +	dr_mode =3D "host";
-> +	status =3D "okay";
-> +};
-> +
-> +&usbotg2 {
-> +	dr_mode =3D "host";
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Should &usbotg1 and &usbotg2 set disable-over-current?
-
-Without disable-over-current or an over-current polarity property,
-usbmisc_get_init_data() logs "No over current polarity defined" on boot
-and usbmisc_imx6q_init() clears MX6_BM_OVER_CUR_DIS, enabling hardware
-over-current detection on unconfigured inputs with bootloader-dependent
-polarity, which can trigger spurious over-current shutdowns on the host
-ports.
-
-All six i.MX6UL pads capable of USB_OTG1_OC or USB_OTG2_OC (GPIO1_IO01,
-GPIO1_IO03, ENET2_RX_DATA1, ENET2_TX_EN, SD1_CLK, and SD1_DATA2) are
-already muxed to tsc, fec2, and usdhc1 on this board, so neither port
-has a hardware over-current pin connected.
-
-> diff --git a/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi b/arc=
-h/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-> new file mode 100644
-> index 0000000000000..415154c8e19d1
-> --- /dev/null
-> +++ b/arch/arm/boot/dts/nxp/imx/imx6ul-imx6ull-var-dart.dtsi
-
-[ ... ]
-
-> +	reg_gpio_dvfs: regulator-gpio-dvfs {
-> +		compatible =3D "regulator-gpio";
-> +		regulator-name =3D "gpio_dvfs";
-> +		regulator-min-microvolt =3D <1300000>;
-> +		regulator-max-microvolt =3D <1400000>;
-> +		regulator-type =3D "voltage";
-> +		gpios =3D <&gpio4 13 GPIO_ACTIVE_HIGH>;
-> +		states =3D <1300000 0x1
-> +			  1400000 0x0>;
-> +	};
-
-[Severity: Medium]
-Should reg_gpio_dvfs be removed or properly muxed and wired up?
-
-No consumer references reg_gpio_dvfs, and it omits both pinctrl and
-gpios-states.  When gpios-states is absent,
-of_get_gpio_regulator_config() defaults to GPIOD_OUT_HIGH, so
-gpio_regulator_probe() unconditionally claims gpio4 13 and drives it
-high (selecting the 1.3 V state with no consumer to switch back to
-1.4 V if firmware muxed the pad for DVFS).
-
-Because imx_pmx_ops does not implement .gpio_request_enable, this also
-leaves pad muxing up to the bootloader, keeps gpio4 runtime-PM active,
-and conflicts with RAWNAND_CE0_B on MX6UL_PAD_NAND_CE0_B for NAND
-DART-6UL variants that share this SoM .dtsi.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797508448.gi=
-t.stefano.r@variscite.com?part=3D8
+According to the schematics:
+https://variscite.com/wp-content/uploads/2017/12/V2_VAR-MX6CustomBoard-Sche=
+matics.pdf#page=3D4
+There is an LVDS-to-parallel converter, SN75LVDS82, which should be
+represented in the DTS via the ti,sn75lvds82 compatible.
