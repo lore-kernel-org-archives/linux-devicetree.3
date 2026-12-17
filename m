@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510746;
-	b=GaMZKXEZ5YKE33N164m25mzMQH/QrswCrRHBohp2rBDVAVCJczbqNFDvDbI2fdRenBa5
-	 R1lMb46bFC0kdwammiSddMCW3ZsNX1gskJrSphGI2iSKxOlNQf6+fFlKdLLCTJJbnntN9
-	 IjoYPJuICsaru2wdmIx9PnumbooPdVgtWl13JH1jqDS/e/P2PD+HgyexP2KqAOjTsLw56
-	 WghhfbNqE0zw+oeqISyavser4eXGyFC/ktD/uLcLN6zfyvX8rcN/rWLYMPa0ac9kNUylh
-	 KlYgKs3QF9zJ7iIOfvWXhHTV5QTHHxPaVDtb5Ch7530560NE20NckLfgzy7Xhxpa10w==
+	t=1797510755;
+	b=kZCQpeBBW9Zhc0M6SJIR8FWZL2f5+xi6xkzDROX+FMJAYJXok+Xo3Bc8mwCN7BZeNUj7
+	 y6jZ2MHC9AEw0SkMhgjt2QHQvbkUtN4SFzcOt+guM/wjCm5p1q+u57H7EogFkMxU9zTVM
+	 OOwWe1DobFDoye8qJkH33TwSGCM1AsiOa18UzLegYJBEassv0BI9LLLWBF4zpqIxLIkHo
+	 wkfzteeGf3I212QVE7OvuJLSq5KSeACGBqENHBTr95Bh4HqQ0b+vi99Y41OpOd3Zmau79
+	 acG/RfVdvNDz6zwB2YCVVKCclRiz/Ob80p7QS9go+OqsEAxLpe+yd1oZIPnuT4qDnxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510746;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
-	b=Csza1pLEUmxK5ovbR9DYioJ45MAaMDUhvn+KYWvwOZt9VrJb9iOrmU9TNd7t6BBQaLBt
-	 j0P9VBebI5JiUGMuA8oCa3rLGw1wcVCeiKv68hIvqHtH9VG5LkVRl/+SAkxV+vexfHnxp
-	 0t7gweybZkoc6afDbHGsAuYOlC43XQ5gsPotfy7d6TM0V4jij1hQif/zA+VoSpS1qZ1BA
-	 tLv3Jn8Qo5X9ux6wivIcQGBqvJ5uFUS0zwPHbx3jqzd3fSTToepHvaadlIhCIKy9372Gz
-	 hn0WZfpE1b73lFVv64ddQd0+JAV4uG3ButA1VLdCNa7ohD+H0CrwVUEkK1B7XAs+5cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510755;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PjvCkfzIyIZpbgKyjUDkjuxBdTgOhgjv4XvMluSQyLs=;
+	b=l2goV0Gh76DrGmDx9cYR2sptDQ7Dr0NUNUzjrJsPyZO4UuaMa8twV2bO3jrXJ6UEi7AS
+	 M0wUi2ac+pTpUO0eG+V2sAqQGu4An0gz/dpdDOEk46utVbO6C/XgIkpPBHZ6FUklRPYTr
+	 qAn4fyTTdOT7h6j8emHRKGnlmxvee3ENymQE4G05vbNwzmt+CFWhA0pkYOEAUy2SDuIJW
+	 MoMfkbNDfYRr9vyfYCvycd54a5GMkudLBwwoA8d10dvljMgNMEiKR1JI1GX9efwm1dXDb
+	 rN5Wojj9J7zFvHCzIvrsg/KO2ilrcGjYp82eT++WDiuICLldaCUzP5GHbgQtS37m/pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="z/LSmeZh";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVUgWE5O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60E1606A329
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A60E1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 129A2606A31D
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 12:32:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=z/LSmeZh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 134C3C072A3;
-	Thu, 17 Dec 2026 12:32:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 48A30604ED;
-	Thu, 17 Dec 2026 12:32:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BB1E3103C111F;
-	Thu, 17 Dec 2026 13:32:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797510742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dXnH1COR2Okb5mWdVbQtZ3MhsLir/QNMRobjJccd4Js=;
-	b=z/LSmeZhBCd5woGkks6yhss8NpfFtrtHNOrd4w79M6zTCJ9HmMiXCt90OeWP15JDjH8saO
-	3FV6x6DffL/1cxnzI68T37Znld0GuNNNg+HUeUO2KCvoEOMC/hvkKK8Nwb7aUkfS2hQ+Xk
-	mPaTKps0Cc/IHARt7tuHgsauC1TWsvZwaInB/7gsfeKuPxjmRhXZYmoFcfDuh97sabMI14
-	dw7UbU7atHp9QwmQ3Ul/2b+0QEixUgTKawsrVxUGwgpLmFoenOokxjNTXrf2lrVPpci7tS
-	KnbXXixkIRdzRW6L9QbM287MCz5Q6zAXFZ5pt/lqTc2twf2JEqSoUcYwge4yQg==
-Date: Thu, 17 Dec 2026 13:32:17 +0100
-From: Herve Codina <herve.codina@bootlin.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>, Liam
- Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Jaroslav
- Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v1 3/4] ASoC: dt-bindings: audio-iio-aux: Add
- gain-ranges property
-Message-ID: <20261217133217.7f541f70@bootlin.com>
-In-Reply-To: <c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
-	<c11466e185d4588b745ae9f1829472d494144ebb.1797436020.git.chleroy@kernel.org>
-Organization: Bootlin
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVUgWE5O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EFBC1F00936;
+	Thu, 17 Dec 2026 12:32:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797510754;
+	bh=PjvCkfzIyIZpbgKyjUDkjuxBdTgOhgjv4XvMluSQyLs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CVUgWE5O19XvorZln49xyz4C1r+is0j18QvRiV/tS0T95l0H7Y3BfF15DV2XlAZUk
+	 BaVm1OiSOB1Haej1WcHwAVDf0y88szkGlcvx16BbwNPpUXzBg/Zl/gLeGoR3UlFXNj
+	 7a0esK/tUiD1QOx31ugMym32r9mJJbho/ac3yAnMNsSF/LvXk+LWBr5H7FEUJO8Xig
+	 23+UTpU8OmsDQXjlF+emYopvuA/D4T3hGcQUm8wd/6eyYJr38VeIiZzZmHT/m8rw36
+	 +F58QsKB6iN0VDh2MRi0maM5zFA+27GhHvMtHOaNQ/tYQfLe5m7L04xvKIX96basPj
+	 p3uYSdgh7UlCw==
+Message-ID: <sashiko-outbox-275228@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Richard Leitner" <richard.leitner@linux.dev>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
+References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+ <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,88 +61,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Thu, 17 Dec 2026 12:32:34 +0000
 
-On Wed, 16 Dec 2026 17:06:09 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: media: i2c: generic-only compatible omits
+  specific module IDs
+--
 
-> IIO raw values alone do not describe the gain of the audio circuitry
-> controlled by each channel.
-> 
-> Add an optional gain-ranges property describing a mapping shared by
-> all channels, using signed raw values and gains in hundredths of a dB.
-> 
-> Document range ordering, initial values and the restriction on
-> combining gain ranges with channel inversion. Add an example.
-> 
-> This is based on similar work done on simple-amplifier, see
-> commit 04a1fe8e6582 ("ASoC: dt-bindings: Add support for the GPIOs
-> driven amplifier") and commit d25e00ecd5c5 ("ASoC: simple-amplifier:
-> gpio-audio-amp: Add support for gain-ranges")
-> 
-> Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-> ---
->  .../bindings/sound/audio-iio-aux.yaml         | 35 +++++++++++++++++++
->  1 file changed, 35 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> index d3cc1ea4a175..91e645056592 100644
-> --- a/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> +++ b/Documentation/devicetree/bindings/sound/audio-iio-aux.yaml
-> @@ -46,6 +46,34 @@ properties:
->                 minimum (resp maximum) sound control value correspond to the
->                 minimum (resp maximum) IIO channel raw value.
->  
-> +  gain-ranges:
-> +    $ref: /schemas/types.yaml#/definitions/int32-matrix
-> +    description: |
-> +      Gain mapping shared by all IIO channels. Each range contains the first
+commit 687e65355f991741b8d1860a45f0ee2632ab2f83
+Author: Richard Leitner <richard.leitner@linux.dev>
 
-gain_ranges should be set per IIO channels and not shared by all IIO channels.
+dt-bindings: media: i2c: Add vision-components,mipi-module-controller
 
-Each channel is independant of the others and the hardware design involved for
-in the conversion from IIO raw values to dB are specific to each channel.
+This commit adds the Devicetree binding schema and MAINTAINERS entry for
+the Vision Components MIPI camera module controller.
 
-> +      and last points as pairs of signed IIO raw values and gains in 0.01 dB.
-> +      The gain varies linearly in dB between the endpoints, with one control
-> +      value per raw value. Endpoints may be given in either order; ranges are
-> +      exposed in increasing gain order.
-> +
-> +      Ranges may be contiguous or have holes between them. The first and last
-> +      points of a range may be identical, in which case the range contains a
-> +      single point.
-> +
-> +      Gain ranges must not overlap. The endpoints must be within every
-> +      channel's raw limits. When reading a raw value covered by multiple
-> +      ranges, the first range in increasing gain order is used.
-> +      The first raw value in this property is used as the initial value for
-> +      each channel. When this property is present, snd-control-invert-range
-> +      must not enable inversion on any channel, since the gain mapping
-> +      already specifies the direction.
-> +    minItems: 1
-> +    items:
-> +      items:
-> +        - description: IIO raw value of the first point
-> +        - description: Gain in 0.01 dB of the first point
-> +        - description: IIO raw value of the last point
-> +        - description: Gain in 0.01 dB of the last point
-> +
->  required:
->    - compatible
->    - io-channels
-> @@ -62,3 +90,10 @@ examples:
->          /* Invert CH1 and CH2 */
->          snd-control-invert-range = <0 1 1 0>;
->      };
-> +  - |
-> +    iio-aux {
-> +        compatible = "audio-iio-aux";
-> +        io-channels = <&iio 0>, <&iio 1>;
-> +        io-channel-names = "CH0", "CH1";
-> +        gain-ranges = <0 (-600) 3 0>, <7 600 4 300>;
-> +    };
+> diff --git a/Documentation/devicetree/bindings/media/i2c/vision-component=
+s,mipi-module-controller.yaml b/Documentation/devicetree/bindings/media/i2c=
+/vision-components,mipi-module-controller.yaml
+> new file mode 100644
+> index 0000000000000..80c5cf346f450
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/media/i2c/vision-components,mipi-=
+module-controller.yaml
 
-Best regards,
-Hervé
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: vision-components,mipi-module-controller
+
+[Severity: Medium]
+As reported by Krzysztof Kozlowski on v1 [1], should compatible include
+module- or sensor-specific strings rather than only the generic
+vision-components,mipi-module-controller?
+
+Documentation/devicetree/bindings/writing-bindings.rst requires specific
+compatibles, with a generic fallback when devices share a programming
+interface.  A generic-only compatible leaves deployed DTBs unable to
+distinguish module variants if hardware or FPGA differences arise later.
+
+[1] https://lore.kernel.org/r/20260916-daft-relaxed-mouse-9bfaf4@quoll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-vc-mipi-ct=
+rl-v3-0-f3ae3b8cf5ff@linux.dev?part=3D2
