@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797480894;
-	b=vqkb0Wxbyz+SOJzhk4wkQqy2W5ajhJ69XXswy3+8RhGBSSMEhzyzhEkFcaMN9p0dq303
-	 qmkuaifWrw3Mv0Hzsb73NHMR6MxXkRIM8sUxhWE5aV4HWf/I48ICtICv5tyt+J988/SVq
-	 CZkyX/iVi4WTybkOrSrFulFZZi8/zMG6JfyirVw1hn69YiLU1NRb5noupOexXeoGD9sw0
-	 Ey6X1ti51ntissI0fLhU8X/7pf8EgFemvs3AJHz35YanPuXBBQuQ+Wcb33NselEK//RqU
-	 YLxqr+Irdr7k8RBgREjBkPmH17zBoGc9wQlj8QZt9kUoO7rp2gUw2tvSResvW9trGZQ==
+	t=1797480900;
+	b=Pj71F2rdT/b3nUMrHvDJlIu93p/RKa0EpgtSRlDcxTODeo49jWKHHXgTLy6OjAEq/S+H
+	 pQTMWZV/vYUswKHlCquunBxp8mrqMs6GGdtQVAZdluh5aIHEC1gXCPR8af6aal6VfaZEw
+	 B9cWHCA58LcvtB+JzFBuhHEPFSa13eGjgjiHYCASsxHcIPXW0npTlykZ8dsU4jiTuJHpU
+	 4a4nT6KlHFBNA3+kAFpeZOEhlKiiQ5ZCa8GR/cgpsgomFoWTNXoRRzmcYyrzwz/VmskXR
+	 D2mV+4vt4aPN8duswbBNbdM/EXzzuuPyp/JER0h6eCsqmlYBJr53OtneVkk9JpfmDdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480900;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MPKF+ZEafZ6VoGKvE+2qWRxWNiOKHH57FMH9cvPCC40=;
-	b=nYv52Zqd8jFVHzuW/VF9ASI2T+S9tNz7KTMgb5hfBQe3nEoH7prMkdBR+Qm81BkBuHU1
-	 qKtA+PyxCAirBr/De5dhl3pTyv+JZ37d3BNzRrwSODD7PJyoXJqtb0xrdpTGtryEtXR/D
-	 HkX8RJLiexAb9bJuZ2PvSiJg1j9/wADXdj3kg33OrUwNLH3OWDV9s7edyL50/zSlzyYHM
-	 NSq0UUUd5W53WRcaeczg89O+lOSajV6vP2Xbtf+iqSu7AL+oYEHGrOXJJ/fv/pjj3FHtF
-	 /D/gclYWkmO5JgAeSiWxNN95Uh9HpN00pfSLKDQRsAp5g2VPfoKMah1JOWzc1ncSa1Q==
+	bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
+	b=lMbDIDg0/xHkD9qiNoCD7uu9Wz0dXzh5CF4IYnr8njaXjOEduY2470rdYbB1KlFYR8s1
+	 8yRNn6c+MfwzbVRCRV4B0CJu9wUh7WJeEPMqlhsaE8BAYBu9L7iX+Z+Xck5mcGWyR6nG6
+	 sKbxGwtWvAead7kjDZYlFqMEnEqact7hgRwHK+XHFSw3LuvaMYCKUbxIReaOTaEdJrauU
+	 PIgyo9/L1L7HTzmgm62XQrUk2eAclZFPi8nHBok+7P4BL7CzgUAKLy+4Ys0FYDu0MkJ8M
+	 TtRk+peK784yezMKY4U2EqWhUjLqgBSi2+t2TAubDEak2AcfHyhUqTJuC5EAeX6aL5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDqdsn6M;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gdYUfcWG;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE22606A324
-	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE22606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE72606A321
+	for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 04:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE72606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDqdsn6M
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso804134eec.0
-        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 20:14:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gdYUfcWG
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389abda70cbso403930eec.0
+        for <devicetree@vger.kernel.org>; Wed, 16 Dec 2026 20:14:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480893; x=1798085693; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797480899; x=1798085699; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MPKF+ZEafZ6VoGKvE+2qWRxWNiOKHH57FMH9cvPCC40=;
-        b=IDqdsn6MQieU3Bldt/eG2iAkmotULitZX2IkwR2ybTdyDSCuiFHUzzwCoV7HprydL5
-         8FkhaV4Dm6yTicEknFkdEq6dV5r032/AblecJa9tqiM3MOwpUDgr9fGhweSfQTbfowPy
-         mKnC4WzuIYHu7Zl81ME1xB8eZWbdPFLSxOYoYTUeXA4KejHMT29TKbncbD4wfJtudcAr
-         QdCqic2N6TOQnarTBiwpcvanQPDdJmsvYgGa2EkxxpgpdjE8ICg8RxSdoljbwUtUTkqn
-         sAuEx4y7zrWTCBL/VAWEcYwGXbTu/h7pnDAjskMebuV6hxdPDd+60kWFARkVbC8DM+d2
-         06xA==
+        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
+        b=gdYUfcWGojsy+E8HZ1Jbbq0D0bcHdLT4NB3hK8H7Cm73NaOFTrP51OBcnIcUulnmtc
+         86a0g0mEU1YWC4AXfGSzG7Any9C0ZMe/8chIkK0R03xUjhTGfBm28y/7kcO9TSJPkWN6
+         rqdCXcIqRPyGw68Abta95mwCxgGobRnAoJoNuOVZ0Y2tpeEFu45lZShVgd/6MsAcHVRl
+         kiUGxK0yDoRC1IYz93nwNVqNcbL54v4OLQSUMjtXOk56jwZWFjE9eAAgTgEXWavfXanU
+         vsnceKtI4LkQrzPedVI7q2VFvRC717uGbrJAgaDfpVBuyXVEMybNgd31C96OCWroSqjz
+         x4mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480893; x=1798085693;
+        d=1e100.net; s=20260707; t=1797480899; x=1798085699;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MPKF+ZEafZ6VoGKvE+2qWRxWNiOKHH57FMH9cvPCC40=;
-        b=iiG3afaUGxttT7Ym4zKS8jXdkbNprV3/b7tPM9CDgwWOwLQpiRAgbd9Pvup3VfJeH+
-         r+vEAG8tiy/2CrBjOBsTjUVnffk39N5tlhMPypccyFqZwvAKbn3VA8xUJtCQ7jgajEBg
-         CH9EUmjMcDbXxhSL67MYPTBRUfcRTOZ248PEbCIjL+IRpSQQgs053ikzGzR5pOtVEs6k
-         MiIaq0j5Znqs8YvdTenZKViQqNreaTmIGBggk1Iy8BsgWhnJH6ZyeiOtG+KCVPV8Rgbd
-         4bzT9bvyB4HNykSGuDTjDDxx61MCdPFBbXk3WhNEeKh7nXjoDNcuT2BxVIh01vQTUvB4
-         1gTw==
-X-Forwarded-Encrypted: i=1; AL+hErFaq30FocwT1FoUm4sEvZgCkMEabmSmQ9gODQQeKueTgX+vUlFsGCQWEWYXST6kn/UIJn49Rwmf0s69@vger.kernel.org
-X-Gm-Message-State: AB4q+uELOhGfv/ZURm9p5tPiOpCx95Dd7cT4G5RWgAfW8yl7SbmOrlk7
-	jpq3KZr7W9BHzw1OWrsNPLoMBYI7mNhimurCa27uzbAHeADkSU23B6UV
-X-Gm-Gg: AZFdTZcCEmp4TxnBabqv0j6z6wBGGTzQRvo9OnOGPvpOCRlepC2qx+JCzk53Yl8gwJd
-	b7yJ9bbyATm4pA4WYbkW1A1b9G3GDEz844JSHanvL24rS4c4tdDI2DJnYIQOhlKydJyVpaAJhx0
-	qarzU6+Gmf0qxAIahHqfTbsZ4fRY9ZHy27k+/x13VUK4SW8K7BHZtOmYc9Zvq4SJgOvaN3gPQlZ
-	dDY/DBteCgf2rNT7ntQFhdUDejWU1UUsKFFRg8hy9Lm3Ck4c5EgPGcO/pdDTgq8rUcUL5xB4CAb
-	vlxLKNJY2YVcmcvK+AOK1DFmYxfzbPs9h28U7sRqbd0Kfndz7mYyglwSFIim2zS+E6KKX/lFcCy
-	7/McWSJ5FS1J059/5NBvFjbiRzPN44IRWQi7X0CTh1vygln8mY3eIdmn6YUu+zl+nw6ap97983t
-	spkX6cwOrCCcpwHMEizB4M+tSrYpEMsNALy5Wl8smm3p9kRazkxRMr531obi2/pmGU0mfpghBRN
-	4Ef6NAhnB/IjKAAV0eaxKPl2TLwmS2OZnms6h4oU+T6636m6sSUQm5QBeX2TB+ELOCt9Y+2iCnE
-	ReHIOcsb/gXlfNs46TGHHPAktIXwSaJhQcmHZczB6CTFV+s7PyHw9QrSw3kWNI7IWUw=
-X-Received: by 2002:a05:7301:4593:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38a721ec931mr804278eec.3.1797480892725;
-        Wed, 16 Dec 2026 20:14:52 -0800 (PST)
+        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
+        b=fgXu15aQIfH1OgarliFdwxwSi0LQce/Fw3D5cz1jhnEdVXcQmpfbiiPJVx0bZ/hbik
+         cVcntOoSl4fNLoS3JbdKfGu+AOXj21hkAfeZuZKNSrHY33u/HI6QFGruL1ghnlaykY5R
+         sZ/7nJrXfwYikrDesAsV5t/uKaLgolHk5aqpeZyvJm399k/Q38OpFiXBJH2fAGfhne9f
+         odt8WyfjQaxEaPQ6zCmx5pMJqTi8F80xRkJPALVpm9IkW1eZxXdEzzDseKwV94jQA9w2
+         Wui1+6/MHejamcJ2FneRTtLy+qT6Onctt2XLAXhfmfth2tpj8qVAscG9N8N8XLDo+wla
+         OGSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJFAHzh1ftKtWR48auCQQBDjfIvSsMU6zULASIJSg0HyJHrqiR2XVDCZlageUJCmImNMylsvkILPVB@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjndcL5p/4q5E1XtlxX+ra4V9Rp57z+d6LUGXqcyswQw5ybzjp
+	byx+tMDgkOyOhrOc4IDwES/RGnpQtMPmmmMKxpbpxKPFaW4u84gSh0k5
+X-Gm-Gg: AZFdTZd2Z5wO8PQSmj40Oix+mS4iWT7ojVLN1+g10q9WuvvXjtSOz6d7TXCAuSV0Tgt
+	zZjjfvmFQo7kg9vdVmvQo1gaNNPTiBLzs+IDwtvkAHI2z5gzQ4T983UaN5OmFFqxz1Eyrs2cPjp
+	ya5IEEFNb5j+i4sdSbzu3v2h5hjCrHM6YE1GqXaQVfAC45abFiDQennDzongihrzSe2IN3xPxc7
+	MS/4RCRVjXEAkptjmLgPVTkSK7yIKYSADziTggSj4T1ILNQfnhdkC+/iv7ZwvlRMzoQC3uqXd/I
+	rJwPrBcw69hLbtQZPPrjwz58+a3J9UHPCZzViVDpUdUCpYsmKaxn+UaLKDrrpravmavsYODPUHz
+	mvk/rSUVegPdhNU7UZhg2Fmfud8344HH/ZmEhQCE1hLgcZQ18bwUri4wu8EQvag8taAerDQBJi5
+	njUlRp0PHY6kv/5xYI9xBCMOse7OK0EoGG+7fLygle/3Qloz9RbSc174DalhE7pKoH8sqgAbXZr
+	qLJvHBzV4tXP+vx16fFGgvrGTGW7eq35o9BrDdd+NyhcYMck1YZive4EvapMPvdaiNkS/pcmZom
+	eFDU+sfcjwbEqV2g9JtdzTzJ31nAFi1O54bU00+N1HjhtitohJA6avotp9IxPWSZSVi4PyRVENZ
+	Acl9/sNzeJjB97A==
+X-Received: by 2002:a05:7300:2306:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a725a51bamr545473eec.6.1797480898848;
+        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
 Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:14:52 -0800 (PST)
+        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
 From: Yaozhong Li <yaozhonguwl@gmail.com>
 To: Lee Jones <lee@kernel.org>
 Cc: Heiko Stuebner <heiko@sntech.de>,
@@ -93,9 +94,9 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 2/3] mfd: rk8xx: Release power hold GPIOs in power-off prepare
-Date: Thu, 17 Dec 2026 12:14:25 +0800
-Message-ID: <20261217041427.926-3-yaozhonguwl@gmail.com>
+Subject: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
+Date: Thu, 17 Dec 2026 12:14:26 +0800
+Message-ID: <20261217041427.926-4-yaozhonguwl@gmail.com>
 In-Reply-To: <20261217041427.926-1-yaozhonguwl@gmail.com>
 References: <20261217041427.926-1-yaozhonguwl@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
@@ -109,127 +110,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Some boards require the SoC's power hold GPIOs to be released before
-the PMIC shutdown write. Request the GPIOs before adding MFD children
-so a deferred GPIO provider does not require tearing them down again.
+poweroff on this board drops the rails and immediately brings them back
+up, so it reboots instead of staying off and U-Boot reports a power-on
+reset.
 
-The final power-off callback runs with interrupts disabled. Release
-the GPIOs in order and wait for the optional settling interval in a
-blocking power-off prepare handler. Register it only when GPIOs are
-present. Leave the PMIC write in the final power-off callback.
+Firefly's BSP drives GPIO1_D0 high while the system runs and low during
+shutdown, before writing the RK808's shutdown bit. Mainline does not
+describe GPIO1_D0 at all, so nothing drives it and the shutdown does not
+stick. Describe it in the PMIC node, with the settle time the vendor
+uses.
 
-OpenAI Codex assisted with the driver changes and commit message.
+The BSP releases GPIO1_B5 in the same sequence, and in testing the board
+came back up when that pin was still high as the shutdown bit was
+written. Mainline describes GPIO1_B5 as the backlight enable GPIO.
+pwm-backlight drives its enable GPIO low whenever it turns the backlight
+off, including from its shutdown callback in device_shutdown(), which
+runs before the PMIC's power-off prepare handler. When pwm-backlight is
+not bound, nothing claims the pin; on this board it is then an input
+reading low, which also lets the shutdown stick, although that is not
+guaranteed on every board. The pin is therefore left to the backlight.
 
+Claude Code and OpenAI Codex assisted with this patch.
+
+Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
 Signed-off-by: Yaozhong Li <yaozhonguwl@gmail.com>
 ---
- drivers/mfd/rk8xx-core.c  | 46 +++++++++++++++++++++++++++++++++++++--
- include/linux/mfd/rk808.h |  4 ++++
- 2 files changed, 48 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mfd/rk8xx-core.c b/drivers/mfd/rk8xx-core.c
-index 058cd4ed..7d887b68 100644
---- a/drivers/mfd/rk8xx-core.c
-+++ b/drivers/mfd/rk8xx-core.c
-@@ -11,6 +11,8 @@
-  */
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
+index 3d22ae64..4de9adad 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
+@@ -343,6 +343,8 @@ rk808: pmic@1b {
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&pmic_int_l>;
+ 		system-power-controller;
++		power-hold-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
++		power-hold-delay-ms = <200>;
+ 		wakeup-source;
  
- #include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/interrupt.h>
- #include <linux/mfd/rk808.h>
- #include <linux/mfd/core.h>
-@@ -667,6 +669,21 @@ static const struct regmap_irq_chip rk818_irq_chip = {
- 	.init_ack_masked = true,
- };
- 
-+static int rk808_power_off_prepare(struct sys_off_data *data)
-+{
-+	struct rk808 *rk808 = data->cb_data;
-+	unsigned int i;
-+
-+	/* Release the power hold lines before the PMIC shutdown write. */
-+	for (i = 0; i < rk808->power_hold_gpios->ndescs; i++)
-+		gpiod_set_value_cansleep(rk808->power_hold_gpios->desc[i], 0);
-+
-+	if (rk808->power_hold_delay_ms)
-+		msleep(rk808->power_hold_delay_ms);
-+
-+	return NOTIFY_DONE;
-+}
-+
- static int rk808_power_off(struct sys_off_data *data)
- {
- 	struct rk808 *rk808 = data->cb_data;
-@@ -766,6 +783,7 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 	struct rk808 *rk808;
- 	const struct rk808_reg_data *pre_init_reg;
- 	const struct mfd_cell *cells;
-+	bool system_power_controller;
- 	int dual_support = 0;
- 	int nr_pre_init_regs;
- 	u32 rst_fun = 0;
-@@ -851,6 +869,22 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 	if (!irq)
- 		return dev_err_probe(dev, -EINVAL, "No interrupt support, no core IRQ\n");
- 
-+	system_power_controller =
-+		device_property_read_bool(dev, "system-power-controller") ||
-+		device_property_read_bool(dev, "rockchip,system-power-controller");
-+
-+	/* Request the optional GPIOs before registering the MFD children. */
-+	if (system_power_controller) {
-+		rk808->power_hold_gpios = devm_gpiod_get_array_optional(dev, "power-hold",
-+								      GPIOD_OUT_HIGH);
-+		if (IS_ERR(rk808->power_hold_gpios))
-+			return dev_err_probe(dev, PTR_ERR(rk808->power_hold_gpios),
-+					     "Failed to get power hold GPIOs\n");
-+
-+		device_property_read_u32(dev, "power-hold-delay-ms",
-+					 &rk808->power_hold_delay_ms);
-+	}
-+
- 	ret = devm_regmap_add_irq_chip(dev, rk808->regmap, irq,
- 				       IRQF_ONESHOT | dual_support, -1,
- 				       rk808->regmap_irq_chip, &rk808->irq_data);
-@@ -872,8 +906,16 @@ int rk8xx_probe(struct device *dev, int variant, unsigned int irq, struct regmap
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to add MFD devices\n");
- 
--	if (device_property_read_bool(dev, "system-power-controller") ||
--	    device_property_read_bool(dev, "rockchip,system-power-controller")) {
-+	if (system_power_controller) {
-+		if (rk808->power_hold_gpios) {
-+			ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF_PREPARE,
-+							    SYS_OFF_PRIO_HIGH,
-+							    rk808_power_off_prepare, rk808);
-+			if (ret)
-+				return dev_err_probe(dev, ret,
-+						     "failed to register poweroff prepare handler\n");
-+		}
-+
- 		ret = devm_register_sys_off_handler(dev,
- 				    SYS_OFF_MODE_POWER_OFF, SYS_OFF_PRIO_HIGH,
- 				    &rk808_power_off, rk808);
-diff --git a/include/linux/mfd/rk808.h b/include/linux/mfd/rk808.h
-index 7ffc904c..eda111e4 100644
---- a/include/linux/mfd/rk808.h
-+++ b/include/linux/mfd/rk808.h
-@@ -1459,6 +1459,8 @@ enum {
- 	RK818_ID = 0x8180,
- };
- 
-+struct gpio_descs;
-+
- struct rk808 {
- 	struct device			*dev;
- 	struct regmap_irq_chip_data	*irq_data;
-@@ -1466,6 +1468,8 @@ struct rk808 {
- 	long				variant;
- 	const struct regmap_config	*regmap_cfg;
- 	const struct regmap_irq_chip	*regmap_irq_chip;
-+	struct gpio_descs		*power_hold_gpios;
-+	u32				power_hold_delay_ms;
- };
- 
- void rk8xx_shutdown(struct device *dev);
+ 		vcc1-supply = <&vcc_sys>;
