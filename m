@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538966;
-	b=Xndx0+6CxsZBeB+IpY7WtsEy1V24zCRYtBLA0OQXm3R03nGpYslNnseQHsZscQWvdZVy
-	 QW3ClXjd1D+MYw4DLB02k5wyMFfcCz3uowQXXdwMCZC7gB+k6jbKpZbutXHfk1iUdnZFg
-	 H/x0Rffy6GCnKED+PqCJOSkzsu1plYMWjbiZUzA5zzFwZ7Yp95o1HEH2N9FNu4YCz+mfh
-	 QKy5tSKsNrbB5svHJDaEdcx8EvGgFSCJymPN/WD17kuUKHZBMmAIZ+Dm6IAMwl5vR8zaX
-	 4zU3s0hDTnF+8SZI2v2k7LDKzlXM3+q8iUWDW5iGGIXhkzXAWUhO4eOolr3ofOFKsug==
+	t=1797538987;
+	b=xaZvAFjvL7o5gJycP5oEzkTkcEd5OGpVUqcTkHIlXZ/LB+DuphOFz+EGfdFMtzLqgC0w
+	 sw6PeiRNOzQyZC5yJjPC17cmIOd+LrkbH5Mo8b/TSdvurkUxZDRFCz2ZIMAA6hrOdgbMq
+	 kjO7HrZ6E6E/mHfN8aJB9KX7AX+Ep/+6+kg126S611AwBE0lLTUSplaUKvIw2ECapizCi
+	 xWxZaGw7mshsw1bHDAe1jx67Eq48YwzBQI18foRB05fnmDrFTANfnCFIJVHiKpaizS4s8
+	 v9YCFCd680ulwo+EA82HdccNutn8Pf+fChQIiiou5WRbQO7YS6PyMfXlx3b4rpRLcDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538966;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
-	b=yExN935sWWCS+YtzuOzkQMuGMNF+wABi6f1IpB56q/hc+lTeJS+l0ZmP2v9NydlTZADT
-	 RmKiwDN1Db2coiWnZwJyVh5Oina3b+geRu6vQjEmE5HLC5lmdFk49BJ92qxsDH4XZJHEI
-	 d9iTcvrcr03FE6wEf0A15tCM4xV6VmKmXHOKDov8wdoD+8hco83/rEHP5eeYqsTwxYete
-	 HhLIiwctVH1l0q242bBuFTEGBBQTQzecuVDl5Wj36D81nUzL+IQbtBHzStr7Mq3HQR+Mo
-	 KkLsH4nYNjVgK6qFWlZbIHq4vAgosFPvQRSmHDTyf27Id+RxWbN8nimY8QXB8WLJZ4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538987;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GBgrxP3PnSGfMXeh6pr8la7Duqfxlh5OgSuKJhdFZIA=;
+	b=BEJyhAhUcfWboScLfgO0ZTxNJ9osW73yrXpl9BzzzhgktLQIz0u4x2mPZldPosKTvkBh
+	 qFfA0i4rOlzHkhfRiLP5X/tJTHoLPjZ+W7DEUZYQsBP67TxnH/mXZGL0VS2QDpbySummx
+	 bAgNv0BkOBOVddnjEtmIgyPe/e+FHkC8vThMv+CYXLaJDOnrIqG6ZJxE2E90iTbhcK/J+
+	 buILKs/DKsF1aWY0mv+fZpoBTKARtnsmJR6UIlKJZhIlBD4EzyHiNUwDCuj8oaBYC6R1R
+	 36IoqD3iEFCQWF7y1SaG61360AY0q1TIK9b7ChU1lXcU+pl16PoqCAJl2+Kb7QtX2Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io+jS1Ic;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D074606A31D;
-	Thu, 17 Dec 2026 20:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A5F606A31D;
+	Thu, 17 Dec 2026 20:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6yek8V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD6A1F000D9;
-	Thu, 17 Dec 2026 20:22:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Io+jS1Ic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 693711F000D9;
+	Thu, 17 Dec 2026 20:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538966;
-	bh=wCLQKy7n5UubIEyWD1Q0b4vaCdo3+ViQSgrd88Hz3Ho=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G6yek8V1wq+tFxz0sAm06EsY2NRUvM9SgeDFLZV5AGrfkc7WV2kAQdmB49n6E1Q17
-	 rI1rlIroaiCqg1+LxuFzM2S7FlyENthsduXRUQjFqzR3zq4YPRBrE5jEosz8k+Id25
-	 oXfHjowyjmgHNNY9AB9UrHxwzeHC4eriCDH22qarVgMzBn3+YhaX0DA0R6dXKkLTAa
-	 Bak3CFH//Ek52ntIHIu1SI01WeoZVtzTFOlnH5ptOQCmzo20/kYm+MXq6pkbuZh1HV
-	 H/NpiWS0rxTiP/3FbgvqP/9Z0Eu6NKoTuNwp7jiUL8vKpgxNKXusjfCxLtEi0aGbmv
-	 UcaHlmoaCaPuA==
-Date: Thu, 17 Dec 2026 20:22:41 +0000
-From: Conor Dooley <conor@kernel.org>
-To: jimmie.lin@gmail.com
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: pinctrl: add MediaTek MT6835 pin
- controller
-Message-ID: <20261217-hardener-dividers-f9c7bbbc6af7@spud>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com>
- <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+	s=k20260515; t=1797538986;
+	bh=GBgrxP3PnSGfMXeh6pr8la7Duqfxlh5OgSuKJhdFZIA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Io+jS1IcZBv4BX85b1qWDh248PGHdecnJzxuC02J9zBDm7PEigIlz9rMiqRA6q7ph
+	 pv/v0uWoIU7hardl5K9vk7877ASiJCvZy6yytWnORbv8gvLALqvWktreVRSFBbUml5
+	 IWs9OYVQP89e4CKOcXspKanU/cAb5klVez1bjOVqV2jtsuYNKYQxYULYv6BIA69w7z
+	 OypZdcRHoLewI71JfgkUmwjiWABZa/cI2oJcpo/myZPBHlafICbKOtgCZrJgIYjcZ4
+	 Be8e5+5If9Qkt2lpb7HduilIqauWYPHwdrjV75leDgnYR3TTsstBphd2H7zJHRvocG
+	 a2rGYgRd4UPuw==
+Message-ID: <sashiko-outbox-276177@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] arm64: dts: allwinner: sun60i-a733: add dma support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jerome Brunet" <jbrunet@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217-a733-dma-spi-v1-1-6c4db198b44e@baylibre.com>
+References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
+ <20261217-a733-dma-spi-v1-1-6c4db198b44e@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,72 +60,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5JiFyNWAwJzbzw2n"
-Content-Disposition: inline
-In-Reply-To: <20261217-mt6835-pinctrl-v1-1-d20dbbb65f03@gmail.com>
+Date: Thu, 17 Dec 2026 20:23:06 +0000
 
---5JiFyNWAwJzbzw2n
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: allwinner: a733 dma-requests exceeds 6-bit DRQ max
+  in sun6i-dma
+--
 
-On Thu, Dec 17, 2026 at 12:20:20AM -0500, Haipeng Lin via B4 Relay wrote:
-> +
-> +    pio: pinctrl@10005000 {
+commit 15c5c7821aac3ae2cb9fe5007684c1c935f73b3f
+Author: Jerome Brunet <jbrunet@baylibre.com>
 
-nit: drop the label.
+arm64: dts: allwinner: sun60i-a733: add dma support
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+This commit adds the main DMA controller node to the Allwinner A733
+devicetree and wires up the DMA request lines for the UART and I2C
+controllers.
 
-> +        compatible =3D "mediatek,mt6835-pinctrl";
-> +        reg =3D <0x10005000 0x1000>,
-> +              <0x11b10000 0x1000>,
-> +              <0x11c40000 0x1000>,
-> +              <0x11d10000 0x1000>,
-> +              <0x11d30000 0x1000>,
-> +              <0x11d40000 0x1000>,
-> +              <0x11e30000 0x1000>,
-> +              <0x11eb0000 0x1000>,
-> +              <0x11ec0000 0x1000>,
-> +              <0x11e60000 0x1000>,
-> +              <0x11ee0000 0x1000>,
-> +              <0x11de0000 0x1000>,
-> +              <0x1c01e000 0x1000>;
-> +        reg-names =3D "base", "lm", "rb", "bl", "bm", "br", "lt", "rm", =
-"rt",
-> +                    "eint-w", "eint-e", "eint-s", "eint-c";
-> +        gpio-controller;
-> +        #gpio-cells =3D <2>;
-> +        gpio-ranges =3D <&pio 0 0 213>;
-> +        interrupt-controller;
-> +        interrupts =3D <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        #interrupt-cells =3D <2>;
-> +
-> +        i2c1-pins {
-> +            pins-bus {
-> +                pinmux =3D <PINMUX_GPIO129__FUNC_SCL1>,
-> +                         <PINMUX_GPIO130__FUNC_SDA1>;
-> +                bias-pull-up;
-> +            };
-> +        };
-> +    };
->=20
-> --=20
-> 2.56.1
->=20
->=20
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun60i-a733.dtsi
+> index e2222379765c6..108eb31031095 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 
---5JiFyNWAwJzbzw2n
-Content-Type: application/pgp-signature; name=signature.asc
+[ ... ]
 
------BEGIN PGP SIGNATURE-----
+> @@ -546,6 +586,18 @@ mmc2: mmc@4022000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		dma: dma-controller@4601000 {
+> +			compatible =3D "allwinner,sun60i-a733-dma";
+> +			reg =3D <0x04601000 0x2000>;
+> +			interrupts =3D <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH 0>;
+> +			clocks =3D <&ccu CLK_BUS_DMA0>, <&ccu CLK_MBUS_DMA0>;
+> +			clock-names =3D "bus", "mbus";
+> +			dma-channels =3D <16>;
+> +			dma-requests =3D <64>;
+> +			resets =3D <&ccu RST_BUS_DMA0>;
+> +			#dma-cells =3D <1>;
+> +		};
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayREkQAKCRB4tDGHoIJi
-0gpkAP9gtWlI/RUqkXHsgdh4ndmTm1NBEx/DYkoHGj2cuG1nvwEAmamDBxZhtQhr
-kq5/1O3hlWEMK7cbVBZqpTzMbJMF1g4=
-=+DCL
------END PGP SIGNATURE-----
+[Severity: Low]
+Should dma-requests be at most 63 rather than 64?
 
---5JiFyNWAwJzbzw2n--
+drivers/dma/sun6i-dma.c treats dma-requests as the inclusive highest
+0-based DRQ port ID: sun6i_dma_probe() stores it in sdc->max_request and
+allocates 2 * (max_request + 1) virtual channels, while
+sun6i_dma_of_xlate() checks port > sdev->max_request.
+
+Because sun6i_set_drq_h6() masks DRQs with DMA_CHAN_MAX_DRQ_H6 (0x3f),
+port 64 passes translation and is silently truncated to DRQ 0 (SRAM).
+It also allocates 2 extra virtual channels (130 instead of at most 128)
+that sun6i_dma_tasklet() scans on each DMA interrupt.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-a733-dma-s=
+pi-v1-0-6c4db198b44e@baylibre.com?part=3D1
