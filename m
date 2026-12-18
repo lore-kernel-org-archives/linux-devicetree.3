@@ -1,97 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.125.61
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797611932;
-	b=K8bbnWCzLg7Ei+SbS7tC5q2jHuLJCezB9GCZzX/KhdKhxB1XjwMaOpxnyArmB9Gz3sR8
-	 ZZnJOgusnjw2s7OwDyOvJwRXK8WyzZHrvzfLzndbt3nNj7EoFqfx9EhjbgZjrpk9FQJJa
-	 YiwnYfVwaxl2lpE1EUo/kDyR4tADEFtlf95Qe7w7v4EF6uLIpzXVZBBisZ7lo5FdPRAxp
-	 ifSP2j5H32QK3+OoFxCuVwybShooQoRT8lqwv0YjQ4QVBfZmxaEeZJHVCbqnl7qpCaR6C
-	 tjr46BsHv4xFTV/saxY/Ond6qneXLBDOSjstOFYVp1qgwfEjTpgynF+rbb/W2Zw19jA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611932;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GeSLC0HmDnZsaXnvaMNIC92vF0aXofAAehWoY134Clo=;
-	b=EfUIA+/5Dtof9hXvpP8wEb/a2ssmk5xTr3yEUsi8Ogc4XunGCuwCjDkEBs+5NcNP1uuI
-	 mmTuC0Y1rp2hYVc9eS+OUiOD44bzrWg5FZ6H2/2X94znF3tbJRD5XbbjbuzV7Fki9696x
-	 l7ZwxhLfcWfJi6CAniRxq//rbg5av1JrCfmCABBALTxrQRwHV4xS33fcNiOky2jpdNd/C
-	 PPV1WIidy4HQdZrTHcoS8P5ocjz6k435QF93iUufHPrkpbFW/odTO/NC+kIOZDgiL2WmW
-	 TmNlPASnEaQ95eR7er+nJ5D/pZj8w46C+vrRxtzOV4rwCL+yQNoUcQYZsH3ckup6QvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fWKYqi5V;
-	arc=fail smtp.remote-ip=52.101.125.61
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011061.outbound.protection.outlook.com [52.101.125.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797611993;
+	b=yxeCS3lPTCSXseD2G0FoS/cP/htsheUy63IR1b+6FCCjkDI81XwcOeDnVVR1m1CiSNHt
+	 eVHmuJJ6cC/YEZ9crPaN7+os2+sezGYQOw+hTvP5/6p6/EqrOdXaAD2yomwXBzcA0JFlB
+	 Uh1og5Rrd6r3ypuQYhNwUJ8FSSv0idyrjvONbPR1lIwW1aMtapbjFpsOVs4iOVYZ8QgsK
+	 84aa5geHX/j68Pd7rGBte3qcU9dg5L4M1CFbICelopkfS8Ins1KqsuU5TPENSB0eBix1x
+	 dxTb++SppfQpDGcbcMMFOPSKjWIqXktAVzcT7FdNNaTo1KOovEKU0caHxmng5ZJMQug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611993;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+	b=KZl3CCs5eux1ZDoZWAz8FHUWzH26uiYqpq4zmOc8mu5lrMdQu5LP70L171NS+r1pTSKU
+	 whHRNZaYtbvxKaYG48X9rNw9XBBxTBDUFg1kAZaaR8/UjFCpvBML7LhIzYVL71qr9ZrM/
+	 Ps7T/KRy/+VMKqqJIdPdmMyLV9LKgLs/NOHXNcBkbOZAPEWC7DHAyGeBsQT7kZSpf9SpV
+	 Gg6JK0EjpLThsjdlfISwROL2zaTl6N2PIoykoJHEmg4U5oj1UbaBpkoWGp3qz1M1NUCfi
+	 UZhvCHIDdbW8lb0+T8V/BUFPhnseGCrmn2K4ZmWZrx91dtHv1lfn/yRvVf9FlLFiGJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=KaIqpOiy;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553C4606A32F
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:38:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553C4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFB0606A336
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBFB0606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fWKYqi5V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=osSOi9OH422A5ZI0umTh+T73uKz3NEm1kWP2SQU0oJiMaOtFT7oQA02nn+sYoLZP7qLjKUu24FPiZKRq1sQTLCGY/D5Cb/Jr22xWlQrxQVuToyo49mw6ENlOy9NDT2OjEKgV3doapNEfZRRnLgf5q92HAvDnZbIKOS+XgRJp9k0GgvMtTz/nF+28dP33RNIT3C20LzCvWL+58m6iDsOWiIS62UKvx6fHiRR2Gu7l9YCFZcSgeXTelD3Oyxkic/7ZbxvqvNWDISi0jabvcxoAuSGiBmLS2jMW8GIVTHXuCVqO1KSKLfCo2v+ghKb13zYpNjUI+Cm1P2A7ro70Z45aTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M12kTrWm7IbD5y0Wjnoa0PNlZxpfY8D0mn1iclo/how=;
- b=iKO+m4rE4iPx0dyQ2bzLcFouCytSlykN7Orc9GqLbXcjyzwNmmJtTJ2OxpqJ4J4Ui5de3bRtRLZu9BMubpcQpuCKKjCxepc9ayFHoQc45qdBCxGT3+CiZgurI0h6yqdyU/immxYgX1rw4UHdJlTuj+vzhYoHe46P+dCMVEOgfru8c9TyqjTHPQNImnrw6zojOy/wzqJnBvD9hWyPyxFfwP76n7s4aKsMgKdgMa9Bzcd8BaMo+gXmz4pRLP+EnN8XBz5YiDeEK3uVK6PqNJypBtEniY6G96rqZWwikNwFQxJYKBB6NVKvBB9S9IQ05Wwjh6W0gwcSXJHncCBVjhF+7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M12kTrWm7IbD5y0Wjnoa0PNlZxpfY8D0mn1iclo/how=;
- b=fWKYqi5Vd/two0LoAYuuyPao5Sqo3ZFIunz8Td0L545Fteh7uivakQAEaNkA4QQ4g8R8M8bIuPwx0AAg7cefbIrhYsqCrO15TZzoj/SEiBP94Uk8HOZjwTrLupv5zpcD7EEy4TFXO1QlvPSUxEHnVr83yFG+8ZCuPCbQQYYrDNM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by TYCPR01MB11070.jpnprd01.prod.outlook.com
- (2603:1096:400:3a7::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 16:38:48 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 16:38:48 +0000
-Date: Fri, 18 Dec 2026 17:38:31 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org,
-	wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
- output driven by several DUs
-Message-ID: <ayVhT5dlW8V9F-aO@tom-desktop>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <sashiko-outbox-277505@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-277505@kernel.org>
-X-ClientProxiedBy: ZR2P278CA0028.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:46::8) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=KaIqpOiy
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso28414966b.3
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:39:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797611991; x=1798216791; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=KaIqpOiyEbSsa4T1cBWttmepz3B5dw3STlCSDHFuv3f/Ftdjywq6SvnSQgSi7Khglk
+         s0omhT5y4JVDX3iFiZYKUys/KOl1GjeD5MyJb8qYkA9uhIK3HuJjd+Wh1UiQP4dpkdf9
+         gjf9T/CVxRhseSSsuHrKju1cyuWpmSCJNxwAcl2eq5Ju9aDSh+VY3GO9kGLAjAUHeykN
+         yGEA9LHNaMkFCYRAKnHX8LMG6KcpN2ATb/52GC0Zk9e5yjOVqctY9OW4uu603UQU9eXi
+         02VhzPW0DvEpRRq3iIBKPGWm9nAs1bylporHib11LiJeqk4absBqLbLJSga1EDkB95F4
+         hElw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797611991; x=1798216791;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZjPXWzu8vyReVZzLoNQ6XM/fWVhUYrtT8KhO1YUGF/M=;
+        b=C7Nn68tmRwR63xA2BIFpoqmFQGzZmTv/o4//tF4UyRJVdf18OMv/oMsXb2MFf+OYuq
+         REjE8PoDr04hHbBzRpIQ4zyOQHmLKotJErEYK9XRivLB6EvsNXBskjM+t+8eXTk2zUoX
+         IyL/7X/IIwStsL0/3XVPpa79VXQytWtBrYFHcPv29MmfShi5X8UNNYWJKz0qVrA9Q2XQ
+         vAGhlW8CYC5WROgGJKeccffiShy8/bxJ8TCY0bZzdneyT5Y15JiF5nIukp0Ws75A+7ba
+         02TwJBRAIbYGVK61w9PEPF3+F9DdQYFYZ6zbToG/cMiTjyIsjxec4/jcMye6QSYMBAXK
+         ZcYA==
+X-Forwarded-Encrypted: i=1; AL+hErEgGxitPAY9qhTur//2fAvooqXcSn3aN0ElZ38vD+AEw9j53+CUmxYl07PnYpLtYy7btmHW64/KIE5T@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMMSpqmP6f/XarK6y0g6o4bR3FkraygJfwVEIeIA/Xp7hwwhZd
+	JpyRfqGUjiI1tpo04nMlZdwkZeJ2X2UjpxPoRwFA/xCDvlZvMMMolaGRvHyLKaI6e9Q=
+X-Gm-Gg: AZFdTZd34gaidm0GoVyUE9bIOv1LUW20NS6wG10j8//3FntUXblul83m5jDzNDXuTjX
+	ZnFicuF2Rt/2PDdGXM+DyJMJ9ZSrMEEO/kA8hCnc/SeVU8/Aw4vlCUXYCpLgaYsM2dVpfANQfZE
+	O1bJ/bsFgeqmIvdWcDVUhfER51lhB5LbJRu16Bc/KSNp4M7nqZ5+8cExyNOkU7YOorGRK6veXBS
+	jH1XTOnL+Oy7mpALAUB+3hvJ/jYQblRLMnBDN3RP1sAyqqg5CIHUwE90TOk4BqVYse//7Qe/GiR
+	DbCQWoi5fU/kJqC9xR1Kol+3TfzQEm71y6FJnVytQV73Sngi/J165PpVYyzXpWeSNLfZVsleJAj
+	EnPncxTkHCfatTEEI/oTOBifhNa7YHOh+hGcFWupK0YtKx1xN+ZQPmJzrp6KYhWm5zWT9UOt7EU
+	Ndg4lQv/9Z179ayzW95nWKpojHQTvKMH6gkmeJl2ELj5A3uTyCTMyvrRkQzoim5A9OFHyGWvNOl
+	po16CGYXQ3KTx5HfxW34ZKdN88l0zlD03ptYX60TZpEyvKepJZFX9UKF9y5F/r6Fu97DbKpYu2N
+	rCIRlbB5bGg2uvPZbxJqshVdBU/HVzBqOYeRXA5MRPaVqkEJ32DVjBgh1eZxoMqrIK5BfpqT2ql
+	xlkJpJ7f2OvDizPEusqWvjUF4TKT3
+X-Received: by 2002:a17:907:3c8f:b0:c55:92a2:9136 with SMTP id a640c23a62f3a-c56a37589a8mr451362666b.37.1797611991245;
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+Received: from [172.16.220.101] (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f122e1sm273991466b.83.2026.12.18.08.39.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:39:51 -0800 (PST)
+From: Luca Weiss <luca.weiss@fairphone.com>
+Date: Fri, 18 Dec 2026 17:39:39 +0100
+Subject: [PATCH 1/8] dt-bindings: mfd: qcom,spmi-pmic: Add clock-controller
+ to SPMI device types
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,156 +94,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYCPR01MB11070:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce103c54-44a9-4e9e-8d17-08df5d256410
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|52116014|56012099006|5023799004|11063799006|4143699003|6133799003|3023799007|261009223027099003|18002099003|22082099003|260925022911599003|260925021911599003|261022075727099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261026140227099003|261026121527099003|38350700014|260925021311599003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	KCdlKBNMFFm+WbkD0dJV5hPzQ0m5V70DrexJWrTILR4jVjSpXsm4Wtqte2ZBvDrpzCmHvDJAD6Q803x8k4mEiTXcWpC4DrhpHo16T26EEcfx3ndjAYgpQCfJnEHUyEmIIBLv81/LH9M0OTHnxtDmDmlXbdMeXXOVy/G7+6zGpLfJeocF99yK3B6fkcdh80lHkkj9R3t34ZY+TSwYVDA5xbnoL8zsTyYh6bTu5cYwtvXZGvvWl1BvI9cg/2BmjDfjMaTgynlzoY0/f6SZx33MbaDDfNGf+0WiRgn6H68wg6B0x/5sHRkMzIQ07gFTMinsR8y6oYe7V4yMqKgHAbYXQfHXv+jv4TLWiwmBUQ9H2JYA5Evjt/amxdl1SLcbQcHBrZ+T3It7j8aqY8aQSOl5h0tI/xfQgZofjV4vtc/SC6t439EkF44VvX2oNvdQ8FW0DzrdSqDOxgVh8W1/ge07rJ52eIgoDqLlmTWzCMZoIc0zibfB/HLlBNXbIygCqifdpn61KNAlZ+CMGr0eX6s7XKqcHxU0EOS8x18Q1dTpWNLHw+s2bZ2xkWJcoZ2hVCCsIuF+O4gH09ZJ07zLuQNK7CzPxJ7ievyowJgDln1namjE3nc2TGkPMttSexBJ/1uHNGSdt4swOYMRrtqX260qGKHEZblSyKP0xEh4lzOMaQ4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(52116014)(56012099006)(5023799004)(11063799006)(4143699003)(6133799003)(3023799007)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(261022075727099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026140227099003)(261026121527099003)(38350700014)(260925021311599003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?DX1Fk+3cHPtQO5k6tG6c3cnWdGzLLjGY7++WiqtG3bcS1VTJqE+qMdaXrS?=
- =?iso-8859-1?Q?PnXqG8CTJDtdhcIAX16pLfbFUaNqOgS4SSRoSFK6108CdpDrXsOLw6NW9Q?=
- =?iso-8859-1?Q?4I4OelGKC/SYu7eSDDMvES3lUmCAA24/QOwY2Kn1bsuV84CClo1vfHLB9/?=
- =?iso-8859-1?Q?AE1sBRxr7m0fpNuCZ3Rz0Q6IeSw06ZIAJJf5ghJbrqB1+jTLwBJyluXC56?=
- =?iso-8859-1?Q?/Ugx/qC+BuKriZf+Dy2ULMgLWSmBLm9jjK6GlyZ+exu1X2YWM8yUcuC4tR?=
- =?iso-8859-1?Q?PMcAH71ZyY/BASWQhOhLa8mjP+pryzY9or/Xo42HQDzY1fEKI4jPHUqVNn?=
- =?iso-8859-1?Q?wupCdCeDU+cJWI2IVumsaYiY+2Lspy7J0cKkykEhT3jRkOXRijq1RbZL1a?=
- =?iso-8859-1?Q?JFuHXPt40J2srp4vWu6oqjzcQIecdp/bvHpvPjZuBRrYWs8SLS/VmIJHWH?=
- =?iso-8859-1?Q?oe3XdGJIPMweIwcyl0n4cJ7yaRsEcB1yp75oZP4vwfEMVkX1Hl6j9UeBAT?=
- =?iso-8859-1?Q?SLtvIvKS16ycdxVQtR3siUR4dLLwRRKeEtCPxkEL7AVN2YmEYTiGqmtzdd?=
- =?iso-8859-1?Q?7IaRdPXoqBCj501+LptVHzYqdAWXnuHwm1uVkbuYTdfJ/fXl1/vG5hKWdR?=
- =?iso-8859-1?Q?ASP/uQCxofwL1stRdfsf6JsaUpAib8ZCEwm/qth9e9gRBQGJy5UI88SZ9V?=
- =?iso-8859-1?Q?Xf2/56Dd/NimIkorZx9hd0jESppiCb2aVod0Q20tTZJ0GweMfCpmF7kruZ?=
- =?iso-8859-1?Q?tVS9TEcpR/D2chyFibr9AxAkcfFYzCCWggJD0EggV4bqBYUO7OvaecA9uV?=
- =?iso-8859-1?Q?6FZuggEfGSdVjNBpg/Z/4iaEPR9b8kNg3DTXRSWhMdWJekfHnmzl1ICouF?=
- =?iso-8859-1?Q?PiB++UbCPSP1i2ApFVMp6xcp4elLXQ++iWEV0bJhkeDWn5OlU+9iKzLEnO?=
- =?iso-8859-1?Q?vAFbCX6ZqJ9wYRWjVMDeY6LfR6xwLwYhT9pQYGOMGH11E0JkezBWWGILZ9?=
- =?iso-8859-1?Q?z1IvZ7CHV1kSGuYgdDfmZ+wGZZ9TdJCIanDIFFAOmDl3rIs8dkxzZjswd3?=
- =?iso-8859-1?Q?ooNm7lvohVNDACO2XrFaK4M0k/NZ/0wtdOgEtrBANOh1Dn0+JhJtp5/2uD?=
- =?iso-8859-1?Q?DzGCDbhm6OIWQjm2bbBhtb1Bvxt3tZIC7wloFzg0Vy1W3dFFsTyFOr5GqW?=
- =?iso-8859-1?Q?o7F5+XsWWEGkCUEba7uh7Hg8yg6HPL7lsw6Tb1LFNk+Ykvg72R9kqwyfc9?=
- =?iso-8859-1?Q?Owc17pi2uRGSkt9qt1Bi3mH3HSbOKx54iNOc8BNsRYoiqjoAkEgpmDSoFI?=
- =?iso-8859-1?Q?eNNdiIqq5sGXN3e14Cd++MGo3MQU6CPw7xWzitwutBxe09scUEI2q18pcj?=
- =?iso-8859-1?Q?AAolOWqDC+QEsJMs9z+jMVvMA1512/RH9wnjFclsGmlEOxoEu/C1o1l7nl?=
- =?iso-8859-1?Q?w4xCqOe3riYHPIG/a5vUUwDZ096MI26XOW0+/qxh+8voQ0IVX6O1P+ZDOw?=
- =?iso-8859-1?Q?gpXenR+0kk1xlLe14645WOD4jztFEdqwdKtYxjvjFtlWv75fBJqhPtin4G?=
- =?iso-8859-1?Q?33qf9hF4uSZhrawphOCp1RJL7RJDs7tePhhXQuLF/WaxVcp51tX+fK6JD2?=
- =?iso-8859-1?Q?BZlahQbrS+liEHZYhvwvbppzHax1I2Fe1tNnT2QMbCwrDqPNh3ppS/JIj7?=
- =?iso-8859-1?Q?CCBWoYiDrdIevwchCiy6ZZw3372zOZ3Ov1tliMIrESkq7SluBF8EX1u/4H?=
- =?iso-8859-1?Q?BU4LHmx8OC+4yQaGR/4H8x5nWTJkxGwfnUwuhE5J1+3szY3GJoZ1qwIQXv?=
- =?iso-8859-1?Q?Yc4Sc18FIdr71d0gUVP8YkQyZwPUn/AE2J3Mdnkl435lyieOqdBj?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce103c54-44a9-4e9e-8d17-08df5d256410
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:38:48.6542
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xT3dP0RtPZ/xqrl44b5SICCYPL0o5Wgo1RSz8/XhY3Q6d+okxEffQu/uUqIJCn1hKv5mcqwXxpNoYpAn4rlult+LIDSfA7vyC9QI9BKz30+ZOyoUKBJuxTA3vkP0crGY
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB11070
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-px8618-v1-1-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: ~postmarketos/upstreaming@lists.sr.ht, phone-devel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797611989; l=930;
+ i=luca.weiss@fairphone.com; s=20250611; h=from:subject:message-id;
+ bh=ZuvFJ5rE2dsYcoRfIZO+6ep+Vr9H7Q8d6P0f/pKM0yE=;
+ b=Y/H6G9mvAHq1MFLcmCSodl5O17zDU2OVi2je2e7bY2Hy5Pjaxocb6dMyOUGYPYZoRM150V6Pv
+ Qc42S790btlDO7/MiDurnFU02lfVJE6NaqT8RZlcJWe4FzWv/CtCNxZ
+X-Developer-Key: i=luca.weiss@fairphone.com; a=ed25519;
+ pk=O1aw+AAust5lEmgrNJ1Bs7PTY0fEsJm+mdkjExA69q8=
 
-On Fri, Dec 18, 2026 at 11:49:02AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/rz-du: rzg2l_du_encoder_init() reuses failed
->   connector-less encoder
-> - [Medium] drm: rz-du: rzg2l_du_modeset_init_finish() sets all encoders
->   as clones
-> --
-> 
-> commit bae6f9f0ee84db09c02985f4d6d722232c3ff7d6
-> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> 
-> drm: renesas: rz-du: Share the encoder of an output driven by several DUs
-> 
-> This commit allows multiple DU instances sharing a DRM device to share an
-> encoder when they connect to the same drm_bridge, adding the second
-> instance's CRTC to possible_crtcs instead of trying to attach the bridge
-> again.
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > index 9bbeea9403d2f..e147db784785a 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
-> > @@ -129,6 +129,20 @@ int rzg2l_du_encoder_init(struct rzg2l_du_device  *rcdu,
-> >  			return -EPROBE_DEFER;
-> >  	}
-> >  
-> > +	/*
-> > +	 * A bridge can only be attached to one encoder. If another DU instance
-> > +	 * has already attached it, add this instance's CRTC to that encoder and
-> > +	 * reuse its connector. bridge->dev and bridge->encoder are set by
-> > +	 * drm_bridge_attach() and stay valid until the DRM device is released.
-> > +	 */
-> > +	if (bridge->dev == rcdu->ddev && bridge->encoder) {
-> > +		const struct rzg2l_du_output_routing *route =
-> > +			&rcdu->info->routes[output];
-> > +
-> > +		bridge->encoder->possible_crtcs |= route->possible_outputs << rcdu->index;
-> > +		return 0;
-> > +	}
-> 
-> [Severity: Medium]
-> Can this reuse an encoder whose connector creation failed on the first DU
-> instance?
+Add the clock-controller name for spmi-clkdiv to the allowed subnodes.
 
-This is the same pre-existing orphaned encoder discussed on patch 01/13,
-not introduced by this patch. The failure is still reported by the
-dev_err() in rzg2l_du_encoder_init().
+Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+---
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-> 
-> If drm_bridge_connector_init() fails after drm_bridge_attach() succeeds on
-> the first DU, bridge->dev and bridge->encoder remain set and
-> rzg2l_du_encoders_init() skips non-EPROBE_DEFER errors.
-> 
-> The second DU then matches this check, extends possible_crtcs on the
-> connector-less encoder, and returns 0.  That increments num_encoders and
-> can let rzg2l_du_modeset_init_du() succeed instead of failing with -EINVAL
-> when the shared output is the second DU's only enabled output.
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > index ab99c17edf58c..ec2b7eb6d3c07 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > @@ -481,7 +481,7 @@ int rzg2l_du_modeset_init_finish(struct drm_device *dev)
-> >  		const struct rzg2l_du_output_routing *route =
-> >  			&rcdu->info->routes[renc->output];
-> >  
-> > -		encoder->possible_crtcs = route->possible_outputs << rcdu->index;
-> > +		encoder->possible_crtcs |= route->possible_outputs << rcdu->index;
-> >  		encoder->possible_clones = (1 << num_encoders) - 1;
-> 
-> [Severity: Medium]
-> Does setting encoder->possible_clones to all encoders still hold once a
-> DRM device has multiple DU instances?
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d888383..05fe2b7f44f4 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -165,6 +165,10 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pm8941-coincell.yaml#
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
++  "^clock-controller@[0-9a-f]+$":
++    type: object
++    $ref: /schemas/clock/qcom,spmi-clkdiv.yaml#
++
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
 
-Same as on patch 07/13: at this point of the series rcdu->index is
-always 0, so all encoders share the same CRTC.
+-- 
+2.56.1
 
-Plan is to address this comments in patch 11/13, 
-please check there my comments.-
-
-Kind regards,
-Tommaso
-
-> 
-> On multi-DU SoCs such as RZ/G3E, exclusive outputs on different DUs have
-> disjoint possible_crtcs masks and cannot clone a CRTC together.
-> DRM_IOCTL_MODE_GETENCODER exposes possible_clones to userspace, so this
-> advertises impossible clone pairings against the drm_encoder contract.
-> 
-> Populating possible_crtcs for all encoders first and only setting clone
-> bits for encoders that share a CRTC (or leaving possible_clones as 0 if
-> cloning is not supported) would keep the UAPI accurate.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com?part=8
