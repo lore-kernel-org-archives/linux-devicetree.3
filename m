@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575206;
-	b=bw2VaqT/A15KFw2DFMEa5eJu7gtehClgbMT6ZyyXhO5j81GyJzV0jxTo17f6qIcqy/a5
-	 kTIOPLyVebkrfTyhJQDN+fkJYBg8Ovqd6OFJwXs77SCbdWNH4r67ez/U0javxfAJ06NiX
-	 zc7nEyIpuz8aKS79TcOCp+5m7eJ1VY0LYthn3x4PFkA3HdJLoP8K2ZQvKXAlBco2X57pg
-	 8zo4ogfVxvN6D0qWV7LB4RgQdnt7ajji74Ha1+nI6++bA6Z1sOxYhrIpBH8YPPwgHUBTH
-	 81Ef3K+18yGCSgXEWQd0GdZFFDNBagziBDoHgyssJlLmLJz/b3GKQMI0qLGVnXnKDOg==
+	t=1797575262;
+	b=mDNhf4YRugko2z+Wi+Z1w4Dauw7+qH4MtRrg8hLFO9bpzyEXi4PguU+nh7/hDInxQqyC
+	 yX/lfDJIuKDDy1pFuKBTeDiOH3gPdm4jwJQJEypOShsYfrfIhY+7UgRPA16DOEOkq2Psm
+	 r1WIZMBPIxtGpHawV6eKsdSvPEl3qIlYDSZY4pipqzXH8FRayp2Cl0AbAdKy0erWkyfli
+	 AeIRbNsPjT2ob4/J91N/BZBRxxSXBVvJnViB9NgAHj2NBIvjObOK3N4ILr0ACG27jk+ji
+	 elH49hWc4Aa7p6Vau3rkC10saVR094clmxqzHXXMiqBLZ7K5INH2ikNVCQTpXrkOvrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575206;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
-	b=NDzT3SbWM8ca7UssEbOhLPIvxwAf8febXbyu/HEvBGfbiq2h/mNtDqoc5hKrOWqlR1I7
-	 79xpVy5ooNCAvGWE/Qn1UE1pI+4RJdEj4TM7tuYVgxiuLUSfNALbkPDI6geJ6a/fXpQOt
-	 HoFQYTAWUkRRkWrNkilc4rVGgnAsPSaF8uWeTmI75z/pASgD2BeZbWCBElWTJ/L6JYQsx
-	 7cEGMcCZyiqoUBNB+vBoq+0P7WLLfR0SRrg+zSm9y41u38r+VcgYR/dzo5uZ4+W0v86hF
-	 pX6VvVFoKe0B6B05cwWfZACSdfrG3QT6y+dw2gTcANNRn7lzBn5PU0En5vkb/o1CTyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575262;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lOyh6h0mOvj/E1PZlHfI1HpkISSo/pYQXOEgWi6f5Tg=;
+	b=qQ1zTHwqq20C3v8c3bPa3U3HDuAeOGKwYuLvjUeiTMmSzQFa0mK80zXmi54ZOadK6Fd4
+	 zvOcwzdWCmx6rev9gnH5JrBKUdNexH482a3DlScR+aK8gve0Uc5EWRPwJ3/XQY18B9wt3
+	 SjplkcIhT9RQOGLx0+2nohS55Raq8ypU4dYxG3cFlbRwHZssu+U0OmYCufvHNTJlg80/q
+	 ED1v7lSHJqj0UTTKxNucpKjofzH4PVg+GLv0qljF00O9bJdrSoe9VyqeqN42qdKBsa3B6
+	 HM4mX4vWyKnExCwJ+1WxmfLGSWi/ISj2Y/8Ms8YMZvnv5tI1rS9cG4mj63jIrHhm11w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oECb0tbK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF83606A31D;
-	Fri, 18 Dec 2026 06:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E08606A31D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 06:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63BC1F000D9;
-	Fri, 18 Dec 2026 06:26:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oECb0tbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577141F000D9;
+	Fri, 18 Dec 2026 06:27:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575206;
-	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q0Bh5KK78iWg5tnboRXD8URkZzUszYgo1NkpxFgOfjPcsc1fJV6QXk7K3lXGPv+xi
-	 E/su3bGogSblUMcH6MWoBSdt20zA8C7H7JnY2sI5e/1Peoy8PjkS93Zr5f3jAY076F
-	 OthV8HKAKCCnYGOdwmI1P27cnKEyQfjU4a4j0LL+ybCuwdNqUc3mEoploacaRWbqqN
-	 2W6BDZsYpdUlpT1molnxEy8h+07/zwY86xhg2Adtm76DB0196A52s4HARStnPChatY
-	 9XGkQfv12MslXXXtHFHLTn59odhBILkEGeo7JSfWBxapTFRjAT+j+c8bSCyqXHJVlg
-	 f3U4s76/E+WbQ==
-Date: Fri, 18 Dec 2026 07:26:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
-Cc: sakari.ailus@linux.intel.com, tarang.raval@siliconsignals.io, 
-	krzk+dt@kernel.org, Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>, 
-	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Hans Verkuil <hverkuil+cisco@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Hans de Goede <johannes.goede@oss.qualcomm.com>, Cosmin Tanislav <demonsingur@gmail.com>, 
-	Kate Hsuan <hpa@redhat.com>, Hermes Wu <Hermes.wu@ite.com.tw>, 
-	Walter Werner Schneider <contact@schnwalter.eu>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Jai Luthra <jai.luthra@ideasonboard.com>, Miguel Vadillo <miguel.vadillo@intel.com>, 
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
- os05b10 bindings
-Message-ID: <20261218-esoteric-adept-degu-ea277f@quoll>
-References: <20261214105015.77205-1-bhavin.sharma@siliconsignals.io>
- <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
+	s=k20260515; t=1797575262;
+	bh=lOyh6h0mOvj/E1PZlHfI1HpkISSo/pYQXOEgWi6f5Tg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oECb0tbKIeb/SLZ1d1+0V3593Pj9qg7YmYxHetgjH/+vpiL5KHHL27MVYRrPRsZhD
+	 kuyNrgs/ukveR0ymWZ0zkiAvxZphQ2Vy2g4KVJ9aHABjJ/AnxedbE+JXyXnISBTNLC
+	 LxNDcy52+DoYnAB0MuMW/IEVM47U0okcMAtEpGymKylBU0eHKiQKEKw4qHx6UxiS4N
+	 8jHxjgdX2KtCyd+ZJ29Q5rbHwu4NFO3k772aCL8aKlA8gX6DeSlawxYE7ckSRsdtwz
+	 at/vkKuGItipWeJzpJjaROnGq0EkI6lWy1vfEouNm+g0ak0xIBLkkp9wN7FdJG4WEV
+	 NUmOOoz8jMdvg==
+Message-ID: <sashiko-outbox-276833@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 16/17] ARM: dts: qcom: msm8974: add the USB3
+ controller and its PHYs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261218-msm8974-usb3-v4-16-c57330e55b5e@oss.qualcomm.com>
+References: <20261218-msm8974-usb3-v4-0-c57330e55b5e@oss.qualcomm.com>
+ <20261218-msm8974-usb3-v4-16-c57330e55b5e@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,31 +61,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
+Date: Fri, 18 Dec 2026 06:27:41 +0000
 
-On Mon, Dec 14, 2026 at 04:20:08PM +0530, Bhavin Sharma wrote:
-> From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
-> 
-> OS05E10 and OS05B10 share the same Device Tree binding
-> requirements and property structure.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: dts: qcom: msm8974: USB3 PHYs permanently pin VDDCX at
+  NOM corner
+--
 
-So maybe they are compatible?
+commit fbc9ad4e53a2ed14f63ef48a36090168fda6547d
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-> 
-> Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
-> Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
-> ---
->  .../devicetree/bindings/media/i2c/ovti,os05b10.yaml | 13 ++++++++-----
->  1 file changed, 8 insertions(+), 5 deletions(-)
-> 
+ARM: dts: qcom: msm8974: add the USB3 controller and its PHYs
 
-A nit, subject: drop second/last, redundant "bindings". The
-"dt-bindings" prefix is already stating that these are bindings.
-See also:
-https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+This commit adds the DWC3 USB3 controller node along with its HS and SS
+PHY nodes to the MSM8974 device tree, including their clocks, resets,
+and VDDCX power domain votes.
 
-Best regards,
-Krzysztof
+> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
+/qcom/qcom-msm8974.dtsi
+> index e405cf754c57a..75ef02f2a6756 100644
+> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+> @@ -497,6 +497,79 @@ saw3: power-manager@f90b9000 {
 
+[ ... ]
+
+> +		usb3_hs_phy: phy@f92f8800 {
+> +			compatible =3D "qcom,msm8974-usb-phy-hs";
+> +			reg =3D <0xf92f8800 0x30>;
+> +			clocks =3D <&gcc GCC_USB30_MASTER_CLK>,
+> +				 <&rpmcc RPM_SMD_XO_CLK_SRC>;
+> +			clock-names =3D "core",
+> +				      "ref";
+> +
+> +			power-domains =3D <&rpmpd MSM8974_VDDCX>;
+> +			required-opps =3D <&rpmpd_opp_nom>;
+> +
+> +			#phy-cells =3D <0>;
+> +
+> +			status =3D "disabled";
+> +		};
+> +
+> +		usb3_ss_phy: phy@f92f8830 {
+> +			compatible =3D "qcom,msm8974-usb-phy-ss";
+> +			reg =3D <0xf92f8830 0x30>;
+> +			clocks =3D <&gcc GCC_USB30_MASTER_CLK>,
+> +				 <&rpmcc RPM_SMD_DIFF_CLK>;
+> +			clock-names =3D "core",
+> +				      "ref";
+> +
+> +			resets =3D <&gcc GCC_USB3_PHY_BCR>;
+> +
+> +			power-domains =3D <&rpmpd MSM8974_VDDCX>;
+> +			required-opps =3D <&rpmpd_opp_nom>;
+
+[Severity: Medium]
+Will these power-domains and required-opps properties permanently pin
+MSM8974_VDDCX at the nominal corner once a board enables the PHYs?
+
+During platform_probe(), dev_pm_domain_attach() invokes
+genpd_set_required_opp() and votes rpmpd_opp_nom immediately.  Because
+qcom_ipq806x_usb_phy_probe() never enables runtime PM, phy_create()
+leaves runtime PM disabled on the child PHY device too.
+
+As a result, genpd_runtime_suspend() never runs to drop the performance
+state, and system suspend does not drop it either.  MSM8974_VDDCX then
+stays powered on at the nominal corner when USB is idle or suspended,
+preventing VDD_CX from scaling down to SVS or retention until unbind.
+
+Enabling runtime PM in qcom_ipq806x_usb_phy_probe() would let the PHYs
+drop their vote when unused.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-msm8974-us=
+b3-v4-0-c57330e55b5e@oss.qualcomm.com?part=3D16
