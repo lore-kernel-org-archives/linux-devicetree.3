@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588068;
-	b=QwmgKIk4L3d2Q0XfVJAzYNlEbTxHaBAd5kVi6MRCPIw/n4L/duy3Ir8FKMRN3e8wyFVc
-	 4SmSZw+tpEfogt3rcSJDWuIpKLujB/N3KZvbmJpKEcTlS1QElF/kVUsYq6zedqRZVfW2D
-	 R+e0+N112EmZyK5R8Ly9q6bXY5eqqcujRC6ssUAmp3VZIap0Fb3g9PkEr7y3d193qw14C
-	 qrT/I5GjeE4eh+IanXb6oM3Pwxz6KX0FhnONv6ZwnS+fbvTySJ99FFQeFtA7v13Yz2VZ3
-	 G2QN0FLuWLvIHb5hHz9BE2pnsG1/HJO5gNiG4QcB6Ig/VK1Kpu9L0kwIFQvmOciTK4w==
+	t=1797588105;
+	b=QI1kr3OkOSJlvgwl+s/RIdPyXMoumBtJNkvCYtRT64Ql2bwKZ9eQLSI+xCN1Wz1sTaIM
+	 bPL4IpWIeaaVg1qf0X/g4eIMNXxbFHceZyO50X8R37JGhyusv4axophW5JFFSIxDD1Q5C
+	 fD+1IFriv43N0kCliX6JBogqh4AV7swPKz4LJemE0ppd0Ec6kWc/uAAwwWHwgDUwFAXF1
+	 OHl71xH16PFuxsx5biHRkwzms0YH3RB66+K2D30ml1t03JiE8w8UYm8tU6xNRC9TrEEpN
+	 lsdXeL2+KfrjzWdHNzOUAMHlmdBdGhbkjGajrjLHMcdDdtBRUBhNWfBAoRZ4At+Rilg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588068;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+Xdgj8tR/Fle3rtXo81PrlhcndwYOvRhISunHn/0H1I=;
-	b=4yM9DPLUHmSlAhaKhptvckv/FQLcxJEEN5c0E84hQhxSHbpCHTrFJw/pEo+x/Y3qV1ho
-	 q/8jd5B+qg/hSJNrRjlDBPIBBT9xpPmbk3KhCjEF9AAHWpf5m+1UDrqo2Fx6ThDl5uEbJ
-	 uD5e1WDqS+9ajep2t3qj+eZQXy982eQ5Srl1XmWikY7msdVvvicnmczBqefYOHL/+hyey
-	 V/odNZ0SQutsHMtpyxnBlp/7Wn27XJAgTwdOn1ghS3ds+WSajwCBfduKbSlEivgNTz0pX
-	 3KXqFq9JajnR8EQavxhmJuOZ1hTc3jGVJLAiG46R5OpYQJhtqA8ZgSpK4vtPr+iTv+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588105;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
+	b=qLd1umZyy6FZyhscu/BzGzUBKCIQxLo+3oxmGBdReVhG9/x6fLnK+/S/Ik6MhOSJBvg3
+	 H3iIj6BrOFsmXHZeUpBYD/TFq+nKAfKHkEmORXgtC3lvmNntVl3ebG9V7uu1SURm6jYjN
+	 /OFxbimpZUkJtCaaSNp9AqmRCp9EWj9/RdsTRRyK9OqiK5JcRtoEdSRyAxsNAclj1+Ovd
+	 jmzOqvlYe9zrvTXidZL6MbexBEfnaX0TB6NwqbBp69RONGzXSOsVlfjV6gR6BzsobNW2R
+	 yBmeuRqjLIIXSdBzFULBbKNHaAHl/CBIupxAsSdbc0nq5c5D5635vzM0nZzjIBhAUtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvNYkeA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="qYEgNSQ/";
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4881B606A32D;
-	Fri, 18 Dec 2026 10:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF39C606A32D;
+	Fri, 18 Dec 2026 10:01:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF39C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvNYkeA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BD8A1F000D9;
-	Fri, 18 Dec 2026 10:01:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588067;
-	bh=+Xdgj8tR/Fle3rtXo81PrlhcndwYOvRhISunHn/0H1I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dvNYkeA4S9dKge3Gpnna5NwlKZIxenTRwTskvk/sdp22p+UftCivsyCN43nBMeA3c
-	 sCdQ5/9MSst7KT8PnlwPasHZaVW5JNTawFID/93oXt6dlnJ458PsCMDhmjN2KRRJ4s
-	 JRPZd3N1ndyBIHVOwhEjmiy5YzMYVJ1PCWeCsbpbCbEjOlxa4XpUg/W5xASN8HlDa7
-	 fE4M2lgjo1umuI9+QeDIQhK0BgM4XaPAORa4jP4NCHQuzTAE/tbyXo6xDGqeZe9dVd
-	 t24vNOMIQ2ntMeVdhrxmIQ8wMWVySI2h0Zpv6UCQ2kYZ2gNB4+h82897tmH+KLlZvX
-	 j+2yRJ+rUbtOQ==
-Message-ID: <sashiko-outbox-277252@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/4] clk: metanoia: add MT2824 PLL driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261218-mt2824-clk-v4-3-e0b6d7f79c2f@bootlin.com>
-References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
- <20261218-mt2824-clk-v4-3-e0b6d7f79c2f@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qYEgNSQ/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797588102; x=1797847302;
+	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=qYEgNSQ/Jjz7Jd1G/5e9PGrzx7TfPIl8bilDGNk3SdYI4HMHdDGC4wvt2LNm5nTpm
+	 pC2CVkatWsjv2DcXl4UyvKMfTttgM68lC7hj4vHC5HcOKMg5IVVJGozcXhuqw/UN9G
+	 nqIEG/Y6ncPop8JyS1Ixk7xS6EoYuOzab4EGx6cmxL8Rcio+vq3Qp95kodILzBJCO+
+	 Vc6i41Fu+Hdm5Orh0cAPYJOxnHAzZRp0x4py7Rc9Ms8CQoL3N8wTZMOIBZSdbsB+22
+	 gHNciOF76d3Z4CCoitcGb6bIaounZHg5bxIakrdxdzKo4M2790b7k+adzFdPy8TvTS
+	 XDjXd6eUAVAKg==
+Date: Fri, 18 Dec 2026 10:01:39 +0000
+To: venkat.yadlapati@yahoo.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
+Message-ID: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
+In-Reply-To: <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
+References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 74d1eb9f3c3a6c159f6d054748bb646226d68443
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,60 +64,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:01:07 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clk: metanoia: module_platform_driver() allows rmmod of
-  critical PLL clocks
---
+On Sunday, December 13th, 2026 at 6:51 PM, Venkat Yadlapati via B4 Relay <d=
+evnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
 
-commit 0cec9550ea373dc66a2495b38d4ea547e64f7b63
-Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+>=20
+> Add the pin controller driver for the MediaTek MT6983 (Dimensity 9000):
+> 234 pins configured through thirteen IO configuration groups, with
+> PU/PD and PUPD/R1/R0 bias, RSEL pull resistance selection and advanced
+> drive strength, and 245 external interrupts in five EINT blocks.
+>=20
+> The pin, function and EINT tables are based on the MediaTek downstream
+> driver, with the register tables merged into ranges.
 
-clk: metanoia: add MT2824 PLL driver
+If you're referring to vendor downstream driver, please use a Link tag.
 
-This commit adds the read-only PLL clock provider driver for the Metanoia
-MT2824 SoC, exposing pclk, pclk-div2, pclk-div4, and pll-out3 from the
-boot firmware's hardware configuration.
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
 
-> diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metanoia=
-/clk-mt2824-pll.c
-> new file mode 100644
-> index 0000000000000..7b845d559e76c
-> --- /dev/null
-> +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
-> @@ -0,0 +1,210 @@
+Few comments below, I didn't check the pin or register tables since
+I can't verify them, but from a quick look the rest seems fine.
 
-[ ... ]
+...
 
-> +static struct platform_driver mt2824_pll_driver =3D {
-> +	.probe =3D mt2824_pll_probe,
-> +	.driver =3D {
-> +		.name =3D "clk-mt2824-pll",
-> +		.of_match_table =3D mt2824_pll_of_match,
-> +		.suppress_bind_attrs =3D true,
-> +	},
+> +static struct platform_driver mt6983_pinctrl_driver =3D {
+> +=09.driver =3D {
+> +=09=09.name =3D "mt6983-pinctrl",
+> +=09=09.of_match_table =3D mt6983_pinctrl_of_match,
+> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +=09},
+> +=09.probe =3D mtk_paris_pinctrl_probe,
 > +};
-> +module_platform_driver(mt2824_pll_driver);
+> +
+> +static int __init mt6983_pinctrl_init(void)
+> +{
+> +=09return platform_driver_register(&mt6983_pinctrl_driver);
+> +}
+> +arch_initcall(mt6983_pinctrl_init);
 
-[Severity: Medium]
-Can rmmod still unload clk-mt2824-pll and unregister the CLK_IS_CRITICAL
-clocks even with suppress_bind_attrs set?
+Perhaps use module_platform_driver like mt8163?
 
-Because CLK_MT2824_PLL is tristate, module_platform_driver() emits a
-module_exit that calls platform_driver_unregister().  Child clock providers
-referencing pclk-div2 or pclk-div4 via clk_parent_data do not pin this
-module in clk_core_get(), so rmmod succeeds without a direct clk_get().
+> +MODULE_DESCRIPTION("MediaTek MT6983 Pinctrl Driver");
+> +MODULE_LICENSE("GPL");
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h b/drivers/pinc=
+trl/mediatek/pinctrl-mtk-mt6983.h
+> new file mode 100644
+> index 000000000000..9eb625f08976
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h
+> @@ -0,0 +1,2921 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Copyright (C) 2021 MediaTek Inc.
+> + * Copyright (C) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> + *
+> + * Author: Light Hsieh <light.hsieh@mediatek.com>
+> + */
+> +
+> +#ifndef __PINCTRL_MTK_MT6983_H
+> +#define __PINCTRL_MTK_MT6983_H
+> +
+> +#include "pinctrl-paris.h"
+> +
+> +#define EINT_INVALID_BASE 0xff
+> +
+> +#define MTK_PIN_VEINT(_number)=09=09=09\
+> +=09MTK_PIN(=09=09=09=09\
+> +=09=09_number, "veint" #_number,=09\
+> +=09=09MTK_EINT_FUNCTION(0, _number),=09\
+> +=09=09DRV_GRP4,=09=09=09\
 
-Unloading runs devres teardown and calls clk_unregister() on pclk,
-pclk-div2, and pclk-div4, which emits prepared-clock warnings, reparents
-downstream children to the orphan list with rate 0, and leaks
-prepare_count and enable_count on pclk's parent reference clock.
+DRV_FIXED, it's not a real GPIO.
 
-Using builtin_platform_driver() instead preserves modular builds and
-autoloading while preventing rmmod.
+> +=09=09MTK_FUNCTION(0, NULL)=09=09\
+> +=09)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-mt2824-clk=
--v4-0-e0b6d7f79c2f@bootlin.com?part=3D3
+Best regards,
+Roman
