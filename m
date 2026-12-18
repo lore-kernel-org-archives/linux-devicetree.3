@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610562;
-	b=oKIG2iQ6jbiAWfYXXFY9RCWuxXIVqfPgOlGjz/5TkFM2+8dxjQ+UVoW3PUlPK+KEZNHk
-	 Uqx4cPelMXG/bShWMYegGX5xqqg31Y0AzHIVdX/jh4mTYFaQ6sC69jcnZeTLdAKUYeSCC
-	 +VwS9Baig1EqKChlMo+khktVKpI2Bsd1bFH4dzzLTczYkLFbgww0azX+LopgsOcjdtSmo
-	 /LP0jAUCQ6RutjBl/ac9kigunlqXvMpqMZnVxbIkcGV8nu4lN3k+asxeLqd8W/2fxTNzu
-	 3iYBR33ltlFY2BB8+bhDR+ASz9HaYdAH0TVtpzvPdhJatyZ9iImXwFw4/sPClZcPq9g==
+	t=1797610769;
+	b=0lP0EhJKaGbpNzzl+BHkj8chRY15y7+NnVHwC5T/2Y1gVNmT7NWDQPZKZ3CnJXW7HBwX
+	 tw4QHAnpFW4ZDB3RpAIzEiwBddkxaO9NlvAN7hT49dTr7sVabkWjGmW6AOnO6LIgJb7fJ
+	 8zQMjYXy4ocLcUSXmbBEtJ+XkA0FONbROcVEzZqGk/oofbSUvLcvvgfnhNurx2PQeP9y4
+	 RVQPJzcJRaEiEpH/3h/CcowS7P5gOjypC20jhoU1q6+NF+Tyw40qJFhhYTdJF2/64+unN
+	 S5blIiLqpjJKlb1lvUMRRCbXoHIGhFOzllsVEgJW6WMZVKoiafvenbuRX8R2s+QQMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610562;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=;
-	b=HX02VHqAPqkg+WFtoxgYNn2pm5TGpt4qTQkbnYxZX72fe4wD+HGFQEPMZGKkdhs1EymV
-	 c5bkgfSrSYbKcwb5uyCRc/CpX5cRNf77KJn3JGx47b/k2AZyZV/wDOndLoKXWeeiwsi8R
-	 zdssw5Cra770wch26NCEXMW/8bNpKG3DFEaaUAd0/L0Ig/zy5g5mxyzdOeR0A9PjCX9rc
-	 VqItjxMr2pFtXWTHMYfRDrjW4xFwKYtDUH1+89jnFoDuCmdJ7X6tKc0Xvizm9xoMY08DY
-	 /8x52TwJXCBZ/Oz4jkFCevSfw3tFLQivJAyvYO4oCdTBkto/Ut2QJXkxXXcqHKZ8uQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610769;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=j6Lu90xgpNkRNzbYuNcXcEaHl0r7pXvQ/pMfzu3+dvs=;
+	b=YjN9LVolQ/G2wA4ZBPDUo/mUXre8OLI6SX8XvHUELflE4TuEslHKiAbwiLkVZf5QU2ak
+	 fCxCCAw0xIvyGiRIRQ5jKv/lfQ18GZAbKBk6Qn8CjrlucytW7++dJXAdYVWK6jgYHfOqb
+	 PnzYBmar1pP6Qdxwa7AFtlboYgjWZ49rnfKlW3bHuKQbEABv+eJbxYyTAE7idWenSNIA7
+	 DmaE18cYbWsh6priYHH5MO+cyzrsimqm+fvmGHr242pSkes6oj8zHYxnYCWTF589rLDtR
+	 61UH7ciiVY6e+E+LeAjlLthvkwMszOmpD9YEOTWbgbbRcZhGfrbOm2mTrzM1TwlNJAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=elP5F6w0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CGphCNYe;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b="R/lqlMBK";
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C29606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:16:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C29606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77BC606A331;
+	Fri, 18 Dec 2026 16:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77BC606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=elP5F6w0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CGphCNYe
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 1DA021380867
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:16:01 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:16:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797610554;
-	 x=1797614154; bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=; b=
-	elP5F6w0ktFF6zUNPSImPRZaqgK6STxDQPy/Rqd16iRk3ZiCh+v0TUyaJ72kqROy
-	JKBcbZCplY3ZaHPJdYUxzpzM5oWRoYN3fI/IGKm4OafKpu8HrqOVkGxSIaNOiVsj
-	hzj+YD01BDzV2q/S8dRxC9rkSUW8sb2QaLJu44B0jQNtO19r5NhMhy9BL5rgMr6r
-	xHOk3OVWb5V+d8dCdMgE4E8eY1+gRfTKGtuodzJiWdGXFwyIUy+fi9S2pv2mUijy
-	pNRwBT0JhXjVP8vKJ9Hy6H4Mp3oIdbF5G4omyKuXlFz/ug3MTA2aCNgY6alw1FVo
-	VFPCovxCJHrWW1KHDHtebw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610554; x=
-	1797614154; bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=; b=C
-	GphCNYeFaa53g5z8V78Cz8UW0tZAJMqq+fUXzHvWIOtgOWrX52MuCw/n0aJQlik0
-	EmKvbGSWTCfjguFx1mKx9124ng7qtQElEqU5gcJJF5r89RNeJJZnNExTav14EUvP
-	4JYduBlV2YqTC2xsmngFQHsNHWy4Bk88XLHb3VA8gZfj36uyzEnebkOxqD8g+Qbs
-	Y3N5S0ayh4kpBzuollrDW4w0sPoV6qef/tav0ePrVnTqZAJN+jNLnB66SP3urXvf
-	OqEt6taAluf/o7j9DRbXuftIxaAhysR81yBwjMUapiybpOCZ5/vZvrRTMwHMc8re
-	omH9f5amUNc4hrJT8NdfA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797610554; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:GUfYMqVgXwSJ3oNGIq7wowkwTsa3+Ux6oXHuzFONO3fATDO
-	vVE5gOp9j02jVV3j8Ox1sFqhU8eTS8aXY2JocCnIQSOp6TBiHV9ih/uJNgFoc/Ei
-	XY8pHHdqyHT67L+jEbsE0cfxf9eyr4D+W7sBbw3TfolIo0YpsboRK7/hkI5LWItG
-	u6MGBMCL3NM1lmtA/oZy1KKiDqmNr4tFUjPq0YFdL5u21vVXrY1IYH82NtTLGZLS
-	BlG/B9I4aChNrYzsLu8zvZJeBHLIS3N1XtiGGs5mlq8Qum0TD47hdat0bD49Q5x4
-	bRBGAOAgSrUWdWOloURQy7ZfB9wdAJ1l2yN5Rig==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:fY0gdlBeD5cvCNUweTJGfb/bCTorF3buYug0iGZL8ig=:dfLpC2anGQESf3ogWrcT2tx9Qlh9KQMPbJeecT+11CQ=;
-X-ME-Sender: <xms:Nlwla_euJ3csscGuhSprRleD1Y8MP6PzPyL5kDuRHpUTpqf-629q-w>
-    <xme:NlwlawA9WryawDNkNfRO97KSYTa2mbb4Qxhzt5f8qV5cmLnc7-_Ohfu8w_UKDRPKc
-    t6Ypxk5Q8h1Lm29EpGmS1DQp9s9vUrfVnn7oL3SN2fg5xszsYeJSCI>
-X-ME-Proxy-Cause: dmFkZTFMnJlJKxJEz1WCms8rrXQ14YUR9BqmXjhabAcMyOu6UKHgaJTRKBun5wL4SxvQEG
-    uN6ntxevfW8I+MIpJHu4Y9yH6xPUm5KHEkBLNldxRR2fSETMMhh1a+lH221uYkmsA0e8Lt
-    OFStpP0FbfY1WpHKyls/+8yZGVW8fEFnCyBWa+rhAwggHcdN3x1JV9krganDHNQnPzsi3r
-    YgotMtgdGYRKVDSe2iEhO/CBWz5KrFN2/0KFATC3BbdVoc1t6JggP9rCGiocbHgc/MnPP4
-    kv10AiTjJXJY+pg164q6bEiID+G9AZufbqF5q91n6rz2V4/D96FbYxiNK7UhTLd1WTwgg0
-    PLU/y75NxPQXpaBRppScBGek5KeQUpZnGbCgArpocFaHcfnY+froC42cOd4m6lGOAJZLhN
-    tZDKAkwko7rKc8Hu1UsJrYRIIn+Sm2rpZE9MUPzspMZnpqlM7P9M1c3+gmFkBgRcl1ulaa
-    qVFlpbD08vkseq0C2VSeSAxbWPu16zYhEf0ZbJzaOb3OMTyOl/qJH1MTjXi6UaLc4K8yFp
-    dZUrleiTEx9DuuwpZCzblJ8Kf5TYiz/N+vGTDQsr/vKeqoFZTZrL41cCT8URnh07chnXhd
-    ZeTsWEQAp3om0G43S0CN40Y7qcmTxiATu3fbqoDoUYTyGkSUXaBVBGGrfwqA
-X-ME-Proxy: <xmx:OFwla1Ded5Zcm-rjcRY-qOowE_LaVt1nloV2KlKiiRIfk3LHS0KTaA>
-    <xmx:OFwla8QjrrFB2NvezkH4sumh3ao7vtrLakCQi_qSLHaCRZ4nM3hIVw>
-    <xmx:OFwla_RxllZBJApFgE0WNS-X4RQvyK_vqev_ZrJiTefaDUDIvac7zQ>
-    <xmx:OFwlayJUeg-1yl6hNkCyQJjEGEX0IoFJke2qS5VWIYbnGbe14jG0Fg>
-    <xmx:Olwla9eFt__oWH_AXdRgW1lqQ7YAqj_jbFYfq8rjqF4uH_J0Hi6X8-UM>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 6710EF8009C; Fri, 18 Dec 2026 11:15:50 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=R/lqlMBK
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id B8821805D7;
+	Fri, 18 Dec 2026 17:19:26 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GJXy5_Il0mWj; Fri, 18 Dec 2026 17:19:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797610765; bh=xuTuZngEoaBSMUYg8iTOm1ogxuQ/EtKUPRAfdFJGvVE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=R/lqlMBKnwlighCwH1UPUg97IQyv+rB0jPqHlx3dc57Rga75XoiLytxCtIgBEnYgT
+	 0xBY1BoF1xFOBIDUa4b0yhMGr9FhI9HncfzOL9LUcrtyPB4a9wgF0mji4q4AXbBqo2
+	 Kfnj/xlQ4CV/MeU6WYEbwiYt1kh2fsbw3bPQCOVkGRzDK3Sswt5EgN1BTlUdgwptAL
+	 pcSA0uDE6OCC1yfKtE+l22LxD8IO6jaqqGjtF0+CWXKZqFjTey3M4vrr3pu+oeTRHa
+	 wvwAGD7LkLCzdz52n7i5m1MjuObbLvNTsEiaLmIKnbL8z9IoucNOKueNstiouksnzo
+	 a53Ek8Q5h/JMQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,42 +58,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Abk0MXEyynC-
-Date: Fri, 18 Dec 2026 17:15:30 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>
-Message-Id: <73297a4c-1c6d-4dec-a776-4cee6b6a0ae2@app.fastmail.com>
-In-Reply-To: <20261216143034.135345-3-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-3-ramesh.shanmugasundaram.vt@renesas.com>
-Subject: Re: [PATCH 2/4] clk: renesas: r9a08g046: Add MTU3a clock and reset
-Content-Type: text/plain
+Date: Fri, 18 Dec 2026 16:19:25 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
+ <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
+ RTL9607C tag variant
+In-Reply-To: <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+ <18f875f55868396d0849392ec30c5b47@disroot.org>
+ <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
+ <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
+ <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
+Message-ID: <aa325943985e5969fb1654086e7b87e1@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
-> Add the MTU3a module clock and reset entries.
->
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+On 2026-12-16 18:51, Andrew Lunn wrote:
+> On Wed, Dec 16, 2026 at 06:21:10PM +0000, Rustam Adilov wrote:
+>> On 2026-12-15 23:07, Andrew Lunn wrote:
+>> >> Oh yes... i found about this soon after from sashiko review. Clearly i
+>> >> shouldn't have blindly trusted myself to spot all build issues without
+>> >> compile testing it first. I spent some time yesterday trying to make
+>> >> backporting this patch series work on OpenWrt so i can actually build
+>> >> instead going back and forth with local files like it was originally.
+>> > 
+>> > Ideally, you should be testing net-next. 
+>> 
+>> The upstream kernel doesn't support rtl9607c platform (yet) if that is an
+>> acceptable answer. And also i have only ever compiled kernel from the OpenWrt
+>> environment and no nothing about compiling kernel by itself if that is what
+>> you mean.
+> 
+> Compiling the kernel on its own it not very difficult. It is a skill
+> worth learning.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-clk for v7.6.
+I do know the basic gist is that i make a config and then run make to
+compile it. But obviously the config is a challenging part. I was looking
+through docs [1] [2] for more in depth but they are for compiling kernel
+for my host machine... There is make defconfig but not for realtek machine.
+And i can't seem to enable a specific config option like MACH_REALTEK_RTL
+because any attempt at make menuconfig overrides with my host's x86_64
+config file.
 
-Gr{oetje,eeting}s,
+Maybe i am very close to getting it and just missing one small detail.
+But maybe it is irrelevant since rtl9607c SoC is not officially supported.
 
-                                                Geert
+> Newer kernels generally work with older user space. So what i normally
+> do is build the net-next kernel, with all the needed modules
+> builtin. I use uboot to tftpboot the kernel, and use the existing root
+> filesystem in the flash. Maybe not everything will work, but if all
+> you are interested in is testing the switch, do you care if the wifi
+> does not work?
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+Well yeah, that is also i test things on my board using the kernel
+image generated by make menuconfig & make from OpenWrt source code.
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+[1] https://kernelnewbies.org/FAQ/KernelCompilation
+[2] https://kernel.org/doc/html/latest/admin-guide/quickly-build-trimmed-linux.html
+
+Best,
+Rustam
