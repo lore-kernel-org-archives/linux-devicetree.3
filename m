@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612857;
-	b=cZTRMzrVzGBYK4vpWhsqMe0s28orA7cOO8jEvZU+fImTOmrMmG3TvbjnEzQbyNNgBMSr
-	 QXHfvEAcxsGElPDXCGj6zUIDRIQOOI+SgP8Mwpe931zD5UGrvyTsRuiLJbmYzLeAj5xYT
-	 BQIRdEb8CIB0ocrZ46Kz/f/h9TTkMUhcoAbmLd4GU5iDtT0sn9mDQw3kFE9vyZQ97549V
-	 1wHcQSp2qZNw7h0KQb9ZQSljinOs/y1QXdfYJ6+KiD/4sVag5zjdstvSiX70V/CXASHVT
-	 lgtWPBEbf8dvjFfNw6b2RBFY5U14zOeVoAKaatFKXE9UYSrhGUbpTmuOh7SzXv3xofQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-	b=NcmQRZWbSiOj8zSvUCc3dNNFlzKi/3TuZT8++Xnb589l8Kg7cChN8Pw9mtrMhOjmFH1p
-	 E06OEC2Bgtv/YhvjW8wABFWKcBsPnv6THBStS3AUuG/1S24UZN7CfXAklP/GdzM95bImU
-	 fNKVYf8tbCRCevynSxhjV4pQ2JK07p7bP5dyoETXBoQxpNlIK1rWCIAy/rI2ZDdbCAhjT
-	 4usETtw5zk9UQd4utLrngff/90IG6n78B5TNcbbSdTwKm725v3Winj4WvK7ckRNEr6EHa
-	 CJIf8lMfPP0qzeVh4nLz7N7a696IdeCXHE+ku+g99qAlTh0Pq+UU9GIWbw4R8ltRZ1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612965;
+	b=PU/CYyCSJl915iyiHv4zEk2QQP5P4wiML9PxEoyVeZrPN5gq0Q6BU0CAqtEvV/aHso3w
+	 YgkaEjYAyE5JjE5D/vzx4LTGeeSdUC7vG9af1QLCvf8IYmqOGX5Fu+3r5V5AcuwEayeeq
+	 XNE2gW5swHED0JT+PsH2TENjqW44g75aVx5UmRjm6GqeHEMHQBe4xSbhZs72QtLfy7OPI
+	 tZdMxOhutIG/24wj71mK8OWxFzRg+ODC2WimGgAnaDFGZLvIC6oGhCTRfcUD4kCzxjXBH
+	 I3h77VsK91OAr3VrgpTomP9HsgFcmPlGIfcp/5nke4o0V20krj/Qj//ErwfhQ+WQbTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612965;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0MxFFzMBjDlFnKOut5xctJ1YXGhVC6XUkbZfKPSoPSc=;
+	b=NAF3+4lB/TAkJKD0tZ3usZNGG/EVOR0/6tuHwI94uhBa6PzHLiIDnnP0fx2lHHl8owC9
+	 E3HjA1dTmUgI+jllitRqu7MShBjmnM+CuR/AlypRPNP21c4QDCrsifov0BBEreTK69nNI
+	 463ULV9mAfFc4ZDC0aw/Rw4R6ByBBzG96hghhgKzKMhZm3JXRWaTIs0EIhnwuXlXtkptc
+	 AkcVBnGlDcoA4NHC5WFnkbcpzb2YanT7bwiQG0m9O8iVCPmfxvhMYTQt0dI04+hPc/1tB
+	 mnI1vZHxTVHdRNbXUvEJEdsnBgAyh9arJUIbwPQ8gUBDDomX0uPfSsjXkFOHjwt05YA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5pzSO3+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF0F606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF0F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BA3606A32D;
+	Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so2761795eec.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:54:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hNp/tHPL1t7yjwMbzJHecTYv3s7H9w1WOMO8Pmbar9LGuGJUpfOM9DoOLiIPAJmuMD
-         fi1DiDrQDNdPj0kCUI/ZLRg+pC2OSfhli6HDEWol760sDcUPqRMaI71V4QRuC0/wuTc8
-         ZmRU1kFjwdUFWcpiJIjf/IdeMtIUySUV/rjaPut0gE/DXEowHwFjsAJxLLAwaScvk7EL
-         qDmSFZH/3G6Kz0UGdQQVaCyd+M13Qs2pG4kh+S5gPoAi4CjoryELzaMl/rM4EG26E0ay
-         tZpj9AYI7pzB99b07vmAI0+PMX+w61BpEpyMg+2cXpfxpCnifs0o9MSOZX3B4hgz38Er
-         8IKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        fh=1CUZYuq7OPRVZUe6RZlbwCeUOxNPfa87iW+VuWZQiD0=;
-        b=TJnI9bBpCw6cs+z01A1wOrcCiDLR/ec++RL++F+SQ6aQupOwucUO1HibNQ6iEW4bKw
-         /Y7w1e02ciSOROyeUrKWpW5o1EPe2WEE3ly8U6cQmE8bYCD6+6be0lUwlWBu7tbA4RYb
-         2+/W9OfWSLi0OyHE9vR8UPwYN84XEHT0FnDTHJvy6sXCrvGcywcu2ozJ7iez+Cf13mBL
-         mbKTgEtdpsrvZJeRhE6glDFyZN57pS2ObPzJiTL+N2Og6HJwlOIJ8lisPZtO7kl0tA+q
-         O5h15ApkT+awu89GNV90av1G0eLZFyy6Xpuau8ffw2z14CM85sng0HAEhBIMD94QIB2C
-         NsPA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797612856; x=1798217656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        b=eT2EeSu20f9tlCKo6OJHmM8jJ3hlwC23qI7CTnTVZRjbVy5JNSn5iV2l90Xmn0fMB+
-         JycphYS3ee1fKofnnItXH2HFZJo/q2ldSK/XcjmgIqAabmR1sxiIFx9jyiIgiE1mxvxi
-         zurnpA3dX3dSbLJoRxb05VxS8M9IkXwpRvFJKansm1qWp7B70w2axYnjbANTQqomk6KB
-         u5r1JGmCCk2W1qOCwag/ibgjRpmCMCmK1s1wXRxmfGaBNARZDN/FXg5c6jm/spvXQuhQ
-         A4X8hXU2bCoBVrAGI3c4dgScjJLTyiy6g+KiauHTE3ZKDPXTgn9ytuLXOdhYSVXsEecT
-         hxsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612856; x=1798217656;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        b=ZZKV3tO0k3mxsKCA3+KCWY+x6QoU4X41dL7qFnpYZsQfzybYJ5ZQ0+5P+fiLG98pGx
-         Ac5kIg98VanxNoZ0tlQQb9M/cVOGWb83/kY/iWr+ADBKZf0kLzGMJurg+4RTETlfgP+d
-         fsUsEy+YZWKReSt9Nmak6+/OhxcavULcwZkVzQgKaXmaeGHFGHyv7Fy/XUwj8zPY1jsJ
-         qO5MSvGPh7BhLe8Z5nYPiE0yJSeEHbfnfR7wbky10raqs2yKAnJCzm4/svdluo5sEdaV
-         iASS/2Vd2+RrS+4BCG0z5pnJhmXqYBPxHU9sMhTZKhlLewfvxlwG6UNhxBWPkbIYVX2N
-         mUVg==
-X-Forwarded-Encrypted: i=1; AL+hErG/a24UtYNeXitshqEe+E8Q9kZRKBKY1MM2FZowD1RdmTkP4YXfjs49UC6vEkVD2ZCxHbJN2PuJG1GS@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF6R9amVNR7ZvlZRdLvN2ApHRlEuxDERc9XbU9qh+Ws+Glc/Ax
-	SkO+WPxfYRGPPwfJwvm41eC6J9SR8LfBYaMXgQEXc1n+0vvdNKyXQHuC1a6CRyh39nrXOi6NA6u
-	rcrsv6y94XxAttCnE6+0wUI4FZ2DG5gw=
-X-Gm-Gg: AZFdTZf82RiplhCeTWU7ps5aHhZcy0KzG3xYOq1hwlUvrjh3ZIEhs5D+uN8qKnOoK3t
-	rN66lAzPdEU8XGB25sRWkI9WrivAK3/JuJD6bGwkLarjCU7FWXW5n7Ez8MvSmORn1PrgckJ4qhQ
-	C3gtDFW9TR8RB2b2Sti8YsOlpM/Tmr5WBomlN1Vzy8f5J1/CupW8mt4TFwRG3umRpC8YCf/hoov
-	GTIQFnu/2ESDQYLqlysqln0P3RVbOLKAqIG1E0ZJkYTKdFr+M5Eiv1AszzheDgjpZ74YJTltqWE
-	5PAmgzc1mVbEonSBZnv6cxKyNTJvCSpf7KnH6Z0SydYEL3hzSvlT42t8OEJU0n1ab3TG12SfoeS
-	tjCtpoUUgcK+2R7A1CIcpyh0KF6JPIbopz5qSUmwMzvvkykOSsWE/wcdLalwi+wDj/4Zt48XPRk
-	IUN4uzSvDsUfU+Zpe4V9H8gJUbmWnAlVEqDoefFXI46qNKqjrOfIt7Pzo+CuHx1Stj8g221z27
-X-Received: by 2002:a05:7301:1984:b0:38a:7bc2:f802 with SMTP id
- 5a478bee46e88-38a7bc2f886mr5954819eec.21.1797612856374; Fri, 18 Dec 2026
- 08:54:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5pzSO3+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DDED1F000DB;
+	Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612965;
+	bh=0MxFFzMBjDlFnKOut5xctJ1YXGhVC6XUkbZfKPSoPSc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I5pzSO3+E/ZwOi5xBzFKVSWXmPMFWEnerHKg4NLidHXbY53a7lQB/ojRdujhHtyoK
+	 loVIzut75W18mwk4iJ9bZAwohxlNkWge7wwtWcpSFElJn7quQZazMQnk6WECQt/EY9
+	 ZARRPmH8nHt7WGxuNSWB7hlh5uA7xrvPEmIRn99udzdAoKOgdOwYcjHIJZV5e5/qZB
+	 RQxg0eeNO+yPkx+5h1UKEp7xQN8ffApK/2iVJuuxzBsX5DrwkOr5vVRA4LNXe2MTqd
+	 cFGL7DUysGUP8X1si7vQOezjxuIvA/TJ+S9UWznwgCAi9sSkt3T3wymZ+Yl0gy+gOm
+	 ANVfPQgJVGR2A==
+Message-ID: <sashiko-outbox-278213@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,110 +60,189 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com> <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
-In-Reply-To: <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 18 Dec 2026 18:54:03 +0200
-X-Gm-Features: Aa3M54pUo-3DU1vL1a1gZW-N0RGFLSL7gJ5_bh-4mHT5OMhAXL9ftSIUG2ElWx4
-Message-ID: <CAPVz0n1JOVeyyhrsK-VUgnYOEVamwj=KmCNYafDD6F4=ZGiXaw@mail.gmail.com>
-Subject: Re: [PATCH 3/3] ASoC: tegra: machine: Add the SHIELD Portable RT5640 card
-To: azkali.limited@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Thierry Reding <thierry.reding@gmail.com>, linux-sound@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 16:56:04 +0000
 
-=D0=BF=D1=82, 18 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:3=
-6 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> The NVIDIA SHIELD Portable (Tegra114) has an RT5640 for the headphones
-> and two TFA9887 amplifiers for the speakers, all three on I2S1. Add a
-> card with the amplifiers on the RT5640 link.
->
-> The link is limited to what the amplifiers take, 16 bit up to 48 kHz;
-> the RT5640 alone goes up to 96 kHz.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
->  sound/soc/tegra/tegra_asoc_machine.c | 34 ++++++++++++++++++++++++++++++=
-++++
->  1 file changed, 34 insertions(+)
->
-> diff --git a/sound/soc/tegra/tegra_asoc_machine.c b/sound/soc/tegra/tegra=
-_asoc_machine.c
-> index b73a6fbee70b..8db63bcacddb 100644
-> --- a/sound/soc/tegra/tegra_asoc_machine.c
-> +++ b/sound/soc/tegra/tegra_asoc_machine.c
-> @@ -904,6 +904,39 @@ static const struct tegra_asoc_data tegra_rt5640_dat=
-a =3D {
->         .add_hp_jack =3D true,
->  };
->
-> +SND_SOC_DAILINK_DEFS(rt5640_tfa989x,
-> +       DAILINK_COMP_ARRAY(COMP_EMPTY()),
-> +       DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "rt5640-aif1"),
-> +                          COMP_CODEC(NULL, "tfa989x-hifi"),
-> +                          COMP_CODEC(NULL, "tfa989x-hifi")),
-> +       DAILINK_COMP_ARRAY(COMP_EMPTY()));
-> +
-> +static struct snd_soc_dai_link tegra_rt5640_tfa989x_dai =3D {
-> +       .name =3D "RT5640",
-> +       .stream_name =3D "RT5640 PCM",
-> +       .init =3D tegra_asoc_machine_init,
-> +       .dai_fmt =3D SND_SOC_DAIFMT_I2S |
-> +                  SND_SOC_DAIFMT_NB_NF |
-> +                  SND_SOC_DAIFMT_CBC_CFC,
-> +       SND_SOC_DAILINK_REG(rt5640_tfa989x),
-> +};
-> +
-> +static struct snd_soc_card snd_soc_tegra_rt5640_tfa989x =3D {
-> +       .components =3D "codec:rt5640",
-> +       .dai_link =3D &tegra_rt5640_tfa989x_dai,
-> +       .num_links =3D 1,
-> +       .fully_routed =3D true,
-> +};
-> +
-> +static const struct tegra_asoc_data tegra_rt5640_tfa989x_data =3D {
-> +       .mclk_rate =3D tegra_machine_mclk_rate_256,
-> +       .card =3D &snd_soc_tegra_rt5640_tfa989x,
-> +       .add_common_dapm_widgets =3D true,
-> +       .add_common_controls =3D true,
-> +       .add_common_snd_ops =3D true,
-> +       .add_hp_jack =3D true,
-> +};
-> +
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] drm/bridge: px8618 UAF of devm resources on unbind while bridge
+  is attached
+- [Medium] drm/bridge: px8618 unbalanced clk and regulator disables on
+  pre_enable failure
+- [Medium] drm/bridge: px8618 leaks regulator and clk enable counts on
+  active unbind
+- [Medium] drm/bridge: px8618 missing reset assertion before power-up in
+  atomic_pre_enable
+- [Low] drm/bridge: px8618 gpiod_set_value_cansleep() fails on
+  GPIOD_ASIS reset_gpio
+- [Low] drm/bridge: px8618 readx_poll_timeout() masks negative
+  ready_gpio errors
+--
 
-I would use *roth* instead of *tfa989x* since this is roth specific
-configuration.
+commit 6a574ab6a58bb671eeaf4dd98fbab9211066d9ab
+Author: Luca Weiss <luca.weiss@fairphone.com>
 
->  /* RT5677 machine */
->
->  SND_SOC_DAILINK_DEFS(rt5677_aif1,
-> @@ -1216,6 +1249,7 @@ static const struct of_device_id tegra_machine_of_m=
-atch[] =3D {
->         { .compatible =3D "nvidia,tegra-audio-max98090", .data =3D &tegra=
-_max98090_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5631", .data =3D &tegra_r=
-t5631_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5640", .data =3D &tegra_r=
-t5640_data },
-> +       { .compatible =3D "nvidia,tegra-audio-rt5640-roth", .data =3D &te=
-gra_rt5640_tfa989x_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5677", .data =3D &tegra_r=
-t5677_data },
->         { .compatible =3D "nvidia,tegra-audio-sgtl5000", .data =3D &tegra=
-_sgtl5000_data },
->         { .compatible =3D "nvidia,tegra-audio-trimslice", .data =3D &tegr=
-a_trimslice_data },
->
-> --
-> 2.56.1
->
->
+drm/bridge: Add Pixelworks PX8618 bridge driver
+
+This commit adds a basic DRM bridge driver for the Pixelworks PX8618 DSI
+bridge chip, managing its power, clock, and reset sequencing so the chip
+can be powered down when the panel is off while remaining in Analog Bypass
+mode when enabled.
+
+> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/drm=
+/bridge/pixelworks-px8618.c
+> new file mode 100644
+> index 0000000000000..eaed9daf24160
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+
+[ ... ]
+
+> +static void px8618_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+> +					    struct drm_atomic_commit *state)
+> +{
+> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
+> +	int ready_asserted;
+> +	int ret;
+> +
+> +	ret =3D regulator_enable(px->vdd);
+> +	if (ret)
+> +		dev_err(px->dev, "Failed to enable regulator: %d\n", ret);
+> +
+> +	ret =3D clk_prepare_enable(px->xin_clk);
+> +	if (ret)
+> +		dev_err(px->dev, "Failed to enable xin clk: %d\n", ret);
+
+[Severity: Medium]
+Can a failure in regulator_enable(px->vdd) or clk_prepare_enable(px->xin_cl=
+k)
+leave the enable counts out of balance with atomic_post_disable()?
+
+Because atomic_pre_enable() returns void, px8618_bridge_atomic_post_disable=
+()
+still runs on disable and unconditionally disables xin_clk and vdd, trigger=
+ing
+WARN splats in clk_core_disable(), clk_core_unprepare(), and
+_regulator_disable().
+
+Rolling back on error and tracking the enabled state so atomic_post_disable=
+()
+only disables active resources would also avoid driving reset_gpio and poll=
+ing
+ready_gpio on an unpowered or unclocked chip.
+
+> +
+> +	fsleep(3000);
+> +
+> +	ret =3D gpiod_direction_output(px->reset_gpio, 0);
+> +	if (ret)
+> +		dev_err(px->dev, "Failed to de-assert reset GPIO: %d\n", ret);
+
+[Severity: Medium]
+Does the first atomic_pre_enable() after probe skip asserting reset_gpio?
+
+px8618_bridge_probe() acquires px->reset_gpio with GPIOD_ASIS, so on the fi=
+rst
+enable reset is never asserted before vdd, xin_clk, and the 3ms delay.  If
+firmware left reset unasserted or the chip outside Analog Bypass mode, it
+misses its power-on reset pulse until a full disable/re-enable cycle occurs.
+
+Asserting reset with gpiod_direction_output(px->reset_gpio, 1) at the start=
+ of
+px8618_bridge_atomic_pre_enable() would preserve splash during probe while
+ensuring a reset pulse on the first enable.
+
+> +
+> +	ret =3D readx_poll_timeout(gpiod_get_value_cansleep,
+> +				 px->ready_gpio, ready_asserted,
+> +				 ready_asserted > 0, 500, 20000);
+> +	if (ret)
+> +		dev_err(px->dev, "Waiting for ready_gpio assertion failed: %d\n", ret);
+> +}
+
+[Severity: Low]
+Will readx_poll_timeout() mask negative errors from gpiod_get_value_canslee=
+p()?
+
+gpiod_get_value_cansleep() returns a negative errno on read failure, which
+fails ready_asserted > 0 and stalls for the full 20ms timeout before logging
+-ETIMEDOUT.  Breaking on ready_asserted !=3D 0 and checking ready_asserted =
+< 0
+afterward would exit immediately and log the real error.
+
+> +
+> +static void px8618_bridge_atomic_post_disable(struct drm_bridge *bridge,
+> +					      struct drm_atomic_commit *state)
+> +{
+> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
+> +	int ret;
+> +
+> +	ret =3D gpiod_set_value_cansleep(px->reset_gpio, 1);
+> +	if (ret)
+> +		dev_err(px->dev, "Failed to assert reset GPIO: %d\n", ret);
+
+[Severity: Low]
+Can gpiod_set_value_cansleep(px->reset_gpio, 1) fail with -EPERM here?
+
+Because px->reset_gpio is requested with GPIOD_ASIS, GPIOD_FLAG_IS_OUT is n=
+ot
+guaranteed to be set if gpiod_direction_output() in atomic_pre_enable() fai=
+led
+or if atomic_post_disable() runs first.  gpiod_set_raw_value_commit() then
+returns -EPERM and leaves reset unasserted before xin_clk and vdd are cut.
+
+Using gpiod_direction_output(px->reset_gpio, 1) here would guarantee the li=
+ne
+is configured as an output.
+
+[ ... ]
+
+> +	px->bridge.of_node =3D dev->of_node;
+> +	px->bridge.pre_enable_prev_first =3D true;
+> +
+> +	return devm_drm_bridge_add(dev, &px->bridge);
+> +}
+
+[Severity: High]
+Can unbinding the I2C device while the bridge is attached cause a
+use-after-free on px->vdd and px->xin_clk?
+
+Bidirectional OF graph links between the DSI host and bridge are marked
+DL_FLAG_CYCLE, so fw_devlink does not unbind the display consumer before the
+PX8618 I2C device.  On unbind, devm_drm_bridge_add() only calls
+drm_bridge_remove(), which leaves px->bridge on encoder->bridge_chain.
+
+devres then runs devm_regulator_release() and devm_clk_release(), freeing
+px->vdd and px->xin_clk, and releases the GPIO descriptors.  Any subsequent
+px8618_bridge_atomic_pre_enable() or px8618_bridge_atomic_post_disable()
+dereferences those freed pointers and released GPIOs.
+
+Implementing .remove to call drm_bridge_unplug(&px->bridge) and guarding
+bridge callbacks with drm_bridge_enter()/drm_bridge_exit() (as in
+ti-sn65dsi83.c) would prevent callback access after unbind.
+
+[ ... ]
+
+> +static struct i2c_driver px8618_bridge_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "pixelworks-px8618",
+> +		.of_match_table =3D px8618_bridge_of_ids,
+> +	},
+> +	.probe =3D px8618_bridge_probe,
+> +};
+
+[Severity: Medium]
+Does unbinding the I2C device while the bridge is enabled leak the vdd
+regulator and xin_clk enable counts?
+
+Because there is no .remove teardown or devm action registered on enable,
+unbinding before px8618_bridge_atomic_post_disable() runs leaves px->vdd and
+px->xin_clk enabled when devres releases them.  _regulator_put() then hits
+WARN_ON(regulator->enable_count), leaving both the supply and clock enabled.
+
+Registering a devm cleanup action on enable (released on disable) or tearing
+down active resources in .remove would keep enable counts balanced on unbin=
+d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
+0-ec6569ea3b1c@fairphone.com?part=3D5
