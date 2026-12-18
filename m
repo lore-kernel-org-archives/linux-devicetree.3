@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594488;
-	b=uaG8ZDaLMcpFo5vpStM8XM4EF6ImTTS572ccPNca7axGbVzmTmchALU6qzSHadxdhZpB
-	 tioNgr2ZKd/5TvZACbnLQoiXfSsUG9dys6Qj0UAzkw2r3vpi5rk6UdZZ+trcI09A1B12x
-	 oMK/W88eHj2jnXj++hEajCSREjFJvmcbHl9JGefDNxXfjPsweWLnRgpKRkzd5IjA2Tg+F
-	 yuyMKrx7za06SQATFk2ARfYOqYoPsPgs+4zEnceoE0zmyXXagZpTwU13kb8TGIbuvA56D
-	 9uXYpkFsMR0L2/uJMR0Q/v6oXeIHJNHOeLpe7oqG/j1YQwPj1jh8ildKPjVIcNOa/1w==
+	t=1797594543;
+	b=O/3cqqG/tBNTKpNCRPibyCHu5PbgdshuGh4zz3L6nS2lTMpKSdCcgczhM9zd54sKuo6L
+	 wwS174cJagktepxkqxLAgW3nCFV2AJeZIiD7Vif6oSl6VGYWi59mN9OzDINw5B94eBF4A
+	 Z8Xrj6XVYZzBlxoMQkb1LqaRSiowH2iKqcZKj+HTm1gh05wTrV02hz8sCUVB0hCygvWc1
+	 24YG592wxBoGolSAkPRDGQUfQXbxvGWVRUN/dWGpvlOLKYwP3Oqunarp03hbbehHieK9l
+	 bqzblwXsx4rtNzOz2uc4O8CIrgxhuVlw8Gu6s/ZDqwOa6NQd+o4+eY7K8X11hCKk9cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-	b=MZvp8sUF1tpONr+Gh95MhMVPpGq0CyJhgoe9tzqA62Vv4NmFULQHCg+aDY6+JxJ/qXo7
-	 dYDDJ0Zdp7+rjayxAzT1qlHSLTR//9chZ7i9zwdytJPbaQLvI0wZTMDG8C5vu6lBgmQUQ
-	 8n4mxj8vyulH4SakjMZTgrgdtcux7diMljeoclHniFF+qz/Mg2kadplMHdfJSKvUfs5F6
-	 6pF0PGAtodrO8xk4huetXrz5avystdIlRb/OIGxjpqww3medNaNCX/A0yLy3flMGrQe/V
-	 SXPRCght4rXhRT21W76ISmlEcpG+/MwlPhV0hBGbapvjVaKILVTAZYVwZSQKeQpinUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594543;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QCSMvVj1CPO+1Q7j3JyrGe9XQMBjtws9WAMtu7uL1u0=;
+	b=yHrwXX8ZhRhLQ2ENjWASVwAfBojDBueNFxCmiRBCSBaxz/LAJcCCX3+SOvdfr4lN8I2n
+	 IGFmZjStn3+dM4FXQb2dfGeNY5v0P5qGR4yb1Blq6jNEcLY4VLY4vywksKTzDMZz44C22
+	 rrBnztf5mkat+dsonifIUwfX6DovyxJHLYKhgex9wc1FMjfHwpMkRpbBu1vcHg1U0UYRp
+	 fKCGj9JMZ3FjxgmAawYT9G8d++0ro0jqw9ejz904lT6c78UWFhVi+iNm9Y5yk5O33ApF3
+	 U/mI6DGbT2vMPkQYF22xDb2FC9rMi0xiEXuEz7jPObKZECui106GEvGcB7FNdVIRrcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cb1bEDAs;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ2qGFy2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E19606A331
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E19606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC62606A688
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cb1bEDAs
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so2080963a12.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 03:48:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797594486; x=1798199286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=cb1bEDAs9/YoCVdxTgndZmK5MC3yN9adyuDRYLDnJTn85+gFBEVxehPnSeg1ggg9QT
-         gP1QwsuQEEe7FzyCmGVtf5yUxp3yZp02UZ3cwvB4ldxxk10GVk1bltNPYJ8+ZYUaunx9
-         z4qWBp1g8w+yQ/74Dngj40O9zY4tjGPKtuTavb91RhYMl1wZSLdaHHKudtBMSDbi2Oxu
-         dgOGtq9z6XFm3eWv8rRqBBLgK5PIC5IRgFcQa6L1SelGiGGkDbWYpGr+vuSrHEyMC4MX
-         wjDO4hb4cgdZJmgibccIG2X+F/7IFLYd8faeSuLr27lhq2wZQ0170SOL2f0EtfOQhQxb
-         Jm0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594486; x=1798199286;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
-        b=1/JlXFCUd+P7SWdTP142oOHYSyHoMIinZZbnExboFU/rgev123oli+kR5TIBqghDWT
-         3tV8XtkvahV8rNFuJdZKdSqPSfXwUjUlUSIiE2uVcmRaJEY274gix4YdSYGIBJqcSyCN
-         zvbtOIoxJH3o9UwWwKoyvMdOygstz/B3CfhBYlKHSBHsBagSVBzB8TcLNEsQ7ZmSi8Qq
-         hGBxTdxDETpizOoPvp4i4Uvtl4Qozal4/l7Rc7CG7srpPgTX9mYo3eEuJ14KEKdY/ACv
-         Fy54Q+EP93CG3EUKVbGgJQ2EcXSveziql9jLhWc+EFrtZv6w12c/bxWkfqk4GB1hp85c
-         l7Vg==
-X-Forwarded-Encrypted: i=1; AL+hErEGRZzzVSCFFE+Ssq6ABxxjaYkFPaVwKB01OE6n9hCebOCXru/CaTvdpiIakDPNEoOlx4e3n+Dlq7i1@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6wgGdUm6xDl0FOGk3XfLQejdPKlwrtP7K7bH09Z5hlDHaLxyV
-	Ln5TlU5t/8wqQwhnbMn6STP/3c0Ph4HXTc3fGgK6GrPROhhqUKFJnlI+8zjaKrsi+g==
-X-Gm-Gg: AZFdTZc5/44qBk5sDNkI8uITqgh+3xr5re3ib8vwKJNls/FgAO0C1D2d0Z65sqvd+kK
-	O7yqmrQSKgAP2Ah9Volj9s3HMlDQzpq3uNnanih6c7g1njfbHOrE+eoJZANAEUxZhcqjFHUst+i
-	CmOB73mlW248KS9njue8FZ7j8KMxp+fixzq6B659KRTe3makLQHvcENAQ/wDccp/wST/HO7R9PX
-	Vnid5PV3hzPC2PfYW1ODavgnDhHlHZb8tWvhjuWSR+EfQjuLmFsD7PAnHmZ28/rsgrjow4BbirP
-	a3zYmo7nxvLAIslmZez+yB9CPvYj5UqxsPJunhXgtJbhXohhQEvcBxyLBdnQhquyDznUqtn0Kce
-	g9UPLXt2fnLuxsE7h6X91f/fZfYzNRlkOB79e01/sv1UwzQjmWRTu/J1mgDVspY79NCghowot/D
-	kdCmPRVoMxmeWiAIyMWvlthRq6I191r3vkkoWncVkgUktZjwIiKhFOxf1CgiliLrZUgIkmIxDoq
-	CRaf/ZC/XMJjmkWAZ66kV4M3277XYVcuWsxQ9YuK0e6Eq5Web9ybgQDfIBzcBHH8ZyIgPm9Z0Zw
-	UiLM9b370SffJ0VwsB01qBt3Y3ddvEh38lRZ62CsotCHCsVKIiVq3j9CPkO7/WoNaRxCSTgQ1ql
-	/1M2YNxWRfNGMlw3Itus01s6y8DOby6ItVPwMccNAjSjmpIfgj3hnSDNWuwmi6EF7d4dcGQVcsG
-	kAVyi7W4nb/VQDiVwDU5GITdUscqt9NIu7a1NIJ85tuEN0ya5sArDr65jPlqJs7RkWqOlpGsU+k
-	pwyhAD9ah7g9/bHzdf30R3W+oQSca4TKowFu9ieymKJe0UfICqyOr/CQJ0pdgnapuIq9+XC3jy7
-	OUKagoYLcZA5077OopjeqtHPY50jssP3vNIjVSlmr31MOi42wBVDvUNg
-X-Received: by 2002:a05:6402:1d53:b0:6c6:2dec:7013 with SMTP id 4fb4d7f45d1cf-6cb34d8fd0dmr3159062a12.7.1797594485696;
-        Fri, 18 Dec 2026 03:48:05 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805650e7asm3814084a12.7.2026.12.18.03.48.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:48:04 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: george.moussalem@outlook.com
-Cc: johannes@sipsolutions.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	jjohnson@kernel.org,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	linux-wireless@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	vignesh.viswanathan@oss.qualcomm.com,
-	varadarajan.narayanan@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH ath-next 15/16] wifi: ath11k: define userPDs for QCN6122
-Date: Fri, 18 Dec 2026 12:48:05 +0100
-Message-ID: <20261218114805.1395321-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
-References: <20260923-ipq5018-qcn6122-mpd-v1-0-86729521a75c@outlook.com> <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ2qGFy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93EE1F008B0;
+	Fri, 18 Dec 2026 11:49:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797594543;
+	bh=QCSMvVj1CPO+1Q7j3JyrGe9XQMBjtws9WAMtu7uL1u0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lQ2qGFy2f835ujH6HIKoRY+dI8P8a4G3O+RTdZl7bNyCbYwi7aWxX264976jMSMCP
+	 WdjshEuypRZnv4seTyjj7n0PgXQ51em/XnWPxn/llfdEAVpIJNAhPKww1DYBnhrtt2
+	 mOMBjTD1OqkK+LsY5vAagO9X67EQxoeWbkKNBScHAQlw0yFiyexvH2HbJiw56ZzILO
+	 ycmVXr7/OqWWs0YSM26o050cmeB8KOM+HuaEIcLgBaogm5ouhyUZXo51BvTtsgQINQ
+	 oJM+kkcgk51sng0SNWr0uTGuuAMG3OpjOnE/OPHjDpHzvNmjfOtVWBL01dQUSOQ8R2
+	 fAsCSNgU2OFmg==
+Message-ID: <sashiko-outbox-277505@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 08/13] drm: renesas: rz-du: Share the encoder of an
+ output driven by several DUs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <aea4e0a9e4672c7f123b3cf5c3b41fcff2333545.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,35 +61,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 11:49:02 +0000
 
-On Wed, Sep 23, 2026 at 04:05:21PM +0400, George Moussalem wrote:
-> On IPQ5018/QCN6122 boards, the default mapping is as follows:
-[ ... ]
-> Root PD +---> User PD 2 ----> QCN6122 5G/6G Radio on PCIe rail 1
-[ ... ]
->           +-> User PD 3 ----> QCN6122 5G/6G Radio on PCIe rail 0
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/rz-du: rzg2l_du_encoder_init() reuses failed
+  connector-less encoder
+- [Medium] drm: rz-du: rzg2l_du_modeset_init_finish() sets all encoders
+  as clones
+--
 
-This is only the firmware's fallback, with reset GPIO 18 for userPD 2
-and GPIO 15 for userPD 3, used when the host writes no userPD boot info
-(SMEM item 507) before the rootPD starts. Nothing in this series writes
-it, so a QCN6122 wired differently cannot be described by any userPD
-choice. In OpenWrt's qualcommax DTS, CMCC RAX3000Q, Mercusys MR80X v2
-and TP-Link RE700X have it on PCIe rail 1 with reset GPIO 27, and the
-RE700X DTS notes that without the record its QCN6122 userPD stalls in
-the firmware watchdog.
+commit bae6f9f0ee84db09c02985f4d6d722232c3ff7d6
+Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-> +	case ATH11K_HW_QCN6122_HW10:
-> +		if (userpd_id != ATH11K_AHB_USERPD_ID_2 &&
-> +		    userpd_id != ATH11K_AHB_USERPD_ID_3)
-> +			return -EINVAL;
+drm: renesas: rz-du: Share the encoder of an output driven by several DUs
 
-OpenWrt writes the version 1 record from qcom_q6v5_mpd's ->load() op
-out of a boot-args array (your "remoteproc: qcom_q6v5_mpd: add support
-for passing v1 bootargs"). Here the rootPD is booted on the first wifi
-probe (ath11k_ahb_configure_rproc(), patch 3) and the record covers all
-userPDs, so a fix needs each QCN6122's PCIe rail and reset GPIO in the
-binding and one writer of the record before that rproc_boot().
+This commit allows multiple DU instances sharing a DRM device to share an
+encoder when they connect to the same drm_bridge, adding the second
+instance's CRTC to possible_crtcs instead of trying to attach the bridge
+again.
 
-Julius
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c b/drivers/g=
+pu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> index 9bbeea9403d2f..e147db784785a 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_encoder.c
+> @@ -129,6 +129,20 @@ int rzg2l_du_encoder_init(struct rzg2l_du_device  *r=
+cdu,
+>  			return -EPROBE_DEFER;
+>  	}
+> =20
+> +	/*
+> +	 * A bridge can only be attached to one encoder. If another DU instance
+> +	 * has already attached it, add this instance's CRTC to that encoder and
+> +	 * reuse its connector. bridge->dev and bridge->encoder are set by
+> +	 * drm_bridge_attach() and stay valid until the DRM device is released.
+> +	 */
+> +	if (bridge->dev =3D=3D rcdu->ddev && bridge->encoder) {
+> +		const struct rzg2l_du_output_routing *route =3D
+> +			&rcdu->info->routes[output];
+> +
+> +		bridge->encoder->possible_crtcs |=3D route->possible_outputs << rcdu->=
+index;
+> +		return 0;
+> +	}
+
+[Severity: Medium]
+Can this reuse an encoder whose connector creation failed on the first DU
+instance?
+
+If drm_bridge_connector_init() fails after drm_bridge_attach() succeeds on
+the first DU, bridge->dev and bridge->encoder remain set and
+rzg2l_du_encoders_init() skips non-EPROBE_DEFER errors.
+
+The second DU then matches this check, extends possible_crtcs on the
+connector-less encoder, and returns 0.  That increments num_encoders and
+can let rzg2l_du_modeset_init_du() succeed instead of failing with -EINVAL
+when the shared output is the second DU's only enabled output.
+
+> diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/d=
+rm/renesas/rz-du/rzg2l_du_kms.c
+> index ab99c17edf58c..ec2b7eb6d3c07 100644
+> --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
+> @@ -481,7 +481,7 @@ int rzg2l_du_modeset_init_finish(struct drm_device *d=
+ev)
+>  		const struct rzg2l_du_output_routing *route =3D
+>  			&rcdu->info->routes[renc->output];
+> =20
+> -		encoder->possible_crtcs =3D route->possible_outputs << rcdu->index;
+> +		encoder->possible_crtcs |=3D route->possible_outputs << rcdu->index;
+>  		encoder->possible_clones =3D (1 << num_encoders) - 1;
+
+[Severity: Medium]
+Does setting encoder->possible_clones to all encoders still hold once a
+DRM device has multiple DU instances?
+
+On multi-DU SoCs such as RZ/G3E, exclusive outputs on different DUs have
+disjoint possible_crtcs masks and cannot clone a CRTC together.
+DRM_IOCTL_MODE_GETENCODER exposes possible_clones to userspace, so this
+advertises impossible clone pairings against the drm_encoder contract.
+
+Populating possible_crtcs for all encoders first and only setting clone
+bits for encoders that share a CRTC (or leaving possible_clones as 0 if
+cloning is not supported) would keep the UAPI accurate.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797591758.gi=
+t.tommaso.merciai.xr@bp.renesas.com?part=3D8
