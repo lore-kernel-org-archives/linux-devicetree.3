@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605552;
-	b=bljlJgDAgHVkOVhb/ZBnKuT76Hbf9Odoh+0wiIc/OfreMpWx+prxBftS4PXah45YwPJV
-	 TZPOvtzS93YhcWH3pYssYI2FRldmzfciqWCvs2XN/Er1JIz07//Kz2CnTpHwTzzotcizY
-	 66LgjavPCzc0UpCy3+Cb0i3H+7PpOtAKsYz2C2WqRBJTLvEEPMklY1isVNWXjxK9K8N5l
-	 /Wdpw/kuBEGkbxwaEopse2rttkMdWFfEW8o1J71hpDbfLJRfzCwHhf2kwQEzSuO2K/xqe
-	 N3ExQ+a/EjNmxU+qinKZLB/tFe5ljFyShpzW0xGIihd/NfQCN1opTJ1ajER+fpWJSTQ==
+	t=1797605623;
+	b=c8ZmZ2srPhH5L1Di6TOVBycOI3QO6ySq/3RTNrnj6R3LISbr9aBALrVq0XJNjy3oQhgc
+	 xbPM0AtyEDugVFu2nFZG+TaeIURjqy55MZ2RoXewuzxZPpnmutmEkt5WHkB27OPN5+ILN
+	 Q7CdpFHMBzhQ8dL7GEM5XJml4Hksyi59y8C1mH90qALyAE/VXoL79TUeHs2EwFZC2DxO6
+	 pH/4fCsDkfvaguIWeUqgCVOsB0yYf9pljbqojtackwzBg466Gl8FFoN2lk41LAtEM/QxF
+	 88rGlZ7mEWkpMH7jJUh5BBXCT3kvJH0dXgFcrhZPYosCjP4e8cp7KzxYe0k7KEpczGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605552;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gSpqNUfwQTLG/QXe7bFEnSJLbAroC20dThvKGE8Uw3U=;
-	b=F2XFmBh4c50nrAvpXUw2C/joXrZ2Zs6FASHdYlOvjDNcfjaggm3NWAEUMw1+JILHuQqK
-	 4/6GP3Isve/pESry/WtRYBc9pddJbuzJw4nHRslv8kBDhxvXlFc1OzGjtI+W/V371dKZC
-	 pYzQFjgnU0jOW5r9VgIg16MwoNFKoKfl6Be53j5nk4WMdWwClW6s6K18vZPQLsFv1z9CQ
-	 xQCKQcduxS1uqjj7oqU35c7Pvf8erf6OyipkPl/MYIADLFWBj4MGxgcJmzto0YHZkWEtD
-	 mgI/hZOhMqYTEoCZOuQK0SlCChMpU8ahs+A4Dy1uYPVLXmS0atSZEbbKnttonxKNrHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605623;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=twI/Ezwd+g0a2BrNxWCbNRSQA5I4jbh3UyzPl3dF+28=;
+	b=WpR0ecTujA8Sq2VHDWJYo919/ykC/sMZ8ZTtoOICuxhdIbi8DcI0x6uchSfkpwN5gh2q
+	 1tZG1IxzVUVz36kZEY1p22LHsc0zdsGFYVbAqVgzx0pkNDCIF7+sBhsCJA0D1m+ruEeoC
+	 rkfc7wKgS9FmO84e6wqR/JQMAPfaIfKb48x5uisu8a2G9nv6scFoIvuyjyC9w3Wf3WQtb
+	 arYV+tnvmCU3CLtIWUvtp4n55GSbeUyq4YtAlapRNXxnr9DEX3zbjBN7za3e5ihu8SENV
+	 IMorl0BTjiGUssJsr2iJnYKNT1YcMwB4FmHf7BKxQMiNjK1F7eyg4ZPSQRDBEHApmhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjJiCs7Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8ci7BTR;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BDD606A32F;
-	Fri, 18 Dec 2026 14:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE0B606A32E;
+	Fri, 18 Dec 2026 14:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE0B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjJiCs7Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030DF1F000DB;
-	Fri, 18 Dec 2026 14:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605552;
-	bh=gSpqNUfwQTLG/QXe7bFEnSJLbAroC20dThvKGE8Uw3U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HjJiCs7QAQjwlMUbnMGRcyxIxVBhOagNZBr0cGu+ZGXDqdG/3ez+/QxORUXN+faA8
-	 1nxJD2xNtkTMjR2DEStrVnVLF1h2YxcOK0V/z21itBXgoK4QvmcgHDrlR2198jtNTu
-	 ludT/Wvb1C0VSjNFUnxgu7jFAzJd7Ds5ZwD9+vsEqQOraxJIbCmsCdFeRkFA8ouDPt
-	 BqGgo7A0fxKLt3004gOstIORh7XF1YP8ocsnzYRBSylzXQaW4jGStGwDeXB4bu2qHA
-	 scRCxlF7qJzfGrwRc55SAu/MrFIOk5/bE4gLN3gwAOG+AjSU9vaOfyeG1nT1/YBSub
-	 6uVg838XYtk3w==
-Message-ID: <sashiko-outbox-277965@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6] dt-bindings: pwm: st,sti-pwm: convert to DT schema
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Charan Pedumuru" <charan.pedumuru@gmail.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
-References: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8ci7BTR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 8D1AFC072BC;
+	Fri, 18 Dec 2026 14:53:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7AAF96044E;
+	Fri, 18 Dec 2026 14:53:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D1401103C10E2;
+	Fri, 18 Dec 2026 15:53:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797605619; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=twI/Ezwd+g0a2BrNxWCbNRSQA5I4jbh3UyzPl3dF+28=;
+	b=L8ci7BTR1rJKcp9b2hGkUV8z03QdrAmaLpOf3xHuxKQK3ez81tz6GbHfFTtsqhGbO2fNPm
+	86DujfOiS2sJzz9JZDdFSmWSbM4Hm/jIiaorIXMaYKcoZ8LUETMoBQWQOmaEMSIwyQqs1j
+	3/hWA/DpOh/TYXi/zURNyMtH6wRVZbC0Io6B39N/ELyH8bZWLHjaAonpKzUSP3XA2Vi+hU
+	1cGEUQOWK2j4+3lu5iikrk4fRhXIxLQC2ABIJkQCeu3A0x7LNm+AAbEVdeVYIH22kylVvD
+	bSP/vy96K7ECz9qM6EvurqehZuOHK/RbNkI7BCO2b+w+bINSIfK9suJh15+xjw==
+From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Subject: [PATCH v2 0/2] Add interrupt support on TMP117
+Date: Fri, 18 Dec 2026 15:53:31 +0100
+Message-Id: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,123 +63,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:52:31 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNwQ6CMBAFf4X0bE1boQRP/IfhULZbWSMtaSvRE
+ P5dwKPHSebNW1jCSJjYtVhYxJkSBb+BOhUMBuPvyMluzJRQWjQXwY21PI+TlDX3IZPjyhoJjag
+ 1ViXbZlNER+8jeet+nF79AyHvnd0YKOUQP8fnLHfvyEshqv/8LLngoAGddsbqEto+hPwkf4Yws
+ m5d1y9MQ1QgxAAAAA==
+X-Change-ID: 20260930-add-tmp117-notif-2da1c9076e54
+To: Puranjay Mohan <puranjay@kernel.org>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Miqu=C3=A8l_Raynal?= <miquel.raynal@bootlin.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Thomas Bonnefille <thomas.bonnefille@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1287;
+ i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
+ bh=s4BYgLt/XccnHbAtW4yHpXVEZoA3vtuHzWSnAQIiP54=;
+ b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWSrerzNbRc6vdGHVcvqwtdopu+/smbo/G/smzejZa9b0
+ w+Jrxm5HaUsDGJcDLJiiiwX/FNLBBafME5JD5sIM4eVCWQIAxenAExE/zXDH46NV2zVHAXa3oSI
+ zZUw28R7Ku3uIrPghj7vzJqNs6+m2zIydLd+yJ7o1vhTx2Xnv7ATe01ZuHV3rvCaLDPzo3FL/ar
+ 1jAA=
+X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
+ fpr=D04F657410A3C83364675691DCB1F04923B3C43A
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] dt-bindings: pwm: non-canonical property order in
-  st,sti-pwm.yaml
-- [Low] dt-bindings: pwm: example enables capture channels without
-  capture clock
-- [Low] dt-bindings: pwm: clock-names allows duplicate and unordered
-  clock names
---
+The TMP117 can, when its temperature gets outside of a window, trigger an
+alert on one of its pins.
+This series adds support for IIO events when the temperature is crossing
+the two limits.
 
-commit cfa582120ee17d2f8697ca33fe73c6cf0fb6291d
-Author: Charan Pedumuru <charan.pedumuru@gmail.com>
+Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+---
+Changes in v2:
+- dt-bindings: use a single-line description for the interrupts
+  property.
+- Report and accept the event thresholds in raw device units, to be
+  consistent with the temperature channel. This also removes the
+  64-bit division that broke the build on 32-bit platforms.
+- Fix event threshold code style.
+- Return dev_err_probe() directly and drop the redundant braces.
+- Link to v1: https://patch.msgid.link/20261005-add-tmp117-notif-v1-0-c6cef6fad64c@bootlin.com
 
-dt-bindings: pwm: st,sti-pwm: convert to DT schema
+---
+Thomas Bonnefille (2):
+      dt-bindings: iio: ti,tmp117: describe interrupts for TMP117
+      iio: temperature: tmp117: add support for HIGH and LOW alerts
 
-This commit converts the STMicroelectronics STiH41x PWM/Capture controller
-binding from text format to DT schema YAML, updates the compatible string
-to st,sti-pwm, and drops pinctrl-names from the required list.
+ .../bindings/iio/temperature/ti,tmp117.yaml        |   8 ++
+ drivers/iio/temperature/tmp117.c                   | 119 +++++++++++++++++++++
+ 2 files changed, 127 insertions(+)
+---
+base-commit: 551c722f40809618230001baccf219193e22fc5a
+change-id: 20260930-add-tmp117-notif-2da1c9076e54
 
-> diff --git a/Documentation/devicetree/bindings/pwm/st,sti-pwm.yaml b/Docu=
-mentation/devicetree/bindings/pwm/st,sti-pwm.yaml
-> new file mode 100644
-> index 0000000000000..3ca999f0d5d5b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pwm/st,sti-pwm.yaml
-> @@ -0,0 +1,92 @@
+Best regards,
+--  
+Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    const: st,sti-pwm
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#pwm-cells":
-> +    const: 2
-> +
-> +  pinctrl-names:
-> +    const: default
-> +
-> +  clock-names:
-> +    items:
-> +      enum: [pwm, capture]
-> +    minItems: 1
-> +    maxItems: 2
-
-[Severity: Low]
-As reported by Krzysztof Kozlowski on v4 [1], does this clock-names
-definition allow duplicate entries like [pwm, pwm] and reversed pairs
-like [capture, pwm]?
-
-Object-form items with an enum validate each element independently.  A
-oneOf matching either a single-item enum [pwm, capture] or the ordered
-pair of const pwm and const capture (as in pwm-amlogic.yaml) rejects
-duplicates while still supporting pwm-only, capture-only, and both.
-
-> +
-> +  clocks:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  interrupts:
-> +    description: IRQ line for the capture device.
-> +    maxItems: 1
-
-[ ... ]
-
-> +required:
-> +  - reg
-> +  - compatible
-> +  - "#pwm-cells"
-> +  - clock-names
-> +  - clocks
-> +  - interrupts
-
-[Severity: Low]
-Should properties, required, and the example node follow the canonical
-DT binding order (compatible, reg, clocks, clock-names, interrupts)?
-Here clock-names precedes clocks in properties and required, reg
-precedes compatible in required, and interrupts precedes clocks below.
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    pwm@fe510000 {
-> +        compatible =3D "st,sti-pwm";
-> +        reg =3D <0xfe510000 0x68>;
-> +        interrupts =3D <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>;
-> +        #pwm-cells =3D <2>;
-> +        pinctrl-names =3D "default";
-> +        pinctrl-0 =3D <&pinctrl_pwm1_chan0_default
-> +                     &pinctrl_pwm1_chan1_default
-> +                     &pinctrl_pwm1_chan2_default
-> +                     &pinctrl_pwm1_chan3_default>;
-> +        clocks =3D <&clk_sysin>;
-> +        clock-names =3D "pwm";
-> +        st,pwm-num-chan =3D <4>;
-> +        st,capture-num-chan =3D <2>;
-> +    };
-
-[Severity: Low]
-Does this example fail to probe because st,capture-num-chan is non-zero
-while only the pwm clock is provided?
-
-sti_pwm_probe() in drivers/pwm/pwm-sti.c calls
-devm_clk_get_prepared(dev, "capture") whenever st,capture-num-chan is
-non-zero and fails probe if that clock is missing.  The example should
-either supply both clocks or omit st,capture-num-chan.
-
-[1] https://lore.kernel.org/r/20260626-daring-daft-shark-d33234@quoll
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-st-pwm-v6-=
-1-59852fded6cf@gmail.com?part=3D1
