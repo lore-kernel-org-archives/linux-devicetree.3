@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570648;
-	b=A/a7Zlu4bx0oCrI455mvwPRs+jEpxQfHkxYIIkH15BLxgQHf8j883oNtNM2SsbhIZUh3
-	 jH2GOKtX94MGO9zPb9/GUk1UEJMZkFMXttqRZBD2GZhl22RbqyFHAS5WwO4BPyKmSNDUK
-	 SjnzuOL8yZWVdlb/WRsULgQFxI9S17xKNK+F3+OX5+t8Cg6+qKyL1asBjxgRLOM+lutIw
-	 88jY9p0dWpxiGlmqLoITFhaD7jNBAapjTe4X5HkfOwaj0jzXqtJLDYZ3DvVYU2nVhEHJT
-	 ye1lQky+zTKZfnESIMSp7ZhokLuiOFxrguAepiVvr65oRwoFAG454iywlmE034E/LKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570648;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=rjbpfy36qGAI11/3+jKKdKC8frcHpdPP1ZpezOpt1ko=;
-	b=b3vMYEWcL0m9VhYp6hpRpTNDp+DPq9j7N5o0xuJp9E2mD3YjOZzgu2L3SmZJ7uBdO6wU
-	 0CZ3SnxluTE9OeNkpj+HIKqpA0y9NOjoYMHddktS8ZYIKbH2ZX+iMxXvESylcuB4wEQB+
-	 iuN9X3b1oC7CwuNTWuWHDFrSuP1ZAdMMkdyThumenhPFOuYUSneuKf5Cm9lKuYqkksL2E
-	 03ulssgPwiV8HOLX23ZHKGhV+SaJglC4f0TfNecmfK4IfBzIpHOFpgpAh5/AP6775iH08
-	 hdL23BWU46AxzS0pL3OunhQR/c1lnATD4/4oQYIZn24OLcjb4lrfaX9dUHIqBXMnrKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAOX4uw8;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797570876;
+	b=aYsGiPo6otp1zCgsYAn2KkC6P6KaOSzYdhzgT66X3mvZXNqsdYnqC7ApFyqgdZaiPqs/
+	 qhgIIEmOPdo9isPfh1XnYNCwza0XlXf8RgZLriaLPtEIHqRyOaQbWh5Q1CjZRozErWZu5
+	 gGapVZj57XGJa0Qr8j8DWytPHPFxJRiVlpIhAlTRL1hYdTw+H4SiYebk+zrnLEkUh6BR8
+	 vwobNJR7Xj+T8Mc+sVRK8yqySaaKUKC/lXQoJNAyIVPkp/+NgVyPiT5Z9UonIAL1/8JXW
+	 UTkZmHfmlGItpATjJ+cWzXYXDohPNng71FaN1oCsN6Nv1ax3Dw7SxoOv8F7bqN7D0MQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570876;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	b=xF6DUhluCR7igvohYkykmpsyLp8BH7uXS7NZLZSHgZ4uCZNFG9oQyFuMSrXM5Y4vCQvZ
+	 dhq66L5Xrczh93571ceIzdisnHjpmB4UUS8z4zMrGqQWp6iCCo0r1ebEFJ3IuZdSmjcvt
+	 PjPxTkgntfU7hrkrvDzxeYKIT1jUHDp49GMuTkhahlgw9bZehdigadmRgPmMOPXAASIBF
+	 rJBxodAfb/N8AoHFAUpeLiHmvqoeZ6b7oPHk7DbBhqbPA1VRPSSC9Tq9f1XKQOfDi0aVd
+	 Ux2MVtGtqcsPSlU2Y890czHxI+FvvP1/mIJXWPke9o+xL8HGGzFrBFMqxAfyzHq8JOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXHYrSQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08B3606A31D;
-	Fri, 18 Dec 2026 05:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCC1606A31D;
+	Fri, 18 Dec 2026 05:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAOX4uw8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EAA1F000D9;
-	Fri, 18 Dec 2026 05:10:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOXHYrSQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797570876;
+	b=cGYcTOzknGxeP/97aVPLPoaMbutwBXL2qBqS/dxSHfKcPLnKvxwAFDf02Wn/RTTKpyxw
+	 +mEBKPafiMOIkZ+jY4Xm994aporMxJLIBz+Y22CJMpPOeJYoAxMyDtUlqSAjgWgDuUNLs
+	 JakfKBN60Rif/SmKN5X+4PiDjvl+g+ES57AjLYiT3Bij2xRGPIBdsuBwr4rDoe2yp3NrF
+	 snXYJNrVWq69nG+56AoIEfP319PTqDUUcCYtWCkwTXJWzj4Of4gVfeGNRxPnEeWLBnLpe
+	 xvXGFQFEecRqQaGWzs4nWP8ZivxUnAL0Q/OJ1xewraddNtIWuRhcZAcawBMubXFXFjQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797570876;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	b=QnYhITjxd/eDnziLgzesxsiDSr++VFJ/yfZ2ZyO0dwA93j6NrfI/Kl1LhfiQJz2VSuMO
+	 GITmBddkPItby/6K5NjaUeIdlYaWFQlMraFVq7ZauK9kZ+SZXZqgjqeZ1KdTxVdgl3IxG
+	 q1i/EteCU6zVzZ9lFN6j6+ghIrJQCs/g8boDc76yyouVS8puuRfi6aXlRH7wLVqiRgVYu
+	 NWkQmNl8rmD9QSLMp7Ix2d01pJfFP8/bOqxC4rJZWFfEL5BN6CC/sYg79N6ZonDyTodly
+	 kT5fpgmiDh66NWLIWssM5dhwTBUWxpCshc5yQqo01o2NTiBJ97nyXsJY9gcBl0Kyupg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B70B21F000D9;
+	Fri, 18 Dec 2026 05:14:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570648;
-	bh=rjbpfy36qGAI11/3+jKKdKC8frcHpdPP1ZpezOpt1ko=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZAOX4uw8i+YBHAsIN4foGob4+xaYsoLgIkCPbHiVBZfbK/zZxI7N4D62TpSVJzdPt
-	 0praz6azMZwlNv6A6t4Y+6UTt0yrS8SRTDMpjzMAw9sNjzpwDq1N4JO0m8D26x900R
-	 H6Rz0r+zn9BSfqUOkNSjf3qogdh0ugTptn6hyfo0NJv1SOw4+XNPwXRMb+kguYpoCN
-	 5dQW/hnnsf+NSw//kSVZB09tdaL3KbSO0z+sAbQ6lPJWuTS6B2fNHzCZPunP4k0d64
-	 4szz3SW4GL5A/pNxt0e5Lr3ZQZNk7gG7a+ytI6rIQt7bTSTiHpSuQf4h06yi1QlZ/W
-	 +AP5M3/KV3koA==
-Message-ID: <sashiko-outbox-276753@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haipeng Lin" <jimmie.lin@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
- <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797570876;
+	bh=LIBFJ0JgWidRxgyhuyqJZWIBAQWKcS8dO+kpfULrbwU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=mOXHYrSQmMZd12DVq5Cq972R0VLYDaSDXrNj3NtDbO861VVC1jcWVjWCpUy69dmaW
+	 gslW/PclUFflDA07zEA1gjJDO7NfHEFildd5BHof3epP4wsnrSrs0n85ZbN6BlprsO
+	 6cb2H5+M6CH1CNUEO41Llv5APH0+rqPMZFoBllpEb4Bur9CFb9v8NftTZBaT059VAn
+	 aq2u5EqVuPtwco72j3rtIn5szG37hKcxoLL82hm6MTOzBJ3/seGkcijBUe4/br0YGO
+	 etPemB0wwGJNFjFKngLl8pTtOfYtKXb2kXzc/fYJ41hwjMB20EW7RsmU/iuDkK9hic
+	 h+OjdggMIVA5Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B4C0495FB;
+	Fri, 18 Dec 2026 05:14:35 +0000 (UTC)
+From: NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
+Subject: [PATCH v3 0/2] iio: imu: Add support for QST QMI8658C
+Date: Fri, 18 Dec 2026 13:14:21 +0800
+Message-Id: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,57 +83,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:10:47 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23MsQ7CIBAA0F8hNxcD15RWJv/DdKgclYuxVDDEp
+ uHfjZ1d3/B2yD6xz2DFDskXzhwXsKJtBLgwLXcvmcAKQIVGo0b5evJgukEWlDcyM54NtUQOGgF
+ r8jN/juw6NgIC53dM23EX/OnfpqBUUnW+JzeQnnq6bDHHFE/hAWOt9QsYKJYMpAAAAA==
+X-Change-ID: 20261212-qmi8658-v2-bd6f296d3ddc
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Siratul Islam <siratul.islam@linux.dev>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, NanamiKite <nanami@yosoro.hk>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570873; l=4852;
+ i=nanami@yosoro.hk; h=from:subject:message-id;
+ bh=Qq4mumRI3ZjCKfDtrW55GmKZGx5tvY7QuOr+Q2qncXY=;
+ b=f5dqpVoalBXFPBrs7lghcTTml7Rzv4LDmVDC1NBo9Bp9umkgh67xl45518WnliWm2Sc6+rgI0
+ +LDqIv9v82OCGnJw9Ez12x62YbQMQZd4grO/FBQMYTjP2p+V2L/5Ijv
+X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
+ pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
+X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
+ auth_id=1742
+X-Original-From: NanamiKite <nanami@yosoro.hk>
+Reply-To: nanami@yosoro.hk
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: mediatek: mt6835 uses deprecated non-generic clock
-  node names
---
+This series adds Device Tree bindings and an I2C IIO driver for the QST
+QMI8658C 6-axis IMU (3-axis accelerometer, 3-axis gyroscope, and die
+temperature sensor).
 
-commit 13497ed13087054e05b50ed415a2b78e9121023c
-Author: Haipeng Lin <jimmie.lin@gmail.com>
+None of the existing drivers under drivers/iio/imu/ or the QST
+magnetometer drivers (qmc5883l, qmc6308) match this chip: the QMI8658C
+uses the QST/FIS2108 register layout (WHO_AM_I 0x05 at 0x00,
+CTRL1..CTRL9 at 0x02..0x0a, contiguous 16-bit output registers at
+0x33..0x40, soft reset 0xb0 to 0x60, and coupled 6DOF/accel-only ODR
+encodings).
 
-arm64: dts: mediatek: add MT6835 SoC
+As an initial driver policy to keep the shared 6DOF ODR table, both
+accelerometer and gyroscope remain enabled while the device is bound and
+are read via I2C direct-mode transfers; hardware FIFO buffering and
+runtime PM are left for follow-up patches. Tested on a Raspberry Pi 4B
+over I2C (0x6b, REVISION_ID 0x7b).
 
-This patch adds the initial devicetree for the MediaTek MT6835 SoC,
-describing its CPUs, caches, idle states, clocks, GICv3, timers,
-cpufreq-hw performance domains, and watchdog.
+Changes in v3:
+- Rename the driver file, Kconfig symbol, symbols, and
+  i2c_driver.driver.name to qmi8658c to match the first supported part
+  (Siratul).
+- Drop REGCACHE_MAPLE and volatile_table/regcache_drop_region() since
+  regcache_sync() is not used in this initial driver, and the driver
+  already tracks active FS/ODR indices in struct qmi8658c_data (Siratul).
+- Add a precious_table for QMI8658C_REG_STATUS0 so regmap debugfs dumps
+  cannot clear readiness bits observed to clear on read, and tighten
+  rd_ranges/wr_ranges (and register defines) to the registers actually
+  used (Jonathan, Sashiko).
+- Accumulate STATUS0 bits (seen |= status) in a single
+  regmap_read_poll_timeout() loop so bits cleared on read are not lost if
+  ADA and GDA assert across different poll iterations (Sashiko).
+- Write CTRL2 and CTRL3 individually via regmap_write() in
+  qmi8658c_set_samp_freq() instead of regmap_bulk_write(), as Datasheet
+  Rev A Section 16.1 forbids burst writes to configuration registers.
+- Document why accelerometer and gyroscope ODRs stay synchronized
+  (Jonathan).
+- Use regmap_update_bits_check() when clearing CTRL1.SensorDisable before
+  soft reset and wait 20 ms (t0 max 15 ms, Section 7.3) when exiting
+  Power-Down, avoiding any extra delay on cold boot.
+- Clean up register macro indentation/grouping, unify
+  QMI8658C_RESET_DELAY_US, document CTRL7 power-down writes, reorder
+  immutable orientation above mutex in struct qmi8658c_data, fix reverse
+  Xmas tree ordering and 80-column formatting, move the dedicated-driver
+  rationale to the cover letter, and switch Link: to Datasheet:
+  (Jonathan, Siratul).
+- Link to v2: https://lore.kernel.org/r/20261212-qmi8658-v2-v2-0-05e7dc8d1a7d@yosoro.hk
 
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/d=
-ts/mediatek/mt6835.dtsi
-> new file mode 100644
-> index 0000000000000..a3e57f5e4df7c
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
+Changes in v2:
+- Drop the RFC tag and switch to b4 web relay so the series stays in a
+  single thread (Jonathan, Andy).
+- Explain why a dedicated driver is needed rather than extending an
+  existing IMU or QST driver (Andy).
+- dt-bindings: lowercase interrupt-names to int1/int2 (Krzysztof), update
+  datasheet link to Rev A, and drop L: from MAINTAINERS (Jonathan).
+- Expose a single shared sampling_frequency (info_mask_shared_by_all)
+  updating CTRL2 and CTRL3 together to match the untagged FIFO ODR
+  constraint, and inline qmi8658_update_locked() (Jonathan).
+- Align 6DOF ODRs (28.025..7174.4 Hz), gyro full-scale table (max
+  +/-1024 dps), VDDIO-before-VDD power-up order, POR/reset t0 delay
+  (20 ms via fsleep()), and regmap access ranges (excluding reserved
+  0x07) with official Datasheet Rev A.
+- Add REGCACHE_MAPLE with a volatile table, clear CTRL1.SensorDisable
+  before soft reset, and replace the fixed post-enable sleep in
+  chip_init() with a one-shot STATUS0 readiness poll on the first raw
+  read (Sashiko, hardware testing).
+- Clean up IWYU headers (drop mod_devicetable.h and device.h, use
+  asm/byteorder.h), use a named initializer in qmi8658_id[], use
+  sign_extend32() and MILLI, downgrade unexpected WHO_AM_I to dev_info(),
+  drop data->dev, move devm_add_action_or_reset() to probe(), and remove
+  the extra blank line in Makefile (Jonathan, Andy, Uwe).
+- Link to v1: https://lore.kernel.org/linux-iio/tencent_B56B88B0062C57D844D703DB526F00460A09@qq.com/
+- Link to v1 (patches): https://lore.kernel.org/linux-iio/tencent_022CC05CE10211C280F48ABCE864A0552A06@qq.com/
 
-[ ... ]
+---
+NanamiKite (2):
+      dt-bindings: iio: imu: Add QST QMI8658C
+      iio: imu: Add driver for QST QMI8658C
 
-> +	clk13m: fixed-factor-clock-13m {
-> +		compatible =3D "fixed-factor-clock";
-> +		#clock-cells =3D <0>;
-> +		clocks =3D <&clk26m>;
-> +		clock-div =3D <2>;
-> +		clock-mult =3D <1>;
-> +		clock-output-names =3D "clk13m";
-> +	};
-> +
-> +	clk26m: oscillator-26m {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +		clock-frequency =3D <26000000>;
-> +		clock-output-names =3D "clk26m";
-> +	};
+ .../bindings/iio/imu/qstcorp,qmi8658c.yaml         |  71 +++
+ MAINTAINERS                                        |   6 +
+ drivers/iio/imu/Kconfig                            |  12 +
+ drivers/iio/imu/Makefile                           |   1 +
+ drivers/iio/imu/qmi8658c.c                         | 658 +++++++++++++++++++++
+ 5 files changed, 748 insertions(+)
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20261212-qmi8658-v2-bd6f296d3ddc
 
-[Severity: Low]
-Should fixed-factor-clock-13m and oscillator-26m use the preferred
-clock-<freq> node names (for example clock-13m and clock-26m)?
+Best regards,
+-- 
+NanamiKite <nanami@yosoro.hk>
 
-Both Documentation/devicetree/bindings/clock/fixed-factor-clock.yaml and
-Documentation/devicetree/bindings/clock/fixed-clock.yaml mark non-clock-*
-node names as deprecated, and fixed-factor-clock-13m also embeds the
-compatible string rather than using a generic node name.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-b4-mt6835-=
-minimal-v1-0-3020a777e8e6@gmail.com?part=3D5
