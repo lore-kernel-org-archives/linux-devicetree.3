@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608546;
-	b=S7JDYHkiQkbZM5q/S6W+X9hrnjg0cg97czthRwiT/GhK5SmJSM+BM9urWPXi1ysKliE+
-	 WYkYW12dsPAwh5WFzM8nWWDbX/QhgI1VTedj0KRxKUxI0+ypZq8u2OJs0rQTMbQu2JV5+
-	 umoAojM+45LHYSpuQ1zq6gH8ZRQlMu33mKYEyLK1nf86CcbqygvFeekh/OUyU+SBmImJm
-	 a8XujtMQv5fbS19hMpqUYSMNKROkqV77Xip7B2K9nvoYb7uaQW+B8aV3A2owuqzGkzoRS
-	 hzeo5g9N8Uul2Yuhyq1d4BgkblLald5seiplbXfoV0KyhXQ+T1cjp+15aSPh5p7E7JQ==
+	t=1797608547;
+	b=qdsFTl+qQJ9HU3Yj5O2kz0Xowv7XVftM8HoU35hXAkGvQHu85J81ZwjGVHlovh6GYndp
+	 +xpKRY2rj/fP2D5GwGH6ePjAOCkYgalyJZGg6UwmSPFdHhsbsGpoH5BQysn4t4Y88z7nY
+	 ZS9JXQ4P0kZSGgaH8Wo7gEq2iuxkJLmcra27t2yhhxySnZbl2edt+q9Zjtueba4QFiieG
+	 A00WUEDXd7CCNm3k1gDj/9c87h/6i4u+1Df0/7nhnxB864HrrHgMcOoaiqeb1uI1qdbvb
+	 dRs10tFIRakTuOZNL2t+f2Xsh43ELNp6w1rJZmrONY456o8hUDyzXLwPnEnmx1p7PoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608547;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8b9Ufo8qBKHZCe1/18299j3OJp6FMTeOCi7MvSx4VG4=;
-	b=lULTOaqWrNS90NtZU370GQ2ep5rzb9JNebpsazwBkpU6qo8cuzq6sMmSot3Mvo9AFHDC
-	 /n3H8LZEZFBXZ8UMtnGDn1QI4k495CxXh3FPvqNH5g24h/uCU4toMolqnTKu/IrkAuhZc
-	 uxifXF7k0pupZKjamWE+JDJFlUOLDkQsa8gVJZ2UwelQMZPUneMI3KyjYBqQXBiV7h0CG
-	 4M1nhXOAuEW9fgfmxkXNY2jhHcLxbR4pxbazm16mBhM+/VjuN0wcoeud9H7/nVoG4/742
-	 8KNCsuqgrrm8K1D3wGH9sFNLUsGMrfgRoWYbYPE5jh124qZ/iEs+Clm1xJzdsi6KSng==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XrNYUdiYzB+ycdTqj18Fuuu7eLm9A7HHkD1zoBrpdOs=;
+	b=TgH+kLdy1OOyIgMEKUcPQf5ijP6/zc3t6zTM9leBOgQYmNT8WhiFeCB4DPnsyAizziDv
+	 4/4Fbq1vyQKu394SAEAEx27uFkB3/+hCJN4RAinkq+9vu2jp4a5aEf6YQ/SwDQw7HT1pG
+	 hLgy5q2z2//hIE/r0+277vgAc1Zzr1YG2GdepyPAXuoJY9paqUh84c/xulIlOVVb8xufc
+	 3O7nvxZ8yFjZWrBBKtJpfaMDKQe4szcmKPhRZo5+0qTqRomoVUSQgAfeW3TBhtZXc35yG
+	 T66FsVIuS9hoyH2wkCTtxjDkCfVNsJpBTGiqpHAlVgwHZ965ANId8SuDDDeWOSzmLkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlQYt8wo;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkjv6Bq2;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C927B606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 15:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C927B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6265606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 15:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6265606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlQYt8wo
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ca0025c1so365300366b.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:42:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mkjv6Bq2
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c566b9e2899so371054966b.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:42:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797608544; x=1798213344; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8b9Ufo8qBKHZCe1/18299j3OJp6FMTeOCi7MvSx4VG4=;
-        b=xlQYt8wolKz/G/5GfHJFa8wp4UHHTYKV7nLAReRjaFjVt0qRyYSMd2QsSF+TPD8AOE
-         JuzeZsYRZG7x+O4GkDMYgjhhGHxF6inE9IkMUTyDO5ypz6otDebh/taE63jzMNw6bIDa
-         XizsR4hfTs8ffF0cZ/zJk2wLZZlVsSnoOUi87qxvmlYovWOKPZJKUf4paIQwqe6FG+QF
-         HWuRAp4C78vTLY0NsEbXcwPD11R4VFjpgf1LIb1gAbyvFp8SSU2AeM6XV6Vmbpz6yU1X
-         BoT8QBkv9+8Eq1KgM7oiIs8RgaA2nEt1OJdMkssKZBLqM7EqrtVWXvT8MZwosdXacxzz
-         Mj9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608544; x=1798213344;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797608545; x=1798213345; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8b9Ufo8qBKHZCe1/18299j3OJp6FMTeOCi7MvSx4VG4=;
-        b=LqLiUsJTdkZNirrNrx8gzSjBUf8WPLq8eOnVdON9PSIessGVZUEbneD5hzG6wSH/oL
-         k3sz3Cc7zZmNIY0hJteaKV22yiGH4AbvI2smk69AfSi6UcQ2PsTyDnzJ6x3YpyGvnidP
-         +eXnZFaTKUAyqrfsDHlg+BYeNrrISbljO1eXa8hvFa8IqZUCMUXtr0bBs4RoiXfs3LKn
-         HWfyjdKodiRGiYVDUcZ+cdv5FbeHKAk1Q+ciHxj6jLhdzC8NwflPOK/Kt863ualBDtX2
-         DXwrWZ3kKfp0tX7kSxLSQTdvo8xhAV1fysQNkFUaHGBXdzbdFLnwCPqO75U0IqmwGDTk
-         xJnA==
-X-Forwarded-Encrypted: i=1; AL+hErF5eqU/w/WO+MFHZrtQY6RBFHDX4gRvaPe8idum9FEJPut9+PhhMSoOuxqXbVXtvNdsynOoERg+nwlt@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8bGerie2yF8jNsOP4ECuJYFTg+7+2l2JaaG7YOsasd1VPnPCt
-	vYqBu/LYENDDt+LGYUygvSiH3iEpsHXz/+YxSDh8Xx3IziqCe2njdJHqvj5V3+LSC6A=
-X-Gm-Gg: AZFdTZcMbDb55NXmdcAFQLO8CH8PqvS7z9NVDWT7Qmxx3Hkmc+W05szBLei2OWqk8KN
-	i4ZNWSalTZdwLggjwTL3/HO7AY431E2/QW6WxMytjk4dyl0EV5lXGy97OXmuAaeWKUwmEtrVFIw
-	H/OfNN1lCFlpVQKOY/D2Wz0zmZT1wap27v0kgjM75AbhnQiWAqs4RmzrHnqt/stcBxXuwye3O5f
-	3nKfOKwbVlicxoQ7Ih9CNCMVPFsgfuONSjCOcNCL6+NliYHBWL2Vr9+5R01CkulmhvUQ9gjsmne
-	qNCcM53Vbi63mU9T6G14i7ZNLhghc5vZLokTD+oPi6S2OBaQhKZRKl08v51fPY4ktgSAPnGfRfu
-	WfIN6JIBXK55pu/3hcbLP9zXnsPDnwkLWtIhpLq1eJzIQnAn7RSwuKzez720DCNSmbgWlVuojC+
-	GufsRp9zlc31xB3CH/gg5HZ7fhU0LggQGcIGNWnS0OYhzc/81B9UhWPQhK4IEHJOcCmc+/q1jW9
-	FyvldYFegNKfApGTb8Q+b9JaKXNX5BPCV3wmUFC5lCN+BxzrzFYLtLTsGe3UkXAdKzHRiGLZEIR
-	Ab590vZQXJ5W7iaGakGMFFKo6FgBlZER2edgvQdAn27+9654ysgjHxaCC950MtpDCxTUwF5d53c
-	9
-X-Received: by 2002:a17:906:d555:b0:c51:24a7:deb7 with SMTP id a640c23a62f3a-c56a3273134mr439746266b.3.1797608543862;
-        Fri, 18 Dec 2026 07:42:23 -0800 (PST)
+        bh=XrNYUdiYzB+ycdTqj18Fuuu7eLm9A7HHkD1zoBrpdOs=;
+        b=mkjv6Bq25h9XuyIAdykiXyTF2okIyyBRqWObyL+JJ6OYzRVSxN7UwgG9mNLioKCcnh
+         MTY7r062VIZagFOaHjxXBR3AOfWsUTpxNbcQZy4bcURlG4sB+Gg/aIXFc9tFbKyQv571
+         +8Y4GFZW+PRW1eiU+gfkyfozmNdaD61A39GaK3ud7tmzaMZP9lE2gthw2Vk//ufLYSHR
+         NitxPybN14TMHOrKcDbE56aims9TnbKHg7lQggoeP01P9fWykdrwoh2DxrRqhGb9Tn+l
+         UR176NQAtwr1XCT807cB97EWAZhQnRt6f9syM0h076HJJBccAFkJaXRL7XIchXmYXDtc
+         exng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797608545; x=1798213345;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XrNYUdiYzB+ycdTqj18Fuuu7eLm9A7HHkD1zoBrpdOs=;
+        b=aiYe4G8/yGWI1xutjXUKwY8EIDZXX2KkXgN6AhPjhOMRjBsIP1DIuk4H+pEjXhxQhk
+         +Eqndanx6rDnRSkBnuX6N+ziZl44UJfJKotEccTY1VHA/5h+HKr14NGtkR/d926y1Gho
+         7QZMrGBuMPDsKqlianLSoB289E9fFvnpPzGtNftAkYbHayu7zUap5Zm/igfaN8YCmJgr
+         XsiCozRGEBMjuYUo/l4g3u5ZQEzlMWj332lyMns7k6gZKRwoQ/fhaK7q0+EhSnFV+dFO
+         LvmgQ7p7qOGdKcXsMwutYeaLaDB+sOjb0VUlui2IKQhsHKgl1vTtYty6U9jCZsK1B4lb
+         gr5g==
+X-Forwarded-Encrypted: i=1; AL+hErG+oybYPP7v/LyaiJFhipeMf/VsiDRykC2kiR/AL46DyWYQdstKfrPGJ6CbWwrhPh2Mm4ds2unk/Y9B@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBTntIpTDYz/bbDkNMDii38hi8BhxCmySBDYrDuZ+lRa4pWBIT
+	h5mI+5rhqTfhPEKAF/M/jk2sF53K3JakVK+CuSHfYEx9oJhRsVcQty+v
+X-Gm-Gg: AZFdTZe782g3bjTQTDP+uJRHk1qEPIJ0y+avorwLYzj1htckmfFPl8ZMHlIIgOq4ZjF
+	8EZDP98u6MZAgltJGihEc27SvonT/Kb3Dd2qPp6ZxSwOsEHqWBSzTTzcAyvbGdYX6US5VrpLbvB
+	uf2MwsB72WGUwd/R1E3OomGnNqKNIIRrPcZ8i9AnKjgenWLrQ6sBHab3BvaeAPdGJyjHBFzgxmn
+	wHvoct5nLnRugpZTJ5+uTgJpgJwV55FHP1D3fnMDD17oJ15pSeh6NxW1td21OY7mSZdDhDbpPlH
+	JhjK9LCPF4gsX9mUdn9UFx0xRWcLEeJTBX8ya8un6KDyGWN2MKIWPt6JHBlhYrxByNL8mFeLA2Q
+	91Jhlo6McollyvBmTbqGAw2cA0XjoG5dLDVww7NB2BMHEgKhtQleFV0km1OC6Fij1j7LFJaCAlS
+	rjI/XNL8zx3NCqB5aI+Y35nU1jP2tIfZyIo1A745lOGZzQt24BYLdgbNa5CDJ7HY0PfxbVvxJim
+	0pUJ8OD1qBbcuytteWN8hDzpreKnmN5l2CpHJl5bKB9ELx5VjbpcE/y13eAt3kSQZ7rK+15WBU6
+	ufSQ9bR5nWYsO+G7FPs11q44cp5EZ94Wo3+a/bUGt7lS8gTLs9GHhmVohVuqdqOcN1w32Hr1uqc
+	O
+X-Received: by 2002:a17:907:e153:b0:c56:b13f:3d83 with SMTP id a640c23a62f3a-c56b13f3f23mr281520166b.38.1797608544988;
+        Fri, 18 Dec 2026 07:42:24 -0800 (PST)
 Received: from kordpc.lan ([80.248.138.39])
         by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c578e59b47fsm47778066b.32.2026.12.18.07.42.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:42:23 -0800 (PST)
+        Fri, 18 Dec 2026 07:42:24 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Rob Herring <robh@kernel.org>,
@@ -91,10 +92,12 @@ Cc: William Zhang <william.zhang@broadcom.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] arm64: dts: broadcom: bcmbca: add TP-Link Archer AX11000 v1
-Date: Fri, 18 Dec 2026 16:42:15 +0100
-Message-ID: <20261218154217.559880-1-kudzo51@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: arm64: bcmbca: Add TP-Link Archer AX11000 v1 based on BCM4908
+Date: Fri, 18 Dec 2026 16:42:16 +0100
+Message-ID: <20261218154217.559880-2-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218154217.559880-1-kudzo51@gmail.com>
+References: <20261218154217.559880-1-kudzo51@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,60 +109,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TP-Link Archer AX11000 v1 is a router with a BCM4908, 1 GiB of RAM,
-512 MiB of NAND, three BCM43684 Wi-Fi chips on PCIe and an LP55231 LED
-controller on I2C. As on the Archer AX6000 v1 [1], four of its eight LAN
-sockets are on the SoC's switch and the other four on a BCM53134, and the
-2.5G WAN socket is on a BCM54991E PHY.
+Add the TP-Link Archer AX11000 v1, a router based on the BCM4908.
 
-This series describes the same parts as the AX6000 v1 series: the
-buttons, USB, the four LAN sockets on the SoC's switch, and the bootloader
-and firmware partitions of the NAND. The WAN port, the BCM53134, PCIe and
-Bluetooth need the same driver changes as on the AX6000 v1 and will follow
-with them. The LP55231 has a driver, but which LED each of its nine
-channels drives on this board is not known yet.
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+---
+ Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-The LAN labels follow the case, as on the AX6000 v1: socket 1 is switch
-port 3.
-
-Port 7 of the switch is not described; with commit acd017c2d4b7 ("net:
-dsa: bcm_sf2: don't warn when BCM4908 port 7 is not used") in net-next,
-bcm_sf2 probes without a warning.
-
-Tested on the router with an OpenWrt build of Linux 6.18.67 that carries
-out-of-tree bcm4908 patches (bcm_sf2 and bcm4908_enet among them, and the
-port 7 fix above), booting a DTB built from these files and the
-bcm4908.dtsi of devicetree-arm64/next, byte for byte the DTB that
-dtbs_check builds: the board boots from NAND, the NAND partitions are
-found, the four LAN ports register as lan1 to lan4 on switch ports 3 to 0,
-TCP between the router and a host on one of its LAN ports ran at 941
-Mbit/s from the router and 889 Mbit/s to it (one iperf3 stream each way,
-with the router as one end), and the EHCI, OHCI and xHCI controllers
-register. Each of the four buttons was pressed and reported the key code
-of its node, through OpenWrt's gpio-button-hotplug, which binds to gpio-
-keys-polled. A USB 2.0 stick enumerated at high speed through EHCI in the
-Type-A socket; in the Type-C socket it did so with the DTB of the OpenWrt
-port, which has the same USB nodes. dt_binding_check reports nothing for
-brcm,bcmbca.yaml and dtbs_check nothing for the new DTB; with W=1, dtc
-shows only the unit_address_vs_reg warning on /soc that bcm4908.dtsi gives
-every BCM4908 board.
-
-[1] https://lore.kernel.org/all/20261202100006.157858-1-kudzo51@gmail.com/
-
-Kordian Chmielewski (2):
-  dt-bindings: arm64: bcmbca: Add TP-Link Archer AX11000 v1 based on
-    BCM4908
-  arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer
-    AX11000 v1
-
- .../bindings/arm/bcm/brcm,bcmbca.yaml         |   1 +
- arch/arm64/boot/dts/broadcom/bcmbca/Makefile  |   1 +
- .../bcm4908-tplink-archer-ax11000-v1.dts      | 113 ++++++++++++++++++
- 3 files changed, 115 insertions(+)
- create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
-
-
-base-commit: 5922e72ae0d52c4776094ec1068993d1f1647697
+diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
+index c766c16d8975..bc45b899f28f 100644
+--- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
++++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
+@@ -45,6 +45,7 @@ properties:
+               - asus,gt-ac5300
+               - brcm,bcm94908
+               - netgear,raxe500
++              - tplink,archer-ax11000-v1
+               - tplink,archer-ax6000-v1
+           - const: brcm,bcm4908
+           - const: brcm,bcmbca
 -- 
 2.56.1
 
