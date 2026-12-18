@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624498;
-	b=VIprR3PmFiDgWOizFY15CezZCh30aDrhOZa5m/LzzLn+owis0bhJ6z7/WjRJCysLrzBU
-	 URlHJne4djibgxaa7jbt1K7uAjospqKtRgkOtIXV34YsGS9+F/venDfzC38LQl1g6MGWr
-	 V+2nTjO5ZG2eCkrOfKwp0rAytMqcWY5xZsOLd3HRnJT0elzjbV3N2zDlUxnzg4Gq1a2Xp
-	 tDBh0bim+Yp3le1m42fnibogeNsHoHkWFYeiAaKKwXl7oZ4Zcy7JrnHKbGiSJEG0gpRG+
-	 PkxzcgJL6JYJ0r9ZiG9c0+V+FBx5CeEVXYo/D9hm3YLHOxiNTlhKVwtdB+wflMlSS3w==
+	t=1797624499;
+	b=Bs36JOwm2GbySfZHqf8cyRH7OfXunFge+HUhJ1sjODWJ23JI3SDDAVYmn8BWHlKFwh/p
+	 qyNhvppz7PLnBIN6xqaw+56N84xRch4tCeRhX/YvVbOTml/KiYZ/y/qbCT4QJYXI1d+Co
+	 gsjFYIQWiZl9KEWe37R9sxQXFz3VxWZs+YNaqte3B8OxztT6/Z3cnFll4xkNzbbp590nc
+	 /AdC2EWRmzfI58lWON0mD/C4XC69MuUyGW50R6f43T1gg279igUW81RcJJjrx1ppYwB2Y
+	 Ne/K+bGRRr1eI+X/Q46EgE+vB/KHZmzyyZEQMfCRbkG+LEoO8frPgE5HPqDm7gyxF8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=K5NfGW9YC4RLywjqR0AdCrjKXIH3l083eMgDRcHXVh8=;
-	b=wVWgayzzBAh1CaX7eMZ3nQjKnfwq9Qq8UZgYSEYTM7nBtr3l6i83WS2G4e1/9B3wdDa8
-	 WWYgFFVgrnPGjTsOkoZvziyS906op8D7yhkEKKKWwidoZ6ESRM4DWu07OATB6v69YZby2
-	 kGB2MYuiu+7ekdoI902n5klIhB8Vxqt6ZNJQpvbeRg6AMNQAPjQjs1R5uAbjtVENxv4Vr
-	 +qd4vMFKIEWSni63wNc5fRDTLjv+blvlpk9xipMOxFA61yxc5K+yq6pG00U7dwM4D3MTz
-	 oNSwDVFPCWA+NRfuHYFufmDAra0MoI6V7UKeTANGLWQFo5yt++OAAMY0D5zRQvYBTFQ==
+	bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
+	b=Ktc+TcSWf9GaHFAj20rP+eRcHHlCL1rDBCYWnhuKbmj05ExaPuTRlrN1UMM+rXQDhnmn
+	 nsTLpE2HXXAy0WnsPhL66589ht4IPNGS2c0XtqY2QJ3Ad73pd6Nv2jN13xv51C8RKlvJF
+	 myEmIlTPLYb9XFcv5Iio3BGpcRhzOECuDIfuPb7gBBmKD5R7qhHfSdxfce3/7G+BlhKY4
+	 CsIiwBUS2hH/2BZyzInvG5lriD59O/WGuOFV+Gii1z2NEC1G2OC5t/bHkVZItlisazVCP
+	 wTdO+JR7YiLOFhm/16aPHuu1HtuNISgpVa35ausd1ljr6MFzT/+G1ughnV9YwSPtrIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2EUcL5V;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFhey635;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF27606A6AC
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 20:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF27606A6AC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBA9606A6A6
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 20:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBA9606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2EUcL5V
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so17912315e9.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 12:08:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFhey635
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a358881793so1515772f8f.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 12:08:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797624497; x=1798229297; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797624498; x=1798229298; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=K5NfGW9YC4RLywjqR0AdCrjKXIH3l083eMgDRcHXVh8=;
-        b=B2EUcL5VHcsQ4tWrIMF+0CpO57qFj6coIEgmUAphet2apdWThgKdFN/rNl/bXZ3ti2
-         7inCZfxynMZHT45OCiegYvEav8/+jA7m1sUSb/vuYexXQmNzDvkIaOXykcrmZqd1kp8G
-         l45HJw1bfIz8NnNed4qBP7sAJMFl6P3YBiXfBSnvkdgPcVwOWr7gdz7lEA3vbUIvJgvi
-         WxBdrjwLQvY71Q6s2EAt4gfrU07pMQnLCySLqqb+bP5x5Q6fhbrwK1SLsEhG0RSkqREX
-         UE624N+XxWyX+SN7t3OOjFVkYebpZqBbyCgyKpxlnZHRnP3bOftlDZaip70MaGR1j0uh
-         BvDA==
+        bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
+        b=mFhey635GG8B+NezDjB3Kzp+KvHYwWpxuHg2lqprOOFeqqI5mUuXToswve5RO8/+7w
+         oPIPkpMU6203MVDNPhR8wsU7TMr/T4WxaF6q85QWpcxxfhZSvI+IFytzaPQx6JwgR94u
+         GH3nO8q/NyUR/ts07NWhzVzuo/VHxd1po00qkCs8UQmQd/fGRaoYDXl74msygJMZ/xv+
+         Gb427rOfnMgByOBAF3lxDDVESEnYvVupyNkuKt8BdPisExrXd0j1+4LvbKzZ4z9/A7Td
+         AemLQBvHkpjR4+NIvn0FveBVnySOXVD1Pg16RVV1vhweOXUGCNWDEmK5mAdUJuAgqx5n
+         3/tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624497; x=1798229297;
+        d=1e100.net; s=20260707; t=1797624498; x=1798229298;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K5NfGW9YC4RLywjqR0AdCrjKXIH3l083eMgDRcHXVh8=;
-        b=Z74eihuQ2YOnHAT8kSjbhghs+bow0o0RPBZ9fW8vrM6I5JAYc+hx7Z7xkF3pyRKtgZ
-         V9SR/WdL3hZ3wMQ9f27i9DhdKdVfPa/Fdf1zwfZvyrXo8b3WULgxqapDXqsSjaTGRIgc
-         bz9h/bzNUmvGcsykd4t6PI0lfiIXz23DDe4i0xplGasX5BN1qWFHmfb9bp4RumL7vsPK
-         g/UHE0iQOn0BOwOfGfLyP+OrXVmJb3x/qWSGKqbUgGUbxtZ6fspJpgOkBS3tZBobMrzd
-         D7WVd90IKtxxoC35/RYj/CeCk7YtUcm9HZv4UqnYzKmen9Y5qVndgKzxqJElf17pFPa4
-         EVjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGodqGOCZQI4fGsh6+k93kQ3KxZUrb6qXSa3VBAxGYeOsNcKBwgBaNxBbBWw0mbL1mEhqqDPQ87neP1@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2Hl/8ZtQuTJh4M6IgNSrvXda/L+DxwyG3Gk6emtYdyXszGFHk
-	nvZfNcEof33Jh1IRrv9keSm2VYyzT+g8/jHcRGyiZJX9JUSSW2Hfm5Er
-X-Gm-Gg: AZFdTZfv/618RQRWVpqaaVSqJDx49NKMdDb/0ujuZnsgRCw4DvUZAcEk85oRt9F1op3
-	k/QQLqhu7X3rTWRwiqMAYyLy08oECHkTt9NCFDTITcnxLBZ65atGX/+37rcpUkTp5t/cYiJ74QQ
-	bqBLXeIKhHdApuVN0Y7cKZkNVVOrPbFEE/x6S2u9MR/2HKZHc7B6bSq+lv+XBQ5JZkibAZKgD08
-	ONpWUmAatwwzFhBehL+WKneb9vcEwsAA5+tYVCA6ihLyBWQCw01q30h6iNN7BZ6Hy5KlN7sHyNh
-	i0NVywKoYAJin/MGpl64SdiyZa1+1Z/CWpEm2TZubrY+dmzxuBEBW5qLnyr0S0dpZAovfjxisFW
-	jxEeFjqWP73cFFKgnT90izseOvUgKcWyl4owk0d2u5BlJS2FqybNoSk9956zZvwGT/j948AnDuq
-	PdqUsX8uoywu59KeEwaBIfJ2JyZECLQFJoNtJBdOxpNUZgQ9bCmHaCm9OtIFb4jqeM3tkpGT8PM
-	EYwt8/Y2lewICVxK+gYkTuN47KQOkLeYJ83iWb718BjrfsG+rouABj9OLw4RPgmjaRJ1ToUKdFq
-	P8vKnrJLttmZZfTA5za6rqRDIsvrnSPINuvsYAsP14PDNNZ8/Rzzyw8VMpC0osdhcBbTcgGFaOL
-	+dXw75TXzodQ=
-X-Received: by 2002:a05:600c:5397:b0:4bc:316f:8cba with SMTP id 5b1f17b1804b1-4bd9e0bbc6emr111192555e9.18.1797624496779;
-        Fri, 18 Dec 2026 12:08:16 -0800 (PST)
+        bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
+        b=AFJXz9gmyUoXJO64NTFAx87tewLFTAsuWZmV9RcOJZ+tNeujVUXdW7km4CYlQgMj0c
+         xeqr6nsSK5cgUq4aL8nKsu1bJ9SIv3zR/wHfRcM2E5vgftz4ulpit2HoBgsX5QyRBoFv
+         VGKlGb/mrUbSPeWNEqeKyARYohL+Fr85u8keTeW0p0dElpUGMoag+JLLar5HVDzfimnb
+         u2LbblUyFhn3ryNGNFQ5ya4e80pFOqcWKdD9lJelnm8CS3qT1r/Xi8cc8harxnXw1O6a
+         M7PgSnUBLBHDDPKhJdo5RM5Tpkn7z1FIFhtIqo+v3s+sS6ZoBCvqVLeXiqCZEQrt0Luo
+         G9vA==
+X-Forwarded-Encrypted: i=1; AL+hErGkyM0HyKqmgrwwK6A5dEJIDQg/Hb92DFWUO44WFRpCUvxJRv0pR2GeiZD3sLFcmGxkhXEt7bW3XvgE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQLtnyIskpIqPEsVFyG5Re9E/d2ADXcTGmBfIQw0zGCVw1fLeJ
+	UEmzeuzA0S98A2xYNkhzcWORAsmvi/rPvfuBdQ++aoGTeOVxePXJOzXX
+X-Gm-Gg: AZFdTZe4oEPdiIjUeqaSgWOSXd9BbRtexUkWBi144DEApCtelepxpjnuRORciqYqWPP
+	nEP2LVZECSwqHvR6PtaAP+n0ERYjMRaO+s4N7tPDO/ziJjQ+dVuvmjoW91r2KR8G2jjv8JO5Snr
+	yOSum32MQDuFbBtm7x6swVbW7ys0LT9wIQVO6TCHNPaW1IuDjWwV3po09njkbTAJowjSeGjZZN/
+	NqmCrAq1YMxOK4KBQjdKMuIYkLViUqUMc/d0IhsobFNcJaJpsqQ/lSHsT9L+VC9P4GYrOBM/Sha
+	Esh/HWqMENZXqFYWAzKJ1ussQ8oZyALFR9c8vPkAccbdNOCBXOlEIbwLNEp9ao9VFdRYJCzwRIw
+	TA3Nq0hvFRGiKQ8BeFiuNx9redPouP5wuVy/b47taqoFnOxwrgf1HH2/lZ3kqXDB01Kv3htL/04
+	H+0L9W1mjEoCtOSMHgGc8t8wfJOk3mx9XvCsv8PS17MSiwRWWiihoYDXX4PuS4H/ZeTVgqs2y47
+	9+SSoaNyPPvd6+iOpniCcoMv5VQU2miGVfpmmJlTQcbFI648SM0oC4f6BmaUY5DO2XlSvQQZQP5
+	c1mAQtPBwrXUP8VQuqLNHY1HOKYPxcGYeo1qGCY9Pv3gduIsHqq/9s4turco5oNXndEhaRt55Uf
+	cR91oy9vHnls=
+X-Received: by 2002:a05:6000:2008:b0:4bf:2f54:8389 with SMTP id ffacd0b85a97d-4ed70addcdbmr6320160f8f.9.1797624497772;
+        Fri, 18 Dec 2026 12:08:17 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ccf6:690b:d30c:896b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm21946571f8f.8.2026.12.18.12.08.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm21946571f8f.8.2026.12.18.12.08.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:08:16 -0800 (PST)
+        Fri, 18 Dec 2026 12:08:17 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 18 Dec 2026 20:08:13 +0000
-Subject: [PATCH v2 4/9] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
+Date: Fri, 18 Dec 2026 20:08:14 +0000
+Subject: [PATCH v2 5/9] clk: renesas: cpg-mssr: Handle RZ/T2H reset
+ registers in second bank
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-t2n_bringup-v2-4-ffed55f99d27@bp.renesas.com>
+Message-Id: <20261218-t2n_bringup-v2-5-ffed55f99d27@bp.renesas.com>
 References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
 In-Reply-To: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -109,151 +109,139 @@ To: Geert Uytterhoeven <geert+renesas@glider.be>,
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>, 
- Conor Dooley <conor.dooley@microchip.com>
+ linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624491; l=4116;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624491; l=4072;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=50OCmZUST4Fn3SBNVMtTpZ3PitJDOwOAHgdDRNbsLIs=;
- b=18MEEGunp9KJ0UxCyJVv4GYu4apTO5cHU+mcF6Pp4mtCf+qD5svw7b447GrjyEzeXwMHhSHKW
- BEaQ3dfZInUC+jVmgH/hQUI4yme9bh0v2vP7EvYpiIAczd5T67Lil3Q
+ bh=wvceC3GIAs3cDbqeyPL/+huRystJ9Vp/4q8WNsbKlGQ=;
+ b=5OXxLNxejCG2GnJdTxU7FPrmn865dl1AUU/dzTw1e8227PRPMMR/EUySSTznN/oNzC/FlRTMd
+ AhIaw/H64tXAc6zEm3brhv5PcOjPbe1H90t2FQhJQMRgsczlbYybDU9
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-binding.
+On RZ/T2H, MRCTLI is located in the second register bank, like some of
+the MSTPCR registers. The reset code always accesses the reset
+registers through the first bank, so asserting, deasserting or reading
+the status of resets controlled by MRCTLI touches the wrong address.
 
-Unlike the RZ/T2H and RZ/N2H, which take a single external clock input
-(extal), the RZ/T2N has three clock inputs: extal, sciextclk and tck.
-Add a dedicated compatible and constrain clocks/clock-names to these
-three inputs for the RZ/T2N, and limit the RZ/T2H and RZ/N2H to a single
-clock. The remaining SoCs keep their existing constraints.
+Add a helper that selects the register bank from the block encoding
+used by RZT2H_MSTPCR(), and use it for both the module stop and the
+reset registers. Encode the register block in the mrcr_for_rzt2h[]
+entries, and add a dedicated status callback for the MRCR reset ops.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Fixes: 3b37979dcbef ("clk: renesas: cpg-mssr: Add module reset support for RZ/T2H")
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
 v2
-- Updated commit description
-- Added missing tck
-- Fixed the header with *_CPG_MSSR_H__
-- Replaced the macro R9A07G076_CLK_CR52_CPU{0,1}->R9A07G076_CLK_CR52C{0,1}
-- Collected tag
+- New patch
 ---
- .../bindings/clock/renesas,cpg-mssr.yaml           | 36 ++++++++++++++++++++--
- .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24 +++++++++++++++
- 2 files changed, 57 insertions(+), 3 deletions(-)
+ drivers/clk/renesas/renesas-cpg-mssr.c | 55 +++++++++++++++++++++-------------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-index 655154534c0f..7693bceadf3d 100644
---- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-+++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-@@ -52,6 +52,7 @@ properties:
-       - renesas,r8a779f0-cpg-mssr # R-Car S4-8
-       - renesas,r8a779g0-cpg-mssr # R-Car V4H
-       - renesas,r8a779h0-cpg-mssr # R-Car V4M
-+      - renesas,r9a07g076-cpg-mssr # RZ/T2N
-       - renesas,r9a09g077-cpg-mssr # RZ/T2H
-       - renesas,r9a09g087-cpg-mssr # RZ/N2H
+diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
+index 847e2b586f57..0946bdac6299 100644
+--- a/drivers/clk/renesas/renesas-cpg-mssr.c
++++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+@@ -139,19 +139,19 @@ static const u16 srcr_for_gen4[] = {
+ };
  
-@@ -65,16 +66,18 @@ properties:
+ static const u16 mrcr_for_rzt2h[] = {
+-	0x240,	/* MRCTLA */
+-	0x244,	/* Reserved */
+-	0x248,	/* Reserved */
+-	0x24C,	/* Reserved */
+-	0x250,	/* MRCTLE */
+-	0x254,	/* Reserved */
+-	0x258,	/* Reserved */
+-	0x25C,	/* Reserved */
+-	0x260,	/* MRCTLI */
+-	0x264,	/* Reserved */
+-	0x268,	/* Reserved */
+-	0x26C,	/* Reserved */
+-	0x270,	/* MRCTLM */
++	RZT2H_MSTPCR(0, 0x240),	/* MRCTLA */
++	0,
++	0,
++	0,
++	RZT2H_MSTPCR(0, 0x250),	/* MRCTLE */
++	0,
++	0,
++	0,
++	RZT2H_MSTPCR(1, 0x260),	/* MRCTLI */
++	0,
++	0,
++	0,
++	RZT2H_MSTPCR(0, 0x270),	/* MRCTLM */
+ };
  
-   clocks:
-     minItems: 1
--    maxItems: 2
-+    maxItems: 3
+ /*
+@@ -236,20 +236,22 @@ struct mstp_clock {
  
-   clock-names:
-     minItems: 1
--    maxItems: 2
-+    maxItems: 3
-     items:
-       enum:
-         - extal     # All
-         - extalr    # Most R-Car Gen3 and RZ/G2
-         - usb_extal # Most R-Car Gen2 and RZ/G1
-+        - sciextclk # RZ/T2N
-+        - tck       # RZ/T2N
+ #define to_mstp_clock(_hw) container_of(_hw, struct mstp_clock, hw)
  
-   '#clock-cells':
-     description: |
-@@ -108,6 +111,22 @@ required:
-   - '#power-domain-cells'
+-static u32 cpg_rzt2h_mstp_read(struct cpg_mssr_priv *priv, u16 offset)
++static void __iomem *cpg_rzt2h_reg_addr(struct cpg_mssr_priv *priv, u16 offset)
+ {
+ 	void __iomem *base =
+ 		RZT2H_MSTPCR_BLOCK(offset) ? priv->pub.base1 : priv->pub.base0;
  
- allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: renesas,r9a07g076-cpg-mssr
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+        clocks:
-+          minItems: 3
-+        clock-names:
-+          items:
-+            - const: extal
-+            - const: sciextclk
-+            - const: tck
-   - if:
-       properties:
-         compatible:
-@@ -119,10 +138,21 @@ allOf:
-       properties:
-         reg:
-           minItems: 2
-+        clocks:
-+          maxItems: 1
-         clock-names:
-           items:
-             - const: extal
--    else:
-+  - if:
-+      properties:
-+        compatible:
-+          not:
-+            contains:
-+              enum:
-+                - renesas,r9a07g076-cpg-mssr
-+                - renesas,r9a09g077-cpg-mssr
-+                - renesas,r9a09g087-cpg-mssr
-+    then:
-       properties:
-         reg:
-           maxItems: 1
-diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-new file mode 100644
-index 000000000000..047a40641a76
---- /dev/null
-+++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
-+ */
+-	return readl(base + RZT2H_MSTPCR_OFFSET(offset));
++	return base + RZT2H_MSTPCR_OFFSET(offset);
+ }
+ 
+-static void cpg_rzt2h_mstp_write(struct cpg_mssr_priv *priv, u16 offset, u32 value)
++static u32 cpg_rzt2h_mstp_read(struct cpg_mssr_priv *priv, u16 offset)
+ {
+-	void __iomem *base =
+-		RZT2H_MSTPCR_BLOCK(offset) ? priv->pub.base1 : priv->pub.base0;
++	return readl(cpg_rzt2h_reg_addr(priv, offset));
++}
+ 
+-	writel(value, base + RZT2H_MSTPCR_OFFSET(offset));
++static void cpg_rzt2h_mstp_write(struct cpg_mssr_priv *priv, u16 offset, u32 value)
++{
++	writel(value, cpg_rzt2h_reg_addr(priv, offset));
+ }
+ 
+ static void cpg_rzt2h_mstp_delay(u32 idx, bool bit_valid)
+@@ -779,6 +781,17 @@ static int cpg_mssr_status(struct reset_controller_dev *rcdev,
+ 	return !!(readl(priv->pub.base0 + priv->reset_regs[reg]) & bitmask);
+ }
+ 
++static int cpg_mrcr_status(struct reset_controller_dev *rcdev,
++			   unsigned long id)
++{
++	struct cpg_mssr_priv *priv = rcdev_to_priv(rcdev);
++	unsigned int reg = id / 32;
++	unsigned int bit = id % 32;
++	u32 bitmask = BIT(bit);
 +
-+#ifndef __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_MSSR_H__
-+#define __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_MSSR_H__
++	return !!(readl(cpg_rzt2h_reg_addr(priv, priv->reset_regs[reg])) & bitmask);
++}
 +
-+#include <dt-bindings/clock/renesas-cpg-mssr.h>
-+
-+/* R9A07G076 CPG Core Clocks */
-+#define R9A07G076_CLK_CA55C0		0
-+#define R9A07G076_CLK_CA55C1		1
-+#define R9A07G076_CLK_CA55S		2
-+#define R9A07G076_CLK_CR52C0		3
-+#define R9A07G076_CLK_CR52C1		4
-+#define R9A07G076_CLK_CKIO		5
-+#define R9A07G076_CLK_PCLKAH		6
-+#define R9A07G076_CLK_PCLKAM		7
-+#define R9A07G076_CLK_PCLKAL		8
-+#define R9A07G076_CLK_PCLKH		9
-+#define R9A07G076_CLK_PCLKM		10
-+
-+#endif /* __DT_BINDINGS_CLOCK_RENESAS_R9A07G076_CPG_MSSR_H__ */
+ static int cpg_mrcr_set_reset_state(struct reset_controller_dev *rcdev,
+ 				    unsigned long id, bool set)
+ {
+@@ -795,7 +808,7 @@ static int cpg_mrcr_set_reset_state(struct reset_controller_dev *rcdev,
+ 
+ 	spin_lock_irqsave(&priv->pub.rmw_lock, flags);
+ 
+-	reg_addr = priv->pub.base0 + priv->reset_regs[reg];
++	reg_addr = cpg_rzt2h_reg_addr(priv, priv->reset_regs[reg]);
+ 	/* Read current value and modify */
+ 	val = readl(reg_addr);
+ 	if (set)
+@@ -856,7 +869,7 @@ static const struct reset_control_ops cpg_mrcr_reset_ops = {
+ 	.reset = cpg_mrcr_reset,
+ 	.assert = cpg_mrcr_assert,
+ 	.deassert = cpg_mrcr_deassert,
+-	.status = cpg_mssr_status,
++	.status = cpg_mrcr_status,
+ };
+ 
+ static int cpg_mssr_reset_xlate(struct reset_controller_dev *rcdev,
 
 -- 
 2.43.0
