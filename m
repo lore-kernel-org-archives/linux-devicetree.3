@@ -1,52 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617671;
-	b=BSFGZFZwYTt4BVBBdVee7iA/Ri9mLHzEvV7d90LCJdEw5WkUT1DimdhpbaW3as2mCCIz
-	 5f+G6z1g0DB+VCeel6xT35beNF8UsaW0s0zt1YodZBuCbtzlyylKe4s4iJ+nzywYeUZFR
-	 CuqDEXD7krJ85PEbaStpYc7h6+aiboxDlbDhsri5OCzAVWVtDvXFZM0mNaKnnlqAIIEyq
-	 Pk9b7f0NDYNfC8PRJlOYqpxL8GogP1nicLTbmGkuNFI3KIfkF+R90vSmcBRcVr4G5EyhL
-	 1eiRVBar+sW87jEi6ln3RBzrbP7A2zH3Yx7SEGik011BVZwExdgNb+gPVFJV3DDpj2g==
+	t=1797617685;
+	b=OLFJjDCQs7cmUqjeINEDYMO6Te2BMbWEzxME41HIGsjUM4tdma2DnqXirscCvDmaelKC
+	 2ZI+cr4AStfR4gDO6UZ7vEGOP9BRfEn9vZRogwQMAxJUG2sRtjmwbteJN2o3+8AoddX7o
+	 4cnM7eiczL4l2+HaH35UW2eE2vZJjMrZU52dKIeWZ4LeAbfunfwi7norGn2wq0l5rNweQ
+	 8OJDhak9WMxfyoyEh/DAESl6U+F8QvJAz+zfEqlqlY8Vi2CdHFFqddqbw6Lex2E34iucu
+	 kIQ96NK8kF+akJMzNRUcSXDHZPVMIftC88opBcEGA3vIbrzmgbv5FKszVhXw6RVncMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617671;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=2sPfX3tAmvOArdmHM8qWeGCVXbAWM/XF+6zHecRYs9M=;
-	b=JBBs8CWG34bkwaRBzIfIm43o+NHQR+za4WpdMx29e7rhT1ZJEe7vXtuUTjOF+6u9nuVY
-	 ANHhbIeNdrn5tFJrkHMMPmouI+jhnjTwYjFZZKgg4VMF/A2DEDRlbYLfQ+xH/By2oAdm8
-	 P2r7odtyO74lhheNBNRGM5ooYS5jh1b7Po3AwVNzlljI8eVGh3T46uL6XLeLMPvdzAg2N
-	 QA39TLkUFK2WMEm71pFe4dwNg2Noyl9gGw1iXUxE38n9vMmCCO5EWIVYXaQh+d2+29EAM
-	 3hcTT0yaqcovqzFnNRlQoAzj/BGSkwVYyd/WGl9Q26qIo/EJQVgcFum8T5la/uBPmSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617685;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XFHFj5w7gtO7WyaDKRrM3DC/zBRmLpos8y3OUEAtDt4=;
+	b=dybfzo84D+L/Ku5bc0FasWcgDLRuRoiJcsuXzlWM3ouJE2xw9diaHdw/5shZ2T6gY9z2
+	 M5kYE3LRHnNigCqb1jWwgGivmRsWq5PNrU0xoqXKNQJdNBHkvjSf6Zva1LxUDwYJT8Mo5
+	 PHbqr+Qdw6LXO42brku4rNBP3UVZajDV8Or/r7mr696o5OIO2lB5KKwJkdl2FVo9z45Q4
+	 QJ20wyA1K9LIwJUHGvpohB4lUwiTCYmZQKt7+RJpHIETXRirbKMnTM7deidzgNJzbjvGo
+	 EtyyoUr+TOi13Wm+qm0esoQchY6ZLEaM8EuTFlt1gb5jsCoeKBTlytKVH9kQhnNZR7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=awENZ9b5;
-	arc=none smtp.remote-ip=91.218.175.224
-Received: from mta0.migadu.com (out-224.mta0.migadu.com [91.218.175.224])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIJOWnxP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0297B606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:14:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0297B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741AC606A32F;
+	Fri, 18 Dec 2026 18:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=awENZ9b5
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vOPuLohR0mIj8B8D7clFFbxL23Jmre+5iiVzU367ZsY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797617669; v=1; x=1798222469;
- b=awENZ9b5BX+Nzh4fqk8z1Uwqur36Hp+Zgckq5JRnEOpZtxdI1EHjMLrcI2Gu0vlA4dARGITh
- CDF9VFWvB/i1tj0/WfTJHL95vy0u0mHBGyYW/85rQhF9mrNbN0rsKrAxv9qL7gMPJAmhlCWQ9yv
- 8RtZed/wL8QI69e2XbGRwxOc=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id af068ef499e9212a;
-	Fri, 18 Dec 2026 18:14:29 +0000
-X-Mizu-Trace-ID: af068ef499e9212a
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIJOWnxP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956AA1F000D9;
+	Fri, 18 Dec 2026 18:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617685;
+	bh=XFHFj5w7gtO7WyaDKRrM3DC/zBRmLpos8y3OUEAtDt4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=cIJOWnxPGQEYNbLGUtygpXBuLvN1mHX3HtXL35zQn0Ra35WtILs1TEWNh1Oc8rNcV
+	 sHloQf7UcVRMDpd16bH1jCaEl26by4UQaCFvsBR5FqAdnuXA3fMtC4CTYpyMuokf4d
+	 3VQgMfViC5VPE1OrzA1VaNL0g5FqIY5aLGYC/CBj3LhW4r1g/29p6OPE8t4sys8D20
+	 UoPwnSgx/3CoGTU1T0MsD6fOXiv1L3WXr5+5UD/B60gRv2bfdfj1a91awSda9rFV5s
+	 BHDJfXyFn5E0kKhuXkgDdT1pk65P39fBU/YNvAZIRjaC/XaqNQu2Foq+QwaA3sNQbA
+	 U9C34r8cx5UTg==
+Date: Fri, 18 Dec 2026 18:14:33 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>, George Mois
+ <george.mois@analog.com>, linux-iio@vger.kernel.org, linux@analog.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
+Message-ID: <20261218181433.2bfbbe6f@jic23-hlaptop>
+In-Reply-To: <20261216145551.c850f5dea4cb83e6@analog.com>
+References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
+	<20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
+	<20261214183126.d5b222dc3a747a44@analog.com>
+	<rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
+	<20261215113012.50ff92155b256a65@analog.com>
+	<20261216004707.59454aeb@jic23-hlaptop>
+	<kgsr2qog5si72rlh3mbrv2jogfdtoabnoqabxoop42idqwxr4x@fceyrqr25xe2>
+	<j2bo5hshije7vm3pom5xnipo3u2u63cswfqk3mqs4dhjdiboxm@jx42aya3puir>
+	<20261216134814.48df5f564e1c8178@analog.com>
+	<xp4oxvrr4cqw3oclphzvjlhnttk6nrrehx6wbylxkenoxr6mkv@fl4fnsk2hggs>
+	<20261216145551.c850f5dea4cb83e6@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,96 +75,238 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 02:13:48 +0800
-Message-Id: <DNO29M6EGXJD.2MGAUWBNB9459@linux.dev>
-Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 4/4] riscv: dts: canaan: Enable gpio for CanMV-K230
- board
-From: "Ze Huang" <huang.ze@linux.dev>
-To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-4-e12d4ad43fe9@linux.dev>
- <sashiko-outbox-273573@kernel.org>
-In-Reply-To: <sashiko-outbox-273573@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu Dec 17, 2026 at 1:11 AM CST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] riscv: dts: canaan: GPIO debounce reset RST_GPIO_DB omitted
->   and unmanaged
-> - [Medium] riscv: dts: canaan: uart0 omits uart0_pins, allowing gpio1
->   console remux
-> --
->
-> commit 064dee991a5ca1c31ab52b437d955cf9bea7a011
-> Author: Ze Huang <huang.ze@linux.dev>
->
-> riscv: dts: canaan: Enable gpio for CanMV-K230 board
->
-> This commit enables the gpio0 and gpio1 controllers in the CanMV-K230
-> board device tree.
->
->> diff --git a/arch/riscv/boot/dts/canaan/k230-canmv.dts b/arch/riscv/boot=
-/dts/canaan/k230-canmv.dts
->> index 2ba555f6de131..8b9c30ca2846b 100644
->> --- a/arch/riscv/boot/dts/canaan/k230-canmv.dts
->> +++ b/arch/riscv/boot/dts/canaan/k230-canmv.dts
->> @@ -29,6 +29,14 @@ timerx_pulse_in: clock-50000000 {
->>  	};
->>  };
->> =20
->> +&gpio0 {
->> +	status =3D "okay";
->> +};
->> +
->> +&gpio1 {
->> +	status =3D "okay";
->> +};
->
-> [Severity: Medium]
-> Can hardware input debounce on gpio0 and gpio1 fail silently because
-> RST_GPIO_DB is never deasserted?
->
-> drivers/reset/reset-k230.c defines a separate active-low debounce reset
-> (RST_GPIO_DB) alongside RST_GPIO_APB, and k230.dtsi supplies the "db"
-> clock so gpio-dwapb exposes debounce via dwapb_gpio_set_debounce().
->
-> However, k230.dtsi only specifies RST_GPIO_APB and dwapb_get_reset() only
-> acquires a single unnamed shared reset.  If cold reset or firmware leaves
-> RST_GPIO_DB asserted, hardware debounce will not work.
+On Wed, 16 Dec 2026 14:55:51 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-I replied question on patch 3
+> On Wed, 16 Dec 2026 14:11:05 +0000, Rodrigo Alencar wrote:
+> > On 16/12/26 13:48, Nuno S=C3=A1 wrote: =20
+> > > On Wed, 16 Dec 2026 12:59:12 +0000, Rodrigo Alencar wrote: =20
+> > > > On 16/12/26 09:51, Rodrigo Alencar wrote: =20
+> > > > > On 16/12/26 00:47, Jonathan Cameron wrote: =20
+> > > > > >  =20
+> > > > > > > > > > +static const struct iio_chan_spec_ext_info admv1355_lo=
+_iq_ext_info[] =3D {
+> > > > > > > > > > +	{
+> > > > > > > > > > +		.name =3D "calibphase",   =20
+> > > > > > > > >=20
+> > > > > > > > > We already have calibbias and caliboffset so maybe this c=
+an be supported
+> > > > > > > > > though the "usual" mechanics? I can see Jonathan wanting =
+at least a
+> > > > > > > > > second user of it though...   =20
+> > > > > > > >
+> > > > > > > > admv1013 also has a calibphase attr, but in a differential =
+channel.
+> > > > > > > > Then, maybe I could have it documented under:
+> > > > > > > >
+> > > > > > > > 	Documentation/ABI/testing/sysfs-bus-iio-frequency   =20
+> > > > > > >=20
+> > > > > > > Also meant that maybe it's time to move it to a normal channe=
+l attr
+> > > > > > > mask. Up to Jonathan though. =20
+> > > > > >=20
+> > > > > > This one is 'natural' enough that I think that is a good idea.
+> > > > > > However I think we just ran out of space.
+> > > > > > So we'd need to add a new set of info_mask_* and the available
+> > > > > > counter parts.
+> > > > > >=20
+> > > > > > I don't have a particularly clean solution for that.
+> > > > > >=20
+> > > > > > Can either go u64 for each of them and have to bounce
+> > > > > > them through bitmap_from_u64() to use the iterators or
+> > > > > > add more unsigned longs.  I guess the first 32 lasted us
+> > > > > > quite a while so another 32 bits should take us through
+> > > > > > a few years.  After that we'll have to just add additional
+> > > > > > elements and have some.  So my preference is use u64 and
+> > > > > > have slightly more complex core code and set with BIT_ULL()
+> > > > > > for the upper bits.
+> > > > > >=20
+> > > > > > Means each iio_chan_spec on 32 bit goes up by 32bytes, but
+> > > > > > no impact on 64 bit systems.
+> > > > > >=20
+> > > > > > Whilst I have been assuming we'd need to do that sooner or later
+> > > > > > it feels a bit mean to make it Rodrigo's problem. =20
+> > > > >=20
+> > > > > I would not bother. However, read_raw() and write_raw() callbacks=
+ use:
+> > > > >=20
+> > > > > 	long mask
+> > > > >=20
+> > > > > as parameter. That would be a massive refactoring, unless new cal=
+lbacks
+> > > > > are introduced and the old ones deprecated. Maybe that would requ=
+ire a
+> > > > > separate patch series. And I suppose it would need to be done car=
+efully,
+> > > > > for instance, instead of using val and val2, I would have an "uni=
+on iio_val"
+> > > > > to cover multiple formats in a single type, rather than having th=
+is integer
+> > > > > breakdown.
+> > > > >=20
+> > > > > With all the above, that might be too much for now. =20
+> > > >
+> > > > You can ignore my overthinking. =20
+> > >=20
+> > > Which led to my own overthinking in the previous reply :). long info =
+is
+> > > not really an issue =20
+> >
+> > That=E2=80=99s true; I led you into an error, just as I myself was led =
+into error
+> > by the parameter name. =20
+>=20
+> Yeah, I know :)
 
->
->> +
->>  &uart0 {
->>  	status =3D "okay";
->>  };
->
-> [Severity: Medium]
-> Does enabling gpio1 allow requesting gpio1 offsets 6 or 7 to remux IO38
-> or IO39 away from the active UART0 console?
->
-> uart0_pins (IO38 and IO39) is defined under &pinctrl in k230-canmv.dts,
-> but &uart0 omits pinctrl-names and pinctrl-0.  With gpio1 enabled,
-> gpio-ranges in k230.dtsi maps IO38 and IO39 to gpio1 lines 6 and 7.
->
-> Because uart0 never claimed those pins, pin_request() sees mux_usecount
-> as 0 and does not enforce k230_pmxops.strict.  Requesting either line
-> runs k230_gpio_request_enable() and switches the pin to GPIO mode,
-> breaking the serial console.
->
-> Adding pinctrl-names =3D "default" and pinctrl-0 =3D <&uart0_pins> to &ua=
-rt0
-> would let strict pinmux reject conflicting GPIO requests.
+Maybe given it lead you both astray and I wince everytime I see that in a d=
+river
+it is time to rename it to element or something like that?  We can do it for
+the callback definitions with a comment to explain to anyone confused that =
+it
+was named mask previously then start by having new drivers use the new name.
+Doing that would be less painful than flipping to an enum (we can wait for =
+c23
+to become standard in kernel to do that as it brings enum x : long)
 
-I'll add uart0_pins as UART0's default pinctrl state so that UART0
-claims those pins.
 
-Thanks,
-Ze
+It's in there with all the things called masks that are really bitmaps as
+they aren't being used to mask anything.
+Naming is hard, but sometimes I made some really silly decisions!
+
+
+>=20
+> > =20
+> > >  =20
+> > > >
+> > > > I could not help but give it a thought. I suppose that the followin=
+g scales
+> > > > better:
+> > > >
+> > > > /*
+> > > >  * struct that covers both standard and extended attrs
+> > > >  * (we dont need read/write func pointers for each attr)
+> > > >  */
+> > > > struct iio_chan_attr_info {
+> > > > 	const char *name; // NULL for standard IIO_CHAN_INFO_* attr, not N=
+ULL for ext_info=20
+> > > > 	unsigned int id; // IIO_CHAN_INFO_* could go beyond 64, or ext_inf=
+o private value =20
+> > >=20
+> > > If I'm not missing nothing the above could be a bit tricky. We would
+> > > need to make sure ext_info private value to not clash with typical IN=
+FO
+> > > stuff. Or do you mean having combined_attr_info making the distinctio=
+n?
+> > > If so, not sure it's much better than the dedicated callbacks for
+> > > ext_info attrs. =20
+> >
+> > In fact, 'name' would indicate if it is an extend attr or not.
+> > That might not look nice indeed.
+> > =20
+> > > > 	unsigned int format; // write format, e.g. IIO_VAL_INT, IIO_VAL_IN=
+T_PLUS_MICRO, IIO_VAL_DECIMAL64_PICO, ...
+> > > > 	enum iio_shared_by shared;
+> > > > 	enum iio_available_type; // IIO_AVAIL_* (include IIO_AVAIL_NONE =
+=3D 0 to skip available attr)
+> > > > };
+> > > >
+> > > > struct iio_chan_spec {
+> > > > 	/* ... */
+> > > > 	union {
+> > > > 	        const struct iio_chan_attr_info *attr_info; // new pointer=
+    =20
+> > > > 	        const struct iio_chan_spec_ext_info *ext_info;
+> > > > 	}
+> > > > 	/* ... */
+> > > > 	unsigned int combined_attr_info:1; // choose between attr_info or =
+ext_info
+> > > > };
+> > > >
+> > > > union iio_val {
+> > > > 	s64 integer64;
+> > > > 	s64 decimal64;
+> > > > 	struct {
+> > > > 		s32 integer;
+> > > > 		s32 fract;
+> > > > 	};
+> > > > 	struct {
+> > > > 		s32 numerator;
+> > > > 		s32 denominator;
+> > > > 	} fractional;
+> > > > 	struct {
+> > > > 		s32 numerator;
+> > > > 		s32 exponent;
+> > > > 	} fractional_log2;
+> > > > 	char character;
+> > > > }; =20
+> > >=20
+> > > I do like the above union. But this is kind of a big refactor that is
+> > > not strictly needed for having >=3D 32 masks so not sure if it should
+> > > depend on it. =20
+> >
+> > You're right, I only went into it because I told myself new read/write
+> > callbacks were needed. =3D( =20
+>=20
+> FWIW I'm not that convinced on the struct iio_chan_attr_info stuff but the
+> above representation of an iio val seems interesting to me. Naturally
+> that sill means a conversion of the existing callbacks which can
+> definitely be done progressively. But it does require someone with the
+> will (and time) to do it :)
+
+The problem wouldn't be doing it (llm and a few dolars) but the review
+that there wasn't something subtle going on + the folk who would moan
+at conferences for the pain it is causing them for backports!
+
++ the pain it would cause those with out of tree drivers.
+
+So I think we should perhaps go there, but not necessarily now.
++ separate from today's problem!
+
+Jonathan
+
+
+
+>=20
+> - Nuno S=C3=A1
+>=20
+> >
+> > That makes Jonathan's proposal the easiest option forward to support =20
+> > >=3D 32 masks. =20
+> > =20
+> > > - Nuno S=C3=A1
+> > >  =20
+> > > >
+> > > > struct iio_info {
+> > > > 	/* ... */
+> > > > 	int (*read_chan_attr)(struct iio_dev *indio_dev,
+> > > > 			      struct iio_chan_spec const *chan,
+> > > > 			      struct iio_chan_attr_info const *info,
+> > > > 			      union iio_val *val);
+> > > >         int (*read_chan_attr_avail)(struct iio_dev *indio_dev,
+> > > > 				    struct iio_chan_spec const *chan,
+> > > > 				    struct iio_chan_attr_info const *info,
+> > > > 				    const union iio_val **vals,
+> > > > 				    size_t *length);
+> > > > 	int (*write_chan_attr)(struct iio_dev *indio_dev,
+> > > > 			       struct iio_chan_spec const *chan,
+> > > > 			       struct iio_chan_attr_info const *info,
+> > > > 			       union iio_val const *val);
+> > > > 	/* ... */
+> > > > };
+> > > >
+> > > > There are trade-offs involved, but all of that should cover every a=
+ttribute
+> > > > we may have at the moment, plus, it works as an extension without d=
+river
+> > > > refactoring. =20
+> >
+> > --=20
+> > Kind regards,
+> >
+> > Rodrigo Alencar =20
+>=20
+
