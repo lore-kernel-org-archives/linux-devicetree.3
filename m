@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601215;
-	b=mlLu8bs3bnKqVb6SNTnto6HcRWA+yvp0dvO0pHqBWnKwWcNPg8UCmbtuy4BfaJZLSu37
-	 OXf9S8l7BqwgV6bZsb7iECKweTPwje+lijQejXQT/1PNQ69WvbrOgVmH8Lyh/wMOKDDix
-	 k+V8JcYu4mNL7HBtYF22PJ8eUJN/tlqkK4j5JbgemWHshwJ1QaWP8rKhdZdjZ/X2Inxj8
-	 sWXMcvJMhO4P0X68KB/Z94mgXHlMd/R3rlZAHSz0FT6897xZnjvVWwEV74dmKsccBjbzR
-	 bqlNPkRAZADNQF7atBt0wGwte9V0xueY++2t11CYY5iGc4W0MBnfoPQ9hPHWXP+7lXA==
+	t=1797601216;
+	b=F5ofgZ6/l+6etG64eyIqz33yJil67rUdl4OpD28d5QBb+mxmXxr/ul+fs1cs8HrTNKMC
+	 pcEBQQNsKJrZT8I5faJ/mDLcrFB6gRRxzX7+1P3NCh5UBqZ+tk964rr8Xx0YNpgeJo5cc
+	 BVgAZltOiGRX1Xa2I3yHCrAab1KOn4o7ORd2R+NVcIRAjki+ln5Fxs9fvWaldxYLXVr8e
+	 BdM2NSBS/eYKnBPaqQlp2/Cxx26AOTaifTUbK6NrhQx2EO6t5nr5nDd95jKAeKbim+kSz
+	 24S8qHo2jwqcmAr4KAmOwAxzvfx839ouAGyJfe1uciR8nI8j9oCsQPIwlKMwz3DRSgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=smHVh7/md0rJAttbgPwzrdttOBwY9x7keP9JFvpIPsE=;
-	b=H+x+GW7qxG0l/0ZoPqCnsQK7WyliLnW6k2Hqg1kogxP7k1zqsigGj+KZ+X50yAQ/jvJx
-	 9KyFa+w/rYj+qSJf9/zIqpi2nPgsgykDqBNqkgGz+tWbo3T7g4pSBA9imia1NGwjH84sm
-	 nraWpVJRbe07WeVUwT5KD/YR8kzAc+lEoXu4/q3Ns6HJUT3ywowv+eS/djacEw8lmCXfx
-	 F0LTlY8+t8TMHM5qjPHrQaglnUNLi/b6p/zsA6oZOkLoLtl2bM9umD6jtsfNcf//zWApA
-	 vmZ904HX52pIPx+WkQN0PVyeYFhgc6+g5wHnpZdnpEJOlIoPEdHN+kh6BepOXZAA5Fg==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Vr/Uyi0bRW7/WCbnhFREU82y4aVJ9tZP10TI52ZEImg=;
+	b=HJ26jHV9+XV3yR2nqlmeSOdzdth60t65xsXOslxXMEHKIupoCLUKAMv5XO/9GfnoXjGS
+	 mkZyfiVONH0GhyETD0zFe0bmwMgdoocN5wd0D/BdRRpfwclkBdowSrlMlv8z75nlHNLWT
+	 sDYR4MBBqsvpOcdGpayEQ+I/SQhjcIlvLTyjsAZROgJ9gkLU0Kb4UFxORxSe+K9Jz4S1c
+	 ZcPVMnKkuMvDsEm4+eYb8ce5Dbmn12pb8+0Mx/+6o5kUAW/E7VPRFMWVL7a8aNB505QTT
+	 iuU9YF+T8iVye7Vy3wLJdusYyHlbtzb/eDBodg46b33W1Y1bYSTn2iS/uAwpKNZQ3Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKeLsNxK;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdXycqPp;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465D2606A681
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 465D2606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E37A606A333
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E37A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PKeLsNxK
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566cf8359cso313151366b.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:40:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IdXycqPp
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5678b92ac1so288044766b.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:40:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601213; x=1798206013; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=smHVh7/md0rJAttbgPwzrdttOBwY9x7keP9JFvpIPsE=;
-        b=PKeLsNxK609lOkc+K1rRqHtwxbgTuVhxLAPPPj8FgPCp/Xo4Y+mMNSGIZFb9P3xw9s
-         8HX3MUHFcKkQlXDiZXWz0XukkX5tyZA9bkzqn/6IUUHuQl9q/do3OkofkNu6lrxsc+3i
-         JU1YbvrQZGkg4/v6xCMHWRwGfthjjjuHux8G6mGshy8hGyi0lyApeFkIZa1qzw7ZfSWc
-         rsrVHMk9/+/Pm9ynJhmTVOnK49DBR5uu/nu2nBotlf4EcTUQx0VGQt9GGtGxg9Hh2Zzp
-         YaoQVU3Qi4vCw584OlbEW9qBvSBwtXdYTB1tYRCu8/MZ0wRX+veHdBeljwtK0z6CeQZ/
-         A76g==
+        d=gmail.com; s=20260707; t=1797601215; x=1798206015; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vr/Uyi0bRW7/WCbnhFREU82y4aVJ9tZP10TI52ZEImg=;
+        b=IdXycqPpKuYKEK2l0Jiqgqc56mkc5O/H14mnqY0Ayf6S2h4nBAA+pe+9MZhiBzl/8G
+         639lSKeGiJ6miENBi6grKwgnvprjFsntVXaz/iVJSJAnRM4RbMaa38bRLSqQ3t7mkCIV
+         1Dyq6OM50vUvjZ++WBq485EGZ/zmUTVK+5V/RYajalqlemEvveRyscomT00UL//VwK9k
+         YUBf3Xbta1HQ2gIMa1/JQcueFMFP9zLaIPELaYWqisin9W9bbHyZT6c0yc5FHTtNod6A
+         ImhL5ReD0LdV28wTl5WyduyGgO7q7vM0VjSsut8rz+/Ou4kdmUjNeObcHiBJb60UOH/M
+         mWyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601213; x=1798206013;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=smHVh7/md0rJAttbgPwzrdttOBwY9x7keP9JFvpIPsE=;
-        b=s2prtluF9gjVX/1htKAJJI47PO827esbvXM/FLiQvB0Gu5i/BTdpXJXlcguldcxal2
-         HnvbMqchgawXY9M7Nih7MPGZKWTpmlUVRXj/hxxm7ryu0AkgIDaOHjuWPoVPR3o8vY6j
-         3KzOUM1zR8D5aUMN8vj70stwp6qt/KdTyJLfVOKZuK6gTuBuq3QakcsHPUCm/u9e758l
-         uW1fWkiC6VAVlW18kmecCkpS+zOCWdwVBL436YnmPH4Z5z18/johHK6HR3OTXTba6+UR
-         4BslV8Xvrsofqon9UtGYo3fmRVMA+kotJdnLE8IPhQ6LEklBwFm7J/tqyLIcCtgFtpdj
-         /Jiw==
-X-Forwarded-Encrypted: i=1; AL+hErHz+etVVKgVdQ/5OsdOuMs6y+zFRv1bM5Fd7OInf8D9/cl+pZWbrLWo/0iE3vslSNhtFzl1OdkT+N9s@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmG6+Q3X0yz/iyxSvsITMHPB0gRMRgDosl+tl8iTt0ytmnxY03
-	pRLHnYXhsTsaZ8b0HNyNHS/3zxA3hAfM4Tg5AtEHomw03NXVAZyUzw5Z
-X-Gm-Gg: AZFdTZdWG3fXXwp6ORZQyHrxRf+De+0+dZo0c8xVVb6U/qFJ7yx+Iz5LcP+DLYCRjhw
-	8RSr82p5g3qcND6+KEiPAwOhDWIGXJWuEzr3HAdlf/uTuHWjQUiKRdtbGFfX0goTb0QB8vDDVU7
-	AkBFSIPcXKUuoy/HtBkAO+nrKjOPJShCkxuixgI3R4S/BMUCZmho9J8IwUFgNmn4p62daI9Utea
-	PnBF1x3s9oAeVBl6j7WL1TAmtJAqcbL2tYc2lzhHdOTgmrWREpMzLNe2ItKuCDMZcZFyzTlCUCL
-	JptZbRrEr6IIT3GbW/njhviwvPr1ezZB/q65oUvG3/5j1ZxkD7COe2/+XgDXVb8rSA2pcHeylOT
-	3+pv44oy8VTC5KOzeXz12y1HW/5pRXTUYukazZmXpEXtm67c8ne4A6scYUIZUJzsz8XBYY4+MgF
-	VSVI9tMDMAqwSowwqHVF359wy2w77ncXk5nCCYd+qUeVGQOYazSQKrb0nMjONskZKAY4WRFz1RI
-	BC4ZPdhC6mfXYSF+1nM/MuFKqkgmFxGIR23W5NSfuYcld8fA7onXmeoodv7XmUR0y3l4RtbmHa/
-	oIvKtUJCFrrsR4AqxSxvU5xK+du51F2InuNUVahk0LUHTqbsUzXNcoAMHc6pnxci
-X-Received: by 2002:a17:907:d9f:b0:c55:47e4:6869 with SMTP id a640c23a62f3a-c56bfbc519bmr176968566b.16.1797601212621;
-        Fri, 18 Dec 2026 05:40:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797601215; x=1798206015;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vr/Uyi0bRW7/WCbnhFREU82y4aVJ9tZP10TI52ZEImg=;
+        b=faAZSdit8rUIA3vKi6nj4BDcaH8s41C6TyxXj3PX2KTbxWEHJ0c8Bvd2I0B3WmhY8g
+         LUaBIQfWeO7eZUotRT52IvSqntcSjBINd67f7Ml5O2647g+xYWCtlSjoocaSARhvwWEj
+         gmoVr5g6WNGKVsErj5QPjpiOG9IzNlFIZ1WfVLN2Odbp4j6z7kjHpIyvi0rJWl8TH2i+
+         DmUOip/vHivUjlPRaBQRxlS3CrrCkO7TQ+O8mEW+45mZJp9S4kgigP0qvSyLXut5v+Ly
+         bl/IQXJmiieBYF80mYYvJCzZy14pea2xS0jyFxe8sGAJ4BFDHNK7UIdyCklY8QrQ76Yo
+         piWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRzAAjAzXAmGAU8QtrzqhW58kSASV1aRdj7p14DjTXmy2I/OHZWwpStUQYnxVV7aMIUElCnUURcxQZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uHibGPCWj+9UU5fGD3ZryhlXIlOVGZAu/UhfkoxcCVZKU2X6weo
+	jiCkRrq2MvDdFipHL/Xx4rEFUyyJxexrPZsvuNXtV2YmjhDxQJMVsYeTvVzoRQ==
+X-Gm-Gg: AZFdTZeRRpASB92aPC0vnfeSFkWlQDWvA5kfvtrxgjoIKh1+uOFeibltsCmEKrsxcuS
+	3qIAsJQ4Xl97vKt29bZ7uTlLzKHcV6qoISiBVqMx/5NS+Vs2seG2vb3GsGWuq3sxR6J0wqTsTzT
+	z2bcSuSAgjveoldryKfVOPB9AAG7e5GtcHQ0m2xGeeItCdmAP7ujrMh2ELYASpQYikHJOJTH5jl
+	84ogdTeEF1S3npBkFfT10Gyi1BI/olflOzl77SKUu5EDW7XSlckXrwXtTgNm/dpkDfy2cHpvRvH
+	cDU5kj0uzhNpZth7lxTffn6LnyElAZB8O1KyToqQWft1JXf7rGoizacWHubtPJk88FP8K1fUky2
+	X9Nk858fC91zsHMmWEiQtvB/yCtQ6OU8QA6ZWrWM/XW/83Tb3tY00scK5OwyjvA/iByOd7gfI52
+	iva0cTAa9VLYvESPiKRBiW2+xjHOs0a0i/VIhh1A76gdbv6dyDcOkafw7RzSIoG8fTymmKsThO7
+	0bJWKV+INPzTWuAM95cy4b1AnAc0sir93BLHb9eUHuXR5g7E4SGtucQokWzRnO1wrV5yDKY1vXy
+	rf777qgcjA7SoQD0syhJCyTmxcw/pQPrfuKHULzGi9VmxZqNRT7p1LGnCzjLQeKm
+X-Received: by 2002:a17:907:968d:b0:c59:8ea9:91ec with SMTP id a640c23a62f3a-c598ea9926amr30766166b.29.1797601214631;
+        Fri, 18 Dec 2026 05:40:14 -0800 (PST)
 Received: from crispy-cucumber.local ([79.133.247.80])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm262451866b.57.2026.12.18.05.40.11
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm262451866b.57.2026.12.18.05.40.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:40:12 -0800 (PST)
+        Fri, 18 Dec 2026 05:40:14 -0800 (PST)
 From: Erikas Bitovtas <erikas99876@gmail.com>
-Subject: [PATCH v2 0/2] arm64: dts: qcom: sc7180: enable GPI DMA
-Date: Fri, 18 Dec 2026 15:40:05 +0200
-Message-Id: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
+Date: Fri, 18 Dec 2026 15:40:06 +0200
+Subject: [PATCH v2 1/2] dt-bindings: dma: qcom-gpi: add SC7180 GPI DMA
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,11 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12NzQ6CMBCEX4Xs2TW0KH8n38NwKMsKa4SSFomG8
- O4WjBfn9iUz3yzg2Ql7KKMFHM/ixQ4B9CEC6szQMkoTGHSsUxWCnjKVx9iOgk1v0GRZkSZNwYo
- Iwmh0fJPXLrxWX/bP+s40bZat0YmfrHvvj7Paej+5/pfPCmPUJmfi+lSc0+TS9kYeR7I9VOu6f
- gBklUn3vgAAAA==
-X-Change-ID: 20261111-sc7180-gpi-dma-a77963d9e1cc
+Message-Id: <20261218-sc7180-gpi-dma-v2-1-60700ae295c5@gmail.com>
+References: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
+In-Reply-To: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, cros-qcom-dts-watchers@chromium.org, 
@@ -106,54 +104,32 @@ To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Erikas Bitovtas <xerikasxx@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Vitalii Skorkin <nikroks@mainlining.org>
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
 
-Enable GPI DMA controller for SC7180 SoC. This can be used to
-make access to I2C, SPI and UART peripherals faster.
+From: Erikas Bitovtas <xerikasxx@gmail.com>
 
-Tested on Samsung Galaxy A72 on an I2C peripheral, in particular the
-Samsung S3NRN4V NFC module located in i2c0 0x27. The peripheral driver
-is not upstream yet, submission can be found here:
-https://lore.kernel.org/all/20260811220135.472380-1-jorijnvdgraaf@catcrafts.net/
+Document the device tree compatible for the SC7180 GPI DMA controller.
 
 Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
-Changes in v2:
-- Aligned interrupts by the property.
-- Left GPI DMA enabled on SC7180 by default.
-- Updated the author's email.
-- Link to v1: https://patch.msgid.link/20261112-sc7180-gpi-dma-v1-0-2a8eceb49563@gmail.com
+ Documentation/devicetree/bindings/dma/qcom,gpi.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-To: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: cros-qcom-dts-watchers@chromium.org
-To: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>
-To: Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: dmaengine@vger.kernel.org
-Cc: devicetree@vger.kernel.org
+diff --git a/Documentation/devicetree/bindings/dma/qcom,gpi.yaml b/Documentation/devicetree/bindings/dma/qcom,gpi.yaml
+index dc7bdf7c4201..01766475d1b5 100644
+--- a/Documentation/devicetree/bindings/dma/qcom,gpi.yaml
++++ b/Documentation/devicetree/bindings/dma/qcom,gpi.yaml
+@@ -36,6 +36,7 @@ properties:
+               - qcom,qdu1000-gpi-dma
+               - qcom,sa8775p-gpi-dma
+               - qcom,sar2130p-gpi-dma
++              - qcom,sc7180-gpi-dma
+               - qcom,sc7280-gpi-dma
+               - qcom,sc8280xp-gpi-dma
+               - qcom,sdx75-gpi-dma
 
----
-Erikas Bitovtas (1):
-      dt-bindings: dma: qcom-gpi: add SC7180 GPI DMA
-
-Vitalii Skorkin (1):
-      arm64: dts: qcom: sc7180: Add GPI DMA
-
- .../devicetree/bindings/dma/qcom,gpi.yaml          |  1 +
- arch/arm64/boot/dts/qcom/sc7180.dtsi               | 99 ++++++++++++++++++++++
- 2 files changed, 100 insertions(+)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261111-sc7180-gpi-dma-a77963d9e1cc
-
-Best regards,
---  
-Erikas Bitovtas <erikas99876@gmail.com>
+-- 
+2.56.1
 
