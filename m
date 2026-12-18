@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602482;
-	b=OXnNSfzOCDYOVI5PcPHXdZ3DfJKhKo8oQKyf6+Yw8SQ9IyIQGBfrEKUBhoQn0Qjf5sQn
-	 CIKjupC57L34du9HmVROH+UWdL0w38WLBQrcmDCWRqQZqiNZmgEb8b7huXzAt2U8ZbaOh
-	 +qnUwy78IWQ8U/mW71v0bqe/2YSkDcB3TW3gonIlyZHLxjUaE0NH5rGo8BsEVS0jEgzlI
-	 C3gs5YBqNwJDLu3YyQZjc8JXZylcgCC40zR7sUhhvRaQBIlXYWV6iAvKkYeMsTtE3m3oD
-	 mE/4xEFjbNE3k3BTFH8VC+GGlEz1ZxeOEW9cdlB1LlNGajLMPeqHTwnCSOpZCx7eQTw==
+	t=1797602527;
+	b=NA0o9A2W6jPsHKFlhkqNtpDgibCm8a50nvGgzi5YI9ExT17K/r0vuxYuJtzVXFGKFN02
+	 kSn/aTey0oedK4p3sIt1ccKzK+ivCukvUVO7pKDEQdcY9GSbFuXEVSje2upnSV7yzRzRF
+	 swaDhHejPf5SlHiTPfZJZtJ725OhBdV5bfil2zC7Uj5SZRflknB23q5XnL9Iy5derTxdc
+	 lIJEQJpM55ISoQmviMD1qUHBcqtxJ1AnvN3ibEp1tkZwvP9leecPxL7Y8PXDsK4mLMZHZ
+	 TQNl+ch+Mg4zu7st0R3cNH66DX2zZQMgfgxQGZK/F9uxQPsJFRzjhGomPAO2S/hTBwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602482;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=E4aIsDBAgWCQ5yxmV/6r/1Pq6TwpfTXyDtSJT9ZSERY=;
-	b=3kPNWYq6wRoEVqgwOkxp6kE8OSYQPE+ItuOvOGRuNSCsVNteVWc0d1sqLZFqIIJ7qIen
-	 5VSQfQcJN1c470vGdoDxluIEBDTXRJivYL0R75JcVT2EQUUhjrQ/jLB+3+TXvI3AkvXYK
-	 52LWbaUv/nQyOMOhIQRplMBrvYJohybLOaBZU1SVFSg8JeLN2qreBn+VVH7eQqwL5EqpT
-	 4CYjOyDVss5Zxj79DW4NgaYwPlkdV+NXjs/AePrlLYT4Hh8phPXsRuOed1chcIK07DASC
-	 PKPCdpzrOfYkaYGed/7nCW5r72eHeOdT504kQvaP5ppC8XZbz0CUYqv7fF23DyaoLRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602527;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=;
+	b=w/j5TXfepS2hiQP/aw1eDNvP/E5IwWNzNLxe5DKBtrsH+4WLXYWWHAuhT16zf/OfknXq
+	 ZierGL+3Dpng3QP5pshIyUuPCKEJY+JRIKNn/F7QtV8zq1ePzcjHsEZglM9CU6+7Dc9BH
+	 mXK5dxinO7Yd65H0ue5MgO6j6Gb7VO6kr7cu1PW9JWrnQVt2i2BfIpEXc52i2fXO3Hmj2
+	 yal3HaUXAxlr20v7gjmbuSaNF7Dh5PeqwQbPMc56/qyFuFRm6tfBvyYCAgnhfSrjVNGO3
+	 FgoBcuDJTcaL6X9ReAbrYys6kibTmEzMvwjLB/DGqzogVikCX/b0EuJDaRL0qg/SDfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceunwjGt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95007606A334
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE94F606A332
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE94F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceunwjGt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D291F000DB;
-	Fri, 18 Dec 2026 14:01:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797602482;
-	bh=E4aIsDBAgWCQ5yxmV/6r/1Pq6TwpfTXyDtSJT9ZSERY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ceunwjGt1vG30dsP0BHo+1qPPfEz18IJAfDJCLD/wm787ID1oBOI3nOHJ2omxINUK
-	 T1eV7z84aORgEcSZA6zsq/8bUZuN4+xl6AuLbHSYiKjAfJx8Yx651lpz2NkASKQBBV
-	 LjXvFTyuhFO7u4DUbKFDl0oXAb9w71/17XZzO3OyRYslwTJ2GvHRz4rZyGj5zUDeDB
-	 cKSGNmqw4ELY2ek5HjmnMW1k+gLmC8bJ/tQUt5Z2MEe0iKZj9AZiMBC+0edHd6nxiu
-	 lIB9gNrxceQ7937HMBTRwJzMRoCKadJ5/bZy84cCxuHqx54Vd8BUdYLPP0ZoSbKB+F
-	 +7h9bZNtoh/EA==
-Message-ID: <sashiko-outbox-277832@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/20] drm/meson: introduce VPU pipeline framework
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ao Xu" <ao.xu@amlogic.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-9-f693ed1dc1d9@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 604A51380067
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:02:05 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:02:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797602516;
+	 x=1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=
+	jQzLNXF4PRgjzHosvN9h3XdE//8NrBvIDCTMOOSKCIP5YBJ0+EcrxPqqMRKB6KKP
+	TUH6TCFVgGbET9sU7Kzxh9coN0gBrz3IbiweFYyaDecVZ6oR3fn0JLkK1PXzwYQP
+	o+fPEtQOP/FCq2SpKeI2uPK505GENATd7Nf0wAeQfL5oNQXePynYpLToP3D3asBJ
+	fPe6XjvGQaZs2MToNJyG/ktUhVkg58phlV+af6USbPgsQcu8cQnmAmF/YNdcWJwW
+	GTgU//Lwl+ocx2PRd6koJhv+XCgIqjGwIDY/EGEImwuigyqeSXH5DjwoD1TuKc9i
+	p7HDLpNZ0D6GhiMm01lg9w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797602516; x=
+	1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=m
+	w9wgfGmtdrOHB75A8UrY/oUkx49x+qgNpK0BRkyGXyY6Z8mUs6xlFUW0OGt25BTq
+	aRBR9MTQQZS72VGREY9SqCRAfLFgw1Pta26eEOmFx+gZaWhcobkQQXMyDd0bHFa6
+	rhzbgBEZ3IWRSKIIztHrfztdZfWcmpSFxT937FsyonkUUnmwqFdbq4JfXMt/91N4
+	VyzapMb1mfzPKaY+UjXZP3k02dI7IRerJyu6HUyS1oVCguwjp14LeLQUdpOc9afF
+	6hT/h50qqDSVwjuoln0JCobLzRrOT+8GH1vpEYM49O0wrhZdje5Bx35S+62ribAK
+	ZWepReB1z7lwPtZw4FBkw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797602516; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:H6eai0Z4nU6VrAMhca53+WpEAF3ZabGFgC/bCBFbh/02Fu8
+	Z9J93WKZ+dY86fBl5oIWK2kSxCVOcnTJJ8Dnr0bskIw3sXUBugNFDEt3rxv+BVbI
+	nt3pZ5V5ERiVGE72N8KsGtKf3SZxdebzsOi9nIH5RYrb8tuDjbBcqjqMyeTpYMjU
+	aDBQOW1T11cziFpEH79mLKItrLgJdvAj5K1cZID007b7WDYbRo7dRcs4vfrelZbm
+	cBipxJILA4uSsAvy1wJ9luRtCGmSSNXOpxWdqDn8CIolsfgmcM8hkJf01KLVWnIq
+	4W0JkN32kFPk4I3wAXyEeJZ6hfZKxQCh6MSepiQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:iPD6ZSek1GDK7D+Lm+7p5e/z+wSfzBz8e4O0pDEVgX4=:V06k8kCrceWeW0w7EO87I+sPh+lXNPR1h9m1eZc8M5E=;
+X-ME-Sender: <xms:zjwla964AKYZXgdqM7qLHio5DiV95tUMNma4CNQZSDhvbbIQRs8XsA>
+    <xme:zjwla1v-nCBzCqIznkM1uhzfDsOiRAsV5VwVNJoq0I8Jvadyc1XCGDIbYpStpBlkS
+    ZWjD7dtIuBNIk3a0eAzW3AszkA0qhBm_gbQHL4syLl1LHFL3ZdL>
+X-ME-Proxy-Cause: dmFkZTEmWucOoLXmn7LkGrMbLF/6cDCmoMWP6MarH+ktT87rH7zS/uJgjwnyys9TawbsX0
+    lnL3g/zoEEfBpOHwO02pDQtgou1XlCjD2oXBLfdPycrLWSDk6Kh1ATSHqd4hPZ6fmfHrhQ
+    9tiunZ9HAoXQ4rHgFoaQga69HSuiCfLNVGjTVQFH26vs43e05gNuJh6ECDdCY/6d6tYQVI
+    vsk8nsBiWFeT2qjar4l+T4fJlrIyZFdkzo7mcw5jSqgy60HeTo+xjhek5HBHUhDjyMeXev
+    pOouQ6ktvJRYqE0S1T4PQGf3xNntBvcSaG9cWFfGnBEyiylD4LnOb2c1xwW8eI2asdsphG
+    kzhUCbay2cMlKfNtBWfwQjItyXhSHDPzP7CjMwWEuoiEOnoKBAOLSG/o6fRaJXVQE6iM6+
+    rLNYACHAPqOKVKRiPQHG+bzD/FSA+iHgJz415LeWK8Lb/tQ+sQtTMqCUWs9CeZzxgRNcR2
+    KQfcXPQ4hyz6Rno2bFIEj8/4Zx++Al6lTrC9cCOEsLT/aDYi7I8QdsqV2k4uy9mdOEO9xc
+    KM3tNoxh1mBOcrQKGFYabRENyCO1VdHoIa4DZkf6x53RZyGsRzZQQXJpj5EYuoYKxebFff
+    hTy3qUKTUaUXDQvDCOZU5G7qj1Xc24nrwr2XxVhD7XFmSjDDroV0GTG5EITg
+X-ME-Proxy: <xmx:0Twla_p70rtfK8dlkAGGIKLdozVieNNyThXW1Ik6Nj7VYxtUE1Fq9w>
+    <xmx:0Twla6Es5kXcH9Vzbi61--9Qq2a60ShXEaIk9DmBP-0t0fl0HittlA>
+    <xmx:0TwlaxrqQyZXWceq2YLIHn0kIA2IFl7BSbFb9axaW0UWihbFI6wq5w>
+    <xmx:0Twlaw1gbsG2hsJdIHShaQYgNZRKpT4jCAW5YUc1ee1Op1iLbmSBOw>
+    <xmx:1DwlaxFSJVbsDxETmhypZmL8y_1TgNFa7v-vJKBXUSVNksbtI0nRE7IL>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 66616F8009C; Fri, 18 Dec 2026 09:01:50 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,233 +115,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:01:21 +0000
+X-ThreadId: AFdIBjG3OH4F
+Date: Fri, 18 Dec 2026 15:01:30 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>, "Rob Herring" <robh@kernel.org>,
+ "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <a45c6f8b-ca23-468b-9053-9c6a9ae8138c@app.fastmail.com>
+In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+ <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY
+ driver for R-Car X5H
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/meson: unlocked plane->state read causes UAF in
-  rebuild_plane_mask()
-- [High] drm/meson: ignored RDMA errors wedge channel in
-  pipeline_atomic_commit()
-- [High] drm/meson: VSYNC trigger enum 0 programs
-  RDMA_ACCESS_TRIGGER_STOP
-- [Medium] drm/meson: rebuild_plane_mask() ignores plane visibility and
-  CRTC active state
-- [Medium] drm/meson: pipeline_destroy() runs fini_block() before
-  stopping RDMA and IRQ
-- [Medium] drm/meson: UAF in meson_rdma_irq() during
-  meson_rdma_channel_unregister()
---
+Hi Marek,
 
-commit 9f2436aa03f2e35a60b583b16434871a37b4a271
-Author: Ao Xu <ao.xu@amlogic.com>
+On Tue, Dec 15, 2026, at 19:46, Marek Vasut wrote:
+> Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
+> This is a multiplexing PHY block with inputs from five IPs, and outputs
+> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
 
-drm/meson: introduce VPU pipeline framework
+Ethernet
 
-This commit introduces the VPU pipeline framework to manage display
-hardware blocks through unified initialization, teardown, atomic check,
-and atomic commit paths.
+> The inputs can be multiplexed to the four IO blocks as needed.
+>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-> diff --git a/drivers/gpu/drm/meson/meson_pipeline.c b/drivers/gpu/drm/mes=
-on/meson_pipeline.c
-> new file mode 100644
-> index 0000000000000..df766a4f15354
 > --- /dev/null
-> +++ b/drivers/gpu/drm/meson/meson_pipeline.c
+> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 
-[ ... ]
+> +  renesas,phy-type:
+> +    description: PHY multiplexing configuration for each PHY within 
+> the MP-PHY.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      items:
+> +        - description: PHY mode (PCIe, USB, Ethernet)
 
-> +static void
-> +meson_vpu_pipeline_rebuild_plane_mask(struct meson_vpu_pipeline_state *p=
-ipe_state,
-> +				      struct drm_atomic_commit *state,
-> +				      struct drm_crtc *crtc)
-> +{
-> +	struct drm_plane *plane;
-> +
-> +	pipe_state->plane_mask =3D 0;
-> +	list_for_each_entry(plane, &crtc->dev->mode_config.plane_list, head) {
-> +		struct drm_plane_state *plane_state;
-> +		unsigned int index =3D drm_plane_index(plane);
-> +
-> +		if (index >=3D MESON_MAX_PLANES)
-> +			continue;
-> +
-> +		plane_state =3D drm_atomic_get_new_plane_state(state, plane);
-> +		if (!plane_state)
-> +			plane_state =3D plane->state;
-> +
-> +		if (plane_state && plane_state->crtc =3D=3D crtc && plane_state->fb) {
-> +			pipe_state->plane_mask |=3D BIT(index);
-> +			pipe_state->plane_info[index].enable =3D true;
-> +			pipe_state->plane_info[index].fb =3D plane_state->fb;
-> +		} else {
-> +			pipe_state->plane_info[index].enable =3D false;
-> +			pipe_state->plane_info[index].fb =3D NULL;
-> +		}
-> +	}
-> +}
+s/USB/USB3/, ... from <dt-bindings/phy/phy.h>.
 
-[Severity: High]
-Can reading plane->state here without holding plane->mutex cause a
-use-after-free?
+> +          enum: [2, 4, 7]
+> +        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet 0..3)
 
-When drm_atomic_get_new_plane_state() returns NULL, the plane is not part
-of state and plane->mutex is not held.  A concurrent DRM_IOCTL_MODE_ATOMIC
-commit updating a disabled plane acquires only plane->mutex (not
-crtc->mutex), swaps plane->state, and frees the old drm_plane_state
-immediately via kfree():
+s/USB/USB3/
 
-CPU0                                 CPU1
-meson_vpu_pipeline_rebuild_plane_mask()
-  plane_state =3D plane->state
-                                     drm_mode_atomic_ioctl()
-                                       drm_atomic_get_plane_state()
-                                         lock(&plane->mutex)
-                                       drm_atomic_helper_swap_state()
-                                       unlock(&plane->mutex)
-                                       drm_atomic_helper_plane_destroy_stat=
-e()
-                                         kfree(old_plane_state)
-  if (plane_state->crtc =3D=3D crtc ...)
-    <-- use-after-free
+> +          minimum: 0
+> +          maximum: 3
 
-This also copies an unreferenced plane_state->fb pointer into
-pipe_state->plane_info[index].fb.  Acquiring the plane state through
-drm_atomic_get_plane_state() (or deriving active planes from locked CRTC
-state) would ensure plane->mutex protects the read.
+Gr{oetje,eeting}s,
 
-[Severity: Medium]
-Should this check also account for plane_state->visible and the CRTC's
-active state?
+                                                Geert
 
-When a positionable plane is clipped completely offscreen,
-drm_atomic_helper_check_plane_state() sets plane_state->visible to false
-while leaving crtc and fb populated.  Similarly, meson_crtc_atomic_check()
-runs when crtc_state->enable is true even if crtc_state->active is false
-(DPMS off).
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-Leaving those planes set in plane_mask and block_mask causes
-meson_vpu_pipeline_atomic_commit() to keep configuring and enabling
-hardware blocks for offscreen geometry or an inactive CRTC instead of
-disabling them.
-
-[ ... ]
-
-> +void meson_vpu_pipeline_destroy(struct meson_vpu_pipeline *pipe)
-> +{
-> +	int i;
-> +
-> +	if (!pipe->blocks)
-> +		return;
-> +
-> +	for (i =3D pipe->num_blocks - 1; i >=3D 0; i--) {
-> +		struct meson_vpu_block *block =3D &pipe->blocks[i];
-> +
-> +		if (block->initialized && block->ops && block->ops->fini_block)
-> +			block->ops->fini_block(block);
-> +		block->initialized =3D false;
-> +	}
-> +
-> +	if (!IS_ERR_OR_NULL(pipe->rdma_handle)) {
-> +		meson_rdma_channel_unregister(pipe->rdma_handle);
-> +		pipe->rdma_handle =3D NULL;
-> +	}
-> +}
-
-[Severity: Medium]
-Should pipe->rdma_handle be unregistered before running
-block->ops->fini_block()?
-
-During driver unbind, drm_atomic_helper_shutdown() can leave the RDMA
-channel armed for the next VSYNC without waiting for completion.  Calling
-fini_block() first frees OSD and VD canvas IDs back to the shared
-meson-canvas pool while the RDMA channel and its IRQ are still active,
-allowing a VSYNC-triggered transfer to write registers for torn-down
-blocks or reallocated canvases.
-
-[Severity: Medium]
-Can meson_rdma_channel_unregister() free the channel while
-meson_rdma_irq() is still accessing it?
-
-meson_rdma_channel_unregister() stops the channel and calls
-synchronize_irq() before clearing rdma_dev->channels[ch->id] and
-channel_bitmap, then calls kfree(ch) with no further synchronize_irq().
-Because meson_rdma_channel_stop() only disables future triggers and
-meson_rdma_irq() is registered with IRQF_SHARED, an in-flight RDMA burst
-completing (or a shared interrupt firing) after synchronize_irq() can race
-with teardown:
-
-CPU0                                 CPU1 (<hardirq>)
-meson_rdma_channel_unregister()
-  meson_rdma_channel_stop(ch)
-  synchronize_irq(rdma_dev->irq)
-                                     meson_rdma_irq()
-                                       test_bit(id, rdma->channel_bitmap)
-                                       ch =3D rdma->channels[id]
-  rdma_dev->channels[ch->id] =3D NULL
-  clear_bit(ch->id, ...)
-  kfree(ch)
-                                       spin_lock_irqsave(&ch->lock, flags)
-                                         <-- use-after-free
-
-Clearing rdma_dev->channels[ch->id] (using WRITE_ONCE() paired with
-READ_ONCE() in meson_rdma_irq()) and channel_bitmap before calling
-synchronize_irq() would prevent the handler from picking up a channel that
-is being freed.
-
-[ ... ]
-
-> +void meson_vpu_pipeline_atomic_commit(struct meson_vpu_pipeline *pipe,
-> +				      struct meson_vpu_pipeline_state *old_st,
-> +				      struct meson_vpu_pipeline_state *new_st)
-> +{
-> +	u64 disable_mask, enable_mask;
-> +	int i;
-> +	struct meson_vpu_block *block;
-> +
-> +	disable_mask =3D old_st->block_mask & ~new_st->block_mask;
-> +	enable_mask =3D new_st->block_mask & ~old_st->block_mask;
-> +
-> +	meson_rdma_start(pipe->rdma_handle);
-> +
-[ ... ]
-> +	meson_rdma_channel_config(pipe->rdma_handle, MESON_RDMA_TRIGGER_VIU1_VS=
-YNC,
-> +				  true, false);
-> +}
-
-[Severity: High]
-What happens here if meson_rdma_start() or meson_rdma_channel_config()
-fails?
-
-On any commit that queues zero RDMA entries (such as when both
-old_st->block_mask and new_st->block_mask are 0), meson_rdma_start() moves
-ch->state to RDMA_PENDING, and meson_rdma_channel_config() returns -EINVAL
-on !buf->write_ptr without resetting ch->state back to RDMA_IDLE.  Because
-the error is ignored and meson_rdma_channel_stop() is not called, the
-channel stays wedged in RDMA_PENDING and every subsequent
-meson_rdma_start() fails with -EBUSY, blocking all further display updates.
-
-Separately, if meson_rdma_start() returns -EBUSY because the prior commit
-is still RDMA_RUNNING awaiting VSYNC, continuing anyway appends writes
-into an unreset pending buffer and silently drops the commit while DRM
-advances to new_st, desynchronizing later block_mask transitions from
-hardware.
-
-[Severity: High]
-Does passing MESON_RDMA_TRIGGER_VIU1_VSYNC program
-RDMA_ACCESS_TRIGGER_STOP into RDMA_ACCESS_AUTO?
-
-In enum meson_rdma_trigger_type, MESON_RDMA_TRIGGER_VIU1_VSYNC is 0 (a bit
-index), whereas the hardware trigger field in RDMA_ACCESS_AUTO is a
-bitmask where 0 is RDMA_ACCESS_TRIGGER_STOP and 1 is
-RDMA_ACCESS_TRIGGER_VSYNC.  meson_rdma_channel_config() sets ch->state to
-RDMA_RUNNING and passes trig directly to meson_rdma_set_trigger() without
-converting via BIT(trig), so the first commit programs stop, never
-triggers on VSYNC, never fires the completion IRQ, and leaves the channel
-stuck in RDMA_RUNNING for all later commits.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D9
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
