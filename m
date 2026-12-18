@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797595301;
-	b=FMT+mysHE0S3/dnGD14JeZFqvC1I4TDNfj+7CYNVKtE03+pSfBYUIocAeJo5/v8WI7Tt
-	 XdvHc3FNckeoCGeduC8SRjYxMzroxxKgrJw8NHrgEb9oeNlCiBgiWemE95H9HiKMM0L8M
-	 ZWpxEXhvedygmg/rtqykedmHFpIVR42lqlq2dkf9jlfP1OEBVu5LKPY+3nV8HPaFmr+OV
-	 2XC6Iy5BMqPo+mSgfnovbNsXPSCrnVV3JOYqt81xEW730ZrWOyOA+qMVZzp+3T7lE2DWq
-	 TniAFlW2WCghJqLSQIdQmpkh/N9YcASsfKmORtDWpEp/v0UH1LZaJrfgajRCf1CXxSA==
+	t=1797595727;
+	b=bb5Gq7+xgQn6wLbATLgkglOjy11QA/QiqNxZ/BLcXzxza6uZRspXuerodntXHcfZ2LHb
+	 dmyZTXLEAt70QwNYZmA7bPyCUx03ZJhYlL2cL9NuF5uIxp4GxwZxrdHlZGShdBzhJ625M
+	 WecWVjFe/ljrbk05VTMFvaxAqyqGnX3B4hQ7YESUYkqaibYW9JjMJg2boIvyyGKhT+Htb
+	 L2kEvQtYjW7FDyFfS/PJCYfLTt8HM3668m/9xxTA/MXPxL/TPIEG3qamHF2FG/6zwnQ+u
+	 JXV2E6g9sc0EwD3hHE0twH/bXcONSZZiu1AdcwupFRb1r0Un27VIl1DcQDO0jpgQUHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595301;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=SYMbFOmd9uPqbXfdhlK1jtaVKWxAc38akdMsEFgaXdY=;
-	b=iFiKFWEqMSJyJUE6FPGw3a5XwlRXWiJl0m+zG0G2X5NYSfRnueK4OA6zcnJwnPv4OVXc
-	 1yg6NAdbPc/AGFPIszkx4PFxNiLgAqTzqSWIApTkJXwnPJ8xxZbhokcdclWwqFe+W3u7/
-	 6ti4+40aM1nI2oKqMtIPo2jT4a69joTHGv+5lEJ6Qciw7W65JLrMPkIgctKUP7FR5YKbf
-	 PShHBR40g8ORJK2CIVHBNhe+oGT1Qq/1xxUPM3bhZabtENAQiaVKxC0SIIFQtjAijWO2M
-	 d9Fj6fxETBz8DuhLG7M6vVq+Dy+l1LHtravQyrtn4OT7ZNi82rvBunNpVUrmE7RQKwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+	b=RoL9PTEh1EZqUBh1vnlnrrI15yvtanpw6TZzRMFRO6eqvuR1WqZuGbmxzLBW6DZPM7No
+	 s34SmVh9QpiVEex0C+sIXST1BBXpKUZvB7nRsn2crbPN2OB5YkxWq0NUM2Voei5jkKA/2
+	 jl7b8jUpLc2PNGmqkUL3aFcBZfJEdTzfJkuLS7fJJ06uiQtyZk4vSIpvYVUOAD6ktlQpD
+	 i/40dG/WxkfPpDdmN4kuie0dxJk3d4hfYmUe/fwkq1J5gvd7Af9WpG2RENWGkdg2wMPw0
+	 +SPbjPww5Ws7bluJZzFIjf1zai9mn7jcCZMISwj2K5N/K5wmuVCp0IMazW+COFrB52g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b="G9bIl5j/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
-Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="K+/tIVa/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013084.outbound.protection.outlook.com [52.103.14.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF5F606A32D;
-	Fri, 18 Dec 2026 12:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF5F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF2606A32D;
+	Fri, 18 Dec 2026 12:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AF2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=G9bIl5j/
-ARC-Seal: i=1; a=rsa-sha256; t=1797595288; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=blCvb9/x45lC5dBEdqRiYD7ELbDz/AGWy7Nfr8uhDVAxYCMi0RXaHIU/5rTwKf/XZuyuQsJE9pkn2PmI+HUb5+Q1r/yNGS45mr6mIraZCgptfJntvj/Yjz7eOaphXgGfi4nSl2hlZRvKMQmJDSC8un2YKpOefmIuoJTMMfGDAWo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797595288; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=SYMbFOmd9uPqbXfdhlK1jtaVKWxAc38akdMsEFgaXdY=; 
-	b=SSQGIGvBTn8vM9oM53wtHs98D3J/pjapeVvqUN3lgFTF0oLcf00nY/eD+oBS3EkjIyRRdl3v0WckLgTrqhASBuiJBHUwIHhU704Ox0etl56uxFvkQc30b3WTDn2lCq0rkch2CW5nxg11qPF5FlsCZoVY9ELN1PU5DoWYv3morDw=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=G9bIl5j//RCw2pW9xkQNyyJhM7uS+r08u/3XkH+ChFAXngJNd4gdgfYCx4eUce4c71dwAgymFGOnzzYD8q1/V7XUAytyYp3ZHxqOoDR/cFqC4apPu80Ys5InBXASb7Dl9TNxbhPLNYb/LI9b0bUK7zkn90755RJ8coR79Wz05bc=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=SYMbFOmd9uPqbXfdhlK1jtaVKWxAc38akdMsEFgaXdY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 179759528581475.35386107130523;
-	Fri, 18 Dec 2026 17:31:25 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Fri, 18 Dec 2026 12:01:14 +0000
-Subject: [PATCH v4 1/2] dt-bindings: pinctrl: document the Camano Top Level
- Mode Multiplexer
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=K+/tIVa/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dWNxo04x/eY9kzhlv7z/2S5pZv+ygGRLfWHgtnnk4uqiSxLSG5H/6d8XCnqr0F7XLJYrVf21q8a7pnYeC8rvg//UOCJkSMOQ+ep3kJ3/dYvZMWKXp7zhP8BQn7PXF8NMhmg5qiXarWyVYhD5lbVhm7MnR53cQ2DsnccGMn5NYe5yjePbJOCDkQfsMxarz9Yj/brZ3A7/uNPq6r6zteJCrLYMzmWNFMSLbM13YuppY6xf4kjFXPSoCu2LI/VZJtGxWDG/Kut82I8DaMsVZSehwnVMSiClwN/f1VIfIwz0fc9Ke4m3km7ZFX9SXJ32BkmP7zqvCILb1UYynzxVwGF5JA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+ b=YDtfT9IMJiRdXWcuG4nvPDCFEXXRwvI3CXPj4L3K7rYETLR0l4jcBosQaJCTy3f36JAVUc4h0uB38UgpBOhubx61hAoGUOPToK3A6W7NKVuKGfKh+TlDOLOkcyWXQ9zvWLs7CNtIoP9w8Aui3DmEweoiJrm3if4wiWBPRU5aYl5JZknrc1lVwuXWafyvO6d3tEzIZ/7TOL7wui7/s1salsf6NIpQvJdJ/KGz3d1ro8Br9U8WTytlVMAaxLpte1X9id51WdXRmyN8CCWRbcucqHOMB/j4bqVxjwHrub11UuLAN9MIfDcWm6cZ7iAFMaya9p+tMx0Uy2svnt7A8WRh+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+ b=K+/tIVa/dFoxfaVYDFUhQH1Vs48AM+b3qYjP2dZA8Bq7fwfkmJefHbBxqbRcEOYQBfmvXw2s8hhEz66R2SdJx2ERKrXmcSbtIj8pb+AviC890O11GVIIn2sNHOByyVWrhISh4yUzNXfcvnOvC837HcSqAXpz0hzQN/eq30Aoz6MfQg4uZQOBPkrXGVV9D+XnJontJp55qalrWRyhjluWctJ5eEGZkOjJ8YyLELOEWuOw53s4afJZ1Se/Cap+ZXeTIFjKq2ouIlZ1TH3rArzHVXWAclgpKmze8LtyssqeaLzV0cm9JSeB4oYJbUaTQrMR0v7ywpwnEpnDaRPEnhyqvQ==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by PH7PR12MB7305.namprd12.prod.outlook.com (2603:10b6:510:209::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 12:08:43 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
+ 12:08:43 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	devicetree@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: [PATCH] module: make MODULE_DEVICE_TABLE({of,acpi}, ...) a no-op when CONFIG_{OF,ACPI}=n
+Date: Fri, 18 Dec 2026 06:08:32 -0600
+Message-ID:
+ <SN1PR12MB25280156A5E882AD220B9E63A55C2@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR13CA0033.namprd13.prod.outlook.com
+ (2603:10b6:610:b2::8) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261218120833.47228-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,167 +104,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-camano-pinctrl-v4-1-11a73b40a6b7@inferno0230.in>
-References: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
-In-Reply-To: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
-To: Konrad Dybcio <konradybcio@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|PH7PR12MB7305:EE_
+X-MS-Office365-Filtering-Correlation-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|39105399006|24021099003|22091999003|25010399006|24121999003|5072599009|260925184616899003|8060799015|5062599005|4140399003|15080799012|23021999003|19110799012|40105399003|41105399003|26121999007|18071099003|440099028|3412199025|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?3lLDTZjtCGfgOZs77iAN1m+bkzaXQJ+BbZ8SoXPekMKN5gNs/gV656OHz4sO?=
+ =?us-ascii?Q?Dgbj3unNs65/9xOaxQfrYUdNJ7yFf27GUy4yZDl028l6pKT31UYuGCbqnpeW?=
+ =?us-ascii?Q?zAz3IHHs6E6jSyq1A9+A8Zr5pImEGN6IadoqjH9nqR81EwlT+t1Z1Hb6U376?=
+ =?us-ascii?Q?n/nl/RBc5jMklny6/HmPE7iJYrwLiwIwRkP7sWEtVvVC2f424lpqXQqckjAZ?=
+ =?us-ascii?Q?OKBgcjOkBY47xk8Ej5MqxsFXYsuwhEtQu7CqirQ9+eLuH+WpN44mTZB8ef42?=
+ =?us-ascii?Q?/BhaOYhSN7RCTiQ0q1kOoCulbxSmLKOGnzXdDbw76+XBvSrQHMCVlaAldiKf?=
+ =?us-ascii?Q?yfhn/Y72jXNtcMPJW1CAPNkhhMoHYpGLSxuN4bfB0pxAMxYUtOm+eKvqYoXL?=
+ =?us-ascii?Q?zB3Yf63LQWsU57ED0JGRZKvghO+m6uhiaWO4z397CaxKe4TX5B+DbyEs+94e?=
+ =?us-ascii?Q?dI4BCWuHxiW4lKuMi8AVvSNqsp5FsnuCDcIrcICgrLWOCYAAIKe+/0/axvv7?=
+ =?us-ascii?Q?PlZcAD7X4WYEpoNiW6a7pG2pdBuHFnekylYcBa0cQCxII1A/T9IMpxXusH4y?=
+ =?us-ascii?Q?T9umk6NIDmp+MCczE7v5R9FY66wXcbw3DHBp4ja4ELL09Z0lb391SYrDybAE?=
+ =?us-ascii?Q?Viu3J7fLEtD0QJhb737Cbwu0W3I0FHkewV7fD5+RLJBK1R/agu4XRvl2F/lP?=
+ =?us-ascii?Q?b9zQTIcLo2q5dcZOvaIGtR8AMt1plo5WxbxzGsqgHzBslioJ+NvQJvJ2MSB1?=
+ =?us-ascii?Q?MuNeRqHohPOjwYdSaUo0aynojfv68hr6T5Q7O1+30twIujGc7JHmfaxNf497?=
+ =?us-ascii?Q?MEycOsbkpJkbiJ013pMGnpFeYI8wggMzPWF6ZDJaXUnebQaHk99gnMPNg2Iq?=
+ =?us-ascii?Q?ZnShGUh/cEPZcYKs2ieNOWwyUHEqhUlItmpxqlBl82z3hm/UV4npvjT6aqnf?=
+ =?us-ascii?Q?ZdNMXY2QXJQpwmNAdQeum/xEwDfIOaARYmVl5kseUxTgJsdvo7q0sckNU5aF?=
+ =?us-ascii?Q?pABd7AQPN6qPb3EUQUSHdhx3OE3fJv2okS2ReWa9g/gf0rniH8CcCFyw1axO?=
+ =?us-ascii?Q?HE9vf4v4pev4LShLjonAr5+7BrqEnhur42DolUNpGCyRnHgNWi74V82FCFVN?=
+ =?us-ascii?Q?sHqUb37sswbrSo5FPnvOgc7Ow/gJjHq5nQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Mk8MNDRKe7f1gTZiLyxsOq72wmCb/H5OeC4jYW3k+rRwMUBrOMkRHnr53pZG?=
+ =?us-ascii?Q?LbbyJf+5g6jNpoi+i4HVQDQneroZT/sB3m6fhj25eoEC5w6kAUaw3l9eTpzv?=
+ =?us-ascii?Q?LzW/w/K471zxFfPtsmjeDsOIl26SoIlMGCEuGLaoWMtLB2Rl8fd1DTrKWTr/?=
+ =?us-ascii?Q?520hyOe7TD/z8apSJuVi4UVvzyuM1P0pAMxsUyWTnrEJN3K/mO5jIsn59hie?=
+ =?us-ascii?Q?3guVFBdZAj/jPOPpD/ORXFTloTQdUsUbzYuuAzhvYFnA4td/WUQun/+sMwpk?=
+ =?us-ascii?Q?9mayUBjTMnHO9Xja6QnIRtcGb8lRwB9SzLXj923SGDr7dQ2RbbvB/wFN3JGi?=
+ =?us-ascii?Q?cDnoXpUsCtBU26ovY/yVlkwQKazcENsLBq3e6n6TBpU07XXYrpbzidGPRM9x?=
+ =?us-ascii?Q?Khaa9bwJ+g3MXvCLc+7Xrpl6vm4D5rpQYqps7Vu7TOh/MfxuYHLLl4rUxAqi?=
+ =?us-ascii?Q?cZAn37W7ovXxCxRbya4ZRfn91qOx6uPWuEMUzEMwWHKYOYOuz5gsi19t3fH+?=
+ =?us-ascii?Q?XOdkKHMBEsWEishgbkj23Poj+GyOztX0zpNIi30wmyuy1xrmEdE4H0hMn68w?=
+ =?us-ascii?Q?Ne1IaeSp736DHQW26Jkz/pB63QpUNXqHMmgu5ols79I9sfEveL6DTYuJlQwf?=
+ =?us-ascii?Q?WzpuTmJb+mkna4uhwnMpdv5KGNYkQBrABFRCvtiMXMkJs+JeC4+XD4rdu2uG?=
+ =?us-ascii?Q?y/lnx/UyNIUnaIN4dYR3b/e3p85cToUTjuDMQbuyMZJfpJEQG2nukJUWi5z4?=
+ =?us-ascii?Q?/FcQLaZE7egEmIq9vxF4a5QHgME+1bcQurdH9dC0v7dwi5a+u8RRpnHH9vI1?=
+ =?us-ascii?Q?Gs79qwssQYTVHBO8vud1HEemsT1LdzvivSbnv2HipHS2uYO/qNzeI6SXwRab?=
+ =?us-ascii?Q?MbSNzeeLUxY7C8LaudYU8JKzAj6E4QH4PA2s1oYqjzTCd6H5Si5n2C3bNkeT?=
+ =?us-ascii?Q?f/WpvPLgOttrrm59xaPuZM/hRRcs5ALYxxPA7lVtI0/O5qQDWbTw4H5BU3Fe?=
+ =?us-ascii?Q?VwMtIsZMSxk9+bzrgbyAM1ADesrpVZY5t5Y2bWCWJJrTDs7Op7uPKZZYbwc7?=
+ =?us-ascii?Q?3TBK95Nd6sJn7r7Y/6958iJw1KlpAQWQBqK7FheZ574ifXqQvIa3k+CQ7KM7?=
+ =?us-ascii?Q?Wd4ZSNo+OsvGUMsKWno24bsriz//EathGIyXiBNICpPnbZnSACsOwTopLHag?=
+ =?us-ascii?Q?jIOiBPopPc9jWZ5T93rn62ixgrdjU0Ub4LZomWv5hpWjqJqzBV347Dzw0HOg?=
+ =?us-ascii?Q?FcwQSHFf7D/m6fVxPnFZl+WuZVp6ZduuknsUcElTbuJzKxvg05wcFHhmxPKy?=
+ =?us-ascii?Q?/3EqmcSkWmsPmcHmnzNMgVD8hWjzooE5ALVUrGIs7MHmh2vPDQoW8DYurp3N?=
+ =?us-ascii?Q?GH1R30ymVPjPHbSzF2JwTLLRc5tL4y9PU85+EVkp8TyBwtcmBw=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:08:43.3134
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7305
 
-Document the Top Level Mode Multiplexer on the Camano Platform.
+MODULE_DEVICE_TABLE is currently not a zero-overhead abstraction;
+it emits a device table into the compiled object even when the
+config option necessary for using that device table is not set.
+Drivers are forced to either accept this overhead, or go out of
+their way to guard their device tables with #ifdef's. This
+patch makes making this choice unnecessary.
 
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+This patch limits itself to OF and ACPI tables because those two
+seem to be by far the most common types that drivers want to
+only conditionally compile. If there are other table types
+that could benefit, they can be easily added in a future patch.
+
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 ---
- .../bindings/pinctrl/qcom,camano-tlmm.yaml         | 131 +++++++++++++++++++++
- 1 file changed, 131 insertions(+)
+To test, I set CONFIG_OF=n, compiled a driver that uses
+MODULE_DEVICE_TABLE(of, ...), and saw "alias: of:..." in
+its modinfo and "__mod_device_table__..._of_..." in its symbol table.
+Then I applied this patch, recompiled, and both were gone.
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
-new file mode 100644
-index 000000000000..81cd38808113
---- /dev/null
-+++ b/Documentation/devicetree/bindings/pinctrl/qcom,camano-tlmm.yaml
-@@ -0,0 +1,131 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/pinctrl/qcom,camano-tlmm.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Technologies, Inc. Camano TLMM block
-+
-+maintainers:
-+  - Aditya Choudhury <mail@inferno0230.in>
-+
-+description:
-+  Top Level Mode Multiplexer pin controller in Qualcomm Camano SoC.
-+
-+allOf:
-+  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
-+
-+properties:
-+  compatible:
-+    const: qcom,camano-tlmm
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  gpio-reserved-ranges:
-+    minItems: 1
-+    maxItems: 84
-+
-+  gpio-line-names:
-+    maxItems: 167
-+
-+patternProperties:
-+  "-state$":
-+    oneOf:
-+      - $ref: "#/$defs/qcom-camano-tlmm-state"
-+      - patternProperties:
-+          "-pins$":
-+            $ref: "#/$defs/qcom-camano-tlmm-state"
-+        additionalProperties: false
-+
-+$defs:
-+  qcom-camano-tlmm-state:
-+    type: object
-+    description:
-+      Pinctrl node's client devices use subnodes for desired pin configuration.
-+      Client device subnodes use below standard properties.
-+    $ref: qcom,tlmm-common.yaml#/$defs/qcom-tlmm-state
-+    unevaluatedProperties: false
-+
-+    properties:
-+      pins:
-+        description:
-+          List of gpio pins affected by the properties specified in this
-+          subnode.
-+        items:
-+          oneOf:
-+            - pattern: "^gpio([0-9]|[1-9][0-9]|1[0-5][0-9]|16[0-6])$"
-+            - enum: [ ufs_reset, sdc2_clk, sdc2_cmd, sdc2_data ]
-+        minItems: 1
-+        maxItems: 36
-+
-+      function:
-+        description:
-+          Specify the alternative function to be configured for the specified
-+          pins.
-+        enum: [ gpio, aoss_cti, atest_char, atest_char_start, atest_usb,
-+                audio_ext_mclk0, audio_ref_clk, cam_mclk, cci_async_in0,
-+                cci_i2c_scl, cci_i2c_sda, cci_timer, cmu_rng, coex_uart1_rx,
-+                coex_uart1_tx, cri_trng, dbg_out_clk, ddr_bist_complete,
-+                ddr_bist_fail, ddr_bist_start, ddr_bist_stop, ddr_pxi0,
-+                ddr_pxi1, dp0_hot, edp0_hot, edp0_lcd, egpio, gcc_gp1, gcc_gp2,
-+                gcc_gp3, gp_mn, gp_pdm_mira, gp_pdm_mirb, grfc, host2wlan_sol,
-+                i2s0_data0, i2s0_data1, i2s0_sck, i2s0_ws, ibi_i3c, jitter_bist,
-+                mdp_vsync, mdp_vsync0_out, mdp_vsync1_out, mdp_vsync2_out,
-+                mdp_vsync3_out, mdp_vsync_e, nav_gpio0, nav_gpio1, nav_gpio2,
-+                pcie0_clk_req_n, phase_flag, pll_bist_sync, pll_clk_aux,
-+                prng_rosc0, prng_rosc1, prng_rosc2, prng_rosc3, qdss_cti,
-+                qdss_gpio, qlink0_enable, qlink0_request, qlink0_wmss,
-+                qlink1_enable, qlink1_request, qlink1_wmss, qspi0_clk,
-+                qspi0_cs0_n, qspi0_cs1_n, qspi0_data0, qspi0_data1, qspi0_data2,
-+                qspi0_data3, qup0_se0, qup0_se1, qup0_se2, qup0_se3, qup0_se4,
-+                qup0_se5, qup0_se6, qup0_se7, qup1_se0, qup1_se1, qup1_se2,
-+                qup1_se3, qup1_se4, qup1_se5, qup1_se6, qup1_se7, resout_gpio_n,
-+                rffe, sd_write_protect, sdc1_clk, sdc1_cmd, sdc1_data,
-+                sdc1_rclk, sdc2_fb_clk, tb_trig_sdc1, tb_trig_sdc2,
-+                tgu_ch0_trigout, tgu_ch1_trigout, tmess_prng0, tmess_prng1,
-+                tmess_prng2, tmess_prng3, tsense_pwm1, tsense_pwm2, uim0_clk,
-+                uim0_data, uim0_present, uim0_reset, uim1_clk_mira,
-+                uim1_clk_mirb, uim1_data_mira, uim1_data_mirb,
-+                uim1_present_mira, uim1_present_mirb, uim1_reset_mira,
-+                uim1_reset_mirb, usb0_hs, usb0_phy_ps, vfr_0, vfr_1,
-+                vsense_trigger_mirnat ]
-+
-+    required:
-+      - pins
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    tlmm: pinctrl@f100000 {
-+        compatible = "qcom,camano-tlmm";
-+        reg = <0x0f100000 0x300000>;
-+        gpio-controller;
-+        #gpio-cells = <2>;
-+        gpio-ranges = <&tlmm 0 0 168>;
-+        interrupt-controller;
-+        #interrupt-cells = <2>;
-+        interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
-+
-+        gpio-wo-state {
-+            pins = "gpio1";
-+            function = "gpio";
-+        };
-+
-+        qup-uart5-default-state {
-+            pins = "gpio22", "gpio23";
-+            function = "qup0_se5";
-+            drive-strength = <2>;
-+            bias-disable;
-+        };
-+    };
-+...
+---
+ include/linux/module.h | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 96cc98568eea..83d2426f163b 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -251,10 +251,20 @@ struct module_kobject *lookup_or_create_module_kobject(const char *name);
+ 	__PASTE(type,			\
+ 	__PASTE(__, name))))))
+ 
++/* Evaluates to __maybe_unused if cond evaluates to 0, __always_used otherwise.
++ * Modelled after the implementation of macros like __and() in kconfig.h.
++ */
++#define __used_if_placeholder_0 0,
++#define __used_if(cond) ___used_if(__PASTE(__used_if_placeholder_, cond))
++#define ___used_if(cond) __take_second_arg(cond __maybe_unused, __always_used)
++
++#define __is_device_table_enabled_acpi	IS_ENABLED(CONFIG_ACPI)
++#define __is_device_table_enabled_of	IS_ENABLED(CONFIG_OF)
++
+ /* Creates an alias so file2alias.c can find device table. */
+ #define MODULE_DEVICE_TABLE(type, name)					\
+ static typeof(name) __mod_device_table(type, name)			\
+-  __attribute__ ((used, alias(__stringify(name))))
++	__used_if(__PASTE(__is_device_table_enabled_, type)) __alias(name)
+ 
+ /* Version of form [<epoch>:]<version>[-<extra-version>].
+  * Or for CVS/RCS ID version, everything but the number is stripped.
 -- 
-2.56.1
+2.53.0
 
