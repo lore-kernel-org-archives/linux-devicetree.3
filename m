@@ -1,146 +1,38 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797585922;
-	b=mc2jmyTjEAAgonV4aF0tzCkPf8FAdk23npVDILiAifoEQlCxD1Ocbh5KiZ/exm7zcZVE
-	 ZZmUYa01hZyT8nEV1Z4DBWCzXDkmDI6yztbrVqbE0V9DdNBbvWDCeTq4P3H7Gq6zocIip
-	 ekPjOYSFa9/qr4oUk66Dxk/sUv503Df9PqktRE9FflnFF4KelQOXEd/wAc1ji4pksNTBT
-	 96yH8SfDoHZLmCINMjndiA91jxJ6AboEFNH6FOVaRZXJFZsYsHGwQKbpsi4opKHUp90CZ
-	 PZLnTMhxRNMCgNb8XuExzadN0nqka+taz0FSMRjEQZwFFmqhLGnquetDE2qUihKtDXw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585922;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
-	b=3Qa2GFnT45iEdcHr1j/w46gK6m/Go5wYzeH+Q1zGcNmtST2OyYcB31Xw2Ck/3PHFeNAR
-	 3GE8GQ77H3CzHjYhGOj9K29z163iWLhrYYtcg7daZSEz/tuJn+OKZzFrezoRTi7+b04+R
-	 0/p4KxGvlx6H4JzxZC5cxUfaS0AdLwnSUglzk3qys4Ych6rWAqcrkZn11Rv+Wks0PYLYa
-	 voaztKQfXSgwj8wPHuhxQZ13pLq2LyAzLGHzCQ2XtGVA5UKpMI84odHNlyNSubioXMigO
-	 ci4CRR8dMzL/P+oUTImGMBclvxDOhbV9Yxnj9gHY6+KPBL5bM/Bq8zM+h+PcpZd6ggA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QbmtYWNP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.65
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012065.outbound.protection.outlook.com [52.101.66.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13810606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13810606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QbmtYWNP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WlPqalyi1os8VmW1TgW00NiThANdJAbckv21IIe2a/8Q1aTVQaLWQBttKhKl4jihtgaTbbu1JrvZkTlWljVxDY7746xG5RXHlgB0iPZsy7YpedoUm3oFm0exp/lcXYs1x0KEeAenqhHVczWUJNXxn/l9t1xWdytQiZ2aYicUbl0MU2G0IhCnLllt38NOi+xO9m0PtD4x6EujKZZ7juEWnpvnJja13D5HKdcgD7lSzU1RDjymlc0BTE4K89Yu7sosb86q/5nvwGipeRG8vpxciZbToR2BeA2OZs18UjYqyAP4lEJodQFFST0UrZsDJ5cBa7TFvmbuOK81OsN4+Qfodg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
- b=Z5M05LWMnL/eg6ZRJ+3gvRXQdWfeWk2EV6cJjzRX5qW2NckvhhE8RFAphFNjHeUXJavVH1Iv4fdCPe3as2eKY0XG9XWULKHmK4X7VP6jXO1vajTyq0GceeIDzxUSO3v/tdMLaVIzGWePl4fm7dmMIAC0SIyQ37TnbEjTqcqyB6yyQUzUEumsLNm1KlGv6vEM5GJwbXxvJOLAO/OpA71CgFxOWXv8veckjz3Kwsum5+4kyjYkdkmNAvnb3Z54pzOw3ShM2xyi0Smlk9iTmVvGI+g3HF8dYk1xmQwgs60v0WncZsrX3lbTmDkUsiNQQUbzDJj5Xg0HsQ/4Chd1RqIxWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fslYYJMZnQGxCt+lQt6z014UJ1elzcfXfCB+DhrbMnA=;
- b=QbmtYWNPRKjtyukNSHDw8M4nkObgLd8FjpDEWFe/1YqFMxWMhgCYO/XAxeT0Vh10XDXQgljkW70tlBiUNeeuxtchdwgAjQ9gr2Kf1QOymSqDFXQC9+qULXG6vvhe07qJgjKfpbncjqVXPCr63sMH/ZuWNnhBy2TrynePRifuZmaZLPKlmO0H6FUgMbOZPfjzYwxUI7Ab5j34X+n/K/oNFt1vHQcw1O36oxWCmiCUX8lrzn70M4NPTtV7MlptKKQLf6zYTuEmyEGGplfUqd2JAW1KxoAm0hNjTWg8q2ArsVIQq2GeekAil4masW1nNqrQvC1ud7kUuQynxm9GM7QYlQ==
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- (2603:10a6:20b:7da::11) by AMZPR04MB527544.eurprd04.prod.outlook.com with
- HTTP via P2P; Fri, 18 Dec 2026 09:25:19 +0000
-Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
- ([fe80::47e:af5a:c2c:93bb%6]) with mapi id 15.21.0709.005; Fri, 18 Dec 2026
- 09:25:19 +0000
-From: Sherry Sun <sherry.sun@nxp.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
-CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"imx@lists.linux.dev" <imx@lists.linux.dev>, "robh@kernel.org"
-	<robh@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"Frank.Li@kernel.org" <Frank.Li@kernel.org>
-Subject: RE: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
- connector
-Thread-Topic: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
- connector
-Thread-Index: AQHdjsVP1IjVZqmDDE+1mUMKEKTGLbdicDwAgAASCHA=
-Date: Fri, 18 Dec 2026 09:25:19 +0000
-Message-ID:
- <AMBPR04MB484752DD6C1F308074B1A6D57C925C2@AMBPR04MB484752.eurprd04.prod.outlook.com>
-References: <20261218-imx8-m2-v1-0-f7607dc37f5c@nxp.com>
- <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
- <sashiko-outbox-276965@kernel.org>
-In-Reply-To: <sashiko-outbox-276965@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|AMZPR04MB527544:EE_
-x-ms-publictraffictype: Email
-client-request-id: 97c3e6d7-4547-4f06-aba5-c8758280e48b
-request-id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
-x-ms-office365-filtering-correlation-id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|19092799006|1800799024|376014|366016|23010399003|11063799006|56012099006|4143699003|5023799004|6133799003|3023799007|38070700021|18002099003|22082099003|261021121427099003|261022113327099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
-x-microsoft-antispam-message-info:
- J2DXD9lHbx+FIyDgSZUrXXvinG5Ix/iVkxHqs2o3FScSX95GY8kutzJuxmDshve1d88UxjCzJE0EzPegsuzuh12uOkg3LjuWLYmGogJh32jrMxZEgkrorFkOwjTCpXSkGq9kwrOxCMAT3HFbRIxHV2m+6ZG7FdqkqqdzTFS/mSZGZX/ni9HRtWGb2vAUaPJWX0XyFEgXXk73iu4XD/b1fEW1PrMkJMNfxzFDuPOHc6FvEm3cTEUJdafYjUaevU6jRoX8XAANsjo7P76qkxnd4TuRoXsRyruPFl3XIVjJAPu3kJFk3T2wjCVvXnAhdj06KKioL6blttUzq3cOeBLj+I8s74Nu/O4DKDuP11o/nyEuryLN66tWJW3c+w9KzDq5+SWjHeX4a2f0yX+61isrkdus9W/JABfcQd093I8lbmxPxh+RCUhhTTyZ3mvIzIb3xIY5joZTiSjmSLXFXHHtx9nvTzgfhDSxUVj4okhQgoYBeCcpZoVkTxJXAVl7znSyEIJOjZ+eD5qbVsViMbLS+LM/HbltE6MZWd8w5Q7TPUwsBB3YbMA1fKqTUZK6KlwtLVabrRFRror6R1KrCXg//IbExpbN63rEQKnvN9O06ysxV4Gmpm3CU6It53bUwvfPxAMy9nHGI+ipGCqN4z/5aNqs9YrI+h3dro6XqKFawBhNABsp7b07B/8SREhSCPSteXsXg7xgL9k6ZNZLRfbUNABorcs5NQZNKdAztL1/DEI=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(5023799004)(6133799003)(3023799007)(38070700021)(18002099003)(22082099003)(261021121427099003)(261022113327099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?XPikklygJU00lU9S4sE5rdqTnrNTCtJqTnFLWOI81ZzCh9YuWqicCWAKnK6Y?=
- =?us-ascii?Q?e4BKDLgYKqvNSu0rJ96RBr6mh1szdJtef8UsEWWmwsIXsZkSInI6jFKvNHeT?=
- =?us-ascii?Q?GPiqrACDmzTr4AWZ+YLAdscp/gIYhwiICl8c9hmZWM3iwed3Y+ShGBLgSl3v?=
- =?us-ascii?Q?BwqgR91oYBNepazh6WpPzo+PSiwSkQevLwoR34FGB0cq3/GqDIPy7oPE84B6?=
- =?us-ascii?Q?z6A7iCLjsPWAnzFZY/d7qJykstQkU1NPZUgV9x43LMzPDxQFz+D371CcM+bZ?=
- =?us-ascii?Q?BiwbTQ+Ak+TpI6oxDnRQsO03dpi10VgC2r70oDJaCCU3xZaGYL947Xcjer22?=
- =?us-ascii?Q?Q6aKPJXh8LqGmDwNyRIubXIHifuIU/phVEzUbSY233AsqRsMQycHWEo7JuS9?=
- =?us-ascii?Q?f8BMiv4g79hy4LE40ix7JAuOvqhTJ+CqVJ5Ks2qLq9wbl+Jg52GDiU6I2GDd?=
- =?us-ascii?Q?j4ZT+44wDyj7E2eyb7ct6WNXS+rgdtCL6f1l58Cvuxp5tQ1sMhC3D0Dl18tC?=
- =?us-ascii?Q?TTeH1uRjVTBz2woaYbA53JIiVhtJXoyc6iefF+5VqkV/Nas5h69DeY3ljT66?=
- =?us-ascii?Q?SOJtiHM2msB3MOUNAjJFjYr54zS+tPQub/cAmU3bgyZTmzl3OKJGUpgiqxef?=
- =?us-ascii?Q?GcGvhREogzX3rpG+TiBOx0RfC9174h0+J2IlcVTcC/axMD9v3UqNRZePBxll?=
- =?us-ascii?Q?tyLk+eneZzGRQQ0qkjYdC2Z3MUQ3N/pyyc4hTVQ+glW+ex9bgTk94fjWQ8IS?=
- =?us-ascii?Q?boXp9kOYwoTJGN4P7F4cul4mGrnozQtVcNrhrTaw9qovftMy7wWeiHy1y12N?=
- =?us-ascii?Q?WnZN1cL5pDJ53A3oKHARrvAwGemRE1JzqTGE77SJIuIAPKNqjv8lXkM0qxLn?=
- =?us-ascii?Q?T4ij40/oAf7FHBRwxdn4EBs4bwBOGzorHfXARAWpyrK26qj65rjUaGIAk5tK?=
- =?us-ascii?Q?wlSmMHzIGkhKSLbxJ24efHoHjlBJOYQNbre2801eDo2hh6uXdssBd5E+OZsz?=
- =?us-ascii?Q?AaQsrqSnA82j1OTSpvz5/Z+d2JQtbSR8npJH0oKXd56Biq6HPP1VUMV8l1Eq?=
- =?us-ascii?Q?abUisAcOFDPDvCMarjiqwKFSdO4Pp2alZX9X5oxVQMvlWFOxODoviDSVJshf?=
- =?us-ascii?Q?rsMNZc4EkYSFGN9lmvtnnxqwxw3NNjYh5Iklxh8ELSsRxr9H2P0IOdBtlvc6?=
- =?us-ascii?Q?kmEJN9h00XOBeJmYZNFSkWp+W1PawDP2rQikOm+8csSduZTeE214Bju71r+g?=
- =?us-ascii?Q?L5vi/hc4eEtPAsuzX1w+kxAmBpXpWqjPnggCFZK8UiCgBo1RV/10HJiFtzLQ?=
- =?us-ascii?Q?dvhrCV6O7kHQVpyLRY84P1mAsPOt0AWD+MRBuXKUoYhSYgtK2tQvy1gtrgVw?=
- =?us-ascii?Q?TEsnNABd8BSXY0xACkN6UiavTVJTETL2TMBlf0i8iiErsnogIXF7mF4iXrMe?=
- =?us-ascii?Q?oOBVLL54vMe9ZL0HYdXGqVg6YOvWadJ9pahCT3c8Cwmw08scwmPIVlPQ0tlM?=
- =?us-ascii?Q?6IBqB7btg/hpMZA6cbez6tJZo8Ox/F1VlWbLTFjQxISWy+VYm7egN4R4yoU9?=
- =?us-ascii?Q?LrNNuxKDUKBVTiJWHs0UZ4nzibpsMBTgOJe3avhvMW82ba3QOPPObel9rKen?=
- =?us-ascii?Q?KRvWdK9LhsOGqJwMN2FN4gUrS7AWcFm0qLIiodjyp9HPkCxg2fvVPcAYaPKB?=
- =?us-ascii?Q?m0aHK2rJXDButjJTHnTk3FSfHZckA/xMupEGZfpF7+EVzmNC?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797585926;
+	b=xd9rdEOW3O73bYtAuatQUyZ14X5NNQlKdc4qCvDIlSDwBOVaGSZcOn5LOhxJ7r1ojosB
+	 PepacdKePM6+JRp6uc5DlE6KbQui7tBzseFpguz8phFVYkpD6t+SHU6kSIIykZgreJB5L
+	 yOGOHbaG/+UG0sbHNTmq/xcxlqODqf2iEY9C2axPgtkQuVML2RjMhrMCjgG0MzXjqcA+p
+	 cZIGUa83YUvzorEg1yG5I0jXM7KAPWbQBkprzDzF1Nn8YUxxD4loBpULK2rnVHsnPiI1H
+	 IzQLiX+v96qrr5NEwZN54AfmP/LcdxgE24AZuYc1m6Wu7cnyk0l/uBIR7oCnMDv2fGg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585926;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=IZs/oltlFfS8EIm4WLdbLbTjpyp9nqJlXWIH7D4GpX8=;
+	b=z8+Uufrai32jeyLhftvvB8P3xnQbkbXYTzvZ68ThyNnAuZrxP3mbIL0nCcMJArZQRHFl
+	 8KDaTTREi8QOtWRj95MZEarhRyJmx1WXNT02IVU9cnNMYj/4k+Ux46IHJbn9M8OFgFZ1a
+	 a5+jRaBf62upMgZmjWNEvLe7bfungV8QW4f1Qb09pfn7pc8jDjI7lWHawFy04lQc67yi0
+	 K5++CR2A/DFz68xIL/4KByhgamkJwmnPIphivwADZxDKMv+EY4qETRVPba1n2EaGpr+la
+	 ACQlEuPBnm5uEjN6YRap+gG7zTS1p7CjADlePP0kOJff36E9HnAAE0ttdgJTeHgFzQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=krgm.moe;
+	spf=pass smtp.mailfrom=krgm.moe;
+	arc=none smtp.remote-ip=103.47.186.116
+Received: from krgm.moe (krgm.moe [103.47.186.116])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57A46606A691;
+	Fri, 18 Dec 2026 09:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A46606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
+Received: from [10.42.0.96] (unknown [114.242.206.180])
+	by krgm.moe (Postfix) with ESMTPSA id 48AB4819;
+	Fri, 18 Dec 2026 14:55:17 +0530 (IST)
+From: SignKirigami <prcups@krgm.moe>
+Date: Fri, 18 Dec 2026 17:23:36 +0800
+Subject: [PATCH 1/2] dt-bindings: pinctrl: Add Qualcomm Netrani TLMM
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -150,173 +42,193 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 595b32d7-d9fa-40ec-4533-08df5ce8d5c1
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 09:25:19.7912
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: bf85pe9vqG2eRPPxx97J8Cy1ZlJaWSUmpptyWUld9eDgT7azNn+axGbe7S07fQXBlQFGbSZyPBzUBKO4lZWkPg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB527544
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-netrani-tlmm-v1-1-17d3fa056367@krgm.moe>
+References: <20261218-netrani-tlmm-v1-0-17d3fa056367@krgm.moe>
+In-Reply-To: <20261218-netrani-tlmm-v1-0-17d3fa056367@krgm.moe>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ SignKirigami <prcups@krgm.moe>
+X-Mailer: b4 0.15.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5496; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=fqL3Q6GQayPH6IrxWbKfeel8KJoBjofyWIi9aNNDl3M=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrJPu4abtCoOs1J9wlVgaVULGMccaBGIURhDZVh
+ sDlPtbM/bGJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCayT7uBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmPE4wv+Nlm3WK2ruRSPJD0lH4sZbX8lKbSk4L8
+ dbRln/LBh88HLCvZwV6Y5ZslbG7kNKjMIwSyInx/yNKD7v2u6eVzTQjmg/4aIoBa1nE3ZoLTFYf
+ IEECXyeX+ACN20JUu9ssNMstioRCWQ0U/i/bH3OFDQkL7wx1+sGSuonDJPj4oHAvPt/4W1omeQ7
+ mwYk6GihbyVnif0fuK7kL8DVyOxBG7LW7SZQHvu86mL00I0IrNaQuEFH/jkOWgBO4gjMCM+TwFC
+ KuzMOcpsTCoK5i4ZntFXD/XMzaKL3b8XAO2h9+l/zTIMos/EmfV/ka4bhzpe7M//NOOlmSh1/Ud
+ Q805Lqfu/262U/cId4zOwaI1uuLKrd5xvoKePnTqoHz9e4rSdhtbV4eEdRJR2iVjQ+5GiXO9e5f
+ vI0YItGozPRuc25c2bLUeXCHksDniazxcRysZX83r69vbKnsYbcwz6133DzQgm+xSPa9TgOu8Ig
+ /mNZKyspofSAB3732Sxo4wHDPqfEEoM
+X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
+ fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
-> Subject: Re: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 K=
-ey E
-> connector
->=20
-> Thank you for your contribution! Sashiko AI review found 2 potential issu=
-es to
-> consider:
-> - [Medium] arm64: dts: imx8dxl-evk: PCIe defer without pwrseq-m2 and DT
->   ABI break
-> - [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 GPIO toggled on cached
->   pca953x in noirq PM
-> --
->=20
-> commit faf366058763c97d6240a4ce8e180670383a2cfc
-> Author: Sherry Sun <sherry.sun@nxp.com>
->=20
-> arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
->=20
-> This commit adds a pcie-m2-e-connector node for the i.MX8DXL-EVK M.2 Key
-> E slot, links it to pcieb_port0 and lpuart1 via OF-graph endpoints, and
-> removes reg_pcieb, the legacy PCIe power supply properties, and the stati=
-c
-> bluetooth child node.
->=20
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > index 71eff3efa6d32..d2dd83cd60001 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> > @@ -42,6 +42,37 @@ memory@80000000 {
-> >  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
-> >  	};
-> >
-> > +	m2-connector {
-> > +		compatible =3D "pcie-m2-e-connector";
-> > +		vpcie3v3-supply =3D <&reg_3v3>;
-> > +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
->=20
-> [Severity: Medium]
-> Can moving pca6416_1 pin 13 to w-disable1-gpios cause W_DISABLE1# writes
-> to be silently dropped during system suspend and resume?
->=20
-> pca6416_1 uses gpio-pca953x with normal PM ops, so pca953x_suspend()
-> sets its regmap to cache-only before imx_pcie_suspend_noirq() runs, and
-> pca953x_resume() runs after imx_pcie_resume_noirq().  Previously
-> vpcie3v3aux-supply kept reg_pcieb enabled across suspend/resume.
->=20
-> During suspend_noirq, imx_pcie_host_exit() ->
-> pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() toggles
-> w_disable1_gpio while cache_only is set, so _regmap_write() only marks th=
-e
-> cache dirty without an I2C transfer and leaves W_DISABLE1# unasserted.
->=20
-> On resume_noirq, deasserting W_DISABLE1# is also cached.  If pca6416_1
-> lost power or reset during suspend, W_DISABLE1# will not be driven in
-> hardware before PERST# deassertion and dw_pcie_wait_for_link(), which can
-> break PCIe link-up.
+Describe the Netrani top-level pin controller, including GPIO,
+peripheral mux functions, eGPIO selection and dedicated SD/UFS pins.
 
-i.MX8DXL-EVK board installs the M.2 pcie9098 WiFi card by default, pcie9098
-is wakeup capable and can signal PME from D3cold. So skip_pwrctrl_off flag
-will be set ture before suspend, so the slot stays powered and neither susp=
-end
-nor resume writes W_DISABLE1#. Even if slot power-off is not skipped, the G=
-PIO
-writes are coalesced in the cache and the pin stays deasserted as long as t=
-he
-expander retains its state.
-If the IO expander loses power or is reset, the old vpcie3v3aux-supply vote
-would not restore its output before link training either. That is a PM orde=
-ring
-concern instead of  a regression introduced by this patch.
+Signed-off-by: SignKirigami <prcups@krgm.moe>
+---
+ .../bindings/pinctrl/qcom,netrani-tlmm.yaml        | 144 +++++++++++++++++++++
+ 1 file changed, 144 insertions(+)
 
->=20
-> [ ... ]
->=20
-> > @@ -623,8 +645,10 @@ &lpuart1 {
-> >  	pinctrl-0 =3D <&pinctrl_lpuart1>;
-> >  	status =3D "okay";
-> >
-> > -	bluetooth {
-> > -		compatible =3D "nxp,88w8987-bt";
-> > +	port {
-> > +		lpuart1_ep: endpoint {
-> > +			remote-endpoint =3D <&m2_e_uart_ep>;
-> > +		};
-> >  	};
-> >  };
-> >
-> > @@ -677,9 +701,6 @@ &pcie0 {
-> >  	pinctrl-names =3D "default";
-> >  	/* This property is deprecated, use reset-gpios from the Root Port
-> node. */
-> >  	reset-gpio =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
-> > -	/* This property is deprecated, use power supply from the Root Port
-> node. */
-> > -	vpcie-supply =3D <&reg_pcieb>;
-> > -	vpcie3v3aux-supply =3D <&reg_pcieb>;
-> >  	status =3D "okay";
-> >  };
-> >
-> > @@ -693,8 +714,12 @@ &pcie0_ep {
-> >
-> >  &pcieb_port0 {
-> >  	reset-gpios =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
-> > -	vpcie3v3-supply =3D <&reg_pcieb>;
-> > -	vpcie3v3aux-supply =3D <&reg_pcieb>;
-> > +
-> > +	port {
-> > +		pcieb_port0_ep: endpoint {
-> > +			remote-endpoint =3D <&m2_e_pcie_ep>;
-> > +		};
-> > +	};
-> >  };
->=20
-> [Severity: Medium]
-> Does replacing the direct supplies on pcieb_port0 with an OF-graph link b=
-reak
-> PCIe probing when CONFIG_POWER_SEQUENCING_PCIE_M2 is disabled?
->=20
-> With an OF-graph port present, slot_pwrctrl_probe() calls
-> devm_pwrseq_get(dev, "pcie") instead of requesting supplies directly,
-> returning -EPROBE_DEFER indefinitely and blocking
-> pci_pwrctrl_power_on_devices() in imx_pcie_host_init().
->=20
-> CONFIG_PCI_IMX6_HOST selects PCI_PWRCTRL_GENERIC without selecting
-> POWER_SEQUENCING_PCIE_M2, and POWER_SEQUENCING_PCIE_M2 has no
-> Kconfig default, so existing configs updated with olddefconfig leave it
-> disabled.
->=20
-> Deleting reg_pcieb, the legacy supplies on pcie0 (retained in commit
-> c4dad11102b3 ("arm64: dts: imx8dxl/qm/qxp: Add power supply properties
-> to Root Port node")), and the static bluetooth child node on lpuart1 also
-> breaks DT backwards compatibility for PCIe and Bluetooth on older kernels=
-.
->=20
-> Even with pwrseq-pcie-m2 enabled, Bluetooth serdev creation is now limite=
-d
-> to PCI IDs in pwrseq_m2_pci_ids[], contradicting the commit message claim
-> that this change has no side effects.
+diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,netrani-tlmm.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,netrani-tlmm.yaml
+new file mode 100644
+index 0000000000..10c8ee2928
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/qcom,netrani-tlmm.yaml
+@@ -0,0 +1,144 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/qcom,netrani-tlmm.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Technologies, Inc. Netrani TLMM block
++
++maintainers:
++  - SignKirigami <prcups@krgm.moe>
++
++description:
++  Top Level Mode Multiplexer pin controller in Qualcomm Netrani SoC.
++
++allOf:
++  - $ref: /schemas/pinctrl/qcom,tlmm-common.yaml#
++
++properties:
++  compatible:
++    const: qcom,netrani-tlmm
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  gpio-reserved-ranges:
++    minItems: 1
++    maxItems: 71
++
++  gpio-line-names:
++    maxItems: 141
++
++patternProperties:
++  "-state$":
++    oneOf:
++      - $ref: "#/$defs/qcom-netrani-tlmm-state"
++      - patternProperties:
++          "-pins$":
++            $ref: "#/$defs/qcom-netrani-tlmm-state"
++        additionalProperties: false
++
++$defs:
++  qcom-netrani-tlmm-state:
++    type: object
++    description:
++      Pinctrl node's client devices use subnodes for desired pin configuration.
++      Client device subnodes use below standard properties.
++    $ref: qcom,tlmm-common.yaml#/$defs/qcom-tlmm-state
++    unevaluatedProperties: false
++
++    properties:
++      pins:
++        description:
++          List of gpio pins affected by the properties specified in this
++          subnode.
++        items:
++          oneOf:
++            - pattern: "^gpio([0-9]|[1-9][0-9]|1[0-3][0-9]|140)$"
++            - enum:
++                - sdc1_clk
++                - sdc1_cmd
++                - sdc1_data
++                - sdc1_rclk
++                - sdc2_clk
++                - sdc2_cmd
++                - sdc2_data
++                - ufs_reset
++        minItems: 1
++        maxItems: 36
++
++      function:
++        description:
++          Specify the alternative function to be configured for the specified
++          pins.
++        enum: [ gpio, pcie0_clk_req, qspi0, qspi1, qspi2,
++                qspi3, qspi_clk, qspi_cs_n, atest_char, atest_usb0,
++                audio_ref_clk, cam_mclk, cci_async_in0, cci_i2c, cci,
++                cmu_rng, coex_uart1_rx, coex_uart1_tx, cri_trng, dbg_out_clk,
++                ddr_bist, ddr_pxi0_test, ddr_pxi1_test, dp0_hot_plug, gcc_gp1_clk,
++                gcc_gp2_clk, gcc_gp3_clk, gp_mn, gp_pdm_mira, gp_pdm_mirb,
++                grfc0, grfc0_mira, grfc1, grfc2, grfc3, grfc4, grfc5, grfc6,
++                grfc7, grfc8, grfc9, grfc10, grfc11, grfc12,
++                host2wlan_sol_mira, host2wlan_sol_mirb, i2s0_data0,
++                i2s0_data1, i2s0_sck, i2s0_ws, ibi_i3c_qup0, ibi_i3c_qup1,
++                jitter_bist_ref, mdp_vsync0_out, mdp_vsync1_out, mdp_vsync2_out, mdp_vsync3_out,
++                mdp_vsync_e, mdp_vsync_p, mdp_vsync_s, nav_gpio0, nav_gpio1,
++                nav_gpio2, phase_flag, pll_bist_sync, pll_clk_aux, prng_rosc,
++                qdss_cti_trig0, qdss_cti_trig1, qdss_gpio, qlink0_enable, qlink0_request,
++                qlink0_wmss_reset, qlink1_enable, qlink1_request, qlink1_wmss_reset, qup0_se0,
++                qup0_se1, qup0_se2, qup0_se3, qup0_se4, qup0_se5,
++                qup1_se0, qup1_se1, qup1_se2, qup1_se3, qup1_se5, rffe0_clk,
++                rffe0_data, rffe1_clk, rffe1_data, rffe2_clk, rffe2_data,
++                rffe3_clk, rffe3_data, rffe4_clk, rffe4_data,
++                sd_write_protect, tb_trig_sdc1, tb_trig_sdc2, tgu_ch0_trigout,
++                tgu_ch1_trigout, tgu_ch2_trigout, tgu_ch3_trigout, tmess_prng,
++                tsense_pwm1_out, tsense_pwm2_out,
++                uim0, uim1, usb0_hs_ac, usb0_phy_ps, vfr_0_mira,
++                vfr_0_mirb, vfr_1, vsense_trigger_mirnat, wlan1_adc_dtest0, wlan1_adc_dtest1,
++                wlan2_adc_dtest0, wlan2_adc_dtest1, egpio ]
++
++    required:
++      - pins
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    tlmm: pinctrl@f100000 {
++        compatible = "qcom,netrani-tlmm";
++        reg = <0x0f100000 0x300000>;
++        interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
++        gpio-controller;
++        #gpio-cells = <2>;
++        gpio-ranges = <&tlmm 0 0 142>;
++        interrupt-controller;
++        #interrupt-cells = <2>;
++
++        gpio-wo-state {
++            pins = "gpio1";
++            function = "gpio";
++        };
++
++        uart-w-state {
++            rx-pins {
++                pins = "gpio23";
++                function = "qup0_se3";
++                bias-pull-up;
++            };
++
++            tx-pins {
++                pins = "gpio22";
++                function = "qup0_se3";
++                bias-disable;
++            };
++        };
++    };
++...
 
-The pci slot driver requires a matching power sequencer and defers probe if
-none is available. But POWER_SEQUENCING_PCIE_M2=3Dm is currently enabled in
-the arm64 defconfig.
+-- 
+2.56.1
 
-And older kernels won't follow the connector graph and will no longer contr=
-ol the
-slot through the host's vpcie-supply. However, that is the new-DTB/old-kern=
-el
-combination. The DT ABI guarantee is that newer kernels continue to work wi=
-th
-older DTBs; seems it does not require older kernels to support newer DTBs.
-
-We cannot guarantee all DTB changes work for the olddefconfig. New config a=
-long
-with new kernel should be used for this new DTB.
-
-Best Regards
-Sherry
