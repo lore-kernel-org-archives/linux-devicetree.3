@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591671;
-	b=Qpk5/4QKQj9mHIAmoTY6Sr3btUh4uz0npU0yNhzspraWB+/Pbk5t7vuB96wEYz1/lM5n
-	 h5eH2A7wIe+Gr3Gx5fAAyFjprvwa3IE8oU4KuDK5zd7jCyg+rzRKzYfIIX7+jYIl1gWc/
-	 Iu/SeAsFx04UaXhPZIGkl+HbyUiMtd8j3qbQiDYf1WBndbH7uvatuD3bc1t4JbQJwaLAV
-	 D7v83/7VKPr2ik0jsqyOBI4kL527rGBUspzenq5+xLRqWRQ3+t2oBZOAM4NG9l0Ns6X2E
-	 iNKfI/xiWDWcFw46lRRaMkv1QHO4nLdK2r8X+90J+eUuWBt59LMJ6elC5GjfLUk2htw==
+	t=1797591853;
+	b=47+xYz+LOItfHoITiwCS1KA8CK24ctCV2DK0KnBz/7/+opnyqeHxfMnTLjTzKMxf2Vnv
+	 IQXGmycMMDFbay/M72q0YlS6df9NVBSdt2w8R5YeH2+YIOfuvWQYjpJ/dHJf0bibLy8id
+	 kUguX1bsmBf1ECkfg5gdpWEF8PH3nvzuBaJUC7GnSRdb80+yncfYT3Qv041KU6AvRmbT3
+	 U49HhkFzUjh6Age+yJ629TrRbcKY8naA/Jb4hlc+r11r05OZoIfxYA1DYCXWZot9faeTm
+	 ifIFrYS1UCNjn9+mmAGMj3zS0ydDczF0dT+EggmyiNPH8NnAbyeOYcdwIs08V5o9Sgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591671;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=79c0aGJwZ5uvEDRP39D5jIl9welK3n8P+gS21RydAuk=;
-	b=RPW4+uWFEPa28OkCcBZ2v1uMsQo8R8ZUYD5jBCPgCzU7SjA7kVrVkOSC2ix/PDMrva0A
-	 nsSxHbar/INx8FAaP5Huu2FW/Vkp34V1Iv7i6IZ+TFI8B96eG6EPjgmHf5dAaAifx2yWS
-	 HmiaMTwr0Av6YLLlOLZaBOSNbJKKK05ESoCv6b1QKDTrWOXcO8w7X6N/27x5Fz7g2xLTK
-	 xwjlgcJg5BlcsKUFyn3sgOtCsvP6IYvOSsteatazc9/EusRqq68z2MFXm7ppxtfksfUuU
-	 YcGj2SfZ+KIkH/L48amCNLZljdXq28IQVYkBn8tu+BY59vT5gpV0f6EamxgBkuodB7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591853;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=109W+hnh/K+Uc+v3plvvRl1NxRgQZHRETkP3C7sRNnc=;
+	b=c48he3NPQBECn5MLYL2IWtrybpruS/E6zvAGfYxWVX3c3qKkqFCGDIXfoisaexSPzvVp
+	 Ztg6Vilal/Upw+C8NLa3nJg5qsZKHNcsLWoo5Z8Og1q4AlNBsvZ1Y8NLnvWI2bLSO9oQX
+	 u3P+pHgoNiSV1IxaseZADswUdCAO2Hj9cC4bU3TbjBSVGdyBp2j+c7SDg61K/q+Pm7fVS
+	 yAMuk3hwR0vK7BqslvUiX5umdC59xLAKHsqc2Rg+yKzdxpqlnLJwHT4gVPP9CRHrlDeZO
+	 fRJj1FQJRvqEsp1PAAij3GqbCQRZ7uCvqK1uXsqJfIKgBZs5EaSWQDmIn8yXbL6pFUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggYFx+W5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTeGxBF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7667606A32D;
-	Fri, 18 Dec 2026 11:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B07606A32E;
+	Fri, 18 Dec 2026 11:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggYFx+W5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8291F000D9;
-	Fri, 18 Dec 2026 11:01:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTeGxBF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956351F000D9;
+	Fri, 18 Dec 2026 11:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591671;
-	bh=79c0aGJwZ5uvEDRP39D5jIl9welK3n8P+gS21RydAuk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ggYFx+W5gV3DsfZEDcrchNUb0HbhGitpKI2ukUNa4Iw0kIyK+Cbn1g0A2/r1g5jgF
-	 69lIPG9CFrA1MTtJO9NA9HuOviC9d272Pb6G8/9bZkYNCNojVxagj5DWOGLHWXHnaJ
-	 Ogcipl0tNx8Tg+k+Fm97xQYkysQXV7qgr3MXbeNJeMjNEnBG41bi/zhS+rSasfs23A
-	 DR10I5pVsPe83NoT24WUpIBg2DxLvO0yVhYgRV9GiVYhwJX6FV+6QrIRm7jbu8nq39
-	 h/ccu2nmmptEzQelAXUkCSrEuu1yXNZ6MwBe/GAvU2nJTwLVtNO/XVZT9zBfEc/qs/
-	 KrggGSh1/4idg==
-Message-ID: <sashiko-outbox-277399@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/8] clk: qcom: camcc-nord: Add MMNoC voting for camera
- titan top GDSC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-4-b4865dc93199@oss.qualcomm.com>
-References: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com>
- <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-4-b4865dc93199@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797591852;
+	bh=109W+hnh/K+Uc+v3plvvRl1NxRgQZHRETkP3C7sRNnc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=TTeGxBF3Tl/Q1ZtcQapRYxAxn/IfqucuWsxAX311AhrisXGRqlI9KeYJ6ZGfUdmVA
+	 Y6gmI56SxAYLrT9RcPt2V/DA58efDAMQGyTUpCAT7L1ZrAp1NOHgUU0PpfZSzKF6qd
+	 bSp3NU6ec/zlXgthjl0CweHQrZCZDM9GSip6NnWyZrzS8bfn9PGPE9xNbxpndZNX9E
+	 36LyGPMibnkxA2zaVpNVi80Auwjui1rJKIiAyq6AokZ8TJDLpckQOli6JGJ4znOnXC
+	 XSkW293zpX3xltuG3Gf0MIRdwhK8mlqiD7WQyd3OdE503loGq+BkaquayLtDqyLu/X
+	 HimamLzCUALvQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,32 +49,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 11:01:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 5/9] dma-mapping: Introduce lendable-dma-pool
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org, 
+ akpm@linux-foundation.org, m.szyprowski@samsung.com, jenswi@kernel.org, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ mark.rutland@arm.com, robin.murphy@arm.com, ryan.roberts@arm.com, 
+ sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org, 
+ thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com, 
+ linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+ iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261210175209.224169-6-vdonnefort@google.com>
+References: <20261210175209.224169-1-vdonnefort@google.com>
+ <20261210175209.224169-6-vdonnefort@google.com>
+Date: Fri, 18 Dec 2026 16:33:54 +0530
+Message-Id: <179759183488.13118.5897968737301215369.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=901; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=4eJJtElWIAMRkN49ncJRlwtKMemcfJqA3PhLvLaQuFI=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVheXOnFEVjj638kiBbsrGAgm2X4cZzTuFAlPF7M1eX
+ y8/tJ67o5SFQYyLQVZMkSX167dp24T+1YZaneCBmcPKBDKEgYtTACZiMIPhn1GFW7XYwgcWk/2X
+ Ji3QmHwzb4ZVlSrvuu0vVh4+u2JvZwHD//z32QqJzT+d56wwnrzw3otFf9/1PauaeHd59YHTh1Y
+ +EGQBAA==
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: qcom: camcc-nord: missing Fixes trailer on bug-fix commit
---
+> On arm64, when memory is lent to secure world (e.g. via Arm FF-A), fatal
+> CPU speculative reads can still occur while it retains a cacheable
+> direct mapping. Introduce the "lendable-dma-pool" reserved-memory CMA
+> pool to force PTE-level mappings with MEMBLOCK_PTEMAP in a specific
+> region instead of having to split the entire direct map to PTE-level.
+> 
+> Devices may use the pool via "memory-region" or "linux,cma-default":
+> 
+>   reserved-memory {
+>       #address-cells = <0x2>;
+>       #size-cells = <0x2>;
+>       ranges;
+> 
+>       linux,cma {
+>           compatible = "lendable-dma-pool";
+>           reusable;
+>           linux,cma-default;
+>           size = <0x0 0x4000000>;
+>       };
+>   };
+> 
+> Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 
-commit ce69f0b70effb75530c1f3a9f2406200451e979a
-Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
-> clk: qcom: camcc-nord: Add MMNoC voting for camera titan top GDSC
->
-> If MMNoC collapses while the camera titan top GDSC is still enabled,
-> MMNoC can get stuck, causing subsequent bandwidth requests also to
-> fail. Fix this by explicitly voting for MMNoC bandwidth while the
-> camera titan top GDSC is enabled.
->
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+-Sumit
 
-[Severity: Low]
-This looks like a bug fix for cam_cc_titan_top_gdsc.  Should this
-include:
-
-  Fixes: 9d949214ad2e ("clk: qcom: camcc: Add support for camera clock cont=
-roller for Nord")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-camcc-tita=
-n-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com?part=3D4
+-- 
+Sumit Garg <sumit.garg@kernel.org>
