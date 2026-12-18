@@ -1,64 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590774;
-	b=177zARRiIQf+aYgGfdYns2dZ/xLgeC1jMwcfXf2WvBi98I8s3NPUE3Uv87/lkFfedlLG
-	 w98QdLCEkSg8SwD5MLqKPADgUCkOzYeq5bIEEw+QNA5NLcKkKc4LWaeYiqw3OCEb1AA5i
-	 o2PhGfgCU9twirMiLfxis8ZRVK0eYfCMO90OfZ1uhPMqvqKWj1UyuyS291O1q7uirMg/D
-	 dtIqyJb0BNhjCDmGCUgoUQd7e9/3afavU1xfwZfM2Ou2enzQD3OhO2bJQtry/L/rlJEfj
-	 BLbdxvb4exi8uCHlFCYKufJ36u9a0pdY43o7J8zfLq+ehMHsRQOSSGd0iCKOGRZ5Z3g==
+	t=1797590796;
+	b=1osP0JOYxsBHb2JZ+zSvDCaU5GBMW9X9Dd8wSJ3hW2VeKx+VxUDyuKFQ0LYDC6SL15xy
+	 fsgAvYRzk56rpke1YgfLqPT7GZOaBmX2bUalA8+ybuGwGjdirWdNuCwH3RKm0AOGQB0yS
+	 RNH58M7SNNzgdOU3/FgmqIuTf640Xq8O2Wgq+xUYuLEeIA4nUfuJwPCyzWk5cj0J0iac3
+	 IthjpkAgkzIg7hzOcXV7lZgCQqzJRhkFvzHTPN1nj2JPqXHJacVll+U4Kui+r6T6Mfeed
+	 jChPXEcfhSQ9YmGt+Frhlc8IzpHaG7c+e+NcT1Cj0+yGQqBg4POquLE/YEq0CHouQIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590774;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	b=nAzQ49QQU3qsVJQCRUGsPrY+rMCpbdYTNgE1rzi1SVJJspsNjAv64cCDNiObyvSXXUTz
-	 7/oLzJUwwf+2w81f7zr4Io2HMAtoT25L/0PmejdarBD0Q5bYltDYryTS54A1RHnG8FtM0
-	 6zsqTjOMKUbaCeNoBSaXxwR2L2FvIOK98Pia0zOmrNEWbSmZ8N7DjO+AG6ubaydurpBj4
-	 X5G5sitRTabs5SggJ15f+ttb6ve4+vyZFA/P4kGxhOXEaiIyfc3ZRYtJYB88qGFkGhQIf
-	 qVJPRK84S2ETuiY66+Jv6spSZoevfHG89lCCSWv7ukA0uaKrwbPdCJX5pGv22CJJzLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lnUxA7D35UXsV3bGn7/xQlubt3sQBDEYHwv7kPY/5T4=;
+	b=wyKnPr/0R+oCfEoU4RyHNnP3DD2TU3zmMLfRNPcAFd1fE/ALrckREkcnE6BFX+ACcxP9
+	 el2Se9ERjMkAKog1KqRevkJalGQAv8DymDoA814DQNYL1J7F9kFKJj3H80GLa4qdPLcAE
+	 5FFIEBn4i1A5SpCNbmeGgVDrKFswHIx5wGLAoTPs88k6x6hiaQVXiyIX/yuqVJ4XAgwKI
+	 zsiNPsShWfOBJhmtOjnDJ2LUK9BrKqPvl6NzE2VhK3NaDRlxujwSThVx1O7j+88LqPp1Q
+	 Ryk7G2T+bZF3n2wvcCPIY8eCcdZNgiwLmNVpUFd9lEt4DH8h4UardGO1qi6x9JlZ1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H8bbs0sk;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78C606A32D;
-	Fri, 18 Dec 2026 10:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E112606A32F
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E112606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5kbR+c3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C301F000D9;
-	Fri, 18 Dec 2026 10:46:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590774;
-	bh=xHpK0k/+25FxVI1d99DwP2IQ4lB1YfyeG4aHLnrsvn4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R5kbR+c36GE7seBQaLMQW5sg322gK/9hzauxEBzGsvXOvmLi1iTVMU4ki2B9lQDFD
-	 KutLk2Gp1Tn3BtIkrE4ABnxyggs+PUXyzZ+XehPc1ErLy9z8ZtdKvYeVA366DHn16/
-	 PEoBm7aCMFqRVW6Ry4GEJ4KcLf325MC3PMLHxwprXPP/RAmkdax6PNHH2hsFdxGWIE
-	 o5qDRDgnYC3C+wbQcamuCzSL1HFk3akhLUYm4HanR0O09hc9/gw+w7oRSK/N0gcgGK
-	 7okODoABfggcXeBCHcmeYDWX3Ag6IpGw7Q4wgv8lOj3G1JIu1u4f5C5uhV7ronAPnh
-	 lU9yqWWbsUcxw==
-Date: Fri, 18 Dec 2026 11:46:11 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, 
-	rust-for-linux@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-Message-ID: <ayUMyhqLgQRsNnEu@houat>
-References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
- <20261216-drm_bridge_bindings-v1-6-6d6239c260c0@redhat.com>
- <ayJZZTkXJJR-2kD1@houat>
- <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=H8bbs0sk
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1355782f8f.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 02:46:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797590793; x=1798195593; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lnUxA7D35UXsV3bGn7/xQlubt3sQBDEYHwv7kPY/5T4=;
+        b=H8bbs0skr4XPJBxt6qNOQOFNzDMBDtmt0VBPTCtmPe0A8Lbnr4ondghvwkudEvQ21p
+         BGGy5hgHqvJNPtJ9wkVQ2teMUbzB2BIHiUkmnl4/XT8k5A1kqiVg6/hHgylHtV1mjLlz
+         2ITGv0ik+3X90I8Exust1gwynsH61gyTzqOFG5AvOBUaJngpaMYFfmgLhoLUgNys82HS
+         rSGxpWc0EXjRc6YUhLYZCsQOhJWqPsZTjHkwAAP4JzRrZ4rxLFFHg+7u4nEqG9eP1d8y
+         kMGvSzTlaIU0oWPnx38KeGLNCrqNsAO5S9IvZE7uW10YF+JILYMtU8yMn/wiCFunDcl/
+         oYhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797590793; x=1798195593;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lnUxA7D35UXsV3bGn7/xQlubt3sQBDEYHwv7kPY/5T4=;
+        b=g9yqQgdk2paKmnaTsPMxoM+mBr0Z/vXfB9H6+BUyq2KhBINtGgdSyZWGaUSvKBi3Fa
+         ZrcF+5OKKIC00y3jC1z1eYDfycJVlu4zbD5S01QCpxN98xOb02q6/GRIh0bqwtOCEfas
+         oUMba6KAnzmOvwwLnUiQuG8y8/lLfoROGgSvnRlY8D6Bs0bjDJ9/VYeySrnvHbDgf7+j
+         vRQ8isu405igm040j9+Wv+4teOGxmoxy61GGY2qEGahEP6DJ3NXKSix3y5DiTCPgZK9v
+         MZogGY7NifdetGma9llldGL6YZVC2++p+/e6K0rfuhNsH6r1Pj/PiWdUUvIEE+Y9NNnv
+         UDpQ==
+X-Gm-Message-State: AB4q+uGTQaO8AxOlTOengJWxJ8NPZRnqbYD0nSOMO3jmfNTGaAO+edaS
+	ELVqLUk/Br8CbMdY7TzOSPUn9726pRAXwo4ScLPQvkTT3rhdJqwv5MMPhcci9y1Ua8o=
+X-Gm-Gg: AZFdTZeViiHhXyvgjRk1lu9kN0h6zgf1Er6NNaOpOs4DWF3xXtrVGaUjssVZN3Eu4CX
+	DsACfx+GxU//b62DKO6oBRZFYmM/C+p1DfzSI2aG0a/cPee6woOGNYeN1mLq3LnFu+dAluHEykV
+	U3essaVYH5YLI98Aa4PUK2KA6r3mMwR2mZliGlzF35KJEwMUfUM0TJoXp27h3iqhN1Qbz1BPvCl
+	zj+mNFpItneb5+xGJVbOPuKeqy1TtywZMlIWz6daXaLBJq+CqCrNdRS7mUky/wAnU5E38qEbZE2
+	RKQKJBbiYkn6K4tzXGwg3nUWTAjwTzzH3I9tZLOZIso0M5jj6ILQFWfBKYGXDN8NNIDfiHbwmI+
+	4kMa7EdLnU4cY0e0T62yTYSSnVUjQ/QCcF5HV/fGR167AEIXKCfU3dxge7dG3HedZLn+zr2wUaF
+	dwp+iOxH9urVkOSBNE7fqV1Uid0JkQJDND1DEG9z7zlF9r/nT9FO7VNTT5o0qfhg9Uz8M3NSs8L
+	q92GN0M3rTRdkbo6Oopnup5wOmSyhOrb+Yn81Mu1/XVCJuQDCd9QYK2AumZGO+pt0V9YwNIdPpP
+	opyilQQL0wCVTLpmAhS0bP8xwup7JRvG49Cw+HL0SeXixXLEEYVFI/NNMeN2MG4nxitAb6PFCBD
+	BlAo2JUO1hblxqI1E44VVgx7huomMdbcm2GcZtIo06VyQtODgxC4=
+X-Received: by 2002:a05:600c:4e90:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bda5f671femr26066745e9.25.1797590793318;
+        Fri, 18 Dec 2026 02:46:33 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:a95b:9013:66ee:65dd? ([2a01:e0a:106d:1080:a95b:9013:66ee:65dd])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm245155445e9.4.2026.12.18.02.46.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 02:46:32 -0800 (PST)
+Message-ID: <b8089073-f86a-4e19-956f-ed680105385a@linaro.org>
+Date: Fri, 18 Dec 2026 11:46:32 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,133 +92,173 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="hlxwaesiqnugskwx"
-Content-Disposition: inline
-In-Reply-To: <DNM8W4HR1LD5.2ZMJL2C7XTJGH@kernel.org>
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 1/5] arm64: dts: qcom: sm8650: add the LPASS audio & clock
+ controllers nodes
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-1-4ea2d74eea09@linaro.org>
+ <sashiko-outbox-277343@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-277343@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/18/26 11:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] arm64: dts: qcom: sm8650: missing LPASS clock headers break DTB
+>    build
+> - [Medium] arm64: dts: qcom: sm8650: undocumented LPASS clock controller
+>    compatibles
+> - [Medium] arm64: dts: qcom: sm8650: lpass_cpu iommus count exceeds
+>    binding maxItems
+> - [Medium] arm64: dts: qcom: sm8650: lpass-va-cdc-dma-lpm 0x3000 fails
+>    MI2S_QUINARY
+> - [Low] arm64: dts: qcom: sm8650: non-generic node name audio@7b87000
+> --
+> 
+> commit 275076b293d347d99d192466d2dbe808d618ac3f
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
+> 
+> arm64: dts: qcom: sm8650: add the LPASS audio & clock controllers nodes
+> 
+> This commit adds the LPASS audio clock controller nodes and the main
+> LPASS audio controller node to sm8650.dtsi, marked as reserved because
+> they are normally handled by the ADSP.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+>> index b886d850dda07..316c942de7859 100644
+>> --- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+>> @@ -4,6 +4,8 @@
+>>    */
+>>   
+>>   #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+>> +#include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
+>> +#include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
+>>   #include <dt-bindings/clock/qcom,rpmh.h>
+> 
+> [Severity: High]
+> Do dt-bindings/clock/qcom,lpasscorecc-sm8650.h and
+> dt-bindings/clock/qcom,lpassaudiocc-sm8650.h exist in the tree yet?
+> 
+> Neither header is present under include/dt-bindings/clock/, and the
+> LPASS clock and GDSC IDs referenced by the new nodes are undefined, so
+> make dtbs fails for all SM8650 board DTBs under CONFIG_ARCH_QCOM.  The
+> clock binding headers need to land before this dtsi change.
 
---hlxwaesiqnugskwx
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 6/7] rust: drm: add bridge producer abstractions
-MIME-Version: 1.0
+Dependency listed in the cover letter
 
-On Wed, Dec 16, 2026 at 03:59:59PM +0100, Danilo Krummrich wrote:
-> On Wed Dec 16, 2026 at 10:55 AM CET, Maxime Ripard wrote:
-> >>  impl Bridge {
-> >> +    /// Allocates and initialises a new bridge, together with its dri=
-ver
-> >> +    /// data.
-> >> +    ///
-> >> +    /// The bridge is allocated with `devm_drm_bridge_alloc()` semant=
-ics: the
-> >> +    /// initial reference count is dropped when `dev` is unbound, and=
- `T` is
-> >> +    /// dropped at that point too. Use [`Registration::register`] to =
-add the
-> >> +    /// bridge to the global bridge registry.
-> >> +    pub fn new<T: BridgeFuncs>(dev: &Device, data: T, type_: Connecto=
-rType) -> Result<ARef<Self>> {
-> >> +        // SAFETY: `dev` is valid by its type invariants;
-> >> +        // `BridgeFuncsVTable::build()` returns a valid, static
-> >> +        // `drm_bridge_funcs` pointer.
-> >> +        let container =3D from_err_ptr(unsafe {
-> >> +            bindings::__devm_drm_bridge_alloc(
-> >> +                dev.as_raw(),
-> >> +                core::mem::size_of::<BridgeContainer<T>>(),
-> >> +                offset_of!(BridgeContainer<T>, bridge),
-> >> +                BridgeFuncsVTable::<T>::build(),
-> >> +            )
-> >> +        })? as *mut BridgeContainer<T>;
-> >> +
-> >> +        // SAFETY: `container` is a valid pointer to the block alloca=
-ted by
-> >> +        // `__devm_drm_bridge_alloc`, whose `data` field has not been
-> >> +        // initialised yet.
-> >> +        unsafe {
-> >> +            core::ptr::write(
-> >> +                core::ptr::addr_of_mut!((*container).data),
-> >> +                ManuallyDrop::new(data),
-> >> +            );
-> >> +        };
-> >> +
-> >> +        // SAFETY:
-> >> +        // - `dev.as_raw()` is a pointer to a valid and bound device.
-> >> +        // - `container.cast()` is a valid pointer to the initialised
-> >> +        //   `BridgeContainer<T>`.
-> >> +        to_result(unsafe {
-> >> +            // `devm_add_action_or_reset` calls `drop_bridge_data` on=
- failure,
-> >> +            // so `data` is dropped even if this registration fails.
-> >> +            // Registering after `__devm_drm_bridge_alloc` ensures de=
-vres LIFO
-> >> +            // order: `drop_bridge_data` runs before the initial brid=
-ge
-> >> +            // reference is dropped, and thus before the container is=
- freed.
-> >> +            bindings::devm_add_action_or_reset(
-> >> +                dev.as_raw(),
-> >> +                Some(drop_bridge_data::<T>),
-> >> +                container.cast(),
-> >> +            )
-> >> +        })?;
-> >
-> > I don't think that's correct. In their data, bridges might have two
-> > different types of data: the ones used related to their underlying
-> > device (clock, interrupts, etc.), and the ones to make the DRM driver
-> > work (things like mutexes, workqueues, timers, connectors possibly,
-> > etc.)
-> >
-> > The two kinds have different lifetimes. The device ones indeed need to
-> > be dropped when the device goes away and their access gated by
-> > drm_bridge_enter()/_exit(). But all the "framework" ones need to remain
-> > there and be dropped only when the last refcount to the bridge is
-> > dropped.
->=20
-> Yes, there's two lifetimes that need to be decoupled. The lifetime of the=
- core
-> data structure and the lifetime of the associated private data of the dri=
-ver.
->=20
-> The core code should take care of this by synchronizing core callbacks th=
-at
-> provide access to the associated driver's private data, such that they ca=
-n't
-> reach the driver anymore after the bridge is removed.
+> 
+> [ ... ]
+> 
+>> @@ -4820,6 +4822,24 @@ swr0: soundwire@6b10000 {
+>>   			status = "disabled";
+>>   		};
+>>   
+>> +		lpass_audiocc: clock-controller@6bc0000 {
+>> +			reg = <0 0x06bc0000 0 0x38000>;
+>> +			compatible = "qcom,sm8650-lpassaudiocc";
+> 
+> [Severity: Medium]
+> Are qcom,sm8650-lpassaudiocc, qcom,sm8650-lpassaoncc,
+> qcom,sm8650-lpasscorecc, and qcom,sm8650-lpasshm documented in a DT
+> binding schema or matched by a clock driver yet?
+> 
+> None of these four compatibles appear under
+> Documentation/devicetree/bindings/clock/ or drivers/clk/qcom/, so
+> make dtbs_check fails on all four nodes and any board enabling them
+> cannot bind the clock and power-domain providers needed by lpass_cpu.
 
-I know we discussed it a couple of times already, but still not really
-sure how it could work in practice. Let's assume the worst (I think?)
-case where the bridge is removed while a commit is happening.
+Dependency listed in the cover letter
 
-You're after the ioctl has been made, so gating any driver access there
-wouldn't prevent it. And yet, since the commit is in flight we might
-still do some things at the driver level that are important, like
-sending the vblank event.
+> 
+> [ ... ]
+> 
+>> +		lpass_cpu: audio@7b87000 {
+> 
+> [Severity: Low]
+> Should this node be named audio-controller@7b87000 instead of
+> audio@7b87000 to follow the generic DT node naming convention?
+> 
+>> +			compatible = "qcom,sm8650-lpass-cpu";
+>> +
+>> +			reg = <0 0x07b87000 0 0x68000>,
+>> +			      <0 0x07d00000 0 0x2b000>,
+>> +			      <0 0x06c80000 0 0x10000>,
+>> +			      <0 0x06b40000 0 0x2b000>,
+>> +			      <0 0x06d00000 0 0x2b000>,
+>> +			      <0 0x06d40000 0 0x3000>,
+>> +			      <0 0x06b80000 0 0x2b000>,
+>> +			      <0 0x06a40000 0 0x2b000>;
+>> +			reg-names = "lpass-hdmiif",
+>> +				    "lpass-lpaif",
+>> +				    "lpass-rxtx-cdc-dma-lpm",
+>> +				    "lpass-rxtx-lpaif",
+>> +				    "lpass-va-lpaif",
+>> +				    "lpass-va-cdc-dma-lpm",
+>> +				    "lpass-wsa-lpaif",
+>> +				    "lpass-aud-lpaif";
+> 
+> [Severity: Medium]
+> Is 0x3000 large enough for lpass-va-cdc-dma-lpm when MI2S_QUINARY is
+> enabled?
+> 
+> In sound/soc/qcom/lpass-sm8650.c, sm8650_lpaif_mi2s_desc maps MI2S_QUINARY
+> to LPASS_VA_CDC_LPM.  lpass_platform_allocate_lpm() requires
+> LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2 (0x4000) bytes and returns -EINVAL
+> otherwise, failing probe on any SM8650 board that enables MI2S_QUINARY.
+> 
+> Since lpass_vamacro starts at 0x06d44000, either this region should be
+> 0x4000 if hardware exposes 16 KiB or the driver allocation check needs
+> to be updated for 12 KiB.
 
-drm_bridge_enter is pretty new, so I don't think its usage reflects what
-drivers need for now, but if we consider drm_dev_enter/_exit instead we
-have things like:
-https://elixir.bootlin.com/linux/v7.3.6/source/drivers/gpu/drm/amd/amdgpu/a=
-mdgpu_gem.c#L130
+Will check
 
-However, that's true that the vast majority of drivers just don't bother
-and abort everything when drm_dev_enter() fails, so maybe it will be
-good enough for now.
+> 
+> [ ... ]
+> 
+>> +			iommus = <&apps_smmu 0x1100 0>,
+>> +				 <&apps_smmu 0x1101 0>,
+>> +				 <&apps_smmu 0x1102 0>,
+>> +				 <&apps_smmu 0x1105 0>;
+> 
+> [Severity: Medium]
+> Can lpass_cpu list four iommus entries under the current binding?
+> 
+> Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml caps iommus
+> at maxItems: 3, so make dtbs_check fails for all SM8650 DTBs.  Either
+> the binding needs to allow four entries for qcom,sm8650-lpass-cpu or
+> the extra entry should be removed.
+> 
 
-Maxime
-
---hlxwaesiqnugskwx
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayUO7gAKCRAnX84Zoj2+
-dj0BAYCT9QgNB4v21YsK9astcftCLhuPDQuRbm5bJbI6xYzZXXVQHaMt0gkvVVxK
-8Pnenh8BgPxrAUL4vuoHve+3gYAbozwfdNOcBap8tYTMjziItgf11L5Ei1fzZq4a
-Hnd+3HZ2sQ==
-=CUjn
------END PGP SIGNATURE-----
-
---hlxwaesiqnugskwx--
+Dependency listed in the cover letter
