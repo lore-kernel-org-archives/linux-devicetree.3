@@ -1,152 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.227.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589357;
-	b=qiVjRVITSfuphSmsvobdwQOl7NkmMnoskQgDHW5VxRUs281Uy6urJDu1vsgaK6SYuzN2
-	 EIMsTx6bObebyE5Vv8omUivsGhvJZcirxy0bNy6hHU978cqSR4ZCqNhSTQ3cgueXJFmc7
-	 ssGUgMFXdQHLai7nEANcLYE/Br8nchYFuclC3ILTVnX0fSK+3T9Hbv70bXZJdqFFxSLOj
-	 7ltSPM38Czc+3VgRJtimdScCjZqSkpDF/8RaM325tnsKiviqeuEmfI4QW4HTUkrPqpF7r
-	 PFsN+JW6NMjrvTw/OaWdbIqLrHrVBQAFcN1eZAck1YxCzFlY2PO/b8L7D/AYFSe+VKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589357;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=I/N8xCC5U5j78CfdF727R007IapNfC3zilASMruf6WA=;
-	b=Y01ncTXhZhd2zEGXFSLJtG5b4nUfo8N54NTnDj4lwV5FSAzOQZA/9QUaRv/RN4hpFDUG
-	 LooKGTVIzIR7dRmVlmPP3Uvzx57kcNLFm6ogOPKfapEdg4UPoy33SmTNv9K62U0iw0YKd
-	 PIow3h9u7VlHDUyN68XdoyZUpoC28G78rT/vN7/lMgR7o7OZwvnAbsUMMLRbSGLt/4/gf
-	 zbksXbO+lL2BCgL9afM9cYI/gZijHq5xGl/Tcz8HLj0fAOIYKIu1vxMmw/ArKf5SSobOp
-	 yfI8vHkeIiMJbmKO3Fs6shlZcWJuFieqFMUFBG4QB3HwcRhcIB2hZo43Djke0etrd3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siliconsignals.io;
-	spf=pass smtp.mailfrom=siliconsignals.io;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.227.131
-Received: from MA0PR01CU009.outbound.protection.outlook.com (mail-southindiaazon11020131.outbound.protection.outlook.com [52.101.227.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.126
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797589382;
+	b=MD/nITYqQKOkhKxhByyHQO6nmjk/4Jz7EUSq0nTf2qnJzlm+1dao65VJ0yVcLkKWYDJl
+	 ndDBiZpxQj4tyN0V9EipVoY+8LhAOjyVHw87Ot2wYESpomwWPprU7I2ca9vMpwsOD/q/M
+	 f7xn6N/bW5yBoSIBs74Ozt3XERtWPHXM7fOG8bawKYhxskSBwbH4mc7iMDE1u+t0A13aQ
+	 5L52+OiHj0iDEDBdxX+tL3HJcVLmtDlKxwZ8epS2XJjU72KUiZ0otnfAqL2LGG2e27yPu
+	 p77a/zbH9y4voXDIKLgn8hG+TVzforuheoD8ArIFtiG+ZEz2Tos35nSoGYLdp9clhaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589382;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=4sgIoULREDVXi2c8m0urAa+UMQ7ke3UK5xQJQigZ3hY=;
+	b=3zfpPWRs7rbU0RxhnxM7kCkWu8r4F1Tpv/AnGwJnomndvTWAHj1okm5mRJYYul3HSfSG
+	 pBiOl94SCZHu7UQhclZt7kx0pY99Z7VBY4OQRmzidALJKrUjeKjo2BHM2Z3Z6y1uj3xbV
+	 PhC51QCSZky3nmlTCInPMRjnjk+qaiY+2jRwsHdFPg1b9JShEzQhrWL0YYvEIxq8m2lau
+	 inLHO5hdZQ6znLJkA5mQw7LaDkLKk7kZRz+l7f3uyki3ztJbYWu6nvRgnkWotvXQIpyRe
+	 9Y9/f2cyHxqkv7UXOh12GfVgxdjWS58mcCovoGDMKs00zk6vl1036JdfyBE+3xGeP7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="QlTGzB/j";
+	arc=none smtp.remote-ip=160.236.53.126
+Received: from mail-m16023653126.xmail.ntesmail.com (mail-m16023653126.xmail.ntesmail.com [160.236.53.126])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FAA5606A32D;
-	Fri, 18 Dec 2026 10:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FAA5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=siliconsignals.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siliconsignals.io
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wpuzeAKKFdtYOuyWa3TC+qaaBPDXeZrXfzv76gTwqa+qrrGBWyAifSi02bkxm5+Qm7FhE6tpin2Si9GeAuyNXNeK41QVH+yXVDyalE4P+NvChFwgTxBqM5Z7apnK1vNeeXyuATwRLraPtl+lxr2D5nXZicgMSibiznyK1xNy3MW0WEPhbil1xDHywV30TgU3Q/LSRrZRznEzcDYvn8oTpvI44Y0Ksijr8W3jxi0yfFthUotJvi9pG/fc2jSGWVSFuKDA5RyztxnJzUhOwICaxZ+SYSClAbdrJm2dA9IRrKFo4heSynyeg1RFiJr65fibGjp5gb1SOS6KnYsb2hHLIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I/N8xCC5U5j78CfdF727R007IapNfC3zilASMruf6WA=;
- b=zLAs/oo9MXWzYIGSZyeiV1G6WKd6ve0JZsYoiA4NseSg55xUKzw70jwaqCCG7gZ5OaqzllBQo+oe/Wnjn75Ymy5YBA4xnDrX2odjlZ3Za05d5tzgpfxegXSzp3P4Nj3jUcjLfML8EgDsX44zx9W8kNfxioEKA9xt/6ua6ywSqLX1GYBVbEqzqcpjhKQhPaB0f78g3PxpSzwC679SOK47KIbfhCvNHE9B5Tth7ld3IzCDuJZGrjjl0dM/Jf5iypyKY/tKxBra3AAmFVoM5w3w4FaNJiSm5B/ONWk3I/GZZRb4obLnUQu5fKQsfYvz0eUCRIt8SBEMWDuXuS82GOiIpg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siliconsignals.io; dmarc=pass action=none
- header.from=siliconsignals.io; dkim=pass header.d=siliconsignals.io; arc=none
-Received: from PNWP287MB5428.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:320::14)
- by MA5P287MB4500.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:193::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 10:22:33 +0000
-Received: from PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
- ([fe80::13c8:b6b8:e4e6:ddf3]) by PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
- ([fe80::13c8:b6b8:e4e6:ddf3%5]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 10:22:32 +0000
-From: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: "sakari.ailus@linux.intel.com" <sakari.ailus@linux.intel.com>, Tarang
- Raval <tarang.raval@siliconsignals.io>, "krzk+dt@kernel.org"
-	<krzk+dt@kernel.org>, Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
-	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Rob Herring <robh@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, Vladimir
- Zapolskiy <vladimir.zapolskiy@linaro.org>, Hans de Goede
-	<johannes.goede@oss.qualcomm.com>, Cosmin Tanislav <demonsingur@gmail.com>,
-	Kate Hsuan <hpa@redhat.com>, Hermes Wu <Hermes.wu@ite.com.tw>, Walter Werner
- Schneider <contact@schnwalter.eu>, Bartosz Golaszewski
-	<bartosz.golaszewski@oss.qualcomm.com>, "jai.luthra"
-	<jai.luthra@ideasonboard.com>, Miguel Vadillo <miguel.vadillo@intel.com>,
-	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
- os05b10 bindings
-Thread-Topic: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
- os05b10 bindings
-Thread-Index: AQHdi7kFIa7PkN8izkiTqgzY6BGuNLdiWg2AgABBiTk=
-Date: Fri, 18 Dec 2026 10:22:32 +0000
-Message-ID:
- <PNWP287MB5428E7B1FD7DDA561228122BF25C2@PNWP287MB5428.INDP287.PROD.OUTLOOK.COM>
-References: <20261214105015.77205-1-bhavin.sharma@siliconsignals.io>
- <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
- <20261218-esoteric-adept-degu-ea277f@quoll>
-In-Reply-To: <20261218-esoteric-adept-degu-ea277f@quoll>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siliconsignals.io;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PNWP287MB5428:EE_|MA5P287MB4500:EE_
-x-ms-office365-filtering-correlation-id: 4005b76f-5a49-4219-b6ef-08df5cf0d3bb
-x-ld-processed: 7ec5089e-a433-4bd1-a638-82ee62e21d37,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|38070700021|10067099003|261021121427099003|261022075727099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- Ie8k8/4FDwJTxCMSyxr+hk38+vinIIyv7NiDrNxp6+B4JUbYKwmijfRYceMEft7VANzk+rv0ZmoUlNjNBSTvInfvFfLLl+rYoSgcu9m572SlIrbiZWXbubURhiMmKw2Vv4TJOBVj66dr/U48emutPdiiC2RKim4DX30t7nEMDNHaR1aqesuFLqwnbsmvxfT0zBVV7bmkjeyUl+by0D0k2CyTZQywyzUtVMGj0lzMkjWhNKEsvu6g+liybgEqsYTaJqOepWMOWhlLrmVACemfC5uRU5nfgbS+l9ctYRwRv5Ud4OIxN6ipSFbNOAUBQLk12EC2ta/tj/DHrAwxFJDxPCvr1n3cbYEPTlLzR9errOeYZk4o0lIBLB3PT+uNLlqmPA5IvJT1YcKlHIoN07jb/Ck7tI6errdwdLBgaRHicPAxmK2fNSs0TiJWRuRJfUD9pnlm5InALvHoNDLAFj8pSU08zljXJ1WOgIYjP0ColgO1lnRxPB7hHWk7CJlQc/FDmqSkvofwcwZEiBVZWTNlNvDW8lAQbXAoP9fOM5eiQJEGbNEI/SvJZWjqU2QLbwMT+tWwUaL/IIacNA6Xyf0RlHnLFaj/Yi4D0h1/XqFPqmuuK9MzT3loPxWHU7H+3AzU6PB7NrAeZBwCJjc8IQsrHrEaoen2tPAtDl0Z8NbMn6M=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PNWP287MB5428.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?4+MyPsVmtRm/JTTjhFTMVLrG/2VCCmoszkdQp1L1UrgQ2D1wQs0D2AKZXX?=
- =?iso-8859-1?Q?7oGyYIzK2w8E8j3HovhksSHQbieb5XFOFST4BsU5rZ71zcW0YW2EJZXOMy?=
- =?iso-8859-1?Q?QjYa7B2wsEaYc/qRHSa0jYid86uoDRZuHWbomUY8zsDE3kBRN9gtHY9itb?=
- =?iso-8859-1?Q?tkame8cdWBLKkFDLVRMiJdgltgkCq8svaI/6/nPJ3u3KKv/6Z/o0ccMEyp?=
- =?iso-8859-1?Q?nOKEIFmD/Ztwh4sh+6J9v7Tu/1qOy6VEBtcMI2seSlyfiFNNqXq81rgyR8?=
- =?iso-8859-1?Q?FgzMPUoz/5GPduA7DkKr8x0UdSxKCaL8WgpibaiiylVaLHS/szXdSsZn0O?=
- =?iso-8859-1?Q?hAS/Z92qyn7ZubitmsDeeB0xjZJUbc6bWaz+JszjPbyF26GJRlLAuoX5CA?=
- =?iso-8859-1?Q?0YV9aIQuo5IBbPxrb8gf/2dS9/rqLn19i8aUvKP0puXdE4pjR+ST7L4+W3?=
- =?iso-8859-1?Q?8gojsWcXKkHdxk//Qp4aJuvwN9ZQ3gB34GUAMc/2hPslYatpYqelorLdrQ?=
- =?iso-8859-1?Q?6o7LsLE0XGyd7Pfd2vMyHeilLYusJqkaE2sPXpQlNV3LDbmEjtD2ucgvuH?=
- =?iso-8859-1?Q?vk++LKbB81L4mbH6DAmchCRyGtCPgZvQ+cp8PSS20DjTcpAjVMOEK6Kb0a?=
- =?iso-8859-1?Q?nH10SWzcngNrHzgaGxNUCudNghAOyZo0AqBx7iWIc0x7WXCAYuQgwVWc6u?=
- =?iso-8859-1?Q?9Q5ZqSVggEC+BQEjWlw0YarO6bzTH+V5/E3OCHXIohgyDakGWuvqljyezE?=
- =?iso-8859-1?Q?YDwtP5tQNaiwZOyz5lf1zjAOY37NG38gjSh5AnJXyL1hDF64EbQMRYPEuu?=
- =?iso-8859-1?Q?htkI1AMdo/yqiIHEUEY9xNEcz2tpy28kK4b+KT4zm80ygnmu8Em2/YbeXa?=
- =?iso-8859-1?Q?2SQLUUoRlPQxwfieAln/WYml5uaEx4NWLj7oB14GhCclHUoAxE0hGpj3jX?=
- =?iso-8859-1?Q?23R8otvQ0Q3Ivs9OZtMe05hA0BmLxF/ss2IlMZVAth7+hVJdbykkVxPOfD?=
- =?iso-8859-1?Q?LV/rUqlxvH8hDdPs+A/a1s01deGIedtVeLcm3VS0705WWxQzW2V75a03aJ?=
- =?iso-8859-1?Q?HGuoa3uOVL2wlZsZ6uMj9ii4w1VdsKBtCPy5VZpitKyCWDI28jQaC1nJlI?=
- =?iso-8859-1?Q?4vmwd2Gv0YYJKCnYTE/m+JG8YI/+ekfjN+hXtwRhuVUHUuHEi6DClIhSjD?=
- =?iso-8859-1?Q?JUbOTK/QuHsdoTJetep9MnrqA335J60yI1lt+hUhdF/6baK09SwqzYyjND?=
- =?iso-8859-1?Q?8QgCbu9Nq/2mlTc2rX/7FQCFbVJINA92EnJDVthyPEFbvgh6FjtrFucB4c?=
- =?iso-8859-1?Q?LpawrI10qnx5sDGfNsyDQEsHCe3+w/vtqUxF9qoaVNFeTO9rpt9Sl6CsW0?=
- =?iso-8859-1?Q?nCUFFEvZ2l44uSaEl/jfAiNldhH6a0LtZ9R3ab4Teapmyxi7QXvi1R0E0k?=
- =?iso-8859-1?Q?qlZWak2j6Hu98DgQov6MnMxdOtppWn4e+Wr4VM428nJXtlLGT6U9wmmYAM?=
- =?iso-8859-1?Q?JpvpyZcp/QvP2AbSKNFofsha7bB982ut0Ra9TS+LAiy56FWxLkQSKHmxr1?=
- =?iso-8859-1?Q?3MD3xovz/XHaSzhtCQJZKdMXcY8daa5+sHClHMhFe7ho5Dr+m+RSihnMMm?=
- =?iso-8859-1?Q?BCfDCzEeUxd7X+21e4F22Ian7nxkIawrzJQ0ywM30OpW7x5O0S8YR94WMW?=
- =?iso-8859-1?Q?9+mkd74Pd63dRS0VH0pAMledXM81Jo6Fy5QIS/5X7Smz208WkTWGjcg6+y?=
- =?iso-8859-1?Q?DR4ierE/uZHH18HHf1ByxfWwObAx1nDb8IZafSajecGz8zFtg9piAR5Gk3?=
- =?iso-8859-1?Q?kVlKhHIbBg=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D8D606A690;
+	Fri, 18 Dec 2026 10:22:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D8D606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QlTGzB/j
+Received: from [172.16.12.90] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7170d08b6;
+	Fri, 18 Dec 2026 18:22:48 +0800 (GMT+08:00)
+Message-ID: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
+Date: Fri, 18 Dec 2026 18:22:47 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -156,50 +48,164 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: siliconsignals.io
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PNWP287MB5428.INDP287.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4005b76f-5a49-4219-b6ef-08df5cf0d3bb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 10:22:32.3804
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 7ec5089e-a433-4bd1-a638-82ee62e21d37
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 1xpiqbZp/k5uSo9V+tjOqdGQlB2ZuwWA9i7tP+PEU3A81mMWg8BlnQzKXG1Gp2GPXhHNqN9DVz2c0BLbhnYSg0SBI9JORauZ0eBp6sYZLlE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA5P287MB4500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+To: Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261217001735.3242899-14-midgy971@gmail.com>
+ <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+ <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa288acfde903a7kunm34b7a770ffe9c
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkxOS1YdTkkaSEpMGk
+	wdTR5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=QlTGzB/jsFTWT1IZ3NPuHRJBWhPn5p6AYlvnFqoRRWaqozHMCYTyE+Ge7mzP8bu1YuO7lesiVJqnQ0W9m2W8abNbIbP/fr+RLKt3ojN7ChkiRzlw048EPIbEF5MtvrfSeIqcYs2jQAkjQ43zU47yfrOLgRSU4YBKCWJz/QgGHrg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=4sgIoULREDVXi2c8m0urAa+UMQ7ke3UK5xQJQigZ3hY=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Krzysztof,=0A=
- =0A=
->On Mon, Dec 14, 2026 at 04:20:08PM +0530, Bhavin Sharma wrote:=0A=
->> From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>=0A=
->>=0A=
->> OS05E10 and OS05B10 share the same Device Tree binding=0A=
->> requirements and property structure.=0A=
->=0A=
->So maybe they are compatible?=0A=
- =0A=
-They are not compatible, the register settings differs ,Only the DT=0A=
-properties are identical. I will add this to the commit message and=0A=
-fix the subject in the next version.=0A=
- =0A=
->=0A=
->>=0A=
->> Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>=0A=
->> Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>=0A=
->> ---=0A=
->>  .../devicetree/bindings/media/i2c/ovti,os05b10.yaml | 13 ++++++++-----=
-=0A=
->>  1 file changed, 8 insertions(+), 5 deletions(-)=0A=
->>=0A=
->=0A=
->A nit, subject: drop second/last, redundant "bindings". The=0A=
->"dt-bindings" prefix is already stating that these are bindings.=0A=
->See also:=0A=
->https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/=
-bindings/submitting-patches.rst#L23=0A=
->=0A=
->Best regards,=0A=
->Krzysztof=0A=
- =0A=
-Best Regards,=0A=
-Bhavin=
+Hi Jonas, Midgy,
+
+On 12/18/2026 6:00 PM, Jonas Karlman wrote:
+> Hi again,
+> 
+> On 12/18/2026 10:26 AM, Jonas Karlman wrote:
+>> Hi Midgy,
+>>
+>> On 12/17/2026 1:17 AM, Midgy BALON wrote:
+>>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+>>> bus, so the page tables themselves must live below 4 GiB; with the
+>>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+>>> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
+>>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
+>>> allocation and the DMA mask need constraining.
+>>
+>> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+>> revisions. One that does not have this limitation (i.e. VOP) and a
+>> different revision that have this limitation (i.e. NPU).
+>>
+>> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+>> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
+> 
+> I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
+> does not seem to have the issue you describe here.
+> 
+>   IOMMU			DMA addr	DTE reg
+>   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
+>   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
+> 
+> Fluster video decoding test suites all come back as expected, e.g.
+> JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
+> limitation.
+> 
+> A new compatible for the IOMMUs that have the 32-bit DTE limit should
+> likely be added, and current rockchip,rk3568-iommu should stay as-is.
+> 
+
+It appears that only the IOMMUs for the NPU and ISP are unique (i.e. version 1.0).
+The IOMMUs for the VOP/VPU and other components are the same[2].
+
+So, yes, it is necessary to add a new compatible.
+
+[2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+
+
+> Regards,
+> Jonas
+> 
+>>
+>> The rockchip,rk3568-iommu compatible is for the revision that support
+>> 40-bit DTE/PT. What you likely want is to add a new compatible to
+>> describe the iommu revision that has the limitation you describe here.
+>>
+>> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+>>
+>> Regards,
+>> Jonas
+>>
+>>>
+>>> Select the ops through the match table instead of overriding them in
+>>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+>>> fallback compatible, so an of_device_is_compatible() check in probe
+>>> would downgrade those SoCs to the RK3568 ops as well.  List
+>>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+>>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
+>>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+>>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+>>> node's own compatible also covers RK3566 boards, which share the
+>>> rk356x device tree nodes.
+>>>
+>>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
+>>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+>>> ---
+>>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+>>>  1 file changed, 27 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+>>> index 1fa3110b1..53f74fbec 100644
+>>> --- a/drivers/iommu/rockchip-iommu.c
+>>> +++ b/drivers/iommu/rockchip-iommu.c
+>>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>>>  	.gfp_flags = 0,
+>>>  };
+>>>  
+>>> +/*
+>>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+>>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
+>>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
+>>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+>>> + */
+>>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+>>> +	.pt_address = &rk_dte_pt_address_v2,
+>>> +	.mk_dtentries = &rk_mk_dte_v2,
+>>> +	.mk_ptentries = &rk_mk_pte_v2,
+>>> +	.dma_bit_mask = DMA_BIT_MASK(32),
+>>> +	.gfp_flags = GFP_DMA32,
+>>> +};
+>>> +
+>>>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>>>  	{	.compatible = "rockchip,iommu",
+>>>  		.data = &iommu_data_ops_v1,
+>>>  	},
+>>> -	{	.compatible = "rockchip,rk3568-iommu",
+>>> +	/*
+>>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+>>> +	 * compatible.  of_match_device() picks the highest-specificity
+>>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+>>> +	 * them on the plain v2 ops.
+>>> +	 */
+>>> +	{	.compatible = "rockchip,rk3576-iommu",
+>>>  		.data = &iommu_data_ops_v2,
+>>>  	},
+>>> +	{	.compatible = "rockchip,rk3588-iommu",
+>>> +		.data = &iommu_data_ops_v2,
+>>> +	},
+>>> +	{	.compatible = "rockchip,rk3568-iommu",
+>>> +		.data = &iommu_data_ops_v2_rk3568,
+>>> +	},
+>>>  	{ /* sentinel */ }
+>>>  };
+>>>  
+> 
+
+-- 
+Best, 
+Chaoyi
+
