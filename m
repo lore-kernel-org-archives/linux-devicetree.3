@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635585;
-	b=BDxGvrug4w081A1wDOLjv+VngDWX3KZjz9n3kgGoJcwzNRzAPGeGPq/p5YwDDZWZN4ZU
-	 47hyGuIgbZam1SJX+GTOblS3oEhZu3onMGiXuoXdKMJXocMzDYCCSVDsULXzZNTIVFHik
-	 PFDdvHzyQJVbCcLmQDL5TmXSb+R19W/SXBXsama2501lK51yhCZl+pjbYzxsbV9wNPQcs
-	 wlpAhQdKiRPPdDOsV2v6PTRk/4kiLZcuwX0C63BPNNPfAAq/EFQ/SQ/9CkWG89xp378TV
-	 S+4b9kt6m24dOarrR773Nz/ypKOCMvWVSrOZ29FT0f1H4Ahafp4FUBO4lGFbWwi+Omg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635585;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
-	b=yoMdJlOSa8RoT9BtsTbUv4s8YvzSJCph4U70moIOnWmZV05kc0nMUs7FxVEDxawpn9Sr
-	 lkWxKnQ3I9vYfs9K+Y+zfS04JYPobZjz8zytUPh+gQSJUHNfswZYrtenMoakBYcGvIicB
-	 v9eMM3O5ub9qW9n52Blkd6PFNLp9oiHTRJzVlVf1fV2GzDRWBC3v+WHSLlDJjz7/MYGLD
-	 p9NOe+MjI8rHMUg6tSXqw3dvjX/5lpNNRVG9dKQBwdlZ8uqxtiozTy5v+UMNLP49ArR2O
-	 SR43u4YmfGqNzfhVzyj7mOeHmUl7FgKKOXglN5q3bYx5Me5m1PDZzJ7FgvCWOt5GhPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WCv/Sb0u";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797636178;
+	b=U8Vni4m4piDZS/9dKuufx7u6DyHFz3mwFFf+7X8KFwFDrZ4wZpGTE40QUMC0T23keF4z
+	 3OF5khFN+yOcku6q9kkWIaKD/r+XvXWXjDOK8lOCJMPqxpIpU/R2P//3IqkCcTCM/8S8w
+	 iweLfedbZWwpYtY1fdrmmkGX8CgBT0OszNrYYIzl+SNpiK/CWzn4PwBsoWiwfKa4Loxzu
+	 LaeeAVdLusiFGtgBv6ejltIGlpEKhilTa6R8Re6MDGbXLGyl3EAzNO9u1C2lW0naCboES
+	 AHXGiUnIAv7xWmM3PiW/8Kd8QBEJZYsBLHEv61MfcMjQBy2cycZjK+msyo+l6WH60aw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797636178;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=khrsWkkVGHN53BOuRyoXd3a0EZ3UKf5Yig0zeBLpCa4=;
+	b=0aIUVEJZmBCQp5n93qGteeG0Isq/WFZQaGD09/cgwvTjx+qQ8TZerARrK/peYcIhnKlu
+	 5ZfkzTDnrrSpIHIiEL1hO+tk+JPZCABVCD4UV/lY7E/66U4fGT2Lyd07MWwQdv0WDSsv1
+	 SZasrnynWh5crS3Iu0Z0iuwQO3cXRd6ab/yqhne7PlRd2mqvvVaAF7zJ6LtfrHZ4U3z7J
+	 0LbEGiwfkDqczI+jwCBuX2LMreW8XfEgqftHJuox+nxR07cXeb5Q6PRa395TNP5r+kWlE
+	 DjtKH6RzUErpWer9iRF0Rs+B3o+C4tDcLYMOgaxBBZnSVf07d/aysPDCvmSuiM5c6Lg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMSFx3Ze;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD01360A380E;
-	Fri, 18 Dec 2026 23:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A61606A32E;
+	Fri, 18 Dec 2026 23:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCv/Sb0u
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635585;
-	b=EVerdrTQqoa1WQKUZ2pHrfPrpz1bCMoanlfY4D03o5/m6xOwp7JIYHDBPH7bm0aWVNY7
-	 mjVGF6fMqRfnw/sbyFIMnF7jWzJ4lYv0PSsbRsATUm39nKFcFGlllChXwDz8LA7eJNLH+
-	 by9Glv18C8oOzJbZQ3SmQnHs+KSN89AAAO8S+5nE7lSskEuqFCuhwYo5dOT1LrpmTTpLP
-	 oE84JuA2X/hWjA+i+T20ETlivZw5AGkTdYzt/6Fp+W/fyLwwreGASN8CVuK2NXRjqp/rT
-	 0OFTAcqmV6gTRPFP1tjMeXmumssUY0wWVSPj0y9vca7AMR13HqqXQRwRFD1ZWio8RUQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635585;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
-	b=FHJgcV4zHhbW6wdfymuzqONtctGC7sP0NO5M4SKn2HBMos1KA+BjTu/wlucu1XFWfWR/
-	 9EkmArDgOzZSi8ajcVSJbOSO0uOuG9F0y8cB9PyaYLyPDUal2UD6BLg++GXAKY32uC+Xi
-	 MWDSoPX7+1RXPLSizuvlEZqGLAhdPvXPgTFM7JSYkmvMncy/thGFF6BWIUSdSlZSkuE/T
-	 YlO/13KdVkBHmueF1E7fW7JY30FylJqZ+hxdMZBA8mSSkgmqa05FtPpD9f0PFdVeDsLlD
-	 4ySv66S4R0miohVYtQm7+PWb9AXNi2ng6Fq5byzL3OLHIV7pJAi5g7OKq4tcTSsJjrA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E167E1F008B0;
-	Fri, 18 Dec 2026 23:12:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMSFx3Ze
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16831F000D9;
+	Fri, 18 Dec 2026 23:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635585;
-	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WCv/Sb0uz50iaZMJz5v5qMgSkgWw0J3eNDInDgApRIrE41PQR1FhaJKdKEXmKhOhs
-	 I8+UG3uyu/alOGLCR/a9ekfDTsAZ50QiRSk34pLzfUqo0FQQN4n4ZokjLM0fmh6qfI
-	 d8mKdT6kRPwb0vw6OuuUhbCVn5tAORTwtz2xxDOmCzVBWaoK7Rxx3xK5SHrOVIZukV
-	 TZwxPBjwx6RLaEDuBfQJixqigt4Lwur/IN+XO9ecLnzEofMtHBIYXdxumbyzFZd32y
-	 okk/kmrC0V/lXEzyh9C9lUEE3GmCz+cBNHs+vEQly07iGVSGpSCpnfhUbKCJIyUkGq
-	 l3zf9fP5ILuxw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 727855560D;
-	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:23 +0200
-Subject: [PATCH v16 57/70] arm64: dts: qcom: sdm660: use the SDM660 GPU
- bandwidth
+	s=k20260515; t=1797636178;
+	bh=khrsWkkVGHN53BOuRyoXd3a0EZ3UKf5Yig0zeBLpCa4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JMSFx3Zel5sRRQD/moAPvfjjw20s6Ze+XHqdGQkHh05KIFNvookOxqLedPgwOsanH
+	 fE5WFr/Yd1MoDSH7z46mwtnJq68nIMD7n5/RTjsxjl2FAx2kxpMrepQ/DlYBGobquA
+	 rhNaXQhLtYhD08+SQSqCH0JfoIwJDsDqkUv/6gL1cRxIdxWpL0m55ji6CpbrhOoxJr
+	 eGeQ7+s8A1HCSt67BqOi1iXYKnJHITlq9OLe+LeDX8RkEDaFFe5fLF65J6pqW8H2kr
+	 +3k+Hrt1LYhOGjGFs4A/pTXpdKaeSD9vZDuaDdWyOwEJ2gMdwGxmg/9fbR2sjjomnK
+	 9UcMYbipwPo2g==
+Message-ID: <sashiko-outbox-278763@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v16 21/70] pmdomain: qcom: cpr: Use u64 for frequency
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261219-cpr3-gfx-v16-21-34de6f321794@oss.qualcomm.com>
+References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
+ <20261219-cpr3-gfx-v16-21-34de6f321794@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,148 +60,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jordan Crouse <jordan@cosmicpenguin.net>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
- Jon Hunter <jonathanh@nvidia.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
- Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
- Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
- Yassine Oudjana <y.oudjana@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
- linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2715;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=dsst+E1wj1Y4hX9HzY82VNREA0JhKYvqv62SCU1iafc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3C/RVS/L9U2MznYnzuLORjp2c9EDNP5eR00
- 7PJvi0WDtOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wgAKCRCLPIo+Aiko
- 1XCCB/4ok3FHF+Mqn7z0VmRDs7w7E5+TLZLDpezcLb8y+fuWJAJ/Xy8HjLmjOxhPOl0JiVkWzBL
- oiLtvKJtwU8YpxWbFmF8icz8u0+yaGKz3ZF/LpxV9U5bh7DAfgPyDhyKRMk1uOuk5/6fRPsXxGS
- 4v++cA/lUdZDHmllkN01aKwHkxRuzr0o/xzTqudJ39j0yNo4FiVK3YXYjLCpRYrTTziqDI2EY6U
- ILPjivwEySJJlEEoq374WGiP6HOoTlZ0czPCVbopT9ce1Jq7j/zQhYwrHh04MBqzlraWAP/TCnQ
- FG6ttk49wBPcZMKTrz3XWCjhgnas1GiE2RbfYx436uU6u9+j
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 23:22:57 +0000
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] pmdomain: qcom: cpr: div64_ul() truncates u64 divisor in
+  cpr_interpolate()
+--
 
-The SDM660 GPU OPP table carries the DDR bandwidth of the SDM630 GPU,
-which sits on a slower bus table: at 266 and 160 MHz the vendor kernel
-votes 2.2 and 1.6 GB/s, but the table asks for 1.6 and 1.2 GB/s. The
-commented-out levels above them carry the SDM630 values too, up to
-5.4 GB/s where the vendor top level votes 7.2 GB/s.
+commit ff16f565e1af0b94d868c11dd6c7736ec6b64893
+Author: Konrad Dybcio <konradybcio@kernel.org>
 
-Use the bus-max of each level from the vendor SDM660 table, for the
-commented-out levels too.
+pmdomain: qcom: cpr: Use u64 for frequency
 
-Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/sdm660.dtsi | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+This commit converts frequency variables in the Qualcomm CPR driver from
+unsigned long to u64 and updates the related divisions to avoid 32-bit
+overflows above 4 GHz.
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-index c171739c3210..42e6495fbc60 100644
---- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
-@@ -57,7 +57,7 @@ gpu_sdm660_opp_table: opp-table {
- 		opp-750000000 {
- 			opp-hz = /bits/ 64 <750000000>;
- 			opp-level = <RPM_SMD_LEVEL_TURBO>;
--			opp-peak-kBps = <5412000>;
-+			opp-peak-kBps = <7216000>;
- 			opp-supported-hw = <0xCHECKME>;
- 		};
- 
-@@ -68,35 +68,35 @@ opp-750000000 {
- 		opp-700000000 {
- 			opp-hz = /bits/ 64 <700000000>;
- 			opp-level = <RPM_SMD_LEVEL_TURBO>;
--			opp-peak-kBps = <5184000>;
-+			opp-peak-kBps = <7216000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 
- 		opp-647000000 {
- 			opp-hz = /bits/ 64 <647000000>;
- 			opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
--			opp-peak-kBps = <4068000>;
-+			opp-peak-kBps = <6220000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 
- 		opp-588000000 {
- 			opp-hz = /bits/ 64 <588000000>;
- 			opp-level = <RPM_SMD_LEVEL_NOM>;
--			opp-peak-kBps = <3072000>;
-+			opp-peak-kBps = <6220000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 
- 		opp-465000000 {
- 			opp-hz = /bits/ 64 <465000000>;
- 			opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
--			opp-peak-kBps = <2724000>;
-+			opp-peak-kBps = <5412000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 
- 		opp-370000000 {
- 			opp-hz = /bits/ 64 <370000000>;
- 			opp-level = <RPM_SMD_LEVEL_SVS>;
--			opp-peak-kBps = <2188000>;
-+			opp-peak-kBps = <4068000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 		*/
-@@ -104,14 +104,14 @@ opp-370000000 {
- 		opp-266000000 {
- 			opp-hz = /bits/ 64 <266000000>;
- 			opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
--			opp-peak-kBps = <1648000>;
-+			opp-peak-kBps = <2188000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 
- 		opp-160000000 {
- 			opp-hz = /bits/ 64 <160000000>;
- 			opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
--			opp-peak-kBps = <1200000>;
-+			opp-peak-kBps = <1648000>;
- 			opp-supported-hw = <0xff>;
- 		};
- 	};
+> diff --git a/drivers/pmdomain/qcom/cpr-common.c b/drivers/pmdomain/qcom/c=
+pr-common.c
+> index f388263bfb555..50c27d5e14d09 100644
+> --- a/drivers/pmdomain/qcom/cpr-common.c
+> +++ b/drivers/pmdomain/qcom/cpr-common.c
 
--- 
-2.47.3
+[ ... ]
 
+> @@ -283,7 +283,7 @@ EXPORT_SYMBOL_GPL(cpr_calculate_scaling);
+>  int cpr_interpolate(const struct corner *corner, int step_volt,
+>  		    const struct fuse_corner_data *fdata)
+>  {
+> -	unsigned long f_high, f_low, f_diff;
+> +	u64 f_high, f_low, f_diff;
+>  	int uV_high, uV_low, uV;
+>  	u64 temp, temp_limit;
+>  	const struct fuse_corner *fuse, *prev_fuse;
+> @@ -305,14 +305,14 @@ int cpr_interpolate(const struct corner *corner, in=
+t step_volt,
+>  	if (f_high <=3D f_low || uV_high <=3D uV_low || f_high <=3D corner->fre=
+q)
+>  		return corner->uV;
+> =20
+> -	temp =3D (u64)f_diff * (uV_high - uV_low);
+> +	temp =3D f_diff * (uV_high - uV_low);
+>  	temp =3D div64_ul(temp, f_high - f_low);
 
+[Severity: Low]
+Should this use div64_u64() instead of div64_ul()?
+
+On 32-bit builds, div64_ul() maps to div_u64(), truncating the u64
+divisor f_high - f_low to 32 bits.  This can miscalculate the
+interpolated voltage, or divide by zero if f_high - f_low is a multiple
+of 2^32 Hz despite the 64-bit f_high <=3D f_low check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-cpr3-gfx-v=
+16-0-34de6f321794@oss.qualcomm.com?part=3D21
