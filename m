@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603391;
-	b=FxSO+WaikzS/V8VW8exhUi0uVCQyRx02BNkAOcs3L9q2CGr2eFE73wei9UZh6x8DNFDj
-	 l4YE8+yYC7d/LSCiTjBSoM5GIGFXCUgyREKr5rPBgjzh/XmEWE0HFmHVpm3eCvPrjJMQb
-	 2e1nl8VevUUvX5uFuHNXUK8G2CvWPhZpPc+diCWIeFDO7gMY0BY0nY2C06pHwwJPz2y6S
-	 09XPc1MDv1o4QAx6elfG/QiL2iJBk4GlBUDNhOjSc0w4+ECHTLq2EU3N3A+Wzc4CXUAEL
-	 /m8TiSmpk9O2/xvLkSwarD7ZOP6JxqA+dWITwTxQsrq3yESXRFpcakqs4v9BTEdbPcA==
+	t=1797603395;
+	b=PsbUsyhFX8kYpEVPNCb3VvlOBPvo9HHK9VMrxGy81XAKVflonH4O7qmE4gyk+f7Gcy8K
+	 AC1RJ0le168x8lS12nJ+DiqBZA2tIrfOHMgm+4PLHwIVCaZ6FHHzq+9RtQ5mV0nmaDL1E
+	 B707cc5Fn0BZo7fTj9QB6Zi6nRfJLC/Z/axCJPdQd94xtMbdk2bKCIJL/QWgGgo01g/3Y
+	 0e9S2gf79GNzDb8AlTHpGdvxFjoadKg2+TPOQ6Al8/OjSgr57MRw2GkM+4+vTxX1sRIkS
+	 J0xrEdY0DWJGIbu7Ou3hg/8nIlQnbBvHAvVCNCTDpcwbiyR+45Q1sXu71gfSr9pZsDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603391;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=71gyXgb7nmX3XRR5i3oMSi5eUZzn+3gYGEFo+pICxIk=;
-	b=sji9NIikFfIhHs3E22iRMovSqkbBmdlcCxQjVKkOkZNdLWqHIxkTi/YpjiAXa5HcKOri
-	 om3qSxZvEoeMMvsgMhS2JUT1fUhlhchFGkbkMIAqWCgU/8jC5ORYrrMj1T5dKuMcwBBYs
-	 E33arGAvcJClQSiiqNcd93ej6hZ1KgdlBf6nSAjDjnMmknoFL690RvjbG6K+qBERmoY+a
-	 OOzj9zxsiIhUFDZY/7d0XgC4Zny9b2Y0kI9lHPN+s8xsl15V2woa0u544EQyLEqTS6aYX
-	 V5M2gJY8D2i5megpUlujrJxpvFrKYwp3R2o9Upj1WnN+6Soz8YY57O5ym+jNnfx9m4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603395;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kAv5ennMYnJQosO2aWYWOAecys23BzL4b3tMg1XqWeY=;
+	b=vAKMkGwAHiqnhVNKBn90dxkXPiVL5Pz9dI6oIwMzGX3L2DKFhmj66A18f4FxEd2Kc3S1
+	 VfPqItddC7S+0PT1RWsxvRfwZYyLaoBy3ed1m3uFh/8hblgHXXG+DkYAMXPVJEEsHSIbJ
+	 79LRLPn9uWFshZz8PHpQL6UWYULKyYHlOPC1PAOceZj+qNla9Vkubbn/N0l6dPkOZ0liX
+	 WzysWNR02w8PUFx2eA4oprCdYy7zPPFEIzjWKVHxAToW+Tx8mGL4tgKKmqvWi7yPb+xT0
+	 xscuj5C4GDC38PoClEKXROVobqFd+o2Qkgw4g55m7AsLXaQcvyOsG/OkCFNiVC3SS8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=p17Wp2Zk;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5EoDQ9r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31174606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31174606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5132A606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=p17Wp2Zk
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C4C14C072B9;
-	Fri, 18 Dec 2026 14:16:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B52706044E;
-	Fri, 18 Dec 2026 14:16:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8864F103C11C4;
-	Fri, 18 Dec 2026 15:16:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797603385; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=71gyXgb7nmX3XRR5i3oMSi5eUZzn+3gYGEFo+pICxIk=;
-	b=p17Wp2Zk0wO8RftjibMDfKfay8gmGkiYvTzhBfBRKcXiBoTCYH55fMHr9bJ0iZ9831I/ce
-	bUHVrCb3dJRLHg6+SYKyUh2+Dz57bugmE3OMGg3Sb3czqqLp3yCSi1u5eEnL6Qyg+w8RnF
-	HlVQHKy+pnbeu4obV+9E76UUTmNjFEgypwBJEzL2uo1hY0BNFbLpx5xuZTWFGHaAui98xG
-	y7/SAifqNSnlvjLgAdN36u4JC3Jy1RJye+O09K5hX3gRA52jfPAxwu+ZhtJ3iHiLQfjU4/
-	PX+2Z2zSGhCvADovyTlHZuGT2HuaGszM3yJAFjOtcL0IB5Q9dfjPFXHfWciXFA==
-From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 3/5] spi: atcspi200: add optional interrupt support
-Date: Fri, 18 Dec 2026 15:16:22 +0100
-Message-ID: <GlCTm-pRSs-fzb_iry1acQ@bootlin.com>
-In-Reply-To: <sashiko-outbox-273197@kernel.org>
-References:
- <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
- <20261216-mt2824-spi-v1-3-f588a5bd1082@bootlin.com>
- <sashiko-outbox-273197@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5EoDQ9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E681F000DB;
+	Fri, 18 Dec 2026 14:16:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797603394;
+	bh=kAv5ennMYnJQosO2aWYWOAecys23BzL4b3tMg1XqWeY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=m5EoDQ9rVU1I4rCEsH+hrq8e/HQGBAoo5UbecQ0uYZ98MEwgB4cNU2E2cUHhY7D89
+	 On4vXZYFfbuE8m1uFvZMIvZZAIiWCIr5qC949fSFMWeObHyD5k6L7ejMr7mBe+fhVv
+	 6oBQPW52tq0QaNVD3FWFUcZdwasCV0ccCJoJEWvJ6uDeSUmqv+r0lK5EC6nLNgYe/6
+	 W/wuAHHpX9bJQgVQ/Z7fE3mfzAQSzEequ847Jjq/sEVUx5EAyDdHUDiXcIeIn0RA30
+	 HDjO9bJDVDrAMxOcHlual/yZnmKZnE1yGZoaoKoEdD/7FsBqJS3ScnxtK+uwIJs88h
+	 n8mbhkQkRGVUg==
+Message-ID: <sashiko-outbox-277886@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 19/20] drm/meson: integrate VPU pipeline with planes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ao Xu" <ao.xu@amlogic.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-19-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-19-f693ed1dc1d9@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,244 +60,459 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Fri, 18 Dec 2026 14:16:34 +0000
 
-On Wednesday, 16 December 2026 at 15:19:40 CET, sashiko-bot@kernel.org wrot=
-e:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] spi: atcspi200: 1-jiffy timeout for small transfers in
->   atcspi_xfer_data_irq()
-> - [Medium] spi: atcspi200: lost-update race on ATCSPI_INTR_EN in
->   atcspi_irq()
-> - [Medium] spi: atcspi200: RMW race on ATCSPI_INTR_EN between
->   atcspi_irq() and timeout
-> - [Low] spi: atcspi200: TX FIFO refill after ATCSPI_END_INT in
->   atcspi_irq()
-> - [Low] spi: atcspi200: host-endian unaligned FIFO access in data_merge
->   mode
-> --
->=20
-> commit 5e36f3c22e381acf490f4d1963276ab5da09cc7a
-> Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
->=20
-> spi: atcspi200: add optional interrupt support
->=20
-> This commit adds an optional interrupt-driven PIO transfer path to the
-> ATCSPI200 SPI controller driver, falling back to polling when no IRQ is
-> available or when requesting it fails.  It also defers writing ATCSPI_CMD
-> until each transfer path starts and factors out atcspi_reset_engine().
->=20
-> > diff --git a/drivers/spi/spi-atcspi200.c b/drivers/spi/spi-atcspi200.c
-> > index b532c58c0ab91..07ae67f2aa3f6 100644
-> > --- a/drivers/spi/spi-atcspi200.c
-> > +++ b/drivers/spi/spi-atcspi200.c
->=20
-> [ ... ]
->=20
-> > @@ -141,6 +168,192 @@ static int atcspi_wait_fifo_ready(struct atcspi_d=
-ev *spi,
->=20
-> [ ... ]
->=20
-> > +static void atcspi_fifo_read(struct atcspi_dev *spi, void *dst, unsign=
-ed int nb_words)
-> > +{
-> > +	unsigned int val, i;
-> > +
-> > +	if (spi->data_merge) {
-> > +		unsigned int *buf =3D dst;
-> > +
-> > +		for (i =3D 0; i < nb_words; i++) {
-> > +			regmap_read(spi->regmap, ATCSPI_DATA, &val);
-> > +			put_unaligned(val, buf++);
-> > +		}
-> > +	} else {
->=20
-> [ ... ]
->=20
-> > +static void atcspi_fifo_write(struct atcspi_dev *spi, const void *src,=
- unsigned int nb_words)
-> > +{
-> > +	unsigned int val, i;
-> > +
-> > +	if (spi->data_merge) {
-> > +		const unsigned int *buf =3D src;
-> > +
-> > +		for (i =3D 0; i < nb_words; i++) {
-> > +			val =3D get_unaligned(buf++);
-> > +			regmap_write(spi->regmap, ATCSPI_DATA, val);
-> > +		}
-> > +	} else {
->=20
-> [Severity: Low]
-> Should atcspi_fifo_read() and atcspi_fifo_write() use put_unaligned_le32()
-> and get_unaligned_le32() instead of host-endian put_unaligned() and
-> get_unaligned()?
->=20
-> devm_regmap_init_mmio() defaults to little-endian register values, so
-> ATCSPI_DATA packs the first SPI byte in bits [7:0].  On a big-endian host,
-> host-endian stores and loads will byte-swap every 4-byte word in data_mer=
-ge
-> mode.
->=20
-Ok, I can switch to the _le32 variants here.
+Thank you for your contribution! Sashiko AI review found 18 potential
+issues to consider:
+- [High] drm/meson: uninitialized osd1_blk0_cfg[0] in
+  meson_osd_mif_setup()
+- [High] drm/meson: g12a_osd_afbc_setup() hardcodes 32-line AFBC height
+  alignment
+- [High] drm/meson: AFBC-to-linear switch leaves OSD1 AFBC active on GXM
+  and G12A
+- [High] drm/meson: missing MESON_VD_AFBC variant caps breaks VD1 AFBC
+  routing
+- [High] drm/meson: commit fails to build and breaks bisectability
+- [High] drm/meson: G12A OSD2 plane broken without pipeline support for
+  plane index 2
+- [High] drm/meson: meson_plane_atomic_check() drops fb->offsets[0] in
+  info->phy_addr
+- [High] drm/meson: g12a_osd_afbc_setup() over-aligns buffer height past
+  GEM bounds
+- [High] drm/meson: VPP postblend reads zero or stale plane_info[0] mode
+  on VD1 commits
+- [High] drm/meson: meson_vpu_pipeline_rebuild_plane_mask() unlocked
+  plane->state UAF
+- [High] drm/meson: plane_info->interlace never set and OSD scaler uses
+  unhalved dst_h
+- [High] drm/meson: dropped GXBB RGB, GXL/GXM reset, GXM AFBC clear, and
+  blend bits
+- [High] drm/meson: uninitialized osd1_blk0_cfg[0] on AFBC in
+  meson_osd_mif_setup()
+- [High] drm/meson: double right-shift of src_y in meson_osd_mif_setup()
+- [High] drm/meson: unclipped/invisible planes bypass check causing
+  scaler div-by-zero
+- [High] drm/meson: AFBC modifiers dropped from IN_FORMATS due to
+  pipeline init order
+- [Medium] drm/meson: meson_vpp_blend_disable() leaves G12A blend
+  sources enabled
+- [Medium] drm/meson: unlocked post-swap mutation of pipe_st in plane
+  update/disable
+--
 
-> [ ... ]
->=20
-> > +static irqreturn_t atcspi_irq(int irq, void *dev_id)
-> > +{
-> > +	struct atcspi_dev *spi =3D dev_id;
-> > +	int num_byte =3D spi->data_merge ? 4 : 1;
-> > +	unsigned int st, en, status, n;
-> > +
-> > +	regmap_read(spi->regmap, ATCSPI_INTR_ST, &st);
-> > +	regmap_read(spi->regmap, ATCSPI_INTR_EN, &en);
-> > +	st &=3D en;
-> > +	if (!st)
-> > +		return IRQ_NONE;
-> > +
-> > +	regmap_write(spi->regmap, ATCSPI_INTR_ST, st);
-> > +
-> > +	regmap_read(spi->regmap, ATCSPI_STATUS, &status);
->=20
-> [ ... ]
->=20
-> > +	if (st & ATCSPI_TX_FIFO_INT) {
-> > +		n =3D min(atcspi_tx_fifo_avail(spi, status), spi->tx_words);
-> > +		atcspi_fifo_write(spi, spi->tx_ptr, n);
-> > +		spi->tx_words -=3D n;
-> > +		spi->tx_ptr +=3D n * num_byte;
-> > +		if (!spi->tx_words) {
-> > +			en &=3D ~ATCSPI_TX_FIFO_INT;
-> > +			regmap_write(spi->regmap, ATCSPI_INTR_EN, en);
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Can writing the cached en value back to ATCSPI_INTR_EN race with the
-> timeout path in atcspi_xfer_data_irq() and re-enable ATCSPI_END_INT?
->=20
-> regmap only holds its spinlock per individual read or write, so a timeout
-> on another CPU can clear ATCSPI_INTR_EN between the read of en and the
-> writeback when tx_words reaches zero:
->=20
-> CPU0                                  CPU1
->                                       atcspi_irq()
->                                         regmap_read(INTR_EN, &en)
->                                         atcspi_fifo_write(...)
->                                         spi->tx_words =3D 0
-> wait_for_completion_timeout() =3D=3D 0
-> regmap_write(INTR_EN, 0)
-> synchronize_irq(spi->irq)
->                                         en &=3D ~ATCSPI_TX_FIFO_INT
->                                         regmap_write(INTR_EN, en)
->                                           <-- re-enables ATCSPI_END_INT
-> atcspi_reset_engine(spi)
->=20
-> Once synchronize_irq() returns, ATCSPI_END_INT is still enabled while the
-> controller is being reset or starting the next transfer.  Using
-> regmap_clear_bits(spi->regmap, ATCSPI_INTR_EN, ATCSPI_TX_FIFO_INT) would
-> serialize the update under regmap's spinlock.
->=20
-Ack, I will use regmap_clear_bits() instead.
+commit 0a0406f0031d2cd8a17e3173c4a6add428feb57c
+Author: Ao Xu <ao.xu@amlogic.com>
 
-> > +
-> > +	if (st & ATCSPI_END_INT) {
-> > +		regmap_write(spi->regmap, ATCSPI_INTR_EN, 0);
-> > +		complete(&spi->xfer_done);
-> > +	}
->=20
-> [Severity: Low]
-> Can the ATCSPI_TX_FIFO_INT block above write into the TX FIFO even when
-> ATCSPI_END_INT is already set in st?
->=20
-> If a premature ATCSPI_END_INT arrives alongside ATCSPI_TX_FIFO_INT,
-> atcspi_irq() pushes the remaining words into ATCSPI_DATA after the
-> transaction has ended and decrements spi->tx_words to zero.  That hides t=
-he
-> truncated transfer from the spi->tx_words check in atcspi_xfer_data_irq()
-> and leaves stale data in the TX FIFO for the next write.  Guarding the TX
-> refill with !(st & ATCSPI_END_INT) avoids both.
->=20
-Agreed, I will skip the TX refill if END_INT is set.
+drm/meson: integrate VPU pipeline with planes
 
-> [ ... ]
->=20
-> > +	timeout =3D msecs_to_jiffies(ATCSPI_XFER_TIMEOUT(op->data.nbytes));
-> > +	if (!wait_for_completion_timeout(&spi->xfer_done, timeout)) {
->=20
-> [Severity: Medium]
-> Is ATCSPI_XFER_TIMEOUT(op->data.nbytes) too short for small transfers?
->=20
-> ATCSPI_XFER_TIMEOUT(n) is defined as (n * 10) ms, which previously only r=
-an
-> for DMA transfers of at least 256 bytes (2560 ms).  For a 1-byte transfer
-> such as a SPI NOR status read, msecs_to_jiffies(10) evaluates to 1 jiffy =
-at
-> CONFIG_HZ=3D100; calling wait_for_completion_timeout() near a tick bounda=
-ry
-> can expire in microseconds and trigger spurious -ETIMEDOUT failures and
-> controller resets.  Enforcing a minimum floor (for example matching
-> ATCSPI_RDY_TIMEOUT_US) plus jiffy slack would prevent premature timeouts.
->=20
-Ok, I will come out with a better timeout value.
+This commit switches the Meson primary, OSD2, and video overlay planes from
+updating legacy priv->viu state directly to populating the VPU pipeline
+state and delegating updates, disables, and format modifier queries to the
+pipeline framework.
 
-> > +		regmap_write(spi->regmap, ATCSPI_INTR_EN, 0);
-> > +		synchronize_irq(spi->irq);
-> > +
-> > +		if (!completion_done(&spi->xfer_done))
-> > +			has_timedout =3D true;
-> > +	}
-> > +
-> > +	/* Reset the SPI controller if the transfer never completed */
-> > +	if (has_timedout) {
-> > +		atcspi_reset_engine(spi);
-> > +
-> > +		return -ETIMEDOUT;
-> > +	}
-> > +
-> > +	/* Reset the controller for completed but truncated transfer */
-> > +	if (spi->rx_words || spi->tx_words) {
-> > +		atcspi_reset_engine(spi);
-> > +
-> > +		return -EIO;
-> > +	}
->=20
-> [Severity: Medium]
-> If a stale ATCSPI_END_INT survives a timeout and completes spi->xfer_done
-> early on the next transfer, can the truncated-transfer path return -EIO
-> while interrupts are still active?
->=20
-> Because atcspi_reset_engine() only resets ATCSPI_CTRL without clearing
-> ATCSPI_INTR_EN or ATCSPI_INTR_ST, a delayed ATCSPI_END_INT left armed by
-> the ATCSPI_INTR_EN race in atcspi_irq() can fire during the next call:
->=20
-> CPU0                                  CPU1
-> atcspi_xfer_data_irq() (next op)
->   reinit_completion(&spi->xfer_done)
->                                       atcspi_irq() (stale END_INT)
->                                         complete(&spi->xfer_done)
->   regmap_write(INTR_ST, en)
->   regmap_write(INTR_EN, en)
->   regmap_write(CMD, opcode)
->   wait_for_completion_timeout()       <-- consumes stale completion
->   if (spi->rx_words || spi->tx_words)
->     atcspi_reset_engine(spi)
->     return -EIO                       <-- INTR_EN still enabled,
->                                           no synchronize_irq()
->=20
-> Returning -EIO without disabling ATCSPI_INTR_EN and calling
-> synchronize_irq() allows atcspi_irq() to access spi->rx_ptr or spi->tx_ptr
-> after the caller has freed or reused the buffer.
->=20
-Good point, I will make sure the interrupts are disabled by reset_engine().
+> diff --git a/drivers/gpu/drm/meson/meson_overlay.c b/drivers/gpu/drm/meso=
+n/meson_overlay.c
+> index 8a13b4ee33322..dbcf2fae16df6 100644
+> --- a/drivers/gpu/drm/meson/meson_overlay.c
+> +++ b/drivers/gpu/drm/meson/meson_overlay.c
 
-Best regards,
-=2D-=20
-Beno=C3=AEt
+[ ... ]
 
+> @@ -181,6 +51,34 @@ static int meson_overlay_atomic_check(struct drm_plan=
+e *plane,
+>  	if (IS_ERR(crtc_state))
+>  		return PTR_ERR(crtc_state);
+> =20
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	pipe_st =3D &meson_crtc_state->pipe_st;
 
+[Severity: High]
+Does this commit build and remain bisectable on its own?
 
+At this commit, meson_crtc.h does not yet define struct meson_crtc_state or
+to_meson_crtc_state(), struct meson_drm in meson_drv.h has no pipelines or
+num_pipelines fields (used in meson_plane_format_mod_supported()), and the
+Makefile does not build or link meson_pipeline.o, meson_vpu_data.o, or
+blocks/*.o.  meson_crtc.c also still allocates plain struct drm_crtc_state
+objects until commit "drm/meson: integrate VPU pipeline with CRTC".  The
+CRTC state subclassing, device fields, and Makefile plumbing need to
+precede or be combined with the plane conversion.
+
+[ ... ]
+
+> +	info->mode_width =3D crtc_state->mode.hdisplay;
+> +	info->mode_height =3D crtc_state->mode.vdisplay;
+
+[Severity: High]
+What happens in VPP postblend when VD1 is enabled without OSD1?
+
+meson_overlay_atomic_check() stores mode_width and mode_height only in
+plane_info[1], while meson_plane_atomic_check() returns early when OSD1 is
+disabled, leaving plane_info[0].mode_width and mode_height at 0 (or stale
+after a modeset).  Both meson_vpp_blend_enable() and meson_vpp_blend_setup()
+unconditionally read mode_width and mode_height from plane_info[0], writing
+0 into VPP_POSTBLEND_H_SIZE and underflowing (mode_width - 1) and
+(mode_height - 1) to 0xffffffff in VPP_OSD1_BLD_H_SCOPE and
+VPP_OSD1_BLD_V_SCOPE.  Storing output mode dimensions in pipeline-level
+state rather than plane_info[0] would avoid this.
+
+[ ... ]
+
+>  static void meson_overlay_atomic_update(struct drm_plane *plane,
+>  					struct drm_atomic_commit *state)
+>  {
+
+[ ... ]
+
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_update(&meson_crtc_state->pipe_st,
+> +					drm_plane_index(plane));
+>  }
+
+[Severity: High]
+Can Amlogic FBC video playback on VD1 still route to the hardware decoder?
+
+meson_vd_afbc_setup() in drivers/gpu/drm/meson/blocks/meson_video_afbc.c
+gates programming VD1_AFBCD0_MISC_CTRL and VIU_CTRL0_AFBC_TO_VD1 in
+VIU_MISC_CTRL0 on CAP_VPP_BLEND_G12A and CAP_VPP_BLEND_GXBB in
+block->variant->caps.  However, none of gxbb_variant, gxm_variant, or
+g12_variant in meson_vpu_data.c initialize a [MESON_VD_AFBC] entry, so
+block->variant->caps is always 0 and VD1 AFBC routing is never programmed
+on any SoC.
+
+> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/=
+meson_plane.c
+> index e9f3ff3755fb3..be4371ed8820a 100644
+> --- a/drivers/gpu/drm/meson/meson_plane.c
+> +++ b/drivers/gpu/drm/meson/meson_plane.c
+
+[ ... ]
+
+> @@ -95,6 +69,38 @@ static int meson_plane_atomic_check(struct drm_plane *=
+plane,
+>  	if (IS_ERR(crtc_state))
+>  		return PTR_ERR(crtc_state);
+> =20
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	pipe_st =3D &meson_crtc_state->pipe_st;
+> +	info =3D &pipe_st->plane_info[drm_plane_index(plane)];
+> +	info->fb =3D new_plane_state->fb;
+> +	info->enable =3D !!new_plane_state->fb;
+> +	if (new_plane_state->fb) {
+> +		info->fb_w =3D new_plane_state->fb->width;
+> +		info->fb_h =3D new_plane_state->fb->height;
+> +	}
+> +	info->dst_x =3D new_plane_state->crtc_x;
+> +	info->dst_y =3D new_plane_state->crtc_y;
+> +	info->dst_w =3D new_plane_state->crtc_w;
+> +	info->dst_h =3D new_plane_state->crtc_h;
+
+[Severity: High]
+Can an invisible or zero-sized plane cause a divide-by-zero in the scaler?
+
+Both meson_plane_atomic_check() and meson_overlay_atomic_check() copy raw,
+unclipped signed crtc_x/crtc_y and crtc_w/crtc_h into unsigned plane_info
+fields and set info->enable and pipe_st->plane_mask before calling
+drm_atomic_helper_check_plane_state().  When userspace submits crtc_w =3D=
+=3D 0
+or crtc_h =3D=3D 0, drm_atomic_helper_check_plane_state() sets visible =3D =
+false
+and returns 0, and neither atomic_check nor
+meson_vpu_pipeline_rebuild_plane_mask() checks plane_state->visible.
+
+During commit, meson_osd_scaler_setup() divides unconditionally by
+plane_info->dst_w and plane_info->dst_h, causing a divide-by-zero; partially
+off-screen planes also wrap negative crtc_x/crtc_y into unsigned scope
+registers.  Populating plane_info from the clipped new_plane_state->src and
+dst rects after drm_atomic_helper_check_plane_state() and gating enable on
+new_plane_state->visible would prevent this.
+
+> +	info->src_x =3D new_plane_state->src_x >> 16;
+> +	info->src_y =3D new_plane_state->src_y >> 16;
+> +	info->src_w =3D new_plane_state->src_w >> 16;
+> +	info->src_h =3D new_plane_state->src_h >> 16;
+
+[Severity: High]
+Does meson_osd_mif_setup() shift plane_info->src_y right by 16 a second
+time?
+
+meson_plane_atomic_check() converts src_* from 16.16 fixed-point to integer
+pixels (while meson_overlay_atomic_check() leaves them in 16.16), but
+meson_osd_mif_setup() still applies fixed16_to_int() to src_y:
+
+drivers/gpu/drm/meson/blocks/meson_osd_mif.c:meson_osd_mif_setup() {
+    ...
+	osd1_blk0_cfg[2] =3D ((plane_info->src_y +
+				plane_info->src_h) - 1) << 16 |
+				fixed16_to_int(plane_info->src_y);
+    ...
+}
+
+For any non-zero vertical crop or pan, this double shift forces the vertical
+start line in VIU_OSD1_BLK0_CFG_W2 to 0 while keeping y_end at
+src_y + src_h - 1, corrupting OSD1 scanout.
+
+> +	info->mode_width =3D crtc_state->mode.hdisplay;
+> +	info->mode_height =3D crtc_state->mode.vdisplay;
+> +	info->global_alpha =3D new_plane_state->alpha >> 8;
+> +	info->pixel_blend =3D new_plane_state->pixel_blend_mode;
+> +	info->zorder =3D new_plane_state->zpos;
+
+[Severity: High]
+Is info->interlace ever initialized for interlaced display modes?
+
+Neither meson_plane_atomic_check() nor meson_overlay_atomic_check() sets
+info->interlace from crtc_state->mode.flags & DRM_MODE_FLAG_INTERLACE, so
+interlaced modes such as 480i, 576i, and 1080i over CVBS and HDMI are always
+programmed as progressive across the OSD and VD1 pipeline blocks.
+
+Even once info->interlace is set, meson_osd_scaler_setup() halves local
+dst_h when plane_info->interlace is true, but then computes vf_phase_step
+and checks vertical scaler enablement against the unhalved
+plane_info->dst_h, bypassing VSC_PROG_INTERLACE for 1:1 interlaced modes.
+
+> +	if (new_plane_state->fb) {
+> +		gem =3D drm_fb_dma_get_gem_obj(new_plane_state->fb, 0);
+> +		if (!gem)
+> +			return -EINVAL;
+> +		info->phy_addr =3D gem->dma_addr;
+> +		info->enable =3D true;
+> +		pipe_st->plane_mask |=3D BIT(drm_plane_index(plane));
+> +	}
+
+[Severity: High]
+Does assigning info->phy_addr =3D gem->dma_addr drop fb->offsets[0]?
+
+meson_plane_atomic_check() still validates alignment of
+gem->dma_addr + fb->offsets[0], and all downstream pipeline consumers
+(meson_osd_mif_setup(), gxm_osd_afbc_setup(), and g12a_osd_afbc_setup())
+program DMA registers directly from plane_info->phy_addr.  Omitting
+fb->offsets[0] regresses commit 73a6f441e946 ("drm/meson: honor framebuffer
+offsets for the primary plane") and causes primary-plane framebuffers with
+a non-zero offset to scan out from offset 0 of the GEM object.
+
+[Severity: High]
+Can meson_vpu_pipeline_rebuild_plane_mask() hit a use-after-free when
+reading plane->state without plane->mutex?
+
+When rebuilding pipe_state->plane_mask during atomic check,
+meson_vpu_pipeline_rebuild_plane_mask() iterates all planes in
+mode_config.plane_list and falls back to plane_state =3D plane->state for a=
+ny
+plane not in the current atomic state.  A concurrent commit modifying a
+property on an unbound plane (crtc =3D=3D NULL) acquires only that plane's
+mutex, not crtc->mutex:
+
+CPU0 (commit on primary + crtc)   CPU1 (commit on unbound overlay)
+lock(&primary_plane->mutex)
+lock(&crtc->mutex)
+                                  drm_atomic_get_plane_state(overlay)
+                                    lock(&overlay->mutex)
+                                    /* overlay->state->crtc =3D=3D NULL,
+                                     * so crtc->mutex is not taken */
+meson_vpu_pipeline_rebuild_plane_mask()
+  plane_state =3D overlay->state
+                                  drm_atomic_helper_swap_state()
+                                  unlock(&overlay->mutex)
+                                  drm_atomic_commit_put()
+                                    kfree(old_plane_state)
+  plane_state->crtc =3D=3D crtc  <-- use-after-free
+
+Inspecting crtc_state->plane_mask (protected by crtc->mutex) or locking
+affected planes with drm_atomic_add_affected_planes() would avoid reading
+plane->state unlocked.
+
+[ ... ]
+
+> -		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
+> -			osd->ctrl_stat2 &=3D ~OSD_DPATH_MALI_AFBCD;
+> -	}
+> -
+> -	/* On GXBB, Use the old non-HDR RGB2YUV converter */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+> -		osd->blk0_cfg[0] |=3D OSD_OUTPUT_COLOR_RGB;
+
+[Severity: High]
+Were these OSD1 hardware workarounds and blend settings intentionally
+dropped when moving to meson_osd_mif_setup()?
+
+Removing this code leaves several regressions across the pipeline:
+
+- GXBB no longer sets OSD_OUTPUT_COLOR_RGB anywhere in the driver, breaking
+  the non-HDR RGB2YUV converter on GXBB.
+- The only caller of meson_viu_osd1_reset() is removed and
+  meson_plane->enabled becomes unused, dropping the GXL/GXM alpha OSD reset
+  workaround on disabled-to-enabled transitions.
+- meson_osd_mif_setup() never clears OSD_DPATH_MALI_AFBCD on the GXM linear
+  path.
+- meson_osd_mif_setup() ignores plane_info->pixel_blend (breaking
+  DRM_MODE_BLEND_PIXEL_NONE) and omits RGB888/RGB565 in its OSD_REPLACE_EN
+  switch, leaving OSD_REPLACE_EN cleared after switching from ARGB8888.
+- plane atomic_update/atomic_disable now only update updated_planes and
+  disabled_planes, which nothing in meson_vpu_pipeline_atomic_commit() or
+  the VPU blocks reads.
+
+[ ... ]
+
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_update(&meson_crtc_state->pipe_st,
+> +					drm_plane_index(plane));
+>  }
+
+[Severity: High]
+Does wiring OSD1 AFBC updates to meson_osd_mif_setup() write uninitialized
+stack memory into VIU_OSD1_BLK0_CFG_W0?
+
+In drivers/gpu/drm/meson/blocks/meson_osd_mif.c, meson_osd_mif_setup()
+declares uint32_t osd1_blk0_cfg[5] on the stack without initializing element
+0.  When osd1_afbcd is true, both the G12A and GXM branches bitwise-OR into
+osd1_blk0_cfg[0] and write the garbage-contaminated word into the RDMA
+buffer and VIU_OSD1_BLK0_CFG_W0; on GXM AFBC, the if (!osd1_afbcd) guard
+also skips programming OSD_BLK_MODE and OSD_COLOR_MATRIX.
+
+[Severity: High]
+In meson_osd_mif_setup(), is osd1_blk0_cfg[0] left uninitialized on both
+the CAP_OSD_AFBCD_G12A and CAP_OSD_AFBCD_GXM AFBC paths?
+
+Because osd1_blk0_cfg[5] is never initialized before the |=3D assignments in
+the osd1_afbcd branch, every AFBC scanout on G12A and GXM triggers
+undefined behavior from reading uninitialized stack data and programs
+corrupted control bits into VIU_OSD1_BLK0_CFG_W0, while also omitting the
+pixel format and color-matrix bits that GXM AFBC requires.
+
+[Severity: High]
+Does g12a_osd_afbc_setup() over-program VPU_MAFBC_BUFFER_HEIGHT_S0 for
+non-32-aligned AFBC buffers?
+
+The deleted legacy code propagated fb_to_afbc_fb(fb)->aligned_height, which
+drm_gem_afbc_min_size() aligns to 16 lines for 16x16 AFBC and 8 lines for
+32x8 AFBC.  g12a_osd_afbc_setup() instead hardcodes ALIGN(fb->height, 32),
+so a standard 1280x720 AFBC buffer (aligned_height 720) is programmed with
+height 736, causing out-of-bounds DMA reads and decode corruption on G12A.
+
+[Severity: High]
+Can g12a_osd_afbc_setup() cause the AFBC decoder to read past the GEM
+buffer bounds validated by meson_fb_create()?
+
+meson_fb_create() only checks that the GEM object covers
+afbc->offset + afbc->afbc_size computed from afbc->aligned_height (8-line
+aligned for 32x8 or 16-line aligned for 16x16), whereas
+g12a_osd_afbc_setup() writes ALIGN(fb->height, 32) to
+VPU_MAFBC_BUFFER_HEIGHT_S0, reading up to 24 rows past the validated GEM
+buffer size for heights such as 712 or 720.
+
+[Severity: High]
+What happens when OSD1 switches from an AFBC framebuffer to a linear
+framebuffer while staying enabled on GXM or G12A?
+
+Because MESON_OSD_AFBC stays in block_mask whenever plane 0 is enabled,
+meson_vpu_pipeline_atomic_commit() runs setup_block() rather than
+disable_block().  On GXM, gxm_osd_afbc_setup() returns early on linear
+buffers without clearing OSD1_AFBCD_ENABLE or pulsing
+VIU_SW_RESET_OSD1_AFBCD, and meson_osd_mif_setup() never clears
+OSD_DPATH_MALI_AFBCD.  On G12A, g12a_osd_afbc_setup() clears
+VPU_MAFBC_SURFACE_CFG and returns without clearing VIU_OSD1_MALI_UNPACK_EN
+or resetting the AFBC arbiter and decoder, breaking linear scanout after
+AFBC use.
+
+[Severity: High]
+Does removing legacy OSD2 programming break the G12A OSD2 overlay plane?
+
+meson_drv_bind_master() still exposes OSD2 on G12A as the third DRM plane
+(drm_plane_index 2), and meson_plane_atomic_update() now delegates it to
+the VPU pipeline.  However, meson_plane_descs[] in meson_vpu_data.c only
+defines entries for plane_index 0 (OSD1) and plane_index 1 (VD1), and the
+OSD MIF and blend blocks hardcode plane_info[0], so OSD2 commits succeed
+silently without programming any hardware.
+
+[Severity: Medium]
+Does mutating meson_crtc_state->pipe_st in plane atomic_update and
+atomic_disable race with concurrent atomic_duplicate_state()?
+
+During a DRM_MODE_ATOMIC_NONBLOCK commit, drm_atomic_helper_commit() swaps
+new_crtc_state into crtc->state, queues state->commit_work, and drops
+crtc->mutex.  commit_work then updates pipe_st->updated_planes and
+disabled_planes without holding crtc->mutex while a concurrent TEST_ONLY or
+next atomic commit copies that published pipe_st:
+
+kworker (nonblock commit_work)  CPU1 (next commit or TEST_ONLY)
+/* crtc->mutex not held */
+                                lock(&crtc->mutex)
+                                meson_crtc_atomic_duplicate_state()
+meson_plane_atomic_update()
+  meson_vpu_pipeline_plane_update()
+    pipe_st->updated_planes |=3D ...
+                                  memcpy(&new->pipe_st,
+                                         &old->pipe_st, ...)  <-- data race
+
+This violates DRM atomic state immutability after swap and triggers a data
+race across both meson_plane.c and meson_overlay.c.
+
+[ ... ]
+
+> -	/* Disable OSD1 */
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> -		writel_bits_relaxed(VIU_OSD1_POSTBLD_SRC_OSD1, 0,
+> -				    priv->io_base + _REG(OSD1_BLEND_SRC_CTRL));
+> -	else
+> -		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
+> -				    priv->io_base + _REG(VPP_MISC));
+> +	meson_crtc_state =3D to_meson_crtc_state(crtc_state);
+> +	meson_vpu_pipeline_plane_disable(&meson_crtc_state->pipe_st,
+> +					 drm_plane_index(plane));
+>  }
+
+[Severity: Medium]
+Does meson_vpp_blend_disable() leave G12A postblend sources enabled when
+all planes are turned off?
+
+When all planes are disabled, MESON_POSTBLEND moves to disable_mask and
+meson_vpu_pipeline_atomic_commit() calls meson_vpp_blend_disable().  Unlike
+the deleted disable paths in meson_plane.c and meson_overlay.c,
+meson_vpp_blend_disable() only handles CAP_VPP_BLEND_GXBB and performs no
+writes for CAP_VPP_BLEND_G12A, leaving OSD1_BLEND_SRC_CTRL and
+VD1_BLEND_SRC_CTRL enabled.
+
+[ ... ]
+
+> @@ -526,10 +218,20 @@ static bool meson_plane_format_mod_supported(struct=
+ drm_plane *plane,
+>  		return false;
+>  	}
+> =20
+> -	if (priv->afbcd.ops && priv->afbcd.ops->supported_fmt)
+> -		return priv->afbcd.ops->supported_fmt(modifier, format);
+> +	if (!priv->num_pipelines)
+> +		return false;
+> +
+> +	for (i =3D 0; i < priv->num_pipelines; i++) {
+> +		if (!(plane->possible_crtcs & BIT(i)))
+> +			continue;
+> +
+> +		pipe =3D &priv->pipelines[i];
+> +
+> +		if (meson_vpu_pipeline_format_mod_supported(pipe,
+> +							    format, modifier))
+> +			return true;
+> +	}
+> =20
+> -	DRM_DEBUG_KMS("AFBC Unsupported\n");
+>  	return false;
+>  }
+
+[Severity: High]
+Are all AFBC modifiers permanently dropped from IN_FORMATS because the VPU
+pipeline blocks are not initialized yet when the primary plane is created?
+
+meson_drv_bind_master() calls meson_plane_create(priv, 0) before
+meson_crtc_create(priv), and drm_universal_plane_init() invokes
+meson_plane_format_mod_supported() synchronously via create_in_format_blob()
+to build the immutable IN_FORMATS blob.  Because meson_vpu_pipeline_init()
+does not run until meson_crtc_create(), pipe->num_blocks is still 0 (even
+after commit "drm/meson: integrate VPU pipeline with CRTC"), so
+meson_vpu_pipeline_format_mod_supported() always returns false and strips
+every AFBC modifier on GXM and G12A.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D19
