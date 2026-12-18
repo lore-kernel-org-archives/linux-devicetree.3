@@ -1,80 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797611803;
-	b=LBRrjMNy05UURAVULeE6WeYFH2MR+k3e1dUIK0DY3caK+P+vEBqleE+Q2u/4fStOSuRw
-	 Z8twAtTlPlNQE4HG0d5Kf+bmcvWtR4JQbTEjBqDG4z0KKIxo8u79LM66NIRBw1uSbZ+WW
-	 ufXt/cP5X2B01NzQeWV3jCSeUslAd+GHme2pSZ+359ta+s8z9vVDGxZbhRo8nf9yZ8wM7
-	 ULY5ubI+gakshsIJNtnK0/WSqZkkjsl16+5SxUdezKXeE5MF+JHuiV63zlTwrSuTXhv2t
-	 sOFj6eXpTaQT/fuuSLwqPy7OQEwVeE3m7yNHuEZeTZi4VPB/qt/ZCcAeKh8pPFiFp4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611803;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=CTrUz9b4EK6jgWzxwIrL2DvgAqTsBeL8L0MLaTs8ZU4=;
-	b=T08qh2duA1XQPS4BSDwGxS6S4oxdewnTAQ8ktrZpM+KLLauhdMfL7PwcQcV1AxTM9PaZ
-	 ubHn1GAHozxiDUPtnWRvtW6KlGK5X3nIeqcNeOjtm4UEVdSkI+8jEqkNfe8lCLHWwv4TQ
-	 POxY8mjeoclph16ct5hmJubjyhHl+AadfeoaSTkZwWgQt7k2jQhrN5kGC5dHdez+ddBaK
-	 fBB6qzIkOlUDP4naQN2wTToL+Dizxecj75oQVUxn2Y5bkseS5gYBA808yMhHU9CwYla99
-	 OyKCKqAUEy7QT5X+Ce3Ofy7wK5FA9IwtE9mlDDbSGV7rlxcxBjyw2iqGk9puEYL+8SQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvcj4FTb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6EA606A32D;
-	Fri, 18 Dec 2026 16:36:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dvcj4FTb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797611803;
-	b=H9bzCqW9vLSihQayr0c02X0u4GgqhZUol3KcUKQE1ISZHqALVA0Z4Z6Xiam9/Gf2mWDv
-	 HXBOzYK8vLI74q5Y+C7pa163BTGTZKM/PllRFBlc63Fc1VeCavS6BnR2QWoWBXG0J703y
-	 jboOICWWJttr2t3bRMk0tX7qQzsOG+ary6TqgRYDHacVPL25rlBq5Ab1Oo8p031GgN/m/
-	 5qxUabKn3ar+72If9C+mVnoYpCJt7ihDCQaKpAKeGg4//VttAvGoJD4mVgdkXC1tydyIj
-	 D9Fb7vY1/FOPAQliEgIo6VH4/qF0dTCCyyHS2TjbCFQm6aj2aqEmWNBHx2TxkXkUuMQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797611803;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CTrUz9b4EK6jgWzxwIrL2DvgAqTsBeL8L0MLaTs8ZU4=;
-	b=MCRLMS8hyPbWxNvGsrOcvQ2/rQEDZTusfWz2moWZG54OL8jglEUjSvdokcu9QPuhbJjv
-	 IWNgfinHPI30wzzNrep/fEjHh7Gpho0hPQjyb9wGMLQaD8/DQWUTT9P1h5+agE51ozWfA
-	 P11kf0sLp6+u2quaVXT+9yEBbp0AVrIQddr5bluA66i+Z/eF36ipGxed57VlKyUTX/69G
-	 6OsHSyhbVdyd4z+lwRmPiuOMZBrzLq7KjnwQLDB0yzOdHTQpTLTUlj4wrGMUM0KymcSm7
-	 RwhPD2qqBpAGFVA4iRqcu/RxcKJztg+wpAoOs6uFY9O288xry7GQ6SuKkIlPcYdhQgg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797611837;
+	b=BB77mS4HQaKvEUh9djmgkQCtk2b2CvYrv6xyC7D6P/0QEMxQCgfAcz1PW6dX91a/XYjB
+	 cIur494/BEiB1gYLTgt3k3RBD7IRdcQHGWZI2a7YjsMkQTnxErtHyuHtUuGzIPqleDHaL
+	 YFJEacp6202bWjIb6VcJdD3mezIpPZc+wCUR5Fo8cc/swE9sxlcqHBm9pKW9tqXKnDEOy
+	 TYxz8S/mcpYcCoXt4xLIBF9x3VCU5RpxI+zph7MSfMTKFHJxroTLVmaNjLfvj+GwLJ+x0
+	 BHwLeZIin4HZWd1R0co3bl8k8Pef9cSn9eyJoH5OchHQ5Dn+2HlfKuzZ/7vGDR5Fclg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=OgXqm5wPq1xM9E28nxcQ8REV1vgIIYVStPwFE+eZ8ZI=;
+	b=klazFqQuqhUGRUbEug1z+CUY4q/C7IWuCVliQVAG3+hfr4LVjrO+icponHWx+N9uaqy6
+	 RLRMmuKaD+hHgPnUu1Iteixywu70cveDAnh5W+sbkDta7NX16uNz1uV7YlWTpwqlYE66B
+	 t2RUrXXhDE79fvw13NO5KSLiIS8edr4eqBLmWxSP/0Lil1Gfn0lFKdGbeQmSXX8hztPk+
+	 YqvCWgo5czg9VWZtE8UstgGdWzy5tmKpfCgSn7NzUfl+aZ/qBds6QBZPWZIcmwaNB52Kv
+	 wleRMckqq+KNE95ln2JmL8zjvlJuCqSJJlQXNBkugTmpVqL1Ab7ehWt3V05R0plYUQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E9E61F000E8;
-	Fri, 18 Dec 2026 16:36:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797611803;
-	bh=CTrUz9b4EK6jgWzxwIrL2DvgAqTsBeL8L0MLaTs8ZU4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Dvcj4FTb+JFwTmgD8ypqrfkJ/6O51ecrMX24lTiXpVL3dB0STpZIoSgqUYbSdV0qZ
-	 X9UH/281VQH9pfbIdt9Gh1p9PNBCqwcLDtVJ6k1TWLUTcGKdaZkv5TLUvvMuUWoaMq
-	 Soal2D894Q8DKDSmD7FK1x3WPnhz1ZNTCY35GSbwt4WU11BZD9W6948R+4YP9UZgV3
-	 VusDQlGc4fWCoEdMkSnAOR5dSL0pjEMVx8u9eB++Dr38pnYg2sbHrLGAQSwXXMKMOJ
-	 VVgFi5Lp5Xs3TnEfgqMdIO3QgGmrrL0znAZDwPF2CZI2iGDdvrertzUNb7BYDH4wDK
-	 nO2wHhY3bRCgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E107A553D5;
-	Fri, 18 Dec 2026 16:36:41 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Subject: [PATCH 0/3] ASoC: tegra: RT5640 card with speaker amplifiers on
- the link
-Date: Fri, 18 Dec 2026 23:36:40 +0700
-Message-Id: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE750606A332
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE750606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=g3oRNodl6X3ctU5CWFEQt1ffLulra9zKPdTcUIa1UiQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797611833; v=1; x=1798216633;
+ b=wowgmuG6Nrn5PQJ+i+UXFxp5teoXJTfBB0cDLL6iH/+yGBd+a/+U6+lf2pts2Zt0DHTPBGBl
+ x5ySzRk+ppHpSPXvxpyx+2EqjuxMG0zM3uaB29eI2jKKFOkhNHSRuZMsCdBsDsd50tMy6nWy+es
+ 3XFHoAAwwCe7i3dR/pFV1w3s=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f34efef238d13d50;
+	Fri, 18 Dec 2026 16:37:13 +0000
+X-Mizu-Trace-ID: f34efef238d13d50
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,75 +55,139 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMAwA0F8JOS/QVq3SX5Ed0jbOCs6RVBHG/
- l3U47u8FU20iWGCFVVezdpjxgR+ACxXniehVjEBBheiD/5EXSZl0n6Ie0d8X4x2NUdXObsjFxw
- AF5VLe//O8/i3PfNNSv9GuG0fvm2N5nUAAAA=
-X-Change-ID: 20261218-tegra-rt5640-amps-3db60dab07ac
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: Thierry Reding <thierry.reding@gmail.com>, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797611800; l=1820;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=XpNmhJxqQkLGu+LWA/bZcWdxqtX1tY09ydw3tgQXKOw=;
- b=SZqJ9Op43wYuFiO79RxBzj+NnjCpdEyhe1YA6Dob7uWBOdnpzpAGg0KdcMSmhYxipTSNTTAmz
- j1UrOZx8MRzB3QZgQH0C1Bt+PLxAgoeIU9w2uq6PJW0YEty+V99qyer
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 00:36:31 +0800
+Message-Id: <DNO074IGS4R9.24Y49ET1F7WED@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
+ requested
+From: "Ze Huang" <huang.ze@linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
+ <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
+ <sashiko-outbox-273581@kernel.org>
+In-Reply-To: <sashiko-outbox-273581@kernel.org>
 
-The NVIDIA SHIELD Portable (Tegra114, roth) has an RT5640 for the
-headphones and two TFA9887 amplifiers for the speakers. All three sit on
-the same I2S port and take their data from the SoC, so the amplifiers
-have to be codecs on the RT5640 DAI link: as nvidia,aux-devs they get no
-stream and no hw_params.
+On Thu Dec 17, 2026 at 1:13 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] pinctrl: k230: k230_pinconf_set_param() returns -EINVAL in
+>   default case
+> - [Medium] pinctrl: k230: non-atomic RMW in k230_pinconf_set_param()
+>   races GPIO req
+> - [Low] pinctrl: k230: unsynchronized k230_pins[].drv_data writes across
+>   paths
+> --
+>
+> commit 6e0692d8a05e2db8a3704b0fc70777a0a79f7da7
+> Author: Ze Huang <huang.ze@linux.dev>
+>
+> pinctrl: k230: Select GPIO mode when a line is requested
+>
+> This commit adds gpio_request_enable and function_is_gpio callbacks to th=
+e
+> K230 pinctrl driver so gpiolib requests select mux 0 with input and outpu=
+t
+> buffers enabled, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+>
+>> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k2=
+30.c
+>> index 668bb3c4dfbdb..48e9fab6a8d7f 100644
+>> --- a/drivers/pinctrl/pinctrl-k230.c
+>> +++ b/drivers/pinctrl/pinctrl-k230.c
+>
+> [ ... ]
+>
+>> @@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev=
+ *pctldev, unsigned int pin,
+>>  		else
+>>  			val &=3D ~K230_PC_SL;
+>>  		break;
+>> +	case PIN_CONFIG_PERSIST_STATE:
+>> +		return -ENOTSUPP;
+>>  	default:
+>>  		return -EINVAL;
+>>  	}
+>
+> [Severity: Medium]
+> Should the default branch return -ENOTSUPP instead of special-casing only
+> PIN_CONFIG_PERSIST_STATE?
+>
 
-Patch 1 lets the binding list them, patch 2 fills every codec slot of a
-link from nvidia,audio-codec, patch 3 adds the card.
+OK. I'll return -ENOTSUPP from the default branch and drop the
+special case for PIN_CONFIG_PERSIST_STATE.
 
-The TFA9887 compatible is in a separate patch [1]. The roth device tree
-with the sound node will follow through the Tegra tree.
+> gpio-dwapb forwards configs through gpiochip_generic_config() into
+> k230_pinconf_set_param().  gpiolib helpers like
+> gpio_set_config_with_argument_optional() check for -ENOTSUPP to fall back=
+ or
+> ignore unsupported configs, so returning -EINVAL breaks those paths.
+>
+> [ ... ]
+>
+>> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
+>> +				    struct pinctrl_gpio_range *range,
+>> +				    unsigned int pin)
+>> +{
+>> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
+>> +	int ret;
+>> +
+>> +	/* Select GPIO and let the GPIO controller drive direction. */
+>> +	ret =3D regmap_update_bits(info->regmap_base, pin * 4,
+>> +				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
+>> +				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
+>> +				 K230_PC_IE | K230_PC_OE);
+>
+> [Severity: Medium]
+> Can a concurrent k230_pinconf_set_param() overwrite the K230_PC_SEL,
+> K230_PC_IE, and K230_PC_OE bits set here?
+>
+> With k230_function_is_gpio(), a GPIO-muxed pin can be requested via gpiol=
+ib
+> while pinctrl_select_state() configures it.  pinconf_apply_setting() runs
+> without pctldev->mutex, and k230_pinconf_set_param() does a separate
+> regmap_read() and regmap_write():
+>
+> CPU0                                  CPU1
+> pinctrl_select_state()
+>   ...
+>   k230_pinconf_set_param()
+>     regmap_read(..., &val)
+>                                       pinctrl_gpio_request()
+>                                         k230_gpio_request_enable()
+>                                           regmap_update_bits(...)
+>     regmap_write(..., val)            <-- clobbers SEL/IE/OE
+>
+> That leaves the GPIO pin misconfigured.  Converting
+> k230_pinconf_set_param() to regmap_update_bits() closes the window.
 
-Tested on the SHIELD Portable on top of v7.4-rc7: speakers and headphones
-play, left and right on the right side. Playback on this card is limited
-to 48 kHz by the amplifiers, capture is unchanged. Both amplifiers default
-to the left channel until "Speaker Right Amp Input" is set. On linux-next
-the series is build tested only.
+Yes, there might be concurrent problems for k230_pinconf_set_param and
+k230_gpio_request_enable. I can change pinconf set to regmap_update in
+another patch.
 
-I wrote the machine driver changes. The binding patch and the wording of
-the commit messages were drafted with the Claude AI assistant, which I
-also used for review and to run the builds and checks.
+>
+>> +	if (!ret)
+>> +		k230_pins[pin].drv_data =3D NULL;
+>
+> [Severity: Low]
+> Is this write to k230_pins[pin].drv_data racing with k230_set_mux()?
+>
+> k230_gpio_request_enable() holds pctldev->mutex, whereas
+> pinctrl_commit_state() -> pinmux_enable_setting() calls k230_set_mux()
+> without it.  With k230_function_is_gpio(), both paths can run concurrentl=
+y
+> on the same GPIO-muxed pin.
+>
+> The unsynchronized writes to k230_pins[pin].drv_data race with each other
+> and with the plain read in k230_pinctrl_pin_dbg_show(), causing a KCSAN
+> data race and potentially leaving a stale group pointer in debugfs output=
+.
 
-[1] https://lore.kernel.org/r/20261218-tfa9887-binding-v1-1-de17642863b8@gmail.com
-
----
-Alexandre Hamamdjian (3):
-      ASoC: dt-bindings: nvidia,tegra-audio-complex: Allow several codecs
-      ASoC: tegra: machine: Read nvidia,audio-codec as a list
-      ASoC: tegra: machine: Add the SHIELD Portable RT5640 card
-
- .../bindings/sound/nvidia,tegra-audio-complex.yaml | 11 ++++-
- sound/soc/tegra/tegra_asoc_machine.c               | 53 ++++++++++++++++++----
- 2 files changed, 54 insertions(+), 10 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-tegra-rt5640-amps-3db60dab07ac
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-
+Yes. Clearing drv_data adds another writer. The debugfs label shows
+the last group selected by k230_set_mux(), not the current hardware
+mux. Rather than add locking for the label, I'll restore the v1 GPIO
+request callback and leave drv_data untouched.
