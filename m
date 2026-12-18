@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631211;
-	b=djIROnN8mod/saouaPrTPth7HHgguuOlvEOCa0joFT/sC3QXxjZcDFDW0n6grAcxYTiU
-	 gVJJQiizhXlwv0wQ4/JTf7mmWM4Vmb9FLs8u9jum3JTxlOqENdt8xysncyK/i7ip4y+iC
-	 uvsfpsZ6EAHadewVQP4Hii2keqtsOLqx/nTJrIncWfFbR+9Ao4vw4qRZo52zOLtxq3f3C
-	 THwdun2YBl4WW3jnr3bzn/03UyToAmAP4P4cTDlqZIV7m9tTuTsgdmsQgbo1chlfPNsU2
-	 PJ/jO7EvsfFIB46pAHQKFFGXKdziKxOB6nOFB3TGesTqbTvU+rzU+IvEHLuHLOy0h/w==
+	t=1797631251;
+	b=cFzlYVFCNMdBNRn4BLcj8nyWKC/tBpzc+cSeLBGdLq5uXaDnYoHM+YTRPmgRBCC2+/Nt
+	 mNQz/r8l1ejN1576YVSAjkbIWkFYeR9BWM0pvZJas0xIKXWge++JnLvooDeXiGjgHvXNp
+	 J66cVPt0Yh1zKSjvRGn/ebjSeIrTSf+yFZBFHaVDbVsAk9QmTAwmfjvuISvMODJrx5bLP
+	 pHPe1eAddpt/wvn4rs6zCxihJHKufIkYqvMlmCgrgSe6Vc3Yrd0URWYMX0FLVcw2Tsdnv
+	 Hl+WZLG9dObxsh0Cgc9jZ3lPZwVm+M5gjKaU6TxNz/V7/CIrDnWBEPGIqmRj2d58b0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631211;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=zSyoUN3e9RFOC8TWjTbWVN6VqYIjKhsdrlp2GFG3aCs=;
-	b=OdDYKCV8tmdgV1Z2CPt5IFQf9RQjTd+0gomBTPsgTrC7PTr10Vswgt2W3135Kz/p3h9m
-	 DCyPbpS2v7TFcpvUoDW6Dnw2REgnEUEYU8bkgQGlPZ6ZQ7G2mKHPFSDPIe0ssy9MiVKYB
-	 +G3M8MjW0Rti1TEEcQ/KTr/xLFKP3GBhnuirLE2qHurEa7XPTBcq12a0eow9Sf2NaBgNp
-	 lRDTTXDxy42R+Fkc4+59UWbJ8hjEw3UPJiGJ0G9ksoXVR4rHPdnWq9AP0TXZ+bYghIHJD
-	 fcNKS9vjSdUmdWKhis9V3YyCmG/hWVy38mB/TwTuiNciu6JvmX0His7qk+jfjaBj9vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631251;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=HjlE28VG39U4rBBGosK5sa+UPfg6tK1HoNbNeuq/OsA=;
+	b=LuBVluOfv2am2TX1xSxdrL/E7waqOY3j6/1gOjLyhfh7c5lXJJJCv1gzSNZV0zo+t5H6
+	 rlKXkCJ+qNQNzvvmBmXtF8ybXwCLc9fx51s+tH95xwxTlgYnLT6M6GBKxGAoUl5NuufAk
+	 ZK4LS9G/HPwu6Jqwr1FFn+xv7BKCwF+F5DVr64+L1T6YcDgBXmduAGoo4FD/12NfqkfvY
+	 V2zALVnXtrxeV+7Pwk7jb50GKfLFV7I4LS5C2v8xjZ9Dp1vXZqSWuU1+rC2o0co6KfpjQ
+	 HJ6cWAE8/MyXb/QdVzj01sZk2FslPALxEKkHb7Pg0kkLCKEnaEHZ1WoA206rI7/XZBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uH7FoUuU;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfZjaWLX;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB558606A32D;
-	Fri, 18 Dec 2026 22:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB558606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDAE606A32D;
+	Fri, 18 Dec 2026 22:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDAE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=uH7FoUuU
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jrhQm0GlBz8v1B;
-	Fri, 18 Dec 2026 23:00:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797631200;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zSyoUN3e9RFOC8TWjTbWVN6VqYIjKhsdrlp2GFG3aCs=;
-	b=uH7FoUuUAV2iE28BgBc8xHJG2B9DCPxIK/8ux5874nWdC1otsO6/z4sz3p0EmbFW3vBv1s
-	DuocXERbkqPXwGU1fbo15XpFKLCW9DZiVI2630yKfv+HuvsevtvmXPAP7FjDon4QpKJpxs
-	IPGyrP8jKb+4ll9yLi6PxwXeNb4aU97hc3sSyn9lp+izkuTDClHWCOOaaMdSLA5w8qlKJx
-	4bCmnURKZ/bTn39Zakgl0mTpFLMoF1Tl6zYoz9VtPAf93foRP5SEUefBOVHFMuEZ0SrHvb
-	NYPA+e8GJTOfekKyFbET7Z7Fxx5XF1Ag4bhmlkX0GWrLUBqtjC6aXcXHEVimhA==
-Message-ID: <a0a86cbb-dabf-4671-b80d-6f15ed46ed69@mailbox.org>
-Date: Fri, 18 Dec 2026 22:59:57 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfZjaWLX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797631251; x=1829167251;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=HjlE28VG39U4rBBGosK5sa+UPfg6tK1HoNbNeuq/OsA=;
+  b=PfZjaWLXlaEscRKjDPqrdnOsKs48YMMzB1VxO71eCM0P7FvnLrx3wwsS
+   tVNOxTO9EfWa8O80Iw5/QF/zz2H7ZH1hsWoH06FxQ+g0iP7j9oquK7sYc
+   ZOdO3lDjyx0rmCVP/otYeIRcj0k3uHJcWDHcH9595VzMndNEdlgJDcDaP
+   uv5xjLqa3btzqIUqYJefF8kYFqIcmI6GzFPAK6jMbavBXkZ12KBcyWwOj
+   p3QUaVfR2nXD3OaG4XenZgVRl8BRHSCqe1Fvo7lbaYnd4MotNVSfoMHYv
+   wSUTCsNGjy0oNpxhc2fHyM3jV5hwDZT2l1TEHTpYkCSRWp97fp95adaTy
+   A==;
+X-CSE-ConnectionGUID: opbWCtThSwSDgrShUQVtbQ==
+X-CSE-MsgGUID: AoB5z71rT9qb9Uh8XFir7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6671338"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6671338"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:00:50 -0800
+X-CSE-ConnectionGUID: DxMgGOTzQyabJ1wSaFxYGA==
+X-CSE-MsgGUID: 8tFQDB++RgivhhP4G7WHDA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="17843724"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:00:46 -0800
+Date: Sat, 19 Dec 2026 00:00:44 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Aniket Limaye <a-limaye@ti.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	gehariprasath@ti.com, u-kumar1@ti.com, broonie@kernel.org,
+	s-jain1@ti.com, lianfeng.ouyang@starfivetech.com
+Subject: Re: [PATCH v6 5/5] i2c: dwc-adv: Support the controller on Arm AGI
+ CPUs
+Message-ID: <ayWtDAXddKT5lJRx@ashevche-desk.local>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+ <20261218-tda54-upstream-i2c-v6-5-3d9453e0ba9c@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,62 +85,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] phy: renesas: Add Renesas Multi-Protocol PHY
- driver for R-Car X5H
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
- Phong Hoang <phong.hoang.wz@renesas.com>, Hai Pham
- <hai.pham.ud@renesas.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Arnd Bergmann <arnd@arndb.de>, Biju Das <biju.das.jz@bp.renesas.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Tam Nguyen <tam.nguyen.xa@renesas.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Vinh Nguyen <vinh.nguyen.xz@renesas.com>, Vinod Koul <vkoul@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
- <20261215184723.332083-3-marek.vasut+renesas@mailbox.org>
- <793a85ae-d177-45ab-b27a-c9ef174ad8e1@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <793a85ae-d177-45ab-b27a-c9ef174ad8e1@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 231608cd2fabe7f5aa1
-X-MBO-RS-META: o5desi4xhbf548rnqh4x3o1thw9xp33b
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-tda54-upstream-i2c-v6-5-3d9453e0ba9c@ti.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/18/26 2:58 PM, Geert Uytterhoeven wrote:
-
-Hello Geert,
-
->> +struct mp_phy_priv {
->> +	void __iomem *base;
->> +	struct device *dev;
->> +	struct dev_pm_domain_list *pd_list;
->> +	struct reset_control *reset_core;
->> +	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
->> +	struct clk_bulk_data *clks;
->> +	int num_clks;
->> +	const struct firmware *fw;
->> +	struct regmap *map;
->> +	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
->> +	u32 num_lanes[MPPHY_NUM_PCIE];
+On Fri, Dec 18, 2026 at 06:22:48PM +0530, Aniket Limaye wrote:
 > 
-> num_lanes is only compared to literal numbers 2, 4, or 8, or divided
-> by two to get the number of pairs.
-> Perhaps replace it by num_pairs or num_lanepairs?
+> Arm AGI CPUs include this I2C controller, enumerated via ACPI. Add an ACPI
+> match table and driver data to allow the device to be instantiated on these
+> systems.
 
-It is called lanes with PCIe, so let's keep that.
+...
 
-As for the rest, whatever was still applicable is applied, thanks !
+> +static const struct dwc_adv_i2c_match_data arm_agi_i2c_match_data = {
+> +	.tx_fifo_depth = 256,
+> +	.rx_fifo_depth = 256,
+> +	.clk_khz       = 250000,
 
-[...]
+HZ_PER_KHZ ?
+
+> +};
+
+...
+
+> +static const struct acpi_device_id dwc_adv_i2c_acpi_match[] = {
+> +	{ "ARMH6990", .driver_data = (kernel_ulong_t)&arm_agi_i2c_match_data },
+
+Uwe established a common standard style for ID tables
+
+- it should use C99 initialisers
+
+> +	{ },
+
+- it should have no trailing comma in the terminator
+
+> +};
 
 -- 
-Best regards,
-Marek Vasut
+With Best Regards,
+Andy Shevchenko
+
+
