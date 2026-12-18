@@ -1,42 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581174;
-	b=C9okCmx0reOWj3iOiXMNO6t4xwZiE91U9ofmp24UusoQByx7P1hukCBPWC0oVGY2RQQU
-	 z+HH18hUsCpcv+As3ok4Dtzqg7laUIKAVeJGENO24KCfvBkoj5zXYEd/E/JobJGB6bnQz
-	 ozdsULQn2p3YOkp6/n/2Vg+eGjqBFBZ6hdOHuCVdQT6Ty6iahANHcLnGnsGH7f07GzQLo
-	 mCnd5yJdLa7zucxMHeam6IbY8FA0oZQTQYtcp0sLfKkkkx52JbR+BTxGbDTsMSmprNdnS
-	 trXCaNZOvjv6tIHPynwSYP5dmXXK5AMW56Lp3xlVGQLMYsnZTc8wFS9DGGNM0hUhB0g==
+	t=1797581277;
+	b=DtRpiDDjan1l0TManFBhKcsqIkQdmLNxItljtP7bZ8dsL7gqisI/OzIjo6F5UbAkDOkL
+	 ltj4RqKw0RedKkjoM+63KicwgqSjN/FLP0TnZ/QxrZHYL/CdNsXkjWv9M2iGtOeELG0QB
+	 f2tD5fxUOCGcyJWG1ZB3YzZ2KLGMXN3b0yZyQY0QNC2dtuWqqdWwRlec4Q0QzuRRAj2j4
+	 BJwPSYVhY1Z2YDP123lVr1tpQt8RiKw+GePUZYS1XEt47jRtf1xUKaLIFIM8+zyLnw0iR
+	 +ZzRT4o2GhciJVeI06Ow5KQGtjHRIRVdrNSFSA+sOmbRmssH7c1xjed8hajhXQSoNAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581174;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=IhKM7Xu/7SAy3rSTVw0g3osGIKrvEZsRgDm7k3xZXAk=;
-	b=y4exR09at1KrghUEPCiYwtvvqCZ4jboJSwQDZhUIe7G0BJzEtG1qRwWWI2An0smGHxPx
-	 OWxbn61tZMIyMdOk0far9rKHNBQ2/XHsk0ou3YQWQtCTzhlp2jch/S6ZFRasgRl67NvoM
-	 +7o1f+oYiGWiyspLwtyRj6qngQ7XS55FcuQWCwvIPGGewkuiIPmGR6FkXOj8uQONRvJiI
-	 6YD5Ht1yo+Vn28juMy4/HoGz0OCkSfuQKK9H6rrCQFI84bXsN67LAl23GAKf2mYsU5a2i
-	 hztkaGueq3xb8di7FIswCJfwPCN4Jw8T5JjKGPBuNS0oYJ88K1xEyYZF3fdAab6iVRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581277;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=e0rYo0TlcWIKFilNzoEbXve9e7puT5ksJ9bdeRsAta0=;
+	b=SzH46vB32unqOJwmjRsSVFe5aGITm8xwDEiS2KOEYqU2ZCtrdJfqvwZsryI+qDYNPRuP
+	 ZroNZbqrmu07eR+0lGfDkZICqIY33n+q4T+vBoJqvPeV969kYMb0Ac77Etl4xFpYcBiXY
+	 uNDA9yMELgtj1J3yb7ebrhORrK7XgW7uAyefMdLC3aYsZNwcWLX9DYSm8KbuyAUaeYsB9
+	 Xu/ifuwz+Ad3+8k4gAPm6ICjG8Zg8TP3KxMlSmUGYY+sdCDwIWCMvtLHUaaobk1ZJq1Vo
+	 kXMytGPnJMmnYQ5d4kGMqsNrs2ML/iWd9pU8obGC8o7FLynZx9gpsD2xVY5JRS4/8gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcqCqhil;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9394606A683
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:06:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9394606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from [127.0.1.1] (10.18.11.241) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 00:06:03 -0800
-From: Ao Xu <ao.xu@amlogic.com>
-Date: Fri, 18 Dec 2026 08:05:53 +0000
-Subject: [PATCH 2/5] drm/meson: Add RDMA channel management
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB3F606A32F;
+	Fri, 18 Dec 2026 08:07:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcqCqhil
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F25871F000DB;
+	Fri, 18 Dec 2026 08:07:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581277;
+	bh=e0rYo0TlcWIKFilNzoEbXve9e7puT5ksJ9bdeRsAta0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YcqCqhilcnuhCM1bNd/RJW0xJwEE2a81si4ryjynpFkvzK/hPYfzv3uJxQtxnvGvI
+	 gNp678CFKCTCdJ75FTtgf0unApS8gTFExpvgHOEPdz4Cgn1PYEX33jLuGMBNiot5tm
+	 y2zMXmqP/CjZSxq8GVH4rKYJaynCs3qzx5A+tzQsH2obdjTOnIL/plDBvunsa/SABd
+	 C98gRKr2MW5U7KGtWshBCtlJGLXAgOshpZjP9+ky0fSI70yy0/MrCDvU9ppa0G2YuL
+	 Oi08aA5xcRjQ7BS2dpu4ZesKUDoH4/JaDdQRhpHMWP/+zFqoFwEJRqqCNi7xl0PH78
+	 cU3Q0mLY7nMDw==
+Message-ID: <sashiko-outbox-276965@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key
+ E connector
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U2hlcnJ5IFN1biAoT1NTKQ==?= <sherry.sun@oss.nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
+References: <20261218-imx8-m2-v1-0-f7607dc37f5c@nxp.com>
+ <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -46,380 +61,122 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-meson-rdma-v1-2-012a28c1b3fd@amlogic.com>
-References: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
-In-Reply-To: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-CC: <dri-devel@lists.freedesktop.org>, <linux-amlogic@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, Ao Xu
-	<ao.xu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581156; l=9196;
- i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=mSSexzjfiS0ff2UwV10wyHA/wMEBFdmDdfC2Pypm7KA=;
- b=Djlu2ZYkYLeKzatIuSjLeDmXiO1feFM2yNzKBEGuwCqaAJQqGyb/6V4NeEUli8NecRnUvMLlu
- 7o6gr+qTR63AbgHPNZaSJWSxemrsAMVVY68Z+1BDEJ6AVz1CxN9FcK6
-X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
- pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Date: Fri, 18 Dec 2026 08:07:56 +0000
 
-Introduce an RDMA channel management framework for the Meson VPU.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx8dxl-evk: PCIe defer without pwrseq-m2 and DT
+  ABI break
+- [Medium] arm64: dts: imx8dxl-evk: W_DISABLE1 GPIO toggled on cached
+  pca953x in noirq PM
+--
 
-Add an RDMA device to manage multiple hardware channels, including
-channel allocation, registration and unregistration.
+commit faf366058763c97d6240a4ce8e180670383a2cfc
+Author: Sherry Sun <sherry.sun@nxp.com>
 
-Initialize the RDMA manager and request the RDMA interrupt.Also provide
-a callback mechanism to notify clients when an RDMA channel completes
-its execution.
+arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E connector
 
-Signed-off-by: Ao Xu <ao.xu@amlogic.com>
----
- drivers/gpu/drm/meson/meson_drv.h  |   2 +
- drivers/gpu/drm/meson/meson_rdma.c | 252 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/meson/meson_rdma.h |  25 +++-
- 3 files changed, 278 insertions(+), 1 deletion(-)
+This commit adds a pcie-m2-e-connector node for the i.MX8DXL-EVK M.2
+Key E slot, links it to pcieb_port0 and lpuart1 via OF-graph endpoints,
+and removes reg_pcieb, the legacy PCIe power supply properties, and the
+static bluetooth child node.
 
-diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
-index fcb5487b8950..5436d43d965b 100644
---- a/drivers/gpu/drm/meson/meson_drv.h
-+++ b/drivers/gpu/drm/meson/meson_drv.h
-@@ -16,6 +16,7 @@ struct drm_device;
- struct drm_plane;
- struct meson_drm;
- struct meson_afbcd_ops;
-+struct meson_rdma_dev;
- 
- enum vpu_compatible {
- 	VPU_COMPATIBLE_GXBB = 0,
-@@ -75,6 +76,7 @@ struct meson_drm {
- 	struct regmap *hhi;
- 	int vsync_irq;
- 
-+	struct meson_rdma_dev *rdma_dev;
- 	struct meson_canvas *canvas;
- 	u8 canvas_id_osd[2];
- 	u8 canvas_id_vd1_0;
-diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/meson_rdma.c
-index 130382178c63..853df0aea9f6 100644
---- a/drivers/gpu/drm/meson/meson_rdma.c
-+++ b/drivers/gpu/drm/meson/meson_rdma.c
-@@ -6,6 +6,8 @@
- 
- #include <linux/bitfield.h>
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
-+#include <linux/platform_device.h>
- 
- #include "meson_drv.h"
- #include "meson_registers.h"
-@@ -20,6 +22,256 @@
-  */
- 
- #define RDMA_DESC_SIZE	(sizeof(uint32_t) * 2)
-+#define MAX_RDMA_CHANNELS 8
-+#define RDMA_BUFFER_SIZE (16 * SZ_4K)
-+#define RDMA_BUFFER_NUM 2
-+
-+enum meson_rdma_state {
-+	RDMA_IDLE = 0,
-+	RDMA_PENDING,
-+	RDMA_RUNNING,
-+};
-+
-+struct rdma_entry {
-+	u32 reg;
-+	u32 val;
-+};
-+
-+struct meson_rdma_buf {
-+	struct rdma_entry *entry;
-+	dma_addr_t dma_addr;
-+	u32 write_ptr;
-+	u32 max_entries;
-+	struct xarray reg_map;
-+};
-+
-+struct meson_rdma_channel {
-+	struct meson_rdma_dev *rdma_dev;
-+	int id;
-+
-+	struct meson_rdma_buf buf[RDMA_BUFFER_NUM];
-+	int active;
-+	int pending;
-+
-+	enum meson_rdma_state state;
-+	spinlock_t lock;
-+
-+	/*
-+	 * Completion callback is invoked from IRQ context.
-+	 */
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+};
-+
-+struct meson_rdma_dev {
-+	struct device *dev;
-+	void __iomem *base;
-+	int irq;
-+	/* Serializes RMW updates to shared RDMA control registers. */
-+	spinlock_t reg_lock;
-+
-+	struct meson_rdma_channel *channels[MAX_RDMA_CHANNELS];
-+	DECLARE_BITMAP(channel_bitmap, MAX_RDMA_CHANNELS);
-+};
-+/*
-+ * Channel allocation only happens during driver
-+ * initialization and is not expected to be called
-+ * concurrently.
-+ */
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv)
-+{
-+	struct meson_rdma_channel *ch;
-+	int i, id;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	id = find_next_zero_bit(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS, 0);
-+	if (id >= MAX_RDMA_CHANNELS)
-+		return ERR_PTR(-ENOSPC);
-+
-+	ch = kzalloc_obj(*ch, GFP_KERNEL);
-+	if (!ch)
-+		return ERR_PTR(-ENOMEM);
-+
-+	set_bit(id, rdma_dev->channel_bitmap);
-+	spin_lock_init(&ch->lock);
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_init(&ch->buf[i].reg_map);
-+		ch->buf[i].entry = dma_alloc_coherent(rdma_dev->dev,
-+						      RDMA_BUFFER_SIZE,
-+						      &ch->buf[i].dma_addr,
-+						      GFP_KERNEL);
-+		if (!ch->buf[i].entry)
-+			goto err;
-+		ch->buf[i].max_entries = RDMA_BUFFER_SIZE / sizeof(struct rdma_entry);
-+	}
-+
-+	ch->id = id;
-+	ch->pending = 1;
-+	ch->active = 0;
-+	ch->rdma_dev = rdma_dev;
-+
-+	rdma_dev->channels[id] = ch;
-+
-+	return ch;
-+
-+err:
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		if (ch->buf[i].entry)
-+			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+					  ch->buf[i].entry,
-+					  ch->buf[i].dma_addr);
-+		xa_destroy(&ch->buf[i].reg_map);
-+	}
-+	clear_bit(id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+	return ERR_PTR(-ENOMEM);
-+}
-+
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev;
-+
-+	if (!ch)
-+		return;
-+
-+	rdma_dev = ch->rdma_dev;
-+
-+	meson_rdma_channel_stop(ch);
-+	synchronize_irq(rdma_dev->irq);
-+	rdma_dev->channels[ch->id] = NULL;
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_destroy(&ch->buf[i].reg_map);
-+		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+				  ch->buf[i].entry, ch->buf[i].dma_addr);
-+	}
-+
-+	clear_bit(ch->id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+}
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+		void (*cb)(void *),
-+		void *data)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ch->lock, flags);
-+	ch->done_cb = cb;
-+	ch->cb_data = data;
-+	spin_unlock_irqrestore(&ch->lock, flags);
-+}
-+
-+static irqreturn_t meson_rdma_irq(int irq, void *data)
-+{
-+	struct meson_rdma_dev *rdma = data;
-+	struct meson_rdma_channel *ch;
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+	unsigned long flags;
-+	u32 status, ch_mask;
-+	int id;
-+
-+	status = readl(rdma->base + _REG(RDMA_STATUS));
-+	ch_mask = (status >> 24) & 0xff;
-+	if (!ch_mask)
-+		return IRQ_NONE;
-+
-+	while (ch_mask) {
-+		id = __ffs(ch_mask);
-+		ch_mask &= ch_mask - 1;
-+
-+		if (id >= MAX_RDMA_CHANNELS ||
-+		    !test_bit(id, rdma->channel_bitmap))
-+			continue;
-+
-+		ch = rdma->channels[id];
-+		if (!ch)
-+			continue;
-+
-+		spin_lock_irqsave(&ch->lock, flags);
-+		/* Stop and acknowledge before publishing IDLE. */
-+		meson_rdma_channel_stop_locked(ch);
-+		if (ch->state == RDMA_RUNNING) {
-+			ch->state = RDMA_IDLE;
-+			done_cb = ch->done_cb;
-+			cb_data = ch->cb_data;
-+		} else {
-+			done_cb = NULL;
-+			cb_data = NULL;
-+		}
-+		spin_unlock_irqrestore(&ch->lock, flags);
-+
-+		if (done_cb)
-+			done_cb(cb_data);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+int meson_rdma_manager_init(struct meson_drm *priv)
-+{
-+	int ret;
-+	struct meson_rdma_dev *rdma_dev;
-+	struct device *dev = priv->dev;
-+	struct platform_device *pdev = to_platform_device(dev);
-+
-+	rdma_dev = devm_kzalloc(dev, sizeof(*rdma_dev), GFP_KERNEL);
-+	if (!rdma_dev)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&rdma_dev->reg_lock);
-+	bitmap_zero(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS);
-+
-+	/*
-+	 * Hardware channel 0 is reserved by VPU RDMA controller.
-+	 */
-+	set_bit(0, rdma_dev->channel_bitmap);
-+	rdma_dev->base = priv->io_base;
-+	rdma_dev->dev = dev;
-+
-+	ret = platform_get_irq_byname(pdev, "rdma");
-+	if (ret < 0)
-+		return ret;
-+	rdma_dev->irq = ret;
-+
-+	writel_relaxed(RDMA_CTRL_SW_RESET,
-+		       priv->io_base + _REG(RDMA_CTRL));
-+	writel_relaxed(RDMA_DEFAULT_CONFIG |
-+		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
-+		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
-+		       priv->io_base + _REG(RDMA_CTRL));
-+
-+	ret = devm_request_irq(dev, rdma_dev->irq, meson_rdma_irq,
-+					IRQF_SHARED, "meson-rdma", rdma_dev);
-+	if (ret)
-+		return ret;
-+
-+	priv->rdma_dev = rdma_dev;
-+
-+	return 0;
-+}
-+
-+void meson_rdma_manager_remove(struct meson_drm *priv)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	if (!rdma_dev)
-+		return;
-+
-+	for (i = 0; i < MAX_RDMA_CHANNELS; i++)
-+		meson_rdma_channel_unregister(rdma_dev->channels[i]);
-+
-+	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
-+	priv->rdma_dev = NULL;
-+}
-+
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch)
-+{
-+}
- 
- int meson_rdma_init(struct meson_drm *priv)
- {
-diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/meson_rdma.h
-index 3870bff7b47f..ffcf720ac718 100644
---- a/drivers/gpu/drm/meson/meson_rdma.h
-+++ b/drivers/gpu/drm/meson/meson_rdma.h
-@@ -7,7 +7,21 @@
- #ifndef __MESON_RDMA_H
- #define __MESON_RDMA_H
- 
--#include "meson_drv.h"
-+#include <linux/types.h>
-+
-+struct meson_drm;
-+struct meson_rdma_channel;
-+
-+enum meson_rdma_trigger_type {
-+	MESON_RDMA_TRIGGER_VIU1_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
-+	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
-+	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
-+	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
-+	MESON_RDMA_TRIGGER_DI_POST_IRQ,
-+	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
-+};
- 
- int meson_rdma_init(struct meson_drm *priv);
- void meson_rdma_free(struct meson_drm *priv);
-@@ -18,4 +32,13 @@ void meson_rdma_stop(struct meson_drm *priv);
- void meson_rdma_writel_sync(struct meson_drm *priv, uint32_t val, uint32_t reg);
- void meson_rdma_flush(struct meson_drm *priv);
- 
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch);
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+				     void (*cb)(void *), void *data);
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv);
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch);
-+int meson_rdma_manager_init(struct meson_drm *priv);
-+void meson_rdma_manager_remove(struct meson_drm *priv);
-+
- #endif /* __MESON_RDMA_H */
+> diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts b/arch/arm64/b=
+oot/dts/freescale/imx8dxl-evk.dts
+> index 71eff3efa6d32..d2dd83cd60001 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> @@ -42,6 +42,37 @@ memory@80000000 {
+>  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
+>  	};
+> =20
+> +	m2-connector {
+> +		compatible =3D "pcie-m2-e-connector";
+> +		vpcie3v3-supply =3D <&reg_3v3>;
+> +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
 
--- 
-2.53.0
+[Severity: Medium]
+Can moving pca6416_1 pin 13 to w-disable1-gpios cause W_DISABLE1# writes
+to be silently dropped during system suspend and resume?
 
+pca6416_1 uses gpio-pca953x with normal PM ops, so pca953x_suspend() sets
+its regmap to cache-only before imx_pcie_suspend_noirq() runs, and
+pca953x_resume() runs after imx_pcie_resume_noirq().  Previously
+vpcie3v3aux-supply kept reg_pcieb enabled across suspend/resume.
+
+During suspend_noirq, imx_pcie_host_exit() ->
+pci_pwrctrl_power_off_devices() -> pwrseq_pci_m2_e_pcie_disable() toggles
+w_disable1_gpio while cache_only is set, so _regmap_write() only marks the
+cache dirty without an I2C transfer and leaves W_DISABLE1# unasserted.
+
+On resume_noirq, deasserting W_DISABLE1# is also cached.  If pca6416_1
+lost power or reset during suspend, W_DISABLE1# will not be driven in
+hardware before PERST# deassertion and dw_pcie_wait_for_link(), which can
+break PCIe link-up.
+
+[ ... ]
+
+> @@ -623,8 +645,10 @@ &lpuart1 {
+>  	pinctrl-0 =3D <&pinctrl_lpuart1>;
+>  	status =3D "okay";
+> =20
+> -	bluetooth {
+> -		compatible =3D "nxp,88w8987-bt";
+> +	port {
+> +		lpuart1_ep: endpoint {
+> +			remote-endpoint =3D <&m2_e_uart_ep>;
+> +		};
+>  	};
+>  };
+> =20
+> @@ -677,9 +701,6 @@ &pcie0 {
+>  	pinctrl-names =3D "default";
+>  	/* This property is deprecated, use reset-gpios from the Root Port node=
+. */
+>  	reset-gpio =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
+> -	/* This property is deprecated, use power supply from the Root Port nod=
+e. */
+> -	vpcie-supply =3D <&reg_pcieb>;
+> -	vpcie3v3aux-supply =3D <&reg_pcieb>;
+>  	status =3D "okay";
+>  };
+> =20
+> @@ -693,8 +714,12 @@ &pcie0_ep {
+> =20
+>  &pcieb_port0 {
+>  	reset-gpios =3D <&lsio_gpio4 0 GPIO_ACTIVE_LOW>;
+> -	vpcie3v3-supply =3D <&reg_pcieb>;
+> -	vpcie3v3aux-supply =3D <&reg_pcieb>;
+> +
+> +	port {
+> +		pcieb_port0_ep: endpoint {
+> +			remote-endpoint =3D <&m2_e_pcie_ep>;
+> +		};
+> +	};
+>  };
+
+[Severity: Medium]
+Does replacing the direct supplies on pcieb_port0 with an OF-graph link
+break PCIe probing when CONFIG_POWER_SEQUENCING_PCIE_M2 is disabled?
+
+With an OF-graph port present, slot_pwrctrl_probe() calls
+devm_pwrseq_get(dev, "pcie") instead of requesting supplies directly,
+returning -EPROBE_DEFER indefinitely and blocking
+pci_pwrctrl_power_on_devices() in imx_pcie_host_init().
+
+CONFIG_PCI_IMX6_HOST selects PCI_PWRCTRL_GENERIC without selecting
+POWER_SEQUENCING_PCIE_M2, and POWER_SEQUENCING_PCIE_M2 has no Kconfig
+default, so existing configs updated with olddefconfig leave it disabled.
+
+Deleting reg_pcieb, the legacy supplies on pcie0 (retained in commit
+c4dad11102b3 ("arm64: dts: imx8dxl/qm/qxp: Add power supply properties to
+Root Port node")), and the static bluetooth child node on lpuart1 also
+breaks DT backwards compatibility for PCIe and Bluetooth on older kernels.
+
+Even with pwrseq-pcie-m2 enabled, Bluetooth serdev creation is now limited
+to PCI IDs in pwrseq_m2_pci_ids[], contradicting the commit message claim
+that this change has no side effects.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-imx8-m2-v1=
+-0-f7607dc37f5c@nxp.com?part=3D1
