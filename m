@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616947;
-	b=UAVq1el4L41SjvOS///ratpIWbC4XxGyC+p2xto7bz2GvqYV2OEMcUyU6i5LDsNgHoUq
-	 wST9+yMaAI57Q29wPwB9JnGrgvtgXt40LYnBwnRpxYgTQ0YUCS3T09v7owETEoHuw7nfU
-	 y5ABjZn7jNTzYLsObycF+VFUV6gewhg9fWyhOQqL1cWcFinK++wX3tJPSYTcrZEJwTU9s
-	 YsbizAkGY4K0gowj3GBubVw9j61TVazLGh8lY+g9/6GYeXAJ+XB6zt+MzGbGk2BQBpVjF
-	 bb5U1j5LvCMqm+Gps2za3wbY1a7EQU5SHw2JCkjQdNtAm1IMuweJ8ltUlNEHYuTNBPg==
+	t=1797617279;
+	b=xg0MiVA/Py1w+sEj/7meuqtAKboS7o6KQuUATdnCuTyATxz6Jx8SD4o1pxhWnlqWBKZz
+	 fIttJnl6oWVvE202HYdyDqbx4TbEW7Y5I7hjkI0Oj0tRFN/CRpkMDs/ZYnMdebalcaFLF
+	 dOuReqJbAM20EEXAgnsTwAgNCRz03YiKqpm7KI/cY4L/uYGfr9UknNpi/NfXNuAMqHyaz
+	 /ECwXo5Hwe7G7od9ph+rXIhl8DgXy1znXjTXi+rJvlGSgFYk2TVXv7pwScfxheuBJh7Sd
+	 JwKufA7r8t5+Rbx4RcB+VslMWkEx9l4KcTHLzeLwaQs/urvaiUK5MjVnf7gsmCnLrmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616947;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=4rI93aZDu+QiZVh/Ebu+k+VFHdW6hbzBIe7+liNt6vI=;
-	b=P8C2+RW2DgCkzgh8rk9PLXgcg0KHiH928VxqWbVpOpdjn5pZvott8rlBIYp77/fj4B7V
-	 WCA8xC1UFlAAQBM0GoW/K4BkMEG69BS8ul2WhDC8x/8lZYN2wsSmG35AywjIeuktf1GcK
-	 LsGwGuzItS1CvH5Jragbki22qWbQe3rmOdovqJLYkD2erVhiX4ayi80MYZN7HjwY/GlUT
-	 o08teswGbftjMDIK9SCR4sO/GbAGrWCbbhWcIyIZp1VrhXdrzVSsMkbluF4cMzQhPUuTx
-	 V3xbgWNmakvy/KDDyiXQp+XneUhXuTigJpj46LeULT/qYmK3b60Njk9+51c0rcrSYjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8dkFvVndn+zdwksoaF8N4OuRnLrKTPeLxVTaRFRMKns=;
+	b=oc896LDc2gXjLJ4hOVku+uHyuVTYBNzc6JofR1VrTqKPOjIwiRlMIBKqezTA+MfT81GR
+	 vhWwNBp6tBr6MtvMoGqOmcZpcLRXF4H6akJ/NzfnNAW1mLMxRm6N8w5mONvjx+exFemNW
+	 YiialaHiGd2RwLVOvRKKp5cv3Fwx08FBmpgVvg67XkKRZVjgL9Jg4MCmQZS8TpEQvAwDv
+	 jcE3mtDM6YTVh4G6Fo5hTVdUHrh+t7eyP8L39IJRgP4q76Xg1BBdaKFT7sTweEOJVlKVh
+	 VUf0cllDIuAXw01he8UK5cdOrjb9MPBpunagB/hpMkj+avGpmtpryh9hIplsUReKCkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=slHXksga;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOW8g+I2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD65606A333
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD65606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E250D606A32E;
+	Fri, 18 Dec 2026 18:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=slHXksga
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 3B847C072BE;
-	Fri, 18 Dec 2026 18:02:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 22BD36044E;
-	Fri, 18 Dec 2026 18:02:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6F7DF103C1B92;
-	Fri, 18 Dec 2026 19:02:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797616941; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=4rI93aZDu+QiZVh/Ebu+k+VFHdW6hbzBIe7+liNt6vI=;
-	b=slHXksgadO9iYWi7aqfo1khRkkHywwKeQV7aXbx0mgws/5OkjSFfdA00vZ/j+wsxgt9yap
-	T1opcuV6tf61WeDzKRVQX7wQnemi6PiUYQgKfcupesM9yrgqscBApZ7a8Q7ESlxAZQnBEc
-	FXRDxttA5QEtmlbLTiy+RJPUkvHgofyTRucHZhL4BxyOEBrk9Hubwt8zgNSiCmDjD01zmJ
-	j1/8veK+nGhmWTablVwExk8iNqGyb+fZtNuTOEEsqPjJhNTns8cflOJTD4uN5jQ+haz44T
-	pOtcvlViUz4AJtzLmqbs+6DjjmUGE6OKcgbmQ4LhPQWlz+NH5OaYmDeNYNKmWA==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOW8g+I2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A0E1F000D9;
+	Fri, 18 Dec 2026 18:07:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617278;
+	bh=8dkFvVndn+zdwksoaF8N4OuRnLrKTPeLxVTaRFRMKns=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lOW8g+I2PjxrLD8VAbVs34kbqbmCyaC9z0wlINO2PDA123YYcZN35uFLJ9UjD6qyT
+	 sahwyUdKebtFXl2JAqfKhnE0R1/PGCge44c+bZl+Zk9ebHnXQ22EA50m+4CS1gXBK1
+	 CzEgfc2MzEtnlG7PRTBVOIZM4zdE8eBYotosfe4t3VDoyEjS05l7fiwvY8IULw6MIx
+	 KMKX/fPsMeoe8ooQ5NIMOYLSkKqM87/QYFc6bx7hhYDgsia5k/wCd2JHr0jIuRpUcK
+	 IP7ssbDHJ2o8f78bfXrdOj1X4pwLAifpu8JTIh025dSEnraIELcHf01RQdIHFHGGE7
+	 tGmxWgDhLfe+g==
+Date: Fri, 18 Dec 2026 18:07:53 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
+ support
+Message-ID: <20261218-pronto-upstairs-45669fb97c6c@spud>
+References: <20261216111528.5204-4-wsa+renesas@sang-engineering.com>
+ <20261216111528.5204-5-wsa+renesas@sang-engineering.com>
+ <20261216-stable-armband-4ce0434a3c39@spud>
+ <ayQLEmTslNv2t6iR@ninjato>
+ <20261217-subpanel-removing-496d67cbf16f@spud>
+ <ayRNIejV8QXbcm_i@shikoro>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,143 +67,56 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="EkovMIE01IGG8/bl"
+Content-Disposition: inline
+In-Reply-To: <ayRNIejV8QXbcm_i@shikoro>
+
+--EkovMIE01IGG8/bl
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 19:02:09 +0100
-Message-Id: <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
-Cc: "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
- Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Vinod Koul" <vkoul@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <venkata.valluru@oss.qualcomm.com>,
- "Jessica Zhang" <jesszhan0024@gmail.com>, "Sunyun Yang"
- <syyang@lontium.com>
-To: "Mohit Dsor" <mohit.dsor@oss.qualcomm.com>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI
- DSI to HDMI driver
-X-Mailer: aerc 0.22.0
-References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
- <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
- <179312387051.631593.2688359681409940856.b4-review@b4>
- <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
- <179727073298.265576.18304638759878635869.b4-reply@b4>
- <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-In-Reply-To: <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
-> On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
->> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
->> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
->> > > Hello,
->> > >
->> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or =
-dual
->> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
->> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
->> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
->> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
->> > > >
->> > > > The driver supports:
->> > > > - EDID read and mode filtering via custom MCU command protocol
->> > > > - HPD detection and interrupt handling
->> > > > - HDMI audio output via I2S
->> > > > - Firmware upgrade via sysfs
->> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
->> > > >
->> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
->> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > >
->> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Do=
-cumentation/ABI/testing/sysfs-lontium-firmware
->> > > > new file mode 100644
->> > > > index 000000000000..8700933ba0f0
->> > > > --- /dev/null
->> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
->> > > > @@ -0,0 +1,10 @@
->> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
->> > > > +Date:		July 2026
->> > > > +KernelVersion:	7.3
->> > >
->> > > This should be 7.5 now.
->> > Will be fixed in v19
->> > >
->> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
->> > > > +Description:
->> > > > +		Read: Returns the current firmware version loaded on the
->> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
->> > > > +
->> > > > +		Write: Triggers a firmware upgrade of the chip using the
->> > > > +		firmware file loaded via the firmware loader.
->> > >
->> > > Other then debugging, what is the use case for triggering a firmware
->> > > upgrade? It seems to creates lots of complications in the code and e=
-xposes
->> > > and race conditions (see sashiko-reported issues). Maybe starting wi=
-th a
->> > > simpler driver which loads only at probe time would help reviewing.
->> > >
->> > > In case that was discussed previously: sorry, I didn't find the disc=
-ussion
->> > > after a quick look at the (many!) previous iterations, can you point=
- me to
->> > > the exact thread?
->> > The LT9611UXD ships with factory-flashed firmware that may contain bug=
-s fixed in later Lontium releases. The sysfs trigger allows platform integr=
-ators to upgrade
->> > firmware post-deployment (e.g. via a distro package shipping a new .bi=
-n file).
->>
->> Sorry about the delay, but I'm still not sure about the use case.
->>
->> Can't the probe function just get the firmware from /lib/firmware as usu=
-al
->> and send it to the device, at probe time, before the device starts being
->> used?
->>
->> The distros do take care of upgrading the linux-firmware packages.
->>
->> What am I missing here?
-> The LT9611C MCU has internal flash memory =E2=80=94 the firmware is writt=
-en permanently into the chip's onboard flash, not loaded to
-> RAM at each boot. So request_firmware() here is not the typical "load fir=
-mware before device is used" pattern =E2=80=94 it's a
-> flash-write operation.
->
-> At probe, the driver checks the version stored in the chip's flash:
-> - If version =3D=3D 0 (factory-blank flash), it provisions the chip from =
-the file in /lib/firmware.
-> - If version !=3D 0, the chip is already running firmware and there's no =
-need to reflash =E2=80=94 doing so unconditionally would add
->   significant probe latency and risk disrupting an already-functional chi=
-p.
->
-> The sysfs firmware attribute exists for the upgrade-after-provision case:=
- when a distro ships a newer linux-firmware package
-> with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash=
- via the sysfs attribute. The driver intentionally
-> does not auto-upgrade at probe because comparing file version vs chip ver=
-sion would add I2C reads and complicate error
-> handling, with the upgrade being a disruptive flash-erase/write cycle.
+On Thu, Dec 17, 2026 at 09:59:17PM +0100, Wolfram Sang wrote:
+>=20
+> > > > > +  - if:
+> > > > > +      properties:
+> > > > > +        compatible:
+> > > > > +          contains:
+> > > > > +            enum:
+> > > > > +              - renesas,rcar-gen5-wdt
+> > > > > +    then:
+> > > > > +      properties:
+> > > > > +        resets:
+> > > > > +          minItems: 2
+> > > > > +        reset-names:
+> > > > > +          minItems: 2
+> > > > > +      required:
+> > > > > +        - reset-names
+> > > >=20
+> > > > Same here, "else: properties: resets: maxItems: 1".
+> > >=20
+> > > "reset-names", too, I'd think?
+> >=20
+> > Yeah.
+>=20
+> I forgot my own commit message of this patch:
+>=20
+> "It might be that we find out that older SoCs also have two resets
+> actually, so those are not fixed to one reset max yet."
 
-I see, thanks for the clarification. I'm not sure I have read it in the
-commit message, ,so maybe it's worth a mention.
+If/When it is discovered, the condition can be amended with much hassle.
 
-I took note of your v20 to review it.
+--EkovMIE01IGG8/bl
+Content-Type: application/pgp-signature; name=signature.asc
 
-Luca
+-----BEGIN PGP SIGNATURE-----
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV2dgAKCRB4tDGHoIJi
+0m/pAQD/c20fslsnMI1mkW007do9NXsClsFC14+uQy/E34SGpgEApdymdaDpZMIw
++exFk+CKKGw8PhYxFEfT/ITHvWCd4g0=
+=WAis
+-----END PGP SIGNATURE-----
+
+--EkovMIE01IGG8/bl--
