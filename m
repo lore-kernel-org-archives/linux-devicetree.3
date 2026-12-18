@@ -1,98 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633051;
-	b=PvaETGaMVPLKnSUUsk7F4Z/gSC4HATkF268hBI8JhRmyQc04Qg0q92bAf3JEXx/JsA0e
-	 vwsif8PRfH5b23VAiFb/V/XaxeRb1Z6u9JtZHuBp/E+1h98tLTrGbuldGqTWSsD/n9Ojq
-	 jWDrEsCVde1g2a81nwKLztDj2O+hOHAocczNU4A7Bg9mNDQVGJSopJuT9WeWIeozd1W5n
-	 06KzJ9j/svnQNp//AfniUsuDSeqFrlkKVHPpWinzr4NCwAEGTPKF8Tf4fATHyfPePe5FT
-	 M1gENAEm/UNEX7+G8zi3JApft+ZEpPk1MyH7qfpHrbmml8qIo/G3jSNYhxevRGij7FA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633051;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
-	b=IwSCdv01HLQ7HzeJOrNZE5QP9XpFpVFXrNMho4osN+lAq332sWMnKVnlAVt9sLbbYcRu
-	 bKLY8Q8RZM0L8cKH2j7gTH1NpV5cO8GXmINHGOHbPVH6x0AbbQhK3fB6X5Rdxuc6V+Tql
-	 yN6bj8PPMevtkEbyvpm3+7j8WzLDsUE3u1EcDuHkB3kHowAZBAeDmFss32uP17yT0i2Lc
-	 fPZ00SUJUM8zq/c4kCWC9ptz+LqSk1e1QxY6VMCM/v5w8S+EQ8kCXYUJNB98GwT2tvZC0
-	 r7udRRlS0dM31Eido06fayNXV8gCKIvHPcCSktpmpJ02k3r9dZSTendkF8oHJxjKOBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAY8fqBi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BD3606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 22:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36BD3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797633249;
+	b=xsxdLDRwOGXOHpL84Ujyk7oEuoJDKTvabX/iUYmFB9m5/84C2hFFI72tfIAdAIJt5zmu
+	 z8/lCJpI+GlgYAXl+cd49oANI1b/KPuCj9/ie2i/vviwKfv9mqEKb/9zlzHhPaNg89dQE
+	 Zr+xmSoi1KaylW11aOcPKaDBz198YZ+i1QTDhSj9HunH5nswwtHUEF1C5WvW9jT/O22nY
+	 +iyy2CpQI3/x/OW6lCP5NB57ck1+byQxDcvGrS32/SDFTfl0lW7a/SILkPdN0yS3/4KA7
+	 cqf5t+XK1oSrxOCNkd4QqWYXGzSTBIfwVKrwWcgRZsnrncnyiJRGtfGht8zwlpVdK6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633249;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nZxV9oQV95dW7D/LreioGeGARL7DBS+DpG9lvScmvic=;
+	b=H41C23SyxgKgq8WUhEcx3Fep85E7wz37cSqr2UpbIrYdi8kzFSqE6RY5sWmAe3j97v0V
+	 UIUPaYmmEqeMNgtwwLuZjclet9de5O489icmFHtCB1Nflamyle4Brl66I91V9d01QZcfb
+	 r/isA49TBiIhjf3ipFbRzBM0MJPmUaVN6qTMO4KA5BvGH0KxRydIOThcShgtyJGCaCrFN
+	 kP4XD7o8xa1qePa1FSo5z/15yjdWyyKr7bk1/ykvIBl/M0TZuUYsc+hDTMpl9VRkFdnxb
+	 7nWI2xR4fbOd05ecEuZxs2Up85kYgcHPmojAFp54eWYvGGr7b5F9Tyzdstl6G1JJ6Rg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6192606A32D;
+	Fri, 18 Dec 2026 22:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6192606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAY8fqBi
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5198302d38so386978966b.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:30:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797633050; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GiYOLakoqI3RUJYkiHTeFpMood/lHZS/urpOr2oB9dN3aJ7FKKPpRmmiEbJSF+ys7Z
-         LS/f3ANnxqBI4F0QI3QU259eUV/0AUkkzm5S6TlBCMWrnAPZ5drHYahKWhh39N1fNuhZ
-         zfntWXPvU7yvhIvh0XGR0C7xGT0sfn+aqnMM7wQ+bBihkfWDgzNsBkwLURX/TTUkl8D4
-         IRxO8QSD0l10HabhjUhAkrlwv+W7DE+1dGJya60KY88v715iqYxJyaXV/Ur/k7bmS1qU
-         lGvkudSTvWPmvHJUVwAMwkJ57W3+az3EfhxTHJCeH5L8hi1/0adHVqFJtAkU65nAcaO3
-         6Zsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
-        fh=1MrTf7L7R0msRRR6eaO3hdmMOv9OfzjcUDAEr2VmJck=;
-        b=n5fO3MOgxJjTKfVkEWuNV/XhMlQgL6wIlq2euj2e/MGiqvUogY82xR6DwgF/C5b+Qd
-         tOsQ5f9aOdLvaUk0tVLdnrv8Hc7uu0FI8fkcS+A+5tb08gHRYDRjlE09heH+gNtrIBc9
-         ZB7txIz1gqdIIX7iXg+gPo4hRA8349E7fe6vgo2ceGhclGSb5d8HRhi+FQxE9w4VeCu7
-         +pmeZK8GzZTuP7Stq+GGv/m/pxEvZOi8x+CKFgjYnttVgv8QLyCQ2okbl1K/sIrBO0JA
-         dVjW+lJ7UnPKvyMK1rfwAKykJ3qef6ANgL0o7biq0dHV6CR7KJZMA7ApU081j4/Hu4rk
-         YedA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633050; x=1798237850; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
-        b=TAY8fqBiMBsFSkpNjIKVPK4Zv4rPVy1+mtrQtYGmwuNzARNDMSikFOPquskcxmn+EE
-         FFH9Jka9HrzUjXVYmB4nUntapN2LltSumFiOgK3PARPxAtKWzCWDO/qZ0P8KQjV24vxS
-         9lL1Yt+5hFOldTKh+6tRt2LloXIOwCC7pOZnDyxGEDdttn3S6kHhNNJQJfxriyVAACb/
-         bqIMu7neIe5amEjuWc5kyaWZJ7iHlfTEzsRjnI2MUdzF5A0eIX6B/b0WRKAdzrcCplIW
-         Vn9XEZXeKoMPBYpcrRNG0e0JC5eNzQJwQQiv493TMKbuxxx70ufFqyBdxzk6aKAjx+Qm
-         b4nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633050; x=1798237850;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=F+veUeLFMPbTPorAh6hZ0+doXClyGQi491we261vIo8=;
-        b=fwro+fqa09qZ/mfkd4EaJz6fQBiwkx4J+O3vpOxHeH4yx6sCH/nKD0kEY5GUpWtPUL
-         v9ic0z5KVLcRuC/+WlUu6rjwaCCV1D35enQV4IGpIJamP+KyAwBwX+z/Fo5YulcCAk/5
-         cjSKzk8RdVeDQGYl1E9Hq2hxNWre1UmwnGB/+Xn/57Rfs4p+kiQ/0BNDEFwBEmRsXmnn
-         AXUJagH1FPK05qzBOVxE4DunLiT9ilRG0a/nL6CamliXksE33L1ZtYRHeMC/RBNF9bjr
-         ENNBpEVcB8hja9Q+HLg/ZLgQ2N8jJGH3DS3NfhTyOo/rs+2AAya4eTIJdkHD2W51hwOB
-         MN3A==
-X-Gm-Message-State: AB4q+uFw+tr+0T6aWdo0N6DlB4mGQhn4qchXN/9Qzw2edfqtW6LO1xjD
-	Uesi2gUbLdGMftNr5ftyfUh8E6YBky386t7LQiTGxOIhy+8Q9oBASbEM/MCQjhLwkp2i6VGsVzA
-	0N8UK2xiSGW8Ev+XTmTeoaTBbq0pZRVfT/g==
-X-Gm-Gg: AZFdTZfeSeDNd5X4fnfOnaNT6O9YyV3Yr1pMSOZGSsTi+7lm/RqzlDTlC6SZiYvYiB5
-	HVTcK2OqmiutSgxD7Eg/P/AoiDYm4FI+WlzqrVmhJmodw7yVtFs01yMR/XpxjQXD4Vo/TI8hC1V
-	5MZ2zg7xe03JnFN0BEhW7e/STnB+SEau5D6fADd8DduBzxIbY/n36dJDBZx64CRE7Fr09Fla5tM
-	Nh0a+i/xvuEiJiNSAJCHVXoCtDROD9/9WXTY9dOxFmc21C4uQ8VVwTKgILjN0i4sU6qSTv61zjX
-	QzBa36oj1OwIYQZRgHZZF1Zt7hVJ5MwWC0rAtQV/YoHZo8cllDrZNoywO2nm6Ct/nHUsoFaBDhw
-	tyi/3RogXZB6WsxxyiR80mlDgqwf6ZutlNx5hWne3o5cfy/dhav1uP5whw+lc0OFO5B7bv9fXaC
-	OnqYz/DqCZb+RSHToXFXcyyge7V0UliiEIeipgAskdG0W+N01RTqhNi2D4u6uo3/p9I5Ly
-X-Received: by 2002:a17:906:c102:b0:c31:8cfe:9a25 with SMTP id
- a640c23a62f3a-c56a35a26eemr500007166b.9.1797633049412; Fri, 18 Dec 2026
- 14:30:49 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 18 Dec 2026 14:30:47 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE66A150C;
+	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
+Received: from [10.20.1.47] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6110B3F628;
+	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797633246; bh=zDzR/wfrTImzBiuUU/LE4XI0jbXvfXXsfyW3uQw0bjs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=oz3XAfHyT32FZ/v7ok9cmPHm7A4S15Dy9X3TeYQkPUM6A+oxXQrriJ/5REESks9JJ
+	 343vELh7zS3zpdlArWfLaePFV6bCNIgn2F6aXZZH373Hb7U6owE6l8ouCy9+05H/Sn
+	 xK/ndhmoW1I+oQo3n238r8tkFvLcoG44BWkuI1jU=
+Message-ID: <041cb774-0677-4738-91e3-78c6ccc8ab66@arm.com>
+Date: Fri, 18 Dec 2026 23:34:01 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,54 +53,181 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: tokenjunkielabs@gmail.com
-Date: Fri, 18 Dec 2026 14:30:47 -0800
-X-Gm-Features: Aa3M54pWPT3h34cUcZsOTtYkMiBUtc6mh3_6rq3ICK_go4b1TmEr_Om76z18KRU
-Message-ID: <CAJdSjCwDoSRVo0zFYCURt6yABmnOgcGeTV1zd248-iGO8zzXdw@mail.gmail.com>
-Subject: [PATCH v2] dt: dt-extract-compatibles: prune all hidden directories
-To: robh@kernel.org, saravanak@kernel.org
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/8] firmware: smccc: Add support for Live Firmware
+ Activation (LFA)
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Salman Nabi <salman.nabi@arm.com>,
+ Vedashree Vidwans <vvidwans@nvidia.com>,
+ Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
+ Nirmoy Das <nirmoyd@nvidia.com>, vsethi@nvidia.com,
+ Varun Wadekar <vwadekar@nvidia.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+References: <20260918141112.2115555-1-andre.przywara@arm.com>
+ <20260918141112.2115555-3-andre.przywara@arm.com>
+ <aq1XmaBemuGybxp2@J2N7QTR9R3> <0c2c5cec-3e16-49a4-b304-ddd75de4cb19@arm.com>
+ <as5EvNM9IUkGe6Lk@J2N7QTR9R3.cambridge.arm.com>
+ <cf0ccb1c-42fd-409e-ba77-3837d5c905d4@arm.com>
+ <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Bryce Muhlnickel <tokenjunkielabs@gmail.com>
+Hi Mark,
 
-The extractor removes hidden directories from the os.walk() directory
-list while iterating over it. When two hidden directories are adjacent,
-removing the first skips the second. The extractor can then report stale
-compatible strings from the skipped directory.
+sorry, just saw that I never answered to that mail ...
 
-Filter the list in place so os.walk() prunes all hidden directories.
-Explicit file arguments and the existing symlink behavior are unchanged.
+On 10/16/26 20:13, Mark Rutland wrote:
+> On Fri, Oct 16, 2026 at 06:42:52PM +0100, Andre Przywara wrote:
+>> On 10/13/26 16:48, Mark Rutland wrote:
+>>> On Mon, Sep 21, 2026 at 05:25:25PM +0200, Andre Przywara wrote:
+>>>> On 9/18/26 17:24, Mark Rutland wrote:
+>>>>> On Fri, Sep 18, 2026 at 04:11:05PM +0200, Andre Przywara wrote:
+>>>>>> From: Salman Nabi <salman.nabi@arm.com>
+>>>>>>
+>>>>>> The Arm Live Firmware Activation (LFA) is a specification [1] to describe
+>>>>>> activating firmware components without a reboot. Those components
+>>>>>> (like TF-A's BL31, EDK-II, TF-RMM, secure paylods) would be updated the
+>>>>>> usual way: via fwupd, FF-A or other secure storage methods, or via some
+>>>>>> IMPDEF Out-Of-Bound method. The user can then activate this new firmware,
+>>>>>> at system runtime, without requiring a reboot.
+>>>>>> The specification covers the SMCCC interface to list and query available
+>>>>>> components and eventually trigger the activation.
+>>>>>
+>>>>> It'd be helpful to have a few basic concepts covered here or in the
+>>>>> code. For example, I have no idea what a "rendezvous" is, and it's not
+>>>>> at all obvious from the code.
+>>>>
+>>>> OK, I can give a brief summary of the concepts, but I guess doing this a top
+>>>> comment in the source file is more useful than here in the commit message?
+>>>
+>>>   From my PoV, even placing that in the cover letter would be fine. The
+>>> key thing is just to get enough context to be able to review this
+>>> without having to ingest the entire LFA spec.
+>>>
+>>> In particular with "rendezvous", I have no idea why the admin should
+>>> have any choice at all, and without some context I can't tell if there's
+>>> some sensible use-case I'm missing.
+>>
+>> The admin should indeed not have a say, and if the firmware component
+>> requires rendezvous, it will always be used.
+>> But for firmware that claims to not need any rendezvous, we default to using
+>> it anyway, because it's the safest way to guarantee continuity for the
+>> kernel. We don't know which firmware services might be affected, and if they
+>> respond with something like -EAGAIN or just block for a longer period during
+>> the activation. The kernel seems to rely on the firmware services (TRNG,
+>> SoC-ID, SCMI, ...) replying, once they have been initialised, so them
+>> suddenly returning an (even transient) error will probably confuse the
+>> drivers.
+>> So the safe way to do this is to send all cores into the firmware
+>> regardless, there they cannot do any harm.
+>>
+>> Now as users asked for it on the list, if the admin knows exactly that this
+>> firmware component does not provide any services to the kernel (say some fan
+>> controller), they can override this policy and allow a single CPU to trigger
+>> the activation. This was meant as a compromise to keep the kernel side sane,
+>> but still allow less disruptive updates. The idea would be that some user
+>> space component sets this attribute at boot time, if it matches some UUID
+>> that is known to be safe.
+> 
+> I don't think it's a good idea to leave this up to the admin. The admin
+> has no idea what the kernel will depend upon (especially as this can
+> change over time), and if they get it wrong, everything is broken.
+> 
+> If LFA permits arbitrary firmware components to enter a transiently
+> broken state, then the LFA design sounds broken.
 
-Tested with CPython 3.12.16 and the in-tree leds-gpio.c from f9a8dc781b30.
-Two recursive CLI cases failed on stock; all five checks passed with the
-patch. The controls cover visible recursion, explicit file input, and
-directory symlinks. Python compilation and git apply --check also passed.
+ From the firmware side "CPU rendezvous optional" has two angles:
+- The firmware does not care about (re-)initialising on every core. This 
+is not true for SMP aware firmwares like RMM or BL31, but some "fan 
+controller firmware" surely doesn't care, it doesn't even touch the APs.
+- The firmware might not provide any direct services to the non-secure 
+host OS at all (a BMC, for instance), so a temporary unavailability 
+doesn't matter.
 
-Fixes: 8f51593cdcab ("dt: dt-extract-compatibles: Don't follow
-symlinks when walking tree")
-Signed-off-by: Bryce Muhlnickel <tokenjunkielabs@gmail.com>
----
-Changes in v2:
-- Correct author identity and add sign-off.
-- Resubmit as a clean inline patch. No code changes.
+This is the spec's point of view, so I wouldn't call this broken per se: 
+there are legit cases where a given firmware really doesn't need a CPU 
+rendezvous.
 
- scripts/dtc/dt-extract-compatibles | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+There is of course the case where the firmware provides services, via 
+SMCCC or the likes of SCMI, which means it either delays any replies, or 
+it responds with something like -EBUSY, or even -EOPNOTSUP.
+As we don't know that for sure, and I don't think the kernel's SMCCC 
+users can cope with temporary unavailability, the first version of this 
+patch always forced CPU rendezvous, regardless of what each component 
+reported in this regard.
 
-diff --git a/scripts/dtc/dt-extract-compatibles
-b/scripts/dtc/dt-extract-compatibles
-index 87999d7..abc3fb4 100755
---- a/scripts/dtc/dt-extract-compatibles
-+++ b/scripts/dtc/dt-extract-compatibles
-@@ -98,9 +98,7 @@ def print_compat(filename, compatibles):
- def glob_without_symlinks(root, glob):
- 	for path, dirs, files in os.walk(root):
- 		# Ignore hidden directories
--		for d in dirs:
--			if fnmatch.fnmatch(d, ".*"):
--				dirs.remove(d)
-+		dirs[:] = [d for d in dirs if not d.startswith(".")]
- 		for f in files:
- 			if fnmatch.fnmatch(f, glob):
- 				yield os.path.join(path, f)
+In off-list feedback engineers from a partner reported that CPU 
+rendezvous on high-core-count machines takes too long, and the firmware 
+they want to live-activate is in the BMC category. So they really wanted 
+to skip CPU rendezvous, and after all the spec offers this possibility. 
+That's why I introduced the default-on "force_cpu_rendezvous" knob, to 
+be turned off on a per-case base.
+Out of the box this would give the safe behaviour, but allows 
+optimisation when really needed. The firmware's UUID should be enough to 
+identify those cases.
+This is meant either for embedded systems or tightly controlled 
+machines, for instance at a cloud provider.
+
+> You said someone asked for this on the list; can you shre a link?
+
+I looked everywhere, but this came very early, between the RFC and v1, 
+and was off list, I think even in a video call, not by email at all.
+
+Maybe people reading this and having an interest in that use case can 
+come forward here, and argue for their case?
+
+> [...]
+> 
+>>>>>> +static const char *get_image_name(const struct fw_image *image)
+>>>>>> +{
+>>>>>> +	if (image->image_name && image->image_name[0] != '\0')
+>>>>>> +		return image->image_name;
+>>>>>> +
+>>>>>> +	return kobject_name(&image->kobj);
+>>>>>> +}
+>>>>>
+>>>>> As before, please just use the UUID.
+>>>>>
+>>>>> I *assume* that we cannot have more than one image for a given
+>>>>> component, and hence we cannot have two entries for the same UUID? Is
+>>>>> that mandated by the LFA spec?
+>>>>
+>>>> The LFA spec speaks about "firmware components" as its area of interest, by
+>>>> design all the real firmware *image* related parts, for instance how the
+>>>> firmware update image lands on the system, is left implementation defined.
+>>>> So yes, each firmware component, identified by its UUID, appears only once
+>>>> in the system, by design.
+>>>
+>>> Ok; does the spec *clearly* mandate that?
+>>
+>> Well, there is only one logical bit (somewhat confusingly named "activation
+>> pending") to say whether an update image has been provided for a specific
+>> component or not. If someone pushes another image, it would replace the
+>> already "pending" one (depending on firmware policy).
+> 
+> My concern here was more that each UUID appears only once. Where I said
+> "image" above, please read that as "component".
+> 
+> Does the spec clearly mandate that each component UUID shows up at most
+> once?
+
+I cannot find an implicit requirement for that, but the word "unique" in 
+UUID, and the fact that the other properties do not provide any way to 
+clearly identify a component otherwise makes this a given for me.
+I can try to get this clarified, and ideally a sentence to that effect 
+added, but cannot say how quickly this would happen.
+
+Cheers,
+Andre
+
+> I know it's "obvious", but people WILL get this sort of thing wrong
+> unless it's in black-and-white in the spec.
+
+
