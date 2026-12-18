@@ -1,56 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612965;
-	b=PU/CYyCSJl915iyiHv4zEk2QQP5P4wiML9PxEoyVeZrPN5gq0Q6BU0CAqtEvV/aHso3w
-	 YgkaEjYAyE5JjE5D/vzx4LTGeeSdUC7vG9af1QLCvf8IYmqOGX5Fu+3r5V5AcuwEayeeq
-	 XNE2gW5swHED0JT+PsH2TENjqW44g75aVx5UmRjm6GqeHEMHQBe4xSbhZs72QtLfy7OPI
-	 tZdMxOhutIG/24wj71mK8OWxFzRg+ODC2WimGgAnaDFGZLvIC6oGhCTRfcUD4kCzxjXBH
-	 I3h77VsK91OAr3VrgpTomP9HsgFcmPlGIfcp/5nke4o0V20krj/Qj//ErwfhQ+WQbTA==
+	t=1797612991;
+	b=1Cr2Zvt6F5kkZO/dckJ8rSGDrWgcLeY71MOScHRSQiI1j1qvA4k/5OoserPvKUwBg3kM
+	 /TavUzBaoqtV9ZZldTfG62uXYs0avrK6gUzF64dBB6DkIBPPggwzlIQp/mTd+ur/e7Z21
+	 +DMncADgLUpuQYMUCNhqoBllB9UPjtK8t8A5qj99VgGD2ELUzZcTXEQCpTE7WhjcXCaT5
+	 fWjBGVk77kLyoeRnt6GNB68CCUwEqVzWuZH8SG+/eMZWUogjhREuScIHeCuC24g5ZLr7B
+	 yg9lWOqgOycRemmFqHPBZ9nJxXMcOklAVhApJ8ypz3VQxOv+lcj/btDcZ4rgql/JvbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612965;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0MxFFzMBjDlFnKOut5xctJ1YXGhVC6XUkbZfKPSoPSc=;
-	b=NAF3+4lB/TAkJKD0tZ3usZNGG/EVOR0/6tuHwI94uhBa6PzHLiIDnnP0fx2lHHl8owC9
-	 E3HjA1dTmUgI+jllitRqu7MShBjmnM+CuR/AlypRPNP21c4QDCrsifov0BBEreTK69nNI
-	 463ULV9mAfFc4ZDC0aw/Rw4R6ByBBzG96hghhgKzKMhZm3JXRWaTIs0EIhnwuXlXtkptc
-	 AkcVBnGlDcoA4NHC5WFnkbcpzb2YanT7bwiQG0m9O8iVCPmfxvhMYTQt0dI04+hPc/1tB
-	 mnI1vZHxTVHdRNbXUvEJEdsnBgAyh9arJUIbwPQ8gUBDDomX0uPfSsjXkFOHjwt05YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612991;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=;
+	b=GrZvIsqks0rYTGddMQw1bxRlnfGZOjEIUjYTngQg4ZCG9tuVAJNKlbj465eJjw2xVDpK
+	 xcGAHS+cIWKENJ0wiFADWCG3+gTWthdTYFhpTF+EPmgv/0lM3MIreANN0PofCuqO7xEYW
+	 lnVY6SbssYCdSOqp+Laob4+zebJDnVwKRpITCQZpzkE6sKPvSxAFKCxbPe0UHzWYGJwhX
+	 hulSLYKUDACCZQfzP5eBwi4M/OOVdypb7xpHmrVFwmMR5EqEPBQ6KdUuRXomNCarlW2EG
+	 TfQVlMqbop3nJQ/zvldhDkf66gPfchB30+ehUgwa/pAp8RM3zhB9bu8x4X8PgNp0aLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5pzSO3+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BA3606A32D;
-	Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB7606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BB7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5pzSO3+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DDED1F000DB;
-	Fri, 18 Dec 2026 16:56:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612965;
-	bh=0MxFFzMBjDlFnKOut5xctJ1YXGhVC6XUkbZfKPSoPSc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I5pzSO3+E/ZwOi5xBzFKVSWXmPMFWEnerHKg4NLidHXbY53a7lQB/ojRdujhHtyoK
-	 loVIzut75W18mwk4iJ9bZAwohxlNkWge7wwtWcpSFElJn7quQZazMQnk6WECQt/EY9
-	 ZARRPmH8nHt7WGxuNSWB7hlh5uA7xrvPEmIRn99udzdAoKOgdOwYcjHIJZV5e5/qZB
-	 RQxg0eeNO+yPkx+5h1UKEp7xQN8ffApK/2iVJuuxzBsX5DrwkOr5vVRA4LNXe2MTqd
-	 cFGL7DUysGUP8X1si7vQOezjxuIvA/TJ+S9UWznwgCAi9sSkt3T3wymZ+Yl0gy+gOm
-	 ANVfPQgJVGR2A==
-Message-ID: <sashiko-outbox-278213@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-5-ec6569ea3b1c@fairphone.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 715F01380590
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:56:30 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:56:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797612984;
+	 x=1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=
+	bkr0tqgFiH4owa1HHOyBzBnbGk4KkjZYz0P6HP7AmiCjnZvBSN5D3LlgKGfOdT6y
+	7YOO3N9aDeFq1eycVlzvT09yQUaSRN27CROU6iX/sV+gA/7TSUSGGjBe1l5QOp5b
+	JM7kIqG11sj4GL72CVA5y+Z+4SCyS1A00y/efuTlkQP1PugPBn1o+6aAO5EqZLPO
+	AipEVpX/W5osWBa+szHNKl26soFCc3nj9vVIyxuXxORHcSpo7Udlh1gg7p6fwMXQ
+	9Vj9ZJSY7n76zNgZDWngqH1YLRKfwsOc8sdMJTqcqIRTU2eJEPKgphZb+ETr0LSV
+	SyCIYsxhOBNs/AMsZpYQ8Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797612984; x=
+	1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=P
+	7DoTMGpVJ/dq08ra0cJNouAAwqI1ItNCCDBNb3su2bOQwOyPbdmONxoYht9TM0Tm
+	DvScW/xY9Y589jDfls5bRMYbYjeKbQITlaN38+Hv8P/hgwo4KvHTF50tBn8t+wes
+	dH/3/jlZPPwY0iVPzVppgt/YUBwbhBbWDtztIxcDwFm9rao0AZmRhfOHTnsJTDD2
+	vJI4ntJwDtCdTVq1Dfsvl0BRvUAKKe0O6NP1jbo7W/RCphID3byNNJNkxgQp8u0d
+	+B6RwCR9GUr7jU79DPkaFZhZwQ43LpAaNfp4yKhOcsggbMzAaGEcTV5FLbAh0Yvk
+	Ng3E+F8q7ZzdfUXoWq1jg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797612984; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:J0+y8532WI7iBGfUwgY8yqtzZJGwQbAnm6ok+nnI9vHYJwD
+	SQ+lgF0xdtLe0IpoG/yA7X5T5uvMzUcnprxLHMluETPVieP7FbT42v4LcAH0B0JA
+	GqzyhakaMuzAXaFQIx17h+zc+6T//49wOXB+hRrgF7i2UbtQHDym3V6gWRBclZMG
+	ll2LTO1me7FK9qpcnqb4XRdOWHdp+BoIobhIiLF4jon362cg5Y1PHIfZ9cnPg0ho
+	BLNHjEPUB7usUslrFbNTsWG2heun5IGVaE0Iyy7OPaQiYoRKPQSH/7eMRYB48UJc
+	zIj27q7p7w8MQeBBpfgMxeN9RMo8FNvUVAFrrug==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:eQth+2k4FdbIQ/AqaNvpqpILBCOaYtoF/APTK9I61wA=:6paC21UCuqdkuH2VUe7b7KWo76uiPj9nZBFjJ9m+QNc=;
+X-ME-Sender: <xms:tGUla79zqSXzg0fp7av7bYX_-xGz_e3vIT4Ke1Q0ihu5iHCItz7Kaw>
+    <xme:tGUlayi2xnigdmFyyL6ow9IyNXYautXzIz_GMrxUgx55YEiv5vzVe4N30aDpznMVb
+    0OHE6Or0oF7rjNOdHWGsyAWiNNmtjJb5EIDZ7K6ez-Czhbjkdz3wBU>
+X-ME-Proxy-Cause: dmFkZTFVHBD1473kNovwxcCVhPgHt0UbiF1Rgpom1iefEoCaYf5jodrBPhdAs1SA/sniWo
+    bS1hIHd7CqK36+Fj7UhTQ9+ZBb2I0l4tLcw8wihJRoE6hDpgjTEkM1nGJXl6u7UdPXCpaG
+    CgpU/B2BwwR1zR1IqQGNNevBkRFvEMXDNRvBaEfWCNV1p7HAwEEH3XHwtxPzi7SFO4kBwn
+    0kVBjvw1nUJhYodyIKyYS1bhj17ANde5KMv324Wv5uW2mbWRuH0LbeDtc2rLznJ6d86NrE
+    41islpyk+8vWy444tb8zaM83fhOvrnqIRPrp/N+oJKk6ijEt4duGB2mFruTPM0BSym7vuD
+    9enKXzvznj98MvrADd7KMINid1r1lOdO1NSlAUdIUcGn57WUQYvGGTG2WIyK8LAzTiV5bu
+    rBYmlQpOQxtJcCGIcsPCLDZb6FX9qC47BYVcU8xfszPLbO5UHYFpr+WiFnft3elaqkjRP/
+    eAlpPBSQ/WnxIb52vd+BnvAgIkz+0PfElKBGPn42ji94bPlUqDiNuD/nXd6kuBgB8kqDZq
+    yjwjlC4MggRKpvjPYvLxg/h4/jWH5iOAviPZONHyvjpcbSBT8s3ZlRfRfBaWHsl1b81Haf
+    PcsylogvEQwkXodrjLLIDBOl58B/9g+bVBbzSxFIq5szxKPeIplR43XSYTsQ
+X-ME-Proxy: <xmx:tmUla5jVdFZdyoT_cKSC8l4w4iND8V_PSd5OinSh9iNV7pJ1ZGXNgQ>
+    <xmx:tmUla2wd7hyQdeuqJEP7G36xJL03KtFvpXeVY7JqyBoP8tpomn6Kng>
+    <xmx:tmUla3yuAFJVwUyBq0YD_WrYXboeaTVKFnERasO27-A2s1ZsucWCjA>
+    <xmx:tmUlawpKeEtFUM6xQ8cn30ZdEVGyBspr2Sl26hSAiejU2YgTai3sXQ>
+    <xmx:uGUla39QxHe2id7AHVfhW8z0uz6zsHLsV9cqSG3LurNh0IqS8eqnRIBH>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 0AB01F800A1; Fri, 18 Dec 2026 11:56:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,189 +115,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:56:04 +0000
+X-ThreadId: ABM46lT-aiXJ
+Date: Fri, 18 Dec 2026 17:55:59 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>
+Message-Id: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
+In-Reply-To: <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
+References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
+Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/bridge: px8618 UAF of devm resources on unbind while bridge
-  is attached
-- [Medium] drm/bridge: px8618 unbalanced clk and regulator disables on
-  pre_enable failure
-- [Medium] drm/bridge: px8618 leaks regulator and clk enable counts on
-  active unbind
-- [Medium] drm/bridge: px8618 missing reset assertion before power-up in
-  atomic_pre_enable
-- [Low] drm/bridge: px8618 gpiod_set_value_cansleep() fails on
-  GPIOD_ASIS reset_gpio
-- [Low] drm/bridge: px8618 readx_poll_timeout() masks negative
-  ready_gpio errors
+Hi Ramesh,
+
+On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
+> Add the MTU3a pins and enable the node when PMOD_MTU3 is set. The PMOD
+> GPIO8 pin (PK0) is used as the MTU4_IOC_A PWM output, and the PMOD
+> GPIO13 (P84) and GPIO10 (P85) pins are used as the MTU_CLK_C and
+> MTU_CLK_D counter inputs.
+>
+> These pins reach the PMOD only when SW_SD2_EN and SW_DPI_EN are 0, and
+> PK0 is also used as the CAN0 transceiver standby GPIO when
+> SW_GPIO8_CAN0_STB is 1. Stop the build if PMOD_MTU3 is set with any of
+> these options.
+>
+> PMOD_MTU3 is 0 by default, as these pins are general PMOD GPIOs.
+>
+> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+
+Thanks for your patch!
+
+> --- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+> +++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+> @@ -23,6 +23,18 @@
+>  #define PMOD_GPIO6		0
+>  #define PMOD_GPIO7		0
+> 
+> +/*
+> + * To enable MTU3a on the PMOD GPIO pins, set PMOD_MTU3 to 1:
+> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
+> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
+> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
+> + */
+> +#define PMOD_MTU3		0
+> +
+> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
+> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
+> +#endif
+
+GPIO13 routing needs SW_GPIO_PMOD, too.
+
+The rest LGTM.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit 6a574ab6a58bb671eeaf4dd98fbab9211066d9ab
-Author: Luca Weiss <luca.weiss@fairphone.com>
-
-drm/bridge: Add Pixelworks PX8618 bridge driver
-
-This commit adds a basic DRM bridge driver for the Pixelworks PX8618 DSI
-bridge chip, managing its power, clock, and reset sequencing so the chip
-can be powered down when the panel is off while remaining in Analog Bypass
-mode when enabled.
-
-> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/drm=
-/bridge/pixelworks-px8618.c
-> new file mode 100644
-> index 0000000000000..eaed9daf24160
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
-
-[ ... ]
-
-> +static void px8618_bridge_atomic_pre_enable(struct drm_bridge *bridge,
-> +					    struct drm_atomic_commit *state)
-> +{
-> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
-> +	int ready_asserted;
-> +	int ret;
-> +
-> +	ret =3D regulator_enable(px->vdd);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to enable regulator: %d\n", ret);
-> +
-> +	ret =3D clk_prepare_enable(px->xin_clk);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to enable xin clk: %d\n", ret);
-
-[Severity: Medium]
-Can a failure in regulator_enable(px->vdd) or clk_prepare_enable(px->xin_cl=
-k)
-leave the enable counts out of balance with atomic_post_disable()?
-
-Because atomic_pre_enable() returns void, px8618_bridge_atomic_post_disable=
-()
-still runs on disable and unconditionally disables xin_clk and vdd, trigger=
-ing
-WARN splats in clk_core_disable(), clk_core_unprepare(), and
-_regulator_disable().
-
-Rolling back on error and tracking the enabled state so atomic_post_disable=
-()
-only disables active resources would also avoid driving reset_gpio and poll=
-ing
-ready_gpio on an unpowered or unclocked chip.
-
-> +
-> +	fsleep(3000);
-> +
-> +	ret =3D gpiod_direction_output(px->reset_gpio, 0);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to de-assert reset GPIO: %d\n", ret);
-
-[Severity: Medium]
-Does the first atomic_pre_enable() after probe skip asserting reset_gpio?
-
-px8618_bridge_probe() acquires px->reset_gpio with GPIOD_ASIS, so on the fi=
-rst
-enable reset is never asserted before vdd, xin_clk, and the 3ms delay.  If
-firmware left reset unasserted or the chip outside Analog Bypass mode, it
-misses its power-on reset pulse until a full disable/re-enable cycle occurs.
-
-Asserting reset with gpiod_direction_output(px->reset_gpio, 1) at the start=
- of
-px8618_bridge_atomic_pre_enable() would preserve splash during probe while
-ensuring a reset pulse on the first enable.
-
-> +
-> +	ret =3D readx_poll_timeout(gpiod_get_value_cansleep,
-> +				 px->ready_gpio, ready_asserted,
-> +				 ready_asserted > 0, 500, 20000);
-> +	if (ret)
-> +		dev_err(px->dev, "Waiting for ready_gpio assertion failed: %d\n", ret);
-> +}
-
-[Severity: Low]
-Will readx_poll_timeout() mask negative errors from gpiod_get_value_canslee=
-p()?
-
-gpiod_get_value_cansleep() returns a negative errno on read failure, which
-fails ready_asserted > 0 and stalls for the full 20ms timeout before logging
--ETIMEDOUT.  Breaking on ready_asserted !=3D 0 and checking ready_asserted =
-< 0
-afterward would exit immediately and log the real error.
-
-> +
-> +static void px8618_bridge_atomic_post_disable(struct drm_bridge *bridge,
-> +					      struct drm_atomic_commit *state)
-> +{
-> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
-> +	int ret;
-> +
-> +	ret =3D gpiod_set_value_cansleep(px->reset_gpio, 1);
-> +	if (ret)
-> +		dev_err(px->dev, "Failed to assert reset GPIO: %d\n", ret);
-
-[Severity: Low]
-Can gpiod_set_value_cansleep(px->reset_gpio, 1) fail with -EPERM here?
-
-Because px->reset_gpio is requested with GPIOD_ASIS, GPIOD_FLAG_IS_OUT is n=
-ot
-guaranteed to be set if gpiod_direction_output() in atomic_pre_enable() fai=
-led
-or if atomic_post_disable() runs first.  gpiod_set_raw_value_commit() then
-returns -EPERM and leaves reset unasserted before xin_clk and vdd are cut.
-
-Using gpiod_direction_output(px->reset_gpio, 1) here would guarantee the li=
-ne
-is configured as an output.
-
-[ ... ]
-
-> +	px->bridge.of_node =3D dev->of_node;
-> +	px->bridge.pre_enable_prev_first =3D true;
-> +
-> +	return devm_drm_bridge_add(dev, &px->bridge);
-> +}
-
-[Severity: High]
-Can unbinding the I2C device while the bridge is attached cause a
-use-after-free on px->vdd and px->xin_clk?
-
-Bidirectional OF graph links between the DSI host and bridge are marked
-DL_FLAG_CYCLE, so fw_devlink does not unbind the display consumer before the
-PX8618 I2C device.  On unbind, devm_drm_bridge_add() only calls
-drm_bridge_remove(), which leaves px->bridge on encoder->bridge_chain.
-
-devres then runs devm_regulator_release() and devm_clk_release(), freeing
-px->vdd and px->xin_clk, and releases the GPIO descriptors.  Any subsequent
-px8618_bridge_atomic_pre_enable() or px8618_bridge_atomic_post_disable()
-dereferences those freed pointers and released GPIOs.
-
-Implementing .remove to call drm_bridge_unplug(&px->bridge) and guarding
-bridge callbacks with drm_bridge_enter()/drm_bridge_exit() (as in
-ti-sn65dsi83.c) would prevent callback access after unbind.
-
-[ ... ]
-
-> +static struct i2c_driver px8618_bridge_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "pixelworks-px8618",
-> +		.of_match_table =3D px8618_bridge_of_ids,
-> +	},
-> +	.probe =3D px8618_bridge_probe,
-> +};
-
-[Severity: Medium]
-Does unbinding the I2C device while the bridge is enabled leak the vdd
-regulator and xin_clk enable counts?
-
-Because there is no .remove teardown or devm action registered on enable,
-unbinding before px8618_bridge_atomic_post_disable() runs leaves px->vdd and
-px->xin_clk enabled when devres releases them.  _regulator_put() then hits
-WARN_ON(regulator->enable_count), leaving both the supply and clock enabled.
-
-Registering a devm cleanup action on enable (released on disable) or tearing
-down active resources in .remove would keep enable counts balanced on unbin=
-d.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
-0-ec6569ea3b1c@fairphone.com?part=3D5
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
