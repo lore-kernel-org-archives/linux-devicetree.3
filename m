@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797555639;
-	b=Np0z34TyeT0n1ZvLcQNER7gQqhdAFMmanO3Tu9GWZULKMUfDHnjj4ilXj/FgYcUWlVg5
-	 9VDv1DaJavTIb5xewa7ZIwX1IpfjxZlTgMf/eD4c1CBxcHRDOCGbCnK+u8LWwQRx3T/Zx
-	 dWA8Z1NYIN8CDP3fsYHni7hczb2nIknr3YRJiXlkojZC3Xyc6TsO95w/OtwSp/eNH8CnE
-	 GAQRuKJ7A9K/aTOiTqAQB88AbUTY+LpdKCnY4YyMKTRgBRjtUSCZZ1lS0YCdNaJMPY0Rg
-	 XairWwXGwPs0ezTD8P48XldK+k9D+fO47CrWWIBYesAe3JCrPV7RtEMPlBQdFNw40Bw==
+	t=1797556302;
+	b=lPpC7IQ/X5wCd51YwKs7tX0qylavIYKWL1xPv/rjbLIO4qfIPvDEiNhPOKKuHfNQkn1P
+	 uPvSxY8MVGboIL/KLLpscBFTLTtyyL89ObCgNvjMNPM5Jpg7wxrzNQ4aI0MkB6Ko2a7cl
+	 FEpL3Q03PVt8NaZFAy3fTsb47LScXAyathTgB36AaCh3YG5AkEb2+1Y2anAXhuUsAc9ls
+	 I+/bfp6MXCXjdXv3KiX94HN2zs2UzFYE4e082cVYAu/LtvaYvtajLNhWCt3csSSBNif3P
+	 /8wG4kHZurJZv4UoiZOuogm9q7rFFyT7WEFj4cUvfdNu9Ivn/Pr3d/syERaoJQtfFvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797555639;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6vieQvOEj74V5urk+VKI5rb6HG/WDygivbfnhmP9AQI=;
-	b=x4EHRH2h/tgbkpyvfabSY56BgNpqiRvMH4rU3UNngYs4B6mlcWNyYy2EO1gaxOaErkIY
-	 yD4t/uVwWvp8aR1YfL4pq4IkuovR6CmoYaxlBKw3jceq7UNmJSrhEsbHta+Ka7zHsRuj+
-	 tTDqyWE/hhiJe6R0Eqp3e1mafaxZfbbe60L0DsuwmAJWoNJGYG3mHGObf644ctu6V9mnK
-	 68CvqVpFG0GLAQoJi62eH5RDgroVUs5YVmupri0VCHNG9Q4Fli/iB/CBHpnuLewCmUZGD
-	 DQwaEIBmCjUmi/qECOIHEbr+SclS/luD4plglQCMdiC0mQKk6/s+45t8F0O2UJ5sgvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797556302;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=3cS0x+zV0Pv32aLfMsWWbYU0VJkZ7CPie6FueJbf7+k=;
+	b=KAk/3+Oqz9du1z0aCA1N1Fl2IekKlg0+rf50s5C4FSISr3Joww+0EGbkv0Qd5eSedpDu
+	 G1KjoPDvSQRsMKAQqGBLnrcMsRLOb5Jc5E+dJ6c5MdLJ6iyS5eNvhOPQLiWwqRm4hhARB
+	 gyH+yr2ua6XsPNRYJD5shs25AOYx9dqpBf0tup5RNCeCnZj7CNuKCZJcH8CDQsKLCcsbH
+	 gsSWt5JquBlol2Zsh1Io04fBb25r5kxLn/y/rKTqzh3pYQahkR9A2KhWDZpG0TXqsgs+h
+	 A+KGF3WBgjKYtCknzGRr20gkXkafdgzPyshQUHGDJWU2s0pQcak9Cp0UnsXgprDtxwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvOQR4Ee;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Jw6BS9gP;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 229B6606A31D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 01:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F9A606A68F;
+	Fri, 18 Dec 2026 01:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F9A606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvOQR4Ee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C95471F000D9;
-	Fri, 18 Dec 2026 01:00:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797555639;
-	bh=6vieQvOEj74V5urk+VKI5rb6HG/WDygivbfnhmP9AQI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YvOQR4EeRXDU/1nQsWkFWLupLUX4Y1RHT5Egbzk0+5rNXabGxx2j0KidbpkySiu/D
-	 HPX+YgWAYvcia3qQjYn8Q/EWZx+HKzFOQKInybz7hQVIu4O0KisOJX20lkq82btc1I
-	 bimtMG6PrXMX4SCWZRvZJ/vW2QAm3/QzMlL7bybkv6RbjWrFpjpCTGk5ufkVmKoaR8
-	 Eo/UyqNRElEUEUahg8JKNDQhKbj8MzE9lDpjK58pKQALxwfVTHzWy/gQ+XXgpCETDQ
-	 Li1F3ENYpYxZfKJG7LfWygtkKhaqMQ8hKM72bp7Jgr6yGkzplQhoSIs30v435R8QOj
-	 +Y3X8rM0tKlgA==
-Message-ID: <sashiko-outbox-276501@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] arm64: dts: qcom: Add hamoa-10core dtsi with
- fused-off cores removed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dale Whinham" <daleyo@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-sp11-x1p-10core-v3-1-35f3aa6214db@gmail.com>
-References: <20261218-sp11-x1p-10core-v3-1-35f3aa6214db@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Jw6BS9gP
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=3cS0x+zV0Pv32aLfMsWWbYU0VJkZ7CPie6FueJbf7+k=;
+	b=Jw6BS9gPvUvaiRf/KPH2cHi+4bFCW+Q7FwyvWjBcUkud3vzcW92E/MmFVwZ5jK9zZhPoR78iu
+	PTR9YGTdkZPUfkiC5ca0q+pInxzozyflTrORmCz0mDPtBcJgZQmrSdHtkptLoAcaA5oScrC8U1u
+	hOvFNp2C1JNEcjRfiMnd+ys=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jr8hK5gM6zpTMF;
+	Fri, 18 Dec 2026 09:09:53 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 7AE644056E;
+	Fri, 18 Dec 2026 09:11:36 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 09:11:34 +0800
+Message-ID: <c99fa4fc-c85a-4086-90b0-08a82c15d520@huawei.com>
+Date: Fri, 18 Dec 2026 09:11:33 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,46 +62,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 01:00:38 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 10/11] arm64: kexec_file: Fix CMA segment placement
+ retries
+To: Catalin Marinas <catalin.marinas@arm.com>
+CC: <will@kernel.org>, <mark.rutland@arm.com>, <chenhuacai@kernel.org>,
+	<kernel@xen0n.name>, <maddy@linux.ibm.com>, <mpe@ellerman.id.au>,
+	<npiggin@gmail.com>, <chleroy@kernel.org>, <ritesh.list@gmail.com>,
+	<sshegde@linux.ibm.com>, <pjw@kernel.org>, <palmer@dabbelt.com>,
+	<aou@eecs.berkeley.edu>, <alex@ghiti.fr>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <robh@kernel.org>, <saravanak@kernel.org>,
+	<akpm@linux-foundation.org>, <baoquan.he@linux.dev>, <rppt@kernel.org>,
+	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>, <ben@cressey.dev>,
+	<leitao@debian.org>, <mpilaniy@redhat.com>, <yeoreum.yun@arm.com>,
+	<coiby.xu@gmail.com>, <Yeking@red54.com>, <prudo@redhat.com>,
+	<bradley.morgan@linux.dev>, <sourabhjain@linux.ibm.com>, <blum@kernel.org>,
+	<hbathini@linux.ibm.com>, <qirui.001@bytedance.com>,
+	<hui.wang@canonical.com>, <sohammetha01@gmail.com>, <guoren@kernel.org>,
+	<gaohan@iscas.ac.cn>, <ionut.nechita@windriver.com>,
+	<vishal.l.verma@intel.com>, <seanjc@google.com>, <ardb@kernel.org>,
+	<arnd@arndb.de>, <tzimmermann@suse.de>, <kas@kernel.org>,
+	<rick.p.edgecombe@intel.com>, <mhklinux@outlook.com>, <piliu@redhat.com>,
+	<shradhagupta@linux.microsoft.com>, <thuth@redhat.com>,
+	<ebiggers@kernel.org>, <me@linux.beauty>, <mclapinski@google.com>,
+	<graf@amazon.com>, <tangyouling@kylinos.cn>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <loongarch@lists.linux.dev>,
+	<linuxppc-dev@lists.ozlabs.org>, <linux-riscv@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<kexec@lists.infradead.org>
+References: <20261127100925.3019877-1-ruanjinjie@huawei.com>
+ <20261127100925.3019877-11-ruanjinjie@huawei.com> <ayP7xut2AUUv3AJg@arm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <ayP7xut2AUUv3AJg@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for
-  x1p64100-microsoft-denali.dts
---
+Hi Catalin,
 
-commit ee8cb850e45db5aa0c65e39b0d893b6a4dfae905
-Author: Dale Whinham <daleyo@gmail.com>
+在 2026/12/17 23:12, Catalin Marinas 写道:
+> On Fri, Nov 27, 2026 at 06:09:24PM +0800, Jinjie Ruan wrote:
+>> diff --git a/arch/arm64/kernel/kexec_image.c b/arch/arm64/kernel/kexec_image.c
+>> index a2a7c283b331..1cbb3c73c6e9 100644
+>> --- a/arch/arm64/kernel/kexec_image.c
+>> +++ b/arch/arm64/kernel/kexec_image.c
+>> @@ -109,11 +109,15 @@ static void *image_load(struct kimage *image,
+>>  			break;
+>>  
+>>  		/*
+>> -		 * We couldn't find space for the other segments; erase the
+>> -		 * kernel segment and try the next available hole.
+>> +		 * kexec_alloc_contig() ignores buf_min and always returns
+>> +		 * CMA memory, so disable it and keep buf_min.
+>>  		 */
+> 
+> As per Mike's point, maybe something like:
+> 
+> 		/*
+> 		 * kexec_alloc_contig() ignores buf_min, so a retry could get
+> 		 * the same CMA block again. Disable CMA for the rest of this
+> 		 * load and search from the current buf_min.
+> 		 */
 
-> arm64: dts: qcom: Add hamoa-10core dtsi with fused-off cores removed
->
-> The 10-core hamoa binnings (e.g. X1P64100) have the last core of
-> clusters 1 and 2 (MPIDR 0x10300 and 0x20300) fused off. The Surface
-> Pro 11 LCD MADT marks these two GICC entries as disabled, and booting
-> them via PSCI fails:
->
->   psci: failed to boot CPU7 (-22)
->   psci: failed to boot CPU11 (-22)
->
-> They also show up in the cpufreq policies' related_cpus.
->
-> Add a hamoa-10core.dtsi on top of hamoa.dtsi that drops cpu7, cpu11,
-> their idle power domains and their cpu-map entries, and use it for the
-> Surface Pro 11 LCD. Label the two cpu-map entries in hamoa.dtsi so they
-> can be deleted by reference.
->
-> Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD, X1P-=
-64-100)
-> Tested-by: Jizhou Tong <fqwqf@fqwqf.xyz> # Romulus13 X Plus, EL2
-> Signed-off-by: Dale Whinham <daleyo@gmail.com>
+Thanks for the review, the comment looks more clear.
 
-[Severity: Low]
-This fixes PSCI CPU bringup failures and invalid cpufreq related_cpus on
-the Surface Pro 11 LCD.  Should this include:
+> 
+>> -		image->nr_segments -= 1;
+>> -		kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+>> +		if (image->segment_cma[kernel_segment_number])
+>> +			image->no_cma = true;
+>> +		else
+>> +			kbuf.buf_min = kernel_segment->mem + kernel_segment->memsz;
+>> +
+>> +		kexec_rollback_segments(image, kernel_segment_number);
+>>  		kbuf.mem = KEXEC_BUF_MEM_UNKNOWN;
+> 
+> I don't have a better idea, so:
+> 
+> Acked-by: Catalin Marinas <catalin.marinas@arm.com>
 
-  Fixes: 0d72ccaa1e84 ("arm64: dts: qcom: Add support for X1-based Surface =
-Pro 11")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sp11-x1p-1=
-0core-v3-1-35f3aa6214db@gmail.com?part=3D1
