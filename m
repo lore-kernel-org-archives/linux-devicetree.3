@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603171;
-	b=OWWwj1P648Ho+GxElVw3Sdw0lj8OxNQ15CDzZN0CgJv1QM/MufEJfZT+//SITPbxHNjC
-	 55Hcg2WJat4pR7EMrWXxDhvCh4bqcvhSHvnqDAuhK0ichoO7XBeObEcxLx7G+S+7/mbaG
-	 VnU6uJ0WsZct0djm9h+wbzwXxpV+5qyR1e/+YUB8CHin0FVYrpuxF/QvttxZQyATqgUml
-	 tKksGTagTcsAI96IIsFiNlXMotS3edgF6LCb2qMe9V8ZnHojsD2BfNFWcUHsCEILum9Td
-	 c2N1iDbM+D5L3Q9LZeIq7dHEuFN33Af7hQivWfBYvmIlIXX999/kmguTreUOc91pKgA==
+	t=1797603250;
+	b=GpzglSgo+kJJC8X9JNPm0hy7Fgn3mhLw4bBsA6Wn7xSlLnP0FDyj2yfv9awDEI4gxo6a
+	 lZut6SCSdlx2UVhkNKVeoyDKl1JC0/8Gci/GLJxD1sahtvd7Pav4lIX3RZzAEskVe+HHe
+	 ZlBVN0q69enkGWQ7agyYHn2fGuWvaD1KTXSUYl0oDN4vlBCwBKqyNsR36SmUIrk7iL+ze
+	 GX/D4DbPHe1zU0EtLHqEeXI12D8jZUdEgi5ZEuSZbQqqhDI6pGxwTi9OAolHv340aBTSy
+	 SiwZxR5d7kRp0Q0SKwgk5ML2OI2Kc7PZvNOJd02TZziQtX+Crl8AeajvuISp+IE5Dxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603171;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=;
-	b=tSQlXrgfAOIUKIc7uSRmS8JRn8cEsB0WCJgU2EKjYIpF6ORu700gasPbjltgjjdG5j50
-	 s8EjBCMNBtpuR2Le78EDB5Jcdk+v/VJvjLitqdotBNfJ/l+PEkn851f1SaffjYNDvroWH
-	 bbt2FSP1aWY9dZ4ijOrcIgXVu+S2RZ/7LwGngkkPMacfL8vdR83LCtbP9HzmusH64654X
-	 zJqO8btHc96eOBOJPVIxmOyaIm48X44JpRjl6F1XTjN+ModAU3H4syW0+KJLs/NXW56XC
-	 JGQHIEZE83fZOwIE1NciasJeF20FnuMfi2yQla/fHxAMfEFJuyq3KoFtdxioMo7PseA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603250;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0C5xA7NzHtDbFLtmix3dyfGlOPR4ylZ5k6VIvEsWHLA=;
+	b=I4DkiKXPC2VDsf+VIuOkubUOzE9ZOjYtxG6LJQVxkXvhheKQAwd6oEFaaDN10UC8dAPn
+	 RvvGwyToVdxMozrObZKlMHHJigBGhMxLkhtvXAp5vx8bMT3Dyw2491BHSTN/z6LK0n0qt
+	 WNtn+DRLqTsALxBqUi4t19BI/rJdPaXsV0b3QXzktgLvTFQTAuAkahvk/cXkYQuxR5gwl
+	 T+vbVo+uFAgPsy+tFgQPAXB9bxGBcrPZtOWM+DE5HQ4EVFVGTQunvdtODRSizN7zs/29v
+	 1xGUDBMlRR4oBx0/LIowUq+Moof32LdJN3JeFApQQufsXhY1mG1CRRaS9Kv0JUSSCBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=D22eJIzm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wEmNM66j;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGs53S1t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB12606A33D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:12:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB12606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6F9606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:14:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=D22eJIzm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wEmNM66j
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 635801380758
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:12:49 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:12:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797603164;
-	 x=1797606764; bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=; b=
-	D22eJIzm7MO0KEwnORrnf9FXQAV/l6hpyX4WM6Rw0aj+AK+q5GCHp+JZTitU3JqG
-	/RAvAr5s5y8C/rIkxJXRZVRPhiWDMpcM9ogEIPkN+vO/FbFPPc6M+Ohs1CYltWbB
-	mctAjHukO0GonGhKLizbR/G2/4YDgOt3HnyseZXKIh1txacMTH9gm85YpJRaos7J
-	Rm/3L2wqRfhmgzPGUqXOJqXSR/KgSt/oTdrOTl7TWWmfSzSg/dQdtoR8tnpzNqV8
-	tqTBnLwXw/JkOrlkw/80MV6esFVbspmMDKtSmIe7iMplveZ86aZsi/i/W7ZpuaMl
-	Aau3vROht/68CQa+wMbFUQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797603164; x=
-	1797606764; bh=kdiLFgzz+SSA7SAAmmraQ3N0/Hqmrt06kMlFKxqbwi4=; b=w
-	EmNM66jJqYYuqGIKJneisVVyJ7e2X3pkD4IRmE3CjnawZ4M0bTRiHAgodJCSgtqu
-	E4LxSQlO9qF0XOVS7FaDnAwpwmwJfa001nGMuxJLG0GY7di7nGMMp6EklZizMPT5
-	ryE3+ivw838I3muSsoJwsaLH3rOeulG5HsiVlBjdPgsPBjYLZ8T31QZzs89D28p9
-	1c4l30cxVPpNzFP8mMaLg7QGdnc4Az/griO0H/Zze4hq66WZFXrQ1GCTHAv/PsuE
-	vviWXUG75vT6ac8tFGKy216s012XgxbfbtIUqvghugcIg2fjLDStSaCNSq6RpIL3
-	ixTTLZRYHQ4qA7Arb5sgA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797603164; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Sl05szGp0fp5dm/7zqt0Ch7Ljjfs1tum0fw0rdQmUcJmwkP
-	M8I33cLYr2qz7KcxidhzOTEk6AaBjiE6Nbots4II3yGJSxu9bSdSzhOiXXw1Ffe1
-	tgdQeX8SU5fO55YSWCZKJOYsRG6Qlg/kWWXfu0sS5PT+mQtM1DZmChz0VR/DF8L4
-	5annj+sAXg8qi5eBrelOdRBnrhkn3YSEwgduu+Eiyi+dHUg+v1yyTcykVUPpDGXZ
-	txdg2l+YgRGl5HfHzavAbl+YhD36vcz3w8FjVnyvWPxSAgxWBoV8YuH9pVchZH0j
-	Dt1rthYe0GGo2sK654CfBKzHwkxyPO+zL2gXp+A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m7PdB7jng39HuiePaEVZGsc8wanNWEfFJH0NGSx3q3A=:oSPsnWkK1dgdBxBCc4kR0VBhb49HCB7Xjus0Wv+ETXI=;
-X-ME-Sender: <xms:WT8layKsodkNxHTWM_mVkbnaja0oopKUC7jndj1qIPk2Tx_ywl2m9g>
-    <xme:WT8la0-qY_FEcKnCMwvqj7Wl7jplBtTLyUHaocvwKVfT_CyMUAV7exs1BLF0RIb6A
-    wxuYbQn5Cd3OZfDwrnGRCRngs5coKV97kTich92HYgSlaP9jRRkRQ>
-X-ME-Proxy-Cause: dmFkZTFqeJ4M8Wtt5UqitYuWxarOnPIOP/CKqROudIaOBjggmBgjxf9lDyDI5BZn9+0A+/
-    5Dkja+8Peq9bBAaoJT4/pv9XFKC78LmTHveRchGRHyv+KYqML46xF1tpf3mX27W92F32+S
-    7f/vJ4mdsErtu9aEnyoNbLQPjvkHFaKlzClJHB0nnlq/Ihf96D6shGLxJ7B3Ktjo8SzUIm
-    0yOXg/HjMPmthlIldwIMaR5+lrt7HT+qxJLSXpxC9VICPYG19WgXlKszv3fiNLUEyAp8YJ
-    t/C6DJ2qFOEJoD1kk+hY3AE1cXMFK/iY98f/NiMJ0ihc06bKmPpxcySifg8LlW2QeQZZHC
-    2zNQl61dhhQWxpYIXc9cqd5htEj2E+74JVLunnrdNH0lvTlV+Ae5viKIdT/CYroL4BzdMG
-    J7ieGChDtHzZcAJejff1mJn9TVtQ6CG0Zy3gmdVrj64BAopRlmjigrxqOPekoL4ewhAXCb
-    OSGZgL9O2S79ZCwjV8vzSkYm8Oi97/K1feeT72IsgX8AgUWeFuSDhisvfphB6oI5+96eNa
-    n4ydF938o/x4iYtVyKvhcBCjo4wdiq8ezin8fBnBxfJJ1kSMkqNFV2rEOhrE5DhC7mi+Nk
-    aQyMmlOjwAjXCzsrCouu1Zd+sO853GBcz1iW6YbWuB2v5LmxmkPqosHysApw
-X-ME-Proxy: <xmx:Wz8la1xXi_98dxUfbQZfuGKCvuF9CZDDpIVBCFXKmdoP0RNyFKW5zQ>
-    <xmx:Wz8la1ZrXJLRMj2cYvPfxvki3IXWZqkg_nCZ0Qu3-zQE5SgNd9PCNQ>
-    <xmx:Wz8la2wMRmipnKmxA1I8rkBXOwCsYAORuU5PLBmeCgaMNZIlzWspTw>
-    <xmx:Wz8la-HxUh12XLnclK5e74nXq2-NVFNNZQlSyCJsfKBW7QdIoLM4VA>
-    <xmx:XD8layOvFHX1xgPkzyaOJZ82f4g8fSR1yLzyzfFgvwEMuzy64M5va35n>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 3C4C7F8009C; Fri, 18 Dec 2026 09:12:41 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGs53S1t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40571F000DB;
+	Fri, 18 Dec 2026 14:14:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797603250;
+	bh=0C5xA7NzHtDbFLtmix3dyfGlOPR4ylZ5k6VIvEsWHLA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZGs53S1tI6YXeN5rNn4qnF6Yb0WQoAncR8QqQpiklULwPmp9lAb66OUemmRQsV5qY
+	 rCLLV9zDvHQAoNnacrtNjZkzAhbiM2xbcYVs2BWBLXKzYvvIGHO41+2V8zSlZRzm7B
+	 OZ74J8pLmwo4HT/T424nFjUXIZ71+1dgfIPRPnfsxU1TSakFb7Qpz790fUhQZSQHKW
+	 TT4MRKvTErb5uFhkjid+m6cuIBFB45lZ8zpxsWbE5BRGFpqMN6XzGcqNU8FV4awtMm
+	 6r+R3frRg6T31cynmCjphT/B90n2zkeG15kI/cmdIeIjod7L5QyUH8GfSDYRQPATRy
+	 sh5p1EJtgzKlQ==
+Message-ID: <sashiko-outbox-277880@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 17/20] drm/meson: add VPP blend blocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ao Xu" <ao.xu@amlogic.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-17-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-17-f693ed1dc1d9@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,50 +60,200 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgHKF-0oevH3
-Date: Fri, 18 Dec 2026 15:11:54 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- "Biju Das" <biju.das.jz@bp.renesas.com>
-Message-Id: <30cb4b08-7678-4902-b32e-745862cd5967@app.fastmail.com>
-In-Reply-To: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
-References: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
-Subject: Re: [PATCH v2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 14:14:09 +0000
 
-On Fri, Dec 18, 2026, at 14:42, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Document the serial communication interface (RSCI) found on the Renesas
-> RZ/T2N (R9A07G076) SoC.
->
-> The RSCI IP on RZ/T2N is identical to that on the RZ/T2H (R9A09G077) and
-> RZ/N2H (R9A09G087) SoCs. The only difference is that the PCLKSCIn clock
-> source mux has an external clock input. Hence use the RZ/T2H compatible
-> (renesas,r9a09g077-rsci) as a fallback.
->
-> While at it, drop the redundant "# RZ/T2H" comment on the fallback
-> compatible.
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] drm/meson: meson_vpp_blend_enable() re-enables
+  VPP_OSD1_POSTBLEND on GXBB
+- [Medium] drm/meson: meson_vpp_blend hardcodes plane_info[0] causing
+  zero/underflow
+- [Medium] drm/meson: meson_vpp_blend_disable() skips G12A and GXBB
+  VPP_COLOR_MNG
+- [Medium] drm/meson: GXBB VPP_POSTBLEND_ENABLE written before geometry
+  registers
+- [Low] drm/meson: commit message and comment contradict
+  meson_vpp_blend.c
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 97c626a03f61e96a4715e2ef07f2073b4c2d6fc1
+Author: Ao Xu <ao.xu@amlogic.com>
+
+> drm/meson: add VPP blend blocks
+>
+> Introduce the VPP preblend and postblend hardware blocks.
+>
+> Move VPP blending initialization and configuration operations into a
+> dedicated block implementation.
+>
+> Keep preblend, postblend and OSD blending as separate hardware blocks
+> in the VPU pipeline.
+>
+> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+
+[Severity: Low]
+Does the commit message match what this patch implements?
+
+The commit message describes separate preblend and postblend hardware
+blocks and says VPP blending initialization is moved into this block.
+In the code, meson_vpp_blend_ops implements a single combined block
+(MESON_POSTBLEND) that programs both preblend and postblend registers
+together, meson_vpp_blend_init() is an empty stub, and no existing
+initialization code is moved here.
+
+Also, the comment above meson_vpp_blend_ops reads "vd mif operation for
+g12a/g12b/sm1", which names the wrong block and omits GXBB/GXL/GXM.
+
+> diff --git a/drivers/gpu/drm/meson/blocks/meson_vpp_blend.c b/drivers/gpu=
+/drm/meson/blocks/meson_vpp_blend.c
+> new file mode 100644
+> index 0000000000000..c06248ed0ca58
+> --- /dev/null
+> +++ b/drivers/gpu/drm/meson/blocks/meson_vpp_blend.c
+
+[ ... ]
+
+> +static void meson_vpp_blend_enable(struct meson_vpu_block *block,
+> +				   struct meson_vpu_pipeline_state *pipe_st)
+> +{
+> +	struct meson_rdma_channel *channel =3D pipe_st->pipeline->rdma_handle;
+> +	struct meson_vpu_plane_info *plane_info =3D &pipe_st->plane_info[MESON_=
+PLANE_OSD1];
+> +
+> +	if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB)) {
+> +		/* enable osd*/
+> +		meson_rdma_write_register_bits(channel, VPP_OSD1_POSTBLEND,
+> +					       VPP_OSD1_POSTBLEND, VPP_MISC);
+> +		meson_rdma_write_register(channel, VPP_POSTBLEND_H_SIZE,
+> +					  plane_info->mode_width);
+> +		meson_rdma_write_register(channel, VPP_PREBLEND_VD1_V_START_END,
+> +					  FIELD_PREP(GENMASK(11, 0), 2303));
+> +		meson_rdma_write_register_bits(channel, VPP_POSTBLEND_ENABLE,
+> +					       VPP_POSTBLEND_ENABLE, VPP_MISC);
+
+[Severity: Medium]
+Can this unconditionally re-enable VPP_OSD1_POSTBLEND when only VD1 is
+active on GXBB/GXL/GXM?
+
+meson_vpu_pipeline_atomic_commit() runs setup_block() before
+enable_block().
+
+On a VD1-only commit from an idle pipeline, meson_vpp_blend_setup()
+clears VPP_OSD1_POSTBLEND and meson_vpp_blend_enable() then sets it back
+on in the pending RDMA entry, mixing an inactive OSD1 path into output.
+
+The other register writes in meson_vpp_blend_enable() also duplicate
+writes already emitted by meson_vpp_blend_setup() on both GXBB and G12A.
+
+> +	} else if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A)) {
+> +		meson_rdma_write_register(channel, VPP_PREBLEND_VD1_V_START_END,
+> +					  FIELD_PREP(GENMASK(11, 0), 2303));
+> +		meson_rdma_write_register(channel, VPP_POSTBLEND_H_SIZE,
+> +					  plane_info->mode_width |
+> +					  plane_info->mode_height << 16);
+> +		meson_rdma_write_register(channel, VPP_OSD1_BLD_H_SCOPE, 0 << 16 |
+> +					  (plane_info->mode_width - 1));
+> +		meson_rdma_write_register(channel, VPP_OSD1_BLD_V_SCOPE, 0 << 16 |
+> +					  (plane_info->mode_height - 1));
+> +		meson_rdma_write_register(channel, VPP_OUT_H_V_SIZE,
+> +					  (plane_info->mode_width << 16) |
+> +					  plane_info->mode_height);
+> +	}
+> +}
+
+[Severity: Medium]
+Can plane_info->mode_width and plane_info->mode_height be zero or stale
+here and in meson_vpp_blend_setup() when OSD1 is disabled?
+
+Both functions always read mode dimensions from plane_info[0], even
+though MESON_POSTBLEND is active whenever any plane is enabled.
+
+On a VD1-only commit, plane_info[0] is left zero or stale, writing wrong
+sizes to VPP_POSTBLEND_H_SIZE and VPP_OUT_H_V_SIZE and underflowing
+(mode_width - 1) and (mode_height - 1) to 0xffffffff in
+VPP_OSD1_BLD_H_SCOPE and VPP_OSD1_BLD_V_SCOPE on G12A/G12B/SM1.
+
+> +
+> +static void meson_vpp_blend_disable(struct meson_vpu_block *block,
+> +				    struct meson_vpu_pipeline_state *pipe_st)
+> +{
+> +	struct meson_rdma_channel *channel =3D pipe_st->pipeline->rdma_handle;
+> +
+> +	if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB)) {
+> +		meson_rdma_write_register_bits(channel, VPP_OSD1_POSTBLEND | VPP_VD1_P=
+OSTBLEND |
+> +			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0, VPP_MISC);
+> +	}
+> +}
+
+[Severity: Medium]
+Should meson_vpp_blend_disable() also clear OSD1_BLEND_SRC_CTRL and
+VD1_BLEND_SRC_CTRL on G12A/G12B/SM1?
+
+When the last active plane or the CRTC is disabled, MESON_POSTBLEND is
+dropped from new_st->block_mask so setup_block() is skipped and only
+disable_block() runs.  Without a CAP_VPP_BLEND_G12A branch, the VPP
+postblend source inputs remain enabled in hardware.
+
+On GXBB/GXL/GXM, this also omits VPP_COLOR_MNG_ENABLE from the VPP_MISC
+clear mask, leaving color management enabled after VD1 is disabled.
+
+> +
+> +static void meson_vpp_blend_setup(struct meson_vpu_block *block,
+> +				  struct meson_vpu_pipeline_state *pipe_st)
+> +{
+> +	struct meson_rdma_channel *channel =3D pipe_st->pipeline->rdma_handle;
+> +	struct meson_vpu_plane_info *plane_info =3D &pipe_st->plane_info[0];
+> +
+> +	if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB)) {
+> +		/* enable osd*/
+> +
+> +		if (pipe_st->block_mask & BIT(MESON_OSD1_MIF)) {
+> +			meson_rdma_write_register_bits(channel, VPP_OSD1_POSTBLEND,
+> +						       VPP_OSD1_POSTBLEND,
+> +						       VPP_MISC);
+> +		} else {
+> +			meson_rdma_write_register_bits(channel,
+> +						       VPP_OSD1_POSTBLEND,
+> +						       0, VPP_MISC);
+> +		}
+
+[ ... ]
+
+> +		meson_rdma_write_register(channel, VPP_POSTBLEND_H_SIZE,
+> +					  plane_info->mode_width);
+> +		meson_rdma_write_register(channel, VPP_PREBLEND_VD1_V_START_END,
+> +					  FIELD_PREP(GENMASK(11, 0), 2303));
+> +		meson_rdma_write_register_bits(channel, VPP_POSTBLEND_ENABLE,
+> +					       VPP_POSTBLEND_ENABLE, VPP_MISC);
+
+[Severity: Medium]
+Does RDMA deduplication cause VPP_POSTBLEND_ENABLE to be written before
+VPP_POSTBLEND_H_SIZE and VPP_PREBLEND_VD1_V_START_END on GXBB/GXM?
+
+meson_rdma_write_register() updates an already queued register entry in
+place instead of appending a new slot:
+
+drivers/gpu/drm/meson/meson_rdma.c:meson_rdma_write_register() {
+    ...
+	xa_entry =3D xa_load(&buf->reg_map, reg);
+	if (xa_entry) {
+		index =3D xa_to_value(xa_entry);
+		entry =3D &buf->entry[index];
+		entry->val =3D val;
+		return 0;
+	}
+    ...
+}
+
+Because VPP_MISC is first queued above when toggling VPP_OSD1_POSTBLEND
+or VPP_VD1_*, the later VPP_POSTBLEND_ENABLE write mutates that earlier
+slot, so RDMA enables postblend before programming the geometry
+registers (reversing the order in meson_crtc_atomic_enable()).
+
+The same ordering issue occurs in meson_vpp_blend_enable(); writing the
+geometry registers before any VPP_MISC update avoids it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D17
