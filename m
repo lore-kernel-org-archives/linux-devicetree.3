@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797633249;
-	b=xsxdLDRwOGXOHpL84Ujyk7oEuoJDKTvabX/iUYmFB9m5/84C2hFFI72tfIAdAIJt5zmu
-	 z8/lCJpI+GlgYAXl+cd49oANI1b/KPuCj9/ie2i/vviwKfv9mqEKb/9zlzHhPaNg89dQE
-	 Zr+xmSoi1KaylW11aOcPKaDBz198YZ+i1QTDhSj9HunH5nswwtHUEF1C5WvW9jT/O22nY
-	 +iyy2CpQI3/x/OW6lCP5NB57ck1+byQxDcvGrS32/SDFTfl0lW7a/SILkPdN0yS3/4KA7
-	 cqf5t+XK1oSrxOCNkd4QqWYXGzSTBIfwVKrwWcgRZsnrncnyiJRGtfGht8zwlpVdK6w==
+	t=1797633587;
+	b=axFLBlTh8FYu+mVYwFAxpJ4exZmUGlcs5yN6DXun7j8yde8fXyfcyn4UWwBW1XsNHSeY
+	 T8MCJi4q/UUfSj1TKZnxx0TLsJ7DzM263DNUfBw6J53dLe8hboUQA+uVym2xREQBYfdnP
+	 MC21r3me8Cta8/e7mSH8bNzWVQBSxC15tith4I43CXFhRI35VA/T9dpMBmhAyRctQ/gyh
+	 KZPy/jj5WpytHTHKIShZaGCaGbdePPoM19B7f2HgCiGPOnO36ye+ED2M9hhcPU+2pb+Pc
+	 Es8oslTJJM1mbIT7MlgvUYxK1pLdPQCs9rSWAhxWG0R+L+V6H2E1SI+zxiY3snSUVag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633249;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nZxV9oQV95dW7D/LreioGeGARL7DBS+DpG9lvScmvic=;
-	b=H41C23SyxgKgq8WUhEcx3Fep85E7wz37cSqr2UpbIrYdi8kzFSqE6RY5sWmAe3j97v0V
-	 UIUPaYmmEqeMNgtwwLuZjclet9de5O489icmFHtCB1Nflamyle4Brl66I91V9d01QZcfb
-	 r/isA49TBiIhjf3ipFbRzBM0MJPmUaVN6qTMO4KA5BvGH0KxRydIOThcShgtyJGCaCrFN
-	 kP4XD7o8xa1qePa1FSo5z/15yjdWyyKr7bk1/ykvIBl/M0TZuUYsc+hDTMpl9VRkFdnxb
-	 7nWI2xR4fbOd05ecEuZxs2Up85kYgcHPmojAFp54eWYvGGr7b5F9Tyzdstl6G1JJ6Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633587;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
+	b=qP56CmEPL/hA4V/T1i/nT/S8LtwLuuYiHSuMpGRDQoOVcdHHYMfPXNjFG2r6D/Q2ut2r
+	 po8RRGSAaIYrLsEEjwy5rtiIshmbNWpYkSoidYCxpiUtXBuIMkkdhXODdJkpgfFQZremK
+	 nxBd5IKlS5ytrQSuS/FIFjokEqcDwzBQll3OMcPqSTAwmPIYDHGYysfNnq0p87UGXIKYj
+	 n7K+LTov5ogjfLkg3ckBfi5NNEQVaR36C7kQqFx12/qxq+mMMajWTNU3tZLuPJcF6OoS5
+	 557h65a6PPGmjh9IynwyRgfPUBqNiBn84kiPR3rC/UKae0DO35I03i899NTpIHuPRgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6192606A32D;
-	Fri, 18 Dec 2026 22:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6192606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D23606A683;
+	Fri, 18 Dec 2026 22:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D23606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE66A150C;
-	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
-Received: from [10.20.1.47] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6110B3F628;
-	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797633246; bh=zDzR/wfrTImzBiuUU/LE4XI0jbXvfXXsfyW3uQw0bjs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oz3XAfHyT32FZ/v7ok9cmPHm7A4S15Dy9X3TeYQkPUM6A+oxXQrriJ/5REESks9JJ
-	 343vELh7zS3zpdlArWfLaePFV6bCNIgn2F6aXZZH373Hb7U6owE6l8ouCy9+05H/Sn
-	 xK/ndhmoW1I+oQo3n238r8tkFvLcoG44BWkuI1jU=
-Message-ID: <041cb774-0677-4738-91e3-78c6ccc8ab66@arm.com>
-Date: Fri, 18 Dec 2026 23:34:01 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNMHOywu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797633587; x=1829169587;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
+  b=kNMHOywuufhRG81uHgNMyus+ejz44pJO5hvXSwlvLqmGe7yqpjxQ2OG6
+   +wt1MR54r5tIVZ87SB/jz4Q3RjfL344rVxWLqQe3Mx/MJSdp5BSvSwDfF
+   n7WqTlZl7FNQmZGcsGzh2Y8Ujmlw60+HDmmcPkO/RGxITjKiMzqpmINxq
+   42Y6dYn7vgId+DiXNp96jlkHBDULA8fLnoaFm18AkHk5xOW4eLXvYTvQV
+   Wj5/1OGsmd9hsBibHYwijaN7/t642cWYefiF0R6Yfz2nNTB/JNjAEQZrA
+   ZKs1VVghHe6Dig3KS5Gwo4XETTwNMqEsoewCxKfMVod6E3LW2YLYAHo2M
+   w==;
+X-CSE-ConnectionGUID: /C3guRekRmWXYX1d0pxOkQ==
+X-CSE-MsgGUID: KALI+t34SmquEFsKKDBVxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6821690"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6821690"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:46 -0800
+X-CSE-ConnectionGUID: yANeGqmERW2R4TB1GH19KA==
+X-CSE-MsgGUID: YQZbLXBKQFODnPv51GloVQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18386959"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:41 -0800
+Date: Sat, 19 Dec 2026 00:39:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
+ channels
+Message-ID: <ayW2K0EplbgpHMwB@ashevche-desk.local>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,181 +94,156 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/8] firmware: smccc: Add support for Live Firmware
- Activation (LFA)
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Salman Nabi <salman.nabi@arm.com>,
- Vedashree Vidwans <vvidwans@nvidia.com>,
- Trilok Soni <trilokkumar.soni@oss.qualcomm.com>,
- Nirmoy Das <nirmoyd@nvidia.com>, vsethi@nvidia.com,
- Varun Wadekar <vwadekar@nvidia.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-References: <20260918141112.2115555-1-andre.przywara@arm.com>
- <20260918141112.2115555-3-andre.przywara@arm.com>
- <aq1XmaBemuGybxp2@J2N7QTR9R3> <0c2c5cec-3e16-49a4-b304-ddd75de4cb19@arm.com>
- <as5EvNM9IUkGe6Lk@J2N7QTR9R3.cambridge.arm.com>
- <cf0ccb1c-42fd-409e-ba77-3837d5c905d4@arm.com>
- <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Mark,
-
-sorry, just saw that I never answered to that mail ...
-
-On 10/16/26 20:13, Mark Rutland wrote:
-> On Fri, Oct 16, 2026 at 06:42:52PM +0100, Andre Przywara wrote:
->> On 10/13/26 16:48, Mark Rutland wrote:
->>> On Mon, Sep 21, 2026 at 05:25:25PM +0200, Andre Przywara wrote:
->>>> On 9/18/26 17:24, Mark Rutland wrote:
->>>>> On Fri, Sep 18, 2026 at 04:11:05PM +0200, Andre Przywara wrote:
->>>>>> From: Salman Nabi <salman.nabi@arm.com>
->>>>>>
->>>>>> The Arm Live Firmware Activation (LFA) is a specification [1] to describe
->>>>>> activating firmware components without a reboot. Those components
->>>>>> (like TF-A's BL31, EDK-II, TF-RMM, secure paylods) would be updated the
->>>>>> usual way: via fwupd, FF-A or other secure storage methods, or via some
->>>>>> IMPDEF Out-Of-Bound method. The user can then activate this new firmware,
->>>>>> at system runtime, without requiring a reboot.
->>>>>> The specification covers the SMCCC interface to list and query available
->>>>>> components and eventually trigger the activation.
->>>>>
->>>>> It'd be helpful to have a few basic concepts covered here or in the
->>>>> code. For example, I have no idea what a "rendezvous" is, and it's not
->>>>> at all obvious from the code.
->>>>
->>>> OK, I can give a brief summary of the concepts, but I guess doing this a top
->>>> comment in the source file is more useful than here in the commit message?
->>>
->>>   From my PoV, even placing that in the cover letter would be fine. The
->>> key thing is just to get enough context to be able to review this
->>> without having to ingest the entire LFA spec.
->>>
->>> In particular with "rendezvous", I have no idea why the admin should
->>> have any choice at all, and without some context I can't tell if there's
->>> some sensible use-case I'm missing.
->>
->> The admin should indeed not have a say, and if the firmware component
->> requires rendezvous, it will always be used.
->> But for firmware that claims to not need any rendezvous, we default to using
->> it anyway, because it's the safest way to guarantee continuity for the
->> kernel. We don't know which firmware services might be affected, and if they
->> respond with something like -EAGAIN or just block for a longer period during
->> the activation. The kernel seems to rely on the firmware services (TRNG,
->> SoC-ID, SCMI, ...) replying, once they have been initialised, so them
->> suddenly returning an (even transient) error will probably confuse the
->> drivers.
->> So the safe way to do this is to send all cores into the firmware
->> regardless, there they cannot do any harm.
->>
->> Now as users asked for it on the list, if the admin knows exactly that this
->> firmware component does not provide any services to the kernel (say some fan
->> controller), they can override this policy and allow a single CPU to trigger
->> the activation. This was meant as a compromise to keep the kernel side sane,
->> but still allow less disruptive updates. The idea would be that some user
->> space component sets this attribute at boot time, if it matches some UUID
->> that is known to be safe.
+On Thu, Dec 17, 2026 at 10:34:08PM +0000, André Draszik wrote:
+> Add support for the three external shunt-sensed rails described in
+> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
+> their power, current and VSEN_P bus voltage channels.
 > 
-> I don't think it's a good idea to leave this up to the admin. The admin
-> has no idea what the kernel will depend upon (especially as this can
-> change over time), and if they get it wrong, everything is broken.
+> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
+> voltage of at least 30 mV, without printing the shunt or power LSB. Use
+> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
+> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
+> right shift between I*V and the 21-bit power register.
 > 
-> If LFA permits arbitrary firmware components to enter a transiently
-> broken state, then the LFA design sounds broken.
+> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
+> with only a single bit set, external load steps read 12-13 % lower and
+> idle readings shift upward on Pixel 6/6 Pro.
 
- From the firmware side "CPU rendezvous optional" has two angles:
-- The firmware does not care about (re-)initialising on every core. This 
-is not true for SMP aware firmwares like RMM or BL31, but some "fan 
-controller firmware" surely doesn't care, it doesn't even touch the APs.
-- The firmware might not provide any direct services to the non-secure 
-host OS at all (a BMC, for instance), so a temporary unavailability 
-doesn't matter.
+...
 
-This is the spec's point of view, so I wouldn't call this broken per se: 
-there are legit cases where a given firmware really doesn't need a CPU 
-rendezvous.
+>  #define S2MPG10_METER_ADC_MAX			4095
+> +#define S2MPG10_METER_VSHUNT_FS_UV		32500
 
-There is of course the case where the firmware provides services, via 
-SMCCC or the likes of SCMI, which means it either delays any replies, or 
-it responds with something like -EBUSY, or even -EOPNOTSUP.
-As we don't know that for sure, and I don't think the kernel's SMCCC 
-users can cope with temporary unavailability, the first version of this 
-patch always forced CPU rendezvous, regardless of what each component 
-reported in this regard.
+_uV
 
-In off-list feedback engineers from a partner reported that CPU 
-rendezvous on high-core-count machines takes too long, and the firmware 
-they want to live-activate is in the BMC category. So they really wanted 
-to skip CPU rendezvous, and after all the spec offers this possibility. 
-That's why I introduced the default-on "force_cpu_rendezvous" knob, to 
-be turned off on a per-case base.
-Out of the box this would give the safe behaviour, but allows 
-optimisation when really needed. The firmware's UUID should be enough to 
-identify those cases.
-This is meant either for embedded systems or tightly controlled 
-machines, for instance at a cloud provider.
+>  #define S2MPG10_METER_VBUS_FS_UV		5400000
 
-> You said someone asked for this on the list; can you shre a link?
+_uV
 
-I looked everywhere, but this came very early, between the RFC and v1, 
-and was off list, I think even in a video call, not by email at all.
+> +#define S2MPG10_METER_EXT_POWER_SHIFT		3
 
-Maybe people reading this and having an interest in that use case can 
-come forward here, and argue for their case?
+...
 
-> [...]
-> 
->>>>>> +static const char *get_image_name(const struct fw_image *image)
->>>>>> +{
->>>>>> +	if (image->image_name && image->image_name[0] != '\0')
->>>>>> +		return image->image_name;
->>>>>> +
->>>>>> +	return kobject_name(&image->kobj);
->>>>>> +}
->>>>>
->>>>> As before, please just use the UUID.
->>>>>
->>>>> I *assume* that we cannot have more than one image for a given
->>>>> component, and hence we cannot have two entries for the same UUID? Is
->>>>> that mandated by the LFA spec?
->>>>
->>>> The LFA spec speaks about "firmware components" as its area of interest, by
->>>> design all the real firmware *image* related parts, for instance how the
->>>> firmware update image lands on the system, is left implementation defined.
->>>> So yes, each firmware component, identified by its UUID, appears only once
->>>> in the system, by design.
->>>
->>> Ok; does the spec *clearly* mandate that?
->>
->> Well, there is only one logical bit (somewhat confusingly named "activation
->> pending") to say whether an update image has been provided for a specific
->> component or not. If someone pushes another image, it would replace the
->> already "pending" one (depending on firmware policy).
-> 
-> My concern here was more that each UUID appears only once. Where I said
-> "image" above, please read that as "component".
-> 
-> Does the spec clearly mandate that each component UUID shows up at most
-> once?
+>  	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
+> -				S2MPG10_METER_CTRL1_METER_EN);
+> +				S2MPG10_METER_CTRL1_METER_EN |
+> +				S2MPG10_METER_CTRL1_EXT_METER_EN);
+> +
+> +	r = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL2,
+> +			      S2MPG10_METER_CTRL2_EXT_CH_EN);
+> +	if (!ret)
+> +		ret = r;
+> +
+>  	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
+>  			      sizeof(zero));
+> +	if (!ret)
+> +		ret = r;
+>  
+> -	return ret ?: r;
+> +	return ret;
 
-I cannot find an implicit requirement for that, but the word "unique" in 
-UUID, and the fact that the other properties do not provide any way to 
-clearly identify a component otherwise makes this a given for me.
-I can try to get this clarified, and ideally a sentence to that effect 
-added, but cannot say how quickly this would happen.
+Unneeded churn. Prepare the used pattern in the previous patch. Or am I
+mistaken and this code is in tree already like this?
 
-Cheers,
-Andre
+...
 
-> I know it's "obvious", but people WILL get this sort of thing wrong
-> unless it's in black-and-white in the spec.
+> +{
+> +	unsigned int idx = reg - S2MPG10_METER_EXT1;
+> +	u64 num_i, num_p, den;
+> +	u32 shunt;
+> +	int ret;
+> +
+> +	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
+> +				       &shunt);
+> +	if (ret || !shunt)
+> +		return dev_err_probe(st->dev, ret ?: -EINVAL,
+> +				     "invalid shunt for channel %#x\n", reg);
+
+> +	num_i = (u64)S2MPG10_METER_VSHUNT_FS_UV * PICO;
+
+You can avoid casting and make these nicer.
+
+	u64 vshunt_uV = S2MPG10_METER_VSHUNT_FS_UV;
+	u64 div = S2MPG10_METER_ADC_MAX; // find a better name
+
+> +	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
+> +						    (u64)S2MPG10_METER_ADC_MAX *
+> +						    shunt);
+> +
+> +	num_p = ((u64)S2MPG10_METER_VSHUNT_FS_UV * S2MPG10_METER_VBUS_FS_UV *
+> +		 MICRO) << S2MPG10_METER_EXT_POWER_SHIFT;
+> +	den = (u64)S2MPG10_METER_ADC_MAX * S2MPG10_METER_ADC_MAX * shunt;
+
+	num_i = vshunt_uV * PICO;
+	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i, div * shunt);
+
+	num_p = (vshunt_uV * S2MPG10_METER_VBUS_FS_UV * MICRO) <<
+		S2MPG10_METER_EXT_POWER_SHIFT;
+	den = div * div * shunt;
+
+> +	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
+> +
+> +	r->id = reg;
+> +	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
+> +	r->label = s2mpg10_meter_ext_names[idx];
+> +
+> +	return 0;
+> +}
+
+...
+
+> -		idx = s2mpg10_meter_find_input_idx(reg);
+> -		if (idx < 0)
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "invalid input %#x\n", reg);
+> +		if (reg >= S2MPG10_METER_EXT1 &&
+> +		    reg <= S2MPG10_METER_EXT3) {
+> +			unsigned int idx = reg - S2MPG10_METER_EXT1;
+> +
+> +			r = &ext[idx];
+> +			if (r->muxsel)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
+> +						     reg);
+> +
+> +			ret = s2mpg10_meter_init_ext_rail(st, child, r, reg);
+> +			if (ret)
+> +				return ret;
+> +		} else {
+> +			int idx = s2mpg10_meter_find_input_idx(reg);
+> +
+> +			if (idx < 0)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "invalid input %#x\n",
+> +						     reg);
+> +
+> +			if (seen_int & BIT_ULL(idx))
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
+> +						     reg);
+> +			seen_int |= BIT_ULL(idx);
+>  
+> -		if (seen_int & BIT_ULL(idx))
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "duplicate channel %#x\n", reg);
+> -		seen_int |= BIT_ULL(idx);
+> +			r = &st->rails[idx];
+> +		}
+>  
+> -		r = &st->rails[idx];
+
+So the above means that from the start you need to move the body of one of this
+branches to a helper.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
