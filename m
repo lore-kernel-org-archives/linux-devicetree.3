@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.241.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598996;
-	b=ht6LMomSw6P7r/l0OGnw2oFSlUtDnbuObtWTpHsZhjEfKWMmik06A4GGHBtSKhv+api/
-	 1iVqhMpDOu04qz92ndUKHbfkCxOml7ubK35jOZU3C8k1YMChor1xceZGw2XNd4qITT+yA
-	 1nRBCuMQZzPOlEo5SJhhKd/iY9jOaHB4ZtHlFLOc4KY6DsqA+FkoXdho9uRoSuNT/qWCa
-	 0UEA2V/hx18vt9J64ZnzMYxxvGBV2GZL/Cz1B7wbWY/xwS9gWJHd6qkwnvfG0D7xsJoEN
-	 7X0OfbwTIIE9LANRcD26+yp5z5RpDOnHkSs+AhWn+gK3bzAzgRI//JQfLeIomesWygg==
+	t=1797599039;
+	b=C/x8RuaDj8GY2lE6bnkSE4hA1p/ErpgwyKLm++zFYP3xmm3LTIecsc4i+eu89/0bBhT4
+	 2lWaTydBlH+mpNIZFoBKrLeqDaUy6PnXCmX5RUmcO79FIvT3EpMKXQ9I9NT+6/01qJ8Y3
+	 qtVqFbcovD5SRzq8n+i3S+OU9oFrC0fGLy6jBKPkc2NgSvTTr0xO+sy0+e8WsH86FGS/v
+	 +lczS+Jo7tg/0odGuNu+QlHzyWmXLGn2TWH468ybieYz5XBEXeURpMAIQizkg2H1WigD/
+	 LWoXnLKxdjnPbtp9Ke7gI4Sbud9X9vJT1lmMKZ6gqtIXRQ5JuDJTIFiFsDpF1IiMG9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598996;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
-	b=cXy13mN8K7tFV0wAt2g1/5OB2NBtOUETEaS6K7lDG/wSjejQIY4467iSDrx976vX0EIM
-	 bFc67/e7Dz9vHLr5+2c9QOlJCrjoLjOSKWO1qvYoVvjk5DSrCVjQ9LUN1/AUd6tOO7y1u
-	 NNyp6uKy3rt3G6CDQELr0wwnkPCNEHtSoy3z1eawFbdDXZpq3PXmdcc7SRszOyFew6rKv
-	 4RMVxbw/NJfkkm2Dl8Ci/xZvgUkxg7sl+86GxxyGfgMHxCU0MPKT9Ix+yQuGNJNymgT5/
-	 sD6u8hknz0kR/Do6hE75rUoYF9+Xum3hgiYN6ADAGSy5nq6CzSzRbgO6uxjEl2ht3GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599039;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rkChOvGMLeaqKm8IRhLpw726ABKVBOKXEFxUKbpsBWw=;
+	b=fMZEezXgixE2UWLxHqJbsj7DUVUzi6GWc/AR23IaDz5u/gGMkzFEkupUZ1tZesN+Dpf6
+	 NqUQNvmJBx92y6UCHKggcrlqyEPOKOMECITzkDbkFBtS6OjdYHzQqqjStNxILspdt7s/E
+	 249mBsb9/5Gf97bmw7R1m0fz2putnXtUN32M2Au5fHNepV0qaZwqGV02G+fjAPZIc838x
+	 QSPou+bK7o78q0KSMzo5tLj+QF4LpVMocQtViNCfvH3v/QhAf8wPcpZxBvWA6CUY+WVRC
+	 L5Bs/QwU+6GZ1Y0Kn9iqJZsHevaOcR0DueMPWrJXbeL4IZD165DjV++B3DkmHWjPUow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG;
-	arc=none smtp.remote-ip=106.10.241.140
-Received: from sonic306-20.consmr.mail.sg3.yahoo.com (sonic306-20.consmr.mail.sg3.yahoo.com [106.10.241.140])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkcnqcLZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 494CC606A6A6
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 494CC606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3806D606A699
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=HNcJY2iG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BdloZxhCUd3CMb/56bpEJFHr9xpw6UwL3BFpA6l0Bp8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=HNcJY2iGn5w7MWd8vePvO8ExQhKLfQk4Aqkbwt+dJ5wCNMhd/2wGWUeWGX8OdbVhQU76O44TuBi
- G+oQF4IV8lz0VvAimW9zWlsj6gIDLZjn8MAcuYIvrEpggUctsYkkf9C+kbDxiNgStzMJvrm0iFEq3
- ykCLcJ9enKU0fLcDVFqWQWDpflSp/LSIsOL4kuuzuPktW+WYStEhOluI/vXGO9acXt9M4r7anZf4e
- FFXkEQgh2ec3u2gEVp/Wd5XDqlXFb52UzMi/s3g265CnebTHT/ko/Y9owwNgwLjdUyFwpWxUQu2Wr
- GFTan65zVEhR9N8/Gsu2/UilV5ZTsxjc/ATQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797598993; bh=BOasP63HaPldzYjAl6ibBUrOY32zJRQ5kfOTqr9yX0k=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=cCDI+3RWdLr1cuAujHFzRzBMYdA
- FIuyxTg3+375eOqan4Gn0j3so0WCFzz+15oOhltbAU+G8Lo/+ffDYZCgxAloHvIyfhKVXxh85/06P
- uv2SDImG5YooHv3hy/L6vB+eHobabD677qws6WSQZkbK9Ld9y+xwNIyhkaF2lNM++oess/fK7AbPA
- 7Zd8H77zVLS2OFce3MYWfUE7IJUjVYn6i4wqnInk6GORpt04X+fjGIhRONzwFPOvFUmxfLEYdu9+t
- ZYxs9OmA8iQE2pJ0I7Y5KrFikS02nqghVN6j5OxdCpsmA3o4H74fIEg7vpJzAbxyk7QRkH7I1yH/2
- yGYS8vA==
-X-YMail-OSG: nRVTlcUVM1nItUuXQztpy5TJTZVMtemlJG2FGxOZHADfBzQubDdBH7tEDY.a0.1
- s25OJRErOvy7UYHPEisgo5SVc7v0xVj1XJgCTR_lo4.X4bD7FagN4ZfY6.JhK9LsGI7jhaiqMCRg
- p7In0RNFDWokQXBO_EI9svjaXbwg5FSDsczbeS0sB.H.P.zKVPONHToOUeZGEXpkz.mpPjfVE1sE
- ykFuvlFg.a_PqCBqa068OCA.Ih89PRc5ghq_nFkYMMmtX2nqucheyNIFAkfO4Gb4kSPaXSIHf6LT
- W_3RIBIWNKed3.R1HCY0HptvFJme7Jn31D1xImSMYyOebAwlBUnuVPVWWDwKM.1XGOiSUgtv6i3O
- Hbl6ahrID4AMN4zWxAouXvRAT.qXeg3yoxtkDbGW5H7okJdftQFRnwsN2hZTJ7tZE98xMYjvDpGl
- 0q.tlmYT0pruewDlFk6XmK5FQqGZVjVPe1UTuE6q_GzxnCFEUJJjJPTSG_M4Ge48DG1DUkn1dPVQ
- HXtIvdpWK5WQrfNO3B9FBcNPbEfhLO_H3tFaKGZpHw8vM5ejhwaSjD9SseT10N1pRWWGhzcXhpnU
- H9twQMTpYjg_kHhQh16KJ592Rz0kC3K861.fvW0lAgzS8iplSZJV3DVQS0JBB8Wk8Y.yL7Wfqaam
- usG1I997P7rE5LQEGXHARhGWbOVyCgjR0A7vo0YgKWnw7TeHL9bwJMEWi87g2eWpjy6El8HbiPpO
- ntnr0C4WIx2Nd6qqMwj2Jyq4b7dpYgttqieHE1F4Sh5Tv5VkgSMSTs9csqcAQefVkS.HGEiFpssW
- pfsxYKRwK5yHtZQTLcIr9.SN6aqi59f07vraf2pT4lAp3_l35ZzVt_TZc3TQd9FySTWTQmjT1DV.
- T8SKZUFVEACbOQSbNlJ2BqvSHXzUdVVgTllwUJEIl23DrzCg9v8McRxhtfLJ5pBE2OnVg3AV1BaI
- RBiQJzz7qsRayfvSVvy78CJgk0yXeU0GTRsCOwEpyZEhw4sBeCVTCnYOvsQHLxpQzWc7plJmz9dl
- UZY4TRf87r57TAaUubJusMgAu3ppPeYbHC8HFe4xpFItb9Z2A3toRQzOpg8kEba0GDSG9jq2N5Mg
- xYS0DZ_tkAgi3vy82UENM4I8MgFQ63gP3BoXr1ahfsFogp27rywIJYSMGSCclwDZmYUyBeDocVjE
- 6KQ6PMYMJ8PpjkTOBxGT6WijFxBTRzdsLtbmUhGIeng9vDv0uNtEQzGkn56lopiCTrysO7bOq5ZW
- TgDIaX7D0JRyWwCkOawtOOmzZoJ80M.SuzRJ3ubyK.U_aWQOJlnqJFcuk6sh2UH.ATvvDDLrltNI
- U0hfyTTdfNaxHE0..ZU91wTaQErMx7yr2CeWnduSEJsksI7caV0ta1o9imDAuGWnoedUscV8bF1X
- _chU8Zy98NezTHgxwflilQJQpJek3n.xnpDT.hg_qTi5M9hOwp247MOIicf0C6jeIAsvrn9Bpm_4
- xDTdYcOdkocMeILYt1p9c4l._nWD3ifOGS_ScDa2GPydxnsWOCM5BohLGLRxWtOEV.ANAXeSC0.1
- P9xrWINzQlGM.funv08XAnNkggonXBDkyARity5DKJkJ58ZMZOMqyGS54Rvx2FqimrdpKAp5Ub4a
- w8HUjtbnMItDyEbhG8Uz8sdGCW05qH.AA.yXqGNlET1volac0YEu5ZaOzL0GrGG9TN0ccBxcHz0L
- 2kUeqJRpE.Cne7DPxWqtdUcPH0BFQ8MnZHfx7jQ.NwwnHONUt4CKufQN1LlhV2N54QSKHeWY.bDD
- bo7ID0sg8W4StB8qTssjxkhFDN1lct.WUBzAnrwZ8DSHImJL91jtucuFw_H11Lp.Ny3mbH3xxsmY
- QCkLYFvc6fd4Ic8ALyOcS_fvBSocl8uOvAm82UdexTGqut_wO6P_6Zx8M6a0x3o7P5x_njzSbWhK
- S17BSXofd0UxnrqaC4nULuRS5zEIGMimaIkC0voh9TV7rlNEwgOvqq5BHgNmYuZT_K7jUGkMOh53
- .OutlKRQAMmFkc_PJby.K2yUelUAhDeo2XXkXXxK2TuZOCy186F9MpD_YTpCYSr9hXZ95O4rXK3u
- .ntsSVwXSk1p2T_aX9cyGYgqeyNmNifyyfuQvBn1LGRAR.AI4XOxtCe3iEAUFZ.jANKgILQQVJ4c
- .2.rcpaWrpWeL79TDXZOeRD8mRqV4r8IxyAqsuDsNrUiBX1QTDOG8xqzDz3YPMjidiZcxxw1wGWT
- FQ7VI.wMfcWDEvACPM1Y3eJmVi5dYVvm6Se3.FaJ5fpMKeg--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: f85a1c07-597f-4332-bdc5-e0ea5480c956
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic306.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:03:13 +0000
-Received: by hermes--production-sg3-5ff9d6888d-rrvs4 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 4c875cfbe50d221ac99d88f2ac75a33f;
-          Fri, 18 Dec 2026 13:03:09 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Alexander Letuchiy <asalde.le1@gmail.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Date: Fri, 18 Dec 2026 18:32:59 +0530
-Message-ID: <20261218130303.1231189-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com> <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkcnqcLZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A67941F000D9;
+	Fri, 18 Dec 2026 13:03:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797599038;
+	bh=rkChOvGMLeaqKm8IRhLpw726ABKVBOKXEFxUKbpsBWw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JkcnqcLZD4pX0LXx76pDRekDnR5p+c7FN8tvHT7snwXPvHGDVVPi+zn0KSGRzdgYb
+	 xroEfQle2henAw8B7Zy01ToNjJgLkxvuz6LocHhQwp5WMRXiboizgxeDKiDyUL8LYY
+	 4dKgIL1PkURtryJCtcDwBISF6gHFiFyCDMvbGaN6clcCU55esEyR5EMlcP1kEiQ7c6
+	 KlshqTsAv7blklStaKl2RsL6+Z1aNyTcUBdhUf//k+IvEL1dd13TRa2JW+JWhWcb/S
+	 SnBaRoZ+gw8Ck28YqImkpY48mAnJ5WlsaWaRCcpaSWNeb2qO1fOfKeFqpvXfMYPTd8
+	 QrRlhWz1p/VmA==
+Message-ID: <sashiko-outbox-277708@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/5] i2c: dwc-adv: Allow clock rate to be specified
+ in match data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aniket Limaye" <a-limaye@ti.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-tda54-upstream-i2c-v6-3-3d9453e0ba9c@ti.com>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+ <20261218-tda54-upstream-i2c-v6-3-3d9453e0ba9c@ti.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -117,23 +61,101 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 13:03:58 +0000
 
-Hi Roman,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] i2c: dwc-adv: clk_set_rate() called on enabled clock in
+  dwc_adv_i2c_probe()
+- [Low] i2c: dwc-adv: MMIO register discovery runs before clock rate
+  validation
+--
 
-On Friday, December 18th, 2026, Roman Vivchar wrote:
-> If you're referring to vendor downstream driver, please use a Link tag.
+commit 0f55180e930d69af621b0443345770e2d7b30110
+Author: Mark Brown <broonie@kernel.org>
 
-Will do in v3.
+i2c: dwc-adv: Allow clock rate to be specified in match data
 
-> Perhaps use module_platform_driver like mt8163?
+This commit makes the pclk and ref clocks optional in dwc_adv_i2c_probe()
+and allows the reference clock rate to be supplied via match data,
+attempting to set the clock rate if both a clock and a match-data rate are
+present.
 
-Yes, it's tristate anyway. v3 uses module_platform_driver().
+> diff --git a/drivers/i2c/busses/i2c-dwc-adv.c b/drivers/i2c/busses/i2c-dw=
+c-adv.c
+> index 26deb0382d691..b04a6bd75fa5b 100644
+> --- a/drivers/i2c/busses/i2c-dwc-adv.c
+> +++ b/drivers/i2c/busses/i2c-dwc-adv.c
 
-> DRV_FIXED, it's not a real GPIO.
+[ ... ]
 
-Right, pins 234-244 are EINT-only virtual pins with no pad behind them.
-Fixed in v3.
+> @@ -1284,11 +1286,11 @@ static int dwc_adv_i2c_probe(struct platform_devi=
+ce *pdev)
+> =20
+>  	dwc_adv_i2c_configure_controller(dev);
+> =20
+> -	dev->pclk =3D devm_clk_get_enabled(device, "pclk");
+> +	dev->pclk =3D devm_clk_get_optional_enabled(device, "pclk");
+>  	if (IS_ERR(dev->pclk))
+>  		return dev_err_probe(device, PTR_ERR(dev->pclk), "failed to get pclk\n=
+");
+> =20
+> -	dev->clk =3D devm_clk_get_enabled(device, "ref");
+> +	dev->clk =3D devm_clk_get_optional_enabled(device, "ref");
+>  	if (IS_ERR(dev->clk))
+>  		return dev_err_probe(device, PTR_ERR(dev->clk), "failed to get ref clo=
+ck\n");
+> =20
+> @@ -1296,10 +1298,30 @@ static int dwc_adv_i2c_probe(struct platform_devi=
+ce *pdev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	if (dev->timings.sda_hold_ns)
+> +	/*
+> +	 * If we have a clock rate from match data and a controllable
+> +	 * clock assume there's a reason for that and try to set the
+> +	 * rate.
+> +	 */
+> +	if (dev->clk && match_data->clk_khz) {
+> +		ret =3D clk_set_rate(dev->clk, match_data->clk_khz * 1000);
+> +		if (ret !=3D 0)
+> +			dev_warn(device, "Failed to set clock to %ukHz: %d\n",
+> +				 match_data->clk_khz, ret);
+> +	}
 
-Thanks for the review,
-Venkat
+[Severity: Medium]
+Should clk_set_rate() be called before preparing and enabling dev->clk?
+
+Because devm_clk_get_optional_enabled() already prepared dev->clk, any
+clock (or rate-propagating parent) with CLK_SET_RATE_GATE has its rate
+protected and clk_set_rate() will fail with -EBUSY.  Changing an active
+clock while the controller is out of reset also risks clock glitches.
+
+Acquiring dev->clk with devm_clk_get_optional(), calling clk_set_rate()
+first, and then preparing and enabling it would avoid both issues.
+
+> +
+> +	if (dev->clk)
+> +		dev->clk_khz =3D clk_get_rate(dev->clk) / 1000;
+> +	else
+> +		dev->clk_khz =3D match_data->clk_khz;
+> +	if (!dev->clk_khz)
+> +		return dev_err_probe(device, -EINVAL, "unknown reference clock rate\n"=
+);
+
+[Severity: Low]
+Can dwc_adv_i2c_discover_regs() run without clocks when dev->clk_khz is
+validated this late?
+
+Now that pclk and ref are optional, a device with missing or misnamed
+clocks and no match_data->clk_khz will reach dwc_adv_i2c_discover_regs()
+before this check.  Its register reads can then bus-fault on clock-gated
+hardware or fail with a misleading -ENODEV instead of -EINVAL.
+
+Moving the dev->clk_khz check ahead of dwc_adv_i2c_discover_regs() would
+avoid touching registers before a valid clock rate is known.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-tda54-upst=
+ream-i2c-v6-0-3d9453e0ba9c@ti.com?part=3D3
