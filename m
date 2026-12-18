@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625352;
-	b=F9mjZa4lndgG3mY5mXmfElufiTnG6OQ0zWSsJMU8TXrnHGPKMYZcqqEQfnTmqqDS2I48
-	 5Qu/WxL2Ayp77OY3ZYZ2hDDTyNY4Q6TpTjOYsHJHr65n8IdiLUGBa5p5FuAt7kzIiHw6F
-	 KMX6bJOkxk1q3wwdCn0zHHLL3gmaY/VCvNzYt7ktjK64viSQucLnpC4305YD1liM80hJX
-	 4TlOwVEXH5XobTXB6mhQFN9BrMOJl0OFS+hr/tY5H0D0Fn1hWGQ8moEsl8K8+uPBpC/XR
-	 aC1XgHhil6vJBXHZYC3c+Cs6w5l6dAJqdLs5CJMp7/pnSX314HHpFqRE/Cl3dAF145g==
+	t=1797625810;
+	b=1tvMLVBdnXg1rnZfNe9sF6Dl1SKHJpBBdmJUrdhuKsplWNpXJFQFvKRiR6B2+yaOQ7R+
+	 G1MVRwLVmZOM2bE36JDKHmwDAg5rzt2WF2S8rqO4DjuFUL9DrH3eIewGpdmf0yZiW8abY
+	 N5j+41GvfltAOETuiATfvnvziBxOraHuyg47DKRbaY14VJF2qlJDdjbmm3evYXzTHihoK
+	 VPOKvqzlpME06KzMmhhZJJ/+gtXhg2W+1QmacZxEt9CMLSFNq2t8wu2wgWO5uNq+PS9l0
+	 VzpuCPBkVRkE0XH4PzroZah9nPSGk8lF4h799AnC5WruJ5LZQelP/JRTrY6uiX13ORA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625352;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=dcpWDUuspfx8B6y3OC3wYktlidKJUnUn/SepfweeWTo=;
-	b=1vllnhABIDTXpt9SO6C4/HdbfejxlC56jfG2gViCMzU2aESZEEX2YMdlqr+7kmw2a2/4
-	 l3PyNwQfv1Zj61oaF7df7taMcIJyAQxC2xWhFjBTlJmciwFT9+MWOVd0gYmdBaKjzf90k
-	 nkYfDi5BZLplzNMyUw2PiGhOAUXyCm3bjzZeywosikqzfZ8PG+nrCn84ZPEjTKuqwi6/K
-	 +khmsJ6lnqVeWGKVIzuw1QNbee+EHW9mwqj+l3BP6xnulnDHpULjKGKWEsDqCB0AGz1bg
-	 DLm5W7iwl3ao/s6GQApK+f+qR4rqoyLpr+erhKx/EPxDhk+4pJceinlirOj7YWa8bwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625810;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=gCQh1XT5KjUIJwhkeawRC4txXmhOjCTjIFNlRdBYazs=;
+	b=NlWh6pQt6cD/S/8A8GJ/1OGknBAiF73xfnAwl4XTxZIp9U5IAURx7uIuREe2WwZpEMXO
+	 Uzvjw6/xzVL44rBoRAts5H6/0IW0HrXIe/6vXvECiHkyUFR28JpGQZIEFG4oF2MfI0Cyu
+	 2gue+CymlnwNZl3NdW1Dk2VdAbfO5jA3alf02jszAmCaUhKKcIvjiFx1SVUC/71vph5E8
+	 NOSyet1LUxkc0rLwrNGh/jt3KwVds915D+4lPKQWnbhjcKJf3Z0aP1G95Lcz/8+nkfe9G
+	 iTsEYn7f0zFh6PjcsqZzeM9C6qsOsZIFZZPtipLQ26Ptd5pUtqYBG78UeXvHIp+D7qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a/muvMJV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsggPt5i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A71606A32D;
-	Fri, 18 Dec 2026 20:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54430606A6A4;
+	Fri, 18 Dec 2026 20:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/muvMJV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A375E1F000D9;
-	Fri, 18 Dec 2026 20:22:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsggPt5i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054C11F01821;
+	Fri, 18 Dec 2026 20:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797625351;
-	bh=dcpWDUuspfx8B6y3OC3wYktlidKJUnUn/SepfweeWTo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a/muvMJVcApyQF3GrhWnf1bKldYoG/j5WUqCpOp78nfKJQWssij/dYf/v7Pq7Kaya
-	 tCz+w4TMKYTbE3il2JRGzkW+ZCzy++GdEt5Ymke9HoaSvxJtVooT36GTlxp7r3knfC
-	 l+Ko4hXsMBm0A9+nrho9Ejqyz3vyNXxZimBBwUxpDxpufydCLd1vuwbLWTEuNaoqKJ
-	 +Ry+XKYpvm1f8gUpTGeq8yWHCSCEv33H8qJIHnJjyCYJ35oZPOd7diVPRr1rgfjh/2
-	 FvKc37uWw5rk2+5PqTIh4RHMd2e22CtkcUR+/g4GWotN7e1MsXPIRGL3TN2UNJVStA
-	 yXojuuyM/vS6A==
-Message-ID: <sashiko-outbox-278634@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/9] arm64: dts: renesas: Add initial SoC DTSI for
- the RZ/T2N SoC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261218-t2n_bringup-v2-8-ffed55f99d27@bp.renesas.com>
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-8-ffed55f99d27@bp.renesas.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797625810;
+	bh=gCQh1XT5KjUIJwhkeawRC4txXmhOjCTjIFNlRdBYazs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=SsggPt5iDUzFdY2GbHZRfFBZyfxQyIQkbaQOxftOfjT8/u2pMwoWMwDA5yCX64gu8
+	 k5vxJ48KkJKiUJpWg4+iwXr1E/HNo9NqjDfIKsTPQ3LnATPuB7tlc3Xh9Jxbx6nKLi
+	 0D9LYOt2cP+UX7YU+aeXJgNoevl+9Z3T6LYoITdto6JEKXzYf5JSi41gjh03sNEl5i
+	 5PflJXCRWzKnmAAuH01U1ZwLL9QSeLacKlXyS/hPMMg6ZBF5Jix4NX28FAJbL3X3fJ
+	 zxjITtlOkRXfbrMu3OeGs41HARmPkGruglxNQD8X+rQj/L0dOY2pYuygUHq6PHYf04
+	 40ReNMgHmS10A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EFEB8392ED58;
+	Fri, 18 Dec 2026 20:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,89 +53,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:22:31 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v3 0/2] net: stmmac: dwmac-socfpga: route the
+ auxiliary snapshot trigger from the FPGA
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179762580874.1942103.5861004652852282468.git-patchwork-notify@kernel.org>
+Date: Fri, 18 Dec 2026 20:30:08 +0000
+References: <cover.1797033254.git.jjc@jclark.com>
+In-Reply-To: <cover.1797033254.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ muhammad.nazim.amirul.nazle.asmade@altera.com
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] arm64: dts: renesas: sci1 uses undocumented
-  renesas,r9a07g076-rsci compatible
-- [Low] arm64: dts: renesas: root compatible renesas,r9a07g076 missing
-  in renesas.yaml
-- [Low] arm64: dts: renesas: non-generic fixed-clock names coupled to
-  clk driver ABI
---
+Hello:
 
-commit 25da070a1abc57ed3b1bfea8be3c67e686876e5f
-Author: Biju Das <biju.das.jz@bp.renesas.com>
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
+On Sat, 12 Dec 2026 07:29:02 +0700 you wrote:
+> On Agilex 5, an external timestamp trigger driven by the FPGA design
+> never reaches the EMAC. The EMAC's trigger input takes its signal from
+> an HPS pin unless a bit in the System Manager selects the FPGA fabric.
+> Nothing in the kernel sets that bit.
+> 
+> Patch 1 adds a boolean device tree property for an EMAC whose trigger
+> is driven by the FPGA design. Patch 2 makes dwmac-socfpga set the bit
+> from it.
+> 
+> [...]
 
-This commit adds the initial Devicetree source include file for the Renesas
-RZ/T2N (R9A07G076) SoC, defining the CPUs, external clocks, RSCI serial
-port, CPG, GICv3, PSCI, and ARMv8 timer nodes.
+Here is the summary with links:
+  - [net-next,v3,1/2] dt-bindings: net: altr,socfpga-stmmac: add altr,f2h-ptp-aux-trig
+    https://git.kernel.org/netdev/net-next/c/85bce15f95dd
+  - [net-next,v3,2/2] net: stmmac: dwmac-socfpga: route the auxiliary snapshot trigger from the FPGA
+    https://git.kernel.org/netdev/net-next/c/06d88ff060db
 
-> diff --git a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi b/arch/arm64/boot=
-/dts/renesas/r9a07g076.dtsi
-> new file mode 100644
-> index 0000000000000..5d09526e1ac47
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-> @@ -0,0 +1,124 @@
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[ ... ]
 
-> +/ {
-> +	compatible =3D "renesas,r9a07g076";
-
-[Severity: Low]
-Should "renesas,r9a07g076" be documented in
-Documentation/devicetree/bindings/soc/renesas/renesas.yaml?  Without a
-binding entry, make dtbs_check fails root-node validation for boards
-including this DTSI.
-
-[ ... ]
-
-> +		sci1: serial@80005400 {
-> +			compatible =3D "renesas,r9a07g076-rsci", "renesas,r9a09g077-rsci";
-
-[Severity: Low]
-Is "renesas,r9a07g076-rsci" missing from
-Documentation/devicetree/bindings/serial/renesas,rsci.yaml?  That schema
-currently pairs only "renesas,r9a09g087-rsci" with the
-"renesas,r9a09g077-rsci" fallback, so make dtbs_check fails on this node.
-
-[ ... ]
-
-> +	};
-> +
-> +	sciext_clk: sciextclk {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +		/* This value must be overridden by the board */
-> +		clock-frequency =3D <0>;
-> +	};
-> +
-> +	tck_clk: tck {
-> +		compatible =3D "fixed-clock";
-> +		#clock-cells =3D <0>;
-> +		/* This value must be overridden by the board */
-> +		clock-frequency =3D <0>;
-> +	};
-
-[Severity: Low]
-Should the fixed-clock nodes extal, sciextclk, and tck use generic
-clock-* node names?
-Documentation/devicetree/bindings/clock/fixed-clock.yaml marks
-non-clock-* names as deprecated.
-
-sel_sciasync[] in drivers/clk/renesas/r9a07g076-cgc-clma.c also hardcodes
-the global clock name "sciextclk".  Because _of_fixed_clk_setup() falls
-back to node->name without clock-output-names, renaming sciextclk without
-updating the driver breaks .sci1async parent lookup.
-
-Also, sciextclk is placed after soc rather than in alphabetical order
-among the root child nodes without unit addresses.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-t2n_bringu=
-p-v2-0-ffed55f99d27@bp.renesas.com?part=3D8
