@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575163;
-	b=b+5Aul+CBJR7wyYskjCRSN51xHswO97cEFBTobpWquNteVxl35ES4crAcvlXW12kzxeF
-	 fyP8TC9XUEdo/FGlAGz+Rlsff5n3Q0kVRIG39/S00OK98+xpmjI+vhMOqVrSolYiZLqT6
-	 NgbdqPMNUzr+UK2dYdDpeZJj+4XVFAMMFnBpeDWeKzcFQtlFcEe0NiAdGV1NZqk37BIda
-	 x86bbuexbHuYi5FBPML6vTUvZ4ZNKVa8eejQ01VrZe4cdmVFH2XIs7KpBjor7pDN6bzZp
-	 zeWBkhEthFneB7/z4AfGYgvCAlInu+LCML0ZnIcHm+b1u9vvOPhDbwfXzoqpZ3NwJzA==
+	t=1797575206;
+	b=bw2VaqT/A15KFw2DFMEa5eJu7gtehClgbMT6ZyyXhO5j81GyJzV0jxTo17f6qIcqy/a5
+	 kTIOPLyVebkrfTyhJQDN+fkJYBg8Ovqd6OFJwXs77SCbdWNH4r67ez/U0javxfAJ06NiX
+	 zc7nEyIpuz8aKS79TcOCp+5m7eJ1VY0LYthn3x4PFkA3HdJLoP8K2ZQvKXAlBco2X57pg
+	 8zo4ogfVxvN6D0qWV7LB4RgQdnt7ajji74Ha1+nI6++bA6Z1sOxYhrIpBH8YPPwgHUBTH
+	 81Ef3K+18yGCSgXEWQd0GdZFFDNBagziBDoHgyssJlLmLJz/b3GKQMI0qLGVnXnKDOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575206;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=1K4Xpoy7QDJNVPPFXvisFzOmLqKrrMjfbWkeJAjVDM4=;
-	b=IjdYiC14LjhFvhSU5+iMVufF3Aoh9WPTjVYKnGR+BPKTKF/jCGVN4lNxhSlhfjH4iIXz
-	 iWugVGXkgT623GcM8pFXqNzwFCm5p3xHnPj2poPWIBeAXOC2/wofpEAymtWbePUu34fpd
-	 OFjKg0nHAqdAzfguRgeMbs0HnGl/ZyJVruyB2sv0NE4CIHHxAszNpMwCEZQb+b4EPeEPt
-	 3QGuSIqcxkpBR+RnNG+B1nW7KDddUDBnGCqdUAcx0u2+8Gu5/cRX6dpPHkX+P5S14zdPv
-	 7KRor0DFt4zQhzkc8+Vw0WQOkQXpXgjbQugTOx4K4bw+5EfXud+vRLdx3jpOzlElYtg==
+	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
+	b=NDzT3SbWM8ca7UssEbOhLPIvxwAf8febXbyu/HEvBGfbiq2h/mNtDqoc5hKrOWqlR1I7
+	 79xpVy5ooNCAvGWE/Qn1UE1pI+4RJdEj4TM7tuYVgxiuLUSfNALbkPDI6geJ6a/fXpQOt
+	 HoFQYTAWUkRRkWrNkilc4rVGgnAsPSaF8uWeTmI75z/pASgD2BeZbWCBElWTJ/L6JYQsx
+	 7cEGMcCZyiqoUBNB+vBoq+0P7WLLfR0SRrg+zSm9y41u38r+VcgYR/dzo5uZ4+W0v86hF
+	 pX6VvVFoKe0B6B05cwWfZACSdfrG3QT6y+dw2gTcANNRn7lzBn5PU0En5vkb/o1CTyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgFaZMAG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17376606A32E;
-	Fri, 18 Dec 2026 06:26:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF83606A31D;
+	Fri, 18 Dec 2026 06:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgFaZMAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 527AB1F000D9;
-	Fri, 18 Dec 2026 06:26:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0Bh5KK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63BC1F000D9;
+	Fri, 18 Dec 2026 06:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575162;
-	bh=1K4Xpoy7QDJNVPPFXvisFzOmLqKrrMjfbWkeJAjVDM4=;
+	s=k20260515; t=1797575206;
+	bh=tlX/8hgszaCv8qk/pBrisPwkS23fsH4vKzv7dZxzrqk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IgFaZMAGHSsRnTBetHVREmUszDKuum2TQYBzrZGkth5B+wRXq0p24la35hexiM99j
-	 1Tl4cNpaLu/MUFvNgU7N0h+8nUOefoZ3zCK9tCAENNayqQDAYphYHbISr12xlwLeW7
-	 Bii0fHXpjdFFMStBvoZBkB3Q6qv64NVY0IVYmvdWdRRwhs4ZpyVjjs61J8Da4Bk8fB
-	 w7xQaVTiax+Sw6ZW8SYy/aFFGay7Yw3F98wA0IwDPnCiv6+vnsNLW2B+MuxOzhhdzN
-	 j8TcZc2e8+seQb/tLk2BnWqMj5nPPinyX2i784FJn6jnDhEirpngjop0+HJoPoJoqo
-	 iHxD+65LhOqNA==
-Date: Fri, 18 Dec 2026 07:25:58 +0100
+	b=Q0Bh5KK78iWg5tnboRXD8URkZzUszYgo1NkpxFgOfjPcsc1fJV6QXk7K3lXGPv+xi
+	 E/su3bGogSblUMcH6MWoBSdt20zA8C7H7JnY2sI5e/1Peoy8PjkS93Zr5f3jAY076F
+	 OthV8HKAKCCnYGOdwmI1P27cnKEyQfjU4a4j0LL+ybCuwdNqUc3mEoploacaRWbqqN
+	 2W6BDZsYpdUlpT1molnxEy8h+07/zwY86xhg2Adtm76DB0196A52s4HARStnPChatY
+	 9XGkQfv12MslXXXtHFHLTn59odhBILkEGeo7JSfWBxapTFRjAT+j+c8bSCyqXHJVlg
+	 f3U4s76/E+WbQ==
+Date: Fri, 18 Dec 2026 07:26:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Debjit Ghosh <dghosh@juniper.net>
-Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Charles Hsu <ythsu0511@gmail.com>, linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-doc@vger.kernel.org, 
-	devicetree@vger.kernel.org, Debjit Ghosh <debjit.ghosh@hpe.com>
-Subject: Re: [PATCH v3 1/2] dt-bindings: hwmon: pmbus: Add mps,mpq8645p
- compatible
-Message-ID: <20261218-amusing-umber-civet-f32f8c@quoll>
-References: <20261213201746.4057929-1-dghosh@juniper.net>
- <20261213201746.4057929-2-dghosh@juniper.net>
+To: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
+Cc: sakari.ailus@linux.intel.com, tarang.raval@siliconsignals.io, 
+	krzk+dt@kernel.org, Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>, 
+	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Hans Verkuil <hverkuil+cisco@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+	Hans de Goede <johannes.goede@oss.qualcomm.com>, Cosmin Tanislav <demonsingur@gmail.com>, 
+	Kate Hsuan <hpa@redhat.com>, Hermes Wu <Hermes.wu@ite.com.tw>, 
+	Walter Werner Schneider <contact@schnwalter.eu>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Jai Luthra <jai.luthra@ideasonboard.com>, Miguel Vadillo <miguel.vadillo@intel.com>, 
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: media: i2c: Merge os05e10 into
+ os05b10 bindings
+Message-ID: <20261218-esoteric-adept-degu-ea277f@quoll>
+References: <20261214105015.77205-1-bhavin.sharma@siliconsignals.io>
+ <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,17 +68,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213201746.4057929-2-dghosh@juniper.net>
+In-Reply-To: <20261214105015.77205-2-bhavin.sharma@siliconsignals.io>
 
-On Sun, Dec 13, 2026 at 12:17:45PM -0800, Debjit Ghosh wrote:
-> From: Debjit Ghosh <debjit.ghosh@hpe.com>
+On Mon, Dec 14, 2026 at 04:20:08PM +0530, Bhavin Sharma wrote:
+> From: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
 > 
-> The MPS MPQ8645P is a PMBus compatible synchronous buck converter and
-> uses the same mps,vout-fb-divider-ratio-permille property (with
-> contraints maximum 1023, default 706) as used for mps,mpq8785, so add
-> mps,mpq8645p compatible to the existing schema.
+> OS05E10 and OS05B10 share the same Device Tree binding
+> requirements and property structure.
 
-I do not see how this explains Conor's question.
+So maybe they are compatible?
+
+> 
+> Signed-off-by: Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>
+> Signed-off-by: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
+> ---
+>  .../devicetree/bindings/media/i2c/ovti,os05b10.yaml | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+
+A nit, subject: drop second/last, redundant "bindings". The
+"dt-bindings" prefix is already stating that these are bindings.
+See also:
+https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
 
 Best regards,
 Krzysztof
