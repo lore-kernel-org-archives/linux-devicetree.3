@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602471;
-	b=3z4DYYtcVG+TxF7lK0ioTi7e5p749g71TegKjhpPW7VjTuQpLJiyrzmAu+NiK/0SJsUx
-	 Hk5WvdWVgo36n832uU4TAcQ4ATXj6yMq4GrSCCKn1stbQlA+zqVybK2+8NRLTTSKbpy5O
-	 iy+oYqjCOpRTVtMKcKKE3vAQGvGAgzPGB3lN30cw99qov5WkpptAjx0V4yZdeJyNH5HcF
-	 YLjh378suKwvQ1v8BKUrwHuJqMdp6ncfaUGv3/aH5Em9aZ94bp6Thfo+BeocTWAKF/QMV
-	 F+YF4/ilewUb4L7Qwj3enDsiDIDw/Zu0OQIfwZIWpGka2QNma+sZeEpZMCM23kHgkpQ==
+	t=1797602475;
+	b=DOQ1Fz0L1Rd+96TLxqiw3BMxmvCXCau7i9qLxBP+ywfYigJ2h4OCgBhMQqbQgsODt8dR
+	 2zBWioawZ6+s3qhNuDBnXbDAbKPW3VUxdkVv0jSHZtRaeN54RbCXnfmzoyQpuAXBpvTLr
+	 xNsWI0gC9D8Yox8shWCoaOSZBXmwhP7iA1bKQbeiqjMdtIjgh5qme/CL0kt5xoG993OK7
+	 4otxlAJtr54FXf5KvTldARg2Am2voAaHeB1dfv/runlvzH/8wuOjhoT7K+CCUqy1G0Di6
+	 5JO5ECYsaV4XWLJyL20/55zJvDLpXruokg58NIQ+/h2/JzRcV8CezatbGv+knbejQ6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3ymGa/DyCEKoDVqCy/6hWoD1fGjq9Jh+fGbsO44YnYM=;
-	b=LgqXXcdjqAWXw/TYLAqq45hlD05apNlh/05b87k3cAzYeBDHDUYLdRhNBJqNLeC4EY+e
-	 k7urRf+NfCgEDKxsKA+uvB5QPeh99bdaKRTlg071IBo2ZYlGB82Bod39/5ZJh8jKr9CR+
-	 Ru/8qYvSCQE5yE7WzO/fqF4sF2gXjfSZeMmrJjjBoUGWEKjJfCdW9cWklxiQzstGY7vNk
-	 hTd371r68qW1w2E90g84QNvLFMOjLPwEm3zqWqaFKVvefl+bDuBB7H/IlkdRJaXk+cWiW
-	 Sj0RBYRjlXf1NrfizpkAI8ghWN/d/T7Po3zScLi6q9A8pa+ob/9+g0qzkgPgQ7Sql4g==
+	bh=B+Y05hJwgHZ3OpC5vMxNPW0YwpA4I1RHa4+bbwVjA8Y=;
+	b=NsXIskTPJFt9Rq7XZPoeL2HfwViqIXlb3JgVgHOybztqap/eOOkIdwULrtBTD4j3g9mM
+	 Sspl4n6cl1vLOqQPx1NhkuynaNEvMUB1AHvZyYYMUhVUThimC9kwjrxbr2dllVpds/Qex
+	 lXKYg7TlxeqleuMNm4dnLvRp7+2EMe3flQrmEYhFtrHvQ3fX1cwufGx/knWuf/dK4iggb
+	 /VUYJVuHx3Bio7xWgyKoX7mZle50RH4jaJ1rSnpRMzCwm7QXd2AgDuDIvzwUuaJlJ99YD
+	 ggl7JUTgmXk5ZJq+KoFDlxM49IXXv5SxQ8hRtnVTkW5eLtmS8WpEJgglutnTM3B2dGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hbseRt/K";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUMQAVgd;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10931606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10931606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF15606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF15606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbseRt/K
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a18d15c4cso3040160eec.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 06:01:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hUMQAVgd
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso2771426eec.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 06:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602470; x=1798207270; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797602473; x=1798207273; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3ymGa/DyCEKoDVqCy/6hWoD1fGjq9Jh+fGbsO44YnYM=;
-        b=hbseRt/KsBYtnPhJenKk5KnvsMdGQMfuz7NFPp5H3LRhXcs0bs9WlsXISUeJTG7NCv
-         9ugKmhZr1bJMb8jfwrCFhKC11wZJb7R2STNI8sOyn7NGXI49Y+OwdzojNTYXuVI6GHQ5
-         BothGY1pBagqoDuyN/M7eH3KHf1JxAEHjqzMOULkQCY5Pkpkkv+5gAi9BdmNcETmWlbb
-         XxFkDB+t2F1JdwgJZkXE1jSBzxk2yqpGcKh4jmw/Lgoqdi5xknCJAHxWYTelZMNm5uTY
-         mRH4aeWOczek0at7kbrdDjebjC4sEsWnRmql9TqMdg8tK0nD0LRRpk9EExDhf0L6TGBL
-         atuA==
+        bh=B+Y05hJwgHZ3OpC5vMxNPW0YwpA4I1RHa4+bbwVjA8Y=;
+        b=hUMQAVgdjx8TCnjf0hzkW+/oNZXFhN6JWzp9vb4ZvzfZDEcNGEUhrnHTIbUXXGX/h3
+         ge0MiPGs3xEztUVUQINwoiekAPHhiyMiQ1KkwGK+tCLildNPHBjpcwDYDITHagbYJAMi
+         RsRR32dCOSsYLh3ld8retM3eJm8/eIthZNlWBHgjfHvlwmpAtWSyPtq4RQ/WVMHZjUCO
+         tAg6hXcseBSjOq/j5g8rSI+NFpqIGkgDkyQnXTKZ7j4vPptvh4/WkgnEAS0pL2K0dDjx
+         BxsX5fLR7HAhY41vUQQHVVwWYvIZTXtvvtIWcwsLYdx0bAqm4EtOK4yZaRQiLDIIvAI0
+         LI0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602470; x=1798207270;
+        d=1e100.net; s=20260707; t=1797602473; x=1798207273;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3ymGa/DyCEKoDVqCy/6hWoD1fGjq9Jh+fGbsO44YnYM=;
-        b=KLZqqqsLVkUahYGdT6Qc5QR1pfYZDwfpErsyKGVDeutxigtegiaNMGx+JMkIsFDIIj
-         WHaxXiRS8qqnl5WVNkvM+W+gfB3rRV2SUvwwXVPI+sPuSH6jT/alGx7tC9uWHE0bTO/s
-         9ZNgV7PDx5mmV5YBHOyJWzN7rI9JgZvatghJ76kKX+eWAFycsL1uSCY5qIamW/0uraz7
-         IYsp0d9YscQxz0O2unqcllrBYBzX0BJ7rUM8pb+BSWwbLuM+jNPOnpA/inmwp49hc7HE
-         jrkUiAekIL1L9n8UQeuSw2tJwDxnyI37JPK9IwBX7X9BW9O1PkjIcECzTlxuyJp+SbX/
-         GtBg==
-X-Forwarded-Encrypted: i=1; AL+hErHL2VuAH75L77IfLS7V7EWjWRDVPEuL6TEYd0jxazzs2Jw3MLpTbBLL56iyMCmW6c6k1khgUPevuouI@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLCaPijrHXi82RUQPDPkigtQB/6wVleGod3DaFEx8ynDZf1qth
-	BKzDWy/LQd43dgRUaTUMABM6+lgzJTenHnbC7lFLpk8k7Wa/n1JlzVuG
-X-Gm-Gg: AZFdTZdRG0wbw+7Jinbaw3/ajn7BUhzAbOW4ncdLWpao2RvB3LjQDO9pSrhKaES9APd
-	HKQfpI3xPnFLMTPPjEWoN1BTBKK5W8ikkrgWgjuiNtgkwH/SmdpYAs2zKvnJAz+PvoZYVyt9DUJ
-	13DfKIphJP5ivjSJcqwlm4lndlxs/1m78g49j2p85IhTga/hrEZYa/gnnJUDKuo7qhBWq0qHARY
-	WQh2LEwKmPJBjDBgZQAV7hJTb9tw3cvvOyjewBD9QiDv+wQ2nS8eQPOD2Qutj2UgVXEQtDSFElC
-	P9yjfPt46a4bLatsHSGYVXXAWi1YmvGLatFsW3nG0VIEu20NLkJ9QI/XZlq7x2A/4cuHYQOWvfR
-	B/JTfcrLeHpySURymEZSTk3mSSEMDjK4mFGkTB8ppybXDduFH40apoxqfQd88chYKn0hs9QmcV7
-	K7zDyuOhbXCjv3lZKkZPV4V51oLoT0mPK+wue/HSIhwS0d4h4TkuYvhesjVttPNme4V80/Zg6q+
-	dCcy3/hDf5ZzQy6jgcPBxj1C2JzAh/S+bXt+Ok32p/IxXLIrVFQa29CGcVFXz3MS7CdUaTaxXxA
-	5wKHVUa31pfwwdtPN/Ny/73TSRGeX0h2Nwy/QveLgdjF0FesSQMLnZz4Rc8xyGcWW6ux5nJvGnr
-	fqpmNF9U7r1yW629UlJNFw9Xgi9YlbZ4trNJfFkJHIoBN
-X-Received: by 2002:a05:693c:2d97:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38a84c6396cmr2757040eec.2.1797602470182;
-        Fri, 18 Dec 2026 06:01:10 -0800 (PST)
+        bh=B+Y05hJwgHZ3OpC5vMxNPW0YwpA4I1RHa4+bbwVjA8Y=;
+        b=NSiRFk2xuzdbqIg1y34Xd5n0fB0LsAIikSeupqs8lzgqf1qItQRVR4Rd3QqKrwyjAQ
+         sBiBwrztU2qLjQa/YoHGYcc8hlHzoTXCjMoPR6va0BUHTXtVPAaM55NcMxentSlfMkGW
+         FckAyWn1wtGHnxu5kg+EOXg8hzyWtawXEEGgXA3DNSyTohKFNAAvE3BcT0Bh1D336K+U
+         4NzINC/oMDS3NN56IH2iz4AL68DSkMedYER6XZTRHFPFGTA3w/N8bTg3TFs+19pDrhNk
+         ADgZJwQmeABSHxnNp0zHvrxoRe0JDfgNFXMdbyhkJj7YIna+KIUcvy7JjNe4alnus65H
+         n1FQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKNtiad/LMx6QU65jRTaF2P9JdF3eAoaJwDkcTvlO5TbbelYetcZkPRF013wbeIw/HO1Ge+eHDvPpg@vger.kernel.org
+X-Gm-Message-State: AB4q+uEniSoe2/N8spqke+knx8Leux+SJJ2mEJ6LtpF/xxVPBxYg8evL
+	Qaa1/Jxbaa8bHytAkrBZaNifa/hlmechOCmENkNYto9lY9HQFJlXW9M9
+X-Gm-Gg: AZFdTZf6yjMKahfaLHlytMCoh+n8IdkveMlSjfdBhqanXdp0bgxQwQ5BbNV0DZU0K6h
+	CReTmT8cUgyRJsDuj5xSQ1gs52SKdT6CroxbqyRuP2xO9avcOjw7Z/vVSjCca7VKMfPzPs4zb2j
+	6Sl46IHf0EGj/4A679VHNmEDVZ9Xmu5xy3grpQ1q2BRNQh4Z+RZgEstutXcyOFHBORvbw7J/y6K
+	FLNRiOifxyJPQHpyZeJ1yHuJK5PwD7CF65pAd+rfMTvbROODzKCINJuZL3zJfrupgyjM6UgxEsh
+	f8Osc2EUk0L7sHDuDgoHNpO61JHAAQWzvKxdWRmybKIFj0LLbldti5frTEz3VvnBMXpUsEr4lav
+	ziVxRzdxaGY7zv3IqPrDbF8anYzimKGkoAMpOG8zIz1jnBhvgsSG21Vw0o26/qqrysAnWURmJsp
+	ynOnIKbJzZ6GQd3YvhAvgezOw1Q4PwA8HtOLKSoBzpOgk4f6TKPOg05zUk5cSvb4hK7YPA/wSUV
+	X7X65mN7DC4/XG4fPUHWr5c3b+/tsdxeRexY4Xzj1yvAvHfZHy2EHP9nwlQHXCG1J5wRVHZH2s3
+	jgyLMYRHwrkAGGULbUVAnop6+islp4IeDOwiZbmTSczXB1ecvgdVCb22dK9YOZAvm8eEiFfGteJ
+	3E0Vf/C0zDQ1WRLIhQKpTan/uuE8M1LQD1l3rLkTWd10gPE9bOqlFp2MmWs06QED3V/c=
+X-Received: by 2002:a05:693c:2d97:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38a7221518emr7104452eec.1.1797602473215;
+        Fri, 18 Dec 2026 06:01:13 -0800 (PST)
 Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a801:4013:6475:f87e:217f:a218])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm32284403eec.1.2026.12.18.06.01.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm32284403eec.1.2026.12.18.06.01.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:01:08 -0800 (PST)
+        Fri, 18 Dec 2026 06:01:12 -0800 (PST)
 From: Fabio Estevam <festevam@gmail.com>
 To: Frank.Li@nxp.com
 Cc: robh@kernel.org,
@@ -90,9 +90,9 @@ Cc: robh@kernel.org,
 	alexander.stein@ew.tq-group.com,
 	maudspierings@gocontroll.com,
 	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH 2/4] arm64: dts: imx8mp-tqma8mpql-mba8mp-ras314-imx219: Complete port definitions
-Date: Fri, 18 Dec 2026 11:00:52 -0300
-Message-ID: <20261218140054.34765-2-festevam@gmail.com>
+Subject: [PATCH 3/4] arm64: dts: imx8q-mek: Complete CSI port definitions in OV5640 overlays
+Date: Fri, 18 Dec 2026 11:00:53 -0300
+Message-ID: <20261218140054.34765-3-festevam@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218140054.34765-1-festevam@gmail.com>
 References: <20261218140054.34765-1-festevam@gmail.com>
@@ -107,61 +107,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DTC checks the overlay without the base tree and reports missing port
-reg properties and unused address and size cells with W=1:
+The OV5640 overlays extend CSI port@0 and rely on the base tree for
+its reg property and the parent cell counts. DTC checks the overlays
+before applying them and reports unit_address_vs_reg with W=1:
 
-Warning (unit_address_vs_reg): /fragment@3/overlay/ports/port@1: node
-has a unit name, but no reg or ranges property
-Warning (unit_address_vs_reg): /fragment@3/overlay/ports/port@2: node
+Warning (unit_address_vs_reg): /fragment@3/overlay/ports/port@0: node
 has a unit name, but no reg or ranges property
 
-Describe the ISP and CSI-2 port addresses in the overlay. Drop the ISI
-port block, whose delete-node directive cannot remove the endpoint from
-the base DTB. Keep the ISI disabled.
+Supply the same port number and cell counts in the overlays so DTC
+can validate them independently.
 
 Signed-off-by: Fabio Estevam <festevam@gmail.com>
 ---
- .../imx8mp-tqma8mpql-mba8mp-ras314-imx219.dtso      | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi0.dtso | 5 +++++
+ arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi1.dtso | 5 +++++
+ arch/arm64/boot/dts/freescale/imx8qxp-mek-ov5640-csi.dtso | 5 +++++
+ 3 files changed, 15 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mp-ras314-imx219.dtso b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mp-ras314-imx219.dtso
-index 7b44ae0f19b2..728fb4c73123 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mp-ras314-imx219.dtso
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mp-ras314-imx219.dtso
-@@ -65,19 +65,18 @@ sony_imx219: endpoint {
- 
- &isi_0 {
- 	status = "disabled";
--
--	ports {
--		port@0 {
--			/delete-node/ endpoint;
--		};
--	};
- };
- 
- &isp_0 {
+diff --git a/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi0.dtso b/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi0.dtso
+index ceb63c28b21a..98df31d519d0 100644
+--- a/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi0.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi0.dtso
+@@ -52,7 +52,12 @@ &mipi_csi_0 {
  	status = "okay";
  
  	ports {
 +		#address-cells = <1>;
 +		#size-cells = <0>;
 +
- 		port@1 {
-+			reg = <1>;
-+
- 			isp0_in: endpoint {
- 				bus-type = <MEDIA_BUS_TYPE_PARALLEL>;
- 				remote-endpoint = <&mipi_csi_0_out>;
-@@ -94,6 +93,8 @@ ports {
- 		#size-cells = <0>;
- 
  		port@0 {
 +			reg = <0>;
 +
- 			imx8mp_mipi_csi_in: endpoint {
- 				remote-endpoint = <&sony_imx219>;
- 				clock-lanes = <0>;
+ 			mipi_csi0_in: endpoint {
+ 				data-lanes = <1 2>;
+ 				remote-endpoint = <&ov5640_mipi_0_ep>;
+diff --git a/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi1.dtso b/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi1.dtso
+index 9e6d33c0315e..6daca30c5ac4 100644
+--- a/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi1.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8qm-mek-ov5640-csi1.dtso
+@@ -52,7 +52,12 @@ &mipi_csi_1 {
+ 	status = "okay";
+ 
+ 	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
+ 		port@0 {
++			reg = <0>;
++
+ 			mipi_csi1_in: endpoint {
+ 				data-lanes = <1 2>;
+ 				remote-endpoint = <&ov5640_mipi_1_ep>;
+diff --git a/arch/arm64/boot/dts/freescale/imx8qxp-mek-ov5640-csi.dtso b/arch/arm64/boot/dts/freescale/imx8qxp-mek-ov5640-csi.dtso
+index dd65ed8bb37c..f7ec65a32b66 100644
+--- a/arch/arm64/boot/dts/freescale/imx8qxp-mek-ov5640-csi.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8qxp-mek-ov5640-csi.dtso
+@@ -51,7 +51,12 @@ &mipi_csi_0 {
+ 	status = "okay";
+ 
+ 	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
+ 		port@0 {
++			reg = <0>;
++
+ 			mipi_csi0_in: endpoint {
+ 				data-lanes = <1 2>;
+ 				remote-endpoint = <&ov5640_mipi_ep>;
 -- 
 2.43.0
 
