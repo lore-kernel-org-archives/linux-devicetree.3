@@ -1,72 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592185;
-	b=xzBWa5GLifVW1hFUd6RARrd52EXMBrD2XXIu3pCWH0XEV6+rYzSjg8jh4qgs9LTGxfF2
-	 +slLz8oEhL7geo+BYPc0WL3mRTx7XYEKwsxnRDi8bl8bgGdnOHH+6m5iJ+VGxM9MaLtV5
-	 kkzegNsz66uYQfiXK3mXe5CwMBANQ/vQ16Wnfl3GvzCOwT3TbQjH6rMPYqPvFt51yjWkh
-	 oRHsJe0kjaFgD8Rjp29H7yNHIOMvczghM+WhIhOVY/+sX33z8tXC2jl8Bp3VNBefKMgVS
-	 NZADrzu8LjwE4JjfhE2lj4LaMfffbouOIZpQEy+nyL+TYTEB/Vh8ugyxd6cJNYYfZ4A==
+	t=1797592714;
+	b=Qb6yh4dtx4sTpT8r+e+nhRV89er49JqGLr6Gsak/SCLZ/+NcN3oWUlzQWMQj0jNrj41b
+	 ywE1UzbslO77EKw+PAskwq4vVT2i/I7nHudG3y/mGekNkW6W2O4uSd/TJAxT2L4kPGs+4
+	 FwlMki/BxV01k6jwieHCFHOoSv8ZYCPgfBRiefWQY4qKG1O5j+io4OiNNYjTkIk9IeNqW
+	 8ECyLDqqPqAOMwOui+zMRT6i04UOo7GK6HMvEYBWTLdLdVMKBhZnPAIXmSqONNku21dtH
+	 t8zcDTLVRd4zgMYZlzmzGTVOqRt3he8NrEEdrqTKZI42d4NFn0BE2HGvht6lZyylylw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592185;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=fIBLTxmylwp0fGIwc2pOmiePiBUBvmFin0c4roBm7zo=;
-	b=cvcyXuH+N6wflaLM61XdHl2IATE77V5rLfDXv3X5YPw54V0nTtu3oMYNn67TX9xDUdlS
-	 1qNap8XUWjz2mVl3YvyTmSei/SYmaujdVZcmk+Ej5UQbJOt47VSECvhlW0DBt79khX8Mb
-	 HbK3xTIhi/svZGCpMh7GlC6sIWMRp0cL5Vs0vVQDim52K4DlDMH1737xnemj74L/Z26zC
-	 e6GccvlYph3u0WR90DT3yuuRMNFSp1Wxn/zu1bskyOL6EzD/aqHIsrE89H1h+tl5yuniA
-	 rXKsVeNuy/CCiDaq76WwOhvyKYbFiSsZlBb8lwZTlhICF6iDCKO3kRQpt053iartTUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592714;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=gcCXEnQNTuDbFoNf0r+UmgprpCz/0dxngy65yAUqSM0=;
+	b=aLWsC5rV3ZcWWo4bBJCPmGGWcV2JgUnGBLFnDeTY4/3AMAEm82EdCWDtlNQz3xQy3xqz
+	 Z5xqV+ftYrcvz+r+mbwrGhOxqwtCZTgG2DHZWSqaKpUGtYbA2v983K1ekLDKwWbQjh+8/
+	 Ek7oUjSWrUgJjEM77g+AtBg7Gm4+JmhM8yWNc/lLwN+WHgdbFIpR8zelgtn/bVq5LMdxd
+	 qZZYtyPBZ+xoUxzmPsf2VXEXdPLeM15BsunU02NLo+4o9WY2gNPOScce+8QPAP9ABC/vE
+	 tRifskH8DdiKSrsXun0Uf86dp3a9TjZ5loPJc60Rh7xr+4BtlgaIE+tpJBC5+Tv13hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkcAM5Br;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=H0IUKzFy;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC33606A32D;
-	Fri, 18 Dec 2026 11:09:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2F9606A32D;
+	Fri, 18 Dec 2026 11:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B2F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkcAM5Br
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74371F000DE;
-	Fri, 18 Dec 2026 11:09:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797592184;
-	bh=fIBLTxmylwp0fGIwc2pOmiePiBUBvmFin0c4roBm7zo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nkcAM5BrSOTaU4GOQaMbFRQJqg2qsx9TXyjcBD5t9/wyVAH06CwxD41QlxQpZE4Fj
-	 ii9ggv8wT2Q1QidBfyJC6gbyQGNdLgqiArdV2V7U/LKG22aHufC/QVnE6eVwaayZlw
-	 AvE7K/NpkEJUt0C1mL2Vleq5iT9oElxrwt8EZCCA5xASoUz7pVFKEBExAZ8Qk0VSWd
-	 GA2ZawZtI7083kvSQXTu6juIOVJmyWw2jzyaaXUPsIhop86Cb/IGz5L/mWgTIjoiG5
-	 zNTIf6tNHNcPKFvULuKvKkxGaeV3jX/3lErt7TnfFcFHREw8QcUczpfL/ptdJ+5KbL
-	 UJ4yk7EPAK25w==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 1A92938FFE44; Fri, 18 Dec 2026 11:09:37 +0000 (GMT)
-Date: Fri, 18 Dec 2026 11:09:37 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-	Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-	Kiran Gunda <quic_kgunda@quicinc.com>,
-	Subbaraman Narayanamurthy <quic_subbaram@quicinc.com>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH v3 2/7] regulator: qcom-lcdb: limit short-circuit
- restarts to ten per second
-Message-ID: <2a55da83-360d-4bc3-9ab1-69c17b5d7b98@sirena.org.uk>
-References: <20261217-sm8150-display-card-v3-0-19c16f1f2afe@oss.qualcomm.com>
- <20261217-sm8150-display-card-v3-2-19c16f1f2afe@oss.qualcomm.com>
- <e20b1fcc-5ad3-488e-a1d0-0db0a8034130@sirena.org.uk>
- <4hfjpprl4k632op5y3lr2qoykkqdyialfcg5qq4dqh26xdz4is@u5wllvvcqw2v>
- <aySi-B5VE4TuSU1M@umbar.lan>
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=H0IUKzFy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=gcCXEnQNTuDbFoNf0r+UmgprpCz/0dxngy65yAUqSM0=; b=H0IUKzFygGkWkzVJdLO7ASTwfj
+	YDJIaODh25tkDm5J+P6rf3oQpKKQkg7f3X4RXhuvhJ7DU2hBs6+wLNBGSGi4U6N5fuLYi7YrbbvI2
+	ohMUJ5xyq7H5gZp4b5Fs5qy/ZQFT0kZjYMrukWXl0C80xHwj0i8MaH1fo9UuPNwx61tWOiIl50txO
+	MWi5ywPzFt4G7tUQlbLrM1R0Q7Mlwj5tlMLgHMyrmV/gWk+5GohRID9ywUIX39NYB+xOly0ruc7Z5
+	vrzQqJs8Pk0nz9P3ZqX0Cc4/8GvsD1+gutFooOQJ3gePEkN3jVoDoF0mnxY7sAxZ93dhlBPAPlpq3
+	SOmsEtng==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Subject:
+ Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page tables below
+ 4 GiB
+Date: Fri, 18 Dec 2026 12:18:16 +0100
+Message-ID: <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
+In-Reply-To: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
+References:
+ <20261216095343.2504526-1-midgy971@gmail.com>
+ <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+ <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,41 +71,171 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cECjTTnIss1VBmeg"
-Content-Disposition: inline
-In-Reply-To: <aySi-B5VE4TuSU1M@umbar.lan>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+Am Freitag, 18. Dezember 2026, 11:22:47 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Chaoyi Chen:
+> Hi Jonas, Midgy,
+>=20
+> On 12/18/2026 6:00 PM, Jonas Karlman wrote:
+> > Hi again,
+> >=20
+> > On 12/18/2026 10:26 AM, Jonas Karlman wrote:
+> >> Hi Midgy,
+> >>
+> >> On 12/17/2026 1:17 AM, Midgy BALON wrote:
+> >>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+> >>> bus, so the page tables themselves must live below 4 GiB; with the
+> >>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+> >>> with more than 4 GiB of RAM and the first translation faults (BUS_ERR=
+OR).
+> >>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the tab=
+le
+> >>> allocation and the DMA mask need constraining.
+> >>
+> >> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+> >> revisions. One that does not have this limitation (i.e. VOP) and a
+> >> different revision that have this limitation (i.e. NPU).
+> >>
+> >> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+> >> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
+> >=20
+> > I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
+> > does not seem to have the issue you describe here.
+> >=20
+> >   IOMMU			DMA addr	DTE reg
+> >   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
+> >   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
+> >=20
+> > Fluster video decoding test suites all come back as expected, e.g.
+> > JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
+> > limitation.
+> >=20
+> > A new compatible for the IOMMUs that have the 32-bit DTE limit should
+> > likely be added, and current rockchip,rk3568-iommu should stay as-is.
+> >=20
+>=20
+> It appears that only the IOMMUs for the NPU and ISP are unique (i.e. vers=
+ion 1.0).
+> The IOMMUs for the VOP/VPU and other components are the same[2].
+>=20
+> So, yes, it is necessary to add a new compatible.
+
+But then I guess it isn't necessary to limit all iommus of the rk3568
+to that? I.e. this patch right now assigns this constraint to all rk3568
+iommus.
+
+I guess the "most interesting" part will be the naming here, as we'll
+need two iommu types.
+
+@Chaoyi is the "v1", v2" part of the Rockchip-naming of the iommu block?
+If so, I guess all the already used iommus on rk3568 are of the 40bit v2
+type, so the way forward would be to introduce a new
+"rockchip,rk3568-iommu-v1" compatible for the "old" ones.
+
+A reasoning then being:
+"Most IOMMUs on the RK3568 use the newer v2-type of the IOMMU block,
+ while a few still use the older v1 type with 32bit address mask"
 
 
---cECjTTnIss1VBmeg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Heiko
 
-On Fri, Dec 18, 2026 at 05:05:28AM +0200, Dmitry Baryshkov wrote:
-> On Fri, Dec 18, 2026 at 05:03:53AM +0200, Dmitry Baryshkov wrote:
 
-> > Sorry for the confusion. The LCDB is used by this panel and it was a
-> > part of the series. You merged the version from v2, but later I checked
-> > the Sashiko comment and implemented the fix. I have been testing it with
-> > this panel, so for me it was easier to post it as a part of the series.
-> > If you prefer, I can send it separately.
+>=20
+> [2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@roc=
+k-chips.com/
+>=20
+>=20
+> > Regards,
+> > Jonas
+> >=20
+> >>
+> >> The rockchip,rk3568-iommu compatible is for the revision that support
+> >> 40-bit DTE/PT. What you likely want is to add a new compatible to
+> >> describe the iommu revision that has the limitation you describe here.
+> >>
+> >> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9e=
+fa8e9ab2@rock-chips.com/
+> >>
+> >> Regards,
+> >> Jonas
+> >>
+> >>>
+> >>> Select the ops through the match table instead of overriding them in
+> >>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as=
+ a
+> >>> fallback compatible, so an of_device_is_compatible() check in probe
+> >>> would downgrade those SoCs to the RK3568 ops as well.  List
+> >>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+> >>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 =
+and
+> >>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+> >>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+> >>> node's own compatible also covers RK3566 boards, which share the
+> >>> rk356x device tree nodes.
+> >>>
+> >>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all avail=
+able memory for IOMMU v2")
+> >>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> >>> ---
+> >>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+> >>>  1 file changed, 27 insertions(+), 1 deletion(-)
+> >>>
+> >>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-=
+iommu.c
+> >>> index 1fa3110b1..53f74fbec 100644
+> >>> --- a/drivers/iommu/rockchip-iommu.c
+> >>> +++ b/drivers/iommu/rockchip-iommu.c
+> >>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 =
+=3D {
+> >>>  	.gfp_flags =3D 0,
+> >>>  };
+> >>> =20
+> >>> +/*
+> >>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+> >>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the=
+ DMA
+> >>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves=
+ can
+> >>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+> >>> + */
+> >>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 =3D {
+> >>> +	.pt_address =3D &rk_dte_pt_address_v2,
+> >>> +	.mk_dtentries =3D &rk_mk_dte_v2,
+> >>> +	.mk_ptentries =3D &rk_mk_pte_v2,
+> >>> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
+> >>> +	.gfp_flags =3D GFP_DMA32,
+> >>> +};
+> >>> +
+> >>>  static const struct of_device_id rk_iommu_dt_ids[] =3D {
+> >>>  	{	.compatible =3D "rockchip,iommu",
+> >>>  		.data =3D &iommu_data_ops_v1,
+> >>>  	},
+> >>> -	{	.compatible =3D "rockchip,rk3568-iommu",
+> >>> +	/*
+> >>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallba=
+ck
+> >>> +	 * compatible.  of_match_device() picks the highest-specificity
+> >>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> >>> +	 * them on the plain v2 ops.
+> >>> +	 */
+> >>> +	{	.compatible =3D "rockchip,rk3576-iommu",
+> >>>  		.data =3D &iommu_data_ops_v2,
+> >>>  	},
+> >>> +	{	.compatible =3D "rockchip,rk3588-iommu",
+> >>> +		.data =3D &iommu_data_ops_v2,
+> >>> +	},
+> >>> +	{	.compatible =3D "rockchip,rk3568-iommu",
+> >>> +		.data =3D &iommu_data_ops_v2_rk3568,
+> >>> +	},
+> >>>  	{ /* sentinel */ }
+> >>>  };
+> >>> =20
+> >=20
+>=20
+>=20
 
-> And FWIW note that Sashiko has flagged an issue in the fixup, so I'd
-> need to send another iteration.
 
-If you're going to post a new version anyway please post it
-independently.
 
---cECjTTnIss1VBmeg
-Content-Type: application/pgp-signature; name="signature.asc"
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayUUcAAKCRAv73Ows9A4
-icQpAP0YzQQvTZdUItC07oWsHNDzH5lqTCURXmFtGZWVOsCdZAEA7gxqYOkUeX6Y
-Mthi0urD+6zFAge3IigHm5Rb+75T3Qw=
-=cgui
------END PGP SIGNATURE-----
-
---cECjTTnIss1VBmeg--
