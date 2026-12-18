@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597159;
-	b=gg2zW3PjugQAU3Vhj637fgo318Td5YqzFzZvMr+WDfwjhCpqPxKexMgFNhIT2QH5Itr+
-	 p2MkShFqs65C/fjwqQwtNvdplOAIHXgdqJoIfXVJ/YKLWtljmZkRC+z2W45lCDfbprXJ0
-	 7kEEPLzZHEpSl/33B9bIimnd6kjSAGKpYeo8R9jm1lpk2FQBfTwdLp1fuvf626jCX4Y/b
-	 BloS4Rv3ZK1ERB9Lsyp7vl22e3SFD0b/EwT9W8oKG2OUXHelGFZIk3DsL6rtzNtQlRF+m
-	 Sw+14OoAya+q4u/tJtQ2qw0/z993WRb9PhC8xxzWW6QmL5irjKVgwlQCv6sB9vl87KA==
+	t=1797597260;
+	b=YjebNIIP6Q3hNR/M+GGRGHFf80somFN7iDjt2nihOBXjBvqxxloL1z//Xf34zCkAEbwa
+	 mBOOZmRT7d4zogrD1dlQE8GZJPSxG0Xv0pQFL9H+V8V7fKMgk5Iugg59imPhGIXr2xCDW
+	 0YDM4XlTiv3KaHe3KNTfWp4noGXRCP7ysHJGyHsC/254wTNs1jl9/+xELUdQMmqYgTWgV
+	 Ln9F+9SXXMCJh+sbZfpU3cjS7I2fTz/O5p1vU6NyGYwJsV6PHxm9yMsdT/0HU2uDe7wla
+	 8v9IbG7DHfIFF7hsZPOxE9YxXdmCIazNL4UxSGGuvbkzieCbRxC35hsHQmO92HL+Drg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597159;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=BQ6Lex9nr9z8RrYfCBb4dgo9MhnzFthBb/7r4vnH8fk=;
-	b=q38gZJbgxlor6vXJN4DqDCY1FS9NuLFm5IHhSybFz0tbBMzs96PDXqaye2bj4y4CoUC+
-	 UPHhw/CQH+KqLsw+AQbEyeQKhwVHABlT+6nQjJsgPJDG8EWXnLddLQlZCwgEYJ0JeCD3k
-	 afwcHrOUlEGUGlQkZAMzZEgPZmGC2I1gvkunzfl3arwO2nsrH2B9qM4twz9OxoflmAENl
-	 4c1gk0RiiKEZOdOGtdS8DMBpaQOQJsB6q88xiOO6vgV4JWnWyBffQnuyYYf/AmV1IMIJc
-	 5H9qZ5V7WcQwVIG0DFZueEyiQfOC2dJTVga88K5lnZ5TANQDbMKUMLAqHO7RRtQFwUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597260;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=N6OaQBNsrwT6rSjf3180qgRtULAuHhfeNS3GVJFtDwA=;
+	b=TcgQLaAqJ+2Bo2UlRIrgR9yZQgEqkfVt523DqHyzj9YWsGCyFQCqVPyXAemOjxh0XTSG
+	 15iA/iw6SeZhloCJd6b47SANbX+JgYDSe/s+SaLSQmwqofnZc0hNglnRTl/wy2aKO61Wn
+	 vGQuSGYIh04brkKPZnvwuyLryG0h3wfWdAZsONm5YaLR4eh5LC+1JxMc9NmrmHtdCr4Kr
+	 b8rWmjfrXp3+yh928VeqtaPPbA7Hfp3qgwew95tPNtxSHVySe/AqyEVX/Rz1wAPHeoC8I
+	 5gKncQxrWzzwfw8UveafLQxQz7oLJavbnpiSmWxes9AvKvNJXhEjE4CTd05IIOw3khA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SZqMYl9S;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIQuRoz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C984606AAF4;
-	Fri, 18 Dec 2026 12:32:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C984606AAF4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C461606A333;
+	Fri, 18 Dec 2026 12:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SZqMYl9S
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id B4E0F4E41A06;
-	Fri, 18 Dec 2026 12:32:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6E4A16054E;
-	Fri, 18 Dec 2026 12:32:34 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33725103C1255;
-	Fri, 18 Dec 2026 13:32:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797597153; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=BQ6Lex9nr9z8RrYfCBb4dgo9MhnzFthBb/7r4vnH8fk=;
-	b=SZqMYl9SLTSXvvVvNuJ64lt2vxK2cyPzMquq9AOmyLWjMpGOpeHsF/UbewfwIhLWpHQPLI
-	wWSuWe/whS2IzuuK+Ln2KaGt6wvHar1od7GwpdH2kBYi6nkhuvI0EJMiIa/jKSWZsXTl1t
-	u6HtYXNWCD3j1BrHKgi1g1wcfpuNAc+OP8EUbpvq11sauwPRUiAHdtyapAm/SGRAapHhay
-	8xZ5explgtlvRtW8WrFYH3lfc/Ir8AoXnXXcX+suri9CNaJu23GMRhQ7m3UY6YPlJuiF7N
-	tyng7b6h/zhXn2gD2yTXUbyIhmuYzg8sJitPDLIDBBBQci2kzXUE9o/027SCrA==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-To: andrew@lunn.ch,
-	sebastian.hesselbarth@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org
-Cc: Gregory CLEMENT <gregory.clement@bootlin.com>,
-	conor+dt@kernel.org,
-	lee@kernel.org,
-	simon.guinot@sequanux.org,
-	pavel@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ARM: dts: kirkwood: fix netxbig regulators bus and net5big LEDs
-Date: Fri, 18 Dec 2026 13:32:29 +0100
-Message-ID: <20261218123229.2122981-1-gregory.clement@bootlin.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIQuRoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01961F000D9;
+	Fri, 18 Dec 2026 12:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797597259;
+	bh=N6OaQBNsrwT6rSjf3180qgRtULAuHhfeNS3GVJFtDwA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DWIQuRozn2blycLlomMIAGYJkd53tALuY655P2TqZ5fy8e+f1sdowaQFAQvJp3TyL
+	 ritQnL/TgAshugQWlvmmaJ3qmZ/n8XLaiYeMuoAUYPS9X5PqA4uBi1T2hVZo42NGFG
+	 z3s7e4VXqpuIcxx0wmOpTu9r2WMn/Sq3NZia+jEZROpEL6ueDRr3AR1cbCYDCil9Ux
+	 0+88lNzmSp4eck5pkbYAR70P0CJ6NrYRIp0yzZub2Jc0BClbR682Vc/P3eh5RCW67D
+	 e/VsvrKD/u+W8nMzz3nTO8NN6nkrKT7IkhtTIhzkwWFIxTvHflrYpMqg1CMtV/Uvgu
+	 iW8k1GbjQmgdg==
+Message-ID: <sashiko-outbox-277637@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 15/23] dt-bindings: usb: qcom,snps-dwc3: Add Camano
+ compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
+ Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
+ Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
+ Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
+ Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
+ Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
+ Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
+ Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
+ Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
+ Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-15-33971f121835@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-15-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,327 +77,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Fri, 18 Dec 2026 12:34:17 +0000
 
-The netxbig fixed regulators are in an invalid simple-bus with no ranges
-and a name that does not match the bus pattern. The regulator-fixed
-binding also rejects their reg property. The net5big board also puts the
-G762 clock and a second LED container in this bus. As a result, the
-lacie,netxbig-leds driver ignores the SATA LEDs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: usb: over-permissive interrupt constraint for
+  qcom,camano-dwc3
+--
 
-Fixed regulators have no address or size and belong under the root node.
-The fix moves them and the G762 clock there, and merges the SATA LEDs
-into the netxbig LED node.
+commit a484e47907849ca570843c457a5224d1a04d9c23
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-Fixes: 767361fac0f7 ("ARM: Kirkwood: add LED DT entries for netxbig boards")
-Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
----
-Changes in v2:
-- Remove the fake simple-bus wrapper and the reg properties. Move the
-  fixed regulators into the root node as regulator-hddNpower without
-  unit addresses. This obeys the fixed-regulator schema and removes the
-  bogus zero-length MMIO resources.
-- Add the Fixes tag for the net5big SATA LEDs bug.
+dt-bindings: usb: qcom,snps-dwc3: Add Camano compatible
 
-Link: https://lore.kernel.org/r/20261211153450.2260429-1-gregory.clement@bootlin.com
- .../arm/boot/dts/marvell/kirkwood-nas2big.dts |  40 +++---
- .../arm/boot/dts/marvell/kirkwood-net2big.dts |   5 +-
- .../arm/boot/dts/marvell/kirkwood-net5big.dts | 131 +++++++++---------
- .../boot/dts/marvell/kirkwood-netxbig.dtsi    |  29 ++--
- 4 files changed, 89 insertions(+), 116 deletions(-)
+This commit adds the qcom,camano-dwc3 compatible string to the Qualcomm
+SuperSpeed DWC3 USB controller binding, placing it in the 6-clock group
+and in the shared interrupt constraint block with qcom,milos-dwc3.
 
-diff --git a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
-index 0b0a15093146..18685e45d2bf 100644
---- a/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
-+++ b/arch/arm/boot/dts/marvell/kirkwood-nas2big.dts
-@@ -49,30 +49,22 @@ fan {
- 		alarm-gpios = <&gpio0 25 GPIO_ACTIVE_LOW>;
- 	};
- 
--	regulators: regulators {
--		status = "okay";
--		compatible = "simple-bus";
--		#address-cells = <1>;
--		#size-cells = <0>;
--		pinctrl-names = "default";
--
--		regulator@2 {
--			compatible = "regulator-fixed";
--			reg = <2>;
--			regulator-name = "hdd1power";
--			regulator-min-microvolt = <5000000>;
--			regulator-max-microvolt = <5000000>;
--			enable-active-high;
--			regulator-always-on;
--			regulator-boot-on;
--			gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
--		};
--		clocks {
--			g762_clk: g762-oscillator {
--				compatible = "fixed-clock";
--				#clock-cells = <0>;
--				clock-frequency = <32768>;
--			};
-+	regulator-hdd1power {
-+		compatible = "regulator-fixed";
-+		regulator-name = "hdd1power";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		enable-active-high;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
-+	};
-+
-+	clocks {
-+		g762_clk: g762-oscillator {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <32768>;
- 		};
- 	};
- };
-diff --git a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
-index d5f6bb50ba11..a91214e6f696 100644
---- a/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
-+++ b/arch/arm/boot/dts/marvell/kirkwood-net2big.dts
-@@ -30,12 +30,9 @@ fan {
- 		compatible = "gpio-fan";
- 		alarm-gpios = <&gpio0 25 GPIO_ACTIVE_LOW>;
- 	};
--};
- 
--&regulators {
--	regulator@2 {
-+	regulator-hdd1power {
- 		compatible = "regulator-fixed";
--		reg = <2>;
- 		regulator-name = "hdd1power";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
-diff --git a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
-index 49deeb40f4e2..cffea91aace6 100644
---- a/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
-+++ b/arch/arm/boot/dts/marvell/kirkwood-net5big.dts
-@@ -26,12 +26,8 @@ memory {
- 		reg = <0x00000000 0x20000000>;
- 	};
- 
--};
--
--&regulators {
--	regulator@2 {
-+	regulator-hdd1power {
- 		compatible = "regulator-fixed";
--		reg = <2>;
- 		regulator-name = "hdd1power";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
-@@ -41,9 +37,8 @@ regulator@2 {
- 		gpio = <&gpio0 17 GPIO_ACTIVE_HIGH>;
- 	};
- 
--	regulator@3 {
-+	regulator-hdd2power {
- 		compatible = "regulator-fixed";
--		reg = <3>;
- 		regulator-name = "hdd2power";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
-@@ -53,9 +48,8 @@ regulator@3 {
- 		gpio = <&gpio1 9 GPIO_ACTIVE_HIGH>;
- 	};
- 
--	regulator@4 {
-+	regulator-hdd3power {
- 		compatible = "regulator-fixed";
--		reg = <4>;
- 		regulator-name = "hdd3power";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
-@@ -65,9 +59,8 @@ regulator@4 {
- 		gpio = <&gpio1 10 GPIO_ACTIVE_HIGH>;
- 	};
- 
--	regulator@5 {
-+	regulator-hdd4power {
- 		compatible = "regulator-fixed";
--		reg = <5>;
- 		regulator-name = "hdd4power";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
-@@ -84,65 +77,65 @@ g762_clk: g762-oscillator {
- 			clock-frequency = <32768>;
- 		};
- 	};
-+};
- 
--	leds {
--		led-0 {
--			label = "netxbig:blue:sata2";
--			mode-addr = <5>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 7
--				    NETXBIG_LED_SATA 1
--				    NETXBIG_LED_TIMER1 3>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
--		led-1 {
--			label = "netxbig:red:sata2";
--			mode-addr = <5>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 2
--				    NETXBIG_LED_TIMER1 4>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
--		led-2 {
--			label = "netxbig:blue:sata3";
--			mode-addr = <6>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 7
--				    NETXBIG_LED_SATA 1
--				    NETXBIG_LED_TIMER1 3>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
--		led-3 {
--			label = "netxbig:red:sata3";
--			mode-addr = <6>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 2
--				    NETXBIG_LED_TIMER1 4>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
--		led-4 {
--			label = "netxbig:blue:sata4";
--			mode-addr = <7>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 7
--				    NETXBIG_LED_SATA 1
--				    NETXBIG_LED_TIMER1 3>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
--		led-5 {
--			label = "netxbig:red:sata4";
--			mode-addr = <7>;
--			mode-val = <NETXBIG_LED_OFF 0
--				    NETXBIG_LED_ON 2
--				    NETXBIG_LED_TIMER1 4>;
--			bright-addr = <2>;
--			max-brightness = <7>;
--		};
-+&netxbig_leds {
-+	led-6 {
-+		label = "netxbig:blue:sata2";
-+		mode-addr = <5>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 7
-+			    NETXBIG_LED_SATA 1
-+			    NETXBIG_LED_TIMER1 3>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
-+	};
-+	led-7 {
-+		label = "netxbig:red:sata2";
-+		mode-addr = <5>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 2
-+			    NETXBIG_LED_TIMER1 4>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
-+	};
-+	led-8 {
-+		label = "netxbig:blue:sata3";
-+		mode-addr = <6>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 7
-+			    NETXBIG_LED_SATA 1
-+			    NETXBIG_LED_TIMER1 3>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
-+	};
-+	led-9 {
-+		label = "netxbig:red:sata3";
-+		mode-addr = <6>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 2
-+			    NETXBIG_LED_TIMER1 4>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
-+	};
-+	led-10 {
-+		label = "netxbig:blue:sata4";
-+		mode-addr = <7>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 7
-+			    NETXBIG_LED_SATA 1
-+			    NETXBIG_LED_TIMER1 3>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
-+	};
-+	led-11 {
-+		label = "netxbig:red:sata4";
-+		mode-addr = <7>;
-+		mode-val = <NETXBIG_LED_OFF 0
-+			    NETXBIG_LED_ON 2
-+			    NETXBIG_LED_TIMER1 4>;
-+		bright-addr = <2>;
-+		max-brightness = <7>;
- 	};
- };
- 
-diff --git a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
-index 23e8e8b4597d..9312d472717d 100644
---- a/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
-+++ b/arch/arm/boot/dts/marvell/kirkwood-netxbig.dtsi
-@@ -83,24 +83,15 @@ gpio-poweroff {
- 		gpios = <&gpio0 7 GPIO_ACTIVE_HIGH>;
- 	};
- 
--	regulators: regulators {
--		status = "okay";
--		compatible = "simple-bus";
--		#address-cells = <1>;
--		#size-cells = <0>;
--		pinctrl-names = "default";
--
--		regulator@1 {
--			compatible = "regulator-fixed";
--			reg = <1>;
--			regulator-name = "hdd0power";
--			regulator-min-microvolt = <5000000>;
--			regulator-max-microvolt = <5000000>;
--			enable-active-high;
--			regulator-always-on;
--			regulator-boot-on;
--			gpio = <&gpio0 16 GPIO_ACTIVE_HIGH>;
--		};
-+	regulator-hdd0power {
-+		compatible = "regulator-fixed";
-+		regulator-name = "hdd0power";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		enable-active-high;
-+		regulator-always-on;
-+		regulator-boot-on;
-+		gpio = <&gpio0 16 GPIO_ACTIVE_HIGH>;
- 	};
- 
- 	netxbig_gpio_ext: netxbig-gpio-ext {
-@@ -115,7 +106,7 @@ &gpio1 13 GPIO_ACTIVE_HIGH
- 		enable-gpio = <&gpio0 29 GPIO_ACTIVE_HIGH>;
- 	};
- 
--	leds {
-+	netxbig_leds: leds {
- 		compatible = "lacie,netxbig-leds";
- 
- 		gpio-ext = <&netxbig_gpio_ext>;
--- 
-2.53.0
+> diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/=
+Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> index dcc60562c5854..a12eba9008957 100644
+> --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
+> +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
 
+[ ... ]
+
+> @@ -550,6 +552,7 @@ allOf:
+>          compatible:
+>            contains:
+>              enum:
+> +              - qcom,camano-dwc3
+>                - qcom,glymur-dwc3
+>                - qcom,milos-dwc3
+>                - qcom,x1e80100-dwc3
+
+[Severity: Low]
+As reported by Krzysztof Kozlowski on v2 [1], is this interrupt constraint
+block too permissive for qcom,camano-dwc3?
+
+This allOf block sets interrupts to minItems 4 / maxItems 5 and allows
+hs_phy_irq or ss_phy_irq as the fifth interrupt-names entry, whereas
+Camano has a single SuperSpeed controller with all five interrupts and no
+hs_phy_irq.  As written, dtbs_check would accept Camano device trees that
+omit ss_phy_irq or specify hs_phy_irq instead.
+
+Should qcom,camano-dwc3 have a strict 5-interrupt conditional with
+minItems 5, maxItems 5, and const ss_phy_irq as the fifth interrupt name?
+
+[1] https://lore.kernel.org/r/20261218-cobra-of-therapeutic-chivalry-51d71e=
+@quoll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sm7550-soc=
+-id-v1-v3-0-33971f121835@inferno0230.in?part=3D15
