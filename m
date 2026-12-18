@@ -1,73 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586022;
-	b=qLEsGtqBU/JwOZOz1vQHTFUVynesQp+5ZZcdqvQByUBO4NVJxIA2pzwRFb3/Ox6LbNso
-	 BQhEoGfcWRAvY90M7V7yhlFg5j7Rzw21AkcIcoUDMHbfTmhB4nRWCO/QNS8k0CtRzaOVm
-	 l/kr++5Vv6Pjq8Abz7zv5hGa4dQ6jJj5Un8SU3Qc8oX5qjmM8Ti3va0hCcDix7bZOvuih
-	 /DIKEfGIE8yktKMfjZGd8UIn77l1oUlLq5KJ/nralBDJJelVcY/oEogBg6rw1hM4oHcf5
-	 uzXrGxgntHsnvsNC2tOMJSf06y2RFoMTTT+tREn6QLouFwYCFC1o9tJuVJG0DeemPnA==
+	t=1797586049;
+	b=f0OQiBsnW/H14gMmf0yo51AzK9Kh7P9e8DTmy+Q2IQuqI2vt/y6077kBvI6LtPVpUyjG
+	 fxVhoyrdr+L/sOOxTM47sXiHMFD/185RpE3Vf9aHiU4iZL95tkaXQviHJ8eEwnd9p1OVv
+	 qcItmSy43akDorMgR31nWf/XRvEVJbVC3xrtyvOo2YeksK9S+MpIChWFSjnUilRfbOGSE
+	 X/pNt1W4tDClYeD/GFaOBZdGybB/oIZvR1aIrnsfIxHlBz2QbTeSxael9PIhJhW5lNhrz
+	 H3W/dkVqckUs4GNJr1COtN7MXRHtUhHY2nxVXuCGXsamtHKCKQuLas7qzO7w8W3NytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586022;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
-	b=f4yrM/UQQE89/gfk/P/r/xo2Zdk6gvdwq0XAzX4twq93l6pfUkcawga/oIu3R5FGQwnN
-	 d3S4m8u69pvkCTlQ3ejUNDPHCdVZ+ckY0QMV0sobzotF+wHeXEjOn7TghUuPdCF7QuMCe
-	 jYa5XtkCMyITOEfHOYb/Fu7kiy3IAK/TzwoPAZpHBcbdhf4sl+DOGgvpJjyK8ZwlMFf2g
-	 ZdepnBOhOG8PUrd7uRJ3Y/Aw/2DvY96NXKXH/m9yEbWVmMMPeKhya/X6o5IDIUt1uKtpT
-	 RDfba/dlr5P48IEF+N96pqGO/3dtZXQ8XaINY82kfjqI60woZcNI8/FLhfhm+J+VJfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586049;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=nJWvx5+U9G/F57wcQYd9Tw0M25ye8L8OsqbtYSrA8Y8=;
+	b=QjoNv7YMNd+bgxGrUGalAz0NAFinvMCoiUNyHbmlSddvs01E0Rcpc705898oAfg9PGAM
+	 mgf4BirGF9NmtjPyCaxMEZ8a1fTdQ/oKIdeN7RJJignkpgvCd/f0xK7VCvodXHfMiWwN9
+	 i59IU6fYUJnhMc6/XqEgRKMcTt68k/zkweeb/92C2JJ8xjyPjit2YRQxPRfiZP8aC1qdS
+	 VZRxzRdnv/llHPiP8h/63vgm5v5ZW046knhNLZWyl+WjtCae+mKIikokGtONHeBRLu/Ne
+	 WPmpnPbHgReNqirRCKLVku8/05IioCB3j4NGjJfiscv+x4o0Dn4XgAc6vYXkzlVqsSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kwiboo.se;
-	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RSWq3nXI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HkL9p0iy;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE55F606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:27:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE55F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDAD606A339
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BDAD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
- t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
- b=cRvpflEJ1fkb6RPYDjrEwRqwwojVjZmrd1XuoX7LF56dHlyIRlVrZq3AS64otODB+TRH4JSN8
- Blj4etQ0uhouTjMvHvkc3P9E1b10MktgClAEyjJHtrjNPfEWO1bGk8OmXzUB0t66Vrvx5pcg6e9
- zcn80nUzlvI5yFX3WFQa5b1w+pHWsm/efj5uDx/yuLeYxARCMa5JWHgeCpkfHFeWrySH21pV4tm
- f+0W18Ct5RDaKEVyjUvL6gAuzxBeB0VEPtZDh4GoG1PSSFoZvKEj9N9s8/WKDK8KhLRPtMhUBC8
- tz0JCWNrQRVI/fwU2DcmjW9HCtD4oWiLuwusK9O8qyJw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
- b=LI0pH0crwDOkIZqabnW7X+YsRiRZnxHxFpCg97Ei4ejVPIr8/xPxC+JVgsGukOXxciVnWNZRW
- np4MY7Lmtq1mqY+9VWPS0pY5PdAD8j28LSzD5tRkVpRD9bkYXYf5Nc8wxhDoECtm52RhdUrxKtN
- FrU46nyODqnzxMuTANk9VTc=
-CFBL-Feedback-ID: 6b24fc59683c95212928beb6:ded536d64ad2593630f0bb370a1e3045
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b24fc59683c95212928beb6
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
-Date: Fri, 18 Dec 2026 10:26:45 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RSWq3nXI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HkL9p0iy
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Qej93767992
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:27:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	nJWvx5+U9G/F57wcQYd9Tw0M25ye8L8OsqbtYSrA8Y8=; b=RSWq3nXIEyxRCRx0
+	wjeUfAoZQcIyyq7AzqGmtzf71Rpgmt8MAoiL0DRGcnOO48EqkZKaPNNagzli0DfB
+	yG6mBrddVSE1esd/D0ALz+u1cM+hyLxV7tPSle0yaZIJqNMC/4cuaFt1Ngdawp2Q
+	swGx95H4dHDSNSCHOJ6M+1Jle+g0Vhn5ylVsSEfK4GKvOjUS8FePcIg6WNc5CEUP
+	6KNvMFZKkmkGjpMjkjpsLzLwZdh/LfK+6IxqKY62H909XCwAbriq65WSb8+djDgt
+	LPxIBNufRS7ufReCIaRAnAAW8hByLcM81UCcGEDwl91EbbShbEy2vYj1+ZI9uefn
+	aPWpHw==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90v203-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:27:28 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso1377623a12.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 01:27:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797586048; x=1798190848; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nJWvx5+U9G/F57wcQYd9Tw0M25ye8L8OsqbtYSrA8Y8=;
+        b=HkL9p0iyjP/wdlUlFOH0WfDOFdpog3KdFmgPRbT2ziwr9zeJwK08cK4ee5LZaidZZL
+         9kgLDYqiabpUBwLq0TbHqLUVSd3vgudDqWjjfVcZwZIxKA6fkF+mYbZf1rzyWSXDmG4C
+         YH70pjNqeKhyBuRUjkVjUHB2SnGQe9sNzF66a72x6GOf2ysQwtaPxT6e5FTbQXlTgF5T
+         1imxSinDdR6HY4NGvCDwY6BmiZE3Zbs8t3RwxdVsvWiau11UZTR01tDjo3M/a3eojMF0
+         DTbHUd0Nk9yxoUkt47LyJYoJzn3nVc+Nf96A0CRKP4ZjvQvbDY8x6zEWzx4RQ+w5GRdo
+         HKjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797586048; x=1798190848;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nJWvx5+U9G/F57wcQYd9Tw0M25ye8L8OsqbtYSrA8Y8=;
+        b=hzGaoQh1+a3elMhstMldCgjouafhMMFa9O6I0Qg87bPeyyMlNSVnDowRLPwnKVKjUX
+         kBQqjEOgk2C1O/INoOSTu+AnShfdphI3WVQ8RSmsBD/EeHCzR8mNoFQn3uSZJs3yFt2V
+         QTmTkSGRvYa7dXilSbYoWekbWs0hcJnY/PBVtVMROEYRFreqqty4hGIAQboKFZjJXkZv
+         0JZ3Hpm/aa12Ci2jXwJyz3nR9+zJMfyXPeDiONhdWCs/2B2mMsoeadMc6JPUaYlCyZ2A
+         CeSin88AGVR6E3M2AXef4367QDPnwq9N7mMZeSOPula+Xbp+Y+136JXW0StUZ9X2UJNX
+         K8vA==
+X-Forwarded-Encrypted: i=1; AL+hErF2hjpyppwp7YFAMGCUwrV+rrX3nfDt3Bpz4P7xzbDboq8awy84ggsrXfJ/BHjUSzdlwhgcStUJNRSJ@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1eox9tmS/RX3zE5ZK69/gT5AToueHqSjhRSVTqUV9z2lPahbi
+	sqYkA5Lh6sOkuishJsaIML7yYV+0nMTyTNAgMghlMdvRoTXZTeB7RGkBuSdjpDNvtEQRfn/rg+i
+	6JVXpFw/qKuhHlGJ/Pkos17bt4kN3obj9EVwpHgl4r8MuhmZDTHsmTWNXgLyojihs
+X-Gm-Gg: AZFdTZexpXDQ0PltiYkNlxUye+YfwHzdTuyL3e8ep1QMjOTbfQ64F2WIR5gvpYEQzwP
+	ZHlzSl6H98Z78FLlKI1f47UperGT0W40o3D76uIZia7eCOUbBqECTAJh9jJ3sGEehVF3Gv5DUEw
+	QjMMClxi7HVbQrU3k0C/Cef0IBAK6SDZGlU8Y7ALTAJZpxAZsSzkbYYf3LpaKJSmIhxUJvWizYb
+	8XaJZjq/qHigoCdb2cFMjVeRC/dkEqgos/ybTsE9OwcrA2B+u+ydO64rigp9x+jk0E++sjgVIWE
+	WQo+CAumx9bOBSIgQlZfmM0gi0moW8v+Q806ug+OUqLTo6xMz2Y7XPbbz9FUxBdPR+tRU/lswh+
+	z5rS+XrqVwUv0wuA3VKXUlJzXs2ftD16p7ud7vLsIqQ5wOGymn7UASB2CXQm0mM8h3cN6RMCz4g
+	==
+X-Received: by 2002:a17:90b:394d:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b98f679451mr1162553a91.21.1797586047374;
+        Fri, 18 Dec 2026 01:27:27 -0800 (PST)
+X-Received: by 2002:a17:90b:394d:b0:3b4:ab19:ae01 with SMTP id 98e67ed59e1d1-3b98f679451mr1162512a91.21.1797586046621;
+        Fri, 18 Dec 2026 01:27:26 -0800 (PST)
+Received: from oss.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4ccbsm20431420a91.8.2026.12.18.01.27.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 01:27:26 -0800 (PST)
+Date: Fri, 18 Dec 2026 14:57:16 +0530
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch,
+        hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
+        andersson@kernel.org, konradybcio@kernel.org,
+        alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
+        joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+        mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v5 09/10] net: stmmac: qcom-ethqos: add Shikra
+ EMAC support
+Message-ID: <ayT8dIRLYSF+9mQT@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
+ <179753000846.3147.14512233554136034376@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,114 +133,227 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
-Content-Language: en-US
-From: Jonas Karlman <jonas@kwiboo.se>
-In-Reply-To: <20261217001735.3242899-14-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179753000846.3147.14512233554136034376@kernel.org>
+X-Proofpoint-ORIG-GUID: q0Tn75UqYTsmQnbKCwM1cW0vhWV8aqNT
+X-Proofpoint-GUID: q0Tn75UqYTsmQnbKCwM1cW0vhWV8aqNT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfXyFDJuu5DuquT
+ 8/h3q8nta2U8jCXVc15xIpYU9hyQ1FhjfBQw7hTBJOCvt9H2dEpd0E5ERBJmqN0pbReWRdqOUql
+ AQdDFF0JO+EXI7bLK5axlkPevLEMdpSXzMzeXGbQZZrLNJtALOZ986nl4jy3OK0/Nk7Xk9dSduw
+ 8B8u+2UFcPmsVKjKFGbd7kNYU4VTfn6Yc/30FLCMUwY2GdV062p2TfyS9tYjJOEMYcrm0yZU8jc
+ wkmf44zRTm0CaMp1bqW2yh5VAOrc67a0SS9sGwie9Mkullp1WDX/ATxzorFxtJRvQEhbB0cx4AA
+ xRI0aocZUYMqvVo9Unqp7Ot3mQB1Bj+TZne2pZmC8l7k4aLhuU4xJ6yhzy0fg+L9jEdULfBVpbb
+ k6o7CQsXAOCXZkmNWf1yYSn3JCDkPJQbz666uiQzZKLE30IKi4qfT9O/6qBZQyxtk7TG+Dn9uBQ
+ Z1rGi2q0ImAL2+tWCFQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX3ujs9kmPMXL7
+ gNqOPBVgs96j+Tj8Z222oLjKEMeKthoNv5c2RBy6Eylei4VJbUJQ0t82KO7wkJpJLpqpdSBEb5e
+ b3pov2fHd+lHpTqj92SAeVI8m+R7JZM=
+X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b24fc80 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=N3Ghvsu_S9CnnUvtkHwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180037
 
-Hi Midgy,
+On Thu, Dec 17, 2026 at 05:53:28PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] Shikra puts the core-owned "stmmaceth" AXI clock in the OPP-
+>   managed clock list (shikra_noc_clk_names).
+> - [Medium] With qcom,shikra-ethqos, a phy-mode of rgmii, rgmii-rxid or
+>   rgmii-txid is accepted and the driver goes on to program the hardware…
+> 
+> --
+> 
+> net: stmmac: qcom-ethqos: add Shikra EMAC support
+> 
+> This commit adds a shikra_data descriptor and the qcom,shikra-ethqos
+> compatible to the qcom-ethqos glue driver. The descriptor enables three
+> NOC clocks (stmmaceth, axi-noc, pcie-tile-axi-noc) whose rates are set
+> through an OPP table for VDD_CX voting. It also sets a 36-bit DMA width
+> and phy_managed_delays to select the rgmii-id DLL-bypass sequence.
+> 
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > index 1da727fb8c592..0201ba2e3158e 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> > @@ -333,6 +333,24 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data = {
+> >  	.setup = ethqos_scmi_setup,
+> >  };
+> >  
+> > +static const char * const shikra_noc_clk_names[] = {
+> > +	"stmmaceth",
+> > +	"axi-noc",
+> > +	"pcie-tile-axi-noc",
+> > +	NULL,
+> > +};
+> 
+> [Severity: Medium]
+> Can stmmaceth run at the max OPP rate while this device holds no VDD_CX
+> vote?
+> 
+> Listing "stmmaceth" here puts it under OPP rate control. The stmmac core
+> still enables and disables the same clock (plat->stmmac_clk) on its own
+> schedule, outside the OPP vote.
+> 
+> On runtime resume, the core ungates the clock before the glue votes:
+> 
+> drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:stmmac_bus_clks_config() {
+>     ...
+> 	ret = clk_prepare_enable(plat_dat->stmmac_clk);
+>     ...
+> 	if (plat_dat->clks_config) {
+> 		ret = plat_dat->clks_config(plat_dat->bsp_priv, enabled);
+>     ...
+> }
+> 
+> The previous OPP set left stmmaceth programmed at the max rate. On
+> suspend, ethqos_clks_config(false) only calls dev_pm_opp_set_rate(dev, 0).
+> In drivers/opp/core.c, _disable_opp_table() drops the bandwidth, level and
+> required-OPP votes, but it never lowers the clock rate.
+> 
+> So the clock is ungated at the max OPP frequency before
+> qcom_ethqos_set_opp(ULONG_MAX) runs. This happens on every ndo_open and on
+> every MDIO access that goes through pm_runtime_resume_and_get().
+> 
+> Teardown has the reverse ordering. stmmac_dvr_remove() calls
+> pm_runtime_get_sync() and then pm_runtime_disable()/pm_runtime_put_noidle(),
+> so no suspend callback drops the core's stmmac_clk reference. The devm
+> unwind then runs:
+> 
+> ethqos_clks_disable()
+>     ethqos_clks_config(data, false)
+>         clk_bulk_disable_unprepare()   <- drops only the glue's reference
+>         dev_pm_opp_set_rate(dev, 0)    <- CX vote released
+> ...
+> devm_stmmac_remove_config_dt()
+>     clk_disable_unprepare(plat->stmmac_clk)
+> 
+> Between these two steps, stmmaceth is still enabled at the max OPP rate
+> and the CX vote has already been released.
+> 
+> genpd does not seem to cover this window. The driver drops its own vote
+> before genpd_runtime_suspend() saves the performance state, so genpd
+> restores 0.
+> 
+> Probe has the same ordering: stmmac_probe_config_dt() enables stmmac_clk
+> before ethqos_hlos_setup() places the vote.
+> 
+> The commit message says:
+> 
+>     Set the NOC clock rates through an OPP table to ensure proper voting of
+>     the VDD_CX power domain. The stmmac core enables stmmaceth before the
+>     glue driver applies the OPP vote, both at probe and on resume.
+> 
+> This covers the probe and resume ordering. It does not explain why
+> running unvoted at the max OPP frequency is safe, and it does not mention
+> the teardown case.
+> 
+> Should stmmaceth stay out of the OPP-managed list, or should the vote also
+> cover the core's enable and disable of that clock?
+> 
+> The QCS615 patch later in this series only adds a descriptor and does not
+> change this.
 
-On 12/17/2026 1:17 AM, Midgy BALON wrote:
-> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
-> bus, so the page tables themselves must live below 4 GiB; with the
-> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
-> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
-> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
-> allocation and the DMA mask need constraining.
+There's precedence for this order in the current kernel: sdhci-msm and
+spi-geni-qcom follow similar Qualcomm OPP ordering.
+sdhci-msm drops its OPP performance state before gating the clocks and
+enables the clocks before restoring the state.
+spi-geni-qcom similarly restores resources before applying its OPP
+request.
 
-Is this correct?, I recall [1] that rk356x incorporate two IOMMU
-revisions. One that does not have this limitation (i.e. VOP) and a
-different revision that have this limitation (i.e. NPU).
-
-If I recall correctly there was no issues to use DTE/PT in >4 GiB for
-VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
-
-The rockchip,rk3568-iommu compatible is for the revision that support
-40-bit DTE/PT. What you likely want is to add a new compatible to
-describe the iommu revision that has the limitation you describe here.
-
-[1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
-
-Regards,
-Jonas
+ETHQOS is more conservative on suspend for the clocks it owns: it
+disables its NOC clocks before releasing the OPP vote. The brief
+core-owned stmmaceth enable window therefore follows existing upstream
+practice and has been tested on multiple Shikra board designs.
 
 > 
-> Select the ops through the match table instead of overriding them in
-> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
-> fallback compatible, so an of_device_is_compatible() check in probe
-> would downgrade those SoCs to the RK3568 ops as well.  List
-> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
-> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
-> a 32-bit DMA mask): of_match_device() picks the highest-specificity
-> compatible, so each SoC gets the right ops.  Matching on the IOMMU
-> node's own compatible also covers RK3566 boards, which share the
-> rk356x device tree nodes.
+> > +
+> > +static const struct ethqos_emac_driver_data shikra_data = {
+> > +	.dma_addr_width = 36,
+> > +	.has_emac_ge_3 = true,
+> > +	.noc_clk_names = shikra_noc_clk_names,
+> > +	.num_noc_clks = ARRAY_SIZE(shikra_noc_clk_names) - 1,
+> > +	.rgmii_config_loopback_en = false,
+> > +	.phy_managed_delays = true,
 > 
-> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->  1 file changed, 27 insertions(+), 1 deletion(-)
+> [Severity: Medium]
+> What happens on a Shikra board whose DT uses rgmii, rgmii-rxid or
+> rgmii-txid?
 > 
-> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
-> index 1fa3110b1..53f74fbec 100644
-> --- a/drivers/iommu/rockchip-iommu.c
-> +++ b/drivers/iommu/rockchip-iommu.c
-> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->  	.gfp_flags = 0,
->  };
->  
-> +/*
-> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
-> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
-> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
-> + * still carry a 40-bit PA (see rk_mk_pte_v2).
-> + */
-> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
-> +	.pt_address = &rk_dte_pt_address_v2,
-> +	.mk_dtentries = &rk_mk_dte_v2,
-> +	.mk_ptentries = &rk_mk_pte_v2,
-> +	.dma_bit_mask = DMA_BIT_MASK(32),
-> +	.gfp_flags = GFP_DMA32,
-> +};
-> +
->  static const struct of_device_id rk_iommu_dt_ids[] = {
->  	{	.compatible = "rockchip,iommu",
->  		.data = &iommu_data_ops_v1,
->  	},
-> -	{	.compatible = "rockchip,rk3568-iommu",
-> +	/*
-> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
-> +	 * compatible.  of_match_device() picks the highest-specificity
-> +	 * match, so listing the SoC-specific compatibles explicitly keeps
-> +	 * them on the plain v2 ops.
-> +	 */
-> +	{	.compatible = "rockchip,rk3576-iommu",
->  		.data = &iommu_data_ops_v2,
->  	},
-> +	{	.compatible = "rockchip,rk3588-iommu",
-> +		.data = &iommu_data_ops_v2,
-> +	},
-> +	{	.compatible = "rockchip,rk3568-iommu",
-> +		.data = &iommu_data_ops_v2_rk3568,
-> +	},
->  	{ /* sentinel */ }
->  };
->  
+> The commit message says these modes are not supported by this descriptor,
+> but qcom_ethqos_probe() only warns and continues:
+> 
+> 	if (data->phy_managed_delays &&
+> 	    phy_interface_mode_is_rgmii(ethqos->phy_mode) &&
+> 	    ethqos->phy_mode != PHY_INTERFACE_MODE_RGMII_ID)
+> 		dev_warn(dev, "Only rgmii-id is supported with PHY-managed delays; configured %s\n",
+> 			 phy_modes(ethqos->phy_mode));
+> 
+> ethqos_hlos_setup() then installs ethqos_fix_mac_speed_rgmii() for every
+> RGMII variant. Inside that function, only RGMII_ID takes the bypass
+> branch:
+> 
+> 	if (ethqos->data->phy_managed_delays &&
+> 	    ethqos->phy_mode == PHY_INTERFACE_MODE_RGMII_ID) {
+> 		ethqos_configure_rgmii_id(ethqos, speed);
+> 		return;
+> 	}
+> 
+> For the other modes, the POR loop does nothing because shikra_data has no
+> rgmii_por table:
+> 
+> 	for (i = 0; i < ethqos->data->num_rgmii_por; i++)
+> 		rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
+> 			     ethqos->data->rgmii_por[i].offset);
+> 
+> The MAC-delay DLL sequence then runs. That includes the DLL reset and
+> power-down toggles, a DLL lock wait of up to 1s, ethqos_dll_configure()
+> and ethqos_rgmii_macro_init().
+> 
+> These read-modify-write RGMII_IO_MACRO_CONFIG, DDR_CONFIG and DLL_CONFIG,
+> starting from whatever state the bootloader left. Every other descriptor
+> that reaches this path writes a POR baseline first.
+> 
+> ethqos_set_clk_tx_rate() also doubles the 10M/100M link clock for these
+> modes.
+> 
+> The Shikra if/then block in qcom,ethqos.yaml only constrains clocks, the
+> rgmii clock name, operating-points-v2 and power-domains. All rgmii* modes
+> pass dt_binding_check, and so do sgmii and 2500base-x, although the
+> binding patch says Shikra's EMAC supports RGMII only.
+> 
+> Elsewhere this driver rejects unsupported modes with -EINVAL, both in the
+> default case of qcom_ethqos_probe() and in ethqos_scmi_setup().
+> 
+> Should probe fail with -EINVAL for non-RGMII_ID modes here instead of
+> binding with a delay configuration that has not been validated?
+> 
+> The QCS615 patch later in this series adds a second descriptor with the
+> same warn-and-continue behaviour, so it does not fix this either.
+> 
 
+As discussed with Andrew, v6 will just check phy_managed_delays and if
+its set, it will hand over the delay handling entirely to the PHY.
+
+	Ayaan
