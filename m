@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631850;
-	b=wtBEPRspTCqunAiMcpttLmohrnvDK0+2LfrALYlcG5dH22+HQpdQSaxF3jz9TbFgSkYE
-	 g8vHWXB9ww9DB2Y8JaE6viGy70rFTs5aGS7gMPEOeSeH1zndbuH5glwHLlIXa5OIamN4K
-	 pNN+jx4lSh3KwdO6MFNGdIHoGHDH47YqTbV/6FIRmwscU31isOwLlmIo638P5zjbG+drv
-	 qnGaF4non5sM0ywjZZ5LOw7dfiToRkOx6S14y91x2pLSJGqqzBwILo6HS0k6Exh2KIaXg
-	 xGdlmvMMXMDYhp7lUpHaM79C14IKTvBaNQxnV5b2yuQwuu0PcNqbY/gVdQgyXAI8zzg==
+	t=1797632004;
+	b=tdOCptZZADEJpl1hy0DCp1sKp9DiPY++X4/Em+Uzh3eL3BCqFprFdWA3zfJcFC3zn2vN
+	 FjltiwP1qTQq/IIZ0juvudRxkKtqDFgS44VlJWVWIb8MOHl9t9DP6MX5Q5GAx5hawN1m/
+	 hH6bci4R9horzti9v8hs3AHGQwZnm0TkAFKYDfI03PEXbIkAOiTgM/KT+x9WJVtykNeIe
+	 0nj0MgCGmc2eWM4oUXFnQYjDj3KBw2lnj/Abjs5fVJXAGZqTia1pPjvNB3teUq2d62oXo
+	 d6DXpKyqbAyWuI+Nj9G0ymKQ6WGN78RskXUvNfwK3C6Z52/llewdr//9HAru9c2uYAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631850;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=56aLbLZuXHuTbkRHxce3AHT6xtm1exWSdQwMizrUMcE=;
-	b=Bo55QsmrK5adyK8OnsYfLB5jiZDzhjeXE4dXne3+DyJHUh4OpUJm9eGkPuxaK9Ewy0zh
-	 pP0BnJB/ZVcNvoTxz6FBbQiPl3/HMMX1l9FHq/fKPOdgzdKQRSeHNSbUKuc8i1v/wqMFZ
-	 gZtRwuPt/3JRc0E8xdX3pjf9UatZH/vF49a/hC/Lu0pXg5zgeeGRWdMuiyGOAlIUzVkTV
-	 eUuF058Dd7h+5jDmxv9fyKHsRsWgIRYmXinWrdW2pHVAX5l4Sw4zJyGdhgW/bWH86ZKYX
-	 Ui/GIZVcRtAl50sFTv95xcIVyCTSsxmgn1gzfmhdRK8gj9RMFZRkAiRx0cG463/Wpsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797632004;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Glm+FGblziRG7PlUXvIE8c+RvO/u1PsOgsYmHcUhkt8=;
+	b=LX/vbirKX46wIn4fqSOoM6JGqUQah6/h3oUUkxCWSpOmLOPNcbQ7xL8DxNlB8EohyAoh
+	 LdCIQaotAegx4QO2MpUMnDgSVzO6Sk/T/EfaSAYYW7+DYmw3fFN6KX18j+AyMmbKjuKk1
+	 fZPCcLUOdIGKIhkFhap91OWTbtYaKNbUzc3W0pzN+aKE4VzwC6TcExersw2lTOPgpzeRx
+	 zrqfrJyFdDHt8J1IFHj8f2+tkJHTlwSPX2N1thyjvRsyQHDye/LbXiOxNjZtq6DZE5yJo
+	 6MWVu94cHEwK7TTK7I6qMtmLMbZhG6c2/Y+RB4ajzQ4Ngqs00MkRTLhkAQJ3tBjaAyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IE0StVna;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TX15wkek;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EC3606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 22:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A27606A32D;
+	Fri, 18 Dec 2026 22:13:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A27606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IE0StVna
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA56E1F000D9;
-	Fri, 18 Dec 2026 22:10:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797631850;
-	bh=56aLbLZuXHuTbkRHxce3AHT6xtm1exWSdQwMizrUMcE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IE0StVnaa++aaAAmqF28DZAmbjR4ONtnuEfuayQ4xgtmguOJQD0kVyNVkhsntGdPH
-	 na4oWPfFay+4sYA4RWoHmo2OBdx3iBbvJjJehT7FMIr+lttl6avgL+TjHVi2R2AcWY
-	 Xuuq/RZUzQAhPnQx7fDpC+6Z2eZQmDdf8CBh2ljsiWlKf2UfYm0Q32wWIrfJZWySmg
-	 C/6/LjJK5K5uXU+nilcA1g6tVb75O716Dg5qLaTTbTaI3vl67fMB8gEaT716VXMMM4
-	 PSikU8fO4Fp9Wa2iiitB27F244fiMmfTXnruo+WvtMf7aVdXhcqMtNeoQDtoU5JaAQ
-	 E3xrM1Icduf1w==
-Message-ID: <sashiko-outbox-278723@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/3] dt-bindings: phy: Document Renesas
- Multi-Protocol PHY driver for R-Car X5H
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261218220333.547237-2-marek.vasut+renesas@mailbox.org>
-References: <20261218220333.547237-1-marek.vasut+renesas@mailbox.org>
- <20261218220333.547237-2-marek.vasut+renesas@mailbox.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TX15wkek
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797632004; x=1829168004;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Glm+FGblziRG7PlUXvIE8c+RvO/u1PsOgsYmHcUhkt8=;
+  b=TX15wkek72ogt1m+F8BedrX11EpCuVljYfpT/kuYpqTSu1VElOeqpvBY
+   wIKrJHs8W0vzNbgMkW4w9fOKjf5LNEQ0twyAqGvdA5LkI/O7tQ9SzbFwW
+   aPVNTUNJOIvXWlssc661WfuxVvKWEhIQ1QB0rmONB4nxQrox4SSvVosU5
+   C1LIaREkO5Zrwl8fcOq2z1DX/ePtgH/jLO8yFg9fsEY+8zk6s+nxKdIoK
+   zVzt6ASFjK6I+q6fhNhbpWrxBfskAtwkyhHqeP9rOQESXeJnYGlYokZcX
+   a572RVAHqHsdBm/rxSVYHq3b+hyFbeeUMTA+o7td4DDyk1OJkKbK8nyB3
+   A==;
+X-CSE-ConnectionGUID: t7ULmHzmRdiPd/WtBhVttg==
+X-CSE-MsgGUID: iRys5tvlRfG1fshO1gBniA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6687429"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6687429"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:13:24 -0800
+X-CSE-ConnectionGUID: 9aqs5vXzRxWgiC0NfbkNYA==
+X-CSE-MsgGUID: txR7YGd/T3CKUe85nyx8qQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18218144"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:13:20 -0800
+Date: Sat, 19 Dec 2026 00:13:17 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Aniket Limaye <a-limaye@ti.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	gehariprasath@ti.com, u-kumar1@ti.com, broonie@kernel.org,
+	s-jain1@ti.com, lianfeng.ouyang@starfivetech.com
+Subject: Re: [PATCH v6 2/5] i2c: Add Synopsys Advanced I2C (DWC_i2c) driver
+Message-ID: <ayWv_VL7yL3mSNmC@ashevche-desk.local>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+ <20261218-tda54-upstream-i2c-v6-2-3d9453e0ba9c@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,129 +84,228 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 22:10:49 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-tda54-upstream-i2c-v6-2-3d9453e0ba9c@ti.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dt-bindings: phy: undefined R8A78000 CPG clock macros in
-  example
-- [Low] dt-bindings: phy: redundant ref-clock arrays allow invalid
-  boundary states
-- [Low] dt-bindings: phy: renesas,phy-type allows invalid PCIe/USB3
-  controller indices
---
+On Fri, Dec 18, 2026 at 06:22:45PM +0530, Aniket Limaye wrote:
+> Add a new platform driver for the Synopsys Advanced I2C (DWC_i2c),
+> controller mode only.
+> 
+> The register offsets are defined with respect to header registers for
+> each block. These header registers are discovered at runtime by walking
+> the block header chain.
 
-commit c9444d5fda0e42e1464c5ddf9ec3ddc5047ae7fa
-Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
+...
 
-dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/completion.h>
+> +#include <linux/delay.h>
+> +#include <linux/err.h>
+> +#include <linux/gpio/consumer.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
 
-This commit adds the Device Tree binding schema for the Renesas R-Car
-Generation 5 (R-Car X5H / R8A78000) Multi-Protocol PHY.
+> +#include <linux/io.h>
+> +#include <linux/iopoll.h>
 
-> diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpph=
-y.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
-> new file mode 100644
-> index 0000000000000..ad4a930b98420
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+iopoll.h guarantees including io.h, no need to have it explicitly.
 
-[ ... ]
+> +#include <linux/math.h>
+> +#include <linux/math64.h>
 
-> +  renesas,phy-type:
-> +    description: PHY multiplexing configuration for each PHY within the =
-MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      items:
-> +        - description: PHY mode (PCIe, USB3, Ethernet)
-> +          enum: [2, 4, 7]
-> +        - description: PHY mode index (PCIe 0 or 1, USB3 0 or 1, Etherne=
-t 0..3)
-> +          minimum: 0
-> +          maximum: 3
+math64.h does guarantee math.h.
 
-[Severity: Low]
-Should renesas,phy-type constrain the mode index based on the PHY mode?
+> +#include <linux/minmax.h>
+> +#include <linux/module.h>
+> +#include <linux/pinctrl/consumer.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/property.h>
+> +#include <linux/reset.h>
+> +#include <linux/units.h>
 
-As written, indices 2 and 3 pass dtbs_check for PCIe (2) and USB3 (4)
-even though only indices 0 and 1 exist in hardware.  A oneOf on the
-inner items pairing enum [2, 4] with enum [0, 1] and const 7 with
-minimum 0 and maximum 3 would enforce the documented hardware limits.
+...
 
-> +  renesas,external-ref-clock:
-> +    description: |
-> +      PHY external reference clock select for each PHY within the MP-PHY.
-> +      In case PHYn clock input is supplied from external pad, set positi=
-on
-> +      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
-> +      clock inside the MP-PHY, set position n to 0.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      enum: [0, 1]
+> +#define DWC_ADV_I2C_ABORT_POLL_US		10
+> +#define DWC_ADV_I2C_ABORT_TIMEOUT_US		100
+> +#define DWC_ADV_I2C_DISABLE_POLL_US		250
+> +#define DWC_ADV_I2C_DISABLE_TIMEOUT_US		25000
+
+25 * USEC_PER_MSEC?
+
 > +
-> +  renesas,output-repeat-ref-clock:
-> +    description: |
-> +      PHY repeat reference clock select for each PHY within the MP-PHY.
-> +      In case PHYn clock input is tied to ground, and PHYn clock should
-> +      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
-> +      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
-> +      inside the MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      enum: [0, 1]
+> +#define DWC_ADV_I2C_XFER_TIMEOUT_MS		1000
 
-[Severity: Low]
-Do these two arrays allow impossible boundary states and contradictory
-clock-forwarding configurations?
+1 * USEC_PER_MSEC?
 
-Because both properties are unconstrained 4-element [0, 1] arrays,
-renesas,external-ref-clock allows 0 at index 3 (selecting a repeated
-clock from nonexistent PHY4) and renesas,output-repeat-ref-clock allows
-1 at index 0 (repeating toward nonexistent PHY(-1)).
+> +#define DWC_ADV_I2C_AUTOSUSPEND_DELAY_MS	1000
 
-Encoding the same PHY(n+1)-to-PHYn link in two arrays also lets
-contradictory pairs pass dtbs_check, such as external-ref-clock[n] =3D 0
-with output-repeat-ref-clock[n+1] =3D 0.  Collapsing this into one
-non-redundant property, or constraining the bounds, would prevent that.
+Ditto.
 
-[ ... ]
+...
 
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
-> +    #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
-> +    #include <dt-bindings/phy/phy.h>
+> +struct dwc_adv_i2c_dev {
+
+Just in case, run `pahole` to see if the layout is optimal.
+
+> +	struct device *dev;
+> +	void __iomem *base;
+> +	struct clk *clk;
+> +	struct clk *pclk;
+> +	struct reset_control *rst;
+> +	int irq;
+> +	struct i2c_adapter adap;
+> +	struct completion cmd_complete;
+> +	struct i2c_bus_recovery_info rinfo;
 > +
-> +    phy@c9a00000 {
-> +        compatible =3D "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpph=
-y";
-> +        reg =3D <0xc9a00000 0x100000>;
-> +        #phy-cells =3D <2>;
+> +	struct dwc_adv_i2c_regs regs;
+> +	u32 tx_fifo_depth;
+> +	u32 rx_fifo_depth;
 > +
-> +        clocks =3D <&cpg R8A78000_CPG_S0D8_HSCN_PCI4>,
-> +                 <&cpg R8A78000_CPG_USBSSPCLK_HSCN_PCI4>;
+> +	struct i2c_timings timings;
+> +	bool hs_loading_400pf;
+> +	u32 sda_hold_time;
+> +
+> +	u32 ctrlr_cfg;
+> +	u32 ss_hcnt;
+> +	u32 ss_lcnt;
+> +	u32 fs_hcnt;
+> +	u32 fs_lcnt;
+> +	u32 hs_hcnt;
+> +	u32 hs_lcnt;
+> +
+> +	struct i2c_msg *msgs;
+> +	int msgs_num;
+> +	int msg_write_idx;
+> +	int msg_read_idx;
+> +	int msg_err;
+> +	int cmd_err;
+> +	unsigned int status;
+> +	unsigned int abort_source;
+> +	int rx_outstanding;
+> +	bool need_restart;
+> +
+> +	u8 *tx_buf;
+> +	size_t tx_buf_len;
+> +	u8 *rx_buf;
+> +	size_t rx_buf_len;
+> +};
 
-[Severity: Medium]
-Does this example break make dt_binding_check due to undefined clock
-macros?
+...
 
-include/dt-bindings/clock/renesas,r8a78000-cpg.h only defines five
-clock IDs (R8A78000_CPG_SGASYNCD4_PERW_BUS through
-R8A78000_CPG_MSOCK_PERW_BUS), and neither R8A78000_CPG_S0D8_HSCN_PCI4
-nor R8A78000_CPG_USBSSPCLK_HSCN_PCI4 is defined anywhere in include/.
+> +static int dwc_adv_i2c_next_header(struct dwc_adv_i2c_dev *dev, u32 hdr_offset,
+> +				   u32 expected_id, u32 *next_offset)
+> +{
+> +	u32 hdr = dwc_adv_reg_read(dev, hdr_offset);
+> +	u32 id = FIELD_GET(DWC_ADV_I2C_HEADER_ID, hdr);
+> +	u32 length_words = FIELD_GET(DWC_ADV_I2C_HEADER_LENGTH, hdr);
+> +
+> +	if (id != expected_id) {
+> +		return dev_err_probe(dev->dev, -ENODEV,
+> +				     "header at offset 0x%x has ID 0x%x, expected 0x%x\n",
+> +				     hdr_offset, id, expected_id);
+> +	}
+> +
+> +	if (!length_words) {
+> +		return dev_err_probe(dev->dev, -ENODEV,
 
-When cpp leaves both identifiers unexpanded inside the clocks cell
-list, dtc fails with a syntax error.  Either the CPG header definitions
-need to precede this commit or the example needs defined macros or raw
-numeric clock IDs.
+Perhaps EPROTO?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218220333.5472=
-37-1-marek.vasut+renesas@mailbox.org?part=3D1
+> +				     "zero length header at offset 0x%x\n", hdr_offset);
+> +	}
+> +
+> +	if (next_offset)
+> +		*next_offset = hdr_offset + length_words * 4;
+> +
+> +	return 0;
+> +}
+
+...
+
+> +			/* Let ENABLE take effect: 10 signaling periods */
+> +			fsleep(DIV_ROUND_CLOSEST_ULL(10 * MICRO, dev->timings.bus_freq_hz));
+
+MICRO --> USEC_PER_SEC ?
+
+...
+
+> +	ret = read_poll_timeout(dwc_adv_i2c_try_disable, status,
+> +				!(status & DWC_ADV_I2C_ENABLE_ENABLE),
+> +				DWC_ADV_I2C_DISABLE_POLL_US,
+> +				DWC_ADV_I2C_DISABLE_TIMEOUT_US, false, dev);
+
+readx_poll_timeout() should suffice.
+
+> +	if (ret)
+> +		dev_warn(dev->dev, "timeout in disabling adapter\n");
+
+...
+
+> +static int dwc_adv_i2c_wait_bus_not_busy(struct dwc_adv_i2c_dev *dev)
+> +{
+> +	u32 status;
+> +	int ret;
+> +
+> +	ret = readl_poll_timeout(dev->base + dev->regs.status, status,
+> +				 !(status & DWC_ADV_I2C_STATUS_ACTIVITY),
+> +				 1000, 20000);
+
+1 * USEC_PER_MSEC, 20 * USEC_PER_MSEC
+
+> +	if (ret) {
+> +		dev_warn(dev->dev, "timeout waiting for bus ready\n");
+> +		disable_irq(dev->irq);
+> +		i2c_recover_bus(&dev->adap);
+> +
+> +		status = dwc_adv_reg_read(dev, dev->regs.status);
+> +		enable_irq(dev->irq);
+> +		if (!(status & DWC_ADV_I2C_STATUS_ACTIVITY))
+> +			ret = 0;
+> +	}
+> +
+> +	return ret;
+> +}
+
+...
+
+> +static bool dwc_adv_i2c_is_controller_active(struct dwc_adv_i2c_dev *dev)
+> +{
+> +	u32 status;
+> +
+> +	status = dwc_adv_reg_read(dev, dev->regs.status);
+> +	if (!(status & DWC_ADV_I2C_STATUS_CTRLR_ACTIVITY))
+> +		return false;
+> +
+> +	return readl_poll_timeout(dev->base + dev->regs.status, status,
+> +				  !(status & DWC_ADV_I2C_STATUS_CTRLR_ACTIVITY),
+> +				  1100, 20000) != 0;
+
+Can we also use the same as above?
+
+1 * USEC_PER_MSEC, 20 * USEC_PER_MSEC
+
+> +}
+
+...
+
+> +	if (dev->timings.sda_hold_ns)
+> +		dev->sda_hold_time =
+> +			DIV_S64_ROUND_CLOSEST((s64)clk_get_rate(dev->clk) / 1000 *
+
+HZ_PER_KHZ ?
+
+> +					      dev->timings.sda_hold_ns, MICRO);
+
+
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
