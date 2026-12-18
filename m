@@ -1,78 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797570877;
-	b=OV1c2ZdKDjcz3OFm/Yuozt8N8nJKPu+GbFf/9D8VaKh06a/VdIWPwGjH1bCayvBhTh/v
-	 R6l3sDaSUINYHtHzTX/PNeVFy7CSZKxdwhizpDD8iKTC7U5snN6UDtoTeqpnkzyRchgw9
-	 yRaNR6AsuCMerS/F5HBNCcCvUJyZ621kC3CHB7CcXO0gt/0i8drUjQol2c9Ukb2uw+prJ
-	 sTnTdyiRScMqH+tMLwq93F+2MniX/flCUncT3GpS1jlxPq7JfmJFkjV9ZMYkDCe6dWiWl
-	 OY2lIXYlaFlbKf1qiPXYjid1t4jSUSdYLBO/DkNB0sYiLyrQxRPAIZibvJT8G9NrWAA==
+	t=1797571481;
+	b=TjYq1IYXCYleTAXmioNNhpgVlMmeczR9j/9rewGScY3gcquImG2ysEasZfgIE08dz0WD
+	 qT50BAGQQN6bE8eViRTw3SYFgCbrpxOR7xmuYYObdJaLjlX9ozLbZGuYYlkUYGZlutAHL
+	 xF56c6inkBi18J0rHDYEhusIFk2etCIwgxmYOS67WOSm2//QvfoakACcDkKkwNhnFsNL6
+	 TL2FirmzNjZol9GoGZnnFyGzP468AnWiuTsRE17/3rWgl8n8XBgji4OoFxNHQdGYtfRn8
+	 gxp6GRwBV2URBZBETDiFAaFuAY2+ny5c5EcQZhU80hyk/rDXCfSfApALRyoThFqheVg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	b=bATFF8zv59ah/MkJEMejDGaRqzI8ZWLnjC78dBN7dPePv9x6VL7lBlbhli+gqFV8ogar
-	 0+XElhOVJCayPbSNVGrlIQ4LAzV0z+WS9SZ+KsLwaWiazCSZMsQcjFChm1Brugw1S/bbh
-	 u4rQaByr97yaUYrL8NRdw/P6awcU9vJoahDUhXKVnyx0Y+oRBBVUMcJdrqi1/eJkQOSg6
-	 1RilQUdzztXYJ4YnMKnKv7KbA95TbrOYJexBz3H7k1ApXL8U317GBOEGY2XuiQl5z1jhL
-	 EsYFpNSAhnQb+qBEXY+ui1+NBLLrnrCz+ooPQpolqffVNDLyVP7v3QZ8rJKT99+rKFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571481;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+	b=k/G2tt1r1FR5vdfrLHMsvjc1eCrCL9KUlHKsWvkbIS1O8j+y6cd1RSqKHZu76itFlbgc
+	 DPBalBq+26cqzHfpBkRv6VpbP3XSISEdi8cWjrEHckVHhStrnkCjAQf6zJbG+w+DU0m6d
+	 p4OyD2PMgNqN4bTEUtoX/HaFrFBypuT8ZuUtT1anTgTdLGN8A7PGKK785Gj5kqzlD5YYs
+	 cOuSdGejuMkJeOfPLpnuFgJzYMis42V3Z1We3eB6zU7+/R1x/qnlsKpM/PkGAG9U7DZGq
+	 Ioaj2yJ+UC9w8i2yLpkKGSjYZ4EwtrrW7UwzgCnC7NRTE+yF+4xr+0rksRAnHGaDu8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gitPg/ZF";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JNdMI0T5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.2
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010002.outbound.protection.outlook.com [52.101.56.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA29E606A33B;
-	Fri, 18 Dec 2026 05:14:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C65606A31D;
+	Fri, 18 Dec 2026 05:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C65606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gitPg/ZF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797570877;
-	b=cZ0tA2NhOidfpEDKR8OG1jsRtxiwMJnV3M2LEsP4f2tPoxh6upPkkNc+ztDgc4Pifpzp
-	 QBHJwugto25mnNPUvrrBaw/sFVkS7G/bWojYDbK6q/uSiThNHdQ5oyNfU61lz3ggxa9ez
-	 baZ1ru7QD6n6FtEGh+GDT0fnBOKFBVzJxCQYMFyJxtyaba4Fh2SQ+mJF60pDOKg9xqf1Z
-	 srAY8x5TLahM+j4fz2HTJf+RTDY/I9dusBym4tol/ALrH3L0XmkJNOFQhLUpWGquUywhJ
-	 Dv8Ix8ZAROMiwMmiI1nKjVGTVBaDaT/kll6YzJJTlyxV2Idt5BU/rMuCk9uw7KMN+Fg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797570877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	b=aL2V9VQl0Sox6Ykf8zBN0+8W1mUOUbD9kLj8BpG/Cd9nOWDzOQ4KbeD9+IKyJVuHhyvD
-	 +5hOOSh9i7MjAo+8l9iEb6uk0ET1Q6nMt+HaDj3jm8YW+OrKAakjwwoBm3gRKOABqS0eh
-	 ihd+hfSSDE0851aNRu9W7UF4+M9UND5Z1ouvYHIStqM7MRMJAFiYn8OJAsN3e9a20B+vB
-	 GWzbisY1Tdbth0utGVluHQ/l2l2+CxXhKIYdvn5YdWI8GlXWgUHj1EAzJwtzmp8ebOj3O
-	 sphah7rjjLYyipc9kKHEjTg8ILEgCITs5hgpZ74i0hdDCt1HCKezG4zev0FVNFSyBtw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0D8351F000DB;
-	Fri, 18 Dec 2026 05:14:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570877;
-	bh=bduVX8/Hty2LDK8S50Oe3FrJDaTx6TZANyH1VAM6LIg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gitPg/ZFJs3ibgQMPQgSd3VtZefzyEURFHSyGxMShfmmfIBE+j3o3/hPj8lLoVd/z
-	 Bytk2yM5WO1d9JwwUSBZqsLymor2RJvnifnk8SaqRy+v8HSO3YypMW8vTAJvf8b5SJ
-	 y+BOFk4RHOD+xbV2G5lvGxoGeA4PvTio9K+z6z7XNdsMwJSh26aW/hL9jlaq8ebvcx
-	 3vHxjJTa0ENqf+CXmh34Vm8PWjtqr8MznPgcZqP9Hy/CUgczd0wWb/1+wUiEWDMk5q
-	 aojLek64gc/0sEpSuhxqDorBICsxH2wT7TxhUMPXMefTAiKAJHND6gVr3U1a08DHRj
-	 1eAHkZQUSTlcg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 922E7495FF;
-	Fri, 18 Dec 2026 05:14:35 +0000 (UTC)
-From: NanamiKite via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Fri, 18 Dec 2026 13:14:23 +0800
-Subject: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JNdMI0T5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e+0hgh9xaH95qAhf/Xdylcoe3cnQfFTWmV1UZqyr3EyY7VcaEhB3sJJ2RDlrPIJtzQcfALWVTWTsjjB5TAjkaetHbJDwLmiXUZaE3R2u/pIQtjw041rKX/AWQyVEVANE2BcjDQWJUraircVgYhH6e54diy7x5Xk4CSn5iP7RQUsFa2THijKhupZ+GGCWo5jfgZNOgUSmsSeOHXYQgWd9kyn6WKy6PZRwYaC7Ee+YQ3hZVDXmPkGVg5CH1Up/ZWIljG0+8wMHhR/vB9d3YmQRObxwmr8xWx4p9xQD0memi/xSuvCPAmOV1i5SHjoPJvqiWWv/RGCgc/GX96bKhNdawQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=kWaR6orm15wgpcVZaniUiR+1S+MjtxHaTyoXZmHynstiAT4DFRY7bbprkjP2e/SEtL2CodAlQ3LCqrU9PhDShVYjB/Wo10/1kOkBbadIT+IvZJoJrDexnarMVa4w3JV+x1Y+CjaUFwNmu5TWw/Gy1iYj2ciUa0AvFbe12bGHiZ6BOP8OF1mnB/GeFaW3xnrUWCg2Dp8GeEqoAuQ5k0l+51UfcIzXqa7K2EdncujRAg69fhG26vJ+y67rVf8W79DnorLUmTc9/w8wQf5whYROjh+BBZIkPIq37l5DbKZBpG1qQRI7xg08w9zQXvfehxypECvls/7NIqwAfJxi035yEg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=JNdMI0T5WWZXLsdC+FY/wTIQKnarngb9gP4gB/iqlQMtyZ8w7IP/86W9a6N/arrvIp5tQGIZ6P9iT3sXdoJiujV3iLJMVr1AYRtV72df2TBEq0yam3L5HooyWpNcSRgqVOjxU2SeWipD2AkdzZVCF0eYJpxPHVHfdTP1XRPIGWk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com (2603:10b6:8:4be::21)
+ by DS7PR12MB6166.namprd12.prod.outlook.com (2603:10b6:8:99::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 05:24:33 +0000
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543]) by DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543%2]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 05:24:33 +0000
+Message-ID: <5772e533-8237-4a9e-bf1c-f30141935782@amd.com>
+Date: Fri, 18 Dec 2026 10:54:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN Endpoint
+ Ethernet MAC
+To: Rob Herring <robh@kernel.org>, Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Michal Simek <michal.simek@amd.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ git@amd.com, neelisrinivas18@gmail.com
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+ <20261217153430.GA177601-robh@kernel.org>
+Content-Language: en-US
+From: "Neeli, Srinivas" <srneeli@amd.com>
+In-Reply-To: <20261217153430.GA177601-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0016.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:177::14) To DS4PR12MB740486.namprd12.prod.outlook.com
+ (2603:10b6:8:4be::21)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,766 +111,422 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
-In-Reply-To: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Siratul Islam <siratul.islam@linux.dev>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, NanamiKite <nanami@yosoro.hk>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570873; l=22097;
- i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=EQ24CLtggfswkl7nrR9cnumCTCr6Xp8xDKc5mFpl9h4=;
- b=dIoT3+saBO+ntqfU9CyXrQ0Tz5cSp/SxxATAs/yDVwDwsBCGo6dWJqBSLP2K0brTmCJB35K0l
- JKQBXeus+j9A9zAAerMtSZ3S+D9vOdpGw7U9Jg+mWGFvOSVmZ43V0M2
-X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
- pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
-X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
- auth_id=1742
-X-Original-From: NanamiKite <nanami@yosoro.hk>
-Reply-To: nanami@yosoro.hk
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|DS7PR12MB6166:EE_
+X-MS-Office365-Filtering-Correlation-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|6133799003|56012099006|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	cMXuczpxBB3NHhLkW9jg64jc7ZRFtZXInABwl1JnHu+DOnms7B1qMnoDaajDoyvGan3SZbTuI1dq6Fkf+Q8TNO2cDPp7a3aNaxa7Ap6gf30eUMPZnS/AHH3SkHjSf1KC6kXmjSbANUthofELeyi+wQ1JkL0MVUoxRjq1dXgPbmAt6DTybMdz1SU3JBs4wTh/DmbV/N7gS9iUgPR/pgM/s8vqcqU6pAwvtUBkdDL9DDxDzJZOvkwp25GaqC9fDyIZPwOw5laii/fszgytwE3PmUNSsU0F7Ln1PzOhp89tIZ1JQ0vUGP6EEIFmaj0k7s5GQwNwNe3gFZDmZrAg78wcDNUrqAM/6EO0NvEUDnQqokP22CFMHrOk/yHzGLgJKB1qFbIi7BOjTHUZfC7zJ+SVAB4M65KCZ02Va0HwIvfrcWxrZUO3a7rxztC4DrceBQ/1qHc/PMa4i2yEsYxWew+wdq61aNaubVzqMzys0ylV8kiM7250/Lwz/x2opnQEw4wH8kuG39bbTkPHHN+9eVSYYJoVtkIK5aVVP9NVM5GKqOVM8SoxNrbLS2fnxMRshilatN+1ff9750wKcxGSSjsaEiODqk9kzBURjPBmNg0i9zg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MFhzMnAwTkdPUmtvSVM1VHM0Q3BVOGNkOXNjcVBsOUFVQUplZnFQNkNTalg1?=
+ =?utf-8?B?dU1wRTJoTi9EdDNQSUE0Lzg4RzdqU2VFczI1bm91dXU1NENuRzVEdjdja1FZ?=
+ =?utf-8?B?MzVmU0gyTXNSRTIwTkF0TjZXN2g0QTZLV2FPM1pVTG1WOVN5dnA4VFBDdHFX?=
+ =?utf-8?B?RTRQZGdqK1VXQkM0cDg0UjFQRFR2MzBnSTErUlJaSjI0L2t3cWFJaWpYMTZB?=
+ =?utf-8?B?bTZvUzF6cEk5aHBXZ0N1a1pxV1dFODk5Z0x0V3dzSUQxdVBHQkFLSFhKd1VF?=
+ =?utf-8?B?VFBVMFcraUFHSmlPeUNFZjNrYUJ6QjJRRUtBYTFrUFNiUnhjTHF5SzRiVXd3?=
+ =?utf-8?B?QkM5VSszTzBFdFB3SWZyYi9vR0pPaXpIK2haaTUvZ09NbERRVHhIZkJkZklG?=
+ =?utf-8?B?enJ1ODFhQXhkMmVpdzdHa2U2M2p2dDhiRDFNTkFvcWl3T0cxNFFiMytCNjJK?=
+ =?utf-8?B?SnlqVXd5LzlxQ2QvTWRRdWtUVFlBTzg2OVovSi9IamNKZE80LzlaZlE0UWJK?=
+ =?utf-8?B?b01WU2pSb0RvZWFESTgwT2ZTbjRNVnZTSnNZTXNNYU1mbEc0Z3Z2VVNia1E4?=
+ =?utf-8?B?ZlFKSkIyWkpxbzRyT2dnYjV6V0xmdHo0RnpQampMdWtiYXZlYjk1M3B3cUhY?=
+ =?utf-8?B?dC9FRTNuTUFOdEMzWGFOQ21lZkNsNitzeWR5T1Vsa1d6MlhiQjFQU1hoUXZx?=
+ =?utf-8?B?c2tFMS9FM0liN1lmTjRvOExtejFseHlmWDdKT3hDd3ZJalF0cmpsTHVxdjRr?=
+ =?utf-8?B?Zk5HR21abXZqWW41c2J2MUQxNFY3TVVuSVZEUVFESTExZld6TzZNTnVQQjJt?=
+ =?utf-8?B?S3VGTXhJSC9DSTJEdGxjTFZwRmY1UW5jSVVxWHhRRmhoWDN1MEl1bTBNczlT?=
+ =?utf-8?B?MUs1ekVHdkx1RU1Kd1AvQ01PcndDZGlGQnR2c0tSVGplUFBMcW9raFk3S3R1?=
+ =?utf-8?B?V21XUGVzSnQ1WStQcjZRZlRVRENWNjYvSFBRc1ZQUFMwa1NGQ1VkQ2JqZ0t4?=
+ =?utf-8?B?dEp4VWpBRFpZR0hvNXErYUVmT1VZV0VpYVFxR0tLTmtrVHU5and2N2hkSEFQ?=
+ =?utf-8?B?ZzdrTzFjVGtzOXZTRXVURDRiekhtUEk1Q0xua0pRZTZpRWhXV0tOQ1g5MDU2?=
+ =?utf-8?B?b21sMldEKzJIZks5ZjJxanhodVNqY3RZY2YzSlQ4UmozS3NYYkIyRjdPTlQ0?=
+ =?utf-8?B?V0k5SFdSdEtObWRRY1dZUEhTSDBVejZXeHNLaER1RU5rZHVrUG4yQVFaalVY?=
+ =?utf-8?B?ckhHMklNKzFVb1M4QS9uWjFXWlpSY1d5YWhqTzVMUzdTZ1YzOE9LaXZVS21U?=
+ =?utf-8?B?YTNDeEFNSmdVUzR0eHcyOWo2OTVwUXdoZlRNMzVKTzRuM1BTOUdpeUk4RXVT?=
+ =?utf-8?B?RnlBRXhmWUt6REpnUHZvQTZzNWxYTitlZ0FKWUFTNllSeEQ5WU1Jc28zd0dv?=
+ =?utf-8?B?Z3MxUXJvODM4ZXFhZU9sYzBMUGFKZG9oQlVHNng3ZWliekJPSDQrbGFyWjdL?=
+ =?utf-8?B?dWFTMGhIRzYwNy9rbElCcG1YQ2pXZXRtNTVVcG1ZRzZvcjk5K3JKaTFnVncw?=
+ =?utf-8?B?K1VSb2xLOUtCSWV4b3FLVk5zY2pVbWhwMUgrZUVMZEFHRWpDMnhQZzlUcnA5?=
+ =?utf-8?B?eENxUU5HZkZmdEZaQUh3R0ZCK0JXRm9lUlZPVEd5QS9OMXpPTWp0bDg2S2dm?=
+ =?utf-8?B?RjZETjF2Y1lIVExUS01HeFVZOUxDQlJkK2dvZjdyaVRpdFRCUVQrZlV1WXE5?=
+ =?utf-8?B?VEtQNVBlTlR5Z2c4UGZ2dWNZOGNmK1J1QnNXS3ZwYWtTVTcyanAwOFN4VDk5?=
+ =?utf-8?B?RUsrNk5BVmR1dWtjQkFzS3IvMTJXRFdEcGZvYlBIYTZxNVNUTFlmM0NqbkpY?=
+ =?utf-8?B?TElqSnVodi9lYzRiRWx2STZLbTRPVmxNWWtRMms4NDVMMk5vWjZLTGNSTW15?=
+ =?utf-8?B?ME1pZStQdmJneFpYSUFQUkVoVTBGbnBZemV0dnlJZG1iMjM3S2VUTXVuVjND?=
+ =?utf-8?B?cnNHMnBXWkFnN1lUMWV3andxMFcvOVIrNFF0aERQQWh3N0tFeWcyY29nY3BV?=
+ =?utf-8?B?aERlMTZoUzZYT0pQQVdncTllL1lCV3ZGeUVEUWJETWxuaTRXdkpkdHJrWWt1?=
+ =?utf-8?B?YzEwdXBSdStxdlNKSWpZbWErRi9yZDBxcjExMWRqd2syY1JNMERsaVJEVlNQ?=
+ =?utf-8?B?WThWcmxTT1l3TnZ1Z1Y5MHB0TDlXQ045L2l2Zyt0Qjd0VjUvdUZKeXRoeDh4?=
+ =?utf-8?B?ekxqU2pRc3BqeVFZN1k1RitJM1dmN0dmbkpyc3FPQXZBVFhuVDB6WGtCNTF1?=
+ =?utf-8?B?UFNoUHVCWlJzVzlKSy9rT3I1RUhIcGRRbHl6dVBHN2hBU25UWTJFUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB740486.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:24:33.2065
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fBKJvztGfAvZVErd6hChVCyS3TacOLTd78Oh3CnN8+MriSyijBt788OvHReKV9cr
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6166
 
-From: NanamiKite <nanami@yosoro.hk>
+Hi Rob,
 
-Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-with scale, shared 6DOF ODR configuration, and mount-matrix.
+On 12/17/2026 9:04 PM, Rob Herring wrote:
+> On Wed, Dec 16, 2026 at 11:30:58PM +0530, Srinivas Neeli wrote:
+>> Add a binding for the Xilinx TSN Endpoint Ethernet MAC IP. The
+>> top-level node describes the IP wrapper, which owns the six shared
+>> IP clocks and the xlnx,num-priorities parameter, and has two
+>> children:
+>>
+>>    - xlnx,tsn-ep-mac: the endpoint MAC, owning the host-side DMA
+>>      channels (dmas / dma-names / tx-queues-config).
+>>
+>>    - xlnx,tsn-switch: the three-port Ethernet switch covering the
+>>      switch fabric and the two per-MAC register windows. The MDIO
+>>      controller and PTP block of each MAC sit at fixed offsets inside
+>>      that MAC's window. Each external ethernet-port node holds its
+>>      MAC's interrupts and an mdio child for its MDIO bus, and references
+>>      its PHY through phy-handle. The PTP timer interrupt is shared by
+>>      the switch and stays on the switch node.
+>>
+>> Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+>>
+>> ---
+>> Changes in v5:
+>> - Move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of each
+>>    MAC into the matching ethernet-port node. Keep the PTP timer interrupt
+>>    on the switch node. The MAC register windows stay on the switch node,
+>>    as reg in a DSA port node is the port number.
+> I don't understand why the MAC is split up like this. I assume there was
+> some reason, but no link to v4 here.
+Sorry, I missed including the v4 link to the binding patch.
 
-This initial submission covers I2C direct-mode reads and keeps both
-sensors enabled while bound; hardware FIFO buffering and runtime PM are
-left for follow-up patches.
+   During the v4 review, Andrew suggested moving the MDIO controller and
+   PTP block, which are per-MAC resources, from the switch node to their
+   respective MAC port nodes [1].
 
-Datasheet: https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf
-Signed-off-by: NanamiKite <nanami@yosoro.hk>
----
- MAINTAINERS                |   1 +
- drivers/iio/imu/Kconfig    |  12 +
- drivers/iio/imu/Makefile   |   1 +
- drivers/iio/imu/qmi8658c.c | 658 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 672 insertions(+)
+   Accordingly, in v5, we moved each MAC's MDIO bus, PTP RX and PTP TX
+   interrupts, and MAC interrupt to the corresponding ethernet-port node.
+   The PTP timer interrupt is shared by the switch and therefore remains
+   in the switch node.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 99edbd648..5387cf163 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23147,6 +23147,7 @@ QST QMI8658C 6-AXIS IMU DRIVER
- M:	NanamiKite <nanami@yosoro.hk>
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
-+F:	drivers/iio/imu/qmi8658c.c
- 
- QT1010 MEDIA DRIVER
- L:	linux-media@vger.kernel.org
-diff --git a/drivers/iio/imu/Kconfig b/drivers/iio/imu/Kconfig
-index 8bab4616b..49aa38176 100644
---- a/drivers/iio/imu/Kconfig
-+++ b/drivers/iio/imu/Kconfig
-@@ -113,6 +113,18 @@ source "drivers/iio/imu/inv_icm42607/Kconfig"
- source "drivers/iio/imu/inv_icm45600/Kconfig"
- source "drivers/iio/imu/inv_mpu6050/Kconfig"
- 
-+config QMI8658C
-+	tristate "QST QMI8658C 6-Axis IMU driver"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say yes here to build support for the QST QMI8658C 6-axis inertial
-+	  measurement unit (3-axis accelerometer, 3-axis gyroscope, and
-+	  on-chip temperature sensor) connected via I2C.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called qmi8658c.
-+
- config SMI240
- 	tristate "Bosch Sensor SMI240 Inertial Measurement Unit"
- 	depends on SPI
-diff --git a/drivers/iio/imu/Makefile b/drivers/iio/imu/Makefile
-index 3268dc237..d60b21a71 100644
---- a/drivers/iio/imu/Makefile
-+++ b/drivers/iio/imu/Makefile
-@@ -31,6 +31,7 @@ obj-y += inv_mpu6050/
- 
- obj-$(CONFIG_KMX61) += kmx61.o
- 
-+obj-$(CONFIG_QMI8658C) += qmi8658c.o
- obj-$(CONFIG_SMI240) += smi240.o
- 
- obj-y += smi330/
-diff --git a/drivers/iio/imu/qmi8658c.c b/drivers/iio/imu/qmi8658c.c
-new file mode 100644
-index 000000000..d897004cd
---- /dev/null
-+++ b/drivers/iio/imu/qmi8658c.c
-@@ -0,0 +1,658 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * QST QMI8658C 6-Axis IMU driver
-+ *
-+ * Copyright (C) 2026 NanamiKite <nanami@yosoro.hk>
-+ *
-+ * Datasheet:
-+ * <https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datasheet%20Rev%20A%20%281%29.pdf>
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device/devres.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/time.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <asm/byteorder.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define QMI8658C_REG_WHO_AM_I		0x00
-+#define   QMI8658C_WHO_AM_I_VAL		0x05
-+
-+#define QMI8658C_REG_REVISION_ID	0x01
-+
-+#define QMI8658C_REG_CTRL1		0x02
-+#define   QMI8658C_CTRL1_ADDR_AI	BIT(6)
-+#define   QMI8658C_CTRL1_SENSOR_DISABLE	BIT(0)
-+
-+#define QMI8658C_REG_CTRL2		0x03
-+#define   QMI8658C_CTRL2_ACCEL_FS_MASK	GENMASK(6, 4)
-+#define   QMI8658C_CTRL2_ACCEL_ODR_MASK	GENMASK(3, 0)
-+
-+#define QMI8658C_REG_CTRL3		0x04
-+#define   QMI8658C_CTRL3_GYRO_FS_MASK	GENMASK(6, 4)
-+#define   QMI8658C_CTRL3_GYRO_ODR_MASK	GENMASK(3, 0)
-+
-+#define QMI8658C_REG_CTRL7		0x08
-+#define   QMI8658C_CTRL7_GYRO_EN	BIT(1)
-+#define   QMI8658C_CTRL7_ACCEL_EN	BIT(0)
-+
-+#define QMI8658C_REG_STATUS0		0x2e
-+#define   QMI8658C_STATUS0_GDA		BIT(1)
-+#define   QMI8658C_STATUS0_ADA		BIT(0)
-+#define   QMI8658C_STATUS0_DATA_READY	(QMI8658C_STATUS0_ADA |		\
-+					 QMI8658C_STATUS0_GDA)
-+
-+#define QMI8658C_REG_TEMP_L		0x33
-+#define QMI8658C_REG_AX_L		0x35
-+#define QMI8658C_REG_AY_L		0x37
-+#define QMI8658C_REG_AZ_L		0x39
-+#define QMI8658C_REG_GX_L		0x3b
-+#define QMI8658C_REG_GY_L		0x3d
-+#define QMI8658C_REG_GZ_L		0x3f
-+#define QMI8658C_REG_GZ_H		0x40
-+
-+#define QMI8658C_REG_RESET		0x60
-+#define   QMI8658C_RESET_CMD		0xb0
-+
-+#define QMI8658C_RESET_DELAY_US		(20 * USEC_PER_MSEC)
-+#define QMI8658C_READY_POLL_US		(10 * USEC_PER_MSEC)
-+#define QMI8658C_READY_TIMEOUT_US	(500 * USEC_PER_MSEC)
-+
-+#define QMI8658C_TEMP_SENSITIVITY	256
-+#define QMI8658C_ODR_6DOF_MIN_REG	8
-+
-+#define QMI8658C_DEFAULT_ACCEL_FS_IDX	0 /* +/-2 g */
-+#define QMI8658C_DEFAULT_GYRO_FS_IDX	4 /* +/-256 dps */
-+#define QMI8658C_DEFAULT_ODR_IDX	3 /* 224.2 Hz */
-+
-+struct qmi8658c_data {
-+	struct regmap *regmap;
-+	struct iio_mount_matrix orientation;
-+	/* Serialize CTRL2/CTRL3 updates, raw reads, and mutable state below */
-+	struct mutex lock;
-+	unsigned int accel_fs_idx;
-+	unsigned int gyro_fs_idx;
-+	unsigned int odr_idx;
-+	bool ready;
-+};
-+
-+/*
-+ * Accelerometer full-scale sensitivity: 16384, 8192, 4096, 2048 LSB/g.
-+ * Values in m/s^2 per LSB (9.80665 / sensitivity) in ascending order.
-+ */
-+static const int qmi8658c_accel_scales[][2] = {
-+	{ 0, 598550 },	/* +/-2 g */
-+	{ 0, 1197101 },	/* +/-4 g */
-+	{ 0, 2394202 },	/* +/-8 g */
-+	{ 0, 4788403 },	/* +/-16 g */
-+};
-+
-+/*
-+ * Gyroscope full-scale sensitivity: 2048 .. 32 LSB/dps.
-+ * Values in rad/s per LSB ((pi / 180) / sensitivity) in ascending order.
-+ */
-+static const int qmi8658c_gyro_scales[][2] = {
-+	{ 0, 8522 },	/* +/-16 dps */
-+	{ 0, 17044 },	/* +/-32 dps */
-+	{ 0, 34088 },	/* +/-64 dps */
-+	{ 0, 68177 },	/* +/-128 dps */
-+	{ 0, 136354 },	/* +/-256 dps */
-+	{ 0, 272708 },	/* +/-512 dps */
-+	{ 0, 545415 },	/* +/-1024 dps */
-+};
-+
-+/*
-+ * 6DOF Output Data Rates (Hz) in ascending order.
-+ * Index i maps to register field (QMI8658C_ODR_6DOF_MIN_REG - i).
-+ */
-+static const int qmi8658c_samp_freqs[][2] = {
-+	{ 28, 25000 },
-+	{ 56, 50000 },
-+	{ 112, 100000 },
-+	{ 224, 200000 },
-+	{ 448, 400000 },
-+	{ 896, 800000 },
-+	{ 1793, 600000 },
-+	{ 3587, 200000 },
-+	{ 7174, 400000 },
-+};
-+
-+static const struct regmap_range qmi8658c_rd_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_WHO_AM_I, QMI8658C_REG_CTRL3),
-+	regmap_reg_range(QMI8658C_REG_CTRL7, QMI8658C_REG_CTRL7),
-+	regmap_reg_range(QMI8658C_REG_STATUS0, QMI8658C_REG_STATUS0),
-+	regmap_reg_range(QMI8658C_REG_TEMP_L, QMI8658C_REG_GZ_H),
-+};
-+
-+static const struct regmap_access_table qmi8658c_rd_table = {
-+	.yes_ranges = qmi8658c_rd_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_rd_ranges),
-+};
-+
-+static const struct regmap_range qmi8658c_wr_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_CTRL1, QMI8658C_REG_CTRL3),
-+	regmap_reg_range(QMI8658C_REG_CTRL7, QMI8658C_REG_CTRL7),
-+	regmap_reg_range(QMI8658C_REG_RESET, QMI8658C_REG_RESET),
-+};
-+
-+static const struct regmap_access_table qmi8658c_wr_table = {
-+	.yes_ranges = qmi8658c_wr_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_wr_ranges),
-+};
-+
-+static const struct regmap_range qmi8658c_precious_ranges[] = {
-+	regmap_reg_range(QMI8658C_REG_STATUS0, QMI8658C_REG_STATUS0),
-+};
-+
-+static const struct regmap_access_table qmi8658c_precious_table = {
-+	.yes_ranges = qmi8658c_precious_ranges,
-+	.n_yes_ranges = ARRAY_SIZE(qmi8658c_precious_ranges),
-+};
-+
-+static const struct regmap_config qmi8658c_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = QMI8658C_REG_RESET,
-+	.rd_table = &qmi8658c_rd_table,
-+	.wr_table = &qmi8658c_wr_table,
-+	.precious_table = &qmi8658c_precious_table,
-+};
-+
-+static const struct iio_mount_matrix *
-+qmi8658c_get_mount_matrix(const struct iio_dev *indio_dev,
-+			  const struct iio_chan_spec *chan)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	return &data->orientation;
-+}
-+
-+static const struct iio_chan_spec_ext_info qmi8658c_ext_info[] = {
-+	IIO_MOUNT_MATRIX(IIO_SHARED_BY_DIR, qmi8658c_get_mount_matrix),
-+	{ }
-+};
-+
-+#define QMI8658C_CHANNEL(_type, _axis, _reg) {				\
-+	.type = _type,							\
-+	.modified = 1,							\
-+	.channel2 = IIO_MOD_##_axis,					\
-+	.address = _reg,						\
-+	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),			\
-+	.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),		\
-+	.info_mask_shared_by_type_available = BIT(IIO_CHAN_INFO_SCALE),	\
-+	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
-+	.info_mask_shared_by_all_available =				\
-+		BIT(IIO_CHAN_INFO_SAMP_FREQ),				\
-+	.ext_info = qmi8658c_ext_info,					\
-+}
-+
-+static const struct iio_chan_spec qmi8658c_channels[] = {
-+	QMI8658C_CHANNEL(IIO_ACCEL, X, QMI8658C_REG_AX_L),
-+	QMI8658C_CHANNEL(IIO_ACCEL, Y, QMI8658C_REG_AY_L),
-+	QMI8658C_CHANNEL(IIO_ACCEL, Z, QMI8658C_REG_AZ_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, X, QMI8658C_REG_GX_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, Y, QMI8658C_REG_GY_L),
-+	QMI8658C_CHANNEL(IIO_ANGL_VEL, Z, QMI8658C_REG_GZ_L),
-+	{
-+		.type = IIO_TEMP,
-+		.address = QMI8658C_REG_TEMP_L,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static int qmi8658c_find_table_idx(const int table[][2], size_t len,
-+				   int val, int val2)
-+{
-+	for (size_t i = 0; i < len; i++) {
-+		if (table[i][0] == val && table[i][1] == val2)
-+			return i;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int qmi8658c_read_raw_val(struct qmi8658c_data *data,
-+				 const struct iio_chan_spec *chan, int *val)
-+{
-+	struct regmap *map = data->regmap;
-+	__le16 raw;
-+	int ret;
-+
-+	guard(mutex)(&data->lock);
-+
-+	if (!data->ready) {
-+		unsigned int seen = 0, status;
-+
-+		/*
-+		 * Wait once for both sensors to produce their first sample
-+		 * after probe. Accumulate observed bits across polls because
-+		 * reading STATUS0 was observed on tested silicon to clear
-+		 * asserted bits (unspecified in Table 24).
-+		 */
-+		ret = regmap_read_poll_timeout(map, QMI8658C_REG_STATUS0,
-+					       status,
-+					       ((seen |= status) &
-+						QMI8658C_STATUS0_DATA_READY) ==
-+					       QMI8658C_STATUS0_DATA_READY,
-+					       QMI8658C_READY_POLL_US,
-+					       QMI8658C_READY_TIMEOUT_US);
-+		if (ret)
-+			return ret;
-+
-+		data->ready = true;
-+	}
-+
-+	ret = regmap_bulk_read(map, chan->address, &raw, sizeof(raw));
-+	if (ret)
-+		return ret;
-+
-+	*val = sign_extend32(le16_to_cpu(raw), 15);
-+
-+	return IIO_VAL_INT;
-+}
-+
-+static int qmi8658c_read_raw(struct iio_dev *indio_dev,
-+			     const struct iio_chan_spec *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		return qmi8658c_read_raw_val(data, chan, val);
-+	case IIO_CHAN_INFO_SCALE:
-+		switch (chan->type) {
-+		case IIO_ACCEL: {
-+			guard(mutex)(&data->lock);
-+
-+			*val = qmi8658c_accel_scales[data->accel_fs_idx][0];
-+			*val2 = qmi8658c_accel_scales[data->accel_fs_idx][1];
-+
-+			return IIO_VAL_INT_PLUS_NANO;
-+		}
-+		case IIO_ANGL_VEL: {
-+			guard(mutex)(&data->lock);
-+
-+			*val = qmi8658c_gyro_scales[data->gyro_fs_idx][0];
-+			*val2 = qmi8658c_gyro_scales[data->gyro_fs_idx][1];
-+
-+			return IIO_VAL_INT_PLUS_NANO;
-+		}
-+		case IIO_TEMP:
-+			*val = MILLI;
-+			*val2 = QMI8658C_TEMP_SENSITIVITY;
-+
-+			return IIO_VAL_FRACTIONAL;
-+		default:
-+			return -EINVAL;
-+		}
-+	case IIO_CHAN_INFO_SAMP_FREQ: {
-+		guard(mutex)(&data->lock);
-+
-+		*val = qmi8658c_samp_freqs[data->odr_idx][0];
-+		*val2 = qmi8658c_samp_freqs[data->odr_idx][1];
-+
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_set_scale(struct qmi8658c_data *data,
-+			      enum iio_chan_type type, int val, int val2)
-+{
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	int idx, ret;
-+
-+	switch (type) {
-+	case IIO_ACCEL: {
-+		idx = qmi8658c_find_table_idx(qmi8658c_accel_scales,
-+					      ARRAY_SIZE(qmi8658c_accel_scales),
-+					      val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+
-+		odr_field = QMI8658C_ODR_6DOF_MIN_REG - data->odr_idx;
-+		ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, idx) |
-+		       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+		ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+		if (ret)
-+			return ret;
-+
-+		data->accel_fs_idx = idx;
-+
-+		return 0;
-+	}
-+	case IIO_ANGL_VEL: {
-+		idx = qmi8658c_find_table_idx(qmi8658c_gyro_scales,
-+					      ARRAY_SIZE(qmi8658c_gyro_scales),
-+					      val, val2);
-+		if (idx < 0)
-+			return idx;
-+
-+		guard(mutex)(&data->lock);
-+
-+		odr_field = QMI8658C_ODR_6DOF_MIN_REG - data->odr_idx;
-+		ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, idx) |
-+		       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+		ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+		if (ret)
-+			return ret;
-+
-+		data->gyro_fs_idx = idx;
-+
-+		return 0;
-+	}
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_set_samp_freq(struct qmi8658c_data *data, int val, int val2)
-+{
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	int idx, ret;
-+
-+	idx = qmi8658c_find_table_idx(qmi8658c_samp_freqs,
-+				      ARRAY_SIZE(qmi8658c_samp_freqs),
-+				      val, val2);
-+	if (idx < 0)
-+		return idx;
-+
-+	odr_field = QMI8658C_ODR_6DOF_MIN_REG - idx;
-+
-+	guard(mutex)(&data->lock);
-+
-+	/*
-+	 * Keep accelerometer and gyroscope at the same ODR: in 6DOF mode both
-+	 * sensors derive their rates from the gyroscope clock (Section 5.3),
-+	 * and matching ODRs are required for untagged 6DOF FIFO frames
-+	 * (Section 8.2). Configuration registers do not support burst writes
-+	 * and must be written in single-cycle mode (Section 16.1).
-+	 */
-+	ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+	if (ret)
-+		return ret;
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+	if (ret)
-+		return ret;
-+
-+	data->odr_idx = idx;
-+
-+	return 0;
-+}
-+
-+static int qmi8658c_write_raw(struct iio_dev *indio_dev,
-+			      const struct iio_chan_spec *chan,
-+			      int val, int val2, long mask)
-+{
-+	struct qmi8658c_data *data = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return qmi8658c_set_scale(data, chan->type, val, val2);
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		return qmi8658c_set_samp_freq(data, val, val2);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_write_raw_get_fmt(struct iio_dev *indio_dev,
-+				      const struct iio_chan_spec *chan,
-+				      long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		return IIO_VAL_INT_PLUS_NANO;
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		return IIO_VAL_INT_PLUS_MICRO;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int qmi8658c_read_avail(struct iio_dev *indio_dev,
-+			       const struct iio_chan_spec *chan,
-+			       const int **vals, int *type, int *length,
-+			       long mask)
-+{
-+	switch (mask) {
-+	case IIO_CHAN_INFO_SCALE:
-+		switch (chan->type) {
-+		case IIO_ACCEL:
-+			*vals = (const int *)qmi8658c_accel_scales;
-+			*type = IIO_VAL_INT_PLUS_NANO;
-+			*length = ARRAY_SIZE(qmi8658c_accel_scales) * 2;
-+			return IIO_AVAIL_LIST;
-+		case IIO_ANGL_VEL:
-+			*vals = (const int *)qmi8658c_gyro_scales;
-+			*type = IIO_VAL_INT_PLUS_NANO;
-+			*length = ARRAY_SIZE(qmi8658c_gyro_scales) * 2;
-+			return IIO_AVAIL_LIST;
-+		default:
-+			return -EINVAL;
-+		}
-+	case IIO_CHAN_INFO_SAMP_FREQ:
-+		*vals = (const int *)qmi8658c_samp_freqs;
-+		*type = IIO_VAL_INT_PLUS_MICRO;
-+		*length = ARRAY_SIZE(qmi8658c_samp_freqs) * 2;
-+		return IIO_AVAIL_LIST;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info qmi8658c_info = {
-+	.read_raw = qmi8658c_read_raw,
-+	.write_raw = qmi8658c_write_raw,
-+	.write_raw_get_fmt = qmi8658c_write_raw_get_fmt,
-+	.read_avail = qmi8658c_read_avail,
-+};
-+
-+static void qmi8658c_power_down(void *ctx)
-+{
-+	struct qmi8658c_data *data = ctx;
-+	struct regmap *map = data->regmap;
-+
-+	/*
-+	 * Disable accelerometer and gyroscope (CTRL7 = 0), then disable the
-+	 * internal high-speed oscillator to enter Power-Down mode (Table 31).
-+	 */
-+	regmap_write(map, QMI8658C_REG_CTRL7, 0);
-+	regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_SENSOR_DISABLE);
-+}
-+
-+static int qmi8658c_chip_init(struct qmi8658c_data *data)
-+{
-+	struct device *dev = regmap_get_device(data->regmap);
-+	struct regmap *map = data->regmap;
-+	unsigned int odr_field;
-+	unsigned int ctrl;
-+	unsigned int val;
-+	bool change;
-+	int ret;
-+
-+	odr_field = QMI8658C_ODR_6DOF_MIN_REG - QMI8658C_DEFAULT_ODR_IDX;
-+
-+	ret = regmap_read(map, QMI8658C_REG_WHO_AM_I, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read WHO_AM_I register\n");
-+
-+	if (val != QMI8658C_WHO_AM_I_VAL)
-+		dev_info(dev, "Unexpected WHO_AM_I value: 0x%02x\n", val);
-+
-+	ret = regmap_read(map, QMI8658C_REG_REVISION_ID, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read REVISION_ID register\n");
-+
-+	dev_dbg(dev, "QMI8658C revision ID: 0x%02x\n", val);
-+
-+	/*
-+	 * Exit Power-Down before soft reset: on tested silicon, a reset
-+	 * written while SensorDisable = 1 stayed pending until SensorDisable
-+	 * was cleared and then wiped CTRL1 back to 0x20. After exiting
-+	 * Power-Down, wait t0 (max 15 ms) before writing RESET (Section 7.3).
-+	 */
-+	ret = regmap_update_bits_check(map, QMI8658C_REG_CTRL1,
-+				       QMI8658C_CTRL1_SENSOR_DISABLE, 0,
-+				       &change);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to clear SensorDisable\n");
-+
-+	if (change)
-+		fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	ret = regmap_write(map, QMI8658C_REG_RESET, QMI8658C_RESET_CMD);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Soft reset failed\n");
-+
-+	/*
-+	 * Soft reset: ~200 us startup (Section 3.3.1) + max 15 ms init
-+	 * (Table 7, Section 7.4).
-+	 */
-+	fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	/* Enable auto-increment and clear default big-endian bit */
-+	ret = regmap_write(map, QMI8658C_REG_CTRL1, QMI8658C_CTRL1_ADDR_AI);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL1\n");
-+
-+	data->accel_fs_idx = QMI8658C_DEFAULT_ACCEL_FS_IDX;
-+	data->gyro_fs_idx = QMI8658C_DEFAULT_GYRO_FS_IDX;
-+	data->odr_idx = QMI8658C_DEFAULT_ODR_IDX;
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL2\n");
-+
-+	ctrl = FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-+	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-+	ret = regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure CTRL3\n");
-+
-+	/* Keep accelerometer and gyroscope enabled while bound for 6DOF ODRs */
-+	ret = regmap_write(map, QMI8658C_REG_CTRL7,
-+			   QMI8658C_CTRL7_ACCEL_EN | QMI8658C_CTRL7_GYRO_EN);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable sensors\n");
-+
-+	return 0;
-+}
-+
-+static int qmi8658c_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct qmi8658c_data *data;
-+	struct iio_dev *indio_dev;
-+	struct regmap *map;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	map = devm_regmap_init_i2c(client, &qmi8658c_regmap_config);
-+	if (IS_ERR(map))
-+		return dev_err_probe(dev, PTR_ERR(map), "Failed to initialize regmap\n");
-+
-+	data = iio_priv(indio_dev);
-+	data->regmap = map;
-+
-+	ret = devm_mutex_init(dev, &data->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = iio_read_mount_matrix(dev, &data->orientation);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read mount matrix\n");
-+
-+	/* Power VDDIO no later than VDD (Section 3.3.3) */
-+	ret = devm_regulator_get_enable(dev, "vddio");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable vddio regulator\n");
-+
-+	ret = devm_regulator_get_enable(dev, "vdd");
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
-+
-+	/*
-+	 * POR: ~200 us startup (Section 3.3.1) + max 15 ms init
-+	 * (Table 7, Section 7.4).
-+	 */
-+	fsleep(QMI8658C_RESET_DELAY_US);
-+
-+	ret = qmi8658c_chip_init(data);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, qmi8658c_power_down, data);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = "qmi8658c";
-+	indio_dev->info = &qmi8658c_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->channels = qmi8658c_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(qmi8658c_channels);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id qmi8658c_of_match[] = {
-+	{ .compatible = "qstcorp,qmi8658c" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, qmi8658c_of_match);
-+
-+static const struct i2c_device_id qmi8658c_id[] = {
-+	{ .name = "qmi8658c" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, qmi8658c_id);
-+
-+static struct i2c_driver qmi8658c_driver = {
-+	.driver = {
-+		.name = "qmi8658c",
-+		.of_match_table = qmi8658c_of_match,
-+	},
-+	.probe = qmi8658c_probe,
-+	.id_table = qmi8658c_id,
-+};
-+module_i2c_driver(qmi8658c_driver);
-+
-+MODULE_AUTHOR("NanamiKite <nanami@yosoro.hk>");
-+MODULE_DESCRIPTION("QST QMI8658C 6-Axis IMU driver");
-+MODULE_LICENSE("GPL");
+   However, the MAC register regions remain in the switch node because
+   the reg property of a DSA port node represents the port number, as
+   defined in dsa-port.yaml. Consequently, the MAC register regions
+   continue to be described using the mac1 and mac2 entries in the switch
+   node's reg and reg-names properties.
 
--- 
-2.56.1
+   I will also combine the port 1 and port 2 schemas in v6, as suggested.
 
+   [1] 
+https://lore.kernel.org/all/ff25f481-3ea3-441c-826e-75c22b47fac3@lunn.ch/
+
+Thanks
+Neeli Srinivas
+>
+>> - Reference dsa-port.yaml from each ethernet-port node so the added port
+>>    properties are validated.
+>>
+>> Changes in v4:
+>> - Bound the queueN children from above as well as below. Each
+>>    xlnx,num-priorities branch now narrows patternProperties to
+>>    "^queue[0-N-1]$" and sets additionalProperties: false, so a device tree
+>>    that describes more queues than the IP has priorities is rejected at
+>>    dt_binding_check and the offending nodes are named. The driver keeps its
+>>    own check, since a device tree is not required to have been validated.
+>> - Clarify that each priority queue must use a distinct TX channel listed
+>>    in dma-names. The driver rejects two queues mapped to the same channel.
+>> - Add the optional xlnx,max-learning-entries switch property for the
+>>    per-port MAX_LEARNING_ENTRIES IP parameter (256 to 1920, default 1920).
+>>
+>> Changes in v3:
+>> - Rename ports to ethernet-ports and port@0..2 to ethernet-port@0..2, the
+>>    preferred names for a new binding.
+>> - Require reg on the CPU ethernet-port@0. dsa_switch_parse_ports_of() reads reg
+>>    from every port before classifying it, so a DT that omits reg on the CPU port
+>>    passes dt_binding_check but fails switch registration.
+>> - Pin reg to the unit address on the external ports. Replace the shared
+>>    ^port@[1-2]$ subschema with literal ethernet-port@1 (reg const 1) and
+>>    ethernet-port@2 (reg const 2), so the node name and reg value can no longer
+>>    disagree and each MAC/MDIO binds to the intended port.
+>> - Require queue0 in tx-queues-config. An empty node, or one without queue0,
+>>    is now rejected at dt_binding_check. The logical queue index is dense from
+>>    0, so queue0 is always present. The driver validates the full queue set.
+>> - Add contains rules to dma-names so a TX-only or RX-only list no longer
+>>    validates. At least one tx_chan and one rx_chan are required.
+>> - Tie the queueN children to xlnx,num-priorities. tx-queues-config now
+>>    requires queue0 and queue1, which hold for every allowed value, and for
+>>    each value 3 to 8 the schema requires queue0 through queueN-1. A device
+>>    tree with fewer queues than the IP has priorities is rejected at
+>>    dt_binding_check.
+>>
+>> Changes in v2:
+>> - Describe only the Bridged Endpoint configuration. The IP has so far been
+>>    simulated only as a bridged endpoint, so the binding and driver describe
+>>    that configuration alone. Support for an Endpoint-only design will be added
+>>    once that IP variant is simulated.
+>> - Rename ep-mac@ to ethernet@ and mdio-mac1/mdio-mac2 to mdio-1/mdio-2, and
+>>    anchor the node names (^ethernet@[0-9a-f]+$, ^switch@[0-9a-f]+$), per
+>>    ethernet-controller.yaml and mdio.yaml.
+>> - Cap TX at 8 and RX at 8 channels. The IP exposes 8 priorities, so it
+>>    drives at most 8 TX and 8 RX MCDMA channels. dma-names lists both
+>>    directions, so its combined maxItems is 16 (8 TX + 8 RX). V1 allowed up
+>>    to 16 per direction, which the hardware cannot use.
+>> - Set additionalProperties: false on tx-queues-config and its queue nodes.
+>> - Drop reg from the wrapper node. It has no registers of its own, ranges
+>>    already describes the child windows.
+>> - Add minItems: 7 to the switch interrupts to match interrupt-names.
+>> - Use a ^(ethernet-)?ports$ container with additionalProperties: false and its
+>>    own #address-cells/#size-cells, and require either ports or ethernet-ports.
+>> - Require ethernet on the CPU port@0.
+>> - Add reg (enum [1, 2]) on the external port@[1-2] ports and require reg,
+>>    phy-mode and phy-handle. MAC1 and MAC2 use gmii/rgmii/rgmii-id.
+>> - Require port@0, port@1 and port@2. The IP is a fixed three-port bridged
+>>    design (port@0 CPU, port@1 MAC1, port@2 MAC2), so a device tree missing
+>>    any of them cannot describe working hardware.
+>> - Add #address-cells and #size-cells (both const 1) on the wrapper node,
+>>    which the child ethernet@/switch@ windows need now that reg is dropped,
+>>    and set unevaluatedProperties: false on the endpoint node.
+>> ---
+>>   .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 557 +++++++++++++++++++++
+>>   MAINTAINERS                                        |   7 +
+>>   2 files changed, 564 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> new file mode 100644
+>> index 000000000000..a2f6ee5c351b
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> @@ -0,0 +1,557 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Xilinx TSN Endpoint Ethernet MAC
+>> +
+>> +description:
+>> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
+>> +  Networking (TSN) standards and provides low-latency network connectivity
+>> +  in the Bridged Endpoint configuration. The IP integrates a three-port
+>> +  switch, with two ports connected to the external network and one port
+>> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
+>> +  for connection to an external PHY, enabling full-duplex operation at
+>> +  100 Mb/s and 1 Gb/s speeds.
+>> +
+>> +maintainers:
+>> +  - Srinivas Neeli <srinivas.neeli@amd.com>
+>> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: GTX clock for transmitter logic and RTC
+>> +      - description: GTX 90-degree phase shifted clock for RGMII
+>> +      - description: Host RX FIFO clock
+>> +      - description: Host TX FIFO clock
+>> +      - description: Reference clock for IDELAY control
+>> +      - description: AXI-Lite register interface clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: gtx
+>> +      - const: gtx90
+>> +      - const: host_rxfifo
+>> +      - const: host_txfifo
+>> +      - const: ref
+>> +      - const: s_axi
+>> +
+>> +  ranges: true
+>> +
+>> +  '#address-cells':
+>> +    const: 1
+>> +
+>> +  '#size-cells':
+>> +    const: 1
+>> +
+>> +  xlnx,num-priorities:
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    minimum: 2
+>> +    maximum: 8
+>> +    description:
+>> +      Number of traffic classes (priorities) configured in the IP.
+>> +      This is an IP configuration parameter that determines the number of
+>> +      priority queues available for QoS scheduling. Traffic classes map to
+>> +      IEEE 802.1Q priority levels (0-7).
+>> +
+>> +patternProperties:
+>> +  "^ethernet@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/ethernet-controller.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Endpoint MAC sub-node. Provides the host-side data path through the
+>> +      DMA channels described by its dmas / dma-names.
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-ep-mac
+>> +
+>> +      reg:
+>> +        maxItems: 1
+>> +
+>> +      dmas:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +
+>> +      dma-names:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +        items:
+>> +          pattern: "^(tx|rx)_chan[0-7]$"
+>> +        allOf:
+>> +          - contains:
+>> +              pattern: "^tx_chan[0-7]$"
+>> +          - contains:
+>> +              pattern: "^rx_chan[0-7]$"
+>> +        description: |
+>> +          Names matching the entries in 'dmas', one per DMA channel and in
+>> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+>> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+>> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+>> +          "rx_chan0", "rx_chan1", ....
+>> +
+>> +      tx-queues-config:
+>> +        type: object
+>> +        additionalProperties: false
+>> +        description:
+>> +          TX queue configuration node that maps IP priority queues to
+>> +          DMA TX channels. The TSN IP supports multiple priority queues for
+>> +          QoS scheduling. Each priority queue must be described exactly
+>> +          once and map to a distinct TX channel listed in dma-names. Two
+>> +          queues must not use the same TX channel. The mapping need not
+>> +          follow the channel numbering. For example, queue0 with
+>> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
+>> +          for data transfer.
+>> +
+>> +        patternProperties:
+>> +          "^queue[0-7]$":
+>> +            type: object
+>> +            additionalProperties: false
+>> +
+>> +            description:
+>> +              Each subnode represents a priority queue. The
+>> +              xlnx,dma-channel-num property specifies which DMA TX channel
+>> +              (tx_chan0 to tx_chan7) is connected to this queue for
+>> +              transmitting packets.
+>> +            properties:
+>> +              xlnx,dma-channel-num:
+>> +                $ref: /schemas/types.yaml#/definitions/uint32
+>> +                description:
+>> +                  DMA channel that transmits this priority queue, given as
+>> +                  the N of the tx_chanN entry in dma-names.
+>> +                minimum: 0
+>> +                maximum: 7
+>> +
+>> +            required:
+>> +              - xlnx,dma-channel-num
+>> +
+>> +        required:
+>> +          - queue0
+>> +          - queue1
+>> +
+>> +    required:
+>> +      - compatible
+>> +      - reg
+>> +      - dmas
+>> +      - dma-names
+>> +      - tx-queues-config
+>> +
+>> +  "^switch@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/dsa/dsa.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Three-port Ethernet switch sub-node. Contains the switch fabric
+>> +      register window and the two per-MAC register windows. Each per-MAC
+>> +      window houses an MDIO controller and a PTP register block at fixed
+>> +      offsets.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-switch
+>> +
+>> +      reg:
+>> +        items:
+>> +          - description: Switch fabric register window
+>> +          - description: MAC1 register window (includes MDIO and PTP)
+>> +          - description: MAC2 register window (includes MDIO and PTP)
+>> +
+>> +      reg-names:
+>> +        items:
+>> +          - const: switch
+>> +          - const: mac1
+>> +          - const: mac2
+>> +
+>> +      interrupts:
+>> +        maxItems: 1
+>> +
+>> +      interrupt-names:
+>> +        items:
+>> +          - const: ptp_timer
+>> +
+>> +      xlnx,max-learning-entries:
+>> +        $ref: /schemas/types.yaml#/definitions/uint32
+>> +        minimum: 256
+>> +        maximum: 1920
+>> +        default: 1920
+>> +        description:
+>> +          Maximum number of addresses the hardware address learning engine
+>> +          can learn on each network port (MAC1 and MAC2). This is the
+>> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
+>> +          reports it. The endpoint port does not take part in hardware
+>> +          address learning.
+>> +
+>> +      ethernet-ports:
+>> +        type: object
+>> +        additionalProperties: false
+>> +
+>> +        properties:
+>> +          '#address-cells':
+>> +            const: 1
+>> +
+>> +          '#size-cells':
+>> +            const: 0
+>> +
+>> +          ethernet-port@0:
+>> +            type: object
+>> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+>> +            unevaluatedProperties: false
+>> +            description:
+>> +              CPU port. Wired internally to the endpoint MAC sibling.
+>> +
+>> +            properties:
+>> +              reg:
+>> +                const: 0
+>> +
+>> +              phy-mode:
+>> +                const: internal
+>> +
+>> +            required:
+>> +              - reg
+>> +              - ethernet
+>> +
+>> +          ethernet-port@1:
+> port 1 and 2 look like the same schema other than reg. Please combine
+> them.
+>
+> Rob
 
