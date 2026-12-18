@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635536;
-	b=OR0W6CrGovspwyCKyug5PKVzESSlwFhDS8Yxbb9dG3FO1WBNq1TwRKPvomELUz8r2o5H
-	 LStSfdVFVkQB6Q9Exy/abqeH7xXcLGFQiZNMQkUtXs6d1QnsbT9kCpIxB9Dv3/Qh/R5Xv
-	 wXajNaXwnJxSOlTozR0VhNEBNz06j5c/b0yYFy7CQ9Bqi+Z/fwE6LAwv0HJkP5EL/BspW
-	 zV9TkuemSycNl1k2Q781+QP5EOWaT9u8IzxyDdwe8/4t3L7HzwQGITUuw9ZR2hCxE0TcU
-	 K2YZO0Z1uJj/o+rWmlEhQBk5J4w76BmyRDfO/HhwlwwXweU1T+HgeWaEuDN69pVpRow==
+	t=1797635544;
+	b=IzMhWrOUHnabBeq/prdXFpMk/In6OwlEm9ZucrDVQtQrtvM1BZ70peY7uH02ixkUw8MB
+	 otpyrSkuP1pjUFKnuQUdKEpKFbErSjzRMDT6RBHst2ngTPI1Am5R2F8tkNrqnRLMfU9pQ
+	 2qV0nrfFNhp3TB4+HlFFiYhypS5veirQ+KZ5sjorKrNY2hxtp3G7+e689hDP6WgG/zMFm
+	 SUHL1PrinFTeYWpu9kHSSjShQMY7ptXrwrPl/bcBN/1QUA3udL0CD2X6iUoHucdthjPYN
+	 Xj1s65VQsc/1k25kzp82P5VgLIoZGwHingnY/pO2UWttcgiFcAu2UX5+KQDvZ1NuDKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635544;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
-	b=X1Oh2XrlSbUhakGXsBGw6Ie5yDT6wUItqC4NWPoVlQzsoeAfSKsDUOWkVpu9Pcrxxx43
-	 6OTiC88Y9Hwm3d3zQBJ1i+9lFFTvQfrtrWR/X+OdOggHJeVrNWfBovPBlLmrOCiSX6hCI
-	 yIyYjEBBz+B/HThTGg5TAy9IBrzTqS9HbmTwjoVn+2SHkU4LcoSfscuD/JdFbdpuslOds
-	 HEP8SoRtHX3hPnww9JOJaSm01AyqY0HTnBp6UGlKo9LuBfsLHoKywA890RtDQi/lXiVom
-	 9UP3MFS4KAN5MXWg4DCV4vXGzmsn0Q1SQYhGRRbSO64VfL9FIo3IAyJE0OnL8CY5sEA==
+	bh=oTJXjrkKqm6luUAoaMTgUEbNWLO2kbzKP+DRbCzjvwA=;
+	b=Y4juA0i73YA+S87Ux6ti056sIzKKHufBFQRhfy5YYVOqQRI8j/u3VAg8FH/+CrphMwFh
+	 6feba9j4vwKW8JCniB2ruCYrYAhx/KIC77y9VaQnxUcVsW5a11cwhSbQ+mL4TY3mhiLIZ
+	 S9m0Is8/Z9n+qyJeFNXJnGLO23PDrWCn1aaWLO8NgXziNprgSbG+MDxpWY2ybOg0QioDA
+	 sKPLXjGWRoKM+OL86HP5r8fnW0uAXgNWaijOf2ne4Malg9GViXlASqkMXrU9WbGAjbadp
+	 ENRvgkVoOcF/ZaQjgyRT+kswTJGmJACWeBp6dy/XO70uoHTMdiMnbmB7aLMgBplcL6A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=invZYvad;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B14606A69F;
-	Fri, 18 Dec 2026 23:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FD560A5BC7;
+	Fri, 18 Dec 2026 23:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jhMinbsZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=invZYvad
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635536;
-	b=COio3bP0gYPgKls0QyNAFmrI9tvn3jAhsEoMZSpECQVpp389pJ6YwcntZ5BgKCGrbajI
-	 77hsq4pWDJbO3OWX0QCkoNr9EAjOpfSAa5P1xYSq9Fgoo+WIPNhbSn+ZS3qlRAz64wqM9
-	 I3U59ZN4gb9PbrSb1RMV2G7ddN1ni5pQMV46dMpf+c9dnnDWghaVzdLqoFs1X7e0TxX18
-	 nqhHcFN+bT/oLNV57xYD3kCTH0/3vz/tm3+Wo3fVDBqt0ZDFkK8R83krrhRpuwSxD+M4a
-	 /4tpPHGAVJu2mWWCsVAVrA6zdf+PFh5KYdN4AxTAfEZEBwi7NoABoUdcng8KerIOYWg==
+	t=1797635543;
+	b=hoDfmFgUMIe9uvpNUziDor/qxGUPZfnPs+aXWcTs3OUuDh3rDGFTfQgCtxel+y/nEecQ
+	 HL9HdavWdWVTPTEXHLGac6UgePYxMSSUupGcpCNK96t0uog3RPB30WNBNZNaLYDY4ALRI
+	 sm2Ytu2XO3zuAc6lmqLmbSGPnt++twaJYyg9MDUYj+Upl7tf+KdidIEPmFwn55OvUegeP
+	 BgLGqK3QhkmDl5UFj9Ej/h69ogFWsSUVkouvyImdqyxNO0WGdD9vyf8MDOoGaUlKG7Nro
+	 DxbCONqTglgVK0aGVNMz4tBrf4ssWVyeE8wXBE8YmTmSFJ8Bys1GDjkjuEqCZ5wF3XQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635536;
+	c=relaxed/relaxed; t=1797635543;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
-	b=KonT3HOWCsruU836fXXf0Y8xr1v+ZHK4HX9Bztxu5Z9pr6ByRiwZArV2KSkGcjh5GGXN
-	 /FPS9MLTuPjTfPXsO3nRtZ1rClv6XSxKaKCQE9hFrqqZTBqn6ac5Zxuhq5LtmeIxxxp2X
-	 GGnTox2VFJgtE1BCA64zKGxzDz7GJvTlwTyD0EqJJppXkminCVOyUUcU3QP5X93dwlXG5
-	 Y2MercDCorLADiUZCs7uMqLGHuVAkrwjdUnvB6xCCok2mxJIO8LNA4C00H/qdQq/SqwMC
-	 REdHAcyz4GCaKAwGoQtgPAwoxCnlOkltSJ0cCJ0C5Oe9gNTmsEFh6bmMO5AKRQHpc9w==
+	bh=oTJXjrkKqm6luUAoaMTgUEbNWLO2kbzKP+DRbCzjvwA=;
+	b=0cmEqcBhPbfQrZzmrP3POyN0AeneSwOZVYHFBu5BA4xRX6gKzXmswuomNnVl+lCBpbj2
+	 M6eC0eDNuExRw7oB9+mczYDy9emxicDAhBKEU9VFboZGFKlNiiENfi4UbcAjpfa9COUgY
+	 l0TgntVWW16FtjHF+ad3wOptghxk00uuzydKYzb6XY4XwiFES9VcF+VOZwKIzhdRdCIvz
+	 QP8mVOz10h2LVVGuRZIy7rRjpyBQyIrWFbQbIJ/5wHCMxv0H+HvhNopVrHpXcMp9dae6a
+	 ptwxBzanY0mE5v72Cs9z0URpVbVR0k6v66qVWxmgdCYc9fVYH1hKGLLaY6jSw6TJuhg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 95E671F000DE;
-	Fri, 18 Dec 2026 23:12:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D9F0D1F000E4;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635536;
-	bh=2vy0hAuOuCXW7SXva45QVyjMadwl3rY17mAXPApadt8=;
+	s=k20260515; t=1797635543;
+	bh=oTJXjrkKqm6luUAoaMTgUEbNWLO2kbzKP+DRbCzjvwA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jhMinbsZIWfSfu88bXP/U4w/5TeyS4HQ8MV1hj+br/kAOxp2ht5ETDTfoWTiYZZh/
-	 nibFKFvj4sVLKFk1Nb5ABnoOvghdung2I4et1Xltl8Jtj+GPDUzDQdk6m7qrD59IUu
-	 xzVbQfoFk+RaJwBcH3IqNmwQi8bcCkP40YaS6vjgJ++1CXWZWZ9T/0/OV0M9l3pqWc
-	 /9bi+ICxrjM5RECoH23feRqUx/dagw0P+dgJbTgvJMOOmju+1Y5coc21Ze2wnGfcTi
-	 vLt3rqVxRf91hYdagoI5S7x4Yf+kaOFmFzkpgB62ueaxso/90LTd/+yG5WMsgkEX+7
-	 VJiD2Z68YnHeA==
+	b=invZYvadm04KKCa7t8V60DOk9Cl5mSFSJZ3bf3HoxAuUAXyzLAaR50b9e+0PoqyX8
+	 Ts40wmO5pKwIra2o4gcV+eQMCOJ2V2qqVo6FeS0sXdxoznUflW+zYkJZ6pvDQv5Rl6
+	 9PwTyh2jdU1LjW+natuFR7tvAAADp9M9BWFod9pS5n+rrlrCIpNZLFOK+DtBxSq+fO
+	 nDHezlXBkvIvOZunZc/yXam1LiBeEhtuB/Row8uX/yBtaf9ppstyynXacA1IClb9Bn
+	 ScBP/+1cMOG/wTd78TUeeBJ/IAsW/04k4FqYaIs2hQItj/mLGaUW8cIqrIbtoB8uAe
+	 3uXUXe3b0fCpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D418B5554B;
-	Fri, 18 Dec 2026 23:12:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6A8715556A;
+	Fri, 18 Dec 2026 23:12:17 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:31 +0200
-Subject: [PATCH v16 05/70] regulator: core: drop the supply event
- forwarding when registration fails
+Date: Sat, 19 Dec 2026 01:11:40 +0200
+Subject: [PATCH v16 14/70] pmdomain: core: don't translate a dropped vote
+ to the parent
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-5-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-14-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -117,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1476;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1361;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=uWyssFfwPyE4ZNyjTAcmA/vwmbpaafpkMM3D2c5JCvI=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2mPvKlhTawFGp86wAph+fmKDzCZXB+lfLZB
- n64A3vlpfuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9pgAKCRCLPIo+Aiko
- 1ULLB/9dIfDS1Wokd2J+S2cTbZOa53xGP7kMxaGkWRDNXt3J3fop9u+/woRiMI/G0p+r/lkGSTy
- +DmjBIB1M0Chv6ywz9v/QnAPT3+Z+C6ynNoTkM3Wnxfmco1qJfhW7IBjhBrbwQ59W8Ov1fvtIXl
- u2WO8ez5MbEoWT/2TZeBjgaQ4V+A8yDgvp0qNkFGH4qnnjkwm0ngUtyNxkk9/wlSv9cmevMaVgT
- AgmusLpja5B/YMtXwyD0kJYAJMEtwasvHfTwDv3PLFvyk9twtubki9swpkzQWDaCE/nkAG1JupA
- IEt96QU22SOa8j2JR+izzyOXLJGUCzHRw52BQX4TOwCP7qcj
+ bh=xe8I6x62GaWhz5V5+Q8GYyqfzK5EJsiClfbsEHPov4k=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb2qhhaPuW0BVQippzJMLfXWOD8GlyM0NYnEa
+ xbQ+Rk6ygaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9qgAKCRCLPIo+Aiko
+ 1VmLB/9UvrhP5lqGADwDjS2ptZNXMZWW9UmSCx3SJEOFQZ0hvQxS92kXvFqi/8snn66iNGP28/4
+ x751UR5wqX+XSUeBpW0FCMr1bdirOxawjRuBfvCafyUuctM6khtAHnslJKk/VemqmJdtGlWgvz1
+ +CSBNUiA+MNYrV1MgerVX6cv5vwHUuFiUzbQsw5sGQrADTVn3jj+I06r8Gd2dPyliO4Eb5oZnW0
+ QgeR4bbbbgkAjrGV8uPfsj9GVd2lKbecnAABLBcrBPx5uQhScn7GjMp91o0hD1KEB40+xudqTEy
+ UcdKQ3ub+kT+S4EiTMgXx5LeZ+ObpkMYDtxPKEUriDs/v/q6
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -137,38 +137,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-A regulator that needs its supply to set its constraints, such as one
-in bypass, resolves the supply early in regulator_register(), which
-also registers its event forwarding notifier on the supply. If setting
-the constraints then fails, the error path puts the supply but leaves
-the notifier on the supply's chain, and frees the regulator with it.
+When a subdomain whose OPP table has required-opps drops its vote,
+genpd_xlate_performance_state() asks the OPP core to translate
+performance state 0. Unless the subdomain has an OPP at level 0, there
+is nothing to translate: the translation fails with -EINVAL and the
+vote on the parent is never released.
 
-The chain then points into freed memory. The next regulator allocated
-at the same address and supplied by the same regulator - typically the
-dummy one - finds its notifier "already registered" and fails with
--EEXIST, along with a warning from notifier_chain_register(); any
-forwarded event would touch the freed regulator.
+State 0 then means no vote on the parent either, so return it directly.
+Domains with a level 0 OPP keep translating it through its required-opps.
 
-Unregister the event forwarding before putting the supply.
-
-Fixes: 433e294c3c5b ("regulator: core: forward undervoltage events downstream by default")
+Fixes: a5663c9b1e31 ("opp: Allow opp-level to be set to 0")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/regulator/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pmdomain/core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 8b734c2d9c84..d65b75c48006 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -6392,6 +6392,7 @@ regulator_register(struct device *dev,
- 	regulator_remove_coupling(rdev);
- 	mutex_unlock(&regulator_list_mutex);
- wash:
-+	unregister_regulator_event_forwarding(rdev);
- 	regulator_put(rdev->supply);
- 	kfree(rdev->coupling_desc.coupled_rdevs);
- 	mutex_lock(&regulator_list_mutex);
+diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+index 9c362b4faa43..0545d5c68e1d 100644
+--- a/drivers/pmdomain/core.c
++++ b/drivers/pmdomain/core.c
+@@ -453,6 +453,15 @@ static int genpd_xlate_performance_state(struct generic_pm_domain *genpd,
+ 	if (!parent->set_performance_state)
+ 		return pstate;
+ 
++	/* Without an OPP at level 0, state 0 is no vote on the parent either */
++	if (!pstate) {
++		struct dev_pm_opp *opp __free(put_opp) =
++			dev_pm_opp_find_level_exact(&genpd->dev, 0);
++
++		if (IS_ERR(opp))
++			return 0;
++	}
++
+ 	return dev_pm_opp_xlate_performance_state(genpd->opp_table,
+ 						  parent->opp_table,
+ 						  pstate);
 
 -- 
 2.47.3
