@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571520;
-	b=kY+PZg+Y8dZgCQ4K1lwwjRkD5JUMGWBjzK/R1vzbVpTk2PQymbWOENppycXeZlI6n3ka
-	 3/nD0rQ3+XJpofOmrPR+BbSBBJKTJo3TC8Qy8iRBEVxfyUk9DOrr4n2pDROwBkWbWvm03
-	 lPQBok8nykjxSDxsRTlKTjGlsPCBt2/F1E/Pc6xKwKoU8Us9u2ni0fbahFoWadCrb15BH
-	 c1KCTMEj5Abz0Bftsgtn/zG2lwwqnvX13bEoFp01qAQEWB7F6yQ36AMkOwsIzeUSN+/aY
-	 wtPjGQnWlJm/g8qhuUks4bIMST1PUgnJC7kKgA0ILnye3sH/OLaYedQLCuuh/FpwNVA==
+	t=1797571767;
+	b=XfDcHG09ygDfgsF5k0BJRlfpVO6s+K36W24hgB2R2oar0GYbCWs5mRuhiSHEx7/X1dDN
+	 dY1AAFNLFbaH8Y7hyy4sxcu7g1LIc8RsGXzWxKBJrDN3TLRrFZzpmp/TJFrUdVYazWV1P
+	 C9nBu0dnNhR0YMNW4ZTpx9toREOaScmy/2uI+VhpCzXjdPaRH3jQw+dp2DYTThckH83xC
+	 /6jwEDnzvflJ60E7bFPNrLP73+Y5BwHYi2XNVqlyZEtwKnkJjyLVdZP/N7S2DTOE6l8oS
+	 ibNlSEBiEi/rIdzjh0Q8jVyMCPeBMGIX0DhYKiFwuOQkw6rd1w1BOqwNE+UKAErKrkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571520;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8KDImHW/xqL/qWfjOHaSdcSTYEK5k91MN/7htUo9FQU=;
-	b=punZFCvY1ETSRuHVfrHJ4PsbwjeIlyQ+tv0uGprbw3ySy4egmVB2Ev78DnCfT64RwaqH
-	 O80B1Z/Pug4ikPRMjvKiBfwLSoZW5awXEk+ICNx8rrsoykRHe1VcZDOErJ2FcY9iSQNGk
-	 BLGVoomxLGJS7yweiqcBNjx+Y7/08BjfE5ZFGF6th+sPv5ga73WgPhvuVM2KNtyb7yyt6
-	 w/+OzISKS321a8iOEVHDZI2P0VL3JF1LA4+M6wdcYsEpW2dl3dzZJ6oiMq6aOUOb9CLCY
-	 GmR6Kk9bMGtpbbR84S7aruKtaJPOaIOUoS2rzesaWKinzZtoXKNMk4iZyfUoLnawl9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797571767;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
+	b=kluSuQpEz+UmJdZnvE0Yri4gnApxtOl/1oqO8+uR74YDFNYWXA3JmbhuyYUfzFFh1eQZ
+	 f7Rjxrjz2cUr/WLxsHRd2HGoP9QvWshy3DdN6pxKTkUJsaWNv1FZgty7MubVGDeyHv2no
+	 YRJk72Or4KJ0sC6hHAN+BgKImtsGzbiu8k2/lvNkprmIFpDwwevXwH7gQFgKfLw3v7TeS
+	 Fk2XkuW9SUmDGKJt9oZfTUrFo09jzlU+Dy8uO5kUic+xYkwCKBY2IJjBO7Gne8M7Wg/Wu
+	 mPVfi1Wy5ZRBEgTiU20QUVKi+amRaoJwgk1c3ukxI6cfbC5zIK+CGbf/udLhx+8DLMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1ORzVOQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F8B606A332
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2B1606A31D;
+	Fri, 18 Dec 2026 05:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1ORzVOQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16211F000D9;
-	Fri, 18 Dec 2026 05:25:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONRWIdFe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730071F000DA;
+	Fri, 18 Dec 2026 05:29:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571520;
-	bh=8KDImHW/xqL/qWfjOHaSdcSTYEK5k91MN/7htUo9FQU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=X1ORzVOQdvicZVxcDeeOtJVLBhu/VRqW4pRw+xaWKs66jcj0hne/ziswz26ufcgUn
-	 DX0Y7q1LtFYdoQQsz1a/bTGi9zC70cOM28U3bq5xH9xFJPh2ZVYmP4+GYFu/01VlZZ
-	 8jhue5K+oJEzAb3ebAe+DEllhfyKY7h0xxxNd62WJnEu5IHQB2iZD25rrredKVBS4k
-	 fraJfjaPIafYxaYjD7x0BHHRHjDPWGrvRvgw6TuCto37KK/J8r1BoMVPV/bAxDCGIl
-	 OSNXGG/TQmFmASVigDmz/EG+PzjfmdIKtA55p9+cX0CWRNmcY062s90hTyU2xiGxbY
-	 iyBhWMoDlVY+Q==
-Message-ID: <sashiko-outbox-276764@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] iio: imu: Add driver for QST QMI8658C
-Reply-To: sashiko-reviews@lists.linux.dev
-To: NanamiKite <nanami@yosoro.hk>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-2-9fa5c570c5ac@yosoro.hk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797571767;
+	bh=8m0zd4b/TB9LLY8pyNVDdgALSSTrkoZkIKNx1toMIcU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ONRWIdFeGVbC5l006gLZBuL8ecWzDsAUGb/ybDBmpOo+QT+GT+liBEPwd+MKU9X1r
+	 1Ahyv6VkXUrikVizyxVDc9ad3h/BZDDKj4IFQHOToh4Ke1j6QNoLPE36vW8vixSBpi
+	 ne892O/VQWdwZ2loNFuXQbjsiUc3+lhUdXSUy3vPfn3wfAS5je3uzD/DfWXkjpnJ/9
+	 ySe007fQTs4JJz7N1gQwJ+eifa+LldL/jp83rzVGHutociebK1gO+BLpwxk47c/4E7
+	 TyJiE4ZlBHrxfCUONo4WVgmdQVtBhi8bGaGlLCUiOyJ3WuwHuEMW6nx82OwttVoIeF
+	 q0ETpvYQx7AbQ==
+Date: Fri, 18 Dec 2026 06:29:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, 
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] dt-bindings: media: qcom,nord-camss: Add Nord
+ CAMSS
+Message-ID: <20261218-bald-sincere-muskox-599a0f@quoll>
+References: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
+ <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,93 +63,32 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:25:19 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-nord-v2-1-eba48ff9413d@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] iio: imu: qmi8658c_set_samp_freq() lacks CTRL2 rollback on CTRL3
-  write error
-- [Low] iio: imu: qmi8658c: chip left awake on qmi8658c_chip_init()
-  failure
---
+On Tue, Dec 15, 2026 at 06:06:49PM +0800, Wenmeng Liu wrote:
+> Add bindings for the Camera Subsystem (CAMSS) on the Qualcomm Nord
+> platform.
+> 
+> The Nord platform provides:
+> - 5 x CSIPHY
+> - 3 x TPG
+> - 3 x CSID
+> - 10 x CSID Lite
+> - 3 x VFE
+> - 10 x VFE Lite
+> 
+> The CSIPHYs are separate CSI2 PHY devices that carry the PHY supplies,
+> so CAMSS itself has no supplies.
+> 
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/media/qcom,nord-camss.yaml | 394 +++++++++++++++++++++
+>  1 file changed, 394 insertions(+)
 
-commit 7d94abab0d0a32ed23f90bbf63c75d0e726c33f7
-Author: NanamiKite <nanami@yosoro.hk>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-iio: imu: Add driver for QST QMI8658C
+Best regards,
+Krzysztof
 
-This commit adds an I2C IIO driver for the QST QMI8658C 6-axis IMU,
-supporting direct-mode reads for 3-axis accelerometer, 3-axis gyroscope,
-and die temperature channels along with scale, shared 6DOF ODR
-configuration, and mount-matrix support.
-
-> diff --git a/drivers/iio/imu/qmi8658c.c b/drivers/iio/imu/qmi8658c.c
-> new file mode 100644
-> index 0000000000000..d897004cd2f11
-> --- /dev/null
-> +++ b/drivers/iio/imu/qmi8658c.c
-> @@ -0,0 +1,658 @@
-
-[ ... ]
-
-> +static int qmi8658c_set_samp_freq(struct qmi8658c_data *data, int val, i=
-nt val2)
-> +{
-
-[ ... ]
-
-> +	ctrl =3D FIELD_PREP(QMI8658C_CTRL2_ACCEL_FS_MASK, data->accel_fs_idx) |
-> +	       FIELD_PREP(QMI8658C_CTRL2_ACCEL_ODR_MASK, odr_field);
-> +	ret =3D regmap_write(map, QMI8658C_REG_CTRL2, ctrl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ctrl =3D FIELD_PREP(QMI8658C_CTRL3_GYRO_FS_MASK, data->gyro_fs_idx) |
-> +	       FIELD_PREP(QMI8658C_CTRL3_GYRO_ODR_MASK, odr_field);
-> +	ret =3D regmap_write(map, QMI8658C_REG_CTRL3, ctrl);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr_idx =3D idx;
-
-[Severity: Low]
-If the CTRL3 write fails after CTRL2 has been updated, does this leave the
-accelerometer and gyroscope running at mismatched ODRs?
-
-Because data->odr_idx is unchanged, CTRL2 stays at the new ODR while CTRL3
-and sysfs reads keep the previous ODR until sampling_frequency or
-accelerometer scale is written again.  A best-effort write to restore CTRL2
-to the previous data->odr_idx on error would keep both sensors in sync.
-
-[ ... ]
-
-> +static int qmi8658c_probe(struct i2c_client *client)
-> +{
-
-[ ... ]
-
-> +	ret =3D qmi8658c_chip_init(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_add_action_or_reset(dev, qmi8658c_power_down, data);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Low]
-Can a failure inside qmi8658c_chip_init() leave the chip out of Power-Down
-mode?
-
-qmi8658c_chip_init() clears QMI8658C_CTRL1_SENSOR_DISABLE before issuing
-the soft reset and writing CTRL1, CTRL2, CTRL3, and CTRL7.  If any of those
-later writes fails, probe unwinds before devm_add_action_or_reset()
-registers qmi8658c_power_down(), leaving the internal oscillator active on
-boards with shared or always-on vdd/vddio supplies.
-
-Registering the qmi8658c_power_down() devm action right after clearing
-QMI8658C_CTRL1_SENSOR_DISABLE in qmi8658c_chip_init() would restore
-Power-Down mode on mid-init failures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-qmi8658-v2=
--v3-0-9fa5c570c5ac@yosoro.hk?part=3D2
