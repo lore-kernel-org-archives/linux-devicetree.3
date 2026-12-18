@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602527;
-	b=NA0o9A2W6jPsHKFlhkqNtpDgibCm8a50nvGgzi5YI9ExT17K/r0vuxYuJtzVXFGKFN02
-	 kSn/aTey0oedK4p3sIt1ccKzK+ivCukvUVO7pKDEQdcY9GSbFuXEVSje2upnSV7yzRzRF
-	 swaDhHejPf5SlHiTPfZJZtJ725OhBdV5bfil2zC7Uj5SZRflknB23q5XnL9Iy5derTxdc
-	 lIJEQJpM55ISoQmviMD1qUHBcqtxJ1AnvN3ibEp1tkZwvP9leecPxL7Y8PXDsK4mLMZHZ
-	 TQNl+ch+Mg4zu7st0R3cNH66DX2zZQMgfgxQGZK/F9uxQPsJFRzjhGomPAO2S/hTBwA==
+	t=1797602543;
+	b=feFZrCEr/x1yP8RQYscxzr35LQVNsaKEFqsFvVzWxaslQSroMC2U9cfimNOFJ2UXgo3u
+	 V2XKn4f4XRala7OU0PzBqwW2ZTxofdQOVBWRMWQP5DHGBrBI3J2LKPKo1D91Pt6P3r9mB
+	 7Ht88PpkA3IpIHW7yg2SzYMIi+Vvx8qxBkkPqsG79jUnU/nZ/MPewL+mHb0ymiYx85osZ
+	 qqra0BkWRIr2jvIdGf7b5PE8tBLwWidE0/zLdpPkxSpC718CZMpJYO5JMMcROr+4Ru9eK
+	 hBLrLXvdVKDpAhvFw5jcG3qad8j/9fNn0Xs1BZwcDAPPgltTVC0JYgQSu2jfqwQ/GiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602527;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=;
-	b=w/j5TXfepS2hiQP/aw1eDNvP/E5IwWNzNLxe5DKBtrsH+4WLXYWWHAuhT16zf/OfknXq
-	 ZierGL+3Dpng3QP5pshIyUuPCKEJY+JRIKNn/F7QtV8zq1ePzcjHsEZglM9CU6+7Dc9BH
-	 mXK5dxinO7Yd65H0ue5MgO6j6Gb7VO6kr7cu1PW9JWrnQVt2i2BfIpEXc52i2fXO3Hmj2
-	 yal3HaUXAxlr20v7gjmbuSaNF7Dh5PeqwQbPMc56/qyFuFRm6tfBvyYCAgnhfSrjVNGO3
-	 FgoBcuDJTcaL6X9ReAbrYys6kibTmEzMvwjLB/DGqzogVikCX/b0EuJDaRL0qg/SDfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602543;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jNqNC9KdJ4nOZZa/7o9WLSkM3ZqQ9p+DHu7VbTyQe1c=;
+	b=4zb6JaJ7XeJAcpTLkpbYxL/EsfwCWsBUpnGhuPrZsA0t40FHRikg5SO4kmZSkCkWOYSn
+	 0o9iLPJcbnVKWek2jVVp9zmLwnki5gQFuOjpm+u1eMIOWfsfSX8kUuQhM7qmDI3Daypcr
+	 RmP/CpDis02EuKIsm8xVVM6wp2cNU0G0FRvS+KofAFgKEhuySwpiXZQMaqIQNhPrICm75
+	 0JUjt+Rf3+AbBJYAEuE6h2s65EwBw49IYomRNK5/7AyqR1ecpMcFpdRgIEQi5Qd9gjI5e
+	 Mm4+VHx58WRnvJSVCpWmXKGQ8zyVm72IDM1OIrCgbG2Kh228TdWQZtc7Y0s8LpGXSOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9b1x4Us;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE94F606A332
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:02:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE94F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7C6606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=jQzLNXF4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=mw9wgfGm
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 604A51380067
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:02:05 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 09:02:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797602516;
-	 x=1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=
-	jQzLNXF4PRgjzHosvN9h3XdE//8NrBvIDCTMOOSKCIP5YBJ0+EcrxPqqMRKB6KKP
-	TUH6TCFVgGbET9sU7Kzxh9coN0gBrz3IbiweFYyaDecVZ6oR3fn0JLkK1PXzwYQP
-	o+fPEtQOP/FCq2SpKeI2uPK505GENATd7Nf0wAeQfL5oNQXePynYpLToP3D3asBJ
-	fPe6XjvGQaZs2MToNJyG/ktUhVkg58phlV+af6USbPgsQcu8cQnmAmF/YNdcWJwW
-	GTgU//Lwl+ocx2PRd6koJhv+XCgIqjGwIDY/EGEImwuigyqeSXH5DjwoD1TuKc9i
-	p7HDLpNZ0D6GhiMm01lg9w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797602516; x=
-	1797606116; bh=otsc18MzDMQOXiGb0RRh5+DcFEV4X/2j2oYqxpZrrUg=; b=m
-	w9wgfGmtdrOHB75A8UrY/oUkx49x+qgNpK0BRkyGXyY6Z8mUs6xlFUW0OGt25BTq
-	aRBR9MTQQZS72VGREY9SqCRAfLFgw1Pta26eEOmFx+gZaWhcobkQQXMyDd0bHFa6
-	rhzbgBEZ3IWRSKIIztHrfztdZfWcmpSFxT937FsyonkUUnmwqFdbq4JfXMt/91N4
-	VyzapMb1mfzPKaY+UjXZP3k02dI7IRerJyu6HUyS1oVCguwjp14LeLQUdpOc9afF
-	6hT/h50qqDSVwjuoln0JCobLzRrOT+8GH1vpEYM49O0wrhZdje5Bx35S+62ribAK
-	ZWepReB1z7lwPtZw4FBkw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797602516; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:H6eai0Z4nU6VrAMhca53+WpEAF3ZabGFgC/bCBFbh/02Fu8
-	Z9J93WKZ+dY86fBl5oIWK2kSxCVOcnTJJ8Dnr0bskIw3sXUBugNFDEt3rxv+BVbI
-	nt3pZ5V5ERiVGE72N8KsGtKf3SZxdebzsOi9nIH5RYrb8tuDjbBcqjqMyeTpYMjU
-	aDBQOW1T11cziFpEH79mLKItrLgJdvAj5K1cZID007b7WDYbRo7dRcs4vfrelZbm
-	cBipxJILA4uSsAvy1wJ9luRtCGmSSNXOpxWdqDn8CIolsfgmcM8hkJf01KLVWnIq
-	4W0JkN32kFPk4I3wAXyEeJZ6hfZKxQCh6MSepiQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iPD6ZSek1GDK7D+Lm+7p5e/z+wSfzBz8e4O0pDEVgX4=:V06k8kCrceWeW0w7EO87I+sPh+lXNPR1h9m1eZc8M5E=;
-X-ME-Sender: <xms:zjwla964AKYZXgdqM7qLHio5DiV95tUMNma4CNQZSDhvbbIQRs8XsA>
-    <xme:zjwla1v-nCBzCqIznkM1uhzfDsOiRAsV5VwVNJoq0I8Jvadyc1XCGDIbYpStpBlkS
-    ZWjD7dtIuBNIk3a0eAzW3AszkA0qhBm_gbQHL4syLl1LHFL3ZdL>
-X-ME-Proxy-Cause: dmFkZTEmWucOoLXmn7LkGrMbLF/6cDCmoMWP6MarH+ktT87rH7zS/uJgjwnyys9TawbsX0
-    lnL3g/zoEEfBpOHwO02pDQtgou1XlCjD2oXBLfdPycrLWSDk6Kh1ATSHqd4hPZ6fmfHrhQ
-    9tiunZ9HAoXQ4rHgFoaQga69HSuiCfLNVGjTVQFH26vs43e05gNuJh6ECDdCY/6d6tYQVI
-    vsk8nsBiWFeT2qjar4l+T4fJlrIyZFdkzo7mcw5jSqgy60HeTo+xjhek5HBHUhDjyMeXev
-    pOouQ6ktvJRYqE0S1T4PQGf3xNntBvcSaG9cWFfGnBEyiylD4LnOb2c1xwW8eI2asdsphG
-    kzhUCbay2cMlKfNtBWfwQjItyXhSHDPzP7CjMwWEuoiEOnoKBAOLSG/o6fRaJXVQE6iM6+
-    rLNYACHAPqOKVKRiPQHG+bzD/FSA+iHgJz415LeWK8Lb/tQ+sQtTMqCUWs9CeZzxgRNcR2
-    KQfcXPQ4hyz6Rno2bFIEj8/4Zx++Al6lTrC9cCOEsLT/aDYi7I8QdsqV2k4uy9mdOEO9xc
-    KM3tNoxh1mBOcrQKGFYabRENyCO1VdHoIa4DZkf6x53RZyGsRzZQQXJpj5EYuoYKxebFff
-    hTy3qUKTUaUXDQvDCOZU5G7qj1Xc24nrwr2XxVhD7XFmSjDDroV0GTG5EITg
-X-ME-Proxy: <xmx:0Twla_p70rtfK8dlkAGGIKLdozVieNNyThXW1Ik6Nj7VYxtUE1Fq9w>
-    <xmx:0Twla6Es5kXcH9Vzbi61--9Qq2a60ShXEaIk9DmBP-0t0fl0HittlA>
-    <xmx:0TwlaxrqQyZXWceq2YLIHn0kIA2IFl7BSbFb9axaW0UWihbFI6wq5w>
-    <xmx:0Twlaw1gbsG2hsJdIHShaQYgNZRKpT4jCAW5YUc1ee1Op1iLbmSBOw>
-    <xmx:1DwlaxFSJVbsDxETmhypZmL8y_1TgNFa7v-vJKBXUSVNksbtI0nRE7IL>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 66616F8009C; Fri, 18 Dec 2026 09:01:50 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9b1x4Us
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D7F1F000DB;
+	Fri, 18 Dec 2026 14:02:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797602543;
+	bh=jNqNC9KdJ4nOZZa/7o9WLSkM3ZqQ9p+DHu7VbTyQe1c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f9b1x4UswXLzrSDDPGUuRiGipQP7eBtLAknc4l5qnxhevkIo/tRTy49isLDUxFKjx
+	 7LXf0LWoyBfRYcH93GvwAU6WFGIXpqeDhwBcvpXS7YgQGSlrX09BJR8e6PCLWGHryD
+	 D3GKWR7Em9whSXlu70/xnHl3Uzsj+U0hzq4CgKzSMyy3j0tK2pPGYMsCQoTgESTP3U
+	 Y4o6dOabH3e5/KITuxZPoUVh49cyn8dsCM3ykOFuSV+2Jph78h6i4b9i6NTe3LV7hh
+	 TIaezlFSP8B6E5I03l2zGpmzjlyrwXgLVEYb9yZf+67gy/zjOA9DjlD91wepYJ8JXU
+	 avYaeXhvH93WQ==
+Message-ID: <sashiko-outbox-277849@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 02/20] drm/meson: Add RDMA channel management
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ao Xu" <ao.xu@amlogic.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-2-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-2-f693ed1dc1d9@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,77 +60,349 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AFdIBjG3OH4F
-Date: Fri, 18 Dec 2026 15:01:30 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
-Cc: "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Conor Dooley" <conor+dt@kernel.org>, "Hai Pham" <hai.pham.ud@renesas.com>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Magnus Damm" <magnus.damm@gmail.com>,
- "Manivannan Sadhasivam" <mani@kernel.org>,
- "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Phong Hoang" <phong.hoang.wz@renesas.com>, "Rob Herring" <robh@kernel.org>,
- "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
- "Thanh Quan" <thanh.quan.xn@renesas.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
- "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-Message-Id: <a45c6f8b-ca23-468b-9053-9c6a9ae8138c@app.fastmail.com>
-In-Reply-To: <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
-References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
- <20261215184723.332083-2-marek.vasut+renesas@mailbox.org>
-Subject: Re: [PATCH v4 1/3] dt-bindings: phy: Document Renesas Multi-Protocol PHY
- driver for R-Car X5H
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 14:02:22 +0000
 
-Hi Marek,
-
-On Tue, Dec 15, 2026, at 19:46, Marek Vasut wrote:
-> Document Renesas Multi-Protocol PHY present in R-Car X5H (R8A78000) SoC.
-> This is a multiplexing PHY block with inputs from five IPs, and outputs
-> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
-> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
-
-Ethernet
-
-> The inputs can be multiplexed to the four IO blocks as needed.
->
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
-
-> +  renesas,phy-type:
-> +    description: PHY multiplexing configuration for each PHY within 
-> the MP-PHY.
-> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
-> +    minItems: 4
-> +    maxItems: 4
-> +    items:
-> +      items:
-> +        - description: PHY mode (PCIe, USB, Ethernet)
-
-s/USB/USB3/, ... from <dt-bindings/phy/phy.h>.
-
-> +          enum: [2, 4, 7]
-> +        - description: PHY mode index (PCIe 0 or 1, USB 0 or 1, Ethernet 0..3)
-
-s/USB/USB3/
-
-> +          minimum: 0
-> +          maximum: 3
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] drm/meson: undefined meson_rdma_channel_stop_locked() breaks
+  compilation
+- [High] drm/meson: meson_rdma_manager_init() breaks legacy DTBs
+- [High] drm/meson: enum meson_rdma_trigger_type uses bit indices
+  instead of masks
+- [Medium] drm/meson: UAF in meson_rdma_irq() from channel unregister
+  ordering
+- [Medium] drm/meson: xa_destroy() on uninitialized reg_map in error
+  path
+- [Medium] drm/meson: meson_rdma_irq() returns IRQ_HANDLED on unhandled
+  bits
+- [Medium] drm/meson: rdma_dev leaked across init errors and unbind
+  cycles
+- [Medium] drm/meson: unordered publication of rdma_dev->channels[id]
+  races with IRQ
+- [Medium] drm/meson: meson_rdma_manager_init() enables IRQ before
+  quiescing RDMA
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 62f94f5b3119a260af97921847bc57913e5922e3
+Author: Ao Xu <ao.xu@amlogic.com>
+
+drm/meson: Add RDMA channel management
+
+This commit introduces an RDMA device and channel management framework for
+the Meson VPU, including channel allocation, IRQ handling, and completion
+callbacks.
+
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
+eson_rdma.c
+> index 130382178c631..853df0aea9f67 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.c
+> +++ b/drivers/gpu/drm/meson/meson_rdma.c
+
+[ ... ]
+
+> +struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm =
+*priv)
+> +{
+> +	struct meson_rdma_channel *ch;
+> +	int i, id;
+> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
+> +
+> +	id =3D find_next_zero_bit(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS, =
+0);
+> +	if (id >=3D MAX_RDMA_CHANNELS)
+> +		return ERR_PTR(-ENOSPC);
+> +
+> +	ch =3D kzalloc_obj(*ch, GFP_KERNEL);
+> +	if (!ch)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	set_bit(id, rdma_dev->channel_bitmap);
+> +	spin_lock_init(&ch->lock);
+> +
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_init(&ch->buf[i].reg_map);
+> +		ch->buf[i].entry =3D dma_alloc_coherent(rdma_dev->dev,
+> +						      RDMA_BUFFER_SIZE,
+> +						      &ch->buf[i].dma_addr,
+> +						      GFP_KERNEL);
+> +		if (!ch->buf[i].entry)
+> +			goto err;
+> +		ch->buf[i].max_entries =3D RDMA_BUFFER_SIZE / sizeof(struct rdma_entry=
+);
+> +	}
+> +
+> +	ch->id =3D id;
+> +	ch->pending =3D 1;
+> +	ch->active =3D 0;
+> +	ch->rdma_dev =3D rdma_dev;
+> +
+> +	rdma_dev->channels[id] =3D ch;
+> +
+> +	return ch;
+
+[Severity: Medium]
+Can meson_rdma_irq() observe rdma_dev->channels[id] before ch is fully
+initialized?
+
+meson_rdma_manager_init() requests the shared IRQ before any channel is
+registered, and set_bit() exposes id in channel_bitmap before ch->lock,
+ch->id, and ch->rdma_dev are set up.  On weakly-ordered ARM64, the plain
+store to rdma_dev->channels[id] can become visible to a concurrent IRQ
+handler before those field stores, causing spinlock corruption or a NULL
+ch->rdma_dev dereference in hardirq context.
+
+Setting channel_bitmap after initialization and pairing
+smp_store_release() here with smp_load_acquire() in meson_rdma_irq() (or
+protecting channels[] with a spinlock) would order publication safely.
+
+> +
+> +err:
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		if (ch->buf[i].entry)
+> +			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +					  ch->buf[i].entry,
+> +					  ch->buf[i].dma_addr);
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +	}
+
+[Severity: Medium]
+Does the error path call xa_destroy() on an uninitialized reg_map when
+the first dma_alloc_coherent() fails?
+
+If the allocation fails on i =3D=3D 0, xa_init() has not run on
+ch->buf[1].reg_map, so xa_destroy() locks a zeroed xa_lock.  Initializing
+all reg_map xarrays before the allocation loop or only destroying the
+ones that were initialized would avoid this.
+
+[ ... ]
+
+> +void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
+> +{
+> +	int i;
+> +	struct meson_rdma_dev *rdma_dev;
+> +
+> +	if (!ch)
+> +		return;
+> +
+> +	rdma_dev =3D ch->rdma_dev;
+> +
+> +	meson_rdma_channel_stop(ch);
+> +	synchronize_irq(rdma_dev->irq);
+> +	rdma_dev->channels[ch->id] =3D NULL;
+> +
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +				  ch->buf[i].entry, ch->buf[i].dma_addr);
+> +	}
+> +
+> +	clear_bit(ch->id, rdma_dev->channel_bitmap);
+> +	kfree(ch);
+> +}
+
+[Severity: Medium]
+Can meson_rdma_irq() use-after-free ch because synchronize_irq() runs
+before rdma_dev->channels[ch->id] is cleared?
+
+CPU0                                  CPU1
+meson_rdma_channel_unregister()
+  meson_rdma_channel_stop(ch)
+  synchronize_irq(rdma_dev->irq)
+                                      meson_rdma_irq()
+                                        ch =3D rdma->channels[id]
+  rdma_dev->channels[ch->id] =3D NULL
+  kfree(ch)
+                                        spin_lock_irqsave(&ch->lock, ...)
+                                          <-- use-after-free
+
+Because the IRQ is shared and stays registered until after the channel
+teardown loop in meson_rdma_manager_remove(), an interrupt arriving
+after synchronize_irq() returns can still load ch before it is nulled
+and freed.  Clearing rdma_dev->channels[ch->id] before calling
+synchronize_irq() (and freeing the IRQ before unregistering channels in
+meson_rdma_manager_remove()) prevents this race.
+
+[ ... ]
+
+> +static irqreturn_t meson_rdma_irq(int irq, void *data)
+> +{
+> +	struct meson_rdma_dev *rdma =3D data;
+> +	struct meson_rdma_channel *ch;
+> +	void (*done_cb)(void *data);
+> +	void *cb_data;
+> +	unsigned long flags;
+> +	u32 status, ch_mask;
+> +	int id;
+> +
+> +	status =3D readl(rdma->base + _REG(RDMA_STATUS));
+> +	ch_mask =3D (status >> 24) & 0xff;
+> +	if (!ch_mask)
+> +		return IRQ_NONE;
+> +
+> +	while (ch_mask) {
+> +		id =3D __ffs(ch_mask);
+> +		ch_mask &=3D ch_mask - 1;
+> +
+> +		if (id >=3D MAX_RDMA_CHANNELS ||
+> +		    !test_bit(id, rdma->channel_bitmap))
+> +			continue;
+> +
+> +		ch =3D rdma->channels[id];
+> +		if (!ch)
+> +			continue;
+> +
+> +		spin_lock_irqsave(&ch->lock, flags);
+> +		/* Stop and acknowledge before publishing IDLE. */
+> +		meson_rdma_channel_stop_locked(ch);
+
+[Severity: High]
+Does this break compilation and bisectability because
+meson_rdma_channel_stop_locked() is not yet declared or defined?
+
+meson_rdma.o is built unconditionally under CONFIG_DRM_MESON, and only
+meson_rdma_channel_stop() exists as a stub in this commit.
+meson_rdma_channel_stop_locked() is not introduced until commit
+"drm/meson: Add RDMA channel hardware configuration".
+
+[ ... ]
+
+> +		if (done_cb)
+> +			done_cb(cb_data);
+> +	}
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Should meson_rdma_irq() return IRQ_NONE when no managed channel was
+serviced?
+
+The handler is registered with IRQF_SHARED, yet if ch_mask only has bits
+set for reserved channel 0 or an unregistered channel, the loop skips
+them without clearing their RDMA_STATUS bits and still returns
+IRQ_HANDLED.  Tracking whether at least one channel was handled (and
+acknowledging any unexpected status bits if appropriate) avoids breaking
+shared IRQ handling.
+
+> +
+> +int meson_rdma_manager_init(struct meson_drm *priv)
+> +{
+> +	int ret;
+> +	struct meson_rdma_dev *rdma_dev;
+> +	struct device *dev =3D priv->dev;
+> +	struct platform_device *pdev =3D to_platform_device(dev);
+> +
+> +	rdma_dev =3D devm_kzalloc(dev, sizeof(*rdma_dev), GFP_KERNEL);
+> +	if (!rdma_dev)
+> +		return -ENOMEM;
+
+[ ... ]
+
+> +	ret =3D platform_get_irq_byname(pdev, "rdma");
+> +	if (ret < 0)
+> +		return ret;
+> +	rdma_dev->irq =3D ret;
+
+[Severity: High]
+Does requiring the named "rdma" IRQ here break existing DTBs?
+
+The DT binding in commit "dt-bindings: display: meson-vpu: allow RDMA
+interrupt" keeps the second interrupt and interrupt-names optional so
+existing DTBs with only the single unnamed VSYNC interrupt remain valid.
+Calling platform_get_irq_byname() fails with -ENXIO on those DTBs, which
+aborts display initialization instead of falling back cleanly via
+platform_get_irq_byname_optional().
+
+> +
+> +	writel_relaxed(RDMA_CTRL_SW_RESET,
+> +		       priv->io_base + _REG(RDMA_CTRL));
+> +	writel_relaxed(RDMA_DEFAULT_CONFIG |
+> +		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
+> +		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
+> +		       priv->io_base + _REG(RDMA_CTRL));
+> +
+> +	ret =3D devm_request_irq(dev, rdma_dev->irq, meson_rdma_irq,
+> +					IRQF_SHARED, "meson-rdma", rdma_dev);
+
+[Severity: Medium]
+Can premature or stale RDMA interrupts fire right after
+devm_request_irq() here?
+
+On ARM64, writel_relaxed() does not order the RDMA_CTRL writes ahead of
+unmasking the interrupt at the GIC, and neither the RDMA_ACCESS_AUTO /
+RDMA_ACCESS_AUTO3 triggers nor the RDMA_IRQ_CLEAR_CHAN* bits are cleared
+before requesting the IRQ.  Using writel() (or reading back RDMA_CTRL)
+and quiescing any pre-existing triggers and status bits before enabling
+the IRQ would prevent spurious interrupts before channels are
+registered.
+
+[ ... ]
+
+> +void meson_rdma_manager_remove(struct meson_drm *priv)
+> +{
+> +	int i;
+> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
+> +
+> +	if (!rdma_dev)
+> +		return;
+> +
+> +	for (i =3D 0; i < MAX_RDMA_CHANNELS; i++)
+> +		meson_rdma_channel_unregister(rdma_dev->channels[i]);
+> +
+> +	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
+> +	priv->rdma_dev =3D NULL;
+> +}
+
+[Severity: Medium]
+Does meson_rdma_manager_init() leak rdma_dev on init errors and across
+component unbind/rebind cycles?
+
+meson_drv uses component bind/unbind, which can run repeatedly while the
+parent platform device stays bound, so attaching rdma_dev with
+devm_kzalloc() without freeing it in meson_rdma_manager_remove() or on
+error paths accumulates allocations until platform device removal.
+Using kzalloc()/kfree() and request_irq()/free_irq() would match the
+component lifecycle and vsync_irq in meson_drv.c.
+
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/m=
+eson_rdma.h
+> index 3870bff7b47fa..ffcf720ac7188 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.h
+> +++ b/drivers/gpu/drm/meson/meson_rdma.h
+> @@ -7,7 +7,21 @@
+>  #ifndef __MESON_RDMA_H
+>  #define __MESON_RDMA_H
+> =20
+> -#include "meson_drv.h"
+> +#include <linux/types.h>
+> +
+> +struct meson_drm;
+> +struct meson_rdma_channel;
+> +
+> +enum meson_rdma_trigger_type {
+> +	MESON_RDMA_TRIGGER_VIU1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
+> +	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_POST_IRQ,
+> +	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
+> +};
+
+[Severity: High]
+Should enum meson_rdma_trigger_type use bitmasks instead of sequential
+bit indices?
+
+The hardware trigger fields in RDMA_ACCESS_AUTO and RDMA_ACCESS_AUTO3
+are 8-bit masks (RDMA_ACCESS_TRIGGER_STOP is 0, VSYNC is 1, LINE is 32),
+not 0-based indices.  Because later commits ("drm/meson: Add RDMA
+channel hardware configuration" and "drm/meson: integrate VPU pipeline
+with CRTC") pass MESON_RDMA_TRIGGER_VIU1_VSYNC (0) directly into the
+hardware field without BIT(), every atomic commit writes STOP instead of
+arming VSYNC, so the RDMA channel never fires and subsequent commits
+fail with -EBUSY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D2
