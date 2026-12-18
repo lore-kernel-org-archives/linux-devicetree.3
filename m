@@ -1,55 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581167;
-	b=V9l+mgraw7kzP3Sy7F9h0ajuwTZPAThdcz/PZEeuU7v5ycPqxFwsT5of090C/DXez8PE
-	 kIyB4EEQaZP3B0UfgXQA5BUasZ6HV65pN9J9RBgfzkM4Tu0PRzMXn9nzJ2+wVuh3+Ms7V
-	 nVxedzuXhMCC3HWEVaZmq7axNSBXybgGHeSt5b7wxrjtWDU4lK/Q3qmqPKrWmqjxorATg
-	 y0VjFCorSjcC3MvBbQFwHo4vZ3UqyN9PVNvolGRCYz6+yLXr1IKmoN/j9Dvj3rRotoQ/c
-	 7MopNOHiJu80h5gM06MGc1BkWyd2kWgEH/BTEhR7LWyc2z9TqOAaldUgQ1MQg5bc6gw==
+	t=1797581172;
+	b=azu+wQuqmPdc9Uns/Qto6xbk/gnmFyYERgK0QsPRPPxiOkEbF6rZtTAeP/bVTV8Spjy3
+	 4AiYLlP5zb6tDFSYDqwvsBxHtOY7vX+2cK+ljq5UFvK8OnYcl1m1j6N+RYLL5qfVfkr8f
+	 qzUTrC6dJ4dblBIJU8oxLY+kNzq9ZAFWXwelnSzJvMVybhNFPbpiD4pJdB0u+8zhyp2z0
+	 EeJIyap9typkyJXG4CrUt5BabIOpxzeHeZhCVTAdTBWkVOt1LyfWVezTW1hfV8Ipqp4H/
+	 Dcd49oL1bkIOr7DkOJHoSPDJvWSm9XWp+Yyc5uvG7aarfszH28o17Y/BBVHLQRMjr2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581167;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	b=nqxLuDxkM2iYK7hwlpXLmTUxu45ciCcUpA9fuIpiA99O3DZSsvpimpypo2NbCytk+k6W
-	 I0t3UKlAyxThSmMAXCiifvzknls6I4124eXqjKcUQf10HPebMqVp917+sqVsD6gQdcNNw
-	 6wO3x+DK6YkTK3apI24y39mlla19FEnk5BSggvYrn/nD94Nz34ujIfh+HvA95ou/VoSLC
-	 TZk4odrJhUW0lzDb09ufKd97KPnNrUott5gnAn7PpLvBDYn+uXxbLck49MRm6UGwpRymd
-	 lRktvnyQC2AxFjjRRsYtbboiV+mzZ5tpDEuQ2I4JBpwmVhn+Gr0OMZOX2UYnh5QN5Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581172;
+	h=DMARC-Filter:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=/6s89k3/Og5181zfoZ0WWdhBARn8HCAPzp+axFmMNnE=;
+	b=WbEyZ+z/ynmekQsPdEyFhDggpvO6exe7sXQHcR5QG3XnklYynoFEOREZGqgQ+zc9eURK
+	 mOikyCCYBXk6uL/iOVuW8gSZeSwn47NPgZdungo001S/cWTRAGJfXGFJjpSZY8uthLBEI
+	 ferOKsrOhMeSO0eHxzegcQ2sMdr3R/R08tWfMZF7+uxMatNICaYpUnwjIN1VpSmtvfpXC
+	 8GpVV31/5ZNsJ/kihj9pfVngRZLEE33yDuxmUMhr+AQus8zl6maV7pYK7WV989AJHRxNI
+	 bxLGpBFinsA8+SF0X+8SbZHBnHK1raZVeZ/w5k58AKu34Vu8NUJcXXHPFz57chXz+og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DgUMbo8/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE234606A689
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgUMbo8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1241F000E8
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581167;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=DgUMbo8/WDsoyn6RXvTCFGe7AYS8qnNwGbIXerypXtLrTV+Skzbfv5pZE+1Zl6ocx
-	 o7rtVpm88qTGH3ug19bkpdx4juNWp8WafF6945gOpZOw3CWx0/FrnK98xTVF96tvMT
-	 cNFTOjCd1KQzgEEgXAatMbnmlqWzJ+AgmqrM+XvEhJmZny+PXEJEPp2iRQD02f4WKQ
-	 Le1/D3ppVGWD0iZzrOKBJOZUlBeD4IRIUyzx4nBtcTkYMyh2RARSaFoJSMjigTliLz
-	 JRAOoOnphOpPACcCPtjPD/IyQaQbrgHufH0jwK/nl9RE5j0TPW2hQvTVuP0z9/tNe4
-	 bLyw7Z13vQuDw==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso15405081fa.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 00:06:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEuXtEo30IQpl3rdbqEDjy9vREDyfxJ2IazGgWDUpk+BIv54d6weFJ5fatkZWEj0J4EHjSNnB/cj8hG@vger.kernel.org
-X-Gm-Message-State: AB4q+uF87pE24VDgFn64rAZAIHtRQ1NLDk3P+u9M1TxGpnhytK00/4Z+
-	BVo846T5W++0ZriIXuSelMCVRmAK57cl7gz05O2oO7PCj3YyShzcexj8tByQCyZjWWDNj6x26DL
-	NiJIdt2mYCFurrpQPOOehHkv4hAEjU20=
-X-Received: by 2002:a05:6512:1195:b0:5c3:7f98:6dc3 with SMTP id
- 2adb3069b0e04-5c55ac86c52mr1069258e87.36.1797581165699; Fri, 18 Dec 2026
- 00:06:05 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB02D606A683
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB02D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from [127.0.1.1] (10.18.11.241) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 00:05:57 -0800
+From: Ao Xu <ao.xu@amlogic.com>
+Subject: [PATCH 0/5] drm/meson: Add RDMA channel support
+Date: Fri, 18 Dec 2026 08:05:51 +0000
+Message-ID: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,134 +47,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213013127.3204917-1-alastair@d-silva.org>
- <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
- <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com> <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-In-Reply-To: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:51 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-X-Gm-Features: Aa3M54r0PVzqBHIaEMu_A4jGZhetp9ngx0HV3mSywULhLROmW_-ztpBFheNifrY
-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF/pJGsC/x2MQQqAIBAAvyJ7TmiVIvpKdDBdaw9qKEQg/j3pO
+ AMzFQplpgKrqJDp4cIpdsBBgL1MPEmy6wxqVDMqXGSgkqLMLhjpu9BoSU8HQg/uTJ7ff7btrX2
+ tCXKhXAAAAA==
+X-Change-ID: 20261218-meson-rdma-f12131ce35b1
+To: Neil Armstrong <neil.armstrong@linaro.org>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+CC: <dri-devel@lists.freedesktop.org>, <linux-amlogic@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, Ao Xu
+	<ao.xu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581156; l=1482;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=pB0iKC48pPIDWuevnewzTBJxODyAIevXk5kCir5nXiI=;
+ b=x2xw0L2P8vpmODR3tsOOjCWOEVmJNCj1J2l57sCyhbVgVKFtfQjJLtR8MikUBe0JfnezqQ9bG
+ TgfYlLx/iQ3CUZ4G3MAqZDBNw7qj5knmfO2nFvW8flfD0ZFmLbIlzUw
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-On Fri, Dec 18, 2026 at 3:49=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
-org> wrote:
->
-> On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
-> > On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kerne=
-l.org> wrote:
-> > >
-> > >
-> > > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
-> > > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI =
-host
-> > > > controllers.
-> > > >
-> > > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
-> > > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 =
-MBUS
-> > > > DMA) and two resets. The OHCI controller requires four clocks and o=
-ne
-> > > > reset.
-> > > >
-> > > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> > > > ---
-> > > >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++=
-++++
-> > > >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++=
-++
-> > > >  2 files changed, 149 insertions(+)
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ehci.yaml
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ohci.yaml
-> > > >
-> > >
-> > > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.co=
-m>
-> >
-> > Rob was saying that the MSI-lite clock probably should be an interconne=
-ct
-> > or power domain provider. I would agree. The clock does not feed this
-> > peripheral directly.
-> >
-> >
-> > ChenYu
->
-> Agreed, this will affect a number of peripherals.
->
-> I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
-> blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
-> reply yet. I also saw your note on the CCU thread [2].
->
-> Which DT representation vould you recommend for MSI-Lite0 and
-> MSI-Lite2?
->
-> 1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
->    block and holding its MBUS/AHB clocks.
+Hi all,
 
-simple-pm-bus is probably not the right one, since the bus view is only
-for the AHB side. Plus we also have peripherals like the GMAC that sit
-behind the MSI-Lite but have a dedicated MBUS (NSI) gate.
+This series adds RDMA (Register DMA) channel management support for the
+Amlogic Meson VPU driver, along with the necessary device tree bindings
+and DTS updates.
 
-And then we have peripherals not behind the MSI-Lite, but whose address
-is in between two peripherals that are. The whole design is just weird.
+The Amlogic VPU embeds a Register DMA engine that can replay register
+writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
+is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
+interrupt (SPI 3). The current binding restricts the VPU node to a single
+interrupt, and the driver has no infrastructure to manage RDMA channels.
 
-> 2. A power-domain provider node per MSI-Lite block (managing the MBUS
->    clock via pm_clk / genpd), referenced via "power-domains" from each
->    master (ehci0/1, ohci0/1, dwc3, gmac0).
->
-> 3. An interconnect provider for MSI-Lite (and NSI), referenced via
->    "interconnects".
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+---
+Ao Xu (5):
+      dt-bindings: display: meson-vpu: allow RDMA interrupt
+      drm/meson: Add RDMA channel management
+      drm/meson: Add RDMA register buffer management
+      drm/meson: Add RDMA channel hardware configuration
+      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
 
-The NSI is definitely the interconnect provider. The MSI-Lite is a bit
-iffy, partially because it covers both the AHB side and the MBUS side.
-Also we don't have any information about the actual MSI-Lite bridge.
+ .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+ drivers/gpu/drm/meson/meson_drv.h                  |   2 +
+ drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+ 6 files changed, 652 insertions(+), 4 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-meson-rdma-f12131ce35b1
 
-So a power-domain provider covering the MBUS side (with the AHB side
-covered by proper clock parents) is probably the better compromise.
-We'd have a small stub driver that enables the clock (since there's
-no information about any other registers to poke).
+Best regards,
+-- 
+Ao Xu <ao.xu@amlogic.com>
 
-> Also, following your comment on the CCU thread about AHB bus gates:
-> should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
-> ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
-> EHCI/OHCI nodes?
-
-Yes.
-
-I had my coding agent try to come up with a system bus diagram and fixes
-for the clock parents, but I haven't reviewed it yet. You can send your
-patches and I'll check them against the diagrams in the user manual and
-my agent's output.
-
-
-Thanks
-ChenYu
-
-> Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
-> GMAC series to match.
-> [1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.o=
-rg
-> [2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukP=
-LoWHeiWg@mail.gmail.com
->
-> Cheers,
->
-> --
-> Alastair D'Silva
->
