@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589340;
-	b=LOx1SCrUHoydoRfOMeOya5Wus87SiIJqVmYpku0fOiy1cL1Tr4vHl/dMLSMGvfsgYFdB
-	 SLOlweYCKXeBOB5QcC4CyVTMWq/pdnj462OhhJ7WO20EocxhqKRFDNoypRR25K5JMG7ED
-	 91dOm+s+DgcofXPfHfxeqKDfhqbUQav5pAz1U+RtG5lji9wepjFBvf5UW4ea6ees15fyh
-	 riFm34+89VBiskl0Kz3BgfDNVMDJNu3xOPE04JUbEjhbwRSxbT1z03TwBNpa8y/N2f0QM
-	 TXJmRbAl6M2cvq9zmX39f2VF8tWDb3cFScOFJ2cWoBm1ZTBgkn1hs1xlAs+O6x8ag2A==
+	t=1797589341;
+	b=UwTaI0sCgAMS7U9tD92qkb4cQuYXIPuXZQk4dkNzcvNVOySN8ZT4u5tTdjmg/6kuH7O3
+	 GLBletluqWbz0uYLX6WvEBBI39AulBXeQRAd/nGKtm1LytuQLfKREQG1A4kBl9okbOnP1
+	 EUYYTXMCxdIAY998oOKw6Or9NTiDOrSo2IyEgOVxgvuERcoTghH3X+hiurXCcQNln7XoH
+	 Ugawu9qfi5OMll1PLCQu9y4wfg/FHsHzSeflX6ugz6ULVADvAynk8MOBOMSL9ilJmmkMq
+	 3HyXamEQA6BgxXEpH+zwYpPDX9qlQ3yihjm264UsSDW4Hc2ePizlGpe30HHT73ZS5fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589340;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=eIQfPyp7MG12O9lik6tK2egptrEKEAZ63YjNcjMB+QC/lp1VdPE5prjTArltaWmqVYQr
-	 Jf2GovYa/3Julxnyoikekgvx5YWqfRGhQZ5gVVsb66xiHotq9uUcXUl7jVmIycc/I4qmG
-	 oMQXFJzu+J0jGABfvYS1PCeWVvawT1Dmmu+4RDZiPoW6HcgiuyrFgk8uM7SdLmhWOCIe2
-	 UcFNdvraXe9MqXJ0EL3A7/m+N2fe+/Hw4fHNfHstmhg8WIIUtuRuy7Eu0m6WLkuEHbVNd
-	 6MwVXzJRT0gdvu5q7shV7xgQYq+sRF4IfXQaSLNKAi9ukz2R72q37p5H14OeQ/Q+sgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589341;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
+	b=CZFmTRwAb88GBPw4aqvsEPsWpY1nArcz3YWa1ARBAHURXPhI+fWEltQGjxn5xBp/WV5/
+	 qn2xlOdOFiLy9UBd2nxo+DO6uFGt1/wxenPOknerH0jNWl4STRfQl0RnmJszzQViwKlVH
+	 cwI2L/5OtUTg3qdfOsDQqFakHaXoFUiGw5gWp6ixKYtpbiQUNuNqI+fL1cfcTpcodbg56
+	 rLgfD0pnLiVnuDrVdNca0mjLK5l3/UQghmWoJ4nZhoZwKL/F3/8vk57lvo9rWvQtDBjGe
+	 K7E96PPygA0+6BWF4bTbseRKj/qT6EAulm05x55E/Wh1HRHfG1oJP2JYBNweISheuGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1zUPjc7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D34606A32D;
-	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ACD606A33E;
+	Fri, 18 Dec 2026 10:22:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSghAEK9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1zUPjc7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589340;
-	b=C6bZQIsxoMdbVxsgPS/MZ+3Dm3QyDKokOLw7dalJuDbeWB8v/OPcOkEgZPO6FQGcL/U5
-	 ipSWnY+mEAhGXjQtU8Wwi/Upd/54kwEt7kfGASADeWuPIz25eV8RRvR0x/8AAQvvPD6/T
-	 INWiteVrnE8/oiK7SCLBVRMjJwbwUfgzIS1kHiDdJlqmXXoBalqeZtwA4SsigYCboJAOQ
-	 4YhNU1KQY3NA4jw5X1JdEXEzAZ9vNDGCS3wfVum2CS2V+5rV13xzo6ETiHinY5xuDoB85
-	 efjEc6QWlWPMsb88EOVD++5RMtg3iJ4j1yii0bO47b2CA4ttkSGC/qAb2HaHqNwj/bw==
+	t=1797589341;
+	b=260j7Lt2Fa537lItdymT95cEq56+c5lcR8CpADXMsZsCMgxZDnyQ+EfSspdbBaSnV+oi
+	 cJDaqnRhCWRmkxGiv1GSejUUcmwsAlld3xlZutnSbTCVxosvsiqIOEeq+TuJBZmbN1+c+
+	 wxE0Xrzqdv82FpyYQhQC0Fucz5xLFb7OQ7e3PoCn11oQtBH9UzRJFb1cjE7oPLAzDbnB1
+	 enm8p2PRQII3PZLnDirrkyrifrD6BrO89DAIWQUUgII/ICMs13F2JldOqKhe1Ko9nnuMv
+	 7A9lsl7wmP+EHu8VSjI9ie/BcY2TQ89ccOzajA+sTCYlBykD3077/cwOiQMkqqpfl5w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589340;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	b=jVBJNNQ4l53oJuTA3/MpnaYn54l1tTSRq7rnCruEQepseJuxsEBK99mxtFHkkSoU0Erh
-	 p/yqr06e93L7sh8MvibIPBYwCLb9RHI+vCxD2jMPnThpBsqh3aYYg+BCuYwCoSWwx9iHT
-	 0M/dmvd9zzYOIJVHUyFtTJmP/ga5A2MgdbF0xCzV9XxWfbDNTnpbAUyZA7NkOpYxHdYJ0
-	 ULYLvWLz6PE8W/tjT34pGZHmph55P/Ke7L5phKTYZUTucL7HkrvWU7LImgLYT2qcEhKb4
-	 XEuaQELi+pRAgWSqUcSJIbX2uIRB996tPIYicvtvKHwr6i6QyVY34tCCpA+H23AMlvQ==
+	c=relaxed/relaxed; t=1797589341;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
+	b=IrIn+WLl/eyHc4FSdc+zENptoeayruHPdkI+eAlXTLLaqYpwdLXZYBOU9I2z9HxlpGYz
+	 ll3gN4PAYSXHKbg7ZMXiosmlKlvAEusOHYYQkFw+WmLvyLRkj80u1ikBjIaFkhZnfurvr
+	 BoSUaFhXpoY73i3DFPSjVHZMhVr/CASJVD0aF8Qb1lnXCXqnMaRaaOCMa3zgIMojeP53c
+	 aR0iOb7W9K9EzNodNXQqFt4EWIjy/sy9hdFKHAkcTdtfgm6Nuj0jpkuKoP183OhtbZlOi
+	 9xzqiZ4eVN7wL7tq6vtJJhgFlk3WD/TEBkrMORPdRAlUTvEMPE9SUFCnnKM6EjhzOKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DB0D81F000D9;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 94C871F000DC;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589340;
-	bh=IKu7TxCJUeJMHPyqJ+XoWntHs9h/bQ0ito4juQqulFA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=kSghAEK9ATWKb/3K7kbVnyUBwLX3AkkhjqpmMARGMY3BWSn3sG2mdvvSrUFQS3D1J
-	 JYD7ExBg4DFZZRQWwaaTydWB5SvdmSeZgQ1w7+R2kgxnSKDEPELLgaQ8YLDKQh+We7
-	 I5T0wBddTbmdRqvnt8pL8AUZ2UgYfIahTX4D5AzCR3ne+Cf/eN8+/VrJEKzXR3eEXI
-	 l511kHwBYl7Rwj60bz9/7/DSii1Rz+5zhE3MAAUDqKk98hFWbAFhm/2cPr6NLNIfs2
-	 Z5F5i0ACwYkq2B5wbUwOlVVVbhuprYqaL8oGgwSdgDLtPuQYsTSd8mHkmV3r3uTedK
-	 gjQs37ILclNgA==
+	s=k20260515; t=1797589341;
+	bh=uK4tsHO16Gpb387jysbxafOVwzCSeY8PlHhhoXiXi44=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=d1zUPjc7Y7ZhIhBGyYcx0KedCcmu4mb2XY06BKQKGXGanSMcaEoNxX5UGV4p4SvUr
+	 bC9c8YZpwAGTX3iSdFbPTCRJREAhzMRhPH2Yu5wb4RJfPSmnIpnMKR9HU4eJOD4HsH
+	 Jg8CXqG80ZTfZ67SM0p019zlaxQ+TCW4mQairtz7muQmV10JwYBPP8ux9nNKkbfrfL
+	 epNSefrE77CiYdtAJvvvB2WYXCFet8AU6h5Ga2vBB1DFH3G1AJ4qIQZELMI+7cV2Uh
+	 KlUhRlzrCvzE1Q0s3QyuuM/I9iUhFMrBmddWVhE1vtSGpk0lGhFScdBXFMFkfc2iPh
+	 bIS8BR5G8oJYA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6C0DC5522F;
-	Fri, 18 Dec 2026 10:22:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2468D5523E;
+	Fri, 18 Dec 2026 10:22:20 +0000 (UTC)
 From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Subject: [PATCH v3 0/3] regulator: Add Maxim MAX17135 E-paper PMIC driver
-Date: Fri, 18 Dec 2026 11:22:02 +0100
-Message-Id: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+Date: Fri, 18 Dec 2026 11:22:05 +0100
+Subject: [PATCH v3 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,12 +83,9 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAEoJJWsC/22NzQ6DIBAGX8VwLg2giPbU92h64GdVmioNWGJjf
- PeCvXjoZZNJZr5dUQBvIaBLsSIP0QbrpgTlqUB6kFMP2JrEiBFW03TwKBcqaMkxgVarSnDWNR1
- K+stDZ5d96nb/cXirB+g599kYbJid/+y/Is3en9lIMcEKJNRKEMMFv/ajtM+zdiPKs5Edw/YQs
- hQ2pRamAlIZJY/htm1fb2wZnusAAAA=
-X-Change-ID: 20261202-max17135-0e9cb4752f8f
+Message-Id: <20261218-max17135-v3-3-812e15abee9d@gmail.com>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+In-Reply-To: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
 To: Michiel van Beers <michielvanbeers@gmail.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -100,112 +96,284 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
  Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=4796;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589338; l=8025;
  i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=oLywWkGSU/qF6PnhsxHooGA6nM7zaJn8Hrap3jF37vg=;
- b=FwbFWUwrSE7rJ72+3ryfWBwNkZh0Mm84Y4O020tUFO6uQKKR831EaksfJcdzOhuzlFqD6XspS
- vmZYJNCvTH6D71quRO3hAvYj7JyFAUZuHqby2RgvFij3pQXVCq6lMQg
+ bh=bXMqOgkezsh/MBjhBq/gH42OHPul3N6LOehEHsefAIc=;
+ b=uaUl44L6ODoUtym8lqsgLJDHmoJIpiBdNbpfkehZpSzf6gfLsKoQQegct2ZdZ/0lylAW4ys2K
+ P4+Za4XjAMxAK1srUccZxcuhx8o8aR7RpNYgjs6PimRiJjwtx3q9P5w
 X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
  pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
 X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
  with auth_id=1444
 X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
 Reply-To: michielvanbeers@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the Maxim MAX17135, a power management IC
-for E-paper displays. It provides the source and gate driver rails, a
-VCOM amplifier and a temperature sensor. My use case is the Onyx Boox
-Leaf e-reader (SDM636). The board devicetree is not upstream yet.
+From: Michiel van Beers <michielvanbeers@gmail.com>
 
-The layout follows the TPS65185, FP9931 and SY7636A drivers. Patch 1
-adds the binding, patch 2 the regulator driver and patch 3 the hwmon
-driver, which needs the header that patch 2 adds.
+The MAX17135 E-paper display PMIC has a temperature sensor that measures
+the die and an external diode. Add a driver for it. The driver binds to
+the auxiliary device that the regulator driver creates.
 
-The chip keeps VCOM and the sequencing delays in a non-volatile memory
-that survives only a few writes. The driver never writes it; both are
-only set through the volatile registers.
+Reading the external channel fails with -ENODATA while the chip reports
+the diode as open or shorted.
 
-Testing:
-- Onyx Boox Leaf, 7.2.y kernel (sdm660-mainline) with this series and
-  two local patches: devm_kzalloc() instead of devm_kzalloc_obj(), which
-  7.2 lacks, and a board specific supply and preset check. 14 display
-  updates, one of them after a suspend to idle and resume, all drew
-  correctly. The die temperature reads 22.5 to 25.5 degrees C.
-  With the v2 change: two more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and VCOM kept its value.
-  With the v3 changes: 13 more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and the registers read
-  the same as with v2.
-- dt_binding_check, arm64 build with W=1 and sparse, x86_64 build with
-  W=1 and CONFIG_OF disabled, htmldocs: no warnings.
-
-Not tested, as this board does not use them: switching with the EN and
-CEN GPIOs, an active-low power good GPIO, and setting VCOM and the
-delays from the devicetree. The board keeps the chip powered in suspend,
-so restoring the registers after a power loss is not tested either, nor
-is hibernation. The power good timeout and fault paths did not trigger.
-
-AI disclosure: I prepared this series with Claude Code (Anthropic,
-Claude Fable 5.2). It drafted the binding, the drivers and the commit
-messages from the datasheet and my requirements. The builds and tests
-above were run under my supervision; I checked the display in the
-hardware tests, reviewed every line, and take responsibility for the
-patches.
-
+Acked-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 ---
-Changes in v3:
-- Patch 1: separate vin-supply (IN) and vinn-supply (INN), and require
-  vdd-supply. Dropped Rob's Reviewed-by because of this change.
-- Patch 1: describe each sequencing delay.
-- Patch 2: leave EN and CEN as found at probe, and no longer switch the
-  rails off on unbind and at shutdown.
-- Patch 2: add a register cache. On resume, restore the registers and
-  the enables if the chip lost power, also after hibernation.
-- Patch 2: drop the VCOM calibration check; warn at probe instead.
-- Patch 2: do not report a power good timeout when the interrupt is
-  late, and follow the polarity of the power good GPIO.
-- Patch 2: switching off clears both the GPIO and the register bit.
-- Patch 2: clear the shutdown bit at probe.
-- Patch 2: only use single register transfers.
-- Patch 2: depend on GPIOLIB || COMPILE_TEST.
-- Patch 2: C++ style header comment.
-- Link to v2: https://patch.msgid.link/20261209-max17135-v2-0-83c7d4e04dba@gmail.com
+ Documentation/hwmon/index.rst    |   1 +
+ Documentation/hwmon/max17135.rst |  37 +++++++++++
+ MAINTAINERS                      |   2 +
+ drivers/hwmon/Kconfig            |  11 ++++
+ drivers/hwmon/Makefile           |   1 +
+ drivers/hwmon/max17135-hwmon.c   | 135 +++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 187 insertions(+)
 
-Changes in v2:
-- Patch 2: a voltage that the regulator core applies at registration no
-  longer counts as a chosen VCOM. The core does this when the chip's
-  value is outside a devicetree range. Whether the chip is calibrated is
-  now read once, before the regulator is registered. Reported by
-  sashiko-bot.
-- Patch 2: always restore DVR on resume.
-- Patch 1: collected Reviewed-by from Rob Herring.
-- Patch 3: collected Acked-by from Guenter Roeck.
-- Link to v1: https://patch.msgid.link/20261202-max17135-v1-0-beae6b70d575@gmail.com
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 199ca79621e9..a4207f737197 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -164,6 +164,7 @@ Hardware Monitoring Kernel Drivers
+    max1619
+    max16601
+    max1668
++   max17135
+    max17616
+    max197
+    max20730
+diff --git a/Documentation/hwmon/max17135.rst b/Documentation/hwmon/max17135.rst
+new file mode 100644
+index 000000000000..dad24d6f677e
+--- /dev/null
++++ b/Documentation/hwmon/max17135.rst
+@@ -0,0 +1,37 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++Kernel driver max17135-hwmon
++============================
++
++Supported chips:
++
++  * Maxim MAX17135
++
++    Prefix: 'max17135'
++
++    Datasheet:
++
++	https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17135.pdf
++
++Author: Michiel van Beers <michielvanbeers@gmail.com>
++
++Description
++-----------
++
++The MAX17135 is a power management IC for E-paper displays. This driver
++supports its temperature sensor, which measures the temperature of the die and
++of an external diode.
++
++Both channels have a resolution of 0.5 degrees Celsius. The chip converts once
++per second by default.
++
++Sysfs entries
++-------------
++
++=============== ==============================================================
++temp1_input     Die temperature
++temp2_input     Temperature of the external diode. Reading it fails with
++                ENODATA while temp2_fault is set.
++temp2_fault     1 if the external diode is open or shorted, for example
++                because the board has none
++=============== ==============================================================
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 6b2af23ec2bf..6bc6d22339f8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16496,6 +16496,8 @@ M:	Michiel van Beers <michielvanbeers@gmail.com>
+ L:	linux-kernel@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
++F:	Documentation/hwmon/max17135.rst
++F:	drivers/hwmon/max17135-hwmon.c
+ F:	drivers/regulator/max17135.c
+ F:	include/linux/regulator/max17135.h
+ 
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 247507a4ddde..2f6d5d9517ef 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1311,6 +1311,17 @@ config SENSORS_MAX1668
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called max1668.
+ 
++config SENSORS_MAX17135
++	tristate "Maxim MAX17135 temperature sensor"
++	depends on REGULATOR_MAX17135
++	help
++	  If you say yes here you get support for the temperature sensor
++	  of the Maxim MAX17135 E-paper display PMIC: the die temperature
++	  and an external diode.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called max17135-hwmon.
++
+ config SENSORS_MAX197
+ 	tristate "Maxim MAX197 and compatibles"
+ 	help
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index d4c345ed7261..a96bdb037592 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -162,6 +162,7 @@ obj-$(CONFIG_SENSORS_MAX127)	+= max127.o
+ obj-$(CONFIG_SENSORS_MAX16065)	+= max16065.o
+ obj-$(CONFIG_SENSORS_MAX1619)	+= max1619.o
+ obj-$(CONFIG_SENSORS_MAX1668)	+= max1668.o
++obj-$(CONFIG_SENSORS_MAX17135)	+= max17135-hwmon.o
+ obj-$(CONFIG_SENSORS_MAX197)	+= max197.o
+ obj-$(CONFIG_SENSORS_MAX31722)	+= max31722.o
+ obj-$(CONFIG_SENSORS_MAX31730)	+= max31730.o
+diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmon.c
+new file mode 100644
+index 000000000000..c49f98e8c8e3
+--- /dev/null
++++ b/drivers/hwmon/max17135-hwmon.c
+@@ -0,0 +1,135 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Temperature sensor of the Maxim MAX17135 E-paper display PMIC
++ *
++ * Copyright (C) 2026 Michiel van Beers
++ */
++
++#include <linux/auxiliary_bus.h>
++#include <linux/bits.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/hwmon.h>
++#include <linux/module.h>
++#include <linux/regmap.h>
++#include <linux/regulator/max17135.h>
++#include <linux/types.h>
++
++#define MAX17135_REG_STATUS	0x05
++#define MAX17135_STATUS_OPEN	BIT(1)
++#define MAX17135_STATUS_SHORT	BIT(2)
++
++struct max17135_hwmon {
++	struct device *chip;
++	struct regmap *regmap;
++};
++
++static int max17135_hwmon_diode_fault(struct max17135_hwmon *hwmon, long *val)
++{
++	unsigned int status;
++	int ret;
++
++	ret = regmap_read(hwmon->regmap, MAX17135_REG_STATUS, &status);
++	if (ret)
++		return ret;
++
++	*val = !!(status & (MAX17135_STATUS_OPEN | MAX17135_STATUS_SHORT));
++
++	return 0;
++}
++
++static int max17135_hwmon_read_input(struct max17135_hwmon *hwmon, int channel,
++				     long *val)
++{
++	long fault;
++	int ret;
++
++	if (channel == 0)
++		return max17135_read_temp(hwmon->chip, MAX17135_TEMP_INTERNAL,
++					  val);
++
++	/* Without a working diode the register holds a dummy value. */
++	ret = max17135_hwmon_diode_fault(hwmon, &fault);
++	if (ret)
++		return ret;
++	if (fault)
++		return -ENODATA;
++
++	return max17135_read_temp(hwmon->chip, MAX17135_TEMP_EXTERNAL, val);
++}
++
++static int max17135_hwmon_read(struct device *dev,
++			       enum hwmon_sensor_types type, u32 attr,
++			       int channel, long *val)
++{
++	struct max17135_hwmon *hwmon = dev_get_drvdata(dev);
++
++	switch (attr) {
++	case hwmon_temp_input:
++		return max17135_hwmon_read_input(hwmon, channel, val);
++	case hwmon_temp_fault:
++		return max17135_hwmon_diode_fault(hwmon, val);
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static const struct hwmon_channel_info * const max17135_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT,
++			   HWMON_T_INPUT | HWMON_T_FAULT),
++	NULL
++};
++
++static const struct hwmon_ops max17135_hwmon_ops = {
++	.visible = 0444,
++	.read = max17135_hwmon_read,
++};
++
++static const struct hwmon_chip_info max17135_hwmon_chip_info = {
++	.ops = &max17135_hwmon_ops,
++	.info = max17135_hwmon_info,
++};
++
++static int max17135_hwmon_probe(struct auxiliary_device *adev,
++				const struct auxiliary_device_id *id)
++{
++	struct device *dev = &adev->dev;
++	struct max17135_hwmon *hwmon;
++	struct device *hwmon_dev;
++
++	hwmon = devm_kzalloc_obj(dev, *hwmon);
++	if (!hwmon)
++		return -ENOMEM;
++
++	hwmon->chip = dev->parent;
++	hwmon->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!hwmon->regmap)
++		return -ENODEV;
++
++	hwmon_dev = devm_hwmon_device_register_with_info(dev, "max17135",
++							 hwmon,
++							 &max17135_hwmon_chip_info,
++							 NULL);
++
++	return PTR_ERR_OR_ZERO(hwmon_dev);
++}
++
++static const struct auxiliary_device_id max17135_hwmon_ids[] = {
++	{ .name = "max17135.hwmon" },
++	{ }
++};
++MODULE_DEVICE_TABLE(auxiliary, max17135_hwmon_ids);
++
++static struct auxiliary_driver max17135_hwmon_driver = {
++	.probe = max17135_hwmon_probe,
++	.id_table = max17135_hwmon_ids,
++};
++module_auxiliary_driver(max17135_hwmon_driver);
++
++MODULE_AUTHOR("Michiel van Beers <michielvanbeers@gmail.com>");
++MODULE_DESCRIPTION("Maxim MAX17135 temperature sensor driver");
++MODULE_IMPORT_NS("MAX17135");
++MODULE_LICENSE("GPL");
 
----
-Michiel van Beers (3):
-      regulator: dt-bindings: Add Maxim MAX17135
-      regulator: Add Maxim MAX17135 driver
-      hwmon: Add Maxim MAX17135 temperature sensor driver
-
- .../bindings/regulator/maxim,max17135.yaml         | 173 +++++
- Documentation/hwmon/index.rst                      |   1 +
- Documentation/hwmon/max17135.rst                   |  37 ++
- MAINTAINERS                                        |  10 +
- drivers/hwmon/Kconfig                              |  11 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/max17135-hwmon.c                     | 135 ++++
- drivers/regulator/Kconfig                          |  15 +
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/max17135.c                       | 714 +++++++++++++++++++++
- include/linux/regulator/max17135.h                 |  18 +
- 11 files changed, 1116 insertions(+)
----
-base-commit: b19c571ddc0aa041ffc10e6f655e12c82fe3aff3
-change-id: 20261202-max17135-0e9cb4752f8f
-
-Best regards,
---  
-Michiel van Beers <michielvanbeers@gmail.com>
+-- 
+2.43.0
 
 
