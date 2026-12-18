@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585939;
-	b=2hkTWbEe9T/otRaOkGD1aCy5N38lMgnCTJoT6LiTOrPNLVBZVuK9RGWerYQ5GRnz0JVe
-	 hVwENabeYGuS+M2cOLzS98ZKGBNLXnHPDU4B1ik77Ni7StQ0T4J6Xozqj47I08ttT9cX4
-	 iLROM+JkxU/uEwdkYw0A1HovPehp4pjZCIqamKTszcDVsjaJBzjLM0t3+2LQ3AQcVdoXT
-	 cpuUyykS0CA49Km4gznfih2r/FJ4rXZa+gqqnIJ04SftNR70IzXxp1VBJMi9DtSNJ4LrG
-	 s8/Pl3Ba3t58b2NK3LoRhvMsG+2sYQ9Q8yS283GDdrSvSk4bE1sOkkEjXRrNgn9x6hQ==
+	t=1797586022;
+	b=qLEsGtqBU/JwOZOz1vQHTFUVynesQp+5ZZcdqvQByUBO4NVJxIA2pzwRFb3/Ox6LbNso
+	 BQhEoGfcWRAvY90M7V7yhlFg5j7Rzw21AkcIcoUDMHbfTmhB4nRWCO/QNS8k0CtRzaOVm
+	 l/kr++5Vv6Pjq8Abz7zv5hGa4dQ6jJj5Un8SU3Qc8oX5qjmM8Ti3va0hCcDix7bZOvuih
+	 /DIKEfGIE8yktKMfjZGd8UIn77l1oUlLq5KJ/nralBDJJelVcY/oEogBg6rw1hM4oHcf5
+	 uzXrGxgntHsnvsNC2tOMJSf06y2RFoMTTT+tREn6QLouFwYCFC1o9tJuVJG0DeemPnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585939;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
-	 X-QCInternal:X-QCInternal:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=P6+JDUO6YtuF1xuQKtRkhVwVYGiUVQbyxhktvlbd60I=;
-	b=u57j/J7pTycgqt8nezYjqV8VqfTCm3lw2BnUct3T9HdyTPsKx6KTbPuO5f0pDhzJIuTA
-	 46pOxbD2t72vPZES8pAEP2P454XfPwDqD98E1dTDpUdNtcKjTUpbs3yTCtkBf4Ln4SXTy
-	 8/KW19F2dfjs9ix4+Stbgu7qZkROXr7jthaoRe5mkXMce3mUrMuV5/gx33BySx1mgRJgk
-	 7lA1/uk4Z+29oh6VFxeTPkOg7r/cVdCR7XvfpbqzR73CqI8VwIAtUn+ruuPJOki2HgzSd
-	 8d/HWKoI+G9HoxNjftlaJyuwU2WNpSF9jMIi6m9os0uDuvTKZH8txs9LO3H3G01RvRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586022;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
+	b=f4yrM/UQQE89/gfk/P/r/xo2Zdk6gvdwq0XAzX4twq93l6pfUkcawga/oIu3R5FGQwnN
+	 d3S4m8u69pvkCTlQ3ejUNDPHCdVZ+ckY0QMV0sobzotF+wHeXEjOn7TghUuPdCF7QuMCe
+	 jYa5XtkCMyITOEfHOYb/Fu7kiy3IAK/TzwoPAZpHBcbdhf4sl+DOGgvpJjyK8ZwlMFf2g
+	 ZdepnBOhOG8PUrd7uRJ3Y/Aw/2DvY96NXKXH/m9yEbWVmMMPeKhya/X6o5IDIUt1uKtpT
+	 RDfba/dlr5P48IEF+N96pqGO/3dtZXQ8XaINY82kfjqI60woZcNI8/FLhfhm+J+VJfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gkflErmI;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=kwiboo.se;
+	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
+	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr;
+	arc=none smtp.remote-ip=121.127.44.66
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AD606A32E;
-	Fri, 18 Dec 2026 09:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 149AD606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE55F606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE55F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gkflErmI
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QEpT1472606;
-	Fri, 18 Dec 2026 09:25:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=P6+JDUO6YtuF1xuQKtRkhV
-	wVYGiUVQbyxhktvlbd60I=; b=gkflErmI7FJntPuuOssJMg46n+4pmZDsnerXma
-	GgYQ8QWoGG7AJL36ZkXW9CjT79Cq0ZPzdddFNSBAq20PSoMBF2uyC1tQ47S/GWNv
-	88jxJ+ki5lfR9I5qXfDcqpZy1v4BZCO9mpoWg4kBrI2c61s7hgj2J1nk2iUNk5mz
-	Iit6Skc2Im4XCfwzg9IKMaRQqHlz/izEFYUdDYN7lv3EXB/j7WPlIT9fv4AqTCDG
-	6EWh2pe0Zo+GYgXnQubrGjMHzQc4hxQxn+BMJXVv2FrnymqNFZI1kLYYvDrywuuq
-	A7ACRvdT2V7BKj3yJabRUubfqBFIG6hP+Ismcqsz4HKjK8VA==
-Received: from aptaippmta01.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum59js9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 09:25:37 +0000 (GMT)
-Received: from pps.filterd (aptaippmta01.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI9PZWT2886814;
-	Fri, 18 Dec 2026 09:25:35 GMT
-Received: from cse-cd04-lnx.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BI9PY9r2886803
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 09:25:35 +0000 (GMT)
-Received: from cse-cd04-lnx.ap.qualcomm.com (localhost [127.0.0.1])
-	by cse-cd04-lnx.ap.qualcomm.com (Postfix) with ESMTP id 7CEC45AAA;
-	Fri, 18 Dec 2026 17:25:34 +0800 (CST)
-From: Xueyao An <xueyao.an@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 17:25:22 +0800
-Subject: [PATCH] arm64: dts: qcom: eliza-cqs-som: Add firmware-name to
- QUPv3 nodes
+	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
+ t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
+ b=cRvpflEJ1fkb6RPYDjrEwRqwwojVjZmrd1XuoX7LF56dHlyIRlVrZq3AS64otODB+TRH4JSN8
+ Blj4etQ0uhouTjMvHvkc3P9E1b10MktgClAEyjJHtrjNPfEWO1bGk8OmXzUB0t66Vrvx5pcg6e9
+ zcn80nUzlvI5yFX3WFQa5b1w+pHWsm/efj5uDx/yuLeYxARCMa5JWHgeCpkfHFeWrySH21pV4tm
+ f+0W18Ct5RDaKEVyjUvL6gAuzxBeB0VEPtZDh4GoG1PSSFoZvKEj9N9s8/WKDK8KhLRPtMhUBC8
+ tz0JCWNrQRVI/fwU2DcmjW9HCtD4oWiLuwusK9O8qyJw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
+ t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
+ b=LI0pH0crwDOkIZqabnW7X+YsRiRZnxHxFpCg97Ei4ejVPIr8/xPxC+JVgsGukOXxciVnWNZRW
+ np4MY7Lmtq1mqY+9VWPS0pY5PdAD8j28LSzD5tRkVpRD9bkYXYf5Nc8wxhDoECtm52RhdUrxKtN
+ FrU46nyODqnzxMuTANk9VTc=
+CFBL-Feedback-ID: 6b24fc59683c95212928beb6:ded536d64ad2593630f0bb370a1e3045
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b24fc59683c95212928beb6
+X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
+ 121.127.44.66
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+Date: Fri, 18 Dec 2026 10:26:45 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,98 +77,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261217001735.3242899-14-midgy971@gmail.com>
+Content-Language: en-US
+From: Jonas Karlman <jonas@kwiboo.se>
+In-Reply-To: <20261217001735.3242899-14-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-linux-next-v1-1-1dd685dfdd12@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAf8JGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ML3ZzMvNIK3bzUihLdRHPjRMNEg+RUSyNTJaCGgqLUtMwKsGHRsbW
- 1AO1x8g5cAAAA
-To: andersson@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org,
-        konradybcio@kernel.org, robh@kernel.org
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        abelvesa@kernel.org, Xueyao An <xueyao.an@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797585934; l=1458;
- i=xueyao.an@oss.qualcomm.com; s=20260731; h=from:subject:message-id;
- bh=IHrxqxYbaUldgssbbndxf7voekHTAVwpkyjMp+znN3o=;
- b=mDzligqwi6vOGD457ahvX5Bg+LTcq26xD7G+mc+5ImoeRAUIFsz7dPm3OKvqvqIUy03RVFimu
- r5cqjKbdIOtDvuXu6f+/thivKLARXKV+pbyf/BxbRSckERJyoVVYX49
-X-Developer-Key: i=xueyao.an@oss.qualcomm.com; a=ed25519;
- pk=xdXxTCmAvJOeuWK2Ha+rIG0eavyAC3aCtK7uDArBbJ0=
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX1PTG8mUhKWvo
- kxoVqZbUMb0ZyFBCfEWFWJyeXDwj1x5as6TvjvQUpUEBipVcMiM3T1k33M4R7qjln610KbU6cJD
- XYJ5erbIyZZ8FRqx6PXyWZWcgZHNB5Q95PnStkmZ6rJQCCDBUvg33mbTqUzjcZIR5HyR+p4yNP/
- iVcZf3swnEDvVVD5jqoqwUTc1+ppH8x8fhTBTf7jRo9YeNdk94Z1/JEoHXr/9t1vQ1F9JyMZ9pO
- pb0WnPByRbUhpm7Gdr3Jhik6pLbBEqOPSJQXlKYr3e3roQVpAdJ2bkP3/IpdN0MJHO8F6yFQLxf
- 8TiUe8NzmF5ZrNJqPMRgsrcgTwnfwtJ7zrx1qfvmZnwIxvSGVd0AtmbjWPKgRlYI8ZcCfYpL+Zv
- L+Sl6p3Ym1h+zuUawSAZ6KG/4TxqiLHNT+mmU8VhUlTg1nIdIciiamXT8JF0FF+LJ3jq1SwzhXZ
- up/ewn1nUO+ibsfo8OQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNyBTYWx0ZWRfX26ojV5uMpBq0
- T6M1dwEDrhYEkqc+5NeJowSb5QbjOSCZLzQcIxCBA6Lpv8wWz8AZgjvX96YuEyGmZaoqJFFVPOQ
- aX43gIQJg1Bci/G4rcRe5zicPHf+8qY=
-X-Proofpoint-ORIG-GUID: LTAoc1cTtC-6tBaQ9Z5onwgCoojBpTAE
-X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24fc11 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=qYP2-3tqCT9T78oikOUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: LTAoc1cTtC-6tBaQ9Z5onwgCoojBpTAE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
- clxscore=1011 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180037
 
-Traditionally, firmware loading for Serial Engines (SE) in the QUP hardware
-of Qualcomm SoCs has been managed by TrustZone (TZ). While this approach
-ensures secure SE assignment and access control, it limits flexibility for
-developers who need to enable various protocols on different SEs.
+Hi Midgy,
 
-Add the firmware-name property to QUPv3 nodes in the device tree to enable
-firmware loading from the Linux environment. Handle SE assignments and
-access control permissions directly within Linux, removing the dependency
-on TrustZone.
+On 12/17/2026 1:17 AM, Midgy BALON wrote:
+> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+> bus, so the page tables themselves must live below 4 GiB; with the
+> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
+> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
+> allocation and the DMA mask need constraining.
 
-Signed-off-by: Xueyao An <xueyao.an@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/eliza-cqs-som.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+revisions. One that does not have this limitation (i.e. VOP) and a
+different revision that have this limitation (i.e. NPU).
 
-diff --git a/arch/arm64/boot/dts/qcom/eliza-cqs-som.dtsi b/arch/arm64/boot/dts/qcom/eliza-cqs-som.dtsi
-index a378a500d9e0..e40250c5d071 100644
---- a/arch/arm64/boot/dts/qcom/eliza-cqs-som.dtsi
-+++ b/arch/arm64/boot/dts/qcom/eliza-cqs-som.dtsi
-@@ -394,6 +394,18 @@ &remoteproc_cdsp {
- 	status = "okay";
- };
- 
-+&qupv3_1 {
-+	firmware-name = "qcom/eliza/qupv3fw.elf";
-+
-+	status = "okay";
-+};
-+
-+&qupv3_2 {
-+	firmware-name = "qcom/eliza/qupv3fw.elf";
-+
-+	status = "okay";
-+};
-+
- &tlmm {
- 	gpio-reserved-ranges = <20 4>,   /* NFC SPI */
- 			       <111 2>,  /* WCN UART1 */
+If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-linux-next-a73a1a0ce925
+The rockchip,rk3568-iommu compatible is for the revision that support
+40-bit DTE/PT. What you likely want is to add a new compatible to
+describe the iommu revision that has the limitation you describe here.
 
-Best regards,
--- 
-Xueyao An <xueyao.an@oss.qualcomm.com>
+[1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+
+Regards,
+Jonas
+
+> 
+> Select the ops through the match table instead of overriding them in
+> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+> fallback compatible, so an of_device_is_compatible() check in probe
+> would downgrade those SoCs to the RK3568 ops as well.  List
+> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
+> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+> node's own compatible also covers RK3566 boards, which share the
+> rk356x device tree nodes.
+> 
+> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b1..53f74fbec 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>  	.gfp_flags = 0,
+>  };
+>  
+> +/*
+> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
+> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
+> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+> + */
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+> +	.pt_address = &rk_dte_pt_address_v2,
+> +	.mk_dtentries = &rk_mk_dte_v2,
+> +	.mk_ptentries = &rk_mk_pte_v2,
+> +	.dma_bit_mask = DMA_BIT_MASK(32),
+> +	.gfp_flags = GFP_DMA32,
+> +};
+> +
+>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>  	{	.compatible = "rockchip,iommu",
+>  		.data = &iommu_data_ops_v1,
+>  	},
+> -	{	.compatible = "rockchip,rk3568-iommu",
+> +	/*
+> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+> +	 * compatible.  of_match_device() picks the highest-specificity
+> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> +	 * them on the plain v2 ops.
+> +	 */
+> +	{	.compatible = "rockchip,rk3576-iommu",
+>  		.data = &iommu_data_ops_v2,
+>  	},
+> +	{	.compatible = "rockchip,rk3588-iommu",
+> +		.data = &iommu_data_ops_v2,
+> +	},
+> +	{	.compatible = "rockchip,rk3568-iommu",
+> +		.data = &iommu_data_ops_v2_rk3568,
+> +	},
+>  	{ /* sentinel */ }
+>  };
+>  
 
