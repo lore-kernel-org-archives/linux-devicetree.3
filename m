@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797607866;
-	b=sieubIdpaC8fJr4DhyLVJNvyv8M9+VWQhjDpHGlIngoJZBq14A1FUhVovQFGQiUcgejW
-	 n5FqBLR/5yXebyV4JK4aMtjeAxvEkKUY9TjV2zbMBJBN2PA22wYvuhapfmYvD1JFafQ9L
-	 OFFvkBHmgyre3BJgkoS0KRyktnmb0vZGtYDGtYXh3rjeAzLQupl96QkoZwiO42XBRco+V
-	 fbzcy5nKAdm3RXVvtDza09VCCaW+hwkLaGQNZFY5Yc0z3NTEsOUvNF3eP+FpBn5E9ORO7
-	 FU7Qk4RoWFUAI+Y12Yhef71kElgsCQSlX7XdGvinh7uybGp0Lhcxo9TKSD7hK1A5Fwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607866;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
-	b=14RzXJ3JxhboE3FjRDNQG+YuMZ6nW9Zr1UAPUJG74E4G7/LppmWYd2zbgo0Q3+efuZuK
-	 cxVIsGeQ6TQyFrzwRgCjYfmdCCsFFPp29WsTEiaSp9jacvPP20CIZSYjZ5+jHVbXWwU5n
-	 flxkDrSpkcGxuh9ifio8Hn/N7Yk63IMnl1CHlKj1q8Gb6S4aI8vz46hbqTCwpk8XMDgF7
-	 f0bqmV6J2nLxB64rk7/xxI1H9AP9C0knafPpRjgIUDkVLmnT2UcAGgHvCwBVqTKwIVptE
-	 KhcrP3fCkSHnxMaUJf2RE6GFUKscbRCXMMHCbCC32DeA21kMpBZwVkWKFm7oe3Cot5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJgnniGe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797607967;
+	b=isD3ZnE7bhV6kHzh3NDbqbdlHqAQ6YfNz8rdIhaTya9uI2wRUP4IfDJJ4BawI73t7Fc+
+	 QEqIrMZO8SgKq+jxaAMVD3I+/HwtYtpJU8+g0npbMm8oAZkfviIVlAyiXRmc+ngwA3/gs
+	 6ER/r+WpguujVrfYllyw6fXbKpc11zx+ZVCwegmTVWHuVAnOJG5XkkP2eq98SJ6jbC77w
+	 GXdHgJnBxvNru++07cZz8+vRhmMHj4UE/hrZqYx0hWUdEk/qVh53Jp1RoRfiBshYbAuqW
+	 naTrQOqznLAPMIpdZ54Rb8UzttMpl0JSE6K9pTGXtHifGZFLi2U+2+3V0/gGI46aL7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jxHtOOhP/hrR9YXAP7omLrjBOcZg769t8eSYjCQ9ieI=;
+	b=opzr++NzKcBjTFg5kNzKVG2X1r1DZ2vposaIAMpA8v61wDlB6ecSP8FKn32xglWLp0/y
+	 0X1gKKI5nFXRqUI9GzXm5mSGQPQpJNfZY0sFj7n/0wRKPfcAJP6c1AgsADUNC/lWWJUjt
+	 pzaRazaVhYIgh2BbfP8xGkh8dLfbzDlnVsI6YDfAIA1/kc5WCXkWlaveUKG0jKDlpCiRG
+	 7C3BXL1Qgr5IXpmZvbboUxBVBxr+HGqwP7pH7S52jxBwRyI2qQg1oboX6IaPmkzqcnf2H
+	 dCi24VyDNVukTr0r2iFNvu4HqIO7GYTclmtklm65Y7APtoghxHPNdinQEe5n8mexr/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHw2RKeG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C28606A681;
-	Fri, 18 Dec 2026 15:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85CE7606A684;
+	Fri, 18 Dec 2026 15:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJgnniGe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797607866;
-	b=j0NjgQ033YsmQaGju/WcFgxSL0FTmgWChvn5SgZQB90iqhGUhQHozlIbTkhPvIsSWRAA
-	 TsVBxhALBSi+caf1oFQHnln5Bx2PHULVJAguqxngCMoRIl4lyHMdiOhZKB5bgwo6p6hsE
-	 lDUEyE0yp3X8TmqlO7oiMgBn6qFKSG2Jo7yJO/s8HJYd9pxDlMTPg1T1PXqj1+OoIs0qp
-	 G3m0kkPri3AGEy7KNf6FAXMWQCQ/VIXM3ziuySDF1XTDDqKISdE8SUK/jiaVPm66w7bVS
-	 7uKCqw24acmdNFfbz3p/QolsP2mEIZgyYFQIBkJ8DyDUvUQT/5mUauFkJzEXl/awt0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797607866;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
-	b=BVPCBiIPFX4avLz4XiI1nPy0/zwIcc9i/F7C6O0KPhpBV+wQcuIUy4MnqEoFqCyQ05gV
-	 36PfgfmdkB+hHAKsF2zN4pL5so1QPZTWXtP7QAE/E+bGb4enYr8prL90mla20TBTHDsAZ
-	 Rw2RMyz44BHVhr2uW9t4Ub8uNK2PQi0XEhqvBjaYAAg96IY0e3K4P+gWKr2cxbUSX7QSL
-	 CP+GzwcEkHtspSFwOjP37mEVfTox2d2W/imwXt2snoS17UujxNiDaEHLZvyWHuJ+6rZY4
-	 sbY5EEkRx93cX4A6QG9wFfxNdZzZreo3wooDKfZifXvI4RkFZTM47O9ioBgenT4BlUw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B8C01F000DB;
-	Fri, 18 Dec 2026 15:31:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHw2RKeG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56DA1F000DB;
+	Fri, 18 Dec 2026 15:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607866;
-	bh=WnsfPbYT8FQm/7Da1f3Yzxv2B11eMsVs3gMUYed+0eE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YJgnniGeaXBflo3IsnWDPNKvGbx5yqLu8mt6gba6U7TlpPEuCkzMeeyLTKXqqLzLm
-	 o1TE9KIyCoBf1T3din6m6OOfCZoC4dqeLb0MYq02x2cNY6ftFbk6GrabdQh53gYuKg
-	 ognaBJJzXgDvwD1p8FuJIh5wdryAnvslnBXyTQ3L1YmL4IUmSP6JIGj6YeXhX8mrDO
-	 DAHSpVYPn4reTDN7+e5MYwcD2KU/ONEnLkt2Z3O/BELeEJs/qxR9Xr51y1mmZlHz5g
-	 yEFMFwcapviOrVnY2OkUV2qBod+1SM3bIV6VDhUcqoCYIa29+APMBvHvZ+yfgdTWy9
-	 mmQrUEMWuq0Kg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 63E7555373;
-	Fri, 18 Dec 2026 15:31:05 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 22:31:05 +0700
-Subject: [PATCH] ASoC: dt-bindings: nxp,tfa989x: Add TFA9887
+	s=k20260515; t=1797607967;
+	bh=jxHtOOhP/hrR9YXAP7omLrjBOcZg769t8eSYjCQ9ieI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nHw2RKeGC4+XGNYpe9BwaBRj6dYLBNlpnlLoLLZEv9B/nfGEx0Nhg+vPZ1RptpobP
+	 Gn1IzU5eCUiuhKo8GBegjhClMKXzl3ugW6/ut2s/RXr0E1gRKyIh5TkNcmPW7kvaMM
+	 8uI0kuVhSRMF0ZAtQQcYxJg2+k8l74sloXb80K1AbRw7whvOYYA2OHBbrd9/bQyDB0
+	 BHFXCExsYs2Z0qoep9aIxLG17h1mueojSxUKkDyoYUnpbBnpCtlRbDkJsDo6baaW9V
+	 kiUC6qoBxzPoVIPn/CJFlGNZcNueNaypMMxbaV47chYvBBg8bbnQZAxMNH+7AkAe0o
+	 VCXgu1LsFN0yA==
+Message-ID: <sashiko-outbox-278031@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG
+ voltage range support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jun Yan" <jerrysteve1101@gmail.com>
+Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261218152022.13561-6-jerrysteve1101@gmail.com>
+References: <20261218152022.13561-1-jerrysteve1101@gmail.com>
+ <20261218152022.13561-6-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,81 +61,90 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-tfa9887-binding-v1-1-4f0f3c6c4096@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQ6CMBAF0KtM/pomdJRSexXjAsoUxkU1LRoTw
- t0Nunybt6FKUakItKHIW6s+MgLZhhCXIc9idEIgcMvOsvVmTcPF+96MmifNs+EUHZ87cSfp0RC
- eRZJ+fuP19nd9jXeJ69Fg37/170rncwAAAA==
-X-Change-ID: 20261218-tfa9887-binding-2fc6245e63e7
-To: Stephan Gerhold <stephan@gerhold.net>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797607864; l=1567;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=Ts26a7EPqTvoUG8h1LEPOXLPy76cDlGcC+ZbHllJNXQ=;
- b=CKiv+/wWxwK8nttM5Bz8TX9wXpdvmoqnP5gylcU9MdxySyfs9GvuVsUa1HZYZgMSEdWEGUb6y
- JkX1RMNQgtHDRf6v45GjvhU4NSKXMW9gjtb8pdrQ1Qtr4HwUqUBEMxm
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 15:32:46 +0000
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] regulator: bq257xx: restore_field rollback ignored for
+  out-of-range DAC
+--
 
-The two TFA9887 amplifiers on the NVIDIA SHIELD Portable report the same
-revision as the TFA9895 (0x12) and play with its setup, so describe the
-TFA9887 with a fallback to nxp,tfa9895.
+commit 81bacfad98b4e35bb9490f60ea687d9b690961a4
+Author: Jun Yan <jerrysteve1101@gmail.com>
 
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-The NVIDIA SHIELD Portable (Tegra114, roth) drives its speakers with two
-TFA9887. Tested there on v7.4-rc7 with the existing tfa989x driver through
-the nxp,tfa9895 fallback: both amplifiers probe and play.
+regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
 
-The board side depends on an upcoming Tegra series: a multi-codec link in
-tegra_asoc_machine and the roth device tree.
----
- Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+This commit adds two-range OTG voltage getter and setter callbacks and
+regulator descriptors for the SC8886 and SC8886S variants in the bq257xx
+regulator driver.
 
-diff --git a/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml b/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
-index fd2415e231eb..d3e2abd16037 100644
---- a/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
-+++ b/Documentation/devicetree/bindings/sound/nxp,tfa989x.yaml
-@@ -14,10 +14,14 @@ allOf:
- 
- properties:
-   compatible:
--    enum:
--      - nxp,tfa9890
--      - nxp,tfa9895
--      - nxp,tfa9897
-+    oneOf:
-+      - enum:
-+          - nxp,tfa9890
-+          - nxp,tfa9895
-+          - nxp,tfa9897
-+      - items:
-+          - const: nxp,tfa9887
-+          - const: nxp,tfa9895
- 
-   reg:
-     maxItems: 1
+> diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq=
+257xx-regulator.c
+> index 577b277efd7fc..a1876a355aa68 100644
+> --- a/drivers/regulator/bq257xx-regulator.c
+> +++ b/drivers/regulator/bq257xx-regulator.c
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-tfa9887-binding-2fc6245e63e7
+[ ... ]
 
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
+> @@ -73,6 +75,153 @@ static int bq25703_vbus_disable(struct regulator_dev =
+*rdev)
 
+[ ... ]
 
+> +static int sc8886_vbus_set_voltage_sel(struct regulator_dev *rdev,
+> +				       unsigned int sel)
+> +{
+
+[ ... ]
+
+> +	if (!new_low_range) {
+> +		/*
+> +		 * Moving to the high range: write the DAC first so the
+> +		 * intermediate voltage is 1.28 V below the target instead of
+> +		 * 1.28 V above the old output.
+> +		 */
+> +		ret =3D regmap_update_bits(regmap, BQ25703_OTG_VOLT,
+> +					 SC8886_OTG_VOLT_MASK,
+> +					 FIELD_PREP(SC8886_OTG_VOLT_MASK,
+> +						    field));
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret =3D regmap_update_bits(regmap, BQ25703_CHARGE_OPTION_3,
+> +					 SC8886_OTG_RANGE_LOW, 0);
+> +		if (ret)
+> +			goto restore_field;
+> +
+> +		return 0;
+> +	}
+
+[ ... ]
+
+> +restore_field:
+> +	regmap_update_bits(regmap, BQ25703_OTG_VOLT,
+> +			   SC8886_OTG_VOLT_MASK,
+> +			   FIELD_PREP(SC8886_OTG_VOLT_MASK, old_field));
+> +	return ret;
+> +}
+
+[Severity: Low]
+Can restore_field revert BQ25703_OTG_VOLT when old_field is out of range?
+
+As noted in sc8886_vbus_get_voltage(), the hardware ignores out-of-range DAC
+commands, including the 0x00 reset value.  If SC8886_OTG_RANGE_LOW is set
+with BQ25703_OTG_VOLT at 0x00 and a request above otg_low_max_uv fails on t=
+he
+BQ25703_CHARGE_OPTION_3 write, the rollback write is a no-op.
+
+BQ25703_OTG_VOLT then stays latched at the newly written low-range value
+(1.28 V below target) despite returning an error, so later
+sc8886_vbus_get_voltage() calls report that unintended voltage instead of
+-ENOTRECOVERABLE.
+
+When old_field is out of range, no active voltage can overshoot, so clearing
+SC8886_OTG_RANGE_LOW before writing BQ25703_OTG_VOLT would let restore_range
+cleanly revert on failure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218152022.1356=
+1-1-jerrysteve1101@gmail.com?part=3D5
