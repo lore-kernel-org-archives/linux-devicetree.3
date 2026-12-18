@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618356;
-	b=hOji1lVIq4E1mFDIg03IDlgH+jVLEiwOnj9QizAiYpz2sPvX754hIk5+Ar/kylmRw7Py
-	 VhO98iVGjdvdrVz7MM6Jw83Ds7D7rLbRRMMvmh2xTNgggZayDdz3t0fkwnpmuhs0R/VNM
-	 D2uhUaVjAbXrV12YBUH+5kkUVrZYowZVZRXaxXHDu9/AdQtzavXvhZOClqXVflIwoXp3S
-	 XOypRvhuXwUdo3/v7Dmr/Jsxlen1LW+qPSjZUcUkX8SUfmF4eT7LyIQCs4MLVWLySClVl
-	 Skm7Fg+ttJqVvKhUE3cGXBSlESpgvSJYrs8SC7/88MJgCmVIAP1WdQm30w367uVlzEA==
+	t=1797618444;
+	b=CRt4hH4/3RcHIeOquGQ3zHf3kBGR43hvRrU5pdm3aFs/f0rrv3GZl1NUisI0dUISFodO
+	 dJNApSS0A3gcTmY+dFrMbAVGRdstIqF1Lm7P2psJ4bj/hs3wQvRMccdom2f5j9u7ZxZQR
+	 S2LKnFQ9k0sMyQ8oV/kNRXkK3eDqtm1V7ezznn2vKvjcVTyuFQvmA4FZz1n6r2021DubT
+	 q03krBr8gpAo9MzIfX7QIObpRfK/EG8Umq8f4jx2kheZg5rpFaao2jp7wR29PYOMIIMxO
+	 lx7QLz5phfgmEkoZb5ISjTXH8irqu7U7rrcxrR3/V+WeDRh4i2zA9aaPxa1ineyBLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618444;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z2+oS9zrSLc9YD8QZUm2l5JEOAwJd7XdCOaWFj01XPI=;
-	b=p2UECqCIonEpZw7aoe6btvnzIZJm1A68SRd8c5kYL4jrjiZ9s74xd46HjbFMkD1E5JVr
-	 ztjF6dhoTAeKdYpfUElkBtNv/DAmoWrZQldXuXeXK4sADmWRZyepdN4kke8X2pYSzItrO
-	 ueypCEm6Ko+cCh0WAgepDfZlJURddPNF7fbB/sGAUWOge2vi8qU9aWPiMTToAJxRrEEw5
-	 Y9ghIOFN/sfzhnCUEETUxySmVDYqd29/V0gLaLdsrWh6Y/tHerSEiHUZrZxfQMrZfGnxI
-	 /5ipzA2t7U/zecraeNFGOW9GuL2as81Nj2EJbsuBU2wBO82lFUecK7dreiEPgj6GxaQ==
+	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
+	b=L0MeeOeauwYieJcyKVyNjXatmJ4zv8oaTy7ykbB/Jg0zybRGxciP5l7LkEliRjD8PUNf
+	 cjgy42NY7JwJFT94yLUlU6WogfuGFWXDgTV0jmTv3FCmCn02g1IoUZZ7Cn7GYFgtChmsO
+	 rR9KfHnZnpCg1UiEYkAhWx89mZhSLIBliEOYxmUUTfZioLtU4Gs+cGk6BP6TCmMBx6rtw
+	 YcpLNeC42cV/Do0ml0uEx+9N6VUTD2KUOffymeiUCInFnX9yyLYQwFtQzVnxjRiD3Q0X5
+	 dhoEI8o/PQqhDtNYfTob8ciQCiVFuPMY+JFYPrKqb6S21grDbhbH5mBjC0YA+uC8smg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jluQUBmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F200606A32D;
-	Fri, 18 Dec 2026 18:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3F0606A32D;
+	Fri, 18 Dec 2026 18:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jluQUBmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 810911F000D9;
-	Fri, 18 Dec 2026 18:25:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1B1F000DA;
+	Fri, 18 Dec 2026 18:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618355;
-	bh=z2+oS9zrSLc9YD8QZUm2l5JEOAwJd7XdCOaWFj01XPI=;
+	s=k20260515; t=1797618444;
+	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jluQUBmMHezvouuhVzjMHdq4DVcZHBr1PmRN22bqNegjbHAmy5N5TVluIoHpZbbhZ
-	 opTmbDjiIqx3TJBZBHxc0D0U9YqKuLMxtOo8+rclAMlhMmuOYSyqyPDdcnIZDONWN9
-	 l+KTLXz64CyDAlX3QV9II1U1hQxucKP1NPjrDs1bxBv++dlcJExXi6a+Plk5OHHR2/
-	 tVklsaExQhyQzQl4eYpIAeipDZSyQ6NesCzTkYTCP0EvtbEefApx4nkU3Kj6kek1CQ
-	 Of5TWVj8IqUs2FgErKm0OWF99Ye0hVQsdJ7HmIpk5NNlOKhk5jr869HSTaUNAjYOfW
-	 S/tmjkZiK+GGA==
-Date: Fri, 18 Dec 2026 18:25:52 +0000
+	b=gCslQqgkdUMCjE69YFj/rhKs4YvEGER6TSx0QxNDSEdhOrnZbg+Z3D6JvzDObRV7w
+	 9G/HFYYcViXIoMbprZ/9cY4mUuGJatxex+yohe/VHdPF2I7HZffCLkmJs3OVNvFdjN
+	 jmXiyCviOMEsm9LlBWCtj3/uDj/P+xVtzXa5GxPptRT6A6mu9zeSr9IaftBm62J93D
+	 lOT5j2zcRpwj8xpII81d8GKj5VrE7roCvVexs1QNC9vWSKgqyK9perjj1sWOt7ZsZL
+	 9Jw1gX3Ar7oWb5oR70vczxmzyYDIXSnZKvOyiz6bMjnCV2luohpiUDTKau1JaMY56b
+	 GZ1cyyga/nHaA==
+Date: Fri, 18 Dec 2026 18:27:20 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Ze Huang <huang.ze@linux.dev>
-Cc: sashiko-reviews@lists.linux.dev, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 3/4] riscv: dts: canaan: Add GPIO controllers for K230
-Message-ID: <20261218-ferocity-boxcar-c5f2c38ed41f@spud>
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-3-e12d4ad43fe9@linux.dev>
- <sashiko-outbox-273577@kernel.org>
- <DNO07NW9HB6E.3NMNNEM2WLND1@linux.dev>
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <20261218-elephant-scribing-a7eee8b9452a@spud>
+References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+ <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,115 +60,69 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Us6jI5oT2N3vkYRd"
+	protocol="application/pgp-signature"; boundary="xuNOvYrHD9SW7Gds"
 Content-Disposition: inline
-In-Reply-To: <DNO07NW9HB6E.3NMNNEM2WLND1@linux.dev>
+In-Reply-To: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
 
---Us6jI5oT2N3vkYRd
-Content-Type: text/plain; charset=us-ascii
+--xuNOvYrHD9SW7Gds
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 12:37:13AM +0800, Ze Huang wrote:
-> On Thu Dec 17, 2026 at 1:12 AM CST, sashiko-bot wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] riscv: dts: canaan: omit RST_GPIO_DB reset in K230 gpio0 and
-> >   gpio1
-> > - [Low] riscv: dts: canaan: gpio0 and gpio1 placed out of unit-address
-> >   order
-> > --
-> >
-> > commit a3f36fc468895deacb7f114590b68cc89220b5cd
-> > Author: Ze Huang <huang.ze@linux.dev>
-> >
-> > riscv: dts: canaan: Add GPIO controllers for K230
-> >
-> > This commit adds the gpio0 and gpio1 DesignWare APB GPIO controller nod=
-es
-> > to the Canaan K230 SoC devicetree, mapping their 32 lines each to the
-> > pinctrl controller via gpio-ranges.
-> >
-> >> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dt=
-s/canaan/k230.dtsi
-> >> index 6dcb628a960b0..86929ad3c5286 100644
-> >> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
-> >> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
-> >> @@ -109,6 +109,118 @@ sysclk: clock-controller@91102000 {
-> >>  			#clock-cells =3D <1>;
-> >>  		};
-> >> =20
-> >> +		gpio0: gpio@9140b000 {
-> >> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
-> >> +			reg =3D <0x0 0x9140b000 0x0 0x1000>;
-> >> +			#address-cells =3D <1>;
-> >> +			#size-cells =3D <0>;
-> >> +			clocks =3D <&sysclk K230_LS_GPIO_APB_GATE>,
-> >> +				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
-> >> +			clock-names =3D "bus", "db";
-> >> +			resets =3D <&rst RST_GPIO_APB>;
-> >
-> > [Severity: Medium]
-> > Should gpio0 and gpio1 also specify RST_GPIO_DB alongside RST_GPIO_APB?
-> >
-> > Both nodes wire K230_LS_GPIO_DEBOUNCE_RATE and gpio-dwapb exposes
-> > hardware debounce in dwapb_gpio_set_debounce(), while reset-k230.c
-> > defines RST_GPIO_DB as a separate reset line from RST_GPIO_APB.
-> >
-> > Nothing in the kernel deasserts RST_GPIO_DB.  If a bootloader or kexec
-> > leaves it asserted, debounced GPIO inputs and interrupts remain held in
-> > reset even though PIN_CONFIG_INPUT_DEBOUNCE succeeds.
-> >
-> > The v1 discussion noted that hardware reset defaults deassert
-> > gpio_db_resetn, though that does not guarantee its state across
-> > bootloader or kexec transitions and leaves the devicetree incomplete.
-> >
-> > Supporting both resets requires raising resets maxItems in
-> > Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml and
-> > switching dwapb_get_reset() in drivers/gpio/gpio-dwapb.c to a shared
-> > reset array.
+On Thu, Dec 17, 2026 at 12:52:59PM +0000, Arthur Saylor wrote:
+> On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
+> > I _think_ this could also be one of these cases, where just an existing
+> > thing was copied.
 >=20
-> As discussed in v1, I'd leave RST_GPIO_DB out of this series. The K230
-> TRM says the debounce reset is deasserted at hardware reset, and I
-> didn't find any code that changes it in the public CanMV-K230 boot
-> firmware sources I checked.
+> Hi Heiko,
+>=20
+> Thanks, that's a fair point.
+>=20
+> I looked a bit further into the history of the board. XiGuaPi appears
+> to be a community-driven DIY hardware project in China, originally
+> offered through small group buys [1]. There may not be a conventional
+> company or commercial brand behind it.
+>=20
+> One possible explanation for the name is that the organizer's online
+> handle contains "=E5=8A=AA=E5=8A=9B" (Nu Li in Mandarin), whose initials =
+are "NL".
+> The same name also appears in the project's official QQ group (a
+> Chinese messaging platform), where the firmware repository [2] was
+> shared as the official source.
+>=20
+> This is only a possible explanation, though, and I haven't been able
+> to confirm the origin of the name directly.
+>=20
+> The NLnet name dates back to the original board support in April 2023
+> [3]. I'd prefer to retain the existing compatible for consistency with
+> downstream users, provided the prefix is appropriate.
+>=20
+> Given the community-driven nature of this project, how would you
+> suggest we handle the vendor prefix in this case?
 
-Probably worth at least noting it somewhere, maybe under the --- line if
-you consider it not worth committing, so that sashiko isn't complaining
-on every iteration about this.
+To be quite honest, I don't know. Geert suggested using the Mandarin
+characters when I mentioned this on the dt irc channel but I dunno
+about that precedent. Maybe just use "nuli"?
+
 
 >=20
-> >
-> > [ ... ]
-> >
-> >> +		gpio1: gpio@9140c000 {
-> >> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
-> >> +			reg =3D <0x0 0x9140c000 0x0 0x1000>;
-> >
-> > [ ... ]
-> >
-> >>  		uart0: serial@91400000 {
-> >>  			compatible =3D "snps,dw-apb-uart";
-> >>  			reg =3D <0x0 0x91400000 0x0 0x1000>;
-> >
-> > [Severity: Low]
-> > Can gpio0 (gpio@9140b000) and gpio1 (gpio@9140c000) be placed after
-> > uart4 (serial@91404000) to keep the soc child nodes sorted in ascending
-> > unit-address order?  Documentation/devicetree/bindings/dts-coding-style=
-=2Erst
-> > requires bus children to be ordered by unit address.
+> Thanks,
+> Arthur
 >=20
-> Yes, I'll move both nodes after uart4 in v3.
+> [1] https://www.right.com.cn/forum/thread-8302811-1-1.html
+> [2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
+> [3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
+9aabd02922
 
---Us6jI5oT2N3vkYRd
+--xuNOvYrHD9SW7Gds
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV6sAAKCRB4tDGHoIJi
-0hmLAPwNY88A52bcHaghfs7ypvni1KoiuKn53lqYtSlgGmnDqQD+M4T717M+a0h2
-kv/TunTMAIodAusJOCWGs5Hf9Bv0mAg=
-=lYaM
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7CAAKCRB4tDGHoIJi
+0kftAQDcsvTknYQrk24sVbhNdEzKi3GmWDYPpA3M4IVXdtcXFwEA9U4oBlRwEyeL
+ANQ0B7tzg3mOcsO7PzbMWGM2YgBJjAI=
+=maMn
 -----END PGP SIGNATURE-----
 
---Us6jI5oT2N3vkYRd--
+--xuNOvYrHD9SW7Gds--
