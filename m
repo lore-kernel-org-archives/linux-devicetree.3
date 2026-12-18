@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587925;
-	b=MA3xmnX540yBrROo8QQYMx4QTBzsbakCFPYYkJvhEz6QeBROKqDslEoVsqABq2aZFSkk
-	 +9RykzLXju/T0GvEoZyPl+By26vhUBgGkzGi6NRe8bTSuvb7FHRwzTL9zbpkt5gBquW3p
-	 szmgNLTXU3NlCtMP8KH83oNczGpqhIPYyhKFWkCIrwEy8Pe/mVvPKGPWEpMUtUkHcJXdN
-	 qzo3vWSAnhiJb/xg9x5Kcr3gJ25MdmKJYFBmLv6l0R6g/wLSSwXibIilMp7D9nVRgLR7i
-	 00B/rGmm9H1ot3XuQ9RDY2BmQFiC3XLjyzolJ1szaty8LsyX5OQcWC3lWf5XTXj85Iw==
+	t=1797588045;
+	b=MRirKGWJJ6bB2hEzT8AKlfogtikeb88sQYIAA8v0+Iu7OiH2GdK+BGYHhPoynjyiMdIs
+	 i8gtiK2+bNnGKtrstuK0rW3+DPcIR3sPfR2yFiyNtP9bOnl+t2F/AUAP0KYgL/obmc809
+	 BVEr5NHPco8ZCrvXBuZZ41S30Rfi9aqUSNACnFUgvw+k35fjWkp7+baOIPRGaNYuGj+FR
+	 b9YH3rQAUZA0zm5cpQj2DTwtCI29qvVQTjNoVFFuqDy7saZkAhoyFn0daDvZqo8924VGk
+	 Q9qYKHE37Wlwk8P1501ecGmiwZmlRnb7XgAtS9NBDUJgQi7VgxUbDssVk5UtputRtew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587925;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=pqU/toqY6XUzhCUkzVpZsaBnFa7ihBrEXicfV5NLQGs=;
-	b=TM910QBy8YWc7+hPm3feYkCifxkY+BVKVt5djy16P0ey2YgSu2YVmiiqN6wQPLkwyq7L
-	 6WFTepyGIb8ajEv/4CnpUMHut7B9KoxXLg9vgz6QGOU6lHSSYKgkllV+kv8cnR7NeZv/J
-	 smFeUJWDMaZJBmQ3ac1LH/7b2McR7OSn2Nf3u7nyKzwQ4LUA7b4ZSzRpL1PFxQOXA0i49
-	 zlc6ztYKuCbYZnrSIkuhciwIXrn5Yb+cx80h8TAntx1WqnpA57Ww/qyZuBskQTzjmuwY/
-	 eDfGyEw96H3oSAhFHTR+KCeUq9gidFkVW+V6PxZ5eve4sXdnlynwBshjLHm9O0zINoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588045;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
+	b=2RsKectzl/SNCW6UO2FZKuOkF9alhe8YpxCHOqMQfzfB6Cl8lwYG7U95JVhpkeKXMThX
+	 LprR6/58toAg9kyDC9sTj/5+GQpHGWhJJAh/6rfgCeIYpF2OQeH05JsTm/RNuM+pU5zhY
+	 diuTfSWfbCdqCUEXN3Kpm/EF2DsO5lf3DS4LYBVlVredNrSuKzFtNp0GapuO3sm6aK4B8
+	 oyx0qxC8v/meXgyNNClUpJuc+aDLRoeCMJtjZHOezcINQHFI0/6l+UFgafi4J8SGRLIzB
+	 b6pWR8DKND6be1c3hxSU5QlgP2c611/N7MPmBcBMoNZo75sMsvpzAxA3X4ihLEEaIOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vdzJdMKG;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=kwiboo.se;
+	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
+	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=Iq2k7sAi;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="QL/vvAA5";
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4737606A32D;
-	Fri, 18 Dec 2026 09:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4737606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804E2606A336
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E2606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vdzJdMKG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=pqU/toqY6XUzhCUkzVpZsaBnFa7ihBrEXicfV5NLQGs=; b=vdzJdMKGxKsYJUYg7H4Tt2MfHd
-	5MmykTh1fKtffIKI/5X5v9gAEP6jJLgTblXbaMlWjGTfz6EfoBy4QnckNYJ2I6S+oCpoBxrhRgXFo
-	DHNyM5vrgx3fv5BhB7a3MEIZH3ym9g/U1nH37ApPB/YieCJ8k+dlXhTz1tZVAwwOtwls=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeUjI-005rig-Gr; Fri, 18 Dec 2026 10:58:24 +0100
-Date: Fri, 18 Dec 2026 10:58:24 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Po-Yu Chuang <ratbert@faraday-tech.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v4 3/6] dt-bindings: net: ethernet-controller:
- Add use-ncsi
-Message-ID: <adb31403-048b-4c32-843f-f0e66797e63a@lunn.ch>
-References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
- <20261217-umac-v4-3-5b09ed224277@9elements.com>
+	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=Iq2k7sAi;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=QL/vvAA5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
+ References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
+ CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be; t=1797588038;
+ bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
+ b=Iq2k7sAiOIsUjZnSQJ0s9S7rXB2e+mxhScVDwk72XkwjIMMrWX4tm+T1gvBmxwZYOlNiDLVnN
+ ecd1h4STXq94MRBLRspV2JvSx681vhGdE07EAGznY6DHFw/KLGU5yYnLAZul2tVYeyOf+B0BdL8
+ ltM6oUdn4Vg+uw1ZZmIbei1KJ/QABfglVmQb0/Crsgx9jjyKdWo3I21jIITDFVkjSXcC6rkBtVF
+ lqdun7kIHYjgLe9jTnR/qJakUtk73DcOzD4sSn1f81/daiTgDlAHBXriUKAfH+iC8ScMLmDsGZ9
+ p13bRAfifuARww1MHKUctNCoIU9XxYD52QwEiuM8SUIg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
+ References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
+ CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default; t=1797588038;
+ bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
+ b=QL/vvAA50Roe1ZRS5U4oI0a10zslBbS7BkVvASNBfNt2pmkQhBwUpnj1LwnHTla9CUifxxnus
+ AbeU6T7sHISsypRf1fn2KPLy48eI6+W+njMApMMsiyyz8mF+cHiCMbpjevX/LAuK0wa0k/ZwrY2
+ PvZ9mLeA5T7wszbEQAIvfKA=
+CFBL-Feedback-ID: 6b250440df8466ac8c243df2:afc1016b4b48432709a3ad597e6a016e
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b250440df8466ac8c243df2
+X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
+ 149.28.215.223
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+Date: Fri, 18 Dec 2026 11:00:28 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -76,19 +77,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-umac-v4-3-5b09ed224277@9elements.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+From: Jonas Karlman <jonas@kwiboo.se>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261217001735.3242899-14-midgy971@gmail.com>
+ <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+Content-Language: en-US
+In-Reply-To: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 06:23:38PM +0100, Michal Gorlas wrote:
-> The use-ncsi property is used by faraday,ftgmac100. Add it
-> to ethernet-controller so that future bindings do not have
-> to redefine it, and drop its definition from faraday,ftgmac100.
+Hi again,
+
+On 12/18/2026 10:26 AM, Jonas Karlman wrote:
+> Hi Midgy,
 > 
-> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
+> On 12/17/2026 1:17 AM, Midgy BALON wrote:
+>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+>> bus, so the page tables themselves must live below 4 GiB; with the
+>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+>> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
+>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
+>> allocation and the DMA mask need constraining.
+> 
+> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+> revisions. One that does not have this limitation (i.e. VOP) and a
+> different revision that have this limitation (i.e. NPU).
+> 
+> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
 
-Thanks for moving this.
+I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
+does not seem to have the issue you describe here.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+  IOMMU			DMA addr	DTE reg
+  fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
+  fdea0800 (VPU)	0x1_059f_d000	0x059fd101
 
-    Andrew
+Fluster video decoding test suites all come back as expected, e.g.
+JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
+limitation.
+
+A new compatible for the IOMMUs that have the 32-bit DTE limit should
+likely be added, and current rockchip,rk3568-iommu should stay as-is.
+
+Regards,
+Jonas
+
+> 
+> The rockchip,rk3568-iommu compatible is for the revision that support
+> 40-bit DTE/PT. What you likely want is to add a new compatible to
+> describe the iommu revision that has the limitation you describe here.
+> 
+> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
+> 
+> Regards,
+> Jonas
+> 
+>>
+>> Select the ops through the match table instead of overriding them in
+>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+>> fallback compatible, so an of_device_is_compatible() check in probe
+>> would downgrade those SoCs to the RK3568 ops as well.  List
+>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
+>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+>> node's own compatible also covers RK3566 boards, which share the
+>> rk356x device tree nodes.
+>>
+>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
+>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+>> ---
+>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+>>  1 file changed, 27 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+>> index 1fa3110b1..53f74fbec 100644
+>> --- a/drivers/iommu/rockchip-iommu.c
+>> +++ b/drivers/iommu/rockchip-iommu.c
+>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>>  	.gfp_flags = 0,
+>>  };
+>>  
+>> +/*
+>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
+>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
+>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+>> + */
+>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+>> +	.pt_address = &rk_dte_pt_address_v2,
+>> +	.mk_dtentries = &rk_mk_dte_v2,
+>> +	.mk_ptentries = &rk_mk_pte_v2,
+>> +	.dma_bit_mask = DMA_BIT_MASK(32),
+>> +	.gfp_flags = GFP_DMA32,
+>> +};
+>> +
+>>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>>  	{	.compatible = "rockchip,iommu",
+>>  		.data = &iommu_data_ops_v1,
+>>  	},
+>> -	{	.compatible = "rockchip,rk3568-iommu",
+>> +	/*
+>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+>> +	 * compatible.  of_match_device() picks the highest-specificity
+>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+>> +	 * them on the plain v2 ops.
+>> +	 */
+>> +	{	.compatible = "rockchip,rk3576-iommu",
+>>  		.data = &iommu_data_ops_v2,
+>>  	},
+>> +	{	.compatible = "rockchip,rk3588-iommu",
+>> +		.data = &iommu_data_ops_v2,
+>> +	},
+>> +	{	.compatible = "rockchip,rk3568-iommu",
+>> +		.data = &iommu_data_ops_v2_rk3568,
+>> +	},
+>>  	{ /* sentinel */ }
+>>  };
+>>  
