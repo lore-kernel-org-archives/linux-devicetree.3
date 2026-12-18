@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797634783;
-	b=bZnSKi93tHvidht1fUAFNfsoNvT/kirr2W1qW87IOK1MEyWN/IRBbTkd9/KG3dT1ccKN
-	 z6ZJb/ABxWQBU6P7RfMgQHpOz1fcI7OrdaVql1j2NpxQ2nEral2LKGP3pSXESRudnI3FF
-	 naA984uRuo8Gr7alBisZLbwMyk493b6n7816/IMSHCiy6e7L2wlfooyDlR5+hdpqs/zxl
-	 Gf290z3o8LfYyL+4pU6GDgsZ8E1ktxqtTqGQtNDewv6OwClgRhwbpn35x6KfB6apIXHXi
-	 D+WddaIXtkYngeSoK6oumKTeXx5oSUlUVr6qv2oPDy7wTZbKs86wFE69DmzO3H5fJ8g==
+	t=1797634775;
+	b=uhqOyXUGyx88cf86lhnOaDC8nQS3xiZnEfJaKesmXuCglTZuxchVyozTRe4PRiSQ8Iqm
+	 A/9FWDDNMmmfytwtWGSWdHeBrAfw+PGCBC0nwraU3+YM5fmFxP2cvuQBE5xU1uTg/8nJh
+	 5CGHgEJfmu1tzxH0DqLzkI65mVL57av9TO2WtTWJYWqvt7QS0HfJh4bo0VlFt8ad9eSdk
+	 6cT0BkJTMnUaK7zZJbyR+8pul/lc9Xe7YsTNiljh4mQZaH9pnjSTH6VtiBLekwgrS6Yj7
+	 PaTAJVQRfcymPIi/KELmh0WH+MI5AIAWDpmCbrL8kiNutJLI7PpgdD4isQT+uO+Kh1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797634783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797634775;
 	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 Message-ID:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
 	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
 	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
 	 x-microsoft-antispam:x-microsoft-antispam-message-info:
@@ -28,65 +28,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
 	 X-MDID-O:X-PPE-TRUSTED;
-	bh=Ll8ESGrnRMwuO/o5eVsui+Flg7cWNRf1fRKA54Y5rpU=;
-	b=zMPGkd/3WT0ochT1j9Kk+kaPkm2roFgmsc1gCHPdUn3ofX9ekDagpCd5l+lGr7dhn513
-	 9Okw+Rua0py6e8haqtTZdq+Nuoc5re/j2Q7+VZceRD2gDB1qIqtMkDuQUERvp+kHr+oCx
-	 W6/7ucHffbnjnfa9wPfX2oY61bIZ5P1gguN4nE1j0XzaI/zScII9GTi3be0sqnj3HnFuj
-	 xirZ+f0KoUyqcjeSL9gRbJgZb05wddF0mAWHT11lUmsE8gSSwDOoZtdXixSyK8OmCtGEX
-	 GKhtUwUfJIvBa5uaxPsT7Dzw0uw/5d5cvHQ4Vaw80fRORvVH/v7e6/jl9mU7osI19gQ==
+	bh=k4mWusntyEoOc+TbALpzmC/l7kXYClqpprGqO9BNVzE=;
+	b=Cax9GQZBAtDJiluJF1Q6qUpxteCYyY2kfeeG41kbuWCpMLdHwOE0Vc1ZKarQrCT4Wrh7
+	 MjtP+kJZbcA2VdpTWj/p35iK/DpNJvS0DEA987KsGPMQm2PYldnin6YyKWYjFEqOPYw3n
+	 TESZN+pPswVyjhUxXNRr6EfFJgMYwJL4CT9vLumdiZ4ArNKCBA1/u8eBFDhzoSCrfJuNr
+	 mP0znXGFnab+YtVXpJllVOAIOSO8M+JGdFkEBum+G46FjyqRLUscagFwggE6atDSHTeay
+	 ZL8IUDwH/N/8cWvLRVlETcFsdpA3hqyRA+2J+Gf3D0lK//h3py4R5AGrjEdS2iDU0Tw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=sitime.com;
 	spf=pass smtp.mailfrom=sitime.com;
-	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=RlTT30mg;
-	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=B2QSWV1N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.52
-Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.52])
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=VW3pKo4V;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=Kr5cA2uW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55983606A333;
-	Fri, 18 Dec 2026 22:59:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55983606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A824606A680;
+	Fri, 18 Dec 2026 22:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A824606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=RlTT30mg;
-	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=B2QSWV1N
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=VW3pKo4V;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=Kr5cA2uW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
- h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
- s=mail; bh=Ll8ESGrnRMwuO/o5eVsui+Flg7cWNRf1fRKA54Y5rpU=;
- b=RlTT30mgeSl8uq2m6m5h4MUH+vRJWi84ooZ1km1FTXqSbMWDNAOzsLZ8gb/dV2+DcFsCIdvoJJl8V7QmuTi/rsvZ1WHuUHcElbp7o+gQn4qKDAYjaJCJuSwlMwROKOU1HZsF/xZFbXqlXk0VDWGsbZXiNodUKlzRkQux5FeSFBDwmJ3PzOW1y16qT1317vL4AEVThQ+UlEVSmk/NjuXL8kKA9kG500gx0CQjTSOJ+Ni+0OKSFfcF0d8Wr9KJ0yupQghr23BJh6EYHd2x3QlNt9b4Puc8yeDYla+3y2H958ymceXZiEdl88/N2fJuKf2ktGqKGrr0Yg4vKBh5cPezTQ==
+ h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:message-id:message-id:mime-version:mime-version:subject:subject:to:to;
+ s=mail; bh=k4mWusntyEoOc+TbALpzmC/l7kXYClqpprGqO9BNVzE=;
+ b=VW3pKo4VXC4Quobxvbr3qDvfuPfcIzrXpG38W9uekog5myTtYPt7W+ztP9bQAEJycH4IYPfdSe08akw9Div4AjoVA9iBnxvwTFCx6D4ZzM2YcBwcM8Xqr9QXhb0WoGgJd3YRLArnblbsyL4mBDA7kTGtFQtSGPtB/7SefXekRzXmT3I1PF67CEjGzUYO2qYoWBPhuJDrrlxgfn1LZTP/4HM9ksie54NofycxzbAE5DD3gT5FlanfjNEKGzcmHKnb/11MJ3I52ztBggJ9z0briYO4mk28TafYbw3xG229e06guRzRCSlEWUMYoq6XI+uqevErGkL3FZ6gkuF7aDTnyw==
 X-Virus-Scanned: Proofpoint Essentials engine
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11022089.outbound.protection.outlook.com [52.101.53.89])
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11023137.outbound.protection.outlook.com [40.93.201.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 5513028005D;
-	Fri, 18 Dec 2026 22:59:40 +0000 (UTC)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id 3B2FBB00072;
+	Fri, 18 Dec 2026 22:59:33 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mowgh7uIcuJUJXlLBcL/ld6o5CRIiOHwDXds0NOMXft4VB6VtuTNv3Ux2ZuZ9T377+/aJW1YNUm2qJTsJgS80KLDL7SSioUyOyLAYBKOc/i3ZkgqfdabvKCzjXfGebnn7CGHVX0dFi4tridTef5wrh4cYz81XJAhLBKM4h+d6TkTVlFywGMGwvj+Izk/Yio3Z5ka7wlerJ2WS4qq5Jt4eJCyktaYmZBCOU2CAzISNs220yFW91VKC9+5VcZCALT7KNMp8xgYl08msIBDYa/2TC4IP/QZg86sAH1bzVPXvgQ+/Lan81oVuiKjJ+degSHRGTtuwm564brilsQi3jbETQ==
+ b=hHFbGdolU7bf5PZa2qG6HSudMsjoZDfA/fsInCSqnY3bTfWntthIR6zINjC10gU+iWueKPLCQSjSbosNOoP1CALJNhuvBnbOHbwtrsYLKs0ndg+4J/9TcD8vQbneEY8i+H6HWZjw58n2edRDSap67dUb4G6ROEfsCxUK7hyE2qQrA5GSTxLXPilTOKvIjwQphE2MFGdHuL0ZQr6CTMQQZVlBGZHKTntksyMl4RM94AAT8XswadZFbj1QtWYoavrnKbG07wKSCsNi9GIjqczA8pTBgsUc0ATmA4fO3MSCe7fVPUfdm+DJ3xDM9SO5On9XDKQpjj/i+vK/InW1cdRHFw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ll8ESGrnRMwuO/o5eVsui+Flg7cWNRf1fRKA54Y5rpU=;
- b=wOyYILGQ76ZJUqjXaoSNyjRhXvIVx3/PcewU2WwKmcHNkkM9k5dRt4R0SO7X24rDKswvkL1QQ20TkkSAytoCBCYMeHUj3fIfDOxdJSRqrzs9aFB7ytWWdPTP+5sNQmnYOePMa3ThfF2wa7JMxy8ZOlJofp2HDGfDtJKg2UVMG7wY33VD39u7aU8j3wcLipuB18nfBfMmov+5fJlnglUh1rSWWr3MKYS2G1CattUYL9idxHxThXw12lMIxaNmRa8DEJSZvNQrAL2EHBU1+hW1Z+X/llQco9wTUQeVPh3rs4GrKxaeIPkA2WzMiwSWY58RSyDlGiCqqh+br1fT/u/XAA==
+ bh=k4mWusntyEoOc+TbALpzmC/l7kXYClqpprGqO9BNVzE=;
+ b=jKC/Mfvuv17d35HvIqBcwq6V+q/zkKTTzW2sE7gN7154V6O+s/F6v6prfs4yU3cnC4Hf7GHr7QcZ1/TytqBAAKl+6US+JdVwL0HsoJfaWO8uvo0JkBVd/N880Tcz6MDN82yv+odHe7TThJzyVknQs7NySnjv2gOIkLfYm9SMpfrZ4RQt65PDN5DzHoCW6VXhiAo1m1LYlYFdgoTN6cOnXnpwkiF6S9vs50mARXI+t9gLShxBoCLrKSCWRtemdSJriOq2qLg79G648ybsghiZNcMmvZBU+1DoHSrKzmDKYfwN2e5aY17kLj58Mx/5uuKPViX4PFZ8n6PvokM12B+pdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
  dkim=pass header.d=sitime.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ll8ESGrnRMwuO/o5eVsui+Flg7cWNRf1fRKA54Y5rpU=;
- b=B2QSWV1NOTv273WFmehkOpx7Y/6brX6TIulrliJPadkKC3B9jnhM6XQw/DR3OlzpuV1qrG6TNOj+FpTNSUEg66ZPSogRiyTeakw9A9AaB32UHfmAWxo8F6C/sxdbZP1RaNrBmCa36giaA5zT7fhfVeaH4FIvg2SVgSjQmmWWVCwJvZ6XqA7/uYzBe4tPDjdqqNOjc3pxC0NxorjotYgmlB1dLx5SjAslvPhgCBqdOWpOXkRU+a/PUt/9uhLueSgoJwNnSkB+6mHs35tRvDjSCOb3PiRM/FEtnRym5xG2FQ+C49Us3G9jMkwdhX6ty1JTG6TYb2KSrSUbIMi3Iz6HBw==
+ bh=k4mWusntyEoOc+TbALpzmC/l7kXYClqpprGqO9BNVzE=;
+ b=Kr5cA2uWSX+wULqB3+VGZY76IlMQeVckVXrGHI9hJeJg/4rf7AlCOQ/DD10aAlvmV9vtnrWRfuqdWq50JYRgJ9JSIz5a1umdTOY7++FvS0i9jiT3uPMtXmiY5otWIH02JrPvRb2DrBfVCjEwZSIjRynCZ7rWDS9ZMrz7YJOS4Rk9ZofwOGsgHi1QnIhitA/0DWNsS9Mh4djOHfLC6tC7dvFkEvL0Y7BjDoaN3Ma5v5czGBIJNN6en2RsI4PXbpFByQDvqrqhfUskpCdhMl8bMN0eq0zpbNSeRwI043ooQbvL5mG53mFQmkQ8fq1E/ZRMwY4zZNJ01COnZDemWbjDPQ==
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
- (2603:10b6:408:3bf::16) by PH0PR20MB6205.namprd20.prod.outlook.com
- (2603:10b6:510:295::5) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:408:3bf::16) by LV3PR20MB6848.namprd20.prod.outlook.com
+ (2603:10b6:408:20d::6) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 22:59:35 +0000
+ 2026 22:59:26 +0000
 Received: from LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
  ([fe80::9551:3864:128b:8c01%3]) with mapi id 15.21.0709.009; Fri, 18 Dec 2026
- 22:59:35 +0000
+ 22:59:26 +0000
 From: Ali Rouhi <arouhi@sitime.com>
 To: "jiri@resnulli.us" <jiri@resnulli.us>
 CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
@@ -110,15 +110,13 @@ CC: "ivecera@redhat.com" <ivecera@redhat.com>, "vadim.fedorenko@linux.dev"
 	<devicetree@vger.kernel.org>, "linux-doc@vger.kernel.org"
 	<linux-doc@vger.kernel.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: [PATCH net-next v19 10/13] dpll: sit9531x: implement output pin state
- on a DPLL
-Thread-Topic: [PATCH net-next v19 10/13] dpll: sit9531x: implement output pin
- state on a DPLL
-Thread-Index: AQHdj0Nx2wuswPFv2UujiM0NvfcD4w==
-Date: Fri, 18 Dec 2026 22:59:31 +0000
-Message-ID: <20261218225925.63198-11-arouhi@sitime.com>
-References: <20261218225925.63198-1-arouhi@sitime.com>
-In-Reply-To: <20261218225925.63198-1-arouhi@sitime.com>
+Subject: [PATCH net-next v19 00/13] dpll: add SiTime SiT9531x DPLL clock
+ driver
+Thread-Topic: [PATCH net-next v19 00/13] dpll: add SiTime SiT9531x DPLL clock
+ driver
+Thread-Index: AQHdj0NulKXPR6/CX0CzYuDXe6amWQ==
+Date: Fri, 18 Dec 2026 22:59:26 +0000
+Message-ID: <20261218225925.63198-1-arouhi@sitime.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
@@ -126,48 +124,48 @@ X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=sitime.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|PH0PR20MB6205:EE_
-x-ms-office365-filtering-correlation-id: 3bc54281-ee2e-4e1c-d64a-08df5d5a9608
+x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|LV3PR20MB6848:EE_
+x-ms-office365-filtering-correlation-id: 5b71937f-8994-4b5a-fafb-08df5d5a908a
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam:
- BCL:0;ARA:13230040|7416014|23010399003|366016|1800799024|376014|22082099003|38070700021|18002099003|261028144727099003|261026140227099003|10067099003|261021121427099003|261009221227099003|261026121527099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003|261009223027099003|6133799003|56012099006|5023799004|3023799007;
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|18002099003|38070700021|10067099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261022113327099003|261028144727099003|261026140227099003|261102123227099003|261026121527099003|261009223027099003|261009221727099003|261009223327099003|261009221227099003|6133799003|261009220027099003|56012099006|3023799007;
 x-microsoft-antispam-message-info:
- vDphOEIi9POl0xl0gK8stD6k57WV/WMVeDJ7thhybD1Zc1NJ/v6qh8OVCEOUSRZa1SFdywnYxF/FFS5KcwoToD6yJ2BsXec06QwIwUlCbVHzQEtoupaVGmsSfQBD2XvuI8RAr8ruNYfyW3ApDs7cnX196prmDgxtY2rqQS+1tuzw6xiw8UT4SwILfGZ5E8bhSJvZQe3DUSfJupW2o1Mh09VMqfA8eBkLbQpnyjbCrKoHllgOgUu78jT6KGXVQ3+m5IPixMuS1qtyB4zEEChW8LY6wfqpct5fuV5PYkG7yCR0Uq+8eCCPpTttsfcbavqXyBLc4wkYAg5vb/r+9CuXG5OdU8a0bjolLog17PmrV2krBY5cya09M5nM7mSlrQldkz2jtpysNs5d8oG9S0L0WdRLKUE9m8inUmotLINqqNjTh3oJLkBfbZ08lqkTaqY+2vnY6Dg6Wh5jISZ9i/4+hd72o0TeuaKa4irQTNi+sL1ry/p03Y281XtWJmtW99sBC91c+ykmJa3IXD/vDFEVQlA5U9z0AdsyPCqAUuF4LFm85sRAWmpTKGsi18/37Fa5Fk4tPpSQgKWiWZx/ae+58svDQB2iuKzxkwMFaxlS/qjsA58PmRB+HPN/AWk3qpnCHnYWGwJ8pOU9GGvyQVa1QFY4hSNxNvs4W+E/4HLQORey/D4i73VVdr7zfK9Wzj7oFDRBDgS/NeGUJ7rgw4RuxD7OzCE3mTpzQjypT3YUsoc=
+ Fbe+6oJKvwnJ2ocoUFbz1gNH4VDEdmggyWWkUMDcI4Telt+aLw4X7Vmet7HuedpJ3JlduuJJ8zJXbwZ8yNA4f9q/vIQsfmkMAigLY9/DhQqLy1T+2vxmyIlCUECUwA+LQQ5vdas7r1wckdBAKoitJoetk79l03UodW29Vd2cX2sGVyuG5txsVMSIWFsqI1nGIrwYIKtj/EfYHUUdcS300qR/6d5XaQYWodhzfo5A55xYfco14AJb9zWgVn+rQmdRr8fa0dTEDSUWlhs3X77tcBjE+1iGscjFLY3kh9MNUiUrdpwNdN2gP3H4zpSA/4Tj1LWNTv349T+OV5CEjQQD3UouaLiLblP5vyXYB21q6BwMJ8Dk0jS3BRMHqLZSnFcm+pl6NnltJjgI2II9rjLHgxpH1ZbKFy2RjxERmL3k4osNG6XZQC3G4ukILiLWfwyb+PXT7vyGxSH3bC6IFuZ1E70YbxemMzYCxAETXv2BOIlmvNHu2smwNcv/4Cv12mNodlXwAaafSz8jagJJ97dCL/8sGC7rJAZYvQcDWkqW4Fa+7wluHC3oeF2Nmhk1nSj0whJUDT/c378ZWsqdq0l44UQnvvefXXHuqX458upqZ6HHHmz3LXhTVJ8FJzhAMytX2BAx2CnlvHCEHSAhxoxpNPce166qIIt3T8Rg8ZtdRzs=
 x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(1800799024)(376014)(22082099003)(38070700021)(18002099003)(261028144727099003)(261026140227099003)(10067099003)(261021121427099003)(261009221227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(3023799007);DIR:OUT;SFP:1102;
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(18002099003)(38070700021)(10067099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022113327099003)(261028144727099003)(261026140227099003)(261102123227099003)(261026121527099003)(261009223027099003)(261009221727099003)(261009223327099003)(261009221227099003)(6133799003)(261009220027099003)(56012099006)(3023799007);DIR:OUT;SFP:1102;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?4nCk1Ar68xiJqWcK9rpnOu08yx/YrASE8V5+rHWpcdTntZLNcBdCTvMISP?=
- =?iso-8859-1?Q?MhPezZUE2Kq8gODN3yrwM8qw4Hg6KCWVJUq/01IylkKKtltnjb8lO16sor?=
- =?iso-8859-1?Q?DgeJumBVcT9Bu9yvcqD8RSGYJSA+Z9eH90kgu0xiuyFFbXuvaBWIhyM1FJ?=
- =?iso-8859-1?Q?q/scmL10O9VvR6HwPE4LpGsvD88La8PuoCnBU7EYbKSuIZt8/RkmkSIXDj?=
- =?iso-8859-1?Q?UH7mo9it1Zv+3hZTNl3iQkLHf7MwFkrie7qV418optJgjG+1Ptfn2C9Dhy?=
- =?iso-8859-1?Q?bJa05XGc/AEU+DSWesBm7ELcb9rwGmnjMVshyUjEJDWH4SvnPEmclsdCeL?=
- =?iso-8859-1?Q?gJYi6u/ecIjXbG1q73uYGUqwAmudhJzlqnFe7S6zBUBAL38utt4pwkD7MU?=
- =?iso-8859-1?Q?xgDp6lYxG8CmK178OrkSLo+G0hkfgp9OU5RH06MYYermMi5b+ky794ybMQ?=
- =?iso-8859-1?Q?OO038sR2YVDfcozfPs5r2TrNp3Du6A4Zl6db0pnNmuyurFsn/TqIr8cYNO?=
- =?iso-8859-1?Q?cvmKLWqwiwgezm+GzkLz2t77I1lknpfCylvtVOi2c0NHNkIZwd9ntyfUbQ?=
- =?iso-8859-1?Q?2+1s/Klx9TAy/OgBXTeK3HAyBfcLfXrCep9BeSdNSR+tQjLcJ6rAXbGXrE?=
- =?iso-8859-1?Q?6M7p7W4ft0j1EZIzZTm0/InmpNw1h+/NIOrodbyY4IEIIi0TUlMbs1nM6b?=
- =?iso-8859-1?Q?GadU4g5+WH2y6yYLz8wdT4zRfwNCO+vzxTxLDhyzHrkYFcTKdjOMfXwBZA?=
- =?iso-8859-1?Q?4i6/u9nKUCYWe+sOiHPlVxJXe17sQSArS/RjJetdCMidwNsvRm1qGUNiTZ?=
- =?iso-8859-1?Q?FW0nwMi8FtC6yC4YPCdi9JsDmTrojI1k6VRZACvtsr9b0M1gHPq7CFvc5f?=
- =?iso-8859-1?Q?5EGTAR9hr3AtHE6vpLRkq2iSveRVvAvxmrsTsMvthM1d+Fz+c9eC1vacX1?=
- =?iso-8859-1?Q?gEtgMjVDQU297bEN581pg/K99jBrhNuAw2wua2Fy/rPwpIYMf7DdWY/U6o?=
- =?iso-8859-1?Q?Obgg+maU7zAz9NnsjIBkEbrFvXnyVisVtzBArrZ/3ASPT30FqpMGVN4A0L?=
- =?iso-8859-1?Q?zQF8P9dxVrD5noPaTqBSFTmVC9LccpFiw0luAkHikg6hoB/BMx25hFLXgu?=
- =?iso-8859-1?Q?pt7AswuytmCMsitQU5FLSDdVNEuBEzmrspsRGwn0XlKD2iQ4Q4j5jl1K4+?=
- =?iso-8859-1?Q?Rsu6XHFl39/8Af3ntBSbuGxxWpOCwZITGlnzVMg2jzQcRwfWWZbXzhG2zI?=
- =?iso-8859-1?Q?ldA+AjmoagndKbYES+Ad1w0N51MvURD4M5IQJ3FVnxFuT8Ust1WTDEejoe?=
- =?iso-8859-1?Q?3x67hm2NPyLFkxwgnSiP6H7R/SbCQbLdxBm1LJKrlxK3fkEbbwYix8eTv/?=
- =?iso-8859-1?Q?ti/OVFe9PSvyyJFudviRPI41RN5nmr2/2NaWRedTyCz952epVrhSReA+S+?=
- =?iso-8859-1?Q?TToTxVs7n43dPFEABQGTfhyhZcbNgbCj0S0b6/WRCNJm+LRgXaYoBjMIYW?=
- =?iso-8859-1?Q?doBPI7DtzAM9lNqOhygh+53Vy6br72NjhOy1TawhVklx5j+IYyeaANkmbF?=
- =?iso-8859-1?Q?JOxiQ2v3VD8OloGqvD7VXyW9AvhlwAePDmvPipFKnCHDGO0qSYYFojO8zu?=
- =?iso-8859-1?Q?CbWyKHl5OWizA6naiBazKcjeAB7Vyeu7ek6NfqVQA65n6PK73QU891XIsZ?=
- =?iso-8859-1?Q?f7OkuijlYN6BvQOgmTac3KmAyFNeedADcE8Os0tn6WRhZXa9VFDyp+H114?=
- =?iso-8859-1?Q?5HZLEnHd6cuAjX48oEZORvXqizuUPBfYLg4IiVaTse6x3L?=
+ =?iso-8859-1?Q?7l18S8Pp8nBBZ3v9uM1pUsl4r1N8oZkQPMVYyR0GPjvW1rYgs9kLZg+MeU?=
+ =?iso-8859-1?Q?Boaljff/sPUxjEPHTuiFArLSVD26b148dwDYOPOtX87myXEJT86/6r3a5C?=
+ =?iso-8859-1?Q?3oRYnqKHmlz46VpM/QHzWzBKQVpVcLeORZ5IgU0MqJrLP0hxldH44BSKI/?=
+ =?iso-8859-1?Q?Qr62fTGBi1uFQN1k0t+hmceq1c/0G3SrdpKpKuOcj528csQOB2VEtYr5mC?=
+ =?iso-8859-1?Q?B8oHZrKPwa081gWySSoPX9+QU6Zd5DNB/brmsR0oGu6FXe9d3duAKX+KCb?=
+ =?iso-8859-1?Q?+lptH5hApRbPkqvIdDPEpiLaWDIheHnmFIkn6H53Tjly+wQbUbezQbvD38?=
+ =?iso-8859-1?Q?0BYrWcz8/Neuxf63dxFJL0BdhVCmS3zaFLR5SgO8DrvLIM7dXidmJ66PKS?=
+ =?iso-8859-1?Q?t/bkD5f3HxV4Rup5Xfr8ibgYqna5PjH1h49q7qMed4xx4eZDb9ENg0OD2L?=
+ =?iso-8859-1?Q?HZHGjz5DVWnvyTEuzwqk7jZGdsqwCX5AGAv/xNXkaz4AFmSM2EKBS0TyR8?=
+ =?iso-8859-1?Q?kgpwvovVbAnEgBQ4Of0NLvgNI7bdx32+WCEe7HI9lfSy7FUYw5YioenUq7?=
+ =?iso-8859-1?Q?Z/NgAhEstjev0UyMnGc+zSFqi86jJrWsaKYG+re23RrFk8Xk0hlhWqmjve?=
+ =?iso-8859-1?Q?mPovk4dJ/3Lux74CTTBLMZo7BkDseipY2xmJpo+yyc9zRJd39lr71Oc/er?=
+ =?iso-8859-1?Q?TrArMHvcDPLI+tvQ5wnXVD7vexELrLkhHgFXnHW52cfdYhl9Ji50KLhD2U?=
+ =?iso-8859-1?Q?RLKB/t+VTOVPytfS1g6FxuKORFVNkcepqB99RPpqRqXRfF5Bf3FBmSATyY?=
+ =?iso-8859-1?Q?8DxMk8aDGYSOmrkHaRzb4+EMibRGoM3z5hx7uj0QXC2KGW90SVspv80z0w?=
+ =?iso-8859-1?Q?gR23M8m5yyjfUHsf7qHUSXRja1JvtRiIPkbK5dtt/73NsED4kbhUn3ZlI9?=
+ =?iso-8859-1?Q?e5hGK5EufRrUvdlGOcHjm2aYmsOppPzMp+yncYS9vwCj9cMU8w7Ovo3pAP?=
+ =?iso-8859-1?Q?OGT2RwhFU/sHZeU3OhiE/UlNTWz80UPI9EJ4uKMcHO89mJOzSaTJxarRGZ?=
+ =?iso-8859-1?Q?nw4fOntIwVLlO3+UaSbortSb9SIZKSQS1bGXiXCkYIB32407NFRNZ3KX+A?=
+ =?iso-8859-1?Q?FX954rwm9GmsR2TnHreAs+atCuvp1vKDrh4PQhZWiT55bzxLYZUeefg/5t?=
+ =?iso-8859-1?Q?URNmn1XzS6f1/gmCASkuMGPK8yJRzWSjT5TeqRbUzI1cxs6oJ3FvAY8HOY?=
+ =?iso-8859-1?Q?pJTwxkb/xyTaoEaP12fth3HNM1ggc0C2Lm7vRoiqYpRzseIHjrMhu0BRFc?=
+ =?iso-8859-1?Q?HDPI/F+SFwM/0nHBrOZGWd6VY05MvxhM2Z1YUS3oVCwX+UVLX03cCGEKMF?=
+ =?iso-8859-1?Q?zoNO9pKDzI3IE7JCh2xKPkruskqpHq1ivNJSZ2K/mnvhhbUzAuOWjpDDlj?=
+ =?iso-8859-1?Q?8CJZUQOKipADmzBseEW97OnfF0oDGR3r0c+CplHmaJt280MUcuAmwlMFW6?=
+ =?iso-8859-1?Q?0vEurfUa8rVrbF6ePgQT73bYD4qnfDHWYT/yLJ6i+PsnAUGBI1RVqb7SWo?=
+ =?iso-8859-1?Q?W4/ntxJz70Rnpt5zrIQ6OjwTBVjIO+B44RnMPSAA19O3Ou0momQmyYRs0t?=
+ =?iso-8859-1?Q?Uw0iHUTkMl5fYINvd/Rxqb2BU4O0Qbp6do1PAnsAJCxYMoz9KSinvmAT16?=
+ =?iso-8859-1?Q?wtOngT6H71PNiB+2wvYfnmzyaYuyzGXdzVzyVhAt9CrSlIFU5eHwcPL7Mo?=
+ =?iso-8859-1?Q?J9GGqI4SOcIphYHfHpEB+ZqvAxJBipzkGCVFV2EoeA0Tkb?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -180,987 +178,404 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Exchange-RoutingPolicyChecked:
-	TYI78RlySjMPjsfI3n42UK3lCVYuVx2e6zeBnQbjOy5YRyUZTbfaK5JeyieVodJRLkTHjUXo4y+CRxm6oo1SEIN+DBU6+ozofSLQ5t+7fSWJZLTHW6ZEXhHxGJ0Ch4x/f88+ARiKxz+6Ksiv0IVgoB/aLsNEVksW81ab0IYV/OYHj+f1+slxJFloqjlvLQx6Imgo9FFOKduqxmo6JVJoiN6p/pSehLvWSHRupzgtSgX1HWwodrGgKdSpD5OenqsMwtJgapogxmL0MAG0q0sP1eTN7RokPbByYYehmaQPUFVHNkQXtRv9OyK8SAt/9Tou8rmI/fuVyRkr0G4AjAbTUA==
+	hY5GkAfEScAkCOV/7evtt2R5i6zgP6Kc0FaB811A9mdegiXRN/ShTd8+UJMlAiPsipBp1HeiGfluHeBXfy91ZcRWGYikTVmRQttLiyeOM0i2/niqKbBRmn4+uKe/b1aaJyHaeIB7lu6XUO7LTQeAoctGoW8+0y/Loj59J1mjiMW8WZiOF5/jwqUiP3UX0E96qY8T69cU4aQDZ3MFmq5S/RR0OcpxinEnZfYZHQSUEvauyHIQOm67O889mvvIebgTTzQYiwZOuWg+eZKVAtAYmDLpGQwK4YJJR9dT6mLHkn2LRu9WpbnglTgy6Mn4FLy3TqZGNIofrh9NBwsNwVz8Ww==
 X-OriginatorOrg: sitime.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3bc54281-ee2e-4e1c-d64a-08df5d5a9608
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:59:31.9241
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5b71937f-8994-4b5a-fafb-08df5d5a908a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 22:59:26.3330
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: iH8jCfnaWae9DS99aAEECG2Sz5dh7VqvB0Fr77aUE8I/heUaJqAzZ9M9LWlC01j9x59HP5kYpCm2XV7dh5BaNQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR20MB6205
-X-MDID: 1797634781-ZypE2jhXytmM
+X-MS-Exchange-CrossTenant-userprincipalname: gg4e/emttApizsLG5RUHy32WrvGxmFxegHABeGghzTFF1B3qycm2Q1qebKuV+XY6MDD7NSeWJhy4i0wko1WaTA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR20MB6848
+X-MDID: 1797634774-88AFOWSUz0DU
 X-PPE-STACK: {"stack":"us1"}
 X-MDID-O:
- us1;ut7;1797634781;ZypE2jhXytmM;<arouhi@sitime.com>;d2b7ade458c5b96b5086c61304240c87
+ us1;ut7;1797634774;88AFOWSUz0DU;<arouhi@sitime.com>;d2b7ade458c5b96b5086c61304240c87
 X-PPE-TRUSTED: V=1;DIR=OUT;
 
-From: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
+This series adds a DPLL subsystem driver for the SiTime SiT95316 and=0A=
+SiT95317 I2C clock generators. Each device integrates four PLLs with=0A=
+automatic reference selection and on-chip TDC phase-offset measurement,=0A=
+and is used for synchronization in telecom, networking, and data-center=0A=
+timing.=0A=
 =0A=
-An output is CONNECTED while it drives and DISCONNECTED while muted or=0A=
-routed to no PLL. Output pins are registered from here on, so their=0A=
-frequency get and set reach userspace. A failed set notifies when the=0A=
-rate moved or cannot be read back; the poll notifies a rate a get found=0A=
-stale and retries a failed notification.=0A=
+Patch 1 changes the DPLL core: phase_offset_get and phase_adjust_get=0A=
+may return -ENODATA, and the core then leaves the attribute out of the=0A=
+pin message instead of failing the dump. Patches 11 and 12 use it. The=0A=
+rest is the device-tree binding, the driver under=0A=
+drivers/dpll/sit9531x/, and the MAINTAINERS entry.=0A=
 =0A=
-A mute forces the slot's Hi-Z pairs through the Page 3 debug window and=0A=
-leaves the divider running; the force registers are outside the NVM, so=0A=
-no programming directive is written and a mute does not survive a power=0A=
-loss over suspend. Probe records each pair's override, and an unmute=0A=
-writes it back. A CMOS output on both pads is reported muted only when=0A=
-both are forced off, one on a single pad when that pad is. A rebind=0A=
-takes an output with every pair forced as the driver's mute, so an=0A=
-unmute drives every pad.=0A=
+v1: https://lore.kernel.org/netdev/20260511211143.19792-1-arouhi@sitime.com=
+/=0A=
+v2: https://lore.kernel.org/netdev/20260520191943.73938-1-arouhi@sitime.com=
+/=0A=
+v3: https://lore.kernel.org/netdev/20260731180951.65725-1-arouhi@sitime.com=
+/=0A=
+v4: https://lore.kernel.org/netdev/20260806232439.27551-1-arouhi@sitime.com=
+/=0A=
+v5: https://lore.kernel.org/netdev/20260810230439.22866-1-arouhi@sitime.com=
+/=0A=
+v6: https://lore.kernel.org/netdev/20260812175337.18155-1-arouhi@sitime.com=
+/=0A=
+v7: https://lore.kernel.org/netdev/20260815221919.64226-1-arouhi@sitime.com=
+/=0A=
+v8: https://lore.kernel.org/netdev/20260902214030.20955-1-arouhi@sitime.com=
+/=0A=
+v9: https://lore.kernel.org/netdev/20260915000015.80480-1-arouhi@sitime.com=
+/=0A=
+v10: https://lore.kernel.org/netdev/20260921201108.42676-1-arouhi@sitime.co=
+m/=0A=
+v11: https://lore.kernel.org/netdev/20260930233714.87679-1-arouhi@sitime.co=
+m/=0A=
+v12: https://lore.kernel.org/netdev/20261009183151.78497-1-arouhi@sitime.co=
+m/=0A=
+v13: https://lore.kernel.org/netdev/20261013224131.27149-1-arouhi@sitime.co=
+m/=0A=
+v14: https://lore.kernel.org/netdev/20261016005823.13690-1-arouhi@sitime.co=
+m/=0A=
+v15: https://lore.kernel.org/netdev/20261110202607.55744-1-arouhi@sitime.co=
+m/=0A=
+v16: https://lore.kernel.org/netdev/20261119225752.41846-1-arouhi@sitime.co=
+m/=0A=
+v17: https://lore.kernel.org/netdev/20261201235202.97645-1-arouhi@sitime.co=
+m/=0A=
+v18: https://lore.kernel.org/netdev/20261211224841.8862-1-arouhi@sitime.com=
+/=0A=
 =0A=
-The programming state of the previous patch now has one exit, also for=0A=
-a failed entry: it locks the output loops and closes the debug key, and=0A=
-the poll and removal retry a lock or close that failed.=0A=
+The changes in v19 answer the netdev AI review and the Sashiko review of=0A=
+v18. Each finding has a reply on its patch: a fix folded into the patch=0A=
+that introduces the code, or a reason it does not hold, which is now=0A=
+also in the code comment or the commit message. The two items left for=0A=
+patches after this series is merged are listed at the end of this=0A=
+letter. v19 is rebased onto current net-next.=0A=
 =0A=
-Signed-off-by: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>=0A=
-Co-developed-by: Ali Rouhi <arouhi@sitime.com>=0A=
-Signed-off-by: Ali Rouhi <arouhi@sitime.com>=0A=
----=0A=
- drivers/dpll/sit9531x/core.c | 366 ++++++++++++++++++++++++++++-------=0A=
- drivers/dpll/sit9531x/core.h |  26 ++-=0A=
- drivers/dpll/sit9531x/dpll.c | 181 ++++++++++++++++-=0A=
- 3 files changed, 486 insertions(+), 87 deletions(-)=0A=
+Jiri, Ivan, Vadim, Arkadiusz: each AI review of this series raises new=0A=
+findings. Which open items would you want resolved before the series=0A=
+is merged?=0A=
 =0A=
-diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c=0A=
-index 47983962b33d..679a55138c87 100644=0A=
---- a/drivers/dpll/sit9531x/core.c=0A=
-+++ b/drivers/dpll/sit9531x/core.c=0A=
-@@ -378,8 +378,9 @@ int sit9531x_input_enable(struct sit9531x_dev *sitdev, =
-u8 index)=0A=
- /*=0A=
-  * Output Hi-Z control: each slot has three force/state pairs on Page 0x03=
-,=0A=
-  * for the differential path and the CMOS OutP and OutN pads. The tri-stat=
-e=0A=
-- * buffers sit after the output driver, independent of the pad selection.=
+Ivan Vecera's Reviewed-by on patch 1 and Rob Herring's on patch 3 are=0A=
+carried. Patch 1 now says that a driver may leave the phase attributes=0A=
+out, and its message notes that zl3073x and ice still report 0 for an=0A=
+input they do not measure. Patch 3 drops the vddo1[01] alternative,=0A=
+which neither part has; the binding accepts the same device trees.=0A=
 =0A=
-- * ODRn_MISC0 bits 3:2 distinguish a CMOS output from a differential one.=
+Oleg and I used LLM coding assistants to write parts of the driver code=0A=
+and of the commit messages, and reviewed and revised what they=0A=
+produced.=0A=
 =0A=
-+ * buffers sit after the output driver, independent of the pad selection, =
-and=0A=
-+ * a mute writes all three. ODRn_MISC0 bits 3:2 distinguish a CMOS output =
-from=0A=
-+ * a differential one.=0A=
-  *=0A=
-  *   slot 0-7 :=0A=
-  *     DIFF 0xF2/0xF3   CMOS OutP 0xF8/0xF9   CMOS OutN 0xF6/0xF7=0A=
-@@ -479,17 +480,30 @@ static int sit9531x_hiz_pair_forced(struct sit9531x_d=
-ev *sitdev,=0A=
- 	return 0;=0A=
- }=0A=
- =0A=
-+/* Check if the mute state is read from Hi-Z pair @i of @out */=0A=
-+static bool sit9531x_hiz_pair_used(const struct sit9531x_out *out, int i)=
+  1     dpll core: omit phase attributes a driver has no value for=0A=
+  2     bindings: vendor prefix=0A=
+  3     bindings: the device schema=0A=
+  4     basic support: paged regmap, variant detection, probe=0A=
+  5     DPLL types and pin properties from system firmware=0A=
+  6     register the DPLL devices and pins, and keep their state=0A=
+  7     input pin state and operational state on a DPLL=0A=
+  8     input pin priority=0A=
+  9     pin frequency, both directions=0A=
+  10    output pin state (mute)=0A=
+  11    output phase adjust=0A=
+  12    phase offset through the TDC=0A=
+  13    the inter-PLL sync line as a pair of pins=0A=
 =0A=
-+{=0A=
-+	if (!out->cmos)=0A=
-+		return i =3D=3D SIT9531X_HIZ_DIFF;=0A=
-+	if (i =3D=3D SIT9531X_HIZ_CMOS_P)=0A=
-+		return out->cmos & SIT9531X_OUT_CMOS_ENP;=0A=
-+=0A=
-+	return i =3D=3D SIT9531X_HIZ_CMOS_N && (out->cmos & SIT9531X_OUT_CMOS_ENN=
-);=0A=
-+}=0A=
-+=0A=
- static int sit9531x_output_forced_hiz(struct sit9531x_dev *sitdev,=0A=
- 				      u8 out_idx, bool *muted, bool *part)=0A=
- {=0A=
-+	const struct sit9531x_out *out =3D &sitdev->out[out_idx];=0A=
- 	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];=0A=
- 	bool pad_p, pad_n;=0A=
-+	u8 keep;=0A=
- 	int rc;=0A=
- =0A=
- 	sit9531x_output_get_hiz_regs(sitdev->info->clkout_map[out_idx], p);=0A=
- =0A=
- 	*part =3D false;=0A=
--	if (!sitdev->out[out_idx].cmos)=0A=
-+	if (!out->cmos)=0A=
- 		return sit9531x_hiz_pair_forced(sitdev,=0A=
- 						&p[SIT9531X_HIZ_DIFF], muted);=0A=
- =0A=
-@@ -501,48 +515,94 @@ static int sit9531x_output_forced_hiz(struct sit9531x=
-_dev *sitdev,=0A=
- 		return rc;=0A=
- =0A=
- 	/* CMOS on one pad: the other is not driven, its Hi-Z does not count */=
+The two bindings patches come before the driver, so the driver never=0A=
+matches on a compatible string before the schema that describes it is=0A=
+in the tree.=0A=
 =0A=
--	if (!(sitdev->out[out_idx].cmos & SIT9531X_OUT_CMOS_ENN)) {=0A=
-+	if (!(out->cmos & SIT9531X_OUT_CMOS_ENN)) {=0A=
- 		*muted =3D pad_p;=0A=
- 		return 0;=0A=
- 	}=0A=
--	if (!(sitdev->out[out_idx].cmos & SIT9531X_OUT_CMOS_ENP)) {=0A=
-+	if (!(out->cmos & SIT9531X_OUT_CMOS_ENP)) {=0A=
- 		*muted =3D pad_n;=0A=
- 		return 0;=0A=
- 	}=0A=
- =0A=
-+	/* A pad the loaded configuration forces is not a part mute */=0A=
-+	keep =3D out->hiz_mask & ~out->hiz_state;=0A=
- 	*muted =3D pad_p && pad_n;=0A=
--	*part =3D pad_p !=3D pad_n;=0A=
-+	*part =3D pad_p !=3D pad_n &&=0A=
-+		!(keep & BIT(pad_p ? SIT9531X_HIZ_CMOS_P :=0A=
-+				     SIT9531X_HIZ_CMOS_N));=0A=
- =0A=
- 	return 0;=0A=
- }=0A=
- =0A=
--#define SIT9531X_LOOP_LOCK_TRIES	3=0A=
-+/* Re-read an output's mute state. Caller must hold sitdev->multiop_lock. =
-*/=0A=
-+int sit9531x_output_state_refresh(struct sit9531x_dev *sitdev, u8 out_idx)=
+Every patch builds with only the earlier patches applied: no patch=0A=
+calls something a later patch introduces. This was re-checked for this=0A=
+posting patch by patch with W=3D1 and with sparse, and kernel-doc -Wall=0A=
+is clean on every driver patch. checkpatch --strict at 80 columns is=0A=
+clean except for the "does MAINTAINERS need updating?" hint on patches=0A=
+5 and 6, which add files under drivers/dpll/sit9531x/; patch 4 already=0A=
+covers that directory with an F: entry.=0A=
 =0A=
-+{=0A=
-+	bool muted, part;=0A=
-+	int rc;=0A=
- =0A=
--/* Close the loops and lock the debug block without committing */=0A=
--static void sit9531x_prg_abort(struct sit9531x_dev *sitdev)=0A=
-+	lockdep_assert_held(&sitdev->multiop_lock);=0A=
-+=0A=
-+	rc =3D sit9531x_output_forced_hiz(sitdev, out_idx, &muted, &part);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	/* An output no PLL drives is not driven, whatever its pads */=0A=
-+	sitdev->out[out_idx].enabled =3D sitdev->out[out_idx].routed && !muted;=
+Design decisions and hardware assumptions=0A=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0A=
 =0A=
-+	sitdev->out[out_idx].part_muted =3D part;=0A=
-+	sitdev->out[out_idx].state_stale =3D false;=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+static int sit9531x_hiz_set_bit(struct sit9531x_dev *sitdev,=0A=
-+				unsigned int reg, u8 bit, bool set)=0A=
- {=0A=
--	int rc =3D -EIO;=0A=
--	u8 attempt;=0A=
-+	u8 cur, new_val;=0A=
-+	int rc;=0A=
- =0A=
--	for (attempt =3D 0; attempt < SIT9531X_LOOP_LOCK_TRIES; attempt++) {=0A=
--		rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,=0A=
--				       SIT9531X_LOOP_LOCK);=0A=
--		if (!rc)=0A=
--			break;=0A=
--		usleep_range(1000, 2000);=0A=
--	}=0A=
-+	rc =3D sit9531x_read_u8(sitdev, reg, &cur);=0A=
- 	if (rc)=0A=
--		dev_err(sitdev->dev,=0A=
--			"output loops left unlocked after a failed entry: %d\n",=0A=
--			rc);=0A=
-+		return rc;=0A=
- =0A=
--	sitdev->loops_open =3D !!rc;=0A=
--	/* The settling time after loop lock, as on the regular exit */=0A=
--	msleep(100);=0A=
--	sit9531x_write_u8(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
--			  SIT9531X_DEBUG_LOCK_VAL);=0A=
-+	new_val =3D set ? (cur | BIT(bit)) : (cur & ~BIT(bit));=0A=
-+=0A=
-+	return sit9531x_write_u8(sitdev, reg, new_val);=0A=
- }=0A=
- =0A=
-+/*=0A=
-+ * The Page 3 debug key opens every debug register of the output system wh=
-ile=0A=
-+ * it holds the unlock value.=0A=
-+ */=0A=
-+static int sit9531x_outsys_debug_open(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	int rc, lock_rc;=0A=
-+=0A=
-+	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
-+			       SIT9531X_DEBUG_UNLOCK_VAL);=0A=
-+	if (rc) {=0A=
-+		lock_rc =3D sit9531x_write_close(sitdev,=0A=
-+					       SIT9531X_REG_OUTSYS_DEBUG,=0A=
-+					       SIT9531X_DEBUG_LOCK_VAL);=0A=
-+		sitdev->outsys_key_pending =3D !!lock_rc;=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+static void sit9531x_outsys_debug_close(struct sit9531x_dev *sitdev)=0A=
-+{=0A=
-+	int rc;=0A=
-+=0A=
-+	rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
-+				  SIT9531X_DEBUG_LOCK_VAL);=0A=
-+	sitdev->outsys_key_pending =3D !!rc;=0A=
-+	if (rc)=0A=
-+		dev_warn(sitdev->dev, "output debug block left unlocked: %d\n",=0A=
-+			 rc);=0A=
-+}=0A=
-+=0A=
-+#define SIT9531X_LOOP_LOCK_TRIES	3=0A=
-+=0A=
- /*=0A=
-  * Leave PRG_CMD: re-lock the loops and close the debug window. The sleep,=
- after=0A=
-  * a lock command that went through, is the settling time; a callback hold=
-s the=0A=
-@@ -550,7 +610,7 @@ static void sit9531x_prg_abort(struct sit9531x_dev *sit=
-dev)=0A=
-  */=0A=
- static int sit9531x_prg_relock(struct sit9531x_dev *sitdev)=0A=
- {=0A=
--	int rc =3D 0, close_rc;=0A=
-+	int rc =3D 0;=0A=
- 	u8 attempt;=0A=
- =0A=
- 	for (attempt =3D 0; attempt < SIT9531X_LOOP_LOCK_TRIES; attempt++) {=0A=
-@@ -570,16 +630,7 @@ static int sit9531x_prg_relock(struct sit9531x_dev *si=
-tdev)=0A=
- 	if (!rc)=0A=
- 		msleep(100);=0A=
- =0A=
--	/*=0A=
--	 * The debug key register unlocks every debug register while it holds=0A=
--	 * the unlock value.=0A=
--	 */=0A=
--	close_rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
--					SIT9531X_DEBUG_LOCK_VAL);=0A=
--	if (close_rc)=0A=
--		dev_warn(sitdev->dev,=0A=
--			 "output debug block left unlocked after programming: %d\n",=0A=
--			 close_rc);=0A=
-+	sit9531x_outsys_debug_close(sitdev);=0A=
- =0A=
- 	return rc;=0A=
- }=0A=
-@@ -587,20 +638,11 @@ static int sit9531x_prg_relock(struct sit9531x_dev *s=
-itdev)=0A=
- /* Retry a failed loop re-lock with the debug window open, as the first tr=
-y */=0A=
- static int sit9531x_prg_relock_retry(struct sit9531x_dev *sitdev)=0A=
- {=0A=
--	int rc, lock_rc;=0A=
-+	int rc;=0A=
- =0A=
--	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
--			       SIT9531X_DEBUG_UNLOCK_VAL);=0A=
--	if (rc) {=0A=
--		lock_rc =3D sit9531x_write_close(sitdev,=0A=
--					       SIT9531X_REG_OUTSYS_DEBUG,=0A=
--					       SIT9531X_DEBUG_LOCK_VAL);=0A=
--		if (lock_rc)=0A=
--			dev_warn(sitdev->dev,=0A=
--				 "output debug block left unlocked: %d\n",=0A=
--				 lock_rc);=0A=
-+	rc =3D sit9531x_outsys_debug_open(sitdev);=0A=
-+	if (rc)=0A=
- 		return rc;=0A=
--	}=0A=
- =0A=
- 	return sit9531x_prg_relock(sitdev);=0A=
- }=0A=
-@@ -649,30 +691,21 @@ static int sit9531x_prg_commit(struct sit9531x_dev *s=
-itdev)=0A=
- }=0A=
- =0A=
- /*=0A=
-- * Unlock the Page 3 debug registers and enter PRG_CMD; output-system writ=
-es=0A=
-- * take effect only in this state.=0A=
-+ * Open the Page 3 debug window and enter PRG_CMD; the output divider take=
-s=0A=
-+ * effect only in this state.=0A=
-  */=0A=
- static int sit9531x_prg_enter(struct sit9531x_dev *sitdev)=0A=
- {=0A=
--	int rc, lock_rc;=0A=
-+	int rc;=0A=
- =0A=
--	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_OUTSYS_DEBUG,=0A=
--			       SIT9531X_DEBUG_UNLOCK_VAL);=0A=
--	if (rc) {=0A=
--		lock_rc =3D sit9531x_write_close(sitdev,=0A=
--					       SIT9531X_REG_OUTSYS_DEBUG,=0A=
--					       SIT9531X_DEBUG_LOCK_VAL);=0A=
--		if (lock_rc)=0A=
--			dev_warn(sitdev->dev,=0A=
--				 "output debug block left unlocked: %d\n",=0A=
--				 lock_rc);=0A=
-+	rc =3D sit9531x_outsys_debug_open(sitdev);=0A=
-+	if (rc)=0A=
- 		return rc;=0A=
--	}=0A=
- =0A=
- 	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,=0A=
- 			       SIT9531X_PRG_CMD_STATE);=0A=
- 	if (rc) {=0A=
--		sit9531x_prg_abort(sitdev);=0A=
-+		sit9531x_prg_relock(sitdev);=0A=
- 		return rc;=0A=
- 	}=0A=
- =0A=
-@@ -697,6 +730,119 @@ static int sit9531x_prg_retry(struct sit9531x_dev *si=
-tdev)=0A=
- 	return sit9531x_prg_commit(sitdev);=0A=
- }=0A=
- =0A=
-+/*=0A=
-+ * Set one Hi-Z pair to @mask/@state from @cur_mask/@cur_state, writing on=
-ly the=0A=
-+ * bits that differ. STATE goes first while the override stays on and last=
- when=0A=
-+ * it goes off, so the pad holds no other value for one I2C transfer.=0A=
-+ */=0A=
-+static int sit9531x_hiz_pair_put(struct sit9531x_dev *sitdev,=0A=
-+				 const struct sit9531x_hiz_pair *p, bool mask,=0A=
-+				 bool state, bool cur_mask, bool cur_state)=0A=
-+{=0A=
-+	int rc =3D 0;=0A=
-+=0A=
-+	if (mask && state !=3D cur_state)=0A=
-+		rc =3D sit9531x_hiz_set_bit(sitdev, p->state, p->bit, state);=0A=
-+	if (!rc && mask !=3D cur_mask)=0A=
-+		rc =3D sit9531x_hiz_set_bit(sitdev, p->mask, p->bit, mask);=0A=
-+	if (!rc && !mask && state !=3D cur_state)=0A=
-+		rc =3D sit9531x_hiz_set_bit(sitdev, p->state, p->bit, state);=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Mute every Hi-Z pair of a slot, or unmute it: put back on each pair the=
+Configuration ownership. The part runs a configuration it loaded before=0A=
+the driver binds, from efuse or from a blob the board applies. The=0A=
+driver reads that configuration and never resets the part, rewrites=0A=
+loop-filter coefficients or touches a register the configurator sets.=0A=
+What it changes at runtime is what the DPLL API asks it to change:=0A=
+input selection and priorities, output enables, rates and delays, the=0A=
+inter-PLL sync source. Where the loaded configuration puts a PLL=0A=
+outside what the API can express, the driver reports what the part=0A=
+does and withholds the control rather than reconfiguring the part:=0A=
+a PLL in manual input select is reported in MANUAL mode with the input=0A=
+it tracks, or last tracked, CONNECTED and no selection or priority=0A=
+setters; a half-armed fast lock registers without the attribute.=0A=
 =0A=
-+ * MASK and STATE bits in @out->hiz_mask and @out->hiz_state. The force=0A=
-+ * registers are outside the NVM, so no directive is written, as in=0A=
-+ * Output_Disable_Control_HiZ.py. Caller must hold the debug window open.=
+Automatic selection. A PLL whose profile arbitrates by priority is=0A=
+reported AUTOMATIC: the part picks among the listed inputs by the=0A=
+priorities it is given, and the driver keeps the table and the active=0A=
+selection register in step with the priorities it was asked for. Every=0A=
+table write uses the documented procedure: force holdover, write the=0A=
+table and the active selection, latch them with a small update, release=0A=
+the holdover. The driver writes the table of a PLL in holdover once when=0A=
+it loses its reference, once when the best source with signal changes,=0A=
+and once on the first sample after probe or resume. A PLL that stays=0A=
+frozen with the best source unchanged is re-selected after 10 s, then at=0A=
+doubling intervals up to 640 s, then every 640 s: a PLL that locks and=0A=
+loses its source between two samples is never seen to track. A holdover=0A=
+forced outside the driver is left alone. Whether a PLL returns to a=0A=
+higher-priority input that recovers is the profile's REVERT_EN; the DPLL=0A=
+API has no attribute for revertive selection and no driver exposes its=0A=
+setting.=0A=
 =0A=
-+ */=0A=
-+static int sit9531x_output_hiz_write(struct sit9531x_dev *sitdev, u8 slot,=
+Qualification. The driver selects on loss of signal and reports ACTIVE=0A=
+from it. The frequency-drift monitors are reported as a qualification=0A=
+failure on an input the PLL is not on; an input the part keeps tracking=0A=
+while its drift flag is set is reported as the part reports it.=0A=
 =0A=
-+				     bool mute, const struct sit9531x_out *out)=0A=
-+{=0A=
-+	u8 mask[SIT9531X_HIZ_PAIRS], state[SIT9531X_HIZ_PAIRS];=0A=
-+	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];=0A=
-+	int i, rc, undo_rc;=0A=
-+=0A=
-+	sit9531x_output_get_hiz_regs(slot, p);=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_HIZ_PAIRS; i++) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, p[i].state, &state[i]);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+		rc =3D sit9531x_read_u8(sitdev, p[i].mask, &mask[i]);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+	}=0A=
-+=0A=
-+	for (i =3D 0; i < SIT9531X_HIZ_PAIRS; i++) {=0A=
-+		bool cur_mask =3D mask[i] & BIT(p[i].bit);=0A=
-+		bool cur_state =3D state[i] & BIT(p[i].bit);=0A=
-+=0A=
-+		/* A mute writes both bits, whatever they hold */=0A=
-+		if (mute)=0A=
-+			rc =3D sit9531x_hiz_pair_put(sitdev, &p[i], true, false,=0A=
-+						   false, true);=0A=
-+		else=0A=
-+			rc =3D sit9531x_hiz_pair_put(sitdev, &p[i],=0A=
-+						   out->hiz_mask & BIT(i),=0A=
-+						   out->hiz_state & BIT(i),=0A=
-+						   cur_mask, cur_state);=0A=
-+		if (rc)=0A=
-+			break;=0A=
-+	}=0A=
-+	if (!rc)=0A=
-+		return 0;=0A=
-+=0A=
-+	/* Put back what the pairs held, both bits of each */=0A=
-+	for (; i >=3D 0; i--) {=0A=
-+		bool old_mask =3D mask[i] & BIT(p[i].bit);=0A=
-+		bool old_state =3D state[i] & BIT(p[i].bit);=0A=
-+=0A=
-+		undo_rc =3D sit9531x_hiz_pair_put(sitdev, &p[i], old_mask,=0A=
-+						old_state, !old_mask,=0A=
-+						!old_state);=0A=
-+		if (undo_rc)=0A=
-+			dev_err(sitdev->dev,=0A=
-+				"slot%u: Hi-Z override left part applied (%d)\n",=0A=
-+				slot, undo_rc);=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Mute or unmute an output, then read its Hi-Z state back. Caller must ho=
-ld=0A=
-+ * sitdev->multiop_lock.=0A=
-+ */=0A=
-+int sit9531x_output_mute_set(struct sit9531x_dev *sitdev, u8 index, bool m=
-ute)=0A=
-+{=0A=
-+	const struct sit9531x_chip_info *info =3D sitdev->info;=0A=
-+	int rc, state_rc;=0A=
-+=0A=
-+	lockdep_assert_held(&sitdev->multiop_lock);=0A=
-+=0A=
-+	if (index >=3D info->num_outputs)=0A=
-+		return -EINVAL;=0A=
-+=0A=
-+	rc =3D sit9531x_outsys_debug_open(sitdev);=0A=
-+	if (rc)=0A=
-+		return rc;=0A=
-+=0A=
-+	rc =3D sit9531x_output_hiz_write(sitdev, info->clkout_map[index], mute,=
+Register access. The part shows one 256-byte page at a time, selected=0A=
+through the register at offset 0xFF of every page and latched on the=0A=
+STOP of that write. The regmap is that flat window; the driver selects=0A=
+the page itself under its own lock, remembers the page it selected,=0A=
+forgets it on any failed transfer and on resume, and re-selects on the=0A=
+next access. No other regmap user, debugfs included, can move the=0A=
+page. The I2C_SLAVE_FORCE path of i2c-dev is the documented debugging=0A=
+override and is not defended against. At unbind, and on a probe failure=0A=
+after the first access, the driver selects page 0 again, the page the=0A=
+part comes out of reset on.=0A=
 =0A=
-+				       &sitdev->out[index]);=0A=
-+	sit9531x_outsys_debug_close(sitdev);=0A=
-+=0A=
-+	state_rc =3D sit9531x_output_state_refresh(sitdev, index);=0A=
-+	if (state_rc) {=0A=
-+		sitdev->out[index].state_stale =3D true;=0A=
-+		if (!rc)=0A=
-+			rc =3D state_rc;=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
- static u16 sit9531x_prio_reg(u8 pll_idx, u8 slot)=0A=
- {=0A=
- 	return SIT9531X_REG(SIT9531X_PAGE_PRIOSYS,=0A=
-@@ -2361,9 +2507,12 @@ static int sit9531x_chan_state_fetch(struct sit9531x=
-_dev *sitdev, u8 pll_idx)=0A=
- static int sit9531x_out_state_fetch(struct sit9531x_dev *sitdev, u8 index)=
+Status. The poll reads the status registers twice a second and=0A=
+reports what it samples; a loss of lock that begins and ends between=0A=
+two samples is not reported. INTRB, where wired, brings the next=0A=
+sample forward. The poll clears the notification latches before it=0A=
+reads the status. The handler and the poll acknowledge each documented=0A=
+latch by writing back only the bits found set.=0A=
 =0A=
- {=0A=
- 	struct sit9531x_out *out =3D &sitdev->out[index];=0A=
-+	u8 mask_val[SIT9531X_HIZ_PAIRS], state_val[SIT9531X_HIZ_PAIRS];=0A=
-+	struct sit9531x_hiz_pair p[SIT9531X_HIZ_PAIRS];=0A=
- 	u8 map_lo, map_hi, slot, bit, claimed;=0A=
--	bool muted, part;=0A=
--	int pll_idx;=0A=
-+	bool muted, part, all_forced;=0A=
-+	u8 forced =3D 0;=0A=
-+	int pll_idx, i;=0A=
- 	u16 mask;=0A=
- 	int rc;=0A=
- =0A=
-@@ -2373,11 +2522,44 @@ static int sit9531x_out_state_fetch(struct sit9531x=
-_dev *sitdev, u8 index)=0A=
- 	if (rc)=0A=
- 		return rc;=0A=
- =0A=
-+	out->hiz_mask =3D 0;=0A=
-+	out->hiz_state =3D 0;=0A=
- 	rc =3D sit9531x_output_forced_hiz(sitdev, index, &muted, &part);=0A=
- 	if (rc)=0A=
- 		return rc;=0A=
- =0A=
--	sitdev->out[index].part_muted =3D part;=0A=
-+	sit9531x_output_get_hiz_regs(slot, p);=0A=
-+	for (i =3D 0; i < SIT9531X_HIZ_PAIRS; i++) {=0A=
-+		rc =3D sit9531x_read_u8(sitdev, p[i].mask, &mask_val[i]);=0A=
-+		if (!rc)=0A=
-+			rc =3D sit9531x_read_u8(sitdev, p[i].state,=0A=
-+					      &state_val[i]);=0A=
-+		if (rc)=0A=
-+			return rc;=0A=
-+		if ((mask_val[i] & BIT(p[i].bit)) &&=0A=
-+		    !(state_val[i] & BIT(p[i].bit)))=0A=
-+			forced |=3D BIT(i);=0A=
-+	}=0A=
-+	all_forced =3D muted && forced =3D=3D GENMASK(SIT9531X_HIZ_PAIRS - 1, 0);=
+Clocks and supplies. Probe gets the reset line, the XO and every supply=0A=
+before it enables any of them, so a probe deferral does not switch off a=0A=
+running part. It then enables vdd, vddin and each VDDO supply the board=0A=
+names and waits the 10 ms start-up time of the datasheet before the=0A=
+first access, with or without a reset line; resume waits the same time=0A=
+and reads the select modes, priority tables and output routing again.=0A=
+Probe drives the reset line deasserted and never pulses it; at unbind=0A=
+the line is given back as an input before the rails go off, as RSTB has=0A=
+an internal pull-up. The XO is taken through=0A=
+devm_clk_get_optional_enabled() for its rate and to hold a reference, so=0A=
+clk_disable_unused() cannot gate an XO the loaded configuration runs=0A=
+from; the enable is not what starts the XO, and the reference goes back=0A=
+to the provider on unbind or a failed probe. A clock or a rail the part=0A=
+must keep without a driver bound is the provider's property=0A=
+(CLK_IS_CRITICAL, regulator-always-on), as for any part that is=0A=
+configured before Linux runs.=0A=
 =0A=
-+=0A=
-+	/*=0A=
-+	 * Record what an unmute puts back on each Hi-Z pair: the bits found=0A=
-+	 * here. A muted output with every pair forced, as a mute leaves it,=0A=
-+	 * records no force; a muted one keeps the forces of pairs its mute is=0A=
-+	 * not read from. The pad forced on a part-muted output is kept.=0A=
-+	 */=0A=
-+	for (i =3D 0; i < SIT9531X_HIZ_PAIRS; i++) {=0A=
-+		if (state_val[i] & BIT(p[i].bit))=0A=
-+			out->hiz_state |=3D BIT(i);=0A=
-+		else if (all_forced ||=0A=
-+			 (muted && sit9531x_hiz_pair_used(out, i)))=0A=
-+			continue;=0A=
-+		if (mask_val[i] & BIT(p[i].bit))=0A=
-+			out->hiz_mask |=3D BIT(i);=0A=
-+	}=0A=
-+=0A=
-+	sitdev->out[index].part_muted =3D false;=0A=
-+	sitdev->out[index].state_stale =3D false;=0A=
- =0A=
- 	/*=0A=
- 	 * Each PLL page holds a 12-bit output-enable mask: OUT_MAP_LO bits 0-7=
+Clock ID. The clock_id is built from the 9-byte die ID at page 0=0A=
+0x41-0x49: the last eight bytes, with the first XORed into the most=0A=
+significant one. A die ID of all zeros or all ones, or one another=0A=
+bound part holds, gives the clock_id from the SiTime OUI, the I2C bus=0A=
+number and the address instead.=0A=
 =0A=
-@@ -2868,6 +3050,8 @@ sit9531x_dev_chan_states_update(struct sit9531x_dev *=
-sitdev)=0A=
- 		sit9531x_prg_retry(sitdev);=0A=
- 		if (bank && !sitdev->bank_pending)=0A=
- 			dev_info(sitdev->dev, "output divider bank updated\n");=0A=
-+	} else if (sitdev->outsys_key_pending) {=0A=
-+		sit9531x_outsys_debug_close(sitdev);=0A=
- 	}=0A=
- =0A=
- 	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {=0A=
-@@ -3249,6 +3433,8 @@ static void sit9531x_dev_stop(struct sit9531x_dev *si=
-tdev)=0A=
- 		if (sitdev->loops_open)=0A=
- 			dev_warn(sitdev->dev,=0A=
- 				 "output loops left unlocked at removal\n");=0A=
-+	} else if (sitdev->outsys_key_pending) {=0A=
-+		sit9531x_outsys_debug_close(sitdev);=0A=
- 	}=0A=
- 	mutex_unlock(&sitdev->multiop_lock);=0A=
- }=0A=
-@@ -3342,7 +3528,7 @@ static void sit9531x_dpll_pin_unregister(struct sit95=
-31x_dpll_pin *pin)=0A=
- 	 * Clear before unregistering: callbacks test it under the DPLL device=0A=
- 	 * lock, which dpll_pin_unregister() also takes.=0A=
- 	 */=0A=
--	pin->dpll_pin =3D NULL;=0A=
-+	WRITE_ONCE(pin->dpll_pin, NULL);=0A=
- =0A=
- 	dpll_pin_unregister(sitdpll->dpll_dev, dpll_pin, pin->ops, pin);=0A=
- 	dpll_pin_put(dpll_pin, &pin->tracker);=0A=
-@@ -3379,20 +3565,34 @@ static void sit9531x_dpll_pins_unregister(struct si=
-t9531x_dpll *sitdpll)=0A=
- 	}=0A=
- }=0A=
- =0A=
--/* Check if the pin class has a state callback, which the DPLL core requir=
-es */=0A=
-+/*=0A=
-+ * An output is registered when routed to this DPLL, whether or not it is=
+The XO pin. Source 5 of a PLL's priority table is the oscillator or, as=0A=
+OCXO_SEL sets it, the output of PLL A or PLL D. The driver reads=0A=
+OCXO_SEL at probe and registers source 5 as the XO pin where it is the=0A=
+oscillator, as a pin named after the feeding PLL and with no frequency=0A=
+where it is a PLL, and not at all for a reserved code. The pin reads=0A=
+like any input: SELECTABLE while the PLL's table lists source 5,=0A=
+DISCONNECTED otherwise, and CONNECTED on a PLL in manual select that=0A=
+uses it, with its operational state; its priority is the one the table=0A=
+sorts source 5 by. It has no state setter.=0A=
 =0A=
-+ * driving.=0A=
-+ */=0A=
- static bool sit9531x_dpll_pin_is_registrable(struct sit9531x_dpll *sitdpll=
-,=0A=
- 					     enum dpll_pin_direction dir,=0A=
- 					     u8 index)=0A=
- {=0A=
- 	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
- =0A=
--	if (dir !=3D DPLL_PIN_DIRECTION_INPUT)=0A=
-+	if (dir =3D=3D DPLL_PIN_DIRECTION_INPUT) {=0A=
-+		if (index =3D=3D SIT9531X_MAX_INPUTS)=0A=
-+			return sitdev->ocxo_feed[sitdpll->id] !=3D=0A=
-+			       SIT9531X_OCXO_NONE;=0A=
-+		if (index =3D=3D SIT9531X_INTSYNC_PIN_ID)=0A=
-+			return false;=0A=
-+=0A=
-+		return sit9531x_input_pin_is_registrable(sitdev, index);=0A=
-+	}=0A=
-+=0A=
-+	if (index =3D=3D SIT9531X_INTSYNC_OUT_PIN_ID)=0A=
- 		return false;=0A=
- =0A=
--	if (index =3D=3D SIT9531X_MAX_INPUTS)=0A=
--		return sitdev->ocxo_feed[sitdpll->id] !=3D SIT9531X_OCXO_NONE;=0A=
-+	if (index >=3D sitdev->info->num_outputs)=0A=
-+		return false;=0A=
- =0A=
--	return sit9531x_input_pin_is_registrable(sitdev, index);=0A=
-+	return sitdev->out[index].pll_idx =3D=3D sitdpll->id &&=0A=
-+	       sitdev->out[index].routed;=0A=
- }=0A=
- =0A=
- static int sit9531x_dpll_pins_register(struct sit9531x_dpll *sitdpll)=0A=
-@@ -4109,6 +4309,8 @@ static int sit9531x_resume(struct device *dev)=0A=
- 	sit9531x_ref_pll_mask_rebuild(sitdev);=0A=
- 	for (i =3D 0; i < sitdev->info->num_outputs; i++) {=0A=
- 		struct sit9531x_out *out =3D &sitdev->out[i];=0A=
-+		u8 hiz_mask =3D out->hiz_mask, hiz_state =3D out->hiz_state;=0A=
-+		bool enabled =3D out->enabled, part =3D out->part_muted;=0A=
- 		bool routed =3D out->routed;=0A=
- 		u8 pll_idx =3D out->pll_idx;=0A=
- =0A=
-@@ -4119,13 +4321,27 @@ static int sit9531x_resume(struct device *dev)=0A=
- 		 */=0A=
- 		out->freq_stale =3D true;=0A=
- 		rc =3D sit9531x_out_state_fetch(sitdev, i);=0A=
--		if (rc)=0A=
-+		/*=0A=
-+		 * Muted and part-muted outputs keep the record taken before.=0A=
-+		 * A mute a power loss undid is not written again: the outputs=0A=
-+		 * run as the loaded configuration sets them.=0A=
-+		 */=0A=
-+		if (rc || part ||=0A=
-+		    (routed && !enabled && out->routed && !out->enabled)) {=0A=
-+			out->hiz_mask =3D hiz_mask;=0A=
-+			out->hiz_state =3D hiz_state;=0A=
-+			/* Read the mute again against the restored record */=0A=
-+			out->state_stale =3D true;=0A=
-+		}=0A=
-+		if (rc) {=0A=
- 			dev_warn(sitdev->dev,=0A=
- 				 "out%u: state not read on resume: %d\n",=0A=
- 				 i, rc);=0A=
-+			out->state_stale =3D true;=0A=
-+		}=0A=
- 		if (out->routed !=3D routed || out->pll_idx !=3D pll_idx)=0A=
- 			dev_warn(sitdev->dev,=0A=
--				 "out%u: routing changed over suspend\n",=0A=
-+				 "out%u: routing changed over suspend; its pin stays on the DPLL it wa=
-s registered on\n",=0A=
- 				 i);=0A=
- 	}=0A=
- 	mutex_unlock(&sitdev->multiop_lock);=0A=
-diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h=0A=
-index 99e2dafd2c4a..b86e1f729fff 100644=0A=
---- a/drivers/dpll/sit9531x/core.h=0A=
-+++ b/drivers/dpll/sit9531x/core.h=0A=
-@@ -137,8 +137,20 @@ struct sit9531x_ref {=0A=
-  * @cmos: CMOS pad enables of ODRn_MISC0 (SIT9531X_OUT_CMOS_ENP/ENN); non-=
-zero=0A=
-  *   means single-ended: the CMOS pad Hi-Z pairs apply, not the differenti=
-al=0A=
-  *   one, and a pad not enabled is not driven=0A=
-- * @part_muted: single-ended with one pad forced and the other not; report=
-ed=0A=
-- *   as driven=0A=
-+ * @state_stale: cached mute state must be read back before it is reported=
+VCO rate. The VCO rate is derived as Fref * DIVN, the XO rate (with the=0A=
+doubler) times the PLL page's static divider, which is how the register=0A=
+map defines the inner loop; the binding describes the XO and no other=0A=
+reference. The estimate is bounded: a product outside the PLL's VCO=0A=
+band is reported once, reads as 0 Hz and refuses every frequency and=0A=
+delay request, and inside the band a rate is programmed only when the=0A=
+estimated Fvco is a whole multiple of it. The read paths report the=0A=
+value computed from the product.=0A=
 =0A=
-+ * @ntf_pending: pin change not yet notified; the poll notifies once the s=
-tate=0A=
-+ *   is read=0A=
-+ * @part_muted: CMOS on both pads, one pad forced and the other not, where=
+Output pads. The driver reads the pad-enable bits only to tell a CMOS=0A=
+output from a differential one, and mutes an output by forcing its pads=0A=
+off. It reports an output muted when every pad it uses is forced off:=0A=
+both pads of a differential or two-pad CMOS output, the one pad of a=0A=
+single-pad CMOS output. A profile that forces one pad of a two-pad=0A=
+output is reported as driven. Probe records the force the loaded=0A=
+configuration sets on each pad, and an unmute writes that record back.=0A=
+After a rebind, an output found with every pad forced, as a mute=0A=
+leaves it, is taken as muted by the driver, so an unmute drives every=0A=
+pad. The force registers act when written, under the output system's=0A=
+debug key and without a programming sequence.=0A=
 =0A=
-+ *   @hiz_mask and @hiz_state do not keep the forced pad forced; reported =
-as=0A=
-+ *   driven, and a state request on it is never skipped. The driver's mute=
+Phase offset. The measurement compares the selected input against a=0A=
+physical output the PLL drives, as the documented procedure does, so a=0A=
+PLL with no routed, enabled output reports no phase offset (the=0A=
+attribute is omitted). The offset is negative when the input edge comes=0A=
+first. A sample that cannot be taken, including one taken while the=0A=
+input disappears, leaves the attribute out rather than failing the=0A=
+dump.=0A=
 =0A=
-+ *   forces both pads.=0A=
-+ * @hiz_mask: bit per Hi-Z pair, the MASK bit an unmute writes back; read =
-at=0A=
-+ *   probe and on resume, where sit9531x_resume() keeps the old record of =
-an=0A=
-+ *   output it could not read, one part-muted before it, and one muted=0A=
-+ *   before it and not driven after it. On an output muted at that read, t=
-he=0A=
-+ *   pair the mute is read from, or every pair if a mute left all forced, =
-is=0A=
-+ *   taken as the mute and its bit cleared, so that an unmute drives it=0A=
-+ * @hiz_state: bit per Hi-Z pair, the STATE bit an unmute writes back=0A=
-  * @routed: mapped to @pll_idx by the loaded configuration; an output=0A=
-  *   unrouted at probe has no pin=0A=
-  * @pll_idx: PLL driving this output (0-3)=0A=
-@@ -150,7 +162,11 @@ struct sit9531x_out {=0A=
- 	u64		divo_old;=0A=
- 	bool		enabled;=0A=
- 	u8		cmos;=0A=
-+	bool		state_stale;=0A=
-+	bool		ntf_pending;=0A=
- 	bool		part_muted;=0A=
-+	u8		hiz_mask;=0A=
-+	u8		hiz_state;=0A=
- 	bool		routed;=0A=
- 	u8		pll_idx;=0A=
- };=0A=
-@@ -282,6 +298,7 @@ struct sit9531x_chan {=0A=
-  *   band; written under @multiop_lock=0A=
-  * @loops_open: output loops not yet re-locked=0A=
-  * @bank_pending: output divider bank update still to be issued=0A=
-+ * @outsys_key_pending: output-system debug key not closed=0A=
-  */=0A=
- struct sit9531x_dev {=0A=
- 	struct device			*dev;=0A=
-@@ -317,6 +334,7 @@ struct sit9531x_dev {=0A=
- =0A=
- 	bool			loops_open;=0A=
- 	bool			bank_pending;=0A=
-+	bool			outsys_key_pending;=0A=
- };=0A=
- =0A=
- int sit9531x_read_u8(struct sit9531x_dev *sitdev, unsigned int reg,=0A=
-@@ -344,6 +362,10 @@ int sit9531x_input_prio_remove(struct sit9531x_dev *si=
-tdev, u8 pll_idx,=0A=
- int sit9531x_input_prio_add(struct sit9531x_dev *sitdev, u8 pll_idx,=0A=
- 			    u8 input_idx);=0A=
- =0A=
-+int sit9531x_output_mute_set(struct sit9531x_dev *sitdev, u8 index, bool m=
-ute);=0A=
-+int sit9531x_output_state_refresh(struct sit9531x_dev *sitdev,=0A=
-+				  u8 out_idx);=0A=
-+=0A=
- int sit9531x_output_freq_set(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
- 			     u8 pll_idx, u64 frequency);=0A=
- int sit9531x_output_freq_get(struct sit9531x_dev *sitdev, u8 out_idx,=0A=
-diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c=0A=
-index fd7fce94d5e5..f2e0f7f54c6a 100644=0A=
---- a/drivers/dpll/sit9531x/dpll.c=0A=
-+++ b/drivers/dpll/sit9531x/dpll.c=0A=
-@@ -201,9 +201,10 @@ const struct dpll_device_ops sit9531x_dpll_device_ops =
-=3D {=0A=
-  * selection naming the lost one. On manual input select, the selected inp=
-ut is=0A=
-  * CONNECTED: the one the PLL tracks or last tracked, set to the one the s=
-elect=0A=
-  * register names at probe and resume; on the select pins or the indirect=
+Inter-PLL sync line. Only PLL B generates the line, so the source pin is=0A=
+registered on PLL B only and the destination pin on PLL A, C and D, as=0A=
+zl3073x registers an output pin only on the DPLL that drives it. Connect=0A=
+and disconnect write the documented enable and disable sequences: the=0A=
+global enable on page 0 and the divider on PLL B's EXT page, which the=0A=
+eFuse does not hold. Neither restarts a PLL. The line listed in PLL B's=0A=
+table is a profile error: it is logged at probe, not used, and dropped=0A=
+by the next table write.=0A=
 =0A=
-- * choice, none until the PLL first tracks one. A state request is refused=
-. The=0A=
-- * XO pin reads the PLL's OCXO source as an input pin does, with its prior=
-ity=0A=
-- * read-only on a PLL on automatic input select at probe.=0A=
-+ * choice, none until the PLL first tracks one. A state request is refused=
-. An=0A=
-+ * output is CONNECTED while driven and DISCONNECTED while muted; SELECTAB=
-LE is=0A=
-+ * refused. The XO pin reads the PLL's OCXO source as an input pin does, w=
-ith=0A=
-+ * its priority read-only on a PLL on automatic input select at probe.=0A=
-  */=0A=
- =0A=
- /* Caller must hold sitdev->multiop_lock. */=0A=
-@@ -707,6 +708,9 @@ sit9531x_dpll_output_pin_frequency_get(const struct dpl=
-l_pin *pin,=0A=
- 		sit9531x_output_freq_get(sitdev, dpin->id, frequency);=0A=
- 	*frequency =3D sitdev->out[dpin->id].freq_stale ? 0 :=0A=
- 		     sitdev->out[dpin->id].freq;=0A=
-+	/* The poll notifies the rate once it reads */=0A=
-+	if (sitdev->out[dpin->id].freq_stale)=0A=
-+		sitdev->out[dpin->id].ntf_pending =3D true;=0A=
- 	mutex_unlock(&sitdev->multiop_lock);=0A=
- =0A=
- 	return 0;=0A=
-@@ -725,7 +729,7 @@ sit9531x_dpll_output_pin_frequency_set(const struct dpl=
-l_pin *pin,=0A=
- 	bool moved =3D false;=0A=
- 	u8 actual_pll;=0A=
- 	u64 was, hz;=0A=
--	int rc;=0A=
-+	int rc, get_rc;=0A=
- =0A=
- 	mutex_lock(&sitdev->multiop_lock);=0A=
- 	actual_pll =3D sitdev->out[dpin->id].pll_idx;=0A=
-@@ -744,7 +748,13 @@ sit9531x_dpll_output_pin_frequency_set(const struct dp=
-ll_pin *pin,=0A=
- 	rc =3D sit9531x_output_freq_set(sitdev, dpin->id, actual_pll,=0A=
- 				      frequency);=0A=
- 	if (rc) {=0A=
--		if (!sit9531x_output_freq_get(sitdev, dpin->id, &hz))=0A=
-+		get_rc =3D sit9531x_output_freq_get(sitdev, dpin->id, &hz);=0A=
-+		/* No rate: the pin now reports 0 Hz, as frequency_get does */=0A=
-+		if (get_rc =3D=3D -ENODATA)=0A=
-+			hz =3D 0;=0A=
-+		if (get_rc && get_rc !=3D -ENODATA)=0A=
-+			moved =3D true;=0A=
-+		else=0A=
- 			moved |=3D hz !=3D was;=0A=
- 	}=0A=
- 	mutex_unlock(&sitdev->multiop_lock);=0A=
-@@ -760,8 +770,121 @@ sit9531x_dpll_output_pin_frequency_set(const struct d=
-pll_pin *pin,=0A=
- 			NL_SET_ERR_MSG(extack, "Output frequency set failed");=0A=
- 		/* The core notifies only a request that succeeded */=0A=
- 		dpll_pin =3D READ_ONCE(dpin->dpll_pin);=0A=
--		if (moved && dpll_pin)=0A=
--			__dpll_pin_change_ntf(dpll_pin);=0A=
-+		if (moved && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {=0A=
-+			mutex_lock(&sitdev->multiop_lock);=0A=
-+			sitdev->out[dpin->id].ntf_pending =3D true;=0A=
-+			mutex_unlock(&sitdev->multiop_lock);=0A=
-+		}=0A=
-+	}=0A=
-+=0A=
-+	return rc;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * DISCONNECTED while the output is forced to Hi-Z, by a mute request or b=
-y the=0A=
-+ * loaded profile, or routed to no PLL.=0A=
-+ */=0A=
-+static int=0A=
-+sit9531x_dpll_output_pin_state_on_dpll_get(const struct dpll_pin *pin,=0A=
-+					   void *pin_priv,=0A=
-+					   const struct dpll_device *dpll,=0A=
-+					   void *dpll_priv,=0A=
-+					   enum dpll_pin_state *state,=0A=
-+					   struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
-+	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	const struct sit9531x_out *out;=0A=
-+=0A=
-+	/*=0A=
-+	 * An error fails the whole pin dump: a failed read reports the cached=0A=
-+	 * state, and the next get reads again.=0A=
-+	 */=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+	out =3D sit9531x_out_state_get(sitdev, dpin->id);=0A=
-+	if (out->state_stale)=0A=
-+		sit9531x_output_state_refresh(sitdev, dpin->id);=0A=
-+	*state =3D out->enabled ? DPLL_PIN_STATE_CONNECTED=0A=
-+			      : DPLL_PIN_STATE_DISCONNECTED;=0A=
-+	/* The poll notifies the state once it reads */=0A=
-+	if (out->state_stale)=0A=
-+		sitdev->out[dpin->id].ntf_pending =3D true;=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	return 0;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Force Hi-Z through the slot's Hi-Z force/state register pairs: differen=
-tial,=0A=
-+ * CMOS OutP and CMOS OutN.=0A=
-+ */=0A=
-+static int=0A=
-+sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,=0A=
-+					   void *pin_priv,=0A=
-+					   const struct dpll_device *dpll,=0A=
-+					   void *dpll_priv,=0A=
-+					   enum dpll_pin_state state,=0A=
-+					   struct netlink_ext_ack *extack)=0A=
-+{=0A=
-+	bool enable =3D state =3D=3D DPLL_PIN_STATE_CONNECTED;=0A=
-+	struct sit9531x_dpll_pin *dpin =3D pin_priv;=0A=
-+	struct sit9531x_dpll *sitdpll =3D dpll_priv;=0A=
-+	struct sit9531x_dev *sitdev =3D sitdpll->dev;=0A=
-+	bool was_enabled, changed;=0A=
-+	int rc;=0A=
-+=0A=
-+	/* An output is routed explicitly, not a selection candidate */=0A=
-+	if (!enable && state !=3D DPLL_PIN_STATE_DISCONNECTED) {=0A=
-+		NL_SET_ERR_MSG(extack,=0A=
-+			       "An output is driven or not; use connected or disconnected");=0A=
-+		return -EINVAL;=0A=
-+	}=0A=
-+=0A=
-+	mutex_lock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	/* Routing that changed over suspend can leave the output unrouted */=0A=
-+	if (enable && !sitdev->out[dpin->id].routed) {=0A=
-+		mutex_unlock(&sitdev->multiop_lock);=0A=
-+		NL_SET_ERR_MSG(extack, "Output not routed to any PLL");=0A=
-+		return -ENODEV;=0A=
-+	}=0A=
-+=0A=
-+	/*=0A=
-+	 * Skip a request for the current state. One CMOS pad forced and the=0A=
-+	 * other not is neither state, unless the configuration forces that pad.=
+Notifications. The driver sends again a change notification it could=0A=
+not build for a change it made itself (a failed request that moved=0A=
+hardware, a read-through that moved a value, the sync-line source). It=0A=
+does not retry the notifications the core sends after a successful=0A=
+request: dpll_pin_prio_set() and dpll_pin_state_set() discard that=0A=
+result for every driver, and a retry in the driver would notify the=0A=
+change twice.=0A=
 =0A=
-+	 */=0A=
-+	if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&=0A=
-+	    sitdev->out[dpin->id].enabled =3D=3D enable &&=0A=
-+	    !sitdev->out[dpin->id].part_muted) {=0A=
-+		mutex_unlock(&sitdev->multiop_lock);=0A=
-+		return 0;=0A=
-+	}=0A=
-+=0A=
-+	was_enabled =3D sitdev->out[dpin->id].enabled;=0A=
-+=0A=
-+	rc =3D sit9531x_output_mute_set(sitdev, dpin->id, !enable);=0A=
-+=0A=
-+	changed =3D sitdev->out[dpin->id].enabled !=3D was_enabled ||=0A=
-+		  sitdev->out[dpin->id].state_stale;=0A=
-+=0A=
-+	mutex_unlock(&sitdev->multiop_lock);=0A=
-+=0A=
-+	if (rc) {=0A=
-+		struct dpll_pin *dpll_pin;=0A=
-+=0A=
-+		NL_SET_ERR_MSG(extack, "Failed to set output pin state");=0A=
-+		/*=0A=
-+		 * The core notifies only a request that succeeded. Teardown=0A=
-+		 * clears dpll_pin without the core's lock, which is held here;=0A=
-+		 * read it once, as a set handle stays valid until this returns.=0A=
-+		 */=0A=
-+		dpll_pin =3D READ_ONCE(dpin->dpll_pin);=0A=
-+		if (changed && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {=0A=
-+			mutex_lock(&sitdev->multiop_lock);=0A=
-+			sitdev->out[dpin->id].ntf_pending =3D true;=0A=
-+			mutex_unlock(&sitdev->multiop_lock);=0A=
-+		}=0A=
- 	}=0A=
- =0A=
- 	return rc;=0A=
-@@ -771,6 +894,8 @@ static const struct dpll_pin_ops sit9531x_dpll_output_p=
-in_ops =3D {=0A=
- 	.direction_get		=3D sit9531x_dpll_output_pin_direction_get,=0A=
- 	.frequency_get		=3D sit9531x_dpll_output_pin_frequency_get,=0A=
- 	.frequency_set		=3D sit9531x_dpll_output_pin_frequency_set,=0A=
-+	.state_on_dpll_get	=3D sit9531x_dpll_output_pin_state_on_dpll_get,=0A=
-+	.state_on_dpll_set	=3D sit9531x_dpll_output_pin_state_on_dpll_set,=0A=
- };=0A=
- =0A=
- const struct dpll_pin_ops *=0A=
-@@ -884,8 +1009,41 @@ void sit9531x_dpll_pin_baseline(struct sit9531x_dpll_=
-pin *pin)=0A=
- }=0A=
- =0A=
- /*=0A=
-- * Notify a changed lock status, pin state or priority; called from=0A=
-- * sit9531x_dev_periodic_work().=0A=
-+ * Re-read an output with a pending change notification; return true once =
-the=0A=
-+ * read succeeds. Caller must hold sitdev->multiop_lock.=0A=
-+ */=0A=
-+static bool=0A=
-+sit9531x_dpll_output_ntf_pending(struct sit9531x_dev *sitdev,=0A=
-+				 const struct sit9531x_dpll_pin *pin)=0A=
-+{=0A=
-+	struct sit9531x_out *out;=0A=
-+=0A=
-+	if (sit9531x_dpll_is_input_pin(pin) ||=0A=
-+	    pin->id >=3D sitdev->info->num_outputs)=0A=
-+		return false;=0A=
-+=0A=
-+	out =3D &sitdev->out[pin->id];=0A=
-+	if (!out->ntf_pending)=0A=
-+		return false;=0A=
-+	if (out->state_stale && sit9531x_output_state_refresh(sitdev, pin->id))=
+Recovery after a failed write. A sequence that fails part-way leaves=0A=
+the part in a state the driver records as pending: a priority table=0A=
+not latched, a forced holdover to release, a delay to re-time, an NVM=0A=
+bank update, an output realignment, open output loops, a receiver to=0A=
+power down, a debug window to close, a sync-line page half written.=0A=
+The poll retries each until the write succeeds; unbind retries once=0A=
+more and warns about what is left. Resume keeps every pending write=0A=
+for the poll, since the driver cannot tell whether the part kept its=0A=
+power, except a priority table write-back or holdover release whose=0A=
+forced holdover was cleared over the suspend.=0A=
 =0A=
-+		return false;=0A=
-+	/* The notification carries the rate: read it first */=0A=
-+	if (out->freq_stale) {=0A=
-+		u64 hz;=0A=
-+=0A=
-+		if (sit9531x_output_freq_get(sitdev, pin->id, &hz) &&=0A=
-+		    out->freq_stale)=0A=
-+			return false;=0A=
-+	}=0A=
-+=0A=
-+	out->ntf_pending =3D false;=0A=
-+=0A=
-+	return true;=0A=
-+}=0A=
-+=0A=
-+/*=0A=
-+ * Notify a changed lock status, pin state, operational state or priority =
-and=0A=
-+ * retry a notification that failed; called from sit9531x_dev_periodic_wor=
-k().=0A=
-  */=0A=
- void sit9531x_dpll_changes_check(struct sit9531x_dpll *sitdpll)=0A=
- {=0A=
-@@ -942,8 +1100,11 @@ void sit9531x_dpll_changes_check(struct sit9531x_dpll=
- *sitdpll)=0A=
- 			continue;=0A=
- 		}=0A=
- =0A=
--		if (!sit9531x_dpll_is_selection_pin(pin))=0A=
-+		if (!sit9531x_dpll_is_selection_pin(pin)) {=0A=
-+			pin->ntf_pending |=3D=0A=
-+				sit9531x_dpll_output_ntf_pending(sitdev, pin);=0A=
- 			continue;=0A=
-+		}=0A=
- =0A=
- 		sit9531x_dpll_pin_snapshot(sitdpll, pin, &state, &operstate,=0A=
- 					   &prio);=0A=
+Changes in v19:=0A=
+=0A=
+  - Rebased onto net-next db491aea7cb9, which now carries dpllsim;=0A=
+    drivers/dpll/Kconfig and drivers/dpll/Makefile take the new lines=0A=
+    next to its entries.=0A=
+=0A=
+  - Patch 1: dpll.rst, struct dpll_pin_ops and the netlink spec say that=0A=
+    a driver may leave the phase attributes out; zl3073x and ice still=0A=
+    report 0 for an input they do not measure.=0A=
+=0A=
+  - Patch 3: drop the vddo1[01] alternative, which neither part has; the=0A=
+    message gives the reason for 32-bit supported-frequencies-hz cells=0A=
+    and for optional supplies.=0A=
+=0A=
+  - Patch 4: probe refuses a part whose variant ID does not match the=0A=
+    part it was bound as, by compatible or by name, and takes that=0A=
+    part's output rails; an I2C ID table for parts named by a board=0A=
+    file; teardown gives the reset line back before the rails go off, as=0A=
+    RSTB has an internal pull-up.=0A=
+=0A=
+  - Patch 6: the XO pin, always CONNECTED in v18, is registered only=0A=
+    where OCXO_SEL keeps it; where OCXO_SEL feeds source 5 from PLLA or=0A=
+    PLLD, the pin is named after that PLL and has no frequency; a PLL in=0A=
+    free-run reports UNLOCKED whatever its inner loop reads; the=0A=
+    priority registers are read once each; the poll re-enables an INTRB=0A=
+    line that failed acknowledgements disabled, and an interrupt clears=0A=
+    the latches until a pass finds none; resume reports the EEPROM=0A=
+    profile and a changed OCXO_SEL; one ops table for all PLLs.=0A=
+=0A=
+  - Patch 7: the XO pin reads like any input, SELECTABLE while the PLL's=0A=
+    table lists source 5, with operstate; a receiver the driver turned=0A=
+    off comes back on when a PLL claims its input, in the registers it=0A=
+    was turned off in, and a profile force-on is restored; an N-lane pin=0A=
+    whose pair resume found differential refuses requests; a latch=0A=
+    disarms the pending re-select, and the stall re-select repeats every=0A=
+    640 s; a PLL on manual select reports no UNLOCKED from its unused=0A=
+    table; probe builds the receiver claims from the tables it read.=0A=
+=0A=
+  - Patch 8: a failed HO_CTRL read marks the channel stale; a priority=0A=
+    set is undone when its source left the table; a priority or state=0A=
+    set whose table the part took reports success, and the poll retries=0A=
+    a failed holdover release; a PLL on manual select at probe, and the=0A=
+    N-lane pin of a differential pair, refuse a priority request with a=0A=
+    message.=0A=
+=0A=
+  - Patch 9: a divider a failed request left in the registers, part or=0A=
+    whole, is written back before any bank update, so a failed rate=0A=
+    change leaves the output as it was; the output rate is served from a=0A=
+    cache, and a rate that cannot be read reports 0 Hz; a rate no whole=0A=
+    divider in range gives is refused with a message; the PLL is read=0A=
+    under the lock; the flush pulse waits for the small updates; the=0A=
+    100 ms settling comes only after a loop-lock command that went=0A=
+    through; a listed rate above 250 MHz is not advertised on an LVCMOS=0A=
+    output.=0A=
+=0A=
+  - Patch 10: an output routed to no PLL reads DISCONNECTED and refuses=0A=
+    a connect; a Hi-Z pair the mute is not read from stays as found, and=0A=
+    a rebind takes an output with every pair forced as a mute, so an=0A=
+    unmute drives every pad; one helper for mute and unmute.=0A=
+=0A=
+  - Patch 11: with a known running rate, the phase adjust range is the=0A=
+    longest listed or running period, within s32; a request longer than=0A=
+    the running period is refused with -EINVAL and a message; a divider=0A=
+    written back keeps the delay held for it; re-time and flush retries=0A=
+    wait while the programming state fails; the core reports a failed=0A=
+    set with the DPLL id.=0A=
+=0A=
+  - Patch 12: the drive scan stops at the first enabled output.=0A=
+=0A=
+  - Patch 13: the INTSYNC source pin is registered on PLLB only and the=0A=
+    destination pin on the other PLLs; INTSYNC in PLLB's table is a=0A=
+    profile error, logged at probe, not used and dropped by the next=0A=
+    table write; the INTSYNC getters read no registers; resume reads the=0A=
+    output rates again and notifies a changed one; an output resume=0A=
+    could not read is notified once the poll reads it; a failed page-0=0A=
+    update keeps the disable's error.=0A=
+=0A=
+  - The reasons behind points raised again on v18 are in the code=0A=
+    comments and the commit messages.=0A=
+=0A=
+Left for patches on top of this series once it is merged:=0A=
+=0A=
+  - reporting a loss of lock shorter than one poll period from the=0A=
+    notification latches=0A=
+  - deriving the VCO rate of a PLL fed from another PLL=0A=
+=0A=
+Ali Rouhi (2):=0A=
+  dt-bindings: vendor-prefixes: add SiTime Corporation=0A=
+  dt-bindings: dpll: add SiTime SiT95316 clock generator=0A=
+=0A=
+Oleg Zadorozhnyi (11):=0A=
+  dpll: omit pin phase attributes the driver has no value for=0A=
+  dpll: add basic SiTime SiT9531x support=0A=
+  dpll: sit9531x: read DPLL types and pin properties from system=0A=
+    firmware=0A=
+  dpll: sit9531x: register DPLL devices and pins=0A=
+  dpll: sit9531x: implement input pin state on a DPLL=0A=
+  dpll: sit9531x: add support to get and set priority on input pins=0A=
+  dpll: sit9531x: add support to get and set frequency on pins=0A=
+  dpll: sit9531x: implement output pin state on a DPLL=0A=
+  dpll: sit9531x: add support to adjust output phase=0A=
+  dpll: sit9531x: add support to get phase offset on the connected input=0A=
+  dpll: sit9531x: model the inter-PLL sync line as a pair of pins=0A=
+=0A=
+ .../bindings/dpll/sitime,sit95316.yaml        |  229 +=0A=
+ .../devicetree/bindings/vendor-prefixes.yaml  |    2 +=0A=
+ Documentation/driver-api/dpll.rst             |   12 +-=0A=
+ Documentation/netlink/specs/dpll.yaml         |    7 +=0A=
+ MAINTAINERS                                   |    7 +=0A=
+ drivers/dpll/Kconfig                          |    2 +=0A=
+ drivers/dpll/Makefile                         |    1 +=0A=
+ drivers/dpll/dpll_netlink.c                   |   14 +-=0A=
+ drivers/dpll/sit9531x/Kconfig                 |   17 +=0A=
+ drivers/dpll/sit9531x/Makefile                |    4 +=0A=
+ drivers/dpll/sit9531x/core.c                  | 6112 +++++++++++++++++=0A=
+ drivers/dpll/sit9531x/core.h                  |  540 ++=0A=
+ drivers/dpll/sit9531x/dpll.c                  | 1745 +++++=0A=
+ drivers/dpll/sit9531x/dpll.h                  |   63 +=0A=
+ drivers/dpll/sit9531x/prop.c                  |  445 ++=0A=
+ drivers/dpll/sit9531x/prop.h                  |   37 +=0A=
+ drivers/dpll/sit9531x/regs.h                  |  370 +=0A=
+ include/linux/dpll.h                          |    2 +=0A=
+ 18 files changed, 9603 insertions(+), 6 deletions(-)=0A=
+ create mode 100644 Documentation/devicetree/bindings/dpll/sitime,sit95316.=
+yaml=0A=
+ create mode 100644 drivers/dpll/sit9531x/Kconfig=0A=
+ create mode 100644 drivers/dpll/sit9531x/Makefile=0A=
+ create mode 100644 drivers/dpll/sit9531x/core.c=0A=
+ create mode 100644 drivers/dpll/sit9531x/core.h=0A=
+ create mode 100644 drivers/dpll/sit9531x/dpll.c=0A=
+ create mode 100644 drivers/dpll/sit9531x/dpll.h=0A=
+ create mode 100644 drivers/dpll/sit9531x/prop.c=0A=
+ create mode 100644 drivers/dpll/sit9531x/prop.h=0A=
+ create mode 100644 drivers/dpll/sit9531x/regs.h=0A=
+=0A=
+=0A=
+base-commit: db491aea7cb921dce7a66e8442d50840eca041c9=0A=
 -- =0A=
 2.39.2 (Apple Git-143)=0A=
 =0A=
