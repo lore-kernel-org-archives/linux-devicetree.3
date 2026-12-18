@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613877;
-	b=rlV51Hh3OE4XtNYI1orijH4dsacLJUZ5XVVfkw7aW2q5SDmNJ+KzlnLNwtUgWMlGlBcV
-	 x5iVmBjGTz5gG96AIi/Tk98AU/hpv3zZQ9O5mlJjX/miOedOE2TRsx7Uu9/928oQ8QC/p
-	 QHKPYK5uWnFRxoF7il5P6B6i7ELHCzrmLqf6JWkPIJnoSpCchcaMENSyj3vYKxdHNiblF
-	 hIe+GrTC6hY0UGbprmnkCWlLQ+4NF/CTRrPC76B99DM3JMfS8MyqYX0xkczWMny821yxN
-	 Zc1vYwLgXBsk6RdknacxfnfE/apDvAgDnPeyD6Xn8hsZrnxKlgqbt1gps9KdkyzfGwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613877;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=OfKZ0ReKHj8jEIyUmZ3+LYLbRgJ++U7nm/QOdo3YC78=;
-	b=xh7GCqZ3SG1hhwxvejElRy3DLJd7vZKdfY9MjpPH+I92TXFUzMb3A8jchgOQOn3mgr/p
-	 pxXFDx/MjgBBnDrMxe4Gkk8UTRH02Cc6me9pVq0IuXSjB2YJ588uXLR/tSSSaOZuzzhRn
-	 T6TiEvs0sSJM+9vlJH1koQad59N2LIhGzqNtT+lFSEwYqvVmtxSXpVed7tO7hF/bbiS7Q
-	 U+l93oDAd6874ei0sjS3rNntQnjMQFTe4xcELfRaPV8xPYK7GrTKAWBK7K0LvSwcOGG4C
-	 MqzzdRtFgLJ+KLcVs1vY19ifSkRDdGehKQgE2J9/0rJ9X6nRTJ+uBQOSjx3tT5HgohQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=U1D6wxuG;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797613897;
+	b=iXL0b4gRkYkBiuC5hUeaodiSObqFqsXDENbLr1J9tvErkqEVZhfyTQX6Vt9mSsOYT71f
+	 o0ktJbhby96P+hmK76/GXhkaLa8eu2YKOjtQqOSS7oHJ6Oy1kuvClHFwXy1EhIfaPCeTl
+	 nzPEA/ludwpV5t+3Bb7tp61JqOtcL9n5TmYILTV58yKhtVHD47uDDct2rAB9KJWaFRKlR
+	 OQ208pULagIhfjv1G7JdSHjFhydwDWugN8UwkyTRyjXhBnsnVZSyTcVa/BPggD9Qip8N5
+	 aH6E5Irq9iR0EA9MsbaplvlfWfFfQ0dGoJOpvcg6zU7kSKKRlfd3A4JhLuZJXhJyWow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613897;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	b=IgPQUKUqspi+L9SRji8iklRzLb7jm1E5ykBFtvkkCV9m8Z916U1AW8VY1bmIAPG8fC7s
+	 OdG+QwuI3+XVF6takuGBe1RtCPTzr8HY3UI4qZlfOW++nGoO+FXXmELF6Zftp8OEnY9l5
+	 e4WszrZSs1rpEnPzG0rDn2uYtu/EfcT25Z7oIjbV7dhLH3L4MVA8eOEM09FpwfKdoLdLd
+	 qgvtS2uoTAlvgRQ0hnrck9fVObFRSbwdxLTj1WNwx6oqLPYyICasgPeIlCgt9imjDuMj3
+	 87QzsJeRD/xF18pGSFYU4y2SMqDCzC0mYhS8dIL5fFNMPIMT4Ti59owQCRvRxyjfxQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZqgHEP5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DF5606A32E;
+	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZqgHEP5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797613897;
+	b=3QocGvJ8KI5yRkTEG+HcLpXhMwUXznFQC2iCN1sgXlc9JSlkEeeofIxKu9q8NVCGfu/y
+	 xyH4aVu+GZPr8LNd1epK25WkuJk/sVhJHgktziIYd1fl53wWZOK00MsUFPTvlv2YG2nJ3
+	 RCMhjb/MpU+8+MEWps5upq9iuAPtY2DKnx3iowjoYi6YjsSqL7RQ12VlY1nCXqkdbSKd6
+	 6taLFI+5mWh3+qvVcS3zKYGwWbjmOrWAztcV8cxusx15lbXuVf2bqEvzirkfYqtzOfDZl
+	 dVGN+/1nOBSd5gwMpMOqvTIxFQSABTbZMUAQc2E6VwnIETulvNI4wICkefk9FMUVuZQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797613897;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	b=YpZxdXZCeZ7VfVnwAxIFeXdfAW+HrfYdmH3ehzKeljZR1MBgDdy0mq+A2TAR5fD8RpHY
+	 On4B2AElpPUinwjOuiODE7dobEeqv0Fr2dgnLMcmr0PRu/y7MAz6B5H/ocXsz31PDcGAx
+	 FQtpU8aNn24p6XAOy5afxNIAV//IxIss6cEy13foSdUVQtiH4CB3/UvS4GY5EBiesd+ab
+	 iw4RD60KwuhSZH5gWvmscTbIdolG7xKElZ1okYKaL8jpTlWLWB5zRzfn0BNTpYqYRuPAn
+	 YzEWSvoDOAUHsKZ/MHzxLY+1thaIysiEeHTfntdyOENQ0XgS6uxEAJEKF/nf+f1KeoQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565C5606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 17:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565C5606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=U1D6wxuG
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ee6f64b432so28354f8f.3
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:11:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797613876; x=1798218676; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OfKZ0ReKHj8jEIyUmZ3+LYLbRgJ++U7nm/QOdo3YC78=;
-        b=U1D6wxuGC3VyhvGWVb/iy7sRAg1zcqbFoorrUXwtK+EW5NDWtNL6R0hiqRZLR7Tec6
-         fZV5U/JZQC2KulKvutpDS9uoFhwlUCCPKQxTvmcdWxN6346+wjBTjAfLLhhvPod1lNad
-         IpkmDcD6VITgmOWtjPXR+G7pj4B2fg9SLouoTDSOSHpWUkgDZbShhtzQFPfgIBGMZdnM
-         n80nbmPDWhUBNdXVl+DPQfNR8hERLGWJElqBsussUiR2ICn9DXMCUINzWsMGye34toae
-         2WLl2bD0/qsonlRg2oBSmOVnickaj1W7NKDCtUy0UaYIgY+aI7HBnV/QZ1Bw12xkSNl0
-         oQRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613876; x=1798218676;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OfKZ0ReKHj8jEIyUmZ3+LYLbRgJ++U7nm/QOdo3YC78=;
-        b=h+/9TDqcMUz6lF7ZDjkzw1w9MDpr5Wya06eggfcTTBoi9F6fKSTTjZBPvve3LxuveV
-         AkfiHpLMn42q84Fb1goSD9je4pQq0PPQz6jKpxoUYCiAe/UGDas8jWeIKno/ksRToDG5
-         21hZQQ2AEbHCYyXd5lwU8gWgrBSZuw5SB92MvZ5S7vKdiU/bF2SWaYjiMofxpmZWpttg
-         BRZcPH3IgvKFHwQFcckuzVViGtKqp0xhTsP08toZLdGQ1baliVCVFKw9GhMT5fC6NhTs
-         CeNHAJHovo212ady4r3uK9Eu/6G0cDxvcRDpxEj/JIH2Z1AnyIt/9dm8tCVyce6czshs
-         /U6g==
-X-Forwarded-Encrypted: i=1; AL+hErEUUYoLdShT1I8MIX0H+Sl3OMYYTPBTN++iEPQfqgMszqzlGTppJeYzNH/6waTrEiO3SfTetfEVPJ3d@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUQVobfRXsAGrBJSWQz4v5t6Jee4X20FiwSeRmdWQPatlxKSPw
-	NwTuTUTQsk5U0O3FmYfs/H66OXKKjdyQ5XTThSc9oX6+KAqqdkPcdzunSpLXD87o8FY=
-X-Gm-Gg: AZFdTZdro3A8yoL2Tvp8ecoQIPtQGOmVGLrrSmhFAppMsTU1VRwXZzonG7XHlaon9lT
-	w7N0JDm6oNnMboMsdvyjw/BB6AUK7n4scQ6SNSIogUJX2QgjCOlIYwoF4YJw0o80tpRdQlCeqHv
-	bGq4IaMZ+T1+8ndtzZ5M9QBuCGVI4j3PzkefPJBhfjNcf7I4y6nkx+519b3WkhoGtWywaM1a3eg
-	Sj/yH9ikaE2KlzPP1fhIu/8nUEEgZHQT4EULkwtcasMeN5iqfSX9boWMHoX2KbEHYc4+Wa+htpu
-	LNt5qkw55VxuxexvKLTrIaVkAHXwZmhw1/nmNUGUKPrSZnup4+NisyZNIkzNOsNdDmo4xxugrJ6
-	62AjAuSzBrElj2FvIBBe/8XT1KLqmrF+T8VUK7tMmp6v2LrRsPBATgK7n6EcsN/Z2pxfYDdixfe
-	tofEVAwpCzwW75HAscFjxpSJyg8U0AuqfWEKSSTrwpInuerVUC9VPvHDgZb/QXI6gfPmOWTzaDH
-	aNCGQWwLgSWex8neBHJWmI1b1ud6vEaJEeCVJJty1TORuH19Yctwfkb8NO3fw40FI08oEiaM/7e
-	BZlv7CtoxhjCr4NYu2ETjX6KW7qsRJQtlv8Oq8Dr2H7Akdpp4GmTkajQ9LJHiEcba5QwZcAKhuQ
-	D0JCne8nvOZBB8ZXVQDTzg/Kz51uP7picoMh8OA==
-X-Received: by 2002:a05:6000:2311:b0:4a7:518f:bea6 with SMTP id ffacd0b85a97d-4ec1edcba8bmr10889842f8f.28.1797613875715;
-        Fri, 18 Dec 2026 09:11:15 -0800 (PST)
-Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm19384611f8f.42.2026.12.18.09.11.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:11:15 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:11:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Cc: Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Siddhant Kumar <Siddhant.Kumar@synopsys.com>, 
-	Nelson.Costa@synopsys.com, Jose.Abreu@synopsys.com
-Subject: Re: [PATCH v4 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
-Message-ID: <ayVovfkZVZeJffwB@monoceros>
-References: <20261218071053.127477-1-prakriti@synopsys.com>
- <20261218071053.127477-3-prakriti@synopsys.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 91EF01F000DB;
+	Fri, 18 Dec 2026 17:11:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613897;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=OZqgHEP54+dHAhZdWhjQZkgMojKh5jNcdoFpNkbK5Rq7LS9Y//LMNxDtCTD2sEyy2
+	 JNPIDncAOde2gkv/qt2JSlRaXgjVTRwRD57KwLXYKCKmTCiCpLO+/piKU+hlkCZstJ
+	 wA2SYYUZRZ163JomIJWR5hBv5ooBkRpTGjoXAAM52QaKqjFHDr65vF53Jkfo447LKL
+	 nG/0MquqI2N6FFBjZo/itEv8N/Yf+uopn2Azy13pkQJlj+q+L9DP7JajSeJRDDlX+p
+	 YScecwh45xkHlcfiS993CPco9HVw0OnI3t7Qc0wL+SfloXkmbgVxz2qLy1z+OCZ78D
+	 dk1VPLfYU/6AQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E5BB0553FC;
+	Fri, 18 Dec 2026 17:11:35 +0000 (UTC)
+From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
+Subject: [PATCH v4 0/6] hwmon: (ds1621) convert to hwmon info API and add
+ DT support
+Date: Sat, 19 Dec 2026 01:11:36 +0800
+Message-Id: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -102,59 +84,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="zgvspzltxmwpxe4g"
-Content-Disposition: inline
-In-Reply-To: <20261218071053.127477-3-prakriti@synopsys.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23N0QqCMBQG4FeRXbfwHLepXfUe0YVuZ7kgzc2kE
+ N+9aRAGwbn54f/+M7FA3lFgh2RinkYXXNfGIHYJ003VXog7EzPDFBUgSG4CKAQ+AgcJ2igwKQn
+ BYv/uybrnunU6f3J41FfSwzKwNBoXhs6/1mcjLL1/u/FSTmQJBVbS1sWx7/e6u7FldMQtU1uGk
+ YGBqlTa1lmJPyzbsnzLssisVFYV0mBuxZfN8/wGLyK2gx8BAAA=
+X-Change-ID: 20261215-ds1621-v1-151cd61d0e44
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Miao Tianzhong <3514767322@qq.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797613900; l=2215;
+ i=3514767322@qq.com; s=default; h=from:subject:message-id;
+ bh=HiMTIzNzFftgkpkGEPbJz03e27/dwwNhzjNOKznToWM=;
+ b=hdcX/ziTwbC8K0K5kJK004r5eIEPn6A7t0CfjIsDKgW/yELkAMdPoINmacaGdtTHOapx1tOEJ
+ D9AwWRn21vDCelbfCqOWm2Kkmo7bw0mC6qv+Ze38q9lokzDh79OO0oW
+X-Developer-Key: i=3514767322@qq.com; a=ed25519;
+ pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
+X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
+ auth_id=1791
+X-Original-From: Miao Tianzhong <3514767322@qq.com>
+Reply-To: 3514767322@qq.com
+
+The DS1621 is a digital thermometer and thermostat with a thermal alarm
+output and nonvolatile TH/TL thresholds; the DS1625, DS1631, DS1721 and
+DS1731 are compatible variants.
+
+The first patch adds the compatible strings. The next three fix alarm
+flag handling, I2C error handling and the wait for nonvolatile writes on
+the existing driver. The last two convert the driver to the hwmon info
+API and regmap, and add devicetree support.
+
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a DS1621
+on i2c3, including the thermostat output on a GPIO input.
+
+Changes in v4:
+- Wait for NVB before nonvolatile writes as well, not only after them.
+- Invalidate the cached threshold on a failed write, so later reads do not
+  return an unwritten value.
+- Propagate errors from clearing alarm flags and keep the chip and
+  temperature attribute namespaces separate.
+- Drop the inaccurate temp_store() locking claim from the patch 3 commit
+  message.
+
+Changes in v3:
+- Move the alarm, I2C error and EEPROM write fixes into separate patches
+  before the conversion.
+- Select REGMAP in Kconfig, clear only the changed alarm bits and check
+  the match data in the conversion.
+- Add Krzysztof's Acked-by to the binding patch.
+
+Changes in v2:
+- Convert the driver to regmap and standard hwmon chip attributes.
+- Add devicetree support in a separate patch.
+
+---
+Miao Tianzhong (6):
+      dt-bindings: hwmon: add DS1621 family to trivial-devices
+      hwmon: (ds1621) fix alarm flag handling
+      hwmon: (ds1621) check I2C access errors
+      hwmon: (ds1621) wait for nonvolatile writes
+      hwmon: (ds1621) convert to hwmon info API and regmap
+      hwmon: (ds1621) add device tree support
+
+ .../devicetree/bindings/trivial-devices.yaml       |   8 +
+ Documentation/hwmon/ds1621.rst                     |   7 +-
+ drivers/hwmon/Kconfig                              |   1 +
+ drivers/hwmon/ds1621.c                             | 581 ++++++++++++++-------
+ 4 files changed, 413 insertions(+), 184 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261215-ds1621-v1-151cd61d0e44
+
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
 
---zgvspzltxmwpxe4g
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v4 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
-MIME-Version: 1.0
-
-Hello,
-
-On Fri, Dec 18, 2026 at 12:40:44PM +0530, Prakriti Sharma wrote:
-> diff --git a/drivers/spi/spi-dw-g2-mmio.c b/drivers/spi/spi-dw-g2-mmio.c
-> new file mode 100644
-> index 000000000000..a851088fc3c5
-> --- /dev/null
-> +++ b/drivers/spi/spi-dw-g2-mmio.c
-> @@ -0,0 +1,159 @@
-> +// SPDX-License-Identifier: GPL-2.0-only OR MIT
-> +
-> +#include <linux/clk.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/kstrtox.h>
-> +#include <linux/module.h>
-> +#include <linux/mod_devicetable.h>
-> +#include <linux/mutex.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-
-Please don't include <linux/mod_devicetable.h> as it provides more stuff
-than you actually need. There is no need for a replacement, as you
-already get of_device_id via <linux/platform_device.h>.
-
-Best regards
-Uwe
-
---zgvspzltxmwpxe4g
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaSwACgkQj4D7WH0S
-/k6/Gwf8DRgYcDqP9IsYRFkCSuGC3lVEvyInV7J6ty4jOPI8tB1Ioi7agpS4yu7Y
-pi7ba3SxJjwcyYxsV8jPrKSd4l7KGRSoIuZyef5/p/a7f72Ruqf5a2K5fwfE22RO
-wM54jJYc+Ln3pED/Qv7AtFYpvnzUEWXBgkFB53HVDO+hp+fGcktMOTtirJ4sZ43a
-uRVaX8HbMbSTB/bqvSMZ+1j/DCW+Nm85+JPcfETfEk2Y6bK0wRhDbBdoDVQFSjlz
-E6B0/X5CQH3v7gKkWenagCHlzYfLPgpHZBRGuxyxyyPLyxUi6P3kprextsFEJ4cv
-SMnr+mqH3/SQfB3y1cmjWo5s0+7cJA==
-=pvj6
------END PGP SIGNATURE-----
-
---zgvspzltxmwpxe4g--
