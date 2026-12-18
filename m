@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588743;
-	b=WvWWGoL4cbxVg2DVscO2XVbBAmR2Ud/wfsJCuf2ckDs+lt/EqD3dqROIyJd+tsj49l1E
-	 CYmTtNUnXQsT0aMaTpDYL5CYt3/rpxMRg7RsarWqpJfdBVYlOWTWMoqMGKYCIsIGaY1yJ
-	 S9PH1TIRA0Cfb0YXkbonOiV8cCOsx2H5Fl0gtOFe6ZCcUXMvXRiSyZ5DKYxE1t311dABG
-	 OyH1wZTkJ6oyxkk4d7vtXF8HSCeI+bancynte2dqSQU3mQ/n0Z9Fc0uP1PVnxgkKJXAvQ
-	 UGA0QpPLy2HKiyOTmKqPdxlGq/M1sasAu+Y3gkVgwiDqCeL9X7LXxyQxJK2ITwKhL4w==
+	t=1797588838;
+	b=3a5cj4lCoOL9W6utHWCIiIxS3Ekm67/ZBX5PJM1mjKbLcIPJ/0mRIDgWbvp5hIXc9msX
+	 bqfsvCrDynbn9UjlWwJuc8oJtsMYPdHDQuKCWUYRacp8Ps5dAJZ9KaDkR89CQagDplvff
+	 yLR50k6O6pFHO8WhM73vwHcJtFD1Fn036hWmOXeJfpg8P41iZTypjRp5cnr4JvjM2k1KQ
+	 +833KrfGsBC7UM+C3m6XwJnE4bN/PZC/0iefXLnLe3lP1l0D21s9QUZBkQJS5Gw3Hn08u
+	 in8JhUDDrNoaDZq4MWpVlVdx/mLRGZpe2JZTsHeLJhtCh+pAzMC44SliO91xC94eQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588743;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZJNC/xreFMxEKO4WKxdR5zrZMkZ6Lqo1SfhpjHi2dqs=;
-	b=tUpH0I23GyAr1XuUuUmGBj/JnIMNWdOvxUK9jnFE5hk4QcSXdW3+sG92QfBCbIZCMCV0
-	 f1F0/ulbKUsz1Tp35oj/HRr768s4ub6tU+Dp/ZYA/SUShzufuGyYdSDtUF+E1FpmKbwas
-	 cGwVexRkwU3OYkOPyoTZMO63VpsE4hoWEkfcmBk42N5Vo4qU9mQuuPALIbhDEaHnm4vUD
-	 g/0cugWF7YuNhBNQkzZZ0doS2cx4eMOqZ3RPXOue2AA55+74l9V0zbcqFX+h8qIessy46
-	 lG4JfbzSWUQwinuPpot401d8kIbWC+xisHqPbiYKnNYMKnbZ1DNQqhPOtgoF4EIRAUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588838;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=;
+	b=xqq+m3D2BXMyroj/c+RArU8c4M35E+F2zuEmZ+4lUawxDWUkxjeGVPMoMmhvuqUo37uG
+	 uQI5DMKZ1MW0JoQYJzdeU3pM2SAJinwd+7++C3BM9byup0T1CRqfPhVGm3/Jo9CHDVMVQ
+	 b28WccERH/RYP/1sqY6GnQxtZiu5BhjvSzbUJkGzTMZs3XxqVHHqMiOCMN9HqeskDKUQb
+	 kkd6mvSqbR66JejzsqTwRWQfyIunwLy3c1c1NryfCmXDtXL3MWdEMUVX4233kR+g/S3kF
+	 PydS28MRK9py82Ky6JVFDt+gB9etXTfyjBv6sbnKH7ZjIVh8GbdHG7FG0ng5l9CAGZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTi1GaAh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="tcw/B2Ul";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E43D606A334;
-	Fri, 18 Dec 2026 10:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB7C606A32E;
+	Fri, 18 Dec 2026 10:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB7C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTi1GaAh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A13E1F000DB;
-	Fri, 18 Dec 2026 10:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588743;
-	bh=ZJNC/xreFMxEKO4WKxdR5zrZMkZ6Lqo1SfhpjHi2dqs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NTi1GaAh/5kCWaEmEsfY6HjPkRaMVHRrKgIXaYI5GWmGri3xDgL1Lv7TPIdNIM+aa
-	 RfMSGGD4PAveORDYPWVucU6MwZJ5g7JpdwTHzX4pABV1P89189re5Pt7GNOxjkZukn
-	 yXSVAxjlNMsk6hTxMzcDZN3+LeMrp2V2RmvOz2tLyH9Plluo8jZk7DCmT/DwUT1Bhb
-	 lZZj1YThRKOoaoCFGqWeY/Pgeu8dWu8nEwJuoz+1LJ+B6xxpC878WM3F59w0GaaC5D
-	 6ExXXuq0wiZ4SfD0bu1lUVHB1mnKGd4FTGmRdRmAjTm5WXcy90JNFAbImkbkiPG3Qz
-	 ruW+Q2g54DW0w==
-Message-ID: <sashiko-outbox-277274@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: dt-bindings: qcom,lpass-cpu: allow up to 4 iommu
- entries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Neil Armstrong" <neil.armstrong@linaro.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-topic-sm8650-lpass-bindings-iommu-fix-v1-1-06f9585b979f@linaro.org>
-References: <20261218-topic-sm8650-lpass-bindings-iommu-fix-v1-1-06f9585b979f@linaro.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tcw/B2Ul
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=OzSG7F6SfCvpXhQ+oncZP1/TftPrld3QLpHQqSF9o4k=; b=tcw/B2UlreBt7u2D24uXwqVX4o
+	VC8ZPERfaHZDJNVDJgaFJfQptQgurAP7uz2rS6nn2emmRB5sZR8SX7gZh6QCQPEEE+D0Yy9weCLBF
+	FytIrO9ZT/wcrfkmFnX9vsttThRW5iAttiPi9Yzd6s+/iQzb7C5Gr1H6LS3AV6WK3iTM=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeUy4-005rtw-Sn; Fri, 18 Dec 2026 11:13:40 +0100
+Date: Fri, 18 Dec 2026 11:13:40 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Michal Gorlas <michal.gorlas@9elements.com>
+Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Po-Yu Chuang <ratbert@faraday-tech.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	Georg Hackel <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
+Message-ID: <3aa94eb9-14c9-426b-93dd-518b8c2dae88@lunn.ch>
+References: <20261217-umac-v4-0-5b09ed224277@9elements.com>
+ <20261217-umac-v4-5-5b09ed224277@9elements.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,51 +76,25 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:12:22 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-umac-v4-5-5b09ed224277@9elements.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: qcom,lpass-cpu: widening iommus maxItems lacks
-  allOf constraints
---
+> +	umac->phylink = phylink_create(&umac->phylink_config,
+> +				       of_fwnode_handle(np), umac->phy_mode,
+> +				       &umac_phylink_ops);
+> +
+> +	if (IS_ERR(umac->phylink)) {
+> +		err = PTR_ERR(umac->phylink);
+> +		umac->phylink = NULL;
+> +		umac_cleanup_phys(umac);
+> +		return err;
+> +	}
+> +
+> +	if (umac->use_ncsi) {
+> +		err = phylink_set_fixed_link(umac->phylink, &state);
 
-commit 10b7122a431b9edc25f1aaddfa71cb7a5ce668bf
-Author: Neil Armstrong <neil.armstrong@linaro.org>
+With a fixed-link node in DT, you don't need this. phylink_create()
+will parse it.
 
-ASoC: dt-bindings: qcom,lpass-cpu: allow up to 4 iommu entries
-
-This commit increases the top-level maxItems for the iommus property in the
-qcom,lpass-cpu DT binding from 3 to 4 to accommodate the SM8650 LPASS HDMI
-DMA SID.
-
-> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml =
-b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
-> index f431173a0e880..eee805b96f127 100644
-> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
-> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
-> @@ -57,7 +57,7 @@ properties:
-> =20
->    iommus:
->      minItems: 2
-> -    maxItems: 3
-> +    maxItems: 4
->      description: Phandle to apps_smmu node with sid mask
-> =20
->    dma-coherent: true
-
-[Severity: Low]
-Should the allOf branches constrain iommus per compatible?
-
-None of the allOf branches restrict iommus, unlike reg, clocks, and
-interrupts.  Raising the top-level maxItems to 4 allows
-qcom,sc7180-lpass-cpu and qcom,sc7280-lpass-cpu nodes to pass dtbs_check
-with a fourth iommus entry.
-
-At the same time, qcom,sm8650-lpass-cpu remains unconstrained between 2
-and 4 entries even though its branch requires the HDMI reg and interrupt
-entries.  Capping iommus at maxItems: 3 for sc7180 and sc7280 and
-constraining it for sm8650 would keep validation strict.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-topic-sm86=
-50-lpass-bindings-iommu-fix-v1-1-06f9585b979f@linaro.org?part=3D1
+     Andrew
