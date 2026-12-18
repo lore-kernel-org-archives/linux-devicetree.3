@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797568942;
-	b=e78yveCzGTwAnA+7EXMCInyLTPmw8FHRSUgtd1yldE5EWLjMzDgnEocKEWQOJWpP33ON
-	 qbzKV6QfH8CMBqc1HFpllTZhPKkaMkN2HlLk9pyo2LN9AePcf7atmfvssnGm79IGQDOIR
-	 5VJvzDyJCAtXr9ejCTcVw2iCIQar8gHcEQS8/zU4noL/X2ijTA30ayBZS2pw5JAsbYcun
-	 /eqEiZxDHMW83JkAahh795xY7CoI7vRGTQC8Xiz/BXQpee5Vw4PZyQ0pehdGAoe4zzajU
-	 40xKBkJnIAJ1NWLGHXP5TUCRkUXwg7keqFUYyVwNYUPJ1mtUBFmwVXo3/p5TV1dN/YQ==
+	t=1797568964;
+	b=pdxdFmuK6FAXa1Dnra9uY3kaug0z5gADxNC+wGuSCNSJdTU0AsFzDuSBRy2leGUzeBZs
+	 pPhXJjabROr93pGP61uN8d9VvqOEp6n/BEU1qw7J+EdLJaRHVcjcBX4UYvjKx+efkT9XA
+	 SsgpzvAoUI4cDuksj2d1wY7sY9+meRsiSwrXx+Rah+xvDTR2nLaQtjsMcHu+vGPIV/agi
+	 vSvqAfUtnXYUKo8p8Q6AEffwoVQBeVMh66PvyuphZLNuYBdn3wTLtS1mWP0m053D0SScM
+	 nG+Y3rUbYxhwFNNY1r19hNcAAfhLrOHsdU3EUoAfuXmP4cHpXEjhWG32+bYBvSCjm8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568964;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=26Wr0J/gtBi1I1rtcWtjA4AZ2yV5rYc9PrBtmoQRTYI=;
-	b=aXMHEeMtipItYNcP8vlCFHfqtzImmvlfPiVsw3v98POuiJ0knhEy7OIk7XGHm1uKyGSu
-	 I9ZinXMQcg2q2CelVI1P16qTSaXrBmU0TfGh3of4vO7sRRWKZTPcF2oekN1picoVjNPEY
-	 AL+i/XDbIL9VhDI25Xm9FApzmiBDZYr25LbNcuKXMkgY/1f6nH1aSmiVAEGyBld9f7IZZ
-	 g3DP0AQG7dFRwShTSku+nvA2o0I++st3OvuhTSjQiuC5+8AkwO8nanoweHYo/EYK9hibG
-	 CuN4Cx2z2SGnOPtnd1X9MGKWRgZbT6UXhOrj5SzBI9PlGG3j+9lL3HX/C4kLaaAnypg==
+	bh=3jhqsIKXeLAvE8Oi8N+TWw/59+uG6acfa01tlpf2q90=;
+	b=YXAKNOywP4lVk02M5z6Oo6ZfL+2nHfcXt7ovOxlZEueEX9YdJTDZQoLUCtureIW5lyU2
+	 A1Zmx8XZ9ua2fJUOrSgrJLfbOE2M1T8y+CauVtSwga/NYjX3nm745fOQGssOOud3Kaf12
+	 IAChmfV+Lbn8MHnyQpi1FFp6RmGfTb9Vdkd37Ye9DVeOEmx/aUDpzL2anrmyZViEOlbqQ
+	 oVFHBeNrVUzZ9l64HiSpaD4Xw3WHR2N63vgAHfqVyyud0x14suYIyRV8bWopenrEb/Jre
+	 gv8qDBF+z44d9jIK+Wz2uxRuwv7IUYts/toVx56Af3cu0i44Zf5EOUCRZL1fxuA9ONA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfPMdBU+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBiRYwIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96528606A31D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 04:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968ED606A31D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 04:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfPMdBU+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CAC1F000D9;
-	Fri, 18 Dec 2026 04:42:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBiRYwIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5F41F000DD;
+	Fri, 18 Dec 2026 04:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797568942;
-	bh=26Wr0J/gtBi1I1rtcWtjA4AZ2yV5rYc9PrBtmoQRTYI=;
+	s=k20260515; t=1797568964;
+	bh=3jhqsIKXeLAvE8Oi8N+TWw/59+uG6acfa01tlpf2q90=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CfPMdBU+KWH4FKFv4nMSy9YzcXIEg2g3VQ41rngp2FLqBH8ScstGuVLFI8C7H7JL8
-	 UsauFTFmaieh3mqC4RF9mkKdPRVkwBKzxMTo2xb7dC1gdYy77pbdsHULnYtPsGPJFG
-	 TBmfyuEBHguTk2LZXotsIa43zb2A1Dlu0jk4o4IRDmY6FEnpaLRyZ3d1OXKZYeosVY
-	 nyU/T0Bjl8nY7uP04redhfNahj0CQwILDhcKYNbzkz/+eQso0Wqtjmch7iOfI6/+7P
-	 2wB2+5M/q/eIW2QMe784M3Fdoknkx/7pHHWD6GHZ/5lYzpxri6zCsaa3Z1pHx0dUob
-	 Fm9OQk3Lo+BTw==
-Message-ID: <sashiko-outbox-276707@kernel.org>
+	b=lBiRYwIelPcXwP+hChpUJyg6TUNyoorqNOVGgWwXZArykGhGnh8XEfvbXvtHBxnj6
+	 lt5ml57zZ4mASKuFYbJ6aW9d/kf+FZiYtj+GLpR+kGc5ibhPI1Riv/4tJJ1Ykd9eRK
+	 SFC5GMBF0DYmiWS5LLNJK27TKlfkinAKVJr9z37Oe6TYZgFV8axcbd3a7oRF6Vtln0
+	 KvAWDdpFUajHpubrr2+pRUqLlXA64hxKaHPm44C2JKTwTmXFGf+rP2ZSU2wPsU3wPP
+	 /OAG6lQs/QxONaEAFNoY+foBCXoDQ21AwC6b/Jj1XHpAgI6t+9I+9Jl/aCnGk/ZeId
+	 1Uq5dSh4DWL2w==
+Message-ID: <sashiko-outbox-276709@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 2/3] drm/msm/mdss: reset all block resets described
- in DT
+Subject: Re: [PATCH v8 3/3] arm64: dts: qcom: sm8750: describe the second
+ MDSS block reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, dri-devel@lists.freedesktop.org
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218043240.1908744-3-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261218043240.1908744-4-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261218043240.1908744-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261218043240.1908744-3-xiaqinghuan@mail.ustc.edu.cn>
+ <20261218043240.1908744-4-xiaqinghuan@mail.ustc.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,61 +61,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:42:21 +0000
+Date: Fri, 18 Dec 2026 04:42:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/msm/mdss: devm_reset_control_array_get() pins one-shot
-  resets until unbind
+- [Medium] arm64: dts: qcom: sm8750: two-reset MDSS fix untested after
+  dropping RSCC
 --
 
-commit 97d5613861f16980844b01f186c82c19826a36bc
+commit ecad759e32b6b855fb68cc5765e65a61249804bf
 Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-drm/msm/mdss: reset all block resets described in DT
+arm64: dts: qcom: sm8750: describe the second MDSS block reset
 
-This commit switches msm_mdss_reset() from acquiring a single reset
-control to devm_reset_control_array_get() so that all MDSS block resets
-described in DT are asserted and deasserted together.
+This commit adds DISP_CC_MDSS_CORE_INT2_BCR to the resets property of the
+MDSS display-subsystem node in sm8750.dtsi.
 
-> diff --git a/drivers/gpu/drm/msm/msm_mdss.c b/drivers/gpu/drm/msm/msm_mds=
-s.c
-> index 8097e8f9144e4..99a0e5d17f41a 100644
-> --- a/drivers/gpu/drm/msm/msm_mdss.c
-> +++ b/drivers/gpu/drm/msm/msm_mdss.c
-> @@ -325,7 +325,7 @@ static int msm_mdss_reset(struct device *dev)
->  {
->  	struct reset_control *reset;
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
+com/sm8750.dtsi
+> index cf947acc57602..0f3e649787315 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> @@ -3359,7 +3359,8 @@ mdss: display-subsystem@ae00000 {
+>  				 <&gcc GCC_DISP_HF_AXI_CLK>,
+>  				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
 > =20
-> -	reset =3D reset_control_get_optional_exclusive(dev, NULL);
-> +	reset =3D devm_reset_control_array_get(dev, RESET_CONTROL_OPTIONAL_EXCL=
-USIVE);
->  	if (!reset) {
->  		/* Optional reset not specified */
->  		return 0;
-> @@ -342,8 +342,6 @@ static int msm_mdss_reset(struct device *dev)
->  	msleep(20);
->  	reset_control_deassert(reset);
+> -			resets =3D <&dispcc DISP_CC_MDSS_CORE_BCR>;
+> +			resets =3D <&dispcc DISP_CC_MDSS_CORE_BCR>,
+> +				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
 > =20
-> -	reset_control_put(reset);
-> -
->  	return 0;
->  }
+>  			interconnects =3D <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
+>  					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
 
-[Severity: Low]
-Does switching to devm_reset_control_array_get() pin the one-shot reset
-controls until device unbind?
+[Severity: Medium]
+Has this two-reset configuration been verified to fix the cold-boot
+display failures without DISP_CC_MDSS_RSCC_BCR?
 
-msm_mdss_reset() only runs once during probe and never stores the reset
-handle, so keeping it on devres retains the reset_control_array, per-reset
-struct reset_control (including per-CPU SRCU state), controller references,
-and exclusive reset ownership for the lifetime of the MDSS device.
+The 15/15 clean-boot test also asserted DISP_CC_MDSS_RSCC_BCR.  The mdss
+node only uses MDSS_GDSC and primary domain clocks, not MDSS_INT2_GDSC or
+INT2 clocks, while disp_cc_sm8750_critical_cbcrs in dispcc-sm8750.c keeps
+the RSCC AHB and VSYNC clocks enabled at boot.
 
-Since reset_control_put() handles arrays directly, using
-fwnode_reset_control_array_get(dev_fwnode(dev),
-RESET_CONTROL_OPTIONAL_EXCLUSIVE) paired with reset_control_put(reset)
-would keep the immediate-release behavior.
+If RSCC rather than INT2 was what prevented the cold-boot command DMA
+timeouts and panel init failures, this leaves display bringup
+intermittently broken while committing the qcom,sm8750-mdss binding
+(minItems: 2) to an unverified reset list.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218043240.1908=
-744-1-xiaqinghuan@mail.ustc.edu.cn?part=3D2
+744-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
