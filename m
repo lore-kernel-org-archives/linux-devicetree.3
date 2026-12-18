@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578375;
-	b=XQU7gRZ6TGB0xlTA7jepPi7GGXjsVHAC8MVJ0/g6VSCY9KGkrJXqBAqngoGg8kjpOmGx
-	 dEwrDmYknFW+F1/QysbsZ+45waUpHZE7Xr1P8GViKntjX0Ril+dlWC76a0ewesf25fAfn
-	 xWyAfC/0NkpVo1nnEpV/SvPdjVlyljSMseVIiGi86lkgsCQD9TrNZ6YYaKDHMREOm34qa
-	 np4QKatt01wlI6QLv4+Ar0ZyCu0EAcqVR9JketcixW6uvQ7xLIAWoWWMSl6gziXPKhDg7
-	 Y9TzWTVCDpUPEj3TF8SNv0nQwA5vU7MwOFAvKKaaVhyNj6aywvb1q0jhTD4e80eGspw==
+	t=1797578588;
+	b=a99l5s5RBziHvpOXhYJ5LJscHkECSpHbOXWHtxzBRVCjfOEkdBpnYoJ6wPKX66dJV0/I
+	 SLxDOu4O4SEbOq5CVOsmK2jyeZi9woP9PQ2zKLE8yHUdBq2M8ibMzlv8iibUis1+VAme7
+	 jqVLuBGF6Ugw0gWOgDZP0JnLa5oHpqxFuSzocFFSX6i6fUhCqTyRtZO6BVGWyqr6eRx7l
+	 yyG0F7HQeiE6ZxafNa4U6h9qO7+nt22fS/sjWg+8DAdB0DpqPSmqEWjWFxmWHeX3E5pEv
+	 BDPKM7rE6CK+HvP160v/vG7Rv5rg3w2/HFJ9736dgo6to/grmllXvwjJWaUF86bJXmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578588;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Lx8GCoKU8jmIuGy9FH4eg9QxFifkJRRCW6nUkrNE9Rs=;
-	b=Zm7rZzxL94oJVwXDQIdtlSXzdPYhzme2PfHBgPnypHfAIxWSOu3D9PBd6tA7fccWugOG
-	 R6deay3h5W/zNkdszx5u4t8WgpTbJxWz5ciKo4JtMg6Gfq+6URrNlG8qoVX7ethDbir73
-	 4TH3i9Al8xXARcYbROZ4xS1w8cuJCCsT6R8enDd+kPZV/CiEm/39GDGIJuOfH7kxYTZnt
-	 MiIjfPazoMSBOGOqpgAtwqT9TA1TJrtuxhZmxeJbx7DGdW7o8SGbQoW2o480ipOQUT8S9
-	 GFdRKqnEfGpb+2luRbxY83lhE8csztINWEiCIV4d1Dco70x7BscBoMyUmYySWqtTkxQ==
+	bh=gz2EuD3+fOzNCau/kUxQZS6Q/+72MKDh7Sux1KruBFc=;
+	b=nd5wQodKGqHdqIUlgZGBHLbyp7fVnE3mBfOGTY3C2EZrIq5EUCatrwemMX+egwU+sdVr
+	 Wc6VxMyYfFZqenz+iMyXTk0ZktgXPZUFLMT3mj0dqo0YW0KzQTvm1GWpgDZ3DO1ASXKwr
+	 zZuESB1Zg2QKHPCeaOXNddjFWr7YklYD3VqKRQbiQ7eKPuXKX9aihBLJIkSVieIhdkcXS
+	 3DM+6avNk7hWMl7/lXvaXcMMUEs1l4tY4ECdigMszKSvpknOGQWOZen3aXC8YXsIxI56c
+	 6BnkfM5gSfjJM4tz6fULOLR7SlUYGa2/lM31LL5S64ehHCLuf6QxvqcZ1+PKgOZ+qbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kROAK6q3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX+hNP++;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E67606A32D;
-	Fri, 18 Dec 2026 07:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAD0606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kROAK6q3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EFF1F000D9;
-	Fri, 18 Dec 2026 07:19:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX+hNP++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A541F000D9;
+	Fri, 18 Dec 2026 07:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797578374;
-	bh=Lx8GCoKU8jmIuGy9FH4eg9QxFifkJRRCW6nUkrNE9Rs=;
+	s=k20260515; t=1797578587;
+	bh=gz2EuD3+fOzNCau/kUxQZS6Q/+72MKDh7Sux1KruBFc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kROAK6q3A1hfixEvvnBgbPSz2nNJ5dE/GAEkw3FT4RBhrapY5CVEMqtmZeaWgvHli
-	 mU8EB47TRmoqZ2aLk+HckqvnNCa0mEM+7lTxktcUVWJLrEnULHEpcSeGTzEjVI3wgj
-	 Bp3HLaZSm6fxlS+hYw9SjVE47qouruDNq482MOVoWcM53bbTVPvcK5aPlodpccKxvi
-	 OlRqyfu3UH0dB20imF5BwvOoTj3BEgYr9+igOTQ/cQvuOBxDQQVb6oWqFrS7gKlNVm
-	 q/d+MZdpm6j6dy3PuM+Lm9XiOK6cisuoz8cT52IVlknvjS/WVJ18ReeH9m+Lu2W4TT
-	 zM2b29K7dIfyQ==
-Date: Fri, 18 Dec 2026 08:19:31 +0100
+	b=ZX+hNP++bZDRmrHC0oyYuQo90HxpN28yOgvc38G/AhXdLMI5uKgAxaxbuxD60bliU
+	 xLFfWSObHNkFc0ynuk5AEtwPW4fH67T/K3KGWhzeMV48Gf7VWaEiGfl3hnMizn8QE1
+	 +z5Zfw8Yiuf6dNRQ/FDyxNWOo1YYzgpuDhbiVNVk2IVCzTZWQbO6RYjbmCmVRfzVkh
+	 kRwD+gcm0FfVCKE1oiomtIbSa+iinnglrkrJWxEHnwiL0bL5v5Pnr09WEOsGb4m28w
+	 Aqpefgu40EjDVcPttqMMN/yhU6exIZ9noCGE26vBshnVE4gLqX90IpFOu9iW1PYm3w
+	 jt92iMWcOM0Wg==
+Date: Fri, 18 Dec 2026 08:23:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org
-Subject: Re: [PATCH v2 4/4] dt-bindings: clock: Add JZ4730 CGU support
-Message-ID: <20261218-granite-whippet-of-painting-a446ee@quoll>
-References: <cover.1796976210.git.hns@goldelico.com>
- <ae64218f686d47d47f5d0f378e68e112b6dfa2ab.1796976210.git.hns@goldelico.com>
+To: Shawn Lin <shawn.lin@rock-chips.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Niklas Cassel <cassel@kernel.org>, devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-phy@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] dt-bindings: phy: rockchip: pcie3: add per-port
+ internal refclk
+Message-ID: <20261218-foamy-mole-of-champagne-adbef8@quoll>
+References: <20261211080311.4020096-1-shawn.lin@rock-chips.com>
+ <20261211080311.4020096-2-shawn.lin@rock-chips.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,105 +64,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ae64218f686d47d47f5d0f378e68e112b6dfa2ab.1796976210.git.hns@goldelico.com>
+In-Reply-To: <20261211080311.4020096-2-shawn.lin@rock-chips.com>
 
-On Fri, Dec 11, 2026 at 09:03:30AM +0100, H. Nikolaus Schaller wrote:
-> Document the Ingenic JZ4730 Clock Generation Unit, its input clock
-> requirements and clock identifiers.
-> 
-> The device tree bindings and clock identifiers have been developed
-> and reviewed against the JZ4730 Ingenic SoC programming manual.
-> 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-> ---
-> 
-> Notes:
->     Changes in V2:
->     - Remove the synthetic MSC and USB clock inputs. The JZ4730
->       programming manual, Clock/Reset and Power, sections 1.2.3,
->       1.2.4 (CFCR) and 1.2.9.1, describes the USB source selector
->       and the internal MSC /3 and /2 dividers.
->     - Describe the optional external USB_CLK input separately from
->       the internal 48 MHz USB clock.
->     - Order the clock IDs so that the PLL and USB divider precede
->       the USB mux, and the USB mux precedes the MSC dividers.
->     - Tighten the common maximum number of clock inputs to three.
->     - Address the Sashiko review:
->       https://lore.kernel.org/r/sashiko-outbox-257180@kernel.org
->     
->     ChatGPT assisted with review against the programming manual,
->     the binding and clock ID changes, and editing these notes.
-> 
->  .../bindings/clock/ingenic,cgu.yaml           | 26 +++++++++-
->  .../dt-bindings/clock/ingenic,jz4730-cgu.h    | 50 +++++++++++++++++++
->  2 files changed, 74 insertions(+), 2 deletions(-)
->  create mode 100644 include/dt-bindings/clock/ingenic,jz4730-cgu.h
-> 
-> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> index 76acc1d3c378c..931fd2e6ac58f 100644
-> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
-> @@ -20,6 +20,7 @@ select:
->      compatible:
->        contains:
->          enum:
-> +          - ingenic,jz4730-cgu
->            - ingenic,jz4740-cgu
->            - ingenic,jz4725b-cgu
->            - ingenic,jz4755-cgu
-> @@ -67,6 +68,25 @@ allOf:
->          clock-names:
->            items:
->              - const: ext
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: ingenic,jz4730-cgu
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 2
-> +          items:
-> +            - description: External oscillator clock
-> +            - description: 32 kHz RTC clock
-> +            - description: External 48 MHz USB clock (USB_CLK)
-> +        clock-names:
-> +          minItems: 2
-> +          items:
-> +            - const: ext
-> +            - const: rtc
-> +            - const: usb_ext
+On Fri, Dec 11, 2026 at 04:03:09PM +0800, Shawn Lin wrote:
+> Add rockchip,port0-use-internal-refclk and
+> rockchip,port1-use-internal-refclk to select the PHY internal reference
+> clock (ref_alt_clk from the SoC PLL) for a port.  They are only
+> meaningful in separate-reference-clock (SRNS) mode.
 
-So just usb and then it fits the same name as earlier variant?
-
->    - if:
->        properties:
->          compatible:
-> @@ -76,6 +96,7 @@ allOf:
->                  - ingenic,x1600-cgu
->                  - ingenic,x2000-cgu
->                  - ingenic,x2600-cgu
-> +                - ingenic,jz4730-cgu
->      then:
->        properties:
->          clocks:
-> @@ -107,6 +128,7 @@ properties:
->    compatible:
->      items:
->        - enum:
-> +          - ingenic,jz4730-cgu
->            - ingenic,jz4740-cgu
->            - ingenic,jz4725b-cgu
->            - ingenic,jz4755-cgu
-> @@ -127,11 +149,11 @@ properties:
->  
->    clocks:
->      minItems: 1
-> -    maxItems: 5
-> +    maxItems: 3
-
-You just made it 5 in earlier patch!
+Does that mean that external reference clocks are not connected for such
+devices?
 
 Best regards,
 Krzysztof
