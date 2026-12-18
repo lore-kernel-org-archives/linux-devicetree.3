@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580757;
-	b=xd0bBRaklPsMBDnjV9/8dGt7i9oSLjyagm0FfSaX7QmB1ILJfIyoaiCYILyA5V0MOdVu
-	 205a+UHONRTclYQsQ1t37wYQD4SEo6nlYVhsxmOM253fH1J7EcyFCWDkm6jrraU/Zk8ul
-	 /v3rlxEfAjmBa1k5h1nWnYQNxyJOfeAgbw+dLtsGReTNuCApagTk1Xvfr0J/3EEZ1L+bO
-	 8NYn2MM1V672+Meg8ildZvvlrcYUTY3RW6JWG+AvhDuGf+1qg9dmf+3RJ3VLPNi+U7V2m
-	 LsY6aH267ACdT8WmQbzHXlmyLE4GDhhlX1rTXrP9Pk54o8OhgEHrfldb6eWcLfykSYg==
+	t=1797580780;
+	b=Vrzm99NnWn1I6iQOVUXDRUXM2eU75xM87ukz7GIv90NSufTe/iGjUJ218IQgqWnqUz2b
+	 W/CwLXp4UR88SIwWvBcpOU0n0keqSS12wu3NF/BSo+L4xeymWHlFI1TQQb/9r0a0psHqy
+	 srQ+UdjZa423CHRIR8F6d6eeEIt6Y4cMlMkv5IZ5bTHlf7xBXSzEb78po4Dy8iMGkGze0
+	 VC1zM2Os/8NSyaorLZVyXw3rNCfSv3C9QhxWXGoXls1KOCylGxeN28pdDxEq2i+egLpY3
+	 e7mE3eA45ON6t3UT66L7YDWIjPtoeovKUVJshXUTJyuHPew4KAqnnZkhLyxuZMhCuUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580757;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wlL8ujA73PBMwGb3DPhNRhcHVl7LiFjlbB0CvCKLcY4=;
-	b=ZacBrymAUk4G4ruNe8hVyFJTprQ5XDYZ36PSxyHmMvCxewA336Frkg8yTw80vsMGlXec
-	 7AcrcV79Frln+11OsC8FDnXOi0n3bTzaYuGW7oI9dw1UmYetDj+SjM/HdlucCc5U0VZ5q
-	 wHXTbuO+b5JIhA4+cdojt51SBSswA6uEjZzza63FgLI/tgw6oAvzqctsn+z0YyTc+HrhE
-	 +YzE3IKKB4wqIkXfd7/8mYMtxkUdNpQpuCjfoHkitq/Mpe6/kyJqAmKsN9EfWLA1MuUVa
-	 I9qSoa0wM2fzuVsR5CVxXuJ2/rLOUV6k0Yaa5zOAtorXj+k2QvS5z5bDwa8HT4++EeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580780;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3lU1Lui6LHTPvq27/oMxfB4OXno9jDQ2ACyuQMFNcSU=;
+	b=S7DZKvvHb1DVpzF5QGjDWaKdOThwsdQmXYEWMtKFEeJz8MYWrWf4Cy5qsdZCjfnDWyLS
+	 KVovT+2MANoGiEOD5qjAdnNDK3crTtR3w5GDc3xiynrjwFM97dStAQTdnXSbr266Mx7K0
+	 7LDHLBahAimytjRlOu8e9wwrHXc2rJI7n42sL5rtYoD7vqfQDvnzqy95VW4z1y7A1eYxz
+	 ySr0EQYp8aRvqQpgoDXDOKuQh+lrkM2xauEzAIw8slKncKUGAMrsz0CcfoNFMwCfjIfZx
+	 qvugIvLG/TSuSOi1aYhgFNUbyP7aH/xo6VAgpix7U6dr6zFP7Q5Y/1UIKCQc3pgEooQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAr02cL1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNQxJ0cx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C85C8606A32D;
-	Fri, 18 Dec 2026 07:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502DC606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAr02cL1
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7D81B1F000D9;
-	Fri, 18 Dec 2026 07:59:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNQxJ0cx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18141F000D9;
+	Fri, 18 Dec 2026 07:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797580757;
-	bh=wlL8ujA73PBMwGb3DPhNRhcHVl7LiFjlbB0CvCKLcY4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kAr02cL1DrF5zKymgs+wx1htAEsFimzbcMz572ZEgqZHdSAfSzh2LkCq6I1yyNc9p
-	 vzhW86/BGZrgQStHzTrO5bgYVX90zvQmaJDpTjdssv0t4MLUPCMrLnFVmfmwwNSAnd
-	 ygpwtD0wX+QbSER9GLkdUEkJJQvxdIyUOzJpcwOCkz4FBTTWfLEkjwEWFYdNMh+QL/
-	 iIeO8U0IZ59+6koRR2diz1aUWulWWkKS2uRvsRJkIBLdLtVURNBMimUmYrIQBIZ374
-	 fPH2zXaU5B/CeIZH1bTTttTKS1+eV6TiVhqYPiY8t28yjZgsDsgbgI8FZfYWrrH2LT
-	 Cfvz2HbS6keJw==
-Date: Fri, 18 Dec 2026 08:59:09 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Daniel Scally <djrscally@gmail.com>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Linus Walleij <linusw@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v5 00/10] gpio: make gpiolib-shared more fwnode-centric
-Message-ID: <ja4ziu5htelohpef4vqma7l5vwafctunnfm4vxp2nj3gfdp3ek@ptg6zi7uah3f>
-References: <20261130-fwnode-for-each-prop-v5-0-2eac6c4937f9@oss.qualcomm.com>
+	s=k20260515; t=1797580780;
+	bh=3lU1Lui6LHTPvq27/oMxfB4OXno9jDQ2ACyuQMFNcSU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hNQxJ0cx3BIy9W4y4aMYt02M0gqkUiXR9/ChdJ1LURSQEOLGBVRY9jhOEymqqgRnV
+	 ZkwXA1JenIpxFHyY5YdMl0+psbcZOeMEAHBWOMzYKQzvsd4vIMlBR/OcqhqWhd544V
+	 cROM5OIaYhD0cUiuHyKpdngL5us6Na6IH7hICh88V1MOL1r6T4I8W/u5HxsatJrGRp
+	 V0RgjFfXTEjcsF43RKObhqkY2euFM1m8mmbKxExFr7AqY0Yy1P9Ippfvhe+4+GLpW0
+	 fhfIYhkGop14A5WzPUcZqkrSe5sY+xCaJh5DBULEkg9oDimIQYsbNhP56oQO505rrK
+	 MX4Ama4+X5VcA==
+Message-ID: <sashiko-outbox-276960@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jichao Zhu" <jichao.zhu@oss.qualcomm.com>
+Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261218-qcom-sgmii-scmi-sa8797p-v1-3-c16e2ca405b7@oss.qualcomm.com>
+References: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
+ <20261218-qcom-sgmii-scmi-sa8797p-v1-3-c16e2ca405b7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,47 +60,71 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-fwnode-for-each-prop-v5-0-2eac6c4937f9@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 07:59:39 +0000
 
-On Mon, Nov 30, 2026 at 03:47:49PM +0100, Bartosz Golaszewski wrote:
-> Currently the code in gpiolib-shared.c only supports OF nodes and uses a
-> lot of OF-specific APIs. This series attempts to make the code more
-> generic, ahead of extending support for sharing GPIOs to other types of
-> firmware nodes, by defining two new fwnode operations, implementing them
-> for OF nodes and using them in GPIOLIB in order to limit the OF-specific
-> API usage to only a few places guarded by ifdefs.
-> 
-> The new fwnode APIs are:
-> a) property_get_names() - this closes the gap between OF nodes and
->    fwnodes: OF nodes allow users to iterate over all properties while
->    fwnodes don't advertise all properties in any way at the moment
-> b) count_references() - there's currently no way of counting references
->    in an fwnode reliably: using fwnode_property_get_reference_args()
->    does not work for empty references (e.g.: phandle = <0>, <&foo 1 2>;)
-> 
-> The first patch adds a CLASS() for string arrays. The following 6 define
-> and implement new fwnode operations. The final patch generalizes the code
-> in gpiolib-shared.c.
-> 
-> Merging strategy: patches 1-8 should go through the driver core tree and
-> be provided on an immutable branch to me so that I can pull it and queue
-> the final 2 patches via the GPIO tree.
-> 
-> This series depends on the series from Alejandro Colomar adding
-> strprefix() as indicated in the b4 tracking.
-> 
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: qcom: sgmii-eth-scmi: stale genpd vote left on
+  power_off()
+--
 
-Danilo,
+commit fe4ef1a38786a8109af213f43c4805bc6c5cbdde
+Author: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 
-I see you queued the strprefix() prerequisite for this series. Do you
-think it would be possible for you to queue patches 1-8 for v7.5 as
-well? They introduce new interfaces so there's no risk of regression and
-it would make me not have to bother you next cycle for an immutable
-branch for the final GPIO patch.
+phy: qcom: sgmii-eth-scmi: add SA8797P support
 
-Thanks,
-Bartosz
+This commit adds SA8797P support to the Qualcomm SCMI SGMII PHY driver
+with two performance domains ("serdes" and "serdes-5g") and a set_speed()
+op for scaling USXGMII bandwidth votes.
+
+> diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy=
+/qualcomm/phy-qcom-sgmii-eth-scmi.c
+> index 8d9218d9568de..e4e16f740c767 100644
+> --- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
+> +++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
+
+[ ... ]
+
+> @@ -160,15 +183,61 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struc=
+t phy *phy, enum phy_mode mod
+>  	if (!m)
+>  		return -EINVAL;
+> =20
+> +	/*
+> +	 * The SerDes is connected to a fixed-link switch port or to a PHY
+> +	 * using a single host interface, so the mode never has to move to
+> +	 * the other domain while powered on. Changing the mode within the
+> +	 * same domain is still allowed.
+> +	 */
+> +	if (m->pd_idx !=3D priv->active_pd_idx && phy->power_count) {
+> +		dev_err(dev, "cannot change performance domain while powered on\n");
+> +		return -EBUSY;
+> +	}
+> +
+>  	priv->active_pd_idx =3D m->pd_idx;
+
+[Severity: Medium]
+Can switching priv->active_pd_idx while powered off leave a stale genpd
+performance vote on the previously active domain?
+
+qcom_dwmac_sgmii_phy_scmi_power_off() sets the active domain to
+QCOM_SGMII_PHY_SCMI_MIN_PERF_LEVEL (SPEED_10) and calls
+pm_runtime_put_sync(dev) without clearing the genpd vote to 0, so
+genpd_runtime_suspend() saves that non-zero state in gpd_data->rpm_pstate.
+
+Because SA8797P attaches both "serdes" and "serdes-5g" with
+DL_FLAG_PM_RUNTIME links, the next power_on() resumes both domains and
+genpd_runtime_resume() restores gpd_data->rpm_pstate via SCMI level_set.
+
+After a cross-domain switch, this re-votes SPEED_10 (or the prior level if
+lowering failed) on the inactive domain on every future power_on(), since
+later power_off() calls only touch the new priv->active_pd_idx.  Even
+without switching domains, every power_on() sends a redundant SPEED_10 IPC.
+
+Dropping the genpd vote to 0 with dev_pm_genpd_set_performance_state()
+before pm_runtime_put_sync(dev) in power_off() would leave
+gpd_data->rpm_pstate at 0 and avoid both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-qcom-sgmii=
+-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com?part=3D3
