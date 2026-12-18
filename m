@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797560650;
-	b=hGYVnmMysxQaM7WsHTv0qlLM4aMBC9QcvQECN6FAh9I1vJdIRp3SRSvBAIS+ETFzmN3v
-	 Xlfg8n6OczlXBByQCVS09K46MiTIsPWtxaXKrHls/2MRiOc2pti++a5kluANTW59aK3No
-	 j/2DiMuH1sdwxlvdr3ARRRd31bSlSgsMbDxHCZh56gzGgyr8qo2l2Q5jCI/YcOAZ4NFYk
-	 vNIykuO6UhCu6G7wm6uMorLEnQUkB/BMuetuPeUOTFK6vfoFqJ77jbgqm8w62LCuaxaN0
-	 SlAPSg/hHVA6QiR6WjFDZZjO0TiPiX57tj4KQ2DFS6k/FNw0siVFQDCwpHEmlYqMsBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560650;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yV95X7/Fwmhu0qv9BUidwdgY9mUyE3gRte/gSBt/yF4=;
-	b=4NEzSMbs0fVSkFePrPqbLTHNThhN+K+Q8X2WQY9dpWtPZuNGbEFLtpnPCu7ZH/JTn6T3
-	 r1KwZUK1TY/4Dan+jm8UC5Wx4TZeaDdUgrJkZ3HmUprXe9CTeUFyqLwD5ymoyga41FAKC
-	 V3vIqY8tIO5ZLd3t4FPr/HaNTk5JWQlFUoZF9ZwH73g4Xxuy/yzQbstOlimTqPbn5e1DC
-	 D06SpYWPIOFM7B0K+Kxub4EnBZmeDteSpVZYokPH5E9vIqfJTVsKzvyrRRN4AA/JBwEn2
-	 uDJw979nCpaezarG4seOUuUD+3qpcv91WcMO8lcnhliCIVCSiQHsy4qEmZYzb4s6eSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf7AwLA+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797560941;
+	b=UCtiiJW1skJiHwmxqHIcsJp2eMHfpR3qYs/+zNgNpuVHhEkEiG9UWbp1KhqhDXBA3mdX
+	 91cpfOCQ1KVU6xIzarmJvHCcB7Vhb4nOBD/K0WIiO89ykm/fYwETCOCCK61SKkrNqwC82
+	 YW6Sp2VywD22jPdkYmqiHGAz/dWQ/nW5BnoCp8NcRMFDPt3IJpa+nzsR1WMd8g1vDMnTb
+	 UVzOdhmqF4onrC17KWaK6uit+ix8O/auuUNy7/YHySN+eXBYQJTy0+bLAMkInrUHNWkHi
+	 aaB1sMuk82BGLapYdjdVbLTrZG49ZXv8QRaZjthiRtoNMNCiarZthMeewCuwCaUQ5zQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560941;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0lUmggApGvUbsQQuTHKyKtMiToPdUEkn1uDxYIbn/wk=;
+	b=It/16lJTm0Y1EtKgGjnlYd1sVuaye6g2x/nkYhnCn8jBgnUwj+rOVDwvlaoKlu2lDqLL
+	 NtPDUPYnh48ViaCGVe/39hc8qW/Yy4F1tSbFgV/bkJnZUkM5CY6jYMacSSwZ/GAVAXpt1
+	 pC0gwui0lmd3MPNq3aFNYpUjFsrzFYy6NbJbH/lb+DhUyXngaArtbfqlMp1Nbg3FSqzzE
+	 5Z3gIuh2nH/X/ZSsu43oab3bOqGG+tgK3eKx7T2YsggIymq8ziXtPiatmfgbSQdSQ+lJn
+	 SJBfAHx1Ur936xuy1/NF63CVoCqBR3AI102enpMwi87flO5Zsw1PJzO8sCGKRZ/C9DQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFWta4ry;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BE1606A331;
-	Fri, 18 Dec 2026 02:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4AD606A32C;
+	Fri, 18 Dec 2026 02:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cf7AwLA+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797560650;
-	b=jcMMJ0CC/aADbxxnHVBeX7uzI65ItPjJYHAZCWtVJHeArFg3ZSP+Seu4Cjrg3YYblA4K
-	 oavawnRQoxEbtXFnca9yIsDDP7w5D760N9W7DzrX1yB6XWusDxlXVvlVDKlPrk5C9mVSe
-	 PCaQ3DsONPBlCY5BDTHzuHSVbT3cg770HFDsrUViu+Tlug4AjP4uWJnOFiKHm9D+hVAJs
-	 hiihSOl7D4UyDZCqmucP36ui6orNFSzrBGRbIw/JluR4Jc851vzz/OoIZt/XbujYAUwPd
-	 pXE4sxTd13d1vee0O52mj6ykV7ix2ktLbx6Ycbe6hzmjfNuN6LtkG7zxwTLe7vTNy/w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797560650;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yV95X7/Fwmhu0qv9BUidwdgY9mUyE3gRte/gSBt/yF4=;
-	b=c172TUBoSFAYHqRGGTUwjPJEX/2bkUZjtvQCtzbA76XQe+Jw8lfATgf/F2X+TWRiECj2
-	 iJqb6ZVtqpWOX6vowPPmFT5oRzsfQZ3QZPNTXnWRSj591a4wBNgT4w6qzi17VCWlVXMIG
-	 NRnmXxRJAR+yW+R5SE1WssUm3qQGuw4KQ6J73cGfhtcGz0mgJvPO34EyQdNwYHWT8H3/Q
-	 zfmt/mZxlueNcYHGDLOQ849gvv37jKjqxWR1TCzsHaiQf/OXp5KqQAUAOUxJD77edtIl6
-	 DkWkrevWGGzIUory/7YxEUn0H0hLDoAZJmVodwxx7V3uwVgDa4Nd6DtB1gbveBo1P8g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 538791F000DC;
-	Fri, 18 Dec 2026 02:24:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFWta4ry
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C0B1F000DD;
+	Fri, 18 Dec 2026 02:29:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560650;
-	bh=yV95X7/Fwmhu0qv9BUidwdgY9mUyE3gRte/gSBt/yF4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cf7AwLA+dL28lXTWKp9WDYvQm3so1gwrZBkb5N5BvJAzvK1oLmgs5LfrLtTYRECd3
-	 5eI8Wubn/SsJGkssU6heOgAvWeeO0Z2myNKSYKweatqV4hhPpg6szc37QTD65e0FEy
-	 0SNjt5HMNVWCz0/uw02GzbzNx1tCRnXszbb25pCLyWM2MaHLKwxusoKwzAlqMlymkN
-	 UYhz/CZlv2pXxhlZ4CF12Bfw9LkxjT4esk0RM93b/K5ZmNhGbonPN6CNYaWzwhPRgm
-	 k2L+Sp+z+VZSn8iroK+hwziGI/GSkPRwe0bZFkQqqjxhiNInr04Vx9e0sB80cvyEc+
-	 G6jnPDF8jtIYw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D1894422A2;
-	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 02:24:05 +0000
-Subject: [PATCH v6 2/2] thermal: amlogic: Add support for A9 thermal
- controller
+	s=k20260515; t=1797560940;
+	bh=0lUmggApGvUbsQQuTHKyKtMiToPdUEkn1uDxYIbn/wk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IFWta4ryhCPybVY2rBkHeZuzuEba1x3ruyzqzZ+i3eGjvzzWDOoxqnWjH77+qQIWE
+	 j8CYx57+MeJjah1tcSYtMAVWBKT+mzsfbHxgGfUuZQQ3yhfjdNGmoS0QdE5SNmhZEZ
+	 Ik3igfZq7vYbd40ePaC5iurgibXisWqZj64C3b3/bWtzx/VlWgnyxw9Mn+wsEmLhnd
+	 O6BIY7BCPu7C2cQs+X1PrQfha/O4v1y5pzuU5HQHwUv7LDgvg6jzQTANAtFH0ZFCqG
+	 bwPm4TAw51sf55OmCJChMcUqjGGNbBSIRvwIdAiXashZwEfHmLNzZ+KWKeG2If+eD1
+	 jsXwHeCOKR4Yw==
+Date: Thu, 17 Dec 2026 18:28:58 -0800
+From: "Peter Chen (Qualcomm)" <peter.chen@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Xu Yang <xu.yang_2@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>, linux-usb@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/4] usb: chipidea: msm: keep the glue device from
+ runtime-suspending
+Message-ID: <aySaaqEWl0H1JlDc@hu-petche-lv.qualcomm.com>
+References: <20261215-msm8974-hsic-chipidea-v2-0-0e15b4f3ce6c@oss.qualcomm.com>
+ <20261215-msm8974-hsic-chipidea-v2-3-0e15b4f3ce6c@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,209 +63,69 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-a9-thermal-v6-2-7e7896eff6c7@amlogic.com>
-References: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
-In-Reply-To: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797560646; l=5795;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=64hkXlLJsLhAZaPDn1Wro+UgD0+LnpbSQqhemLuKXJM=;
- b=lYVK/cBqLPCKY727D3bDzHf7Gc4VhH7E4eyMSc4h3ErVfP21ol98nolGjNmf7BzjIA0uUM79/
- 9xAJYReub22BGL7v+D8f0mcj8Yj+Uxoaj1hCkVVdQ8PgtGU1HQ7ovPc
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-msm8974-hsic-chipidea-v2-3-0e15b4f3ce6c@oss.qualcomm.com>
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+On 26-12-15 20:45:06, Dmitry Baryshkov wrote:
+> The msm chipidea glue enables runtime PM with pm_runtime_no_callbacks()
+> and nothing holding a usage count. The ci core child does not enable
+> runtime PM, as the glue does not set CI_HDRC_SUPPORTS_RUNTIME_PM, so it
+> never keeps its parent resumed either. Right after a successful probe
+> the driver core's pm_request_idle() runtime-suspends the glue, and when
+> the glue sits in a power domain - the HSIC instances live in the
+> USB_HS_HSIC GDSC on msm8974 - genpd then powers the domain off
+> underneath the running controller. The EHCI register file reads back
+> zeroes, an onboard hub's connect is never seen, and subsequent bus
+> accesses into the unpowered block wedge the interconnect, eventually
+> taking the whole SoC down.
+> 
+> Take a runtime PM usage count on the glue for the lifetime of the
+> controller, so that the domain stays powered.
+> 
+> Implementing runtime PM for the controller (CI_HDRC_SUPPORTS_RUNTIME_PM)
+> would let the domain be turned off while the bus is idle, but it
+> requires low power handling for the PHYs, the HSIC asynchronous wakeup
+> interrupt and restoring the controller state after the domain is powered
+> off, none of which the glue supports. Keep the domain powered for now
+> and leave runtime PM to be implemented separately.
+> 
+> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Add support for the Amlogic A9 thermal controller.
+Reviewed-by: Peter Chen <peter.chen@kernel.org>
 
-The A9 thermal controller uses different calibration parameters, requires
-separate core and bus clocks, and supports a hardware over-temperature
-reset mechanism, and restore the hardware reset configuration after resume.
-
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- drivers/thermal/amlogic_thermal.c | 87 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
-
-diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
-index 8971c5304e5d..aeb4a5c7fd39 100644
---- a/drivers/thermal/amlogic_thermal.c
-+++ b/drivers/thermal/amlogic_thermal.c
-@@ -45,6 +45,19 @@
- 		 TSENSOR_CFG_REG1_DEM_EN |	\
- 		 TSENSOR_CFG_REG1_CH_SEL)
- 
-+#define TSENSOR_CFG_REG2			0x8
-+	#define TSENSOR_CFG_REG2_HITEMP_EN	BIT(31)
-+	#define TSENSOR_CFG_REG2_REBOOT_EN	BIT(30)
-+	#define TSENSOR_CFG_REG2_REBOOT_CODE	GENMASK(15, 4)
-+	#define TSENSOR_CFG_REG2_REBOOT_TIME	GENMASK(23, 16)
-+	#define TSENSOR_CFG_REG2_ENABLE		\
-+		(TSENSOR_CFG_REG2_HITEMP_EN |	\
-+		 TSENSOR_CFG_REG2_REBOOT_EN)
-+
-+#define TSENSOR_REBOOT_TIME_MAX		(0xff << 16)
-+
-+#define TSENSOR_TEMP_CAL		1
-+
- #define TSENSOR_STAT0			0x40
- 
- #define TSENSOR_STAT9			0x64
-@@ -85,6 +98,7 @@ struct amlogic_thermal_soc_calib_data {
-  * @u_efuse_off: register offset to read fused calibration value
-  * @calibration_parameters: calibration parameters structure pointer
-  * @regmap_config: regmap config for the device
-+ * @reset_temp: the hardware-controlled reset temperature value
-  * @use_sm: read data from secure monitor instead of efuse
-  * This structure is required for configuration of amlogic thermal driver.
-  */
-@@ -92,6 +106,7 @@ struct amlogic_thermal_data {
- 	int u_efuse_off;
- 	const struct amlogic_thermal_soc_calib_data *calibration_parameters;
- 	const struct regmap_config *regmap_config;
-+	u32 reset_temp;
- 	bool use_sm;
- };
- 
-@@ -104,6 +119,7 @@ struct amlogic_thermal {
- 	int num_clks;
- 	struct thermal_zone_device *tzd;
- 	u32 trim_info;
-+	u32 reset_temp_code;
- 	struct meson_sm_firmware *sm_fw;
- 	u32 tsensor_id;
- };
-@@ -139,6 +155,53 @@ static int amlogic_thermal_code_to_millicelsius(struct amlogic_thermal *pdata,
- 	return temp;
- }
- 
-+/*
-+ * Calculate a temperature code from a temperature value .
-+ * The unit of the temperature is degree milliCelsius.
-+ */
-+static u32 amlogic_thermal_millicelsius_to_code(struct amlogic_thermal *pdata)
-+{
-+	const struct amlogic_thermal_soc_calib_data *param =
-+					pdata->data->calibration_parameters;
-+	int millicelsius = pdata->data->reset_temp;
-+
-+	s64 factor, uptat, uefuse;
-+	u32 temp_code;
-+
-+	uefuse = pdata->trim_info & TSENSOR_TRIM_SIGN_MASK ?
-+			     ~(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK) + 1 :
-+			     (pdata->trim_info & TSENSOR_TRIM_TEMP_MASK);
-+
-+	factor = param->B + div_s64(millicelsius, 100);
-+	factor = BIT(16) * factor;
-+	factor = div_s64(factor, param->A);
-+	factor = factor - uefuse;
-+
-+	uptat = param->n * factor;
-+	uptat = div_s64(uptat, BIT(16));
-+	uptat = param->m - uptat;
-+
-+	factor = factor * 100;
-+	if (!uptat)
-+		factor = (TSENSOR_TEMP_MASK - TSENSOR_TEMP_CAL) << 0x4;
-+	else
-+		factor = div_s64(factor, uptat);
-+
-+	temp_code = ((factor >> 0x4) & TSENSOR_TEMP_MASK) + TSENSOR_TEMP_CAL;
-+
-+	return temp_code;
-+}
-+
-+static void amlogic_tsensor_setup_hw_reset(struct amlogic_thermal *data)
-+{
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_CODE,
-+			   data->reset_temp_code << 0x4);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_TIME,
-+			   TSENSOR_REBOOT_TIME_MAX);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, TSENSOR_CFG_REG2_ENABLE);
-+}
-+
- static int amlogic_thermal_enable(struct amlogic_thermal *data)
- {
- 	int ret;
-@@ -147,6 +210,9 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 	if (ret)
- 		return ret;
- 
-+	if (data->reset_temp_code)
-+		amlogic_tsensor_setup_hw_reset(data);
-+
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, TSENSOR_CFG_REG1_ENABLE);
- 
-@@ -260,6 +326,13 @@ static const struct amlogic_thermal_soc_calib_data amlogic_thermal_g12a = {
- 	.n = 324,
- };
- 
-+static const struct amlogic_thermal_soc_calib_data amlogic_thermal_a9 = {
-+	.A = 9164,
-+	.B = 2747,
-+	.m = 370,
-+	.n = 270,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_g12a_cpu_param = {
- 	.u_efuse_off = 0x128,
- 	.calibration_parameters = &amlogic_thermal_g12a,
-@@ -278,6 +351,13 @@ static const struct amlogic_thermal_data amlogic_thermal_a1_cpu_param = {
- 	.regmap_config = &amlogic_thermal_regmap_config_g12a,
- };
- 
-+static const struct amlogic_thermal_data amlogic_thermal_a9_param = {
-+	.use_sm			= true,
-+	.calibration_parameters	= &amlogic_thermal_a9,
-+	.regmap_config		= &amlogic_thermal_regmap_config_g12a,
-+	.reset_temp		= 110000,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_t7_param = {
- 	.use_sm			= true,
- 	.calibration_parameters	= &amlogic_thermal_g12a,
-@@ -297,6 +377,10 @@ static const struct of_device_id of_amlogic_thermal_match[] = {
- 		.compatible = "amlogic,a1-cpu-thermal",
- 		.data = &amlogic_thermal_a1_cpu_param,
- 	},
-+	{
-+		.compatible = "amlogic,a9-thermal",
-+		.data = &amlogic_thermal_a9_param,
-+	},
- 	{
- 		.compatible = "amlogic,t7-thermal",
- 		.data = &amlogic_thermal_t7_param,
-@@ -341,6 +425,9 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	if (pdata->data->reset_temp)
-+		pdata->reset_temp_code = amlogic_thermal_millicelsius_to_code(pdata);
-+
- 	ret = amlogic_thermal_enable(pdata);
- 	if (ret)
- 		return ret;
+Peter
+> ---
+>  drivers/usb/chipidea/ci_hdrc_msm.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/usb/chipidea/ci_hdrc_msm.c b/drivers/usb/chipidea/ci_hdrc_msm.c
+> index cec8474d7a95..f7a8005ed39d 100644
+> --- a/drivers/usb/chipidea/ci_hdrc_msm.c
+> +++ b/drivers/usb/chipidea/ci_hdrc_msm.c
+> @@ -262,6 +262,7 @@ static int ci_hdrc_msm_probe(struct platform_device *pdev)
+>  	ci->ci = plat_ci;
+>  
+>  	pm_runtime_set_active(&pdev->dev);
+> +	pm_runtime_get_noresume(&pdev->dev);
+>  	pm_runtime_no_callbacks(&pdev->dev);
+>  	pm_runtime_enable(&pdev->dev);
+>  
+> @@ -279,6 +280,7 @@ static void ci_hdrc_msm_remove(struct platform_device *pdev)
+>  	struct ci_hdrc_msm *ci = platform_get_drvdata(pdev);
+>  
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_put_noidle(&pdev->dev);
+>  	ci_hdrc_remove_device(ci->ci);
+>  	clk_disable_unprepare(ci->iface_clk);
+>  	clk_disable_unprepare(ci->core_clk);
+> 
+> -- 
+> 2.47.3
+> 
 
 -- 
-2.52.0
 
-
+Thanks,
+Peter Chen
