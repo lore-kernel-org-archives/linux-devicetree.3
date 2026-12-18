@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600272;
-	b=xQNPDwYDTv+l6By/9i9ZCk98fKyTjIaXS7a+ogpfqDNxbtGa2SwDkVsr6RZTbTk6IaU+
-	 qcKXrJNFJCdljav4hTbB0HMNdcYz53PjiDvSC7NVgIBk1BlQyirs7FFAJ+to9Yp/MtDRn
-	 9lJuOcMGtBtrNAMp4xGYFxP64yYbnLBIcqeSLtxlmHkEp/Ohkk1+YLOWL6lniOW7ryr7C
-	 Whi0vsi4WODXb1eF6CnAVMYXTRDzCQH/qkXJzCoYUO7bu9mo6v8HcT9xMuGAStad/slg3
-	 WI215QzuAxmreETBRPQRm0G+FnzFzLCLYCzCGuF42G2K88WlX8N/Adx8iEnM4fk2u4g==
+	t=1797600308;
+	b=UvE9XAUHYKQqeyt9P/ajvrSz/hFIG7ihA85j/5/v/A9LEc+KCKgNN+7ur7X42pRFUpn+
+	 ZcQ+m11PQuZa6PtsjSesnF9wQCWvcM7QxVQbZDdniRMkmL0Qm5q1W+VhJU6pFyIpBlRXt
+	 zF2hD/gE52/EgZRqvwnvGU5xbODmp8UsS10Fjspm/Vx7RAouNmOEdqR81OroR3vNuY82r
+	 D0VgvX9xUDnMWBooBovMLX6jXKEyZZYrNtHYn8671/IRDLSBuLglRsKQu7oYm/P9+pCBO
+	 nrRp9Dmr7WNgFmWz/NsCDaZGzI4F+jKDtlUHMIKDuUaCLmRoNi9AKEnwVhO0gl2q3MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600308;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=qbwLwxh9PCNxcR3qOkt+/bj1h7C21C5SsfQbDg2x/1A=;
-	b=sb5aa0pk0xQlljwZBYiL3COiqQgv1r76a88Smr8waTE82qDHJ0dR0LrnnmvNGOHigiNe
-	 HZA2iHyQJj7PJomoq+5VdNkbvqrg868a3QxN1RvbPPQg9l/vhFaKP2w2IkwSyHt7eqZGo
-	 tfU8NW8zwdhBx2oCvtI+NlmjdKgLXyBYWp6TquAmDpevPpy/wdfExD2jfMzx+dnJXx3K9
-	 Ex9M6v9J/6Ic5GAdYHqumw4kpzECKrC1GoNEteOtChmjC3fL++lQovZ9cgWgOa+OxL3Ed
-	 Zba41hqRs7D/7g1V/EN5TeCyPCI34hiP/mZHC86RaHQd5pJHbNFsQi1TI4P7v6TzUJQ==
+	bh=xaX4xyZh5yKZtLWy4N+7SLZMrd1oh2/rWsuWeDVobZg=;
+	b=F6DrWgN2cPTAk2a+zMb8brWcKP1fp044k3n8lGtlX64vnUOKDD6NJfZl/sdgELjtaODe
+	 XQvKEYclUs9t0+BtpoDTmhAhrU/gZEEyMm0y12U7k9m4RFWjRWF4PjIs7WbsSOHfKhIOM
+	 pZPlD5OBOAD9LPFRlRO41UoQVo9+pkl4w+BIWWIR49XUD1VBWGsWYI0nf2rOPqC1GQ+F7
+	 23NNAS1mxhI5ZwrJDVlwwM/xektyaRCYVHApGKW/K3Li3/UHCDG5ceNzi/ecUbD2+A8nz
+	 ei4fdlMfePmYQtEOABWTc6JkmmUkygKutRa5hXV9ERx79c9cpgsHCiMGxmtwwAKrSbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqILzv6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A48st+ww;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACB7606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E96F606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqILzv6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417861F000DB;
-	Fri, 18 Dec 2026 13:24:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A48st+ww
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068391F000DB;
+	Fri, 18 Dec 2026 13:25:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600272;
-	bh=qbwLwxh9PCNxcR3qOkt+/bj1h7C21C5SsfQbDg2x/1A=;
+	s=k20260515; t=1797600308;
+	bh=xaX4xyZh5yKZtLWy4N+7SLZMrd1oh2/rWsuWeDVobZg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NqILzv6dO9e4OYXqY0g21XWbzvDsApe3inmrcr2r/T0eI8GHLv9sTRXJSotof3wSt
-	 xcYcCYRC8G6d4XfbV8Szp1RpGi3+Sa5/3oWlQ0Gl5GVAJE0DV6VhMAJWJEFUX0mjL0
-	 OwCuQiV3JslayrnQ/7MOEh04jwaXck1H3TgZ1X45URvlcIwq5yVp9EO+F8azMD4/gS
-	 rP+H7q3LKEFtCYSGvm9AiMBqA9UzcJrQf4vD3B09QgPP/0k5Tr6n+lc5jfscaPxe1s
-	 s1DRg/mWZ8EuVVv6dxDwQzN9vJVA0F0EqjhBnObWNjSPExpVGFvKxOCtRHLRrQMNNa
-	 7BNPqs8IqrBPg==
-Message-ID: <sashiko-outbox-277767@kernel.org>
+	b=A48st+wwxoRuIhrVqnzSQuuP3vzj0XfQ+sUltCdL1TneifrEEXhw8phSskaOn6DzL
+	 1WOiVrPEDqwBbLdJh+YwGXz5D8vfPdWOH1d0pGUgZOpORBNBcJiCV92Yjcur9jLZYj
+	 als0GFmlToX0Hr4NNdxkZMZUka1jh0iF7/+l8+INCskSi9+uZjD05T6Kxqp59RsSl3
+	 FLcMOWo7JT9c8JigKcd2k/KfNywJGqRjssuwIpN8ZYTz7pA+IA/Te+cpaQTWW+x8zu
+	 VN6C/2PNuncJ9CX+hGNfj/Jl9JXV1d7gFOMfabtODSHUiYV3S7pbpQzTZo+UvJxMXT
+	 sc7i33YBDu6Nw==
+Message-ID: <sashiko-outbox-277769@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 04/10] dt-bindings: display/msm: Document Nord MDSS
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: eliza-mtp: Add sound
+ (speakers, headset codec, dmics)
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nabige Aala" <nabige.aala@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261218-nord-drv-dt-v7-4-4c8863a69d98@oss.qualcomm.com>
-References: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
- <20261218-nord-drv-dt-v7-4-4c8863a69d98@oss.qualcomm.com>
+To: "Mohammad Rafi Shaik" <mohammad.rafi.shaik@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-eliza-mtp-audio-v2-2-d2783c6eb803@oss.qualcomm.com>
+References: <20261218-eliza-mtp-audio-v2-0-d2783c6eb803@oss.qualcomm.com>
+ <20261218-eliza-mtp-audio-v2-2-d2783c6eb803@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,78 +61,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:24:29 +0000
+Date: Fri, 18 Dec 2026 13:25:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: display/msm: non-canonical property order in Nord
-  MDSS example
+- [Low] arm64: dts: qcom: eliza-mtp: misordered lpass_vamacro and EOF
+  blank line
 --
 
-commit c17deb5e0569414b723c9dfdefc02c27d0b7b1d8
-Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+commit 9f8210b503c55dca4d4bc8eced81f04adb5b1e68
+Author: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 
-dt-bindings: display/msm: Document Nord MDSS
+arm64: dts: qcom: eliza-mtp: Add sound (speakers, headset codec, dmics)
 
-This commit adds a Device Tree binding schema for the Qualcomm Nord MDSS 12=
-.1
-display subsystem, covering the MDSS wrapper, DPU, and two DisplayPort
-controllers.
+This commit adds audio support for the Eliza MTP board, including the
+WSA8845 speakers, WCD9395 codec, LPASS VA macro DMIC configuration, and
+sound card routing.
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss=
-.yaml b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
-> new file mode 100644
-> index 0000000000000..db4379008c58a
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,nord-mdss.yaml
-> @@ -0,0 +1,409 @@
+> diff --git a/arch/arm64/boot/dts/qcom/eliza-mtp.dts b/arch/arm64/boot/dts=
+/qcom/eliza-mtp.dts
+> index f5980516eae1e..dd79f63c363e2 100644
+> --- a/arch/arm64/boot/dts/qcom/eliza-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/eliza-mtp.dts
 
 [ ... ]
 
-> +    display-subsystem@ae00000 {
-> +        compatible =3D "qcom,nord-mdss";
-> +        reg =3D <0x0ae00000 0x1000>;
-> +        reg-names =3D "mdss";
-
-[ ... ]
-
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <1>;
-> +        ranges;
+> @@ -671,3 +895,12 @@ &usb_hsphy {
+> =20
+>  	status =3D "okay";
+>  };
 > +
-> +        display-controller@ae01000 {
-> +            compatible =3D "qcom,nord-dpu";
-> +            reg =3D <0x0ae01000 0x8f000>,
-> +                  <0x0aeb0000 0x3000>;
-> +            reg-names =3D "mdp", "vbif";
+> +&lpass_vamacro {
+> +	pinctrl-0 =3D <&dmic01_default>, <&dmic23_default>;
+> +	pinctrl-names =3D "default";
 > +
-> +            interrupt-parent =3D <&mdss>;
-> +            interrupts =3D <0>;
+> +	vdd-micb-supply =3D <&vreg_l11b>;
+> +	qcom,dmic-sample-rate =3D <4800000>;
+> +};
 > +
-> +            clocks =3D <&nwgcc NW_GCC_DISP_0_HF_AXI_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_AHB_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_LUT_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_MDP_CLK>,
-> +                     <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-> +            clock-names =3D "nrt_bus", "iface", "lut", "core", "vsync";
-> +
-> +            assigned-clocks =3D <&dispcc0 MDSS_DISP_CC_MDSS_VSYNC_CLK>;
-> +            assigned-clock-rates =3D <19200000>;
-> +
-> +            operating-points-v2 =3D <&mdp_opp_table>;
-> +            power-domains =3D <&rpmhpd RPMHPD_MMCX>;
 
 [Severity: Low]
-Should interrupt-parent and interrupts in display-controller@ae01000 move
-after clocks and clock-names (and assigned-clocks/assigned-clock-rates),
-before power-domains?  Canonical DT property ordering puts interrupts after
-clocks, matching the parent node and the sibling displayport-controller
-nodes.
+Should &lpass_vamacro be placed alphabetically between &i2c3 and &mdss to
+match the rest of the label overrides in this file and the ordering in
+Documentation/devicetree/bindings/dts-coding-style.rst?
 
-In display-subsystem@ae00000, ranges should also move immediately after reg
-and reg-names per Documentation/devicetree/bindings/dts-coding-style.rst and
-scripts/dtc/dt-check-style.
+This hunk also adds a trailing blank line at the end of the file, which
+triggers git diff --check warnings.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nord-drv-d=
-t-v7-0-4c8863a69d98@oss.qualcomm.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-eliza-mtp-=
+audio-v2-0-d2783c6eb803@oss.qualcomm.com?part=3D2
