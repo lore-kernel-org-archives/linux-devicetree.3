@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619266;
-	b=v7PCzV6xVMybg6BlAU9sclxIyXxSJEbJ5YxRO/1xeAsfcngw2wAr0DQomzVNjotfBdvg
-	 FLwYCSN1YXGVLvCMeUOsIOHytXLHh8E03t8ADKNH8bulOpK27iG4abRWyyP0P6BQPaoC9
-	 xTYiIxTLZc8sAPikzEBaoiEGAmop0OdV/rVV7Fwd02ZjDnDPY3XCswS6NfdpNddTus99p
-	 06tAzlH4timQGd8ue9xqJDg4fQjluoHupofeRBd8njQ0GMT+VPOC/7824ppExIx1K+Zum
-	 zCkAga4XCobga+EdjtZcEgOpVzQac1dr0B1cWKjrVq9OwmJHDonlZItG1mRmVsFgVBA==
+	t=1797619481;
+	b=zuOwyxG4M6N5WBdBbWJZY9SN73ZWFuRf73Ten3Us0cksjuynUUNFz5P0ADRYfkhZqKQF
+	 Lbbw0OlgWJzG5ZifFj10dQGAZsIetBoPYvxql57s4xp1IhbPHEvhOBgfj44Bcl1HpE2OM
+	 /2Eh87mjn9R/vMXLdJE4NwQMzCTI8ab+wOUTrQffuTChCa8b+3JT6CE+FXlQgzeSEc5Rm
+	 Duj2wqnCJjG+maT/u1xdIOZ0XgW5Rx3nCgaa9DF9m1Slrt9T91Ia+HKlwUi548pgtDj35
+	 IM40ZKhvG/SrFn41yRFvprv0gQU8j9ruFV8nVbM7vxk/uCwJNlVSypechfSzMwHfYJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619481;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z3GxqH/58aNu3fwXHvujlDvKv4ymCWAtQzg7dbff6jg=;
-	b=2B8jA4V6RgozLf5Ya2v5Q9UOco0G5M6JzBRIdI2H4bgrcs+iBMWv+KMGbaKpOByXImtL
-	 Q1/rvkG+/P10h4r75MaR+7MLpJcWP5br2U8Do0BvAqPUGDShcGkLv6ixWbSQbebKmXNz5
-	 irqVvo94WAx00KrU4CscImJaNDnoCwbZtuLo2WLeS/PTJhknpbwD318QJVuu+Mu3SZU+i
-	 mYjtBmjHOMTzY6AWbx0+tQ5PkU3Wl57Umruy4RyZj1CbkaPla89LS8TDH3JKowd8rehSi
-	 WR/1Af8d8v6ByjYmSE4CQDFPsbJtFeuPL8k0c9wR++zgZ48Y+qQin9UeIUDiMzx1mQw==
+	bh=xMobrSjLYCopeEfva/4mHS0NddLBE5Vc0ls2uih/PEE=;
+	b=Czz4MsWjkU0tFV+UhUQkV2WZgv2MqMLvMyCZtpDeJT8kzvvsP7NEIla226lykHamVJ05
+	 EicYVAwOXcpWP3T4qbjpwRox7dSBqOlfCAUM6GPvn1QmGVvH4rDr+zEyEwP+g/q+XJ4tz
+	 bcrzh0xsMtFL33RRvb5+3RkiVMmTg+LWLSf8YV6AgNaX7Sb5LXcWMp+Wuzr6g0PEgKFO8
+	 uZuIAa9qyfNwrYWvtRQ5fUFh8hossN8kO/hqRW+jz8qfEzEu/BXqnyvDxbcUWxSkVVdQm
+	 NLTkrFpVsBQ6IqqCL7KS9LYo5+dOzsCb03fOujZ/prbYALjxSGmYCnHQ4tDBonYz/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3KQgQTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLEoiojl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02539606A32D;
-	Fri, 18 Dec 2026 18:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDD3606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3KQgQTv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD4D31F000D9;
-	Fri, 18 Dec 2026 18:41:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLEoiojl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A3E1F000D9;
+	Fri, 18 Dec 2026 18:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619265;
-	bh=Z3GxqH/58aNu3fwXHvujlDvKv4ymCWAtQzg7dbff6jg=;
+	s=k20260515; t=1797619481;
+	bh=xMobrSjLYCopeEfva/4mHS0NddLBE5Vc0ls2uih/PEE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m3KQgQTv9GEJRlcv9tQx+z1JNajrs9GD92LTKg8gsjoJGt+4SDxjcgNovfjh4nUAa
-	 pSqnJvBIB2zR+fFh1QeUTMHPknoWbZFt0E8rY7Zvnz7LhhZNYF+RxwCZA3LVgZhN98
-	 0zdiFcoPq+mzSmwl8GXLTMjjCH8IZhu0CsAp/wGmIIZp6v/8wq8nyVLoc3j8dGuP6h
-	 aKe53SzlJR8U4O6pJCNIaMjALZ2CqLzuwuepBIsGzLP/DzjOp7Dp+8Abq/fOd/MWif
-	 6EVpJzoEpafaEYk/8gojZv/jMTWoGZVtloAjoMHTZplwmmhT5rkMFXV6n0glU/FVrF
-	 50v5D3CZ33w4g==
-Date: Fri, 18 Dec 2026 18:41:00 +0000
+	b=RLEoiojl6QuKaf8w9/glsGUV14kmwdEg4Ujf+m1gcAfGWW8/EhF2LG50zUY4DTq2B
+	 g0fVl7N/IlAJAZC5FG7KutYLYZr9sTyh49t2cE6KLUEerFrC8XPKhT/uIDYAcDr3vF
+	 KPPV+zH/9amp5HujQCLxScUFrDjnhTG9hxycEeG27Vgqb1wi7eSiwQxO0aCWnEzscV
+	 brBSLDT413F4sdxxPN8m/HsVEofcEum+Q9KOCUrokn+a/unApd0wv9H0mkPeLc1rSH
+	 kCeiAYZcsDDy8B1sprPJfaggyEUiFi91YEIgm955aTVXJWXNFvbphbRviOufVpW4xz
+	 gKdGWiKPvt9bw==
+Date: Fri, 18 Dec 2026 18:44:36 +0000
 From: Conor Dooley <conor@kernel.org>
-To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: ao.xu@amlogic.com
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Jun Chang <jun.chang@metanoia-comm.com>, Lee Jones <lee@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: add Metanoia MT2824 CFG system
- controller
-Message-ID: <20261218-prepay-decorator-4f986c48552d@spud>
-References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
- <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/5] dt-bindings: display: meson-vpu: allow RDMA interrupt
+Message-ID: <20261218-untimed-program-83de1e814a4e@spud>
+References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+ <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,26 +69,26 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Xa8P5EEikJUsLIU3"
+	protocol="application/pgp-signature"; boundary="TobaypPxrBR3Lg7b"
 Content-Disposition: inline
-In-Reply-To: <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+In-Reply-To: <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
 
---Xa8P5EEikJUsLIU3
+--TobaypPxrBR3Lg7b
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 pw-bot: not-applicable
 
---Xa8P5EEikJUsLIU3
+--TobaypPxrBR3Lg7b
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV+PAAKCRB4tDGHoIJi
-0mYQAQCluSATF2cZqlBviKIjUeKcJyqAYfAekADuI6FH0fHDDQEAruseKDacNIpe
-QpN8xmzT58jn8/cx58yqOg4xBikBYwk=
-=J9ar
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV/FAAKCRB4tDGHoIJi
+0vaAAQCF4dJ/NSyDNzFg6DQa77Hef4Dybi3p0cok6m69j81aQwD/QGtDdv8pwBIQ
+X4LtmGYD5D3DAhvL2OazSv7rsB5jQg8=
+=oWMs
 -----END PGP SIGNATURE-----
 
---Xa8P5EEikJUsLIU3--
+--TobaypPxrBR3Lg7b--
