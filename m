@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602270;
-	b=RpcYnZ6mXPS+AHQ1yBMyLy8sd/AMY3ccUeiVnTzKa+2kEhjcOFb98mQ3hp6C/aoAvan4
-	 8pbGKHcKp7t8MxKHPf5zWVZ7Ht6x83hHClgmuRH6lIyFoAimSSNwacGUffkjENBf0TdAn
-	 lW+atXAWWjNcTGqX17NvccUuzc75FDjLcEjWq4XFHjQxZa65gUswoVRr+Omz2ahP9uTXV
-	 kyeo4h7FN91prJ0Rcuza9d741FVHS1RjlP4/Q6j4AuWkHgNodDmyyfXC+9ZbkUq0tpyxc
-	 B6I2NJP5KTDu/Zbgzty+SmrT9pxPJZqeoqViNG3BXphbY+RN5qNS7MNuA+4iOuT16Lw==
+	t=1797602291;
+	b=mnuywPqxXbrLRpIzUEDl+PN1HVRV9KVzgosi8xdnOJ9adVDp4P6jW0uAS5oEdF4hzYIX
+	 DHvNuiQcP0NjJfTnWWpec75dbOm+WLJlqG76qRq81aed7UK3A0ILukzyRRnZ892Lo1REu
+	 nFVSvgE1r52X9NLrVdcUHYfgp6rhArc+5tnr6wT13AZJdpmQo0S9Wrgd8nXQCNGr24C/2
+	 if/cguG3nkde5EgFQxO7F/NXz59LIINhbtswCDJs05iWFkFJqBs1PKOOHmswMQjANc7LB
+	 C5t9NyT88ifu9J975K0bMqS24lVFvHvnodRhgQZolbwNjVqbDdeKDPTTFPEA1NLDRjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602291;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/GlnmYtIcHc/qgz/Zo8ef61OQeahzG1T2aM1sMGGytI=;
-	b=DpuSTv8kIQSb+FJdlggLLvHdcLozzw9S3mtBf/4YTVRWUPDG9zYAXdTRilVPYgdeo3yl
-	 h1C2FXFV7G+YtFkKO1ZILwQCb1Q9UFxUXwXqQlhIgi7DMuoi8D1BYFSkJwBnhinRMp2OD
-	 yEPRYk7sJwV+R+qXjzXRZ17X1G3CFGH2Zvl4QK1xKPN1c/UE8HCezp/U6hP8ovKJiEMCf
-	 6N7mWuhCMPL0PkG9Zgowvv6epsCmWGiyCGbZgkzrU9EpraAbVxUo9DR58Jz4CWFaxRMnM
-	 6jcYQAI8gSyK+lW2JYIKJfiqr7kgIYruK13nJbIL3NxOXpIgQlmKPMyFRp36JfrJjzA==
+	bh=yP4hJlGmkd3PJzBC1J+EwJ2/W+s/vSRKG/ljScE7DYQ=;
+	b=FHd9lyapjDwFeoZNeR53H+tMOWh8TiK0UuwYmvCrUu/0omPhB3+1Q+6wm2kDjm2GbEhr
+	 Vjfdrzo+VB5507awf6gK+bsU1cyS67QiMrNuvJH2ThYtCRsqX8bzuf4i22nsXIxM8FxoU
+	 IUbD0ECEll5ED7Nh9dVgs7XMvKHB0rDgEUwBhUJwofZ28y6Kd3VDWyHZ/rNdiXAwBBamI
+	 uQDXcWQKgaWyB6DGtkPwZQc1PWx1GGCXmujFePyEumO4N8Tq3dSlNQSF+ZA5jqwiIC71K
+	 kxo5DBI4AxWYIG1DctVCJ90gzAAJr7FY0KexU2CCJWo9bo6jMuwB+GUw8BT+kRdE/XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW6EJkLF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVLSFGmR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C92606A32E;
-	Fri, 18 Dec 2026 13:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6DD606A33B
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW6EJkLF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2677E1F000DB;
-	Fri, 18 Dec 2026 13:57:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SVLSFGmR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262CC1F000E8;
+	Fri, 18 Dec 2026 13:58:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797602269;
-	bh=/GlnmYtIcHc/qgz/Zo8ef61OQeahzG1T2aM1sMGGytI=;
+	s=k20260515; t=1797602291;
+	bh=yP4hJlGmkd3PJzBC1J+EwJ2/W+s/vSRKG/ljScE7DYQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JW6EJkLFkrw13vm5Hk0CRu6XPjhMd4pBj4l48Lz0VXFsp2cZX7POtprQQiXgogqqv
-	 MLFlHwPg4O7PPpBz2VO2fikMzMBcXbC1EahA1O/naeuQdaQ0rqkrezJhRMazYT4JmL
-	 nC6QfjP39Wfa7dC0UDICabfeTEoGWa03+M0xekPRRRdXaXMccU1WN3BRujChojT3tp
-	 PyXRjiGxH2z74iPG3LsQdvTlL+D03UdUe87CYHPKrhUDTCjQvTJmoYwwN9owy/qked
-	 jBuq1XVNtLQWuQm6fDZBCWxB0NWyT60AhKj2poNGLRbFrgiceGSeMXaj1qrYw5Uomf
-	 IHDkeG7awflkA==
-Message-ID: <sashiko-outbox-277824@kernel.org>
+	b=SVLSFGmR/vYFWYRDkefmyxeXd4njsaxcnZ+NAzGq6sHZHNxfVGKVnINTHKMUzgtnj
+	 lTLitiChelyruo+VnIFw3y+a7Scxs8on302BapBaEjH3lHhJh6pPB5quEhWOpudrAV
+	 caoLu6HfRg6IRYWfQwwwqcruz1lpkAVaYaJgCu1IGZeuC2GUzT8Ypzq/vGWsfIre0s
+	 kkkaVacBrdjdfnt6vWVNcuudQP1V0V3ef0tluDMnv2RcGeEWL5AASeFnkLzRFmaQHt
+	 2GA6cglnnJJKbVvsExlbDhDqfr/VH1whCefMU4YWDC8p/gRcoATiIcqKsfYPpL8G2m
+	 8w5uOQSwy+v9w==
+Message-ID: <sashiko-outbox-277825@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc7180: Add GPI DMA
+Subject: Re: [PATCH 08/20] drm/meson: add common VPU block definitions
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erikas Bitovtas" <erikas99876@gmail.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
-References: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
- <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
+To: "Ao Xu" <ao.xu@amlogic.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-8-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+ <20261218-meson-vpu-pipeline-v1-8-f693ed1dc1d9@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,64 +60,46 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:57:48 +0000
+Date: Fri, 18 Dec 2026 13:58:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: qcom: sc7180: missing qup-memory interconnect on
-  SPI DMA nodes
+- [Low] drm/meson: VD_H_START() inner mask GENMASK(13, 0) exceeds 12-bit
+  FIELD_PREP
 --
 
-commit 24b4901feb397ed5c4a9c16c59b3f540ab42009c
-Author: Vitalii Skorkin <nikroks@mainlining.org>
+commit 6a09b04f5706c9c22f153eddfc42337316916bc9
+Author: Ao Xu <ao.xu@amlogic.com>
 
-arm64: dts: qcom: sc7180: Add GPI DMA
+drm/meson: add common VPU block definitions
 
-This commit adds the gpi_dma0 and gpi_dma1 controller nodes to the SC7180
-device tree and wires their DMA channels to the GENI I2C and SPI nodes.
+This commit adds meson_block_common.h with shared register field
+definitions, format mappings, and hardware configuration macros for the
+Meson VPU OSD and video blocks.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sc7180.dtsi b/arch/arm64/boot/dts/q=
-com/sc7180.dtsi
-> index 29e345a6a13fa..3019e5f53e91d 100644
-> --- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
+> diff --git a/drivers/gpu/drm/meson/blocks/meson_block_common.h b/drivers/=
+gpu/drm/meson/blocks/meson_block_common.h
+> new file mode 100644
+> index 0000000000000..745271caa130e
+> --- /dev/null
+> +++ b/drivers/gpu/drm/meson/blocks/meson_block_common.h
 
 [ ... ]
 
-> @@ -928,6 +951,9 @@ spi0: spi@880000 {
->  				interconnects =3D <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP=
-_CORE_0 0>,
->  						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
->  				interconnect-names =3D "qup-core", "qup-config";
-> +				dmas =3D <&gpi_dma0 0 0 QCOM_GPI_SPI>,
-> +				       <&gpi_dma0 1 0 QCOM_GPI_SPI>;
-> +				dma-names =3D "tx", "rx";
->  				status =3D "disabled";
->  			};
+> +/* VPP_POSTBLEND_VD1_H_START_END */
+> +#define VD_H_END(value)			FIELD_PREP(GENMASK(11, 0), value)
+> +#define VD_H_START(value)		FIELD_PREP(GENMASK(27, 16), \
+> +						   ((value) & GENMASK(13, 0)))
 
-[Severity: Medium]
-Should the SPI nodes also declare the qup-memory interconnect path now that
-they are wired for GPI DMA?
+[Severity: Low]
+Should the inner mask in VD_H_START() be GENMASK(11, 0) instead of
+GENMASK(13, 0)?
 
-spi_geni_probe() relies on geni_se_resources_init() -> geni_icc_get() to vo=
-te
-on the QUP-to-DDR path, and neither the GPI DMA driver nor the parent geniq=
-up
-wrapper votes on it.  Without qup-memory in DT, GENI_TO_DDR stays NULL and
-SPI DMA transfers place no AggreNoC bandwidth vote.
-
-On SC7180, both aggre1_noc (bcm_sn7) and aggre2_noc (bcm_sn9) have
-keepalive =3D false and use icc_sync_state().  Once sync_state completes and
-other masters on the same AggreNoC are idle, RPMh votes the bus down to zer=
-o,
-risking bus clock gating and SPI DMA stalls or timeouts.
-
-Adding qup-memory to spi0, spi1, spi3, and spi5 (<&aggre1_noc MASTER_QUP_0 0
-&mc_virt SLAVE_EBI1 0>) and to spi6, spi8, spi10, and spi11 (<&aggre2_noc
-MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>), matching the sibling I2C nodes, wou=
-ld
-keep the DDR path voted during SPI DMA transfers.
+The target field GENMASK(27, 16) is 12 bits wide, matching VD_H_END(), while
+GENMASK(13, 0) preserves 14 bits.  Any compile-time constant with bit 12 or
+13 set will fail the FIELD_PREP() build check, and at runtime those upper
+two bits are masked off anyway.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sc7180-gpi=
--dma-v2-0-60700ae295c5@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
+pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D8
