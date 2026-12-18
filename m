@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797630682;
-	b=TtXY7TslwEgEpk1YDWrv3712Bro97+zQB4Fn6isLBMc+FdvRuLjnirjSlGGJQ6eGcU0F
-	 aNVSl/cvRSfVIsRpm4I5w3/mtcCwfX9NN0oa/duXNu2MH7oiMvILkn7Qf/1jM7dwHu5P+
-	 WWJ5GgM82ubtqWGXKPNN3eAGZYhY765ZH2drEynp+uXavlJ82ABawU2cjRES5oTNWdnqP
-	 QmA1MlHuhXzvwPiR4gPele/JUNPmdQcghhHFxFZ7KxuKZPHR7u6vWLDep4dwByoGMmqju
-	 sHuSpLKTt8D11imz07CTSAhabNbflfmisjmJ3ryU1C9tAbwpoUCdlxAdZe+fJkxFr8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-	b=pz2H8mBSf0y9he8S0ma0xz8eunTFmPcrTwRSGlX8t9/u79XLfk9gqUMdoGuaaXeAejWl
-	 6RFnAzxPyuCJ9WRdUtOWVzb1MBOekqOdy1yZdZC3Kt51Btv+ZEvDXNgOOFLjSCRKCO1RY
-	 HfmJQRY77Nst8JnhO4hvM369iT7RAF0twV8dD6NdnaPBaeVOi5Yh98Qqoqt8Rzyr8p8BC
-	 yYIBbKXs6/W83SUmsJEuZOZ6Kn6/BLFcXzMAO9T8uzAIT2M1VCfyCBSGgdeWkUKI/Fdp+
-	 vfj+1iV6/1kMMUzR9P0MJcKjiHvprBnc47ohUfIwa7y8gL/t6Kh6B5G6Mzzk9b8D8Lw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797630896;
+	b=KWix181BdwFxYjhwMGjmhBhGsIBIAppHsd3Ts/u/BLjHRSrighcGzJJa2fPcH2AW63Tz
+	 8G8Bc8G316j+QoxiFz2/LPXTqxZSGz3NVoIMWF3M3veaYwShYD/oewcNKAy+wLz85n5zy
+	 ZXVhGa+1ffleSyHyt/y/wdc0ZeuY1UIV8J+QQTE/gqyDCbpP81B290bRU9dAOD8hVIBhB
+	 C7oQVBG0ACpm7t1b+3xCnIf21QRC/ZKiKVt/noLiX7YMFenHpVM3uSuuGEJPDbOjfZfwV
+	 DZmUCglAaqIAX0vrXJLTfhTwBAu0RMuGObB2Lt3wQrHw68a8re1qzL213A2wIpNzVFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630896;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=YswADQgdY1LVz6Cu7XwzKJEMx7kEdbEjpsjLICVaa6I=;
+	b=12qzZDJEA+TnkgrcyhPT3q4fmNabO7zFQcEOhYi0RiN/6uz64HPFlQNPq/PKowOuiaYY
+	 hd9t95PFI1bOaxJWguLDde8ZqyQHH56QUPcDR8IG5jV2yKLlK3wuOIn1RxMg0D+xlBI7J
+	 A9SB8QU3XLo1b/v6iFOUeCpNT8IxvuUcG+pE+QusUmbW/zVfeRRW4YpGu73/AvOqFdhch
+	 3KESLlkxFx5tNX/xVlQL6myqAYuwVPZv0JZv9i1kHN2bvCg9WuR+0X7Y2F/i+rr/ZCOOG
+	 l+UOi8lgPYYmtTrhlLLYtIkJauwjSWmli/EzTo3WHeJQUc5bmx1zDZAhbVPUiirGv9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEZqRDW9;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E15606A334
-	for <Devicetree@vger.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E15606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8BF606A32D;
+	Fri, 18 Dec 2026 21:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A8BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P5Maw209
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso3091298a12.1
-        for <Devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cDUScg3CHFrrzUcEcABXbSf0gxg4cCYf24m12yoD4JXfhZa6u5talLm0do5nCaybzV
-         AIg7guytJF6EjbfD+bPuhvrQdRbJJ+aZvYNjZfBAI0ovs2vBTGEQPxLYuGwsUrd0InXG
-         GDprVDBxsI2/mMYsUjyKtSwHODVEsXXOwuRLQqco534wZXUZoRWN+KhBv2dEQ1VOjZ6A
-         OeuU0ZM0l726U3U3IMTnPuOYvgl4smeB+2nnTYyLo7JnE38+RQQAKZH1T1t+HTVzuXxt
-         DIiSv7ZUqjawVgXCJ2rjFxWdY4iS7qwiOe3/j8jvl+AL1BwIau9w8Vmirgjk446nD9ol
-         /SFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        fh=kSh9Jiq+3EAfdn6rJPPptRnpxCuiy98n/n1G7vNnHWg=;
-        b=GY0YQjPSw2/c+aJyJTg5vzjJSmcid1h8D74P7MyhCl6LdJJDCCMFQY3R1gs5dfF8dl
-         NaPFFx70h5cy490otvOXk6JSduhMOALEN9FkCtaKr//Y75Evynjduw22f/ruq/i6vKRs
-         QVZ3nTZa9anlC1kKQ5JyS4fLR42SYvtVtuhXJK+EnuLUMW3Xy60pSRy8eSGcI5nHywdN
-         9vGyoUkBCTESr9ox4jgI+WUQpNCNoHN0p3rxx/hWRxzsBmY5oiHzwrKFwZvYAluvlfKu
-         Nzf745fHDMKtKMGlcp0yQWOKkRqZyHM8rduMQih6Q2YSDZmX+lSEHamXYyRlzQZmSBhU
-         WiTg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dEZqRDW9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=P5Maw209lG7IYFWUoK06chLCe13TacoM1moM88Qn4Ge2zObU5YsUGbiPd4qHONwgwn
-         beSrzJSp05APHsDi1m805SKM7xesNeUJv6Jj5Su4SwjvObpmec4o13gu3ULg37qXxmxr
-         ur9mITtyrKQMfZTJsIE273vRq9f/7Phw/YZMs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=GGm8GgHXSSDeTAK5S74U1y+zb73XBbm15iLtxgRjkUQ0ueo1Yp3/zp068Swrv1Syus
-         blWNLsTh4qertX8oEyu+B1xUBmMpItRtErmuUqShJSxbo9h/iyOqaotdKBCwUzkXkwu6
-         6d9AF4n40IyVqeVfemMxmwdncPMHZu5+avkfsmsmvMmHVHEbjLnGoUq7ZEiH6vCAkUWy
-         j3dME0PrACHCHnwokI0/jvniFn8olSfF5ksz4IRuAJJG4mPTSyzBUG6zLQt2M+Q9wj1h
-         npeCovWlHmGCZCJ7B2yNhRJZwwvNzN/NOzeVBf18g9mRgssC74dB7Gx5lbx+fSEiD6gt
-         TtZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPdeBEPngAU+i32eLF0Ay2reZmuRGCnOQQumCNoYShurYHzsEQjqiFpIrfWT6mFGIR3faDWHR4Ox07@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmYnac5qz4qBPK++iiCJa1l84454FHCpu4smwBc15+LUfunxO7
-	nv2Q86vSp1ixpvO7BXvmDNSRZr2XZJuDMMbjZc9lH7GMcMUheIaZVKJt8jpMM5FctQDW742wG+A
-	PYckVh/oBZMJkgEGCLQqwPPXq9exodGQSbe8uCQa6
-X-Gm-Gg: AZFdTZcr5Uoi49jYMusevMCI9c2LoeV7jbK0VX9xnTMeyNXvOCceGFsH/ejGZ4aQmR/
-	/G6LWPp3WfzaCXedU4XEcGaYsSl7M9z4IqCewRuj7QVD8Sftf+Fv13OGGq5OZ2yakuPXoIqwo+s
-	S2rSVLkkE8rlKdCu+U+QP02BmZZvPo6p4NafzwB6mca/wkL4uGm+Z4IBtKy3CuCT6erEeda0KqN
-	Oautv6lPNwjxkJkNXzrGvEmiSRzT5OD62BIhDmTDh02IjwNC9s3bPj/VX7hJBm54QC38sps8zHu
-	EgySRu4TSm+Lv77c6LjGpSZfYcSTyPb16h5w/avav766drw31hcOpJwwKSBadLomrjHPBaT4T+G
-	sn7jFAY7juE999JkP6oQ3fthY7yK+X4Yru2YTESF3vHW/zmKwkPDQg3sefnGZXgYcn4XLYgeMmn
-	fEdeinQAGHC9umE/8z
-X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
- 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
- 13:51:20 -0800 (PST)
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
-Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797630896; x=1829166896;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YswADQgdY1LVz6Cu7XwzKJEMx7kEdbEjpsjLICVaa6I=;
+  b=dEZqRDW94/idoP4AwUqBOMLkg1t25e4i5OoaGnjptzgyF4O6Ik+eAeh7
+   7XSukOUd5yAePnIrZ2YCnFikbHHSxlWDfEGTbxDVgY3S5vNZNQGXJmHeC
+   T4l328yuEeLFtMjQqwH6EGe6991Z4fCva8XaS9Ahc3m4QtvhPkOLqGHdi
+   MOAV+y4D8pSVWxdUTZz8Jtt9VbBE+tmrNRgbilpG9XK/irgPYnY0+R31C
+   wH0R21XTDNpp7Ab9mq6M8oBsvZOtB4U8QAxPlvUyrG1VXg3EnOKVoJr3X
+   rnyw3kE3L5LflU86nXmpTUM1GX78iajcyXajAGiNimZSIZIQt6D6SDeiq
+   Q==;
+X-CSE-ConnectionGUID: nYlbgYjHS8+OL7i26VAD7Q==
+X-CSE-MsgGUID: +MDcngoNQB+SqnYcLad2Rw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6828343"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6828343"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:54:55 -0800
+X-CSE-ConnectionGUID: 6VW38ThjQoSs6swcO1JB5Q==
+X-CSE-MsgGUID: 4lxIPUmRS+amJT8Mk0B2LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18137945"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:54:53 -0800
+Date: Fri, 18 Dec 2026 23:54:50 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	=?iso-8859-1?Q?Miqu=E8l?= Raynal <miquel.raynal@bootlin.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: temperature: tmp117: add support for HIGH
+ and LOW alerts
+Message-ID: <ayWrqvXrBs0YTk_v@ashevche-desk.local>
+References: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
+ <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,62 +89,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
-References: <20261113210918.356261-1-dianders@chromium.org>
-From: Simon Glass <sjg@chromium.org>
-Date: Fri, 18 Dec 2026 16:51:18 -0500
-X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
-Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
- sc7180-trogdor and google,lga
-To: dianders@chromium.org
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
-	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
-	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
-	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	workflows@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Doug,
+On Fri, Dec 18, 2026 at 03:53:33PM +0100, Thomas Bonnefille wrote:
+> The TMP117/116/119 chips allow the user to set an alert if the
+> temperature reaches a HIGH or LOW limit.
+> 
+> Add support for setting the high and low alert limits.
+> An IIO event is generated when the temperature crosses either limit
+> thanks to an interrupt on the Alert pin.
 
-On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+...
 
-> 1. It uses a checked-in `.fitconfig` configuration file alongside the
->    `.dts` files to select which DTBs belong in the FIT image and to
->    associate metadata with each board's configuration in
->    `scripts/make_fit.py` [1].
+> +	return i2c_smbus_write_word_swapped(data->client, reg,
+> +					    clamp_t(int, val, S16_MIN, S16_MAX));
 
-Thanks for reworking this - it is a lot smaller and simpler than v1.
+This is not good, why _t variant is in use? clamp_t() should be very rarely
+used with a good justification (because it kills compile-time type checks).
+Wouldn't simple clamp() just work here?
 
-On v1 you said the list would need to be updated in parallel with the
-Makefile but you didn't see a significantly better way to do it, and
-that you wanted the list to limit which DTBs get compiled. Both are
-fair, but the trogdor file shows the cost: it holds nothing but the 47
-section headers already listed in qcom/Makefile, so a new trogdor
-board added to the Makefile is silently left out of the FIT unless
-someone also updates the .fitconfig file. Since you are reworking the
-format for v3 anyway (the dtb-dir section), perhaps a section name
-could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
-what is compiled, since the filter in Makefile.dtbs can take the same
-pattern with % in place of * and match it against all-dtb. A family
-with no per-board metadata then needs only one line, and lga can still
-use one section per board. What do you think?
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Regards,
-Simon
+
