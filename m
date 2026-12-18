@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602466;
-	b=goix8UQ3DQhyRXToN67NX3WNDG8EazQ1LywsVxPkHSEdF4BVzHf6bUXUgE6Z6ErF818A
-	 hVvS/rfQM1K+jStQtGXbUjNuGDAk5IY1rUxrlj/hdvbbiFw9BREhqRw5lyaF4T0nLmv21
-	 OORV5IFESYLEyZUoaYa3CmtN9MpL5sJl7h2gdiRUqHU8P2dPjCkXu54bpDS8Y0Ro5b0C7
-	 oCd3cf8LpeyaW1lA0HJS6vMQGy1EmX4cW9vnt7pPmBRIOV8UT37JsT3lk1JxrzgPRv+UN
-	 Diy1KggJLhRmIXNwcs9M8cARqd+iPaBHXM+AkSwc7a0fKSqi63/HSSrO+UiTu/4tNYw==
+	t=1797602467;
+	b=dndr0cPDvZrZw4TEYifQyKNpn1MnmUIomfN5GJLAzZ5YWulxCZIBA6gtsb/sbW0J/OET
+	 QCPmBJAlryCAadDiTV5QD2rbU/Zs2x1iZ7Lig7DfqF5MNBIR8GhzdFq3Xs+vdrFacB8Tt
+	 AEzQoJa/eXbQDdKsKHrq1t+Rsjf/WlHHn2PjMapS+kGYP3mtgorsnR0mHxsQwY9pqRVpb
+	 W9LmOZzQ7wPWN/FNwI0fbdYvEXyCfPP2oawKgAPwbGtcC4JS1Z1qdvxOQd1b4n8DPGRLp
+	 x7W/1+t24NJ2qTQicAXMFr6Fa2TrZthC109afNGVnyHlwpRQ6Gqjx2+9RvTg630OzoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602466;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=20rwGHftzQa/U6NUw4bgIunyERSOpmQ5Cm0YFXTVqls=;
-	b=yp/JWowDqenn4bGiSoH4PWY9ki4zff+cI6sC0JbXAagHU4ZfKOjCaPc8WLiTQRk8ocZ6
-	 kdC9A0aGP7/BLqI/GdN04F/KfnHoGRSV+4hOQ0VsIiyqC2fDp2vL7UJluLJNrOgm6VCi0
-	 8yh3hmoDrcHxHG49cKtKcT/WYPgmc+wSLR3F/l80iSTrf3um0gkESegcAaDujj5VeNIhe
-	 weH3+GjDTl8HkRG3vGQFW4K77SoLtUzvjIp6r35A+buFxj2N3cphJloXhdfAhuPh52SS7
-	 sl/72f7/0CGX3nsV43FeaDWwZ+/tUxDmVb9prOmTvaYMk329XrVVmVM+GwZIzL/OS2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VNKlIEzumKJunJJ0reHHIVHg4xkQuG57MUi+hmb59bs=;
+	b=QoLF/DaFR7k4Fw1HYmpezahGppj3GWzbo2Q/ppiW1k0ynZzrPGaU8n2QTpAP6zfgAoT6
+	 bnJd+MY2VqugHBRN28/2ClRkq36nOatjFu/2WoutQBFepQ5D4S5b3UfnKuBzWwxfKYhKB
+	 lm+mcTy/wcpgQQFxIxlgNjvfsFm8F7S+MmC5Faep3ms9hOg34MxDOS7rK8aMJIIxQx9QF
+	 Bo6+XlA5SUH3xnwLGxRJL6D5US4paRfOBc1mstAWLC6pIcnD2tDP2glvGGSRyVjhwCI5n
+	 P8avXkuxC3UTB6/whxwnNTWicz8KXK+JjNZxCDp9baUCX0iivUT8c61ZAiKcMsQJH4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KayMqKxd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FEpgGBdg;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251EF606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CF9606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CF9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KayMqKxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673291F000DB;
-	Fri, 18 Dec 2026 14:01:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797602465;
-	bh=20rwGHftzQa/U6NUw4bgIunyERSOpmQ5Cm0YFXTVqls=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KayMqKxdQzOT1K0tdxO2AZwjDa4TEFTwbP8GAvdGi0bpPf8Bj/BxeO6/AgMvPuXTb
-	 m1C7xaUOPg228tXWKN2ZTmdSJsXtOpUzyiScMAOD4FniOuSkpzvy4Gaf2HnDYDWCbd
-	 c/LCg6qVqidx/Mra1Lg1kTudIpQPCuhfsdlsSUmBK5nk97l/Sjhq+8dtffM90sVOe+
-	 +C5OdJ0POHB0uN/bCL8csjz28Ww+WMlvb4fsQsh205muplCV6E9b42ArkS54L6UM4n
-	 u1A7TnWQ5UJbtDQcmzBtv/08odI4LEJ/FzgdfpqXogg+e/VRuLjwFmhNKHeDJ4vm8/
-	 CdK6BNYkm5ICw==
-Message-ID: <sashiko-outbox-277830@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 12/20] drm/meson: add OSD scaler block
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ao Xu" <ao.xu@amlogic.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-12-f693ed1dc1d9@amlogic.com>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-12-f693ed1dc1d9@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FEpgGBdg
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a43c0b706so2970421eec.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 06:01:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797602466; x=1798207266; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VNKlIEzumKJunJJ0reHHIVHg4xkQuG57MUi+hmb59bs=;
+        b=FEpgGBdgNSrpj/heDvplMvuweiwihZvYGc4RAo9Eq00KPThdLx3cGj3rdRJSkIxh8Q
+         2XzK7RjLLPmcQsn0t+PlBtl9gKoOOJ4i/GGTOOjH4qC+WBZK6nnMzx7hg7x8vvmwN2it
+         9ncA7EJQFKse8fIZg5wLoEpnA+a1fO6lRauVQFbOkOYls92tPsqT/spQncSHkeBP+hXZ
+         9dwKr5GdKyumDQFaLIn1YUDhJuBeFLdLLUnrVmkUnev2CN5wovdVMl7flrssOkqkcl3G
+         6QHDcTbgT7QrbRGJdG/VQqQtyGUc1HzDzCTx9Rjd+1IG9SojQ6yaIywElAtmASA55pCk
+         TWfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602466; x=1798207266;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VNKlIEzumKJunJJ0reHHIVHg4xkQuG57MUi+hmb59bs=;
+        b=XlRVRWcWSo6ey+jF1IndH67j0Y8kuYWRh2XJXiURGZxleAiIGxltFe32D7tMIKpuIo
+         /E1uImP5UARwoy7coVBQuHg81silXbxKc3lFu9fK38RFm6sfYDVLwa5WJNioWbbnhMiI
+         wZ1neOI31lEWmBSvv+CJ+zDkfqIS7+Ns0gCL9QTsG+Ji2hnr5VCHj9+DusxmqA7mQaQy
+         Tu0bsCqRuCX73PSMcLwMNvAtl7fJYoR04moda/0OTY79IKWg6B22RFU7GwZKxCjXFShx
+         +iOQ6eWLLCrR1/s7n6L17JNNCXNgqGxWv66uBJbw+cmA01i21oGHFtqQo51P8vbs96V8
+         KXsw==
+X-Forwarded-Encrypted: i=1; AL+hErE2aa2OFHf2BLxe0a1Q6FwK0BHw8aFpIuXI8jBS8I2leewGRpjH+gZqGoZp5swVda47EyYYMeTf4ZY8@vger.kernel.org
+X-Gm-Message-State: AB4q+uENvzhTMKK6YEHAzJyJdX1NhyDI2U6lY+mmaEBixCzl+9w7+OeY
+	jAsWXfs4YHje1qaCbp1kpjUDp/JIRx7kD0dlXRayycP7VDI2OqWIlSrn
+X-Gm-Gg: AZFdTZfaOwl0yUWWKCFzB7ps3URJ1IVIVvPLmBQl57KNhUtOI27I7jXeLwqCoLIMqjj
+	8+epWyPTHXOq5A6OjWl5IdL/aCzTUbLHCQB0XY9aQdvVNRGIsBBvqoP1X+7FGZWmp/yQN/ZRjDn
+	RwRUTkzF9KMB20GnVEpYK96a1GCm00B36X9qF+5sbwRTfkoiqHOj8Kcbaief5DrDPE+LZTRf9Mk
+	7rdPW/9uLaS3zg72pAAr19oa7nxeMYXUOnTykLfiGR45Ki1GGnhqKKwCkD5YfIcmi6LHHOUbroa
+	PFt1pAaObnJzYrqw+XhaIGMrqCG3uK3OBVXHYxYLnZA43JWogXEkEZje6MeyGIDLqkrfusjDjag
+	y8SzF0oCvzYQlwdcJodjlR/lRQW75y/9qjbYW3B/uLD2kt25Cwt6mxwAEVEbmPcAuDGuCTVozek
+	AMbXD90RtE/s/7ZUhs2XTuOlwZw4bpreuFqAs+X4s50huRkRNGxoD1YGMcxi8u9I0KvGybOTYpK
+	BcsGun8q97YLvxQeMPT8/w0EAq4p/V0HTjQ9AyVzrUGRbuyHn03U58giDwS+R0Fl20HCFi8opdO
+	hVCyYTPB0uiFxwyeSClduBicSbRPgcWpPQWAxlLgB467MPf2TSHtFKOoJAyAdigo8Rxy4yJSm03
+	1Vo4xA8Y9bS8QctdTPLwvNvl7gfl8Rw9UVJoKxrZA/eOS
+X-Received: by 2002:a05:7301:3c0e:b0:387:428e:611e with SMTP id 5a478bee46e88-38a725fc313mr6355151eec.23.1797602466307;
+        Fri, 18 Dec 2026 06:01:06 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a801:4013:6475:f87e:217f:a218])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm32284403eec.1.2026.12.18.06.01.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:01:05 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	alexander.stein@ew.tq-group.com,
+	maudspierings@gocontroll.com,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH 1/4] arm64: dts: imx8mp: Reference existing LDB endpoints in overlays
+Date: Fri, 18 Dec 2026 11:00:51 -0300
+Message-ID: <20261218140054.34765-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,287 +102,207 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:01:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/meson: meson_osd_scaler_setup() uses unhalved dst_h in
-  interlaced mode
-- [High] drm/meson: RDMA write overwrites scaler filter coef index in
-  place
-- [High] drm/meson: meson_osd_scaler_init() RDMA writes discarded before
-  commit
-- [High] drm/meson: divide-by-zero on zero dst_w/dst_h in
-  meson_osd_scaler_setup()
-- [High] drm/meson: ignored RDMA errors drop or wedge pipeline atomic
-  commits
-- [Medium] drm/meson: meson_osd_scaler_init() ignores RDMA write/append
-  errors
-- [Medium] drm/meson: meson_osd_scaler_init() omits disabling OSD scaler
-  registers
-- [Low] drm/meson: meson_osd_scaler_init() programs VD1 scaler and VPP
-  registers
---
+The EVK and TQMa8MPxL LVDS overlays repeat numbered LDB port nodes
+without reg properties. DTC checks overlays before applying them to
+the base tree and reports unit_address_vs_reg with W=1:
 
-commit 7cbede581b16e435e0fa044e1e1d0b225dfd0f30
-Author: Ao Xu <ao.xu@amlogic.com>
+Warning (unit_address_vs_reg): /fragment@4/overlay/ports/port@1: node
+has a unit name, but no reg or ranges property
+Warning (unit_address_vs_reg): /fragment@4/overlay/ports/port@2: node
+has a unit name, but no reg or ranges property
 
-drm/meson: add OSD scaler block
+Target the existing LDB endpoints directly and set their remote
+endpoints. The base tree supplies the port numbering.
 
-This commit adds the OSD scaler VPU block implementation, covering filter
-coefficient setup, block initialization, and per-frame scaler register
-programming via RDMA.
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ ...x8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtso | 18 +++++-------------
+ .../imx8mp-evk-lvds0-imx-lvds-hdmi.dtso        | 10 ++--------
+ ...x8mp-evk-lvds1-imx-dlvds-hdmi-channel0.dtso | 18 +++++-------------
+ .../imx8mp-evk-lvds1-imx-lvds-hdmi.dtso        | 10 ++--------
+ .../freescale/imx8mp-evk-mx8-dlvds-lcd1.dtso   | 18 ++++++------------
+ ...x8mp-tqma8mpql-mba8mpxl-lvds-g133han01.dtso | 18 ++++++------------
+ ...mp-tqma8mpql-mba8mpxl-lvds-tm070jvhg33.dtso | 10 +++-------
+ 7 files changed, 29 insertions(+), 73 deletions(-)
 
-> diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c b/drivers/gp=
-u/drm/meson/blocks/meson_osd_scaler.c
-> new file mode 100644
-> index 0000000000000..921e09a688c8b
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/blocks/meson_osd_scaler.c
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtso b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtso
+index 4008d2fd36d6..aeed0b4fdafd 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-dlvds-hdmi-channel0.dtso
+@@ -27,18 +27,10 @@ it6263_lvds_link2: endpoint {
+ 	};
+ };
+ 
+-&lvds_bridge {
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&it6263_lvds_link1>;
+-			};
+-		};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&it6263_lvds_link1>;
++};
+ 
+-		port@2 {
+-			ldb_lvds_ch1: endpoint {
+-				remote-endpoint = <&it6263_lvds_link2>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch1 {
++	remote-endpoint = <&it6263_lvds_link2>;
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-lvds-hdmi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-lvds-hdmi.dtso
+index 9e11f261ad13..58448837df6c 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-lvds-hdmi.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds0-imx-lvds-hdmi.dtso
+@@ -17,12 +17,6 @@ it6263_lvds_link1: endpoint {
+ 	};
+ };
+ 
+-&lvds_bridge {
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&it6263_lvds_link1>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&it6263_lvds_link1>;
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-dlvds-hdmi-channel0.dtso b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-dlvds-hdmi-channel0.dtso
+index af2e73e36a1b..f9366721b084 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-dlvds-hdmi-channel0.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-dlvds-hdmi-channel0.dtso
+@@ -27,18 +27,10 @@ it6263_lvds_link2: endpoint {
+ 	};
+ };
+ 
+-&lvds_bridge {
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&it6263_lvds_link2>;
+-			};
+-		};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&it6263_lvds_link2>;
++};
+ 
+-		port@2 {
+-			ldb_lvds_ch1: endpoint {
+-				remote-endpoint = <&it6263_lvds_link1>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch1 {
++	remote-endpoint = <&it6263_lvds_link1>;
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-lvds-hdmi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-lvds-hdmi.dtso
+index 527a893a71b2..a1a0feec7db0 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-lvds-hdmi.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk-lvds1-imx-lvds-hdmi.dtso
+@@ -17,12 +17,6 @@ it6263_lvds_link1: endpoint {
+ 	};
+ };
+ 
+-&lvds_bridge {
+-	ports {
+-		port@2 {
+-			ldb_lvds_ch1: endpoint {
+-				remote-endpoint = <&it6263_lvds_link1>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch1 {
++	remote-endpoint = <&it6263_lvds_link1>;
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-evk-mx8-dlvds-lcd1.dtso b/arch/arm64/boot/dts/freescale/imx8mp-evk-mx8-dlvds-lcd1.dtso
+index 1b71890d43d5..dc08bb286efe 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-evk-mx8-dlvds-lcd1.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-evk-mx8-dlvds-lcd1.dtso
+@@ -60,18 +60,12 @@ &lcdif2 {
+ 
+ &lvds_bridge {
+ 	status = "okay";
++};
+ 
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&panel_in_odd>;
+-			};
+-		};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&panel_in_odd>;
++};
+ 
+-		port@2 {
+-			ldb_lvds_ch1: endpoint {
+-				remote-endpoint = <&panel_in_even>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch1 {
++	remote-endpoint = <&panel_in_even>;
+ };
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-g133han01.dtso b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-g133han01.dtso
+index 129b02a69ccf..8d8998149c79 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-g133han01.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-g133han01.dtso
+@@ -52,20 +52,14 @@ &lvds_bridge {
+ 	assigned-clock-parents = <&clk IMX8MP_VIDEO_PLL1_OUT>;
+ 	assigned-clock-rates = <0>, <988400000>;
+ 	status = "okay";
++};
+ 
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&panel_in_lvds0>;
+-			};
+-		};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&panel_in_lvds0>;
++};
+ 
+-		port@2 {
+-			ldb_lvds_ch1: endpoint {
+-				remote-endpoint = <&panel_in_lvds1>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch1 {
++	remote-endpoint = <&panel_in_lvds1>;
+ };
+ 
+ &pwm2 {
+diff --git a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-tm070jvhg33.dtso b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-tm070jvhg33.dtso
+index f6aaad91d7f8..5dfeacd5dae1 100644
+--- a/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-tm070jvhg33.dtso
++++ b/arch/arm64/boot/dts/freescale/imx8mp-tqma8mpql-mba8mpxl-lvds-tm070jvhg33.dtso
+@@ -42,14 +42,10 @@ &lcdif2 {
+ 
+ &lvds_bridge {
+ 	status = "okay";
++};
+ 
+-	ports {
+-		port@1 {
+-			ldb_lvds_ch0: endpoint {
+-				remote-endpoint = <&panel_in_lvds0>;
+-			};
+-		};
+-	};
++&ldb_lvds_ch0 {
++	remote-endpoint = <&panel_in_lvds0>;
+ };
+ 
+ &pwm2 {
+-- 
+2.43.0
 
-[ ... ]
-
-> +static void meson_scaling_filter_coefs(struct meson_rdma_channel *rdma_c=
-hannel,
-> +				       const unsigned int *coefs,
-> +				       bool is_horizontal)
-> +{
-> +	int i;
-> +
-> +	meson_rdma_write_register(rdma_channel,
-> +				  VPP_OSD_SCALE_COEF_IDX,
-> +				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
-> +
-> +	for (i =3D 0; i < 33; i++)
-> +		meson_rdma_append_register(rdma_channel, VPP_OSD_SCALE_COEF,
-> +					   coefs[i]);
-> +}
-> +
-> +static void meson_vpp_write_vd_scaling_filter_coefs(struct meson_rdma_ch=
-annel *rdma_channel,
-> +						    const unsigned int *coefs,
-> +						    bool is_horizontal)
-> +{
-> +	int i;
-> +
-> +	meson_rdma_write_register(rdma_channel, VPP_SCALE_COEF_IDX,
-> +				  is_horizontal ? VPP_SCALE_HORIZONTAL_COEF : 0);
-> +
-> +	for (i =3D 0; i < 33; i++)
-> +		meson_rdma_append_register(rdma_channel, VPP_SCALE_COEF,
-> +					   coefs[i]);
-> +}
-
-[Severity: High]
-Does meson_rdma_write_register() overwrite the vertical coefficient index
-entry in place here?
-
-meson_osd_scaler_init() calls each helper with is_horizontal false and then
-true into the same RDMA buffer.  Because meson_rdma_write_register() looks
-up the register in buf->reg_map and updates the existing slot in place, the
-second call overwrites the first VPP_OSD_SCALE_COEF_IDX (and
-VPP_SCALE_COEF_IDX) entry from 0 to VPP_SCALE_HORIZONTAL_COEF.
-
-When RDMA replays the buffer, vertical filter coefficients are never
-programmed and 66 writes overflow the 33-entry horizontal coefficient port.
-Using meson_rdma_append_register() (or direct MMIO writes in init_block)
-would preserve both index writes.
-
-> +static int meson_osd_scaler_init(struct meson_vpu_block *block,
-> +				  struct meson_vpu_pipeline *pipe)
-> +{
-> +	struct meson_rdma_channel *rdma_channel =3D pipe->rdma_handle;
-> +	/* Set horizontal/vertical bank length and enable video scale out */
-> +	meson_rdma_write_register(rdma_channel, VPP_SC_MISC,
-> +				  VPP_VSC_BANK_LENGTH(4) |
-> +				  VPP_HSC_BANK_LENGTH(4) |
-> +				  VPP_SC_VD_EN_ENABLE);
-> +
-> +	/* Enable minus black level for vadj1 */
-> +	meson_rdma_write_register(rdma_channel, VPP_VADJ_CTRL,
-> +				  VPP_MINUS_BLACK_LVL_VADJ1_ENABLE);
-> +
-> +	/* Write in the proper filter coefficients. */
-> +	meson_scaling_filter_coefs(rdma_channel,
-> +				   vpp_filter_coefs_4point_bspline, false);
-> +	meson_scaling_filter_coefs(rdma_channel,
-> +				   vpp_filter_coefs_4point_bspline, true);
-> +
-> +	/* Write the VD proper filter coefficients. */
-> +	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-> +						vpp_filter_coefs_bicubic,
-> +						false);
-> +	meson_vpp_write_vd_scaling_filter_coefs(rdma_channel,
-> +						vpp_filter_coefs_bicubic,
-> +						true);
-> +	return 0;
-> +}
-
-[Severity: High]
-Are all RDMA writes queued by meson_osd_scaler_init() silently discarded
-before reaching hardware?
-
-meson_vpu_pipeline_init_block() calls init_block without starting or
-flushing the RDMA channel, and the first meson_vpu_pipeline_atomic_commit()
-calls meson_rdma_start(), which resets ch->buf[ch->pending] and wipes all
-unflushed entries.
-
-Because meson_rdma_channel_config() only supports hardware IRQ triggers
-such as VSYNC, probe-time initialization before VSYNC cannot be flushed
-synchronously through RDMA and needs direct MMIO writes or a synchronous
-commit path.
-
-[Severity: Medium]
-Should meson_osd_scaler_init() and its filter-coefficient helpers check the
-return values of meson_rdma_write_register() and
-meson_rdma_append_register()?
-
-Both functions can return -ENOMEM on buffer exhaustion or GFP_ATOMIC xarray
-allocation failure.  If a mid-loop append fails, that tap is rolled back
-and dropped while later taps keep writing to the auto-incrementing
-coefficient register, shifting the remaining coefficients instead of
-propagating -ENOMEM to meson_vpu_pipeline_init_block().
-
-[Severity: Medium]
-Should meson_osd_scaler_init() disable VPP_OSD_SC_CTRL0, VPP_OSD_VSC_CTRL0,
-and VPP_OSD_HSC_CTRL0 before loading the filter coefficients?
-
-meson_vpp_init() previously cleared all three registers during init.
-Without clearing them here, a bootloader-configured OSD scaler stays
-enabled while coefficients are updated and remains active if the first
-atomic commit does not use OSD1, because meson_vpu_pipeline_atomic_commit()
-only calls disable_block for blocks in old_st->block_mask &
-~new_st->block_mask.
-
-[Severity: Low]
-Should VPP_SC_MISC, VPP_VADJ_CTRL, and the VD1 bicubic filter coefficients
-(VPP_SCALE_COEF_IDX and VPP_SCALE_COEF) be programmed here rather than in
-the MESON_VD1_SCALER block?
-
-The VPU framework separates MESON_OSD1_SCALER from MESON_VD1_SCALER, so
-programming VD1 and VPP registers inside meson_osd_scaler_init() conflicts
-with meson_vd_scaler_ops and leaves VD1 uninitialized on any pipeline
-without MESON_OSD1_SCALER.
-
-[ ... ]
-
-> +	if (plane_info->interlace) {
-> +		dst_y =3D plane_info->dst_y >> 1;
-> +		dst_h =3D plane_info->dst_h >> 1;
-> +		vsc_bot_rcv_num =3D 6;
-> +		vsc_bot_rpt_p0_num =3D 2;
-> +	} else {
-> +		dst_y =3D plane_info->dst_y;
-> +		dst_h =3D plane_info->dst_h;
-> +	}
-> +
-> +	hsc_ini_rcv_num =3D hf_bank_len;
-> +	vsc_ini_rcv_num =3D vf_bank_len;
-> +	hsc_ini_rpt_p0_num =3D (hf_bank_len / 2) - 1;
-> +	vsc_ini_rpt_p0_num =3D (vf_bank_len / 2) - 1;
-> +
-> +	hf_phase_step =3D ((plane_info->src_w << 18) / plane_info->dst_w) << 6;
-> +	vf_phase_step =3D (plane_info->src_h << 20) / plane_info->dst_h;
-
-[Severity: High]
-Can plane_info->dst_w or plane_info->dst_h be zero here and cause a
-divide-by-zero?
-
-When userspace submits an OSD1 update with crtc_w =3D=3D 0 or crtc_h =3D=3D=
- 0,
-drm_atomic_helper_check_plane_state() sets plane_state->visible =3D false a=
-nd
-returns 0.  meson_vpu_pipeline_rebuild_plane_mask() adds OSD1 to plane_mask
-without checking plane_state->visible, and meson_osd_scaler_ops has no
-atomic_check callback to reject zero dimensions, triggering a kernel
-divide-by-zero on ARM32 or under CONFIG_UBSAN_DIV_ZERO (as well as unsigned
-underflow on src_w - 1 and dest.x2 - 1).
-
-Once interlaced mode divides by halved dst_h, plane_info->dst_h =3D=3D 1 wi=
-ll
-also yield dst_h =3D=3D 0.
-
-> +	if (plane_info->interlace)
-> +		bot_ini_phase =3D ((vf_phase_step / 2) >> 4);
-> +	else
-> +		bot_ini_phase =3D 0;
-> +
-> +	vf_phase_step =3D (vf_phase_step << 4);
-> +
-> +	dest.x1 =3D plane_info->dst_x;
-> +	dest.y1 =3D dst_y;
-> +	dest.x2 =3D plane_info->dst_x + plane_info->dst_w;
-> +	dest.y2 =3D dst_y + dst_h;
-> +
-> +	/* In interlaced mode, scaler is always active */
-> +	if (plane_info->src_h !=3D plane_info->dst_h ||
-> +		plane_info->src_w !=3D plane_info->dst_w) {
-> +		osd_sc_i_wh_m1 =3D SCI_WH_M1_W(plane_info->src_w - 1) |
-> +						SCI_WH_M1_H(plane_info->src_h - 1);
-> +		osd_sc_o_h_start_end =3D SCO_HV_START(dest.x1) |
-> +						SCO_HV_END(dest.x2 - 1);
-> +		osd_sc_o_v_start_end =3D SCO_HV_START(dest.y1) |
-> +						SCO_HV_END(dest.y2 - 1);
-> +		/* Enable OSD Scaler */
-> +		osd_sc_ctrl0 =3D SC_CTRL0_PATH_EN | SC_CTRL0_SEL_OSD1;
-> +	} else {
-> +		osd_sc_i_wh_m1 =3D 0;
-> +		osd_sc_o_h_start_end =3D 0;
-> +		osd_sc_o_v_start_end =3D 0;
-> +		osd_sc_ctrl0 =3D 0;
-> +	}
-> +
-> +	/* In interlaced mode, vertical scaler is always active */
-> +	if (plane_info->src_h !=3D plane_info->dst_h) {
-
-[Severity: High]
-Should vf_phase_step and both vertical scaler enable checks use the halved
-local dst_h instead of plane_info->dst_h?
-
-When plane_info->interlace is true, dst_h is halved to the per-field
-height, but vf_phase_step and the plane_info->src_h !=3D plane_info->dst_h
-checks still use plane_info->dst_h.  On 1:1 interlaced modes such as 1080i,
-both checks evaluate to false and leave VPP_OSD_SC_CTRL0 and
-VPP_OSD_VSC_CTRL0 (including VSC_PROG_INTERLACE) disabled despite the
-comments; on scaled interlaced modes, vf_phase_step and bot_ini_phase are
-halved.
-
-[ ... ]
-
-> +	meson_rdma_write_register(rdma_channel, VPP_OSD_SC_CTRL0,
-> +				  osd_sc_ctrl0);
-> +	meson_rdma_write_register(rdma_channel, VPP_OSD_SCI_WH_M1,
-> +				  osd_sc_i_wh_m1);
-
-[Severity: High]
-Can ignored RDMA errors in meson_vpu_pipeline_atomic_commit() cause
-meson_osd_scaler_setup() to write into an unreset buffer and drop frame
-updates?
-
-meson_vpu_pipeline_atomic_commit() ignores the return values of
-meson_rdma_start() and meson_rdma_channel_config().  Because
-meson_crtc_irq() signals flip_done on VSYNC independently of
-meson_rdma_irq(), the next atomic commit can run while the RDMA channel is
-still RDMA_RUNNING:
-
-CPU0 (atomic commit)              <hardirq>
-                                  meson_crtc_irq() [VSYNC]
-                                    complete flip_done
-meson_vpu_pipeline_atomic_commit()
-  meson_rdma_start() -> -EBUSY    (ch->state still RDMA_RUNNING)
-  meson_osd_scaler_setup()
-    meson_rdma_write_register()   <-- writes to unreset pending buf
-                                  meson_rdma_irq()
-                                    ch->state =3D RDMA_IDLE
-  meson_rdma_channel_config()
-    -> -EBUSY                     <-- frame update dropped
-
-In addition, if VSYNC stops after meson_crtc_atomic_disable() before the
-armed RDMA transfer fires, meson_rdma_irq() never runs and the channel
-stays stuck in RDMA_RUNNING.  On an empty commit with no register writes,
-meson_rdma_channel_config() returns -EINVAL while leaving ch->state in
-RDMA_PENDING, wedging subsequent commits in meson_rdma_start().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D12
