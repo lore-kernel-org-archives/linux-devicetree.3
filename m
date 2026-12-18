@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797611837;
-	b=BB77mS4HQaKvEUh9djmgkQCtk2b2CvYrv6xyC7D6P/0QEMxQCgfAcz1PW6dX91a/XYjB
-	 cIur494/BEiB1gYLTgt3k3RBD7IRdcQHGWZI2a7YjsMkQTnxErtHyuHtUuGzIPqleDHaL
-	 YFJEacp6202bWjIb6VcJdD3mezIpPZc+wCUR5Fo8cc/swE9sxlcqHBm9pKW9tqXKnDEOy
-	 TYxz8S/mcpYcCoXt4xLIBF9x3VCU5RpxI+zph7MSfMTKFHJxroTLVmaNjLfvj+GwLJ+x0
-	 BHwLeZIin4HZWd1R0co3bl8k8Pef9cSn9eyJoH5OchHQ5Dn+2HlfKuzZ/7vGDR5Fclg==
+	t=1797611876;
+	b=wOrELL12RvHzmtavkU2domPWLfi+J/0QiVFdaT2CZ5lX5Pw/LQhCPM59/6w88ofOfUJx
+	 XBSyCkMkiA2dz3lmvdRM1w5R/g/84zoSQqa0OVHtFvFVDHZ9N8SILTRQ/CFBenNcv9bXk
+	 zO9dI+XYzN7/8aiWiWTOFRgNLSz6rtdinot69wodnXNSscbygpf/Yb6ZhB26sywq1hgsU
+	 fuqBxEYJQMbtbm+7h5pgs3nlHSC9i+skrsy8KG54m2eAL21NwXRP6Ht+3scC7Kt2pTcB+
+	 LJAN3TnE9tcTvbiIJANdzbAEcFqwpjly42ZqC4GUQaS/PcMJt/CWbrXhtYi60v8j2Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797611837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797611876;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:References:
 	 In-Reply-To;
-	bh=OgXqm5wPq1xM9E28nxcQ8REV1vgIIYVStPwFE+eZ8ZI=;
-	b=klazFqQuqhUGRUbEug1z+CUY4q/C7IWuCVliQVAG3+hfr4LVjrO+icponHWx+N9uaqy6
-	 RLRMmuKaD+hHgPnUu1Iteixywu70cveDAnh5W+sbkDta7NX16uNz1uV7YlWTpwqlYE66B
-	 t2RUrXXhDE79fvw13NO5KSLiIS8edr4eqBLmWxSP/0Lil1Gfn0lFKdGbeQmSXX8hztPk+
-	 YqvCWgo5czg9VWZtE8UstgGdWzy5tmKpfCgSn7NzUfl+aZ/qBds6QBZPWZIcmwaNB52Kv
-	 wleRMckqq+KNE95ln2JmL8zjvlJuCqSJJlQXNBkugTmpVqL1Ab7ehWt3V05R0plYUQg==
+	bh=ppqOqmxTR39l+4HH/od/v8WoyBOUcMomF6GbUySLwT0=;
+	b=f2583OZN+9dRN3SZlcKPD1Gpd5o4CY/jofM4YTP30Fo+ye3AOZ34SiTkodQVDAaJM7bd
+	 dyxe1r6ji5rK6BvI7TfPPT+b5gs9bekjUyQ0XY1YfQlDSR23rONQsrW3zo1ZOu/QNs/gV
+	 7Syliv6rAZnU6vxkmHQOu00nqu7JdWbGckZrqEEhyzhs0ZQR4gCsNOH+WvgI9beYZIrlZ
+	 8V+wOSCRejib6zfAffkCWAaTSVmnMlIIo9KlkFMVqTa5TnVQVlG5Fdcxql8i2KDpG8Xjy
+	 SWU0T0ZOt7XGnJ3+Bda4AY6APxIewnf0G8mAvKJV87KLqHcnb4MtYORwxbeoKW1iZwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6;
-	arc=none smtp.remote-ip=95.215.58.50
-Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FSidiso4;
+	arc=none smtp.remote-ip=95.215.58.57
+Received: from mta1.migadu.com (out-57.mta1.migadu.com [95.215.58.57])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE750606A332
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:37:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE750606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8A9606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA8A9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wowgmuG6
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FSidiso4
 X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=g3oRNodl6X3ctU5CWFEQt1ffLulra9zKPdTcUIa1UiQ=;
+DKIM-Signature: a=rsa-sha256; bh=NZ4EQE4Vcv9jQWvsZuPOSLlDAtiiP1of8GImpJg6ERs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797611833; v=1; x=1798216633;
- b=wowgmuG6Nrn5PQJ+i+UXFxp5teoXJTfBB0cDLL6iH/+yGBd+a/+U6+lf2pts2Zt0DHTPBGBl
- x5ySzRk+ppHpSPXvxpyx+2EqjuxMG0zM3uaB29eI2jKKFOkhNHSRuZMsCdBsDsd50tMy6nWy+es
- 3XFHoAAwwCe7i3dR/pFV1w3s=
+ t=1797611873; v=1; x=1798216673;
+ b=FSidiso4MUbcXDzkvK3uf00sXuXiqzlrmANVBxEq1tN+/nI0jcNZiBlMB0ur/dfhwT1rQr5i
+ e7O6cI1c5pQFSLqWxiytIYISmJ2sjXubpCyrl0DDUQA39/nXCeedixkMNMJVcpDFF61EXpKg697
+ Ou+RimQaGCoo6BLAfbuItaJI=
 X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f34efef238d13d50;
-	Fri, 18 Dec 2026 16:37:13 +0000
-X-Mizu-Trace-ID: f34efef238d13d50
+Received: by smtp.migadu.com with ESMTPS id be0aecc012a745c4;
+	Fri, 18 Dec 2026 16:37:53 +0000
+X-Mizu-Trace-ID: be0aecc012a745c4
 X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -58,136 +58,100 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 00:36:31 +0800
-Message-Id: <DNO074IGS4R9.24Y49ET1F7WED@linux.dev>
-Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
- requested
+Date: Sat, 19 Dec 2026 00:37:13 +0800
+Message-Id: <DNO07NW9HB6E.3NMNNEM2WLND1@linux.dev>
+Subject: Re: [PATCH v2 3/4] riscv: dts: canaan: Add GPIO controllers for
+ K230
 From: "Ze Huang" <huang.ze@linux.dev>
 To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
 X-Mailer: aerc 0.22.1.r2.gd81c772c
 References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
- <sashiko-outbox-273581@kernel.org>
-In-Reply-To: <sashiko-outbox-273581@kernel.org>
+ <20261217-zehuang-k230-b4-gpio-v2-3-e12d4ad43fe9@linux.dev>
+ <sashiko-outbox-273577@kernel.org>
+In-Reply-To: <sashiko-outbox-273577@kernel.org>
 
-On Thu Dec 17, 2026 at 1:13 AM CST, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On Thu Dec 17, 2026 at 1:12 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] pinctrl: k230: k230_pinconf_set_param() returns -EINVAL in
->   default case
-> - [Medium] pinctrl: k230: non-atomic RMW in k230_pinconf_set_param()
->   races GPIO req
-> - [Low] pinctrl: k230: unsynchronized k230_pins[].drv_data writes across
->   paths
+> - [Medium] riscv: dts: canaan: omit RST_GPIO_DB reset in K230 gpio0 and
+>   gpio1
+> - [Low] riscv: dts: canaan: gpio0 and gpio1 placed out of unit-address
+>   order
 > --
 >
-> commit 6e0692d8a05e2db8a3704b0fc70777a0a79f7da7
+> commit a3f36fc468895deacb7f114590b68cc89220b5cd
 > Author: Ze Huang <huang.ze@linux.dev>
 >
-> pinctrl: k230: Select GPIO mode when a line is requested
+> riscv: dts: canaan: Add GPIO controllers for K230
 >
-> This commit adds gpio_request_enable and function_is_gpio callbacks to th=
-e
-> K230 pinctrl driver so gpiolib requests select mux 0 with input and outpu=
-t
-> buffers enabled, and returns -ENOTSUPP for PIN_CONFIG_PERSIST_STATE.
+> This commit adds the gpio0 and gpio1 DesignWare APB GPIO controller nodes
+> to the Canaan K230 SoC devicetree, mapping their 32 lines each to the
+> pinctrl controller via gpio-ranges.
 >
->> diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k2=
-30.c
->> index 668bb3c4dfbdb..48e9fab6a8d7f 100644
->> --- a/drivers/pinctrl/pinctrl-k230.c
->> +++ b/drivers/pinctrl/pinctrl-k230.c
+>> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/=
+canaan/k230.dtsi
+>> index 6dcb628a960b0..86929ad3c5286 100644
+>> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
+>> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+>> @@ -109,6 +109,118 @@ sysclk: clock-controller@91102000 {
+>>  			#clock-cells =3D <1>;
+>>  		};
+>> =20
+>> +		gpio0: gpio@9140b000 {
+>> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
+>> +			reg =3D <0x0 0x9140b000 0x0 0x1000>;
+>> +			#address-cells =3D <1>;
+>> +			#size-cells =3D <0>;
+>> +			clocks =3D <&sysclk K230_LS_GPIO_APB_GATE>,
+>> +				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
+>> +			clock-names =3D "bus", "db";
+>> +			resets =3D <&rst RST_GPIO_APB>;
+>
+> [Severity: Medium]
+> Should gpio0 and gpio1 also specify RST_GPIO_DB alongside RST_GPIO_APB?
+>
+> Both nodes wire K230_LS_GPIO_DEBOUNCE_RATE and gpio-dwapb exposes
+> hardware debounce in dwapb_gpio_set_debounce(), while reset-k230.c
+> defines RST_GPIO_DB as a separate reset line from RST_GPIO_APB.
+>
+> Nothing in the kernel deasserts RST_GPIO_DB.  If a bootloader or kexec
+> leaves it asserted, debounced GPIO inputs and interrupts remain held in
+> reset even though PIN_CONFIG_INPUT_DEBOUNCE succeeds.
+>
+> The v1 discussion noted that hardware reset defaults deassert
+> gpio_db_resetn, though that does not guarantee its state across
+> bootloader or kexec transitions and leaves the devicetree incomplete.
+>
+> Supporting both resets requires raising resets maxItems in
+> Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml and
+> switching dwapb_get_reset() in drivers/gpio/gpio-dwapb.c to a shared
+> reset array.
+
+As discussed in v1, I'd leave RST_GPIO_DB out of this series. The K230
+TRM says the debounce reset is deasserted at hardware reset, and I
+didn't find any code that changes it in the public CanMV-K230 boot
+firmware sources I checked.
+
 >
 > [ ... ]
 >
->> @@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev=
- *pctldev, unsigned int pin,
->>  		else
->>  			val &=3D ~K230_PC_SL;
->>  		break;
->> +	case PIN_CONFIG_PERSIST_STATE:
->> +		return -ENOTSUPP;
->>  	default:
->>  		return -EINVAL;
->>  	}
->
-> [Severity: Medium]
-> Should the default branch return -ENOTSUPP instead of special-casing only
-> PIN_CONFIG_PERSIST_STATE?
->
-
-OK. I'll return -ENOTSUPP from the default branch and drop the
-special case for PIN_CONFIG_PERSIST_STATE.
-
-> gpio-dwapb forwards configs through gpiochip_generic_config() into
-> k230_pinconf_set_param().  gpiolib helpers like
-> gpio_set_config_with_argument_optional() check for -ENOTSUPP to fall back=
- or
-> ignore unsupported configs, so returning -EINVAL breaks those paths.
+>> +		gpio1: gpio@9140c000 {
+>> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
+>> +			reg =3D <0x0 0x9140c000 0x0 0x1000>;
 >
 > [ ... ]
 >
->> +static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
->> +				    struct pinctrl_gpio_range *range,
->> +				    unsigned int pin)
->> +{
->> +	struct k230_pinctrl *info =3D pinctrl_dev_get_drvdata(pctldev);
->> +	int ret;
->> +
->> +	/* Select GPIO and let the GPIO controller drive direction. */
->> +	ret =3D regmap_update_bits(info->regmap_base, pin * 4,
->> +				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
->> +				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
->> +				 K230_PC_IE | K230_PC_OE);
->
-> [Severity: Medium]
-> Can a concurrent k230_pinconf_set_param() overwrite the K230_PC_SEL,
-> K230_PC_IE, and K230_PC_OE bits set here?
->
-> With k230_function_is_gpio(), a GPIO-muxed pin can be requested via gpiol=
-ib
-> while pinctrl_select_state() configures it.  pinconf_apply_setting() runs
-> without pctldev->mutex, and k230_pinconf_set_param() does a separate
-> regmap_read() and regmap_write():
->
-> CPU0                                  CPU1
-> pinctrl_select_state()
->   ...
->   k230_pinconf_set_param()
->     regmap_read(..., &val)
->                                       pinctrl_gpio_request()
->                                         k230_gpio_request_enable()
->                                           regmap_update_bits(...)
->     regmap_write(..., val)            <-- clobbers SEL/IE/OE
->
-> That leaves the GPIO pin misconfigured.  Converting
-> k230_pinconf_set_param() to regmap_update_bits() closes the window.
-
-Yes, there might be concurrent problems for k230_pinconf_set_param and
-k230_gpio_request_enable. I can change pinconf set to regmap_update in
-another patch.
-
->
->> +	if (!ret)
->> +		k230_pins[pin].drv_data =3D NULL;
+>>  		uart0: serial@91400000 {
+>>  			compatible =3D "snps,dw-apb-uart";
+>>  			reg =3D <0x0 0x91400000 0x0 0x1000>;
 >
 > [Severity: Low]
-> Is this write to k230_pins[pin].drv_data racing with k230_set_mux()?
->
-> k230_gpio_request_enable() holds pctldev->mutex, whereas
-> pinctrl_commit_state() -> pinmux_enable_setting() calls k230_set_mux()
-> without it.  With k230_function_is_gpio(), both paths can run concurrentl=
-y
-> on the same GPIO-muxed pin.
->
-> The unsynchronized writes to k230_pins[pin].drv_data race with each other
-> and with the plain read in k230_pinctrl_pin_dbg_show(), causing a KCSAN
-> data race and potentially leaving a stale group pointer in debugfs output=
-.
+> Can gpio0 (gpio@9140b000) and gpio1 (gpio@9140c000) be placed after
+> uart4 (serial@91404000) to keep the soc child nodes sorted in ascending
+> unit-address order?  Documentation/devicetree/bindings/dts-coding-style.r=
+st
+> requires bus children to be ordered by unit address.
 
-Yes. Clearing drv_data adds another writer. The debugfs label shows
-the last group selected by k230_set_mux(), not the current hardware
-mux. Rather than add locking for the label, I'll restore the v1 GPIO
-request callback and leave drv_data untouched.
+Yes, I'll move both nodes after uart4 in v3.
