@@ -1,128 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579330;
-	b=41K+THt+CPsmnS4zz/qfbdn7gy6/q1iBpH4ffdWdRsVY8xAvi24cvSpcRtAFXk4i71kh
-	 HKQyJKckG+z00AvQdaj+7cMqBUj2/jfiuJR1oiozxRmqf4HEAthQigYbaEbKJPaiHLgB/
-	 0tXuO6s211w1BJfr9fktrZZXxl3eK8xLUi19bj/4RvT/4ek8xMoFCihvupEb34SmnhpYy
-	 qA+3Ia/ZR53DBcTCWOD/wGQYgxZUH3GYZEBZ1GbJ9tA0S0B6typSEfFDoGDDHMW2iBQ+T
-	 avcTd0qMGFEoHepghZ1UhLGRyCZaaoZbZg4RseCoiOgBe9iBjjSb9jyuuAqYqDyfOBA==
+	t=1797579414;
+	b=cV6XaNenPy6mZx9zr+IabzKNKSNMNnCgeemqtnqkIMb5YMdZfdRrkVyirdVFPs5sZI9j
+	 0aeyrygJeI7StrgvwvYqCYfIcBqumQtVL5PVKI19hqZ/nJgP9kRIxL2EdcDmPbbc/6zOf
+	 cd6++MFPFJpZj4zPsPWKU0CrQqp+z6LyDY/NaXkodJctXtLTKQYCUn6EuQ5Fpy2kGJX6u
+	 tbjvVlZiDsCgRybnEZD8hdMx22C8W5DfDIXAvFr+1OB5Csm2uS1myKPZW+skxJOEJ2zZu
+	 X7fQwJkbwEOwKYI9jUWwDQewBGvZx5gY+BTCFRGwmwrEvFMyxWCaXyFaWosVvsakpPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579330;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-	b=ULDnGCN6uYPEYmwSyMbDsIF2dVXnnDrR1h5ggnW/wuw2F/cGGV7a6XH77aKRRx1nrtAc
-	 2XjlDH54sP9kyOWBj5sWHri8fPATfA5Qmmz7Gaq7KERKs4fPDaHGZ9c/pPFWVeH0l+7sG
-	 6SfblFqQSgryjoogAEzfQcJfud32kIbiPoQy6Ab4kgiB0tJxL7DSGRv4L6U/f9BYsbAbz
-	 zR2tAAP2ZGNEvuAXAG+ob/Ypzde/kQIRrckhmX3lhvhTt+ec4mKSw7XwJ6kdbEZ6NjXCY
-	 LwpM2COqUcaK3Cmalt7BGyWiiDpuFxV3WupGLR/Mp+k2N5znknth371Wcqi9IAN5BDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579414;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=p4TOmQ4vqPasGyUYTw9t284GDmux5fJZHvHVpVCMJuw=;
+	b=g9NxWUZIsC2Hwj7bxw/NBVxGahm7fe//fctiXZqn+2dpiZhoqq2OLe1tzaT4xMyXDHlX
+	 ISdjx/lzRlKRtShUF4xB+t9B/oLI00GzLz3RLmmE9cnT2RTanIWcxIGzeoxBRuJ+M/Alb
+	 VWYlFAZyH/swiT984kHsKWwYIpmfHHYIhqVVTA+cS+xpePU0U72PuHXO3uOIUSxePd+Nd
+	 f91o3BLI7AqDBTNBbe+Qh4kN7YTYQbNx+dpzyTaOCq1nwSfAOYkxIzljnFHRbClTeIclv
+	 9VUbCrRNKTwESj2zNJ69KnfdMz+QmcbKvvg5g7+zwitM/rcHkOCCN0/Chnu26sJWp6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="iFk/qyhb";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgznoD1C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEFA606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEFA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E985606A331
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:36:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DH3JrUUb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iFk/qyhb
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PvVF1844570
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=nDQQFiuFNr28Ox/vNuNNDpLa
-	Hne0gAr+nCNsD4baoXQ=; b=DH3JrUUbkswqTnhgONJnXdVDEyqiv2ndvDXjbhf/
-	ZilhFtW7VTXk3Ie1ATQfeaRgaF67v6dRjCGjjxslnS+4f0b6DZKzMahogQ8Cp6QJ
-	/e7wQl8SK6u0wbIlicafTSHUhrY0UrJP5bkjkX84YfwZlKAJIabNF95lZxPtmdXy
-	RnCaZ9Z8qd3zuO5NU4tXBBQ+RetsUvfN28rFy8Ufdy5CFszpi1PZ5UHAcTb9Iw19
-	0gaj+cwvNWieXkMe9lY4t16wOoIHsCpS/pGnKFgIivUPoNyhlAo4uWZGeyq9PNHc
-	0b+m6zaUhyKv4DeKAAJ/5x46BfzGyaKDZ+EJmTWX+rBbPA==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp097p-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:35:29 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so1236512a12.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 23:35:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797579328; x=1798184128; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-        b=iFk/qyhb7I3OpRhWGefrYTrm24gzmKYDJdD6xJQ5KG/FxeNgBb9CoqlUqJvLmLdCw0
-         6dBSX8iGqMGmsoI4Hbqf8JJeJAAdSmsxleVdqPElvgOyCfoLmY1FL+R+9vlhTqpw0gY7
-         wBMre4XaEL9YwKri0/VmsDfRSlG9HrMJijJJkxFOJA5g439/L2++B/FIeDFDZL68bd7v
-         T/kAB/nflmb6un2G7Ymy8fSy8mK0k1YQfSinbdYTjAFu/lhLr04X8Z3Rkct1qhd824uK
-         VycfWn9S4A4+vv83bYpsgYAj1LdoU1K2RuWlquNjP/hqtJUcWxay1fBrSt7MO/AnO/6D
-         Ls4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797579328; x=1798184128;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nDQQFiuFNr28Ox/vNuNNDpLaHne0gAr+nCNsD4baoXQ=;
-        b=vYCwjn0Twf4eF9d3reI5uxbfLhwwG/xj+L3Q/IMYx1ck0mrcdUYpFQaNQ3FG5ShKg4
-         qrq5mg/mVIABww2+TmldrvmoEIfTQOhrUVP2/OO1sN0V1PGrvD2N59um9d0YMIi6BEMx
-         jqNo6VZZn/V/s5L42JbOKUFcSx2ghCt7S8RFjlWiQX2i1JUs5CMy6nA7BZdASbXcTWAk
-         wYbIelfpNRfRGBohAeb17WWpDL6orNIxGLwv+zvO5yOQf/SefnISCzGKulsE8F0q8p3K
-         kYqIoyYK/ErnDMWyThL/zXPk7rjb+XrO8D8zpqx9TwPDTk16LtNt9bRH3VwNryPFzrv0
-         JCUA==
-X-Forwarded-Encrypted: i=1; AL+hErHqRfgWyjZeyfmMRDO/hbX5JADGJzMQgesGdKM2A/L6ieZ4SywHnrOE7j6ku0UkD7HGy8gUqpBsz9S6@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxX6G+oidtPVGdHnMtvQCjBUnYD1llxsax2De2kQlCPUtrEBjq
-	IeaT8U2R5pf7ZJGjY+yx/hhFRPQJ27Yt9CcwxQM2Gkramz0ZkdTOfw2RsTJMcAqHdfJiNXcK/gM
-	Bh1CZ8uP85JJE7jZ/qBvM+/GgU7FK7DU1unOLXtTegEOwVjHicPFsOZhBpcUQn+kj
-X-Gm-Gg: AZFdTZfCBzD/tnLgT9ginq1PRIysrUQ5HqYIwo5mLrCsmqXpQNbERasIAbOOyYuOZk2
-	g4Ec9TTrK5rViwPgXB7mrplb8mINM8W4G1VVzoCh8cmR2EmGPwpwA+Zj0HbOA3Fke18rBBGOdX8
-	PpXXt4i6ftZHiIEue2KN6s95JKzoLjfgJRdehAWMpYTdbc6+Mg4k8cTTJjlwqhRzYj9jZqUBRwn
-	w48LrSVMaalUPW9SjOII8Ehag2YFCdM7EZ8Zv+kv8FOUjCpQQ28UeO9nETFvD7fPIv9cNX+JmZI
-	IoyWwSLu0SlT331iPn6NLfXKiV6z6vE+K4xVF3UKx/GwcwJwGOxqr1XGqF8jGFfGREhjWdbGRAZ
-	M7VQ4pXR8MJNTYxdytVFw//1rFnkQ8TmXiCJ6prV3d2MKsGn752hn8EYQ99rBTz7Oe0yhdcaAmx
-	qtbMsYgQB8rZ/oJdtLdQ==
-X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172414a91.16.1797579327985;
-        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
-X-Received: by 2002:a17:90b:2791:b0:3b9:6151:fafc with SMTP id 98e67ed59e1d1-3b97013afc6mr3172377a91.16.1797579327253;
-        Thu, 17 Dec 2026 23:35:27 -0800 (PST)
-Received: from hu-vkatoch-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm1411794a91.2.2026.12.17.23.35.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:35:26 -0800 (PST)
-Date: Fri, 18 Dec 2026 13:05:19 +0530
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Bharath Kumar <bkumar@qti.qualcomm.com>,
-        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: misc: qcom,fastrpc: add iommu-ranges
- support for context bank
-Message-ID: <ayTiN7fVtTz/tgYt@hu-vkatoch-hyd.qualcomm.com>
-References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
- <20261007-extended-mapping-v2-1-5dca3aa2c2d3@oss.qualcomm.com>
- <rhxwm4kgyel3avii2przixvayml2klaeapc42jbxc7a4eivgdc@cggaeh7pdcve>
- <ayPA3FHymeT3nvnt@hu-vkatoch-hyd.qualcomm.com>
- <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgznoD1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D7E1F000DA;
+	Fri, 18 Dec 2026 07:36:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579413;
+	bh=p4TOmQ4vqPasGyUYTw9t284GDmux5fJZHvHVpVCMJuw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mgznoD1CvmDYZqYmK6LUe5Ky+ryrLlsCVk4O9TNI51hDFLBtg6hbL7vL1IoYl2FhE
+	 9rca4VoP++0zfGd+PgM1hxWOi3j2CU46uiqraVG4DSAFta+3AY8I9JOktIJF4E7Smm
+	 cJxMbmbMoCMqgTL9y99J1Z2sTrfNr97+Av2lMF6puP9XiEzxVMohj5i0f9D4II8Oxo
+	 KXTDflgC1mQk1TqcKuttu/Cd8VpAIbiylx2Hf6btMgzldeLtmmaUO7kYn+iBHicM2T
+	 sSy7W1RHfpzf/URHpFJUVozVHzQmafVX2iVxkVOMzaDo6Trhogu5vp0Qb8R8STY0lz
+	 6qmhs7YETTpnA==
+Message-ID: <sashiko-outbox-276926@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
+ v2.02a controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218071053.127477-3-prakriti@synopsys.com>
+References: <20261218071053.127477-1-prakriti@synopsys.com>
+ <20261218071053.127477-3-prakriti@synopsys.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -132,122 +61,188 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <oqjxlq63m47zgcu72xcjgpqntva4pbocamblz265px6wtr5dmj@tvat3upuk74a>
-X-Proofpoint-GUID: -pKoGzf6YourfYZ_T2mLL9DqnX3mdwAf
-X-Proofpoint-ORIG-GUID: -pKoGzf6YourfYZ_T2mLL9DqnX3mdwAf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfX7g+XGc6IPs92
- lyFsVFBmZVzSWoqP+3xDYpTcwqzxhd76e4SkTpOsTq9zzzgFTNZRtf16pXQdIDfzuFaHb7yPh3n
- J7L7Au+RjwVGcbLbNvOeIP+VhH5Gh+5weqEYNO7aE4biy8fZhzP5JMs6qNv/h4oQ2HhOShv18DY
- LBNZ0e1/hKPnwqp2XKvqJ3vIVZWT+B0nQKRYBUmX0APojmP2GUA4aJe+v2gJ2ZndbJ9CzBlCA6f
- WgQ7iir+9DHiCrm/brdKXRjjIDbtKhJXFdJmJLz4t/RWzf8BOstQE3/Qw/RHtH9zXGyO+xDI86H
- eLeg4FThVlxe7nOihD0Um4t8jMhBJoGfNdZJgzziIEjp3KOBEznDJ7+3morLVy5RifLcMex1Ku7
- HqFiYZ/VwPWb9aTSo1wCVNrYZ8hgIoijPnTd1SrC0gDQeHrfyuIR7OygWarlzisTuoBeiXjOB1f
- zqD87f+yErZ34yYTV9w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyOSBTYWx0ZWRfX9oI1aZ4Dgluo
- pfmRL7Le43SPoIE/iKqZFyfhCUpe9ASF0/rV4LMIownkfQsdGooQ+PAYXJ20ikacfT9f7cu8I3f
- OPmLogr6BSwutnvVlnoiMTwMZml6JBo=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b24e241 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=NEAV23lmAAAA:8 a=EUspDBNiAAAA:8 a=0F2k2dSXWzj-clFhrPYA:9 a=CjuIK1q_8ugA:10
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180029
+Date: Fri, 18 Dec 2026 07:36:53 +0000
 
-On Fri, Dec 18, 2026 at 05:42:04AM +0200, Dmitry Baryshkov wrote:
-> On Thu, Dec 17, 2026 at 04:30:44PM +0530, Vinayak Katoch wrote:
-> > On Wed, Dec 16, 2026 at 02:29:24PM +0200, Dmitry Baryshkov wrote:
-> > > On Wed, Oct 07, 2026 at 05:07:48PM +0530, Vinayak Katoch wrote:
-> > > > The driver uses the presence of iommu-ranges on a context bank node to
-> > > > identify it as dedicated for extended IOVA mapping. iommu-ranges lists
-> > > > the IOVA ranges the IOMMU allocator may use for that device; any range
-> > > > not listed is left unused.
-> > > > 
-> > > > Add iommu-ranges to the compute-cb subnode properties so the DT
-> > > > validator accepts it on context bank nodes.
-> > > > 
-> > > > Relax #address-cells to enum: [1, 2] and #size-cells to enum: [0, 2] to
-> > > > allow platforms that require 64-bit values in iommu-ranges to pass
-> > > > binding validation.
-> > > > 
-> > > > Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-> > > > ---
-> > > >  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 6 ++++--
-> > > >  1 file changed, 4 insertions(+), 2 deletions(-)
-> > > > 
-> > > > diff --git a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > index e945c8ba75e3..f4ca9a767255 100644
-> > > > --- a/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > +++ b/Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml
-> > > > @@ -73,10 +73,10 @@ properties:
-> > > >      $ref: /schemas/types.yaml#/definitions/uint32-array
-> > > >  
-> > > >    "#address-cells":
-> > > > -    const: 1
-> > > > +    enum: [1, 2]
-> > > 
-> > > What do the '2' address cells mean here? The context bank nodes are not
-> > > directly addressable, so having a <0x0 0x1 0x0 0x0> doesn't really
-> > > matter anything here.
-> > > 
-> > You're right, they don't mean anything for the context banks; reg is
-> > only the context bank ID.
-> > 
-> > I bumped the cells only because iommu-ranges is currently defined in
-> > dt-schema as being encoded with the parent's #address-cells 
-> > and #size-cells. The extended window starts at 16 GiB, so it needs two
-> > address cells, and a 1/0 parent has no size cell at all.
-> > 
-> > Would it be acceptable to fix the core instead: change the iommu-ranges
-> > definition in dt-schema so that its encoding does not depend on the 
-> > parent's cells (fixed <start-hi start-lo size-hi size-lo> entries)? 
-> > If so, I'll post that to devicetree-spec and link it from the
-> > next revision of this series.
-> 
-> I think that's a better approach rather than writing zeroes just because
-> the tool or the code wants them.
-> 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] spi: dw-g2: CPOL/CPHA not set before GPIO CS assert and SSI
+  disabled mid-msg
+- [Medium] spi: dw-g2: zero-slack 1 us hrtimer sleep in
+  dw_spi_g2_wait_idle()
+- [Medium] spi: dw-g2: dw_spi_g2_adjust_mem_op_size() clamps GPIO-CS
+  spi-mem ops to FIFO
+- [Medium] spi: dw-g2: dw_spi_g2_irq_finalize() disables SSI before
+  SR_BUSY clears
+- [Low] spi: dw-g2: dw_spi_g2_xfer_fifo() skips cpu_relax() on read
+  polling loop
+--
 
-I've posted the dt-schema change for iommu-ranges [1]. Could you please 
-review it?
+commit 91cc167b1c5cf6867b359768fc9d992b543d3c5c
+Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
 
-[1]https://github.com/devicetree-org/dt-schema/pull/219
+spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
 
-> > > >  
-> > > >    "#size-cells":
-> > > > -    const: 0
-> > > > +    enum: [0, 2]
-> > > >  
-> > > >  patternProperties:
-> > > >    "(compute-)?cb@[0-9]*$":
-> > > > @@ -98,6 +98,8 @@ patternProperties:
-> > > >          minItems: 1
-> > > >          maxItems: 10
-> > > >  
-> > > > +      iommu-ranges: true
-> > > > +
-> > > >        qcom,nsessions:
-> > > >          $ref: /schemas/types.yaml#/definitions/uint32
-> > > >          default: 1
-> > > > 
-> > > > -- 
-> > > > 2.34.1
-> > > > 
-> > > 
-> > > -- 
-> > > With best wishes
-> > > Dmitry
-> 
-> -- 
-> With best wishes
-> Dmitry
+This commit introduces the core and MMIO platform driver for the Synopsys
+DesignWare SSI Gen2 (v2.02a) SPI controller, providing IRQ-driven
+transfer_one() support and polled spi-mem command-only and short register
+operations.
+
+> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
+> new file mode 100644
+> index 0000000000000..9e195d92ad9d3
+> --- /dev/null
+> +++ b/drivers/spi/spi-dw-g2-core.c
+> @@ -0,0 +1,1068 @@
+
+[ ... ]
+
+> +static int dw_spi_g2_wait_idle(struct dw_spi_g2 *dws)
+> +{
+> +	u32 sr;
+> +
+> +	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
+> +				  (sr & DW_SPI_G2_SR_TFE) &&
+> +				  !(sr & DW_SPI_G2_SR_BUSY),
+> +				  1, dw_spi_g2_xfer_timeout_us(dws, dws->fifo_len));
+> +}
+
+[Severity: Medium]
+Should readl_poll_timeout() avoid passing a 1 us sleep interval here?
+
+poll_timeout_us() expands a non-zero sleep_us to
+usleep_range((sleep_us >> 2) + 1, sleep_us), so sleep_us=3D1 becomes
+usleep_range(1, 1) with zero timer coalescing slack.  Since
+dw_spi_g2_cmd_only() and dw_spi_g2_reg_op() call dw_spi_g2_wait_idle()
+immediately after asserting CS, the first status read misses and triggers
+hrtimer setup and wakeup overhead on every op, or repeated 1 us hrtimer
+interrupts during slower multi-millisecond FIFO writes.  Using sleep_us=3D0
+for short waits or a larger sleep interval (>=3D 10 us) would avoid this.
+
+[ ... ]
+
+> +static int dw_spi_g2_xfer_fifo(struct dw_spi_g2 *dws,
+> +			       const u8 *tx_buf, u32 tx_len,
+> +			       u8 *rx_buf, u32 rx_len)
+> +{
+
+[ ... ]
+
+> +		if (tx_sent =3D=3D tx_len)
+> +			cond_resched();
+> +		else
+> +			cpu_relax();
+> +	}
+
+[Severity: Low]
+Does this skip cpu_relax() on polled reads when no other task needs
+rescheduling?
+
+dw_spi_g2_reg_op() calls dw_spi_g2_xfer_fifo() with tx_len =3D=3D 0, so
+tx_sent =3D=3D tx_len is always true and the else branch never runs.  When
+cond_resched() returns without rescheduling, the loop tight-spins on
+readl(DW_SPI_G2_SR) and ktime_get() without a CPU pause hint, which can
+saturate the MMIO bus or starve SMT siblings at low SPI clock rates.
+Calling cpu_relax() unconditionally after cond_resched() avoids this.
+
+[ ... ]
+
+> +static void dw_spi_g2_irq_finalize(struct dw_spi_g2 *dws, int status)
+> +{
+> +	struct spi_controller *ctlr =3D dws->ctlr;
+> +
+> +	dws->irq_xfer =3D false;
+> +	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
+> +	dw_spi_g2_transfer_end(dws);
+> +
+> +	if (status && ctlr->cur_msg)
+> +		ctlr->cur_msg->status =3D status;
+> +
+> +	spi_finalize_current_transfer(ctlr);
+> +}
+
+[Severity: Medium]
+Can dw_spi_g2_irq_finalize() disable SSI before DW_SPI_G2_SR_BUSY clears?
+
+dw_spi_g2_irq_handle() calls dw_spi_g2_irq_finalize() as soon as the final
+byte is popped from DR0, which immediately clears SSIENR, SER, and
+DEDICATED_CS_EN via dw_spi_g2_transfer_end().  In CPHA=3D0 modes (SPI Mode 0
+and 2), the last bit is sampled on the leading edge of the final SCLK cycle
+half a clock period before the trailing edge and CS hold time finish, so
+disabling SSIENR right away at slower clock rates can truncate the last
+clock pulse or corrupt the frame.  Notice that dw_spi_g2_xfer_fifo() waits
+for SR_TFE and !SR_BUSY before ending the transfer, and the Gen1 driver's
+dw_spi_transfer_handler() does not disable SSIENR in the ISR.
+
+[ ... ]
+
+> +static int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem,
+> +					struct spi_mem_op *op)
+> +{
+> +	struct dw_spi_g2 *dws =3D spi_controller_get_devdata(mem->spi->controll=
+er);
+> +	u32 limit =3D DW_G2_MAX_CHUNK;
+> +
+> +	/*
+> +	 * Standard-SPI ops are sent by reg_op() as one TR/TO FIFO stream:
+> +	 * cmd + addr + dummy + data must fit the FIFO in a single fill.
+> +	 */
+> +	if (dw_spi_g2_op_is_std_spi(op)) {
+> +		u32 hdr =3D op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
+> +		u32 fifo =3D min_t(u32, dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE);
+> +
+> +		if (hdr >=3D fifo)
+> +			return -EINVAL;
+> +		limit =3D fifo - hdr;
+> +	}
+> +
+> +	if (op->data.nbytes)
+> +		op->data.nbytes =3D min_t(u32, op->data.nbytes, limit);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should dw_spi_g2_adjust_mem_op_size() skip the FIFO clamp for GPIO-CS
+devices?
+
+spi_mem_exec_op() bypasses exec_op() when spi_get_csgpiod(mem->spi, 0) is
+set and falls back to spi_sync() -> dw_spi_g2_transfer_one(), which handles
+arbitrary lengths, yet spi_mem_adjust_op_size() still invokes
+adjust_op_size() unconditionally.  Clamping standard-SPI ops to a single
+FIFO fill splits 256-byte SPI-NOR page programs into two separate program
+cycles on cs-gpios flash devices, roughly halving write throughput.
+
+[ ... ]
+
+> +static int dw_spi_g2_prepare_message(struct spi_controller *ctlr,
+> +				     struct spi_message *msg)
+> +{
+> +	struct spi_transfer *xfer;
+> +
+> +	if (spi_get_csgpiod(msg->spi, 0))
+> +		return 0;
+
+[Severity: High]
+As reported by Mark Brown on v3 [1], does returning early here leave
+CPOL/CPHA unconfigured when GPIO CS is asserted, and disable SSI between
+transfers in a message?
+
+spi_transfer_one_message() asserts GPIO CS via spi_set_cs() after
+prepare_message() and before transfer_one().  Because dw_spi_g2_setup()
+never writes CTRLR0 and dw_spi_g2_transfer_one() only programs SCPOL/SCPHA
+and enables DEDICATED_CS_EN and SSIENR after CS is already active, SCLK can
+idle at the wrong polarity on CPOL=3D1 devices (SPI Mode 2/3) and inject a
+spurious leading clock edge.  In addition, dw_spi_g2_irq_finalize() calls
+dw_spi_g2_transfer_end() at the end of every transfer, disabling SSIENR and
+DEDICATED_CS_EN mid-message while GPIO CS remains asserted.
+
+See commit 0877b0b54a4c ("spi: dw: configure CPOL/CPHA for each message
+before sending") in spi-dw-core.c for how the Gen1 driver configures CTRLR0
+and enables the controller in prepare_message() for GPIO-CS devices.
+
+[1] https://lore.kernel.org/r/179685694166.65207.8072430929333538927.b4-rev=
+iew@b4
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218071053.1274=
+77-1-prakriti@synopsys.com?part=3D2
