@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581790;
-	b=HwveUBhFczxwD2vOfaslSvv8IOEjJKtMgB9rYB++aHcNtwKQET4ptR9FE69HSSjvCVnX
-	 QogpFhBYzFD3T/3CjSy0rNLPzJdP4Ft6CuEMkwws7y6Y/F86jAHVx1CBmiUQAii3HT3bo
-	 /5H0zExli3Rz2nXkoBlK4i0L1i6taD8uLPl+Sklau/OIX3r+uaYignliil+XQmUTbrj3b
-	 Q0jsXql1UNk0od/Y3O/dcySWWfk5rhBdiR6ceCVK3/JfycSyjlPp0dhEblRpewBNQEHSI
-	 Ete51Ovxs5MYBWcIhWCvS2JgPCTzPDABFzpvWDJ1c+fBvNLOFYobEa14Najx4hU4adg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581790;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CIT5X7WDzMpirF2S8/v6wPj3YimQZaW/doAvml+UEIs=;
-	b=IbFnElswy/teL80TR8EONexSjKqfpMGom+G1sN2kNS2UxgV1rYqIWfXoFdEQFG59/Zr1
-	 bY20Cxk7hcdaK4b2H3rKKhX9YVYPXrnZBQM08GUgfIDDlO3axy9MXk/xaz2tESxODF4xj
-	 O69ti/uj/AAyyP7NeB4L1A97beCjlsspu+gwh19DEFrOdDkeQoKeJn1piaoEltoDjjsp9
-	 yr/0wYBn+nAabFt/oqhdzesps/DDMLnGZiqx0avVTNFeX/DwTx5G9AVU3PKNBSaztvXAS
-	 JFQbXSkiMpJ2Cf2Zu01jQ9AMa+uoNsgkks3yS8c3I2H4yrHZTTFN1gAGX3kko4e5pBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=q1b1i+0+;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797581793;
+	b=OlFhbHFeunfzjZvXyXLCORzZZq6rEj/TSOSeWD7teZzxxOEB3AsUvKN/F9qNF0T6mxKC
+	 GkJzFyloYKBb7kjRIbILMR8A9kcvPKMp/0XYnTy8wohusa6ye90jf+ewkdx74IPEi59r/
+	 w4iSVV3WhNFanyI1RG1+XT3PEdh3UNfE2hND64ibU9EH01UjiQOHiSvNGezcC1qh9zAJk
+	 gxVyUw83+Qh94ggZPD/XHm+nTgbzMgX8Z3Y1HO7Loi7DOmOamUPz1tnuOU5P0QKJzijvM
+	 wGOM+yJbJM8Yh7XqOECGAZHLH8uWg+rR03JXHzv7XeRRP/5whvLFdT6467k0zD4Q5CA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581793;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=EMjtjLfLU/AnyMR6OOtAtQ1KP5JkjfTvF82qdTIOySw=;
+	b=qT8TzSo1PSuALzVKV1an0p7B3gy98ts3Q0IfaiWIfaJEu5maTk1JKmsPPYP6VYj9UMdE
+	 MLqbBSLuqtPNUub3iujQGP4L/R9HmzO/SeWnuV7H8MuP0m6h0D+bXWpTcG94UqfKq+07P
+	 6hp6Epw26Q5OWxzc8z2bfqufsQkI1fP7xkbdGpwUaAfFuDE4zIPiT8ZJxOtvmCrBTg56A
+	 KYVj6mrD+lQ3DgqNtKCy0IsdEzuBDLlDbarIolQ3NfMPLVNGk4c5c1afZTGl13uZeU8+v
+	 ax/B+yB1DlLlh2w73BVV0sbntc/mR0KyWkFyNuGHDQYFvs6f/TW7nZWBpwG2t/pfM4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U4Wy/MrW";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0A1606A32D;
+	Fri, 18 Dec 2026 08:16:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4Wy/MrW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797581792;
+	b=NqhcFK0idbfeKSovJ1bSAThLwP7GBmBsqAXsASRMQgbJ9UCU/Kn2q9R6Bf16xHUSljNR
+	 We+kQpsjqxXrw23DEbBT8rND+0Eat2woQQlW1I+L0vKs5U7AqaoBJTHilSLer0KzEFTou
+	 ViBVYDrBEueqA3uUIEbs1nsmsv7L0dIy/E2dfrKhlMzXovd3oojbYCey9NiV1pYzTN/0h
+	 CMmREmxGt74csiG9wP6IE0pMZRZbBqvoFy9nu3chK1djLxKbFLITQ15WDOBWmrT7T/n1t
+	 fG6nx2Xg2NC69ia3ERbXd5ELuGOkVZhpVM7cpLizvCjdmysiW4uz7I9pHDRJNzLwrmg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797581792;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EMjtjLfLU/AnyMR6OOtAtQ1KP5JkjfTvF82qdTIOySw=;
+	b=IPgFsFIXzvyhKzMpc08v5oj2xVcW1j4sjbMDPtlfL3ymdVakFLiK06J3xv4AlORRG8Ty
+	 G4LNqxTfVm6ekwDCrvi17QZdv7y3mWNAGZP5DgPLJLrH2tn64haWOp/DnnvpogCMGktx0
+	 RKjomKHY0zceGz0jR/PBKJ1X2ctkVBC4pa4UdYXK30bKXjbOjCJ9W6e6mm84GEaD0cmJq
+	 XG8BtrOSqG3v3e29UuQXrVpvsRwlC+siCX7p9cKMKyEUAjJzAAmCXfPi2/yNVR3wLW5cu
+	 xr5hm6gmtllZckSCukKh3bv08NsRjLsv/m5X7WBb68O9A80/XyX7FGCn4bj44rdjJGw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6181606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6181606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=q1b1i+0+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797581785; x=1797840985;
-	bh=CIT5X7WDzMpirF2S8/v6wPj3YimQZaW/doAvml+UEIs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=q1b1i+0+YETCUI0s6//ISqFzr6xM6BHAOAWI9BLJ0zxrZp76p4VSqoCln6Qj5IYZF
-	 BUxnKyZfyj/Nkzp3Wgb9kxSnYuaHVs0+l7P9xxhEjsjgrAIWFdf5DJ5Fl2ar+MuEd+
-	 KXEI5EPyOx2ZhEmAlKufQ2kw4srXEyAE57jR3KXqdAnjDvQFbG3YEx803+zdzLK+fq
-	 O7xe7DwLsMLl7MzSsv80/beAHScGGiAfNaeuVIVbwsbVGWi2VkIWlUSviwkeXU8go4
-	 PXX4FV7vPOv0HtveIYbk9eXjQ88nkswTXuT62ckZd3lVcBdoaJTCPA330oe+TPm88T
-	 /LvDpKpamUc0g==
-Date: Fri, 18 Dec 2026 08:16:20 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 4/6] dt-bindings: timer: mediatek,timer: add MT6835 system timer
-Message-ID: <vNMgVEjul-TfwTF10u-DEtLvhl7k6QNnTjsJHRzPx7Z9T-VVvnqrjOEuOTaQ2_E19KZ5gRkxLpw2Li692anB84oTlEeofEiUfENa8lRPOnM=@protonmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-4-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-4-3020a777e8e6@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 364b43a68e64f4042a402d62f14973b46ee88f91
+	by smtp.kernel.org (Postfix) with ESMTPS id 456231F000D9;
+	Fri, 18 Dec 2026 08:16:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581792;
+	bh=EMjtjLfLU/AnyMR6OOtAtQ1KP5JkjfTvF82qdTIOySw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=U4Wy/MrW3edjFu7JhY3GpLkz0LW7hxy1EEd9CAlDFbc4wxkXvIsI1reoOQcldum7w
+	 wF+23pPDbwGdy/FqogBSttObd/zcluHd0AEYkJakX1lbJyrbt5H6JWj6518OaFlr99
+	 zvd6rQVogq0Vt/PA55LBKI4xIM9xgvgE+56rgowaFEK/Xk+f2azvdeos19CM2uSthE
+	 clHlpaH6QZ9Gn7fxKvsIn6MVCGs6FKkCnBUM4lUoJFpv+dg+xVAuQwNx8cPGNrdD5M
+	 TUMXdD5ggtib9uWFitW7Kyyjv84I7COg7CP+NtV1ONuB9ugC+HllVf3Hm3jELPhYNE
+	 /X16oqo5syChw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9514D496A2;
+	Fri, 18 Dec 2026 08:16:31 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Subject: [PATCH v3 0/2] Add MSM8937 ADSP/LPASS remoteproc and APR support
+Date: Fri, 18 Dec 2026 09:16:26 +0100
+Message-Id: <20261218-msm8937-adsp-v3-0-624d4f97261d@proton.me>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,21 +83,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WN0Q6CIBhGX8VxHc0fSKGr3qN1gfKbtCkOjNWc7
+ x7YjWvr8mzfOd9CAnqLgZyLhXiMNlg3JuCHgrS9Hu9IrUlMWMkqYAB0CINUvKbahIm2XBqhBEf
+ dnUhSJo+dfW256+3L4dk8sJ1zIy96G2bn39tfhLz7k45AS1pXCniphVSmu0zezW48DkhyOrK9z
+ H5klmTUlUTJZSME7OV1XT+Fhvru9wAAAA==
+X-Change-ID: 20261211-msm8937-adsp-c38d4943eaf5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581787; l=1440;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=TNBM/JMYHDNdpHRTHq5Ts7rfAYIYgfcfGmZnSw5sTS8=;
+ b=Im97PiZbFkeAgqFAkqBTcoARLp7DeUvriQBQ12gD6OZXJ3svARislRCkvO03U/oSEJYmpSZCK
+ nSZLxL43Me5A2QyzyIkbdGN/qwlmlXwftEcMH4UbvoKioEN96rREkWq
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
 
-On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
-l+jimmie.lin.gmail.com@kernel.org> wrote:
+Add remoteproc and APR support for the ADSP/LPASS Hexagon core on
+MSM8937. The node is left disabled for boards to enable.
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->=20
-> The MediaTek MT6835 system timer (SYST) is compatible with
-> mediatek,mt6765-timer.
->=20
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-> ---
+---
+Changes in v3:
+- Address Krzysztof Kozlowski review feedback: use a fallback
+  compatible, with qcom,msm8937-adsp-pil falling back to
+  qcom,msm8953-adsp-pil in the binding and in the DTS node, instead
+  of adding a standalone qcom,msm8937-adsp-pil compatible.
+- Drop the remoteproc qcom_q6v5_pas driver patch, as the existing
+  qcom,msm8953-adsp-pil driver entry matches via the fallback
+  compatible.
+- Link to v2: https://patch.msgid.link/20261212-msm8937-adsp-v2-0-ea68e838b441@proton.me
 
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
+Changes in v2:
+- Fix lpass reg size to 0x4040 (Konrad Dybcio)
+- Put interrupt-names one per line (Konrad Dybcio)
+- Use RPMPD_VDDCX
+- Shorten commit messages (Konrad Dybcio)
+- Link to v1: https://patch.msgid.link/20261211-msm8937-adsp-v1-0-769130a489df@proton.me
+
+---
+Devon Openheim (2):
+      dt-bindings: remoteproc: qcom,adsp: Add MSM8937 ADSP compatible
+      arm64: dts: qcom: msm8937: Add ADSP remoteproc and APR nodes
+
+ .../devicetree/bindings/remoteproc/qcom,adsp.yaml  |  30 +++---
+ arch/arm64/boot/dts/qcom/msm8937.dtsi              | 113 +++++++++++++++++++++
+ 2 files changed, 130 insertions(+), 13 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261211-msm8937-adsp-c38d4943eaf5
 
 Best regards,
-Roman
+--  
+Devon Openheim <devopenm@proton.me>
+
+
