@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.125.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797603952;
-	b=5pdYsYtHRGAbkUfpcI6P8B/gzY2Ro+nWh3mOEB7rxZE7+NxnOC1gf7Yya6RBva5xIMW9
-	 BNdvFeBoUmMdMerrE0IjrcJN/OoeHZo+YNjQ8qhfD+aMIxDJx+fsjG+f+FNvDmezu/pVK
-	 3DZMGCnauDNYTlZInpHEe0xh8ixWV5Hwqs1zNry9bVpJQybRYe7unIgiujaMKwEqj7i/C
-	 hRHHF04czQoeCVRDNfyXnBYpug8T/xEl17jJaVMmdGFA0nKX7bcbq7G6D8U5vwrtFVa76
-	 QbebiIwW+F/x97un1NXFBTuY/GnATki+JoRShXF1CRGE2df/5qqv0sGeVNDioov95Hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603952;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WTN0xiVLD8ae5ABIe88xWCbUsExNcQC25XEQrQLhiaU=;
-	b=aGU4IdZ/ufWrMgMmFit0PxLWNT9Pul+g2iklWcb/Hv0ITMETFFKJxLQX1lR6rEhhIQbh
-	 IBbqyoX7oPJaHiY0fusTMc+8GO7X6QitBVxe5rapLuTmirdfxpXVxL8pluUV3kVTr2GZe
-	 buRoZj5CK4dcwvSvRLZ+gFgwaxCxPYHaqrr86LVVJZQgyCu53b/G13pW+BFFRsVC+dX28
-	 tZ5K/50CJ5PLGVl0GHVZ3KUdiyWHCcE2lMxe3ymm7HLZxTcHYvYo672dx/KhUl/P9zc65
-	 9OreppFINZEaBTSCV53Z9RsyqKQAg1jqCdk3aEP5/QsMD3VcwU//+TVaiPgZRHZsYJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=VJa2LVod;
-	arc=fail smtp.remote-ip=52.101.125.36
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011036.outbound.protection.outlook.com [52.101.125.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797603993;
+	b=H+o/Wd+qT/63XJZjhx/7Xm0114cZa1s0JvWQ8f6BTN5JZM4Ob8oovZm5s5eSPksfLwzW
+	 xbVtnuQMBup3tUNG2zAKp+APVTeypjdPeTetOhQK8ojZFuyyzkbw613G3B20WW/MsId4b
+	 ZlHlN5kz2MH1UKnB3bFfpRg8hb+PR+q/dsvkwfDp3ayPm+sPG4mUL63pcNqzwqZK00UqX
+	 5I62rvrH4K/8TDD5QBFpqf81idRIdakXfPlElhMSD77op4jFga3s01j81SUFz4ji/Bj5z
+	 w3NNAdBPGWJgdnmgMCXLrNqcgyZesZB22Wp5TiljXMdrKbY1rGhKIRVH0VB5MIkhotA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603993;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DAu5whF5hoThwvgSkC8Rh9Hv9952tfig6whANKW+mr4=;
+	b=ioSrVBy7QZa2LlkCrptdhAta2eizkRHAHg3v6UGj8Fk0jzT8WDhOmQ1XRH0MPksTWNOd
+	 ijDtBqrkUMf1gxfUPkQBl4HGnF7MQX1FxBSm1SicB1hHtHLCoyIW4OuVKviBkgne5LGaJ
+	 GSvB4u4d37PVxZFrw2T7sNd2sN8PvCi39Qw1j/Zy5hUPWjr3lwsXKIH6dI/xwrvv2PnJN
+	 UVD7su3otp7hj6TRMCqD/FyApFM0de8iVWacbSq9bo2q8SHl26h69ljQONOeVlFOx7u6C
+	 XXaBvTun/IANh5TRRUZGQOg3j5eRDPUVgvUFofa4Y4xB1Y2j3BK8hlJ3bwYH/UMg3OA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpfH1a75;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11795606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11795606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EDE9606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:26:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=VJa2LVod
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CJ2UP6MzxFVJwx70xB6wLPXJxokeSOnj4tw2EecSeNHTsaJ0tlhV84OKITaAmbSJ98p+O01oK+lOkaGXVwr5PVEOb57Vd670NSbDW22TdAXmp6KNMdbstBa7kRZhyaQubkB4UhX5J3A4kxwOe3QjXq4UOm7tjfNFZzKTbxVgMXCQfXwm6WQQz3HFrNMpyFB0EIovy8qXqsgXwc7ztvqlUl9kWSONfYUGUjTXD1vvqS6b1EC3UIu0vAMDF7STd9GNsWnapE2i8r7XRXniDFl21meqSerYpgR1GsQDCWj1C1dfnTxNZ6GazhF3kO1GczB0PW3elvq6f9SPSHiHCp3a7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LN2gMg1TVoksEnBO2mzAy05LBmsZdoUnpnebCdQE8Nw=;
- b=Vs/q06oXNrBbQ4qejmDwIEWBKLCfmgpPHsCSXZXWr1rqZ8XiXhTxqlHdYmuiZTEtlEOGACxGrElWvDnbbc1g9qGv6weHajTv+2W3dZfqu+RwAZwjjxQekA3yR6elitbdJEUdmEJ+qzX13UtA8i4BtA0y+ADa9XJp5HZMe5LAesm7HyaO+fMV9gFmECpLod3Q8FHGwvkuyWirypymaHQckmHO8PDLGmidlCoiEdfQiyqpdP5m9TP6fgKFONbc8+PpdVDjRvGZSk4j9VfWbKC8WYMA3Vr4bkz/G+QvKDdM1XkzotZMtIBkzDPyf2TIfc4dTG1mU5c7wEQjHkXqwWV4Aw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LN2gMg1TVoksEnBO2mzAy05LBmsZdoUnpnebCdQE8Nw=;
- b=VJa2LVodeNEaDtkppcWg5laiy7VkKczHf/hj5XE6oAGClD/CBzPrf2aWNU4+DcX0o8w8HBhWg0aRZyOfylG5HqXN5jKnZPNKLzTJeyBKVvqgnZtshFwX9d+WYzQRTtoOOQuuX4uNZcYjHg/h2d+/HhxHt/qaFonLz53Ng6Y9cSU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by OSCPR01MB16047.jpnprd01.prod.outlook.com
- (2603:1096:604:3e4::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 14:25:47 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 14:25:47 +0000
-Date: Fri, 18 Dec 2026 15:25:31 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	robh@kernel.org, conor+dt@kernel.org,
-	wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v11 01/13] drm: renesas: rz-du: Count all registered
- encoders for the possible clones
-Message-ID: <ayVCW69Qtx101P28@tom-desktop>
-References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <ca0bdf17f0a92b10e1a1bf5dabeacfd630c7f56e.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
- <sashiko-outbox-277482@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-277482@kernel.org>
-X-ClientProxiedBy: LO4P123CA0152.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:188::13) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpfH1a75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E68E1F000DB;
+	Fri, 18 Dec 2026 14:26:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797603993;
+	bh=DAu5whF5hoThwvgSkC8Rh9Hv9952tfig6whANKW+mr4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IpfH1a75Ct0dyAkl/D14zpTO8Mu2EwUHxOsDGDd/BX239LT4Khf00/pXAooOz8ik5
+	 cN86RaiPaRM7Ihx97KyyHl43TsmobaZKCKu7MbJAHAIk3PcVcGsCb5W78HPwLqQBeR
+	 GB4IdfXBDIQ2hYil+X3ILJNKJlx3doAdxRU6tKElRthWdi34vMtZK2yqbL4diJPxLv
+	 9xRvwErL/F7JuGdcZ2fc0KQ5NKkAlG21JTOTwr7Heh1yE+z5+A7Kjg6bw2cZ7p7TFe
+	 Sg/pN4fgKKKkRRXikHnJOFd63y6TNAI5bV+lxub7CepHn5QvZfAulDKkmiqtwb1H5N
+	 BNNCvUa44ZsVw==
+Message-ID: <sashiko-outbox-277917@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 05/10] interconnect: qcom: cam-icc: add the SM8250
+ data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atanas Filipov" <atanas.filipov@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261218141704.3506896-6-atanas.filipov@oss.qualcomm.com>
+References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
+ <20261218141704.3506896-6-atanas.filipov@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,146 +61,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OSCPR01MB16047:EE_
-X-MS-Office365-Filtering-Correlation-Id: 850a7e8c-dce7-4203-ae24-08df5d12cef1
-X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|52116014|376014|56012099006|4143699003|11063799006|6133799003|3023799007|22082099003|18002099003|260925021311599003|260925021911599003|261021121427099003|260925022911599003|261102123227099003|261028144727099003|261009223027099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	zmfTBvs6LXYb352xStAbvKzM2gS+EWlSGk/J/ghywQQwxIAsW4Zk3Jt9pKpktBZTEiIM8qXGc1oNERyABhASbfddOWmcpnK+DN4BD+8v+rZPgOsGn2T9Y2oGCZ/cr0jFr4ponXq8v6UdCoUyUl4evwZUskDotTmbSVUnTjYQc3bl13pknP5w4+kVbLcj6b5Cva5zgZGNKu4AHW8lQDzphleVQR5YDBS/rh8C9akY/3KFdv4WZ99yuQGFabWZsqszfyGh0yFD1JvogP3nLnmsw15O0j6Fnd7ipIPmmCcbSZhh7/RvUdab8jW1CKHfUJwtomgDSjpcDJKWen8oLu0IOVkL/lPHGHimT4GTt+S5Iyu9C9AFOeXEK4bJDFqu2j0Nf8RVznPPVYiN4+aAeHxoEf12tymFDVXGgfW3KCv1Nbk0IbqLkuQNQXkXtlC7UVlURLtGxCdXf5O0WcsgLc1Z2bH8D0BOaDzvCq3on/cYecikt7rmNtmq9vCKOBjSq0ssQybB9uuJhxaLtHNzu8ueB5/W3Fq2VXD/kjzo6J4WclQdqR4cGQjJe0nkiWK2QHfg6jH6616InRep7Mrx1nU5bgZmxvGHTCqLnNm2Hj0JZEFuKjoHao0w1vIG8ZeYNRy8lmrzqG8GWUMShtG8aLX7lZ+UmiRdmWVbSD4P3L/UebA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(52116014)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(3023799007)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(261021121427099003)(260925022911599003)(261102123227099003)(261028144727099003)(261009223027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?UjVI8qRFSDchfLVoTAxhu0RYUFIZgBmqmVnDrnHeMDhwlSlDIPVMk0NvQX?=
- =?iso-8859-1?Q?mghC65dlkgsezIBRqym3Xi+D5KCT5/IraZ+rhg519qhQf2dBBlv0p0oBxt?=
- =?iso-8859-1?Q?OPlbFGYRIN3jiQQ/7gfZZWtFbcJ+t4uHuAcS3GHHiEEtpETEt320oQUJct?=
- =?iso-8859-1?Q?MusB6q9tsV6/gI1t9bbq0oirTta95DlYrO/k22PSiXTUvmEIzMblCOc+HN?=
- =?iso-8859-1?Q?JgA4pJj20AWJ1eO8YvEmJemwaeAb27TUDgTPjSSf+7jwmasiFHhQDYcPUe?=
- =?iso-8859-1?Q?pjr7gFCqbj4+k3O+PZ4EnSCYS4yMwXBbT4eWGUP+Fh2Rpy65S6cInK1pQC?=
- =?iso-8859-1?Q?MCHtMcI5OjEMecgDMyvM/YNtpmcuOkH/26Zzhh8vcdRJoiK/8n8z4Zxdex?=
- =?iso-8859-1?Q?ng98z3GiCfRBnuFZDEmr9v4vdYaeM7pdvDsx+xW9TMkjmM3marbdIHD3hT?=
- =?iso-8859-1?Q?OjVOflUNRvsMxiSZaN/vNPzHff83gkWMfoeyOsP/UIeQrriLeFTSsupROK?=
- =?iso-8859-1?Q?ow/wIxTziGGpSZwueOFngoj3NOK07J5x8eS71YxcRn055GTWvUkcL9Yea5?=
- =?iso-8859-1?Q?nvJanDsLGDZuWC/bkaUWMjWxwzwyouy6pUZkknel+W6xGd2LQIZW7C594S?=
- =?iso-8859-1?Q?QnzsXT/Q934fV0DgNIaZCQAKk77RYVAdRxGjSMW77axNpq0+7YngFkncoH?=
- =?iso-8859-1?Q?9lCkGlg1KPonD2ci7yWPbmnUVcxRl7+EwUNwWkZ3vPwgk6VrF5ynIg6pd6?=
- =?iso-8859-1?Q?VUi6nhVm643B8m2k8x9cDMHZWu80yeVhVebpdFjyINS+eWcmr7sFlVu+g2?=
- =?iso-8859-1?Q?DDwkG76/5cFhTxg0+rmdhc30tNB0/KELx5KZ4kRdGgZ4u/HOOiUCCT5GRZ?=
- =?iso-8859-1?Q?mpkPVpV4Y+Gx2JvZHVsY1maxhc3mfow8AFMdgP41/E2ewbXMcbAJG60le8?=
- =?iso-8859-1?Q?m1klxd2jgFWbFcN4OeJywbDjFuD3Xc53ERCQdQ+T2iLj+9EFI7zcGurXUD?=
- =?iso-8859-1?Q?a69t53YmQWOioQLBt6K6pcjKvhQ6eFVXKHG89vbdc66rXRDZG60wRc4ZYy?=
- =?iso-8859-1?Q?sTsEERjcBIvEtswPEVBNZjuOelpRPFZ0ElAHcVUVTRNQi5omWN/9ZVDoeP?=
- =?iso-8859-1?Q?UAetRG2ORzWSmvjxHRLbSI0ZFfEc0HbtcHmj8WgfeBXfdJGh0hz8b9c62x?=
- =?iso-8859-1?Q?5dBe13xgcB7jbWaU2xSuNLATfl2ziapY80Q1txYS/HN/Cqu0NXq0+XfdqB?=
- =?iso-8859-1?Q?6e8+3lZUael7yI+NXGSbXAv7rOvqvEtG3RYCJq4ky4jh9Bkg+T0UR+vVCX?=
- =?iso-8859-1?Q?RPraFbMJJE2/pS0Whr6Zz5qJuSxGXimVfchQUHsF6qa1e9hGP+ws/adlpn?=
- =?iso-8859-1?Q?bdxo4PbBOh6wdrTpCdk4WRfyrL0dcm/eRsrLZ1jS6iInaHYYjJ8mmdd4Zt?=
- =?iso-8859-1?Q?mqpmINVSHKlzXgNz3YW/d7+Qxmir1qj6zmsn25WeLYApj5ddmCgpbTMHfQ?=
- =?iso-8859-1?Q?Ix8teJiZ9ymQIjhWMZIoDSPyRNr0B9exBGbXNy5KXnxmwJ7i5+wMfQGAO1?=
- =?iso-8859-1?Q?ehw0rw4y4im4DO0Zz0J6xtlBh3B6dAeXh6WSCW1jpzwi6+yfDgbtUpIcrM?=
- =?iso-8859-1?Q?F0tkVQJBO8OL94AavpVcy4Ci8I6Yk9DDwBo5H/GOIj2eToaimqujoTyjal?=
- =?iso-8859-1?Q?yTjcKMSbJTnC6IG33Vw9rQ25K/p0Ei06vooi78CpnOd3w9L/W2zC2xrj3J?=
- =?iso-8859-1?Q?v2jI8j333WdqBltYujzhfncAnatc3EG896/UKbPVGOpZVTEdeIfN+2xbT5?=
- =?iso-8859-1?Q?M1KEaDsiDF4y6zeSxoFYeocgfg1zw6zebWNMoE7IWC8ppBYmV4PO?=
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 850a7e8c-dce7-4203-ae24-08df5d12cef1
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:25:47.5681
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GDDDGk+6ajlT55Pud4y4ikfM094QqNx8GMjyCnRtNCfLXb++lol4x+/EgGUemOhe1hGUoYbnmOq3am33a2LhF8fSRA4QJ1b3LkiSqP143/Ei5Pv+FrfAgCUcw5Z5CiR4
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB16047
+Date: Fri, 18 Dec 2026 14:26:32 +0000
 
-On Fri, Dec 18, 2026 at 11:42:38AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/renesas: rz-du: possible_clones masks missing
->   failed-encoder cleanup
-> --
-> 
-> commit d0777090ef1b5cf5e16e9660011fdac7436a7b52
-> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-> 
-> drm: renesas: rz-du: Count all registered encoders for the possible clones
-> 
-> This patch changes rzg2l_du_modeset_init() to compute the encoder
-> possible_clones bitmask from dev->mode_config.num_encoder instead of the
-> return value of rzg2l_du_encoders_init().
-> 
-> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > index 07171f2f3052f..7d2a8b2cd739e 100644
-> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c
-> > @@ -455,7 +455,7 @@ int rzg2l_du_modeset_init(struct rzg2l_du_device *rcdu)
-> >  		return -EINVAL;
-> >  	}
-> >  
-> > -	num_encoders = ret;
-> > +	num_encoders = dev->mode_config.num_encoder;
-> >  
-> >  	/*
-> >  	 * Set the possible CRTCs and possible clones. There's always at least
-> 
-> [Severity: Medium]
-> Does using dev->mode_config.num_encoder here mask missing cleanup of failed
-> encoders in rzg2l_du_encoder_init()?
-> 
-> When drm_bridge_attach() or drm_bridge_connector_init() fails on one output,
-> drmm_encoder_alloc() leaves the encoder on encoder_list.  Widening
-> possible_clones silences drm_mode_config_validate(), but still exposes the
-> connector-less encoder to userspace and advertises it as cloneable.
-> 
-> If drm_bridge_connector_init() fails, the attached bridge chain also stays
-> pinned to that orphaned encoder until DRM device release.  Using
-> drm_encoder_init() and calling drm_encoder_cleanup() on the error path in
-> rzg2l_du_encoder_init() would remove the encoder and detach its bridges.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] interconnect: qcom: cam-icc: commit message inaccurately
+  mentions rail levels
+--
 
-Before this patch we have:
-For all encoder rzg2l_du_encoder_init() was called, this internlly does:
+commit c791da02ff35f1ec966bedd155df3f21215412ec
+Author: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 
+interconnect: qcom: cam-icc: add the SM8250 data
 
-	1) drmm_encoder_alloc()        -> this register the encoder and
-					  give an index
-	2) drm_bridge_attach()         -> can fail
-	3) drm_bridge_connector_init() -> can fail
+This commit adds the SM8250 platform data to the Qualcomm camera NoC
+interconnect driver, including the node topology, MMCX power domain
+attachment data, static QoS values, and error interrupt sources.
 
-if 2) or 3) fail the encoder registered from drmm_encoder_alloc() is not
-counted into ret. Then the number of encoders really registered is
-wrong.
+> Add the SM8250 camera NoC nodes, MMCX rail, static QoS settings and
+> error interrupt sources. The port list, the rail levels and the QoS
+> values are taken from the downstream camera driver of this SoC.
 
-For this reason IMHO this count is wrong.
+[Severity: Low]
+Is the reference to rail levels accurate here?  sm8250_rail_pd_data only
+declares the mmcx power domain name with PD_FLAG_REQUIRED_OPP, while the
+rail levels themselves are loaded from the device tree OPP table by
+qcom_cam_icc_opp_init() via devm_pm_opp_of_add_table().
 
-	num_encoders = ret;
-
-The real number of the registered encoders is given by dev->mode_config.num_encoder
-even if 2) and 3) fails.
-
-Then later the wrong num_encoders is used for compute possible_clones:
-
-	encoder->possible_clones = (1 << num_encoders) - 1;
-
-And the following message arise: WARN "Bogus possible_clones"
-because num_encoders is different from the real number of encoders
-really registered (drmm_encoder_alloc() step 1)).
-
-The orphaned encoder is not introduced by this patch, it has been there
-since the driver was introduced.
-
-To resume:
- - before this patch the driver is using a number of num_encoders
-   that is not real, the number of really registered encoders is given
-   by dev->mode_config.num_encoder even if 2) and 3) fails.
-
-Kind regards,
-Tommaso
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com?part=1
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218141704.3506=
+896-1-atanas.filipov@oss.qualcomm.com?part=3D5
