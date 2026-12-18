@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589881;
-	b=3SDVGzCV9nfvi72fLW/8Zjfzvr9yENatP3dHC0F+KNAkD7e+ztEZr7O70gSqe+P3ElnC
-	 vJPlKlLiCV8oNdYtJ5wINXxk6S4cMxreuyxPhb2RT4ai8U57GJrLpo7MPuGPqc7/48EOp
-	 L+tZ8Mz7wRbOV+gusHaEVHyvV7Ys2huk/Pq5OUrnaiOgMZgDb4MRdnHFm7oTYFvBJ8JCd
-	 h2Al0+gN/Mz96069F0nvFIgz0nuq6dAkH7xsauHEs2q19p9ub4OeTFaEvGll+bLLiVZdk
-	 X0uBCKm3hZ7DFwFqUK6+iWcAwYaOMKnlbnYu3WjehKytY2moYOyyTwjoVGRIrqGbnQw==
+	t=1797589917;
+	b=RvMxNtmzOk3I66zHW4/cgGsFj11y2aZHP9NNoy9UxameMMtQxGiCFGcVme27A4C1UaMA
+	 ELf9TUekjgVD+I7XnluqGNu2vtPFqMMSwYomflEFPG7hStsGPhuzmHqGKj3hoICPJfMZy
+	 1rM+ciQOeCLYlxfp6u3Cz62HgzrHTFcZyzjkxPR1EBmOC45B1rCgrXXAE1rQqv5RumeRR
+	 vAX9tbk1d/x0IB4pSwbDmthHmlg3qtLb0RG1Wm6ykGZtLEoY1jQgBT9cDgT+1VwYL35ZW
+	 i1VQtJbXVn2EpyJucjpD+Xrk6ALRJbud7vU4siCHDsICKC+231/TPifter+i4Kd8HjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589917;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rpMsST/CWObChjg9QCzLIq+uB+TvL6MUaFdDa+RZSpQ=;
-	b=28cLBmckNQTN7x/6ymNcsW6EexTigjgBFJ44IwcZY8gSOnj8bS2p+vTLSugqPbU91l6u
-	 8u5PMVBPBbA72E02dDQ/mWhtghScQhOcdubz85LVJkTeszTdYCwpowy4sfa6OakKkmz7f
-	 mhecyvUbZJ/9rHEhWsGrDo/L6GiSq3qRHJ+2cyX8xIY7I7PxgpxYm+fC10aJj07ea/Kfk
-	 RZNCCegIbZ4Z5nN0q9cMKNbY2rw7Cbk2zFj4/uploMV9dPfWjnybnw2ZR122P9qLSJzdS
-	 SEf9dl/JE4gUWFeDMvTei/9uT9UPbsqsXbqMbwR+Ty9vNZR8fWCyan6pndYtP8wA11w==
+	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
+	b=CG6TCITvrC7+eCC8Oi4l7beuIePR0RlVfke10r/+operT2rl/3jOgRoY14X3XhONS+3+
+	 vg4RoXuPscHXZ/LPmS82vLtFnZiwSTCX4aGNg59KYqY6TX51K1mn0GMuvBfE5ZWW7NJQ7
+	 EnHL4Zq1LJn4nMdqsjBrBcVexy8GTBBwmFJlwolYJk/nnb7aiKmS28He2w0JUuH84HRCu
+	 650sz9RiDPWBhE4FzabJNFLMFtiK5QYxSZob4h/bF8/2CnjOSGn99+tKjeYIrXBy9FaUZ
+	 IAXGBPHDnp5svtGSRX9tGXV60ekDNMRYeTKlvHwySv6kxKf6CeYFRDjuxp2L3fFdamw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJ4OJ6B+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EC9606A32E;
-	Fri, 18 Dec 2026 10:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B945606A32D;
+	Fri, 18 Dec 2026 10:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJ4OJ6B+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3551F000D9;
-	Fri, 18 Dec 2026 10:31:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYeIZin9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69F71F000D9;
+	Fri, 18 Dec 2026 10:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589880;
-	bh=rpMsST/CWObChjg9QCzLIq+uB+TvL6MUaFdDa+RZSpQ=;
+	s=k20260515; t=1797589916;
+	bh=9o90oThy0Zh5E25B58fCsXIJ3hkVLox9svRaikklF/U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cJ4OJ6B+NUCQeWnUcI9w/Rb6QCBpAWnFYBKx5hR48daACDQ9IjlgSRa0mEsPmv27r
-	 AayZ73Xm7Ycv4yLaPY9neHoRKAcO4Q0OlLrQLtaARDvEG0TH6U20SETq1A3aMsfYue
-	 eoxGBzjTO08PZsuQ0xf/N9ZQGnLpSlC3YIR2PwNt5CEgeF52xCsSZpJnBLo8nSZBF5
-	 fxFDCvB0oosbudAr5/SV8iugJKVtLzavbG3yRZGQ9zdizuFE2k3zXr+sdXTbs/aA7O
-	 yV1doZPhBMKefpNg9RDglK08n9aw2Y/iOt1Y2zpT3MHgSRy/zc1+0UmFDOaC9aiUY0
-	 HgrPRlYK9/nPg==
-Date: Fri, 18 Dec 2026 11:31:16 +0100
+	b=XYeIZin9j8Ah72d81jP+Ybk5Kw0uXEiWuavhDjvfqkpogwD/t1tD9cQLdaA0rJxb3
+	 M0mR/1Cf8HUVk5DkIRVe+ItqafmBekQcpT1nZa4m6UjmqclZOd9tbaO4qlOkQ+vCZ9
+	 dKnH504Il4qDRW4At0vB/InZ5KiPHHjVEwh93m8uXaNodsaCCPr/4bg96UDGYT2oBV
+	 1hNZ60mYycMeMMcPEPYnpzIp5T5LO/sFiKLDr/XsoQL1teUS3eA+gjRvgxz0UiR7iR
+	 gpuDs6W9fubP6qIr03kWHYyW8hV+dInKCV1HIBuPJVUFfwXsuAs4k6wrXLyOlO0scn
+	 UA6UCGXWC8Itw==
+Date: Fri, 18 Dec 2026 11:31:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andrey Derkach <gabin278@gmail.com>
-Cc: devicetree@vger.kernel.org, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, David Heidelberg <david@ixit.cz>, 
-	Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>, dri-devel@lists.freedesktop.org, 
-	phone-devel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Simona Vetter <simona@ffwll.ch>, Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: display: novatek,nt36672a: Add
- Tianma TL062FVMC32-01
-Message-ID: <20261218-quaint-papaya-chimpanzee-4442a5@quoll>
-References: <20261215231018.168707-1-gabin278@gmail.com>
- <20261215231018.168707-2-gabin278@gmail.com>
+To: Ishu Brar <patches@brar.si>
+Cc: andersson@kernel.org, abelvesa@kernel.org, sboyd@kernel.org, 
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, david@mainlining.org, 
+	adrian@travitia.xyz, taniya.das@oss.qualcomm.com, danila@mainlining.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: clock: qcom,sm7150-dispcc: Add SM7250
+Message-ID: <20261218-realistic-grouse-of-grandeur-678aaa@quoll>
+References: <20261216-dispcc-sm7250-v2-0-ce189b9695a8@brar.si>
+ <20261216-dispcc-sm7250-v2-1-ce189b9695a8@brar.si>
+ <179748988753.16237.6395546553084742552.b4-reply@b4>
+ <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,24 +64,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215231018.168707-2-gabin278@gmail.com>
+In-Reply-To: <010601a2847c4482-197b80f7-9287-4dbf-9648-33b410b646fe-000000@ap-northeast-1.amazonses.com>
 
-
-On Wed, 16 Dec 2026 01:10:17 +0200, Andrey Derkach wrote:
-> Add the Tianma TL062FVMC32-01 panel, used in the Lenovo S5 Pro
-> (lenovo-sprout).
+On Thu, Dec 17, 2026 at 02:51:06PM +0000, Ishu Brar wrote:
+> On Thu, 17 Dec 2026 07:44:47 +0100, Krzysztof Kozlowski wrote:
+> > On 2026-12-16 21:38 +0530, Ishu Brar wrote:
+> >> Add the display clock controller (DISPCC) of the Qualcomm SM7250 SoC
+> >> (Snapdragon 765/765G/768G) to the SM7150 schema. It has the same register
+> >> layout, input clocks, power domain and clock, reset and GDSC indices as
+> >> SM7150, so the existing header is reused.
+> >
+> > If it has the same register layout, then the same clocks, no? Why
+> > devices are not compatible then? There must be some differences.
+> >
+> > Best regards,
+> > Krzysztof
+> >
+> > -- 
+> > Krzysztof Kozlowski <krzk@kernel.org>
 > 
-> Signed-off-by: Andrey Derkach <gabin278@gmail.com>
-> ---
->  .../devicetree/bindings/display/panel/novatek,nt36672a.yaml      | 1 +
->  1 file changed, 1 insertion(+)
 > 
+> Clock, reset and GDSC ids are same, RCG and branch offsets too, but
+> PLL is not. SM7150 has Fabia PLL, SM7250 has Lucid PLL, these have
+> different register layout and config, so SM7150 driver can not program
+> it. PLL also runs at different rate (1035 MHz, not 860 MHz), so MDP and
+> rotator frequency tables differ.
+> 
+> "same register layout" in commit message is wrong, Sorry for that. 
+>
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Please rephrase commit msg, with that:
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
-
-
-
 
