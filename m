@@ -1,41 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587622;
-	b=O951rscVc5rfWKL1fRqmES5UYGMvVI/gtx3Ts/PPesgH9WNhU4H7DjUk61dN8qgc5jsX
-	 5eLNxa5Pk6e3Tt8of6Jt9PKW9m9vtL3odFwv9tJAY1JSTn4rLkC/8G/Ij3XrY4iSwMOtj
-	 HDTcKTg78IweIQ1PjajlsEgoxKdlc7Kefmn9YdLEixu/gLpgmXTmxhAJn7o9rxVw6t+5N
-	 xxL5UE+kpa8/ZALkDFisSCCi4N1AQhKlo3YI7yDoLwjUO5k4SHP+ctKGxEmmDCcKMm/AJ
-	 eE/yMMWldHYnanJG8uNE3zyLmZtugl/wW0WMXyAU7IPEQK1K5wvP1zsTsGkC6TEifDQ==
+	t=1797587650;
+	b=IIH+t/l4HrjQ1vN9M+TwehsNqDGVmUQm3cWSabZbb8H9joAqsXjv+f2ZBdGgkag4eGCX
+	 UVhOgFvj6od+kw5zvdp8UqILE4hb0mUqf19MY1cgXaeAoBGSNLy25bvHg1+O7WjwKeUZP
+	 lM6tYjlrfLoRj0/IYdaqQ2T0DF6MiBa4rkRE2moBVw4niQkHwK3lPV5in65ncczDU8kWI
+	 +/B9Psk+Whk+TPg/EnN2vRYahDt9H+Pz8qps8SXwp397yyOD7P5BN9ZlfEtcP0/+USA9u
+	 cY0tBdS7C2bJF0ZmP4UNd83+GTph9qWNfhSeFm8qEz349LtVMf8K9WlyHW8LmLz/fFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587622;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OKhWVbqqqByrHfgEh99L23pFWj4GP63T5x1lNpD0OwQ=;
-	b=yDyOxv08a3QqHjFzsKnRNOKYSJ53IKMMBfURjL1E0wvo78EJ+6fY+CSjb2OxlVCisxF5
-	 VOKPptN8IJtyrGEWBPR0JFboTFicxU4qelpViTTmt+is4twdI2tofJwCxjEDjvnqsk2dr
-	 Q1aJNWj49+mzbFWcpa+7lanx88ESVag472n7FlMxgdS+uQPwNuJlmiFIjybyeR2gTULFa
-	 UM1xIDHpmUYFCG0MC9S6zMfEIsGAtr1D+FpIyMpcxFhrqJXEdX6CSVdPGRch/0kHLDCpN
-	 na09yTsfIzuTHRWIiMY/0cel3hJSgq0PS0qiwBIt/jZf8yf357l1iZ/BAbbmS80nJRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587650;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yfnQpqLDuYuowExeCyxgxOJ4kcZ9q8ojGEyqXXy7gSo=;
+	b=lF9rQiwCWK1DroF1nF5Z1aOI0h4BM9xLAR5Kjvbye9E9+AXsUPPRNqYbmGFYqe4NYW/0
+	 +LIY9gSZBbn8GqL/LapOvdue0KrE4Vtu2MYb5+p91OU/iIIuIDB2A0nXkYztGyHE64ywr
+	 24O9+uXbr9R3ZBxNzDEEpuAdE/Rs1cP3RHJutnPIGBehx+ojN7eyNypWkruGCLUEsmzeg
+	 WIcQjnyqxGkEi7InkQzybVtC2xEDl/Te5uCh9HIROR4k9PfF7g+DRlonRff5oNRB7OQA3
+	 tzX1Amiob21qIQAuiALO5oV0/Yge4HmJhHL2IA5CHTR4uGCCFJIyE62Vzp2PbgPdUvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJxw2w7q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E0606A32D;
-	Fri, 18 Dec 2026 09:53:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6E0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1049071|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00550949-0.0014171-0.993073;FP=14007191364111672345|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kR155UP_1797587605;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kR155UP_1797587605 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 17:53:29 +0800
-Message-ID: <0b17e0b0-343a-4027-95b0-15e9c5d9747d@motor-comm.com>
-Date: Fri, 18 Dec 2026 17:53:24 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61BFD606A682;
+	Fri, 18 Dec 2026 09:54:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJxw2w7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4E31F000DA;
+	Fri, 18 Dec 2026 09:54:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587650;
+	bh=yfnQpqLDuYuowExeCyxgxOJ4kcZ9q8ojGEyqXXy7gSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UJxw2w7qtrwzFNBo1F7lAZM23VltF8vL6y5kbv8oyJWMWSLJunwROWUDd2QJj9o45
+	 1+9JQ1ZZRbOW4hLMMMzbI628Enhnhyc//7cUfDlaGwGVbReazR7z4CL3vNfARM3FTk
+	 vqSXke9yQqQZqRg4j3klUOkGcXwYYECqbu69NPh0gDQIJ3F05CjLBpCEA6Bye+vI/z
+	 SzV/yAkGU3cx6JzTwJU9dm+TENr3cDpR8K9lJMpEU6mpWFJO/l7GUpcJ91aix/yYbX
+	 Od3yN3YJyUmz2f0pZKQ+WPvkD/dy4N+DJLUO4OYINSYFyewGld9rUkV5SefocI2Y8W
+	 tGu1m2bkZqaEA==
+Message-ID: <sashiko-outbox-277243@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: clock: add Metanoia MT2824 PLL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261218-mt2824-clk-v4-1-e0b6d7f79c2f@bootlin.com>
+References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
+ <20261218-mt2824-clk-v4-1-e0b6d7f79c2f@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,73 +60,45 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: Mattheus Happe <mail@tioan.org>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, david.laight.linux@gmail.com,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com,
- robh@kernel.org, willemb@google.com
-References: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
- <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 09:54:09 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: clock: unregistered metanoia vendor prefix in
+  mt2824-pll
+--
 
-On 12/18/26 11:23, Mattheus Happe wrote:
-> Hi Kyle,
->
-> thank you for adding the MTU ops in v19. I tried them on a GL.iNet
-> GL-BE14000 (YT9224): the MTU part of this patch (.port_max_mtu,
-> yt922x_dsa_port_change_mtu and the register defines), applied verbatim
-> on top of the older YT922x driver that OpenWrt carries (Linux 6.18.64).
-> I did not test the rest of v19.
->
-> .port_max_mtu works: lan2 to lan5 and sfp report maxmtu 9190.
->
-> yt922x_dsa_port_change_mtu() rejects almost every value, though:
-> - It returns -EINVAL unless frame_size is a multiple of 1024 and at
->    least 2048. For a user port frame_size is mtu + 18, so 1500 (1518) and
->    1508 (1526) are both refused. Only 2030, 3054, ... would pass; the CPU
->    port (+8) would need 2022, 3046, ..., so the two never agree.
-> - dsa_user_create() calls change_mtu(ETH_DATA_LEN) for every port, so
->    each boot logs "nonfatal error -22 setting MTU to 1500 on port N" for
->    all ports, the CPU port included.
-> - "ip link set lan2 mtu 1508" fails with "Invalid argument". That rules
->    out PPPoE with an MTU of 1500 (RFC 4638), which needs 1508 on the
->    port.
->
-> The limit is also shared (JUMBO_CTRL, the GMAC global field), so writing
-> it from one port changes it for all GMAC ports.
->
-> Could change_mtu behave like yt921x, where the limit stays at the reset
-> default (9216 here, which is what I read back after boot) and the
-> callback only validates the value? If the 1024 granularity is real
-> hardware behaviour, rounding frame_size up and never lowering the shared
-> limit would also work.
+commit 446240f2eb2af8adb0c2aab9e6f538ec048a2550
+Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 
-Thanks for your review.
+dt-bindings: clock: add Metanoia MT2824 PLL
 
-1. you are right, locally, we have already modified the configuration
+This commit adds the Devicetree binding schema and clock index header for
+the Metanoia MT2824 PLL clock controller.
 
-to support non-1024-integer-multiple values, rounding up as you suggested.
+> diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.=
+yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> new file mode 100644
+> index 0000000000000..27ad9b8fcb3b9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-pll.yaml
+> @@ -0,0 +1,51 @@
 
-2. Yes, it is global. Even though the two SDS can be configured
+[ ... ]
 
-separately, the MAC corresponding to the built-in UTP is global,
+> +properties:
+> +  compatible:
+> +    const: metanoia,mt2824-pll
 
-so making it unified would be better.
+[Severity: Medium]
+Is the metanoia vendor prefix missing from
+Documentation/devicetree/bindings/vendor-prefixes.yaml?
 
+Without a "^metanoia,.*" entry in vendor-prefixes.yaml, make
+dt_binding_check fails validation on this schema and its example node.
+A prerequisite patch adding the metanoia prefix to vendor-prefixes.yaml
+is needed before introducing this binding.
 
-In my next commit, if there are any issues, we can continue the discussion.
-
-> Thanks,
-> Mattheus
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-mt2824-clk=
+-v4-0-e0b6d7f79c2f@bootlin.com?part=3D1
