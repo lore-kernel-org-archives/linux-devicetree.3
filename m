@@ -1,88 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797562435;
-	b=HEncUXqd3rU6S/SDPQ3vEi5otLIrzM/9s+hI61JSiQtnqm0tTrOFSA9/66PuB0fVQNn+
-	 0L+3USnhYHXCLThXf7ordzSVRk71lLkJu4NfK0Nk/KhGxu5wfxoA/QmLpgoF/ztFDeXzf
-	 birbcfmTWX7mqfv2WME+dZ8O3QFmKYOarNyYi7/TQ9fj/a04bevQsg0/qeQjc+bhZAsqV
-	 B0D3wOZITfhIGSYeogK3WGuFaswVF/kqCoTDmyCJ+W3sLUcztXN8o4b4y219E43albcJe
-	 MHIzhGIVotZJoc5waTtGYuEA3tesv6eo08vVe07ZFFqukew/bIv4nsD3PhgHTpgn+eg==
+	b=bAneycEnGuJ+j5qEFoviMBQ//G88T/qY1anJKlLfzCRzweicptZ44r5ag3wRV3UyvI9q
+	 2m5F6574uc3xgmSN58QCCqJfGtxz6al8YjPycNWf5S1nYF7lcN9HvjPFFsnFebIMuSBzx
+	 39GbIdP7/bvSSF9eEuh1smu2dH5UnRbkVcnq/ckknMyLgzcLK7rcfym/jdGV6QVifG1QE
+	 yQAkTWEhSkL9k37zeV7YbYRfOwdCgNHtMI8Sq1Ox6JFaFi5Wd99N+TMCqB0/qmW8o7Byc
+	 9UauWcUQqIUGoXw1dqfM2gZTlubU82HNuY9v+JElHCuNy0rijq8iDOXWshlxi5h2eLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797562435;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-	b=B45NqQlRRTiVD5n3PrMtNxhtcbVZdzwy5rOP7cKge0wkgwRORVgkLKseHNMnpJDEzai0
-	 vCaqEDsfy5bYi2lUwUplt+58sFNUURcOx0Tw0oQ00yz5CK1nmsw4DCLIqVik9obeQpVv+
-	 10Kt0pAySdNOwKE8pDp+yRKTj/Q8Ynhfr5+QcnwVY6MiIBkyu3IcQSmsroBp6NoNaSmY4
-	 nsApmX7HIbdoHaHgno4qiEOlHogTfSjWv16euXc8q5ebbngXxwKAo+J/7xa2fi2T3VuPE
-	 qLEPrt0C7xCmKWwFnU4pnlkZY2QLGjA+NS/wS+zfU2RdKN/BbGR4oZStTSmzY0reV7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Tt6cK7pEMzCZFKyMiRcVdrpJYUiYv01cwM+MF8VivDU=;
+	b=HehNYhrxpvy/PUPGhAMk6ySMHwI/q6i0IFc2LWpy0AWRBKYzPO2o2zw/+PnPoVbCsoD3
+	 l8Bic28wrXHgT3xY26XW+A2g/QVnBjfb7oMiL0DHXVQdkGFdFFqzOELFpthf6WQ3nVWGj
+	 dtM3zWJwJhCPldsdGbYU3srkVKFc/VIO5AoVV1HT5Rv2JeE9wurgBKL8Ko0TZLZykE5kh
+	 Z1odHv8fecwFlv8ErP21Jlf04JayTbnymYJ/KS3No88sBMN71Hlco8CFHw0NG3ce9byN8
+	 mW8Z4F255xFaKyYP/0y/BJVsXYnapFAn1NNIZw6DRHR6jOrwhfO8GMylPklNZyufr+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iRAQ2KcV;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CAF606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 02:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CAF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAA0606A334
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 02:53:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAA0606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=HsgTrfqK
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-8633b750a12so868412a34.2
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:53:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=iRAQ2KcV
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-864b9111becso968032a34.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 18:53:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797562433; x=1798167233; darn=vger.kernel.org;
+        d=riscstar.com; s=google; t=1797562434; x=1798167234; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=HsgTrfqKPGZyOKQpOj3HCm5YvfS13WhOigC3NDlc9aay+whm9k+9UJ26do+EMI8E9H
-         EQ/aajrBTvT6MHNl/NWR/HsQzGIy4BcAmTODY2gI9qyJorEzhPilk5oYqLqHbe4jruJf
-         ogszX38uL57Ro50xoj+QoZ51UhINTEmObLM6kflxHgxNZzGcET5VkYjyU608eXLzN1aM
-         ygracdJkSzSNFJpJsAWVELxGDmGfIrLsiUWVSI4jBTT69y8ioqJfFnC0yxjDL1M8fwim
-         mIdYxJU2dN4sdd6G9XfbUOAUBErP72A9eYwfa9KbUssmpduC7zuOzulYInGQf2H8v2Iz
-         VZHw==
+        bh=Tt6cK7pEMzCZFKyMiRcVdrpJYUiYv01cwM+MF8VivDU=;
+        b=iRAQ2KcVUwuIlflQDa7EOYFos6XpmFSG0he9Kswzo7XLvKNuiPqGW3Oi5omtV2jFgh
+         S0pNLk3PJclJrPv9Wltku+TknasSGd97MQpwEXS+W61Ft3ZZlpQwajIUc98vZ/jc73DT
+         NTFZv3kvRD2NSc9FxapB630gD8ADooyGIx7VPq68NvRtOar3lO/b9gYs8nvV44Vo+u2J
+         KUmfl/fwcuhxHClKKxlRpSwO+inXayfCocjevpUvsUXZXjHPZeyvIymActVp2tCGm3H8
+         hiBGkLwhy4RgLk9017wstNFCwYIoxb+R+esNr+8YKDC3sfPm3GCW2L+Vx/80+8CC60LB
+         0Q2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797562433; x=1798167233;
+        d=1e100.net; s=20260707; t=1797562434; x=1798167234;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jkSFcOcPeHzc26HjoWEcPBn+078YgCmZdXzsn3XiU+g=;
-        b=LgDKrl87zFvuzK9jRT6tUA3ahtwioRzW4K5tuvnQitDYCKqJUbeKQf0h9lT6cW1Z1V
-         xOgsHDedJx/bRBTWnhOGjnLCOpYvbE8V1+X0t+5hiV/kmCplQVg6XWXUMb8PZM0YbvTL
-         zFkh8gHc2PjZpX3MlW1pUPSoWVBDSoMHAZMXk32xv401Md1In4fUfudbTzCfT7vxJdTo
-         m5iJbjshHhTbC8T4EOKvDuggRCDIAjMLsUoD/DPj/08A4xQyrmlilT44qjtARt12lTR6
-         abUJoj39DiKVKlSOS1/vKRfqjb1CVTMH28JJJ8UOczR21Sp1QKAerzItjYnXX5ZaMqL1
-         G+PQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCxkO47U3auPcZzlsIk+ckQCG/QWwPsbIfFymZf4Y0pNQeqeKk55xFKWG25QCmFXeVLxI0TI7KIRpn@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPdeKs8ZgekSzx0+SwIEzNVbnCjk0FGeobDOJhbXFDgubTo5wX
-	MEyw/A73doo49Q/3QXH5vq5z1+ZvEcd0cHlWF5FliOYmAyUh3zqR20YuB0hKt62Hia0=
-X-Gm-Gg: AZFdTZcRYe655grHdbAi6ck1VJlps33NESCaSbobCxSZPZuN+OlDa9i+v5fA6gjKnWY
-	M5deESTyW6ZMAtj/d6EfAjObCe64SJBFqckJM8VSBRSS5Ufgl5T/KLjonXfzGHVNd7eLwcBcR8O
-	FdZpictCIjIZRvdR1jemZvTjwAAXlHRMDgnhgpC3FhC7gxpio7SZQVp0tr7vIxPiViDSMS+OIaw
-	JVFXbxXFH5HAfhujGUEV0HJkEefL/jJRWWBiQKzXr53QrPBdUg4ifKSerhnv4o280xS3Tyxmgo2
-	DzoGOBSYnB7cUqms6gEc/p+Uc8EFhvMUkl8JopR2yS3w/v5H2JlShqI1qwVFTbLYlg6j/lvYxar
-	19XQkPaJPd6z3lqQ3qpjFglz0Qgn6Xf3Kgh549esTikpLg1L1bKfPN7tiGu8xr7uUfoWtwIOIRf
-	3fjJL6dMu3P9OMikYjZG6YM1lG8DM5SpHcmoASZTkI8Q8sZMkDOCJsGqOg9AoMMXg7c/9avVwrq
-	yFYQPGhxrn+0Qtkg9EZeABEMnaxPzQ7egQDBKglONZ9a3akwTUKtBDDXgYVmPC8OD882jnOO+w9
-	36qtp9OZtGTyrRIcZlXaQ2mi0+Nds0pbvIhjMlcWDWJ10kkrGaAhYg==
-X-Received: by 2002:a05:6830:4c0c:b0:864:3d56:9f4c with SMTP id 46e09a7af769-8663e9cb188mr522790a34.1.1797562433322;
-        Thu, 17 Dec 2026 18:53:53 -0800 (PST)
+        bh=Tt6cK7pEMzCZFKyMiRcVdrpJYUiYv01cwM+MF8VivDU=;
+        b=s2KK1ANLPcCkZW6UZa4lFMEgPRos2OpobamDl2DuwIbI6Ef38BI4lJ5SXbhw1knCjP
+         tSkHdfAg6pDCi+W58TN3VoxhaC7RKEGes/NwJM4HNe23CEwtYG4uN1VX/bVQAXDaI4+O
+         L78XB0HnLkydBT2B5cOygURwL2iEFKzjs8A2g0hA4TSHI//VGGDJy/Tq0Wg2R6o7c6Z1
+         FwbX0n5Q3aGNVzbnHptvJ2awka5ozgcgD78mG1vAsFOaSsmEPQWTq91+gCjtHDV+E2DH
+         rgktCmPjiu1LtiFa9dTcA6moCXst7prea21jjm6MFRqPJVNbA1piIfA4O8cuPnDoq33y
+         ozUA==
+X-Gm-Message-State: AB4q+uGDl0YqppMUMFLcg9WIULR1NkfxVm+uf8KW/F1t8FOX+daNjtsy
+	yrelKoJVWVUSzJJQgezgWYLlMEApdyqJv8bLOmTVMqpAierzmOqJPnLEKmytUNgsHts=
+X-Gm-Gg: AZFdTZfevhu/XxquNm9rbB+dDCNqTOIYDB817TSfAU966C3lbhVqqTmrVCUaGWaOu+L
+	F3N4LzRtULFr3W/3eNhZ0QlkA4nDiyd1/rMSewZkkCVpCa0ZM60VbDyCp+E4LqYvARp2Gz5pmEf
+	GuiwVKMOIqiG2sJ+IrRXQKWl5lC2ajqKnZdfDJ+Tco2wMHT3MIpgVZZ6vrs8Ly0byx24uFU7kuf
+	EkHI3Lr1KGvHTWK/ir3moG7HRO2KJhU0dZkET32yqx+xfZ7fqBFCGtP4ISW24yvJ/CiIyR3Wi7V
+	1s76JVXVd0TvbYPpfjPctWOjLQzjrRBI+M0qdl28cHhTMNeK1ZJ5/X/yOST3gqlrHbZq23O8Qki
+	zwmMhxhucgxXQKH7UWa5gNIU4cFM8hbD2fLQXsrpJw1hUUwrDIpl4TRlSXvVN1iOG8F2KR9Ot2N
+	ptuK45svqyRuc5Y99T9VECinSW/6xNQw0Y4nKT8fZEgsJvpbHrE87kLAuTvraRgICsUKUmhB6j5
+	rm0LbPy+5zr0Gqn8UEtYBkb4VtzDh9P13r0SAF166u8M6q/IKuWZtC0Y9trz08nTE5PoAlM2wwP
+	SviVGFKfLngDpTEmDI1PCEp7S7GNDDVgxfjGjvOyzZ/+MDGdfGia6VQ=
+X-Received: by 2002:a05:6830:719b:b0:862:a901:21fe with SMTP id 46e09a7af769-86630507e3emr3072521a34.29.1797562434161;
+        Thu, 17 Dec 2026 18:53:54 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm10772354a34.22.2026.12.17.18.53.51
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fadsm10772354a34.22.2026.12.17.18.53.53
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 18:53:52 -0800 (PST)
-Message-ID: <d6c2a362-6a43-4936-99d0-cda284d89157@riscstar.com>
-Date: Thu, 17 Dec 2026 20:53:51 -0600
+        Thu, 17 Dec 2026 18:53:53 -0800 (PST)
+Message-ID: <f64d23ae-22b9-4e5b-adab-ccdaef7946e9@riscstar.com>
+Date: Thu, 17 Dec 2026 20:53:52 -0600
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,210 +92,230 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH net-next 5/5] net: stmmac: support the TC9564 SoC
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: Daniel Thompson <daniel@riscstar.com>, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, hkallweit1@gmail.com, linux@armlinux.org.uk,
- richardcochran@gmail.com, p.zabel@pengutronix.de, peppe.cavallaro@st.com,
- joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 References: <20261019030129.1470307-1-elder@riscstar.com>
  <20261019030129.1470307-6-elder@riscstar.com>
- <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
+ <sashiko-outbox-178430@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <3d0b17c6-3b94-4e36-b7bc-700211c83273@bootlin.com>
+In-Reply-To: <sashiko-outbox-178430@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 10/19/26 2:52 AM, Maxime Chevallier wrote:
-> Hi Alex,
+On 10/19/26 10:01 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential issue(s) to consider:
+> - [High] net: stmmac: tc9564_reset_names mismatch with DT binding reset-names
+> - [High] net: stmmac: stmmac_get_platform_resources() zeroes DT MAC address
+> - [Medium] net: stmmac: tc9564: unconditional reset and clock disable in suspend breaks WoL
+> --
 > 
-> On 10/19/26 05:01, Alex Elder wrote:
->> From: Daniel Thompson <daniel@riscstar.com>
->>
->> Add support for the Ethernet XGMAC functionality present in the
->> Toshiba TC9564 SoC.
->>
->> The TC9564 is a fairly complex chip that attaches to a host via
->> the upstream port of a PCIe switch it implements.  That switch
->> has three downstream ports, and one of those has an embedded PCI
->> endpoint.  The PCI endpoint implements two PCI functions, and a
->> 10 Gbps-capable XGMAC interface is attached to each.
->>
->> The TC9564 implements additional peripherals, and access to them
->> is provided by a PCI endpoint bus associated with BAR 4 of the
->> first PCI function.  A PCI driver sets up the PCI function for
->> use, and peripherals using the bus use platform drivers, matched
->> by compatible string.
->>
->> We use the pci-ep-bus approach for the stmmac driver as well, with
->> each PCI function exposing access to its BAR 4 via an endpoint bus.
->> The XGMAC device is defined within a pci-ep-bus node, and is bound
->> to the platform driver based on its compatible string.
->>
->> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
->> Co-developed-by: Alex Elder <elder@riscstar.com>
->> Signed-off-by: Alex Elder <elder@riscstar.com>
->> ---
->>   MAINTAINERS                                   |   1 +
->>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 +
->>   drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
->>   .../ethernet/stmicro/stmmac/dwmac-tc9564.c    | 590 ++++++++++++++++++
->>   4 files changed, 603 insertions(+)
->>   create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
-
-. . .
-
+> commit d94523eb7296bd3578512ea2f1d63c42d3751631
+> Author: Daniel Thompson <daniel@riscstar.com>
+> 
+> net: stmmac: support the TC9564 SoC
+> 
+> This commit adds stmmac glue layer support for the Ethernet XGMAC
+> functionality on the Toshiba TC9564 SoC via a platform driver bound to a PCI
+> endpoint bus node.
+> 
 >> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
 >> new file mode 100644
 >> index 0000000000000..21098f91e3bbf
 >> --- /dev/null
 >> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tc9564.c
-
-. . .
-
->> +/**
->> + * tc9564_pma_init() - Initialize PMA
->> + * @td:	bsp_priv pointer
->> + *
->> + * Initialize (or re-initialize) the PMA, configure the clocks and wait for the
->> + * eMAC to be ready.
->> + */
->> +static void tc9564_pma_init(struct tc9564_data *td)
->> +{
->> +	struct reset_control *rstc = td->resets[RESET_ID_PMA].rstc;
->> +	struct regmap *regmap = td->config_regmap;
->> +	void __iomem *pmatop;
->> +	u32 val;
->> +	int ret;
->> +	u32 i;
->> +
->> +	/*
->> +	 * When we re-initialize the PMA then the reset will already have
->> +	 * been deasserted. We must make sure the PMA reset is asserted
->> +	 * before we change the clock settings.
->> +	 */
->> +	WARN_ON(reset_control_assert(rstc));
->> +
->> +	pmatop = td->res.addr + DWMAC_PMATOP_OFFSET;
->> +
->> +	/* Power on CML buffer (0 = normal mode, 1 = power down) */
->> +	writel(0, pmatop + PMA_CML_GL_PM_CFG0);
->> +
->> +	/* This value switches clock from C0_REFCK to CLK_REF_I */
->> +	val = u32_encode_bits(WRITE_MASK_VALUE, COMM_CFG_WRITE_MASK_MASK);
->> +	val |= COMM_CFG_ENABLE;
->> +	val |= u32_encode_bits(WRITE_DATA_VALUE, COMM_CFG_WRITE_DATA_MASK);
->> +
->> +	for (i = 0; i < PMA_REG_COUNT; i++) {
->> +		u32 offset =  i * PMA_HWT_REFCK_STRIDE;
->> +
->> +		/* Disable C0_REFCK and 100 ohm termination */
->> +		writel(0, pmatop + PMA_HWT_REFCK_R_EN + offset);
->> +		writel(0, pmatop + PMA_HWT_REFCK_TERM_EN + offset);
->> +
->> +		/* Switch clock from C0_REFCK to CLK_REF_I */
->> +		offset =  i * PMA_COMM_CFG_0_1_STRIDE;
->> +		writel(val, pmatop + PMA_COMM_CFG_0_1 + offset);
->> +	}
->> +
->> +	WARN_ON(reset_control_deassert(rstc));
->> +
->> +	ret = regmap_read_poll_timeout(regmap, td->emac_ctl_offset,
->> +				       val, val & EMAC_INIT_DONE, 50, 1000000);
->> +	WARN(ret, "timeout waiting for MAC init done\n");
+>> @@ -0,0 +1,590 @@
 > 
-> This is too many WARN_ON / WARN, there's 3 just in this function. At least use
-> WARN_ON_ONCE, or maybe better 	print a log with pr_warn / dev_warn ?
-
-OK.  I'll evaluate each of these again and if any seem "very
-bad" I'll use some form of WARN(), but will use dev_warn()
-otherwise.  We could actually have this function return
-an error too, but either way, I'll review and update this.
-
+> [ ... ]
 > 
->> +}
+>> +enum {
+>> +	RESET_ID_MAC,
+>> +	RESET_ID_XPCS,
+>> +	RESET_ID_PMA,
+>> +};
 >> +
->> +static int tc9564_mac_speed_select(struct tc9564_data *td,
->> +				   phy_interface_t interface, int speed)
->> +{
->> +	int i;
->> +
->> +	for (i = 0; i < ARRAY_SIZE(mac_speed); i++) {
->> +		if (mac_speed[i].phy_interface != interface)
->> +			continue;
->> +
->> +		if (speed == mac_speed[i].speed || speed == SPEED_UNKNOWN)
->> +			return mac_speed[i].sp_sel;
->> +	}
->> +	dev_err(td->dev, "%s/%d unsupported\n", phy_modes(interface), speed);
+>> +static const char * const tc9564_reset_names[] = {
+>> +	[RESET_ID_MAC] = "mac",
+>> +	[RESET_ID_XPCS] = "xpcs",
+>> +	[RESET_ID_PMA] = "pma",
+>> +};
 > 
-> Is that "mac_speed" lookup table actually needed ? maybe a simpler switch/case
-> based on the speed alone would be enough, or do we really need to validate
-> the phy_interface_t each time ?
+> [Severity: High]
+> Should the entries in tc9564_reset_names include the "-reset" suffix?
 
-There are only four entries in that table, and I agree that
-a switch statement would do the trick pretty cleanly, so I'll
-rework this.  When we add 10 Gbps support (soon) we can
-reconsider whether the table works better, but I suspect not.
+Actually, no, I think it might be better to update the devicetree
+binding to *drop* the "-reset" (and "-clock") suffix.
 
+But regardless, the binding and the code (and DTS) need to be
+consistent.
+
+
+My recollection is that there was a preference to *not* include
+such redundant information in symbol names (i.e., don't call a
+reset "reset-foo", just call it "foo").
+
+Rob, Conor, am I wrong about this?
+
+> In Documentation/devicetree/bindings/net/toshiba,tc9564-xgmac.yaml, the
+> required reset-names property items are defined as:
 > 
->> +
->> +	return -EOPNOTSUPP;
->> +}
->> +
->> +static void tc9564_mac_configure(struct tc9564_data *td,
->> +				 phy_interface_t interface, int speed)
->> +{
->> +	struct regmap *regmap = td->config_regmap;
->> +	u32 offset = td->emac_ctl_offset;
->> +	int sp_sel;
->> +	u32 val;
->> +
->> +	sp_sel = tc9564_mac_speed_select(td, interface, speed);
->> +	if (sp_sel < 0)
->> +		return;
->> +
->> +	/* No error checking needed for MMIO regmap */
->> +	regmap_read(regmap, offset, &val);
->> +	val |= EMAC_LPIHWCLKEN;
->> +	val &= ~EMAC_INV_SGM_SIG_DET;
->> +	val = u32_replace_bits(val, PCS_CLK_PHY, EMAC_PHY_INF_SEL_MASK);
->> +	val = u32_replace_bits(val, sp_sel, EMAC_SP_SEL_MASK);
->> +	regmap_write(regmap, offset, val);
->> +}
->> +
->> +static void tc9564_mac_enable(struct tc9564_data *td)
->> +{
->> +	WARN_ON(clk_bulk_prepare_enable(td->clock_count, td->clocks));
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_MAC].rstc));
->> +
->> +	tc9564_mac_configure(td, td->plat->phy_interface, SPEED_UNKNOWN);
->> +	tc9564_pma_init(td);
->> +
->> +	WARN_ON(reset_control_deassert(td->resets[RESET_ID_XPCS].rstc));
+>    reset-names:
+>      items:
+>        - const: mac-reset
+>        - const: pma-reset
+>        - const: xpcs-reset
 > 
-> Too many warns :)
-
-I'll address this throughout the file.
-
->> +}
->> +
+> When tc9564_dwmac_probe() calls tc9564_reset_init() ->
+> devm_reset_control_bulk_get_exclusive(), the reset lookup matches each
+> td->resets[i].id against the device tree node's reset-names property. With
+> "mac", "xpcs", and "pma", won't reset lookup fail during probe on a
+> binding-compliant device tree?
+> 
+> [ ... ]
+> 
 >> +static void tc9564_mac_disable(struct tc9564_data *td)
 >> +{
 >> +	WARN_ON(reset_control_bulk_assert(ARRAY_SIZE(td->resets), td->resets));
+>> +
+>> +	clk_bulk_disable_unprepare(td->clock_count, td->clocks);
+>> +}
 > 
-> same
+> [ ... ]
+> 
+>> +static int tc9564_dwmac_suspend(struct device *dev, void *bsp_priv)
+>> +{
+>> +	struct tc9564_data *td = bsp_priv;
+>> +
+>> +	tc9564_mac_disable(td);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int tc9564_dwmac_resume(struct device *dev, void *bsp_priv)
+>> +{
+>> +	struct tc9564_data *td = bsp_priv;
+>> +
+>> +	tc9564_mac_enable(td);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int tc9564_probe_config_dt(struct tc9564_data *td)
+>> +{
+>> +	struct platform_device *pdev = to_platform_device(td->dev);
+>> +	struct device_node *np = td->dev->of_node;
+>> +	struct plat_stmmacenet_data *plat;
+>> +	phy_interface_t phy_interface;
+>> +	struct device *dev = td->dev;
+>> +	int ret;
+>> +
+>> +	ret = device_get_phy_mode(dev);
+>> +	if (ret < 0)
+>> +		return -ENODEV;
+>> +	phy_interface = ret;
+>> +
+>> +	/* The platform structure is allocated with devm_kzalloc() */
+>> +	plat = devm_stmmac_probe_config_dt(pdev, td->res.mac);
+>> +	if (IS_ERR(plat))
+>> +		return PTR_ERR(plat);
+>> +
+>> +	/*
+>> +	 * Core driver cannot deduce or validate fifo size because the bits
+>> +	 * that provide FIFO size only worth in powers of two.
+>> +	 */
+>> +	if (plat->rx_fifo_size == 0 || plat->tx_fifo_size == 0)
+>> +		return dev_err_probe(dev, -EINVAL, "fifo size is not set\n");
+>> +	if (plat->rx_fifo_size > TC9564_RX_FIFO_SIZE ||
+>> +	    plat->tx_fifo_size > TC9564_TX_FIFO_SIZE)
+>> +		return dev_err_probe(dev, -EINVAL, "fifo size too big (%u/%u)\n",
+>> +				     plat->rx_fifo_size, plat->tx_fifo_size);
+>> +
+>> +	/*
+>> +	 * toshiba,tc9564-xgmac is *not* compatible with snps,dwxgmac because
+>> +	 * generic drivers cannot possibly work on TC9564 (without clocks
+>> +	 * reading registers wedges the bus). However, without snps,dwxgmac,
+>> +	 * devm_stmmac_probe_config_dt(), can't figure of the core type and
+>> +	 * won't parse a couple of extra properties. Let's handle that here!
+>> +	 */
+>> +	plat->core_type = DWMAC_CORE_XGMAC;
+>> +	plat->pmt = true;
+> 
+> [Severity: Medium]
+> Does calling tc9564_mac_disable() unconditionally in tc9564_dwmac_suspend()
+> break Wake-on-LAN?
 
-Thank you for the review.  I'll update these things for version 2,
-which I'll begin preparing tomorrow.
+This is a good point.  I haven't personally tested WoL, so I don't
+know the answer, but I also don't know what specifically must be
+kept enabled for it to work.
+
+> In tc9564_probe_config_dt(), plat->pmt is set to true. When Wake-on-LAN is
+> enabled via ethtool and the system suspends, stmmac_suspend() programs the
+> XGMAC receiver and PMT wakeup registers via stmmac_pmt() and keeps the link
+> active via phylink_suspend(priv->phylink, true), before calling
+> priv->plat->suspend().
+> 
+> Because tc9564_dwmac_suspend() unconditionally calls tc9564_mac_disable(),
+> all three resets (RESET_ID_MAC, RESET_ID_XPCS, RESET_ID_PMA) are asserted
+> and all clocks are disabled without checking device_may_wakeup(dev), which
+> clears the programmed PMT state and shuts down the receive path.
+
+I will investigate this further, and will find out what is required
+for Wake on LAN to work.  For version 2 of this series, I will either
+*not* set the "pmt" flag (for now), or will ensure that Wake-on-LAN
+is working correctly (which might imply adjusting what happens to
+clocks and resets on suspend).
+
+> 
+> [ ... ]
+> 
+>> +static int tc9564_dwmac_probe(struct platform_device *pdev)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	ret = tc9564_probe_config_dt(td);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	ret = stmmac_get_platform_resources(pdev, &td->res);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "failed to initialize stmmac resources\n");
+> 
+> [Severity: High]
+> Does calling stmmac_get_platform_resources() after tc9564_probe_config_dt()
+> wipe out the MAC address read from the device tree?
+> 
+> In tc9564_probe_config_dt(), devm_stmmac_probe_config_dt(pdev, td->res.mac)
+> populates td->res.mac from the device tree. However,
+> stmmac_get_platform_resources(pdev, &td->res) is called immediately
+> afterward, and it begins with:
+> 
+> drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:stmmac_get_platform_resources() {
+> 	int ret;
+> 
+> 	memset(stmmac_res, 0, sizeof(*stmmac_res));
+> 
+> This zeroes the entire td->res structure, including td->res.mac, before it
+> is passed to stmmac_dvr_probe(). Should stmmac_get_platform_resources() be
+> called before tc9564_probe_config_dt()?
+
+This is a good observation.  Yes, it would be best to have that
+structure be zeroed *before* we fill in any of its sub-fields
+(like the MAC address).
+
+I'm going to have to review this more closely to make sure the
+order of things gets done correctly.  It might be as simple
+as reordering those calls, but I want to look in detail at
+what these calls do to resolve this.
+
+One way or another, I'll address this issue (and any similar
+ones due to this ordering of things) for version 2 of the series.
 
 					-Alex
+
+
 > 
-> Maxime
+> [ ... ]
+> 
 
