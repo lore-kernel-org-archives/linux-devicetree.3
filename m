@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613298;
-	b=OPyPTkx2bZbJWo4rI3unDc1u91Z0l3+xkx9WWikq80EBAFHc+LSxtZa8a9D9cpKN43kv
-	 D71xmzxZ8sZL/YWX8VRO5dLYibuegUzS02maZmj5hAMq+oEucuuqK5HL3aV4e5NJPhdxq
-	 ZqQP/KfYKg6UrVmYrvVHcVfwcsNZpIvmJe7jt5vuN9hEpceBlNFHbgL/ItLhKop9EoPxT
-	 LY1BviysUtFB1amk+wulklSFGWo/B37awGq6Dbo0iMDWivElxXBvPRo082wmr6TyBKPoa
-	 JioNiposF5CeknBtGJlBEC0RUYn9r56dnbRW/VY4URTaqm1OHlG1WtnOvMs/+JbdMsA==
+	t=1797613659;
+	b=OqiAm1LL9+cJo7Ovj/BSfcMLEogDIcOYLArsLh2Hgw3lDSToaFbZ39T6uQ2AXgqPJG6O
+	 C6TPxA2EvUZpzqmDCNO1Ao9aK1gi0g1RIQ6xqK0Sk0ydKIZrq6SrgBGomF27lEj7FKLt5
+	 4Eb/70nUDF9y4PUyOowg4k8VyR4DdQ+kne9upZURHg1Ckjo9qeGN+xxYlfgN1eM/dtxeK
+	 QiQ2MrXBxshHSKNokzYw74G9f302w2Zl8G1Py4e3uYJ4BmBImEg3QxU4rB48RH8cI/GvA
+	 meeAzCuBDWP+K2tnHVRRVa0X/+/GKiMflG02hVyDJb/9tzeqmL8xCzX/nYkGc/pNqkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613298;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Cz2uBXc4oyTNeIs54QXgbXg7hC0OqQvsj2gwlNK7Wws=;
-	b=L6xQiRw01uCQyidZI+JXpoToG0M9akunzuMm12TSvm2wE1LSiE0o9vhzWGlfRO8KOJvy
-	 rB9PxABBFHm9Mb3cBKNzBe9aK6SkCjmLqAjFjXNQ6VQJaQ3Qa08Mc/A4h412g889QWXF8
-	 lgvdEP3yfXk0m90ZeNlcTPjQYJpbK0z8+7cx+pH4kdGqVD47WohF5U5v7agWW2Xu1Leu9
-	 IeZKfd7Qnr6jFZId0fJhwYPd+GpJ3AWOiGmE5bjL5lMu/zlLwg/FMCH1f7b2i7GfAFFq1
-	 RMRA3oD3c9QBt2yv/QaU4Rfn3EIy3rRb605Id3wh324v7gzUgYevy0/sJgSO8YPE/+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613659;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+	b=bgXt44E6IALt2iAbaWMN0QZ4IuUd5iu9Zc4Zo56kZI5jOns3Yif/nELjjt4+9T0m1BHh
+	 KiNqHdTamW/D6AiiH7eFxGZb044OyRAqIszCWXe9i5cS2Hc+Qp5pVqz+jwAAh7zq6TM9n
+	 y2epp9kceKKzpYtNkdYgrNiwj/Cd6ODjXHqUHDa3VuqJSwESgl2f5OIyVoM/NYpZZ0YQj
+	 9tiX49k8O0PKT5Mkcpzjoqc6wA4Z05wRymCRg9/zXlEpQuAz86Nz0sLHVlbjioBakh07u
+	 Qrth2aqjiI1uhAx2Wuhs47+7A9Vo5FFcuDr6XB7X8fWOVDkEEei0lo600pYTOUkxwQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6qcEK7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2010606A32D;
-	Fri, 18 Dec 2026 17:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B6F606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 17:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B6F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TM6qcEK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A3551F000DB;
-	Fri, 18 Dec 2026 17:01:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797613297;
-	bh=Cz2uBXc4oyTNeIs54QXgbXg7hC0OqQvsj2gwlNK7Wws=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TM6qcEK76/GhPUqknYqEL1rEXjLZYVADUIkNYSe5zCDtqAUxRkyZzYVdS/+4T4+Gp
-	 Xhg8TJ8icJEe9u73PUD6ldT0SKrtT/jR7kjRJeMDBQxuz78UdHJA0X6NvSAlCEiekG
-	 nyijkZcILDK3+tWU0AWgQpQI8lYyCmiK7u/s4uHaF/MlIYLAsuh3U1nmRML6pSt07R
-	 gTIFtTXaffIp1uopoT2HX0SbvqVfLugtDUGzuR4mYyj6gIXUyPju5oh1SU6xgidB9t
-	 P2Toiiu7XVB456i3hEQaOYpP52A1WypKS2wW50yVq7+BeLwfBVJxwIugAQHomq/DAl
-	 8eBFnFlpbcwlg==
-Message-ID: <sashiko-outbox-278244@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RYkNLLj7
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5588e01920so160317966b.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:07:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797613657; x=1798218457; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+        b=RYkNLLj7/ewL6yu0wI0LYrUDjUBNVr6C/KHIWb7vfUa3yqlQeae20gMKiGF/aCRyQ/
+         U+yuW4LS5kmtcMnbDtMhCLq454edSlDmXQcFtK7kxxGjPWHa35lt1ojDZNJrXhkxLxmN
+         ew6J8JSp4VBCzpFWL5Q28f6XFv9/4msJjReBKThyfU3Ulktbl7HVsoXiFnAfC0N8PJcz
+         0kUHAHP/ZASePHTw3x8rJWzeK0bgqMgNIJCjrz04BQyIKKNvbu6nxb3Z9qEuSDDGnV3Y
+         VMWhOddFEMR/XJpyNGYcPKC+VBhQ02UHLtteCc+hGKIeIcMTigW0AFMishirt0j5uCyY
+         57lQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613657; x=1798218457;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e0eFSlztLokx9i6RoUlXZ4fxpxyL1Du8kiVtIJueF+c=;
+        b=n7AoXg1gFNNGRI9vpJ5q8FeeTPiDK10r05MR1DnthKeC1WF4OjN4b7S0IWr4Uq0SNF
+         97im02p5SjKmiKZrbtQckMCsScsm+/0mpKkgmY1JVtGHqZnkHF/13LHc/vNUh19OSJqR
+         uGRjC+fPz3mhJpNkwh1ttu5/11+6qY7+Nflsz7pqZgCDkIK+pVqoXdLwITBrMA+UxKWE
+         bghPe3N6WmiCqVhwUgPa7ihTAC8Sm8r791IryqlvQlxYYZbvTtlx+F/PcuK2HzDHR2TC
+         +MO9JZE5bO+ob5TPIDYBHKp4XC2pajzqjO9vLPMxiCX0Nm/74vqatJqCprGQAnWuVq0J
+         Dzhw==
+X-Forwarded-Encrypted: i=1; AL+hErGwokQhh5hDqtNkjZZQn4DBH60BYn2uaJWuB4O2LlCjjdtR6iv35IGkNtWehFiW+uzCiIcq7k8xllWz@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgRh/BilUFd+Yn4Tf3Q5fGHzvOwDH5/2Fjt7+GDa2mlD/3vouk
+	vHLcn/z37rqI7Tz2RYkVRaTDSALuXGE4JlE6TeS9b1y7klsiZZZnPzw6ZVu2qBuh03Y=
+X-Gm-Gg: AZFdTZeuxaBP7C2OuUK6lVwb+PwQ9NQcieI/zgHqfqw1HWIzJ7epbGKJrzz2/OJ9TGN
+	3AFGWJC+85UyMSdasUClmw1BfyjQJeoWQH1F/JKNjyRB0LWBDyGnjXHkXQtndtQdKp0wYMmebrf
+	lo5E6JbeYMjcegq72GdY3RC9o57AdpfJ1r5L/ewt25fLCaaYZ2bS5K8z7MtAQLoiKqC+kAojdg5
+	H7k4/Pu2YS2a5XVlE0wIKGusuUvi83HhFQMaFUBv7cs/+vJudjifOnUro+9BqbgKSgZwQPjaz82
+	HcJ0b225eWiaVxPyOBF9qIVkcZ9EyT3sf5ETv7JOxG/1CRakTVZRdhdsb97ubrMQI3+7t511ltD
+	Lvgc9FQxgqS85cDcW6jTTAplQfonndsNzL0FBuu4tfJkXAKJtuxHmVhM0jOAPr5/nQLr8m8ujx2
+	NbH/qhZGCpvLuNtd82vIfOjgyozJBMFxlFZ9bnv1uAseQkcYQ7eVPVoC0mWk23gR/LoDBw4RbDL
+	s4FxBehZsjywkgrAYw7813Awp5L2WG4eMGQrQLSdIgxHCJjKUZAYu2hS0TAKg77o2M5eCa0lsXJ
+	HwS362lq2fpfyVHIAgjBk8Jy82qWMH9cFOfefnuCTal8vx1IB7uLs2M712avsr4WGFaVhfCLsE6
+	IXELx+QulAtkcU00sa+h7lpvj2grfQzLcVD+wRQ==
+X-Received: by 2002:a17:907:b411:b0:c57:4fd0:69d4 with SMTP id a640c23a62f3a-c5991481757mr37633366b.18.1797613656661;
+        Fri, 18 Dec 2026 09:07:36 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm22683388f8f.4.2026.12.18.09.07.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:07:35 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:07:33 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
+	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
+	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
+Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
+ timer driver
+Message-ID: <ayVnvmKMc9WG-sTw@monoceros>
+References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
+ <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,55 +111,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 17:01:37 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cfu7qlys4bwye75e"
+Content-Disposition: inline
+In-Reply-To: <20261216-sg2042-pisces-v1-3-f0466c2bda53@iscas.ac.cn>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: pmk8350_clkdiv1 sets clock-names without
-  clocks
---
 
-commit 00138ecc6eeee65c3aba94111c0cfe2172fcc86c
-Author: Luca Weiss <luca.weiss@fairphone.com>
+--cfu7qlys4bwye75e
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 03/12] clocksource/drivers/sg2042: Add the SG2042 shared
+ timer driver
+MIME-Version: 1.0
 
-arm64: dts: qcom: pmk8350: Add clkdiv node
+Hello,
 
-This commit adds the pmk8350_clkdiv1 clock-controller node for the
-DIV_CLK1 block in pmk8350.dtsi.
+On Wed, Dec 16, 2026 at 08:45:36PM +0800, Han Gao wrote:
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/platform_device.h>
 
-> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot/dts/=
-qcom/pmk8350.dtsi
-> index 565752af22041..b846af3f5ec35 100644
-> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
-> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
->  			status =3D "disabled";
->  		};
-> =20
-> +		pmk8350_clkdiv1: clock-controller@5e00 {
-> +			compatible =3D "qcom,spmi-clkdiv";
-> +			reg =3D <0x5e00>;
-> +			#clock-cells =3D <1>;
-> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer */
-> +			clock-names =3D "xo";
-> +			qcom,num-clkdivs =3D <1>;
-> +			status =3D "disabled";
-> +		};
+<linux/platform_device.h> provides of_device_id.
+<linux/mod_devicetable.h> provides many more *_device_id that you don't
+need in this driver and thus introduces unneeded and unwanted build
+dependencies. Please drop <linux/mod_devicetable.h>.
 
-[Severity: Low]
-Will setting clock-names without clocks trigger dtbs_check warnings on
-boards that do not override pmk8350_clkdiv1?
+> [...]
+> +static struct platform_driver sg2042_timer_driver = {
+> +	.probe = sg2042_timer_probe,
+> +	.driver = {
+> +		.name = "sg2042-timer",
+> +		.of_match_table = sg2042_timer_of_match,
+> +		.suppress_bind_attrs = true,
 
-Per Documentation/devicetree/bindings/resource-names.txt, -names
-properties must be paired with their resource property, and the core
-clock schema enforces clocks as a dependency of clock-names.  Most boards
-including pmk8350.dtsi leave pmk8350_clkdiv1 disabled without adding a
-clocks property.
+Is it usual for timer drivers to have .suppress_bind_attrs = true? If
+not, a comment why this is needed would be awesome.
 
-Moving clock-names =3D "xo" to the board devicetree overrides alongside
-clocks would avoid leaving an orphaned clock-names property on those
-boards.
+> +	},
+> +};
+> +builtin_platform_driver(sg2042_timer_driver);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-px8618-v1-=
-0-ec6569ea3b1c@fairphone.com?part=3D2
+Best regards
+Uwe
+
+--cfu7qlys4bwye75e
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslaFEACgkQj4D7WH0S
+/k7XGgf/dNfLN8YnRSmzFlm3nooyNkIa8qrieG4SmX+jpjl0Ho/Wkmc/eo9sF9BL
+rM2bsdmUgU33fT0B976RLXq5nolDf3TNuUKQ5mnuzrN/KrUWe2rR6bG7K8yATFzq
+nYfwmUCqpgnbrIrTFwbby8EaeNH2EcgWF4z1OZ4aYLCGkfds5UayVCLSdqvVV+Vs
+81l8+Ub6iqVpcAiNQYzrWp/2HBdVaxIEcyxPEv1Q7Jl9oWFAE+OCL05rTWn7j+fF
+dFY7QIvXGMJAjJCh9qO+fPftE3rs99xlTJkdLyfvlmdtuBtjX6r8aFPjLk/xsi4n
+aZgXueXN0oN6r5X7qx7ijiPk5/iEtg==
+=bQit
+-----END PGP SIGNATURE-----
+
+--cfu7qlys4bwye75e--
