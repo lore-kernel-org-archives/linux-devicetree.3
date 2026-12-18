@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.27
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797608903;
-	b=Vb7a0naIeoNRLPRoWsMSTqNyFTl3+po1L3G/fHUfQ2gZwEDHj0wxpy6y6OGTUfhsO+u2
-	 j9qgaTVgsu+hsYNQvZ1tWI0IweAl/1FY0Cgo8Ud74uGXQ9EieXHTFQmvnxgCC679I2qQZ
-	 8kEfE2EWYmVEu0RZB5+oEYercVHKxfujW1nRAAeQRATrjZZ6LzbUkrr75T9VVxGO7NOah
-	 UPgVCzzgCunO4c6lBLrjdp6ydEsAu2R64CznRkydIsZfYRSsbHAX+kONHwN27Sa0QI8Yy
-	 uoOuUUFCFyGtCjCiG+GMt24rVP7VC1S9yBS9E3TAWSviK1YPVFSyfnpwrMqEkjLYj3g==
+	t=1797608916;
+	b=X1R60uiJthYtrONmLuF3VXk32/QuhzPs7WbzQln/QkGi8Uv+VjdFHPsfESYwDvZOfylT
+	 hA9V2LWgKC2OsMXYqIU5yf3K4uggxofRUszfqiw/K7Vvu2j4mYq7nyw1gRaNG8i9Z2O1P
+	 QWibrXT9Fh/W8Z5rJ5MUw0gSjNCVppyzFcwrnfCOEvjr6t2krGFqwVlaY0P5ycfKW+r3J
+	 iivz/LfEx3PPW+U6yKJh3VFTvWwx40E9YIBRUr/nB9dh4NIJhjMuSFBsZtYW4LhYpmaox
+	 2m7QUq1e6nUdUwfFtc5hj4k4tdHw9pmfSXY+JmRjFOrX/IkZbYx0j4NBuBt/sh6QDMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608903;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DpBNwZscmnrVlfrM3WRV7rzHNNtsBcekSDK+b7KqO2U=;
-	b=RcNlbxJzReH6XCQabZx7pbprXOYbzdE2UFEmx/CMpTwlrjDub2ztLl98+QsWM1MWtSpE
-	 nvQ2AnB5hOqLFt4v8EilSBYNwNJ6rig6Q1l7mfRDbZkA01kkH7q/kK18AWZ8Gc3vMaSZA
-	 iczGF93J5PZH3erjDVYlTchPBKt8XSL0y+mYoS8SPT2bHN6uTsSvCAXyaSjIkrIlEbMmu
-	 dPJEgy0QaG9c1xgZOzPreeWLhAhm+xyiNa2BphJwErC467tU7hJpz505NAK1kVLf6fmoL
-	 mG9InfVKR+In+F/0hVRYbWbr30xoI4l3/c8pVk81k4oaU4HXG0DqBcl4nd2GfV4VxZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608916;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
+	b=U7qb9/M6kGutXlamhXqw2ANHf5wsd8PK+zgk3bsTbW125LfbiViH6lF4ezp2EqZ9xQQG
+	 l19lTU9cM64MFDqqQ+Omw4NtaZVU4s7BRCs6OFrM96fG94ov6a5rONpONN1hsc2kG7TYu
+	 8m5t8j+XMbzreL/URWJj0PPWje6leKS4d0pwQmXwcwRLwavPdn4wu5i6v1eESKcX8weOU
+	 L1gIzvKwuKyV3rrWn7Q4COpr1SAwxus5rqdMOHzIxv1gqIvv4XLvkhSO9tdPJcL0dU9Dl
+	 hzk2vfYmurXriVb3yDpEsxpuIua1I6KVv2/1B7iVkT8Pz3EtS5lWLj6IXIc0g57uYRA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZeYixvVC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.27
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013027.outbound.protection.outlook.com [40.107.162.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ5iSrrU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71B9606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 15:48:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71B9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911D060A3830;
+	Fri, 18 Dec 2026 15:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZeYixvVC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jmMWBoxw1Hce2FUMCCQCd8xov3X3yMt/jAbndy3/fNjDgH1Ww9Lz3DiiLXMbQfO8UStPI9+wgYbm2eCTYsRTBNUk5i0PX26CchH263YCMPkRrnAzWj5NezSO7+hOrqc+MalT++JpS4dy3TPRPuoMQLQnOXVKqJCSnN0DBb+OD/0iRkeyid9ug040YnumxV3WXLicMv5lokeAIA+HsQt5vdxNFjLEGsrKieel2lyUF4MQqcM/On8f/W7MydIHJGEbIN5CDLj3dckKnwZyaE59JKGaaUgY5M8Udw3/cWL/8ejBe8Kt+hRADeCBgKyiAPiTcLnSLHaI329A1UTej2nCeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DpBNwZscmnrVlfrM3WRV7rzHNNtsBcekSDK+b7KqO2U=;
- b=aQEQO/i/Llj5YmwkMAHL+7Gw1Jqtedd8TEnVmmAWjnGJPjpeqdUloukdkBerUz1S3fLLiHlHmpsAKd3A9d1R1iqqYB0ZdeqzrA0ubLfbUgjMILU+Axv1lC2e9Me6AD1YiKc0MqP1d7FPGBhZCd+7ym+tyvsJ3oBZMbaG8N3dJas9qH/EQGcFhy6iAPREteclJkkMe4B3jy0usW8AA4G595AVcVP1iD+g4efZcWuxwm+VyAAQTtUaBZYNVXzgCdfPzDfnX0lBOF//WbiwFWVXOCXBA+1e1pX4oxbZUFGO5Ing0J9hmhO/QZfseLg19v3lSx7ljHuZfYs3SNFp1cxjqQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DpBNwZscmnrVlfrM3WRV7rzHNNtsBcekSDK+b7KqO2U=;
- b=ZeYixvVCiq1NACHGhgGfI7QD2/I89yl7bTGWxHv3X+vZ0FIWI8ekWLMoejeOuSds6yYPJmrwbkHD/bH7k4YMOQUVD8tid+OfD6YQwfLy15H5vVrvx/NtAlCUrgZ+70ipPYmETy7grCjtas2joRaItKP+PDwSlZtMUHoizyMgN7NIXvX+IgcQtHR+8pw6/TLpKDNmURl9D4SpDERn1tVemVbIQNNf5gVlHoltA3KD82tO6Yja1Lxy7rl7m8FwGwL2Janj2gkex2fYhj5XT6ZxuwEv4deW7qVLgJKARlbk8Y/SA+x8gePNp+p2ZgMz/fD26niTgJkcN79KVO7XyJTQ7Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAXPR04MB9076.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 15:48:13 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 15:48:11 +0000
-Date: Fri, 18 Dec 2026 09:48:03 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Sherry Sun <sherry.sun@nxp.com>
-Subject: Re: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
- connector
-Message-ID: <ayVVs_wfl1cjaf9m@SMW015318>
-References: <20261218-imx8-m2-v1-0-f7607dc37f5c@nxp.com>
- <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com>
-X-ClientProxiedBy: PH8PR05CA0012.namprd05.prod.outlook.com
- (2603:10b6:510:2cc::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZ5iSrrU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797608916;
+	b=iKN9sekD4Fl/P7G1ctueC3X3zRSqImB1+UZtv3QPojhS6yf5e40a/gxmiG85Ej7x2ELK
+	 6Wl1UVBm31K6F/OvhCNh4CHoa+oeQZAuYzSXSqgoUwlnz0KPsrMCzLx4kvUQJcoRq5sTD
+	 ECKGvAT3JmA6QOnPkVCEV5pSlUdvFmK0eK1EubYxXLgyeLukFjE/LKvFNK60lDMLiiS3m
+	 scbBKstrBNMfrappfwwNcRIBwDUuiIcJB21P3Abu0o97ywJcYMzYgtN4tuGCX4iBIDjKA
+	 z/jFg+Op9VSK06R14LwE/F/pNi1C4aRX7yKDmmoSOKSCbWINxx5uQ3Gkdp6eTHOAngg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797608916;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
+	b=ImIY4cQCyAua9a4dY6T4rTM/hGiXzPhVc5efApAgquh0f7vm2BJAUTkSLDvH3og8Y2P1
+	 miYBHMUNRDhD3pBkHgWbpLt82bqQJUFCPD5qf/hmryscIiPzMeeNHzdEedBF+bJ5wPQ/i
+	 Emh34qs5gabiXub7ArTWX7vNDSpoc3z/LRFD75qWK0q9V6vYBzKoKN3JzmpHDlOtKYKWQ
+	 Gzx2FDZuxU6/Q3gJmdX2Bn3jiRpl+HBV+xQCugQv5mxJk9K5sb9iDEUCaqNpAWz1pRSLf
+	 wqzu+PEM3jV4hJ41sSlj6goutsH24GmQjU2bQyQZuexhzJ+ytmTSTramJvHhM30vzZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BAB91F01548;
+	Fri, 18 Dec 2026 15:48:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608916;
+	bh=i1AVAbnLNPYFAjzmsUpMs7RTanB7mIzu7WDaK943tmw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aZ5iSrrUykf80q2MZyteOmGEeT25Y6Nesto4aq7jtHfuEWgQE5oMAFjHhaaFHWb7s
+	 w6pOujY04CYFQcgPA1TEblB62fq3Vfhq0WdpiU3+8xKiUga0Y+N9Z+i5VeOFmN6h8N
+	 8mBmc23IvSasRjoHyxrz3bLMglxTUwpv0a0ZRlMvx6x8VpNuJvxz1EvJJbpjhCpOQW
+	 NkQHyyapOnc8NstMH4q65vkfOxQsKFEET03tJ+chuU3Db9HsG4G7TpfvkNkSlONg0r
+	 X6J1FftDWt1K0stztEYDlktDyQiPq0Q7ll8uS7qR03DBfRNtR7HXvFghC5UsHUI+5h
+	 XokDLFU4S/8iw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 88671553B7;
+	Fri, 18 Dec 2026 15:48:32 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 15:48:32 +0000
+Subject: [PATCH v2 1/2] dt-bindings: input: cypress,tm2-touchkey: add
+ cypress,zeroflte-touchkey
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,107 +83,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB9076:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 93f8e14d-a197-4e16-bdc0-ffcb531a3f75
-request-id: dd78c23c-055a-4075-fca4-08df5d1e51f6
-X-MS-Office365-Filtering-Correlation-Id: dd78c23c-055a-4075-fca4-08df5d1e51f6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|366016|376014|1800799024|11063799006|4143699003|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261021135927099003|261021123027099003|261021121427099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	nWdBEDm+A+dT0jlJwPFP5FS404yV1ydlw5TYu+c7LiX1G050y+yBKo7StBoTCfArfUqHZ00FDeVNIyK8V95FQYslBIUJfBPFKboAs/8SCkXMUhRYYEBygHW0sm7fI2PZKC/7JqoVoFfCxlDWONTLomfqA3OWDXIMseM297OgZ0xtI2Fznk3qW1Un8KeEUiZUEH7ml7pA9msUyU5oCUPvvoNkadTFIRsUX71cJKpSevQv+IDVxpSK3hjDHovIA0m7vZxeQCWf6fr3ks7MJ65v/aYlF4/57NKq8Ja+NJAsWK1enOMVl1Y0XA4T81Spqv2FwTZ4ou76Gc84RIG2jsKvqn5MYHGpLveMzs6myafB4IM7wmjZIHUM9GwyQUEy6JqGRKNWmVo0cMa0xjreN4vQorZeLpnbIKw+/zdk3un74czQi1rh8ZM8PyUv63e02KorANjXgyWDm6mKPeo1o+c2/AIikNtSFkdsZKiGnVgHzc8uUvSeItqDuL7RU8wN/ZpnKuZ/FaGhBK3S11SgXOEgS/IgnbS0axgFHejZPQlchVI/hpOesj5uOvGuxe3gH5mQE6JPHw09qBBT23t5esPtmQFLIxzaL6iW2nIer+01fklIecja2BTsDwLCZBGm9PVMNtJ9ceBV3ssh1RsIWyx9wdiMNAeCQLTzB9MrYxGiq7E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261021135927099003)(261021123027099003)(261021121427099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Lb8JTzxKliffCNuvhPi/YxqhelpsmBly5fMutwyXBkH0sVWs0wZfLtebqC5h?=
- =?us-ascii?Q?cuj5iVOsQGPhHYOCnFraCGocfZojaP7RfpK3CjzvG1WkbW7C2ms64OBG4Pnv?=
- =?us-ascii?Q?RflUSJD40EbMHeKG1fNona4iLlOLJleKDnQBTYM4unYiRxbPNmcMV8TypoCc?=
- =?us-ascii?Q?cVLhOkn8AaU+PmiietzbwgXfE6akFvyNoMq3dHRBDwhaI+JSFuKmqzF87DpO?=
- =?us-ascii?Q?s725ysAKlgtUNwwvgpaVUNf4IVwpItQf358SNk2qH+LbKY1bnBNPYAzoarVk?=
- =?us-ascii?Q?Tmxaj72eaRlho4zL+Mwaauu19NWG7Q3KRaCLokYm2wQPuITU8se0jcKsQQ1A?=
- =?us-ascii?Q?+uoM3hPvRzqrfRS5NO2b8sLP/jMPmINWf3H1ZFKvl9wat/kCm6MQEiMH4luJ?=
- =?us-ascii?Q?aIa32jo4Y56+QbFHGxnmcV4ETsnsSmHqdW1mYxJ0zcye4HxXdBzUex3EiTWm?=
- =?us-ascii?Q?roxcDBkPNn2jOP16tlOzTBjnK0VeQn4pOQJiBb7gb4XHViEAVKwas6F4lq34?=
- =?us-ascii?Q?HYWBzJfDG3pds4xNIRRVxXK3jV7QjPjMDb7raIQ9VRUbzDcCvIVvxiG7FZ7b?=
- =?us-ascii?Q?9IHHFM20xNdrtS3GIbdNKJfaYwX4DUg6jZD3ILEN2QoRqbLWu8WY1OnagLTB?=
- =?us-ascii?Q?R7TNrqMlxM3bwVGAr7KroERzJf9MZmpv1DjRby64M5YGJKZRJYTEv+x5/ece?=
- =?us-ascii?Q?//oIdSZV+u7YqPM26m2BEmwHNudm/e+wtFCS0HhNGEpgc2fLSk/68ubVqvCt?=
- =?us-ascii?Q?9rxjfzFENw/EvyQoZvzHBIF9z/ar5JX/hNpKpjz6H+X36n7+26P0m0zZTlIV?=
- =?us-ascii?Q?fXXI5U55yyy+K+wWeUEBB2FSJwnI7s2diJBOvCvh63+027xbq6Duq6pdLY8b?=
- =?us-ascii?Q?MS6NQoBacc3SI/m7Q7P32QaBsPoMPlgeaV68bZA/Jepp/z0sDlwGjX4XNFG/?=
- =?us-ascii?Q?fQQcH/obW4K9mc30oqo6/Ly5ECLeqR+JK2k1RJRPJezGEbHR6RMxwEBYg5S9?=
- =?us-ascii?Q?z+EqFT8dMs5k6GKN+IkAZjOdpMr6zZJHxZ35/+diPcfkQza07RD3jvP9OCuK?=
- =?us-ascii?Q?8BxJMPi1dbwAR9HvhOi9eAwV0J+Jj6d+KOYJNCNfzXwAzuoibdbX6nOoMYrU?=
- =?us-ascii?Q?/Y90sdC2ElVpTl3OllkJ6MZGM+9GohRYuSsqBu1bW1d/0Ke8jVyXkUGCdilk?=
- =?us-ascii?Q?dgt2XXhVMJ/LF8uRxxr4sk0nKkEKxNJ8NfLB5xipuxUi+dnX2LVC+7wRNHWs?=
- =?us-ascii?Q?3MaMILZq2YuMnz+MjaaFIGXbg/2P3ILBf5yW10zEVwAVuKBejmU6W5SYebzA?=
- =?us-ascii?Q?APKkOnFzQyak28LIKebbm4OfTzft1vBJPKu3Z/q8r677pbzL3OFrcn7UmwYF?=
- =?us-ascii?Q?7X2yXtXXlMp+U26a/KZ9/ZfLyJI/smOjBuRvYbMWegxIg0IK6NineX0+i3vo?=
- =?us-ascii?Q?96VO/WwjIqc3+s4PSU2oGzmeG3V5Y9c7iHtI5H2Z3yl4/EgCNsqCB0bbc+vL?=
- =?us-ascii?Q?F/dCQNyhOSSPzshI+vx4eZ2OPOi2FHAJGeLVLzLMu/LxJ0Wg8Tp8tT3/iDL1?=
- =?us-ascii?Q?RAT57482i2kcM9D22xEanKIdnJ9Yp+izNiZecQ0M437tu9ueXyM8+ub2RUEO?=
- =?us-ascii?Q?dn5sVKBXg3OCskt3Kas9bZPRyVXZkNJKfM0hu0nsBKIKgdxufZha/GNihPaO?=
- =?us-ascii?Q?PH/yMxTj1irSyeok3OBQpO0SeLDztMkmPeT9kOUI46ggKeFbTWxmGChFB8Vx?=
- =?us-ascii?Q?Yu1ezgkK1esglJWDNArHmUM5woRZxwjDG2GLJ7vEmIg3gxQv+e5V?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dd78c23c-055a-4075-fca4-08df5d1e51f6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:48:11.7491
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zQ+CysriSLOWfS6ctvoN2jvyfommyEcnrJwjONlCc+p4ZEKnfLcVAFwcKYfF1aZbe0ZemfiHfRxZxXIBqA/xpfKOB6Wl2EUs4Q/sBXfigejyL6g6e/7WrZJt9sFgMgt8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9076
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-input-tm2-touchkey-zeroflte-v2-1-3fd597b5c092@gmail.com>
+References: <20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com>
+In-Reply-To: <20261218-input-tm2-touchkey-zeroflte-v2-0-3fd597b5c092@gmail.com>
+To: stephan@gerhold.net, robh@kernel.org, krzk+dt@kernel.org, 
+ dmitry.torokhov@gmail.com, conor+dt@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ devicetree@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797608911; l=1046;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=O1XOXHws8IfIPad9z/MOdaBbKOJWM4SuCnUm6XvbPVA=;
+ b=fY4nVpUGdtyyUuE5lzl3AvxmW7yNLyBwRnOgCnY0BL57YUx06o872Kj5BoAotrSJ8e/5d+6Yq
+ ElZeYMRIyNZAtnm1pfYlc+R+MN+SCJt91Q5ta+rZ3lEJ4tTJ6A4pDzX
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 03:59:03PM +0800, Sherry Sun (OSS) wrote:
-> From: Sherry Sun <sherry.sun@nxp.com>
->
-> The i.MX8DXL-EVK has the PCIe M.2 Mechanical Key E connector to connect
-> wireless connectivity cards over PCIe and UART interfaces. Hence,
-> describe the connector node and link it with the PCIe b Root Port and
-> LPUART1 nodes through graph port/endpoint.
->
-> The M.2 Key E connector is powered by a 3.3V fixed regulator
-> (reg_audio_3v3), add a reg_3v3 label to avoid confusion.
->
-> The Bootloader like U-Boot doesn't enable PCIe for the i.MX8DXL-EVK, so
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Known other user (u-Boot) dosn't ...
+The Samsung Galaxy S6 (zeroflte) uses a Cypress capacitive touchkey
+controller on I2C with the same register 0x03 status address and power
+sequencing as TM2, but with a two-bit-per-key press/release event format
+and without the TM2 I2C LED command interface.
 
-> this change won't have any side effects.
->
-> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-> ---
->  arch/arm64/boot/dts/freescale/imx8dxl-evk.dts | 59 +++++++++++++++++++--------
->  1 file changed, 42 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> index 71eff3efa6d3..d2dd83cd6000 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
-> @@ -42,6 +42,37 @@ memory@80000000 {
->  		reg = <0x00000000 0x80000000 0 0x40000000>;
->  	};
->
-> +	m2-connector {
-> +		compatible = "pcie-m2-e-connector";
-> +		vpcie3v3-supply = <&reg_3v3>;
-> +		w-disable1-gpios = <&pca6416_1 13 GPIO_ACTIVE_LOW>;
-> +
-> +		ports {
-> +			#address-cells = <1>;
-> +			#size-cells = <0>;
-> +
-> +			port@0 {
-> +				#address-cells = <1>;
-> +				#size-cells = <0>;
-> +				reg = <0>;
+Add the "cypress,zeroflte-touchkey" compatible string.
 
-Need empty line here, check others.
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Frank
+diff --git a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
+index 52dca8b..949a134 100644
+--- a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
++++ b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
+@@ -23,6 +23,7 @@ properties:
+       - cypress,tm2-touchkey
+       - cypress,midas-touchkey
+       - cypress,aries-touchkey
++      - cypress,zeroflte-touchkey
+       - coreriver,tc360-touchkey
+ 
+   reg:
+
+-- 
+2.56.1
+
+
