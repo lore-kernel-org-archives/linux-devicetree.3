@@ -1,111 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612991;
-	b=1Cr2Zvt6F5kkZO/dckJ8rSGDrWgcLeY71MOScHRSQiI1j1qvA4k/5OoserPvKUwBg3kM
-	 /TavUzBaoqtV9ZZldTfG62uXYs0avrK6gUzF64dBB6DkIBPPggwzlIQp/mTd+ur/e7Z21
-	 +DMncADgLUpuQYMUCNhqoBllB9UPjtK8t8A5qj99VgGD2ELUzZcTXEQCpTE7WhjcXCaT5
-	 fWjBGVk77kLyoeRnt6GNB68CCUwEqVzWuZH8SG+/eMZWUogjhREuScIHeCuC24g5ZLr7B
-	 yg9lWOqgOycRemmFqHPBZ9nJxXMcOklAVhApJ8ypz3VQxOv+lcj/btDcZ4rgql/JvbA==
+	t=1797613007;
+	b=h0PO0Z2xNwYE8zR0zQw7Ab2Iy91alt/qsK217NhAo6Na3GAgChBUaV01x3VtYsSXi3xy
+	 VdSHFLgFDMG39qPNzBaj0kxN3V0l438vODtuqVoRdizAwO83SO5TrQLbJpOhYc4OdFOfa
+	 so2WVAGS8wiVShUi8Rx5qNtga1HwOTZuZV/XXF6OnUvefgUEV47VGTFq7DAW5tmeUtWO4
+	 gBViuSFKpendyabFe9c1JqviWWd8mTATq5ZSR1S9MW2tNp+qzytDLg8Bx4cHQ7aTDJpEW
+	 gtqaCQ2HXNb3yigVAM0TN6YHY+MwdDPNFZPx2W6FYqx6H3kze8xBRAsRBxccXzoUvMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612991;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=;
-	b=GrZvIsqks0rYTGddMQw1bxRlnfGZOjEIUjYTngQg4ZCG9tuVAJNKlbj465eJjw2xVDpK
-	 xcGAHS+cIWKENJ0wiFADWCG3+gTWthdTYFhpTF+EPmgv/0lM3MIreANN0PofCuqO7xEYW
-	 lnVY6SbssYCdSOqp+Laob4+zebJDnVwKRpITCQZpzkE6sKPvSxAFKCxbPe0UHzWYGJwhX
-	 hulSLYKUDACCZQfzP5eBwi4M/OOVdypb7xpHmrVFwmMR5EqEPBQ6KdUuRXomNCarlW2EG
-	 TfQVlMqbop3nJQ/zvldhDkf66gPfchB30+ehUgwa/pAp8RM3zhB9bu8x4X8PgNp0aLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613007;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=s1ja04joLt4UySFAZsz8n9Lb30d+m464MrfpDM5jxIk=;
+	b=MRZzhHIe0gGJXcF68e02f9NvY3nI0Dna1vB+NUHPVW/hVPqyMDsUkPAGrogaJNqK+0dV
+	 IW98PPJsfmYoB8300bHDwsmjoUiBMLf9zekREyOdo5pm16a5Uj4l21RRBVfSBseMC/hzg
+	 aJ/gZr4MHIcrJnkGYqoS36ndyIxXHUJ/NyQ50BujZS/bqUC35Fb2FniplH9MQZ+k+A/TP
+	 tWlT6ZaMs2uG1xhbJDBNZXhZL0HHNgRBup4vptCtZW9JBI/DGeq8QpCgqW7PN/oBEfxpc
+	 z2xd0SRY/laERvUIEagEB8Q23K2AXu7OiQXa44BrHRGP8Mwt5u7YkF1IxeL76t5Q6GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk1ZGw+M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BB7606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BB7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5C0606A32D;
+	Fri, 18 Dec 2026 16:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bkr0tqgF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P7DoTMGp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 715F01380590
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:56:30 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:56:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797612984;
-	 x=1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=
-	bkr0tqgFiH4owa1HHOyBzBnbGk4KkjZYz0P6HP7AmiCjnZvBSN5D3LlgKGfOdT6y
-	7YOO3N9aDeFq1eycVlzvT09yQUaSRN27CROU6iX/sV+gA/7TSUSGGjBe1l5QOp5b
-	JM7kIqG11sj4GL72CVA5y+Z+4SCyS1A00y/efuTlkQP1PugPBn1o+6aAO5EqZLPO
-	AipEVpX/W5osWBa+szHNKl26soFCc3nj9vVIyxuXxORHcSpo7Udlh1gg7p6fwMXQ
-	9Vj9ZJSY7n76zNgZDWngqH1YLRKfwsOc8sdMJTqcqIRTU2eJEPKgphZb+ETr0LSV
-	SyCIYsxhOBNs/AMsZpYQ8Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797612984; x=
-	1797616584; bh=PBUumEi3RWvlx4GV8bmhR0zG7aCZeYwNDRo6ngrSQsE=; b=P
-	7DoTMGpVJ/dq08ra0cJNouAAwqI1ItNCCDBNb3su2bOQwOyPbdmONxoYht9TM0Tm
-	DvScW/xY9Y589jDfls5bRMYbYjeKbQITlaN38+Hv8P/hgwo4KvHTF50tBn8t+wes
-	dH/3/jlZPPwY0iVPzVppgt/YUBwbhBbWDtztIxcDwFm9rao0AZmRhfOHTnsJTDD2
-	vJI4ntJwDtCdTVq1Dfsvl0BRvUAKKe0O6NP1jbo7W/RCphID3byNNJNkxgQp8u0d
-	+B6RwCR9GUr7jU79DPkaFZhZwQ43LpAaNfp4yKhOcsggbMzAaGEcTV5FLbAh0Yvk
-	Ng3E+F8q7ZzdfUXoWq1jg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797612984; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:J0+y8532WI7iBGfUwgY8yqtzZJGwQbAnm6ok+nnI9vHYJwD
-	SQ+lgF0xdtLe0IpoG/yA7X5T5uvMzUcnprxLHMluETPVieP7FbT42v4LcAH0B0JA
-	GqzyhakaMuzAXaFQIx17h+zc+6T//49wOXB+hRrgF7i2UbtQHDym3V6gWRBclZMG
-	ll2LTO1me7FK9qpcnqb4XRdOWHdp+BoIobhIiLF4jon362cg5Y1PHIfZ9cnPg0ho
-	BLNHjEPUB7usUslrFbNTsWG2heun5IGVaE0Iyy7OPaQiYoRKPQSH/7eMRYB48UJc
-	zIj27q7p7w8MQeBBpfgMxeN9RMo8FNvUVAFrrug==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eQth+2k4FdbIQ/AqaNvpqpILBCOaYtoF/APTK9I61wA=:6paC21UCuqdkuH2VUe7b7KWo76uiPj9nZBFjJ9m+QNc=;
-X-ME-Sender: <xms:tGUla79zqSXzg0fp7av7bYX_-xGz_e3vIT4Ke1Q0ihu5iHCItz7Kaw>
-    <xme:tGUlayi2xnigdmFyyL6ow9IyNXYautXzIz_GMrxUgx55YEiv5vzVe4N30aDpznMVb
-    0OHE6Or0oF7rjNOdHWGsyAWiNNmtjJb5EIDZ7K6ez-Czhbjkdz3wBU>
-X-ME-Proxy-Cause: dmFkZTFVHBD1473kNovwxcCVhPgHt0UbiF1Rgpom1iefEoCaYf5jodrBPhdAs1SA/sniWo
-    bS1hIHd7CqK36+Fj7UhTQ9+ZBb2I0l4tLcw8wihJRoE6hDpgjTEkM1nGJXl6u7UdPXCpaG
-    CgpU/B2BwwR1zR1IqQGNNevBkRFvEMXDNRvBaEfWCNV1p7HAwEEH3XHwtxPzi7SFO4kBwn
-    0kVBjvw1nUJhYodyIKyYS1bhj17ANde5KMv324Wv5uW2mbWRuH0LbeDtc2rLznJ6d86NrE
-    41islpyk+8vWy444tb8zaM83fhOvrnqIRPrp/N+oJKk6ijEt4duGB2mFruTPM0BSym7vuD
-    9enKXzvznj98MvrADd7KMINid1r1lOdO1NSlAUdIUcGn57WUQYvGGTG2WIyK8LAzTiV5bu
-    rBYmlQpOQxtJcCGIcsPCLDZb6FX9qC47BYVcU8xfszPLbO5UHYFpr+WiFnft3elaqkjRP/
-    eAlpPBSQ/WnxIb52vd+BnvAgIkz+0PfElKBGPn42ji94bPlUqDiNuD/nXd6kuBgB8kqDZq
-    yjwjlC4MggRKpvjPYvLxg/h4/jWH5iOAviPZONHyvjpcbSBT8s3ZlRfRfBaWHsl1b81Haf
-    PcsylogvEQwkXodrjLLIDBOl58B/9g+bVBbzSxFIq5szxKPeIplR43XSYTsQ
-X-ME-Proxy: <xmx:tmUla5jVdFZdyoT_cKSC8l4w4iND8V_PSd5OinSh9iNV7pJ1ZGXNgQ>
-    <xmx:tmUla2wd7hyQdeuqJEP7G36xJL03KtFvpXeVY7JqyBoP8tpomn6Kng>
-    <xmx:tmUla3yuAFJVwUyBq0YD_WrYXboeaTVKFnERasO27-A2s1ZsucWCjA>
-    <xmx:tmUlawpKeEtFUM6xQ8cn30ZdEVGyBspr2Sl26hSAiejU2YgTai3sXQ>
-    <xmx:uGUla39QxHe2id7AHVfhW8z0uz6zsHLsV9cqSG3LurNh0IqS8eqnRIBH>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0AB01F800A1; Fri, 18 Dec 2026 11:56:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk1ZGw+M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7B61F000DD;
+	Fri, 18 Dec 2026 16:56:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797613007;
+	bh=s1ja04joLt4UySFAZsz8n9Lb30d+m464MrfpDM5jxIk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uk1ZGw+MejIS+ALTT4aEPakDYzYXk9tsvRMa6mdT5kUdb9J3ApOSwk1xdfnuDLMGd
+	 UYNih/o7TbxOxY/eKP1P7nZsoM78UjkRXGeIXkxIeEiVAcjNPjeB3lojrHgDfwgdb5
+	 rDRVMPWK5/suSLYUOQk9s3sgys0iKHLnZsufMO9SZyu5DaWAGuHEhvKtbq5tqvfh08
+	 J29FlC51EmOAQccF7eMyeUCRu39+rgdjzbGtk0WuEFiX3elxqJr+NW9UxBCb0njJ12
+	 0n3MSOShGKoh/b+2roKrXwwVyO94+IEsRaoxonZvnLG+wAq8wHrE/+dx1wy5IzbAv+
+	 XM94jrnJsCbsA==
+Date: Fri, 18 Dec 2026 16:56:41 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Aniket Limaye <a-limaye@ti.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	gehariprasath@ti.com, u-kumar1@ti.com, s-jain1@ti.com,
+	andriy.shevchenko@linux.intel.com, lianfeng.ouyang@starfivetech.com
+Subject: Re: [PATCH v6 0/5] i2c: Add Synopsys Advanced I2C (DWC_i2c) support
+ for TI TDA54
+Message-ID: <87dec84d-e767-4e1c-a82f-00e849369b5f@sirena.org.uk>
+References: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,75 +63,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ABM46lT-aiXJ
-Date: Fri, 18 Dec 2026 17:55:59 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>
-Message-Id: <1b8366eb-b241-4c53-a72a-a0cf6bbee2f7@app.fastmail.com>
-In-Reply-To: <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-5-ramesh.shanmugasundaram.vt@renesas.com>
-Subject: Re: [PATCH 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable MTU3a on PMOD
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ZQeisLQA6nZzZfEJ"
+Content-Disposition: inline
+In-Reply-To: <20261218-tda54-upstream-i2c-v6-0-3d9453e0ba9c@ti.com>
+X-Cookie: Alaska:
 
-Hi Ramesh,
 
-On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
-> Add the MTU3a pins and enable the node when PMOD_MTU3 is set. The PMOD
-> GPIO8 pin (PK0) is used as the MTU4_IOC_A PWM output, and the PMOD
-> GPIO13 (P84) and GPIO10 (P85) pins are used as the MTU_CLK_C and
-> MTU_CLK_D counter inputs.
->
-> These pins reach the PMOD only when SW_SD2_EN and SW_DPI_EN are 0, and
-> PK0 is also used as the CAN0 transceiver standby GPIO when
-> SW_GPIO8_CAN0_STB is 1. Stop the build if PMOD_MTU3 is set with any of
-> these options.
->
-> PMOD_MTU3 is 0 by default, as these pins are general PMOD GPIOs.
->
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+--ZQeisLQA6nZzZfEJ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thanks for your patch!
+On Fri, Dec 18, 2026 at 06:22:43PM +0530, Aniket Limaye wrote:
+> Add support for the Synopsys Advanced I2C (DWC_i2c [0])
+> controller present on the TI TDA54 SoC.
+>=20
+> This series supports controller mode only: no target mode support. TI
+> TDA54's DWC_i2c instance does not implement an SMBus block, so the new
+> driver does not touch any SMBus registers.
+>=20
+> This revision also includes Mark Brown's Arm AGI support series [3],
+> adding reference-clock rates in match data, ACPI bus-speed limits and
+> ACPI matching.
 
-> --- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> +++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
-> @@ -23,6 +23,18 @@
->  #define PMOD_GPIO6		0
->  #define PMOD_GPIO7		0
-> 
-> +/*
-> + * To enable MTU3a on the PMOD GPIO pins, set PMOD_MTU3 to 1:
-> + *  - GPIO8 (PK0): MTU4_IOC_A, PWM output
-> + *  - GPIO13 (P84): MTU_CLK_C, counter external clock input
-> + *  - GPIO10 (P85): MTU_CLK_D, counter external clock input
-> + */
-> +#define PMOD_MTU3		0
-> +
-> +#if (PMOD_MTU3 && (SW_SD2_EN || SW_DPI_EN || SW_GPIO8_CAN0_STB))
-> +#error "PMOD_MTU3 requires SW_SD2_EN=0, SW_DPI_EN=0, and SW_GPIO8_CAN0_STB=0"
-> +#endif
+Thanks, this looked OK from a code review point of view.  I'm going on
+holiday for the rest of the year in an hour or so so won't have a chance
+to test until after the merge window.  For future posting feel free to
+squash my changes into the base driver if you prefer, I'm not sure they
+need to be incremental patches.
 
-GPIO13 routing needs SW_GPIO_PMOD, too.
+--ZQeisLQA6nZzZfEJ
+Content-Type: application/pgp-signature; name="signature.asc"
 
-The rest LGTM.
+-----BEGIN PGP SIGNATURE-----
 
-Gr{oetje,eeting}s,
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslZcgACgkQJNaLcl1U
+h9CqWQf/Xi6SXHdddqmoN5y+Q+4+PxsG0gKOVKHhBuWCFMkD5DMgiYb/xLMW+T+a
+/ufoYeNVFClY7NKpK2Uo2w+UKHn5Kb6wv/SR3EEulz8q8FGoyJgWlFXoL2AYqq0w
+cH0eqqleQrhFGsHpj+WiuqIVXlYzm/QlgOfzmwjIuuR8YILuaq4pwqKRqtqcJpNW
+kiBzkLGXTWWDZnXBiBoQClFPsojbxNO/bul62eTvSAhmQ3HhyDkf8XX48MXLCmuO
+h/5DsXKZJpb8G1JjK4YCr2gGlWORZtwvzLDfOdiyR/E0idDmLvgYtqOEMgmHaUOV
+h3LNOPXGVWxq7mVGgxWHjbdrO5vwvw==
+=XbfE
+-----END PGP SIGNATURE-----
 
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+--ZQeisLQA6nZzZfEJ--
