@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797613897;
-	b=CI5LHAE1/dteVVIz/8aKiNFjXuOjG1RV4/nzGXoOcEMhDINQMmn+aiGN21P0RIu+CmpT
-	 GP3XsKzrkOk6+Kbyaw6du3+AeUKEaswur4IidrRC9PB03jKnuCtlxDee08OBEhlfloMB1
-	 ICVlCvg6p7+l2F6UVi+lMwDcyC69YtlDSWmrYdBkQRmwYUK7h4ZDSCfn0M3lJoh3LPpPG
-	 R06jBrUOGkxCbGdxYoVtTQk9EvkNBlZ5LonZz8dGPeOqCxyz0qDWokpEEt5VDYp/pzt+D
-	 umZzq+ql07I59AW3lGAN1h2Orf4XnVIbxtYdcFwFB10aPSAvrjo/UgYPrRUmbkIulQw==
+	t=1797613946;
+	b=HpSt+kdrK8IT2e4mFcxuS7zHi+8oGARypPrmkRRFh5/oT5LgmNCKQkbpo/5tMWgOLfwn
+	 4t5pQODFXfiOzWiK/dB5i+wfdu3SpDltLIIiqBNf9hjyDMXh08EZP/FmZgDCgzTYBfDn2
+	 KqLd/XiWd7VKR2UQVyRROT4zVh8MvJjdxl6cIeCVZ1ngziXnhh88Qf99GUtwIgSTwD1fR
+	 Pmg2gGnY1qzMPQHL4U/O5WASsLHAeCp1RZ+15TKHlBnxww4HFJXa5MRgiru/toz0RGFLC
+	 k8DFYN/0vPE4Ll5TybK8Dt2q10VHCWBmTr7agw1c/+R4ehakenWxFsYAbQGyuwSH0lw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613897;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XcML17UkBI5TBmjcTqSCaXuNBCyY+odnixfES8UKyFw=;
-	b=CefH5HslcloIGJ0/UH4tEWSzIrbDX6ieCR+LlGalPQL9Z+JfFYHhvKJMlWysackb6noU
-	 0xXnuAxMUbukEuF+AAEvLUZSkd2sMO3Wi/ObMkwjeXt9vo42eWCWbfMvk1E9Ph1TWKR7u
-	 Lp0uF1aid4/PhJFOYtPDghU7q3I0phpsbV5gut+0aUXQx0B8eWl0Xum68m47kCrnsc73w
-	 VKsHCWggqy2DiF83JCwzGvMK2cyzSodUnPIDsldW1Z5aRn9jvncqzaTL/A1XfRcDVWRpI
-	 x7qfv10bCuNKZ1jHA29yTOCmz3LaE2Z7N5XtaQKkPS7FM/lWT+o+1d0eDMHhmqobJoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613946;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
+	b=viQ1QbhvUy+UWosaiSWoAxbOjN68kWQDFWSYhUN+95HfsVgnIgS6yIjP2dYzdWzshR+h
+	 v1+fBqJdosxLSjUvJtFMs+moejICrHGj3pWOV1Jf+qk6YZ8l7aCGzo+u/JF03DbtvvrMg
+	 TsmocLtLJl0NqoAOpui6QAwmHRc/QDvdZ5RCBM+U98I9V7mcUhQPIZJWiM64Di1uYxwKu
+	 9oQP3O+akgvZojnxfg9d0g1CiwH5cn5eokBqF24UO2oi6pUK/GC3DuLVQTqf2XmaB9cYE
+	 /iKZjApbtcPV5ctQWpgNA9ZH2hr+JUrTjuFagruSnC4xr2VLYz1M4+G5Wp9fCNaxKxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1FkZFeg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CE606A336;
-	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1FkZFeg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797613897;
-	b=vOfRBTwBzHE3pAjKUJhCdb3gKEW+xila6L2NS7kl1T9BlAtuv9zElPw0dGfNAr3999iD
-	 GwHDerCD9ElSGPskMFvt/giKljoKRMrh56mgnj+HkqgyNS8cxzWZusuoHZ79eUHXd6bZ3
-	 /lSXKF/YrtG4fYnj+Tprp9ark+hu6cWHSbDbaNV83iq4GwIfaV+kttSIlhwFtIwwECDF/
-	 LVT4WUJbKJc4Fr9MnWsg6KxbtlEwu8kNjj3JGMjU/4JOZXxj7+w8zJOCQj356oNqyv5Li
-	 w09rVDDv/5nUZFSi2wPA/gsbfdXWRbQBOsYs6t32MtLVlfLfyROt7xOb9lgsN9BFDag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797613897;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XcML17UkBI5TBmjcTqSCaXuNBCyY+odnixfES8UKyFw=;
-	b=LLd0GPmY40hS3bovGTKPAyGfgTUzrQ0iE0m+WOFOQMEKYYWIfGFpqvT4y4+t0/inpTTT
-	 bDeIyhI7B5zk/+7gy+9bO4W1AjPB6gvvHLUvVfE/iGQh3TjK+ML45TVbyDPtYUvD0GTHv
-	 UMDuRwNu4IQz/oPFvJ8c/u8O+B7z5cYF5HaEOuH8eX60R7zsOgpJ8qd7+JWPZpQRr6hBx
-	 kTbfpq+Kghu1P2ABRT+ldEuiXJqPYjzUF7adB18UkLTc8hRFCXuMJscxemogRxSxFxViB
-	 g6FKDeMqcLYBbIoRZIzYhb7YnnMbZSgGvhkCko/FZ+Bzsyw8EG9e5izuP3PEuFAuiEQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMzwGd2E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 18B901F000DE;
-	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797613897;
-	bh=XcML17UkBI5TBmjcTqSCaXuNBCyY+odnixfES8UKyFw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=N1FkZFegEhPtN9NE3hyIIXnu5QPpWBQjKA44vmjInYIQW2mNTEBH045b5P2TQ5LQc
-	 xmo1tLrXfA3vbvuaTNnHu5bfKImJwpZO9luAca6LOBLKA8VFN2NVjEySgYDga6CVeL
-	 U+lm646V90l3YfK4QRRkLhFckD0g77v4Hwhwqh+D73FTLOSpIxRSW9S02gtkPY2xCj
-	 AxdYu3sfOzIrdcIM3Quuzhyj/tZyV5J9EtKU3Vzd4bs6KIrHWeMDlQ+RPi9UD3F6ER
-	 g2d41xHZsZFRjhqXxz3AfdDfvgWxJWAC60rKhwBmM3I10neVqG2+xpMvQaQUvQYT3r
-	 AgoKy91beJOwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 98D7355400;
-	Fri, 18 Dec 2026 17:11:36 +0000 (UTC)
-From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:38 +0800
-Subject: [PATCH v4 2/6] hwmon: (ds1621) fix alarm flag handling
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D2C606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 17:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D2C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PMzwGd2E
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3bd18f1513fso7268351fa.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:12:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797613945; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BexblXjoTijhh2fdzX0/F4M+lUX6aiXsJiVMu//vWCxEncAddmj2I9AN3/7N/D64lm
+         ms5VPntdxkokQ+Ai0/twGXtgU+rr43GkVsk93W0UXrQg8sg+oMsRq0xNwNnQPEyeOwSz
+         rAZIEJ2shnckRxudOydLnepo+qbBQtgMRHtxBVLMHuJapFgnAS1GcAxEE4DBVNLdGNEo
+         oZ6WdmlCxtWrGLEQTh3YYlPb9CZRQDIzO1NYYCorVdOSfjH+fIuFA417QkPKbv/KCMKQ
+         wMh5p4PEsk/Hj/Ho6jH4BLY1t0lrfUFcN9DCXkGcMfUnl6yqM1VPmbcVAa64hZcRAV9y
+         FQEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
+        fh=RE4IdeoK3K5mNkXKnK8/6k+Gp6rPECKbYewZMSaQGmU=;
+        b=BO5DsFX50pP/3Ybp0jYGIfuAsb1xmtQny0hTKxNYTTsRIxgT2iZhp5I7mrXrN/di4k
+         DMafVjx+qL2SXPAN265HGHJ13DcS8mGfNsGYrEPhAHQeBI0/o+MrJTFY5rylJ04vcbZe
+         NgMtdQXhOt2QWhYhGgH08Ouwg6Dssx9nNFzvwVofI6D07vWDoE/6eKI/nMKq/YRh2ZfM
+         RcSpTsHJa51RIyEbnxNhI4jUEVXWARzAGOBJB66g5h1+fq9tKLhOR+R64jLovSgxoZID
+         rrTdcXISvpU4PlkLFNjGWY61Ozr/yveI7A8xK6Vmr44Be+cXstJ/XJ9AgDMLCl0v9uh9
+         1SBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797613945; x=1798218745; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
+        b=PMzwGd2ExOYr1MWNX778AektmJu/rFLyZKETOHSk+57oCr6I1k/y98wSVTIG+Dwomg
+         s8B6HIp4HPwE0Ay/moNMH6hMYWNledyq38O3ZkAb1Dim0bbTnQr6jg+1cXnc4ZHx7Z/S
+         oGi5QtUohhIwfAFrfmU9nIyWgAiuFLGfbx1+2m3wxFynilavoQSLkNPAOi+1TW0mTrRX
+         z6BFjgSw6DDWLvXytItfcqic39jHirjKFqIjojE7prAxM6/8ZoNi7UnsUNLESfFbNAzF
+         q0E1PUYHwwWs1NmPzRNpWIE1hx3/o7Ed2Ja2Z5eVjL7/3m6+QW+nnkAg3KheHV7K/UJ5
+         AOnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613945; x=1798218745;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vMX740IWMERwmQ1prcB/0V8JdsQdAUFnPvqZu3QZ0gc=;
+        b=G0JS8o9kPyVd+N5ShgAEj5vV2NJ8W8jOyxYCMFPOea//TeLUBVYcR3dPfPail+h2qF
+         tQ3n55iSTtNLWlgXwtsB9lj39Aje41k9kCMKrb9fF2uSV25g4riZAQxdlRo4X0ZNpdL5
+         LTvCXdHaRAewVF4HYvYF6Y3ywdjg/ldlDFlmeupB7o1b4C8D5NiLeZ+6KSw0eaa3SeIi
+         XgBUID0xQKgRwsvgTs/7lJ122KDRDQx4LJFZSbuVhofVC41rZmm2AdMBoog7vM9BFrAm
+         YkL+afM0FDMZYeErMYu2kQi78yDyUMcG3KBNANSL+7RdL+h3l16YXMrwsWeYE1KKUUd8
+         lI1g==
+X-Forwarded-Encrypted: i=1; AL+hErHCFqxwnTSC2eqftUj+yGnB0FeqLYhcZIll0+1cfVpYpqQbwh6F5ZZ73Soz5I+6RdfGkwdd6FijyPTE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvdMIQluhD7QhXOxPS/tjyUL6STZMNzhri9/ROZ1kpIrHj3Peo
+	R/wk7Py5at2911E1G4XE9nKplGyWcnM3cyZYrQFbAJZd/nei0mdq0znZToJZ6ZieSc4lN2E3kET
+	Wxei0Z2mgk58StKpfkd4D8xrip22qlQs=
+X-Gm-Gg: AZFdTZdvyV3IPyLo6TOh48q97Ix7fmhPPEnj1b93wNncOdisiyB/5dpQ53MZOeBCwba
+	I6L8o0TPIsckGre0rlbCxg1aFUDdDVJ+LUL8FjPAi+kQkkRaQ5bIpJrqdbANg7w0nAnO2ajAOe5
+	Pl3xatXnll7hKx8610NlzePcojOYx1MhhiDQtvF2aPjBwJzK2qBqwC31qF53bvalIEE60/9opi6
+	HIbwukq4D4fJyYiP51n9OiJCAYl8YUJiHZbqIGnQPwzRrjwH0Tay8+lRZF76HbXx7g5rSp5pmWC
+	uskP3qDy89xp03JxnzW+ujs61gNTDuAt5XxPUQmYWhi/DB6t5XkXsVkVMHAXmHHIjD/Jm1ox/5r
+	NEL1esVZKS3PYTJ4ivIOcKZh8CMJluXD+kav8+DKTFzUGdz8nfTzWrq9oXuIN4GG9c1izIJxLi2
+	sL6ZP27UHjUAMjjhbYjSfXIdjKxh1gf6Yx
+X-Received: by 2002:a05:6512:ba1:b0:5c3:8fd0:4b08 with SMTP id
+ 2adb3069b0e04-5c55ad8cfb2mr1523714e87.53.1797613944456; Fri, 18 Dec 2026
+ 09:12:24 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 09:12:23 -0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,182 +104,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-ds1621-v1-v4-2-e85e803966fd@qq.com>
-References: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
-In-Reply-To: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Miao Tianzhong <3514767322@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797613900; l=5256;
- i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=xY3j1SdMG678TA1ZQfFqIG/wuGnsslv2kS3o4yp5gM0=;
- b=8+e/oAgcz/fSsNfdGBHQUG0Q8eZppDGPRs+MxguoblcPkH+4BeuOhAoCSs4jXQxmRyy/VJX8m
- 745ew3PAw4IDC9x0/Fx7e/05n3w5oDjJb8fMOj8sG4WNywx60o6luGg
-X-Developer-Key: i=3514767322@qq.com; a=ed25519;
- pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
-X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
- auth_id=1791
-X-Original-From: Miao Tianzhong <3514767322@qq.com>
-Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
+From: pengshun2007@gmail.com
+Date: Fri, 18 Dec 2026 09:12:23 -0800
+X-Gm-Features: Aa3M54ryvfS2ZUvmydNns-r_6YbSAOKuxxcFAhszYWt_g1Bm1TDg6Fdq-_7nhxc
+Message-ID: <CAAYdFTec8kG5MPD_MsJbkQECGLb8Pc8HqJXptNT3g1jHCMxi_g@mail.gmail.com>
+Subject: Re: [PATCH can-next v2 0/4] Add support for the SpacemiT K1 CAN0 controller
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: mkl@pengutronix.de, mailhol@kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, dlan@kernel.org, 
+	frederic.mahe@cirad.fr
+Content-Type: text/plain; charset="UTF-8"
 
-From: Miao Tianzhong <3514767322@qq.com>
+Hi Changjie,
 
-Alarm flags were cleared during the periodic refresh, so a transient
-alarm could be missed if userspace did not read the alarm attributes
-within one refresh interval. The raw register values were also compared
-as unsigned integers, which is wrong for negative temperatures.
+Thanks for the K1 series! I tried the FlexCAN driver from Marc's
+flexcan-spacemit branch (3e4f6134a287) on a K3 BS01DCMA. It built
+unchanged against the vendor 6.18.3 kernel. All five AP controllers
+passed internal loopback tests with Classical CAN and CAN FD, with
+and without BRS. I don't have access to an external bus.
 
-Read the configuration register when an alarm attribute is accessed,
-report the latched flags, and clear only the flag that was reported, once
-the temperature is back within the corresponding limit. Compare the
-temperatures as signed values.
+I've drafted the K3 binding and DTS patches using spacemit,k1-flexcan
+as a fallback. Is anyone else working on this? I'd like to send the
+patches once I finish testing.
 
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
----
- Documentation/hwmon/ds1621.rst |  7 ++--
- drivers/hwmon/ds1621.c         | 78 +++++++++++++++++++++++++++++++++---------
- 2 files changed, 65 insertions(+), 20 deletions(-)
+One thing I couldn't find in the K3 manual is what INT1 does. It lists
+both INT0 and INT1 for each controller, but the BSP only uses INT0.
+Do you know which events go to INT1, or where that's documented?
 
-diff --git a/Documentation/hwmon/ds1621.rst b/Documentation/hwmon/ds1621.rst
-index d0808720aa07..df353c779814 100644
---- a/Documentation/hwmon/ds1621.rst
-+++ b/Documentation/hwmon/ds1621.rst
-@@ -82,9 +82,10 @@ of up to +/- 0.5 degrees even when compared against precise temperature
- readings. Be sure to have a high vs. low temperature limit gap of al least
- 1.0 degree Celsius to avoid Tout "bouncing", though!
- 
--The alarm bits are set when the high or low limits are met or exceeded and
--are reset by the module as soon as the respective temperature ranges are
--left.
-+The alarm bits are set when the high or low limits are met or exceeded.
-+A bit is cleared by the module when the corresponding alarm attribute is
-+read and the temperature has returned to the valid range, so a transient
-+alarm is reported at least once.
- 
- The alarm registers are in no way suitable to find out about the actual
- status of Tout. They will only tell you about its history, whether or not
-diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-index 9c4590efee7a..e5f00a641637 100644
---- a/drivers/hwmon/ds1621.c
-+++ b/drivers/hwmon/ds1621.c
-@@ -186,7 +186,6 @@ static struct ds1621_data *ds1621_update_client(struct device *dev)
- {
- 	struct ds1621_data *data = dev_get_drvdata(dev);
- 	struct i2c_client *client = data->client;
--	u8 new_conf;
- 
- 	mutex_lock(&data->update_lock);
- 
-@@ -196,22 +195,10 @@ static struct ds1621_data *ds1621_update_client(struct device *dev)
- 
- 		dev_dbg(&client->dev, "Starting ds1621 update\n");
- 
--		data->conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--
- 		for (i = 0; i < ARRAY_SIZE(data->temp); i++)
- 			data->temp[i] = i2c_smbus_read_word_swapped(client,
- 							 DS1621_REG_TEMP[i]);
- 
--		/* reset alarms if necessary */
--		new_conf = data->conf;
--		if (data->temp[0] > data->temp[1])	/* input > min */
--			new_conf &= ~DS1621_ALARM_TEMP_LOW;
--		if (data->temp[0] < data->temp[2])	/* input < max */
--			new_conf &= ~DS1621_ALARM_TEMP_HIGH;
--		if (data->conf != new_conf)
--			i2c_smbus_write_byte_data(client, DS1621_REG_CONF,
--						  new_conf);
--
- 		data->last_updated = jiffies;
- 		data->valid = true;
- 	}
-@@ -250,19 +237,76 @@ static ssize_t temp_store(struct device *dev, struct device_attribute *da,
- 	return count;
- }
- 
-+static int ds1621_read_alarm_flags(struct device *dev, u8 mask)
-+{
-+	struct ds1621_data *data = dev_get_drvdata(dev);
-+	struct i2c_client *client = data->client;
-+	u16 in, min, max;
-+	u8 conf, new_conf;
-+	int err;
-+
-+	mutex_lock(&data->update_lock);
-+
-+	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
-+	if (err < 0)
-+		goto unlock;
-+	conf = err;
-+
-+	if (conf & mask) {
-+		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[0]);
-+		if (err < 0)
-+			goto unlock;
-+		in = err;
-+		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[1]);
-+		if (err < 0)
-+			goto unlock;
-+		min = err;
-+		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[2]);
-+		if (err < 0)
-+			goto unlock;
-+		max = err;
-+
-+		new_conf = conf;
-+		if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
-+			new_conf &= ~DS1621_ALARM_TEMP_LOW;
-+		if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
-+			new_conf &= ~DS1621_ALARM_TEMP_HIGH;
-+		if (new_conf != conf) {
-+			err = i2c_smbus_write_byte_data(client, DS1621_REG_CONF,
-+							new_conf);
-+			if (err < 0)
-+				goto unlock;
-+		}
-+	}
-+
-+	err = conf;
-+unlock:
-+	mutex_unlock(&data->update_lock);
-+	return err;
-+}
-+
- static ssize_t alarms_show(struct device *dev, struct device_attribute *da,
- 			   char *buf)
- {
--	struct ds1621_data *data = ds1621_update_client(dev);
--	return sprintf(buf, "%d\n", ALARMS_FROM_REG(data->conf));
-+	int conf = ds1621_read_alarm_flags(dev, DS1621_ALARM_TEMP_LOW |
-+					   DS1621_ALARM_TEMP_HIGH);
-+
-+	if (conf < 0)
-+		return conf;
-+
-+	return sysfs_emit(buf, "%d\n", ALARMS_FROM_REG(conf));
- }
- 
- static ssize_t alarm_show(struct device *dev, struct device_attribute *da,
- 			  char *buf)
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ds1621_data *data = ds1621_update_client(dev);
--	return sprintf(buf, "%d\n", !!(data->conf & attr->index));
-+	int conf = ds1621_read_alarm_flags(dev, attr->index);
-+
-+	if (conf < 0)
-+		return conf;
-+
-+	return sysfs_emit(buf, "%d\n", !!(conf & attr->index));
- }
- 
- static ssize_t update_interval_show(struct device *dev,
+Thanks,
+Peng Shun
 
--- 
-2.56.1
+I used Codex to help with testing and patch preparation.
 
-
+K1 series:
+https://lore.kernel.org/r/CH5PR19MB997156F41FAD95AC9CE2D38588AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
