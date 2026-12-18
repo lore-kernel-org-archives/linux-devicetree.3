@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609965;
-	b=1w27R3plLaIsP+QkYT/LNg7V7V9A2I+SPMUjkxiiZDq6H24eK7yMxNvXEROo+b/r2Bc3
-	 ziL6riBdeK7fTCijZmbFVo2hwdkEH/PnXzC2Pb077ul4AXu2IfcZ9HLFZAEeii0thEdP7
-	 h9bm+YhKw7dCtcRdngvwYQNL84pJKeq9+YC+cTpu1+RmnF6dw9mHdCihUXtozfZupqLq+
-	 BjdnXmeFdtJ+PYYTfGZiJzMZ0junOYOGt1CV4DqzMLwoTF0VKWtOFrcKhZjup7HLAt2pz
-	 aWetQld+Putgn2jt6onRFitRzmeggISWs9lmT4+RknIDFgC86dLWQ7NyITwk/GWvLng==
+	t=1797609967;
+	b=ynN0YnLdhn01bmOEPTa0kj+rD0UuJ2EfYEtcUissV1ceISIkNXIgMsa2VErwOfYbXKBb
+	 DEuyjKfW20M66ZRMIxJsPu1WpXORieSgsOorQ60dul5mZQQC5eplLJjNY8REsAIduq44k
+	 pjvHp5+YYPuPlrie4Fgca43vSLPhSGJoPegp7olCfKVb7A1/7mvgqR9YBVcCYf9TK2KIS
+	 oEghGP++z6OJqf05Rm400q+KSszvHykwScYWZSrRve6jdGB2NiYkbzY+iP4YrQ93b5lgz
+	 h8PmhzHDYn/dv8S4VBl9VlggP9sCxFWBW4KFKvm00GgaOOYXdQ4L3YR59/2GFc9k3NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609965;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=pAsZgPMym617Tn/ku2C9SHD891GIlY3RXUtDLHZO7tky2fzfd9mgyfnvMhLkGGzQAFQz
-	 azfsYRyATbUHzWhFZpmyPij4eGct2resVQaT2Fa2+X10TEnbP21ydNA1MXt3CiWFGLEvn
-	 Mm3oZ4ZZMRGDnWuUSARHqPQD2lM19sXQxWIOnifUfX7RHrLfCDuTDiIkeOBBhShnEhiF4
-	 4KN9mzR/OGt/lkGsOkob4RelOfYrtz4TucckRYQnK11VRhOJsjIUuF+xe607So//BEoP6
-	 2lweymc3M+36o/BSzLPL+aNbXaJG4s+CJ8WysJfYigFbp4zrwdD1NCWuRoI5MDBBS/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=W6YASdjy8wener7PQGT+aMy88c0exJaaT3n2LJ8WZRA=;
+	b=A/Fa6dq/g24Z3czb4IWBhYWHzGqhZvBElKUHsHjfFHYY0sVZQjXVUXpKbonu3MMMniN7
+	 p9x+MAfdNBNjfPgQqFc5iTsul+qklKK59AjgE8ocSv/xmZQQj3qjCFabntK83UnP0rTEY
+	 T6JaPDs6JDnmsk31cxn5GrUTqfWPLfYhW/EuPJuS68yFizsCcGQ9nJDzbwCjayquzLA2y
+	 sLNvU5sPVyavGestKq3UeJPGNhaIrGnJWrsYBZJe+dP+KepC27k7kcSD5z5s9h1T/0BV/
+	 L/A/BnZamz6rLPPfnU5+BqFuOvBnzMZWX1GuKhUejvsBG1dotxtkQeAU3/ZuFuoiuwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s6RcQUSu;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRQDhiR1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF424606A336
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF424606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AC0606A331;
+	Fri, 18 Dec 2026 16:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s6RcQUSu
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BADE54E41A24
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:06:03 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 90FF46044E;
-	Fri, 18 Dec 2026 16:06:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7AF9F103C144F;
-	Fri, 18 Dec 2026 17:06:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797609962; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7f2hzo/dOBTufspJmPFdaPlSMDROy4acygZbmp25eMQ=;
-	b=s6RcQUSu3m0ImLJpUxxdCWsI3Wvl2Gnh2tNaXZvyzCAE+BNRYpSd6nUruDWIafc8KBkkxt
-	j9wtQ35GkdFbKaqDXchtPz9MWnICaWji5oAMmv6o1/t/5Q6WZS4qVNbe1qddn8F55nambL
-	+2SFWl/LQ2xQwvwrSY8wNb/0OeIxfE3hzfxYT3GXspT5n59x6gQF/C7K8o8oqV7P3B4FDB
-	u3aTOkFxE44SpcfFzGQTj0Kq3igfTOIYQ9jCGxzrvAVGqpBGwBtnFNJSlItd1LAGPghTgc
-	YfXxEZ02QT8Os5gQ/etCc4xGrOMAwPufFbS+MvdOWwfYmJVQuTBiGxni/cae+w==
-From: Gregory CLEMENT <gregory.clement@bootlin.com>
-Date: Fri, 18 Dec 2026 17:05:39 +0100
-Subject: [PATCH v9 5/5] MAINTAINERS: add EyeQ5 MSI controller entry
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRQDhiR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0558B1F000DB;
+	Fri, 18 Dec 2026 16:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797609967;
+	bh=W6YASdjy8wener7PQGT+aMy88c0exJaaT3n2LJ8WZRA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oRQDhiR1HRE76UrIxgJWs1tt9EWtn/+brUsOr2Y9neqsjKZjBjzss9c0xN9DWoE3G
+	 Njz9lYUYXxG/snpf0n/nEYuu3USsgrzZ9oByZvcL42Y7iLwJSi+5Mdbp+TKUPHqWEd
+	 TMQkQ72Hqum7fL7DdCjTHvV4kXw9yd/kdFz85rROmZu+ocPp2ntWN2XYHi/Q3AhxOX
+	 jov5RBPxODjuYseHFqCx1RryJg/sfAjLziUqp8P3gnh/wrIMdJ83+SZQrSoK3Dh9Y2
+	 vZ4Py/BDEZqQKEJ8BHe3PMZrLK+l+LBdhMbPeZJVVA8x4L7NhIykWY7L8uvyQ0py02
+	 uCEMRgOvrtE3A==
+Message-ID: <sashiko-outbox-278138@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/3] arm64: dts: qcom: nord: Enable PCIe controllers
+ for GearVM variant
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mrinmay Sarkar" <mrinmay.sarkar@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-nord-pcie-fw-dt-v5-3-972d331ef5c5@oss.qualcomm.com>
+References: <20261218-nord-pcie-fw-dt-v5-0-972d331ef5c5@oss.qualcomm.com>
+ <20261218-nord-pcie-fw-dt-v5-3-972d331ef5c5@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,51 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-eyeq5_msi-v9-5-d93f214662d9@bootlin.com>
-References: <20261218-eyeq5_msi-v9-0-d93f214662d9@bootlin.com>
-In-Reply-To: <20261218-eyeq5_msi-v9-0-d93f214662d9@bootlin.com>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Gregory CLEMENT <gregory.clement@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Fri, 18 Dec 2026 16:06:06 +0000
 
-Add the EyeQ5 MSI controller binding document and driver.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: mismatched unit addresses on nord-gearvm PCIe
+  nodes
+--
 
-Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
----
- MAINTAINERS | 2 ++
- 1 file changed, 2 insertions(+)
+commit 3058abbe35c0ce483a77dcf08f41565a6c75d1e9
+Author: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065d..ca3a32790261d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18769,12 +18769,14 @@ M:	Gregory CLEMENT <gregory.clement@bootlin.com>
- M:	Théo Lebrun <theo.lebrun@bootlin.com>
- L:	linux-mips@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/interrupt-controller/mobileye,eyeq5-msi.yaml
- F:	Documentation/devicetree/bindings/mips/mobileye.yaml
- F:	Documentation/devicetree/bindings/soc/mobileye/
- F:	arch/mips/boot/dts/mobileye/
- F:	arch/mips/configs/eyeq*_defconfig
- F:	arch/mips/mobileye/board-epm5.its.S
- F:	drivers/clk/clk-eyeq.c
-+F:	drivers/irqchip/irq-eyeq5-msi.c
- F:	drivers/phy/phy-eyeq5-eth.c
- F:	drivers/pinctrl/pinctrl-eyeq5.c
- F:	drivers/reset/reset-eyeq.c
+arm64: dts: qcom: nord: Enable PCIe controllers for GearVM variant
 
--- 
-2.53.0
+This commit adds GearVM overrides and SCMI power domains for the Nord
+PCIe controllers, adds 64-bit prefetchable memory windows to the PCIe
+ranges in nord.dtsi, and enables pcie0 and pcie1 on Nord RIDE.
 
+> diff --git a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi b/arch/arm64/boot/=
+dts/qcom/nord-gearvm.dtsi
+> index 5514f9a6f49f5..c528c7e07d648 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/nord-gearvm.dtsi
+> @@ -2098,6 +2098,42 @@ &i2c20 {
+>  			     "perf";
+>  };
+> =20
+> +&pcie0 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x50 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi5_pd 0>;
+> +};
+> +
+> +&pcie1 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x48 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi6_pd 0>;
+> +};
+> +
+> +&pcie2 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x40 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi32_pd 0>;
+> +};
+> +
+> +&pcie3 {
+> +	/delete-property/ num-lanes;
+> +	/delete-property/ reg-names;
+> +
+> +	compatible =3D "qcom,pcie-sa8797p", "qcom,pcie-sa8255p";
+> +	reg =3D <0x4 0x00000000 0x0 0x10000000>;
+> +	power-domains =3D <&scmi33_pd 0>;
+> +};
+
+[Severity: Low]
+Can the four W=3D1 dtc simple_bus_reg warnings on pcie0 through pcie3 be
+avoided instead of overriding reg in place?
+
+Because nord.dtsi defines these nodes under soc@0 as pci@1b80000,
+pci@1b88000, pci@1b90000, and pci@1b98000, replacing reg with the 64-bit
+ECAM base addresses leaves their unit addresses mismatched and triggers
+four simple_bus_reg warnings on W=3D1 DTB builds and dtbs_check.
+
+Moving the embedded controller nodes to nord-embedded.dtsi and defining
+pcie0 through pcie3 with their ECAM unit addresses under &soc in
+nord-gearvm.dtsi would keep the phandles working without introducing new
+W=3D1 warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-nord-pcie-=
+fw-dt-v5-0-972d331ef5c5@oss.qualcomm.com?part=3D3
