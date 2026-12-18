@@ -1,152 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.27
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621355;
-	b=ib5VRqbejy/SchWADx1nPNFxFTdb7jri1Vkr+ugZpgVEsj7VuGRtWCFRyQDCtc8plSSl
-	 3+J97mCp1LCu34m9sJKVBCUnL9yvJY2yNPq0tphJAVRwLfd/kErfMt5iKxGW+Jtb7lcf7
-	 8tsjc7fsb/hGlZJnfPPaYaAiMmKkw4gB8UUZ3/kax3Y8UBLMDJssVr8LPIbpI1T0BtG7e
-	 o9wJLUATVO7efQapz0eBxvQcFN+/2BMAPSYPNa37QIvcpN9YQ/YUJg1nH7CmIiRC/T2za
-	 JyOzYpdC8wDpYD3ZVUGfUHLHKx/J39kLN7btCO9TiZX5uqL1z32uscw2UL/8TIvbOhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621355;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
-	b=PFTuYQTIVtYIDxaFM5XwzO5UviwLeh3095xHBRvM8SOx++A8llyEjKjkgjqeVYN1CU/0
-	 HgiJodRM2vqCw1e1SFP3byAUh3H25F+5RsadWc0dquKLFcJjW6p6awZ7vRkrGSd+1ECGA
-	 jnLAkDbQvrcE9bIVv4hGdZNxK/phNke1FB+5nrBXpucqw5ccmT6d3bvG2BCF7pJU7bjK8
-	 oq985wjDiViO4Gq4TBtonaSEbarazeh1lgoIAo307wHvga4gsAaf1l0wgEsbnTX2yBWBi
-	 ioJWScpei37w8WSykWMzTt5XzubqGsRqeXOlLaek18IBVXaf4vzp3qwmJGXORASUpYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=eyh3M3Ts;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.27
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011027.outbound.protection.outlook.com [40.107.74.27])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797622158;
+	b=rkioW2ulUDrCayoUfWyP+js1qTt1D79axWqYh77BmXJWNWgYfCaz8wxaxSK3ouALZnN5
+	 aLKhOjseC341HLHfEq7c0N9N6b5WqKcNZ50Epc1ATf3uDLUMl5knFZCakPQZz+IPEXHyV
+	 YNKQB0gY6kF+rIJZ3917eOn94kJZX/ecA5Yjp5zyhn/gImPYYG0Kc6RM42i7tStYlZWxM
+	 IvC5C/1uk+eSJoisYZ/+62djcQYBaln2vN+Qqh1Q3J3HYuxUPSIKA4SFtXiR6LVA4iRed
+	 mqDamfsT+k3Sr2mjndoZJ07ldVyNw3LvWYNTEWzsEbhbDc2KhAkHJsyzDD7GV0PmNkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622158;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=m9Hn01ACrQAzuPmmdW5y5DCCChrEnRhdNDFf7P/q3b0=;
+	b=wBsNk/GhGswWP+G7QiiZNLhWUTbs93fIdHWf19yofqNseZb5b6iVLaI91kTPHFwAR4dG
+	 fiNNuxmxYr55g/TFdzF0Lhx3GA5w8SmbHrynX8UbHwbBEzo+FAW/ZC623vLcLhvnHK72k
+	 M6BtrWtGuxVj63uW2oBisNQqSoiFN/R/4dGTNTFyXXMYf2GQUWH8UtYht/4b+KWLmkTAi
+	 E7w75z7tVuuuXfHAapQTrnQdWuAzZKpyo/A1vEbWu6F5nSPO7KvxMv2Mfy7Wnqdy5PHO2
+	 wD/Rv9A0mWuB/N90wnySbQ1eLGnPdr1XYtYiY/VVjKQYVG9twtc8+Euo7F2MVVI8QTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsdCJnoH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2323606A339;
-	Fri, 18 Dec 2026 19:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2323606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50FC606A33E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 19:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=eyh3M3Ts
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q+APBy44BbNOiQkgQ61PlgLD8GgOqNto0Qhkq4mCDHvGtb922I7lWm4S49YL2W73goWyvW+0Cab7HgTkC36/06rRloTUHrqesDsx7NUT03f63nFPZyoGG4kOQY+vAjsJFSW7h99liXdXMMMmHapAsI+JW115iRbKFtbcDfLJH1fG4QFqAz2+PvOvlwLRHyR4wGaGhEFBUc60CH+u86M03vqpuyLfdgYY2XAqVTzC9ejVJzjHCHYHHhdppLF4v1G3g+fmwsZHvngPrkG5oLhWVLQ12NicEeZSa41N0A9fNohAxrdx4RToktZSoCIMGKmrns0OAWMjunmbS+Vqua2Fnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
- b=XJjVdvY9p5vU8o1KOyRXWmjX0lBz9QrrmqtAZZGuJlPwu/SDb6ftD8z+4ifiJkZzxVRx/qYpHnhnCpHtY22dHi4C+1pL+9/0F8NlmchnOhSRfGzAhE8JC2LIZAhp57gFFY4VGDNsu288mnSOOpwgCmW94x+i89Lh56SsscdEn1zrd603g3XgZnIk7SwWmAk38gQy9m6Saz8AOllam9yV71XJvOVefTiwG37wjf1FBuWq5XdF3d7db85tQriJGYybmUP7Ne0xCIPGnTq1rVf8fg/5AJzBnrOcIVsbyQzUcaIidhmSFeLkP96IgViCAtZd0qsVow3ESnWgQWllMCCV4g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GIsESwffcj7DngcPkQBzZCvZPG2O8Fe49P2jZYbDXok=;
- b=eyh3M3TsgVw5QhQK1+S+/prbj1KYNd9Th4gYTvVZX9Tb4dM+EAxz2OMcGYD2xMAbIsWKB5TXWSDPUrWeWRWy3rft+DQTSkPkhhMpVZXdeY7uuTTpZLLxV6d0mRJwul2nW1PgdhWeaoJz1v3J+XfvIn3UqMA+nz1PAQLlG2T1s7U=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TYYPR01MB13452.jpnprd01.prod.outlook.com (2603:1096:405:1c0::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 19:15:51 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 19:15:51 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: geert renesas <geert+renesas@glider.be>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>, "magnus.damm"
-	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
-	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Subject: RE: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
-Thread-Topic: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA
- support
-Thread-Index: AQHdhnlFytJcWP6yPkWW2uIqpZmmz7diowYAgACXkfA=
-Date: Fri, 18 Dec 2026 19:15:50 +0000
-Message-ID:
- <TYYPR01MB66033AC40F19AA6700D90901865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com>
- <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
-In-Reply-To: <183e9999-f798-4e45-b1e9-66c2de694a4e@app.fastmail.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYYPR01MB13452:EE_
-x-ms-office365-filtering-correlation-id: 15656741-e945-41a8-9d85-08df5d3b5440
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261009223027099003|261102123227099003|261102130727099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|11063799006|5023799004|4143699003|56012099006|3023799007;
-x-microsoft-antispam-message-info:
- 1ASVfcy+NN8E4ALXQV0MvCHYSsj6H5yxxSmMlvf1D+yPJ5o8M5CKMNrMQkpAlt15Vlp4ls+UN9KnW4qE7+KjHLDHKz+TrpnNeHNC3HCd8gjEXrgLaoLTrE2HNJ04ausVGLsqQxK2WZ7lZFTlq020EtHbltw4Q1FJ4VpCsnRW94OslXjbAq60xiRSD80lkUmHjqh05lEh3T164EKXMnqpzx+WKtyiJcc/KCgeeLfSG3ysWTxj+3zTj1N3fJLK+gvtSx3JRcxqAV/Y1O4Cm/bIEmYxB0tXGzDz6FizNtnOJP8RbrxieI4eE0wMJxbJEryqVM236PeMG6APMpGwuUr1x7w6bbw+t8MWDKseCDxEDzH1sHUVz3wyU1tXXE2Il43dMJUqVM2b9gYJux1Nmq5kdWuAG6YI8foGBAwhiUSWCbZJuqJNhIpMSiY/17HL7Xc+yWC/sRz5vUTRqL5JAlcB17OHy40SphjsPscq19UDZ14r97AlhQ3DhsSVbmF/yRvZab/wLKSzdS1AUWDNWYom/GfItEzXzvpdm3Q6Ea/QPRz6qcnBPd4Jm7lRywYkDzAEPNiN/M+/oo7krH/TpMo2NZ4kipFtxTrNLgbzCnyy8rWHCQrs5S04/IU0Zj2pieJ5B87DOgKdbptAaI33DT3zIyClDrs7lAS3spGZ5RPR4LwiRjvQvsZRflyDLBI19N9is6cqcbowrhR891vjR6e1yqmP41eiQ7eTablVxmahHzM=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(261102130727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(11063799006)(5023799004)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?MT6k4aZ1Im4nPZmG7HfkqeU3tVij/pPL1pSOJlblZ0OiGUQGQ4fTB2iZIO/T?=
- =?us-ascii?Q?mQFf4WsIrCJNhXHvn99f+Zk4877wyLvto03qHBkTrbVqsFfdNY8ZmLW64jTI?=
- =?us-ascii?Q?Uts8iun5JU6hd2qCQH1PZr6K2RrwnOq6EBE6Lx4fpa5paJfO1IxSOOdILiyI?=
- =?us-ascii?Q?WbVQo/ESnlrMK9Oy6njkRfDuIb6oJFyGGvdaI9mKc30jbmGOWms50Ksnknv/?=
- =?us-ascii?Q?Hqq9NyEuCJyS0PnixsiG70WjUSKsOP+sVzAhDO+z6G8HvhK1IGxlkd/OCOxo?=
- =?us-ascii?Q?k2V9CITSdmq8HbH7xlSuWsNeNdMKkQ4pl3hy/eeQKJnJv4Ihs97rpzhqakhq?=
- =?us-ascii?Q?PG8Nn3ClwUBwKEXrld6Wnq9JBb7YENek2hijv3K4nKBbUiO2Fy2wgaz/6Isj?=
- =?us-ascii?Q?gRzjoPrY6w6kF4V15ofS52FcT3jkK2xiIzPKqZYrf74vAJZU8qag+Tqlj+wc?=
- =?us-ascii?Q?6RJ3Nq7CxmOfSAzgYgRXfh+EW2p9mGNx0PW4AmIqKUkjyODLUZMCueZW6oN3?=
- =?us-ascii?Q?26eUZnVH3Gd0LsyXqJxOjcLn/V6q+ExRQoKSu+mn4aF1k1qlJaqcBvLBJIpu?=
- =?us-ascii?Q?L4RNZll8szw3TqwarK9W+Jj+AY96smWOrOu+pgpq/hlNU3quhS8h4dcPBTQg?=
- =?us-ascii?Q?x/ACx06rj4g6CTE+EwnOgb1fTX5q6zjC60QufcFu8JtjdO0L/yv2xF8D9cLC?=
- =?us-ascii?Q?TgOzgYbRfYHu9uxFpaH1/BtzEwhdyPgwkjuWXT1kJ8Se/TpUP6KRoJdy+2v2?=
- =?us-ascii?Q?Zj05c53aaIXnOiXTf7tV5aNGrRkwZHaBn9ttQThATicsvC2brWt77HSep77I?=
- =?us-ascii?Q?f3ubqyrC1VpxR3kx+Xp77CpFJwULlF9JxGzuxkX9bPOb+ZJbI6nmDI7HhzQJ?=
- =?us-ascii?Q?nXy5773fxY/OwRg/GEX33QAia9vpDhGe9ot8hmK50/crxKLz1c+a9EamAcHT?=
- =?us-ascii?Q?QUfR+OABueAkEGda+bN86x7uZa68QuHXYZpA98T7YqwuppXFx2LBnh1YWztu?=
- =?us-ascii?Q?2ZG4r64SR380eoYWxhHM6LFgbF2izG+YWPSexmU4SOXNP/L7+VFbrH4UgSgR?=
- =?us-ascii?Q?3hIolZt3rcCuhJ2AX28ZtxSwSSPqOs6Y6yVZ35laZXAIijkOTT7/KxaiqaO7?=
- =?us-ascii?Q?ujQW2/+XsdO6Tmjk7Ueb88DozrUMiZs7CMthh6GWdoChASyHMj6MOk7HGh6u?=
- =?us-ascii?Q?5oXO2lursc2HAAapYmBxC3TYw5FQF/17MszqNOzjuq6FMawYdpMqMlldmGrT?=
- =?us-ascii?Q?m0ajEaa5Bcv7tZ2FXgGl1jduii/0gaE1PqoHovnJG/Lxe6kx0v83Ywfvjdis?=
- =?us-ascii?Q?tFm8wgoXX3CETAGU2bBEMDnC/nBBZI1vZ1xZJAeQVEJqcQ3A3PHpVKx/V3l5?=
- =?us-ascii?Q?2XZ1vFDE7oA9WhrM/RYbYeAEBzmQMNeEgW4UNzRpnqYvWgPAwi0zmv8uNOt/?=
- =?us-ascii?Q?r2ohdHNPvO3Z4UH9zqI91Jbt/SvJ0pnImCfzd/JUEmoSC01cWvn1SWMo4Rpn?=
- =?us-ascii?Q?7QST8HRnpcSryi78JZs/skhB5bQycE0qZvdbOC8PTPF8RPzkc5FybunOrjvr?=
- =?us-ascii?Q?Ts8Xl35zh9f8J+Cga02ZevSKZ5ZkzNnPB04bN05Ri+LgyWL8ue6cWKlPm9yv?=
- =?us-ascii?Q?8TddtTt1pOcrHOd+8UMi7VSur4VZh1canr4YTCYFMWWr8Nq4U5OEz4Re5Qwn?=
- =?us-ascii?Q?FflZNtB3mxOA542oySLLcYdmMMY5CQ83kV4FXotE2VXDUhD3gslHO85J2nIg?=
- =?us-ascii?Q?f/tIh8fZ8g=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsdCJnoH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386461F000E8;
+	Fri, 18 Dec 2026 19:29:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797622158;
+	bh=m9Hn01ACrQAzuPmmdW5y5DCCChrEnRhdNDFf7P/q3b0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JsdCJnoHZVV5ZsrvHoCZZNwJqYZWYdaR9et6JxyqFr4grHuJ/4Cdy2mU0N4lfuopb
+	 joW2exS9AEiCUzXFs7eqCG00SGstm0cUoOhtUF8f5mr0pNzHlGaZc+h2tl7Un3gfHj
+	 r2GvM3/R8+ahj7Vjym5tpiEEixcL3Kwtsw4DOBnc2GMmTElRr7KEMfOmg6ONPa5D4z
+	 2RL0ILS5Mei7zrDrP02VkBYaDWx7jkE7tiSuGE3Wu8/laSBS/eFZCo0mFGfWLoXIZU
+	 8zO7LA3x8NaSQAsRBw63XY6LFDMVUrkO7/llnSmny5eWzwxAZavFhd5HygcD0sicew
+	 MlA16ZaTJcvBA==
+Message-ID: <sashiko-outbox-278513@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] remoteproc: amd_mbv_bram: Add RPMsg support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ben Levinsky" <ben.levinsky@amd.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218191533.2655637-3-ben.levinsky@amd.com>
+References: <20261218191533.2655637-1-ben.levinsky@amd.com>
+ <20261218191533.2655637-3-ben.levinsky@amd.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
@@ -157,245 +60,327 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15656741-e945-41a8-9d85-08df5d3b5440
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 19:15:50.6920
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: X2bi0RYRPakUfnHDANd6oTIqSt2whpKlnw7sMrGHvoTjugOtEnB9hwTT66GJbPQ7/TQZjzb9Aqar18B+EzgKay6cAxJ54yPwW4bQa5eLVs0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB13452
+Date: Fri, 18 Dec 2026 19:29:17 +0000
 
-Hi Geert,
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] remoteproc: amd_mbv_bram: missing ZynqMP IPI RX ACK in rx
+  callback
+- [High] remoteproc: amd_mbv_bram: wrong RX IPI framing and bufferless
+  drop
+- [High] remoteproc: amd_mbv_bram: active mailboxes in stop() race and
+  poll
+- [Medium] remoteproc: amd_mbv_bram: carveouts leaked on parse_fw()
+  failure
+- [Medium] remoteproc: amd_mbv_bram: depends on MAILBOX breaks BRAM-only
+  configs
+- [Medium] remoteproc: uncoalesced kicks overflow TX mailbox in
+  amd_bram_rproc_kick()
+- [Medium] remoteproc: 64-bit DMA mask breaks 32-bit RPMsg fallback
+  allocations
+- [Low] remoteproc: amd_mbv_bram: dev_err_probe() called outside probe
+- [Low] remoteproc: 256 per-ID devm_kzalloc() calls in
+  amd_bram_rproc_request_mboxes()
+--
 
-Thanks for the feedback.
+commit d89dbcab5434bf6301f29e567e42c782045d2635
+Author: Ben Levinsky <ben.levinsky@amd.com>
 
-> -----Original Message-----
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> Sent: 18 December 2026 10:10
-> Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA su=
-pport
->=20
-> Hi Biju,
->=20
-> On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
-> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >
-> > Add clock and reset support for the Renesas RZ/T2N (R9A07G076) SoC,
-> > which uses the RZ/T2H-style block with its own register map.
-> >
-> > Add the r9a07g076-cgc-clma driver, with PLL0/1/3/4 and LOCO sources,
-> > PLL select muxes, the CA55 core dividers, the PCLK fixed-factor clocks
-> > and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If the
-> > board doesn't provide it, a 0 Hz fixed clock is registered so the mux
-> > still has all its parents.
-> >
-> > Only the SCI1 module clock is described for now. More can be added as
-> > the corresponding drivers are enabled.
-> >
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> Thanks for your patch!
->=20
-> > --- /dev/null
-> > +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
->=20
-> > +enum clk_ids {
-> > +	/* Core Clock Outputs exported to DT */
-> > +	LAST_DT_CORE_CLK =3D R9A07G076_CLK_PCLKM,
-> > +
-> > +	/* External Input Clocks */
-> > +	CLK_EXTAL,
-> > +	CLK_SCIEXTCLK,
-> > +
-> > +	/* Internal Core Clocks */
-> > +	CLK_LOCO,
-> > +	CLK_PLL0,
-> > +	CLK_PLL1,
-> > +	CLK_PLL1D20,
->=20
-> Please move below CLK_SEL_CLK_PLL4.
+remoteproc: amd_mbv_bram: Add RPMsg support
 
-OK.
+This commit adds optional RPMsg support to the AMD MicroBlaze/V BRAM
+remoteproc driver using mailbox channels for virtqueue notifications and
+reserved memory regions for vrings and buffers.
 
->=20
-> > +	CLK_PLL3,
-> > +	CLK_PLL4,
-> > +	CLK_SEL_CLK_PLL0,
-> > +	CLK_SEL_CLK_PLL1,
-> > +	CLK_SEL_CLK_PLL3,
-> > +	CLK_SEL_CLK_PLL4,
-> > +	CLK_PLL4D32,
-> > +	CLK_PLL4D25,
->=20
-> Please sort these two entries by divider.
+> diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+> index 70dec8c3fe4ec..6afccca521728 100644
+> --- a/drivers/remoteproc/Kconfig
+> +++ b/drivers/remoteproc/Kconfig
+> @@ -26,6 +26,7 @@ config REMOTEPROC_CDEV
+>  config AMD_MBV_BRAM_REMOTEPROC
+>  	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
+>  	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
+> +	depends on MAILBOX
+>  	help
+>  	  Say y or m here to support a MicroBlaze/V BRAM-based remote
+>  	  processor managed through the remoteproc framework.
 
-OK.
->=20
-> > +	CLK_SCI1ASYNC,
-> > +
-> > +	/* Module Clocks */
-> > +	MOD_CLK_BASE,
-> > +};
-> > +
-> > +static const struct clk_div_table dtable_1_2[] =3D {
-> > +	{0, 2},
-> > +	{1, 1},
-> > +	{0, 0},
-> > +};
-> > +
-> > +/* Mux clock tables */
-> > +static const char * const sel_clk_pll0[] =3D { ".loco", ".pll0" };
-> > +static const char * const sel_clk_pll1[] =3D { ".loco", ".pll1" };
-> > +static const char * const sel_clk_pll3[] =3D { ".loco", ".pll3" };
-> > +static const char * const sel_clk_pll4[] =3D { ".loco", ".pll4" };
-> > +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> > +static const char * const sel_sciasync[] =3D {
-> > +	".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
-> > +};
-> > +
-> > +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D=
- {
-> > +	/* External Clock Inputs */
-> > +	DEF_INPUT("extal", CLK_EXTAL),
-> > +	DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
-> > +
-> > +	/* Internal Core Clocks */
-> > +	DEF_RATE(".loco", CLK_LOCO, 240 * 1000),
-> > +	DEF_FIXED(".pll0", CLK_PLL0, CLK_EXTAL, 1, 48),
-> > +	DEF_FIXED(".pll1", CLK_PLL1, CLK_EXTAL, 1, 64),
-> > +	DEF_FIXED(".pll3", CLK_PLL3, CLK_EXTAL, 1, 40),
-> > +	DEF_FIXED(".pll4", CLK_PLL4, CLK_EXTAL, 1, 96),
-> > +
-> > +	DEF_MUX(".sel_clk_pll0", CLK_SEL_CLK_PLL0, SEL_PLL,
-> > +		sel_clk_pll0, ARRAY_SIZE(sel_clk_pll0), CLK_MUX_READ_ONLY),
-> > +	DEF_MUX(".sel_clk_pll1", CLK_SEL_CLK_PLL1, SEL_PLL,
-> > +		sel_clk_pll1, ARRAY_SIZE(sel_clk_pll1), CLK_MUX_READ_ONLY),
-> > +	DEF_MUX(".sel_clk_pll3", CLK_SEL_CLK_PLL3, SEL_PLL,
-> > +		sel_clk_pll3, ARRAY_SIZE(sel_clk_pll3), CLK_MUX_READ_ONLY),
-> > +	DEF_MUX(".sel_clk_pll4", CLK_SEL_CLK_PLL4, SEL_PLL,
-> > +		sel_clk_pll4, ARRAY_SIZE(sel_clk_pll4), CLK_MUX_READ_ONLY),
-> > +
-> > +	DEF_FIXED(".pll4d32", CLK_PLL4D32, CLK_SEL_CLK_PLL4, 32, 1),
->=20
-> Please move below .pll4d25.
+[Severity: Medium]
+Should this use "select MAILBOX" instead of "depends on MAILBOX"?
 
-OK.
->=20
-> > +	DEF_FIXED(".pll1d20", CLK_PLL1D20, CLK_SEL_CLK_PLL1, 20, 1),
-> > +	DEF_FIXED(".pll4d25", CLK_PLL4D25, CLK_SEL_CLK_PLL4, 25, 1),
-> > +
-> > +	DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> > +		sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
-> > +
-> > +	/* Core output clk */
-> > +	DEF_DIV("CA55C0", R9A07G076_CLK_CA55C0, CLK_SEL_CLK_PLL0, DIVCA55C0,
-> > +		dtable_1_2),
-> > +	DEF_DIV("CA55C1", R9A07G076_CLK_CA55C1, CLK_SEL_CLK_PLL0, DIVCA55C1,
-> > +		dtable_1_2),
-> > +	DEF_DIV("CA55S", R9A07G076_CLK_CA55S, CLK_SEL_CLK_PLL3, DIVCA55S,
-> > +		dtable_1_2),
-> > +	DEF_FIXED("PCLKAH", R9A07G076_CLK_PCLKAH, CLK_SEL_CLK_PLL1, 4, 1),
-> > +	DEF_FIXED("PCLKAM", R9A07G076_CLK_PCLKAM, CLK_SEL_CLK_PLL1, 8, 1),
-> > +	DEF_FIXED("PCLKAL", R9A07G076_CLK_PCLKAL, CLK_SEL_CLK_PLL1, 16, 1),
-> > +	DEF_FIXED("PCLKH", R9A07G076_CLK_PCLKH, CLK_SEL_CLK_PLL1, 8, 1),
-> > +	DEF_FIXED("PCLKM", R9A07G076_CLK_PCLKM, CLK_SEL_CLK_PLL1, 16, 1), };
-> > +
-> > +static const struct mssr_mod_clk r9a07g076_mod_clks[] __initconst =3D =
-{
-> > +	DEF_MOD("sci1fck", 9, CLK_SCI1ASYNC),
->=20
-> "pclksci1"
+Adding a hard dependency silently drops AMD_MBV_BRAM_REMOTEPROC during
+olddefconfig on existing BRAM-only configs where MAILBOX is disabled.
+MAILBOX has no dependencies of its own, and the other mailbox-using
+remoteproc drivers in this file (such as XLNX_R5_REMOTEPROC and
+IMX_REMOTEPROC) use "select MAILBOX".
 
-Ok.
+> diff --git a/drivers/remoteproc/amd_mbv_bram_rproc.c b/drivers/remoteproc=
+/amd_mbv_bram_rproc.c
+> index e4a103cf84558..5338aba4fa202 100644
+> --- a/drivers/remoteproc/amd_mbv_bram_rproc.c
+> +++ b/drivers/remoteproc/amd_mbv_bram_rproc.c
 
->=20
-> > +};
->=20
-> > --- a/drivers/clk/renesas/renesas-cpg-mssr.c
-> > +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-> > @@ -112,6 +112,25 @@ static const u16 mstpcr_for_rzt2h[] =3D {
-> >  	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */  };
-> >
-> > +static const u16 mstpcr_for_rzt2n[] =3D {
-> > +	RZT2H_MSTPCR(0, 0x300), /* MSTPCRA */
-> > +	RZT2H_MSTPCR(0, 0x304), /* MSTPCRB */
-> > +	RZT2H_MSTPCR(0, 0x308), /* MSTPCRC */
-> > +	RZT2H_MSTPCR(0, 0x30c), /* MSTPCRD */
-> > +	RZT2H_MSTPCR(0, 0x310), /* MSTPCRE */
-> > +	0,
-> > +	RZT2H_MSTPCR(1, 0x318), /* MSTPCRG */
-> > +	RZT2H_MSTPCR(0, 0x31c), /* MSTPCRH */
-> > +	RZT2H_MSTPCR(1, 0x320), /* MSTPCRI */
-> > +	RZT2H_MSTPCR(0, 0x324), /* MSTPCRJ */
-> > +	0,
-> > +	RZT2H_MSTPCR(0, 0x32c), /* MSTPCRL */
-> > +	RZT2H_MSTPCR(0, 0x330), /* MSTPCRM */
-> > +	RZT2H_MSTPCR(1, 0x334), /* MSTPCRN */
-> > +	RZT2H_MSTPCR(0, 0x338), /* MSTPCRO */
-> > +	RZT2H_MSTPCR(1, 0x33c), /* MSTPCRP */
->=20
-> MSTPCRP is part of the first bank?
->=20
-> I think this can just be merged with the existing mstpcr_for_rzt2h[].
+[ ... ]
 
-OK.
+> +static void amd_bram_rproc_rx_callback(struct mbox_client *client, void =
+*msg)
+> +{
+> +	struct amd_bram_rproc *priv =3D
+> +		container_of(client, struct amd_bram_rproc, client);
+> +	struct zynqmp_ipi_message *mb_msg =3D msg;
+> +	size_t offset;
+> +	u32 notifyid;
+> +
+> +	if (!msg) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "received mailbox notification without data\n");
+> +		return;
+> +	}
+> +
+> +	if (!mb_msg->len || mb_msg->len % sizeof(u32)) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "malformed mailbox notification: %zu bytes\n",
+> +				     mb_msg->len);
+> +		return;
+> +	}
+> +
+> +	for (offset =3D 0; offset < mb_msg->len; offset +=3D sizeof(u32)) {
+> +		memcpy(&notifyid, &mb_msg->data[offset], sizeof(notifyid));
+> +		if (notifyid >=3D AMD_BRAM_RPROC_NUM_NOTIFY_IDS) {
+> +			dev_warn_ratelimited(priv->dev, "invalid notify id %u\n",
+> +					     notifyid);
+> +			continue;
+> +		}
+> +
+> +		set_bit(notifyid, priv->pending_notify_ids);
+> +	}
 
+[Severity: High]
+Will this loop decode trailing words from the fixed-size IPI SRAM buffer as
+extra notify IDs?
 
->=20
-> > +};
-> > +
-> >  /*
-> >   * Standby Control Register offsets (RZ/A)
-> >   * Base address is FRQCR register
-> > @@ -146,7 +165,7 @@ static const u16 mrcr_for_rzt2h[] =3D {
-> >  	0x250,	/* MRCTLE */
-> >  	0x254,	/* Reserved */
-> >  	0x258,	/* Reserved */
-> > -	0x25C,	/* Reserved */
-> > +	0x25C,	/* MRCTLH: RZ/T2N only */
-> >  	0x260,	/* MRCTLI */
->=20
-> Oops, (existing) MRCTLI is part of the second register bank.
-> So RZT2H_MSTPCR() must be extended for reset registers, and
-> cpg_mrcr_set_reset_state() needs to gain register bank handling.
+zynqmp_ipi_interrupt() unconditionally sets msg->len to the full hardware
+buffer size (IPI_BUF_SIZE, 32 bytes) because ZynqMP and Versal IPI buffers
+have no length register.  When the remote writes a single notify ID in word
+0, trailing zero words set bit 0 on every kick and stale SRAM words trigger
+spurious virtqueue interrupts or warning spam.
 
-Will create separate patch for fixing this.
+On bufferless IPI channels, zynqmp_ipi_interrupt() passes msg =3D=3D NULL (=
+or
+zero length), so the early returns above drop all notifications instead of
+scanning registered virtqueues as xlnx_r5_remoteproc.c does.
 
->=20
-> >  	0x264,	/* Reserved */
-> >  	0x268,	/* Reserved */
->=20
-> > @@ -1113,7 +1138,7 @@ static int cpg_mssr_suspend_noirq(struct device
-> > *dev)
-> >
-> >  		if (priv->reg_layout =3D=3D CLK_REG_LAYOUT_RZ_A)
-> >  			val =3D readb(priv->pub.base0 + priv->control_regs[reg]);
-> > -		else if (priv->reg_layout =3D=3D CLK_REG_LAYOUT_RZ_T2H)
-> > +		else if (cpg_is_rzt_layout(priv->reg_layout))
->=20
-> You missed one (IMO unneeded) conversion in an earlier patch?
+> +	schedule_work(&priv->rx_work);
+> +}
 
-Yes.
->=20
-> >  			val =3D cpg_rzt2h_mstp_read(priv, priv->control_regs[reg]);
-> >  		else
-> >  			val =3D readl(priv->pub.base0 + priv->control_regs[reg]);
->=20
-> > --- a/drivers/clk/renesas/renesas-cpg-mssr.h
-> > +++ b/drivers/clk/renesas/renesas-cpg-mssr.h
-> > @@ -117,6 +117,7 @@ enum clk_reg_layout {
-> >  	CLK_REG_LAYOUT_RZ_A,
-> >  	CLK_REG_LAYOUT_RCAR_GEN4,
-> >  	CLK_REG_LAYOUT_RZ_T2H,
-> > +	CLK_REG_LAYOUT_RZ_T2N,
->=20
-> I don't think you need a new layout type.
+[Severity: High]
+Does amd_bram_rproc_rx_callback() need to acknowledge the IPI on
+priv->rx_chan with mbox_send_message(priv->rx_chan, NULL)?
 
-Agreed. Wil fix this in v2.
+zynqmp_ipi_interrupt() masks the IPI RX interrupt during status enquiry
+before calling the client callback, and only zynqmp_ipi_send_data() on the
+RX channel issues SMC_IPI_MAILBOX_ACK to re-enable it.  Without that ACK on
+both normal and early-return paths, the RX IRQ stays permanently disabled
+after the first notification and all later RPMsg kicks stall.
 
-Cheers,
-Biju
+Note that in amd_bram_rproc_request_mboxes(), mbox_request_channel_byname()
+enables the RX IRQ before priv->rx_chan is assigned, so the ACK path will
+also need to handle an interrupt arriving before that store completes.
+
+[ ... ]
+
+> +static void amd_bram_rproc_kick(struct rproc *rproc, int vqid)
+> +{
+> +	struct amd_bram_rproc *priv =3D rproc->priv;
+> +	int ret;
+> +
+> +	if (!priv->tx_chan) {
+> +		dev_warn_ratelimited(priv->dev,
+> +				     "cannot kick vq%d: no TX mailbox\n", vqid);
+> +		return;
+> +	}
+> +
+> +	if (vqid < 0 || vqid >=3D AMD_BRAM_RPROC_NUM_NOTIFY_IDS) {
+> +		dev_err_ratelimited(priv->dev, "invalid notify id %d\n", vqid);
+> +		return;
+> +	}
+> +
+> +	/* Make vring writes visible before the mailbox doorbell. */
+> +	wmb();
+> +	ret =3D mbox_send_message(priv->tx_chan, priv->notify_msgs[vqid]);
+> +	if (ret < 0)
+> +		dev_err_ratelimited(priv->dev, "failed to kick vq%d: %d\n",
+> +				    vqid, ret);
+> +}
+
+[Severity: Medium]
+Can bursty RPMsg sends overflow the 20-slot mailbox TX ring here?
+
+rpmsg_send_offchannel_raw() kicks the virtqueue on every sent message,
+while zynqmp-ipi-mailbox uses 5 ms hrtimer polling for TX completion.
+Without coalescing per-vqid kicks or checking
+mbox_chan_tx_slots_available() (as zynqmp_r5_rproc_kick() does), a burst of
+more than 20 sends fills MBOX_TX_QUEUE_LEN, causing mbox_send_message() to
+return -ENOBUFS (dropping kicks for other virtqueues too) and emit
+un-ratelimited dev_err() messages.
+
+[ ... ]
+
+> +	for (notifyid =3D 0; notifyid < AMD_BRAM_RPROC_NUM_NOTIFY_IDS; notifyid=
+++) {
+> +		msg =3D devm_kzalloc(priv->dev, struct_size(msg, data, sizeof(notifyid=
+)),
+> +				   GFP_KERNEL);
+> +		if (!msg)
+> +			return -ENOMEM;
+> +
+> +		msg->len =3D sizeof(notifyid);
+> +		memcpy(msg->data, &notifyid, sizeof(notifyid));
+> +		priv->notify_msgs[notifyid] =3D msg;
+> +	}
+
+[Severity: Low]
+Could these 256 immutable payloads be allocated in a single contiguous
+array (or stored in a static table) instead of 256 separate devm_kzalloc()
+calls?
+
+On arm64, struct devres aligns data[] to ARCH_DMA_MINALIGN (128 bytes), so
+each 12-byte allocation expands to a 192-byte kmalloc-192 object (~48 KiB
+total plus 2 KiB for notify_msgs[] and 256 devres nodes), and the whole
+loop is repeated whenever mbox_request_channel_byname() defers probe.
+
+[ ... ]
+
+> +		ret =3D of_property_read_string_index(np, "memory-region-names",
+> +						    i, &name);
+> +		if (ret)
+> +			return dev_err_probe(priv->dev, ret,
+> +					     "failed to read memory-region name %d\n", i);
+> +
+> +		ret =3D of_reserved_mem_region_to_resource(np, i, &res);
+> +		if (ret)
+> +			return dev_err_probe(priv->dev, ret,
+> +					     "failed to parse memory-region %d\n", i);
+> +
+> +		/* The remote uses the physical address as device address. */
+> +		if (res.end > U32_MAX)
+> +			return dev_err_probe(priv->dev, -EINVAL,
+> +					     "memory-region %d %pR is above 4 GiB\n",
+> +					     i, &res);
+
+[Severity: Low]
+Should these three error paths use dev_err() instead of dev_err_probe()?
+
+amd_bram_rproc_stage_reserved_mem() is only called from
+amd_bram_rproc_prepare() during rproc_boot(), not from probe, and the rest
+of amd_bram_rproc_prepare() uses dev_err().
+
+[ ... ]
+
+> +	list_for_each_entry(mem, &carveouts, node) {
+> +		/* The virtio DMA pool has no remoteproc CPU mapping. */
+> +		if (mem->of_resm_idx !=3D -1)
+> +			continue;
+> +
+> +		ret =3D rproc_coredump_add_segment(rproc, mem->da, mem->len);
+> +		if (ret)
+> +			goto free_segments;
+> +	}
+> =20
+> +	list_for_each_entry_safe(mem, tmp, &carveouts, node) {
+> +		list_del(&mem->node);
+> +		rproc_add_carveout(rproc, mem);
+> +	}
+>  	return 0;
+
+[Severity: Medium]
+Are these carveouts and coredump segments leaked if rproc_parse_fw() fails?
+
+In rproc_fw_boot(), a failure from rproc_parse_fw() (such as -ENOMEM from
+kmemdup() in rproc_elf_load_rsc_table()) jumps to unprepare_rproc and skips
+rproc_resource_cleanup().  Because amd_bram_rproc_ops has no .unprepare
+callback, the entries published here remain on rproc->carveouts and
+rproc->dump_segments, leaking on unbind or getting duplicated on the next
+boot retry.
+
+[ ... ]
+
+> @@ -116,6 +407,10 @@ static int amd_bram_rproc_stop(struct rproc *rproc)
+>  		dev_err(priv->dev, "failed to assert reset: %d\n", ret);
+>  		return ret;
+>  	}
+> +	if (priv->rx_chan) {
+> +		cancel_work_sync(&priv->rx_work);
+> +		bitmap_zero(priv->pending_notify_ids, AMD_BRAM_RPROC_NUM_NOTIFY_IDS);
+> +	}
+> =20
+>  	/* Disable clock after asserting reset */
+>  	clk_disable_unprepare(priv->clk);
+
+[Severity: High]
+Can leaving priv->rx_chan and priv->tx_chan active across
+amd_bram_rproc_stop() cause a use-after-free during shutdown and leave the
+TX mailbox polling indefinitely while offline?
+
+Asserting the reset GPIO does not disable the RX mailbox IRQ or stop an
+already-latched interrupt on another CPU, so amd_bram_rproc_rx_callback()
+can race set_bit() with non-atomic bitmap_zero() and re-queue rx_work right
+after cancel_work_sync() returns:
+
+CPU0                             CPU1
+amd_bram_rproc_stop()
+  cancel_work_sync(&rx_work)
+                                 amd_bram_rproc_rx_callback()
+                                   set_bit(..., pending_notify_ids)
+                                   schedule_work(&priv->rx_work)
+__rproc_shutdown()
+  rproc_resource_cleanup()
+    rproc_virtio_remove()
+      idr_remove(&notifyids, ...)
+    devres_release_all()
+      kfree(rvdev)
+                                 amd_bram_rproc_dispatch_notifications()
+                                   rproc_vq_interrupt()
+                                     idr_find(&rproc->notifyids, ...)
+                                     READ_ONCE(rvring->vq)
+                                       <-- use-after-free
+
+rproc_virtio_remove() frees rvdev without synchronize_srcu(&rproc->vq_srcu)
+or synchronize_rcu(), and rproc_vq_interrupt() calls idr_find() without
+rcu_read_lock().  The same window exists when rproc_fw_boot() unwinds
+resources on failure without calling .stop.
+
+On the TX side, any unread kick left in chan->active_req when the remote
+stops or crashes causes txdone_hrtimer() to poll zynqmp_ipi_last_tx_done()
+via SMC every 5 ms indefinitely while offline and leaves stale kicks queued
+for the next boot.
+
+[ ... ]
+
+> @@ -178,6 +476,10 @@ static int amd_bram_rproc_probe(struct platform_devi=
+ce *pdev)
+>  		return dev_err_probe(dev, PTR_ERR(priv->reset),
+>  				     "failed to get reset gpio\n");
+> =20
+> +	ret =3D amd_bram_rproc_request_mboxes(priv);
+> +	if (ret)
+> +		return ret;
+> +
+>  	rproc->auto_boot =3D false;
+> =20
+>  	ret =3D dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+
+[Severity: Medium]
+Now that .find_loaded_rsc_table and .kick enable virtio/RPMsg startup,
+should this DMA mask be constrained to DMA_BIT_MASK(32)?
+
+amd_bram_rproc_stage_reserved_mem() rejects regions above U32_MAX because
+the remote uses 32-bit physical addresses, but memory-region is optional.
+When a firmware with an RSC_VDEV entry falls back to dma_alloc_coherent()
+on a host with DDR above 4 GiB, rproc_virtio_probe() inherits this 64-bit
+mask, so allocations above 4 GiB are truncated to 32 bits in
+rproc_alloc_carveout() or become unreachable by the remote.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218191533.2655=
+637-1-ben.levinsky@amd.com?part=3D2
