@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590288;
-	b=EwlVKZfZknSWKx49FdrvtY7rur+iehkiyttWhB6fVNKroIfhf3yQ2Tl/sXXIhayAHAaS
-	 6LLxTeihuTaZaDSltnERwk2BAFNC0CfnUTr13B7+4S3pYMuafhTgT12qo10NnaFZsFtf8
-	 H9ZT7rAJlCVDPBWL4EF/woJmkmRtLhiUMml96OAREq5vNJKzowWbGD9s4j5J2LaNFUdBd
-	 iBmJWwa0MyPL7+ospXG9ChOqRhL4pLATNC67gvcoZJIXZvQNyAosg05qVw0hgqOtGSTBD
-	 0uZyUpDrdZmn8LSTGEFtqVwtjUsBP8TlGVKIONxgNu7Vys83g6Wf7QI9aME12ohRQJw==
+	t=1797590296;
+	b=rgZRdN88UDKJc3C6PNBeGXN0keFgA36Lr4wuOIhGrZAp9plGZOo/PWhjfj38ntMUuqGQ
+	 j3gAFivKS0nS3PWn/YruifkIT4ugcjzjcqsYtWSuUFHVz01k8ZP6eoLjX2k3nD7OBHa8I
+	 9oRPshP93k29GcDOIX98cLSjHWluKJkK1/1q90RNRcIcIg7vqNA48/yvK/Vm6+YAosxbK
+	 YovCBcDLuuI5/aB6Hf6P7NV6qv/njLJygO4ldZO/vulCR9NpzJcjE8i//M0fj0YFaOh2e
+	 70mDZejKmSmpi0RZakTUzG1+k4QyWF7DQknCyeIY2K+eA3AAG+dmkc9UYffWIXUU1VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590288;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jod2tLSSr65wLsV8DDqEi9ZraGeSZ3QSXyBDP33MK5o=;
-	b=o4ue0hkaorl8VY+XLzl0JFc64g8NlavQphhOZnC++m5W7nWW7HY1vmN5l/zy/ek86xl2
-	 D9PptNY8bu3RkatdOISYEsVZr7i206VGaTrbHTcU17qtl+5374ZacxCPFECHy4ckanEjb
-	 jhjMLAzt7E8SSyrXkZTY7S6acWVak9M1zuesnbx6gN+eCSW+U33R1BBXaxRbEjq1WTUqv
-	 LFAYFjBswKeGbpBAjGp5l3lxtTL/PRmh1GiB1miatg6jmlhx8T640QMY1+Fai+31VaOkm
-	 iyXe/5BbiHE9KBZJaoT85D7a6KJgodR1cmxFWjGQG0B8xotUeNrTURzyd6HzX0SwB6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590296;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2VDTqZYK7qQaZIcpKx2RlMv4wbki04lsPw96A1v43Kg=;
+	b=TrFeB64Nloj+ekG3OzrKHxydWIwDhcDsIlUUbZgLuzmPwB0ZRhi18hz1R4oxeozVF/wu
+	 Xx8sVzHUtD39LueTa86rmEyZjHgCICtPszMvfH4+5BB1NkkkQmF7D99/T8Lk0s6nBvWfj
+	 LWxIf2NQR3x0BovnTO8xTrjbkmZfjkT/8Ta/8DX5GLOSTTFF4VkwNX3s2jUh8P2047i/o
+	 L4EwhZgVDgLQunq6XMeidMgaL9eyXqvXQ2ExHG0y8M4HlecJWMx52Z6xynVBKvYo8nfjn
+	 J4oduPfNZBQOYHLBved7XCBxMe8CfvaSZeh4Z1RoI6rGrqojbUBsl6gLaRqQw8dPboA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PXWdnzif;
-	arc=none smtp.remote-ip=109.224.244.116
-Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipEaqmKv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9203F606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9203F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B810606A337
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PXWdnzif
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797590284; x=1797849484;
-	bh=jod2tLSSr65wLsV8DDqEi9ZraGeSZ3QSXyBDP33MK5o=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=PXWdnzif3uTt1GamPLA9fC3559ehctZ4WtQBdaUxSSN425jNNizLJz42MpIRKRqgh
-	 EP2xiRq1t6wEYiUoKirPMWAP+SLHJz7KJU/Q2f2zbJUoIJDsPUTa2lA59xeO5wtcop
-	 rxjNdDRqOyqLZfIc7Q0x8q96jClByk9/5gJpMwnXcN2qxMR15K7bnjskIRbZaJVkS/
-	 fwIdGgJF/5Sxk3JasNRAJ1YB3mWxX5sRg05cKjiX3bUatmZlsgI1BTTdX0vE5J7BGB
-	 dTBf+3B49oTODVfs+Xoom1LD+TcIN11sO+c3PbYyosEF30woVmNpiIUum7+M31nf/8
-	 5ysVDvPiR27UA==
-Date: Fri, 18 Dec 2026 10:37:04 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] watchdog: mtk_wdt: Add MT6983
-Message-ID: <prH-OPhVdkP3J7r_XvOyQckSNgzO3SL-VOrLr_eELX0zKjyPGtTwICmJOI2BOCogYNrin9FIhk0DtjNTPgnxSMxMoGlUx6xNhxjvkafPSq4=@protonmail.com>
-In-Reply-To: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
-References: <20261213-aries-wdt-v2-0-8c7bb9d40275@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 525da747dd04234f9080e376a7b69a9a7f0deee1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipEaqmKv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80081F000D9;
+	Fri, 18 Dec 2026 10:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590295;
+	bh=2VDTqZYK7qQaZIcpKx2RlMv4wbki04lsPw96A1v43Kg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ipEaqmKvz9ZzCZbQZFoqRQ5Igkytjfn12YLNtamNrIWR1WQkLBOhlIn2E5z5IXTLp
+	 oYz5WJN2pV3sPVwFpxz73GKiYUB62SnLy+9HLTV7JT3T1B9MURHbnF8swRvSC/eOeA
+	 OFon8Uf+W+q2xrto0c1IAxyIHrYu7QMxLPxtWY/wxRnmovH0AGlvKwYCvqrOrnM0iN
+	 BVwWqm9gKIeE+eHycq+gcUQmcEOFsNvRpDsHYmBVrR8ozcltZXXtlbYjoe4DCfF1kC
+	 Ml/z8q1waJ8kmyPjhSYTPawImGW9D3CV1buGEnTjQ9J59GRVqUTp7JsLhcEQes5wJJ
+	 5Chf4/OpI5P3g==
+Message-ID: <sashiko-outbox-277343@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] arm64: dts: qcom: sm8650: add the LPASS audio &
+ clock controllers nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-1-4ea2d74eea09@linaro.org>
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-1-4ea2d74eea09@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,27 +61,127 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 10:38:15 +0000
 
-On Sunday, December 13th, 2026 at 6:50 PM, Venkat Yadlapati via B4 Relay <d=
-evnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] arm64: dts: qcom: sm8650: missing LPASS clock headers break DTB
+  build
+- [Medium] arm64: dts: qcom: sm8650: undocumented LPASS clock controller
+  compatibles
+- [Medium] arm64: dts: qcom: sm8650: lpass_cpu iommus count exceeds
+  binding maxItems
+- [Medium] arm64: dts: qcom: sm8650: lpass-va-cdc-dma-lpm 0x3000 fails
+  MI2S_QUINARY
+- [Low] arm64: dts: qcom: sm8650: non-generic node name audio@7b87000
+--
 
-> Add the watchdog of the MediaTek MT6983 (Dimensity 9000), as found on
-> the OnePlus Pad. v1 only added a compatible with the MT6589 fallback,
-> but the TOPRGU reset layout of the MT6983 isn't known to match the
-> MT6589 one, so it is now a standalone compatible like the MT6895 one,
-> with a driver match and no reset controller.
->=20
-> I used an LLM-based coding assistant to help write and split these
-> patches. I reviewed every change and tested them on the OnePlus Pad.
->=20
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
+commit 275076b293d347d99d192466d2dbe808d618ac3f
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-The series is
+arm64: dts: qcom: sm8650: add the LPASS audio & clock controllers nodes
 
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
+This commit adds the LPASS audio clock controller nodes and the main
+LPASS audio controller node to sm8650.dtsi, marked as reserved because
+they are normally handled by the ADSP.
 
-Best regards,
-Roman
+> diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/q=
+com/sm8650.dtsi
+> index b886d850dda07..316c942de7859 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+> @@ -4,6 +4,8 @@
+>   */
+> =20
+>  #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+> +#include <dt-bindings/clock/qcom,lpasscorecc-sm8650.h>
+> +#include <dt-bindings/clock/qcom,lpassaudiocc-sm8650.h>
+>  #include <dt-bindings/clock/qcom,rpmh.h>
+
+[Severity: High]
+Do dt-bindings/clock/qcom,lpasscorecc-sm8650.h and
+dt-bindings/clock/qcom,lpassaudiocc-sm8650.h exist in the tree yet?
+
+Neither header is present under include/dt-bindings/clock/, and the
+LPASS clock and GDSC IDs referenced by the new nodes are undefined, so
+make dtbs fails for all SM8650 board DTBs under CONFIG_ARCH_QCOM.  The
+clock binding headers need to land before this dtsi change.
+
+[ ... ]
+
+> @@ -4820,6 +4822,24 @@ swr0: soundwire@6b10000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		lpass_audiocc: clock-controller@6bc0000 {
+> +			reg =3D <0 0x06bc0000 0 0x38000>;
+> +			compatible =3D "qcom,sm8650-lpassaudiocc";
+
+[Severity: Medium]
+Are qcom,sm8650-lpassaudiocc, qcom,sm8650-lpassaoncc,
+qcom,sm8650-lpasscorecc, and qcom,sm8650-lpasshm documented in a DT
+binding schema or matched by a clock driver yet?
+
+None of these four compatibles appear under
+Documentation/devicetree/bindings/clock/ or drivers/clk/qcom/, so
+make dtbs_check fails on all four nodes and any board enabling them
+cannot bind the clock and power-domain providers needed by lpass_cpu.
+
+[ ... ]
+
+> +		lpass_cpu: audio@7b87000 {
+
+[Severity: Low]
+Should this node be named audio-controller@7b87000 instead of
+audio@7b87000 to follow the generic DT node naming convention?
+
+> +			compatible =3D "qcom,sm8650-lpass-cpu";
+> +
+> +			reg =3D <0 0x07b87000 0 0x68000>,
+> +			      <0 0x07d00000 0 0x2b000>,
+> +			      <0 0x06c80000 0 0x10000>,
+> +			      <0 0x06b40000 0 0x2b000>,
+> +			      <0 0x06d00000 0 0x2b000>,
+> +			      <0 0x06d40000 0 0x3000>,
+> +			      <0 0x06b80000 0 0x2b000>,
+> +			      <0 0x06a40000 0 0x2b000>;
+> +			reg-names =3D "lpass-hdmiif",
+> +				    "lpass-lpaif",
+> +				    "lpass-rxtx-cdc-dma-lpm",
+> +				    "lpass-rxtx-lpaif",
+> +				    "lpass-va-lpaif",
+> +				    "lpass-va-cdc-dma-lpm",
+> +				    "lpass-wsa-lpaif",
+> +				    "lpass-aud-lpaif";
+
+[Severity: Medium]
+Is 0x3000 large enough for lpass-va-cdc-dma-lpm when MI2S_QUINARY is
+enabled?
+
+In sound/soc/qcom/lpass-sm8650.c, sm8650_lpaif_mi2s_desc maps MI2S_QUINARY
+to LPASS_VA_CDC_LPM.  lpass_platform_allocate_lpm() requires
+LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2 (0x4000) bytes and returns -EINVAL
+otherwise, failing probe on any SM8650 board that enables MI2S_QUINARY.
+
+Since lpass_vamacro starts at 0x06d44000, either this region should be
+0x4000 if hardware exposes 16 KiB or the driver allocation check needs
+to be updated for 12 KiB.
+
+[ ... ]
+
+> +			iommus =3D <&apps_smmu 0x1100 0>,
+> +				 <&apps_smmu 0x1101 0>,
+> +				 <&apps_smmu 0x1102 0>,
+> +				 <&apps_smmu 0x1105 0>;
+
+[Severity: Medium]
+Can lpass_cpu list four iommus entries under the current binding?
+
+Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml caps iommus
+at maxItems: 3, so make dtbs_check fails for all SM8650 DTBs.  Either
+the binding needs to allow four entries for qcom,sm8650-lpass-cpu or
+the extra entry should be removed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-topic-sm86=
+50-deckard-audio-v1-0-4ea2d74eea09@linaro.org?part=3D1
