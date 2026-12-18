@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797579414;
-	b=cV6XaNenPy6mZx9zr+IabzKNKSNMNnCgeemqtnqkIMb5YMdZfdRrkVyirdVFPs5sZI9j
-	 0aeyrygJeI7StrgvwvYqCYfIcBqumQtVL5PVKI19hqZ/nJgP9kRIxL2EdcDmPbbc/6zOf
-	 cd6++MFPFJpZj4zPsPWKU0CrQqp+z6LyDY/NaXkodJctXtLTKQYCUn6EuQ5Fpy2kGJX6u
-	 tbjvVlZiDsCgRybnEZD8hdMx22C8W5DfDIXAvFr+1OB5Csm2uS1myKPZW+skxJOEJ2zZu
-	 X7fQwJkbwEOwKYI9jUWwDQewBGvZx5gY+BTCFRGwmwrEvFMyxWCaXyFaWosVvsakpPw==
+	t=1797579872;
+	b=IwSgyNFAEFyASB/pjrGVCbw1b5WZBFrOgQr+l4qs3MTbCp+hkdJ27RKV1zVRh9MOlitg
+	 30wlWHuTHWDLEWjn54Juv/hvTx96lj+r8DNXqb1MA+4Klv+A+B1QtWdP6Y+Jp9NXJCD2l
+	 2uiaL9Z1Gmjv8aPj/DA/Chqk+GKOEqLfWDv3ZyKl5Fmic++GJKnWYxc5ENo67yzPtHjU7
+	 UdlY37FTQCOfHFlku2agrs/tN/kQZFY6r5I2IXKBRusSOPFgUX43jiAcf6wukS2jBnczY
+	 /IOLt1oZYavLFDYdjaKfFLkCwjQFXxZYr+QtVh0hfyT0H5Uj8jdTm1sIOtYmCUDhpYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579414;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p4TOmQ4vqPasGyUYTw9t284GDmux5fJZHvHVpVCMJuw=;
-	b=g9NxWUZIsC2Hwj7bxw/NBVxGahm7fe//fctiXZqn+2dpiZhoqq2OLe1tzaT4xMyXDHlX
-	 ISdjx/lzRlKRtShUF4xB+t9B/oLI00GzLz3RLmmE9cnT2RTanIWcxIGzeoxBRuJ+M/Alb
-	 VWYlFAZyH/swiT984kHsKWwYIpmfHHYIhqVVTA+cS+xpePU0U72PuHXO3uOIUSxePd+Nd
-	 f91o3BLI7AqDBTNBbe+Qh4kN7YTYQbNx+dpzyTaOCq1nwSfAOYkxIzljnFHRbClTeIclv
-	 9VUbCrRNKTwESj2zNJ69KnfdMz+QmcbKvvg5g7+zwitM/rcHkOCCN0/Chnu26sJWp6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579872;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=I7Lma3QDf+yJ3fXIZQUWLxr1nZ9Mb9caYgDGULshrN0=;
+	b=Mq62ifojdKIQzNajizxWklox6C4ivn0tyarZuJaacpA7qQW5Abu6GBEUkVjCX/NMBTIA
+	 Jb42mDQpjeioTIsAY8Cipe9hzr0GaUNdLdlZzNKzLHcz7bDN5IIoWT0CT+/h2LqB6Yo46
+	 sank/Asp1ANIsGFy16BBEACqj1EObjkMpI6FNboLapNLVMYf+BoLMbYcKCsB2LC0x1Mh8
+	 WMWLz+NYRQQ3liY76rnNbEoiTQp6FMIu+uFSUwguSzNlFmUYotffoFUOIKDL9x1lSG3bl
+	 ht5F+tTUkJ1h3cHOPRYVSsellVfnFR4LOj9xVWYy0iZtv7qOmFIDjL3hZAYo4yiMZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgznoD1C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ciE5b5y0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EJEMoVEc;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E985606A331
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3FAA606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3FAA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgznoD1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D7E1F000DA;
-	Fri, 18 Dec 2026 07:36:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579413;
-	bh=p4TOmQ4vqPasGyUYTw9t284GDmux5fJZHvHVpVCMJuw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mgznoD1CvmDYZqYmK6LUe5Ky+ryrLlsCVk4O9TNI51hDFLBtg6hbL7vL1IoYl2FhE
-	 9rca4VoP++0zfGd+PgM1hxWOi3j2CU46uiqraVG4DSAFta+3AY8I9JOktIJF4E7Smm
-	 cJxMbmbMoCMqgTL9y99J1Z2sTrfNr97+Av2lMF6puP9XiEzxVMohj5i0f9D4II8Oxo
-	 KXTDflgC1mQk1TqcKuttu/Cd8VpAIbiylx2Hf6btMgzldeLtmmaUO7kYn+iBHicM2T
-	 sSy7W1RHfpzf/URHpFJUVozVHzQmafVX2iVxkVOMzaDo6Trhogu5vp0Qb8R8STY0lz
-	 6qmhs7YETTpnA==
-Message-ID: <sashiko-outbox-276926@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/5] spi: dw-g2: Add support for Synopsys DWC SSI
- v2.02a controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Prakriti Sharma" <Prakriti.Sharma@synopsys.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218071053.127477-3-prakriti@synopsys.com>
-References: <20261218071053.127477-1-prakriti@synopsys.com>
- <20261218071053.127477-3-prakriti@synopsys.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ciE5b5y0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EJEMoVEc
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PwYw1470343
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:44:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=I7Lma3QDf+yJ3fXIZQUWLx
+	r1nZ9Mb9caYgDGULshrN0=; b=ciE5b5y0BTtwIByJYQyfAXH8lxdnddLNCjLpYq
+	RV7h7F3Vb52OBvHwECrgvYDON2LsVBcuFarOx2d+GhLi+cnWN6MizA2Y3p3XELJQ
+	ksTDJfr5vnOrezON9fLdN+vK3Vkerl/IlxYsZOp3WkfCVVLiGu5YUsY7iGyiQ+4R
+	hwfZIecRCJlECjigTG2MFLpScm1lKL4F5wmj4RCy7yi2/Urelo/c15AW/puucDhL
+	A3DN+5y//VZaD6fS75XVqKs5lMCeV+n07OHPFl1uCDlHiZK3KeJuDSbOJutwGmjg
+	6jsyAUASPTL79zwQI0zkZuzOHbuWQbAQQ1WqHzFOrr1h0kbQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum595ps-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:44:31 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17334f36fso15963695ad.3
+        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 23:44:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797579870; x=1798184670; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I7Lma3QDf+yJ3fXIZQUWLxr1nZ9Mb9caYgDGULshrN0=;
+        b=EJEMoVEcsmp+WKzK56ohZQoSdoedCInN9ct0S48GyQ7xg1alCpswvD9bgUqOaDbUmu
+         pHcRDUjBXpzKaIPDZS0q4uTwhlIMfPkSWb36uigeR7ZFlm2kotOhumpHXcywkbcFtNjH
+         a3966XuS+b1RjxZwxsBwVBBDo8Spq5k0qjk/mXpjzbQipYUgFz0RkNhcPLGkqsv6+Oxv
+         Am14p1w53a/03zfsuTaxk3/FsoQROnYckM6Bh5wuHj3RjI9cTgpeEMofZnHAm1y5OZ4U
+         xZuvW+gXZ5krPsEFLoIPHLb6/Ek3xyX4XW2VyrewNkBJLeBnqNN84a2cpxefQuZqP8qD
+         43TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797579870; x=1798184670;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I7Lma3QDf+yJ3fXIZQUWLxr1nZ9Mb9caYgDGULshrN0=;
+        b=pk8VIA6nRJikKZddzEVOb+OeHUO7Q3PIhmekWjc5iWsjkVeZJ1rIl4164w4SbHeDfD
+         ag1CojarOTFyp6y4AvZJq4Vl0RL2v7GDJT6Jy4FFm5XK7PeHkTbABKhWBZFH6TQCpzhK
+         QBe5W88rrU1WIUg6PebhzDvAmoLTh9KV8Im92ohAdSaMuvCVzRWAon7tyhrRLRJqstKx
+         0qe/oSR1HnXSQg76VGE6tfMhKS+CIq73a3vSyr9bPjxTejFDhTMlatkxdQw0kJp/8f9m
+         XeVeJ/OjRyYf4NBrPzLt99LlmBEhZH1KOMtHnFBg0FJ/5U9oqFNTAJnwiwBPpL68/gyN
+         vzQw==
+X-Forwarded-Encrypted: i=1; AL+hErHB9oiBxR3YROxhMNPQzDk8Jf6Af7Xu3xZMlM/JDkRRC29QGWV9IQVamNAcbSUdfLhtYSG3dKEKnWSt@vger.kernel.org
+X-Gm-Message-State: AB4q+uFm0FEHx4zQVHQkUZdkKvULY9oVpfK5WM2ZSNUykwrRfF0dHGoI
+	trWcRgJqzO9A2w/38dPggMIGibvB6IZYRg5mvqTsLD55zti2VDYu18z44K2tv1+xQrHyIz3hG+1
+	6MVZxfS7e8BBtlbffvyUXhx8o/CRxVk0Co55Kd5J4qFWsdA7ZwrsSr/ahLakiqQ1I
+X-Gm-Gg: AZFdTZeQW6JSOHwWXWTdWz+e3T0s8D6YsQYn0dXujoZ9k5Y0dJBRwb0S5xETKEfo2G9
+	pndop6dAGswhQPW+x5Mt2bNTImTxRP2iQQhwx5iHOHLYy84FSYHl0O8Se147MqldEKWEVx+V7mF
+	xwKGi3+9c+Rq00gAeBMj2XoHgH6oTOp/Vr+VEsME0ypChJCnj2t9R2XoKLvaA0XVRJVEELBd9NO
+	5wbgQf2S89BxX+id995m9qEe8nqzp1EiStMwOF6KL5Hvbt0UIcRO/rmfCsnGDOkBQVGvLkYL98g
+	8xsvWs2yHYIOR2GM28bnhXtAo7Tyv85hac046ztgGqCht77fjcg1YFWb+mUA5mpjoq+R0pvRAYC
+	aYIBtn06ZYOBIgCnRkey3sgRwr7Fl7cUxziw40NDC24Y5Yhf+lJ7U7FUuf37u9ym0e0WHFEYYJs
+	MTaCBy/VwUYMR7z0F6
+X-Received: by 2002:a17:902:f64f:b0:2f5:35cd:fd29 with SMTP id d9443c01a7336-2f56b44dfc1mr12850595ad.5.1797579870426;
+        Thu, 17 Dec 2026 23:44:30 -0800 (PST)
+X-Received: by 2002:a17:902:f64f:b0:2f5:35cd:fd29 with SMTP id d9443c01a7336-2f56b44dfc1mr12850415ad.5.1797579869910;
+        Thu, 17 Dec 2026 23:44:29 -0800 (PST)
+Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f54d44129esm33757075ad.59.2026.12.17.23.44.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:44:29 -0800 (PST)
+From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+Subject: [PATCH 0/3] phy: qcom: sgmii-eth-scmi: SA8797P SerDes support
+Date: Fri, 18 Dec 2026 15:43:50 +0800
+Message-Id: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,188 +115,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:36:53 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADfkJGsC/yXMwQ6CMBCE4Vche3aTthJRX8VwgHWKa1LArhoSw
+ rtb9TLJd5h/JUNWGJ2rlTLeajqNBX5Xkdy6cQDrtZiCCwcf3J4fMiW2IamySSrTHZtTM3OMDjV
+ i78WDynvOiLr8ypf2b3v1d8jzm6Nt+wCOLKCbewAAAA==
+X-Change-ID: 20261203-qcom-sgmii-scmi-sa8797p-ff0e4efb1c1e
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        bartosz.golaszewski@oss.qualcomm.com,
+        sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+        hongmei.xu@oss.qualcomm.com, Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579865; l=2088;
+ i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
+ bh=Aln3wf2Jczvjp8BrgEZEy3QXWOhT3VX40odiJbPMyxQ=;
+ b=MJzYb5gGZbYd1jIWu8ZhJZw0a9ruOsdPnB1a28deSeA0xQW9LUGYcrI91/9x/Mo5fEnx1ZfVQ
+ yGfYfhbYtNWDxYDnfsPcd4E87xS8Z4JZGWsd0dR56kbiLWrEANZiTGy
+X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
+ pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX4gvgmBO7/tx/
+ Rk5PV2oNK+IPe59PV6Frg/zElwUhBng2L8PLJnIySaM2ZNFv2Cf2v4GNj+lrDRbseROH61mL5i9
+ D7D+DNGDvHSzmoHnidSWQZcPT0RcqJW986WOwp7ZX1e189jFTFKd3dA0sV3ZEcK3nRMlPISmJw9
+ Y2j0lvcJydtby6VbiFl+5Ox5ZyjHG6mexS0xCFdzzOwEOAiYC+m7jvbrHp+R9WSGWcm3CGkkyDC
+ anTB9sMS9wCG42ZUX3HZ0L0/PkTamEV1gbFl3e4PbodTJY+WJ+VgEcAb0ZPsEnvyov+oVHAViw5
+ Imx4lX29rtRF+6eTi8Pt1tOp00KLqUaT4nPaDUKP54ohJjBnLcRVEkp7seqHqnfdM8G4DsrxPn4
+ b/lrMzJQw/PMr/iwGXl8Qp8xNOZftQcjaptWS5aeJ5oakGHNmrKUaJL9mPsyEaoG1cn0tiOowdR
+ RqDQyqYb6OXWq1sp8Ew==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMCBTYWx0ZWRfX6a/sLNM/i8Q/
+ XDRb17Vj5zWrblSGzIzsktzty3fnGjvkMGGJtSVzpmaAoElsHq8KSiJLHVQj3dswiKbQSIMtwJG
+ WKT0uZ1GbXkAV47rzbJBXI6hYWQnt44=
+X-Proofpoint-ORIG-GUID: PjV9IEODA1m4YbVAla--MAdKQ8Rrcu-o
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24e45f cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=j0S5Nvny_TmOyr5gw90A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: PjV9IEODA1m4YbVAla--MAdKQ8Rrcu-o
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
+ clxscore=1011 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180030
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] spi: dw-g2: CPOL/CPHA not set before GPIO CS assert and SSI
-  disabled mid-msg
-- [Medium] spi: dw-g2: zero-slack 1 us hrtimer sleep in
-  dw_spi_g2_wait_idle()
-- [Medium] spi: dw-g2: dw_spi_g2_adjust_mem_op_size() clamps GPIO-CS
-  spi-mem ops to FIFO
-- [Medium] spi: dw-g2: dw_spi_g2_irq_finalize() disables SSI before
-  SR_BUSY clears
-- [Low] spi: dw-g2: dw_spi_g2_xfer_fifo() skips cpu_relax() on read
-  polling loop
---
+This series adds SA8797P support to the firmware-managed DWMAC SGMII
+SerDes PHY driver. Unlike SA8255P, SA8797P supports only 5GBASE-R,
+USXGMII and 10GBASE-R, and has two SerDes performance domains, one of
+them used only for 5GBASE-R.
 
-commit 91cc167b1c5cf6867b359768fc9d992b543d3c5c
-Author: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
+Patch 1 adds SA8797P to the existing SA8255P DT binding.
 
-spi: dw-g2: Add support for Synopsys DWC SSI v2.02a controller
+Patch 2 moves the driver from OPP to the performance-domain API so it
+can handle more than one domain, and describes the supported modes of
+each SoC in a table. This changes when the vote is applied and dropped
+on SA8255P; see the commit message for details.
 
-This commit introduces the core and MMIO platform driver for the Synopsys
-DesignWare SSI Gen2 (v2.02a) SPI controller, providing IRQ-driven
-transfer_one() support and polled spi-mem command-only and short register
-operations.
+Patch 3 adds SA8797P support. set_mode() takes the domain and level
+from the SA8797P mode table. Moving to the other domain while powered
+on isn't supported: on SA8797P the SerDes is connected to a fixed-link
+switch port or to a PHY using a single host interface, so this doesn't
+happen in practice. In USXGMII the lane rate is the same for every link
+speed, but the firmware scales its bandwidth vote with the level, so
+the level has to follow the link speed; this patch also adds
+set_speed() for that.
 
-> diff --git a/drivers/spi/spi-dw-g2-core.c b/drivers/spi/spi-dw-g2-core.c
-> new file mode 100644
-> index 0000000000000..9e195d92ad9d3
-> --- /dev/null
-> +++ b/drivers/spi/spi-dw-g2-core.c
-> @@ -0,0 +1,1068 @@
+The users of the SA8797P modes and of set_speed() will come with
+SA8797P MAC support in the ethqos driver.
 
-[ ... ]
+SA8255P keeps working as before. Tested on SA8255P with SGMII and
+2500BASE-X: networking works, and the SerDes vote is applied on
+interface up and dropped on interface down.
 
-> +static int dw_spi_g2_wait_idle(struct dw_spi_g2 *dws)
-> +{
-> +	u32 sr;
-> +
-> +	return readl_poll_timeout(dws->regs + DW_SPI_G2_SR, sr,
-> +				  (sr & DW_SPI_G2_SR_TFE) &&
-> +				  !(sr & DW_SPI_G2_SR_BUSY),
-> +				  1, dw_spi_g2_xfer_timeout_us(dws, dws->fifo_len));
-> +}
+Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+---
+Jichao Zhu (3):
+      dt-bindings: phy: qcom,sa8255p-dwmac-sgmii-phy: add SA8797P
+      phy: qcom: sgmii-eth-scmi: switch from OPP to performance domains
+      phy: qcom: sgmii-eth-scmi: add SA8797P support
 
-[Severity: Medium]
-Should readl_poll_timeout() avoid passing a 1 us sleep interval here?
+ .../bindings/phy/qcom,sa8255p-dwmac-sgmii-phy.yaml |  45 +++-
+ drivers/phy/qualcomm/Kconfig                       |   1 -
+ drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c     | 283 ++++++++++++++++++---
+ 3 files changed, 295 insertions(+), 34 deletions(-)
+---
+base-commit: 495f98f8dc61da7c5d9ad11ac7d07ee2cd2154cc
+change-id: 20261203-qcom-sgmii-scmi-sa8797p-ff0e4efb1c1e
 
-poll_timeout_us() expands a non-zero sleep_us to
-usleep_range((sleep_us >> 2) + 1, sleep_us), so sleep_us=3D1 becomes
-usleep_range(1, 1) with zero timer coalescing slack.  Since
-dw_spi_g2_cmd_only() and dw_spi_g2_reg_op() call dw_spi_g2_wait_idle()
-immediately after asserting CS, the first status read misses and triggers
-hrtimer setup and wakeup overhead on every op, or repeated 1 us hrtimer
-interrupts during slower multi-millisecond FIFO writes.  Using sleep_us=3D0
-for short waits or a larger sleep interval (>=3D 10 us) would avoid this.
+Best regards,
+--  
+Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 
-[ ... ]
-
-> +static int dw_spi_g2_xfer_fifo(struct dw_spi_g2 *dws,
-> +			       const u8 *tx_buf, u32 tx_len,
-> +			       u8 *rx_buf, u32 rx_len)
-> +{
-
-[ ... ]
-
-> +		if (tx_sent =3D=3D tx_len)
-> +			cond_resched();
-> +		else
-> +			cpu_relax();
-> +	}
-
-[Severity: Low]
-Does this skip cpu_relax() on polled reads when no other task needs
-rescheduling?
-
-dw_spi_g2_reg_op() calls dw_spi_g2_xfer_fifo() with tx_len =3D=3D 0, so
-tx_sent =3D=3D tx_len is always true and the else branch never runs.  When
-cond_resched() returns without rescheduling, the loop tight-spins on
-readl(DW_SPI_G2_SR) and ktime_get() without a CPU pause hint, which can
-saturate the MMIO bus or starve SMT siblings at low SPI clock rates.
-Calling cpu_relax() unconditionally after cond_resched() avoids this.
-
-[ ... ]
-
-> +static void dw_spi_g2_irq_finalize(struct dw_spi_g2 *dws, int status)
-> +{
-> +	struct spi_controller *ctlr =3D dws->ctlr;
-> +
-> +	dws->irq_xfer =3D false;
-> +	dw_spi_g2_mask_intr(dws, DW_SPI_G2_IMR_XFER_ERR);
-> +	dw_spi_g2_transfer_end(dws);
-> +
-> +	if (status && ctlr->cur_msg)
-> +		ctlr->cur_msg->status =3D status;
-> +
-> +	spi_finalize_current_transfer(ctlr);
-> +}
-
-[Severity: Medium]
-Can dw_spi_g2_irq_finalize() disable SSI before DW_SPI_G2_SR_BUSY clears?
-
-dw_spi_g2_irq_handle() calls dw_spi_g2_irq_finalize() as soon as the final
-byte is popped from DR0, which immediately clears SSIENR, SER, and
-DEDICATED_CS_EN via dw_spi_g2_transfer_end().  In CPHA=3D0 modes (SPI Mode 0
-and 2), the last bit is sampled on the leading edge of the final SCLK cycle
-half a clock period before the trailing edge and CS hold time finish, so
-disabling SSIENR right away at slower clock rates can truncate the last
-clock pulse or corrupt the frame.  Notice that dw_spi_g2_xfer_fifo() waits
-for SR_TFE and !SR_BUSY before ending the transfer, and the Gen1 driver's
-dw_spi_transfer_handler() does not disable SSIENR in the ISR.
-
-[ ... ]
-
-> +static int dw_spi_g2_adjust_mem_op_size(struct spi_mem *mem,
-> +					struct spi_mem_op *op)
-> +{
-> +	struct dw_spi_g2 *dws =3D spi_controller_get_devdata(mem->spi->controll=
-er);
-> +	u32 limit =3D DW_G2_MAX_CHUNK;
-> +
-> +	/*
-> +	 * Standard-SPI ops are sent by reg_op() as one TR/TO FIFO stream:
-> +	 * cmd + addr + dummy + data must fit the FIFO in a single fill.
-> +	 */
-> +	if (dw_spi_g2_op_is_std_spi(op)) {
-> +		u32 hdr =3D op->cmd.nbytes + op->addr.nbytes + op->dummy.nbytes;
-> +		u32 fifo =3D min_t(u32, dws->fifo_len, DW_SPI_G2_REG_OP_BUF_SIZE);
-> +
-> +		if (hdr >=3D fifo)
-> +			return -EINVAL;
-> +		limit =3D fifo - hdr;
-> +	}
-> +
-> +	if (op->data.nbytes)
-> +		op->data.nbytes =3D min_t(u32, op->data.nbytes, limit);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should dw_spi_g2_adjust_mem_op_size() skip the FIFO clamp for GPIO-CS
-devices?
-
-spi_mem_exec_op() bypasses exec_op() when spi_get_csgpiod(mem->spi, 0) is
-set and falls back to spi_sync() -> dw_spi_g2_transfer_one(), which handles
-arbitrary lengths, yet spi_mem_adjust_op_size() still invokes
-adjust_op_size() unconditionally.  Clamping standard-SPI ops to a single
-FIFO fill splits 256-byte SPI-NOR page programs into two separate program
-cycles on cs-gpios flash devices, roughly halving write throughput.
-
-[ ... ]
-
-> +static int dw_spi_g2_prepare_message(struct spi_controller *ctlr,
-> +				     struct spi_message *msg)
-> +{
-> +	struct spi_transfer *xfer;
-> +
-> +	if (spi_get_csgpiod(msg->spi, 0))
-> +		return 0;
-
-[Severity: High]
-As reported by Mark Brown on v3 [1], does returning early here leave
-CPOL/CPHA unconfigured when GPIO CS is asserted, and disable SSI between
-transfers in a message?
-
-spi_transfer_one_message() asserts GPIO CS via spi_set_cs() after
-prepare_message() and before transfer_one().  Because dw_spi_g2_setup()
-never writes CTRLR0 and dw_spi_g2_transfer_one() only programs SCPOL/SCPHA
-and enables DEDICATED_CS_EN and SSIENR after CS is already active, SCLK can
-idle at the wrong polarity on CPOL=3D1 devices (SPI Mode 2/3) and inject a
-spurious leading clock edge.  In addition, dw_spi_g2_irq_finalize() calls
-dw_spi_g2_transfer_end() at the end of every transfer, disabling SSIENR and
-DEDICATED_CS_EN mid-message while GPIO CS remains asserted.
-
-See commit 0877b0b54a4c ("spi: dw: configure CPOL/CPHA for each message
-before sending") in spi-dw-core.c for how the Gen1 driver configures CTRLR0
-and enables the controller in prepare_message() for GPIO-CS devices.
-
-[1] https://lore.kernel.org/r/179685694166.65207.8072430929333538927.b4-rev=
-iew@b4
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218071053.1274=
-77-1-prakriti@synopsys.com?part=3D2
