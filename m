@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578292;
-	b=dRl23970TkpJc3oYJYsJ3wI8nZXrEIZLwTzd3lhprE10p48U0M2ecgIax9mg6G/4m7uz
-	 HMOK4r/m5Ypt70kiVfqKJVx4is5eQoV0+BupWvwSRytXqIU4Wgw8DL/lSaoCHTkGgZeL3
-	 2mQaEMsdTUyGuoxQ9NonmR+1pEl4m06cfJ7Lf8WKv2Azkcpd2akMo2LRc5BQyRIvW5W/q
-	 2BfyHqbFmwNVUQg1g/S5RbGRyN+pDOZbiWM200C7QNM9dJAauNzJV8DryDqSVFjI8d9Bo
-	 Q1+QoIxMsDQDg7ZF0eYxixtjUaFJGzgI3MB2H6+2GSf75mR+G3TsioVG3+rEJyrBjvg==
+	t=1797578294;
+	b=nUskh8RjF1iqQdZMPgizO4UL+iwKq3ztgMvydvebibv1kpVXhceRMGPIjdVECOGFkJq5
+	 /ldEeVU6CIG9Os47N+AxRK3nkCYtu2mTzkxBA9CNO/gjqWmHRb7G+oe21M0x1IoCjoB7M
+	 bFsrN6W5fiP57I0qcAPe1JUhHEVUKdVxvZlooa/gYQMNLBO17DT3oMvDCBbTl8oo/9C8r
+	 AWqrXywxgjD1N89WLiD+gjWruklu1LlONErFWyu0DHDTwyT+cv9OSObLGdUMmJ7SeTaGN
+	 vwJge7ymIOcHiSXvAxv4eUzD2nDFm29mtv5c8iRF6dDm5o4LSYCa507nSJGPCoT8DQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-	b=K85VT95bi9M1sPxq6W5TVA8BaNcSk3PbljviTbfRpQxpZ/rvhDla1a8RnrYxpXHS3BJ5
-	 9mOaGG4cHi+uZ93K/cKidHGAnQXBRUiSco9KhZ4PIX7QJG1x5+NgO2YnTK/lfTzhZFHpK
-	 51PMSPgtcIcnNJ+6UfdYrSbaai95AyyYE3l/FANAw03xDQMvE7lTUubpLtOovNqqdEP9N
-	 ObEcBX80CXjHSI5QQYbZjnt1/bdfFcdmkGGBB6ZDFOKtEsGZMrjKf8SzlkJXPtCgA++BJ
-	 upXZtGQ3MZT2oCMr4VYQks3/kC7M84YwQN1ualrT8MnXH8mALrUf5yR8riYq1PmGv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578294;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
+	b=1E+JnwmZVqC7zJ2v7+MfyD9yZTNSOuR2ZhblxQJ8Fvd3PDYRdmh4DmepOH97QcRjuaO6
+	 nGHRFih134ITJ4/WeEpVAwLQnH2BkgBVPA2QeNmekeOmjeY/x/503jYP7JoF61Dyl88Ca
+	 jFDmKAB0PijDDG4X6J8eB9QbHD4Ma8vD31Ce3h9NMU7449d2fbJtqUw5/QZw0e9M7VNZb
+	 V7uoWSMmzjGysjWYZMPlwKhvMxhD0g2p0rgkVCho98M7xpr1PTfStgHmZ+nJZ5EywK68j
+	 rF1emSSxKFuq9QUdInGAOLZkshFXzlrP3HSSn6BycR6ZeFtdzc1CpiRcZlbSokl5aPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pVpn+zxk;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B339E606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B339E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3A6606A32E;
+	Fri, 18 Dec 2026 07:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pVpn+zxk
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so15973725e9.1
-        for <devicetree@vger.kernel.org>; Thu, 17 Dec 2026 23:18:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797578290; x=1798183090; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-        b=pVpn+zxkfpM2Xtc1y4DHdXZ1S/vr32Yik553AubcQc9HGWDQ8y4HS934WrazewrJ+e
-         Brw1QDXkeapQfCoPOlNvIrYeRWcuPgiUIIfW92QPiaQBP2dhrUnHbuwxGJ9NV90Vjd8j
-         4AtLyWTQSTXYAKJoqqJQTZTm2Wga2GOmI08n/XmQURtYXJRpARrf5HiP7m6nJ3A7g9fH
-         JC1yxhB835geyR777LL32mj4HMwxWpLyVnHU9xS25oRiMRQAo2SgySUIQn+qrNjlcFLw
-         8kK+fc2YH2sdtgsw7MjBMCXZuYXnvuRlmRsplpHLX4shVtzdTu1/L03UkWhsOIE7gadL
-         TCOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578290; x=1798183090;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ykbfpjaQUT7Unnc0RrJ3dBKgJQbBpfd/FxzHWZS7/Y=;
-        b=u3OwCNrrd6azH5XXGpNxGZbj4b4T+0RKdgVKu1IYYNTcKYiyywdWw9oTZX4Tv9Gjt/
-         Gmm/tCcTZNzF8/jp1Mt3T91YvUz4jFSXoI7vT7ZLR1qbdGrIDe4GUnSpM0sG7vMorSuy
-         DaMYCvbWIq9Sojj8aJuSOM5K2Cl7CieT6VVCfOYfrjHOdWm+97MLbCyqcTFSpJvC1qa4
-         CFJhv1G6qwXEXCl6Q4Q9os7UEscGqChXcULtknHEQkd4oAJKKTSU16DjuJ+1KMRvD1mV
-         DE0C56zdvJf9uKzwsFrQnEOOd3VH23pPvymCiqVV70DeLU0cQxfotW/I69CmajXrP6Gm
-         /gwA==
-X-Forwarded-Encrypted: i=1; AL+hErG0hGTVdvxjjg/phhhGr8N5v1wl1MRouwVM8ZSnmHEhLKyRF5DQcEOKgQCS22xbzvSYhoWC2vnC2LX2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFd1XYqCG/p0PlWsgzYJgvtA6Ot6sfBtcQtBcIh7EVXxYNwBKZv
-	TbQBSsc06MACSq2rAELm6Ze2Z72hbQmHv1R3ZGLxRcw39TRDoTkP8y924PtPCxqXX/Q=
-X-Gm-Gg: AZFdTZdwP0hjbQ1LNlv6cwK9HiUMKcVLU+Oj5tlWgkGL25Cx2g/t7gvbhrDHW4C1oJr
-	3B9KmU/tegb3o6UUbSrJcpHtgOM29vBLQwtHujosQChrjDmTShd1VeeO5TuQkNUQLf3xp56MNfV
-	n1hqcCSRcKT0cWhj43dpLcJXoy4Xi43JdjHdpzHXF3MXQoT5fHE6MANUSeCqLkyaevbKVPyJpga
-	kYzEqN3Oq6q2I9kRXSXXCQ2eKq98/+10wVTkKScmDqLM2aEGO6LnaTNofHooFSIkrzQTn1T4jTz
-	+yFCEqnE51lzfKWo80iZW8iZ42DIp4XEhXV+52uRJLgF5SrqUUfQw0717xO1krqzVCfxU2tCF8z
-	fW626guEuLDf2Y01h2cLQYx3c5tzlXY0fxfEIqVrCxYm8V7F8JGO6cajihYAtKeV6Pf62W0VZsT
-	Wqa08GqVDL/I+bM+FiHKGzFkuyJHCcSGWogsSwKvI05jb+D0q9CXrOid13ElsdXkQCOoKwDj3/X
-	7ohAnUFqzJ3YvCgcjJfC2ZMzUSydEHvAWNeH5ynATu0WXb2WRMNvsake+zhCll/OU/vm3aBZkA1
-	B3H8wa1gUNhBaZB3Z7cxoWOD1gd3oDxF9e7KFL5fo9hh7YqgHKZhNNVZE+bGnzpAkm009WIeewI
-	b
-X-Received: by 2002:a05:600d:1c:b0:4bd:7f34:689d with SMTP id 5b1f17b1804b1-4bd9e0c085cmr58858425e9.25.1797578290109;
-        Thu, 17 Dec 2026 23:18:10 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm16518380f8f.42.2026.12.17.23.18.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:18:09 -0800 (PST)
-Message-ID: <658e25bfa6561bf7c7eac1dcf87faed14da9784b.camel@linaro.org>
-Subject: Re: [PATCH 07/11] iio: adc: add Samsung S2MPG10/S2MPG11 power meter
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>, David
- Lechner <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?=
- <nuno.sa@analog.com>, Andy Shevchenko	 <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Peter Griffin	 <peter.griffin@linaro.org>, Tudor
- Ambarus <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Vincent
- Guittot <vincent.guittot@linaro.org>
-Date: Fri, 18 Dec 2026 07:18:50 +0000
-In-Reply-To: <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-References: <20261215-s2mpg1x-odpm-v1-0-4e28d6b77caf@linaro.org>
-	 <20261215-s2mpg1x-odpm-v1-7-4e28d6b77caf@linaro.org>
-	 <ayHQrCAtM1DkzFXJ@ashevche-desk.local>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HhH1g2dR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94631F000DA;
+	Fri, 18 Dec 2026 07:18:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797578294;
+	bh=+fwroxw6gtqQ4RZ1jlwXkkg9jrOSYD4GnyFFLCQB0jU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HhH1g2dRpcJdvcCQE+3I16KgzySYSC/RJzG2akWvMxPFUSsvWFVcV0eFeYno2OtUO
+	 TNmaFhwquYrd9p7omzW0p2tKFs2Zctf2VqV0vlbtI77b3a47u2nQ1slHvFsw3YvAcL
+	 ts3YuoetiNqlV7r+haeTFn0hLepfZOvm7zq/fSfDGnEfcSHbKIRVrEhIQyrGTX0eSI
+	 yQ8q5WrOtvjQ4MAlWzNjAfi9P42o/sNv00VnV+RYk4OoQh6cS4VR7UnkKi4frgterx
+	 6ZV85rpEIC0M9exOPM5nfDMY3DHfgrfVD/mTDbqtk2EzcO6yKRhcWQJhdNWyeWXQTx
+	 wVta9pgAn+qpQ==
+Date: Fri, 18 Dec 2026 08:18:11 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, letux-kernel@openphoenux.org, 
+	Paul Boddie <paul@boddie.org.uk>
+Subject: Re: [PATCH v2 1/4] dt-bindings: clock: Add X1600 CGU support
+Message-ID: <20261218-bald-antelope-of-conversion-eb9a8b@quoll>
+References: <cover.1796976210.git.hns@goldelico.com>
+ <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -112,31 +60,108 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1b42257e96beae7582996bfd2f379bcdcccbc6e1.1796976210.git.hns@goldelico.com>
 
-Hi Andy,
+On Fri, Dec 11, 2026 at 09:03:27AM +0100, H. Nikolaus Schaller wrote:
+>  .../bindings/clock/ingenic,cgu.yaml           | 52 +++++++++++---
+>  include/dt-bindings/clock/ingenic,x1600-cgu.h | 71 +++++++++++++++++++
+>  2 files changed, 115 insertions(+), 8 deletions(-)
+>  create mode 100644 include/dt-bindings/clock/ingenic,x1600-cgu.h
+> 
+> diff --git a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> index 509df06b9c9d8..4babab0d06321 100644
+> --- a/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> +++ b/Documentation/devicetree/bindings/clock/ingenic,cgu.yaml
+> @@ -28,10 +28,49 @@ select:
+>            - ingenic,jz4770-cgu
+>            - ingenic,jz4780-cgu
+>            - ingenic,x1000-cgu
+> +          - ingenic,x1600-cgu
+>            - ingenic,x1830-cgu
+>    required:
+>      - compatible
+>  
+> +allOf:
 
-On Wed, 2026-12-16 at 01:43 +0200, Andy Shevchenko wrote:
-> Nice, but please, split this most likely AI generated code to a few phase=
-s.
-> Start with bare minimum to support one type of the device (I see there ar=
-e at
-> least two supported) and add feature-by-feature in a form of a patch seri=
-es.
->=20
-> 1700 lines is hard to review from scratch.
->=20
-> Also make a commit message readable, and not a Dostoevsky novel.
+allOf goes to the end, before additionalProps.
 
-I thought it'd be nice to have all the info. Anyway, I think the new versio=
-n
-is easier to digest.
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: ingenic,x1600-cgu
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: External oscillator clock
+> +            - description: 32 kHz RTC clock
+> +            - description: 12 MHz USB PHY reference clock
+> +        clock-names:
+> +          items:
+> +            - const: ext
+> +            - const: rtc
+> +            - const: clk12m
 
-> While deleting the code for this email to be shorter I briefly looked at =
-it and
-> it is not so bad, but due to length it's hard to review.
+"phyref" for example. The frequency does not matter, it's the input
+name.
 
-Thank you for having had a brief look nevertheless. Version 2 is adding
-this driver more incrementally.
 
-Cheers,
-Andre'
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              enum:
+> +                - ingenic,x1600-cgu
+> +    then:
+> +      properties:
+> +        clocks:
+> +          items:
+> +            - description: External oscillator clock
+> +            - description: Internal 32 kHz RTC clock
+> +        clock-names:
+> +          items:
+> +            - const: ext
+> +            - enum:
+> +                - rtc
+> +                - osc32k
+> +
+>  properties:
+>    $nodename:
+>      pattern: "^clock-controller@[0-9a-f]+$"
+> @@ -58,6 +97,7 @@ properties:
+>            - ingenic,jz4770-cgu
+>            - ingenic,jz4780-cgu
+>            - ingenic,x1000-cgu
+> +          - ingenic,x1600-cgu
+>            - ingenic,x1830-cgu
+>        - const: simple-mfd
+>      minItems: 1
+> @@ -66,16 +106,12 @@ properties:
+>      maxItems: 1
+>  
+>    clocks:
+> -    items:
+> -      - description: External oscillator clock
+> -      - description: Internal 32 kHz RTC clock
+> +    minItems: 1
+> +    maxItems: 5
+
+I don't get why 5. Your devices have either 2 or 3.
+
+>  
+>    clock-names:
+> -    items:
+> -      - const: ext
+> -      - enum:
+> -          - rtc
+> -          - osc32k # Different name, same clock
+> +    minItems: 1
+> +    maxItems: 5
+
+Best regards,
+Krzysztof
+
