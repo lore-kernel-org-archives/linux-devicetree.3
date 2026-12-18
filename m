@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624310;
-	b=syVq37HaH0ou158q0xU33nLjbvf+nQuT/wARnvtuSQKNHt1DQ4RlAPpmE3M+bRCUmyzI
-	 O1PmYFS8CU67dDTvKJn/Ynau3BdWxNdIagGftqaf6Xm58SS14mqzdBbsoh0lvMffoDBUJ
-	 sWW7RkIPaB5AuFI3ZFmT5ev9cOVxFx3E9+uOXVuRv42avjmjJWg/Rj+3WXq6hCGru63At
-	 RrpSRGtKG/eDMTFgygTBvchwpMeGjblTE2NdHY9gxgaMaJl+O0Dnz0FrfoCRXlpqsZj8G
-	 hPvCEtU+VakkYAswmUNUxhVL8pUyKm0+cChB3iDwNcXmFxL1XSXGckIjh9wvE21rXvA==
+	t=1797624369;
+	b=ZD4NmWjKU1/ErJpupY9an+AHSMxN4vgltKEr5Hts5dVZHJYGRZXayVEMbCWLioHjbPyp
+	 k62GJgMpcU7d4lbNNZPuHxWgDmI828xrYvrThdP95NFIkkd7y8huJcul6jcZ2WZvTQLcq
+	 MS42A055PMaYIbdQP8Zyp5q+oKHU6z2cVZe/CdiS6T7KQ8dbtlZ4w6JSL3Ou0qLKLfR7l
+	 sJHhuNSoj62Z2QNXqLSa1kJGUi9J8FUfdbLnYAgs7lMFWn0ugRp8vGoaNd/gGyE/5u0du
+	 xhv1Dwsv6uq0BAI+ut6W+oaZkNatwHNVRfaN3+BqcMQBXMhi9WH7z/sGJCqzPzZNC4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-	b=KfiTptZS/J5MPYgKdZ5lwpm4NGDq/TTmympSxmbg6I0fSCQVA9bPcNRDWVtrsSPzMyvK
-	 Kwb2E8r2kQ8asgA4b+YA5g902qTUs6bfxThsW5sGPixUI5TuhuZ64OkKPhKjuwAdg1x5X
-	 IJKY7RfOM0YKEhih3ybHuNcYzvzKPqA7pGvcwr1n4TXqRsFOTpjf0Bre9HKfpNSOdvIrk
-	 7+XJkDB+wCtfg35iL4EHRl7vTDjWF865RMd7pRL2Zdji3wJ+gxE1atxiXQjDqkEa9GYQi
-	 zNUx8jVp+KFp0eZpQBpABJtV1fkc7IJMaO0F6I1EvmZQhBu9Dn6uuE5aPRMgku4IbRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624369;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=35OES4n17Q0Y/hSxGdXDk7hwmBbH9wCKJrhlAxp60vI=;
+	b=ISLmP3WiF/GKWaLAYJBCtdBoRImRJiQ23l0kLgJRRrDzsx5JBcdaZD8zpT5qxqs0FiRl
+	 BBx0Atipfgy31+y+gGKqQ2N9a39lO3zlgZrq6GysE6CGWMBejKP6pOCVSSwGiG5rabRb4
+	 OuZ2jRkjYRQAO8h5BQeVnP+3GSpAxVg7ncfUBx8ovytgPM4uoDXNZJi83otV/AI7UQ0Gs
+	 6aeJYlwkscUhjeeA0C5XGQPbGrB99hrc8y0iIpUOzB3VGv5MPh8X4UILhuMzWay7U963Y
+	 Y7fv7VlumdYIdJXl6oXSxp+4oBQvePVcX5fsZPxpIZMvVyzcx9Qsgm/vfoJshrRiKfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY8pfaiJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19522606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 20:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19522606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54054606A32D;
+	Fri, 18 Dec 2026 20:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Lu0FlxId
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso6785e9.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 12:05:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797624307; x=1798229107; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=Lu0FlxIdn2WYOSAe3lxghsDScRYpI0IX9UqadcfcC5aQd03DvI4Pup8wrUuPERJ3q1
-         AVaQi7IrIZV/+ZnsjssPD41Giwyi3ulqcZTU2aiCxOARmMd6u67mMeqNgZENsSF9Gdla
-         9sOK3ALBS9+4xhwxYWO9U1TN/P7eCzirIZ/pg2eFY2/HaL6XmwTp/K6KdQ4JwWc2jHHV
-         o0yLoqfvGWfJHVoMnVqxsRsVQjJq4WKOxd8yRug9YNvzuqu6ODpV+0vbEJRjseQtQ4s3
-         N1JwGuDwKaEEWofcMlidhaBmVpEHXWEAE1V7xTerIzm3JeFZK2jXVFEbiZNlboIH6LBs
-         /pWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624307; x=1798229107;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zUSJArQF8ZvzvHOZ3mLuaTx4SH8oM+SpkrjENstcgag=;
-        b=RXTEI7wgq2J6MDiF2o+YaUt6i0JfVbVYxD36Fu5PqyDQAXpQBNP4eYZiSrboOb/Fwz
-         VP8WXvRB0JZOaJKg+45jGytk9bMm7gzdcRb//u7ETdDaXiRSjkjb1muFgSIWXBJhXwCo
-         xrO8J9N4Pnxllqvnly8AntI2rqYVEEQjoQGnQq9PZUYDKEskHRyQ6RHcQPxZ+NV4ouRb
-         xiePugkJxiWFE9KBMWZ89GtlGhrIm8fTCWx+XXp+BAo/u00CWMSMHM4Y3ioQxc814l1I
-         YExgspXAngaddWgahuzWpBjY1cuGz9VHePlrCjNWotX0TLdNxHu/n7uTM9LQnE+cbfPF
-         pS6Q==
-X-Forwarded-Encrypted: i=1; AL+hErGZlRalDFDIb6cCKjzWnVag3PL75ieCiBK4xgANRPAd9OgWQIv+Emr+dN2jbFQ0I2vVRGyPLahrzK3Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg17CLzTA6GP5PhD0IPo2jqF8Qsk6Qtq6BqTGe9RtxBehpsgil
-	GPXIoQ1sh3GTG+ff8e3q7Nx2+dT1lUtRQM7YYbI75XPVipcDh364v7PmIXK8CJE1Ng==
-X-Gm-Gg: AZFdTZcrKfs0Hv1hH7kX5/u9KWgj0rdv6H+aE0u+xL2nnc3tYlPBmB9eWROYmaoHOS+
-	RByiOcVbJc6ucSDojaG3yBRIz1LDDSDt3ok7LuwP/X78YdwewXyojMQtsOhpaHXmQ8mFKt+Jk30
-	HuZvK/E5xTXzvLoQwNQRYkUX1GtGvTatAXjT8a/U7E0m2oNYWTk8HGBjgBEilt9rVIajQrdQpH1
-	382ahv/w7k6U8KH4wJMiRFjr5DcVdxVl9+SGztvl2fmG8SjJARkkaqy81zsh2kWnnydMcy01Ecq
-	KAMMDztrSjy11DmFRT7ph+8N8HfsSmSz2tDg9keKeivPUrHGciUiJIZ82WnhspzTNksDqYaim5S
-	ieQCkq7FXU8jHfZCd356vUMeTTFXyoTo3S59GnTEm50D1phZIw02g4/eGoV07LeeP4iE0hPi0zM
-	1XIaABldf0bGTrBLxlwfPd7p6JrOq1oTx5gWabW3K/m+31IxZyvpIImX2qn9CompCQlzXOd9b13
-	yBXgjqikSPQ4zA56gUqR+eXlNaH+VQCN3UTPihM/0/mPkoIonWAruX6rxt8EfOdnMuO0nS3QJhe
-	0/fz52DuUal8OFBhZl3rFjurS1GBkznof+vmZUivCuqGINJjHtEXBkaTAMqMbUpnSEgYTpXR3Og
-	UDIpNUmUqOPj/I2c2
-X-Received: by 2002:a05:600c:2e4c:b0:4bd:9327:b06b with SMTP id 5b1f17b1804b1-4bdb01b2f0bmr27095e9.31.1797624306978;
-        Fri, 18 Dec 2026 12:05:06 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e7695sm23127891f8f.51.2026.12.18.12.05.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:05:03 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:04:59 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: jens.glathe@oldschoolsolutions.biz
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/7] arm64: dts: qcom: IdeaCentre Mini 01Q8X10 Hamoa +
- Purwa
-Message-ID: <ayWR681o4p5pCQz3@google.com>
-References: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY8pfaiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56C41F000D9;
+	Fri, 18 Dec 2026 20:06:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797624369;
+	bh=35OES4n17Q0Y/hSxGdXDk7hwmBbH9wCKJrhlAxp60vI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OY8pfaiJXrpH7suBkVg/5H3v60Tz8lcPS3I0GKgeOdyXqzjFO2Bs4NjoImA9v5wZe
+	 GkOx1bRMv8FIDNE6Xp2VGdRm8tbSAc4ictPzjvsj+zb8k/KYt0RtLYcCDQICJve9Pj
+	 +XlDcIVotrRwScyUpNn7GyxCAi41r/Tr3U62HsLJyn3ehl9nW2obK9wSrOYT96a2OJ
+	 wyI3wASyn0KMQ3lVrg+5LnBnDLP9CyngEWv9ayN48RpyW4rNK4acQHWtnzGW2Kraxq
+	 HQGSugW6h98BbAzpi+wEiQAVyUZLZj7/3m6pIRrvk2nO2VvxDJbs09AtyDuSbCxKoR
+	 OHm4DCKE55kXg==
+Message-ID: <sashiko-outbox-278613@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dario Binacchi" <dario.binacchi@amarulasolutions.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com>
+References: <20261218195611.3026387-1-dario.binacchi@amarulasolutions.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,130 +60,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-x1-ideacentre-mini-prettify-v2-0-83980f537640@oldschoolsolutions.biz>
+Date: Fri, 18 Dec 2026 20:06:08 +0000
 
-Hi Jens,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: imx8mp: etm4_probe() can still stall on etm1-etm3
+  with CPU0 idle
+- [Low] arm64: dts: imx8mp: missing Fixes trailer for commit
+  ba345b77fae7
+--
 
-On Wed, Dec 16, 2026 at 12:23:45PM +0100, Jens Glathe via B4 Relay wrote:
-> The IdeaCentre Mini 01Q8X10 (board 91B6) comes with Hamoa (X1E80100) or
-> Purwa (X1P42100 / X1-26-100). Same chassis, different silicon, so Stubble
-> and the DTB loader need distinct compatibles. Split the board into
-> x1-lenovo-ideacentre-mini-01q8x10.dtsi plus thin leaves; both keep
-> lenovo,ideacentre-mini-01q8x10 as fallback (already on the qcom_scm
-> allowlist, no change there):
-> 
->   lenovo,hamoa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1e80100
-> 
->   lenovo,purwa-ideacentre-mini-01q8x10, lenovo,ideacentre-mini-01q8x10,
->   qcom,x1p42100
-> 
-> The rest fixes the common DTSI for both boxes:
-> - Hamoa EL2 DTB, like the other Hamoa boards.
-> - One 3.3 V rail (TLMM 18) powers both M.2 slots, so one regulator
->   for pcie6a and pcie3.
-> - DMIC sample rate on lpass_vamacro (no mics, but it provides fsgen).
-> - Drop the unpopulated PTN3222 repeater for usb_mp port 1.
-> 
-> UCM [1] and AudioReach topology [2] are online, too.
-> 
-> Tested on:
-> - IdeaCentre Mini 01Q8X10, Purwa (X1-26-100), 91B6
-> - Hamoa: compile-tested only
-> 
-> [1]: https://github.com/alsa-project/alsa-ucm-conf/pull/843
-> [2]: https://github.com/linux-msm/audioreach-topology/pull/74
-> 
-> Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+commit d23336c52b83ccf80b46f1f0aede67f5a41812fd
+Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-I booted with EL1 and EL2 dtbs on IdeaCentre Mini 01Q8X10 (Purwa).
-USB, NVME and Ethernet works.
+> arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
+>
+> With CPU0 powered down, a read of the peripheral ID registers of the
+> ETMs blocks until CPU0 is powered up again.
+>
+> Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
+> earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
+> the AMBA bus reads them. The boot then stalls or hangs until the
+> watchdog resets the board.
+>
+> Provide the peripheral ID in the device tree, as it was before commit
+> ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
+> nodes"), so that the registers are no longer read at boot.
+>
+> With this change the ETM driver, when enabled, still binds to the
+> nodes and its probe does not stall.
+>
+> Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.binacc=
+hi@amarulasolutions.com/
+> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-Tested-by: Mostafa Saleh <smostafa@google.com>
+[Severity: Low]
+This fixes a boot-stall regression introduced when arm,primecell-periphid
+was removed from the ETM nodes.  Should this include:
 
-There is one caveat, I had to add the serial console as I am not using
-a display, just curious how do you connect to uart14, it seems to be
-wired to a bluetooth chip but why is it aliased to serial0?
+  Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid a=
+t etm nodes")
 
-diff --git a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-index fd21fe72f8dd..17ee74ab71b4 100644
---- a/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi
-@@ -12,7 +12,7 @@ / {
-        chassis-type = "desktop";
- 
-        aliases {
--               serial0 = &uart14;
-+               serial0 = &uart21;
-        };
- 
-        wcd938x: audio-codec {
-@@ -1061,6 +1061,11 @@ bluetooth {
-        };
- };
- 
-+&uart21 {
-+       compatible = "qcom,geni-debug-uart";
-+       status = "okay";
-+};
-+
- &usb_1_ss0 {
-        dr_mode = "host";
- 
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/=
+dts/freescale/imx8mp.dtsi
+> index bec64cbb36347..96d49defdd9b4 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
 
-Thanks,
-Mostafa
+[ ... ]
 
-> ---
-> Changes in v2:
-> - Rebased onto next-20261211
-> - 3: Makefile fix, v1 clobbered the purwa-iot-evk-el2 rule. Delete
->   pmc8380_6_die_temp too. Konrad's R-b dropped (patch changed).
->   Reported by Sashiko [3] and Mostafa [4].
-> - 4: Makefile layout adapted, R-b kept.
-> - 5: rewritten. v1's PMC8380_3 GPIO5 + 2 s delay + always-on was wrong.
->   TLMM 18 gates both slots, same as on the IdeaPad Slim 3 15Q8X10 [5].
->   One regulator, no delay or always-on needed (Konrad [6], Sashiko [7]).
-> - 6: sound-name-prefix hunks dropped, hamoa.dtsi has them now (Konrad
->   [8]). Retitled. Tested-on tag is plain text now (Konrad [6]).
-> - 7: rewritten. The port 1 repeater is not missing, it sits at 0x4b,
->   not 0x4f (Konrad [9], Sashiko [10]).
-> - Acked-by Krzysztof (1), Reviewed-by Konrad (2, 4).
-> - Link to v1: https://lore.kernel.org/r/20260905-x1-ideacentre-mini-prettify-v1-0-9a87882973bb@oldschoolsolutions.biz
-> 
-> [3]: https://patch.msgid.link/20260905094245.0320B1F00A3D@smtp.kernel.org
-> [4]: https://patch.msgid.link/ap_qwdz-3WibXRjq@google.com
-> [5]: https://github.com/jglathe/linux_ms_dev_kit/issues/112
-> [6]: https://patch.msgid.link/6f14d260-b8c2-438f-957c-8a169e19bce7@oss.qualcomm.com
-> [7]: https://patch.msgid.link/20260905093608.2DBF51F00A3D@smtp.kernel.org
-> [8]: https://patch.msgid.link/1db9a798-4935-4fe7-a2a7-a66791e75a6a@oss.qualcomm.com
-> [9]: https://patch.msgid.link/60638819-77e0-4d7e-84d0-00afa430b398@oss.qualcomm.com
-> [10]: https://patch.msgid.link/20260905093945.555901F00A3D@smtp.kernel.org
-> 
-> ---
-> Jens Glathe (7):
->       dt-bindings: arm: qcom: Distinguish IdeaCentre Mini 01Q8X10 SKUs
->       arm64: dts: qcom: Split IdeaCentre Mini into a common DTSI
->       arm64: dts: qcom: Add Purwa IdeaCentre Mini 01Q8X10
->       arm64: dts: qcom: ideacentre-mini: Build the Hamoa EL2 DTB
->       arm64: dts: qcom: ideacentre-mini: Use one 3V3 rail for both M.2 slots
->       arm64: dts: qcom: ideacentre-mini: Set the VA macro DMIC sample rate
->       arm64: dts: qcom: ideacentre-mini: Fix the usb_mp port 1 repeater address
-> 
->  Documentation/devicetree/bindings/arm/qcom.yaml    |   11 +-
->  arch/arm64/boot/dts/qcom/Makefile                  |   10 +
->  .../qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts  | 1190 +-------------------
->  .../qcom/purwa-lenovo-ideacentre-mini-01q8x10.dts  |   45 +
->  .../qcom/x1-lenovo-ideacentre-mini-01q8x10.dtsi    | 1180 +++++++++++++++++++
->  5 files changed, 1250 insertions(+), 1186 deletions(-)
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20260905-x1-ideacentre-mini-prettify-a5d349d8954f
-> 
-> Best regards,
-> -- 
-> Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> 
-> 
+> @@ -431,6 +432,7 @@ etm0_out_port: endpoint {
+>  		etm1: etm@28540000 {
+>  			compatible =3D "arm,coresight-etm4x", "arm,primecell";
+>  			reg =3D <0x28540000 0x1000>;
+> +			arm,primecell-periphid =3D <0xbb95d>;
+>  			cpu =3D <&A53_1>;
+>  			clocks =3D <&clk IMX8MP_CLK_MAIN_AXI>;
+>  			clock-names =3D "apb_pclk";
+
+[Severity: Medium]
+Can etm4_probe() still stall on etm1 through etm3 when
+CONFIG_CORESIGHT_SOURCE_ETM4X is enabled?
+
+Setting arm,primecell-periphid skips amba_read_periphid() at AMBA bus
+registration, but the nodes keep their reg resources.  When
+coresight-etm4x binds, etm4_probe_amba() maps drvdata->base and
+etm4_probe() runs etm4_init_arch_data() on the target CPU.
+
+For etm1 through etm3, etm4_init_arch_data() runs on CPU1 through CPU3
+with local interrupts disabled and calls etm4_init_iomem_access(),
+which reads TRCDEVARCH, CORESIGHT_CIDRn(), and TRCDEVTYPE over MMIO
+without waking CPU0.
+
+If CPU0 is in cpu-pd-wait during probe (or during secondary CPU hotplug
+in etm4_probe_cpu()), those MMIO reads can still block until CPU0 wakes
+up or the watchdog resets the board, contrary to the commit message
+claim that ETM driver probe does not stall.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218195611.3026=
+387-1-dario.binacchi@amarulasolutions.com?part=3D1
