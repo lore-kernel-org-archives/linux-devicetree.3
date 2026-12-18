@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610126;
-	b=tYFSmCTav1p5nKHicj9BSTTaF15IahUi1PN98z6mq0aBYZsxLRJyzOjEXCd8if2mTPNQ
-	 q7zn1U0yARw+FXGpyG5qTRj4fxNn/egGbJQuG9uedmpD+6DhiWYlKcVkUiBAr7FfgtIy4
-	 bMm076AIkG5RkO88/rMm8V8KoAEpqk+zEmuEGpwL/6i/kGrWC32q4dJBSZMz+HEP70rE6
-	 vMuQ0aL79uxC/9ge3HaxH6nU8pxl+A9JYKPBxqZfUywGkCyY/Fl6840XNtXMW2D+YcLvV
-	 K2i0GqvIfb4WOmuH0+7rVBWxYSB6obqPwiIIDHL1IjIM5sl3AH3edRb4imGNT2vunUA==
+	t=1797610562;
+	b=oKIG2iQ6jbiAWfYXXFY9RCWuxXIVqfPgOlGjz/5TkFM2+8dxjQ+UVoW3PUlPK+KEZNHk
+	 Uqx4cPelMXG/bShWMYegGX5xqqg31Y0AzHIVdX/jh4mTYFaQ6sC69jcnZeTLdAKUYeSCC
+	 +VwS9Baig1EqKChlMo+khktVKpI2Bsd1bFH4dzzLTczYkLFbgww0azX+LopgsOcjdtSmo
+	 /LP0jAUCQ6RutjBl/ac9kigunlqXvMpqMZnVxbIkcGV8nu4lN3k+asxeLqd8W/2fxTNzu
+	 3iYBR33ltlFY2BB8+bhDR+ASz9HaYdAH0TVtpzvPdhJatyZ9iImXwFw4/sPClZcPq9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610126;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XMgpevZ73PEZDsWK7Upb0QTb3YkzZ32vAFifqln/U8I=;
-	b=RdMiY2BBT+o4In6ijWWG6+AmdDkVTaktkQhgTVxSn4Z2zHGMxBV+DkGl6TZA2Enr0XB5
-	 98lj5nOaCCOCxax23jXUgANWgPXf+4jrysLWRwWwzB8033ki0CDihQkFDzAorKvY80F3u
-	 U0X0Mvr4Yo7PMBcNweozyFqIAFOHHpFulNburYXI4vILVxC1MR9GHdDf2M8gaCT6vWxcm
-	 ji+Rb7UhsbYiXCjBt4cAaf/ZEaYn0bgjIu+XbPdUzd8WfYxlLEmlrZExUxNm/tXvAqKak
-	 IW/NbuS+HjHuv7C0jF9NXX0P33VV+WpO1QW6DnLAmOZB3jUNdVF/gSBf45uDQps8Unw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610562;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=;
+	b=HX02VHqAPqkg+WFtoxgYNn2pm5TGpt4qTQkbnYxZX72fe4wD+HGFQEPMZGKkdhs1EymV
+	 c5bkgfSrSYbKcwb5uyCRc/CpX5cRNf77KJn3JGx47b/k2AZyZV/wDOndLoKXWeeiwsi8R
+	 zdssw5Cra770wch26NCEXMW/8bNpKG3DFEaaUAd0/L0Ig/zy5g5mxyzdOeR0A9PjCX9rc
+	 VqItjxMr2pFtXWTHMYfRDrjW4xFwKYtDUH1+89jnFoDuCmdJ7X6tKc0Xvizm9xoMY08DY
+	 /8x52TwJXCBZ/Oz4jkFCevSfw3tFLQivJAyvYO4oCdTBkto/Ut2QJXkxXXcqHKZ8uQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OogyZSUR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=elP5F6w0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CGphCNYe;
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D81606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C29606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:16:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C29606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OogyZSUR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9672C1F000E4;
-	Fri, 18 Dec 2026 16:08:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797610125;
-	bh=XMgpevZ73PEZDsWK7Upb0QTb3YkzZ32vAFifqln/U8I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OogyZSURu5JKAH4ehz/vxQHJCQWt9KvziQgtS6q9Ze8E1lEhkmErpeMZ8DcwwC++J
-	 yz2C+n4FGWC0cm6xIVTs4cCGQxxnATsYEPhoOxy/mmTJJQh/7Qn2vsiPZDCpPjQciE
-	 TeA5PgLnzru9RTgNa5R/rhg+glJlR2DSR+T3gf0MFBG0Kv/+VXZknP7GGRowk8B6ia
-	 kOCrJx/tEL3qDD1KxqJCNzFRSmOCfG/XN+H7dd3tdjvlBStT/s4prdZNGcryUcefGn
-	 oBJlcTga6UuXSGI3vxWuv2NrHM2BZjpShv0VbKA62jRRPMVO20tjaM1Jacvd33RxEs
-	 jfwZVibWaD5tQ==
-Message-ID: <sashiko-outbox-278142@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 07/21] iio: adc: ad4170-4: Fix output data rate on
- AD4190-4 and AD4195-4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Janani Sunil" <janani.sunil@analog.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-ad419x-release-v3-7-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
- <20261218-ad419x-release-v3-7-8c0cc98464b5@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=elP5F6w0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CGphCNYe
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 1DA021380867
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:16:01 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:16:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797610554;
+	 x=1797614154; bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=; b=
+	elP5F6w0ktFF6zUNPSImPRZaqgK6STxDQPy/Rqd16iRk3ZiCh+v0TUyaJ72kqROy
+	JKBcbZCplY3ZaHPJdYUxzpzM5oWRoYN3fI/IGKm4OafKpu8HrqOVkGxSIaNOiVsj
+	hzj+YD01BDzV2q/S8dRxC9rkSUW8sb2QaLJu44B0jQNtO19r5NhMhy9BL5rgMr6r
+	xHOk3OVWb5V+d8dCdMgE4E8eY1+gRfTKGtuodzJiWdGXFwyIUy+fi9S2pv2mUijy
+	pNRwBT0JhXjVP8vKJ9Hy6H4Mp3oIdbF5G4omyKuXlFz/ug3MTA2aCNgY6alw1FVo
+	VFPCovxCJHrWW1KHDHtebw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797610554; x=
+	1797614154; bh=J2uCQyhsT37I1J1cWRx0gnfX3uNd0pJbdUqNEqsSIkY=; b=C
+	GphCNYeFaa53g5z8V78Cz8UW0tZAJMqq+fUXzHvWIOtgOWrX52MuCw/n0aJQlik0
+	EmKvbGSWTCfjguFx1mKx9124ng7qtQElEqU5gcJJF5r89RNeJJZnNExTav14EUvP
+	4JYduBlV2YqTC2xsmngFQHsNHWy4Bk88XLHb3VA8gZfj36uyzEnebkOxqD8g+Qbs
+	Y3N5S0ayh4kpBzuollrDW4w0sPoV6qef/tav0ePrVnTqZAJN+jNLnB66SP3urXvf
+	OqEt6taAluf/o7j9DRbXuftIxaAhysR81yBwjMUapiybpOCZ5/vZvrRTMwHMc8re
+	omH9f5amUNc4hrJT8NdfA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797610554; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:GUfYMqVgXwSJ3oNGIq7wowkwTsa3+Ux6oXHuzFONO3fATDO
+	vVE5gOp9j02jVV3j8Ox1sFqhU8eTS8aXY2JocCnIQSOp6TBiHV9ih/uJNgFoc/Ei
+	XY8pHHdqyHT67L+jEbsE0cfxf9eyr4D+W7sBbw3TfolIo0YpsboRK7/hkI5LWItG
+	u6MGBMCL3NM1lmtA/oZy1KKiDqmNr4tFUjPq0YFdL5u21vVXrY1IYH82NtTLGZLS
+	BlG/B9I4aChNrYzsLu8zvZJeBHLIS3N1XtiGGs5mlq8Qum0TD47hdat0bD49Q5x4
+	bRBGAOAgSrUWdWOloURQy7ZfB9wdAJ1l2yN5Rig==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:fY0gdlBeD5cvCNUweTJGfb/bCTorF3buYug0iGZL8ig=:dfLpC2anGQESf3ogWrcT2tx9Qlh9KQMPbJeecT+11CQ=;
+X-ME-Sender: <xms:Nlwla_euJ3csscGuhSprRleD1Y8MP6PzPyL5kDuRHpUTpqf-629q-w>
+    <xme:NlwlawA9WryawDNkNfRO97KSYTa2mbb4Qxhzt5f8qV5cmLnc7-_Ohfu8w_UKDRPKc
+    t6Ypxk5Q8h1Lm29EpGmS1DQp9s9vUrfVnn7oL3SN2fg5xszsYeJSCI>
+X-ME-Proxy-Cause: dmFkZTFMnJlJKxJEz1WCms8rrXQ14YUR9BqmXjhabAcMyOu6UKHgaJTRKBun5wL4SxvQEG
+    uN6ntxevfW8I+MIpJHu4Y9yH6xPUm5KHEkBLNldxRR2fSETMMhh1a+lH221uYkmsA0e8Lt
+    OFStpP0FbfY1WpHKyls/+8yZGVW8fEFnCyBWa+rhAwggHcdN3x1JV9krganDHNQnPzsi3r
+    YgotMtgdGYRKVDSe2iEhO/CBWz5KrFN2/0KFATC3BbdVoc1t6JggP9rCGiocbHgc/MnPP4
+    kv10AiTjJXJY+pg164q6bEiID+G9AZufbqF5q91n6rz2V4/D96FbYxiNK7UhTLd1WTwgg0
+    PLU/y75NxPQXpaBRppScBGek5KeQUpZnGbCgArpocFaHcfnY+froC42cOd4m6lGOAJZLhN
+    tZDKAkwko7rKc8Hu1UsJrYRIIn+Sm2rpZE9MUPzspMZnpqlM7P9M1c3+gmFkBgRcl1ulaa
+    qVFlpbD08vkseq0C2VSeSAxbWPu16zYhEf0ZbJzaOb3OMTyOl/qJH1MTjXi6UaLc4K8yFp
+    dZUrleiTEx9DuuwpZCzblJ8Kf5TYiz/N+vGTDQsr/vKeqoFZTZrL41cCT8URnh07chnXhd
+    ZeTsWEQAp3om0G43S0CN40Y7qcmTxiATu3fbqoDoUYTyGkSUXaBVBGGrfwqA
+X-ME-Proxy: <xmx:OFwla1Ded5Zcm-rjcRY-qOowE_LaVt1nloV2KlKiiRIfk3LHS0KTaA>
+    <xmx:OFwla8QjrrFB2NvezkH4sumh3ao7vtrLakCQi_qSLHaCRZ4nM3hIVw>
+    <xmx:OFwla_RxllZBJApFgE0WNS-X4RQvyK_vqev_ZrJiTefaDUDIvac7zQ>
+    <xmx:OFwlayJUeg-1yl6hNkCyQJjEGEX0IoFJke2qS5VWIYbnGbe14jG0Fg>
+    <xmx:Olwla9eFt__oWH_AXdRgW1lqQ7YAqj_jbFYfq8rjqF4uH_J0Hi6X8-UM>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6710EF8009C; Fri, 18 Dec 2026 11:15:50 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,79 +115,42 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:08:45 +0000
+X-ThreadId: Abk0MXEyynC-
+Date: Fri, 18 Dec 2026 17:15:30 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
+ "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>
+Message-Id: <73297a4c-1c6d-4dec-a776-4cee6b6a0ae2@app.fastmail.com>
+In-Reply-To: <20261216143034.135345-3-ramesh.shanmugasundaram.vt@renesas.com>
+References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261216143034.135345-3-ramesh.shanmugasundaram.vt@renesas.com>
+Subject: Re: [PATCH 2/4] clk: renesas: r9a08g046: Add MTU3a clock and reset
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iio: adc: ad4170-4: regmap_write() to CLOCK_CTRL clears
-  CLOCKDIV default
+On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
+> Add the MTU3a module clock and reset entries.
+>
+> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-clk for v7.6.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
 --
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-commit f02f973afb3130eeb8cd797d368b0c0073fb93e0
-Author: Janani Sunil <janani.sunil@analog.com>
-
-iio: adc: ad4170-4: Fix output data rate on AD4190-4 and AD4195-4
-
-This commit adds a per-device clock_div field to struct ad4170_chip_info
-to divide st->mclk_hz on AD4190-4 and AD4195-4, and initializes each
-channel's filter_fs to its reset default instead of forcing a fixed
-default sampling rate during probe.
-
-> diff --git a/drivers/iio/adc/ad4170-4.c b/drivers/iio/adc/ad4170-4.c
-> index f36d4bc2af292..d4a7654bb28bc 100644
-> --- a/drivers/iio/adc/ad4170-4.c
-> +++ b/drivers/iio/adc/ad4170-4.c
-
-[ ... ]
-
-> @@ -2471,7 +2476,7 @@ static int ad4170_clock_select(struct iio_dev *indi=
-o_dev)
-> =20
->  	if (!ext_clk) {
->  		/* Use internal clock reference */
-> -		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ;
-> +		st->mclk_hz =3D AD4170_INT_CLOCK_16MHZ / st->chip->clock_div;
->  		st->clock_ctrl |=3D FIELD_PREP(AD4170_CLOCK_CTRL_CLOCKSEL_MSK,
->  					     AD4170_CLOCK_CTRL_CLOCKSEL_INT_OUT);
-> =20
-> @@ -2498,6 +2503,8 @@ static int ad4170_clock_select(struct iio_dev *indi=
-o_dev)
->  				     st->mclk_hz);
->  	}
-> =20
-> +	st->mclk_hz /=3D st->chip->clock_div;
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Does writing st->clock_ctrl to AD4170_CLOCK_CTRL_REG clear the CLOCKDIV
-reset default that this clock division relies on?
-
-st->clock_ctrl starts at 0, and ad4170_clock_select() only sets
-AD4170_CLOCK_CTRL_CLOCKSEL_MSK (bits 1..0). Immediately after
-ad4170_clock_select() returns, ad4170_parse_firmware() writes all 16 bits
-of AD4170_CLOCK_CTRL_REG with regmap_write(), zeroing bits 15..2:
-
-drivers/iio/adc/ad4170-4.c:ad4170_parse_firmware() {
-    ...
-	ret =3D ad4170_clock_select(indio_dev);
-	if (ret)
-		return dev_err_probe(dev, ret, "Failed to setup device clock\n");
-
-	ret =3D regmap_write(st->regmap, AD4170_CLOCK_CTRL_REG, st->clock_ctrl);
-    ...
-}
-
-ad4170_sel_clk() does the same full 16-bit regmap_write() on clock
-prepare and unprepare. On AD4190-4 and AD4195-4, zeroing CLOCKDIV leaves
-the hardware ADC clock out of sync with the divided st->mclk_hz, causing
-wrong reported output data rates and conversion timeouts.
-
-Using regmap_update_bits() with AD4170_CLOCK_CTRL_CLOCKSEL_MSK at both
-call sites (or initializing st->clock_ctrl with the hardware CLOCKDIV
-bits) would preserve the divider.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-ad419x-rel=
-ease-v3-0-8c0cc98464b5@analog.com?part=3D7
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
