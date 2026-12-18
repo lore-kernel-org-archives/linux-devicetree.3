@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582119;
-	b=IgAWmAhxZ8beTJkbCNPNOKya0BOAaBk/irdOmJGznuvkWH9X4JuoA/7MkSywqQ4QIp6P
-	 ZSYJIaJuytH3s81QBwl3i351B5HJ7xycfepnh9N7f7hM6GdPahN+Kq0kKszb0tQr4EbSX
-	 +eyEkMoIeAH+msOxx3CvLd02b+lFvR1LIxLLOmrc2sqCzNCEANZc9TTaLdHwZs/dSHesF
-	 25+DOtK4PnnyFZIKTGCnbQ/uRwFG+c3cEKcIlr0/rtbG2Kf1rExV8b2jDO38vD7TdwN7v
-	 wfTeK331rAHseDN9zkb9bzY5O7vUjlXfIxDFrPRmGPIBN4N+NpTD/L9ovl1hTOR/+jQ==
+	t=1797582127;
+	b=iMLT/NevRRslWeNC4l0fJlOZqwcYDPJEd3ArIsGhQTejRi7BJivdDThdTZGxsADBIFYy
+	 cXQzhQhgnpliyznBRBvC88hgwr6GRecv0BMxkwfeNdQL6e/qvWTnuNrGGoVo8cIJZdxiV
+	 0UQSQedk/qZQts4avOyoC4sjWiumMSoqifw9qf5vzL0AVmTHPju66+R5a64PDPFAu5vAM
+	 weAhZmKyuge4LZ/xcZmJ2qFN+dnVSPzNhaXlcbAOvOR0DGU6nnMiYB35Z7glKQ+yma2Yf
+	 UwjPDyaugyXrk6+rRGiCAqZv7+CGfw4AaOUiyprv05dSeq1N0MQbFO34jNGYgBgqy0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582119;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=h/LlgljpA6RlptyFt6pA4gqu+YYm/dRc2m24DpYo26w=;
-	b=qPtXEjbwbHfQiXdaxGx61gE0TBRSm96nzjh8zMDqlAFXF6jMsQ/qF64LjTJIiqwKX43A
-	 Xkah2+qoldaNET46o1hZqyE6IgWYvfNkx+mgJQtled4xk0P7Vy4/vAXmhmFvt+LwzX+jP
-	 70WbpLkqu10Uo9IPrVFsr2nx1qnnJwCikqbgVGa/ppyZ5XHF+TOt8JaT1VYtb1LFsGRfp
-	 kcz6OFdf8YBXIhIyAGaoeuYcUKHWQBjOksvbIgLneXqHGI3TONWxU0IC/WnIg11xkq+GP
-	 PaxH1wV/ZSOdg1wZgVvagdW5Yz4WhDv8aOSO6uCfxrZw1EC8omkyA0FAE61/nV8jf/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582127;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=;
+	b=gs8isS4IM9k8FAbSCPK/nvNgV98nZX/o27Ja5eX5r/ZnbBIDAyGuP7RgtfhsZCM1yAAr
+	 mnX52EyvhUJUBkpDf8yvkONAK6PnkmQRf9QxqQS4mjigg3FXOtlRQd9/nfvytoZj5+lQP
+	 v5iGvdCltTGI3Ey64MHT90Zf97cAR4YuVgu1g/HfEqZoWpe72JDdMyKuSf5SZYkxc41Uu
+	 F2ZPDC8edeNd9kmNR5o3+dTNgsIMaeE4YpmpxLPaOQCb02JQ5bSgusFEaTRne/uOayXyz
+	 j6jgGnh7ukNPPPc8VXQfOfxI6HhGwsrLHH/kSNu2EoACRiiJMHRw5h7rBjtVeAr67pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PWg/+786";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Eszca1cr;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7DE606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72AA606A32E
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72AA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWg/+786
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C07B1F000DA;
-	Fri, 18 Dec 2026 08:21:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797582118;
-	bh=h/LlgljpA6RlptyFt6pA4gqu+YYm/dRc2m24DpYo26w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PWg/+786mnWTcgsXuFDoc5/yMN7nZUHlHfoZ319+Ai09tx2pVFSIzfO1JnUeO6rpy
-	 scN/L2oO8TFU8FgDLUjgmj+LY/Dxi+LUCBht+3QJ9r2R1jtBdBvVLJ86HGJYkd2cOy
-	 FvBratkrvLuFKYiCK2cTyZPedOS/oT7tOoqcsOsqK7fO8gg4zGgGQkSKzIpuJjkzIW
-	 ZpACdcAjxtH/GL2PVATxUpLv0D9L9XEZxbYxfzr3xbmJvij0avcRbBTpZKmmAAjS1y
-	 fHPEwNIRtjmsdhdcXev7F6DFhTfu8xWf4Qh7WgaAf8r/ci5u6Enn4Y3mA5rH3yB05d
-	 sRd4wBnGdYT1w==
-Message-ID: <sashiko-outbox-276983@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/5] drm/meson: Add RDMA channel management
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ao Xu" <ao.xu@amlogic.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-rdma-v1-2-274311e2dcf7@amlogic.com>
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
- <20261218-meson-rdma-v1-2-274311e2dcf7@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Eszca1cr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797582124; x=1797841324;
+	bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Eszca1cr4tbKh6X+7w5cAaZizVVoUhYh0chCMj8vCX7r2gO9VVJjkdJ8t6S5+56J0
+	 lA8YHx8jQdc70JuqQMmRGHiym0daF8dX3YUzltYnlYqcc9dKE0R8DEnbl9CbCwv4xZ
+	 jFUFdqDollJvAX6h3JPVlB+dCaEjA9plyfoQllTiSUZowF3SEapr7ZdEw/+0Bqw3dV
+	 c36CEgtYIxyHX3TynpIAQxKkVJRdN2ohCP1R98FQ0ti8Zv+96IMSpylHY3wfAjcu1m
+	 Y7T4X97sMPkaYrRz+omEyFrPqjG0gzTsX2D+tr7vFdre9bW/QNWPrsUUf3ISs6xd7v
+	 Do/VN+f9vYhUw==
+Date: Fri, 18 Dec 2026 08:21:57 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 6/6] arm64: dts: mediatek: add Motorola Moto Pad 2026 (sycamore)
+Message-ID: <CejFbWhpjH3QKWnF2a8xYnxwopFXoE77HV2Re8RigZxpfTd4CRxaNmNrHuZEJwwpmMjZyj6YxkI4t8wTrQBBgDRnKB13ng1kQ9477ICICj0=@protonmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f885858750fe89dd3b2c869690c3c402b1790dc9
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,322 +64,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:21:58 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm/meson: build failure from undefined
-  meson_rdma_channel_stop_locked()
-- [High] drm/meson: meson_rdma_trigger_type uses indices instead of
-  hardware bitmasks
-- [Medium] drm/meson: RDMA channel 1 and RDMA_CTRL reset conflict with
-  legacy AFBC
-- [Medium] drm/meson: mandatory rdma IRQ breaks old DTBs and lacks
-  rdma_dev NULL check
-- [Medium] drm/meson: xa_destroy() on uninitialized xarray in channel
-  register error path
-- [Medium] drm/meson: UAF in meson_rdma_irq() from early
-  synchronize_irq() on unregister
-- [Medium] drm/meson: meson_rdma_irq() returns IRQ_HANDLED when no
-  channel is serviced
-- [Medium] drm/meson: missing release/acquire ordering publishing
-  channels[id] to IRQ
-- [Low] drm/meson: missing direct headers for xarray, slab, bitmap, and
-  spinlock
-- [Low] drm/meson: asymmetric devm_kzalloc() leaks rdma_dev in manager
-  init/remove
---
+On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
+l+jimmie.lin.gmail.com@kernel.org> wrote:
 
-commit 6dd0d00dde5e6c60c680d730681ca4b7fb503fe6
-Author: Ao Xu <ao.xu@amlogic.com>
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>=20
+> Add the initial board devicetree for the Motorola Moto Pad 2026
+> (XT2575), an MT6835 tablet with 8 GiB of RAM manufactured by Lenovo
+> under the codename "sycamore".
+>=20
+> Describes the board and its memory node. The bootloader updates the
+> memory node at boot with the detected DRAM layout.
+>=20
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
 
-drm/meson: Add RDMA channel management
+...
 
-This commit adds an RDMA manager and channel allocation framework to
-meson_rdma, including interrupt handling and completion callbacks.
+> diff --git a/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts b/ar=
+ch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+> new file mode 100644
+> index 000000000000..1856789602ef
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+> @@ -0,0 +1,22 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +/*
+> + * Motorola Moto Pad (2026) (XT2575, Lenovo codename "sycamore").
 
-> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
-eson_rdma.c
-> index 130382178c631..853df0aea9f67 100644
-> --- a/drivers/gpu/drm/meson/meson_rdma.c
-> +++ b/drivers/gpu/drm/meson/meson_rdma.c
-> @@ -6,6 +6,8 @@
-> =20
->  #include <linux/bitfield.h>
->  #include <linux/dma-mapping.h>
-> +#include <linux/interrupt.h>
-> +#include <linux/platform_device.h>
+codename is already included in the filename.
 
-[Severity: Low]
-This file directly uses struct xarray, kzalloc_obj(), DECLARE_BITMAP(),
-spinlock_t, and ERR_PTR() without including linux/xarray.h, linux/slab.h,
-linux/bitmap.h, linux/spinlock.h, or linux/err.h.  Should those headers be
-included directly instead of relying on transitive includes?
-
-[ ... ]
-
-> +	set_bit(id, rdma_dev->channel_bitmap);
-> +	spin_lock_init(&ch->lock);
+> + *
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + */
 > +
-> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
-> +		xa_init(&ch->buf[i].reg_map);
-> +		ch->buf[i].entry =3D dma_alloc_coherent(rdma_dev->dev,
-> +						      RDMA_BUFFER_SIZE,
-> +						      &ch->buf[i].dma_addr,
-> +						      GFP_KERNEL);
-> +		if (!ch->buf[i].entry)
-> +			goto err;
-> +		ch->buf[i].max_entries =3D RDMA_BUFFER_SIZE / sizeof(struct rdma_entry=
-);
-> +	}
+> +/dts-v1/;
 > +
-> +	ch->id =3D id;
-> +	ch->pending =3D 1;
-> +	ch->active =3D 0;
-> +	ch->rdma_dev =3D rdma_dev;
+> +#include "mt6835.dtsi"
 > +
-> +	rdma_dev->channels[id] =3D ch;
+> +/ {
+> +=09model =3D "Motorola Moto Pad (2026) (XT2575)";
+> +=09compatible =3D "lenovo,sycamore", "mediatek,mt6835";
+> +=09chassis-type =3D "tablet";
 > +
-> +	return ch;
+> +=09/* 8 GiB. This node is updated by the bootloader at boot. */
 
-[Severity: Medium]
-Can meson_rdma_irq() observe rdma_dev->channels[id] before ch's fields are
-visible on weakly-ordered ARM/ARM64 CPUs?
+Does this device have only one variant with 8 GiB?
 
-meson_rdma_manager_init() registers the shared IRQ before channels are
-registered, and set_bit() marks the channel active before ch is populated:
-
-CPU0                              CPU1
-meson_rdma_channel_register()
-  set_bit(id, channel_bitmap)
-  spin_lock_init(&ch->lock)
-  ch->rdma_dev =3D rdma_dev
-  rdma_dev->channels[id] =3D ch
-                                  meson_rdma_irq()
-                                    ch =3D rdma->channels[id]
-                                    spin_lock_irqsave(&ch->lock, ...)
-                                      <-- sees uninitialized ch fields
-
-Because channels[id] is written and read with plain accesses, the IRQ
-handler can lock an uninitialized ch->lock or dereference a NULL
-ch->rdma_dev.  Publishing with smp_store_release() and reading with
-smp_load_acquire() in meson_rdma_irq() (plus WRITE_ONCE() on clear) would
-order the initialization and avoid the data race.
-
-> +err:
-> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
-> +		if (ch->buf[i].entry)
-> +			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-> +					  ch->buf[i].entry,
-> +					  ch->buf[i].dma_addr);
-> +		xa_destroy(&ch->buf[i].reg_map);
-> +	}
-
-[Severity: Medium]
-Does the err path call xa_destroy() on an uninitialized xarray if
-dma_alloc_coherent() fails for the first buffer?
-
-When i =3D=3D 0 fails, xa_init() has not run for ch->buf[1].reg_map, so its
-xa_lock is still zeroed.  xa_destroy() immediately acquires xa_lock,
-triggering spinlock bad magic under CONFIG_DEBUG_SPINLOCK or corrupting
-rt_mutex state on PREEMPT_RT.  Only destroying initialized entries (or
-initializing all xarrays before the DMA allocation loop) would avoid this.
-
-[ ... ]
-
-> +void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
-> +{
-> +	int i;
-> +	struct meson_rdma_dev *rdma_dev;
-> +
-> +	if (!ch)
-> +		return;
-> +
-> +	rdma_dev =3D ch->rdma_dev;
-> +
-> +	meson_rdma_channel_stop(ch);
-> +	synchronize_irq(rdma_dev->irq);
-> +	rdma_dev->channels[ch->id] =3D NULL;
-> +
-> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
-> +		xa_destroy(&ch->buf[i].reg_map);
-> +		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-> +				  ch->buf[i].entry, ch->buf[i].dma_addr);
-> +	}
-> +
-> +	clear_bit(ch->id, rdma_dev->channel_bitmap);
-> +	kfree(ch);
-> +}
-
-[Severity: Medium]
-Can meson_rdma_irq() use ch after kfree(ch) because synchronize_irq() runs
-before rdma_dev->channels[ch->id] is cleared?
-
-CPU0                              CPU1
-meson_rdma_channel_unregister()
-  meson_rdma_channel_stop(ch)
-  synchronize_irq(rdma_dev->irq)
-                                  meson_rdma_irq()
-                                    ch =3D rdma->channels[id]
-  rdma_dev->channels[ch->id] =3D NULL
-  kfree(ch)
-                                    spin_lock_irqsave(&ch->lock, ...)
-                                      <-- use-after-free
-
-Clearing rdma_dev->channels[ch->id] with WRITE_ONCE() before
-synchronize_irq() ensures any handler that already loaded ch finishes
-before ch is freed.  Similarly, meson_rdma_manager_remove() unregisters and
-frees all channels before calling devm_free_irq().
-
-[ ... ]
-
-> +		ch =3D rdma->channels[id];
-> +		if (!ch)
-> +			continue;
-> +
-> +		spin_lock_irqsave(&ch->lock, flags);
-> +		/* Stop and acknowledge before publishing IDLE. */
-> +		meson_rdma_channel_stop_locked(ch);
-
-[Severity: High]
-Does this commit fail to compile because meson_rdma_channel_stop_locked()
-is neither declared nor defined yet?
-
-meson_rdma.o is built unconditionally when CONFIG_DRM_MESON is enabled, and
-meson_rdma_channel_stop_locked() is not added until commit "drm/meson: Add
-RDMA channel hardware configuration", breaking standalone builds and git
-bisect.  Providing a stub here alongside meson_rdma_channel_stop() would
-keep the tree buildable.
-
-> +		if (ch->state =3D=3D RDMA_RUNNING) {
-> +			ch->state =3D RDMA_IDLE;
-> +			done_cb =3D ch->done_cb;
-> +			cb_data =3D ch->cb_data;
-> +		} else {
-> +			done_cb =3D NULL;
-> +			cb_data =3D NULL;
-> +		}
-> +		spin_unlock_irqrestore(&ch->lock, flags);
-> +
-> +		if (done_cb)
-> +			done_cb(cb_data);
-> +	}
-> +
-> +	return IRQ_HANDLED;
-> +}
-
-[Severity: Medium]
-Does meson_rdma_irq() return IRQ_HANDLED even when no managed channel was
-serviced?
-
-Reserved channel 0 has channels[0] =3D=3D NULL, and unregistered channels (=
-such
-as legacy channel 1) are skipped via continue without clearing their
-RDMA_STATUS bits.  Returning IRQ_HANDLED unconditionally on an IRQF_SHARED
-line when nothing was handled interferes with shared-IRQ dispatch and
-spurious-IRQ detection; tracking whether at least one channel was serviced
-and returning IRQ_NONE otherwise would fix this.
-
-[ ... ]
-
-> +	/*
-> +	 * Hardware channel 0 is reserved by VPU RDMA controller.
-> +	 */
-> +	set_bit(0, rdma_dev->channel_bitmap);
-> +	rdma_dev->base =3D priv->io_base;
-> +	rdma_dev->dev =3D dev;
-
-[Severity: Medium]
-Does reserving only channel 0 collide with the legacy RDMA API used by
-meson_g12a_afbcd_init()?
-
-The first meson_rdma_channel_register() call allocates channel 1, which
-meson_rdma_flush() still hardcodes and updates without rdma_dev->reg_lock.
-In addition, meson_g12a_afbcd_init() -> meson_rdma_init() writes
-RDMA_CTRL_SW_RESET during bind and system resume (meson_drv_pm_resume()),
-resetting the whole RDMA block underneath any managed channels.
-
-> +	ret =3D platform_get_irq_byname(pdev, "rdma");
-> +	if (ret < 0)
-> +		return ret;
-
-[Severity: Medium]
-Does requiring the "rdma" IRQ break existing DTBs where that interrupt is
-optional?
-
-Commit "dt-bindings: display: meson-vpu: allow RDMA interrupt" keeps the
-RDMA interrupt optional (minItems: 1), so platform_get_irq_byname() logs an
-error and fails with -ENXIO on older DTBs, leaving priv->rdma_dev NULL.
-Also, meson_rdma_channel_register() dereferences priv->rdma_dev without a
-NULL check, which would oops if a caller proceeds when manager init was
-skipped.
-
-[ ... ]
-
-> +void meson_rdma_manager_remove(struct meson_drm *priv)
-> +{
-> +	int i;
-> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
-> +
-> +	if (!rdma_dev)
-> +		return;
-> +
-> +	for (i =3D 0; i < MAX_RDMA_CHANNELS; i++)
-> +		meson_rdma_channel_unregister(rdma_dev->channels[i]);
-> +
-> +	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
-> +	priv->rdma_dev =3D NULL;
-> +}
-
-[Severity: Low]
-Does meson_rdma_manager_init() leak rdma_dev across error paths and
-component unbind/rebind cycles?
-
-rdma_dev is allocated with devm_kzalloc() on priv->dev, which stays bound
-across meson_drv_unbind() / meson_drv_bind() cycles, and neither the init
-error paths nor meson_rdma_manager_remove() free it.  Since init and remove
-are already paired explicitly, using kzalloc_obj()/kfree() and
-request_irq()/free_irq() (or calling devm_kfree()) would keep the lifecycle
-balanced.
-
-> diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/m=
-eson_rdma.h
-> index 3870bff7b47fa..ffcf720ac7188 100644
-> --- a/drivers/gpu/drm/meson/meson_rdma.h
-> +++ b/drivers/gpu/drm/meson/meson_rdma.h
-> @@ -7,7 +7,21 @@
->  #ifndef __MESON_RDMA_H
->  #define __MESON_RDMA_H
-> =20
-> -#include "meson_drv.h"
-> +#include <linux/types.h>
-> +
-> +struct meson_drm;
-> +struct meson_rdma_channel;
-> +
-> +enum meson_rdma_trigger_type {
-> +	MESON_RDMA_TRIGGER_VIU1_VSYNC,
-> +	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
-> +	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
-> +	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
-> +	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
-> +	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
-> +	MESON_RDMA_TRIGGER_DI_POST_IRQ,
-> +	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
+> +=09memory@40000000 {
+> +=09=09device_type =3D "memory";
+> +=09=09reg =3D <0 0x40000000 2 0>;
+> +=09};
 > +};
 
-[Severity: High]
-Do the implicit 0..7 values in enum meson_rdma_trigger_type mismatch the
-hardware trigger bitmask encoding?
-
-In meson_registers.h, RDMA_ACCESS_AUTO trigger fields are 8-bit bitmasks
-(RDMA_ACCESS_TRIGGER_STOP is 0, RDMA_ACCESS_TRIGGER_VSYNC is 1, and
-RDMA_ACCESS_TRIGGER_LINE is 32).  Commit "drm/meson: Add RDMA channel
-hardware configuration" passes enum meson_rdma_trigger_type directly to
-meson_rdma_set_trigger() without BIT(), so MESON_RDMA_TRIGGER_VIU1_VSYNC
-writes 0 (STOP) and leaves the channel stuck in RDMA_RUNNING while every
-other trigger selects the wrong source.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-rdma=
--v1-0-274311e2dcf7@amlogic.com?part=3D2
+Best regards,
+Roman
