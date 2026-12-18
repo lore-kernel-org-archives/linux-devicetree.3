@@ -1,59 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587289;
-	b=DGtdkzxG71URmXLOoggKxFn8OhaZmylIHkvlo6o7fZIUVBHae7PEtjBiSHYDgBthTXZF
-	 3Z0jxpl5c7d+M35/+UzehqTPNclIzJx0EHmCylYnc38VFN+AprK0+qgNTmt1nkhj/+sps
-	 LxdMQuvO/3jWumaYeHs1PKLdnzZ9KnTIjGUPQFqaZ3+ehkp5ARhyE5eN0LWN45MLHpZh+
-	 1gNnXN+5gOJpfuDQKeBuqnGH/ePFPWP6VgbAT3ySpkp+Ctp38yzXrT7CsqPSAmqn5mOeZ
-	 9+OKt2QLFbTKnVtJQES2W5WAgRb/Yd/0iKU0Bb/SH4pihYdnrwo10i1dO3EvK4bmpqg==
+	t=1797587353;
+	b=u6VLCjlbf3d597yJ96CxJa9j4s8GDoIdjPviDmKjHgHJcOjyB5Ln9v3+khnt4Muc6xl2
+	 9kgJmkiZyxxAlLcs/6IsE4Dc82o1GAqKKMau+QmT0OMoc25dF+J88v0raaW35RgGc1XM2
+	 WDO47AcpResJfb0ILoXYUss6yy2uOyxIhL40JU1y8fOCGYduTG9bRuZioOT+hpwifyKRu
+	 0yQ553T3psa3c6tXmZTbAxHgKK3VOpo6oeiChgIX1BLZKAXaJuyuD623rKK4l73Nckbt2
+	 t9cpZmw2BtF8Gr7V/SpJfLsQDVmReG4zxhdETPoRMwio3zXHOGKzdG7XfIaiDGtBuPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587289;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=e5ilYkoBpYXpyiXlYnjnumkxUdSM5APMZ4Nm/niDaOI=;
-	b=Mi4IkEU0ED9VAx0MOvw6Oj6bN7mNaC7mQkkZ8hxqqWBr798WlFZbXw05V8e1GinGiyig
-	 BoCKC6a5ob2xylR8BNb3o713mWJ8w8rnHEkGVcaYPNcTf2mUNtrE1lRvYcaQocBRePfH5
-	 dmUGDNUw0brkCzTyI8Hrg/9V2ZnAgdMxEzk9IPL4x3KjwvjvIyahPXAM7uAp1itmSJ0NE
-	 UOj2gsn3G5Rpr+VKTF4UUPf4oxFmZbAvH3X3Yy5ImJMdDvLJbm/jpsfKm+9KbCzL4slbj
-	 ykN6eCsGEPsxX97WSOkbXyxph37LYwz9hJ7GGJqoyo9Y1FpW//plPgg5KXIFHYFHPRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587353;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UpxxAMWAd/jovIuGHz7qL5bz3ErhG7Ewq7+ugM3FajQ=;
+	b=S+EVXnHq8gic5QaW31RU06n938mDfb/+RVW1PpNVRpyskYgv9TxBnur8DjCKwvWRtci1
+	 s0GVYQhtB7NCmsYsQDZszave9odUiF/6LOETpmf5BooPrOWrIw1FKGroqe8qcTPi7i5DH
+	 Qe8Evi3hR66ZY4J/XG7luMD/we5EmI8Lf1HtUs1LweuKvXptHD55OpMdxl6Aueq4KDnxN
+	 lkxyKtM2KuEKFkWG4iqtMjsgYdE3keFhod9IG+B9OqHN+dtFcGBphlbmxuoaP99v1C10U
+	 LmNlanbt0XpNnxXsMcbvto55cL+xRR6NRzrgQqHmhT1/J+IsD2RSoolp3PA/xC/hxKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eQcv36T1;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fuV3AoQT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="SK/sAiM7";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E623606A692;
-	Fri, 18 Dec 2026 09:48:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E623606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E8F606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82E8F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eQcv36T1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 07DB94E41A14;
-	Fri, 18 Dec 2026 09:48:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CF7A76054E;
-	Fri, 18 Dec 2026 09:48:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7084F103C1EAF;
-	Fri, 18 Dec 2026 10:48:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797587285; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=e5ilYkoBpYXpyiXlYnjnumkxUdSM5APMZ4Nm/niDaOI=;
-	b=eQcv36T1/7ot3TljohdkCeDGLJitlHhmYhQTVrm+rpE2J0kZv3urc2XNgA3nYJPhe9pDpw
-	tfBF66DaBmt2U2sYS05Py94Eb1q8s+0bkq7SBNET3aR8JTG4jtxcOjyW/V/m6nkByOxZv9
-	ItGPzz60BnCa4TELnGxDQnwMMAmSD5CVJ99jFQoYGL3Ew0Nsi+fXkmmDYWoB64moyqFzmE
-	OuMq4q8+uRsB4H+n1UOg77/yhMx2jLthrF0VMmm83P/Z4epHbtWQ77ucUSudCJQRafLD0H
-	qbg8iJ5UVk6QpRO4Bs4KqqwGzMJqyGeUGjflaLGnRqR2YBwAyNHp4itYV55Wlw==
-From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Date: Fri, 18 Dec 2026 10:47:11 +0100
-Subject: [PATCH v4 4/4] clk: metanoia: add MT2824 CFG gate driver
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fuV3AoQT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SK/sAiM7
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QFNk3126538
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:49:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	UpxxAMWAd/jovIuGHz7qL5bz3ErhG7Ewq7+ugM3FajQ=; b=fuV3AoQTNj6uj8sL
+	tV/sJTspgTl/+R62BARcShwC8CNY33NwJy/SVpMJd0V0GHTPB4cTlcnpOkMP4iYQ
+	BqRvqRf+zP+w9o6zdyfy3aq7x4Gs2cWYMmHl9+tzNGTFj4CLoKGmvzK6i6SRnFw2
+	lZEagbTeu0Ps21Se/dsdeiaObeT3m32uhwy2oil6dRmJyF2Hm1KjhowoCznVB/j7
+	L3rpqwh2bYPgedRf70K3CWZz1PjSHdSPgBusqar/ZIAheTbYMebLfX+0gEw2ubC5
+	1hceS64TtlWJC/7+ilhlr9pVLEwtONsa6XfdEr4/cVRoyOfwKIEZn0u32+xbQpx/
+	W1H33Q==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyea8t18-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:49:11 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94fd8fa45aeso22230585a.3
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 01:49:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797587350; x=1798192150; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UpxxAMWAd/jovIuGHz7qL5bz3ErhG7Ewq7+ugM3FajQ=;
+        b=SK/sAiM7BrHr+dFDg2Ej+bzKH4JruNhjWj9Wr6A9U6Y5gh7hVfOUlNuYY6vtgr+p+a
+         j7ZB5Vg597HoKCUuK56A3IEsbNmPnbjhnq5yl0cKjlP2i7+5pTV497OST9kEHBQZiFCE
+         eZM0mL3Y/ljPrhvdVu86Tl9djnsMCI1NYu38KdNmpZKPNQ0QR/Kvkj2jACbYjTpiumGZ
+         FoNnKW7T25GRP2bM3AGEnXYTTXhsKXUf/PsAGH9rV+y0rbQd+a77WJXVn1kz9tXz84lM
+         8moPDG/y5Tp5cFAgTsOzrIkD+N+laLcwVP54EIQIVV3SzGdvEbNOPGp5y8OSI1Fne//9
+         Up+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587350; x=1798192150;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UpxxAMWAd/jovIuGHz7qL5bz3ErhG7Ewq7+ugM3FajQ=;
+        b=rlr4G2yH4afxYphov9s5PN1OCp0jmi+BqZ+ng7ZIF9bQgHSY7Ra9g0yLQHoN6aoKod
+         4ZFsKki9dAl2fx8GiMGXd4IVfNMjgU6Jmw9C3kuz+H2ts9H1kOl1lH7UJaoFjVntYams
+         dZNsoIT2gYDs74Tiu+oIxhZibqj1sWeDdA22o9jd2j4rZpXGEx70YIWBplns4uFk7hqn
+         KwlxxSWyRJnON3ZmWt7QH1YkAeCcLiuLo1vIbiWS7aTJw1zCuhCZHps/d244S0sfAWjq
+         DTicLaPnQm/g3jaw3LbpP2inlL/f6yyYmLvypzGyaKEq4gL+RAeS+GGio1M8ir+aXXHl
+         UbcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpxx8YK6/2a74i7QvLREDdOQQKh6vs1RjteI8U96NXTlFywjz2T5r+dP291LZaNtVgsB5jFcRpzwHK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJB5QPtlEpfc8YiPooBBIiW345jzUFhBSgbAHZOx2mrlFHtTut
+	emDXgAXXbiWRSQxBaU/cmnkzM1wx4/28w60Vz2sp4xhd+JewFWcisDgXd4TxKmEHdhWqbGMyJ8T
+	8y+W9ZP2ODIsDMwY+Epk7ytk9Vqg5M19zkFEDRRqxYFkO54tq/2Pa8Dy/B93mFP7rSVofU1so
+X-Gm-Gg: AZFdTZdXT24q0HNWsDLIxHCs+h8ZkEkAdAdpyTcrdSAJyBIUgDbCAlyeLCeTPuxdbbs
+	2Va/hgbXattVFfewumniuyEZxwSZMZU5b5qqAHkgoKk91Yf4RnXT7K5gPk5wkez2CBmsS5thTK5
+	rRdgGr5EESo12cR30W9tHhVq5zkJrpDvDKoObhIT+R5BVsG+YaC1OT/+491oyY3L4thsvyFMnG1
+	IKx0PSErNFK32dIAdNzQTLZK3ajRenA2ik89cm0KoFn6oFXS7Zy3X01oCxpuBqXc9A1Nmm0ZlIP
+	XJvlg2ezEzASetGYhB2J84VwfDHIeRwDJdX5T8VlHtDvV1kPIyW/LcAStNoi6gGNPsJiCZ3Qt4L
+	4vRWRozNqRLZCuGyb9Bg39Bs35XXyBlhu6ZB0QOixGCc2hM2uQQ4TXpld+kxdV1FAgdQmutYyAB
+	Uy3M3EHA==
+X-Received: by 2002:a05:620a:a811:b0:94e:49e3:9e0d with SMTP id af79cd13be357-94f13655570mr944932885a.5.1797587350498;
+        Fri, 18 Dec 2026 01:49:10 -0800 (PST)
+X-Received: by 2002:a05:620a:a811:b0:94e:49e3:9e0d with SMTP id af79cd13be357-94f13655570mr944929885a.5.1797587350039;
+        Fri, 18 Dec 2026 01:49:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b2868esm3764717a12.16.2026.12.18.01.49.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:49:08 -0800 (PST)
+Message-ID: <83ec447c-245c-4363-9e6b-7e7aa10fad44@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 10:49:05 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,213 +116,73 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-mt2824-clk-v4-4-e0b6d7f79c2f@bootlin.com>
-References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
-In-Reply-To: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>, 
- Lee Jones <lee@kernel.org>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] arm64: dts: qcom: Add hamoa-10core dtsi with fused-off
+ cores removed
+To: Dale Whinham <daleyo@gmail.com>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Jizhou Tong <fqwqf@fqwqf.xyz>,
+        Haipeng Lin <jimmie.lin@gmail.com>
+References: <20261218-sp11-x1p-10core-v3-1-35f3aa6214db@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261218-sp11-x1p-10core-v3-1-35f3aa6214db@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX8N1jgmIz2H/O
+ 3iQ4TMGzjC0hYq7v3MvI6OFCowiJK+tKaogykoHEYOR/SidcJ6qbkgaQ6sHPzFcj0+TP8CtuZNx
+ hf8dcesqIEbRGdZQRxD3Os0oUz526VqaCgUpdqTEYE1BoR7p04nnE6xEryADWlMutZFg8y4Lm2d
+ C5pBAEawxhMjieMEZv3tjEB4O5C7wuZTY/1gWv0/mb833B7tSw4Orerys5LfA/nW1zq0SfNka0x
+ CrUff2lgEptr/6boRDBeKG/w2W8pNTDmgmO7cNi1LUSUO2AAdHc0W0pF++EfiYbRawoQBPLPWBf
+ KaJ3xNLETdu1p7Fx3tKVd4Rz1eFByQh6SwvOp6ekgcXNUko/eJgvRb/ZNjC37tff97ryX9c1Svr
+ Apk4bMiERqQpxI4KnfUNM9ylGL9nbpwyC/ndYUYtzceFcHAF4Dq+YZRRoJ2FsS32F9S7MbU3pZT
+ x9+4QQgujiKg5wXCwtg==
+X-Authority-Analysis: v=2.4 cv=TrVzFzXh c=1 sm=1 tr=0 ts=6b250197 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=pGLkceISAAAA:8 a=zfNuECduAAAA:8 a=EUspDBNiAAAA:8 a=gb-UoNAcxnwCWigwZT8A:9
+ a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22 a=EUuLU4E-60pLtsqvbPQD:22
+X-Proofpoint-ORIG-GUID: 2Kfn85CDTqV2wT3pdhoJw-s6N5Y7NZbA
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX350cWZdcXVPO
+ nyKZ+RVxQCqMlrVMy3u7x/j/yUqBoxTRTx3HBIyIGWJcihMfjA/n8G3y0PQRZUeD5k2+xvoxsI7
+ nPGLXyym+6A1NYE4KV6uetK0GkAoxcI=
+X-Proofpoint-GUID: 2Kfn85CDTqV2wT3pdhoJw-s6N5Y7NZbA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 spamscore=0 clxscore=1015 bulkscore=0
+ lowpriorityscore=0 priorityscore=1501 impostorscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180038
 
-Add the CFG gate provider for the MT2824. The gates are part of the CFG
-system controller and are driven by the DEVPWDN0 register. The provider
-consumes the PLL pclk/2 and pclk/4 clocks, looked up by their DT clock
-names, and exposes the peripheral gates.
+On 12/18/26 1:54 AM, Dale Whinham wrote:
+> The 10-core hamoa binnings (e.g. X1P64100) have the last core of
+> clusters 1 and 2 (MPIDR 0x10300 and 0x20300) fused off. The Surface
+> Pro 11 LCD MADT marks these two GICC entries as disabled, and booting
+> them via PSCI fails:
+> 
+>   psci: failed to boot CPU7 (-22)
+>   psci: failed to boot CPU11 (-22)
+> 
+> They also show up in the cpufreq policies' related_cpus.
+> 
+> Add a hamoa-10core.dtsi on top of hamoa.dtsi that drops cpu7, cpu11,
+> their idle power domains and their cpu-map entries, and use it for the
+> Surface Pro 11 LCD. Label the two cpu-map entries in hamoa.dtsi so they
+> can be deleted by reference.
+> 
+> Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD, X1P-64-100)
+> Tested-by: Jizhou Tong <fqwqf@fqwqf.xyz> # Romulus13 X Plus, EL2
+> Signed-off-by: Dale Whinham <daleyo@gmail.com>
+> ---
 
-The gates are active-high disable, with one bit per gate
-in a single 32-bit register. Use the common gate clock helper
-devm_clk_hw_register_gate_parent_data() with a spinlock to protect
-the read-modify-write of the register.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
-Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
----
- drivers/clk/metanoia/Kconfig           |  10 +++
- drivers/clk/metanoia/Makefile          |   1 +
- drivers/clk/metanoia/clk-mt2824-gate.c | 137 +++++++++++++++++++++++++++++++++
- 3 files changed, 148 insertions(+)
-
-diff --git a/drivers/clk/metanoia/Kconfig b/drivers/clk/metanoia/Kconfig
-index 9f94e5f92203..1669f34dd7c1 100644
---- a/drivers/clk/metanoia/Kconfig
-+++ b/drivers/clk/metanoia/Kconfig
-@@ -10,3 +10,13 @@ config CLK_MT2824_PLL
- 	  MT2824 SoC. It provides the platform clocks derived from the
- 	  external reference and reports their rates from the hardware
- 	  configuration programmed by the boot firmware.
-+
-+config CLK_MT2824_GATE
-+	tristate "Metanoia MT2824 CFG clock gates"
-+	depends on CLK_MT2824_PLL || COMPILE_TEST
-+	default ARCH_METANOIA
-+	help
-+	  This driver supports the peripheral clock gates in the CFG block of
-+	  the Metanoia MT2824 SoC. The gate provider consumes the PLL
-+	  dividers and exposes one clock per peripheral, including UART,
-+	  SPI, I2C, MSHC, and other peripheral clocks.
-diff --git a/drivers/clk/metanoia/Makefile b/drivers/clk/metanoia/Makefile
-index 40df5bc0d7ed..faae3648ad5b 100644
---- a/drivers/clk/metanoia/Makefile
-+++ b/drivers/clk/metanoia/Makefile
-@@ -1,2 +1,3 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-$(CONFIG_CLK_MT2824_PLL)	+= clk-mt2824-pll.o
-+obj-$(CONFIG_CLK_MT2824_GATE)	+= clk-mt2824-gate.o
-diff --git a/drivers/clk/metanoia/clk-mt2824-gate.c b/drivers/clk/metanoia/clk-mt2824-gate.c
-new file mode 100644
-index 000000000000..b4ec7844a5a5
---- /dev/null
-+++ b/drivers/clk/metanoia/clk-mt2824-gate.c
-@@ -0,0 +1,137 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Metanoia MT2824 CFG clock gate driver
-+ *
-+ * Copyright (C) 2026 Metanoia Communications Inc.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/overflow.h>
-+#include <linux/platform_device.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+
-+#include <dt-bindings/clock/metanoia,mt2824-cfg-clk.h>
-+
-+struct mt2824_gate_priv {
-+	spinlock_t lock; /* protects the shared gate register */
-+};
-+
-+struct mt2824_gate_data {
-+	const char *name;
-+	const char *parent;
-+	unsigned long flags;
-+	u8 id;
-+	u8 bit;
-+};
-+
-+/* CFG registers */
-+#define MT2824_CFG_DEVPWDN0		0x404
-+
-+#define MT2824_GATE(_id, _name, _bit, _parent, _flags)	\
-+	{						\
-+		.id = (_id),				\
-+		.name = (_name),			\
-+		.bit = (_bit),				\
-+		.parent = (_parent),			\
-+		.flags = (_flags),			\
-+	}
-+
-+static const struct mt2824_gate_data mt2824_gates[] = {
-+	MT2824_GATE(MT2824_CLK_GPIO,  "gpio",  0,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_DMA,   "dma",   1,  "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_QSPI,  "qspi",  2,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI0,  "spi0",  3,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI1,  "spi1",  4,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI2,  "spi2",  5,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI3,  "spi3",  6,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI4,  "spi4",  7,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI5,  "spi5",  8,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI6,  "spi6",  9,  "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_SPI7,  "spi7",  10, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C0,  "i2c0",  11, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C1,  "i2c1",  12, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_I2C2,  "i2c2",  13, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART0, "uart0", 14, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART1, "uart1", 15, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART2, "uart2", 16, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_UART3, "uart3", 17, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_LVDS0, "lvds0", 18, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_LVDS1, "lvds1", 19, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_IQB,   "iqb",   20, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_DPD0,  "dpd0",  21, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_DPD1,  "dpd1",  22, "pclk-div2", 0),
-+	MT2824_GATE(MT2824_CLK_OTG,   "otg",   26, "pclk-div4", 0),
-+	MT2824_GATE(MT2824_CLK_MSHC,  "mshc",  27, "pclk-div4", 0),
-+};
-+
-+static int mt2824_gate_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct clk_hw_onecell_data *data;
-+	struct mt2824_gate_priv *priv;
-+	void __iomem *base;
-+	unsigned int i;
-+
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	data = devm_kzalloc(dev, struct_size(data, hws, ARRAY_SIZE(mt2824_gates)),
-+			    GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->num = ARRAY_SIZE(mt2824_gates);
-+	spin_lock_init(&priv->lock);
-+
-+	for (i = 0; i < ARRAY_SIZE(mt2824_gates); i++) {
-+		const struct mt2824_gate_data *gate = &mt2824_gates[i];
-+		const struct clk_parent_data parent_data = {
-+			.fw_name = gate->parent,
-+		};
-+		struct clk_hw *hw;
-+
-+		hw = devm_clk_hw_register_gate_parent_data(dev, gate->name,
-+							   &parent_data,
-+							   gate->flags,
-+							   base + MT2824_CFG_DEVPWDN0,
-+							   gate->bit,
-+							   CLK_GATE_SET_TO_DISABLE,
-+							   &priv->lock);
-+		if (IS_ERR(hw))
-+			return dev_err_probe(dev, PTR_ERR(hw),
-+					     "failed to register gate %s\n",
-+					     gate->name);
-+
-+		data->hws[gate->id] = hw;
-+	}
-+
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, data);
-+}
-+
-+static const struct of_device_id mt2824_gate_of_match[] = {
-+	{ .compatible = "metanoia,mt2824-cfg" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, mt2824_gate_of_match);
-+
-+static struct platform_driver mt2824_gate_driver = {
-+	.probe = mt2824_gate_probe,
-+	.driver = {
-+		.name = "clk-mt2824-gate",
-+		.of_match_table = mt2824_gate_of_match,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+module_platform_driver(mt2824_gate_driver);
-+
-+MODULE_DESCRIPTION("Metanoia MT2824 CFG clock gate driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
-
+Konrad
