@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601380;
-	b=gyN+aO44Qc10CCS5J9YwI17wkwVqaMpR6VdwRnQtDsBBuHZhf2AcqOOJF92um91Gqyqr
-	 aVipVXeZnwdrdJ1cHA9FkTXIH6EAvUxg+LNE7S0orVnlV77XCkmcfsa9iXDSqrsR6bSLT
-	 y+ZDilzIHlRtAunZ+qnJmS4Di0XkRhp5FoRXAg0V5ORaDSyhosbp5sd2LOdp5l2R+lNWX
-	 81rsIdmowc9cKUXyt8TFy3b4RbGQfQNq7s2m59vmMPvMvUYoGS5T8rosuo96qKRO7TiiP
-	 lH1hRvJttQDQ+B+YB3ipP+fO39ZnmBC/R1E4CSxjkiv74rt9LaNjVMMcmXMkLgs6xrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601380;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-	b=A8/LZNnfErwEjZksd48jgMI+lQTItttciNGege3zL7xX93Q/lQns67L81JetAjdxFDtb
-	 Ws1xcCds9QRSqyC6zzReAbr6h3gZAHcxf9ft9cdndokVnTN7rgPZbwjvEl6TjFFRB2NUR
-	 MrgqucYT4KeZaUJnBIzOimNM60vN38tEtZk+JZI3wEACmYT0WZ4jzhLxdj6drrlDOrr7M
-	 NAH0Gfx9nK0jqh5gTVGoiarLJcjJjAW+xxnP87PnbfoJvqZwtROq7NdpzUvSp/u9/+Ddh
-	 4LugweGEkHQbVhiKK1KKEbR6wn6Q0WH0+s5qsrpDNdfVobx2abH2GXubARK14+obFhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lt5F6g+5;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797601679;
+	b=4SI1bv5LgdYT8uHhyrcsHU071pkrwRnfkIaMJrJs+l1EZyCiPbZ0/eHRxIHZZe7R+Dnd
+	 FWzyqmuhLgU+4Emr1Tye0YR+lIXu8E16Vcyym7qUasF44DXviMhj3EfZer0arVO9cb20z
+	 cCUbwQTjPx3WvSccZyxD5R8jM7tbHcjnJY9xW0yF6efMwO4UjEkRBPGeYgB25Z6t11jRu
+	 18bS3uIvA6JeoGrLF3FgVPTFarmiB+vQwKaPVfgcfEu60kFOju6+PntofHF3a7WXpRZwN
+	 eWxcU7h6ZPyGgAZ2SKU+KEHnzEXtzMdPEo1IoanQZf1i7EHsWn5nGTALvM4u6O35Xsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601679;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=;
+	b=47Vp1qVEYkm0r1BKwpVHDZIs+Hk4qMeh2hDvNDWbcTP5VsfWCN4BHdeUKQsDn6MqoJZX
+	 cYTZZ7yycqLuMEyeZtCYH8ikzFnA0lB0xZesJJ1B7LpOszVmWcRFRvNGmE6pwIEglCZXT
+	 gJqDob0eYxJ2XJEUVsfMdREW80sG5cCXDm39KERS44OxmN+dkgP18Ktcg1A3jEvPmRhvk
+	 nBEh8SfrU6tJehzcaDfl8rJ7mO1chHAE9W2zTA0MhhoYZlljV7H+kHrlO/LX6whBbeyl9
+	 9YBtrShP4rgMPlLYCPxTx5JJFX/7WOyOcmqmvlakkNmYl/Twx4bQVar0vBZSLr+sIZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMrCtDdU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CDF606A334;
+	Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMrCtDdU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797601679;
+	b=LR8P+1QB2OuOLbgETUp6/tgN1ywJP5rNdE2DEZ1dn+P5TlhhWe3zH2W5NBj9obVM7fQA
+	 xSATA+9AgUchHeEdSrwhpF/3IeI2N8eHFsPOi3CW8KzyXqgqqFviY+dtKN5tPF7dPnHT8
+	 N02n7O9be1b0cL47TT47VkQsABWTwNYKWlktTeE5NWx/iAvQ11v/O74zSi5Axq64RqbKV
+	 r73XPGyilgAL64M+Fp+qP5/AsW8FyTOwTg51MiEUKtOpIllnwYY/pEmZQHKGndPS86tOV
+	 UXqpz20P3b9bo3X2eN7H/Rm4I9ykTtCvawPIoh94icLV2NHGu3WD8sfbQZfqIyNswyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797601679;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=;
+	b=lZQWJ7WokUrG5PqSETHYKzbHVuykdr1AtjSSHf/4z0HioxPRdj288GAmO6nioSZexaVc
+	 8DMB/0bV/yyW0riHv9lXWHRd9f7ftmjhw1T9kRxCMUusr3Xtq1EAycKNoKNfGTpssq6Ot
+	 w1mp82DbKcdEc/j1RGGRO35lTjmYUiLQzJIfx3MNccUvOWFzsxidanGDEaYjvYy2NQlNr
+	 vW/72nn8uYmqYMi6FZAgr4w9eKck2Z3+7hMRmsab6M+BjCvQ0MdzWsQTzecMIRxxry212
+	 QQDlVFaiE8e3+PnJ+BB7z97cxQVBfNHQX43ku6CwkbrE6ffMyoEdwxeSOHdfI33Dcpw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA561606A338
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA561606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lt5F6g+5
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso18228785e9.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:42:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797601378; x=1798206178; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-        b=Lt5F6g+5R1IKBVDmnppDKb+t2reOsF16O616C3945dh1scJv9qW8apKOFsxBKFlsjB
-         dIodhUtLgyGpj4AqGfRVbglF3eemtWqrW4IZuPxT0OXzvNwlzPQUTcrbkdAbSw1Q3S7b
-         FSvUtzcO4WuMr3KMbHa495dF9P48cuOIWhhtvdnKjFXnBdALy+oTIvN6U2CH7kRYsB22
-         XhwhJJnOPHBDAV9Y5791bTN0DQtyRuBRuMd4iQN1HGGsbqXTys+Jfw52dSVpZwvKqVUS
-         74it0gri1zWgir8OsCIWanpLVp6dMSnIX85ixfQk3Weh8BOEMK7/jeYPM4PbrzVePYzU
-         As+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601378; x=1798206178;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fJWIiwKixpI5namsUaw6Em/YEk5k7gU8F36MTHVSVpw=;
-        b=jfJu4OV/4/3lqZ7FGZUa1oDc5ZFcJ2IhCP1URNTMYvB2iEhw7zm7IAXHf/ASGiqIF6
-         cJhDkxOLysIWNuMGyKcYEBr2h2dkv9vliyqJW5X3r3FU4zOmj8jbZu5KOBWIHY3/ARmE
-         gD7PfcBAOjhUc+3gtFwkhO7jyhbJPUG6CQT0IjvrGDTsEgVS5Y+0D3QYxpEpXS3NBc06
-         MixSP3OQI8BS2nPedV6kCvNf+wEoBf/RFhMwdivMFdsBNpqHy3YNooili7HXeYuhJpwc
-         FG13SUTjIq9GUMQh1Hhc5dFo+3TgzmX4obCk5pl8TIdKtrLt1IrXSAYf2Oa0vLI4PtGz
-         aHSA==
-X-Forwarded-Encrypted: i=1; AL+hErGALUw711lzQKsZ45n8Gz+c6MXt8gpK/D8Mtsn9DJ3S+ZV9wNqSIctFFVy9hhsbHR3pIJ/0tDRqekS+@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq0SjHsPRBzzXlhN9fxthjTbRNZUVoLjM5TEdTrtPjNHWudb+j
-	jYgpbK7gde4D4eDipt4HwioZEKZTK5gineeDCG2jsgW/uNEOXMQhIKVu
-X-Gm-Gg: AZFdTZft3uk18nd1D9sCUG6vTqCMW2TvA5ffFe5zxuSnghl7DtCfU9gb20LDUUhTYcW
-	qJ6yD4GzH3Ekc0Wb+83GL4JSB7Ddcp6hKHrCPPRoQmrKbUlcmlkKVT1ttXF6zDS2PtvJUDSSVKy
-	AOAYZUgc/nLzH9D2PB1BVqPCgQffoV732jhP9a8Nd3jXyqeRnmiklRh2IozAlxDwd2Z3Dg8Y8X9
-	RqK9YM3c0X/txlA6loYfx44C6vQm3mfSXbwadSHZVqLU8Pa0OKsZkHtClpfOPY0snIanmmSnHnh
-	3g5WqcCv0hlpptJxHmFASs4rUMCqRmX3Ce+zL31np558471+iZXDgz6SDyICdvz9QHc2AiHrNNu
-	lAuEU5Ynjm1ugwagWZhVCkO1YuX3jzmH0Ky4tsx5Y6a90pYdpxa5RT1g3YiSl6zJITw9P+xR7+Q
-	orruuRMX/5aWWCcA77OngrqlIYgijvSn7TINz148AQCCEhhtPQLg0dBlMQy7af/4fj+jQmibYx6
-	jJu/84EhQNgTgPIP7mlbMdi4jA2yLF3jdeLBuZDJ2wWXWJ7U8lO2kaUDO2Dxh7C+G4YziMr1bWQ
-	aQS7tE5zbEZ7Ed6rK+BLJ28VGUQvCZPgjnlcO6agvXA1KUGTs4a3l/+tCQ6o7z7mc1uux5OcaJF
-	exrYAfuLWx+w=
-X-Received: by 2002:a05:600c:474a:b0:4bd:93ff:caad with SMTP id 5b1f17b1804b1-4bda5f73518mr36869435e9.33.1797601377978;
-        Fri, 18 Dec 2026 05:42:57 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ccf6:690b:d30c:896b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfe1070sm350790605e9.15.2026.12.18.05.42.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:42:57 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 18 Dec 2026 13:42:49 +0000
-Subject: [PATCH v2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
- support
+	by smtp.kernel.org (Postfix) with ESMTPS id D99D81F000DE;
+	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601679;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TMrCtDdUlLMHjaYKDW2QZqlxyxqtrupQo8+HhcDHBSbScf8SYvKYwAoUyhhGYvdBz
+	 JwOIUYDxIP7EL118HOC3mu3wuzgURCpRqHGvNx6yOHPD8VFbNC4HuUTeH/omrhKG3k
+	 kzFOVjjM8D26jJKT1ib1NVtmlNs917MhCsVPkUVEONLRu3zwl9G4M6lftZuUcIl1J0
+	 p30FYzCAkTHO5aMsScBRA0eTr+nD1ek+S1LL3LY4fcuhxO0QVSDR0c+qXKApvNKE4+
+	 y3GoLC8XuekfzyPGh1FRYkV6cd3O1Q+vgyvOSGV13y2gI5D5sKdnhjo3Tdo1ZTgdjb
+	 Xv4PVxQH8ss8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 62AFB552DC;
+	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
+From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
+Date: Fri, 18 Dec 2026 13:47:52 +0000
+Subject: [PATCH 01/20] dt-bindings: display: meson-vpu: allow RDMA
+ interrupt
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,91 +84,76 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=1465;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=+2LoB5LUnbi4MzZhRHp8I0NprjD9eIoOnf1aLW0y+PA=;
+ b=JQgCBUOmmmVAt8lWnkKLDKjNS2uB1uIbUqBB9RnNcFtHtuaeGDGrQtboS5EDoUbxb42rqiMEI
+ BhH8vexvMH8A83+IEeC02ms2LMv6dPVI/eUKQT58262g+z36jNTABDR
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
+ auth_id=1920
+X-Original-From: Ao Xu <ao.xu@amlogic.com>
+Reply-To: ao.xu@amlogic.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-t2n_serial_bindings-v2-1-043164b3527a@bp.renesas.com>
-X-B4-Tracking: v=1; b=H4sIAFg4JWsC/4WNwQ6CMBAFf4X0bEm7QqWe/A9DSKELbKItaQnRE
- P7dwtGDHuclb2ZlEQNhZNdsZQEXiuRdAjhlrBuNG5CTTcxAgJIgSj6Da/aPeTQtOUtuiFxpaFU
- PpiwqwdJzCtjT67De68QjxdmH9xFZ5L7+9i2SCy50pc5SG6NNcWunPKDDaGLe+efe+C+4WF1JK
- G2HAr4F9bZtH12hTAH8AAAA
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601377; l=2354;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=iEOJgMRV66l3skJr5ayFlrtxeQo2nQ0C9Xg04u/FyI4=;
- b=RvO/xXsf2pwQ4+gzSc55JQUlmp0o4b8Y19NgBCxT2/j57F/rBA0slstQ3h8j6kG5+GFqN9BhO
- 2WdrbPXxd7eAT13fv55rKzb3Jk2TTGB8W3siqwQdD0UJEfyqXwtQ8qy
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+From: Ao Xu <ao.xu@amlogic.com>
 
-Document the serial communication interface (RSCI) found on the Renesas
-RZ/T2N (R9A07G076) SoC.
+The Amlogic VPU embeds a Register DMA (RDMA) that can replay register
+writes on VSYNC events. On GX and G12 SoCs, the RDMA completion
+interrupt is a separate GIC SPI (SPI 89) in addition to the existing
+VENC VSYNC interrupt (SPI 3).
 
-The RSCI IP on RZ/T2N is identical to that on the RZ/T2H (R9A09G077) and
-RZ/N2H (R9A09G087) SoCs. The only difference is that the PCLKSCIn clock
-source mux has an external clock input. Hence use the RZ/T2H compatible
-(renesas,r9a09g077-rsci) as a fallback.
+The current binding restricts the VPU node to a single interrupt.
+Relax the constraint to allow one or two interrupts, with the second
+being the RDMA interrupt, and add interrupt-names so thedriver can
+look up the RDMA interrupt by name. Existing DTS files that only
+specify the VSYNC interrupt remain valid.
 
-While at it, drop the redundant "# RZ/T2H" comment on the fallback
-compatible.
-
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
-The RZ/T2N (R9A07G076) SoC has an RSCI IP that is similar to the one on
-the RZ/T2H (R9A09G077) SoC. The difference is CPG mux lacks an external
-clock input for the serial clk(PCLKSCIn), this difference can be
-handled by cpg driver. Hence use RZ/T2H compatible as fallback.
----
-Changes in v2:
-- Updated commit description
-- Used RZ/T2H compatible as fallback as IP's are identical and CPG
-  mux difference will be handled in cpg driver and dropped the
-  patch#2
-- Dropped Ack from Rob for binding patch as there are changes.
-- Link to v1: https://lore.kernel.org/r/20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com
----
-v2
-- Updated commit description
-- Used RZ/T2H compatible as fallback as IP's are identical and CPG
-  mux difference will be handled in cpg driver.
-- Dropped Ack from Rob as there are changes.
----
- Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-index 85ebb3056066..b5a13700d5ad 100644
---- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-+++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
-@@ -25,8 +25,10 @@ properties:
-           - const: renesas,r9a09g047-rsci
+diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+index 3ae45db85ea7..808b00dbe226 100644
+--- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
++++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+@@ -75,7 +75,16 @@ properties:
+       - const: hhi
  
-       - items:
--          - const: renesas,r9a09g087-rsci # RZ/N2H
--          - const: renesas,r9a09g077-rsci # RZ/T2H
-+          - enum:
-+              - renesas,r9a07g076-rsci # RZ/T2N
-+              - renesas,r9a09g087-rsci # RZ/N2H
-+          - const: renesas,r9a09g077-rsci
+   interrupts:
+-    maxItems: 1
++    minItems: 1
++    items:
++      - description: VENC VSYNC interrupt
++      - description: RDMA interrupt
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - const: vsync
++      - const: rdma
  
-   reg:
-     maxItems: 1
+   amlogic,canvas:
+     description: should point to a canvas provider node
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261205-t2n_serial_bindings-692b6f2a5480
-
-Best regards,
 -- 
-Biju Das <biju.das.jz@bp.renesas.com>
+2.53.0
+
 
