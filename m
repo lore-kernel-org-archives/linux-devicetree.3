@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576080;
-	b=VeLSI94c8cGtddsSloHkuZPVnstsVWj52kkTBvZUMu0k7nDK//8Fr5pg48vUCg0n9OYT
-	 +7MpCtXDDPQlrIbO7aOHNWyaf7mBk048VTewCfADHIJmDcE2dNqZFVvKLtwy4fu3yLyZI
-	 V0UE6gd1ljlmwzK6se+9X9jqNfJ4snz9z9KWAc8jj9Ai1OeD2kS+W/cTn6kAjdLXeiLrc
-	 J2WjUIHprmvTGCVDK/1g9hhVnAXwWHsFpsi4TAnZxzZ5hByMdkxlRBv9WUPT8e10dhLBR
-	 xu+W1UvgYm0278reKn4AtqvEticMIVc1eFn8ZqMpKmVjrmScfNo/U/NKuobCCzVIVYw==
+	t=1797576086;
+	b=TIuEHrcJCWMt+ZIuxKea6EahOLH4FpX85NxQwuUhpMt/jvqMAnxeyMRrc5tpBmHckxxX
+	 jNumJOBwyHAbXgqqZnisDuVSMTGfeThmKvRErAp+ttJshxhKh7kd1bKb0zV/FLRYYnLHU
+	 gl8p1C69nBgg5whmaRsfllOQPVU7epn5DKxxw1r/3jnEaq62qQmmXZD3dkrwK39wyTk9l
+	 SPNrwT42ZCC6N/0gEGF4j/XFw9DCxR8HPW+08CKLMBV8Sh/VStC3U7dM3mvxO1rBotApy
+	 Pg9XB3ybAlPKbTOCi8XqAD6/fTQvVwJzd7kz5/RQAwOpdLiTiKkFrqS71cw53bh1UpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576086;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WDSx6KD3g327l9PoVXpXFZQ88qS/z0W1ocOIC1nV6XQ=;
-	b=g3iJM3kJvZo7yLiyVD5od63ANs9BEIGj0f4S5S3r1LFwk5wKGo5L1UJpX1rhhDjeQJwy
-	 hRpu79BxSV9BJ2rww2kHPwGx1az39kRND7/n92L2QkcjpnZnnwwRaIiYHIhuQpg7QJIng
-	 zSRmcp+7WqQOMjSExWPJ3jmSaOfPpLoV7k5uodgCpxd3qgK5a22ZpBnWe+d7UINJoKWjg
-	 yiT6suzWAFTHhyqTjtGak88SFSO7M28DM0NtZkGHNxO4wFMz9c4aU1ecJ1L7xb1L5dpIf
-	 S+9wmZQa3SQeL2p/0EvNzC6uVBiNSBVenBeYRXM1mOnrUSNOXY0p/d9QU+IJzKuUvFg==
+	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
+	b=fc60+J3ueIrWJ/nXqWDATF7qNS711QfjMDKAFeR8Xl9d8ATYNc+Bwo3i3Z/RJLiAn//f
+	 k2IcTATMbmweF6vf/glLoFOYbTjsgIMN7dou1FqYjhyDJvGQ3fpJV3S7NTj984jmvhLVB
+	 7pQJ4pS7mLDlPQiBmcuUXgo4Fee/4x5gAhqwS8Gk/KlIFiU5/Bqqz4iM25W/XFtHeHyuS
+	 WS4vv0ZjgTUmjQOA847d81xYoWyUTvb9MNefQ13ubgk1vQsfLMZQvm+hgUNuLL3SPU+sh
+	 WuJUQJW3kEkPio7XvOexDmVoANHCdT5aUUiRWvXJ5/XSgHpBB+ZCjyy8/f+DTkry1Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJTR7Z0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67314606A32D;
-	Fri, 18 Dec 2026 06:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3056606A33A;
+	Fri, 18 Dec 2026 06:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJTR7Z0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97541F000D9;
-	Fri, 18 Dec 2026 06:41:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHxRqZP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA31F000D9;
+	Fri, 18 Dec 2026 06:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576080;
-	bh=WDSx6KD3g327l9PoVXpXFZQ88qS/z0W1ocOIC1nV6XQ=;
+	s=k20260515; t=1797576085;
+	bh=lcpoxSDXm/5jVlyOVqX852EnyC4JdJySiz5m86OvdcA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gDJTR7Z0BegRat/4n5wlIcnWWMchXhZarvjehC6Ntp8jTGIgBBZEML0b47CnsyTOj
-	 kJ1DA7zF65x/D59MnWDHFt/Wz5KNSRZS31MbrK/7rg3olNkDiRQVQNJ8g4L5vcY2rd
-	 mFjkhYJ4UwN2z4tDpXRVJV8HdZF9tlBk4T3KIKLG+JzmPpYe2Di/1loqa2yT4ZXEcy
-	 IGFCSbY3K2zR7szQ+6OXBr3r7cPIXHkTjULoVusoqwbY2cDtOYFvwwiVVRYKYLssJF
-	 Ps0rZHcp/srjkULS+eve5hbSCNiaGBK1JVYQ6eTShmTEDSeEPCSNYHcQNMvXxBeaOw
-	 ++mU5G4+v13tA==
-Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
+	b=gHxRqZP2UUU/5FfTP2p4ud9AwgNXSqFpG++BUn3fZFaHAi0+4Eai4lpAIVqbz7Ut5
+	 /nuLUA92nR4Ol9o5rShilO91Kdr7o8NJ9L5+nvjfyWasXetUQNOzMfDfFuhxehfN2B
+	 v+XfY4SrAyXAFToGZl8/ZDfkJWjKDIXK9QuPOMKYY47hbt2PvMCwmP6ZcfhIMKCXW8
+	 7BUjJRjPIDebdDdHwzhGjYNOrQuahh5ho+EZGA113dfR4RH0dLvqC/cnAfFC4WiwKe
+	 dqvwuGx+ZVMqpxmWpgerqq/8L6ZXhQQ78EacGaWauzBlsPMGm+kuCdA6XwUUKnwOXb
+	 Ie+4p0hDpLN/Q==
+Subject:
+ Re: [PATCH net-next v19 4/6] dt-bindings: net: dsa: add Motorcomm YT9224
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,11 +51,11 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Fri, 18 Dec 2026 06:41:18 +0000
-Message-ID: <179757607819.3147.14807482633590927221@kernel.org>
-In-Reply-To: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
-References: <20261215064004.2133749-2-kyle.switch@motor-comm.com>
-X-sashiko-severity: Medium
+Date: Fri, 18 Dec 2026 06:41:23 +0000
+Message-ID: <179757608379.3147.16722402046033837997@kernel.org>
+In-Reply-To: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-5-kyle.switch@motor-comm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
@@ -68,128 +68,108 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch takes the SMI state-machine realign
-  (yt921x_reg_mdio_reset()) out of yt921x_chip_reset() and puts it in…
-- [Low] Chip identification is now done twice, against two independent
-  lists of supported chips.
+- [Low] The commit message for "dt-bindings: net: dsa: add Motorcomm
+  YT9224" gives two reasons for a separate binding file, and neither…
+- [Low] The new binding motorcomm,yt9224.yaml has no `reset-gpios`
+  property and sets `unevaluatedProperties: false` at the top level.
 
 --
 
-net: dsa: motorcomm: initialize dsa_switch based on chipid
+dt-bindings: net: dsa: add Motorcomm YT9224
 
-This commit replaces the hardcoded dsa_switch setup in yt921x_mdio_probe()
-with values from a new yt92xx_series_table[]. The series is picked in
-yt92xx_register_switch(), which reads YT921X_CHIP_ID at probe time and maps
-the major through yt92xx_series_lookup().
+This adds a new DT binding, motorcomm,yt9224.yaml, for the Motorcomm
+YT9224 switch, which has 4 internal 2.5GbE PHYs on ports 4-7 and SerDes on
+ports 0 and 8. The commit adds a separate file rather than extending
+motorcomm,yt921x.yaml, and lists it in the existing YT921x MAINTAINERS
+entry.
 
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 82f364986aebd..5a811b53ad0a1 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
-
-[ ... ]
-
-> @@ -2328,13 +2328,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
->  	u32 val;
->  	int res;
->  
-> -	res = yt921x_reg_mdio_reset(priv->reg_ctx);
-> -	if (res) {
-> -		dev_err(dev, "Failed to realign SMI state machine: %i\n",
-> -			res);
-> -		return res;
-> -	}
-> -
->  	res = yt921x_chip_detect(priv);
->  	if (res)
->  		return res;
-
-[Severity: Medium]
-Is it intended to drop the SMI realign from yt921x_chip_reset()? The commit
-message says "behaviour is unchanged". It does not mention that the realign
-moved from the reset path into the probe-only yt92xx_register_switch().
-
-Commit bc686737f555 ("net: dsa: motorcomm: Resync SMI slave before register
-access") put the realign in the reset path on purpose, before the first
-register access. The comment above yt921x_reg_mdio_reset() explains why:
-
- * An SMI register access is 4 MDIO frames. An interrupted access leaves the
- * machine in an unknown state, and every following access fails or acts on a
- * stale address.
- ...
- * chicken-and-egg problem. Furthermore, the driver verifies the chip id before
- * firing the reset, so the reset can never be triggered reliably.
-
-With this change, the .setup path reads YT921X_CHIP_ID without a realign
-first:
-
-yt921x_dsa_setup()
-  yt921x_chip_reset()
-    yt921x_chip_detect()
-      yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid)
-
-DSA can call ds->ops->setup again without re-probing this driver. Take a
-multi-switch tree. When another switch is removed, dsa_switch_remove() calls
-dsa_tree_teardown(). When that switch probes again,
-dsa_switch_probe()->dsa_tree_setup() runs .setup for every switch in the
-tree, this one included.
-
-Suppose the SMI state machine wedged at runtime, for example after an MDIO
-error in the middle of an access. Wouldn't that re-setup now fail in
-yt921x_chip_detect() with -EIO or -ENODEV? Before this patch, the realign
-would have recovered it.
-
-This still looks the same at the end of the series. yt921x_chip_reset()
-still starts directly with yt921x_chip_detect(), and yt922x_dsa_setup() from
-"net: dsa: motorcomm: Add support for Motorcomm YT922x" goes through the
-same path.
-
-Could the realign also stay in yt921x_chip_reset()? If realigning only at
-probe is enough, could the commit message explain why?
-
-> @@ -2699,6 +2692,77 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
->  	.setup			= yt921x_dsa_setup,
->  };
->  
-
-[ ... ]
-
-> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
-> +{
-> +	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
-> +		return &yt92xx_series_table[YT92XX_MODE_YT921X];
-> +	else
-> +		return NULL;
-> +}
+> The YT9224 port layout differs from the YT921x family described by
+> motorcomm,yt921x.yaml (internal PHYs on ports 0-7, SerDes on 8-9), so
+> give it its own binding instead of extending the existing one. This
+> also avoids the dt_binding_check failure caused by yt921x.yaml
+> declaring compatible as a const for motorcomm,yt9215.
 
 [Severity: Low]
-This isn't a bug, but the commit message calls this "a data-driven lookup
-from the chip info table". The supported majors are hardcoded here, though,
-and yt921x_infos[] is not used.
+Is this rationale accurate?
 
-yt921x_chip_detect() still reads YT921X_CHIP_ID again during .setup and
-matches the major against yt921x_infos[]. So there are two separate lists
-of supported chips. There are also two CHIP_ID reads: one in
-yt92xx_register_switch() at probe and one in yt921x_chip_detect() at setup.
+motorcomm,yt921x.yaml doesn't seem to encode a port layout. Its only
+port-related constraint is:
 
-The two lists could drift apart when a new chip is added. Probe could then
-return -ENODEV for a chip listed in yt921x_infos[], or setup could reject a
-chip that probe accepted. Later in the series, the YT922x patch already has
-to add YT9224_MAJOR here separately from yt921x_infos[].
+allOf:
+  - $ref: dsa.yaml#/$defs/ethernet-ports
 
-Would it be simpler to reference the series from struct yt921x_info (for
-example with an info->series field), so the chip is looked up only once?
+It already covers parts with different layouts under the single
+motorcomm,yt9215 compatible:
+
+    - YT9213NB: 2 GbE PHYs (Port 1/3) + 1 GMAC (Port 9)
+    - YT9218N: 8 GbE PHYs (Port 0-7)
+
+The tree also doesn't seem to have a dt_binding_check failure today. One
+would only appear if motorcomm,yt9224 were added to yt921x.yaml without
+changing the compatible const to an enum. That is a one-line change.
+
+The new file is nearly a copy of yt921x.yaml. It has the same reg enum,
+the same mdio and mdio-external definitions, and the same allOf and
+unevaluatedProperties. It also repeats the single const compatible
+pattern, even though it describes a "YT922x family" that the later driver
+patch says also includes YT9228.
+
+At the end of the series, the same yt921x_of_match[] in
+drivers/net/dsa/motorcomm/chip.c matches both compatibles:
+
+	{ .compatible = "motorcomm,yt9215" },
+	{ .compatible = "motorcomm,yt9224" },
+
+Could the commit message be corrected? Alternatively, could
+motorcomm,yt921x.yaml be extended with a compatible enum? With two files,
+any later fix to the shared mdio and mdio-external definitions has to be
+made twice.
+
+> diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> new file mode 100644
+> index 0000000000000..3438627aa9f25
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+> @@ -0,0 +1,140 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: motorcomm,yt9224
+> +
+> +  reg:
+> +    enum: [0x0, 0x1d]
+> +
+> +  mdio:
+
+[Severity: Low]
+Should reset-gpios be listed here too?
+
+The sibling motorcomm,yt921x.yaml documents:
+
+  reset-gpios:
+    maxItems: 1
+
+Its example connects the switch reset to a SoC GPIO:
+
+            reset-gpios = <&tlmm 39 GPIO_ACTIVE_LOW>;
+
+dsa.yaml#/$defs/ethernet-ports doesn't provide reset-gpios. This binding
+also sets unevaluatedProperties: false at the top level. A board that
+wires the YT9224 reset pin to a GPIO and describes it with reset-gpios
+would therefore fail dt_binding_check.
+
+There's no YT9224 datasheet in the tree, so this assumes the chip has a
+GPIO-controllable reset pin like the rest of the family. The driver
+currently resets the chip in software over SMI, so there is no runtime
+effect.
 
 [ ... ]
 
