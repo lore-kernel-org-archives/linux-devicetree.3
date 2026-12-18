@@ -1,124 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585013;
-	b=RkMIjYjCjSOD/bh4PyjWewKFURB7Yc/PuNVfKz4NWoRLX4PzbnURWg834bVM2/fT0Sc7
-	 M79Gp1IFUldVDYQhd4WdKbeoQysmutrNlidJog62UaTwracc9nC+7Ffs6eh7hAWjhtZMa
-	 DJNSCzpWfEUoCwz0Xsjw+SA91tEwFYK8IIE2eXXhk/uAPkecHbkHH+/lDJeNyOjdhuZ2o
-	 Se6i9bWBFYtn+l5G6JHFvLwhqrw2lnvK9y5f4KPrWyutYV8abNHjkGSljL1H6m7BfA7ig
-	 EMtseLlKRx4Kx11ghhw5gkcVW3Df/H5dPxUPwFb69kcGcZloCT3gh50Gm8sNK1PxRMA==
+	t=1797585087;
+	b=V98M+HYo7PyPYf9aGzw05z6cM+0X63h9RHLwKY2XQAFdQ61qjmh2brOV5o8wHZwZSLel
+	 BDAGxsezAIEtmZ/c+rWVyAhTLVkHj6ys4rwHtqJrP3nDJtvo8xlEZ+zQ2eem3Wj5/2G+x
+	 wZXRc8ka1mqYxnKFzl9QrPmvptQEFsGpxQKlCN8gUNnPkhXxhf6cl36j/G3oEBHG1xfVB
+	 2LaJDLVf/URzlimQ3O6k/8StL/faHvkqBJHfGLPZNSLt0wkkxnbmE3arM58uzS9JzNHL0
+	 8ReZFyvMcXdWIkEQDNBrFu7KFfSUt+zEz7rfkpFPRgIShvD/tqKX73Y+w/CF0nnarzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585013;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-	b=mUulrmb8HMORVxJ1pIJxzM37de0yNf3moxAyZFmmLaskDxzu5B0Ve0KQhi+Kd8b3se3v
-	 Eu5gFu6qO8yWfF+6wfckkTtILadI+P3Bt/PjUdpJ3RY70s2igwe4wJJ7akJ60/jWpISKO
-	 hLoxOR4OF9EIECJqLzPCtFvSDhFY/lv9Kdxm8mkYqHaNn9XlubSlyirIEGAPiBkSiHVmI
-	 ydrhX3Em6uLcQYf1otzQ4/nGO6A6oxmLM6/E7cJQKFl1pPFu9wQREAV2zHY5/w0TBdZzH
-	 WL2RK2DsWzjcGqn18/PC2PTkDBclkWbUqZzueOclwo9ZZyfr4+DP0kOFOR2aDnLHGzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585087;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xdsVWaIKEeww7f49uh+Flp2aJDF0gHOeIjEcARJVvAw=;
+	b=WUhADed2Lg6TNvKuh66BFVog2q+D5Qz2/ZGir/0yJTYwu1tLYOKRodwARhHlD8xKm5UD
+	 Lje+Sv2RyuYzpOkE++sipylXDfbY7qCgGWDd0SFPoMbkYc+ba/yXz2SNUr8E0qTBegXnq
+	 Ft/d//IvjFkxgbqc0v2vjAKG14tKdVEms/FTBKM6s3/iaWSnjAAyzPAnRB68izTV3TDnJ
+	 SPXqzKm+k2pE3mDzfrOKCLLM4LmgTL5x7KuQgCAal8xcj725iaKl8ZFrhYj3oW3NNbQn3
+	 0GEpZdtQ121jM52jMMLxf0+6K2g44n0ZJltrZd6Z1+LnJUAr7eMB/eiXQA63VTuwfqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9kL5L1C;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhSF539Z;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GiyxssFU;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FFA606A331
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FFA606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BB606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A70BB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J9kL5L1C;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XhSF539Z
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q4dP3189068
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:10:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=j83JJbB6ObSTNPoEE3JjMCiD
-	XgyXW6zrL+MLvjiTQ78=; b=J9kL5L1C+tToo2fmnsebAnX/CtUCqhOm+3z9uld5
-	OY1+sT6QMtXvol2ZKPVnan1MihyBXm3MF2C6IlZJO3PCawfMYq4v87UbBJLkJPhi
-	qMX3r66vZTqwiK1oDeFggPLTj8/U9x+1uVJfaBZeo3Y9w4vGdouFEoAmPR8MSBLv
-	dAklRgm00KBNVCOYsSA3RabSV5A0xEGNZm49B5YnPTtRE44dQGzWEpJvLcegwN7J
-	QV3fdxI/4x+22xPzd+lYUSCa3v+VvmQy69YOxdKwhyszRIhwhpaN7gB2CKT6U6Yi
-	K7hXfcQ7DdZKMmBNQRqQloU8ShIgCFYeM92dwv66UM3Lsw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm313egh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:10:12 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f5844e383so332956285a.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 01:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GiyxssFU
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so1284547e87.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 01:11:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797585012; x=1798189812; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-        b=XhSF539ZFvqDCldwlv3QtXQuaVvHAuGjOoMnGSV2MvUbB5ZgaPqpO3ybfOEgBqcsvX
-         9cftCoGv9JeIFe6oQNMbpMRGpnkXl38Mj8NfPDqHakGlbKFV5WlPGjjO2H/YDv4ZSdGE
-         H+ELUNVCTRgFbKpK/r/RPykDYkJerG/Z52cVFcqlQtTwHOAknCOTBVJRufFhEnSm+lYs
-         7lmojYmlIzco35GyItEC57+IDyfVvBvQ3M6Gi7iZWlmCJ5zdsb5bq7ag+xqtqqOAVNwM
-         QJLsHvrY472J2MUEvnQ1LdiF2O5eq8PiJ/DqqI0zS+FJ3+0Kig9dn/pzeZQN6NzfybcX
-         ogzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585012; x=1798189812;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797585085; x=1798189885; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j83JJbB6ObSTNPoEE3JjMCiDXgyXW6zrL+MLvjiTQ78=;
-        b=ipz+p9cTdTNzMs7EzJ7bsX5H2qYC44M5eGU/uIN1e6UngFtaxieCJ0GLjgrc0AboYz
-         kKklO1+EU6YtNw+Mgc5RxtMA0Rdz2juffg5VZ8zobLYvgHd9ZqFtRKoh6+Ti1OvvGTzh
-         xmr21RMXIlaNEy0O1bBWjtGjBa1pHOwLV668mpnDF/cX/pGF9btc47AHTTodlqScSSLL
-         WITB9Q9Z7hWAeNsG/9uFuGOoNMh3xGU/P3WWmlHCQ3nSTcY397bYTxr+x6sSoy0V7bRL
-         fLZlAhgtNbzg9iCq3JELL/6r3Mok+YtMitFF7lYhLu5eeuEQFpOOAuhaTWr1HAdPCT6b
-         mEHg==
-X-Forwarded-Encrypted: i=1; AL+hErEiZwhwyzougjswoS3G8dctiqV34NMRqd0pdE42daX6m59RDyKxGPLWoyso4zDfUlYXCJjyF1ITIktF@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqnqWm5yUjA68gMjOSLv+IT8h0g48J4cW1p1IJMaisasafqnTL
-	AqiB2ud64CDkg7/e7qMYVQk7Z7pyqu/BMTqCoT6Q/W0upChcJlwTe2L4hC8fcAww6Ic8yaFQk0M
-	eMypj/ReaZlq6QaKQty/4iQvZlVfrCjamXKY8cb9hXokp4MF3X44Mt3p5u7ZKPkTb
-X-Gm-Gg: AZFdTZedFzwmY/5iREopo49xM0DdL6V+8FMfd/MXEPkXmpyLLuG01HcbTkb75HhyuMs
-	/IKv194cT4D12Sctw6qqVWSQrRKW+LMlgi+VhjRBF7P0cdHzUlsCohRysQd3cloKFZPFlwoNIkD
-	HaUeGenpnwPcsIpQaF5Z0Pio+k9WYaQ3B83JtommRisFPJcTEW386RnfRaqVRwtUfGNmrOEs/AO
-	SQp0YdAMcDkbv42Yljb93m8nQnd631EgcNazMaoUqwt8nSxwPdmZIps9K/uLgdxexIgc1GE4lou
-	zCUoJkd//qUI11yHFfFxpzuIVGWn764QBfN0b9GcdUfoWHAjjm2vfvo0F907qhRkDef6EyrpXHL
-	WzNXn+qfonGFzHbe+hdgcOlfD08eJCgMY80gfV63cpQKGc4yJyRvWkgD4ODS8gV1nTfX5iWibGQ
-	g=
-X-Received: by 2002:a05:620a:1a1b:b0:947:7857:bb73 with SMTP id af79cd13be357-9504e48e14emr314677185a.63.1797585011754;
-        Fri, 18 Dec 2026 01:10:11 -0800 (PST)
-X-Received: by 2002:a05:620a:1a1b:b0:947:7857:bb73 with SMTP id af79cd13be357-9504e48e14emr314669085a.63.1797585010807;
-        Fri, 18 Dec 2026 01:10:10 -0800 (PST)
-Received: from oss.qualcomm.com ([188.27.161.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm31476195e9.0.2026.12.18.01.10.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:10:09 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:10:07 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] clk: qcom: Add Global Clock controller (GCC)
- driver for Camano
-Message-ID: <ywr7eu4cgjsfstjijkjpcn25reuv3jf2gfgi5uezhkimyurzsb@uktylbovbuo7>
-References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
- <20261218-camano-clk-v2-2-7c392a88448d@inferno0230.in>
+        bh=xdsVWaIKEeww7f49uh+Flp2aJDF0gHOeIjEcARJVvAw=;
+        b=GiyxssFUoDx3ggVyahKi4zMKeT21RqO8ELNb+IC7zv9I3j9zfl5XQFfQDNfJc/BDx8
+         GeZ3hRtgnWMTO0vL51WmSOF+f7OzGyhNwCwYfS+dAeNfoeGUYyte2EnA+BtTy12Sp0Yf
+         jqofCco8CCYhPodNfAuedFVFkk196i77JNJkogYEofQ5kXs+QSrcl2ecHdw2lRKOjx6b
+         D80bmGkTgHH72GsVk9L/q0ifqxNSBNtUIsqQBmiCKHS6+Mb5wEn54h+N5uAZ34BLygyI
+         e/O5NkLtwK8OfoH4H6KTW6QNuv725F1TETP9KksReRDA9VWCe479S51aIqEzS7dMsTp0
+         QB8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797585085; x=1798189885;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xdsVWaIKEeww7f49uh+Flp2aJDF0gHOeIjEcARJVvAw=;
+        b=geZe5p8PqIQhwIdrs14YirNMrsPQaXuf98k/gB7K8X+mwHCgVQjUrECRU8hWiQW5E1
+         EHDcazm0ScJFC34RS3pCl7PbvqKJ1emu/DRQakGSsYHSdE7TddoovIZvGQGnbLRJIgPE
+         nMX+my3C8iJiXtwg+37CS8DndwkbeoYg4Fpc3DuJlMTqCWpEr/hHIornuM5WoU76cJi4
+         16Nzdp2dmlWxCmFYRH8S5hJbN4rzMiYDXEI4tY7r3zSE8Hh/jrstkmCQsaF9C3X8skEs
+         TMDuuXa6R7+df7fvEPcVnNlhHU9F/W9xT9FGklpKh/6eudWDMRmtnRhBx4m/l01K2crd
+         3ycg==
+X-Forwarded-Encrypted: i=1; AL+hErGWrHVL2YjYAb7pj6rBxSyhIc3gFluN8EfiKrP8X8YtIbUQVNFotEpTggyzoi+p7ZEMZhMx2qfUI1RE@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4GXtAcULMOfw9V4A++UzeflfT6cB+hlj+Xlqt0zw21PVyTq7s
+	eTvb8B586CJTUAS5scVOD3GtWgRRh4IhcL+Y0Z1T4Mz6fOtbqRvfRl5f
+X-Gm-Gg: AZFdTZeAw0xfCO4oy406EQYaDb3twWgvkZDAjHQRV8j6FXJmXHxrGZPriXd3iQIWpQB
+	aFGGuHW3P0P7Jz/p0N4pKolfur9EYaKRXatdnwV2aOj2ASLaZ9nf7nXwcPg2WhEMg7LFDU3arzM
+	CUg7A2m8F29rQRAW0r0zDvl+yDZoDysISUARzVpDiRhuEtVTyecvBBXoRORaf3qgk/gANuedPdb
+	+PGDWsLd78Lh9wrlPAL851uq2cNsSGaOW5Xj79s9sa2TMKQxROCOGEGxslz4UVCar3uLxgTwVCQ
+	4+sKxCDqYnsJxUwsurHFcBEPK1hRHIDtHCP5BagmKfshQb7zRc378S+QBNyOgFXhl/Ijw5sEAVQ
+	Um7Imr8nn1WwI2HmTLB48cbbauXhjusrVF2RBG9yE+ncsirlngyEk2kNTJ68pSo9KKCvyEnuJAq
+	MB4aUW2fK+4XPZNw8P9eEOTPj7iO0+jXxrEjwFdQN8GxTlzA29X7+Fc9Vy8KBy5pt4jNPFF90um
+	B9E0YvBLu6+o9QbbbwPLqVGSRvo5v5cIScYMII+GFJAn0NUuox/l9fac1kBurDPCSIdP2AZAiZG
+	7OTtnE6ZDB00HqQ04jIQnCKEpKRJ2eTiSlz3fcIbhi+P36GaUnSHyaodcvsAC5ZkC8niwoASVaj
+	6ET3jCx7SsK2KEExvkXg870NMNsBgYGM=
+X-Received: by 2002:a05:6512:308b:b0:5c5:6c3a:3bc8 with SMTP id 2adb3069b0e04-5c56c3a3e76mr437589e87.16.1797585084519;
+        Fri, 18 Dec 2026 01:11:24 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c56dccedf7sm277067e87.2.2026.12.18.01.11.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:11:24 -0800 (PST)
+Message-ID: <6b5117b8-80e5-4bd4-bcd2-0208fc512320@gmail.com>
+Date: Fri, 18 Dec 2026 11:11:22 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -128,50 +93,251 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-camano-clk-v2-2-7c392a88448d@inferno0230.in>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfX+ORQ6MRqmR3X
- 4oK6Z+p7MwEondyW5GfGIrxK2soQp3Ki8PkQnw2z+nnYKQcVXpnSYr+pCowSIBrCBwMwwMExzPE
- xg73p9nL301FNdLsM6qIOdt5sRGJ3XI=
-X-Proofpoint-GUID: 7dFwgtCjJQDo-sxNb7KtMsIc7UENhhiu
-X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b24f874 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=ldRzbze1mITh1Iw104YA:9 a=CjuIK1q_8ugA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzNiBTYWx0ZWRfXy8NfwreDOppE
- jbpv3+x8NTbBtzkhkBGId7FTOhxnE6YnnxurEA5wX+gRA8Fxcez67YH1FAx3ARnoBaAC2ea7x7B
- ER+toVibCe13ZdRESRSdVT/meeUAhltSMeNKII3UELa7NUeyR5s/RY6DaPH3Q69PdJRZonVPfF+
- /kels4/K8nE1bVYUUQySCaZcY+AVOxj1n4jc5RkWUw5xVHKJiTSYRcRmZPIrhCwvO39ewo3ADhK
- Zr6Hol38Hms3/TpijVBaU1agqLWkrY3iR6Aw2Ez2KTdM3yAPAnLrlIgVosjUvEmZZGoJUZEQNWS
- dvy9gaI//UMHSF/saefYWv/bGbScUachzCsZNWSbr7DAKS04zTRkAgL3j833VCh7SCW7XT8j4Fo
- Ax2AZACdx77HwWKf0m/oV/ej5jXHQrfHb/Gen+fHT+5FHFKV5hLEhGVV3U7oNq3YxZq6IvzYbo8
- c+jxcP9609Cci4VEijQ==
-X-Proofpoint-ORIG-GUID: 7dFwgtCjJQDo-sxNb7KtMsIc7UENhhiu
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
- clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180036
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] iio: accel: kx022a: support per-chip ODR mapping and
+ watermark callbacks
+To: rva333@protonmail.com, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com>
+ <20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 26-12-18 08:43:46, Aditya Choudhury wrote:
-> Add support for the global clock controller found on Camano (e.g. SM7550)
-> based devices.
+On 17/12/2026 15:31, Roman Vivchar via B4 Relay wrote:
+> From: Roman Vivchar <rva333@protonmail.com>
 > 
-> The PCIe GDSCs are not verified, as the only Camano device available for
-> testing has no PCIe.
-
-Values are correct, according to internal doc. So you can drop this line
-from the commit message.
-
+> Prepare driver for supporting other accelerometers that use different
+> output data rate encoding, fewer G-range entries, and a bigger FIFO
+> watermark.
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> Add per-chip ODR register value mapping, FIFO watermark configuration
+> callback to kx022a_chip_info struct and bump stored watermark to u16.
+> Also, add bounds check in the kx022a_reg2scale() function.
+> 
+> No functional change for existing chips.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
-With the above line dropped, it looks good to me, so:
+Hi Roman,
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Thanks a lot for adding the support for kx120-1089! It's great to 
+support more ICs which are used in real products :) And what comes to my 
+reviews, I have not directly worked with this component, what ever 
+information I may have comes from documents and haven't been tested on 
+HW by me. Hence, I may miss something, and if you think I write some 
+nonsense, please let me know ;)
+
+> ---
+>   drivers/iio/accel/kionix-kx022a.c | 65 +++++++++++++++++++++++++++++----------
+>   drivers/iio/accel/kionix-kx022a.h |  6 ++++
+>   2 files changed, 55 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/iio/accel/kionix-kx022a.c b/drivers/iio/accel/kionix-kx022a.c
+> index a132af87fb5e..870729cfeef0 100644
+> --- a/drivers/iio/accel/kionix-kx022a.c
+> +++ b/drivers/iio/accel/kionix-kx022a.c
+> @@ -296,7 +296,7 @@ struct kx022a_data {
+>   	 * concurrent accesses.
+>   	 */
+>   	struct mutex mutex;
+> -	u8 watermark;
+> +	u16 watermark;
+>   
+>   	__le16 *fifo_buffer;
+>   
+> @@ -398,6 +398,10 @@ static const unsigned int kx022a_odrs[] = {
+>   	5 * MEGA,
+>   };
+>   
+> +static const u8 kx022a_odr_regvals[] = {
+> +	0x0, 0x1, 0x2, 0x3, 0x4, 0x5, 0x6, 0x7, 0x8,
+> +};
+
+nit:
+This slightly bugs me. The kx120-1089 has a full set of ODR selectors, 
+from 0 to 11, so simple array, directly indexed by ODR selector should 
+work for it as well. I think it keeps things simple. Adding these 
+selectors to private data is a bit 'meh' to me.
+
+I know the higher ODR modes aren't supported in low-power moder, so we 
+should have logic to check the power-mode and decline ODR changes in 
+unsupported power-mode, or change the power-mode if high ODR is 
+requested. The kx120-1089 supports larger (2048 bytes if I'm not 
+mistaken) FIFO as you say. I think it would make sense to support also 
+higher data-rates for it, which would require us to ensure the proper 
+power-mode being used. In HiRes mode, each sample takes 2 bytes which 
+makes 6 bytes for 3 axis. AFAICS the kx120-1089 can thus fit 341 
+measurements in a FIFO. Evem with the maximum 1600Hz ODR, this means the 
+FIFO needs to be read approximately 5 times / second. It is rather much, 
+but might not be impossible, so I suppose supporting this could make 
+sense. That'd make it reasonable to provide the full ODR table, and only 
+carry information about ODRs which are restricted to "full-power" -mode.
+
+>   /*
+>    * range is typically +-2G/4G/8G/16G, distributed over the amount of bits.
+>    * The scale table can be calculated using
+> @@ -451,20 +455,40 @@ static int kx022a_read_avail(struct iio_dev *indio_dev,
+>   
+>   #define KX022A_DEFAULT_PERIOD_NS (20 * NSEC_PER_MSEC)
+>   
+> -static void kx022a_reg2freq(unsigned int val,  int *val1, int *val2)
+> +static int kx022a_reg2freq(struct kx022a_data *data, unsigned int val,
+> +			   int *val1, int *val2)
+>   {
+> -	*val1 = kx022a_accel_samp_freq_table[val & KX022A_MASK_ODR][0];
+> -	*val2 = kx022a_accel_samp_freq_table[val & KX022A_MASK_ODR][1];
+> +	int i;
+> +
+> +	val &= KX022A_MASK_ODR;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(kx022a_accel_samp_freq_table); i++) {
+> +		if (data->chip_info->odr_regvals[i] == val) {
+> +			*val1 = kx022a_accel_samp_freq_table[i][0];
+> +			*val2 = kx022a_accel_samp_freq_table[i][1];
+> +			return 0;
+> +		}
+> +	}
+> +
+> +	dev_err(data->dev, "Invalid ODR\n");
+> +	return -EINVAL;
+>   }
+
+Please, see my comment above. I'd like to keep this clean and lean 
+direct array indexing by having all kx120 ODRs in the table. I also 
+wonder if we should ensure that we pass valid ODR selector already by 
+caller. That'll also keep this as a very simple void converter.
+
+If all the ODRs can't be supported (for power-mode/resolution related 
+reasons), then we might either initialize the unavailable ODRs to -1 in 
+ODR table, and do direct indexing with check that the ODR is not -1. (We 
+need to keep the max ODR index check though, to see we aren't accessing 
+out of bounds). Or, we could add a sensor specific odr_check() function, 
+which can validate the ODR before calling this one. Such an odr_check() 
+could then be the proper place to ensure the correct power-mode for 
+requested ODR.
+
+> -static void kx022a_reg2scale(struct kx022a_data *data, unsigned int val,
+> -			     unsigned int *val1, unsigned int *val2)
+> +static int kx022a_reg2scale(struct kx022a_data *data, unsigned int val,
+> +			    int *val1, int *val2)
+>   {
+>   	val &= KX022A_MASK_GSEL;
+>   	val >>= KX022A_GSEL_SHIFT;
+>   
+> +	if (val >= data->chip_info->scale_table_size / 2) {
+> +		dev_err(data->dev, "Invalid GSEL\n");
+> +		return -EINVAL;
+> +	}
+> +
+>   	*val1 = data->chip_info->scale_table[val][0];
+>   	*val2 = data->chip_info->scale_table[val][1];
+> +
+> +	return 0;
+>   }
+>   
+>   static int __kx022a_turn_on_off(struct kx022a_data *data, bool on)
+> @@ -545,7 +569,8 @@ static int __kx022a_write_raw(struct iio_dev *idev,
+>   
+>   		ret = regmap_update_bits(data->regmap,
+>   					 data->chip_info->odcntl,
+> -					 KX022A_MASK_ODR, n);
+> +					 KX022A_MASK_ODR,
+> +					 data->chip_info->odr_regvals[n]);
+
+As noted above, I am not so big fan of adding the regval tables.
+
+>   		data->odr_ns = kx022a_odrs[n];
+>   		kx022a_turn_on_unlock(data);
+>   		return ret;
+> @@ -651,13 +676,9 @@ static int kx022a_read_raw(struct iio_dev *idev,
+>   		if (ret)
+>   			return ret;
+>   
+> -		if ((regval & KX022A_MASK_ODR) >=
+> -		    ARRAY_SIZE(kx022a_accel_samp_freq_table)) {
+> -			dev_err(data->dev, "Invalid ODR\n");
+> -			return -EINVAL;
+> -		}
+
+The removed piece could live in a sensor specific odr_check()?
+
+> -		kx022a_reg2freq(regval, val, val2);
+> +		ret = kx022a_reg2freq(data, regval, val, val2);
+> +		if (ret)
+> +			return ret;
+
+So we can validate ODR prior this call and have the kx022a_reg2freq() 
+never failing.
+
+>   
+>   		return IIO_VAL_INT_PLUS_MICRO;
+>   
+> @@ -666,7 +687,9 @@ static int kx022a_read_raw(struct iio_dev *idev,
+>   		if (ret < 0)
+>   			return ret;
+>   
+> -		kx022a_reg2scale(data, regval, val, val2);
+> +		ret = kx022a_reg2scale(data, regval, val, val2);
+> +		if (ret)
+> +			return ret;
+
+Hmm... If we check ODR before calling the kx022a_reg2freq(), then we 
+should perhaps use similar approach for the scale as well? I am somewhat 
+undecided here :)
+
+>   
+>   		return IIO_VAL_INT_PLUS_NANO;
+>   	}
+> @@ -986,7 +1009,7 @@ static int kx022a_fifo_enable(struct kx022a_data *data)
+>   		goto err_free_out;
+>   
+>   	/* Update watermark to HW */
+> -	ret = kx022a_fifo_set_wmi(data);
+> +	ret = data->chip_info->fifo_set_wmi(data);
+>   	if (ret)
+>   		goto err_turn_on_out;
+
+Seeing the kx120 spans the watermark threshold to two registers, and 
+does not use the consecutive bits :rolleyes: adding this fifo_set_wmi() 
+as a chip specific function does indeed feel like cleanest solution :) 
+Thanks.
+
+>   
+> @@ -1194,6 +1217,7 @@ const struct kx022a_chip_info kx022a_chip_info = {
+>   	.scale_table			= kx022a_scale_table,
+>   	.scale_table_size		= ARRAY_SIZE(kx022a_scale_table) *
+>   					  ARRAY_SIZE(kx022a_scale_table[0]),
+> +	.odr_regvals			= kx022a_odr_regvals,
+
+... as mentioned above :)
+
+>   	.fifo_length			= KX022A_FIFO_LENGTH,
+>   	.who				= KX022A_REG_WHO,
+>   	.id				= KX022A_ID,
+> @@ -1211,6 +1235,7 @@ const struct kx022a_chip_info kx022a_chip_info = {
+>   	.inc6				= KX022A_REG_INC6,
+>   	.xout_l				= KX022A_REG_XOUT_L,
+>   	.get_fifo_bytes_available	= kx022a_get_fifo_bytes_available,
+> +	.fifo_set_wmi			= kx022a_fifo_set_wmi,
+>   };
+>   EXPORT_SYMBOL_NS_GPL(kx022a_chip_info, "IIO_KX022A");
+>   
+Again, thanks for the patch!
+
+Yours,
+	-- Matti
+
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
