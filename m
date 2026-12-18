@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591517;
-	b=4BFiJOQI3CyONXTWQLDMBa6lpoiA4MervHEWAd6aSf4aGOi1B1lcY4VdeMdIgK17Vf3b
-	 5v7X5nEu66g+bEAvJYwIKhvzqHESlbsCT1g0df7HUagq7DDV9lOPEMb9bK9sdPnKQ4RsI
-	 Yo4JFfJFxhe/HtDP5BTxx36eEYR6tuANnU2RPSC16U8GACe7/OC+gMtuLx/32rPGmF4O9
-	 2jm6XBrOOSFTJP1MUzIN53gMJRLM0pZUr8K+OnzSYmcw77HmapQMFabID3slisGpdsXbE
-	 LhpnALHlM05pYRKJs2dfh4YT36PVpUKeepM49kN3DN4AGdc7Wt/Km7+nFDfm813VDtg==
+	t=1797591623;
+	b=GGfLjExh9mkRSGu9wRgkQCWiDJf8//JzSB5xdNOsSrR7oCpOg/L4+kYRkewVpfqx6kEJ
+	 SpG0e/B71XbtNxn2L9RYGwOAclKW6BncDz0Ww6qjTOmXs5rQqsLDFz3YRMbtFA82ghPql
+	 RV+fLQc/QuDwWwFo2KB03p1yAj2AyRBktZ9V8j3huq4HuxTsDv2Ivy2JA7059sBRS1P7R
+	 EXLWolPya/M5DxeBLb8dOxKSXRK4IfWM2Ido39Gd+SohUehjUdJCfNeK6XtGhccHp+j6B
+	 j7Q/8pzY26W8Ju3ZFKWBj2pj5s+dvUjqx85nZ6RBaOcgzocWbLiFx7CI0feFm2ll7Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591517;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=;
-	b=LdaBVq0LdSVxVpdBS3AAn5TdZB0zPydEjo2VmdRZbFOgcmYGM+/eTJ+q1bExubPhtzYU
-	 PmBgohSlF1FCbkDVJGke6Mv00QtHIUjPGSZ2AfQxldLctUx2trr1DcBFhWzIYDlioowcL
-	 6Biua/8s7pw/oWrvPdmMrwf6lydePmta9WWIYpbRdAiJRqGsE7bQ+Mw8y66TYaE74mohz
-	 WFDwzHvKBWwgaD5PFWU9rCLs3UVA8A6NBgXmUSDAtqwKAwP6nXfpAk2gpDyHBzLWExsCa
-	 gE03FH5uDdN3yOlyFQZSHaUNMzgfv54QIJLFAPJ3SwUA3ZRae+AGClTu938qmWIPdqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797591623;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S6RrCn0pSFcUHMUQsBMS+LXyFeCdjrmRvQM2mCHkC18=;
+	b=JNTDjg3VImkQp8bT5R/Zo7zyKiAdxZeWkS46Ie6/SCh5mIL3dqJQYsdLlxakc+Ta062G
+	 NUVtQWs1GNlRnPmpnL5urDW9Ch8tUTxxj3d27ALEE1fZEJdkbdD4EKoahKpQsdQvLHQSN
+	 t3NEDf7hBeNpsqyz42cpub1A0tQ4VHv2uh6JVcRnx/mcCitTnArhe2nHiKouvQXaprTVr
+	 /1tfcFX/yulhKrlFJgIX+FOajkTXhhoXib+E90xIJSBGcYCD3X9dei+Y1p6woGapREdSk
+	 5qRuatS3VgGklWh6daBGPHSnTJDiiijhulXInZ/9Q2XtX8SIvibgPeghuomI66S86iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="CDPA/I5+";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZwR0uyH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C387F606A32D;
-	Fri, 18 Dec 2026 10:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C387F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F70606A32D;
+	Fri, 18 Dec 2026 11:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CDPA/I5+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=; b=CDPA/I5+mquVCbAFDItrwuWw1e
-	g8u2fIv+TSscoSgMDE1Uhbo0eKRLvX/HUw6tGMdEfz5C7pbuQF/WnT/4ZoDH1PilwAf7+NyWIcHQe
-	Z8V5l2/3kl4p1UQzbRIzc6ayTcocm2YqoFjcRPyWpyGNIffQP5uo9+YUURt4DLh1Jk9Y=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeVfH-005sO4-TF; Fri, 18 Dec 2026 11:58:19 +0100
-Date: Fri, 18 Dec 2026 11:58:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alex Elder <elder@riscstar.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, richardcochran@gmail.com,
-	p.zabel@pengutronix.de, peppe.cavallaro@st.com,
-	joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, daniel@riscstar.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
- TC9564
-Message-ID: <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-2-elder@riscstar.com>
- <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
- <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZwR0uyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4391F000D9;
+	Fri, 18 Dec 2026 11:00:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797591622;
+	bh=S6RrCn0pSFcUHMUQsBMS+LXyFeCdjrmRvQM2mCHkC18=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hZwR0uyHoCUrET3czeIC1+14Y2NLVu+kHo4kfxXtx77V4z1CY1+lWf8u3TcKvGxyC
+	 d9RZUheGxjUoC5GnIl6tpnOAZvtglPRsQbJawDP5NM47s3FhnnoEZWQS+qxO9gkzbW
+	 dBeKmJCA0f/ZumFgVR3HDaasqqmaClN4ktFKHoItm1Bo/3mftbfWl2K+dP1WdaEj/V
+	 gD08xDD7ruGmXR7xQ4rpNQGp7TcovNnU0gfuX3/Uxk6qKRUYjUf4ed3VyNF7KUMKE/
+	 U6OY8PYNJxKbiXTOvD20wX4oPD2QN4WedepSFYA6a/YM73rdCyKP5iBh1Ed1hqzQIT
+	 SmoYr/nuYSF7Q==
+Message-ID: <sashiko-outbox-277389@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/8] clk: qcom: camcc-sm8550: Add MMNoC voting for
+ camera titan top GDSC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jagadeesh Kona" <jagadeesh.kona@oss.qualcomm.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-2-b4865dc93199@oss.qualcomm.com>
+References: <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com>
+ <20261218-camcc-titan-top-gdsc-mmnoc-voting-v1-2-b4865dc93199@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,31 +61,33 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+Date: Fri, 18 Dec 2026 11:00:22 +0000
 
-> Anyway, should I simply omit specifying what's supported in *our*
-> binding and just inherit phy-mode from "snps,dwmac.yaml"?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] clk: qcom: camcc-sm8550: missing Fixes trailer on MMNoC hang fix
+--
 
-Seems reasonable. Make the C code fail the probe if an unsupported
-value is found.
- 
-> Otherwise, I think something more like this:
-> 
->     phy-mode:
->       enum:
->         - 10gbase-r
->         - usxgmii
->         - 2500base-x
->         - sgmii
->         - rgmii
-> 
-> (Should the rgmii option be constrained somehow?)
+commit 3c17c45d5473185b74f44935dd07b79e12ffc2ea
+Author: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-Can your support all four rgmii modes? Or does this MAC have hard
-coded delays you cannot turn off?
+> clk: qcom: camcc-sm8550: Add MMNoC voting for camera titan top GDSC
+>
+> If MMNoC collapses while the camera titan top GDSC is still enabled,
+> MMNoC can get stuck, causing subsequent bandwidth requests also to fail.
+> Fix this by explicitly voting for MMNoC bandwidth while the camera titan
+> top GDSC is enabled.
+>
+> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+[Severity: Low]
+This looks like a bug fix for an MMNoC hang when cam_cc_titan_top_gdsc is
+enabled.  Should this include a Fixes tag so stable trees and regression
+tracking can pick it up?
 
-      Andrew
+  Fixes: ccc4e6a061a2 ("clk: qcom: camcc-sm8550: Add camera clock controlle=
+r driver for SM8550")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-camcc-tita=
+n-top-gdsc-mmnoc-voting-v1-0-b4865dc93199@oss.qualcomm.com?part=3D2
