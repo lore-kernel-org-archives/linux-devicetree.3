@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590164;
-	b=WXz68+10ExR2icpBa9kIDhONSJlD/IvfPgkpr55C9TVAe2q0vME48bK8wRv58GRQE8D5
-	 KNFmeGi2qufd99BECl1X9hkTzmXHvBNQKjmu00tLSqx9OqnW31HxoP1gf2tQqdlq9DeFL
-	 Gudrctu9xkeZQHHno5nZetR0PDY1vbBaFGL8Egh/eUDdISBofkXIWRgJLd6CpnuCXLm5M
-	 nTctVlpa9Gb1R6042QlhHKDXa6CqcQHlLbJv20myRE627EW4+PZaYR8EuvX2hCTZWC/6b
-	 L2TNBi3SkfpCxIFmJ9bkHM2189KIzpSy8q8Nl3L3YomSWrRSaAhidWf/hHuRcX3ClZg==
+	t=1797590179;
+	b=s0RMEaXVz0jaC6Ci+w44F3eXmVLURBQvH5bkc9jHfWLerLAv+gIk1FIC/V79TidjJTSR
+	 MVStWZjagnldiJxik8znTbV/LY2yBu87/N6njWvN6F9YFseNAefyWWcgRGxxHKmXPGa33
+	 4ahl/nknF6u3elupicovroFLnI2/WfQ1PFv8gtqnRp43ORFfTrc4BcLGSLf+ObXz0zRDm
+	 LbBUojsRyQgrIDfbfUl7W4otwvgPLsUjwg2duWYzfOJpRxvo1jj14+/1c/T4S/w6x4CHU
+	 TufyWEAKpYZnvQJf51odc5x549xmJMdhN4jOc4G/Kyr2dkBjFOUllXkYXj/xPelmOhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590164;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=;
-	b=4LuC5mQm69Wu0jYpe/ttDBhn/LRF4tbfEs1SFsQ6LBmyRy1JP0XwyPb+kWfWuFt5kOWw
-	 rC+sg8hrp1LlkauA0TrYs9aTKpcs4jFqEcoLqHohvcbzpSVLnH2XU1RnHfdAuFVgaXZIP
-	 T3Brf5hrW3ZOwpY/DtBL59nhCCDcZ9H+Ev3bY5m2tWnLYJ9UhF3j8xJ8bmUaRA38o/S9r
-	 2Ym8lo9wNagkRapBMNSBlIiMmro8qGlrX69hsiUmjUgLch58+uekrtN1xxDpwh8YPxVp+
-	 lerfPyGQ+FGZvaRGsrxSmhpK1MHNui5Ri/BpEPjPkebeWixYAlAU+hvEnXkUxLBSzRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590179;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NoPa3OpLfOPpcqqyzlxuJwLWR7XmjpwIVrNrY72UQuI=;
+	b=4T9mDi2mu1FG0JYlVrp0PrZ0ugK6Y4pm4PuHoSuuaYyLAgInA21pk6VmYNJoICETj8yh
+	 iiX8ardbMwFyy3GQFZoL1O06ekhiP/HlnQHgBHcR9zyNtWStZqUL/ZmgrGvm79HOjao8H
+	 CIO5JlKghA0v5EV48sfrSdkeHAK6vvQr3i4XbPhmRfWMbiHdA16Mt3pnb7DPQrQCFmbLX
+	 mQhzB1KC9m8dqHfE+9l5m4endJFbfEoYFNK2GcZnSOH2ITSy9QbAui7nqNpJ1b+XWSv/I
+	 mmRVlJ/CZV2LqqC/VqEjsKj/M4/hvWCdRQfn2zpX5b86iAzZHrNPN3fQHj+QBrVhoWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUq0pRXc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50ABE606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50ABE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C7E606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=OUqevKvZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SbmN1ZeJ
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2276A13008E2
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:36:03 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 05:36:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797590155;
-	 x=1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=
-	OUqevKvZAdnEvSb8q+9mUdrheJU79fYYTXfXWdFu1Ag5VF1cqBRjxiddpEzh/SYY
-	bb9EpGXLx3BIbtrrhZZHsRMKQHkUm/iPYHz83WHmSzdOeroLZutV7K9OmIqNGEPn
-	guY+i0VaoZJbnu3DzYFMRBm1Z/XJGx2pD0Mgn/LH5WF3RQxT79hXeSUBwsidy3Lq
-	0wSwgVvB23LqxsDbymgKxRuekd8HTFnHxweXSF02rYQJG6txCpbX3bv2NNC4H88a
-	XYM9UFivZd2JFrpxyqhB0ZBPhVew1zNVKdjKwVfXIK5CUI4cqqao4gtCVlyVqSxo
-	CHlK22gg24S/X1J8UdmY5g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797590155; x=
-	1797593755; bh=jqnnZe4q16EbKMuiO5yfs+Gy30F5EtaVt2G3PIRhK9s=; b=S
-	bmN1ZeJkKn7w30s2tEKKCYGtvHaDy7BihCHXl9mE5jttedWZ5+4+ch4I6ewWItaT
-	skguc2XuLdkDKQKxqrznj2+DzT0hAth6UwiKZRRDHtK56uI3tttn8dQazQ1NG3Qm
-	jqAkBmkgI4r+i5tYppFIjSDHdsmfmFR0cqFbLPpVGpqjT+YrAUPfo4oy7AAAmpBh
-	DJCZ/KSoiuez4tFoC25Mpc7prA11cDgGHytziG+mEUTXTTt1TwVCQ8vq7dXmP4yN
-	k/y0FWTqgjHuaZDfCAliFyGD2SY/b6BRszgLgCcVuMWQPGFNGS0zC/2T00GfKgEE
-	DpxBXIt1J01Plh6tTC6EQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797590155; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:GJDEAnINmgkQz6Q65l+08FlWUmRcFiIDTFD8rhCUTL2nuii
-	Z333CrWlDRMR0bVIMBBf17NpklsiIGcKem+QrB41qb5A38YRACUuAvn5Hxts01XA
-	iabA41R8QqNYOFvL/PqKcMM8aAvMQRxy1MZfH77ZU/sMSF67W1g3XoepmCG3musO
-	4ZfJ7gIAvuAKjNe5sn12V4UnlzHf0k6qGANLraBQiNYYi7CwZUZr273IKIzsulyj
-	WKFT0BFqA+pBDgDi18G7gtDAXm003LhVwpEXSEslYKQEbleDIp8MDU+cc8MszWe5
-	mRYG4i17OTBFiaZyHtVhH3rD0jQYILqb6VOobfw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:uae9ez4bDpPTSQVW183vK4xCzMLMHdNhX1HZ4/tjKjI=:pHobsPNrD669XrlJPI/pHNkcBBXNXNOBt7wO8OAecAo=;
-X-ME-Sender: <xms:hgwlayWaqLoOgBuji87q7IDWZM4_Q-g1fedJiA7uPOflG6ntDBFXWw>
-    <xme:hgwla5az8f-atPyN2q9M_Dnh2XGcZgelJCwVw4xmmxyQ6gY2eVV4EWa6aVk6X8u54
-    lOe4pMZicSnHjahhJlS3o0Rr3Nrpx_Joo95GTyyomTo-Ra4EscVAEVa>
-X-ME-Proxy-Cause: dmFkZTGPeIZp0qeU2PP50BL6aARre7ybdqQXALeP3SHqIwUcyVXiCIIaOLEwoqcQZqL7GB
-    t1DZJUbA6dO5R7O3CnuEMLSqHjpPLyDMuQSh7xHGvGitb0+A6uqRksJk2VifkzMvry5Viz
-    IO7romENQd6Q9oMpC6B36Va1OxHI7T6bHFRrxPHhm06/z7KDyJ/iBkH3UldmRB86OF9J2H
-    T6kZ7FfGbaKiQxJsuFxmOEz6uC38S9gB8wFbulGFHEgXjZfqDchUnIpmZqKyAJYOErpqFc
-    ghX03R2NPzG+wxELksfYWKzpL356w6tU6KiuK/JKJfGzWvwWtfgN8xZ57jVuF3XsCGQdPJ
-    Zeuw8E+mhjxn3BgDuUj4Sac3eIE2SGOW65NBPZOm1M9FYfyENOcvm2lJCH8xMVeUHmdwKf
-    l0zKo17oIadpiFEIcsu0jcohW5lh2TJyEOP0X2OFwWL7dOAk07Zlsxy47pWKweSImX2EwL
-    tUny6wNQBBy7/cjoi4TDb8PHdhxaBh0qKDDln3bITifB5mSdizemwT6fuJsa6sqeXvAnEx
-    jvleupjhQvOXmKvyYo+gfstp8mwcABOGOdRtGMLoIG1PuNv9jxkw4oMWuUgjIsopc6R8HT
-    MOz9mOfHFEXlmlpJJYb9qhOs0o/nrWNL5IfrJRTwowYIg02FfwnoIfcIjiLA
-X-ME-Proxy: <xmx:iQwla42IUJgmaknFOy8LR09nlUsupO6TqH6tbZtw-Nn5P3gfy1dL-w>
-    <xmx:iQwla_abdgqHoNFkSX78M6_oAUDzplWq7RRKKEo13u0BFEJSE1RhDA>
-    <xmx:iQwlaygOXdkX-ei5zBjxeYNjkh7hHLxTJn7zAW4SzeJg3-NO0Vp1ZQ>
-    <xmx:iQwla--1ey2i5r0fV9aoFYqXz0-6tW2jfie1Gk-72isism5qd9yx5A>
-    <xmx:igwlayNHl0mH0jxCO1gCVnt1MS9QH1fuK7QMxQy0-6SD8wQBfFfX76Nv>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id A217BF8009C; Fri, 18 Dec 2026 05:35:50 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUq0pRXc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C271F000D9;
+	Fri, 18 Dec 2026 10:36:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590179;
+	bh=NoPa3OpLfOPpcqqyzlxuJwLWR7XmjpwIVrNrY72UQuI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OUq0pRXc+ZX3lK5tezY6RsAw/n/AnY6ZXY0wHSV2A4e+7vG37MBNBPFDVENnsc38t
+	 rZwqFvE2+U/GzEY1xOfgg6tFUL6CRa5S0IT8KXE1eAvBqKJiaxk3L+8uK56lQ6t6/v
+	 jkbswp5wjfkdkKHXsFEAJqMSnAElJbqziWqo4mYxE7aUxA+oE4wZNfJXA9B6S204lp
+	 tKe9xXbnGVGk2ehz8uyBKnMm7Za/H3brwQCANfQLusMVcGGQsrCFnBYrmSVdB5Kv6y
+	 2tKBT0Ls/ERzQLXqYYVIg+ENmYI0JMefhiPvhNr+V/yyPLoPn+WJtaX72oJ/mD7+gd
+	 ypo64bYswV6iQ==
+Message-ID: <sashiko-outbox-277334@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/5] arm64: dts: qcom: sm8650: move Gunyah related nodes
+ to sm8650-gunyah.dtsi
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-3-4ea2d74eea09@linaro.org>
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-3-4ea2d74eea09@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,125 +61,100 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlQ_V4jzwJcB
-Date: Fri, 18 Dec 2026 11:35:30 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
-Message-Id: <a4679d10-e0e8-49a4-8041-3439d46cfcde@app.fastmail.com>
-In-Reply-To: <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
-Subject: Re: [PATCH 7/8] arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 10:36:18 +0000
 
-Hi Biju,
-
-On Mon, Dec 7, 2026, at 19:32, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->
-> Add the initial SoC DTSI for the Renesas RZ/T2N ("R9A07G076") SoC, below
-> is the list of blocks added:
->   - EXTAL clk
->   - SCIEXT clk
->   - 2x CA55
->   - RSCI
->   - CPG
->   - GIC
->   - ARMv8 Timer
->
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-
-Thanks for your patch!
-
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-> @@ -0,0 +1,117 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * Device Tree Source for the RZ/T2N SoC
-> + *
-> + * Copyright (C) 2026 Renesas Electronics Corp.
-> + */
-> +
-> +#include <dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h>
-> +#include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +/ {
-> +	compatible = "renesas,r9a07g076";
-> +	#address-cells = <2>;
-> +	#size-cells = <2>;
-> +	interrupt-parent = <&gic>;
-> +
-> +	cpus {
-> +		#address-cells = <1>;
-> +		#size-cells = <0>;
-> +
-> +		cpu0: cpu@0 {
-> +			compatible = "arm,cortex-a55";
-> +			reg = <0>;
-> +			device_type = "cpu";
-> +			next-level-cache = <&L3_CA55>;
-> +			enable-method = "psci";
-> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C0>;
-> +		};
-> +
-> +		cpu1: cpu@100 {
-> +			compatible = "arm,cortex-a55";
-> +			reg = <0x100>;
-> +			device_type = "cpu";
-> +			next-level-cache = <&L3_CA55>;
-> +			enable-method = "psci";
-> +			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C1>;
-> +		};
-> +
-> +		L3_CA55: cache-controller-0 {
-> +			compatible = "cache";
-> +			cache-unified;
-> +			cache-size = <0x40000>;
-> +			cache-level = <3>;
-> +		};
-> +	};
-> +
-> +	extal: extal {
-
-extal-clk
-
-> +		compatible = "fixed-clock";
-> +		#clock-cells = <0>;
-> +		/* This value must be overridden by the board */
-> +		clock-frequency = <0>;
-> +	};
-> +
-> +	sciextclk: sciextclk {
-
-sciext-clk
-
-> +		compatible = "fixed-clock";
-> +		#clock-cells = <0>;
-> +		/* This value must be overridden by the board */
-> +		clock-frequency = <0>;
-> +	};
-
-The rest LGTM (ignoring comments to the DT bindings).
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: sm8650.dtsi uses LPASS macros from missing
+  binding headers
+- [Medium] arm64: dts: qcom: sm8650.dtsi leaves dangling video_mem
+  phandle in iris
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 2e6a13b7d0f33f64ff23d24e424f01b8de15e727
+Author: Neil Armstrong <neil.armstrong@linaro.org>
+
+arm64: dts: qcom: sm8650: move Gunyah related nodes to sm8650-gunyah.dtsi
+
+This commit moves the Gunyah-specific reserved memory, remoteproc, SMP2P,
+IPA, GPU zap shader, and q6prm LPASS clock definitions out of sm8650.dtsi
+into sm8650-gunyah.dtsi, and switches the LPASS macros and lpass_tlmm in
+sm8650.dtsi to direct hardware clocks and power domains.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi b/arch/arm64/boo=
+t/dts/qcom/sm8650-gunyah.dtsi
+> new file mode 100644
+> index 0000000000000..d002b745da582
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm8650-gunyah.dtsi
+
+[ ... ]
+
+> +&iris {
+> +	memory-region =3D <&video_mem>;
+> +};
+
+[Severity: Medium]
+Should memory-region =3D <&video_mem> also be removed from the iris node in
+sm8650.dtsi?
+
+With video_mem moved to sm8650-gunyah.dtsi, the leftover reference in
+sm8650.dtsi breaks dtc compilation for any non-Gunyah board that does not
+define a video_mem label (sm8650-valve-deckard.dts only compiles because it
+happens to define one), and makes this &iris override redundant.
+
+[ ... ]
+
+> diff --git a/arch/arm64/boot/dts/qcom/sm8650.dtsi b/arch/arm64/boot/dts/q=
+com/sm8650.dtsi
+> index ad4d2d3cf482d..4f89e77c70af1 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8650.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8650.dtsi
+
+[ ... ]
+
+>  		lpass_wsa2macro: codec@6aa0000 {
+>  			compatible =3D "qcom,sm8650-lpass-wsa-macro", "qcom,sm8550-lpass-wsa-=
+macro";
+>  			reg =3D <0 0x06aa0000 0 0x1000>;
+> -			clocks =3D <&q6prmcc LPASS_CLK_ID_WSA2_CORE_TX_MCLK LPASS_CLK_ATTRIBU=
+TE_COUPLE_NO>,
+> -				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+> -				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
+> +
+> +			clocks =3D <&lpass_audiocc LPASS_AUDIO_CC_WSA2_MCLK_CLK>,
+> +				 <&lpass_audiocc LPASS_AUDIO_CC_TX_MCLK_WSA2_CLK>,
+>  				 <&lpass_vamacro>;
+>  			clock-names =3D "mclk",
+>  				      "macro",
+> -				      "dcodec",
+>  				      "fsgen";
+> =20
+> +			power-domains =3D <&lpass_hm LPASS_CORE_HM_GDSC>,
+> +					<&lpass_aon LPASS_AON_CC_LPASS_AUDIO_HM_GDSC>;
+> +			power-domain-names =3D "macro",
+> +					     "dcodec";
+>  			#clock-cells =3D <0>;
+>  			clock-output-names =3D "wsa2-mclk";
+>  			#sound-dai-cells =3D <1>;
+> +			status =3D "disabled";
+>  		};
+
+[Severity: High]
+Are the dt-bindings headers defining these LPASS clock and GDSC IDs missing
+from the tree?
+
+Neither include/dt-bindings/clock/qcom,lpasscorecc-sm8650.h nor
+include/dt-bindings/clock/qcom,lpassaudiocc-sm8650.h exists in the tree
+(included by commit "arm64: dts: qcom: sm8650: add the LPASS audio & clock
+controllers nodes").
+
+As a result, building any sm8650-*.dtb fails on these LPASS macro and
+lpass_tlmm references until the prerequisite binding header patches are
+merged.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-topic-sm86=
+50-deckard-audio-v1-0-4ea2d74eea09@linaro.org?part=3D3
