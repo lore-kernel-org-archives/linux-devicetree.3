@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588045;
-	b=MRirKGWJJ6bB2hEzT8AKlfogtikeb88sQYIAA8v0+Iu7OiH2GdK+BGYHhPoynjyiMdIs
-	 i8gtiK2+bNnGKtrstuK0rW3+DPcIR3sPfR2yFiyNtP9bOnl+t2F/AUAP0KYgL/obmc809
-	 BVEr5NHPco8ZCrvXBuZZ41S30Rfi9aqUSNACnFUgvw+k35fjWkp7+baOIPRGaNYuGj+FR
-	 b9YH3rQAUZA0zm5cpQj2DTwtCI29qvVQTjNoVFFuqDy7saZkAhoyFn0daDvZqo8924VGk
-	 Q9qYKHE37Wlwk8P1501ecGmiwZmlRnb7XgAtS9NBDUJgQi7VgxUbDssVk5UtputRtew==
+	t=1797588068;
+	b=QwmgKIk4L3d2Q0XfVJAzYNlEbTxHaBAd5kVi6MRCPIw/n4L/duy3Ir8FKMRN3e8wyFVc
+	 4SmSZw+tpEfogt3rcSJDWuIpKLujB/N3KZvbmJpKEcTlS1QElF/kVUsYq6zedqRZVfW2D
+	 R+e0+N112EmZyK5R8Ly9q6bXY5eqqcujRC6ssUAmp3VZIap0Fb3g9PkEr7y3d193qw14C
+	 qrT/I5GjeE4eh+IanXb6oM3Pwxz6KX0FhnONv6ZwnS+fbvTySJ99FFQeFtA7v13Yz2VZ3
+	 G2QN0FLuWLvIHb5hHz9BE2pnsG1/HJO5gNiG4QcB6Ig/VK1Kpu9L0kwIFQvmOciTK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588045;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
-	b=2RsKectzl/SNCW6UO2FZKuOkF9alhe8YpxCHOqMQfzfB6Cl8lwYG7U95JVhpkeKXMThX
-	 LprR6/58toAg9kyDC9sTj/5+GQpHGWhJJAh/6rfgCeIYpF2OQeH05JsTm/RNuM+pU5zhY
-	 diuTfSWfbCdqCUEXN3Kpm/EF2DsO5lf3DS4LYBVlVredNrSuKzFtNp0GapuO3sm6aK4B8
-	 oyx0qxC8v/meXgyNNClUpJuc+aDLRoeCMJtjZHOezcINQHFI0/6l+UFgafi4J8SGRLIzB
-	 b6pWR8DKND6be1c3hxSU5QlgP2c611/N7MPmBcBMoNZo75sMsvpzAxA3X4ihLEEaIOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588068;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+Xdgj8tR/Fle3rtXo81PrlhcndwYOvRhISunHn/0H1I=;
+	b=4yM9DPLUHmSlAhaKhptvckv/FQLcxJEEN5c0E84hQhxSHbpCHTrFJw/pEo+x/Y3qV1ho
+	 q/8jd5B+qg/hSJNrRjlDBPIBBT9xpPmbk3KhCjEF9AAHWpf5m+1UDrqo2Fx6ThDl5uEbJ
+	 uD5e1WDqS+9ajep2t3qj+eZQXy982eQ5Srl1XmWikY7msdVvvicnmczBqefYOHL/+hyey
+	 V/odNZ0SQutsHMtpyxnBlp/7Wn27XJAgTwdOn1ghS3ds+WSajwCBfduKbSlEivgNTz0pX
+	 3KXqFq9JajnR8EQavxhmJuOZ1hTc3jGVJLAiG46R5OpYQJhtqA8ZgSpK4vtPr+iTv+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kwiboo.se;
-	spf=pass smtp.mailfrom=fe-bounces.kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=Iq2k7sAi;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b="QL/vvAA5";
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvNYkeA4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804E2606A336
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:00:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804E2606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kwiboo.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.kwiboo.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4881B606A32D;
+	Fri, 18 Dec 2026 10:01:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=Iq2k7sAi;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=QL/vvAA5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
- References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
- CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be; t=1797588038;
- bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
- b=Iq2k7sAiOIsUjZnSQJ0s9S7rXB2e+mxhScVDwk72XkwjIMMrWX4tm+T1gvBmxwZYOlNiDLVnN
- ecd1h4STXq94MRBLRspV2JvSx681vhGdE07EAGznY6DHFw/KLGU5yYnLAZul2tVYeyOf+B0BdL8
- ltM6oUdn4Vg+uw1ZZmIbei1KJ/QABfglVmQb0/Crsgx9jjyKdWo3I21jIITDFVkjSXcC6rkBtVF
- lqdun7kIHYjgLe9jTnR/qJakUtk73DcOzD4sSn1f81/daiTgDlAHBXriUKAfH+iC8ScMLmDsGZ9
- p13bRAfifuARww1MHKUctNCoIU9XxYD52QwEiuM8SUIg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: Content-Language:
- References: Cc: To: From: Subject: MIME-Version: Date: Message-ID:
- CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default; t=1797588038;
- bh=n7C6BFsTx+w4sd9Jnn6nYl5lwi/HrmJdRN8G44shV+M=;
- b=QL/vvAA50Roe1ZRS5U4oI0a10zslBbS7BkVvASNBfNt2pmkQhBwUpnj1LwnHTla9CUifxxnus
- AbeU6T7sHISsypRf1fn2KPLy48eI6+W+njMApMMsiyyz8mF+cHiCMbpjevX/LAuK0wa0k/ZwrY2
- PvZ9mLeA5T7wszbEQAIvfKA=
-CFBL-Feedback-ID: 6b250440df8466ac8c243df2:afc1016b4b48432709a3ad597e6a016e
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b250440df8466ac8c243df2
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
-Date: Fri, 18 Dec 2026 11:00:28 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvNYkeA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BD8A1F000D9;
+	Fri, 18 Dec 2026 10:01:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797588067;
+	bh=+Xdgj8tR/Fle3rtXo81PrlhcndwYOvRhISunHn/0H1I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dvNYkeA4S9dKge3Gpnna5NwlKZIxenTRwTskvk/sdp22p+UftCivsyCN43nBMeA3c
+	 sCdQ5/9MSst7KT8PnlwPasHZaVW5JNTawFID/93oXt6dlnJ458PsCMDhmjN2KRRJ4s
+	 JRPZd3N1ndyBIHVOwhEjmiy5YzMYVJ1PCWeCsbpbCbEjOlxa4XpUg/W5xASN8HlDa7
+	 fE4M2lgjo1umuI9+QeDIQhK0BgM4XaPAORa4jP4NCHQuzTAE/tbyXo6xDGqeZe9dVd
+	 t24vNOMIQ2ntMeVdhrxmIQ8wMWVySI2h0Zpv6UCQ2kYZ2gNB4+h82897tmH+KLlZvX
+	 j+2yRJ+rUbtOQ==
+Message-ID: <sashiko-outbox-277252@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/4] clk: metanoia: add MT2824 PLL driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmVub8OudCBNb25pbg==?= <benoit.monin@bootlin.com>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261218-mt2824-clk-v4-3-e0b6d7f79c2f@bootlin.com>
+References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
+ <20261218-mt2824-clk-v4-3-e0b6d7f79c2f@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -77,135 +60,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
- tables below 4 GiB
-From: Jonas Karlman <jonas@kwiboo.se>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
- Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
- Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261216095343.2504526-1-midgy971@gmail.com>
- <20261217001735.3242899-1-midgy971@gmail.com>
- <20261217001735.3242899-14-midgy971@gmail.com>
- <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
-Content-Language: en-US
-In-Reply-To: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 10:01:07 +0000
 
-Hi again,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: metanoia: module_platform_driver() allows rmmod of
+  critical PLL clocks
+--
 
-On 12/18/2026 10:26 AM, Jonas Karlman wrote:
-> Hi Midgy,
-> 
-> On 12/17/2026 1:17 AM, Midgy BALON wrote:
->> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
->> bus, so the page tables themselves must live below 4 GiB; with the
->> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
->> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
->> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
->> allocation and the DMA mask need constraining.
-> 
-> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
-> revisions. One that does not have this limitation (i.e. VOP) and a
-> different revision that have this limitation (i.e. NPU).
-> 
-> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
-> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
+commit 0cec9550ea373dc66a2495b38d4ea547e64f7b63
+Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
 
-I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
-does not seem to have the issue you describe here.
+clk: metanoia: add MT2824 PLL driver
 
-  IOMMU			DMA addr	DTE reg
-  fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
-  fdea0800 (VPU)	0x1_059f_d000	0x059fd101
+This commit adds the read-only PLL clock provider driver for the Metanoia
+MT2824 SoC, exposing pclk, pclk-div2, pclk-div4, and pll-out3 from the
+boot firmware's hardware configuration.
 
-Fluster video decoding test suites all come back as expected, e.g.
-JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
-limitation.
+> diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metanoia=
+/clk-mt2824-pll.c
+> new file mode 100644
+> index 0000000000000..7b845d559e76c
+> --- /dev/null
+> +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
+> @@ -0,0 +1,210 @@
 
-A new compatible for the IOMMUs that have the 32-bit DTE limit should
-likely be added, and current rockchip,rk3568-iommu should stay as-is.
+[ ... ]
 
-Regards,
-Jonas
+> +static struct platform_driver mt2824_pll_driver =3D {
+> +	.probe =3D mt2824_pll_probe,
+> +	.driver =3D {
+> +		.name =3D "clk-mt2824-pll",
+> +		.of_match_table =3D mt2824_pll_of_match,
+> +		.suppress_bind_attrs =3D true,
+> +	},
+> +};
+> +module_platform_driver(mt2824_pll_driver);
 
-> 
-> The rockchip,rk3568-iommu compatible is for the revision that support
-> 40-bit DTE/PT. What you likely want is to add a new compatible to
-> describe the iommu revision that has the limitation you describe here.
-> 
-> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
-> 
-> Regards,
-> Jonas
-> 
->>
->> Select the ops through the match table instead of overriding them in
->> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
->> fallback compatible, so an of_device_is_compatible() check in probe
->> would downgrade those SoCs to the RK3568 ops as well.  List
->> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
->> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
->> a 32-bit DMA mask): of_match_device() picks the highest-specificity
->> compatible, so each SoC gets the right ops.  Matching on the IOMMU
->> node's own compatible also covers RK3566 boards, which share the
->> rk356x device tree nodes.
->>
->> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
->> Signed-off-by: Midgy BALON <midgy971@gmail.com>
->> ---
->>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
->>  1 file changed, 27 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
->> index 1fa3110b1..53f74fbec 100644
->> --- a/drivers/iommu/rockchip-iommu.c
->> +++ b/drivers/iommu/rockchip-iommu.c
->> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
->>  	.gfp_flags = 0,
->>  };
->>  
->> +/*
->> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
->> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
->> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
->> + * still carry a 40-bit PA (see rk_mk_pte_v2).
->> + */
->> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
->> +	.pt_address = &rk_dte_pt_address_v2,
->> +	.mk_dtentries = &rk_mk_dte_v2,
->> +	.mk_ptentries = &rk_mk_pte_v2,
->> +	.dma_bit_mask = DMA_BIT_MASK(32),
->> +	.gfp_flags = GFP_DMA32,
->> +};
->> +
->>  static const struct of_device_id rk_iommu_dt_ids[] = {
->>  	{	.compatible = "rockchip,iommu",
->>  		.data = &iommu_data_ops_v1,
->>  	},
->> -	{	.compatible = "rockchip,rk3568-iommu",
->> +	/*
->> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
->> +	 * compatible.  of_match_device() picks the highest-specificity
->> +	 * match, so listing the SoC-specific compatibles explicitly keeps
->> +	 * them on the plain v2 ops.
->> +	 */
->> +	{	.compatible = "rockchip,rk3576-iommu",
->>  		.data = &iommu_data_ops_v2,
->>  	},
->> +	{	.compatible = "rockchip,rk3588-iommu",
->> +		.data = &iommu_data_ops_v2,
->> +	},
->> +	{	.compatible = "rockchip,rk3568-iommu",
->> +		.data = &iommu_data_ops_v2_rk3568,
->> +	},
->>  	{ /* sentinel */ }
->>  };
->>  
+[Severity: Medium]
+Can rmmod still unload clk-mt2824-pll and unregister the CLK_IS_CRITICAL
+clocks even with suppress_bind_attrs set?
+
+Because CLK_MT2824_PLL is tristate, module_platform_driver() emits a
+module_exit that calls platform_driver_unregister().  Child clock providers
+referencing pclk-div2 or pclk-div4 via clk_parent_data do not pin this
+module in clk_core_get(), so rmmod succeeds without a direct clk_get().
+
+Unloading runs devres teardown and calls clk_unregister() on pclk,
+pclk-div2, and pclk-div4, which emits prepared-clock warnings, reparents
+downstream children to the orphan list with rate 0, and leaks
+prepare_count and enable_count on pclk's parent reference clock.
+
+Using builtin_platform_driver() instead preserves modular builds and
+autoloading while preventing rmmod.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-mt2824-clk=
+-v4-0-e0b6d7f79c2f@bootlin.com?part=3D3
