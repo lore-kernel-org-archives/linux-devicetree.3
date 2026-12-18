@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612452;
-	b=iLBpeO4Z8h5ZQf+sPu7vzZrKEzkYEmRdJ0/qOic87v6mugzNpOo+hV1IH/5Me0fSHGTY
-	 jloCZtn0EKnkMZfE3AFQDKg9F8KwsceP4fc9By8aPsLv+1fYYOWeKXPQo/7Cwg/ESTuuv
-	 OS8M2GFvUpCHw9MgVxN/RK+m+NBMz5dVBvrj0r19pAnzvBJmEucRw3fc311zDcgar4Qko
-	 QdG7TLv4lwNlFzY5xNQ+uYWhHcc3oF/HMr/fnn1pTApwUzJOC/oy9qF8Aq0YsUoNnFlQE
-	 xdhLvrl/t674+KkWxu1YmVeHeTSOrDc7DGDBZpu5HJCQYh3qFUem20y8crh+aOaVOfw==
+	t=1797612548;
+	b=0BZ2gDXWKJUOEX3tGeGLk1nYtRxRtQNBtZyLX6ddzJGlzVDwhRjtcTRadd/b4JSdniVe
+	 nofh+q2opQbSqijDF+lbGck/JOimb4gUoz++wNHzV4bVuwT6CmsM3WTium7eZe5MeNgcY
+	 9PO+VhJa9lQkw3hbx79W/ZxJX4BeHOI3uh08TKpuve7M0IyF+fZWj3HueeflWIx/iDCHO
+	 OoIoc4cP+rLFgkFpbWThav60a1JtYhSyS8Qr2vp7kJb3nPpY2TlpKoYlVSNdgeghXIEYA
+	 0tpF00XcRAoM1VyQP4EmRzpR0+CSQsgV2xJEmIMb52R8YsSAwetIKz4bMLE21hC69PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612452;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=;
-	b=gqB8B+iMWXUClZnXLqgegfkhna5cqSmitVdmIws9tujvziGZdKXsKbXQiGrw+gvy5Rzm
-	 DKPETa5KEzE8sxJQo8f0dTlKEOMNuLHjHEoCouQ4iKaYcpm+TKfmRSL5lRnKDEFMyIC5b
-	 HzR/5uz42bp9broAK/fdLKr/Ew11dZQwD7PPz7hhhVGTstecqZ34bq9XBy0rWd15HW3bs
-	 bjyQnoB+kCOL5e+qzTysAMu/8+NHeZlPfj/Adxd4ggPg4ORsLpJJY1Pz8Qll1F6w3ZVmD
-	 +e26r9bso+Ja0jhHOhVooMJwxVAyO9LgobpHQ4GtMrdngbTZ5/0SLnYvANTx46Xf5Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612548;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KGlvh8JpBGDJRdiuLXWY+X726X8OKj1c/zP8dUc3WcI=;
+	b=nVUZfy2Pone7BkPp14GkjG1g3wHKP+0rCcC+C8qsXU4jz3Cg7jDbDpjddBNVOCxIUrs0
+	 LIoCdKFgp6BhnRx/sNKRHr9kP0xv/LuAr3AcmZDEF1xuiQzfu5FyvS+ix15kYJkm0Q4ut
+	 /tQAUdizCC0nlfIaeTykFAgEQGA/DmDT+Y07Trk4SjggmhTPDMsrLgmQ5LIdsMLrVp+cd
+	 /bizw6a0Gecrtk1fgwaKBnLHyjukcKgU/b3wGNngjpuTMtZcK8Zo9srREx1TprmpWxUrE
+	 8+hLXwBIe8Z82mgZNXbfsXFi/YcYz+jwUQBqj8Q4o4yT+wknhh7jG9N68Uu3ghIujoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=gQbEMclE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OMZFZroD;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWh9u5bj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C953606A699
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C953606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E676606A683;
+	Fri, 18 Dec 2026 16:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=gQbEMclE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OMZFZroD
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 489FD1380627
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:47:27 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 11:47:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797612441;
-	 x=1797616041; bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=; b=
-	gQbEMclEyQ6aJUImE/AMiBXqwMAd5BDyTara1p1giFbZqGgl7b+T1rz+jUOroWEk
-	bIRfje15xOdvLQ1FHW0BFMu6YzvCdhnegbsDP8r0ViKeyk0DDeqKchNnQ9RJBDhw
-	9FzZ+wHG0V8Y9jmImFjLk6VJTCybbzqot74XiHOKrbFSPNukm5tS7EXKqx285mu9
-	qLqKsBGSEpz25tcL6FqpQSkspF+UZ4kPglBicKfjuuhu9NYDy24YHIv20oCNUOyL
-	c9Vv80sjSC1yhjAjZCfZE4z+ORL2aUq3ACZBuOhTqWzRtjpD2cRx7By+y1ijnvbQ
-	K/N8Hvk49vJtTYi7IFwkmw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797612441; x=
-	1797616041; bh=qu180HfuAbpD8XS71rOaT1Bl4hBs05+QExYd+fiCTWI=; b=O
-	MZFZroDR5lIJMfJHsMGzeWHvlvqtQ7+pudWuaTQh+OwuIErywsnbSMd3Np+orrCc
-	BlMuRC84oYLt8eoEbEwhUBn3MhinMQay5E0pIeEqraVvmiYctBJZetJJoDRbxqjW
-	zwDK4TXWsFuMgdkPGj0tc3if0RobscMJMWC1fRJKOK8X7rVohMHLBOF4b+ur9ER2
-	PkfQUScnVJpbjxAJZP8pJWYmbPJsuhyCfRbiH+AUTnTfsxdYvAuQO8wJxRd0YjR4
-	UzsI4JY5uplgX7y7YNqbOpcmYZmYE00tUx8C3KlJ9usshxYGSFTnwiQ+iNK9GZJa
-	D+1ZTxHVME9BkIFxScrEQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797612441; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:gUYjcXMi+DjH/ylvNk/hsy21oLGvudvw21QJnO5rplkW+L0
-	M/nD9oL2cUoru4Ev20MECLXGO6EeUQlKa07m/s8UC8dJ7uUuZVTeZJnF4dShJIa8
-	h03NaC+3Bi27m2+1qdfiKkOunjjZ5qvwSeAcf1Vtziyhftp3zeIKmitjyLnjou55
-	L1zn58gPpLt4VTQlPQgfVVLin0858E1m41nhilGMsNyT1bDqSdLI5ycKUI7uL+Pl
-	N0Gvx43ZrIDC+RB8hpRwXOdsO7ds5n0C72BsWDWxhSW9/6+dr+Fm+bVtrsTpVyO7
-	nk3NRE6GaWOzivPGvpfhGroJX+q40hqQrPY/w9g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:3FaRW5V5hgu42mFEWA6JfqNTg/M5gowPxj50IOBYGeE=:Zjp5c3PRbLFrcUxgexvR9cqYoXnAsHeLc4IAg/D39+Q=;
-X-ME-Sender: <xms:lGMla2An0LZFmcEPyJwpjMTGF6PPVw-bVOMYV-4OB7IH1S4hUQJgfg>
-    <xme:lGMla7XXD0L_839ZMaR4SL4rGeQTRsnGDE-7_jaY5Xaz4dTWblqX_a2_7kenkiI0s
-    Rgp--Nb_MtulowLwT5IFQbD_ZNA2oT9zdz3HHDdycYzBAqDsI2K6mE>
-X-ME-Proxy-Cause: dmFkZTGKYeFd53u0vbKBMuaPIZxO9IBaZ+vZSBf/fd/i9MuREtBxoeOXatk1J7brN7xwUT
-    uUfyZsVS7QPmvvWAxKtmcdOvdXxIFwCrtjRzV2477FN9pDp3RWc+RJTleQ+ycXnuaDghn5
-    6FyL8NxcdNwSFKBdWj4veYCWP+/NrTSY2OTzR6HTWjTY2gtOt4wqMae8lDrSy4DvIVi9QZ
-    0lOcnKuStLC/4RBet1ddlUXpksIF9m1UlGG4Cn87YFR80hdvyKvTElDZaq/P/02M+w0Kc0
-    OnxIbvGqP9pLk9Wfbvk8J/J//rres9nQ4eQHwC0iQYodSIWAzs82pnb/FTRG47sMaD9xSe
-    wNlpjkUf8IpAkcGTczi6bx4w71WKMuA6krvbMJorRMHe1FjmFnqtJcT6DXlHUnwsQlTlSK
-    DfcwS5pNLH3To1afziQNd6WtgsduDrlB01McsBuALaV5px1I1AyQolGmhbdR4O0ubxJr7r
-    6S3Fuhvh4TvzApLvgRdu4khIveNDBwKyIpMCk+T6mJUDAGI/c6ioPrwqROXyZtfEaw8voT
-    bvI7mCYtxas+1kOWhR16CPcu8lOWdkqGA6AS2XN8rJYBFmqIiVv0Ocy2YuLLgm/TE46A0c
-    s/hfXVyLmXucc+zgYGeYIlnPtm1QKA+64IaK2Lophudm20+IhgW2I4RR+PNA
-X-ME-Proxy: <xmx:lmMlawm2FLFsTH4UkjEd-xWoLvp4dvmMZXGzRNoNKCb1xxc4mPCf8A>
-    <xmx:lmMla4kz0jyA2C3qJ1ThJWS95vnauRL4XH5y6vsRzd4Gv_czidEeTw>
-    <xmx:lmMla9UmuFrN2_iZaxLnCCKiiL9K5niHKxnZQ_hZORe_F4AT1IHEfw>
-    <xmx:lmMla-99wvcYuIRoM_t4sQDv0Z_6VjROEDDwfhIZaanvjnlsEPey3Q>
-    <xmx:mWMla7xZt1BPQE3x6F2YMGqj-eBc16PzEHgMRaeEyMdjwBy2lGSoOR3t>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7F120F8009E; Fri, 18 Dec 2026 11:47:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWh9u5bj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61A31F000DE;
+	Fri, 18 Dec 2026 16:49:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797612548;
+	bh=KGlvh8JpBGDJRdiuLXWY+X726X8OKj1c/zP8dUc3WcI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oWh9u5bjYBCk5zTPqXqMSkIpdg7BjdyZYEYZROEc06vhBS0S5NSlQBTqbfQ5auStW
+	 HjXv1w3nE0rIC3epz2kgvZbJGJ4yGPMaqg6A3PiWZY8J88EqnlD8DZONoKhYG1O5nL
+	 GByx9eViPiDhFMvVZFeY2/kqx7ju2WKI3qKCi1MDA6AaKAfHHigncQAbB7AItTgRVB
+	 Rzw+g3PIIiP0TvDZsgbXNZqnv8eDP/mFgg5p3tA/L2teZZjP7eDlLpHIdRCToxi3aI
+	 RsbbzSw4WgjMpLco8lQrUY+VCwAepUnIxLaY1JOgNyXyMdmL9raqe9+R33mBblkYAu
+	 vD2/9Xdca8Knw==
+Message-ID: <sashiko-outbox-278203@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] ASoC: tegra: machine: Add the SHIELD Portable
+ RT5640 card
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
+References: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com>
+ <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,47 +61,84 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A2OWhJIdbyU3
-Date: Fri, 18 Dec 2026 17:46:55 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ramesh Shanmugasundaram" <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: "Cosmin Tanislav" <cosmin-gabriel.tanislav.xa@renesas.com>,
- linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>, tglx@kernel.org,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>
-Message-Id: <7c0f8d2d-1705-4e00-bc37-c351ba04a796@app.fastmail.com>
-In-Reply-To: <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-4-ramesh.shanmugasundaram.vt@renesas.com>
-Subject: Re: [PATCH 3/4] arm64: dts: renesas: r9a08g046: Add MTU3a node
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 16:49:07 +0000
 
-On Wed, Dec 16, 2026, at 15:30, Ramesh Shanmugasundaram wrote:
-> Add the MTU3a node to the RZ/G3L SoC DTSI.
->
-> On RZ/G3L the ICU INTPMSEL{0,1} registers control the routes of
-> all 43 MTU3a interrupts to the GIC, and 29 of these SPIs are
-> shared with GPT. None of the MTU3a interrupts reach the GIC at
-> reset. The PWM and counter drivers do not use interrupts, so the
-> reset selection is kept.
->
-> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ASoC: tegra: SND_SOC_TEGRA_RT5640 does not imply
+  SND_SOC_TFA989X
+- [Low] ASoC: tegra: duplicate RT5640 card instead of dynamic DT codec
+  resolution
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 8191d7d98e6640a210319311f3371de23f5df425
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+
+ASoC: tegra: machine: Add the SHIELD Portable RT5640 card
+
+This commit adds a Tegra ASoC card definition and OF match entry for the
+NVIDIA SHIELD Portable, placing two TFA989x amplifiers on the RT5640 DAI
+link.
+
+> diff --git a/sound/soc/tegra/tegra_asoc_machine.c b/sound/soc/tegra/tegra=
+_asoc_machine.c
+> index b73a6fbee70b9..8db63bcacddbd 100644
+> --- a/sound/soc/tegra/tegra_asoc_machine.c
+> +++ b/sound/soc/tegra/tegra_asoc_machine.c
+> @@ -904,6 +904,39 @@ static const struct tegra_asoc_data tegra_rt5640_dat=
+a =3D {
+>  	.add_hp_jack =3D true,
+>  };
+> =20
+> +SND_SOC_DAILINK_DEFS(rt5640_tfa989x,
+> +	DAILINK_COMP_ARRAY(COMP_EMPTY()),
+> +	DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "rt5640-aif1"),
+> +			   COMP_CODEC(NULL, "tfa989x-hifi"),
+> +			   COMP_CODEC(NULL, "tfa989x-hifi")),
+> +	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
+[Severity: Medium]
+Should SND_SOC_TEGRA_RT5640 in sound/soc/tegra/Kconfig imply
+SND_SOC_TFA989X?
+
+The new rt5640_tfa989x link requires two tfa989x-hifi codec components,
+but SND_SOC_TEGRA_RT5640 only selects SND_SOC_TEGRA_MACHINE_DRV and
+SND_SOC_RT5640.  Default Tegra configs such as tegra_defconfig enable
+CONFIG_SND_SOC_TEGRA_RT5640 without CONFIG_SND_SOC_TFA989X.
+
+Without SND_SOC_TFA989X enabled, soc_dai_link_sanity_check() returns
+-EPROBE_DEFER indefinitely on SHIELD Portable, preventing the entire
+sound card (including RT5640 headphones) from binding.  SND_SOC_TFA989X
+only depends on I2C, which SND_SOC_TEGRA_RT5640 already depends on.
+
+[ ... ]
+
+> @@ -1216,6 +1249,7 @@ static const struct of_device_id tegra_machine_of_m=
+atch[] =3D {
+>  	{ .compatible =3D "nvidia,tegra-audio-max98090", .data =3D &tegra_max98=
+090_data },
+>  	{ .compatible =3D "nvidia,tegra-audio-rt5631", .data =3D &tegra_rt5631_=
+data },
+>  	{ .compatible =3D "nvidia,tegra-audio-rt5640", .data =3D &tegra_rt5640_=
+data },
+> +	{ .compatible =3D "nvidia,tegra-audio-rt5640-roth", .data =3D &tegra_rt=
+5640_tfa989x_data },
+
+[Severity: Low]
+Can tegra_asoc_machine_probe() resolve secondary codecs dynamically from
+nvidia,audio-codec instead of adding a board-specific compatible and
+duplicating the RT5640 card definitions?
+
+Because tegra_asoc_machine_probe() loops over static
+card->dai_link->num_codecs, every board with I2S speaker amplifiers
+needs its own compatible and duplicated card structs, and generic
+compatibles silently ignore extra nvidia,audio-codec phandles.
+
+Counting the nvidia,audio-codec phandles in tegra_asoc_machine_probe(),
+allocating codecs[] when there is more than one, and resolving entries
+past index 0 with snd_soc_get_dlc() would avoid both the board-specific
+compatible and the duplicated definitions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-tegra-rt56=
+40-amps-v1-0-8c1d66b818e2@gmail.com?part=3D3
