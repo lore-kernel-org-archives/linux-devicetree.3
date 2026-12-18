@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582022;
-	b=mkgGQacxEgHPmihio+8SwHJRlJqtsKUADXfKMa+N2BHKL6IMSk3Y0EkIowBnpmv0uZ8Z
-	 FkdqAsrSDGwfchoeuk/aB6Y/u1aASnRUxI0OGx1JbSLquqeLDopJKYJLge5wZZOQEUbyH
-	 +bijwA+eyCcDQgYsWbKR37h0jgGWFxlwsI/OWU7L5iwpyLNr7pMTxTzcavVj0BkVdeMU8
-	 aftvok+isjjztIVXT/0OcCz3si6WnHXtmBrqqw6jykFkT7q6RTE2+XfZMRIxLVJzuSkkm
-	 iuO2yhCnNDitJV71pgFLVgRY+UGMzbT02wdKIbE909/YyRaj5Gcxg387SOvh1cNnTqA==
+	t=1797582119;
+	b=IgAWmAhxZ8beTJkbCNPNOKya0BOAaBk/irdOmJGznuvkWH9X4JuoA/7MkSywqQ4QIp6P
+	 ZSYJIaJuytH3s81QBwl3i351B5HJ7xycfepnh9N7f7hM6GdPahN+Kq0kKszb0tQr4EbSX
+	 +eyEkMoIeAH+msOxx3CvLd02b+lFvR1LIxLLOmrc2sqCzNCEANZc9TTaLdHwZs/dSHesF
+	 25+DOtK4PnnyFZIKTGCnbQ/uRwFG+c3cEKcIlr0/rtbG2Kf1rExV8b2jDO38vD7TdwN7v
+	 wfTeK331rAHseDN9zkb9bzY5O7vUjlXfIxDFrPRmGPIBN4N+NpTD/L9ovl1hTOR/+jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582022;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=;
-	b=gAqRyiysdR0wCwAzFJ3noBkXVR+6EaGsBaxgdazE/Z/hAYk2B5LG1xyJDH/1MJjyFamh
-	 i2/r/4ziwZD7gh2TOAIVo2eKC38ROFuQej0nMc88J5srF9qtuhACtW+/JWvLC5TDp1606
-	 Nkc1ATGNbAa9e3ZjfZhh2ONKYH7o6QfGmbR5XFJT0uoTItt1e1+4951hiDl923WBqNzfA
-	 D1xJTfxGRvFtxS4FO8KG71DvKhddwqUauOUupQUJ7gML1eeQA56jc7vnuEANx2Gr3eC66
-	 mHLuLR14EIYoB1cY4k0adC4uBEOodJdgu2Pnznu/Xr44zaOSDGeay0g9jODVJpqTEKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582119;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=h/LlgljpA6RlptyFt6pA4gqu+YYm/dRc2m24DpYo26w=;
+	b=qPtXEjbwbHfQiXdaxGx61gE0TBRSm96nzjh8zMDqlAFXF6jMsQ/qF64LjTJIiqwKX43A
+	 Xkah2+qoldaNET46o1hZqyE6IgWYvfNkx+mgJQtled4xk0P7Vy4/vAXmhmFvt+LwzX+jP
+	 70WbpLkqu10Uo9IPrVFsr2nx1qnnJwCikqbgVGa/ppyZ5XHF+TOt8JaT1VYtb1LFsGRfp
+	 kcz6OFdf8YBXIhIyAGaoeuYcUKHWQBjOksvbIgLneXqHGI3TONWxU0IC/WnIg11xkq+GP
+	 PaxH1wV/ZSOdg1wZgVvagdW5Yz4WhDv8aOSO6uCfxrZw1EC8omkyA0FAE61/nV8jf/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="aW5/36qA";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO;
-	arc=none smtp.remote-ip=202.12.124.142
-Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PWg/+786";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BCB606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:20:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2BCB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7DE606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:21:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=aW5/36qA;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=orC9uCNO
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id C158A130088C
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 03:20:20 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 03:20:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797582015;
-	 x=1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=
-	aW5/36qAINOw9FVdG1VBH2DT0SX5jtJoLCK4OUtad5wHm/GLQnwbSgfOru8gurzW
-	5cbPRGHdtfOyAsRal+mnJwy6TEztp1izawecH2CqFHhcw7O5rRONXtjj3NkYL/Ds
-	JP2aLxAZyegAD4NqOoVHyL3AQYCgRETR+huNeu4KQ0Z6wQPYN1L8nLfji4StTBF+
-	nB+jJf88W767FXhYh9VVsS7M4WgGiFL2U08/MDwzpLmVXxLiZjLRvgLOMJF2nB8U
-	LRPJsBIcy6cX42dlfY8/flV8aRX+UHlBhBfUNGgmS3YTH7MHHNjGy8eqHKzw5kCl
-	hZ9x8nXXWmWc7oEo8kQ6fQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582015; x=
-	1797585615; bh=W9b+yzViOVmmqtVg14FWK4qYwASovZSoWPLipHdBtow=; b=o
-	rC9uCNOQ4NStPaGa46l4AOxuscSSr935QPkM6GQg2uLp3qBKQOlQTK96hWcUWHwr
-	Lki5ZZGW913u90HGa3h4RcKzP3b61Mp5H5gc6BzuGQUsZ04j6/cycC13HYyZMreg
-	F6pEq8qVAnGwLFAl5f6SZ6rw2cmOy+PAs91074D4UeqfmnU80ICM2hlQ+ARLs4Jo
-	iTNdX/p6X0t3k9TUIWC7nZ4ZYwxvIxatcJmxDjb0XkC+T3DwiJAgR7Zn27Qh8GI+
-	FEASxLxzUfrrfZH2jQqMSDdyknOUMlMSCesZPUIV0gggIlSigb6750ceVbIqQNk6
-	4PCJS36hetkrEj9IlhiRw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582015; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:mRIIOS4Y+qtMqGrM6gEg8Sd1VWXhvfpXBI0B96ba+z7MHjb
-	ZddHb0+vCla00bBP481Ldhq3zpiTaZoIWOWYvBbojd/TtZo4QGNTTunuBBdO65tV
-	5P6t3ZWkkJr1O+FA/GkDeggIueWFTsTRkZ4RddPFguenKb6uYyvI8to+fGgAmJuT
-	BB7rUTX8gqNZlRM108pfheto49LaBtDEhUEv+0oSB+icmuujukbTYOR5G8EEzBLp
-	AqYJFfNSaJ0hoxFktX2VaIMxtX6s1IEgeV7VR2zGrQGkaRCE1rYXW7kvCAOpRLVX
-	839MXEY63t4QRYERSYZ5QQAkcP4CEb577WS5CVw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kkcWdLj7cPKJ9GhB2LNHr2jevD7PfnYVyqktK0ogHuc=:h5F1VNHztkCQc2PRGJKRLxOjpWLyLW4vKGaY9Z+GxtY=;
-X-ME-Sender: <xms:uuwka9eOwQEuPYiakVkFr6NRUxxUCGp0QRvOl3kbfhGAADqkjwo0AQ>
-    <xme:uuwka2DPgaG03b2TmLFftE6MVej0BS_tt0iSo7dSTuamlPLhEfL8Tk_F0QbEZzbqt
-    WLCVEx59KsnNeR4iutptL7wZ3zNkFhtX77kj94hXg9DHbInAC6XW8Qkqw>
-X-ME-Proxy-Cause: dmFkZTEzkUZFkELyL/Dk+fHP0yWiz1O0o9axyS+xEsyuHgbGwkHNW+OJnu7D/qlWB9MIxA
-    r+g0GP/qCeRgDpjp/9Ze4c5TGfvSh+E8NHbLp+xuIEgVHlW4BekzQY755ELjMabaLzZHHP
-    p3hCH/pO7691+mRvOz4+EDqaI+TcS1Ck9ewR0Qj1NT1GkpUojSGaZg+DaUSI4/MGfLPQNP
-    yKYMJHYb4pXswFmmRxjoqAqdlrh/OtK+ICo9TycUgFrjRTT02gPQb7x14IpP82SDkALnyG
-    bE5zpMrSFHiL+IX/fRLi08BtL/yo+fnP2EleBmGInssa+0v3x2UyGnWpTXucvdSRjUFojE
-    zKCax+F8/gkKFrX8+xaLY7bOwc2tIXLp5UGcuuQ21TWAZrUn929+5peKLUoK6yMKqhu0yd
-    ESJv+dcnM9IShKfqKTiWEvd1cjquR5491SIOrQQpFLKkouL0hIRSdKa1OpSy/vyCa2nL3M
-    nnN8o/G/wSv69kIREmno+jqkTvtk9dGkVz187vtgrJiKN9e9xKrP4L0t9FXvWmR1qknmw/
-    UdsbFznRFRD2zJZkpITwp3eVeO5zTg9Bo1+T9gsiQwL4DUq8ZxlyXiZig+Gv2aNIWzTaZ1
-    HgZ7wceVO+BDbAYlAzmSkl0uJUTg555VHheSHWLJT8oZV2kw5B1dx+KqWR7Q
-X-ME-Proxy: <xmx:vOwka7HoT2d8THd65DEOvp9P6hbAWOuGBURzDW-Es_s4DegBhDi0CA>
-    <xmx:vOwka92vyw9fqbl-y8OgLo6u2gbMvGiXIwsdpRolA755JnTOHoiCgQ>
-    <xmx:vOwka8NAdapLHbhDc2eYxHgEPIuh1cw5KFbgqSg1QOPPdwW8svWAQg>
-    <xmx:vOwka9bSeIPK8WqKD57FPJKY5k0xF-awQBmaUlmMsGgxCi83S7aFWQ>
-    <xmx:vuwkawBXP9GRt0b5NuKmE6GhX0t06S0tWVZjhgGsrnx9t_zAWpbYLye2>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 362FDF8009E; Fri, 18 Dec 2026 03:20:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWg/+786
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C07B1F000DA;
+	Fri, 18 Dec 2026 08:21:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797582118;
+	bh=h/LlgljpA6RlptyFt6pA4gqu+YYm/dRc2m24DpYo26w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PWg/+786mnWTcgsXuFDoc5/yMN7nZUHlHfoZ319+Ai09tx2pVFSIzfO1JnUeO6rpy
+	 scN/L2oO8TFU8FgDLUjgmj+LY/Dxi+LUCBht+3QJ9r2R1jtBdBvVLJ86HGJYkd2cOy
+	 FvBratkrvLuFKYiCK2cTyZPedOS/oT7tOoqcsOsqK7fO8gg4zGgGQkSKzIpuJjkzIW
+	 ZpACdcAjxtH/GL2PVATxUpLv0D9L9XEZxbYxfzr3xbmJvij0avcRbBTpZKmmAAjS1y
+	 fHPEwNIRtjmsdhdcXev7F6DFhTfu8xWf4Qh7WgaAf8r/ci5u6Enn4Y3mA5rH3yB05d
+	 sRd4wBnGdYT1w==
+Message-ID: <sashiko-outbox-276983@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/5] drm/meson: Add RDMA channel management
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ao Xu" <ao.xu@amlogic.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261218-meson-rdma-v1-2-274311e2dcf7@amlogic.com>
+References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+ <20261218-meson-rdma-v1-2-274311e2dcf7@amlogic.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,52 +60,322 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUv4ZwU1RV7o
-Date: Fri, 18 Dec 2026 09:19:49 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- linux-renesas-soc@vger.kernel.org
-Cc: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>,
- "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
-Message-Id: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
-In-Reply-To: <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H
- support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 08:21:58 +0000
 
-Hi Wolfram,
-
-On Thu, Dec 17, 2026, at 12:43, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family. This instance
-> utilizes 2 resets, but only 1 interrupt and clock.
->
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Thanks for the update!
-
-> Changes since v1:
-> * added tag (Thanks Krzysztof)
-
-Seems you lost mentioning:
-* add else-branch to enforce old settings for Gen3/4
-
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [High] drm/meson: build failure from undefined
+  meson_rdma_channel_stop_locked()
+- [High] drm/meson: meson_rdma_trigger_type uses indices instead of
+  hardware bitmasks
+- [Medium] drm/meson: RDMA channel 1 and RDMA_CTRL reset conflict with
+  legacy AFBC
+- [Medium] drm/meson: mandatory rdma IRQ breaks old DTBs and lacks
+  rdma_dev NULL check
+- [Medium] drm/meson: xa_destroy() on uninitialized xarray in channel
+  register error path
+- [Medium] drm/meson: UAF in meson_rdma_irq() from early
+  synchronize_irq() on unregister
+- [Medium] drm/meson: meson_rdma_irq() returns IRQ_HANDLED when no
+  channel is serviced
+- [Medium] drm/meson: missing release/acquire ordering publishing
+  channels[id] to IRQ
+- [Low] drm/meson: missing direct headers for xarray, slab, bitmap, and
+  spinlock
+- [Low] drm/meson: asymmetric devm_kzalloc() leaks rdma_dev in manager
+  init/remove
 --
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+commit 6dd0d00dde5e6c60c680d730681ca4b7fb503fe6
+Author: Ao Xu <ao.xu@amlogic.com>
+
+drm/meson: Add RDMA channel management
+
+This commit adds an RDMA manager and channel allocation framework to
+meson_rdma, including interrupt handling and completion callbacks.
+
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/m=
+eson_rdma.c
+> index 130382178c631..853df0aea9f67 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.c
+> +++ b/drivers/gpu/drm/meson/meson_rdma.c
+> @@ -6,6 +6,8 @@
+> =20
+>  #include <linux/bitfield.h>
+>  #include <linux/dma-mapping.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/platform_device.h>
+
+[Severity: Low]
+This file directly uses struct xarray, kzalloc_obj(), DECLARE_BITMAP(),
+spinlock_t, and ERR_PTR() without including linux/xarray.h, linux/slab.h,
+linux/bitmap.h, linux/spinlock.h, or linux/err.h.  Should those headers be
+included directly instead of relying on transitive includes?
+
+[ ... ]
+
+> +	set_bit(id, rdma_dev->channel_bitmap);
+> +	spin_lock_init(&ch->lock);
+> +
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_init(&ch->buf[i].reg_map);
+> +		ch->buf[i].entry =3D dma_alloc_coherent(rdma_dev->dev,
+> +						      RDMA_BUFFER_SIZE,
+> +						      &ch->buf[i].dma_addr,
+> +						      GFP_KERNEL);
+> +		if (!ch->buf[i].entry)
+> +			goto err;
+> +		ch->buf[i].max_entries =3D RDMA_BUFFER_SIZE / sizeof(struct rdma_entry=
+);
+> +	}
+> +
+> +	ch->id =3D id;
+> +	ch->pending =3D 1;
+> +	ch->active =3D 0;
+> +	ch->rdma_dev =3D rdma_dev;
+> +
+> +	rdma_dev->channels[id] =3D ch;
+> +
+> +	return ch;
+
+[Severity: Medium]
+Can meson_rdma_irq() observe rdma_dev->channels[id] before ch's fields are
+visible on weakly-ordered ARM/ARM64 CPUs?
+
+meson_rdma_manager_init() registers the shared IRQ before channels are
+registered, and set_bit() marks the channel active before ch is populated:
+
+CPU0                              CPU1
+meson_rdma_channel_register()
+  set_bit(id, channel_bitmap)
+  spin_lock_init(&ch->lock)
+  ch->rdma_dev =3D rdma_dev
+  rdma_dev->channels[id] =3D ch
+                                  meson_rdma_irq()
+                                    ch =3D rdma->channels[id]
+                                    spin_lock_irqsave(&ch->lock, ...)
+                                      <-- sees uninitialized ch fields
+
+Because channels[id] is written and read with plain accesses, the IRQ
+handler can lock an uninitialized ch->lock or dereference a NULL
+ch->rdma_dev.  Publishing with smp_store_release() and reading with
+smp_load_acquire() in meson_rdma_irq() (plus WRITE_ONCE() on clear) would
+order the initialization and avoid the data race.
+
+> +err:
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		if (ch->buf[i].entry)
+> +			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +					  ch->buf[i].entry,
+> +					  ch->buf[i].dma_addr);
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +	}
+
+[Severity: Medium]
+Does the err path call xa_destroy() on an uninitialized xarray if
+dma_alloc_coherent() fails for the first buffer?
+
+When i =3D=3D 0 fails, xa_init() has not run for ch->buf[1].reg_map, so its
+xa_lock is still zeroed.  xa_destroy() immediately acquires xa_lock,
+triggering spinlock bad magic under CONFIG_DEBUG_SPINLOCK or corrupting
+rt_mutex state on PREEMPT_RT.  Only destroying initialized entries (or
+initializing all xarrays before the DMA allocation loop) would avoid this.
+
+[ ... ]
+
+> +void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
+> +{
+> +	int i;
+> +	struct meson_rdma_dev *rdma_dev;
+> +
+> +	if (!ch)
+> +		return;
+> +
+> +	rdma_dev =3D ch->rdma_dev;
+> +
+> +	meson_rdma_channel_stop(ch);
+> +	synchronize_irq(rdma_dev->irq);
+> +	rdma_dev->channels[ch->id] =3D NULL;
+> +
+> +	for (i =3D 0; i < RDMA_BUFFER_NUM; i++) {
+> +		xa_destroy(&ch->buf[i].reg_map);
+> +		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
+> +				  ch->buf[i].entry, ch->buf[i].dma_addr);
+> +	}
+> +
+> +	clear_bit(ch->id, rdma_dev->channel_bitmap);
+> +	kfree(ch);
+> +}
+
+[Severity: Medium]
+Can meson_rdma_irq() use ch after kfree(ch) because synchronize_irq() runs
+before rdma_dev->channels[ch->id] is cleared?
+
+CPU0                              CPU1
+meson_rdma_channel_unregister()
+  meson_rdma_channel_stop(ch)
+  synchronize_irq(rdma_dev->irq)
+                                  meson_rdma_irq()
+                                    ch =3D rdma->channels[id]
+  rdma_dev->channels[ch->id] =3D NULL
+  kfree(ch)
+                                    spin_lock_irqsave(&ch->lock, ...)
+                                      <-- use-after-free
+
+Clearing rdma_dev->channels[ch->id] with WRITE_ONCE() before
+synchronize_irq() ensures any handler that already loaded ch finishes
+before ch is freed.  Similarly, meson_rdma_manager_remove() unregisters and
+frees all channels before calling devm_free_irq().
+
+[ ... ]
+
+> +		ch =3D rdma->channels[id];
+> +		if (!ch)
+> +			continue;
+> +
+> +		spin_lock_irqsave(&ch->lock, flags);
+> +		/* Stop and acknowledge before publishing IDLE. */
+> +		meson_rdma_channel_stop_locked(ch);
+
+[Severity: High]
+Does this commit fail to compile because meson_rdma_channel_stop_locked()
+is neither declared nor defined yet?
+
+meson_rdma.o is built unconditionally when CONFIG_DRM_MESON is enabled, and
+meson_rdma_channel_stop_locked() is not added until commit "drm/meson: Add
+RDMA channel hardware configuration", breaking standalone builds and git
+bisect.  Providing a stub here alongside meson_rdma_channel_stop() would
+keep the tree buildable.
+
+> +		if (ch->state =3D=3D RDMA_RUNNING) {
+> +			ch->state =3D RDMA_IDLE;
+> +			done_cb =3D ch->done_cb;
+> +			cb_data =3D ch->cb_data;
+> +		} else {
+> +			done_cb =3D NULL;
+> +			cb_data =3D NULL;
+> +		}
+> +		spin_unlock_irqrestore(&ch->lock, flags);
+> +
+> +		if (done_cb)
+> +			done_cb(cb_data);
+> +	}
+> +
+> +	return IRQ_HANDLED;
+> +}
+
+[Severity: Medium]
+Does meson_rdma_irq() return IRQ_HANDLED even when no managed channel was
+serviced?
+
+Reserved channel 0 has channels[0] =3D=3D NULL, and unregistered channels (=
+such
+as legacy channel 1) are skipped via continue without clearing their
+RDMA_STATUS bits.  Returning IRQ_HANDLED unconditionally on an IRQF_SHARED
+line when nothing was handled interferes with shared-IRQ dispatch and
+spurious-IRQ detection; tracking whether at least one channel was serviced
+and returning IRQ_NONE otherwise would fix this.
+
+[ ... ]
+
+> +	/*
+> +	 * Hardware channel 0 is reserved by VPU RDMA controller.
+> +	 */
+> +	set_bit(0, rdma_dev->channel_bitmap);
+> +	rdma_dev->base =3D priv->io_base;
+> +	rdma_dev->dev =3D dev;
+
+[Severity: Medium]
+Does reserving only channel 0 collide with the legacy RDMA API used by
+meson_g12a_afbcd_init()?
+
+The first meson_rdma_channel_register() call allocates channel 1, which
+meson_rdma_flush() still hardcodes and updates without rdma_dev->reg_lock.
+In addition, meson_g12a_afbcd_init() -> meson_rdma_init() writes
+RDMA_CTRL_SW_RESET during bind and system resume (meson_drv_pm_resume()),
+resetting the whole RDMA block underneath any managed channels.
+
+> +	ret =3D platform_get_irq_byname(pdev, "rdma");
+> +	if (ret < 0)
+> +		return ret;
+
+[Severity: Medium]
+Does requiring the "rdma" IRQ break existing DTBs where that interrupt is
+optional?
+
+Commit "dt-bindings: display: meson-vpu: allow RDMA interrupt" keeps the
+RDMA interrupt optional (minItems: 1), so platform_get_irq_byname() logs an
+error and fails with -ENXIO on older DTBs, leaving priv->rdma_dev NULL.
+Also, meson_rdma_channel_register() dereferences priv->rdma_dev without a
+NULL check, which would oops if a caller proceeds when manager init was
+skipped.
+
+[ ... ]
+
+> +void meson_rdma_manager_remove(struct meson_drm *priv)
+> +{
+> +	int i;
+> +	struct meson_rdma_dev *rdma_dev =3D priv->rdma_dev;
+> +
+> +	if (!rdma_dev)
+> +		return;
+> +
+> +	for (i =3D 0; i < MAX_RDMA_CHANNELS; i++)
+> +		meson_rdma_channel_unregister(rdma_dev->channels[i]);
+> +
+> +	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
+> +	priv->rdma_dev =3D NULL;
+> +}
+
+[Severity: Low]
+Does meson_rdma_manager_init() leak rdma_dev across error paths and
+component unbind/rebind cycles?
+
+rdma_dev is allocated with devm_kzalloc() on priv->dev, which stays bound
+across meson_drv_unbind() / meson_drv_bind() cycles, and neither the init
+error paths nor meson_rdma_manager_remove() free it.  Since init and remove
+are already paired explicitly, using kzalloc_obj()/kfree() and
+request_irq()/free_irq() (or calling devm_kfree()) would keep the lifecycle
+balanced.
+
+> diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/m=
+eson_rdma.h
+> index 3870bff7b47fa..ffcf720ac7188 100644
+> --- a/drivers/gpu/drm/meson/meson_rdma.h
+> +++ b/drivers/gpu/drm/meson/meson_rdma.h
+> @@ -7,7 +7,21 @@
+>  #ifndef __MESON_RDMA_H
+>  #define __MESON_RDMA_H
+> =20
+> -#include "meson_drv.h"
+> +#include <linux/types.h>
+> +
+> +struct meson_drm;
+> +struct meson_rdma_channel;
+> +
+> +enum meson_rdma_trigger_type {
+> +	MESON_RDMA_TRIGGER_VIU1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
+> +	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
+> +	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
+> +	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
+> +	MESON_RDMA_TRIGGER_DI_POST_IRQ,
+> +	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
+> +};
+
+[Severity: High]
+Do the implicit 0..7 values in enum meson_rdma_trigger_type mismatch the
+hardware trigger bitmask encoding?
+
+In meson_registers.h, RDMA_ACCESS_AUTO trigger fields are 8-bit bitmasks
+(RDMA_ACCESS_TRIGGER_STOP is 0, RDMA_ACCESS_TRIGGER_VSYNC is 1, and
+RDMA_ACCESS_TRIGGER_LINE is 32).  Commit "drm/meson: Add RDMA channel
+hardware configuration" passes enum meson_rdma_trigger_type directly to
+meson_rdma_set_trigger() without BIT(), so MESON_RDMA_TRIGGER_VIU1_VSYNC
+writes 0 (STOP) and leaves the channel stuck in RDMA_RUNNING while every
+other trigger selects the wrong source.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-rdma=
+-v1-0-274311e2dcf7@amlogic.com?part=3D2
