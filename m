@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797582427;
-	b=NPfKzOQ1bb/prdrgQe+3IHPIZZLjzybGoTLcaV7tDjQ7SjeaegAg9fTE0eUz4k3rx5Xo
-	 B0G/KwO/bDZm08D7Mt0tfjeHtpnrniItEjzHSzD3KhXfgeLJKVAEc8K0LwQJqsGrpAaKc
-	 H6v832rG/cFGRN/gECC8+7KXuQAY03hor0PsfW8UOF2wGgH2ERGuoEKBpp6AyJRy88HDV
-	 xcNDY0CXCXhDZPqo0IGiuTx+AMp2uKZHi1oyM1nDoSTggXad+ZfP1cWlqhU6NiNIDVlUO
-	 SMiZbJ6SPnpZ//x6Fwu64G17nKe2MBHMrAt0/dwtSJ2W6DTDYHMF82YMy57EyaCag0Q==
+	b=STv/y4m2sNKAUw0WsG8ztUgfjOwydrnGqWG4vILmYbLnKa2vRAT9DnzDakCnOHUrl+JQ
+	 mx3oCRVCTIcAESqiVQ573lZ3/pMvErXZgJTmJsXuueZWN+oODuaWm7KzDisCZB6IKDpnF
+	 UvHIvjZ1RzxdoBVNeJajkPoVH2A9JyW5yX+L9JMbGWHlyStDRAitHlT5O83wRXJbs9IdG
+	 apmm8c51+NS7uLTxHdTyGsnLf0JiSESQ/dqmZ26WJcT1YNgHpS5cx8A/x/2yQx1RdhmCd
+	 tl9Y/vpE3NkwqvOaGJj3WG4h3ImGjcUVd/ZhC3DEIE/QrKQiDvwP/WTTrybg+Kfi6AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797582427;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=0pulxldhftYElA7hYWYw8xqzgICSg54NTjk+/rmqk6k=;
-	b=uKiTRsz8v2olbmj0JZbiE1705gd5VZPSQB3uYVsIKWr1z7S6bt99s900mPzbsTQ+1RYH
-	 zxkqzKHfsD0GCbvu2dn2AGDvM1UcbvdQlUfXGTPvPhXIH76FyTOtZgLAE7GuKtRSQBH3B
-	 OIAEkVivsPrmPJJLdR0kh+hZXEPFy9h1tlSvcdE638/1dApQonKCUut11K/Gin/MBHfjr
-	 8cRDKP7FJGRRCi57vwybqtyFpbh31HUb335LdYiJ3Hrzp4bXQzzqb7r02Hl4O2lK+ApWZ
-	 6IFlWyurv9giqv6C6VyB4LwW7RBRgliJpffcWqdcgyeQwj22DEy29dlnbQr/veEP3hQ==
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=LI7xnZ9/OBkFbsZ+GVDOo0kvT3nLzAUDGRhEdZKieu0=;
+	b=poxEzY8AGCSxVsz+vTmOSriF8ftaxuy3sCO0Mgbrpz9jSGdbrEK8kco/5Dd+jelZPAnn
+	 4PQadP6xv28QJ8dv9nGoSYYz4uL8Po4CViwNTxYME2pRO83vky1W/SugO/sVpsL4v9NSG
+	 Q2k1l28tan7J2HgvPL67Cvyjf1Z1iRzJz4O13be+mQ7z0KZh2JKRsiJUhmIyOCP+WPcEp
+	 C9eur/SqX//+KQqM+gyqgfnA7gGbsrHLo0o69BOG1qrl9/6NrsXyspj+sZGM6AZV0S5/x
+	 7eoKOOVpcE1YsrGfqLzW1+Yq8JYv99mxKBrd+WX0waH8aAJlfAGh3Ni87OkWzfxEfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=minlexx.ru;
 	spf=none smtp.mailfrom=minlexx.ru;
-	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=xWJ4c6za;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=y9EcfZwk;
 	arc=none smtp.remote-ip=31.31.198.150
 Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8791606A32D;
-	Fri, 18 Dec 2026 08:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8791606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B672606A32E;
+	Fri, 18 Dec 2026 08:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B672606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=xWJ4c6za
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=y9EcfZwk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
-	s=dkim; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Message-Id:Date:Subject:From:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=0pulxldhftYElA7hYWYw8xqzgICSg54NTjk+/rmqk6k=; b=xWJ4c6zaPqxKeIwsvoxTUlSdBl
-	nrOfdmfZ3nMnicaTrzgKcagZk6e3NuQrkEIQfFkIuNTrJs3jNfBJwBkjcpxcWK5tkJXAvKlLktp1k
-	RPseuPqeBUk2vTxjAJJ85BjldMvFaGs04kJ3sAML7l737X+ifVuWNHKoE2OAQzmbi1B0=;
+	s=dkim; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=LI7xnZ9/OBkFbsZ+GVDOo0kvT3nLzAUDGRhEdZKieu0=; b=y9EcfZwknnMTsvJUTGSUDxkdq4
+	LBIZzN+8zhOqndyci3jp0wPphesjknRrfQrsbBuxSyEzi8wQlL6PUcCHqJRFPVXuHib4SVToW/f3t
+	eDhEkWNWv5hs0seBYpmRiMEnDuf3LMvgNKzrLaxDC9zOzH9/OxV4aaBQSS5gwzl8OqIk=;
 Received: 
 	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(envelope-from <alexeymin@minlexx.ru>)
-	id 1xeTIi-00000000xt4-32kR;
-	Fri, 18 Dec 2026 11:26:54 +0300
+	id 1xeTIk-00000000xt4-1e2P;
+	Fri, 18 Dec 2026 11:26:55 +0300
 From: Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: [PATCH 0/3] regulator: qcom-lcdb: Add support for PM660L
-Date: Fri, 18 Dec 2026 11:24:58 +0300
-Message-Id: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
+Date: Fri, 18 Dec 2026 11:24:59 +0300
+Subject: [PATCH 1/3] regulator: dt-bindings: qcom,pm8150l-lcdb: Add PM660L
+ compatible
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,10 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrDVpK5ngKmJBO2XEX1pEIu6uW
- H6L9y4I5JkClMkFng4OvMwRKk3A9M3ckWAbDVpqVFrlYjS2FeuEKEdhswItGueyXEIsVk+Oz+9
- W1b/D3g5ktncB9/0APzy6XW8AAAA=
-X-Change-ID: 20261218-lcdb-pm660l-d396d6cff380
+Message-Id: <20261218-lcdb-pm660l-v1-1-8c4a50f55cc3@minlexx.ru>
+References: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
+In-Reply-To: <20261218-lcdb-pm660l-v1-0-8c4a50f55cc3@minlexx.ru>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -76,68 +75,54 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Alexey Minnekhanov <alexeymin@minlexx.ru>
 X-Mailer: b4 0.16.0
 
-This patchset adds support for "older" v1 version of LCDB variant
-(found on PM660L PMIC) to newly added LCDB regulator driver, which
-currently only supports v2 / "newer" PMICs like SM8150L.
+PM660L contains the first generation of the LCDB block. Its boost
+converter is programmed in 50 mV steps, while the newer blocks found on
+PMI632, PM6150L and PM8150L use 25 mV steps, so PM660L cannot use the
+pm8150l-lcdb fallback.
 
-Although registers are the same, LCDB on PM660L (v1) is not fully 
-compatible with the one in PMI632+ (v2):
-
- * Boost converter is programmed with 50 mV steps using a 5-bit
-   selector, the maximum output is 6250 mV and the default headroom is
-   200 mV; the newer blocks use 25 mV steps, a 6-bit selector, 6275 mV
-   and headroom is 150 mV;
- * PM660L also lacks the LDO force pull-down used when disabling
-   the newer blocks;
- * PM660L requires a workaround around the module enable.
-
-Rework the driver in a way that allows extending with a config struct,
-add new compatible to it. Describe new compatible in bindings. Add LCDB
-node to pm660l.dtsi.
-
-Patch 3 depends on the recent patch by Dmitry Baryshkov (dt-bindings:
-mfd: qcom,spmi-pmic: add LCDB) [1], otherwise it will fail dtbs_check
-for any DTBs that include pm660l.dtsi:
-
- arch/arm64/boot/dts/qcom/sdm630-sony-xperia-ganges-kirin.dtb: pmic@3
-   (qcom,pm660l): 'regulator@ec00' does not match any of the regexes:
-   '(.*)?(wled|leds)@[0-9a-f]+$', '^adc-tm@[0-9a-f]+$', ...
-  from schema $id: http://devicetree.org/schemas/mfd/qcom,spmi-pmic.yaml
-
-Pathes 1, 2 should be good to go any time.
-
-These differences and workarounds were taken from the downstream
-msm-4.4/4.9 qpnp-lcdb driver: 414471ad0825 ("regulator: qpnp-lcdb: Add
-support for LCDB v2 module") [2], a5a1cb156821 ("regulator: qpnp-lcdb:
-Fix LCDB boost voltage configuration") [3], 1054280e9939 ("regulator:
-qpnp-lcdb: Add a WA to toggle SC before module_enable") [4] and
-fadfa06fbf27 ("regulator: qpnp-lcdb: Disable the SC irq only for
-PM660L V1.1 and below") [5]. The PM660L driver in that tree never
-programs the LDO force pull-down.
-
-[1] https://lore.kernel.org/all/20261217-sm8150-display-card-v3-3-19c16f1f2afe@oss.qualcomm.com/
-[2] https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/commit/414471ad0825423499e52c925839dd84f7f6f3ac.patch
-[3] https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/commit/a5a1cb15682103062ee921ab430492e55c0578dc.patch
-[4] https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/commit/1054280e99393992cc3760552fab5578f4e6673d.patch
-[5] https://git.codelinaro.org/clo/la/kernel/msm-4.4/-/commit/fadfa06fbf27edbca1022a0b88ebcfd27018b590.patch
+Add a standalone qcom,pm660l-lcdb compatible and document the boost
+programming difference. Also list PM660L among the PMICs in the binding
+description.
 
 Signed-off-by: Alexey Minnekhanov <alexeymin@minlexx.ru>
 ---
-Alexey Minnekhanov (3):
-      regulator: dt-bindings: qcom,pm8150l-lcdb: Add PM660L compatible
-      regulator: qcom-lcdb: Add PM660L support
-      arm64: dts: qcom: pm660l: Add LCDB regulators
+ .../bindings/regulator/qcom,pm8150l-lcdb.yaml          | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
- .../bindings/regulator/qcom,pm8150l-lcdb.yaml      |  18 ++-
- arch/arm64/boot/dts/qcom/pm660l.dtsi               |  19 +++
- drivers/regulator/Kconfig                          |   6 +-
- drivers/regulator/qcom-lcdb-regulator.c            | 163 +++++++++++++++++++--
- 4 files changed, 182 insertions(+), 24 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-lcdb-pm660l-d396d6cff380
+diff --git a/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml b/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
+index d3cba1aa0c2e..406a0dc92403 100644
+--- a/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
++++ b/Documentation/devicetree/bindings/regulator/qcom,pm8150l-lcdb.yaml
+@@ -10,16 +10,22 @@ maintainers:
+   - Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+ 
+ description:
+-  LCDB is the LCD panel bias supply found on Qualcomm PMICs such as PMI632,
+-  PM6150L and PM8150L. It consists of a boost converter feeding an LDO, which
+-  provides the positive bias rail, and an inverting charge pump (NCP), which
+-  provides the negative one. Both rails are switched together by a single
+-  module enable.
++  LCDB is the LCD panel bias supply found on Qualcomm PMICs such as PM660L,
++  PMI632, PM6150L and PM8150L. It consists of a boost converter feeding an
++  LDO, which provides the positive bias rail, and an inverting charge pump
++  (NCP), which provides the negative one. Both rails are switched together by
++  a single module enable.
++
++  PM660L uses the first generation of the LCDB block, whose boost converter is
++  programmed in 50 mV steps. The newer PMICs use 25 mV steps and are not
++  register compatible with it.
+ 
+ properties:
+   compatible:
+     oneOf:
+-      - const: qcom,pm8150l-lcdb
++      - enum:
++          - qcom,pm660l-lcdb
++          - qcom,pm8150l-lcdb
+       - items:
+           - enum:
+               - qcom,pm6150l-lcdb
 
-Best regards,
---  
-Alexey Minnekhanov <alexeymin@minlexx.ru>
+-- 
+2.56.1
 
