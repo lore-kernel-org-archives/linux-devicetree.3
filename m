@@ -1,56 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603262;
-	b=hCI+tznU47tN6RG9d6eprH/YB5GkceWM4zFlC7nfDDSHHTcjQAPQ6/N4uOmiz/I4Q1IC
-	 5DPBbvDsb8XJ8iHAOlPT5ss8PuAquvAnskXb/XY4IS4z+t420r4yXHH7Bxd0LM5BxL7dq
-	 /tHmV1R6okW4XaK9Sc5eAv1oR6+z4Ot4kn4WNhyJPXvxNn8R7dRwdcDXeyen0pG9beW3Q
-	 pxoBarTbZQWP0aPyEbssrrzbBk16hLLkjHJIkaLsIYZsVG62Rh+uPZn0wW+vKTQ9T7+8k
-	 3uSxDsJ6keQJwUcrbZiUAwE9dJkn469imZheka+46+IOfAnaNhzLc1PylWy1u7j1mAQ==
+	t=1797603286;
+	b=J68tJDbjd0HInkvnTYurdLqLEqk0oHROeHWnDwEjNGFnW2JokGe/+uvF8f9gnlg2QuKh
+	 wyNLuBdi/jnuvepeVwUM6XoxQl/rAKWZxYOKNRt0uHtVCYTMu1QyBVsRDVUB7P9Oz9wkz
+	 qI4vIMu2tF3nZ2ugXho07sV7fnP7YBhB80PTZcxakM2FHGjAqfC6Gjne7Xep9P2ombkVa
+	 UDPX3P/5MiRor+EShtDpybubKkyNncKwh//6wtEibaqS7RiXiYXi5yfoLkef4YEOMRS98
+	 aE8TUbzkJQDa21sueKRgn6IWm9xTgkFk5Il5ZXU8Vxnlp0be2UGN4MiRMpl4JC4BD8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603262;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=w+WZLgqXNoALk+qJUyuuKZj8JF3t0rHDPUUP6EmwdY8=;
-	b=moO3BjGVKiOj2FRbUuNTI/N3DIupyfd8ZM24OdrOpKf3R0qTVzsS5QlfnVtS/k2YMrd/
-	 TS9txSLW4UWVYhVd1hRPwwZroev328CA6avKqygdXalDKjSuCurSIqNrJKHvyKRg7iuMX
-	 lZOSUSe3Xmun8tY3fl9uj/LTpFn4cvZfXEBXpO3MJnnbID0ph4AToreKsLkHnqPpXfh8Y
-	 m06tM0P1TgJbRxPpyfjbpy9XxvW/FBXOKF37dFl0Z1jLpwiHWrRaU3mt8EWUNzATwB6jE
-	 2cWyGJf4AaQsnvKoBVHFtsru1fOXdT9ZrN93MVh9dq5yZshYW/rNwp0/XusmYYMlMEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603286;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8iiMBihP2gU8msPHomMi0yxEpkeYsix0eLqVthj6DSg=;
+	b=dSgwPZeypaUivUXODGkCGhZPSF5xwoi8IpFmDppV0tXmfESlYWPMtCNppdoo3m3s7an0
+	 p/o22II2k3CKMdxbV/OLmg0PUph8H2Q5PvGDgn828pmo4XsqJmxiVknAqKBN8ChiXvOVD
+	 vq49bse4nUt+CiP/X2fblbjBhoyGnmIRnIy0ZVWuaGrkq0yODIOjYSZyn+6l5p4TU+El0
+	 kkFNw2ha+4r5A1fPUVr+UE/CcAxFLe0YDRqY4x8U9WYtnvAuckses9Zb0vG8PhJjM+3Ch
+	 zlwcuyQTzhknwX6FxHSO4myS/z8RCV/fRyseQNbx2ZoyVei+c+7QQQAWWUsHUJ/gtUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SINNIflb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NCIHwS4S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dRyk3h5g;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE2F606A32F
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BFB606A32F
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26BFB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SINNIflb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249551F000DB;
-	Fri, 18 Dec 2026 14:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797603262;
-	bh=w+WZLgqXNoALk+qJUyuuKZj8JF3t0rHDPUUP6EmwdY8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SINNIflbX6P6+x/kRPKtruLPJ9nEpakTjRph8t57K8fpEpZp0fLFIrFra64a9bIFS
-	 nD+L7+HICxNa9CpkLEYXugcDiUGG4074VJxLLwtr0R5EnIZ932Z7baMS7WFSZJK/G+
-	 8EwY7Wb/7yvtVVIwIP5aTF9WasZZ7q0WcR/3QEaY6WpuSYusbBKUt2GS6OoCT+A3os
-	 ixKiLdb1LmBUswv8AF7XW5iXPh3UbYQ69WLQZrSGH0Vu62VQhfEGXFFWS42cCOOiR5
-	 dOQWdBFmt4ytFFTB6AJPdMy/LnQiyZzA/3+hTsQCggLfgfgTzKUDbab3VRtOGz1aTT
-	 TxQYJH0oqrSEg==
-Message-ID: <sashiko-outbox-277882@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/20] drm/meson: add video scaler block
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ao Xu" <ao.xu@amlogic.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-16-f693ed1dc1d9@amlogic.com>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-16-f693ed1dc1d9@amlogic.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NCIHwS4S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dRyk3h5g
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfqjD2454433
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:14:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8iiMBihP2gU8msPHomMi0yxEpkeYsix0eLqVthj6DSg=; b=NCIHwS4Scd1US/8U
+	VjDuAUqK9bG82ZdZcjY/uTSNMqu0WcwUnFKr8qwWwH9HxvH5GpVO9W6xYK+7bpUr
+	GehPpl/RYF/k6e7/12rhOBNSjY0MobBnqhFxDpJfUvfFT7dyFaMK+V7NSZLFCKy4
+	/FsOvUWiZr6HVA6883dughnKUjlBuZmNcfamJE8NljMzLBz4AnhBahV/Z3/uoFbf
+	As8SHj0CGbXdPwctjitivU/aX0Jp+HB7GgEpehyHTW5vi311nmVibCaXSdJIipBG
+	sKTgy3Fxlz7AK1vYou+hyxih0Br4oQZo3uhXcmvnszKe00qNXpikrlRvBfqKjzwV
+	yfGBCw==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp1wm0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 14:14:45 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f1210f6638so127462e0c.0
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 06:14:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797603284; x=1798208084; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8iiMBihP2gU8msPHomMi0yxEpkeYsix0eLqVthj6DSg=;
+        b=dRyk3h5gEN5QC1ONspySQoT0VsDqwm8gfGe6BvxPHjSGz4C46gEHlR0AaaOCSA31di
+         XiUNUEpyDfjKVf9DxxTXH5zgYxYeOgRlcChpYsVoo+n3X4BduvCLCWPbMPlxUIBn+XB7
+         eNyxsCB+PQAIKkjdUBYVE17a4Yq3kxvKN2z843Vw7j0mEBcSXZIiq32gsoAgyLoxGGWK
+         uPIJVenPZaXeC7wqWEVhj/ACSTMnBjXLESA1Gz+NmmfGOpRMNbrlwrLfTwpDuSNC3/qK
+         n9Sy27ulskbjL5+a2avYM4U0gk1XhuyLDhmCUQP3bL9HL3vZ6kaVe9KFoABwxMu8I2wZ
+         OB3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797603284; x=1798208084;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8iiMBihP2gU8msPHomMi0yxEpkeYsix0eLqVthj6DSg=;
+        b=PYkh3GNY7JzyQIA0dlupA/HdylaAHXkU9L8PH1xK3lUfLX4O/5aplioKSuvCzZftx+
+         dC2BLKJZZJrFyxFnpM5/vhVtPAWw2csMhYiFkrNPd0039mdmI7o6rBEziWQwirCL4CRj
+         FDV0Wn+CRL3R6swOBntG8eO5wNOd3GeYBQ59F4n/DmYIsf0nGz9zwXNfD3/lsE9dlrdI
+         Wt//US1JOpoXDOA4WGFZupC1+/naglLrWP3mGzHCtSDaDyXpBMAEzZH3ddp1YZqSr97Q
+         LxXpSUcmgnKcIAaYf+vfE2J/xhdAzbosOtgUqAfdykIIL4TGNFgOPvD4x1wZ24u/Tpqy
+         jlYw==
+X-Forwarded-Encrypted: i=1; AL+hErG0ykD6CcmrRQb26gmMWQYLj/GhABgmsuLpGce2hVSt59zh1ZVzSuWuTc+wmQt+xuXwRuqUhECKnWrg@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAhLfGGVtocWg206H2LPwRAQmsX+zcNQ/+BqzS12xlCHfGIX3m
+	Egy1WRSZPJM+qdbr3GntKmitauahxHOHkQWLCbEUANjtzASwYbR+S8Gr+oIgiloRJm11MyVEIPF
+	kNOYskuOlZ7uORdJUL99unbuxwaabMIcDajy3T82qjM0OeQMYHBxcg8tu302wEJtlKF4dfYGT
+X-Gm-Gg: AZFdTZdmt1O7AsO7FV0CdoMhIPO1fHMgX6G5YQBs2lxZAKzw10/+czEQoG+fSzhP01K
+	bSAllms15VoxUazvdKrn5mHhp389ZIk0VzX3vPAF5F2sE6kZiiZT+++dQEBWTc71ichLlmD+FnL
+	Q/7JTKSsamvaUEJjBQY4A9z5LTCEWbavY39NCC/rqEfLfDsgMaSyAtqs2SHUNMNZRMti2ufnwmn
+	eqzY17KwTOgo3+L2RPtaB4LNx/Z8EuWPv7+oHKd+oBd4HeqQ5U5N+deIawnGlym8f3UeQqSBrfI
+	GTK4tcT0NP+QoOi4lyxbWUHVsb4BHe7EfFlwq6KzZD3CsmAmB7glrIIH14qEHIl3+CPJUlkJV9H
+	Ytv3THFQY8TOonwniWaLOqE2ZsIb1qAcGumutiO26HMGrLdrOaRpqLdPRPo31hrdJc3MEIfmvu4
+	Z6sVo7IA==
+X-Received: by 2002:a05:6123:551:10b0:5f1:be08:f35c with SMTP id 71dfb90a1353d-5f1bfab4521mr3116321e0c.1.1797603284455;
+        Fri, 18 Dec 2026 06:14:44 -0800 (PST)
+X-Received: by 2002:a05:6123:551:10b0:5f1:be08:f35c with SMTP id 71dfb90a1353d-5f1bfab4521mr3116290e0c.1.1797603283922;
+        Fri, 18 Dec 2026 06:14:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56be0a56b4sm62748866b.31.2026.12.18.06.14.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:14:43 -0800 (PST)
+Message-ID: <a0848da5-56cd-43fc-b1c8-76a31b2472ec@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 15:14:40 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,290 +116,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:14:21 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: eliza: Add CoreSight debug nodes
+To: Jie Gan <jie.gan@oss.qualcomm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>,
+        Leo Yan <leo.yan@arm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+        Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+        Mao Jinlong <jinlong.mao@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261209-add-coresight-nodes-for-eliza-v3-0-27c6c426b49f@oss.qualcomm.com>
+ <20261209-add-coresight-nodes-for-eliza-v3-2-27c6c426b49f@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209-add-coresight-nodes-for-eliza-v3-2-27c6c426b49f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: Gz1OfjZtEBSW_0F42Sgl83oPV9q71Lwr
+X-Proofpoint-ORIG-GUID: Gz1OfjZtEBSW_0F42Sgl83oPV9q71Lwr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX1cgrvGHvmCCc
+ /lqX0Ri0DUWZ1WOa2RDq0qX05dvf6x3QkAhf1X1hTfpNDoy0RwhOQLqGqnRfS3d8CQDypVZvClP
+ hPLSWk8bB1h3FABSfIoamPN0zxEON1baGt6RHp8R5Mq9Iq9Fv6igM3qOz8qNJT4X8GVanlsaa1e
+ TyuwA2a+erTGPrGJipyHBSHWJ+EdKI3O3cRcZHI5ifAcUQ2M+Kz4yiBUfKJLK/zrTXj3IzXVKHA
+ 6IIi2WP0rWNZ/q0YqO35qUDPPbB/zhAH5XGfbBFtPo5UGasdbphegbVQsJZ7fs1lfr6Q5szorf8
+ p0qo5KMgJNkRD/NxM1wL99gYE8onJFhO/D/V1+wnVsP63wecfvCi8BqsvPfh3redLumM9mecWz9
+ ATn1cHYXemGKwSSZzptubFJkTHTmBYcLVYagNI4v9xENrZ8u7eFQJT76sGszmmaW0Qvw6pFvG6n
+ A3h9zB5vGlfwF6n/UKQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NiBTYWx0ZWRfX4OlQx1Q+6HKO
+ 2KxtHQyuQfCmH8js+g3gSbGyWCs5dEA3XASvBdlgvivAqqbpiA+e8wmI6itjB6bGnslcf+1yCJK
+ ufwst4ZAU1CCwezeHWl2MZzH7GjtUWA=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b253fd5 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=wkgjK99CwNVckLCYi8oA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180056
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm/meson: divide-by-zero on sub-pixel source in
-  meson_vd_scaler_setup()
-- [High] drm/meson: swapped crop_left and crop_top in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: clipping underflow and off-by-one in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: interlaced clamping underflow in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: always-true AFBC horizontal scope check in
-  meson_vd_scaler_setup()
-- [Medium] drm/meson: RDMA deduplication overwrites vertical
-  VPP_SCALE_COEF_IDX
-- [Medium] drm/meson: meson_vd_scaler_setup() leaves stale scaler
-  enabled on zero dst
-- [Medium] drm/meson: meson_vd_scaler_setup() omits VD1_IF0 X1 and Y1
-  window registers
-- [Low] drm/meson: unconditional MIF and AFBC writes in
-  meson_vd_scaler_setup()
-- [Low] drm/meson: VD scaling filter setup omitted from
-  meson_vd_scaler_init()
---
+On 12/9/26 2:44 AM, Jie Gan wrote:
+> Add DT nodes for the CoreSight debug and trace subsystem on the
+> Qualcomm Eliza SoC.
+> 
+> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> ---
 
-commit 7ac5a8177904bc8610b2a4d08ee3ac99e9366339
-Author: Ao Xu <ao.xu@amlogic.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-drm/meson: add video scaler block
-
-This commit adds the video scaler VPU block implementation in
-meson_video_scaler.c, providing init, enable, disable, and setup callbacks
-for VD1 scaling and geometry registers.
-
-> diff --git a/drivers/gpu/drm/meson/blocks/meson_video_scaler.c b/drivers/=
-gpu/drm/meson/blocks/meson_video_scaler.c
-> new file mode 100644
-> index 0000000000000..248301ebdb493
-> --- /dev/null
-> +++ b/drivers/gpu/drm/meson/blocks/meson_video_scaler.c
-> @@ -0,0 +1,324 @@
-
-[ ... ]
-
-> +static int meson_vd_scaler_init(struct meson_vpu_block *block,
-> +				 struct meson_vpu_pipeline *pipe)
-> +{
-> +	/* The video scaler has no independent software resources. */
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should meson_vd_scaler_init() load the VD scaling filter coefficients
-instead of leaving them in meson_osd_scaler_init()?
-
-Currently meson_osd_scaler_init() calls
-meson_vpp_write_vd_scaling_filter_coefs() twice into the same pending RDMA
-buffer (vertical then horizontal), and that helper writes
-VPP_SCALE_COEF_IDX via meson_rdma_write_register().  Because
-meson_rdma_write_register() deduplicates by overwriting the existing entry
-in-place, the horizontal index overwrites the vertical index 0, so
-executing the RDMA buffer would write 66 values into the horizontal table
-and leave vertical filter RAM unprogrammed.
-
-This is currently masked by legacy meson_vpp_init(), which still writes
-both tables directly.  Moving VD coefficient loading here and using
-meson_rdma_append_register() for VPP_SCALE_COEF_IDX (and
-VPP_OSD_SCALE_COEF_IDX in meson_osd_scaler.c) would avoid the overwrite.
-
-[Severity: Low]
-Does leaving meson_vd_scaler_init() as a stub contradict the commit
-message?  The commit message says video scaling filter configuration is
-moved into this block, but vpp_filter_coefs_bicubic and
-meson_vpp_write_vd_scaling_filter_coefs() remain in meson_osd_scaler.c,
-keeping VD filter setup coupled to the OSD scaler block.
-
-[ ... ]
-
-> +	w_in =3D fixed16_to_int(info->src_w);
-> +	h_in =3D fixed16_to_int(info->src_h);
-> +	crop_top =3D fixed16_to_int(info->src_y);
-> +	crop_left =3D fixed16_to_int(info->src_x);
-> +
-> +	video_top =3D info->dst_y;
-> +	video_left =3D info->dst_x;
-> +	video_width =3D info->dst_w;
-> +	video_height =3D info->dst_h;
-
-[ ... ]
-
-> +	if (!video_width || !video_height)
-> +		return;
-
-[Severity: Medium]
-Does this early return leave stale video scaler state active in hardware
-when userspace commits a plane with zero dst_w or dst_h?
-
-meson_vpu_pipeline_rebuild_plane_mask() keeps a plane in block_mask
-whenever plane_state->crtc and plane_state->fb are set without checking
-plane_state->visible, so meson_vpu_pipeline_atomic_commit() skips
-meson_vd_scaler_disable() and invokes meson_vd_scaler_setup() instead.
-Returning here without clearing the scaler enable bits in VPP_SC_MISC
-leaves the previous frame's scaler configuration latched.
-
-> +	ratio_x =3D (w_in << 18) / video_width;
-> +	ratio_y =3D (h_in << 18) / video_height;
-> +
-> +	if (ratio_x * video_width < (w_in << 18))
-> +		ratio_x++;
-
-[ ... ]
-
-> +	start =3D video_top + video_height / 2 - ((h_in << 17) / ratio_y);
-> +	end =3D (h_in << 18) / ratio_y + start - 1;
-
-[Severity: High]
-Can a sub-pixel source width or height trigger a divide-by-zero on ratio_y
-(and ratio_x below)?
-
-drm_atomic_plane_check() allows sub-pixel src_w/src_h (for example 0x8000
-with dst =3D 2, which produces scale 0x4000 and passes
-meson_overlay_atomic_check()), and fixed16_to_int() truncates that to 0.
-That yields ratio_x =3D=3D 0 or ratio_y =3D=3D 0, causing a kernel divide-b=
-y-zero
-oops on 32-bit ARM or under CONFIG_UBSAN_DIV_ZERO, and unsigned underflow
-in h_in - 1, w_in - 1, and (afbc_right / 32) - 1 even on ARM64.
-
-Guarding against !w_in || !h_in || !ratio_x || !ratio_y here, or rejecting
-sub-pixel dimensions in atomic check, would prevent this.
-
-[ ... ]
-
-> +	if (video_top < 0)
-> +		temp_height =3D min_t(unsigned int,
-> +				    video_top + video_height - 1,
-> +				    crtc_height - 1);
-> +	else
-> +		temp_height =3D min_t(unsigned int,
-> +				    video_top + video_height - 1,
-> +				    crtc_height - 1) - video_top + 1;
-> +
-> +	temp =3D vd_start_lines + (temp_height * ratio_y >> 18);
-> +	vd_end_lines =3D (temp <=3D (h_in - 1)) ? temp : (h_in - 1);
-
-[Severity: Medium]
-Are there off-by-one and signed-to-unsigned wraparound bugs here and in the
-matching horizontal temp_width calculation below?
-
-When video_top < 0 and the plane is partially visible, the if branch omits
-the + 1 from the else branch, clipping the height by one line.
-
-When a plane is completely off-screen (which reaches this function because
-meson_vpu_pipeline_rebuild_plane_mask() does not check
-plane_state->visible), a negative video_top + video_height - 1 wraps to a
-large unsigned value in min_t(unsigned int, ...), and
-video_top >=3D crtc_height produces a negative temp_height that wraps when
-multiplied by unsigned ratio_y.  This leads to inverted bounds and unsigned
-underflow in VPP_LINE_IN_LENGTH, VPP_PREBLEND_H_SIZE, VIU_VD1_FMT_W, and
-the VPP_*SC_REGION* registers.
-
-> +	vd_start_lines +=3D crop_left;
-> +	vd_end_lines +=3D crop_left;
-
-[Severity: High]
-Are crop_left and crop_top swapped here and in the horizontal path below
-(hd_start_lines +=3D crop_top)?
-
-crop_left comes from info->src_x and crop_top from info->src_y.  Because
-drm_atomic_plane_check() validates src_x against fb->width and src_y
-against fb->height independently, asymmetric cropping corrupts the
-displayed image and in AFBC mode programs out-of-bounds vertical fetch
-ranges into AFBC_MIF_VER_SCOPE and AFBC_PIXEL_VER_SCOPE, causing the AFBC
-DMA engine to read physical memory past the end of the GEM buffer.
-
-[ ... ]
-
-> +	if (interlace_mode) {
-> +		start >>=3D 1;
-> +		end >>=3D 1;
-> +	}
-> +
-> +	vsc_startp =3D max_t(int, start,
-> +			   max_t(int, 0, video_top));
-> +	vsc_endp =3D min_t(int, end,
-> +			 min_t(int, crtc_height - 1,
-> +			       video_top + video_height - 1));
-
-[Severity: Medium]
-Should vsc_startp and vsc_endp be clamped before halving for interlaced
-mode, or clamped against halved bounds?
-
-Here start and end are shifted into field coordinates and then clamped
-against unhalved full-frame video_top and crtc_height - 1.  On 1080i with
-video_top =3D 600 and video_height =3D 400, that yields vsc_startp =3D 600 =
-and
-vsc_endp =3D 499, mispositioning the top edge and underflowing
-vsc_endp - vsc_startp in VPP_VSC_REGION34_STARTP and VPP_VSC_REGION4_ENDP.
-
-[ ... ]
-
-> +	if (hd_start_lines > 0 || (hd_end_lines < w_in)) {
-> +		afbc_left =3D 0;
-> +		afbc_right =3D round_up(w_in, 32);
-> +	} else {
-> +		afbc_left =3D round_down(hd_start_lines, 32);
-> +		afbc_right =3D round_up(hd_end_lines + 1, 32);
-> +	}
-
-[Severity: Medium]
-Isn't this condition always true for w_in > 0, making the else branch dead
-code and breaking horizontally cropped AFBC frames?
-
-hd_end_lines is clamped to w_in - 1 before cropping is added, so either the
-crop offset is 0 (hd_end_lines < w_in) or it is positive
-(hd_start_lines > 0).  When horizontal cropping is used, taking the if
-branch caps afbc_right at round_up(w_in, 32) instead of covering
-hd_end_lines + 1, so AFBC_PIXEL_HOR_SCOPE selects pixels outside the
-decoded AFBC_MIF_HOR_SCOPE and AFBC_SIZE_OUT region.
-
-[ ... ]
-
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_LUMA_X0,
-> +				  VD_X_START(hd_start_lines) |
-> +				  VD_X_END(hd_end_lines));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_CHROMA_X0,
-> +				  VD_X_START(hd_start_lines >> 1) |
-> +				  VD_X_END(hd_end_lines >> 1));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_LUMA_Y0,
-> +				  VD_Y_START(vd_start_lines) |
-> +				  VD_Y_END(vd_end_lines));
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VD1_IF0_CHROMA_Y0,
-> +				  VD_Y_START(vd_start_lines >> 1) |
-> +				  VD_Y_END(vd_end_lines >> 1));
-
-[Severity: Medium]
-Is it safe to omit VD1_IF0_LUMA_X1, VD1_IF0_CHROMA_X1, VD1_IF0_LUMA_Y1,
-and VD1_IF0_CHROMA_Y1?
-
-The legacy path in meson_crtc_irq() mirrors the X0/Y0 values into those
-four X1/Y1 registers on every VD1 commit, and no other block writes them.
-If GX/G12A hardware selects the second field window during interlaced
-scanout or from residual bootloader state, omitting them can cause
-corrupted video readout or out-of-bounds DMA fetches.
-
-> +	meson_rdma_write_register(rdma_channel, reg_offset + VIU_VD1_FMT_W,
-> +			VD_H_WIDTH(hd_end_lines - hd_start_lines + 1) |
-> +			VD_V_WIDTH(hd_end_lines/2 - hd_start_lines/2 + 1));
-> +
-> +	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_W,
-> +			AFBC_VD_H_WIDTH(afbc_right - afbc_left) |
-> +			AFBC_VD_V_WIDTH(afbc_right / 2 - afbc_left / 2));
-> +	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_H,
-> +				  AFBC_VD_HEIGHT((afbc_bottom - afbc_top) / 2));
-> +	meson_rdma_write_register(rdma_channel, AFBC_SIZE_IN,
-> +				AFBC_HSIZE_IN(afbc_right - afbc_left) |
-> +				AFBC_VSIZE_IN(afbc_bottom_src - afbc_top_src));
-> +	meson_rdma_write_register(rdma_channel, AFBC_SIZE_OUT,
-> +				AFBC_HSIZE_OUT(afbc_right - afbc_left) |
-> +				AFBC_VSIZE_OUT(afbc_bottom - afbc_top));
-> +	meson_rdma_write_register(rdma_channel, AFBC_MIF_HOR_SCOPE,
-> +				AFBC_MIF_BLK_BGN_H(afbc_left / 32) |
-> +				AFBC_MIF_BLK_END_H((afbc_right / 32) - 1));
-> +	meson_rdma_write_register(rdma_channel, AFBC_MIF_VER_SCOPE,
-> +				AFBC_MIF_BLK_BGN_V(afbc_top / 4) |
-> +				AFBC_MIF_BLK_END_V((afbc_bottom / 4) - 1));
-> +	meson_rdma_write_register(rdma_channel, AFBC_PIXEL_HOR_SCOPE,
-> +				AFBC_DEC_PIXEL_BGN_H(hd_start_lines - afbc_left) |
-> +				AFBC_DEC_PIXEL_END_H(hd_end_lines - afbc_left));
-> +	meson_rdma_write_register(rdma_channel, AFBC_PIXEL_VER_SCOPE,
-> +				AFBC_DEC_PIXEL_BGN_V(vd_start_lines - afbc_top) |
-> +				AFBC_DEC_PIXEL_END_V(vd_end_lines - afbc_top));
-
-[Severity: Low]
-Why does meson_vd_scaler_setup() program five VD1 MIF registers (using
-block->variant->reg_offset) and unconditionally write eight AFBC geometry
-registers on every commit?
-
-The commit message says video scaling is kept independent from the MIF and
-AFBC blocks, yet this couples the scaler's reg_offset to the G12A MIF VIU
-offset and consumes eight unnecessary RDMA slots on linear non-AFBC frames
-(unlike meson_vd_afbc_setup(), which skips AFBC register writes when AFBC
-is disabled).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-meson-vpu-=
-pipeline-v1-0-f693ed1dc1d9@amlogic.com?part=3D16
+Konrad
