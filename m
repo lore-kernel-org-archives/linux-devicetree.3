@@ -1,112 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797598885;
-	b=rYzFWTDFofjp7GYTpSM0JjlmvzOCAI+9b4rWV5dDD7T4IwMvhfrlPWXXe8cO3gd6pOAb
-	 GiabaDmQdA3AC6FcjTuv2wAI1eG+ecQQE34qDHQKcH6Miw91iLiSxdF+HGgUHKnohICSJ
-	 Hs0w5YhhCty1gVb74j+ty61FRbkjsG8F1bz29vNl4ZxskRM9BJVX0fxqI54VhXXZeUrfk
-	 3wokiCdMsqIVoCb7uy3/Bq49tSwSqSV+tdmyDAdaoGtBf56cYiuT6bLZNfsF4evEbiHRC
-	 HyBBnpZ6KvXFLJGagb8jl+E1Eq3mD9ll7L8DckVtCs3KrlTl4QJg51r+He3RinHxPgA==
+	b=galWeDGI8mtktxJKMHRPHBdhccUb0etwE5F9bCWWGXu5DYBhHCEIgqzTYw5ouGwK9VDK
+	 U7YMQFS3juwxkiUXcvx2uJpMYQr22SofP+WN+UU9CpfFg05CLO0vldXxAQ9Bk4a1WQf1M
+	 bJ5ETFFYWXxitYN+fzagUNNgcmsfawysiqoaql0cRQCfK3ZJjjv5ZlG2wVnRHwUmh85M4
+	 nF/DGl2nwDk3hQZrXnaVSAxlrpXAfOCXLzMIofbghkzGsF/o6QqxcTVJY0ddXIPrFtwg6
+	 6iOKvYNkRkmmVPIDoJabNE9up3DlwB/Y9hPOQ3Hn2N+c+zMOqJWy16tSHftH8Xb782A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797598885;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=I7N/nQ5+thWKo01O2tvUUT9YnAR85iXWT6RL8Qgr4dI=;
-	b=MWTFo+NZ1F3HzqJUmikKueeL7j8gmNIGvcksLCDEnBFe8Q27nEODVTL1c3eCYJQQ5Qx2
-	 4RopX/qzvs4YkDSexZdGhmR5jLBwy5qB9kEhMV8x6Mxhq2sNMRfKMC3+CpqrIlLU/2Ira
-	 93NvHnWOOlVXwc/0QiFx/qU5LZO9iu3EZp+2sOW5Sn9S4pwleQFDDEWOcVFiUZtTqhIQw
-	 Qwbb6srxHJQpmuwjRVhMzVfilNTEDCiI+v7UxVpcfKnriAhi1+yXbw3kwsSWlbaQ5xpLf
-	 65wFhVZDpBb9jglMYuPGnlWYuRc5pva/hDUYWojCT090JzkhziBmgIz8nbX9DZk8LVQ==
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eH/ulOMUZg3h75VLJpf5NyI3SHMjQnKhv3brufGwRpE=;
+	b=nPYaAJOVUkZeCfVtTq2R2EV2lIAtO7H3bK3AiI89AShRPMdohFBM7IQRqhFEs2382yS8
+	 v9CLKmSPMKntYRG/qm/dFvXnZA0b8MzlS4EtBTbUnFoOOW4wMZSeuUkaXu5uFBvz64en6
+	 26pcsKBMqwcuz3eaB+t+s7iYd2WHpNE5EpqsokQNDkR2lGHg9FDbMnzn+CbBEnr7Bqfl1
+	 S+T3haA9dHZwZgSQ0YESOgSx2gfvwBC5ECF7OUBGaWBSUAIF7iDOakcGKKCgJBeKVbF7I
+	 IQrVggDFTM3EsM4AVUR9Nc9WJS9GIdxQPUuH4hY0VAsS2TLMnd/yjwAZdGVFGt0zSpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dCwQwzSC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fUmEOOoS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=pojF7VUR;
+	arc=none smtp.remote-ip=106.10.244.37
+Received: from sonic311-20.consmr.mail.sg3.yahoo.com (sonic311-20.consmr.mail.sg3.yahoo.com [106.10.244.37])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC24060A2630
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30862606A68D
 	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC24060A2630
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30862606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dCwQwzSC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fUmEOOoS
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg1Da1084117
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:01:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	I7N/nQ5+thWKo01O2tvUUT9YnAR85iXWT6RL8Qgr4dI=; b=dCwQwzSC/v30dFfl
-	KpxuFsdEdPF7oGraOi6pJIV39L1hoHc9S+8rDkU0pRTLL8yANAXfJWJxuG0g6nf7
-	eUgsZhpCdfRWeafy6Djyk41LH3FbATRUxsnlZD8fYVJm8hriylPT5jMLj3cZdPlv
-	2s5/eMhlZJLLF872C04xgFHDiqEnKsnRSvZKhO3lbJ+GVHd5yUrVZCCDXtYV7fsD
-	6re5DlHoNe4Q18viwcfeslkB1qQO+03XIBu7xVx+lLj9KLJN+CD0KzIw4vZQQM75
-	7WORMUta/F0+uyczxpKRf51V8RKWQqDYTJ3u0S4pthhYqMd8QMrXwGD15snvO/Q3
-	ngCH3w==
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com [209.85.221.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hbt58-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:01:23 +0000 (GMT)
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5f1a4053a0eso83201e0c.1
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:01:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797598882; x=1798203682; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I7N/nQ5+thWKo01O2tvUUT9YnAR85iXWT6RL8Qgr4dI=;
-        b=fUmEOOoSJ20BovXmbqhfwOx2yCYcWXY22djx+nmmxhPlBdHivm1YMDmmQcTU+vuftI
-         1yN+8W0+1KS9NO7PzNvRrsrcRyndbX2YDAdIuEcaR1wNNcvbN+fgfA+j12VeLLLl9Bhg
-         f4RYLksUBNpUjnhX3ynA77XjGGNYK9N7xOPrBJN0WRCKwpFUgxG6VYe2Nn8vVuGz2WUA
-         qokJtPUfQRTyW7IPcU2jHmFwQiXhXStYr/WBJDPOZCNfJnOR1nC6ZeX3X46HMsGxdBAs
-         3Gc3y409bpsJGLcIExqQtcQI87ZsJB5ulbLw78bsH5bQASOQe97i4kzh0gU3fFX90/2S
-         AG+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598882; x=1798203682;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I7N/nQ5+thWKo01O2tvUUT9YnAR85iXWT6RL8Qgr4dI=;
-        b=hLXUVFqAg24GxDq0Sgij1/Ces83a2VKvm9feETZCVALuiLDX834ZrKv4ef/fADiVZh
-         7XBGmqoeljdUYIRE2bfmA210pNFGPYk/iabJzjM1ByyjYMmJRlLRz4T6fxGnGauUWzjD
-         lSWOIHKFBtqfuoNclq020w5jF9eECo3U9lJtnegoIgDaDQIYX5jCfXbjfwFGTgMI2/Pq
-         YyuNuxfnE60G5reY+eCh2MteFVKHJVhA6ZaAeE8F0VQxKs6poIYo4RIGPNnJL4Cr0BIo
-         fQRa9LQobKxGsHd1H2Ha/HMWWknz3Njcu3uUWZLLBHUwUoYYTRu88FFR7t/xKLfiPwmg
-         0YTA==
-X-Forwarded-Encrypted: i=1; AL+hErEur+L1NSBVeL7KhjQOqqihMu6L4l1kG2FR3BTp8Cg173A0JubXH1Op6tWWMTj3jFaNeqk148c/EW1L@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4ob+6rUd7S9w6WXJ4jrmV0/1MMR6/XQotRaKjyvjMtUth7eCq
-	QHQT9Gn5t/iz/sLpdCiLDQXYvYC8oPG0+3wNTajACB78KPGVRHc01YnZq9xFMKsH70aiAWxJcd4
-	QYhGKoByoIuF7+SGgyFbGTpNaRHuFeO96VSfb4EjOg40Od/v58W/fAI0Fiy85TcrF5CRSPw==
-X-Gm-Gg: AZFdTZfCjvyR1TCLszS8yuEU6C4XwYPC7G+6o8VfuvZ4nSD05t2/rQmrIE7CkE3NhCf
-	1NUGkSepMFRlFtEOSa8LJisYxhIMvU+z325qCq5tcI3FAdEv2t/LnO8EL5TrwkHPTNmo4vQRJN1
-	C9lj2xRRMVCzGOf9G17e+mCd3STQLla45DTa2CodlqJOOvAt+ucuXDpDY95NU0MVyv/SBiL+2mt
-	dvLwiS9hzHnJpnBRUVSfXbc88+r8+O/o9CuD16bVmyeWX9vzsa306EN5vEHeznv1s12m8TbYGrD
-	MMzxilJzXTERU7h0EqZMaCku61fl6ZUuAAhRiAVDds1f/aEJJhPiVigqx58+tbljpXTNp430viS
-	Q+kggL2Pi0/nMNGmIP08PT5QHsgnDZHcl+UTKlzuUYmJu0Eeabb3QNbWOS1jv0u7pi2rzLGN5i5
-	kTRGKuSA==
-X-Received: by 2002:a05:6122:6844:20b0:5f1:cb96:99f0 with SMTP id 71dfb90a1353d-5f1cb969bc5mr586905e0c.4.1797598881759;
-        Fri, 18 Dec 2026 05:01:21 -0800 (PST)
-X-Received: by 2002:a05:6122:6844:20b0:5f1:cb96:99f0 with SMTP id 71dfb90a1353d-5f1cb969bc5mr586744e0c.4.1797598881083;
-        Fri, 18 Dec 2026 05:01:21 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ecesm264742766b.78.2026.12.18.05.01.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:01:20 -0800 (PST)
-Message-ID: <997c4bf0-d1e6-46e2-a1a2-f4e23903f52d@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:01:18 +0100
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=pojF7VUR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598883; bh=eH/ulOMUZg3h75VLJpf5NyI3SHMjQnKhv3brufGwRpE=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=pojF7VURHSeCKOrzEBfAw2l5N7ITac88BTHVzr56kbMhjJvZ4xPiHJluKrUhLuXSgZq399d+INz
+ LU1DCn2O1xcx5sgMAi7CsqrkJnHVFrk4acQ3P0z2THVVzTOOuCqmX02T0+Oh/eqgYT2Sy6q1bkWFG
+ NlgTAI+fVSe6J6RXYmQ0REGgbn4ZwThiASmLO96duWZ4cFbu2Rs7Jvlk0OOoKs/1RDZCjdYJTIYcO
+ Bn1POT9OFkmHeWSLMpoHkRqt/ey4EaW3aDZx4t/jz7UkYeIpY55S/801HpMHM+Ap/Si2n5yeDKqwl
+ zKZFLGUgK4UtQTc7q6bHE/3I7mqLMBDCANXg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598883; bh=keD/k3iY0kicaSQcwFUV903qvbddgRMlgNvRfM1ef6w=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=k6QZl0nDhtG8uRewxUYZJqX4b0m
+ +RTEsk8C9RDQWIDBhf2JdUVQX0GuXTm9B/ipx0hBEa0mKXxfcegfNkyiXYYnyaaaCIoju/A7SNTRd
+ v1zmgiR/iaoX8G4NYQNwkJ6o5OnCAWsfE345+jj4DXNCDsx0I1tjBSgqAfHnCMwjvn8xhaME7rviz
+ H2HS6T3Lzcp7v14irWzyxEoLOe+ih3yawWrIlv1qsSbvd3huKhljlmSflLJYGuvMxBPZccnmXgWYk
+ sY9m+DYELVj4CM7yVf8RZU5oLlHkzAJ98vfW3Yjv9yoM7ylGP1iRa7lS5LybKaavaYL/Jp3dnraHk
+ T/nWkVw==
+X-YMail-OSG: xOEIxIsVM1muuMgagaF_W_hbo2SvMUsEvTyUONo_wJdZhL_bqZd0dB6.j1D5gex
+ sw6DjdOtyBBgVXxtqWYg0VZS6C12JtTE3GyiNmuu8lS1CeplD3x7yuLfkhSt2VA8ka399QX7nvel
+ wUGw11J_jFB6Cu6BRyZvc1.mpiOH2UBBrjo4BXOry0O0_D7SjJYrVCoh6YdYpmZKRhAk.ccEXQgv
+ _uF_xNKgub69FLecnW22goXy8xWnH2mwLBaYtB_iv2268EwktXeBNTU.QQnzy96ycreY8GSwx1fQ
+ B_fwPyx6vjpndyDFTK19wY_cfNSgd47MiOGygGt.jJXg69NIeJdfny24692OHjCgFzYlG6bAF3ST
+ 4dA8VUSjD_ihNml8SCdXK.lloFs9zKXyAj30CnkkUmmoaZQrZfhPEWkdyWJU1LFF22ap6SloJa3H
+ TL7LmKpg9ADXbDks1mX4BCt7624.zBCDv33xXuuX6_XmnmXRCTSiH4ICg9LaOnFXS_I4Ds4nm2qA
+ PWEnJk0ivLXFZNiRF2NHcgvlfZIl2brPO4jksAkqAE1vadbtT525cjdCPRbWH7HiDTZJ_KWAGN6f
+ cXp_zxlrVvKUHBu0qpC42S5_Z_3SGe7AxUP39HoqdfUSH4M5WhXymdkcsEpTlqFXADLeunu2NCq3
+ 4YoXQ4spbsErwOFuYBcAEGiPy2Y1uRtm06pLIIMqoaMlOfKFnZjvNU09dM.jzuSG5aQnnCZKIlGx
+ CSXkcPc4fkTiVaqWV2up0OZblVDt1RRrKVmymM7xarIxc11kbylhgHO5LvJx38o_pFkEMNMdT6UQ
+ nMV2oFPPy_YZ_7dC1KdeUTrOsuU__3fEyY4vW0BgNtZdySrdPiwaKoGK6vNnDCPWyz7I7kVRN1rQ
+ YPoE.UcS5o3p9BHTmbri_z2rqmS4nu8gz0_QZdVYkQZE8MlXIeYv.D9Fxp.EIv3sc9STTDFXsslR
+ qwHlSlMcxkeXpjPFwweiqyWfKW1daGTM4NkC8dCs59kNCnl3Aw7fIjBimZEZlqIvB3krnppmAJH_
+ Lr6ypxv5HBOBAmd8YyBuvbhfe3P2cTF.b6yKQmVZlz.WgkNr.1N.pJgFg6iI9piWBfg2fTAd27GW
+ JJRztNAG589XlAf4Yx_phyrbimqMbn5g07s9Jll8Zw_mbSaJGmfD77PpJ0bCSmUmwYP41upIz86g
+ 3q4Im9Kf2csAhTBTtHxVSYzn7pxzXZGG63cowOg0DwrSyt5dFxngNF9eZyc1tgNK51TsatQMB2.Z
+ BHyXs_SnNmVaFOh98Siq7mJ3754Ru2N_y8ktcg86zCX3NP.KcYVacKCTxMbJTyMcqjCIMIq7qz6p
+ ckHMRYTbrZX21AMTb33j.jzG_ewtOdaU_hFQh.7PMfw_VU15csHtogB48TvQ3jgpt5N2spl1Ia.B
+ P_O7EQrSRSOEEfQQCIwOaLYEonOG45aGTBgUmBhnVpk4_1QcL_JVp8RyhJkK4uwEdI7VlT6xVVJU
+ OMX7uPdVLIJvNZQi69v76YpHkm.bMOdbo6385CRfmFBEHjeWc3nAmVNIDjhlzgdrWham2U_38geC
+ r7SE49zW2NlsDpMzo0henrqyfw.pzPkExver4BZFtb6oDyS9M1JYEJS0oOUhvytKemTzExD3_XuF
+ tnS7ar_AG_aYJkhCeyJFfjWyxMLAz7X3GAzYWq1ipnfbIo0sS7wwaouIqnyJsW.2yH1KQHfFzqfd
+ 4nGEj7COatyaTAK1hwBJ9W5EGhHxYOEErtmoMFPc8H_5Ody3p0Eoue1iKnqqLuPOjGHx.zH8KqJL
+ iyqx3Fsx94ppvbdSJBrjZNM6oG8rDw5_slMlkHSCpJkrrUIZo.Zhic3hVgZdDSM5e3crZ3VHYGoM
+ HHdvn9cndhr1BxxxjV23qQeuclVn1yN3hxtvMSKiOD5px5UQchhddXr8qn9gDDiLcGGwZHEqKtKA
+ WWYUQ6VHhWl3sMFdmRkWzSexGN4yPmoBKbf2F9hR9lkrWUevWj4bHEHi3Hv.ZhglFDXCfvraSaUV
+ 14ebq0h6Mt1uLTKFUnmGJf6iFOg0blM5Oecq38WzNL3K.GhU26ymL.v4.0IzB5Qh4TGPo1o5f6S7
+ YpkFahS79cc2pX6ChI.PtAwA12i.OOVo.pYg8dqWDn5nPvP.DSjwQAsxEAWWLmPs8vHD7jyNXJJv
+ PmnNmIj31.xGI0RkXwRyLVQWjJMPFzhyJq3LTVlzUvXL0BbUsgveg5pMCB43GN_hs3_LoTlKUxdW
+ JfOamH5OSUlaqFXDUVo74oWs-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 1a78efeb-a52e-4aac-add6-d9a2e3032a9d
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic311.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:01:23 +0000
+Received: by hermes--production-bf1-8768df57c-c67h8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 2e31b7d2e294bbb641e085a768fa7acc;
+          Fri, 18 Dec 2026 13:01:18 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 01/12] dt-bindings: power: supply: Add MediaTek MT6375 charger
+Date: Fri, 18 Dec 2026 18:30:59 +0530
+Message-ID: <20261218130104.1216256-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-neon-chihuahua-of-freedom-e71b7d@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com> <20261213-aries-mt6375-v2-1-622da5156ad6@yahoo.com> <20261218-neon-chihuahua-of-freedom-e71b7d@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,68 +129,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: gaokun3: Disable the cluster idle state
-To: getfeus@gmail.com, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <CA+m4KrB1p2u_y92phm-xpn3up=kebi1OmiVc3X4CCdFzHT9-5Q@mail.gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <CA+m4KrB1p2u_y92phm-xpn3up=kebi1OmiVc3X4CCdFzHT9-5Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MSBTYWx0ZWRfX1YSzXqNydsky
- ZkyWWHzGD/rQRQbewEVcFSgvsEFl0CTqB+JtMQy7UgNYbKF8ISqsO55hv2qq1kKKX+nN0+VxtGZ
- YnPNwdMH6ufo/u2kH16ymTEBHtQ94t5Pwf9fdKmo2sS7YXyO5CF3Q7VFZzB53HBc80XYaGzrZVs
- FnslkLoYjJO3RYmmFtewJW7VU0OcYGjlTvYW2RChnybCcFlL1yhfZvitZc5sPnQdpbBXuuQj+O/
- NjIJMhTwRUvaJMImXHHlST8K+M/LCzPiA0UDQ42j8o05W3oJmQ+y/4rMSjQxrmkZe2cI9QD1l1e
- wjVtArmpsGfvN46/g2HS1JVgOiwP7sUWRSWfuSmBnvwdKd2aj770mXAKP+tDGADCcggL87UXRsd
- Fsfggi5LZFPEUSjAVyETz1opdu+IAULDf3/k7AFgJ3auqEI+xjuHkmUhcEp8on4PzTOI0Wb4gwv
- dga9hIPFxd6PWk5AQTQ==
-X-Proofpoint-ORIG-GUID: MtCMqXfXZ6TqTOdK1m5aEkdbsOiZzkiN
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b252ea3 cx=c_pps
- a=JIY1xp/sjQ9K5JH4t62bdg==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=foaXouvCAAAA:8 a=pGLkceISAAAA:8 a=EwZssfJniK0XEB3xBjkA:9
- a=QEXdDO2ut3YA:10 a=tNoRWFLymzeba-QzToBc:22 a=lBkOZJTZZNyIbKe29SIT:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MSBTYWx0ZWRfX0adiWBdU3VSg
- FIbB0g4tacTFzJKO+rBuliECP5HDNdTy0eUxZIF23ozvrMLLyRlIBTPAIf3fmsmATgazUJ2tGAT
- PCHAog4YekOwW0M73fbFQN1XFS1K67s=
-X-Proofpoint-GUID: MtCMqXfXZ6TqTOdK1m5aEkdbsOiZzkiN
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180051
+Content-Transfer-Encoding: 8bit
 
-On 11/27/26 10:28 AM, getfeus@gmail.com wrote:
-> The Huawei MateBook E Go fails to resume from suspend-to-idle when the
-> SC8280XP cluster idle state (PSCI parameter 0x4100c344) is available.
-> In a same-kernel and same-initramfs comparison with the RTC alarm
-> disabled, the power-button wake led to the boot menu with the state
-> available. With only the cluster idle state reference removed, the
-> system resumed in the same boot.
-> 
-> Remove the cluster's domain-idle-states property from the gaokun3
-> board description. Keep the CPU power-domain topology and per-CPU
-> idle states. This also removes the shared cluster state from runtime
-> idle on this board.
-> 
-> Verified on a GK-W7X with firmware 2.18. Using the same local kernel
-> and a DTB differing only by this property, the system resumed in the
-> same boot after 5 minutes and 19 minutes on AC power.
+Hi Krzysztof,
 
-Can you check if
+On Fri, Dec 18, 2026 at 09:25:56AM +0100, Krzysztof Kozlowski wrote:
+>> +  interrupt-names:
+>> +    items:
+>> +      - const: pwr-rdy
+>> +      - const: detach
+>
+> Which pins are these? Look like internal registers...
 
-https://lore.kernel.org/linux-arm-msm/20261208213516.3216-1-alex@ironrobin.net/
+They are: two bits in the MT6375's own interrupt status registers, not
+pins. In v3 they leave the binding. The MFD driver passes them to the
+charger as named resources, see my reply on 04/12:
+https://lore.kernel.org/all/20261218-aries-mt6375-v2-04-reply-1@yahoo.com/
 
-helps by chance?
-
-Konrad
+Thanks,
+Venkat
