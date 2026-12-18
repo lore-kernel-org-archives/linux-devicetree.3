@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587708;
-	b=1bDR1WMZsQAkps6SJZDSMUmZ7cZA1HKl8CzGq8m88UvlwEk8Su2OpJNJPhczCIi/hWFn
-	 rDDt7pMVdAeWoiHuKX7RV8ZLcrUmjpwrNUP86Nap6fxwifwc6+Pbu4+VgIIFt/mcbExj1
-	 lS+NWohq04g01ALOhyLpiDHr9459jRMzE0hnu4SJt/I8kggtc8GlI+rA24KxmciObbGGJ
-	 HFTpOEn2OzYlSaFeHpCn74ubNQGJqoZKNOslGNApV4GnMmTdyi1XQ7kmGXEWCjySDM3Wo
-	 KzGNSYbAqYGa+d3d/Sylw/dhNlaVYmlMzD5Vv5beYNQzW73JKW1f1pfMe+9USJcsB5w==
+	t=1797587712;
+	b=B2EJ0UwmWQWGLs9oxHgYkQ/mtSCwC89lxuRgYcpm4Jw4K6F57eH8dWu58ctP712dXEav
+	 tWrv6uMykjqwkgEBUHm++Fx7Q9U/ysMOgx3aAicktvRdIoG4nNGZYkR4HaiwbTqua9OMQ
+	 xepFKX4/2OCM8GCvi7MG6rfT4vOnpfaX51bLJOMHfuoFBFUNuw1fgtU6giHQZRO5bcMNt
+	 i+swoa1uHLAID8LPiyhh0kN/KwxZrv7Vl1CFTbrS1MSv1NDKs5CQGi2EXX6jMAmq14rz0
+	 O25LOrmSSJRnnfBx/UrPh27N8f3ewILIJqrYQYHJ/b8fNckQ+jaWBr+Kmib2wV7Ysfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587708;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=;
-	b=g5v+j9KWMr8MjG5QnHIe3Hm+Tp0JoHgvPww3fZTwxkpkRjP/4uHNhIPy9/eAA5HohOMO
-	 hFP4FO/ztxj/z5rOU+ZAAj11Xw8lsXdSwnCwiAOlbjZrw8xmE4GUbtqs1zIQCT2iHzmcE
-	 P6eYBpDiHVVvRy4TCwOnP7vPNGw6Lvp40J/44/ylBsf+OId+ntJd025yCzCJ9UveTEGdx
-	 dBU+KcRk2TJn5MafwlnfE+kO56awJBh6qP5zJ2fTbCT1xjhI+qLHQjJQvsAEH1uaA/kFt
-	 juXAmkuosRtY5RoV3djkbunIM2+x8VsV5CQaaGnkkLTf4Jwbo019vcKClrEYbhnRlqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587712;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cKAHpt0Xqz1ujv2vDzbFvrRUYbEQi7hwLp/rFPH91gg=;
+	b=3qUL/wIB3Zf4RY/9vYCKUX4PXHAMjJwzSdKA40/2ePFYI1v+GOIPqQ9XpeZaoJsMa//J
+	 +BB9MYKnt1ZLUBDMhu9M1dCwFtqZvD/bGdTJuouTr4q85oEEOpiAFdDgULMD2zwnCAND+
+	 xxqFesqKHqBZo3W+u0o5QvRPBwbGvFEnDn4opIOrYpZVkdLoEcsx3WNDY72j4S5MPLOU0
+	 CRZj+zIrKCRl6+KMjTVTFUmibGtBcKOeYdZ3XViCwvtYOEsJVALrCa0pC2giMww1iGq5W
+	 Ts9CWTA1CxvGmtrvdg4y8LUdIiLZ8m3nXbXwWAqkJEz7MO7Z7iwjg5ADzHiFQNTEg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="LzJd/Do7";
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDeagQSK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48E0606A331
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B48E0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57216606A32F
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=LzJd/Do7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797587704; x=1797846904;
-	bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=LzJd/Do7wEjZqI8IYVL7YsUqzZFd+GXij3IXa2TCAN0qeAsTmG/2LLUkiTMeVPo5r
-	 Mi/UYw5xA1vfvlrsMdeaJQ/83ItK5yMReL9xfbpdsR7sL/LCq8viqkjLPbhGYck4gq
-	 Ot8P4JnoFdc/NBogC24fQMMYLYUUSXhChWrxVh0b+rQ2eqo+oYKcUVCuSMbkK8o6ud
-	 V7EDiAnMN3rpM8h7dBS2KPfOWrxlDlxVbe9wkG//Nlnx51qmwp6YJ3D8dxDfwiv1me
-	 GCXXY5cQDwKNZOoM0xr3UeRdYtVe06VUDNgT5wYn/ko1+qSQbrESQPafAhzyXF+xY5
-	 5ZPCWsmSQuWow==
-Date: Fri, 18 Dec 2026 09:54:59 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/3] pinctrl: mediatek: add MT6835 pinctrl driver
-Message-ID: <-lpBAJCRI0_N6ClqJIl1uvgWQYsIas-dB4HAyVzIq5-Agaj5WI3KHGW7R2VP9DxCfTXzVueEFMnQNM2HgxuNc4QUfim98Up0R8JNCfUxaS8=@protonmail.com>
-In-Reply-To: <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
-References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com> <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 6a9dab163d6d02c0181e45aaec6d5bfaf3fe48a9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FDeagQSK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B258A1F000D9;
+	Fri, 18 Dec 2026 09:55:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797587711;
+	bh=cKAHpt0Xqz1ujv2vDzbFvrRUYbEQi7hwLp/rFPH91gg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FDeagQSKHln2pl6xYBLXIA3bgiqvKotxDINyxRALkhuC428gz5IUoKsgWewFzPkpb
+	 TRObltl4pvEzry2v/znHnjBcOMTisBz5ua23sHhzQ5zz29m1+dxALOwNOa7C4jExOL
+	 wDgrZAUgBxQmXiUON6EgtDTh5Nf9snmZlzph2KUSCk4IMtalaG00G6UnrAx9K2brUu
+	 4b3Y3n3oDqKPNnxLmpfM34HKElWlS2SFdMForX3rQ4XfbQ8VzpNMozimYaUuOuj5bp
+	 7yDCfhdWipNHlCWNbRBXsr1RPOXfeOrpk17l9H8ZIUlP0rqkb718avxR0cdjJ6I03k
+	 VnFCDqlXiNNlg==
+Message-ID: <sashiko-outbox-277245@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 7/7] pmdomain: rockchip: Add RK3572 power domains
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cunhao Lu" <1579567540@qq.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-add-board-ok3572-c-pmdomain-v7-7-716d4a7448d3@qq.com>
+References: <20261218-add-board-ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com>
+ <20261218-add-board-ok3572-c-pmdomain-v7-7-716d4a7448d3@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,149 +60,192 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 18 Dec 2026 09:55:11 +0000
 
-On Thursday, December 17th, 2026 at 7:23 AM, Haipeng Lin via B4 Relay <devn=
-ull+jimmie.lin.gmail.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] pmdomain: rockchip: permanent -EBUSY wedge after resume
+  power-on timeout
+- [Medium] pmdomain: rockchip: zero-delay GRF busy-wait in firmware
+  shift-ready poll
+- [Medium] pmdomain: rockchip: RK3572_DOMAIN sets mem_status_mask for
+  repair-less DSMC
+- [Low] pmdomain: rockchip: stale off_at_probe after subtree child
+  power-off failure
+- [Low] pmdomain: rockchip: unpaired WRITE_ONCE() on mutex-protected
+  on_pending
+--
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->=20
-> Add a paris-based pin controller driver with EINT support for the
-> MediaTek MT6835 SoC.
->=20
-> A LLM-generated script was used to convert from MediaTek's downstream
-> MT6835 driver and devicetree in Motorola's kernel-mtk tree [1]. The
-> license and MediaTek attribution are retained from the source.
->
-> These sources provided the register field tables, pin descriptors, and
-> EINT mappings. Then the following changes were made for upstreaming:
-> - Assign mainline drive groups from each pin's DRV field width:
->   3-bit fields use DRV_GRP4 (2-16 mA), 2-bit fields on GPIO79-84 use
->   DRV_GRP2 (2-8 mA), and GPIO159 (no DRV field) uses DRV_FIXED.
-> - Omit PINCTRL_PIN_REG_SR. The vendor table aliases SR to the DIR
->   range, which would toggle pin direction on slew-rate requests, and
->   no dedicated slew-rate register table is present.
-> - Omit the vendor-only enhanced-drive (EH) table.
-> - Keep RSEL support on I2C pins GPIO127-146 using raw
->   MTK_PULL_SET_RSEL_* values (no SI-unit ohm mapping is published).
+commit 91011ffa4a185b6ff603107eb005f010b67238b8
+Author: Cunhao Lu <1579567540@qq.com>
 
-A large part of this should go under --- or to the cover letter. This is
-not v2 over vendor driver. You can say something like:
+pmdomain: rockchip: Add RK3572 power domains
 
-'This driver is based on MediaTek's downstream [1], but uses proper
-drive strength groups, removes broken SR table, *other things*'.
+This commit adds RK3572 power-domain support for 13 non-NPU domains,
+including system GRF shift-ready polling, incomplete power-on and rollback
+tracking, startup keep-on handling, and optional GPU supply control.
 
-> EINTs 193-212 have no physical pins and carry internal block interrupts
-> (such as EINT 209 for SPMI PMIC requests). Following MT6878, they are
-> represented as pins with a single unnamed function so the common code
-> treats them as virtual GPIOs and skips pin configuration.
->=20
-> [1] https://github.com/MotorolaMobilityLLC/kernel-mtk/tree/MMI-W1WEOS36.4=
-8-22-3-3-4-9/drivers/pinctrl/mediatek
->=20
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-> ---
->  drivers/pinctrl/mediatek/Kconfig              |   12 +
->  drivers/pinctrl/mediatek/Makefile             |    1 +
->  drivers/pinctrl/mediatek/pinctrl-mt6835.c     |  943 +++++++++++
->  drivers/pinctrl/mediatek/pinctrl-mtk-mt6835.h | 2135 +++++++++++++++++++=
-++++++
->  4 files changed, 3091 insertions(+)
->=20
-> diff --git a/drivers/pinctrl/mediatek/Kconfig b/drivers/pinctrl/mediatek/=
-Kconfig
-> index 912d782fb6a5..71affa550c64 100644
-> --- a/drivers/pinctrl/mediatek/Kconfig
-> +++ b/drivers/pinctrl/mediatek/Kconfig
-> @@ -173,6 +173,18 @@ config PINCTRL_MT6797
->  =09default ARM64 && ARCH_MEDIATEK
->  =09select PINCTRL_MTK_PARIS
->=20
-> +config PINCTRL_MT6835
-> +=09tristate "MediaTek MT6835 pin control"
-> +=09depends on OF
-> +=09depends on ARM64 || COMPILE_TEST
-> +=09default ARM64 && ARCH_MEDIATEK
-> +=09select PINCTRL_MTK_PARIS
-> +=09help
-> +=09  Say yes here to support the pin controller and GPIO driver on
-> +=09  the MediaTek MT6835 SoC, including pin multiplexing, pin
-> +=09  configuration, and EINT interrupt support. If built as a module,
-> +=09  it will be called pinctrl-mt6835.
+> diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/ro=
+ckchip/pm-domains.c
+> index e7d4bb8d31361..0066b233efa7a 100644
+> --- a/drivers/pmdomain/rockchip/pm-domains.c
+> +++ b/drivers/pmdomain/rockchip/pm-domains.c
+
+[ ... ]
+
+> @@ -267,6 +277,38 @@ struct rockchip_pmu {
+>  #define DOMAIN_RK3568(name, pwr, req, wakeup, regulator)		\
+>  	DOMAIN_M_R(name, pwr, pwr, req, req, req, wakeup, regulator)
+> =20
+> +#define RK3572_DOMAIN(_name, p_offset, pwr, status, repair, r_offset, re=
+q, fw, keepon, regulator) \
+> +{							\
+> +	.name =3D _name,					\
+> +	.pwr_offset =3D p_offset,				\
+> +	.pwr_mask =3D (pwr),				\
+> +	.pwr_w_mask =3D (pwr) << 16,			\
+> +	.status_mask =3D (status),			\
+> +	.mem_offset =3D p_offset,				\
+> +	.mem_status_mask =3D (pwr),			\
+> +	.repair_status_mask =3D (repair),			\
+
+[Severity: Medium]
+Does RK3572_PD_DSMC actually implement a memory power-gate bit at BIT(5)
+in PMU_MEM_PWR_ST0?
+
+RK3572_PD_DSMC is the only RK3572 domain with repair_status_mask =3D 0 and
+status_mask =3D BIT(5), yet RK3572_DOMAIN() unconditionally sets
+mem_status_mask =3D pwr.  On sibling RK3576 and RK3588 tables, domains
+without a repair status bit set mem_status_mask to 0.  If BIT(5) is
+unimplemented and reads 0, rockchip_pmu_domain_is_mem_on() treats it as
+on (active-low) and rockchip_pmu_domain_mem_reset() times out with
+-ETIMEDOUT on every DSMC power-on.
+
+[ ... ]
+
+> @@ -685,6 +734,22 @@ static void rockchip_pd_power_on_rollback(struct roc=
+kchip_pm_domain *pd)
+>  		dev_err(pd->pmu->dev,
+>  			"failed to power off domain '%s' on rollback: %d\n",
+>  			pd->genpd.name, ret);
 > +
->  config PINCTRL_MT6858
->  =09tristate "MediaTek MT6858 pin control"
->  =09depends on OF
-> diff --git a/drivers/pinctrl/mediatek/Makefile b/drivers/pinctrl/mediatek=
-/Makefile
-> index 9982866359af..f25b27035ed3 100644
-> --- a/drivers/pinctrl/mediatek/Makefile
-> +++ b/drivers/pinctrl/mediatek/Makefile
-> @@ -23,6 +23,7 @@ obj-$(CONFIG_PINCTRL_MT6765)=09=09+=3D pinctrl-mt6765.o
->  obj-$(CONFIG_PINCTRL_MT6779)=09=09+=3D pinctrl-mt6779.o
->  obj-$(CONFIG_PINCTRL_MT6795)=09=09+=3D pinctrl-mt6795.o
->  obj-$(CONFIG_PINCTRL_MT6797)=09=09+=3D pinctrl-mt6797.o
-> +obj-$(CONFIG_PINCTRL_MT6835)=09=09+=3D pinctrl-mt6835.o
->  obj-$(CONFIG_PINCTRL_MT6858)=09=09+=3D pinctrl-mt6858.o
->  obj-$(CONFIG_PINCTRL_MT6878)=09=09+=3D pinctrl-mt6878.o
->  obj-$(CONFIG_PINCTRL_MT6893)=09=09+=3D pinctrl-mt6893.o
-> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt6835.c b/drivers/pinctrl/=
-mediatek/pinctrl-mt6835.c
-> new file mode 100644
-> index 000000000000..c40c05abd928
-> --- /dev/null
-> +++ b/drivers/pinctrl/mediatek/pinctrl-mt6835.c
-> @@ -0,0 +1,943 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (C) 2022 MediaTek Inc.
-> + * Author: Will Shiu <Will.Shiu@mediatek.com>
-> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-> + *
-> + * MediaTek MT6835 pin controller.
-> + *
-> + * Register layout from MediaTek's MT6835 vendor driver.
-
-No need to reference downstream drivers.
-
-> The pin
-> + * configuration registers are spread over these bases (reg-names order)=
-:
-> + *   base      0x10005000
-> + *   lm        0x11b10000
-> + *   rb        0x11c40000
-> + *   bl        0x11d10000
-> + *   bm        0x11d30000
-> + *   br        0x11d40000
-> + *   lt        0x11e30000
-> + *   rm        0x11eb0000
-> + *   rt        0x11ec0000
-> + * The i_base argument of PIN_FIELD_BASE() indexes this list.
-> + */
-> +
-
-...
-
-> +static struct platform_driver mt6835_pinctrl_driver =3D {
-> +=09.driver =3D {
-> +=09=09.name =3D "mt6835-pinctrl",
-> +=09=09.of_match_table =3D mt6835_pinctrl_of_match,
-> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
-> +=09},
-> +=09.probe =3D mtk_paris_pinctrl_probe,
-> +};
-> +
-> +static int __init mt6835_pinctrl_init(void)
-> +{
-> +=09return platform_driver_register(&mt6835_pinctrl_driver);
+> +	return ret;
 > +}
-> +arch_initcall(mt6835_pinctrl_init);
+> +
+> +static int rockchip_pmu_wait_fw_shift_ready(struct rockchip_pm_domain *p=
+d)
+> +{
+> +	struct rockchip_pmu *pmu =3D pd->pmu;
+> +	u32 mask =3D pd->info->fw_mask;
+> +	unsigned int val;
+> +
+> +	if (!mask)
+> +		return 0;
+> +
+> +	/* The PMU can report ON before the shift interface is ready. */
+> +	return regmap_read_poll_timeout(pmu->grf, pmu->info->fw_status_offset,
+> +				       val, (val & mask) =3D=3D mask, 0, 10000);
+>  }
 
-Perhaps use module_platform_driver like mt8163?
+[Severity: Medium]
+Should regmap_read_poll_timeout() use a non-zero sleep_us here?
 
-I didn't check the pin or register tables since I can't verify them,
-but from a quick look the rest seems fine.
+rockchip_pd_power() runs in sleepable context with pmu->mutex held, and
+passing sleep_us =3D 0 turns this 10 ms wait into a tight busy-wait loop.
+Because pmu->grf is an MMIO syscon regmap using spin_lock_irqsave(), every
+iteration also contends on the shared system GRF spinlock with IRQs
+disabled.  Passing a small non-zero sleep_us (such as 10 us) adds no delay
+when the bit is already set on the first read while avoiding the busy-wait
+when waiting for the shift interface.
 
-Best regards,
-Roman
+>  static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_o=
+n)
+> @@ -694,7 +759,12 @@ static int rockchip_pd_power(struct rockchip_pm_doma=
+in *pd, bool power_on)
+> =20
+>  	guard(mutex)(&pmu->mutex);
+> =20
+> -	if (rockchip_pmu_domain_is_on(pd) =3D=3D power_on)
+> +	/* An unresolved ON can leave the QoS registers inaccessible. */
+> +	if (!power_on && pd->on_pending && !pd->rollback_pending)
+> +		return -EBUSY;
+> +
+> +	if (!pd->on_pending && !pd->rollback_pending &&
+> +	    rockchip_pmu_domain_is_on(pd) =3D=3D power_on)
+>  		return 0;
+
+[Severity: Medium]
+Can this -EBUSY guard permanently wedge a domain in GENPD_STATE_ON after a
+power-on timeout during system resume?
+
+If rockchip_do_pmu_set_power_domain(pd, true) fails during
+genpd_sync_power_on(), rockchip_pd_power() exits with pd->on_pending true
+and pd->rollback_pending false, while genpd_sync_power_on() ignores the
+error and unconditionally sets genpd->status =3D GENPD_STATE_ON.  Because
+genpd now considers the domain on, it will not call rockchip_pd_power_on()
+again, and every subsequent runtime or system-suspend power-off fails here
+with -EBUSY.  No reachable path can clear pd->on_pending, leaving the
+domain, any parent domain, and the GPU supply stuck on until reboot.
+
+[ ... ]
+
+> @@ -705,6 +775,19 @@ static int rockchip_pd_power(struct rockchip_pm_doma=
+in *pd, bool power_on)
+> =20
+>  	rockchip_pmu_ungate_clk(pd, true);
+> =20
+> +	/* Finish the rollback before issuing another ON request. */
+> +	if (pd->rollback_pending) {
+> +		ret =3D rockchip_pd_power_on_rollback(pd);
+> +		if (ret)
+> +			goto out;
+> +
+> +		pd->rollback_pending =3D false;
+> +		if (!power_on) {
+> +			WRITE_ONCE(pd->on_pending, false);
+> +			goto out;
+> +		}
+> +	}
+
+[Severity: Low]
+Why does pd->on_pending use WRITE_ONCE() here and elsewhere in
+rockchip_pd_power()?
+
+All five writes hold pmu->mutex, and every reader uses a plain load either
+under pmu->mutex, on the same thread under genpd_lock() in
+rockchip_pd_power_on(), or during serialized probe under dmc_pmu_mutex.
+Using plain assignments would match pd->rollback_pending and the other
+state flags instead of implying lockless access.
+
+[ ... ]
+
+> @@ -1108,6 +1237,9 @@ static int rockchip_pm_power_off_subtree(struct roc=
+kchip_pmu *pmu,
+>  		return 0;
+> =20
+>  	ret =3D rockchip_pd_power(pd, false);
+> +	if (pmu->info->track_power_on && !pd->on_pending)
+> +		pd->off_at_probe =3D false;
+> +
+>  	if (ret)
+>  		dev_warn(pmu->dev, "failed to switch off %s at probe: %d\n",
+>  			 pd->genpd.name, ret);
+
+[Severity: Low]
+Can a child power-off failure in rockchip_pm_power_off_subtree() leave
+pd->off_at_probe stale on ancestors and remaining siblings?
+
+When a recursive call on a child returns an error,
+rockchip_pm_power_off_subtree() returns early before clearing
+pd->off_at_probe on the parent or unvisited siblings, leaving them on in
+hardware with pd->off_at_probe true and pd->on_pending false.  Their first
+rockchip_pd_power(pd, true) then short-circuits on
+rockchip_pmu_domain_is_on(pd) =3D=3D power_on without clearing
+pd->off_at_probe.  If a later runtime power-off fails on such a domain,
+rockchip_pd_power() mistakes it for a probe failure and sets
+pd->on_pending =3D true while genpd stays GENPD_STATE_ON, causing all future
+power-offs to fail with -EBUSY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-add-board-=
+ok3572-c-pmdomain-v7-0-716d4a7448d3@qq.com?part=3D7
