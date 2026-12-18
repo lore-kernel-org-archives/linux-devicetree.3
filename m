@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618602;
-	b=zl8QVdE8dkXAcX17J3iJW7LQkaeLN83qxTI924AZOqvJkNokNdQWaGxDhlIcQAkOIj9N
-	 W3ZUVy/KNLbIhU6fmfs3EQDWu+yd8Nv5hgv69ovgyG2YWeuk//Ejis3TFweD9ZAiPKMqu
-	 W6iSctYbePP0e3/buO4Hv+eZhqe9sL5fxuOdEu5AunCHVlB6CteaU+A+lBDT4siwF2Aw8
-	 gD4NEyp64y++korhI/LzKBNzVgekrdpf3p93OkycdtcVjLNWVeLQtEyl81yiqkuucVM52
-	 glLMI9aWfnlCD3xbPWMXztD6HNZpNyGnbaFcJ3PhTgH7mttVQwgo1X3PrYykqqRM99Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-	b=XZpT6vpAAk0V8DDuKfGKmhluqQP4VXanE5KISltgm8gx3w9vy15B8o+4CjFgUQo4fI2l
-	 o5SNZ6cGHbD+5ciE5fb5KwCwCaDvAqUnYHPiGP0F+2w3kKmfbQEPsS1VyfQmNWDEJAkj7
-	 YzI6W6duC+GFbDXg1QwddU8Wvm94rHWN7CHD/VVF1VJZsfPYZ+5gbLPtM8x3Begi9xb4j
-	 fPPprbjicitAXdnXgZdF2Oe/uWs22Ykc5lFCZ+BsHqpG7zGbcNppt6cgkDbJSiWtIp5BN
-	 m+ttNxUKXjzWHtxt8l34duhvDMueHriwn4Vhb1kpoQHOQMQozMrAiMlKXJrYi8/JzUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.228.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797618662;
+	b=nxLLiyBx1cSp/fw6FCl3JgPai8wi6vFwhvxoSIcQsifi8mWLvDzhU1loMTFdNlt+25rq
+	 /j8r7DGaDaXdWbQ01BoQzKKEYRP7ULFuLJ0xbintW4CB7YKCwpP5z57ypdkIR725mRWbd
+	 +qR8uPBlzsRQPaEHCmmeLTltPLdBHsSXxLIoHvMhtyjNcX+25MTffIgkusebPBzXUGEyg
+	 HMKx7wL46/apzd2jSye8q+YhpYbFfdC8452P71Xge3CLIffHZ7ndLxfbWkqfCQpfyweRh
+	 RZKTAEieXYgsoOJD4vMsK4xs4preiyuHiPrU54ssP/Q8itBohtIYcwgjxmc6FNkvWEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618662;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=c9d76wqnMEhZw+Di5kmQ37h/2W62gXGOd3/9KaxiYO8=;
+	b=xOLwIDVTEkGxejnTFwK7P5sGy6DzZhd/fcark9Nfu/bkdxgbhywWcPzexjVf4fHgvuxK
+	 ij8fwjJI1Uzo86pR3fLfQQf7PUp4ci9ezSB//SmaWRA2BpshyBxhGfBIi3w8qx0unuEX3
+	 W2mCBpiXl0TxuDLdGqfJhwXf08CIQuGpDn+y+m3Rk2Oj4C5OAU1Dk0AFhMBMvT3CR+R4R
+	 gqNVrnXTjfo6Bj9Fkexb5a8bAzMlJdTuZExTsKjf+5b9lD59k7FvA5cZOY+SmtpI8Q9z4
+	 PyfijZs39On+nV9zibOj04MqjSxQ2DOVd6Ykhr27hrcuGASnYj1a0sDzDv09tSEKoug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=fail reason="signature verification failed" header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YWvYRqOq;
+	arc=fail smtp.remote-ip=52.101.228.52
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010052.outbound.protection.outlook.com [52.101.228.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0470D606A334
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0470D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD627606A32F
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:31:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD627606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WucQusl4
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1c00498b961so867337c88.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:30:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797618601; x=1798223401; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-        b=WucQusl4HlU9Tc+C1cSscHTBT5uyJGAbfdA4q/3MF7VUEeC/vxmtLJwNEMaMYqZ3xs
-         9JhscWIJOngxgKFayNETno585y4whGK4e/lFBIolC0iVZVVPnQflpPuaruhbrU97d4tf
-         CN36/0IJgjSQw0Qox+Fom+dVNbdVP2y/p2p306ZF7Ai5IYw4lhHU/VOgBEnsfL3CPolR
-         SM60Tt/rgXiw3XdNfjmmAr5EaOKk23X9mfs/ppFqqjr2oL7gjQ5DM7js6/l4bOfOAbmJ
-         lsQzrBlqx+hnnytslL9Dby71tLOUwXOkigyza/wP1NNfUjXgBUNzbDB+bOlenLrKZKvG
-         o7xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618601; x=1798223401;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HY/JPS5ceVxiA9n/6awHZDbsrNdvYGE01l+lW0GpO64=;
-        b=MYxFi5N+RqzYTue2ug7gBU3fYCdgZ4G/kcrFvfXhAuBNn6vhRSL0K3hc7avZACduZW
-         hZBpwtGeHIW9arrk/o/Cuwzkn59CPa5l6GIhaGzUcVfsRCtclr0tWIWwZZnwSZ41/oJK
-         EsKy6Ar/u4v/hEJK6ruBp2z8x3ZmKYpTBTD9oDpMtDY4+bnKnYK1BQP6lAthhGGB0Lao
-         awSq5wfwoJyjkL5yb936VLxP0G1KRJQ4t6SvK0xQJmrbd9vjRLfh0fRs5uZ3b55qvsQP
-         LPuNl37v5mLqdzqmhV1Je4baQ7r5CkFey4E5X1s3rABcVTce28VjX7FMFoCuUMdVRCod
-         XclA==
-X-Forwarded-Encrypted: i=1; AL+hErF3IPYzrBqIyn8WqllvjonQ8PiYtwEOjD3qdMHZZUacF1X7dcyeneZckUSHgSWtoS/Gvet7tYM3rNy7@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBeYcOykVuIDMyTfgixw5qu1p7V1590AntIdCuLkyhFJRG6zts
-	dAAiZT+IO3pQZcKtQwzP0qQcShLtqH301yhm54zGwpizsRcJ+OsFb9k=
-X-Gm-Gg: AZFdTZene6TTSjE34IGbV/z8QcOJKmjbkwz4WMVeegT/TrjNfdTTd0egbT2tr1wcRbd
-	kazwjV7gJuUFoPVmL63yurqgmn56/Et3bf8vuztWaNrvsTUKQgj/EEmi5Qk8PxJFxHi25nGdO82
-	cXg+wHYMf3r46GMYdSyeYXV9hL5GQyBfNY3ZVfk3FeNlmEoi/F4VMUL4Y418oHsQ0eLIlMcyKur
-	0ViHRZqVhqiavcONGg+nzV5XzvQKlalK9p7SWeQiIe0Ye1/I+ij9+gnnrheuJQsjRZ8cnwIt0Yp
-	RVliGUANCYmQTI/xH7HtgW62gQJfl9tvS1+bsneFIXHRirEmiMpNKpkAxrjlV3j+zD40SJb9WsP
-	FV6hhkqoRkHlkQm4b0sBJJh/ndrKbq2TEVOjEGAlNMDT+hVQ1LvHIs4qLgu0T2lcs1TR12Om9vu
-	uexI/RAC5XhHQQONSeq5sWFw7ojwEt4fgsm4ndHynPHyxbu0Q/KkjaFK2Nm+lPyab64Cgcpg6CP
-	ABjeQGnOsJLSWal4cTT1lNux+/j4Nsxz18n7Spci7OIDUaO7HDDOYbjXGNoRS65wdfOk+B9ImLY
-	WCS0XZH8EIm2jO9pu0SMGX3BZj2yp2r/8nXL6T2OEf1SbIhOxf4ZMuuEhO/mvGMe29EhOLQvnYx
-	h6oLfl7AvIjUp6vdvIrObLNskOZAuWtFmJOMYXf0RVk9eUAfbz82xUTfvBBqoQMAvlPM=
-X-Received: by 2002:a05:701a:6991:20b0:1ba:97e5:8d82 with SMTP id a92af1059eb24-1bc0c203f03mr6159859c88.32.1797618600979;
-        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
-Received: from localhost ([186.158.238.108])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a6739sm27426654c88.6.2026.12.18.10.29.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 10:30:00 -0800 (PST)
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=YWvYRqOq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cko+2iNmAanqdGF1XZiOLTxHu9qeRaKLUwMLxqZIR+JfwWTwpwgzozb0mM/lglRzySs+LpilEkGXAOl2Ridp6zzr4zLPQbRqpETARsc1Xy/5BBYPaJ0cSqtj3orEVJENYLuEyZ7s8ZDEiORhobntogepPpJXsGz1pTKcB/AhSWDCAS1NvfHWmLUVNyBr17WxayesCAcv1JcDOk1+SaBpDvSvm7p0lU5X6GTzjWcNVP+qCYvf4ZvTHsZY61TK9mCooPYAHsAX2HPGDQfW5AF/r8+d5oOseqsfbxqrThWQhCXoAM6WZ41ffot+Bg3eNehtKZDtkvRfMfxPwdK6fOuCcA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KpMsqzmOPkPPeoXDDpkHDhnCBkx2ew4jro8UXMO8I5A=;
+ b=RiSHq80c+Vp15I1neiTh6T8Nbf/+dF372KnzM0t6Hv7vlIWQDGLps5TsydRvwTZvy3OgjVQgIk4avrQvszZf3vWQ7xntXDy98NFBvXK07RtmBsaJXHWSxRpUlaKC8GXDtH9U/EYlK6yX05uE7gdT2NH5JTgWzGCLp6bMHS31c0ACvniXcCrBIx2zWKtTKY8glyX/lo3BQhuteWPG33jKt5lsX8J0E+NtrQNWUDnuxIYiAfxHALGRrTkkxjf41wJbbbfjQ5uqhBPkkPP3bNckv3ksrtU2GTGhELDjg+9Hh936zp6QJinuYtnNuRRujxRqwqsHRznz/yAh2SCwi0EGeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KpMsqzmOPkPPeoXDDpkHDhnCBkx2ew4jro8UXMO8I5A=;
+ b=YWvYRqOquPBAVnfE/aXjwoa8+8skOQ9TROdOCBufU1f8kKxWI9r4RbVtz5UfOf4RWzmS3yVZFFtXRNH/DYzZ2OKtoNqac0SW/M7JIPeCCApv4MWmWwnQS8r6EhEkWrKxyZv3EOm4l3jUhmmLLwoglGbsy6xOVF9K9gZAY+NltJE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15) by TYRPR01MB16302.jpnprd01.prod.outlook.com
+ (2603:1096:405:2f2::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 18:30:58 +0000
+Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
+ ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 18:30:58 +0000
+Date: Fri, 18 Dec 2026 19:30:48 +0100
+From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	robh@kernel.org, conor+dt@kernel.org,
+	wsa+renesas@sang-engineering.com
+Subject: Re: [PATCH v11 11/13] drm: renesas: rz-du: Support several DU
+ instances in one DRM device
+Message-ID: <ayV72A5RisPGVxFF@tom-desktop>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <47136b78a9a94a0b68af12553ae8cdec9732a177.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <sashiko-outbox-277512@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-277512@kernel.org>
+X-ClientProxiedBy: LO4P302CA0003.GBRP302.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c2::10) To OSOPR01MB295138.jpnprd01.prod.outlook.com
+ (2603:1096:604:521::15)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,128 +100,329 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 15:29:55 -0300
-Message-Id: <DNO2LY6LKBKQ.YRQPPQZRNXX3@gmail.com>
-Cc: "Brigham Campbell" <me@brighamcampbell.com>, "Christophe JAILLET"
- <christophe.jaillet@wanadoo.fr>, "Jori Koolstra" <jkoolstra@xs4all.nl>,
- "Shuah Khan" <skhan@linuxfoundation.org>, <devicetree@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v7 2/2] drm/ch1115: add support for Chipwealth CH1115
- OLED controller
-From: =?utf-8?q?Nicol=C3=A1s_Antinori?= <nico.antinori.7@gmail.com>
-To: "Javier Martinez Canillas" <javierm@redhat.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <cover.1795008752.git.nico.antinori.7@gmail.com>
- <39277a7a51b0bc59e0aa6ec570e86076b6b64b4e.1795008752.git.nico.antinori.7@gmail.com> <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
-In-Reply-To: <xlv1fqvwnp6r.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|TYRPR01MB16302:EE_
+X-MS-Office365-Filtering-Correlation-Id: eb16b105-1a4e-41e6-33c6-08df5d350f93
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|52116014|376014|18002099003|22082099003|38350700014|10067099003|260925022911599003|260925021311599003|260925021911599003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261022075727099003|261028144727099003|6133799003|56012099006|11063799006|5023799004|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	pmRm44+h9AgeA9Ni+lSAP6acfvxJ8N3RFKbyQx3e55tPrLg3DVh7qvWPDt3xX6+92LR+Cfv2oegFHrBbPd1N4EfdMhdnZuOo4iJTCWpqKeTunoXbAl+z/tdmfNTyLmz1/c1tjD69O9k8/ihBMw5seD0NEdNGVnOzWUMRFZgbtYK8Ji1pHg9plaHdXdDDtlVOazEWgyAtD7rw8LudmshxvChx70GtimwruFXSm43qaERE2gzZiVoQpJgo7HFvFllciIKHd1EqBpgfRbbzRWZ1t6pAxNjr07zc6QCSd5ANFJxRwS2oxgLUObocEMCRn2LOzl/VDtB9FVw1xbmB3mg/w9tMkcgzerpe6dotN+O43/JF9qXYP9JflQzNAx5Y4Ec2BjeSfGz3oMCVTBL4zbiFXvgQ6ScYXb28Y70oIcjlEJqGfm3Kc05wKYw06L/TkX33P2Jm+CeKfXiDhDHHPaHUwTRevis+bNLi7pRUkhyEMKEd0Sd8/o+YJC9x0IeliQGGQ+txH6kb6o+/eZRtDGlZ3cDVBFuk6uXsYNEiS6w5KYsWlGdi+YYe7Y2vlxGHY37umsQdpY53dLvtQvDZONKf/qxWHjRiPR2eNn/7hW28zCn43HPyNmUeWOe/v3q9WkM8n3mIvxmSdJLPM/sUoXv7G2nZgnyyPCWuWv6Rs7xtdMU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(52116014)(376014)(18002099003)(22082099003)(38350700014)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?iso-8859-1?Q?+n7rtTT9rzpmav6SdWmew7wI1MuFtZ0JoxMnMs4mHRB6kS8kCszjqgwfK4?=
+ =?iso-8859-1?Q?guJFfB6bq/pMkVm7SqXH1GmsGBUF5tzUJ3+b6erolcHPfuGc5HrsBl0aDb?=
+ =?iso-8859-1?Q?PX7q131cjCrzQksEXKkWpH/RFL0LW+C2QtcNaPxiBE1IE/uRsZHMi2A7eX?=
+ =?iso-8859-1?Q?jSyHSAjCxw2P/NFz18dy15LnViY9psyX2qCisV0jOmcZdM2QGUHViGWl7p?=
+ =?iso-8859-1?Q?Vzc/WfdHkkxMc4+wVF2pV3ROoEMPzrwA6LC8XmEKqUb/a+B3hsO19SIG5F?=
+ =?iso-8859-1?Q?WjloZndpzerbMiRtRg3IV439AxQininCFPG7stm3pFz4sj04SkkKRkgEBM?=
+ =?iso-8859-1?Q?SUvX/0301ficMcjD1TxrB+yYyYbK//8IyTwjB0lsMjbyDL6wJeCEoiunWL?=
+ =?iso-8859-1?Q?0pgCM/RGRCTQoxcz6ln5ltAhpxUGr3vOQAYjKdwlBW1D32a+0Wp2dzjJSG?=
+ =?iso-8859-1?Q?myt2riysr4uEftzW3GFFNk6/XqUk/qUwlQ7fJ7nuefe8h5O+7FUGeIJaTA?=
+ =?iso-8859-1?Q?fOuFenjz2K976JXrzuXOsq9fLB4AeicOZMHXA5voCbTvgnZwnCrPbV5jo6?=
+ =?iso-8859-1?Q?UvXuVBX2/aGNJJxAyA4LLy656fEcbBrR7YcrIpMZ3FewcHbx1kRvRCLTZR?=
+ =?iso-8859-1?Q?0NprEGxDzF9X1jZvSrBKgAKyOzlqm3ksTXrkVBH2agZ5p2ywuGvAoeEjdi?=
+ =?iso-8859-1?Q?92/xL+XjpBQty+UPEb1nE+4wIEFfi/akd8KtIvFXQo4Ir/mMO6+kySuofm?=
+ =?iso-8859-1?Q?es+2BeQ9nXhbCLKWqTgYN/hUaa7nyBSvmvMfCxBpfD2B7aeRgwRdIHhG/t?=
+ =?iso-8859-1?Q?AU//6A5k0ZvmNGovd41GG3bwN0ieflvAXpSaiX7CNI7ChoJtQJW94Lg+yr?=
+ =?iso-8859-1?Q?8qpbHVkPwG45+gOe7db4DuMnFcITkgPfI99+oIfrgnhAdky4Qfj5V9WsYp?=
+ =?iso-8859-1?Q?yfl1B/y+EJmcFWUyacOc9A0H70LNSryDQaMZP6rRC6MjUj7ojhR40VaD1i?=
+ =?iso-8859-1?Q?OBTtudgqqRpDyxR9oSVBnCyy+rUqABZmMx9pNc9JeGXv/XIwNNIbL3drHR?=
+ =?iso-8859-1?Q?OMrQF4sbzMhOTDMpp9gRr6/JGLm8+HJrIspH/C14TrMouOL6eVaRwae8dJ?=
+ =?iso-8859-1?Q?7J1c/AU51yshJL+zgxgTzaBUvalaG2rTGRKEr0J+j6e3ah9ZPXu4ncZRoa?=
+ =?iso-8859-1?Q?sqxaT1IIRLlJW8G+pUbkRFgnF5O0tYi0uX4YiROOncU4COuFDnJqoFMSQF?=
+ =?iso-8859-1?Q?aP3+GDR0unc+DrIX1al0Y/0FJcjgILSn+eKs4n5tNpboeaJzylRxhOirDe?=
+ =?iso-8859-1?Q?qe2YzDW2ssQOvgMkye/LZq0E0vgmAbFIueUdgk/wolavwVzFcDFVPetUkc?=
+ =?iso-8859-1?Q?hfDFlm4LtUvjYtlbpTfxYQODMqXrmg/Fi6wE4G4wQgvbL45zUT+AZ7E07S?=
+ =?iso-8859-1?Q?KpI9TLRkvhG9fWxbNLqjCzvSBQ2WwSPvQqZc/hHSNwxtTBPluqxA8uLbT2?=
+ =?iso-8859-1?Q?D/0QKHkyouHTy3rS06ceiHDY/SupFgllWQvUNgVYZYHOACRsUIibc3+dST?=
+ =?iso-8859-1?Q?ShUUF/dBGoL+mNuGGWLhcsSQneKADUPXzEJZ0e4cc7s5mCIXny6wJFBNlx?=
+ =?iso-8859-1?Q?6p2dCU741ZeHHM3zPdqe41Ks8CC5nXTOHkjnlvZTr+iivr00q0R3/+LUv9?=
+ =?iso-8859-1?Q?XFU92KpCCCdKRwHHQs0h2dpKUIGHviefXsRAd5hO2x40hXWBr02gwib31o?=
+ =?iso-8859-1?Q?JNZh0WLvksyN8Hs8BTRnotbNprquviNhDpKTII7aUQc1X2rp4/n9gm7TAp?=
+ =?iso-8859-1?Q?s/hS0gXMBx1pbnP/QHewe7XJfcQHvcCuldjLoByM8pedVTczt014?=
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eb16b105-1a4e-41e6-33c6-08df5d350f93
+X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:30:58.7219
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jL//hvuTHC+e5CSW3OR62al38tULZ0jOiFzzNzLo+KQ0RAaKIhHGPQzPHPICmb+CM/JF5QJoxSoG3Pz+inI6l8gnuPDQAYMHSu2ygpnCyP3zrqDLx9XoulWug6f4aKk+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB16302
 
-Hello Javier,
+On Fri, Dec 18, 2026 at 11:50:11AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] drm: renesas: rz-du: missing PM and shutdown device links for
+>   component DUs
+> - [Medium] drm: renesas: rz-du: UAF racing rzg2l_du_shutdown() with
+>   slave unbind
+> - [Medium] drm/renesas/rz-du: UAF via TOCTOU in
+>   rzg2l_du_instance_remove()
+> - [Medium] drm/renesas/rz-du: overbroad encoder possible_clones across
+>   disjoint CRTCs
+> --
+> 
+> commit ddb3d4d07aab6e65d87718978a5f09967acb4f1e
+> Author: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> 
+> drm: renesas: rz-du: Support several DU instances in one DRM device
+> 
+> This commit adds the RZG2L_DU_FEATURE_COMPONENT flag and uses the component
+> framework so multiple DU instances can share a single DRM device, with the
+> first available DU instance acting as the master.
+> 
+> > diff --git a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> > index 1cc1fc9d0bec3..68f30aaf2f35a 100644
+> > --- a/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> > +++ b/drivers/gpu/drm/renesas/rz-du/rzg2l_du_drv.c
+> 
+> [ ... ]
+> 
+> > @@ -178,9 +182,28 @@ static int rzg2l_du_instance_init(struct device *dev, struct drm_device *ddev)
+> >  	if (IS_ERR(rcdu->mmio))
+> >  		return PTR_ERR(rcdu->mmio);
+> >  
+> > -	return rzg2l_du_modeset_init_du(rcdu);
+> > +	rcdu->index = ddev->mode_config.num_crtc;
+> > +
+> > +	ret = rzg2l_du_modeset_init_du(rcdu);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +
+> > +	if (WARN_ON(drm_crtc_index(&rcdu->crtcs[0].crtc) != rcdu->index))
+> > +		return -EINVAL;
+> > +
+> > +	return 0;
+> >  }
+> 
+> [Severity: Medium]
+> Does rzg2l_du_modeset_init_finish() now advertise invalid possible_clones
+> masks when multiple DU instances share a DRM device?
 
-Thank you very much for the review!
 
-On Thu Dec 17, 2026 at 8:04 AM -03, Javier Martinez Canillas wrote:
->> +static void ch1115_prepare_buffer(struct ch1115_device *ch1115,
->> +				  const struct iosys_map *vmap,
->> +				  struct drm_framebuffer *fb,
->> +				  struct drm_rect *rect,
->> +				  struct drm_format_conv_state *fmtcnv_state)
->> +{
->> +	unsigned int dst_pitch;
->> +	struct iosys_map dst;
->> +
->> +	dst_pitch =3D DIV_ROUND_UP(ch1115->width, 8);
->
-> I think this needs to be after you calculate the rect? And then do
+This is the same approach used by the rcar-du driver, which sets all bits
+in possible_clones for every output encoder even though, on SoC like
+enesas,du-r8a7795 the routing tables assign the outputs to disjoint
+CRTCs:
 
-I think `ch1115->width` is the correct pitch. What is set as `dst` here
-is `ch1115->hwbuf` whose size is the same as the panel size.
+In particular for enesas,du-r8a7795 we have 4 CRTC supported:
 
->
->         dst_pitch =3D DIV_ROUND_UP(drm_rect_width(rect), 8);
->> +
->> +	rect->y1 =3D round_down(rect->y1, CH1115_PAGE_HEIGHT);
->> +	rect->y2 =3D min_t(unsigned int, round_up(rect->y2, CH1115_PAGE_HEIGHT=
-), ch1115->height);
->> +
->> +	rect->x1 =3D (rect->x1 / 8) * 8;
->> +	rect->x2 =3D min_t(unsigned int, DIV_ROUND_UP(rect->x2, 8) * 8, ch1115=
-->width);
->> +
->> +	iosys_map_set_vaddr(&dst, ch1115->hwbuf + rect->y1 * dst_pitch + rect-=
->x1 / 8);
+[RCAR_DU_OUTPUT_DPAD0] = { .possible_crtcs = BIT(3), .port = 0 },
+[RCAR_DU_OUTPUT_HDMI0] = { .possible_crtcs = BIT(1), .port = 1 },
+[RCAR_DU_OUTPUT_HDMI1] = { .possible_crtcs = BIT(2), .port = 2 },
+[RCAR_DU_OUTPUT_LVDS0] = { .possible_crtcs = BIT(0), .port = 3 },
 
-Here when I set the starting address in the iosys_map,=20
-`rect->y1 * dst_pitch` sets the row and `rect->x1 / 8` sets the column.
-When a new scanline needs to be processed, adding dst_pitch would move
-the processing one row forward in hwbuf.
+And on rcar_du_modeset_init() we have the same behaviour as in this
+code:
 
-In the first version of the patch I used the rect width as the pitch and
-it worked only when the whole screen had to be refreshed, I noticed it
-using the panel directly as a TTY (characters would not show up until a
-new line was produced, also the cursor did not blink, I thought it was
-normal given the size of the screen). In the first version I tested the
-panel using ssh and modetest and I did not notice it.
+	encoder->possible_clones = (1 << num_encoders) - 1;
 
->> +	drm_fb_xrgb8888_to_mono(&dst, &dst_pitch, vmap, fb, rect, fmtcnv_state=
-);
->> +}
->> +
 
->> +static int ch1115_mode_config_init(struct ch1115_device *ch1115)
->> +{
->> +	struct drm_device *dev =3D &ch1115->dev;
->> +	int ret;
->> +
->> +	ret =3D drmm_mode_config_init(dev);
->> +	if (ret)
->> +		return ret;
->> +
->
-> Since you are using shawod-plane helpers (DRM_GEM_SHADOW_PLANE_FUNCS), I
-> think you need to allow the max width/height to be bigger. Otherwise the
-> framebuffer can't be bigger than the panel size. I suspect things like
-> console scrolling with fbcon to not work in this case.
->
-> So you need something like the following:
->
->         dev->mode_config.max_width =3D max_t(unsigned long, ch1115->width=
-, DRM_SHADOW_PLANE_MAX_WIDTH);
->         dev->mode_config.max_height =3D max_t(unsigned long, ch1115->heig=
-ht, DRM_SHADOW_PLANE_MAX_HEIGHT);
+There is no functional impact, as possible_crtcs is still enforced. For
+instance, cloning LVDS0 (CRTC0 only) and DPAD0 (CRTC1 only) on RZ/G3E:
 
-I reduced the size to the actual size of the screen in v4 because of
-this Sashiko review [1]:
+  modetest -M rzg2l-du -a -s <lvds0>,<dpad0>@<crtc0>:1920x1080
 
-"Could this calculation result in an out-of-bounds heap memory access?
-The damage rectangles returned by drm_atomic_helper_damage_iter_next are
-in plane source coordinates. If a user sets a non-zero plane source
-offset or a framebuffer larger than the panel, rect->x1 and rect->y1 can
-exceed the panel dimensions, causing the absolute offsets to point
-outside the hwbuf allocation. These coordinates should be translated to
-the plane's destination coordinates first."
+is rejected by drm_atomic_helper_check_modeset() with -EINVAL, as DPAD0
+can't be driven by CRTC0.
 
-Although I did not use the sizes you suggested, they were the max width
-and height this kind of panels accept.  I did it to simplify things.
-Testing the device using the console, scrolls with no problem, but if it
-is common to allow max width/height to be bigger when using shadow
-planes I'll change it. This will also require solving the damage rect
-translation to panel coordinates, my idea is to develop that and check
-if the damage area intersects with the panel coordinates (as the ssd130x
-driver does) to update the panel.
+> 
+> drivers/gpu/drm/renesas/rz-du/rzg2l_du_kms.c:rzg2l_du_modeset_init_finish() {
+> 	...
+> 		encoder->possible_crtcs |= route->possible_outputs << rcdu->index;
+> 		encoder->possible_clones = (1 << num_encoders) - 1;
+> 	...
+> }
+> 
+> With distinct rcdu->index values per DU instance, encoders belonging to
+> different DU instances have disjoint possible_crtcs masks, yet every encoder
+> still gets all encoder bits set in possible_clones.  This violates the DRM
+> encoder contract and tells userspace KMS clients that encoders sharing no
+> CRTC can clone a CRTC together, causing cloned modesets to fail with -EINVAL.
+> Restricting possible_clones to encoders with overlapping possible_crtcs would
+> avoid this.
+> 
+> > +static int rzg2l_du_instance_bind(struct device *dev, struct device *master,
+> > +				  void *data)
+> > +{
+> > +	return rzg2l_du_instance_init(dev, data);
+> > +}
+> 
+> [Severity: High]
+> Can system suspend, resume, and shutdown run out of order for component DU
+> pipelines because no device link makes master a consumer of dev?
 
-I'll send a v8 with all your suggestions applied (I won't add the
-'Reviewed-by' tag because this point requires a little bit more work).
+Good catch. The VSP device link should use the device handling PM and
+shutdown, in this case the right ones should be now rcdu->ddev->dev rather
+than rcdu->dev.
 
-Thank you!
-Nicol=C3=A1s
+Then we should do:
 
-[1] https://sashiko.dev/#/patchset/cover.1787321297.git.nico.antinori.7%40g=
-mail.com
+-vsp->link = device_link_add(rcdu->dev, vsp->vsp, DL_FLAG_STATELESS);
++vsp->link = device_link_add(rcdu->ddev->dev, vsp->vsp, DL_FLAG_STATELESS);
+
+With a single DU instance the two are the same. I'll fix it in v12.
+
+> 
+> Only the master DU sets its drvdata to ddev, so rzg2l_du_pm_suspend(),
+> rzg2l_du_pm_resume(), and rzg2l_du_shutdown() are no-ops on component DU
+> devices and the master drives PM and shutdown for all CRTCs and VSPs.  The
+> component framework does not create device links between master and component
+> devices, and rzg2l_du_vsp_init() still passes rcdu->dev instead of
+> rcdu->ddev->dev to device_link_add().
+> 
+> If a component DU's VSP suspends before the master DU, vsp1_pm_suspend()
+> force-suspends it and asserts reset while the secondary CRTC is still active,
+> causing the master's subsequent drm_mode_config_helper_suspend() to write VSP
+> MMIO registers in reset.  If the master resumes before the VSP,
+> vsp1_du_enable() fails with -EACCES, which void rzg2l_du_vsp_enable()
+> ignores, leaving the secondary CRTC non-functional after resume.
+> 
+> Adding a stateless device link with master as consumer of dev in
+> rzg2l_du_instance_bind() (and deleting it on unbind) would enforce the
+> required PM and shutdown ordering.
+> 
+> [ ... ]
+> 
+> > @@ -243,13 +274,106 @@ static int rzg2l_du_drm_init(struct device *dev)
+> >  	return ret;
+> >  }
+> >  
+> > -static void rzg2l_du_drm_fini(struct device *dev)
+> > +static void rzg2l_du_drm_fini(struct device *dev, bool has_components)
+> >  {
+> >  	struct drm_device *ddev = dev_get_drvdata(dev);
+> >  
+> >  	drm_dev_unregister(ddev);
+> >  	drm_atomic_helper_shutdown(ddev);
+> >  	drm_kms_helper_poll_fini(ddev);
+> > +
+> > +	if (has_components)
+> > +		component_unbind_all(dev, ddev);
+> > +
+> > +	dev_set_drvdata(dev, NULL);
+> >  }
+> 
+> [Severity: Medium]
+> Can rzg2l_du_shutdown() on the master DU race with unbinding a component DU
+> and hit a use-after-free on ddev?
+> 
+> Previously rzg2l_du_drm_fini() only ran from rzg2l_du_remove(master) under
+> device_lock(master), serializing it against device_shutdown().  When a
+> component DU is unbound via sysfs, component_del() invokes
+> rzg2l_du_master_unbind() under device_lock(slave) and component_mutex without
+> holding device_lock(master):
+> 
+> CPU0                              CPU1
+> device_shutdown(master)           unbind_store(slave)
+>   device_lock(master)               device_lock(slave)
+>   rzg2l_du_shutdown(master)         rzg2l_du_remove(slave)
+>     ddev = platform_get_drvdata()     component_del(slave, ...)
+>                                         lock(&component_mutex)
+>                                         take_down_aggregate_device()
+>                                           rzg2l_du_master_unbind(master)
+>                                             rzg2l_du_drm_fini(master, true)
+>                                               component_unbind_all(...)
+>                                               dev_set_drvdata(master, NULL)
+>                                           devres_release_group(master, ...)
+>                                             drm_dev_put(ddev) /* frees */
+>     drm_atomic_helper_shutdown(ddev)
+>       <-- use-after-free
+> 
+> Because platform_get_drvdata() does not pin ddev and takes no lock shared
+> with component_del(), CPU0 can call drm_atomic_helper_shutdown() on a freed
+> drm_device (or after component_unbind_all() has released the component's
+> devres resources).  Note that rzg2l_du_master_unbind() cannot take
+> device_lock(master) under component_mutex without creating an ABBA deadlock
+> against rzg2l_du_remove(master), so a dedicated lock protecting drvdata and
+> teardown/shutdown (or taking a drm_device reference under such a lock) is
+> needed.
+> 
+> [ ... ]
+
+
+This requires unbinding a component DU (e.g. through sysfs) while the
+system is shutting down. 
+
+I'm seeing the same pattern into the following component based drivers:
+
+ - drivers/gpu/drm/rockchip/rockchip_drm_drv.c [1]
+ - drivers/gpu/drm/mediatek/mtk_drm_drv.c [2]
+ - drivers/gpu/drm/sun4i/sun4i_drv.c [3]
+ - drivers/gpu/drm/imx/ipuv3/imx-drm-core.c [4]
+ - drivers/gpu/drm/exynos/exynos_drm_drv.c [5]
+
+In these driver we can see that .shutdown() handlers call drm_atomic_helper_shutdown()
+on the DRM device taken from drvdata, without holding any lock against the aggregate
+device teardown.
+
+I'll keep aligned with these.
+
+
+[1] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/rockchip/rockchip_drm_drv.c#L489
+[2] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/mediatek/mtk_drm_drv.c#L1239
+[3] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/sun4i/sun4i_drv.c#L421
+[4] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/imx/ipuv3/imx-drm-core.c#L315
+[5] https://elixir.bootlin.com/linux/v7.4-rc4/source/drivers/gpu/drm/exynos/exynos_drm_drv.c#L353
+
+
+> 
+> > +static void rzg2l_du_instance_remove(struct device *dev)
+> > +{
+> > +	const struct rzg2l_du_device_info *info = of_device_get_match_data(dev);
+> > +
+> > +	if (info->features & RZG2L_DU_FEATURE_COMPONENT) {
+> > +		if (!rzg2l_du_is_master(dev, NULL)) {
+> > +			component_del(dev, &rzg2l_du_instance_ops);
+> > +			return;
+> > +		}
+> > +
+> > +		component_master_del(dev, &rzg2l_du_master_ops);
+> > +	}
+> > +
+> > +	if (dev_get_drvdata(dev))
+> > +		rzg2l_du_drm_fini(dev, false);
+> >  }
+> 
+> [Severity: Medium]
+> Can recomputing rzg2l_du_is_master() from live DT state here skip master
+> teardown and cause a use-after-free when a DT node is removed dynamically?
+> 
+> Under CONFIG_OF_DYNAMIC, __of_changeset_apply() marks a node disabled or
+> detaches it before of_platform_notify() destroys the platform device and
+> calls rzg2l_du_remove().  When rzg2l_du_instance_remove() then calls
+> rzg2l_du_is_master(dev, NULL), for_each_available_child_of_node_scoped() no
+> longer finds dev->of_node as the first available matching child and returns
+> false.
+> 
+> The master then takes the component branch, hitting WARN_ON(!component) in
+> component_del() and returning without calling component_master_del() or
+> rzg2l_du_drm_fini().  Subsequent devres teardown frees the devm-allocated
+> component_match and drops the drm_device reference while the DRM device is
+> still registered and the aggregate_device stays on the global list.
+> Recording the probe-time role in per-device state instead of re-querying DT
+> on remove would avoid this.
+
+This only happens if the DT changes at runtime so that the master is no longer
+the first available DU instance.
+
+As faras I can tell, nothing modifies the DU nodes at runtime, so I don't think
+this is a realistic scenario to handle here.
+
+
+Kind Regards,
+Tommaso
+
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com?part=11
+> 
