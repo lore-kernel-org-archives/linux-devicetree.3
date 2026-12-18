@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583656;
-	b=GOKProEA4ejitBRsa4C87H/Xx0JNyistf8J/+6yoSof0gfqtxa1dvVyqlqceLFE5hYEL
-	 XbGHNbcCik8JOhh/gMfBc6DwYUl53qonKSXb2viV+lotFcsD7qZIg1fzoP4u3MITBp4Ep
-	 3e8E0RIR3jy1yXqCMzttvLEGTHDoKJibfcJLJTguXd3Aa+ZcN2BrpWhNmfa6rUbotIVdh
-	 5vs3XLKKcFMaNXiu05jkykh+y+DzM53jvgCMoeYCyJDsQDanw1YQ72FtNCxdREA2GxdEt
-	 w54owyNp2bb/YRhOW25kJ+YBIYqf72X88zf96v1fbu5qFuEadhiuBRe2Qbjg6wBEA1Q==
+	t=1797583825;
+	b=NeBSVDG4M9rjgEMth4Yo9xIsYafsfhS801fXu1y6+HBCCUQDopv45d3gce7ajAm0ABph
+	 FDcHKuPY8u8GfPcjEecM5bEFUkn/SeZIAws0B81A20y9U1LlmroIZzF8JbAYhClsoXIDN
+	 hizkdRnvYOyNHSmPxDnUHBe0JVD2X1pxqzuve/TEsK//dhIU9Zt1BwrNeARpAhHCgWgWY
+	 Xrmsbfr6iBoFw+9fziVPwZtUuN3YcsxjV5h6ftE4Xt9pZ5VSSpmoXniyg3GOg5PebL/sQ
+	 aFJ9AC09OK7uo+xUyXQxP+pmRwJ5c5jzGaMC/tbUX5VP1D3kT2yy7x0pCcCXrATJWYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583656;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aBolIUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=;
-	b=FqXy61bt5XvJEVn1YTPdTJ+VLU2R5YirmVgbRJiYvuRGOpy8fUIAMWpGPkkcj1fjjQ6O
-	 OQwk5aacFf/xskb5ytTvF47bNZSxmujvMKISivCb6QJOZOUIsj2mgVFGBmv366L0n89wy
-	 z6WikTEBLuvS/pqXrDzJk5ObxEJoTtOhAUPWYGHbqXwezm32N/7+ho6tXVkpMcmdYNUzl
-	 DkhWpnEEBS/vUPdv6Pmb3kGe7VvsiAjlvF/LpAcKo/ATwoFIY7AobIrIJ6afrFQooddTD
-	 zUl3etEZp3o7NbTZIyqzAttYrfxDfraT7tPyoBOWh/CioNyJegQPrAVkS5yDVcR21kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583825;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OqvgL030MFz/6DDQeT/Eqv3A6+2vcpO8kM4X2lJa8JE=;
+	b=N9wuifoCcVYkVxgsujiIRZRPgQXvKq8e15/mM/hWWMhVUhA3+bnH6ssV6M7cTnPWnAVL
+	 fNdWqXpA+kYqtrx8TNxvGjX1/8zITNdtx6FUJNyZoTzbheR36pCBZ+MGcIK4ub0H8qI0F
+	 jemIJAvANZImUdWletXzAjTRbQCmv73on83aov1FET01pnykq2uRphQcsKBv4is5DhefA
+	 ObmImR3FnIgjqjCSDXn4wKyXYShVV5CmSE4WUQGSVz7xNsWWvpbAyeB/yvBe9r+ZzJZ+e
+	 xFzRrxxZRL0zOiS6HwpqTS/Ph6MLum5aaa7fpFc7Spv5Zox5is0efQDxFYg8yk3XBYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TeCi/ZZm";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0C1606A32F
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0C1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C20606A32D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=aBol
-	IUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=; b=B2CP5xMBWDWZD+6kdTkg
-	0v0wGsHjbDGCg57WM3DA3zJy2/xWZ2SbeWwNPloVnu/OT1vAqLOS0Kac2KD76uSy
-	QJVwVGdiCcp9dDIZP3hcovfmzXZQdnTOOZQhUKS5XHh30hwpyTmsgK0oAvi9Ecg8
-	0Bq4ZkHWaW8V9aWMnXL0IIiY88zvmE1VA7Ccz1pnICOtMGQvrupk6Ddv32JULCil
-	DCHgcT3pkwGf+vUmLYN5fZfmWhQL/zIeJuN/WBkmH5AQPXeytdh+xsDDUGLRMRcc
-	qTBgyg9xduyPdnaQwd7pVOX3dReiDuuWPUljQ7O4xNVSfcSVa7O21D8oTMxuB4Tj
-	Ng==
-Received: (qmail 222554 invoked from network); 18 Dec 2026 09:47:33 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:47:33 +0100
-X-UD-Smtp-Session: l3s3148p1@3UQhj+RiZrwujnuQ
-Date: Fri, 18 Dec 2026 09:47:33 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car
- X5H support
-Message-ID: <ayTzJTmTDQTcIoQw@shikoro>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
- <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TeCi/ZZm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA82A1F000D9;
+	Fri, 18 Dec 2026 08:50:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583825;
+	bh=OqvgL030MFz/6DDQeT/Eqv3A6+2vcpO8kM4X2lJa8JE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TeCi/ZZmX7tLHnsrRH0TWlWMmKHiqqIMI5ctsmNc9FL6DDDYZD853JJVosnbASBHI
+	 bnO/+2ywHRSouBkjgeTmRM5XlFQ4TR9rQJTC0C921BdVkgvD/+lofIfrekxoIkt+5z
+	 dBuzLlHG5RvFa+M3IntvESmLfEKRTlKiChJvUvO6XsiUuJllSSFsH5Fl4PNziu4E2w
+	 7fNKxYxKm8CDzid0buaz2MXYxvWpzJTzyfk67e3ZVkG8hkRZpTSDWvv75g7jTyoGe5
+	 eFQP+B/xhDs/WoQMqN88jxEwLltqec8CQbFoeCS5AcCehA5vFopHj1uigIlx4pp9Dn
+	 hnBjTgk3NenVg==
+Message-ID: <sashiko-outbox-277039@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v31 1/4] dt-bindings: net: Document Motorcomm
+ YT8824 PHY package
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyle Switch" <kyle.switch@motor-comm.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261217084954.2475807-2-kyle.switch@motor-comm.com>
+References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+ <20261217084954.2475807-2-kyle.switch@motor-comm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,17 +61,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
+Date: Fri, 18 Dec 2026 08:50:24 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] MAINTAINERS: adding co-maintainer to MOTORCOMM PHY DRIVER
+  without Acked-by
+--
 
-> > Changes since v1:
-> > * added tag (Thanks Krzysztof)
-> 
-> Seems you lost mentioning:
-> * add else-branch to enforce old settings for Gen3/4
+commit e07f2675813643537c29b8a45bf7d0c6e6a50eb9
+Author: Kyle Switch <kyle.switch@motor-comm.com>
 
-This is my numbering fu**up. The change you mentioned was from v1 to v2.
-But this is v3, and its only update here from v2 is the additional tag.
+dt-bindings: net: Document Motorcomm YT8824 PHY package
 
+This commit adds the DT binding for the Motorcomm YT8824 Ethernet PHY
+package and updates the MOTORCOMM PHY DRIVER entry in MAINTAINERS to add
+the new binding and a new maintainer.
+
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index cdbc1350ce8ca..9e066c3f18131 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -18940,8 +18940,10 @@ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-mot=
+orcomm.c
+>
+>  MOTORCOMM PHY DRIVER
+>  M:	Frank <Frank.Sae@motor-comm.com>
+> +M:	Kyle Switch <kyle.switch@motor-comm.com>
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+> +F:	Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
+>  F:	Documentation/devicetree/bindings/net/motorcomm,yt8xxx.yaml
+>  F:	drivers/net/phy/motorcomm.c
+
+[Severity: Low]
+Should adding Kyle Switch as a co-maintainer to the MOTORCOMM PHY DRIVER
+entry have an Acked-by from Frank?
+
+This entry covers existing files (drivers/net/phy/motorcomm.c and
+motorcomm,yt8xxx.yaml) that Frank actively maintains, as in commit
+38150a87d4fc ("net: phy: motorcomm: add YT8831 2.5G PHY basic support").
+Per Documentation/process/maintainer-netdev.rst, being listed in
+MAINTAINERS also grants netdev pw-bot patch-management permissions over
+all files in the section.
+
+Consider obtaining an explicit Acked-by from Frank for this change, or
+splitting the M: addition into a separate patch acked by Frank.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217084954.2475=
+807-1-kyle.switch@motor-comm.com?part=3D1
