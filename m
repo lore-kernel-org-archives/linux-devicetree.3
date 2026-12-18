@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580780;
-	b=Vrzm99NnWn1I6iQOVUXDRUXM2eU75xM87ukz7GIv90NSufTe/iGjUJ218IQgqWnqUz2b
-	 W/CwLXp4UR88SIwWvBcpOU0n0keqSS12wu3NF/BSo+L4xeymWHlFI1TQQb/9r0a0psHqy
-	 srQ+UdjZa423CHRIR8F6d6eeEIt6Y4cMlMkv5IZ5bTHlf7xBXSzEb78po4Dy8iMGkGze0
-	 VC1zM2Os/8NSyaorLZVyXw3rNCfSv3C9QhxWXGoXls1KOCylGxeN28pdDxEq2i+egLpY3
-	 e7mE3eA45ON6t3UT66L7YDWIjPtoeovKUVJshXUTJyuHPew4KAqnnZkhLyxuZMhCuUg==
+	t=1797580830;
+	b=qBr/YhQxoqCh53gYB8sAMEUWmGJInYrxdnCvcPt/rweb6Xsb9ZuqqpOLlWLg/LYgAcEN
+	 lzjEQwCXQj03Q20PXwMe6AOF0f2im6FNnX5BvMzszS2DAHGpsrZ6MwH0nIiCLrkCPo8BK
+	 3FcharLOMxlOzzv9nWOOuF56nl2r4rYfbml82PIiazIag45XZzvauWqQRCbqEF7HRzAiC
+	 noI8RQ6GNS4zdd26Tfmc6Uw3Zns6UUdMI3blmGLOQkqGzaLWgolHs/oQAYb8qlPdjcHVH
+	 5jAZXr2pTtK2pw5RCcHsg1vjoEavOpLWqiufZQPaBwkd+DvB8zciu+ZBrbjMXP2B52w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580830;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3lU1Lui6LHTPvq27/oMxfB4OXno9jDQ2ACyuQMFNcSU=;
-	b=S7DZKvvHb1DVpzF5QGjDWaKdOThwsdQmXYEWMtKFEeJz8MYWrWf4Cy5qsdZCjfnDWyLS
-	 KVovT+2MANoGiEOD5qjAdnNDK3crTtR3w5GDc3xiynrjwFM97dStAQTdnXSbr266Mx7K0
-	 7LDHLBahAimytjRlOu8e9wwrHXc2rJI7n42sL5rtYoD7vqfQDvnzqy95VW4z1y7A1eYxz
-	 ySr0EQYp8aRvqQpgoDXDOKuQh+lrkM2xauEzAIw8slKncKUGAMrsz0CcfoNFMwCfjIfZx
-	 qvugIvLG/TSuSOi1aYhgFNUbyP7aH/xo6VAgpix7U6dr6zFP7Q5Y/1UIKCQc3pgEooQ==
+	bh=5VC13NKuFE7Ky7NNElwK8pjxdN3ETDrPRNdIzs2RXgg=;
+	b=Mi3vJd1P7jJzuftubnxxKfrGLx2V55m4CHKPPFgSInGM7umOaFnJwCLykRXN/FBnSvb2
+	 39tcMNSys7px42YXPNOp+2droWp/goP6eKxkHZm241SrbEKUdoo7IkRM+Qx2a6qVfkmIY
+	 HrAd6FOoq0/iuayjWTHBmwrmT61nlJGnZ6+OwydmEV02hDD3eN+l9nhZ5p7neXLxj8RUq
+	 raYMLxkuSnwFtwTNBswdgfZWTRM+X91vXxTZM2OaVHDLf2wr3JcvvoUXdAdvQlrUVykdA
+	 G7wH8jDS5NWYn0ZYjKbLELwaWldQnCBvzj7kEPvbesn+Pcnd+RxoVLGeueImS0mR15A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNQxJ0cx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoOiuGr3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502DC606A32D
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 07:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B518606A333
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 08:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNQxJ0cx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18141F000D9;
-	Fri, 18 Dec 2026 07:59:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoOiuGr3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1721F000D9;
+	Fri, 18 Dec 2026 08:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797580780;
-	bh=3lU1Lui6LHTPvq27/oMxfB4OXno9jDQ2ACyuQMFNcSU=;
+	s=k20260515; t=1797580830;
+	bh=5VC13NKuFE7Ky7NNElwK8pjxdN3ETDrPRNdIzs2RXgg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hNQxJ0cx3BIy9W4y4aMYt02M0gqkUiXR9/ChdJ1LURSQEOLGBVRY9jhOEymqqgRnV
-	 ZkwXA1JenIpxFHyY5YdMl0+psbcZOeMEAHBWOMzYKQzvsd4vIMlBR/OcqhqWhd544V
-	 cROM5OIaYhD0cUiuHyKpdngL5us6Na6IH7hICh88V1MOL1r6T4I8W/u5HxsatJrGRp
-	 V0RgjFfXTEjcsF43RKObhqkY2euFM1m8mmbKxExFr7AqY0Yy1P9Ippfvhe+4+GLpW0
-	 fhfIYhkGop14A5WzPUcZqkrSe5sY+xCaJh5DBULEkg9oDimIQYsbNhP56oQO505rrK
-	 MX4Ama4+X5VcA==
-Message-ID: <sashiko-outbox-276960@kernel.org>
+	b=RoOiuGr3eXNeZSjEWw43UibkHyj3wLwNvUtnOduXcJ1gGL6eEmomHcHpQGSf3ukNL
+	 fjibwH51N7OX+oO4J9IjFv2lNw+nh58+J4cu5KmKwJUPaeTImdT9vxiDUggr9ucJxq
+	 Qc+87uRw57pOyvwt3bruffroCFHLqc3/exHwhgfzKvH7v4x8+JtR6dgUP0gHlzrLBG
+	 v7LTXoVrUC+Qi8AOZyzRK1du767e6w1Np3Cbd90U868c5sKPIB3Hg4DXBjtGSClyG8
+	 ct+1vAbIV7Cw/HmOPmjbIV7Yenu4RT6ao76oDthWDS8+dMID3kZMWFbHzzehaNCFFv
+	 dt2gisZHWkWtw==
+Message-ID: <sashiko-outbox-276961@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] phy: qcom: sgmii-eth-scmi: add SA8797P support
+Subject: Re: [PATCH 2/3] phy: qcom: sgmii-eth-scmi: switch from OPP to
+ performance domains
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jichao Zhu" <jichao.zhu@oss.qualcomm.com>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261218-qcom-sgmii-scmi-sa8797p-v1-3-c16e2ca405b7@oss.qualcomm.com>
+In-Reply-To: <20261218-qcom-sgmii-scmi-sa8797p-v1-2-c16e2ca405b7@oss.qualcomm.com>
 References: <20261218-qcom-sgmii-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com>
- <20261218-qcom-sgmii-scmi-sa8797p-v1-3-c16e2ca405b7@oss.qualcomm.com>
+ <20261218-qcom-sgmii-scmi-sa8797p-v1-2-c16e2ca405b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,71 +61,102 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:59:39 +0000
+Date: Fri, 18 Dec 2026 08:00:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] phy: qcom: sgmii-eth-scmi: stale genpd vote left on
-  power_off()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] phy: qcom: qcom_dwmac_sgmii_phy_scmi_power_off() leaves genpd
+  vote set
+- [Low] phy: qcom: missing dev->pm_domain check in
+  qcom_dwmac_sgmii_phy_scmi_probe()
 --
 
-commit fe4ef1a38786a8109af213f43c4805bc6c5cbdde
+commit a49f44ffa2ec2415ecd5295633a7cbf782b43093
 Author: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
 
-phy: qcom: sgmii-eth-scmi: add SA8797P support
+phy: qcom: sgmii-eth-scmi: switch from OPP to performance domains
 
-This commit adds SA8797P support to the Qualcomm SCMI SGMII PHY driver
-with two performance domains ("serdes" and "serdes-5g") and a set_speed()
-op for scaling USXGMII bandwidth votes.
+This commit replaces the OPP API in the Qualcomm SCMI SGMII PHY driver
+with the genpd performance domain API so multi-domain SoCs can be
+supported.  It also adds power_on() and power_off() ops that apply the
+stored speed level and lower it to SPEED_10 when powered off.
 
 > diff --git a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c b/drivers/phy=
 /qualcomm/phy-qcom-sgmii-eth-scmi.c
-> index 8d9218d9568de..e4e16f740c767 100644
+> index 81bed5702bc17..8d9218d9568de 100644
 > --- a/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
 > +++ b/drivers/phy/qualcomm/phy-qcom-sgmii-eth-scmi.c
 
 [ ... ]
 
-> @@ -160,15 +183,61 @@ static int qcom_dwmac_sgmii_phy_scmi_set_mode(struc=
-t phy *phy, enum phy_mode mod
->  	if (!m)
->  		return -EINVAL;
-> =20
-> +	/*
-> +	 * The SerDes is connected to a fixed-link switch port or to a PHY
-> +	 * using a single host interface, so the mode never has to move to
-> +	 * the other domain while powered on. Changing the mode within the
-> +	 * same domain is still allowed.
-> +	 */
-> +	if (m->pd_idx !=3D priv->active_pd_idx && phy->power_count) {
-> +		dev_err(dev, "cannot change performance domain while powered on\n");
-> +		return -EBUSY;
-> +	}
+> +static int qcom_dwmac_sgmii_phy_scmi_power_off(struct phy *phy)
+> +{
+> +	struct qcom_dwmac_sgmii_phy_scmi *priv =3D phy_get_drvdata(phy);
+> +	struct device *dev =3D phy->dev.parent;
+> +	int ret;
 > +
->  	priv->active_pd_idx =3D m->pd_idx;
+> +	ret =3D dev_pm_genpd_set_performance_state(priv->pds->pd_devs[priv->act=
+ive_pd_idx],
+> +						 QCOM_SGMII_PHY_SCMI_MIN_PERF_LEVEL);
+> +	if (ret)
+> +		dev_err(dev, "failed to drop vote on domain %u: %d\n",
+> +			priv->active_pd_idx, ret);
+> +
+> +	pm_runtime_put_sync(dev);
+> +
+> +	return 0;
+> +}
 
 [Severity: Medium]
-Can switching priv->active_pd_idx while powered off leave a stale genpd
-performance vote on the previously active domain?
+Does qcom_dwmac_sgmii_phy_scmi_power_off() leave a non-zero genpd
+performance state vote active on the domain?
 
-qcom_dwmac_sgmii_phy_scmi_power_off() sets the active domain to
-QCOM_SGMII_PHY_SCMI_MIN_PERF_LEVEL (SPEED_10) and calls
-pm_runtime_put_sync(dev) without clearing the genpd vote to 0, so
-genpd_runtime_suspend() saves that non-zero state in gpd_data->rpm_pstate.
+Because the vote is not cleared to 0 after lowering to SPEED_10,
+genpd_runtime_suspend() saves SPEED_10 in rpm_pstate.  Every later runtime
+resume restores it and sends a redundant SCMI level_set request, including
+on inactive domains in multi-domain configurations.
 
-Because SA8797P attaches both "serdes" and "serdes-5g" with
-DL_FLAG_PM_RUNTIME links, the next power_on() resumes both domains and
-genpd_runtime_resume() restores gpd_data->rpm_pstate via SCMI level_set.
+With the devm cleanup action removed, driver unbind can also leave
+genpd->performance_state orphaned if runtime suspend has not completed
+before pm_runtime_disable(), as genpd_dev_pm_detach() only drops
+default_pstate and does not re-evaluate the domain state on removal.
 
-After a cross-domain switch, this re-votes SPEED_10 (or the prior level if
-lowering failed) on the inactive domain on every future power_on(), since
-later power_off() calls only touch the new priv->active_pd_idx.  Even
-without switching domains, every power_on() sends a redundant SPEED_10 IPC.
+Since scmi_pd_set_perf_state() returns 0 without messaging firmware for
+state 0, clearing the vote to 0 here and via a devm action would avoid
+both issues.
 
-Dropping the genpd vote to 0 with dev_pm_genpd_set_performance_state()
-before pm_runtime_put_sync(dev) in power_off() would leave
-gpd_data->rpm_pstate at 0 and avoid both issues.
+[ ... ]
+
+> +	if (cfg->num_pds =3D=3D 1) {
+> +		/*
+> +		 * The device core has already attached the single performance
+> +		 * domain before probe. Wrap it so the rest of the driver can
+> +		 * always address the active domain through pds->pd_devs[].
+> +		 */
+> +		priv->pds =3D devm_kzalloc(dev, sizeof(*priv->pds), GFP_KERNEL);
+> +		if (!priv->pds)
+> +			return -ENOMEM;
+> +
+> +		priv->pds->pd_devs =3D devm_kcalloc(dev, 1, sizeof(*priv->pds->pd_devs=
+),
+> +						  GFP_KERNEL);
+> +		if (!priv->pds->pd_devs)
+> +			return -ENOMEM;
+> =20
+> -	ret =3D devm_add_action_or_reset(dev, qcom_dwmac_sgmii_phy_scmi_drop_le=
+vel, dev);
+> +		priv->pds->pd_devs[0] =3D dev;
+> +		priv->pds->num_pds =3D 1;
+> +	} else {
+
+[Severity: Low]
+Should this branch check that dev->pm_domain is non-NULL?
+
+If power-domains is omitted or has more than one entry in DT,
+genpd_dev_pm_attach() returns 0 without attaching a domain.  Probe then
+succeeds instead of failing like the else branch, leaving a PHY provider
+that fails every phy_power_on() with -ENODEV.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-qcom-sgmii=
--scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com?part=3D3
+-scmi-sa8797p-v1-0-c16e2ca405b7@oss.qualcomm.com?part=3D2
