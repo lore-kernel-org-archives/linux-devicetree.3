@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624919;
-	b=yf/IqSvbjSefNfKBgh5S7FbBefhcdnjYw0B4LpOw94wHp2i/zlzWQpd7zv8wQP4bEoCY
-	 rRF2sk6cJQZXL2iI9u8HC74dOKM2DvK4EdJFeiI8CNb+16VfZmrxId//isquMJZil8CWR
-	 o6dmDMLAlk6klHQh18h1b4pEbeZ56FQPPAl06aYNh/lRn4HHsvGF/wspXcwE3L39z4vw3
-	 +129n7SElsCICxIuPgR834bj4NTFqWkdVOgoQfEvASE0C80iFDfGRZ/6euKxWMOKOh9i0
-	 9pYlKLIafXl4aSZMK9JsxUEYZX6oCTbba576tAy1J+iSEkSWlTZDiWbOn4BFWWv8i9A==
+	t=1797624945;
+	b=C/9Aa6mWXMCdse0ZOJVT7r/xcbT3ThrVht0ftlWEwsftj3eBbLewCtmJ7MH0iApSCExY
+	 YnSO9gfuh4C95qHTmlwaU/38bLJRCLRXFb1IVV+gXvHjg7MZykTnamlnEnN6n06REttzm
+	 xjJ4sIMQ1Pkml7WgmKyON4Jj+G6TuFJsJTLKjWHy4ilp4P9eo8sssHxFY2MoZQzte/6nL
+	 jcMnELZeJ1MrxgxmRgONt5x5E+hk04imIol8IC26xcAMf9J2YKVN3Wo1YVgSBeBByJdaA
+	 088uVb3cYvlQtfBwoihxHti7VqZh5IK8ibvUILbIRS9E6ZsTNJHb7LFGyXEENrqgttA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624919;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cXAkjVZ2XvzkbBU6YaichmrSUnhUosH5vy8U0WZoXLA=;
-	b=YPhlKAjtFr4Tz5vkGLX3+pEnKQtc0aw7Y4wq4rLUc/RFEHUMK5ldv1jzKcm3hkJ50A+6
-	 Tc4V+7I0QTVzsXWZ7jC90idaeX45cPR7XRgkpTiaBKCMMM6qPU8VABL8OaZ4GVdti58t7
-	 Afa85d4YScgiuaWLnHFB4NydFuIzNF10NfCGGG4wYsMRSrlna0amskZ+auNTLlAum/XzT
-	 X+2LICZzoUsflqiWYHlq1KzvqaEIMsyu+ibWj2Ssv6+AewdcgkkZIXVLB+lYDaR3dtnf3
-	 Klm9KELSjzP0oX2Bo2PPR6FpEpJdduO6l4X07WdSAd7+eRueDxJxERFpSCQZ6qsSRQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624945;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mVuhU6rOIZHeIdPhChaLdSO3lkho6gI0gwNiDh0zWKc=;
+	b=nKIh3xUBePNh9QePBdJRwL5AwmlpuSRKF+4yZVwobaNndxBSkkIO/krYXw0F5jH+Za1e
+	 PczC4XNn3SRnYq5S3g9fAKU90cXAEVQwqXu6X/GylRziYlqcgNLk7BsUlCrqd5wPbTJOp
+	 ZpwI226H85tywKjLC2xBsPuUa0XjJRsHuKevHJ2CdXgwaV2ZDeeuJ5xFnVqMc4zxXIXr7
+	 f9kepzz1saJlcCLZzKKkuT7SK63IjWtz7tQ2u89EtzrSvalZCvAWGqkJsqc6s/GkfESsd
+	 ZhDWCain/fp6GfoFeR1S8sKMHoycOIt94rqsyu9BotMwXzvESBwX0hblni9t1MewEXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVt0iZjY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0NLOJ0v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B953606A32F;
-	Fri, 18 Dec 2026 20:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885A0606A331;
+	Fri, 18 Dec 2026 20:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVt0iZjY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C371F000DA;
-	Fri, 18 Dec 2026 20:15:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0NLOJ0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F641F000D9;
+	Fri, 18 Dec 2026 20:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624918;
-	bh=cXAkjVZ2XvzkbBU6YaichmrSUnhUosH5vy8U0WZoXLA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eVt0iZjYTXmAW/hxu4wcPxw1pQ9eVkCaaJesUvnKeZztvUZKAGVGxnriBATwricqF
-	 pQtBi5Eegv7Rzb/dNVgnyaKxbohLiAZabNltDSRaoTQeg56/uf/5OMPOrHYFZWJjaM
-	 BQYdIaEPqGr10Xr/cWAR+zYZWZ9nSzsl2a5hP3JQM7759Oq8E1AlbLFSFfPi1YDudd
-	 YDpdRR9C9SqD6/g0h6PZvFOyHacJj8glwLPdu1BunY4phL2+vhqqRKG7GD9sAtaCTQ
-	 NSUkW+y+TgFkthaSR3+0T6El2AVThYApswO0K//cVn+WPPz01oeqB3R9bs2N5iJRl8
-	 fqkApJkhgtqcQ==
-Date: Fri, 18 Dec 2026 12:15:17 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Po-Yu Chuang <ratbert@faraday-tech.com>, Eric
- Dumazet <edumazet@kernel.org>, "Heiner Kallweit" <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>, <netdev@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Conor
- Dooley" <conor.dooley@microchip.com>, Andrew Lunn <andrew@lunn.ch>
-Subject: Re: [net-next PATCH RESEND v7 0/7] net: ftgmac100: Add AST2700
- support
-Message-ID: <20261218121517.325ffff0@kernel.org>
-In-Reply-To: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
-References: <20261208-support_ast2700-v7-0-02c08cf464e5@aspeedtech.com>
+	s=k20260515; t=1797624944;
+	bh=mVuhU6rOIZHeIdPhChaLdSO3lkho6gI0gwNiDh0zWKc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W0NLOJ0vUB8IFYFvrYBbXEmE30ZxlUuFXLI4kSS4k8YIX3e3b8Y8L6jznah5M6e8o
+	 IdE/A7dr1HGY0YkWPkp7vVeH7k5bibRje1jgGonH/WJa5Ix8C2Wn5O8dklT1U1DfYm
+	 Q51KzueaakGcPrSN37fGPCxao5ZgT8F52Nittbo81D/liLeRSG5oFVA37IpJFfRq3d
+	 /pMWdC5ZO1rsMn0JHDpTFWUl9+BbW2x1X5j0bcVuC9BqmNzecmfeUvhfH4knN/gj1p
+	 MU0zzu9wJe0Fsb2YkyYPhS593wONJCiC9QvsFAdfyrlfWYbQU1WN4qf1Qg1kaPIV1i
+	 maZLr8/+4Gytw==
+Message-ID: <sashiko-outbox-278629@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/9] clk: renesas: cpg-mssr: Handle RZ/T2H reset
+ registers in second bank
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, wsa+renesas@sang-engineering.com
+In-Reply-To: <20261218-t2n_bringup-v2-5-ffed55f99d27@bp.renesas.com>
+References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
+ <20261218-t2n_bringup-v2-5-ffed55f99d27@bp.renesas.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,13 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 20:15:44 +0000
 
-On Tue, 8 Dec 2026 09:57:43 +0800 Jacky Chou wrote:
-> Add the pieces needed for the FTGMAC100 driver to run on Aspeed AST2700
-> systems.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clk: renesas: zero mrcr_for_rzt2h entries alias SCKCR in MRCR
+  reset ops
+--
 
-You need to respond / explain away all Sashiko findings >=Medium
--- 
-pw-bot: cr
+commit 5738b54c66bd7f28e16a180940a7aeb997d97b98
+Author: Biju Das <biju.das.jz@bp.renesas.com>
+
+clk: renesas: cpg-mssr: Handle RZ/T2H reset registers in second bank
+
+This commit adds cpg_rzt2h_reg_addr() to select the register bank from the
+RZT2H_MSTPCR() encoding, updates mrcr_for_rzt2h[] to encode the bank for
+each MRCR register, and adds cpg_mrcr_status() so MRCR reset operations
+access the right bank.
+
+> diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas=
+/renesas-cpg-mssr.c
+> index 42236917a830e..ea593507ad3a7 100644
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+> @@ -139,19 +139,19 @@ static const u16 srcr_for_gen4[] =3D {
+>  };
+> =20
+>  static const u16 mrcr_for_rzt2h[] =3D {
+> -	0x240,	/* MRCTLA */
+> -	0x244,	/* Reserved */
+> -	0x248,	/* Reserved */
+> -	0x24C,	/* Reserved */
+> -	0x250,	/* MRCTLE */
+> -	0x254,	/* Reserved */
+> -	0x258,	/* Reserved */
+> -	0x25C,	/* Reserved */
+> -	0x260,	/* MRCTLI */
+> -	0x264,	/* Reserved */
+> -	0x268,	/* Reserved */
+> -	0x26C,	/* Reserved */
+> -	0x270,	/* MRCTLM */
+> +	RZT2H_MSTPCR(0, 0x240),	/* MRCTLA */
+> +	0,
+> +	0,
+> +	0,
+> +	RZT2H_MSTPCR(0, 0x250),	/* MRCTLE */
+> +	0,
+> +	0,
+> +	0,
+> +	RZT2H_MSTPCR(1, 0x260),	/* MRCTLI */
+> +	0,
+> +	0,
+> +	0,
+> +	RZT2H_MSTPCR(0, 0x270),	/* MRCTLM */
+>  };
+
+[Severity: Medium]
+Can the zero entries in mrcr_for_rzt2h[] cause reserved reset indices to
+corrupt SCKCR?
+
+cpg_mssr_reset_xlate() checks the bit range and rcdev->nr_resets, but does
+not reject zero entries in priv->reset_regs[].  For a reserved reset group
+such as 100..331, cpg_rzt2h_reg_addr() decodes 0 as priv->pub.base0 + 0x00,
+which is SCKCR on RZ/T2H.
+
+Asserting or deasserting such a reset then performs a read-modify-write on
+SCKCR and corrupts system clock configuration, while cpg_mrcr_status() reads
+SCKCR instead of returning an error.  Rejecting !priv->reset_regs[idx / 32]
+in cpg_mssr_reset_xlate() would prevent reserved indices from aliasing it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-t2n_bringu=
+p-v2-0-ffed55f99d27@bp.renesas.com?part=3D5
