@@ -1,95 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797597678;
-	b=T7F/VXgt3sNHkgAO85whWip1kNNlwnM4lzObmFYuGMLxVBk4TWo891gBEjYJpMBEwWLw
-	 Ks6DG8F6i08BbKv1VYGRn8SgLPsuxXjw7FNAx/LkYY/cl6k290VgRyQfvFCw8FmWIaXSe
-	 tMbRjPGbciyVCJ4nw1BdNGYVZZo2+oxacNa57Qs0bfq4RNFF+nBE3ijxtzXQ8wXCsDUez
-	 6AMc6zsxo3Te/IncI/ZYRg0ogn4dZ2yc3y87VylNZAlzh6p/esgb2T/fDhju+RKerFjjn
-	 Xo2t8TW6BXephHQnq6styCL/NdeMvPqZZkkf9G2uc9IVILwsl24l48oBX79VBvVU25Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597678;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Bm9OXERr441yIJupS5vKlB1JTrIp2r0DORZcd1kZn8s=;
-	b=ROEi2Migdj6OJabiq+DozMouY83ezQ0XV6rYIrZQKouQ3sfzMQngQWAI19kNHa4b61+V
-	 Wnkbrk2MC9xCJw52JjtqL8KD7vBy+0EgEqK1PKlfp1pjeqcxvoehPqAAS78PL4Jx6OSUG
-	 NVzjUrlj79QBhmCo/vCEToKV8ZQneqpKsc1HZCa2txnTXoVHsFPty0+eMOtRNP9I8Tvx5
-	 mHMKOG7PAYTr43lpgFClF3G6mSaXQirb588nXyFeYk5gNAde1ET0Mkwz8X34vu28fxI7b
-	 LdAKuK/i+/GrcFYZ2DFfeuv+y+1Fb4IzUMsdc1sNDumQsraZA28+c0A1P06h8U6RFsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=bFhWbF0t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.112
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023112.outbound.protection.outlook.com [52.101.127.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797597809;
+	b=mM+fNQS39JoDlF7Hjuvj4J19JriZgLVYxDGrWyluuFAq6y9EbtRx+YhG1mnM/TSnwigs
+	 OxNCECvQoY6FltatIscmPYU5UEKt43e4LAAgF5PnRMf7+JE1zTI/9VIH+GyIpeHpWngDw
+	 EZX6BA9LgJtqEi+8Gw3/P4dSHs1MmSSSe+ZZ6RarA3vjtWl08w8oO+GZpJeFyI1YTqrok
+	 u5IdXz9GlR6Jl8NcjSjGRFwSUvu5pd9nFqUhjg4V+qt7OwyTbMBMVWGFAqPsiJetv4yzV
+	 WA9TOK6O8UQ4VpaAS+dZLKVdEc05V1MsSRZJa5KD6IBds77P/xUDf3ISNmoRK+H2wDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597809;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RCHYEN8LcRBzeMkDMXqDAP3ZeNUeRkuWfOc2KZvtDSY=;
+	b=NSSqVMkiT1BbtOpU6AdzBaFfGnesYdwt0B9D/Dk52uDCQNiZkY8Lnmu95qYtZGkzM7A9
+	 FLMOYViDVEtw0rSJ3Aeblz6K7v8zG7VTNhN6bQtHwsSMn0xsK5zcPJX9WATb9vcTesq0M
+	 /hkvFOeTFDvDf4oNNW5YUWaMFgA0EAVpSyj48V11T9JzqvmfeuXM5ZLu7r82okkbNVo3Z
+	 M9HiApPf4g+hlzNNy2LD5h8XARXsIIWfLsAxNrew8Hsg/tOaFp/+kFN+nobXGW+kKhDzD
+	 xBGHr76rbN4nzR2LZXOd2Ig9cOFdRCMEd/hwkC8gI1SVmJgzgz5K1dIUufj/lBdUKPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=H4hTOSSZ;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E508606A69A
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 12:41:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E508606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8418606A68E;
+	Fri, 18 Dec 2026 12:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8418606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=bFhWbF0t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ga+szhVEyOypR8dFcTutKn5EzVofyJQ5zw+5e6+Bh/OxjuJXFhnsMdRRpIHsRNLjpJg9KMPYSgoAgkDpZ9cw4QDpys21o0jDKwvPZ4/hx+r/pXvT1LClDoazdC+4i6vHx+vzXfUL0pcA20L88Zx5ODKvIL3gB3lOXL8xpQpw0J+q1dsw45bv7lq+zkil1Rm2+3hYPq78Bo9gIdaHu5vXOmiwEuPFTDRjbL/n/JjOnM412ezNTdQeFyQE4W8Wg5IcdiZWq4QyfhYI6Zh6nBPOfRxIfU1FEo8QNYehvkuaY2LbcBt67quamcUK66993GzwhXu1DXxPXeCgOyFwbrusKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Bm9OXERr441yIJupS5vKlB1JTrIp2r0DORZcd1kZn8s=;
- b=mQHrNai25ic3p/piwQzgnjLBMtV0NdU1E3xB462jYUF8O8aGsJbRPmtTfjnnePC36EIAaL0Ns5HwR7xwWA9o3/ydgKAR6BJT/5IYuhFT38aJVlevKpqepBfjOGSWv/nrSBITwIwRwjde4WX9RBp5B70DRJU8jifje3kUJMHmAUxIUU9rL2hPGQGtEml7HzXg04Lok+fablDalv2PlRFftqcthbrXA8PCIAD/1DIWkKDZcKLRvieuKB5D4GzhAy97iy62vOsoMUdFjKDcdloZaa7SmPBX1ru4ipifamVdH0Ko9NIpJtVNdsTirgeldGLqN6r9wqjh/T+yma4k0hInRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Bm9OXERr441yIJupS5vKlB1JTrIp2r0DORZcd1kZn8s=;
- b=bFhWbF0tLLFXkiQJi2YpC2e9Hqfn5WOQcxeOw7qM76aDVfcNDbg34siAi/98UIC2Dzojpq7AfNsmzQ66NiNo7hZU5XoCcRvV+q1zMRWJLOu4n/iFqFFdco7ctbeq5B6L4EXUQCFjfDto50Ykmnxj3BIF872/qlhG6dYY07AxNL0UESpPtRvi9U+HNdGoQJtgZHDX1rxxCXtJlJRphdDwKb0J68R818oqjHCU7tjl8JPhdHQFzAC7ka3MHhn2kYQQXcS3u0wekb7LDLu0dHUWzk3PBpNj6MslBPGPhBY19Ojdhc5Q4kFVIqQrnFyIu/GS2Iz/T4c1jFABaF68uyYSIA==
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
- by SG2PR03MB6610.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 12:41:11 +0000
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 12:41:10 +0000
-Message-ID: <1aac87a1-3852-4f86-8a7c-73d0ce66bc84@amlogic.com>
-Date: Fri, 18 Dec 2026 20:41:05 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] drm/meson: Add RDMA channel support
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
-From: Ao Xu <ao.xu@amlogic.com>
-In-Reply-To: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0060.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:8::19) To TYZPR03MB7396.apcprd03.prod.outlook.com
- (2603:1096:400:426::11)
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=H4hTOSSZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797597913;
+	bh=RCHYEN8LcRBzeMkDMXqDAP3ZeNUeRkuWfOc2KZvtDSY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=H4hTOSSZYw1qhuATtlHBkAQe3Sr+A7SZGex/1lrH20XL7EPQVgqc3/Jr20tn4pVBE
+	 NPSlR8i1Sw9GC5HMPfDOVz/pEJs5edtYyq32xUE8i3jk+vEpDIRKuX9F8WeZOqzkUb
+	 oqo9fuI3uPp0HFSC3qFOxa61u3qEXOVJFx/3Ga+rZBTHMKOELFwQD4gttgwKWSrDRX
+	 Mz0hDwyrMKsneY/Mo1dVcN8JGCzxtMnHNDOwNiwCPWPMjtRg/cuy5pa6A2smFYkmYa
+	 PHQllV0+YCYHSubYMoN3dj+TuVm/Xvyqp05t5qtzmNevU5r0GsmF+csk48SPEW9+6B
+	 kHdQ57+1SDSTQ==
+Date: Fri, 18 Dec 2026 20:42:55 +0800
+From: Gary Yang <gary.yang@cixtech.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com,
+	liviu.dudau@arm.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com, aliceryhl@google.com,
+	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
+	karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+Message-ID: <ayUqT35vCO0mxnt2@gary-System-Product-Name>
+References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+ <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -99,111 +68,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|SG2PR03MB6610:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: e7a7eb45-77a1-49f8-b14c-5ac067d06931
-request-id: 99d40f32-5da0-4db1-8e91-08df5d0431c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|42112799006|1800799024|11063799006|56012099006|261009223027099003|6133799003|921020|22082099003|18002099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261022075727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	RE0R0gzzLFYP+YRrNE92S83VTUGJ/sxUCPffertVZLH/Hb2VQLS1574paUck5BOluXT1/oUJ6sTLyd5wyWohNxxLseqviP+scyhEh2K+2+sDzH9XiOGA5tivCeT5UQwpWm8UTy6/CPL0F5/Ap2Px7cGlW0OfntJeyXMMsN9LiVPEH5l7l+8FFEyzaYWkXP0z+oZoJugqoJ9Y7ygRJRWDiHlPcK+PWFgVtQQdXOSnxAqkeihL/KWPrEYMAU28clIdjsfflbdQn3i1ZiDkLZoLifi2j5ZwV4MvXnWCQmWbq4MQA3hH0e53Nb1WjC9JRPT742ZkSY9pbBPnxnmcIUBnyazeI4ZaDny8lJ98yKnjVHuv9zb3km+SOYrt5aIwpWp/18zcoGyOqbR6HroadebPn2ted3f/6X+5nOS0SpZ0WdxmGrszZNOp+I82KtYaqeP3Q3B8kVVTG1l5kGJUkOfO0PA+EZwahtmzqaoQCiDS/Eh/uAQJ2bxyawa4eVvi+KcFLAigGiY2yXzLYINgQowv+kCMpss9D2QYQt2B+cbXUmIlZpcA5OxxsYb1mg0MWIPj4JBOdbEX4z8J4ofqef+5foyV/R5LoieID26xa+Lulc23G5BGPjizrkQ8gHlRhvb/G6AXESeJ19Nh9y2Ru2wKY6iZuQq99pz2D+wLEPEbtboof0NCzHsPZX9G4voijEy9Ii9CTqKUuGbli8kPMhty/w==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(42112799006)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(921020)(22082099003)(18002099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Y1BxMlhiekhtaXZ2YjRoSnY4OUlNSTZrWWtuY3BBcGtXMnBMWjI3WFl4Z1R2?=
- =?utf-8?B?UGVkTndUTzAzN0NtcnUyTVM1OUR1eUxPbGh0ZzUzdVUrYmdtcEtMQThwcmFm?=
- =?utf-8?B?VERoK2F4cEswMStOZld4cFQyNGdLZ2RwU2ZMMXoyWFAvVE91VkNQcVZETStE?=
- =?utf-8?B?Z1NQZ2l4dzVISGc2dG9tZEQ1NXFaYkIzaC9IUjB4Q2NiYklNUzFrLzNyYlZF?=
- =?utf-8?B?bDBHYmhXRkRNdnVLUGwrOUZSUk9UWDlNM0NINXU1Vmd6RjIyLzVma0ZURjg1?=
- =?utf-8?B?ck05WE1VaVlNcFpIZ0Qrc1hJa0FocmJDMkZmamEwNjl5WENqeDRDb1FCTkt1?=
- =?utf-8?B?MEZQOTZ1UkpsWXhlNy80ZEZQOVdLMzVMRURyUVNnaXNnQnlBVDlQdkdTRlUr?=
- =?utf-8?B?ZWZDUnIyamxpa2lJZHVWS2JianNyMXk4M3kxcDN4b2pnNHA5Tjc2cEdCOTB2?=
- =?utf-8?B?WVJsdU9NL08vcytuaTlCYmJmUTl3cTJnS2duNFRIV0EvSGh1bVo2UGhLTHpm?=
- =?utf-8?B?MHFJTnhWK3phTHRpekEvRzdoazF5NUtPdVh6M2psUnJlMk9uK1JSM01iNW9N?=
- =?utf-8?B?ZmdLYzJVaW9XMk5rSUVSY2xMckl2ZGlRckg2a3d5OTVVMWtxaDJJNzRhbUxn?=
- =?utf-8?B?blpyc21mZWxPUGZlbWhKUFYvcy9Wd3lJTDIwSFdPWVJCRXhpMzBoNDVtUCtR?=
- =?utf-8?B?ZE1VaDhxaFpUOWh1TTJDQmh2VHcyYkY2TmJCL2xaUlNBWnErdmk2MlBYMnhk?=
- =?utf-8?B?dEtTN1dBMndqbXhBOGU5WWV5MjU1eUZSVS92VHd2bGdPYkt6Z3VzaXl3WWpR?=
- =?utf-8?B?S0VsK1FTT2lDNnRsYlJVZWZqY2g4VzJpbWc4TEltUHJCUFhSV09ycjlSQlN0?=
- =?utf-8?B?VW03VC9yVllWNkNEL21QSmVDQXpLMFhrYlNvdUlBSGJHVnhpQjJ0eFVhRHM2?=
- =?utf-8?B?aDFxNVpmd2YxSHJDY0Q0YmRqVnMzUmpwbTJRQkE1c2xabStDQU5HVVdURnhx?=
- =?utf-8?B?azhLdEg3aldYN1ZzaGJvKzUwNVpObVpTdUh2d01pWWo5ZCs3NmRjd0JYdDRw?=
- =?utf-8?B?V3FyM1Axdk9XZkQxWTc1NFJ3c3lGd0xlZnZ1dUNHdXVTTlZRVTMrYmsvQzBV?=
- =?utf-8?B?ZWFabGliaU5qMFBiekU2YWJVSTFYeWt2Wmd6TU9PNFF0MTlqWjZRNVh5Uk41?=
- =?utf-8?B?SG5yMEhZY1owOHNlZkY5cElRVGFxeTdEcHozUzVybmxSZkRmMnJRcnN6RXo5?=
- =?utf-8?B?TXh4RC9EWktnSW1sSFdhUkxqaTRpVmdmVHNqSWNKN1p0Z0pCUW40TmNZY2Ju?=
- =?utf-8?B?ZHBON2ZoakN5dXcwdHNCYm1LRzY4N2k4TVZBMVMrUmxObk9TODVmZmRzSDha?=
- =?utf-8?B?amwvWGFUZEFuV2ZPL2RnL3Q3OEFHeENkT201Yi85M3FuN0E2Rnk3SEpVUGVi?=
- =?utf-8?B?cDJQWEVHOWRlM3JLYVY3Q2F4M1VZQlRhbTN2THR0eVJvaHg5YzlMdFI3amhG?=
- =?utf-8?B?M2dCeDhFek5HLzZIL1VaK29TSTJhaUw3bVhHSDVGc1NUaDA2aDVhdlhNUWZq?=
- =?utf-8?B?K2U0UE1xSUxFTUJkVjhMZnZYVnFMR0xJNnJFT01JWHZUQ1NGVzd6OWJycmpv?=
- =?utf-8?B?dHU3VWtPUmQzcXIxTTNzS3g0ZndTVEs0c3QwOUljYURUWjN3VGgxejhwZGV1?=
- =?utf-8?B?LzVpaVZqdGdCOGRvVG9ieHJ0QzBjNUhNOWpsb2hkam9uclJCV2VCNU9ZZ1Vs?=
- =?utf-8?B?MFNBUzBQZ1dZMTRva2JFcGV6eGFiL01WR0V6aVIrRUo1a0laQ2JlcHZDZHVm?=
- =?utf-8?B?UTFTbTdLOVpLR2J3OW5oQzI0V3pmbEJ4aDV0bW1lajhrZThORWRSb2ZxMVgx?=
- =?utf-8?B?N3BlQm81N2JlbVg1cEJmMXEzWkZQUUpWYmV1RnVZTnlwbUNhS2FYUzRaOG0v?=
- =?utf-8?B?SXVCSXBtTllmZ1poOXI5RXFJRml0dmhWRmdwbHl5UER6ZC9aaXVFMmJ3dEdz?=
- =?utf-8?B?eWVJUVY2Q0ttd1dLYVhucG5QUXJmTzdrZm9NbDNZdzBNRm9hemYyUWtyOER5?=
- =?utf-8?B?UlZiN0pVWFUyQjJJdUVEYmtneXFUbU10L1JqcFhkRlBoUFNvOTJPSkVhdWVm?=
- =?utf-8?B?eVFvYmdhelhoU0ZwUVlIL1hYemh2SS84UFc4RTBISC9QeGlvdDNsYnN4akJL?=
- =?utf-8?B?TW1OeTRZY21yc1RIMk53WVM4U2laL2NkZFJLQ0tGcTNZdmowUTl0aU9sSFF6?=
- =?utf-8?B?b3JGaHFmamVtbzVjNTYzay9lUk5mNVlGbmw4V1JJWC9NZ2prcjJqMG1lcFlC?=
- =?utf-8?B?MzZJU2VROXlFWnpGZTZGblNydUNmdVNRb0xjRnhzbU12TEhQenpWUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99d40f32-5da0-4db1-8e91-08df5d0431c3
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:41:10.7609
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4Py0NyQ6Keoh4DL7pTp/+P2ri8rxsT8ZB1T4yfEPsiOlP6VlgepBb4wrN7x5PTOeqFr5y2U68GbsvxTRQ9p5KA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR03MB6610
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
 
-Sorry, please ignore this patch series. The subsequent RDMA and VPU 
-pipeline refactoring will be combined into a single patch series.
+On 2026-12-18 19:32, Cunyuan Liu wrote:
 
-在 2026/12/18 16:09, Ao Xu via B4 Relay 写道:
-> [ EXTERNAL EMAIL ]
->
-> Hi all,
->
-> This series adds RDMA (Register DMA) channel management support for the
-> Amlogic Meson VPU driver, along with the necessary device tree bindings
-> and DTS updates.
->
-> The Amlogic VPU embeds a Register DMA engine that can replay register
-> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
-> is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
-> interrupt (SPI 3). The current binding restricts the VPU node to a single
-> interrupt, and the driver has no infrastructure to manage RDMA channels.
->
-> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+> Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
+> external reset and GPU power domain.
+> 
+> Keep the node disabled in the SoC file and enable it on Orion O6.
+> 
+> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+
+Reviewed-by: Gary Yang <gary.yang@cixtech.com>
+
 > ---
-> Ao Xu (5):
->        dt-bindings: display: meson-vpu: allow RDMA interrupt
->        drm/meson: Add RDMA channel management
->        drm/meson: Add RDMA register buffer management
->        drm/meson: Add RDMA channel hardware configuration
->        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
->
->   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
->   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
->   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
->   drivers/gpu/drm/meson/meson_drv.h                  |   2 +
->   drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
->   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
->   6 files changed, 652 insertions(+), 4 deletions(-)
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-meson-rdma-f12131ce35b1
->
-> Best regards,
-> --
-> Ao Xu <ao.xu@amlogic.com>
->
->
+>  arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
+>  arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
+>  2 files changed, 20 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> index e39c87774c12..853c9c6f202c 100644
+> --- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> +++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
+> @@ -52,6 +52,10 @@ &fch_gpio3 {
+>  	status = "okay";
+>  };
+>  
+> +&gpu {
+> +	status = "okay";
+> +};
+> +
+>  &iomuxc {
+>  	pinctrl-names = "default";
+>  	pinctrl-0 = <&pinctrl_hog>;
+> diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
+> index 0a820f45feb9..d5d347964ad7 100644
+> --- a/arch/arm64/boot/dts/cix/sky1.dtsi
+> +++ b/arch/arm64/boot/dts/cix/sky1.dtsi
+> @@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
+>  			};
+>  		};
+>  
+> +		gpu: gpu@15010000 {
+> +			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
+> +			reg = <0x0 0x15010000 0x0 0x480000>;
+> +			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
+> +				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
+> +			interrupt-names = "job", "mmu", "gpu";
+> +			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
+> +				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
+> +			clock-names = "core", "stacks";
+> +			resets = <&s5_syscon SKY1_GPU_RESET_N>;
+> +			power-domains = <&smc_devpd SKY1_PD_GPU>;
+> +
+> +			status = "disabled";
+> +		};
+> +
+>  		s5_syscon: syscon@16000000 {
+>  			compatible = "cix,sky1-s5-system-control", "syscon";
+>  			reg = <0x0 0x16000000 0x0 0x1000>;
+> -- 
+> 2.53.0
+> 
