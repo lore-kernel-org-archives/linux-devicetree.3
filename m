@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621240;
-	b=LnSGi/dXCMItUKQ6D8gv8Z/279GIiepq2ayEz08ckfYjUkFTmhRlwGAjmhqCDFUNGxre
-	 cAutUmpQOupj0ZOCOr4CJ2zE0sCM4hIHfgR5JdFNP2us9+8BU21GMCDAgJYupzi7IiQ2t
-	 BK7yHWo0T5oDZqmSViyR2rkqNQfU5rO/nqwhNPLcIQ2M9MO2CEWoYfdUmr1WJ0HcgGnNl
-	 mP+qaSY9xfmgK8AQKyAiOLyhs8hmZECg/zfa2V607MvJMlsYy3YVX+Jb88q1kph2Xi9ai
-	 atPxzl7Vo1ykaOrIRHGXJDVvpJmvP6CHnrmOM4RYa2+2I+XsqpxC6ZZrMWcDoQB37KA==
+	t=1797621320;
+	b=KPIleWxFor1Wksm6tw3tATGjDfkAjiZZZG1YNI+JTcBTUyMsucphrWEl/wurCmPcSAoo
+	 HUpSQhImOeJWBWXgRwtZV/aGnpympltLgntNdKMCgRFqMelRDeYWh9GqoLBQ1dYWO+KcZ
+	 iVAib9RbEkNnO8VhGAdFn0abK/I5kU/XVT15FSIySPz3z5mlgTD+Tg4Rf6Nen6ODj9iyX
+	 p4HTOkYToHOuCS+dt++tJBcfid8nwVx2cRBOho2pXCZtLXlyX6lsGcSw/F0uwy46ddhNa
+	 l1Y62skmdsQmXEtG7PADXVkA9SyDx3NyGzC+bFY+0MnSLHcJUGxjR7XMBXvvpfvTXBA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621320;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-	b=LfQoGi6ccMnuabgTZGnHjt4uUIB/oYWQLJ700SHuR+XOudNrNtECMj1YiOdSLw7fu6CL
-	 IP4bfjQQtXG1VwhmMkKEhqn11PClH083/ocZvWKFQtUEeBueEdcPLLdSGSfqT82BXC3vi
-	 hmbtbdnaAHWrIg1ldSVb749DAiyf04egDhFon+ThZR+KgsJ4fFMXNdB04tGyiHr9JUXgb
-	 k+sTSkQwloRumgfuP2jAnP8Q1kGhe7a9eUbWMm54s7tQrOHNTCSCSH5GIWBTHY4UIz0W7
-	 IZzoZAH1eydDp4hc55QOYcM6bPmHOWsfSadiWm+mN3u7cdEwwtkYdlgdk9qCt7H23Gg==
+	bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+	b=4iBcuRXdpyOMQ7b7fWLaDdAznfbd9vGEXeamiwNlA9VqBLa54SvkGnLP2rRhI60FQWe9
+	 czn1VWl3Rdu0XMpH3o+5eqVh4DXrN79qtlIa3Li2gaKqQEYa1BEu0oOdQBgZbODVT/yvA
+	 3yx4DrIkWl8vvCBNmDMH/FGSZlfx9FmkAeZvR19Nnq3bwSEwx6IQQMNN2+wfIR7+RKygo
+	 gJnZl9mMrgX6WN1nIZrqbvFZVMZqR7sCKeQ2leyDJmybPV+rOBiDbtnUiPo4of2ftr6gr
+	 2tiVBbyILTSYWO1EdyY7qqrTkBqm8OqyOyqCDyJD8i3uID95dG29ik+DoFItNDYAoYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHEyUXan;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYOvBxIN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759C4606A331
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 19:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 759C4606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB0E606A33D
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 19:15:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB0E606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHEyUXan
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db23d8892so1988813d50.2
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:13:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621239; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYOvBxIN
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-451a49abd8aso1344921fac.3
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 11:15:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797621319; cv=none;
         d=google.com; s=arc-20260327;
-        b=gvmKowDoBa7Ook0gCojUnsPkLWXGAdaah+qJX5Cmy1a7+16MD3nlwPADgur+q5LKDQ
-         B1SLkSOwtrtpUGCC5L35oKMzIicdT2La0peduv9ufGakqRv6Gq6CycjUBe44Y40DTNT4
-         3NBgWUthRHFwzMJmNqGr/6/9EU3E2PKeESIGKRqksrbjmSWyWA4umZeFvaP9Vb+kxDw5
-         GDvT7ls35SHfaA94qG0B+jq1cZuSd7Sh7bSztnLDaV6o9ergdUTZg9VLFGLT5PMOJ9gA
-         Fce6OuKTfYzfy5fs4y7Xqdh3o3SzWdzCCjPKLcyHzFCiPApOUKKvL6Vyvwal/PzXNLGx
-         jKHQ==
+        b=KetIXMkym1JSOgi2W8v+R0HgGBZmrL6kxk2n7DSvecmWAcPHeJwhz4kovJrqVAYskc
+         yEuir0fwIOg3thcDDhEUBvpHq2IYKJ2zgsP5TJo22++0buQs7GeT0rNks76a1TLAjjhL
+         BR3qfoJzMAcNjs5TpfyBslVTKeBerQm2ic2FFzlJIfzvzm5anenHJmKJugf3VVGVeRKq
+         FsnS4gOa3S+PxXqU/CW4xXGb9hr7fJ6PHvU/aZkWLljTHddnWrhq9EKtQ0LdxNf+Mv6A
+         3c1FmeHGst0o1oBVKB/+t12hhQVhC3wW6aVtn8RE51g/myw5jZM2G1WdDS5eCcrFCHVn
+         y92Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        fh=cNi0lTnhxM40NAnPyErZsLHEyuZMF6+VTCZ6PTdebYA=;
-        b=jGM/XERvi/FEM+sfDzC5aHP3mo6MJEGuX03IRKgS8CsCPBCwa4sYBpe6l9YRmkAQ1Z
-         5xwvEw4W/ISHykphm3j0bCQeYBpWQ5vZ6JOGMyumYNZ4Wmi09lPTBxqBbN/38B65FsaJ
-         0OKoDXJCmpjvHUfVSIGtVAVEEGy/pnGcl7ag6shOYk1/5dqvfE+aIQVyjKpwZcWDZkuj
-         e5Xcb9evGJLbtZElSqB4gCRbM1XR8aNR6OTMKtZQ3ysjSTweUa4iEf5w20vobgqhwY8C
-         unS2fY7RzMSsj6fW+0nnN/zecXb+KaLgzbW0gL5tVXTQStoJV2kXXQTUJpFkUadZtWfy
-         C60Q==;
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        fh=XjTlHwWyEOikA2D7mjn0i3l1g2Sxm+BMtEMsjDN+qLU=;
+        b=otYrO+QE2l/Wr6FZvnTPxLWwrBu151EMZaLIwRB8xXdYFzQ0c0R0/ub9ZE9p+YoZr0
+         2paB6ZFMzkpDUGubxMx/Z9SDQ6qdFknkW2NbeU+JOuwGaO3M0v4Ki0+vKMSWK7D7ny0J
+         nz02UGUPXMjLUvJd2ytBCN1SJXHamvt3Ki5fq8jqop293eKmW+3hEr49y6nsx8tXECvx
+         PsNHdt/CFym1skcCygPclJqixt4YUK4tp6RXthra/5zwizbnl2ebh03/VbYwOHqrLRdA
+         xKo51gxHNbeC7JvoRvku0k4tzKAUvqeyPFjVlA+0BhjplZLSd0q9nyKmM1c0rivB9bz+
+         4RYw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797621239; x=1798226039; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797621319; x=1798226119; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        b=EHEyUXanj2OqNVIjKMeOvp3xGGqB6Iy0IAuPunpWhII8wvYR8NIQGBn9Xt3R2uAn9w
-         k21pYaVxXqh5YmkzJjZQrglKyAdmtzZ5dYVkvnSNUFbHiLgeWSaqKuGsb/IdfKk0cgJq
-         XP1baiHJeHZ6IUifckiypN5GnTL8je3kHDLnswyhC5wtZ26IsOHD4L80N1U3IWIaI1kS
-         8mqw83jhqFIqTcK9oMABOMEXnBRZhiovVEctOGyoDU6eBLjKnRYX/A1gR95I2D3Wpfzg
-         fM5TycccEMR+RsdU8ZXkHOLK0ct2cCrSCZYLpir5YLFxwa0+FaPZVcatq1Ujo7YI0VDV
-         R0cg==
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        b=LYOvBxINPiJVVx7U2vTO0roeS/qv/RqIa4wdzx9pNrnxpRTIpPwlFhAjDNn5nMQdiv
+         SX2NvWH/wUTUlbZ5EMXgW3DCGNvnuBd+vbPlP4eQa2FwCtnBXCWiGUZRhrkIRBOHUyOk
+         4lmetwNyBH5QGW577TGlue+GD2hZiVCvF5mdq3+Fye2M9JMjqG9gHACT1Y79rTbCQDB8
+         u4/PiWWw7rWxgP+XuNnxuGF3Y6g3fSQ4c2uoLBCcedRTDjvhwBVclvEr5BItupVshMnH
+         q1k3iJbkSCsXW7wnHRP1EOtrCShP2c56AZ/LINkGKdEx4xoqd1zLwU6/g43VKjPnAe0K
+         4kdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797621239; x=1798226039;
+        d=1e100.net; s=20260707; t=1797621319; x=1798226119;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        b=eaD2s1oDSGDa2HswnZBwQfpEiV1oWQig3CovdK3e3YZ3GF+Sik8ppoMZVi4lo1b/vF
-         tJwgDckCzXV70D5MyB7i2HpQXIkLH4wz3RUzaMqW/qwT20lLhsLHFsSx6MFaoAl0ghGT
-         BlwUjiSp9iXUyPHZ4G/Ck1ERZBLE06CAffs41K3IQJvLiAatgG8L1XqxnrMuxmzcuqfb
-         Ns2VY/cqL18eXdViTxddVB7hYsVUYSbC8EL9UjFo+R7lrPe5qBoxmcd7qLDJToWRueUq
-         YumCW6tuVRICAFes14zdCr9inSNAusKDwoALffg+XY6YVfyzn+TLtSWCs3yEIgzGiO12
-         sEuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGf9vijllzLfjalZalnvu2H+EkiJZ9KyPaeNsf+nl23m+DZWFLO/jsdfda/SES8eTB1fXE/0pY3sdJV@vger.kernel.org
-X-Gm-Message-State: AB4q+uGD4b5d1e09xGCDSW5iXt1KmLUO+YBlh7zrzmL7aC6VPdSpWBie
-	oqQ8FHD7n7JFR3X6MAPIx+dbsTXLjJPqjFWRyPv+aI1s6rb+k48VALGAPBxaNjqN9f+0W4IcqqX
-	zM1z3WformNfEHZLOak/g7qTvxTo5hBU=
-X-Gm-Gg: AZFdTZc0jance4CXlpuL0vNwOeNPB+U0FJNrW6FxLr8LJ1PToqinEnWcsjsNyRzxf4l
-	M4RX1Hb3YKeoxFOASlVxj8KV9gFfUIrwPtCrwW8cSh9rL3l1bkj+sx9sjaA2c/ArWHly0w45Y24
-	a9A2YX3pBB8TlZ/dwt/4MU9Tmdjnr7FL9uD+S9N2sXUHfsDqMSBX6eIrhnKuBoidcZz5+uSpfcV
-	+Vbs3hKd9atozIA5FP7zazU/t9bNbJ6sZfpCGaNPSdpa8mJhJ13Iamm0kkGG3Yw7XJAjG6/JsGr
-	4CArsmiR2/40tZiNMuGPX0wkBhQki93qPs60ciWjlphFsRtxt3fjnFR9UCeqIeapRmapB7YXjns
-	k2hoLEiE4Cx35h/SbmJx+TSVpPbwFSUw/N949wVFF2mAu6+PPz32EueA6L5LmQRt0aTcAXzcZ8P
-	TTtunbYkA254QQeA==
-X-Received: by 2002:a05:690e:150b:b0:67d:c309:5416 with SMTP id
- 956f58d0204a3-680cfa9e8b0mr1400966d50.105.1797621239142; Fri, 18 Dec 2026
- 11:13:59 -0800 (PST)
+        bh=cllTYZrW/r1n4T/VrUiPdCXJdKQaJLfipHhT+3Kh2DM=;
+        b=pVEBXRv2h3TpQCAldJdsawMzkBIILhqrUpRfjo8gZx01JtAu5cYoGRTq0CVpudhCNk
+         BvmNlrxnuDj9chA5mjn10ObaZla526NLkdBH7XhUhnNkSw8zGVJve18t3uAQNp3egsrM
+         aDGO7qKZnUeUndppx4pcndxFQRlP04kw4HZvBhc4wlVWc5cHX7+uXuFOoEcbE4LUVIo0
+         9QguPpXF7ktxTErHYvjhw97mRo3xiqeZh0aBh7y5gq1VaT804E5Q8mbk1L4zoVdin4fv
+         f8GRhNWIsgVuzzVhmhiZf5UjD4BsoGoAqlEe2zs2dmJbzJmJen91OAp7XjGqbUdyvSGE
+         Myfw==
+X-Forwarded-Encrypted: i=1; AL+hErFNYl3+K+sIU/h+uvJa34vhFZYaVBkp0zkdvCI2HYsjGM2I/rzId7EpBQsJkbU4QxoH28TRl5RAUm9d@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKIQqvHGMJ40e8ETS1LZTA/pcvEGYmmspsxzNuQg6RpCoxG0s/
+	kfQ896+vf16KT9eqzWXTfzv/kZuvg3lRSKSBQWikMwk81n1Uv59e/1eg+1oQi7DjH4dX44W7eWz
+	FTNO5AyX1bTD0YoZGLCX57xECSMjEBJsuI86S
+X-Gm-Gg: AZFdTZdDW2xhMw5WFxRUgDcrI+aezYEfCag7mSbJYjqAJHiXC1W+tbS19MdZHvICXFA
+	I6wFq2KmDZ+JTJOHzRyosHdk4C6JcyYd44DbxUPaPTfm+fNNRl6TreU6CSN4UBSU24PfobF3Ska
+	SRrAJGnwPfnZHgF7UDCy5mL7COgjyCTmidk9dYK+MssLbmpDj/+QBAPXFhTXcx0qQzec0p1zHwQ
+	lrMT2BQfitdOMGQ6mXbkUkSooFu0U+DFUd1M6PsHoy/NYKmuIK4k98eKy/J1FAcyeBB9v+PR+k4
+	Aw3ncqSQxQ7kaSsa7LFnr982Y9r0jhSS0C0LKsw5zTFI3nPWS5Qgn5ufbNafEIOSswArHVYYqMm
+	4LS72i/7+5i0XNjorZqF5aAWHnIF+aanz5SZvkrVYyPYdbmyiwn688ndd6IqdzJ04oYps2MQqu+
+	cjdGW+f/E+25PYRPb7yGY2QkkxGeXnSsIhNyEGuPP9z4NFAuA=
+X-Received: by 2002:a05:6808:f13:b0:572:e0b1:18dc with SMTP id
+ 5614622812f47-58272c9df03mr4662199b6e.22.1797621318962; Fri, 18 Dec 2026
+ 11:15:18 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -105,34 +105,134 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
- <20261218-max17135-v3-2-812e15abee9d@gmail.com> <ayVpQGGG2SibpSlD@monoceros>
-In-Reply-To: <ayVpQGGG2SibpSlD@monoceros>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Fri, 18 Dec 2026 20:13:48 +0100
-X-Gm-Features: Aa3M54qAyqu_KmxFY_yw1tlrqlOar8RCOwFBj51V-f_RHr5UNmAxcQpyOe1su3w
-Message-ID: <CALcvxfGvYd6_zUNL71LNDF0EeVo+WJO0S=b=8K0bavN3Bfw7xg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+In-Reply-To: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+From: David Yang <mmyangfl@gmail.com>
+Date: Sat, 19 Dec 2026 03:14:42 +0800
+X-Gm-Features: Aa3M54qo6IiiQzeVUUmPXNIaFhWKFblE5c_bRNDiY--vYWSrIkDuAj9Fx_Ggm90
+Message-ID: <CAAXyoMMfKRzMz51xUNWRCPBmhGKzsPm+Vk36mue6sJJYA8Zbeg@mail.gmail.com>
+Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
+ Motorcomm YT922x
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
+	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
+	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 6:18=E2=80=AFPM Uwe Kleine-K=C3=B6nig
-<u.kleine-koenig@baylibre.com> wrote:
-> Please don't include <linux/mod_devicetable.h>. You only need
-> of_device_id in your driver and <linux/i2c.h> already gives you that.
-> So there is no need for a replacement.
+On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
+.com> wrote:
+> +static bool yt921x_needs_extmode_check(u32 major)
+> +{
+> +       return (major =3D=3D YT9224_MAJOR) ? false : true;
+> +}
+> +
 
-Sorry about that, I will drop it in v4. v3 no longer parses the
-devicetree itself, so <linux/of.h> went, and I added this one for
-of_device_id.
+[...]
 
-Regards,
-Michiel
+>  static int yt921x_chip_detect(struct yt921x_priv *priv)
+>  {
+>         struct device *dev =3D yt921x_priv_to_device(priv);
+> @@ -2279,6 +2290,14 @@ static int yt921x_chip_detect(struct yt921x_priv *=
+priv)
+>                 return -ENODEV;
+>         }
+>
+> +       if (!yt921x_needs_extmode_check(major)) {
+> +               dev_info(dev,
+> +                        "Motorcomm %s ethernet switch, chipid: 0x%x\n",
+> +                        info->name, chipid);
+> +               priv->info =3D info;
+> +               return 0;
+> +       }
+> +
+
+Is this helper useful in other places? Better to inline it if not.
+
+> +       /*
+> +        * The final frame_size only supports multiples of 1024,
+> +        * and larger than 2048.
+> +        */
+> +       if ((frame_size % 1024) !=3D 0 || frame_size < 2048)
+> +               return -EINVAL;
+
+[...]
+
+> +
+> +       mutex_lock(&priv->reg_lock);
+> +       res =3D yt921x_reg_update_bits(priv,
+> +                                    YT922X_JUMBO_CTRL_REG,
+> +                                    YT922X_JUMBO_SIZE_M,
+> +                                    YT922X_JUMBO_SIZE(frame_size));
+> +       if (res)
+> +               goto out;
+> +
+> +       if (port =3D=3D YT922X_SDS0 || port =3D=3D YT922X_SDS1) {
+> +               if (port =3D=3D YT922X_SDS1)
+> +                       index =3D 1;
+> +
+> +               /* bit4: means the configuration has taken effect */
+> +               data =3D ((frame_size / 1024) - 2) | (1 << 4);
+> +               res =3D yt921x_reg_update_bits(priv,
+> +                                            YT922X_XGMAC_WATCHDOG_REG(in=
+dex),
+> +                                            YT922X_XGMAC_WDOG_M,
+> +                                            YT922X_XGMAC_WDOG(data));
+> +       } else {
+> +               res =3D yt921x_reg_update_bits(priv,
+> +                                            YT922X_GAC_GLOBAL_REG,
+> +                                            YT922X_GMAC_GLOBAL_M,
+> +                                            YT922X_GMAC_GLOBAL(frame_siz=
+e));
+> +       }
+> +
+
+Could this check be left for non-SDS ports?
+
+> +/* yt922x register lists */
+> +#define YT92XX_PAGE_SELECT     0x1e
+> +#define YT92XX_PAGE            0x1f
+> +/* CTRL: force op to make soft configuration effective */
+> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
+> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
+> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
+> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
+> +#define  YT922X_PORT_FC_AN                     BIT(11)
+> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto ne=
+gotiation */
+> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link sta=
+tus */
+> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-d=
+uplex back pressure mode */
+> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
+> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
+> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
+> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
+> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
+> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
+> +#define YT922X_PORT_SDSn               0x400
+
+Where's the offset parameter for the `n` wildcard?
+
+> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
+> +#define   YT922X_SERDES_MODE(x)                                FIELD_PRE=
+P(YT922X_SERDES_MODE_M, (x))
+> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
+> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
+> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
+> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
+> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
+> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
+> +#define YT922X_PORT_NUM                        9
+> +#define YT922X_PCS_LINK_CTRL           0x11
+> +#define YT922X_PCS_LINK_STATUS         BIT(10)
+> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
+> +#define YT922X_PCS_WRITE_PROTECT    0x4be
+> +
+> +#define YT922X_LAG_NUM                 4
+
+Still mixing EXT registers and constants within the SMI register list.
