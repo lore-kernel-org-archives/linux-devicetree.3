@@ -1,126 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589389;
-	b=ZVhrMoDTKP8OXLb/a/az+37lSkj7BNjitXj/yPM6parzrFS0Lm8FqIVdAesJFLgTJpxy
-	 zI7sXPgGHHwZOQ/hlNuy3L7JStuxRTwo0DesuwaRbciDEoqU4YuRAzwm2xD0OH72vwtHi
-	 MHSA3IIC7YYc2TMQz9FY2EjhbHNzoqmB8OdUVto0709o6yBE/UB01vUM4FLDiEd6acQr4
-	 ae6RJC8cMD7vojZqIcqAieTshM1R/S7wqq1LH5nabxRJgJkTK7q07h0hwPK3D9Ol/eRgk
-	 YTcAhEyuWR+Y9zvlti4wXrunTemnBAiInrHsCXGdFJ4jVI4DjoURI+akdCVTIPGlEBw==
+	t=1797589411;
+	b=Ci5rb6V78+SM6F1iyLA/lzHQ03X9/q6uceYz2VEAhT8K7/RDLEWjJat4XgUBeMBZX1ld
+	 t1f5Z3pzhhrYLEn91D4KPVc/v3C8ns7IWUV8wtzcv2jG4nxq1ql02GyCmbVPQazgsM6Bl
+	 rE6zDrJe1EE/o8X2BX6HUm7HNiZ1OakNFQ5A7leQDAZJE/QLQtxCMiHRSv/rr0IJ83oq0
+	 HAzOH5ZoLl1/d+9L0OSiNP5kHNWHzWrCAxZwifsy9cJ6lIKcQBGGM5OliQmLsJBWNxsug
+	 rccFL7szOAf9bQMyG0ztupRzLrrRuxE89RtTxjHQwmFjigrzWLlXJR+XvWw2p589sgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589389;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=e5d3UYAYQRmFEZlywJ1VswrCt9Cy4Ru/VwvO7NTcpFg=;
-	b=PUkpK96Kg059+8/I5GoQbvnQPSHVhstS+nqtZJ7GYKgPvqk1Jz3CVn8Ul5RL+mQRBe/s
-	 EDCMOZ4uWAPKIty6m3Idl546hKV0DbxOZBJ+3+KAgYDi8Ji4OeCeQPNA8/mh4LlqAdIf1
-	 zLPrTHBePOPX8SqeZtsxZ+w4zcxcAjeno4E5m8XGv8YMClvHzkqyny3vM8jrFwXdwK+ht
-	 V0na2uSDj8YGUyEa7NZCRcJrC3a8o2SHtMmeS57qiP8rOv6JhUsBVmcOosbxODONxWfmz
-	 O/kXDVeRaNCi8qQptmT8lePv24dE5Q1oG/e4LJruHu49RDWvIeY7PlK9FrjoDBUBH8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589411;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OY05fj22sGYQiFejcSuEWTan4stGXvHAMlwD3NhzfP8=;
+	b=R5TlNLGWGJKMTE41NEQ4p7oFBcMYrHp+qdy+01DWrjagpH4/8d8h1/XaecuaEGM64Uu7
+	 dKERu/dL0EaGGlzEQhzACpP2AbSKcMo9ByV3SJlJ+J2hi9nTzeq1psI/Dflhlz+iYjDqf
+	 55ttP+73EN7cSwOJfxw7CWhIobhSqEN9Wy10Hg0AlNQIPX0FKmBRdatH/8Axr52FIdIf4
+	 kB3l0JerMvPVcx4zm+y8ngjGb30jacyypGjb5ZEK0f3wapH6mQ8v4yhPZRCCfE1yS/5vf
+	 Ktvns/socjDKfFtvRX6w79AfYHiHnuODoWu6p/zviRXRECcLR5pAf06ixVTEy+irefw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ys4Ip79a;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YNKe8ERE;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+p9ao28;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD7C606A33E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD7C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5109606A692;
+	Fri, 18 Dec 2026 10:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ys4Ip79a;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YNKe8ERE
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QeGq3767984
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:23:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=e5d3UYAYQRmFEZlywJ1VswrC
-	t9Cy4Ru/VwvO7NTcpFg=; b=Ys4Ip79a3RY1uIhHlni9X7cbkXFQMfOK98AD5Cdu
-	hvTFwIRKCg+15G7/eHdAiGEIwffpSPWgYdOKzZU1YEulDUgoyR/9hl5bPni0Grnj
-	kveyAE6XVJHYaIUS+nYU+PvcnYTZRD6x1GHrlakdJtnmWyv0WtKuQ84dlK2xrQmY
-	N5JUUPZJpcL/reuFKNaTrwKTCaqlWLfq/Yn3JXPvtiX4w7CLD8f46gCCnLAvDpB0
-	p4kC2IPjWaU7X1/w/ixbu0ax3/zgaT6sOHOyuI8nfh12y3RgBOwDigzyDpbEP/5S
-	HTHJuOyAypBU4o4eASWA9bppa4L/ScfvndX0LKh9fhaGKg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmj90v8vm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 10:23:08 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-946038e22f5so431948985a.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 02:23:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797589387; x=1798194187; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e5d3UYAYQRmFEZlywJ1VswrCt9Cy4Ru/VwvO7NTcpFg=;
-        b=YNKe8EREq6xPXOhBA6MgPux8ZmSPgh6+1xAF62CwK4Su7kSjBradXWulO7fOnmgj6S
-         QJdBoKEXwQQy+Kk2Uwhe1TxUYtZlQ/Ju4h+d6UsYtpDp41iqNbByrBs0SZebiiIOkRR2
-         HWtMp0aYXJ+J+ECAcx7xKzMTMoZrUJqII0eyoJ4SDYQmCUmDj4np/ZcUeZVNZTp/UyZO
-         OgC2WH69vhgf+bAoxJWswXzBJmXu8EfL5u9TK4cbv+N62YuBTjw6WvkNH9JF6mZGKhWE
-         z7ylvnEcAVLcWrZhUsBrQT5y+WOjrgjEsHyqMD42gREfZOczGTIVL5MKP7akKKAGEhKZ
-         +Trw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797589387; x=1798194187;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e5d3UYAYQRmFEZlywJ1VswrCt9Cy4Ru/VwvO7NTcpFg=;
-        b=BfO1eknDdlB5ZMKmHbMUOPt82w8Y5FOK7fweGzwFm6CvEWBT5S26FalNloJHQwSVT7
-         5Vs+fK2GGgfJbgi5P86L6qxcUurqSbZUofAJC1sqC/TsRWq+AzaGIJj1riELCKAurH3K
-         rhQdSa7K2kc2ITTVORnL4QmsQxueXvuvKv2W/Aa8XHKW7QqAkD4ZcddbMhhiURC9RdKo
-         Z8bc9Oq0So/or1DWA2qyJgKqxMDxgXdTfvoR05LIjSI6bKe6aPLax7w9tX7DHbJgz2a7
-         CHP5w0H28v1QNrXnD6HsN0IthMFa1Hl7DarSFohC8zMes0fjlDQHL7gYTXDf6WuHnagj
-         33+w==
-X-Forwarded-Encrypted: i=1; AL+hErHaN57uA6cilpBuAU2f6NPJx+jyIAQecEmzZ+Z7fQ6WYd3PPioby+B6qWu2dViR/sI8eocb1QrzrOn7@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2cxemZRDOzHW+84xsw2J3sIqc8l7k5XMlTqJRWYNkoUerFNwc
-	Qryup7zTbcr/OBO+iNsjSMZLY+EMfstmNFtTkYt2CNShlEduMt4JbFi4qfIY+2+19FSf/SjFsRB
-	73pXxrxEKPSB0K01V1it+rJL5/aN6dADeFQvNKZf55UCCUelLJMtqdjrQNfEU6I/1
-X-Gm-Gg: AZFdTZepNn6mIGC+X2fTlzXQ7LFO0aWEWV4xiwVB+tDONukVXkKssobe075WAB8l59w
-	xNQ5GpqTgnxbZPPlubb82w8ZeGF7gso2o4Bu2biJ9+CBANCRpeENmwoPf3PdlRHQ7KG5WQfchDv
-	H8dR0es804nvUsHGjBbEQna5hRJjCSuy3tn2xKd5D0C+kMsCGaddORGM9LJZf7v1Mk86KRcci9d
-	Rimt8vbaLtiwFXzN9MXOlIZHnx8yx3N1lWPHs/f8tSflYd93lu5tDXprAYpdG7X1+6/gMFTOyQ+
-	zBqEKdtgW5XbhT2YvqRJk9u9o9x5Z8fRfFvW6hCDieyUsARpybOn3aOpmKqGNzl36C/PqGtFtO4
-	SjTkSo/eMKyNUkPYnXrjEfRZOL5GVgP+6HoCrgCPIjpB+2BdopJNNHQ829UaC2L+uR3jfAeLI6Z
-	yyD8DlaEWLLf5f4+CIqzmshb2zgOUxEF+baJAOtDWoalc3zr9p7oC/Qpho7FbYkvoktBQSw8Y5
-X-Received: by 2002:a05:620a:4447:b0:949:569a:a3fa with SMTP id af79cd13be357-94f11b00712mr880057185a.25.1797589387055;
-        Fri, 18 Dec 2026 02:23:07 -0800 (PST)
-X-Received: by 2002:a05:620a:4447:b0:949:569a:a3fa with SMTP id af79cd13be357-94f11b00712mr880053185a.25.1797589386618;
-        Fri, 18 Dec 2026 02:23:06 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54027240dsm2378034e87.9.2026.12.18.02.23.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:23:05 -0800 (PST)
-Date: Fri, 18 Dec 2026 12:23:03 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        devicetree@vger.kernel.org, rajeevny@qti.qualcomm.com
-Subject: Re: [PATCH v2 2/2] drm/panel: ili7807s: Add WLED supply
-Message-ID: <sugcn6bus5zy2jpmxzq6ozdj2fjkorwqnwbhcutrdrg6d3orwl@guzdrnbi7s54>
-References: <20261207-wled-supply-series-v2-0-8bec8c11c578@oss.qualcomm.com>
- <20261207-wled-supply-series-v2-2-8bec8c11c578@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+p9ao28
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250901F000D9;
+	Fri, 18 Dec 2026 10:23:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589411;
+	bh=OY05fj22sGYQiFejcSuEWTan4stGXvHAMlwD3NhzfP8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D+p9ao28NyYNPshVpqUzUh/B6qZyRIt6iJr0uxsF0ptiTRWVspyeZUjDLtAtNwS0F
+	 jQcTcxhxbZQRGs5R+VE3ipYnbiqNFQ1EVPdZFNxUccTpkENCaDXwb2mNpHDNL9hkzy
+	 Q9yBHOlOLjuWesTv4+YlKgftwtS3ycxx+ODIhFoT4CHkxDXNftY1UmHo1ccjMtpeXW
+	 yJRpzGv0HK49PIjPu7GaFMI/FvxktMAiMsH+I17ApuyFIxUZDxEn04A7CKqfVs2kIz
+	 qp5f+uCqxxY0eNFLkGuZ3FfmBd9Ny2gIfTQSWSY8B/pLSaCdG1Dt/L3LIFGsE2og+1
+	 kE60A439iNXvA==
+Message-ID: <sashiko-outbox-277299@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 2/2] clk: qcom: add SM8650 LPASS core & audio clock
+ controllers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Neil Armstrong" <neil.armstrong@linaro.org>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261218-topic-sm8650-el2-clks-v7-2-c1dd880dabb6@linaro.org>
+References: <20261218-topic-sm8650-el2-clks-v7-0-c1dd880dabb6@linaro.org>
+ <20261218-topic-sm8650-el2-clks-v7-2-c1dd880dabb6@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -130,72 +61,180 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207-wled-supply-series-v2-2-8bec8c11c578@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: yDxPqolSBEqyJMU1rItPMHSzkqs8zuAq
-X-Proofpoint-GUID: yDxPqolSBEqyJMU1rItPMHSzkqs8zuAq
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfXxH35E4PqYOPN
- UvVZYag+jo4mdHp7upt3lMk6CHUQUBHxD8o3MrfIhBDF/FDfLpwnJ+DASlvlUw6/zoRKW02wVnV
- EUTKtezVl03g9FArANGzEhN1ouPLu2AxoK30Whw5Fyzxh6j6J0uKvLxrBbNwQWW4QBY+h4O7xGv
- IP7Oe4taGLwHgQ2eLeJcyqEKm6HDoxMCWZVzDwNJQNQY6XBhW4G3XEKl8pLBMES09c5Q7B+8fi3
- ALjaAlkNfKGjFk6vMn6CGagQ+NQJZsLyCgZsx299hk09nTv4BuLFEn58AIwO9o0yUMshzvuP3LI
- KcU8rNqvNJmwXF+K3wsURkPeKa3MeOjfFePB1Q7lHh3H6vShUjFE6lOR5CZhyi5hvLZAGEwOxJU
- DtDUfVUKsl9AgfzYjPteT/oh0r+Oo8Rw4w3iTMhnpSagvCEEFKzSZ/XWaNpiOsy4qX7I9EwfMHQ
- tG0cVDm/U7gVR5/Jd4g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MSBTYWx0ZWRfX+EntaAhonBhc
- VrKWZY1a04HN12yGMhxdKVkSPHqL+flo1nUxCFnrLw9j3Rnoh3cGU1RHWDKsNkE9jZLC+YhDpDI
- o4xk0Lv4DcT8oggdi6a3TV3fWCsmy6Q=
-X-Authority-Analysis: v=2.4 cv=HpzjiETS c=1 sm=1 tr=0 ts=6b25098c cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=1UDKoyG02TZBCFM8hMMA:9 a=CjuIK1q_8ugA:10 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 malwarescore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180041
+Date: Fri, 18 Dec 2026 10:23:30 +0000
 
-On Mon, Dec 07, 2026 at 12:59:30PM +0530, Arpit Saini wrote:
-> On some boards the panel's backlight LEDs are driven by a separate
-> WLED driver IC whose enable input has to be asserted before the
-> backlight turns on.
-> 
-> Add the WLED supply to the panel's bulk regulator list so it is
-> enabled and disabled along with the other panel supplies. Brightness
-> stays under MIPI DCS control.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] clk: qcom: AB-BA deadlock between prepare_lock and pm_clk in
+  lpassaudiocc
+- [Medium] clk: qcom: divide by zero from sentinel in
+  lpass_core_cc_dig_pll_out_odd
+- [Low] clk: qcom: lockdep recursive clock_mutex in nested lpassaudiocc
+  pm_clk
+--
 
-As Sashiko commented, should WLED be on all the time or should it be on
-only when the backlight is on?
+commit 81d7e32f748e50153051b76e088c341ccdec4b2e
+Author: Neil Armstrong <neil.armstrong@linaro.org>
 
-> 
-> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
-> ---
->  drivers/gpu/drm/panel/panel-ilitek-ili7807s.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-> index 12b491b0bca4..eba74f2677ed 100644
-> --- a/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili7807s.c
-> @@ -38,6 +38,7 @@ static const struct regulator_bulk_data ili7807s_supplies[] = {
->  	{ .supply = "vddi" },
->  	{ .supply = "avdd" },
->  	{ .supply = "avee" },
-> +	{ .supply = "wled" },
->  };
->  
->  static inline struct ili7807s *to_ili7807s(struct drm_panel *panel)
-> 
-> -- 
-> 2.34.1
-> 
+clk: qcom: add SM8650 LPASS core & audio clock controllers
 
--- 
-With best wishes
-Dmitry
+This commit adds the SM8650 LPASS HM, core, audio, and AON clock controller
+drivers, using runtime PM with pm_clk on the audio and AON controllers to
+keep their iface clocks enabled while in use.
+
+> diff --git a/drivers/clk/qcom/lpassaudiocc-sm8650.c b/drivers/clk/qcom/lp=
+assaudiocc-sm8650.c
+> new file mode 100644
+> index 0000000000000..194ca16350ae4
+> --- /dev/null
+> +++ b/drivers/clk/qcom/lpassaudiocc-sm8650.c
+
+[ ... ]
+
+> +	ret =3D pm_clk_add_clk(&pdev->dev, iface);
+> +	if (ret) {
+> +		clk_put(iface);
+> +		return ret;
+> +	}
+> +
+> +	/*
+> +	 * TOFIX: the clk core calls clk_pm_runtime_get() with prepare_lock
+> +	 * held, while pm_clk_suspend() takes prepare_lock to unprepare the
+> +	 * iface clock, which can deadlock against a concurrent runtime
+> +	 * suspend. Same issue as the other pm_clk based clock controllers.
+> +	 */
+> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D pm_runtime_resume_and_get(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D qcom_cc_probe(pdev, desc);
+> +
+> +	pm_runtime_put_sync(&pdev->dev);
+> +
+> +	return ret;
+> +}
+
+[Severity: High]
+As reported by Abel Vesa on v5 [1], can using pm_clk with runtime PM here
+still trigger an ABBA deadlock with the CCF prepare_lock on both runtime
+suspend and resume?
+
+Both iface clocks (lpass_core_cc_core_clk using clk_branch2_aon_ops and
+lpass_aon_cc_main_rcg_clk_src using clk_rcg2_ops) lack paired .enable and
+.disable callbacks, so clk_is_enabled_when_prepared() returns true.  As a
+result, pm_clk_suspend() and pm_clk_resume() call clk_disable_unprepare()
+and clk_prepare_enable(), which acquire prepare_lock while the device is in
+RPM_SUSPENDING or RPM_RESUMING.
+
+Because devm_pm_runtime_enable() runs before qcom_cc_probe(), every clock
+registered by these controllers gets core->rpm_enabled =3D true.  Any CCF
+operation holding prepare_lock calls clk_pm_runtime_get() -> rpm_resume()
+and sleeps uninterruptibly on dev->power.wait_queue while the concurrent
+transition waits on prepare_lock, for example right after probe exposes the
+clocks:
+
+CPU0                              CPU1
+----                              ----
+pm_runtime_put_sync()
+  status =3D RPM_SUSPENDING
+  pm_clk_suspend()
+    clk_disable_unprepare(iface)
+                                  clk_core_prepare()
+                                    lock(&prepare_lock)
+                                    clk_pm_runtime_get()
+                                      rpm_resume()
+                                        wait(wait_queue)
+      lock(&prepare_lock)
+
+ *** DEADLOCK ***
+
+Both threads wedge permanently in TASK_UNINTERRUPTIBLE, stalling all
+subsequent clock prepare, unprepare, rate change, and reparent operations
+system-wide.
+
+[ ... ]
+
+> +static const struct dev_pm_ops lpass_cc_sm8650_pm_ops =3D {
+> +	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+> +};
+
+[Severity: Low]
+Can nesting pm_clk_resume() and pm_clk_suspend() between lpass_audio_cc and
+lpass_aon_cc trigger a lockdep recursive-locking warning on
+psd->clock_mutex?
+
+Because both controllers attach enabled-when-prepared iface clocks,
+pm_clk_op_lock() acquires psd->clock_mutex with plain mutex_lock() on both
+devices, and pm_clk_init() gives every device's clock_mutex the same
+lockdep class.  When booted without DL_FLAG_PM_RUNTIME device links (such
+as with fw_devlink=3Don or fw_devlink=3Doff), resuming lpass_audio_cc holds=
+ its
+psd->clock_mutex while preparing lpass_aon_cc_main_rcg_clk_src, which calls
+clk_pm_runtime_get() -> pm_clk_resume(lpass_aon_cc) and nests a second
+mutex_lock(&psd->clock_mutex).
+
+Under CONFIG_LOCKDEP, this triggers a possible-recursive-locking splat
+during lpass_audio_cc_sm8650_probe() and disables lockdep for the rest of
+the boot.
+
+> diff --git a/drivers/clk/qcom/lpasscorecc-sm8650.c b/drivers/clk/qcom/lpa=
+sscorecc-sm8650.c
+> new file mode 100644
+> index 0000000000000..20258d05f1fb5
+> --- /dev/null
+> +++ b/drivers/clk/qcom/lpasscorecc-sm8650.c
+
+[ ... ]
+
+> +static const struct clk_div_table post_div_table_lpass_core_cc_dig_pll_o=
+ut_odd[] =3D {
+> +	{ 0x4, 5 },
+> +	{ }
+> +};
+> +
+> +static struct clk_alpha_pll_postdiv lpass_core_cc_dig_pll_out_odd =3D {
+> +	.offset =3D 0x0,
+> +	.post_div_shift =3D 14,
+> +	.post_div_table =3D post_div_table_lpass_core_cc_dig_pll_out_odd,
+> +	.num_post_div =3D ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_o=
+dd),
+
+[Severity: Medium]
+Can counting the trailing { } sentinel in num_post_div cause a division by
+zero in clk_alpha_pll_postdiv_fabia_recalc_rate()?
+
+drivers/clk/qcom/clk-alpha-pll.c:clk_alpha_pll_postdiv_fabia_recalc_rate() {
+    ...
+	for (i =3D 0; i < pll->num_post_div; i++) {
+		if (pll->post_div_table[i].val =3D=3D val) {
+			div =3D pll->post_div_table[i].div;
+			break;
+		}
+	}
+
+	return (parent_rate / div);
+}
+
+post_div_table_lpass_core_cc_dig_pll_out_odd has no val =3D=3D 0 entry befo=
+re
+the { 0, 0 } sentinel.  If firmware leaves lpass_core_cc_dig_pll enabled
+(so clk_lucid_ole_pll_configure() skips writing user_ctl_val) with
+PLL_USER_CTL[17:14] reading 0, the loop matches the sentinel, sets div =3D =
+0,
+and executes parent_rate / 0.
+
+This triggers UBSAN divide-by-zero splats and returns a corrupted 0 Hz rate
+on arm64.  Setting num_post_div to
+ARRAY_SIZE(post_div_table_lpass_core_cc_dig_pll_out_odd) - 1 avoids
+matching the sentinel.
+
+[1] https://lore.kernel.org/r/p7uly5cyijuc4qv7hebai2mfkntjzxfpaaexwuf73nv7s=
+afpwf@o5d2zuelxetu
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-topic-sm86=
+50-el2-clks-v7-0-c1dd880dabb6@linaro.org?part=3D2
