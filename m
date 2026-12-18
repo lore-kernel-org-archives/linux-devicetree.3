@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.234
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584602;
-	b=QHunD8CGM1Z7xwykq9ATM/RDloySR7VGz8A841Kh4eluLYLyGRtMK+ZsX/dXwCLoEq+g
-	 0iqF+BPlDz5a9zXLITR8TIS7Btmj9UE3IZG7OT/4BzOJzo6Q/ijuYSWHj2GF2MifjOB0d
-	 x8sdYom0AF1kti+Oz8oq5TH2B0OHsiYGnvXdqWB7uclUHu8sCo35Syk/M79gMQgIdpC+d
-	 eJkPzr9E+nOFHTC+rZLi+Aa2RtSxmQ6y7FhfZuCW+Z3di2jQXCBCbPonQ6Dchre4PN+Wb
-	 SdctcRzLlLrkq7fmQ6wZhuCXY1+h3Fgvmx71kFzh+r7jU0xiOXie9pW7GZH/6Zk943w==
+	t=1797584603;
+	b=OEuOOZGXCfXdjNgBqtQIJAR1ZF57avPI1DvyFexPmAlPJApV9lJ+o3fSaaakOArOoFxu
+	 R/kkDgqK0/8SN4kQ+ZaTKkt90FSyINXVdl6hpBRmGErKB6AoThO5pnn7jiMZkx5NBRxdh
+	 e7lPRGtLM3oupoGhtMZx8n5F14i2sVgv2jKYvZsjmygbUN5IfhytLppRD/r12R0TKlFOe
+	 G/i75lyTk/zyYEmDjQ5X38N0NAhdpmUJob5Nm3d6+TwjpS9KqzlgW1VNHlG7ydHW04BQ3
+	 4WINKs8oFpJYdD/BIFMvZTXBJJpdu6UepQo+tWog4HxHTIFDuV5AgphTJ3MxM7ObuFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584603;
 	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
 	 X-CMAE-Analysis:Received:Received-SPF:Received:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-CMAE-Envelope;
-	bh=+F9lxoLgJ0silCHyUpzlPmgK0UMAgh08CrrIcUAOhjs=;
-	b=M3segLGkIh8StyhqM6Re8jDhMF8W8lAlm3sEP0n4kxGF/L+s1CyBFoY/mlmF/JvhyfBd
-	 SZZYK/QHMm4Gq4hL069+oWCE3G4nTvvlcjPjYlW2zjER+jakIRIHOh7KJ5x0nwYd287xC
-	 ETXBzhh4WJzu/E2SuNWO+UfpB1+J/cfgCuvEUqC13n3AsQ4KXV/Ub5Bk6lGXCoSkgSCnE
-	 VSa23AahXmip/M0u/pFz9R5scIczKMaSB/hx39OgWWKdkZ8oy/zoFFPWSE8FUz1t44i0A
-	 bz5OU55lHoeazRiETYkJ8sXy/Raw2+cx9/S3alJyySbKX3l+idKqy16p7O1/rmiKvpQ==
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
+	 X-CMAE-Envelope;
+	bh=/QZCRezmTKBCPgRzGTYVvC5uMx8E4QpLTlgkblShFI0=;
+	b=n7PEyTI0oGeMY+M/nChxW+F2s5pdi4C/q7yTyhrr0aa9WpsPWP9k8NPiBC6zFGwF2UqL
+	 dy1FF4bNoLrP1+3qHLrNw5BgQ75VfpnkrWUZcGW+feGqGFZwK8PWnn9AQZKzw62y9z07a
+	 De9bPJUhRChSG+GzV81KHFev4uOcOoRp08Gl6Gptu3/9tdY2QLAFaTC4oyHU7TKrtGPM4
+	 oJmS1U/iyvdyJOylptpInLIrSV3kGt2weVLHZhLXWTqIhDqLNJKRL96QKfgO6K3acIBLT
+	 Ob9SYC0FsEXIpCywn4u5oe2pdjNvwVGaUiyg7oW7clXatB3viilLnHpyZaYin96JY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ronetix.at;
 	spf=pass smtp.mailfrom=ronetix.at;
-	arc=none smtp.remote-ip=92.204.71.155
-Received: from sxb1nlsmtp02-01.prod.sxb1.secureserver.net (sxb1nlsmtp02-01.prod.sxb1.secureserver.net [92.204.71.155])
+	arc=none smtp.remote-ip=92.204.71.234
+Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.234])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5C9606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:03:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5C9606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8259606A682
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 09:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8259606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ronetix.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ronetix.at
 Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
 	by : HOSTING RELAY : with ESMTPS
-	id eTqvxzov4whKoeTqvxmyZv; Fri, 18 Dec 2026 09:02:13 +0000
+	id eTqvxbeGHVYepeTqvxdvzO; Fri, 18 Dec 2026 09:02:14 +0000
 X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=GvjXaU1C c=1 sm=1 tr=0 ts=6b24f695
+X-CMAE-Analysis: v=2.4 cv=d6tgWhjE c=1 sm=1 tr=0 ts=6b24f696
  a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=VwQbUJbxAAAA:8 a=oCdh37cABqpMrDqAps8A:9
+ a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=XYAwZIGsAAAA:8 a=Nq2OQvaBfuekitrF2qoA:9
+ a=E8ToXWR_bxluHZ7gmE-Z:22
 Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id DF408CC633;
-	Fri, 18 Dec 2026 10:02:12 +0100 (CET)
+	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 889E0CC646;
+	Fri, 18 Dec 2026 10:02:13 +0100 (CET)
 Authentication-Results: 231.29.205.92.host.secureserver.net;
 	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
 Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C4EA4176C3;
-	Fri, 18 Dec 2026 10:02:09 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7ACA317903;
+	Fri, 18 Dec 2026 10:02:12 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
 	t=1797584532; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=+F9lxoLgJ0silCHyUpzlPmgK0UMAgh08CrrIcUAOhjs=;
-	b=GKkrR9PN2A334sPl3xCO/f6g51v5W18Dl9DEAWKEvGuLZgvgCTyTcj648vIIUg/ZDrPpSk
-	TbaAFJVOFza8wVURbeJe0XguB2J78Zec0rlWy1/4coIzNWTXxVx5Iunp83MgPfHH2ePn77
-	iXR7FGZFxaxY2XAOoBZZyK8fpdGnJCV6SdNEY9uz4TJbBbYSy9re/WsbUXQCDTiCiXcsEV
-	ITn7+cZosPod8iu3+COYXGQbREFYrPd07RJZO5vOiXjAtxJok75HB65B0Y9tN2yz/kqL2u
-	fTpLgoz9a9Z56bHVB4XU3hELojDtkqqbQERBMk+rGiclIbzOK6sx28Bbtsb/xQ==
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/QZCRezmTKBCPgRzGTYVvC5uMx8E4QpLTlgkblShFI0=;
+	b=NjzRg2bsIaiC5djGvza9Fiqx5x5PGPlvaCeHMtzg2ge4bpKm8ucoOeyDrHyOQlzfWrKwBO
+	Dlc1Gf7L8UEhtzLt3QRGztzsQ3wCVDRUD/lk8Jdgz+iJnrxm9diVo/tx7/jE5J2Clsrqyl
+	CwPADth5ClJyeMMs9RX3ztxEZBBdbLQYO7nMCVYCTi9vDh/Sx0iKjDdXYD2ccAc/2w9GN0
+	/8h0L/YTDwF34CClxGgv8Z4hTNixUTeLgIiqn54fnX8nVpa9Tb51k+bVtoMJLfHbRb4qnt
+	BtNO2fZ7M2rB+ubiAGSKXoOrteYi3XxPk5oqYK1m2k7XsoUdBqJ92WSPnaghUg==
 From: Ilko Iliev <iliev@ronetix.at>
 To: Frank.Li@nxp.com,
 	s.hauer@pengutronix.de,
@@ -66,11 +69,14 @@ Cc: kernel@pengutronix.de,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Ilko Iliev <iliev@ronetix.at>
-Subject: [PATCH v2 0/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Date: Fri, 18 Dec 2026 10:01:53 +0100
-Message-ID: <20261218090155.931001-1-iliev@ronetix.at>
+	Ilko Iliev <iliev@ronetix.at>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: [PATCH v2 1/2] dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
+Date: Fri, 18 Dec 2026 10:01:54 +0100
+Message-ID: <20261218090155.931001-2-iliev@ronetix.at>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218090155.931001-1-iliev@ronetix.at>
+References: <20261218090155.931001-1-iliev@ronetix.at>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,51 +88,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfH1+JcEgiOv4tOQUI1RIEuJeVObPy3Ze+09acc0Ynsko7/eWIJE8f5Z0j7I7pFeGbSbXo01FkM4bQDitFU4YE4VG4WD/Xj04ceIKiDplIb7GovQ9yGx5
- s0ThSc3i5YkVKFYaxMc9Uvt2Is29AcULdSJkj2VeblM1z3DolO3krtgPdDWmTjRVEwEmiGu/bBqatoBx+NMlnZsRgtM3Kche+d6UXFrpBBKKem7WJcu18oA5
- P6kDlgR/eBBKFTy1DVT2pCnqxX+psBq8PmsFKZISSEgcjH1DF5jxblaowX/jklW4ECSlC1tIFUaAaq4IdJ8+jJ3yBSHfHH7QmI9h0GiZFdl0i9w/sR4IP9WV
- CKQAnm0sHtTz47U3QADM9h6Wm46LW8m46DOBJIH2mQ9PHSR8hJR9VUSdRhiv0wfao3/ry5SW/S9fllxKVjIfbYc8n2o8H876t03Se/pWejo5w2LvWnmyNJr1
- /wMePIp2hP3Td12zn2QNkEwJSDHG6y50XzJ6O7me+5uR09jIJp+pmY86IKBrm/G1uBH2/dLJyNw25PrqMn8XmeYll8eYjA80ixF4jw==
+X-CMAE-Envelope: MS4xfO9E2UFUiWqRMmiBtPkm9sFdP36D3PuWagTptBp+XIW6BUnyJ+dWen/9KUG0CeCVlogYOOnrZAZ/F1NsCmww8AS6p8BNX3QR5WqwoDUd2wwxy8V+Qcfc
+ 7efoS5C065ejO3+r4CLXfpJezzOJLGYxKVlEP0t8K2oZRx8Kb0Qymbnz7Go7MDfUdIhZt0CWFDZeuH4KRBVzT8c1SZSArWUr/E/bJwInDUN1Rc/fxdswUo9H
+ yJlcZKtxuFiBlDlcAmwLtRBL92/pH2SZ3kUmKNqHZBZ26gfRVjJTuhOJcyObIgk0nV3zhuS1HVxxbL2+xC+j3f+6ruWSBHLvBRYEotNSEbe23tZSTn2UB8FD
+ i2Jm/L50+CWMAS7gEVtaIiziTuSDXaDVEqmbkxkSJ3ayYg5gNMGo/4zagDTpCtxf4gCUURgqSkWNCqNV4jZACbJnIyy6gvT1Xbh7Qj2Rjw5UV5B09Pjisd2W
+ AqEQrhO5yNTAw7JTtCPqk4EwkU7IgJk1JbwF0K2HADd4Z89v3simUlZeVRjbE0VI5MkaFgLvyYB/37yS7C+SuFTLnus2TARHAZ4GWOQiu94pK+qt4ZEYFt9C
+ 8w8=
 
-This series adds the Ronetix RNX-iMX93-SMARC, a SMARC system on module
-with the NXP i.MX93 SoC, and the Ronetix RNX-SMARC-CARRIER board.
+Add compatible strings for the Ronetix RNX-iMX93-SMARC, a SMARC system
+on module with the NXP i.MX93 SoC, and for the module on the Ronetix
+RNX-SMARC-CARRIER board.
 
-Patch 1 adds the compatible strings, patch 2 the device trees.
+Signed-off-by: Ilko Iliev <iliev@ronetix.at>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+---
+ Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Tested on the board with next-20261216:
- - boot from eMMC (HS400 Enhanced Strobe)
- - SD card, including card detection
- - both Ethernet ports at 1 Gbit/s
- - USB host on both controllers
- - RTC, heartbeat LED, PMIC regulators and GPIO expander
-
-U-Boot support for the board has been submitted separately and will
-use this device tree.
-
-Changes in v2:
-- Use IRQ_TYPE_LEVEL_LOW for the PMIC interrupt (Frank Li)
-- Drop the PHY reset from the EQOS MDIO bus. The line is shared by both
-  PHYs, so resetting it from one MAC can disturb the other. U-Boot now
-  resets both PHYs once in board_init().
-- Add the bootph-* properties needed by U-Boot SPL, as requested in the
-  U-Boot review, so U-Boot can use this device tree unchanged
-- Add Acked-by from Conor Dooley to patch 1
-- Link to v1: https://lore.kernel.org/all/20261217170004.835405-1-iliev@ronetix.at/
-
-Ilko Iliev (2):
-  dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
-  arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-
- .../devicetree/bindings/arm/fsl.yaml          |   6 +
- arch/arm64/boot/dts/freescale/Makefile        |   2 +
- .../dts/freescale/imx93-rnx-smarc-carrier.dts | 215 ++++++++++++
- .../boot/dts/freescale/imx93-rnx-smarc.dtsi   | 325 ++++++++++++++++++
- 4 files changed, 548 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-
-
-base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index ec0ef6d1f7721..b4dd473794c2e 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1790,6 +1790,12 @@ properties:
+           - const: kontron,imx93-osm-s    # Kontron OSM-S i.MX93 SoM
+           - const: fsl,imx93
+ 
++      - description: Ronetix RNX-iMX93-SMARC SoM based boards
++        items:
++          - const: ronetix,imx93-smarc-carrier # RNX-iMX93-SMARC on RNX-SMARC-CARRIER
++          - const: ronetix,imx93-smarc         # RNX-iMX93-SMARC SoM
++          - const: fsl,imx93
++
+       - description:
+           TQMa95xxLA is a series of SOM featuring NXP i.MX95 SoC variants,
+           designed to be soldered on different carrier boards.
 -- 
 2.53.0
 
