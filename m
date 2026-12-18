@@ -1,52 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618538;
-	b=3pEdZUcsvVlqyOEpwO9GN7kUKMl0uPXfUp3S2WR8Wy5wC+JDnGkpSrpYQ0ZccCs6PVvi
-	 wcHVHqM7sJ0B/sf8dQiYhb2IMd2IyJeG3VkYqVoje5ltT/MxYzVs6pd3V1Hmdv4Cid0/E
-	 xtRBVlJQa+zN8GzwtZ4ZvObAqXKbLwnnsL3/IH2migJON9V5ZsdHRUqQANuGj09xqJlhH
-	 uUQ3AZul8o5TgTV/rcRZBfB90WIQdrgQSOGkJqicoI+z36e24CnKCjr5raoNU2pRs1Gt5
-	 5xViPtljxPjsEkirZoTsDcBRhrsu0U4I5Obb9GmLjLebDv8+neMtzDruVRJT+tLpRkw==
+	t=1797618569;
+	b=qm1Bc7b3nFfvb67swlMvAwCAvfiQX/K3PDhY0AY5/FdNblNhbz/Q0k8WTZZgIaEAjghq
+	 AFwdXD51kqNAePJawRj78nuwXAajNRHAyaIgshMR7sHTwADoW+KpBfZPX//+4uoYhW+N8
+	 5e9FRQrYo8OTTclWKw75Yxp3D0+C9fvPZTG8FfJ2fqvIoQvjLt2MQEfezaIisbxQvpPwM
+	 JgSyy3YzNlsjG2YqLwgJ6qPHAOU6XK9YTGLYrnyMoSmAYoL2a5qZ1tEH6T1K/fTOgOr5D
+	 SWhcwUTKdSDbHo36R9erktU6uLA5xu7eH9B9jG10Y7I5oYUs4aG2YKilxFBBG0HjZyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618538;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=EE34GnLdInbDAWSY2GXZ+/y7PPIvcPaCJ+uLBhOPkME=;
-	b=gu9ZaikEtjXPjk+81NGOX1+m1SHyQkWu4pOa5fYcEonTbGfW2koD5tJILUVhfViQhtls
-	 QnS0mCmzhxEBFT284hOJy2roOVcASSbAM94Vwo8TNQQQtsKrB9FYtJAW6S1aXgZdY3rLK
-	 KfEI85ujThguWwnjFid0Lshpky6PD1V7i/HQ8svnRfJ1qAaafKtaxkiTAVv4UGJl3lT/y
-	 0K3ofOeoCTd9wOP7E+BQLEq39vwXCURAWIku7HBHteWpU2IWznVLdK+rgFOTuWQg6LWfB
-	 GdjGaysd7hEwXFrhnkAi5ZGG+gJj7mL4kXBWxM0nX/U3UET5OZrJIClRubkGWQ9tm0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618569;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f6kd0flaHSMniaRnl5Rnfcp+iYDPnr7zn6LA3P5f+D8=;
+	b=FqGtIRgaKsxW9eztro3LRQ/ZBZMotpUtVlNiAS9wNnqY5TGd+D1zJHpGHM1GYoJKbbTf
+	 26W1mEXaCbWPO8uJoWOhZhl5kpixPVMQ4ve2NFxjtDLC8qMcvW6Je+uDcL1cZ5SKcQCdw
+	 uZWTGnBkcKM1UuuDOUSAoiUkaGUspqtmbhWPPuo8k/Jf+oeQ9io0ST21bMc0E6BhWF4hM
+	 QRxsy3cdhTJvgR7IEeZkU1d2Ep1kouiqbPYWryMrRoUAjkh12aAkR7dtd4afpVgcBqnLj
+	 ftntWyySIBg7OOvEZOiQ+blkhmp6XKubJJml4BklyI1haAJXLmCRUUmgP0Y+QrlXOxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qzWnqo6l;
-	arc=none smtp.remote-ip=95.215.58.213
-Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiNT+YiU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEC9606A336
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:28:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DEC9606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B7C606A32D;
+	Fri, 18 Dec 2026 18:29:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qzWnqo6l
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lb6F431c4IbYrROhn6P94rmsgQfbPI1B7EMRN4TJVMA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797618536; v=1; x=1798223336;
- b=qzWnqo6leGrko3XuJdKcOjKfHOO4vNtyH88A7Kr6FPO/ce7BcGjGAokZlQM8t/8CRoTc2oOu
- rHKkSyPIF6z1VgT1YusC5Tkl2yGPpiqjr8x8o07GAAtkVEiEwR7bfukFjdSschLw9rH55xH7dCQ
- Dj5j891+q2rwRp43wBlY6eI0=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 77d6a07203e428db;
-	Fri, 18 Dec 2026 18:28:56 +0000
-X-Mizu-Trace-ID: 77d6a07203e428db
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiNT+YiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F551F000DB;
+	Fri, 18 Dec 2026 18:29:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797618568;
+	bh=f6kd0flaHSMniaRnl5Rnfcp+iYDPnr7zn6LA3P5f+D8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RiNT+YiUWpxiTNSmfuCPWcp+6mVPf/CVpfoRZyMGxP13bCIp9kL8/03a7cvDHsrHS
+	 dPDEOCAU8DK8140O1REuqw/tzvCCvbVz5xuqBpXNdmsrg0Z7YkbTU+DqpHq7aeB5Dx
+	 b3+Xn9vvhjBwSJpdnR1OGF5t9aay4iE5fPCaMEMMpStwKy1JkygAf1YYX7/4alI15v
+	 QAkJrh5FK67YAgzIsurddLKVdb5/GB7oLXXPhL+3GERlP8d7nS9QRWVO9Aa13u2fiv
+	 jzlKZeJLAVwYH7Eu2UDxH5jY8B8r/91XuFP0/eg1XFCMq5xWqXLB4BPnaFHhS02+dW
+	 p8IlcfO5KEUFQ==
+Date: Fri, 18 Dec 2026 18:29:23 +0000
+From: Conor Dooley <conor@kernel.org>
+To: nanami@yosoro.hk
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Siratul Islam <siratul.islam@linux.dev>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261218-balcony-preachy-ce9fa28677f5@spud>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -55,95 +64,147 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 02:28:12 +0800
-Message-Id: <DNO2KMRIEQLP.3QE7OJQPOYWHR@linux.dev>
-To: "Conor Dooley" <conor@kernel.org>, "Ze Huang" <huang.ze@linux.dev>
-Cc: <sashiko-reviews@lists.linux.dev>, <linux-gpio@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 3/4] riscv: dts: canaan: Add GPIO controllers for
- K230
-From: "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
- <20261217-zehuang-k230-b4-gpio-v2-3-e12d4ad43fe9@linux.dev>
- <sashiko-outbox-273577@kernel.org> <DNO07NW9HB6E.3NMNNEM2WLND1@linux.dev>
- <20261218-ferocity-boxcar-c5f2c38ed41f@spud>
-In-Reply-To: <20261218-ferocity-boxcar-c5f2c38ed41f@spud>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yk2TKGn2oXj1wni3"
+Content-Disposition: inline
+In-Reply-To: <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
 
-On Sat Dec 19, 2026 at 2:25 AM CST, Conor Dooley wrote:
-> On Sat, Dec 19, 2026 at 12:37:13AM +0800, Ze Huang wrote:
->> On Thu Dec 17, 2026 at 1:12 AM CST, sashiko-bot wrote:
->> > Thank you for your contribution! Sashiko AI review found 2 potential
->> > issues to consider:
->> > - [Medium] riscv: dts: canaan: omit RST_GPIO_DB reset in K230 gpio0 an=
-d
->> >   gpio1
->> > - [Low] riscv: dts: canaan: gpio0 and gpio1 placed out of unit-address
->> >   order
->> > --
->> >
->> > commit a3f36fc468895deacb7f114590b68cc89220b5cd
->> > Author: Ze Huang <huang.ze@linux.dev>
->> >
->> > riscv: dts: canaan: Add GPIO controllers for K230
->> >
->> > This commit adds the gpio0 and gpio1 DesignWare APB GPIO controller no=
-des
->> > to the Canaan K230 SoC devicetree, mapping their 32 lines each to the
->> > pinctrl controller via gpio-ranges.
->> >
->> >> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/d=
-ts/canaan/k230.dtsi
->> >> index 6dcb628a960b0..86929ad3c5286 100644
->> >> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
->> >> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
->> >> @@ -109,6 +109,118 @@ sysclk: clock-controller@91102000 {
->> >>  			#clock-cells =3D <1>;
->> >>  		};
->> >> =20
->> >> +		gpio0: gpio@9140b000 {
->> >> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
->> >> +			reg =3D <0x0 0x9140b000 0x0 0x1000>;
->> >> +			#address-cells =3D <1>;
->> >> +			#size-cells =3D <0>;
->> >> +			clocks =3D <&sysclk K230_LS_GPIO_APB_GATE>,
->> >> +				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
->> >> +			clock-names =3D "bus", "db";
->> >> +			resets =3D <&rst RST_GPIO_APB>;
->> >
->> > [Severity: Medium]
->> > Should gpio0 and gpio1 also specify RST_GPIO_DB alongside RST_GPIO_APB=
-?
->> >
->> > Both nodes wire K230_LS_GPIO_DEBOUNCE_RATE and gpio-dwapb exposes
->> > hardware debounce in dwapb_gpio_set_debounce(), while reset-k230.c
->> > defines RST_GPIO_DB as a separate reset line from RST_GPIO_APB.
->> >
->> > Nothing in the kernel deasserts RST_GPIO_DB.  If a bootloader or kexec
->> > leaves it asserted, debounced GPIO inputs and interrupts remain held i=
-n
->> > reset even though PIN_CONFIG_INPUT_DEBOUNCE succeeds.
->> >
->> > The v1 discussion noted that hardware reset defaults deassert
->> > gpio_db_resetn, though that does not guarantee its state across
->> > bootloader or kexec transitions and leaves the devicetree incomplete.
->> >
->> > Supporting both resets requires raising resets maxItems in
->> > Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml and
->> > switching dwapb_get_reset() in drivers/gpio/gpio-dwapb.c to a shared
->> > reset array.
->>=20
->> As discussed in v1, I'd leave RST_GPIO_DB out of this series. The K230
->> TRM says the debounce reset is deasserted at hardware reset, and I
->> didn't find any code that changes it in the public CanMV-K230 boot
->> firmware sources I checked.
->
-> Probably worth at least noting it somewhere, maybe under the --- line if
-> you consider it not worth committing, so that sashiko isn't complaining
-> on every iteration about this.
+--yk2TKGn2oXj1wni3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Fri, Dec 18, 2026 at 01:14:22PM +0800, NanamiKite via B4 Relay wrote:
+> From: NanamiKite <nanami@yosoro.hk>
+>=20
+> Add DT binding documentation for the QST QMI8658C 6-axis IMU over I2C.
+>=20
+> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+
+Is this your name?
+The patch seems fine otherwise..
+
+Cheers,
+Conor.
+
+> ---
+>  .../bindings/iio/imu/qstcorp,qmi8658c.yaml         | 71 ++++++++++++++++=
+++++++
+>  MAINTAINERS                                        |  5 ++
+>  2 files changed, 76 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.y=
+aml b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
+> new file mode 100644
+> index 000000000..69d4c5e0c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
+> @@ -0,0 +1,71 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/imu/qstcorp,qmi8658c.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: QST QMI8658C 6-Axis Inertial Measurement Unit
+> +
+> +maintainers:
+> +  - NanamiKite <nanami@yosoro.hk>
+> +
+> +description:
+> +  QST QMI8658C is a 6-axis inertial measurement unit integrating a 3-axis
+> +  accelerometer, a 3-axis gyroscope, and an internal temperature sensor,
+> +  connected via an I2C bus.
+> +  https://www.qstcorp.com/upload/pdf/202210/13-52-27%20QMI8658C%20Datash=
+eet%20Rev%20A%20%281%29.pdf
+> +
+> +properties:
+> +  compatible:
+> +    const: qstcorp,qmi8658c
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  vdd-supply: true
+> +  vddio-supply: true
+> +
+> +  interrupts:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  interrupt-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +    items:
+> +      enum:
+> +        - int1
+> +        - int2
+> +
+> +  mount-matrix: true
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - vdd-supply
+> +  - vddio-supply
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +
+> +        imu@6a {
+> +            compatible =3D "qstcorp,qmi8658c";
+> +            reg =3D <0x6a>;
+> +            vdd-supply =3D <&vdd_3v3>;
+> +            vddio-supply =3D <&vddio_1v8>;
+> +            interrupt-parent =3D <&gpio0>;
+> +            interrupts =3D <4 IRQ_TYPE_EDGE_RISING>;
+> +            interrupt-names =3D "int1";
+> +            mount-matrix =3D "1", "0", "0",
+> +                           "0", "1", "0",
+> +                           "0", "0", "1";
+> +        };
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ee1adff49..99edbd648 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23143,6 +23143,11 @@ S:	Maintained
+>  F:	Documentation/devicetree/bindings/iio/magnetometer/qstcorp,qmc6308.ya=
+ml
+>  F:	drivers/iio/magnetometer/qmc6308.c
+> =20
+> +QST QMI8658C 6-AXIS IMU DRIVER
+> +M:	NanamiKite <nanami@yosoro.hk>
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/iio/imu/qstcorp,qmi8658c.yaml
+> +
+>  QT1010 MEDIA DRIVER
+>  L:	linux-media@vger.kernel.org
+>  S:	Orphan
+>=20
+> --=20
+> 2.56.1
+>=20
 >=20
 
-Thank you Conor, I'll note.
+--yk2TKGn2oXj1wni3
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7gwAKCRB4tDGHoIJi
+0mmiAQDXxjrmIHQvEgevCkQaspqakpp/H4G3aVKyxFW7PzGkeAD+MzywsMCyyVOQ
+/NaVcY9A8elF6WEqz5O2lKMIhfjinwU=
+=x7/m
+-----END PGP SIGNATURE-----
+
+--yk2TKGn2oXj1wni3--
