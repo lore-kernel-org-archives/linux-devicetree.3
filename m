@@ -1,109 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602192;
-	b=4pqUUjsCOG2Ni+sMGYeMLt1QJAWqv1Pj8DezOYprFuGrl51APn8StWOffSYIYhdJ1xFF
-	 9hHUdqSu6gQ1X0mMC1hsb2GfNTTVSbxqQXmT4PeNwWiXrfnksDmZ8MITuUZkpDTuweFyR
-	 AJBe+sxxJlUCPuI9SaDfJtCzxMLMaV3Ci4q8oOt292T+SDXZmUbHcTjEQbdSJ6hewY++u
-	 iwiv5gyBwWiPh2fEd33HZDZmR6qas3kfa0EW4gJWXBQXTwtHOS2Cv9/yR7xBOOcr5h7vs
-	 h2RnaxxsJ/wnUm/DBsXt50uZEYd7nNTNuoSWC6aAG5v1D7XXQz+7oYrc0uGWAcLpRuQ==
+	t=1797602270;
+	b=RpcYnZ6mXPS+AHQ1yBMyLy8sd/AMY3ccUeiVnTzKa+2kEhjcOFb98mQ3hp6C/aoAvan4
+	 8pbGKHcKp7t8MxKHPf5zWVZ7Ht6x83hHClgmuRH6lIyFoAimSSNwacGUffkjENBf0TdAn
+	 lW+atXAWWjNcTGqX17NvccUuzc75FDjLcEjWq4XFHjQxZa65gUswoVRr+Omz2ahP9uTXV
+	 kyeo4h7FN91prJ0Rcuza9d741FVHS1RjlP4/Q6j4AuWkHgNodDmyyfXC+9ZbkUq0tpyxc
+	 B6I2NJP5KTDu/Zbgzty+SmrT9pxPJZqeoqViNG3BXphbY+RN5qNS7MNuA+4iOuT16Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602192;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
-	b=j79f/Yspe/Rv84i099aTPdNttS4BsvyU9WnrK3sPlwPuihP/I/4PJKxQZ/HDD2mQMO4X
-	 Vy7z+T/G2aKRmW4cZeCM9w3dx7eBEFJkCxsmbYMbxG5s1qZSQdG99WVSNcfDcpCTzo+kB
-	 5tvjLs8fnpNtVsnaWP6T26AicLjQwLM8sYvO0s+rhRSnA0UJZo9jI4p9qLQIDiuJQeXly
-	 G7W4OSdSQFL2+pJAstY2Xg41OIljyDj1lewrU5zYloPMxTupLczX4tBvcioxH9wu11woF
-	 tBdSOcayrlT3vtznny4lDjXx5Z2kaYO9SIhxutjy3ol3snn47EgJVtPL0eOkWEesGcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602270;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/GlnmYtIcHc/qgz/Zo8ef61OQeahzG1T2aM1sMGGytI=;
+	b=DpuSTv8kIQSb+FJdlggLLvHdcLozzw9S3mtBf/4YTVRWUPDG9zYAXdTRilVPYgdeo3yl
+	 h1C2FXFV7G+YtFkKO1ZILwQCb1Q9UFxUXwXqQlhIgi7DMuoi8D1BYFSkJwBnhinRMp2OD
+	 yEPRYk7sJwV+R+qXjzXRZ17X1G3CFGH2Zvl4QK1xKPN1c/UE8HCezp/U6hP8ovKJiEMCf
+	 6N7mWuhCMPL0PkG9Zgowvv6epsCmWGiyCGbZgkzrU9EpraAbVxUo9DR58Jz4CWFaxRMnM
+	 6jcYQAI8gSyK+lW2JYIKJfiqr7kgIYruK13nJbIL3NxOXpIgQlmKPMyFRp36JfrJjzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NDgI+iWh;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW6EJkLF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C9606A32E
-	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 13:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C92606A32E;
+	Fri, 18 Dec 2026 13:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NDgI+iWh
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd84544573so15305275e9.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 05:56:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797602190; x=1798206990; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
-        b=NDgI+iWhlIVcf9fu/vfFiDHN2v00UxvKD5TvDUKctqBuDOoL1hZKdKa5GJR4mrtvFf
-         nxvvBI5JUlpsVsaDJ4EMSjQE8lXX5wW06RsFqJyR0Gr1Qx1M7I1r4GVhhX2h8KGWNr3X
-         hhpsBJR0B8hUQr+4C9Di7WgsFKp10iTWAOKnXlSzlfCKfqC9LEZQ82+M45zYEy84TqZO
-         fker3gk0t5554WtjF7mYiIbqzTmpBgnOpxsw7XhvyiekJGDDBftNouVSPpm11pijP8hv
-         uOUEoyCsPmu+4lkSzFvGrjGQMLq17ZWvfVqMeg8gFyn0MtjHeYH7/GG9rH7AFGEIKSDw
-         KYjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602190; x=1798206990;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/UXkZPhh3icCSvBJdZ6M7TpYiarZmDPJfkbz+cQdQpM=;
-        b=v146rpu8wNfC1TgNnWL+O86Wxdp/v4svjw8Zp5IE9L9VlpCdMOusXHJWMcIzTRovzn
-         Y0hx1Peeb2m3cXtMYePXVaYZe0HVEJtqFMkRU3aX2VHZzNYOaJQCvnythfgbMyMle1Nb
-         rVFo0QorqVQjszXV73rHVDlupa6CdJ/ANEsGWEgaOzWBECYsO+NdvRy/uBa/OfiqcfCk
-         GiyymPCKkSziyjsfuKPOL9HXgHgynq8TpKYyQMJrbwM5OObqyw3R9/r8pRsFP15Gfm7Q
-         MIu+CLdcXB33ZiQDQCvmyM79GrdW8U3R25QYO7medsdde3iPbnF3X+Xd0/3wBjfA8cCv
-         tahA==
-X-Forwarded-Encrypted: i=1; AL+hErH2+se131jkSeh7AB/r++27YnMhroDlgwd+NLGffGf88PMeNRyZq+7E+8tg5cI4mZhgA2j70++v3MBO@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHdwzH4oqoia2WHOuJ3kRtRiNQ7aS1eE0eMKspDSuG8yBApm8/
-	Z3xFOzGI2ucHG0HtbgYTtHc1jlGO8RYbb82fkGj/x+pcBP7v2xUiv+5dHbiljmF2FfA=
-X-Gm-Gg: AZFdTZfrFINezvG28YU7wGX6YA9db+yXxD3fPurFBJUL9J1OoU7LBrm4RjbvGCHNHxA
-	ZFdATq15cyRbCeSglJWSsy3cg2tcghjHngS8/4n6yI1Ier6J9Jsq6vQsFNJoF4DLPn3P0n1n69L
-	TtPrmXTmzUluvC9BCLNIlTWaUUgkgGOIo56T+n4Mb2lznXd5btFN4qoXgjI8BRRURvArSSVtNTP
-	xLMACohIdopvSog5hnGDtKzST6p17tiSpPH4jTS3hncK42V10ShyGiGOyH9RqzrIgMJ9cINxgvV
-	intmxKPg6t2RTbKBz89xRIhMlx9IjHw2cZimX50DZhOChiYCS0RweykVHMJG11rH4ymQJ0sJVXb
-	/7gCmv/xcyGWwJ/xNelySJT53vMlusTFjRUnjIqF2iyZLq+33BHn+G547iDl4g/5IXvI2l59Kn4
-	rl6s2qQ3FmHcpTCWCT8l+WC8sm3rhD9dvJoVCqYqE5k7Bez3YThANQ4uAFYH+Q7ILvfT0bp7FyO
-	ErGlEIgVWiRLIWK5GEdBjB27kq1WwLhjUMXMp47ataPntF6Nfgq2PhDe+xybd27AUzBoHiuT8oT
-	vX97hQXJAnqbBfDkN21oXdbEuO2OqXe9rFbmukafK4Kum/tk2dPdEc7WEMuFHLJzxhVMGJXGp6y
-	R
-X-Received: by 2002:a05:600c:3e19:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bd9e0f7d1dmr85957255e9.33.1797602190416;
-        Fri, 18 Dec 2026 05:56:30 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm252567785e9.5.2026.12.18.05.56.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:56:30 -0800 (PST)
-Message-ID: <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
-Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
- <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
- <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
-	 <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-Date: Fri, 18 Dec 2026 13:57:09 +0000
-In-Reply-To: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-	 <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
-	 <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JW6EJkLF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2677E1F000DB;
+	Fri, 18 Dec 2026 13:57:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797602269;
+	bh=/GlnmYtIcHc/qgz/Zo8ef61OQeahzG1T2aM1sMGGytI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JW6EJkLFkrw13vm5Hk0CRu6XPjhMd4pBj4l48Lz0VXFsp2cZX7POtprQQiXgogqqv
+	 MLFlHwPg4O7PPpBz2VO2fikMzMBcXbC1EahA1O/naeuQdaQ0rqkrezJhRMazYT4JmL
+	 nC6QfjP39Wfa7dC0UDICabfeTEoGWa03+M0xekPRRRdXaXMccU1WN3BRujChojT3tp
+	 PyXRjiGxH2z74iPG3LsQdvTlL+D03UdUe87CYHPKrhUDTCjQvTJmoYwwN9owy/qked
+	 jBuq1XVNtLQWuQm6fDZBCWxB0NWyT60AhKj2poNGLRbFrgiceGSeMXaj1qrYw5Uomf
+	 IHDkeG7awflkA==
+Message-ID: <sashiko-outbox-277824@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc7180: Add GPI DMA
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erikas Bitovtas" <erikas99876@gmail.com>
+Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
+References: <20261218-sc7180-gpi-dma-v2-0-60700ae295c5@gmail.com>
+ <20261218-sc7180-gpi-dma-v2-2-60700ae295c5@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,58 +60,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 13:57:48 +0000
 
-Hi Tudor,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: sc7180: missing qup-memory interconnect on
+  SPI DMA nodes
+--
 
-On Fri, 2026-12-18 at 11:38 +0200, Tudor Ambarus wrote:
-> > Arm FALL[0] only if low >=3D 0 and the zone is not polled
-> > (next.unpolled =3D !thermal_zone_is_polled(tz)). Store fall_low inside
-> > struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path i=
-n
-> > acpm_tmu_update_thresholds() keeps it synchronized with the programmed
-> > hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
-> > load unchanged.
->
-> With the rollback gone (see my reply to the previous patch), I'd
-> update sensor->hw from next even when an IPC fails. The core has
-> already recorded the new window by then, and the IRQ filter should
-> compare against it: otherwise a failed set_interrupt_enable() after
-> FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
-> cooling that FALL[0] then reports gets dropped.
+commit 24b4901feb397ed5c4a9c16c59b3f540ab42009c
+Author: Vitalii Skorkin <nikroks@mainlining.org>
 
-Good point.
+arm64: dts: qcom: sc7180: Add GPI DMA
 
-I'll update rise_high, fall_low, and unpolled unconditionally under
-sensor->lock in acpm_tmu_update_thresholds() for v5.
+This commit adds the gpi_dma0 and gpi_dma1 controller nodes to the SC7180
+device tree and wires their DMA channels to the GENI I2C and SPI nodes.
 
-> > - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
-> >   restored the window 1 K below FALL[0], and user-space thresholds gave
-> >   12-16 TMU interrupts/s while the zone stayed at 44-46 =C2=B0C (1079 o=
-f
-> >   1090 were dropped FALL[0]), each costing one READ_TEMP.
->
-> Correctness beats silence :). It's probably acceptable. An alternative
-> is to have a driver "soft poll". While unpolled with low >=3D 0, a delaye=
-d
-> worker calls thermal_zone_device_update() every P ms instead of arming
-> FALL[0]. Do you think it is worth it?
+> diff --git a/arch/arm64/boot/dts/qcom/sc7180.dtsi b/arch/arm64/boot/dts/q=
+com/sc7180.dtsi
+> index 29e345a6a13fa..3019e5f53e91d 100644
+> --- a/arch/arm64/boot/dts/qcom/sc7180.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc7180.dtsi
 
-I think keeping FALL[0] armed in this series is the better default:
+[ ... ]
 
-- with a fixed soft poll, the TMU wakes every P ms for the entire time an
-  unpolled zone has low >=3D 0 even when temperatures are far from low
-  (on oriole, 250 ms polling keeps the TMU runtime-active ~25-40% of the
-   time due to the 100 ms autosuspend delay and cost ~24 mA in earlier
-   tests, while FALL[0] stays completely silent, resulting in 1 IRQ / 10 s,
-   99% suspended, when no cooler probe is hovering right at low).
+> @@ -928,6 +951,9 @@ spi0: spi@880000 {
+>  				interconnects =3D <&qup_virt MASTER_QUP_CORE_0 0 &qup_virt SLAVE_QUP=
+_CORE_0 0>,
+>  						<&gem_noc MASTER_APPSS_PROC 0 &config_noc SLAVE_QUP_0 0>;
+>  				interconnect-names =3D "qup-core", "qup-config";
+> +				dmas =3D <&gpi_dma0 0 0 QCOM_GPI_SPI>,
+> +				       <&gpi_dma0 1 0 QCOM_GPI_SPI>;
+> +				dma-names =3D "tx", "rx";
+>  				status =3D "disabled";
+>  			};
 
-If hovering on user-space thresholds turns out to matter in practice, a
-follow-up patch could temporarily back off FALL[0] to slow polling only
-while a burst of dropped FALL[0] interrupts is actually happening,
-leaving the quiet case interrupt-driven.
+[Severity: Medium]
+Should the SPI nodes also declare the qup-memory interconnect path now that
+they are wired for GPI DMA?
 
-I'd like to keep patch 7 simple with FALL[0] armed for v5.
+spi_geni_probe() relies on geni_se_resources_init() -> geni_icc_get() to vo=
+te
+on the QUP-to-DDR path, and neither the GPI DMA driver nor the parent geniq=
+up
+wrapper votes on it.  Without qup-memory in DT, GENI_TO_DDR stays NULL and
+SPI DMA transfers place no AggreNoC bandwidth vote.
 
-Cheers,
-Andre'
+On SC7180, both aggre1_noc (bcm_sn7) and aggre2_noc (bcm_sn9) have
+keepalive =3D false and use icc_sync_state().  Once sync_state completes and
+other masters on the same AggreNoC are idle, RPMh votes the bus down to zer=
+o,
+risking bus clock gating and SPI DMA stalls or timeouts.
 
+Adding qup-memory to spi0, spi1, spi3, and spi5 (<&aggre1_noc MASTER_QUP_0 0
+&mc_virt SLAVE_EBI1 0>) and to spi6, spi8, spi10, and spi11 (<&aggre2_noc
+MASTER_QUP_1 0 &mc_virt SLAVE_EBI1 0>), matching the sibling I2C nodes, wou=
+ld
+keep the DDR path voted during SPI DMA transfers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sc7180-gpi=
+-dma-v2-0-60700ae295c5@gmail.com?part=3D2
