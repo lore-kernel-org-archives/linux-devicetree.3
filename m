@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618444;
-	b=CRt4hH4/3RcHIeOquGQ3zHf3kBGR43hvRrU5pdm3aFs/f0rrv3GZl1NUisI0dUISFodO
-	 dJNApSS0A3gcTmY+dFrMbAVGRdstIqF1Lm7P2psJ4bj/hs3wQvRMccdom2f5j9u7ZxZQR
-	 S2LKnFQ9k0sMyQ8oV/kNRXkK3eDqtm1V7ezznn2vKvjcVTyuFQvmA4FZz1n6r2021DubT
-	 q03krBr8gpAo9MzIfX7QIObpRfK/EG8Umq8f4jx2kheZg5rpFaao2jp7wR29PYOMIIMxO
-	 lx7QLz5phfgmEkoZb5ISjTXH8irqu7U7rrcxrR3/V+WeDRh4i2zA9aaPxa1ineyBLSw==
+	t=1797618538;
+	b=3pEdZUcsvVlqyOEpwO9GN7kUKMl0uPXfUp3S2WR8Wy5wC+JDnGkpSrpYQ0ZccCs6PVvi
+	 wcHVHqM7sJ0B/sf8dQiYhb2IMd2IyJeG3VkYqVoje5ltT/MxYzVs6pd3V1Hmdv4Cid0/E
+	 xtRBVlJQa+zN8GzwtZ4ZvObAqXKbLwnnsL3/IH2migJON9V5ZsdHRUqQANuGj09xqJlhH
+	 uUQ3AZul8o5TgTV/rcRZBfB90WIQdrgQSOGkJqicoI+z36e24CnKCjr5raoNU2pRs1Gt5
+	 5xViPtljxPjsEkirZoTsDcBRhrsu0U4I5Obb9GmLjLebDv8+neMtzDruVRJT+tLpRkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618444;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
-	b=L0MeeOeauwYieJcyKVyNjXatmJ4zv8oaTy7ykbB/Jg0zybRGxciP5l7LkEliRjD8PUNf
-	 cjgy42NY7JwJFT94yLUlU6WogfuGFWXDgTV0jmTv3FCmCn02g1IoUZZ7Cn7GYFgtChmsO
-	 rR9KfHnZnpCg1UiEYkAhWx89mZhSLIBliEOYxmUUTfZioLtU4Gs+cGk6BP6TCmMBx6rtw
-	 YcpLNeC42cV/Do0ml0uEx+9N6VUTD2KUOffymeiUCInFnX9yyLYQwFtQzVnxjRiD3Q0X5
-	 dhoEI8o/PQqhDtNYfTob8ciQCiVFuPMY+JFYPrKqb6S21grDbhbH5mBjC0YA+uC8smg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618538;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
+	 In-Reply-To;
+	bh=EE34GnLdInbDAWSY2GXZ+/y7PPIvcPaCJ+uLBhOPkME=;
+	b=gu9ZaikEtjXPjk+81NGOX1+m1SHyQkWu4pOa5fYcEonTbGfW2koD5tJILUVhfViQhtls
+	 QnS0mCmzhxEBFT284hOJy2roOVcASSbAM94Vwo8TNQQQtsKrB9FYtJAW6S1aXgZdY3rLK
+	 KfEI85ujThguWwnjFid0Lshpky6PD1V7i/HQ8svnRfJ1qAaafKtaxkiTAVv4UGJl3lT/y
+	 0K3ofOeoCTd9wOP7E+BQLEq39vwXCURAWIku7HBHteWpU2IWznVLdK+rgFOTuWQg6LWfB
+	 GdjGaysd7hEwXFrhnkAi5ZGG+gJj7mL4kXBWxM0nX/U3UET5OZrJIClRubkGWQ9tm0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qzWnqo6l;
+	arc=none smtp.remote-ip=95.215.58.213
+Received: from mta1.migadu.com (out-213.mta1.migadu.com [95.215.58.213])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3F0606A32D;
-	Fri, 18 Dec 2026 18:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEC9606A336
+	for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 18:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DEC9606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCslQqgk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B1B1F000DA;
-	Fri, 18 Dec 2026 18:27:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618444;
-	bh=aoEZUopI9Pn5nLvu95UIxi05C3OCqZfeAiDQ4WeWIW0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gCslQqgkdUMCjE69YFj/rhKs4YvEGER6TSx0QxNDSEdhOrnZbg+Z3D6JvzDObRV7w
-	 9G/HFYYcViXIoMbprZ/9cY4mUuGJatxex+yohe/VHdPF2I7HZffCLkmJs3OVNvFdjN
-	 jmXiyCviOMEsm9LlBWCtj3/uDj/P+xVtzXa5GxPptRT6A6mu9zeSr9IaftBm62J93D
-	 lOT5j2zcRpwj8xpII81d8GKj5VrE7roCvVexs1QNC9vWSKgqyK9perjj1sWOt7ZsZL
-	 9Jw1gX3Ar7oWb5oR70vczxmzyYDIXSnZKvOyiz6bMjnCV2luohpiUDTKau1JaMY56b
-	 GZ1cyyga/nHaA==
-Date: Fri, 18 Dec 2026 18:27:20 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261218-elephant-scribing-a7eee8b9452a@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qzWnqo6l
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lb6F431c4IbYrROhn6P94rmsgQfbPI1B7EMRN4TJVMA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797618536; v=1; x=1798223336;
+ b=qzWnqo6leGrko3XuJdKcOjKfHOO4vNtyH88A7Kr6FPO/ce7BcGjGAokZlQM8t/8CRoTc2oOu
+ rHKkSyPIF6z1VgT1YusC5Tkl2yGPpiqjr8x8o07GAAtkVEiEwR7bfukFjdSschLw9rH55xH7dCQ
+ Dj5j891+q2rwRp43wBlY6eI0=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 77d6a07203e428db;
+	Fri, 18 Dec 2026 18:28:56 +0000
+X-Mizu-Trace-ID: 77d6a07203e428db
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,71 +55,95 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="xuNOvYrHD9SW7Gds"
-Content-Disposition: inline
-In-Reply-To: <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
-
---xuNOvYrHD9SW7Gds
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 02:28:12 +0800
+Message-Id: <DNO2KMRIEQLP.3QE7OJQPOYWHR@linux.dev>
+To: "Conor Dooley" <conor@kernel.org>, "Ze Huang" <huang.ze@linux.dev>
+Cc: <sashiko-reviews@lists.linux.dev>, <linux-gpio@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 3/4] riscv: dts: canaan: Add GPIO controllers for
+ K230
+From: "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
+ <20261217-zehuang-k230-b4-gpio-v2-3-e12d4ad43fe9@linux.dev>
+ <sashiko-outbox-273577@kernel.org> <DNO07NW9HB6E.3NMNNEM2WLND1@linux.dev>
+ <20261218-ferocity-boxcar-c5f2c38ed41f@spud>
+In-Reply-To: <20261218-ferocity-boxcar-c5f2c38ed41f@spud>
 
-On Thu, Dec 17, 2026 at 12:52:59PM +0000, Arthur Saylor wrote:
-> On Thu, Dec 17, 2026 at 01:00:03PM +0100, Heiko Stuebner wrote:
-> > I _think_ this could also be one of these cases, where just an existing
-> > thing was copied.
+On Sat Dec 19, 2026 at 2:25 AM CST, Conor Dooley wrote:
+> On Sat, Dec 19, 2026 at 12:37:13AM +0800, Ze Huang wrote:
+>> On Thu Dec 17, 2026 at 1:12 AM CST, sashiko-bot wrote:
+>> > Thank you for your contribution! Sashiko AI review found 2 potential
+>> > issues to consider:
+>> > - [Medium] riscv: dts: canaan: omit RST_GPIO_DB reset in K230 gpio0 an=
+d
+>> >   gpio1
+>> > - [Low] riscv: dts: canaan: gpio0 and gpio1 placed out of unit-address
+>> >   order
+>> > --
+>> >
+>> > commit a3f36fc468895deacb7f114590b68cc89220b5cd
+>> > Author: Ze Huang <huang.ze@linux.dev>
+>> >
+>> > riscv: dts: canaan: Add GPIO controllers for K230
+>> >
+>> > This commit adds the gpio0 and gpio1 DesignWare APB GPIO controller no=
+des
+>> > to the Canaan K230 SoC devicetree, mapping their 32 lines each to the
+>> > pinctrl controller via gpio-ranges.
+>> >
+>> >> diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/d=
+ts/canaan/k230.dtsi
+>> >> index 6dcb628a960b0..86929ad3c5286 100644
+>> >> --- a/arch/riscv/boot/dts/canaan/k230.dtsi
+>> >> +++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+>> >> @@ -109,6 +109,118 @@ sysclk: clock-controller@91102000 {
+>> >>  			#clock-cells =3D <1>;
+>> >>  		};
+>> >> =20
+>> >> +		gpio0: gpio@9140b000 {
+>> >> +			compatible =3D "canaan,k230-gpio", "snps,dw-apb-gpio";
+>> >> +			reg =3D <0x0 0x9140b000 0x0 0x1000>;
+>> >> +			#address-cells =3D <1>;
+>> >> +			#size-cells =3D <0>;
+>> >> +			clocks =3D <&sysclk K230_LS_GPIO_APB_GATE>,
+>> >> +				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
+>> >> +			clock-names =3D "bus", "db";
+>> >> +			resets =3D <&rst RST_GPIO_APB>;
+>> >
+>> > [Severity: Medium]
+>> > Should gpio0 and gpio1 also specify RST_GPIO_DB alongside RST_GPIO_APB=
+?
+>> >
+>> > Both nodes wire K230_LS_GPIO_DEBOUNCE_RATE and gpio-dwapb exposes
+>> > hardware debounce in dwapb_gpio_set_debounce(), while reset-k230.c
+>> > defines RST_GPIO_DB as a separate reset line from RST_GPIO_APB.
+>> >
+>> > Nothing in the kernel deasserts RST_GPIO_DB.  If a bootloader or kexec
+>> > leaves it asserted, debounced GPIO inputs and interrupts remain held i=
+n
+>> > reset even though PIN_CONFIG_INPUT_DEBOUNCE succeeds.
+>> >
+>> > The v1 discussion noted that hardware reset defaults deassert
+>> > gpio_db_resetn, though that does not guarantee its state across
+>> > bootloader or kexec transitions and leaves the devicetree incomplete.
+>> >
+>> > Supporting both resets requires raising resets maxItems in
+>> > Documentation/devicetree/bindings/gpio/snps,dw-apb-gpio.yaml and
+>> > switching dwapb_get_reset() in drivers/gpio/gpio-dwapb.c to a shared
+>> > reset array.
+>>=20
+>> As discussed in v1, I'd leave RST_GPIO_DB out of this series. The K230
+>> TRM says the debounce reset is deasserted at hardware reset, and I
+>> didn't find any code that changes it in the public CanMV-K230 boot
+>> firmware sources I checked.
+>
+> Probably worth at least noting it somewhere, maybe under the --- line if
+> you consider it not worth committing, so that sashiko isn't complaining
+> on every iteration about this.
 >=20
-> Hi Heiko,
->=20
-> Thanks, that's a fair point.
->=20
-> I looked a bit further into the history of the board. XiGuaPi appears
-> to be a community-driven DIY hardware project in China, originally
-> offered through small group buys [1]. There may not be a conventional
-> company or commercial brand behind it.
->=20
-> One possible explanation for the name is that the organizer's online
-> handle contains "=E5=8A=AA=E5=8A=9B" (Nu Li in Mandarin), whose initials =
-are "NL".
-> The same name also appears in the project's official QQ group (a
-> Chinese messaging platform), where the firmware repository [2] was
-> shared as the official source.
->=20
-> This is only a possible explanation, though, and I haven't been able
-> to confirm the origin of the name directly.
->=20
-> The NLnet name dates back to the original board support in April 2023
-> [3]. I'd prefer to retain the existing compatible for consistency with
-> downstream users, provided the prefix is appropriate.
->=20
-> Given the community-driven nature of this project, how would you
-> suggest we handle the vendor prefix in this case?
 
-To be quite honest, I don't know. Geert suggested using the Mandarin
-characters when I mentioned this on the dt irc channel but I dunno
-about that precedent. Maybe just use "nuli"?
-
-
->=20
-> Thanks,
-> Arthur
->=20
-> [1] https://www.right.com.cn/forum/thread-8302811-1-1.html
-> [2] https://github.com/6ang996/lede/tree/rk356x-xgp_support
-> [3] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
-9aabd02922
-
---xuNOvYrHD9SW7Gds
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV7CAAKCRB4tDGHoIJi
-0kftAQDcsvTknYQrk24sVbhNdEzKi3GmWDYPpA3M4IVXdtcXFwEA9U4oBlRwEyeL
-ANQ0B7tzg3mOcsO7PzbMWGM2YgBJjAI=
-=maMn
------END PGP SIGNATURE-----
-
---xuNOvYrHD9SW7Gds--
+Thank you Conor, I'll note.
