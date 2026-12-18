@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797635587;
-	b=Ff1Vfd4m0x3JKIjsqOHjRwVOfmLIXwsGTTRn4mJ2hnOZFlfT3dnxfuKgCa49RPZvMZyi
-	 8Yp3tXrcKfkFB6rmmmHFbVpXZ6X6v0/kspBv90Qp5KDFkcPMS0jD5PGx6Y56l2wU70tZM
-	 6+yyg52slLN7AnI2Jj/eNd1DdE3rDam/mywT45EOgIfkYGGAf8ztXnc8gllPxfvxEOdGj
-	 SPWUiAQa1U0rMYQl/oLBx71Oo+r2A4b6w8XXBZSt8RrRJs6cvHTtqwEtCq9U0Wheym9Hm
-	 4styCYDU+Skl4grEK6B/Qd9uO0fhO3JxGGqodVtZZuofeQIz6fbk028gdtcYnd0ASLQ==
+	t=1797635585;
+	b=BDxGvrug4w081A1wDOLjv+VngDWX3KZjz9n3kgGoJcwzNRzAPGeGPq/p5YwDDZWZN4ZU
+	 47hyGuIgbZam1SJX+GTOblS3oEhZu3onMGiXuoXdKMJXocMzDYCCSVDsULXzZNTIVFHik
+	 PFDdvHzyQJVbCcLmQDL5TmXSb+R19W/SXBXsama2501lK51yhCZl+pjbYzxsbV9wNPQcs
+	 wlpAhQdKiRPPdDOsV2v6PTRk/4kiLZcuwX0C63BPNNPfAAq/EFQ/SQ/9CkWG89xp378TV
+	 S+4b9kt6m24dOarrR773Nz/ypKOCMvWVSrOZ29FT0f1H4Ahafp4FUBO4lGFbWwi+Omg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797635587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797635585;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Uqnc1GX7nIMDP2osbNalOQcizuk92nV8PR+9rs0jkc0=;
-	b=Z4Oep5B9tA2e1xtBYc2JeLmCcHyGJLKbISz2zqZWMVblell38brT6iwsmrLgsj7k5oaZ
-	 fyDR0dQKf0WnwCT2F6CEvQ5/ImSXsXQo/SipaeRCR8yQyvTBpy58ywnP7b9Pj4e4VLdWC
-	 mD1+b5QS2y7Spw1NGOmW23/OVXyjfXnMGNGFXUf+j0WecacTp+TlG1kvoc+XuJXoZTAJR
-	 LcAC2m+s2e8DZ1AiuREqQa+VvuvGTLGzF8hhXTXOuu5LeJj2HEPY+OwbzLgr/KUC4q0qw
-	 BrZZr4lzW2Jhz52Vc7iYx3F6WxNBCaM0dWMZ5lB4b6AqAbt0LJVSponFOUSlqcTMZaA==
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
+	b=yoMdJlOSa8RoT9BtsTbUv4s8YvzSJCph4U70moIOnWmZV05kc0nMUs7FxVEDxawpn9Sr
+	 lkWxKnQ3I9vYfs9K+Y+zfS04JYPobZjz8zytUPh+gQSJUHNfswZYrtenMoakBYcGvIicB
+	 v9eMM3O5ub9qW9n52Blkd6PFNLp9oiHTRJzVlVf1fV2GzDRWBC3v+WHSLlDJjz7/MYGLD
+	 p9NOe+MjI8rHMUg6tSXqw3dvjX/5lpNNRVG9dKQBwdlZ8uqxtiozTy5v+UMNLP49ArR2O
+	 SR43u4YmfGqNzfhVzyj7mOeHmUl7FgKKOXglN5q3bYx5Me5m1PDZzJ7FgvCWOt5GhPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvZj4O0q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WCv/Sb0u";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E1860785D5;
-	Fri, 18 Dec 2026 23:13:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD01360A380E;
+	Fri, 18 Dec 2026 23:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvZj4O0q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCv/Sb0u
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797635587;
-	b=woW6YoIVgL4Aya66B+Mwax5TOx4E650yYZZgT2yL6PFZik3A8q/4mwiHm772GBWJEzy+
-	 Miy1TvKSBs6DH37btjBhjtxS3ZW8KcpeG6Aoh00DO23K+PMe8ph4htX1qWLtP2FDg3mVL
-	 sgEf9PDX2TrjnN8cjsX/lA3yF1BygHuaUB/2YhIGSJm9E4rE6z/EJXQRqG+NIyBGaWkXo
-	 3jv1Gl+LyUOa0OFu4xVVipnd//+6DURkoEzxQ8AyxHQ+2T4b5kudeZtB0uFw8QFdQUxTW
-	 d9KapXbKROmVMkOX9uk0EH+GrsLGg+KRFZKGrmCfsdT4Ps5Da851FMIpcwegoTjyaeQ==
+	t=1797635585;
+	b=EVerdrTQqoa1WQKUZ2pHrfPrpz1bCMoanlfY4D03o5/m6xOwp7JIYHDBPH7bm0aWVNY7
+	 mjVGF6fMqRfnw/sbyFIMnF7jWzJ4lYv0PSsbRsATUm39nKFcFGlllChXwDz8LA7eJNLH+
+	 by9Glv18C8oOzJbZQ3SmQnHs+KSN89AAAO8S+5nE7lSskEuqFCuhwYo5dOT1LrpmTTpLP
+	 oE84JuA2X/hWjA+i+T20ETlivZw5AGkTdYzt/6Fp+W/fyLwwreGASN8CVuK2NXRjqp/rT
+	 0OFTAcqmV6gTRPFP1tjMeXmumssUY0wWVSPj0y9vca7AMR13HqqXQRwRFD1ZWio8RUQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635587;
+	c=relaxed/relaxed; t=1797635585;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Uqnc1GX7nIMDP2osbNalOQcizuk92nV8PR+9rs0jkc0=;
-	b=VSEwbjEgVYnmpyMm56qh+1+voRowI996A9yichGBENL2ZM+lyKiprv1JxGcWykVzOK6+
-	 nj8q2yzIlm6QsN7nSgjLnOFQ49tvQZMkV50/yEhVtTu5MqNfY8HyOJldQNwLiiKY9FEgo
-	 tH9LyLGDOESBC68GaJ9Q9i7Jf1gTVdIuzA8YyGOBwDQGAlGyTkjB2MAprrPJ8Vkszn9qx
-	 ehsQHT9fmwHfPBTVwbDdn9NTr/pCOCzzmW5a3ui3+LrQEwgLdezLYGBvsvMkkdma2GJMY
-	 O2TxXDqw0hC4l+jOzymjC1teo0VZxScIRlaAwzJnW2/QU807uKxE0rmxPsHom2WaVdw==
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
+	b=FHJgcV4zHhbW6wdfymuzqONtctGC7sP0NO5M4SKn2HBMos1KA+BjTu/wlucu1XFWfWR/
+	 9EkmArDgOzZSi8ajcVSJbOSO0uOuG9F0y8cB9PyaYLyPDUal2UD6BLg++GXAKY32uC+Xi
+	 MWDSoPX7+1RXPLSizuvlEZqGLAhdPvXPgTFM7JSYkmvMncy/thGFF6BWIUSdSlZSkuE/T
+	 YlO/13KdVkBHmueF1E7fW7JY30FylJqZ+hxdMZBA8mSSkgmqa05FtPpD9f0PFdVeDsLlD
+	 4ySv66S4R0miohVYtQm7+PWb9AXNi2ng6Fq5byzL3OLHIV7pJAi5g7OKq4tcTSsJjrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E128E1F008B5;
-	Fri, 18 Dec 2026 23:12:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E167E1F008B0;
+	Fri, 18 Dec 2026 23:12:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797635587;
-	bh=Uqnc1GX7nIMDP2osbNalOQcizuk92nV8PR+9rs0jkc0=;
+	s=k20260515; t=1797635585;
+	bh=KrjUKVLbW516McBsxhwPsIp2wcWQiKfXmpbP7A3O5Hk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LvZj4O0qtOg9Gz+BAbyfGM41xnWS7srD5UPJoD8FGONDfNzxirntiWCoRZDg0/dML
-	 jM2r7I/RUmh3u5tNq5iCetM86JEfcYO66btRqHb9bDGW2qthLtXcAFkCokilDWm2z0
-	 REig6jYLjD1hS44+PYG6wjxJAtAe4tIIzonXgsdOSyO00HmX8zjZQU7smk1i9G1ZJO
-	 uU6eRVeN3mPkV0gwnaxbBjXCY2rNxW47Xq17awmuvqkfBHr8Ao433tAocYSP0wPiOL
-	 kwLZmHe4G7PWS3Obz/c4A/58PprVpPofTpqMpwksdY14Gn13iQDfq7kW3p3t1/HKmk
-	 st/5+EA55NdbQ==
+	b=WCv/Sb0uz50iaZMJz5v5qMgSkgWw0J3eNDInDgApRIrE41PQR1FhaJKdKEXmKhOhs
+	 I8+UG3uyu/alOGLCR/a9ekfDTsAZ50QiRSk34pLzfUqo0FQQN4n4ZokjLM0fmh6qfI
+	 d8mKdT6kRPwb0vw6OuuUhbCVn5tAORTwtz2xxDOmCzVBWaoK7Rxx3xK5SHrOVIZukV
+	 TZwxPBjwx6RLaEDuBfQJixqigt4Lwur/IN+XO9ecLnzEofMtHBIYXdxumbyzFZd32y
+	 okk/kmrC0V/lXEzyh9C9lUEE3GmCz+cBNHs+vEQly07iGVSGpSCpnfhUbKCJIyUkGq
+	 l3zf9fP5ILuxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8AD4C5562D;
-	Fri, 18 Dec 2026 23:12:29 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 727855560D;
+	Fri, 18 Dec 2026 23:12:27 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:12:32 +0200
-Subject: [PATCH v16 66/70] arm64: dts: qcom: msm8998: wire up the GFX CPR
+Date: Sat, 19 Dec 2026 01:12:23 +0200
+Subject: [PATCH v16 57/70] arm64: dts: qcom: sdm660: use the SDM660 GPU
+ bandwidth
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-cpr3-gfx-v16-66-34de6f321794@oss.qualcomm.com>
+Message-Id: <20261219-cpr3-gfx-v16-57-34de6f321794@oss.qualcomm.com>
 References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 In-Reply-To: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
@@ -116,16 +117,16 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, mfd@lists.linux.dev, 
  linux-clk@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9695;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2715;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=NygLTaBPi/LYswjyq1EYidLQ1a9978MK4QsPBi5PH/g=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3HjS7aKpZzPx9L74+enUfmR0flhTHgcI5id
- +YfLMbXbmCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9xwAKCRCLPIo+Aiko
- 1ScSB/96SAUIREQZfqoIFMtfM0F3cXgXtStNDcyr+AOK+o6zI24SqM+umGNdYUMbg5CbfQiCmgu
- 0e97zGikFTkA+hdOwEPM27T+JlebMLOv0Au+HCDjnahJoQ3xk9ZoyoVCzCTI8GGm2kelgIOLknG
- b/Kz72Gk5mwnspUsVYA68sRVBpRqizsE2iy/By7t2f+OiHMOni/ze/0bjwtWicUdyTyxgRYUbY8
- v1CY89nhxWK6BeGlvrPHOiWUDal5hCW3kbUoL+W0WPU/qOicF0w8s7OT3wU9xEonqOb/3/AdFYJ
- KAOHKgH4vawSgQ/CBqEprrBTfs98iCyq70hasYph5WfSpwzS
+ bh=dsst+E1wj1Y4hX9HzY82VNREA0JhKYvqv62SCU1iafc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJb3C/RVS/L9U2MznYnzuLORjp2c9EDNP5eR00
+ 7PJvi0WDtOJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayW9wgAKCRCLPIo+Aiko
+ 1XCCB/4ok3FHF+Mqn7z0VmRDs7w7E5+TLZLDpezcLb8y+fuWJAJ/Xy8HjLmjOxhPOl0JiVkWzBL
+ oiLtvKJtwU8YpxWbFmF8icz8u0+yaGKz3ZF/LpxV9U5bh7DAfgPyDhyKRMk1uOuk5/6fRPsXxGS
+ 4v++cA/lUdZDHmllkN01aKwHkxRuzr0o/xzTqudJ39j0yNo4FiVK3YXYjLCpRYrTTziqDI2EY6U
+ ILPjivwEySJJlEEoq374WGiP6HOoTlZ0czPCVbopT9ce1Jq7j/zQhYwrHh04MBqzlraWAP/TCnQ
+ FG6ttk49wBPcZMKTrz3XWCjhgnas1GiE2RbfYx436uU6u9+j
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -136,326 +137,92 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The GPU only votes MX levels: the GFX rail stays at whatever voltage the
-regulator was left at, the GX GDSC is left to the SMMU, and some MX votes
-are lower than the vendor ones (257, 342, 515 and 670 MHz). 180 MHz, the
-lowest level the vendor kernel uses, is missing.
+The SDM660 GPU OPP table carries the DDR bandwidth of the SDM630 GPU,
+which sits on a slower bus table: at 266 and 160 MHz the vendor kernel
+votes 2.2 and 1.6 GB/s, but the table asks for 1.6 and 1.2 GB/s. The
+commented-out levels above them carry the SDM630 values too, up to
+5.4 GB/s where the vendor top level votes 7.2 GB/s.
 
-Add the GFX CPR4 controller, its fuse cells and OPP table, make the GPU
-vote the GX, CPR and MX domains with the vendor CPR corner and MX level
-of each frequency, and add the 180 MHz OPP. Every MSM8998 board has its
-VDD_GFX on PM8005 S1, so supply the controller from it on all of them.
+Use the bus-max of each level from the vendor SDM660 table, for the
+commented-out levels too.
 
+Fixes: 05aa0eb325c9 ("arm64: dts: qcom: sdm660: Make the DTS an overlay on top of 630")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi    |   4 +
- arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts    |   4 +
- arch/arm64/boot/dts/qcom/msm8998-mtp.dts           |   4 +
- .../boot/dts/qcom/msm8998-oneplus-common.dtsi      |   5 +
- .../boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi |   4 +
- arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts  |   4 +
- arch/arm64/boot/dts/qcom/msm8998.dtsi              | 147 +++++++++++++++++++--
- 7 files changed, 164 insertions(+), 8 deletions(-)
+ arch/arm64/boot/dts/qcom/sdm660.dtsi | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi b/arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi
-index 157c4f04564b..9804d6a98dba 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8998-clamshell.dtsi
-@@ -93,6 +93,10 @@ &cpu7 {
- 	cpu-idle-states = <&big_cpu_sleep_1>;
- };
+diff --git a/arch/arm64/boot/dts/qcom/sdm660.dtsi b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+index c171739c3210..42e6495fbc60 100644
+--- a/arch/arm64/boot/dts/qcom/sdm660.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm660.dtsi
+@@ -57,7 +57,7 @@ gpu_sdm660_opp_table: opp-table {
+ 		opp-750000000 {
+ 			opp-hz = /bits/ 64 <750000000>;
+ 			opp-level = <RPM_SMD_LEVEL_TURBO>;
+-			opp-peak-kBps = <5412000>;
++			opp-peak-kBps = <7216000>;
+ 			opp-supported-hw = <0xCHECKME>;
+ 		};
  
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- /*
-  * If EFIFB is used, enabling MMCC will cause important MMSS clocks to be cleaned
-  * up, because as far as Linux is concerned - they are unused. Disable it by default
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts b/arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts
-index f5558495cb02..975a08625249 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8998-fxtec-pro1.dts
-@@ -317,6 +317,10 @@ &funnel5 {
- 	/* FIXME: Figure out why clock late_initcall crashes the board with this enabled. */
- };
+@@ -68,35 +68,35 @@ opp-750000000 {
+ 		opp-700000000 {
+ 			opp-hz = /bits/ 64 <700000000>;
+ 			opp-level = <RPM_SMD_LEVEL_TURBO>;
+-			opp-peak-kBps = <5184000>;
++			opp-peak-kBps = <7216000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- &pcie0 {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-mtp.dts b/arch/arm64/boot/dts/qcom/msm8998-mtp.dts
-index ad425267e902..dbd0374e2392 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8998-mtp.dts
-@@ -132,6 +132,10 @@ &funnel5 {
- 	/* FIXME: Figure out why clock late_initcall crashes the board with this enabled. */
- };
+ 		opp-647000000 {
+ 			opp-hz = /bits/ 64 <647000000>;
+ 			opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
+-			opp-peak-kBps = <4068000>;
++			opp-peak-kBps = <6220000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- &pcie0 {
- 	status = "okay";
- };
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi
-index e6a69d942a4a..14ca9de88fb6 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi
-@@ -140,6 +140,11 @@ vph_pwr: vph-pwr-regulator {
- &adsp_mem {
- 	reg = <0x0 0x8b200000 0x0 0x1e00000>;
- };
-+
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- &mpss_mem {
- 	reg = <0x0 0x8d000000 0x0 0x7000000>;
- };
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi b/arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi
-index 04d4741cdb5f..7b3eb78c52d6 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8998-sony-xperia-yoshino.dtsi
-@@ -267,6 +267,10 @@ proximity@29 {
+ 		opp-588000000 {
+ 			opp-hz = /bits/ 64 <588000000>;
+ 			opp-level = <RPM_SMD_LEVEL_NOM>;
+-			opp-peak-kBps = <3072000>;
++			opp-peak-kBps = <6220000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 
+ 		opp-465000000 {
+ 			opp-hz = /bits/ 64 <465000000>;
+ 			opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
+-			opp-peak-kBps = <2724000>;
++			opp-peak-kBps = <5412000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 
+ 		opp-370000000 {
+ 			opp-hz = /bits/ 64 <370000000>;
+ 			opp-level = <RPM_SMD_LEVEL_SVS>;
+-			opp-peak-kBps = <2188000>;
++			opp-peak-kBps = <4068000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 		*/
+@@ -104,14 +104,14 @@ opp-370000000 {
+ 		opp-266000000 {
+ 			opp-hz = /bits/ 64 <266000000>;
+ 			opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
+-			opp-peak-kBps = <1648000>;
++			opp-peak-kBps = <2188000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
+ 
+ 		opp-160000000 {
+ 			opp-hz = /bits/ 64 <160000000>;
+ 			opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
+-			opp-peak-kBps = <1200000>;
++			opp-peak-kBps = <1648000>;
+ 			opp-supported-hw = <0xff>;
+ 		};
  	};
- };
- 
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- &ibb {
- 	regulator-min-microamp = <800000>;
- 	regulator-max-microamp = <800000>;
-diff --git a/arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts b/arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts
-index 69528771eda2..17d6abe6190a 100644
---- a/arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8998-xiaomi-sagit.dts
-@@ -257,6 +257,10 @@ &blsp2_uart1 {
- 	status = "okay";
- };
- 
-+&gfx_cpr {
-+	vdd-supply = <&pm8005_s1>;
-+};
-+
- &pm8005_regulators {
- 	compatible = "qcom,pm8005-regulators";
- 
-diff --git a/arch/arm64/boot/dts/qcom/msm8998.dtsi b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-index 9ebf2b9c151f..6117062bac79 100644
---- a/arch/arm64/boot/dts/qcom/msm8998.dtsi
-+++ b/arch/arm64/boot/dts/qcom/msm8998.dtsi
-@@ -1643,6 +1643,56 @@ cpr_force_highest_corner: cpr-force-highest-corner@325 {
- 				reg = <0x325 0x1>;
- 				bits = <5 1>;
- 			};
-+
-+			cpr_gfx_fuse_revision: cpr-gfx-fusing-rev@13e {
-+				reg = <0x13e 0x1>;
-+				bits = <0 3>;
-+			};
-+
-+			cpr_gfx_limitation: cpr-gfx-limitation@14d {
-+				reg = <0x14d 0x1>;
-+				bits = <6 2>;
-+			};
-+
-+			cpr_gfx_init_voltage1: cpr-gfx-init-voltage1@20c {
-+				reg = <0x20c 0x2>;
-+				bits = <7 5>;
-+			};
-+
-+			cpr_gfx_init_voltage2: cpr-gfx-init-voltage2@20c {
-+				reg = <0x20c 0x1>;
-+				bits = <2 5>;
-+			};
-+
-+			cpr_gfx_init_voltage3: cpr-gfx-init-voltage3@20b {
-+				reg = <0x20b 0x2>;
-+				bits = <5 5>;
-+			};
-+
-+			cpr_gfx_init_voltage4: cpr-gfx-init-voltage4@20b {
-+				reg = <0x20b 0x1>;
-+				bits = <0 5>;
-+			};
-+
-+			cpr_gfx_offset_voltage1: cpr-gfx-offset-voltage1@20f {
-+				reg = <0x20f 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			cpr_gfx_offset_voltage2: cpr-gfx-offset-voltage2@20e {
-+				reg = <0x20e 0x1>;
-+				bits = <4 4>;
-+			};
-+
-+			cpr_gfx_offset_voltage3: cpr-gfx-offset-voltage3@20e {
-+				reg = <0x20e 0x1>;
-+				bits = <0 4>;
-+			};
-+
-+			cpr_gfx_offset_voltage4: cpr-gfx-offset-voltage4@20d {
-+				reg = <0x20d 0x1>;
-+				bits = <4 4>;
-+			};
- 		};
- 
- 		tsens0: thermal@10ab000 {
-@@ -2330,50 +2380,60 @@ adreno_gpu: gpu@5000000 {
- 			interrupts = <GIC_SPI 300 IRQ_TYPE_LEVEL_HIGH>;
- 			iommus = <&adreno_smmu 0>;
- 			operating-points-v2 = <&gpu_opp_table>;
--			power-domains = <&rpmpd RPMPD_VDDMX>;
-+			power-domains = <&gpucc GPU_GX_GDSC>,
-+					<&gfx_cpr>,
-+					<&rpmpd RPMPD_VDDMX>;
-+			power-domain-names = "gx", "cpr", "mx";
- 			status = "disabled";
- 
- 			gpu_opp_table: opp-table {
- 				compatible = "operating-points-v2";
-+
- 				opp-710000097 {
- 					opp-hz = /bits/ 64 <710000097>;
--					opp-level = <RPM_SMD_LEVEL_TURBO>;
-+					required-opps = <&gfx_cpr_opp8>, <&rpmpd_opp_turbo>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-670000048 {
- 					opp-hz = /bits/ 64 <670000048>;
--					opp-level = <RPM_SMD_LEVEL_NOM_PLUS>;
-+					required-opps = <&gfx_cpr_opp7>, <&rpmpd_opp_turbo>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-596000097 {
- 					opp-hz = /bits/ 64 <596000097>;
--					opp-level = <RPM_SMD_LEVEL_NOM>;
-+					required-opps = <&gfx_cpr_opp6>, <&rpmpd_opp_nom>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-515000097 {
- 					opp-hz = /bits/ 64 <515000097>;
--					opp-level = <RPM_SMD_LEVEL_SVS_PLUS>;
-+					required-opps = <&gfx_cpr_opp5>, <&rpmpd_opp_nom>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-414000000 {
- 					opp-hz = /bits/ 64 <414000000>;
--					opp-level = <RPM_SMD_LEVEL_SVS>;
-+					required-opps = <&gfx_cpr_opp4>, <&rpmpd_opp_svs>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-342000000 {
- 					opp-hz = /bits/ 64 <342000000>;
--					opp-level = <RPM_SMD_LEVEL_LOW_SVS>;
-+					required-opps = <&gfx_cpr_opp3>, <&rpmpd_opp_svs>;
- 					opp-supported-hw = <0xff>;
- 				};
- 
- 				opp-257000000 {
- 					opp-hz = /bits/ 64 <257000000>;
--					opp-level = <RPM_SMD_LEVEL_MIN_SVS>;
-+					required-opps = <&gfx_cpr_opp2>, <&rpmpd_opp_svs>;
-+					opp-supported-hw = <0xff>;
-+				};
-+
-+				opp-180000000 {
-+					opp-hz = /bits/ 64 <180000000>;
-+					required-opps = <&gfx_cpr_opp1>, <&rpmpd_opp_svs>;
- 					opp-supported-hw = <0xff>;
- 				};
- 			};
-@@ -2404,6 +2464,77 @@ adreno_smmu: iommu@5040000 {
- 			power-domains = <&gpucc GPU_GX_GDSC>;
- 		};
- 
-+		gfx_cpr: power-controller@5061000 {
-+			compatible = "qcom,msm8998-cpr4-gfx";
-+			reg = <0x05061000 0x4000>;
-+			interrupts = <GIC_SPI 285 IRQ_TYPE_EDGE_RISING>;
-+			clocks = <&gpucc RBCPR_CLK>;
-+			clock-names = "core";
-+			#power-domain-cells = <0>;
-+			operating-points-v2 = <&gfx_cpr_opp_table>;
-+
-+			acc-syscon = <&tcsr_regs_2>;
-+
-+			nvmem-cells = <&cpr_gfx_fuse_revision>,
-+				      <&cpr_gfx_limitation>,
-+				      <&cpr_force_highest_corner>,
-+				      <&cpr_gfx_init_voltage1>,
-+				      <&cpr_gfx_init_voltage2>,
-+				      <&cpr_gfx_init_voltage3>,
-+				      <&cpr_gfx_init_voltage4>,
-+				      <&cpr_gfx_offset_voltage1>,
-+				      <&cpr_gfx_offset_voltage2>,
-+				      <&cpr_gfx_offset_voltage3>,
-+				      <&cpr_gfx_offset_voltage4>;
-+			nvmem-cell-names = "cpr_fuse_revision",
-+					   "cpr_limitation",
-+					   "cpr_force_highest_corner",
-+					   "cpr_init_voltage1",
-+					   "cpr_init_voltage2",
-+					   "cpr_init_voltage3",
-+					   "cpr_init_voltage4",
-+					   "cpr_offset_voltage1",
-+					   "cpr_offset_voltage2",
-+					   "cpr_offset_voltage3",
-+					   "cpr_offset_voltage4";
-+
-+			gfx_cpr_opp_table: opp-table-cpr {
-+				compatible = "operating-points-v2";
-+
-+				gfx_cpr_opp1: opp1 {
-+					opp-level = <1>;
-+				};
-+
-+				gfx_cpr_opp2: opp2 {
-+					opp-level = <2>;
-+				};
-+
-+				gfx_cpr_opp3: opp3 {
-+					opp-level = <3>;
-+				};
-+
-+				gfx_cpr_opp4: opp4 {
-+					opp-level = <4>;
-+				};
-+
-+				gfx_cpr_opp5: opp5 {
-+					opp-level = <5>;
-+				};
-+
-+				gfx_cpr_opp6: opp6 {
-+					opp-level = <6>;
-+				};
-+
-+				gfx_cpr_opp7: opp7 {
-+					opp-level = <7>;
-+				};
-+
-+				gfx_cpr_opp8: opp8 {
-+					opp-level = <8>;
-+				};
-+			};
-+		};
-+
- 		gpucc: clock-controller@5065000 {
- 			compatible = "qcom,msm8998-gpucc";
- 			#clock-cells = <1>;
 
 -- 
 2.47.3
