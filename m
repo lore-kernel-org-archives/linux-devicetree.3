@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692265;
-	b=SdXfe0+CpWwXGBBCZ0g/9VvM2Ecfu7lEn7mQGZsySTHGuBpl26NpHHyIXGF1A89UPhKD
-	 q4VK1ga5nuerFzK9V0qkJKxnnqWIFJFS0ug+eSylWjrtGfav3he0aC9VccU7kgjQ6BeMy
-	 CNkLh2RDjG65ZarV5dnraxKlf2s82XXxkOwvCKPimnFpty1tdk6qn8GKkLjFRFapM5TC5
-	 woZ7mmTMxPwYfiQByxgpSh1+owa7M732O73kTjX1HsJnmNyv2C/11PkY7O4XUyZ4xi2pC
-	 N6jY01qdwtE//ivJ3sfZvYWXi4HWkGpFBuUt5QYY83qguToR9VxdqCtbzzwO0HAm1iQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2uWJI77ENy3nTKtO9PAL50JeG4bvIzhhNfq154STVHI=;
-	b=IB9dyz3UsZW4xod77Znp67LXukL+aymQHmOBIgAc5VhyxQMu844MCAvCYHCltnMjel1W
-	 aj2oM5KVXPfNuLEG87b7rYxJEsS3dHWM9Sk3syMBYsmc7ptlMHPwHPJPrSVOSjyAQ4q4T
-	 OipzWnrzyXpWLtCi3DzNg91aiZfua0Mc8ft7TlftL7zE2jrEgtDVk/eSaJt77IEtvMci9
-	 1ffekpncCiwswnkp7qplOm+IYN+wdTrextoDppthmkKwSm2v5g7OXQC2CPWJk8FSDTUCy
-	 c/mPyRyj4xsVvN1oSrCKGB1Am2DqYbDre0W/oqoqCZniy/Jb+Bhk++u+HaxEsC43eeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJonOwWP;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797692761;
+	b=h3eADLujE/9Wp/U94oECnE8sW7XzThNxUnV2k6zCcTA4QXswaXnhHCM49urFnQGufFTW
+	 qcTh1w5CvfKjKtA9bjKCXIiUyBxR3dd14eSqJpjdMIr4V7DF7jCt/EcEaO8P2uymN+rhw
+	 MZ9uEATLEPUBOsa+NvDSt5SnENJt+Ui2LT+FBe/UR1o2L6MUn+4/58yw5nH/32CO/7LOs
+	 VFIvGl1N1Ls5E/1DW8VawTQZ/WiIAUjOGceCIdjzdYsuaf7sWnvD3kg3a5anrnVg9l3xm
+	 4hZ2ralzWngXVGVhwzUnIgBFwufULALol1BaGImEMOaT1s73snNLxphx6AN+LFILkJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797692761;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2EgEx6SKeIo/Tfzm1LKZ+fayZGcZiFljjHJfLC5TKK0=;
+	b=0HDqmD8EdK/pkdCsx4ihOwjU2cu9wCwjTBCCga/XF/xGB/iDVcbENU3920fNE5nZh5yl
+	 bIlaOnR+4jq5QL/ubWVZXupo6y76lfSFTDFuHIHoaICuStGp9ctGD6omXzP03/Kg4qxPd
+	 cW/Eb8PCkGqYHkYuRk2yY8Um/zfdZa6MSsDZbrTBv5mxRQO4i1y9W5P1pPDN4xIJnFFc/
+	 vjYG2+f8zHYhhbFll1SwNGXrwJInEjydsIKf3DdANp+IX6NxyJilMjhrvlrKtB8wX70wd
+	 P3jVhfxNwxcVf2zM88y0CUjszLvp/qzbnoV1/q0R2stt4a+WzgIXHlvyaRnEsrQYqsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoQyquxZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD56F606A333;
+	Sat, 19 Dec 2026 15:06:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoQyquxZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797692761;
+	b=CYfu1qGkYEArPLH4qldfO0wFz/3GNcQlS5UG9nQ5ZDpkfkS5cAA1csKGLMqOWTN9WOk1
+	 5bX0RWCkyM3g0hx4ns4JtbcdrKU5Iy6UwS9XlCfjjOI6T3lvbo/0Md0sPQ/3hGxNBLGwu
+	 RfSBx3nuEe+5qKgHpu7NrpeG9ED0mHlkAanPY424XSOdR/3llu9vqEnUqCY+qyOaG0pYx
+	 fxRc1MipTnFHb5a8oH/mDF22kqKNFcKU60xf5/u1GBOL/gfFKKWV1hd9a0pGLeC0lC5jg
+	 3HW+O06eUcDI2F67ZVsOJxzPQfsA3R7DHIzmvLDpOdUrrdvp29Ye/VWk/Nnxkhohhmw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797692761;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2EgEx6SKeIo/Tfzm1LKZ+fayZGcZiFljjHJfLC5TKK0=;
+	b=vz4OnFjp4K13D2h9dFdsgdrIRjXmPlRSFAAji4AaGQm7xMQQgCzIFr9oTmJ6Ci7rK2dr
+	 oyoUrwaB+1ZRjBnZ2XbQWjgNfuDxYNHUDv6hwQbfD6HbpE3KEMZu7VGCSyY6i0LUXBCM5
+	 Qt6ThgJjXi1azmpr9nW8tpdFEzmrmsF6w6WAcMsy91CO0GRx55WpmtCfoMUCTIPMToCsB
+	 eEOFpvh/D457uIR3HItLTMTYJKBSUNGDca07VGV7qvwtGa4rw5rJgZIEsxDuIix4QRmat
+	 jKh71f4mBqj5AaPfAC+dZlHQYQssiFRgVXaxLMZezZ95LDJ/8gylPEz7NBIpRHEXFHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2A8606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 14:57:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJonOwWP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 079EE1F000D9;
-	Sat, 19 Dec 2026 14:57:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C592E1F000DE;
+	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692264;
-	bh=2uWJI77ENy3nTKtO9PAL50JeG4bvIzhhNfq154STVHI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OJonOwWPr4tj0gPX52/Lht+BNoJ+0U67+QgQe3K/Rhn80LWQWvmVV5ZsuDpV/TmzF
-	 +dlv2zkelU/BdVcvShDjJEqGzq2/TUGbVGYkgkDWDkigxM4ZNQl1O4SxmZTLmQ16gS
-	 e6Red7JpZVqFdBFWVbgXv/s7eu7kXcJ35WJZmxdF3/f+p3IYjI4lONGy+hczTWIjZJ
-	 CUnuV2mv4m+j/OkFcQJSO/QFuqjz103EoqaEnkOiEdLHoky3Ff1TBhwuuDXg8FPuz+
-	 WdxmPrtsO1DO3srenHZhym5ToWLPTvcslQVKCvNelMQZfz9nb3loO6g4+Nfk/ogKIp
-	 5v2IbsSvt9J4Q==
-Message-ID: <sashiko-outbox-279555@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 6/7] mtd: rawnand: Add Cortina CS7542 controller
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Miquel Raynal" <miquel.raynal@bootlin.com>, "Richard
- Weinberger" <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Arseniy
- Krasnov" <AVKrasnov@sberdevices.ru>, "Thomas Gleixner" <tglx@inhell4.tec.linutronix.de>, "David
- Woodhouse" <dwmw2@infradead.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Philipp
- Zabel" <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org
-In-Reply-To: <20261219-b4-cs7542-nand-v16-6-76c5fac6bae5@gmail.com>
-References: <20261219-b4-cs7542-nand-v16-0-76c5fac6bae5@gmail.com>
- <20261219-b4-cs7542-nand-v16-6-76c5fac6bae5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797692761;
+	bh=2EgEx6SKeIo/Tfzm1LKZ+fayZGcZiFljjHJfLC5TKK0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CoQyquxZ5plvZwUI/0YEkKREbGwIBTrsfQ3XzsUqda5VDiOmvDfmSGvu9wGkYXsLe
+	 oOn6mffdqqeYvvLxTEpur/UNxfj9zWElrhWrQBNzeRx9L8RgsD/GARAvQU/WVX90HS
+	 3jg6FOwYOuGJQUYZK5QyXuVDv/rVFH1nZC7JB2nOLOE+zoKSQ5nVNSRrWgQwKd0NAr
+	 8AVt6EWctDcz2RaRpiHbCdXctaReZrNXAtje/g/np33lWQQh6r/BmEV309ybYhOsxU
+	 QxddP8CjNSxcPh2sh9s91JVVkz/xz6btXCa3+Ryq4Rt9mNsgEJkDmnEHBudQ9qVo3O
+	 pk/d2kyClG1zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4ED6C5590B;
+	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 17:05:00 +0200
+Subject: [PATCH 4/4] iio: adc: mt6577_auxadc: Add efuse calibration support
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,235 +82,172 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 14:57:42 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com>
+References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
+In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Zhiyong Tao <zhiyong.tao@mediatek.com>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=4362;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=Qp6auO9ieuEIe5sEFl8+Eo+e+XpxoPHrJi6bA+oCKHQ=;
+ b=k3pgrfWNp006ZJuIAzgDbZ3a/OFhHzco81qYe7G7daYujCxUjvmAONqFMFDR71z5PZ2uZnEyd
+ 0GE4L4o5QgSC1nwfYmTo3h32DDRK3uf4ueMfIpstvCKWTNT4wWRNWDC
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Reply-To: rva333@protonmail.com
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] mtd: rawnand: UAF of host and NAND buffers on unbind in
-  cs752x_nand_remove()
-- [Medium] mtd: rawnand: cs752x_nand_probe() ignores sibling NOR/SPI
-  interfaces
-- [Medium] mtd: rawnand: cs752x_nand_detach() before unregister aborts
-  flushes
-- [Medium] mtd: rawnand: cs752x_nand_pio() forces 8-bit PIO for aligned
-  reads
-- [Medium] mtd: rawnand: udelay(1) loop quantizes PIO and spins up to 10
-  ms
-- [Medium] mtd: rawnand: cs752x_nand_check_wiring() allows missing
-  nand-rb
-- [Low] mtd: rawnand: cs752x_nand_probe() mixes __free() with goto
-  cleanup
---
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-commit 84f48382c94e07d789a886aa54d131320681a303
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+Commit 6d97024dce23 ("iio: adc: mediatek: mt6577-auxadc, add mt6765
+support") added mt6765 support with mt_auxadc_get_cali_data() that
+returned passed parameter as-is, without any processing. However, SoCs
+compatible with the mt6765 auxadc support calibration for better voltage
+reporting. Add support for efuse calibration in the auxadc driver.
 
-mtd: rawnand: Add Cortina CS7542 controller support
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6768
+[rva333: reword commit, clamp result to 0, use FIELD_* APIs]
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+ drivers/iio/adc/mt6577_auxadc.c | 66 ++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 62 insertions(+), 4 deletions(-)
 
-This commit adds a raw NAND controller driver for the Cortina Systems
-CS7542 using programmed I/O, the NAND operation parser, and optional
-256-byte hardware Hamming ECC.
+diff --git a/drivers/iio/adc/mt6577_auxadc.c b/drivers/iio/adc/mt6577_auxadc.c
+index bd856c6b8bbb..adb46bd8fa92 100644
+--- a/drivers/iio/adc/mt6577_auxadc.c
++++ b/drivers/iio/adc/mt6577_auxadc.c
+@@ -4,13 +4,17 @@
+  * Author: Zhiyong Tao <zhiyong.tao@mediatek.com>
+  */
+ 
++#include <linux/bitfield.h>
++#include <linux/bits.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/kernel.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/nvmem-consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/iopoll.h>
+@@ -40,10 +44,17 @@ struct mtk_auxadc_compatible {
+ 	bool check_global_idle;
+ };
+ 
++struct mt6577_adc_cali_info {
++	bool cali_en;
++	s32 cali_ge;
++	s32 cali_oe;
++};
++
+ struct mt6577_auxadc_device {
+ 	void __iomem *reg_base;
+ 	struct clk *adc_clk;
+ 	struct mutex lock;
++	struct mt6577_adc_cali_info cali;
+ 	const struct mtk_auxadc_compatible *dev_comp;
+ };
+ 
+@@ -92,9 +103,50 @@ static const struct iio_chan_spec mt6577_auxadc_iio_channels[] = {
+ #define VOLTAGE_FULL_RANGE  1500	/* VA voltage */
+ #define AUXADC_PRECISE      4096	/* 12 bits */
+ 
+-static int mt_auxadc_get_cali_data(int rawdata, bool enable_cali)
++/* For calibration */
++#define MT6765_AUXADC_CALI_OE_MASK	GENMASK(9, 0)
++#define MT6765_AUXADC_CALI_GE_MASK	GENMASK(19, 10)
++#define MT6765_AUXADC_CALI_EN_MASK	BIT(20)
++#define MT6765_AUXADC_CALI_OFFSET	512
++
++static int mt6577_auxadc_update_cali(struct device *dev,
++				     struct mt6577_auxadc_device *adc_dev)
++{
++	struct mt6577_adc_cali_info *adc_cali = &adc_dev->cali;
++	u32 val;
++	int ret;
++
++	if (!device_property_present(dev, "nvmem-cells"))
++		return 0;
++
++	ret = nvmem_cell_read_u32(dev, NULL, &val);
++	if (ret) {
++		if (ret == -EOPNOTSUPP)
++			return 0;
++
++		return dev_err_probe(dev, ret, "failed to read calibration data\n");
++	}
++
++	adc_cali->cali_en = FIELD_GET(MT6765_AUXADC_CALI_EN_MASK, val);
++	if (adc_cali->cali_en) {
++		adc_cali->cali_oe = (s32)FIELD_GET(MT6765_AUXADC_CALI_OE_MASK, val) -
++				    MT6765_AUXADC_CALI_OFFSET;
++		adc_cali->cali_ge = (s32)FIELD_GET(MT6765_AUXADC_CALI_GE_MASK, val) -
++				    MT6765_AUXADC_CALI_OFFSET;
++	} else {
++		dev_info(dev, "Device not calibrated, using default calibration values\n");
++	}
++
++	return 0;
++}
++
++static int mt6577_auxadc_get_cali_data(const struct mt6577_adc_cali_info *adc_cali,
++				       int rawdata)
+ {
+-	return rawdata;
++	int val = (AUXADC_PRECISE * (rawdata - adc_cali->cali_oe)) /
++		  (AUXADC_PRECISE + adc_cali->cali_ge);
++
++	return max(0, val);
+ }
+ 
+ static inline void mt6577_auxadc_mod_reg(void __iomem *reg,
+@@ -190,8 +242,8 @@ static int mt6577_auxadc_read_raw(struct iio_dev *indio_dev,
+ 				chan->channel);
+ 			return *val;
+ 		}
+-		if (adc_dev->dev_comp->sample_data_cali)
+-			*val = mt_auxadc_get_cali_data(*val, true);
++		if (adc_dev->dev_comp->sample_data_cali && adc_dev->cali.cali_en)
++			*val = mt6577_auxadc_get_cali_data(&adc_dev->cali, *val);
+ 
+ 		/* Convert adc raw data to voltage: 0 - 1500 mV */
+ 		*val = *val * VOLTAGE_FULL_RANGE / AUXADC_PRECISE;
+@@ -285,6 +337,12 @@ static int mt6577_auxadc_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	if (adc_dev->dev_comp->sample_data_cali) {
++		ret = mt6577_auxadc_update_cali(dev, adc_dev);
++		if (ret)
++			return ret;
++	}
++
+ 	mt6577_auxadc_mod_reg(adc_dev->reg_base + MT6577_AUXADC_MISC,
+ 			      MT6577_AUXADC_PDN_EN, 0);
+ 	mdelay(MT6577_AUXADC_POWER_READY_MS);
 
-Link: https://lore.kernel.org/all/sashiko-outbox-265141@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-256632@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-258556@kernel.org/
+-- 
+2.56.1
 
-> diff --git a/drivers/mtd/nand/raw/cs752x_nand.c b/drivers/mtd/nand/raw/cs=
-752x_nand.c
-> new file mode 100644
-> index 0000000000000..8653f726973db
-> --- /dev/null
-> +++ b/drivers/mtd/nand/raw/cs752x_nand.c
-> @@ -0,0 +1,1061 @@
 
-[ ... ]
-
-> +static int cs752x_nand_request(struct cs752x_nand_host *h, bool write,
-> +			       const u8 *data, unsigned int *budget)
-> +{
-> +	unsigned int retries;
-> +
-> +	/* No register request is in flight when we let another task run. */
-> +	cond_resched();
-> +	if (!*budget)
-> +		return -ETIMEDOUT;
-> +
-> +	retries =3D min(*budget, CS75XX_PIO_REQUEST_TIMEOUT_US);
-> +	if (data)
-> +		fl_writel(h, FLASH_NF_DATA, get_unaligned_le32(data));
-> +	fl_writel(h, FLASH_FLASH_ACCESS_START,
-> +		  FLASH_START_REGREQ | FLASH_START_CMD(write ? FLASH_WT : FLASH_RD));
-> +
-> +	/* Charge only explicit busy waits, excluding time off the CPU. */
-> +	while (fl_readl(h, FLASH_FLASH_ACCESS_START) & FLASH_START_REGREQ) {
-> +		if (!retries)
-> +			return -ETIMEDOUT;
-> +
-> +		retries--;
-> +		(*budget)--;
-> +		udelay(1);
-> +	}
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does calling udelay(1) on every incomplete poll quantize sub-microsecond
-PIO transfers and risk a 10 ms non-yielding busy spin?
-
-Because FLASH_NF_TIMING is fixed at the reset timings, the first readback
-of FLASH_FLASH_ACCESS_START typically still sees FLASH_START_REGREQ set,
-stretching each of the 528 to 4320 per-page transfers to at least 1 us.
-In addition, cond_resched() is only called before starting the request,
-so a stalled request spins in udelay(1) for up to 10 ms
-(CS75XX_PIO_REQUEST_TIMEOUT_US) without yielding.  Spinning briefly with
-cpu_relax() against a time deadline before backing off and yielding on
-long waits would avoid both issues.
-
-[ ... ]
-
-> +	if (write && len && IS_ALIGNED(len, sizeof(u32)))
-> +		step =3D sizeof(u32);
-> +
-> +	fl_writel(h, FLASH_NF_ACCESS,
-> +		  (step =3D=3D sizeof(u32) ? NF_ACCESS_WIDTH32 : NF_ACCESS_WIDTH8) |
-> +		  (h->cs ? NF_ACCESS_CE_ALT : 0));
-> +
-> +	for (i =3D 0; i < max(len, 1U); i +=3D step) {
-> +		const u8 *data =3D write && len ? buf + i : NULL;
-> +		u8 byte[sizeof(u32)];
-> +
-> +		if (data && step =3D=3D 1) {
-> +			/* Supply the same byte on every lane of the data register. */
-> +			memset(byte, *data, sizeof(byte));
-> +			data =3D byte;
-> +		}
-> +
-> +		ret =3D cs752x_nand_request(h, write, data, &budget);
-> +		if (ret)
-> +			goto out;
-> +		if (!write && len)
-> +			buf[i] =3D fl_readl(h, FLASH_NF_DATA) >> ((i % 4) * 8);
-> +	}
-
-[Severity: Medium]
-Why is NF_ACCESS_WIDTH32 restricted to writes in cs752x_nand_pio()?
-
-cs752x_nand_hwecc_op() already uses NF_ACCESS_WIDTH32 for PIO reads via
-cs752x_nand_words(), and cs752x_nand_attach_chip() requires 4-byte
-alignment for both writesize and oobsize.  Gating 32-bit transfers on
-write forces software-ECC page reads, raw page reads, and OOB reads onto
-8-bit PIO, quadrupling the number of register handshakes and udelay(1)
-stalls (4320 requests instead of 1080 for a 4KB + 224B page).
-
-[ ... ]
-
-> +static int cs752x_nand_check_wiring(struct device_node *controller,
-> +				    struct device_node *flash)
-> +{
-> +	u32 rb;
-> +
-> +	if (of_property_present(flash, "rb-gpios") ||
-> +	    of_property_present(flash, "wp-gpios"))
-> +		return -EOPNOTSUPP;
-> +
-> +	/* The status register samples a single native R/B input. */
-> +	if (of_property_present(flash, "nand-rb") &&
-> +	    (of_property_count_u32_elems(flash, "nand-rb") !=3D 1 ||
-> +	     of_property_read_u32(flash, "nand-rb", &rb) || rb))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Should cs752x_nand_check_wiring() reject device trees that omit nand-rb?
-
-In the cortina,cs7542-flash binding, nand-rb is optional and omitting both
-nand-rb and rb-gpios means no R/B pin is wired.  However,
-cs752x_nand_wait_ready() unconditionally polls FLASH_STATUS BIT(26), so on
-a board without a wired R/B pin waits will either return prematurely if
-the line reads high or time out if it reads low.  Either require
-nand-rb =3D <0> here or add a software status-polling fallback when nand-rb
-is absent.
-
-[ ... ]
-
-> +static int cs752x_nand_probe(struct platform_device *pdev)
-> +{
-
-[ ... ]
-
-> +	struct device_node *controller __free(device_node) =3D
-> +		of_get_available_child_by_name(dev->of_node, "nand-controller");
-> +	if (!controller)
-> +		return -ENODEV;
-
-[Severity: Medium]
-Can cs752x_nand_probe() break boards that enable sibling NOR or SPI flash
-under cortina,cs7542-flash?
-
-The cortina,cs7542-flash binding allows nand-controller, nor-controller@0,
-and spi to be enabled together and requires serializing access to the
-shared registers and FLASH_TYPE selector.  This driver binds directly to
-"cortina,cs7542-flash", claims the shared regs window and exclusive AXI
-clock rate, and leaves FLASH_TYPE in NAND mode without checking for
-enabled sibling interfaces.  Either reject device trees that also enable
-nor-controller@0 or spi, or move shared resource ownership into a parent
-controller driver.
-
-[ ... ]
-
-> +cleanup:
-> +	nand_cleanup(chip);
-> +	return err;
-> +}
-
-[Severity: Low]
-This isn't a bug, but cs752x_nand_probe() mixes __free(device_node) with
-goto-based error unwinding.  Cleanup API conventions prefer using either
-scope-based cleanup or goto unwinding consistently within a function.
-
-> +static void cs752x_nand_remove(struct platform_device *pdev)
-> +{
-> +	struct cs752x_nand_host *h =3D platform_get_drvdata(pdev);
-> +	struct nand_chip *chip =3D &h->chip;
-> +
-> +	cs752x_nand_detach(h);
-> +	WARN_ON(mtd_device_unregister(nand_to_mtd(chip)));
-
-[Severity: Medium]
-Does calling cs752x_nand_detach() before mtd_device_unregister() abort
-teardown flushes and drop dirty cached data?
-
-Once h->detached is set, cs752x_nand_exec_op() rejects all I/O with
--ENODEV.  During mtd_device_unregister(), removal notifiers such as
-mtdblock_release() call write_cached_data() to flush dirty cached
-eraseblocks and then free cache_data without checking the error, silently
-losing dirty data on unbind.
-
-Also, because cs752x_nand_detach() drops controller.lock before
-mtd_device_unregister() and is not re-run afterwards, a concurrent caller
-entering nand_get_device() during unregister can still hold
-controller.lock when nand_cleanup() runs.  Calling mtd_device_unregister()
-before detaching and draining the controller would avoid both problems.
-
-> +	nand_cleanup(chip);
-> +}
-
-[Severity: High]
-Can unbinding the driver while /dev/mtdX is open cause a use-after-free of
-h and the NAND buffers?
-
-mtd_device_unregister() -> del_mtd_device() returns 0 even when an open
-handle keeps mtd->refcnt > 0, deferring mtd_device_release() until the
-handle is closed.  Because cs752x_nand_driver leaves sysfs unbind enabled
-(suppress_bind_attrs is not set) and h is allocated with
-devm_kzalloc_obj(), cs752x_nand_remove() runs nand_cleanup(chip) and
-returns to devres_release_all(), freeing h (with the embedded mtd_info,
-nand_chip, and mutexes) and the ECC buffers.  Any later I/O or close() on
-the open /dev/mtdX descriptor then dereferences freed memory.
-
-Setting suppress_bind_attrs =3D true on cs752x_nand_driver.driver, or tying
-a non-devm host allocation and nand_cleanup() lifetime to a kref via
-mtd->_get_device and mtd->_put_device, would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-b4-cs7542-=
-nand-v16-0-76c5fac6bae5@gmail.com?part=3D6
