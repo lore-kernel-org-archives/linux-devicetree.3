@@ -1,64 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642593;
-	b=TN8wEBsW3vh+gyEkj2NCxJZqIuv4eBouD6udSd1ydQHh3fjikR8J2AjetxAA6m8E8Id0
-	 S/JFMmbgdc+csX32OajPbbau6WXGjUSKdOpLPVKbK8sjKblI+uYu8gW3lgV+ComzIwngR
-	 LMQocFcHCIsqpklVFbJm7lpmxNOJtYTpQkaRtz3KahMATrO8WUgv1pdbzUbc0B/XiLb/R
-	 +MYs2TmzAvJSeu+m+AtKn2MSLhI/aIisVM5ZVe+GCwOoKMAf9OJkO7tyOgI4cTeTyvOxs
-	 J7iHF7yCYR2zRPh1PsN5vE9TXuKzhYkhK0P77Qi0T8Zxw1KHeIQk7n0dhTYvPVbOOGw==
+	t=1797642978;
+	b=s3dBMVWFi1DeSHQM9ScKRjQmGEUc+Nug0HqRNwi9YuFQdWaJDCebF9Uy8H32ZkDpb8uY
+	 GcAbf1954ea7s7ey1tcopE4MhUU94pich9S4pb8otCCUYOzG9tT5QhXZoBUKcq5YjRG80
+	 AMTEwmCnkCAuD+267wh6RTLag8XThjJHBvQwUGB0VVLd5fgJWGRWb88NlMuaxbRq2vddY
+	 3C7U+VdQqy7WUSP431nJ42IbJ6fo3M44H2QkTcjmhM9wK7zRHeK80hmmaaFOdcpyUAIRU
+	 iQwQocXIBaGhizjpPxUguaNYEbgUZDsWU8IKQiLs49oQCAzLJz+ST6I1D1U/KnofDLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642593;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NgOrIrp+JXb580USPoAWxjNqwjuQTntkMxpkLoi/LqE=;
-	b=Pka9TYe2OHOGjFHTY1BoBzvgqVouT7R2qmYg3YBVMcW47BD7J1iqXC/itW7iPwXS28/8
-	 +wyoHRhJ338Jj9NPA5C5e/U12cASKAYAT7kPrIk06hpH09D+rJjtAtqdhXEQGJ0CYWHAX
-	 gi7TITG8AZwHz/N+nLz6BswBYtIoXN9QWmhz6VCoPa3WhlO9HdAxUdngAFI71AwMprql3
-	 97AfdnmB6XlVeRb0DlBrJI03E+dImhIFBzjyT8YToCfOR5eGLnpj5H8kkqMA37CndNQfA
-	 PScY4n7KiudAhdcvnqKAPytQo27SVhNKVc3KUJG6SZsBt1DRYZQ9l9GWV9ZMvxrZucw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642978;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9mISpGUNUY1q+qWpv6HnxCuOr8sjHeA5Oxh/3OsU29c=;
+	b=MOU5d1Sh7den0vcRETFB33+dP1k9QF3KIsSxu0eRrwSurbKEmAIGXR6WEQwPUnmoK2W1
+	 oFzP59M9C0I+TcOdRoz7af+Ap3qLiBNtwK5X85wHpmP2KmGitcFQtt0z5LguJhoRzRRb0
+	 YhxBw1AHmcvyikFrPbzuDuZYvLUdF0QnbNsnsIvF93DMc0JmwvpL+o5MRtsuzTS4OjfQg
+	 Myhfpsd7mir+FasYKxgAWFiXHhfzv1IyngOKSM2ukC3bpr0lsYxLd+OscIMgEGo7Q2D6f
+	 1YsZgQMN39GYM0DSdYqrxzIyNDTBmCfDOXbB8+g6b5bCL8nsL+yhI2W0qgjbUBNAT3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l73JsMmn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IJH3LL1N;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44639606A32D;
-	Sat, 19 Dec 2026 01:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44639606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xehFC-0000000030y-2Aie;
-	Sat, 19 Dec 2026 01:09:48 +0000
-Date: Sat, 19 Dec 2026 01:09:44 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Rahul Tanwar <rtanwar@maxlinear.com>,
-	John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v4 7/7] x86/dts: Add MaxLinear MxL25641-HDK-6 board
-Message-ID: <2a72a40764439b24b1039ebe9e2cc45195392a3e.1797641956.git.daniel@makrotopia.org>
-References: <cover.1797641956.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3742D606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 01:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3742D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l73JsMmn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IJH3LL1N
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ0h1Bi000607
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 01:16:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=9mISpGUNUY1
+	q+qWpv6HnxCuOr8sjHeA5Oxh/3OsU29c=; b=l73JsMmnH0idBuw+MNWTSIMlaw+
+	6pFWoG16S3scODYPWUbgZsu8EkW3gA99oI7WEAgF3Eg2rsBt/rJS1F5Hi9W4EcXa
+	+3/ANmiaEIuJqeYpiMOPFFwXlLLXh8gHXOAsez6jCcV3hWF0uhBdl2AgGbuHLdp/
+	rITI2IU43HNGbuzE2pOu/eJlDAAfGcDcatsfJ8S3WwI+jtbMTqGKZA0YilFv8Vgy
+	AbZfuC8x2l2ZKBWC0KkXkLUQgF7N9MEfGe92XS9jF+2uziCmREAmfW9737ujew1m
+	Cy8BNooepTFB1lOLmPkHq+69u2sJbfeaUfVnx3c32GsUydAOVWWP7uE9f6g==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnfmer2gg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 01:16:17 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b74d3a1521so44719827b3.2
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 17:16:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797642976; x=1798247776; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9mISpGUNUY1q+qWpv6HnxCuOr8sjHeA5Oxh/3OsU29c=;
+        b=IJH3LL1NBvHnS8LUDUA+jdYDaljrVMw/iEE/Tj00HA8tM+LqVdK076ewomS2EBtt9i
+         JaA33MzLLb+qOFder6X2vIyJCyNt7KW2hUh7ESfOwPmayoH4nDeBNzDoWeb12noHFvYV
+         iwCmsXc9XkDU8UQ2xTWyxaiXBGTjDrNEHiww32PVWEblq6JHTuSY1ZHNccBsHVIxKVAi
+         wrtzmQfVT01iDRVeMzEOk4wWBjutwQkHaAnddzkk1g41m/o7N+yhYoLJEmyqi30axcLM
+         XZurJ95OnVcXyK93p29aCUq6eHArzGo7gko0wuONfIiYzBN6c3y4461FSRoIMJ1jzM/q
+         ZD1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797642976; x=1798247776;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9mISpGUNUY1q+qWpv6HnxCuOr8sjHeA5Oxh/3OsU29c=;
+        b=nHqpR8N4nr77Pfc0QtPF/ruDMjiNTq3FCkRtDUVTVwa3o/GP6wjO3MMy8X61EyIL9U
+         zS+d4B6w7EewqWeX71Xl6aW33mLpLVwlkw5tTTLVRkPr4EBK5FDvLKU6ltRBHkDq2H6b
+         nn4bpXZXNIapeQ/wVdIIzsdHhdcWAENrdkvJkX+w72uEoN8OD+TPzrf7KtGP+fZZxtas
+         IuCS45MEmrNolQ/foYQrx+pbaD7BaU+tpssTVoLjO2duFw+97lJ0aNj3YaLZw3F2JLsY
+         /UadWsGXERq07xuRH/u3ezNrDGvwDXdzVgb8tPcmDJxdbacAoB48tCp9IQrbKGVT2trV
+         2IBw==
+X-Forwarded-Encrypted: i=1; AL+hErEOsKZ7WSRCj1SSrXjAXMnTKv5UrN7LBHty0YxMxJqqx5tne8UVKvJIoCX8/xoJhUYYamtPUD6P3cVN@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4d4UNdmJypVHmVNPyZ9834ue0HiHQ3Mbp9lffORnAEe2od5Wd
+	f3JY3mTrNiUPCzIwGylDY3h+NtKtOBboGZgzdbETpcQW3tJWYgpeZmOIASg93zhGNSzCkTbdBeg
+	4jWvGkBU2OiNFI3QKGoOrVNzOglGHtyksSJ1Xj3Fiski63kHjFUynsAtJhpxJ5c8XoB6u2+PL
+X-Gm-Gg: AZFdTZf/ahpWlLFDFT6nYZ9zCX2jvq2NVi6QMAJ/2+I1bEhFs8N5+77I5ATcTjrwBOu
+	jy5rumd5ouNFTpo56It9cubKQvJKY9YcZhg/rBYKNcXv5eA0boQo0JR7vRyA1IcmnFpWwftZlKk
+	euZ4vOAmGrIfhrZr8+nsFYwM15WA3fOFStgSUO91Nez09AY7GOAuxiJS3YuZxOrOBSSq6+/I7mA
+	ATYzymAIF1Vy1rXKri8GNXT1z0mjEPBlGjh4UuqHaxDzqwKz9BkPu8P7YYc1yi9zhqiAYaiv2wv
+	F1yPJtc/Zp8uH8t9GxIbbzbceook8lRlL/PFSJTiny007H+7lgLEKlTsqp7/MGVQeby6lWB0yoy
+	UpJIMzb6vHfZfgREUXyV942e//D0cSk8VNTWTBVK5H5SXmTJDG0wuFa8AXDirvtyIeMuBWnPqE5
+	FR1HjkY6c+INPYZ3tH86VI/Lq1zNjTJDUnv1TyCH8L29L2
+X-Received: by 2002:a05:690c:680c:b0:8b4:dca4:56e7 with SMTP id 00721157ae682-8b8e4e3a5c7mr639207b3.45.1797642976233;
+        Fri, 18 Dec 2026 17:16:16 -0800 (PST)
+X-Received: by 2002:a05:690c:680c:b0:8b4:dca4:56e7 with SMTP id 00721157ae682-8b8e4e3a5c7mr639057b3.45.1797642975675;
+        Fri, 18 Dec 2026 17:16:15 -0800 (PST)
+Received: from x2e.lan (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5cafasm2581447b3.13.2026.12.18.17.16.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 17:16:14 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/9] arm64: dts: qcom: hawi-mtp: Enable camera subsystem for Hawi MTP
+Date: Fri, 18 Dec 2026 20:16:11 -0500
+Message-ID: <20261219011611.77696-1-tyler.baker@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
+References: <20261215-hawi-maili-camss-dts-v1-0-7ab989575adb@oss.qualcomm.com> <20261215-hawi-maili-camss-dts-v1-4-7ab989575adb@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,223 +125,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797641956.git.daniel@makrotopia.org>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: hjzOPwOE1vtdGsPqb2zwkEUoN1lCjKld
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwNCBTYWx0ZWRfX9EWBURmj/2bc
+ DT1FQ+3YSZ+uTgyKPtQ86W05OiEddsGsAuMDyPpBC7tJjvW91cofwIGBaPXf1KAYWwNIYLajobI
+ gdP8DAXWchjvqO+KK9W9mjytN8dvcnPZY/Au3KfYVER5oESZUBg4wnD6i4YxpkprrgbdUI2eW8O
+ PJ3WFsq/N2vau/rgF7MKsdBulLasHQrGHudQ0GtZ8p3cdhZSe7jmkG59HvVa9bhkLsH1RPGeeby
+ 76P4WZODYyRCjU/DlFxNXTXRkkO3XpYnrs7aV/gquO2KiJDvZY1OhSfVnFtlYI9OYA2Zk1IlqOp
+ idvAzXohXyjGuymhC0JYzWeqUDW83K+7cJStcvUBsqCfVSwtuYx/P4IRW+0oIbxwtXHq4KBrCK6
+ yaz9wprGKT3q4BE4qMPeU/A1NLlbPxBfRMY7YMFyC8eEY62p4rhlloUBTETY1WvGtyX6kOXcLlT
+ W9c7XVoAO8D6ofThzSg==
+X-Authority-Analysis: v=2.4 cv=V9noQuni c=1 sm=1 tr=0 ts=6b25dae1 cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=PvqVm28KONnbIEspb78A:9 a=kA6IBgd4cpdPkAWqgNAz:22
+X-Proofpoint-ORIG-GUID: hjzOPwOE1vtdGsPqb2zwkEUoN1lCjKld
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwNCBTYWx0ZWRfXzjfXZ/k37Wz/
+ aKgZAwtxfYo5HUtOVKhJwOZC9qVhGqLZ85cYwgn+Tz2R8jlE6sEjS+q5vwLdjws1B5F6HlDiaiN
+ KQZH2eiAfJJC7p9/3JhpucZTrUw3rVM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190004
 
-Add device trees for the Lightning Mountain SoC family, its two-core
-member MxL25641 (aka. URX641) and the MxL25641-HDK-6 reference board.
-They describe what is needed to reach a shell on the serial console: the
-CPUs, the local and I/O APIC, the HPET, the clock and reset controllers
-and the ASC UART.
+On Tue, Dec 15, 2026, Nihal Kumar Gupta wrote:
+> Enable the camera subsystem on the Hawi MTP along with the S5KJN5 sensor
+> connected to CSIPHY2 through I2C0 CCI1. Add the camera master clock and
 
-The device trees are placed in arch/x86/boot/dts, where the dtbs,
-dtbs_check and dtbs_install targets of the top level Makefile find
-them.
+The S5KJN5 on the Hawi MTP is not on CCI, so it fails to probe here.
+It sits on QUP i2c9 (gpio4/gpio5).
 
-The e820 map of the vendor boot loader reports RAM above 4 GiB which
-the board lacks, so mem=4G has to be passed on the kernel command line.
+> +&cci0_i2c1 {
+> +	camera@10 {
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-v4:
- - use GPL-2.0-only
- - drop URX641 name in favor of using MxL25641, which is the official
-   product name (other than URX850 and URX851, which kept their
-   existing names, supposedly dating back from before MaxLinear took
-   over the wheel)
-v3:
- - SoC-specific compatibles for the I/O APIC, the HPET and the
-   local APIC, which fall back to the ce4100 ones (Conor Dooley)
-v2:
- - clocks and clock-names before interrupts in the ASC node, following
-   dts-coding-style.rst (found by Sashiko AI review)
-v1: https://lore.kernel.org/all/3e045651bcb25b2852aa8703e94fd55fb0ebec95.1796234065.git.daniel@makrotopia.org/
+This wants to move under &i2c9. At 1 MHz the bus also needs the TLMM
+strong pull-up, "bias-pull-up = <2200>" on the i2c9 data pins, which
+pinctrl-hawi does not describe yet:
 
- MAINTAINERS                                   |  1 +
- arch/x86/boot/dts/Makefile                    |  2 +
- arch/x86/boot/dts/maxlinear/Makefile          |  2 +
- .../dts/maxlinear/lightning-mountain.dtsi     | 87 +++++++++++++++++++
- .../x86/boot/dts/maxlinear/mxl25641-hdk-6.dts | 26 ++++++
- arch/x86/boot/dts/maxlinear/mxl25641.dtsi     | 13 +++
- 6 files changed, 131 insertions(+)
- create mode 100644 arch/x86/boot/dts/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/Makefile
- create mode 100644 arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
- create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
- create mode 100644 arch/x86/boot/dts/maxlinear/mxl25641.dtsi
+https://lore.kernel.org/r/20261219011332.67049-1-tyler.baker@oss.qualcomm.com
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 46cfaea4c3873..44a6ac42586db 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16627,6 +16627,7 @@ MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
- M:	Daniel Golle <daniel@makrotopia.org>
- S:	Maintained
- F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
-+F:	arch/x86/boot/dts/maxlinear/
- 
- MAXLINEAR MXL862XX SWITCH DRIVER
- M:	Daniel Golle <daniel@makrotopia.org>
-diff --git a/arch/x86/boot/dts/Makefile b/arch/x86/boot/dts/Makefile
-new file mode 100644
-index 0000000000000..d1ff013a06201
---- /dev/null
-+++ b/arch/x86/boot/dts/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+subdir-y += maxlinear
-diff --git a/arch/x86/boot/dts/maxlinear/Makefile b/arch/x86/boot/dts/maxlinear/Makefile
-new file mode 100644
-index 0000000000000..e4e8d079e4374
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+dtb-$(CONFIG_X86_MAXLINEAR_LGM) += mxl25641-hdk-6.dtb
-diff --git a/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
-new file mode 100644
-index 0000000000000..99cc9a5097716
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/lightning-mountain.dtsi
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+#include <dt-bindings/clock/intel,lgm-clk.h>
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			reg = <0x0>;
-+		};
-+
-+		cpu1: cpu@2 {
-+			device_type = "cpu";
-+			reg = <0x2>;
-+		};
-+
-+		cpu2: cpu@8 {
-+			device_type = "cpu";
-+			reg = <0x8>;
-+		};
-+
-+		cpu3: cpu@a {
-+			device_type = "cpu";
-+			reg = <0xa>;
-+		};
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		interrupt-parent = <&ioapic>;
-+
-+		rcu: reset-controller@e0000000 {
-+			compatible = "intel,rcu-lgm";
-+			reg = <0xe0000000 0x20000>;
-+			#reset-cells = <2>;
-+			intel,global-reset = <0x10 30>;
-+		};
-+
-+		cgu: clock-controller@e0200000 {
-+			compatible = "intel,cgu-lgm";
-+			reg = <0xe0200000 0x33c>;
-+			#clock-cells = <1>;
-+		};
-+
-+		asc0: serial@e0a00000 {
-+			compatible = "intel,lgm-asc";
-+			reg = <0xe0a00000 0x1000>;
-+			clocks = <&cgu LGM_CLK_NOC4>, <&cgu LGM_GCLK_ASC0>;
-+			clock-names = "freq", "asc";
-+			interrupts = <128 1>;
-+
-+			status = "disabled";
-+		};
-+
-+		ioapic: interrupt-controller@fec00000 {
-+			compatible = "intel,lgm-ioapic", "intel,ce4100-ioapic";
-+			reg = <0xfec00000 0x1000>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		hpet: timer@fed00000 {
-+			compatible = "intel,lgm-hpet", "intel,ce4100-hpet";
-+			reg = <0xfed00000 0x400>;
-+		};
-+
-+		lapic: interrupt-controller@fee00000 {
-+			compatible = "intel,lgm-lapic", "intel,ce4100-lapic";
-+			reg = <0xfee00000 0x1000>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+			intel,virtual-wire-mode;
-+		};
-+	};
-+};
-diff --git a/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
-new file mode 100644
-index 0000000000000..fe22a8d230d20
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/mxl25641-hdk-6.dts
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+/dts-v1/;
-+
-+#include "mxl25641.dtsi"
-+
-+/ {
-+	model = "MaxLinear MxL25641-HDK-6";
-+	compatible = "maxlinear,mxl25641-hdk-6", "maxlinear,mxl25641",
-+		     "intel,lgm";
-+
-+	aliases {
-+		serial0 = &asc0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+};
-+
-+&asc0 {
-+	status = "okay";
-+};
-diff --git a/arch/x86/boot/dts/maxlinear/mxl25641.dtsi b/arch/x86/boot/dts/maxlinear/mxl25641.dtsi
-new file mode 100644
-index 0000000000000..fb0c7ceb06ce7
---- /dev/null
-+++ b/arch/x86/boot/dts/maxlinear/mxl25641.dtsi
-@@ -0,0 +1,13 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026 Daniel Golle <daniel@makrotopia.org>
-+ */
-+
-+#include "lightning-mountain.dtsi"
-+
-+/ {
-+	cpus {
-+		/delete-node/ cpu@8;
-+		/delete-node/ cpu@a;
-+	};
-+};
--- 
-2.56.1
+With both, the sensor probes and streams RAW10 4096x3072 on
+next-20261218.
+
+> +		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+
+Outside streaming, runtime resume of the sensor fails with MCLK2
+stuck off. The MCLK branches need TITAN_TOP powered, but the
+cambistmclkcc node only votes for MMCX and MX. Should it also take
+the camcc TITAN_TOP GDSC as a power domain?
