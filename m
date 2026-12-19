@@ -1,57 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680949;
-	b=rYm8/RC2qeYsKNeD5x13ynqWABNaBjvh/qrbI+Es7TltuM2wh4yBJtdF3AQ5BIdOKZ62
-	 eTBFW9avoASvcU1pNUjpXtDLQcglZxIfEOWQ6esKUbUeOPyLMRM1pld0naI9miVzYUnh0
-	 wvtkNQLS21/GHjOcr/GPXVSeSt8EojMbIrZCsKnnp7PDjArOxIEcjlQltWYyeajWHCtEr
-	 MJJ41ieTuxkLG6yBcPW/R1ZU0ho447mL8oPPj7x9rQR8h8THSWdcsji2a/E0vxBdMvAxA
-	 FVKwYu4LxiKF2LeGyreQMCCuzozOlb1Z+FyNxMld1yBV/d/H+MaK8qcir+ChAq/1m1A==
+	t=1797680951;
+	b=u2RbI1AhnIUxyduEKhhvJqyGma5kDKGxiWQLqC3GiDVOY1C90kZRGPOrGQbMb3+OFvCQ
+	 P9aHbLvQJdXynUdXxYLxBHhto0cL4gXcjH/TRXlvj368ZFv8IU7kavB7eBYfhk+dVJarv
+	 o/otnu2J4S+QXddn5Ipp/uAVr7x68utq9fty9bAu1jKq2gSPXFm6LklUu2+leZN/cQxpF
+	 2GI4rc3HE1oV9zIy4TNLpH7Bi8QjPXxKRh9phCxxUaQluMpFxN8DJCL5Q5ICy9DEvmO0b
+	 jcY0HMV1uXSMz5jCyFsXPcTOJEX58X9LFLDrAY3ckk/xYimFVatsM1VDlyIew/br1gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680949;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X/jNHL8a91VE3neW1oT1OelbWSFzEXcE788PAnZl0fA=;
-	b=dM4tYlMuIqu5JALvatO+RqVv4+RXVTLmie9LTMCQtf7bxoYHz0Hc0R/0ePIT58Y5RdbV
-	 B6OX8ZUZzQ4bIL+cJJTQZ7zhPrf2EiY1tdBLQwOT3CW9/2fsWNdhvJLQMkogWRluEP8UU
-	 qZDbHXBrA29P/qnNl3Pqww/Vcw4mcSubt7tJAKDo5ehZWIdel/aQva9AHvr/IxMtdu5Cl
-	 tqv5PJ/7vZ+fVOdT01XN3iVOeREjgfaEqqPDeZcR2DTb2k30Pzug2GN8Cq6ZnfUAe/3hP
-	 GLzVnyzrWF9iCT3K1chXwW1AlQ0i2PdEgbJKE3OVnPQKBqPchcK8EF4z433hPkhmxng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680951;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U8oase6s2tT1GrCFPfZ9NLtx/ZdcXNXh8VccdmodAOE=;
+	b=SWOhl1FIVH2ZNAClUOOCQYZEXIoT5LXa/W/LCoIJ4zq4wIWmmtGWmJ3vLoZywNFwiiAL
+	 Bhffq7geKplzJKnMzZhG8wwRRDJe4WGhIWnajs3DGKasO3JQu1m94zuPi9ylTcdYFFoz8
+	 B0zD6yQ9jnDG4so6H8ESGoVQaS2SyHcoq8yDvtYp22SOuSv4ycreVZwfGuafTEc63BzRG
+	 q000SqE57JiKMSkIqqdmpKWcue1FoDUj69C6ju89u/4rpKywS4xmO56SHn2xuHW3JjpZL
+	 sU0Ll9gsJV6zwdu2gYePuRl/xjwDjjv5Z+zHKtKqFJbkSnc0BtPBHLYGrqkqm9jQyAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6sQHB3g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ZSen3I0/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I+DWJ9Gb;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35BD606A334;
-	Sat, 19 Dec 2026 11:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EED6606A333
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 11:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EED6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6sQHB3g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D0F51F008B4;
-	Sat, 19 Dec 2026 11:49:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797680949;
-	bh=X/jNHL8a91VE3neW1oT1OelbWSFzEXcE788PAnZl0fA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y6sQHB3gK56aCAFEa0g9TI3M2axou5VK9vaZH/evU1vbElM0tSfKD0XLm9KbSMrRg
-	 44bRQAaoe8iFlE07JvLK5/mTV2zun/5sr6RAjNOQ0Wnc9z6TILkaQ3jOzw4SWJYRfR
-	 f+k13vNmX6JiJOJklvX9TfO+qAmrAYeRHAnUI3icpe0a3Jf/NNBiDEt5AfNUzXDhB+
-	 YAu47PQ9dNpIp0FnN+DoE0qOtAm4mmmJIj6p93qrAInup1U9xq1Rcol2eHHUq5vVza
-	 Her/MI4lxmZdYJ8uURKVdmqIKT5Xe/rn1+xCHTFDJIxTcFzpKSkavrxnGrM/YnRMvL
-	 tvwt9XKOVOeWg==
-Message-ID: <sashiko-outbox-279421@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 12/15] dmaengine: arm-dma350: Add slave
- scatter-gather transfers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jelly Jia" <Jelly.Jia@cixtech.com>
-Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261219113112.2900649-13-Jelly.Jia@cixtech.com>
-References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
- <20261219113112.2900649-13-Jelly.Jia@cixtech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZSen3I0/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I+DWJ9Gb
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6u8fw3005023
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 11:49:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	U8oase6s2tT1GrCFPfZ9NLtx/ZdcXNXh8VccdmodAOE=; b=ZSen3I0/GqHlh3ii
+	Ldo9kFvLlcGM1t2hpuyEYmZnKwAfkv5gxgW31jrcMsMqUQX+H4IiBoKZY0Q40QhJ
+	elzT7rgGai8/gY75AFFlpvVigK4XD7PQu2nOCKe6JQJX/JvhKjxNvLk+c1M6BYSq
+	2048USy63mFlI2l7RiAqQx4656dHYRgtARQleKibbHS0MAX62gZJbfF7ypux+dwa
+	QDqAT6l+MZZr3Us5XhbUCwGOzraEl7WGYRwRRzAPeoXgi+VrD6i5ux55FysLb9ZS
+	iEZAjUYsDk+ymDve6+6hrTmJNLKrws9S0fQWURkMjNWYcMM5VaUgFN2cqnHV660Z
+	+s7M/g==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk79rm2v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 11:49:10 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-946038e22f5so686906185a.0
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 03:49:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797680949; x=1798285749; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U8oase6s2tT1GrCFPfZ9NLtx/ZdcXNXh8VccdmodAOE=;
+        b=I+DWJ9GbzH0VBCz9Y12mmrQL6vV2pVmMtSHLw2HJ1Fb9GOmDMtD7Uv6IBvuXGSwH3c
+         7RLdDshwtKzthePGIffpAY4tX1whkRuM4dDYbxos8xtn8v2u47OERzBOeKFsoI58d85K
+         TrZGgSS0EgXb73FrGkbgWdRAmxWnB6nBNvUZ+ct40TjFCS8pBTqDqWGg5Cl62BTrDh7+
+         QU6zQde0sbt18b/Yp+91ghfKsIQyQat0n7AoFfv0ruESv9H6cFRoNeQclbbotiQrpo9c
+         EjdYndF01wQA115QWiJOveWv/4fQtH16vPKj9Ro/hUH5Js+xhweWkTpqj/1OwTPPafji
+         dWKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797680949; x=1798285749;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U8oase6s2tT1GrCFPfZ9NLtx/ZdcXNXh8VccdmodAOE=;
+        b=vKhBlRrqzjQR4dWoXgJNmtZhNkaxbmvhNG0fxpLvVWoCttBYLshb4fSCTX4DnOFXX8
+         VnP/3LoTE4zU66g/PX79yFMPLd/GjtWgkjqdtsvN8+cWAktbH+LSvtybvyRLYf/KVcsQ
+         Lx45prwi/s0yuzCgXHWPGNnXFKz+0Vsb3cFjNJBgpM2Im8NlB+kFKCHmoEuM5MEsQtTK
+         ADGcrPTal5dNxzlMICrfgerIeuzPa2HuUYUU634Ep6aRZbMnbpLvVGvpFXhjPkHEXcpq
+         SRRjzduno2bjGVrISu3wEeIzS+WDde9Z80b4VqjcUJevKxv/Koi/jrwaeSOS7lJ2GgCU
+         jYdg==
+X-Forwarded-Encrypted: i=1; AL+hErHe5ANYIG8z8l9vMPKwc7+2h0PN1+ieq3+O8x/hN9kLi010h0U+/0RRK2ef1FcpvSbINRztxXZTHv06@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBguwunGQ3ASKnwcUbdmz/0wz0llRW3apQZc4vxS1E/2KSZAE5
+	bh09w3ENJQaGaSpzEvxGnhBWzPJJzuI+uXAdFhrNi88ChGM3RulvcYA2fQbJEON+OKcJiVv28IR
+	lVmWDj27YOUxvAevYeGr1ms/F4BLb1vsvS9TvDjuJC6Pr2kBdVQKjqxksv2LWED/WFZ1pB1X0
+X-Gm-Gg: AZFdTZc3+eUlTNWLaOZ1lHYkk5nqF92rJ6suMCWEowVZdGV0bnR4uaxkTOGURXHzQGa
+	ZXp+Whigr+xO/+kE5IKoPiBuhJWqkEiMx5eWc2BRKhQWMMVvy3XovWP2iASXaFql/fzc5uv3lFm
+	tKTJB5GJcgsiOWrvg02ZYtTLIHb3T4m29WMmXi9e4i41tCgHeaHNURtbVNSVk2/VMafBjZfPv7i
+	kNGZKAWdN8VFk/d7T7g4eXNgDC2Tfq7PGMdaEJykmVvj4rw7e190R+cPQPGFgraoqHbyqQwSh7o
+	GsGVjBYbSHJH+oDyXJheJ2KQuHSLdj0611FSMxG3Ieep63Vy0v0xDVxHScVl+jdp5D17Jo6ZkJm
+	IqtuMQ/XgOVNrY+ImfHrjDhmFO385CIG5x4X8BsQ3+GSrw0Lk/COhMGdEHgfeoOI7QpVk713FAR
+	XJeWR6reSrLhbeF4p1aLL0zDpSxhCFJL8K/9wD4aiKemdYjvGA67v/zJjuSgqxFrzZhwCDQDo1
+X-Received: by 2002:a05:620a:4692:b0:94b:890:cca6 with SMTP id af79cd13be357-9520537ecc1mr197595085a.0.1797680949518;
+        Sat, 19 Dec 2026 03:49:09 -0800 (PST)
+X-Received: by 2002:a05:620a:4692:b0:94b:890:cca6 with SMTP id af79cd13be357-9520537ecc1mr197592085a.0.1797680949062;
+        Sat, 19 Dec 2026 03:49:09 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm4242891fa.7.2026.12.19.03.49.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 03:49:08 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Sat, 19 Dec 2026 13:48:48 +0200
+Subject: [PATCH v2 01/18] dt-bindings: iommu: qcom,iommu: document the
+ MSM8974 IOMMUs
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,151 +117,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:49:09 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-msm8974-iommu-upstream-v2-1-12882002dc07@oss.qualcomm.com>
+References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Alex Williamson <alex@shazbot.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Ulf Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+        linux-clk@vger.kernel.org,
+        =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2379;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=rSb8yo+X/i0kMXI4st1HhQtnucZPeB4bc3almf1yASI=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJm8mgJy1gtN1Sx9tmZ7CQPsul5t/1p3S6OEzm
+ 5x/uNVyD7OJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayZvJgAKCRCLPIo+Aiko
+ 1b2bB/9Ukn1mPuykH26L9OZLdaZ4WnNXemE7evPpp76JGQwgcESzKEAuxceWiRyY3R4pZ70EZeS
+ aGN7UMX0MkiDokx54yhNFxu/9JxoA242wGvTjPBFLNsy3CWwSAP92HXOOGyl5yuyjf7bAH06C5S
+ v4JXbeONcPBp87asSI7rgD/p8f+TgDUQodl+52I2mYGcQcrIJnyPoSGpqryA8alTMPrshvuwm+c
+ jIZv6PnwAluhaZkNguPsx+H2DlH/5BG241bo7N5XW5aw0oM0+oBkUdrrgdI1+trxJIJG6onei8k
+ XSe8loKK4FNNuqPv5drc81Vi3T7HsUhKQ3mLb4jR/x+kfZRf
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfX1UAuqfHYbapO
+ wZ9eWFYvKcC7bDYdTnWBG2wYV1t8ts5RWsZRbYbKUoA3D0LYklsW3YPg/9NSrTacv7KpjaiSY1Q
+ HCS+rXQ/Hhe8vQ+ca6nu5T+mNXmPLmA=
+X-Proofpoint-GUID: 5wE_-Tdm58AzuJs0wf9O2GWfRS1cO7mA
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfXzfKwoMdZ9ziy
+ YbBVsGpMFX3VH447JgsMuXNelCg1A5CJLPpDHDfozPUK/fQkgioM0RsTAeK5J1QOswpTT1qYWqd
+ BaH0uBeFKYa33tchnCCswWHTYtbbIkG5gVXo9B6xz9yXS/0mYwJKHcENF2czp0wexU1w0vANsaQ
+ 9ED/rW8fHj7C0rpYQ8d9JnWdV0zwB7AGruAaOT+zfFSGKzQZF5VAvG1aVOBkOIJZ0xbM9Lnsx2K
+ Hie1nCtVokOBeHClNJhu/nR+cL+JwAULh+Wi2g2VtmhE1IlhrfLI15YNZEXjuXTNAdMH37OqzQU
+ +4enrTzXUFb8L2YKhYlpkSYZcPKqgAbRyH1R9/QWTgbph1zOJqlneH29gjySefandEqQdcb8z7D
+ QiqHGNyUx33Gi2fu3iIgJbyhJ1kAu9YR9aLmPuwdded89pkwqObERCv2lz6ppcnJyx5xgZpqNLq
+ zOSn+MEVv/0NRq9g/7g==
+X-Authority-Analysis: v=2.4 cv=ULJIjyfy c=1 sm=1 tr=0 ts=6b266f36 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=uH0Z0aBIs3YeuDoxASsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: 5wE_-Tdm58AzuJs0wf9O2GWfRS1cO7mA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190046
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dmaengine: arm-dma350: d350_get_sg_residue() under-reports TX
-  residue
-- [Medium] dmaengine: arm-dma350: d350_read_phase() fails if LINKADDREN
-  clears on fetch
-- [Medium] dmaengine: arm-dma350: per-descriptor dma_map_resource()
-  causes IOMMU churn
-- [Low] dmaengine: arm-dma350: 32-bit phase tag aliasing fails 64-bit
-  prep_slave_sg()
---
+MSM8974 has several IOMMU instances, based on ARM SMMU v1 spec.
+Nevertheless, the combination of implementation-specific registers and
+the way TZ and hypervisor protect those instances make them not
+compatible with the normal ARM SMMU programming sequences (nor with the
+MSM8916 and later programming interfaces).
 
-commit 39c47a4ffdc405f7872098869d8d58a6114ae2cc
-Author: Jelly Jia <Jelly.Jia@cixtech.com>
+Add per-instance compatibles for the display and Venus MSM8974 IOMMU
+instances. The per-instance (rather than per-SoC) compatibles let the
+driver carry the per-instance prefetch tuning tables, which are not
+derivable from the hardware. Document the meaning of reg on these
+instances.
 
-dmaengine: arm-dma350: Add slave scatter-gather transfers
+The GPU IOMMU is not secured by TZ and is driven by arm-smmu instead.
 
-This commit adds peripheral slave scatter-gather transfer support to the Arm
-DMA-350 driver using hardware command linking, phase-tagged residue trackin=
-g,
-and per-descriptor peripheral resource mapping.
+Tested-by: Michał Szczepaniak <m.szczepaniak.000@gmail.com> # Motorola Moto X 2014 (MSM8974PRO-AC)
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ .../devicetree/bindings/iommu/qcom,iommu.yaml       | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 4585259f4e97b..4927f31fa4657 100644
-> --- a/drivers/dma/arm-dma350.c
-> +++ b/drivers/dma/arm-dma350.c
+diff --git a/Documentation/devicetree/bindings/iommu/qcom,iommu.yaml b/Documentation/devicetree/bindings/iommu/qcom,iommu.yaml
+index 9952b9da9a6a..e028006aa4e8 100644
+--- a/Documentation/devicetree/bindings/iommu/qcom,iommu.yaml
++++ b/Documentation/devicetree/bindings/iommu/qcom,iommu.yaml
+@@ -31,6 +31,9 @@ properties:
+               - qcom,msm8953-iommu
+               - qcom,msm8976-iommu
+           - const: qcom,msm-iommu-v2
++      - enum:
++          - qcom,msm8974-mdp-iommu
++          - qcom,msm8974-venus-iommu
+ 
+   clocks:
+     minItems: 2
+@@ -51,6 +54,12 @@ properties:
+ 
+   reg:
+     maxItems: 1
++    description:
++      On instances compatible with qcom,msm-iommu-v1 or qcom,msm-iommu-v2,
++      the optional "SMMU local" register region, used for interrupt routing
++      configuration. On instances compatible with one of the MSM8974
++      instance compatibles, the SMMU global register space, used for the
++      implementation-defined halt and prefetch registers.
+ 
+   ranges: true
+ 
+@@ -105,6 +114,18 @@ required:
+   - '#size-cells'
+   - '#iommu-cells'
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,msm8974-mdp-iommu
++              - qcom,msm8974-venus-iommu
++    then:
++      required:
++        - reg
++
+ additionalProperties: false
+ 
+ examples:
 
-[ ... ]
+-- 
+2.47.3
 
-> @@ -439,6 +474,234 @@ static struct dma_chan *d350_of_xlate(struct of_pha=
-ndle_args *dma_spec,
->  	return NULL;
->  }
-
-[ ... ]
-
-> +static int d350_slave_params(struct d350_chan *dch,
-> +			     struct d350_desc *desc, dma_addr_t *dev_dma_addr,
-> +			     enum dma_slave_buswidth *width, u32 *maxburst)
-
-[ ... ]
-
-> +	desc->dev_addr =3D dma_map_resource(dev, addr, *width,
-> +					  tx ? DMA_FROM_DEVICE : DMA_TO_DEVICE, 0);
-> +	if (dma_mapping_error(dev, desc->dev_addr))
-> +		return -ENOMEM;
-
-[Severity: Medium]
-Does mapping and unmapping the peripheral FIFO on every descriptor cause
-unnecessary IOMMU churn?
-
-d350_slave_params() calls dma_map_resource() on every d350_prep_slave_sg(),
-and d350_desc_free() calls dma_unmap_resource() in softirq completion
-context.  Behind an IOMMU such as SMMUv3, every small UART or SPI transfer
-allocates an IOVA, updates page tables, and performs a synchronous IOTLB
-invalidation on the shared iommu_domain across all channels.
-
-Other dmaengine drivers such as pl330 cache the peripheral resource mapping
-across descriptors until the slave configuration changes.
-
-[ ... ]
-
-> +static int d350_build_phases(struct d350_desc *desc)
-
-[ ... ]
-
-> +	/* Use one atomic APB word and reject low-word aliases. */
-> +	sort(desc->phases, desc->nphases, sizeof(*desc->phases),
-> +	     d350_phase_cmp, NULL);
-> +	for (i =3D 1; i < desc->nphases; i++) {
-> +		if (desc->phases[i - 1].tag =3D=3D desc->phases[i].tag)
-> +			return -EINVAL;
-> +	}
-
-[Severity: Low]
-Can 32-bit phase tag truncation cause valid 64-bit d350_prep_slave_sg()
-calls to fail?
-
-d350_probe() sets the coherent DMA mask to DMA_BIT_MASK(aw), so blocks
-from dch->cmd_pool can sit above 4 GiB and alias in their lower 32 bits.
-
-When that happens, d350_build_phases() returns -EINVAL and d350_free_cmds()
-puts the same blocks back on the dma_pool freelist, so later retries can
-repeatedly hit the same collision until the channel is released.
-
-[ ... ]
-
-> @@ -565,6 +828,54 @@ static u32 d350_get_residue(struct d350_chan *dch)
->  	return res << dch->desc->tsz;
->  }
-> =20
-> +static const struct d350_phase *d350_read_phase(struct d350_chan *dch)
-> +{
-> +	struct d350_desc *desc =3D dch->desc;
-> +	struct d350_phase key =3D { .tag =3D readl(dch->base + CH_LINKADDR) };
-> +
-> +	return bsearch(&key, desc->phases, desc->nphases,
-> +		       sizeof(*desc->phases), d350_phase_cmp);
-> +}
-
-[Severity: Medium]
-Will d350_read_phase() trigger a spurious DMA_ERROR if hardware clears
-CH_LINKADDR_EN while fetching a linked command?
-
-d350_build_phases() sets CH_LINKADDR_EN on every non-final phase tag, and
-d350_read_phase() matches raw CH_LINKADDR without masking bit 0 or
-retrying.  Because linked registers load in header-bit order, LINK_LINKADDR
-is not reloaded until near the end of d350_slave_cmd.
-
-If hardware clears LINKADDREN at fetch start, a d350_tx_status() poll
-during that AXI fetch window gets NULL from d350_read_phase() and returns
-DMA_ERROR while leaving dch->status as DMA_IN_PROGRESS and the channel
-running.
-
-> +static bool d350_get_sg_residue(struct d350_chan *dch, u32 *residue)
-> +{
-> +	struct d350_desc *desc =3D dch->desc;
-> +	const struct d350_phase *before;
-> +	const struct d350_phase *after;
-> +	const struct d350_hw_cmd *hw;
-> +	u32 reg =3D desc->direction =3D=3D DMA_MEM_TO_DEV ? CH_SRCADDR : CH_DES=
-ADDR;
-> +	u32 offset;
-
-[ ... ]
-
-> +	/* Ordered reads bracket a memory-side AR/AW address with phase tags. */
-> +	offset =3D readl(dch->base + reg) - lower_32_bits(hw->mem);
-
-[Severity: Medium]
-Does d350_get_sg_residue() under-report TX residue for DMA_MEM_TO_DEV
-transfers?
-
-For DMA_MEM_TO_DEV, d350_fill_slave_cmd() only gates destination writes
-with CH_CTRL_USEDESTRIGIN, so source reads can prefetch into the channel's
-internal data buffer ahead of peripheral writes.  Sampling CH_SRCADDR
-counts those buffered bytes as delivered, unlike d350_get_residue().
-
-Because the driver advertises DMA_RESIDUE_GRANULARITY_BURST and supports
-device_pause, TX clients such as serial drivers that pause, query
-dmaengine_tx_status(), and terminate will advance past buffered bytes
-discarded on terminate and silently lose data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219113112.2900=
-649-1-Jelly.Jia@cixtech.com?part=3D12
