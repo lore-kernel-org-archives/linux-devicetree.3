@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797701625;
-	b=TQWvBiISxJVXpYA0i661eV1TkL/GI+/AtyUTZH1nWXIob+WKhrmBblGrMzxRe5ALl026
-	 oRga4cE0i1ZCSRSJJZNCt87GUgLqfAtuItLzXpCEJ4brarDSH9v59msmhOhYtMQjBBM8V
-	 pkh27JVPJNxprIu2gg7+3gmVgzcAPWl/55KReaddaHb8vrVBYDZyyJakZ9aHEj5WZQ1b9
-	 YtdqgFuSDsCHMlbRblL7LzcNhEA5ACIUZjUX6OJ2gOSRijB+jdqZ1ARr4zEX/H132QTij
-	 IRaRl4EWvyO1bg3LwQ9i4qKdYOVSw7Vd9YSmPX6IAqmywLBPYtoMDqfXmUmBZmpRQ9w==
+	t=1797702279;
+	b=K/mz6jmOg3HOwmHdJcvEnSjflsE0/jrEoneNtcgbLnqYa76KNh9aEEa+DWbudTc6hVbc
+	 JU3ylK3z8DOT2MSIaveKTPRvyY1C6REmPb9ofMU7VGSLGT14G7a130KgI7yHMlNiRiXuo
+	 yiSVqqq8A57+rDnZkzOQf31Pz9jsWaVjFh67kiVWzoV8L8beVq7IWTxpa8VVbEC+J5J8Q
+	 l6jUs0SVoTIg+1sVpEJUtAew0HJHRrskyNqQWj+TVj+/pUknrQcyCY3vR5/fW4uN62sQ9
+	 I9cHmuP1xGEPLm0fhAy3ggC6NZe75zwUl8p2B9yBkzPGxLNKr0/IOR9cN5UUzGbx6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701625;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3rLJAZcIjql5LGVwBM3Toi1zKK5NPsONFIyGVvEG86s=;
-	b=h5aIwJ6Ln6m6PqHobcUOe2xu603pm5hck0ELPMU8DBJBBrVCE0U4fCpBUnpMQy/7jYuI
-	 gQHrvWAkdvJ/vKGCeHc6FbulJZnH0lzXMWeSbueIGg6oaQixMWKSjay86UuhgES9u2vsI
-	 C++95r+HpRYDQNFqZYHycVtSl0HKWMeUPJ6F2HxhZwlhXO1j4uH7Nyge///x1ccYWMCvw
-	 UKUgD0wbcXn3qH6le24o2Bc/3xQ3bIZgXAek339DGRQco/ADadqHcA6M+OHf6Xx8Z1rDs
-	 009kHgfIWicNbo2yQYstesCYK8T9gHCXBLFMvNCSBe+ZZU9aGz+ShsLDD5SmO6qfHkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702279;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=R55EVXyTjPh4Qp3UxCejYr1s7PYB0tDAI9V7s7PChj4=;
+	b=uZgWsu/4oJdqQDXj3L8rZj5yQLq4LzGsqbzKeMRP2oa+cvuc8mMQb8rpVcjK3qFodRag
+	 ZA9pqqPt+wVJb914FwH/51wuFpu0vnk4ZjSy4rvUrgSzLSCVyHASzhRd8VnT+5BxDI+rA
+	 0XuNIr7scTbKeH4aAlGVyxY2hpH87k6fOBcS/YThOfdPV2NZRux0a9qgDKi0vXSE/qjUH
+	 Q+lV94zGdjj4BSeoee/TwJ9FpNPvukqVthCqL4Jkqy4drj2uPSi3Un/xtHkVLcQ00Y2qC
+	 FXn1TF1cjiqQqKchpk4EeO6u9+UTj+ZlrWg8e9xhwFrL4dS52JkYHdYkdVo4ssT3woA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QezX6Uqe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Ag1fihgq;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CD4606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 17:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EE1606A32F;
+	Sat, 19 Dec 2026 17:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EE1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QezX6Uqe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6581F000D9;
-	Sat, 19 Dec 2026 17:33:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797701625;
-	bh=3rLJAZcIjql5LGVwBM3Toi1zKK5NPsONFIyGVvEG86s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QezX6UqeQcpvKiSxcSXSRln/exhYfP7GfVe9mL+M0T4y6BWiDJhJsmbtbce7ZFlRE
-	 6n/fDfEAR5nd2o5lJSzseGZDxdG0z+JE+sFKDxNI7Pe+urqx9m9/bdMZ04Hp4Kzcsh
-	 UqhuHuLeTJK0xqTNRoh+z0IpVOCvu1HjxcL8gzUHkdf3/jbpYUaxDgV9r5A9iQ4Wtd
-	 siDJbuzk2JzVPvM0GdrsfIqBXtr24ujFWZTMe5wQB/FaxoH3+0IQB7k5UDxPmM8A90
-	 VBUs29vrTJkHpa2dIS9UmcDgEf4EFC75tasVEy7wDiigWe/2gvgGA8Dau9KGgY531D
-	 l9z7BNuTqkR9A==
-Message-ID: <sashiko-outbox-279709@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bruce Tsao" <bruce.tsao@analog.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
- <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Ag1fihgq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=R55EVXyTjPh4Qp3UxCejYr1s7PYB0tDAI9V7s7PChj4=; b=Ag1fihgqbmV85Q+BLcMw242AhZ
+	5JItJBWqqZAUMp4+Uzw1QvCrJiggE5FM0K7ySSfELedn4t2FX4bOpJ9WnW1hEu3xhuXh+ErfqWEFB
+	/Qc8erlnU6i/w/G59SmbL8s63jmdfFrTL8ZHtnwjFco/c0WFR0pbV3RNTOP+jh+ztR2E=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeyTY-0066ZK-GR; Sat, 19 Dec 2026 18:44:08 +0100
+Date: Sat, 19 Dec 2026 18:44:08 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Peter Yin <peteryin.openbmc@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] ARM: dts: aspeed: baliisland: add Facebook
+ Baliisland BMC
+Message-ID: <546834d9-25dc-4ed6-a0ae-2d679e5fa050@lunn.ch>
+References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+ <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,139 +70,26 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 17:33:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] iio: dac: ad5758: 4x slew rate mismatch on AD5413 in
-  ad5758_slew_rate_config()
-- [Medium] iio: dac: ad5758: ad5758_write_powerdown() skips AD5413
-  power-up sequence
-- [Low] iio: dac: ad5758: spurious dev_err() and supply cycling on reset
-  probe defer
-- [Low] iio: dac: ad5758: unsynchronized ad5758_crc8_table write in
-  ad5758_probe()
---
+> +&mac0 {
+> +	status = "okay";
+> +	pinctrl-names = "default";
+> +	/* TX delay is handled by MAC/PCB; RX delay is enabled on RTL8211F PHY */
 
-commit 3738b6d27f26d9cb514bd143361e5f9580077332
-Author: Bruce Tsao <bruce.tsao@analog.com>
+Could you expand on that:
 
-iio: dac: ad5758: add support for AD5413
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
 
-This commit adds support for the 14-bit Analog Devices AD5413 DAC to the
-ad5758 driver, handling left-justified 14-bit codes, SPI CRC-8 frames,
-reset controller support, supply regulators, and pre-enable DAC writes.
+> +	phy-mode = "rgmii-rxid";
+> +	max-speed = <1000>;
 
-> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-> index b88e1b1e528c2..8199a9c372708 100644
-> --- a/drivers/iio/dac/ad5758.c
-> +++ b/drivers/iio/dac/ad5758.c
+RGMII is limited to 1000, so while correct, it is pointless.
 
-[ ... ]
+> +	phy-handle = <&ethphy0>;
+> +	pinctrl-0 = <&pinctrl_rgmii1_default>;
+> +};
 
-> @@ -91,19 +96,47 @@
->  #define AD5758_WR_FLAG_MSK(x)		(0x80 | ((x) & 0x1F))
-> =20
->  #define AD5758_FULL_SCALE_MICRO	65535000000ULL
-> +#define AD5413_FULL_SCALE_MICRO	16383000000ULL
-
-[Severity: Medium]
-Does AD5413_FULL_SCALE_MICRO introduce a 4x slew-rate mismatch in
-ad5758_slew_rate_config()?
-
-AD5413_FULL_SCALE_MICRO is in 14-bit LSBs, while ad5758_slew_rate_config()
-divides st->chip->full_scale_micro by ad5758_sr_step[] (4..2048), which is
-in 16-bit left-justified LSBs (4x larger than the 14-bit steps 1..512).
-When adi,slew-time-us is configured for AD5413, the loop picks clock and
-step settings that slew 4x slower than requested and cannot cover the
-upper 75% of the documented range up to 1023984375 us.
-
-Keeping full_scale_micro in 16-bit register units (or scaling the step
-table by ad5758_data_shift(st)) would match both units.
-
-[ ... ]
-
-> @@ -856,6 +993,15 @@ static int ad5758_init(struct ad5758_state *st)
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	if (st->chip->write_dac_before_enable) {
-> +		/* Without this write the output is wrong until the first one */
-> +		ret =3D ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
-> +					   ad5758_zero_code(st) <<
-> +					   ad5758_data_shift(st));
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	/* Enable VIOUT */
->  	return ad5758_spi_write_mask(st, AD5758_DAC_CONFIG,
->  				     AD5758_DAC_CONFIG_OUT_EN_MSK,
-
-[Severity: Medium]
-Should ad5758_write_powerdown() also follow this staged power-up sequence
-for AD5413?
-
-When powering a channel back up via sysfs, ad5758_write_powerdown() sets
-AD5758_DAC_CONFIG_INT_EN_MSK and AD5758_DAC_CONFIG_OUT_EN_MSK in a single
-write, skipping both the calibration-memory wait in
-ad5758_internal_buffers_en() and the pre-enable AD5758_DAC_INPUT write
-guarded by write_dac_before_enable.  On AD5413, powering down and back up
-risks leaving the output wrong until the next raw write.
-
-[ ... ]
-
-> @@ -894,11 +1040,23 @@ static int ad5758_probe(struct spi_device *spi)
-
-[ ... ]
-
-> +	if (st->chip->num_supplies) {
-> +		ret =3D devm_regulator_bulk_get_enable(&spi->dev,
-> +						     st->chip->num_supplies,
-> +						     st->chip->supply_names);
-> +		if (ret)
-> +			return dev_err_probe(&spi->dev, ret,
-> +					     "Failed to enable supplies\n");
-> +	}
-> +
-> +	if (st->chip->uses_crc)
-> +		crc8_populate_msb(ad5758_crc8_table, AD5758_CRC8_POLY);
-
-[Severity: Low]
-Is this crc8_populate_msb() call a data race on the global
-ad5758_crc8_table[] when multiple AD5413 devices are present?
-
-ad5758_crc8_table[] is file-static and shared across all instances, and
-ad5758_spi_fill_frame() reads it under the per-device st->lock:
-
-CPU0                              CPU1
-ad5758_probe() (dev2)             ad5758_write_raw() (dev1)
-  crc8_populate_msb(                ad5758_spi_fill_frame()
-    ad5758_crc8_table, ...)           crc8(ad5758_crc8_table, ...) <-- race
-
-Two concurrent probes also race while initializing the table from zeroed
-memory.  Populating ad5758_crc8_table once via DO_ONCE() or at module init
-would avoid the race.
-
-> +
->  	ret =3D ad5758_init(st);
->  	if (ret < 0) {
->  		dev_err(&spi->dev, "AD5758 init failed\n");
->  		return ret;
->  	}
-
-[Severity: Low]
-Can ad5758_init() return -EPROBE_DEFER here from
-devm_reset_control_get_optional_exclusive() in ad5758_reset()?
-
-When reset-gpios is used and the reset-gpio controller has not bound yet,
-ad5758_reset() returns -EPROBE_DEFER via dev_err_probe(), but this check
-still logs a spurious dev_err() and devres immediately disables the four
-supplies just enabled by devm_regulator_bulk_get_enable() above.
-
-Acquiring the reset control before enabling supplies and using
-dev_err_probe() here would avoid both the error log and supply cycling.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-ad5413-ups=
-tream-v2-0-d4ec64d1431c@analog.com?part=3D4
+  Andrew
