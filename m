@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723483;
-	b=PHcsFijpIEGVrh/Em0tZ5+mcjK5KHq0iil0UL8RPNY6mCMgPxU+pVTIAa2/5JgzPmok1
-	 Pi4V0V58odECUtVFoyG0Z2QC5V83zjy3AusKEvDNCxjk9e+RhiEcE+lgBObFi4oy+MU/k
-	 WS9KCpV0w5rcIE8cP5eB7GbFHxc7XENVYXWCflNUs1WgxH2u3OOmvQAx94qyo7pkUnZDM
-	 QMLobiqBn6ZtLzxj5gvUKh5S6j1lEEwQfXNHn9iFcUSyyaZcyJpjx2h2iNuandWFOnLjs
-	 pjmNkM/4kkznwhtWGsN5mEvwxttmUBWrinzN5HBiMlRZrnA7cBRIZGfKs8Y/8/cDhnQ==
+	t=1797724217;
+	b=MPbxdKqlqEqU1PzwBJUA+sSLlnqExCQxYzkOcjJ1WrL4yK8iAWtpEJBZMQFSMJnFuMcJ
+	 2rbbC/NlvVuOyvuuWjJlbzcB/5VIaRXi5H1u32tI/h2LJvlOg1coSGo7LcRnW913Qw70J
+	 +WqHbEBnJ0xxqIEm5pju17ovwy4vsvXxzlWjcztaWKwAVGKsFoJo/jaBsaMrXEwXGaMKK
+	 OovnKRGZFlKpSUrJZC6WKjUeoJNye8Bq969dvQv+jim8ff54dW8klKXCt7mu9OF8rcLhz
+	 H2AB5ZvEm7JwIiczMkgKtS4BmQX21B5lmzMa0HG5egkPLDfWj8I9Bh10Z0eXMqthFlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723483;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RYY+bNb+dy16gWIaF1Jl6T6qJHezNDbu2I1Rw4Vy9jM=;
-	b=5Kpb2GKFaILTZlFa0BF5HQMNMM88sdXuiYAksej6Vfix52A8IZxrc5syO0TMXXOhkKoz
-	 k/mee+zmU78dm5ooqVJSAbnN6bzMKzUGWaRlnpBSon9WNbV8Z/QlchgApUui3hevwdVta
-	 /W/CvLnUPFodP43+Ax46rZhpifd6wxVYxmYkdbnexFtmfoH3B0yrPjQIreqP7vhSNzEHr
-	 xoqtiN469HByJ4R5YMU/tpZHLHDamy61ZADen5LBWFokhR/R1frB5+6jtxpHrA9XIm/6x
-	 HHXYqY6/qGBYcSohhik89f0WZMBOse4nv8EajtxvTA3Rb9vJYH3A8P78uZ9QvJ/64ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797724217;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
+	b=YlqVzll3wQjeY1u0cVuYZg+lYLoS6nEtadBFuCY0VvrTWmVHfzse9/yfJYTIGwszhuzW
+	 vrbARbyKO+a0EX8ynlGq9w8qAXsYVlbxgyZkoLc+qN9XgSUDSoBik4g7ecxFrC+t6YNfR
+	 P5k9S1/8IbWFARDU4pLxuPSyyMZsjnbPUW6p+5tvBTx470Rn17Mh8GyKTXnDNeXm9V+HX
+	 tOWakPaMIfixKEKMfYBo5ZucaBFeY61ZW6GXP4HSvVm8iUa/RgCBXlSvpP+7PQiJ8WMC3
+	 4Ft1FsOpR07ksabayXuSYUAo26+MnXHTWQABU1vsW9j+iHUykycRm1NhGO+HA2EeNQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8loJldD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hZ+/DvQ3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E542606A68C;
-	Sat, 19 Dec 2026 23:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9901606A338;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8loJldD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CF61F000E7;
-	Sat, 19 Dec 2026 23:38:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZ+/DvQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B52F1F000DC;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723482;
-	bh=RYY+bNb+dy16gWIaF1Jl6T6qJHezNDbu2I1Rw4Vy9jM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C8loJldDO4tgOIcLHzxK0zbRWFHMHzWFCkMDpgH4g4PqKgMilhunGJeB2vqLqHNph
-	 n09O5tr4EfQxT93kmWIKvpsfeYnHOqNvx5VoCzSM2WT54qrchQGWQWwek/LI0VRNYy
-	 SfglP2gajcRoTQqI/VHYhtGig6hYfvtsaeOZ+4ZeVyS0+jMT3CD4dgj1f7OT1ww0TR
-	 hcNvhcy4GxeScgYX+J4eFS1+MnzO+A15mzvVsLBG6WQNJ8uOa4M1+y6NVsoV6Pn/Fj
-	 JoBBhWYCw24clpkMV30jzbSx8RAh0WDlczjkX+GAVYxaDiW1yNJgf++ummr3s/WG10
-	 Zp4iUjZ1g1upQ==
-Subject:
- Re: [PATCH net-next v3 2/4] net: dsa: b53: Get reset GPIO from device tree
-From: netdev-bot+sashiko@kernel.org
-To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
- jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- linux@armlinux.org.uk, rafal@milecki.pl,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 19 Dec 2026 23:38:01 +0000
-Message-ID: <179772348155.3147.14586286215759648772@kernel.org>
-In-Reply-To: <20261216220536.320251-3-wafgo01@gmail.com>
-References: <20261216220536.320251-3-wafgo01@gmail.com>
-X-sashiko-severity: Medium
+	s=k20260515; t=1797724217;
+	bh=yRsxrf6ShvRA2HGVwSfoPU2Gj/rF6nIGz7f/W/y12Zk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hZ+/DvQ39v3Co9u0KsJkXjM1AxnOSkqQQxCYnmj4CTE56iO9FLWgGl4YxeaC584/g
+	 qqZP8jHgIqsAfQTs+vksD1XPVEOazzkOOup6f5Gr4IsTmIPWy0rHyrEm3tFeauH/PR
+	 L+rUKtcjHrt7Zz7kZ4SfHkyM5sM1tt+FRi8KQyz0UU2fpEXpABU5gMAgzGo2ETEUUh
+	 blNc51TNNSanT6u7+TMWM29bvGXYG2Ni7g5ZX95PhdJzBqT3oOnAH+ZrS6Mhw7iHbD
+	 +e84v6Y7lagSMebinRGqwHZ2WMWS9jLEBTnvuh+HbQBstFoT1k0gypw4/wKbNnBVqp
+	 AknA+f8sHG3aQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC6539D5FD8;
+	Sat, 19 Dec 2026 23:50:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,117 +53,62 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next V4 0/7] net: enetc: add i.MX952 NETC v4.6 support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179772421604.2525140.5052076686661974555.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 23:50:16 +0000
+References: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
+In-Reply-To: <20261215065846.3525103-1-xiaoning.wang@oss.nxp.com>
+To: Clark Wang (OSS) <xiaoning.wang@oss.nxp.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
+ frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
+ claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ xiaoning.wang@nxp.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Tue, 15 Dec 2026 14:58:39 +0800 you wrote:
+> From: Clark Wang <xiaoning.wang@nxp.com>
+> 
+> This series adds Ethernet support for the NXP i.MX952, whose NETC is
+> revision 4.6. Its NETC integration differs from i.MX95 and i.MX94 in
+> the following ways:
+>  - there are two standalone ENETCs and no switch: ENETC 0 on PCIe bus 0
+>    (RMII/RGMII) and ENETC 1 on PCIe bus 1 (RMII/RGMII/SGMII), plus a
+>    single IEEE 1588 timer;
+>  - the NETC system clock is 133 MHz instead of 333 MHz;
+>  - the reset value of the ENETC 0 Tx byte credit registers is too small
+>    for jumbo frames.
+> 
+> [...]
 
-- [Medium] The new DT reset GPIO is requested (and so first driven
-  deasserted) too late in probe.
+Here is the summary with links:
+  - [net-next,V4,1/7] dt-bindings: net: netc-blk-ctrl: add compatible string for i.MX952 platforms
+    https://git.kernel.org/netdev/net-next/c/80758493ccaf
+  - [net-next,V4,2/7] net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+    https://git.kernel.org/netdev/net-next/c/3c65c41083af
+  - [net-next,V4,3/7] net: enetc: netc-blk-ctrl: share ENETC port MDIO PHY address config
+    https://git.kernel.org/netdev/net-next/c/5ef25cecdf5f
+  - [net-next,V4,4/7] net: enetc: add i.MX952 NETC blocks control support
+    https://git.kernel.org/netdev/net-next/c/25dac9ca6614
+  - [net-next,V4,5/7] net: enetc: look up VF ptp-timer from its PF device node
+    https://git.kernel.org/netdev/net-next/c/87aa341049a8
+  - [net-next,V4,6/7] net: enetc: add i.MX952 ENETC support
+    https://git.kernel.org/netdev/net-next/c/5da34083d3fc
+  - [net-next,V4,7/7] ptp: netc: use 133MHz as the default reference clock rate for i.MX952
+    https://git.kernel.org/netdev/net-next/c/0283280c2332
 
---
-
-net: dsa: b53: Get reset GPIO from device tree
-
-On platforms other than BCM47xx, this commit reads the b53 switch reset
-GPIO from the "reset-gpios" DT property. The reset sequence now uses
-logical values with the cansleep variants and msleep(), and the BCM47xx
-NVRAM GPIO is marked active low. DT lookup errors are propagated so that
--EPROBE_DEFER works.
-
-> diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-> index df00a5ae46c9d..c329411dbb28b 100644
-> --- a/drivers/net/dsa/b53/b53_priv.h
-> +++ b/drivers/net/dsa/b53/b53_priv.h
-
-[ ... ]
-
-> @@ -488,19 +489,25 @@ static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev
-
-[ ... ]
-
->  #else
->  static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
->  {
-> -	return ERR_PTR(-ENODEV);
-> +	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
->  }
->  #endif
-
-[Severity: Medium]
-Is the reset GPIO requested too late in probe to help a switch that
-starts out held in reset?
-
-This devm_gpiod_get_optional() call with GPIOD_OUT_LOW is the first time
-the driver drives the line deasserted. It is only reached at the end of
-b53_switch_init(), and no settle delay follows it:
-
-drivers/net/dsa/b53/b53_common.c:b53_switch_init() {
-    ...
-	dev->reset_gpio = b53_switch_get_reset_gpio(dev);
-	if (IS_ERR(dev->reset_gpio))
-		return dev_err_probe(dev->dev, PTR_ERR(dev->reset_gpio),
-				     "failed to get reset GPIO\n");
-
-	return 0;
-}
-
-The probe-time identification reads all happen before this point.
-b53_mdio_probe() reads the PHY ID and returns -ENODEV if the OUI does not
-match:
-
-drivers/net/dsa/b53/b53_mdio.c:b53_mdio_probe() {
-    ...
-	phy_id = mdiobus_read(mdiodev->bus, 0, 2) << 16;
-	phy_id |= mdiobus_read(mdiodev->bus, 0, 3);
-    ...
-}
-
-b53_switch_register() runs chip detection before it calls
-b53_switch_init():
-
-drivers/net/dsa/b53/b53_common.c:b53_switch_register() {
-    ...
-	if (!dev->chip_id && b53_switch_detect(dev))
-		return -EINVAL;
-
-	ret = b53_switch_init(dev);
-    ...
-}
-
-The is5325() branch of b53_switch_init() also reads B53_VLAN_CTRL4_25
-before the GPIO is requested.
-
-The MDIO core does not cover this case either. mdiobus_register_device()
-only handles a reset GPIO for devices with MDIO_DEVICE_FLAG_PHY set, and
-the switch is a plain mdio_device.
-
-Suppose the line is asserted when probe starts. That can happen with a
-board pull-down, the power-on state of a GPIO expander, or a bootloader
-that left it asserted. Would these reads then go to a chip held in reset,
-so probe fails with -ENODEV or -EINVAL before the line is ever released?
-
-The 50ms/20ms pulse in b53_switch_reset_gpio() only runs later, from
-b53_switch_reset() during b53_setup(). By then probe has already failed.
-
-For comparison, mv88e6xxx_probe() requests the reset GPIO with
-GPIOD_OUT_LOW before it calls mv88e6xxx_detect().
-
-This is still the case at the end of the series. The later commit
-"net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G" adds another
-b53_switch_detect() call in b53_mdio_probe() before
-b53_switch_register(). That puts chip access even further ahead of this
-request.
-
-Could the reset GPIO be requested and deasserted before the first
-register access?
-
+You are awesome, thank you!
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216220536.320251-1-wafgo01%40gmail.com
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
