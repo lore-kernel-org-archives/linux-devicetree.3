@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797677939;
-	b=TgVaIHWWwVaapNbR0eg3K5oFWBDUu6Jc0hOjKUZNywIK0NxkX4bd5hBPN3nl7RiweSId
-	 iWRpgNSwzSYssT8h+YQ3f87LgcS0Sv/o3+4oyudRPoWlc8xCswsv5xxnDGZInqJIUujoE
-	 z6e37yhwaqUw+43yRxKhdZrH96O1dmylxiBCgNXKRu/wJ1vC8rKpL7luiygpeq+EXJJL9
-	 lCfUlnFGRWACrwIgi9HiTifNbFCXBQenAsTSjKwsqqlftvTY2vLmSzGVHAKtAXRrJskP2
-	 jq3Eg0/BU4MvrYC+jIVZm67ZtXi48WnRfGbscPhaQ1aitMER8fLKwRBvU+1nSng0EBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797677939;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QFVf9Xtj+oqQTw9PO3FcDZzIU9bxES/HFCHQLbIyzjo=;
-	b=fUsJ1We9zKb5UBvV/7S6lq6cCAeYPoZ0vNfcefi4iE+DrlMoY+p5eamOoNzy/luxEWyu
-	 y+Dg5IGzUfqrmj/2NOdBomlzMbC2TNsiQsKs3uTepwH2NIpAsyH5ENHNiCJuxOTkoQc+w
-	 XRP1TmPQGCGoGeB9VdqtjlGVD7cdF1aNJ2EFNodgtNnoG7rW9F1D2S1S1FIMAeDT3jEKI
-	 7VTWtSUMJJcHcs+J0+Fpr6JP6775l4qwFb9Tp7BCog+jteX1zyvgQWwV5jg4EOcDU1s1k
-	 AyCez5B0MklTJsUdrMeMvQ37iTUnVcQ/Dz9kI4evtt10tWPwTSVdzTdrjeFC2mr+eTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lN/sdzuT";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797677956;
+	b=mRZisl10Uu1XzmAK/7qLwHNW4zet0YDAp04JgPo1uE8jNYxu9El19xeb31/LXjzWQfYx
+	 CzUwTtYYmr7zbHZBRm29EGTrKXnCv72SBrS1/PITNHTKyfWsYWj312y298BjzXwjlDGTv
+	 mTVGdU161O0GZyo+GfcEN8XxZQkWR+K5Qzw6fYE53jN6u+g1RWXOn4WMgW1+Pv1VM/uC/
+	 EHag0qsm3T1/Q2QeKvrDpWRVWwRRYnIVsXSPr29AoMMaxJA453ydTxlvaz4AePBM7Q3J1
+	 gO/+fAn1eik1RZY16nnEieTDuJqCYCJU+gl1lu5dCWe9szAhTLov8pv0YoeP+J2swMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797677956;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IN3RIjbG7uNf+jhNqctfYi97zZoE0rWriazcuc0AUU4=;
+	b=iLTh4OVrLj3gggp0x7BYVJ/+CNhbjScfCU6K2++FuDz/XwIVIweRWyip32vGFvAuLK/o
+	 1kM5M02zJk35nNqG/N3+7zD2jDN/UQHLxgEBnciwEKo77O2I1jBoqpTGtBUGz4uOSvfAX
+	 qpjM/8pM0LwsLyV7BZk2Ec+B8kYmjVwXXnQhENS16o5c1qB4ZTwHcMMQPChT6GYzCFwyr
+	 3DTCSwPcA5K5BVbE5MONZwSpdDImAnLq/D9KBZKv4JuhKc9LMR8cocNE3IWm8b8JdrMS/
+	 FmD5uA+UUKHLeCjVMAvUU+lGg7katZByyPiyqtSj69tciyIv5tsCUIGD2DV8fTrTepQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmpoGcHz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133AC606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 10:58:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878F4606A334;
+	Sat, 19 Dec 2026 10:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lN/sdzuT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B0D1F000D9;
-	Sat, 19 Dec 2026 10:58:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmpoGcHz
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797677956;
+	b=uvEaCSZb+1jYB+rWA+IHHgQRAJ+/Gm4Dab87lZLsiNmaD2hvPZ49xSGokrX4YUU4UxLa
+	 Jq1sgizeA2bQOm7YNE7MA7RbovxUexSCIhBuOSN4B+zaFxkN7J3gsiObkY7ypfVh6Y33O
+	 TmA84HZPvrYLcRqzdjL7iTFRzF0OhVvdI60Oxw639+P4QjxhFOsoO54oGzvx2YdCgRi9V
+	 wvD3K41oWFJxx0zWYGBqEh5pONZ1s86P2quDxZSvoKAKzb/VuMnl27911F6aTv+hZK9m2
+	 uP+thdSWJiB5vMvrJFtT4L8j47811s30LbSBHvljhpIqXDDWjSH9R1x0JB/ZYUQlmFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797677956;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IN3RIjbG7uNf+jhNqctfYi97zZoE0rWriazcuc0AUU4=;
+	b=Gb4oZXwxKRBRKNHvA1z9sA1LX19TuspRePru/Mu+06SIHNXFbKjXO/h6q7Gxr3s5nASu
+	 hhpgM30GtYWhBaeYd8g/Oj1d87Qbtx3CrP6yMsR54SbuMDd4MUPCVFFCP9dtQwU1lWPhj
+	 tk/0+I+5g7fq5lDXaNuCioSQNUXkSuBMbRS3DUjyarT7O6yH17M/VDKAc7v9RgAATgFyv
+	 tmtTyOeaadlbm623vS8Aie/oI+ZB/lYtpXEq4Km6Rbo683jb9LWrADiNKsjZcVgm/Vcsb
+	 E8mo9GYhh4hKxZkygscRntqHdvkF+qKfDVb8YBczwWaDRcVzb+bYQkCs7M01U5TEweA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C1E261F000DC;
+	Sat, 19 Dec 2026 10:59:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797677938;
-	bh=QFVf9Xtj+oqQTw9PO3FcDZzIU9bxES/HFCHQLbIyzjo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lN/sdzuTRVBnvxvmTlwEGXHcVqFvIJMhoJjmt/aOlRfV+yspLdxdv132KF1KopN+R
-	 puZIDTzUdLMrDSpx28GVuhOHJ+YmmsoXgLfzwiS0C19WldS4r1z+jn5T0pS/sUWTms
-	 iLB+TEcOGgqT4NAkZOAGpBRqCy1Az5kSZBjQVobGZycJyGDMQ6b6v+D1nyw14xFoAa
-	 UK+b835Z3dY90Cq0XxCE31v/ts+KHUiN57+wCAw0Jyix6RrF2m1nRiLnuxCmbrEl1x
-	 yrRSJvHlHQ5f9zbJR19/3nnkhPve7egcSfki1c3FimiKObW85E/IRypN/ctxWWyX/+
-	 s/lTiQ+hMmuuQ==
-Message-ID: <sashiko-outbox-279362@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: interrupt-controller:
- amlogic,meson-gpio-intc: Add SC2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mayank Raut" <msingh2127@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261219-sc2-irqchip-v1-1-597cbd5e5f05@gmail.com>
-References: <20261219-sc2-irqchip-v1-0-597cbd5e5f05@gmail.com>
- <20261219-sc2-irqchip-v1-1-597cbd5e5f05@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797677956;
+	bh=IN3RIjbG7uNf+jhNqctfYi97zZoE0rWriazcuc0AUU4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZmpoGcHzkW6L07J7Mn6orE7WE9lqSfqFSPACFLVUcNsPjCEQjanaIv7xIn9wEe/Oz
+	 HXWNTHL5qpCL1RYphr6N63bOPfJGktATPDtUUbHkkEqNnr4GLj4s4mkkZtsP5ezd5R
+	 ZaqFgCdG1Bt5pOQoiPEhHWdZILSc8j/ZYdCU4yPxNtJ9mNwpYvc0uv7QgqZ9K+W9c0
+	 q/MgyKJlnn4gR4rRjiYYgg+aenuIdMzj0fK5RJ+5XlQQXwiAKaY7pvRgNJ6FQURh1u
+	 ZKrtLlqQrzaZEfOG3LPgul1tI0BkeFAAjPbEQILCX9SgpBFzim38IqJtCnh2lRREeQ
+	 1d66aO8hNKFtA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F5FA5582A;
+	Sat, 19 Dec 2026 10:59:15 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 10:59:10 +0000
+Subject: [PATCH 2/2] reset: amlogic: Add SC2 reset controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,54 +82,56 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 10:58:57 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-sc2-reset-v1-2-74419932c585@gmail.com>
+References: <20261219-sc2-reset-v1-0-74419932c585@gmail.com>
+In-Reply-To: <20261219-sc2-reset-v1-0-74419932c585@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797677955; l=998;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=R3TXDkbVHF5BfVNBaBZS0aXxuP/txnayo9lX5jq29Vs=;
+ b=9jywfUpanIlmKbuxen1laklNzrFpc1q8dEBnR86zDAPCHDm4T2OBnXSJ0XP1OBWBqg/153hz9
+ kygEWQLqCLHCR+7qh34H7m0kaYtwbpMNSuA5jNxGYxW6FKhC6jfTSzl
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: amlogic: use amlogic,sc2-gpio-intc instead of
-  meson-sc2
---
+From: Mayank Raut <msingh2127@gmail.com>
 
-commit 76f7522ffd79972e25525c9342b6fe3aaaaabec5
-Author: Mayank Raut <msingh2127@gmail.com>
+The Amlogic SC2 (S905X4) reset controller has the S4 register layout.
+Match it with the S4 parameters.
 
-dt-bindings: interrupt-controller: amlogic,meson-gpio-intc: Add SC2
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+ drivers/reset/amlogic/reset-meson.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit adds the amlogic,meson-sc2-gpio-intc compatible string to
-the Amlogic Meson GPIO interrupt controller binding for the SC2 (S905X4)
-SoC.
+diff --git a/drivers/reset/amlogic/reset-meson.c b/drivers/reset/amlogic/reset-meson.c
+index c303e8590dd6..1243aca35b95 100644
+--- a/drivers/reset/amlogic/reset-meson.c
++++ b/drivers/reset/amlogic/reset-meson.c
+@@ -55,6 +55,7 @@ static const struct of_device_id meson_reset_dt_ids[] = {
+ 	 { .compatible = "amlogic,meson-axg-reset",  .data = &meson8b_param},
+ 	 { .compatible = "amlogic,meson-a1-reset",   .data = &meson_a1_param},
+ 	 { .compatible = "amlogic,meson-s4-reset",   .data = &meson_s4_param},
++	 { .compatible = "amlogic,meson-sc2-reset",  .data = &meson_s4_param},
+ 	 { .compatible = "amlogic,c3-reset",   .data = &meson_s4_param},
+ 	 { .compatible = "amlogic,t7-reset",   .data = &t7_param},
+ 	 { /* sentinel */ },
 
-> diff --git a/Documentation/devicetree/bindings/interrupt-controller/amlog=
-ic,meson-gpio-intc.yaml b/Documentation/devicetree/bindings/interrupt-contr=
-oller/amlogic,meson-gpio-intc.yaml
-> index d26671913e895..744fed16ba926 100644
-> --- a/Documentation/devicetree/bindings/interrupt-controller/amlogic,meso=
-n-gpio-intc.yaml
-> +++ b/Documentation/devicetree/bindings/interrupt-controller/amlogic,meso=
-n-gpio-intc.yaml
-> @@ -35,6 +35,7 @@ properties:
->                - amlogic,meson-sm1-gpio-intc
->                - amlogic,meson-a1-gpio-intc
->                - amlogic,meson-s4-gpio-intc
-> +              - amlogic,meson-sc2-gpio-intc
->                - amlogic,a4-gpio-intc
->                - amlogic,a4-gpio-ao-intc
->                - amlogic,a5-gpio-intc
+-- 
+2.43.0
 
-[Severity: Low]
-Should this compatible be amlogic,sc2-gpio-intc instead of
-amlogic,meson-sc2-gpio-intc?
 
-Every post-S4 SoC in this schema (a4, a5, a9, c3, s6, s7, s7d, t7) and
-other post-S4 Amlogic bindings omit the legacy meson- infix, and no
-in-tree SC2 bindings require it.  Because DT compatibles are permanent
-ABI, this risks a split ABI if later SC2 bindings use amlogic,sc2-*.
-
-Unless meson-sc2 is already required elsewhere, naming it
-amlogic,sc2-gpio-intc in alphabetical order between amlogic,s7d-gpio-intc
-and amlogic,t7-gpio-intc (along with commit "irqchip/meson-gpio: Add
-support for Amlogic SC2") would keep the binding consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-sc2-irqchi=
-p-v1-0-597cbd5e5f05@gmail.com?part=3D1
