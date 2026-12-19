@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693594;
-	b=fGvnGkRqeXWcklqaCIwV8oeym17/IVnDX+kA+vjq6nLAmv7QBq9Bht9AvoL+zHHUfjCc
-	 pUrEVFUAApfIRYB4tYjEHRWNlwkN2eyWY/sSyu5wx9PuuUInXD1tdH31r4O94y3WMuK4S
-	 o5TgwKj6Wov9KpwmAdgZwmEgiJ6rn4tNFsNcsxuDK6YtczQX6vE0WmLod0kdwcJzyZPhR
-	 L00WkHMy3zbHjMekjd8q5wSRN72n1j27DvKvYuuiGmg0oUNZQkvPIhe2fg+kcpsE3iz+S
-	 DgKlmYnEhL7v2N9VPsnTpQy+03HjoMiioOyP1vS2Vh0o4Bqy3L34nNkCdzzhiJqDtVQ==
+	t=1797693974;
+	b=JdefHBgATlMl45dpj5JibqbTL1Hv59VN0XCiAZ62K6z+RoLLDZ5WyBg3AviYJ3bM2TAQ
+	 MAqTJFp9zrvyu1kuifbkAQDLfzDmq+hKBIz1dYz9gLWHftKrQxQqx46L7aYX8pO+KwCuZ
+	 ZX8+Yyxty6hWQfmYYj/P2uZ1CmBjAEzzi6KaEwLKuvCf74cLyvMJPRlI0KvNvPgk9r8ti
+	 N0ciiAv2QfprrrWG0ui5beCBX5K7gKdNM7xfzKmWlufT+Yce/OnQ7wqM1Xrn2kweO1sTU
+	 vHKETQfkzXGUC7xLKdRxPgdCLVE0g2h1hrOTDfXyY/pKPCLFoCPQHAhf2bxooRQyr4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZvgWGE1heOI4tyUaaU/vO3tyTPVuuZNUgKYRylF8JVo=;
-	b=QKUfTjresuBJjcrDmczX1Rq2JXJwpRA39lPSJx9Bu5uenVNLFMrDSoUE6JeR+aabnIVQ
-	 L887WjU6J3HMKBuA2TvZjDeb7ua2CXgepQ+x3n+IAk8grfPhMGxeMT8hCW2wAV0pku9G/
-	 UdKdqEkCBwZGFzu2qykd+Q6GNcTNXy7EcUXWm5qkV5qH8ljPlHCg25WQfQ6xXehFqlJmN
-	 DWCtxL2Yu+/V/X/x3qqBDe2f3wWP4m384+8C7TWs6GoOK2L0MPMP/QHWT64nMX8SbuZXw
-	 aMy2zu3RShorUa+WSL9Q9FGaqE8KNpVDHakiKoUOhLz8IVQ4HDFKvCvo5U7T9eIyGIQ==
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ONp4mj6iYFYFOr7yEEn9IY2nwqoNe1Spjq2bnBBZbnY=;
+	b=pJmi7aqTXl1tToXzElcZg/Jm2r6gcSMCwHJkBHe4ww2ZaX29I0Q95iXiyK76roYZz8kb
+	 sc3i3YadbsPPHflVNfy2D+k0lXh9FVT6oBlqHd7hxJ1Sn95f01mihscaWom77kHr2xlLS
+	 iJMwz3NoUqLUFpwUriuiOMGePRUO8WCqU195UwsAM5k6qjlMrBw4vJ6U51W30kvPvsoVU
+	 FxkzkXT2kSv0vq7ELXt4/Juj9SFcZ9KcKjC6tp/ciuISkfDi2tNO6sjwDDDN56VMHZcvS
+	 qPf4r9dPgbQEh370N3ISA3C5BInJApKa3aXm5vga3MX513BvhVGIuCfD3N/tCM04LmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EyoclhLD;
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=afLgXWFa;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B670F606A334
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:19:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B670F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD104606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD104606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EyoclhLD
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921db6a9009so55862176d6.3
-        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 07:19:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=afLgXWFa
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-934963b2bc0so655257485a.3
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 07:26:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797693593; x=1798298393; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797693973; x=1798298773; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZvgWGE1heOI4tyUaaU/vO3tyTPVuuZNUgKYRylF8JVo=;
-        b=EyoclhLD1kfGRhcOruzT2Po1HYt/rQJ6JLq1gDOdwVS3jN7ureaAdvVuy695pENUru
-         dZxECe0NTMqma/mJwlbBuQJN0MERgb9VFzVkswYFDwxz03NcHW0yU4+R3jB+fIVPXgIB
-         vgoFrSdkGMXebwJDZwukzKZEhyhfoedxyoPITNqc2GPI7sjXFhZ+UPW9A6yblQHEzLZz
-         GgcOjKrAvRMVQjJ0FPpkmOJGRgNgKQGQipiPTzhkdQWWdTzuPdGKWRHDfEqhtnI4IQXT
-         aeVjjcWTOPQXOoYTVADFD2OznxYgJ5XEH4gM+sHD00f91aamzGIk5kXdJwtoCLooDb/5
-         t06Q==
+        bh=ONp4mj6iYFYFOr7yEEn9IY2nwqoNe1Spjq2bnBBZbnY=;
+        b=afLgXWFa/QWpoz7ch4z/yUPdpYDd+q0Qtds8h8+99PaZ/ErPHugkWVZQe+g1eMFBIq
+         oYuiIJ6plBrf8m7H1aT/HScJDprtB7n540+ugBh6zsu9u5j3Oh4rRXg/OJftts9enj+o
+         ihZUDOlnFePtBs/2n+FCZLHYBe7Vysiu8WdV2Sh0QPpK44A4ENxznUZ0a1QBwurVqCsv
+         5FphZvuLA0rmC616Ag7B3LZnDNV70TXXIMwy4pE9JPiRX12tZl3ojWryDdCE8SeSwIPC
+         fSi3I3PMfsB23BbcDYXQ6Bzk0QulEvMsoTz/luDAwD6TuRwi3ZoO6j+hAWZZ/vI417zz
+         N0Zw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797693593; x=1798298393;
+        d=1e100.net; s=20260707; t=1797693973; x=1798298773;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZvgWGE1heOI4tyUaaU/vO3tyTPVuuZNUgKYRylF8JVo=;
-        b=VkmrFju1Q7/5MOBx2pPKib6WKUNfgjnTaNdlkEKGSLNqkyvxZRlatt2oYcm9HVOWmn
-         iyIWhG500lRt6HuJoIbPyvWpDma3uTf/cxEaBjaPvHkckk20PRHn0idhzC4C7jvpKmFk
-         XLfGnL7UN60DLcRFSeDwQmUgQTogK+Y6JHZ0o6nPzg5yTwymih0iVcd5A2gz/bnHNQFV
-         P6UqLM+BnduitzwExR2hqkNhMGw+1A9fJAlKBmpMy0EmRgZBoB/SHXJgQ/S5LMlZ8WPe
-         mco7DKazhExjRDOmFoJrbEnxxK2rhQt0slxV4RUk19aXIv450WSqxfEyBPJ0XvJ8/JK8
-         U26w==
-X-Forwarded-Encrypted: i=1; AL+hErGzA7ynH13LsaFVi8CDoqP6UPPq2VSKBOLfs/KTAlfk7n1eR66rzYOc8QRdT8Uh8dFXtyKUNjZnGWqh@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoWtfwp7yeklijZISuNzzR+VE8TZTRuCOl1aeueDLH6bHT6fq5
-	nGGRJ33k80M6RRMcaSulpP0ky+tWDVmPfjRt2Yzez0lNPJCnzJIFWFjI0nfbe8CK1shKbO3p/Tk
-	5YNFVW3RFaA==
-X-Received: from qvzm3.prod.google.com ([2002:ad4:4a03:0:b0:924:2594:432a])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2f02:b0:921:c407:de43
- with SMTP id 6a1803df08f44-9246ed95cb3mr31306096d6.28.1797693592421; Sat, 19
- Dec 2026 07:19:52 -0800 (PST)
-Date: Sat, 19 Dec 2026 10:19:51 -0500
-In-Reply-To: <20261217192457.2164510-1-florian.fainelli@broadcom.com>
+        bh=ONp4mj6iYFYFOr7yEEn9IY2nwqoNe1Spjq2bnBBZbnY=;
+        b=qS5MCA6h9ZPeGSgENBBn3Ncvb1q34QI+7wBxU+JgS6Q/p9x0qpDepz3vc+tp9I9Bx6
+         X4/x2O9NRMbRnxHJA92brqeUZBlH2gNZiFBLRKBgAoFeaFk5fdaa7Um+VBHft3Nd215r
+         IMLlIfSLKEoUu1wot8KUSFSFKkJJ61dbV03lT8eJdOOTjPm9TCjZCqS15YelvwNEyVN7
+         ewfuIywK0PXHBqOUm3AajQgos5ptyjOdDq+UIMD/Es3TQVIyAwSdXhcjpJ+2TiWtKh1l
+         pNwLTt1Xl4q9DahFot+GHUPN4ueb1yJa9BzvHAU0Oi8QVqGrMqIHZPd3fljtLMQ5SzpB
+         AfEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvusqGr9JIemlFg1dnPdVEteLKhI63EgjQ6zrLHF93LKJLVUEDgHidtUWsjpPZeGxGrHfV7W08qAkI@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB3lHs2N0CkFkcFt+Z/OApT97UngqDA1kvH7sBvqY44ZMI0I5G
+	+PyMN9A3zofspvYzhBrrEUliTglNCyiyUwshWdqKLV1nzbIuNrdIAfTkJmMkfMjqyv1G/HAQeSh
+	cpheuME3d0w==
+X-Received: from qkbdy34.prod.google.com ([2002:a05:620a:60e2:b0:94d:fe13:dba3])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4005:b0:94a:5dbf:ce63
+ with SMTP id af79cd13be357-951dd5b7a99mr339580985a.19.1797693972377; Sat, 19
+ Dec 2026 07:26:12 -0800 (PST)
+Date: Sat, 19 Dec 2026 10:26:11 -0500
+In-Reply-To: <20261217072114.3620317-1-suraj.gupta2@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -78,196 +79,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261217192457.2164510-1-florian.fainelli@broadcom.com>
-Message-ID: <willemb.33fc2afa6b1b8@google.com>
-Subject: Re: [PATCH net-next v4 0/8] Add Northstar FA TCP/UDP NAT offload with
- per-flow bridge validation
+References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261219152611.666059-1-willemb@google.com>
+Subject: Re: [PATCH net-next v6 0/5] net: xilinx: axienet: Add 10G/25G (XXV)
+ ethernet support
 From: Willem de Bruijn <willemb@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
-	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
-	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
-	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
-	f.fainelli@gmail.com, fw@strlen.de, horms@kernel.org, idosch@nvidia.com, 
-	jonas.gorski@gmail.com, krzk+dt@kernel.org, kuba@kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, olteanv@gmail.com, pabeni@redhat.com, 
-	pablo@netfilter.org, phil@nwl.cc, rafal@milecki.pl, razor@blackwall.org, 
-	rdunlap@infradead.org, robh@kernel.org, skhan@linuxfoundation.org, 
-	willemb@google.com
-Content-Type: text/plain; charset="utf-8"
+To: Suraj Gupta <suraj.gupta2@amd.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek <michal.simek@amd.com>, 
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	git@amd.com
+Content-Type: text/plain; charset="UTF-8"
 
-Florian Fainelli wrote:
-> Add nftables flowtable offload for the original flow accelerator in
-> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
-> and exception paths, cached-owner validation, per-flow bridge cache
-> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
-> and a qualification guide.
-> 
-> Support a standalone WAN opposite an untagged LAN bridge with wired
-> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
-> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
-> Two standalone DSA router ports remain supported. Require distinct
-> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
-> network namespace. Include only physical wired DSA ports in that table.
-> 
-> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
-> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
-> exceptions outside FA. Both protocols require the auxiliary connection.
-> Shared source-MAC guards force continued tuples arriving on another
-> physical port through Linux learning. Resource exhaustion preserves
-> software forwarding. Existing device trees must explicitly opt in.
-> 
+On Thu, 17 Dec 2026 12:51:09 +0530, Suraj Gupta wrote:
+> This patch series extends the AXI Ethernet driver to support the
+> XXV Ethernet subsystem.
+>
+> - Refactor through struct axienet_config so per-MAC behaviour is
+>   expressed as capability flags and callbacks instead of runtime
+>   MAC-type checks in the shared code.
+>
+> - Document the XXV IP in Devicetree.
+>
+> - Add support for the XXV Ethernet subsystem.
+>
+> - Refactor the statistics into struct axienet_config ops, and add
+>   ethtool / ndo_get_stats64 counter reporting for XXV.
+> ---
+> Notes:
+> - This series depends on:
+>   * the net series "net: xilinx: axienet: Fix teardown after failed MDIO
+>     setup and open" [1]. Its ndo_open fixes are needed because the XXV
+>     mac_init() can fail on a GT reset-done timeout.
+>   * "net: xilinx: axienet: Derive RX frame length from residue in
+>     dmaengine path" [2], which XXV needs for the RX completion length, as
+>     the MAC has no status stream to fill the APP length word.
+>   Neither is included here to avoid duplication.
+> - The series advertises the core's active 10G or 25G rate only. Runtime
+>   switching between 10GBASE-R and 25GBASE-R is not supported and can be
+>   added later.
+> - Pause/flow control is not advertised for XXV yet; it is not validated
+>   on this IP and will be enabled in a later change.
+>
+> [1]: https://lore.kernel.org/r/20261209174554.547951-1-suraj.gupta2@amd.com
+> [2]: https://lore.kernel.org/r/20261214144754.501532-1-srinivas.neeli@amd.com
+>
+> Changes in v6:
+> - Drop v5 3/6. Its ndo_open reset check moves, with the mii_bus guard,
+>   to a separate net series [1]; the resume handling is left for a later
+>   change.
+> - Patch 1/5: Skip the XAE_IE write and the missing MAC IRQ message on
+>   MACs without a MAC interrupt.
+> - Patch 2/5: Disallow fixed-link.
+> - Patch 3/5:
+>   * Poll the latched-low link status bit; use STAT_RX_BLOCK_LOCK on
+>     cores older than v3.2.
+>   * Limit ethtool -d to registers present in every build and stop
+>     reading the AN status register.
+>   * Update the Kconfig prompt and help text for XXV.
+> - Patch 5/5:
+>   * Latch the counters in the ethtool statistics callbacks while the
+>     interface is up.
+>   * Make the statistics work interval per MAC (1G 13 s, XXV 1 s).
+>   * Do not start the statistics work when the counters are absent.
+>   * Report FrameTooLongErrors from the RX oversize counter.
+>
+> V5: https://lore.kernel.org/r/20261114182947.2908628-1-suraj.gupta2@amd.com
+>
+> Changes in v5:
+> - Patch 1/6:
+>   * Move the comment on why axienet_dma_err_handler() ignores the
+>     mac_init() return value into the patch that adds the call.
+>   * Explain the lp->mii_bus NULL guard in the commit message, and fix the
+>     axienet_config kernel-doc for pcs_ops, stats_update and internal_pcs.
+>   * Keep a single axienet_setoptions() and put the option table in
+>     axienet_config instead of adding a setoptions callback, which every
+>     MAC would have implemented identically.
+> - Patch 2/6:
+>   * Constrain "managed" to in-band-status and disallow phy-handle,
+>     pcs-handle and the deprecated phy and phy-device spellings.
+>   * Add an optional "ref" GT reference clock, clarify that the second
+>     clock is the GT helper (dclk), and require the first Tx/Rx DMA
+>     channel pair. Note that dmas and dma-names pair up by position.
+>   * Add xlnx,has-statistics-counters: the counters are a PG210 build
+>     option and no ability register reports whether they were included.
+>   * Explain in the commit message why xlnx,rxmem is required: probe reads
+>     it unconditionally and it bounds the largest frame accepted.
+>   * Drop Rob Herring's Reviewed-by, as the binding has changed since v3.
+> - Patch 3/6 (new):
+>   * Split the ndo_open / ndo_stop / resume changes out of the XXV patch,
+>     as they change 1G behaviour and are a prerequisite for it.
+>   * Propagate the axienet_device_reset() error, previously overwritten
+>     by phylink_fwnode_phy_connect() before being checked.
+>   * Clear reset_in_progress on the __axienet_device_reset() error paths,
+>     which the propagated error would otherwise leave set, freezing the 1G
+>     statistics readers.
+>   * Make axienet_stop() a no-op after a failed open, replacing the
+>     per-pointer NULL checks posted earlier, which covered neither the
+>     NAPI and interrupt paths nor a failed dma_request_chan().
+> - Patch 4/6:
+>   * Derive the line rate from phy-mode instead of STAT_CORE_SPEED, which
+>     PG210 provides only on 64-bit AXI4-Stream builds.
+>   * Program the MAC RX max packet length from max_frm_size so oversized
+>     frames are truncated rather than spilling across descriptors, and
+>     finalize max_mtu from the MAC's jumbo capability.
+>   * Set default_an_inband, request the optional "ref" clock, and skip the
+>     GT registers in ethtool -d on IP versions that lack them.
+>   * Stop advertising pause until flow control is validated, and demote
+>     the RX block-lock timeout to a debug message.
+>   * Name the XXV status registers after PG210; two of them described the
+>     wrong register (0x0400 is STAT_TX_STATUS, 0x0408 is STAT_STATUS).
+> - Drop the "Make axienet_rmon_ranges non-static for reuse" patch. The XXV
+>   RMON callback reports only aggregate counters and leaves ranges NULL, so
+>   the table was never reused and can stay static.
+> - Patch 6/6:
+>   * Gate XAE_FEATURE_STATS on xlnx,has-statistics-counters, and gate the
+>     TICK drain, the periodic work and the final snapshot on it, so a
+>     design without the block is never touched.
+>   * Move the draining tick after GT reset-done, as the readable STAT_*
+>     registers hold unknown data until the first TICK.
+>   * Mask the counter MSB to its low 16 bits, so bits outside the 48-bit
+>     counter are not accumulated.
+>   * Report FrameCheckSequenceErrors / rx_crc_errors from
+>     stat_rx_packet_bad_fcs, and drop "TX Bad FCS" and "TX Frame Error"
+>     from ethtool -S, as both are already folded into tx_errors.
+>   * Keep collection on the periodic work; queries copy the software
+>     accumulator and can therefore lag it.
+>
+> V4: https://lore.kernel.org/all/20261006110550.1990213-1-suraj.gupta2@amd.com/
+>
 > Changes in v4:
->   - Rebase onto net-next/main at 06497eda6e95 ("net: dsa: netc: Hide
->     multicast entries from FDB dump").
-
-Did not apply cleanly. Also not at this SHA1 when I tried manually.
-Not sure what went wrong.
-
-pw-bot: cr
-
->   - Add Reviewed-by: Rob Herring (Arm) <robh@kernel.org> to the binding
->     patch. Its schemas are unchanged from the reviewed v3 version.
->   - Drop the prepended Broadcom tag link-local prerequisite, now upstream
->     as ae8e5ef9fa9e. Keep the four remaining independent prerequisites
->     separate from the eight FA feature patches.
->   - Adapt the ownership prerequisite to the synchronous flowtable purge
->     introduced by net-next. Retain one-shot teardown and release the
->     admission bit after inline destruction as well as normal GC. Add a
->     regression that fails before this adaptation and passes afterwards.
->   - Allocate DSA_TAG_PROTO_BRCM_FA value 39, following the new upstream
->     LAN9645X and RZ/T2H protocol allocations. Resolve the B53 and test
->     integration against the new baseline.
->   - Preserve the edited v3 commit messages, refresh per-patch changelogs
->     and repeat build, KUnit, binding and exported-mail validation.
-> 
+> - Drop the "legacy" nomenclature and use dmaengine / non-dmaengine terminology
+>  as it might confuse with MAC instead of driver flow (Andrew Lunn).
+> - Patch 1/6: Gate the "xlnx,txcsum" DT property behind the MAC's tx_csum
+>   capability, so TX checksum offload is not advertised for a MAC whose
+>   hardware cannot complete checksums.
+> - Patch 2/6: Reword the binding description to state that the
+>   PCS/PMA is integrated into the IP, and that MDIO bus unavailability and
+>   SFP module (I2C) management are detailed in the IP (Andrew Lunn).
+> - Patch 3/6: Reword the dma_err_handler comment from "legacy embedded-DMA
+>   (1G) path" to "non-dmaengine flow (1G MAC)" (Andrew Lunn).
+> - Advertise only the core's active line rate.
+>
+> V3: https://lore.kernel.org/all/20260831150816.1020883-1-suraj.gupta2@amd.com/
+>
 > Changes in v3:
->   - Replace the FA-only binding fragment with a complete BCMA GMAC
->     schema referencing Ethernet and MDIO common schemas. Reject unknown
->     properties and remove the exact unit-address constraint.
->   - Replace global FDB notifications and namespace-wide generations with
->     per-flow bridge-path validation during GC and admission. Retain
->     validation-only routes for software bridge caches, including
->     hardware-capacity fallback; leave other MACs and bridges cached.
->   - Keep bridge learning and packet lookup unchanged. Document recovery
->     through GC and queued hardware deletion, including transient loss
->     while a moved client's old owner retires.
->   - Split the cached-owner API, bridge GC and STP accessor preparation.
->     Pair the STP accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
-> 
+> - Dropped patch 1/7 ("clk: Add devm_clk_bulk_get_enable()"); it has been
+>   applied to mainline as commit b698927accb1.
+> - Patch 2/6 (dt-bindings):
+>   * Added Reviewed-by from Rob Herring. Thanks Rob!
+>
+> V2: https://lore.kernel.org/all/20260806181153.1213996-1-suraj.gupta2@amd.com/
+>
 > Changes in v2:
->   - Support the usual bridged-LAN router layout and software members,
->     with shared source guards and ordinary LAN switching preserved.
->   - Validate actual cached routes and neighbours without creating entries;
->     obtain the authoritative reverse peer MAC for ingress guards.
->   - Strengthen TCP control, next-hop, route-policy, low-MTU, exception
->     guard and notifier lifetime handling, and expand qualification.
-> 
-> Dependencies:
-> The base-commit trailer identifies the net-next snapshot. The four
-> prerequisite-patch-id trailers identify the independent fixes supplied
-> in the accompanying dependency bundle, applied in this order:
-> 
->   net: ethernet: bgmac: validate RX length against the DMA packet capacity
->   netfilter: flowtable: do not forward frames not addressed to the host
->   netfilter: flowtable: retain offload ownership until deletion completes
->   net: ethernet: bgmac: update netdev MTU after changing the MAC
-> 
-> Fresh validation of v4:
->   - 39/39 combined QEMU KUnit cases, including the synchronous-purge
->     regression, cached-route/FDB checks, source guards, RCU STP reads
->     and Broadcom tags. The standalone ownership suite passes 4/4.
->   - ARM W=1 module image, full module link/modpost and targeted built-in
->     and FA/bridge-disabled builds. Existing unrelated full-build warnings
->     are recorded separately; changed files introduce no warnings.
->   - Binding meta-schema, YAML lint/style and both compiled examples.
->     Both schemas match the reviewed v3 content byte-for-byte.
->   - All eight feature patches pass checkpatch.pl --strict without
->     suppressions. All four dependencies and eight features replay in
->     order and reproduce every intermediate tree and the final source.
-> 
-> Earlier hardware qualification on BCM953012ER / BCM53012 ran on December
-> 2, with binding qualification extended on December 9. It covered TCP/UDP
-> SNAT and DNAT in classic, software-flowtable and hardware modes; payload,
-> checksum, TTL and raw-key checks; unrelated FDB churn; continued-tuple
-> movement; mixed software/hardware forwarding; and ingress guards.
-> That hardware campaign has not been repeated on the v4 rebase. No fresh
-> 24-hour soak or actual WLAN-radio test is claimed. The prior software
-> bridge member was emulated with veth. BCM4708/BCM53011 hardware, every
-> physical LAN port, FA2/FA+, PPPoE and maximum throughput remain outside
-> this qualification. Register access still depends on the bootloader's
-> GMAC3 state as documented.
-> 
-> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
-> 
-> OpenAI Codex assistance covered implementation, tests, documentation,
-> lab orchestration and submission preparation. For v4 this included the
-> requested rebase, conflict resolution, the purge-path regression and
-> adaptation, validation and this cover letter, using kernel sources,
-> the existing series and supplied review feedback.
-> 
-> Florian Fainelli (8):
->   dt-bindings: net: describe the Northstar flow accelerator
->   net: dsa: add Broadcom FA metadata and IPv4 exception paths
->   net: flow_offload: allow drivers to validate and invalidate cached
->     paths
->   netfilter: flowtable: revalidate cached bridge destinations during GC
->   net: bridge: allow RCU readers of the port STP state
->   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
->   net: add KUnit coverage for FA and flowtable path validation
->   docs: net: document Northstar FA setup and NAT qualification
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
->  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
->  .../device_drivers/ethernet/index.rst         |    1 +
->  MAINTAINERS                                   |    7 +
->  drivers/net/dsa/b53/Kconfig                   |   12 +
->  drivers/net/dsa/b53/b53_common.c              |  520 +++-
->  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
->  drivers/net/dsa/b53/b53_priv.h                |   16 +
->  drivers/net/dsa/b53/b53_regs.h                |   39 +
->  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
->  drivers/net/ethernet/broadcom/Kconfig         |   39 +
->  drivers/net/ethernet/broadcom/Makefile        |    1 +
->  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
->  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
->  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
->  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
->  include/linux/dsa/brcm.h                      |   34 +
->  include/net/dsa.h                             |    2 +
->  include/net/flow_offload.h                    |   14 +
->  include/net/netfilter/nf_flow_table.h         |   11 +-
->  net/bridge/br_stp.c                           |    9 +-
->  net/dsa/Kconfig                               |   23 +
->  net/dsa/tag_brcm.c                            |  166 +-
->  net/dsa/tag_brcm_test.c                       |  200 ++
->  net/netfilter/Kconfig                         |   15 +-
->  net/netfilter/nf_flow_table_core.c            |   22 +-
->  net/netfilter/nf_flow_table_core_test.c       |  274 ++
->  net/netfilter/nf_flow_table_offload.c         |  174 ++
->  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
->  net/netfilter/nf_flow_table_path.c            |    3 +
->  net/netfilter/nft_flow_offload.c              |    6 +-
->  34 files changed, 5771 insertions(+), 34 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
->  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
->  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
->  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
->  create mode 100644 net/dsa/tag_brcm_test.c
->  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
-> 
-> 
-> base-commit: 06497eda6e95608178ea0fa6a64214e4936ebee2
-> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
-> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
-> prerequisite-patch-id: cca662d83a3dd8c491d79fb30258117d2e73d74d
-> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
+> - Patch 1/7:
+>   * Add Reviewed-by: Brian Masney <bmasney@redhat.com>. Thanks Brian!
+> - Patch 3/7:
+>   * Split the XXV binding into its own schema file
+>     (xlnx,xxv-ethernet.yaml) instead of extending xlnx,axi-ethernet.yaml
+>     with if/then branches, per Rob Herring's review.
+>   * Add a multichannel (MCDMA) example.
+> - Patch 4/7:
+>   * Require both GT reset-done bits in axienet_xxv_poll_link_ready()
+>     so polling does not exit before both the TX and RX resets complete.
+> V1: https://lore.kernel.org/all/20260723123838.125145-1-suraj.gupta2@amd.com/
+>
+>
+> Suraj Gupta (5):
+>   net: xilinx: axienet: Introduce axienet_config for MAC-specific ops
+>   dt-bindings: net: xlnx,xxv-ethernet: Add Xilinx XXV 10G/25G Ethernet
+>   net: xilinx: axienet: Add 10G/25G (XXV) ethernet support
+>   net: xilinx: axienet: Dispatch statistics through axienet_config ops
+>   net: xilinx: axienet: Add statistics support for XXV ethernet
+>
+>  .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++
+>  MAINTAINERS                                   |   1 +
+>  drivers/net/ethernet/xilinx/Kconfig           |   7 +-
+>  drivers/net/ethernet/xilinx/Makefile          |   3 +-
+>  drivers/net/ethernet/xilinx/xilinx_axienet.h  | 101 ++-
+>  .../net/ethernet/xilinx/xilinx_axienet_main.c | 621 +++++++++++-----
+>  .../net/ethernet/xilinx/xilinx_axienet_xxv.c  | 661 ++++++++++++++++++
+>  .../net/ethernet/xilinx/xilinx_axienet_xxv.h  | 118 ++++
+>  8 files changed, 1474 insertions(+), 186 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
+>  create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.c
+>  create mode 100644 drivers/net/ethernet/xilinx/xilinx_axienet_xxv.h
+>
+>
+> base-commit: 3a3cf3118f1f4fa3b5a51f5d88b27dd43737c380
+> prerequisite-patch-id: c8894e69d68c93bfa735633e114d5e13473ef683
+> prerequisite-patch-id: f5bf34385c746239e83d1a9754f9e2c8d1508385
+> prerequisite-patch-id: ad35df3f48ea4049f4b5bcad8d3ce738936245ce
+> prerequisite-patch-id: 8105f0d3af85df7aff29219b541efded94a10c77
 
+This series does not apply cleanly to the current net-next tree. As a
+result, the NIPA checks could not run. Please rebase onto the latest
+net-next and resend as v7.
+
+-- 
+pw-bot: cr
