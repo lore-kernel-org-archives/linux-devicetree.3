@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797721196;
-	b=Oe6ZiEAI0FyDUB9gZEXyl8NM+LINOYIF837HhahXqv7PJcwtx+vXXcXNJHOiUKaYwSlS
-	 aJD+AgUP+VcTbK//+XGLJgBsljQowN6BEvEGqgLA8rvwWFsxlQRQaY5iyKYWqwdzcrVGZ
-	 9lykUPhPqBqfh+b4Mj7nRsRKaq8E+JKGmueYHNRAnbVFRuAlRPTMDbY+cvRbyk/YXGQZa
-	 UX9kUGJKAkgbOhljTbI5M3paG5PJC6gpD5XxkxjZUmYvDBYjD3O6xGIOcklqjbgZh6/7X
-	 C1nv48IxrwxZFtzVDkttJOFQyZyUx3p+1Jjj5hnv1AWjLu9MYWl9cdwBvL5l7LQPLdw==
+	b=m70UOQDBqX/w5qr1/igWF6XAQG17SLlTC09zJLBROGa1RKuwTvxKd5tw6i9Mq7wmbQ+j
+	 ec4d0oL8aK5KPywEsW6IZDVKmWAFLW3h6x1fI/x55DIvoUAA8+lBamkLi1EssydknKCKY
+	 mAdDoSD+z0istKVBb7DfFlr804npgUWiytu2sLP96gYNCYsmS1dVCkjU6b3kS8GS64XZD
+	 FMZWQJb+2I/DNkCTo3YhMttDG4ciOw6nfNX02WjdsuqM5cQzDuIrOEekb8Ro4ZIbKnd+T
+	 kLwS3i4fCFP4mi07OokghWNdvEUEmMrnad35Vv+OowvjqA0C6VvZk6Am4wJ+CxQga8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797721196;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=J2ievig+zqW+L6Y+vlyK6mczpmXXvTgSi5hM3cAX3ss=;
-	b=4zO2kKO7L09j2xP6vNbk/Ia2J+MxvYIV2shS5YcnY6GC0fNBhshuAru5xMqV3gdnaHG1
-	 nCg1RgQBvm9hnsAWlNAARsx5TwRU5VyOe8RG9fqb8MqfxZRi0buOQJGJ9p0NjViyJZxIk
-	 U50CHkH5HEratId0gpNKh+PcNgfa8p/9ycgktNc0fK7fj/0mmM0Ab916GnRC7f6wxIeJD
-	 bSmubB61kWwUDVCbH6YIqb0uCVX5zAmFbAY5AEsvAQ11SyLTBfAWnJ3QqY59z7Nkyuxzb
-	 GZ65MVfpZI3KHHSaZ+Z49flx3iQ6KRLMDTqr3TSPDO3fkL29233OUkxzhrjM8h6vbvQ==
+	bh=iUSdST+XQX7FekqnEEyfra1wBk3Zx7Vt4htIKtdTkRM=;
+	b=RRi/mMcjrNH6SeR1BMeoPSijlIB1LSLAyxfLvQKuF8BdhMgwnCQixrhLOWArwmWSwzL6
+	 qlVQTQCTBGL98w85jbPctAUw8CBS0319LHS41JKZa2MWuf6tXyO5sqCzdW4bg8DRmOVG0
+	 cgCAoaGZqoar5siHz04w0Igfdkd6sBCwsOgkzvYJI3a+v1W6IEJT1eT8xEbF6BN9wgt6Z
+	 8fi8YjntefJZet4Tucp11n2zSP1OEgpak+f5CCfFAf844c8QcVqi2mqGF8vbWDpgz2SWO
+	 Gd+tdZAKRIsaut8OfPeBNFOowac+mqCEJ9pv7jW0lGzddHhRvR4IHj8ufVQUQ/FWK2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4GyRfA4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQFouFcu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07375606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 22:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B0A8606A334
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 22:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4GyRfA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6B01F000DC;
-	Sat, 19 Dec 2026 22:59:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQFouFcu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FA2B1F000DA;
+	Sat, 19 Dec 2026 22:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721195;
-	bh=J2ievig+zqW+L6Y+vlyK6mczpmXXvTgSi5hM3cAX3ss=;
+	s=k20260515; t=1797721196;
+	bh=iUSdST+XQX7FekqnEEyfra1wBk3Zx7Vt4htIKtdTkRM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B4GyRfA4sTOxkbn8MRw6jwPbI7G5AxFZAFbnUMN0zl/aa1PVOKtzn831Irg857VtF
-	 u2SPQMVJTpLWBXif10ts6tfWPZ9N2p3/wrw0kxE5TTki4Iboqy/X4pTc2bjAFdwnPY
-	 KI0WYFmG1VsXBdXvr8DPKxAlQW5VAdcWCr8SPT452H9yDTmSTYB/13ngKY3ElD17fx
-	 BrmkfAETcPtZnlGFNdE0YSR8cQ03lPbA/sKPUk/u89ztZlSNLXxEKbbbzk2xDwwKlH
-	 tuNjlJJQs/Za79lPmCSOs0f57Eyu+bdGT0VAIHhNYVL0F6uoHjbAJ+NMqjA4idjdPZ
-	 QHEhCyFGrX8OA==
-Message-ID: <sashiko-outbox-279899@kernel.org>
+	b=UQFouFcup1PgCBcDD+y19H7Pi4YJR2NkjvX4kygkCw5Q7zK78NNXbgESA8GuW3VN/
+	 oGDBBwqV7D72PdHHh/3T+pHJZeI3Dodu1sVdKkom6Mp9o9uZPtuXPAC7avxB9H/Sqy
+	 3/gK/76ETluEZNdmhuYBhNVVv6PWt16bf4TYY/9c1GkAb16ty7LtdGzSJQESvfIaPQ
+	 nv0Efl4rB+EiAZIJbzLDGP7f9pC1I4eUR2muvIbaodnP92MaSwDFFVaAeIlTp5+ZCT
+	 118jk35FzetH3tuNvgl9IX3h0m2luaYQf44qvoRAJ6ObuPDJpGgXepeCZn7WVaDUAZ
+	 SRnBipqQwnF1Q==
+Message-ID: <sashiko-outbox-279900@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v19 03/13] dt-bindings: dpll: add SiTime
- SiT95316 clock generator
+Subject: Re: [PATCH net-next v19 04/13] dpll: add basic SiTime SiT9531x
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218225925.63198-4-arouhi@sitime.com>
+In-Reply-To: <20261218225925.63198-5-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
- <20261218225925.63198-4-arouhi@sitime.com>
+ <20261218225925.63198-5-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,86 +63,41 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 19 Dec 2026 22:59:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: dpll: 32-bit supported-frequencies-hz forks
-  shared dpll-pin ABI
-- [Low] dt-bindings: dpll: missing minimum: 1 on input-pins
-  supported-frequencies-hz
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dpll: sit9531x: use named initializers in sit9531x_i2c_id
 --
 
-commit 68f61592d58fc6eb3e754ab4c5d7b84cf9948de4
-Author: Ali Rouhi <arouhi@sitime.com>
+commit bd1ecab7aaef137e2e118d4e4a75f47f4bff19cf
+Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dt-bindings: dpll: add SiTime SiT95316 clock generator
+dpll: add basic SiTime SiT9531x support
 
-This commit adds the Device Tree binding schema and MAINTAINERS entry for
-the SiTime SiT95316 and SiT95317 DPLL clock generators.
+This commit adds the core I2C probe, paged regmap helpers, and hardware
+setup for the SiTime SiT9531x DPLL family.
 
-> diff --git a/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml =
-b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
 > new file mode 100644
-> index 0000000000000..658d7e1b38d51
+> index 0000000000000..5d19d9746ac46
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/dpll/sitime,sit95316.yaml
+> +++ b/drivers/dpll/sit9531x/core.c
+> @@ -0,0 +1,397 @@
 
 [ ... ]
 
-> +  input-pins:
-> +    type: object
-> +    patternProperties:
-> +      "^pin@[0-9a-f]+$":
-> +        type: object
-> +        properties:
-> +          reg:
-> +            maximum: 7
-> +
-> +          supported-frequencies-hz:
-> +            maxItems: 1
-> +            description:
-> +              The rate wired to the input, in Hz, as a single entry.  An
-> +              input runs at the rate the board feeds it and has no
-> +              frequency to select, so that entry is what the pin reports
-> +              as its frequency.  The rate is one 32-bit cell, as is each
-> +              rate an output pin lists.
+> +/* A board file or new_device names the part */
+> +static const struct i2c_device_id sit9531x_i2c_id[] =3D {
+> +	{ "sit95316" },
+> +	{ "sit95317" },
+> +	{ }
+> +};
 
 [Severity: Low]
-Should supported-frequencies-hz under input-pins also require minimum: 1
-like output-pins does below?  Without it, supported-frequencies-hz =3D <0>
-passes dt_binding_check even though 0 Hz is invalid and
-sit9531x_pin_props_get() rejects it with -EINVAL.
-
-> +  output-pins:
-> +    type: object
-> +    patternProperties:
-> +      "^pin@[0-9a-f]+$":
-> +        type: object
-> +        properties:
-> +          supported-frequencies-hz:
-> +            items:
-> +              minimum: 1
-> +            description:
-> +              The rates the output may be set to, in Hz, one 32-bit cell
-> +              each.  No rate is 0 Hz, so a list in 64-bit cells, which
-> +              puts a zero cell ahead of each rate, does not validate.
-
-[Severity: Medium]
-As reported by Jakub Kicinski on v15 [1], does locking
-supported-frequencies-hz to 32-bit cells on both input and output pins fork
-the ABI of the shared dpll-pin.yaml property?
-
-The existing in-tree DPLL binding, microchip,zl30731.yaml, encodes
-supported-frequencies-hz as 64-bit cells (/bits/ 64), and
-zl3073x_pin_props_get() parses it with fwnode_property_read_u64_array(),
-matching the u64 fields in struct dpll_pin_frequency.
-
-Merging this schema with 32-bit cells while rejecting 64-bit cells freezes
-two mutually incompatible DT encodings for the same generic property,
-preventing any shared DPLL-core fwnode helper from parsing it uniformly
-without breaking existing DTBs.
-
-[1] https://lore.kernel.org/r/20261117021806.2220034-1-kuba@kernel.org
+Should the entries in sit9531x_i2c_id use designated .name initializers
+(e.g., { .name =3D "sit95316" }) instead of positional ones, following the =
+I2C
+subsystem convention for new struct i2c_device_id tables?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218225925.6319=
-8-1-arouhi@sitime.com?part=3D3
+8-1-arouhi@sitime.com?part=3D4
