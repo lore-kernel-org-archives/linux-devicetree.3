@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706867;
-	b=ue9mUIzG6qWFkk9gfiZGYyO9tuZT8pVX+E5YTT1VcDOuw7ASC/DtMQgqkcZNd6hMexxG
-	 OHBq+kMPdffhirf7DtQVt0TCedm7xuMyuWAPNFoBEPRMCTk2zJncn7KOA87gQh8kVCpD5
-	 6OF9pcQGTYpsu52F2lFmwkVXl784Lqik3jz9Ql1fe3IH8Y78Y8QdQxAoFC+PoYFSBSH8B
-	 SCsV1RQpz1/lPlQCWxcYRNPZukAfmK2nx/jdHefyS0iKYg1nAYAsuqfGHEYlsR/ofmoXf
-	 Fm8GitdB+6Hblfzx0ILc98XunZRurDjYSBMu7l+3Olc1UAmUzZosX1n6embXS9bp9oA==
+	t=1797707790;
+	b=KPFYoKrvdeTF35ri8iR0uDfCmou0ng1DkU3hjvS//pTgcZUv3DehD+9dj+6Tn7ONbSy+
+	 X8iqjnxmgojwwTMyUrcknj7eTE6F1RM6zLDtD0OQ39oiEO/R2xfAjjaWsneIfurO1yOsk
+	 ZJzyiu0VR4CQyfuH7zwj0IlyUPMSW06S4HrAWNJMRQKA771bIPR73M+9xt499cGNeRfLn
+	 Vg9xTpV2NzvBPdW9GXce5octVZzD1DxF0fmE+tFWYIliwPE3QtI+SjMKT63JWkvOki/x6
+	 osH0FGDmw11TX4frX8WCl0ariTFZx4+OrLkM3GOkKNR/Daft5JzxLGhWJ0qFHxoXzUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706867;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bVxlpGjsgWX5TY4XTTqx/WQJflz5FrJA/K5MHAtnre4=;
-	b=r4p8tFdQy6X7eBTbLMJNdRDHQc/ukWjosJ8FiRKbuj5Mk9i8BFEgx8RlUVejPo0/xk8p
-	 ySbRH+B7QpcCui+uEdPQF4duk7t7fnreMXiRJnp4wK2vq2SbpD9MYq52XK/9HJL/7QeOR
-	 c5jW/2q/W83xE+Fgq6vK1pZrF/ya8EHbP9yLh/jp78DTUPKAUtQvwPZ6FYpeiQm2ISSxm
-	 VxL15ShR8E/gUQYY/cSKT+zEWb0jGxiCH1tNg2j93rDGxPwTqowy+uPrbjBrvX+6bl9eD
-	 A55TqfpZW4sZc5/zSacoI8CjyB3avczsH6vbc66TOIPnyxImC1eIWx2v2TqDmHOB9bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707790;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=m97PxQZF6cPiFiTL8KPsW91T4JNZWUpj8IgaST5kOFc=;
+	b=4LwGT9E730mpB1BE0/6He+0t+f6p8ykAq6axGRACQ3GyehO5nUd2ooNO70Z5plHnCsil
+	 exN0Pc2xa7za6f3TBeSRkXXMr227h9i2GDLLFTjlsrQ3G7DQblW6qtzNgT5BAE+JTuT/l
+	 XHAvBK4KSCaqb5BBUsiVM+ftdJakRGS+0HChipljYbUmGvmr6M95134lmWwBgAmTHD0PU
+	 Z9fka4o/kdx5rJET1Xpu8raSkFbBntkwvfjjP3WswxHw9pjgbL3HK9B/GHcx9mvYlwGZF
+	 9TLrTn/91D1YfALkrPG0VPpjSyU4dxffC2F8YkCxTed044e5FnIlnFaq1DVEwKG7rgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/DMM7SW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxXOgLr3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F68606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 19:01:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B81606A32F;
+	Sat, 19 Dec 2026 19:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/DMM7SW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AEDA1F000D9;
-	Sat, 19 Dec 2026 19:01:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxXOgLr3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2FD1F000D9;
+	Sat, 19 Dec 2026 19:16:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797706867;
-	bh=bVxlpGjsgWX5TY4XTTqx/WQJflz5FrJA/K5MHAtnre4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f/DMM7SWhGNiM+6GnXeWjRJJUfvDdbsFktOkkWdnW88Eim6F3JTTk9ZIxcLwv9+sT
-	 HqsGPJulNqha8wwQkFBiibv1rgCxUd72tKAiTfobclbP4KeX9bGFUdsNLEHP6M9a/N
-	 uQVpnPKpF4t18c3/635pAg5DNllaLYCCImRm37a1N+/c6awvJyM2ng1VRM3oZ5+w2U
-	 /AeKX3dbJe8vCLiwG4jTUHI8Kv/OjrE5yGd+sopqsO/d+4DcycBA/Bqn2GXvf3c0yM
-	 JGNhzxpXgp96aQzgyPFeT+O5m5jUzPHtqJlt8opwNMqTzWAB65DxKLEIp2KATLGTSe
-	 KjoMUbNrG16xA==
-Message-ID: <sashiko-outbox-279776@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm8350: Add OPP table for the UFS
- host
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Demeter Barna" <me@fromdisposition.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-sm8350-ufs-opp-v1-1-e8de36cd6d95@fromdisposition.org>
-References: <20261219-sm8350-ufs-opp-v1-1-e8de36cd6d95@fromdisposition.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797707789;
+	bh=m97PxQZF6cPiFiTL8KPsW91T4JNZWUpj8IgaST5kOFc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HxXOgLr3L853McOxj123GI4mLJLMlXYySvrVHnfIQQw+ZOQNs3tBfg7w0GtKym4vM
+	 jO62sQ2s9qlZ3lB+OZfJNs3yOIVdEnxqQrhbe544kz7j6VBWsxGhQUiEItvXhJEXOE
+	 0y4ncwEx2r6Z+dpml2huA9f6Lsvvohw4tZJSyXlyltIdrUuUxiten6/yxuJ3abueTg
+	 Hu8f7BdLqLG6Jd7xyzU7mbp1qbHokMOUSqvLwjBBE2VG07JhyhgSwWKtp8+C7RSzvv
+	 pj3ckLzHIp6gNGxFP6wuOIDSuDueGOp/YnAzT7xE4lH3DxkzvNTPcrg5knSkCdb13B
+	 R8GfCTFu8cMag==
+Date: Sat, 19 Dec 2026 11:16:28 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	patchwork-bot+bluetooth@kernel.org,
+	Thomas Gerner <thomas.gerner@muenchen-mail.de>, marcel@holtmann.org,
+	guoren@kernel.org, wefu@redhat.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-riscv@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] Enable bluetooth on BeagleV-Ahead
+Message-ID: <aybYDE5KBLtiWQbb@x1>
+References: <20261130152100.164892-1-thomas.gerner@muenchen-mail.de>
+ <179640060590.1250723.3545398333493615094.git-patchwork-notify@kernel.org>
+ <f05587b1-7906-441b-9f15-c7394dc9bf3e@kernel.org>
+ <ayBwOFS94cq/0Px/@x1>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,69 +65,54 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:01:06 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayBwOFS94cq/0Px/@x1>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: sm8350: missing ufs_mem_hc required-opps
-  leaks CX vote
---
+On Mon, Dec 14, 2026 at 02:39:52PM -0800, Drew Fustini wrote:
+> On Wed, Dec 09, 2026 at 07:35:08AM +0100, Krzysztof Kozlowski wrote:
+> > On 04/12/2026 17:10, patchwork-bot+bluetooth@kernel.org wrote:
+> > > Hello:
+> > > 
+> > > This series was applied to bluetooth/bluetooth-next.git (master)
+> > > by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+> > > 
+> > > On Mon, 30 Nov 2026 16:20:49 +0100 you wrote:
+> > >> The single board system BeagleV-Ahead uses a Ampak AP6203BM chip for wifi
+> > >> and bluetooth. Wifi is already enabled for this board. The bluetooth
+> > >> module of the chip connects by UART and PCM to the TH1520 SOC. The PCM
+> > >> interface is currently not used because of missing I2S drivers for the
+> > >> SOC and may be added with a later patch.
+> > >>
+> > >> This patch set enables bluetooth.
+> > >>
+> > >> [...]
+> > > 
+> > > Here is the summary with links:
+> > >   - [v3,1/2] Bluetooth: btbcm: disable read tx power for BeagleV-Ahead
+> > >     https://git.kernel.org/bluetooth/bluetooth-next/c/878acc0cafde
+> > >   - [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+> > >     https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> > > 
+> > 
+> > Please do not take DTS patches. This probably should not have been
+> > reviewed by Drew, but nevertheless, DTS is different subsystem and MUST
+> > stay independent of driver code.
+> 
+> Hi Luiz,
+> 
+> Sorry that my Rb mave have caused confusion. Please drop the dts patch:
+> 
+> [v3,2/2] riscv: dts: thead: Bluetooth: Enable bt on BeagleV-Ahead
+> https://git.kernel.org/bluetooth/bluetooth-next/c/c682d192a77e
+> 
+> Otherwise there will be a conflict during the merge window.
 
-commit eccc828670386c518b6bd0d030abaa1dec5d64b0
-Author: Demeter Barna <me@fromdisposition.org>
+Luiz - sorry about the noise. I missed that the dts patch was already
+dropped from bluetooth-next when I sent this. Thanks for taking care of
+that!
 
-arm64: dts: qcom: sm8350: Add OPP table for the UFS host
+Thomas - I will apply patch 2/2 to thead-dt-for-next after v7.5-rc1.
 
-This commit replaces freq-table-hz on ufs_mem_hc with an
-operating-points-v2 table that maps the 75, 150, and 300 MHz clock rates
-to CX performance levels.
-
-> diff --git a/arch/arm64/boot/dts/qcom/sm8350.dtsi b/arch/arm64/boot/dts/q=
-com/sm8350.dtsi
-> index a4ef0cd7f6641..0ad586b45623c 100644
-> --- a/arch/arm64/boot/dts/qcom/sm8350.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sm8350.dtsi
-> @@ -2126,18 +2126,50 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
->  					<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ALWAYS
->  					 &config_noc SLAVE_UFS_MEM_CFG QCOM_ICC_TAG_ALWAYS>;
->  			interconnect-names =3D "ufs-ddr", "cpu-ufs";
-> -			freq-table-hz =3D
-> -				<75000000 300000000>,
-> -				<0 0>,
-> -				<0 0>,
-> -				<75000000 300000000>,
-> -				<0 0>,
-> -				<0 0>,
-> -				<0 0>,
-> -				<0 0>;
-> +			operating-points-v2 =3D <&ufs_opp_table>;
-
-[Severity: Medium]
-Does omitting a node-level required-opps property on ufs_mem_hc leak the
-nominal CX performance-state vote on probe failure or driver unbind?
-
-Without a node-level required-opps, __genpd_dev_pm_attach() leaves
-dev_gpd_data(dev)->default_pstate at 0.  ufshcd_init_clocks() then votes
-RPMH_REGULATOR_LEVEL_NOM on ufs_phy_gdsc and parent RPMHPD_CX, and neither
-probe error unwind nor ufshcd_pltfrm_remove() drops that vote.
-
-Because default_pstate is 0, genpd_dev_pm_detach() skips dropping the
-performance state:
-
-drivers/pmdomain/core.c:genpd_dev_pm_detach() {
-    ...
-	if (dev_gpd_data(dev)->default_pstate) {
-		dev_pm_genpd_set_performance_state(dev, 0);
-		dev_gpd_data(dev)->default_pstate =3D 0;
-	}
-    ...
-}
-
-genpd_remove_device() then unlinks the device without re-evaluating
-genpd->performance_state, leaving the nominal vote stuck on ufs_phy_gdsc
-and RPMHPD_CX so CX cannot scale below nominal.  Adding a node-level
-required-opps =3D <&rpmhpd_opp_nom> on ufs_mem_hc lets detach clear it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-sm8350-ufs=
--opp-v1-1-e8de36cd6d95@fromdisposition.org?part=3D1
+Thanks,
+Drew
