@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721199;
-	b=gFeYdijwq6oDPZxOkQ5vuX5E5yGBKCXKdHiSHu5WVq6v3SXcYJ27vRZWe72nK+ZL/nhC
-	 4tIFWAuYgrC9rnC5+HvzMCLbW1zs+wn/poJxMPW8QiB6q9sF0LTWQe72WTeMUTFshNn9s
-	 KKDSUsWNraQHW7m9YtaB+YbS7upW1SrW82KdMlRDfPlhGRjU2gehB0bEXUa3AAqt0fqp8
-	 7w59PIKiVD8RNuiDkwEXt0FFRMmkiUPpfeCWrDB7b6O1RkhGqAwf4Dv3gmt2stOPDUr+w
-	 pj3KBxVAs2x604UpBrm2D58uc/HQb6GF39wC1ftFth5CjlIouNzUlZ8T0HoPhXmu5BQ==
+	t=1797721200;
+	b=qT7X2Pi/cu5wpqL+vhqVWq1WFB5ROXgbktPkZlRlEgs5BYIuFo9O/FezMv6IsBA1NxO5
+	 2hADC7rK5C5PHVwrPpyAhUAmJQmA8BoPTw9cLUbB+I9k2whA+ndlBMLBwu/iGNod9mKjr
+	 9vpLltraazYD6zXpxRvYwDyFTtpm7OnARcLGZ69ZYmhu7Gqdz7GLYCdvtqg3nzuEYbEoK
+	 H2bdF9TmW4tnsqDqXL4Dfr9jDpVrFCBev1bwneSPrWf4w0FOKHhb7FfM9EUDvRnAIjOkA
+	 A/he4r0ENU1/tAYFbFAUNhYotXstCxSh5mlA3zwpBGyos5mnC61GnbOdUZ/4TNsPbVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721200;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=m5f94st9jw3U0TVWPISCuTR2aflsgdi6Sj76dojtvsg=;
-	b=sUDj/vtE/ci9PIPiB4g6ZTu43UE1bgpLVux3HXXun55ZCU5mPEy0t8VivUQ4JkSxameb
-	 O7aHmzk3Gcmo+e35SQSWAEwA434mj1tPydNp84awLcZd39dUSJ3Vhil7nuCD9tuySCc8T
-	 WwRa9DzgjJdO+BwxC4pW5x6d2N8seprggL6KUgsc/NNPEaNbFei76t3dGBG4GOC/VCouk
-	 VPTS+EKYYeyOvWEk0ilCU9q++XFf4PwQgPGSnULSGEmZ/DbYm0gTup0xQn5ZdBzsINZb+
-	 SblZb4FG+CzZ4v3usJl3I6j1xqvg+Nh50Fn8Ta8BKj/ZfMZn8H0VWxK1EvO8t5Ll+kw==
+	bh=EyWYwypHgCDIJTUoOGvdQcbLISY/Id2MA5rJQ3px65Y=;
+	b=NXiYmwf016z1DIuL8NfCIIZOp3AGbb/8AtlMu4vquEq3y2p+NyiqMquI36j5GjMFJtIA
+	 e43XjfuwPU6BlQAp1YPifZ/IK/59jfs0p+HMDx3sy9xGb/AzlYsQVcIvQx25gbPb2j6A8
+	 Lb80B3V1tC6F/xcAbPcbR8EE2ycxyUuAoAo4FDevE8HGMJRd6GpK34dd2jitWkTqVo/Fy
+	 QlT+lVXeWXbFJNziNcBO2aOF/7uMR6jm7kWgWGqFQpz4a56FYlu6WwQoL1wskmosPGJO1
+	 ExLCiF/NFKSiZ/mSGya88MNCOp8nK2V3y6PdbqKr6OQAycg4ak2HZUC8qAOaR3sNa4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhM8wFxG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jR6jd/ih";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A75A606A33C
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 22:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE58606A332
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 23:00:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhM8wFxG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499FB1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jR6jd/ih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD3C1F000E7;
 	Sat, 19 Dec 2026 22:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721199;
-	bh=m5f94st9jw3U0TVWPISCuTR2aflsgdi6Sj76dojtvsg=;
+	s=k20260515; t=1797721200;
+	bh=EyWYwypHgCDIJTUoOGvdQcbLISY/Id2MA5rJQ3px65Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IhM8wFxG3NUoB4wnaphe6SHj8Z42CFmFey2VNBoKeDph0LDkJlThVCDhihhOKLjpd
-	 MI3TUk9os3lqL36FsbZVErztGouOnS2icmeVLB/KsMvsbPp1VKR1m2iV6ev0r9pesd
-	 kKDhgZTdqL29BFB88+jhOcneOdmvcdZTOXgwaHOEM3b9Z2euzV4VU/QUzxVw1naCxJ
-	 tBAA06I/0LmyGzXfsgxxhkrCgMuaqnnBbCRttsPGtnhPl/ZSihbQ0ACifeYM/nflAU
-	 Nf0QTLb7rmnDJ7zRkrlGxs813jp0HLIJqUtdLkuQFKEWbma4S2BDuXODQlUoCTMBqd
-	 b+pwEaQZiGEyA==
-Message-ID: <sashiko-outbox-279906@kernel.org>
+	b=jR6jd/ih3LRMefJq6twXJbLha5hb4a9aCsCO9sJi30mIx3ncuu3x0b7IF9VIG4bxF
+	 HKihr1O5LwD9HborRFLHAyqY0Rg0Qu4I2sANQ1O/MF6D6rPaYNXBDi9/MtZQq7tUmm
+	 i7aVoUqRpLbXgDyMtF4wjhyyOVHGOFY8liINZCZOhx/vpXeQdckcRGM3eROJuaceQA
+	 7m4kaI72u7X4UBEjYpVYLsNED8tW4i48oGgeIM8H/zRS0k8lsOfRNexTQmbAMcx1ET
+	 dDmZsQLoBi3Yi5LGmkw+tkW8e58RrcoAWu4kVvFr6tCNcxhYZ0glHTosQS22UHhrPn
+	 ruYfys+zH5DgQ==
+Message-ID: <sashiko-outbox-279907@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v19 10/13] dpll: sit9531x: implement output pin
- state on a DPLL
+Subject: Re: [PATCH net-next v19 11/13] dpll: sit9531x: add support to
+ adjust output phase
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218225925.63198-11-arouhi@sitime.com>
+In-Reply-To: <20261218225925.63198-12-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
- <20261218225925.63198-11-arouhi@sitime.com>
+ <20261218225925.63198-12-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,124 +61,169 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 22:59:58 +0000
+Date: Sat, 19 Dec 2026 22:59:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] dpll: sit9531x: sit9531x_resume() overwrites saved Hi-Z override
-  record
-- [Low] dpll: sit9531x: late was_enabled read drops error-path state
-  notification
+- [Medium] dpll: sit9531x: sit9531x_output_freq_set() rollback can
+  corrupt divo_old
+- [Medium] dpll: sit9531x: sit9531x_dev_stop() skips pending flushes
+  before flush undo
+- [Low] dpll: sit9531x: whole-Hz rounding underestimates output
+  phase_range
 --
 
-commit 7e0426d880da21376d6b390f5f5778b6f8473b37
+commit 3986d10f43d528707d16163449a1bfd2e2124203
 Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dpll: sit9531x: implement output pin state on a DPLL
+dpll: sit9531x: add support to adjust output phase
 
-This commit registers SiT9531x output pins and implements their DPLL pin
-state get and set callbacks using the Page 3 Hi-Z force registers.  It also
-unifies the programming exit path and adds retry handling for failed output
-change notifications and debug key closes.
+This commit adds output phase-adjust support to the sit9531x DPLL driver,
+encoding delays into coarse VCO cycles and fine 30 ps steps, re-timing dela=
+ys
+across frequency changes, and retrying pending flushes and rollbacks from t=
+he
+poll worker and teardown paths.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 47983962b33d2..679a55138c87e 100644
+> index 679a55138c87e..a143ecd49f26f 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -4109,6 +4309,8 @@ static int sit9531x_resume(struct device *dev)
->  	sit9531x_ref_pll_mask_rebuild(sitdev);
->  	for (i =3D 0; i < sitdev->info->num_outputs; i++) {
->  		struct sit9531x_out *out =3D &sitdev->out[i];
-> +		u8 hiz_mask =3D out->hiz_mask, hiz_state =3D out->hiz_state;
-> +		bool enabled =3D out->enabled, part =3D out->part_muted;
->  		bool routed =3D out->routed;
->  		u8 pll_idx =3D out->pll_idx;
+> @@ -2077,26 +2542,103 @@ int sit9531x_output_freq_set(struct sit9531x_dev=
+ *sitdev, u8 out_idx,
+>  		return rc;
 > =20
-> @@ -4119,13 +4321,27 @@ static int sit9531x_resume(struct device *dev)
->  		 */
->  		out->freq_stale =3D true;
->  		rc =3D sit9531x_out_state_fetch(sitdev, i);
-> -		if (rc)
-> +		/*
-> +		 * Muted and part-muted outputs keep the record taken before.
-> +		 * A mute a power loss undid is not written again: the outputs
-> +		 * run as the loaded configuration sets them.
-> +		 */
-> +		if (rc || part ||
-> +		    (routed && !enabled && out->routed && !out->enabled)) {
-> +			out->hiz_mask =3D hiz_mask;
-> +			out->hiz_state =3D hiz_state;
-> +			/* Read the mute again against the restored record */
-> +			out->state_stale =3D true;
+>  	rc =3D sit9531x_output_divo_write(sitdev, out_idx, divo, &back);
+> -	/* NVM update and loop lock */
+> -	ret =3D sit9531x_prg_commit(sitdev);
+> -	if (!rc)
+> +	landed =3D !back && !out->divo_torn;
+> +	divo_in =3D !rc;
+> +	if (!rc && retime) {
+> +		rc =3D sit9531x_output_phase_bytes_write(sitdev, out_idx,
+> +						       new_bytes, old_bytes,
+> +						       &bytes_back);
+> +		if (rc) {
+> +			divo_back =3D bytes_back &&
+> +				!sit9531x_output_divo_write(sitdev, out_idx,
+> +							    old_divo, &back);
+> +			landed =3D !divo_back;
+> +		} else {
+> +			bytes_in =3D true;
 > +		}
-
-[Severity: Low]
-Can this overwrite the saved Hi-Z record on a dual-pad CMOS output after a
-partial mute?
-
-sit9531x_out_state_fetch() clears out->part_muted, and this block restores
-hiz_mask and hiz_state without refreshing part_muted or setting ntf_pending.
-A second suspend/resume before any pin get or set then sees part false and
-enabled true, recording the forced pad into out->hiz_mask until rebind.
-
-The same overwrite happens on a single resume if out->state_stale was set
-before suspend by a failed readback in sit9531x_output_mute_set().  Checking
-pre-suspend state_stale here, or refreshing state against the restored
-record, would preserve the saved overrides.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index fd7fce94d5e59..f2e0f7f54c6a4 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-
-[ ... ]
-
-> +static int
-> +sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,
-> +					   void *pin_priv,
-> +					   const struct dpll_device *dpll,
-> +					   void *dpll_priv,
-> +					   enum dpll_pin_state state,
-> +					   struct netlink_ext_ack *extack)
-
-[ ... ]
-
-> +	/*
-> +	 * Skip a request for the current state. One CMOS pad forced and the
-> +	 * other not is neither state, unless the configuration forces that pad.
-> +	 */
-> +	if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&
-> +	    sitdev->out[dpin->id].enabled =3D=3D enable &&
-> +	    !sitdev->out[dpin->id].part_muted) {
-> +		mutex_unlock(&sitdev->multiop_lock);
-> +		return 0;
 > +	}
+> +	/* Leave PRG_CMD; the bank update only for a divider that changed */
+> +	ret =3D landed ? sit9531x_prg_commit(sitdev) :
+> +		       sit9531x_prg_relock(sitdev);
+> +	if (landed && divo_in)
+>  		sit9531x_output_divo_unapplied(sitdev, out_idx, old_divo);
+
+[Severity: Medium]
+Can this rollback corrupt out->divo_old with the rejected new divider?
+
+The first sit9531x_output_divo_write() overwrites the hardware divider
+registers with the new unapplied divo and clears out->divo_torn.  When
+sit9531x_output_phase_bytes_write() fails and rolls back cleanly, the second
+sit9531x_output_divo_write() for old_divo reads old_bytes from hardware,
+which now holds the new divo rather than old_divo.
+
+If writing old_divo fails partway and its rollback also fails,
+sit9531x_output_divo_write() sees !out->divo_torn, stores old_bytes (the
+rejected new divo) into out->divo_old, and sets out->divo_torn.  If the
+following sit9531x_prg_commit() also fails, sit9531x_output_divo_unapplied()
+returns early because out->divo_torn is already set.
+
+As a result, sit9531x_output_freq_get() reports the rejected frequency as
+active and a later sit9531x_prg_retry() commits the rejected divider instead
+of restoring old_divo.
+
+[ ... ]
+
+> @@ -3433,8 +4194,37 @@ static void sit9531x_dev_stop(struct sit9531x_dev =
+*sitdev)
+>  		if (sitdev->loops_open)
+>  			dev_warn(sitdev->dev,
+>  				 "output loops left unlocked at removal\n");
+> -	} else if (sitdev->outsys_key_pending) {
+> +	}
+> +	for (i =3D 0; i < sitdev->info->num_outputs; i++) {
+> +		if (!sitdev->loops_open && !sitdev->bank_pending)
+> +			sit9531x_retime_retry(sitdev, i);
+> +		if (sitdev->out[i].retime_pending)
+> +			dev_warn(sitdev->dev,
+> +				 "out%u: pending delay not applied at removal\n",
+> +				 i);
+> +	}
+> +	/* Last: a re-time opens the debug key again */
+> +	if (sitdev->outsys_key_pending)
+>  		sit9531x_outsys_debug_close(sitdev);
+> +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {
+> +		if (!sitdev->loops_open && !sitdev->bank_pending &&
+> +		    !sitdev->flush_ctrl_pending && !sitdev->flush_arm_pending)
+> +			sit9531x_flush_retry(sitdev, i);
+> +		if (sitdev->chan[i].flush_pending)
+> +			dev_warn(sitdev->dev,
+> +				 "PLL%c: output dividers left unaligned\n",
+> +				 'A' + i);
+> +	}
+> +	sit9531x_phase_flush_undo_retry(sitdev);
+
+[Severity: Medium]
+Should sit9531x_phase_flush_undo_retry() also run before this loop, as it
+does in sit9531x_dev_chan_states_update()?
+
+When an earlier sit9531x_output_phase_flush() failed both to fire and to
+undo, flush_pending stays set alongside flush_ctrl_pending or
+flush_arm_pending.  Because this loop gates sit9531x_flush_retry() on both
+undo flags being clear, teardown skips every pending flush and leaves the
+output dividers unaligned even when the bus has recovered.
+
+[ ... ]
+
+> diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c
+> index bae64abaea937..9540cc45932c5 100644
+> --- a/drivers/dpll/sit9531x/prop.c
+> +++ b/drivers/dpll/sit9531x/prop.c
+
+[ ... ]
+
+> @@ -355,6 +374,21 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,
+>  		ranges[j++] =3D f;
+>  	}
+> =20
+> +	/* An unknown running rate leaves a delay read unfolded: no bound */
+> +	if (j > 0 && dir =3D=3D DPLL_PIN_DIRECTION_OUTPUT && !xo &&
+> +	    index < sitdev->info->num_outputs && sitdev->out[index].freq) {
+> +		u64 lo =3D sitdev->out[index].freq, max_ps;
 > +
-> +	was_enabled =3D sitdev->out[dpin->id].enabled;
-> +
-> +	rc =3D sit9531x_output_mute_set(sitdev, dpin->id, !enable);
-> +
-> +	changed =3D sitdev->out[dpin->id].enabled !=3D was_enabled ||
-> +		  sitdev->out[dpin->id].state_stale;
+> +		for (i =3D 0; i < j; i++)
+> +			lo =3D min(lo, ranges[i].min);
+> +		/* A delay read at any of these rates is within its period */
+> +		max_ps =3D div64_u64(1000000000000ULL, lo) - 1;
+> +		if (max_ps < SIT9531X_OUT_PHASE_ADJ_MAX_PS) {
+> +			props->dpll_props.phase_range.min =3D -(s32)max_ps;
+> +			props->dpll_props.phase_range.max =3D max_ps;
+> +		}
+> +	}
 
 [Severity: Low]
-Should was_enabled be read before sit9531x_output_state_refresh() is called?
+Can rounding sitdev->out[index].freq to whole hertz underestimate
+phase_range here?
 
-If cached state was disconnected with state_stale set (for instance after a
-failed read in sit9531x_resume() across a power loss) and a request for
-DPLL_PIN_STATE_DISCONNECTED arrives, sit9531x_output_state_refresh() updates
-out->enabled to true and clears state_stale before was_enabled is sampled.
+sit9531x_output_freq_get() rounds out->freq to the nearest integer Hz, so a
+fractional running rate (for example 500.5 Hz, rounded up to 501 Hz) yields
+a smaller max_ps than the true divider period whenever out->freq is below
+the listed ranges[i].min.
 
-If sit9531x_output_mute_set() then fails early (such as in
-sit9531x_outsys_debug_open()), changed is false and neither this function
-nor dpll_pin_state_set() sends __dpll_pin_change_ntf(), so userspace misses
-the state change.
+Because dpll_pin_phase_adj_set() enforces pin->prop.phase_range before
+calling ops->phase_adjust_set(), valid in-period requests near the period
+boundary are rejected with -EINVAL even though
+__sit9531x_output_phase_adjust_set() validates against the exact period
+derived from divo and fvco.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218225925.6319=
-8-1-arouhi@sitime.com?part=3D10
+8-1-arouhi@sitime.com?part=3D11
