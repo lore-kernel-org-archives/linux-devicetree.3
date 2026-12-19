@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721201;
-	b=iIvsn1z6yZtO4c3CpdWPNTyI3dj0FRTHtkKR98dIWqyvY/RfYBNVmPky8V/RQy0ibrb0
-	 9eA6uspyWBmW0C8j1R/qd6UfucqUydRJpneJMMlqgrAcFPUAwpde+A0pBpk7lhR8BIGv1
-	 rkM41ak8HLMvlGTA0HX5Q8bi+Z7IrEGu6eqP2qexGACxwxr66Xfu/PlFbifjFgZlrT8eT
-	 vLNt0CYaXOp++NyeXOhXJvytUoXiZWAuSHeOU5hXQgWdtS+0Z+q0kSl4EAND3D3gdVUFq
-	 azZK3OgcGpyq3la2zT+pU7SOgCqlDeQsMMfL7I+eDabV2om5XaINNXo+UAABOmvEPrg==
+	t=1797721202;
+	b=VYPiuO7AJdXSLowflNVlbrar6yjBrsDZP73Ebe1GBiCEEdsI5cBa8t6t1F4vNXLaLlVs
+	 HhPGGt7sBk4cOgkquQo1ZTF0SSXY5qJ5mOiNaV90fvN0uHOaUe7m8H+Hpmu5vvSfcPO2N
+	 /h/g3pUSM43t8bWS9+UlOcZnWvw9W0DD17/F8UnW6S873wkQTlzYB6BUMDdIG73SJF7py
+	 TaAtnn7CGlfT33lZJSd4mKm0XjwOvpv405sG6lRv+T2RG6++qg0AeLXRGVOj3kKBqaqoF
+	 dZwTEUa/DjwH74fkaXrvC2rhgzJlV0hOOPuRi2nWrpVXdDdMv6H1X50ky9iui6p9Vjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721202;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=f4e9hjCUnZkX1E52s6y8iVOymSTKQtDDzi3WtHr92yw=;
-	b=lXWEwlJ0whKCGqrt2NWCzYmPaLiaudG1zMv6hlzuQUp8aDnMpa9fDgwk9eNLgmFSOez/
-	 y3FGsV/PvMe5QjBw4gU+tNC6WEj2qB5pPdDRFn8JUToaa1uFH2/0m6S9fCHl+S4vaqlpo
-	 t7PJk5eUsLGUrJdFLg3GOxn5ikKZ09An8Ol1uAg4A+vTJ2dwwhxxUzc+YOv8QcnZXjScG
-	 kJIk7xIb1c8uIUvJvwQpOBVKJnZa5rYPCDAziBh/zZeY8KIWW5ZCZ+kOAlyM8WCA5U4b8
-	 +d+WgF2pwXO+hLnGkJBs12G7B1dcBDPXExOUrlZZXYLGhtawnPdim3e6lbjgCjxgo+w==
+	bh=xMOISC3ypqol7BN/4lkNFdhS0bmJ97AJGbMTPfaA3xM=;
+	b=BZ8IT8aV/dU2LmzPHYK+jKJHwlS9yyTNEsDxdjOjqqfpXQ6hF7A/jA6qh/YCk8CU9zup
+	 2As8IUmkf7zZI/ZSRVl5ED4LCPbSaXKcH/WS2WwJnVyosyGcjsG9uaXQiE8amY+nhoazo
+	 kNGVy2sGc9Tsrxj9eB74mXcFo38SGeNnwaPAyK3IUn3hxCN/OXTIGJjcj9jd7xOVyqpam
+	 upNGDKal3iyuvxKYAuYv4et3gDp54maKRoPSrMqzWG3DWQuoymqifBHayzzEYfklZoXZ2
+	 BKLvKxS69CqxSpj6IRWoehApoo7+/TQ/rV/rRSVUX0t3AjOUzBWKVZIBJ3jLySvD8/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJN8C0te;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHdpfmmj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F740606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 23:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD033606A332
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 23:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJN8C0te
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B671F000E7;
-	Sat, 19 Dec 2026 23:00:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHdpfmmj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F31F1F000DA;
+	Sat, 19 Dec 2026 23:00:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721201;
-	bh=f4e9hjCUnZkX1E52s6y8iVOymSTKQtDDzi3WtHr92yw=;
+	s=k20260515; t=1797721202;
+	bh=xMOISC3ypqol7BN/4lkNFdhS0bmJ97AJGbMTPfaA3xM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cJN8C0tekkv6nuN05yw9KcyHaQ11J/03gcTUie1mV7m6tkVGZV6ht/q0jFreRypNZ
-	 n+BNLnVf4SrkOuyJaX9Y8lF2C7djEkPjxf0EtNunjCq7cwrmIjveEaxLOcjlscoWG3
-	 iKAq2ps2/rU8Asd/w8qCLDrWrRLBilfKzAE5bxmVmI4fNV534oFMiI99JcNWhVTeTg
-	 kIfkpIAj7H7C6v5cepsJrnCW7w7p7Nm+OVjD3f/BY+19SKw2kGxY2vlmXD1hPQS8qb
-	 DWqSn3MMOeFIK1kjntBxxJv2wFuLvZ2/gtPZ+6eBnbI/mbjP8b3kgNxABN9p8078nT
-	 JQHHka9Rs/4cw==
-Message-ID: <sashiko-outbox-279908@kernel.org>
+	b=AHdpfmmjpvGN0S7MTktJGN3GmeiH0HxgQYvC3DofRhDRXW341Ga/8K6H/8eOySP70
+	 DnzGDelc9AuGzk4my+HLksSqDdMnVdq70pXNZ3txNU304Yj0AhxOn6lqcr6s/RbJOe
+	 1FZMSNoZvLXATTlwcmC3yvTv7x3g14BefETKDEhuhrJeROPfs6mJxM86yqzxT8t4we
+	 IsNXtdIN/sZ6CtlpGzsVFuoGzGcCU40aOQTW1z6mgtb2tqQC5WrbE+auEO0mGk+aGl
+	 /k9JDbqWJUe2IOlBruyCrXcG8n6UEVlkZuMTvweh4OTOGoSEAuO2tKWgQYz8vWD4IL
+	 7rIJd1CsO2W6Q==
+Message-ID: <sashiko-outbox-279909@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v19 12/13] dpll: sit9531x: add support to get
- phase offset on the connected input
+Subject: Re: [PATCH net-next v19 13/13] dpll: sit9531x: model the inter-PLL
+ sync line as a pair of pins
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218225925.63198-13-arouhi@sitime.com>
+In-Reply-To: <20261218225925.63198-14-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
- <20261218225925.63198-13-arouhi@sitime.com>
+ <20261218225925.63198-14-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,106 +61,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 23:00:00 +0000
+Date: Sat, 19 Dec 2026 23:00:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dpll: sit9531x: synchronous I2C bursts under dpll_lock and
-  O(N^2) pin fanout
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dpll: sit9531x: sit9531x_dpll_intsync_dst_state_on_dpll_set()
+  fails on HO error
+- [Low] dpll: sit9531x: INTSYNC dst pin capabilities include
+  unregistered PLLB
 --
 
-commit 6f84feae4b1fb9e6cdf84c8a28911fc4bbfee206
+commit 0e8852d2d370796d08c67a5aea934f1b4db09bee
 Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dpll: sit9531x: add support to get phase offset on the connected input
+dpll: sit9531x: model the inter-PLL sync line as a pair of pins
 
-This commit implements phase_offset_get for sit9531x input pins by reading
-the on-chip TDC through the PLL debug window when a pin message is built.
-It also retries failed debug tap restores during polling, removal, and
-probe failure.
+This commit models the SiT9531x inter-PLL sync line (INTSYNC) as a source
+pin on PLLB and a destination pin on the other PLLs, and updates resume to
+re-read INTSYNC ownership as well as output rates and delays.
 
-> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index 24c1b82653837..b3dc9260b9053 100644
-> --- a/drivers/dpll/sit9531x/dpll.c
-> +++ b/drivers/dpll/sit9531x/dpll.c
-> @@ -556,6 +556,114 @@ sit9531x_dpll_input_pin_prio_set(const struct dpll_=
-pin *pin, void *pin_priv,
->  	return 0;
->  }
+> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
+> index 51b3730d625bd..934f2a949d3a9 100644
+> --- a/drivers/dpll/sit9531x/core.c
+> +++ b/drivers/dpll/sit9531x/core.c
+[ ... ]
+> @@ -4608,14 +5206,16 @@ static bool sit9531x_dpll_pin_is_registrable(stru=
+ct sit9531x_dpll *sitdpll,
+>  		if (index =3D=3D SIT9531X_MAX_INPUTS)
+>  			return sitdev->ocxo_feed[sitdpll->id] !=3D
+>  			       SIT9531X_OCXO_NONE;
+> +		/* PLLB generates the line */
+>  		if (index =3D=3D SIT9531X_INTSYNC_PIN_ID)
+> -			return false;
+> +			return sitdpll->id !=3D SIT9531X_INTSYNC_SRC_PLL;
 > =20
-> +/*
-> + * Report the loop's residual phase error, sampled with the loop closed.=
- The TDC
-> + * compares against a signal the PLL drives, so a PLL driving no output =
-returns
-> + * -ENODATA.
-> + */
-> +static int
-> +sit9531x_dpll_input_pin_phase_offset_get(const struct dpll_pin *pin,
-> +					 void *pin_priv,
-> +					 const struct dpll_device *dpll,
-> +					 void *dpll_priv, s64 *phase_offset,
-> +					 struct netlink_ext_ack *extack)
-> +{
+>  		return sit9531x_input_pin_is_registrable(sitdev, index);
+>  	}
+
+[Severity: Low]
+Can the INTSYNC destination pin advertise priority and state change
+capabilities when none of its registered parent DPLLs allow them?
+
+sit9531x_pin_props_get() computes sync_in capabilities via
+sit9531x_prop_input_caps(), which checks all four PLLs including PLLB.
+
+If PLLA, PLLC, and PLLD all use manual input selection while PLLB uses
+automatic selection, the pin advertises both change capabilities even
+though every parent DPLL it is registered on binds
+sit9531x_dpll_intsync_dst_pin_manual_ops and returns -EOPNOTSUPP.
+
+Skipping SIT9531X_INTSYNC_SRC_PLL when computing sync_in capabilities
+would avoid the mismatch.
 
 [ ... ]
 
-> +	/*
-> +	 * Read the monitors live: on loss of signal the device falls back
-> +	 * without a request.
-> +	 */
-> +	rc =3D sit9531x_input_mon_fetch(sitdev);
-> +	if (rc)
-> +		goto out;
-> +	if (!sit9531x_dpll_selection_active(sitdev, sitdpll, dpin->id)) {
-> +		rc =3D -ENODATA;
-> +		goto out;
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> index b3dc9260b9053..ea15a2ce8bca6 100644
+> --- a/drivers/dpll/sit9531x/dpll.c
+> +++ b/drivers/dpll/sit9531x/dpll.c
+[ ... ]
+> @@ -733,6 +762,320 @@ static const struct dpll_pin_ops sit9531x_dpll_inpu=
+t_pin_norate_manual_ops =3D {
+[ ... ]
+> +/* INTSYNC is an internal line; only the per-PLL priority table is touch=
+ed. */
+> +static int
+> +sit9531x_dpll_intsync_dst_state_on_dpll_set(const struct dpll_pin *pin,
+> +					    void *pin_priv,
+> +					    const struct dpll_device *dpll,
+> +					    void *dpll_priv,
+> +					    enum dpll_pin_state state,
+> +					    struct netlink_ext_ack *extack)
+> +{
+[ ... ]
+> +	switch (state) {
+> +	case DPLL_PIN_STATE_DISCONNECTED:
+> +		rc =3D sit9531x_input_prio_remove(sitdev, sitdpll->id, hw_src);
+> +		break;
+> +	case DPLL_PIN_STATE_CONNECTED:
+> +		NL_SET_ERR_MSG(extack,
+> +			       "Device selects its reference by priority; use selectable");
+> +		rc =3D -EOPNOTSUPP;
+> +		break;
+> +	case DPLL_PIN_STATE_SELECTABLE:
+> +		rc =3D sit9531x_input_prio_add(sitdev, sitdpll->id, hw_src);
+> +		break;
+> +	default:
+> +		rc =3D -EINVAL;
+> +		break;
 > +	}
 > +
-> +	rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id, &routed);
-> +	if (!rc && routed =3D=3D dpin->id) {
-> +		rc =3D sit9531x_phase_offset_read(sitdev, sitdpll->id, &offset);
-> +		if (!rc)
-> +			rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id,
-> +							   &routed);
-> +		if (!rc && routed !=3D dpin->id)
-> +			rc =3D -ENODATA;
-> +	} else if (!rc) {
-> +		rc =3D -ENODATA;
-> +	}
-> +	/*
-> +	 * A reference lost during the sample can leave the routed reference
-> +	 * unchanged while the PLL is in holdover; read the monitors again.
-> +	 */
-> +	if (!rc) {
-> +		rc =3D sit9531x_input_mon_fetch(sitdev);
-> +		if (!rc && dpin->id < sitdev->info->num_inputs &&
-> +		    sit9531x_ref_state_get(sitdev, dpin->id)->los)
-> +			rc =3D -ENODATA;
-> +	}
+> +	/* As for an input pin: the core notifies this request */
+> +	if (!rc)
+> +		sit9531x_dpll_pin_baseline(dpin);
+> +
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	if (rc =3D=3D -ENOSPC)
+> +		NL_SET_ERR_MSG(extack,
+> +			       "Priority table is full of unique sources on this PLL");
+> +	else if (rc && rc !=3D -EINVAL && rc !=3D -EOPNOTSUPP)
+> +		NL_SET_ERR_MSG(extack, "Failed to set INTSYNC input state");
+> +
+> +	return rc;
+> +}
 
 [Severity: Medium]
-Can running ~51 synchronous I2C transfers here under the global dpll_lock
-stall unrelated DPLL devices and amplify into O(N^2) bus bursts?
+Should this check sit9531x_input_prio_present() after
+sit9531x_input_prio_remove() and sit9531x_input_prio_add(), as
+sit9531x_dpll_input_pin_state_on_dpll_set() does?
 
-The DPLL core holds dpll_lock across the entire pin dump in
-dpll_nl_pin_get_dumpit(), while this callback also holds
-sitdev->multiop_lock and blocks the INTRB IRQ thread.
+When sit9531x_prio_table_commit() commits the priority table and updates
+chan->prio_mask, a subsequent I2C failure clearing forced holdover sets
+chan->ho_release_pending for the poll to retry but still returns the
+holdover error.
 
-Because all 4 PLLs share one struct dpll_pin per physical input, a
-shared-reference switchover in sit9531x_dpll_changes_check() calls
-dpll_pin_change_ntf() 4 times on that pin, sampling all 4 PLLs each time
-(16 samples, ~816 I2C transfers under dpll_lock in one poll tick).
-
-sit9531x_phase_offset_read() also re-reads static DIVN/XO2_GENERIC
-registers via sit9531x_get_fvco() and re-reads DBG_WRITE_CODE right after
-reading old_write_code, and on I2C errors runs up to three retrying
-sit9531x_write_pll_close() loops with 1-2 ms sleeps under dpll_lock.
-
-Would caching the phase offset outside dpll_lock (or caching Fvco,
-combining the debug-window transfers, and deduplicating shared-pin
-notifications) avoid stalling unrelated DPLL clients?
+Returning that error here skips sit9531x_dpll_pin_baseline() and causes
+dpll_pin_state_set() to report failure to userspace and suppress
+__dpll_pin_change_ntf(), even though the priority table and cached pin
+state already changed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218225925.6319=
-8-1-arouhi@sitime.com?part=3D12
+8-1-arouhi@sitime.com?part=3D13
