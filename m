@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698053;
-	b=Rr3e5GZSndVKx1WpOD9y8kFHqmH+wD5an03lb8WpFid4M2Q/vcZF0EFutzpkzldIh1K0
-	 gVV2qbdCwP9tmkbgAjspL4vDsR9jyan8rWiJNbtBLnNaH5/vKQUvr+5sbVQS3YIA9X7hw
-	 7sPM0BRqT7tadGaEgfwGI1zO9jvhI6o5oePyFvD8nqHk43Umc3rgrvR59a7s/jq4vSkaC
-	 3LjP6U4EhQWYImUYIw767kd5utrxZMrnyk+G1QB2Hf24RY5Kmk/gRjz60IYZRrQewxuWW
-	 tYxtzCZdh+Ce+uixH0aD8Qy2wVl+M2aUfe5DgBWGpfgZL/Fsbe61ozPzulxduOmisLA==
+	t=1797698254;
+	b=vy2scQ4Uoo33tBI1gGC0olSW7atXSuC8g+0lhAy1fJjw8gsHeOYRdQ9aodvsvbF3FPHH
+	 WuJt6TXNhve/mGGyPNMcX5NDe+bL55V6RgbYeW60Du9Ufw5enOP0rLhdv4JHZnNAQYKYk
+	 KamXpcU365BncUVfY73p6RQB1vroisN5wQ8xbZGQPuTW0cBunB55xEHE5KjqsymK9FIWY
+	 fDvx8d5L3AzXPgnErkJ4cS7Yoo7vL5qRyhXBGZIsc0L9IOc0viTSJxVX1fKyGi1sInnO7
+	 Txvmiy5O35VOfjeIETJZv735ErcX+VHAj8nH/W4u7Or+y2jgUMvIjp4quVu1DGzQvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698053;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
-	bh=hnjKekBSg46jBvTAZ133SccW1SlDcx7A/vo4nax2fGc=;
-	b=dhgR25Dnqu0qUDq1c8w/Lle4jLGdhYePgHDeFdHeL47sk8rFlnuWx8jxO3ZxBIvY4oT6
-	 u6FlXtJWoWuCev0l4hl+ZHXqa2GzhRMzKK8NopkO+JJKBQZdB/2xuw4jKHhQfc2TNfDbI
-	 qO9GNdvE3Z5nwlZVL4bR9OsFzPif3o+OOGEfh65yki8qMiRyBm/Juwj5yZLrZZLig5u5M
-	 goMBt7E7gA/yk7UHdED/6LbwIpwWqcK6CLaTko69mrTUbH1u5H+rF3r+mZvmlaQRTfi+R
-	 prtrrcKyevDlc8VykbK2OgH5whYUXEPZourcM4gXP3JE7RVuuqiPF3I2QdUUvb/kHUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698254;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uVJFebOJjlT4YdDliyRc9lR2PAQqYf7UNpfyugmMOa8=;
+	b=4UzXEHZMx10KAQx7zv3RraMsqqTr4lRqZ7MWaqh2uZCdi4dBqHDQu79qch78lnroTFm2
+	 kT6ZsQzvbCuU9c4DFJ/pz8II/0dpNSBPCb465HFwsTcC0kLc6OaS/OeVs9sp6ZYvBfwha
+	 MkN7SXgMIM1Am4aVRc/71KqJ6yJoO9hcEZ3zx50ARsdFQiRD/Zlgjje6p0HcR8ObYqi/y
+	 ZcDTZyjWFMaua4nKdQkOkEcf/IB4bgZcox2fiFmhcJ/njnhwuOxyjyqTrU8EUY1/CGlLi
+	 ZKwRTpESBF0VJeD2pe0SoSzjfqpfiOT+qWNQJdPXiPW7/LfUC3qPmcrtEk8CdOpOSzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=hz+AmYSR;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGlokG6u;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6267606A32F;
-	Sat, 19 Dec 2026 16:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6267606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57A3606A32F;
+	Sat, 19 Dec 2026 16:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=hz+AmYSR
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id E8C7282FB9;
-	Sat, 19 Dec 2026 17:34:03 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EIFOuGPep561; Sat, 19 Dec 2026 17:34:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797698043; bh=OLpoGsDtpAonz9z6Wt/kAGIEQ3Pvodd533XPKrYjzQ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hz+AmYSRYFxR+uNBUW1xNWvDKxZNeF5GOQW25UTQoNo0Ku+aWCd+UdG+RY49svxPc
-	 83YUtNMVXCE19ZbzjJlEKJ2VtXk+ro+ejdqVUDPA3JlYvSbhZ1KbRpCLbdfqi+FQZm
-	 zczkvoJOkFpLVZpgTB8aeU6g78i/egoO20DppDCM++aatDWqqw26/rFPTXXB0OdvFC
-	 ybzS+uEKXdS5izjXniBfj64mw7Syut+3XTydztyV4je7SQ2+xW6tzyPO5IVyhB4foi
-	 eHr57cH+9HCcKZtw9AvCMySq6LVaPr9jTdq4wIHXTUCzMq7QMK0/OuKY0WXZbmCEFq
-	 XbjI/YuqhqinQ==
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGlokG6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6BE1F000DB;
+	Sat, 19 Dec 2026 16:37:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797698254;
+	bh=uVJFebOJjlT4YdDliyRc9lR2PAQqYf7UNpfyugmMOa8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NGlokG6u8ULVa/RUEW9HeHUTM2cHSyK+c8S00Zznz0Y+a5sodchBENeW9Dl8yuoS4
+	 Lj4rwdsaw1oDPBphEwRrPJ4i3LE7ZIr1O6tKY+9Y3c7iYQg4Hl4OwP/iJGMadl/fDH
+	 7HkTZjPeE68edgmCwoEEk5JyTIbNKojHrdrmQHkPRndpBB579QSUiXslAP2Bnklsnj
+	 6ZQFffWDK36MsszmG9Rc79PBRW/mM3+b1MM2Q7F810BWPOHleXIQYDXBZ36jcoCIWa
+	 eEFmzMlgAct4TrxzJmu/0KooqBtBs0nxLOqh8iwQndEHj3BBRC0yn+M0NJGoR29iwU
+	 T0nV/kUrnY1cw==
+Message-ID: <sashiko-outbox-279671@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/3] hwmon: register inputs as IIO channels
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pablo Mazzini" <pmazzini@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261219162102.25791-3-pmazzini@gmail.com>
+References: <20261219162102.25791-1-pmazzini@gmail.com>
+ <20261219162102.25791-3-pmazzini@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -58,91 +60,316 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 16:34:02 +0000
-From: Rustam Adilov <adilov@disroot.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
- <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
- <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
-In-Reply-To: <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
- <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
- <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
- <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
- <aa325943985e5969fb1654086e7b87e1@disroot.org>
- <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
-Message-ID: <dcd788cbf24ec11bedb4a6b2791504ab@disroot.org>
-X-Sender: adilov@disroot.org
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Sat, 19 Dec 2026 16:37:33 +0000
 
-On 2026-12-18 16:57, Andrew Lunn wrote:
->> I do know the basic gist is that i make a config and then run make to
->> compile it. But obviously the config is a challenging part. I was looking
->> through docs [1] [2] for more in depth but they are for compiling kernel
->> for my host machine... There is make defconfig but not for realtek machine.
->> And i can't seem to enable a specific config option like MACH_REALTEK_RTL
->> because any attempt at make menuconfig overrides with my host's x86_64
->> config file.
-> 
-> To cross compile the kernel, you need to set two variables. This is a
-> MIPS machine?
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] hwmon: incompatible IIO channel mapping for ti,ina2xx DT
+  bindings
+- [Medium] hwmon: use-after-free of channels array in
+  hwmon_iio_register()
+- [Medium] hwmon: unstable DT IIO channel numbering in
+  hwmon_iio_register()
+- [Medium] hwmon: lockdep recursive locking in hwmon_iio_read_raw()
+- [Medium] hwmon: heap buffer overflow in hwmon_iio_register()
+- [Medium] hwmon: ancestor of_node #io-channel-cells collision in
+  hwmon_iio_register()
+- [Low] hwmon: unchecked long to int truncation in hwmon_iio_read_raw()
+- [Low] hwmon: undisclosed IIO userspace ABI and with_info limit in docs
+- [Low] hwmon: missing OF dependency for CONFIG_HWMON_IIO in Kconfig
+--
 
-Yup! The RTL9607C SoC is MIPS InterAptiv to be exact.
+commit b69faf77e3edfb57ad8c554df9877521f7a30bb4
+Author: Pablo Mazzini <pmazzini@gmail.com>
 
-> export ARCH=mips
-> export CROSS_COMPILE=mips-linux-gnu-
-> 
-> and you need to install the mips compiler:
-> 
-> sudo apt install gcc-mips-linux-gnu
-> 
-> for a Debian system.
+hwmon: register inputs as IIO channels
 
-I am on the Fedora so the package was actually gcc-mips64-linux-gnu.
+This commit adds a CONFIG_HWMON_IIO option that registers voltage, current,
+temperature, and humidity inputs from hwmon devices as processed IIO channe=
+ls
+when their devicetree node has an #io-channel-cells property.
 
-I did a test run by compiling kernel for econet using its defconfig
-and the fedora's mips compiler works as well. And then i found that
-to compile uImage, i had to append uImage.lzma when running make.
-And that is what the uboot should run from tftp to boot the kernel
-per my understanding.
+> diff --git a/Documentation/hwmon/hwmon-kernel-api.rst b/Documentation/hwm=
+on/hwmon-kernel-api.rst
+> index c3eb433a78f61..cc84ed4707f60 100644
+> --- a/Documentation/hwmon/hwmon-kernel-api.rst
+> +++ b/Documentation/hwmon/hwmon-kernel-api.rst
+> @@ -105,6 +105,13 @@ the sensor is attached to a thermal zone, it also no=
+tifies the thermal
+>  subsystem to update the thermal zone. hwmon_notify_event() returns 0 on
+>  success or a negative error code on failure.
+> =20
+> +There is no API for other kernel drivers to read hardware monitoring
+> +attributes directly. With CONFIG_HWMON_IIO, if the devicetree node of the
+> +device has an ``#io-channel-cells`` property, its voltage, current,
+> +temperature and humidity inputs are also registered as processed IIO
+> +channels, in the order of the chip description, so that other drivers can
+> +read them with the IIO consumer API through an ``io-channels`` property.
 
-> If you can find the openwrt configuration file, you can call it
-> .config in the kernel sources and them do
->
-> make oldconfig
-> make -j <CPU cores>
-> 
-> and it will cross build the kernel using that configuration.
+[Severity: Low]
+Should this documentation and the commit message mention both the new
+userspace IIO ABI and the register_with_info() requirement?
 
-Do you mean the OpenWrt config like [1] or the generated .config
-after i run the make menuconfig?
+devm_iio_device_register() exposes a full userspace IIO device under
+/sys/bus/iio/devices/iio:deviceX/ and /dev/iio:deviceX duplicating the
+hwmon sensors, rather than only an in-kernel consumer interface.  Also,
+__hwmon_device_register() gates hwmon_iio_register() on chip &&
+chip->ops->read, which silently skips drivers using
+[devm_]hwmon_device_register_with_groups() despite the commit message
+saying a board can use any hwmon driver without changing it.
 
-The latter has this top message
+> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+> index 247507a4ddde1..8a550f106aba3 100644
+> --- a/drivers/hwmon/Kconfig
+> +++ b/drivers/hwmon/Kconfig
+> @@ -36,6 +36,15 @@ config HWMON_DEBUG_CHIP
+>  	  a problem with I2C support and want to see more of what is going
+>  	  on.
+> =20
+> +config HWMON_IIO
+> +	bool "Register hardware monitoring inputs as IIO channels"
+> +	depends on IIO=3Dy || IIO=3DHWMON
+> +	help
+> +	  Say Y here to register the voltage, current, temperature and
+> +	  humidity inputs of a hardware monitoring device as IIO channels
+> +	  when its devicetree node has an #io-channel-cells property, so
+> +	  that other drivers can read them with the IIO consumer API.
 
-# Automatically generated file; DO NOT EDIT.
-# OpenWrt Configuration
+[Severity: Low]
+Should config HWMON_IIO also depend on OF?
 
-Nonetheless, the RTL9607C device tree file and some tweaks to config
-option MACH_REALTEK_RTL in arch/mips/Kconfig are still needed for me
-to even compile kernel for my board. And the board-realtek too in
-arch/mips/generic/ as well.
+hwmon_iio_register() is only called when
+of_property_present(hdev->of_node, "#io-channel-cells") is true, which
+always evaluates to false when CONFIG_OF is disabled, leaving this option
+selectable as unreachable dead code on non-OF builds.
 
-But that shouldn't be a problem compared to a proper config file...
+> diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
+> index 73a818806d3d2..9fad19a7e52e1 100644
+> --- a/drivers/hwmon/hwmon.c
+> +++ b/drivers/hwmon/hwmon.c
 
-[1] https://github.com/openwrt/openwrt/blob/main/target/linux/realtek/rtl960x/config-6.18
+[ ... ]
 
-Thanks,
-Rustam
+> @@ -311,6 +313,133 @@ static void hwmon_thermal_notify(struct device *dev=
+, int index)
+>  	}
+>  }
+> =20
+> +/* IIO channel handling */
+
+[ ... ]
+
+> +static int hwmon_iio_read_raw(struct iio_dev *indio_dev,
+> +			      struct iio_chan_spec const *chan,
+> +			      int *val, int *val2, long mask)
+> +{
+> +	struct device *hdev =3D iio_device_get_drvdata(indio_dev);
+> +	struct hwmon_device *hwdev =3D to_hwmon_device(hdev);
+> +	const struct hwmon_iio_type *t =3D &hwmon_iio_types[chan->address];
+> +	long v;
+> +	int ret;
+> +
+> +	if (mask !=3D IIO_CHAN_INFO_PROCESSED)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&hwdev->lock);
+
+[Severity: Medium]
+Can acquiring hwdev->lock here trigger a lockdep recursive locking splat
+when one hwmon driver reads an IIO channel exposed by another?
+
+__hwmon_device_register() initializes hwdev->lock with plain mutex_init(),
+putting every hwmon_device mutex in a single static lockdep class.  An
+IIO-consuming hwmon driver such as ntc_thermistor already holds its own
+hwdev->lock while reading the provider's IIO channel:
+
+hwmon_attr_show()
+  mutex_lock(&consumer_hwdev->lock)
+  ntc_read() -> ntc_adc_iio_read() -> iio_read_channel_processed_scale()
+    ...
+      hwmon_iio_read_raw()
+        mutex_lock(&provider_hwdev->lock)  <-- lockdep recursive locking
+
+If an ancestor of_node collision resolves a hwmon device to itself, this
+also becomes a real self-deadlock.  Registering a per-device
+lock_class_key with lockdep_register_key() and mutex_init_with_key() (as
+the IIO core does) avoids the false-positive splat.
+
+> +
+> +	ret =3D hwdev->chip->ops->read(hdev, t->type, t->input, chan->channel, =
+&v);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*val =3D v;
+> +
+> +	return IIO_VAL_INT;
+> +}
+
+[Severity: Low]
+Can assigning long v to int *val silently truncate out-of-range readings
+on 64-bit kernels?
+
+Drivers such as macsmc_hwmon_read_key() in drivers/hwmon/macsmc-hwmon.c
+can clamp overflowed readings to LONG_MAX or LONG_MIN, which silently
+truncates to -1 or 0 here instead of returning -EOVERFLOW.
+
+[ ... ]
+
+> +static int hwmon_iio_register(struct device *hdev)
+> +{
+> +	struct hwmon_device *hwdev =3D to_hwmon_device(hdev);
+> +	const struct hwmon_channel_info * const *info =3D hwdev->chip->info;
+> +	const struct hwmon_ops *ops =3D hwdev->chip->ops;
+> +	void *drvdata =3D dev_get_drvdata(hdev);
+> +	struct iio_chan_spec *channels;
+> +	struct iio_dev *indio_dev;
+> +	int i, j, n =3D 0;
+> +
+> +	for (i =3D 0; info[i]; i++) {
+> +		const struct hwmon_iio_type *t =3D hwmon_iio_find_type(info[i]->type);
+> +
+> +		for (j =3D 0; t && info[i]->config[j]; j++)
+> +			if ((info[i]->config[j] & BIT(t->input)) &&
+> +			    hwmon_is_visible(ops, drvdata, t->type, t->input, j))
+> +				n++;
+> +	}
+> +
+> +	if (!n)
+> +		return 0;
+> +
+> +	channels =3D devm_kcalloc(hdev, n, sizeof(*channels), GFP_KERNEL);
+> +	if (!channels)
+> +		return -ENOMEM;
+> +
+> +	n =3D 0;
+> +	for (i =3D 0; info[i]; i++) {
+> +		const struct hwmon_iio_type *t =3D hwmon_iio_find_type(info[i]->type);
+> +
+> +		for (j =3D 0; t && info[i]->config[j]; j++) {
+> +			if (!(info[i]->config[j] & BIT(t->input)) ||
+> +			    !hwmon_is_visible(ops, drvdata, t->type, t->input, j))
+> +				continue;
+> +
+> +			channels[n].type =3D t->iio_type;
+> +			channels[n].indexed =3D 1;
+> +			channels[n].channel =3D j;
+> +			channels[n].address =3D t - hwmon_iio_types;
+> +			channels[n].info_mask_separate =3D BIT(IIO_CHAN_INFO_PROCESSED);
+> +			n++;
+> +		}
+> +	}
+
+[Severity: High]
+Does packing only hwmon_iio_types[] break existing ti,ina2xx devicetrees
+that already carry #io-channel-cells =3D <1>?
+
+Documentation/devicetree/bindings/hwmon/ti,ina2xx.yaml and in-tree board
+files such as arch/arm64/boot/dts/xilinx/zynqmp-zcu102-revA.dts already
+use #io-channel-cells =3D <1> with indices 0..3 matching
+drivers/iio/adc/ina2xx-adc.c (0: shunt voltage, 1: bus voltage, 2: power,
+3: current).  Because hwmon_iio_register() skips hwmon_power,
+drivers/hwmon/ina2xx.c registers only three channels with current at
+index 2 and nothing at index 3, so consumers silently read current instead
+of power on index 2 and fail with -EINVAL on index 3 (and iio-hwmon
+consumers wrap the hwmon device into a duplicate hwmon device).
+
+[Severity: Medium]
+Can the second hwmon_is_visible() pass overflow the channels[] buffer?
+
+The first pass sizes channels[] from hwmon_is_visible(), then n is reset
+to 0 without saving the allocated count and the second pass calls
+hwmon_is_visible() again with no bounds check.  Drivers whose
+ops->is_visible() does live bus I/O, such as smpro_is_visible() in
+drivers/hwmon/smpro-hwmon.c, can return 0 in the first pass and 0444 in
+the second, writing past the end of channels[].  Sizing the allocation
+from chip->info[i]->config[j] and calling hwmon_is_visible() once (as
+__hwmon_create_attrs() does) avoids this.
+
+[Severity: Medium]
+Does packing visible channels contiguously in chip->info[] order create an
+unstable devicetree io-channels ABI?
+
+Because hwmon_iio_info leaves fwnode_xlate NULL,
+__fwnode_iio_simple_xlate() maps DT specifier args[0] directly to
+channels[args[0]] and ignores extra cells.  Any change to chip->info[]
+ordering, a new type added to hwmon_iio_types[], or dynamic visibility
+based on DT properties (such as ltc2991_is_visible() in
+drivers/hwmon/ltc2991.c) silently shifts all subsequent channel indices,
+causing consumers to read the wrong sensor or fail with -EINVAL.
+
+> +
+> +	indio_dev =3D devm_iio_device_alloc(hdev, 0);
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	indio_dev->name =3D hwdev->name;
+> +	indio_dev->info =3D &hwmon_iio_info;
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->channels =3D channels;
+> +	indio_dev->num_channels =3D n;
+> +	iio_device_set_drvdata(indio_dev, hdev);
+> +
+> +	return devm_iio_device_register(hdev, indio_dev);
+> +}
+
+[Severity: Medium]
+Can channels be freed while an in-kernel IIO consumer still holds a
+reference to indio_dev, causing a use-after-free?
+
+__fwnode_iio_channel_get() takes a reference on indio_dev->dev (not hdev)
+and stores chan->channel =3D &indio_dev->channels[index], while channels is
+bound to hdev's devres list:
+
+CPU0                          CPU1
+                              devm_iio_channel_get()
+                                chan->channel =3D &channels[idx]
+hwmon_device_unregister(hdev)
+  device_del(hdev)
+    devres_release_all(hdev)
+      iio_device_unregister()
+      put_device(&indio_dev->dev)
+      kfree(channels)
+                              iio_get_channel_ext_info_count(chan)
+                                chan->channel->ext_info
+                                  <-- use-after-free
+
+Helpers like iio_get_channel_ext_info_count() and iio_lookup_ext_info()
+dereference chan->channel->ext_info without checking indio_dev->info.
+Allocating channels inside indio_dev's private data via
+devm_iio_device_alloc(hdev, array_size(n, sizeof(*channels))) ties its
+lifetime to indio_dev.
+
+[ ... ]
+
+> @@ -1028,6 +1157,15 @@ __hwmon_device_register(struct device *dev, const =
+char *name, void *drvdata,
+>  		}
+>  	}
+> =20
+> +	if (chip && chip->ops->read &&
+> +	    of_property_present(hdev->of_node, "#io-channel-cells")) {
+> +		err =3D hwmon_iio_register(hdev);
+> +		if (err) {
+> +			device_unregister(hdev);
+> +			goto ida_remove;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can inheriting an ancestor of_node cause hwmon_iio_register() to collide
+with a real IIO provider on the same devicetree node?
+
+Earlier in __hwmon_device_register(), hdev->of_node walks up tdev->parent
+when dev->of_node is NULL.  PMIC bindings such as marvell,88pm886-a1 place
+#io-channel-cells =3D <1> on the parent PMIC node and attach the real GPADC
+iio_dev to dev->parent's fwnode, so any hwmon or power_supply child
+without its own of_node inherits that property and registers a competing
+iio_dev on the same fwnode (and a single node registering multiple hwmon
+devices collides the same way).  Because bus_find_device_by_fwnode() in
+__fwnode_iio_channel_get() returns only the first matching iio_dev, probe
+order can hijack io-channels lookups away from the real ADC.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219162102.2579=
+1-1-pmazzini@gmail.com?part=3D2
