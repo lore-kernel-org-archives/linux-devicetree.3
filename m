@@ -1,57 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656129;
-	b=VNBcHN9liahrUeq37e3agepzZs2merlaCnGT6W6bRcGWN0kP5ek73bcv5Arvt+4nyq2L
-	 KkinEN4MxOgoVkN2Ugjpa5fJK8YAFQHdJpenWF6co8QjqkqIPP+Oqh4blNZRJctEX8/j3
-	 fK73dxY4dRagXELXvRtxiv6puztYzkeKW0AuPYlpi9mwdsNjIxBigOEroa0xGO898E1Bu
-	 D+xiQM32Df2u5LgB7/U3c9iGE6mj3q1vm3rHQmZSuu2cgeJfe4iC9cqOvrPlOIw1SJ8qO
-	 xYBOfsQI/kIjx4nHxWJTGnbqyytAXXBMs/2E1Sx2I5rhVs5jVQEjqAQTi4LmdO4a8gQ==
+	t=1797657940;
+	b=jsAit67EmvouJRpz67BFMMIF1QjllaF9tGZRvrBoQ8gfRzCUa+bz9jBR3Zm1bEz/d+7D
+	 de/i44Spwaw2KH/tclvR8viIWqvwbvUhSE9UAIuCikyr0ab+YIbljeltiTUI/g0OGRfVy
+	 GElxKGrBUzyg156ELxs/x98rCA863OkDIz+13W/JKpirt+1sK3+i9d5MhqvHFIlzeAWj1
+	 +cWomSTurmfph9gN6X2a25Pd4HUilAPnbDkclIKK9YIFZ8dOG5wv0cSrkeneOfT00ee3j
+	 tkgCvuHraA3lFexhTPFlMMGvumMZa9kz7YtuhXl4CljEnKgoHEwSOQrVHa4ODWYr9VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656129;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fZfxtDrmwGZ7ETf8fPGz8cvwUkalGhWcfeTcqDA6PZ0=;
-	b=LXv4NOyGQu287P+vW4P9xmFq2CCxj/qBsH9/OEaFCL85WCVEb9kZUq4aRRMdFv2nW/8D
-	 jeAcaayNwAZcCHdc3w++slStdTVwRBWK+emT7EdlvzjhYhQYIpjzaakEHux+6FeBaCeSv
-	 ubmKKuXsKcF9r+jIvNFjkhoSiZJPxBSLZnG2+Jn3KlaiQQgDwEsPvYKlQW7cDWbSWviM3
-	 hoUVRoebbgwsyTwJkOh+chFNTb2BaYDjY8MsxVVGpCjeZBXCOvUB/XyIcukJei1Dx2Siv
-	 SAjHERhuZu1ggUwzfhuTK7IuEpKv2JyeXpRXkSbguRXUmd6d1aRDSJSKdZrVZ3bmqnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657940;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
+	b=D7O6K+5/B4TjeeelxqvH16RClsOKlkF1IPT7xTKpJor9E/nEUeaYbaMnaQNI9KwuSHms
+	 RF5Lbkr8jhj2lUkzfLox62JAHNFGJNTE9WZwWuvsj8Q0Du1auPpVkdrzamUUUSpTm8ZZW
+	 Swhrn4L0szkQAra6vgG1VjqzOBOT7ivou+8HI6Cu3U5Q8l+7mvBUzx8L3nDAM7AIKZ4Vh
+	 XxOOqGPG+WQHnAqsNMQNmqI4KalprkQeFyXSLtlhohq0EpKQUGjn6KzDa53ACzcvQJp6D
+	 eDYJs5o2znv4cTujtDY+rRepUCvcEkV9MjPFj9FE/SU7HiqmBt2qcjirq4ncfGRRWPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRLFwP1u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lvkasz.us;
+	spf=pass smtp.mailfrom=lvkasz.us;
+	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E356606A32D
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:55:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC359606A331
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 05:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC359606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRLFwP1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA1631F000D9;
-	Sat, 19 Dec 2026 04:55:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656129;
-	bh=fZfxtDrmwGZ7ETf8fPGz8cvwUkalGhWcfeTcqDA6PZ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DRLFwP1uEYDRRVFKD5bduy1q5LjtzNiNjHZwusoySNTwbFOHh/YWyPGPRom5lHyaa
-	 qRY43cqsjLby29FpYN72eO6CZXrvnupXjBcp4ktGYLyRSRpX7EELmJWoNvlRpYA/bQ
-	 AznZIFdQcxcLrhwMRD5TN3QQx6A8tlVx4vnR9QeLTDQ8H0wXFdRYpa/BwslD/S+MNk
-	 yR5Fl/Fb1thJIyBxr+KxxM9neaTXd0dd/5VJH1Hy7lgM50PM9Y9GcsNYfBSYECdVvM
-	 /wpJmTudOkmsrbgIT2/S60SH8p4Esp9lCT6qq/OONlD8He/AnWs6qdrhNNqbS7L4DG
-	 nReZhy/QqdDuw==
-Message-ID: <sashiko-outbox-279023@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 01/12] arm64: dts: qcom: ipq5210: Add nodes for
- multiple peripherals
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Varadarajan Narayanan" <varadarajan.narayanan@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-08-dts-v10-1-bb55f6058f9b@oss.qualcomm.com>
-References: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
- <20261219-08-dts-v10-1-bb55f6058f9b@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailflow.stl.internal (Postfix) with ESMTP id 1E57A1300645
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 00:25:39 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-08.internal (MEProxy); Sat, 19 Dec 2026 00:25:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
+	:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797657938; x=
+	1797661538; bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=u
+	lr6tlccQn8T1oWFfCFe2eatIuQVRNRGZtarYJEncFMmsMFWqI2goUca/RfLPPj/M
+	nJKC1H0tnPvTGSXM5wMIzkx1k0/eVB+UUk9Fl8mZITVwX1o/E2yjXyaKAi7+0hKT
+	ZDAPJVxLUsz8eD1NX4wKtWxk4Gd6z/oIu6sYwvVB63z2TDxFYEOrdwoCSrO8R9Wl
+	7NB9thpn4RiEmvNA2BoeU/9feLNzbn2KWBEXNUMGm7X2CFW/Ms5hPrmiIqXXMPnH
+	gmjOCOn/HD5m6Ogj4ywroZEs59zCcHYskKF8N1B/Nyp67RUMLfMo+6Wjymb8UQhS
+	0+YNjBLUFxx2bh4xDFKWg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797657938; x=1797661538; bh=j
+	DavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=Qyp2i7FWUq+2WHtAh
+	lNhP+8sNzxl1aWBxEZeWHLhi1F5BxPPnIFVHiIOy1guTcnRKry/3qy+hT+SOvdTD
+	H677sQvh+tnXM3YUISItR56834doQVykPLfI7PoCE/xXq/lqyCS9eUdlgHgpmOok
+	ferj5Mp1wYhK5yK3BIVfy7krj7XRidurv3bpO4g9eSTRP82OF/T1opUzTu3H/Z+X
+	LUUc2d1ANgCJ7un3tg0501zNRUjVyNPIWPthCyMkPfjuUty/EJVdl4Xm8gBnk1/Z
+	l4RmEoIhjGBItmJVy1Ga6oQMsSdd36R7z7eIXSIt1BDqRCeybDgCLj1fsy8OFEPm
+	7Eh8Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=lvkasz.us a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797657938; d=lvkasz.us;
+	mf=PGtlcm5lbEBsdmthc3oudXM+;
+	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:TsuMRy8Ho8tWM3FnwUenmFXXTtUGIYXiIXooRHZZFreRSBx
+	usZF3dnBOsGBokdkAOajqlmZVzMSULeYRBQc/cSvGo5IVkhD1v8iU6pLNZzsE/mH
+	Fbq4d0BlPitlv8Mrgfwg4eshEW7Y4WWvTtmDjO1ihdB6XWrMifY60VM6uXwp0Dmc
+	HVdbGggTiToC4CSV/zAQSDWFtQD/oI2+7r1h38OQqUbx84UrGVM1PR3mqovU/aq3
+	Ai3lNeFZXehiyg49bpnoPfpZ1SHQ14bRxRxwpZzhByPmIynoYSbYkWZqLESUTuHs
+	WQjgznMUpBCym4vK0YoyNBDvO8D/6iSYQ9Ql0Hg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:P9bAiFdXQJ2ZmEL2aAfOuNdOik8uKxaQZ7TCpcmHMNQ=:jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
+X-ME-Sender: <xms:UhUmaxq0Svya_juzWZasHvPvnxtT9Q3lG7xi0ovekbrrALEyW86tcw>
+    <xme:UhUma1I1N6PfLMukoMGWst1VChdfrkChqpssK1U6iUN_gxRJbKNXXF4ZtBi5mjuDV
+    v941ZPQC-5vvLZ6HvWFogHSVDgt_VZSNASk6gF-hBSzLTyoBKtVMQ>
+X-ME-Received: <xmr:UhUma-QcF5HF0LEgyrlGJCst4gqecAn37uP57yw6M7mUUuSpCDec_CewveNWbQvuDsegcDtGdUOb8W_duRpIvnP7SVHSdRgV>
+X-ME-Proxy-Cause: dmFkZTGKXgxfEGuSByy4REcPMxyB7fR0uYqCq6/ywzV0BapYXAfAw38c5O1CjmzYs1eUQA
+    oij6Xa3GIGqmZhvV+O3asZjRylgKx5RDBbWsJwpc6xbUamw84+TV4eNju51buyiJOPEXsE
+    Oh5NubI3I4dbDlFNc59imyO85QSg1Qi21Y+s9QQrAuCJoVkYrie/H9zB9WER9Nl+R8Z07h
+    Bc+bHpE3hxhgo/Z/MrG9QyXlD4cpRF7Z5TjXDHzPiqNaqJmaM2a2yVi7HhxJukzB2F6WZu
+    +9hIGRFcXYR7sFWkZjfX/kRHIUAHPYg7VFH6Qxd6TE5zb32IV8+gbi2BV2ixl0RyGk1HTb
+    Or4VOD1lCyyRNuG2InrJB0KhAyBh6ZIbDa6YMtrPaBRZHB1noKoSfZrZqwexHxH2QTFj+B
+    aoknBl9fyrASArBwJV10qYolmWyf87y80KZlWd1Nkys5rmntv7syn3k5xpfuslYDGg60i4
+    We5CqDcscl6blBfD9vqpYI5tGnElmkaebnQAyB8Mtear2cyOJk6LdcUFkzbejIQyfVli9N
+    vAd9sZwjxXeYhTV56a4bHHi7ZA/HScMPv6rhekP61GLO1vDSCk448KSZuBAFq2sDT8+YbS
+    4NppGoe5NXLcC/eGiyMmfYR82EGAKg3kDGLc/Dq1ebCv7Mr9uONYe6kN1Mcw
+X-ME-Proxy: <xmx:UhUma8t--OgkUjhkbbe3qwuRa8m_sGH_2yUKNWj0MhaHqQ08hlCoCQ>
+    <xmx:UhUma3amFbfgFWdlCiGhG6WBnQcWGzQ5EpNkr1Fk2jkYeqi8450qdg>
+    <xmx:UhUma6El_yfVDpH1KRn1zOHCFfyLvm_hI5Wb2M36Nqnv0EOk_wgC5Q>
+    <xmx:UhUmazwGodrBitmvig8ukOh5wpccqtBMiAAMztlz_1PgHYjVdbBFGw>
+    <xmx:UhUma-Uw6eueLU3skdAhWvNabR4i2SA62_3RANhw_if1u4uvGOvMyeCa>
+Feedback-ID: id3904a92:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 19 Dec 2026 00:25:37 -0500 (EST)
+From: =?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Subject: Re: [PATCH v2 2/2] arm64: dts: exynos: add initial support for Samsung Galaxy A6
+Date: Sat, 19 Dec 2026 06:25:17 +0100
+Message-ID: <20261219052517.166108-1-kernel@lvkasz.us>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-279005@kernel.org>
+References: <sashiko-outbox-279005@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,178 +127,10 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 04:55:28 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] arm64: dts: qcom: ipq5210: undefined PCIe interconnects and
-  missing gcc ICC
-- [Medium] arm64: dts: qcom: ipq5210: swapped pcie-mem and cpu-pcie
-  interconnects
-- [Medium] arm64: dts: qcom: ipq5210: missing ssphy_0 pipe clock in gcc
-  clocks
-- [Medium] arm64: dts: qcom: ipq5210: incomplete passive cooling in CPU
-  thermal zones
-- [Low] arm64: dts: qcom: ipq5210: undocumented qcom,ipq5210-tsens
-  compatible
-- [Low] arm64: dts: qcom: ipq5210: stale 816 MHz comment in cpu0-thermal
-  map0
---
-
-commit a5b76307f8cd0b0b39694bcdfa36d806ed888df9
-Author: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-
-arm64: dts: qcom: ipq5210: Add nodes for multiple peripherals
-
-This commit adds base SoC peripheral nodes for USB, PCIe, QPIC NAND/BAM,
-QFPROM, TSENS, thermal zones, and CPU OPP/cooling tables to ipq5210.dtsi.
-
-> diff --git a/arch/arm64/boot/dts/qcom/ipq5210.dtsi b/arch/arm64/boot/dts/=
-qcom/ipq5210.dtsi
-> index 0bd878629fdab..73e7056caaef7 100644
-> --- a/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-
-[ ... ]
-
-> +		tsens: thermal-sensor@4a9000 {
-> +			compatible =3D "qcom,ipq5210-tsens", "qcom,ipq5332-tsens";
-
-[Severity: Low]
-Does this fail dtbs_check against qcom-tsens.yaml?
-
-Documentation/devicetree/bindings/thermal/qcom-tsens.yaml does not list
-qcom,ipq5210-tsens, and only permits qcom,ipq5332-tsens as a single-element
-compatible rather than a fallback in a two-element list.
-
-[ ... ]
-
-> @@ -171,8 +384,8 @@ gcc: clock-controller@1800000 {
->  			reg =3D <0x0 0x01800000 0x0 0x40000>;
->  			clocks =3D <&xo_board>,
->  				 <&sleep_clk>,
-> -				 <0>,
-> -				 <0>,
-> +				 <&pcie0_phy>,
-> +				 <&pcie1_phy>,
->  				 <0>,
->  				 <0>;
->  			#clock-cells =3D <1>;
-
-[Severity: Medium]
-Should the fifth entry in clocks be <&ssphy_0> instead of <0>?
-
-Both qcom,ipq5210-gcc.yaml and gcc-ipq5210.c (DT_USB3_PHY0_CC_PIPE_CLK)
-expect the USB3 PHY pipe clock at index 4.  Because gcc_usb0_pipe_clk_src
-resolves its only parent strictly by that DT index, leaving it as <0> leaves
-GCC_USB0_PIPE_CLK orphaned with a rate of 0 when ssphy_0 and usb3 are enabl=
-ed.
-
-[ ... ]
-
-> +		pcie1: pcie@50000000 {
-> +			compatible =3D "qcom,pcie-ipq5210", "qcom,pcie-ipq9574";
-
-[ ... ]
-
-> +			interconnects =3D <&gcc MASTER_CNOC_PCIE1 &gcc SLAVE_CNOC_PCIE1>,
-> +					<&gcc MASTER_SNOC_PCIE1 &gcc SLAVE_SNOC_PCIE1>;
-> +			interconnect-names =3D "pcie-mem", "cpu-pcie";
-
-[Severity: High]
-Does this break DTB compilation for ipq5210?
-
-include/dt-bindings/interconnect/qcom,ipq5210.h only defines NSSNOC IDs
-(MASTER_NSSNOC_PPE through SLAVE_NSSNOC_EIP), so the eight PCIe CNOC/SNOC
-macros referenced in pcie1 and pcie0 are undefined and dtc fails to build.
-
-In addition, the gcc node lacks #interconnect-cells =3D <1> and
-gcc_ipq5210_desc in drivers/clk/qcom/gcc-ipq5210.c registers no icc_hws, so
-qcom_pcie_icc_init() would fail or defer PCIe probing indefinitely even if
-the macros were defined.
-
-[Severity: Medium]
-Are pcie-mem and cpu-pcie swapped in both pcie1 and pcie0?
-
-In drivers/clk/qcom/gcc-ipq5210.c, the CNOC PCIe branch clocks are parented
-to the AXI slave clock sources (cpu-pcie), while the SNOC branch clocks are
-parented to the AXI master DMA clock sources (pcie-mem).
-
-With them swapped, pcie-qcom clamps the SNOC DMA path to 1 KBps and disables
-it via icc_disable(pcie->icc_cpu) during non-S2RAM suspend with an active
-link.
-
-[ ... ]
-
-> +		cpu0-thermal {
-> +			thermal-sensors =3D <&tsens 14>;
-> +
-> +			trips {
-> +				cpu-critical {
-> +					temperature =3D <115000>;
-> +					hysteresis =3D <9000>;
-> +					type =3D "critical";
-> +				};
-> +
-> +				cpu0_thermal_alert: cpu-passive {
-> +					temperature =3D <100000>;
-> +					hysteresis =3D <9000>;
-> +					type =3D "passive";
-> +				};
-> +			};
-> +
-> +			cooling-maps {
-> +				map0 {
-> +					trip =3D <&cpu0_thermal_alert>;
-> +					/* Set maximum frequency as 816 MHz */
-> +					cooling-device =3D <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +							 <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +							 <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
-> +							 <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-> +				};
-> +			};
-> +		};
-
-[Severity: Low]
-As reported by Konrad Dybcio on v4 [1], this comment says to cap the maximum
-frequency at 816 MHz, which contradicts THERMAL_NO_LIMIT below.
-thermal_bind_cdev_to_trip() maps THERMAL_NO_LIMIT to the full cooling state
-range (0 to cdev->max_state) rather than pinning to 816 MHz.
-
-> +		cpu1-thermal {
-> +			thermal-sensors =3D <&tsens 15>;
-> +
-> +			trips {
-> +				cpu-critical {
-> +					temperature =3D <115000>;
-> +					hysteresis =3D <9000>;
-> +					type =3D "critical";
-> +				};
-> +
-> +				cpu-passive {
-> +					temperature =3D <100000>;
-> +					hysteresis =3D <9000>;
-> +					type =3D "passive";
-> +				};
-> +			};
-> +		};
-
-[Severity: Medium]
-Should cpu0-thermal and cpu1-thermal set polling-delay-passive, and should
-cpu1-thermal include a cooling-maps subnode?
-
-Without polling-delay-passive, monitor_thermal_zone() schedules no periodic
-polling.  Crossing the single 100 C passive trip on cpu0-thermal raises one
-interrupt, so step_wise only steps down by one OPP (1416 MHz to 1200 MHz)
-and never throttles further to 1008 MHz or 816 MHz before cpu-critical.
-
-Separately, cpu1-thermal defines a 100 C passive trip without cooling-maps,
-so crossing 100 C on TSENS sensor 15 applies no CPU throttling at all before
-cpu-critical.
-
-[1] https://lore.kernel.org/r/11f0df89-8bd5-41ed-85a3-b7164123f8f7@oss.qual=
-comm.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-08-dts-v10=
--0-bb55f6058f9b@oss.qualcomm.com?part=3D1
+ldo25 powers the audio codec and ldo33 is the sensor supply. Neither
+is described in this DT yet, so nothing consumes them. I saw that the
+other Exynos7870 boards mark them boot-on and always-on, but the
+vendor DT for the A6 doesn't, and the phone runs fine without it after
+late cleanup runs. I can add them for consistency if that's preferred.
