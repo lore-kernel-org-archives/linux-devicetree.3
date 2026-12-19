@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698277;
-	b=WPWooJk4/Xgj1UT0iO2g+UzysXG4meR5LZQzHekOIzoQEIio7lIrL9Poq4Dxdf8Ql9wF
-	 ffdi1JWAKuUf0odH6U38CBFjxqPGSwWkO2IflcMqOU23tqV+ogndnWZYF7ucLk+eSq5rb
-	 fD5b1YzBOZ9fu2i7MTRKI/CvbwWVx6kpSakoVj/QFoX5XBqwbsTBo61/frSVy9TitI7Cv
-	 9LxC/GOjHdvijIV2g2XlvfuYk5HxID0oqeqKS+ZNRLNerLuNETc2+EqFnI9XtHQFep3k+
-	 2Qarp71se2Wh/EVUUqMmiTSGP/n7CoeXfZ3qluWWPRj19yfJxLTPAR1RyvHjallZDmA==
+	t=1797698477;
+	b=xeHL6TbrK5TToN8xYJy3JDnDu8sbANBNrrNT2wzdHZdTPPxP9oC3ptSZZFEV4aX/t5tU
+	 DAcws0EkGxhEK59nrQqxlELfQG/PPBmAvW5LK1BNerXK6comsU8+2efL7SaSSv6RAgXR4
+	 uID5Yfc/lPZ9Cye1QsBTZKO35S51pgJGQIZU0HBm5f/+yLEo1G9HM8eLosMOav/5e0j1v
+	 o/mqpEZRebCVhe59jNCapxD615QPdgy3EkTQlYBlr4v/PAnnZ232i+OqTnrvPmmRukyX+
+	 ngmOPu9JraQxraBNuzIAzUxvJynzPiK+NV9/Em66jMcylPmQl7eOfPkFWT4Yv+6aHgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698477;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IlpDaE6kLsarW3YHFNq6rmMtj52r8f4HdPn9jVA89X0=;
-	b=RaZvBoZgCvTj9dfeaFtZfGZP79JTxRbIiXLLoUjYsIcV6m9MO9W1JaaNdpy54rCVv6oE
-	 fgAw0ULyFD+I88Dsvm4duKfYtZj4xVAPuRvQRY3Iz5pAmt3IDAQcFqyCIVhNqLKVALt6s
-	 FRNbOyRgnTmZA8zTp4v6pnvDfCrVAvoDJmKDMfJuN6C5x6GO/OtdrNgZ8PtTbmrcLsGGb
-	 w4fQFCA5OXIlFNgAvzf7/bnRWcr95tOrALmgW62vENJyPvMiGW5gVj7y7f+5rrfXQyXvb
-	 uv5W1Q/ukx9uJd93igXpe7q35yTMg/DuGWk6yErtM4DUqQrX3sLlqAkCM3Kug3mAhtg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lr/h3OEU5iRwqTAX0x/G9p/1201Um9CiRhFcJhm6s/U=;
+	b=kAhgntttdyDogL5blGB/Oatx1bQl7mxXD6pSWUbICKCXZIWhnEZ55X+v066bGWua8+CJ
+	 zYRoO40IHkfQcp+sclk9BjL2gMmOYpJF4s5z/PcXo/3eHWh5ov+9SBi0okNAUXYP6lIl2
+	 65j47UfUKY9GcztbXQgL7Wf/BTCB+HKazGlu9udZJLNFEb4kqT5qH4AF7ApbsnLv+7vJ8
+	 HOlH742y7aL1KK+LpQDtW7Jp3oL/ri4uhJOMdkMvoBTB6MXxLUnn2ls90Se5maICfCbeS
+	 bjL2QGm4opNHKu200ET4SrViMq+2SvDGaOlKfgEN2ZQ+s1D5u3n8Anj4OuGyx8g5jEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMQmFktb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMok8c7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D3F606A32F;
-	Sat, 19 Dec 2026 16:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB42B606A332;
+	Sat, 19 Dec 2026 16:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMQmFktb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034AF1F000D9;
-	Sat, 19 Dec 2026 16:37:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMok8c7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD381F000D9;
+	Sat, 19 Dec 2026 16:41:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698277;
-	bh=IlpDaE6kLsarW3YHFNq6rmMtj52r8f4HdPn9jVA89X0=;
+	s=k20260515; t=1797698477;
+	bh=lr/h3OEU5iRwqTAX0x/G9p/1201Um9CiRhFcJhm6s/U=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XMQmFktbiHLdoy4qDhxfEe4V0SSZXQt3EBcMMcMtzWQtglsvbvJ2jeJcunwRZIOLp
-	 7ERbi3YblRcqZBzmPANXUeSyKhmtCZIK0+ZZsF3el8JnD5O4KHCamv3NtgXUZlYqWo
-	 VaaIAw1eSfc9g/dnz4OMqyMiHwOpTRlYXYSvQ8KdcVslDh/xxrBAdpf+xC/aB9yUt0
-	 +NK2qI0NTDjLIs/cbJd9dgS8s97+3jMANKDvL8tR5JH3eZksPGG0OjuSitMygxq7Dg
-	 5sNUFDgbhRwgjVugrGuimxtPDW1XOyDFCQ1PwS187UbreQ1rcnc4QA9P35DSlujRjQ
-	 Z9mHFmbzYN9Ow==
-Date: Sat, 19 Dec 2026 17:37:54 +0100
+	b=dMok8c7DSLGozXuCAZcRsaoLScJyZjk7PlSsBx4wS6EoDecMcb69yDTOgbyNkzgTY
+	 368nrrBKdjrPOHV5j29omhCC/y9c2IGXmmP2VYcW+rz4Tyf6RlUIHmOEkfMC69+qtK
+	 5iy2mCwEULFhext0Q73cYQFndfb6XWhZUs8TqP9MnJ6tPFTIXjwkbdkY54FhxvyZCc
+	 cwXjIvebkXmDIRgu8W/H5hRkavjD4aWO/pZixIffH+wtvNhE+XaXCoUeQKV7pVNOTW
+	 uSgF0aycpVj7Z6+NeffFr3xH1MgNaSFKnQ5jWIRkp4+7/TagnGy9/5zzZr+cP0+8Y1
+	 SP6zgs9DnJ4OA==
+Date: Sat, 19 Dec 2026 17:41:14 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Charan Pedumuru <charan.pedumuru@gmail.com>
-Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, linux-pwm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6] dt-bindings: pwm: st,sti-pwm: convert to DT schema
-Message-ID: <20261219-humble-colorful-boar-e9bb1d@quoll>
-References: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
+To: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
+Cc: linux-pci@vger.kernel.org, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Nitesh Gupta <nitesh.gupta@oss.qualcomm.com>, Ayiluri Naga Rashmi <ayiluri.rashmi@oss.qualcomm.com>, 
+	devicetree@vger.kernel.org, Rama Krishna <rama.krishna@oss.qualcomm.com>, 
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Shazad Hussain <shazad.hussain@oss.qualcomm.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>
+Subject: Re: [PATCH v5 2/3] dt-bindings: PCI: qcom,pcie-sa8255p: Add
+ compatible for SA8797P PCIe
+Message-ID: <20261219-hissing-divergent-frog-c46cec@quoll>
+References: <20261218-nord-pcie-fw-dt-v5-0-972d331ef5c5@oss.qualcomm.com>
+ <20261218-nord-pcie-fw-dt-v5-2-972d331ef5c5@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,118 +67,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
+In-Reply-To: <20261218-nord-pcie-fw-dt-v5-2-972d331ef5c5@oss.qualcomm.com>
 
-On Fri, Dec 18, 2026 at 02:41:07PM +0000, Charan Pedumuru wrote:
-> Convert STMicroelectronics STiH41x PWM/Capture controller binding
-> to DT schema.
-> Changes during conversion:
-> - Fix compatible string from "st,pwm" to "st,sti-pwm" to match the
->   actual hardware variant naming convention used across STi bindings.
 
-"to match existing in-tree DTS and driver."
-
-Because variant naming conventions are not really reason to change
-existing ABI.
-
-> - Drop pinctrl-names from the required list as pinctrl properties are
->   inherited and validated by the pinctrl schema.
->=20
-> Signed-off-by: Charan Pedumuru <charan.pedumuru@gmail.com>
+On Fri, 18 Dec 2026 21:13:01 +0530, Mrinmay Sarkar wrote:
+> SA8797P is the automotive variant of the Nord SoC. Its PCIe root
+> complex is compatible with the SA8255P PCIe controller, so add
+> "qcom,pcie-sa8797p" with "qcom,pcie-sa8255p" as a fallback compatible
+> and reuse the existing binding.
+> 
+> Allow up to three "ranges" entries to accommodate configurations that
+> expose an I/O window in addition to the non-prefetchable and
+> prefetchable memory windows.
+> 
+> Signed-off-by: Mrinmay Sarkar <mrinmay.sarkar@oss.qualcomm.com>
 > ---
-> Changes in v6:
-> - Change maintainer to "Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org>"
-> - Update "clock-names" binding to support both single and dual clock conf=
-igurations.
-> - Add "maxItems: 2" and use enum-based validation for "pwm" and "capture"=
- clock names.
-> - Link to v5: https://patch.msgid.link/20260629-st-pwm-v5-1-a93f2bfec38c@=
-gmail.com
->=20
-> Changes in v5:
-> - Enforce stricter validation of the clock-names property.
-> - Link to v4: https://patch.msgid.link/20260625-st-pwm-v4-1-958d7d6bdf39@=
-gmail.com
->=20
-> Changes in v4:
-> - Fix compatible to "st,sti-pwm" in examples.
-> - Modify subject line to point to the correct YAML file.
-> - Link to v3: https://patch.msgid.link/20260625-st-pwm-v3-1-ace9bff88529@=
-gmail.com
->=20
-> Changes in v3:
-> - Fix compatible to "st,sti-pwm".
-> - Drop pinctrl-names from required.
-> - Modify the commit message to explain the changes made.
-> - Change maintainer to "Lee Jones <lee.jones@linaro.org>".
-> - Link to v2: https://patch.msgid.link/20260618-st-pwm-v2-1-c792d5795ce2@=
-gmail.com
->=20
-> Changes in v2:
-> - Add the missing interrupts to the required following the old binding.
-> - Modify the commit message to explain the changes made.
-> - Link to v1: https://patch.msgid.link/20260613-st-pwm-v1-1-458c2c89709a@=
-gmail.com
-> ---
->  Documentation/devicetree/bindings/pwm/pwm-st.txt   | 43 ----------
->  .../devicetree/bindings/pwm/st,sti-pwm.yaml        | 92 ++++++++++++++++=
-++++++
->  2 files changed, 92 insertions(+), 43 deletions(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/pwm/pwm-st.txt b/Documenta=
-tion/devicetree/bindings/pwm/pwm-st.txt
-> deleted file mode 100644
-> index 19fce774cafa..000000000000
-> --- a/Documentation/devicetree/bindings/pwm/pwm-st.txt
-> +++ /dev/null
-> @@ -1,43 +0,0 @@
-> -STMicroelectronics PWM driver bindings
-> ---------------------------------------
-> -
-> -Required parameters:
-> -- compatible :		"st,pwm"
-> -- #pwm-cells : 		Number of cells used to specify a PWM. First cell
-> -			specifies the per-chip index of the PWM to use and the
-> -			second cell is the period in nanoseconds - fixed to 2
-> -			for STiH41x.
-> -- reg :			Physical base address and length of the controller's
-> -			registers.
-> -- pinctrl-names: 	Set to "default".
-> -- pinctrl-0: 		List of phandles pointing to pin configuration nodes
-> -			for PWM module.
-> -			For Pinctrl properties, please refer to [1].
-> -- clock-names: 		Valid entries are "pwm" and/or "capture".
-> -- clocks: 		phandle of the clock used by the PWM module.
-> -			For Clk properties, please refer to [2].
-> -- interrupts:		IRQ for the Capture device
-> -
-> -Optional properties:
-> -- st,pwm-num-chan:	Number of available PWM channels.  Default is 0.
-> -- st,capture-num-chan:	Number of available Capture channels.  Default is=
- 0.
+>  Documentation/devicetree/bindings/pci/qcom,pcie-sa8255p.yaml | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+> 
 
-=2E..
-
-> +  pinctrl-names:
-> +    const: default
-
-Drop this too, in such case.
-
-> +
-> +  clock-names:
-> +    items:
-> +      enum: [pwm, capture]
-> +    minItems: 1
-> +    maxItems: 2
-
-You did not implement my comment. Above allows any order, which might
-have been implied by old wording, but not really looks like implemented
-in DTS.
-
-You got my comment, you implemented it and you got review. Then you
-invalidate it because slop machine told you so? Honestly?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
