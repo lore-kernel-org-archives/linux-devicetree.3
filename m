@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674308;
-	b=c7f8DUlOyNftirvvd7yBeNdTRoezksxgkv8VMwRNqgsFVwyGdeRW/lkG49qOVuXSe0sr
-	 vgIjZwwHKR5Lmgaxhh85ebPRvPW3t0fnqBr6fEvBChuImnIrqLVpm8pr9mwWYhq/5MWA9
-	 KPGFEMC/wApwKhMVY1qgtohtHFRoBAEUHC9zkw+hyXMNhOiHQYii8lWRTym9s87yicvnm
-	 TIWiZvpfYwrZ1ZRJYEqYdsv2ac1A9FAwrGFoZoen6r0Y2qoatvt/9MFbLWTmyBOLAC+1T
-	 c+JrzZ0tlG/IJKaDYXmxijt6uY6wI4J318bd4yWlNjgTeHMWWiod+XwBT8R6TbdA2Jw==
+	t=1797674321;
+	b=Fz0gVorTDXoCX04it9BkmKE5rLq2qV9SCTJ2lQufIlYULH+yUp0esJvpnSPvFekZj++T
+	 k0NzQJ44GqFKTs0gGdpmxKddvi6HXq/sHnY/w3NOcunPkR1GX9K/VIEf2Gvv3paJUdZwt
+	 CjrdQLBmksFUIVFCJalU3xT4KshurlbSadF409TKRzNNwZaRqrW/hAVy2XephFtLA5VaX
+	 9zZLLYOizYjwpwUlI/6co1aIcSFMK4Mtoynxv4+rQnzAvM+RaN4J9wZEMQAXVCGQ2kmkb
+	 aL9Y6qZqNCZgjBsxe7Zala6LdgB0yrRf+oESRizQSiyXs65EbNgUoKPdyXDtP5HMg1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674321;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=kO2iPcPVlTX1/46BA3YX0Kaw4qc8JVSAVyTBmI7w1yc=;
-	b=G95v8CBVkNVUfluwrbz5ASMYgqPjtfOnTlMhoD7aYeFm+1YKqD8MGK1VW6oC/dETxxSP
-	 jt28ki2clrkQ/J6cjAGktOVvS4GyTS83xa5pzpXQikh0mtdWFI49g80qMX0MEwJN9arpg
-	 CgdGgqsY6DpK+nhe2m1B+GMaVCsYahYuqL2EYhr0TOKVbdgTRAU3mzdKzwQYs0SrhQPBy
-	 Stm5ba223NgZmPLDyxRlIu7LnBqTIffB4uqWwsGdj4SghWf99pjA3LGjlrV/1UySEea3W
-	 c/69qOIOERhG4Q5Z118AOWkTNkwbik42EeCN5XpvxGP0ITILQCcgoY42U03KPKxDMBw==
+	bh=qut435Ok2YP2O96SuuomSB1mKVQDh+2krsur3G7zYSs=;
+	b=OPY00Hwfw6e8N7YcnKaXwRPDm0+KgQvomv5VAzhIdA4xwkZKzb6u8z/YQExiEDrioTBn
+	 YaVAHSRDRZk4Wx/ZiDWZcbyKDB7978/ueDiyf7OLTzizCP+mA+prIkA0qFp0htgYQzCHJ
+	 shqujZ7gwChHeawsSRpvdYfg+n/eajdD5kM4VHlD/6h9m78wmiYbBcAFNU38JUw5EfQk7
+	 3ZKrQIId1hIt+mvlkBiW5actgrPA29NNAhjjF7tLwKj5QZ8ZwE0R7tdB3996hvLGn7RVa
+	 aP1FHvo3umHwmj5aY6KjvsG3SbwRXS/Gu5GgbI8NgwbHW5+4DQ/NER/D4gqKXwJ8bEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=jakkapong.dev;
 	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b="Hp/N/FT9";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=dyfZw07I;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=NlLStE7q;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=mQY0IP2d;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B07606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 09:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B07606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95695606A331
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 09:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95695606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=Hp/N/FT9;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=dyfZw07I
-DKIM-Signature: a=rsa-sha256; b=Hp/N/FT9JHKN2j7uBGIF12V0VI+focmmAAXG2trGO5zwlK+Vkk5bowQecGjU2GpcTS2CMJmJ7bTeo0YuZPY3MwncSmMoJ5DMNjTQfI4lAPsd6IA0TroLuv+0uQZU+ON3iSFbfLdI87tXYtvCbDdCC/g+SleXN0vuIhlArwHkf6ATNOX5BvCMWBk+7sB3CygQdkQWUZQ4IxjZCvO0QrXvbV/vR37jOHuFLVAwFTp552qEMX3g7alBNdXZxFiXNJNxf5A4eGx9qFLjKvZv0nQTWiw4fIphIol2xUXekutUgJvLKKBJ1pVsEg1e/u/uBL8SQJ1UAmPHki6tlX76wW4SpQ==; s=purelymail3; d=jakkapong.dev; v=1; bh=DclbRIC0TT5cxEZ1PJCEQRIUGXooH03FROEH29Mm99o=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=dyfZw07IllDwKbxb7QZ0qPPOdnHHBkjmb9W6CuhK9vYGmkFNiLfjrm68dupDNWTItGCCsWSn8O8du8HODSZTlOLq5zSfg+tI/Y6IwJpFpiQGnVI/POpGKa68L+8wnMzwQSXvXmSDxdez5Hbz4OVdj3wJEWPzSWOLdGT8Qh4hNeTRa8rNJ/+pv6oYAzUAgHWtDo4BD9GeNysP3VcC9EfMyO4fKla+dfOJqWKx2OpPfx2YjizWy+1iZ2sVRHyPoV75oVEMZDU45iVflFS9tMrG6nQp7nn6YKH/UC2PXCPbDNYf6fZWr7Hzz7LHhkfW2QuNr9YIOxTkgzQATISsninASg==; s=purelymail3; d=purelymail.com; v=1; bh=DclbRIC0TT5cxEZ1PJCEQRIUGXooH03FROEH29Mm99o=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=NlLStE7q;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=mQY0IP2d
+DKIM-Signature: a=rsa-sha256; b=NlLStE7qhttjaPiJQPoiOT1J3vdctSBrPiFMKzXNLMel7FM+xnBr+rQW6Z9FnxEdGd5AJaKssm4SDAYODaoHaqSanb+Yw5of5FOFp9ufEt1eTp7inRiYQyh/xJZNIGWd1vEYdrthLaW798teQM+fHLuJ7c1FuJw0/0vzAqAcgzkHUoje7hR/351ukBIGVsOyV6r3Wjwyn8SsoS+K6sJN7XLwLf2HbEZAcd9zUlPVe71iSJSMj20NQfyQmGqtzVZVUB2BPasPGR/1mqXQpP3cMBzHMw6vNQGUBbbY9Z02h/chXmor8wVIb7i/EXWeAOWKeZOAH5BdAcwoeYkCSXCelA==; s=purelymail3; d=jakkapong.dev; v=1; bh=QIkQhqVOvu4+PDyn1e9lIKRI6Zqna3kNUxgRrMzcS/E=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=mQY0IP2d2x0tAW1ngiPlVNChBF1+bJaQZeqv7Rm2m7GKedL8RRQG8YGFR/sp5x9oGHfDwWzFHjuY7RFcMIf81DgJt4lMWDIXxHYXuJxpNuDsD58f4jF3naz9B129ELCa7JFRFI8dsCQDWGy+bP4RLIU3DBAE6CKm1Y4NiYRM86keRZAcdvP9SnDdPGoofCef6siyE4TakNr51t5vPPAUuF+5X2Mnwwt35+AeWerHA3Zor5eQbTX1m7L4y+svhd07s9hHfXSLkp/59x8pifzTxMTS/0ZZatvgV6wIqB029LtPCHkoIG4iZAS0YvLqTcKMKDJK2ADYf8czfTlN9fzBeA==; s=purelymail3; d=purelymail.com; v=1; bh=QIkQhqVOvu4+PDyn1e9lIKRI6Zqna3kNUxgRrMzcS/E=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1845159:69071:null:purelymail
 X-Pm-Original-To: devicetree@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
 Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2127185855;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 19 Dec 2026 09:58:14 +0000 (UTC)
+          Sat, 19 Dec 2026 09:58:22 +0000 (UTC)
 From: Jakkapong Saksrisuwan <me@jakkapong.dev>
 To: linux-iio@vger.kernel.org
 Cc: jic23@kernel.org,
@@ -55,9 +55,9 @@ Cc: jic23@kernel.org,
 	conor+dt@kernel.org,
 	devicetree@vger.kernel.org,
 	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH v3 1/3] dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
-Date: Sat, 19 Dec 2026 16:57:50 +0700
-Message-ID: <20261219095752.9193-2-me@jakkapong.dev>
+Subject: [PATCH v3 2/3] iio: adc: mcp320x: Group supported parts in Kconfig help
+Date: Sat, 19 Dec 2026 16:57:51 +0700
+Message-ID: <20261219095752.9193-3-me@jakkapong.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261219095752.9193-1-me@jakkapong.dev>
 References: <20261219095752.9193-1-me@jakkapong.dev>
@@ -74,83 +74,45 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-ADCs with 4 and 8 input channels.
+Turn the list of supported parts in the help text into one line per
+group of similar parts, giving the resolution and the number of inputs.
+No functional change.
 
-The first four channels of the MCP3304 are addressed and read like those
-of the MCP3302, so it falls back to it. The MCP3302 has no fallback: the
-MCP3204 and MCP3208 return unsigned data, and the MCP3301 has a single
-channel and no command input.
-
-Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
 Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
 ---
 
 Notes:
-    The MCP3302 and MCP3304 share the binding file's existing channel
-    configuration (DS21697F Tables 6-1/6-2), so only the compatible list
-    changes.
+    v3: group the parts and describe each group, instead of listing one par=
+t
+    per line (Andy).
    =20
-    v3: the MCP3304 falls back to microchip,mcp3302 (Krzysztof).
-   =20
-    AI assistance: Qwen extracted text from the datasheet, cross-checked th=
-e
-    channel tables against the MCP3204/08 datasheet (DS21298E), and drafted
-    this note and the commit message. Claude helped with the review changes=
-.
-    I checked the two compatible strings against the datasheet part numbers
-    and the driver's mcp320x_dt_ids[] table myself.
+    AI assistance: Claude read the resolution and input counts from the
+    datasheets, and wrote the grouping and the commit message.
 
- .../bindings/iio/adc/microchip,mcp3201.yaml   | 33 +++++++++++--------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+ drivers/iio/adc/Kconfig | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.ya=
-ml b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-index 18108f0f3731..cf8e7b2bfcc8 100644
---- a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
-@@ -14,20 +14,25 @@ description: |
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 251efdd43f04..47400f6bb307 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -1219,10 +1219,12 @@ config MCP320X
+ =09tristate "Microchip Technology MCP3x01/02/04/08 and MCP3550/1/3"
+ =09depends on SPI
+ =09help
+-=09  Say yes here to build support for Microchip Technology's
+-=09  MCP3001, MCP3002, MCP3004, MCP3008, MCP3201, MCP3202, MCP3204,
+-=09  MCP3208, MCP3301, MCP3550, MCP3551 and MCP3553 analog to digital
+-=09  converters.
++=09  Say yes here to build support for Microchip Technology's analog to
++=09  digital converters:
++=09  - MCP3001, MCP3002, MCP3004, MCP3008 (10-bit, 1, 2, 4 and 8 inputs)
++=09  - MCP3201, MCP3202, MCP3204, MCP3208 (12-bit, 1, 2, 4 and 8 inputs)
++=09  - MCP3301 (13-bit differential, 1 input)
++=09  - MCP3550, MCP3551, MCP3553 (22-bit delta-sigma, 1 input)
 =20
- properties:
-   compatible:
--    enum:
--      - microchip,mcp3001
--      - microchip,mcp3002
--      - microchip,mcp3004
--      - microchip,mcp3008
--      - microchip,mcp3201
--      - microchip,mcp3202
--      - microchip,mcp3204
--      - microchip,mcp3208
--      - microchip,mcp3301
--      - microchip,mcp3550-50
--      - microchip,mcp3550-60
--      - microchip,mcp3551
--      - microchip,mcp3553
-+    oneOf:
-+      - enum:
-+          - microchip,mcp3001
-+          - microchip,mcp3002
-+          - microchip,mcp3004
-+          - microchip,mcp3008
-+          - microchip,mcp3201
-+          - microchip,mcp3202
-+          - microchip,mcp3204
-+          - microchip,mcp3208
-+          - microchip,mcp3301
-+          - microchip,mcp3302
-+          - microchip,mcp3550-50
-+          - microchip,mcp3550-60
-+          - microchip,mcp3551
-+          - microchip,mcp3553
-+      - items:
-+          - const: microchip,mcp3304
-+          - const: microchip,mcp3302
-=20
-   reg:
-     maxItems: 1
-
-base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
+ =09  This driver can also be built as a module. If so, the module will be
+ =09  called mcp320x.
 --=20
 2.47.3
 
