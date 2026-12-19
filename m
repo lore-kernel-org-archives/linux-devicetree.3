@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674344;
-	b=U3ycAgdV25LYDvN3E6iAjh+9UBNyPCwJ1Seo6YVjwXDl3Het/jgGimDEri1oF8x1QsXJ
-	 ZJMDfFW5XHmtYJqfalsKn9rtsGoDWDXqjnM9R/o4f9bMtWWxKzQHbWrGLT8uPxahHezYZ
-	 +n5nSyfaG5WEfT/CXIVYHZcnfnfrCevxK2RPSkAOw8zXMjsDM8CX4f+YRS5/Ykwm46SGC
-	 hKH5vS0HqrFzaxYHKeTr2FwPRjchHP6DbXYy0FQcJ+zmcGgBrnn8PZVr08FtX8exKnARX
-	 TsFI2SZChRYYtMo8o6hWOXC6GCkPZ3JluyBmjfAv5/f2ZN4OEGFc9uNR2YQ8b8KmiPg==
+	t=1797674469;
+	b=HwlIFhtpgPhMisFUCk4geYxcMqPCPA9UmijAuUC7svaHmsVyYKO/A91HKHwmEUPyOikF
+	 Sg7h5A+02zZ4tIOF1a56NHfR/W90CfxRNHJ3qFwideZoyq/2G9/vNZ6vc0rOcz0ZIhk4m
+	 PjvsrepxrQGKXPvJ6/BVUDWj4bLeD8Lmc2LZvOxSANiPjuFAwcxHy5tSQr0KakDfdnDu7
+	 T10QUcGrjzh3a+F70kgr+OYaN3jOCPdQdUo4RzKv5zxgSuml3EYYdMJtzDx5wpQtf/OC1
+	 GPyCuHJwxfazoJT0gcgsZgM5rlVLAW3Wf7qmAnYnSb35aGAKkqm5Iy46VHPHHZ+SDXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674469;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hNIE6EY81+WtjtI+nT1TjEqQKKOtTIeU3ateTQ1xMtM=;
-	b=FfUsCB+VN4dg+YMlXmQAHAHGyIzlXOPvE0PlZlkGMhSb35fXjeA31KDDPyPWVR0bRVlv
-	 QshX9/FcK3UwSIKkDS2pV2IZJ1mDS82XA5Zrzf+LzND/7+04uMxn4tqJLMpXrJd3jfuYm
-	 +SEKjtKf6kBJZDU2bhf4jqQD9zko+zPDAvCZ/omrT13TWIxPPcXkZdH0/2V7XGreKjaGc
-	 MGStdJ7Sx1fCTM/k2KU2GMX7bKDNW7Mt3HgOrCfrDqHt9kqjzMZPO22EIVLTWqcHaMhqT
-	 aOyvA28vBrwuxcM13QtQ7eFd/flH+ZyTTG6BKJPiOKLyO4khLK7Glu7K61Q2XaNXwPA==
+	bh=nsxCOwwcvroqE7szVQGlgtfwnY0kE7d9SiBhfFPw2FQ=;
+	b=XcH7A/ZzIChdvWQbRuW+8m/9oqGS68dN86RmRvywnK/Bji5KnBwlCrne/COzQQnOd8mA
+	 pgynR66zJSD07vWsWdGB6Qj2aK6c83PTOvEiQJzGTCetbtcZlrCF+vtePt4WK874Ykv1V
+	 pJr2G2fpTEqVKQc/EuISkno8TBnwocAnqWvNXYj5Ul3rT34+y9Jv9SD6uS+STwFut0kOe
+	 FTGkEnCLOXNqfi3wID+QFp6XxFuK9oD0m/fR0frxxNNawxBXU0NCyc/dMVeV0qoHbyYQF
+	 Oqn0Ud17smSVTWlByFf9VZ1AEUv2KqkGuhTODvIIg8ZwGyKx2oFvcuw2S2T4qK50e/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0M+r7wa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKNzUii1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50F606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 09:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC0B606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 10:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0M+r7wa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296691F000D9;
-	Sat, 19 Dec 2026 09:59:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKNzUii1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A604F1F000D9;
+	Sat, 19 Dec 2026 10:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797674344;
-	bh=hNIE6EY81+WtjtI+nT1TjEqQKKOtTIeU3ateTQ1xMtM=;
+	s=k20260515; t=1797674468;
+	bh=nsxCOwwcvroqE7szVQGlgtfwnY0kE7d9SiBhfFPw2FQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H0M+r7wad3EZRgdoQ7oKnWYGH8HEipD7zgCwjk1PreGfeCoQePGmBAVaecGegkE5R
-	 buBE7rlI3ChRtftwOHsLZpZbRYbOK0DLXSyuTA7V3sdy+H6t4IesvYOBaTMIVpSVbY
-	 F1ZcOFKJbACNPxmngnwtRt7lr+KskyxquBYlbh90l6lsrLorc5wlWqIHn/0Sar001+
-	 5XgIxwmtQiTD1bQ0O0JM6euWox5VQnhRGvdGB3nwTkXoN9Lrhz+XEiw0H850654Dnl
-	 Buqv0XzRXLCMtyDmaXe/7O4OPrBLWYQ82P2XxY7wURjwzwCSTFPttKIWWyrLWc/hjf
-	 WzfbfmpvScFHw==
-Message-ID: <sashiko-outbox-279311@kernel.org>
+	b=OKNzUii13F4ModcOViPxLm0FgEX2S/kTsbQuypwhXSobrFQo1jJ5bvfBHCAaFuf4L
+	 YABrZYdA6tuvlGDtPC9Oojoo1Z0CLyPBu/RxjEgZ51H6dYnRMZ6dFPWjLhkr641Mss
+	 0OOJLDbrWkP7ZjQAhuYrG+ncvKCzKJymNOsSCH+vz7HegpN6aiszN9+ND7doNCzOLx
+	 YTDw3W25GT2TIPoD8hfI1JmjN5Gmacaz6//cpu2woYGaOlt4VKVjgsRzhR+4whP311
+	 Skui7pu00NKX/yuJwbRN3vi04FSCDs6z2HXWN8ZRqloyLH65h/szw0nW67vcuXiPqP
+	 raVl6pZmCsjpg==
+Message-ID: <sashiko-outbox-279315@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 12/14] media: mediatek: vcodec: clean xpc status
+Subject: Re: [PATCH v11 14/14] media: mediatek: decoder: support av1 extend
+ vsi
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
 Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261219093423.2468448-13-kyrie.wu@mediatek.com>
+In-Reply-To: <20261219093423.2468448-15-kyrie.wu@mediatek.com>
 References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
- <20261219093423.2468448-13-kyrie.wu@mediatek.com>
+ <20261219093423.2468448-15-kyrie.wu@mediatek.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,103 +61,149 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 09:59:02 +0000
+Date: Sat, 19 Dec 2026 10:01:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] media: mediatek: vcodec: NULL deref in mtk_vdec_hw_clean_xpc()
-  on 1-reg DT
-- [Low] media: mediatek: vcodec: wrong enum indexing main_dev->reg_base
-  in probe
+- [Medium] media: mtk-vcodec: VCP table sizes set for non-VCP in
+  vdec_av1_slice_init()
+- [Low] media: mtk-vcodec: hardcoded AV1_NON_EXT_VSI_SIZE and VSI tail
+  padding
+- [Low] media: mtk-vcodec: duplicate AV1_TILE_SIZE macro and
+  vdec_av1_get_tiles_num()
 --
 
-commit 663ff36abcef260326de88483f5deb9dc55619e1
+commit 65b5c635fb937d0dac49bbc3b8c03edc2cb781a4
 Author: Kyrie Wu <kyrie.wu@mediatek.com>
 
-media: mediatek: vcodec: clean xpc status
+media: mediatek: decoder: support av1 extend vsi
 
-This commit clears the XPC status register on MT8196 platforms inside the
-decoder hardware interrupt handler using a register base copied from the
-parent device during subdevice probe.
+This commit adds tile_group and reserved fields to struct vdec_av1_slice_vsi
+for the extended AV1 VSI layout, passes the validated VSI size when copying
+to remote memory, and selects between vsi->tile_group and
+instance->tile_group based on IS_VDEC_SUPPORT_EXT().
 
-> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
-c_hw.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
-> index fa0e13145252b..e75fe79d02d7a 100644
-> --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
-> +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
-> @@ -61,6 +61,34 @@ static int mtk_vdec_hw_prob_done(struct mtk_vcodec_dec=
-_dev *vdec_dev)
->  	return 0;
->  }
+> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1=
+_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av=
+1_req_lat_if.c
+> index de3dc002c6f25..b4d231f636ad1 100644
+> --- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_la=
+t_if.c
+> +++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_la=
+t_if.c
+> @@ -25,6 +25,9 @@
 > =20
-> +static void mtk_vdec_hw_write_reg_mask(void __iomem *reg_base, u32 reg_o=
-ffset, u32 val, u32 mask)
-> +{
-> +	void __iomem *reg_addr =3D reg_base + reg_offset;
-> +	u32 reg_val;
-> +
-> +	reg_val =3D  readl(reg_addr);
-> +	reg_val &=3D ~mask;
-> +	reg_val |=3D (val & mask);
-> +	writel(reg_val, reg_addr);
-> +}
-> +
-> +static void mtk_vdec_hw_clean_xpc(struct mtk_vdec_hw_dev *dev)
-> +{
-> +	unsigned long flags;
-> +	u32 val, mask, addr =3D VDEC_XPC_CLEAN_ADDR;
-> +
-> +	if (dev->main_dev->chip_name !=3D MTK_VDEC_MT8196)
-> +		return;
-> +
-> +	val =3D dev->hw_idx =3D=3D MTK_VDEC_LAT0 ? VDEC_XPC_LAT_VAL : VDEC_XPC_=
-CORE_VAL;
-> +	mask =3D dev->hw_idx =3D=3D MTK_VDEC_LAT0 ? VDEC_XPC_LAT_MASK : VDEC_XP=
-C_CORE_MASK;
-> +
-> +	spin_lock_irqsave(&dev->main_dev->irqlock, flags);
-> +	mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], addr, val, mask);
-> +	mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], addr, 0, mask);
-> +	spin_unlock_irqrestore(&dev->main_dev->irqlock, flags);
-> +}
+>  #define AV1_INVALID_IDX			-1
+> =20
+> +#define AV1_NON_EXT_VSI_SIZE		0xD50
+> +#define AV1_TILE_SIZE			64
 
-[Severity: High]
-Can dev->reg_base[VDEC_HW_XPC] be NULL here on MT8196?
+[Severity: Low]
+Can AV1_NON_EXT_VSI_SIZE use offsetof(struct vdec_av1_slice_vsi, tile_group)
+instead of hardcoding 0xD50?  Hardcoding it will silently drift if earlier
+fields change, and mismatches the actual offset (0xD48) on 32-bit
+architectures with 4-byte u64 alignment.
 
-mtk_vcodec_get_reg_bases() allows a single reg entry in the parent
-decoder DT node, leaving main_dev->reg_base[1] NULL, and
-mtk_vdec_hw_probe() copies it into subdev_dev->reg_base[VDEC_HW_XPC]
-without checking.
-
-The binding in
-Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-also sets minItems: 1 for reg and neither requires a second entry nor
-documents it as XPC for mediatek,mt8196-vcodec-dec.
-
-When a decoder interrupt fires on such a DT, mtk_vdec_hw_write_reg_mask()
-dereferences NULL + 0xc under irqlock in hard IRQ context, causing an
-oops.  Validating the second register base in probe on MT8196 (or
-checking for NULL here) and updating the DT binding would prevent this.
+Also, unsigned int reserved[4] in struct vdec_av1_slice_vsi uses a
+non-fixed-width type in a firmware-shared struct and leaves 4 bytes of
+implicit tail padding before sizeof(struct vdec_av1_slice_vsi).  In
+vdec_av1_slice_init(), vsi_size is declared as signed int even though it
+holds sizeof(...), is compared against u32 vsi->vsi_size, and is stored in
+u32 instance->vsi_size.
 
 [ ... ]
 
-> @@ -166,6 +196,7 @@ static int mtk_vdec_hw_probe(struct platform_device *=
-pdev)
->  	subdev_dev->hw_idx =3D hw_idx;
->  	subdev_dev->main_dev =3D main_dev;
->  	subdev_dev->reg_base[VDEC_HW_SYS] =3D main_dev->reg_base[VDEC_HW_SYS];
-> +	subdev_dev->reg_base[VDEC_HW_XPC] =3D main_dev->reg_base[VDEC_HW_MISC];
->  	set_bit(subdev_dev->hw_idx, main_dev->subdev_bitmap);
+> @@ -1608,6 +1630,15 @@ static int vdec_av1_slice_setup_pfc(struct vdec_av=
+1_slice_instance *instance,
+>  	return ret;
+>  }
+> =20
+> +static u32 vdec_av1_get_tiles_num(struct vdec_av1_slice_instance *instan=
+ce,
+> +				  struct vdec_av1_slice_vsi *vsi)
+> +{
+> +	if (IS_VDEC_SUPPORT_EXT(instance->ctx->dev->dec_capability))
+> +		return vsi->tile_group.num_tiles;
+> +	else
+> +		return instance->tile_group.num_tiles;
+> +}
+> +
+>  static void vdec_av1_slice_setup_lat_buffer(struct vdec_av1_slice_instan=
+ce *instance,
+>  					    struct vdec_av1_slice_vsi *vsi,
+>  					    struct mtk_vcodec_mem *bs,
+> @@ -1648,12 +1679,18 @@ static void vdec_av1_slice_setup_lat_buffer(struc=
+t vdec_av1_slice_instance *inst
+> =20
+>  	vsi->tile.buf =3D instance->tile.dma_addr;
+>  	vsi->tile.size =3D instance->tile.size;
+> -	memcpy(lat_buf->tile_addr.va, instance->tile.va, 64 * instance->tile_gr=
+oup.num_tiles);
+> =20
+>  	vsi->cdf_table.buf =3D instance->cdf_table.dma_addr;
+>  	vsi->cdf_table.size =3D instance->cdf_table.size;
+>  	vsi->iq_table.buf =3D instance->iq_table.dma_addr;
+>  	vsi->iq_table.size =3D instance->iq_table.size;
+> +
+> +	/* lat_buf is used to share hardware decoder syntax between lat and cor=
+e,
+> +	 * there isn't only one. But there is only one tile.va for each instanc=
+e.
+> +	 * Need to copy tile information to lat_buf every time.
+> +	 */
+> +	memcpy(lat_buf->tile_addr.va, instance->tile.va,
+> +	       AV1_TILE_SIZE * vdec_av1_get_tiles_num(instance, vsi));
+>  }
 
 [Severity: Low]
-Should main_dev->reg_base[] be indexed with VDEC_MISC here instead of
-VDEC_HW_MISC?
+This isn't a bug, but AV1_TILE_SIZE duplicates the existing
+AV1_TILE_BUF_SIZE (64) defined in this file, and vdec_av1_get_tiles_num()
+duplicates the IS_VDEC_SUPPORT_EXT() check in vdec_av1_get_tile_group().
+This memcpy() could use AV1_TILE_BUF_SIZE *
+vdec_av1_get_tile_group(instance, vsi)->num_tiles directly.
 
-main_dev->reg_base[] is indexed by enum mtk_hw_reg_idx, whereas
-VDEC_HW_MISC belongs to the subdevice enum mtk_vdec_hw_reg_idx.  Both
-evaluate to 1 today, so this works by coincidence, but reordering
-enum mtk_vdec_hw_reg_idx would silently map the wrong register bank.
+[ ... ]
+
+> @@ -1943,10 +1982,20 @@ static int vdec_av1_slice_init(struct mtk_vcodec_=
+dec_ctx *ctx)
+>  		goto error_vsi;
+>  	}
+> =20
+> -	if (vsi->vsi_size !=3D sizeof(struct vdec_av1_slice_vsi))
+> -		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%zx\n",
+> -			     vsi->vsi_size, sizeof(struct vdec_av1_slice_vsi));
+> +	if (IS_VDEC_SUPPORT_EXT(ctx->dev->dec_capability)) {
+> +		vsi_size =3D sizeof(struct vdec_av1_slice_vsi);
+> +		vsi->iq_table_size =3D AV1_IQ_TABLE_SIZE;
+> +		vsi->cdf_table_size =3D AV1_CDF_SIZE;
+> +	}
+> +
+> +	if (vsi->vsi_size !=3D vsi_size) {
+> +		mtk_vdec_err(ctx, "remote vsi size 0x%x mismatch! expected: 0x%x\n",
+> +			     vsi->vsi_size, vsi_size);
+> +		ret =3D -EINVAL;
+> +		goto error_vsi;
+> +	}
+
+[Severity: Medium]
+Should overwriting vsi->iq_table_size and vsi->cdf_table_size with the VCP
+partition constants AV1_IQ_TABLE_SIZE and AV1_CDF_SIZE also check
+fw_type =3D=3D VCP?
+
+MTK_VDEC_IS_SUPPORT_EXT is not exclusive to VCP (vdec_h264_slice_init()
+checks fw_type =3D=3D VCP inside its IS_VDEC_SUPPORT_EXT() branch), while
+vdec_av1_get_cdf_table_addr() and vdec_av1_get_iq_table_addr() only select
+VCP memory when fw_type =3D=3D VCP.  On an SCP platform advertising
+MTK_VDEC_IS_SUPPORT_EXT, this pairs SCP-provided table addresses with VCP
+sizes, risking out-of-bounds reads from SCP memory or truncated tables in
+vdec_av1_slice_init_cdf_table() and vdec_av1_slice_init_iq_table().
+
+These writes also mutate the remote shared VSI before validating
+vsi->vsi_size !=3D vsi_size.  In addition, failing with -EINVAL on a size
+mismatch will break AV1 initialization on an SCP platform that sets
+MTK_VDEC_IS_SUPPORT_EXT for another codec while its AV1 firmware still uses
+the 0xD50 VSI layout.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219093423.2468=
-448-1-kyrie.wu@mediatek.com?part=3D12
+448-1-kyrie.wu@mediatek.com?part=3D14
