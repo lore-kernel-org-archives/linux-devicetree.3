@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674325;
-	b=FbTSAknpxyC0p7hVPXLIlSSMQsXu6AuCJ+xVynvJ21NSCfBiuWQ+trtqf58Vg4LqK44t
-	 89ox39xUReT5ydYGzbaMG6POhUeyTkg9X9n48mTATRdzPO2HLCgwXn3JL5n8YjaMD4uDA
-	 fYN5L23w/zT0wN9cvF+rhGRLqUTE7PZbkfB2P7dFgxKVFWzN2faXrASdcwAKC98177sQ2
-	 hiOSHnGNHYIIZW5+9NgTqEqcmyA9QGsPRguYUEZsVwqiDo4V0vdtjL9ZcfTOMo3ZtDS+U
-	 +CGg/d2XXruyJ/QxA57TyFoX8zDmVJCQ95qEfHZv9uPvBniY6F/poRnV1x7ixpHPLDg==
+	t=1797674344;
+	b=U3ycAgdV25LYDvN3E6iAjh+9UBNyPCwJ1Seo6YVjwXDl3Het/jgGimDEri1oF8x1QsXJ
+	 ZJMDfFW5XHmtYJqfalsKn9rtsGoDWDXqjnM9R/o4f9bMtWWxKzQHbWrGLT8uPxahHezYZ
+	 +n5nSyfaG5WEfT/CXIVYHZcnfnfrCevxK2RPSkAOw8zXMjsDM8CX4f+YRS5/Ykwm46SGC
+	 hKH5vS0HqrFzaxYHKeTr2FwPRjchHP6DbXYy0FQcJ+zmcGgBrnn8PZVr08FtX8exKnARX
+	 TsFI2SZChRYYtMo8o6hWOXC6GCkPZ3JluyBmjfAv5/f2ZN4OEGFc9uNR2YQ8b8KmiPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674325;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=gp2PIyEH4YZg1K/E+ZCSvJF/Xaol/fHVbk6YMNv4WnI=;
-	b=ldtZ9r9cUSGcM6O/vaYP8SciJdLrcyWtO8s4oehuCIcloaWSVk2fV6n2r6fFK/b8CfEh
-	 lqLCgT6PCgvSt/qpOZMWWGIDBME3TGemZaZD3LbvywLt9FPuE7Il5fBab/HpphzgPP4c9
-	 GSycRA9sC5n8Fwgk8KZnPx2k4uIDy7I7vgEUdaYGc3VECjfE+AQdI7wJ9rLKgGwtwpgxJ
-	 g4n+VEfTkzEj2ziwg7Ytzo9nxvIbVd77kzjkFl70YeNU7jAGiJghxwR7CeQ93DgPxlqbB
-	 eAayTMiWK2e88tAwHE3ngAqCsHsGvSMZmQUK7W0OqYX9seGLJjtTHKi+EjmpbTMJHRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674344;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hNIE6EY81+WtjtI+nT1TjEqQKKOtTIeU3ateTQ1xMtM=;
+	b=FfUsCB+VN4dg+YMlXmQAHAHGyIzlXOPvE0PlZlkGMhSb35fXjeA31KDDPyPWVR0bRVlv
+	 QshX9/FcK3UwSIKkDS2pV2IZJ1mDS82XA5Zrzf+LzND/7+04uMxn4tqJLMpXrJd3jfuYm
+	 +SEKjtKf6kBJZDU2bhf4jqQD9zko+zPDAvCZ/omrT13TWIxPPcXkZdH0/2V7XGreKjaGc
+	 MGStdJ7Sx1fCTM/k2KU2GMX7bKDNW7Mt3HgOrCfrDqHt9kqjzMZPO22EIVLTWqcHaMhqT
+	 aOyvA28vBrwuxcM13QtQ7eFd/flH+ZyTTG6BKJPiOKLyO4khLK7Glu7K61Q2XaNXwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=Kbon5L2E;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=o+IQyjAF;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0M+r7wa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D72606A331
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 09:58:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8D72606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E50F606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 09:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=Kbon5L2E;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=o+IQyjAF
-DKIM-Signature: a=rsa-sha256; b=Kbon5L2ERbbedCWW5wMt6crli1Z0CnAx0M8rmky7p0LuzELpsc1jnAkBI5wbApjw3g7TYNLfnDvbhVjeWsiZn1D+Sx4ygF5KZQNC0HoEAlPbbREhu3NGTF/GoFqQ2sH9hSoLmGIwOXhLeGK8JbTN98vmUoaEtxQosMZg9vA0F3O39hJT/KaG0M1skOuXjlU4UhfAyTglfnIo5rHrnaeQJb8QuAH8T/oa3m9bIxnXRl7wah0RDRMEmdXqyaiJ9CFFwa50V0/7g4cPrmf78CrTANv/Z/FSsZly3lPvRHzd00D0+HEB9XUG2tkJo1NIJAYDHfjyP9NUDaZ/B7Wf//9OJA==; s=purelymail3; d=jakkapong.dev; v=1; bh=bjc4MFeUKyp8OvfEi1Rh5TZrS4HaR2B6tEabT5kfUfo=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=o+IQyjAFZyuN6iWVi375M5YGWcFKNDGCt1OxamHqM9kP/XR5RD3wmCTEnEzgpvX/tt5xIHWDlMTJnJbiB4Q0x04To3fZbPvkU31K73k5uDHGhXjotNSt7V/KpVtVwxf6YAmZtQkmGb0kyjaahCIl7VtyUvh0++/u14tbT6pBnA4txMrdI9h0mdZPaRysmEDN5Zq78A/y/CwuoXI9NknA2ryEEOi9edQifEo2A41bIwOw/f+WxqS672eod2XOLh1BSqj7DHpV9Zm75GJZfh9NyLJQj9kOktl8+Yanuj+ymlVY/pZ+Z1Co9SUFaybsRmMloj6W0yu1x1blMCoqml0vGA==; s=purelymail3; d=purelymail.com; v=1; bh=bjc4MFeUKyp8OvfEi1Rh5TZrS4HaR2B6tEabT5kfUfo=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2127185855;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 19 Dec 2026 09:58:28 +0000 (UTC)
-From: Jakkapong Saksrisuwan <me@jakkapong.dev>
-To: linux-iio@vger.kernel.org
-Cc: jic23@kernel.org,
-	andy@kernel.org,
-	dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	Jakkapong Saksrisuwan <me@jakkapong.dev>
-Subject: [PATCH v3 3/3] iio: adc: mcp320x: Add support for MCP3302 and MCP3304
-Date: Sat, 19 Dec 2026 16:57:52 +0700
-Message-ID: <20261219095752.9193-4-me@jakkapong.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261219095752.9193-1-me@jakkapong.dev>
-References: <20261219095752.9193-1-me@jakkapong.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0M+r7wa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296691F000D9;
+	Sat, 19 Dec 2026 09:59:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797674344;
+	bh=hNIE6EY81+WtjtI+nT1TjEqQKKOtTIeU3ateTQ1xMtM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H0M+r7wad3EZRgdoQ7oKnWYGH8HEipD7zgCwjk1PreGfeCoQePGmBAVaecGegkE5R
+	 buBE7rlI3ChRtftwOHsLZpZbRYbOK0DLXSyuTA7V3sdy+H6t4IesvYOBaTMIVpSVbY
+	 F1ZcOFKJbACNPxmngnwtRt7lr+KskyxquBYlbh90l6lsrLorc5wlWqIHn/0Sar001+
+	 5XgIxwmtQiTD1bQ0O0JM6euWox5VQnhRGvdGB3nwTkXoN9Lrhz+XEiw0H850654Dnl
+	 Buqv0XzRXLCMtyDmaXe/7O4OPrBLWYQ82P2XxY7wURjwzwCSTFPttKIWWyrLWc/hjf
+	 WzfbfmpvScFHw==
+Message-ID: <sashiko-outbox-279311@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 12/14] media: mediatek: vcodec: clean xpc status
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kyrie Wu" <kyrie.wu@mediatek.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261219093423.2468448-13-kyrie.wu@mediatek.com>
+References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+ <20261219093423.2468448-13-kyrie.wu@mediatek.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,151 +60,103 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 09:59:02 +0000
 
-The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
-ADCs with 4 and 8 input channels. They take the same command bits as the
-MCP3204 and MCP3208, but return two's complement data.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] media: mediatek: vcodec: NULL deref in mtk_vdec_hw_clean_xpc()
+  on 1-reg DT
+- [Low] media: mediatek: vcodec: wrong enum indexing main_dev->reg_base
+  in probe
+--
 
-The sign bit is not counted toward resolution, which is set to 12.
+commit 663ff36abcef260326de88483f5deb9dc55619e1
+Author: Kyrie Wu <kyrie.wu@mediatek.com>
 
-Datasheet: https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf
-Signed-off-by: Jakkapong Saksrisuwan <me@jakkapong.dev>
----
+media: mediatek: vcodec: clean xpc status
 
-Notes:
-    This is based on the datasheet (DS21697F) and the driver cross-check
-    only. I do not have an MCP3302/04, so it is untested on hardware.
-    Build-tested (W=3D1, C=3D1) and checked with checkpatch.pl --strict.
-   =20
-    v3: the Kconfig change follows the grouped list of patch 2; drop the tw=
-o
-    comments on the chip info entries (Jonathan).
-   =20
-    AI assistance: Qwen helped read the datasheet and the driver and draft
-    the commit message. Claude helped with the review changes. I checked th=
-e
-    channel tables (DS21697F Tables 6-1/6-2, cross-checked against the
-    MCP3204/08 datasheet DS21298E) and the RX bit math against the timing
-    diagrams (Figures 6-2 and 6-3) myself.
+This commit clears the XPC status register on MT8196 platforms inside the
+decoder hardware interrupt handler using a register base copied from the
+parent device during subdevice probe.
 
- drivers/iio/adc/Kconfig   |  2 +-
- drivers/iio/adc/mcp320x.c | 26 ++++++++++++++++++++++++++
- 2 files changed, 27 insertions(+), 1 deletion(-)
+> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
+c_hw.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
+> index fa0e13145252b..e75fe79d02d7a 100644
+> --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
+> +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.c
+> @@ -61,6 +61,34 @@ static int mtk_vdec_hw_prob_done(struct mtk_vcodec_dec=
+_dev *vdec_dev)
+>  	return 0;
+>  }
+> =20
+> +static void mtk_vdec_hw_write_reg_mask(void __iomem *reg_base, u32 reg_o=
+ffset, u32 val, u32 mask)
+> +{
+> +	void __iomem *reg_addr =3D reg_base + reg_offset;
+> +	u32 reg_val;
+> +
+> +	reg_val =3D  readl(reg_addr);
+> +	reg_val &=3D ~mask;
+> +	reg_val |=3D (val & mask);
+> +	writel(reg_val, reg_addr);
+> +}
+> +
+> +static void mtk_vdec_hw_clean_xpc(struct mtk_vdec_hw_dev *dev)
+> +{
+> +	unsigned long flags;
+> +	u32 val, mask, addr =3D VDEC_XPC_CLEAN_ADDR;
+> +
+> +	if (dev->main_dev->chip_name !=3D MTK_VDEC_MT8196)
+> +		return;
+> +
+> +	val =3D dev->hw_idx =3D=3D MTK_VDEC_LAT0 ? VDEC_XPC_LAT_VAL : VDEC_XPC_=
+CORE_VAL;
+> +	mask =3D dev->hw_idx =3D=3D MTK_VDEC_LAT0 ? VDEC_XPC_LAT_MASK : VDEC_XP=
+C_CORE_MASK;
+> +
+> +	spin_lock_irqsave(&dev->main_dev->irqlock, flags);
+> +	mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], addr, val, mask);
+> +	mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], addr, 0, mask);
+> +	spin_unlock_irqrestore(&dev->main_dev->irqlock, flags);
+> +}
 
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 47400f6bb307..ff7f233befe0 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -1223,7 +1223,7 @@ config MCP320X
- =09  digital converters:
- =09  - MCP3001, MCP3002, MCP3004, MCP3008 (10-bit, 1, 2, 4 and 8 inputs)
- =09  - MCP3201, MCP3202, MCP3204, MCP3208 (12-bit, 1, 2, 4 and 8 inputs)
--=09  - MCP3301 (13-bit differential, 1 input)
-+=09  - MCP3301, MCP3302, MCP3304 (13-bit differential, 1, 4 and 8 inputs)
- =09  - MCP3550, MCP3551, MCP3553 (22-bit delta-sigma, 1 input)
-=20
- =09  This driver can also be built as a module. If so, the module will be
-diff --git a/drivers/iio/adc/mcp320x.c b/drivers/iio/adc/mcp320x.c
-index 9b3f4fc058e2..1ae67d671baf 100644
---- a/drivers/iio/adc/mcp320x.c
-+++ b/drivers/iio/adc/mcp320x.c
-@@ -20,6 +20,8 @@
-  * ------------
-  * 13 bit converter
-  * MCP3301
-+ * MCP3302
-+ * MCP3304
-  * ------------
-  * 22 bit converter
-  * MCP3550
-@@ -34,6 +36,7 @@
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21034D.pdf  mcp3202
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21298c.pdf  mcp3204/08
-  * https://ww1.microchip.com/downloads/en/DeviceDoc/21700E.pdf  mcp3301
-+ * https://ww1.microchip.com/downloads/en/DeviceDoc/21697F.pdf  mcp3302/04
-  * http://ww1.microchip.com/downloads/en/DeviceDoc/21950D.pdf  mcp3550/1/3
-  */
-=20
-@@ -43,6 +46,7 @@
- #include <linux/module.h>
- #include <linux/iio/iio.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/unaligned.h>
-=20
- enum {
- =09mcp3001,
-@@ -54,6 +58,8 @@ enum {
- =09mcp3204,
- =09mcp3208,
- =09mcp3301,
-+=09mcp3302,
-+=09mcp3304,
- =09mcp3550_50,
- =09mcp3550_60,
- =09mcp3551,
-@@ -105,8 +111,10 @@ static int mcp320x_channel_to_tx_data(int device_index=
-,
- =09case mcp3202:
- =09=09return ((start_bit << 4) | (!differential << 3) |
- =09=09=09=09=09=09=09(channel << 2));
-+=09case mcp3302:
- =09case mcp3004:
- =09case mcp3204:
-+=09case mcp3304:
- =09case mcp3008:
- =09case mcp3208:
- =09=09return ((start_bit << 6) | (!differential << 5) |
-@@ -160,6 +168,10 @@ static int mcp320x_adc_conversion(struct mcp320x *adc,=
- u8 channel,
- =09=09*val =3D sign_extend32((adc->rx_buf[0] & 0x1f) << 8
- =09=09=09=09    | adc->rx_buf[1], 12);
- =09=09return 0;
-+=09case mcp3302:
-+=09case mcp3304:
-+=09=09*val =3D sign_extend32(get_unaligned_be16(adc->rx_buf) >> 3, 12);
-+=09=09return 0;
- =09case mcp3550_50:
- =09case mcp3550_60:
- =09case mcp3551:
-@@ -343,6 +355,16 @@ static const struct mcp320x_chip_info mcp320x_chip_inf=
-os[] =3D {
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
- =09=09.resolution =3D 12,
- =09},
-+=09[mcp3302] =3D {
-+=09=09.channels =3D mcp3204_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3204_channels),
-+=09=09.resolution =3D 12,
-+=09},
-+=09[mcp3304] =3D {
-+=09=09.channels =3D mcp3208_channels,
-+=09=09.num_channels =3D ARRAY_SIZE(mcp3208_channels),
-+=09=09.resolution =3D 12,
-+=09},
- =09[mcp3550_50] =3D {
- =09=09.channels =3D mcp3201_channels,
- =09=09.num_channels =3D ARRAY_SIZE(mcp3201_channels),
-@@ -467,6 +489,8 @@ static const struct of_device_id mcp320x_dt_ids[] =3D {
- =09{ .compatible =3D "microchip,mcp3204" },
- =09{ .compatible =3D "microchip,mcp3208" },
- =09{ .compatible =3D "microchip,mcp3301" },
-+=09{ .compatible =3D "microchip,mcp3302" },
-+=09{ .compatible =3D "microchip,mcp3304" },
- =09{ .compatible =3D "microchip,mcp3550-50" },
- =09{ .compatible =3D "microchip,mcp3550-60" },
- =09{ .compatible =3D "microchip,mcp3551" },
-@@ -485,6 +509,8 @@ static const struct spi_device_id mcp320x_id[] =3D {
- =09{ .name =3D "mcp3204", .driver_data =3D mcp3204 },
- =09{ .name =3D "mcp3208", .driver_data =3D mcp3208 },
- =09{ .name =3D "mcp3301", .driver_data =3D mcp3301 },
-+=09{ .name =3D "mcp3302", .driver_data =3D mcp3302 },
-+=09{ .name =3D "mcp3304", .driver_data =3D mcp3304 },
- =09{ .name =3D "mcp3550-50", .driver_data =3D mcp3550_50 },
- =09{ .name =3D "mcp3550-60", .driver_data =3D mcp3550_60 },
- =09{ .name =3D "mcp3551", .driver_data =3D mcp3551 },
+[Severity: High]
+Can dev->reg_base[VDEC_HW_XPC] be NULL here on MT8196?
+
+mtk_vcodec_get_reg_bases() allows a single reg entry in the parent
+decoder DT node, leaving main_dev->reg_base[1] NULL, and
+mtk_vdec_hw_probe() copies it into subdev_dev->reg_base[VDEC_HW_XPC]
+without checking.
+
+The binding in
+Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+also sets minItems: 1 for reg and neither requires a second entry nor
+documents it as XPC for mediatek,mt8196-vcodec-dec.
+
+When a decoder interrupt fires on such a DT, mtk_vdec_hw_write_reg_mask()
+dereferences NULL + 0xc under irqlock in hard IRQ context, causing an
+oops.  Validating the second register base in probe on MT8196 (or
+checking for NULL here) and updating the DT binding would prevent this.
+
+[ ... ]
+
+> @@ -166,6 +196,7 @@ static int mtk_vdec_hw_probe(struct platform_device *=
+pdev)
+>  	subdev_dev->hw_idx =3D hw_idx;
+>  	subdev_dev->main_dev =3D main_dev;
+>  	subdev_dev->reg_base[VDEC_HW_SYS] =3D main_dev->reg_base[VDEC_HW_SYS];
+> +	subdev_dev->reg_base[VDEC_HW_XPC] =3D main_dev->reg_base[VDEC_HW_MISC];
+>  	set_bit(subdev_dev->hw_idx, main_dev->subdev_bitmap);
+
+[Severity: Low]
+Should main_dev->reg_base[] be indexed with VDEC_MISC here instead of
+VDEC_HW_MISC?
+
+main_dev->reg_base[] is indexed by enum mtk_hw_reg_idx, whereas
+VDEC_HW_MISC belongs to the subdevice enum mtk_vdec_hw_reg_idx.  Both
+evaluate to 1 today, so this works by coincidence, but reordering
+enum mtk_vdec_hw_reg_idx would silently map the wrong register bank.
+
 --=20
-2.47.3
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219093423.2468=
+448-1-kyrie.wu@mediatek.com?part=3D12
