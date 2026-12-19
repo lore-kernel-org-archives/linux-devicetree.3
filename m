@@ -1,123 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797657940;
-	b=jsAit67EmvouJRpz67BFMMIF1QjllaF9tGZRvrBoQ8gfRzCUa+bz9jBR3Zm1bEz/d+7D
-	 de/i44Spwaw2KH/tclvR8viIWqvwbvUhSE9UAIuCikyr0ab+YIbljeltiTUI/g0OGRfVy
-	 GElxKGrBUzyg156ELxs/x98rCA863OkDIz+13W/JKpirt+1sK3+i9d5MhqvHFIlzeAWj1
-	 +cWomSTurmfph9gN6X2a25Pd4HUilAPnbDkclIKK9YIFZ8dOG5wv0cSrkeneOfT00ee3j
-	 tkgCvuHraA3lFexhTPFlMMGvumMZa9kz7YtuhXl4CljEnKgoHEwSOQrVHa4ODWYr9VQ==
+	t=1797662420;
+	b=trefYJS8sRwYM6HPFx17sBYS0JOetcbhimCPXKop7qJDmk8BeJ3mfzYaupEM7cLDmRS5
+	 NoMTqvrTde1FcLWVxJvUXqEnh6UJXC6elrZfSl+5eeHnDyPfgx1+4mRAmTqP1I37rZj+w
+	 6FNjOHdTr0iq2e0RnuOGzOUnjRF944Y+P0489dEaBLEvfCexwt/KoGZATJXanTdcMGV81
+	 ztt+8prP4zCSN2NoXqFnPsakr63pVNjZTU5ANO2NRS+os/qHLm2YNQLG76n7ZBH8+qTPu
+	 W86cDcx4sKHthBY3hbuYVBvBAlZxTenAEN8R9R449piCGzCz+CixNbf++ZNyX4FwvoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657940;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
-	b=D7O6K+5/B4TjeeelxqvH16RClsOKlkF1IPT7xTKpJor9E/nEUeaYbaMnaQNI9KwuSHms
-	 RF5Lbkr8jhj2lUkzfLox62JAHNFGJNTE9WZwWuvsj8Q0Du1auPpVkdrzamUUUSpTm8ZZW
-	 Swhrn4L0szkQAra6vgG1VjqzOBOT7ivou+8HI6Cu3U5Q8l+7mvBUzx8L3nDAM7AIKZ4Vh
-	 XxOOqGPG+WQHnAqsNMQNmqI4KalprkQeFyXSLtlhohq0EpKQUGjn6KzDa53ACzcvQJp6D
-	 eDYJs5o2znv4cTujtDY+rRepUCvcEkV9MjPFj9FE/SU7HiqmBt2qcjirq4ncfGRRWPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662420;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=;
+	b=tb7s3pkEpKrK5yrMk6yMjQt12n98aVJl480yKZNaLOP2ty34A+gvexgaF2M+XGs/xyRG
+	 Y8qq9xh+eulmGX18IEp+YL66RNzzEQXqCgNn3C/0K+aPF/+WTqTysYNzRSbC+TOrfYvqG
+	 bHQcfbxnPPiZyuIxOFmMpA8b76qNHArVW1m9mfssWww6CZfAIOGCQsNt+9aZXwersJYRl
+	 xyt1l8nLjeW3viYVmQtNBZxc8GeUYj+1ASOVfNTtzrNSbchZe8lsE5EYZGwq6JWS7FFvP
+	 A7aiYRRPdQIB2DPxjoK8evbowJBzw5fWVu0WRuLMj+ZZ0vEXuBpp7J//jzm9tJTMljQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dmarc=pass header.from=jakkapong.dev;
+	spf=fail smtp.mailfrom=jakkapong.dev;
+	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=HMD3RCj0;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TJfPSDZd;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC359606A331
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 05:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC359606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DF9606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 06:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DF9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=ulr6tlcc;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Qyp2i7FW
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailflow.stl.internal (Postfix) with ESMTP id 1E57A1300645
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 00:25:39 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-08.internal (MEProxy); Sat, 19 Dec 2026 00:25:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797657938; x=
-	1797661538; bh=jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=u
-	lr6tlccQn8T1oWFfCFe2eatIuQVRNRGZtarYJEncFMmsMFWqI2goUca/RfLPPj/M
-	nJKC1H0tnPvTGSXM5wMIzkx1k0/eVB+UUk9Fl8mZITVwX1o/E2yjXyaKAi7+0hKT
-	ZDAPJVxLUsz8eD1NX4wKtWxk4Gd6z/oIu6sYwvVB63z2TDxFYEOrdwoCSrO8R9Wl
-	7NB9thpn4RiEmvNA2BoeU/9feLNzbn2KWBEXNUMGm7X2CFW/Ms5hPrmiIqXXMPnH
-	gmjOCOn/HD5m6Ogj4ywroZEs59zCcHYskKF8N1B/Nyp67RUMLfMo+6Wjymb8UQhS
-	0+YNjBLUFxx2bh4xDFKWg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797657938; x=1797661538; bh=j
-	DavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=; b=Qyp2i7FWUq+2WHtAh
-	lNhP+8sNzxl1aWBxEZeWHLhi1F5BxPPnIFVHiIOy1guTcnRKry/3qy+hT+SOvdTD
-	H677sQvh+tnXM3YUISItR56834doQVykPLfI7PoCE/xXq/lqyCS9eUdlgHgpmOok
-	ferj5Mp1wYhK5yK3BIVfy7krj7XRidurv3bpO4g9eSTRP82OF/T1opUzTu3H/Z+X
-	LUUc2d1ANgCJ7un3tg0501zNRUjVyNPIWPthCyMkPfjuUty/EJVdl4Xm8gBnk1/Z
-	l4RmEoIhjGBItmJVy1Ga6oQMsSdd36R7z7eIXSIt1BDqRCeybDgCLj1fsy8OFEPm
-	7Eh8Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797657938; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:TsuMRy8Ho8tWM3FnwUenmFXXTtUGIYXiIXooRHZZFreRSBx
-	usZF3dnBOsGBokdkAOajqlmZVzMSULeYRBQc/cSvGo5IVkhD1v8iU6pLNZzsE/mH
-	Fbq4d0BlPitlv8Mrgfwg4eshEW7Y4WWvTtmDjO1ihdB6XWrMifY60VM6uXwp0Dmc
-	HVdbGggTiToC4CSV/zAQSDWFtQD/oI2+7r1h38OQqUbx84UrGVM1PR3mqovU/aq3
-	Ai3lNeFZXehiyg49bpnoPfpZ1SHQ14bRxRxwpZzhByPmIynoYSbYkWZqLESUTuHs
-	WQjgznMUpBCym4vK0YoyNBDvO8D/6iSYQ9Ql0Hg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:P9bAiFdXQJ2ZmEL2aAfOuNdOik8uKxaQZ7TCpcmHMNQ=:jDavD6Ld26pC2UoZHZIm0lSYONMnsGz8PxyfGj4oStE=;
-X-ME-Sender: <xms:UhUmaxq0Svya_juzWZasHvPvnxtT9Q3lG7xi0ovekbrrALEyW86tcw>
-    <xme:UhUma1I1N6PfLMukoMGWst1VChdfrkChqpssK1U6iUN_gxRJbKNXXF4ZtBi5mjuDV
-    v941ZPQC-5vvLZ6HvWFogHSVDgt_VZSNASk6gF-hBSzLTyoBKtVMQ>
-X-ME-Received: <xmr:UhUma-QcF5HF0LEgyrlGJCst4gqecAn37uP57yw6M7mUUuSpCDec_CewveNWbQvuDsegcDtGdUOb8W_duRpIvnP7SVHSdRgV>
-X-ME-Proxy-Cause: dmFkZTGKXgxfEGuSByy4REcPMxyB7fR0uYqCq6/ywzV0BapYXAfAw38c5O1CjmzYs1eUQA
-    oij6Xa3GIGqmZhvV+O3asZjRylgKx5RDBbWsJwpc6xbUamw84+TV4eNju51buyiJOPEXsE
-    Oh5NubI3I4dbDlFNc59imyO85QSg1Qi21Y+s9QQrAuCJoVkYrie/H9zB9WER9Nl+R8Z07h
-    Bc+bHpE3hxhgo/Z/MrG9QyXlD4cpRF7Z5TjXDHzPiqNaqJmaM2a2yVi7HhxJukzB2F6WZu
-    +9hIGRFcXYR7sFWkZjfX/kRHIUAHPYg7VFH6Qxd6TE5zb32IV8+gbi2BV2ixl0RyGk1HTb
-    Or4VOD1lCyyRNuG2InrJB0KhAyBh6ZIbDa6YMtrPaBRZHB1noKoSfZrZqwexHxH2QTFj+B
-    aoknBl9fyrASArBwJV10qYolmWyf87y80KZlWd1Nkys5rmntv7syn3k5xpfuslYDGg60i4
-    We5CqDcscl6blBfD9vqpYI5tGnElmkaebnQAyB8Mtear2cyOJk6LdcUFkzbejIQyfVli9N
-    vAd9sZwjxXeYhTV56a4bHHi7ZA/HScMPv6rhekP61GLO1vDSCk448KSZuBAFq2sDT8+YbS
-    4NppGoe5NXLcC/eGiyMmfYR82EGAKg3kDGLc/Dq1ebCv7Mr9uONYe6kN1Mcw
-X-ME-Proxy: <xmx:UhUma8t--OgkUjhkbbe3qwuRa8m_sGH_2yUKNWj0MhaHqQ08hlCoCQ>
-    <xmx:UhUma3amFbfgFWdlCiGhG6WBnQcWGzQ5EpNkr1Fk2jkYeqi8450qdg>
-    <xmx:UhUma6El_yfVDpH1KRn1zOHCFfyLvm_hI5Wb2M36Nqnv0EOk_wgC5Q>
-    <xmx:UhUmazwGodrBitmvig8ukOh5wpccqtBMiAAMztlz_1PgHYjVdbBFGw>
-    <xmx:UhUma-Uw6eueLU3skdAhWvNabR4i2SA62_3RANhw_if1u4uvGOvMyeCa>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 19 Dec 2026 00:25:37 -0500 (EST)
-From: =?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Subject: Re: [PATCH v2 2/2] arm64: dts: exynos: add initial support for Samsung Galaxy A6
-Date: Sat, 19 Dec 2026 06:25:17 +0100
-Message-ID: <20261219052517.166108-1-kernel@lvkasz.us>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-279005@kernel.org>
-References: <sashiko-outbox-279005@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=HMD3RCj0;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TJfPSDZd
+DKIM-Signature: a=rsa-sha256; b=HMD3RCj0f5nsPXDyqpqq1ruoEE0IIX3uD0lYr5zn5VQiZql8C3Ydij7yT5uaDn2drKsu6bKYSt8Zl/KXKXnbdIry7oknmeRQmMi2XaTOV8Ldoa/e9ie+dRUsg3xQWjXEXq268iHKvIFWv52R8ZhUBX+YSU9gyFggDJ5UKYLQvTB2zfKM7/fT1xWhY4srZprBLFM7+WKppoVHfEwfRUxEIjRahjuVBdoEcOV2Y0jSayahzBIME/lRQobefaDpVo7x4dycxwwjFJnzAo/Ho3wfF2KXe+v4POnUZWEHC2cF4aPn8jmkeHqhv40N74GjPczCvhiIDobR8tT4C42Qqui6pQ==; s=purelymail3; d=jakkapong.dev; v=1; bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=; h=Received:Date:Message-Id:Subject:From:To;
+DKIM-Signature: a=rsa-sha256; b=TJfPSDZd/rFIReIsA4DFw5+NNdUcyXBzzBVR7jnMdl3v/k8Wp5QZjD+sWUJCr2r3OEKWApm5T8NF1bKfR/vU2t5HXSpCBJTWvRB4atA/6RS74tH4RfjFMdI16X/cTmrt/s5N53KTkppzPk5B/fnmNw0NGgR25GTeO0nl9Pl/dPydtwcbfb7sxzh6flcDfn4Fjp27jye/zU6pdh2fV9ArIUEnvzlnqMjAnl6NwaaD/3MW8dUDGCd5mRaVfRIQ4B83ut4bu+5K22fU7p1oISZMaI2URGt6stU48l2CsGpc5uPx4WbWv6rQ/ll8wKawAR9PYZb8teNmDkcF+TLtEpV+Og==; s=purelymail3; d=purelymail.com; v=1; bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
+Feedback-ID: 1845159:69071:null:purelymail
+X-Pm-Original-To: devicetree@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1939100258;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 19 Dec 2026 06:39:51 +0000 (UTC)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -126,11 +52,42 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 13:39:45 +0700
+Message-Id: <DNOI4RB3O53K.28EI8JAQ96TMM@jakkapong.dev>
+Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
+ <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
+Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: microchip,mcp3201: add
+ MCP3302 and MCP3304
+From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Jakkapong Saksrisuwan"
+ <me@jakkapong.dev>
+X-Mailer: aerc 0.22.0
+References: <20261208040902.66513-1-me@jakkapong.dev>
+ <20261208040902.66513-2-me@jakkapong.dev>
+ <20261218-massive-inchworm-of-tact-f5dc1b@quoll>
+In-Reply-To: <20261218-massive-inchworm-of-tact-f5dc1b@quoll>
 
-ldo25 powers the audio codec and ldo33 is the sensor supply. Neither
-is described in this DT yet, so nothing consumes them. I saw that the
-other Exynos7870 boards mark them boot-on and always-on, but the
-vendor DT for the A6 doesn't, and the phone runs fine without it after
-late cleanup runs. I can add them for consistency if that's preferred.
+On Fri Dec 18, 2026 at 1:58 PM +07, Krzysztof Kozlowski wrote:
+> On Tue, Dec 08, 2026 at 11:09:00AM +0700, Jakkapong Saksrisuwan wrote:
+>> The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
+>> ADCs with 4 and 8 input channels.
+>>=20
+>> No fallback fits: the MCP3204 and MCP3208 return unsigned data, and the
+>> MCP3301 has a single channel and no command input. An MCP3302 fallback
+>> for the MCP3304 would expose only four of its eight channels.
+>
+> So a subset thus exactly the meaning of fallback compatible, no?
+
+I'm not sure if I'm interpreting this correctly.
+Are you suggesting that the driver that expose 4 of 8 is consider
+fallback compatible?=20
+In the same time not opposing or requesting edits to the patch.
+
+--=20
+Best regards,
+Jakkapong Saksrisuwan
+
