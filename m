@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662420;
-	b=trefYJS8sRwYM6HPFx17sBYS0JOetcbhimCPXKop7qJDmk8BeJ3mfzYaupEM7cLDmRS5
-	 NoMTqvrTde1FcLWVxJvUXqEnh6UJXC6elrZfSl+5eeHnDyPfgx1+4mRAmTqP1I37rZj+w
-	 6FNjOHdTr0iq2e0RnuOGzOUnjRF944Y+P0489dEaBLEvfCexwt/KoGZATJXanTdcMGV81
-	 ztt+8prP4zCSN2NoXqFnPsakr63pVNjZTU5ANO2NRS+os/qHLm2YNQLG76n7ZBH8+qTPu
-	 W86cDcx4sKHthBY3hbuYVBvBAlZxTenAEN8R9R449piCGzCz+CixNbf++ZNyX4FwvoQ==
+	t=1797662936;
+	b=kaCxb3ls0lk2667mHVpEYBJ367oqUDy5XPCe7Zb2O9UuHVh6elgkqOCxzBJNzn60/bPF
+	 HgT+Kqv5eJxFu0j2S4mv8hA3irVq/ap1MNrH+MNS72DCAKEHQZrhPlqhe/c8Xju2+bpn2
+	 u2g6IVXvpJBVDH2crlBSpdVwqpDQpm0bzv3pZQesZwAZLZ0JrMoAawBiVZPZ2KsAP6gTX
+	 8LrWoe17++ZCdZs01bdDoM6I5VaRoehpfmRkRjE9s7pfI78cn4TOPEi87dSq8nRprXJG2
+	 1kEBf/nT06DGsvcsBmEYexCkA7EPTzhfsKWF1hXBk/M/8wxhy9onPoBS5VcfUy9lw3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662420;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=;
-	b=tb7s3pkEpKrK5yrMk6yMjQt12n98aVJl480yKZNaLOP2ty34A+gvexgaF2M+XGs/xyRG
-	 Y8qq9xh+eulmGX18IEp+YL66RNzzEQXqCgNn3C/0K+aPF/+WTqTysYNzRSbC+TOrfYvqG
-	 bHQcfbxnPPiZyuIxOFmMpA8b76qNHArVW1m9mfssWww6CZfAIOGCQsNt+9aZXwersJYRl
-	 xyt1l8nLjeW3viYVmQtNBZxc8GeUYj+1ASOVfNTtzrNSbchZe8lsE5EYZGwq6JWS7FFvP
-	 A7aiYRRPdQIB2DPxjoK8evbowJBzw5fWVu0WRuLMj+ZZ0vEXuBpp7J//jzm9tJTMljQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662936;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=0pNwpJ/ElL5CRp/u73etAFuS3wTweUaAkTzOA4omZgA=;
+	b=37Xuna78C3CUdP/nnxWqt9RsVVLS+7C9kKAK/UwSQTgCyOXvb0tpWKCarN8rJUdNWo56
+	 h8ebAGEvtB9j2g3zhqMfFQZUmaGRnqextsj5QI4BW1gIcXFWJZHejnGEAZOVEfnyAqAOT
+	 tLL/p6ZdfPsRmJw45GZ5+m34cvLHvMYJOd5T0Q7DM2URZO90lsqjHZOMCP9kc734q8TwB
+	 hZ7c/aGXe0cVFbUIYI4HzZDuZQIWxeMTLaTw6MMyfuQRYMRtB+oIGPG689B2CmYvJizYr
+	 7drG1HaGkz8lElu4l8Ks2DnooZ99L3sD+4Wph1KMkkHQJpjaEznKboroGt1dnKEheaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=HMD3RCj0;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TJfPSDZd;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=SJ+zzeKN;
+	arc=none smtp.remote-ip=160.236.52.89
+Received: from mail-m1602365289.xmail.ntesmail.com (mail-m1602365289.xmail.ntesmail.com [160.236.52.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DF9606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 06:40:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DF9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A86E606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 06:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A86E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=HMD3RCj0;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=TJfPSDZd
-DKIM-Signature: a=rsa-sha256; b=HMD3RCj0f5nsPXDyqpqq1ruoEE0IIX3uD0lYr5zn5VQiZql8C3Ydij7yT5uaDn2drKsu6bKYSt8Zl/KXKXnbdIry7oknmeRQmMi2XaTOV8Ldoa/e9ie+dRUsg3xQWjXEXq268iHKvIFWv52R8ZhUBX+YSU9gyFggDJ5UKYLQvTB2zfKM7/fT1xWhY4srZprBLFM7+WKppoVHfEwfRUxEIjRahjuVBdoEcOV2Y0jSayahzBIME/lRQobefaDpVo7x4dycxwwjFJnzAo/Ho3wfF2KXe+v4POnUZWEHC2cF4aPn8jmkeHqhv40N74GjPczCvhiIDobR8tT4C42Qqui6pQ==; s=purelymail3; d=jakkapong.dev; v=1; bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=TJfPSDZd/rFIReIsA4DFw5+NNdUcyXBzzBVR7jnMdl3v/k8Wp5QZjD+sWUJCr2r3OEKWApm5T8NF1bKfR/vU2t5HXSpCBJTWvRB4atA/6RS74tH4RfjFMdI16X/cTmrt/s5N53KTkppzPk5B/fnmNw0NGgR25GTeO0nl9Pl/dPydtwcbfb7sxzh6flcDfn4Fjp27jye/zU6pdh2fV9ArIUEnvzlnqMjAnl6NwaaD/3MW8dUDGCd5mRaVfRIQ4B83ut4bu+5K22fU7p1oISZMaI2URGt6stU48l2CsGpc5uPx4WbWv6rQ/ll8wKawAR9PYZb8teNmDkcF+TLtEpV+Og==; s=purelymail3; d=purelymail.com; v=1; bh=hXf3Xq/uLY2zdSa0GUc/Qi3oXItGGte3scKcb96tdNI=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1939100258;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 19 Dec 2026 06:39:51 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=SJ+zzeKN
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71834c2ac;
+	Sat, 19 Dec 2026 14:48:41 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH] arm64: dts: rockchip: rk3568: specify PCIe3 PHY firmware
+Date: Sat, 19 Dec 2026 14:48:35 +0800
+Message-Id: <20261219064835.907584-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,42 +53,45 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 13:39:45 +0700
-Message-Id: <DNOI4RB3O53K.28EI8JAQ96TMM@jakkapong.dev>
-Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
- <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: microchip,mcp3201: add
- MCP3302 and MCP3304
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-X-Mailer: aerc 0.22.0
-References: <20261208040902.66513-1-me@jakkapong.dev>
- <20261208040902.66513-2-me@jakkapong.dev>
- <20261218-massive-inchworm-of-tact-f5dc1b@quoll>
-In-Reply-To: <20261218-massive-inchworm-of-tact-f5dc1b@quoll>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa28d0f517b03a4kunmbc0c4b8b127984
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSB0fVk9DTkNJGhkdHkodHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=SJ+zzeKNQxe41flyfGl1KdXQfjl/qjfMXGHEk4jyAQNCkD+OAqScN/0hW6QsH5l4edBG1c8P5VHNhic/TUx6WkxBzNq6l5AlzZRkhMsJXwK3BFke9AdJEn9fkCnI8q2YkQOs1FfPzePJ+XDbHx3r/sRELLYBFkFFuVKVp+pzWf0=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=0pNwpJ/ElL5CRp/u73etAFuS3wTweUaAkTzOA4omZgA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri Dec 18, 2026 at 1:58 PM +07, Krzysztof Kozlowski wrote:
-> On Tue, Dec 08, 2026 at 11:09:00AM +0700, Jakkapong Saksrisuwan wrote:
->> The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differential
->> ADCs with 4 and 8 input channels.
->>=20
->> No fallback fits: the MCP3204 and MCP3208 return unsigned data, and the
->> MCP3301 has a single channel and no command input. An MCP3302 fallback
->> for the MCP3304 would expose only four of its eight channels.
->
-> So a subset thus exactly the meaning of fallback compatible, no?
+The RK3568 PCIe3 PHY can load an updated firmware into its internal
+SRAM during initialization.  Without it the PHY may come up with a stale
+microcode and fail to establish a stable link.
 
-I'm not sure if I'm interpreting this correctly.
-Are you suggesting that the driver that expose 4 of 8 is consider
-fallback compatible?=20
-In the same time not opposing or requesting edits to the patch.
+The firmware file is available in the linux-firmware repository as
+rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw.  Set firmware-name so the PHY
+driver loads it during init.
 
---=20
-Best regards,
-Jakkapong Saksrisuwan
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
+
+ arch/arm64/boot/dts/rockchip/rk3568.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+index c8f846e5ad9b..7a526c83d6f1 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
+@@ -151,6 +151,7 @@ pcie30phy: phy@fe8c0000 {
+ 		clocks = <&pmucru CLK_PCIE30PHY_REF_M>, <&pmucru CLK_PCIE30PHY_REF_N>,
+ 			 <&cru PCLK_PCIE30PHY>;
+ 		clock-names = "refclk_m", "refclk_n", "pclk";
++		firmware-name = "rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw";
+ 		resets = <&cru SRST_PCIE30PHY>;
+ 		reset-names = "phy";
+ 		rockchip,phy-grf = <&pcie30_phy_grf>;
+-- 
+2.25.1
 
