@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679833;
-	b=TkmCjc3Br75QPfHBoXW/j5HZjNNqUy98duzbSpj+MIbIOLpLDgkxW24QDzQZI2OVvI4g
-	 7dLTg7zlWdy8+rBVRYFllIJju3VZS2vBTk2DIBApNdx65ePwB4AnFlfLqK81ZEY+EGVgR
-	 Bczj0kDBuFTfSNWlyxcAUQmhf7B43v7+/GWqK1NF4tDv1Fu04/RYDcKA0cBLi+dGIZ9P0
-	 BhUc8PKnYIrUPp09Gkb0UhHcuQ0kfdPyd+1ZkTuoEpZ2N9qXUHUe1+r7w7W2RC5vr/toH
-	 PMErg0Rph0iBuTyqoSTDsklnUlAMxYHaGwJeOMYKSMGL+rRRpANDx2so5bf4hXoLG0w==
+	t=1797679896;
+	b=WDpjfVk/kAwzPxPXpsY6iVM7juLfQBAwhASeJ75ZmyAInNvOspEbUJYgW5yRuuIkYzIR
+	 ekOKDEg0a622sdL9dc6FuRUmk1p4AfiSygg8VVAO3+MxPBBwPYL1MtIhqVdk2/YrQzuM7
+	 QYS8JndXQKtS1bi7VCKA/2xVJeRwv+R4Gg7Y0VGcK21KjnwlDmntu4bl2svrR/qVXnSL6
+	 Jdjd1vEmEuNrwmJIcdsmVrsmtCYmZL3Bxjjx4INJtd8T2jCe6j+iYd4SM+RspeiybQYVa
+	 rVLUN0hVnq1/6iAC5T5HNJ8XwNWO5MV9AUh9o2jsWVf7pKhzrjk//B99bLX19qIi9ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679833;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7h9ktw00rMzqB4/qdHmObx7rqdwvskOlWtfovFEAqQY=;
-	b=AT+Uwnm3+IxuMAeWsJQ96zuTvnjgBorSCQvdWlyyqjWCmShuWJ85ap61gjEoLLaRXc08
-	 ryFtLBxjOEf7NsNtHstnnHc3/W+UWTfbJ32B9IONFCsBdyAC3ILnglKlMvXbr1zCa3O+B
-	 aL69Mh/N65Gb9U1DmdqtKvYC7Lcck5Rwqi0r0vLFvVEdmSVP9VEwPUKzKRF2DSH4yqGn7
-	 XBh52JPt6oA+0LGoPHDi0Phul0C+fIWBXcIkeYu/2bMPv9bR54l2R8/XIrztoVcR9MyEb
-	 Jj59/gm2Swq72PWg56yDqtQt/n2aBpfsHRWtopXKCKtmf0jZvJbyGJ8Zwxa+p3FLtCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679896;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Rdxlim0HmdUBdCmeF6Bc+fWx7JoVNY07AvwMWiZRsgA=;
+	b=3/uSKpvxKiXqI/ZxZaqifwP0JYVJWaV17mn7QaEBuf7pMgi4vJjnAss/3l/tW0x+scCn
+	 u2ek1QscaelSkFHhHRgH1tYbGwJMqtIh88EjZmc/v+1SvYxi5y/gACcWlVccPwNamddty
+	 Z3K7iaDmHRobSAyMz0xe11fxk+TAzbLrkvwmxCBAaS2BEsLFWvkdDkqd0a/1pZxiIfHbB
+	 3aq/sjsRCNbqRp4dp3wvza/KSfPXQm2anxKSW26yUKzDcgL9gjdzlOdj8OcZoNCRt42RB
+	 EIY+EIrgfuPAqpRBZ3ORrsUXH73CylS3Q7Oao4m1JxU/9lN2E2rGNu+gY3gxhLfpqsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZL4KKJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=GPhGntBh;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF20606A33D;
-	Sat, 19 Dec 2026 11:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B290606A339;
+	Sat, 19 Dec 2026 11:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B290606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJZL4KKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A5A51F00AE8;
-	Sat, 19 Dec 2026 11:30:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797679833;
-	bh=7h9ktw00rMzqB4/qdHmObx7rqdwvskOlWtfovFEAqQY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oJZL4KKJZR5pK+yMDxhfHpwuymD1AlxC/HzRVlU0VQAkyyuAgTQG6Xe/xHYjDbTll
-	 ERQOh2mIafNfVVMBkoM4KrGRT3TWhT0qWOfJGlXAlfk9KJUBPtpRCQEanKw4QRxKex
-	 frB3deinw5unc5KK9fS5IMX3XpbfiYysQj6jrVM5e6Eotqn5evyC0GWe81Jo/HJ6uf
-	 CHyPwPHUtj3C6UDVbRl+8j/FpJ/CLa9tUT2NzkCRVdK22OLTC9zWrI1F/fNjttmcYM
-	 tvDONJjRrBP0wIBeTofvdMHmzCs6EMdLRGyiyXy42937297vL9JCJB/tDEeKv/iFXC
-	 FBszA6vtctfVg==
-Message-ID: <sashiko-outbox-279397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] arm64: dts: qcom: msm8996: add CX voting for the
- video codec
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261219-fix-8996-venus-v2-7-ad8a4f82ac14@oss.qualcomm.com>
-References: <20261219-fix-8996-venus-v2-0-ad8a4f82ac14@oss.qualcomm.com>
- <20261219-fix-8996-venus-v2-7-ad8a4f82ac14@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=GPhGntBh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797680013;
+	bh=Rdxlim0HmdUBdCmeF6Bc+fWx7JoVNY07AvwMWiZRsgA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=GPhGntBhOamuD6bPlvvlS+p+hY+9x4s06JSLLtYLU2z8+qQRKdHJdd0+u9IQ4s4wu
+	 4bas8MLzaa4p34iRwODFMlGItd/92TjsvUwtmK2yjOvwwZJsD4x1NfAHfJOOO9G45U
+	 5J+1YCyLDcMohedc1ou7BnsKl4EM6DVOB80ZdtYq13dyC/p96bEqbGv2DPd7Kh7KK2
+	 eZ30MrCx4YkHqKFRGa1ovIbZSxmEIdjfCVQ6ZpfBpugCXamUdpyXgkCM1XaRO+1xSL
+	 rnmy0Q3sZbZpUimo2NgFTFufIFpwaU0BWYgiqNvW0+vzyoRuVfUs56yoN8oxrbRh7x
+	 SPfOKF5HgkUGg==
+From: Jelly Jia <Jelly.Jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	jelly.jia@cixtech.com,
+	joakim.zhang@cixtech.com
+Subject: [PATCH v9 01/15] dmaengine: arm-dma350: Use managed device registration
+Date: Sat, 19 Dec 2026 19:30:58 +0800
+Message-ID: <20261219113112.2900649-2-Jelly.Jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
+References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,83 +72,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:30:32 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: msm8996: leaked CX corner vote on venus
-  unbind
---
+Use managed DMA device registration so probe unwind and device removal
+unregister the DMA device before its managed resources are released. Drop
+the explicit remove callback.
 
-commit 09b024f6dd9cc9dd7c277876e9f07a7d98acd232
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ drivers/dma/arm-dma350.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-arm64: dts: qcom: msm8996: add CX voting for the video codec
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 52f5242ea33270902d5d70695d2fb87a3b79345a..ef305a61de3628eb617b2ff584317c65c50426dd 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -634,20 +634,13 @@ static int d350_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, dmac);
+ 
+-	ret = dma_async_device_register(&dmac->dma);
++	ret = dmaenginem_async_device_register(&dmac->dma);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
+ 
+ 	return 0;
+ }
+ 
+-static void d350_remove(struct platform_device *pdev)
+-{
+-	struct d350 *dmac = platform_get_drvdata(pdev);
+-
+-	dma_async_device_unregister(&dmac->dma);
+-}
+-
+ static const struct of_device_id d350_of_match[] __maybe_unused = {
+ 	{ .compatible = "arm,dma-350" },
+ 	{}
+@@ -660,7 +653,6 @@ static struct platform_driver d350_driver = {
+ 		.of_match_table = of_match_ptr(d350_of_match),
+ 	},
+ 	.probe = d350_probe,
+-	.remove = d350_remove,
+ };
+ module_platform_driver(d350_driver);
+ 
+-- 
+2.54.0
 
-This commit connects the MSM8996 MMSS clock controller to the VDDCX power
-domain and adds an operating-points-v2 table with required RPM corners to
-the venus video codec node.
-
-> diff --git a/arch/arm64/boot/dts/qcom/msm8996.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8996.dtsi
-> index a75347a2d4f81..2f5d6980c3164 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8996.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8996.dtsi
-
-[ ... ]
-
-> @@ -2425,8 +2428,33 @@ venus: video-codec@c00000 {
->  				 <&venus_smmu 0x2d>,
->  				 <&venus_smmu 0x31>;
->  			memory-region =3D <&venus_mem>;
-> +			operating-points-v2 =3D <&venus_opp_table>;
->  			status =3D "disabled";
-> =20
-> +			venus_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				opp-75000000 {
-> +					opp-hz =3D /bits/ 64 <75000000>;
-> +					required-opps =3D <&rpmpd_opp3>;
-> +				};
-> +
-> +				opp-150000000 {
-> +					opp-hz =3D /bits/ 64 <150000000>;
-> +					required-opps =3D <&rpmpd_opp3>;
-> +				};
-> +
-> +				opp-346666667 {
-> +					opp-hz =3D /bits/ 64 <346666667>;
-> +					required-opps =3D <&rpmpd_opp4>;
-> +				};
-> +
-> +				opp-520000000 {
-> +					opp-hz =3D /bits/ 64 <520000000>;
-> +					required-opps =3D <&rpmpd_opp6>;
-> +				};
-> +			};
-
-[Severity: Medium]
-Can enabling OPP-based CX voting here leak the VDDCX performance-state vote
-when the venus driver is unbound?
-
-MSM8996 uses pm_ops_v3, whose core_power_v1() and core_put_v1() callbacks in
-drivers/media/platform/qcom/venus/pm_helpers.c never call
-dev_pm_opp_set_rate(core->dev, 0) on power-off or teardown, unlike
-core_power_v4().
-
-During venus_remove(), pm_runtime_get_sync() restores the cached performance
-state.  If pm_runtime_put_sync() does not runtime-suspend the device (for
-example when power/control is set to "on"), core_put_v1() is a no-op and
-genpd_dev_pm_detach() unlinks the device without dropping the genpd state.
-
-That leaves VENUS_GDSC, MMAGIC_VIDEO_GDSC, and MSM8996_VDDCX pinned at the
-last voted CX corner, blocking CX voltage scaling during idle and suspend
-until rebind or reboot.
-
-Calling dev_pm_opp_set_rate(core->dev, 0) in core_power_v1() on power-off
-or in core_put_v1() would release the corner vote on unbind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-fix-8996-v=
-enus-v2-0-ad8a4f82ac14@oss.qualcomm.com?part=3D7
