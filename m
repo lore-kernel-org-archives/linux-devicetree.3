@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723478;
-	b=ZRHKx9ZcaQJQN4KwwMPttHFTb6UgFMh5BudBKsW62XhphMF1j86CVMyo6sDSiypccqM6
-	 ZOjaqx7RVNVP/qn55ZZ3jLk4CAVJEkK/IunoI3PnmSuAQxv+PuVVO0L1idvlmU83EklEX
-	 aYwTWJdPDfFvVbeabYahrJYZ+aV05AhmIPRTVz81Qf2uoDomnRHP56AtDOdUyJOvnX1uo
-	 gxkAmKB9+Mgh8yHLWcl7TRgYWsfLu+kaPdYPIfTQyzXCIAAhEXnUp5LtWlz2qpeCAZS2l
-	 adThRYWhqZysU13iKkD72y6cMIbFHkB5oioy/mRhVEdB5Lrf0Or9dNwWUpTraeOAxrw==
+	t=1797723484;
+	b=xWtbY+q4r4/4shQZ8tMHVcwoGB25Rf4p+wk9rhtFHiQXz4LV8Sm2aBl898MO17DbOeeR
+	 tPQZ6NCMZNhp4YfSEtfo1nouoUnXH5zNuoLqqCX4jTJvPtGthG+9QgLy7y6x0ZRoDhYBR
+	 xVTd4ipxQXPLtDJHv1xJkA6U5MeQq7QIl7ijO4bPJGLzLu2vw3ezTQl0QWelMGmcDtL3j
+	 XpUtH/gBxsasv6qZp6GZPfdsrgs7oHTSdC+wsz10864eBR9zrAk1APF3Uc9Po92tXlQQz
+	 n5tMwjObsWfg0IMP71/tPnHcpM6bxwuwWfSlagAsW20Jy/0Qat6hv3NelMfihSQ9gIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723484;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8lgMB5EouMQmTtLY5pUkum4lSVa86nyPnZa9bVEgy7M=;
-	b=Strj1UYvMcTr7Cp6/HiJMRSCpVF/sL5Cw0/NBxwlouU86Rp6GRgyV3v7aVfqLliJTQf4
-	 4QPEWTs3nNtJa6ctfcAfMfoXB9/shXCyxJOxSb4Jv6cvgb5Jz3E+JDVN1k3kbYRhHCLB6
-	 z8ftpgOUuqakMKt+cJoYj5Rg1b6TvyYd4OtrHcirbnTK7yeuFoB0sDEhmWDGBiaZj21HO
-	 9dCrKkBm2qRJdELV4FatB5daFib6B1kr7YOLVBGrn9oBk4Fh50KG7BYJMo8LzekHjX0ht
-	 kuFv71Ouek8zRniJxl2d6cZXQkSrPOYLkCv96pD+ZH0axjH9geURDNkHjXDXwlV2Vdw==
+	bh=VcOKpawDBlK60GN5T0IUx6TDJjhXrarlIP8g/wuOzhs=;
+	b=n3M5/zwzF5WIOIfAjHQgUM1kLsA85Wiu+KhXJH4ZfrMubNuzZVde5x6hUJRJEeQYpIu5
+	 AqZXgMDH0yCZ5nEqxJmMRiMeG360gf1QxyI/wJeAunMOQ6X0iRolKhW0c3wfNH700hFlQ
+	 y47s+0LayU8slb128abBEZh0M5gxQgQWEOetI9/+5tqVi2ZhhLp+y8EQqnUEDWlhM2Xmy
+	 xe/XMHB6adFKXjZx8iD38Rpap+Pxsi+zEuLl8H2bABuIQDV8mLQlpQQPyk9a1EP792V82
+	 En1VXQFrobUwPXLcd1WmFRaMk/S1b6lWNhQqdjtNumCn6rIFZtOjZyZaV1AOMNh5BGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPvAneEm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJA2ENDb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D52606A334;
-	Sat, 19 Dec 2026 23:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780C6606A336;
+	Sat, 19 Dec 2026 23:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPvAneEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBA71F000DD;
-	Sat, 19 Dec 2026 23:37:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJA2ENDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7315D1F000DA;
+	Sat, 19 Dec 2026 23:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723477;
-	bh=8lgMB5EouMQmTtLY5pUkum4lSVa86nyPnZa9bVEgy7M=;
+	s=k20260515; t=1797723484;
+	bh=VcOKpawDBlK60GN5T0IUx6TDJjhXrarlIP8g/wuOzhs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LPvAneEmEVKl/6mDuOGhP2u1MqCtx16WplUg7NwrupLmPboDCUAvL9OrKJpy7vil7
-	 WMAWOGAnyBN57692+0IznQRxs5ei/eJJCg7wg12l/qnu5h6CubO47uX10razsu+WPK
-	 9Mz6fq2wfDjK3RE2HFT3xOe2BR/s9M7FhaUhhhwTgzPJt1+Aim9HW4bsChncZkJSjS
-	 txaixteDftvth0SkZthNRNg0mCLAev48WjgSuiPcnXryh3HvbnnLN/EV8cNPIJR2Hn
-	 9TrJtJeQu9rYY/0jN1s2PshZFYOIFAyBcrfphmn2cL/WiJGYJonegJdE9UOoWOL3Q0
-	 9Ajw/18h/VzLg==
-Subject: Re: [PATCH net-next v5 2/2] net: ethernet: broadcom: Add BCMBCA
- SYSTEMPORT driver
+	b=hJA2ENDbH8CHm5kPQ8STy0ogUH4ZS5tx1AjsW7aoqWhV1QD42dJS0s0HkY6vh/HLd
+	 Hqobv1SAArDPvxQ7gkUqndF6ZrFYCF9pfwbFpBbfnUUrMklDdErp2JqNlR5pACiYci
+	 xhRKgc2C9o8AqBLk0BiRQhS10YWdpQZ9LehaIu3ScgYQUBK6ebjAakxjlIdKWVb4FD
+	 wrfoz9Mk3ZWffN0+RTkuS7Tw26CbnPPO9eZT7MqL9tbjALiBY7rrSHYkltFX0X4rmr
+	 qsnNXfQWLo0n0R7oLl76T8xPuEFw7Mq+NUAq+ePt6uBey+LgvsYf2kL/raw0UWwujm
+	 ZR4QrbfcROGug==
+Subject:
+ Re: [PATCH net-next v3 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
 From: netdev-bot+sashiko@kernel.org
 To: wafgo01@gmail.com
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hjf3108@gmail.com, rajashekar.hudumula@broadcom.com,
- william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com,
- rafal@milecki.pl, linux@armlinux.org.uk,
+Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
+ jonas.gorski@gmail.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ linux@armlinux.org.uk, rafal@milecki.pl,
  bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Sat, 19 Dec 2026 23:37:56 +0000
-Message-ID: <179772347610.3147.3513912970013222865@kernel.org>
-In-Reply-To: <20261216214012.273316-3-wafgo01@gmail.com>
-References: <20261216214012.273316-3-wafgo01@gmail.com>
+ linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 23:38:03 +0000
+Message-ID: <179772348305.3147.11097326404358903705@kernel.org>
+In-Reply-To: <20261216220536.320251-5-wafgo01@gmail.com>
+References: <20261216220536.320251-5-wafgo01@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,10 +68,10 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 3
+Critical: 0 · High: 0 · Medium: 3 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -80,243 +79,226 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When sysport_dma_stop() fails, sysport_stop() and the err_dma
-  path of sysport_open() call sysport_leak_rings().
-- [Medium] The driver never programs a receive-buffer length for the RDMA
-  engine.
-- [Medium] The TX DMA stop sequence can time out, and once it does the
-  port cannot be recovered.
-- [Low] In bcmbca_sysport_probe()
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:1160) the driver tells…
-- [Low] bcmbca_sysport_probe()
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:1173) calls…
-- [Low] The comment on RSB_STATUS_LEN
-  (drivers/net/ethernet/broadcom/bcmbca_sysport.c:145) says the hardware…
+- [Medium] The new b53_serdes_53134_config()
+  (drivers/net/dsa/b53/b53_serdes.c:86-158) handles errors…
+- [Medium] net: dsa: b53: b53_serdes_an_restart() unguarded for BCM53134
+- [Medium] net: dsa: b53: incomplete MISC1 speed mask check in
+  b53_serdes_53134_config()
 
 --
 
-net: ethernet: broadcom: Add BCMBCA SYSTEMPORT driver
+net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
 
-This adds a new driver for the SYSTEMPORT Ethernet controller found in
-BCM47622 family SoCs. It reuses unimac.h from bcmsysport but has its own
-DMA handling: DDR descriptor rings, a 32 byte RX status block in front of
-each frame, and TX completion written by hardware to memory. Only one RX
-queue and one TX ring are used.
+This commit uses the existing b53_serdes PCS from the MDIO driver to set
+up the BCM53134 IMP SerDes. It reaches the SerDes through the port 4 MII
+page. It also adds a 53134 specific pcs_config sequence, taken from the
+vendor driver, that forces 2.5G fiber mode, restarts the PLL sequencer and
+polls for PLL lock.
 
-> diff --git a/drivers/net/ethernet/broadcom/bcmbca_sysport.c b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> new file mode 100644
-> index 0000000000000..8ba0dbb34a2a9
-> --- /dev/null
-> +++ b/drivers/net/ethernet/broadcom/bcmbca_sysport.c
-> @@ -0,0 +1,1230 @@
+> diff --git a/drivers/net/dsa/b53/b53_serdes.c b/drivers/net/dsa/b53/b53_serdes.c
+> index 7460122f6abca..bf0394cfaeeac 100644
+> --- a/drivers/net/dsa/b53/b53_serdes.c
+> +++ b/drivers/net/dsa/b53/b53_serdes.c
 
 [ ... ]
 
-> +#define RSB_LEN				32
-> +/* RBUF_4B_ALGN: 2 bytes after the RSB, IP header 4 byte aligned */
-> +#define RX_PAD				2
-> +#define RSB_STATUS_LEN			GENMASK(31, 18)	/* RSB + frame, no FCS */
-
-[Severity: Low]
-This isn't a bug, but the comment says the length field covers RSB + frame.
-sysport_rx_poll() treats it as RSB + pad + frame:
-
-	len -= RSB_LEN + RX_PAD;	/* no FCS */
-
-Both length checks in sysport_rx_poll() also include RX_PAD.
-
-Should the comment read "RSB + pad + frame, no FCS"?
+> @@ -22,19 +23,31 @@ static inline struct b53_pcs *pcs_to_b53_pcs(struct phylink_pcs *pcs)
 
 [ ... ]
 
-> +/* DMA did not stop and can still write to the rings, leak them */
-> +static void sysport_leak_rings(struct bcmbca_sysport *priv)
+>  static u16 b53_serdes_read_blk(struct b53_device *dev, u8 offset, u16 block)
+>  {
+> +	u8 page = b53_serdes_page(dev);
+>  	u16 value;
+>  
+> -	b53_write16(dev, B53_SERDES_PAGE, B53_SERDES_BLKADDR, block);
+> -	b53_read16(dev, B53_SERDES_PAGE, offset, &value);
+> +	b53_write16(dev, page, B53_SERDES_BLKADDR, block);
+> +	b53_read16(dev, page, offset, &value);
+>  
+>  	return value;
+>  }
+
+[ ... ]
+
+> @@ -65,6 +80,83 @@ static u16 b53_serdes_read(struct b53_device *dev, u8 lane,
+>  	return b53_serdes_read_blk(dev, offset, block);
+>  }
+>  
+> +/* Force the BCM53134 IMP SerDes to 2.5G fiber mode, sequence from the
+> + * vendor driver.
+> + */
+> +static int b53_serdes_53134_config(struct b53_device *dev, u8 lane,
+> +				   phy_interface_t interface)
 > +{
-> +	unsigned int i;
+
+[ ... ]
+
+> +	/* do not restart the PLL when it already runs at 2.5G */
+> +	ret = b53_read16(dev, B53_53134_SGMII_PAGE, B53_53134_SGMII_STATUS,
+> +			 &sts);
+> +	if (ret)
+> +		return ret;
+> +	ctrl = b53_serdes_read(dev, lane, B53_SERDES_DIGITAL_MISC1,
+> +			       SERDES_DIGITAL_BLK);
+> +	if ((sts & SGMII_STATUS_PLL_LOCK) && (ctrl & MISC1_FORCE_2P5G))
+> +		return 0;
 > +
-> +	/* keep the data, but do not pin the sockets */
-> +	for (i = 0; i < TX_RING_SIZE; i++)
-> +		if (priv->tx_slots[i].skb)
-> +			skb_orphan(priv->tx_slots[i].skb);
-> +	memset(priv->rx_slots, 0, sizeof(priv->rx_slots));
 
 [Severity: Medium]
-skb_orphan() only runs the destructor and clears skb->sk:
+The skip check only tests MISC1_FORCE_2P5G, which is BIT(4) of
+DIGITAL_MISC1. The MISC1 definitions for this SerDes block in bnx2.h
+and bnx2x_reg.h treat bit 4 as FORCE_SPEED_SEL and bits [3:0] as the
+forced speed code. A code of 0 selects 2.5G and other values select
+other forced speeds. Is the layout the same on the BCM53134?
 
-include/linux/skbuff.h:skb_orphan() {
-	if (skb->destructor) {
-		skb->destructor(skb);
-		skb->destructor = NULL;
-		skb->sk		= NULL;
-    ...
-}
+If it is, the check also passes when firmware left some other forced
+speed selected with the PLL locked. b53_serdes_53134_config() then
+returns 0 without touching the SerDes, and the IMP port does not run
+at 2.5G. The write further down already produces the right value,
+because MISC1_REFCLK_SEL_50MHZ | MISC1_FORCE_2P5G clears bits [3:0].
+Only the early return is too loose.
 
-It does not drop skb->_nfct or the skb extensions. The dst is already
-released by __dev_queue_xmit() under the default IFF_XMIT_DST_RELEASE,
-which leaves conntrack and the extensions.
+A read of 0xffff also passes the check. b53_mdio_read16() returns 0
+and stores whatever mdiobus_read_nested() returned. On a floating bus
+both SGMII_STATUS_PLL_LOCK in sts and bit 4 in ctrl then read as set.
 
-On a router WAN port most of these TX skbs are forwarded and hold a
-conntrack reference. Can each of the up to 511 leaked skbs pin an nf_conn
-forever?
-
-If so, nf_conntrack_cleanup_net_list() keeps looping back to
-i_see_dead_people while the count is non-zero:
-
-net/netfilter/nf_conntrack_core.c:nf_conntrack_cleanup_net_list() {
-    ...
-		if (atomic_read(&cnet->count) != 0)
-			busy = 1;
-    ...
-}
-
-That would make rmmod nf_conntrack spin forever. The same would happen
-when deleting a netns that holds this device, which also blocks later
-netns cleanup.
-
-Would calling nf_reset_ct() and skb_ext_reset() next to skb_orphan() avoid
-this?
+Would it be more robust to compare (ctrl & GENMASK(4, 0)) against
+MISC1_FORCE_2P5G, and maybe also require SGMII_STATUS_SPD_2P5G in sts?
+Defining the speed field and the select bit separately in b53_serdes.h
+would also make the intent clearer.
 
 [ ... ]
 
-> +	sysport_rmw(priv, RDMA_CONTROL, RDMA_EN | RDMA_RING_CFG,
-> +		    RDMA_RING_CFG_DDR_DESC);
-> +	sysport_writel(priv, 0, RDMA_CINDEX(0));
-> +	sysport_writel(priv, lower_32_bits(priv->rx_ring_dma),
-> +		       RDMA_DDR_DESC_RING_START_LO(0));
-> +	sysport_writel(priv, upper_32_bits(priv->rx_ring_dma),
-> +		       RDMA_DDR_DESC_RING_START_HI(0));
-> +	sysport_writel(priv, RX_RING_ORDER, RDMA_DDR_DESC_RING_SIZE(0));
-> +	sysport_writel(priv, LOCRAM_RING_EN |
-> +		       FIELD_PREP(LOCRAM_RING_SIZE, LOCRAM_RING_SIZE_VENDOR),
-> +		       RDMA_LOCRAM_DESCRING_SIZE(0));
-> +	sysport_writel(priv, FIELD_PREP(RDMA_INTR_TIMEOUT, RX_COAL_TIMEOUT) |
-> +		       FIELD_PREP(RDMA_INTR_THRESH, RX_COAL_FRAMES),
-> +		       RDMA_BUFDONE_INTR_CFG(0));
+> +	ctrl = b53_serdes_read(dev, lane, B53_SERDES_XGXS_CONTROL,
+> +			       SERDES_XGXSBLK0_BLK);
+> +	ctrl &= ~XGXS_CONTROL_START_SEQ;
+> +	b53_serdes_write(dev, lane, B53_SERDES_XGXS_CONTROL,
+> +			 SERDES_XGXSBLK0_BLK, ctrl);
 
 [Severity: Medium]
-How does the RDMA engine learn the size of each RX buffer? None of the
-writes in sysport_hw_init() carries a buffer length. The RX descriptor
-filled in by sysport_rx_post() only has addr and status.
+b53_serdes_53134_config() checks the return codes of its direct
+b53_read16(), b53_read32() and b53_write32() calls. Its SerDes block
+accesses go through b53_serdes_read() and b53_serdes_write(), and those
+return no status. What happens to these accesses on an MDIO error?
 
-sysport_rx_alloc() maps exactly RX_BUF_SIZE bytes, and skb_shared_info
-sits right behind the mapped window. sysport_rx_poll() relies on the
-hardware splitting frames at the buffer boundary.
+The path is:
 
-bcmsysport programs this length explicitly for the same UniMAC/RBUF:
+phylink_pcs_config()->b53_serdes_config()->b53_serdes_53134_config()
+  ->b53_serdes_read()->b53_serdes_read_blk()
 
-drivers/net/ethernet/broadcom/bcmsysport.c:bcm_sysport_init_rx_ring() {
-    ...
-	rdma_writel(priv, priv->num_rx_bds << RDMA_RING_SIZE_SHIFT |
-			  RX_BUF_LENGTH, RDMA_RING_BUF_SIZE);
-    ...
-}
+b53_serdes_read_blk() ignores errors from both the BLKADDR write and the
+data read. If b53_mdio_op() fails, b53_mdio_read16() returns before it
+writes *val. That happens when the page or address write fails, or when
+the completion poll times out with -EIO:
 
-Here the boundary would be whatever the reset default or CFE left. The
-probe comment notes that CFE leaves RX DMA running.
-
-If that boundary is below 2044 bytes (32 byte RSB + 2 byte pad + 2010 byte
-frame at max_mtu), would full-size frames be split and dropped as
-rx_length_errors?
-
-If it is above 2048, is the UMAC_MAX_FRAME_LEN truncation the only thing
-that keeps DMA writes out of skb_shared_info? At SYSPORT_MAX_MTU that
-leaves no margin.
-
-If the buffer size is fixed in hardware for this RDMA generation, could a
-comment say so?
-
-[ ... ]
-
-> +static int sysport_stop(struct net_device *ndev)
-> +{
-> +	struct bcmbca_sysport *priv = netdev_priv(ndev);
-> +
-> +	netif_stop_queue(ndev);
-> +	phylink_stop(priv->phylink);
-> +	phylink_disconnect_phy(priv->phylink);
-
-[ ... ]
-
-> +	/* a pause frame can stall TDMA, reset UniMAC before draining */
-> +	sysport_umac_reset(priv);
-> +	if (sysport_dma_stop(priv))
-> +		sysport_leak_rings(priv);
-> +	else
-> +		sysport_free_rings(priv);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-In sysport_stop() the MAC TX path is disabled before TDMA is stopped:
-
-sysport_stop()
-  phylink_stop()
-    sysport_mac_link_down()   clears CMD_TX_EN | CMD_RX_EN
-  sysport_umac_reset()        pulses CMD_SW_RESET, TX stays off
-  sysport_dma_stop()          clears TDMA_EN, polls TDMA_DISABLED for 10 ms
-
-bcm_sysport_stop() in bcmsysport.c drives the same UniMAC/TBUF. It
-disables TDMA first and drains while MAC TX is still enabled:
-
-	/* Wait for a maximum packet size to be drained */
-	usleep_range(2000, 3000);
-
-It clears CMD_TX_EN only after that, and its enable/disable polls wait
-much longer than 10 ms.
-
-Can TDMA get stuck mid-packet here because the MAC is already disabled?
-Could it also need more than 10 ms to drain at 10 Mbps, or while the
-partner is asserting pause?
-
-If sysport_dma_stop() times out, the rings are leaked while the ring
-start, CSB address and ring enable registers still point at them. The
-next sysport_open() runs the same sequence before sysport_hw_init() ever
-issues the TOPCTRL flush:
-
-	/* a pause frame can stall TDMA, reset UniMAC before draining */
-	sysport_umac_reset(priv);
-	ret = sysport_dma_stop(priv);
+drivers/net/dsa/b53/b53_mdio.c:b53_mdio_read16() {
+	ret = b53_mdio_op(dev, page, reg, REG_MII_ADDR_READ);
 	if (ret)
 		return ret;
 
-Once this happens, does the interface stay unusable until reboot? The
-enable polls in sysport_hw_init() use the same 10 ms bound.
+	*val = mdiobus_read_nested(bus, BRCM_PSEUDO_PHY_ADDR, REG_MII_DATA0);
+	...
+}
+
+b53_serdes_read_blk() then returns the uninitialized stack variable value.
+
+Can this write garbage into XGXSCONTROL? ctrl comes from that unchecked
+read. Every bit except START_SEQ is then written back twice around the
+PLL sequencer restart:
+
+	ctrl &= ~XGXS_CONTROL_START_SEQ;
+	b53_serdes_write(..., SERDES_XGXSBLK0_BLK, ctrl);
+	...
+	ctrl |= XGXS_CONTROL_START_SEQ;
+	b53_serdes_write(..., SERDES_XGXSBLK0_BLK, ctrl);
+
+The skip check above depends on the same kind of read. If the MISC1 read
+fails, the garbage value may still satisfy (ctrl & MISC1_FORCE_2P5G).
+b53_serdes_53134_config() would then return 0 to phylink without
+configuring the SerDes. The IMP port stays at reset defaults and passes no
+traffic.
+
+The block select and the data access are two separate writes. Suppose the
+BLKADDR write is dropped but the data write succeeds. The data then goes
+to whichever block was selected last. This sequence switches between
+0x8000, 0x8300, 0x8340 and 0xffe0, so the write could land in an
+unrelated SerDes register.
+
+The data phase in b53_mdio_read16() has a related problem.
+mdiobus_read_nested() returns an int, and an errno such as -EIO becomes
+0xfffb when it is stored in the u16. That value has SGMII_STATUS_PLL_LOCK
+(bit 11) set. Could the lock poll later in this function, and the skip
+check above, then report a PLL lock the hardware never reported?
+
+	do {
+		ret = b53_read16(dev, B53_53134_SGMII_PAGE,
+				 B53_53134_SGMII_STATUS, &sts);
+		if (ret)
+			return ret;
+		if (sts & SGMII_STATUS_PLL_LOCK)
+			break;
+		...
+	} while (--timeout);
+
+Should b53_serdes_read() and b53_serdes_write() return errors here? Then
+b53_serdes_53134_config() could fail the pcs_config call instead of
+returning 0 with a misconfigured SerDes.
 
 [ ... ]
 
-> +static const struct ethtool_ops sysport_ethtool_ops = {
-> +	.get_link		= ethtool_op_get_link,
-> +	.get_link_ksettings	= sysport_get_link_ksettings,
-> +	.set_link_ksettings	= sysport_set_link_ksettings,
-> +};
+> @@ -156,7 +272,18 @@ void b53_serdes_link_set(struct b53_device *dev, int port, unsigned int mode,
+>  }
+>  EXPORT_SYMBOL(b53_serdes_link_set);
+>  
+> +static unsigned int b53_serdes_inband_caps(struct phylink_pcs *pcs,
+> +					   phy_interface_t interface)
+> +{
+> +	/* the BCM53134 IMP SerDes is forced to 2.5G, no in-band AN */
+> +	if (pcs_to_b53_pcs(pcs)->dev->chip_id == BCM53134_DEVICE_ID)
+> +		return LINK_INBAND_DISABLE;
+> +
+> +	return 0;
+> +}
+> +
+>  static const struct phylink_pcs_ops b53_pcs_ops = {
+> +	.pcs_inband_caps = b53_serdes_inband_caps,
+>  	.pcs_get_state = b53_serdes_get_state,
+>  	.pcs_config = b53_serdes_config,
+>  	.pcs_an_restart = b53_serdes_an_restart,
 
-[Severity: Low]
-bcmbca_sysport_probe() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE.
-sysport_mac_link_up() then applies the resolved rx_pause/tx_pause.
-However, sysport_ethtool_ops has no .get_pauseparam or .set_pauseparam
-hooks.
+[Severity: Medium]
+b53_serdes_inband_caps() now returns LINK_INBAND_DISABLE for the
+BCM53134, and the commit message says in-band mode should still work
+by polling the SGMII status register. b53_serdes_an_restart() has no
+BCM53134 check, though. What happens when the CPU port uses managed =
+"in-band-status" with 2500base-x?
 
-Without them, ethtool -a cannot report the pause state, and ethtool -A
-cannot turn pause off while the interface is up.
+phylink_parse_mode() sets the Autoneg bit in pl->supported, and it
+ends up in pl->link_config.advertising. b53_pcs_ops has no
+pcs_validate() that would clear it. phylink_pcs_neg_mode() then picks
+PHYLINK_PCS_NEG_INBAND_DISABLED, but pl->act_link_an_mode stays
+MLO_AN_INBAND. phylink_pcs_an_restart() checks the Autoneg advertising
+bit, phy_interface_mode_is_8023z() and act_link_an_mode. It does not
+check pcs_neg_mode. So on start the path is:
 
-The comments in sysport_open() and sysport_stop() say a pause frame can
-stall TDMA. Should these hooks be wired to
-phylink_ethtool_get_pauseparam() and phylink_ethtool_set_pauseparam()?
+phylink_start()->phylink_mac_initial_config()->phylink_major_config()
+  ->phylink_pcs_an_restart()->b53_serdes_an_restart()
 
-[ ... ]
+That sets BMCR_ANRESTART in the SERDES_MII_BLK BMCR right after
+b53_serdes_53134_config() forced the SerDes to 2.5G without in-band AN.
 
-> +	ndev->netdev_ops = &sysport_netdev_ops;
-> +	ndev->ethtool_ops = &sysport_ethtool_ops;
-> +	ndev->max_mtu = SYSPORT_MAX_MTU;
-> +	netif_napi_add_weight(ndev, &priv->rx_napi, sysport_rx_poll, NAPI_WEIGHT);
-> +	netif_napi_add_tx(ndev, &priv->tx_napi, sysport_tx_poll);
+The early return in b53_serdes_53134_config() makes this worse. If CFE
+left the PLL locked at 2.5G, the BMCR is never rewritten, so whatever
+ANENABLE state CFE left there is still set when the restart bit is
+written. Could that disturb a link that was already up? Even when the
+full sequence ran, this is a register write that contradicts what
+b53_serdes_inband_caps() reports.
 
-[Severity: Low]
-This isn't a bug, but NAPI_WEIGHT is 64, the same as NAPI_POLL_WEIGHT.
-Could this use netif_napi_add() and drop the private NAPI_WEIGHT define,
-the way the TX NAPI already uses netif_napi_add_tx()?
-
-[ ... ]
+With the fixed-link setup from the commit message,
+phylink_autoneg_inband() is false and this path is skipped. Should
+b53_serdes_an_restart() return early for BCM53134_DEVICE_ID, the same
+way b53_serdes_config() and b53_serdes_get_state() do?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216214012.273316-1-wafgo01%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216220536.320251-1-wafgo01%40gmail.com
