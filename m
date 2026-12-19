@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797695510;
-	b=EMMIB5pHb1y31Ix4kN6wT2M+eBVAxD8I3NAjfO5pxa/cfDauuQCSD5B7jZ6dRT5gvIif
-	 H3xaxE5lhDDGoc1ex2GeS5mwEHSfMhL/W21qIHLtz3eTBDp1Qk1s+aOoxM4U7hyYr45e/
-	 BQgvXPTZPn4kmFUTxDr8LXmyad2Qs4gj3G5G4v4TXcvRhNmkEasbG89CWktRj0BT+ViCs
-	 QwNbidgH+BQn00ZllPqYDBoX1VIhInuvAvLQuj5JymK++upRP1JrrkNkJRJFc03ILwFxG
-	 psO8pONseiNGH4R9/CX24L0/V7RZY6o3eJb+b8SSTcMVc+jU/XMI2cqIikze6z2+ngQ==
+	b=hKgB9uOsex66xtNefi35tlbXCEYX/eXEgW9OmSBbsCnnI4my+MZxrsAmlH24VSg+gNuh
+	 np29cBDDzWUtUYdCOAAZQroxmwB16u0Si1RT24ulWDnWmiK/OPevhJg0RYfndJRf4qxr2
+	 iZsFkwxGbO0MNkOCKCHR6JEnpNSBbgL2lOqQHiFfl4rnsUscIuxx8TwGiu+xdj6+xPFcV
+	 /1tayMcgTyV9EDGlVbuqbxqMJdWTdRzC89CB/ItifbDlXBjx3g7Hc/k0Vz9URZsis90PH
+	 /Cl8KecKTjL+T1IM8NEyzVjN3drEaPqwdqnS32KuD1/KpbOGi23V/YJ8o1Ez43lTlUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797695510;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
-	b=FkThU/uY7FD/EkutMLMNXwHvH7UPItQFE1AYXAjNfOrAjVxD1GpoJYJRW+DZYNOOIfT/
-	 zEX+HUWmQaw7fBG6xMF9jSG5F1RP4YjgeeGHfZglWVWLHVRUqnRDK60JMLP+AEUDGsjQC
-	 a+igM8bHq/wIxu+UH66bRbgHtG93bscdnilTFsRG0zSMtgD7FO2LzEnIzjSSa3EfZSCpR
-	 YmMU3G4u/s1UTCRb3V+epG8ZAlJaT8/YzNQw3A/GQZIxTw1UZ/whKk8xwKbvSGO5Yi1t+
-	 CSCOn4d0MMU1xFjqViVVXpURyaOqPeEOtrpPPiPYgqzLTcQbCSPOmpR87p7QJM7ixtA==
+	bh=rgp1IQ5Awj1mQSqUUyEFHijCwY4EMqu2qWW51dDh53o=;
+	b=y337zUZVyGCqxzIy83gUp7LC9jo+q4+UtlS3tRz0R6oFbrhrGINh2Q9M4JLdYrkmSqMk
+	 84gZHCMr2Bl369AvV8+tQcqDVr4HBXLooUVsh0B3ISaanrPMNTnalMzF2ms7k79Kq1Cwa
+	 cJEoCQiUAEg4aLIxXcNhMu7/WndNCCn1GZEgINsHtK0MEo9PTnykPpM4n0NgNnR0jW+BV
+	 6Hjm3HZn68G9kF6PIPt92b4SqIcC4WRq3AlepccjleR4km2PnOA+PMj5AfA3YWZisxJ6n
+	 KXbXu4EYnEAH5B1EVwmiiODoGulyP3EdDtKznufLRFnG45hwSVHJrjZRHCEvWCu0wSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/QfkL4X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354D7606A686;
-	Sat, 19 Dec 2026 15:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35462606A685;
+	Sat, 19 Dec 2026 15:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VinPQ8cK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625B61F000E4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/QfkL4X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456D61F000D9;
 	Sat, 19 Dec 2026 15:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797695509;
-	bh=uEmPWalBr0GH8qaZE0q7yx2l7Dqd2m8KDSBxM/PQLSM=;
+	bh=rgp1IQ5Awj1mQSqUUyEFHijCwY4EMqu2qWW51dDh53o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VinPQ8cKEx0ytxS5grnz/38SSlg1xiAkKjpjMHiMoyp66kQd2D8Re4kEKbfRyqfM0
-	 onTa0NiK30tTI++OxskftifYcA+IbcPmyaWWyhvDD46sUVJecL5aCB3aQIxa1s4XXb
-	 jb0WqBHgJ+9C494GSNCa6XIRDD5WklbOf8O6zfjSq3UXhu7apzpj9anTrn6e9eqa3J
-	 l5ZWj1IM2a/QLgvnWB+SU9/3dO1QmK/jGHXGZLPtrYXCuRCDtBclKwiKKPRVsesu/i
-	 zK3n0PQozd3nIh1DKFP45kqb8oRata3SIk+SCMpe7JGWJr1xDIz/ctb0qPU8aU3gKy
-	 dfXmbtMTz+fpg==
+	b=K/QfkL4XTHWlgCv1mJOKRrtA4rJf/Wmh5Rx2PBDom5QMT97TOhdYGj+yTklWjWXRs
+	 lKNFc1hxMDk/M2oHfWL63JxZ/hjlkxOQpgC581YNJvincFS+EAnEUAqDxT/4VuhGPX
+	 yO6ozQPPfdWQjBmnYygVUX21m7WdLoeMqY9NVIlJn7v+JCKink/tHWpHhcxSlrZ9+f
+	 60n/XJu9vUy4KcNkJelpY5cOJAEyOTLVVO3z4jgjpgc3QCXc2A9AVUMdChUrWaHPjZ
+	 wyQXltWrzmOFlKYKburxWGseu7x9ZysdOhHQOc8vadgSrY6xjioyahfJxMk2Gdo4US
+	 RUPu1Ecz/NIFg==
 Date: Sat, 19 Dec 2026 16:51:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-	Lee Jones <lee@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, Rob Herring <robh@kernel.org>
-Subject: Re: [PATCH v9 6/7] dt-bindings: mfd: pm8008: Make interrupts optional
-Message-ID: <20261219-gracious-venomous-taipan-44cdff@quoll>
-References: <20261218-pm8010_i2c_support-v9-0-d2559081e265@oss.qualcomm.com>
- <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, linux-media@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+	Rob Herring <robh@kernel.org>, linux-renesas-soc@vger.kernel.org, 
+	Brian Masney <bmasney+clk@redhat.com>
+Subject: Re: [PATCH 3/7] media: dt-bindings: renesas,rzg2l-cru: Document
+ Renesas RZ/G3L CRU block
+Message-ID: <20261219-vivid-orchid-chicken-f7ffb4@quoll>
+References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com>
+ <20261216-divo-ssgrlpcsrc-2954-cru-v1-3-c86c73762e16@renesas.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,33 +66,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-pm8010_i2c_support-v9-6-d2559081e265@oss.qualcomm.com>
+In-Reply-To: <20261216-divo-ssgrlpcsrc-2954-cru-v1-3-c86c73762e16@renesas.com>
 
 
-On Fri, 18 Dec 2026 17:14:05 +0530, Kamal Wadhwa wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Wed, 16 Dec 2026 11:42:08 +0000, Diogo Ivo wrote:
+> Document the CRU IP found in Renesas RZ/G3L SoC.
 > 
-> Some designs integrate the PMIC with the interrupt pin left
-> unconnected, deliberately. That of course compromises some
-> functionality, but the core function of programming the voltage
-> regulators remains there.
+> The CRU block found on the Renesas RZ/G3L is compatible with the one found
+> on the RZ/G3E.
 > 
-> On this PMIC, all internal fault and alarm sources (UVLO, OVLO,
-> over-temp, LDO OCP, temp alarm) are combined into one signal and
-> driven out on a GPIO pin. That signal only works once it lands on a
-> real interrupt input elsewhere, such as an MSM GPIO or a peer PMIC's
-> GPIO, which is what the node's 'interrupts' property describes.
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> ---
+>  Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> The same sources are also what 'interrupt-controller' and
-> '#interrupt-cells' let this node report to its own children, such as
-> the qpnp-temp-alarm MFD cell. So 'interrupts' and
-> 'interrupt-controller' only make sense together: a node needs both,
-> or neither. Use an allOf: if/then/else to require 'interrupts' when
-> 'interrupt-controller' is present, and disallow both when it's not,
-> so a node without 'interrupt-controller' can't still declare
-> [...]
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
