@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674645;
-	b=30tDsURH4h9T1TFxkdWUX3wll0KlMOY8HsDvTpsYaqjxHgdqZXWUGK3VtWAZdSvz0Lw8
-	 zIu7nL0Zzelb1jR1JO1GDWjBhWcKCw1jSZeQnMAS8iLOsYGN0Nlb99TZOCicrpr8EQkwq
-	 hEb/+mJ4kTzruUQfym8JVCQX4FNSq3oPXsBmpgbArMOTbFgrW7uX8b/CC/Ia/C+KPMYks
-	 t1FgUwizn3sd3fmcP0lFxQ/sqravkKD5p5sq9yXiU9UpiznHtB7Ll6/E8Y//plwjRUfEj
-	 dEKp4LhENbcIu9xFZC7CYjyzGQq3bnFoH820R5ekTwKRqf1r6sU5T+7aAnwxyoJCFIA==
+	t=1797674741;
+	b=WiOaKCsLA1ggwVqagmPDufyhJN3P17LmIFR8VpsqT1UZx0dhu8MODX/6R58vvJuOzAvo
+	 esw3Dp2cLtcKEPChXm3So73anJb2fb+2NKzrUQxL6xKmuG8+htfXbgTq3MSf8hgwD1noI
+	 mY938kJhaFZ+TVfdBunjksO1WPptnAi83Sw83gf6C88bNwolRDXHPYrD56Ifkp8KGF32H
+	 NCC7khv55F5H0Ley1ylzc22xif14fgFp8HTRPNhl4MgzBafwnPTmvfDsTj5zcpad6TJ8Z
+	 k4Jb1Su8KpL6VNCAU+AGlRtF2sH6GyXmU7EZsgR57JsQsn0fpw3LulhL6DO4cur/ZCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674741;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=bIxEsHas8+V3/ilSjgW52tRvaxExr41Kkpq5/XWons0=;
-	b=fRgOWOzqlfgywuryildrBY8EMQoS99gqJGTLoAT2TcqyFfMDjiPy6JDRItkTcKVLlOHt
-	 HrlmXoKvlpqesdgeP4z5av85e7mO3zblEmiDJrur9O8KHulA158fKEAeGvw88y+bU0ogR
-	 fBtI+PypaZBpa++BJNXzZeO5cZoIzOeW4PiWOlxCoxE0DgSqwK4tnZoLDzN/+S5wozgQi
-	 0hJoH9+40QXRhTLRQavZw0OlEU9FvxOPJPX5a+TNHC8uCqjhyawvti3jNCiQ35bAyI8XJ
-	 K9X/Tr3mjWMXxVW7fOPHNZgUvkD88O2lM7yvX55qET3wGCj/ny/26HF1q8U/5NSZKtQ==
+	bh=WtIPeDc4l90mZGtAUhIZTTI1eMMG5aHZDrxo8Ipac7E=;
+	b=2hvvjQiqtyiJ/BsbgxXyksuOPqFxy5KkNDoIXUdVSUYlCjZzLd+tRasGA3HKYy6INMY/
+	 SQTPyQZfnfxllnzXTgYEYCchAWaqC2W1DbTjH3f1QgSufjlZn/xF6ZUnQPW9RB6Fx3JHw
+	 wzMTopf6ygUNHMa70WrsHKZtgfxURSayOZuUu1tcMW3g9gnOu3r4p/4uk8XHrnVhIBfUc
+	 rrMu4d2RHMRYoqInQJPBGlLoRFjUEVaqQF6TXsVX2TRzL6rF3if7Usez4hO8b3DNO5hQH
+	 CXWlVNTBEibb8v/vGOQPDJMBuhSsbNkyh+LFQ4vA8IGfjHRCGA/vZLHl3M49q08rMsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV3eMSci;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWreZcf1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59A8606A32F;
-	Sat, 19 Dec 2026 10:04:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037F4606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 10:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV3eMSci
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE541F000D9;
-	Sat, 19 Dec 2026 10:04:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWreZcf1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52971F000D9;
+	Sat, 19 Dec 2026 10:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797674645;
-	bh=bIxEsHas8+V3/ilSjgW52tRvaxExr41Kkpq5/XWons0=;
+	s=k20260515; t=1797674740;
+	bh=WtIPeDc4l90mZGtAUhIZTTI1eMMG5aHZDrxo8Ipac7E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bV3eMSciywZF2BKpzxcr8yQFV8CqtNxOjaKxeRVeq1FTdCsU9GlExVy7xsIxgOLcM
-	 QIQ0zYDaoRKUVc0j7fYA7r6Ynbrl4FKSxorUi0UYNo430rXzCLzC9Ytm9Boqm/WNLp
-	 G/bHeDnQ8prfPGL6nutpjv2LD2zZ1f/OZCU3ZwFTWeDnD00WA+EshYjzB8oErC8xBT
-	 3A9kedukpYV9mBvSEmz8vbSbe3GNbZ9N5KIjSreips7pPqaPpI15fGQan0cpfbc+WR
-	 WpI4GABRpLDZoP0m2X4eHHKbQ0E921KEfvRnfOHRuGrfXtGGveroiKhlHqvmB8vBw6
-	 2vPt6e1Nt/OBw==
-Message-ID: <sashiko-outbox-279316@kernel.org>
+	b=gWreZcf1U9UfinyGo1JGQHSAYk7XPp0jKLdjQipJMFK6Qyb3w8xHoLBsLrgFLltNF
+	 hR5bOo3kW6tI70rGXE+OIzFRGTF4YQE7hYG0lyb4VEdGmA7kB5b0QyEu45IoXXPu7x
+	 q5w14sZht8UA/cOJ6ylIKHgWI8RlNOiXxm3NR/se2Ba2rnpS6hLLiWmPdV1dzR2rEi
+	 sE0ep9CBn2GdSy64tEdjil72021uV2bw0pGrN7AT/F45PiLXRBbb4QvmA54yREPDlj
+	 +KPkkq3qI24Xx5Wwf6+oVEyJVbSwjAP6Sen57pIub19IllBRabr5iymxV6aGwmnnAG
+	 NyNGFTi1PnbJw==
+Message-ID: <sashiko-outbox-279318@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] dt-bindings: leds: issi,is31fl32xx: add support for
- is31fl3236a
+Subject: Re: [PATCH v3 1/3] dt-bindings: iio: adc: microchip,mcp3201: add
+ MCP3302 and MCP3304
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jun Yan" <jerrysteve1101@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261219095622.112833-3-jerrysteve1101@gmail.com>
-References: <20261219095622.112833-1-jerrysteve1101@gmail.com>
- <20261219095622.112833-3-jerrysteve1101@gmail.com>
+To: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261219095752.9193-2-me@jakkapong.dev>
+References: <20261219095752.9193-1-me@jakkapong.dev>
+ <20261219095752.9193-2-me@jakkapong.dev>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,57 +61,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 10:04:05 +0000
+Date: Sat, 19 Dec 2026 10:05:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dt-bindings: leds: issi,is31fl32xx: allOf excludes
-  issi,is31fl3206 22kHz PWM
+- [Medium] dt-bindings: iio: mcp3304 fallback to mcp3302 aliases
+  io-channel indices
 --
 
-commit a9bbf8547a0dd98fcaf52a260a9c5a2830291fd0
-Author: Jun Yan <jerrysteve1101@gmail.com>
+commit a0e1d5c0c71e606bc24ebb3deeb2df962ec7f2b3
+Author: Jakkapong Saksrisuwan <me@jakkapong.dev>
 
-dt-bindings: leds: issi,is31fl32xx: add support for is31fl3236a
+dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
 
-This commit adds the issi,is31fl3236a compatible string, its datasheet
-link, and the optional issi,22khz-pwm boolean property to the
-issi,is31fl32xx binding, restricting issi,22khz-pwm to issi,is31fl3236a.
+This commit adds the microchip,mcp3302 and microchip,mcp3304 compatibles
+to the microchip,mcp3201 binding, with microchip,mcp3304 falling back to
+microchip,mcp3302.
 
-> diff --git a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml =
-b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-> index 79b3f73c84e18..e02c284af7dc6 100644
-> --- a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-> +++ b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-
-[ ... ]
-
-> @@ -64,6 +72,17 @@ patternProperties:
->        - reg
+> diff --git a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.=
+yaml b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
+> index 18108f0f37319..cf8e7b2bfcc89 100644
+> --- a/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
+> +++ b/Documentation/devicetree/bindings/iio/adc/microchip,mcp3201.yaml
+> @@ -14,20 +14,25 @@ description: |
 > =20
->  allOf:
-> +  - if:
-> +      not:
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              enum:
-> +                - issi,is31fl3236a
-> +    then:
-> +      properties:
-> +        issi,22khz-pwm: false
+>  properties:
+>    compatible:
+> -    enum:
+> -      - microchip,mcp3001
+> -      - microchip,mcp3002
+> -      - microchip,mcp3004
+> -      - microchip,mcp3008
+> -      - microchip,mcp3201
+> -      - microchip,mcp3202
+> -      - microchip,mcp3204
+> -      - microchip,mcp3208
+> -      - microchip,mcp3301
+> -      - microchip,mcp3550-50
+> -      - microchip,mcp3550-60
+> -      - microchip,mcp3551
+> -      - microchip,mcp3553
+> +    oneOf:
+> +      - enum:
+> +          - microchip,mcp3001
+> +          - microchip,mcp3002
+> +          - microchip,mcp3004
+> +          - microchip,mcp3008
+> +          - microchip,mcp3201
+> +          - microchip,mcp3202
+> +          - microchip,mcp3204
+> +          - microchip,mcp3208
+> +          - microchip,mcp3301
+> +          - microchip,mcp3302
+> +          - microchip,mcp3550-50
+> +          - microchip,mcp3550-60
+> +          - microchip,mcp3551
+> +          - microchip,mcp3553
+> +      - items:
+> +          - const: microchip,mcp3304
+> +          - const: microchip,mcp3302
 
 [Severity: Medium]
-Should issi,is31fl3206 also be allowed to use issi,22khz-pwm?
+Does falling back from microchip,mcp3304 to microchip,mcp3302 break the
+#io-channel-cells =3D <1> channel index mapping?
 
-In drivers/leds/leds-is31fl32xx.c, is31fl3206_cdef sets
-.output_frequency_setting_reg =3D 0x27, so is31fl32xx_parse_dt() supports
-issi,22khz-pwm on both issi,is31fl3206 and issi,is31fl3236a.  Excluding
-issi,is31fl3206 here will cause valid DT nodes to fail dtbs_check.
+In drivers/iio/adc/mcp320x.c, mcp320x_info has no fwnode_xlate callback,
+so __fwnode_iio_simple_xlate() indexes directly into the channel table.
+On 4-input parts (mcp3204_channels), indices 4..7 are differential pairs,
+while on 8-input parts (mcp3208_channels) they are single-ended inputs.
 
-The commit message also states that issi,22khz-pwm is supported only by
-the IS31FL3236A and should be updated to match.
+If an MCP3304 node binds via the microchip,mcp3302 fallback, consumers
+referencing io-channels 4..7 silently read differential pairs on inputs
+0..3 instead of failing.  Consumers referencing indices 8..11 for
+differential pairs on inputs 0..3 fail with -EINVAL.
+
+Existing 8-channel parts in this binding (microchip,mcp3008 and
+microchip,mcp3208) do not fall back to their 4-channel counterparts.
+Should microchip,mcp3304 be listed as a standalone compatible in the enum
+instead?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219095622.1128=
-33-1-jerrysteve1101@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219095752.9193=
+-1-me@jakkapong.dev?part=3D1
