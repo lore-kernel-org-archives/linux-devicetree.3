@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696378;
-	b=BX6iqav59yC2Vv8BfJ5BcfweHzPPom23D1j2ZW5Wb00sywaUxBgycqshy74PnWVdbOYG
-	 TS4z1/arBGwAw04/FRYN2mTPUhfjzvr3qDV18XyQ5/rSFm5Fzkk9Et8dEFhc5chtFtqHs
-	 Yjohf+h11PxofU7fa/iQdp/Zxp/bC6KjXjStdwrGiba7ve0Gx9ERyLdgjVa8KIdPlznfr
-	 gLjCjoTlcrhQ94TmL7xrUQyHTVVV8HlLSA/acHHX4yiq+FDu1sZydUisLEso7Z84/FTMc
-	 Zh0yYQ9IQPpo/BdJ0QyDsPrMFwzoNPEuLNy+TWT0MkrMuPpLO1ZR4svt71nln9iSKTA==
+	t=1797696379;
+	b=X7sa2PNMEJLf3biFaELYwWP4C/T+JrOHyxuRSRkr8MmrX/b6OuxiDmcSS31kVCc3bBtV
+	 6tz18S6NkDSbe6z24A8uUqfKO3Sq5cfkXiCfYmaofoBskP1Pdt2OU90ZlX3UaDElJftPW
+	 tiJ8Pz89EreABrz9HbXL6i2/ZFaXbdk7ZmgFNUX0+PL7nt0zdRs63Di7BFJdGx4mamYHR
+	 dJWcu3CUBzPZUICOinipOHrnJrviWBBjqHHKborJp2F8mflg0yetqVjaHyDmtNWuBUUtF
+	 Juu9o+syPCKJCn+IFr5Pt194XDBgyaUObECgu4QV5j1313CXYiw2BsY/vBzUtq8EOFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797696379;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yyM3G5mlkKLTzX0t64IaDraUemAEfeOPX6eewPgo25U=;
-	b=0nyj9a9bvzbjy7087w9f9aeXUJvdkxBegCgkVzW4y7OhaxIdAVCyGlHS3ScgmR8zT47O
-	 Z3t/xDwrMtWzojISJ7F49c3M75tMAnYX8F5oe+a2vFzxewI5e58K0IfjcPdYgCBp/W1i/
-	 fMogEZJGIFWZ8OzFaXS92LgtSjWs7AJh+iE5dDpyJGHAURA4UuDqLZgQh+V1F5isz/8SB
-	 F8UnZ5Nu+l5KDiTx6pQjZJ7hYSFBb5YksiPowNnUfEaqTRyQsKW6ixy+0FI7DcR69sfj0
-	 9CL+eSPGkG4nSDKCEWhWekSTi91zeb8x0B59T1acNe7i9lfM0/1rMwBuePzZUgEjChA==
+	bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
+	b=o7w6BwuAN9vE+vwf06pRmvWCtXCeOItOEsGMUB7K8aiNKOlgXeUib4VO/yXooTxA4IUV
+	 wjzX75mVxdmNORu+VCaqwI7wMBQuF9hXey2GMSWnJR8kiQhQqGkaZ+1uMGsUtmvluIjv4
+	 i/gGtKnozplR5xV0kO6mWwVwcOUC1kYkewx54W+vE9dAyB0r4QcMfy8uIICl6Et3g58FH
+	 /ohxayor5Gq5d/PLlvUnIAR7nVgFZU+eU9oKJlErGwyWPhBIAzED9iglx75mu3mb21Wlm
+	 k1JYdS9kTDzXKdDfNP2m1JarlhluDzTEvkPlqh6Jxk6+pV9TXawiGT3paNxpg83kj/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPPNnItv;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS4k+PH8;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107D6606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107D6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399E6606A680
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 399E6606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPPNnItv
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso4421033eec.1
-        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 08:06:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS4k+PH8
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso5105503eec.0
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 08:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797696377; x=1798301177; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797696378; x=1798301178; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yyM3G5mlkKLTzX0t64IaDraUemAEfeOPX6eewPgo25U=;
-        b=vPPNnItvRoxp8l2ICYTvCms6jt6YOKpbUmleyCfyVK5YZ5OAf4sLAxrZBgMXHtVCtN
-         5eD0MukHBCGUslD5uFiEuzvZU5+QVjg8jQcFExBoN+QGX/VSQmCSHN0S239+xeQaMzrX
-         6mcD5fETp9DIGpkLbsFc6s8y1QpsNE2zINr1LSg2iGt4XhCE2DRrk1Rj4BnGxBeFyyFS
-         gopjBc7tXwT7ew6J+zHgd4EtR7tesnWV1/i2iMjgdVtiIKRlwJkTe+CnFEfi7PZqwu3R
-         uPha4/y/owIlN4+2IqFuuxRIRUE6Kp/v32AZei3U1oK7orMAwM+7J8WSl2gKnfvGqdhY
-         QPkA==
+        bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
+        b=jS4k+PH8/fVq9YrNVXRb9mhZbGs/0AfN0yUiprpfzctIQje6saJ3psWRkmdofZ/o2c
+         4Y4ZZvHriL0jGcmTzyNP5IHbX1B7f8jUrl4OAKHf7+iaKsJNza2WXyCK6fu/se8G56o+
+         Q65lpiAUK8+FfIUlKkFh7b8fYh9FdWKlxzjINNgQiGgtwgzMTfGYYGfs+5N2ES+WosJI
+         Hx/h425WmaRDrbUcblX+XGb4Anv5Q3GlxUbxdGsaE8DigxhDYwtcjEIUXAmD72X9Bolr
+         34ICo+Nt9g5h/fdxotlo+cEtXpdMP4BC55v5JSu+IO9aRTD8fs/tkqFYlkX79PEuH82L
+         ha9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797696377; x=1798301177;
+        d=1e100.net; s=20260707; t=1797696378; x=1798301178;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yyM3G5mlkKLTzX0t64IaDraUemAEfeOPX6eewPgo25U=;
-        b=ns8LH461DUwKyZzc6X/b4FeWH3LdPYY4/g3HDLV67FMrSzv5Wujzwdy1Bx16+9vBIf
-         gJQLJwLdoxgKBS9qrd3a0Zy4laGTnlJpMs2NSsqW/ea6bmFdApPUWXHYLwoi0f0DjaIF
-         rDj65R54hsiw0VcxytG7OoYinV/6BAD43Qa5g/hhX8ltzCFNhWjBvnQcfh/Xm15mXxXO
-         KlRyqU5IrcvQXpSwtALNHxXbzp7OnX6F+Z5oA4Qvrn4FOq+XPod1BdL/ZH5Zy/pfr0vT
-         1KJJnNIRnOmjVSr6rI/2fM4OaB6KmlmYr9q+VuUgo9sPG3EMRk8TtLlpH+TW8/nCFfBk
-         IA4w==
-X-Forwarded-Encrypted: i=1; AL+hErGD6r2nZC8vSFZTKGo7XQNfrWkPq97kS6Rj8zB4FWQxKsQR6ONtvwXTQDEcnoKRZ5qUX6aeu7A7y1Nn@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR4bSqs/kJPrWXXqIJ63T+Fb7b3vUqwthCzS57uen/LKH8zIRy
-	5bApPqNGljAf/ElRaDbJmwBFBt2Xx4WONujl+m7j2rBU+UVUEBvJrOEMCPhh9Akn
-X-Gm-Gg: AZFdTZddYK6Ripl7rUadcwq4TpCwU1VRVcXvYbIb21Gi4hQrpuV5050FA+g7URMGYW3
-	DfvzelneS3sMTSy4Lh+9ziC9TzANbWoe2a6cte/vo+m7ODUC/JBR1pj/4CXT3FhWJCZlWgSxR9v
-	zwCgGsti702kRJSFwddzTW3jDS9Z2ErlHOrNZZBPZqTqxiULnzCNglV/06ZnimTmByiAO+mu/HA
-	NZ9BIK8mux7T9j0vJvNRIWgzfOIhiLfsqpGaXGfxQawRiln3KpqqAT1ZFW9Ox27+vwLQOAohV69
-	mjvyG8rF2YZKq2L2+hZzGCbw4AoQMc625bqoxQalRTGlQtDM7H//T4XBkaOlOA8CFkWGazNOpln
-	ytRAcirhmqcZd6605C4hLWu7Xj72wxqnt3+yhm+TyajEEXpaepEEWsHC0cOWeU5DVb8OKeCUM9g
-	yiWBFYC5Z1UqiAlCK9WtKwkkpGm0IXuu+/Q/sY803To1lCNDHd9/yN4uLRvY+NHHQPzXoxAgWGr
-	kfNbbjApfrO7liJslPn10PmA2lzDBhpGWMd40pax0KL/e+IDMe9I0DCuE/BZz265JHa02KZObQM
-	hbTcfneDWcNLawHgp9e17Kcg/w/kiN2TzM7BFoNo8ikTnYqufYapO0APYj79RfIlQd7dQaXStp4
-	FjTb+LUaCxRhrO9p9p1oH
-X-Received: by 2002:a05:693c:890d:20b0:389:aca9:1cb8 with SMTP id 5a478bee46e88-38a9d091e05mr1747139eec.28.1797696377073;
-        Sat, 19 Dec 2026 08:06:17 -0800 (PST)
+        bh=AsVq+Eh77gXZs9EGrB4a/gJVK0cW8ZT8plxqQtbJFxY=;
+        b=O4kL8w+wNL85hyZnnYrZjzN52K9rTpS36OG8ZyBu6re8iz3CAqNMiV8ik4J7QwrZ/Q
+         62N+IDRc090ZBFozEZMz4nngmq+oqPEMZ7QVhnr6GijvtjyLX6JMv2DHX6UlXBlu6eKs
+         A8p3xlJaP8S/uqI7AWiHofmY+s8hXSDjPlsffXfrpEGOaJlKP52OrJ5E8ADjZki3gcAO
+         bD3xVeY5Sglg6dnKVVOUABNcmXVfVz3LlOKaaT+Rykwm+h3612SR6jL8vBdo/UisJPk0
+         ud2wN0DYJPTM7aUgoPNYpmX/Gn3Igq6uolW9CPYBq7JKeDgGUMM6rtvzHyzBioTv2HbN
+         45rA==
+X-Forwarded-Encrypted: i=1; AL+hErGWDOR93dvpi7pxwYYU2XOtlphTNotuaUH2Xqiop5RLIh2s73Qmw15kroVjAcn9EDihChN/Hj7Cu9YP@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLX6lm+vX1VtQUNaYUA+9EFTLZXn8DWYzpuNVOelwOVWSdQQiA
+	FTnd4io6RxVMDyTifF9jhuY0dzijlwXfNAZMMEJmnWsYxrEmjP1w0Tw3
+X-Gm-Gg: AZFdTZcl1DZKh8zKbl8rg3UjnaaeCo2g3yPWm6eZGBfOSUTcsKY5DYmSkQpisgRqnlf
+	0JtDJ795XYmAIWdMZ+ximUYSIOQtakhJuPuS6cWGw9iKM/wlZvUz9qinf1kjM6GXUYa/0gziUA4
+	w+gOXe8EETPNd3eGh/pelDxTGalJRN8rXfi0UWBUAbqxeNs/WVySDnSWwxMJ2M8xXJpUwzbYdKb
+	4pmoxZ/x8DEar/cvzyN99mZxyqK2ycwW1+FsBYptBRDyIHaiNxe2ABXRvLagnJ7Cr7fH+w2hKNm
+	mAnRiiOLcQYeENdc5Pm9+G2xVfYX/G9td033HwNHNgODpkTiL0s1NCVefEfWuqxmDe+8Wx6rWCI
+	9FKMT5yjj9lVILAkuta1P3LjJvhoueJFoYLAfBCc+6pdJ68Tiziot8wjH7oTX+DOU7vOUC2wQcw
+	mpkzaBBSMScpnmZIus+syx3l5YEpn5IMPyQ5WqIlhB5oUyTP+E9gw6l2OpNuEWWvWQVdQirBkJH
+	xHx0JEny6Wot2MXJA+Uh/TnRtnyi2ZzOOkG6X7C2y7g7MuD3D2oKBgMsEPk7U1UUytSejFzId1M
+	EXyBd1Hm/orhzV2UvpPpWut3JIOpWqjtbHfGp1qrn91qh044PLrbwihF454sEBVZ+4Psy3Lm0So
+	OyYogOlyJw6RUhc3ad+jz
+X-Received: by 2002:a05:7301:2f8a:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38a9a024e3amr2992400eec.2.1797696378156;
+        Sat, 19 Dec 2026 08:06:18 -0800 (PST)
 Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm7640315eec.26.2026.12.19.08.06.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm7640315eec.26.2026.12.19.08.06.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:06:16 -0800 (PST)
+        Sat, 19 Dec 2026 08:06:17 -0800 (PST)
 From: Weihong Guan <weihong.guan@gmail.com>
 To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
 Cc: Quentin Schulz <quentin.schulz@cherry.de>,
@@ -96,12 +96,12 @@ Cc: Quentin Schulz <quentin.schulz@cherry.de>,
 	linux-input@vger.kernel.org,
 	mfd@lists.linux.dev,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/4] mfd: rk8xx-spi: add system sleep PM ops
-Date: Sat, 19 Dec 2026 16:05:47 +0000
-Message-ID: <20261219160550.2496966-2-weihong.guan@gmail.com>
+Subject: Re: [PATCH 0/4] Suspend-to-RAM fixes for RK3588 + SPI-connected RK806 PMIC, enable PMIC sleep on RK3588 Tiger
+Date: Sat, 19 Dec 2026 16:05:48 +0000
+Message-ID: <20261219160550.2496966-3-weihong.guan@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-3-cb12621c1fb4@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de> <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-3-cb12621c1fb4@cherry.de>
+In-Reply-To: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
+References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -113,12 +113,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+Hi Jakob,
+
 On Thu, 29 Oct 2026, Jakob Unterwurzacher wrote:
-> Add the same PM ops as rk8xx-i2c.
+> Patches 1-3 apply to all boards with an RK806 PMIC
+> connected via SPI, which includes most RK3588 boards.
 
-Tested on an RK3588 laptop (YourLand CodeBook, two RK806s on SPI),
-v7.4-rc6 with patches 1-3, upstream TF-A v2.16.0: 5 of 5
-suspend-to-RAM cycles resumed, RTC and power key wake; details in
-the reply to the cover letter.
+Results from another such board: the YourLand CodeBook, an RK3588
+laptop with two RK806s on SPI (its device tree is in review on
+linux-rockchip). v7.4-rc6 plus the board's DT and driver patches, with
+patches 1-3, Sebastian's dw-rockchip system PM v9 and inno-usb2 v5;
+mainline U-Boot v2027.01-rc4 plus board patches; upstream TF-A
+v2.16.0, no Rockchip BL31. For the NVMe, the PCIe SMMU is disabled in
+the DT and the kernel runs with pcie_aspm=off.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com>
+With `rtcwake -m mem -s 180`, 5 of 5 cycles slept about 2.5 min each
+and were woken by the RTC (HYM8563), the NVMe came back every time; the
+power key wakes it as well, and its press is reported after resume
+without "Failed to ack" or "Failed to read IRQ status". CPUs 4-7 were
+offline for these runs, see below. Tested-by sent on 2/4 and 3/4.
+Resumes also log "xHC error in resume, USBSTS 0x401, Reinit" for one
+idle xHCI controller, which I don't think is related.
+
+No tag on patch 1: the power key does wake the board, but
+/sys/power/pm_wakeup_irq stays empty after it. Mainline BL31 enables
+every GPIO0 interrupt as a wake source (WAKEUP_GPIO0_INT_EN), and the
+RK806 interrupt is on GPIO0, so the key wakes the SoC whether or not
+Linux armed it; these runs don't show anything about patch 1. Happy to
+test its v2.
+
+> 1) Upstream TF-A does not complete suspend-to-RAM on this board yet, so the
+> tests used Rockchip's BL31 (rkbin v1.47), configured through a small
+> out-of-tree driver. The plan is to get suspend working in TF-A instead.
+
+Upstream TF-A v2.16.0 does complete it here, with one catch. Since
+d2d6928641 ("feat(rk3588): report actual measured PVTPLL clocks", in
+v2.15.0 and later) the SCMI CPU clocks return the measured PVTPLL rate,
+which is never on the OPP table. At resume, the first A76 CPU (CPU4
+here) starts its cpufreq policy again before the SPI controller has
+resumed; the cpufreq core's initial-frequency check (cpufreq-dt sets
+CPUFREQ_NEED_INITIAL_FREQ_CHECK) moves it to a table rate, which needs
+the RK806, and fails:
+
+  CPU4: Booted secondary processor 0x0000000400 [0x414fd0b0]
+  rk8xx-spi spi2.1: Attempted to sync while suspend
+  cpu cpu4: _set_opp_voltage: failed to set voltage (725000 725000 1000000 mV): -108
+  cpu cpu4: Failed to set regulator voltages: -108
+  cpufreq: __target_index: Failed to change cpu frequency: -108
+  kernel BUG at drivers/cpufreq/cpufreq.c:1536!
+
+Taking CPUs 4-7 offline before the suspend avoids it. With the four
+CPU/DSU get_rate hunks of d2d6928641 reverted, 6 of 6 cycles resumed
+with all CPUs online. Reported to TF-A:
+https://github.com/TrustedFirmware-A/trusted-firmware-a/issues/203
+
+The warning is the SPI core's check for a suspended controller, and the
+CPUs come back before the noirq resume phase, so I'd expect your
+spi-rockchip runtime PM change not to cover this case (not tried).
+
+> 3) The GPU and NPU domain supplies were kept always-on. genpd powers
+> these domains on in the noirq resume phase, when their regulators (on
+> I2C/SPI) cannot be reached yet. I'm not sure what to do here, yet.
+
+Same here: four "spi_master spi2: Failed to power device: -13" at every
+resume, with this stack:
+
+  genpd_resume_noirq -> rockchip_pd_power_on -> regulator_enable
+  -> regulator_balance_voltage -> rk8xx_is_enabled_wmsk_regmap
+  -> regmap_read -> rk806_spi_bus_read -> __spi_sync
+
+The reads come from regulator_balance_voltage(), which the regulator
+core runs on every enable of a coupled regulator. Here that is
+vdd_gpu_s0, coupled with vdd_gpu_mem_s0, both already
+regulator-always-on, so always-on alone doesn't avoid them; vdd_npu_s0
+(always-on, not coupled) shouldn't reach the bus at all, from my
+reading of the code. Nothing breaks here; the GPU renders after resume.
+
+Thanks,
+Weihong
