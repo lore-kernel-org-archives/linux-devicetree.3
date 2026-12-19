@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682166;
-	b=LOnnYBzNdk8d6sYGsahGfw6C7DKosemCT9SNhfNMJzeihyzOTkIfpLJwjxs/J+BD1u5H
-	 I2tFwBJ1rGT3QJRLH9T+yv2yc+pYnUKZ+ltv64PJ6gNMh3jaAHBxFroYY+0LYrs2y784b
-	 UBCQJtTYh1DvNatKRFvYcMB9ORlGZkXiHA+47RjqUd2q9aQkXt+9zRkAtzThac0Zzeu7L
-	 FF9PR2vL/Frdb/i9HT9Q/UGQF2AcIHvjbRVu3CIi8SHo43xB5qsUowACvUY31mh0dULQS
-	 hch6Uyz4CRFyxQhgqPzIZ/kktURdwUhF1RSG1wOAKzcMUVM9ueCSdVnXue9GgeRwIyw==
+	t=1797682987;
+	b=KYC4381iC+riHBoX+AhHXhAhfb3UM9SyXSk5qlxLQckqo/clk95o/bCR2Y0MjRjL/dev
+	 zlNUeQ0EtntD+NbNmCg5bzLRsX85/mpuSzTb6aYXHf1fJ9EIQjGOM36p4iPfFPjsxoxHG
+	 ImiIyw0rv8Z+rGuvJA9LMLLj8eSvIdhr5pmzGTIQ5piTzSwgYCho44zpBU6RRXp+vgKEv
+	 D5INaztHj+5tOYuvfk7sw2jzbyptUWBI+P9ANYCNlo83CnAXJiZzUJy6vq6uyTzhZYkxd
+	 xk8Kr0VeZ8KFeB/fUVuUi+mtvwqVpI2OdYBDciSLjFHsQe7qP1wRDM/SKFY5B9u/YxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682166;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IjMERx4iM42dTXwEgCexds7MEMIlQrf5oY3lLu6O4UY=;
-	b=N2oY3VTf2fmnJ+0IbdcafrzzLVNlJUf2A59bOmZA292hwVOYoLRrYbBCdSDPMJqdOWsQ
-	 lT3uXZ4XEQtOwPzNIgebYF7r1Ktl8LvuAjdxrlYJ9O9uyKYYvQmbXX+twV138Jabq2mMb
-	 p6z7T+91U/eEv5FfDyK6MMjjF+EbuNv7YBW6vEGGEvqyt8yTj6YVMMAtR1DOiHWjwBSV4
-	 RigDihRBVF3ymjpqF8OPbT86XNZM+cduBSq82GBUmyE4LF4VbvtNCDkELKfGzn1bGo33W
-	 YRGRubzl/yVfdcMhO4cTxQ5IDbcfV4rTXfZ5X7HXiHcM1eFm40xKr2y7+J3D2MmDQtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682987;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=n/vYJH7W/KlqBr80CcRGmDK/EBbqBrTDq9Wr027+dbk=;
+	b=JOFRqBQdL4I3c+Z/aBD3wn5jZ21/NGJ1yNHyw2RgC3U/fe10UwtmE7bBL6eCaqAvc/GC
+	 933Z16pjtG6XsYsVZiVaKwpi07zZlFJO02P8Eie5kGVZi4s3s9H0ff760BP54lYZiewse
+	 vqxmmJocrBAgbT1M5fWwjmTVKdUl70zvGLbX26Tc96JGv+8ru5Kwvsl8mD3htEVgY9XRX
+	 dAZE9fvMJItjvr0qDMa8vGa14iYRo2T+fB5uCl4nDHzzd+POasjRrAMk0QO2Vwo1+Oe9I
+	 oH2LdUDLtlBsxFVH8fcCJDHTEanD6ijjAFgwn9COcqygnMLNmOFfCQ2JdJ0dd4QzeWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jp7x2Nr0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=asailor.org;
+	spf=pass smtp.mailfrom=rsend.asailor.org;
+	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs;
+	arc=none smtp.remote-ip=54.240.11.30
+Received: from a11-30.smtp-out.amazonses.com (a11-30.smtp-out.amazonses.com [54.240.11.30])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A79606A32F;
-	Sat, 19 Dec 2026 12:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77922606A32F;
+	Sat, 19 Dec 2026 12:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77922606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jp7x2Nr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73ED1F000D9;
-	Sat, 19 Dec 2026 12:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797682165;
-	bh=IjMERx4iM42dTXwEgCexds7MEMIlQrf5oY3lLu6O4UY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jp7x2Nr02sMBkFBvhmt5YRbHXHBN+/t0XkdzSdg3QsPKMLoh/xpnUX2EsUlfcDVJz
-	 /casjlSWGYdFXmEic3KH+EaW04RkqMg26iyhzDEDMPB+UCR3WeBeJbOmet2psiDP8I
-	 HnlrFBFzn40ETLgaIUqXq84YahM2qqTw9BLfvL50SclTD7NDPekRB+as4TdgRADsYr
-	 uKtBRY7RHejAdvhnvSY9jA+7BdwHljLt/36OaWBgv57HTenEUsa+tYSsACV2Sreokf
-	 pY98184+/QGxTDSG4+R3Qo88VPnsMkdZgAp+//D/Mpy13rWE9l/sOQwq+pOohhmD9/
-	 pbG+Tonuqi+0A==
-Subject: Re: [PATCH v10 2/2] can: m_can: add ti,am62-mcan compatible with
- out-of-band wakeup support
-From: netdev-bot+sashiko@kernel.org
-To: k-willis@ti.com
-Cc: msp@baylibre.com, mkl@pengutronix.de, mailhol@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, rcsekar@samsung.com,
- s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, vishalm@ti.com,
- linux-can@vger.kernel.org, devicetree@vger.kernel.org,
- krzysztof.kozlowski@oss.qualcomm.com, kuba@kernel.org
-Date: Sat, 19 Dec 2026 12:09:24 +0000
-Message-ID: <179768216439.3144.5251022450732565179@kernel.org>
-In-Reply-To: <20261217-temp-v10-2-383d4f46339f@ti.com>
-References: <20261217-temp-v10-2-383d4f46339f@ti.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=asailor.org; t=1797682986;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
+	b=UIrF4R4iiyJoYntBr2hvgkEXlAkdR/Fh/jYdPRZ83tkCJdl7vkz1yojY9bCGnC7P
+	/38bg+xp5lhjn4W/XbrO7Zi+P5qZQ0CIUegVK31s04SQWrQQMP1nWeLjW66+6qyb1qh
+	o3EQmZeF7jYzFTz8IY21r8B24ttAIsT+rh1+DJnw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797682986;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
+	b=B4F0FFIsDBZU5BGe0VgNg/jF/Nrl7OilQDRIN9mEP4kkPwsWcsVghPwI/V+LQj//
+	VCQ5D8RN2IEeO0rkAtz+N4L/TQR3aJpwxj/N/9Mqv5ADt2/cL342L+ycjoyXxFPwwe1
+	Yd7D5ww2zFFKrnwsYQypqt3Gpp5GntsNRbKDMfoY=
+In-Reply-To: <20261218-elephant-scribing-a7eee8b9452a@spud>
+References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+ <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+ <20261218-elephant-scribing-a7eee8b9452a@spud>
+X-Mailer: git-send-email 2.56.1.windows.2
+From: Arthur Saylor <me@asailor.org>
+To: Conor Dooley <conor@kernel.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com, 
+	linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 19 Dec 2026 12:23:06 +0000
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,118 +73,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
+X-SES-Outgoing: 2026.12.19-54.240.11.30
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
+> Maybe just use "nuli"?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Hi Conor,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks for looking into this and =
+discussing it with Geert. I really
+appreciate it.
 
-- [Medium] On the new ti,am62-mcan compatible, m_can_class_suspend()
-  (drivers/net/can/m_can/m_can.c:2625-2630) calls…
+As a Chinese developer, =
+I'm fairly confident that the "NL" in "NLnet"
+comes from the Pinyin =
+initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the Pinyin
+initials of an online handle is quite common in Chinese online
+communities, although I haven't been able to confirm the origin of this
+particular name directly.
 
---
+My only hesitation about using "nuli" is that I =
+haven't come across it
+being used as a name for the project itself.
 
-can: m_can: add ti,am62-mcan compatible with out-of-band wakeup support
+"NLnet" may well have started as an informal name chosen by the project
+organizer based on their online handle. It has, however, been in use
+since 2023, across multiple generations of the hardware [1].
 
-This patch adds a ti,am62-mcan compatible to the m_can platform driver.
-Its match data marks the controller as supporting out-of-band wakeup.
-During suspend, m_can_class_suspend() sets the out-of-band wakeup flag
-when wakeup is enabled, a "wakeup" pinctrl state exists, and the match
-data says out-of-band wakeup is supported.
+Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
+large user bases in China, have also adopted the name. ImmortalWrt
+already uses "nlnet,xiguapi-v3" for board-specific network
+configuration [2].
 
-> diff --git a/drivers/net/can/m_can/m_can.c b/drivers/net/can/m_can/m_can.c
-> index 16f80607e150e..8943d83ff19c1 100644
-> --- a/drivers/net/can/m_can/m_can.c
-> +++ b/drivers/net/can/m_can/m_can.c
-> @@ -2622,8 +2622,12 @@ int m_can_class_suspend(struct device *dev)
->  		cdev->can.state = CAN_STATE_SLEEPING;
->  	}
->  
-> -	if (!m_can_class_wakeup_pinctrl_enabled(cdev))
-> +	if (m_can_class_wakeup_pinctrl_enabled(cdev)) {
-> +		if (cdev->out_band_wakeup)
-> +			device_set_out_band_wakeup(dev);
+Given the existing downstream usage, would it make =
+sense to keep the
+"nlnet" prefix and clarify the description in =
+vendor-prefixes.yaml
+along these lines?
 
-[Severity: Medium]
-Can this flag the device as an armed out-of-band wake source when the
-pads were never switched to the wakeup pinctrl state?
+  "^nlnet,.*":
+    description: NLnet (XiGuaPi hardware project)
 
-m_can_class_wakeup_pinctrl_enabled() only checks that wakeup is enabled
-and that a "wakeup" state was found in DT:
+We could also include =
+the Chinese name in the description if that's
+what Geert had in mind.
 
-    return device_may_wakeup(class_dev->dev) && class_dev->pinctrl_state_wakeup;
+I'm open to other suggestions, of course.
 
-The only place that selects that state is the ethtool path in
-m_can_set_wol():
+Thanks,
+Arthur
 
-    if (wol_enable)
-        ret = pinctrl_select_state(cdev->pinctrl, cdev->pinctrl_state_wakeup);
-
-m_can_class_allocate_dev() calls device_set_wakeup_capable(dev, true)
-when DT has "wakeup-source". That creates the standard power/wakeup
-sysfs attribute. Writing "enabled" there goes through
-device_set_wakeup_enable() and never touches pinctrl, so the pads stay
-in the "default" state.
-
-In that case suspend still takes this branch:
-
-  m_can_class_suspend()
-    pinctrl_pm_select_sleep_state() is skipped
-    device_set_out_band_wakeup(dev)
-
-  ti_sci_pd_suspend()
-    ti_sci_pd_set_wkup_constraint()
-      if (device_out_band_wakeup(dev)) ... return;  /* no constraint */
-
-  genpd_finish_suspend()
-    if (device_awake_path(dev) && genpd_is_active_wakeup(genpd) &&
-        !device_out_band_wakeup(dev))
-        return 0;  /* no longer taken */
-
-The MCAN power domain then powers off and the system can enter a deeper
-low-power state. Nothing in hardware is armed to wake it, and the
-platform driver uses pm_wake_source = 0, so m_can_stop() has already
-stopped the controller.
-
-ethtool also cannot fix this after a sysfs enable. m_can_set_wol()
-returns early before it reaches pinctrl_select_state():
-
-    if (wol_enable == device_may_wakeup(cdev->dev))
-        return 0;
-
-The same state can also be reached this way:
-
-- set WoL through ethtool
-- disable wakeup through sysfs
-- run a suspend/resume cycle, which selects the sleep state and then
-  the default state
-- enable wakeup through sysfs again
-
-For comparison, 8250_omap selects the wakeup state right next to setting
-the flag in its suspend path:
-
-    device_set_out_band_wakeup(dev);
-
-    return pinctrl_select_state(priv->pinctrl, priv->pinctrl_wakeup);
-
-Should this branch also select cdev->pinctrl_state_wakeup? Or should the
-out-of-band flag only be set when the wakeup state is actually the one
-currently selected?
-
-> +	} else {
->  		pinctrl_pm_select_sleep_state(dev);
-> +	}
->  
->  	return ret;
->  }
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-temp-v10-0-383d4f46339f%40ti.com
+[1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d29a=
+abd02922
+[2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef=
+3f48676a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board=
+.d/02_network#L114-L118
