@@ -1,110 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697315;
-	b=JInhv9zN8GO0C8xTrXMR1Yb7PoqBCsRU7sIvHc6MtaTlNt8SPY4ZnBVxMeAlGpPH4/q2
-	 JtvvXsJisRJM7QjGRcH7y4nbwwn3jPSGjYvFPly3c8StctqGOVwRRiEfWZail2XkLvEQG
-	 xmlvuG8/NHQryDIH1IhowX0nvuPVRZHeWnXCsTlQMGD36tfjAaOyZUAL3w6JYC86fXEpd
-	 Ia5RYAY/pl0mlarRTo873aLhqd58YUL9vtHdzpSV0f1QDXiKDfrFXetg/J/Je3eJLlRhE
-	 MbwUIqRDTBg0jvX/qNJjoI5RdZnFgGMNpILlaR4qIXgCtvdDpSRMZC62JmdWvT80rrw==
+	t=1797698053;
+	b=Rr3e5GZSndVKx1WpOD9y8kFHqmH+wD5an03lb8WpFid4M2Q/vcZF0EFutzpkzldIh1K0
+	 gVV2qbdCwP9tmkbgAjspL4vDsR9jyan8rWiJNbtBLnNaH5/vKQUvr+5sbVQS3YIA9X7hw
+	 7sPM0BRqT7tadGaEgfwGI1zO9jvhI6o5oePyFvD8nqHk43Umc3rgrvR59a7s/jq4vSkaC
+	 3LjP6U4EhQWYImUYIw767kd5utrxZMrnyk+G1QB2Hf24RY5Kmk/gRjz60IYZRrQewxuWW
+	 tYxtzCZdh+Ce+uixH0aD8Qy2wVl+M2aUfe5DgBWGpfgZL/Fsbe61ozPzulxduOmisLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
-	b=VDqmmZ67T7m0LiMN535r0uO8lcrnh+usLuoxvubgQiJu7VukMtr5Ni1DDOSRjFcAMaiP
-	 jOMycsZstpBtVHqHga725pur7KTiAJ0ihkn2QebmNOtpbSXwZl/hC7Q6fZRiVbgkFVSCW
-	 XyoCuV6n73oLuHMlT9jD1dcghK0UK4r3My+1xEqPTM+NbF4dgl0ryQOR0D064ETu47HQW
-	 lD9v5kIzanVKw10AmuvUudCSw5mJCzqrb2JEMlMOOtO51o1u2HrJGvLwoyOnwkbv1q7lx
-	 0Qi7jfPq2WWrZjLqDGSZXCTStfXfgL1P4z9E8H0MNlZzfsLJS8BF1kKuQXoxKgVbuiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698053;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	bh=hnjKekBSg46jBvTAZ133SccW1SlDcx7A/vo4nax2fGc=;
+	b=dhgR25Dnqu0qUDq1c8w/Lle4jLGdhYePgHDeFdHeL47sk8rFlnuWx8jxO3ZxBIvY4oT6
+	 u6FlXtJWoWuCev0l4hl+ZHXqa2GzhRMzKK8NopkO+JJKBQZdB/2xuw4jKHhQfc2TNfDbI
+	 qO9GNdvE3Z5nwlZVL4bR9OsFzPif3o+OOGEfh65yki8qMiRyBm/Juwj5yZLrZZLig5u5M
+	 goMBt7E7gA/yk7UHdED/6LbwIpwWqcK6CLaTko69mrTUbH1u5H+rF3r+mZvmlaQRTfi+R
+	 prtrrcKyevDlc8VykbK2OgH5whYUXEPZourcM4gXP3JE7RVuuqiPF3I2QdUUvb/kHUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phvMO5rq;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=hz+AmYSR;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08C8606A337
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08C8606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6267606A32F;
+	Sat, 19 Dec 2026 16:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6267606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phvMO5rq
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-952c36154ceso12107585a.0
-        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 08:21:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797697314; x=1798302114; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
-        b=phvMO5rq3SyMEYR+J6HfusKyiCOz/htj79GKhrkPJZ/7mSyvF22368hzMSgKI0Xvb5
-         I3ENIdeHlY2YJPebrldcSA4bJ7m8i9GAkw4bO8fh9qk3idU/pIoeCmyaN3Wt9adX3DTs
-         8AJ9sQuxYp84o4VzcysRS0dm3mb9O6QwyR8i3H3R9o4DVAusAbS+cq/EizAhHyy9t3rk
-         5dRZHqFDz0GS/Jno4GDeLuHEt7WCljVXKvlkFkMUnllxwtQ7yGjU1goiCx/xreHlexu1
-         FadDdWFQsi9eHs8Uq5vK32Wc+47+vAHGKiKZtLtAmu92gmhqbmP3/7bA7y9pwq2km+Mc
-         UtDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797697314; x=1798302114;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
-        b=LSTSrlgDzf7wEVinlJVSCGpcfRAPhbnR2SRQQPzBtu30nV3ZI5eKsx/AL3XgVoMqbi
-         tIl8rSCe39R7n5VW49KcufPNlZ1c/iS6i1F1LVQjFCaLkYHYRwVWiZCpRkmt63doutPC
-         8OfQE5N6gE5oKS85smPh9IB13/iyhq666FZeidUAwk3Lzd2djFckJ9HcvEComDEO9YWE
-         p9iW/UNvSyzvQt70gUj9O1XAZzAsW4NZPHqmbxCVlRh2EpnHIT6XEkGAOR+RoHpJpDZR
-         mrdN3cdsLjSQNgZdDWI2F067Ds8SHG50xolc8+7FDtA3QOywzXVKVjJXI1cpAKlRH36z
-         UD1Q==
-X-Forwarded-Encrypted: i=1; AL+hErEfvfgrF65ylzb/JHLTyPTn2YkvPFfnwKpFBi5iaBm60AkRLGSfXDjGMxTbVNnRfhh0/HLEn0ZIa6pW@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvoJ9JmzMHuEdxXRphGteE/44PEu1Ltp1NjLKUrcHujUr8fO+o
-	5BvtluIuLmQ7G+regcNqO36ZObtg14la03j4V08dd1R5Iuy+/Vl30vhb
-X-Gm-Gg: AZFdTZdbdqY9MDS2a/0ZknXs+ncpVTPg9fNvklu6fYMbUoVB10amLZWJUJ9FVfHkRRp
-	vued7Cb6MeEaho2FtF2+U4zrhhPWhZOIm5meN7F6PViSYOguC06rzVdtzX/oAE5FJ8Hq+bwmKS6
-	c5YCGX1lkj8u2SIBr6CMDMDQQnarvCUQnukTwd1LFi8cVagh7Z/PS70FS4SUwZ3xABh8w8wiXu6
-	9VqnuBJVWt2VT/v/eJXWGDgd3rehGKxyP4DtVq0qg4yMgsv9dy7hK6o4YEDzeRZo2HK8RZa1Pvd
-	w65FNHrDL7SluVQzQtuQYkCgM/s3IsS8LNIRT+bXaBpiuXHjt6XNpgBaL/UK6eEUd51F9DmceB9
-	pkwZPUJfeT3Iu4FX/2LNer5pxhNRoAR/Iy0AyNa3EY7xHHWRc3oi7ABWQ4Uf/u/aGVUxFiDU452
-	Yj2uVXN1abF00uNiiMm+QP8IsaqhOY5eoafkliF6ZmXrSBl+NpL/Qj2iezLDmM//j1/8tmmzcAT
-	mDTmRLLCWu8NMuXNU8QwiSv+tfCovbCuDvF1ybxf/JvSCHeRBZheWSGLgTDP/MKjy3xutGMDn09
-	IovmQSFmJ8DfT7dVpyuy0a+yzpljjKpr1R/Ly/EeqjDE7Q4CLwd8cblWNSDeNSrIqSycqOSgNO4
-	E
-X-Received: by 2002:a05:620a:40c7:b0:93f:34b0:4880 with SMTP id af79cd13be357-951dd4bd992mr386884485a.22.1797697313589;
-        Sat, 19 Dec 2026 08:21:53 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c091:400::4:1ffe])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm156636885a.5.2026.12.19.08.21.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:21:53 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Alistair Francis <alistair@alistair23.me>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/3] dt-bindings: regulator: silergy,sy7636a: add #io-channel-cells
-Date: Sat, 19 Dec 2026 16:21:02 +0000
-Message-ID: <20261219162102.25791-4-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219162102.25791-1-pmazzini@gmail.com>
-References: <20261219162102.25791-1-pmazzini@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=hz+AmYSR
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id E8C7282FB9;
+	Sat, 19 Dec 2026 17:34:03 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id EIFOuGPep561; Sat, 19 Dec 2026 17:34:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1797698043; bh=OLpoGsDtpAonz9z6Wt/kAGIEQ3Pvodd533XPKrYjzQ8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=hz+AmYSRYFxR+uNBUW1xNWvDKxZNeF5GOQW25UTQoNo0Ku+aWCd+UdG+RY49svxPc
+	 83YUtNMVXCE19ZbzjJlEKJ2VtXk+ro+ejdqVUDPA3JlYvSbhZ1KbRpCLbdfqi+FQZm
+	 zczkvoJOkFpLVZpgTB8aeU6g78i/egoO20DppDCM++aatDWqqw26/rFPTXXB0OdvFC
+	 ybzS+uEKXdS5izjXniBfj64mw7Syut+3XTydztyV4je7SQ2+xW6tzyPO5IVyhB4foi
+	 eHr57cH+9HCcKZtw9AvCMySq6LVaPr9jTdq4wIHXTUCzMq7QMK0/OuKY0WXZbmCEFq
+	 XbjI/YuqhqinQ==
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,41 +58,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 16:34:02 +0000
+From: Rustam Adilov <adilov@disroot.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
+ <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
+ <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
+Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
+ RTL9607C tag variant
+In-Reply-To: <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
+References: <20261213174812.54542-1-adilov@disroot.org>
+ <20261213174812.54542-2-adilov@disroot.org>
+ <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
+ <18f875f55868396d0849392ec30c5b47@disroot.org>
+ <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
+ <b1a1a009f688121ac4580c3a174bf3fd@disroot.org>
+ <dda39caf-e26e-429b-b682-95c7c4bb5f5d@lunn.ch>
+ <aa325943985e5969fb1654086e7b87e1@disroot.org>
+ <6846f55f-ead8-46e4-99cf-d929558dbcee@lunn.ch>
+Message-ID: <dcd788cbf24ec11bedb4a6b2791504ab@disroot.org>
+X-Sender: adilov@disroot.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The SY7636A measures the panel temperature, which a display driver
-needs to pick its waveforms. Let it reference the sensor as an IIO
-channel.
+On 2026-12-18 16:57, Andrew Lunn wrote:
+>> I do know the basic gist is that i make a config and then run make to
+>> compile it. But obviously the config is a challenging part. I was looking
+>> through docs [1] [2] for more in depth but they are for compiling kernel
+>> for my host machine... There is make defconfig but not for realtek machine.
+>> And i can't seem to enable a specific config option like MACH_REALTEK_RTL
+>> because any attempt at make menuconfig overrides with my host's x86_64
+>> config file.
+> 
+> To cross compile the kernel, you need to set two variables. This is a
+> MIPS machine?
 
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
----
-For the regulator tree, on top of patch 1.
+Yup! The RTL9607C SoC is MIPS InterAptiv to be exact.
 
- .../devicetree/bindings/regulator/silergy,sy7636a.yaml        | 4 ++++
- 1 file changed, 4 insertions(+)
+> export ARCH=mips
+> export CROSS_COMPILE=mips-linux-gnu-
+> 
+> and you need to install the mips compiler:
+> 
+> sudo apt install gcc-mips-linux-gnu
+> 
+> for a Debian system.
 
-diff --git a/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml b/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
-index 06164d6191cd..a2e386e74907 100644
---- a/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
-+++ b/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
-@@ -27,6 +27,9 @@ properties:
-   '#thermal-sensor-cells':
-     const: 0
- 
-+  '#io-channel-cells':
-+    const: 0
-+
-   epd-pwr-good-gpios:
-     description:
-       Specifying the power good GPIOs.
-@@ -82,6 +85,7 @@ examples:
-         pinctrl-names = "default";
-         pinctrl-0 = <&pinctrl_epdpmic>;
-         #thermal-sensor-cells = <0>;
-+        #io-channel-cells = <0>;
- 
-         regulators {
-           reg_epdpmic: vcom {
--- 
-2.53.1
+I am on the Fedora so the package was actually gcc-mips64-linux-gnu.
 
+I did a test run by compiling kernel for econet using its defconfig
+and the fedora's mips compiler works as well. And then i found that
+to compile uImage, i had to append uImage.lzma when running make.
+And that is what the uboot should run from tftp to boot the kernel
+per my understanding.
+
+> If you can find the openwrt configuration file, you can call it
+> .config in the kernel sources and them do
+>
+> make oldconfig
+> make -j <CPU cores>
+> 
+> and it will cross build the kernel using that configuration.
+
+Do you mean the OpenWrt config like [1] or the generated .config
+after i run the make menuconfig?
+
+The latter has this top message
+
+# Automatically generated file; DO NOT EDIT.
+# OpenWrt Configuration
+
+Nonetheless, the RTL9607C device tree file and some tweaks to config
+option MACH_REALTEK_RTL in arch/mips/Kconfig are still needed for me
+to even compile kernel for my board. And the board-realtek too in
+arch/mips/generic/ as well.
+
+But that shouldn't be a problem compared to a proper config file...
+
+[1] https://github.com/openwrt/openwrt/blob/main/target/linux/realtek/rtl960x/config-6.18
+
+Thanks,
+Rustam
