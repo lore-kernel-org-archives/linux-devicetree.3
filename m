@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695698;
-	b=TcDk6GHlmynjm9iwG5YajzX7gzPz3Gg23SfCLQZ/ltlqYqYO1xfoKC9EY+o7tHR3F3bK
-	 bun+kdWoEGhRRGoHObSS0J0SaQR+KYA0qoYJ3xTRPUMDLG2f4uAw6+zUlEE6ICpL94p1G
-	 xFjvNHqzjMj9FY4G2ZNE6NqHkWSiag/aOKVzDkciwSegEy/Hy+qDrxLzUMzUZqF1/AgXo
-	 bTvyq6jdUskGstnZSyTJ/SGhGXTVUqmEf7sFGRSnoHizQCr8STG4Fc74PXD8DsSf21//a
-	 cNQLYkPybTlrbmoKWpZHpOXSQg4x1XDep8ioAj3WB8nVCp/n5axj2RGkwa5eWkLDvGg==
+	t=1797695708;
+	b=ezJnJCOd+EBipQlyAWXoYHeqMGEIzBWQj4gnsE+WbLTfpPrahtCLrzJMgNu6GO5qfoPR
+	 2L691pf+doJsIvNuNBV+dCd/60KXCkIwZA2leB/sc3uEgurfNjk6nNwwcZ1YkNm4Pllv5
+	 DymwxXL8lGAMxgAbHygbZ6DoQLRQ5pGeJXNNI0lBtsf6VeExRRIVt+kFjkStT/UapR51m
+	 cqP8hGwUNeq94jD0UFX8TGDYZ/XLMX5eh5KUIcmVy9cePrDD7PCeY5pYM7iBimil5Ud1O
+	 68zuB0E5WnT3jTqQhoRCRFH5+P0KpX6ds7h6z5dqOLIzoUdNzsJRQfeayXdHYzUeDMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695708;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VU/unCTvULJkibbdUswDangr9Vy+zH/DtI6TT3Ypgxg=;
-	b=FtQbP9WjE9HAWSUnm6bE/wUTLxNmVkgWuTaR1OtnhDj8sTPhBNkuPwEqFCLVRyv6ZHmh
-	 QdLY0+K2SniOcmLaCJ3qUXmCGAT1sKpqKfY4C1zZlRiBFLlcmnkYs85JYCncGdQJPtP/D
-	 QssDfCh/Tavn1NISKKFB+sCIKKBarHSR0KqJXQxFAaa3NNM8Lp9n2NY7l6QCPL03NCFgm
-	 sMI+GiZxg6R4cCWRASAiWVBRysT+zAc/3NuRNJKC7i2uc9zMd+rO9UJG3rXUuIkNAh5Vb
-	 vqYQ+5NL0k/XZ+ETphXCjMZGtBvw/6gzonFNYe8rjd7z3bLEaHn3P5qmJEBnRvW9q9g==
+	bh=MHRUmL/CAVeJERkO4iY0bl6IsPDN3hy04zgIH9NkaPg=;
+	b=v0WqX2ZMA137xLDiuTD4Nsz+oA8BN91x2sd7/HAQP0FPggzADQJ9+E8Rj7xXyyCeFW4L
+	 d0M5X3hgZimyR/vymSR2guz0CegbZBr5weuzavCg8SrhdtDQH/yzUkH99h2Uyd/Ko0DU+
+	 5g++B4DwgMwPMqcB4Cqex1oa/ix5gmewJqXh2/kVNI4EXCgV3sAgzrcok4vV5oeKLCKGI
+	 VRX8HsCXtys+D0hu75YYB0azI7qLaSewY/QsEA+j4TxbdKv4p2obX+lqkk0Ho1qY/muBQ
+	 EI9RD8On7HTQlXFlOFeRkPDAM1hWNs5cUBuIs9Rx5d5KSgCTUeVqTL0I8gHd6fxnMiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hb9pbdzp;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KESbHGdH;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F7F606A334
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:54:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F7F606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEEB606A33B
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEEB606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hb9pbdzp
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so1376095a91.1
-        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 07:54:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KESbHGdH
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso1870348a12.0
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 07:55:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695698; x=1798300498; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797695707; x=1798300507; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VU/unCTvULJkibbdUswDangr9Vy+zH/DtI6TT3Ypgxg=;
-        b=Hb9pbdzprIydcESsOoOE7FeKpEbYDx+h0qxKZJpvuwrHpAMMjCjU1w2VIO4PNlV0hN
-         49yhFHVleCbq+fkwWE4skLFSgzgUTXBiYyP/BYP/xpZ+jFbxmB+l9Vm9j6DKmqjkOCUq
-         Ef4QzA8RJao2xS/yjE1/UA3JqjQtYYP2BQP1YsgutUbY60V6+gkZeFSKgvSsiYxhGbIG
-         O9rI3brp4equF7oIrFYN26eNjy4G3Ydqfi1mEcg6Ruw083bYUzSzisP2Oi9Vovuoc/3u
-         NQCR8Hk18lyi8s3RlAqBQ18yN9UF3nhWB+xhU/NmsGp58ZRti/d2zCf3IY49E4TNQoKD
-         gNTw==
+        bh=MHRUmL/CAVeJERkO4iY0bl6IsPDN3hy04zgIH9NkaPg=;
+        b=KESbHGdHDueOT1pSOHgdZqfZe0QnXbkc8BE5dMEhQh5FIO+fkqYCwL4iXq5DD7r6Yb
+         jiXllpnYWMDfWZe04FLvNRoBnDpSvX63qdIxdrEm0nf6aXNl0wV6M6JoC7cFEY2S9ST3
+         3tYbIbiTVbKn4LrfzeAc3YRvjOcwHH6wVGwLuO+Tp96wTWp8BDMeBTr+U50hRly/fvRL
+         mHJQStXb8uS8FN05/kaoG7c2SrXRllkwmdfGqP/QCoU7jNv0T/8vdoyCYHZcngLx1hbd
+         ZWOJLgfZaTCA/4Ce4LNezIGZG/fot7qDpWjG+rxA6JotJL9P597nla9a13U4NdH/UjJr
+         4rIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695698; x=1798300498;
+        d=1e100.net; s=20260707; t=1797695707; x=1798300507;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VU/unCTvULJkibbdUswDangr9Vy+zH/DtI6TT3Ypgxg=;
-        b=MEeiagy44Zb1qOUYx8jx58htE3m6GCxyIU1Sxp/HysQXLSR+1/uKx9/WWZffLoqgch
-         d8cEJsDKkxDJwZ1KMqUw1OAtYIZzNhdGKVd9dHx/sDzBWGw3/xam837EXDJYwbPL15AN
-         o++vELx5cTMZTe4xMSOfAAaDsEFFoBrQyA5FbmJkjNfoWtb7q5s9d+pswJCSemz6gwnS
-         SDgr8TnZr5IDmhNERiIl3x2/wZPtLwY1xY2V/fpdcgH7Jjvl0TFSzVhytWpAxknCG6qz
-         TICH1KbO3ip13jVP/VYxDURKBCqg0qpow1dtrpLx7MpD8t+vFMk/zNm5iVjYwMZkP8/Q
-         ceeQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6QyTJfXl+1IvrY5qtYX9FmrF60HqUlEOvC1WQcZsN5hM92FonoBl5i5wvmidqEO9kYHN+xM7wlmDn@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+mJHVhl3QKMAW3veCZsFCtPoL3YQJslQOYq+VbpioTDncBLcs
-	Zy1r9v483uk+91QzKAtI883QWekmzeAOZMrEDq9xyAfv7sdlrN0S/PXw
-X-Gm-Gg: AZFdTZfmUdV5JBBSnQ7RIxi0kXqYz2JIykbJ5pxmg0u57GtiX5n1j/WHLVWQFT2o1bL
-	+loNm6POu0jqJz8rckX3eSJ+UXYjfOSvW8l66lm+CeHgM086Bsa3xnP1AiqTPy1rYRs7UEZ5Mvb
-	i/88A8U8Fxsh5sV+r4ilFDJPUU8ppC2KkcWKk1Gfa13LzXFhn8JvC8x3I57/sGtpSmVPO4U/hEj
-	Sos7dpA6hd2LAancMK7JNm5+w3oewAqiD7+zpLy28Bh2Z5kVY5RDW1C/WOrsKRlmL8kHUu7gOF9
-	KbPzZIvUv/NCzYGR3Am+AKX5ixC+/9QBQlDXmzer9YjJDedT2bnn5eNNpxP0qBwy5kqL45e6tFU
-	6Nssq10Hc6Mlz0g6gOcJn0PnGu5eX4xzwhhb9BofyyOlzHkoaNCSsLao0CdwivePmDVhC5D78PH
-	7N0v/snZT67tmR5GlYxb3ZPOdXQkD/X4FLQGDRT6ZrYHmhSTocVxQYiu7OCEPvVSdqlSBt+8Ewf
-	q16P9/tB8L8mYEnEvQhZj8rQUMMmPSMhWaO1/uM6c/OOxLsAoZgfaquNEBryfG9bUTxsEsABpJr
-	UFy+l06+LKmSOxSXmJMkUMsk1D1fRgbjixOkKIN2C+Q0ZPfK/M4JYLrXEK8=
-X-Received: by 2002:a17:90b:4ad0:b0:3ab:2d17:51c5 with SMTP id 98e67ed59e1d1-3b9b35f174emr1925245a91.6.1797695697723;
-        Sat, 19 Dec 2026 07:54:57 -0800 (PST)
+        bh=MHRUmL/CAVeJERkO4iY0bl6IsPDN3hy04zgIH9NkaPg=;
+        b=wYGT23ze5L9Yoq6hVupSidPbOol9MlRWn6aCDPWR17AOgflrHMSu+p+lB0xY7guPoS
+         1Iv3uqE30oTlrSKhZX6sTIxCPxDSZokXA8aFAt1GHLJPbw5bp7flp/tT0DvyBCotJfeZ
+         juV0tVidU0tvHecemmCNXjRRBwrDc/A04J3nMJjbsMc54MsK0jAC1wo34IN/l9cb7Cgw
+         nK1o2oRilb1+csxjno06NEPww3TxZNrl4/b82JwRLqDUmOuiIaZ5ZTBOHB/Z7oKKdNEQ
+         O9Ivk99MMgAjPcUWXHzN2flFYxXM2t5tS308J82L0cCD3BKq4DRyC0+iE8g/ShX+C5bT
+         SqHg==
+X-Forwarded-Encrypted: i=1; AL+hErFjBJmCEereesBZHscco3J3wWg2QtV74MXPeRBCo8Cr+REGulpiXRyxQ9Z8DEtYUUW/XmUR4b5+JH5P@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/8BLRrbcnziiUv2ur3GM+vZkXnXp3eIs59+PgbUoq0pD5mQbQ
+	dhuxZEIltmAvKe62NtjFb/iT3eHBWTppSde/vtJZiGr385gRkFmAzu6G
+X-Gm-Gg: AZFdTZdIDuLTNR7iIRQG6FMBiQGuV+czu1uUfcZ1gVk/BpWKq2uhlbfR3aRVIAnGgNA
+	jB0TkcToovhgCLCwOg4K3dOxLxE0JSm0pa9e7LaKcstPBHBip6oSzpZOmtQBcaBeHZJlVZshI8o
+	biMXmNwuknGKw28yppZIvdeDavuwKfh8DnHfv2AgJGD/m1czMDg9ZTMaeRtrJ61y0U4t5kzC299
+	GkQQ0J/WuZDfglXbzh0Ly3gH5fwrKMNFCZthKfR5t+LTPnj7AVPcGmg2qIdjkiKFXEQI6OANjF9
+	nDMn1lcSyA3ynGexiMxSO1Yn5aBOjscP+60rFY90ZhuYlAzvIdMYTsB+Xlqso7xdBJRRZiFPuZW
+	qjVG+5SP69QkFreYAekGKuyeTN7quUodzckzxZuBwQC9PpP4pne5mbeS5iLBQji5IJqaZNU9LfD
+	eFsbSH6d2xj4P6EIeL+NACMVEQYIam4E0n/4YHAZ10jBJL0rLouvLVeVQNAimS8D5rmVv6XyB00
+	MvPl+SfS7qriHyT46nk4D3eh4O6ypho3yVms1h+i+hER+lI22gQYDBqnKCREbZDN3Qyj026Dims
+	0heuZR8m02s0XoSecviJ/joaudZORQGWhAIMwpVczHMS32Qax+n5fKKq/O4=
+X-Received: by 2002:a17:90b:4fc6:b0:3b9:c279:8b64 with SMTP id 98e67ed59e1d1-3b9c2798d6emr1095463a91.50.1797695707142;
+        Sat, 19 Dec 2026 07:55:07 -0800 (PST)
 Received: from m3pro ([36.110.14.146])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm5243464a91.3.2026.12.19.07.54.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm5243464a91.3.2026.12.19.07.54.58
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 07:54:57 -0800 (PST)
+        Sat, 19 Dec 2026 07:55:06 -0800 (PST)
 From: Harry Bit <idleassetsd@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 5/7] arm64: dts: phytium: add PE2204 SoC and Phytium Pi V3 board dts
-Date: Sat, 19 Dec 2026 23:54:03 +0800
-Message-ID: <20261219155405.37268-6-idleassetsd@gmail.com>
+Subject: [PATCH v5 6/7] arm64: defconfig: enable ARCH_PHYTIUM
+Date: Sat, 19 Dec 2026 23:54:04 +0800
+Message-ID: <20261219155405.37268-7-idleassetsd@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261219155405.37268-1-idleassetsd@gmail.com>
 References: <20261219155405.37268-1-idleassetsd@gmail.com>
@@ -111,316 +111,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add minimal bootable Device Tree sources for the Phytium PE2204 (E2000Q)
-SoC and Phytium Pi V3 single-board computer, describing the big.LITTLE
-FTC664/FTC310 CPU topology, PSCI, GICv3/ITS with PPI partitions, ARMv8
-architected timer, memory node, and PL011 UART console with its fixed
-100 MHz clock.
-
-Based on original work by Shaojun Yang <yangshaojun@phytium.com.cn>.
+Enable CONFIG_ARCH_PHYTIUM in arm64 defconfig so Phytium PE2204 Device
+Trees are built by default.
 
 Signed-off-by: Harry Bit <idleassetsd@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/Makefile                  |   1 +
- arch/arm64/boot/dts/phytium/Makefile          |   2 +
- .../boot/dts/phytium/pe2204-phytiumpi-v3.dts  |  33 +++
- arch/arm64/boot/dts/phytium/pe2204.dtsi       | 226 ++++++++++++++++++
- 4 files changed, 262 insertions(+)
- create mode 100644 arch/arm64/boot/dts/phytium/Makefile
- create mode 100644 arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v3.dts
- create mode 100644 arch/arm64/boot/dts/phytium/pe2204.dtsi
+ arch/arm64/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/Makefile b/arch/arm64/boot/dts/Makefile
-index f2d7cd6eb569..4605ba7f0fc8 100644
---- a/arch/arm64/boot/dts/Makefile
-+++ b/arch/arm64/boot/dts/Makefile
-@@ -28,6 +28,7 @@ subdir-y += mediatek
- subdir-y += microchip
- subdir-y += nuvoton
- subdir-y += nvidia
-+subdir-y += phytium
- subdir-y += qcom
- subdir-y += realtek
- subdir-y += renesas
-diff --git a/arch/arm64/boot/dts/phytium/Makefile b/arch/arm64/boot/dts/phytium/Makefile
-new file mode 100644
-index 000000000000..e7d9cbff5710
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/Makefile
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0
-+dtb-$(CONFIG_ARCH_PHYTIUM) += pe2204-phytiumpi-v3.dtb
-diff --git a/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v3.dts b/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v3.dts
-new file mode 100644
-index 000000000000..fbd6915f9266
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/pe2204-phytiumpi-v3.dts
-@@ -0,0 +1,33 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Device Tree Source for Phytium Pi V3 (PE2204)
-+ *
-+ * Copyright (c) 2023-2024 Phytium Technology Co., Ltd.
-+ */
-+
-+/dts-v1/;
-+
-+#include "pe2204.dtsi"
-+
-+/ {
-+	model = "Phytium Pi V3";
-+	compatible = "phytium,pe2204-phytiumpi-v3", "phytium,pe2204";
-+
-+	aliases {
-+		serial1 = &uart1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial1:115200n8";
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		/* Populated by bootloader via standard FDT memory fixup */
-+		reg = <0x0 0x80000000 0x0 0x0>;
-+	};
-+};
-+
-+&uart1 {
-+	status = "okay";
-+};
-diff --git a/arch/arm64/boot/dts/phytium/pe2204.dtsi b/arch/arm64/boot/dts/phytium/pe2204.dtsi
-new file mode 100644
-index 000000000000..aecf8d3cfd2e
---- /dev/null
-+++ b/arch/arm64/boot/dts/phytium/pe2204.dtsi
-@@ -0,0 +1,226 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Device Tree Include for Phytium PE2204 SoC family
-+ *
-+ * Copyright (c) 2021-2024 Phytium Technology Co., Ltd.
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+/ {
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	sysclk_100mhz: clock-100mhz {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <100000000>;
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu_b0>;
-+				};
-+			};
-+
-+			cluster1 {
-+				core0 {
-+					cpu = <&cpu_b1>;
-+				};
-+			};
-+
-+			cluster2 {
-+				core0 {
-+					cpu = <&cpu_l0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu_l1>;
-+				};
-+			};
-+		};
-+
-+		cpu_b0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc664";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			i-cache-size = <0xc000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_b0>;
-+		};
-+
-+		cpu_b1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc664";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			i-cache-size = <0xc000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_b1>;
-+		};
-+
-+		cpu_l0: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc310";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <516>;
-+			i-cache-size = <0x8000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_little>;
-+		};
-+
-+		cpu_l1: cpu@201 {
-+			device_type = "cpu";
-+			compatible = "phytium,ftc310";
-+			reg = <0x201>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <516>;
-+			i-cache-size = <0x8000>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <0x8000>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_little>;
-+		};
-+
-+		l2_b0: l2-cache0 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x100000>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+		};
-+
-+		l2_b1: l2-cache1 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x100000>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+		};
-+
-+		l2_little: l2-cache2 {
-+			compatible = "cache";
-+			cache-level = <2>;
-+			cache-unified;
-+			cache-size = <0x40000>;
-+			cache-line-size = <64>;
-+			cache-sets = <256>;
-+		};
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		dma-coherent;
-+
-+		uart0: serial@2800c000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800c000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@2800d000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800d000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@2800e000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800e000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@2800f000 {
-+			compatible = "arm,pl011", "arm,primecell";
-+			reg = <0x0 0x2800f000 0x0 0x1000>;
-+			interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&sysclk_100mhz>, <&sysclk_100mhz>;
-+			clock-names = "uartclk", "apb_pclk";
-+
-+			status = "disabled";
-+		};
-+
-+		gic: interrupt-controller@30800000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0x0 0x30800000 0x0 0x20000>,
-+			      <0x0 0x30880000 0x0 0x80000>;
-+			ranges;
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <4>;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			its: msi-controller@30820000 {
-+				compatible = "arm,gic-v3-its";
-+				reg = <0x0 0x30820000 0x0 0x20000>;
-+				msi-controller;
-+				#msi-cells = <1>;
-+			};
-+
-+			ppi-partitions {
-+				ppi_partition0: interrupt-partition-0 {
-+					affinity = <&cpu_l0>, <&cpu_l1>;
-+				};
-+
-+				ppi_partition1: interrupt-partition-1 {
-+					affinity = <&cpu_b0>, <&cpu_b1>;
-+				};
-+			};
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 7b4985b29b21..704713ad9645 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -67,6 +67,7 @@ CONFIG_ARCH_MXC=y
+ CONFIG_ARCH_S32=y
+ CONFIG_ARCH_MA35=y
+ CONFIG_ARCH_NPCM=y
++CONFIG_ARCH_PHYTIUM=y
+ CONFIG_ARCH_QCOM=y
+ CONFIG_ARCH_REALTEK=y
+ CONFIG_ARCH_RENESAS=y
 -- 
 2.54.0 (Apple Git-157)
 
