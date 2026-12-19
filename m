@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797721200;
-	b=qT7X2Pi/cu5wpqL+vhqVWq1WFB5ROXgbktPkZlRlEgs5BYIuFo9O/FezMv6IsBA1NxO5
-	 2hADC7rK5C5PHVwrPpyAhUAmJQmA8BoPTw9cLUbB+I9k2whA+ndlBMLBwu/iGNod9mKjr
-	 9vpLltraazYD6zXpxRvYwDyFTtpm7OnARcLGZ69ZYmhu7Gqdz7GLYCdvtqg3nzuEYbEoK
-	 H2bdF9TmW4tnsqDqXL4Dfr9jDpVrFCBev1bwneSPrWf4w0FOKHhb7FfM9EUDvRnAIjOkA
-	 A/he4r0ENU1/tAYFbFAUNhYotXstCxSh5mlA3zwpBGyos5mnC61GnbOdUZ/4TNsPbVg==
+	t=1797721201;
+	b=iIvsn1z6yZtO4c3CpdWPNTyI3dj0FRTHtkKR98dIWqyvY/RfYBNVmPky8V/RQy0ibrb0
+	 9eA6uspyWBmW0C8j1R/qd6UfucqUydRJpneJMMlqgrAcFPUAwpde+A0pBpk7lhR8BIGv1
+	 rkM41ak8HLMvlGTA0HX5Q8bi+Z7IrEGu6eqP2qexGACxwxr66Xfu/PlFbifjFgZlrT8eT
+	 vLNt0CYaXOp++NyeXOhXJvytUoXiZWAuSHeOU5hXQgWdtS+0Z+q0kSl4EAND3D3gdVUFq
+	 azZK3OgcGpyq3la2zT+pU7SOgCqlDeQsMMfL7I+eDabV2om5XaINNXo+UAABOmvEPrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797721200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721201;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EyWYwypHgCDIJTUoOGvdQcbLISY/Id2MA5rJQ3px65Y=;
-	b=NXiYmwf016z1DIuL8NfCIIZOp3AGbb/8AtlMu4vquEq3y2p+NyiqMquI36j5GjMFJtIA
-	 e43XjfuwPU6BlQAp1YPifZ/IK/59jfs0p+HMDx3sy9xGb/AzlYsQVcIvQx25gbPb2j6A8
-	 Lb80B3V1tC6F/xcAbPcbR8EE2ycxyUuAoAo4FDevE8HGMJRd6GpK34dd2jitWkTqVo/Fy
-	 QlT+lVXeWXbFJNziNcBO2aOF/7uMR6jm7kWgWGqFQpz4a56FYlu6WwQoL1wskmosPGJO1
-	 ExLCiF/NFKSiZ/mSGya88MNCOp8nK2V3y6PdbqKr6OQAycg4ak2HZUC8qAOaR3sNa4g==
+	bh=f4e9hjCUnZkX1E52s6y8iVOymSTKQtDDzi3WtHr92yw=;
+	b=lXWEwlJ0whKCGqrt2NWCzYmPaLiaudG1zMv6hlzuQUp8aDnMpa9fDgwk9eNLgmFSOez/
+	 y3FGsV/PvMe5QjBw4gU+tNC6WEj2qB5pPdDRFn8JUToaa1uFH2/0m6S9fCHl+S4vaqlpo
+	 t7PJk5eUsLGUrJdFLg3GOxn5ikKZ09An8Ol1uAg4A+vTJ2dwwhxxUzc+YOv8QcnZXjScG
+	 kJIk7xIb1c8uIUvJvwQpOBVKJnZa5rYPCDAziBh/zZeY8KIWW5ZCZ+kOAlyM8WCA5U4b8
+	 +d+WgF2pwXO+hLnGkJBs12G7B1dcBDPXExOUrlZZXYLGhtawnPdim3e6lbjgCjxgo+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jR6jd/ih";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJN8C0te;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE58606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 23:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F740606A332
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 23:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jR6jd/ih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD3C1F000E7;
-	Sat, 19 Dec 2026 22:59:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJN8C0te
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23B671F000E7;
+	Sat, 19 Dec 2026 23:00:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721200;
-	bh=EyWYwypHgCDIJTUoOGvdQcbLISY/Id2MA5rJQ3px65Y=;
+	s=k20260515; t=1797721201;
+	bh=f4e9hjCUnZkX1E52s6y8iVOymSTKQtDDzi3WtHr92yw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jR6jd/ih3LRMefJq6twXJbLha5hb4a9aCsCO9sJi30mIx3ncuu3x0b7IF9VIG4bxF
-	 HKihr1O5LwD9HborRFLHAyqY0Rg0Qu4I2sANQ1O/MF6D6rPaYNXBDi9/MtZQq7tUmm
-	 i7aVoUqRpLbXgDyMtF4wjhyyOVHGOFY8liINZCZOhx/vpXeQdckcRGM3eROJuaceQA
-	 7m4kaI72u7X4UBEjYpVYLsNED8tW4i48oGgeIM8H/zRS0k8lsOfRNexTQmbAMcx1ET
-	 dDmZsQLoBi3Yi5LGmkw+tkW8e58RrcoAWu4kVvFr6tCNcxhYZ0glHTosQS22UHhrPn
-	 ruYfys+zH5DgQ==
-Message-ID: <sashiko-outbox-279907@kernel.org>
+	b=cJN8C0tekkv6nuN05yw9KcyHaQ11J/03gcTUie1mV7m6tkVGZV6ht/q0jFreRypNZ
+	 n+BNLnVf4SrkOuyJaX9Y8lF2C7djEkPjxf0EtNunjCq7cwrmIjveEaxLOcjlscoWG3
+	 iKAq2ps2/rU8Asd/w8qCLDrWrRLBilfKzAE5bxmVmI4fNV534oFMiI99JcNWhVTeTg
+	 kIfkpIAj7H7C6v5cepsJrnCW7w7p7Nm+OVjD3f/BY+19SKw2kGxY2vlmXD1hPQS8qb
+	 DWqSn3MMOeFIK1kjntBxxJv2wFuLvZ2/gtPZ+6eBnbI/mbjP8b3kgNxABN9p8078nT
+	 JQHHka9Rs/4cw==
+Message-ID: <sashiko-outbox-279908@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v19 11/13] dpll: sit9531x: add support to
- adjust output phase
+Subject: Re: [PATCH net-next v19 12/13] dpll: sit9531x: add support to get
+ phase offset on the connected input
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218225925.63198-12-arouhi@sitime.com>
+In-Reply-To: <20261218225925.63198-13-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
- <20261218225925.63198-12-arouhi@sitime.com>
+ <20261218225925.63198-13-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,169 +61,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 22:59:59 +0000
+Date: Sat, 19 Dec 2026 23:00:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] dpll: sit9531x: sit9531x_output_freq_set() rollback can
-  corrupt divo_old
-- [Medium] dpll: sit9531x: sit9531x_dev_stop() skips pending flushes
-  before flush undo
-- [Low] dpll: sit9531x: whole-Hz rounding underestimates output
-  phase_range
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dpll: sit9531x: synchronous I2C bursts under dpll_lock and
+  O(N^2) pin fanout
 --
 
-commit 3986d10f43d528707d16163449a1bfd2e2124203
+commit 6f84feae4b1fb9e6cdf84c8a28911fc4bbfee206
 Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dpll: sit9531x: add support to adjust output phase
+dpll: sit9531x: add support to get phase offset on the connected input
 
-This commit adds output phase-adjust support to the sit9531x DPLL driver,
-encoding delays into coarse VCO cycles and fine 30 ps steps, re-timing dela=
-ys
-across frequency changes, and retrying pending flushes and rollbacks from t=
-he
-poll worker and teardown paths.
+This commit implements phase_offset_get for sit9531x input pins by reading
+the on-chip TDC through the PLL debug window when a pin message is built.
+It also retries failed debug tap restores during polling, removal, and
+probe failure.
 
-> diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 679a55138c87e..a143ecd49f26f 100644
-> --- a/drivers/dpll/sit9531x/core.c
-> +++ b/drivers/dpll/sit9531x/core.c
-
-[ ... ]
-
-> @@ -2077,26 +2542,103 @@ int sit9531x_output_freq_set(struct sit9531x_dev=
- *sitdev, u8 out_idx,
->  		return rc;
+> diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
+> index 24c1b82653837..b3dc9260b9053 100644
+> --- a/drivers/dpll/sit9531x/dpll.c
+> +++ b/drivers/dpll/sit9531x/dpll.c
+> @@ -556,6 +556,114 @@ sit9531x_dpll_input_pin_prio_set(const struct dpll_=
+pin *pin, void *pin_priv,
+>  	return 0;
+>  }
 > =20
->  	rc =3D sit9531x_output_divo_write(sitdev, out_idx, divo, &back);
-> -	/* NVM update and loop lock */
-> -	ret =3D sit9531x_prg_commit(sitdev);
-> -	if (!rc)
-> +	landed =3D !back && !out->divo_torn;
-> +	divo_in =3D !rc;
-> +	if (!rc && retime) {
-> +		rc =3D sit9531x_output_phase_bytes_write(sitdev, out_idx,
-> +						       new_bytes, old_bytes,
-> +						       &bytes_back);
-> +		if (rc) {
-> +			divo_back =3D bytes_back &&
-> +				!sit9531x_output_divo_write(sitdev, out_idx,
-> +							    old_divo, &back);
-> +			landed =3D !divo_back;
-> +		} else {
-> +			bytes_in =3D true;
-> +		}
-> +	}
-> +	/* Leave PRG_CMD; the bank update only for a divider that changed */
-> +	ret =3D landed ? sit9531x_prg_commit(sitdev) :
-> +		       sit9531x_prg_relock(sitdev);
-> +	if (landed && divo_in)
->  		sit9531x_output_divo_unapplied(sitdev, out_idx, old_divo);
-
-[Severity: Medium]
-Can this rollback corrupt out->divo_old with the rejected new divider?
-
-The first sit9531x_output_divo_write() overwrites the hardware divider
-registers with the new unapplied divo and clears out->divo_torn.  When
-sit9531x_output_phase_bytes_write() fails and rolls back cleanly, the second
-sit9531x_output_divo_write() for old_divo reads old_bytes from hardware,
-which now holds the new divo rather than old_divo.
-
-If writing old_divo fails partway and its rollback also fails,
-sit9531x_output_divo_write() sees !out->divo_torn, stores old_bytes (the
-rejected new divo) into out->divo_old, and sets out->divo_torn.  If the
-following sit9531x_prg_commit() also fails, sit9531x_output_divo_unapplied()
-returns early because out->divo_torn is already set.
-
-As a result, sit9531x_output_freq_get() reports the rejected frequency as
-active and a later sit9531x_prg_retry() commits the rejected divider instead
-of restoring old_divo.
+> +/*
+> + * Report the loop's residual phase error, sampled with the loop closed.=
+ The TDC
+> + * compares against a signal the PLL drives, so a PLL driving no output =
+returns
+> + * -ENODATA.
+> + */
+> +static int
+> +sit9531x_dpll_input_pin_phase_offset_get(const struct dpll_pin *pin,
+> +					 void *pin_priv,
+> +					 const struct dpll_device *dpll,
+> +					 void *dpll_priv, s64 *phase_offset,
+> +					 struct netlink_ext_ack *extack)
+> +{
 
 [ ... ]
 
-> @@ -3433,8 +4194,37 @@ static void sit9531x_dev_stop(struct sit9531x_dev =
-*sitdev)
->  		if (sitdev->loops_open)
->  			dev_warn(sitdev->dev,
->  				 "output loops left unlocked at removal\n");
-> -	} else if (sitdev->outsys_key_pending) {
+> +	/*
+> +	 * Read the monitors live: on loss of signal the device falls back
+> +	 * without a request.
+> +	 */
+> +	rc =3D sit9531x_input_mon_fetch(sitdev);
+> +	if (rc)
+> +		goto out;
+> +	if (!sit9531x_dpll_selection_active(sitdev, sitdpll, dpin->id)) {
+> +		rc =3D -ENODATA;
+> +		goto out;
 > +	}
-> +	for (i =3D 0; i < sitdev->info->num_outputs; i++) {
-> +		if (!sitdev->loops_open && !sitdev->bank_pending)
-> +			sit9531x_retime_retry(sitdev, i);
-> +		if (sitdev->out[i].retime_pending)
-> +			dev_warn(sitdev->dev,
-> +				 "out%u: pending delay not applied at removal\n",
-> +				 i);
-> +	}
-> +	/* Last: a re-time opens the debug key again */
-> +	if (sitdev->outsys_key_pending)
->  		sit9531x_outsys_debug_close(sitdev);
-> +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {
-> +		if (!sitdev->loops_open && !sitdev->bank_pending &&
-> +		    !sitdev->flush_ctrl_pending && !sitdev->flush_arm_pending)
-> +			sit9531x_flush_retry(sitdev, i);
-> +		if (sitdev->chan[i].flush_pending)
-> +			dev_warn(sitdev->dev,
-> +				 "PLL%c: output dividers left unaligned\n",
-> +				 'A' + i);
-> +	}
-> +	sit9531x_phase_flush_undo_retry(sitdev);
-
-[Severity: Medium]
-Should sit9531x_phase_flush_undo_retry() also run before this loop, as it
-does in sit9531x_dev_chan_states_update()?
-
-When an earlier sit9531x_output_phase_flush() failed both to fire and to
-undo, flush_pending stays set alongside flush_ctrl_pending or
-flush_arm_pending.  Because this loop gates sit9531x_flush_retry() on both
-undo flags being clear, teardown skips every pending flush and leaves the
-output dividers unaligned even when the bus has recovered.
-
-[ ... ]
-
-> diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c
-> index bae64abaea937..9540cc45932c5 100644
-> --- a/drivers/dpll/sit9531x/prop.c
-> +++ b/drivers/dpll/sit9531x/prop.c
-
-[ ... ]
-
-> @@ -355,6 +374,21 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,
->  		ranges[j++] =3D f;
->  	}
-> =20
-> +	/* An unknown running rate leaves a delay read unfolded: no bound */
-> +	if (j > 0 && dir =3D=3D DPLL_PIN_DIRECTION_OUTPUT && !xo &&
-> +	    index < sitdev->info->num_outputs && sitdev->out[index].freq) {
-> +		u64 lo =3D sitdev->out[index].freq, max_ps;
 > +
-> +		for (i =3D 0; i < j; i++)
-> +			lo =3D min(lo, ranges[i].min);
-> +		/* A delay read at any of these rates is within its period */
-> +		max_ps =3D div64_u64(1000000000000ULL, lo) - 1;
-> +		if (max_ps < SIT9531X_OUT_PHASE_ADJ_MAX_PS) {
-> +			props->dpll_props.phase_range.min =3D -(s32)max_ps;
-> +			props->dpll_props.phase_range.max =3D max_ps;
-> +		}
+> +	rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id, &routed);
+> +	if (!rc && routed =3D=3D dpin->id) {
+> +		rc =3D sit9531x_phase_offset_read(sitdev, sitdpll->id, &offset);
+> +		if (!rc)
+> +			rc =3D sit9531x_chan_routed_ref_read(sitdev, sitdpll->id,
+> +							   &routed);
+> +		if (!rc && routed !=3D dpin->id)
+> +			rc =3D -ENODATA;
+> +	} else if (!rc) {
+> +		rc =3D -ENODATA;
+> +	}
+> +	/*
+> +	 * A reference lost during the sample can leave the routed reference
+> +	 * unchanged while the PLL is in holdover; read the monitors again.
+> +	 */
+> +	if (!rc) {
+> +		rc =3D sit9531x_input_mon_fetch(sitdev);
+> +		if (!rc && dpin->id < sitdev->info->num_inputs &&
+> +		    sit9531x_ref_state_get(sitdev, dpin->id)->los)
+> +			rc =3D -ENODATA;
 > +	}
 
-[Severity: Low]
-Can rounding sitdev->out[index].freq to whole hertz underestimate
-phase_range here?
+[Severity: Medium]
+Can running ~51 synchronous I2C transfers here under the global dpll_lock
+stall unrelated DPLL devices and amplify into O(N^2) bus bursts?
 
-sit9531x_output_freq_get() rounds out->freq to the nearest integer Hz, so a
-fractional running rate (for example 500.5 Hz, rounded up to 501 Hz) yields
-a smaller max_ps than the true divider period whenever out->freq is below
-the listed ranges[i].min.
+The DPLL core holds dpll_lock across the entire pin dump in
+dpll_nl_pin_get_dumpit(), while this callback also holds
+sitdev->multiop_lock and blocks the INTRB IRQ thread.
 
-Because dpll_pin_phase_adj_set() enforces pin->prop.phase_range before
-calling ops->phase_adjust_set(), valid in-period requests near the period
-boundary are rejected with -EINVAL even though
-__sit9531x_output_phase_adjust_set() validates against the exact period
-derived from divo and fvco.
+Because all 4 PLLs share one struct dpll_pin per physical input, a
+shared-reference switchover in sit9531x_dpll_changes_check() calls
+dpll_pin_change_ntf() 4 times on that pin, sampling all 4 PLLs each time
+(16 samples, ~816 I2C transfers under dpll_lock in one poll tick).
+
+sit9531x_phase_offset_read() also re-reads static DIVN/XO2_GENERIC
+registers via sit9531x_get_fvco() and re-reads DBG_WRITE_CODE right after
+reading old_write_code, and on I2C errors runs up to three retrying
+sit9531x_write_pll_close() loops with 1-2 ms sleeps under dpll_lock.
+
+Would caching the phase offset outside dpll_lock (or caching Fvco,
+combining the debug-window transfers, and deduplicating shared-pin
+notifications) avoid stalling unrelated DPLL clients?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218225925.6319=
-8-1-arouhi@sitime.com?part=3D11
+8-1-arouhi@sitime.com?part=3D12
