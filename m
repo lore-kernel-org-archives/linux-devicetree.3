@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797721199;
-	b=FD4K9amN0VwYYEj66QiOPyVH0sFlXM+zfpYXBv56rUgR3we5XnACAYYrlc/u5ER3AuV7
-	 Na3KuEwsOsJNylyxVtrZjrYVWVLdoH2O2+994+TD0DTeJmuiVLaPOnncugZEqIjUkR4hZ
-	 Fz6XWP4Dv4zGGjdoWGKpKM9e4jMgeiaZZ0pHaVi/kSxZvky2Q2VOUBvVVUSxbZXBm12oL
-	 wi7a1LhC7YEIGZZfOjFrQl9htja/nQlpZ4bB2fokqwiRmAigOToDcHhleaaTZWnYrMH4n
-	 AzmloxiRM+Ptd46qxTzvj11hvV7zuD7rBFk5mwjF7+RRMjX8W3n3Mjl/8zsL9BG6OUA==
+	b=gFeYdijwq6oDPZxOkQ5vuX5E5yGBKCXKdHiSHu5WVq6v3SXcYJ27vRZWe72nK+ZL/nhC
+	 4tIFWAuYgrC9rnC5+HvzMCLbW1zs+wn/poJxMPW8QiB6q9sF0LTWQe72WTeMUTFshNn9s
+	 KKDSUsWNraQHW7m9YtaB+YbS7upW1SrW82KdMlRDfPlhGRjU2gehB0bEXUa3AAqt0fqp8
+	 7w59PIKiVD8RNuiDkwEXt0FFRMmkiUPpfeCWrDB7b6O1RkhGqAwf4Dv3gmt2stOPDUr+w
+	 pj3KBxVAs2x604UpBrm2D58uc/HQb6GF39wC1ftFth5CjlIouNzUlZ8T0HoPhXmu5BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797721199;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=8QKYaYVq2tA4lQMXnj4v66uXATlZSylQAwsyGHkSBhE=;
-	b=u0Lt2eU19tAOaww8U3vIYeexRzg8TcmSE3/3AqY4wo6lJR/e8L2JJNrrgor+q8OH8ldF
-	 EaafXs+XWbExw3US47q5HW/S5FLHdfcaLM04qd36xXjTDOePNv7XqmzJKaap1qMJiS3Zi
-	 PlrVq6GyrNWnJCAUMtENtQuxsZP33cwaWXraG57IxyePYhkL/7U0aY1oxCgZgLHv7HUjU
-	 b2ihPyV4mwSFCq/D8SmLIKWiNb2Y/eGlq1qhqj7ewMNLWBVoEfrq0/Y7WtjaP3HM16egK
-	 WA2blPkD3SmIL30m9jBg7rgrPnBp6OTA+nUVn/ivmTSj4o2KOtmXWatI6fMiSQw0wzQ==
+	bh=m5f94st9jw3U0TVWPISCuTR2aflsgdi6Sj76dojtvsg=;
+	b=sUDj/vtE/ci9PIPiB4g6ZTu43UE1bgpLVux3HXXun55ZCU5mPEy0t8VivUQ4JkSxameb
+	 O7aHmzk3Gcmo+e35SQSWAEwA434mj1tPydNp84awLcZd39dUSJ3Vhil7nuCD9tuySCc8T
+	 WwRa9DzgjJdO+BwxC4pW5x6d2N8seprggL6KUgsc/NNPEaNbFei76t3dGBG4GOC/VCouk
+	 VPTS+EKYYeyOvWEk0ilCU9q++XFf4PwQgPGSnULSGEmZ/DbYm0gTup0xQn5ZdBzsINZb+
+	 SblZb4FG+CzZ4v3usJl3I6j1xqvg+Nh50Fn8Ta8BKj/ZfMZn8H0VWxK1EvO8t5Ll+kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FVrhYU/s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhM8wFxG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C642606A332
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 22:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A75A606A33C
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 22:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVrhYU/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30C71F000D9;
-	Sat, 19 Dec 2026 22:59:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhM8wFxG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499FB1F000DA;
+	Sat, 19 Dec 2026 22:59:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797721198;
-	bh=8QKYaYVq2tA4lQMXnj4v66uXATlZSylQAwsyGHkSBhE=;
+	s=k20260515; t=1797721199;
+	bh=m5f94st9jw3U0TVWPISCuTR2aflsgdi6Sj76dojtvsg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FVrhYU/s2E3yuwsB2C4426sDW2lBpgQpMIrSu4AQY2qoaltm66nxNc/25j6VfQ1z8
-	 GkrIyd9W+2i/nnUs+hz/I0zBtbWuJz5fBYErrM6bNRvyiyDjSt1WrZ1ayMTmhlOhYO
-	 cj4FSGMZgkrCxfZrh0lU4yvnbpiexFduDk76pYg1nCwDTZ6daBnGPfMRvnVsk7Dimu
-	 iaFAEZ3/NFQaLrXiL2GZyT9NVMGzLDt//XlvUDRoPYJ3r4zbIjhL9zQawtPKRceULb
-	 Rslw0i1g/IgXoy0RfrboFsrlYfK1Ins+OB5BfvTYikDJrcsZ9Ko/sZNkt0kwQc4D0n
-	 wEqwYLgZ2iFLg==
-Message-ID: <sashiko-outbox-279905@kernel.org>
+	b=IhM8wFxG3NUoB4wnaphe6SHj8Z42CFmFey2VNBoKeDph0LDkJlThVCDhihhOKLjpd
+	 MI3TUk9os3lqL36FsbZVErztGouOnS2icmeVLB/KsMvsbPp1VKR1m2iV6ev0r9pesd
+	 kKDhgZTdqL29BFB88+jhOcneOdmvcdZTOXgwaHOEM3b9Z2euzV4VU/QUzxVw1naCxJ
+	 tBAA06I/0LmyGzXfsgxxhkrCgMuaqnnBbCRttsPGtnhPl/ZSihbQ0ACifeYM/nflAU
+	 Nf0QTLb7rmnDJ7zRkrlGxs813jp0HLIJqUtdLkuQFKEWbma4S2BDuXODQlUoCTMBqd
+	 b+pwEaQZiGEyA==
+Message-ID: <sashiko-outbox-279906@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v19 09/13] dpll: sit9531x: add support to get
- and set frequency on pins
+Subject: Re: [PATCH net-next v19 10/13] dpll: sit9531x: implement output pin
+ state on a DPLL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ali Rouhi" <arouhi@sitime.com>
 Cc: =?utf-8?b?ZGV2aWNldHJlZUB2Z2VyLmtlcm5lbC5vcmc=?= <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218225925.63198-10-arouhi@sitime.com>
+In-Reply-To: <20261218225925.63198-11-arouhi@sitime.com>
 References: <20261218225925.63198-1-arouhi@sitime.com>
- <20261218225925.63198-10-arouhi@sitime.com>
+ <20261218225925.63198-11-arouhi@sitime.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -63,182 +63,122 @@ Precedence: list
 MIME-Version: 1.0
 Date: Sat, 19 Dec 2026 22:59:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dpll: sit9531x: external phase-flush trigger restored before
-  PLL disarm/unpark
-- [Medium] dpll: sit9531x: synchronous I2C timeout fan-out under global
-  dpll_lock
-- [Low] dpll: sit9531x: unbounded 500 ms poll retry of 100 ms prg relock
-  sleep
+- [Low] dpll: sit9531x: sit9531x_resume() overwrites saved Hi-Z override
+  record
+- [Low] dpll: sit9531x: late was_enabled read drops error-path state
+  notification
 --
 
-commit cad4c2c9da049717b175707a7eefaafc17760d9a
+commit 7e0426d880da21376d6b390f5f5778b6f8473b37
 Author: Oleg Zadorozhnyi <Oleg.Zadorozhnyi@devoxsoftware.com>
 
-dpll: sit9531x: add support to get and set frequency on pins
+dpll: sit9531x: implement output pin state on a DPLL
 
-This commit adds frequency get support for input and output pins and output
-frequency programming via the output divider registers, with phase flush
-and retry handling for failed bank updates or loop re-locks.
+This commit registers SiT9531x output pins and implements their DPLL pin
+state get and set callbacks using the Page 3 Hi-Z force registers.  It also
+unifies the programming exit path and adds retry handling for failed output
+change notifications and debug key closes.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 92617543098da..47983962b33d2 100644
+> index 47983962b33d2..679a55138c87e 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -1270,6 +1452,551 @@ int sit9531x_input_prio_add(struct sit9531x_dev *=
-sitdev, u8 pll_idx,
->  					 chan->prio_mask | BIT(input_idx));
->  }
-
-[ ... ]
-
-> +static int sit9531x_output_phase_flush(struct sit9531x_dev *sitdev, u8 p=
-ll_idx)
-
-[ ... ]
-
-> +	/*
-> +	 * No delay between set and clear; one I2C transfer is longer than the
-> +	 * minimum pulse width.
-> +	 */
-> +	rc =3D sit9531x_write_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1,
-> +			       ctrl | SIT9531X_DIVO_PHASE_TRIG);
-> +	if (rc)
-> +		goto restore;
-> +
-> +	/*
-> +	 * Clear the trigger with the register trigger still selected, as
-> +	 * Dely_program_output.py does; the select goes back after it.
-> +	 */
-> +	rc =3D sit9531x_write_close(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, ctrl);
-> +
-> +restore:
-> +	ret =3D sit9531x_write_u8(sitdev, SIT9531X_REG_GPIO_FUNC_CTRL1, orig);
-> +	if (ret && !rc)
-> +		rc =3D ret;
-> +
-> +disarm:
-> +	/*
-> +	 * Restore the profile's flush enable; an armed flush re-flushes every
-> +	 * output divider of this PLL on the next trigger.
-> +	 */
-> +	if (!(armed_mask & BIT(pll_idx))) {
-> +		ret =3D sit9531x_update_pll_u8(sitdev, pll_idx,
-> +					     SIT9531X_PLL_REG_PHFL_CTRL,
-> +					     SIT9531X_PLL_PHFL_ON_DEMAND_EN, 0);
-> +		if (!ret)
-> +			ret =3D sit9531x_pll_small_update(sitdev, pll_idx);
-> +		if (ret && !rc)
-> +			rc =3D ret;
-> +	}
-> +
-> +unpark:
-> +	for (i =3D 0; i < SIT9531X_NUM_PLLS; i++) {
-> +		if (!(parked & BIT(i)))
-> +			continue;
-
-[Severity: Medium]
-Should sit9531x_output_phase_flush() disarm pll_idx and unpark the other
-PLLs before restoring SIT9531X_REG_GPIO_FUNC_CTRL1 to orig?
-
-On boards using an external trigger (SIT9531X_DIVO_PHASE_SEL_REG clear in
-orig), writing orig first reconnects the external trigger pin while pll_idx
-is still armed and parked PLLs are still disarmed.  An external pulse during
-those I2C transfers spuriously flushes pll_idx and misses the parked PLLs.
-
-Keeping SIT9531X_DIVO_PHASE_SEL_REG set until disarm: and unpark: settle
-would avoid that window.  Also, if asserting SIT9531X_DIVO_PHASE_TRIG fails
-after reaching the chip, jumping straight to restore: skips clearing
-SIT9531X_DIVO_PHASE_TRIG while SIT9531X_DIVO_PHASE_SEL_REG is still set.
-
-[ ... ]
-
-> @@ -2132,9 +2859,17 @@ static void sit9531x_reselect(struct sit9531x_dev =
-*sitdev, u8 pll_idx)
->  static bool
->  sit9531x_dev_chan_states_update(struct sit9531x_dev *sitdev)
->  {
-> -	bool answered =3D false;
-> +	bool answered =3D false, bank;
->  	int i, rc;
+> @@ -4109,6 +4309,8 @@ static int sit9531x_resume(struct device *dev)
+>  	sit9531x_ref_pll_mask_rebuild(sitdev);
+>  	for (i =3D 0; i < sitdev->info->num_outputs; i++) {
+>  		struct sit9531x_out *out =3D &sitdev->out[i];
+> +		u8 hiz_mask =3D out->hiz_mask, hiz_state =3D out->hiz_state;
+> +		bool enabled =3D out->enabled, part =3D out->part_muted;
+>  		bool routed =3D out->routed;
+>  		u8 pll_idx =3D out->pll_idx;
 > =20
-> +	/* Retry pending writes first so the reads below see their result */
-> +	if (sitdev->bank_pending || sitdev->loops_open) {
-> +		bank =3D sitdev->bank_pending;
-> +		sit9531x_prg_retry(sitdev);
-> +		if (bank && !sitdev->bank_pending)
-> +			dev_info(sitdev->dev, "output divider bank updated\n");
-> +	}
+> @@ -4119,13 +4321,27 @@ static int sit9531x_resume(struct device *dev)
+>  		 */
+>  		out->freq_stale =3D true;
+>  		rc =3D sit9531x_out_state_fetch(sitdev, i);
+> -		if (rc)
+> +		/*
+> +		 * Muted and part-muted outputs keep the record taken before.
+> +		 * A mute a power loss undid is not written again: the outputs
+> +		 * run as the loaded configuration sets them.
+> +		 */
+> +		if (rc || part ||
+> +		    (routed && !enabled && out->routed && !out->enabled)) {
+> +			out->hiz_mask =3D hiz_mask;
+> +			out->hiz_state =3D hiz_state;
+> +			/* Read the mute again against the restored record */
+> +			out->state_stale =3D true;
+> +		}
 
 [Severity: Low]
-Can sit9531x_prg_retry() here repeatedly hold sitdev->multiop_lock across
-the 100 ms msleep() in sit9531x_prg_relock() on every 500 ms poll tick?
+Can this overwrite the saved Hi-Z record on a dual-pad CMOS output after a
+partial mute?
 
-If a flaky I2C bus lets OUTSYS_DEBUG, SIT9531X_LOOP_LOCK, and at least one
-state read succeed while divo_old writeback or SIT9531X_UPDATE_NVM_BANK
-keeps failing, bank_pending stays set and sit9531x_dev_periodic_work()
-resets poll_fails to 0.
+sit9531x_out_state_fetch() clears out->part_muted, and this block restores
+hiz_mask and hiz_state without refreshing part_muted or setting ntf_pending.
+A second suspend/resume before any pin get or set then sees part false and
+enabled true, recording the forced pad into out->hiz_mask until rebind.
 
-Without its own backoff or retry cap, each 500 ms tick then stalls
-sit9531x_irq_thread_fn() and any concurrent DPLL netlink getter (which
-holds global dpll_lock) for 100 ms.
+The same overwrite happens on a single resume if out->state_stale was set
+before suspend by a failed readback in sit9531x_output_mute_set().  Checking
+pre-suspend state_stale here, or refreshing state against the restored
+record, would preserve the saved overrides.
+
+[ ... ]
 
 > diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index be6b4a3a49acb..fd7fce94d5e59 100644
+> index fd7fce94d5e59..f2e0f7f54c6a4 100644
 > --- a/drivers/dpll/sit9531x/dpll.c
 > +++ b/drivers/dpll/sit9531x/dpll.c
 
 [ ... ]
 
-> @@ -629,8 +685,92 @@ sit9531x_dpll_output_pin_direction_get(const struct =
-dpll_pin *pin,
->  	return 0;
->  }
-> =20
-> +/*
-> + * Report the cached Fvco / DIVO, or 0 Hz when the divider chain does not
-> + * resolve or cannot be read: an error fails the whole pin dump, and 0 Hz
-> + * matches no request, so the core takes none as already applied. A rate
-> + * outside the advertised ranges is reported as found.
-> + */
 > +static int
-> +sit9531x_dpll_output_pin_frequency_get(const struct dpll_pin *pin,
-> +				       void *pin_priv,
-> +				       const struct dpll_device *dpll,
-> +				       void *dpll_priv, u64 *frequency,
-> +				       struct netlink_ext_ack *extack)
-> +{
-> +	struct sit9531x_dpll_pin *dpin =3D pin_priv;
-> +	struct sit9531x_dpll *sitdpll =3D dpll_priv;
-> +	struct sit9531x_dev *sitdev =3D sitdpll->dev;
+> +sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,
+> +					   void *pin_priv,
+> +					   const struct dpll_device *dpll,
+> +					   void *dpll_priv,
+> +					   enum dpll_pin_state state,
+> +					   struct netlink_ext_ack *extack)
+
+[ ... ]
+
+> +	/*
+> +	 * Skip a request for the current state. One CMOS pad forced and the
+> +	 * other not is neither state, unless the configuration forces that pad.
+> +	 */
+> +	if (!sit9531x_output_state_refresh(sitdev, dpin->id) &&
+> +	    sitdev->out[dpin->id].enabled =3D=3D enable &&
+> +	    !sitdev->out[dpin->id].part_muted) {
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		return 0;
+> +	}
 > +
-> +	mutex_lock(&sitdev->multiop_lock);
-> +	if (sitdev->out[dpin->id].freq_stale)
-> +		sit9531x_output_freq_get(sitdev, dpin->id, frequency);
-> +	*frequency =3D sitdev->out[dpin->id].freq_stale ? 0 :
-> +		     sitdev->out[dpin->id].freq;
-> +	mutex_unlock(&sitdev->multiop_lock);
+> +	was_enabled =3D sitdev->out[dpin->id].enabled;
 > +
-> +	return 0;
-> +}
+> +	rc =3D sit9531x_output_mute_set(sitdev, dpin->id, !enable);
+> +
+> +	changed =3D sitdev->out[dpin->id].enabled !=3D was_enabled ||
+> +		  sitdev->out[dpin->id].state_stale;
 
-[Severity: Medium]
-Does calling sit9531x_output_freq_get() here multiply I2C timeouts across
-all output pins while global dpll_lock is held?
+[Severity: Low]
+Should was_enabled be read before sit9531x_output_state_refresh() is called?
 
-When the I2C bus is timing out (for example after a failed resume),
-sit9531x_output_freq_get() leaves freq_stale set and this callback still
-returns 0.  dpll_nl_pin_get_dumpit() then loops through all up to 12 output
-pins under dpll_lock, stalling all DPLL netlink operations on every dump.
+If cached state was disconnected with state_stale set (for instance after a
+failed read in sit9531x_resume() across a power loss) and a request for
+DPLL_PIN_STATE_DISCONNECTED arrives, sit9531x_output_state_refresh() updates
+out->enabled to true and clears state_stale before was_enabled is sampled.
 
-Returning 0 Hz immediately when freq_stale is set and letting the periodic
-poll worker refresh stale output rates under multiop_lock only would keep
-bus timeouts off dpll_lock.
+If sit9531x_output_mute_set() then fails early (such as in
+sit9531x_outsys_debug_open()), changed is false and neither this function
+nor dpll_pin_state_set() sends __dpll_pin_change_ntf(), so userspace misses
+the state change.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218225925.6319=
-8-1-arouhi@sitime.com?part=3D9
+8-1-arouhi@sitime.com?part=3D10
