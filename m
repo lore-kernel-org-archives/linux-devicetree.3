@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655121;
-	b=vYbFEqX5ZMoVBcxy+q37suo1+P+E6PbfGlrbm/1lF1hxrGD7Q2HOyioFNf2WB6ruoLvb
-	 vkLT4wFIbODBmWNrLneNu3AN6+EM972jZ0aZmrF7TsZkwcsENmUOuueBESSGdFGrO7P3O
-	 W1VgnoayG/JBX/qiMug3nsSGWAZhiz/Uajfj7fpHeYzWCh1Efih0P/gQlMTnNObiQgwMQ
-	 Xv471FQRmw+UQpuH673gRPY12/WQyA/wWbtor6y1l2Njwu7ORRaGrjB86gQ8T3Tvk7ow6
-	 J2HKQ/IOfSm1APJ2FZAMCGYQeav0KraEtbcPtb+JXus2jS3GM4mwBgLMfddsaHrCneA==
+	t=1797655125;
+	b=AcoBiDz+ngLWxW5l9LB9RggfA88FEdBqhJkBJ0YJac5v8jGulgMfVXdDAHGGzUxj6DeH
+	 WwWflcrjYJHEbpItWMeRLb3l0PN3BJVVm0JUJSbp5syxm8QYolKcji4jMoF+wZ+0gPGwB
+	 yePIMjAsvRwmYarZEcThpe5MKMFtDz7hpAAvVDusSLOh8bafX5Hx1Zp7QNd7tHDsFZZzF
+	 sCG1+VNkv1sCnIv/QfirnlnugOKdDUh5x733/Io8tInPy3yTksrHs5MX4ujc5OOcKPor+
+	 ef1FfA0t5aczhkFoNc9yzgLeg2qRctcrft1lmA52fLD62L7hohl6joHrESMxWd5KaDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655125;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
-	b=JZ/vZ4EMtMqOSzm5aUjPIg8YAW2HfoCYgIRg8Dkrt0UDMu56377uRuXRN7Ud9JZoG2RZ
-	 g/tzb5xFvwK6yvLT4Dt12GwlMDTneZnueNu+IPtgmloTy6BHSTrDKO3MA+1awBNdRWEe+
-	 lPdQOUtOEhoP1JgFBvsVvoWKH3ecUa8LeSZaejs83d/w7hdQcaCIiKXPCGldeNXDSlbLX
-	 uQ3jyfkgNM82zjKBuaH1teY10VuOsRyECOCpPbrzWDpkmKoJ7tSRppw8Q/nIH7Xsi60MD
-	 cxYow/X3P0TseISoe0vKkPLKiWy/c0now1f2D36ay2Z1XZAbjHXkdHunO7B8X95zEmg==
+	bh=se5gRR4yrHsLwZxrqeZYR3FqjvZh1PU4Pe2bMyi7a0w=;
+	b=Ko5bsM509HrHKLzpYpofc3nmHiTkpakUdP+LF+pMr6/OMD4F48TId/lMU0qpoU0JaM8U
+	 Tdt+KOteqiBlidDqW6s2qKYEv03gpNzK8fVG6zgtv2qkM1U0NuUYX5lC5iHNP/wH40BX9
+	 hu5sqCHB+OBFSFsKCf/QWBXAeQRYUsuHSch/BWTpx6F+NsU/qjZW94HWBN/LCGQ8Npdqz
+	 5SynWSMMOb+NJUvkJ1mTuICYlFaa/N8U0IgWObG+MbS8sYIcEz31jzxxTPoLV3Q4Iwllx
+	 G/cp8Nyv/9E1SOk/J47nIrgzFL7hTEu+VdErZd8wXyZZm/eghhR2YcrGaz2+A+ZFk5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SRhQOkh6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1SomHgs;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JrugkF4z;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RmziUAuy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F044D606A32D
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F044D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C559606A338
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C559606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SRhQOkh6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y1SomHgs
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ4BqHZ2388129
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JrugkF4z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RmziUAuy
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ2kpMK290422
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=; b=SRhQOkh6cpZzw5Wx
-	Jhz1PnkQoQS+AftI1sHTVSpwVzhrk6BU3rwfpcGKgJ6esmjRXYU+j590jua4NBHC
-	AflFFTU8XzWMRd/0ZMtXhgF0aDJcyJxyUsIQNPwitJeUciSyXMS/y4WlmPtW23KH
-	4WEv44LRR+ev38r/DtDm/2Vk6NI3ZTNtyAWaPCkFD0ZMHnymq6jzHz13XyfqsHME
-	XLZKnaP5RtPyyxn9gPIlS9fv2MQuKjKXhB9CxBOoFBttlphIboOwBKWVpt4baTTw
-	7Nk7GoEtpBMnD+KGcBomPq6auiskKErASXy7fz7MHuoCkE4208BJ4bwPMPd0Ki1A
-	prUYwg==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnjpf81e7-1
+	se5gRR4yrHsLwZxrqeZYR3FqjvZh1PU4Pe2bMyi7a0w=; b=JrugkF4zlId5W15b
+	AwW5zLjVwIw6B09YuPo9Dwdqtew7mDnX2EzpbPa1tm2KTZpXo0Xht4VdhHItexwZ
+	AhdkNldEWzy6S73J1dABolGyOCwOYTiKGiMw1QecxbpCsVwjBqXsXmp1zM45sp/p
+	H53ez1khwTTdYhu11fLAKSNYCOGrEnleSx0GSnHDmeVQ9HNzX+/BaQzYprwV8PUG
+	rGGnqIZb4qHf7DVHN6T/DggCzCcL6z+tf604QzB2pDJxs/moSULTKZg9jh/IsRn+
+	4jkZEwvHrJ4y6cHv4yPYQlIuZ/vWGO2kB85paDWY8rNi+DsAcBPwrIWO2o0snrx0
+	SGaCKw==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6g9jg-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:40 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a9d455ee4so368135eec.0
-        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 20:38:40 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:38:44 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso7255334eec.1
+        for <devicetree@vger.kernel.org>; Fri, 18 Dec 2026 20:38:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797655120; x=1798259920; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797655123; x=1798259923; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
-        b=Y1SomHgsDrGxaM2f7ycmAQeNLvA66QjPJjH1Oqst+Tae73nJjhyBRHxO1+dyaVzmDT
-         avK9nht0Jyx4ysM0NJP7ibowATZS40Wnt3AkjSmRP+ylbxXPqGhZqwrm5SvAbL3ru/7+
-         uwn5dBhP8iUuId4kkL5hZJBtw8Km9n4+BJnRQNbOR7UpP/69wZgmPS83Fv5E6J5aWMYe
-         8eh2u9t5ENPesOBStwqWpQ4+rrze+XXsly1sjqy7P3bMVA1Qh4f/w0vbofICXfQb/XMS
-         XyLphPu0D5Q6mEr6RiGZrKFjsftfgWvjCHVpAOVUgnmjI7HTWM6vE1mRoYbxTbUo5rXQ
-         mH2A==
+        bh=se5gRR4yrHsLwZxrqeZYR3FqjvZh1PU4Pe2bMyi7a0w=;
+        b=RmziUAuyjMKWaB34e4aAQVXLC62DqbB15jwv7ztXptAxvD40pUEyiufTBHnjYgosqC
+         4hPR1L3fj8WQ67YPVKcIn0nHizEi+/cmDAISx8Ys1JQ9Tk+/NwhNyMtWgxy2oIw1uPwL
+         ywnkISTWgtTEDe7TuFOwOO58nWHZyBmst4veUl/tFwhJoj/Twn7gUqGOGmnEumVfgM/L
+         FUaL0jeBYbhhnc5YEHNnO+489YbX3zJr3eLYJI/9rOrfPP1Yc4ydYiXHA1r0C6Qd0zwX
+         /g62FUKb6S29yPTNK7INTHUPrDgIwrFuEJIwWYe6fUGmWimcAnOuC4Fz6jeKMV7+iUQq
+         Zd5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655120; x=1798259920;
+        d=1e100.net; s=20260707; t=1797655123; x=1798259923;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3QkkUZ6lFDxdTvDw39foG7YrKoJPoSDefojc7WEG9ls=;
-        b=QPRJT9UvWf4R8oPhdRLiLwUpAUJXYGxRQfVU97PreEwcIkqN6/bPEFs/XKF3zY1mEW
-         KHiWRbuRoxYm344cw+c7H4IRu7Anazx8UYJLlo85JIt890j8mZG5pQr/sEHksnMNSpUy
-         DENEj7I93KB+AiBhAavLvwFvoN74N8JUcfzMfAKBlChtsPzG3rdm5qi2DpxOfpaBixO3
-         pNHLg5otcnsxFNYNxcI15+gKFceDn4VmxQT1QtAToH+oDrYMgoHiKtdRhe1gMJirdOcD
-         jNMUUhUBj6kuRw/P+3lsIpzjTBwTq8UTEG6eaIrK7C+z8M6hm5bQy0tB4nXMNOXOsUp7
-         AK1w==
-X-Forwarded-Encrypted: i=1; AL+hErFtALer0gTJOtL6ou2LGO8tvpKzhPXbr3LQLmh6mnWIWyXVXEUh6MmcYyYl4E7aoLXiygpCZl3rguXk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmOg9lj2GDPPDAdV/Vjyf7P2/auFrC6zgyKnL8X/yhrl9UL450
-	udfeeUr/CmlnOSRAXyAliouotmQycEC8hBuwD8kLdqplkbr1VHl5ssqfbaYPRFGAVTQkceXoZQz
-	AOCEFFT9+VAAPu3KVW/YqaFGSockSIvgc95z2pWnh2oAKynfrAcMel56RRHgzfwcc
-X-Gm-Gg: AZFdTZcqgGrTtjmYNYhnk25Fg62g/oD5cU04iYYFO9Axv3q5k+g6lMFtE98qEYeAsU2
-	W6FN2qli0UUZSsK3ymD1YVMy+9+4ScAg1W3SLcfMu3JqgBzTVMPGmhDSB4Wg8N9ci3A4IUX+0vS
-	rR5/0mMHFEFQCa1Gn+PDwJSfVwizFFe2D7P2druv3rAqJsrYn7ezh/sp0q2XodfdpXi8P9BbVBu
-	A61Mt/OewF5BMRBnBeiPftzlUMqtVNknR9SxKy5Ldaq9ZCUVE7c0GnVW2D7iQgTTMZqXa0XJns3
-	G3T7I7Lt7aBZ7/rUtqWxzbvL+g5qgrph8giKprabwCFCA3C0qOpmijcpcpWk2eF75ehs/+hucRF
-	ZxtHuQKANyc9msxXGfxrOeFsIIZpVSkZ7hiYmokP4hJZNahvMuv6zSAX03pDrWW4V4/8C4xi4mM
-	r38IQZaq9k+yzaGBU0Ekh3sTIw/fUpHJr46xxg6JgFfsmd86ybbxHNZE6pw0RpWNJFt6zodlC/d
-	tZu9LE/mEunRNb8
-X-Received: by 2002:a05:7300:f692:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38a9a042643mr1143690eec.13.1797655119404;
-        Fri, 18 Dec 2026 20:38:39 -0800 (PST)
-X-Received: by 2002:a05:7300:f692:b0:389:d22b:8c52 with SMTP id 5a478bee46e88-38a9a042643mr1143647eec.13.1797655118781;
-        Fri, 18 Dec 2026 20:38:38 -0800 (PST)
+        bh=se5gRR4yrHsLwZxrqeZYR3FqjvZh1PU4Pe2bMyi7a0w=;
+        b=QEH9T6WY3WYKuH+Zdp69PHops/XFE7lBtducmwBZUX/Une4gRkCUOWxLSfD/qPXgPI
+         MeFes1NCg/LEzNoSZ7akWn7pAessPEoFjkQ3/7pC/vS8A1kEYJXz2vBAVhzqRDszy3ex
+         UtqUqDZXj4PilppKWvXU3Ad+M9EyBkLcCQRJxe9McPkGxUxiE5BudijyRW3W8Tql/G9G
+         pqgTZAIN/9e3ezkZhMUb6gSU2PKMB/Ab7m0oVFXaVruqH1pDLHhhl8Cyt9h6y2tmz19l
+         AlcSCmfkzBZPcb5RRRa6+k3cGuXwL0hFUNVjmxtkGgA8DhHIyRqDHfjKwRb3oihaTehQ
+         6WKQ==
+X-Forwarded-Encrypted: i=1; AL+hErG3SKyP0+L7czMzxj5yjXzZrTnglGAO5WtvIpRsFXEeCNmGxOhMpIWJBTwOxcCXcybtiKKVdL3syYMb@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbjxkArvbE9x0AZaKqaHZTW58uvxwzL/1exI8LfAtE5nNFFGWS
+	z+zlskSdSHM9TAxC2TiceCCK4pg0H3OlwHWtX0ZRABDTLid6r1U9/jF0E9tGRyQ5sPHdBvhdsHp
+	93AKVnELiE9qT708FdalMsqUZyLUY4ejc3rF4MG5VBiVtkK+9vqwNWm80al0Lu/tmHsq4+Fad
+X-Gm-Gg: AZFdTZfjohkxdgQa8Uw/TbnqNh6kZQWBM0dpNO2CVdsYUYY07L8ll+iFhmwN0X1J1MF
+	+9AXqRCAx7FCwTcHe5efvVVXLif06+g6HJjISmnkyyYE0OfMmvKoVeIT6+kokdrY8Wn84NBugcZ
+	3aLejaT0yPB2kgtwS2pBDo9qBIsrrWX8elx0U/GJaSp59mi8TZfHwU0Wgp4/HkXG1nJjwu5K/Am
+	z4J2Iv8r1ZpJKvtmvueDSBBnsWt+L/tUYjTrLrMXeBTsqby+zA0V/xVNpBMqqkVSCNAQ8FVbs+5
+	m251dHN+ppG3WD3DZAHTIZ7w22SDspI9Mmyw8QuDarEJo+DBNjac6YNUbGZMtAvEt/v4Js+thj0
+	hSi4dQequbt7s3ir4u6ZGpgxf/L/ajbjSs7rhuzjGbX5iXSol5rqPOx/x8gwhFqd/WSROgJwEAo
+	B4DWohgdxBZ91grGSONKu/avk/k8Cc8IbXJmA+rFSvGRV9FEKnN+MnEQlAePpvlvZ1AIBjsMGch
+	3Zd2F9pzXv5WfKm
+X-Received: by 2002:a05:7300:a887:b0:386:9a67:3be with SMTP id 5a478bee46e88-38a9a3a745emr1071227eec.23.1797655123410;
+        Fri, 18 Dec 2026 20:38:43 -0800 (PST)
+X-Received: by 2002:a05:7300:a887:b0:386:9a67:3be with SMTP id 5a478bee46e88-38a9a3a745emr1071182eec.23.1797655122746;
+        Fri, 18 Dec 2026 20:38:42 -0800 (PST)
 Received: from hu-varada-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm2093311eec.20.2026.12.18.20.38.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm2093311eec.20.2026.12.18.20.38.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:38:38 -0800 (PST)
+        Fri, 18 Dec 2026 20:38:42 -0800 (PST)
 From: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 10:08:12 +0530
-Subject: [PATCH v10 02/12] arm64: dts: qcom: ipq5210: Introduce RDP504
- common DT file
+Date: Sat, 19 Dec 2026 10:08:13 +0530
+Subject: [PATCH v10 03/12] dt-bindings: arm: qcom: Document IPQ5210 based
+ NAND reference boards
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-08-dts-v10-2-bb55f6058f9b@oss.qualcomm.com>
+Message-Id: <20261219-08-dts-v10-3-bb55f6058f9b@oss.qualcomm.com>
 References: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
 In-Reply-To: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -131,389 +131,53 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: 0EwfBEmQNPqwWDcIzwW_UtIProrYsk1d
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfXz3e/WQXSP/re
- YUJkQByog1WObfIp382nIJ8VO3x2mCQMmwh3Jgr8M+UKTzuInnZE8eVn7/Y1BLuAr8ImW+hhS+n
- BqLHpMPu2otInrxF3MdCGwBDY3fcFKY=
-X-Proofpoint-GUID: 0EwfBEmQNPqwWDcIzwW_UtIProrYsk1d
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX4xe/uHCoD5M2
- yHTW5PneqRZQZ+f7KzOZNfufoZpDVfWbrg45JcoCKWCKHrO12ggwIuPkyD/dMNJoZtvA4Z6LNh+
- NJf+Cp0Znt6YV3wTOdoJ0lXyMX2iL/ZSVwRCx1HHwHK0PD9+piPZXkmbRuquVRaCKMv/5m2+/YG
- C8HskjUJhSsHsOIpsza7tyd4wQJ65eSIcOXyJ8Rd6uPAwNbho2a6aCAMzUMmfFZvthZ0NEKw5Ct
- szo2jrbOKre1WdOAmeVybfWRj8OR0XcEm+vkzTr8+jRLyST42jLshntNCd6SuqjTgIcyiIJoxZU
- uWzEyGyJY2VEVg4lPOg9dSLBGVDTWL6ZnMVRk9lcnJv0WxIipKTEw7PxLcEqDC5QLP1euk+d42t
- PcjaZxcq4fTzKUd27LwvEML9kKQq1hRxOXxbHueHSRrXWIadMjqsDztEnz3GiTualrDszYaVsxZ
- a7eiPCxdtgQBeBWqS6Q==
-X-Authority-Analysis: v=2.4 cv=J/o/fwnS c=1 sm=1 tr=0 ts=6b260a50 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX/fX0z7RYlzrF
+ shNqW7+8n7yinZp8xY7TEyACzDysUdwsV164WYiGNZY3p5fJLGwN41zclr2n0HucxVE++3AsQHd
+ Pjo/g0QGKlXqfR6QxfeHVZElrS98eZXc0MxUW6Th5dvcAlihCRMAU/mhFjS8k6dN0UkEJ+Izhd7
+ PBcIt2h0k2G8u3Wpy//YToo0OXMfMMOPHki6qdp+VgYwubuIdJxZXsc37vDGhbJ9lY97LCpITn9
+ 57qGsIaqarCawZ0EegNAs/V7IiErfZXx8zsnWSttUOSKPuAWBsPh3IWHkGB39Xx9w8wm7DXoNSO
+ IMfJaPu8mYuo/PkR8S3+ymgnV25d+zRWUW8kJPmAyhAJUZYlW/7qJhR5u/xbOegWA2QKd9Zo/Xj
+ GPQh8qZyZepuFmi59hf4s/ZjQFtQnRF406pLEDWgeAU8JGzyeXQrG+eH6cLAeGAkAbMP5BUkdbl
+ b5/BI4xFygLIb6oRrXQ==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b260a54 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=sBhH8NEu279NYU_71NoA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=86s27Q9GrIyfIKd69XkA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: 7eFOOimYTndN1A0lz1rGn_r0rmBJ7Pux
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAxOCBTYWx0ZWRfX42IPGCTL3dCC
+ fCGShgIqHQ4qtys1NYbb1/OH0pNw8SGwjjlP/IW4b6AQNjr6exJxuHDN1dFDNfglCbjr63/49jA
+ SGCDfBomlcI7x9aVeW/TxArXCrUy/N0=
+X-Proofpoint-ORIG-GUID: 7eFOOimYTndN1A0lz1rGn_r0rmBJ7Pux
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-19_01,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 spamscore=0 bulkscore=0 phishscore=0
- suspectscore=0 lowpriorityscore=0 impostorscore=0 adultscore=0 malwarescore=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190018
 
-RDP504 has USB, PCIe and SPI NAND devices populated. EMMC and NAND
-share the GPIOs. The board has to be reworked to change from EMMC
-to NAND variant. Rename ipq5210-rdp504.dts as ipq5210-rdp504-common.dtsi
-and include it in variant specific DTS file.
-
-Describe the fixed USB regulators, PCIe reset GPIOs, QPIC SPI NAND flash
-and required pinctrl states. Enable QPIC BAM, USB and PCIe for the board.
+Add IPQ5210 based NAND reference board to the Qualcomm binding.
 
 Signed-off-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 ---
- .../arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi | 231 +++++++++++++++++++++
- arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts        |  86 +-------
- 2 files changed, 235 insertions(+), 82 deletions(-)
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
-new file mode 100644
-index 000000000000..d8b6a8e412d7
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504-common.dtsi
-@@ -0,0 +1,231 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include "ipq5210.dtsi"
-+
-+/ {
-+	aliases {
-+		serial0 = &uart1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0";
-+	};
-+
-+	vreg_misc_0p925: regulator-usb-0p925 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "vdd_core_usb";
-+		regulator-min-microvolt = <925000>;
-+		regulator-max-microvolt = <925000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vreg_misc_1p8: regulator-usb-1p8 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "vdda_1p8_usb";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	vreg_misc_3p3: regulator-usb-3p3 {
-+		compatible = "regulator-fixed";
-+
-+		regulator-name = "usb_hs_vdda_3p3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&pcie0 {
-+	pinctrl-0 = <&pcie0_default_state>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie0_phy {
-+	status = "okay";
-+};
-+
-+&pcie0_port0 {
-+	reset-gpios = <&tlmm 32 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pcie1 {
-+	pinctrl-0 = <&pcie1_default_state>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&pcie1_phy {
-+	status = "okay";
-+};
-+
-+&pcie1_port0 {
-+	reset-gpios = <&tlmm 29 GPIO_ACTIVE_LOW>;
-+};
-+
-+&qpic_nand {
-+	pinctrl-0 = <&qpic_snand_default_state>;
-+	pinctrl-names = "default";
-+
-+	flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		nand-ecc-engine = <&qpic_nand>;
-+		nand-ecc-strength = <4>;
-+		nand-ecc-step-size = <512>;
-+	};
-+};
-+
-+&qusb_phy_0 {
-+	vdd-supply = <&vreg_misc_0p925>;
-+	vdda-pll-supply = <&vreg_misc_1p8>;
-+	vdda-phy-dpdm-supply = <&vreg_misc_3p3>;
-+
-+	status = "okay";
-+};
-+
-+/*
-+ * The bootstrap pins for the board select the XO clock frequency that
-+ * supports 48 MHz, 96 MHz or 192 MHz. This setting automatically
-+ * enables the right dividers, to ensure the reference clock output
-+ * from WiFi to the CMN PLL is 48 MHz.
-+ */
-+&ref_48mhz_clk {
-+	clock-div = <1>;
-+	clock-mult = <1>;
-+};
-+
-+&sdhc {
-+	max-frequency = <192000000>;
-+	bus-width = <4>;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	pinctrl-0 = <&sdhc_default_state>;
-+	pinctrl-names = "default";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32000>;
-+};
-+
-+&ssphy_0 {
-+	vdda-pll-supply = <&vreg_misc_1p8>;
-+	vdda-phy-supply = <&vreg_misc_0p925>;
-+
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	pcie1_default_state: pcie1-default-state {
-+		pins = "gpio29";
-+		function = "gpio";
-+		drive-strength = <6>;
-+		bias-pull-down;
-+	};
-+
-+	pcie0_default_state: pcie0-default-state {
-+		pins = "gpio32";
-+		function = "gpio";
-+		drive-strength = <6>;
-+		bias-pull-down;
-+	};
-+
-+	qpic_snand_default_state: qpic-snand-default-state {
-+		data-pins {
-+			pins = "gpio0", "gpio1", "gpio2", "gpio3";
-+			function = "qspi_data";
-+			drive-strength = <8>;
-+			bias-disable;
-+		};
-+
-+		cs-pins {
-+			pins = "gpio4";
-+			function = "qspi_cs_n";
-+			drive-strength = <8>;
-+			bias-disable;
-+		};
-+
-+		clock-pins {
-+			pins = "gpio5";
-+			function = "qspi_clk";
-+			drive-strength = <8>;
-+			bias-disable;
-+		};
-+	};
-+
-+	qup_uart1_default_state: qup-uart1-default-state {
-+		pins = "gpio38", "gpio39";
-+		function = "qup_se1";
-+		drive-strength = <6>;
-+		bias-pull-down;
-+	};
-+
-+	sdhc_default_state: sdhc-default-state {
-+		data-pins {
-+			pins = "gpio0", "gpio1", "gpio2", "gpio3";
-+			function = "sdc_data";
-+			drive-strength = <8>;
-+			bias-pull-up;
-+		};
-+
-+		cmd-pins {
-+			pins = "gpio4";
-+			function = "sdc_cmd";
-+			drive-strength = <8>;
-+			bias-pull-up;
-+		};
-+
-+		clk-pins {
-+			pins = "gpio5";
-+			function = "sdc_clk";
-+			drive-strength = <8>;
-+			bias-disable;
-+		};
-+	};
-+};
-+
-+&uart1 {
-+	pinctrl-0 = <&qup_uart1_default_state>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&usb3 {
-+	dr_mode = "host";
-+
-+	status = "okay";
-+};
-+
-+/*
-+ * The frequency of xo_board is fixed to 24 MHz, which is routed
-+ * from WiFi output clock 48 MHz divided by 2.
-+ */
-+&xo_board {
-+	clock-div = <2>;
-+	clock-mult = <1>;
-+};
-+
-+&xo_clk {
-+	clock-frequency = <48000000>;
-+};
-diff --git a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
-index 519307c6b61e..7e5d46776219 100644
---- a/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
-+++ b/arch/arm64/boot/dts/qcom/ipq5210-rdp504.dts
-@@ -5,95 +5,17 @@
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..71102974ca9e 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -132,6 +132,7 @@ properties:
+       - items:
+           - enum:
+               - qcom,ipq5210-rdp504
++              - qcom,ipq5210-rdp504-nand
+           - const: qcom,ipq5210
  
- /dts-v1/;
- 
--#include "ipq5210.dtsi"
-+#include "ipq5210-rdp504-common.dtsi"
- 
- / {
--	model = "Qualcomm Technologies, Inc. IPQ5210 RDP504";
-+	model = "Qualcomm Technologies, Inc. IPQ5210 RDP504 (eMMC)";
- 	compatible = "qcom,ipq5210-rdp504", "qcom,ipq5210";
--
--	aliases {
--		serial0 = &uart1;
--	};
--
--	chosen {
--		stdout-path = "serial0";
--	};
- };
- 
--/*
-- * The bootstrap pins for the board select the XO clock frequency that
-- * supports 48 MHz, 96 MHz or 192 MHz. This setting automatically
-- * enables the right dividers, to ensure the reference clock output
-- * from WiFi to the CMN PLL is 48 MHz.
-- */
--&ref_48mhz_clk {
--	clock-div = <1>;
--	clock-mult = <1>;
-+&qpic_bam {
-+	status = "disabled";
- };
- 
- &sdhc {
--	max-frequency = <192000000>;
--	bus-width = <4>;
--	mmc-ddr-1_8v;
--	mmc-hs200-1_8v;
--	pinctrl-0 = <&sdhc_default_state>;
--	pinctrl-names = "default";
--
- 	status = "okay";
- };
--
--&sleep_clk {
--	clock-frequency = <32000>;
--};
--
--&tlmm {
--	qup_uart1_default_state: qup-uart1-default-state {
--		pins = "gpio38", "gpio39";
--		function = "qup_se1";
--		drive-strength = <6>;
--		bias-pull-down;
--	};
--
--	sdhc_default_state: sdhc-default-state {
--		clk-pins {
--			pins = "gpio5";
--			function = "sdc_clk";
--			drive-strength = <8>;
--			bias-disable;
--		};
--
--		cmd-pins {
--			pins = "gpio4";
--			function = "sdc_cmd";
--			drive-strength = <8>;
--			bias-pull-up;
--		};
--
--		data-pins {
--			pins = "gpio0", "gpio1", "gpio2", "gpio3";
--			function = "sdc_data";
--			drive-strength = <8>;
--			bias-pull-up;
--		};
--	};
--};
--
--&uart1 {
--	pinctrl-0 = <&qup_uart1_default_state>;
--	pinctrl-names = "default";
--
--	status = "okay";
--};
--
--/*
-- * The frequency of xo_board is fixed to 24 MHz, which is routed
-- * from WiFi output clock 48 MHz divided by 2.
-- */
--&xo_board {
--	clock-div = <2>;
--	clock-mult = <1>;
--};
--
--&xo_clk {
--	clock-frequency = <48000000>;
--};
+       - items:
 
 -- 
 2.34.1
