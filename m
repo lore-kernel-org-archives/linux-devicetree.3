@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797696453;
-	b=0uo16SA0bV40v6QKVSV7izSZj8IofficwaNRX6P3zrf/kWAW8faMQVXXsxwymp1rgXfD
-	 rZWDYwcQHbsT4sciIhwXMXw9dKEZYAFYkUpiSqrWs0YTjoFeXynTiPLhXOKWckkrCj5II
-	 c0xxaST5xEXyX1DPFAtkZQyJNBN7p0xT3nfIhza8uD5Jc30R5jD0jnpXbKCcR9Vhem17x
-	 jm1K8NPkENSI27W36mf/55P/xovaU6sO/GLrEG3lLv55lORKso8Ob3dit7bPAAqYiTsLR
-	 T0IGEAJY3yTy/jGT909abSse0ByzKXzRmCijHRDuZ9dfGGXXsla3C7DstWb+z6Zdj5w==
+	t=1797697299;
+	b=Cge6iQsVvRMks9gp034ThgZGPEA6GsV8cPLyKd22BCnRrAoczcKQuTMm1YjGRBBF2nT7
+	 qnqLUt41OYgpxZzqcLrP1xZBdBpBsQfbGFGQ1gGoupd9kZyDAmfEveyIlHoToQ56IPJLM
+	 VPcHCE6tMWakeEKMAee5hTMI6ziz5OOxFIiDTnSg+mwrznD2Bnfai3ALjxphjToRL7Dqy
+	 XzC/pPrn5RHzQG0DuHu2LQzcVFKd1G2kppB7Ecp2+Plqbftb/E37OQxp6gS+aV4cE3nfH
+	 CIDvSBhCO4PC6BWhhy48HQxuBNq+xtysUug/SNdwFZ2kubEahX/TvkQJ4Web8vC8yrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797696453;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2g8G+5SUPMoCv/5TgLJd3jaJ42+Ip6TBaQouOuhPCAA=;
-	b=fc2wNv4aH2udQ5H0meP+jIUFyy0L76HWMAqLr/MRYsqe8Wn1dY3zxIIz3NhdJb5bgdhf
-	 j8SmGUXZ+p+kBFc+gaFz6ekrnGL2chlN/NiToeu9tzUO1s5BcCmYmPysfJ12mW6olfhYF
-	 0YYjhPZv2U/RSXW4c4QgAJrLLf0TcOWgFU8GZ9vn4RVlUw404z7fpBp99Q4CWQZWiA0Xp
-	 l2tFWEYX2NyZpvG9krki0Io1hvqyr2YFRZKdHYCQUuf1nmFyK6tvT+KM/mUwjW6Nl/WOR
-	 6+MAfkkMW+tC2QYUL+woB1/M8FpL0gWP/Kak2Zn6bz+DM09beHrSKYbNalz20ltt9Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697299;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QegVW42k+680LZjPueREg95aK8x5qcaD/TmMY+/OVq0=;
+	b=N6foCsvEeW09zOFcecvpzR6UNYkE4reVoMQEIAYNveMLHoyRrqpxpdS8UMHlbP5PkBal
+	 jFMgmZKiK0pWhLDcTKys+nb1B3E2BQ2ZPFTJZDAVXofgDjsc5tn7xOemqW+f06S1ghSWu
+	 f7mDssj/ExielNuq39D8Lfuq5/Np0kjfcfweOZWU5OXJLZ8BtTN17wVBh9IECNF7guutR
+	 f0fiUpRxThFoA1iEYpv/5qsICNu2A+L3UzamnzL3r4wUGYn0GUQb8hVO4ya/DeSAepupy
+	 /nn1/Zd4DUXlO2hLas27HFQ12rVsuSh+MSfF/fbvc2URiqE5jdyAOjFgy1Y7i3LPncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrpV8Tsw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbEHSWRQ;
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB8B606A32F;
-	Sat, 19 Dec 2026 16:07:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833EC606A6B8
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 833EC606A6B8
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrpV8Tsw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586D21F000D9;
-	Sat, 19 Dec 2026 16:07:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797696452;
-	bh=2g8G+5SUPMoCv/5TgLJd3jaJ42+Ip6TBaQouOuhPCAA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LrpV8TswzKwd9X/xql0s+Rb4hPs6O29tnWXaOJdTt50GM/s3Cq3QhhRxGIbCuqu+H
-	 mXv/t8w4GTv5l3GXB1g2f5Ku+/4VYslodqaAQeVXJxNU0HYoNV5Dgw9fktkHDqsKjI
-	 U1rJuM0kgpmm14Ep+lGcm33bl+CvcWJ0jb+uSLoM4GPETD8LDJkSLzO2JsXEeI7Y0s
-	 ODHNERbWgCZPgRGt1xDLc51WYAPi4dNQCoxJfRjy/H4UteKAnsb+Rhd1+FulMOu8Md
-	 5pPXr+aea2B1i7PGvJc5b4kOGIHpY7n29nwFsVpTdmoYp9QQIhScK49NCXXDrc9FKu
-	 BrRPM84J9k7DA==
-Message-ID: <sashiko-outbox-279656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/4] rtc: Add StarFive JH7110 RTC driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?T3dlbiBPJ0hlaGly?= <oo.hehir@gmail.com>, linux-rtc@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261219155654.97927-3-oo.hehir@gmail.com>
-References: <20261219155654.97927-1-oo.hehir@gmail.com>
- <20261219155654.97927-3-oo.hehir@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbEHSWRQ
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952e8420bdbso1375085a.2
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 08:21:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797697297; x=1798302097; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QegVW42k+680LZjPueREg95aK8x5qcaD/TmMY+/OVq0=;
+        b=QbEHSWRQjIioKTWMOThgH7qIhCyEpBcrm5xWwNT9iO2QFEu/lZN5y/yYP/jnYxt4oD
+         eWyW6Oej9I3guofwCwlBK3HFGIWWu4LxQnvtuq2fyECABDBZoRoUBn6TaDb2DZ9WoYPa
+         hUAMKxN/GPnIKn0941tjZOc6MpUZ+pypNYEk1wrs+1kg/DFJkl9S403oz2Q+0KME8uPy
+         fBut1dU7Wt1Q4CPE2C8CaxQ2A6VB8IW0mvSA90SVwweepksboWdqSVvU2LKB1LiL7ihY
+         nGy9E0MkTxFr8T4Obw3719iyOL3JvtR3ZwB7xEv90MDbcA6Hl1o89jnYQ9OKoulI/C73
+         A1xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797697297; x=1798302097;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QegVW42k+680LZjPueREg95aK8x5qcaD/TmMY+/OVq0=;
+        b=jGxI3weej+GurXdPlR0Qv/SZTgy5hSRYvQSxSwXKphdzkrjunuimMCx0i1k/Qn0zog
+         gU7f3YZ4wYqv9BOO2cVQU8pL7isqWF2mwU3uVqdqC+pLVyW7elybqirl+braGoi2G6vm
+         uOByJj+9G5BRrE9zHaaEBMFUH6t+zsFwgdGyuVABfpYEFwbyuhMduM7ZECV0H3xuaqtE
+         6McLSuxO/bP7V5lIv/zKpnEsTB0D96PFg4KSF9Xc4baCE4UOZ9+zH2kEWHEDR41tQW0i
+         2KVnSzUIV6palt1pY7p8CrjTLFiyQ67Io5OuorDKwVZWqGb32kKNiYrC1p8WsO19x5Im
+         8eJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwyuEWPiXYy2XjMVL0NaGzhP0pJUC95x5yQWWh9ALt7NhZuIFjc1D2cYJUa/TrEMuugWgZfWdKMwsK@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKLuicixLw4Nsj2jdaNfwXDptFnYIO2KHmXDqudYk27VZe9mgk
+	wtun2rhPhUssMaQzvsVchKyXl5PJNu0mnnILDpdMjLqBEu1pOOHeI6FL
+X-Gm-Gg: AZFdTZeVlxVoxvxMpVcHBUif0JxzDGecBvZtKIxOUTJIKC6wGVnw3THYWOxgURvfY9x
+	3Og3m4uB1bQrAD4yz7tabz0mGDONqCHK4iOvLc+xTIFHQCJitmxyIK3fq3AgDmtsk6j+k55Mtdy
+	D04nu1XmZAeahzE/mv8uPW1yalcBIkPK74qP39g+/Yt8AfLq0wIUpVwD/O+dz7MRoR822+Gy8oP
+	SMK6uN7oWMC+9pvZWrs3F7tPCuBdKrw1yV0C87cL9XRcgAPgwlRULMYVlWSefRbBHGlA8c4FZoN
+	uzOmNSrEjuczOmGLpdwMhlNVnCkuJ7kkVFba1ytroEmfCXZCMkc0gw2jVCNo4L825sApO4Ogphk
+	wp8/cMF4fdcwgCbSZhMJZ7On/nZxIRL1fb4WDrmW8jL1FQqNwq1/l90QJptTv53SediqAJs6cqw
+	nUQdMXf6oh6NiYV3oTUiQ4t7JZbmt1RCZxTxGqkMQry1o6e+gwp0LgF/IX0csvytcyNs5dvIGUp
+	8ZtCiOll9OIxHncDK6/a0V13pJWIDEqUQuRKDZFZ69Wm30Jd9SR98iqKn/bQWzkAFnVGHlE1q75
+	WSp6ea/GO1Jv4PR6vsrjnvGGGYnGqy/2A6o7JCwmsmNWvfDmeNcEMVQi+Mamjk6jEy2jbrZpvRg
+	Z
+X-Received: by 2002:a05:620a:7001:b0:949:7dcb:c7af with SMTP id af79cd13be357-951dea60d44mr368850685a.64.1797697297306;
+        Sat, 19 Dec 2026 08:21:37 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c091:400::4:1ffe])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm156636885a.5.2026.12.19.08.21.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:21:36 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Alistair Francis <alistair@alistair23.me>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/3] hwmon: register inputs as IIO channels
+Date: Sat, 19 Dec 2026 16:20:59 +0000
+Message-ID: <20261219162102.25791-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,94 +111,43 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 16:07:31 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] rtc: jh7110: zero delay_us atomic poll in hardirq
-  jh7110_rtc_clear_events()
---
+As Guenter asked in the HWMON_C_REGISTER_IIO RFC thread, this is a
+simpler starting point.
 
-commit 797198f5eba3a23c969c8fad7220a2bda6163a78
-Author: Owen O'Hehir <oo.hehir@gmail.com>
+There is no API for kernel drivers to read hwmon sensors, so e-paper
+display drivers, which need the panel temperature from their PMIC, look
+up a thermal zone by name.
 
-rtc: Add StarFive JH7110 RTC driver
+Register the voltage, current, temperature and humidity inputs of a
+hwmon device as processed IIO channels when its devicetree node has
+#io-channel-cells, so that consumers can use io-channels without driver
+changes. Only polled reads are supported: no events, buffers or other
+attributes. Then add #io-channel-cells to the SY7636A binding, after
+moving it to regulator, where the TPS65185 and FP9931 ones are.
 
-This commit adds an RTC driver for the StarFive JH7110 SoC with support
-for time, alarm with wakeup, and frequency offset calibration.
+An earlier version, using a driver flag instead of the property, was
+tested on a PocketBook Verse (B288), where the e-ink driver reads the
+SY7636A temperature through io-channels.
 
-> diff --git a/drivers/rtc/rtc-jh7110.c b/drivers/rtc/rtc-jh7110.c
-> new file mode 100644
-> index 0000000000000..1dafdfcd7dc09
-> --- /dev/null
-> +++ b/drivers/rtc/rtc-jh7110.c
+Patches 1 and 3 are for the regulator tree, patch 2 for hwmon. This is
+based on regulator for-7.5.
 
-[ ... ]
+Pablo Mazzini (3):
+  dt-bindings: regulator: move silergy,sy7636a from mfd
+  hwmon: register inputs as IIO channels
+  dt-bindings: regulator: silergy,sy7636a: add #io-channel-cells
 
-> +/* An event bit can take several cycles to clear after the write */
-> +static int jh7110_rtc_clear_events(struct jh7110_rtc *jrtc, u32 events)
-> +{
-> +	u32 val;
-> +
-> +	writel(events, jrtc->base + JH7110_RTC_IRQ_EVENT);
-> +
-> +	return readl_poll_timeout_atomic(jrtc->base + JH7110_RTC_IRQ_EVENT, val,
-> +					 !(val & events), 0, JH7110_RTC_SYNC_TIMEOUT_US);
-> +}
-> +
-> +static irqreturn_t jh7110_rtc_irq(int irq, void *data)
-> +{
-> +	struct jh7110_rtc *jrtc =3D data;
-> +	u32 events;
-> +
-> +	events =3D readl(jrtc->base + JH7110_RTC_IRQ_EVENT) &
-> +		 readl(jrtc->base + JH7110_RTC_IRQ_EN) & JH7110_RTC_IRQ_ALL;
-> +	if (!events)
-> +		return IRQ_NONE;
-> +
-> +	if (jh7110_rtc_clear_events(jrtc, events))
-> +		dev_warn_ratelimited(&jrtc->rtc->dev, "interrupt events 0x%x not clear=
-ed\n",
-> +				     events);
-> +
-> +	if (events & JH7110_RTC_IRQ_ALARM)
-> +		rtc_update_irq(jrtc->rtc, 1, RTC_AF | RTC_IRQF);
-> +
-> +	return IRQ_HANDLED;
-> +}
+ .../{mfd => regulator}/silergy,sy7636a.yaml   |   6 +-
+ Documentation/hwmon/hwmon-kernel-api.rst      |   7 +
+ drivers/hwmon/Kconfig                         |   9 ++
+ drivers/hwmon/hwmon.c                         | 138 ++++++++++++++++++
+ 4 files changed, 159 insertions(+), 1 deletion(-)
+ rename Documentation/devicetree/bindings/{mfd => regulator}/silergy,sy7636a.yaml (92%)
 
-[Severity: Medium]
-Can passing delay_us =3D 0 to readl_poll_timeout_atomic() turn the 1 ms
-timeout in jh7110_rtc_clear_events() into a long hardirq stall?
 
-poll_timeout_us_atomic() does not measure wall time; it initializes
-__left_ns to timeout_us * NSEC_PER_USEC and only decrements it by 1 per
-iteration when delay_us is 0:
+base-commit: e6581ea5f055e3bdbe2d8333c477f8c4f939e49f
+-- 
+2.53.1
 
-include/linux/iopoll.h:poll_timeout_us_atomic() {
-    ...
-		if (__delay_us) {
-			udelay(__delay_us);
-			if (__timeout_us)
-				__left_ns -=3D __delay_ns;
-		}
-		cpu_relax();
-		if (__timeout_us)
-			__left_ns--;
-    ...
-}
-
-With JH7110_RTC_SYNC_TIMEOUT_US set to 1000, a stuck event bit or stopped
-32.768 kHz clock runs over a million fenced MMIO reads instead of 1 ms,
-stalling the CPU for tens to hundreds of milliseconds with interrupts
-disabled.  Even on normal alarms, it tight-loops MMIO reads in hardirq.
-
-Since rtc_update_irq() only schedules work, switching jh7110_rtc_irq() to
-devm_request_threaded_irq() with IRQF_ONESHOT and using
-readl_poll_timeout() with a non-zero sleep (such as 10 us, matching
-jh7110_rtc_set_time()) would avoid both the broken timeout and the busy-wai=
-t.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219155654.9792=
-7-1-oo.hehir@gmail.com?part=3D2
