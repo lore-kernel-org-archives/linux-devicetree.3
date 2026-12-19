@@ -1,49 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797695829;
-	b=tpognUev+9fqhGHET1/kP3yfLV4o9xSBx00QPrwzwB0ZTJXr5nUXtC1n/S3aoJAIy9PJ
-	 UIbHBbWDF35KNv47A+JYFVB2rgocPTsIEGF6uJrvn27GbKbSBlwanmsgw24XU9odlQx5h
-	 Ctt2KC3nP4e9qLP7JnndBnZjCZbnaXkMzlsBxUd9ecNcOEJXosYuJtVqdbQvrTQPm3HBr
-	 LDy3pIAQDelWQSAYMwYT0D3byoCffZsZ2Ns5NnaEN/zp03svW0Y486NKc3RoYxVTPnyGo
-	 EMUpTG5mqRM5A+SYOXsAglMEeNexO9jh0usrQpKV2V5LIZUy6cxAizbX6IY7ihzrFag==
+	t=1797695954;
+	b=rinjLIv1v2+/s88QE6uA5RkE3wbTspOuWAA4MY5djEFPY+fUHAFBpTuax6/JiyKLNMvz
+	 kJW3Wv+DC8d7zD4WYt9k4UCYl+gYknGyU+hiIiWh2LoW9wtGn4ivZCZgCFQa6+T01Zq6J
+	 rVSaC/RsLmFizZH1o0Lm99/gRZmZfCaa0ZB8xPHHVL8/zldmL8YUIlKatRtDYDomEOPgK
+	 dZ+6IYCtAnIMQgGH6OawK09OT6TUvYSMAJKiEsio4Rcj5jp+NnkrGXvF7C+LlbAZuwA5R
+	 xOmCYIDA00EI89eAHnCs0IY+VjCoh54Ne0hr/frhCG5ryiw0+DmdAaU4WU5TH7qInJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797695829;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=ceep2Rnef1NzgX1YLNSfJjE9ohC4lEVe+AisRDCbIjk=;
-	b=Gg66e0X8j3jEi7u0myvEoQRnGlmZDToitU6byyUQqLGCHHyxa4t/wMwBCpsKMeRtAUrE
-	 Q/5mCcwHIMFf/Ivy184uCc8paJLilNGxqUcMAzvzhwq8c6pbFuKsjV9zHptoa6ceVX22g
-	 zGKEJxvxp96je5YbBOh2HZ7LJbo8nsyxP3QF6h6P40NJW1FnqJgvy6LzvRq+p+SJZYJfq
-	 siAVg6mM5JQoBoBdJJeiO1oKtgeEDc5A/hBRBWIshbsNizci1gC2Undq97l8UlIF9rzRb
-	 +rrxKyp0SNylhos9x7E6I+2psVTkXi6EfsqkljkgQnUMTJctJwmZQBXpxnSN6GQqADg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797695954;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
+	b=uK5qLB6ZUZVSBVTybMW6TygsbrkqzxHzzmbt+aHFaCr8G5HdUQBPre+5CExC81XGSwlW
+	 0TINpuQi/5t3abiTu2evsAa2wIJ4Z5BA/mKf+8Mnyjz3nWy8slBfsqMBTm7k+Bnn3/MEZ
+	 pqqmKFflhs/SWCi0UsVp7Jj7OaGsxPt+jK2xN0GeKykYzQOR94reJOznrOSclStxQYmL7
+	 PAKFnKV6oTp0OJHvuzOY6k5PCfIum6USwus/KmOHrLHkRtbfRDLqdxPanr29Us17/CUkB
+	 XKD8LoZR/nq996qFDExNJ1p7nxay+2YXzOFWn5NJ6mMDzlWRkTYBa1x25+A7lYlgX2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jakkapong.dev;
-	spf=fail smtp.mailfrom=jakkapong.dev;
-	dkim=pass header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=Ms0SBUoD;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=IJQN3O8u;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2nSDoQN;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196A9606A6A6
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:57:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 196A9606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=jakkapong.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=jakkapong.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1B2606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 15:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D1B2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jakkapong.dev header.i=@jakkapong.dev header.a=rsa-sha256 header.s=purelymail3 header.b=Ms0SBUoD;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=IJQN3O8u
-DKIM-Signature: a=rsa-sha256; b=Ms0SBUoDzas/1+r/4NhUBuXFQ1iMGtgVZwAWwctFSy21xQ79qvsrcfgwdKQTTNHByq79q2gbp+BnIY+Qv8izxkIdUsYQ75hqPqzUYKPQt7Do5DRVdd/JNUMx1/tBUVx7ekNgn71/G86qntuj38d9ReEQw2BDTqc6jGMw/GYI46Rne1ZgC5qvz0g8QnzRNsvfCi7da2nG5v0AluSwD9Jpz51UHUJMPZaI4YCoJgsU3BgZISHa/gEbgzc9idWyQKlYFGhSzXntwS4cbvnsooz8+3Fr7WG39RKgnfS6+82pFAsykpZT6l9beVWVntp+RhpgNYY/zhoDSLMYS1wPPCmEYQ==; s=purelymail3; d=jakkapong.dev; v=1; bh=ceep2Rnef1NzgX1YLNSfJjE9ohC4lEVe+AisRDCbIjk=; h=Received:Date:Message-Id:Subject:From:To;
-DKIM-Signature: a=rsa-sha256; b=IJQN3O8u5mEOJ8b4f0V/Tu68LY0C6LXbQiKCUxrWA1NEuFldIRNM8ioUl2BOe7D3JsbvSsbSPkdY7VFO3QevFrUTOrZXNDw41zLDdEXdqUccXga5LrDIcCiHzbqZnWwxgJ0M01uwMLBWeefKDCMe8mAOx/y4ObbWPm3AknxZ0eChHqjY62EBpzEuc46u7ocmDIMu7bhtaCS3KMHUM/DXBL5MnecjG2p3daV0rejWMoYXVi5jUDPP2IZKAJoC37hXRRKfap/d84JI3MCis9efEqeoREi/HphU2vY4GOz0j6ZjDkT4sLCRrzIChg/CUQnL3nkk+yLz1tVyX22WX/WKmw==; s=purelymail3; d=purelymail.com; v=1; bh=ceep2Rnef1NzgX1YLNSfJjE9ohC4lEVe+AisRDCbIjk=; h=Feedback-ID:Received:Date:Message-Id:Subject:From:To;
-Feedback-ID: 1845159:69071:null:purelymail
-X-Pm-Original-To: devicetree@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1704572837;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sat, 19 Dec 2026 15:56:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2nSDoQN
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9c302ec1dso110203a91.3
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 07:59:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797695953; x=1798300753; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
+        b=p2nSDoQN7VULfCe+m0FdkW2Yu9tDBO7+wNzPgan0px4Gd1cp8n5FOOC11HJz224tZr
+         9yGvN5QFST6M6MNvCr9OxFE4wJBml4+DXEr6b5TYb8bl1rpMsUx+AN2pnpFQS6LVWDtQ
+         xWohNzoBZ0GHCn2vQwkBl9JBHOtH2R/0bQFEqjhsc6rmaNITqKsaNlr37rnnM4Lu8gZn
+         blLlWKiSorvTj2qBzCvTaFEP3bGhVjxYgjrUdA8dp4w7e8rCyrd6NoP7ngELb17s6+p3
+         xKnX8y5t7u3Uxl2FOTQJ/N/tkTEiB1ygvGdqcD1Gp/fOPxsdISLKvUDy0uLysVfEKAcE
+         zeTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797695953; x=1798300753;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CN/Gxpp7kdpxAoRkmOD5zdX+sapIQ3Hx8BAiLV3Qd9I=;
+        b=wgXwnQrhSR5rA5EBADyVTiMu1qTheTC6I1RvHJyHZmKDMoIKkJ83GlJFfhoK/TrBkS
+         nRWf6RzuJh8bhqR71ozU6Xw1JYW0P3rdMjjhTir2SjInNq59e6RNDct0bRt4mKr/MNtB
+         fhVd1mRTxHR8/mjVPkRuFGzNBPD1VHSfdN1J5WL5SjeKwwj38drQzUUb1m6BSrWGTTVE
+         tqaCZBaqJ++h49HtrF9M81296JOmiOUEp46ezdo5T8mSx5aeKO24NW74FbdC5eL3v6xS
+         scJAKh79Rz4VXg8a8+qanwmuzpC5qCrJVSwjdOVhqQqP5Aw9dB9XYyflDFEacgLPn4mV
+         T/aA==
+X-Forwarded-Encrypted: i=1; AL+hErHKqSzhYgqMORZqjRv1D/oijJ+c70tpBuz/5Z0TDuhfegfK5yfkyomNtlVUOyULrbqe1Mx21br3kcpY@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGjYr/DTn8lLJVU6/jH25DXip30fgyhqscg4hcQbVD+HYq7340
+	6M/SUpECv3QybnUEVC6P/BEuqcj3t6RHBnoK1PmhdVdulqY0/D1rbLp1
+X-Gm-Gg: AZFdTZevDwUgwNFzTiHdtZ+aAcxKpjGgv9/+PwCtZ5rrwm0fzgCELg1sblfxW/JxKEq
+	zy4LZ0rdb7jSxyhtjVpGP47f8/wKbEsq9SCmaXpjT86OpVznW65hm0mg72wMXfaHqVyJ7Tgy2ab
+	ezu1gt0HgMVCTxHeFx/9xCkbP2jSPB5RipATAngO2WDkycsmwIiDRFoGu2s0/TVUpJ+xFAYrie8
+	4s404u31LiijdGNpYnfncxf1gY+2GU2P7JyZP3lEeLDEhXNe4NzXZMFHNWPjfoOnCAECIrUHj5r
+	oNwLSMQq7tgV95uJF6oYU9dVjY/B9yApiV52HTXGk0ADzIrT4EeToYUue/clbOMwC96/E/u8kFY
+	XLdNpnrtWEYMpzer6Zrh2oxcQBZbiY23fPVx4P+D8tFYxBVr4CiDMMBNE6XiLSwZ5Fv7df+yVG1
+	alNych855m40qAppGI70PJo9nP90de3DfpFZwfT9pbKcGAjESEwY5eAvlfwLON/m+yV2A14TNDC
+	vJ5Xj2JfjpvRcmeW879xfFhNjY2GYeVus7TOQ34ENYBqktodWTZPc53X3BecZKire2eUOmOHqvW
+	a6FpwbFwykLvI+ntm1+535rQL6+R8lUK0mNrG9ngXu9F
+X-Received: by 2002:a17:90b:5650:b0:3b9:75e6:b9ef with SMTP id 98e67ed59e1d1-3b9b68fe816mr1747461a91.19.1797695953516;
+        Sat, 19 Dec 2026 07:59:13 -0800 (PST)
+Received: from m3pro ([192.227.246.212])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b08dd528sm3816566a91.14.2026.12.19.07.59.07
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 07:59:13 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Drew Fustini <fustini@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	soc@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 7/7] MAINTAINERS: add ARM/PHYTIUM ARCHITECTURE entry
+Date: Sat, 19 Dec 2026 23:59:04 +0800
+Message-ID: <20261219155904.38646-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219155405.37268-1-idleassetsd@gmail.com>
+References: <20261219155405.37268-1-idleassetsd@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,53 +108,37 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 19 Dec 2026 22:56:45 +0700
-Message-Id: <DNOTZ85NKTLK.2KW0XR72RK5XK@jakkapong.dev>
-Cc: <linux-iio@vger.kernel.org>, <jic23@kernel.org>, <andy@kernel.org>,
- <dlechner@baylibre.com>, <nuno.sa@analog.com>, <robh@kernel.org>,
- <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: iio: adc: microchip,mcp3201: add
- MCP3302 and MCP3304
-From: "Jakkapong Saksrisuwan" <me@jakkapong.dev>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Jakkapong Saksrisuwan"
- <me@jakkapong.dev>
-X-Mailer: aerc 0.22.0
-References: <20261208040902.66513-1-me@jakkapong.dev>
- <20261208040902.66513-2-me@jakkapong.dev>
- <20261218-massive-inchworm-of-tact-f5dc1b@quoll>
- <DNOI4RB3O53K.28EI8JAQ96TMM@jakkapong.dev>
- <c2fcf4f2-173c-4ec7-8a3c-04f33c3e4af6@kernel.org>
-In-Reply-To: <c2fcf4f2-173c-4ec7-8a3c-04f33c3e4af6@kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat Dec 19, 2026 at 9:24 PM +07, Krzysztof Kozlowski wrote:
-> On 19/12/2026 07:39, Jakkapong Saksrisuwan wrote:
->> On Fri Dec 18, 2026 at 1:58 PM +07, Krzysztof Kozlowski wrote:
->>> On Tue, Dec 08, 2026 at 11:09:00AM +0700, Jakkapong Saksrisuwan wrote:
->>>> The MCP3302 and MCP3304 are 13-bit (12 data bits plus sign) differenti=
-al
->>>> ADCs with 4 and 8 input channels.
->>>>
->>>> No fallback fits: the MCP3204 and MCP3208 return unsigned data, and th=
-e
->>>> MCP3301 has a single channel and no command input. An MCP3302 fallback
->>>> for the MCP3304 would expose only four of its eight channels.
->>>
->>> So a subset thus exactly the meaning of fallback compatible, no?
->>=20
->> I'm not sure if I'm interpreting this correctly.
->> Are you suggesting that the driver that expose 4 of 8 is consider
->> fallback compatible?=20
->
-> If driver when bound via other compatible works correctly with only 4
-> channels, that is exactly the meaning of subset/superset of compatibility=
-.
->
-fallback added in V3 Patch
+Add MAINTAINERS entry for Phytium ARM64 platforms covering the platform
+Device Tree binding and Device Tree sources.
 
---=20
-Best regards,
-Jakkapong Saksrisuwan
+Signed-off-by: Harry Bit <idleassetsd@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---
+ MAINTAINERS | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 38fdab4554c6..04a94916036e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3463,6 +3463,14 @@ S:	Maintained
+ W:	http://www.digriz.org.uk/ts78xx/kernel
+ F:	arch/arm/mach-orion5x/ts78xx-*
+ 
++ARM/PHYTIUM ARCHITECTURE
++M:	Harry Bit <idleassetsd@gmail.com>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	Documentation/devicetree/bindings/arm/phytium.yaml
++F:	arch/arm64/boot/dts/phytium/
++N:	phytium
++
+ ARM/QUALCOMM CHROMEBOOK SUPPORT
+ R:	cros-qcom-dts-watchers@chromium.org
+ F:	arch/arm64/boot/dts/qcom/sc7180*
+-- 
+2.54.0 (Apple Git-157)
 
