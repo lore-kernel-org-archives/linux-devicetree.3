@@ -1,69 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.11.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682987;
-	b=KYC4381iC+riHBoX+AhHXhAhfb3UM9SyXSk5qlxLQckqo/clk95o/bCR2Y0MjRjL/dev
-	 zlNUeQ0EtntD+NbNmCg5bzLRsX85/mpuSzTb6aYXHf1fJ9EIQjGOM36p4iPfFPjsxoxHG
-	 ImiIyw0rv8Z+rGuvJA9LMLLj8eSvIdhr5pmzGTIQ5piTzSwgYCho44zpBU6RRXp+vgKEv
-	 D5INaztHj+5tOYuvfk7sw2jzbyptUWBI+P9ANYCNlo83CnAXJiZzUJy6vq6uyTzhZYkxd
-	 xk8Kr0VeZ8KFeB/fUVuUi+mtvwqVpI2OdYBDciSLjFHsQe7qP1wRDM/SKFY5B9u/YxA==
+	t=1797685439;
+	b=xu3VTtdnPYe0sRSMxbcpQgZ78oreQMvEpDVx0cXUCid+TFHgTsBFZMJ1Vz3ml9Peo1FB
+	 mShu39fzvq33FNbrFjlgo8AeINw6c0i+P9q94EYOhxPClQ6V6kyVmVn+5Y/fqCl8BGBh2
+	 uEG5v4kjRE6NUL1dfIJDw+wor8xgfvW+VbN/xL9QXcUBbsFvW9wRmytvQmP1hO3HiR1cz
+	 7+cXzHB/hfDY4XtugDicQ/Pwnf9y+TXiAKNAHqoeGm7a6l9DBBhLKJVcuw+v+X08rhlfi
+	 p2aXXwp0+2/aM0hadIVZ0uQoe+00ll9lsKU5i+gq88J9jXQl6ebFEmfcEzcf5cEnTdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682987;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=n/vYJH7W/KlqBr80CcRGmDK/EBbqBrTDq9Wr027+dbk=;
-	b=JOFRqBQdL4I3c+Z/aBD3wn5jZ21/NGJ1yNHyw2RgC3U/fe10UwtmE7bBL6eCaqAvc/GC
-	 933Z16pjtG6XsYsVZiVaKwpi07zZlFJO02P8Eie5kGVZi4s3s9H0ff760BP54lYZiewse
-	 vqxmmJocrBAgbT1M5fWwjmTVKdUl70zvGLbX26Tc96JGv+8ru5Kwvsl8mD3htEVgY9XRX
-	 dAZE9fvMJItjvr0qDMa8vGa14iYRo2T+fB5uCl4nDHzzd+POasjRrAMk0QO2Vwo1+Oe9I
-	 oH2LdUDLtlBsxFVH8fcCJDHTEanD6ijjAFgwn9COcqygnMLNmOFfCQ2JdJ0dd4QzeWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685439;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G9il4LfvfE8fC+MAB5JevayTgNnP16E1EdBTmsmbI24=;
+	b=4d3fxCsOqJBpIv7tfumixmFUCvusGFem5cXmyit9RdJkFgo0TbIt/8WmjmgykUE0QYK6
+	 eHYTbamkdwAYOqvL+46czeFPR7VZHntNShz8+EAkf4xpwwcz9CpV3swodfwrFASGFGH57
+	 QvCSvIsZlrBY0FKfMW1Lr8DGlCQlwa/KS+NOhOt5gIEHcR9mtCZD9yaC6XS3ePbMu6gGZ
+	 E2+3/POO63syvVmiWBriagghM0HSDvqA9X1oRUdq6PsuwThfgorep8ikykoUJD/AKSP4o
+	 yrOiXTNjk8TGbpvkJFiAKe9I08fn6Dt8ZN7yGoDc6QdwsV0PRGyFKPgKTPrlDzI7b4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asailor.org;
-	spf=pass smtp.mailfrom=rsend.asailor.org;
-	dkim=pass header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs;
-	arc=none smtp.remote-ip=54.240.11.30
-Received: from a11-30.smtp-out.amazonses.com (a11-30.smtp-out.amazonses.com [54.240.11.30])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=U7lr+FSG;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77922606A32F;
-	Sat, 19 Dec 2026 12:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77922606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asailor.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.asailor.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6208606A32F;
+	Sat, 19 Dec 2026 13:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6208606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=asailor.org header.i=@asailor.org header.a=rsa-sha256 header.s=resend header.b=UIrF4R4i;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=B4F0FFIs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=asailor.org; t=1797682986;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
-	b=UIrF4R4iiyJoYntBr2hvgkEXlAkdR/Fh/jYdPRZ83tkCJdl7vkz1yojY9bCGnC7P
-	/38bg+xp5lhjn4W/XbrO7Zi+P5qZQ0CIUegVK31s04SQWrQQMP1nWeLjW66+6qyb1qh
-	o3EQmZeF7jYzFTz8IY21r8B24ttAIsT+rh1+DJnw=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797682986;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=nQwRrmYpb0BNr+HAnC6T69Q9Ye8+4dse9lpw6J9og0o=;
-	b=B4F0FFIsDBZU5BGe0VgNg/jF/Nrl7OilQDRIN9mEP4kkPwsWcsVghPwI/V+LQj//
-	VCQ5D8RN2IEeO0rkAtz+N4L/TQR3aJpwxj/N/9Mqv5ADt2/cL342L+ycjoyXxFPwwe1
-	Yd7D5ww2zFFKrnwsYQypqt3Gpp5GntsNRbKDMfoY=
-In-Reply-To: <20261218-elephant-scribing-a7eee8b9452a@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
- <20261218-elephant-scribing-a7eee8b9452a@spud>
-X-Mailer: git-send-email 2.56.1.windows.2
-From: Arthur Saylor <me@asailor.org>
-To: Conor Dooley <conor@kernel.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org, 
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 19 Dec 2026 12:23:06 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=U7lr+FSG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1797685540;
+	bh=G9il4LfvfE8fC+MAB5JevayTgNnP16E1EdBTmsmbI24=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=U7lr+FSGwLSTQwdKpULGSuIdZZCl2W3orodBCaLnGLKqA+IhogzrTnzHU0hshFQvI
+	 DySKF74r6vVLo3Ylq8BKA5da7lSF7LUE9TvM69YMHtZz9WtnCOV9VYgbm+gCPrAvdP
+	 CJDHZ1spH6Mz0a/vIP/bShuV4b4ny7SZXRfuaP5xSfUyLSDgf94oBkRL5oDZbfG9Ar
+	 0rBnItxRN5CCpTTtRd15J5IqsWGLZNUErn8CAvIm2Mp7xOpTRBpds5Boy2RVnz/wCW
+	 5VoSWK7mQ3M3fzEbUCJ0WxZRmXLY2siPWrbSWnN7SEDL8xsyVfm6A6Et4prZ1BcPM2
+	 YWVtOMpoby0Dw==
+From: Jelly Jia <Jelly.Jia@cixtech.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	robin.murphy@arm.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	tglx@kernel.org
+Cc: devicetree@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jelly.Jia@cixtech.com,
+	linux-clk@vger.kernel.org,
+	joakim.zhang@cixtech.com,
+	radu@rendec.net
+Subject: [PATCH v6 6/6] dmaengine: arm-dma350: Honour dma-channel-mask
+Date: Sat, 19 Dec 2026 21:03:36 +0800
+Message-ID: <20261219130336.2909371-1-Jelly.Jia@cixtech.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+References: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -73,60 +78,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.LKYkO4ZnB31t8r5ASdUG7Zg3F9nIEylx41jWc2Re+v/QBeJiSm7F3/e6kqYa6Ul5ejXiiAZ81bUeCtknawiOZTTYNcGuEhETSFTno5F/zTJJf7kEwyh8JT+/vx8TsOaDjcJM7viQJj4qENHW/YFLo1MHj0r8FWmihWuKqqenh0Q=:1.us-east-1.bUdgMqWxfG2SVsrQjgiKGviqCgupN9bd/NLnQooLs3w=:AmazonSES
-X-SES-Outgoing: 2026.12.19-54.240.11.30
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
-> Maybe just use "nuli"?
+DMA-350 channels may be reserved for firmware or another processor.
+Read the optional dma-channel-mask property and register only the channels
+whose bits are set. If the property is absent, preserve the existing
+behaviour and expose every hardware channel.
 
-Hi Conor,
+Skip masked channels before accessing their channel registers or
+initializing their interrupts and virt-dma state. This avoids clearing
+or configuring channels reserved for firmware or another processor.
 
-Thanks for looking into this and =
-discussing it with Geert. I really
-appreciate it.
+DMA-350 supports at most eight channels, so a single u32 covers every
+hardware channel without an additional 32-channel guard.
 
-As a Chinese developer, =
-I'm fairly confident that the "NL" in "NLnet"
-comes from the Pinyin =
-initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the Pinyin
-initials of an online handle is quite common in Chinese online
-communities, although I haven't been able to confirm the origin of this
-particular name directly.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ drivers/dma/arm-dma350.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-My only hesitation about using "nuli" is that I =
-haven't come across it
-being used as a name for the project itself.
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 421685818d486927bf022505f0460443092b41e9..946c1accf3f0b58a834916eedb44493e5742a4b6 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -20,6 +20,7 @@
+ #include <linux/of_dma.h>
+ #include <linux/overflow.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/reset.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+@@ -1273,9 +1274,10 @@ static int d350_probe(struct platform_device *pdev)
+ 	struct clk *clk;
+ 	struct d350 *dmac;
+ 	void __iomem *base;
++	u32 chan_mask = U32_MAX;
+ 	u32 reg;
+ 	int ret, nchan, dw, aw, r, p;
+-	bool coherent, memset;
++	bool coherent, has_chan_mask, memset;
+ 
+ 	clk = devm_clk_get_optional_enabled(dev, NULL);
+ 	if (IS_ERR(clk))
+@@ -1344,6 +1346,15 @@ static int d350_probe(struct platform_device *pdev)
+ 	dmac->dma.device_caps = d350_device_caps;
+ 	INIT_LIST_HEAD(&dmac->dma.channels);
+ 
++	/* Firmware-reserved channels must not be accessed or registered. */
++	has_chan_mask = device_property_present(dev, "dma-channel-mask");
++	if (has_chan_mask) {
++		ret = device_property_read_u32(dev, "dma-channel-mask", &chan_mask);
++		if (ret)
++			return dev_err_probe(dev, ret,
++					     "failed to read dma-channel-mask\n");
++	}
++
+ 	reg = readl_relaxed(base + DMANSECCTRL + NSEC_CTRL);
+ 	writel_relaxed(reg | INTREN_ANYCHINTR_EN,
+ 		       base + DMANSECCTRL + NSEC_CTRL);
+@@ -1353,6 +1364,9 @@ static int d350_probe(struct platform_device *pdev)
+ 	for (int i = 0; i < nchan; i++) {
+ 		struct d350_chan *dch = &dmac->channels[i];
+ 
++		if (has_chan_mask && !(chan_mask & BIT(i)))
++			continue;
++
+ 		dch->base = base + DMACH(i);
+ 		writel_relaxed(CH_CMD_CLEAR, dch->base + CH_CMD);
+ 
+-- 
+2.54.0
 
-"NLnet" may well have started as an informal name chosen by the project
-organizer based on their online handle. It has, however, been in use
-since 2023, across multiple generations of the hardware [1].
-
-Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
-large user bases in China, have also adopted the name. ImmortalWrt
-already uses "nlnet,xiguapi-v3" for board-specific network
-configuration [2].
-
-Given the existing downstream usage, would it make =
-sense to keep the
-"nlnet" prefix and clarify the description in =
-vendor-prefixes.yaml
-along these lines?
-
-  "^nlnet,.*":
-    description: NLnet (XiGuaPi hardware project)
-
-We could also include =
-the Chinese name in the description if that's
-what Geert had in mind.
-
-I'm open to other suggestions, of course.
-
-Thanks,
-Arthur
-
-[1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d29a=
-abd02922
-[2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef=
-3f48676a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board=
-.d/02_network#L114-L118
