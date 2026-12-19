@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655681;
-	b=AVpfJvTemHP1hXcQdBGWR0kX4G0YjurVS1TuINaWtPnTxTv1oMkCfQP4Kskri/liPnzv
-	 SaB2UAsO8/JslClCoIoDrfLQevq7vKHeUAxSaYWbAPk5jAGjekvpxYj3N+p9Kox/GeqB7
-	 lOrkdlZIvaBluIlZ8ZiB5QA78lY02bTaZ/nEyYYKPQ9Lkiz3yOVV0rcsQJTJ20K5z+O/L
-	 bgNA9ewQsRiAx3J+F6QSVrpR5usBN1UUCnA6ptg21Ckfk5iHqiJUVmRezq2GFdixzJEAb
-	 gxLyonqJqYstG772rsrwajx2T9FiI6e/pZCNgUT4e8xRICrs3wE3/KPrx9tGkA6CY7g==
+	t=1797655723;
+	b=nCtyr259zLjKCiYkAGG3G69r5iKBgqH6bn5ETw9iwckPaVEvmw3V6HABDtj6o+7PfeOW
+	 hGpssGF4HOUddkWRoRZOsjoXycoG5+8o7/uxhZc5h0Y4cAZ9GwUm+sxKIuEgvuY8fq+iM
+	 osxpeMvA3N0hIdM4jJzMWvFhiBm3bU5695N8KvoQWt7Z0LkWdh6BrvsK+nQZb54Uy7RGF
+	 scAG1A/7XCWvo09lv/wVMdidegajTDni9s/CxEMC6lDWWEZjqYip4ZAEHDG4Y3sO0CsvH
+	 TLlzpLXr0NYZIYYVMBOmVKTKgMe1HfOcpcvjAyYuSsBVSqo6qloGnwko6p0JKii6k6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655723;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZJz5UcvFwLQq6TjobU02huQQiCX/jRa/HNe+0Q96K3E=;
-	b=NrofSu2FNk+JRqgdBO48lPR7PBJJd0fKYjMlDsXXpt9XDsjIr1Xqbr9cvZxEIa7yPS2p
-	 f42bk7ECCcouVRgBWI595DA8TD3TDcc4bsREgs2it5IvG6xzVurMlRs6Osb42LzRcoreo
-	 RB5j7UtHbPKU8wH/s2O3GWM9bVJ/+pcIQQOeUdpYgf2wENu4pN89jn0aIiRcbWbKfRRt4
-	 RNw4zyRYZPU23+4YoMxqZw4vTWDey7cyDFB3xuyl3XuGdsEQYfw3Ei0eZPkXgpxZ9jS+J
-	 NHT7hvIK+hbU4fVQiXdIudI5Ye3i2jfSCLRZRFXylN+/tktI68qepd6JyESSCzwLKgg==
+	bh=Q9mqDc8S37HrkETaR87UOX53/37FHkwi5swatNTjNuo=;
+	b=1XO9w7CEUXBfQqJfcULuVsDkBBVA2ehi5NAx3BxBaJXHHr51RTN/+JWGoxG/2TVL3w2G
+	 XKuByAHE5KQOIH7J2VNHWF086EDHmp0SZOKQBNoOEqW/Ic8kt7WzR1yjKcXHkPwE4ugaF
+	 X/q8LQ1po64lGOeCoOtUeHyzLUFf6MQNyUWy4ZVmmyEVNf54O7gYr2pD4aPLP159kVXZN
+	 Ik0uVP5duD0jf5GPRPc7KKKFKXSjH5wy+uqLBgbRD6NbS/PEnbbYeTZcgz/WjdjTM/xYw
+	 Aj6SfHpIt7ukzk4ePjx3a9190TiHojTwFSrVwVGFKpoOiZg8s4K+mO7pvBo8/OJo+NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGMj2Sfy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4SY8LHS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0087606A331
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E14606A32D
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 04:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jGMj2Sfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811201F000D9;
-	Sat, 19 Dec 2026 04:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4SY8LHS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45C61F000D9;
+	Sat, 19 Dec 2026 04:48:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797655681;
-	bh=ZJz5UcvFwLQq6TjobU02huQQiCX/jRa/HNe+0Q96K3E=;
+	s=k20260515; t=1797655723;
+	bh=Q9mqDc8S37HrkETaR87UOX53/37FHkwi5swatNTjNuo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jGMj2Sfyz/2RzLSOJWtY6r9WL0LZCvlkvOYj1T5FKdDVt5iSC/ZowGyUOAIYMpwTX
-	 Qf8BsluTzCcM3RO94Mk175jnyAfBmSyodEOXZTz/9vz0YSPNi8+V+1AQYQwndTA+Y/
-	 zsUJdMuIRYzrq1Z33/DW8HTrm6lO82X6zWywZ5BXsX7R1s3UzWzjeVVbho1fhe91bO
-	 DkiknE9NgezmMXmXEj7ixldMXSp8TfPkAF9Lhqk8giz/oKC/0do/LEUN1bI0r8YXAD
-	 9dEVraliPW6ZPMAPbLnJxyJtf3AZfnBerxdzates0ErhbHTvMWkzOZ4vsaY/nKn0aP
-	 k2G7QLgsOdWBQ==
-Message-ID: <sashiko-outbox-279006@kernel.org>
+	b=e4SY8LHSkUbw0VDCvhuIJOfKS40KpRqwDmjhzy7uNzq6AxOWmT3uXuE7bg8EWpA4q
+	 KQB/DPG6jsgFhphHGw8mssKu20SPRxje1b3lwSOWRjFcUNsrGd6pOFKBo/VI64n30Z
+	 JflLc8RzTf9V9NlCoA0/+tqSK64SUeEL0BjaKRV9c6rSKgxt3ksearZlrVaq8jgYsz
+	 1yaEGYeqJ7MJiYFX9AKMs3xcWPRT4RmU7du0LEYDff35kZhnt44RJH86rCJzYPfyVL
+	 DRzAvlGdgzDsAUfJfrefRMZCBL5oM6cLMvyBknpKLuBddYCcpcRiBTwpS6eTobQ979
+	 T0lpL+eJ+eqvQ==
+Message-ID: <sashiko-outbox-279008@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 09/12] arm64: dts: qcom: ipq5210: Enable the PWM
- block
+Subject: Re: [PATCH v10 11/12] arm64: dts: qcom: ipq5210: Add SPI node
+ definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Varadarajan Narayanan" <varadarajan.narayanan@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-08-dts-v10-9-bb55f6058f9b@oss.qualcomm.com>
+In-Reply-To: <20261219-08-dts-v10-11-bb55f6058f9b@oss.qualcomm.com>
 References: <20261219-08-dts-v10-0-bb55f6058f9b@oss.qualcomm.com>
- <20261219-08-dts-v10-9-bb55f6058f9b@oss.qualcomm.com>
+ <20261219-08-dts-v10-11-bb55f6058f9b@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,57 +61,53 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 04:48:01 +0000
+Date: Sat, 19 Dec 2026 04:48:42 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: ipq5210: pwm@1941010 missing status disabled
-  in SoC dtsi
+- [Medium] arm64: dts: qcom: ipq5210: 50 MHz SPI OPP cap breaks
+  get_spi_clk_cfg()
 --
 
-commit d890dd2235cae07459d375fcc4f2b7de0369f724
+commit 7cbbf0dc72d5e7fecf4bf9ae264d736341838207
 Author: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 
-arm64: dts: qcom: ipq5210: Enable the PWM block
+arm64: dts: qcom: ipq5210: Add SPI node definitions
 
-This commit adds the PWM controller node and pinctrl state to the IPQ5210
-SoC devicetree and enables PWM on the RDP504 common board file.
+This commit adds a 50 MHz OPP table and the spi0 and spi1 nodes under the
+QUPv3 wrapper in the IPQ5210 device tree.
 
 > diff --git a/arch/arm64/boot/dts/qcom/ipq5210.dtsi b/arch/arm64/boot/dts/=
 qcom/ipq5210.dtsi
-> index 4763c192ba5c1..68803abb4fafc 100644
+> index e58b7854e8754..4561a790ff848 100644
 > --- a/arch/arm64/boot/dts/qcom/ipq5210.dtsi
 > +++ b/arch/arm64/boot/dts/qcom/ipq5210.dtsi
-
-[ ... ]
-
-> @@ -422,6 +429,15 @@ tcsr: syscon@1937000 {
->  			reg =3D <0x0 0x01937000 0x0 0x2b000>;
+> @@ -173,6 +173,14 @@ opp-32000000 {
 >  		};
+>  	};
 > =20
-> +		pwm: pwm@1941010 {
-> +			compatible =3D "qcom,ipq5210-pwm", "qcom,ipq6018-pwm";
-> +			reg =3D <0x0 0x01941010 0x0 0x20>;
-> +			clocks =3D <&gcc GCC_ADSS_PWM_CLK>;
-> +			assigned-clocks =3D <&gcc GCC_ADSS_PWM_CLK>;
-> +			assigned-clock-rates =3D <100000000>;
-> +			#pwm-cells =3D <3>;
+> +	spi_opp_table_50mhz: opp-table-spi50mhz {
+> +		compatible =3D "operating-points-v2";
+> +
+> +		opp-50000000 {
+> +			opp-hz =3D /bits/ 64 <50000000>;
 > +		};
+> +	};
 
-[Severity: Low]
-As reported by Konrad Dybcio on v9 [1], should pwm@1941010 have
-status =3D "disabled" here in the SoC dtsi?
+[Severity: Medium]
+Will capping spi_opp_table_50mhz at 50 MHz cause SPI transfers on spi0 and
+spi1 to fail with -ERANGE?
 
-Without a status property, the node is enabled by default on every board
-including ipq5210.dtsi, which causes ipq_pwm_probe() to enable and
-exclusively rate-lock GCC_ADSS_PWM_CLK at 100 MHz even on boards that do
-not use PWM.  This also makes status =3D "okay" in ipq5210-rdp504-common.dt=
-si
-a no-op and differs from the other IPQ SoC dtsi files.
+In drivers/clk/qcom/gcc-ipq5210.c, ftbl_gcc_qupv3_wrap_se0_clk_src (shared
+by SE0 and SE4) exposes source rates up to 64 MHz.  geni_se_clk_tbl_get()
+captures all of them without checking the OPP table, so for a valid bus
+speed such as 30 MHz (60 MHz / 2), geni_se_clk_freq_match() picks 60 MHz.
 
-[1] https://lore.kernel.org/r/b037ab92-0446-40ff-872f-ab73e82232c1@oss.qual=
-comm.com
+get_spi_clk_cfg() passes that rate to dev_pm_opp_set_rate(), where
+_find_freq_ceil() returns -ERANGE because the highest OPP entry is 50 MHz,
+aborting the transfer.  Either omit operating-points-v2 when no voltage,
+level, or bandwidth scaling is present, or raise the OPP table to 64 MHz.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-08-dts-v10=
--0-bb55f6058f9b@oss.qualcomm.com?part=3D9
+-0-bb55f6058f9b@oss.qualcomm.com?part=3D11
