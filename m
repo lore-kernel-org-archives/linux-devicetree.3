@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708391;
-	b=0xXr+MuSNJ2qdrk8+4ly4HgoGb02IYM0MWGf2geUx7wRo6HplDycTmI4zgfDKU/yySKP
-	 WwUX1uy7iEuxpmneUudR5fYxKH0sQlQ1S6/pAkRjsFQKQmGDJ//8gkREGlA8o+PU3TTvT
-	 BLAJKQrtY9bpI7uEEyUmX9t1oRJos+z91VxEm7GW6X6BgfQKgxmSbRCoW7002ukjeGNZD
-	 cV335KD6SIiLIxyhW0gTMvE6sZvs+yTaqUOym3fQ2hdiEjYUYuDEwE2rHjt+urCE5rK6m
-	 yA1Qsv4tvstDOKIH0f0K5Dd7Dko7gMI2cYphvPs245frzMt4DoZHcwreHbbxme9ddMg==
+	t=1797708469;
+	b=ggUVZvgQ3AbUAu6GfkYpGLiimTE0mPq+oHXDTiGQwzsXnGq/+A7zNVf7isS18J1TzEt8
+	 BJIBQwp8VN52o56YkWIqS2u+itDBNh2ufi2xujvnm3vZ/BNIqUOOEN9qgU/4bgbaW1LPL
+	 HM97QvE+TKIQCVeJguvwB8FYlIqFjzQ/htd5Q9+FcsXz8WyvZIZ+UDA7NIw1K6vxunwDT
+	 RuDuOR7LLwViSEbGRkGbUlNrzd/PAnid+r/pdlko82EjnNVTFCX+hzUNnZ0yxA7Y4EATI
+	 rbofj75u/6tsp+u2NFnHpnuqADRFuIDnxApiEoQ0p4ZRXyagzVb/F87nteWtu4FQuGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797708469;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Yt0DY5SHc3pNGHhyA+mgCHfCRX7y7VB2q5ieLBzt9eg=;
-	b=5XS6shgAXFQdmEQMA/htJGrwX+pOZli1lHNN7y8bcVQawRAwFu1YF3P3OC7Bod2B8CJ3
-	 02fsgY8/bEOfuluDm0fs3BD7KoK7sJm9VScdMcKvgyCX18S167rhO+UP92bIgu4n79uTZ
-	 Xa67QQfNOm6efZfeywurJUkUqLmn3ZB5NstH0rwFOB4hwDc4/jTTjhXDYLiCY0oxTXMhm
-	 7TgpwLiiS24eg727XlpJBU1gwAkGKmADLpDzniozxoQl0XJz7VdY7baYzGY676eEW/ZY/
-	 /KR2fsLkP/ZICCdUbqkepqB4H2NnS7rcOhjrmtnys3mCnPDjihnYTnRjJyrEVeq2G8w==
+	bh=OmmkRDsTl5V6G/Q5rgMDeCJHapIzcaThN61hwhZ5frs=;
+	b=L42o/Jq7gMHFKPTtO2P5zTjNButoE8dEp/0lm/YHHV+buV4M5sa+CWaDOwvoSS+9KLeY
+	 L6is1MBLZ+hhQAPDjQInXaCtR3J5mV8CI/Y0UnJHLd/zUpovnmZkPl9YnZ/QQFQmP25+h
+	 eTty0yPdFAT7l7Nh+fwX4/a9WuQadHX0aYfRtUspPzgk5+JmYLRCJ33l2OPaxvYtSOGYl
+	 L/xmuI0RV0qe81yoBlPm3Tfa0cuZK+Kjro9LGdIPxKFXpfj6vt6Zgk0TReIFapMpzo7Zj
+	 n/T1Nh71rYmen95hyX9FS/ggEAcx375nRri9Rbr/XqhtgqgtEw66YA7EKnR2GY0OxqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bG/xoeXr";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l6py/SgX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E9D606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 19:26:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E409606A32F
+	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 19:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bG/xoeXr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AC41F000D9;
-	Sat, 19 Dec 2026 19:26:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6py/SgX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C881F000D9;
+	Sat, 19 Dec 2026 19:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797708390;
-	bh=Yt0DY5SHc3pNGHhyA+mgCHfCRX7y7VB2q5ieLBzt9eg=;
+	s=k20260515; t=1797708469;
+	bh=OmmkRDsTl5V6G/Q5rgMDeCJHapIzcaThN61hwhZ5frs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bG/xoeXrZMWx3/9kQpq8vkOXlH+3nVLCa4D5cCv1AJJlG9uYBUbcmzyDK2xEBiuJ+
-	 Ntzf0Bx2H9WFu4peir7G/93NIfNytaU0GEwFuvHiT0/stYEPIcB+hJxk3K911ZVD5B
-	 fGNKIrYCVdt5RCzsVePe35OQOfWdy5cHEPUE1Pya2oMoOQGXlODdgvhpKVsScUNux/
-	 g/rmaqKZyb90HZgT5kufqfNaPoOg/tkxLBuWSE1WdMPS7X5S2fZmfk4r6IBg83+DHm
-	 QD/nxP3Ahb6V/FUQnshSglQ1XpBx9F2NwFMsu1u76JRCsl1SdhV4rJbm2NSYyVf55o
-	 3Ie/kdUSJgZgw==
-Message-ID: <sashiko-outbox-279783@kernel.org>
+	b=l6py/SgXOIgwP2AvOKDyq+2U5hTit8laGEmSLFTODe+MSjFVRif+ALUp4tHnfzpkf
+	 sJc1wD2zsIbbBnMdu3RIULdaIpMkRWc3NxkkKLZZKTHz4rM7YpYrz+IgDAK2eOyZ6I
+	 8aoH6a2bobMmtkuUPxQv0YF3pCIM9xcNZ5V3syjyvVs1GStT2QXgdFrGOpr4UJs7x3
+	 kVponvoL8/rv7N5IGvigzjsqsf+p/KjGz9ZXA9hZrbdj+QPZjq5MIK+Lt4NuIVpTWj
+	 Bg21YbktcrCdILlPd2I1fJn7YcocS/pZGcf2uba4ZosM2aP21oE7b4OhhwbTv3SFiy
+	 VcVCtXogS7WqQ==
+Message-ID: <sashiko-outbox-279786@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/3] phy: renesas: rcar-gen5-mpphy: Document how to
- obtain firmware
+Subject: Re: [PATCH v6 1/3] dt-bindings: phy: Document Renesas
+ Multi-Protocol PHY driver for R-Car X5H
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>, linux-phy@lists.infradead.org
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261219192003.84129-4-marek.vasut+renesas@mailbox.org>
+In-Reply-To: <20261219192003.84129-2-marek.vasut+renesas@mailbox.org>
 References: <20261219192003.84129-1-marek.vasut+renesas@mailbox.org>
- <20261219192003.84129-4-marek.vasut+renesas@mailbox.org>
+ <20261219192003.84129-2-marek.vasut+renesas@mailbox.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,49 +61,133 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 19:26:30 +0000
+Date: Sat, 19 Dec 2026 19:27:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] phy: renesas: rcar-gen5-mpphy doc keeps 0x prefix before xxd -r
-  -p
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] dt-bindings: phy: undefined R8A78000 CPG clock macros in
+  example
+- [Low] dt-bindings: phy: ref-clock arrays allow invalid boundaries and
+  contradictions
+- [Low] dt-bindings: phy: renesas,phy-type allows invalid PCIe and USB3
+  indices
 --
 
-commit b302c36c481966c31534ca78930a25c832616545
+commit 9f76941cda5ef94fe573af3727948418904c0bbd
 Author: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
+dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car X5H
 
-This commit adds documentation describing how to convert the Renesas R-Car
-X5H Multi-Protocol PHY firmware from the datasheet spreadsheet into the
-binary file expected by the driver.
+This commit adds the Device Tree binding schema for the Renesas R-Car Gen5
+Multi-Protocol PHY present in the R-Car X5H (R8A78000) SoC.
 
-> diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmwar=
-e.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+> diff --git a/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpph=
+y.yaml b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 > new file mode 100644
-> index 0000000000000..ce2fba03de0da
+> index 0000000000000..ad4a930b98420
 > --- /dev/null
-> +++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+> +++ b/Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
 
 [ ... ]
 
-> +.. code-block:: sh
-> +
-> +	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4=
-p01a_patch0a.xlsx
-> +	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d ","=
- -f 3 | \
-> +		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
+> +  renesas,phy-type:
+> +    description: PHY multiplexing configuration for each PHY within the =
+MP-PHY.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-matrix
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      items:
+> +        - description: PHY mode (PCIe, USB3, Ethernet)
+> +          enum: [2, 4, 7]
+> +        - description: PHY mode index (PCIe 0 or 1, USB3 0 or 1, Etherne=
+t 0..3)
+> +          minimum: 0
+> +          maximum: 3
 
 [Severity: Low]
-Should the sed replacement strip the 0x prefix (using @\2\1@ instead of
-@0x\2\1@) before piping into xxd -r -p?
+Should renesas,phy-type restrict the mode index to 0..1 for PCIe and USB3?
 
-Plain reverse hexdump mode expects raw hex digits, and keeping 0x only works
-on Vim xxd because it discards a pending nibble on the non-hex 'x'.  Other
-implementations such as Toybox xxd keep the leading 0 as a nibble and skip
-'x', corrupting the binary output and failing the sha256sum check.
+The description states that PCIe and USB3 only have indices 0 and 1 while
+Ethernet uses 0..3, so applying maximum: 3 uniformly lets invalid PCIe or
+USB3 indices pass dtbs_check.
+
+Using oneOf on the inner tuple items (pairing enum [2, 4] with enum [0, 1]
+and const 7 with minimum 0 and maximum 3) would enforce the documented
+bounds.
+
+> +
+> +  renesas,external-ref-clock:
+> +    description: |
+> +      PHY external reference clock select for each PHY within the MP-PHY.
+> +      In case PHYn clock input is supplied from external pad, set positi=
+on
+> +      n to 1. In case PHYn clock input is supplied from repeated PHY(n+1)
+> +      clock inside the MP-PHY, set position n to 0.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      enum: [0, 1]
+> +
+> +  renesas,output-repeat-ref-clock:
+> +    description: |
+> +      PHY repeat reference clock select for each PHY within the MP-PHY.
+> +      In case PHYn clock input is tied to ground, and PHYn clock should
+> +      be supplied from repeated PHY(n+1) clock inside the MP-PHY, then
+> +      set position (n+1) to 1 make PHY(n+1) repeat clock toward PHYn
+> +      inside the MP-PHY.
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      enum: [0, 1]
+
+[Severity: Low]
+Do renesas,external-ref-clock and renesas,output-repeat-ref-clock allow
+invalid boundary values and contradictory pairs?
+
+There are only four PHYs (PHY0..PHY3), so setting position 3 of
+renesas,external-ref-clock to 0 selects a nonexistent PHY4 clock, and
+setting position 0 of renesas,output-repeat-ref-clock to 1 repeats toward
+a nonexistent PHY(-1).
+
+Splitting the adjacent PHY(n+1)-to-PHYn repeater relationship across two
+required arrays also lets contradictory pairs pass dtbs_check, such as
+external-ref-clock[n] =3D 0 with output-repeat-ref-clock[n+1] =3D 0.
+
+Constraining position 3 of renesas,external-ref-clock to 1 and position 0
+of renesas,output-repeat-ref-clock to 0, or collapsing the redundant
+property, would prevent invalid configurations.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
+> +    #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
+> +    #include <dt-bindings/phy/phy.h>
+> +
+> +    phy@c9a00000 {
+> +        compatible =3D "renesas,r8a78000-mpphy", "renesas,rcar-gen5-mpph=
+y";
+> +        reg =3D <0xc9a00000 0x100000>;
+> +        #phy-cells =3D <2>;
+> +
+> +        clocks =3D <&cpg R8A78000_CPG_S0D8_HSCN_PCI4>,
+> +                 <&cpg R8A78000_CPG_USBSSPCLK_HSCN_PCI4>;
+
+[Severity: Medium]
+Does this example break make dt_binding_check due to undefined clock macros?
+
+include/dt-bindings/clock/renesas,r8a78000-cpg.h only defines five clock
+IDs (0..4); neither R8A78000_CPG_S0D8_HSCN_PCI4 nor
+R8A78000_CPG_USBSSPCLK_HSCN_PCI4 exists in the tree, so cpp leaves them
+unexpanded and dtc fails with a syntax error.
+
+Either the commit defining these macros needs to precede this binding, or
+the example should use defined macros or numeric IDs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219192003.8412=
-9-1-marek.vasut+renesas@mailbox.org?part=3D3
+9-1-marek.vasut+renesas@mailbox.org?part=3D1
