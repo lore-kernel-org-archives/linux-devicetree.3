@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702512;
-	b=zZIDqW7J7tP84F8H6YSVwOtqaiXWGYGSYmSM+yx2bCUtPNWRl6Ew8oJc/rAo1wKmyfN/
-	 cG+00FCQZXNOULgLqZfb7G01l/lnYULyqDdZqDk4vgMIH7Voxn9woS5egMMJLoZnnYKyD
-	 I2icfbqHi16Sq0pDDy/DG8AdDZgXqK3DitcAuGrUb2/5pR55L0ZMX90d2XONun056zZLV
-	 qsSBudz1XvNRm79TKZUKlx6efrpI3PYIN7rab35UvoKyb3zuQJljcF2YR6L6w8cveRcQC
-	 VVGqURH1e5x/XhLZobpmToInBHKQtvYsyp6xRGDvkb3oOrE2GW6ZYOZvy+LQhQiNEaA==
+	t=1797703325;
+	b=JDURAyUTi7/X9JqE1y5/9cQ1+isB/QsRRGyYEZkRV1Pz9H7UbdV6Q1zfxmBhBz3STXRu
+	 K68Pd139tRPfyFJTH9XzUTAW6W988+iVIU1VBpxLUU/EOWMYI0g2e0VV/6+N7IdGfEt8h
+	 3AzreBUtKRX6jXN3F60zI56Xo2nawl1mPPZsaoIpcJyL0nWl504lEAw+2IJOFAJQRq7ZY
+	 a631Ms5DaJKwbfDr4Ms5AYNxVzWLYCjJ7RZs2bAf/IbjFDWmtPW+RuALC9kDT+cgDi8fV
+	 34Z6+YIf5Ot5/unUSN0YmqrXI+bqPVkdibjNpFcrlGG/UeJIf1guS6avHpYa4c6ifdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797703325;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=yFi2T8KQ1fhGHvDGrzbMHQYGLVktuDSjLCSVPs94LL4=;
-	b=g+BkCBEZKKc3QGQX+p3/3+oqNsQwDQ1WXdatsN3YCLuXKu6tFixyXKW0WQI3RejQtGx0
-	 Eu6Pr618jenOEe4MGCAUbLiqC+olrXyzRmHEQL0+62dN4Lgb7YQgdvGk+sBmZKmLZQdjl
-	 qxwfR92jwR7gVpKwip3cc4RJGr+XsDgj+w5lOSwpP2nIe6Xz9gDpJUlsAAbWXWyMpJxqu
-	 Zbp7ul6H7PA2mcXJ4OGoH6ecR4Hb0LOIf6m9orbQBoP/tnkjRSxL8DC+LWiGhy+R56zFg
-	 G7a155i818t6dsFKvXnSpOAAyYxFOVVTujjuKYAaWvEqJ2N+FNksigC9XRLzon9HmDA==
+	bh=wb8t8oGuRUx7TiCe2t5LVN3NSp+Kr372z/Y0RYT8IAc=;
+	b=sTzLpntOog0RYsD2yZMiFoVwZpexpq1QdqKxeBvLJhlhApcG2PIpToFIkgJAKYkZ/JNY
+	 +7ayzLEbxvulLGM74iWwicSdP3TE8yR7GpbzRglcQB55rMQimuf31UsSuVeSJHryPeK6r
+	 v06SZRrS95fQWmPqXpY0CMg9MZlUIqHLnjjWcUuiCPgLUi2/56RBlDUY1ir6CFITOuTol
+	 WwNfOwMwoMEa8mc5NF92GpANPnaOFe8r08+9dq4GWDK1doITLV2BMm8jun1YNgyMMbzwQ
+	 B/zPhJvtGfEQjSpGb18Iw744V04nUasZxT8A41AVKD6EIoTHiA4L6WjjthYSEy9GhgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lunn.ch;
 	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=M9wjI14t;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=D0MlACbO;
 	arc=none smtp.remote-ip=156.67.10.101
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F020E606A32F;
-	Sat, 19 Dec 2026 17:48:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F020E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEAA606A32F;
+	Sat, 19 Dec 2026 18:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DEAA606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=M9wjI14t
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=D0MlACbO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=yFi2T8KQ1fhGHvDGrzbMHQYGLVktuDSjLCSVPs94LL4=; b=M9wjI14tJmoCeOmbVAUIXDkaEE
-	yGw/Pk3cXLaKnJZ3mdLHOOOdtUas/isWp1HxgqJrlKBiwNbVaXI2TDx3QdZKu+j2I2wEujrA3QxYk
-	DPa3+w8TnfjTheeXMQTdqej6glpzhRDgjihxLWTfEabaVdNwrF0JWO0Vk8CBxapyUcZY=;
+	bh=wb8t8oGuRUx7TiCe2t5LVN3NSp+Kr372z/Y0RYT8IAc=; b=D0MlACbOFs8DIY//7QolZ61bG/
+	0auD8T9kiAG7vQ7vGHZJ85i8VcqJnXBUttxA9ZjFYsBO9icTpOPRAHJ59ZFJNy6H2QLxCeDD2rpGn
+	apu2/uprF+5y+dPQHt4BOfc0Ou4KNtbagxTv6h357zYk3qSlBHBNVbw5RQHnmRJyKmBY=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xeyXj-0066aj-2L; Sat, 19 Dec 2026 18:48:27 +0100
-Date: Sat, 19 Dec 2026 18:48:27 +0100
+	id 1xeykm-0066g1-0O; Sat, 19 Dec 2026 19:01:56 +0100
+Date: Sat, 19 Dec 2026 19:01:55 +0100
 From: Andrew Lunn <andrew@lunn.ch>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, devicetree@vger.kernel.org,
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/3] arm64: dts: rockchip: rk3328: Add Meibeike
- BeikeYun P1
-Message-ID: <960cf106-46b5-46a0-9be2-92dbdaff4bcf@lunn.ch>
-References: <20261212082629.81478-1-jerrysteve1101@gmail.com>
- <20261212082629.81478-4-jerrysteve1101@gmail.com>
+Subject: Re: [PATCH v3 3/3] arm64: dts: rockchip: Add NLnet XiGuaPi V3
+Message-ID: <f8cd393d-9b80-466d-a212-f0661751381f@lunn.ch>
+References: <010001a27e0e3481-db7b50b1-4620-4934-834c-39d8da0356c8-000000@email.amazonses.com>
+ <010001a27e0f390c-6c2dc9a7-4d95-4924-8070-9c7b5219e1f5-000000@email.amazonses.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,25 +66,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212082629.81478-4-jerrysteve1101@gmail.com>
+In-Reply-To: <010001a27e0f390c-6c2dc9a7-4d95-4924-8070-9c7b5219e1f5-000000@email.amazonses.com>
 
-> +&gmac2io {
-> +	assigned-clocks = <&cru SCLK_MAC2IO>, <&cru SCLK_MAC2IO_EXT>;
-> +	assigned-clock-parents = <&gmac_clkin>, <&gmac_clkin>;
-> +	clock_in_out = "input";
-> +	phy-handle = <&rtl8211f>;
-> +	phy-supply = <&vccio_3v3>;
-> +	/* TX and RX delays are applied by the MAC, see tx_delay/rx_delay. */
-> +	phy-mode = "rgmii";
-
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
-
-
+> +&gmac0 {>
+> +	assigned-clocks = <&cru SCLK_GMAC0_RX_TX>, <&cru SCLK_GMAC0>;
+> +	assigned-clock-parents = <&cru SCLK_GMAC0_RGMII_SPEED>;
+> +	assigned-clock-rates = <0>, <125000000>;
+> +	clock_in_out = "output";
+> +	phy-handle = <&rgmii_phy0>;
+> +	phy-mode = "rgmii-id";
 > +	pinctrl-names = "default";
-> +	pinctrl-0 = <&rgmiim1_pins>;
-> +	tx_delay = <0x26>;
-> +	rx_delay = <0x11>;
+> +	pinctrl-0 = <&gmac0_miim
+> +		     &gmac0_tx_bus2
+> +		     &gmac0_rx_bus2
+> +		     &gmac0_rgmii_clk
+> +		     &gmac0_rgmii_bus>;
+> +	status = "okay";
+> +};
+> +
+> +&gmac1 {
+> +	assigned-clocks = <&cru SCLK_GMAC1_RX_TX>, <&cru SCLK_GMAC1>;
+> +	assigned-clock-parents = <&cru SCLK_GMAC1_RGMII_SPEED>;
+> +	assigned-clock-rates = <0>, <125000000>;
+> +	clock_in_out = "output";
+> +	phy-handle = <&rgmii_phy1>;
+> +	phy-mode = "rgmii-id";
+> +	pinctrl-names = "default";
+> +	pinctrl-0 = <&gmac1m1_miim
+> +		     &gmac1m1_tx_bus2
+> +		     &gmac1m1_rx_bus2
+> +		     &gmac1m1_rgmii_clk
+> +		     &gmac1m1_rgmii_bus>;
+> +	status = "okay";
+> +};
 
-Try removing these two properties and use rgmii-id.
+Wow, a rockchip device which gets RGMII delays correct.
 
-	Andrew
+> +&mdio0 {
+> +	rgmii_phy0: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <0x1>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&eth_phy0_reset_pin>;
+> +		reset-assert-us = <20000>;
+> +		reset-deassert-us = <100000>;
+> +		reset-gpios = <&gpio3 RK_PB7 GPIO_ACTIVE_LOW>;
+> +	};
+> +};
+> +
+> +&mdio1 {
+> +	rgmii_phy1: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <0x1>;
+> +		pinctrl-names = "default";
+> +		pinctrl-0 = <&eth_phy1_reset_pin>;
+> +		reset-assert-us = <20000>;
+> +		reset-deassert-us = <100000>;
+> +		reset-gpios = <&gpio3 RK_PB0 GPIO_ACTIVE_LOW>;
+> +	};
+> +};
+
+For these nodes only
+
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+
+    Andrew
