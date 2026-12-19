@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797678329;
-	b=FBjbomflz+Np81wv1B5qYiL43ArwDLf1bKmD1reunj+5q9Au+9kMDb3H2SPFwGhG1uQN
-	 S+n0Rr7Zsaxuf/rt7wrn9Aou1059vFEpMgQnk6+rn1Gizff0BRk2GvSSuIogSIuGGH+8W
-	 JTH2p58CYDeEVG4TBXUktOgicpKa7HBDQfvkgsepNjlxS8uxWMH1efBVD3QV+pQw1pJZN
-	 94KulZDEg8mbtJl+61RFNLG3CNRZ+XXtuPBKAAUSR/lPisRk1fMX2WSvMHudnXrqJzpsc
-	 4HADqnJ1UoifdjldKYlO9uscdJjuBpsS8akDVyaE67IG/qxtWYYwdhZqXmuPgDkc/qA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678329;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FChDQwr9k4Kv4/+7XsaoCk70ubY4vo2g/Fnwa+SDmdo=;
-	b=Rv6QLPok6+jBGmTvT7KSvpfaHBIEg03PIy3EgB2ccH/YCXw6PkfXhXsTNMKXQbd326ZH
-	 CuudlI1XKOCiCgdLwiWsx0ASdAqVlBuMisuaLOgAwH4QVuAAJyiseY+HOD5qzxrdhBA5/
-	 lcypKMO/TZvmY49khkXnZVyXD6LAdyaGR1MT4Atdl2S6Ms96xuPcmuhQ+O0fpdkbteVBU
-	 gPpu7sgqmsfYHhvdqBs1cMMzYomQYSWg6LJ3c/3P7gq7KOE7KQ8HDMlIXtT+U/X3PNYMS
-	 AvUXA5z4w9WmtrD1Fc9LL8sVEfGDSH1kiSKrfnhlrRsKyeFPgudVPRtpU4h92xxqncQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnz2sDoq;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797678336;
+	b=nzHDlEPqfIstGsrS0TApYTBXGytJFTDZ7bToNKIF2g0jZZECNAdCLnZpN4e0zcFGbyRg
+	 rADNfF8lipE/mLN2ooLI6ch06GYw9rrAmuWoHUWyi9wHdVqDucxRl+o2Kcm1be8wSd1FS
+	 qHlInZ4AKCwyomnKg3IgKu001/3B4T8mvGT4jBcDVa29OXGb4CvYcBi/RY25SvWQZv1MH
+	 pwzt30ciBBTZ4TDcHDHcftMtlkljO463IVQ/qV18J2zyrXgpOqe90ZhFsggtF6yZ1DNWw
+	 xby+GOswqtPa9DgTEmsOEw/qk6R+gr0gCzfl08RFEtmHkka5caxYuB6uiR4hV9pClAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797678336;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	b=rCr1f9BPIEfXzHX/zLZBbMj5TvHdcI1fCp8h2Htk+vX+pOIjr/Q2BIpc7RJr0LrBif7i
+	 PxzB8TW0Kh0G8BykoQ5undJjV+/bOBm32OtDpHFR4Jap1lAVq8C25GzuvbxfVRQ6ue89r
+	 CcQDA2e4q2DxH6m6R+CZdK8G/aoIWmZC6V6yzPoDG1mNBo0+8qvWAdr1o1B9//OM8sFPi
+	 oTdQVgUhSy9L49dALQza93jb2doO5VQ+Wb7A0xO9D1iD41q7QqZoeVZ1YZIdcdURGKcxZ
+	 U8wTSYZW54oS3rn7IF3zmfBLViXzY6CyWAGn8MSHwbZmEMS18WpSL+7jtGIA3m2K08w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M35s/aCv";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E803606A32F
-	for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 11:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B32606A32F;
+	Sat, 19 Dec 2026 11:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnz2sDoq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04CA1F000D9;
-	Sat, 19 Dec 2026 11:05:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M35s/aCv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797678335;
+	b=NSAy7oXq8XA6GRwd5FfdKACJBn23Uru/Jq4YwOZB4IwCM6J6vTTt1F0EAQ34DML0VmgD
+	 2lVEiRwDK85J2HkG0cdB5xsJqM7+wjM8wGfbeFm2yQCcfaxF2J34HUobePOUm7cJRhgua
+	 OXvcMaREBI1RbttwAf6sLbfjgHwX6Xb+4LoJJ+f6sM9rIDhiKTf64afXy6iVe16PYYATH
+	 Xd+Uc8fdEsdXyWFuMhWvg4stuk3fC+z3mst0Cm/Vsb05lmWqzdCE41Qc1LkBrcmbeFkr4
+	 /xsIrSInk3rTl8F8mqZCHR4BGY9gmhZd+LZxe8RKi58S96fMoKD7Z90Ih5m6vU1N4Ow==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797678335;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	b=FMx/kzIEJ7RFvC0pQeZl9SaDOGr2VTriykAjNgHRQWl/tEOT1ilIhk7gZk/QDJt8tt2I
+	 YDWKJRtcyrwgOGraVxzS+NrGjGk/Pa428d2O22bKqFU9PfJ2x3RCmJDyAN6tnQx1/0Z6r
+	 hVkSruJPa4uQ/X3kIlsUeYq8Z4YHJ2pRTzJ+W7O2X6Qof8ykqIzVCWv1wAhYDFCpO6ypS
+	 2FPfjxf8KG+qwyL5tOAjCABY1MKPygozG8mQ8XOYsILKVDdHoOXKri19n5RbSKET0fGSW
+	 XeyivIb7nOVtpEg+rA7gkBPvp4EJ6towp9tS3RX+Q1AoMWps/0R2SBA1xuN5dnLZu1A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 14BC51F000D9;
+	Sat, 19 Dec 2026 11:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797678329;
-	bh=FChDQwr9k4Kv4/+7XsaoCk70ubY4vo2g/Fnwa+SDmdo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dnz2sDoqbUaeYiRkUd6nuk+Xqbg0V3vebU+HyuXqrqVVYdzmMrxuXyQ6foZpBxDQQ
-	 +WzFz6NwLH941gx1OLguRmeK3AuEbdeQD3A0ic2Rv0sWcr3v4PrYa9qNdXq7LRkVfO
-	 jYUMF/NodAPW0HfE6l8uTGrtXOintrz/DoNWA17TghCrc08QxlhX3Y78bDhKGGHUHi
-	 chKOVi7JY7/QYsO1JfgU5ic3HxBFcw7AAUGT2RYVKSWhX8mrOs8nO/vRNySCryXr7Z
-	 n0KN8ha6d0DrOkSkFpqjnP5KVOEkNXeZKYBA5ZCL9OgDZ4k/o7ADuRUrT2hmNMn8SN
-	 2UVSf3mj0CngQ==
-Message-ID: <sashiko-outbox-279371@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 9/9] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S29yeSBNYWluY2VudCAoQWRkU2VjdXJlKQ==?= <kory.maincent@bootlin.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218-feat_tps23861-v4-9-932bd38b723d@bootlin.com>
-References: <20261218-feat_tps23861-v4-0-932bd38b723d@bootlin.com>
- <20261218-feat_tps23861-v4-9-932bd38b723d@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797678335;
+	bh=1me+I9hSx8R0LFzzpWQ0bQ7wIaZRWHyEtMPUUylAmm0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=M35s/aCvle5S5TV5U40hSxVul4+0Wn/6JuLWN7bgMJiFpjVsySYVPD4xv+CxBjaN9
+	 yRW8rSSOaLlgJJbqIHBz9MnOsS5uPlTB4TZ+ii1OS2MlqQPWGKiH3anaQEcg6Esy9v
+	 UYV37AvfzOJdoIeD+kC+1qybyrR7ac4WjYokrUWxRBGOKhB9R8KqfyKiIiwxTUeekT
+	 vN65ZBTZsSnrh01PybxzoJQQjAOqCVRpcY5/DNb+SY6CaT0nwNTPZynALAmr4P+rCD
+	 oFs2OsbfIonCJ73h3/7OqSjHwJRG8Dlzxr41O4PYeF2j4fdtMBx/Mo023NxbJCqF/7
+	 o5/n2+EtziwSA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6773455832;
+	Sat, 19 Dec 2026 11:05:34 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Subject: [PATCH 0/2] pmdomain: amlogic: Add SC2 secure power controller
+ support
+Date: Sat, 19 Dec 2026 11:05:33 +0000
+Message-Id: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,82 +84,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:05:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP1kJmsC/y2NwQrCMBBEf6Xs2QWTiq3+inhINhu7QtOSrVIo/
+ XcT9fiGmTcbKGdhhWuzQea3qEypgDk0QINLD0YJhcEe7dlYc0Eli/MYptFJwr73FFqKXXQtlMm
+ cOcr61d3uP9aXfzIt1VEb3imjzy7RUKNq8ydMvC74v+hg3z8oWHRUlwAAAA==
+X-Change-ID: 20261219-sc2-pmdomain-88bcd3cf7fa3
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>
+Cc: Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jianxin Pan <jianxin.pan@amlogic.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797678335; l=1772;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=TY8HjwmjvUrfSQF6lymzo+mvF5p8aYzOW14JCAT+tEc=;
+ b=X/9OUeQesMPm/v5i2Du6wIRrMtolyayT1q+x0huvW0J9VwFF9zYEWwrBr3/nJ65EHsszCWhHg
+ yvM8n7nKLPVAfWPSEeMxKbCNF4XIOFUULd7Okj23s0MC2wPwoyYX1Rk
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: pse-pd: tps23881: missing 5us reset hold delay in
-  tps23881_reset_assert()
-- [Medium] net: pse-pd: tps23881: regulators enabled before reset GPIO
-  acquisition
---
+The Amlogic SC2 (S905X4) firmware controls 11 power domains. Add their
+IDs and the SC2 compatible, then register the domains with the existing
+Meson secure power controller driver. Keep the Ethernet domain on for
+wake-up, as in the Amlogic vendor kernel.
 
-commit 3eca26c2a4fdc89b50a46e00423d1644e69441a7
-Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+The binding header uses the firmware IDs from Amlogic's sc2-pd.h [1]
+and retains its copyright and (GPL-2.0+ OR MIT) license. This differs
+from the GPL-2.0-only alternative preferred by checkpatch.
 
-net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+The forthcoming SC2 device tree includes the header from patch 1.
+Could you make that patch available on an immutable branch for the
+Amlogic DTS maintainers if the trees need to merge it separately?
 
-This commit enables the vdd and vpwr regulators during tps23881_i2c_probe()
-and moves the 50ms initialization delay outside the reset-GPIO block so it
-always runs after power-up.
+Testing: Booted next-20261217 with the combined SC2 and thermal patches
+on a Jio JMSC200A (S905X4) into Debian 13. The secure power controller
+probed, USB gadget networking worked and Ethernet negotiated 100 Mb/s
+full duplex. I did not test suspend or Ethernet wake-up.
 
-> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-> index 1b868e9aa3be3..de78cca508772 100644
-> --- a/drivers/net/pse-pd/tps23881.c
-> +++ b/drivers/net/pse-pd/tps23881.c
+[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/power/sc2-pd.h
 
-[ ... ]
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
 
-> @@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *c=
-lient)
->  	if (!priv)
->  		return -ENOMEM;
-> =20
-> +	ret =3D devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-> +					     regulators);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret,
-> +				     "Failed to enable regulators\n");
-> +
->  	reset =3D devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
->  	if (IS_ERR(reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get rese=
-t GPIO\n");
+---
+Mayank Raut (2):
+      dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+      pmdomain: amlogic: meson-secure-pwrc: Add SC2
 
-[Severity: Medium]
-Does enabling the regulators before acquiring the reset GPIO allow the
-reset line to float before vdd and vpwr are powered off on unbind?
+ .../bindings/power/amlogic,meson-sec-pwrc.yaml     |  1 +
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c       | 25 ++++++++++++++++++++++
+ include/dt-bindings/power/amlogic,sc2-pwrc.h       | 21 ++++++++++++++++++
+ 3 files changed, 47 insertions(+)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-sc2-pmdomain-88bcd3cf7fa3
 
-Because devres unwinds in reverse order, teardown runs
-tps23881_reset_assert(), then devm_gpiod_release(), and only afterwards
-devm_regulator_bulk_disable().
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
 
-On GPIO controllers whose gc->free() reverts a released pin to input mode
-(such as gpio_rcar_free()), an external pull-up on the active-low reset
-pin can de-assert reset while power is still on, undermining commit
-"net: pse-pd: tps23881: Add reset assert action on unregister".
 
-At probe time, this also powers the chip before asserting reset and
-power-cycles the supplies on -EPROBE_DEFER from devm_gpiod_get_optional().
-Acquiring the reset GPIO before enabling the regulators, while keeping
-reset de-assertion and devm_add_action_or_reset() after, avoids both.
-
-[Severity: Medium]
-Should tps23881_reset_assert() wait the 5us minimum reset pulse duration
-before returning to devres teardown?
-
-tps23881_i2c_probe() documents a 5us minimum reset pulse from the
-TPS23880 datasheet, but tps23881_reset_assert() returns right after
-gpiod_set_value_cansleep(reset, 1).
-
-With devm_regulator_bulk_get_enable() now registered, fast MMIO GPIO and
-regulator controllers can cut vdd and vpwr in under 5us before the chip
-recognizes reset and disables active PIs.
-
-Even with the probe order fixed above, waiting usleep_range(5, 10) in
-tps23881_reset_assert() ensures the reset pulse completes before
-devm_regulator_bulk_disable() removes power.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-feat_tps23=
-861-v4-0-932bd38b723d@bootlin.com?part=3D9
