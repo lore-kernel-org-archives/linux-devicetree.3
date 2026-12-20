@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797792345;
-	b=ctK5r1kzMMup8gaR5q/58G55sf6FV4pzKqohFo5DTXixIUf774Rlg28W1U+w6OYF1MV3
-	 zDaGHts+QRg1s3JecprLAcu1h005mHLkIORXzeFtHhHCnIvFAcDYWIOeWIEGMRAvrvtVt
-	 jXXL7A2AT8hYpLdSPSqonkeIe+/A6DlYWsMKZM6CDLWsIlA/Sn+fTBeKvcB1uWjFtRBAc
-	 /syFK/QbQhO6MMgBi5gqwA4s/gSRTYOxoPcAmj4roaUPXJzeIaNRhnzvx52ykw8Z3lOzO
-	 Ab/GQP9A5Tw+NLWNdHYxF4Uypa9eH0sh+YAiT7QVHPrrLmgJ4wTcqHULqZZgoN7awtg==
+	t=1797792527;
+	b=5avInvJolIICHbDSo2illXlqEEsUUZOW0ymDzUDCGcA9ZNJyZ68ciK8tk1jqMrz8YtFv
+	 FU/T9zSwWQX8AHmRh+WfTMn3FkfD7d4fwmpU/ZCtkCmtActP9eO4+w6v2JtZVGDjRCwn4
+	 wJfI2FMWXP+95wXrLRSQFK9XRNxzDr+jGF3bo25FfZj24/o5uEqe9Sr2kC6kmM1tHvAHr
+	 kxVrD2TAZqcIiIH5cdcyVUsiJ44EtIk2QA5r5Hk9/FzB9Nqz38CJ99BYrBFr3kgiLlEw8
+	 nHCO1fQMyhv52ztpSurVRfXWYiJ8l7ONAUYtiZtDdAIWrwEbhIlV11uEaoHOWha3qUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797792345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792527;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XgzgRbRzP2VAqfYY1XS/HXAEM7nmBHc7an0LYpGDtN4=;
-	b=NGj5O9iJ+68+X9E9Fg8/LDUgEh2/s0WE5odWHMzula3jxw1k4JTrxrt1kNcwEM32SgTW
-	 zsCXAcW+0MnVczefAzIa0eiWzr1FCf7/KkcMWyJXlp1yKzV/N092hmJhwppIlxCvDlgMN
-	 xFpt0HS8qNALGmVd9kfTPxYRm/xPqGtFzMgrfRxJEpEruVeg4L0+eUQWUzoW3P62qVlzo
-	 LdxyR7vbti0tns3GYUADZF6ni0Noq2gzi7HsURUvW91cpc/4uSljeZqAigJm8N4jAou1w
-	 1nZpM1NeG2SnyH51E0g7XFe/4Fx6VuSm+kysnehvu7oqc3sb6sU7+G03QV04nwhqDcA==
+	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
+	b=hNbRi02ukgNumCadDtVxJGbOGM9APO+vexj5Gk8G2xXWw/QMbrfQl6vVBiPgrUFXzRN+
+	 wAmQWYHS4NjOQ1qnyhUo4kBDAdICKdFT/ghrZNdShGBC6Bd7Rr1VsScChmd3SjZN+wg87
+	 +OiqgSYO3Rc4/tjVESOHVrxAdDmhxtaBA5AX4GZBMP7E2Aga2aGkMqgSdrMyW4J80zA/z
+	 7NNhoA859oY5m5Uc6TkP5Bi0v0CeKSQQXdYGlNb3OdtOciwAfHdaCVOyeFSFMU3P72yym
+	 dt79Mt0H7TkZ6hIH4PG9BPSw9y+bQV2wLM04Dn85+ZMVZezpYX27IP2EWL/Qau1qLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUCZl6MJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D299606A33F;
-	Sun, 20 Dec 2026 18:45:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09460606A31A;
+	Sun, 20 Dec 2026 18:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUCZl6MJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33BC81F000DA;
-	Sun, 20 Dec 2026 18:45:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 132A11F000DB;
+	Sun, 20 Dec 2026 18:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797792344;
-	bh=XgzgRbRzP2VAqfYY1XS/HXAEM7nmBHc7an0LYpGDtN4=;
+	s=k20260515; t=1797792526;
+	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AUCZl6MJLBWJZ7DuW/nnDZ+J/pBglLJIi8YD4vptsErSLBIbCBm5TlrORjKE+uOs8
-	 PhQTAJ4X9Cq3yJJo5tkXnuLwceToTLzMu79mx8SoZFY1D9gB7BJxFFYpnES5B3CyqI
-	 7w5nVWUVgZOVmqzLr9tE0+jeiTk0xf8Nb/U16LcFWbjSwTqhmK3VCRyl2CqYK0bjW2
-	 BOMYcYU/8890Bg15u4ous0MH1yGEwu2U7vj9j70z+XAJihBUkEkMzzv8UcbkF17CzS
-	 tttdZ3Z1OfpiueRzVE1DSp3GNxiunNY9xsFuBOV7U0cJoF+pMSfChmEX8jeaJ3l0iM
-	 Vwz8Ka/SxjLaA==
-Date: Sun, 20 Dec 2026 19:45:41 +0100
+	b=AsS9w6LcvyYcfMZYC6xXiVAVkmcyE17sZcpOlGMYcGq8BDRViQ/av1GrP0JXvCuYz
+	 pDBTMFXtaTQDYTsMCgXPZcFaiHhqIhIbRASglrOM1RrpOFqBXg4Q4zV1QRiH9ObWqP
+	 hbtU1hbM1hzUCtQjEQBQiznEQSnJFuL707eMp4buCvYgJF8fK3V9rW2/LEGo5CWn/T
+	 cuiQO6dMpByFXdN6goVJj+9Vdm9l/yl0J7ZGf2X9Dn4hlj9JGsp+y2rT06cLto55pC
+	 FRhiKbc22qtz21HlW55MJCrSxb+h86RZZkburZsSabVYKM2mcGxtkpqACDPiRCHrqP
+	 +2K4wPhGjXT0w==
+Date: Sun, 20 Dec 2026 19:48:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yu-Chun Lin <eleanor.lin@realtek.com>
-Cc: lee@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, tglx@kernel.org, radu@rendec.net, mfd@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, james.tai@realtek.com, 
-	cy.huang@realtek.com, stanley_chang@realtek.com
-Subject: Re: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
- controllers
-Message-ID: <20261220-dazzling-industrious-wasp-c9bcda@quoll>
-References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
- <20261220154408.2351892-2-eleanor.lin@realtek.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, linux-arm-msm@vger.kernel.org, 
+	linux-scsi@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
+	Bart Van Assche <bvanassche@acm.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Subject: Re: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
+ the Camano UFS Controller
+Message-ID: <20261220-swinging-ultramarine-anaconda-9bc0fe@quoll>
+References: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,58 +64,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261220154408.2351892-2-eleanor.lin@realtek.com>
+In-Reply-To: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 
-On Sun, Dec 20, 2026 at 11:44:03PM +0800, Yu-Chun Lin wrote:
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - realtek,rtd1319-iso
-> +          - realtek,rtd1319-misc
-> +          - realtek,rtd1319d-iso
-> +          - realtek,rtd1319d-misc
-> +          - realtek,rtd1325-iso
-> +          - realtek,rtd1325-misc
-> +          - realtek,rtd1619b-iso
-> +          - realtek,rtd1619b-misc
-> +          - realtek,rtd1625-iso
-> +          - realtek,rtd1625-isom
-> +          - realtek,rtd1625-misc
-> +      - const: syscon
-> +      - const: simple-mfd
 
-You do not have any children.
+On Fri, 18 Dec 2026 07:34:21 +0000, Aditya Choudhury wrote:
+> Document the UFS Controller on the Camano SoC. It is compatible with the
+> one on Milos: it has the same clocks, resets and interconnects, and like
+> on Milos the UFS PHY loses its state over system suspend, so the
+> controller and device have to be powered down. Use the Milos compatible
+> as fallback.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+> Document the UFS controller on the Qualcomm Camano SoC (e.g. SM7550).
+> It is compatible with the one on Milos, so it uses qcom,milos-ufshc
+> as fallback and needs no driver change.
+> 
+> Tested on the OnePlus Nord CE 4.
+> ---
+> Changes in v3:
+> - Drop "jedec,ufs-2.0" from the compatible list (Krzysztof)
+> - Link to v2: https://patch.msgid.link/20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in
+> 
+> Changes in v2:
+> - Use qcom,milos-ufshc as fallback and drop the driver patch, the
+> [...]
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupt-controller: true
-> +
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 4
-> +    description:
-> +      Contains the GIC SPI interrupts mapped to the external interrupt lines.
-
-Why is this flexible?
-
-> +
-> +  '#interrupt-cells':
-> +    enum: [1, 2]
-
-Why is this flexible?
-
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +unevaluatedProperties: false
-
-Why?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
