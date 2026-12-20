@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779136;
-	b=1a+o8PeXRk6H2hT3k59MgYi3D4a4I9WcRVK0AIOHzATk7g7b4FRi4Jvfg6qLpDJ+1jzJ
-	 WlCNh/sB5Vo30cNoEstDdCF6qDoGQsVx9By4cqFOFjtK+poigeQ0/Z3opIAI/+fxSJLbx
-	 PaBebWIm2gfjmubON8QMUmSc0exIxkaPA+j5M21xtzBwQC6wBy5vD4TMR0/Feukhg4pOx
-	 u3mPz6K/jYcGwdAeK0vMpSfdWPqrG/EUkQC8pqljE9on77Nj5VmKcNH7/JFM74Qu9BH2p
-	 XsuKfqWfjvDCcawMR2l1eLv2k7NQ/51ZPR86cHUvCwGu8A662S/6vMdDqiYAWIxPp+w==
+	t=1797779260;
+	b=ezDoUPcXOd/Z/X33CbJ+BhDLp+6gK6KU0sTP0Z58VJG1wt3igAYoYaTNPKuJ1N/qAjSu
+	 PvIupzNE9L3B1N68bCCFRRQxYLtiA1Mq4ZWOal4cdBp51r5ZyCLP3FeGvOFVfVH/I5mm4
+	 cAzJtS1kPhLVI/y5c9BYuXAY9ZzJKqp5peEVYBVtjg4P5o/43zt1O14dUXxL32BLgB7X1
+	 ISFutebd6bQaEzq5U1G5sRNxeUogTIrJb0IFj9lLnmPeqU2dywZSYl0cVwG5w2JgIijz8
+	 r0BdUFVJr6NnvyWMtuekdjQTX/xxOwvYH/719kBeeu6Gf1sv1YP62sb//K5mr3jnUhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779260;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Cpn79WJuSnSGTGKk8P49wVv6W/wseJcFB8FVg8Msly0=;
-	b=JjLjMcsWupm5kXfXyMyCaUI965eT4aCV9wnyofN9b0gWZbpxw4wTHe5BWf1qv0XSQlUK
-	 70p7Wc1guxxD8i+jvDDN4hDDPMIzrjHseF/OSqTVU9cEqX2lz9Hdg8y0zO+w274gPEWVd
-	 DKJHm7h/vtu0p/vgzcPt67v+fGQl0/arPw+4k55amXEBgaHSD7mBU8Qqm3G9vK+In478u
-	 aExCoEwCCIIQFW4hodjKRb3YT2DnaEuiqSKY1d2wJ324wNPRFhvPA9TtirxvsYpFuVkdN
-	 j/My4DU1eF2FuFjS3SbAW3nFF75AfQmEqTdH4LSwp+ycD/+PADL5VY9EqRpqzz4frnQ==
+	bh=u/DiGQ+lB78J9l5TTvQ57X6XyOqUu+JzLpJ0SPoh76k=;
+	b=LKZUqCTRc/DbXxLhea/IENCVdQjH8IX8vcWBW2fkYzydGUKRuX+i2WShm0Jh/iAyFOSA
+	 jPUiHnmG8Eu/pZG74r7fSE3Ogatqn8yE5XVI5OttxfsuuMMLBUxhYBrwfoIfgX7fg1PEJ
+	 NRmn72+wqsBQk+XqiI1lqKxr8SuRf3I8PanrzDopOcxOoSNQilNrF7i9z1Aw72OuFDMOW
+	 qbqbGca4YtHWXWsvhn1VTYANSoTdy1EioP2TkhQQGJ5NQrovhEXKyRJ0Ynslf5uS1v5SN
+	 SUK24lNfjhe4v8KxV9FsVZZq1PdSo69ZJEVbe5a0vu+BBwrvvVnBECZZQ3qPj8a6QCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmipR7Nk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELGoV2Na;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95D5606A334;
-	Sun, 20 Dec 2026 15:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440E5606A31A;
+	Sun, 20 Dec 2026 15:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmipR7Nk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0B71F000DA;
-	Sun, 20 Dec 2026 15:05:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELGoV2Na
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994881F000D9;
+	Sun, 20 Dec 2026 15:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779135;
-	bh=Cpn79WJuSnSGTGKk8P49wVv6W/wseJcFB8FVg8Msly0=;
+	s=k20260515; t=1797779259;
+	bh=u/DiGQ+lB78J9l5TTvQ57X6XyOqUu+JzLpJ0SPoh76k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OmipR7Nksfpcq7spAmYzxUYRjKxLZ2yLW0wEYZ1wHeFjvcNKfM9c6Xt7HbB44Odd9
-	 yYTKLAah22gmXKRjvuUdm+lxzRV6g4dqA6/p8LD3MyuLUoMOScAM67+3TkgVzV7zQp
-	 TKVAo2kc3KYr/9WKA0TVN4yTHrYOO0n6bjOQghb4zBNf7kU2JX2d02UidxwfpW3h2W
-	 +tUuuR0yImMGRU1hf9KaBXgVZkoKIbsBG6vTX0BxdrG+nYx+dQMr6Bjm5VFb5reJJI
-	 PJQ4M04fAieCpObDVuiMKUDXufakbd3+eeljKYIVpNOzXWvOmMLcVyZ3OUShcG1V8f
-	 Jbb0WYz/ZJsYA==
-Message-ID: <sashiko-outbox-280477@kernel.org>
+	b=ELGoV2Na9XP8LEHAoz57SkUPlcSiD82dBhJumzEvgEpr+zW0AImoV6Oka91X2Jil0
+	 ACgUIointCEayeZDzjHsrL8RHws0q8X+OGgKq9+xfT9yGjNzbmidwkcFUaeS9LjtVE
+	 JD2PNoghLN8V5BKY2wXZ37cESNfU4oUZxgg7VjzRHwJvlx9EU4TXztWyIaIa9YtBQU
+	 c47rMsbpOrOACFK+uL2EoboPTvU/pqP34IoxpHkKZKfFIrKmOpF+nW6wWF58P92ueD
+	 jFApMdmrVkJF6oLG1xREK835rPllBGJRmEO0BS/zfl8fIVU1Y4k6pKCOIOL/g0uTs9
+	 LCWmezYLjIDKw==
+Message-ID: <sashiko-outbox-280479@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] dt-bindings: phy: samsung,usb2-phy: Describe
- Exynos7420 HSIC
+Subject: Re: [PATCH v2 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
+ amplifier support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-3-54976033741d@gmail.com>
-References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
- <20261220-phy-samsung-usb2-exynos7420-hsic-v2-3-54976033741d@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
+References: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
+ <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,85 +61,147 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:05:35 +0000
+Date: Sun, 20 Dec 2026 15:07:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: phy: Exynos7420 host and bridge clocks placed on
-  PHY binding
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] ASoC: max98505: hardcoded BCLK source breaks external MCLK
+  selection
+- [Medium] ASoC: max98505: DT power supplies ignored in
+  max98505_i2c_probe()
+- [Medium] ASoC: max98505: optional DT MCLK clock ignored in
+  max98505_i2c_probe()
+- [Medium] ASoC: max98505: register state lost on suspend/resume without
+  regcache
 --
 
-commit bfb46e8f408e50350384b0de80aa45195a80a3d3
+commit b54046ade423693134aed0401ce9ba6cdc23fc4d
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
+ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
 
-This commit adds the samsung,exynos7420-usb2-phy compatible to the
-Samsung USB 2.0 PHY binding along with nine clocks, conditional schema
-constraints, and an example node.
+This commit adds an ASoC codec driver for the Maxim MAX98505 mono Class-D
+speaker amplifier over I2C, supporting I2S playback, clock divider
+configuration, volume control, and DAPM power management.
 
-> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml =
-b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
-> index 7db7605a82e21..7889c320d091f 100644
-> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
+> new file mode 100644
+> index 0000000000000..4999fbf96cfa4
+> --- /dev/null
+> +++ b/sound/soc/codecs/max98505.c
+> @@ -0,0 +1,598 @@
 
 [ ... ]
 
-> @@ -32,17 +33,34 @@ properties:
->        - samsung,exynos4x12-usb2-phy
->        - samsung,exynos5250-usb2-phy
->        - samsung,exynos5420-usb2-phy
-> +      - samsung,exynos7420-usb2-phy
->        - samsung,s5pv210-usb2-phy
-> =20
->    clocks:
-> +    minItems: 2
->      items:
-> -      - description: PHY module gate clock.
-> -      - description: Reference rate clock of PHY module.
-> +      - description: PHY module gate clock
-> +      - description: PHY reference clock (12 MHz on Exynos7420)
-> +      - description: USB high speed AHB bus clock
-> +      - description: USB high speed AHB to AXI bridge clock
-> +      - description: USB high speed AXI upsizer clock
-> +      - description: HSIC PLL output gate at 480 MHz
-> +      - description: USB host clock at 48 MHz
-> +      - description: HSIC free-running clock at 60 MHz
-> +      - description: HSIC PHY clock at 60 MHz
-> =20
->    clock-names:
-> +    minItems: 2
->      items:
->        - const: phy
->        - const: ref
-> +      - const: ahb
-> +      - const: ahb2axi
-> +      - const: axius
-> +      - const: hsic
-> +      - const: usbhost
-> +      - const: free
-> +      - const: hsic_phy
+> +static const struct regmap_config max98505_regmap =3D {
+> +	.reg_bits	=3D 8,
+> +	.val_bits	=3D 8,
+> +	.max_register	=3D MAX98505_R0FF_VERSION,
+> +	.volatile_reg	=3D max98505_volatile_reg,
+> +	.readable_reg	=3D max98505_readable_reg,
+> +	.cache_type	=3D REGCACHE_NONE,
+> +};
 
 [Severity: Medium]
-Should the ahb, ahb2axi, axius, and usbhost clocks belong to the USB 2.0
-host controller binding instead of the PHY?
+Can register state be lost across system suspend/resume when cache_type is
+REGCACHE_NONE and neither max98505_component_driver nor max98505_i2c_driver
+implements PM callbacks?
 
-In drivers/clk/samsung/clk-exynos7.c, the USBHS AHB and AXI bridge clocks
-sit alongside ACLK_AXIUS_USBDRD30X_FSYS0X in FSYS0.  In exynos7.dtsi, that
-analogous AXI upsizer clock belongs to the usbdrd controller node while
-usbdrd_phy takes only PHY clocks.
+max98505_component_probe() programs non-default settings such as R020_FORMAT
+(DAI_DLY_MASK), R021_TDM_SLOT_SELECT, R02D_GAIN (DAC_IN_SEL), filters, ALC,
+and boost limiter once at probe, while max98505_dai_set_fmt() sets clock
+inversion only at card setup.
 
-The Exynos EHCI and OHCI drivers already enable host clocks before
-phy_power_on() and disable them only after phy_power_off(), so the PHY
-node does not need to own them to keep them active across the PHY power
-sequence.
+If the rails are power-gated during suspend, snd_soc_suspend() calls
+regcache_mark_dirty() (a no-op under REGCACHE_NONE), so those registers stay
+at reset defaults after resume and leave playback silent or corrupted.
 
-Requiring host bridge and 48 MHz host clocks here encodes an inaccurate
-hardware topology in the DT ABI.  Extending samsung,exynos-usb2.yaml and
-the Exynos host driver to handle these clocks would keep the binding
-aligned with the hardware.
+Enabling a regmap cache and calling regcache_sync() on resume would restore
+this state.  Also, max98505_i2c_driver has no shutdown callback to mute and
+disable an active amplifier on reboot or poweroff if DAPM shutdown does not
+run.
+
+[ ... ]
+
+> +static int max98505_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fm=
+t)
+> +{
+
+[ ... ]
+
+> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE=
+1,
+> +				 MAX98505_DAI_CLK_SOURCE_MASK,
+> +				 MAX98505_DAI_CLK_SOURCE_MASK);
+
+[Severity: Medium]
+Does unconditionally setting MAX98505_DAI_CLK_SOURCE_MASK here and in
+max98505_component_probe() prevent selecting an external MCLK?
+
+In the sibling max98925 driver, register 0x1A bit 6 selects MCLK when 0
+(clk_id 0) and BCLK when 1 (clk_id 1).  Here, nothing ever clears bit 6,
+while max98505_dai_set_sysclk() only accepts clk_id 0 with MCLK frequencies
+without updating R01A and rejects clk_id 1 with -EINVAL.
+
+As a result, boards using the external MCLK input documented in
+Documentation/devicetree/bindings/sound/maxim,max98505.yaml stay locked to
+BCLK despite MCLK divider programming, breaking audio playback, and machine
+drivers passing clk_id 1 for BCLK fail with -EINVAL.
+
+[ ... ]
+
+> +static int max98505_i2c_probe(struct i2c_client *client)
+> +{
+
+[ ... ]
+
+> +	mutex_init(&max98505->lock);
+> +	max98505->dev =3D dev;
+> +	max98505->sysclk =3D 12288000;
+> +	max98505->volume =3D 0x14;
+
+[Severity: Medium]
+Should max98505_i2c_probe() acquire, enable, and query the optional DT cloc=
+ks
+property instead of hardcoding sysclk to 12288000?
+
+The maxim,max98505 binding documents an optional clocks property on the cod=
+ec
+node for external MCLK.  simple-audio-card's simple_util_parse_clk() only
+reads clk_get_rate() for a clock on the codec node and does not store or
+enable it.
+
+Without handling the clock in the codec driver, a gated external MCLK is
+never enabled (or gets disabled by clk_disable_unused() at late_initcall),
+probe deferral on an unready clock provider is missed, and non-12.288 MHz
+rates are not picked up unless a machine driver calls set_sysclk().
+
+> +
+> +	max98505->regmap =3D devm_regmap_init_i2c(client, &max98505_regmap);
+> +	if (IS_ERR(max98505->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(max98505->regmap),
+> +				     "failed to allocate regmap\n");
+> +
+> +	ret =3D regmap_read(max98505->regmap, MAX98505_R0FF_VERSION, &rev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read version\n");
+
+[Severity: Medium]
+Can this version read fail or lose power later on boards that wire
+vbat-supply, dvdd-supply, pvdd-supply, or vioc-supply to switchable
+regulators?
+
+The binding declares all four supplies, yet max98505_i2c_probe() never gets
+or enables them.  If a rail is off or unready, the version read fails inste=
+ad
+of deferring; if left on by the bootloader, regulator_late_cleanup() disabl=
+es
+unconsumed rails at late_initcall, breaking later I2C access and playback.
+
+Requesting and enabling these supplies with devm_regulator_bulk_get_enable()
+before the first register access would handle both switchable and omitted
+supplies.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-phy-samsun=
-g-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-asoc-max98=
+505-v2-1-a411258c5f93@gmail.com?part=3D2
