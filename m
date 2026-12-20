@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806344;
-	b=HHyyP7XcNK6A3YXtknkHh3JgpQwlqujJqWaUyNv9q+4v4nR0Ily9x3mqRhJ9RkL6a2kF
-	 DgUJxywW2Afj9Yc8FwXj/TQwEIRUk0C5ZA6y4HRGcGyJ5grSVZ8rVf0dMkFQRNdfvJA9D
-	 TiVgC7Y3sRDvEsLnL8HFxB60nAvjOKpvKARnPhJzdnCWUnLH+zVU/lhb+9TQx8mD9VakN
-	 To9oiZwVbP4hwLppqaP1fIUboT+Bzn00Q2LpFwWoG59oKLURvxWM0VvdnBnHccRmOj7yL
-	 8bg28abcKkrJuk7E9n80v1a3bF8lZADJ4alJI82ozapzhu9goDlMquEyDIGJhxgAPew==
+	t=1797807033;
+	b=4f244IorACxN/rTT1k0Fcjlh2s1mPpqn9FIiDkMzFOloQKx0OlbWjKs+WL/jjYC4Eapc
+	 PxM6dclXndSv2NynlpSF3BVxdS7jbbsV2oWDFHeaCucbuleDeFgfSABrx2U5W1NCRoUPs
+	 iIPdX9X/d1HmKkesNpBYqUoSb5XTmbjjk0PgY3ZXISkZ5VwYS+fhaaX/aU+pPVuCYbnfU
+	 IgZ7n3IERJGQvVKBb9mFDAwcqBB8ZXesTGc5+DPqZt4bBfNzjo+G2PPwzTMKcy4tYAS5K
+	 bIcMWX5va/Pw/x5LsGahcAJx4y20Quee7aD4TIoTfsXDRPxgZhyCdM5/WEViVr8JQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807033;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
-	b=iPpwcCD2oeIkHXB0Mp8YQIaii+h+fP1pjGKgPj/Z5vdQpIfJodwfst4wyZ27qhwMmPsl
-	 HCYWMo9YNyt9MtWIgn/nR18qi1lfNb2y8ognShQo3AuZjiZOCafygceI8v1ZsECFtU9Qt
-	 KbRtQR7fCpOTKOWyB0h6KnGbYJ3mU7kzfEH2R7COiw3QqoKHBqhVhXrFl07x0fLuUrUqm
-	 BbuH+foC9STslegpbytfhh+qgL6GdfA0zGRzgHEAILbHDVjPl952FdUkVQWoEW9SLG40W
-	 PqGKNF1REdgf0tKnlnziigXpajpTCTDbN+crvzKgSj1Nf06IpQvRJCfjjsvbsff/rkw==
+	bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
+	b=qc12gTX01+Hr6kteM0wco4aWYhfzEZE5wmzfipP8LaAG0gRTKcFaqfBnRV7WrHdbRJQv
+	 b7MPxv83U7ZFjUm7iUYK9wYd7YWOB4X3S9Cf+WtWQz6XUE6otnmrKfCoklIpnSjvSAqTc
+	 1tyP7gien2C35trpuLqdqkY9EYJPGQNZLyljmb6+aGyLhCRc2GEOdq/dv9c44c50lGH6c
+	 VC1jT1vtkIkauL7CqUyoyr93lqX9th5MNy7N+OeHb6HiYzBNbged2AOnDRcLxwgTLq8yJ
+	 GpQ4P9AqzRjQCTD/aQAXJBD0iITmhgneBXZA3Fa5sBjjF1EgrcNHFMEDEqx279Detqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEF606A6A1;
-	Sun, 20 Dec 2026 22:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAF8606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BB31F000D9;
-	Sun, 20 Dec 2026 22:39:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2721F000D9;
+	Sun, 20 Dec 2026 22:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806344;
-	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
+	s=k20260515; t=1797807033;
+	bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l8MHaYDjQRRkQA3+UY12ryNwvA3q/Kpi3bE6qNdawNd14P/dYAnBena/895JhuuS/
-	 mnHfTMesJ6yJ8dvRmkcmJzB4l/aThk0C0idY+LcYlh54bN1mkDB6nE4xnctaw/qhrb
-	 Ed/JHLqfToqUq+EyQhxUB5BalFdDQBhVGFhIFiozNRn3Gb45bh2/wJM9Zpxc84+IfI
-	 WjYdW8stgzYQx6si8WFYVNtCPm1TZrlLIqLFFyV86FEykGwg+LVVSA+ElGMRMEW1xm
-	 4Cn7+ISzT5YjMfSonkFowotI8xKUI+GSuJgnhvgKTfAqstPCy95erUv1w4h7aEUq/J
-	 ctqv1DhA3y4Qw==
-Message-ID: <sashiko-outbox-280693@kernel.org>
+	b=a53vm0UDHbxc1aNn6vpzRVBmAdoHdFxepIP1HC8BpywcDrr8uDy2AWMDl93ExfVjE
+	 DPtxoRc/JS4ZbWKwwz87TM/TSDFuUdktamqTMczeKay4E5F6jA9yiajaokEqbkFBpN
+	 wX3bTJuI9S02TQwo8vRnctIDqfBW4QiOCrzuwPfuEJM/SqsU9BgQP831hw8rAnENLu
+	 FkJ4T6dqSraXmDJGd+Zzd3Mpgh3mY/ggNca6MJ1mNNeqETQIDxbvRmpnwF86veGB9Q
+	 TsaRJiPAQXALCc+yf6bB/D1dOLto0yA97FxNGyO0fYCyGQRC38fYjVQCaE9nTw9lQK
+	 P5K+NyBEqp/OA==
+Message-ID: <sashiko-outbox-280702@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite
- MBUS bridge
+Subject: Re: [PATCH RESEND 7/7] arm64: dts: rockchip: Add Higole F8R tablet
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QWxhc3RhaXIgRCdTaWx2YQ==?= <alastair@d-silva.org>
-Cc: linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-3-alastair@d-silva.org>
+To: Philip <dieselnutjob@tuxtab.com>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220223720.483103-8-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+ <20261220223720.483103-8-dieselnutjob@tuxtab.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,75 +60,175 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:39:03 +0000
+Date: Sun, 20 Dec 2026 22:50:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] dt-bindings: power: MSI-Lite MBUS bridge modeled as power
-  domain controller
-- [Medium] dt-bindings: power: MSI-Lite schema forbids parent
-  power-domains property
+- [Medium] arm64: dts: rockchip: unreferenced vcc5v0_otg leaves OTG host
+  without VBUS
+- [Medium] arm64: dts: rockchip: vcc_camera binds unrelated camera_rst
+  pinctrl
+- [Low] arm64: dts: rockchip: non-generic node name rk817-sound for
+  audio card
+- [Low] arm64: dts: rockchip: missing rockchip,hw-tshut-polarity on
+  tsadc
+- [Low] arm64: dts: rockchip: touchscreen node claims six unrelated pins
+  via tp_pins
+- [Low] arm64: dts: rockchip: combphy2 enabled with no enabled consumer
+- [Low] arm64: dts: rockchip: vdd_logic mixes off-in-suspend and
+  suspend-microvolt
 --
 
-commit 9d344a2699dfa453504d91190823e7481facc7ea
-Author: Alastair D'Silva <alastair@d-silva.org>
+commit db0c7df145ade4999ccb31a5b61e5786a133f1cc
+Author: Philip <dieselnutjob@tuxtab.com>
 
-dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS bridge
+arm64: dts: rockchip: Add Higole F8R tablet
 
-This commit adds the devicetree binding schema for the Allwinner A733
-MSI-Lite MBUS bridges, exposing each bridge as a power domain controller
-with AHB and MBUS clocks and resets.
+This commit adds the device tree for the Higole F8R RK3566 tablet and wires
+it into the Rockchip arm64 devicetree Makefile.
 
-> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
-3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
-a733-msi-lite.yaml
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts b/arch/ar=
+m64/boot/dts/rockchip/rk3566-higole-f8r.dts
 > new file mode 100644
-> index 0000000000000..e65b3ff4e404e
+> index 0000000000000..1d00c761ffb49
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
-ite.yaml
-> @@ -0,0 +1,75 @@
+> +++ b/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts
+> @@ -0,0 +1,878 @@
 
 [ ... ]
 
-> +  '#power-domain-cells':
-> +    const: 0
+> +	/* camera power switch; kept on as on the factory firmware */
+> +	vcc_camera: regulator-vcc-camera {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpio =3D <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&camera_rst>;
+> +		regulator-name =3D "vcc_camera";
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +	};
 
 [Severity: Medium]
-Should the MSI-Lite MBUS bridges be modeled as power-domain providers?
+Should vcc_camera bind a pinctrl group for GPIO2_B1 instead of camera_rst?
 
-Hardware power gating on the A733 is already handled by pck600, which
-defines a switchable PD_USB2 domain.  Modeling MSI-Lite as another power
-domain conflicts with generic-ehci.yaml and generic-ohci.yaml, which cap
-power-domains at maxItems: 1 so USB 2.0 cannot reference both.
-
-Other intended consumer bindings such as allwinner,sun4i-a10-mmc.yaml,
-allwinner,sun50i-a64-dma.yaml, and allwinner,sun8i-a83t-emac.yaml do not
-allow attaching an MSI-Lite power-domains entry, so wiring them up fails
-dtbs_check.
-
-Could these MBUS DMA paths be described via interconnects or the CCU clock
-hierarchy instead?
+camera_rst configures GPIO4_B1 and GPIO4_A6, so probing this always-on
+regulator permanently claims pinctrl ownership of two unrelated camera reset
+pins in pin_request(), causing any camera driver or overlay claiming them to
+fail with -EINVAL while leaving GPIO2_B1 unconfigured.
 
 [ ... ]
 
-> +additionalProperties: false
+> +	/*
+> +	 * 5V output to the USB OTG port. Not referenced on purpose: the
+> +	 * mainline usb2phy only offers an always-on phy-supply, which would
+> +	 * also drive VBUS while a charger is attached. Switch it on by hand
+> +	 * (or hook it to a role switch) when host mode on that port is needed.
+> +	 */
+> +	vcc5v0_otg: regulator-vcc5v0-otg {
+> +		compatible =3D "regulator-fixed";
+> +		enable-active-high;
+> +		gpio =3D <&gpio3 RK_PA5 GPIO_ACTIVE_HIGH>;
+> +		pinctrl-names =3D "default";
+> +		pinctrl-0 =3D <&vcc5v0_otg_en>;
+> +		regulator-name =3D "vcc5v0_otg";
+> +		regulator-min-microvolt =3D <5000000>;
+> +		regulator-max-microvolt =3D <5000000>;
+> +		vin-supply =3D <&dcdc_boost>;
+> +	};
 
 [Severity: Medium]
-If MSI-Lite remains a power-domain provider, does omitting power-domains
-with additionalProperties: false prevent MSI-Lite2 from chaining under its
-parent hardware power domain?
+Can vcc5v0_otg actually be switched on by hand for USB OTG host mode as the
+comment suggests?  Because usb_host0_xhci has dr_mode =3D "otg" with no VBUS
+supply reference, reg_fixed_voltage_probe() requests GPIO3_A5 with
+GPIOD_OUT_LOW and holds the line.
 
-MSI-Lite2 serves the USB 2.0 subsystem behind ahb-usb-sys and the switchable
-PD_USB2 domain in pck600.  Because generic-ehci.yaml and generic-ohci.yaml
-limit power-domains to a single entry, USB 2.0 nodes cannot reference both
-PD_USB2 and MSI-Lite2 directly.
+Regulator sysfs attributes are read-only (DEVICE_ATTR_RO), and userspace GP=
+IO
+requests fail with -EBUSY while the fixed regulator driver owns the pin, so
+bus-powered OTG host devices get no 5V VBUS unless the regulator is unbound
+first.
 
-Per power-domain.yaml, a nested provider declares its parent via
-power-domains so it becomes a subdomain, which dtbs_check rejects here.
-Adding an optional power-domains property (or referencing power-domain.yaml#
-with unevaluatedProperties: false) would allow declaring the parent domain.
+> +
+> +	rk817-sound {
+> +		compatible =3D "simple-audio-card";
+
+[Severity: Low]
+Devicetree conventions call for generic node names rather than chip-specific
+ones; should this node be named sound instead of rk817-sound?
+
+[ ... ]
+
+> +&combphy2 {
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Is combphy2 needed here?  Its only consumers in rk356x-base.dtsi (sata2_por=
+t0
+and pcie2x1) remain disabled, so enabling it probes rockchip_combphy_probe()
+and registers an unused PHY provider.
+
+[ ... ]
+
+> +			vdd_logic: DCDC_REG1 {
+> +				regulator-always-on;
+> +				regulator-boot-on;
+> +				regulator-min-microvolt =3D <500000>;
+> +				regulator-max-microvolt =3D <1350000>;
+> +				regulator-ramp-delay =3D <6001>;
+> +				regulator-initial-mode =3D <0x2>;
+> +				regulator-name =3D "vdd_logic";
+> +				regulator-state-mem {
+> +					regulator-off-in-suspend;
+> +					regulator-suspend-microvolt =3D <900000>;
+> +				};
+> +			};
+
+[Severity: Low]
+Why does vdd_logic specify regulator-suspend-microvolt alongside
+regulator-off-in-suspend?  regulator-suspend-microvolt is deprecated in the
+regulator binding, and __suspend_set_state() still invokes
+set_suspend_voltage() on a rail that is disabled in suspend.
+
+[ ... ]
+
+> +	tp {
+> +		/* copied from the BSP: touch pins plus other board pin defaults */
+> +		tp_pins: tp-pins {
+> +			rockchip,pins =3D <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<3 RK_PB2 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<0 RK_PA0 RK_FUNC_GPIO &pcfg_output_low_pull_down>,
+> +					<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<3 RK_PD7 RK_FUNC_GPIO &pcfg_pull_up>,
+> +					<4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
+> +					<0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+> +		};
+> +	};
+
+[Severity: Low]
+Should the six pins not used by touchscreen@14 be split out of tp_pins?
+
+touchscreen@14 only uses GPIO0_B0 and GPIO0_C2, so bundling the other six
+board pins here gives the touchscreen device pinctrl ownership over them
+(blocking other consumers with -EINVAL) and ties their default configuration
+to whether the goodix driver binds.
+
+[ ... ]
+
+> +&tsadc {
+> +	/* tshut mode 0:CRU 1:GPIO; CRU reset as on the factory firmware */
+> +	rockchip,hw-tshut-mode =3D <0>;
+> +	status =3D "okay";
+> +};
+
+[Severity: Low]
+Should tsadc also specify rockchip,hw-tshut-polarity?  rk356x-base.dtsi does
+not set a default, and rockchip_configure_from_dt() unconditionally checks
+for it regardless of tshut_mode, logging a boot-time dev_warn() fallback
+message on every boot.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220222937.3460=
-442-1-alastair@d-silva.org?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220223720.4831=
+03-1-dieselnutjob@tuxtab.com?part=3D7
