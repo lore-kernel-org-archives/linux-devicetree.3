@@ -1,63 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762101;
-	b=bRwbKY755G/8dztGv8hcIJvWXCrAb7W07NJROhanNpZOBZ3fi57TwTMWDn9xAT+FpH6f
-	 Hyowjw8yCxnkwFA0+8f9Ja3tDY2NLY8Ka58hxVUnbq5IH7wVSD1GNM125+3Isdhc0EJEf
-	 U5P5iSSp54Knb4ZILvWnRw+Jk1miPDp40SKx8MPKepemJV913S2Ek8Cd9JtiPkVA63ofI
-	 OP0GT9dAomk0mMW3lfISv/WFkXpqy0i1oJDkhrwwgaJLJRXyUcPvnfoOP/8pWoLgTY61x
-	 TFXD/FggfiUY/xT8/g9OTiK7aPtvN8QVQZ2fgk5YjEm6AubTbWuf3OAV0jjRixmGT/w==
+	t=1797762189;
+	b=PVT41ndCCWImA+HLwSZtaV8uJg6vVwElmXa4YOJtaxcesYgLk6c+03VpCulhyG/5jeF1
+	 BtA4jVR8ewHDOysc12TvtXxBdZH/GkronZLVkVDGpUJMgEkv+vQf6XMMDEd2GX64ikliD
+	 jRBu5ZXaXgnWzD2gWSm3mPBHQvaVi3OA8Zv1+oXjLZRMmRFJUWS0WYJ2UJzorJq5mSOQ8
+	 y0EVixPFV127oixQvAvnvN3ZxVbBQvpYRnH5yO5nVI+QOiODjdKvGhAGqNeUcKiPbAATZ
+	 sOj6CHeRs4FLjnJWA0nfQ2d1WirRwdk0nL2PEnVBmzPPiUxX04n9hCXLx0sd4y2nanw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762101;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
-	b=CaTU5ZDUT3QVMIKa2h4oZU2lRqDUK7mqLtPovpIbR4TKH1d5TguWzrPD/rg+adEvhUXB
-	 Nui7QasB+0AWHlsXOMibdFA7/2EtESA3p9eyeRDION1Cw3ZIssPsFswK1jerDaku0rrMQ
-	 JmG2+ahAp4ukk47OdbvPkPIYgFMzhlMqR6MhI/pV8qVOxUzZFQ4s+PXpwvtQyHVFd5eow
-	 PkhWsV7cwZhIqCG+65QO0IpEhI5U8VbajGhv5ozUbBw0QnHtVA+B6Y/pExbe4naLmgORF
-	 zMLcJXkw9Zxfe7b3WUru/H6LToA8+VhTs1c5wRpcpZcaU/sp9A755cWLI9ZCPNC7C6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762189;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Z8r9ndefdecgZ/i36TUCos6wnoMHAHZFnTdXI9zuryk=;
+	b=dwGD/tH279vZu/Sikau1CoqQvNr/ZoiSGmEPMmc+XadrL18YtKqPEdzdtksulEuRE+Yu
+	 rcryR47qckc+95BgOIDszPr+AvtqgRHWIkD2KdUl3ghF6ixqYqiPlo8OS24lX3FzneHsK
+	 pKSoJxmwi9mvNKxISpjKSbDOC1DPgvZxkv1PbgL9/gRT8StpeybCyHmt2kkRlVLk7qPiY
+	 gam86mBAy/jfqPcX9hafUzgbTzO1LiPrSU7WRS/U0LQ1Ih8VD2yCJgVvCgMWS9tF7iTdy
+	 vsGJ6uFYxHv14dQq3CZX6IbstvelsKoh1XPpyqNa+V+d/xWpXJHnvJH/K0GrzIa73Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bakEi0Sr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=chW6adWo;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B078D606A685;
-	Sun, 20 Dec 2026 10:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBFE606A31A;
+	Sun, 20 Dec 2026 10:23:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bakEi0Sr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6433C1F000D9;
-	Sun, 20 Dec 2026 10:21:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797762101;
-	bh=mp6m9LdBQGQqsqwXPKNHZF2Pfw6CxuuXCmdwIHQTIdI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bakEi0SrylymUjDw55gTuGAelePERpmku6CBdADi3jRqINujcw3KnlVSSgNPo95Kb
-	 Ih45lHy/4QzgrBf/fuIxSTvYm+6TRc9twviP1wNdOdBg4+pKjbIBtv2TnoYOUWkwdp
-	 7yLQDImP9VKsZZYS5cRdPNHO1p61O2gTVjdC464/JXTashT3f8Rww9ykOUAoPhrW2n
-	 MB4H9KvkqRPC9P4r26SHj17pr4l/2vZ2WfSiJzpvzt6S20d7bX0MsRvQPUzK8ycbG7
-	 DqL7vxl463lde5hOKP6QllaZ7CpRZInfbMV3OycQ+TU3juE1TuHehtMIbu5ubjASbq
-	 Ki6pnqyNwLDMg==
-Date: Sun, 20 Dec 2026 12:21:33 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Chen Pei <cp0613@linux.alibaba.com>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kho: restore the linux,kho-scratch device tree property
- name
-Message-ID: <ayesLWYsZz_OB3H1@kernel.org>
-References: <20261216102159.1434-1-kazuruuni@gmail.com>
- <CAL_Jsq+3MBrU14r+Zr1XvvqHc_0nSR-+sAPWCQ0q-7xree9L2w@mail.gmail.com>
- <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=chW6adWo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797762188; x=1829298188;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mBAFsXcIHli/hNgMNMNZSpEs2SyXWiZTlyTLFhc1sHY=;
+  b=chW6adWoGrM47QFmrYYIta2wdV8zCrezVasifyTI+RMAWLvlnlfmf/dL
+   J40knSAA28kfGo9roopXbCpfXKmdpJx0kGDJNmVVtj9lbKO8ODplQ1tfc
+   4rgvNkTm4z6opDastqd+7XAKyWMWbO9V0BKfrQcW/ZVRbRBhTOada5vHF
+   8s/C9n0RSgYa5kaynqlw8bkreiAs7cX346M+Ti8KFeR8PMqp+qSTJxO/y
+   F1rkgT/A+rfCqxmai2FYrGSUIagj7d0j7Doia6QkDykabqv8DKgKn7Y1f
+   OWHWWb54Vvri7Md3mQEVUMDwdhq34IPjVdhyTrpYr+Z8DfC4kMC7SNUZW
+   A==;
+X-CSE-ConnectionGUID: z81Q63nTQO+b0DpT2IiU0g==
+X-CSE-MsgGUID: Vv8Xd0eWQRSTizMttQ1PMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="203288"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="203288"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:23:08 -0800
+X-CSE-ConnectionGUID: jmr/DmVuT1qDxcOLIxojyQ==
+X-CSE-MsgGUID: dYF7pmAMTo+cuYLSANStQA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="20419782"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:23:06 -0800
+Date: Sun, 20 Dec 2026 12:23:01 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jakkapong Saksrisuwan <me@jakkapong.dev>
+Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] iio: adc: mcp320x: Group supported parts in
+ Kconfig help
+Message-ID: <ayeshfj7tsgXWkq6@ashevche-desk.local>
+References: <20261219095752.9193-1-me@jakkapong.dev>
+ <20261219095752.9193-3-me@jakkapong.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,84 +81,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJATrkyeXgE3Ghqv381xzv-Sj846pB9eet=b7YF_m0eyB0Pf9A@mail.gmail.com>
+In-Reply-To: <20261219095752.9193-3-me@jakkapong.dev>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi,
+On Sat, Dec 19, 2026 at 04:57:51PM +0700, Jakkapong Saksrisuwan wrote:
+> Turn the list of supported parts in the help text into one line per
+> group of similar parts, giving the resolution and the number of inputs.
+> No functional change.
 
-On Sat, Dec 19, 2026 at 12:28:57PM +0200, Seke Kazuru wrote:
-> Hi Rob,
-> 
-> Thanks for the reply.
- 
-Please don't top-post on the Linux kernel mailing lists.
-
-> No. I do not know of production users, and I missed that part of the
-> review. Could you point me to it?
-
-https://lore.kernel.org/kexec/20260811162642.3504565-1-pratyush@kernel.org/ 
-
-> What I would still raise is that the failure is silent. The new kernel
-> finds linux,kho-fdt, does not find the range, and returns from
-> early_init_dt_check_kho() with no message, so the preserved state is
-> gone and nothing in the log says why. When the KHO compatible strings
-> differ, KHO does say so ("handover FDT ... is incompatible") and
-> disables revival.
-> 
-> If compatibility is not wanted, would a v2 that keeps the new name and
-> only adds a pr_warn() for linux,kho-fdt without linux,kho-bootmem be
-> acceptable?
-
-The renaming series should have bumped compatibility string, that's the
-only fix required.
- 
-> Thanks,
-> Seke
-> 
-> On Thu, Dec 17, 2026 at 5:02 PM Rob Herring <robh@kernel.org> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 4:22 AM Seke Kazuru <kazuruuni@gmail.com> wrote:
-> > >
-> > > Commit 8ebd2eb87f50 ("kho: rename KHO scratch to KHO bootmem") also
-> > > renamed the /chosen property that carries the KHO boot memory range,
-> > > from "linux,kho-scratch" to "linux,kho-bootmem". The writer
-> > > (drivers/of/kexec.c) and the reader (drivers/of/fdt.c) were changed
-> > > together, so a kernel only finds the range when the previous kernel
-> > > uses the same name.
-> > >
-> > > The property is part of the handover between two different kernels.
-> > > A v7.3 kernel writes "linux,kho-scratch". v7.4-rc7 looks only for
-> > > "linux,kho-bootmem", does not find it, and early_init_dt_check_kho()
-> > > returns without calling kho_populate(). The new kernel then boots as
-> > > if from a cold boot, and the preserved state is lost without a
-> > > message. A kexec from v7.4-rc7 back to v7.3 fails in the same way.
-> > > The KHO and LUO compatible strings are equal in both kernels, so
-> > > nothing refuses the pair. x86 is not affected, since it passes the
-> > > range in setup_data.
-> > >
-> > > The /chosen binding in dt-schema documents "linux,kho-scratch", and
-> > > no released kernel writes "linux,kho-bootmem". Restore the old name in
-> > > both places, with a comment so that the name is not changed again. The
-> > > rest of the rename stays.
-> > >
-> > > Tested on QEMU arm64 (virt) with the liveupdate selftest
-> > > luo_kexec_simple: with this patch the preserved session is retrieved
-> > > after a kexec from v7.3.8 into v7.4-rc7 and back; without it, neither
-> > > direction retrieves it.
-> > >
-> > > The fault was found with a cross-version live update test harness
-> > > written for an ongoing study. The harness, this patch and its
-> > > changelog were prepared with an AI coding assistant (Claude Code,
-> > > Anthropic) and reviewed by the submitter.
-> >
-> > The incompatibility was discussed during review of the rename and it
-> > was a conscious decision that compatibility was not needed. Are you
-> > saying that was wrong and there's real users in production?
-> >
-> > Rob
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
 -- 
-Sincerely yours,
-Mike.
+With Best Regards,
+Andy Shevchenko
+
+
