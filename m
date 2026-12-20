@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797757507;
-	b=aRXjckYoTGr03ORUt+/U6hlitscK9z7pmIaHCkMAODLqX6uCS2ztNlz6HGLc4uDh6dok
-	 5+tV8+Y/6Xjq8SO4NAAQrvSjPzGWF2njYartWjR/tQAGL6NErJrEzsZkcIXd6ZCjR5pe6
-	 M8GlM+NfI3rjqdODI6ZiZ5qsS+FunfgVH+ym2IzoEfY6kDQXLY00vXz842aFGM67X2saH
-	 /+jK5rUiCR9abJR/7wzobsNXDDSeUiiiLi49Me04RoNR+kvQg0LI/TuGrhunDZ7FO5QTS
-	 weeedVWkaYYe/gHyM7R13ZJlpXxhanX2tSy1M7kaHaYn1/Ae85dzhRbvZNepGxo0HBg==
+	t=1797757519;
+	b=YpZT+j3fpUnDHU1MF0GtCEz149/8jYhYZiVdlYOlQ+9doJLzxT8cgB/yyl8KmDNuKo7B
+	 jbDOPlYNj8i52rvjnK+/K5QwfntUwSmlkY7HXfEjHpGJJUq6REDfmrCpBCT7+G2wDJ0Hy
+	 1Et+YaqAlijKm8e0NZixncjRmLiSiq/39dAPvSOtCIi2f7p7REtu2LUh5QHXxp8od2juu
+	 Xn6A3IYcG2R72xpNCUO8UEXqkZaphQyQK1mHxjsp0KObiovQFMhXNz/uswgt2SevyXeXO
+	 S32fN7c2n9MDWcTqo53b2ojytC8gx7LK5sXyS4KEHoDqDdwu2GUYvsr68xsQbLkBO8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757507;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=14T39PYYnujlnI8Qy/kfLdHG2PwzeMSdAAOnVLZE+0Y=;
-	b=Iqr+Djr0KkGxEO6OBdKKS1Fwpox4YSPXsRGeNIbM8YA8sGucEXGAhl/A7nzKsW4nMfxn
-	 nC6QCkAt11QHNZxsygMkvmaMWvWLNKOQGeqGsSUdA6glwaJBCP0FymcHLKiLPHRjHrO7F
-	 QBvFjd2b+m6tUQKpqYNfQ5bka6TxL+0GyfEAulbG3ceqaPVOPoawt/o5MhbgUFo3J0tIb
-	 67Eu5AfTJIIcvleRhY89+GscgNHHU+gK5yAo6rNPJaltiuQAk1zpvk9iM6WYTzDUeQGsQ
-	 SkNH93hkTLmli3hvAcLx89QbeayWTGo8gvE829TumHwlFlxu/kYNSAVGXQxPNvsPs4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757519;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=v1e+vRkkaYRh+Nv+i78slosYpB8GwLgqmu5cwiexMKo=;
+	b=zMGqw+3GA5cl/RoReYe9f4x78esqk3V/sZe7DQCPlFm5E1tPSuZy8362ejMKfMYuOpp6
+	 ZZhS/tal/KgxYZjNIMOwvcTd5BVr+C7iJ+WnN3sDx2AeAhNPi7BueuT8KhHT1xeN07QJp
+	 MgpOd5IsNLlA+4wJ3+qR5JP9YYR7+NEE5n7B9MUREgmcdOIbot0K0vFZ1RQTdbgIspKqa
+	 rhCgCExgFS0sWszNj2EEAKsbVWScNgelyKsm20nAG6DE/HNfkbriXg9uZTbLhGyxtKjus
+	 +ytAy7viv7zm5dKMn5UyTl2HVV+u5jWpupWO9vjbkwaMGN68hHIct3QR0eukJOwBR8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCTE3BGU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWZ8TaSn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B33E606A337;
-	Sun, 20 Dec 2026 09:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12540606A31A;
+	Sun, 20 Dec 2026 09:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCTE3BGU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWZ8TaSn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797757507;
-	b=PqZi2WLplpQHggqL/31v+33h6zauYJR7CGCF0KMgU2rLQ+lwJYHjcJK+y+OezB5lMwuh
-	 ERKZywN2L5j6oiJT/jJU49KXl9HutB1abi3J8GBYVkeyFeGk9W0QSSb1DJ70jn2Ilals+
-	 J2GqRpys3Q6cpfxNGCelu0cbXWYW6DjaCauKMvAuTp+HmkLdXh7aB5yQAlrDaUwcS8aCX
-	 jDb5mNVfu6sfIIBXuxz8UVI0qtroFo1vJpT6tUlS4L8xmiT2/wOWrFQXkYk63QaZoPIu0
-	 ZPYKw9fl0ed32vFjIUFM4KYBS0cqU0VVGmoMNhNzMnRdzzqkbEDjZfl28NSZbKAyILQ==
+	t=1797757518;
+	b=GFWCEW0FTkGzg1eKsYnMjyo9ps/5iJzsY1VAm5LJbsjHSBwaDsK0NDCjvfZbbQRfCruT
+	 yXpNFvAygw3a8A7DZ8+2p+3t69MXJB1TOBbHxGeevArF4jUGEJPXfYw9xPLSo1ncMAKX8
+	 IkmV+n6oRHdo7XfgLwR/J+mCMpfrd9nA+dIjjYCDichcBhq80vf+mWumlH2CgAcLHv/gF
+	 A9Ek2zOBRyvUIpmJjKmvqN7uMqoMw9+niHGWAd00fH4D6X7oHgMPne8SaHBjj87FNP7tx
+	 af/PTgKX27v3NHd7Pw0hu4mLvRdqylqLQZA6xO6kAG24GaEtaQUF+UtyqOrGp4mS2Nw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797757507;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=14T39PYYnujlnI8Qy/kfLdHG2PwzeMSdAAOnVLZE+0Y=;
-	b=vgYQR7rFwPCcUBBhQUF2dgdvVUik28ucIPjFfkGuGW8wlIsEbXxUWC5ZPOrWPl1ZpPYT
-	 p3o0sYPd+Swp3VAGs8+Z23S2XfP/l9p16Fh8Md8zgAcqu2XlWwpt9EbMvem1VEl9PCjY1
-	 wEv1ppyGt/L1pcmzOtl7zuKmVvWFveoPsul2vyLK+IDuAd+xSAuofcmEjkeqq12FfSMKU
-	 9LGP8RLS6DIAuvmwXAxhxo5K7h+bcvTYYARRB1hz5WZlxNXd8d09K+U9myl/NLhtSUeYP
-	 vyumpGiybVxPZlYMkoldd9CTc/3wJN8omlEfB4YqCRcQnj++2bKTDhao030520i2K3g==
+	c=relaxed/relaxed; t=1797757518;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=v1e+vRkkaYRh+Nv+i78slosYpB8GwLgqmu5cwiexMKo=;
+	b=nvqjOMEun+fGG9oNNzZti8tT+h+2CnkYFGNShXVRgymKvN86HNr5ivXxMAjmtaGw4xPx
+	 uHNXFVCZsaInk0riTDjxv5PQzCRS3yfglC3Zl1ty7aqIGXpdh2AT0fSinmLiYp42+ny+D
+	 2WRDfxfmDU2NqphOB5yJQ2ahfTcKjc4nRf40hnWPtZzhO0EMusgSxORc+PpxPDZKSx8GE
+	 i7SfYlNl3VCTxzoqthYmGLxxOmsPgKXQRchK++4UXIgexB4on06GjoB4MlgKs6X/cal2V
+	 E1UTTzvBGXfZjRFPXCA5hxmTxdUvh3G+kKO4JYppkO2h8PWE06JEWaxW+FuLSVfWpug==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4A7321F000D9;
-	Sun, 20 Dec 2026 09:05:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 220631F000D9;
+	Sun, 20 Dec 2026 09:05:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797757506;
-	bh=14T39PYYnujlnI8Qy/kfLdHG2PwzeMSdAAOnVLZE+0Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bCTE3BGUypIDB5lPfsd4t8J2vuCXwf78aZ/Zy76VgSmL3H5YuvU6Els3yTtZPLSef
-	 t690HWsg4I09t0jvLIdOrlyrvh2VgdZVTQvKWG4daDJ/4jQGd6YtrxYXkLllA7qUti
-	 7zCvG5rnzguO/coCGKwqQKjDqz1G2fD6oO62CR1NFDHJoBqajqa6bLI6hH0bCjEl3P
-	 NSuqI2IzqvUOOehVnwHhyG7t0YaLpjU3bPM0zng3Vhzj0+Fe2tPg4Yt9+LxrTi3zro
-	 IpDIfS9zZzuPSRp6l4+rJCEcgPcp2IhOv3LXV3nMphLACV6Wl3sgVIgQApaKw5Y/QV
-	 7psTBgSPgGw1A==
+	s=k20260515; t=1797757518;
+	bh=v1e+vRkkaYRh+Nv+i78slosYpB8GwLgqmu5cwiexMKo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FWZ8TaSnLUVnJHVkrx4I/wOxKdbuAyUp2/ZEVMvw4yheWQgvzZ18xM2uBKJG3JFDa
+	 KbcMsSHXf1lpCuRFR7lhx5GOvXlZ+myECA8Ibx0jLw9/2gojIR+mQXgcT9kylsvrUP
+	 gj3QcDXlNA+jI83PPAS0IwBr0JFr94vt5MinIiy8HU6wigGClWwPlNkDmmIk/wke7F
+	 xXJ7gDqDjwh7vtp1oNA/FzOeIHNZaR1U7HA6So69LAIEL7wGVkW93aV7Mksm9tjaNm
+	 sDaMjROKTU+Dapl94CPFMcoZ50FT/AMedMs/KGD6BTKOLbbcRyELKDAL5s9eWIiM+i
+	 pVBDvQD7jhuRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C697E55BEE;
-	Sun, 20 Dec 2026 09:05:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A331155BE5;
+	Sun, 20 Dec 2026 09:05:17 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 09:05:05 +0000
-Subject: [PATCH v3 2/2] Input: tm2-touchkey - add support for
- cypress,zeroflte-touchkey
+Subject: [PATCH 0/3] clk: samsung: exynos7: Keep PERIC clocks on and expose
+ MCT and AUD
+Date: Sun, 20 Dec 2026 09:05:16 +0000
+Message-Id: <20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,156 +85,58 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-input-tm2-touchkey-zeroflte-v3-2-bffffa0a47f3@gmail.com>
-References: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
-In-Reply-To: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
-To: conor+dt@kernel.org, stephan@gerhold.net, krzk+dt@kernel.org, 
- robh@kernel.org, dmitry.torokhov@gmail.com
-Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf4XM2kmgFor8imHRTgetysO2GAzh3
+ 63i8iT33LNCYO84QJOt4PnlghuHBMUhA7rq4cLobGIQuagKIXKkxx15eQ9jUDgll7CniHq2aE2
+ lDdHJlIYh+ZPnzi2/73O7c5jNjSl+D/8Lz885ReM+A6MDI41972KT5SQMKVaqq7VM9dJWVh+Vz
+ mWdqGNlrTQsJLTb9gGVfylUyQAAAA==
+X-Change-ID: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
+To: krzk@kernel.org, bmasney+clk@redhat.com, sboyd@kernel.org, 
+ jbrunet+clk@baylibre.com, s.nawrocki@samsung.com, cw00.choi@samsung.com, 
+ robh@kernel.org, peter.griffin@linaro.org, conor+dt@kernel.org
+Cc: devicetree@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757504; l=3922;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757516; l=1234;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=k2Ej9APlXWLbe8E7PKs1kbwlA7ByGfosU/NFdXq3rEM=;
- b=ea+hih5PDmkg4BL9kWLOTZzdoBBIRVU4org8oucytl5KU5VA9htVnaFDu5gE0d/Hx5u9Bz9eO
- KBjPgnoiiW5DTdGePhv8weQpPpI1WB7IhxeV8gp9EJM6f90Y+LLAdj5
+ bh=AvDissUGOPedCLws+bI3WnBnZfYpXrR4I887iUeIdDs=;
+ b=YB7GJFc7mK3peOt4jfuw3AsJ6gJbD88tEiMqiSaypGGIgjNvcoSQ6x2kIe344mi9D4kqkh8U5
+ rjE7/8O2VZDAnXInYlOjL7ucckSRRoTvrMf2pFIF10dltfGJdLfN6vn
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+The first patch fixes a last-user clock disable that can prevent
+access to the PERIC register banks. It can be applied independently.
+The remaining patches expose the MCT gate, AUD UART and the SRAM
+controller gate needed alongside ACLK_ADMA for LPASS reset.
 
-Samsung Galaxy S6 (zeroflte) boards use a Cypress capacitive touchkey
-controller that shares the same I2C keycode register (0x03), regulator
-power-up sequencing, and keycode mapping as the TM2 touchkey controller,
-but encodes events in register 0x03 as a two-bit status field per key:
-
-  0b00 - no event
-  0b01 - key pressed
-  0b10 - key released
-
-It also does not implement the TM2 I2C LED control protocol.
-
-Decode the two-bit events, ignoring reserved values, and skip LED
-registration for this variant. Let the input core filter duplicate
-key transitions and release held keys on suspend.
+OpenAI Codex (GPT-6) assisted with a review of kernel conflicts,
+matching, error paths and submission rules, then revised the code,
+bindings and commit messages. Checks included git apply, checkpatch,
+arm64 W=1 object builds and targeted DT schema validation. These
+revisions have not been tested on hardware.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/input/keyboard/tm2-touchkey.c | 53 +++++++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
+Jiang Tianyou (3):
+      clk: samsung: exynos7: Keep the PERIC bus clocks enabled
+      dt-bindings: clock: exynos7: Add MCT, AUD UART and SRAM clock IDs
+      clk: samsung: exynos7: Expose MCT, AUD UART and SRAM clocks
 
-diff --git a/drivers/input/keyboard/tm2-touchkey.c b/drivers/input/keyboard/tm2-touchkey.c
-index 2f5ea04..094ce89 100644
---- a/drivers/input/keyboard/tm2-touchkey.c
-+++ b/drivers/input/keyboard/tm2-touchkey.c
-@@ -33,12 +33,24 @@
- #define TM2_TOUCHKEY_LED_VOLTAGE_MIN	2500000
- #define TM2_TOUCHKEY_LED_VOLTAGE_MAX	3300000
- 
-+/*
-+ * Zeroflte Cypress touchkey register 0x03 uses a 2-bit status field per key:
-+ *   0b00: no event
-+ *   0b01: key pressed
-+ *   0b10: key released
-+ */
-+#define ZEROFLTE_TOUCHKEY_KEY_MASK	GENMASK(1, 0)
-+#define ZEROFLTE_TOUCHKEY_KEY_PRESS	0x1
-+#define ZEROFLTE_TOUCHKEY_KEY_RELEASE	0x2
-+
- struct touchkey_variant {
- 	u8 keycode_reg;
- 	u8 base_reg;
- 	u8 cmd_led_on;
- 	u8 cmd_led_off;
- 	bool no_reg;
-+	bool no_led;
-+	bool bitmask_events;
- 	bool fixed_regulator;
- };
- 
-@@ -82,6 +94,12 @@ static const struct touchkey_variant tc360_touchkey_variant = {
- 	.cmd_led_off = TM2_TOUCHKEY_CMD_LED_OFF,
- };
- 
-+static const struct touchkey_variant zeroflte_touchkey_variant = {
-+	.keycode_reg = 0x03,
-+	.no_led = true,
-+	.bitmask_events = true,
-+};
-+
- static int tm2_touchkey_led_brightness_set(struct led_classdev *led_dev,
- 					    enum led_brightness brightness)
- {
-@@ -130,6 +148,30 @@ static void tm2_touchkey_power_disable(void *data)
- 			       touchkey->regulators);
- }
- 
-+static void tm2_touchkey_report_bitmask(struct tm2_touchkey_data *touchkey,
-+					u8 data)
-+{
-+	struct input_dev *input = touchkey->input_dev;
-+	bool reported = false;
-+	unsigned int state;
-+	int i;
-+
-+	for (i = 0; i < touchkey->num_keycodes; i++) {
-+		state = (data >> (2 * i)) & ZEROFLTE_TOUCHKEY_KEY_MASK;
-+		if (state != ZEROFLTE_TOUCHKEY_KEY_PRESS &&
-+		    state != ZEROFLTE_TOUCHKEY_KEY_RELEASE)
-+			continue;
-+
-+		input_event(input, EV_MSC, MSC_SCAN, i);
-+		input_report_key(input, touchkey->keycodes[i],
-+				 state == ZEROFLTE_TOUCHKEY_KEY_PRESS);
-+		reported = true;
-+	}
-+
-+	if (reported)
-+		input_sync(input);
-+}
-+
- static irqreturn_t tm2_touchkey_irq_handler(int irq, void *devid)
- {
- 	struct tm2_touchkey_data *touchkey = devid;
-@@ -148,6 +190,11 @@ static irqreturn_t tm2_touchkey_irq_handler(int irq, void *devid)
- 		goto out;
- 	}
- 
-+	if (touchkey->variant->bitmask_events) {
-+		tm2_touchkey_report_bitmask(touchkey, data);
-+		return IRQ_HANDLED;
-+	}
-+
- 	index = (data & TM2_TOUCHKEY_BIT_KEYCODE) - 1;
- 	if (index < 0 || index >= touchkey->num_keycodes) {
- 		dev_warn(&touchkey->client->dev,
-@@ -276,6 +323,9 @@ static int tm2_touchkey_probe(struct i2c_client *client)
- 		return error;
- 	}
- 
-+	if (touchkey->variant->no_led)
-+		return 0;
-+
- 	/* led device */
- 	touchkey->led_dev.name = TM2_TOUCHKEY_DEV_NAME;
- 	touchkey->led_dev.brightness = LED_ON;
-@@ -341,6 +391,9 @@ static const struct of_device_id tm2_touchkey_of_match[] = {
- 	}, {
- 		.compatible = "cypress,aries-touchkey",
- 		.data = &aries_touchkey_variant,
-+	}, {
-+		.compatible = "cypress,zeroflte-touchkey",
-+		.data = &zeroflte_touchkey_variant,
- 	}, {
- 		.compatible = "coreriver,tc360-touchkey",
- 		.data = &tc360_touchkey_variant,
+ drivers/clk/samsung/clk-exynos7.c       | 21 +++++++++++++++++----
+ include/dt-bindings/clock/exynos7-clk.h |  8 ++++++--
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
 
--- 
-2.56.1
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
