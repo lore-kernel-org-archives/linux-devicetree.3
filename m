@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797793296;
-	b=zZ9ZwdS8AYy6PFhpp85SPUBoVSr1qJpypMWHiSaBah7h2spqa8tW5p+4UBqEnLJ08v2M
-	 LSUpS6ig4RgiNwrYvJCfoWJUVcnoKXqR0ZoBjcctZgvuiYNjcMvUhVeQ8aVDWtvgLomHI
-	 09OP+yK8oeOhnTs9F2Vs5AKFeNBP3Mf/pdG+ZKEq+J9COKGDFQTNjBNz5kNT8X5nDgqrE
-	 Z1k+DcJYELre4ECukgkXtMPM7d7JGB9AS/k3s3RiAGLddqg8puaPulByAwJC2Ns2YNYBi
-	 FpYyidL3UflYMeY6bZl1ox/G57M1jo8Tt+FpE9yebHcRyMI1Oxc2mADbUweYCyGfZMA==
+	b=CaMQyAG6323NUzxij7u5hYynkxNEQsQhbawm1XX9DWqnDoUySXLf6nV75CHTba+Tzv5/
+	 NVax+FxqDz6ea2+tOe2W+4BDJR0xiT0tqgsZ/OYl0fOGzVH+ETeNP6sUcnvgFBOrN9eVI
+	 Wm9jQRrVv83Nwb3Jo6S5GT0xWSq/RmdOTturN7N7gxgKp6ajT1v/YU7LPW6bfD5jq3zTR
+	 ZZV66/QrHMg7XG5bkXbFM3+OJ6eDdyz3TWRvjoDgpwOBV1HdOdgdIXq1OobxPiH5gGtDg
+	 M4abBuzb1jfLZ+ex45y64F5vQdiXXIC3zf+Vi7IcblvHope2tdk47+hlx4RWkNt6ZSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797793296;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rtRzsNzQRnrYyp7b8E4rDxoFHyuEByncSeSa56SC4eU=;
-	b=X3yUWPCmvOAjustcaQ+lSOyOciPNS6fXcwDx5nhgwqEOSLhJOAVLIAKqZIUkSSNc4EX8
-	 b+jy1P+m7Jb4NW6IVgFwjsK6U8p5Yq3SPJl6pdH75zFT8OohI/xiIJFLrlfhI62BMUsKE
-	 LEDP7mY0Ioo02tOVMoO3wgpAGnt3F2WLRpBdYB/b6OBRJbZ+OoMU82AWOZ129U+qjH3Qu
-	 gvsfsI8ApKxJhKK/onmSshXZWp1SmeoHpVIMBglg9XKxSbezpuCUoxZWO8gIBcKNDqv0E
-	 UQoEup2hhkoTnGaZg1HLvHEXxLoOa7/F2LLpwD2sBePIl8BRh/2AhnWq5JkkPlrdBxg==
+	bh=zdxY3xZEqU0JOJx5NQkQncxaBkHS6JT05FWd918hhu8=;
+	b=CgtWW9sdoULjHNIQLHQblXpgx9uPBuquY2Hf0yPhlIdF9nIv5Fi9o9KKHjw5nC+w5nM5
+	 z3r8QjqR9LjeUqeIS+nqj/GCBDVn5BO+sQc1KLB82C3DMarMl+81IxxczUT9YOUqiH2vj
+	 9+oBkBlEc96ds03PDNUKGvhtBEHx5KlY2knVSMMlp3AGCBaBGH/C0ZqpiyPFftiK9kREm
+	 bZjdumj+8KOLb9w4nwAAnIBy0ixbAkP6Kd4BUbDTbTB17wLKNdvVhlVP2J3bzUwy7YzYX
+	 KAIO2pVzR6NwRjc73fGMclj/OsCDHdAKd7mnjfpn14H5Si5tjPgGMUuJ4zKPAsxTuyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekmunAIw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGiKqLdT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F639606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCDD606A336;
 	Sun, 20 Dec 2026 19:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekmunAIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F6C1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGiKqLdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566741F000DA;
 	Sun, 20 Dec 2026 19:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797793296;
-	bh=rtRzsNzQRnrYyp7b8E4rDxoFHyuEByncSeSa56SC4eU=;
+	bh=zdxY3xZEqU0JOJx5NQkQncxaBkHS6JT05FWd918hhu8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ekmunAIwqR6O5ThMGtPnaFHzinJQw9WdZNzcAtp0YpbyT6hR6KjvasWz+LNx314ML
-	 gW99x6mb7x1rZfowXg6E+QhAtCFxFoGfRDkWQG6aKA4ToNHNHxeNvu6IuEdl7ZIz6k
-	 WRHtS36afId54TGRPN2gJmr8EozwnlRG80HLY5JCoFqDKNXEowzBKEB8hJ/QJXrrgC
-	 ek/ex8jisNpB+Q1kVWz54TtpB/Wndsy2yA8BCsMZf384a25hebzHNrysHgJCSnefE1
-	 +zi/SLLvYAP4lVoiKx5G4EWBrfdNAlQ5z4l4PA5beDpMls77t3ZuDcXTlzQ/jHEsep
-	 nxuFhIplW8Png==
+	b=RGiKqLdTyZPbG1bditnMDyfHgzHATGezqzPH6F6cz4Rvj/NgvVkAg/iNqHSwd4xje
+	 M57MGoKDL91Orimua22hJS+T3XGrU6e3i36ThvbkNuKZN/fOe9hnR+pTrEgDTrAOvU
+	 2LiK7kMy98lrhngrnAPdbPxteorv0t+pwdgUnRA43BTV5lyPoS+HGAzfOdOXB+cwMP
+	 3RzTS5aKfzSen3ZSA9ZPVyZLA2BDQiZhih9/UKBIzyl8L4+y4TEGVI0aBBg9RGC07N
+	 tEJ787SWeyo6Xl99HrJgfjuPskstYRig1zLEARbIn9qkBct/9cBEApD5I0AHn50Qq8
+	 4leHDGA7cJBWw==
 Date: Sun, 20 Dec 2026 20:01:33 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jianfeng Liu <liujianfeng1994@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, lujianhua000@gmail.com, 
-	fshao@chromium.org, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: usb: describe the Xiaomi Elish
- keyboard MCU
-Message-ID: <20261220-classic-automatic-grouse-2c6ad4@quoll>
-References: <20261217082218.451648-1-liujianfeng1994@gmail.com>
- <20261217082218.451648-2-liujianfeng1994@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Jaroslav Kysela <perex@perex.cz>, 
+	Srinivasa Rao <srivasam@codeaurora.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+	Banajit Goswami <quic_bgoswami@quicinc.com>, Srinivas Kandagatla <srini@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Sashiko <sashiko-bot@kernel.org>, 
+	Venkata Prasad Potturu <quic_potturu@quicinc.com>, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, V Sujith Kumar Reddy <vsujithk@codeaurora.org>, 
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Kenneth Westfield <quic_kwestfie@quicinc.com>, Takashi Iwai <tiwai@suse.com>, Mark Brown <broonie@kernel.org>, 
+	Srinivasa Rao Mandadapu <quic_srivasam@quicinc.com>
+Subject: Re: [PATCH v2 06/15] ASoC: dt-bindings: qcom,lpass-tx-macro: restore
+ the sc7280 clocks constraint
+Message-ID: <20261220-fluorescent-smart-elephant-e8adba@quoll>
+References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
+ <20261217-topic-sm8650-lpass-cpu-fixes-v2-6-e7923adc2ccc@linaro.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,28 +68,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217082218.451648-2-liujianfeng1994@gmail.com>
+In-Reply-To: <20261217-topic-sm8650-lpass-cpu-fixes-v2-6-e7923adc2ccc@linaro.org>
 
 
-On Thu, 17 Dec 2026 16:21:56 +0800, Jianfeng Liu wrote:
-> The Xiaomi Mi Pad 5 Pro connects its detachable keyboard cover through
-> a Nanosic WN8031F MCU hard wired to a USB host port. The MCU firmware
-> enumerates as 3206:3ffc.
+On Thu, 17 Dec 2026 10:21:30 +0100, Neil Armstrong wrote:
+> The top-level clocks minItems was lowered to 2 for the ADSP bypass
+> platforms, but the qcom,sc7280-lpass-tx-macro branch has no clocks
+> constraint and inherits the relaxed top-level one, while it requires at
+> least the mclk, npl and fsgen clocks.
 > 
-> Describe its 3.3 V and 1.8 V supplies and optional notification
-> interrupt. Use the common pinctrl properties for board pin states.
+> Restore the previous 3 to 5 clocks constraint for sc7280.
 > 
-> Signed-off-by: Jianfeng Liu <liujianfeng1994@gmail.com>
+> Fixes: b0f98a56506f ("ASoC: dt-bindings: qcom,lpass-*-macro: document less clock when ADSP is not used")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-250176@kernel.org
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > ---
-> 
-> Changes in v2:
-> - Identify the Nanosic WN8031F MCU.
-> - Use common pinctrl properties, order interrupts after reg, and simplify
->   the example.
-> 
->  .../usb/xiaomi,elish-keyboard-mcu.yaml        | 55 +++++++++++++++++++
->  1 file changed, 55 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/xiaomi,elish-keyboard-mcu.yaml
+>  Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
