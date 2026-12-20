@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756211;
-	b=vo2iOfc7S5MYcbAmV5vjjAZMfYlDBodVZfYRZRN2YMlQ3D9AGzFhOP8bJ0i/yKhoNGnY
-	 wVZur83rITQclc5ZzI9zX9tA/PrivxrJzUara/MCHzxnJw/NGbHhi/S70sZCBOFKTNsMN
-	 tWfXWZJxHCc8Ji6UZe62jGsputmwie388j3xk74Mj6pj89o56K23K2BZR+K8npZpfgTXQ
-	 cZ4qSA3gq79+jLszUJsNVnA/D8M2tWt5bv3QahrpJ3YeAzj4t0Z65TtC1fR3aYWeS5j1/
-	 HizRLf60oEZ/T19Y/+WyvNKgl72pRZrQbkN7/fphReTBwB0X2GX0L8xtbbDYuMB0r1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=x2NTvYVRTc1FoYjUCZWKmlxm4K+D/4YZtgBEBkV1sXA=;
-	b=GEDYra19Z4WTppQY96fBj59CMepkK4bEyvu/ELTG/pPiWQ7Su1GOT3mip4a26+g8DI3W
-	 v2kZxiz2f1r04xa2kFflYSVNLdJmFPIJZ1rDK8rOVI9J/te/R3Lycisu0pU+X3yorL+zr
-	 SlrfqubbmBc+3YTX95kxiyLVXnhixx4qMGM98gff3dPDmKVWBdj2gKBLdbfgIgTz8Dejt
-	 KSgIEOpJ7BpuyXmcHq1HBnGj4afshQzI926Z4+Ar1UuUKpsVwx/YDPIKdRTxfi54H0XlL
-	 0gFANwewzmsWRO5ZVGJ6qtLxphpcbniAbfqSglL4l+zxRRmlKhnGvSJoUu08L23A7AQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Omc1zrCM;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797757507;
+	b=hT0sqr83Q/RrFt2wqYpQQ1+PXR0OhXo0PNbNlr4x06r8yVDvn2Yy4y4jDzJXTDbgI4Ov
+	 I667QRhMlSmX/a6a0lt2WrTn2o6F6FaGXcu73IGLonVbUJU04G/uFkZ3GLjlgWse1qbv7
+	 vxD5kH8OYSneoFRnv08Nxfb4q5Xv73pPLxv73BKJPKIrjj3mOdkf5FCu8JU/9rYSeB3De
+	 PHJf5r1veJVQRL9Fgi7R0slZ8uPqPBB7Y+ub7TvUsVPtddCcgVQlEKg9/pC/AlfcYsbkd
+	 FpqxaWEA/6yUBcJwbSnT+uS5TRlL6q/tTdbFA8v4EGl1WHWQuNE/DdrgDaMP+mdWYMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797757507;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=U5Pt1XO82fZDzsJFYpCPndalRbyOAq5VDsQfOiWsCS8=;
+	b=IaSzfaVUo2IF6fTc6fic415xiKDXMhKrYakrja/KxL1itlBWZITmXoT8BD+Y7uh35gR0
+	 j/xtJJRS1MF4zvIJRUMmXpmoZph6gs85wbUsyZM/fAkyymZOxL3n1DSKqr5/sGytkfC46
+	 ZfcWReYFJIpLvqQPFJ2PACmNnSuz3ESHOyM79IDIIa6O8wD0U7yHZcACSOTN54u9Jh2Rr
+	 17VfhLyad82BcY2V7Xci3J62ljDNEKHjKyWmaIUu+2juFdRhoIBUPbhFoYgj94NgzCJti
+	 ttYfdkK7bmCJI0nrwIoR6tnzOCMXlwdMcS3ZASpRm3Va4iZH9RjQDWTBqOeCsrnaOBg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTxibmwl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E318606A33D;
+	Sun, 20 Dec 2026 09:05:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTxibmwl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797757507;
+	b=g0bk7uYNZDY8qvQt1rwe3cBDdYETzJ1ogPYDbn0F3wuOOd++/taeI2pBsv/yjUBxu1th
+	 iFXVumpe29985BD3ifkOZQoUh2UPJ/yJB//zb6ALQQnmW1jWuRRKK91A3yzVF92y4885i
+	 T7WnaVbslqsvjku9/QnYIkWMzjm7jO5zdv1fdrxWa4OqKqjyox/QATfocGN/zoEXlIQbi
+	 WPM44fM3P7NMJeEYFtXmMVZp8XkdRwYKaxn2cAx+A+GGx2E319dxDN0YT7PGX39RQ1nMn
+	 6flag4e1QCWIyIspuQggiZHNxZuo3KGf11aC3koqs63Up/M3n3LtA6s0+ACjRw4HUFQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797757507;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=U5Pt1XO82fZDzsJFYpCPndalRbyOAq5VDsQfOiWsCS8=;
+	b=jlmrjtv8zFIHmAbygiDYV6onzWp8D/fMoX2td/EWTabiEogtXcTHdjQOj9NuTWeJR7HD
+	 PyE7WOXkfmUkGdbIv3LGnQjDpJ6Zwrg673YdrFta/GjZ2uglwl6zk1LSt7geDDruf8Wz6
+	 hL5Ujt6MPelLushuAaL+XmuPDhKfA7saYfNmjd0Ez6qDWqSkRu3vMKc8GC9acePo0CiMg
+	 C71pOddBU+6U1b4k1CNVMyqnb5RWKD7u+wzjcKYH7nfN6pM++D/xvO9NGZb4uhPUiQDbb
+	 RvKncsb1iHH63trtKuy3VtEXczmg4VANRcB4dz/MlNe8/SCwHBlxGOfBDGC4IhYggRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47137606A31A
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47137606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Omc1zrCM
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8257494eec.0
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 00:43:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797756210; x=1798361010; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x2NTvYVRTc1FoYjUCZWKmlxm4K+D/4YZtgBEBkV1sXA=;
-        b=Omc1zrCM5PX5LVZoOrNeTGnt0DOqcbyFRafdFUUFTuLrFsH9sSqQIcNtYc+6ypga2G
-         YnWi6oe5fCwq1muakl42SkaTHhmLZwjiRm8sVecu+OCu6y3zZK3TIxZTUUCTDHYUf9dk
-         K5T6Qg9MwvFv7h5hW0PBwIokIFAGZ8zaEQ2fatrkwKihWi6tGYnM2rXOiRJHS1Ppsfe2
-         YQbftQpve2sgqHFmyYlellziqlKk+LROURDTKygSjK/EyZlGKV5lP3opyVBfr75rOnxZ
-         YRPd2ShF8iqfnC83K+VbNGE9lq9h2WFXjj5n4jqT328G//nz05oWnIeV+NKA+e0kL7os
-         JgQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797756210; x=1798361010;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x2NTvYVRTc1FoYjUCZWKmlxm4K+D/4YZtgBEBkV1sXA=;
-        b=FguCQYAOpZBOElSRIobxznB9ruhYAZTTQiaWPKawXfynrBIM8y4+LUtRwLIbpW99Gw
-         MnLy1PaQmmKGzrpEtNL/kcrOVQ4i5bWVw88jpLN7lkXRvv2lop1763vVKxKtR70ipXOP
-         V2QCQa3lnunu01X9p0pZcJCWG8Oj8f2TGumnkVhSFlUCow/dnn0aG+Qyqpqv9f2Raoy5
-         37KkNDBUMNRX3NjectW/tnb9rptVC+WgpYAbfgd77B5gXxSSCcjzbcpounFZXU2Rqw0B
-         9iTKZPIlxfd4rKQcTKUajcfwkAHNtM9WBv7YQYEA1hClbcafISwx3yYAToZ1hbQPkoL3
-         9UeQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/UxHWOWg68eHWDsMHrIBy/aGob9u2DW8nT6Z/K9JLeRBFv6pP+aQRWEXrLj6Wif+Gl9UMkEPQL3wJ@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5bG8qW76ckr1BjRxRQgOt+tKyUH2BvVKba02QlcXlndmh7dqw
-	0c01k1JPRlp6hxVNtW+GeXCsousZpPVnK4l425XtAQmu3evCCKbBGVia
-X-Gm-Gg: AZFdTZd+k/jbkpHXG1B+vW0V03FltzV1x4gVHFqvksHpSJepM7TTBptQy8x/qrPSYq3
-	0N5EQ0PEqfIw6PU2pZ/PVzQemOqgijlfEdr1MEVXlpFrfqHYXEK/7EvCCkj58wz7OzDPanKqEqh
-	ZGGE3zyKhxzDyH9bVXQJmBQAh/lbPE4mH+yE1KkH2VWHbmGPQXd+OE4GjrLgIJBjSD9MHuZI9sp
-	xyktYLxy3PMhBpSr9NSJr8ee65y+fTgDYwRUL7/naOI6ZkLiqpHP2ucOPYJnRjXLOKnwUA4uZsJ
-	51KsmQD8SNb0+8fB2HJHp5MRizyAJAMQL/N2x6JYOJ9f64WZnlvhqTmKDL0Il3VH7jbPwyh+jtq
-	UuzpC0YynrHmrnAtzasjJ6N+xbj88CyCRrEUJQthQXeZftf+PP3sJEZmV8joteUcmLGwJFDrVM1
-	x7wqoZ95tN/rPTeeKMVgN8vfgDTGkDAwIb/ciNiuvlFbyCFJqoZYqhiF0c3c/4lfJxrFjIgsLiV
-	MWMxpZYPy1nEasBBx/aDzbqd2eHKEzYJdrlr40brlMJ7vYhBILgnRNnnWwe/Mz0a5bmk4wNgYt3
-	pbGjhoTa9ecI03EVGujIjRly0SJB6dnHAzHp9+e1bi1zyGOwduev+y32sss3OSW9JGxIQKy4
-X-Received: by 2002:a05:7300:6d2c:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38a9cf41fc0mr5907597eec.11.1797756210222;
-        Sun, 20 Dec 2026 00:43:30 -0800 (PST)
-Received: from [192.168.1.9] ([106.214.2.140])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea2bcsm13229917eec.3.2026.12.20.00.43.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 00:43:29 -0800 (PST)
-Message-ID: <f637a708-5805-4d5c-997c-2ddaf3d9f044@gmail.com>
-Date: Sun, 20 Dec 2026 14:13:21 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 144981F000DB;
+	Sun, 20 Dec 2026 09:05:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797757507;
+	bh=U5Pt1XO82fZDzsJFYpCPndalRbyOAq5VDsQfOiWsCS8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NTxibmwlEcLVeOAKYbSYVZvGaJSJbWWP50bdGpzn1BP00izMr4lm+LYCdrofKsb19
+	 C7RdR5KpQ3LrwPSdu4c8QopvHL5BkWfSJ+LMQwozyYComqt4HNQmS8Y4Ql52A7q50v
+	 nEzWCsbXiM58LtXSkp/E/Kadwb96vffDmDAI3jnXIW1rBZL5J44vhxx6CdjWVK2mrP
+	 1UhQO9yMw3MSeJvpMdr2RTDSKurVd/fvoS+ZVlMnQLEa8w0iclVZJ+LEzhUKwgdj5s
+	 YN2wyxRU7DYbxyuqGNBtE2ZCFdqTVAbIVSvZQKwvRf13mspjMr0lw0SIdEwnAktqlP
+	 IVThhO7Vq1bOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9265555BEB;
+	Sun, 20 Dec 2026 09:05:05 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 09:05:04 +0000
+Subject: [PATCH v3 1/2] dt-bindings: input: cypress,tm2-touchkey: add
+ cypress,zeroflte-touchkey
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -92,136 +83,57 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] dt-bindings: pwm: st,sti-pwm: convert to DT schema
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-input-tm2-touchkey-zeroflte-v3-1-bffffa0a47f3@gmail.com>
+References: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
+In-Reply-To: <20261220-input-tm2-touchkey-zeroflte-v3-0-bffffa0a47f3@gmail.com>
+To: conor+dt@kernel.org, stephan@gerhold.net, krzk+dt@kernel.org, 
+ robh@kernel.org, dmitry.torokhov@gmail.com
+Cc: devicetree@vger.kernel.org, linux-input@vger.kernel.org, 
  linux-kernel@vger.kernel.org
-References: <20261218-st-pwm-v6-1-59852fded6cf@gmail.com>
- <20261219-humble-colorful-boar-e9bb1d@quoll>
-Content-Language: en-US
-From: Charan Pedumuru <charan.pedumuru@gmail.com>
-In-Reply-To: <20261219-humble-colorful-boar-e9bb1d@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757504; l=1099;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=KcKIuj6bsh851iYrVwGfBpLDo5RzKY+pvy2Ggbgzb/4=;
+ b=3yOEqRKpzva3/NqaVBzciVHR3jAB/e5IUqPkMqkg5aSKjmuaby1hkt3ry/Cv0Qvmu8roR95Qa
+ p4PVUcxNGtxDQDyYxmIxhFKx9aU3jlYqJ6tqWQ+kljnIWy63+S7Gare
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
+The Samsung Galaxy S6 (zeroflte) uses a Cypress capacitive touchkey
+controller on I2C with the same register 0x03 status address and power
+sequencing as TM2, but with a two-bit-per-key press/release event format
+and without the TM2 I2C LED command interface.
 
-On 19-12-2026 22:07, Krzysztof Kozlowski wrote:
-> On Fri, Dec 18, 2026 at 02:41:07PM +0000, Charan Pedumuru wrote:
->> Convert STMicroelectronics STiH41x PWM/Capture controller binding
->> to DT schema.
->> Changes during conversion:
->> - Fix compatible string from "st,pwm" to "st,sti-pwm" to match the
->>   actual hardware variant naming convention used across STi bindings.
-> 
-> "to match existing in-tree DTS and driver."
-> 
-> Because variant naming conventions are not really reason to change
-> existing ABI.
-> 
->> - Drop pinctrl-names from the required list as pinctrl properties are
->>   inherited and validated by the pinctrl schema.
->>
->> Signed-off-by: Charan Pedumuru <charan.pedumuru@gmail.com>
->> ---
->> Changes in v6:
->> - Change maintainer to "Uwe Kleine-König <ukleinek@kernel.org>"
->> - Update "clock-names" binding to support both single and dual clock configurations.
->> - Add "maxItems: 2" and use enum-based validation for "pwm" and "capture" clock names.
->> - Link to v5: https://patch.msgid.link/20260629-st-pwm-v5-1-a93f2bfec38c@gmail.com
->>
->> Changes in v5:
->> - Enforce stricter validation of the clock-names property.
->> - Link to v4: https://patch.msgid.link/20260625-st-pwm-v4-1-958d7d6bdf39@gmail.com
->>
->> Changes in v4:
->> - Fix compatible to "st,sti-pwm" in examples.
->> - Modify subject line to point to the correct YAML file.
->> - Link to v3: https://patch.msgid.link/20260625-st-pwm-v3-1-ace9bff88529@gmail.com
->>
->> Changes in v3:
->> - Fix compatible to "st,sti-pwm".
->> - Drop pinctrl-names from required.
->> - Modify the commit message to explain the changes made.
->> - Change maintainer to "Lee Jones <lee.jones@linaro.org>".
->> - Link to v2: https://patch.msgid.link/20260618-st-pwm-v2-1-c792d5795ce2@gmail.com
->>
->> Changes in v2:
->> - Add the missing interrupts to the required following the old binding.
->> - Modify the commit message to explain the changes made.
->> - Link to v1: https://patch.msgid.link/20260613-st-pwm-v1-1-458c2c89709a@gmail.com
->> ---
->>  Documentation/devicetree/bindings/pwm/pwm-st.txt   | 43 ----------
->>  .../devicetree/bindings/pwm/st,sti-pwm.yaml        | 92 ++++++++++++++++++++++
->>  2 files changed, 92 insertions(+), 43 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/pwm/pwm-st.txt b/Documentation/devicetree/bindings/pwm/pwm-st.txt
->> deleted file mode 100644
->> index 19fce774cafa..000000000000
->> --- a/Documentation/devicetree/bindings/pwm/pwm-st.txt
->> +++ /dev/null
->> @@ -1,43 +0,0 @@
->> -STMicroelectronics PWM driver bindings
->> ---------------------------------------
->> -
->> -Required parameters:
->> -- compatible :		"st,pwm"
->> -- #pwm-cells : 		Number of cells used to specify a PWM. First cell
->> -			specifies the per-chip index of the PWM to use and the
->> -			second cell is the period in nanoseconds - fixed to 2
->> -			for STiH41x.
->> -- reg :			Physical base address and length of the controller's
->> -			registers.
->> -- pinctrl-names: 	Set to "default".
->> -- pinctrl-0: 		List of phandles pointing to pin configuration nodes
->> -			for PWM module.
->> -			For Pinctrl properties, please refer to [1].
->> -- clock-names: 		Valid entries are "pwm" and/or "capture".
->> -- clocks: 		phandle of the clock used by the PWM module.
->> -			For Clk properties, please refer to [2].
->> -- interrupts:		IRQ for the Capture device
->> -
->> -Optional properties:
->> -- st,pwm-num-chan:	Number of available PWM channels.  Default is 0.
->> -- st,capture-num-chan:	Number of available Capture channels.  Default is 0.
-> 
-> ...
-> 
->> +  pinctrl-names:
->> +    const: default
-> 
-> Drop this too, in such case.
+Add the "cypress,zeroflte-touchkey" compatible string.
 
-Okay.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-> 
->> +
->> +  clock-names:
->> +    items:
->> +      enum: [pwm, capture]
->> +    minItems: 1
->> +    maxItems: 2
-> 
-> You did not implement my comment. Above allows any order, which might
-> have been implied by old wording, but not really looks like implemented
-> in DTS.
-> 
-> You got my comment, you implemented it and you got review. Then you
-> invalidate it because slop machine told you so? Honestly?
-
-
-I will revert the changes I made to clock-names property.
-
-> 
-> Best regards,
-> Krzysztof
-> 
+diff --git a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
+index 52dca8b..949a134 100644
+--- a/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
++++ b/Documentation/devicetree/bindings/input/cypress,tm2-touchkey.yaml
+@@ -23,6 +23,7 @@ properties:
+       - cypress,tm2-touchkey
+       - cypress,midas-touchkey
+       - cypress,aries-touchkey
++      - cypress,zeroflte-touchkey
+       - coreriver,tc360-touchkey
+ 
+   reg:
 
 -- 
-Best Regards,
-Charan.
+2.56.1
+
 
