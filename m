@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797792527;
-	b=5avInvJolIICHbDSo2illXlqEEsUUZOW0ymDzUDCGcA9ZNJyZ68ciK8tk1jqMrz8YtFv
-	 FU/T9zSwWQX8AHmRh+WfTMn3FkfD7d4fwmpU/ZCtkCmtActP9eO4+w6v2JtZVGDjRCwn4
-	 wJfI2FMWXP+95wXrLRSQFK9XRNxzDr+jGF3bo25FfZj24/o5uEqe9Sr2kC6kmM1tHvAHr
-	 kxVrD2TAZqcIiIH5cdcyVUsiJ44EtIk2QA5r5Hk9/FzB9Nqz38CJ99BYrBFr3kgiLlEw8
-	 nHCO1fQMyhv52ztpSurVRfXWYiJ8l7ONAUYtiZtDdAIWrwEbhIlV11uEaoHOWha3qUg==
+	b=EvTnvkHiHMej+vCDch4PsV4CPGMmjMtz1YVGIANIWi5c2WuOcP4he9a16lCfxYcER1OP
+	 svbmQiO288DnUmf2AIZNT9p7bFJ0eVygyyEXtl3LWfIwhip24CALq8FOOKZyL+gZE7n5Y
+	 5Z11wqTTueFrEbkVqoubEAMdxz/Bgnmly+gtZHsaa7tSk4oS1sBLxfnwyAnilslv+4vDM
+	 gUVpUZHnO2A+w//cio4IPSHxOm0Ef/e0yVbmeXFQkiE64uL3iOuFUSI6SGB9wWQeyXZgm
+	 daVNb9QorKExJIb+psF7xqvrvA9sWmi2OdPjXuhxv41plKMsM9ek/Z2dySfJOg7p6lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797792527;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
-	b=hNbRi02ukgNumCadDtVxJGbOGM9APO+vexj5Gk8G2xXWw/QMbrfQl6vVBiPgrUFXzRN+
-	 wAmQWYHS4NjOQ1qnyhUo4kBDAdICKdFT/ghrZNdShGBC6Bd7Rr1VsScChmd3SjZN+wg87
-	 +OiqgSYO3Rc4/tjVESOHVrxAdDmhxtaBA5AX4GZBMP7E2Aga2aGkMqgSdrMyW4J80zA/z
-	 7NNhoA859oY5m5Uc6TkP5Bi0v0CeKSQQXdYGlNb3OdtOciwAfHdaCVOyeFSFMU3P72yym
-	 dt79Mt0H7TkZ6hIH4PG9BPSw9y+bQV2wLM04Dn85+ZMVZezpYX27IP2EWL/Qau1qLdw==
+	bh=zgF7jxTs6YjTKGOAEi6SEZqhsbLRLhfFAs2dKztNnSc=;
+	b=nEV16NRK9alcY1l9QTLwTk/RgwTXpRpkBsb3oZhP6PirHMNkYkVB01dR+JsPNFoHB3ku
+	 /NnxQunjGp4Ebb53AhoJ1FbkBBkmR2x6q1GpFp045HcQb5Hq9uls450dhbHKl0oNKtGyp
+	 kk22Q3IBO96J2S8di5uu8K7C13qD4pfhX492NZmzDXB6HfpDPAAn9/QvPVknSqTZ3v1GZ
+	 pbaO5Angzm+exFm2PIdJwvw2O6rNviZdtBKfMEUB47MBilC+YVCytXV6Bm22fGAkuEXL8
+	 slDl0YjjdymT6XM8NanEhTQiUJrYVzRnw2bZSsWUN7ipiSi07P1isyMe63M261SzRkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1hCGUl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09460606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D14606A337;
 	Sun, 20 Dec 2026 18:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsS9w6Lc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 132A11F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jv1hCGUl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11D4A1F000D9;
 	Sun, 20 Dec 2026 18:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797792526;
-	bh=92Gjf1RBj1oMRH1MeOGPABM2daWeB7pfydPXPMq+3rY=;
+	bh=zgF7jxTs6YjTKGOAEi6SEZqhsbLRLhfFAs2dKztNnSc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AsS9w6LcvyYcfMZYC6xXiVAVkmcyE17sZcpOlGMYcGq8BDRViQ/av1GrP0JXvCuYz
-	 pDBTMFXtaTQDYTsMCgXPZcFaiHhqIhIbRASglrOM1RrpOFqBXg4Q4zV1QRiH9ObWqP
-	 hbtU1hbM1hzUCtQjEQBQiznEQSnJFuL707eMp4buCvYgJF8fK3V9rW2/LEGo5CWn/T
-	 cuiQO6dMpByFXdN6goVJj+9Vdm9l/yl0J7ZGf2X9Dn4hlj9JGsp+y2rT06cLto55pC
-	 FRhiKbc22qtz21HlW55MJCrSxb+h86RZZkburZsSabVYKM2mcGxtkpqACDPiRCHrqP
-	 +2K4wPhGjXT0w==
-Date: Sun, 20 Dec 2026 19:48:44 +0100
+	b=Jv1hCGUlYN0KTsTL6w6enVn2/a4ao0UIKGNba2/+++cXbCn5w8l5MWNP0QkKd6Gcz
+	 Dgxn5FA53OVxCY9aqZ0GuRmakTFyXZvGqS2r8bJzwGNhrzFVhItX0AjWr3BE2CNhbJ
+	 mXk1v4pragq3BpcuNGHlINqbbcCzsDKh2nx7DSFqyOTzXC06FqxQyWFqWk2sb4yean
+	 nbKEeySHKaVjIw+OK5Dp6RivjFiVK73mQTe32ZDQJOsUYc5I3vwLhKq/CEfOu/SyEg
+	 2DuKzDfnM110Jr9BnJ7X7tRqHu41ka2t7Ei6QbrZKCUJF1FTybv+CMpA/JTnt01YG9
+	 DvX7tBy6iavog==
+Date: Sun, 20 Dec 2026 19:48:43 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, linux-arm-msm@vger.kernel.org, 
-	linux-scsi@vger.kernel.org, "Martin K. Petersen" <mkp@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	Bart Van Assche <bvanassche@acm.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
-Subject: Re: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
- the Camano UFS Controller
-Message-ID: <20261220-swinging-ultramarine-anaconda-9bc0fe@quoll>
-References: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
+To: Richard Leitner <richard.leitner@linux.dev>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Alexander Stein <alexander.stein@ew.tq-group.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+	Gyula Kelemen <gyula.kelemen@advasolutions.com>, Rob Herring <robh@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-media@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] dt-bindings: media: i2c: Add
+ vision-components,mipi-module-controller
+Message-ID: <20261220-elated-truthful-hippo-7aeff1@quoll>
+References: <20261217-vc-mipi-ctrl-v3-0-f3ae3b8cf5ff@linux.dev>
+ <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,30 +64,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
+In-Reply-To: <20261217-vc-mipi-ctrl-v3-2-f3ae3b8cf5ff@linux.dev>
 
 
-On Fri, 18 Dec 2026 07:34:21 +0000, Aditya Choudhury wrote:
-> Document the UFS Controller on the Camano SoC. It is compatible with the
-> one on Milos: it has the same clocks, resets and interconnects, and like
-> on Milos the UFS PHY loses its state over system suspend, so the
-> controller and device have to be powered down. Use the Milos compatible
-> as fallback.
+On Thu, 17 Dec 2026 13:20:53 +0100, Richard Leitner wrote:
+> Vision Components MIPI camera modules feature an FPGA-based controller
+> between the module connector and the image sensor. The controller sits
+> on the host I2C bus and forwards I2C transactions addressed to the
+> sensor onto a separate, sensor-facing I2C bus. It also provides the
+> sensor clock, derived from an oscillator on the module, and switches
+> the on-module sensor supplies.
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
-> Document the UFS controller on the Qualcomm Camano SoC (e.g. SM7550).
-> It is compatible with the one on Milos, so it uses qcom,milos-ufshc
-> as fallback and needs no driver change.
+> This binding describes this FPGA-based controller as a single, generic
+> compatible. All VC MIPI modules use the same controller with the same
+> register interface regardless of the attached sensor.
 > 
-> Tested on the OnePlus Nord CE 4.
-> ---
-> Changes in v3:
-> - Drop "jedec,ufs-2.0" from the compatible list (Krzysztof)
-> - Link to v2: https://patch.msgid.link/20261216-camano-ufs-v2-1-f9376ff2b02e@inferno0230.in
+> This stability "guarantee" is based on information from the vendor and
+> on about a decade of experience with these modules. Differences
+> observed so far come from FPGA bitstream revisions that fix bugs. They
+> do not change the register interface, are not tied to a sensor type and
+> cannot be distinguished by a sensor-specific compatible.
 > 
-> Changes in v2:
-> - Use qcom,milos-ufshc as fallback and drop the driver patch, the
+> Should a module ever expose an incompatible interface a more specific
+> compatible can be added then.
+> 
 > [...]
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
