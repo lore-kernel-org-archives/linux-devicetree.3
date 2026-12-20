@@ -1,70 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777573;
-	b=IJpZuyM1gUxNwFVeu/4JJJDrIdr+Hfzc2wh53ZMs3tRbH57PvLEsMwdc8zkxNOgzKIbH
-	 zY9oHG/l+KxOzv8DR1JSOOay+KcZEtFEuVDfqtM5Vy6jt6OdOVjdoRejKegEucMIDDxY/
-	 yDRm9MSIh35l8fqW6+H++gh4AUxEbn+S7Nuvk1hrS7E8sJ8EKx1iJBTVSN/Kp14H8pr0l
-	 1U/CTFGKP40XDRUhdDvz3AIvBhDrxFR5JaSD3k90qqxs6ad/KCWDO6aMgR756HE6RvIFx
-	 XxaOoIbkhRMPbrX+FKEPfXhGn60CRrLFjpfX4pGVOl2i1RbjSXMaLgbglyaE9UWn0qQ==
+	t=1797777650;
+	b=3jB2mVr13nk8sASxpSqmIuDQHkHJJJGVAt9RiOLyYbZBMXnqrh/z54CqYMKwymsNeWdc
+	 oseFfeDUjmFUFXM59+Y9RBRDTE35tf+BtZKjXd/y4QqOYUQALujWINX8DC0nasbJxQa/x
+	 o+WE2xcHjglRs9ESFG++I4FFtoQsNF1wRZ9TFNvvOzTyMQgjy5a4SUvHqNqoPiTB1f/nA
+	 JhgLALQwrfmpxgFTBlSN8qBCef226gGna5cgmxgeZWB0keG1h2yUnC8EfUEjk5Zg4KL9h
+	 qaOvRdF7chi+zS8A3aMuWPdIG6lbYD5lv7KAL+Y55xNyz2Wo7JLmzgi2zqliJtUoleA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777573;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=;
-	b=CEYo4L5oydqAC1UR2oIYVNJpdWDaIEhUHhJFfYSN47Cg37Tt086Py5y5BdtKXMrYfAHQ
-	 owKQ4qQGIEcv3Zk33LyHMmnS32u4UeybzTxGcvmfMsA35L3iFEqmbpgsFuEMtOz+ubN3v
-	 V7Pi4jH3Jl9f/a3SVkVkgKYmnUqQLu/TYRjEWyBcSY3hhtzy+gT4/0CmPIlPBFR67Z04W
-	 UP6fMUQq2Cfx3A1mKCmjh//AQ8Pus4AsPmsq2DbZav456MlyXXYyCRhte+q+qDwe0XW59
-	 dm+G5QH2avwelWSf5TGWvyetSgirzhqH7DnMgzQiKVVc3ToHkdieBD/MjSIQ3gY/6OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=qwPaiYYojEFoyBFdBJbK+kvpdEOiHSQvvb7ah3o5yYc=;
+	b=qoApvk5OEb+eWxpsK+8FMZWTWoQWgae2rNH39ZxBl+T287pdRNaZLQDuopYHgRMt7qBv
+	 A1Gsj690Pyb+w552nfXXAsQ1QRjNcFYlkRyO8pZ/oBdKfUGDrxftkoXSKdFsQqDWjQ7RD
+	 fm7eRQ/bA+dxTkYxI+Kb5cGhwjUhNccintWHxDeKauFuKbjRB1KM4zUXMwjIUsy3QQXJT
+	 wOP8TkDtwJR+bmNhXqaXrfCMp6jkb17OpI7HGpy8bB85BEETWMXsOH7iMnytXUHI3SiyM
+	 enMllOmj5xAiL/X327HVCbU2NWQHtwK4NF6chsEMvTb2w0qgALCwibqLhF59LAfbBug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="QW/RAisX";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mG8cr3aE;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FC3606A31A;
-	Sun, 20 Dec 2026 14:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FC3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCD8606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 14:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BCD8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=QW/RAisX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=vA+skgM+M6lxjANks9yVgYFS0PEX1HSV+T7VkB3oIHM=; b=QW/RAisXJBQGU6CdSLwZzyLkfJ
-	NsSxSfgf9hTon3+SQiMzOJ+1OSkc6Blm0dgBpENUIULVrJKKmWq5F0jlBwd19FI9rvwRbRBYpsQeC
-	Mt0eJKvr+IhIU0FHI2GFeVfRlikUloS+lPNToG4AezvVrsCJjm4Vn/3cNzdaV9Hli3tU=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfI4F-006FLO-VJ; Sun, 20 Dec 2026 15:39:19 +0100
-Date: Sun, 20 Dec 2026 15:39:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v5 3/4] e1000: attach a CE4100 PHY through
- phylink
-Message-ID: <51a92ef3-4535-4bbc-8237-aa73728e00b5@lunn.ch>
-References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
- <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mG8cr3aE
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so26514025e9.0
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 06:40:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797777648; x=1798382448; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qwPaiYYojEFoyBFdBJbK+kvpdEOiHSQvvb7ah3o5yYc=;
+        b=mG8cr3aEtYnDzU3Bu+RZXA6AX65/h1bXKtID58j5IRLHK7v7Ehs2NZ7kHMjKBBVcPU
+         kmTKLaJMXT2dvFbSDR2dqO5YR3G6tZFNwDfnj+ExI2kj4ycQx535JMBOFko5PgdIFrX9
+         CGMcNHnvKStyRX7+nmSz3QSXEjYJmX+tMr126/75pyraOn9VcOF+DASVCxOucKPe+1sK
+         DZT88c53J3MzPL9YgYB6FFIsIims65qLb23KtrIetolEv3gIcnivndulQ9YEIK2H6eZx
+         t19fZqGfvP2NLEWYr/qEkp4cUSnszaIxp6Aj/dwfefZuKMhF2FGklaIRnGDMdGiiJ0Jf
+         VEcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797777648; x=1798382448;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qwPaiYYojEFoyBFdBJbK+kvpdEOiHSQvvb7ah3o5yYc=;
+        b=XWMafsDuh6EBpphiHWBtbBd0NoEmnHdwtlcEJdRNKO0dMojGYOWpofAIonZevsPflK
+         LaDdaSwoa6jEDm4NPlG/XJ1pgMVkFiAO2/8F9130LC1ykT5XKm3P93s/A4Ih8quvG8oa
+         LqHDovT/x/lrBaOwl92S6TtMzNHqjf3eULzvTOUn5Hgn0ivyRYchXzWZi9UAj44sRHJW
+         bd775QnBwEyfB1Z0nUgNz23iQk2Krr6JT0PnwPqKSIOxYlLTAx97dtGNaf1o9tWyCe4f
+         UPFkX550f7T/9cKNKSumh06R0e+1laApwIc6LXOuN696yngF3b7vadINRcAiJCOOrmn9
+         9mUA==
+X-Forwarded-Encrypted: i=1; AL+hErGxVO1t9geAwVw4Majzp/63Bmm4InkF6zK2r3nKJWWcys74iJzyX6Jtn3e+7UOAmcyMnqD2zlZUu9vv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLE85w6WKXcZDvdH921vD8BBPYny/C6yyqp1zNQK0lEzZrH65M
+	vf56b3aGmckg3tea/ZqKBPMonqFTz896jnnroi7pxoxV5tSyja3sb1ZaButB3bHiQ9kmeT6ggMN
+	FfGk5
+X-Gm-Gg: AZFdTZfCvFvU/dV2vZ+P3JNxtFGCsLr63z0ME351UvJ3lMRN7EnrUBB6M+YL25qBRcX
+	+klyCEQUVUAghAzOaEQHjSNMDjSjZUo6ojlh3XjhdNa/XsY4z1I8t1jMZL3ZOf57kgpHPAkJJPn
+	KJGcrZnpZET44CoNDiVU5voX3dXY402ESswfIS+ag/SYlrNPbom7/pTu4MjVnj5JsIYnDZ4vqKJ
+	jJznD8kCbtyEitRDk2QwPY8eqia14ZBhokZCCM/cbMWBkdVwgdYeShr/WQsMd0doONN+t7z7H4G
+	jV/tnfFPplV3CKkxnErtwG+Gv4n+m5QabU+isQvxEOWbTRbA8L0YcdPoYhcC4w6dPim1Rfk/+Ne
+	lM3q1bJL/DYYiOr7vQ/qPzvVlIrLgTchwDwjKKnShMaEoF9YcUOddt+gsCyRh/gM76cN440O9KF
+	UqZWV56G40YZNrXNDWEwkDcOCzGbGdg8MPrzDSKA8yJYL0oP9V2LSkapXY2L2IXZlmM+rXYxII+
+	zEqp1ETvzr1KKcR6lEDrYSDxmFFAceCMV0xTVdYR/WLL9i7KmGVCknXJYHalnoOllB97sP9zcwd
+	8J7FmlXfnG4PUt8aKjSL93gUZKpeVK7Ov2K0Ia7KZhIRUbsDL6yn2j74WxF1VdhnHR7wwQ==
+X-Received: by 2002:a05:6000:22c9:b0:4ed:fd2c:fe06 with SMTP id ffacd0b85a97d-4eef34a08famr7472361f8f.6.1797777647905;
+        Sun, 20 Dec 2026 06:40:47 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm11053772f8f.57.2026.12.20.06.40.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:40:47 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: msingh2127@gmail.com, Neil Armstrong <neil.armstrong@linaro.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jian Hu <jian.hu@amlogic.com>
+Cc: Kevin Hilman <khilman@baylibre.com>, Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>, Yu Tu <yu.tu@amlogic.com>,
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
+In-Reply-To: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com>
+Date: Sun, 20 Dec 2026 15:40:46 +0100
+Message-ID: <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,61 +103,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-e1000-phylink-v5-3-61d881e9e2c7@telaak.dev>
+Content-Type: text/plain
 
-> +static int e1000_mdio_register(struct e1000_adapter *adapter)
-> +{
-> +	struct device *dev = &adapter->pdev->dev;
-> +	struct device_node *np;
-> +	struct mii_bus *bus;
-> +	int err;
-> +
-> +	np = of_get_available_child_by_name(dev->of_node, "mdio");
-> +	if (!np)
-> +		return 0;
-> +
-> +	/* Without phylink, e1000's own PHY code would drive the bus too */
-> +	if (!adapter->phylink) {
-> +		e_dev_err("an mdio node needs a phy-handle or a fixed-link\n");
-> +		err = -EINVAL;
-> +		goto out;
-> +	}
+On Sat 19 Dec 2026 at 11:02, Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org> wrote:
 
-I don't think this can actually happen because of:
+> The Amlogic SC2 (S905X4) shares the S4 clock register layout, but the
+> Amlogic 5.4 vendor register map for SC2 lacks CLKCTRL_DEMOD_CLK_CTRL
+> (0x200). Both the demodulator core and the external ADC clock use
+> this register on S4.
+>
+> Reuse the S4 PLL provider and clock IDs. A separate SC2 peripheral
+> clock table omits both clock paths and the demodulator bus gate while
+> preserving the IDs of the remaining clocks.
+>
+> These two patches apply independently of the other SC2 series.
+>
+> Testing: Booted next-20261217 with the combined SC2 and thermal patches
+> on a Jio JMSC200A (S905X4) into Debian 13.
+> eMMC ran at 50 MHz and SDIO enumerated in SDR104 mode. The clock
+> list contained neither demodulator nor ADC external clocks.
+>
+> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+> builds, hardware tests and drafting these notes.
 
->  
->  	if (hw->mac_type == e1000_ce4100) {
->  		err = e1000_phylink_init(adapter);
->  		if (err)
->  			goto err_phylink;
-> +
-> +		err = e1000_mdio_register(adapter);
-> +		if (err)
-> +			goto err_phylink;
->  	}
+Being that close I suspect the ip are actually the same ip, just not
+documented or implemented in the AML SDK. If it is not necessary, I'd
+prefer to not add another match for this.
 
-You only register the mdio bus if phylink was successfully
-initialised.
+Jian, could you comment on this please ?
 
-> -		if (adapter->phylink)
-> +		if (adapter->phylink) {
-> +			struct phy_device *phydev = netdev->phydev;
-> +
-> +			/* phylib leaves the PHY's setup to us on resume; the
-> +			 * lock keeps its IRQ handler and state machine out
-> +			 */
-> +			if (phydev) {
-> +				mutex_lock(&phydev->lock);
-> +				if (phy_init_hw(phydev))
-> +					e_dev_warn("PHY setup failed on resume\n");
-> +				mutex_unlock(&phydev->lock);
-> +			}
->  			phylink_resume(adapter->phylink);
-> +		}
+>
+> ---
+> Mayank Raut (2):
+>       dt-bindings: clock: amlogic: Add SC2 PLL and peripherals clock controllers
+>       clk: meson: s4: Add SC2 support
+>
+>  .../clock/amlogic,s4-peripherals-clkc.yaml         |   4 +-
+>  .../bindings/clock/amlogic,s4-pll-clkc.yaml        |   4 +-
+>  drivers/clk/meson/s4-peripherals.c                 | 243 +++++++++++++++++++++
+>  drivers/clk/meson/s4-pll.c                         |   4 +
+>  4 files changed, 253 insertions(+), 2 deletions(-)
+> ---
+> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> change-id: 20261219-sc2-clk-c3c16df667f7
+>
+> Best regards,
+> --  
+> Mayank Raut <msingh2127@gmail.com>
+>
+>
+>
+> _______________________________________________
+> linux-amlogic mailing list
+> linux-amlogic@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-amlogic
 
-This is probably wrong. There should not be a reason to bypass phylink
-and go direct to the PHY.
-
-    Andrew
+-- 
+Jerome
