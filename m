@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758297;
-	b=WzYCzIkVVS4QpKXFJze82Mg5p2JIyTddZZhMAp5QB7BVOPnPaW92iHW77UlROZuIvPJY
-	 1ZOJokOokooolPq9WyS+FoYJzZ4Qyw4iOaQnbUCEZBy6qs95KqdisE6ephD6GM9ru5GwZ
-	 hj/q+6xxuu0ylaZulYy9cpT+hxYggyWTm8qtVBhE+fteU+UjA/omj1SYyKcHs8P1W4D6i
-	 yqZl20s/LjN3X89pp0j5cqQ+BBHB5kuKw5gx7y06SEDHwUCcIWnscKVOEfHJ60UNb8wZU
-	 nLS/W+Nk+ZobMYFed/nJjtDGBSapfwY9t+NMmPrBaDuFaCCXIYPtT8NW6ByalDLv93Q==
+	t=1797758414;
+	b=5tQmJLavNw3n9qQGxg80oH1WoYsAqGmHlGl0t8nYYTzOXgoObZZkaSvgp6OvETru8I8v
+	 lWtGBwMLlq8NAdrwsa6xc2IbDPAP3J7DDpw3L/l04qah3KeWjwjyFFfLVS3S+JO/414Kf
+	 3ZCuMxHNhvzTZN3DGm8uXsF9+L6ydXG/O8ghPoNVz1dE7KQbrvQPpFrUB0FthQfHE6crP
+	 vbLusIx/Y/EO270VxF1cE2Kbtgjt29S2Syj+jvAkxFANtXS63KLvAenw7ElpWO0ZO+gyl
+	 h6QNfxx34S0EwxAbG9SMMwEbQfQQ0M/CZrDSfgdrK2LebXeDlKNF1EnJT9O3j5OeMig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758414;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9h3GO6XSn2TXCQ2AsalRe4onqcbGb3Bq7CZwLxbb68A=;
-	b=BJRp7At4Un1sw4AvGsx7pDdAeTKAnDu+3GhT2unzADo0XuU1AiVSjQ7Vt8CO9lsVcmS5
-	 VokBOQ/iuAgOfs+YvAqsAIMLTOeoOKLT6U5AoehyaRkVLnyrpx8yZ2JPdNw0X0mw2rcyZ
-	 gnYtBmwEyF8FAvzPohy6twPczFixci2KfCrvs/wX/NmeuqAqTDaZvH4jhHYVvElbW0sNX
-	 fhOdfj2Z2rPkhO+65t0AIGarmhlBxMcqELbr2m+aKxN9MiT4N4ORnhzidxjJjnYEbpxVG
-	 ydkKF8R8Krb+7OkzDNP86bu7kOAEWyAkrK7gUnf/8C+jVczTSwHfyOKzpcPF5bUqy5w==
+	bh=OfoNlK3NP8h2P6sgT8+qkHvG4ZyK+DXm6m/piKjBjD4=;
+	b=jjupXyNIJ5iXJ+Y9D05yytTpTBA0Gi8uh9itWuAJsoLUcz0AqbxnAq58nmJS+EdJMTY6
+	 U6YF9Qqq7/95EKO0nbgoBk0uhMXqu9ivbOzgLcrQy3itq1o5dQhcZFUZzE2h4hCLzIHkU
+	 26P7XtM9wj6cE2o8Oopz3QSze7IuC+11BTwGnGS9qt0hqiCCWdBtapnmhdAasWCQDH74M
+	 PaSXBjuoTsZ91TQoNL+H+QobiP0FhreorP7rYKlEkXTA4mCE+zzs7JW3do+YgMh2A5Ohd
+	 uDjPiXp0dFhD5+B3Eq9o7BP588j2O8adTJhxHjPnMyxSLgZqHnmsmFYOy9ehDsO3GGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFmRhamM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqYxytyw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C939606A31A
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 09:18:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B05606A31A;
+	Sun, 20 Dec 2026 09:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFmRhamM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD07D1F000D9;
-	Sun, 20 Dec 2026 09:18:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IqYxytyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC051F000D9;
+	Sun, 20 Dec 2026 09:20:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758297;
-	bh=9h3GO6XSn2TXCQ2AsalRe4onqcbGb3Bq7CZwLxbb68A=;
+	s=k20260515; t=1797758414;
+	bh=OfoNlK3NP8h2P6sgT8+qkHvG4ZyK+DXm6m/piKjBjD4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OFmRhamMQfN++orISKUUI7M3z0zVq3zwA3AoIU9ybQ6gcDq8EzUzUusR0Mcf6/MmB
-	 CLQYVbzDI1s/S/JG/0Wp/XjAyc1KoZ/OIeY+lbiOhRvkkpzPYtKyCfffoOBh8NRzu1
-	 tH8yGidgY03SoYvVPElSJGjHezYKANH6PoXwAFIOi9PxeV0ldCLDF4rGaCAnWCcR21
-	 tUWqYSXdDGV1C5hEXGRjN2jaaOmfzE3wF/ATTWvi0UAz4WUlesJH0e899coADqD3pf
-	 YewA0bCuELUwy27GSJzQorkMhIwvT0w4oBESfqn0iUMNgI3+H7uLtm67rbdz5kqgfs
-	 AEWK0mK8REtxw==
-Message-ID: <sashiko-outbox-280217@kernel.org>
+	b=IqYxytywaXrSc6yIUKD/wP/MJTsDvklzNIwjN1Howd431GsywMkHmottqGSCfTajI
+	 Gxfcy/jWSGc29FoaJRpVlIilcwIYOAhEQJG7KU9YrRHLnq/Mtu19BdDdAfLKM/JTdF
+	 jxP37fvQyWdm8xd0VkokhcQLpygRD+EJi0Jt9KygoTjeZnRefj0su5F7Cv5EUsj7jA
+	 0Sp+HwX+hBVMFQpLKnZ1UZdNHIHATN+JX79S7LCs/P5NJcIT0kQYf5l4+K6xwsJ/cU
+	 MK0J9/QDWV5C5tRj4Aksv/0jtIy5NAkMtxDLEjyWTN4qX326mlN2LJ1yVeL7popSV3
+	 VnK8pg775PVQA==
+Message-ID: <sashiko-outbox-280219@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] regulator: dt-bindings: Describe Samsung S2MPB02
- regulators
+Subject: Re: [PATCH 1/2] ASoC: dt-bindings: maxim,max98505: Describe the
+ speaker amplifier
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-regulator-s2mpb02-v1-1-5159300e96fa@gmail.com>
-References: <20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com>
- <20261220-regulator-s2mpb02-v1-1-5159300e96fa@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220-asoc-max98505-v1-1-8ca5333fc93a@gmail.com>
+References: <20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com>
+ <20261220-asoc-max98505-v1-1-8ca5333fc93a@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,96 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:18:15 +0000
+Date: Sun, 20 Dec 2026 09:20:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: regulator: samsung,s2mpb02 omits BB1 and other
-  PMIC functions
-- [Low] dt-bindings: regulator: multi-function S2MPB02 PMIC binding
-  belongs in mfd/
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: dt-bindings: max98505 schema omits supplies and IRQ/GPIO
+  properties
 --
 
-commit 700364728e236d38c068652d23d8d97e585eb42f
+commit 40c7e44ed8fc915b9b00900c8247c3555ec8ac21
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-regulator: dt-bindings: Describe Samsung S2MPB02 regulators
+ASoC: dt-bindings: maxim,max98505: Describe the speaker amplifier
 
-This commit adds a Device Tree binding schema for the BUCK1-BUCK2 and
-LDO1-LDO18 regulators of the Samsung S2MPB02 companion PMIC.
+This commit adds a Devicetree binding schema for the Maxim Integrated
+MAX98505 Class-D mono speaker amplifier on I2C.
 
-> diff --git a/Documentation/devicetree/bindings/regulator/samsung,s2mpb02.=
-yaml b/Documentation/devicetree/bindings/regulator/samsung,s2mpb02.yaml
+> diff --git a/Documentation/devicetree/bindings/sound/maxim,max98505.yaml =
+b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
 > new file mode 100644
-> index 0000000000000..c364a74c2b3dc
+> index 0000000000000..72afd700fc89b
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/regulator/samsung,s2mpb02.yaml
-> @@ -0,0 +1,75 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/regulator/samsung,s2mpb02.yaml#
-
-[Severity: Low]
-Should this top-level binding live under
-Documentation/devicetree/bindings/mfd/ instead of bindings/regulator/?
-
-S2MPB02 is a multi-function companion PMIC sharing its I2C address with
-other blocks, and existing Samsung PMIC bindings (such as
-Documentation/devicetree/bindings/mfd/samsung,s2dos05.yaml) place the
-top-level node under bindings/mfd/ even with only regulators described.
-
-Keeping it under bindings/regulator/ will require moving the file and
-changing its $id URI once the other functions are added.
+> +++ b/Documentation/devicetree/bindings/sound/maxim,max98505.yaml
+> @@ -0,0 +1,48 @@
 
 [ ... ]
 
-> +description:
-> +  The S2MPB02 is an I2C-controlled companion PMIC. This binding describes
-> +  its two buck converters (BUCK1-BUCK2) and eighteen LDOs (LDO1-LDO18).
-> +  The buck-boost converter (BB1) and other functions share the PMIC's
-> +  I2C address and are currently outside the scope of this binding.
-
-[ ... ]
-
-> +  regulators:
-> +    type: object
-> +    additionalProperties: false
+> +properties:
+> +  compatible:
+> +    const: maxim,max98505
 > +
-> +    patternProperties:
-> +      "^buck[12]$":
-> +        type: object
-> +        $ref: regulator.yaml#
-> +        unevaluatedProperties: false
-> +        description:
-> +          Properties for a single buck regulator.
+> +  reg:
+> +    maxItems: 1
 > +
-> +      "^ldo([1-9]|1[0-8])$":
-> +        type: object
-> +        $ref: regulator.yaml#
-> +        unevaluatedProperties: false
-> +        description:
-> +          Properties for a single LDO regulator.
+> +  "#sound-dai-cells":
+> +    const: 0
 > +
 > +required:
 > +  - compatible
 > +  - reg
-> +  - regulators
+> +  - "#sound-dai-cells"
 > +
-> +additionalProperties: false
+> +unevaluatedProperties: false
 
-[Severity: Medium]
-Should this binding also describe the BB1 buck-boost regulator and the
-other S2MPB02 functions sharing this I2C address?
+[Severity: Low]
+Should this binding also describe the MAX98505 power supplies, interrupt
+line, reference clock, or reset/shutdown GPIOs?
 
-Documentation/devicetree/bindings/writing-bindings.rst asks for bindings
-to describe the complete hardware even when a driver does not support
-every feature yet.
+Because unevaluatedProperties: false rejects unlisted properties, board
+DTS nodes describing wired regulators or IRQ/GPIO pins will fail
+dtbs_check, and power supplies cannot be made required later without
+breaking DT ABI compatibility.
 
-Because both regulators and the top-level node enforce
-additionalProperties: false, any DTS describing BB1 or other
-shared-address functions and resources will fail dtbs_check validation.
+Commit "ASoC: codecs: Add Maxim MAX98505 speaker amplifier support"
+references VBAT monitoring, interrupt clear registers, and a reference
+clock input, and sibling bindings such as maxim,max98504.yaml document
+interrupts and supply rails.
+
+If the MAX98505 truly exposes no DT resources beyond compatible, reg,
+#sound-dai-cells =3D <0>, and an optional reset-gpios, it could be added to
+Documentation/devicetree/bindings/sound/trivial-codec.yaml instead of
+introducing a new schema file.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-regulator-=
-s2mpb02-v1-0-5159300e96fa@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-asoc-max98=
+505-v1-0-8ca5333fc93a@gmail.com?part=3D1
