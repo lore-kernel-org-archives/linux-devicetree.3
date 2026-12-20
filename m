@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797809022;
-	b=C/rjbAWHI2Asif5SelPoPTp4jT3wgNfwWAmfKSrQMJ4F7h3TY1xMTSSn/raO7pAYwqBD
-	 bf39rF+ELryXwfUaglaY2txPD+scvKzXXwrRU9tJRlERnqReD0OJTDvPo21B/5js2i7ln
-	 LXNdwktfuoEKL30rPKV1zAraQIzlSOZfkf3zF8LLyZWgaoY/5amF5LOhbmoKaoX+XTTj0
-	 8KIslFZNuMTrOsV8pUP0o8EEuLJB6221lV28aePnVNHE3f9Hf1YsbWT9PTC7TmKX3nHmQ
-	 +0GN+PGd51Qjb4dr0UpqmtBm0qWJQgqfJ/EZrPJUTBIqIv9ZwIX8IxGpT5Z3SfZ5y/w==
+	t=1797809531;
+	b=I86dlQi5Q2MLPNCeNIzD4IAwbcQnEkTng+NmVl4xBYOYt9ERGggsvNjFr6w/lqmArf/d
+	 AG+f+2g3PpmHXYQAOybKyQFo26U1j2XybzqkbmYb4iN+JzzRyv/OTe3YqRkWdO2j2dwo2
+	 P32og0R5GWUbQvLkQj4mGpI5vC9L6Cv9lCWdfP7lD2GOHhW804wzjTO3vJtR6m7UGNMwl
+	 lpc4Xr714PkUZHW99S6Zb8hf/E0MppGxHMKOvD1sOlbOnLJuhfCMG08V7m2MVF0iLt7DU
+	 jyxnU1b0bcSVjBcoAil7BzoWIxkh1Zn6z8TXQUjV7el735FkjR3Fmd95INXYSG6fUkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797809022;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
-	 X-Spam-Flag:UI-OutboundReport;
-	bh=ChNDZhLCNOMaOrLF62gNftJIGY3i+mF+TzEa1jPi4ws=;
-	b=n3Wf4ealia+4be54TWSCzSc6MhJdG9OaiXuwR8AAmUAYtlLuQT5OYL9r/+/3bCTVuLly
-	 9ne2gPUW+MXupb6xz+sq2LgMYElhSxHr8mNRR8l/qaZFnHqFiUp6JlfbGyMkLodw10eYU
-	 BKWxXhW/pDYhFxs/lyR0V4KGCoZOMG70yyD6LQJKvAb2+p/19O+2GkTF5DnM0qLAVT5iI
-	 K7TpgWy3DsFWpeipxM8IBxFlHDGS6k9/bG/REwKdenc4CIVL3GSYEQRHenT+/3quwj14I
-	 FlFOzifjw4VgMRgyKBTJgHin6mo9Ub0dekcLejmrpVT7OqAk/lY94VeZqWs8K/TA7NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809531;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mmLxvnRTWB6Eues0Ohl4zOm7Asbt+Bnb8lQ01jw7v2M=;
+	b=1Tj9t4IvMdEkTa1fucZGl3ZwEo2KvK8Ec1YY9e0dPv7wIYcwr8zXGW4ZlTl8IX0kWcgv
+	 Au4Zw/usb+QrDf8wN2OXHqbxlrkv+qhOIKfYMu0ow5jCQRyQJbOQBZqKAiLilEKOd9t8r
+	 /5WiyWj4kwbjCz7JZL64H4YjqoCOZ8/OJbBN4pb++rEtCDrB2ZrELuu2HStwqYlq/AoXd
+	 o4fIl/45imtopqJQWF40CF0D0Sr1FDuibhv7i9XFF6Goa/rX9TQhpNoX1mW/+EPFvuX95
+	 0V1o6KJlnedDUb6Z2P+VubH8gIYvY7P7TyrkyLECPKIoGWFxty5FUhcJ3By/OZARXEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=hTmy6IIL;
-	arc=none smtp.remote-ip=212.227.126.130
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M14aFP2K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884D1606A332
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 23:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884D1606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B0E606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 23:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=hTmy6IIL
-DKIM2-Signature:  i=1; m=1; t=1797809013;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:UtsG0SK5UrZCsz19T5nu+yKYyUFA
-   iByJG+kOl9CWJ6fZXzTIEf480PC9iy4DbBvxDZD3iKFqA+5uBtcsWhM6h26Rf4I9YWjrg6PJqHq
-   1t604NQ9ocxE9Qj0ek0ETWVLZA07NLOERS0aR+VDra/WpO+NE9JoLvT6rqh3mSnYyBThygGkduG
-   a50xUkpXSEqLS54wOYRshuaNXdDAu/tXyBKhhBGiWLCp1rDm6owPiGMg/NZXHk2fai3Wa6gomyt
-   j7plIk5Yc8aQE3vYVdrQqDXhe2PXDw/TiI/9OulVlkwzP/96GwrvnFEtCCOw/2TMRcltwiRhRwL
-   8PMT/qeg1Oeh4Q==;
-Message-Instance:  m=1;
- h=sha256:
-   RkajGvED+8W7RXZHa7CzGPdwZyRX4xq++fgIb+E/Xt4=:
-   +n4HHYn74/+9QnRemNfD4vb3Pu3xDg11UBURRXMzYtA=,
-  sha512:
-   1Qzm3rWXoYU8bI+ANSde5lygVly0mDqHUhEk40B+lcMO2d/KBjdRnnWGejO6qY6lTL+Hvb2/lOWjShwFOmL5Cw==:
-   NhuSGXvnf9EIIJfM7p46Zh5H0aKKQUphSkrJmbFvUu0r1EBQ4x0xeAe0oLiI1and090zm1gmqv82TTSdYybuTw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1797808993; x=1798413793; i=jonas@jonasjelonek.de;
-	bh=ChNDZhLCNOMaOrLF62gNftJIGY3i+mF+TzEa1jPi4ws=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=hTmy6IILfLBDdcUgKoPcKHgZ7TY/HFL117peXStIg7HBjiWx78GtKk+nOdVAVaTv
-	 tSu0OO8t1cooY9PItjtRt59NLe7gK+um0fw6QFFoA4JDacmusc0tpQUGro05lNHZq
-	 DFgDCZ+a/dJ5fCnb9PBsr+9dVPicGmpmf7tmE3QN15bzn5RMHfOJgdSVMCGzUSAIi
-	 Qdy8wKpnVQdHMWmHw2MNtFcBsSUosScbRVwFue1O63LBYo1TdVV/EteLBWeMjCaUT
-	 C12ajCKtsr4YHjp1sfDlAqmkgtueE1aQbh648jqkqo48MnVJgchIqQOKs7/9uzfDW
-	 QpmQ8xUiaZObOKOv0w==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1M3VAI-1xfyD52KNm-002DRo; Mon, 21
- Dec 2026 00:23:13 +0100
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH v2 0/6] i2c: rtl9300: add support for the RTL9330 family
-Date: Sun, 20 Dec 2026 23:22:59 +0000
-Message-ID: <20261220232305.2548219-1-jonas@jonasjelonek.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M14aFP2K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67781F000D9;
+	Sun, 20 Dec 2026 23:32:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797809531;
+	bh=mmLxvnRTWB6Eues0Ohl4zOm7Asbt+Bnb8lQ01jw7v2M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=M14aFP2KHP3midS7wl5qBiaUd0ian1Swh4QHXc7fbOgEYGHQw/4J+j02QL6Cw9G5V
+	 Op4H2KeWXIGdijqhVVrpTYTapVHGykYfqQpTVMIWqGZPmW2OInQkr9TwrrPxqGscDF
+	 LGmSCDx6fEftzlVu+dEPszY4MwmQAB3RSM9lqY06RW8sNcN/u5PPYetHKnMqspWlXQ
+	 R1U4cyvIhAasbwOArdC8/aVFMseT1pWkVTOYBiIZnqg+/BpUp1UHsW/+dNLUhIubOl
+	 gY789dVOd3M30WFbWyNJhe8Q9fw2pNp0LBj//2leR+vczyXkwqz8QajLqxcsewhBn6
+	 L4vFHFfdzMV4A==
+Message-ID: <sashiko-outbox-280719@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek
+ RTL9330 family
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jonas Jelonek" <jonas@jonasjelonek.de>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220232305.2548219-6-jonas@jonasjelonek.de>
+References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
+ <20261220232305.2548219-6-jonas@jonasjelonek.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,144 +61,63 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:y7WQAy0Dh/KmTQ6G/hZadRaMAakK9HX5T04yKcW4MvmvcjbgWDl
- IbDeHp3hm3SI0WhLiEpbe7n2V68B4qHLHIaKCX71bZMqj+DbDzp3/WJTaxgOQ/l8YIL1da/
- k8Iz+8V08NxkTHbYmWv3RRVu10z45fST6mCvDWUcTcYRC/yorEtBVNevRNN0AmFYzwLCpvY
- b+Y39ufde94ISxwTk0pbg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bR97SJKxfgA=;6ECXBheRDNA7Vc8QD3E/UkbFrcP
- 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
+Date: Sun, 20 Dec 2026 23:32:10 +0000
 
-This series extends the Realtek I2C driver to support the RTL9330 family.
-These SoCs have four independent I2C masters with dedicated SCL/SDA pairs.
-Each master is represented by a controller node with its clients directly
-below it, unlike the SDA-channel layout used by the existing variants.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: i2c: rtl9330 example uses 2-space indent failing
+  dt-check-style
+--
 
-The series is organized as follows:
+commit 0fbbddbbacb7dea792802e5bf4da63a3238d9c60
+Author: Jonas Jelonek <jonas@jonasjelonek.de>
 
-  1. Select the required syscon support so that the driver does not depend
-     on unrelated configuration options enabling syscon and regmap.
+dt-bindings: i2c: add support for Realtek RTL9330 family
 
-  2. Initialize the hardware before registering adapters, since adapter
-     registration can probe clients and initiate transfers immediately.
-     Initialization errors are also reported before exposing adapters.
+This commit adds a devicetree binding schema for the Realtek RTL9330
+family I2C controllers and registers it in MAINTAINERS.
 
-  3. Extract adapter registration into a shared helper so that both the
-     existing channel-node layout and the new direct-bus layout can reuse
-     the clock and adapter setup.
+> diff --git a/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.ya=
+ml b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
+> new file mode 100644
+> index 0000000000000..8a6b7e85f3254
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
 
-  4. Remove unnecessary casts from the OF match table. Its data member is
-     already const void *, so the driver-data pointers need no casts.
+[ ... ]
 
-  5. Add a separate RTL9330-family binding for the direct-bus layout,
-     leaving the existing binding unchanged. Describe each master's two
-     control registers, memory-address register and data buffer as four
-     ordered switch-core-relative ranges. Add RTL9332 and RTL9335
-     compatibles with an RTL9330 fallback and document the supported
-     clock frequencies.
+> +examples:
+> +  - |
+> +    /* This wrapper stands in for the switch-core syscon parent. */
+> +    bus {
+> +      #address-cells =3D <1>;
+> +      #size-cells =3D <1>;
+> +
+> +      i2c@1004 {
+> +        compatible =3D "realtek,rtl9335-i2c", "realtek,rtl9330-i2c";
+> +        reg =3D <0x1004 0x4>,
+> +              <0x1014 0x4>,
+> +              <0x1024 0x4>,
+> +              <0x1034 0x10>;
+> +        #address-cells =3D <1>;
+> +        #size-cells =3D <0>;
+> +        clock-frequency =3D <100000>;
+> +
+> +        temperature-sensor@48 {
+> +          compatible =3D "national,lm75";
+> +          reg =3D <0x48>;
+> +        };
+> +      };
+> +    };
 
-  6. Add the RTL9330 register layout, per-master data-buffer addressing,
-     direct-bus registration and clock configuration for 50, 100 and
-     400 kHz. Validate all four register ranges and their sizes against a
-     complete master layout before controller initialization, and use the
-     matched data-buffer address. Propagate clock-configuration errors
-     and allow the driver to be selected under ARCH_REALTEK.
+[Severity: Low]
+Should the DTS example use 4-space indentation instead of 2 spaces?
 
-The existing SDA-channel layout is retained for the other variants.
+Documentation/devicetree/bindings/submitting-patches.rst expects new
+binding examples to pass scripts/dtc/dt-check-style in strict mode,
+where check_indent_unit_strict() requires 4 spaces per indentation level
+in YAML examples.
 
-I am adding myself to the existing driver MAINTAINERS entry to maintain
-the RTL9330-family support and am listed as maintainer of the new binding.
-
-Tested on RTL9335. Additional verification:
-- Driver object builds on x86-64, ARM64, ARM32 and big-endian MIPS with
-  W=3D1 and KCFLAGS=3D-Werror.
-- Binding and example validation with dtschema 2026.6, including targeted
-  processed-schema checks rejecting incorrect register and buffer sizes.
-- 313 isolated initializer tests with mocked OF and controller APIs,
-  including all 252 mixed-master register combinations.
-- All six patches pass checkpatch without errors or warnings.
-
-AI assistance was used for parts of the driver, binding, documentation
-and validation.
-
-=2D--
-Changes in v2:
-- Add a prerequisite fix selecting MFD_SYSCON so that syscon and regmap
-  support are available independently of unrelated configuration options.
-- Add a Fixes tag to the initialization-ordering fix.
-- Introduce a separate RTL9330-family binding, leaving the existing
-  RTL9301-family binding unchanged.
-- Describe all four register ranges per master, with explicit ordering
-  and sizes (4, 4, 4 and 16 bytes), instead of only the MST_CTRL_0 offset.
-  Document switch-core-relative addressing, with one address cell and
-  one size cell in the parent, and require the I2C bus cell properties.
-- Validate the complete register layout and resource sizes before
-  controller initialization, rejecting inconsistent master resources.
-  Use the matched layout's data-buffer address.
-- Add myself to the existing driver MAINTAINERS entry for RTL9330-family
-  support and as maintainer of the new binding.
-v1: https://lore.kernel.org/all/20261214103439.870334-1-jonas@jonasjelonek=
-.de/
-
-=2D--
-Jonas Jelonek (6):
-  i2c: rtl9300: select required syscon support
-  i2c: rtl9300: initialize hardware before registering adapters
-  i2c: rtl9300: extract adapter registration helper
-  i2c: rtl9300: remove unnecessary casts from OF match data
-  dt-bindings: i2c: add support for Realtek RTL9330 family
-  i2c: rtl9300: add support for RTL9330 family
-
- .../bindings/i2c/realtek,rtl9330-i2c.yaml     |  96 ++++++++
- MAINTAINERS                                   |   2 +
- drivers/i2c/busses/Kconfig                    |   5 +-
- drivers/i2c/busses/i2c-rtl9300.c              | 225 ++++++++++++++----
- 4 files changed, 286 insertions(+), 42 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/i2c/realtek,rtl9330-=
-i2c.yaml
-
-
-base-commit: 38feee41d117c94c2450b7b44bd748366ee424ad
-=2D-=20
-2.53.0
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220232305.2548=
+219-1-jonas@jonasjelonek.de?part=3D5
