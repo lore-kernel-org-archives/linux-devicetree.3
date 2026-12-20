@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797775761;
-	b=J3a+PuEfyYEdX66j+mnVtrFviJK7CvYGz/7RXlRD5jeYQAyizwSAyS4TR3MKaOVsw/X8
-	 vM5m1UOTmVZW/441ta4qbSjN9AywsQK/o9vSt+UWt6E78joJXZK/0sAiL2ZBKC7CFYlob
-	 Egg0iL7Igm2pkVMnAY9QHMuNHIbiM1wjpHncqvkIZoR0Xpsj1LsJPPSGp5Jv5Vc62My0M
-	 ikvuaNZAuliGdFsVtpuCiyAwW9rClncJeO6TkCUur3JH1sDYJZ2Q3kke7kM5mePPQYbi/
-	 0aRTl6D0YcNGua2r9IGDt0KVO8K7r6jcxLtRyioQTH2P3JqTwdw2bEPAyJzVHGQzOYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=k5HBlMliX9QdIZBSJQrhVXjYRPtpsn5/HvXd76J5ZF4=;
-	b=j9VJrjokcNOxVV780nmjHWJ8tTXHPzy35X4F8Qxf0TpFYyAp+Uc64lHKuQfSzrkoSz+2
-	 m3wd8X1xzDPEb0Kbk1N3gWZR2Ng7RG5lDqu+W/0rRxaPPJi89Hr3/Ev2DzZr8OylJx2c5
-	 tBaolAhgxB7WLWeVrpFzYcJCigEM1K1rF0P0DspmbY7trGgi+Lb681pLkZU+5ye5S4Uo3
-	 hY5qPJ7vn6R3BiwiekatQX53WigyeuJBZ7q18iB78XKKTWvGmLUrws2vQrztW5M5/8lTa
-	 /LwNPAvLytO+axS/+2nfbI2X4kyhub/swmD7bqaC3lYpOSL30QmCyMf+DSjPKl9aT+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MvzV4cAS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797776068;
+	b=vm/deTBeBDb/kbApUXb6CsgxFlP2LOy9t1QoD7SsI4VN4bAFMBweaaA4BcoR1y0cITa7
+	 N9Wtk1snE26JqUoYWCvXrYXpJz5yh7UQfyyFXgA5P83RC6h7U/c+/1VkRQeDn0H38f6ht
+	 VDx4TwYVE6IeIBjBm79+jgZ2ML45RuT//0RnAjXO6G0v0keamOACA0vQQYJ7cIG7H5yDe
+	 78+5tanlc8we8PeJMoW3i3joNURzCzespSX+ZsX0IkVK2ncShyEexjzC43u2IIjKBDUIF
+	 zUWx7iWQcGpHa57Cgz/tKOqf37wfJG4GU+IvyoppEXsg0KQnc4WifiiAXmVFtJFareQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776068;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
+	b=K9ErOLyIdcnvCslrl7Z2PlFgKXkaHTY1SfqhVGV6gyVXDBL1AIsZeq3gEm1VMgT+j9fC
+	 j2T35DONxc0VlbYEueR7+FIOhnPtfPPn5YM62iAV5Pb8GiwZ0+DSewTqtW4ZuB3bJMZDC
+	 8OP8bbs6ogvamGpDqP2hyZpbsRZaUleGjMPt9Ju4zk2acTWgCBSjgofwjYyWlRhcxNWe2
+	 cDRULnaIo3MEpKlBQxNqG9lRaR8YcFgWrbJNvdAY8le2gaweyM+rh7PsJHEFrgjHLD/5f
+	 teg3R7HeQhrsuo9J85WBdZQ/ojVtQsvJ7x7U22z44P4qad5i83ays3m8VmwSOsW7aGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0109606A32F
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 14:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0109606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D37606A31A;
+	Sun, 20 Dec 2026 14:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MvzV4cAS
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-5366ae57896so31508331cf.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 06:09:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797775760; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gItnk9gsNW2ULJVG9lxvO5AqMxkP41ouraePV3AMVFXw4DOK5cg+dcxPbO8YiegyK2
-         AHnNydXx+cqlWk/TuBJpEt43QX4s8Ys+OAhvGF2Kzgtkmz0wfrmPwJkVOeg57PcsI9jy
-         1zr/DF7Lgoph6QxExvB6vQ+280NMohJPjJq68QOulsU2y4YMP0FU3JoJJKxsVPul8bqi
-         816uRPsPVTVRZpvAql+BioYGPTGE8w1YGLLodzuX9mfXtv1TUq4/iMokbcNOZkcm59Nh
-         R5Q1McsiFuAn62rxENEQIopTOsd1z2DoN78P43GUP+hvSO1qUJ8sn3FbCQJtSyiEdX5+
-         90jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=k5HBlMliX9QdIZBSJQrhVXjYRPtpsn5/HvXd76J5ZF4=;
-        fh=ZC+KbKma2TxkxCHog13gToQJR1rHYsGDzphSj6nicNw=;
-        b=KMu8VAnjvhNzXNTzkG/IXnRa1TOsGfYeU6NgwBe/e7j7OzOLsiUWH4Tfsg++qWH3H/
-         SnnBsQ+M4OkHEHd76CQuwx/7A1qMOG1STORo0zJ4mJ7cs3ggJ7f6aku+qCCgD20srvYi
-         2uNOhw1geVniqT5XjzLAZBb/NdopSiqKYmZUZcZjmEA5hxrenivbZEIsJm1ErTiv3qsw
-         Ml6FibJk+jNDH/MJkzDTyasunfkeg/YbH70Mggwwt/ekA9Gey4gaTjigVJx7O4fzOjAU
-         rJQMAnW4mbRgFb4sV+xM3Yo0Wji53ZrTIhWehRj9FZgT8cDptCtHfAPdNHzKcv/BJ1Ne
-         jsQA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797775760; x=1798380560; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k5HBlMliX9QdIZBSJQrhVXjYRPtpsn5/HvXd76J5ZF4=;
-        b=MvzV4cASuM15YAFSPkoz4w588WlKV0cERBEd23cRSH79LD3LeTfqySeMa4BYKXGmfg
-         mTDRuh58Mj/tEXaZy0rNMRSC3p3L5jTZuC1AGjdcPGcKfTdwNi7zkicNizBlXLkzaVkX
-         A9aCEZ+VwwW4wnilNkgtodYZqoYd10ZxMLh4v1NI3cetMpkYC0kpykGwlCuPsphqS1Vj
-         Z2dvmYxKTVZTE1/ImyNpIi8n/dmf4RY5K9nuF+Tv/MlLD4fis8icOilrnd8qDNQwpV1h
-         ysB4RQytBC0xlw21e/UPtlt0pWTTGXJSiHm0UsJcmt92TO4a3/dhc3/vD3tVpBYc2hW1
-         DKpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797775760; x=1798380560;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k5HBlMliX9QdIZBSJQrhVXjYRPtpsn5/HvXd76J5ZF4=;
-        b=z85waUdPlfTlNARJBTQtWeRfPAbC7F/YcBys2L4d4smt5FeYaL/jldL/QisfE1tiD8
-         CXzGr17ABoKkOnSwqBR9Ftan7juqVwM4Lec78dyY7Zg37FhNWaR5xpmSfevkjccyaDKo
-         j/gM++ZmrWpzub8FrQXfDXnWVU2cG3+g2MIbQVNXdh47fQkJRHPyaKVK9dGujG1QElgm
-         W4ziV+JxjpJ8atcp4s7iZcJ55NlNrlU7adFMDUcXHH8VsdMMI6APSYC0Pnk32WUHrhWj
-         zFSEHjNhkh/MNvr4zL9uhPMDxwFa740wvDviOyE25d0PvrhFiZPEOfXSc5s5YsLcKej1
-         6ttQ==
-X-Gm-Message-State: AB4q+uFKdpqTOFnWMDyJUMbNqo/VHXhJ1d/QuH+SwC2O3u5N9UQs0tFJ
-	MQ4hlZrIkY/3rZGEBu0Fb1g9QRu1M2cfwNJ2ukavNTgdN8vDSx+vvjhyUNhRevpDMzJZyjb7LRm
-	LD8bCPtka4Mne8RRoDIq6fNNq0L1EXDE=
-X-Gm-Gg: AZFdTZex2dagCrZBLXTu6UXajDOUYW63CgCHaeOoAq0F1zygiS2SnHTgyQYd2YV0NoY
-	r4S8fjRHCWfLA1OHQFoMQ1povbUxa5VcxfMXpNCXeGki3fath/zAx1Si0DQTqCWTxT2I1F/rtDY
-	lBfKRxQhCQNH5wgXnlevkxpJOoL5kg/yr+7gwcyENC1628umvqbER6p+bpZCSiItloz1yMKx0+E
-	F1cVI1toNkLvMBOW4HLb3GpUQdrSkGedeWT/Q4K2mf2IpYFuo97SH9ubQsg44o79UJ4uzenMi8e
-	PHKFmhyqdkcXRGMzc9Y0RipZMJAxJvp4n2NyFaWKDsFlq2Y19//r3y34MK19fuxZ6H63woIlI5g
-	gShDbrO2R2yI3jIe8mHUttOfbZdbnBBQcYIiy3RWU0F9mYjpbIBUpGQVx8gcytFgkZZP9Si6yqx
-	jZvYIBnqhHQ903FWc=
-X-Received: by 2002:a05:622a:4110:b0:55e:ad68:7a65 with SMTP id
- d75a77b69052e-5606a64e6d7mr76106071cf.26.1797775759771; Sun, 20 Dec 2026
- 06:09:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZx2E6sY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB001F000D9;
+	Sun, 20 Dec 2026 14:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797776067;
+	bh=8mHRv83xfEwpgcnfTVFh8IfLAJbOMc1rDSnSpRn/rOk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oZx2E6sYWA4gNX92xqJMA+ehJsKJ34n1dguCQ0B0IkFAdZ8pxMdgXISqWuzOaolQt
+	 IY6ceRAeXIYLKoGOlHgOjic49vPGQNkZ9s3yKTQs/H+Q3JyDwFjutGAnLx2g9NU7WL
+	 gQkUT8Fidfvv3C5UvvEluY78mFuvKxsOvVaEsyTRjguE75pRloYzvQnHFzMneMLSwT
+	 NMMkIH+s1PTgC4GAb11AUD4Jb4sMXHflRqT/DfldHkcWfbMowKSVQHOslTVXyz1f/m
+	 xtOMhoRW9fcUBEWFH8nzDVJqTIShQmz4elCzbD1z53ORB8ArV3rNExqNwzwQK4ULPt
+	 yigG+zlMZpDcg==
+Date: Sun, 20 Dec 2026 14:14:17 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v2 1/4] dt-bindings: iio: dac: adi,ad5758: add AD5413
+Message-ID: <20261220141417.1f5cf5ad@jic23-hlaptop>
+In-Reply-To: <20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+	<20261220-ad5413-upstream-v2-1-d4ec64d1431c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,100 +65,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-8-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278634@kernel.org>
-In-Reply-To: <sashiko-outbox-278634@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 20 Dec 2026 14:09:07 +0000
-X-Gm-Features: Aa3M54oeGL2KPp-QOvZYolfEf4T7kmqzfU5_kUz6djH7VEdflgU_FTNUrqdbrLc
-Message-ID: <CADT+UeCQ5YmyRcJps41M-3jrgCGQMBZ_+xk4QJs6uJQr4xHjtQ@mail.gmail.com>
-Subject: Re: [PATCH v2 8/9] arm64: dts: renesas: Add initial SoC DTSI for the
- RZ/T2N SoC
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 8:22=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
+On Sun, 20 Dec 2026 01:20:05 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
->
-> commit 25da070a1abc57ed3b1bfea8be3c67e686876e5f
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> arm64: dts: renesas: Add initial SoC DTSI for the RZ/T2N SoC
->
-> This commit adds the initial Devicetree source include file for the Renes=
-as
-> RZ/T2N (R9A07G076) SoC, defining the CPUs, external clocks, RSCI serial
-> port, CPG, GICv3, PSCI, and ARMv8 timer nodes.
->
-> > diff --git a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi b/arch/arm64/bo=
-ot/dts/renesas/r9a07g076.dtsi
-> > new file mode 100644
-> > index 0000000000000..5d09526e1ac47
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-> > @@ -0,0 +1,124 @@
->
-> [ ... ]
->
-> > +/ {
-> > +     compatible =3D "renesas,r9a07g076";
->
-> [Severity: Low]
-> Should "renesas,r9a07g076" be documented in
-> Documentation/devicetree/bindings/soc/renesas/renesas.yaml?  Without a
-> binding entry, make dtbs_check fails root-node validation for boards
-> including this DTSI.
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC.
+> It shares the register map and the SPI protocol of the AD5758, but has
+> no dc-to-dc converter, offers a single range per output function
+> (+/-10.5 V or 0 mA to 24 mA) and has the SPI CRC enabled after reset.
+> Document it in the AD5758 binding instead of in a binding of its own.
+> 
+> As adi,dc-dc-mode and the range properties do not apply to the AD5413,
+> its output function is selected with adi,ch-func. The property is used
+> at the top level, as adi,ad74115 does for its single channel, with the
+> CH_FUNC_VOLTAGE_OUTPUT and CH_FUNC_CURRENT_OUTPUT values that
+> adi,ad5710r and adi,max22007 use per channel. This follows the
+> discussion of v1 [1]; comments from the devicetree maintainers on this
+> choice are welcome.
+> 
+> Also describe the pins the binding did not cover so far and that both
+> devices have: the FAULT output as an interrupt, the LDAC input as a
+> GPIO and an external reference on REFIN as a supply. The supplies are
+> named after the AVDD1, AVDD2, AVSS and VLOGIC pins; they are required
+> for the AD5413 and optional for the AD5758.
+> 
+> Link: https://lore.kernel.org/r/20261128235457.525425a5@jic23-hlaptop [1]
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+> ---
+>  .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 104 ++++++++++++++++++++-
+>  1 file changed, 100 insertions(+), 4 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> index a0f2649129e0..c4c7e5da4f97 100644
+> --- a/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> +++ b/Documentation/devicetree/bindings/iio/dac/adi,ad5758.yaml
+> @@ -4,20 +4,61 @@
+>  $id: http://devicetree.org/schemas/iio/dac/adi,ad5758.yaml#
+>  $schema: http://devicetree.org/meta-schemas/core.yaml#
+>  
+> -title: Analog Devices AD5758 DAC
+> +title: Analog Devices AD5758 and AD5413 DACs
+>  
+>  maintainers:
+>    - Michael Hennerich <Michael.Hennerich@analog.com>
+>  
+> +description:
+> +  Single-channel current and voltage output DACs with an SPI interface. The
+> +  AD5758 is a 16-bit device with an integrated dc-to-dc converter. The AD5413
+> +  is a 14-bit device without the dc-to-dc converter; its output function is
+> +  selected with adi,ch-func.
+> +
+>  properties:
+>    compatible:
+> -    const: adi,ad5758
+> +    enum:
+> +      - adi,ad5413
+> +      - adi,ad5758
+>  
+>    reg:
+>      maxItems: 1
+>  
+>    spi-cpha: true
+>  
+> +  interrupts:
+> +    description: FAULT pin, active low.
+> +    maxItems: 1
+> +
+> +  ldac-gpios:
+> +    description: GPIO connected to the LDAC pin, active low.
+> +    maxItems: 1
+> +
+> +  avdd1-supply:
+> +    description: Positive analog supply on the AVDD1 pin.
 
-It is already queued.
+The addition of all these supplies made me wonder.  How as the ad5758 powered?
+Answer seems to be that it is an old binding from the text file days and we
+weren't too careful around supplies.
 
->
-> [ ... ]
->
-> > +             sci1: serial@80005400 {
-> > +                     compatible =3D "renesas,r9a07g076-rsci", "renesas=
-,r9a09g077-rsci";
->
-> [Severity: Low]
-> Is "renesas,r9a07g076-rsci" missing from
-> Documentation/devicetree/bindings/serial/renesas,rsci.yaml?  That schema
-> currently pairs only "renesas,r9a09g087-rsci" with the
-> "renesas,r9a09g077-rsci" fallback, so make dtbs_check fails on this node.
+If these are actually required for the older part, let us fix that up first
+in a precursor patch.  Given I doubt we have any users in tree I'm fine with
+annoying those out of tree with warnings.  So make them required if they
+are in practice required for that device to work (some might be optional,
+I haven't checked beyond looking at the block diagram in figure 1 of
+https://www.analog.com/media/en/technical-documentation/data-sheets/ad5758.pdf
 
-It is under review.
+That should reduce the rules that you have to apply a bit.
 
->
-> [ ... ]
->
-> > +     };
-> > +
-> > +     sciext_clk: sciextclk {
-> > +             compatible =3D "fixed-clock";
-> > +             #clock-cells =3D <0>;
-> > +             /* This value must be overridden by the board */
-> > +             clock-frequency =3D <0>;
-> > +     };
-> > +
-> > +     tck_clk: tck {
-> > +             compatible =3D "fixed-clock";
-> > +             #clock-cells =3D <0>;
-> > +             /* This value must be overridden by the board */
-> > +             clock-frequency =3D <0>;
-> > +     };
->
-> [Severity: Low]
 
->
-> Also, sciextclk is placed after soc rather than in alphabetical order
-> among the root child nodes without unit addresses.
 
-Will sort the name.
+> +
+> +  avdd2-supply:
+> +    description: Positive low voltage analog supply on the AVDD2 pin.
+> +
+> +  avss-supply:
+> +    description: Negative analog supply on the AVSS pin.
+> +
+> +  vlogic-supply:
+> +    description: Digital supply on the VLOGIC pin.
+> +
+> +  refin-supply:
+> +    description:
+> +      External 2.5 V reference connected to the REFIN pin. If not present, the
+> +      internal reference is used, with REFOUT connected to REFIN.
+> +
+> +  adi,ch-func:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    enum: [1, 2]
+> +    description:
+> +      Channel output function. The values are defined in
+> +      <dt-bindings/iio/addac/adi,ad74413r.h>. Use CH_FUNC_VOLTAGE_OUTPUT (1)
+> +      for voltage output or CH_FUNC_CURRENT_OUTPUT (2) for current output.
+> +
+>    adi,dc-dc-mode:
+>      $ref: /schemas/types.yaml#/definitions/uint32
+>      enum: [1, 2, 3]
+> @@ -96,20 +137,49 @@ required:
+>    - compatible
+>    - reg
+>    - spi-cpha
+> -  - adi,dc-dc-mode
+>  
+>  allOf:
+>    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: adi,ad5413
+> +    then:
+> +      properties:
+> +        adi,dc-dc-mode: false
+> +        adi,dc-dc-ilim-microamp: false
+> +        adi,range-microvolt: false
+> +        adi,range-microamp: false
+> +      required:
+> +        - avdd1-supply
+> +        - avdd2-supply
+> +        - avss-supply
+> +        - vlogic-supply
+> +        - adi,ch-func
+> +    else:
+> +      properties:
+> +        adi,ch-func: false
+> +      required:
+> +        - adi,dc-dc-mode
+>    - if:
+>        properties:
+>          adi,dc-dc-mode:
+>            enum: [1, 3]
+> +      required:
+> +        - adi,dc-dc-mode
+>      then:
+>        properties:
+>          adi,range-microvolt: false
+>        required:
+>          - adi,range-microamp
+> -    else:
+> +  - if:
+> +      properties:
+> +        adi,dc-dc-mode:
+> +          const: 2
+> +      required:
+> +        - adi,dc-dc-mode
+> +    then:
+>        properties:
+>          adi,range-microamp: false
+>        required:
+> @@ -137,4 +207,30 @@ examples:
+>              adi,slew-time-us = <125000>;
+>          };
+>      };
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/iio/addac/adi,ad74413r.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    spi {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        dac@0 {
+> +            compatible = "adi,ad5413";
+> +            reg = <0>;
+> +            avdd1-supply = <&avdd1>;
+> +            avdd2-supply = <&avdd2>;
+> +            avss-supply = <&avss>;
+> +            vlogic-supply = <&vlogic>;
+> +            interrupt-parent = <&gpio>;
+> +            interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
+> +            ldac-gpios = <&gpio 24 GPIO_ACTIVE_LOW>;
+> +            reset-gpios = <&gpio 22 GPIO_ACTIVE_LOW>;
+> +            spi-cpha;
+> +            spi-max-frequency = <1000000>;
+> +            adi,ch-func = <CH_FUNC_VOLTAGE_OUTPUT>;
+> +            adi,slew-time-us = <125000>;
+> +        };
+> +    };
+>  ...
+> 
 
-Cheers,
-Biju
