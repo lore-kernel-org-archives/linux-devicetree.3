@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791108;
-	b=D/sxbU//MZYacRkBB+azblAPxta9FT/bY8qtUHhsKhBzCfXAQAKLHVKqy91TZ5RIR2+V
-	 bt0R9ZjK4wCXq/pGy0aziHY8QAD69g37ONkVO5xCdD4lWfUGmnoeh09ldzkuLBHHA8FcB
-	 MOB/8yi/DKSq7hWjvspX6MdbW3vXzgBJRzglDFZ1hHdd9Gnqo7579M4ce0Z4GAl87gHjG
-	 2NnpBYHFBX2DqlP7mgecC3UR1EcGU/aOdrWU1VEW5FV+GdWlVWvDyQLz6a8irmKy0hCGi
-	 Q0V6hSisHNEU8YMmt6DV2D4RRrzniTXTerGdEg+sb86rJIn1sVMG4WiAjg6mRkhwh8g==
+	t=1797791189;
+	b=Tbk9/qMUu/VcrXfIaOumGlf/RDcXAnOiUGOvkZVmfXC45cB/hwCFLQV382lYQhziNsLQ
+	 ZKrm9H/I/bS00uRwRTxuBG19RCjCJoXyNL5mSSqDg1Nl3gOfCWf4O6nabBC1LtMhQrMFv
+	 GaXXdzsnapqKm/Jralsz+eAVxJ66sg/Orx+VuaSHiXx/dx2iidlCOL+9j4YKtJHlLMcNg
+	 MeLCR8LFhYfTHvhN6sw3tlZbTrMravCJj0p7sceC9JJbH+PqfBZ/qtPUndrmMUc4ZZHrH
+	 KcxhNMlmWLaIyOw2PhyovIOWRk4Q+zGGvN0ZrtDI4sFsUPLtoZ51Z/23tG6FrihK8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791189;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
-	b=HugL9yHmOZ5A9eclpeLKpai1esbRK5k9G1SKj0xvGnJ8aPuHHnmfIgLBz7ZBodNdJv1J
-	 NQdLJaqNsPVV7Fv+5A39r5oI/jM7vqCCFIgGGJ+8Sr0jH4+9fEYQWl1err8B2Z45V9KH2
-	 nKKR4iryiN+E8AfZtPGhiwVacJrOhHX+dQdnazas+F2smTfbM6LIK8IKHJI7ga7BfAN1W
-	 rMBAMWjfTxdJxJ2CE7iHZ4dWHIwhLmjScdt21wghtnDeNQbhFp/pLMk6Nm2HBjMuchVOz
-	 JUrtz98xQuZf2zUIzOBAOSqIdVb2IyW8gecbccsZGx2MomHpG/Qxc39Kvpa+LELtA0g==
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
+	b=eIhwuwqWE0xeTH7KOemysuFGAnKjQVfah3DhbHmb+7id8rl9Z08/m5XxOJ8K9tA+S6uh
+	 s5UNdm8Ww4nSvjSgN2NOz358p8ODN6fAJAxbOEDFrcGBGMLAGwjH18jV5DbQirkN+rFoi
+	 THAnyRzDUURIR/rL/KVkdAao+/Y+UTJlRbRVaE1e4Fvr5tfzLurxtj2P9XK8+lSa+hEl4
+	 db9C5eVF4jsSOvzLkvKYgK0ViC+HGJ922TRY60TgPDdNfUdTQAJN7iIKUwufac1/cTfqQ
+	 rhuz7HBupQeqhsjym4G/xwRWW1dLPpU/qxFoMxdgIEtyp9R21bKsRqQgl+n7cC7EdxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEE4606A31A;
-	Sun, 20 Dec 2026 18:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6920606A31A;
+	Sun, 20 Dec 2026 18:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528401F000D9;
-	Sun, 20 Dec 2026 18:25:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048FF1F000D9;
+	Sun, 20 Dec 2026 18:26:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791108;
-	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
+	s=k20260515; t=1797791188;
+	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Sj96koWu9NM6PK4UVHFIHODR8vkNnZGVn5Gs60YuXtf95qX7X6auBQRC44OpKjUPW
-	 bgsVOF3HgLYffsNleJUqitQPuOJbQGj4oDQgBWR+X1zdxqNfKSrwgAP6LbgZNtVRxL
-	 80ftSla8L8xJNnIp5HrU37JXIaq77HnnrENp6m2k9CVZtu/cvuOpNkITpHrtsvXolI
-	 PAyi/a2uCVbS7hM0qVzWV8nHTuWHvVRZdSEIaQiigeqk1kNYXLF96Mz37tvQt17IeB
-	 CBC5LA0CUcSFMl9dBv6gB+Qndrd3Fnr2aNS3YEMOTTYIHPjRJYgPs07hOn058IpdtM
-	 S0Ozvvdt07XDQ==
-Message-ID: <7465eb87-1c46-4981-95e4-3d80b2217024@kernel.org>
-Date: Sun, 20 Dec 2026 19:25:02 +0100
+	b=If4GV1FxYURaSDoQbtb8/fU0Hsr8CIk4gamcodYiP+oQnCVmuosNnHQnh16VlEKFx
+	 M3b99hBiwj5Yy+xMMsCOhqL1UoaU7uTxMAPq58EVoU/G92/D11orEI/EhE91mZVAnf
+	 kWg4Gl4fa+kTwlajubff9meBuuffaOkS2IL31MPD3jyvuESfqZm/wnLPOtELf4SQtn
+	 1I3INULsbMzMxjWSli9f5izFAVVX3t3UANbO0rNbA44NHhkBaF3d5a8cFlP/q0Qbtr
+	 fVo/51oWbE4Mp9ySeo98lCpLOvzlMXw6jeGAGsUn2OikA+EJy3rQRAggUjf3Nwh2Z2
+	 8057Vrr2qZjag==
+Message-ID: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
+Date: Sun, 20 Dec 2026 19:26:23 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,19 +52,16 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/7] dt-bindings: arm: add Phytium PE2204 platforms
-To: Harry Bit <idleassetsd@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Linus Walleij <linusw@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Drew Fustini <fustini@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, soc@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+Subject: Re: [PATCH 5/5] arm64: defconfig: enable the SM8650 LPASS CPU driver
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
-References: <20261219155405.37268-1-idleassetsd@gmail.com>
- <20261219155405.37268-4-idleassetsd@gmail.com>
+References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
+ <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,19 +107,16 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261219155405.37268-4-idleassetsd@gmail.com>
+In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 19/12/2026 16:54, Harry Bit wrote:
-> Document the top-level board and SoC compatible strings for Phytium
-> PE2204 platforms, starting with the Phytium Pi V3 single-board computer.
+On 18/12/2026 11:24, Neil Armstrong wrote:
+> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
 > 
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  .../devicetree/bindings/arm/phytium.yaml      | 24 +++++++++++++++++++
->  1 file changed, 24 insertions(+)
-
+> Enable the SM8650 LPASS CPU driver as a module.
+> 
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
