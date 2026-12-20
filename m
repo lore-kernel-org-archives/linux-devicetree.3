@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797807033;
-	b=4f244IorACxN/rTT1k0Fcjlh2s1mPpqn9FIiDkMzFOloQKx0OlbWjKs+WL/jjYC4Eapc
-	 PxM6dclXndSv2NynlpSF3BVxdS7jbbsV2oWDFHeaCucbuleDeFgfSABrx2U5W1NCRoUPs
-	 iIPdX9X/d1HmKkesNpBYqUoSb5XTmbjjk0PgY3ZXISkZ5VwYS+fhaaX/aU+pPVuCYbnfU
-	 IgZ7n3IERJGQvVKBb9mFDAwcqBB8ZXesTGc5+DPqZt4bBfNzjo+G2PPwzTMKcy4tYAS5K
-	 bIcMWX5va/Pw/x5LsGahcAJx4y20Quee7aD4TIoTfsXDRPxgZhyCdM5/WEViVr8JQxQ==
+	t=1797808283;
+	b=DLSZnD41dD+jbKZwjgUyzl9mqMDd8u3NRg/tFE4JuZoV4mRw//SdZv7mWxUWNL8/DXmQ
+	 9UJbrSCjJaOENqpTujfEpw6x4YjGgMuei6jcyZ1PCvaJUtDQZtnUUsBmhQtG+x8dyoDoJ
+	 J0fsfjCzQncPwNQtc7ZyIbzXzvC0udFg0Iv79PNXb6qmDXGPjNBfve5i7qVEt9bQBVIQm
+	 2jL6Z8z9ww+qJ1LuD4gaPlT4qvTX0V7VTDMZ2glXnW8rcDzrlfuCp4iA6sCmpwb1737NR
+	 aWvjJ6jRMXD9Tf+xuDiM9Gm7UgL1rRDvZpsXuQ62wXp8zDkWa/W7SSL1MlOtryTzB3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797807033;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
-	b=qc12gTX01+Hr6kteM0wco4aWYhfzEZE5wmzfipP8LaAG0gRTKcFaqfBnRV7WrHdbRJQv
-	 b7MPxv83U7ZFjUm7iUYK9wYd7YWOB4X3S9Cf+WtWQz6XUE6otnmrKfCoklIpnSjvSAqTc
-	 1tyP7gien2C35trpuLqdqkY9EYJPGQNZLyljmb6+aGyLhCRc2GEOdq/dv9c44c50lGH6c
-	 VC1jT1vtkIkauL7CqUyoyr93lqX9th5MNy7N+OeHb6HiYzBNbged2AOnDRcLxwgTLq8yJ
-	 GpQ4P9AqzRjQCTD/aQAXJBD0iITmhgneBXZA3Fa5sBjjF1EgrcNHFMEDEqx279Detqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808283;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=LyQJGl2Fm2ObMWDVQk7Y41ckac3hcitFrf7Zk/1LAiw=;
+	b=xq4viSw9Ufj1cU6iXVdKRnFEHn7tLgeMY1IdsSHHebl89PRUtyXxFplUib58YUbf+ZUk
+	 4HJI7bYVMCeorcgfez5lrQMHY909htgimFvwHPjDPb//LJLzbeRjYWGGMK5CMnKDTETMn
+	 qnqkwWnOOjbN7tBMggQFJeEbJqK8/bg7TGHcQKceu9PL8EsopcEdFsrtZlMFsdbhAEceq
+	 tAytYJGkx51dlW4lh1eY3PjMma4AkdfUumYDKk0YWvmTtxLHclpfXFCHsynZf2YDJePm4
+	 dwHuzPRZieBhz3dzTlbwr5w91JMznicmR8+WQ2hvGNwI8aWEbqvjqU2LPQe8RizSZpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=vtkgRCFt;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAF8606A31A
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 22:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793A1606A31A;
+	Sun, 20 Dec 2026 23:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 793A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a53vm0UD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2721F000D9;
-	Sun, 20 Dec 2026 22:50:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797807033;
-	bh=2MPYDimWrPVzT048ZMHp+mmqnIVTpMB8vTTiyzDLXKg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=a53vm0UDHbxc1aNn6vpzRVBmAdoHdFxepIP1HC8BpywcDrr8uDy2AWMDl93ExfVjE
-	 DPtxoRc/JS4ZbWKwwz87TM/TSDFuUdktamqTMczeKay4E5F6jA9yiajaokEqbkFBpN
-	 wX3bTJuI9S02TQwo8vRnctIDqfBW4QiOCrzuwPfuEJM/SqsU9BgQP831hw8rAnENLu
-	 FkJ4T6dqSraXmDJGd+Zzd3Mpgh3mY/ggNca6MJ1mNNeqETQIDxbvRmpnwF86veGB9Q
-	 TsaRJiPAQXALCc+yf6bB/D1dOLto0yA97FxNGyO0fYCyGQRC38fYjVQCaE9nTw9lQK
-	 P5K+NyBEqp/OA==
-Message-ID: <sashiko-outbox-280702@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND 7/7] arm64: dts: rockchip: Add Higole F8R tablet
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Philip <dieselnutjob@tuxtab.com>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220223720.483103-8-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
- <20261220223720.483103-8-dieselnutjob@tuxtab.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=vtkgRCFt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=LyQJGl2Fm2ObMWDVQk7Y41ckac3hcitFrf7Zk/1LAiw=; b=vtkgRCFtz/h3lITAnPOARl5If6
+	h6LhZqXwBQDSR1KjQFuIhtquA6YhHn1oCQQyjeNpts+M8OlsBn66PbNKaQrlUOIa2/xFsShURnuh4
+	ysK6I+Ya3NRGMLGJfnhX0Vv2i7uZRW4cPzq/kmsSkA2+KgcUs39cZI/bOpXiCppcL1imZkfiPPUfS
+	E55WPTJaMux/77H2gr/26qY3UCHX/IN7H+NS8ixzENMfXOD/CG7SDfe7TYBYAtvCE2jeSh5/qLOPX
+	nmnH/BgddTVIeoFZV8cFfgngF98dU2W0BRecM+TjOczDHpCKh+nblClsQzmv0mPZ18WHhFz6OS3yd
+	SDBRlVfQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <bage@debian.org>)
+	id 1xfQ3f-000J2T-22;
+	Sun, 20 Dec 2026 23:11:15 +0000
+From: Bastian Germann <bage@debian.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Bastian Germann <bage@debian.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH] arm64: dts: allwinner: a64: enable HDMI output on Pinebook
+Date: Mon, 21 Dec 2026 00:11:03 +0100
+Message-ID: <20261220231107.29000-1-bage@debian.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,175 +73,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 22:50:32 +0000
+Content-Transfer-Encoding: 8bit
+X-Debian-User: bage
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] arm64: dts: rockchip: unreferenced vcc5v0_otg leaves OTG host
-  without VBUS
-- [Medium] arm64: dts: rockchip: vcc_camera binds unrelated camera_rst
-  pinctrl
-- [Low] arm64: dts: rockchip: non-generic node name rk817-sound for
-  audio card
-- [Low] arm64: dts: rockchip: missing rockchip,hw-tshut-polarity on
-  tsadc
-- [Low] arm64: dts: rockchip: touchscreen node claims six unrelated pins
-  via tp_pins
-- [Low] arm64: dts: rockchip: combphy2 enabled with no enabled consumer
-- [Low] arm64: dts: rockchip: vdd_logic mixes off-in-suspend and
-  suspend-microvolt
---
+The Pinebook has a mini HDMI port connected to the SoC's HDMI output,
+but it is not wired up in the device tree. As a result, once Linux
+takes over from the bootloader the DRM driver does not probe the HDMI
+pipeline and the connected display goes dark.
 
-commit db0c7df145ade4999ccb31a5b61e5786a133f1cc
-Author: Philip <dieselnutjob@tuxtab.com>
+Describe the connector and enable the HDMI controller, using the
+vcc-hdmi rail (DLDO1) as supply. The internal eDP panel keeps using
+the separate mixer0 -> tcon0 pipeline, so both can work at the same
+time, as on other A64 boards such as the PineTab.
 
-arm64: dts: rockchip: Add Higole F8R tablet
+Signed-off-by: Bastian Germann <bage@debian.org>
+---
+ .../dts/allwinner/sun50i-a64-pinebook.dts     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-This commit adds the device tree for the Higole F8R RK3566 tablet and wires
-it into the Rockchip arm64 devicetree Makefile.
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts b/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
+index 86d44349e095..6a9f2c4f9643 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
+@@ -35,6 +35,17 @@ chosen {
+ 		stdout-path = "serial0:115200n8";
+ 	};
+ 
++	hdmi-connector {
++		compatible = "hdmi-connector";
++		type = "c";
++
++		port {
++			hdmi_con_in: endpoint {
++				remote-endpoint = <&hdmi_out_con>;
++			};
++		};
++	};
++
+ 	gpio-keys {
+ 		compatible = "gpio-keys";
+ 
+@@ -134,6 +145,17 @@ &ehci1 {
+ 	status = "okay";
+ };
+ 
++&hdmi {
++	hvcc-supply = <&reg_dldo1>;
++	status = "okay";
++};
++
++&hdmi_out {
++	hdmi_out_con: endpoint {
++		remote-endpoint = <&hdmi_con_in>;
++	};
++};
++
+ &mixer0 {
+ 	status = "okay";
+ };
+-- 
+2.47.3
 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts b/arch/ar=
-m64/boot/dts/rockchip/rk3566-higole-f8r.dts
-> new file mode 100644
-> index 0000000000000..1d00c761ffb49
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3566-higole-f8r.dts
-> @@ -0,0 +1,878 @@
-
-[ ... ]
-
-> +	/* camera power switch; kept on as on the factory firmware */
-> +	vcc_camera: regulator-vcc-camera {
-> +		compatible =3D "regulator-fixed";
-> +		enable-active-high;
-> +		gpio =3D <&gpio2 RK_PB1 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&camera_rst>;
-> +		regulator-name =3D "vcc_camera";
-> +		regulator-always-on;
-> +		regulator-boot-on;
-> +	};
-
-[Severity: Medium]
-Should vcc_camera bind a pinctrl group for GPIO2_B1 instead of camera_rst?
-
-camera_rst configures GPIO4_B1 and GPIO4_A6, so probing this always-on
-regulator permanently claims pinctrl ownership of two unrelated camera reset
-pins in pin_request(), causing any camera driver or overlay claiming them to
-fail with -EINVAL while leaving GPIO2_B1 unconfigured.
-
-[ ... ]
-
-> +	/*
-> +	 * 5V output to the USB OTG port. Not referenced on purpose: the
-> +	 * mainline usb2phy only offers an always-on phy-supply, which would
-> +	 * also drive VBUS while a charger is attached. Switch it on by hand
-> +	 * (or hook it to a role switch) when host mode on that port is needed.
-> +	 */
-> +	vcc5v0_otg: regulator-vcc5v0-otg {
-> +		compatible =3D "regulator-fixed";
-> +		enable-active-high;
-> +		gpio =3D <&gpio3 RK_PA5 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&vcc5v0_otg_en>;
-> +		regulator-name =3D "vcc5v0_otg";
-> +		regulator-min-microvolt =3D <5000000>;
-> +		regulator-max-microvolt =3D <5000000>;
-> +		vin-supply =3D <&dcdc_boost>;
-> +	};
-
-[Severity: Medium]
-Can vcc5v0_otg actually be switched on by hand for USB OTG host mode as the
-comment suggests?  Because usb_host0_xhci has dr_mode =3D "otg" with no VBUS
-supply reference, reg_fixed_voltage_probe() requests GPIO3_A5 with
-GPIOD_OUT_LOW and holds the line.
-
-Regulator sysfs attributes are read-only (DEVICE_ATTR_RO), and userspace GP=
-IO
-requests fail with -EBUSY while the fixed regulator driver owns the pin, so
-bus-powered OTG host devices get no 5V VBUS unless the regulator is unbound
-first.
-
-> +
-> +	rk817-sound {
-> +		compatible =3D "simple-audio-card";
-
-[Severity: Low]
-Devicetree conventions call for generic node names rather than chip-specific
-ones; should this node be named sound instead of rk817-sound?
-
-[ ... ]
-
-> +&combphy2 {
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Is combphy2 needed here?  Its only consumers in rk356x-base.dtsi (sata2_por=
-t0
-and pcie2x1) remain disabled, so enabling it probes rockchip_combphy_probe()
-and registers an unused PHY provider.
-
-[ ... ]
-
-> +			vdd_logic: DCDC_REG1 {
-> +				regulator-always-on;
-> +				regulator-boot-on;
-> +				regulator-min-microvolt =3D <500000>;
-> +				regulator-max-microvolt =3D <1350000>;
-> +				regulator-ramp-delay =3D <6001>;
-> +				regulator-initial-mode =3D <0x2>;
-> +				regulator-name =3D "vdd_logic";
-> +				regulator-state-mem {
-> +					regulator-off-in-suspend;
-> +					regulator-suspend-microvolt =3D <900000>;
-> +				};
-> +			};
-
-[Severity: Low]
-Why does vdd_logic specify regulator-suspend-microvolt alongside
-regulator-off-in-suspend?  regulator-suspend-microvolt is deprecated in the
-regulator binding, and __suspend_set_state() still invokes
-set_suspend_voltage() on a rail that is disabled in suspend.
-
-[ ... ]
-
-> +	tp {
-> +		/* copied from the BSP: touch pins plus other board pin defaults */
-> +		tp_pins: tp-pins {
-> +			rockchip,pins =3D <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<4 RK_PC4 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<3 RK_PB2 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<0 RK_PA0 RK_FUNC_GPIO &pcfg_output_low_pull_down>,
-> +					<3 RK_PA7 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<3 RK_PD7 RK_FUNC_GPIO &pcfg_pull_up>,
-> +					<4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_down>,
-> +					<0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
-> +		};
-> +	};
-
-[Severity: Low]
-Should the six pins not used by touchscreen@14 be split out of tp_pins?
-
-touchscreen@14 only uses GPIO0_B0 and GPIO0_C2, so bundling the other six
-board pins here gives the touchscreen device pinctrl ownership over them
-(blocking other consumers with -EINVAL) and ties their default configuration
-to whether the goodix driver binds.
-
-[ ... ]
-
-> +&tsadc {
-> +	/* tshut mode 0:CRU 1:GPIO; CRU reset as on the factory firmware */
-> +	rockchip,hw-tshut-mode =3D <0>;
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should tsadc also specify rockchip,hw-tshut-polarity?  rk356x-base.dtsi does
-not set a default, and rockchip_configure_from_dt() unconditionally checks
-for it regardless of tshut_mode, logging a boot-time dev_warn() fallback
-message on every boot.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220223720.4831=
-03-1-dieselnutjob@tuxtab.com?part=3D7
