@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758603;
-	b=WHrPpYP3ls6+TQW8Z8GOMu9GpZlXawyMQW9sdyK7Fyj3eE3ckuwA6EaU7qbdlsEa7PFb
-	 deEfM/VjddL9I/FcAHn7dLXfklCS4GlBrGITtVqbo33k2NmwV7U9Qqv+BUFCqFIiMxgXo
-	 RO8Iv2sCffGzUMcg21NAstSa0krBn/rPqBdivMEjSNBT/AdzHmc7ac3z3GddIUAVRwPOq
-	 3UTVeiSK7jmYFmLXKrQ64mlar2N7XNdQBbuRPJW4DharNPs3rvVkAHCCws2/OWspxJ/7g
-	 BiSC+5gY8Vol49lv7IfY2zn8FJ77vEidFc4MrzhT1oNItbZ8dZXB/jV1G6NAg+OeRHQ==
+	t=1797758694;
+	b=qnQND2U90hDgAhHPzRmVn4AbteXXl9C94P/7KFRVL3qWxUtvJQ+5nFUvhYBZoBupqiC3
+	 BM4gRfTrsvR8mDRQQFYy1r7sKwMNKSa2IoUHAf+LDRDBNfiLiCdnbWZFiBEvn3fWuOlly
+	 ny5dklK67n+2ge5t+jHpJiGefQrVGwq1sGb2A3z7HdaWmu+Ye39ILNEMxd7OOQsWzBM8C
+	 wZ1nQzas+OfNH8EuGsHbj5aCNy2YNFCG9u7nBuNPDaaievW61o2sO7AOc0dxfzh4RKnod
+	 9ZSfrG2tNjboWnVN7G47B8X2XrMxlDvXhN3a6A3Db2FhbbA7d7zvveaQKg33xUtwE2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758694;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0InlZA/xApDHZ8Vp04+wmfej86xkmB9wRiqXiQwG+vM=;
-	b=O0z16Fwt2/Ls+BQFBr5R/RITPDtuFsnC4fwhRwtXuk2MC/lJmPVSk1u/S3pMGfjiJzaQ
-	 COQYIknC6UZkgc0zi6dtEAJm0X2ssDNUKNXd+JyZg8hkfChEbP+g4rI7mMD4ZYl1r5m3B
-	 AiFWTFRga6ZhFaGs7yyy30yRS0yn2VAHm6JgIBeyxndQWb06dygQHDA/8SLLRRkQ7+fga
-	 n/L3HDLHtWzih7zZ5MarVL0aAeb74ruidit0xTYQjD2BocM6q143yJmURr0cw22eKWSAp
-	 igep/9Uj/nOxFOJPN0QBKWj5o3Pm0/9rGOXGk1JQt5S92Ly0YxoexN0VWC/GgMo3NCg==
+	bh=Vo5XFjHchp+QCkHUc1IpMOdLMpr7eOmT2Ix4nyq06K8=;
+	b=RDA8cw0c/avL9ZMA0GIWzFFjRjGccg4hGkrlO8LmPg96hmI92jnGaiL0n1q8CYvb+fux
+	 OGe1cwnQUeyyExoTFPvqsKudHhQEeiUWxq7JQnzkOOjTV9EB1qN6sMNZRULgLAhsyfeOj
+	 LEyrp3/LVExDGMr5rwgezHYMNsaK364auV9syeGU7Vk4VeHVbCM3HSTZFtHDCQM7pCz9e
+	 5n7/D7Ntj03scmfexdeIezWFO376Q0ecCNb16QJiN5Ud4KwONfMuqrhdvaPif9RwMYD8g
+	 nLZPc4Tot/isivnFPDFYIK8vyrfQkRiWxJhy9Har2Y3a42u4TsfzYsJODMQOgQkl2OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9Gbco1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tqit5h/K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8B3606A31A;
-	Sun, 20 Dec 2026 09:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF37B606A31A;
+	Sun, 20 Dec 2026 09:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ei9Gbco1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13051F000D9;
-	Sun, 20 Dec 2026 09:23:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tqit5h/K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BAF31F000D9;
+	Sun, 20 Dec 2026 09:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758602;
-	bh=0InlZA/xApDHZ8Vp04+wmfej86xkmB9wRiqXiQwG+vM=;
+	s=k20260515; t=1797758694;
+	bh=Vo5XFjHchp+QCkHUc1IpMOdLMpr7eOmT2Ix4nyq06K8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ei9Gbco1Nu7YbFUzLcDDbLJEkFkO1BgmbSor4lK3MK3jtKHTQ5UOYaIAyL16y15Uc
-	 AOt206+kcHkUoFFDTpZpe2/yzAPZUWWlvi2oHoJsxXucOy1ZETtCEt2D46iCYMDHUs
-	 ff/7xeozeXBaMJVaEKuAC7O+C4mD3BuPxVy6gxJSFCKXsDcoEqOlokL5ygnT/LFwx0
-	 XdUtQUm9SamdmWzGXSEH/MkEOkL8ySKbBT+pYj69roex5CBEPni+SYK8ICcE1voUWy
-	 xVjVi+hYyxv9HkyUH259IOtFY0g4IapOB4e01MLFL3jfsl+RR4dHCb0kT71xP4I5Ig
-	 vMdnYnijIH5tg==
-Message-ID: <sashiko-outbox-280220@kernel.org>
+	b=Tqit5h/KtJ0wPbsSLj9tr9ykrCB3bNBY7XA1YFQ+7M6jT8m1IMk0FXtqBJ16OrAzt
+	 /cjq6pdUIY9q7EuY34EuCY66EeqWGhkX6Jo9vzxTtT1PCa6qwaAeS5XkgyTpUQOjLr
+	 Fhjfs1k2TFSwMeLV2B7pzv8Qo7WhZltPKoQGEtKe4kQGB1nTbRpqu681GWBygfAtWB
+	 F3O/iAui6Bg5QNe9o7VWtke3KJ6wIIAybbaRZpFVNXoleAdk0L9ytvDkxulgoLUpis
+	 tac/g+NeAxrMghRtnN2luUiZtfd/p2nx77enZgXvP4ZDAyIQv+rWOSgugkVw2tAmN8
+	 BcGGX4hD/Y1Wg==
+Message-ID: <sashiko-outbox-280221@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] ASoC: codecs: Add Maxim MAX98505 speaker amplifier
- support
+Subject: Re: [PATCH 2/2] power: supply: max77843: Report wired charger state
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-asoc-max98505-v1-2-8ca5333fc93a@gmail.com>
-References: <20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com>
- <20261220-asoc-max98505-v1-2-8ca5333fc93a@gmail.com>
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261220-power-supply-max77843-charger-v1-2-693fe7c64583@gmail.com>
+References: <20261220-power-supply-max77843-charger-v1-0-693fe7c64583@gmail.com>
+ <20261220-power-supply-max77843-charger-v1-2-693fe7c64583@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,148 +60,66 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:23:22 +0000
+Date: Sun, 20 Dec 2026 09:24:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] ASoC: max98505: positional initializer in max98505_i2c_id table
-- [Low] ASoC: max98505: mixing guard(mutex) and goto rollback in
-  max98505_amp_event()
-- [Low] ASoC: max98505: max98505_dai_set_sysclk() rejects freq 0 with
-  -EINVAL
-- [Low] ASoC: max98505: 64-bit truncation before range check in
-  max98505_spk_vol_put()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] power: supply: max77843: max77843_chg_get_online() ignores
+  OTG boost mode
 --
 
-commit b7b46187daa89a8c9765519b910254235398b992
+commit 054384c85831fbcf46560527d1516b43dc9a54f5
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+power: supply: max77843: Report wired charger state
 
-This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D
-speaker amplifier over I2C, supporting I2S playback as a clock consumer,
-speaker volume control, and DAPM power management.
+This commit adds a read-only battery charger power supply driver for the
+Maxim MAX77843 PMIC that reports CHGIN status, battery health, charge
+state, and programmed currents using the shared charger regmap.
 
-> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
+> diff --git a/drivers/power/supply/max77843-charger.c b/drivers/power/supp=
+ly/max77843-charger.c
 > new file mode 100644
-> index 0000000000000..08947baec4e0b
+> index 0000000000000..94be5cb864651
 > --- /dev/null
-> +++ b/sound/soc/codecs/max98505.c
+> +++ b/drivers/power/supply/max77843-charger.c
 
 [ ... ]
 
-> +static int max98505_spk_vol_put(struct snd_kcontrol *kcontrol,
-> +				struct snd_ctl_elem_value *ucontrol)
+> +static int max77843_chg_get_online(struct max77843_charger *chg, int *va=
+l)
 > +{
-> +	struct snd_soc_component *comp =3D snd_kcontrol_chip(kcontrol);
-> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
-> +	unsigned int sel =3D ucontrol->value.integer.value[0];
+> +	unsigned int reg;
 > +	int ret;
 > +
-> +	if (sel > 31)
-> +		return -EINVAL;
-
-[Severity: Low]
-Can truncating ucontrol->value.integer.value[0] to unsigned int let
-out-of-range 64-bit values bypass the bounds check?
-
-With the default CONFIG_SND_CTL_INPUT_VALIDATION=3Dn, snd_ctl_elem_write()
-passes the raw signed long straight to kctl->put().  On 64-bit kernels,
-values whose lower 32 bits fall in 0..31 wrap into range and update
-max98505->volume instead of returning -EINVAL.
-
-Validating the value as a signed long against 0..31 before narrowing
-avoids this.
-
-[ ... ]
-
-> +static int max98505_amp_event(struct snd_soc_dapm_widget *w,
-> +			      struct snd_kcontrol *kcontrol, int event)
-> +{
-> +	struct snd_soc_component *comp =3D snd_soc_dapm_to_component(w->dapm);
-> +	struct max98505_priv *max98505 =3D snd_soc_component_get_drvdata(comp);
-> +	unsigned int mask =3D MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK;
-> +	int ret;
-> +
-> +	guard(mutex)(&max98505->lock);
-> +	if (event =3D=3D SND_SOC_DAPM_PRE_PMD)
-> +		return max98505_amp_disable(max98505);
-> +
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R02D_GAIN,
-> +				 MAX98505_SPK_GAIN_MASK, max98505->volume);
+> +	ret =3D regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_00, &reg);
 > +	if (ret)
-> +		goto rollback;
+> +		return ret;
 > +
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
-> +				 mask, mask);
-> +	if (ret)
-> +		goto rollback;
+> +	*val =3D FIELD_GET(MAX77843_CHG_CHGIN_DTLS_MASK, reg) =3D=3D
+> +	       MAX77843_CHG_CHGIN_DTLS_VALID;
 > +
-> +	ret =3D regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE,
-> +			   MAX98505_EN_MASK);
-> +	if (ret)
-> +		goto rollback;
-> +
-> +	max98505->active =3D true;
-> +	return 0;
-> +
-> +rollback:
-> +	if (max98505_amp_disable(max98505))
-> +		dev_err(max98505->dev, "Failed to shut down amplifier\n");
-> +	return ret;
-> +}
-
-[Severity: Low]
-This isn't a bug, but max98505_amp_event() mixes guard(mutex) with
-goto-based error unwinding in the same function.  Factoring the power-up
-sequence into a helper or using explicit mutex_lock() and mutex_unlock()
-avoids mixing cleanup styles.
-
-[ ... ]
-
-> +static int max98505_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id,
-> +				   unsigned int freq, int dir)
-> +{
-> +	struct max98505_priv *max98505 =3D
-> +		snd_soc_component_get_drvdata(dai->component);
-> +
-> +	if (dir !=3D SND_SOC_CLOCK_IN || clk_id)
-> +		return -EINVAL;
-> +
-> +	switch (freq) {
-> +	case 6000000:
-> +	case 11289600:
-> +	case 12000000:
-> +	case 12288000:
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	max98505->sysclk =3D freq;
 > +	return 0;
 > +}
 
-[Severity: Low]
-Should max98505_dai_set_sysclk() accept freq =3D=3D 0 as a no-op instead of
-returning -EINVAL?
+[Severity: Medium]
+Can max77843_chg_get_online() falsely report the charger as online when
+OTG VBUS boost is active?
 
-Machine drivers such as simple_util_shutdown() call
-snd_soc_dai_set_sysclk(codec_dai, 0, 0, ...) on stream shutdown to reset
-the clock.  Returning -EINVAL causes snd_soc_dai_set_sysclk() ->
-snd_soc_ret() to log a spurious dev_err() on every stream close.
+When a USB host cable is attached, max77843_charger_set_otg_vbus() in
+drivers/extcon/extcon-max77843.c writes MAX77843_CHG_OTG_MASK |
+MAX77843_CHG_BOOST_MASK to MAX77843_CHG_REG_CHG_CNFG_00 on the shared
+charger regmap.
 
-[ ... ]
+Because OTG boost drives 5V from the battery onto CHGIN/VBUS, checking
+only CHGIN_DTLS can report online as 1 while the PMIC is discharging the
+battery to power a USB peripheral.  The sibling max77759_charger.c
+driver gates get_online() on buck mode for this reason.
 
-> +static const struct i2c_device_id max98505_i2c_id[] =3D {
-> +	{ "max98505" },
-> +	{ }
-> +};
-
-[Severity: Low]
-This isn't a bug, but new struct i2c_device_id entries should use named
-initializers ({ .name =3D "max98505" }).
+Reading MAX77843_CHG_REG_CHG_CNFG_00 here and returning 0 when OTG or
+boost mode is set would avoid false online reports while keeping the
+driver read-only.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-asoc-max98=
-505-v1-0-8ca5333fc93a@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-power-supp=
+ly-max77843-charger-v1-0-693fe7c64583@gmail.com?part=3D2
