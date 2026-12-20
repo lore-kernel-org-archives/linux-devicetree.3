@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776947;
-	b=H+AAIf8ZzdoFS32KbUDrv6GNg+M7baMPl+meLEiNNJwfO3JyTPIpK8s1/cIho1VfwjFZ
-	 FgYkx9SjP8FjVB6Pty8zOfh71619t1JXsEScKoe4cXGVJ/Qa67w5nRu/vfTTNrGqp91aB
-	 sSjWBuHWlbMBadUjBYDJKSzyT8mXJHY8OlxLWqxilJr3j+RBZEAzb/byLuLPgm8m2oRZr
-	 Q6P4kf8ct0u5B/xVIUe1M1mn1eqvbVNIbtkv/rGM54+qx+2gwTlPR9+8SiQKBhC0vqsCf
-	 0sLpve6ZVOkwW9WQzpFMpGhlmBPYHGvVUdaqB6RkQ/oWLSe1JL51W7z0i8DJTZdOpjA==
+	t=1797777045;
+	b=gwEx/nfn9vrrMMJSoWNT4kzvNQsCEY7yYrhlFuaDGMQqQlMVD3+gVFnlUrq5hh/vOYb8
+	 v3Aus01ZF4PUf6UocYBODHrvZ3wagWB59RCpeIUVHFPhOVT7qybd5ow08KMJQT/JJ95P+
+	 RNWOtMGo5xiaG7VCZjN3a+b79DZiVAmR39jUGK9ON1MygYlFAXlZ7xhyWN3IDfghGeCba
+	 fwg5lI6D9SRTAELh96J8YhCOPdXAxOts1VVCd0gneCc1gawGFIN0G9UVoNiONY630FH3/
+	 7yi34Huie8PB76WBsffAZcFRlGeT28cGkQAchEYHNGyNBQNFtoEPWBWJE/hr/ummUNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776947;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BzMdjfka4o77Mq5ueaer7djEtR0TvKt8QZPkyF2i/+o=;
-	b=aYT0c+9haFwChEpypzWmc/yrjw4AMVzANwoGveaZG0WhLvVnV1JVhASJpkDtlZ26yph0
-	 WRQuwN6+He1Z4OzdywF2lfQ17WVjj9XZ3Njj2vw0qw9YZAaYrvd25XAB198JXSVk4N90K
-	 yXf+uuctHYqALDIGlDq7Q8ngFxzOOUVPqmMl8VAX5WbGvtb0YyZ4WUo1RfdFj/uLcLwYF
-	 YY0J8ztkt7L0oE8EmJjnzU8qLq1b8JoiENVIWFI+MgjE4o6xwtDksMtLj2imOEWkih9ts
-	 sMjCDBBcibxupT+jw5sb4Tqu6XQhYwDoFYsVeT5qG/79WfcA2quT5vwI8Bo4aJti7BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777045;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
+	b=BCmjW8uMcAuHTLskou3Yw/optKEbn5ZqVNSqFS0bhA1OsDoWsZMmvs1YgyW0ntCXI9Mo
+	 dEcB8b6hvMPmBOUeaPOEKhYRJe1VSJETyl4bUMUeF6E2kkVbqo7FMy+svrBw2R/yu0Hzr
+	 NNFAn0rFHHwygjihlXKsoJghm+XxZyfVr+wz7VrBoiS2oKmSQfJk7NcLJA+xTzWapTwMP
+	 a7IBLLVd1+f3p6/KmZVf4dRncAgY58CJiH7VHtj9GHmYtoZp2WB5FwIWNxfcRoN3WbYSE
+	 6pD76SvcOSULAMfy9S2MPV2AnOLsJwvVt4v0abuhOj+L2sTQu3enRXGkSJn45G06ruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="1nClo/E0";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B2A/XZYJ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA758606A31A;
-	Sun, 20 Dec 2026 14:29:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA758606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74809606A325;
+	Sun, 20 Dec 2026 14:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=1nClo/E0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=BzMdjfka4o77Mq5ueaer7djEtR0TvKt8QZPkyF2i/+o=; b=1nClo/E0hxmEMx2cD8YJj1ngcX
-	NSG5yujas1YxixKh37bW0LNVR8hWkEkv/ZqHtq39RGCFrtgAztVXpd5DsJAr0nsS3fxzYUeCmGm+m
-	wqwTcX5Ndw6nEeEY3Xy7aqJ67VTw88M/Hyyx5otlANh13FkpWb8J5YScDJLGY3BypOXw=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfHu4-006FGR-LC; Sun, 20 Dec 2026 15:28:48 +0100
-Date: Sun, 20 Dec 2026 15:28:48 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Subject: Re: [PATCH iwl-next v5 2/4] e1000: use phylink for a CE4100 fixed
- link
-Message-ID: <3a0fb2dc-4ed7-4f84-9866-96fc5bd8acac@lunn.ch>
-References: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
- <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2A/XZYJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC91F000E8;
+	Sun, 20 Dec 2026 14:30:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797777045;
+	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=B2A/XZYJEUrUXs/ClrDF/FekcznJ+pJGXy1TOpeRxxcPHNKLJHI48p0ZN9dqkR5Bi
+	 tD1DSgTrtUOpdJvZveMYPUxWWVo9WO3DK1ZNfpqdDz9dGgR+bruI+TF8Yjb4RyTiO/
+	 eyJfq7tjRqdxd+q0uBea1APWk/u3f85RjK0E+x8VCRM8/Q+mel8PTyOFYoVVeBNVyB
+	 G7C+Vr1bQ36THi37Wzkjm79Db79VbjdvahWnyD4lfHnv6IuXuKQ6C6Eo1d1IQr73Yh
+	 jDRR+WMRSym6AXR/O7vh+94IvAjNqS0IdOdnPSorQrYCOaxVlUegPDz/ojzKI4AFhS
+	 na9NOz2Q6Ga4A==
+Date: Sun, 20 Dec 2026 14:30:35 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org, David
+ Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
+Message-ID: <20261220143035.3c3a7291@jic23-hlaptop>
+In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+	<20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -74,315 +65,312 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-e1000-phylink-v5-2-61d881e9e2c7@telaak.dev>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
->  static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
->  {
-> +	/* Under phylink the MAC has no PHY of its own to loop back
-> +	 * through, so the test is skipped and reports a pass.
-> +	 */
+On Sun, 20 Dec 2026 01:20:08 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
-Nitpick: This sentence suggests the problem is phylink. However, that
-is not strictly true. It is that you only use phylink when there is a
-fixed-link, and a fixed-link does not support loopback. Maybe
-something like:
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC
+> with the register map and the SPI protocol of the AD5758. The
+> differences handled here:
+> 
+> - 14-bit resolution; the DAC code is left-justified in the 16-bit
+>   register field.
+> - No dc-to-dc converter. The output function is selected with
+>   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
+>   24 mA.
+> - The SPI CRC is enabled after reset and is kept enabled, so every
+>   frame carries a CRC-8. The CRC of the readback frame is not checked,
+>   because it covers the live FAULT pin status. The AD5758 keeps the
+>   CRC disabled as before.
+> - The reset line is handled through the reset controller framework,
+>   with the software reset as fallback.
+> - The avdd1, avdd2, avss and vlogic supplies are enabled at probe.
+> - The DAC input register is written before the output is enabled, with
+>   the code for 0 V or 0 mA. The data sheet asks for this write in the
+>   power-up sequence; without it the output on the evaluation board was
+>   -10.69 V or 25.72 mA until the first write from user space. The
+>   AD5758 sequence is not changed.
+> 
+> The parsing of adi,slew-time-us moves into a helper, as the property
+> applies to both devices.
+> 
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+Various comments inline.  Whilst I tried to not repeat too much of what
+Andy said there may be some duplicates!
 
-/* Currently phylink is only used when there is a fixed link. As such,
- * the MAC has no PHY of its own to loop back through, so the test is
- * skipped and reported as passed.
- */
+Jonathan
 
-Maybe in the future the code will get generalised, so that PHYs can be
-supported as well using phylink. At that point this code will need
-some changes, both nothing serious.
-
-> @@ -1470,6 +1496,13 @@ static int e1000_loopback_test(struct e1000_adapter *adapter, u64 *data)
->  static int e1000_link_test(struct e1000_adapter *adapter, u64 *data)
->  {
->  	struct e1000_hw *hw = &adapter->hw;
+> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
+> index b88e1b1e528c..8199a9c37270 100644
+> --- a/drivers/iio/dac/ad5758.c
+> +++ b/drivers/iio/dac/ad5758.c
+> @@ -1,17 +1,20 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  /*
+> - * AD5758 Digital to analog converters driver
+> + * AD5758 and AD5413 Digital to analog converters driver
+>   *
+>   * Copyright 2018 Analog Devices Inc.
+>   *
+> - * TODO: Currently CRC is not supported in this driver
+> + * TODO: Currently CRC is not supported for the AD5758
+>   */
+>  #include <linux/bsearch.h>
+> +#include <linux/crc8.h>
+>  #include <linux/delay.h>
+>  #include <linux/kernel.h>
+>  #include <linux/math64.h>
+>  #include <linux/module.h>
+>  #include <linux/property.h>
+> +#include <linux/regulator/consumer.h>
+> +#include <linux/reset.h>
+>  #include <linux/spi/spi.h>
+>  #include <linux/unaligned.h>
+>  #include <linux/gpio/consumer.h>
+> @@ -19,6 +22,8 @@
+>  #include <linux/iio/iio.h>
+>  #include <linux/iio/sysfs.h>
+>  
+> +#include <dt-bindings/iio/addac/adi,ad74413r.h>
 > +
-> +	/* Under phylink the MAC's link is forced; ask phylink */
+>  /* AD5758 registers definition */
+>  #define AD5758_NOP				0x00
+>  #define AD5758_DAC_INPUT			0x01
+> @@ -91,19 +96,47 @@
+>  #define AD5758_WR_FLAG_MSK(x)		(0x80 | ((x) & 0x1F))
+>  
+>  #define AD5758_FULL_SCALE_MICRO	65535000000ULL
+> +#define AD5413_FULL_SCALE_MICRO	16383000000ULL
 
-I would prefer to try to keep the code generic where possible, don't
-make the assumption that a fixed-link is used, if there is a generic
-solution which would work in the future with a real PHY.
+Use some the multipliers to reduce zeros that need counting.  MICRO_PER_...
 
-phylink manages the carrier. It will set it up, independent of
-fixed-link, a PHY, or SFP etc. So generic implementation would be to
-use netif_carrier_ok()
 
-> +	if (adapter->phylink) {
-> +		*data = !READ_ONCE(adapter->phylink_up);
-> +		return *data;
+> +
+> +/* CRC-8 polynomial x^8 + x^2 + x + 1 */
+> +#define AD5758_CRC8_POLY	0x07
+
+Just put that inline at the call. It's not much use having the define.
+
+> @@ -712,12 +803,64 @@ static int ad5758_find_out_range(struct ad5758_state *st,
+>  	return -EINVAL;
+>  }
+>  
+> +static void ad5758_parse_slew_time(struct ad5758_state *st)
+> +{
+> +	unsigned int tmp;
+> +	int ret;
+> +
+> +	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
+> +	if (ret) {
+> +		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
+> +		st->slew_time = 0;
+
+Use a device_property_present() check for this. There are lots of other
+possible errors that we want to return error on that aren't simply it isn't
+there and we should use the default.
+
+> +	} else {
+> +		st->slew_time = tmp;
 > +	}
-
-> +/**
-> + * e1000_setup_forced_link - force the MAC to the link phylink resolved
-> + * @hw: Struct containing variables accessed by shared code
-> + *
-> + * phylink owns the link, so set speed, duplex and link up in the MAC from
-> + * what it last reported rather than from autonegotiation.
-> + *
-> + * Return: E1000_SUCCESS, or the error from setting flow control.
-> + */
-> +s32 e1000_setup_forced_link(struct e1000_hw *hw)
-
-There is a bit of a naming problem here.
-
-"Forced" generally means autoneg has been turned off, and the user has
-picked a link mode. Both the MAC and the PHY are forced into that link
-mode, without asking the link partner. phylink supports this, it is
-just another way ksetting_set() can be used.
-
-The MAC sees no actual difference between a user forcing the
-configuration, or autoneg. phylink tells the MAC what to do in both
-setups. Fixed link also makes no difference. The MAC should not need
-to do anything different due to a fixed link, phylink will tell the
-MAC how to configure itself, just the same as if there was a PHY.
-
-So i suggest you drop the _forced_ from the name here. Nothing is
-being forced, this is just the way the MAC should be configured.
-
-> +	switch (hw->forced_speed) {
-> +	case SPEED_1000:
-> +		ctrl |= E1000_CTRL_SPD_1000;
-> +		break;
-> +	case SPEED_100:
-> +		ctrl |= E1000_CTRL_SPD_100;
-> +		break;
-> +	default:
-> +		ctrl |= E1000_CTRL_SPD_10;
-> +		break;
-> +	}
-> +
-> +	if (hw->forced_full_duplex)
-> +		ctrl |= E1000_CTRL_FD;
-> +
-> +	ew32(CTRL, ctrl);
-> +	E1000_WRITE_FLUSH();
-> +
-> +	e1000_config_collision_dist(hw);
-> +
-> +	return e1000_force_mac_fc(hw);
-
-And drop all the _force from these.
-
 > +}
 > +
->  /**
->   * e1000_setup_copper_link - phy/speed/duplex setting
->   * @hw: Struct containing variables accessed by shared code
-> @@ -2375,6 +2433,12 @@ s32 e1000_check_for_link(struct e1000_hw *hw)
->  	s32 ret_val;
->  	u16 phy_data;
->  
-> +	/* phylink tracks the link, with no PHY access from here */
-> +	if (e1000_uses_phylink(hw)) {
-> +		hw->get_link_status = false;
-> +		return E1000_SUCCESS;
-> +	}
-
-Again, the generic solution is netif_carrier_ok() when phylink is in
-use.
-
-> @@ -2787,6 +2851,9 @@ s32 e1000_read_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 *phy_data)
->  	u32 ret_val;
->  	unsigned long flags;
->  
-> +	if (e1000_uses_phylink(hw))
-> +		return -E1000_ERR_PHY;
-> +
-
-Taking a quick look at the code, most callers of e1000_read_phy_reg()
-don't actually look at the return value. Maybe you should also set
-*phy_data to a value. 0xffff would be consistent with there not
-actually being a PHY.
-
-But i also think you need to see where the calls are coming
-from. e1000_get_regs() in the ethtool code you don't need to worry
-about too much. But calls from other places suggests you have some
-holes in your phylink conversion.
-
-> @@ -2924,6 +2991,9 @@ s32 e1000_write_phy_reg(struct e1000_hw *hw, u32 reg_addr, u16 phy_data)
->  	u32 ret_val;
->  	unsigned long flags;
->  
-> +	if (e1000_uses_phylink(hw))
-> +		return -E1000_ERR_PHY;
-
-Maybe add a netdev_warn_once() here. Any writes the to PHY suggests
-you are missing something in your phylink conversion.
-
-> +	/* phylink does not report a link it still has after a reset */
-
-How disruptive is a reset? Maybe you need to call phylink_stop()
-before the reset and phylink_start() after? That will then trigger
-phylink calling into the MAC driver to tell it how it should be
-configured.
-
-> +static void e1000_mac_link_down(struct phylink_config *config,
-> +				unsigned int mode, phy_interface_t interface)
+> +static int ad5758_parse_ch_func(struct ad5758_state *st)
 > +{
-> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
-> +	struct e1000_hw *hw = &adapter->hw;
+> +	int ret;
 > +
-> +	mutex_lock(&adapter->phylink_lock);
-> +	WRITE_ONCE(adapter->phylink_up, false);
-> +	WRITE_ONCE(adapter->link_speed, 0);
-> +	WRITE_ONCE(adapter->link_duplex, 0);
-> +	ew32(TCTL, er32(TCTL) & ~E1000_TCTL_EN);
-> +	mutex_unlock(&adapter->phylink_lock);
+> +	ret = device_property_read_u32(&st->spi->dev, "adi,ch-func",
+> +				       &st->ch_func);
+> +	if (ret)
+> +		return dev_err_probe(&st->spi->dev, ret,
+> +				     "Missing \"ch-func\" property\n");
 
-mutex locks, plus WRITE_ONCE suggests there is something wrong. What
-is accessing these members without taking the locks?
+It failed but we have no idea if that is is because it was missing.
+Might be there, but not a u32 for instance.
 
-> +static void e1000_mac_link_up(struct phylink_config *config,
-> +			      struct phy_device *phy, unsigned int mode,
-> +			      phy_interface_t interface, int speed, int duplex,
-> +			      bool tx_pause, bool rx_pause)
-> +{
-> +	struct e1000_adapter *adapter = e1000_from_phylink(config);
-> +	struct e1000_hw *hw = &adapter->hw;
 > +
-> +	mutex_lock(&adapter->phylink_lock);
-> +	hw->forced_speed = speed;
-> +	hw->forced_full_duplex = duplex == DUPLEX_FULL;
-
-> +	if (tx_pause && rx_pause)
-> +		hw->fc = E1000_FC_FULL;
-> +	else if (tx_pause)
-> +		hw->fc = E1000_FC_TX_PAUSE;
-> +	else if (rx_pause)
-> +		hw->fc = E1000_FC_RX_PAUSE;
-> +	else
-> +		hw->fc = E1000_FC_NONE;
-
-Please double check this. It might be correct, but i cannot say
-without more checking. Generally, phylink resolves pause to the two
-bits you need to write into the hardware. No further processing is
-required. Now it could be this hardware is odd, and this is
-correct. I've no idea. But pause is often wrong, so it would be good
-to verify this.
-
-Maxime was also shown that a number of Intel drivers get pause
-wrong. So don't assume the current code is correct.
-
-> +static int e1000_phylink_init(struct e1000_adapter *adapter)
-> +{
-> +	struct device_node *np = adapter->pdev->dev.of_node;
-> +	struct phylink_config *config = &adapter->phylink_config;
-> +	struct e1000_hw *hw = &adapter->hw;
-> +	phy_interface_t interface;
-> +	struct phylink *phylink;
-> +
-> +	if (!np || !of_phy_is_fixed_link(np))
+> +	switch (st->ch_func) {
+> +	case CH_FUNC_VOLTAGE_OUTPUT:
+> +		st->out_range = st->chip->voltage_range;
 > +		return 0;
-> +
-> +	if (of_get_phy_mode(np, &interface) ||
-> +	    !phy_interface_mode_is_rgmii(interface)) {
-> +		e_dev_err("phy-mode must be an rgmii mode\n");
-> +		return -EINVAL;
+> +	case CH_FUNC_CURRENT_OUTPUT:
+> +		st->out_range = st->chip->current_range;
+> +		return 0;
+> +	default:
+> +		return dev_err_probe(&st->spi->dev, -EINVAL,
+> +				     "Invalid \"ch-func\" value %u\n",
+> +				     st->ch_func);
+> +	}
+> +}
+
+>  
+> @@ -789,15 +924,17 @@ static int ad5758_init(struct ad5758_state *st)
+>  {
+>  	int regval, ret;
+>  
+> -	st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
+> -						 GPIOD_OUT_HIGH);
+> -	if (IS_ERR(st->gpio_reset))
+> -		return PTR_ERR(st->gpio_reset);
+> +	if (!st->chip->reset_use_reset_ctrl) {
+> +		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
+> +							 GPIOD_OUT_HIGH);
+
+Andy raised this. Flip to the reset controller approach with fallback to software
+reset.  If it turns out there is a corner case this breaks on the older device
+(would probably be a path to getting that hardware wedged so software reset isn't enough)
+then we can strengthen the Kconfig dependencies to ensure we have the reset stuff
+available.
+
+> +		if (IS_ERR(st->gpio_reset))
+> +			return PTR_ERR(st->gpio_reset);
+> +	}
+>  
+>  	/* Disable CRC checks */
+>  	if (!st->chip->uses_crc) {
+>  		ret = ad5758_crc_disable(st);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  	}
+>  
+> @@ -809,7 +946,7 @@ static int ad5758_init(struct ad5758_state *st)
+>  	/* Disable CRC checks */
+>  	if (!st->chip->uses_crc) {
+>  		ret = ad5758_crc_disable(st);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  	}
+>  
+> @@ -830,12 +967,12 @@ static int ad5758_init(struct ad5758_state *st)
+>  	if (st->chip->has_dcdc) {
+>  		/* Set the dc-to-dc current limit */
+>  		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+>  
+>  		/* Configure the dc-to-dc controller mode */
+>  		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
+> -		if (ret < 0)
+> +		if (ret)
+>  			return ret;
+
+These look like worthy cleanup, but need to be in a precursor patch.
+
+>  	}
+>  
+> @@ -856,6 +993,15 @@ static int ad5758_init(struct ad5758_state *st)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> +	if (st->chip->write_dac_before_enable) {
+> +		/* Without this write the output is wrong until the first one */
+> +		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
+> +					   ad5758_zero_code(st) <<
+> +					   ad5758_data_shift(st));
+
+I'd go long on the line above.  We are a bit flexible in IIO these
+days and where readability is improved it is fine to go above 80 chars.
+
+> +		if (ret)
+> +			return ret;
 > +	}
 > +
-> +	config->dev = &adapter->netdev->dev;
-> +	config->type = PHYLINK_NETDEV;
-> +	config->mac_managed_pm = true;
-> +	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE | MAC_10 |
-> +				   MAC_100 | MAC_1000FD;
-> +	phy_interface_set_rgmii(config->supported_interfaces);
+>  	/* Enable VIOUT */
+>  	return ad5758_spi_write_mask(st, AD5758_DAC_CONFIG,
+>  				     AD5758_DAC_CONFIG_OUT_EN_MSK,
+> @@ -894,11 +1040,23 @@ static int ad5758_probe(struct spi_device *spi)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	if (st->dc_dc_mode == AD5758_DCDC_MODE_DPC_VOLTAGE)
+> +	if (ad5758_is_voltage_out(st))
+>  		indio_dev->channels = ad5758_voltage_ch;
+>  	else
+>  		indio_dev->channels = ad5758_current_ch;
+>  
+> +	if (st->chip->num_supplies) {
+
+I suspect with the older part having supplies this will go away as both
+will need to call this stuff.
+
+> +		ret = devm_regulator_bulk_get_enable(&spi->dev,
+> +						     st->chip->num_supplies,
+> +						     st->chip->supply_names);
+> +		if (ret)
+> +			return dev_err_probe(&spi->dev, ret,
+> +					     "Failed to enable supplies\n");
+> +	}
 > +
-> +	phylink = phylink_create(config, of_fwnode_handle(np), interface,
-> +				 &e1000_phylink_mac_ops);
-> +	if (IS_ERR(phylink))
-> +		return PTR_ERR(phylink);
+> +	if (st->chip->uses_crc)
+> +		crc8_populate_msb(ad5758_crc8_table, AD5758_CRC8_POLY);
+
+If you have multiple instances of the device, one happens here?
+There is the ONCE framwork to deal with these effectively static tables
+that we runtime initialize.
+
 > +
-> +	adapter->phylink = phylink;
-> +	hw->forced_speed = SPEED_1000;
-> +	hw->forced_full_duplex = true;
-> +	hw->autoneg = 0;
-> +	adapter->fc_autoneg = 0;
-> +	hw->fc = E1000_FC_NONE;
+>  	ret = ad5758_init(st);
+>  	if (ret < 0) {
+>  		dev_err(&spi->dev, "AD5758 init failed\n");
+> @@ -913,17 +1071,46 @@ static const struct ad5758_chip_info ad5758_chip_info = {
+>  	.realbits = 16,
+>  	.full_scale_micro = AD5758_FULL_SCALE_MICRO,
+>  	.has_dcdc = true,
+> -	.uses_crc = false,
 
-I would actually set these to SPEED_UNKNOWN, DUPLEX_UNKNOWN etc. If
-anything is accessing them before e1000_mac_link_up() is called, that
-code is broken, and you want to know.
+Feels spurious..  If you want to rely on it being zero due to c structure init
+rules, then push that to the patch that introduces it.  I think it probably adds
+just enough 'documentation' value to keep it here though.
 
-> @@ -1414,6 +1596,13 @@ int e1000_open(struct net_device *netdev)
->  	/* fire a link status change interrupt to start the watchdog */
->  	ew32(ICS, E1000_ICS_LSC);
->  
-> +	if (adapter->phylink) {
-> +		mutex_lock(&adapter->phylink_lock);
-> +		adapter->phylink_tx = true;
 
-What exactly does phylink_tx mean?
-
-You don't actually start transmitting packets until you get
-carrier. phylink will call mac_link_up() when everything is ready.
-
-> @@ -1453,6 +1642,9 @@ int e1000_close(struct net_device *netdev)
->  	set_bit(__E1000_DOWN, &adapter->flags);
->  	clear_bit(__E1000_RESETTING, &adapter->flags);
->  
-> +	if (adapter->phylink)
-> +		phylink_stop(adapter->phylink);
+> +};
 > +
-
-You call phylink_start() while holding phylink_lock. But you don't
-hold the lock when calling phylink_stop()? That seems odd.
-
-> @@ -2397,6 +2589,9 @@ bool e1000_has_link(struct e1000_adapter *adapter)
->  	struct e1000_hw *hw = &adapter->hw;
->  	bool link_active = false;
+> +static const char * const ad5413_supply_names[] = {
+> +	"avdd1",
+> +	"avdd2",
+> +	"avss",
+> +	"vlogic",
+> +};
+> +
+> +static const struct ad5758_chip_info ad5413_chip_info = {
+> +	.name = "ad5413",
+> +	.realbits = 14,
+> +	.full_scale_micro = AD5413_FULL_SCALE_MICRO,
+> +	.uses_crc = true,
+> +	.reset_use_reset_ctrl = true,
+> +	.write_dac_before_enable = true,
+> +	.supply_names = ad5413_supply_names,
+> +	.num_supplies = ARRAY_SIZE(ad5413_supply_names),
+> +	.voltage_range = {
+> +		.reg = AD5758_RANGE_PLUSMINUS_10V,
+> +		.min = -10500000,
+> +		.max = 10500000,
+> +	},
+> +	.current_range = {
+> +		.reg = AD5758_RANGE_0mA_24mA,
+> +		.min = 0,
+> +		.max = 24000,
+> +	},
+>  };
 >  
-> +	if (adapter->phylink)
-> +		return READ_ONCE(adapter->phylink_up);
-
-Another place for checking the carrier.
-
->  	/* for non-gigabit speeds, just fix the interrupt rate at 4000 */
-> -	if (unlikely(adapter->link_speed != SPEED_1000)) {
-> +	if (unlikely(READ_ONCE(adapter->link_speed) != SPEED_1000)) {
->  		new_itr = 4000;
->  		goto set_itr_now;
->  	}
-
-It appears to me, this is an existing problem. adapter->link_speed is
-set by e1000_get_speed_and_duplex(), which is called from a few
-different locations. There is no clear locking scheme. So you might
-want to add the READ_ONCE/WRITE_ONCE calls in a preparation patch,
-which will make your phylink conversion patch smaller.
-
-> @@ -3602,15 +3797,20 @@ void e1000_update_stats(struct e1000_adapter *adapter)
->  	struct net_device *netdev = adapter->netdev;
->  	struct e1000_hw *hw = &adapter->hw;
->  	struct pci_dev *pdev = adapter->pdev;
-> +	u16 link_speed, link_duplex;
->  	unsigned long flags;
->  	u16 phy_tmp;
+>  static const struct spi_device_id ad5758_id[] = {
+>  	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
+> +	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(spi, ad5758_id);
 >  
->  #define PHY_IDLE_ERROR_COUNT_MASK 0x00FF
->  
-> +	/* phylink may change these while the watchdog runs */
+>  static const struct of_device_id ad5758_of_match[] = {
+>  	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
+> +	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
 
-I'm not sure this is actually phylink specific. It probably could
-happen with the existing driver. So again, make this part of a
-preparation patch.
+Numeric order for these tables.
 
-> @@ -4904,8 +5106,12 @@ static void __e1000_vlan_mode(struct e1000_adapter *adapter,
->  			      netdev_features_t features)
->  {
->  	struct e1000_hw *hw = &adapter->hw;
-> +	bool phylink = adapter->phylink;
->  	u32 ctrl;
->  
-> +	/* phylink's link-up rewrites CTRL too */
-> +	if (phylink)
-> +		mutex_lock(&adapter->phylink_lock);
-
-Does this need to be conditional? Can you just take the lock in all
-cases? That keeps the code simpler.
-
-	Andrew
+>  	{ }
+>  };
