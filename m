@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797764459;
-	b=VDJXxynLJcKX2Ftq+R4Efef9jkScVWeWc/XcDHlvs5pNBebDG7G3zFadnOZIb1zNiY4r
-	 pil7z4IfQdSSLinwV4eWLucgU/XkeIVomgkb5TcC5AQDDGE14S8nhdxDHS3A0bLqu7QTZ
-	 YiAcptkD3RQhBX+LmykcDNOfjCRd8ZJ5Mi76KINK42JMUJFluCZQiKZoi6pq9/84S1bPM
-	 eHVvC8DManGnh8gjtQUlOZAqq/jx0liArthyrF7vE7dTfOIKIoZSSKjaRne8+qiO8lp20
-	 Ves1DFQKvjtRtDN8xSjZM52ebjB2wmgkZiyb/TQeb+S7qnsJCrdPrvhX44KL7fYbSlg==
+	t=1797764735;
+	b=Qq07GKOAmGHeapEM5Zxz7QEuTI8A5KeRSJevgpfWtIB7Oz4hIBtllCpmjdxKLLhPmFI1
+	 Ze9AU4vqJkKcjj/Yv7DD5u9Bld9C9FDy3jYRwBL3vpnRhJyTqoE/GtnYcne+eAOxd9b8w
+	 hpQTdz2pxLhLyYS/LGXqkhekA3lAeXHpzlYq7jp6scB37uWk2sJirzF8IFb+8cqFKRZfz
+	 6iVOn7zl/0KdXhmxAvL6rAfBOe+Nz03HDcEqBz6dHDuyIgUV+5Ij9XHTQv2gyLCgqh7sc
+	 9jIrn4cvrwUPD3jV7B/kPT+Xrrbi5Ih9k6T/Cf61aTSjZM8lJuGEqNHIYaCeUvfjocw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797764459;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=piDsoBG2/oSOrbnno2PIkyYUdJ0HMXiqG1uZJ6AIBuc=;
-	b=tdNZa5+60GqyVR87TEZSDkOMa2PLjNprPV13Bv4yiizm2p+Irds34rgfdRkw6NxF10+u
-	 qoNkuH/M2v0kkQw5Cg6/bv3jojmwBSgX9CBaLYFotFOz8bomJEwbn2ZgNDNHY+h0FDQ8e
-	 gd7OH0QkcBb69rxElQYRtDkTlFCF2jLpUgJbfS3IPE2NiZAVmjikeEFptwvHt8aSqbUPr
-	 BpJuGGv6IaYPnanpTtIXY0Ngq51SRaIv3tZcxKWJAxC3Cp7pi7PamtN1gepI+e2ZDSLRW
-	 CMRAHqVgMC2Htl1KBfNSh8CJkoqiCM2aR4Xomz9fL5zg8n+W+L5zE1p0RLbPBInngog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764735;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tDlozkE9c+St7xyDAalqilbgd4p88M6qQ+3Tov2KG7E=;
+	b=qT50cqZ999LXhtu4588vZxpE19nzPJECQOva+JseWs1WWMnx9GghI9HVTa+US1fj1B7k
+	 hHHFRciMqTqWMfzyLqYhHoHKXdOURc0uJchdoSik5OtXm+KVylnj/YI9PEDk3qtLia0x1
+	 O3D3TYHv/mMYJ18DVztQdhhbJ8r3UIFRXvFfb47hgT8r5jbXpmbuZY+fjcf7Ytq2s0zZ+
+	 M/g/5+wP8m2nfEbQB2COxA+moZX6tJyy+6P6a6C2AeUWPsB1Np5CHC533sK4g7sZUzAlw
+	 kHpaDY7lLTiDqU0N2HILCDkkHZbBZM384Bpiy12BYssO0X1OKRbTFPLqqsXqo61JPjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VXXMZJ6k;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdLeF9G9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27378606A31A;
-	Sun, 20 Dec 2026 11:00:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27378606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F61606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 11:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VXXMZJ6k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797764459; x=1829300459;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=piDsoBG2/oSOrbnno2PIkyYUdJ0HMXiqG1uZJ6AIBuc=;
-  b=VXXMZJ6kpX2aR9c2U6pxuO2egikzA31mwzfjiSam5CP2Del1O+hzaKqS
-   qRTR1wsde1Hhv6LIjpASqdfPhlDdkm8x/Opw3BNZivpbAobWpKI6CYssf
-   vs5SiqV/Avz5NJN8FFGDPPnyQDKqIjcIJF3kKnRfRMskFi2tOvMHCl+15
-   59itY8FsNH/m2ytcF9ITMzvjTosxveiKacrn1w32ecUyVXw0hBqGlwS2w
-   eeGbq/JHAbJVxRZkODsaC7ovXo9sLTW0qfAEW2q40Hd2IT2B/jOobAX0v
-   vOOFTUsQo5ed9gRbTbhlBFj/E9omujxDTdEpcVncEoxluRdxUaNVCsUlE
-   Q==;
-X-CSE-ConnectionGUID: 7ASOwnBLTiazNbSLr5+t8Q==
-X-CSE-MsgGUID: Ebckdyd5SneEsBqJq/P89Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6865140"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="6865140"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:00:58 -0800
-X-CSE-ConnectionGUID: YkTk8KCXToWQ6xHQi7AvDw==
-X-CSE-MsgGUID: l+gNqqtGS2q0C0XEg27PVA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="18175177"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 03:00:53 -0800
-Date: Sun, 20 Dec 2026 13:00:51 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: bruce.tsao@analog.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
-Message-ID: <aye1Y3fSy4EvO_pX@ashevche-desk.local>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
- <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RdLeF9G9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65ECB1F000D9;
+	Sun, 20 Dec 2026 11:05:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797764734;
+	bh=tDlozkE9c+St7xyDAalqilbgd4p88M6qQ+3Tov2KG7E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RdLeF9G97WZeouZU024/tak+ppO5M7c52n3kzaKBiCkMGRkiDPzsL9Qvh/63vwKx3
+	 KAAmIKtftfofMxq0jLxxBBtNg+T5q7TRDqFUMVIG1U9CtBoVQlA+k4MM07MX6y+Aek
+	 fgku5NAnVzl4g5BJ7MXvMcys2+5Jbv9azciktX/HNpggvjW+pnL+4sLQ2GzkEM69nD
+	 JQC5SOBTPEp2cMOuC2tc2QIdYeDUJxtSHsYa4qNKi0dqDRsu8NDPWPgzg8LTpmhjca
+	 I9ZoX/I7OvWCllDlKjBMww3CYIzs9UsfuWiuTRJcKUhDEXt0+X4O2BKWAjLOCaZOLk
+	 NXvapzf7RRcqw==
+Message-ID: <sashiko-outbox-280280@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: sm7225: Add Samsung Galaxy Tab S7
+ FE LTE
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vishal Balasubramanian" <vishal.bala.nps@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220-master-v3-1-e9d21a37afc0@gmail.com>
+References: <20261220-master-v3-1-e9d21a37afc0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,295 +60,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Date: Sun, 20 Dec 2026 11:05:33 +0000
 
-On Sun, Dec 20, 2026 at 01:20:08AM +0800, Bruce Tsao via B4 Relay wrote:
-> 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC
-> with the register map and the SPI protocol of the AD5758. The
-> differences handled here:
-> 
-> - 14-bit resolution; the DAC code is left-justified in the 16-bit
->   register field.
-> - No dc-to-dc converter. The output function is selected with
->   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
->   24 mA.
-> - The SPI CRC is enabled after reset and is kept enabled, so every
->   frame carries a CRC-8. The CRC of the readback frame is not checked,
->   because it covers the live FAULT pin status. The AD5758 keeps the
->   CRC disabled as before.
-> - The reset line is handled through the reset controller framework,
->   with the software reset as fallback.
-> - The avdd1, avdd2, avss and vlogic supplies are enabled at probe.
-> - The DAC input register is written before the output is enabled, with
->   the code for 0 V or 0 mA. The data sheet asks for this write in the
->   power-up sequence; without it the output on the evaluation board was
->   -10.69 V or 25.72 mA until the first write from user space. The
->   AD5758 sequence is not changed.
-> 
-> The parsing of adi,slew-time-us moves into a helper, as the property
-> applies to both devices.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: sm7225: missing display clocks in
+  simple-framebuffer
+--
 
-...
+commit 772934ecedfa35f0258261ed38f9602c4e7a27b9
+Author: Vishal Balasubramanian <vishal.bala.nps@gmail.com>
 
->  config AD5758
-> -	tristate "Analog Devices AD5758 DAC driver"
-> +	tristate "Analog Devices AD5758 and AD5413 DAC driver"
+arm64: dts: qcom: sm7225: Add Samsung Galaxy Tab S7 FE LTE
 
-> - * AD5758 Digital to analog converters driver
-> + * AD5758 and AD5413 Digital to analog converters driver
+This commit adds the initial devicetree for the Samsung Galaxy Tab S7 FE
+LTE (SM-T735) based on the Qualcomm SM7225 SoC, enabling simple-framebuffer,
+buttons, UFS, microSD, USB, Wi-Fi, Bluetooth, and remoteprocs.
 
-> -MODULE_DESCRIPTION("Analog Devices AD5758 DAC");
-> +MODULE_DESCRIPTION("Analog Devices AD5758 and AD5413 DAC");
+> diff --git a/arch/arm64/boot/dts/qcom/sm7225-samsung-gts7xllite.dts b/arc=
+h/arm64/boot/dts/qcom/sm7225-samsung-gts7xllite.dts
+> new file mode 100644
+> index 0000000000000..ce5851a0b3491
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sm7225-samsung-gts7xllite.dts
 
-Make these three texts the very similar. Also keep the list ordered, but the
-preference to have something "and similar" instead of listing all of them in a
-short line.
+[ ... ]
 
+> +	chosen {
+> +		framebuffer0: framebuffer {
+> +			compatible =3D "simple-framebuffer";
+> +			memory-region =3D <&cont_splash_memory>;
+> +			width =3D <1600>;
+> +			height =3D <2560>;
+> +			stride =3D <(1600 * 4)>;
+> +			format =3D "a8r8g8b8";
+> +		};
+> +	};
 
->  	depends on SPI_MASTER
-> +	select CRC8
->  	help
-> -	  Say yes here to build support for Analog Devices AD5758 single channel
-> -	  Digital to Analog Converter.
-> +	  Say yes here to build support for Analog Devices AD5758 and AD5413
-> +	  single channel Digital to Analog Converters.
+[Severity: Medium]
+Should framebuffer0 list the GCC display clocks (such as
+<&gcc GCC_DISP_AXI_CLK> and <&gcc GCC_DISP_GPLL0_CLK>) in a clocks
+property?
 
-See how we do recently in the drivers that gained a support of new chips.
-We list them like one per line with some crucial details, for hypothetical
-example,
+With dispcc disabled later in this file and mdss disabled in sm6350.dtsi,
+no enabled node claims gcc_disp_axi_clk or gcc_disp_gpll0_clk.  Neither
+clock has CLK_IS_CRITICAL or CLK_IGNORE_UNUSED in
+drivers/clk/qcom/gcc-sm6350.c.
 
-	  Say yes here to build support for Analog Devices single channel
-	  Digital to Analog Converters:
+Without a clocks property on framebuffer0, clk_disable_unused() gates
+these clocks off during late boot while the display is scanning out
+cont_splash_memory, blanking or freezing the framebuffer unless
+clk_ignore_unused is passed on the kernel command line.
 
-	  - AD5413 (CRC, ...)
-	  - AD5758 (...)
+For comparison, sm6350-sony-xperia-lena-pdx213.dts lists
+<&gcc GCC_DISP_AXI_CLK> in its simple-framebuffer node.
 
->  	  To compile this driver as a module, choose M here: the
->  	  module will be called ad5758.
-
-...
-
-> +/**
-> + * struct ad5758_chip_info - chip specific information
-> + * @name:		device name
-> + * @realbits:		DAC resolution in bits
-> + * @full_scale_micro:	full scale DAC code multiplied by 1000000, used for the
-> + *			slew rate calculation
-> + * @has_dcdc:		the device has a dc-to-dc converter
-> + * @uses_crc:		the SPI frames carry a CRC
-> + * @reset_use_reset_ctrl: the reset line is handled by a reset controller
-> + * @write_dac_before_enable: the DAC code is written before the output is
-> + *			enabled
-> + * @supply_names:	names of the supplies to enable
-> + * @num_supplies:	number of entries in @supply_names
-> + * @voltage_range:	fixed voltage output range, for devices without a
-> + *			dc-to-dc converter
-> + * @current_range:	fixed current output range, for devices without a
-> + *			dc-to-dc converter
-> + */
->  struct ad5758_chip_info {
->  	const char *name;
->  	u8 realbits;
->  	u64 full_scale_micro;
->  	bool has_dcdc;
->  	bool uses_crc;
-> -};
-> -
-> -struct ad5758_range {
-> -	int reg;
-> -	int min;
-> -	int max;
-> +	bool reset_use_reset_ctrl;
-> +	bool write_dac_before_enable;
-> +	const char * const *supply_names;
-> +	unsigned int num_supplies;
-> +	struct ad5758_range voltage_range;
-> +	struct ad5758_range current_range;
->  };
-
-So, the kernel-doc should be started gradually in the first patch that adds
-the chip_info. Then in the following patches you extend that.
-
-Also when modifying data structures always check with `pahole`.
-
-...
-
-> -	ad5758_spi_fill_frame(st->d8[0], AD5758_TWO_STAGE_READBACK_SELECT,
-> +	ad5758_spi_fill_frame(st, st->d8[0], AD5758_TWO_STAGE_READBACK_SELECT,
->  			      addr);
-
-Still a single line is okay.
-
-> -	ad5758_spi_fill_frame(st->d8[1], AD5758_NOP, 0);
-> +	ad5758_spi_fill_frame(st, st->d8[1], AD5758_NOP, 0);
-
-...
-
->  static int ad5758_reset(struct ad5758_state *st)
->  {
-
-	struct device *dev = &st->spi->dev;
-
-> +	if (st->chip->reset_use_reset_ctrl) {
-> +		struct reset_control *reset;
-> +		int ret;
-> +
-> +		reset = devm_reset_control_get_optional_exclusive(&st->spi->dev,
-> +								  NULL);
-
-		reset = devm_reset_control_get_optional_exclusive(dev, NULL);
-
-> +		if (IS_ERR(reset))
-> +			return dev_err_probe(&st->spi->dev, PTR_ERR(reset),
-> +					     "Failed to get reset control\n");
-
-			return dev_err_probe(dev, PTR_ERR(reset),
-					     "Failed to get reset control\n");
-
-...and so on...
-
-
-> +		if (!reset)
-> +			return ad5758_soft_reset(st);
-> +
-> +		ret = reset_control_assert(reset);
-> +		if (ret)
-> +			return ret;
-> +
-> +		/* Minimum RESET pulse width low is 5 us (t15 in the datasheet) */
-> +		fsleep(100);
-> +
-> +		ret = reset_control_deassert(reset);
-> +		if (ret)
-> +			return ret;
-> +
-> +		/* No SPI access within 100 us of a reset (t17 in the datasheet) */
-> +		fsleep(100);
-> +
-> +		return 0;
-> +	}
-
-...
-
-> +	return div_s64(-(s64)min * (1 << st->chip->realbits), max - min);
-
-Hmm... this is interesting. Can we rather have some other temporary variables
-(and better not name them as 'max' and 'min' because it clashes with macros
- from minmax.h) and assign negative value there?
-
-...
-
->  	case IIO_CHAN_INFO_RAW:
-> -		if (val < 0 || val > (1 << st->chip->realbits) - 1)
-> +		if (val < 0 || val >= BIT(st->chip->realbits))
->  			return -EINVAL;
-
-Yes, make this happen in the previous patch.
-
-...
-
-> +static void ad5758_parse_slew_time(struct ad5758_state *st)
-> +{
-
-	const char *propname = "adi,slew-time-us";
-	struct device *dev = &st->spi->dev;
-
-> +	unsigned int tmp;
-> +	int ret;
-> +
-> +	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
-
-	ret = device_property_read_u32(dev, propname, &tmp);
-
-> +	if (ret) {
-
-> +		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
-
-		dev_dbg(dev, "Missing \"%s\" property\n", propname);
-
-> +		st->slew_time = 0;
-> +	} else {
-> +		st->slew_time = tmp;
-> +	}
-> +}
-
-Same approach may be used elsewhere for the consistency.
-
-...
-
-> +	if (!st->chip->reset_use_reset_ctrl) {
-> +		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
-> +							 GPIOD_OUT_HIGH);
-> +		if (IS_ERR(st->gpio_reset))
-> +			return PTR_ERR(st->gpio_reset);
-> +	}
-
-Why can't we rely on reset framework completely? As Jonathan said elsewhere
-since the chip has SW reset capability, we may switch to reset APIs without
-requiring reset-gpio driver to be enabled.
-
-...
-
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -809,7 +946,7 @@ static int ad5758_init(struct ad5758_state *st)
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -830,12 +967,12 @@ static int ad5758_init(struct ad5758_state *st)
->  	if (st->chip->has_dcdc) {
->  		/* Set the dc-to-dc current limit */
->  		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  
->  		/* Configure the dc-to-dc controller mode */
->  		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
-
-This should be a separate patch.
-
->  static const struct spi_device_id ad5758_id[] = {
->  	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
-> +	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
-
-Keep it sorted.
-
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(spi, ad5758_id);
->  
->  static const struct of_device_id ad5758_of_match[] = {
->  	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
-> +	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
->  	{ }
-
-Ditto.
-
->  };
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-master-v3-=
+1-e9d21a37afc0@gmail.com?part=3D1
