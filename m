@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782762;
-	b=LO/xb84ym8O08J47GDxpGg73VBg/pKVIXBlPZ6mr2+TAezTOa/l2aV/RWLlHAHIyN7M2
-	 FB7Nbyqy3mNJy/nRTEaA/aWVG05alV9y4bxWltjhNOMChrGUKggNYdE+NUKg2ze0fVEiU
-	 LhWmZFJxeLJ6kqEDHNxFHs7I5VgC5o8XV0o1/8YiWfk/uOYrdb9At0wR2yvjweh4LJelR
-	 9lrVNQvXnbOWeoXDzQVXBBLzRTG+KZnsFMC6VqJQ29PgV6WRoLvWG6Hkb8vLXLLuQARb+
-	 dzoLzT8gsrdvnG5Y73IsH6U2n8y9ivBzQhtxirruRp0YZDCnualthBf3OF5uLNW0bWw==
+	t=1797782858;
+	b=rQJh/QeAoba5mngV5uM9T9E4XW74eDvpYTkNJIdkqPtvgEAv5DhjJKbq4ifw+iw+dX6j
+	 Xnw1BdIyBYwyu/6cmxbMwEgvG+TMUmlT1EdBDaB75ZMhJpDEDvtBd15zNAups3bwfBoDb
+	 a3c7Oct1kg1RZzXxr8QFHKu+xnKreC80e20QSHZ5AvffOZd3dgNjQ7WvmtJj/wlNKfJUR
+	 HZlS0T6TbcIqYvrHNwUxvvtNqOIpkGG18K+RCajsD5I3XH+x5V2V83VkoXcsM0787Mfos
+	 +Kw84rVj/B3/W8LjOGL0ZFThBLxpiKxQhl2AvkHvG6RPj0oFEsKnqfZePYBQ9r04c9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782858;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
-	b=CXhcRQHrTMXnEjy8Ldu+LrwlsGn21JEBVSvXYsSBD5VaQ048cU4njKR8HPhbZU93QLE8
-	 STm65lP2gnoomUcG3031B0W2046ww21TAOvmKKGSo01P0JUFWzpztx7ZcSZy3PY3UClhg
-	 GhehStomq2h6UKOq+jAaVj6L4skLHuEUuUoKzgeYBRO6O8UOHJFOs554FgV/ddRf/ebND
-	 Lg5XOHFHRBmLG9Y+Ky+XYZT6nh3bfvDfvh1SvVzjRC1eNFf1R7i6temEugmNBu4TKYBWY
-	 lfePVTR6lIqAfRpbCeO5c2+LhiBi8XuqtAFkAPjNYLz6s9E2h2DLXVWImJ7AEkft2CQ==
+	bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+	b=o2P/+hyNNe2u6Gk/BfXcZceclK/tmwsw0xZ+owh6PNoSQKNnnFE20POiuv3Qv09cpdwA
+	 YQhVKfxVuqRSrkFSNOU0f+3XboL+0U1RHGOOuDO3DWIAwIm4aniM03SPdEdQZ2MJHtTIq
+	 tt+ohqM891DQaIxHLSAfZDoaEVAEpkcoYyEeDLATI4Xpou6cJZF24DZjTvgvgZ0d5zWZB
+	 IcwxBZE7wQE3qkg7XrXx03q12D3mmWOl/+R5I3WsZSnWTJeoHcOn/jcRLJY/hponZECG3
+	 Kvs3fMlO3ElXaDJ17EYuKB3I9tuRtmp8YXx5eIda8FKDeFWiMBC7fZM3sI+fqVfx+yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="phP3/4iC";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQHExIke;
 	arc=none smtp.remote-ip=209.85.128.42
 Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BCBD606A333
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BCBD606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46105606A325
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46105606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phP3/4iC
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8910d8f6so3817235e9.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:06:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQHExIke
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8910d8f6so3818425e9.3
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:07:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797782761; x=1798387561; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797782857; x=1798387657; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
-        b=phP3/4iC9UYsbUMdCN62c88ZeeqG2303fFsU3HcIbwFxFFlgmRN4tfyR55cgWGzE+w
-         EUmYEhXQTaNmP4UhOMZtn3BRZwXCPw2qwkveVMIq0goaPYMDAg1By9bTvha4EtPhUTaw
-         Pm4n3GJdt7qTBsCijKSDwpKKjvuvzYTAEcwa/N+D+reWUUeim3AS0ioJpTw0+krGmwJJ
-         24spHgSidh1g0fYn0F9FQhzG8qiTPyoeHalW0LGZFle3YFPyVGB5RYeFnLX63yn9AOAg
-         KLharW0WSthbrnYB9YDcO1UH/jP3WfMaUbZ0vzJGu8TLsz/7NPdU+/cAVuM5tnIfypsP
-         xsuw==
+        bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+        b=sQHExIkefIr/8AONFcSNLjAIyBsREO1ax+V2VAbBFA0L5HAtHJqTHppEsJyTw3XQYk
+         0l33EhI2CeH83lOnljOrqhMkOvgm2dZAnAJcVL+5HCA+9NJ9kfgxqvjx1dHvGDd4vsWd
+         ANMjQekHY0pKLPI/1MgA7dMygKy3xdKP3xaDJbD5pBbv5GDSXBmJL6l0NyupklnHphLl
+         twxPL1mXCWMimokUb1+XVHN/wAFbsC4Vr8ixAt5T3QQQiRFOUGMrsO94dK9J8B5OM0b9
+         XSc6N/1eIZx5dRM/ui96L73NqxMx+wOybs3lKe/K8XwDD8Vc0bgAtPZe4VpTb8PG7S/A
+         U+uA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782761; x=1798387561;
+        d=1e100.net; s=20260707; t=1797782857; x=1798387657;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
-        b=Sa7IwWUypx3qFnfS5ADj2O2LvVv7AM6dCaZ5Cv+y/7t8gLmRcjf6RlLrc+xcRi4JCv
-         sJp0hzyxXDVVzJZPF6Ho0fN7SyPPZbqA+wjLZU3EHEeWv2hm2kDmqNSD1A6hNJc/9g6g
-         0B2ATStYJfCFQG3hwU4g56k98kLleXxHUs8zUNWn6aCKPac1Ag2gSQgYuFJ7hrx1NHNE
-         6CMr7gT/5/EH+0+qsUoHZrBJ4qjczWT7n00tUXtwNi4MM9x1cNSQ+L+X4XBTsLqOVdzf
-         v4wGONyfNsTAIm6hFw6gVDE4Oj9WU31tQsDrVJxFTgGnTbYCFzlXDbVpB65jCRcy+HqX
-         SW2g==
-X-Forwarded-Encrypted: i=1; AL+hErE72nxiDbR/bP0YkWmuP+HkLiQgH3m2CAghu6DX6E6t+FzWy5E2ElMe+HEpF7Vvft2zaLbFnLwWpmcD@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkK8mssSuAHkjZ5yd9XtaC/jGVakjg4GK31MJujLjfFuDDAkpx
-	PDM5Ad8/f56E3tsNWynqvumVD9uWzxIKOaqQEsShJRBmEUJRX0N84kEe
-X-Gm-Gg: AZFdTZcEM7X1ID6Ph5p3VDjMOi56pvRYU4fJMPM/mi0bprlbG2PLAWv6p/Mg/qolGWd
-	E+L9hAjGmt2acrBKO5JdEIHOxa4lxOae1JGW/4mXbRkEij6063hEzqHqhpTKEP2Bk7UDYWdd/HE
-	9qsDFlxNuPNln0Rp4zI6DgyEWcOldMFbVx1Pa/S2PHkP0RZskbUtPPo112st4+OpwDxPoA0j53v
-	95fVkPW9maKbH3qKY505G3xXyclt1bm8v1LC5+SMecsqbHBBPieadzTPtFm3Jytz5d+psgkxK5x
-	tdh28oiMiglQZdOWbTRn1ezwSo7b+4r8foTjwk0Uc7gKbn9aj8zmN/RERDEYUskv8aaaOAlvIzF
-	1wjARs8pDlWvopW8sf960DWLTuX1Bz1bJ8x6pcVOlNlpp+j5nR5vsr243Ad6gw9kq3neSYK/0c4
-	Vo1ZM9aMWm1T+hQBK1fknu/sCDN98h/30AMLGYHsMfYGP+z7pxWFfURziHEX4zf24gwCOxn8cZv
-	y7mVLr9rv3i2diskViFduLhAn4pQN7PIsBVBxzPidBDhBrvBv5zCk++1FODvuwItYSwm9zQQmQW
-	gg6D6RTK5Sx16zIBiIBj5GXJYBEvNeDu7EZA5J/gFNucQEe68LQi9ov3L8DLbKtheTXw+vi0rLo
-	vBzUDnlyvFO+6JUwIuG8oFMSiwuAm+8uBbFY=
-X-Received: by 2002:adf:e007:0:20b0:4ef:88e1:cea2 with SMTP id ffacd0b85a97d-4ef88e1cf96mr3491307f8f.2.1797782760441;
-        Sun, 20 Dec 2026 08:06:00 -0800 (PST)
+        bh=YvfXX5XG6VG3rYy20QH2TumAZvqKQFyrjU4wut7mvvY=;
+        b=anVg24gmqj+IBL9zr/Cy1X677DXIg4j8v3HojU92pV93zDjduzsJbqx3kiiTLOed4d
+         5B/rE+nIIFJY5Dk8TFZdQHCV7WMjfn5bYCxIdkKSX1k1jS2Xq0LXO1hSq7sDU4FeqwWx
+         Zp0S9aKbsKftMlt+hDXrXsotNqBz5sWR15H9TDSHrgekuFLnSPh8DmSNHmq0j7Lzh4Gv
+         1we0OIqvN0OY64xsCbrBwvETFKFnZDli9F+bkeeP8pteJiFTKdxwrm9CfPf9dwx2GQUA
+         aWgfoXYJXYlhnprpEFJrY0R7plt6bVTl+89zTszHG9eXJRjyvx3XSRBijZJZBZ+LGZX3
+         npBQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJvTvg4+R5gtsmiEdUb2tuEVXdiYgdNJ94Z1j6FMm2BXzSqvWdZ4mVjpQojc+fUUMjP1qJjpSomcRi@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTrU4q5cigl/10u4N9xUjUyPpHaT4ie68KaPDtfcXruuIrBPQV
+	9AG/ukatxlqJ/OasU/vun+ysiD8Ze4VGLDa4XU9E/ORo/F3F3ONiVYTv
+X-Gm-Gg: AZFdTZeKeadXvDDY91RMoYDfctIPkdcdj174GjbUk3NZHpo9wKp0Ho1o4rfjTV+RHid
+	VSc3JmhMVXyNQOp03rpzWmYNtqxcyhQtWYKhbVQ5y/B+sAGje7OkIq1DfOrxQe3DYA+65IQre/j
+	U4q9y1uH7zd5P2nH1OGoiOHImGsGxbJ7tWYEGbUb/HFodkIn5tNjdmIQvhyoy2MTQO3hf/+kq4W
+	3R6ykrcXDS3Q+23dSAqe4MCEqkkgI7ZPHpSVE64L7ZECGJfp0d0HeuxSip3b4/tpkJ+2ZZsEVf8
+	/BU+qLwI5jSyFOwnh0IWElJIwLBQSoCUuau9uFOh6kH7vnsJXPApbUC6VvhQVVpQCGVn53E5dVN
+	RrULuw7VCKQDiD+t1Z3HviwdpXvrv+sGtA6aiMJa4aSrMO3rBwnXtAxs8re6LqRHHz0W3Q73wku
+	QB2l++zhxNjKQ4yku0yyw9oKAaeQPotb+JLyWJ/0nbxSRuavK2lq3belro3wGvJMlVBarN3ZQow
+	+hOSCp4mWWWz6NZzbhKJjtAS+iB4Rzx2dtKRW5jOrHwx5kUjC2TmuJ3ql1KnqVtiyrT0QvtWkz9
+	qzK+W1cEBmyn5v/vvUXsYgsud+ZWzd3N0RIjrNwVQaJJ1RrljZG9j8q4WFmWr1uw/w5P+a2uUI2
+	q52o/+3RMRqf3LNG38mLBwYAwiBuyQhU0A0M=
+X-Received: by 2002:a05:600c:4e92:b0:4bd:9efd:c3a4 with SMTP id 5b1f17b1804b1-4bdb247b66dmr78282285e9.0.1797782856506;
+        Sun, 20 Dec 2026 08:07:36 -0800 (PST)
 Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd03dasm10251208f8f.55.2026.12.20.08.05.57
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45f82sm12590361f8f.15.2026.12.20.08.07.34
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 08:05:59 -0800 (PST)
-Message-ID: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
-Date: Sun, 20 Dec 2026 18:05:56 +0200
+        Sun, 20 Dec 2026 08:07:35 -0800 (PST)
+Message-ID: <4b0ebbbd-7417-41f7-bc83-cdfd227b5da2@gmail.com>
+Date: Sun, 20 Dec 2026 18:07:33 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -94,84 +94,23 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for Camano
- and the OnePlus Nord CE 4
+Subject: Re: [PATCH v4 0/2] pinctrl: qcom: Add Camano TLMM support
 To: Aditya Choudhury <mail@inferno0230.in>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
- <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
- linux-mmc@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
 Content-Language: en-US
 From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-camano-pinctrl-v4-0-11a73b40a6b7@inferno0230.in>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Aditya,
-
-I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
-board file on top of camano.dtsi (not posted yet) and your clk v2,
-pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
-series, on next-20261210.
-
-It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
-SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
-TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
-mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
-after 30 s resumes cleanly. I did not test perf, QCE or ICE.
+Tested on a Motorola Edge 50 Pro (SM7550): camano-tlmm probes and the
+phone boots to userspace from UFS with it. I did not exercise individual
+pin functions.
 
 Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-
-Two things I ran into on this phone. Neither is a bug on the OnePlus:
-
-1. Node labels. The Motorola bootloader applies a Gunyah device tree
-   overlay at boot that targets the labels "firmware" and "arch_timer",
-   and it refuses to start the kernel if they are missing. camano.dtsi
-   has both nodes without a label. Could you add them?
-
-	firmware: firmware {
-	arch_timer: timer {
-
-   The overlay also expects the SCM node to be named "qcom_scm"; I keep
-   that part in my board file.
-
-2. Reserved memory. The stock Motorola memory map differs from
-   camano.dtsi in three places:
-     - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
-     - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
-     - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
-       camano.dtsi
-   I override adsp_mem from the board file and that works, so nothing
-   needs to change for me. I mention it because these three look like
-   vendor choices rather than SoC properties.
-
-The test setup and this report were prepared with the help of an AI
-coding assistant (Claude); the results are from the device.
