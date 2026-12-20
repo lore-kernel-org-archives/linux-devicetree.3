@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761861;
-	b=tMr2MjeA4DTkSUuTddgCAuLHhLwL3MqD8ZYPHvXzbe5Xr9sPdO1STknAEouEFzySP4RC
-	 wIPeHFP1Ytac2u+/QXIFRalexjxBEEmRk2gT+c8K704C9KfZ3DuJqzZwKayaBh/pHHlVr
-	 vfBm90dWsAOCTrD3Cmq8Ri3BqXWNGnqR4uhPcrcvcNcFFIhpMev1umN+J8hNz5msxXA0c
-	 uosESZGHxdnpboT8cyFV6TfHqsXbnZzVLkw111MjkPUMiVyIIaF9mcOtRpNPSv9ga9mW9
-	 FhoTdG/I3fIP+TNlz6VL3PBWTRNYBJwdJ6jBywtTha8JpXSguSXcmA6HSYiB0A/ZjYw==
+	t=1797761865;
+	b=XUiJK4J8vOFVfFqgsA1zBmFHFum0u/ZHFGXpuy7RYxOi9WXIJjq3mtLzQ/+cy1E4G+0O
+	 HHvGMyLF1m0USkgZY09WBsPAqdwyENb0qdv/mm6yWPTefuCC8EgSVRqeJXM9bHmwR+Sx6
+	 FNTlOPSnK2ucMkJhGLhSYni1qAnVJOB5Y1AzTX6Zm/5IPBC4GFPxq+bGqPGLPQ0tCzBHD
+	 zeGLLMxyW9eLpUjY/ZauS3EudtH01Z63Zu1Dgv08t9IJJxEmH63X8zmjB9Ou7+j+JJ+B2
+	 qIu/b4UdX4pYYx4sViSkU+p3rc9peLfNJEuspCmqWTRokIf41oqz0bkfV0R5gdE3isw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761861;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	b=JnFImxwYGBiU8Ol8EwmuM5PFN7XEibEcR83ttomk5JM3O8aVTFuGQKK7fKekQtW6YQnj
-	 rYn1KU2hkpR1pgXVs6AKzxRfZqFzWYQLy8nc0Pb5lnHXoWefDKOpPy+h5NKokH3TRXb/3
-	 5Wp9fsQ4kiGFKLBRJbHerLz1173gENiROk8ikqOf17f5XUkJiO1KR0aWm5YKWum4TTTPG
-	 nYjfw6ZNj78z6oyFK1Gf53JbUjKJ7g4ALwyf1SF+fLCnV8jvexlTKfG6ZO77bK2HOCFdA
-	 NJ3PlgaawdVGsTUn4oR0qW63mD5HRSCbNClmJjHJ56BgTK8ybr+ZR7p+gDMsFuY+n+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761865;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=A2qDe/oST8Kw+ezmyb22g5nwEZu3245TdIK/gyA6jm8=;
+	b=FgHXAttQpBSN1aiorf/ezkc5O1Mw/jb8gBGoDUN+ChPf1L3sPYisu9PArfOLZceYqTYl
+	 5KkBD+FOstK2CQDtDsECaYm5wCE0n63hkf+CN657Pe1NwnTJ6kIcAuW/SXcxZLcZI36ft
+	 oB7VM6oaQjwhkdYaQwdF05Ipr/ojfFdFv0/1KUceVtolx86AKc0zKi2ed+/+JIGjR5XBY
+	 ORN+BFWJn1miY0RfCxGjoK/gSwhqHl/CRIkfnn7QcaF7ymkeXsMjtgGCCgZw824JNXR8b
+	 rH4pLIV0bVkAuCLurBWJpJgp+eg9DkaUHpFvvkJpAMXrYjM1DD2+UvSq5JMr0KQc3Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zOPhKbGo;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14D4606A325
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111E0606A337;
+	Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111E0606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6781F000E7
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761861;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=d8fO53ThheDGKivQT460WJWkSUZ2sBrebLRrfVCkK9YF5q51qmZ2S/0JE1wvsP3uZ
-	 8gNmgve2k97PpOfBN0zghi8WyZDo+OvP6G5Uz7XI5ITyTv9uJgSqfH97IrX8Pjapm3
-	 HWjK3Q8CM5hsSY/7ktVBxAyvk456Zsf2HiWDGPh5D3F+m3l5M84HUjspoAvNpXSa2W
-	 3T2a8i4+YNrSmGJCbNQ+nOQgtwdWUdw2XuhtDCAqLQ315PIeWJE87cMuhA4rD/fFQx
-	 MlB57EDxHO7o0Cfu3Y/kLBe1zhyQuepWdVLFvB+bWpnPrwFLdpr3OPikDCF/TKjMmP
-	 lHG4jMQVkhLQQ==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso32833751fa.1
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 02:17:41 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFp485OhOsxnZ4R6ZYJ92HG8U7CwR4qmLdPJyQf7FsPs7yHDx85KnTaaTi7SjSOBL0HxdMy4it2WEN@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjrEMZSO0nieXOo9rWJAoVqmfmkQ4YfzxHYgDG7FPwMup7imoZ
-	eJLDcuKLUcLRzEeBW8w6Xcl3hAo4jIJP4wWXgIa+hGqv9l94OqaqBm8/ElpoPAOo2aniFJrUQEn
-	IElVFh0ygokRVo3qVV+2hU+WoiGYlbBI=
-X-Received: by 2002:a05:6512:a83:b0:5c5:7512:5857 with SMTP id
- 2adb3069b0e04-5c580a46ac3mr702893e87.39.1797761859927; Sun, 20 Dec 2026
- 02:17:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zOPhKbGo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797761853; bh=A2qDe/oST8Kw+ezmyb22g5nwEZu3245TdIK/gyA6jm8=;
+	h=From:To:Cc:Subject:Date;
+	b=zOPhKbGo+t9xQ03GBEes+HuNjddnI4xkfcrX02jdMruWvYCtYc6TftkZjydcnbjD1
+	 hqLUZv14IZ/z59bOK91PZT6c16a2MAdCRvPnmjPqs8KP3k3thBjBYYieV2on7OEH8D
+	 500KbxFPDSMqATTQZwpWI8hJAnHIUjxhe7XlXMD4=
+Received: from MYJGMC.localdomain ([180.165.34.178])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 45EB940D; Sun, 20 Dec 2026 18:17:30 +0800
+X-QQ-mid: xmsmtpt1797761850tfjx03467
+Message-ID: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
+X-QQ-XMAILINFO: MZg/qcWmVFFrOANxLn0/5YiyPloc5b5GNFWmDzvNJl0VRjoz5jkOVYye/KMfIg
+	 MnW3RBFacnXAe9A31kOkaM6q/NQosuSyLCZEvr3Xt4I/9rogwsG0E6jSWA/KJcAyzivB1QHy+FLl
+	 XEpxM26lQp498yDxFcnzYiqsosDUX7oBWRU/aZdfG5sjZ68579Y0NYEkesgs8sdUhO0Fvl3Z4LNL
+	 IAX7hI05nvoOMa+tYp83NeV2SvpRJ1Ub/O9wjayhwiLfyWF1jLrkHNLmazki7Jq2ppHYdljCbDvS
+	 mpwzonDmr+VxZvN9ZF+3OjOZYnnbX42ZngTRV6H+ZNOfRPqbK1ftEUri+OHhLRYIdc852MJS851n
+	 Uh+wMs+xyTzi63u3PZRo7735KbhOdDDlDoYZ++stOhLe6XyECo2d4gJG7yu+D6/SPdWgPtHtzxGI
+	 XxvGhBAryL+l32nTjrUEMlnk811ciuSUWFLimXHYi1UrWFXC6HsWJldDRDhdFgy/d8FSCBBjkXRy
+	 wblOe/GrCi7G7BNRRWwLzraSKJ3/Ay2L3zb3o3vNvsh7aTEjkV7vDIzHi1Gv9WgOb1LPHG8TH2EV
+	 Pf5ALcdkFrUlSI8jCT6jDpwZgCBE3R63yRElPKDzpN1dCi3HQdfvO1soNw/kYNM1QTT133Ic7nbQ
+	 mnlwmrRNfXSEU4WvR1l8QhAKAFemxU8KielRB49kOciyDVaDyg4TBsEeUav1SO9p8pkZS/AsznEg
+	 xuhaTCcS9j5GFxMfJ2UyFvRjuexKCDTRhvfNoNgfGCeNBtnCncHx2o2bGmmbWNunyph3goWO43mj
+	 7X6vQ0roiyYbTlGyVGBhIZsbo3z984pIi1PoaVyR8vP+rwggTcV4uFifTexHdvmQDi2k11Jt1kxa
+	 lyQoxdof4rhCIG6XSk48SOayq1korRcPCR8C21qWGy85vIxodhlFvbVTz+a8tA+OO1yYlsv04Pxw
+	 pYZEBC4V3EVdcecYQ7+bPOchFpytYpMNTmZEYtRiG+hxLNJO4TX/XQKE0VJddPYY1hvE5X3XfAHC
+	 CUQC5fndPcUkgLDn9Dr4ghP36Q1UmjdCYDBxUalLw+GP+II8GD3jK69wEwxM95pWFyMnn4wIJe90
+	 HSX2QgQ18ehLerbWC8ZVLaAiSTjg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Pengji Li <wjjsn@qq.com>
+To: linux-wireless@vger.kernel.org
+Cc: Pengji Li <wjjsn@qq.com>,
+	pkshih@realtek.com,
+	johannes@sipsolutions.net,
+	devicetree@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Subject: [PATCH wireless-next v2 0/3] wifi: rtw89: Support external calibration and board frequency limits
+Date: Sun, 20 Dec 2026 18:17:29 +0800
+X-OQ-MSGID: <20261220101729.346563-1-wjjsn@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,56 +82,65 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-In-Reply-To: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 18:17:27 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-X-Gm-Features: Aa3M54po9YUzviC9IEUot3_8yKVV8OvX_Ga77nBuLG9QsXCOdTXg4Yml2FfhDXY
-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] arm64: dts: allwinner: a733: Add DMA and SPI support
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 4:12=E2=80=AFAM Jerome Brunet <jbrunet@baylibre.com=
-> wrote:
->
-> This series adds the DMA controller and the SPI controllers to the A733
-> dtsi, then enables the SPI-NOR flash of the Radxa Cubie A7A.
->
-> The DMA controller is part of this series because the SPI controllers
-> use it. The request lines of the UART and I2C controllers are described
-> as well.
->
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
-> Jerome Brunet (3):
->       arm64: dts: allwinner: sun60i-a733: add dma support
->       arm64: dts: allwinner: sun60i-a733: add spi support
->       arm64: dts: allwinner: cubie a7a: add SPI-NOR support
+Hi,
 
-Applied (with some tweaks) to sunxi/dt-for-7.6. This branch _will_ be
-rebased after v7.6-rc1 is released.
+The TCL T20 Pro has two PCIe radios marked RTL8832AR and RTL8192XAR.
+Both enumerate as 10ec:8852, but the first is wired only for 5 GHz
+and the second only for 2.4 GHz. Their calibration data is stored in
+a factory volume rather than in the radios' eFuses.
 
->
->  .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   |  15 ++
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 154 +++++++++++++++=
-++++++
->  2 files changed, 169 insertions(+)
-> ---
-> base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git =
-sunxi/for-next
-> change-id: 20261217-a733-dma-spi-ae52efab4a23
->
-> Best regards,
-> --
-> Jerome
->
+This series documents the PCIe binding, lets rtw89 load an optional
+eFuse map by PCI address and uses ieee80211-freq-limit to describe
+the wired RF paths. Userspace extracts the two maps before probe.
+
+Changes since v1:
+- Patches 1 and 2 are unchanged.
+- Reworked patch 3 in response to Sashiko's review. Build the channel
+  tables before selecting the default channel, keep the driver bitmap
+  in sync and check channel corrections during scan against the wiphy.
+- Filter out unsupported UNII-4 channels and channels outside the DT
+  ranges before checking for empty bands. Removing these channels from
+  the tables prevents regulatory updates from restoring them.
+- Reject an empty channel set before registration. Select an enabled
+  channel both at initialization and on recovery.
+
+Testing:
+- Built rtw89 on x86-64 with W=1, CONFIG_OF=y and CONFIG_RTW89_8852AE=y.
+  The unchanged binding and example passed dt_binding_check.
+- Tested an OpenWrt backport (backports 7.2 on Linux 6.18.68) on a
+  TCL T20 Pro. Both PCI-addressed maps matched the factory data and
+  both PHY MAC addresses matched their maps. Each radio advertised
+  only its wired band and passive scans found BSSes on both bands.
+- With a test DT limiting the first radio to 5500-5825 MHz, it exposed
+  15 channels from 5520 to 5805 MHz. The list stayed the same across
+  a regulatory domain change from CN to AU. With only unsupported
+  UNII-4 channels allowed on the second radio, its probe returned
+  -EINVAL without a kernel warning.
+
+v1: https://lore.kernel.org/linux-wireless/tencent_2A3B66752E70535FA76D5E25D2FE00B55509@qq.com/
+v1 patches: https://patchwork.kernel.org/series/1249200/
+
+OpenCode assisted with the implementation, testing and preparation
+of the patches and cover letter.
+
+Regards,
+Pengji Li
+
+Pengji Li (3):
+  dt-bindings: net: wireless: Add Realtek RTL8852A PCIe devices
+  wifi: rtw89: 8852a: Load an external eFuse map for PCIe devices
+  wifi: rtw89: Honor device tree frequency limits
+
+ .../net/wireless/realtek,rtl8852a-pci.yaml    |  47 ++++++
+ drivers/net/wireless/realtek/rtw89/core.c     | 148 +++++++++++++-----
+ drivers/net/wireless/realtek/rtw89/core.h     |   3 +-
+ drivers/net/wireless/realtek/rtw89/regd.c     |  11 +-
+ drivers/net/wireless/realtek/rtw89/rtw8852a.c |  39 +++++
+ 5 files changed, 201 insertions(+), 47 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/net/wireless/realtek,rtl8852a-pci.yaml
+
+-- 
+2.56.1
+
