@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762189;
-	b=PVT41ndCCWImA+HLwSZtaV8uJg6vVwElmXa4YOJtaxcesYgLk6c+03VpCulhyG/5jeF1
-	 BtA4jVR8ewHDOysc12TvtXxBdZH/GkronZLVkVDGpUJMgEkv+vQf6XMMDEd2GX64ikliD
-	 jRBu5ZXaXgnWzD2gWSm3mPBHQvaVi3OA8Zv1+oXjLZRMmRFJUWS0WYJ2UJzorJq5mSOQ8
-	 y0EVixPFV127oixQvAvnvN3ZxVbBQvpYRnH5yO5nVI+QOiODjdKvGhAGqNeUcKiPbAATZ
-	 sOj6CHeRs4FLjnJWA0nfQ2d1WirRwdk0nL2PEnVBmzPPiUxX04n9hCXLx0sd4y2nanw==
+	t=1797762372;
+	b=LRe18u+nLjDk2uPQSbTF34hZ7chVKt4sZ56QppHyESjxTEBNzkrdFVejBjk4G3OvxtEH
+	 5sg1T2s+rpMKnDcnINkcKZymTR0qoGjhvXmfPgbTPKCtY9zofJqTmDfPc/mI9Ruf+ba4s
+	 W06HiURZjnNrd8uaLat61l7L+T6w5ylVvweUeRQlgjghSVYUz9pqqSrIdtDzqoSAmUsCv
+	 gH6sVqaCNpe1e48qS70DJp9KrEtdS5U+Jm9FOvu5e5Omv8FgezVLUp8bpX/3KKDothNwl
+	 sL1abIBpfcPQBuddysH9p/G1Xna0b+rt0DGH3/f6Bom0BUzSjXvmzXGfHunGGquSU8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762189;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Z8r9ndefdecgZ/i36TUCos6wnoMHAHZFnTdXI9zuryk=;
-	b=dwGD/tH279vZu/Sikau1CoqQvNr/ZoiSGmEPMmc+XadrL18YtKqPEdzdtksulEuRE+Yu
-	 rcryR47qckc+95BgOIDszPr+AvtqgRHWIkD2KdUl3ghF6ixqYqiPlo8OS24lX3FzneHsK
-	 pKSoJxmwi9mvNKxISpjKSbDOC1DPgvZxkv1PbgL9/gRT8StpeybCyHmt2kkRlVLk7qPiY
-	 gam86mBAy/jfqPcX9hafUzgbTzO1LiPrSU7WRS/U0LQ1Ih8VD2yCJgVvCgMWS9tF7iTdy
-	 vsGJ6uFYxHv14dQq3CZX6IbstvelsKoh1XPpyqNa+V+d/xWpXJHnvJH/K0GrzIa73Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762372;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
+	b=uxJGHC1bcsCamcHgQL8oWGLmf4wVzcvVV/rhFXk1eHLqezfDJjTYiTruL3Gf92g0Ryms
+	 15oh899tq4Zwc3xwhH059dLI1l1nk+Ea4hgLfgeDIgOme38E1wMRV5jEgE7q+HNhMZp0W
+	 W8k2AXNp6DUbhWgzZMxwcPPVVvZINOEZj9NaEehkElmRsio8BR08FkOrqx+0TUw8wxF2r
+	 Lvt0newA2hCM70b/PVrVu1rUcna4VFOnmu/rTlBwyfRSt6PrPvGnPHv443XhVw2IIceG4
+	 /fwjM1dDcq4LQ8kHtUwfjubD/rQnUQ9jWwo2zkvMJVMrMaBWdjWV5aBS32eSj0BmesQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=chW6adWo;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBFE606A31A;
-	Sun, 20 Dec 2026 10:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBFE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305CB606A32F
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 10:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=chW6adWo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797762188; x=1829298188;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mBAFsXcIHli/hNgMNMNZSpEs2SyXWiZTlyTLFhc1sHY=;
-  b=chW6adWoGrM47QFmrYYIta2wdV8zCrezVasifyTI+RMAWLvlnlfmf/dL
-   J40knSAA28kfGo9roopXbCpfXKmdpJx0kGDJNmVVtj9lbKO8ODplQ1tfc
-   4rgvNkTm4z6opDastqd+7XAKyWMWbO9V0BKfrQcW/ZVRbRBhTOada5vHF
-   8s/C9n0RSgYa5kaynqlw8bkreiAs7cX346M+Ti8KFeR8PMqp+qSTJxO/y
-   F1rkgT/A+rfCqxmai2FYrGSUIagj7d0j7Doia6QkDykabqv8DKgKn7Y1f
-   OWHWWb54Vvri7Md3mQEVUMDwdhq34IPjVdhyTrpYr+Z8DfC4kMC7SNUZW
-   A==;
-X-CSE-ConnectionGUID: z81Q63nTQO+b0DpT2IiU0g==
-X-CSE-MsgGUID: Vv8Xd0eWQRSTizMttQ1PMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="203288"
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="203288"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:23:08 -0800
-X-CSE-ConnectionGUID: jmr/DmVuT1qDxcOLIxojyQ==
-X-CSE-MsgGUID: dYF7pmAMTo+cuYLSANStQA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
-   d="scan'208";a="20419782"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:23:06 -0800
-Date: Sun, 20 Dec 2026 12:23:01 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, jic23@kernel.org, andy@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] iio: adc: mcp320x: Group supported parts in
- Kconfig help
-Message-ID: <ayeshfj7tsgXWkq6@ashevche-desk.local>
-References: <20261219095752.9193-1-me@jakkapong.dev>
- <20261219095752.9193-3-me@jakkapong.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C01411F000E8
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 10:26:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797762371;
+	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=HBmPlrP2zWYWFYr1VrLFscOuuahGlwYVkBDSfOiQU5RjTMi6gbfqycy0cz/Bh9DAW
+	 EbPV8ncVSiJ26v5GRw++wtVe1Y+d0m+g6WaedRu06Mv+aNEuOv7hEnu3mu0x37HQx3
+	 kmNwOQXL38YUIS8Sp9Jq5KIxB/eNqvugB7x3y630hpRbTiuXF2T8p2tlA4Dp1LA/OD
+	 Xn0uhG1KA2TSdufF37ZcxYn42GkpCLUgpRFlLdAOM39wsEQH/pMnxqzITjxhXCZs8+
+	 ybHbM4W5OWnxHMg50kvJiupcQ/0Ycvk4xpVsW+doiLtdY9A34hM72aSChiXUNbbGF4
+	 +vdlTgpulys6A==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so28447781fa.0
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 02:26:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEPb7+d2zLvQAd2Pj7LTUUcj5yjzzvdeRkhjiM8XyirI9LryWlYEVkVaQ/pCI7+pQKGytoJLY+QOqeN@vger.kernel.org
+X-Gm-Message-State: AB4q+uESaI12Vl2kmhf7IFC+VTvtiNYIg3E2vdx7wJYF/CndXKHkE3uc
+	iDnV3HqZn3TRMBO8VIlYrYRah93yR3JkwRezf7zpYF6tdLgbqA1fC7OoHgo17K+jNagFXe8jgyx
+	SqRGMw3aHBLAO7BnaHBNTYkyGgsJKG/A=
+X-Received: by 2002:a2e:bc05:0:b0:3b0:2508:20bc with SMTP id
+ 38308e7fff4ca-3be7261bea4mr7860751fa.15.1797762370141; Sun, 20 Dec 2026
+ 02:26:10 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -81,21 +59,67 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219095752.9193-3-me@jakkapong.dev>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-4-alastair@d-silva.org>
+In-Reply-To: <20261130020253.3574516-4-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 20 Dec 2026 18:25:56 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
+X-Gm-Features: Aa3M54pqbsL5SR5vkWs-pDZiaDuaypjonpuHYhwGuKVumUDyaGIo6Saq0M-KKPE
+Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] arm64: dts: allwinner: sun60i-a733: Add Crypto
+ Engine node
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
+	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 04:57:51PM +0700, Jakkapong Saksrisuwan wrote:
-> Turn the list of supported parts in the help text into one line per
-> group of similar parts, giving the resolution and the number of inputs.
-> No functional change.
+On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
+>
+> Add the Crypto Engine v5 node to the Allwinner A733 SoC dtsi.
+>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun60i-a733.dtsi
+> index e062b08006da..bb0556ddee76 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> @@ -546,6 +546,18 @@ mmc2: mmc@4022000 {
+>                         status =3D "disabled";
+>                 };
+>
+> +               ce: crypto@4603000 {
+> +                       compatible =3D "allwinner,sun60i-a733-crypto",
+> +                                    "allwinner,sun55i-a523-crypto";
+> +                       reg =3D <0x04603000 0x1000>;
+> +                       interrupts =3D <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH 0=
+>;
+> +                       clocks =3D <&ccu CLK_BUS_CE>, <&ccu CLK_CE>,
+> +                                <&ccu CLK_MBUS_CE>, <&hosc>;
+> +                       clock-names =3D "bus", "mod", "ram", "trng";
+> +                       resets =3D <&ccu RST_BUS_CE>;
+> +                       status =3D "disabled";
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+The crypto engine is internal without any external connections. There is
+no reason to have it disabled by default and then enable it per board.
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> +               };
+> +
+>                 r_ccu: clock-controller@7010000 {
+>                         compatible =3D "allwinner,sun60i-a733-r-ccu";
+>                         reg =3D <0x07010000 0x250>;
+> --
+> 2.53.0
+>
+>
