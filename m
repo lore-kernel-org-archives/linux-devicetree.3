@@ -1,56 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769819;
-	b=dT0dNLGurwIEiN8qKOPaPHRFthH/JzgbMhoPuy/MXQDszjxTFYSYKhwo9xdNFJoVJki3
-	 LVrieQcCWgl3QMT8g+5HsXFJ5J+doOEUTc2OHshG4/xxVHotYxPPpFeSnOetpodDD/aAK
-	 5CmTCYZoNBwfMqS+q4/Oe8OdURcLGVrOORxiNpKTxz7saipkVtycmpRjNQeI6In852gi7
-	 nLvsWnOj+pbpLzrAHRFjOAoI5D4in7WtdC3iUXTaBj90hOMAvVrYHqc9t5ycjOybc5U1H
-	 CusIq8dod41R+JyBpCTEunAPu7scesePGqMgGewETbUw5zurhlC0Zml7jIg8ArgwYkw==
+	t=1797769815;
+	b=Rh5vGuiPECL3Olb3/8aVUtJRmt01XiQZECYxNgUM2Kro5k89cndhIou6y/du0kLjwE05
+	 95GVmSSbMt5mSi169iDq0nb6cdKl9urX3AK/vc4y+Pu0mwGilejL66jS8L1ty0a9XoONJ
+	 F7pUc7V0QDTsy4F7eUo/c41rbz5aZQy4bnkf7SjINr3MGyje4PXOMKRZQsCed1P4yYw4e
+	 h0tt78tewteD8vuC1NTdunZx8l3Daiq3PWUVHA5icHNPY6Ap2Dp6oMcjOfEJMVa914ogE
+	 DNdENriJX+74P3Tpaw2L3LflwB4yGdOOKCIGcUb6mgT/ptnq1E55XuHglcLIdQsSH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769819;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=kUFwV+oWQ97FmCuRjDFNtYzws7xWMbJYAMGIoDmlbnk=;
-	b=GcfkS6BAU2jdtUkyg7MMzihxd7q1bQuFqgZAyoA0z07gw0qjH5Au2rZIWvEz+y+qF8N4
-	 9VEhnXGryUSlkS+smH1eyRZlSUQPLy0FoYQDCNUkOi7gJUfFE8RG+ZJjRW+EQLGmNh2LM
-	 zD4pR75+isV4kOJLmf7MgIWuUxSbVBU3PuUCUIQjbsaZtfV5Ob7Z3mn+wJZt87ejLiC2Y
-	 JSLcwKirA1e/8VWB5T63+DYztXMFU9Wk94ajo5DrKWqRadGEEEA5iswberI1zCznZa3+/
-	 U3JHD5G5F7VdEUBiFwGGB1khM27x7dXwjmjpxi5+yeVxfPpaCLIRoALCnbApwlrhMwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769815;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=6xmX4A7dRT0DGxbCjZ3mpbZwhpWd4wuZapD2eNJCvhQ=;
+	b=Ut7JOaChnpcJKhAHYiFBCwBqIDBwKZa/9fe3uMCWuSzekcD4Fe7xUS7b+6nSNLEZb/xn
+	 LI2yZF3m6kcfPHFPC/sreCGztirnMPZUGEiZ/V6h3F1MqH/9s+P0HXOUqejA9UESQ3/7k
+	 rszSqEZhMR1p3BJRo9yCd90Qe/JGKx6r/bLA9QKyxqJoQbt9iJv76/DJaOezgb09IIB5u
+	 4uxnsvmulnxlXAmCZpveKJyQFLzHiwB3HrBXldPn9KMdJQY+Hscz05MNp8NL/M7Y95BrS
+	 1QOYb7SaweQcoDIFrgIphif2MXeVWHodXMQtI4m2o5Y/frkM1W2PaR+sTWQ5N6q2hJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNVn8uXX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOj46cWI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C2B606A333
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 12:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A88606A325;
+	Sun, 20 Dec 2026 12:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNVn8uXX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47B8A1F000DA;
-	Sun, 20 Dec 2026 12:30:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOj46cWI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1724F1F000D9;
+	Sun, 20 Dec 2026 12:30:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797769818;
-	bh=kUFwV+oWQ97FmCuRjDFNtYzws7xWMbJYAMGIoDmlbnk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dNVn8uXX1uFJ1lzHt+x1amdtRcFEn34QHOwXUEtQX+HIuAIA745b/9SiN1NFpQqAN
-	 6AN3CK3KoOaktdJKNwaCbTW+kagQcA2mmQeoEjU/MHxm+rC4uE4zw/KQij2wGgoXKC
-	 ZBiJsSZlALAq5FX1OUh+tGH2F2Rvzg79MnqlcxeQLMb9ARQZq9m3o/R60Nz6x7w/Q8
-	 /+l27/U6Fa9+w1OPYM4BdEc/UxutbYd5jNY997bgYg0bdspmhbfXI8DFwSpMJIKFNE
-	 NBOXj98k4Bk/R2zqE/NWMRjnJk0aZSKS8rHUlDmZ0SUYl6Di3U19DEeAkbsEvMCXeJ
-	 Idesh3MgK6kGQ==
-Message-ID: <sashiko-outbox-280345@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guodong Xu" <guodong.xu@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797769815;
+	bh=6xmX4A7dRT0DGxbCjZ3mpbZwhpWd4wuZapD2eNJCvhQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IOj46cWI5ZnGdlj6twMeXg4NYK3ObWyXb66OdMMVN2j3goFyYDfKUHbj/VNucjA73
+	 wQqDK5yd9nvG4uci5vgL8Fr2+TxIxVAHncMm4KHUoKcFSKLUDdGAdxqx+MXUaCKGzE
+	 BJbXyqgwul71w2V4/cWSiV5R45z6NRJ8O/wsPAdQP9VNtxe9lSk0KczeO2QOptTFUl
+	 1pp56zFx15CmnO1fiBc0xeYPE1mYsqwJqC6lBaX5uZkBuWeZe3ptXtO3Vx7pA6aCZe
+	 FKyZ03qNuXQAa95V7Etz2VKRZUL3lGDak0jD294NVNqTvv9z1bz7imVBL23qfiTlEO
+	 n6iDoKsF0/Q1w==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 40C903993A06; Sun, 20 Dec 2026 12:30:13 +0000 (GMT)
+Date: Sun, 20 Dec 2026 12:30:13 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, Liam Girdwood <lgirdwood@gmail.com>,
+	Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Alistair Francis <alistair@alistair23.me>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 1/3] dt-bindings: regulator: move silergy,sy7636a
+ from mfd
+Message-ID: <bf9b1ca1-2263-4599-9a6f-4185d384e7c5@sirena.org.uk>
+References: <20261219162102.25791-1-pmazzini@gmail.com>
+ <20261219162102.25791-2-pmazzini@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,64 +72,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 12:30:17 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="tqNafrnc/dIF1BrX"
+Content-Disposition: inline
+In-Reply-To: <20261219162102.25791-2-pmazzini@gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] riscv: dts: spacemit: k3: missing Fixes trailer for cc6371a7f519
---
 
-commit def521a5c29bdfc38c735d3aad956a9290159f30
-Author: Guodong Xu <guodong.xu@linux.dev>
+--tqNafrnc/dIF1BrX
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> riscv: dts: spacemit: k3: Mark the ACLINT SSWI and MSWI nodes as reserved
->
-> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> the ACLINT SSWI or MSWI [1].
->
-> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> Today that is the IMSIC, and with the SSWI driver built in
-> (CONFIG_ACLINT_SSWI=3Dy) the SSWI probe fails on each boot:
->
-> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs=
- using interrupt 1
-> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@=
-f181c000 ((____ptrval____)), parent (____ptrval____)
->
-> With the two nodes swapped the IMSIC fails to initialize instead, and
-> the devices behind it get no interrupt.
->
-> The IMSIC is the IPI device of the ratified AIA specification; the
-> ACLINT SSWI specification was never ratified [2].
->
-> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> MSWI enabled OpenSBI reports [4]:
->
->   Platform IPI Device         : aia-imsic
->
-> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> device in both modes. The MTIMER node is not changed.
->
-> Suggested-by: Yixun Lan <dlan@kernel.org>
-> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigm=
-oral.tech [1]
-> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sL=
-pwwFOXd5cg@mail.gmail.com [2]
-> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech =
-[4]
-> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
+On Sat, Dec 19, 2026 at 04:21:00PM +0000, Pablo Mazzini wrote:
+> The SY7636A is bound by its regulator driver now, like the TPS65185 and
+> FP9931, whose bindings are under regulator.
 
-[Severity: Low]
-This fixes the boot-time ACLINT SSWI probe failure introduced when the
-aclint_mswi and aclint_sswi nodes were added without a status property
-alongside the IMSIC nodes.  Should this include:
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
-  Fixes: cc6371a7f519 ("riscv: dts: spacemit: k3: Replace incorrect CLINT n=
-ode with ACLINT nodes")
+--tqNafrnc/dIF1BrX
+Content-Type: application/pgp-signature; name="signature.asc"
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-k3-dts-ssw=
-i-disable-v2-1-cbae055bbde6@oss.qualcomm.com?part=3D1
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayfKVAAKCRAv73Ows9A4
+ic8IAQDPFk5+NYdxcrEeE1jQJ7E1tdEewEjPOeg7CgF3AY408gD+JbJAL3Zttrlj
+aipETP6DUODXR3qrlM4FMxy+0WkeRgM=
+=v5t9
+-----END PGP SIGNATURE-----
+
+--tqNafrnc/dIF1BrX--
