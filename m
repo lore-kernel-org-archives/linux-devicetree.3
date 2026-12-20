@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797750169;
-	b=NrYAW3tqlVURViu9Drzdu6GCNdKIsEmQ/0AHmpwjLlV0GZb2/EPk01Hlvvec36MzT7/e
-	 YY4Z4GLqZMrVb/SUj94m4cYK7s4Z1oFpkqNokfs8gtv9xiVI5ZLVk8F6kc/t6wW0v0BiH
-	 os/WCRIBjPkAwdoHXDBDJobm+klvN5qRkeOT2sqzZIlvAdqqH707jWYWS8PZDmMRlzP94
-	 c/CJ+Epk75WTnc3Pt+yUO1bV/rz/wO2CqYwvp2eVw+2QGbuV5jn50CyW9oLamO2enONuj
-	 ygNTd2J0mL3YUw1dVwlVRH8Wy8L1JTK6512eLo4ha5JGYQN+HHSKDz3lW5mhlWcZI2w==
+	t=1797750160;
+	b=obIBdQo1xwF2jAGfj1X51B+B6qxNx7JJ2LuNddcE4jdgcYCAlyO9a65tK735I1Y1xNsG
+	 4ZLj3HNHvkSsJwPr1u6i2CcBj7pgV73CGKF2kKtZH3KdtILcgwDxcp0ShEbYmkFsZWNtR
+	 1n+1Wa3UVGHLVu4q/ufete88T3YekbZ56XxiWyT6QQ6rnG+SGR5xO1AAuwPvdUe2+K/rs
+	 Idm4k4APg8BYA3zWpBfHzSldlAlT+1xWaWWD5+RDsvfM3jxoa37QQzc6JN1s9TLCoLdML
+	 dUGUtRTLCtv6OhL9OW4jhdA6afc4R29YPc6xjfvRHO+k2RiGAyIXvPDTReh92yn288w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797750169;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z0uhwR2m+oo/SITZDIeOH3DIVuHEJahCSHvDrJG1SOs=;
-	b=ttqZmp1ttXEEoktB+up3WUf6GKXtaH3jyBeQBGlYl3wNc/krFXl+D1QXZK6ObNekpFA1
-	 FV736QtJ6OrVrW3wTX/Q3SfbA/etDXGzXQeH0Quv/N5cNrk5aAh2NIUksVQaVx4gtrVhe
-	 jsKCtP2Jrkg0/m5QG5MjfBy+hBNMA0IxevBdKyFdY0BVLvnW9enmMvqsWC/rEZu17khjh
-	 5R2IEhcbxUvtMptcaqrk4WS/VSu0xw2Y/WIF30rN+V6eEcAzertZ5gqWqmx45QV1icSI8
-	 Z2Ta+Lng26lgoqQN4Dwudag6yMU/oYUfBZ05LyJXc+IF/3R7CXlgRYGzoGhEUv5H2lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750160;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	b=UV2DcdCQmv3oEQtqzjEcYaICUiEl0UxBLbeCwWgsXC/3l6ItGZJTFufgpWidGRJhkbco
+	 +pKsEmPaFXCS3xtVtNjchU0CISBWBO/pix4QUzv4z8Yrv8fMtzlq4ILdsn1GKi3cLogrE
+	 zwAHbnxvSQ2I4B4fhT6Ugf9VrtZy1A9pmgt1Peh33wK6qM4dcuqqGF9aJWJJuB0sukro7
+	 laZ5P9doLNR5qf0wfPnMzM90hgKlNDG2mDND62oi0C9smYCGbtvxHlMybCOgfwUPZG2Bl
+	 hiyE+uwi/fhKg4uZ12296/QVqvduneuYgKJP1AUDXeOCdNPVtA2Eu2ZoPGQhavIkE7Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSwRHU+1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JattjVCQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EEB60A383E;
-	Sun, 20 Dec 2026 07:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB71606A31A;
+	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSwRHU+1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JattjVCQ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750169;
-	b=NuGY4she4Y89jesjlT7CyfJjvV8cmGqhZINe89xHFxl8o/tJBwYB5uRcUr9wjuW02q+9
-	 /XVdC7j2fcPpFyiW+m+vAMyUFh2F10i7bwE4rD5tdKUZuAAdbF5fQlvBV0ADlsx6eYSLR
-	 4KqIkfAT73nrlQivfinS6mkshYxJ0NjpmylTqqHOnx8DyKbW7VI14zvwJLPG6WSfqzBq2
-	 qQNFMHEeG6ZvKDHegGXZ+pVKPdGJ8oMt+d3s8yeaqiJZov/BcrSkPbVMtZgJUSejt9fmI
-	 noInQH1CC6Y2UnXc3/epEBoe7PvL+UJzMv0owCxH3EJc757zw5emKJxxiHFrUFE4Jyw==
+	t=1797750160;
+	b=Ap9Wgzyi1cT8cJiKTt7LylGhfWUQOquUOaRUZTWovacV+UJ7A0AfVGVCZav/rP0RB+tT
+	 B9skgRWfVjyZjn9Acn0fL305aKqPwhr7vatAmGsFHTHd7y5KT0K2WYoaQjloCequ7DqQN
+	 NwvfWy49jvTsEcBkNQLEjzRrgzzANiGNbcV/cvdRS4lHpa5idxTOtmSDSkWcHLNNse5CJ
+	 aXIhSsRRWxVMTjN8bEtnXJfcz6Zb2/AKemJiGWT7Wew0W4fvhikjWMqqEBC8ArzJONty4
+	 P52JrWZxRLQIrOHK9Ipq2uwDlaNlrgAz7xM1TyvNRHxZbWhuXaTWemrlYfaxJljvgbw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750169;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z0uhwR2m+oo/SITZDIeOH3DIVuHEJahCSHvDrJG1SOs=;
-	b=nblSBURUBvp+dOxUe4g5N4+O2oE6cNU0iu/xe88X3Gea+DNOBE8hVl+CihIXxYEPaM9Y
-	 3XLoDbIgM7k3Zmdv5zyAgfrsyEiCmEfHd/qHrA9Nf04DrVwjstOQzHW/4sQJwl8rj/8sd
-	 Ajj1/xx/ukjSyvCRTboZjXQecxHGkrdfGZBSlOTGQMTrvra2gEIlaHFtuFRBTLG+bCxQD
-	 wNowmzCYxVVE+6wn8S6+a5Mv/KZOQyMRieuQg0AY1l1iU7lauSWZHaWPhnvBLiLlew2kv
-	 /B1pJ+rkdXV8lmfIBJiWg8xKQeBXVSogojcxakXGm6E4NuGYSaE/qr/+aOuC/XMxWEA==
+	c=relaxed/relaxed; t=1797750160;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	b=r2Wt/Z1Pg5u0d/CYmQc+0kcuTLOOL1velWjj4YgyTbVW9b17fmIgcwaAbu4Vr4R7M01m
+	 I4QW1ABXAmHJMadZyffJMvt+9k1uZQblJlUpOTbNEiDN/LX9/Bf3CkkSTMQV0ptCaslhP
+	 FXQtXH1c1zWZkERPbB1sKplfVfcHtMiG0uz98X7CgG5JFRKx43OcTD23FUwvmObTi4iKb
+	 4wAlviiA9pUr6V78FZf1POj1hE2KE0Y0JTIQ62U8Q/DOMdmRxwQtKTtef2DsP8rE/RbE/
+	 vlEWpVn5yqEGgyt0b/Dz6WcBRiXoZKLFek50WVal2TwMpkpmk8W6yyN+LB0yZej3g7g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F4C21F00ACA;
-	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 386A71F000D9;
+	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750169;
-	bh=Z0uhwR2m+oo/SITZDIeOH3DIVuHEJahCSHvDrJG1SOs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bSwRHU+126lZUtp5mVPlth46mysFA/Y50gsBfpCjYBohG00SW7u/UvuW6p8t58AmI
-	 HU+UiRKrbz3DgsksCU9i3t78MUIJ9SpvSBDGe7uyRHGu2XxFsQJxUmpqfkrFH2YmMc
-	 pEQnoaO4FXp5zt9viL0nEqL1kc/QYxMo29kWoD9hkKJy5pym0gJo725awaQxcTqwsH
-	 xmPgPQ0dBc8Hz31SdPql/4zmQTnSEz0nyUY30TXIIi6fgT2afWwdLk0ijEZ+2BUWsN
-	 hlokPBykgVk0ZZiK65sIqZzuI4bAj+Df63XuRxeYvNZivlboAHlGmHqLYbWhs/J+iC
-	 W2p/pm/inaK7A==
+	s=k20260515; t=1797750160;
+	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JattjVCQyBhCUs85D2ViGM/xm28ybwxQt0JSIdRnGAy7AYt7pg2ndEbhLabr0ZaoL
+	 7+Tu4Asg7YMhctTceLf8QxMBxb01Kl4sROF/ZxJRMRpf9+V5nUF1X/pOU8JrXdIhJQ
+	 Ifjdk35xqIvbYii9nosBjtt2b3/9XY11cCE97H/F863nTOrz7P57WsjB1OAFkcMJHl
+	 5m1XSHyxnJoUk5IQMfVt19IGVN/lUf6i3/BuMacL1wjg1/9rIC5fDTGNZ/XQ3I7GN9
+	 pasUiZx3lATVvPPCt5entfBnAnJmoVkRdEj7pmeWhcViAZSSqkKkhn9qzs81V1sfYg
+	 Dd2X40BVhtZPw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ED46555B7D;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8A81555B5E;
+	Sun, 20 Dec 2026 07:02:38 +0000 (UTC)
 From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:39 +0900
-Subject: [PATCH RFC v4 09/13] dt-bindings: mmc: add SiRF AT550 SDHCI host
- controller
+Subject: [PATCH RFC v4 00/13] SiRF AT550 / YPL514si initial RAM-boot
+ platform support
+Date: Sun, 20 Dec 2026 16:02:30 +0900
+Message-Id: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-9-15a6f2a10d4e@gmail.com>
-References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
-In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6tqYzWGldmZh4ALfGRVsK1AiYF
+ omGcHcLbggxmc2f/Pf+QIL1zgZySAbibe+Ca5sYdpuEmEo1paUuj5kgwz0AZFR1nDPqC0N7oMg
+ lgOAKCytIRJ7eFu49667kcj6R2+8ZXvpuTTeJplrlQtf6zzzaw1z+74/HKBeZ5FlqtEB+LGvlH
+ lvT1rO6xwWMsIIxwpqlTOYsE1LjGk6X8Ho5jXCBiMCYkIB6CY/j+AWQbVXVOQEAAA==
+X-Change-ID: 20261117-at550-rfc-v1-2591185a2fe8
 To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
@@ -103,100 +107,183 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
  Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=2242;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=9051;
  i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=IBa3lvQ65UbuemutSpp8sbPVjLxz0guLNzzgxjivMC8=;
- b=CnHGrPC7q4QH0m7AsCl3eWHsioaBojlS8z6F93tldJVjZh8W2IODPWJYAAnBwFGK4YQ4Z97Se
- tLBRjxXKZhsC2gWy1EOjKSQJvpIKAEI/QYjWPOkgFfX6wx9wKa/C5mj
+ bh=IeAWKpbI+DA63VVYq0OfAscsu232kwPqctK4gIKm8us=;
+ b=66YOAABdwtbDBgnEnw+YS6bbZXH1nMEofJAdfHkPUnmylKgamyPGVtoi8QmQmItIBRz6qzNaQ
+ 4gexyV+cj/wBwyMF5D3XP7IMZPpNJ7GPrzmRK/piPBv4jo6GgbywLG4
 X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
  pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
 X-Endpoint-Received: by B4 Relay for
  yogo.0917.sabu@gmail.com/ypl514-20261117 with auth_id=1550
 X-Original-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 Reply-To: yogo.0917.sabu@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+This RFC adds initial platform support for the SiRF AT550 SoC
+(ARM1136 r1p5, MIDR 0x4117b365) and the Yupiteru YPL514si portable
+navigation device on top of 7.4-rc3.
 
-Document the Devicetree binding for the SiRF AT550 SDHCI host
-controller.
+The platform boots from RAM via a Windows CE bootloader trampoline using
+standard IRQCHIP_DECLARE, TIMER_OF_DECLARE, common clock, polled input,
+SDHCI PIO, and simplefb paths. Firmware initializes SDRAM, peripheral
+clocks, pin multiplexing, and the LCD before handoff. The bootloader
+supplies the Linux-owned RAM range in memory@c0000000 and the
+post-divider counter rate in clock-counter, reserves the framebuffer
+via a no-map reserved-memory node, and enables only handed-over
+peripherals.
+
+Validation status:
+- Hardware: I booted v1, v2 and v4 on the YPL514si. v4 reached
+  userspace and ran normally; after several minutes idle, uptime and
+  date kept advancing as expected. The CE handoff logs of two v4 boots
+  show the same 32 MiB Linux allocation at 0xc1e00000 (8192 PFNs) as
+  v2, measured counter clocks of 124700660 and 124757370 Hz, and all
+  three gated peripherals enabled.
+- Local builds/checks for v4: at550_defconfig Image, DTB and modules
+  build (W=1), and multiplatform CONFIG_SMP=y + CONFIG_ARCH_AT550=y
+  object builds of the changed drivers (W=1). Bindings, DTS and the
+  touchscreen driver are unchanged from v3.
+
+Tool use:
+- v1-v3 were largely generated with an LLM coding assistant. The v4
+  changes to irq-at550.c, timer-at550.c and sdhci-at550.c and their
+  changelogs were drafted with an AI coding assistant (Claude Code)
+  from the review comments on v1-v3.
+- I checked the diff from v3 and verified on real hardware that,
+  after booting and leaving the system running for a few minutes,
+  uptime and date continue to advance as expected.
+
+Scope of this RFC:
+- I have deliberately kept this series to the RAM-boot platform
+  bring-up and the firmware/DT handoff contract, and have not
+  extended testing beyond that scope.
+- Peripheral clock tree control, pinctrl, cold boot, SDHCI DMA
+  translation, and suspend/resume are not implemented in this
+  series.
+- The board DTS restricts SD to 25 MHz PIO, 3.3 V only, no MMC,
+  and no SDIO. SD writes and card removal were intentionally
+  not exercised.
+- Register layouts were cross-checked against a third-party
+  AT551 draft datasheet and observed CE mappings, which is not
+  a complete AT550 hardware specification.
+
+I would appreciate early feedback on the overall platform split and the
+firmware/DT handoff contract before extending clock, pinctrl, or DMA
+support.
 
 Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
- .../devicetree/bindings/mmc/sirf,at550-sdhci.yaml  | 50 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- 2 files changed, 51 insertions(+)
+Changes in v4:
+- irq-at550.c: describe the hardware in the changelog instead of the
+  bring-up history, sort the Kconfig and Makefile entries, use tabular
+  struct initializers, declare loop variables in the scope where they
+  are used, replace the chip ID and "no IRQ" magic numbers with
+  defines, and add blank lines to structure the code (Thomas Gleixner).
+- timer-at550.c: drop the counter re-check after programming MATCH0;
+  the minimum delta (at least 100 us) already covers the register
+  writes. Define the STATUS, ENABLE and DIVIDER bits with BIT() and
+  GENMASK() (Linus Walleij). Apply the same changelog and coding style
+  changes as for irq-at550.c.
+- sdhci-at550.c: fix the comment that wrongly mentioned PCI, and drop
+  SDHCI_QUIRK2_NO_1_8_V, as 1.8 V support is a board property already
+  described by "no-1-8-v" in the board DTS (Adrian Hunter).
+- Link to v3: https://patch.msgid.link/20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com
 
-diff --git a/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml b/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
-new file mode 100644
-index 000000000..879285023
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
-@@ -0,0 +1,50 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mmc/sirf,at550-sdhci.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: SiRF AT550 SDHCI host controller
-+
-+maintainers:
-+  - Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-+
-+description:
-+  SiRF AT550 SD/MMC host controller compliant with the SDHCI specification.
-+
-+allOf:
-+  - $ref: mmc-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: sirf,at550-sdhci
-+  reg:
-+    maxItems: 1
-+  clocks:
-+    maxItems: 1
-+  interrupts:
-+    maxItems: 1
-+  bus-width:
-+    enum: [1, 4]
-+  no-1-8-v: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    mmc@56000000 {
-+        compatible = "sirf,at550-sdhci";
-+        reg = <0x56000000 0x1000>;
-+        interrupt-parent = <&intc>;
-+        interrupts = <36>;
-+        bus-width = <4>;
-+        max-frequency = <25000000>;
-+        no-1-8-v;
-+    };
-+
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index df3d38c6b..1164152dc 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25853,6 +25853,7 @@ S:	Odd Fixes
- F:	Documentation/devicetree/bindings/arm/sirf,at550.yaml
- F:	Documentation/devicetree/bindings/input/touchscreen/sirf,at550-ts.yaml
- F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
-+F:	Documentation/devicetree/bindings/mmc/sirf,at550-sdhci.yaml
- F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
- F:	drivers/clocksource/timer-at550.c
- F:	drivers/input/touchscreen/at550-ts.c
+Changes in v3:
+- Drop redundant <linux/mod_devicetable.h> includes from at550-ts.c and
+  sdhci-at550.c, as <linux/platform_device.h> already provides struct
+  of_device_id (Uwe Kleine-König).
+- List clocks before interrupts in sirf,at550-timer.yaml (properties,
+  required, and example), sirf,at550-ts.yaml, and
+  sirf,at550-sdhci.yaml to follow canonical DT schema property order.
+- Link to v2: https://patch.msgid.link/20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com
 
--- 
-2.56.1
+Changes in v2:
+- Use my real name (Yuugo Yoneda) in author headers, MAINTAINERS, DT
+  binding maintainers, and Signed-off-by trailers.
+- Split the monolithic bindings and platform patches into 13 commits
+  following subsystem and SoC conventions, and rewrite commit logs and
+  cover letter directly.
+- Select CPU_ARM1136R1 instead of CPU_V6 in arch/arm/mach-at550/Kconfig
+  (also avoiding !SMP conflicts in multiplatform builds), and disable
+  CONFIG_ARCH_MULTI_V7 in at550_defconfig.
+- Replace /memreserve/ with a /reserved-memory node using no-map in
+  at550-ypl514si.dts so simplefb ioremap_wc() does not alias the ARM
+  linear mapping.
+- Update DT schemas to describe hardware instead of driver/firmware
+  limits (allow optional interrupts/clocks in sirf,at550-ts.yaml and
+  optional clocks in sirf,at550-sdhci.yaml, drop no-1-8-v from required
+  in sirf,at550-sdhci.yaml, allow 1..6 match interrupts and maxItems: 1
+  clock in sirf,at550-timer.yaml, and revise schema descriptions).
+- Set IRQ_LEVEL on mapped level interrupts in irq-at550.c.
+- Enable the timer clock before MMIO reads, disable the timer before
+  reading/updating MATCH0, clear STATUS after writing MATCH0, and
+  implement set_state_oneshot_stopped in timer-at550.c.
+- Explicitly stop acquisition in at550_ts_close(), clear interrupts
+  after mode changes, include mod_devicetable.h and bits.h (dropping
+  unused bitfield.h), follow Input error-handling conventions, and fix
+  coding style in at550-ts.c.
+- Drop redundant ops/remove wrappers and premature caps/version checks,
+  and include mod_devicetable.h in sdhci-at550.c.
+- Sort subdir-y += sirf alphabetically with a trailing newline in
+  arch/arm/boot/dts/Makefile, and fix strict dt-check-style node/property
+  ordering and blank lines in at550.dtsi and at550-ypl514si.dts.
+- Link to v1: https://patch.msgid.link/20261117-at550-rfc-v1-v1-0-5879573cb825@gmail.com
+
+---
+Yuugo Yoneda (13):
+      dt-bindings: vendor-prefixes: add Yupiteru
+      dt-bindings: arm: add SiRF AT550 and Yupiteru YPL514si
+      dt-bindings: interrupt-controller: add SiRF AT550 interrupt controller
+      irqchip/at550: Add SiRF AT550 interrupt controller driver
+      dt-bindings: timer: add SiRF AT550 system timer
+      clocksource/drivers/timer-at550: Add SiRF AT550 system timer driver
+      dt-bindings: input: touchscreen: add SiRF AT550 touchscreen
+      Input: add polled SiRF AT550 resistive touchscreen driver
+      dt-bindings: mmc: add SiRF AT550 SDHCI host controller
+      mmc: sdhci-at550: add SiRF AT550 programmed-I/O host driver
+      ARM: at550: add SiRF AT550 platform support
+      ARM: dts: sirf: add SiRF AT550 SoC and Yupiteru YPL514si board
+      ARM: configs: add at550_defconfig
+
+ Documentation/arch/arm/at550.rst                   |  56 +++++++
+ Documentation/arch/arm/index.rst                   |   1 +
+ .../devicetree/bindings/arm/sirf,at550.yaml        |  22 +++
+ .../bindings/input/touchscreen/sirf,at550-ts.yaml  |  40 +++++
+ .../interrupt-controller/sirf,at550-intc.yaml      |  46 ++++++
+ .../devicetree/bindings/mmc/sirf,at550-sdhci.yaml  |  50 ++++++
+ .../bindings/timer/sirf,at550-timer.yaml           |  51 ++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ MAINTAINERS                                        |  17 ++
+ arch/arm/Kconfig                                   |   1 +
+ arch/arm/Makefile                                  |   1 +
+ arch/arm/boot/dts/Makefile                         |   1 +
+ arch/arm/boot/dts/sirf/Makefile                    |   2 +
+ arch/arm/boot/dts/sirf/at550-ypl514si.dts          |  63 ++++++++
+ arch/arm/boot/dts/sirf/at550.dtsi                  |  69 ++++++++
+ arch/arm/configs/at550_defconfig                   |  35 +++++
+ arch/arm/mach-at550/Kconfig                        |  13 ++
+ arch/arm/mach-at550/Makefile                       |   2 +
+ arch/arm/mach-at550/at550.c                        |  11 ++
+ drivers/clocksource/Kconfig                        |   6 +
+ drivers/clocksource/Makefile                       |   1 +
+ drivers/clocksource/timer-at550.c                  | 174 +++++++++++++++++++++
+ drivers/input/touchscreen/Kconfig                  |  10 ++
+ drivers/input/touchscreen/Makefile                 |   2 +
+ drivers/input/touchscreen/at550-ts.c               | 123 +++++++++++++++
+ drivers/irqchip/Kconfig                            |   5 +
+ drivers/irqchip/Makefile                           |   1 +
+ drivers/irqchip/irq-at550.c                        | 153 ++++++++++++++++++
+ drivers/mmc/host/Kconfig                           |  10 ++
+ drivers/mmc/host/Makefile                          |   2 +
+ drivers/mmc/host/sdhci-at550.c                     |  54 +++++++
+ 31 files changed, 1024 insertions(+)
+---
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+change-id: 20261117-at550-rfc-v1-2591185a2fe8
+
+Best regards,
+--  
+Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
 
