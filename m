@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797726173;
-	b=rAvWFC+AQw5e+ZCoIGbDNunc3Z1q/iEDp7XeC8IR5DD4Q1h7JcMn6vY9NM3ZLazAFK91
-	 GUtpjojKOaRiFhTDModipS4Q2Izii3j0fCFRRepsTB78xA5RwYZsmuAmy3BNpbqIOne+E
-	 G8/uR82CrCPpoULkGCLnf7Y13GoycKEIRjC8TsEjUyAD6/jTTaBUP0OV69yTbfDrMJag/
-	 o5EkDBCNJo7PwfmiomXa8yUyMx3JI7/wRkqy2h5QnJODrTdPmaqcZWNAdQp5AACd0Qmjg
-	 OBlVabgRJoPz0b7JpFGpkdOgLYeBK+dOy9+5sDtKfqBER+ulWdj+2wK+6OIu01M+/cA==
+	t=1797726183;
+	b=f/ABO3Red/vJavU8eo6PPhcCj4A7FFQG7lWM1Y1/n0zm34M491/qywYPar/P4F0Nzx3T
+	 EBf5itlUtqC2DNRDhL1uws7i0yMaYEsrJvqTIYsErL6er2Z3IwBtFt+ZJIWQfSoKMEB++
+	 MlcmZo4rnzi1BTTrDMlW96AQe15fl4t1C9UzcPvy/akbzYREoFdSINm4NhDuzKOSgwaja
+	 Q2JMCvAw4L5yvmkAqX1A3iee+jH5ac+3w7FF0mDdB4eqwn/Cbf5WHEKJs0b9aMQzMXQV7
+	 Rk6oHdWFLZBpgH97FFZr5wv/z9mINn8rpqXv7tk0Luz+Wpqizx7bBUviWAGR8ckDCwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797726173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797726183;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-	b=n0zKa3Gm6QI/jdNknysNvBbhWdE/xR539SMHpBFomQldaEO6L/SrfjKC93VsuyoI6GLG
-	 th8zGaWYH0JW1cQTnu4iaUTu7+1pyRALxLVimyC8y6ci83mFtbh+g7cm6nl/y7jYsLEt0
-	 KT/Hn4Lt5Gm+Xh01cyAi5OXTqjchvHGE0Utrkoy0RZoLH8Nj8DmmQv/oRevGZmCZLuaVz
-	 XArQeMCGwoC1xuq2b2zOXzAWq5M1siGkvytBVSzWhUwdCJkBjvMRiqKHEMO19fy4r0sti
-	 URAZFwiYWC3nvcwSPsRsivzXYA0oVMkEeUCIt90lIMvdEb1veaURM/xI/DioG3tR+nA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wggzjfAtSQ/+uFesb56ornWGEiaIh297nAKeyX1Po98=;
+	b=046untSoOqqBMRBYxYJzXgSy3wX1krdR+d+0pV5jD78jYry3b1geENTxj36YytYqZjO3
+	 4BTrybL5+9vgooDgNT/bwAGh97iiiqMLxgFLEAu0OU0fp4pJQy9g1SAPhrTW/zNz3vT9M
+	 hQi1RnJ1h3nqB8KTYfd3HTCZ2LiEn+6kUjeS0ZwaYnoGENWkKAZ5lVFeMMKH+6uDYhqsT
+	 0ELMA8QOcM3ElegM0XzKz3YPQ1YNDMLsMD5Pn+hu9qIZptLkVQLGJI9V3utx7xvJeI/jc
+	 9w8EjBVYfq8m/0o6Iqu+M77YD/qjm9qWaj6sdsFTcxfPnV2kdrgg4bItx0jJySWBtgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPXghGwJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BknmVilg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58143606A32F
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 00:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58143606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F3F606A332
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 00:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F3F606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPXghGwJ
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9213922de73so43723136d6.1
-        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:22:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797726171; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BknmVilg
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-91e7af9a67fso19134376d6.2
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 16:23:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797726182; cv=none;
         d=google.com; s=arc-20260327;
-        b=MWEZVPDUE1jIseuSBvGpbx6NiRZABhoNksZwpAOs3yqfTKBMsf/Ao2tlVjrc1myC7U
-         d0Tn5A1E3ajDoadODIssVwao+kKoflRN8XwknVAjkAnwJ2WP5rrFgFnsK2pLF9leqros
-         lw8x/VsLJG40B02bF5hy80+gNt0CyYATvqIxYHNlhOJ/AyXMumDT3W3xGaAn9WYZsiZh
-         ioKW7r9+3hcaS3cRvT9rG8ZkUYrn+bMlecLgFpwYnAiPBGdwOR2xAkClGnY0ljA/j11k
-         T5D7JTm1SdVGH575iDXnpEeSDCT4mcd+ZcZ1awWtZhKoPzSIyJWBqZmMdTDsWbVGT5Ag
-         aEbw==
+        b=ZyPmXjkZeILE5kBY4+yRi25aLAu6msxzT9EYj5/Bu6EpMthMqDHFB9IxJ6oNSV6pcD
+         hqu1IQxnnIoFTRDu4HZt0VK1t1pVkObG0lsYFvZTbE3Tk0pOO+U4bkvSbXQpwGbx/4Wn
+         iS4NKVLQcHLM/vivjyJA3GTQGmDWIeQ+LfKND2383ZLyd8H52gfIi+OKARiQSM80o/dm
+         AXixJ76vu40frJhpP0MRyxqmeue+rqqaxm7sDq022wvdZ1ugXB2d/JdYGBPtjSXkg+4q
+         ePXeJ/pVAREXn3Xlfg4vBCe8B//w87ZPjUADkpld5eM1iEh6kmjzqfczbfIopJLmWdGi
+         99eA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:references
          :in-reply-to:from:mime-version:dkim-signature;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        fh=OiX+I30e1v0fVywdX1THt0emxZZLd6J82c04Pkqp0Mc=;
-        b=L7I5JPqAVuCWoRNdVrwsvETpjvSPiP1OaHVJWLk0sAqz2Qq2T0XWZzm/iwKzty0WsV
-         bvZC0HO53hS/LhOyFa37vzSYn0yB8xdz41sUqNdCfnvyOYvxzBG4tHdKXr8zG/QwiRqV
-         ScYilzlbJ7AxXpNW4znfAhmXao3YDzoCfzIiAHq592nP40c/Aa1rD5b+Xy7S3n/+Um+c
-         9VyFhqQcbbZMHdNDD7tGM+1FVJoDsr8QrV/wE1qTysUaXhbHU+rUoJZR+61mLqtc69yO
-         8h/BzTuhI5Fqh/YMmYhMT0BV3sOZQ+zDm2lDphBskxDWL2BnaRCCjQSLEbqAvvM17u6J
-         RnIA==;
+        bh=wggzjfAtSQ/+uFesb56ornWGEiaIh297nAKeyX1Po98=;
+        fh=qGP1JtmzjyiX6mQo9KcMzxxCGoRVKt3Q97CX9abvrtI=;
+        b=huTiF2WmT2IOkleLpuei1bNWLLLkrtpTaC97Ll/Npr47iwhgCOApcxN2Gdeywj1oGE
+         3ENp46p01DVRos4gfmHH2L7h3AjEMOWmQo2RzJOTdRd6qoK3YwVmAlnVxqtVafhEZYmg
+         P6pzE7dPdcms8/7g9gNCAtoxvaV89YFhPAZPzn3QgzuUhcR/EdVBbqrzCXh/XO6s3wH0
+         mrslgWsvpC7tUzRUGm9JOobKHF5knXNY1YFurbAuiOdJXxdUQAE2dR1gUeR8p0Cqpv1i
+         98iquAPnYtKycaQiKtyJ6B3LIPS7tzJ/faPOQzcZIJoXk5BHY8PLUa5wx6aZkczH3ruR
+         bXJA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797726171; x=1798330971; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797726182; x=1798330982; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:references:in-reply-to:from:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        b=rPXghGwJf5u2QgjxxqDMPorrKFP4k6RWgrpfFtOGTy9P9BJv65MG8srHPrhr3tcti+
-         B4GkT3q4hmwjv6F3XeTxqJtVV3O5NzyT/TB4A3tRCvgpnSvnTJfA2H4qfVX75PowbpdG
-         +ERbqCfRHRmjN0Kk3iDVThOi/tPt6rHFNyaQwrbclAgY9jUtGHx9h+8CCfHuYUmGFwL4
-         8vvBuzxupHSCJZg7JEX5FGAo+QsvVOmyTEgGnHrjw91rXvYwrqg9Ie76/rrrX9LcySZ7
-         GqClgdap+ME9++wXc5kf6ikuvHC3y+zzRmQVOWlHvNh124mHAPs7hWQrCXHd3+UQ7R3w
-         d9Ww==
+        bh=wggzjfAtSQ/+uFesb56ornWGEiaIh297nAKeyX1Po98=;
+        b=BknmVilg/z39XphSZNc1431667CP1G9oKi4u3vmcz+GhV9fz41BJb3qeZUX1OxmJbr
+         HRO87+nJwViq6INPzrcJjRb0g1Jq3t8rTov/SAQeVEedlpYnFIMn7Jno5EcuNyo+GO6/
+         L4N/C8cjXmc46ppQdcWRUVrYAYaplua/d6BCdkfZw7XG2l2aRoHsUMfUhndq9QS8rKN/
+         9zgARxaQGFEDbO6Khg2qwapPDPwVQA5qj6ySI392Jq4xC/CGn4ZdFUH66rZXImazT233
+         0J1IpYhGt7dOkitfLw3pKywF1wI+qIXwCRmMTa2y/uJ8pRedQRtzeXHwBLnwFDyGfe/c
+         y7QA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797726171; x=1798330971;
+        d=1e100.net; s=20260707; t=1797726182; x=1798330982;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:references:in-reply-to:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=svWi2YgcAtSQYUa53Rds06rliik7YEQ9ephFUUc4X2g=;
-        b=2OR8wrdwNgHiGgPs6O0589Jjd29eQK0C+ZVrmDiZM7E43AD9k6f8+9Nmf0loFwSbEa
-         U5JbLn5vwJN9kJ4fDSbcb33aZwN5vZn5oj3TYBH8HHp2x9wy1V4FMU4fBMyp4enirFqE
-         +wsYTX31NTwydr0lqEO3g2X1tNqdDkYv7lg7/v9pPjDsgmzACosKUuH67unMmO0L6X1v
-         xOQSRCubB81Aoorpq19vAP9nia9KvGxeTolHR/pao0vnPc/7qjmCSv2ElVixYy88zpfN
-         eMxfjlhrVotwzqV+qEUumWQ1H+CsD8Ik+LoXwGEr7tMfvN5FvDDzj7lIKYSBbGKJ9ttG
-         bsOw==
-X-Gm-Message-State: AB4q+uH9tUhd729e8upBvvdhvuvswKPkh4lxm89W7qQT9Y4vZsR6AMZH
-	wAnSy8my9MT/8005PmS6gHBk2MdpLisMT+9dhgnFP9MWYb8q+rxdvS1Vq5hbRz5ftwWBd7PxSEY
-	cBA9D/L21IY5d8T241smIKEyVAhkrdAM=
-X-Gm-Gg: AZFdTZcC2lvErsmyDNLs39O9RRdzuHgK4L9NBGZIP2zltPT8G/p9A85z9L70aL/4svz
-	dIhgDTdeJK3L9gKtSiQf7QROwMs+JZLD35pa9RynBKBjc+0u7OgpVy2b9nFutQnx0Uf3zQygAbH
-	JT53KxKP+H3E9p18g8eRxWaLbrq0L/5RWhYc410WMNpZlEET3I6O68GqQ/UDiXa2Zp/M88BI3d/
-	MEbKJy0OCaOjgkEbJrM/hRBY8jHQ4qk8U2nie17YWhqjlQdalT3PFNgcbcjSfqb3gDhJD/WEes0
-	vsLI9QZgGtfDhuyzu+nPshfLZA69ny1kACFDKphjJCDzbSWsJG1JLNKhGLEEnh/7jB1WuCU8TD2
-	BQNXzS4NGjAhIT/e7K28eHXQ1hIwUpGfR0sqWSnRkBx3T/M8CcGtPKIHK
-X-Received: by 2002:a05:6214:3bc3:b0:921:1632:1f8f with SMTP id
- 6a1803df08f44-92471d7d8afmr55842736d6.51.1797726171062; Sat, 19 Dec 2026
- 16:22:51 -0800 (PST)
+        bh=wggzjfAtSQ/+uFesb56ornWGEiaIh297nAKeyX1Po98=;
+        b=qkwNumrnnWsFP+E97Thjd2677KBpc9VLct0/s/pbqS5Q+krbIzuvONrVlOmU8UqDUp
+         e2/kHRGz+IK539vs1iXU38PuafIa7du4gYBMyJp9F+K9IVcrlRsDg8ih+RA60EyZ9Dsy
+         xgXYaGj+S57lshivHzolpdvyOQP+x06NTNoHZEA9FIcgeM1m2HdsO96Vl0iTNxIVigq6
+         Jtd3Qj3PCShrNkMsRqiQNYIT4wjRnMq1ToI+9urXniw0qADvPBMsHPyMF+ORl8+w+dCI
+         0sQQR98RWYQShMQ9sbJVvAIe0Ar6e1T+GE9MB/EXY9U1g3Fsqr76NbqO/TUMqgz7/wnD
+         2S+Q==
+X-Forwarded-Encrypted: i=1; AL+hErH+mAAu5n7BuGHhOUyVpoXuHTx71oTJ8qxymMZmIqo3dbR+IicsjSK5GBOm25s7M5mKvl8Ekh3cQb5q@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNE7ddd+DadJ4CemmmY5yzUDfNiV0NLXIWQCLY3GAKYW+BrKBg
+	tmv3B5VoZo5I0eJ/Lqxe0yrUwJuA1aA4jnXKBwmcdptSblIto90N5ORdU70zyIRvWUubeK/d1Wb
+	ghsjZ+TX+GIONs/FBdDjy+ulbpxmY4bg=
+X-Gm-Gg: AZFdTZddzpl28KiMok1hixbqEmvFrdYzRVzG4RI5FiOgZuReEen2bx8vqK0h+fqYwla
+	sXAS9ETLQiVy9KrR66B+hdEpBXOtKAKj1ClZ/DwjYoVfDLpAJOumnza1Si2pbKjnd6wX5PNLvB3
+	JLusnSg4o3MNr51pSFQljRYThL4tY20iP4+msuybGCZCq9z4uPk3G8/+V+Et7BXZ+B0orDHNGu/
+	TiCs5PnYjSvSVeKxEvihhRKWyWZM3ebJ9mRuUALr1NKMy8ItPX5HoZUqVoU1qcZHJFERvyZfjXf
+	/g3XeFsjAZrlwnoYgSO61pMQ0zSbBWtkCvHubY/HBfmNOmc8Gv/N7+CY8Vv5OfZCs5SIg9cuwjQ
+	IJCe85X91HMW88qvInGXeiD96PGgu6m2u2C2e8yY2X16ZAuh6MTKUZ+f/jUgM6ULD0XfCLLN3+k
+	8KxA==
+X-Received: by 2002:ad4:5ae8:0:b0:924:7a40:6367 with SMTP id
+ 6a1803df08f44-9247a4063a1mr36794686d6.34.1797726181847; Sat, 19 Dec 2026
+ 16:23:01 -0800 (PST)
 Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 19 Dec 2026 19:22:50 -0500
+ Sat, 19 Dec 2026 19:23:01 -0500
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,97 +108,146 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: yaozhonguwl@gmail.com
-In-Reply-To: <sashiko-outbox-274462@kernel.org>
-References: <20261217041427.926-1-yaozhonguwl@gmail.com> <20261217041427.926-4-yaozhonguwl@gmail.com>
- <sashiko-outbox-274462@kernel.org>
-Date: Sat, 19 Dec 2026 19:22:50 -0500
-X-Gm-Features: Aa3M54o1ckAMM4IAKRSf0UqRxZYIfkEYYyAxi7GS8n2jQx01jh9YuYFaAEwEfbs
-Message-ID: <CAMMoWhd7styOyN4_tMQSZ-gBK7SgDMdNauAwyUZYUgwMJFCq_Q@mail.gmail.com>
-Subject: Re: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-To: mfd@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	lee@kernel.org, heiko@sntech.de, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org
+In-Reply-To: <6900453.LvFx2qVVIh@diego>
+References: <20261106061835.1316-1-yaozhonguwl@gmail.com> <6900453.LvFx2qVVIh@diego>
+Date: Sat, 19 Dec 2026 19:23:01 -0500
+X-Gm-Features: Aa3M54q6ZPw5gQP7oMQMF15as1zuf0xz8Nvo-baRqMYW3NEv6PPlAfHwVvGhCGA
+Message-ID: <CAMMoWhc1o+Y0hAZn9-6K76ZHyaFiK3SuH2CT6OTHZH7foL0Kfg@mail.gmail.com>
+Subject: Re: [PATCH v3] arm64: dts: rockchip: enable SD UHS-I on Firefly-RK3399
+To: heiko@sntech.de
+Cc: robh@kernel.org, shawn.lin@rock-chips.com, jonas@kwiboo.se, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Thanks for pointing this out. Please hold off on applying 3/3 while
-I check the GPIO assignments.
+Hi Heiko,
 
-In the v3 discussion I kept GPIO1_B5 with the backlight because I
-didn't have a schematic showing that the assignment was wrong.
-I've now checked the Firefly-RK3399 rev. 1.0 schematic [1].
+Thanks for catching this. I misread the schematic. GPIO4_D6 goes to
+AT18_RST, so the GPIO-controlled supply in v3 is wrong.
 
-Sheet 14 labels GPIO1_B5 as PWR_HOLD. It feeds PWR_EN through R78
-and D3 on sheet 15, and PWR_EN goes to the RK808 VDC input on
-sheet 17. BL_EN is GPIO1_A1. GPIO1_D0 is CPU_DET and goes to the
-MCU on sheet 16.
+Sheet 20 shows U20 taking VCC3V3_SYS and supplying the socket with
+an always-on 3.0 V rail, VCC3V0_SD. I'm testing a fixed 3.0 V
+regulator with VCC3V3_SYS as its input so that the MMC core sees
+the socket voltage. The Wi-Fi module's VBAT uses VCC3V3_SYS.
 
-In earlier tests with pwm-backlight unbound, B5 was an input
-reading low. That doesn't cover firmware leaving it driven high.
-The v7 power-off test didn't record B5 at shutdown either.
-
-I'm considering moving the backlight enable to GPIO1_A1 and
-listing GPIO1_D0 followed by GPIO1_B5 in power-hold-gpios, in the
-order used by the BSP. This would give B5 a single owner. I still
-need to check the board revision and test the change on hardware.
-
-[1] https://github.com/armbian/armbian.github.io/blob/main/board-schematics=
-/firefly-rk3399.pdf
+With a test DTB based on the installed Armbian tree the voltage
+warning went away. Sustained reads stalled with both the installed
+and test DTBs on the same card. I'll check with another card and
+keep SDR104 separate from the supply changes.
 
 Thanks,
 Yaozhong
 
 
 
-On Thu, 17 Dec 2026 04:24:55 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: rockchip: rk3399-firefly omits GPIO1_B5 from
->   power-hold-gpios
-> --
+On Fri, 06 Nov 2026 09:09:30 +0100, Heiko St=C3=BCbner <heiko@sntech.de> wr=
+ote:
+> Hi,
 >
-> commit d6369a92e4eed0341f070f78c36258f8f01cfe21
-> Author: Yaozhong Li <yaozhonguwl@gmail.com>
+> Am Freitag, 6. November 2026, 07:18:35 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Yaozhong Li:
+> [...]
+> > - Describe the slot's own supply, vcc_sd, and use it as the sdmmc
+> >   vmmc-supply (Heiko). It is fed from vcc3v3_sys, and GPIO4_D6 controls
+> >   the slot power switch: holding the pin low leaves the card unpowered.
+> >   This is the same arrangement as vcc3v0_sd on the ROC-PC. The existing=
+,
+> >   unreferenced lcd_panel_reset pinctrl entry also names GPIO4_D6; the
+> >   vendor tree uses the pin only for vcc_sd.
 >
-> arm64: dts: rockchip: fix power-off on Firefly-RK3399
+> I you're reading the schematics, this is wrong.
 >
-> This commit adds power-hold-gpios (GPIO1_D0) and power-hold-delay-ms to
-> the RK808 PMIC node in the Firefly-RK3399 devicetree so the hold pin is
-> released before shutdown.
+> In the schematics file Shawn linked to earlier (and also the one I have),
+> GPIO4_D6 is connected to the reset-pin of an AT18.
 >
+> While the vcc3v0_sd is an always on regulator coming from vcc3v3_sys.
+> As stated in v2, see page 20 of your schematics.
+>
+> So you essentially just set vmmc-supply to vcc3v3_sys. As I said that is
+> merely descriptive.
+>
+>
+> Heiko
+>
+> > - Link to v2: https://lore.kernel.org/all/20261105102556.1365-1-yaozhon=
+guwl@gmail.com/
+> >
+> > Changes in v2:
+> > - Point the sdio0 vmmc-supply at vcc3v3_sys, the WiFi module's VBAT inp=
+ut,
+> >   instead of dropping it (Heiko)
+> > - Rewrite the commit message (Heiko)
+> > - Link to v1: https://lore.kernel.org/all/20260922055011.14972-1-yaozho=
+nguwl@gmail.com/
+> >
+> > On the boot-time issue described in v2: with the vmmc-supply in place
+> > the sdmmc controller now probes after the GRF io-domain here, and a car=
+d
+> > present at boot came up in SDR104 in 5 of 5 warm boots, against 0 of 8
+> > before. That is a change in probe order rather than a fix for the
+> > ordering problem itself.
+> >
+> >  .../boot/dts/rockchip/rk3399-firefly.dts      | 24 ++++++++++++++++++-
+> >  1 file changed, 23 insertions(+), 1 deletion(-)
+> >
 > > diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm=
 64/boot/dts/rockchip/rk3399-firefly.dts
-> > index 3d22ae64b234f..4de9adad9c784 100644
+> > index 0568dfa..03858a4 100644
 > > --- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
 > > +++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-> > @@ -343,6 +343,8 @@ rk808: pmic@1b {
-> >  		pinctrl-names =3D "default";
-> >  		pinctrl-0 =3D <&pmic_int_l>;
-> >  		system-power-controller;
-> > +		power-hold-gpios =3D <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
-> > +		power-hold-delay-ms =3D <200>;
-> >  		wakeup-source;
+> > @@ -233,6 +233,19 @@ vcc5v0_typec: regulator-vcc5v0-typec {
+> >  		vin-supply =3D <&vcc_sys>;
+> >  	};
 > >
-> >  		vcc1-supply =3D <&vcc_sys>;
->
-> [Severity: Medium]
-> Can omitting GPIO1_B5 from power-hold-gpios still leave poweroff broken
-> when pwm-backlight is not bound?
->
-> In arm64 defconfig, CONFIG_MFD_RK8XX_I2C is built-in while
-> CONFIG_BACKLIGHT_PWM is a module.  When pwm-backlight is not loaded,
-> nothing deasserts GPIO1_B5 and rk808_power_off_prepare() only releases
-> GPIOs in power-hold-gpios.
->
-> If firmware or the bootloader leaves GPIO1_B5 high, poweroff will still
-> reboot the board instead of keeping it off.
->
-> Sharing GPIO1_B5 between power-hold-gpios and backlight enable-gpios
-> would defer or fail rk808 probing (CONFIG_GPIO_SHARED_PROXY is modular)
-> and conflict with backlight toggling, so checking the schematic to see
-> if GPIO1_B5 belongs in power-hold-gpios instead may be needed.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217041427.92=
-6-1-yaozhonguwl@gmail.com?part=3D3
+> > +	vcc_sd: regulator-vcc-sd {
+> > +		compatible =3D "regulator-fixed";
+> > +		enable-active-high;
+> > +		gpio =3D <&gpio4 RK_PD6 GPIO_ACTIVE_HIGH>;
+> > +		pinctrl-names =3D "default";
+> > +		pinctrl-0 =3D <&vcc_sd_en>;
+> > +		regulator-name =3D "vcc_sd";
+> > +		regulator-boot-on;
+> > +		regulator-min-microvolt =3D <3300000>;
+> > +		regulator-max-microvolt =3D <3300000>;
+> > +		vin-supply =3D <&vcc3v3_sys>;
+> > +	};
+> > +
+> >  	vcc_sys: regulator-vcc-sys {
+> >  		compatible =3D "regulator-fixed";
+> >  		regulator-name =3D "vcc_sys";
+> > @@ -731,6 +744,12 @@ wifi_enable_h: wifi-enable-h {
+> >  		};
+> >  	};
+> >
+> > +	sdmmc {
+> > +		vcc_sd_en: vcc-sd-en {
+> > +			rockchip,pins =3D <4 RK_PD6 RK_FUNC_GPIO &pcfg_pull_none>;
+> > +		};
+> > +	};
+> > +
+> >  	usb-typec {
+> >  		vcc5v0_typec_en: vcc5v0_typec_en {
+> >  			rockchip,pins =3D <1 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
+> > @@ -777,7 +796,7 @@ &sdio0 {
+> >
+> >  	/* Power supply */
+> >  	vqmmc-supply =3D <&vcc1v8_s3>;	/* IO line */
+> > -	vmmc-supply =3D <&vcc_sdio>;	/* card's power */
+> > +	vmmc-supply =3D <&vcc3v3_sys>;	/* card's power */
+> >
+> >  	#address-cells =3D <1>;
+> >  	#size-cells =3D <0>;
+> > @@ -804,6 +823,9 @@ &sdmmc {
+> >  	max-frequency =3D <150000000>;
+> >  	pinctrl-names =3D "default";
+> >  	pinctrl-0 =3D <&sdmmc_clk &sdmmc_cmd &sdmmc_bus4>;
+> > +	sd-uhs-sdr104;
+> > +	vmmc-supply =3D <&vcc_sd>;
+> > +	vqmmc-supply =3D <&vcc_sdio>;
+> >  	status =3D "okay";
+> >  };
+> >
+> >
+> > base-commit: 940de590b839f71d6dc846160534bf202401b8b7
+> >
