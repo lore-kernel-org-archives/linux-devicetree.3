@@ -1,64 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781345;
-	b=jHN6E9gJ+pKRGgcX4a2IaEd7Dsj3PSsQSxpi2l8NS5R1vhAuO/Fray3r0M8/W8M+9oV4
-	 rJ5/iPc28KrJlpoTn2R7wTDWP/V8FaphOpz6KFDnrwLRJOXTQLDH1X9QJEpPdWA7rSrVc
-	 EbA7R4uEcm1ip/3/u/uIoABMTbPIGhH6+hnsbSDPjZeqyuo+yQZwBEYLwokd2HKXVaUOr
-	 vtFaEqBamnxO9KDEwj+MZuCLi0Kulpf42q+gmCqoeeqxLDy0c3dgeqfFyX1OOydyuyWDS
-	 Kj2z1hV+FqBBFbyyE2AOdKCsF2C5jRA40k13vPR3CM6GqsUHqTfOh/eYIqh4HtKduOw==
+	t=1797781459;
+	b=awyEq8ARoyfxPWGlHLbxsSRm+C3skcFMgTJ4aJwhYNmSy+NQxgGiC47MAkZZc+a3KDE4
+	 71faqBq3jxrYvGngI7pqz7wOuHNkjnPCEEwULONFh0cCxnJp1idndAXT7q18hN575YZD4
+	 KL9JtaAX0FXvgroHcNCBWQ6rqo/bLdanpArxhTdFMOzTWfguua4pquE/sZUtSuw51sc+O
+	 /vQTuUKUkmqgFekfg2zLYkzOhAkD/89McworpIhf/sJdYFfTJVcw/aj4Eq2vYcmMPpGlj
+	 Btysg0PEyfdQZPZSkPH0lH1DpU1GvsELW6GTrxIRE+6TydSQCmvBM50HdgzW5U5/JCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781345;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0bNtV4ChXUBkvYcHHu8Nc4BUKXbFsiK6dE/kqJIN3gQ=;
-	b=Cdnus/Hk3jzlCOY9RLcd3KshqCVI7ttxYRCjRu/SNfNLFVIuGhuEyT4sBRFNdZOJLLos
-	 RMMmrVlLcwbZVBUXKyuY3zQG8RAOhm7Z0zJaEBjox5TeFDKb6BdKdQA5ukalxjVLFM2MU
-	 SwOa79thP8MQvoaGeuSkZRLC4k20O95Q7rwh4k4sFR5Q7ElURUSbQ2fHGAYnHVprLbcnc
-	 nNsSpURLiJBV3cXtonf5OdgOZQtHQ1ci1z1j/E6B19ab8Z+4m9RP2i3ti8/Hitc5WonL6
-	 mSSqstRLy+3kXWttd4P6adILX+OjrcIhqbGfI2wLolcwR+qUNK2Emy1Hn17TnTdTdPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781459;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=lQqe67cvGBf6r9qAODSy6+m8JSKusAlMt4+eOOGnWkw=;
+	b=Yh2CofGMvZFUtGh/AVY8GTt1RCwlE9or5Nw74pErNtYTYRWVtfvXx4q2yV4O6O6EZG38
+	 XYr5w4Wf58hh3jZOxWtDm3n6Hh3O5HR4zUb5CISu4uCbsgKm08OBZgx/ykzzyA3CQN0CL
+	 Ff5GzeC5EOl5CovczgXVdu90H0gn9psFm3Sbp3On1UnQHw62FqPrq6+DdQsU77BnV9CuG
+	 RrljaBSo7AdrnckjPZ1ELDI+XeVpFUaLOkjUs8vObqe7/xsZImn7ouoVBAwmS5trNf1e6
+	 +/+M2S7eM3b0J9G13sotnNLx71Vnx81gz2EldOAAuVFL+VTXIbzjbQ7ligGRLaMbmmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8yKzHj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="s9Fwv1/V";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1D0606A31A;
-	Sun, 20 Dec 2026 15:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D266606A325;
+	Sun, 20 Dec 2026 15:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D266606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=de8yKzHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729E61F000D9;
-	Sun, 20 Dec 2026 15:42:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781345;
-	bh=0bNtV4ChXUBkvYcHHu8Nc4BUKXbFsiK6dE/kqJIN3gQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=de8yKzHjjovoq0p2sYGQ+kHMRrd49prdUv23CFi6GXj1j8HSOVyVMJ6lgtyHPL5Ky
-	 udyewUofHGjKvJg8egjtM/y6hz6yBB5i44z7o1NBKloSqfi7cK94iz7f4/e6uwG1QK
-	 n3S07PoZSqrX1Kwz3ZwZZfSRXrECxvwoJEobpNENfnBFex5iUJSe3guahRHwFWvIGX
-	 J2/tZ1iYq+vI0Z3AEaimrsYPehTlG/eLHrSRoA0Qvg42mRA3CkZYA2qYWNH0k7N1Se
-	 YpqtFTXa0LDx/cNEcofHSVsCXU2qN8HZCEAsiZMnwUryHbiOQwNxkXQ5P1UW87kHLo
-	 4hW1jkx65WNUA==
-Date: Sun, 20 Dec 2026 15:42:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Ana-Maria Cusco"
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 06/21] iio: adc: ad4170-4: Fix voltage bias
- programming and offset
-Message-ID: <20261220154214.7106a47f@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-6-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-6-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=s9Fwv1/V
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BKFi88c94057688, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797781448; bh=lQqe67cvGBf6r9qAODSy6+m8JSKusAlMt4+eOOGnWkw=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	b=s9Fwv1/VC/5oTw+nuh/cRtlD0PImKH7/VTgRaWLiuEgBOhQw7HdQMyd5wkedlRJFi
+	 hNlts3nEERRnyKAaRyOrw5y2s1z7RlMnBCjXQRYUpb7J7AuZFRXkmpSAqzQ01yAuZa
+	 ZHesnL33QSyI+o5AKH0TSEl0gKmS/q0e6i74YVECu47wakI3ojgP+rD2hZtPP+OBkP
+	 yDAJaTkjIfRt4njQRPIWigVIiNpqZwk5ktKX1/cnRkTPgiKkosqLqdY5YwJnOU8SoQ
+	 OGt1iFPZ2INxBhg9phMdeGm5GhYKSfJvjY1hJN5oVN1F1uCQF2h4i02Bl5AqQAG7yF
+	 0iXanmjA5tuUQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BKFi88c94057688
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Sun, 20 Dec 2026 23:44:08 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 20 Dec 2026 23:44:08 +0800
+Received: from cn1dhc-k02 (172.21.252.101) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Sun, 20 Dec 2026 23:44:08 +0800
+From: Yu-Chun Lin <eleanor.lin@realtek.com>
+To: <lee@kernel.org>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+	<conor+dt@kernel.org>, <tglx@kernel.org>, <radu@rendec.net>
+CC: <mfd@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <james.tai@realtek.com>,
+	<cy.huang@realtek.com>, <stanley_chang@realtek.com>,
+	<eleanor.lin@realtek.com>
+Subject: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system controllers
+Date: Sun, 20 Dec 2026 23:44:03 +0800
+Message-ID: <20261220154408.2351892-2-eleanor.lin@realtek.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261220154408.2351892-1-eleanor.lin@realtek.com>
+References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,35 +77,93 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Fri, 18 Dec 2026 16:10:26 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+Add device tree bindings for Realtek RTD1319, RTD1319D, RTD1619B, and
+RTD1625 system controllers.
 
-> A bipolar voltage channel with diff-channels =3D <0 1> measures AIN0
-> relative to AIN1. For a floating source, setting adi,vbias-pins =3D <1>
-> on the ADC node holds AIN1 at mid-supply and gives the source a DC
-> reference. With AVDD at 5 V and AVSS at 0 V, AIN1 is biased to 2.5 V.
->=20
-> The adi,vbias-pins are recorded in pins_fn[] when parsing the firmware,
-> but V_BIAS is only written while setting up a thermocouple with
-> excitation properties. The bias is therefore never applied for other
-> channels, each thermocouple write replaces the whole register so a
-> later channel clears the bias of an earlier one, and a write failure is
-> logged and then discarded.
->=20
-> VBIAS is (AVDD + AVSS) / 2. The driver stores AVSS as a negative
-> voltage on split supplies, so subtracting it gives half the supply
-> span. With +/-2.5 V supplies, the driver uses 2.5 V for a pin biased
-> at 0 V and calculates an incorrect IIO offset.
->=20
-> Program V_BIAS once with all the listed pins after parsing them, and
-> fail probe if the write fails. Calculate the bias voltage for the
-> IIO offset using the signed supply midpoint.
->=20
-> Fixes: 6098df897d13 ("iio: adc: ad4170-4: Add support for weigh scale, th=
-ermocouple, and RTD sens")
-> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied.
+Signed-off-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+---
+Changes in v6:
+- The interrupt controller registers are scattered inside the SoC system
+controller block, so describe the controller as the syscon node itself
+instead of a child node of a simple-mfd syscon.
+- Add two compatible strings for RTD1325 SoCs.
+---
+ .../bindings/mfd/realtek,rtd1319-iso.yaml        | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
+
+diff --git a/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
+new file mode 100644
+index 000000000000..bb35aa6b9ec6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/realtek,rtd1319-iso.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Realtek system controllers
++
++maintainers:
++  - Yu-Chun Lin <eleanor.lin@realtek.com>
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - realtek,rtd1319-iso
++          - realtek,rtd1319-misc
++          - realtek,rtd1319d-iso
++          - realtek,rtd1319d-misc
++          - realtek,rtd1325-iso
++          - realtek,rtd1325-misc
++          - realtek,rtd1619b-iso
++          - realtek,rtd1619b-misc
++          - realtek,rtd1625-iso
++          - realtek,rtd1625-isom
++          - realtek,rtd1625-misc
++      - const: syscon
++      - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  interrupt-controller: true
++
++  interrupts:
++    minItems: 1
++    maxItems: 4
++    description:
++      Contains the GIC SPI interrupts mapped to the external interrupt lines.
++
++  '#interrupt-cells':
++    enum: [1, 2]
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    syscon@7000 {
++        compatible = "realtek,rtd1625-iso", "syscon", "simple-mfd";
++        reg = <0x7000 0x1000>;
++        interrupt-controller;
++        interrupt-parent = <&gic>;
++        interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
++        #interrupt-cells = <1>;
++    };
+-- 
+2.43.0
+
