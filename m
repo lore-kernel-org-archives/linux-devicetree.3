@@ -1,114 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797768379;
-	b=oRQVvhYl69jLwMu8p6akvSjXeyjinCwOdjinUjlbmjOcmsjoq3pHgVP3S1LhLjKyrxqq
-	 yTClB1peCh4FgslSIJSkif9kF6vupHWCJdgW/05OtRbc/xxpo1CA3jOxDljWni4CQSjZ1
-	 2HND/VP6I3zxVvEDVW4zbQIEmA0qc1h21ADYr4AgfGIMGg+SNqUvyJZ4JCF9ezHzy/ppU
-	 IgAobbkyFmx0RwkYR7cwnS1Uf2EqLHgUihJ5op+Wihw12P0Vqb+1g1qEDFISNDREqV6gm
-	 mE0YqH5iLTucMVvQRSclvqlKEahHYa/Aaa/RvQM16/BS6lbpkEV8Vi2qydhg2Ol8+5g==
+	t=1797769177;
+	b=aSk/cM5RLvnQHHOG6lXAEGdhaDLr+7yWHeFeFhcON3JTe81IbnuGr8/PWIN8W6OIOYBI
+	 DB2P+5sbZ8xqxzKbYjCzE4vJnNZB4S8deSgxdGW4ngQcBucOc0XbGQJwjR6RbXfDsKFV8
+	 f/Ca8CymG3V0LWWfVxIBfAhmSwg2Z3UpA5t0JdAJlJaRsfH4/CQQkwV2XZyfd3BxQDxxQ
+	 nXQpMUXOeKsdmoRx9eZhd6cx4Egg8G9YUItYCTV+sa4YjQRvIJL7rQDL8wA6ojG+jMEkQ
+	 mM1Y/SEoQZ4XOePH/E4JRK8xhNWiwCvX8Rvp1EFU+ggsKAaqMKujcDhuxjbD5sgaE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797768379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kns1tFrkSkJTc8BXDcsB8Bm+Jq7NEqIkFd/tanQxxHw=;
-	b=Blx9hqXTv0GXvymFrCL4U+3rpiqkXc5YQj9ShZMLSbqMpUlCh0z+xzXr9Wo7ou3KG3NO
-	 DeKWroSDAreoSWHBlyS5tNbJbj4RIMgAVNbsFhmt0OyH7kuQy9FdhnpqFuQbTjTjKW8vi
-	 ocQBvAm7OBkuTJU1A2UVfiOYsPo8714swa4EZKvHtnX48S1+LrKEunsDDfEwvsu50ETnL
-	 7fzIULhFN+G9umVFIOpHckk0Ujulr0MSRWK5TlW/gaPgXMdiRCaViCOaC2AVlfkTHzkFq
-	 8cQN0HpeQmqFbZCaTcMtZno/w60UUmkEI29K1vOiUS0wkDG0UkTn06WwbAmvUOdYYoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769177;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4OkRZe1YOuYJMKXrJ2J4z8yalHCuBvG8tKhdIL9Ibqg=;
+	b=b/Wart8Ry5XyGT70u2+FoGkChSMNVLHO/kLuOhrnXTPuUfEYJ1zMj0WF/8gSHGHpO3WC
+	 7MxQ/XpVjB7ZMvyPxyiv9iKkS1VmBc5neQLYtNwXr48d7VbpIbrJadfgMaDrO0Xh3CXk5
+	 WYu5tj8Aa3n6SDToCpQ5oM2qhANbnd9RoGFpS9ugtJhjYR16FoHXCx/FH7nvBI3xvMrJW
+	 Q/ZeS70j+PkJUG7YHTBHxdP01u6y490UhJ/MYM6+yeo1LkxV17fXX74ijHczAd81fWzIa
+	 AZYeF+jq63fSucTTOq+/sQugkMDnvvuSDxax9kSwlxjaQCikS2gAbOKU2ieI00mX47w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADxJ0VPp;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UxAgkhSc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aD8Eyl2e;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4530606A332
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 12:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4530606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08277606A32F
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 12:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08277606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADxJ0VPp
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c57aa60091so1012918e87.2
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 04:06:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UxAgkhSc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aD8Eyl2e
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK9pTjw1305103
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 12:19:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4OkRZe1YOuYJMKXrJ2J4z8yalHCuBvG8tKhdIL9Ibqg=; b=UxAgkhScR3i00TqX
+	A38RJkwqb1gzbq4BqB5kDf+m+c6iXowdpVDLls8jK/6psTFG+A+teSM8UKYrkC8k
+	Wl9LWFx+NjZbSA4f95wy0cS+yVCo6UVTxHPCuF+6ACIT1d4JY1ZhaRXaPULeFRNy
+	Gu7vvEGNKi0rUfocrV2DMwaIZE+dUTdLsiXDWkPYeC3B2s4+v1ApxTyJPq57T2rv
+	0H4H+3TJ41Bnto3wTTpjsrO47ml7d+j5CDFPhg2Algc1Uuc/H4OgKNYlgyunoBLt
+	LV2e4dtQvuHRb95UZtXhYXXOks12bTCmBLfaWLaLtjF5QVnVSYNtcRvHkQnaMxVI
+	1k/+AQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnf9nudbf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 12:19:35 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa164ef9bso3438295eec.1
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 04:19:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797768377; x=1798373177; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kns1tFrkSkJTc8BXDcsB8Bm+Jq7NEqIkFd/tanQxxHw=;
-        b=ADxJ0VPptMEfWxLV+6BFuvevomFwjrEm26XU47xKtU/fRuBhiXEEV5s9zraSE/qnCz
-         W+l+hCRRQ6gQ3M1/wTby9e6nGTIRBmYmNQ+WW1PiIY0RbLkdpwqlZqJl9ty2w4vtmyH1
-         riw8vL9p4XUNdfVfnMSRZKk46aUrDMKZ2XPY3U2K/LNmaJqT3BikaAFF9LTrNC6wi+wj
-         l/jdEpe4w4939NW9jYlwje8OdgaKWVJGXfqNNTCqNfV03yuP9Y7kyi4doeXwsF+wuwl6
-         CAJteAHyuFg0c0XejALC+gheHF+/pfey3zaeS1qw71/C7UJnK946ElwnhqmZrIfp48ud
-         16Mw==
+        d=oss.qualcomm.com; s=google; t=1797769175; x=1798373975; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4OkRZe1YOuYJMKXrJ2J4z8yalHCuBvG8tKhdIL9Ibqg=;
+        b=aD8Eyl2eva8BcvEM4DQnLLyl3EwpEJrSN7X1sEjpLUC8tnkVNahjY8KOj8DdEBKOD3
+         lI2p6OYXPUsGWnD7O9YrzHH9p79eez3XS56ews+oAXgsdZapJlCi8thKK5H5jCNgPr4m
+         dcblJx1mHn0cpKan34GHApQtytUrq5b7C5v+3hS18UE6OMSiqrCNlHvKxptITr33Mb7f
+         Qlb2+IbQMHCU11F9FSMFe6shw+bxFhNDIYMk0lEHAiNXZenlrb1godBtuR2oULkuEILt
+         D3xrXlyToVm7U8DPoGTcJoOanUkYYNZMAb+B2hOC02RCP7ZRynoWG1J5Zo+NSMcshGYl
+         ApIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797768377; x=1798373177;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kns1tFrkSkJTc8BXDcsB8Bm+Jq7NEqIkFd/tanQxxHw=;
-        b=F7DZTeHpc3QvnGJuUxTgjFXMXWbIB/Xzf5P5UgBaER+ipoJfC4sFzyfr56Hh/CbHOi
-         xJxTffVAROJOm2f+5mN3qf8f/0zluAcjBlDU5hYo4rgfMGKIkHGB3haVwUdv2qPThk/n
-         I0EpV+D6a2LXJhLJj+A0WhYu62OzL+S98wbZDQspIVWeJBAC7fSNYQUuC5xMJQoiUE4q
-         +6c2LT6hDE1c+DHHsyXYpA/Iso6jr5gqSn/EJPZ8sFK9Fmsw+LMXJSgghjmponRKSlrl
-         0ZCQpCAXoKWNv2Wpm9VB0ZBeOiFV+sPwsNPz5TvdG/epMYdtF6GrVgLGknE3CDGslwVu
-         sRVQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/q+koN6VyfcLoWLeM/LPsDkZVew3qkC5cpVG1OPJGa6m1PcLxVRARozCDDhjDjLd1b+1M3AkOCQ4u@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRaKI9sa+5mkL/2vHlKd6fFqjqv5D8hbUljSJvyTRtj2Nt6yNl
-	XlBwsrjLBa8OfQWfhsxd0Zw3oVPdhwpYiV+cDMQOoKZZLygtTuYqfmHn
-X-Gm-Gg: AZFdTZe4IWwx1kqN8bj22xRMCBMZqiuyz20htZDQSRRmN3Ooz3tNSEosj4nmP2tkd30
-	sRjwsfRubKcGBh/xl5eRvIJiNvhoBKddJ8NEL39+2pJ+9qAHQ7I3iysxwwPpcGAiUpZyK2BHhRZ
-	yQOg5HMR7Jq9pknlWNWm1OHtJNkMkzP1HM7TP4KWHkgBa6JQwye9Qn/J1zv/7DVpSgKcDORHDgx
-	X7JCDa3PIDozDJRn8rtvRQUh93UwVcpSzK3iTGoeog4E9REyN5RZPycXEXU8WBU+lV4XJj9wY0R
-	yCjX4vN2kXVz7ejokxaVsuCz652plyCcshva2PBZ7zmVLNCeoQtpGmmNg6Yoiu0GQ3FleIfuSnv
-	jzXUlVSrja8To/6aTnilI62IDUcrKGgSQ2dJCtfaK31u9mQAWAzbXYVfATWGL00RRFmSf6PXv4n
-	m3oE1QoIxOIyvx8POKllU7Ii3jS7oHuaAbikMAt+p4WIKcYFJgmKuraOIzMS6wx+sw+6Wh8vGft
-	bmaKDojGKJh+y+5J0gp3bD+6sIISwFIoVBSdzwviCLcR6QB3Qa0hXsbAgdgxDusenSjNAqh+qEO
-	0fezW7mk7VO3Uj4HfGeEjy3WJsO+p1aCe6dOwDy94oCq4T9xZh2H4db+AwEY4H5vs21aZVqpz7S
-	s9fYk1IBHP5U63wzUrEVDUg99WMSnRern81a5qhACTq57p6T35/s3k7gUU6/g+vA+a03CaME8Ip
-	MVGuUmG1Pxpx1gor4zVDs7Muub83FmT2OuEiYQwOOxfnfMpYhTk30Z
-X-Received: by 2002:ac2:51c9:0:b0:5be:4754:2297 with SMTP id 2adb3069b0e04-5c580a593cbmr832176e87.58.1797768376612;
-        Sun, 20 Dec 2026 04:06:16 -0800 (PST)
-Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1b4e4sm900429e87.80.2026.12.20.04.06.14
+        d=1e100.net; s=20260707; t=1797769175; x=1798373975;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4OkRZe1YOuYJMKXrJ2J4z8yalHCuBvG8tKhdIL9Ibqg=;
+        b=OAddtKK1MmWET1YXvle0zLdPo8xXYOH7/YfE7mC0BT/0SMb4BUzpkTpJMuX6tQHkQ4
+         Ne4ehlQjaHhk1rTk7hWoyJfUM9F5KVM6mfCBez8ql1ipXy9JRb/HRDLW0iThx1ILw32P
+         fXY8evx1dREQFEuB6OGFWolqzx4t4W6UTHq/bzNcQxCIZevMW6gVjqwB9RqQllVGKAEh
+         yt4V8e21+KlVo6oqEWSmzUVqNITzfYUlyzoDgecqqQONblMW030eefwptbTam6c8K2ap
+         zz6OuG6TCASNVw2neZK7NXf+WYavsxDrOwRe4KCGxGG/peToMH6jwsG+874P+61lW0ob
+         BwaA==
+X-Forwarded-Encrypted: i=1; AL+hErGeAN3k3C/WKmixEU0O6ONaXrr/6Gs2HfWUiKcWhVV8a4en2TojHD0FlYH1PsPp23BV94kWcwz4aLQN@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhZjab64hxyVuqFoCn1+e8Ci7nOEPLXeEjQqd458oUzOCf/1ld
+	ubSY8FkMPqW3JfVUFzRGh7+QSlh84yI2rvlUxJZ9qVvt0XeSQ4ZWlB5rpbcYxMgYMoPnfuYD3Hr
+	o7Y2zzylzmHTxVaEApxA7EVwkUJ+ryVtdNhDbJAeFuFEI/ghg0x41S5dPChxA0qiE
+X-Gm-Gg: AZFdTZcY1Ldm8eQ/98eLUk5P5VGn4xnHji/kZfBM21VKr2Bybbc0le4lcLuc0yultHl
+	x+Jgdpm0IFVr1i+Evff8dmNX4V5/P/q0E/ir8566D5s5NncY4lUa7pdnRhPL7UzzcROAOds9LYR
+	gYEXP+J+Qfc0K+43VElZitbGXfHS0l5VrZZohP8aZ+3ugE3/Tm8LdBVFu2kWtLB459nWslZ7SBL
+	O49b9wOFCfxpIpGbD28+lprY0bNChiAjKLB8TYG9xQI8cRplD/lnFwIUJlunAKarEpXGp9wqe8T
+	c7cASQ1WK/bF2EOg71nKUIbgYaSXMnH0g/P28B66TwAG/Yt8dk12Y8SU8fj2lhulNWhhiK0txkK
+	94oukSK3acrHh8eZX0pDftNB15m1ytYe/iUngrvnWr/H2Exs1qcmSNlY9OzT80Cm6/HV4JXD2
+X-Received: by 2002:a05:7300:ed18:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38a9cd81caamr6527026eec.3.1797769174489;
+        Sun, 20 Dec 2026 04:19:34 -0800 (PST)
+X-Received: by 2002:a05:7300:ed18:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38a9cd81caamr6526991eec.3.1797769173894;
+        Sun, 20 Dec 2026 04:19:33 -0800 (PST)
+Received: from oss.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm15108103eec.19.2026.12.20.04.19.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:06:16 -0800 (PST)
-From: Andrey Derkach <gabin278@gmail.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	phone-devel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: Re: [PATCH RFC 00/12] Qualcomm Type-C support for 1st generation
-Date: Sun, 20 Dec 2026 14:05:57 +0200
-Message-ID: <20261220120557.3030322-1-gabin278@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
-References: <20260926-typec-v1-0-31adc19f32c6@ixit.cz>
+        Sun, 20 Dec 2026 04:19:33 -0800 (PST)
+Date: Sun, 20 Dec 2026 17:49:23 +0530
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+        krzk+dt@kernel.org, conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch,
+        hkallweit1@gmail.com, linux@armlinux.org.uk, richardcochran@gmail.com,
+        andersson@kernel.org, konradybcio@kernel.org,
+        alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
+        joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+        mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v6 09/10] net: stmmac: qcom-ethqos: add Shikra
+ EMAC support
+Message-ID: <ayfHy1jzb3B7QiQo@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-9-c0f7e076b0b3@oss.qualcomm.com>
+ <179772812273.3147.18286591281008801475@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,65 +131,104 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <179772812273.3147.18286591281008801475@kernel.org>
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b27c7d7 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=X_FeRXDPelLZ_-Y3G_kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-GUID: ee-SMEB9a8QYrqewCetRaBe_3daFs_Yz
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAzNSBTYWx0ZWRfXzCHUXyIIRPea
+ 5SGUVc464wdAvnHrFctlyra6K8+suk+sErQBOzvrqIKhCnb3sdd3I2rjP4NWFxPQc/taJ/EDbF+
+ jAcuQKAZDjsFg+p6SK3UY7LV17wlj4z57eYSi3x9ip1PaggdEEXl6rPjMefRQQXbcsbklX7Cr+l
+ Mans094eH05cXL39okyVOKApkX92hf6Ph6KCfKMJ6vXVpCuR8xpaqirbE/qZSi90c4GlZmcLxGC
+ Tjpr6y6FlGw2JrMQSAN5utR8bg2a+dFJ718W6gzeUdQhyFC0czhaHC58I4d8eEWVhVx/ObmJMEG
+ sKjVNNBoFi7P4UaZk+2j3pWvh/cLzjtSV8vvKPRZZtzZ/hd7nVRvISnysGIUoH3vPcQ7jBeP6G1
+ oU/r+12qHVLLYMcnuknCbAtJ6ao0NPB0IFHyh5xETHYwM/h/DqyFOKIH18CgANVijstQe621cxQ
+ le3RwWSYEtawjupmR9g==
+X-Proofpoint-ORIG-GUID: ee-SMEB9a8QYrqewCetRaBe_3daFs_Yz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAzNSBTYWx0ZWRfX92RMnvLFnuZG
+ WT27wWwIXOPCIWKWvPAJZm6L2/8c5CNuASUjkzVMEvsKRw7sC+ZH6rcHCSiVc5kk4qrhiKqsejk
+ F6XhH4zhXnnXuuHDeWKxErV5zFpGc5E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-20_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 spamscore=0 bulkscore=0 malwarescore=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200035
 
-On Sat, Sep 26, 2026 at 02:40:19PM +0200, David Heidelberg via B4 Relay wrote:
-> VBUS support will be added in a follow-up series after this one is merged.
-> Supporting VBUS will likely require refactoring parts of the SMBX charger
-> support, which is why it is not included here.
+On Sun, Dec 20, 2026 at 12:55:22AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The commit message says "Other RGMII modes produce the shared
+>   probe warning and are not supported by this descriptor", but no such…
+> - [Medium] shikra_noc_clk_names puts "stmmaceth" in the multi-clock OPP
+>   whose required-opps vote VDD_CX.
+> - [Medium] Shikra is the first descriptor that enables phy_managed_delays
+>   with no rgmii_por table ("no POR table is needed for that bypass…
+> 
+> --
+> 
+> net: stmmac: qcom-ethqos: add Shikra EMAC support
+> 
+> This adds a qcom,shikra-ethqos compatible backed by a new shikra_data
+> descriptor. The descriptor enables three NOC clocks (stmmaceth, axi-noc,
+> pcie-tile-axi-noc) whose rates are voted through an OPP table, and sets a
+> 36-bit DMA address width. It also sets phy_managed_delays so rgmii-id uses
+> the DLL-bypass sequence.
+> 
+> > Shikra's rgmii-id configuration supplies both TX and RX delays in the
+> > PHY. Therefore, enable phy_managed_delays to select the DLL-bypass
+> > sequence. This descriptor supports RGMII_ID; no POR table is needed
+> > for that bypass operation. Other RGMII modes produce the shared probe
+> > warning and are not supported by this descriptor.
+> 
+> [Severity: Medium]
+> Which probe warning does this refer to? qcom_ethqos_probe() accepts every
+> RGMII variant and logs nothing:
+> 
+> 	switch (ethqos->phy_mode) {
+> 	case PHY_INTERFACE_MODE_RGMII:
+> 	case PHY_INTERFACE_MODE_RGMII_ID:
+> 	case PHY_INTERFACE_MODE_RGMII_RXID:
+> 	case PHY_INTERFACE_MODE_RGMII_TXID:
+> 		break;
+> 
+> The only WARN_ON() in probe checks for a missing data->setup.
+> 
+> After that, ethqos_hlos_setup() installs ethqos_fix_mac_speed_rgmii() for
+> all four modes. With phy_managed_delays set, that function always goes to
+> ethqos_configure_rgmii_bypass(), and ethqos_set_clk_tx_rate() always picks
+> the bypass rates, whatever the mode.
+> 
+> So a Shikra DT with phy-mode = "rgmii", "rgmii-rxid" or "rgmii-txid" looks
+> like it probes silently in DLL-bypass mode. Should these modes get a
+> warning or be rejected, or should the commit message be reworded?
+> 
+> The follow-up commit "net: stmmac: qcom-ethqos: add QCS615 EMAC support"
+> makes the same claim and doesn't add a warning either.
+> 
 
-With your PM660 VBUS regulator from linux-next (a56804a01dee and the
-pm660_vbus node, 893c94f2df6b) on top of patches 1-7 and the
-start_toggling change from my previous mail, the gen1 port also works as
-a source and as a DRP on the Mi 9 SE (SDM712, PM660). The board DT has
-pm660_vbus at 0.5-1.5 A and a connector with power-role "dual",
-try-power-role "sink", vbus-supply = <&pm660_vbus>, one source PDO of
-5 V 1.5 A, and data-role "dual" with the dwc3 role switch.
+My bad, I did not touch the last two commits since they had no change
+since v5. However, patch 5 removed the warning the commit messages are
+talking about. I will fix that in v6.
 
-- Two bus-powered USB-C hubs, one with an SR9900 and one with a CH397
-  Ethernet adapter: SRC_ATTACHED, VBUS on, the hub requests the 5 V
-  1.5 A PDO and Discover Identity, SVIDs and Modes complete. The phone
-  is the USB host and Ethernet runs without loss (the first hub in both
-  plug orientations). The second hub also shows Ra, and TCPM turned
-  VCONN on.
-- A flash drive on a USB-C to USB-A adapter (no PD): Rp 1.5 A, 23 MB/s
-  reads.
-- Unplugging while sourcing turns VBUS off at once, back to toggling.
-- A charger plugged into the first hub while the phone powers it: the
-  hub detaches and comes back as a source with PD 5 V 3 A, the phone
-  becomes the sink and the hub's DR_Swap makes it the host again, in
-  under a second. With the charger removed from either hub, the phone
-  is the source again within 1.5 s.
-- Booting with a bus-powered hub attached: SRC_ATTACHED 6.3 s into the
-  boot.
-- A power-off while sourcing stays off, and the hub's charger coming
-  back powers the phone on (PON reason USB_CHG).
+	Ayaan
 
-On the SMBX side nothing was needed here. While the OTG boost drives
-VBUS, the USBIN plugin bit (INT_RT_STS bit 4) stays clear and
-POWER_PATH_STATUS has no USE_USBIN, so qcom_smbx reports offline and
-discharging and never reruns APSD. The regulator sets 1.5 A once at
-probe. Downstream qpnp-smb2 on PM660 also starts the boost with a slow
-soft start (DC_ENG_SSUPPLY_CFG2) and at 250 mA until
-BOOST_SOFTSTART_DONE (OTG_WA), but neither hub nor the drive tripped
-over-current without that.
+pw-bot: cr
 
-One timing detail in 06/12: each source attach first goes through
-Try.SNK and back, toggles once more and attaches about 0.8 s later:
-
-  state change SRC_ATTACH_WAIT -> SNK_TRY [delayed 200 ms]
-  state change SNK_TRY -> SNK_TRY_WAIT [delayed 100 ms]
-  state change SNK_TRY_WAIT -> SRC_TRYWAIT [rev3 NONE_AMS]
-  state change SRC_TRYWAIT -> SRC_TRYWAIT_UNATTACHED [delayed 100 ms]
-  state change SRC_TRYWAIT_UNATTACHED -> SNK_UNATTACHED [rev3 NONE_AMS]
-  Start toggling
-  state change TOGGLING -> SRC_ATTACH_WAIT [rev3 NONE_AMS]
-  state change SRC_ATTACH_WAIT -> SRC_ATTACHED [delayed 200 ms]
-
-No CC change reaches TCPM within SRC_TRYWAIT's 100 ms. I suspect the
-gen1 attach debounce (get_cc waits for TYPEC_DEBOUNCE_DONE) is longer
-than that. It's harmless here, but it may matter with hardware Try.SNK
-also enabled in start_toggling.
-
-Thanks,
-Andrey
