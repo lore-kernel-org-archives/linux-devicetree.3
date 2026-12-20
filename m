@@ -1,118 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797773671;
-	b=fIQmMcI2jpdxC3/N0e3J9LnW3hs9o4dCkkg8Y2HogdRpHj4OfItlFZlZheYZh9sWUuLp
-	 3O5l/v3dADyWrazdXwu0QRIYBt092obiNfvuekZRMCucoURsNzPr7gSnBqql0vkzmsOoQ
-	 29xIVmDjjRoKIMSbjxoALAmjDMMGAxanUeYTex6t8llDlNYAAOr7ZH1OJlANrmpaE6miC
-	 nLdgXbXlMqIATDmLDVguQ7VOpXeocJBA2Rzgk22BD4H3rFv9ala0rJ4FRVQeNodS8ms4/
-	 VDc9uZZdQ+aorQw6Mm0q+zKS5pi8p2cKbA6pbp3xbOrCHvwwLWOCj4Kj1OwBMO0unFA==
+	t=1797774224;
+	b=c4K8+jUMwB+tHgzugAH8SIrZWJWSesr28sUqIN0opKy39TTWs9B1yh6sb9iTatSA6VQg
+	 xEJtEVODIx5yBLPP0IXHOK1yZiSb38h4EMkUOoud5VeSu4mKG6+9zfh0+Vbj47m4igCLz
+	 DNJ3p/0BbXWR5i9m6SQFH51ciSLEGSYhfEoZez0CMiUw3SZzFmjNVWvlY3j4LqsBqz7qy
+	 Y/o7mvfvCRX1tnsUOqKe20tcs1w/Ibd0TygssQO01R5n/0ldjn0Zx9UgbYqtWoQRLwtuq
+	 NmFyydm4GTZcwj2YWXRlCmLI/3/q0NuEcjLOHmtZQvBzJVZKfF7I4FnNV+T31hz6ecw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797773671;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=O7N3gIpVePquGSZdR+9zSHyV4qM1lqlZEeycCLPKvEs=;
-	b=hw3TOQ9hk5rdnDESlY+21wp1JpRNsenmkng201wtMRq64KOvu2hT3P/O7vxXRgO67y1/
-	 5PT/36m0mmkAD8eyla0DBw6iB0WT6E1Doz33jwQaQJJW3Da3haN7qj6d19s1MS0LTl+xp
-	 Q9L98sBK9f43c2GY+DKzMAKOPm3U6kYywpcwC5bPnPT/Cwz/UWIFrbJA5kDOu30/Nnxmj
-	 +9E3vXggzqzqFzMhCv0tHkNc3b0ugJjeQnYLYMKM6UweB8DOQ3HE9K3SVrfHLkkJal09O
-	 L97B75C7aA4j2a1fqyn3BHZh4euHM/w40QTBsPlCxiw1mhOe5FNU7luEUuC/f6xW++A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774224;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cuGdKsmSP/pPWMp1OUDbv7dtmFRRUWXz0cy9IEYaQvA=;
+	b=0hiGq3ILMT+Y9gO/znbUCWxeVonIAjp80OtaLHa2NLVlhoPPVQwNSHlMRC055QXnUiNA
+	 /3C03W76IGryI25V+llt2YKnRjlnO2XFjPVcaPctyMUwzXTeddpt8Qo8CC5G25r56OAbx
+	 a7T+wjpaJK/mvcAY6WwYythQNbgb4Bt2R7upe1IKr0syPwGWgNLSpRprF5IvLokWAH8Yl
+	 8E0kj5NoKPUhTNsSdTnfPHv8yGdcjHDgk/5QLxGvCDgvN1imQWBKDoAWh4zwhGYgCTyHF
+	 ynr5z2YdQb0XeCmYz44KH0IQ13RfwgT2srdHFk34pwnF7VN1/D25StLeToCEAF6CB+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHB+2qMQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XA8PaGN6;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH7OV52S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F5F606A325
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F5F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D781C606A31A;
+	Sun, 20 Dec 2026 13:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FHB+2qMQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XA8PaGN6
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BK9pHRf3807832
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:34:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	O7N3gIpVePquGSZdR+9zSHyV4qM1lqlZEeycCLPKvEs=; b=FHB+2qMQuyCScqHO
-	K2h0Izk6msYFU8MZ9nWfgEAL+M1esYjkoQSlrAqpX4ws6CouNvrJpzFJYjTupq0f
-	6roD4fJGQoblRKRnTT9QieX+90s/AGR1yMoNNaYOjs6KujPav9Yrahu6Tv2FVJIW
-	dMGwu9ymAqQALK5eIlDs7epHjR74Riysf+obmRjj8ylWK5HG2bFsYkD4vPg5KoRx
-	aHfqSpB63u9hPLAePdQAerf0/uj5ZP+SgGnH69HfQzmhcyJfLuDSnAcrXbQh+pIM
-	+bzHOdctZrnNRb33cJA+kICl5sjdscPbTfehYf7DR4dA6m2h8fyUSj0DoIgzgdsp
-	j7xDqQ==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngvrub82-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:34:30 +0000 (GMT)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b7560321e0so37714397b3.2
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 05:34:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797773668; x=1798378468; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=O7N3gIpVePquGSZdR+9zSHyV4qM1lqlZEeycCLPKvEs=;
-        b=XA8PaGN6l9gqMuRWyAMPsGjxhPfXWc6QtJt9kB/u+XYRNSzqjg7cGOFsyfRgGrK43B
-         E5phMaGkJzEqj8EI2XlKf/oSHyk/jda7Wh2BukBSK4BpeDucrbSN2WQ9TJ3oOxaKRv9a
-         pFujccwlODQNEMTOlZO8NUia2XUHMd0e3ptIOwQgbiVqky8gHvN6jMFpTQQFcytdRnZp
-         aHUqG1Rh6ewDR3uTzFS1bZxB/bOtZMIO3vhB3QE8PLIHwCvjvdvWfTG+kYsob7CJOjIc
-         1gwBt2eiwNYJkg7cMmbY3dmKJhCZYxThYM1FSsMQJ4lmpPcxRAL1EXbIhEoVTVHWoceX
-         Z/OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797773668; x=1798378468;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O7N3gIpVePquGSZdR+9zSHyV4qM1lqlZEeycCLPKvEs=;
-        b=f/2PrXbbvITrMNVBgtWNUO1lU8GZO6heSDnmO6PPZXD/GQdm0UQF3Szg6Ec9Zq0oxJ
-         0Xw3/9tppfWHoW/wfYlM85P+0e2MU3rg4qhPGJxkbRDEQ1LLetuiUy3HzHkuAC3qAdTA
-         5NC1vEuORWk/JOm9hBppgf5EJWiN+l1jbkEi+WUIbcMNOF9j0G5VbdJ0+LBiRhVkRYiG
-         Tp9QYSA/ba1u1thSrcwH/Y/WO7q6qaoC48X9NO/YBjCPVKt3njWT+zrp4dByl09Eb9ab
-         WSdcmKnNpDtEc89VLrbMzGBpaevfiGP9G8UKwoaztHgJTUTX77m03YIZbPz0atmIBUWV
-         tUJw==
-X-Gm-Message-State: AB4q+uFywh8elvGR+FNb9+GpleAhtTVlJCzypFpSnaYgyV77Gvu0d+6X
-	qdu7lqXYfd0vPazGjX3gizQzx+T0KxkTlwSPbxWrZ0b7OWIIMIFhO3oQMChNVg4/T1n1ILKGStj
-	l8pkK6Ra8HjVz0Ke+LiqTu9OTjKVSaYLH7L3z/uvkqOj+mHmEJ8ug7zNpslZjS/Nk
-X-Gm-Gg: AZFdTZd3WK47IhCviMeI1tDsngf0jLexH93QkmMyxoqNSPRJh1y4UNNYu8ia/h2Jkre
-	esok+GH78BNMW/0CDAtS1ARv6B/Gut9UeCfIo1tb7cxWvH4jDLRkFqn4lP4CHyx/1V//oMxXrYj
-	0lFrYv85I2hNMiUqdN5ninPDHgcQ4X6JGPzwcl4GaaPa6aWpbJtLRm6PpxdtAQx7emoKt54JSb4
-	Je1pGNKkv1+IjUyzHNAPIYizljggI6i7Txe6auhTODIaCOLE9n1YFRyPYhkqZ6s/Kfb3jYy0a20
-	UeClvgrXqo69+UcIS8K2JchxmqIymijNENMQDyBuLnUagJuQ3ZBJ0ytlkckpN5zFh13ViXXgRd2
-	GC9ja7awnfsNDlvZJ3YCZHFty5a11codPZxzNq97uhN6UsTng7oALRhR5zydVo3/8UbUgM4YCZ1
-	tX96PLUvvq2Kve9RAXsSWw
-X-Received: by 2002:a05:690c:c0d4:b0:8b5:104f:a613 with SMTP id 00721157ae682-8b8e33ddd2emr10841867b3.65.1797773668303;
-        Sun, 20 Dec 2026 05:34:28 -0800 (PST)
-X-Received: by 2002:a05:690c:c0d4:b0:8b5:104f:a613 with SMTP id 00721157ae682-8b8e33ddd2emr10841777b3.65.1797773667643;
-        Sun, 20 Dec 2026 05:34:27 -0800 (PST)
-Received: from localhost ([120.244.9.47])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2eb2838sm21003257b3.23.2026.12.20.05.34.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 05:34:27 -0800 (PST)
-Date: Sun, 20 Dec 2026 08:34:22 -0500
-Message-ID: <1cbd9d7859c5af3d6e9f1a391616e524.guodong.xu@oss.qualcomm.com>
-From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-To: Yixun Lan <dlan@kernel.org>, sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and
- MSWI nodes as reserved
-In-Reply-To: <sashiko-outbox-280345@kernel.org>
-References: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
- <sashiko-outbox-280345@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dH7OV52S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEBDD1F000D9;
+	Sun, 20 Dec 2026 13:43:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797774223;
+	bh=cuGdKsmSP/pPWMp1OUDbv7dtmFRRUWXz0cy9IEYaQvA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dH7OV52SMPmnVXDK92lDtfpl4Y9bfxTgI9HVdn7gKXHCne+rU+rGcGmWtHv2hTNyO
+	 p51g26lNy1XE915CnUlpKFnj/PBGuYrLtpDqagrhNVyPkmQf1a/eWJYN3AyHtyu5Sf
+	 idb1yWge1+TYCWzz8G7qhukxxv60AEZASxM6ZXpnWwZhuiP94Vo/P0EA+EFNaB/5j2
+	 9XAYgBCZT2Gtqd4yCxbwXrjGhfQ5C2u9P+31SiOz814+xpgFr+6hISpVuwiqSRCMnX
+	 i4/SEiWT0DOPfYLTuO2W5IPuC4nQ5n8G2SzznDTToGrWXYvxDT0ILL7QFruPifWru7
+	 OHPR3kAR6aBng==
+Date: Sun, 20 Dec 2026 13:43:34 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Viral Patel <viral8854@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Dixit Parmar <dixitparmar19@gmail.com>, Victor
+ Chernyakin <chernyakin.victor.j@outlook.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] iio: magnetometer: add Infineon TLE493D-W2B6
+ driver
+Message-ID: <20261220134334.678aa51e@jic23-hlaptop>
+In-Reply-To: <20261220124342.1c1c4287@jic23-hlaptop>
+References: <20261205-tle493d-v3-0-19fc44f81339@gmail.com>
+	<20261205-tle493d-v3-2-19fc44f81339@gmail.com>
+	<20261206235153.6fa0be86@jic23-hlaptop>
+	<CAFkCdFz6-X9zJdpj0KtjbDL0HBDkx2A13iOy7-m3ZfB4eynYFw@mail.gmail.com>
+	<20261220124342.1c1c4287@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,48 +68,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDAzOSBTYWx0ZWRfX9n78gM3oMkVk
- TRsLULj5t0QONnp3VP0bCq25tuMHjXE9W46ITPfKPDItUWegQzSarkO/hxQA42UcGlCTcwBS7L+
- PdXskTTWfPumYE0VpHlqhLqDKpsQkyATsK9BF6fFbIH8QIHa9F7lVoRYPTcRJnnKQZLvXtFeQwe
- hdNw+pmRcIAo3/ckikCbr6dYzS+KMMPw3jFmCCVlSV5n8JzvJSrlFW4i86juIsN8Z004WLeFbft
- oX9nyNFIrSzAb9q+Is0dm3lBSvSk5ebX7HJsKIQbz0dm75BCI4E4kdqaIPJ+VI9+Mip2QInktvv
- s2/ZmFMFf8m0q5XYRKcrSev+gaRIYyhFQ2KVQGvs5QEj9P8y7JCmyIPbKqZp/37gtL0xQwxnJXl
- TL+pV5ltEP11ptQo+LeOW+MKRHsbJvF4ZB/w0rPueyWNbrX40KC+R0wQYZpou0Le/eNNKu6ceTA
- OuAwlIN0wnM4CUqjFTg==
-X-Proofpoint-GUID: mrYQsIvr3xAd3Tb5bZlY3tZP5K-0DTZ-
-X-Proofpoint-ORIG-GUID: mrYQsIvr3xAd3Tb5bZlY3tZP5K-0DTZ-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDAzOSBTYWx0ZWRfX1iozHFnpXNGg
- 8t4qVMD+7Z16mFh0SKTzj26dvdOoJf/BEFQPDtgxS8/2Wb+wQBHLFiSux0ElP9AM6iSQfAV9wUU
- 99U6hKNfbev3jie0U6pAPdxCJKNMIYU=
-X-Authority-Analysis: v=2.4 cv=FM2OVOos c=1 sm=1 tr=0 ts=6b27d966 cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=01pJWvGyTc15SrFvZ0EUTw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=sEIGDQuvwczmMGLYZVQA:9 a=QEXdDO2ut3YA:10
- a=kLokIza1BN8a-hAJ3hfR:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-20_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0 spamscore=0
- impostorscore=0 phishscore=0 malwarescore=0 clxscore=1015 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200039
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 20 Dec 2026 12:30:17 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> This fixes the boot-time ACLINT SSWI probe failure introduced when the
-> aclint_mswi and aclint_sswi nodes were added without a status property
-> alongside the IMSIC nodes.  Should this include:
->
->   Fixes: cc6371a7f519 ("riscv: dts: spacemit: k3: Replace incorrect CLINT node with ACLINT nodes")
+On Sun, 20 Dec 2026 12:43:42 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-Makes sense, the nodes and the K3 match in the SSWI driver both
-arrived in v7.4-rc1:
+> On Sun, 20 Dec 2026 10:20:28 +0530
+> Viral Patel <viral8854@gmail.com> wrote:
+>=20
+> > On Sun, 6 Dec 2026 23:51:53 +0000, Jonathan Cameron wrote: =20
+> > > Please take a look and reply here with a brief answer to each one so =
+that
+> > > we have it for the record.   =20
+> >=20
+> > Thanks Jonathan. Brief answers to the four Sashiko points:
+> >=20
+> > 1. [High] The broadcast reset in probe resets sibling sensors.
+> >    Valid. The user manual (section on reset) recommends the reset
+> >    sequence after each power-up before configuring the sensor, as spikes
+> >    during power-up can leave it in a wrong state, so probe sends it.
+> >    But the 0xff/0x00 frames are not addressed, so with more than one
+> >    TLE493D on a bus (up to four with the A0-A3 variants) probing one
+> >    puts the others back to their reset configuration. A single sensor
+> >    per bus is not affected, and that is the only setup I can test. I
+> >    plan to handle it in a follow-up together with power-loss recovery:
+> >    when a measurement times out, re-init the sensor instead of failing
+> >    until a rebind, which also covers a sibling that was reset. =20
+>=20
+> I'd be tempted to not cover this one unless we have real platforms.
+> It might be possible to check for sibling sensors and just skip the reset
+> with a suitable warning message if that occurs. Maybe even add some track=
+ing
+> to the driver so it resets only once for each bus.
+>=20
+> >=20
+> > 2. [Medium] No I2C bus lock across the reset frames.
+> >    Valid. Fixed in v4: the four frames are sent with __i2c_smbus_xfer()
+> >    while holding the I2C_LOCK_SEGMENT lock.
+> >=20
+> > 3. [Medium] A torn read is possible with clock stretching disabled.
+> >    Valid in principle. The driver waits out the typical conversion time
+> >    and then polls Diag, but a conversion that finishes during the 7-byte
+> >    read can mix old and new bytes, and the single parity bit only
+> >    catches some of them. The fix is to read the data once more after
+> >    Diag shows the new frame. I would like to do that as a follow-up once
+> >    I can test on hardware again, unless you would prefer it in this
+> >    series. =20
+>=20
+> If you aren't seeing this in practice with some long runs of data capture
+> (24 ours or so) then maybe just treat it as a corner case that should nev=
+er
+> happen?
+>=20
+> >=20
+> > 4. [Medium] No power-up delay after enabling vdd.
+> >    Valid. On my board vdd is always on, so I did not hit it. I will add
+> >    a delay based on the datasheet's power-up time in the same follow-up=
+. =20
 
-Fixes: cc6371a7f519 ("riscv: dts: spacemit: k3: Replace incorrect CLINT node with ACLINT nodes")
+I'm not sure if leaving this one for now is a good idea.
+However, I did a little datasheet diving.  Looks like there is a constraint
+on the power up ramp, of 10usecs, but nothing to say when the device becomes
+active after voltage is reached. The ramp is the regulator drivers problem
+not the consumers.  If you managed to find a time until device is powered up
+post rails reaching desired voltage, then point me to it!
 
-Yixun, could you add the tag when applying? I will add it myself
-if there is a v3.
+Jonathan
 
-Guodong
+
+>=20
+> Thanks,
+>=20
+> Jonathan
+>=20
+> >=20
+> > v4 has Andy's changes and the fix for point 2.
+> >=20
+> > Thanks,
+> > Viral
+> >=20
+> > On Mon, Dec 7, 2026 at 5:21=E2=80=AFAM Jonathan Cameron <jic23@kernel.o=
+rg> wrote: =20
+> > >
+> > > On Sat, 05 Dec 2026 12:51:25 +0530
+> > > Viral Patel <viral8854@gmail.com> wrote:
+> > >   =20
+> > > > Add a driver for a 3-axis Hall effect magnetometer with 12-bit
+> > > > resolution and a built-in temperature sensor. Communication is via =
+I2C.
+> > > >
+> > > > The driver runs the sensor in master-controlled mode. As /INT is
+> > > > combined with the SCL pin, the interrupt and clock stretching are
+> > > > turned off.
+> > > >
+> > > > Communication uses raw I2C transfers rather than regmap. Once the PR
+> > > > bit has been set, a plain read always begins at register 0x00, and =
+the
+> > > > register address byte of a write also carries trigger bits.
+> > > >
+> > > > Channel data can be read through sysfs and through a triggered buff=
+er.
+> > > >
+> > > > Datasheet: https://www.infineon.com/assets/row/public/documents/30/=
+49/infineon-tle493d-w2b6-datasheet-en.pdf
+> > > > Datasheet: https://www.infineon.com/gated/infineon-tle493d-w2b6-use=
+rmanual-en_dc6d4e62-cde1-4d4b-87bb-c3368e25e35c
+> > > > Signed-off-by: Viral Patel <viral8854@gmail.com>   =20
+> > >
+> > > https://sashiko.dev/#/patchset/20261205-tle493d-v3-0-19fc44f81339%40g=
+mail.com
+> > >
+> > > Some interesting comments.  Not sure there is much we can do about al=
+l of them
+> > > though given the unusual nature of this device!
+> > >
+> > > Please take a look and reply here with a brief answer to each one so =
+that
+> > > we have it for the record.
+> > >
+> > > Looked good to me btw, so with those minor tweaks Andy asked for v4 s=
+hould
+> > > be ready to merge.
+> > >
+> > > Thanks,
+> > >
+> > > Jonathan   =20
+> >=20
+> >=20
+> >  =20
+>=20
+>=20
+
