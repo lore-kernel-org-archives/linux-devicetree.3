@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797781934;
-	b=1vG0sLpIy3+iuL30VQOHKgGAix8HHGx22ESqoFGS4RoCcXfONRh+1OTlQff5H7gVzCEq
-	 tY7/4qx0LRNTwIWAVV45+z4NnV5EJN28WlViCPuKuY0psvnroH7y1YZmYHf/sSt6SOtLN
-	 oPSc2NFhDZv8GMjDQcLT6a6ehacBt4AW7A5EIsmevHXPtpWjtuLb3I4DtFgf/lbzfZwWk
-	 aHaX6ip5eAw9BKHwPUtUGnzDJ32JNFoVik85kxsZcOY9XVJ4jtaTKPxMKvZKlOfSMyFb2
-	 GuR0Nz5gmsBfz76cxninFd8Z7bUxaBWfDKZp6GKMbEUauzulz5GzMOSJdWwUq+NspVw==
+	t=1797781933;
+	b=3lg3Niz8SNfEGTGECH9CU/UPmf/ow0BFLFBIUc+CSnm1nv3GvGmUq8QnuM87RapFU1Ze
+	 kkni11GKA5KcWUJeRoXWW52sXQ79gu8VOtBq5SD0ZrYoDrVreIqONQPu1O0LPSQOfgUPD
+	 lAhSJErHImNk5epyBi/Aoy6y7HeLsix5ds7tITnZqZbEbumDULLR0eyhR/EUsBtIngCFJ
+	 toV+oLudReEstR2E/HAXapPpVEilyeMy/wJCux26snQN0Xb+MoMJ/NkL65O0261A5dvCe
+	 p/DAiqxQAppmLhgUa7uwIIIz0ZVaBwo3h3x4etE45fneUsp++8aJY7rwa1N/fQES4Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797781934;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=c0lJqVRHhMzqQ0CtyZtZ6u612arGzlH019nBGB+iOJI=;
-	b=Ji6j7kRrNWqULhTxd63Xq6+67bdAaoHs66IPQxlWpiyOWm2zPvecg31yCp0LsWEHbliP
-	 Ii8hPtm1TjB1aV+MLH5jjukCNk6E7njcvYT4vO9so6fc5R3X0sIzNS+tMyGpQJF3ATSsu
-	 JDjMwvtUDwttOtEwIXiMJvOK3CnPQKj1f+7BF4oG//yvrLTSdsiqFXytFjH8toyxDo2o1
-	 MHkvLl0Flb/Gy9N4I1WkUyHn4xkn4TdM49hxGraWjH7G/wzjAHhJbcoZst5T6V2h267VV
-	 EtRZIE5cm+eRx3vl+Mr8VRgeCwfGgNh/0Ajlj+fD3t1qIjnhl1K7vlhYpU9S+cP/kTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797781933;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1KTvKtd4nr6fVNDjLS6RkFIjC/+2N7Kd5PcIPpvCKNk=;
+	b=ZPqknrQvv32IEg/sRNVS4H+tKkq8Fjc69tmVLxltnaX71Ef8/U34GMFwn5cDXuSuBqrG
+	 fsF0FM3yVQLt3+J1H7+0X9VZoIXq7FXvnsUXcnqxlM6sTXW5HKCtMtIqo3vybo/8EpWp+
+	 bj1HhNdsvU0N+wotOQKTitOtrbgKJebz2vgO8NP12qC6YU3xjbzfa4AKxde6f1FMUsMhV
+	 ZmsUfSvvVYIOoC1xzQb6glL746KEnzsiFem5Gz54NzSsRE8KPpyD2UJD1E9YkzHGs8LMm
+	 jsnYPlpfvAE6dEfTLFAOacWTSPPeAD/VHPdPStCQoGNBQFSWE9At1mXv3NIMBrpVXnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0zWKjtr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jay/AE4P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4E3606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CC6606A31A;
 	Sun, 20 Dec 2026 15:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0zWKjtr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0871F000D9;
-	Sun, 20 Dec 2026 15:52:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jay/AE4P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268F71F000D9;
+	Sun, 20 Dec 2026 15:52:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797781933;
-	bh=c0lJqVRHhMzqQ0CtyZtZ6u612arGzlH019nBGB+iOJI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o0zWKjtrnm2WCgEp2l1CFWyIEFz1kI31zFn8HQPx5tyrFTo7ZYIhSEhnNLYkUCmTC
-	 f4cAgvEsJTFanyd2AzEcFz+gFQi1+1kCULaKE6NKn5S4rTfuidNSGnaIVlwzDHn1AG
-	 KVxDuNjy+2mUUvvtKKrfAes6OrmNWhuzesPfL3XS7eUkvVdnpWP0kiSHZ0Dqq0Xi+R
-	 /JxyINWNiaL6P/N20tZv8TWPCgtUqIOrxkVP4PqdIWhOoEg4Ur54TSRlg6wGCjwXWi
-	 li8g1UJZVSfhKkYrJYnSuxWHbQYTl20DVJzEV2diWU4IXYSPedRr9vNvE92g1JbvkO
-	 EKQeKG0FJGbsw==
-Message-ID: <sashiko-outbox-280495@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/6] dt-bindings: mfd: Add RTD1319 and later system
- controllers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yu-Chun Lin" <eleanor.lin@realtek.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261220154408.2351892-2-eleanor.lin@realtek.com>
-References: <20261220154408.2351892-1-eleanor.lin@realtek.com>
- <20261220154408.2351892-2-eleanor.lin@realtek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797781932;
+	bh=1KTvKtd4nr6fVNDjLS6RkFIjC/+2N7Kd5PcIPpvCKNk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=jay/AE4P56cifsxfl/jq5DKAX8Nrh08YbfLiz8aKr1Uh0U3eJLQJMJpUCeWzcltmW
+	 dxzRgaSuMDGscvwKoFMT8w0/WIYYU0q2tpjK6llgPp+LgVUZAVyUlbcYtuJ71yryP0
+	 JAE1/T3HGQ28MAOC79HEUE3w6IPhuyckj0+OyKnsCL9lPSjJIFTQJnocJmJA9aBbYK
+	 Xo99pafZzDqeeHg8Ut+35VS/6yrg32Bu4QDCzzwN2+ObV3ae/NLwKwhCCskWIoDEmZ
+	 tyuKNqJ02YngiT3ewbD0E/r5Cr+DYkPZxX3Lc7K0hnIABY2oiUi+5eFsNrkwZTldwl
+	 YyXBp0eA0HOYw==
+Date: Sun, 20 Dec 2026 15:52:02 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 12/21] iio: adc: ad4170-4: Do not drive XTAL2 when
+ using the internal clock
+Message-ID: <20261220155202.47991b31@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-12-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-12-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,125 +68,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:52:13 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dt-bindings: mfd: simple-mfd required while all child nodes
-  are forbidden
-- [Medium] dt-bindings: mfd: interrupt properties unconstrained and
-  cells undocumented
-- [Low] dt-bindings: mfd: unevaluatedProperties used without
-  syscon-common $ref
-- [Low] dt-bindings: mfd: commit message omits RTD1325 compatibles added
-  in schema
---
+On Fri, 18 Dec 2026 16:10:32 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
 
-commit 2c32f2dd712cbdbb37e7a025c710c20347249656
-Author: Yu-Chun Lin <eleanor.lin@realtek.com>
-
-dt-bindings: mfd: Add RTD1319 and later system controllers
-
-This commit adds a Device Tree binding schema for Realtek RTD1319 and
-later SoC system controllers that also act as interrupt controllers.
-
-> Add device tree bindings for Realtek RTD1319, RTD1319D, RTD1619B, and
-> RTD1625 system controllers.
-
-[Severity: Low]
-Should this list also mention RTD1325?  The schema adds realtek,rtd1325-iso
-and realtek,rtd1325-misc, which are only noted in the v6 changelog below
-the --- separator.
-
-> diff --git a/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.ya=
-ml b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
-> new file mode 100644
-> index 0000000000000..bb35aa6b9ec66
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mfd/realtek,rtd1319-iso.yaml
-> @@ -0,0 +1,63 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - realtek,rtd1319-iso
-> +          - realtek,rtd1319-misc
-> +          - realtek,rtd1319d-iso
-> +          - realtek,rtd1319d-misc
-> +          - realtek,rtd1325-iso
-> +          - realtek,rtd1325-misc
-> +          - realtek,rtd1619b-iso
-> +          - realtek,rtd1619b-misc
-> +          - realtek,rtd1625-iso
-> +          - realtek,rtd1625-isom
-> +          - realtek,rtd1625-misc
-> +      - const: syscon
-> +      - const: simple-mfd
-
-[Severity: Medium]
-Should simple-mfd be required here when the schema forbids all child nodes?
-No child node schemas, patternProperties, ranges, #address-cells, or
-#size-cells are defined, and unevaluatedProperties is false, so any DTS
-placing child devices under this node will fail dtbs_check.
-
-If these controllers do not host child nodes, simple-mfd can be dropped from
-compatible; otherwise, the child nodes and addressing properties should be
-documented (as in Documentation/devicetree/bindings/mfd/realtek,rtd1xxx.yam=
-l).
-
-[ ... ]
-
-> +  interrupt-controller: true
-> +
-> +  interrupts:
-> +    minItems: 1
-> +    maxItems: 4
-> +    description:
-> +      Contains the GIC SPI interrupts mapped to the external interrupt l=
-ines.
-> +
-> +  '#interrupt-cells':
-> +    enum: [1, 2]
-> +
-> +required:
-> +  - compatible
-> +  - reg
-
-[Severity: Medium]
-Should the interrupt controller properties be constrained and documented mo=
-re
-strictly?  As written, interrupt-controller, interrupts, and #interrupt-cel=
-ls
-are all optional and uncoupled, so a node can declare interrupt-controller
-without interrupts or #interrupt-cells (or vice versa) and still validate.
-
-#interrupt-cells also allows 1 or 2 with no description of what each cell
-encodes (single-bank hwirq bit offset versus bank and bit for 2-bank
-realtek,rtd1625-misc) and no per-compatible constraint.
-
-In addition, interrupts has no per-compatible count or ordered items
-descriptions.  Because of this, the realtek,rtd1625-iso example lists only 2
-interrupts even though rtd1625_intc_iso_cfgs requires 3 and fails probe on
-platform_get_irq(dev, 2).
-
-If per-compatible conditionals become unwieldy across variants, splitting
-into separate schemas may be cleaner.
-
-> +
-> +unevaluatedProperties: false
-
-[Severity: Low]
-Should this schema reference syscon-common.yaml# via allOf (as in
-Documentation/devicetree/bindings/mfd/syscon.yaml), or use
-additionalProperties: false instead?
-
-Without a $ref, unevaluatedProperties: false leaves standard syscon
-properties such as reg-io-width unevaluated, so dtbs_check rejects them on
-Realtek syscon nodes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220154408.2351=
-892-1-eleanor.lin@realtek.com?part=3D1
+> When no external clock is supplied through the clocks property,
+> ad4170_clock_select() selects CLOCKSEL = 01, which is the internal
+> oscillator with the clock output routed to the XTAL2 pin on AD4170-4, or
+> to the CLK pin on AD4190-4 and AD4195-4. That drives the pin at IOVDD
+> logic level even though nothing requested the clock output, and on
+> AD4170-4 conflicts with boards that populate a crystal across XTAL1 and
+> XTAL2 so that either clock source can be selected.
+> 
+> Select CLOCKSEL = 00, internal oscillator with no output, and leave
+> enabling the clock output to the clock provider.
+> 
+> Fixes: 4e5fde667782 ("iio: adc: ad4170-4: Add clock provider support")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Applied.
