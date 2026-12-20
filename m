@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797780301;
-	b=l2P2x62l4XSZRsmxHPoMZq5aMHhHfQP5Anklpnb/2YVTSYUHWycBIxVycQRxFSKMSykx
-	 +Nm7+dUP3bsomXvI0OCJFeJF0qiy310xw8xv74iiFcOt7PWECgCHm+Yzs8v9dc+G9j7Cy
-	 5sflSqCPE+eEgF4vscbD/xqf/67qkaCk/pCDxPO0MwK2DuhIsZtGHrN0JClLhNCV1t1Ze
-	 6bH3DVnDmpnEsoVyBW8pPnNcl05oZ2qHM69E78TPg3MevJPI0s03/GLTCYk9uouPCggP5
-	 f0ZpbnIFI5oCGxrc8ADmrYBoeG2Klq8YiqdizbGVVvKufA8JFSsQ/QyK/nTw1okXOCg==
+	t=1797780830;
+	b=prRjH/kSRTcbGxWznz+TnETUfM3HeIR2L30rqLoLmFEJSO4ieAzqZGWYDKQ2YXf+cj2e
+	 mYRWyRC6c/89S6b4+wtl9pVe4yr1YHZ3Tn9OX7ZL1x2yelJhw5rGo6hNQVIljPaNSpKZo
+	 pryaDNnp52lvhxUq0L16jTwPoRg1xj9oFuqHUedOlOJk0PBB8Ctwk+UWXb7rmCgQP9iB8
+	 6W8fIkWzMycTsFOmaQOid38rRskvLwo6VxNAxYQMT97sCGMhMF92jkSJ7Ep/+mGMmgjte
+	 7uNG9jXvPKrYfC8Ymx6n0r1qnXw0vmoxGRBeS/e4mIBmpwUc1iZsdN1sDyqrsAaefjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797780301;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
-	b=48aZAnT8Md904OXgd/dZasRvZEZpYXJVVFW34XgdHv8i3deTACjiZaUVMk5/G/CEcv38
-	 z0hm+BmB/9vRP9Hsv7XkdRo40wv9nXudPITaSckWDR7OjexkDBWgLOg72leT/AQJtU0sq
-	 ho/vjOH96ozQq6/FKaRuV3c3G1/qXyug/nc01QJLR5z95ujcZhNkFuFGD4Pu9nO+H+/CJ
-	 lerM98bzPAG8d3K/vz8Jh7cUhpETqWv0GsAfGNTT+lxwhkCntjN4ZtxzRk2DT1YDTOCYS
-	 CUK+VH1P6V6+wCce63jGY9IravKAKM2BX0pXjMk0d9+CyPMqVAieBCmbDvRSrp+uJtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797780830;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=;
+	b=LLyZ18No1rtfaZlfwd8G6CzpCv3bWtAofidB332xJWn5t/lRk1MuR7pm6yUNVpUwITyH
+	 NWeA/bpf8tsuCdy3VYta+ROHYfW/QcafE/hNXYyZ/hjCflkk2NwO/lRfRlskVJaSL6nkB
+	 VJr7zGQmzY+nyEK+4D8PmPgkTSOzGUz59HF+tTyP+A4z+4VpYENlHSE/AuI4huj9R5/HH
+	 FJeNklD9zHUfFegV4skZ92T7VASOonxac7bpIgelT+MDDh31OaWWJ/IC0F6CyDaxvxpeq
+	 HY5c1vsyy6ck0SaDLUpWg6ayiew64Qbwab3WG5ecpZexCGMYfof6dmnUyW/QJeEzaCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VWuqyVPc;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECFE606A31A;
-	Sun, 20 Dec 2026 15:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2E6606A32F
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 15:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B2E6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZH3e6cM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC6D51F000D9;
-	Sun, 20 Dec 2026 15:24:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780301;
-	bh=28D6vF4eAH2TdJ+Pm5k0dkcev7/tteCI7/Pl61BrdzY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SZH3e6cM0S+oeI+VnNeddEki8Yug5zEnVLAshOOah+d8bO/YHRlnQlQCnsbymrON+
-	 zjvgy4MUxGa1KMaWSM/lcELV3zAN9+P3ecdq1D1eQx4hNOj7PiFT/XUIWpgTD8lQZI
-	 l5f4o5vZ9kgkDjFtEilegSl+qlOMrOcvs7LMj+3V4GYbf1VucIMqtqukD7lHCZmM+G
-	 7Swv+z9OFbdvmytlnQ42gU7klE+BLgnEbwrJg5QsXZiaWl7XOk0OuyVj+eHVl1AgyQ
-	 qDWoAoamji/TSBDP9B2M/3Cj94MGUFbgB7c2bJmhVv1fkDhA7zlA25G1/gMD0Wl6vh
-	 gYihsGJ0XLAeA==
-Date: Sun, 20 Dec 2026 15:24:52 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jakkapong Saksrisuwan <me@jakkapong.dev>
-Cc: linux-iio@vger.kernel.org, andy@kernel.org, dlechner@baylibre.com,
- nuno.sa@analog.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] iio: adc: mcp320x: Add support for MCP3302 and
- MCP3304
-Message-ID: <20261220152452.3e279dbf@jic23-hlaptop>
-In-Reply-To: <20261219095752.9193-1-me@jakkapong.dev>
-References: <20261219095752.9193-1-me@jakkapong.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VWuqyVPc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797780827; x=1798040027;
+	bh=z8HcwM/k5RGtihBdB5udQjjQb/SA9mwqVFSOKS4m9Y4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=VWuqyVPcnx/J3y8CuPC/zm3PuY8ReWL5CXQyYBoXFHlzVBgiivN7lYbthaHdEGj07
+	 /hP3HYEC4Itd1VHLTaXUHsAizILxheUkssAtrRF34ezg36i53e+H/mGPjL7gGtayXp
+	 U4FgxBkjoZTkk9ThC57Z59WuK69IzTPtk8Abdqmq/GmXK3F6hJ9+jLPpIRaXUnnr66
+	 WXbRDUdVFUK3JsB2oWU2lWcesr+VbVzcPbK+CQBAmJuOpJbcmOhew1+91nLCwWsbSG
+	 UQ+3zfd/T6HzthSqpmcpl6SMpXlzoFsvvkl3Au5zmydYaAhvYuOneaJTOvuDviX+uB
+	 u0SHTFKqPY78Q==
+Date: Sun, 20 Dec 2026 15:33:41 +0000
+To: Jonathan Cameron <jic23@kernel.org>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
+Subject: Re: [PATCH 4/4] iio: adc: mt6577_auxadc: Add efuse calibration support
+Message-ID: <eSv9h5c86zKNMnW3kEqw0h7onEFEkKsyeVCglDtxKjEaYDMHxl5xXK-4SOm_tvd6b8v3FUXPJ2TauL-Tkdm70x25ukRJANfnAtKzCWmH1rs=@protonmail.com>
+In-Reply-To: <20261220151955.2032643b@jic23-hlaptop>
+References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-4-6f05e5eb6d37@protonmail.com> <20261220151955.2032643b@jic23-hlaptop>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: e28de1915873a82aa9361a22ebfe52e8ed8af075
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,55 +64,76 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 19 Dec 2026 16:57:49 +0700
-Jakkapong Saksrisuwan <me@jakkapong.dev> wrote:
+On Sunday, December 20th, 2026 at 5:20 PM, Jonathan Cameron <jic23@kernel.o=
+rg> wrote:
 
-> Add the MCP3302 and MCP3304, 13-bit differential ADCs, to the mcp320x
-> driver. Build-tested only; not tested on hardware.
+> On Sat, 19 Dec 2026 17:05:00 +0200
+> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
+te:
+>=20
+> > From: Ben Grisdale <bengris32@protonmail.ch>
+> >
+> > Commit 6d97024dce23 ("iio: adc: mediatek: mt6577-auxadc, add mt6765
+> > support") added mt6765 support with mt_auxadc_get_cali_data() that
+> > returned passed parameter as-is, without any processing. However, SoCs
+> > compatible with the mt6765 auxadc support calibration for better voltag=
+e
+> > reporting. Add support for efuse calibration in the auxadc driver.
+> >
+> > Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> > Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6768
+> > [rva333: reword commit, clamp result to 0, use FIELD_* APIs]
+> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+>=20
+> One question inline.  I'd rather not generally add prints to the kernel
+> log.  I guess there is no other way of telling if we are calibrated
+> or not, but it would be good to understand if expectation is that almost
+> all production devices will have this calibration.
+>=20
+> > +static int mt6577_auxadc_update_cali(struct device *dev,
+> > +=09=09=09=09     struct mt6577_auxadc_device *adc_dev)
+> > +{
+> > +=09struct mt6577_adc_cali_info *adc_cali =3D &adc_dev->cali;
+> > +=09u32 val;
+> > +=09int ret;
+> > +
+> > +=09if (!device_property_present(dev, "nvmem-cells"))
+> > +=09=09return 0;
+> > +
+> > +=09ret =3D nvmem_cell_read_u32(dev, NULL, &val);
+> > +=09if (ret) {
+> > +=09=09if (ret =3D=3D -EOPNOTSUPP)
+> > +=09=09=09return 0;
+> > +
+> > +=09=09return dev_err_probe(dev, ret, "failed to read calibration data\=
+n");
+> > +=09}
+> > +
+> > +=09adc_cali->cali_en =3D FIELD_GET(MT6765_AUXADC_CALI_EN_MASK, val);
+> > +=09if (adc_cali->cali_en) {
+> > +=09=09adc_cali->cali_oe =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_OE_MASK,=
+ val) -
+> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
+> > +=09=09adc_cali->cali_ge =3D (s32)FIELD_GET(MT6765_AUXADC_CALI_GE_MASK,=
+ val) -
+> > +=09=09=09=09    MT6765_AUXADC_CALI_OFFSET;
+> > +=09} else {
+> > +=09=09dev_info(dev, "Device not calibrated, using default calibration =
+values\n");
+>=20
+> That's a little noisy but I assume we don't expect to ever see this on pr=
+oduction
+> devices?
 
-I'm always a bit nervous of untested device additions except when
-they are done by someone deeply familiar with the driver and who is
-testing with similar parts.
+Ideally yes, production devices should have calibration fused, though
+in practice it depends on the ODM. One ODM may decide to fuse, other
+may not (especially on relatively old devices).
 
-These seems simple enough that we shouldn't have a problem though.
-So LGTM but I'll leave on list for others to take a look, particularly
-to get tags on the dt-binding.
+This behavior mirrors auxadc_thermal.c driver, which also prints dev_info
+for uncalibrated efuse values. If you prefer dev_dbg instead, let me know.
 
-Thanks,
-
-Jonathan
-
-> 
-> Changes in v3:
-> - group the parts in the Kconfig help and give their resolution and
->   number of inputs (Andy)
-> - drop the two comments on the MCP3302 and MCP3304 chip info
->   entries (Jonathan)
-> - let the MCP3304 fall back to microchip,mcp3302 (Krzysztof)
-> 
-> Changes in v2:
-> - add this cover letter (Andy)
-> - convert the Kconfig part list to one per line (Andy)
-> - use get_unaligned_be16() (Jonathan)
-> - explain why no fallback compatible is used (Conor)
-> - describe the parts as differential, not pseudo-differential
-> 
-> v2: https://lore.kernel.org/all/20261208040902.66513-1-me@jakkapong.dev
-> v1: https://lore.kernel.org/all/20261204110214.40106-1-me@jakkapong.dev
-> 
-> Jakkapong Saksrisuwan (3):
->   dt-bindings: iio: adc: microchip,mcp3201: add MCP3302 and MCP3304
->   iio: adc: mcp320x: Group supported parts in Kconfig help
->   iio: adc: mcp320x: Add support for MCP3302 and MCP3304
-> 
->  .../bindings/iio/adc/microchip,mcp3201.yaml   | 33 +++++++++++--------
->  drivers/iio/adc/Kconfig                       | 10 +++---
->  drivers/iio/adc/mcp320x.c                     | 26 +++++++++++++++
->  3 files changed, 51 insertions(+), 18 deletions(-)
-> 
-> 
-> base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
-
+Best regards,
+Roman
