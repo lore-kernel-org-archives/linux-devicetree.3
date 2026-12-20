@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797791189;
-	b=Tbk9/qMUu/VcrXfIaOumGlf/RDcXAnOiUGOvkZVmfXC45cB/hwCFLQV382lYQhziNsLQ
-	 ZKrm9H/I/bS00uRwRTxuBG19RCjCJoXyNL5mSSqDg1Nl3gOfCWf4O6nabBC1LtMhQrMFv
-	 GaXXdzsnapqKm/Jralsz+eAVxJ66sg/Orx+VuaSHiXx/dx2iidlCOL+9j4YKtJHlLMcNg
-	 MeLCR8LFhYfTHvhN6sw3tlZbTrMravCJj0p7sceC9JJbH+PqfBZ/qtPUndrmMUc4ZZHrH
-	 KcxhNMlmWLaIyOw2PhyovIOWRk4Q+zGGvN0ZrtDI4sFsUPLtoZ51Z/23tG6FrihK8/g==
+	t=1797791247;
+	b=4yFKLPaVUbqmRF9BwUYt2mRC35HcKoBXoCwLyOpM3R12eD4VCkExnfhNZkkTd4kxOvBI
+	 VWEBTDpl94RELnEG5RBHwhxZx+SKs/42xGudVNjbVKT97Ks53UJpHXxe/ppPbb39Nnxaq
+	 oZCbJVuRItfGrZiggn0jlTNb1Ts1m6eOxcG3dCOIaIJ2yYlGfO8NToIChCZ8U33fFa9ro
+	 vEEsi4pbkl/ohjSIJ7R6cLmHRIGwHKeHLf0xKEdSHa4VWCWjeo4hgLYdxy+v7HIfRVkFR
+	 YIY2isOJ5yeauebsbvI5gPTtZjoaxyefIvGpSduajniNu2EHl8EyxJD3QIXYnTQ7+8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797791189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797791247;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
-	b=eIhwuwqWE0xeTH7KOemysuFGAnKjQVfah3DhbHmb+7id8rl9Z08/m5XxOJ8K9tA+S6uh
-	 s5UNdm8Ww4nSvjSgN2NOz358p8ODN6fAJAxbOEDFrcGBGMLAGwjH18jV5DbQirkN+rFoi
-	 THAnyRzDUURIR/rL/KVkdAao+/Y+UTJlRbRVaE1e4Fvr5tfzLurxtj2P9XK8+lSa+hEl4
-	 db9C5eVF4jsSOvzLkvKYgK0ViC+HGJ922TRY60TgPDdNfUdTQAJN7iIKUwufac1/cTfqQ
-	 rhuz7HBupQeqhsjym4G/xwRWW1dLPpU/qxFoMxdgIEtyp9R21bKsRqQgl+n7cC7EdxA==
+	bh=w60M/y+9JHoJd3z5qlR0jYtkwM2C4id4hKG1ZWIKp1U=;
+	b=3eP9NgdR4XU3+IQ0UjVhVH9iADdSGVLcxLowIYcAr711Lb2qjMcZNcExA3wOJGZaANgJ
+	 FjkwSVC9a77BgVpLQaAfOlmApF4A6W/YHCcpwJGAH8nMPK0iG/cecg6uLxf6bxWqcJqxb
+	 yqmDDDhuL1YGOP5lU0Aal9igR3ykahFtugUMU8Iz4dwg2d8Yv6Mygtz+lM0KOc3whWgux
+	 zyy7F9m5c1sfzEA0CnSsXhWyQ/xrVb2fSIG1aeuGIB+1K8amYrc2T6HsZVHs3ttrFDCuy
+	 xNyuCZaOWXXH/ToLEtLAxUkU5k7yyXAMDrYB/if9MNuosG3l1cq790+Zc6uDLZIYSjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gs7CCwEL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6920606A31A;
-	Sun, 20 Dec 2026 18:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D618606A31A;
+	Sun, 20 Dec 2026 18:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If4GV1Fx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048FF1F000D9;
-	Sun, 20 Dec 2026 18:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gs7CCwEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5AC1F000D9;
+	Sun, 20 Dec 2026 18:27:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791188;
-	bh=9kcw5GZZfzoJZBVn9wArBfxnssYDnY3SbshO9UZlbU0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=If4GV1FxYURaSDoQbtb8/fU0Hsr8CIk4gamcodYiP+oQnCVmuosNnHQnh16VlEKFx
-	 M3b99hBiwj5Yy+xMMsCOhqL1UoaU7uTxMAPq58EVoU/G92/D11orEI/EhE91mZVAnf
-	 kWg4Gl4fa+kTwlajubff9meBuuffaOkS2IL31MPD3jyvuESfqZm/wnLPOtELf4SQtn
-	 1I3INULsbMzMxjWSli9f5izFAVVX3t3UANbO0rNbA44NHhkBaF3d5a8cFlP/q0Qbtr
-	 fVo/51oWbE4Mp9ySeo98lCpLOvzlMXw6jeGAGsUn2OikA+EJy3rQRAggUjf3Nwh2Z2
-	 8057Vrr2qZjag==
-Message-ID: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
-Date: Sun, 20 Dec 2026 19:26:23 +0100
+	s=k20260515; t=1797791246;
+	bh=w60M/y+9JHoJd3z5qlR0jYtkwM2C4id4hKG1ZWIKp1U=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=Gs7CCwEL9o0dUYwze4dahS1hYAj6QNETfqwRUmO54jQKYobZspLS2S1iJeAD2s7Ij
+	 sxn9FbBDp/OhlZBcIhZm3CNbTCq9nD6IUx8NJYPUHlunD8fm9GXB1NletXvpgfmKM/
+	 wIctOvPJGbm5l2/YVfP4swNqhK7iLHOwnfEwJjK4aFLQhD3EwEpGZKBAaDNln/fsgu
+	 RBNhHKshNYnP/l0cElxMVYcc91/ExqKx2lhVOAXIdyFZxp0QbALIodnuzWiWYCL+Z/
+	 ULJZZY9mCd0I19iZECGCM2oN7rXiYr2WzSeWqVahTfedyrz2ETFta8rIungvEmZ8JP
+	 6COLWgFdcf3dw==
+Message-ID: <19b6248c-08c1-44fb-a135-8e3ae44ed1f5@kernel.org>
+Date: Sun, 20 Dec 2026 19:27:22 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -53,6 +53,7 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 5/5] arm64: defconfig: enable the SM8650 LPASS CPU driver
+From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
  Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -62,7 +63,7 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
 References: <20261218-topic-sm8650-deckard-audio-v1-0-4ea2d74eea09@linaro.org>
  <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+ <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -107,18 +108,21 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261218-topic-sm8650-deckard-audio-v1-5-4ea2d74eea09@linaro.org>
+In-Reply-To: <15200af1-facf-4b4d-9bb4-709e29160c72@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 11:24, Neil Armstrong wrote:
-> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
+On 20/12/2026 19:26, Krzysztof Kozlowski wrote:
+> On 18/12/2026 11:24, Neil Armstrong wrote:
+>> Boards like the Valve Deckard drive the SM8650 audio interfaces from Linux.
+>>
+>> Enable the SM8650 LPASS CPU driver as a module.
+>>
+>> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> Enable the SM8650 LPASS CPU driver as a module.
-> 
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Too fast. With a change s/SM8650/Qualcomm SM8650/ in commit msg
 
 Best regards,
 Krzysztof
