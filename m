@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797783355;
-	b=j/yoTHItp65KHvF+gcXssT/cCxlhpIl8hx0eYquDnoRikSZKVT4FoURduzRniXbeIJag
-	 cQG+gec8Z6YkZr+piBAN2Fem4yixDUKStOyU/Wcr4hjZNJ87IreBYVtlSMzmLfCAlCO3b
-	 KLmCmjsODc1u8e8kiMdi4eQryV3cBiYoZrMsFhAK9YMk7/qbpHG7Xd167z8j4V32S9tQ5
-	 Cy4FZ1+EnXnsE7w7UpupqwFPsBe71myPo+OS2k8SkOTbWq8hshA2S+ht+UJN8bVPkBl1Y
-	 aLWKv+JHcgBFOwxP8CK7FTBacugUVCmwd4oEbFxSSg7DSJfc7XP+VvopjgMeIRxWrng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783355;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797783364;
+	b=F/7S6wdxFfehk+9rYhbeLSG+obstArIUMu+8pXYOzgyBO64gdrfQgRLMWto/nRn/+FyY
+	 0iLewCHqKMMKbiwS4E0Eqn8HbrYpeIGnq6Z+zNipeWr1wgZghPAEC9vPdMDz8VqFNhmk6
+	 o7vQYl9RubYrZDBe+BjjHH264z44be+EhyqI0sF1YSPO9mZ7vr2R6zT6EPKQ8dtbwFGWe
+	 zZyR9UpiCPIHJN3Ev2SrjPdb7/HxAewDJrTWQJD89/QMH5Om8CoT1Fa335o4G4Mss1DlG
+	 mgz+ur4xMmlkpiak/zLtgRFQCWv45wUIfvsHXb9KMpNIi2NtqPa1TJuCuqzP166yV9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783364;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Udglsb1nvevxntwqY1oi/f+MSWYSgGKGz711WW77Pqs=;
-	b=LZkVYK4QlMnrhOe5Ua7a0b/8r3zS1d8eUYULjLHDC8dj4HEai900RjTMuDeXbQOp/Qpz
-	 IWiS509p8aCDTnLzYYA/9KFwluimmOD++h9UCuAm/fW550XWFtIuyq32Rv3c70NdKjVse
-	 UvetxG8JvDctQisX0VAHtpPgqfI1T4jEeworZi94z2thrUGGZy6oXCT05LB7bb1/TpqFh
-	 bhbcKepC38zpZ+S/ZINZMcniFTIhzKZqJApoBxcC/egUxRi+x7ZSFYHiX/kse9uqC/yNr
-	 +txMfirLxWo3z4J7swbRCLiOJu1fTb+7Lh6OcblykGev4s8/iGXXifadY8kpthlJoBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OHZI9J4KqnHa3UGUbjBNeoCmKXSLS+RnRRnv3YixNFs=;
+	b=EQa7kSjhQdf/Eohx5NBJQLssibo5oCUzUCjgDI2wYJFALG3dJi24DjX1Yi54H0ZxCN59
+	 MME5LVUmumnqsNGC7+X5jCmLiqsid6ZoLkd7OWOJiD71O/a/NI6wKXobauBWUEJ4IB+yt
+	 mrZpMmjfDyRciNyYrWXCuQypeVBF233Qc0TMBCiW6HoJ27iMNRSt2KIN5NVL0CMtsHGX4
+	 5Ah+v5VGu8iEYUaCIKy1P0ygQGgY0Zybl8DLkdNRkzE0lNAG25JN9eZo5+B4BtGPqULcE
+	 KJuy7ab0hmqLJp6dnXRLGNf6XN6+nN0+CkvlGWhMmvwHOre7YkJAKZtIfLVD7zU5wlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+w+hZ8B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfjo1gtG;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF87606A32F
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF87606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4C5606A332
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4C5606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n+w+hZ8B
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-56070770cafso6370351cf.2
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:15:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797783354; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XfIte4u+trBGTqA5PyFhoIOR6k6Y64evEWyO2AXQkhD3Whw7X+UDYvBZUusnCw1Sin
-         ehAjZf0UDsENPhaThJ08I96zSoo2V000NInb6S0/iJN5jXQLZbBxbBuBUGgvsiE8mZWE
-         /Z5GB4ODGiRLn3fIwlAuQPmfaLBnWsEmi+cOp/3SWqkV6ed9nivA2jcifsAHyDnXKUB4
-         wbNW2oh39PoKp9sasrwSeorwDVmhHWcWYoU2ovdr6K0IBCiMOufyIaeeX0PymoMAeYMf
-         20Bdlk4uba0+1tHZKuUt1zXQThFOaIiy1ojp23fhV34PhLYK97Z+7bJJjoZ7xk4IY0Zk
-         NCPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Udglsb1nvevxntwqY1oi/f+MSWYSgGKGz711WW77Pqs=;
-        fh=ZC+KbKma2TxkxCHog13gToQJR1rHYsGDzphSj6nicNw=;
-        b=TiI8Y1EJjf1DxaSjaOmkQn5PbTN5Jr6865hRkUFX/f4MMGJJ8ZDDA8n/RKTlCU0FMs
-         pFHGGeS4oqsBZzPD8jnuVOkRv/YneKd4G0ma8LKddIAF9FO2DV12iVGhGwu4bCIhmpiU
-         PHgAM7ie9D+DfgNQ7Hqfcxr10XENBq376OJuLBdEgpxUYLz7Tdx1ZH12+PlJeR+8YQ8n
-         lTiEAcStNchSxEuW1z5zHaG9o/54VaXRyavX2WMSsJIH7/SMc4wB8e2cgx6QhAQ8QSMX
-         fpp+A93YQ4j+/uLr4f/m02y+Gkih/KNBukYzfPejoeLPJaTBNb05QujCBvFaVpQj090N
-         0iDg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfjo1gtG
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ebd4ef7f83so500370f8f.2
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:16:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797783354; x=1798388154; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Udglsb1nvevxntwqY1oi/f+MSWYSgGKGz711WW77Pqs=;
-        b=n+w+hZ8BcQjwsBi1Db6aLUJmrNxMVlZREI8YC1Npwa32J+mTbYRc2gloDmrlKED37B
-         hiCUk2CJuGlBfSq//e+YqG+7zqZkxHips3YuhuXJrvbwBVByDTNs5Bh3JEsw+/fAFc0U
-         EZsJm3LIE9pQTqM9cKFdALftPFcw45znQBgqfrXO0ZdL8jEP8zinysRdcrZ+GZPklTP4
-         am/a0+6j3Y9D71lQ8xka06JQ1EuNGEnxkb8zp7dja+532IcTvuFXqw1tx3OhUOpWy+Cm
-         yZNAXidlqH6L6hWXUZNOA7QOUkwRLkAHHF8crrC5uMG2/O5bCpDClK75AYiyL6iEqHEj
-         kLZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797783354; x=1798388154;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797783363; x=1798388163; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Udglsb1nvevxntwqY1oi/f+MSWYSgGKGz711WW77Pqs=;
-        b=by9mBYv0OYmNOQj7rthfofZr/4no8SzTWs8Ptmv9dVkHsYcqdOh/l3ZgUPIHmfZCiP
-         flYHxhVT2Y85fuINBY/Scnb0pG1XIdnbf9PlFuk3K1t9O0V2WWljzBV4xUNE1AuUnNw2
-         A55U6eZ5SoTI+51PWi6kDYAb7G8sWVt13CiU3s1VpnOLmjtWR0yuGAqRICprKgS86e8y
-         L/doEReNeY3OPy6rd5RUk3ibf6OK5dDu5a3J3LrwMDNbnCYiuUraHgHp9tqmoT+AZ/A/
-         GRdw7obUBkcQRfCSsE9mlw+IsSZlHFSRtq9HeKRVVNtAmNR7lTbRIPQQVMS9VM9r3VNG
-         zyyA==
-X-Gm-Message-State: AB4q+uFsGFKi0ViG/c9a2CCJWH8xHwVuTdAHEKm3wpr0bEd43tp84dNc
-	QwSENKJutkqV3kHuUryXhXMvRRJF1g5ewxUA1+idMZxhSy7DLFylP3RfIMSKCU41P9/liDRAsOY
-	kWCbIybQQYdMbHnxF8fl0CI6kPhkGcMY=
-X-Gm-Gg: AZFdTZfrCowQ+SbBo1lXkyPRB+nmYYcmWWZ1Brt8NjoOCVCDLOD9sIS6J3PwyMGCgWH
-	vQ7hjl9Lkl5Hk/Wuvm0jrfpiHDrpUGD/PltJvUsEt45Bn9M024tWVah84fiKLOvqsINZOMNwZFN
-	acuj78UVAVtyfsVaQMEEJDLCu47lbNdN0f2RCSbQ1JptXyuORIBd9YGX2jaTa2WyVnD6+v5Y7Fa
-	EM7wK5ht9cseh+jDU1N0aoUSCMlz/VCJdwJSZm3L0NeoSPKgjjSYIRkmo1jYxp+7lNftKVIwbVt
-	MRHbTHwBLh7ooW/RFqWkVrn5XClGSCGhop39Cg9RYczOHBOuC+BSz1CkFAC7tcN/E9MqD0eahIy
-	Z5WW7NAgf04h/CUwDfEID8YOG1pJrrpn3DD8F4Cxn7BvOpMZuFaxkDQOlHGqgHZfuvSmByDEFwh
-	bB5YTrSnpUuLGnGQk=
-X-Received: by 2002:ac8:5987:0:b0:560:8014:5167 with SMTP id
- d75a77b69052e-56080145361mr9323701cf.59.1797783353837; Sun, 20 Dec 2026
- 08:15:53 -0800 (PST)
+        bh=OHZI9J4KqnHa3UGUbjBNeoCmKXSLS+RnRRnv3YixNFs=;
+        b=bfjo1gtGxOgkJ7/9+xBqt0D4MRM2l3m7+71ZOhfD301/sBAFXkvw7cEkJAfCWrKpiY
+         JkKs03C2IC960SmVdk0hVLO48nfKo6m9E5V43bKli2sDPcrino15C7z/dTXEy5XH9U4d
+         F9suvk3Iw3akYIbhRq8A0tSmPHIY38jyZNf/VKd98pwEv9HjBwzopxuBQdWIhrggAUvu
+         QXEDm785bWo2IsvO6osDGU/zyKB+SD4akxUBD0orQwVAQ1ufE7EvRMajCL5ayM8N+Ike
+         wAl/0jBt13kRTBnmQNv0Chb4dYL1YGMGbEIr0pJvw+TQp5ZB+zC9BifXFZU/LEWlGZ57
+         VF6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797783363; x=1798388163;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OHZI9J4KqnHa3UGUbjBNeoCmKXSLS+RnRRnv3YixNFs=;
+        b=Jjs9v22721BLYmbcs+9WgQc3nJRFwWTYXv+0Mg/oZ+TK4Q7arVUppoK9UMKudXNT9z
+         VtWOZnF1XKq9PKybfbgaOaPMLH14AahYzgOsq/fDLaKCbFxW3ZnOACg4TzY2SiVO+ETU
+         FClJhKyCtDlSpTyPjZ3q5f7FDZ0F1+/igZGw1qgG16caxn2ubAJQ8VDloU3/eg7z4maa
+         99vmnnWihwLsmXl97sDROolIdg3+yjOpVBjHOu4zoWcD8J8nfgynMWxIJRkCt9AmSUjT
+         CONOBpsTtPXgUPkW7ReZUdebE5cmcBafJiYZ1a/oLnIQqSolq+by0Igz7vPKpJNQ516b
+         GObA==
+X-Forwarded-Encrypted: i=1; AL+hErHCM1zrBqYVhrbDxjaqyYFWp8AETXAOFdrsgC1B8J8CP4dixxq+p5TNVfRaHA60CE+dYCW/VhTfXA26@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAPYH0hFS1/3QCZJcXQIvLXmFrTB2vXTQuDOUObOTxaP4FrBVa
+	Unav855lm+0lFbldDkoRTuU/GdY7ltK6n3Dxvv4h92NJRaEoyyTVPXv0
+X-Gm-Gg: AZFdTZcF7E3Vr5GM9zxLNkIg9nEGyEP0yaEq3y4RQNbIwlejjiMLDF85Rsf6cs9Q3Eq
+	+58Y6ryjovIhETqH2HPvCGf8MVVm/iM8svDII0trfnFS6szdzyThQFtea780bxuijlod2pmF0lM
+	0E7CQ6obu1P8jng7YqUg9H6oXpzV9f0TVY4EKtbwbnaL4wkxK+w/uymeymqb6KO5NT5SxI97Cy9
+	qFUYiL/iddMcYkxfid9okxWfH1nDIIZB1+Oz4nhGY4EoG+jZAfX7YQDKNGSGRIj9tMfAIvvfuiZ
+	ApZ6BsmHCv0H3h2DyLU3A61ESFX5nkxmm+qkrawOBrG38ItrWzm6EVlGVU8F5rSxZ4U+hiLBnSW
+	b1hNJjjIL9PIVvOuaLhwZA/eK+lW5g3TBdpxejcJNVKXDoanY2znkHUQSI7KiyqvdMN9h4zcing
+	CihvD9725MfAts84UNCvUam7XIVB4iTw8TrsCtUpKdD8RNAwYKvGDA39zDK2mbe4m91LhsXPjH+
+	MMnE+RG9FQ9JiPpQYoXBXh/ob96zssFbtcx/ovPiit0dB3qNz/lDip21TMASmUo0AHmO7S2hFdm
+	fs6yrcxd31hvDBTxUr5ix35ccLqS+6ytn/s+8kR8ZtZvPR9ee2qz3dXq7So3zEdp1G8xMA5eG2P
+	CJgipmPE5pbLJbAXtWdGm0tgZ/gvH0L0208M=
+X-Received: by 2002:a05:600c:3e16:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdb2539ea0mr81326775e9.1.1797783362737;
+        Sun, 20 Dec 2026 08:16:02 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm4716853f8f.12.2026.12.20.08.16.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:16:02 -0800 (PST)
+Message-ID: <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
+Date: Sun, 20 Dec 2026 18:16:01 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,113 +93,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-5-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278629@kernel.org>
-In-Reply-To: <sashiko-outbox-278629@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 20 Dec 2026 16:15:41 +0000
-X-Gm-Features: Aa3M54pWLyk52HRV54593fVCUuiLDwV_e0iXiGGLx6EpQvtSTgRc2-uTby7fUwk
-Message-ID: <CADT+UeCf-50UjG+QyEOgSp+sYRNN2uWfxonynEQvC18BBjvJPA@mail.gmail.com>
-Subject: Re: [PATCH v2 5/9] clk: renesas: cpg-mssr: Handle RZ/T2H reset
- registers in second bank
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] pmdomain: qcom: rpmhpd: Add Camano power domains
+To: Aditya Choudhury <mail@inferno0230.in>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-pm@vger.kernel.org
+References: <20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 8:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: renesas: zero mrcr_for_rzt2h entries alias SCKCR in MRCR
->   reset ops
-> --
->
-> commit 5738b54c66bd7f28e16a180940a7aeb997d97b98
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> clk: renesas: cpg-mssr: Handle RZ/T2H reset registers in second bank
->
-> This commit adds cpg_rzt2h_reg_addr() to select the register bank from th=
-e
-> RZT2H_MSTPCR() encoding, updates mrcr_for_rzt2h[] to encode the bank for
-> each MRCR register, and adds cpg_mrcr_status() so MRCR reset operations
-> access the right bank.
->
-> > diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renes=
-as/renesas-cpg-mssr.c
-> > index 42236917a830e..ea593507ad3a7 100644
-> > --- a/drivers/clk/renesas/renesas-cpg-mssr.c
-> > +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-> > @@ -139,19 +139,19 @@ static const u16 srcr_for_gen4[] =3D {
-> >  };
-> >
-> >  static const u16 mrcr_for_rzt2h[] =3D {
-> > -     0x240,  /* MRCTLA */
-> > -     0x244,  /* Reserved */
-> > -     0x248,  /* Reserved */
-> > -     0x24C,  /* Reserved */
-> > -     0x250,  /* MRCTLE */
-> > -     0x254,  /* Reserved */
-> > -     0x258,  /* Reserved */
-> > -     0x25C,  /* Reserved */
-> > -     0x260,  /* MRCTLI */
-> > -     0x264,  /* Reserved */
-> > -     0x268,  /* Reserved */
-> > -     0x26C,  /* Reserved */
-> > -     0x270,  /* MRCTLM */
-> > +     RZT2H_MSTPCR(0, 0x240), /* MRCTLA */
-> > +     0,
-> > +     0,
-> > +     0,
-> > +     RZT2H_MSTPCR(0, 0x250), /* MRCTLE */
-> > +     0,
-> > +     0,
-> > +     0,
-> > +     RZT2H_MSTPCR(1, 0x260), /* MRCTLI */
-> > +     0,
-> > +     0,
-> > +     0,
-> > +     RZT2H_MSTPCR(0, 0x270), /* MRCTLM */
-> >  };
->
-> [Severity: Medium]
-> Can the zero entries in mrcr_for_rzt2h[] cause reserved reset indices to
-> corrupt SCKCR?
->
-> cpg_mssr_reset_xlate() checks the bit range and rcdev->nr_resets, but doe=
-s
-> not reject zero entries in priv->reset_regs[].  For a reserved reset grou=
-p
-> such as 100..331, cpg_rzt2h_reg_addr() decodes 0 as priv->pub.base0 + 0x0=
-0,
-> which is SCKCR on RZ/T2H.
->
-> Asserting or deasserting such a reset then performs a read-modify-write o=
-n
-> SCKCR and corrupts system clock configuration, while cpg_mrcr_status() re=
-ads
-> SCKCR instead of returning an error.  Rejecting !priv->reset_regs[idx / 3=
-2]
-> in cpg_mssr_reset_xlate() would prevent reserved indices from aliasing it=
-.
+Tested on a Motorola Edge 50 Pro (SM7550): all providers probe, and UFS,
+USB, the BWMONs and the remoteprocs place their votes (visible in
+interconnect_summary). The phone boots from UFS,suspends and resumes.
 
-ok, will add below check.
-
-@@ -886,6 +886,12 @@ static int cpg_mssr_reset_xlate(struct
-reset_controller_dev *rcdev,
-  return -EINVAL;
-  }
-
-+ /* Zero entries are reserved groups, which would alias SCKCR at offset 0 =
-*/
-+ if (priv->reg_layout =3D=3D CLK_REG_LAYOUT_RZ_T2H &&
-!priv->reset_regs[idx / 32]) {
-+ dev_err(priv->dev, "Reserved reset index %u\n", unpacked);
-+ return -EINVAL;
-+ }
-
-Cheers,
-Biju
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
