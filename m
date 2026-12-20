@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797727499;
-	b=L0MgSDRaQEU4oFH0BVcyPlgI6c6XC14dHN39DDMxOdlkbWR53BPhtn6EffH+1P+/E9g6
-	 zdcuVVh35cKfOvkrdVfLlTCqgMuzV/ye+6ntNQM+nGG/kpj0VBCMt50Al9hF+HfsgVwjl
-	 h1jrMRsRkVLqzqe4rzKAG76HIcfY6Q5CTHj90FLg60v2sfYlWwmgd/IfQuXq4fCElRUgW
-	 +l8n9EoKEUuHI5Q5hOqYV+SMvYflIDowqfmB81LcXXvnMo9al2fI8neJbCxCTp/TD0t0Q
-	 Bo66dn0AGprPYtUrBv5Jws+8TtQ+N2s3jfT67ujClQLIn5oF+uep9rs/SGIRRTd3ltw==
+	t=1797728050;
+	b=oC9YVH+pRQL6MZzl3KXJmbsJ2AGOdXdwwUmXlijZbJAuL71kt5SQSU+x4K8kLwFfVApW
+	 buRuiK0Wd3/p1wTCeM9C6thSAuleBtyCDbnvF/IrpVVy6xsMGzhMX4VZPujwx+PDaZDKq
+	 NMVxL4dkn9c92CeFX5JK/vcmVUsQaD/EzbduCp/FSGC3LzCFKBuMhpLYVvHH6MXMslAnm
+	 n709Cr5wRpSSNLuSL9WdhGOLkHM9AslJKBqVGBFJAcJl9CPSltph3udEkiRZ+lNcfq5g3
+	 lXQ44xm1/VG/WfiKDceSA0/o6zkvYPSDFVrA6oXKFrrsEwTgVBtpqCcNcFAdYlb0dUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797727499;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eIqfk9tWwS9WmRdL94sEZ5vaHruhto9rO7PHUSuKthk=;
-	b=mHkWlsmyoyvhvCNMj+UKZIjCmgEbY0MCY4IfpGQeQ53yNNvyjqxctH4bfh0yfJqq1aJ/
-	 /wOP/Qn31FW0z6EFRMLANfcuWrE8nrEFhkv1IP4H4C/rHVrTcdVMOPtMuaaAAOv5tjMz9
-	 3a/QvxsqrZHoDk9rUWPk6HicU2Ii/uXIatzW3z4Igae+NsFmyrJucX9OPbJ3CQti79RRp
-	 tPYrE9gxsC7dM2YpmwnqiG2anvEi+Cj8DI8pFAQ8TldSzkc2W7gBUq4ylN1EKXS8DzXxR
-	 hupxumEidc2uLzscp3ZVIQLxQLOp+ltfXMsrKBJ7SmiEFlfam7sd3FnIldE49Z4iSOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728050;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
+	b=x1vHXiaNLLywxG+flYQfbBgbTu02B3KaVNelSOMUTFWEvWrMCF/Zxh0R1pfgtbtvWWBB
+	 C4+/yh6oGVUSrQqM0g/7ZVqo1B+1OXJo9Fwx6NI7FQei4+igvALduZZeKJdgTEteO+ir9
+	 jp4scaF3xzcK861RSo2/npa6ujAJuvlnU9wrA4VXWzNQMxKhHQ9pFpa7WngcuuxoNrOC6
+	 DUeqvwwfINUo8hljoBs2JnW3HkUIZh+Z/KwzCcRQekCKQHYm7o0G3iMXWU2/AIgKPZVF9
+	 kdoQhAaGBDxLL0YnxcwAKkgNRrZROzJeNbNrrmMjMmw7UeUnGxGqTijwipUIDaMsb6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izwbSW4M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5308606A33A;
-	Sun, 20 Dec 2026 00:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8A0606A33D;
+	Sun, 20 Dec 2026 00:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izwbSW4M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E641B1F000DB;
-	Sun, 20 Dec 2026 00:44:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E5C1F000D9;
+	Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727499;
-	bh=eIqfk9tWwS9WmRdL94sEZ5vaHruhto9rO7PHUSuKthk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=izwbSW4MecE7ogsCpkejESTOfGrdrYx8OQIt9mmLFWOxh4fkgl9+euByVUyVlBZu2
-	 VdiYaP8xI/kvMQVJXiYDB7QXcpZP5Co0cXUeWNqcOS7t3QggCkbPGPS9MMRJNrfuNE
-	 7MJOaXbytbc+oIyo+FDSt/VYJJzSuOL/2p4hQKM8MesOg57AirTZMA4Ql7PejHdH+h
-	 Lav2pjdhcY5BxtrJtj/VZ0Hc0p7zo/GxYdVDrnapvfno1tUso1gok20P9Iji1r0U/m
-	 LcH+vCKog8XkSOLMMEt/MdhSkH4JA1dToxO1GFYeb5nEQYRXc4n+uH3JDGjzPsvSQN
-	 wY5ux/1b4O9XA==
-Subject: Re: [PATCH net-next 4/4] net: pse-pd: si3474: support reset-gpios
-From: netdev-bot+sashiko@kernel.org
-To: daniel@makrotopia.org
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- piotr.kubik@adtran.com, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- chad.monroe@adtran.com, john@phrozen.org
-Date: Sun, 20 Dec 2026 00:44:58 +0000
-Message-ID: <179772749852.3147.9868687486972913779@kernel.org>
-In-Reply-To: <b7998df56d2ba305b2614406230ed5e6f51d2575.1797515533.git.daniel@makrotopia.org>
-References: <b7998df56d2ba305b2614406230ed5e6f51d2575.1797515533.git.daniel@makrotopia.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797728049;
+	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GyCzFOx2majTkVX96WT1BXS5m8AW3QJPFX1zPAuUxE77reBCuXrBFnCjpXdyTRSNe
+	 bkI5Fs2sp6mZF/+USEg8EtprhWWLsz/4V9mm67vra5kqnHZmRfHhe3WBqfb2klWSV+
+	 pfjsL43F0ywpI8yAReLz2WKTB2BZ3B7ziMQL7Ze1YRMXwZ6w3w8Sybdd8QuRKhHVGl
+	 36IOJZh8TtbKhw4jC9Bag/uOLw6yVub7klqour4BEak6cfB8H1aVlnG01Zdn/yGI2j
+	 szQY8EgLSljUFODnSWo5zX2hvoy9YkwPoNIXlb1CguwiqZ4kPznIm1Vp2bVcrr4H9o
+	 CetH3gP58c81w==
+Date: Sun, 20 Dec 2026 00:54:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <20261220-impose-yam-f3a8ffb9b3d7@spud>
+References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+ <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+ <20261218-elephant-scribing-a7eee8b9452a@spud>
+ <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,108 +61,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rt3eQNL5gGPzpsWM"
+Content-Disposition: inline
+In-Reply-To: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+--rt3eQNL5gGPzpsWM
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On Sat, Dec 19, 2026 at 12:23:06PM +0000, Arthur Saylor wrote:
+> On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
+> > Maybe just use "nuli"?
+>=20
+> Hi Conor,
+>=20
+> Thanks for looking into this and discussing it with Geert. I really
+> appreciate it.
+>=20
+> As a Chinese developer, I'm fairly confident that the "NL" in "NLnet"
+> comes from the Pinyin initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the=
+ Pinyin
+> initials of an online handle is quite common in Chinese online
+> communities, although I haven't been able to confirm the origin of this
+> particular name directly.
+>=20
+> My only hesitation about using "nuli" is that I haven't come across it
+> being used as a name for the project itself.
+>=20
+> "NLnet" may well have started as an informal name chosen by the project
+> organizer based on their online handle. It has, however, been in use
+> since 2023, across multiple generations of the hardware [1].
+>=20
+> Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
+> large user bases in China, have also adopted the name. ImmortalWrt
+> already uses "nlnet,xiguapi-v3" for board-specific network
+> configuration [2].
+>=20
+> Given the existing downstream usage, would it make sense to keep the
+> "nlnet" prefix and clarify the description in vendor-prefixes.yaml
+> along these lines?
+>=20
+>   "^nlnet,.*":
+>     description: NLnet (XiGuaPi hardware project)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Uh, you know what, sure. Go for it.
 
-- [Medium] si3474_setup_pi_matrix() only writes PORT_REMAP (0x26) and the
-  PORTnm_2P4P_MODE bits of POWER_ALLOCATION (0x29) when priv->hw_reset…
+Please note this stuff in the commit message though about where the name
+comes from.
 
---
+Cheers Arthur,
+Conor.
 
-net: pse-pd: si3474: support reset-gpios
+>=20
+> We could also include the Chinese name in the description if that's
+> what Geert had in mind.
+>=20
+> I'm open to other suggestions, of course.
+>=20
+> Thanks,
+> Arthur
+>=20
+> [1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
+9aabd02922
+> [2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef3f48676=
+a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board.d/02_n=
+etwork#L114-L118
 
-This commit makes probe pulse the Si3474 RESETb line described by
-reset-gpios, then wait 30 ms for the firmware to boot. After such a reset
-it writes the identity PORT_REMAP and sets the PORTnm_2P4P_MODE bits of
-POWER_ALLOCATION for each 4-pair PI.
+--rt3eQNL5gGPzpsWM
+Content-Type: application/pgp-signature; name=signature.asc
 
-> diff --git a/drivers/net/pse-pd/si3474.c b/drivers/net/pse-pd/si3474.c
-> index 966a47cd026e2..f992cc12319d9 100644
-> --- a/drivers/net/pse-pd/si3474.c
-> +++ b/drivers/net/pse-pd/si3474.c
+-----BEGIN PGP SIGNATURE-----
 
-[ ... ]
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaycnKgAKCRB4tDGHoIJi
+0sETAQDPlW/aXkMijZWC1nqBpcMRa4uQDKDdsMtssB1c9+A0DwEAxQV7rJgclhoi
+msDQM7nSCI5GQW02uRDEsq8M/2RPLwM=
+=MAld
+-----END PGP SIGNATURE-----
 
-> @@ -402,17 +418,59 @@ static int si3474_get_of_channels(struct si3474_priv *priv)
->  	return 0;
->  }
->  
-> +static int si3474_ports_init(struct si3474_priv *priv)
-> +{
-
-[ ... ]
-
-> +}
-> +
->  static int si3474_setup_pi_matrix(struct pse_controller_dev *pcdev)
->  {
->  	struct si3474_priv *priv = to_si3474_priv(pcdev);
->  	s32 ret;
->  
->  	ret = si3474_get_of_channels(priv);
-> -	if (ret < 0)
-> +	if (ret < 0) {
->  		dev_warn(&priv->client[0]->dev,
->  			 "Unable to parse DT PSE power interface matrix\n");
-> +		return ret;
-> +	}
->  
-> -	return ret;
-> +	if (!priv->hw_reset)
-> +		return 0;
-> +
-> +	return si3474_ports_init(priv);
-
-[Severity: Medium]
-Should this check also cover a cold power-on on boards that have no
-reset-gpios?
-
-priv->hw_reset is only set in si3474_hw_reset(), and only after the
-driver has pulsed the GPIO itself:
-
-	if (!reset)
-		return 0;
-	...
-	priv->hw_reset = true;
-
-The commit message says "A hard reset requires the host to write
-PORT_REMAP and PORTnm_2P4P_MODE once (4.24, 4.26)". The reset-gpios
-binding added in "dt-bindings: net: pse-pd: skyworks,si3474: add
-reset-gpios" says RESETb resets "both quads to their power-up state".
-
-A power-on reset seems to leave the chip in that same state. On a board
-without reset-gpios, though, the first probe after power-up never calls
-si3474_ports_init().
-
-In that case the 2P4P_MODE bits keep the AUTO pin or reset default
-instead of following the DT pse-pis description. The rest of the driver
-assumes 4-pair PIs:
-
-  - si3474_get_of_channels() rejects any other configuration.
-  - si3474_chan_over_current() decodes SUPPLY_EVENT with
-    CHAN_PCUT_FAULT_4P_BIT.
-
-The same DT could therefore produce different hardware configurations,
-depending only on whether a reset line is wired.
-
-For comparison, tps23881 writes PORT_MAP (0x26) and PORT_POWER (0x29)
-unconditionally from its setup_pi_matrix callback.
-
-The datasheet's "once" may mean these registers must not be rewritten on
-a running chip. If so, could the driver detect the power-up state
-directly, for example by reading back PORT_REMAP or POWER_ALLOCATION,
-instead of relying on whether it toggled a GPIO?
-
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1797515533.git.daniel%40makrotopia.org
+--rt3eQNL5gGPzpsWM--
