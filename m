@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735966;
-	b=JrSbQqNXEDw1qMYFiBD7r2DSyj30gxp4xDiia/8ykaclY5meevKLPHzszf40rjgK/wbJ
-	 aGMSLnN0NTcCUV+y1pdD6WE0n3nqsqzMYhG69yJwqLWjRjAIfhDIaUXbsIeqDShWqk/Bi
-	 ldmqXatzxfMvY66F/jrC07PexhsMQJ0n/GMcxYUNoeA7eibVxwneRuVMEdznXp5l3cfdn
-	 fVMZJawzTScwG3ywxygO0S9mCTqz7GznTEb4fEiJ1f7G1RQHlXufAMePhA6mR0EOlBgHZ
-	 G4aTIaECJaOc7gNFAVHL1efPJp7iNFXuYxDZ8OONLyhfKoWpAkHCajUq7Z2LvB2OYig==
+	t=1797736350;
+	b=kOqioFBztHfQsk4rOOt2lRThqBgO2BsvwbQcXn84QztVRB2DJ3sploEthxarTAhOqDFS
+	 RZWtOKLMLYFDm2hPlAXyi4hUH8lc3aKoKNF2sHAVCcdprMpyKxA9+rihT7Clqdkiw6BB1
+	 Xuszwev8oEjB06B9LJFmvjWXgRUtEEP31LOUPTAHx9MYmldmYUav9OP4Zd5ts4x8OIod/
+	 9dPdhXPtudj3hHfy2a9BesCUqkQ20bauMGkjkVHOmPitCSVfRqSpgN6jhGmdPIiSayFyH
+	 eqq+LTr6C2sp+y8OsSGNVtqTFA1fVdQnHB6nRcSZ77lKSMtXfvsQF2F+7+c5Ok45BdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735966;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=XUyfI+7qve/sv4YGwOw27DrXPnZ6ez2PncbYd7CETUM=;
-	b=p65Izlkc4UFyayVPrdEe1300CtV4i9faBPzhFheRNvDgte4U5ae0n6W/KXvBPcTLTX8x
-	 uUhNLuKhVQBT328CCIug/0uzVTEIWH223Q1QRrmxH0MG/3nBLd2uXxaHsi1nouxn5ZK70
-	 i6AFxpWOYTFDsy/KlipLDXqfHSBhjteOkDafub/koGnc1i875BjiKh/cZmowEqWD2jwIe
-	 NJ5+quLITh0tso3N57MgN/GnbGY/NSWbhv0G0oiTLtzqF170LDE0em8VNXtrPBZmAt5Yp
-	 b1NIfIqPsntToWpXKrg8izFAn4H/ICBNcElf6EXNZ+24Rw6qlCjppNSgmSVZBKGx2/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797736350;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+cdjCpIBANz5BNNiF1ZSKpdL41nxngvUHdiHPI/Ilvo=;
+	b=ECbO3F0GHLMdh/s4/qk7HwjaQ1BLv35TtMln2RV3KFfAk16dhZGYUCC5HviP7NTRbyZK
+	 Jih9LhdX5txjM1JdC9A8Z/nKqXEd17VODdLuAsK5gkSQljhj07WsMwjsSVjPwZ0M5uQd8
+	 BYJySAZfcmV8EDhfjHAYWrjYP6yO3T9nkJ5gTwj2pu8tL7TisWfTVnstyl72zmd/KFVS7
+	 eSA4cU5B1njThXp7lPbG5KDOvJv5zEeZjM6WnbXkPVhW4AnCrMaYAnGy7ymQVn/deBwgW
+	 010TE+vrxW1jtWTCDIo++nrvWIDrjUX+JMaalqqkek62wBP1L+tlQtkju1x+IRJhNVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=sLVEjKmy;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8F26606A335;
-	Sun, 20 Dec 2026 03:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8F26606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bU+MFNuy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E50606A31A;
+	Sun, 20 Dec 2026 03:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=sLVEjKmy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=XUyfI+7qve/sv4YGwOw27DrXPnZ6ez2Pnc
-	bYd7CETUM=; b=sLVEjKmyuUL2C//ZBfh8/Z/mqck0BRsfXE1cvdMUib5PbV7+NZ
-	P4mMt0YPJNMfzcz2P3k7wXIe13dmILYpQ3oEcvczYONQeqAeqe4y/HouyLzM9j1M
-	qXb9ZWTn0U3n3W3RtDssbxuhoTeHnEzGaP80VHwTbBhkju8pNjRoCnzxA=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S7;
-	Sun, 20 Dec 2026 11:05:51 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 05/11] ASoC: codecs: aw88461: enable the DVDD supply
-Date: Sun, 20 Dec 2026 11:05:44 +0800
-Message-ID: <20261220030550.1032198-6-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bU+MFNuy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B747C1F000D9;
+	Sun, 20 Dec 2026 03:12:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797736350;
+	bh=+cdjCpIBANz5BNNiF1ZSKpdL41nxngvUHdiHPI/Ilvo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bU+MFNuykfhm9DrholXw5O4YyhMUsAW0eHCui9XpDZC7mimesiOiAFxMYhKK0wz9x
+	 +MU5PDszVZqxm6LHldO+iCqcBzPE+1aAAJ8mSYsR5gbFkFG/U0xgQRo/ggtn5LsmHL
+	 3sqV40f4HYKXs4+29K42zo2xzHc+m3SwmhGMQvqOrRSXdnspdmlv1T+yOZDb9H7MWd
+	 uvhZ2xz2Dryo1WfcE4iZ27vMWBiJXLQ5CTzAuTCTeQKplS6t4tDKP3P8B0bWJSacjl
+	 eqHg6mH+awD8t899LZz6jDF4vq/LcVAHp/Y7tzVGu03eR9GUZMGf8UlQLXlXbJ/I7r
+	 EQ0gFBIX4Rzag==
+Message-ID: <sashiko-outbox-280069@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 07/11] ASoC: codecs: aw88461: use named delays and
+ poll timeouts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220030550.1032198-8-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261220030550.1032198-8-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -68,66 +61,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S7
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr4xKFW8Ar43Wry7Aw4fKrg_yoW8AF15pr
-	s8CFs8Ka98Gry8A39Iy3W8A3Za9ay7XF1DZa4Ygw12v3WDtF92qanakw4YyFZ7ZrWv9Fn8
-	KrW2gFZ5ZrW5ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm0b7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E
-	87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
-	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
-	vjDU0xZFpf9x07j84SrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAAHs6
+Date: Sun, 20 Dec 2026 03:12:28 +0000
 
-The part has a DVDD pin.  Turn the supply on in probe() so that a board
-which describes the regulator gets it enabled, using the same call as
-aw88261: the non-optional form hands out a dummy regulator when the DT
-does not describe the rail, so boards written before this property
-existed keep probing.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ASoC: aw88461: numeric _US delay enums contradict purpose-naming
+  commit goal
+--
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 4 ++++
- 1 file changed, 4 insertions(+)
+commit a634897b57a19d4474243b906e83c827b0f8595d
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 381cf5d9b5cc..15ee684d1d1a 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -12,6 +12,7 @@
- #include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- #include <linux/string.h>
- #include <linux/unaligned.h>
- #include <linux/workqueue.h>
-@@ -613,6 +614,9 @@ static int aw88461_probe(struct i2c_client *client)
- 	amp->aw_dev.regmap = devm_regmap_init_i2c(client, &aw88461_regmap_config);
- 	if (IS_ERR(amp->aw_dev.regmap))
- 		return PTR_ERR(amp->aw_dev.regmap);
-+	ret = devm_regulator_get_enable(&client->dev, "dvdd");
-+	if (ret)
-+		return dev_err_probe(&client->dev, ret, "failed to enable the DVDD supply\n");
- 	/* RSTN can be tied high on a board, so the line is optional. */
- 	amp->reset = devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(amp->reset))
--- 
-2.53.0
+ASoC: codecs: aw88461: use named delays and poll timeouts
 
+This patch introduces enum aw88461_delay_us and AW88461_FADE_STEP and
+replaces numeric delay, fade step, and poll timeout literals in
+sound/soc/codecs/aw88461.c.
+
+> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
+> index 2391e54d6bbef..4d07bbb15cbfe 100644
+> --- a/sound/soc/codecs/aw88461.c
+> +++ b/sound/soc/codecs/aw88461.c
+> @@ -45,12 +45,23 @@
+>  #define AW88461_I2SSR_48KHZ	8
+>  #define AW88461_MUTE_VOL	1023
+>  #define AW88461_VOL_MIN_DB	(-9623)	/* 0.01 dB units */
+> +#define AW88461_FADE_STEP	64
+>  #define AW88461_NOISE_GATE	BIT(0)
+>  #define AW88461_PLL_LOCK		(BIT(4) | BIT(0))
+>  #define AW88461_BOOST_READY	BIT(9)
+>  #define AW88461_SWITCHING	BIT(8)
+>  #define AW88461_FAULTS		(BIT(11) | BIT(3) | BIT(1))
+> =20
+> +enum aw88461_delay_us {
+> +	AW88461_100_US		=3D 100,
+> +	AW88461_500_US		=3D 500,
+> +	AW88461_1000_US		=3D 1000,
+> +	AW88461_2000_US		=3D 2000,
+> +	AW88461_10000_US	=3D 10000,
+> +	AW88461_20000_US	=3D 20000,
+> +	AW88461_100000_US	=3D 100000,
+> +};
+> +
+>  struct aw88461 {
+>  	struct aw_device aw_dev;
+>  	struct gpio_desc *reset;
+
+[Severity: Low]
+Does enum aw88461_delay_us actually name what these delays and timeouts are
+for?  The commit message says bare numbers hide the purpose of each delay,
+but constants like AW88461_1000_US and AW88461_100000_US just restate the
+microsecond values.
+
+Because the names encode durations instead of roles, AW88461_1000_US and
+AW88461_2000_US are reused across unrelated steps (reset, post-PWDN settle,
+and both poll intervals), and the usleep_range() calls still keep raw + 200
+and + 500 slack literals.
+
+Naming each constant after the hardware timing it represents (for example,
+AW88461_MUTE_DELAY_US, AW88461_PLL_LOCK_TIMEOUT_US,
+AW88461_READY_TIMEOUT_US, and AW88461_POLL_INTERVAL_US) would match the
+stated goal and let individual timings be adjusted in one place.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220030550.1032=
+198-1-xiaqinghuan@mail.ustc.edu.cn?part=3D7
