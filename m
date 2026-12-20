@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774240;
-	b=X1HEU0oEEoyTf0nPSP3/WZjyXEvIeTz4szSwQbYm4jOvmqDxsJnhJLnYfFQY3HiK0ewX
-	 2P9ra/mnFn+CKph5jLkPokH260EA//tr/vSAhbwm5NI8HZE+PyaJh8q4ceZ8+vb4sG4mE
-	 NiaeHvEdkz4UAqhACR2GcWQJYU7Ygaz8Y7NQdFbQfqART/X3mDPBghs1rqx8DhlwWoGBN
-	 GSIrIDNESvaXX5AZyTXS0z7dtOP3uk1SSiT/LkfCLn9aMiktCwkjhCSoSZFaxaZtHAKWG
-	 5U98SqVUTHSmsKO3pWhNjNR+xStOj2nIDcdhCDyZjlIrr+iM92YtyLixiKZ7z/ZnHYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774240;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9cH+hvydHKXKfJI2SDZUNaEFq5RvQyBGQO+ulJwQ+9g=;
-	b=AWAkLHuwYYzKDyAAnlxb5UQ+BfHM3WA1ab5NKYnxEeuoDkY0VQMLKPZow98bCxzK08um
-	 6hgkCw3Czc79ZjMftBTg02xc+76Rbl9saVWu58J7gvLIHrcPk2q6FNU+FuSQdz0838397
-	 HOPbzf78HEhHws+kH4TYad+uFodAaQ2loRfAgptqP1Se39Fuk43LrPdiKRHFReGoK3Bva
-	 o8wsiUN1GTseIjjX5xOc/Rxzo0Q2oa0HWlFMmKXI7fjtfT3n6n75IsSVr3aAw69WQ5lrL
-	 3ulzBxKgD0k1TLXqhoVL51DIrcpqz5sKBtBbaZUquOpWtiF2knkPLFj2tGZEfpHvxNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPw9msPp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797774297;
+	b=GWAsVxTeKMsKcRGn1Qpgdo2Q2FSlRNTGxkCuF7q9cqnuM1sY8E4XTxOuC14MEtGkrYz9
+	 VYXe+2QXldLtCRMe9bnO0CKZ4mXE7y9QC2XD6FO1FSPzwAF9/IwX066KcYikVhfvNaPYq
+	 BjU2tuHxCx9RYnL+dYcMeu6cQE8Pq/9SpTLk/8KcymN88Kxil7gHt6pIE8+TKq4xA51+L
+	 MyoOO2LxyIgFSrAA47gLHuTZGVRNQ310tV0lBgC8xIHdDmXcLon39Z126krzbbBDbeA/C
+	 7VFfTWevAhl1FW1uGPEDcnS5Yw9xMXgfZsUsiYdmaDJU0Byrz8yPflbi6uJjXPOWEdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
+	b=rKmL9F0zVDXHZPhzfIESSSdTLeywAa8TlqZ0mud2FKf52eUy8oG+Re4b3E6UFflTHFRd
+	 CGas0OAwW8ggJX/Zzz/subnjpM2JvdxdIavWXEng4OZ0f4YLgizJbbBKwrbeDEtn0HSKJ
+	 +9cTFaXKx1fmXzegD6lBU9zJENqdhItfH918UQrsG/Z8cItMBs07XgnvghxouWuyygE3b
+	 3zeoUGqWKUYaiBoAnU0SuoaICzadheTGmr7oMx7bm6HgqTysJD1FlqiH9A1bpbeLynYAq
+	 +9c7KNqqGpGzDIIXA4OvEnCqkRlM7zfpY6gklvLl9rHs4jwebgKkgerZc1sTOKgdvMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bHZvQt//";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF93606A33E
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702BE606A332
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 702BE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPw9msPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E41381F000E7
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 13:43:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774239;
-	bh=9cH+hvydHKXKfJI2SDZUNaEFq5RvQyBGQO+ulJwQ+9g=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=aPw9msPpFH2cWinWP+euKlWbrVLIro9tf87NkShAMFPtdoYXxwPt5inN7TTH5JTr4
-	 XB2e4wm7jtcGmXnyX9GpV91yx8Nl53WXPysYo1iGTMKC9XEXjKRwCMruR41w9J5Wqe
-	 KdUwJotKBKxM6sYhCV9etvTnz5g91anO/pQlglrJa287y7LrVXNdG6lnz6Cuvm1Z3G
-	 Y7U/naFRwL9VD9yhp/B/RgZBLELZR3ezc/XkOkTBrUQZ9XeKIkf1Y2fh1uJjKiF+v2
-	 mRSfLMXjy6TBwC+q+HtLgZQuJ+y5ne+qa3Q7VSY0WQgfXmKNLcc6/gXvz858hzrlCx
-	 7La1un1jfbkMA==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3be058bbc73so9766581fa.1
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 05:43:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG3X04XLa9MToBS29wcTnBWzvUwZm/lPn8Vn4WDUTl84An6bacW4nr1e19xDAJMM19aSdMwzpMS8v5h@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFRva3UOJxq7pdWb+c9YM1vzUEiZN9xru4H5+dcL/xVS0L9bL/
-	2FPb4fBjHn9pdcagmuLseN9GZs9cA8I7sE1oW8PPwLMmxCuW8VTwmUGbV2zLft3QC0vBCX4hBii
-	xhchjRUp6/Nzpe/T2FsYBUrdW8pFc1ZQ=
-X-Received: by 2002:a2e:be23:0:b0:3bd:b2ea:c545 with SMTP id
- 38308e7fff4ca-3be6f6d184emr10548241fa.1.1797774238278; Sun, 20 Dec 2026
- 05:43:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHZvQt//
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5607159eb85so10171861cf.3
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 05:44:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797774296; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kBn8GPGqvDjGywgy42IwH3V09Gl//fR7XsRu5k2xuhJ8dY1FsPVdDOh1IydXWpIF2m
+         HQl1zaThbRDk2ajUmY5WwYkdhAm5yUqN+t+rmn6XnQuqWRRgoeqs2tZMQf9blUcZpZiT
+         Sy4CZZ5PIXPBLNksIHEj2y5bFuDUNUAKsPSh1FhmPRAxfqNAdm2Z4eRdwvL6vSh6wvlz
+         iny9TMGmJFuidSrqgLdXQDkhhQYOXLrLL5uzy7/3avmGT4KhzLcjdZstUEZJaXft7rX7
+         Oj7+h8lI4Ym2zvTFyxJB2c6ykocp19BDuww9Pv5wlSdOW/WhH47hkcAduMElbeK2SqE+
+         ljXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
+        fh=RsdDqxKeDVaIDRnjLTJBScOcIyvA2niDudK2DWSP74A=;
+        b=HkzraypKgV09Dio//BgWSN8PhzGEKFFPVH9WQlUyjSYogpRhG/2hSWsElb6mcHsyKj
+         gRLtfKxkrI6J84OkXhN71aQQOkFSXzdcr0V/Ovc7Vu4cFhsWZTs9Bwz62/N+IjfNU6D4
+         6GOwDtbDK36REW8MQg6nZxnGTbLpL8njx7mmM5XOYBz3pRYEHxCD5BJ9dGrFHa3F/uAs
+         wzINhA5uBdeQB4zIW6fS+feG51zJ600hA7MpcEFNx8LZb8DanoFpe2Iv0CGjIyMs/gw3
+         IjceWVCo06Kv8iWNSow4zJeZNuaUCp7GcB1qWQjwPrY1s0QFX/6DRt75QfixCqsGsLVz
+         7tdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797774296; x=1798379096; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
+        b=bHZvQt//l3fA+1kYPM7ySp9I0oyv4CMnWC7caFVuzp4Pr/fdMFFvapLs/EaPWeMp6V
+         h7XY5Dn0M1EEOUORnaXjzRoBkkdKpCmSlNIyROrag0N3EO960BesIy0W/U0Vujfvz7jr
+         GO5r2AwIN49Q8GKCk9cKnbzoaYCvHJoGxrMEGwcVcfte4HD1oGwsXvSTR+K5G/1JDrFl
+         jioPrVIHBrJh1hNQiammf4/DMp4ll1vCezkg9FUZ3/WpZ/OI9N1skx79Dcz7tD48lYq1
+         u4XFm0utd8ls+9rMo91TULBafTnoqUsxzEVrvzVQ9CZScOYIhlDQHkx1DrfOMWh10EWO
+         CLaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797774296; x=1798379096;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YQjGwbvKrQL84qhCDqAjc26K3tv7gjqZM/GxY4crcBk=;
+        b=gz3AD1W71zorqiAJF/bamqrLlFnRzDySy5tXWx25Aw3vVzfWuBEFGP4mghY1NbcYJw
+         kx51A0hTqZKSBIXiImowqiN6KqrG+8Ge0FtTprslpIMS5jx+uaWZnA8r4ywngQXfcJWT
+         N/308vWDXENa6ukyIjFJtlJ9rUEjhSv7qmZm9kNyflrhFVzwpeQvKZUFRwmCBe1JHBjS
+         5eUNmbq82+b5QGjMdLHN4bA3BhrbywHKCO+u0Wbj5DlcxAj5kaPgFRTndRm0rN7/W7lQ
+         w8tw64qWu/xMy1ZZY9ywqEb7IGbZNCGkZjhGw5zyp/fzS6YLkerUzwmF60pqUbciTS48
+         SWKA==
+X-Gm-Message-State: AB4q+uH1W7Sku/TcE32kaejO/GDuXN41NWfWv+E4uVaDUmkNcnNEvQ9V
+	20IXpMP2qRa5TWs5S7EwSwczyfI6he2kkuimqoPQtaDRKBTmBqN3ZXJ0dsSDhKnvieYz78MJNKU
+	ruFIHfkRwKpcMCBwTjK196lPvzSMpzvQ=
+X-Gm-Gg: AZFdTZcUY68o94ui5WRAUsn5lczT/I2PoefTijK5ncou995NHWJNHiaciU2NuW6rSvz
+	HNXtKYuNHoY6Emf9OueLtG2rl676Zpt+VbDVPE3a6ZPGtDU6fH4xBk1VPNpE71a6P6ZUEOBAK/2
+	cauTguAk1pATL6zcyAHJI0AZzGPhbCrAS6KQRkoNAJJT0i4ljEBae0WUn2fg+ugZ7A0RnSAbhJ3
+	B6uRRCRVkcgvdToZ0e6lJfHUmtU5CLldQPu2kDYq3Lu7ifh4j9JF5MFsujBsSmh3NCvS9bTC+dl
+	h6xzH/rOgjupCA+9QCzUIWEHeLocZDUPJDVBeSOBppzfInYu5pAHFO/1yEYkL2QVHc7w6OKvNXX
+	Y840zG9oKNcxXK8vrHu9QBKmWzIovBZRoqiWpxJquw37Sv+M/uGBJ5Oy3u9qh4snag+YYcTW44s
+	9nuoBDI6Cfwh219y1PdrJeuJEZ6Xe0Lzmhya1d
+X-Received: by 2002:ac8:5fc4:0:b0:560:7791:8ead with SMTP id
+ d75a77b69052e-56077919368mr33905301cf.20.1797774296336; Sun, 20 Dec 2026
+ 05:44:56 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,84 +104,58 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214221138.17409-1-paulojjj@gmail.com>
-In-Reply-To: <20261214221138.17409-1-paulojjj@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 21:43:45 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67-d+2k11nQyZtAuozQfg_pzPOX+w5nvCRQxLFkn0hb8g@mail.gmail.com>
-X-Gm-Features: Aa3M54ojLEe_cstC3vuZJWDTzNOD-dhkqJbMX2NtLJAEkQdUXRO_lu7o9TFZQO8
-Message-ID: <CAGb2v67-d+2k11nQyZtAuozQfg_pzPOX+w5nvCRQxLFkn0hb8g@mail.gmail.com>
-Subject: Re: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
-To: =?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, 
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
+ <20261218-t2n_bringup-v2-2-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278630@kernel.org>
+In-Reply-To: <sashiko-outbox-278630@kernel.org>
+From: Biju Das <biju.das.au@gmail.com>
+Date: Sun, 20 Dec 2026 13:44:44 +0000
+X-Gm-Features: Aa3M54qT-aun_GKCKF2wCsT2KGPbaiFSoZTvIZxnVk9qddVQ40w6fCChagPb1R8
+Message-ID: <CADT+UeDn4=5LC8qcROcLTe8PqPgHwswe4GjJCJUML9gYFhjh7w@mail.gmail.com>
+Subject: Re: [PATCH v2 2/9] soc: renesas: Introduce ARCH_RZT2H helper config symbol
+To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
+	wsa+renesas@sang-engineering.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 6:11=E2=80=AFAM Paulo Jos=C3=A9 Rolim Braga Filho
-<paulojjj@gmail.com> wrote:
+On Fri, Dec 18, 2026 at 8:17=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
-> from the vendor BSP device tree. The vendor driver programs this block
-> with the same register layout as the A523 watchdog (control 0x0c, config
-> 0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
->
-> Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
-> board keeps running while the watchdog is pinged with a 10 s timeout,
-> and it resets 9-10 s after the pings stop.
->
-> Signed-off-by: Paulo Jos=C3=A9 Rolim Braga Filho <paulojjj@gmail.com>
-> Assisted-by: Claude:claude-opus-5-5 [Claude Code]
-> ---
-> The compatible was added to the binding by Nguyen Minh Tien's patch,
-> applied by Guenter Roeck for the watchdog tree:
-> https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embedd=
-edlinux.blog
-> Without it, dtbs_check reports the compatible as undocumented; with it
-> applied locally, dtbs_check shows no warning for this node.
->
-> The same node (address, interrupt, clocks) is in the A733 dtsi of
-> Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
->
-> Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
-> this board needs. Patch based on sunxi/dt-for-7.5.
-
-Applied locally on sunxi/dt-for-7.6. This branch will be rebased after
-v7.5-rc1 is out.
-
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
->  1 file changed, 9 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun60i-a733.dtsi
-> index e22223797..1bb30bd6d 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> @@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
->                         #reset-cells =3D <1>;
->                 };
->
-> +               wdt: watchdog@2050000 {
-> +                       compatible =3D "allwinner,sun60i-a733-wdt",
-> +                                    "allwinner,sun55i-a523-wdt";
-> +                       reg =3D <0x02050000 0x20>;
-> +                       interrupts =3D <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0=
->;
-> +                       clocks =3D <&hosc>, <&rtc CLK_OSC32K>;
-> +                       clock-names =3D "hosc", "losc";
-> +               };
-> +
->                 uart0: serial@2500000 {
->                         compatible =3D "allwinner,sun60i-a733-uart",
->                                      "snps,dw-apb-uart";
->
-> base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] soc: renesas: missing Fixes trailers for omitted PM and
+>   PM_GENERIC_DOMAINS
 > --
-> 2.54.1
 >
+> commit cfe21b4b28c7e6b7735acab3f0ca01388db26747
+> Author: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> > soc: renesas: Introduce ARCH_RZT2H helper config symbol
+> >
+> > The RZ/T2H and RZ/N2H SoCs share a common set of Kconfig dependencies,
+> > but each SoC entry currently selects only RENESAS_RZT2H_ICU. PM and
+> > PM_GENERIC_DOMAINS, which these SoCs also need, were missed and are not
+> > selected.
+> >
+> > Introduce a hidden ARCH_RZT2H symbol that collects the options common
+> > to this SoC family (PM, PM_GENERIC_DOMAINS and RENESAS_RZT2H_ICU), and
+> > select it from the SoC entries. This fixes the missing PM selects and
+> > avoids repeating the same list for each SoC, so that other SoCs sharing
+> > this IP (such as RZ/T2N) can reuse it.
+> >
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> [Severity: Low]
+> This fixes the missing PM and PM_GENERIC_DOMAINS selects for RZ/T2H and
+> RZ/N2H (without PM_GENERIC_DOMAINS, cpg_mssr_probe() fails with -ENOSYS
+> in pm_genpd_init()).  Should this include:
+>
+>   Fixes: b19376dee3da ("soc: renesas: Add RZ/T2H (R9A09G077) config optio=
+n")
+>   Fixes: c7968f5e7c7c ("soc: renesas: Add RZ/N2H (R9A09G087) config optio=
+n")
+
+Ok will add fixes tag
+
+Cheers,
+Biju
