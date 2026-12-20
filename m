@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762781;
-	b=UFrLghJMVBpboNxUsr8BaVoM0AApYdOZpL2t4cbDJBrkQFxQqUY6PsxNAxwNfcq7NipC
-	 NEZPPgW4m4RklwjEXkq6z1Qc7As+oD4T5IZVvFgwxIxVB+0LsJBvvgYvHfIXFSmm3IPvz
-	 CAv5w9CgLjZRRz5isRtgQ9+w7A2xDcmyRX9+5enBBLCh3NVed1qBqMGMtsWwqbWy2hlkT
-	 2sNMxljIV60eWN9KBJEyn98l1Cxi3ZpW0FQmrZKh6pEQe3VXddqd822N5R7Rv74NDrX9s
-	 AJ9H6X7KHcP90Mrz1O7eofQWy8oPjt66nLX/ZIi8EE+MEAothTRzF3gE1tC1pBUQh2A==
+	t=1797763100;
+	b=mlaQyM7hQaZBthn7sxM0E1LvmMkAefow+xVcUpktMhxiWwJD/DLKbJEnqHP/tANKw+cy
+	 U8ceJyKTN4pVUCeeyCCGu2HEJPqoq0a6RX8h9hHIpLXqc1KRZKueT8FbXRgfbMNG6/ynT
+	 6KBaVD/LorKLxg/+PTq+9ixS5KU/cMVlTQB91mAqEx+h1Qc8V5j3JoXWvRb16kIr6JY8v
+	 2Ovue95NWcZ50x2YNR3FV33VGG+NPxOfZY6r0HBvMzT84DR9uJls5yD4OPrXlXYNmAsSB
+	 3D4THhcc/dMMElW6HTDuB+rAPMb8IdFOBWy1+Xi0EcKt+C/WJxzkAG1RDi8WnZgZfGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762781;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3IGZ7m8x3UCizlAfIzUWZjb16S+3gVIqt1c/Pz29hAE=;
-	b=3gQgaEqgQNXjVnjLyRGcrlTRdfsqzIH6NnVjBpbZrX4DWHqWvKVRex1jKBYg9HXKJEqa
-	 2Nla+UxziMFBgaDA8wx9NF6a6dlpj6MmPpsERJNWbvo8Nu5PNkPGh38abzOWJWEUl4Bjh
-	 7fJAskCTejI59JTI/JTMrD4Xe9E2dPT8aZDSR/UPemw1oCoaKromYQkKC8xi+kBphjUwd
-	 ITzMtA/cJQO4VBGVSZvyRIyxEdXlmQEQ4oUiGz37y0AtH3jSVfRoykA0euDtV6MP1HKpP
-	 EcXm31w71ND8HqBZUHSDk88Cji8WzOpcVleIkGtg4m2uUgw+l+fE4P7sAHbvYSe/imA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763100;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=Wj8CDeFSnpKq3llGY4P1uQL2HPLNLlQlsT3lXt0b5Dc=;
+	b=lpF2jHBVMfk3PR7jJGQyn+xzpC7YW7s8TSRReyR5TYI7ofj/fvrI0jfROkn/A/l6FNBd
+	 r7gEkSP1UVuSN8NFJrPlBFqTseZqu5SQl9k7fNb/uOv8+QoUQVVUcCyHvk0gypgg4F4Vi
+	 cH3tEAoUHfVZiox8emCARn7Lh9lQEYqPuVB/d1NHviX6Yhm8LR44VA3QgduT/flxJyV5N
+	 ac4Xan6yDd5qXcKG0ml5CtHLPsqnk6NpMALYEVPJtxhEfLeCR3dv/0DvGaxjGKr2M0aGH
+	 eHFrNqGkjkkfk2SZwFFmNi/1vVHZMX0ZY/AY1cciqpgb6FiZUsoXHhbBFAyVWo/mo4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOUXAlkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKNyhWru;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23A5606A32F
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 10:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F0D606A31A;
+	Sun, 20 Dec 2026 10:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F0D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOUXAlkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E80F1F000D9;
-	Sun, 20 Dec 2026 10:33:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797762780;
-	bh=3IGZ7m8x3UCizlAfIzUWZjb16S+3gVIqt1c/Pz29hAE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VOUXAlkSOua1DvLTekqkYkwIedn7CHRrh5ZzIkTokMdz2r7xKSj6MsrwgLyJH8wWb
-	 Ze7SA+ieAuDB9ZFwa/0PZZxH3RdSdVwhFRbNTELghV8rPVW7xZ9pgXRo2wf2J4eGEy
-	 hRjO7SEkEm9v7wUqtGmA+T07gOnBj0w3Cjlu9FpVGdBYSQdPQlQA8j3BSaBPZ/cJ7U
-	 aJz+4trvvzt2GS9pPzY8hRgjACB7ghGNbIKMWmqmfoPqr+v8aPtqn1cZaGfs1yzoxA
-	 RJclQ9XhQPNwbdxv1rROFtCnzazY/viwtKG9hFNZ0X/nA/2iQXCfWnq+ttHIIQDdLT
-	 E0eOWOX7BjatA==
-Message-ID: <sashiko-outbox-280261@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH wireless-next v2 3/3] wifi: rtw89: Honor device tree
- frequency limits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pengji Li" <wjjsn@qq.com>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <tencent_D8EAE82CF085426AC3F4DE2B745A0320A606@qq.com>
-References: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
- <tencent_D8EAE82CF085426AC3F4DE2B745A0320A606@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKNyhWru
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797763100; x=1829299100;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uBLf/rb93IfGTxXsS4VTSBrI76mDXV3djaK8ALBokcc=;
+  b=RKNyhWru3Vml+I3EfNmh5qXSKkmaJwpTUwdwrJ9txMrbuo+WUKMtbHrx
+   pXoR6CEl6L2uvUCqHcqsdA+0vVmuGYjjRT+V/EjCGcKe215ajbEVSiLij
+   JKdwjPUeD5VhxoaTsbXDoQKx4vcD030uvWg6Mht3l2g7Dp+5SaX4mSfj9
+   MLhlJRVYQOs/AHZrKQ1RMwSrLtbSQrBIHn9cLptp2lEcu94J+KqeuqUpV
+   JUT7gwIy1dcbg7Inn1GPOKTFFPrSKlA1Y1EyZ7qFYaUwbTmHWMrQZBq6M
+   J3qUnnasnUAc/apadXqeSYKC20oswtkzuLLsXvpeXOsIvszGex8LnV6Sb
+   A==;
+X-CSE-ConnectionGUID: ggdt6ldGRHG1eFZYNiZgUg==
+X-CSE-MsgGUID: LLKNRY1oQI2h+ytVbJPC0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="203518"
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="203518"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:38:19 -0800
+X-CSE-ConnectionGUID: QETDKW4kRgC9HQRv37KDZw==
+X-CSE-MsgGUID: M5x+9+0oRBaRZMAKIEuMMA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,116,1794902400"; 
+   d="scan'208";a="18959972"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.48])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 02:38:16 -0800
+Date: Sun, 20 Dec 2026 12:38:13 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: bruce.tsao@analog.com
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH v2 2/4] iio: dac: ad5758: add chip_info
+Message-ID: <ayewFRGLFZkoKcdq@ashevche-desk.local>
+References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
+ <20261220-ad5413-upstream-v2-2-d4ec64d1431c@analog.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,156 +86,91 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 10:32:59 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220-ad5413-upstream-v2-2-d4ec64d1431c@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] wifi: rtw89: omitted 6 GHz channels left unprohibited in scan
-  offload
-- [Medium] wifi: rtw89: rtw89_core_get_default_channel() fails when regd
-  disables all
---
+On Sun, Dec 20, 2026 at 01:20:06AM +0800, Bruce Tsao via B4 Relay wrote:
+> 
+> Move the per-device constants (device name, DAC resolution, full scale
+> and whether the device has a dc-to-dc converter and uses the SPI CRC)
+> out of the code and into an ad5758_chip_info structure selected via
+> the OF/SPI match data. This allows further DACs of the same family to
+> be added as chip_info entries.
+> 
+> No functional change intended: the structure holds the existing AD5758
+> values.
 
-commit ba3ccde811b72411bf309e201f5940a6eec5919e
-Author: Pengji Li <wjjsn@qq.com>
+...
 
-wifi: rtw89: Honor device tree frequency limits
+> +struct ad5758_chip_info {
+> +	const char *name;
+> +	u8 realbits;
+> +	u64 full_scale_micro;
+> +	bool has_dcdc;
+> +	bool uses_crc;
 
-This commit initializes per-device channel tables before creating the first
-channel context, applies device tree frequency limits via
-wiphy_read_of_freq_limits(), and compacts disabled channels out of each
-band.  It also updates default channel selection, UNII-4 policy handling,
-and scan RX frequency validation to work with the filtered tables.
+From the code I would name it 'needs_crc' and invert the conditionals,
+so it will be like
 
-> diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wire=
-less/realtek/rtw89/core.c
-> index a2e67167d2338..9a84b3549ffff 100644
-> --- a/drivers/net/wireless/realtek/rtw89/core.c
-> +++ b/drivers/net/wireless/realtek/rtw89/core.c
+	if (st->chip->needs_crc) {
+		ret = ad5758_crc_disable(st);
 
-[ ... ]
+> +};
 
-> @@ -401,14 +398,26 @@ static void rtw89_traffic_stats_accu(struct rtw89_d=
-ev *rtwdev,
->  	}
->  }
-> =20
-> -static struct ieee80211_channel *rtw89_core_get_default_channel(struct r=
-tw89_dev *rtwdev)
-> +static struct ieee80211_channel *
-> +rtw89_core_get_default_channel(struct rtw89_dev *rtwdev)
->  {
-> -	if (test_bit(NL80211_BAND_2GHZ, rtwdev->supported_bands))
-> -		return &rtw89_channels_2ghz[0];
-> -	if (test_bit(NL80211_BAND_5GHZ, rtwdev->supported_bands))
-> -		return &rtw89_channels_5ghz[0];
-> -	if (test_bit(NL80211_BAND_6GHZ, rtwdev->supported_bands))
-> -		return &rtw89_channels_6ghz[0];
-> +	struct wiphy *wiphy =3D rtwdev->hw->wiphy;
-> +	struct ieee80211_supported_band *sband;
-> +	enum nl80211_band band;
-> +	int i;
-> +
-> +	for (band =3D 0; band < NUM_NL80211_BANDS; band++) {
-> +		sband =3D wiphy->bands[band];
-> +		if (!sband)
-> +			continue;
-> +
-> +		for (i =3D 0; i < sband->n_channels; i++) {
-> +			struct ieee80211_channel *chan =3D &sband->channels[i];
-> +
-> +			if (!(chan->flags & IEEE80211_CHAN_DISABLED))
-> +				return chan;
-> +		}
-> +	}
-> =20
->  	return NULL;
->  }
+Also, run `pahole`, it will propose a better layout.
 
-[Severity: Medium]
-Can rtw89_core_get_default_channel() return NULL at runtime when regulatory
-policy temporarily disables all remaining channels?
+...
 
-On a radio limited by device tree to 6 GHz or 5 GHz UNII-4 channels, probe
-succeeds before regulatory rules run, and world regdomain 00 or
-rtw89_regd_notifier() then sets IEEE80211_CHAN_DISABLED on every channel
-still present.
+>  		max = st->out_range.max;
+> -		*val = div_s64((s64)min * (1 << 16), max - min);
+> +		*val = div_s64((s64)min * (1 << st->chip->realbits), max - min);
 
-After that, rtw89_entity_recalc() and ser_l2_reset_st_pre_hdl() ignore the
--EINVAL from rtw89_get_default_chandef(), logging "no valid default channel"
-and leaving RTW89_CHANCTX_0 with a stale chandef instead of resetting it.
+		*val = div_s64(min * BIT_ULL(st->chip->realbits), max - min);
 
-Since rtw89_core_init_channels() already prunes unwired channels and clears
-empty bands, falling back to the first present channel in wiphy->bands[]
-when none are enabled would match ieee80211_register_hw().
+>  		return IIO_VAL_INT;
+>  	default:
+>  		return -EINVAL;
 
-[ ... ]
+...
 
-> +	wiphy_read_of_freq_limits(wiphy);
-> +
-> +	/* A strict regulatory hint can overwrite even orig_flags. Keep
-> +	 * only wired channels so that it cannot restore the others.
-> +	 */
-> +	for (band =3D 0; band < NUM_NL80211_BANDS; band++) {
-> +		sband =3D wiphy->bands[band];
->  		if (!sband)
-> -			return -ENOMEM;
-> -		rtw89_init_ht_cap(rtwdev, &sband->ht_cap);
-> -		rtw89_init_vht_cap(rtwdev, &sband->vht_cap);
-> -		ret =3D rtw89_init_he_eht_cap(rtwdev, NL80211_BAND_5GHZ, sband);
-> -		if (ret)
-> -			return ret;
-> -		hw->wiphy->bands[NL80211_BAND_5GHZ] =3D sband;
-> +			continue;
-> +
-> +		for (i =3D 0, n =3D 0; i < sband->n_channels; i++) {
-> +			struct ieee80211_channel *chan =3D &sband->channels[i];
-> +
-> +			if (band =3D=3D NL80211_BAND_5GHZ &&
-> +			    !rtwdev->chip->support_unii4 &&
-> +			    chan->hw_value >=3D RTW89_UNII4_FIRST_CHAN)
-> +				continue;
-> +			if (chan->flags & IEEE80211_CHAN_DISABLED)
-> +				continue;
-> +			if (n !=3D i)
-> +				sband->channels[n] =3D *chan;
-> +			n++;
-> +		}
-> +		sband->n_channels =3D n;
-> +		if (!n) {
-> +			clear_bit(band, rtwdev->supported_bands);
-> +			wiphy->bands[band] =3D NULL;
-> +		}
-> +	}
+>  	switch (info) {
+>  	case IIO_CHAN_INFO_RAW:
+> -		if (val < 0 || val > U16_MAX)
+> +		if (val < 0 || val > (1 << st->chip->realbits) - 1)
 
-[Severity: Medium]
-Does compacting disabled 6 GHz channels out of sband->channels[] leave them
-unprohibited during BE scan offload?
+BIT() respectively.
 
-When wiphy->bands[NL80211_BAND_6GHZ] is still non-NULL,
-rtw89_scan_get_6g_disabled_chan() starts from a zeroed option->prohib_chan
-and only marks channels still present in sband->channels[]:
+>  			return -EINVAL;
 
-drivers/net/wireless/realtek/rtw89/fw.c:rtw89_scan_get_6g_disabled_chan() {
-	...
-	for (i =3D 0; i < sband->n_channels; i++) {
-		chan =3D &sband->channels[i];
-		if (chan->flags & IEEE80211_CHAN_DISABLED) {
-			idx =3D (chan->hw_value - 1) / 4;
-			option->prohib_chan |=3D BIT(idx);
-		}
-	}
-}
+...
 
-On a BE device whose device tree permits only a subset of 6 GHz channels,
-omitted channels stay 0 in option->prohib_chan, so
-rtw89_fw_h2c_scan_offload_be() tells firmware those frequencies are allowed
-to be scanned.
+> +	if (st->chip->has_dcdc) {
+> +		/* Set the dc-to-dc current limit */
+> +		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
+> +		if (ret < 0)
+> +			return ret;
 
-Initializing option->prohib_chan to U64_MAX and clearing BIT_ULL(idx) for
-each present, enabled 6 GHz channel would keep firmware consistent with the
-compacted channel table.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_A65A405ED59=
-C59E58BA9D4BAE98857D3B407@qq.com?part=3D3
+So, these booleans are not required for chip_info conversion, right?
+Split them into the followup that will explain that this is preparatory
+for adding chips that may have these features provided by HW or so.
+
+Also you can probably use boolean bitfields (but looking at the current
+layout it won't save anything right now).
+
+...
+
+> +	st->chip = spi_get_device_match_data(spi);
+> +	if (!st->chip)
+> +		return -ENODEV;
+
+ENODATA
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
