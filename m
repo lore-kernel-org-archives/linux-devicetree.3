@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779009;
-	b=ILLgQb8Gs4Ex0zULxjMHVL2PLG5tBWEHjZ2JL3g2lXcmb9ursN2bsrRrn3OeHnyM0JVH
-	 7DXfjhuzYNkj9BJfMXoYD5Z/vxS1JW3Jq448NkIsTOkMrRLopwug/n/lKIXtaf+l/AQYM
-	 ABGkqTQ6hLT0x085NdRI577wd5Fccmp8H9ltf1k81Bqg6SV8Uo/IMS/QTVZriBVD43Wpi
-	 rrep4rJqqFdsrA61qvw9zTEuMObnvs1jbGYkabsgiFRvPeDs2LSBH9n97lT4P0+yILEEF
-	 /C9ouWgSrRvLjzQ9ez+A9u8G5P0RszEYDAY2KL60udwX7iW9av1kX0xdgR1VD6uAXcA==
+	t=1797779048;
+	b=3nGpbefb4mQscUdzFCkp/0ms+uLvoEY6dXRorD6KROHI7j4MExjcqWO8dvZA1ENaSBOV
+	 mgNktEJ5BSvB+oXeiaVLs8se1gvI4CmBt9WOairXkOmno2hqGDrEDZMD5ozbKctg8AJUC
+	 9ehndRZ6ZnAfyTHXLjzl07nAl3mCOP/hBk2a0f+rTeb1g2LnQuJHxplXMU2aq/f1QY2E1
+	 CK/i0CFPHUN714EgYpS/4J6MXSN4cwz1WxW6SP2fmX5Y5cxP7W7gDm5PgKJRdCdPEUSdR
+	 5lDPxkeFDfIOBFzy8jSLunhZL2A+GEr3We0uSfiwsKEZGB+kMT8J0jnz0FWVhV3XJBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779048;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LO/bNmZVZZGIVKSLnvgDu4zLjv5oaS4lXwr+L3IsAj4=;
-	b=OJGB2rD/qnBH8ey2yMNZPRGoG8V7t5UcwQ7gCvw1t7bsuUeQ8moNJ6KYcJV+YsTrZPEu
-	 gFcTqNIYZcwgQuly4kv206NoEYAYXQEADtcbGrkhyemkYPQRLF37ICpmkhHVhiE8kkMIW
-	 s3wxgOnf/DpCsDL4K1KWhv22Yl1Emn87N1Qha2stDjvHFIHy+5ayhNl+sg+MuunklDcK9
-	 JQKXZZogbNF4v7tJUuLSqnnxCeH9CCyRli8SRH/Ivfj+8b5Wk0FyHb6W+OAkT8qj41glm
-	 UapTTARl2f9VQC3Fuyj0ua/Bym9JIaeIVqsvZT/C6IAF43EA8ys9EIScamx1dQxDy+g==
+	bh=pr4aLdUp35CvSQalL/xuRuhZ+QR5GO5TIg+I4CyOziA=;
+	b=GAiXF9/EWb8RGMiYEn9V4R0C+XlF9HzBaByIOX/gIfzXWquqZwn+UvfN8rA0GSzaF2vS
+	 S6b4WOn7ZoYkyDYus16GvM4XT/YHBw329fr8HLqcS3JIQkxhS3jc/6dTAaDlHApO5ZwdD
+	 90nfrAf4e9sxFp4IPjtab++GDDKnpgrA1VglGE0Bx1YB2LYuZOkry6kY9nqNH8CDRPJeH
+	 dap2DVwtGWvs5dd8jXGGQhI+PaRzjveS+UOCKKGMvmjM1567+Mmanl/n9yhVDBJCaqF86
+	 06dOH5jl6iqos1iPCCdyrngWG0lXugLxmjO3uKh/lz7hBaPmP9KHKbqoILKvADnNUnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9JvSrdV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bww2AOpx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FE9606A325;
-	Sun, 20 Dec 2026 15:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BDF606A31A;
+	Sun, 20 Dec 2026 15:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9JvSrdV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F311F000D9;
-	Sun, 20 Dec 2026 15:03:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bww2AOpx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFA9F1F000D9;
+	Sun, 20 Dec 2026 15:04:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779009;
-	bh=LO/bNmZVZZGIVKSLnvgDu4zLjv5oaS4lXwr+L3IsAj4=;
+	s=k20260515; t=1797779048;
+	bh=pr4aLdUp35CvSQalL/xuRuhZ+QR5GO5TIg+I4CyOziA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C9JvSrdVWVuX/u8dmKiGqD2U0lkR/rEMiQaSOY3Dm+Xv523YbOJ54wCRsSzb72uEb
-	 +MCP4s8ova7Qu18xXUFA+KVRPX92b58k97nYaFS3xFIvzkF6/12n6u+7N8K+YEQH60
-	 AUTjAJCGmhTpJriZkReh+gsJsVp7uI62PLUWVMATddXiSlZmaeHM6WsYh7aVodGpuP
-	 sMZC9WHLrx4DZ3D+gn3CA4qlPTNQyNNclzchFAB6m6i4CeVIna5wcO3kOE7VKw127T
-	 WLjfoDReJjfhG76zJUTA3iXaypf8uy0YEQnIhKJw0bL1PDsTWHj+p9qYN9s3+OQL4o
-	 kedeU3j43xH0g==
-Message-ID: <sashiko-outbox-280473@kernel.org>
+	b=Bww2AOpx3ZvIbqpJbJHz9nlKDbPR2+1gbpRaKvqw+kN0poLdUjeGVOxQbl5Kc56ur
+	 rwGw4SwGmPXU+FKhqJJAjgm9ngg2sZOkcxPXHAzjVvE4AMtDJimFZ5mJ9SJhtfbu1r
+	 Ujh9B4riKrsPwn2l1o9upqxjbvUIon2miv0to2XFf3/TZbV4H/z8EHywNDy3FbAzg1
+	 aKrHj4SLO3SzqEjuGobaNfaXjx/dRBy4qVYAcpsC1EVr7dC+K8BPM9adgXoOzdNOHf
+	 VBMi8+xUEA4MKtUFmOM6ZAaEvNIT+xPlTMvBl1QsbD7ytK07DiKt/vPy5P4eVwHVE/
+	 xDW1JoFKjg3wQ==
+Message-ID: <sashiko-outbox-280474@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] clk: samsung: exynos7: Keep PERIS accessible and
- expose MCT and AUD clocks
+Subject: Re: [PATCH v2 2/2] regulator: Add support for Samsung S2MPB02
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v2-3-391eae0b2f32@gmail.com>
-References: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
- <20261220-clk-exynos7-peric-mct-aud-v2-3-391eae0b2f32@gmail.com>
+Cc: mfd@lists.linux.dev, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
+References: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
+ <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,48 +60,112 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:03:28 +0000
+Date: Sun, 20 Dec 2026 15:04:07 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: samsung: exynos7: missing Fixes trailers for PERIS bus
-  clock hang fix
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] regulator: s2mpb02 binds directly as I2C driver instead of
+  via sec-i2c MFD
+- [Medium] regulator: s2mpb02 omits bb1 buck-boost regulator defined in
+  DT binding
 --
 
-commit 3eed71e572c9a9461d5b573e8987470c6ec673de
+commit 009061d21b9fb9d85b81428f3e51cd08274e4325
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> clk: samsung: exynos7: Keep PERIS accessible and expose MCT and AUD clocks
->
-> Export the existing AUD UART gates and add the audio SRAM gate next to
-> the DMA controller on the AUD bus. The two bus clocks supply the
-> Exynos7420 LPASS reset sequence.
->
-> When the PERIS user mux selects the bus clock, disabling the last
-> peripheral can cut off access to the CMU itself. Mark the TOPC bus
-> gate critical and save its enable register across suspend. Ignoring
-> unused clocks on a leaf would not hold a reference to the parent.
->
-> Register the MCT APB clock at PERIS bit 5. Older device trees use the
-> architected timer without requesting an MCT clock, so leave the firmware
-> gate state alone during unused clock cleanup.
->
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+regulator: Add support for Samsung S2MPB02
 
-[Severity: Low]
-This fixes a pre-existing CMU_PERIS bus-clock hang by marking ACLK_PERIS_66
-with CLK_IS_CRITICAL and saving ENABLE_ACLK_TOPC1 across suspend.  Should
-this include:
+This commit adds a standalone I2C regulator driver for the Samsung
+S2MPB02 companion PMIC, registering two buck converters and eighteen
+LDOs while preserving boot-time buck enable modes.
 
-  Fixes: 2cbb51574557 ("clk: samsung: exynos7: Adds missing clocks gates of=
- CMU_TOPC")
-  Fixes: 6ce0f5cf11a1 ("clk: samsung: exynos7: Correct CMU_PERIS clocks nam=
-es")
+> diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2=
+mpb02-regulator.c
+> new file mode 100644
+> index 0000000000000..f96c8e7aa08e7
+> --- /dev/null
+> +++ b/drivers/regulator/s2mpb02-regulator.c
 
-It might also be cleaner to split the PERIS bus-clock fix from the new MCT
-and AUD clock exports that depend on the new DT binding IDs, so the fix can
-be backported on its own.
+[ ... ]
+
+> +static const struct regulator_desc s2mpb02_regulators[] =3D {
+> +	S2MPB02_BUCK(1),
+> +	S2MPB02_BUCK(2),
+> +	S2MPB02_LDO(1, 12500),
+> +	S2MPB02_LDO(2, 12500),
+> +	S2MPB02_LDO(3, 12500),
+> +	S2MPB02_LDO(4, 12500),
+> +	S2MPB02_LDO(5, 12500),
+> +	S2MPB02_LDO(6, 25000),
+> +	S2MPB02_LDO(7, 25000),
+> +	S2MPB02_LDO(8, 25000),
+> +	S2MPB02_LDO(9, 25000),
+> +	S2MPB02_LDO(10, 25000),
+> +	S2MPB02_LDO(11, 25000),
+> +	S2MPB02_LDO(12, 25000),
+> +	S2MPB02_LDO(13, 25000),
+> +	S2MPB02_LDO(14, 25000),
+> +	S2MPB02_LDO(15, 25000),
+> +	S2MPB02_LDO(16, 25000),
+> +	S2MPB02_LDO(17, 25000),
+> +	S2MPB02_LDO(18, 25000),
+> +};
+
+[Severity: Medium]
+Does s2mpb02_regulators[] intentionally omit the bb1 buck-boost
+regulator defined in the DT binding
+Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml?
+
+Boards declaring or referencing bb1 per commit "dt-bindings: mfd:
+Describe Samsung S2MPB02" will have the bb1 node silently ignored by
+s2mpb02_probe(), leaving consumers stuck in -EPROBE_DEFER and bb1
+constraints unenforced.
+
+The REGULATOR_S2MPB02 help text in drivers/regulator/Kconfig also omits
+the buck-boost converter, contradicting the DT binding.
+
+[ ... ]
+
+> +static const struct of_device_id s2mpb02_of_match[] =3D {
+> +	{ .compatible =3D "samsung,s2mpb02" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, s2mpb02_of_match);
+> +
+> +static const struct i2c_device_id s2mpb02_i2c_id[] =3D {
+> +	{ .name =3D "s2mpb02" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, s2mpb02_i2c_id);
+> +
+> +static struct i2c_driver s2mpb02_driver =3D {
+> +	.driver =3D {
+> +		.name =3D "s2mpb02-regulator",
+> +		.of_match_table =3D s2mpb02_of_match,
+> +	},
+> +	.probe =3D s2mpb02_probe,
+> +	.id_table =3D s2mpb02_i2c_id,
+> +};
+> +module_i2c_driver(s2mpb02_driver);
+
+[Severity: Medium]
+Should samsung,s2mpb02 bind through drivers/mfd/sec-i2c.c instead of a
+standalone i2c_driver?
+
+The DT binding in commit "dt-bindings: mfd: Describe Samsung S2MPB02"
+defines a multi-function PMIC sharing one I2C address across regulators,
+a flash LED controller, and interrupts, with no separate compatibles on
+child nodes.
+
+Claiming samsung,s2mpb02 directly exclusively occupies the i2c_client
+with a regulator-only regmap capped at S2MPB02_REG_LDO18.  That blocks
+future LED or IRQ drivers from binding without later migrating the
+compatible to sec-i2c and breaking existing Kconfig and module bindings.
+
+Other Samsung S2M/S5M I2C PMICs (including single-child regulator PMICs
+such as s2dos05 and s2mpu02) already bind via sec-i2c and instantiate
+regulator platform children.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-clk-exynos=
-7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-regulator-=
+s2mpb02-v2-0-cc370e902cb4@gmail.com?part=3D2
