@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808998;
-	b=i6rxmX6M/K/f6+M6ImCjUr5E5AXBKKGrfjqsavRF2rvjbVDdxrxy4axmrVGflR3huqkN
-	 6VJjofORQFs9JGq8NLoiwARwCLSCKphvWayvH281WjJeXbFaCLOtUC076qSQoIuEbXSF/
-	 S6ZnCFZZTM97Pklppxxp8I+Gcpis7wgY8aN0u2rmdY8FagBwyp8JEAuAwGtGFXiVEAu6I
-	 n7qISlUM6Tr1M0+lM0IJsFVJYwABpZm0gEqoff7u+h7auow4LInPmjrAxFWWs1K9Cozru
-	 ZGuJzSse7VjZ8CEn9v7WvZGiuDn5WSr61gwHgNzFi8w6t2w8EQhNTVf9h3eRBuSrDkw==
+	t=1797809003;
+	b=IZRb9OMjgVIeLOUw2slUXaYFoavu4IGQhJCoCUQ7etUX6yTrDi47hmFiBJ0eV/xkSggi
+	 LK199YXLQoO7O2B/F4NbiOB3Z/AlaZls6hfdVM+uY1u2Wr5WTEQqRh8vxM/nFUYTpSKxM
+	 XajcEsLV+pCxlh6Ea7XADvOL6G1wMh+x1/05AHuSf9ja3peaqASib2V0wmLJP3sq/fx5C
+	 KrouwLlDxzRprpA8DNitDC4s45h6AmDVR5NV/x2bJWsRWjkW/Pn4pD89cErJ3DoIMOp+9
+	 W6ZDipWOyvNQNHRVHocNYHto0OiE6LkXIadqctoYDlKz5KtfH/yD0fo1o68fq25pjJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808998;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FGkv0WM1PUYZ17QtUTPnyYR6t0paPsIkm9grYcpQvpY=;
-	b=Jw1W1jYBJh2HSfCRjuy3hZEV8xHjhEAo3e1MFZ6OkWAdJ8uUxgWYq84xbv28p49iN29J
-	 jkDGyA+Lu+FVK8rdr3Wc+04701bNGgI98t5D+kobsImeHh4d+/hNAT49vGUeYmY44LbfL
-	 qKvIFsxXokDAttf8NPTjMQNfUaFcRimev9qDcVgvXwgCEnWv0PgkVMqlNrzI68mHwWmEF
-	 P4jGLYpcFSRZ4Q8WuSFgEbsD4GoU27jQa9uezqpJyqsN5y1/rBhQDvarajCxBEIH/mhv3
-	 JJ8lb0xGcXySKS2eNCO2B7dlT2v9dNWAb9V8W7/ZYWh7TmFVtmXYT/pE9ehO06/O8aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809003;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=VY2/Q5bh3CfOcSbTlsfSxLm/10WL5pXmk1dv+ZDvyjM=;
+	b=UBIfUUC8So0G2JbHaDpYXexewVpXkIT1NP7GXNmM0xIe4TBizZZktIhectV2aeuPPQ2g
+	 FEn8C8fsUVJ3dAxYJ2RlQOdjMc8vVg0ffG2GJKmMDwpv1wYlMzhSTAAzr1hD67kDWweUq
+	 2Kael4u+JCOksus+fjFusTU2XmgecL5STLnDCIyWjXe621ysCmomiiHzdbqkoYLitTJWo
+	 r4qleTgAmLIICXo90t0dtCNs858KUxQCjnt/xHf4NaC3eSbqy85x2J/vSaEindflQvxpn
+	 YzkitMWQNvsSgaJ4c558ESwVVRc0zXruGaCuXY9uaLK3Yjn/Lr+Ntf5rm3k8T4StqGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvqmgRRH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=aMntQSmk;
+	arc=none smtp.remote-ip=212.227.126.187
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.187])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C22606A31A;
-	Sun, 20 Dec 2026 23:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40622606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 23:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40622606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvqmgRRH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 933961F000D9;
-	Sun, 20 Dec 2026 23:23:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808997;
-	bh=FGkv0WM1PUYZ17QtUTPnyYR6t0paPsIkm9grYcpQvpY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SvqmgRRHz1YmVB8W85Ajx7fWMdQy2X8Bn8taMZJo8DV5d3xuGAZvZwJK/7HnLn441
-	 8IZO7y/y+wwLTP2SGjVbqesSd+GdGnfVvC8+djtnphy+yEatKX+DzcQu/7FPEqTDZC
-	 eRLnDV5lFDt8tJHpv0nblrc3MEylIVZ5+tDT/54B1iBTGfRVm66oQUQYbqFIhtYyn4
-	 MzSTRUc+oPKSA+x9WIjFWXWuNKTI7SvEdYU03M6dqdl9VwuH98ijvSRztwg0dilTNI
-	 8CE9IHsFzcm8QPJCppujc97d7StiZYEch4g7Y+s7FIupxpIaWwKlAuc9kS9YGIcpeR
-	 VvMsA0P99eTjA==
-Message-ID: <sashiko-outbox-280711@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: allwinner: a64: enable HDMI output on
- Pinebook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bastian Germann" <bage@debian.org>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220231107.29000-1-bage@debian.org>
-References: <20261220231107.29000-1-bage@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=aMntQSmk
+DKIM2-Signature:  i=1; m=1; t=1797808994;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:OCrQ/fd2zA1wmcP5BkINu/qOvAZI
+   rFWvFEP69iYTewtCIf4GjUkfsOruqBAinmrpxZ9dSJxfG515o9jo5SU8xJRJCSZ3mKR1IURL1rn
+   LLHDcObcMVsijtT9pDVk4YM+BYj2vIbCJNL6UXWWFU8kkTmuozhvZYCpLZ1/apfXNXyozCiUOpo
+   RTuByj8zl1F21y7TCF1XgdlnJ4LefF4AN/0I7SLYU5nbhiqqUaKH5izl94Puc8ehO3QJWXVnP/O
+   wYwUiW/yZOhHdAcPhYKQFUZpYQwvkHH5ko2wxnAsAxM/RRRi5Dy8B9B7bLSSf6q8nUOn2107qmg
+   02G8g/tyqTyvdA==;
+Message-Instance:  m=1;
+ h=sha256:
+   tDkF2YZDaOTCloYKpsb0BelSfbjrmOgCp/arLxCPjF4=:
+   iVsrs/fXwGFQtRPNLLI4yFyx2X1yb9dT6FP63T5wqTs=,
+  sha512:
+   RDXgFA5pjrfKcXEek6MrnAzU/2pdPYXRN2yIFLlYNNktuss62lojDn4q/KsKl8rvJHyRer255R4GFym1mdNckQ==:
+   lH3VQXMXQAd/xUJRoFzznVwiKaLfHBheBW2Jdt55euRYfn/eXZ1J2Di9Pj8JVAfIQ1XPNGbxmMpj0+fmwFz3VA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1797808994; x=1798413794; i=jonas@jonasjelonek.de;
+	bh=VY2/Q5bh3CfOcSbTlsfSxLm/10WL5pXmk1dv+ZDvyjM=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=aMntQSmkpS0Yy7/KCFqXehr3XFCFmS81EfEYjAUqEuZ4iB1YNftgxHgHfsmpHsnp
+	 ZkF9gJYiZPZ9eU+EQGoY2hRq/xgSxdwisnvbKImtePdyXmZ+ST5VaHKHlEGBiyesB
+	 FM59nPprsc+9Z/6BiASYTRP6m1ZmNJT3QjEusTMvtFJIewKj2Z0HvQJ7rE6rfoJ13
+	 gO2K+5qV/4llDUaavcmykNuFKHXMuuNgTNIelcNqQkiXmUPUd1Wa81oAEj+5dnSne
+	 y1LwOXVNFCbmZxuKdGrxQHqwlqNeOnc7k+UUPiki4eGZ6D2bhVlnIzEsB/DBxYm2E
+	 uDcGnSjLYnF2dM+nPw==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MhFpq-1yJisd3tS6-00fy3E; Mon, 21
+ Dec 2026 00:23:14 +0100
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jonas Jelonek <jonas@jonasjelonek.de>
+Subject: [PATCH v2 1/6] i2c: rtl9300: select required syscon support
+Date: Sun, 20 Dec 2026 23:23:00 +0000
+Message-ID: <20261220232305.2548219-2-jonas@jonasjelonek.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220232305.2548219-1-jonas@jonasjelonek.de>
+References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,61 +93,87 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 23:23:17 +0000
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:aqouxf0RAZZyNHft6FamTO1Ni/4EpsUuWbSbCqpGqRgqVNrihve
+ cJpof4fRcjWhYgMthscyGhKEqn5CZUMa3Xc8XLSVDHLZLeBd8hrmOCZZo9jstl7P9Pp7X10
+ Qc721ngCYqs3g261SOuqipMew720L+113W3N3QQpvPuQNMMW/OkWmPgdlGEY8cHChCYJMxb
+ rSnydzNUKK/RUfvlMvRRw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:yq72JEe2bDQ=;dSjjF66+CCmtD57OnkqKB6z96HL
+ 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
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: allwinner: Pinebook HDMI conflicts with eDP on
-  CLK_PLL_VIDEO0
---
+The driver obtains its register map with syscon_node_to_regmap() and uses
+regmap fields, but its Kconfig entry does not ensure that syscon or regmap
+support is enabled.
 
-commit 21d6fb10d267e50efa058d2bd9eb4a287b73d08f
-Author: Bastian Germann <bage@debian.org>
+With CONFIG_REGMAP disabled, the driver fails to compile because the
+regmap-field types and APIs are unavailable. If another driver enables
+regmap without CONFIG_MFD_SYSCON, the syscon stub instead returns
+-ENOTSUPP during probe.
 
-arm64: dts: allwinner: a64: enable HDMI output on Pinebook
+Select MFD_SYSCON to provide the required syscon implementation and pull i=
+n
+REGMAP_MMIO and REGMAP, rather than relying on unrelated drivers or manual
+configuration to enable them.
 
-This commit adds the mini HDMI connector node and enables the HDMI
-controller on the Pine64 Pinebook.
+Fixes: c366be720235 ("i2c: Add driver for the RTL9300 I2C controller")
+Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+=2D--
+ drivers/i2c/busses/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts b/arch=
-/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
-> index 86d44349e0951..6a9f2c4f96434 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
+diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+index cc3903220daf..add0e4174b06 100644
+=2D-- a/drivers/i2c/busses/Kconfig
++++ b/drivers/i2c/busses/Kconfig
+@@ -1127,6 +1127,7 @@ config I2C_RK3X
+ config I2C_RTL9300
+ 	tristate "Realtek RTL9300 I2C controller"
+ 	depends on MACH_REALTEK_RTL || COMPILE_TEST
++	select MFD_SYSCON
+ 	help
+ 	  Say Y here to include support for the I2C controller in Realtek
+ 	  RTL9300 SoCs.
+=2D-=20
+2.53.0
 
-[ ... ]
-
-> @@ -134,6 +145,17 @@ &ehci1 {
->  	status =3D "okay";
->  };
-> =20
-> +&hdmi {
-> +	hvcc-supply =3D <&reg_dldo1>;
-> +	status =3D "okay";
-> +};
-
-[Severity: High]
-Does enabling &hdmi introduce a CLK_PLL_VIDEO0 conflict with the internal
-eDP panel on &tcon0?
-
-On the Pinebook, &tcon0 is pinned to CLK_PLL_VIDEO0_2X with
-CLK_SET_RATE_NO_REPARENT and CLK_SET_RATE_PARENT, so it cannot reparent
-away from pll-video0.  On the A64, hdmi_phy also only has CLK_PLL_VIDEO0
-as its PLL parent, and tcon1_clk and hdmi_clk default to pll-video0.
-
-When booting with an HDMI display attached, mode_set runs for both tcon0
-and tcon1 before sun4i_tcon_channel_set_status() calls
-clk_rate_exclusive_get().  tcon1 and hdmi then reprogram pll-video0 to the
-HDMI rate after tcon0 sets its divider, breaking the internal eDP display.
-
-Sequential enablement fails too: if tcon0 locks pll-video0 first, hdmi_phy
-cannot match the HDMI TMDS clock; if tcon1 locks it at 297 MHz first,
-sun4i_rgb_mode_valid() rejects the eDP panel modes with MODE_CLOCK_LOW.
-
-The commit message also compares this to the PineTab, but PineTab drives
-its DSI panel through CLK_PLL_MIPI rather than sharing CLK_PLL_VIDEO0
-directly with tcon0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231107.2900=
-0-1-bage@debian.org?part=3D1
