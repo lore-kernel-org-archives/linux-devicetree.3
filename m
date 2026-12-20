@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797758035;
-	b=ZEf6LYEo8fV9fq0qs6H0SqxzT0MfLGHcvcF8yIc8Gm0qA6ZoOjcqbSN9Qv/pLBurZNnG
-	 StnV6VdkXq61rEuIN219k03PNd3O5Qq4/vg7mDtRzAYwcJ0sNZWV6OoVnk+su1+A3+NCP
-	 T519ILOMQg/XoAC2z2mIgVGj2j8KBTdRFKCi5dvvoLJ2Zqa8KHPUriHpDAnpLKKKlcP/4
-	 XrQ3rmCSDKODChlG9dmGHAmo6oYF7QAKTAczVr1Dr1mPlnCzYmGLSrwLOMcSsUm2My1g0
-	 DwMTcWzzU9CeRXIs99hKi/6zily0PaNwxpiPvOpKkYl+GO+og3JnmI55uxQ1CnU66tg==
+	b=U66jeVkreTkq7YDXo9JUJPJJysVyuHMClL1CehUjDvM9PjxMrTPWst0Xp+LcLl10a8r0
+	 T0C1KKIJnXh+h7X55KnzCP4LBCOFvaFqf2oDy0nrRtRt1oYywlKTEl0JkcPUKpE0RCsVm
+	 zEZlEBhb7n2Nb5vJnz+tpQOzw4wKekKmPsKxgQdMotPJPrmE536jrzJWb63EBCJCLoSPz
+	 zatVQU174epjpYm59Q4o053h6/ph3q6sJFC+kVarOgLuZO4lYqVA+GMg8BldVgMHtcYNj
+	 A7YyZb9ODU36xfoyDQDLCoWNEHV7ZJ+NfVAYONdBn5h1HpFUBzToQl2DabVqYuE9GSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797758035;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
@@ -13,37 +13,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=1/qCtdJTepBr0949dglEYJ9IN68q/8PUcqQwV32TPU8=;
-	b=dLZ/O3sJ43XewmF+dvLe+jDhDDdAZLsk7cGjbQCHpKMQfywcCSgAhm+UbQXgT9PgvGvy
-	 eZ3egpEIl9pIISquqQlHpP+TyEJzknpyoYDMZvO1ZSfhhlSYrJ0J0hIjog6/mGmrAWR+W
-	 HhjDmNUO8ks8pXuXJU+WBV8swUXK+N9PQ17jSvvotoSPY4nCEEK4kU0VlwW8dJlIiEucG
-	 d+6ZdHscL/Y9t5hed9kuCG8ztSMwxei/zhASJ8m/pOWu4MOmeS18uTX4xqNTVGc/UIpoP
-	 Q3hqupRexpl8LhaGpj2u1NmUTn+N+ODcnDkRMhmdqPG0xW4VgcF86uRDNW9B1spoTSg==
+	bh=kH8uh5SlKB6jMsQ5QPl+4DvfTJfeSB9kbOSLBorIAAg=;
+	b=1qoropZTeVt+H37qk8DW6iRUAVAmPs2rBBjXZ+3hG9kLGVo5UEfPOAlZo4cT0hQOTo/G
+	 nd0LYp7IrwKwWLDaL5V9NFscaYxRKu8KTmDsw976JCe24zgQrpUQcUBkZvN89Cycd5H6r
+	 v0ygu8OGYfAj0t6tDQ13Qls1l+EaIX+I8ugIJR7Yyyjd9z8FAeFrsPi6neqXhowfGpfI0
+	 0pznDQmoQ6WSr7m0KpsZpp53ZQzej8nnkwDw0+Eut1Rr5nb0Lx/RWHYDQVAIVPiH/6seS
+	 9eN+mj8GeW2a5Afnf7dbDNbKf+jiN8udxXecdIMozfUzFk5bxWqcpJuuacX4Y7p3/DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nexEaUPj;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="Dgt/IAHE";
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB1B606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB6D606A325;
 	Sun, 20 Dec 2026 09:13:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB1B606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB6D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=nexEaUPj
-X-UUID: a70ee1f0fc5511f1a7aecdb2598be72c-20261220
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Dgt/IAHE
+X-UUID: aa45e364fc5511f1a7aecdb2598be72c-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=1/qCtdJTepBr0949dglEYJ9IN68q/8PUcqQwV32TPU8=;
-	b=nexEaUPjZgIxm/gh5HCu7KVnhBoqLQr4arz3or8dofJ7IYZbAPPDXZrQhyNQqvnH4W1RRo5KcyiR3/pYqQMcmDJkjw+S13XlvofQ5B/hUXosvzq/L8kmf1X8kxm2BMze2uVzFWKjzX8G9m3C3eCSx8BDTMP+k2aNryDuM+vhzpg=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=kH8uh5SlKB6jMsQ5QPl+4DvfTJfeSB9kbOSLBorIAAg=;
+	b=Dgt/IAHE1iy4RIcIKK2KNsVZM3IIuOon22WzIrFyDPG5F0oe/X/T9mKoU3jPFkRaJF/3mfYa3qTr4yIKnbImJsQkyNz2XmkDRIFMqloidPL+Bie53koIttFPbWmmSKKUxt6pCQxXbMbhwebtnPQ+Vnz2C5ujrvGT6uOmCMQYV1g=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:56108377-8f9e-403a-9b0d-d63e3f558cd5,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:54b5aa54-9102-4070-9a67-1b2d072c6e82,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:ef00d76a-faed-4e89-abb2-e43ea74f59d0,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:faa39e5d-015b-4567-a751-877975c3a545,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
 	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a70ee1f0fc5511f1a7aecdb2598be72c-20261220
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+X-UUID: aa45e364fc5511f1a7aecdb2598be72c-20261220
+Received: from mtkmbs14n2.mediatek.inc [(172.21.101.76)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 315900497; Sun, 20 Dec 2026 17:13:43 +0800
+	with ESMTP id 2135551658; Sun, 20 Dec 2026 17:13:48 +0800
 Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 17:13:41 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 17:13:47 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:40 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:45 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
@@ -78,9 +78,9 @@ To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
 CC: Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Pietrasiewicz
 	<andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: [PATCH v14 01/10] dt-bindings: media: mediatek: decoder: Add MT8189 mediatek,vcodec-decoder
-Date: Sun, 20 Dec 2026 17:13:28 +0800
-Message-ID: <20261220091337.2622229-2-kyrie.wu@mediatek.com>
+Subject: [PATCH v14 05/10] media: mediatek: vcodec: Add VP9 Probability Size Configuration
+Date: Sun, 20 Dec 2026 17:13:32 +0800
+Message-ID: <20261220091337.2622229-6-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
 References: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
@@ -97,58 +97,140 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Add compatible for video decoder on MT8189 platform. Compared with
-former ICs, the MT8189 decoder use iommu to instead of smmu, and
-use scp architecture, the frequency is only 406MHZ, and cannot reach
-more than 700MHZ. It uses two clocks named soc-vdec and vdec. At the
-same time, the decoder supports the vp9 decoding protocol for the first
-time in single IC.
+Introduce support for using different probability buffer sizes for
+different stateless decoders: in particular, the VP9 decoder can use
+a different size on different SoCs because of different
+hardware capabilities.
+
+Move the hardcoded single probability buffer size value to
+decoder params, introduce a new VP9_4K_PROB_BUF_SIZE and assign:
+  - VP9_PROB_BUF_SIZE (2560 lines) to legacy SoCs;
+  - VP9_4K_PROB_BUF_SIZE (3840 lines) to newer SoCs (MT8196, MT8189).
 
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../bindings/media/mediatek,vcodec-subdev-decoder.yaml   | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h         | 2 ++
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c    | 1 +
+ .../mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c   | 9 +++++++++
+ .../mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c   | 4 ++--
+ 4 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-index 90722552d..2fdffce82 100644
---- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-+++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-@@ -76,6 +76,7 @@ properties:
-       - mediatek,mt8192-vcodec-dec
-       - mediatek,mt8186-vcodec-dec
-       - mediatek,mt8188-vcodec-dec
-+      - mediatek,mt8189-vcodec-dec
-       - mediatek,mt8195-vcodec-dec
-       - mediatek,mt8196-vcodec-dec
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
+index bbfa6954d..0bde1c5b5 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.h
+@@ -82,10 +82,12 @@ struct vdec_pic_info {
+  * struct mtk_vcodec_dec_params - decoder supported parameters
+  * @level: decoder supported vcodec level
+  * @profile: decoder supported vcodec profile
++ * @prob_size: vp9 decoder probability size
+  */
+ struct mtk_vcodec_dec_params {
+ 	s64 level;
+ 	s64 profile;
++	size_t prob_size;
+ };
  
-@@ -138,7 +139,7 @@ patternProperties:
-           Refer to bindings/iommu/mediatek,iommu.yaml.
+ /**
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+index bf3569e6b..bfa62974b 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c
+@@ -632,5 +632,6 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8173_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_0,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
++		.prob_size = 2560,
+ 	},
+ };
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+index 5f2797971..7702c596d 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+@@ -10,6 +10,9 @@
+ #include "mtk_vcodec_dec_pm.h"
+ #include "vdec_drv_if.h"
  
-       clocks:
--        minItems: 4
-+        minItems: 2
-         maxItems: 5
- 
-       clock-names:
-@@ -163,6 +164,11 @@ patternProperties:
-               - const: lat
-               - const: top
- 
-+          - description: MT8189 clocks
-+            items:
-+              - const: soc-vdec
-+              - const: vdec
++#define VP9_PROB_BUF_SIZE 2560
++#define VP9_4K_PROB_BUF_SIZE 3840
 +
-       assigned-clocks:
-         maxItems: 1
+ /**
+  * struct mtk_stateless_control  - CID control type
+  * @cfg: control configuration
+@@ -892,6 +895,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8183_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_0,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
++		.prob_size = VP9_PROB_BUF_SIZE,
+ 	},
+ };
  
-@@ -241,6 +247,7 @@ allOf:
-               - mediatek,mt8192-vcodec-dec
-               - mediatek,mt8186-vcodec-dec
-               - mediatek,mt8188-vcodec-dec
-+              - mediatek,mt8189-vcodec-dec
-               - mediatek,mt8195-vcodec-dec
+@@ -945,6 +949,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8188_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_1,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
++		.prob_size = VP9_PROB_BUF_SIZE,
+ 	},
+ };
  
-     then:
+@@ -965,6 +970,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8192_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_1,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
++		.prob_size = VP9_PROB_BUF_SIZE,
+ 	},
+ };
+ 
+@@ -985,6 +991,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8195_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_2,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
++		.prob_size = VP9_PROB_BUF_SIZE,
+ 	},
+ };
+ 
+@@ -1005,6 +1012,7 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8196_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_5_2,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
++		.prob_size = VP9_4K_PROB_BUF_SIZE,
+ 	},
+ };
+ 
+@@ -1042,5 +1050,6 @@ const struct mtk_vcodec_dec_pdata mtk_vdec_8186_pdata = {
+ 	.vp9_params = {
+ 		.level = V4L2_MPEG_VIDEO_VP9_LEVEL_4_1,
+ 		.profile = V4L2_MPEG_VIDEO_VP9_PROFILE_1,
++		.prob_size = VP9_PROB_BUF_SIZE,
+ 	},
+ };
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+index e3c768b0d..bc21935b7 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+@@ -22,7 +22,6 @@
+ #define VP9_RESET_FRAME_CONTEXT_ALL 3
+ 
+ #define VP9_TILE_BUF_SIZE 4096
+-#define VP9_PROB_BUF_SIZE 2560
+ #define VP9_COUNTS_BUF_SIZE 16384
+ 
+ #define HDR_FLAG(x) (!!((hdr)->flags & V4L2_VP9_FRAME_FLAG_##x))
+@@ -551,6 +550,7 @@ static int vdec_vp9_slice_alloc_working_buffer(struct vdec_vp9_slice_instance *i
+ 					       struct vdec_vp9_slice_vsi *vsi)
+ {
+ 	struct mtk_vcodec_dec_ctx *ctx = instance->ctx;
++	struct mtk_vcodec_dec_dev *pdev = ctx->dev;
+ 	enum vdec_vp9_slice_resolution_level level;
+ 	/* super blocks */
+ 	unsigned int max_sb_w;
+@@ -621,7 +621,7 @@ static int vdec_vp9_slice_alloc_working_buffer(struct vdec_vp9_slice_instance *i
+ 	}
+ 
+ 	if (!instance->prob.va) {
+-		instance->prob.size = VP9_PROB_BUF_SIZE;
++		instance->prob.size = pdev->vdec_pdata->vp9_params.prob_size;
+ 		if (mtk_vcodec_mem_alloc(ctx, &instance->prob))
+ 			goto err;
+ 	}
