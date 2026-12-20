@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783989;
-	b=BOqkaD/61TKOUaR+A9QdIWUvJVKpeMcPOiACNTCskbq7iswTphmiaWQ/qPrdN26WvzDQ
-	 WgyIaibuVnvfKocGbDkrIyfkpaTdAzZCLdCO7HWR9GTd/ayCN16MIUkKy28y9QYDro+BQ
-	 Xvg1NZNR1rGXhJ1/faOjxsLwwRAyLco1nxQ/XLaUdqjZct5kg6GwAYMAbdsu/CuP1OVwD
-	 qhK4V1/a9viEg0o1DC1zT/CCzUmZJm+NSKAxWrPkkKnYbVY+cO9WpKY74kqsB5tWjE5Zt
-	 hcadooPCES/jqdB9DBnUfdgyI9XhOrm6KnAKC3w6oEzw/e1hnLaNrinMQh5tCryNviA==
+	t=1797784601;
+	b=Bhyj0U0gnzsGC4Rl+wRDQAAzQs4dCq0KlOcYGGp/ZlWtbTU76F+JXrT9N3oKf+ER892r
+	 /LE7HTlclds5LZP6XKvmzcGZvW4VI4ufnuxOpibQjvxMeTuXxK1Znlp94tyRcnS0q0uU6
+	 y7TZvOss66ElH9rOY+sX76A653HG+V8dFMietZDbWTltnUBThhtE2/BJjEEmzrBLwQ7jC
+	 PNFEufFXn1mS4I9o8UzkMdaklsKqDw3Gostrr6yrgRYHjzAMEuqxOxwROKUe48D2qoMSB
+	 3ceT9LKLYBusA+90ASCd4dGfkJ3AI/Dg8PcYTtqCaUK/Fm+CsuF9tqCIuUVY+a1HylQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784601;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
-	b=fQwWLP10YABBmsGRYpeCrvaV87RB0BJw4R8efp2oK7GH1jgtYeWFy9hnBnU6Z5c18whx
-	 HBj+c/EgqBBKDskSY9PTxJ+M1eiQIehqL2sxQmeYMsJK77Kk2f/k7Pw5YB2Yr2caD4dHO
-	 Yy53zP6biFcV13EeGv+hKhsHq6EFcxpiNLtpJ/gCwvbqymvtkogN24NOks3QwicxuNzRZ
-	 Sm4XvFE33Q38GqjZL/PHPSjQ6AWQ6t3H5FCOfpyqjM87okMg59BqtUj7jSAiYHeeUI0Vr
-	 jd4xvtNn+5Xa9jIQ0Tf1ICezWOKoULSmATnBUoj12SLZqCHQi05XVSb93+ywi9+HnWQ==
+	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
+	b=nTWBVXWIWhVipDVnpxPjYxRK6wfjoKinOmNmjzoSXVDC0yO8XimoMEvjzXINwPntOVOF
+	 bFeD2iUVUpRQUCa/2/DB5f5a/KbyLTgdH6dDDuZk45fk+RULlmvhRSmsMxswT1fMIPFTu
+	 EbL5ljjbKIUN0GJhQmFTiXf+beDwtFxi93u3F8E8Bqn6LMQdlWaZfp7fmHJn+ZPNxhikx
+	 WY9+xR3EqYVG+LldVCjXPY0rbxq6iQWgtBpAvd8c4wwi2pPU23es3VQTIcavRsJsw3vHA
+	 7CPwsJMw6toUGCYqEzFDPo7/IQGUFZOXE1Hef6e5i1u/MOVjyTtsNEn9Fc6aqxsBEIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h40eq/Np";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06225606A31A;
-	Sun, 20 Dec 2026 16:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44ACD606A31A;
+	Sun, 20 Dec 2026 16:36:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h40eq/Np
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DCF61F000D9;
-	Sun, 20 Dec 2026 16:26:22 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0c6BAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995851F000D9;
+	Sun, 20 Dec 2026 16:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797783988;
-	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
+	s=k20260515; t=1797784601;
+	bh=msnoFpPTJumbLz3DYs93fN5eF1HIQvL+nEcJ7Rev28U=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=h40eq/NpCRkNvZ5tVeeLyD1urFUR9fWLecZkf2uBa/THsSqWIrTjAmH6wJ6+jbCv9
-	 qBrErZl7iVfB20jReZPJ1Ii6BhYmUEvZgga/upPD2VFSgMaqJ0Ftc7ktJaKaX7nK2v
-	 m9K4wNVbKkCIlNYR23eT2eM69hdKeLh42LEjZ/qtxD9xEUcck8nHo363pr5QeCYSun
-	 CNOa2Knd6EZohmdHduMA6bc+u6C33/RV3dbCBuhM1PrF7bwuel3fpj8sTGVworqIUH
-	 mpmZPKiIOeMW4Ilthdj7bRqZRfgPqSuDd7r2r0DqdIgog6LnBEtjlLozUp6bbh3R6g
-	 RMCoxQmqT/IxA==
-Date: Sun, 20 Dec 2026 16:26:17 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
- <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
- <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
- <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH v3 10/21] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
- range on AD4190-4 and AD4195-4
-Message-ID: <20261220162617.168b4247@jic23-hlaptop>
-In-Reply-To: <20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
-References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
-	<20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=IW0c6BAMm9Z/QZIOxmbSHuoYt0tFoyY78hg06G0hQr/+YEQASH6o7ciD2a9AFYq02
+	 MRLyGslTEQwXrhukTe6Bql4dTTye7jOYVkHKt9PHYDtIQEk/P3wVLv9OcIu8jfsC0P
+	 ZVC9rSllp7AYil0XM0gFc6cryOz/Ayt9qjF8N1CXk7NnjV4Y6ekNDEXsVIl+cbs4D3
+	 0jey3A8egUGrLC2s74FO4S4tqKAAkR6FqS9M6HTiyRG++kE5KK+ZlUZD2ma2ejq9PM
+	 1Lpe+aw5iS19uDmqNYtArPniVsTszvcVRLs/mCoMczFrfgyPS8kb+VGXHIYh0jGRdU
+	 Rv781MDcDTj1w==
+Date: Sun, 20 Dec 2026 08:36:40 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Kyle Switch <kyle.switch@motor-comm.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, Frank.Sae@motor-comm.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
+ jianmin.wang@motor-comm.com
+Subject: Re: [PATCH net-next v31 0/4] net: phy: Add driver for Motorcomm
+ Quad 2.5GbE phy
+Message-ID: <20261220083640.0b9f4616@kernel.org>
+In-Reply-To: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
+References: <20261217084954.2475807-1-kyle.switch@motor-comm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,27 +67,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Fri, 18 Dec 2026 16:10:30 +0100
-Janani Sunil <janani.sunil@analog.com> wrote:
+On Thu, 17 Dec 2026 16:49:50 +0800 Kyle Switch wrote:
+> This patchset mainly implements the phy8824 driver. The phy8824 is
+> an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
 
-> The sinc5 filter of the AD4170-4 accepts FILTER_FS values 1, 2, 4, and
-> multiples of 4 up to 256, but on the AD4190-4 and AD4195-4 the lowest
-> allowed value is 4. The driver has a single table of sinc5 FILTER_FS
-> values, taken from the AD4170-4, so on the AD4190-4 and AD4195-4 it
-> builds the two highest sinc5 sample rates out of FILTER_FS 1 and 2,
-> which those parts reject. Both rates are listed in
-> sampling_frequency_available and either can be written to
-> sampling_frequency.
-> 
-> When switching to sinc5, ad4170_set_filter_type() also clamps FILTER_FS
-> to a hardcoded minimum of 1 (AD4170_SINC5_MIN_FS). This permits values
-> below the minimum of 4 on the AD4190-4 and AD4195-4.
-> 
-> Give the AD4190-4 and AD4195-4 a sinc5 FILTER_FS table starting at 4.
-> Use the device's table for sample rate selection and reporting, and use
-> its first entry as the lower bound when switching to sinc5.
-> 
-> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
-> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-Applied.
-
+Sashiko findings seem to relate to v31 changes? I could be wrong but not
+enough time before 7.5 merge window to investigate. Please try again
+after net-next is reopened
+-- 
+pw-bot: cr
