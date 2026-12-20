@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758097;
-	b=hOV7asQ3bBVlHHXFZz5kXykrKaL00z0obj7Shb6BJCaiXCRDKWDeqa6jL23T85JweWlp
-	 1lmOSGBM/T8rSpW9FK724USnz8J6cEo3LK5zW+Px4tsxaGoc+OTmsUnyC1Py1OHK3CG/J
-	 NqYJ0gysBgES9m/IASGZm3Rggzsivv4TjSfTxIGnQHzGJ+s173UvoECzJllhpv97iopE5
-	 ZIRR9W4V8yMDKNxZ0CnWUrAdiCbEnhV5znRI6pqpOS7zgDvPrJFC8DfIRgB7cc8JBzRiu
-	 uesvkMuwz6NjMLr6KfIJifx1tMGRm2zs9NbpvBEJtrdc16H7jLXLV5BlgAydgQIJLHQ==
+	t=1797758128;
+	b=vILayNCjkP/g0YretePMQ46I0WG9d/FN4bNoGtISydFTgdWgrPiFPJ4laiJhiyFY4ruS
+	 i40KtRY/z1i9uKwRIsrj58cd2tdwDDMnnzARSowYKgJx04yBJ5YrUcnzQGA2c2Xsxke7l
+	 aLT81zum/9dvXiaBSgo33DzUIHqXW9G8mN25allVoRrzQAegS69aao0IoyRPTGQHWY2ep
+	 FpY0bx/d58lZJo6H7ARBu8Zze9DfjUUTuC8Ntr+i1PTAMFlDhIRGBdDAK/87jEoc2Kbds
+	 wpi2kvPyv6OgEz/125EDq/1P95NNnqmOfXop7010wacMzus3/sxOjbuOADnYqXYdEeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758128;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2Mib5dqr5jyQA3xMfjWbgBMGQhiF818XHwAgJjr2b2o=;
-	b=x1NBPdT4kM6S2PO42hy640fMpSQKU9r/maI20qPfM3Ocai1ocMqo+eDMrqHEHPn3Mpxf
-	 7oSwml5FuTiWPmxqO7ndz21je+KY5fQ74pMRjcJhPKA3+Nz2vwTPkqwdHQj7xGGbAFKOu
-	 dFIZs7g2MwhI86fFqpPByPqiXeBkq81mcLvwBAD25YTDJCFI04WSeZQMTD7hXTYrEyXrC
-	 QUmUl7SwZFFJ/Q59khQkb4lz7s599+ou7+ljHv8d+0HUWBF/z23WpXnAkcy3WTMaUeoPL
-	 KhCENpAqDd2isUKZ3ozswzWy4oYoAujRfGBQa0GS5X+Sx3XZAMDvmf97Xa5cL5KmYWg==
+	bh=ZCPuTh1VUhnfwD0wLn1zJVJjdjuV4FDt0maahSivnBI=;
+	b=0gRdK63Ffa+bnORt6pX6wAnQojVTHVnasBZ5vP6Wx+N4lYcwmsaiuuS9yexchOznuolr
+	 W/G2mheF8zmlRjjZXUWUkVLjJ4g6i42W+GhBC4JA35LxeKGwd8ge6x5FY3jyx9IkrYIGk
+	 cjFZV2XX/DxLpTEKNuP+NT39cSxTSfT+GHu0wl9zGo2Dl0Mb0CGB1awQiKnvYXECJ26B1
+	 E08x3anlYUqMDil6lOyRYvyVjPsY+1gflazjI49sHPF1LLb54itzRZpBVYhnpvuv/NUy/
+	 a2AzOuTaPDXovqj9pZ7DkAMq8rP9XUInXONnG8jOp04cb1RDF8qNGUxgMDTlJ2ayS7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahLHq7i6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDge+UMP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9759F606A325;
-	Sun, 20 Dec 2026 09:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB7E606A31A;
+	Sun, 20 Dec 2026 09:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahLHq7i6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1D061F000D9;
-	Sun, 20 Dec 2026 09:14:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BDge+UMP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB671F000D9;
+	Sun, 20 Dec 2026 09:15:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758097;
-	bh=2Mib5dqr5jyQA3xMfjWbgBMGQhiF818XHwAgJjr2b2o=;
+	s=k20260515; t=1797758128;
+	bh=ZCPuTh1VUhnfwD0wLn1zJVJjdjuV4FDt0maahSivnBI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ahLHq7i6Oif0cOY/gdlSKTbD2LMLQRPXU/jx+muF7v1mCIuRRNJEUHp4ru4U75ljd
-	 GjVIku+jgopi/LBR/eGCd8FTzXgMRdZpgJRWOFFcP5Su8m2gYJYda8b6jKPy+J752/
-	 AxM7DaKT5evfKU/8Rh8C6U3zJ/GrbArYmK9Pa62NzCFAGRaKbN1FPft+i9xXZEpvpb
-	 neEXHuijH6fLQij/AGNoZkhzM0H+m8N4onkmwAGSXKp7ucE7m4RMKkdyOFRthwOUiG
-	 fmnQRXoZF101Y2DmtvASr5hIfmUMzCT3XRNzgDJOj+nFgVcT/ZZrSwBiYhpbL15mz0
-	 Edg2x4syRIcdQ==
-Message-ID: <sashiko-outbox-280205@kernel.org>
+	b=BDge+UMPLfbrLEaorGsHZL4QXNmVp5U4V6kOosFLW86eVY9e+Tfw/yY2r4cYablWf
+	 6OXGpCZpHngeKnGoHzio1pdPf2NkIzSR6ckPlV0YTQGj0q+MtbAZt9ixfLs44B9Kuu
+	 fOtV8xjppoXbv5VIYTzr0TXGvckrn2s4fHtH05ByC+J9gJ4gQ2cnJRcpfh8PmTuHag
+	 KY4XacLXAPZI7bnd5ORYA7KP4Hlbna9OS3cmGLzQZWncYdfDOS7KxAr7q6yKlpUZNx
+	 TdSoZgoL0rq8aiSKEIEc5IUSJuOJbXToOq5oyOKH37vafPw5+kG4OqMKntolW+2SdM
+	 QHBkQP3R37JMw==
+Message-ID: <sashiko-outbox-280207@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] mfd: exynos-lpass: Add Exynos7420 support
+Subject: Re: [PATCH 1/3] clk: samsung: exynos7: Keep the PERIC bus clocks
+ enabled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261220-mfd-exynos-lpass-exynos7420-v1-2-76a3c0d303cf@gmail.com>
-References: <20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com>
- <20261220-mfd-exynos-lpass-exynos7420-v1-2-76a3c0d303cf@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v1-1-a3b2fd8d6c1c@gmail.com>
+References: <20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com>
+ <20261220-clk-exynos7-peric-mct-aud-v1-1-a3b2fd8d6c1c@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,54 +61,78 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:14:56 +0000
+Date: Sun, 20 Dec 2026 09:15:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mfd: exynos-lpass: Exynos7420 requires unprovided ACLK_SRAMC
-  clock
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] clk: samsung: exynos7: misplaced PCLK_MCT gate breaks build and
+  bisection
+- [Medium] clk: samsung: exynos7: pclk_mct CLK_IGNORE_UNUSED allows
+  aclk_peris_66 gating
 --
 
-commit df7474bd5bcf89e8b6bf6a33cc87dacb12472b48
+commit 6315e6e7d59c3e86bfbaa2c761ad918efa0a1b04
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-mfd: exynos-lpass: Add Exynos7420 support
+clk: samsung: exynos7: Keep the PERIC bus clocks enabled
 
-This commit adds Exynos7420 support to the Exynos LPASS driver using
-per-SoC match data for clocks, interrupt masks, and reset sequences, and
-converts clock handling to bulk operations with error unwinding.
+This commit keeps aclk_peric0_66 and aclk_peric1_66 enabled via
+CLK_IS_CRITICAL, saves ENABLE_ACLK_TOP03 in top0_clk_regs[], and adds the
+pclk_mct gate in peris_gate_clks[].
 
-> diff --git a/drivers/mfd/exynos-lpass.c b/drivers/mfd/exynos-lpass.c
-> index 646bdb8889157..d8f80d122e65b 100644
-> --- a/drivers/mfd/exynos-lpass.c
-> +++ b/drivers/mfd/exynos-lpass.c
+> diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-=
+exynos7.c
+> index fe0fa5bdbd4bc..527dc8ebae6e2 100644
+> --- a/drivers/clk/samsung/clk-exynos7.c
+> +++ b/drivers/clk/samsung/clk-exynos7.c
 
 [ ... ]
 
-> +static const struct exynos_lpass_data exynos7420_lpass_data =3D {
-> +	.clk_names =3D { "dmac", "sramc" },
-> +	.num_clks =3D 2,
-> +	.intr_ca5_mask =3D LPASS_INTR_SFR,
-> +	.intr_cpu_mask =3D LPASS_INTR_SFR | LPASS_INTR_DMA | LPASS_INTR_I2S |
-> +			 LPASS_INTR_PCM | LPASS_INTR_SLIMBUS | LPASS_INTR_UART,
-> +	/* Release SRAM before the DMA controller can access it. */
-> +	.resets =3D { LPASS_MEM_SW_RESET, LPASS_I2S_SW_RESET, LPASS_DMA_SW_RESE=
-T },
-> +};
+> @@ -840,6 +847,9 @@ static const struct samsung_mux_clock peris_mux_clks[=
+] __initconst =3D {
+>  };
+> =20
+>  static const struct samsung_gate_clock peris_gate_clks[] __initconst =3D=
+ {
+> +	/* Older DTs use the architected timer without an MCT consumer. */
+> +	GATE(PCLK_MCT, "pclk_mct", "mout_aclk_peris_66_user",
+> +	     ENABLE_PCLK_PERIS, 5, CLK_IGNORE_UNUSED, 0),
+>  	GATE(PCLK_WDT, "pclk_wdt", "mout_aclk_peris_66_user",
+>  		ENABLE_PCLK_PERIS, 6, 0, 0),
+>  	GATE(PCLK_TMU, "pclk_tmu_apbif", "mout_aclk_peris_66_user",
+
+[Severity: High]
+Does this break compilation and git bisect because PCLK_MCT is not defined
+yet in include/dt-bindings/clock/exynos7-clk.h?
+
+PERIS_NR_CLK is also still 6 at this commit, and samsung_clk_add_lookup()
+indexes ctx->clk_data.hws[id] without bounds checking.  Both PCLK_MCT and
+the bumped PERIS_NR_CLK are only added later in commit "dt-bindings: clock:
+exynos7: Add MCT, AUD UART and SRAM clock IDs".
+
+This CMU_PERIS change is also unmentioned in the commit message and appears
+to belong in commit "clk: samsung: exynos7: Expose MCT, AUD UART and SRAM
+clocks", whose description already mentions registering the MCT APB clock.
 
 [Severity: Medium]
-Does the Exynos7 AUD clock provider supply the sramc clock?
+Is CLK_IGNORE_UNUSED on pclk_mct enough to keep its parent bus clock
+aclk_peris_66 enabled on older DTs without an MCT consumer?
 
-Although the commit message says the Exynos7 AUD provider supplies
-ACLK_ADMA and ACLK_SRAMC, aud_gate_clks[] in
-drivers/clk/samsung/clk-exynos7.c and
-include/dt-bindings/clock/exynos7-clk.h only define ACLK_ADMA.
+CLK_IGNORE_UNUSED only skips disabling pclk_mct itself in
+clk_disable_unused_subtree() without holding an enable count on
+mout_aclk_peris_66_user or aclk_peris_66, and aclk_peris_66 in
+topc_gate_clks[] has flags 0.
 
-Because exynos_lpass_probe() fetches both clocks unconditionally via
-devm_clk_bulk_get(), samsung,exynos7420-lpass will fail to probe until a
-prerequisite patch adds ACLK_SRAMC or the clock list is updated to match
-the clock provider.
+When no persistent PERIS consumer is active, a transient
+clk_enable()/clk_disable() pair on PCLK_TMU in exynos_get_temp() drops
+aclk_peris_66's enable count from 1 to 0 and gates ENABLE_ACLK_TOPC1
+bit 24.
+
+That cuts off the bus clock to MCT and can hang subsequent CMU_PERIS
+register accesses, the same last-user issue described for aclk_peric0_66
+and aclk_peric1_66.  Marking aclk_peris_66 or pclk_mct with CLK_IS_CRITICAL
+would keep the bus clock enabled.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-mfd-exynos=
--lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-clk-exynos=
+7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com?part=3D1
