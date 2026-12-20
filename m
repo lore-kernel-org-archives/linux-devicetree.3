@@ -1,87 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783777;
-	b=mFPc8fjzAgSby5GkSNynk3cUu9aDvTudlAIF4BwD1qQ+mEQ+grj4itmNPu9x4nSWj4ph
-	 iaN3/8dByQmpNIdqO32NAa9C4dn/iK1JW3pxqCVT8Yn7+eYHWnNhkmOzrSK7+3wOGx4nK
-	 w70XD4RZVuBrXxDyHgMHuQSdfQy0YCh9159C6OwByL234mgosYQbLV9WD9X5wkhNJ4B0b
-	 hb0Eh4BVBowE3hrtnTjcFFnssO+4xnyVbmJSGW62mxqCkSvtLF3UWqR20xpD1SvgWTB7R
-	 +tNuL3RT6zw0UPU6I7MM1bFBt6guxCQDOyepqeZWg8EzkT0M5u9BO0TnHwDfjoX+tPg==
+	t=1797783989;
+	b=BOqkaD/61TKOUaR+A9QdIWUvJVKpeMcPOiACNTCskbq7iswTphmiaWQ/qPrdN26WvzDQ
+	 WgyIaibuVnvfKocGbDkrIyfkpaTdAzZCLdCO7HWR9GTd/ayCN16MIUkKy28y9QYDro+BQ
+	 Xvg1NZNR1rGXhJ1/faOjxsLwwRAyLco1nxQ/XLaUdqjZct5kg6GwAYMAbdsu/CuP1OVwD
+	 qhK4V1/a9viEg0o1DC1zT/CCzUmZJm+NSKAxWrPkkKnYbVY+cO9WpKY74kqsB5tWjE5Zt
+	 hcadooPCES/jqdB9DBnUfdgyI9XhOrm6KnAKC3w6oEzw/e1hnLaNrinMQh5tCryNviA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783777;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-	b=LQAOtGfbey0DEug2hBIiJMm8mXD2qEBaG3ZHYqivxkJ0cuirdJqvhMBjsR5jsg3CaLWU
-	 wkGvuQyna31O7WQf3D9ODhsGs4XFbocb85qOrV4YNZC9Q2ux/pKNQOxQ8vkozBgv0YWqY
-	 QnCo+kwVMnxR8eGVUyCrc/OKPd5lSkWWPmC7cW4TaDbml6+OqFyXTEXTREdA4hnRVHUps
-	 4E6JmtxmKiZnUmBN0Is9QVUI1aGQiOFwmHo58+Rldng7aBS5bg0wsIMMF++DY+EQ3qc9S
-	 3Ieljxmy2TU+LicgXfn/XCnkY+Zk4s8kQFFgqN+C9AvAdhyF7QdQ7z5TlvYmRhZ+cQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
+	b=fQwWLP10YABBmsGRYpeCrvaV87RB0BJw4R8efp2oK7GH1jgtYeWFy9hnBnU6Z5c18whx
+	 HBj+c/EgqBBKDskSY9PTxJ+M1eiQIehqL2sxQmeYMsJK77Kk2f/k7Pw5YB2Yr2caD4dHO
+	 Yy53zP6biFcV13EeGv+hKhsHq6EFcxpiNLtpJ/gCwvbqymvtkogN24NOks3QwicxuNzRZ
+	 Sm4XvFE33Q38GqjZL/PHPSjQ6AWQ6t3H5FCOfpyqjM87okMg59BqtUj7jSAiYHeeUI0Vr
+	 jd4xvtNn+5Xa9jIQ0Tf1ICezWOKoULSmATnBUoj12SLZqCHQi05XVSb93+ywi9+HnWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nTZY/U2i";
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h40eq/Np";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22F9606A32F
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22F9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06225606A31A;
+	Sun, 20 Dec 2026 16:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTZY/U2i
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so1639225e9.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:22:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797783775; x=1798388575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-        b=nTZY/U2isoSXY2pPBe79APcmT8GFDeIbHgDaaFLRRr0DASH0CfIZ5chK6swU12FP6J
-         LxVmnBg9GvaJtCzZprl1AavyCGOaFhC1S7I3u9EaUVUjME1F5wqgsUFWHayMa+twFMxS
-         DPShpONLVD+tQUpTMBiSmpYOkT4zqKow4tkwEyH9+/5K6hcAtnFO7VLNs5NiJf+31rci
-         MBRmWKEHfJi2JfkVNnDKTmhkAE32Ltc/JWK1LJvQYGbI51mLWJ9MjeWADVE0AlZgMqOO
-         RxNUBnB9bB/x1mAz2PMXRYFxv8pjflcW++tnyrJNwFYBaq28akYMuizwqg+lopj08KX4
-         Qa/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797783775; x=1798388575;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
-        b=aWMxiSYc6gFXmt4lqkLoQM7mh/XWH2+4Vr5yWkAb9iAyvvHYENWLL7ntuBIBdBpDlB
-         vJGSKP76NzsQ5XWOnzHqSNnyDYzIoQUFEM9FtoGLPevMDFWZzclSS+uMYFtxXn4h4zGD
-         vrOS7Gr0Haq8dRBL9BLxI3jEBPaAxcVncYcE0tHy+oppxIPWdVWR7/YzPCYuMKSq4qhc
-         LrP3HQQC8axD6xjvnF0SwsLC0PwvWOa7Fioi95wXdW85RNBZjlGSSdOOCq4ma30oGp8G
-         COOn8aybF6sdR9mcm+kaboYuGUSq2NyRGyKLQU3MaeGc9gGj62AoXulX4YaE2xyu7yQw
-         Yj/g==
-X-Forwarded-Encrypted: i=1; AL+hErGZOg/emeaP7GK3gg2xMRZIrZBo+yOwlQwzFyhe0c3eq8sRS7O9AoEjMjIcOwfC4GfbH/QoOaShqKXS@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDjyLJPTR0a5oxoBWo5WajH4kKw6c9p6eEQAsb1EtAkWt3BWAG
-	9AIMoPrX8zqyDEniJYJnfFRzyNZWMB+c8fgCDVtijtszgopbJtxg528c
-X-Gm-Gg: AZFdTZc/KmWbDLZIU//aBtuv4fPEESJ0/dEra+KwcE+Y78dSIUPkSQpZy/sNKNAc2wa
-	Wq284gGxVDlz1cxB77fbmtVbYI4yo3jn79gjIqAqUAiQ1iwOqQYMKNzzitEy+YsBvnPaqvNjBQX
-	oIMUXBbCVeZe6is1CY9D0hv+fbAvQ1EUMxYGybugTHc5I762QKxmcgmfOSI02FYOBnkY/pW4oBH
-	lldWFCGB1R74wX5NkMaSnqpYB+DBawSp31reUzmx1RR6VRDpvBAuIn5mxcTGoc+30jPxqdSRqE3
-	zUu2LV9JgLYkqa109sYoBw2dJWTcBGPkYK9ujBF1LzQK48+CqHGpYOoAqKMLKUl/6LH/62CqZSJ
-	KUrGYHV784yUvg1nAOjyPg8wJKougAK7Ib7qMy8yI2MlrCKFIe2OnWpSI2eqVFbHXeIOlf25lCj
-	R/mikca2ORfCfvJxuZQz3NckV9yI0QyxBRqWuMfXzi5m83hT0+kQFHoQ1WwjSbutJMGet/Ew5bK
-	3qi5gkmb6/sXQowrXkeXjLNmx6ahBqY+ts0t9rsoa4FC0FsSItnjZXeYtBYo/ijJVHsEcyKhmyZ
-	enwd03BqScLLf37mkcYgX73jvnKTUSDWbQgy5odWAUmfFO1GhpXpEP0B02i6JIg7XkPFcdlvFAH
-	LZWDLGBTb1fiG0QnT+BFqBvZPAHTpaZ+dWoM=
-X-Received: by 2002:a05:600c:83ce:b0:4bd:9169:cfd4 with SMTP id 5b1f17b1804b1-4bdb2482114mr70752355e9.0.1797783775055;
-        Sun, 20 Dec 2026 08:22:55 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm65961625e9.1.2026.12.20.08.22.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 08:22:53 -0800 (PST)
-Message-ID: <6d756165-4d7a-4878-8be8-29d1b02fee0a@gmail.com>
-Date: Sun, 20 Dec 2026 18:22:51 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h40eq/Np
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DCF61F000D9;
+	Sun, 20 Dec 2026 16:26:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783988;
+	bh=ss6yxa4d0Qy4MiScaMktxBmb7VyT5+zoRKE9x/6D698=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=h40eq/NpCRkNvZ5tVeeLyD1urFUR9fWLecZkf2uBa/THsSqWIrTjAmH6wJ6+jbCv9
+	 qBrErZl7iVfB20jReZPJ1Ii6BhYmUEvZgga/upPD2VFSgMaqJ0Ftc7ktJaKaX7nK2v
+	 m9K4wNVbKkCIlNYR23eT2eM69hdKeLh42LEjZ/qtxD9xEUcck8nHo363pr5QeCYSun
+	 CNOa2Knd6EZohmdHduMA6bc+u6C33/RV3dbCBuhM1PrF7bwuel3fpj8sTGVworqIUH
+	 mpmZPKiIOeMW4Ilthdj7bRqZRfgPqSuDd7r2r0DqdIgog6LnBEtjlLozUp6bbh3R6g
+	 RMCoxQmqT/IxA==
+Date: Sun, 20 Dec 2026 16:26:17 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Janani Sunil <janani.sunil@analog.com>
+Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
+ David Lechner <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ana-Maria Cusco
+ <ana-maria.cusco@analog.com>, Conor Dooley <conor.dooley@microchip.com>,
+ <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux@analog.com>, <devicetree@vger.kernel.org>, Janani Sunil
+ <jananisunil.dev@gmail.com>
+Subject: Re: [PATCH v3 10/21] iio: adc: ad4170-4: Fix sinc5 filter FILTER_FS
+ range on AD4190-4 and AD4195-4
+Message-ID: <20261220162617.168b4247@jic23-hlaptop>
+In-Reply-To: <20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
+References: <20261218-ad419x-release-v3-0-8c0cc98464b5@analog.com>
+	<20261218-ad419x-release-v3-10-8c0cc98464b5@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -91,21 +68,30 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] pmdomain: qcom: rpmhpd: Add Camano power domains
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-To: Aditya Choudhury <mail@inferno0230.in>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in>
- <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
-Content-Language: en-US
-In-Reply-To: <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Sorry, this one was meant for the interconnect series and went to the
-wrong thread. Please ignore it; my reply above is the one for rpmhpd.
+On Fri, 18 Dec 2026 16:10:30 +0100
+Janani Sunil <janani.sunil@analog.com> wrote:
+
+> The sinc5 filter of the AD4170-4 accepts FILTER_FS values 1, 2, 4, and
+> multiples of 4 up to 256, but on the AD4190-4 and AD4195-4 the lowest
+> allowed value is 4. The driver has a single table of sinc5 FILTER_FS
+> values, taken from the AD4170-4, so on the AD4190-4 and AD4195-4 it
+> builds the two highest sinc5 sample rates out of FILTER_FS 1 and 2,
+> which those parts reject. Both rates are listed in
+> sampling_frequency_available and either can be written to
+> sampling_frequency.
+> 
+> When switching to sinc5, ad4170_set_filter_type() also clamps FILTER_FS
+> to a hardcoded minimum of 1 (AD4170_SINC5_MIN_FS). This permits values
+> below the minimum of 4 on the AD4190-4 and AD4195-4.
+> 
+> Give the AD4190-4 and AD4195-4 a sinc5 FILTER_FS table starting at 4.
+> Use the device's table for sample rate selection and reporting, and use
+> its first entry as the lower bound when switching to sinc5.
+> 
+> Fixes: a770f70b4f5b ("iio: adc: ad4170-4: Add digital filter and sample frequency config support")
+> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+Applied.
+
