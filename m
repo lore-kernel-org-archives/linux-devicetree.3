@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794644;
-	b=HJCjenpdH1HMTUKipuWOF/K2RUb2ESsyKWLM38cgEF5OxEgSo16GJOTUoauBBM5hbGSa
-	 ldeXFT2dR+N6mEsUcqWfAwdemCgEt2QCwB27RFsgqQLR5PzvBhL/dv+xdl0cinJn7+1RN
-	 paU2GVtgQz03ZXAsoWzbgy61rWRfYm8PD6PKKDt4MX1afYWOlZCdgtGX+xPq51cu0Kz50
-	 r9Oti+rGa8jwt4gJkGN+BF+cjgTywfF1Z7vBwVJeM+B98ch6FzHlJlZDseWn9J6fgU1gC
-	 54dtdOhGUQCAZ3rPYiI1WnbZo4piSz6GoEBlk9+jHX/Ak2LYnp0NMTHo1Uulw2VF9mw==
+	t=1797797608;
+	b=VNS7GNZx6DxUbzqU1uUiQ1JOrdciHDph1SUbi2AeqI7WsoWjRWYiqS4ZfDErJKvOVDm9
+	 TIyvSUpxgSkMV3YDbweGmPBRk3bUE/60W+oMmVJ2rSONoLl/UOt/leBt1T4qQZFzh9G4/
+	 AZEGPIhZ7iEWaIQzoiZw/T0+zHfBoNCVwApWCpNeXwgz8FeC9cqYuNtfEFmMbwfRu4iOJ
+	 WaqWHjPAb6B0wOYhpHERh1pBbmkN9x+Ch836MXSCbgozV1kDsxFYcLb8qOL9B5+bd+3Od
+	 tFYBef3Iu5U9baOipg7UfMqtQB9xJzaSePaWpSr5DTejT+C7vL2iFGn7IKgdiZpe3Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794644;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WQ70QDEQ6OPY2kRMOlP0cr9NVIvOX/Mzljg+sFj1B5I=;
-	b=C2BzkBuUUB+Ioxl9dMynODDdn8rpcuHXTynF0dSyyZ6ScTp7227VZgWoi51oQmwl5899
-	 Koj08vyHtr2RPk9m79zEsxLHRB3/jolhhaatpGFkx7ZXYZCx32ZL7Ph9dD7m7d9N2hOPS
-	 7g/MpBcDbfLNg/1smFPwj7iAltLjNAMhKXSJYV+pkMz0zxiDDdis3yH7p5mSwm+NKOsnO
-	 EWIBmMTHJ+xgJu8lkCAAIN+6Gc9A/qG8cnYNB5ufpGHEy9Dy+SzXrxHE+X9vwYCqniFKK
-	 lZ8IGSyIO+vsC5qC6Rih3A/SYPxmrwZMcG4TMIWqhMAorziY4TMhCWu4RPCManBatkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797608;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=;
+	b=tFEDGUYeUnxSQAPIOBkVAcuTtHrakphazlxWo2c0CcSLlSl80yn99BU55B33dmhUWy9G
+	 e4llEQ3qUYRyTu4M/1SkEbSn8wIhO8rHrW6A0kcgKalABuAaWQ4f+OcDmvK60n0alnt78
+	 Az+aRg0AldOpV4rbRz5kjvKGqtmtdHaVxzPfaxYJqjT9ARaMqs3aWmQGnmSvWRZZYhm/d
+	 pY4m3/7yTrF/kdwVYkBgDQC5ZU6vs1iASnjyU6U8Wg4Pt34CTbv0Q8eExNtvBY2hDa8K+
+	 BL5n7E/f0rMTYw2/C8/HZ3yf0T2eK+5K7Ih769rTBtliqB1XqjbsQS8zZK/vTq+kO1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTuZt7JD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDva8j2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1BC0606A684;
-	Sun, 20 Dec 2026 19:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DB606A31A;
+	Sun, 20 Dec 2026 20:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTuZt7JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF581F000DA;
-	Sun, 20 Dec 2026 19:24:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDva8j2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB481F000D9;
+	Sun, 20 Dec 2026 20:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797794644;
-	bh=WQ70QDEQ6OPY2kRMOlP0cr9NVIvOX/Mzljg+sFj1B5I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fTuZt7JD3kPQ0JQJr6prtEinvcUiXjxyjiuj+24HlIQMfIwyAydz+LlMYOR1jf6tM
-	 2brn5C4rriSEbYI0rf6DDnRkFzzxAE4cf2VyvEQvPRjRd8xplJcaXTOP4v7+4E9Zc5
-	 Z3EgqZKZYMTZgPJfyXp8e55v5L1yGGZL4TF/jm6XaM2vkRPZQpaFymi0O9sQe9LVa9
-	 JQNOv6J834OTZTREtTtR1vO8uNvbog6w/Tl1JT/08oFxOPgMIh0Q650p1SCNEKYsRI
-	 T+MqdMnkx8Gi/YcAfO3rkaXh3z+ny6jl7kbXstux9YCSMkHNun+8SMX+/UK8gcr5cw
-	 Fl0pWHAzBLegg==
-Subject: Re: [PATCH net-next v5 8/8] net: xilinx: tsn: deliver endpoint RX
- frames to DSA user ports
-From: netdev-bot+sashiko@kernel.org
-To: srinivas.neeli@amd.com
-Cc: nagadheeraj.rottela@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, richardcochran@gmail.com, michal.simek@amd.com,
- bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
- edumazet@kernel.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rt-devel@lists.linux.dev, git@amd.com, neelisrinivas18@gmail.com
-Date: Sun, 20 Dec 2026 19:24:02 +0000
-Message-ID: <179779464280.3147.12087416002672654408@kernel.org>
-In-Reply-To: <20261216-patches_v2_external-v5-8-94be9c41fec7@amd.com>
-References: <20261216-patches_v2_external-v5-8-94be9c41fec7@amd.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797797608;
+	bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oDva8j2WWimxTany0egktTbu8WN94VvKMAxNW8EXteCtZQ3bVt7ngZrhMWv9NbAbr
+	 aXdpoc12nOE1UbJml9QiXaPqe24Btq7KIzm+Ho0H4z6p2IoLlOmbEVaSZsy4EqIAA1
+	 yadmumXzWQUNFCuMICNbGoLXGqbbi1uAOJ2jyNnGxY8JoihyDDFtNfXhRs70xWElWL
+	 ysiHL5BzqdU/y260gGvA42ng/lM5hMp4SY2ijotmYvCD6VarfSzK9mfqJWyOC19/J/
+	 ee8IBZkUZ+UN7YfvUpNWEfSdES846uXm0LPIbrPFCkwcPX3zMUcde07/ogL6XMbTxu
+	 aeXHpIsPphDvA==
+Date: Sun, 20 Dec 2026 20:13:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
+ Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
+ Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and
+ resume support
+Message-ID: <20261220201316.4ffb06b9@jic23-hlaptop>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+	<20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,122 +69,190 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Thu, 17 Dec 2026 22:34:13 +0000
+Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
 
-Low priority / nit picks for your consideration:
+> Stop the power meter during system suspend if a buffer is active,
+> latching the hardware accumulators first since they cannot be read
+> while suspended. Energy consumed during suspend is not counted.
+>=20
+> On resume, re-enable the meter and wait for settling asynchronously via
+> a delayed work so system resume is not stalled. Triggers arriving while
+> settling is in progress are skipped via st->running so shared triggers
+> and task freezing are not stalled, and the delayed work reschedules
+> itself on transient initialization, bus, or latch errors so an active
+> buffer does not stall.
+>=20
+> For hibernation, restore the DSM trim offset on freeze and poweroff
+> (propagating errors) and invalidate the regmap cache before re-running
+> hardware initialization on thaw and restore so the offset is not applied
+> twice or lost across power loss.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+This ends up rather complex, but seems one or two bits probably belong
+in earlier patches which will help a bit wit that.
 
-- [Low] The RX metadata path added to ep_dma_rx_cb()
-  (drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c:317-320) cannot run…
+More generally take a look at the Sashiko feedback.  Not bad for a driver
+of this size and complexity but there are some things in there that
+probably need addressing.
+https://sashiko.dev/#/patchset/20261217-s2mpg1x-odpm-v2-0-662d53412758%40li=
+naro.org
 
---
 
-net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
+> ---
+>  drivers/iio/adc/s2mpg10-meter.c | 353 ++++++++++++++++++++++++++++++++++=
+++----
+>  1 file changed, 324 insertions(+), 29 deletions(-)
+>=20
+> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
+ter.c
+> index 0c4624e4f1cc..0a3fc465315f 100644
+> --- a/drivers/iio/adc/s2mpg10-meter.c
+> +++ b/drivers/iio/adc/s2mpg10-meter.c
 
-This commit allocates a METADATA_HW_PORT_MUX dst for each TSN MAC port at
-probe time. In ep_dma_rx_cb() it attaches that dst to each RX frame, using
-the TUSER port_id, but only when netdev_uses_dsa() is true. The goal is for
-DSA to deliver frames from MAC1/MAC2 to the matching swpN user netdev.
 
-> net: xilinx: tsn: deliver endpoint RX frames to DSA user ports
->
-> The endpoint MAC is the DSA conduit for the three-port TSN switch. DSA
-> selects an RX frame's user port from the port metadata on the skb, so a
-> frame from either MAC needs that metadata to reach its swpN netdev.
->
-> Allocate a METADATA_HW_PORT_MUX entry per MAC port at probe and attach it
-> to each RX frame by its TUSER port_id (1 for MAC1, 2 for MAC2), guarded by
-> netdev_uses_dsa() so it runs only while a switch is bound as the conduit.
+> +static int s2mpg10_meter_dsm_trim_write(struct s2mpg10_meter *st, u8 val,
+> +					u8 rollback)
 
-Is "runs only while a switch is bound as the conduit" accurate? Binding a
-switch is not enough to make netdev_uses_dsa() true. The switch's tagger
-must also have a non-NULL .rcv:
+This helper seems useful before this patch, push back to where it
+first becomes useful.
 
-include/net/dsa.h:netdev_uses_dsa() {
-    return dev->dsa_ptr && dev->dsa_ptr->rcv;
-}
-
-Also, no swpN netdev can exist in this tree for this conduit (see the
-comment below). Should the commit message say what this depends on?
-
-> diff --git a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> index 65d52fce1ff21..ce326460d8669 100644
-> --- a/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-> +++ b/drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c
-
-[ ... ]
-
-> @@ -305,6 +314,10 @@ static void ep_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  	}
->
->  	skb_put(skb, rx_len);
-> +	if (netdev_uses_dsa(ndev)) {
-> +		dst_hold(&ep->port_md[port_id]->dst);
-> +		skb_dst_set(skb, &ep->port_md[port_id]->dst);
+> +{
+> +	int ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				 S2MPG10_METER_DSM_TRIM_LOW, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> +				 S2MPG10_METER_DSM_TRIM_HIGH, val);
+> +	if (ret) {
+> +		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				   S2MPG10_METER_DSM_TRIM_LOW, rollback);
+> +		return ret;
 > +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
+>  {
+>  	unsigned int lo, hi;
+> @@ -531,6 +578,9 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10=
+_meter *st)
+> =20
+>  	lockdep_assert_held(&st->lock);
+> =20
+> +	if (st->dsm_trim_applied)
+> +		return 0;
+> +
+>  	ret =3D regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
+>  	if (ret)
+>  		return ret;
+> @@ -544,36 +594,32 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg=
+10_meter *st)
+>  	trim =3D orig;
+>  	adjusted =3D min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, adjusted, orig);
 
-[Severity: Low]
-Can this branch ever run in this tree? For netdev_uses_dsa(ndev) to return
-true, a DSA switch has to register with this netdev as its conduit.
+As below, push back to original patch.
 
-Nothing in the tree seems to do that:
+>  	if (ret)
+>  		return ret;
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
+> -	if (ret) {
+> -		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				   S2MPG10_METER_DSM_TRIM_LOW, orig);
+> -		return ret;
+> -	}
+> -
+>  	st->dsm_trim_orig =3D orig;
+> +	st->dsm_trim_adjusted =3D adjusted;
+>  	st->dsm_trim_applied =3D true;
+>  	return 0;
+>  }
+> =20
+> -static void s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
+> +static int s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
 
-  - the "xlnx,tsn-switch" compatible appears only in
-    Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
-  - drivers/net/ethernet/xilinx/tsn/ matches only "xlnx,tsn-ep-mac" and
-    "xlnx,tsn-endpoint-ethernet-mac-3.0"
-  - nothing calls dsa_register_switch() for this conduit
-  - net/dsa/ has no Xilinx TSN tagger
+Push this signature change back to original patch to reduce churn.
+It is fine to always return 0 at that point.
 
-So port_md[] is allocated in xlnx_tsn_ep_probe() and freed in
-xlnx_tsn_ep_remove(), but it is never attached to an skb. Is a switch driver
-and tagger meant to come in this series? If not, is this dead code with no
-in-tree user?
+>  {
+> +	int ret;
+> +
+>  	lockdep_assert_held(&st->lock);
+> =20
+>  	if (!st->dsm_trim_applied)
+> -		return;
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, st->dsm_trim_orig,
+> +					   st->dsm_trim_adjusted);
+> +	if (ret)
+> +		return ret;
 
-The design also depends on a tagger requirement that isn't documented.
-When the METADATA_HW_PORT_MUX dst is present, dsa_switch_rcv() never calls
-the tagger's .rcv:
+This can go back to the earlier patch as well.  No need to justify factoring
+out a helper that you are going to need later in the series.
 
-net/dsa/tag.c:dsa_switch_rcv() {
-    ...
-	if (md_dst && md_dst->type == METADATA_HW_PORT_MUX) {
-		unsigned int port = md_dst->u.port_info.port_id;
-		...
-		skb->dev = dsa_conduit_find_user(dev, 0, port);
-		...
-	} else {
-		nskb = cpu_dp->rcv(skb, dev);
-	}
-    ...
-}
 
-Even so, netdev_uses_dsa() still needs .rcv to be non-NULL before the
-metadata is attached. This hardware reports the ingress port out of band in
-the TUSER sideband and has no in-band tag. The existing tagger for tagless
-switches only provides .xmit:
+> =20
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
+>  	st->dsm_trim_applied =3D false;
+> +	return 0;
+>  }
 
-net/dsa/tag_none.c:
-static const struct dsa_device_ops none_ops = {
-	.name	= NONE_NAME,
-	.proto	= DSA_TAG_PROTO_NONE,
-	.xmit	= dsa_user_notag_xmit,
-};
 
-With that tagger, netdev_uses_dsa() would stay false and frames would stay
-on the conduit. tag_none.c does warn against use by new switches. Still,
-should the driver or the binding state that the future switch driver needs
-a tagger with a non-NULL .rcv?
+> +static int s2mpg10_meter_restore(struct device *dev)
+> +{
+> +	struct s2mpg10_meter *st =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	/*
+> +	 * The boot kernel or a power-off cycle may have changed or reset the
+> +	 * PMIC registers; clear dsm_trim_applied so hw_init() reads fresh.
+> +	 */
+> +	st->dsm_trim_applied =3D false;
+> +	st->needs_hw_init =3D true;
+> +	ret =3D s2mpg10_meter_ensure_hw_init(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to reinitialize meter on restore: %d\n",
+> +			ret);
+> +		if (st->buffered)
+> +			schedule_delayed_work(&st->resume_work, HZ);
 
-A smaller point: dsa_switch_rcv() looks up the user port with
-dsa_conduit_find_user(dev, 0, port), which hard-codes switch index 0. The
-binding references dsa.yaml, which allows a non-zero index via dsa,member.
-Should the binding note that the switch must use index 0?
+Perhaps a comment on why carrying on with this makes sense?
 
->  	skb->dev = ndev;
->  	skb->protocol = eth_type_trans(skb, ndev);
->  	skb_checksum_none_assert(skb);
+> +		return ret;
+> +	}
+> +
+> +	if (!st->buffered)
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_restart_async(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to restart meter on restore: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-patches_v2_external-v5-0-94be9c41fec7%40amd.com
+>=20
+
