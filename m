@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806277;
-	b=gZ2n1+79ojidLu/SkNTLmDqgCcFk3WfBva3e5pQqZbJgd50ftj79iAHRov/23J/DLxIm
-	 WAdIobjUQNvfE+rWiWNGLqQKACG4ScG0NqrB7oTorqmD1IDrin+tblk2Ytiw0lOpsPxX3
-	 3hy+wsIi2phdUDo3EbPUQmhlUe0cxSP8u1i8gVhm94GN3pc5cuinuMQjYVAFeyzDDXMyd
-	 uSBJYkTLtT66g5buy4xwTOuHoZLOH/wA6dknITgWw3OZ5SvN6DS2IJ41WEj6bSdkksv5K
-	 h/ikyapcFnhSx4Rlng4WebdDfs7JrMkJE/cH3THYQ0azoEutKiQuopT10sl/BP0Ztbg==
+	t=1797806344;
+	b=HHyyP7XcNK6A3YXtknkHh3JgpQwlqujJqWaUyNv9q+4v4nR0Ily9x3mqRhJ9RkL6a2kF
+	 DgUJxywW2Afj9Yc8FwXj/TQwEIRUk0C5ZA6y4HRGcGyJ5grSVZ8rVf0dMkFQRNdfvJA9D
+	 TiVgC7Y3sRDvEsLnL8HFxB60nAvjOKpvKARnPhJzdnCWUnLH+zVU/lhb+9TQx8mD9VakN
+	 To9oiZwVbP4hwLppqaP1fIUboT+Bzn00Q2LpFwWoG59oKLURvxWM0VvdnBnHccRmOj7yL
+	 8bg28abcKkrJuk7E9n80v1a3bF8lZADJ4alJI82ozapzhu9goDlMquEyDIGJhxgAPew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806277;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=N1z5X8POf25/aRKbh+XXuzhHCrujgR0/ATM9HN0o3gc=;
-	b=zHs8UxmzCyT58VNlczrvw5tGnoodOtahMQdf2ss4EJLpOp0alD7PBJc3X/ODYxpx0WAF
-	 Nwta4J0SlwRABAu8Ap5suLP9fC7nv+1L6wof0eX7dis7p9kfUD0YL0VNRiHfWr9bLZCpZ
-	 3ZM48QSvKtIza2jffTHn9VY+gDCmcwSMB1BRfvUi+64JTENrPh579pC5hGao3hRUoJe0k
-	 WZ/25WBE4wIkuVyGG3+gjgP7NN1R6yl6dBZwfTlz1QrAToZP74igJZ+x4Ag5NXctz1OHf
-	 SMNtxls9IRKo5zl1w9W4wlQhu6qRV/KDJp5EZ0/eLtlHnRXdLjSIbft74Mpytm+sVQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806344;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
+	b=iPpwcCD2oeIkHXB0Mp8YQIaii+h+fP1pjGKgPj/Z5vdQpIfJodwfst4wyZ27qhwMmPsl
+	 HCYWMo9YNyt9MtWIgn/nR18qi1lfNb2y8ognShQo3AuZjiZOCafygceI8v1ZsECFtU9Qt
+	 KbRtQR7fCpOTKOWyB0h6KnGbYJ3mU7kzfEH2R7COiw3QqoKHBqhVhXrFl07x0fLuUrUqm
+	 BbuH+foC9STslegpbytfhh+qgL6GdfA0zGRzgHEAILbHDVjPl952FdUkVQWoEW9SLG40W
+	 PqGKNF1REdgf0tKnlnziigXpajpTCTDbN+crvzKgSj1Nf06IpQvRJCfjjsvbsff/rkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxtab.com;
-	spf=pass smtp.mailfrom=tuxtab.com;
-	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b="aFW/sv8v";
-	arc=none smtp.remote-ip=51.195.150.36
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54E1606A334;
-	Sun, 20 Dec 2026 22:37:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54E1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEF606A6A1;
+	Sun, 20 Dec 2026 22:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=aFW/sv8v
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
-	s=2016050301; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
-	:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=N1z5X8POf25/aRKbh+XXuzhHCrujgR0/ATM9HN0o3gc=; b=aFW/sv8vSRTfC4Hi9sHDxvfLQS
-	4RpHccat88nnHeuiJIW6X1JewLdAy6Gzl9Lz6hURdDMB3A6rJCAVH0fVGaM29wY5GQMw9JhRhhdYf
-	v13i8loXebYx7nyqVzA/oZZ0whMBHMpF1PWgwAERdmXIarDDSHEiTf6vA4i6GZ3N7WZ8=;
-Received: from [2a00:23c8:5aa4:901::1f6] (helo=desktop.lan)
-	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3 (FreeBSD))
-	(envelope-from <dieselnutjob@tuxtab.com>)
-	id 1xfPXE-000000008ed-0gtj;
-	Sun, 20 Dec 2026 22:37:44 +0000
-From: Philip <dieselnutjob@tuxtab.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jagan Teki <jagan@edgeble.ai>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Rob Herring <robh@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Cc: devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH RESEND 6/7] dt-bindings: arm: rockchip: Add Higole F8R
-Date: Sun, 20 Dec 2026 22:37:19 +0000
-Message-Id: <20261220223720.483103-7-dieselnutjob@tuxtab.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
-References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BB31F000D9;
+	Sun, 20 Dec 2026 22:39:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797806344;
+	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l8MHaYDjQRRkQA3+UY12ryNwvA3q/Kpi3bE6qNdawNd14P/dYAnBena/895JhuuS/
+	 mnHfTMesJ6yJ8dvRmkcmJzB4l/aThk0C0idY+LcYlh54bN1mkDB6nE4xnctaw/qhrb
+	 Ed/JHLqfToqUq+EyQhxUB5BalFdDQBhVGFhIFiozNRn3Gb45bh2/wJM9Zpxc84+IfI
+	 WjYdW8stgzYQx6si8WFYVNtCPm1TZrlLIqLFFyV86FEykGwg+LVVSA+ElGMRMEW1xm
+	 4Cn7+ISzT5YjMfSonkFowotI8xKUI+GSuJgnhvgKTfAqstPCy95erUv1w4h7aEUq/J
+	 ctqv1DhA3y4Qw==
+Message-ID: <sashiko-outbox-280693@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite
+ MBUS bridge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QWxhc3RhaXIgRCdTaWx2YQ==?= <alastair@d-silva.org>
+Cc: linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
+References: <20261220222937.3460442-1-alastair@d-silva.org>
+ <20261220222937.3460442-3-alastair@d-silva.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -86,34 +61,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 22:39:03 +0000
 
-Add the Higole F8R, an 8" RK3566 tablet.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: power: MSI-Lite MBUS bridge modeled as power
+  domain controller
+- [Medium] dt-bindings: power: MSI-Lite schema forbids parent
+  power-domains property
+--
 
-Written with the help of an AI assistant (Claude); reviewed and tested
-on the hardware by the submitter.
+commit 9d344a2699dfa453504d91190823e7481facc7ea
+Author: Alastair D'Silva <alastair@d-silva.org>
 
-Signed-off-by: Philip <dieselnutjob@tuxtab.com>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS bridge
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a24949b16..9d1719e5d 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -770,6 +770,11 @@ properties:
-           - const: hardkernel,odroid-m2
-           - const: rockchip,rk3588s
- 
-+      - description: Higole F8R
-+        items:
-+          - const: higole,f8r
-+          - const: rockchip,rk3566
-+
-       - description: HINLINK H28K
-         items:
-           - const: hinlink,h28k
--- 
-2.25.1
+This commit adds the devicetree binding schema for the Allwinner A733
+MSI-Lite MBUS bridges, exposing each bridge as a power domain controller
+with AHB and MBUS clocks and resets.
 
+> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
+3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
+a733-msi-lite.yaml
+> new file mode 100644
+> index 0000000000000..e65b3ff4e404e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
+ite.yaml
+> @@ -0,0 +1,75 @@
+
+[ ... ]
+
+> +  '#power-domain-cells':
+> +    const: 0
+
+[Severity: Medium]
+Should the MSI-Lite MBUS bridges be modeled as power-domain providers?
+
+Hardware power gating on the A733 is already handled by pck600, which
+defines a switchable PD_USB2 domain.  Modeling MSI-Lite as another power
+domain conflicts with generic-ehci.yaml and generic-ohci.yaml, which cap
+power-domains at maxItems: 1 so USB 2.0 cannot reference both.
+
+Other intended consumer bindings such as allwinner,sun4i-a10-mmc.yaml,
+allwinner,sun50i-a64-dma.yaml, and allwinner,sun8i-a83t-emac.yaml do not
+allow attaching an MSI-Lite power-domains entry, so wiring them up fails
+dtbs_check.
+
+Could these MBUS DMA paths be described via interconnects or the CCU clock
+hierarchy instead?
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+If MSI-Lite remains a power-domain provider, does omitting power-domains
+with additionalProperties: false prevent MSI-Lite2 from chaining under its
+parent hardware power domain?
+
+MSI-Lite2 serves the USB 2.0 subsystem behind ahb-usb-sys and the switchable
+PD_USB2 domain in pck600.  Because generic-ehci.yaml and generic-ohci.yaml
+limit power-domains to a single entry, USB 2.0 nodes cannot reference both
+PD_USB2 and MSI-Lite2 directly.
+
+Per power-domain.yaml, a nested provider declares its parent via
+power-domains so it becomes a subdomain, which dtbs_check rejects here.
+Adding an optional power-domains property (or referencing power-domain.yaml#
+with unevaluatedProperties: false) would allow declaring the parent domain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220222937.3460=
+442-1-alastair@d-silva.org?part=3D2
