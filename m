@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797784809;
-	b=CK/ynHZbb/JEzvDDeY0mc4tXLglHeox6zjPs5Qd10nSISO6yJBK8u8M3DdMN9U7Tf9QI
-	 5/FKZscsIIXsFJVSN21aDXbl2ovM51PajkZlVcES1YUBFEuXmrRmD0Ss3pImdYRl1I96K
-	 LAPA6j/sqfldn0k3GqEi2MD4imLyOPAdTVE/s1SOP7qopT62fDHH47V30X0YluB3f2kTR
-	 svcFfG8XksGivzYR5ihGEI1es8hMfEiTFVgMToqmW7c7/iq8BkdRqEMTvoUhz4s8Yc5q/
-	 Ry6Nno0zy3brJBJG3b1iImU5gRqoh7MpaA707CLWcO9dCQBukvY0nd71yNyaGqjLawQ==
+	t=1797788171;
+	b=M3m/gTTIU4qNV/s9yGtKUXToYrIMm0IcncUY34mOlE6F4N0e1xdYUq8iKXq7KeNEoIed
+	 JFv7IM7U5Z9elkEJTwYXC77xq+wJ1fQI1Z28PjnYVK4ehGi0x5bC1oYW/1Xf2pQ8EK1Lb
+	 kiTZCOdYW5TscGpcqhm2lxy7ov0eUnv8+Tt8MM42/3GdYWduhY83AwPG2jfQAcKrqldNJ
+	 AT4v3Tkz6Kd6wjpxAzBWu7bsjjpmI+JOr8OURAOomdTGhH3QcYilX0L1ZFA5BAvJ7fIg/
+	 qZGhRUqdVuJgjR3xfXokGXMIlFCehE5biAGNUZIBqKHFtUeR3A/0/XK8yDgk37yAFAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-	b=LySI7Rm1YGyNtTv5Sm503rjvI3I5G/9FQlFpIleR+Qyv9+AariGCyX8qVhNVVx8dij1y
-	 99gsA5uBvvNNUDN4gxIaRh7WrsArH87v7JSYIk5jtyj2QnRHeBzcRd6hbjhVuCdl+Jwm9
-	 4fnaSnWgCtFLaWsjbL2nGsXyf5GocLod6X8lCp3JscPxHtU8kL7ERGqVYhyeiu3eXqZsi
-	 3U+32qbLH++JwUlizUo/H/Mn2fkefBzqFNWvGThAHEhXMT6a4eOzFhWWZQB8lK7629odq
-	 kCAHnBfExQmIQ8pWIaEjkHh589SzefBaLRVCGX2qiWnaOHCaWZiipOQq7gFCr793/Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788171;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=;
+	b=yKgP6Y/o7b9go4HjxD21972kMsMedbzruxrdBeBqNsSoQIqTVVDMmF/InEV95KoT7iFX
+	 VVvwGc3ferTIXo6tzdPd127AUQpXKbWd7EWoxOPsryRkbKsmFWKx5uyGbsQArRK9d1n85
+	 L4rYzAkV77FK+kkAByt+vMtrHZjWSceJqCPtNZkQNDeeIz5Npmb63maNVtk2GmGltA6zS
+	 /MfYWjMVwFr5Q12XkYUqXGSZItQVm2SSMODng+R1oOXzTozTHn19JftPImj6Wmpkyr8my
+	 jyGGt5f5ZIRVTv8bQ8G+V2anot4qdmIX9HLDec61rPJrxtTIc3A7W9h8uRzkN2RINXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6DxygD7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC46606A334
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC46606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D8606A31A;
+	Sun, 20 Dec 2026 17:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6DxygD7
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5607159eb85so11332511cf.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:40:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797784807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fbQ/Z3Wr2zIr0nUUJlV1zPShpeKOxd8wOeHQNQttU9jQfrXrnatCabwVgFnwvLE5Q1
-         6aHGfmHpBZxEEKVCx+J1qRFjGjiRPKYEwdw+pB4U/hZghcfPPToYHY6lsBhlD9kQkvBu
-         tmzLyHvlnm9MeYgTpZFTk1JEApxWG45DGSZzd9B++ywuIQDY05nO2Xeok0S2a7hJEvBS
-         sOtsJ0yWPrcuL7L260INWHkdAWpUv6iCOObVq4DZXk2M5sZLfOmJYiB5em7N0v9cB2iW
-         P3FDZkIqb8Vlcv9CdcKdjdL1tY74HwCHFTr7MNBy9XmlFvo8BAIJFyP1cbg9Zv+GSN1m
-         x9SQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        fh=RsdDqxKeDVaIDRnjLTJBScOcIyvA2niDudK2DWSP74A=;
-        b=ZnvcaU5I9c9m3GH31BmhiFA+2Lh9XctDsJLzwDAzMrARhZBR1xgJetEwT13zOsXYyb
-         n57cZSsGR/AQEAxh516QPgodOlruxGOBahGna3Befa4OID6CPNaAzQD+hwwan6+ZQmfN
-         jf+sQJyl2MatU7uSlDC73ByCYAeYt23u2ve2z4a1LlakUBxfwPPkIX1JrirvbDKoGhC7
-         i+Xc9jG8dvEqWPic+PgdNSvL9EQVjeKcThrK7SSSOWKyOfk6+RSvBzbXeZvE9A7NhpBp
-         Fi5pcm4ifVhOI/tY5sPMHFgpZK1AT/2O1BlO9R1jw++01wmPjwQ/RzbhiMSKU7Wmht4w
-         GB0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797784807; x=1798389607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        b=B6DxygD7imaqaSZBUimbUMIyt5ZPLSn+uJCbbUwU1RqjB/Y1lgpRrmj78PFKWo07z+
-         210LVm01PgMIqsg4vOIRHnPkP3atLubpwsoLmK8Y+wsOSO7ivlCwAeSc2ZsrO70JvqZw
-         jkeUYBcDZ6S7tbyJ8y7Hee9lK/HoRBSVLW5lABSocgPlUkjyhOVKRfg22kG5QY85FkNd
-         wAKKRC7U4scmbnkTh5ftwEL5PNP63Mkj2KGeAaik/3dj2rxOE8NOqd/A2CVHi/wO+Rkt
-         fVpAfx/dnb9iYyyV4sao88PxucXeXZxdn0SqyKoa9hXuZo/N3iw8IVWnYSggt8xy3t+E
-         wTvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797784807; x=1798389607;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FYujcryv50fF9T5YVB6ZR+U8nutbj2LkCVbs1mj4+XI=;
-        b=t8qdjgfQhgKjBfblxo2qbxEczByX0D+d+mfIyKGvkSY0dL7/SZZo36Jd01V+u2GA3B
-         jmDkXMk5QR+GZkQuhHX/DhB6QEPaA20+RXR7dZo/KiN8OxxW4lbY/W1gNdXg7JSfTgpB
-         hvqr1KiU9xSGmuhGZ8FeuyihfWRV4u4WROEiSam+mWhttHd2D+ftCrUv1kMWrcjCqZDR
-         l0dgxJqzr1vFnY8NX7UsOZKsGWCm9LqC5xo1aVIX0iPNFiekuOJX9ZOnL1u2HIOsSr11
-         M4LHvswh3tgdK32xihtCvGPcsaoTqLlFO/csL14f4A2c6oPZyJTfksZw+k4uKB5OUfat
-         33lA==
-X-Gm-Message-State: AB4q+uH1/wc3VlYgcc0SSpj8vBSQA0+N7CPn/9fMqGiaWDd/JlcgjJ6P
-	UJUNcrvNdbwOLvTbUfrJsTEue6Aaivu2PIjYBkdI9xgVsmND5CErqGBKIFQ6/HpT5pvmOP8gn9K
-	N0JXIV+A9wKyPb26Op9JNpXsiAanxckE=
-X-Gm-Gg: AZFdTZdyCo4S/Mbv7A7jeWZnQvvCGCdUy2vxjBy89VGnP3YqZOeixUyNVh5zWvnhK8v
-	vlBHUQ5wxlt0Cnjn0FAVGFEbaEOuHdsknbWG06EIMAKVmN2O4hhJF1Pb1CL9TOOVHlw2ItHfKK2
-	9wUWKbItK6XhGYAx4coGNgryi0OvaP0MtFYdxAsDF5rFfyljEgoiR+hK6CvFaIU7nAOI2sdaDgN
-	J4qin8qE2WPt1L+xk2enJyMir5Edz15g6r5Jpy0xewOQ0gxo8SF/w+vn2sYtBIZp78NxiIgyZ7d
-	gLr2kP3sgn1fTvURKAKZmD7QIB7THfR0l3tCp85Mvw5rZDoC+1e2Y16XLHZRfQ2h1MS+4sAot/0
-	1j8KznGxT7h3OmNIaioLopCnFbQM97Ab7VRqbHysRCkxntkwpRbspZQEDGyXEknR3H1JCjWsCJW
-	C/84rvxd+kgW9aa5v+XNp0MeXlLJpUAMrE439T
-X-Received: by 2002:a05:622a:1b92:b0:560:1f8e:14f9 with SMTP id
- d75a77b69052e-5606a62aae1mr83722761cf.44.1797784807559; Sun, 20 Dec 2026
- 08:40:07 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
+ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
+	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
+	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
+Date: Sun, 20 Dec 2026 17:34:06 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
+ Camano and the OnePlus Nord CE 4
+Message-ID: <aygRjl37-fwrckck@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,145 +102,79 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
- <20261218-t2n_bringup-v2-4-ffed55f99d27@bp.renesas.com> <sashiko-outbox-278628@kernel.org>
-In-Reply-To: <sashiko-outbox-278628@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 20 Dec 2026 16:39:56 +0000
-X-Gm-Features: Aa3M54oCUpZOoTrsG_1u1xRQDJ7eB6twL58un_jkvrFbsR3RdY7OT-z5hjWzoWA
-Message-ID: <CADT+UeBHUF0yV05B_6v3meU27vWZD0TDbFoadb06Ag61BirP8g@mail.gmail.com>
-Subject: Re: [PATCH v2 4/9] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
-To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
+X-ZohoMailClient: External
 
-On Fri, Dec 18, 2026 at 8:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] dt-bindings: clock: renesas,cpg-mssr fallback allOf drops clock
->   constraints
-> - [Low] dt-bindings: clock: r9a07g076: CR52 macros omit requested
->   underscore
-> --
->
-> commit b09588b16065fa63aca8530a773f024d745824ea
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N support
->
-> This commit adds the Renesas RZ/T2N (r9a07g076) CPG/MSSR binding, updates
-> the clock constraints in renesas,cpg-mssr.yaml, and introduces the core
-> clock ID header for r9a07g076.
->
-> > diff --git a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.y=
-aml b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > index 655154534c0f1..7693bceadf3d0 100644
-> > --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
->
-> [ ... ]
->
-> > @@ -65,16 +66,18 @@ properties:
-> >
-> >    clocks:
-> >      minItems: 1
-> > -    maxItems: 2
-> > +    maxItems: 3
-> >
-> >    clock-names:
-> >      minItems: 1
-> > -    maxItems: 2
-> > +    maxItems: 3
-> >      items:
-> >        enum:
-> >          - extal     # All
-> >          - extalr    # Most R-Car Gen3 and RZ/G2
-> >          - usb_extal # Most R-Car Gen2 and RZ/G1
-> > +        - sciextclk # RZ/T2N
-> > +        - tck       # RZ/T2N
->
-> [ ... ]
->
-> > @@ -119,10 +138,21 @@ allOf:
-> >        properties:
-> >          reg:
-> >            minItems: 2
-> > +        clocks:
-> > +          maxItems: 1
-> >          clock-names:
-> >            items:
-> >              - const: extal
-> > -    else:
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          not:
-> > +            contains:
-> > +              enum:
-> > +                - renesas,r9a07g076-cpg-mssr
-> > +                - renesas,r9a09g077-cpg-mssr
-> > +                - renesas,r9a09g087-cpg-mssr
-> > +    then:
-> >        properties:
-> >          reg:
-> >            maxItems: 1
->
-> [Severity: Low]
-> Should this fallback branch also re-constrain clocks and clock-names for
-> the remaining SoCs?
->
-> Raising the top-level maxItems to 3 and adding sciextclk and tck means
-> all other compatibles now allow three clocks and RZ/T2N-only names during
-> dtbs_check, contradicting the commit message.  Setting clocks and
-> clock-names maxItems to 2 here and limiting clock-names to extal, extalr,
-> and usb_extal would preserve their previous constraints.
+On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
+> Hi Aditya,
+> 
+> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+> board file on top of camano.dtsi (not posted yet) and your clk v2,
+> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+> series, on next-20261210.
+> 
+> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
+> 
+> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+> 
+> Two things I ran into on this phone. Neither is a bug on the OnePlus:
+> 
+> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
+>    overlay at boot that targets the labels "firmware" and "arch_timer",
+>    and it refuses to start the kernel if they are missing. camano.dtsi
+>    has both nodes without a label. Could you add them?
+> 
+> 	firmware: firmware {
+> 	arch_timer: timer {
+> 
+Nothing in camano.dtsi or the benz dts uses these labels, so I'd
+rather not add them to the SoC dtsi. You can add them from your board
+file instead, that's what qcs8550-ayntec-common.dtsi does for its
+bootloader:
 
-OK will add constraints for non T2H clks.
+	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
+	arch_timer: timer { };
 
-+++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-@@ -156,6 +156,15 @@ allOf:
-       properties:
-         reg:
-           maxItems: 1
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+          items:
-+            enum:
-+              - extal
-+              - extalr
-+              - usb_extal
+>    The overlay also expects the SCM node to be named "qcom_scm"; I keep
+>    that part in my board file.
+> 
+> 2. Reserved memory. The stock Motorola memory map differs from
+>    camano.dtsi in three places:
+>      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+>      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+>      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+>        camano.dtsi
+>    I override adsp_mem from the board file and that works, so nothing
+>    needs to change for me. I mention it because these three look like
+>    vendor choices rather than SoC properties.
+> 
+I took these from the downstream sources OnePlus released [1], and made
+a few guesses along the way. I couldn't find a crow devicetree on CLO,
+and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
+made it public. That means I don't have anything to check these values
+against, and your Motorola values are just as valid as the OnePlus ones.
 
->
-> > diff --git a/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h b/i=
-nclude/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
-> > new file mode 100644
-> > index 0000000000000..047a40641a764
-> > --- /dev/null
-> > +++ b/include/dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h
->
-> [ ... ]
->
-> > +#define R9A07G076_CLK_CR52C0         3
-> > +#define R9A07G076_CLK_CR52C1         4
->
-> [Severity: Low]
-> As reported by Geert Uytterhoeven on v1 [1], should these macros be named
-> R9A07G076_CLK_CR52_C0 and R9A07G076_CLK_CR52_C1 with an underscore to
-> match Table 7.2 of the hardware manual?  Fixing the names before merge
-> avoids locking in the mismatch as part of the DT binding ABI.
->
-> [1] https://lore.kernel.org/r/cc4eedaf-626d-428b-b1c2-ed0922e3488d@app.fa=
-stmail.com
+rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
+allocates it at runtime. I used SM8550 as my reference for most of the
+bring-up, since kalama and crow share the same code downstream, and
+SM8550 gives rmtfs a fixed address instead, so I did the same.
 
-Actually it is Cortex-R52 CPU0 clock (CR52C0CLK) and Cortex-R52 CPU1 clock
-(CR52C1CLK).
+If someone from Qualcomm can share the right ADSP and camera values for
+Camano, I'll happily switch to those.
 
-Cheers,
-Biju
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
+
+> The test setup and this report were prepared with the help of an AI
+> coding assistant (Claude); the results are from the device.
+
+Best Regards,
+Aditya Choudhury
+
