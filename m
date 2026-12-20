@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735966;
-	b=hueUZzuyFhrH2VImZY7RU1pEPPhstydCrDhu94QndbSowr67KyKnckPsg0OuA6YaJBww
-	 ssisunyoZ2OBQrPKpQwSH4kp6N4MtKzDhm4E0u5JDMwiZHequoHyw0uEr9T3zm0tZNAOh
-	 OskBiiuuBu/MUV7y350it4ao61Vg4DNXuh+L16/7nPJRpej0/0ADrHnHHmC1OTGoGs7a7
-	 F4jBGwYCiRQTaXSZYsaXZqXi0Dgvs0CKINSXddMj9i7Mm73KaQRL7XtVthvdA4WwiPxpP
-	 9qRqQBQwxlKz0JZ1hxf3Ef2zZi5e19pT3oYMt5JZF/MAUOxGEn2WwDu4K4GSa2IcVTQ==
+	t=1797735967;
+	b=0G1QPTLYE7hxPaATm8p2OudfntJ6iuuNNOCeco5O6dWSp09TvWLTWsih+WbkIrTlcoPE
+	 89+XacgTsu/KSvJDG5jFAXGei5YwPjcoKeN9120xJa5hE7hS838oWKDIqyBORfGj7cci5
+	 PDCAHKdAOdsC/m2tTGm77vchrrwbLZD3PxOVnyMZ2nFRHPgP5ms48CARjw9Sr+q4nL0RI
+	 iYWQXca9BZMbDY2qS7MB9ZRIutddk3Y9Ir8oeBWymoTgDOJbfWA/lwlhaTyF2F9tm0+Ed
+	 BZas6iK80flBtnWXu9uerQ4RD59XmGfBkgBQhoQ2OK5mWExwl4owB/Hp7a1E5cmc2LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735967;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=fulKDV4uv4ibCSXGhdquX5r6R5fAz+vP1hGQrJT/Csg=;
-	b=ZmbqxewjwwIPaJG503bgmWPtDss2GKr2XRPEsHEHg3zg9Hem8vdPg8OyjV4G3R/JmrbA
-	 zwSp+szr0RnkeYEa7NVP3GR2yzj893LFbjxHwe6/5zpXMMGjlVnbEbEZAMh8M8RaRDhNM
-	 +NTF7yr8cT7S9IQcEpAVRh3s7i7SXR5GueVUtlYBYQ8iINQ6jMto8dnMyovHAOKHS/cvS
-	 h4k80bf2awk8Ry5Gcr2hWPrq6BlFRKdv0CG7JorX1vvsvBeTzTNqhPWIKbnR8khqkC0xQ
-	 rC+56mF6UuBEySmZiqFTYPz4OIyyo1G57HexPJBSFTBmQI2mYxfR6IUBvyBiwzWds9w==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9CzCtia7+DQuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=;
+	b=hgwDz2EudAb4P3k3d2Ljf2AalM2UwN0Dk0TL93N6KZ5K8j420J3Q1IkMOIaDR0B2KQH1
+	 s90L6Tf2TC4+j8d8Et6/BlKXSRml5fZAeS/EYsHsrE9yzdwq0mucfNO+aQSa6acuNYTm4
+	 Ce/Yyyg3mpi3q86arJUhypwa/RYt1pHg5gdWIEWM46wPUkY3fvo/KqlVp+IhptQ52ojYJ
+	 OyzcsvV+hbAMiOeAMdWTst0fYjQPY/ZfusNyfka3mtuWUTUCnyUaTRokAB0PEK9niiv6a
+	 l0AQaP1HN94fpJQAbnUXKLLx9msnzsCje+mznoQBrZCMYTkdgMMmR07NCTzjYmlhkyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KqjUi97K;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E901A606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E9270606A339;
 	Sun, 20 Dec 2026 03:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E901A606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9270606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KqjUi97K
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=u4vqQbeB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=fulKDV4uv4ibCSXGhdquX5r6R5fAz+vP1h
-	GQrJT/Csg=; b=KqjUi97K4Q10WcQ3MP9td7Fk00TPJeWbYkA7DC1Tk1VoS1Zm+C
-	6RojJQpqALuop30eqRzFl2oYaFueIZ1zaIrLqW2OBQHDxHlMaYzb4jRWn+r+AgL3
-	VErsOUKTxnJ5ftSqBZEpccc3HVKkw6hXhzRcMIq2H4Gv2deiOmIBg6sXU=
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=9CzCtia7+D
+	QuhmHHSYkb7aU0AeC74HTdRfEkk5Re9MI=; b=u4vqQbeBqQjE2rBamZgkVrRi/4
+	osBIq7SlGodBEGL2qcZWi36o/TFWwZ3kCm2U8eTnUwK1wmrP3pXRq1lyfm8YPOqC
+	77EgkDX+iygpprHTzP3TpaUwuRQOeIsHHEazcyV8fKodC2nd7LW+A9NxcoRt6STR
+	p9dvQqL+SVwvdMm2w=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S10;
-	Sun, 20 Dec 2026 11:05:52 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgC3KS4ORidrTKR_AQ--.4663S2;
+	Sun, 20 Dec 2026 11:05:50 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: broonie@kernel.org
 Cc: marco_giunta@outlook.it,
@@ -53,12 +52,10 @@ Cc: marco_giunta@outlook.it,
 	linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 08/11] ASoC: codecs: aw88461: simplify the profile loader
-Date: Sun, 20 Dec 2026 11:05:47 +0800
-Message-ID: <20261220030550.1032198-9-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 00/11] ASoC: aw88461: fixes and cleanups on top of the applied series
+Date: Sun, 20 Dec 2026 11:05:39 +0800
+Message-ID: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -69,153 +66,78 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S10
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF4kKFyDXw45GFW5Xr1DZFb_yoWrCry8pF
-	n3Ja98trWjgr15Crs5Xa1UA3ZYvFyftay5uryDAw1Syw1avr1I9Fy8Ary0gFW3CFykCFnx
-	XFWjqFZ5CFsxur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmYb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2
-	z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2
-	IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2
-	xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
-	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
-	kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY
-	6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjxUc89NUUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAAKs3
+X-CM-TRANSID:3pYKCgC3KS4ORidrTKR_AQ--.4663S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFy7AFWUGFWxCFWUCF45Wrg_yoW5XFW3pF
+	Zagas0gr4qgFyUCwn3Ar1xAa4F93y7Jas8G34Dta4fA3Z8tay8KFZ8Kw40kFy5CrsFkF1j
+	9Fyjgr98ZF4YyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26F4UJVW0owAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU56yI5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2snE6YQxAACs-
 
-Use a scoped firmware reference so the release path and the release label
-disappear, allocate the image with devm_kzalloc_flex(), and keep the
-register section as a pointer into that copy instead of duplicating it.
+Board test: same tree and .config as the running kernel, booted from RAM
+so nothing is written to storage.  Both amplifiers probe, and with no
+dvdd-supply node the log says "supply dvdd not found, using dummy
+regulator" instead of failing.  Two playbacks over hw:0,0 returned 0;
+dmesg had no start, PLL-lock or fault messages.
 
-The register-address whitelist had no source other than one ACF image, and
-regmap already rejects writes past max_register, so drop it.  The section
-still must encode unused registers as 0xff with a zero value; a non-zero
-sentinel is no longer dropped silently but fails the register write.
+What changed since v1:
+- dvdd: devm_regulator_get_enable(), not the optional variant.  The
+  optional call returns -ENODEV without a supply, so those boards failed
+  to probe; the non-optional call hands out a dummy regulator.
+- I2SEN: the driver no longer writes it.  With the bit held clear, SYSST
+  read 0x0211 (NOCLKS clear) and the PLL still locked; SWITCHING (bit 8)
+  came up only after the bit was written back.  The profile sets it.
+- fixes 1-5 first, cleanups 6-11 after.  Old patch 3 is three patches now
+  (optional RSTN, default ACF name, DVDD).  The FW_LOADER change is gone,
+  the redundant comments are removed, the delays are one enum, and the
+  patches that fix code already in the tree carry Fixes: tags.
+- the delays patch only names values: the mute before TXEN off stays
+  10 ms and the PLL wait 100 ms.
+- shutdown: boards without an RSTN line now go through stop(); boards
+  with one are held in reset, which already cuts the output, so that half
+  is unchanged.
+
+Not in this series: profile get/set and a "Playback Switch" control,
+full rate/format support, set_tdm_slot(), the 48fs I2SBCK mapping for
+24-bit slots and CCO_MUX.  Moving start/stop off the trigger work item
+needs a hardware check on PLL lock vs BCK start from DAPM alone.
+
+Qianhui Xu (11):
+  ASoC: dt-bindings: awinic,aw88395: drop unneeded AW88461 constraints
+  ASoC: codecs: aw88461: fix the I2SCTRL1 field writes
+  ASoC: codecs: aw88461: support boards without an RSTN line
+  ASoC: codecs: aw88461: fall back to a default ACF file name
+  ASoC: codecs: aw88461: enable the DVDD supply
+  ASoC: codecs: aw88461: give the volume control a TLV and the usual
+    name
+  ASoC: codecs: aw88461: use named delays and poll timeouts
+  ASoC: codecs: aw88461: simplify the profile loader
+  ASoC: codecs: aw88461: use dev_err_probe() in the probe path
+  ASoC: codecs: aw88461: keep the stop error paths uniform
+  ASoC: codecs: aw88461: name registers and masks consistently
+
+ .../bindings/sound/awinic,aw88395.yaml        |  20 +-
+ sound/soc/codecs/aw88461.c                    | 341 +++++++++---------
+ 2 files changed, 187 insertions(+), 174 deletions(-)
 
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
 *** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
+This series was prepared with the help of an LLM coding assistant.  The
 author reviewed every line, checked every quoted claim against the tree,
-and ran the gates quoted in the cover letter; the design decisions and
-any errors are the author's.
----
- sound/soc/codecs/aw88461.c | 69 +++++++++++---------------------------
- 1 file changed, 19 insertions(+), 50 deletions(-)
+and ran the gates quoted below; the design decisions and any errors are the
+author's.
 
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index 4d07bbb15cbf..8046dec1f470 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -108,7 +108,7 @@ static int aw88461_apply_seq(struct aw88461 *amp)
- 		address = get_unaligned_le16(amp->seq + i);
- 		value = get_unaligned_le16(amp->seq + i + 2);
- 		/* PID 2308 has no software VCALB register; ff is its sentinel. */
--		if (address == 0xff)
-+		if (address == 0xff && !value)
- 			continue;
- 		if (address == AW88461_SYSINTM)
- 			value = 0xffff;
-@@ -351,12 +351,11 @@ static int aw88461_music_profile(struct aw_device *aw_dev, u32 hdr_version)
- static int aw88461_load_profile(struct aw88461 *amp)
- {
- 	struct aw_device *aw_dev = &amp->aw_dev;
--	const struct firmware *fw;
-+	const struct firmware *fw __free(firmware) = NULL;
- 	struct aw_container *cfg;
- 	struct aw_cfg_hdr *hdr;
--	struct aw_sec_data_desc *regs = NULL;
-+	struct aw_sec_data_desc *regs;
- 	const char *name;
--	unsigned int i, address, value;
- 	int idx, ret;
- 
- 	ret = device_property_read_string(aw_dev->dev, "firmware-name", &name);
-@@ -365,62 +364,32 @@ static int aw88461_load_profile(struct aw88461 *amp)
- 	ret = request_firmware(&fw, name, aw_dev->dev);
- 	if (ret)
- 		return ret;
--	if (fw->size < sizeof(struct aw_cfg_hdr)) {
--		ret = -EINVAL;
--		goto release;
--	}
--	if (fw->size > INT_MAX) {
--		ret = -EFBIG;
--		goto release;
--	}
--	cfg = devm_kzalloc(aw_dev->dev, struct_size(cfg, data, fw->size), GFP_KERNEL);
--	if (!cfg) {
--		ret = -ENOMEM;
--		goto release;
--	}
-+	if (fw->size < sizeof(struct aw_cfg_hdr))
-+		return -EINVAL;
-+	if (fw->size > INT_MAX)
-+		return -EFBIG;
-+	cfg = devm_kzalloc_flex(aw_dev->dev, *cfg, data, fw->size);
-+	if (!cfg)
-+		return -ENOMEM;
- 	cfg->len = fw->size;
- 	memcpy(cfg->data, fw->data, fw->size);
- 	ret = aw88395_dev_load_acf_check(aw_dev, cfg);
- 	if (ret)
--		goto release;
-+		return ret;
- 	ret = aw88395_dev_cfg_load(aw_dev, cfg);
- 	if (ret)
--		goto release;
-+		return ret;
- 	hdr = (struct aw_cfg_hdr *)cfg->data;
- 	idx = aw88461_music_profile(aw_dev, hdr->hdr_version);
--	if (idx < 0) {
--		ret = idx;
--		goto release;
--	}
-+	if (idx < 0)
-+		return idx;
- 	regs = &aw_dev->prof_info.prof_desc[idx].sec_desc[AW88395_DATA_TYPE_REG];
--	if (!regs->len || regs->len % 4) {
--		ret = -EINVAL;
--		goto release;
--	}
--	/* Validate the entire section before writing any of its registers. */
--	for (i = 0; i < regs->len; i += 4) {
--		address = get_unaligned_le16(regs->data + i);
--		value = get_unaligned_le16(regs->data + i + 2);
--		if (address == 0xff && !value)
--			continue;
--		if (!((address >= 3 && address <= 0x1f) ||
--		      (address >= 0x30 && address <= 0x38) ||
--		      (address >= 0x3a && address <= 0x3f) ||
--		      (address >= 0x50 && address <= 0x6d))) {
--			ret = -EINVAL;
--			goto release;
--		}
--	}
--	amp->seq = devm_kmemdup(aw_dev->dev, regs->data, regs->len, GFP_KERNEL);
--	if (!amp->seq) {
--		ret = -ENOMEM;
--		goto release;
--	}
-+	if (!regs->len || regs->len % 4)
-+		return -EINVAL;
-+	/* The section lives in the devres-managed copy of the image. */
-+	amp->seq = regs->data;
- 	amp->seq_len = regs->len;
--	ret = aw88461_apply_seq(amp);
--release:
--	release_firmware(fw);
--	return ret;
-+	return aw88461_apply_seq(amp);
- }
- 
- static int aw88461_hw_params(struct snd_pcm_substream *substream,
--- 
 2.53.0
 
