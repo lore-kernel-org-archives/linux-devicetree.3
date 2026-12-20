@@ -1,68 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783670;
-	b=jLTbv6HLXZo+k8o8be4goZo0u1liwIRV9OwQ/cezcxckHPngNcaV2zhNvIxIFpy54LNm
-	 NnH5/XlvTgtc6j1LS/ESEFQa4zqElBXYKlbNDopn7ZDRrQ8jamGS6h4u0pThjtaivk8x6
-	 0DA8bheccU0xJ3opq3NHKLOKYpFlnAG+cNIBDrGFfVHFW3upoG6dvNFC1UviNbLw1kUed
-	 v5mja68ZU9dMK/QVvPxqaHm0+mPO+9Xjyh9OMW8DkOTSZ9Vkkv8lEDLEWzPjub0WVxe0R
-	 g/VXwqyi1rLLEE93SZma2ycwehWDmWBSNhppMzBzz4Jdfni6W5qEaya2DwsepUGutfg==
+	t=1797783777;
+	b=mFPc8fjzAgSby5GkSNynk3cUu9aDvTudlAIF4BwD1qQ+mEQ+grj4itmNPu9x4nSWj4ph
+	 iaN3/8dByQmpNIdqO32NAa9C4dn/iK1JW3pxqCVT8Yn7+eYHWnNhkmOzrSK7+3wOGx4nK
+	 w70XD4RZVuBrXxDyHgMHuQSdfQy0YCh9159C6OwByL234mgosYQbLV9WD9X5wkhNJ4B0b
+	 hb0Eh4BVBowE3hrtnTjcFFnssO+4xnyVbmJSGW62mxqCkSvtLF3UWqR20xpD1SvgWTB7R
+	 +tNuL3RT6zw0UPU6I7MM1bFBt6guxCQDOyepqeZWg8EzkT0M5u9BO0TnHwDfjoX+tPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783670;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VAmZJu+JZXVVfHUX+cKKAWQctgBuQHl0DevrLYymPdE=;
-	b=wyXvkYFlr406cN0EYOk/TUOaw0kBejhHgKqQ3NZETQSc+r2rwnwTzHFQ1JV901EzaaXe
-	 If9YZutN4MX8FbPEnXdymg+1pdb8WVpDr7UjZCkOe52bEWIwa5C90hiTwkAFpqOjxJKTF
-	 Z3YYTJ4C5f5FyypoAMEUAwMeprm9PmofRzfGAZ2FqM8L2TiG64nTZcc+7c7JaO6THDNBk
-	 utAZ8tDVcHkd7meUiZkIBwHmQMraANpSYQ19ZjVQrZf9QflNzK0fhNgkczSTEmV/dGz59
-	 rtDoHZbbsAu7n5q7UucltmBjZpVQDYfxBvMHKjWKCvmjYpnWR0TDrZae++AoONXTrbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783777;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
+	b=LQAOtGfbey0DEug2hBIiJMm8mXD2qEBaG3ZHYqivxkJ0cuirdJqvhMBjsR5jsg3CaLWU
+	 wkGvuQyna31O7WQf3D9ODhsGs4XFbocb85qOrV4YNZC9Q2ux/pKNQOxQ8vkozBgv0YWqY
+	 QnCo+kwVMnxR8eGVUyCrc/OKPd5lSkWWPmC7cW4TaDbml6+OqFyXTEXTREdA4hnRVHUps
+	 4E6JmtxmKiZnUmBN0Is9QVUI1aGQiOFwmHo58+Rldng7aBS5bg0wsIMMF++DY+EQ3qc9S
+	 3Ieljxmy2TU+LicgXfn/XCnkY+Zk4s8kQFFgqN+C9AvAdhyF7QdQ7z5TlvYmRhZ+cQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YUp2rYys;
-	arc=none smtp.remote-ip=95.215.58.1
-Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nTZY/U2i";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B06E606A325
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:21:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B06E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22F9606A32F
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22F9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YUp2rYys
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7i+eVEFPTevjPkdSLcsrG1Im+vdw7qwAMjqKeryCp9o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797783667; v=1; x=1798388467;
- b=YUp2rYys/8JB/NGfRg9+d6LhzukplJNQp0DZgb9uLUlmpa9pOEvEaRU0UGLJxnsc5HSqOL0B
- ST/RND/DZ9YMVhWt7JOcXZmO6is91suZAT7gBY2CM6UpIgN1S5vKeVADRahPhMIzHS96dx1wZbG
- zn+0qUl+gvJwOY4nq5JgjSGg=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9784112fd7bb0e11;
-	Sun, 20 Dec 2026 16:21:06 +0000
-X-Mizu-Trace-ID: 9784112fd7bb0e11
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH] arm64: dts: broadcom: rpi-5: Hog the USB VBUS pins
-Date: Mon, 21 Dec 2026 00:19:57 +0800
-Message-ID: <20261220162034.15512-1-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTZY/U2i
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdab617ee9so1639225e9.3
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:22:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797783775; x=1798388575; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
+        b=nTZY/U2isoSXY2pPBe79APcmT8GFDeIbHgDaaFLRRr0DASH0CfIZ5chK6swU12FP6J
+         LxVmnBg9GvaJtCzZprl1AavyCGOaFhC1S7I3u9EaUVUjME1F5wqgsUFWHayMa+twFMxS
+         DPShpONLVD+tQUpTMBiSmpYOkT4zqKow4tkwEyH9+/5K6hcAtnFO7VLNs5NiJf+31rci
+         MBRmWKEHfJi2JfkVNnDKTmhkAE32Ltc/JWK1LJvQYGbI51mLWJ9MjeWADVE0AlZgMqOO
+         RxNUBnB9bB/x1mAz2PMXRYFxv8pjflcW++tnyrJNwFYBaq28akYMuizwqg+lopj08KX4
+         Qa/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797783775; x=1798388575;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pJXWEA4OOvk7U2+qV4iSdNKXU94N48xUKau88Z8DDZA=;
+        b=aWMxiSYc6gFXmt4lqkLoQM7mh/XWH2+4Vr5yWkAb9iAyvvHYENWLL7ntuBIBdBpDlB
+         vJGSKP76NzsQ5XWOnzHqSNnyDYzIoQUFEM9FtoGLPevMDFWZzclSS+uMYFtxXn4h4zGD
+         vrOS7Gr0Haq8dRBL9BLxI3jEBPaAxcVncYcE0tHy+oppxIPWdVWR7/YzPCYuMKSq4qhc
+         LrP3HQQC8axD6xjvnF0SwsLC0PwvWOa7Fioi95wXdW85RNBZjlGSSdOOCq4ma30oGp8G
+         COOn8aybF6sdR9mcm+kaboYuGUSq2NyRGyKLQU3MaeGc9gGj62AoXulX4YaE2xyu7yQw
+         Yj/g==
+X-Forwarded-Encrypted: i=1; AL+hErGZOg/emeaP7GK3gg2xMRZIrZBo+yOwlQwzFyhe0c3eq8sRS7O9AoEjMjIcOwfC4GfbH/QoOaShqKXS@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDjyLJPTR0a5oxoBWo5WajH4kKw6c9p6eEQAsb1EtAkWt3BWAG
+	9AIMoPrX8zqyDEniJYJnfFRzyNZWMB+c8fgCDVtijtszgopbJtxg528c
+X-Gm-Gg: AZFdTZc/KmWbDLZIU//aBtuv4fPEESJ0/dEra+KwcE+Y78dSIUPkSQpZy/sNKNAc2wa
+	Wq284gGxVDlz1cxB77fbmtVbYI4yo3jn79gjIqAqUAiQ1iwOqQYMKNzzitEy+YsBvnPaqvNjBQX
+	oIMUXBbCVeZe6is1CY9D0hv+fbAvQ1EUMxYGybugTHc5I762QKxmcgmfOSI02FYOBnkY/pW4oBH
+	lldWFCGB1R74wX5NkMaSnqpYB+DBawSp31reUzmx1RR6VRDpvBAuIn5mxcTGoc+30jPxqdSRqE3
+	zUu2LV9JgLYkqa109sYoBw2dJWTcBGPkYK9ujBF1LzQK48+CqHGpYOoAqKMLKUl/6LH/62CqZSJ
+	KUrGYHV784yUvg1nAOjyPg8wJKougAK7Ib7qMy8yI2MlrCKFIe2OnWpSI2eqVFbHXeIOlf25lCj
+	R/mikca2ORfCfvJxuZQz3NckV9yI0QyxBRqWuMfXzi5m83hT0+kQFHoQ1WwjSbutJMGet/Ew5bK
+	3qi5gkmb6/sXQowrXkeXjLNmx6ahBqY+ts0t9rsoa4FC0FsSItnjZXeYtBYo/ijJVHsEcyKhmyZ
+	enwd03BqScLLf37mkcYgX73jvnKTUSDWbQgy5odWAUmfFO1GhpXpEP0B02i6JIg7XkPFcdlvFAH
+	LZWDLGBTb1fiG0QnT+BFqBvZPAHTpaZ+dWoM=
+X-Received: by 2002:a05:600c:83ce:b0:4bd:9169:cfd4 with SMTP id 5b1f17b1804b1-4bdb2482114mr70752355e9.0.1797783775055;
+        Sun, 20 Dec 2026 08:22:55 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm65961625e9.1.2026.12.20.08.22.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:22:53 -0800 (PST)
+Message-ID: <6d756165-4d7a-4878-8be8-29d1b02fee0a@gmail.com>
+Date: Sun, 20 Dec 2026 18:22:51 +0200
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,55 +91,21 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] pmdomain: qcom: rpmhpd: Add Camano power domains
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+To: Aditya Choudhury <mail@inferno0230.in>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-pm@vger.kernel.org
+References: <20261214-camano-rpmhpd-v1-0-1bb34ea7914a@inferno0230.in>
+ <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
+Content-Language: en-US
+In-Reply-To: <d84755a6-9d1f-423b-8bd1-cefaeeef82f2@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The vbus1 pins, GPIO42 and GPIO43, are used by both RP1 USB host
-controllers, but only rp1_usb0 claims them. When the dwc3 driver is
-unbound from rp1_usb0, the pins are released and every root hub port
-of rp1_usb1 reports an over-current condition. That disconnects the
-devices on those ports until rp1_usb0 is bound again.
-
-Let the pin controller hold the pins instead, so that they stay set up
-when either controller is unbound.
-
-Fixes: 70bab1937e39 ("arm64: dts: broadcom: Enable USB devicetree entries for Rpi5")
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
-Tested on a Raspberry Pi 5 by unbinding rp1_usb0 through
-/sys/bus/platform/drivers/dwc3/unbind:
-
-- w/o this patch, all three root hub ports of rp1_usb1 reported an
-  over-current.
-- w/ this patch, no port reported an over-current.
-
- arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-index 75b262e292cd..1273916bed51 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-@@ -64,6 +64,9 @@ phy1: ethernet-phy@1 {
- };
- 
- &rp1_gpio {
-+	pinctrl-0 = <&usb_vbus_default_state>;
-+	pinctrl-names = "default";
-+
- 	fan_pwm_default_state: fan-pwm-default-state {
- 		function = "pwm1";
- 		pins = "gpio45";
-@@ -129,8 +132,6 @@ &rp1_pwm1 {
- };
- 
- &rp1_usb0 {
--	pinctrl-0 = <&usb_vbus_default_state>;
--	pinctrl-names = "default";
- 	status = "okay";
- };
- 
-
-base-commit: 5922e72ae0d52c4776094ec1068993d1f1647697
--- 
-2.56.0
-
+Sorry, this one was meant for the interconnect series and went to the
+wrong thread. Please ignore it; my reply above is the one for rpmhpd.
