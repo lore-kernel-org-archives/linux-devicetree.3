@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797758162;
-	b=EJNWCGxt7JoO2yPDk9y+OcsM7eO6+K/FniOktAiBFzwbBUAH9Hm+XdwNWvKcND81zFrc
-	 grpuSTnl/V1PUceWTv121O5shx4/QWL3HHoMR5KQOgvofb7237HF+6BIafSVDUkaPC8JV
-	 QgnIbTHMhvZLCZxRNUHQt5H6XNLKnLLf1mtR17irjsdnhCCa++4WpYuWFu11OMJcOHKDK
-	 XQiua17SuzmUIVkZbC59ADgnX5gR7sQHySUeLdUgeyNZ8w2YuXZQB/nkdC9YHxjvqakYc
-	 3lqJur+GGrCUo2W/sDVmxXJzIeXFXe8tuyB0u2GD24I6PYBnJDnXbiPMQTi+kLEPXUA==
+	t=1797758226;
+	b=q5uG7SPG2UGq0k+QMSyJgQeWxVQ+3x4PUZXpcBVZ2skRplwH0Yd8DvuZicXMhkxHKU5D
+	 y1Zd480hNFskJ5LeYl0aIkvBpCBLeFlnF01rWi+jhj9Rv5EAuFoCZSOhdt9g+ZBw9Em41
+	 E+lduZ71Lso7hvH1z8RnHUMYyreF4q0NcYFJpU8fbyDjvv1fizDB9VljOBMVqeOU5yzn5
+	 DtGLmA9Jl1sVWkZBTfUWytrsSI/biCBo062aCteD9/T3WuKqBGaTyKJSDdlR0w9wka4y8
+	 iRRbbZfxlV8A7XL0t/lP4kP7KpKspqHmuZp87OjDNQuTCLzI5cEpbCmekOIwDCcvBeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797758162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758226;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CMDfsaqLZUrG+s9rzLqBJ6UOGajD5u0YiXssKS6l9mw=;
-	b=qE4wSrZAIqYOsZDxX+YtnmqTHkafwVYWHtydgV2Q7EvufiwxK3Qb10CPDVibNO7LUe3C
-	 tsFpXthghN/4BMVwm9tPLbMdGuhulSXdtyQ4YwxSGkqApY/xXJLmxweuY6mQFiAtc0guv
-	 xauJxnUcCRpzYGkoeVuk4TThD5MDGgbvQ69jTcP/UjQLFUA7HI3gI8fpPYIoTaxG+qg2x
-	 81ED1ffkqajVv/dMCff8AEP/ZaWfeQN1TjKyD1pl1c+hZnfgF7qVypRraQomPaI6dvjXP
-	 ZQqSgEr6+9ks/BXjB/0rD+lNDwX/psJjLoeh5yftxXaTf+vYFrGRfZ6/yOZJo/QTzCg==
+	bh=aik2jBOvkgF7Rh5chhUmukga5cN+mZnurMCoHx+Jz5o=;
+	b=2DI78y0h+htgr81YcrpfuzMx6rT4swqSt5X0Anh7lr69pYVl00UZeozNFQxCP37M+gEn
+	 h06pgnDqepBgVdaMMebA/ZQof6N5x9Lq3rIipygbBsuk/FZNFLuB5Z/AYo4WJQagNh1fy
+	 IwxlWg8opui6nuz6OocFlsaZaZkpFKXu4i9lxHWHAy34c//ZRGL4prqzmyZfus8mYS65E
+	 9ClqB7Dwo585y+oQQqnrqCj1rkoqSuz3SwpjIV3DPc3WkFXPvbTamzFnrTkqSuxSfra5V
+	 96/ZBeMxKYL/47Qh8elIk/ITFAhHjc8vmnx9ZT2XG7lzfwo35gALb871S2IOGqer/pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qarmkp6x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHfqG5GD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4925606A31A;
-	Sun, 20 Dec 2026 09:16:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DC1606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 09:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qarmkp6x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2372B1F000D9;
-	Sun, 20 Dec 2026 09:16:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHfqG5GD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70BF41F000D9;
+	Sun, 20 Dec 2026 09:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797758162;
-	bh=CMDfsaqLZUrG+s9rzLqBJ6UOGajD5u0YiXssKS6l9mw=;
+	s=k20260515; t=1797758225;
+	bh=aik2jBOvkgF7Rh5chhUmukga5cN+mZnurMCoHx+Jz5o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Qarmkp6xCMm6ktbNBpRHM7wBEnYo+FwZNZsVkpaHOB/bC4FtNkZ5RYPXXYDMnGHBB
-	 ONNECHEwMVhq8VpEZQiQlEQNYFelO4yDx4jpj6+ToBbScfWX6I8edcCEtYUHoQA2AF
-	 oezslv3RrqcFZZtjStAWIUoAWTpp8hWxKDX00S79nRHNmmoQtFjztj749aiIDspP7W
-	 HZTT7G/2O2ktxu9IfolJoYHH1S4qMWT3PrGd1U2gEA+1Va55Bs+zNoi/QxtAHFWWSF
-	 DXyUpmZYQ9oVaKB4cEoDs7mjS4Iipjpku0CUVWelomebCWQajvv9YRhOPHmTZFFBvU
-	 0UX86kr3vl+kA==
-Message-ID: <sashiko-outbox-280208@kernel.org>
+	b=oHfqG5GDdF5tNVT9F8eFLgDsNCV5w0w9t8Z/I5PPNXgBFbD4KQn+SI5XzQZyJ1XLt
+	 8ptN+NK08yUoUm7U1HXoBo63u4TGi5nS/fZ3yfew/beWqCcVnM0fZ9hGbjsR7YNLhG
+	 YrmrF3gP2vRqtvXHuoUD9SHy5smqPQLCyne+Kry5/ufGptMFHK1Ki5gi2rv2LTWSvz
+	 2qW9EnXjgpxFHosNE2X1Gu/JwBjO5+0x1XnWSx8l0DwpwlwmePGY6vOCBmSz1WVbzH
+	 4lzXrDZK0UFew37fNRY/C+4vB4fwxXojLqwyw3LsMIfvaTp7umLcXJKcrfJkrATlte
+	 CfbZC2HkNdv4w==
+Message-ID: <sashiko-outbox-280212@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] dt-bindings: phy: samsung,usb2-phy: Describe
- Exynos7420 HSIC
+Subject: Re: [PATCH 2/2] regulator: Add support for Samsung S2MPB02
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v1-3-42e5517ef001@gmail.com>
-References: <20261220-phy-samsung-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com>
- <20261220-phy-samsung-usb2-exynos7420-hsic-v1-3-42e5517ef001@gmail.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220-regulator-s2mpb02-v1-2-5159300e96fa@gmail.com>
+References: <20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com>
+ <20261220-regulator-s2mpb02-v1-2-5159300e96fa@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,92 +60,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 09:16:01 +0000
+Date: Sun, 20 Dec 2026 09:17:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: phy: Exynos7420 USB host/bridge clocks placed on
-  PHY node
-- [Low] dt-bindings: phy: redundant clk suffix and ambiguous phyclk in
-  clock-names
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] regulator: s2mpb02: use named initializer in s2mpb02_i2c_id
 --
 
-commit 313f7f1d0e627d4c43427c4272780a6f26cd62b0
+commit ac4378c0e0a5a9a32c3cf8de2d2e601beb8d6ba5
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
+regulator: Add support for Samsung S2MPB02
 
-This commit adds the samsung,exynos7420-usb2-phy compatible to the Samsung
-USB 2.0 PHY DT binding with nine mandatory clocks and an example node, while
-keeping the two-clock interface for older SoCs.
+This commit adds a regulator driver for the Samsung S2MPB02 companion PMIC,
+registering its two buck converters and eighteen LDOs over I2C.
 
-> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml =
-b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
-> index 7db7605a82e21..5a6768b1e404c 100644
-> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2=
+mpb02-regulator.c
+> new file mode 100644
+> index 0000000000000..9011979db4b1b
+> --- /dev/null
+> +++ b/drivers/regulator/s2mpb02-regulator.c
 
 [ ... ]
 
-> @@ -32,17 +33,34 @@ properties:
->        - samsung,exynos4x12-usb2-phy
->        - samsung,exynos5250-usb2-phy
->        - samsung,exynos5420-usb2-phy
-> +      - samsung,exynos7420-usb2-phy
->        - samsung,s5pv210-usb2-phy
-> =20
->    clocks:
-> +    minItems: 2
->      items:
-> -      - description: PHY module gate clock.
-> -      - description: Reference rate clock of PHY module.
-> +      - description: PHY module gate clock
-> +      - description: PHY reference clock (12 MHz on Exynos7420)
-> +      - description: USB high speed AHB bus clock
-> +      - description: USB high speed AHB to AXI bridge clock
-> +      - description: USB high speed AXI upsizer clock
-> +      - description: HSIC PLL output gate at 480 MHz
-> +      - description: USB host clock at 48 MHz
-> +      - description: HSIC free-running clock at 60 MHz
-> +      - description: HSIC PHY clock at 60 MHz
-
-[Severity: Medium]
-Do the AHB bus, AHB-to-AXI bridge, AXI upsizer, and 48 MHz USB host clocks
-belong on the USB host controller or interconnect rather than the PHY node?
-
-The HSIC PHY is a small MMIO slave without a DMA master, so these bridge and
-host clocks belong to the USB 2.0 host controller path.  In the same FSYS0
-block in arch/arm64/boot/dts/exynos/exynos7.dtsi, usbdrd carries its AXI
-upsizer clock on the controller node while usbdrd_phy only lists PHY clocks.
-
-Placing host controller and bus-bridge clocks in the PHY binding to work
-around the single-clock limit in samsung,exynos-usb2.yaml freezes an
-inaccurate hardware topology into the DT ABI.  Should these clocks be
-described on the USB host controller binding instead?
-
-> =20
->    clock-names:
-> +    minItems: 2
->      items:
->        - const: phy
->        - const: ref
-> +      - const: ahb
-> +      - const: ahb2axi
-> +      - const: axius
-> +      - const: hsic
-> +      - const: usbhost
-> +      - const: freeclk
-> +      - const: phyclk
+> +static const struct i2c_device_id s2mpb02_i2c_id[] =3D {
+> +	{ "s2mpb02" },
+> +	{ }
+> +};
 
 [Severity: Low]
-Should "freeclk" and "phyclk" drop the redundant "clk" suffix?
-
-Documentation/devicetree/bindings/writing-bindings.rst asks to omit type
-suffixes in clock-names.  In addition, "phyclk" only differs from the first
-entry "phy" by that suffix, which makes the new DT ABI ambiguous; suffix-fr=
-ee
-names such as "free" and "hsic_phy" would be clearer.
+Should this new struct i2c_device_id entry use a named initializer
+(.name =3D "s2mpb02") to follow the I2C subsystem convention?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-phy-samsun=
-g-usb2-exynos7420-hsic-v1-0-42e5517ef001@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-regulator-=
+s2mpb02-v1-0-5159300e96fa@gmail.com?part=3D2
