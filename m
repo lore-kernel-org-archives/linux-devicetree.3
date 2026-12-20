@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777889;
-	b=dkrg95nmYp3AP9Smem5PI4jvf6q/zV9W6dBIYfrIiVPZDhPXCMYKuIRIcZcT1ZmHlECo
-	 54/uukQmiyaMsDy7RU1JcQxnUumEoWW/pdxh3F83rPctm9AXSvfWi3/CxBZD3yDcvx5qY
-	 M12Sb1xSMaYc49gbT1W+B6843lrGTItISfOIrn2BG8/94i1sf2l5QtHEI1uURH9Qzn1/I
-	 RczZ/C//WustVzwOkRbGOEYovjLhZIFP+G0irknjkYXGEvUYV2DP+r5aHa2woZqjjjs1R
-	 vQy3g56laSIk0YvSQk2TjlAV3yldeqynLbThIl3zwhhWgELCOyJfX6GW6ed97E2uQ8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-	b=pbV8O8IMqKTb/V3x5nzukne9yHASoWEhJAVLzSCBlZz1jSWSz9QbjJRppELi+/D8Uwyy
-	 X/hl0T6qoGhIR9aQcrVlCZwdpbJjKpo7cHGqv0Ns97HR4OusB0GZvhyt8+PaNENNUp+ey
-	 bEsIZDg0xqfVgu5G6u+2QliJqF8IKoqpBDyL1RmLg08RaFA37P9kD1uN/ZBu83xV/IcxB
-	 LYewvz7snYxmj4nLRWLanYQFhCdpBMt85Xq49acKBsUTWXCJmqMyy7u90tq1q+8B6G1gd
-	 QNPhlbdzm8jNh40aQAXW4fmI3qfgl8DUtR18PNsIETbfedkz7vrA5CcxME4isYGK4uA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=igEVNZlt;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797778445;
+	b=0v5bNQ5ZaMtOJG4glLzBw6Ur30IYsJjhd31DAoJfd1PCrrBK4hKypDmGH5ybRrW4ev2Y
+	 uPdSirBq87zMyR8BG8VCPRLgSy5zt9Vn8+EMYutVsCcqjmjrab2frVBIB0EY/Jcjoe6Oq
+	 ADn8wgVtLJ4kgAjqurBnIbJZo2fbwhF5TrRpRkZIytrSpq0qCwQYJjnLSYSYn4H9WIIGe
+	 TVL+SunZRglTagZdcFopkBVrWPxbbiX75kjy9sK4kmVGj7j2b7BZ7DGOi98VD5jzNrbGR
+	 +Pi6JakrG2yUuO/k4kzgmncwXgeWf9cU4KhDvcSR83kK4UHc6Zg0nQdmO4CYUds0gtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6Du0Hdrx2HPFn1H3daRP4REnzvCZ8dg11dtz1ONyY3A=;
+	b=V71Z5vySdc/azi+ZFoQMLiwnR/f/l2F4D7vyxqMqK3I8fMZbhvf+C+uuc8FYE3hQqZWN
+	 UZ4aK/Z6H1Le9F/WxJao01Qfin9dXJ6qbwcqGW5N4gzgAztTvVvIaWrUsHg6DMzN4Mv1k
+	 FxEKfwLu/V08ShHE2hO+EXwHSvfqiUi7uHsjwhA8UopJ8+tR7IygF4M+j/DhDO1jhd2XH
+	 45Q1P9zuFlUzDUB3I+SOtYFICPkvetQbNA5IEnbtlasFOd2B/olSGGYRp8XGuBKY6DZnv
+	 GbWlPj1gco5skEbe7iAOL8MnlpVsJqdcCijPQJ58/7U7zu1kKciQeJ7rS4msmNaEjNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJCw5KTe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69D2606A31A;
+	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJCw5KTe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797778444;
+	b=LI3VmxOFcqPPXsaJfwziOwl/GjreDpuRnHVQ6cVWZ/QPJ4JUKnIdbBSiIRl2LNojfMwW
+	 RUdmJyygeexgwzg6eRGHjZrcnphkvGmv8+neiGbT/Vi/ZiDkQmkAFJCo3/87z1B+Dcwn7
+	 ZEYYUXLx9BoUGWNEwKT8N11FvKyUqoUkU+ytYFLHQPq61ADDJ3rzEoHGL98/Nq6/MCYO8
+	 Shntqx++Yd8U5zmc4+s07JVuJcKxtQ3bLOhfW7p1vEh9zQZlr1yiXNeh1ztqRxnbh8qvg
+	 X8Vc2grWwdWhYGYlOM2vUT3K8Ucwn77IshyX4x0EHhn3vmyYpSyZ93KKV0edJkoRVhA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797778444;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6Du0Hdrx2HPFn1H3daRP4REnzvCZ8dg11dtz1ONyY3A=;
+	b=ccjLSyl2MIHGF2WsKW75H7Fjuo+x+JBLBniat+kJ9fAWMNonuLi60KHtmoD226W6hsFi
+	 FdUESOXt6rzGEA2WvezZIEN99kNthQKiSjJQGKZwEY0u2/pp8ekec+9mPJmD46Qf54KOT
+	 QHQc0m2JBwCyF97vu7nvY66MQGS1b2m+Gs0ir6RZdMxpDx8I4rRpPTZodYJI/0mNFJ+Ri
+	 CJYWTg0ouiHZdSR1yoNFipPA8rS7TdBpvm5WjBvCATIsJ9tYh9/ncrrkJ4KIQlxVO4sRu
+	 Jg4ip0jiqxszI8P5XEYQl8aVDAzjdy5eJGqXjWdHeJOZxX4Iv9kGw3agzTjfzhy7pMg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3A3606A325
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 14:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3A3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=igEVNZlt
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so29414025e9.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 06:44:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797777886; x=1798382686; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-        b=igEVNZltRZHwEt7yZmQAnQU4K2Qxu0nY6nxnV7exRC+9AJROoFqFfMeLQQlC3LNX/K
-         SKhYRafqBZoQQRR5FiZubiGKN+BRu2tHozYFMzMl1TKph7WS4bAWpHZtCgwyh1GLVSeW
-         xKtaONrc2epl4bV4JbmUde9kw3++b8xS1196aSH8MX7BXxI6w2OZbL93VWz6tDEY/wpO
-         D1SiYisTMbtBALyGHmMqtI1IJv50nwnxe8t9qXMOnebnV7+8/D1+a0vIPDM/VCA43FTe
-         qpyQeNkhhPjPBStNZDy6wn9HoPsShbwrsd+9K6HlMs26GZ9w/EH9KwQkkloQkYK/4+JP
-         sN5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777886; x=1798382686;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QiVhCGoJwJqHHU9//L7EJxy0PkvL/+hjL6qWdn2kHcA=;
-        b=PB8PFuxSaRjjdyqeq3vBVgksX4SUQQjQ5bg2M0s/jhunrR1l6h17s/ROTo8UxzQ+ba
-         JJeNOVOmHmY/MNnhvXdt0N2lmVm9Wucj9HKzomg0P1P/v/Jo/YERMJdGVXc2f8lSRmnH
-         MxKeTCVXqb90zJ9nxAXqgKHGQAh5Z7iOSdaqwC0tfdFfqlqyOhfwiA3p+gi35JMB3Ki4
-         m+uyZfeJrGfVHlsrmTpKm97GF3UfrW18o59mZ/UG+MRy1XR+Ja8pP4G8o+vr6/TYDQH0
-         7sAgdL2ctdUFx4Zb3ENnY5CWkuv15ITNXPqYMHIQbB8zj32ckv0WHYHdL6sl8Qj6Vpwj
-         oMfw==
-X-Forwarded-Encrypted: i=1; AL+hErFuJe+ZC2rmItUEmX8gYWn4m0DElG2MkL0VdRPtpoRN5VfWweF94qMbMKlLM9lvUoI5bGi9jWVWZcty@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKZ1pCaRV+Midv/V5fNbmY+oaqz5TyEnWafksTdsun3j92w3d7
-	Bcg3qbZsHyuB1yAaj16hfggymLTlHV8WksJGYCcSFP7BUy4+tf7DSnSTRFM9ZVxi+IM=
-X-Gm-Gg: AZFdTZdSliwwtlMGZXqiEIb7y84ugQl45x4HyEyyRIx14foDeLQd7Grne5mzqSDUL8Q
-	B0fZQti85IxmHj5v7xajC1RLDBlggtfqPaEnsxj93IrQywr+bxl6gnmKKEUWE3es8ntOg0Wq4QR
-	Ha7v8eRWHKCO1UMn+maXEZrT408+mwcVntWbvHq6qH6lm21H+ENJihx+Ig6CgZxRdTnj7Idnt6E
-	Z3IbveU4loqqQUUjLdPm1S6CjyByjkmUm6y+/NXpSIIb4dct0oedjVNw+M9R7topXoGCOXORH58
-	nslLWoH8Z9DDw3hYb2LJex8qC/sSg9HrTzFvAZyvp1w9+LFMe2Mr5xWcGtmk5N8Fegby7pZnaEJ
-	DKXHJla0sySSO4WQoATzYJ/Zi59yT3JuvF4AJ8pu90v02IBhYVJYOvqUnln9k3wdmxuAJgEcdrH
-	pD0DnhsXG6I4yBBT7OplrXYYkpL/1WQfwbadhlwWNqX9bGUKLGxlkUonP2zfqzrur2BvUtR2Dh5
-	b1Xy1mkXo7Gb+L1BJSmF601db+u+MrreGrzpzfLCreuQNS4NRNXECabLdsRCIehJ9jTlkEpXwfF
-	Fh1K/pURrempS6SzcVgFwIjueGXsj/vY0kjS73Bk3FU4QVajFcQdC2a3Itjd3vOWvl4zUQ==
-X-Received: by 2002:a05:600c:34d6:b0:4bc:30d2:eaba with SMTP id 5b1f17b1804b1-4bdb24f089emr79769485e9.3.1797777886654;
-        Sun, 20 Dec 2026 06:44:46 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm117707465e9.14.2026.12.20.06.44.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:44:46 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Valerio Setti <vsetti@baylibre.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
- <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
- <khilman@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- Valerio Setti <vsetti@baylibre.com>
-Subject: Re: [PATCH 0/2] ASoC: meson: audin: extend register range to 1KB
-In-Reply-To: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-References: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-Date: Sun, 20 Dec 2026 15:44:45 +0100
-Message-ID: <1jmrq02eqq.fsf@starbuckisacylon.baylibre.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 413D81F000DA;
+	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797778444;
+	bh=6Du0Hdrx2HPFn1H3daRP4REnzvCZ8dg11dtz1ONyY3A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AJCw5KTeubyp0jTmJoZ517YZO5CiQkSBmdd8wjmwX1BtwSs3OCnuI42p2IcbkJiFq
+	 VjfYGf12dsvdKs+fyr+8VPgjd36MSExfuI+v4yMlKLs7yx78KML8Oa6khGQoCfBMN5
+	 qCsiDjj1ySaeK40x3F8VpX+GgRsV9ZdSS9CzDsWhsdusyP0l+D1AlRnwCTlVAvuv+c
+	 OHTzQqGsxZ+HnsGh63ugbl+DLZpgLpyIZrza7Pz/ccGJSjeifn9ScWnyiijMh544YU
+	 AtEd118ray7km7bUCE3Q/SekLsCa0Eh5u/FrxpS9vZkDeKVa9e8Ank+VRCA3Hg2DQL
+	 bNFFNl3EzqkbA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C030A55CEE;
+	Sun, 20 Dec 2026 14:54:03 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 14:54:02 +0000
+Subject: [PATCH v2 1/3] clk: samsung: exynos7: Keep the PERIC bus clocks
+ enabled
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,22 +83,83 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-clk-exynos7-peric-mct-aud-v2-1-391eae0b2f32@gmail.com>
+References: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
+In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
+To: cw00.choi@samsung.com, krzk@kernel.org, sboyd@kernel.org, 
+ s.nawrocki@samsung.com, conor+dt@kernel.org, bmasney+clk@redhat.com, 
+ jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org
+Cc: devicetree@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778441; l=2136;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=6qXo92+qwMHE4ytN+ROvuHtRn0PGsWfs7hfw4uzuLGg=;
+ b=KxzY7hl5yiJ6Gi7gkmT7mDkT14Ir78+1oX8CU/X8zseAX+wk3hYHQvntTOWJUsAx/h2sBJqbe
+ bZ+58+AJv4LAgrjVNX8S9HQh9hsVTSN0lig4pRFRwFqUOsVUJOZV7dw
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Thu 17 Dec 2026 at 11:53, Valerio Setti <vsetti@baylibre.com> wrote:
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> Following an offline discussion with Amlogic engineers, it turned out that
-> AUDIN actually takes the full 1KB range, not 0x148 as it was originally
-> proposed when AUDIN driver was introduced [1].
->
-> This work has been tested on 'broonie/for-7.5' because [1] has already
-> been merged there.
->
-> A big thanks to Martin for the help in gathering this information from
-> the Amlogic team.
->
-> [1] https://lore.kernel.org/all/20261018-audin-v5-0-4b8cc13a1b22@baylibre.com/
->
-> Signed-off-by: Valerio Setti <vsetti@baylibre.com>
+When a PERIC user mux selects its bus clock, releasing the last
+peripheral clock (for example, when suspending a UART or I2C controller)
+can propagate a disable to aclk_peric0_66 or aclk_peric1_66. The next
+register access to that CMU can then hang. Skipping unused clock cleanup
+alone does not prevent this last-user transition.
 
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+Keep both TOP0 gates critical, retaining rate propagation as for the
+other bus clocks. Include their enable register in the TOP0 sleep state
+so a restore also covers the two gates.
+
+Fixes: 3f54fb1e09da ("clk: samsung: exynos7: Correct CMU_PERIC0 clocks names")
+Fixes: 33b8b739ef5e ("clk: samsung: exynos7: Correct CMU_PERIC1 clocks names")
+
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ drivers/clk/samsung/clk-exynos7.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index fe0fa5b..c3fd207 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -264,6 +264,7 @@ static const unsigned long top0_clk_regs[] __initconst = {
+ 	DIV_TOP0_PERIC1,
+ 	DIV_TOP0_PERIC2,
+ 	DIV_TOP0_PERIC3,
++	ENABLE_ACLK_TOP03,
+ 	ENABLE_SCLK_TOP0_PERIC0,
+ 	ENABLE_SCLK_TOP0_PERIC1,
+ 	ENABLE_SCLK_TOP0_PERIC2,
+@@ -334,10 +335,16 @@ static const struct samsung_div_clock top0_div_clks[] __initconst = {
+ };
+ 
+ static const struct samsung_gate_clock top0_gate_clks[] __initconst = {
++	/*
++	 * These clocks are required for CMU_PERIC0/1 register access.
++	 * Keep them enabled until runtime PM can manage these CMUs.
++	 */
+ 	GATE(CLK_ACLK_PERIC0_66, "aclk_peric0_66", "dout_aclk_peric0_66",
+-		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_ACLK_PERIC1_66, "aclk_peric1_66", "dout_aclk_peric1_66",
+-		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 
+ 	GATE(CLK_SCLK_SPDIF, "sclk_spdif", "dout_sclk_spdif",
+ 		ENABLE_SCLK_TOP0_PERIC0, 4, CLK_SET_RATE_PARENT, 0),
+
+-- 
+2.56.1
+
+
