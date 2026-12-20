@@ -1,89 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783658;
-	b=HupGhnMHgL/ShUEETpfhi7DHpxrEs2Hmg1KZWm+y648B7qUuX1cYCr7bfBfdilsooRNy
-	 5PhOtRZSS8mHUI/zDx1lbEQ9lzQOsvPHpbbfueVuavt7Hr4e9MggZHRnCdyO86XJ2ocvh
-	 Z27UaXc/TI48BIGbgjhGj5XWkW3ANH9FsXLOUIUrSdZfHWZVJRIro0fVjevsnixGWs345
-	 Xgz44dY10ILFiCT9ZtsctQWBEx4nXY2QxiQRF7NdqkwJTd0rHRCqsZCe+PKo7jspxx3Wi
-	 QKVnLnjcwP+voM+JhLlh+yhdauVC9igFP0gpGIho/IeXkQXWKVuHZG0XDBTEslA9I7w==
+	t=1797783670;
+	b=jLTbv6HLXZo+k8o8be4goZo0u1liwIRV9OwQ/cezcxckHPngNcaV2zhNvIxIFpy54LNm
+	 NnH5/XlvTgtc6j1LS/ESEFQa4zqElBXYKlbNDopn7ZDRrQ8jamGS6h4u0pThjtaivk8x6
+	 0DA8bheccU0xJ3opq3NHKLOKYpFlnAG+cNIBDrGFfVHFW3upoG6dvNFC1UviNbLw1kUed
+	 v5mja68ZU9dMK/QVvPxqaHm0+mPO+9Xjyh9OMW8DkOTSZ9Vkkv8lEDLEWzPjub0WVxe0R
+	 g/VXwqyi1rLLEE93SZma2ycwehWDmWBSNhppMzBzz4Jdfni6W5qEaya2DwsepUGutfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
-	b=lZ5q7xWpyR9QR9Ieau9M2DpY+tf2qMUDrk8wyB7H8QvCt0q7OkmIB1/9LHcUqvS2NFmL
-	 lKDzd6lND94cKHa3qVOVFqci3yzsCxq2CjBfQxHz5k8qr2VsgoLPxZ6UH8AbIExBZgBXC
-	 0DI22/YphCABWuhRXk0NJ9iuV/q5Yd9K+Q4CE1pFQ2ZMwQriGlYeA21RGe/R1I37NisCm
-	 7XuiqMxS7/ggSkpBUsfYDJ+7D5rdGuOvQ5DuJYgt0dlyhLz1VKlAjA1/FNVbBDVM2wxm4
-	 NDjDXUEMocJJGbRdNbrrkWYjIbQ7LW+Fefw9Utsgn/Yb6OiirxxsiP10F4Q2mCTZRKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783670;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VAmZJu+JZXVVfHUX+cKKAWQctgBuQHl0DevrLYymPdE=;
+	b=wyXvkYFlr406cN0EYOk/TUOaw0kBejhHgKqQ3NZETQSc+r2rwnwTzHFQ1JV901EzaaXe
+	 If9YZutN4MX8FbPEnXdymg+1pdb8WVpDr7UjZCkOe52bEWIwa5C90hiTwkAFpqOjxJKTF
+	 Z3YYTJ4C5f5FyypoAMEUAwMeprm9PmofRzfGAZ2FqM8L2TiG64nTZcc+7c7JaO6THDNBk
+	 utAZ8tDVcHkd7meUiZkIBwHmQMraANpSYQ19ZjVQrZf9QflNzK0fhNgkczSTEmV/dGz59
+	 rtDoHZbbsAu7n5q7UucltmBjZpVQDYfxBvMHKjWKCvmjYpnWR0TDrZae++AoONXTrbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6GiQ8Uv;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YUp2rYys;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254D4606A31A
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:20:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 254D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B06E606A325
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B06E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6GiQ8Uv
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb995ade6cso1410395e9.2
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:20:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797783656; x=1798388456; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
-        b=S6GiQ8UvFSjUnQ5Mcxnu3YUe0/oYgVh5D3jDdmYaGhr8T9TKP4iZqMa0+ACjkOzaqz
-         2gfeOJc+8r1T7JaRIgwT/QogIP3Sae8PTYJ7gRL3fBnOjpiybK4PxrFd2o4aQG1lo2oD
-         jDAZy7ChR1WwY+ABhN5WnHZ90SjAKeTCj3c3q/MTBKHKRw/YMTZGfeQDqTHJUO04dudg
-         ebHFqgVHB3xuunQZm1sBBY9MZeuvWgC7zFA/G29rS3yVcKH1XCrDxPbCsZ0pNjZLwR1g
-         15Md3WmCFZ2RKPqzEPHAeWcWA3Mi2/yAn9q5vEsU5WwHjuZy4oJQf7JSH0yZftzooPJT
-         cWUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797783656; x=1798388456;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cO5Lge5GLUh2nkcmOylCM04dm/HqrSs3WBXfJbc2kls=;
-        b=kEuE7Rmgjqfy+Qz64+UO3Xs2dYIyjSGq4RzLt/8w2PFaJF33CzJV/CykYkD9eiTs4A
-         ZCMzoCH+pGS0PkZSEWyCzAcHjVaZ7GNvtWdqUWiLHgc2x4EKqll2E+8KGe3L/3ZwFG3r
-         VkE8l81MKL7ORNDYUupKs/OS//ZBnCjlskmJPc3g25rUJUM2LHZugHsCh375gk1CvOjd
-         iqJhOA3jXS+rEq1BfCJy5YcF86oMWfDvaRWhuEEwyRExZfLHsQw/6KmAp/ZEgAlJMFL/
-         NYPNfqnrxas4C3VMi1HX73wnh2zVX0QfsH4CJzbaOZB7XjgeER1EVkwgKmXqwBmZoWh+
-         fU0A==
-X-Forwarded-Encrypted: i=1; AL+hErFU83jHntBEi0TLmqzGyISI/YI2SzatA3Ttj40OdMnV57P/zKVPfQT2kQOYf+PJmRxcRjnubwEqViN2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEk7MU+mLsL9NmQJPdfmJO+xIA7Y5X8YZiLoH/kByW2abfn7NE
-	tsB+pqVptsXIPBPTj0txvMJ5nTZXQ6r+wt/HffTIsCAzEXi3dMftkmjm
-X-Gm-Gg: AZFdTZdDIfeRP8ZJGoc6D01hoZDZZM9c+eBq5Gz0QHZuGD77IU02Zdw3yMurdO2aOJD
-	6GRg67HNGYvRIVcP0CA0gVSqYeOY5QEypqD48zS+F194Yk9otnsHSUjlHcENwCIXWSsuMDxDqPp
-	F3/ElozR48Enl+ybPGHR+TSGsckRozfxFks6F0K89B2e7HPybFRXaPmWOBJG8/SyW/t8lHUuOUZ
-	gfhelPHbJq3aVYD+htbM6FNL69zfvB3Nq4tIXEhOVKvEkutA+RyAn9GAuW7h33xqukGUUXMU+UA
-	3+durmr4QcjaQcu0u4vs/Lqs+LnnkgLxalok6eRIH5mUQ19Z26u3uZR7ZQHSj1GTisnmDsIXM/H
-	mHTLCqlxUTn70+/BaB3RLffuPfrde9WBNkW0i6Gd6R808cklNLVhZsSbbMRgiEMR6Nbgx86gCnk
-	O2sE3pJJ2RIDv0PLOpNqs+6DYPYcxn5YNgsLRnw5/kTPIAQQFPlbUNmS/Qfl92SaEijjPvgq5qp
-	eBN53e2n6vVswEk83e/B1iH9dU5K2x244cJ9kaiES1rQRnXNha/nAWkNWNsHJzYhNtq/fVzHSfH
-	pzyc7j96EqzKM9RLdpyRgyAJdopSkf1c324kNujdKcb5VAuXtEU1gCk2BnxaGKOJQO1GOxBZsyW
-	pMQOHICrRZPP8gzX6aPlc74wP7xot1XImyMM=
-X-Received: by 2002:a05:600c:a01:b0:4bd:8f6a:97ed with SMTP id 5b1f17b1804b1-4bdb24829ffmr79206115e9.0.1797783656579;
-        Sun, 20 Dec 2026 08:20:56 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm129622775e9.3.2026.12.20.08.20.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 08:20:56 -0800 (PST)
-Message-ID: <cfc6a50b-a906-4681-a1ff-cc019b08c7ff@gmail.com>
-Date: Sun, 20 Dec 2026 18:20:54 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YUp2rYys
+X-Envelope-To: devicetree@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7i+eVEFPTevjPkdSLcsrG1Im+vdw7qwAMjqKeryCp9o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797783667; v=1; x=1798388467;
+ b=YUp2rYys/8JB/NGfRg9+d6LhzukplJNQp0DZgb9uLUlmpa9pOEvEaRU0UGLJxnsc5HSqOL0B
+ ST/RND/DZ9YMVhWt7JOcXZmO6is91suZAT7gBY2CM6UpIgN1S5vKeVADRahPhMIzHS96dx1wZbG
+ zn+0qUl+gvJwOY4nq5JgjSGg=
+X-Envelope-To: devicetree@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9784112fd7bb0e11;
+	Sun, 20 Dec 2026 16:21:06 +0000
+X-Mizu-Trace-ID: 9784112fd7bb0e11
+X-Migadu-Flow: FLOW_OUT
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
+	Chia-Ping Tsai <chia7712@gmail.com>,
+	yphbchou0911@gmail.com,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH] arm64: dts: broadcom: rpi-5: Hog the USB VBUS pins
+Date: Mon, 21 Dec 2026 00:19:57 +0800
+Message-ID: <20261220162034.15512-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,23 +72,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] interconnect: qcom: Add Camano interconnect
- provider driver
-To: Aditya Choudhury <mail@inferno0230.in>, Georgi Djakov
- <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261214-camano-icc-v2-0-50874871a9c4@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Tested on a Motorola Edge 50 Pro (SM7550): all providers probe, and UFS,
-USB, the BWMONs and the remoteprocs place their votes (visible in
-interconnect_summary). The phone boots from UFS and suspends and resumes.
+The vbus1 pins, GPIO42 and GPIO43, are used by both RP1 USB host
+controllers, but only rp1_usb0 claims them. When the dwc3 driver is
+unbound from rp1_usb0, the pins are released and every root hub port
+of rp1_usb1 reports an over-current condition. That disconnects the
+devices on those ports until rp1_usb0 is bound again.
 
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+Let the pin controller hold the pins instead, so that they stay set up
+when either controller is unbound.
+
+Fixes: 70bab1937e39 ("arm64: dts: broadcom: Enable USB devicetree entries for Rpi5")
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+---
+Tested on a Raspberry Pi 5 by unbinding rp1_usb0 through
+/sys/bus/platform/drivers/dwc3/unbind:
+
+- w/o this patch, all three root hub ports of rp1_usb1 reported an
+  over-current.
+- w/ this patch, no port reported an over-current.
+
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
+index 75b262e292cd..1273916bed51 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
+@@ -64,6 +64,9 @@ phy1: ethernet-phy@1 {
+ };
+ 
+ &rp1_gpio {
++	pinctrl-0 = <&usb_vbus_default_state>;
++	pinctrl-names = "default";
++
+ 	fan_pwm_default_state: fan-pwm-default-state {
+ 		function = "pwm1";
+ 		pins = "gpio45";
+@@ -129,8 +132,6 @@ &rp1_pwm1 {
+ };
+ 
+ &rp1_usb0 {
+-	pinctrl-0 = <&usb_vbus_default_state>;
+-	pinctrl-names = "default";
+ 	status = "okay";
+ };
+ 
+
+base-commit: 5922e72ae0d52c4776094ec1068993d1f1647697
+-- 
+2.56.0
+
