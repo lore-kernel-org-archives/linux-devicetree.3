@@ -1,61 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777045;
-	b=gwEx/nfn9vrrMMJSoWNT4kzvNQsCEY7yYrhlFuaDGMQqQlMVD3+gVFnlUrq5hh/vOYb8
-	 v3Aus01ZF4PUf6UocYBODHrvZ3wagWB59RCpeIUVHFPhOVT7qybd5ow08KMJQT/JJ95P+
-	 RNWOtMGo5xiaG7VCZjN3a+b79DZiVAmR39jUGK9ON1MygYlFAXlZ7xhyWN3IDfghGeCba
-	 fwg5lI6D9SRTAELh96J8YhCOPdXAxOts1VVCd0gneCc1gawGFIN0G9UVoNiONY630FH3/
-	 7yi34Huie8PB76WBsffAZcFRlGeT28cGkQAchEYHNGyNBQNFtoEPWBWJE/hr/ummUNg==
+	t=1797777219;
+	b=YYhf/55xNj8yCm2tsf6WRsCiU9NGb1c++lTUwDWfLPlbbhxdifYOMBlFF4pcXAD952Gi
+	 mgDpfTDM2lacVPXiYCAOI+DRk2SyIjT5e856pY5eIIx1qzUR7wJD+6ByxABlksnAIYQfo
+	 VBmOlrIQXYVSKttbjC54MZMgiQeAnHd53toM8JS426hilngBZ8CYXWcxmah2w0lQQT166
+	 8Dr2MQT7B5TbWsFG1qmqMikaR1IMnYTLzq49Jnfh+HMtXGcTgdJSnXD7sOJjGvm/8UWCc
+	 x1man74Ux8Nu+p59hEC2z4X0BUQJHwNJLGf9MRCEm38wLUkbxt9sPUlfSJyDfQx6HEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777045;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
-	b=BCmjW8uMcAuHTLskou3Yw/optKEbn5ZqVNSqFS0bhA1OsDoWsZMmvs1YgyW0ntCXI9Mo
-	 dEcB8b6hvMPmBOUeaPOEKhYRJe1VSJETyl4bUMUeF6E2kkVbqo7FMy+svrBw2R/yu0Hzr
-	 NNFAn0rFHHwygjihlXKsoJghm+XxZyfVr+wz7VrBoiS2oKmSQfJk7NcLJA+xTzWapTwMP
-	 a7IBLLVd1+f3p6/KmZVf4dRncAgY58CJiH7VHtj9GHmYtoZp2WB5FwIWNxfcRoN3WbYSE
-	 6pD76SvcOSULAMfy9S2MPV2AnOLsJwvVt4v0abuhOj+L2sTQu3enRXGkSJn45G06ruA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+	b=nhLu9ZDAnnrfG5VqND4xG+iQlROuJVM2s09gcZ48X3Mc4jtUk0UyNdiuRbn/DQbPjra4
+	 0bVzlaS7Yx2Y8V/O3cbDB4h2iuYDo3bfU1c9YYpun/RKld3DcGESoP3d9T7vDA7P2JzCD
+	 z9WaP6Y6cSsSHNmgOfHYv+fxmOcFeHIivdOKfbyCHtE+bsXJt2McE6Uhr4CYsVPT8e/IK
+	 AX2Msiu3gsIxVNb8k+F2/w5H/wNedoh2EwqkwIdyYduEJdgfvhWlTp6f0+Wun0QpAL4GN
+	 C2sxNm6ejhvsrQqWozijY9KdPG7q40yUqOed/qjzXYbgcJl1pRmWGLduPoZY4xG2EJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B2A/XZYJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jR8vjMG0;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74809606A325;
-	Sun, 20 Dec 2026 14:30:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E50BA606A32F
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 14:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E50BA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2A/XZYJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC91F000E8;
-	Sun, 20 Dec 2026 14:30:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797777045;
-	bh=3CorOS8yGNBXutEOlk5sK/RSS4XsA2UKT1frRZboHvw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=B2A/XZYJEUrUXs/ClrDF/FekcznJ+pJGXy1TOpeRxxcPHNKLJHI48p0ZN9dqkR5Bi
-	 tD1DSgTrtUOpdJvZveMYPUxWWVo9WO3DK1ZNfpqdDz9dGgR+bruI+TF8Yjb4RyTiO/
-	 eyJfq7tjRqdxd+q0uBea1APWk/u3f85RjK0E+x8VCRM8/Q+mel8PTyOFYoVVeBNVyB
-	 G7C+Vr1bQ36THi37Wzkjm79Db79VbjdvahWnyD4lfHnv6IuXuKQ6C6Eo1d1IQr73Yh
-	 jDRR+WMRSym6AXR/O7vh+94IvAjNqS0IdOdnPSorQrYCOaxVlUegPDz/ojzKI4AFhS
-	 na9NOz2Q6Ga4A==
-Date: Sun, 20 Dec 2026 14:30:35 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Cc: bruce.tsao@analog.com, Michael Hennerich <Michael.Hennerich@analog.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, linux-iio@vger.kernel.org, David
- Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v2 4/4] iio: dac: ad5758: add support for AD5413
-Message-ID: <20261220143035.3c3a7291@jic23-hlaptop>
-In-Reply-To: <20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-References: <20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com>
-	<20261220-ad5413-upstream-v2-4-d4ec64d1431c@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jR8vjMG0
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef23c94113so589120f8f.1
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 06:33:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797777217; x=1798382017; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+        b=jR8vjMG0+F6p2tKnox6H4SrnK+PPenyr/TKqAagnjFYe8UOmhqkBUG/HjMXsWfy/NQ
+         FlWp0FZHr7URQVz0EjTyBtQY/RANQwLpycQVuVfDbFDUmlUJqLhYnyBv3stB1+N3srIe
+         xw3ahnfAIRaT75iV1/LM13rnCf4ewJDI3JowJWBBSC04ndT0L4qa6QCqxax08UF/aMQ+
+         y2PTx/G64MBMp1s0+AwrEbf+J+r7zCtwl0IDZaoUymR2iD9jMepw77hgj9QkU0igCwme
+         jypBDkyQYU9D6/M+CwIHqRParuB5haDpzJXiMyQZrQe9BfDqgxG4L1buZivDyIYaeWJ7
+         BtSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797777217; x=1798382017;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+        b=WNd7fXLwVO90XYSPyE4nafQUZKZ56NEYs3lQcPn062qKrtD174GvSDR+uSIEHb5LRJ
+         EzHAH2TqIZ0exyUkS/9s6lb9XI8EMkwhgjPEaF6DEEVuks/bhPXq0CMefyXWe2WCcjYy
+         voribv8PF66dcIFYDnoM7jvZcpvk9ylGs0cLWtgCD3t05A7f6iKR4FGx3UBDp+QlyZAl
+         I/whNp3Ot27H/TjFekV9V+vZSDgQ9HfkMyKD8ghlMhPFWhZ9Tef4sDYZSU9iKeB7viWi
+         3fldJoFy1PVBrmF3ou+ltFvyuYJkeyfCjChDBk/w75d5Nx/YczA3+Y3DEA17dq1tGea0
+         xuSw==
+X-Forwarded-Encrypted: i=1; AL+hErHC6c1rEZdTwRPdDtrqHSEcBxzSiFPjH+/T6IqhP6DeWGjMWC8Gc4ewqja9OJYiyXfiVGySEQE0xZsn@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAkSfl7XKf4EC+sv/Hc2EVoLWMocXf7pALSvutvZrJ7HHfJ32e
+	p1jLOk0zbqJ8sKz+S9opiYXqSxyFrqgiiYaUGXwtU8JZAwPv0wDfqxAUAuSkW7eogkS5wuFAEEN
+	mSBQG
+X-Gm-Gg: AZFdTZeAoebg1lWzA9rXrWKLRbn+S/QA2a7WoXJQFQO5sDeFDsQtIgfTOtPfcr6xfK3
+	iKcGGuOeaEdLjFl+3hkPg/M0oCRs7yUnjXQp/PvyHQ5XoWMhYN+da8PMWH7fVAFBrYNqmfeDBlU
+	7LfwlYxUdYKb6BaoY90e43Zr9ZeDs0NM0ya5NyhGXjKPclp53bNfeSrm1BueBsCbt4Gw9IZpY6A
+	GItgBggNw9KYh+SHQLUfYIvxaoCKDS5QxKe4ngEhkcaMSTgQdZtPI2fruVjWRTPvzpHPLQUw9b1
+	couT12PNvP8VR9oL1j2BgGx6+o5mXsYbXQhoMI+Q1aVqGzQUvdmPqw3bg3lyyau0ayqrLWOqw8K
+	uHQ8ju6/+RtpZhUtNqfibYO5Bn9JL+b3Y0A8c0FIKPMN7lQhY/jKNWadIn4vr5pKTomJEWdVwvL
+	N5QPtnqW5goNPz3pPpVRwvc6ohFmc30nl/+2LViFQknW5630nRqILngA8NK/DxpSoMF230yQv85
+	+KA/V4PelhWsPvfuRxmWGoYDcslAfbRgf96SPd1DEK+7qhav1uJg2GJJKDYv3DVoQ4/SalZoT6E
+	KWWTSTVB/TcE04f7D5EHluT84Y4/owt5f39LgFuGBXG+aw2Z19IqIFFTOpnVtl+qy/zV1A==
+X-Received: by 2002:a05:6000:4a0a:b0:4b5:7aed:6812 with SMTP id ffacd0b85a97d-4eee122b3c0mr7793628f8f.4.1797777217034;
+        Sun, 20 Dec 2026 06:33:37 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm9683023f8f.20.2026.12.20.06.33.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:33:36 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] arm64: dts: allwinner: sun60i-a733: add spi support
+In-Reply-To: <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
+References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
+ <20261217-a733-dma-spi-v1-2-6c4db198b44e@baylibre.com>
+ <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
+Date: Sun, 20 Dec 2026 15:33:35 +0100
+Message-ID: <1jtsk82f9c.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,312 +102,143 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On Sun, 20 Dec 2026 01:20:08 +0800
-Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
+On Sun 20 Dec 2026 at 18:15, Chen-Yu Tsai <wens@kernel.org> wrote:
 
-> From: Bruce Tsao <bruce.tsao@analog.com>
-> 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC
-> with the register map and the SPI protocol of the AD5758. The
-> differences handled here:
-> 
-> - 14-bit resolution; the DAC code is left-justified in the 16-bit
->   register field.
-> - No dc-to-dc converter. The output function is selected with
->   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
->   24 mA.
-> - The SPI CRC is enabled after reset and is kept enabled, so every
->   frame carries a CRC-8. The CRC of the readback frame is not checked,
->   because it covers the live FAULT pin status. The AD5758 keeps the
->   CRC disabled as before.
-> - The reset line is handled through the reset controller framework,
->   with the software reset as fallback.
-> - The avdd1, avdd2, avss and vlogic supplies are enabled at probe.
-> - The DAC input register is written before the output is enabled, with
->   the code for 0 V or 0 mA. The data sheet asks for this write in the
->   power-up sequence; without it the output on the evaluation board was
->   -10.69 V or 25.72 mA until the first write from user space. The
->   AD5758 sequence is not changed.
-> 
-> The parsing of adi,slew-time-us moves into a helper, as the property
-> applies to both devices.
-> 
-> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
-Various comments inline.  Whilst I tried to not repeat too much of what
-Andy said there may be some duplicates!
+>
+> This property comes after the common ones, so after drive-strength.
+>
+>> +                               drive-strength = <20>;
+>
+> Maybe the drive strength should be left to the board to set? Let me know
+> what you think.
 
-Jonathan
+I'm not sure either. The drive strengh (and tolerable overshoot that
+goes with it) depend on the function and the actual HW. I think it
+makes sense to have a sane default. If another board needs somthing
+different, it can be overriden.
 
-> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-> index b88e1b1e528c..8199a9c37270 100644
-> --- a/drivers/iio/dac/ad5758.c
-> +++ b/drivers/iio/dac/ad5758.c
-> @@ -1,17 +1,20 @@
->  // SPDX-License-Identifier: GPL-2.0
->  /*
-> - * AD5758 Digital to analog converters driver
-> + * AD5758 and AD5413 Digital to analog converters driver
->   *
->   * Copyright 2018 Analog Devices Inc.
->   *
-> - * TODO: Currently CRC is not supported in this driver
-> + * TODO: Currently CRC is not supported for the AD5758
->   */
->  #include <linux/bsearch.h>
-> +#include <linux/crc8.h>
->  #include <linux/delay.h>
->  #include <linux/kernel.h>
->  #include <linux/math64.h>
->  #include <linux/module.h>
->  #include <linux/property.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/reset.h>
->  #include <linux/spi/spi.h>
->  #include <linux/unaligned.h>
->  #include <linux/gpio/consumer.h>
-> @@ -19,6 +22,8 @@
->  #include <linux/iio/iio.h>
->  #include <linux/iio/sysfs.h>
->  
-> +#include <dt-bindings/iio/addac/adi,ad74413r.h>
-> +
->  /* AD5758 registers definition */
->  #define AD5758_NOP				0x00
->  #define AD5758_DAC_INPUT			0x01
-> @@ -91,19 +96,47 @@
->  #define AD5758_WR_FLAG_MSK(x)		(0x80 | ((x) & 0x1F))
->  
->  #define AD5758_FULL_SCALE_MICRO	65535000000ULL
-> +#define AD5413_FULL_SCALE_MICRO	16383000000ULL
+I admit I've just picked the vendor value and checked that it worked.
 
-Use some the multipliers to reduce zeros that need counting.  MICRO_PER_...
+>
+>> +                       };
+>> +
+>> +                       /omit-if-no-ref/
+>> +                       spi0_cs0_pins: spi0-cs0-pins {
+>> +                               pins = "PC3";
+>> +                               function = "spi0";
+>> +                               allwinner,pinmux = <5>;
+>> +                               drive-strength = <20>;
+>> +                       };
+>> +
+>>                         uart0_pb_pins: uart0-pb-pins {
+>>                                 pins = "PB9", "PB10";
+>>                                 function = "uart0";
+>> @@ -507,6 +523,67 @@ i2c12: i2c@251c000 {
+>>                         status = "disabled";
+>>                 };
+>>
+>> +               spi0: spi@2540000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02540000 0x1000>;
+>> +                       interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI0>, <&ccu CLK_SPI0>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 23>, <&dma 23>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI0>;
+>> +                       status = "disabled";
+>
+> "status" is always the last property within the same node. (I know it's a
+> bit weird since technically the two *-cells properties apply to child nodes.)
+>
+>
+> The ordering issues are fixed when applying.
+>
 
+Thanks a lot for this. I'll pay attention to this next time.
 
-> +
-> +/* CRC-8 polynomial x^8 + x^2 + x + 1 */
-> +#define AD5758_CRC8_POLY	0x07
+>
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi1: spi@2541000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi-dbi",
+>> +                                    "allwinner,sun55i-a523-spi-dbi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02541000 0x1000>;
+>> +                       interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI1>, <&ccu CLK_SPI1>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 24>, <&dma 24>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI1>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi2: spi@2542000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02542000 0x1000>;
+>> +                       interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI2>, <&ccu CLK_SPI2>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 25>, <&dma 25>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI2>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi3: spi@2543000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02543000 0x1000>;
+>> +                       interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI3>, <&ccu CLK_SPI3>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 26>, <&dma 26>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI3>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>>                 gic: interrupt-controller@3400000 {
+>>                         compatible = "arm,gic-v3";
+>>                         reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
+>> @@ -736,5 +813,20 @@ rtc: rtc@7090000 {
+>>                         clock-names = "bus", "hosc", "ahb";
+>>                         #clock-cells = <1>;
+>>                 };
+>> +
+>> +               r_spi: spi@7092000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x07092000 0x1000>;
+>> +                       interrupts = <GIC_SPI 210 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&r_ccu CLK_BUS_R_SPI>, <&r_ccu CLK_R_SPI>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 53>, <&dma 53>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&r_ccu RST_BUS_R_SPI>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>>         };
+>>  };
+>>
+>> --
+>> 2.53.0
+>>
 
-Just put that inline at the call. It's not much use having the define.
-
-> @@ -712,12 +803,64 @@ static int ad5758_find_out_range(struct ad5758_state *st,
->  	return -EINVAL;
->  }
->  
-> +static void ad5758_parse_slew_time(struct ad5758_state *st)
-> +{
-> +	unsigned int tmp;
-> +	int ret;
-> +
-> +	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
-> +	if (ret) {
-> +		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
-> +		st->slew_time = 0;
-
-Use a device_property_present() check for this. There are lots of other
-possible errors that we want to return error on that aren't simply it isn't
-there and we should use the default.
-
-> +	} else {
-> +		st->slew_time = tmp;
-> +	}
-> +}
-> +
-> +static int ad5758_parse_ch_func(struct ad5758_state *st)
-> +{
-> +	int ret;
-> +
-> +	ret = device_property_read_u32(&st->spi->dev, "adi,ch-func",
-> +				       &st->ch_func);
-> +	if (ret)
-> +		return dev_err_probe(&st->spi->dev, ret,
-> +				     "Missing \"ch-func\" property\n");
-
-It failed but we have no idea if that is is because it was missing.
-Might be there, but not a u32 for instance.
-
-> +
-> +	switch (st->ch_func) {
-> +	case CH_FUNC_VOLTAGE_OUTPUT:
-> +		st->out_range = st->chip->voltage_range;
-> +		return 0;
-> +	case CH_FUNC_CURRENT_OUTPUT:
-> +		st->out_range = st->chip->current_range;
-> +		return 0;
-> +	default:
-> +		return dev_err_probe(&st->spi->dev, -EINVAL,
-> +				     "Invalid \"ch-func\" value %u\n",
-> +				     st->ch_func);
-> +	}
-> +}
-
->  
-> @@ -789,15 +924,17 @@ static int ad5758_init(struct ad5758_state *st)
->  {
->  	int regval, ret;
->  
-> -	st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
-> -						 GPIOD_OUT_HIGH);
-> -	if (IS_ERR(st->gpio_reset))
-> -		return PTR_ERR(st->gpio_reset);
-> +	if (!st->chip->reset_use_reset_ctrl) {
-> +		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
-> +							 GPIOD_OUT_HIGH);
-
-Andy raised this. Flip to the reset controller approach with fallback to software
-reset.  If it turns out there is a corner case this breaks on the older device
-(would probably be a path to getting that hardware wedged so software reset isn't enough)
-then we can strengthen the Kconfig dependencies to ensure we have the reset stuff
-available.
-
-> +		if (IS_ERR(st->gpio_reset))
-> +			return PTR_ERR(st->gpio_reset);
-> +	}
->  
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -809,7 +946,7 @@ static int ad5758_init(struct ad5758_state *st)
->  	/* Disable CRC checks */
->  	if (!st->chip->uses_crc) {
->  		ret = ad5758_crc_disable(st);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  	}
->  
-> @@ -830,12 +967,12 @@ static int ad5758_init(struct ad5758_state *st)
->  	if (st->chip->has_dcdc) {
->  		/* Set the dc-to-dc current limit */
->  		ret = ad5758_set_dc_dc_ilim(st, st->dc_dc_ilim);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
->  
->  		/* Configure the dc-to-dc controller mode */
->  		ret = ad5758_set_dc_dc_conv_mode(st, st->dc_dc_mode);
-> -		if (ret < 0)
-> +		if (ret)
->  			return ret;
-
-These look like worthy cleanup, but need to be in a precursor patch.
-
->  	}
->  
-> @@ -856,6 +993,15 @@ static int ad5758_init(struct ad5758_state *st)
->  	if (ret < 0)
->  		return ret;
->  
-> +	if (st->chip->write_dac_before_enable) {
-> +		/* Without this write the output is wrong until the first one */
-> +		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
-> +					   ad5758_zero_code(st) <<
-> +					   ad5758_data_shift(st));
-
-I'd go long on the line above.  We are a bit flexible in IIO these
-days and where readability is improved it is fine to go above 80 chars.
-
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	/* Enable VIOUT */
->  	return ad5758_spi_write_mask(st, AD5758_DAC_CONFIG,
->  				     AD5758_DAC_CONFIG_OUT_EN_MSK,
-> @@ -894,11 +1040,23 @@ static int ad5758_probe(struct spi_device *spi)
->  	if (ret < 0)
->  		return ret;
->  
-> -	if (st->dc_dc_mode == AD5758_DCDC_MODE_DPC_VOLTAGE)
-> +	if (ad5758_is_voltage_out(st))
->  		indio_dev->channels = ad5758_voltage_ch;
->  	else
->  		indio_dev->channels = ad5758_current_ch;
->  
-> +	if (st->chip->num_supplies) {
-
-I suspect with the older part having supplies this will go away as both
-will need to call this stuff.
-
-> +		ret = devm_regulator_bulk_get_enable(&spi->dev,
-> +						     st->chip->num_supplies,
-> +						     st->chip->supply_names);
-> +		if (ret)
-> +			return dev_err_probe(&spi->dev, ret,
-> +					     "Failed to enable supplies\n");
-> +	}
-> +
-> +	if (st->chip->uses_crc)
-> +		crc8_populate_msb(ad5758_crc8_table, AD5758_CRC8_POLY);
-
-If you have multiple instances of the device, one happens here?
-There is the ONCE framwork to deal with these effectively static tables
-that we runtime initialize.
-
-> +
->  	ret = ad5758_init(st);
->  	if (ret < 0) {
->  		dev_err(&spi->dev, "AD5758 init failed\n");
-> @@ -913,17 +1071,46 @@ static const struct ad5758_chip_info ad5758_chip_info = {
->  	.realbits = 16,
->  	.full_scale_micro = AD5758_FULL_SCALE_MICRO,
->  	.has_dcdc = true,
-> -	.uses_crc = false,
-
-Feels spurious..  If you want to rely on it being zero due to c structure init
-rules, then push that to the patch that introduces it.  I think it probably adds
-just enough 'documentation' value to keep it here though.
-
-
-> +};
-> +
-> +static const char * const ad5413_supply_names[] = {
-> +	"avdd1",
-> +	"avdd2",
-> +	"avss",
-> +	"vlogic",
-> +};
-> +
-> +static const struct ad5758_chip_info ad5413_chip_info = {
-> +	.name = "ad5413",
-> +	.realbits = 14,
-> +	.full_scale_micro = AD5413_FULL_SCALE_MICRO,
-> +	.uses_crc = true,
-> +	.reset_use_reset_ctrl = true,
-> +	.write_dac_before_enable = true,
-> +	.supply_names = ad5413_supply_names,
-> +	.num_supplies = ARRAY_SIZE(ad5413_supply_names),
-> +	.voltage_range = {
-> +		.reg = AD5758_RANGE_PLUSMINUS_10V,
-> +		.min = -10500000,
-> +		.max = 10500000,
-> +	},
-> +	.current_range = {
-> +		.reg = AD5758_RANGE_0mA_24mA,
-> +		.min = 0,
-> +		.max = 24000,
-> +	},
->  };
->  
->  static const struct spi_device_id ad5758_id[] = {
->  	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
-> +	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(spi, ad5758_id);
->  
->  static const struct of_device_id ad5758_of_match[] = {
->  	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
-> +	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
-
-Numeric order for these tables.
-
->  	{ }
->  };
+-- 
+Jerome
