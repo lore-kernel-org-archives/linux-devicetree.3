@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797779048;
-	b=3nGpbefb4mQscUdzFCkp/0ms+uLvoEY6dXRorD6KROHI7j4MExjcqWO8dvZA1ENaSBOV
-	 mgNktEJ5BSvB+oXeiaVLs8se1gvI4CmBt9WOairXkOmno2hqGDrEDZMD5ozbKctg8AJUC
-	 9ehndRZ6ZnAfyTHXLjzl07nAl3mCOP/hBk2a0f+rTeb1g2LnQuJHxplXMU2aq/f1QY2E1
-	 CK/i0CFPHUN714EgYpS/4J6MXSN4cwz1WxW6SP2fmX5Y5cxP7W7gDm5PgKJRdCdPEUSdR
-	 5lDPxkeFDfIOBFzy8jSLunhZL2A+GEr3We0uSfiwsKEZGB+kMT8J0jnz0FWVhV3XJBg==
+	t=1797779136;
+	b=1a+o8PeXRk6H2hT3k59MgYi3D4a4I9WcRVK0AIOHzATk7g7b4FRi4Jvfg6qLpDJ+1jzJ
+	 WlCNh/sB5Vo30cNoEstDdCF6qDoGQsVx9By4cqFOFjtK+poigeQ0/Z3opIAI/+fxSJLbx
+	 PaBebWIm2gfjmubON8QMUmSc0exIxkaPA+j5M21xtzBwQC6wBy5vD4TMR0/Feukhg4pOx
+	 u3mPz6K/jYcGwdAeK0vMpSfdWPqrG/EUkQC8pqljE9on77Nj5VmKcNH7/JFM74Qu9BH2p
+	 XsuKfqWfjvDCcawMR2l1eLv2k7NQ/51ZPR86cHUvCwGu8A662S/6vMdDqiYAWIxPp+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797779048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779136;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pr4aLdUp35CvSQalL/xuRuhZ+QR5GO5TIg+I4CyOziA=;
-	b=GAiXF9/EWb8RGMiYEn9V4R0C+XlF9HzBaByIOX/gIfzXWquqZwn+UvfN8rA0GSzaF2vS
-	 S6b4WOn7ZoYkyDYus16GvM4XT/YHBw329fr8HLqcS3JIQkxhS3jc/6dTAaDlHApO5ZwdD
-	 90nfrAf4e9sxFp4IPjtab++GDDKnpgrA1VglGE0Bx1YB2LYuZOkry6kY9nqNH8CDRPJeH
-	 dap2DVwtGWvs5dd8jXGGQhI+PaRzjveS+UOCKKGMvmjM1567+Mmanl/n9yhVDBJCaqF86
-	 06dOH5jl6iqos1iPCCdyrngWG0lXugLxmjO3uKh/lz7hBaPmP9KHKbqoILKvADnNUnw==
+	bh=Cpn79WJuSnSGTGKk8P49wVv6W/wseJcFB8FVg8Msly0=;
+	b=JjLjMcsWupm5kXfXyMyCaUI965eT4aCV9wnyofN9b0gWZbpxw4wTHe5BWf1qv0XSQlUK
+	 70p7Wc1guxxD8i+jvDDN4hDDPMIzrjHseF/OSqTVU9cEqX2lz9Hdg8y0zO+w274gPEWVd
+	 DKJHm7h/vtu0p/vgzcPt67v+fGQl0/arPw+4k55amXEBgaHSD7mBU8Qqm3G9vK+In478u
+	 aExCoEwCCIIQFW4hodjKRb3YT2DnaEuiqSKY1d2wJ324wNPRFhvPA9TtirxvsYpFuVkdN
+	 j/My4DU1eF2FuFjS3SbAW3nFF75AfQmEqTdH4LSwp+ycD/+PADL5VY9EqRpqzz4frnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bww2AOpx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmipR7Nk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BDF606A31A;
-	Sun, 20 Dec 2026 15:04:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95D5606A334;
+	Sun, 20 Dec 2026 15:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bww2AOpx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFA9F1F000D9;
-	Sun, 20 Dec 2026 15:04:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmipR7Nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0B71F000DA;
+	Sun, 20 Dec 2026 15:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797779048;
-	bh=pr4aLdUp35CvSQalL/xuRuhZ+QR5GO5TIg+I4CyOziA=;
+	s=k20260515; t=1797779135;
+	bh=Cpn79WJuSnSGTGKk8P49wVv6W/wseJcFB8FVg8Msly0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bww2AOpx3ZvIbqpJbJHz9nlKDbPR2+1gbpRaKvqw+kN0poLdUjeGVOxQbl5Kc56ur
-	 rwGw4SwGmPXU+FKhqJJAjgm9ngg2sZOkcxPXHAzjVvE4AMtDJimFZ5mJ9SJhtfbu1r
-	 Ujh9B4riKrsPwn2l1o9upqxjbvUIon2miv0to2XFf3/TZbV4H/z8EHywNDy3FbAzg1
-	 aKrHj4SLO3SzqEjuGobaNfaXjx/dRBy4qVYAcpsC1EVr7dC+K8BPM9adgXoOzdNOHf
-	 VBMi8+xUEA4MKtUFmOM6ZAaEvNIT+xPlTMvBl1QsbD7ytK07DiKt/vPy5P4eVwHVE/
-	 xDW1JoFKjg3wQ==
-Message-ID: <sashiko-outbox-280474@kernel.org>
+	b=OmipR7Nksfpcq7spAmYzxUYRjKxLZ2yLW0wEYZ1wHeFjvcNKfM9c6Xt7HbB44Odd9
+	 yYTKLAah22gmXKRjvuUdm+lxzRV6g4dqA6/p8LD3MyuLUoMOScAM67+3TkgVzV7zQp
+	 TKVAo2kc3KYr/9WKA0TVN4yTHrYOO0n6bjOQghb4zBNf7kU2JX2d02UidxwfpW3h2W
+	 +tUuuR0yImMGRU1hf9KaBXgVZkoKIbsBG6vTX0BxdrG+nYx+dQMr6Bjm5VFb5reJJI
+	 PJQ4M04fAieCpObDVuiMKUDXufakbd3+eeljKYIVpNOzXWvOmMLcVyZ3OUShcG1V8f
+	 Jbb0WYz/ZJsYA==
+Message-ID: <sashiko-outbox-280477@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] regulator: Add support for Samsung S2MPB02
+Subject: Re: [PATCH v2 3/4] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: mfd@lists.linux.dev, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
-References: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
- <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
+Cc: linux-phy@lists.infradead.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-3-54976033741d@gmail.com>
+References: <20261220-phy-samsung-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com>
+ <20261220-phy-samsung-usb2-exynos7420-hsic-v2-3-54976033741d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,112 +61,85 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 15:04:07 +0000
+Date: Sun, 20 Dec 2026 15:05:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] regulator: s2mpb02 binds directly as I2C driver instead of
-  via sec-i2c MFD
-- [Medium] regulator: s2mpb02 omits bb1 buck-boost regulator defined in
-  DT binding
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: phy: Exynos7420 host and bridge clocks placed on
+  PHY binding
 --
 
-commit 009061d21b9fb9d85b81428f3e51cd08274e4325
+commit bfb46e8f408e50350384b0de80aa45195a80a3d3
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-regulator: Add support for Samsung S2MPB02
+dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
 
-This commit adds a standalone I2C regulator driver for the Samsung
-S2MPB02 companion PMIC, registering two buck converters and eighteen
-LDOs while preserving boot-time buck enable modes.
+This commit adds the samsung,exynos7420-usb2-phy compatible to the
+Samsung USB 2.0 PHY binding along with nine clocks, conditional schema
+constraints, and an example node.
 
-> diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2=
-mpb02-regulator.c
-> new file mode 100644
-> index 0000000000000..f96c8e7aa08e7
-> --- /dev/null
-> +++ b/drivers/regulator/s2mpb02-regulator.c
-
-[ ... ]
-
-> +static const struct regulator_desc s2mpb02_regulators[] =3D {
-> +	S2MPB02_BUCK(1),
-> +	S2MPB02_BUCK(2),
-> +	S2MPB02_LDO(1, 12500),
-> +	S2MPB02_LDO(2, 12500),
-> +	S2MPB02_LDO(3, 12500),
-> +	S2MPB02_LDO(4, 12500),
-> +	S2MPB02_LDO(5, 12500),
-> +	S2MPB02_LDO(6, 25000),
-> +	S2MPB02_LDO(7, 25000),
-> +	S2MPB02_LDO(8, 25000),
-> +	S2MPB02_LDO(9, 25000),
-> +	S2MPB02_LDO(10, 25000),
-> +	S2MPB02_LDO(11, 25000),
-> +	S2MPB02_LDO(12, 25000),
-> +	S2MPB02_LDO(13, 25000),
-> +	S2MPB02_LDO(14, 25000),
-> +	S2MPB02_LDO(15, 25000),
-> +	S2MPB02_LDO(16, 25000),
-> +	S2MPB02_LDO(17, 25000),
-> +	S2MPB02_LDO(18, 25000),
-> +};
-
-[Severity: Medium]
-Does s2mpb02_regulators[] intentionally omit the bb1 buck-boost
-regulator defined in the DT binding
-Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml?
-
-Boards declaring or referencing bb1 per commit "dt-bindings: mfd:
-Describe Samsung S2MPB02" will have the bb1 node silently ignored by
-s2mpb02_probe(), leaving consumers stuck in -EPROBE_DEFER and bb1
-constraints unenforced.
-
-The REGULATOR_S2MPB02 help text in drivers/regulator/Kconfig also omits
-the buck-boost converter, contradicting the DT binding.
+> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml =
+b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> index 7db7605a82e21..7889c320d091f 100644
+> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
 
 [ ... ]
 
-> +static const struct of_device_id s2mpb02_of_match[] =3D {
-> +	{ .compatible =3D "samsung,s2mpb02" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, s2mpb02_of_match);
-> +
-> +static const struct i2c_device_id s2mpb02_i2c_id[] =3D {
-> +	{ .name =3D "s2mpb02" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, s2mpb02_i2c_id);
-> +
-> +static struct i2c_driver s2mpb02_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "s2mpb02-regulator",
-> +		.of_match_table =3D s2mpb02_of_match,
-> +	},
-> +	.probe =3D s2mpb02_probe,
-> +	.id_table =3D s2mpb02_i2c_id,
-> +};
-> +module_i2c_driver(s2mpb02_driver);
+> @@ -32,17 +33,34 @@ properties:
+>        - samsung,exynos4x12-usb2-phy
+>        - samsung,exynos5250-usb2-phy
+>        - samsung,exynos5420-usb2-phy
+> +      - samsung,exynos7420-usb2-phy
+>        - samsung,s5pv210-usb2-phy
+> =20
+>    clocks:
+> +    minItems: 2
+>      items:
+> -      - description: PHY module gate clock.
+> -      - description: Reference rate clock of PHY module.
+> +      - description: PHY module gate clock
+> +      - description: PHY reference clock (12 MHz on Exynos7420)
+> +      - description: USB high speed AHB bus clock
+> +      - description: USB high speed AHB to AXI bridge clock
+> +      - description: USB high speed AXI upsizer clock
+> +      - description: HSIC PLL output gate at 480 MHz
+> +      - description: USB host clock at 48 MHz
+> +      - description: HSIC free-running clock at 60 MHz
+> +      - description: HSIC PHY clock at 60 MHz
+> =20
+>    clock-names:
+> +    minItems: 2
+>      items:
+>        - const: phy
+>        - const: ref
+> +      - const: ahb
+> +      - const: ahb2axi
+> +      - const: axius
+> +      - const: hsic
+> +      - const: usbhost
+> +      - const: free
+> +      - const: hsic_phy
 
 [Severity: Medium]
-Should samsung,s2mpb02 bind through drivers/mfd/sec-i2c.c instead of a
-standalone i2c_driver?
+Should the ahb, ahb2axi, axius, and usbhost clocks belong to the USB 2.0
+host controller binding instead of the PHY?
 
-The DT binding in commit "dt-bindings: mfd: Describe Samsung S2MPB02"
-defines a multi-function PMIC sharing one I2C address across regulators,
-a flash LED controller, and interrupts, with no separate compatibles on
-child nodes.
+In drivers/clk/samsung/clk-exynos7.c, the USBHS AHB and AXI bridge clocks
+sit alongside ACLK_AXIUS_USBDRD30X_FSYS0X in FSYS0.  In exynos7.dtsi, that
+analogous AXI upsizer clock belongs to the usbdrd controller node while
+usbdrd_phy takes only PHY clocks.
 
-Claiming samsung,s2mpb02 directly exclusively occupies the i2c_client
-with a regulator-only regmap capped at S2MPB02_REG_LDO18.  That blocks
-future LED or IRQ drivers from binding without later migrating the
-compatible to sec-i2c and breaking existing Kconfig and module bindings.
+The Exynos EHCI and OHCI drivers already enable host clocks before
+phy_power_on() and disable them only after phy_power_off(), so the PHY
+node does not need to own them to keep them active across the PHY power
+sequence.
 
-Other Samsung S2M/S5M I2C PMICs (including single-child regulator PMICs
-such as s2dos05 and s2mpu02) already bind via sec-i2c and instantiate
-regulator platform children.
+Requiring host bridge and 48 MHz host clocks here encodes an inaccurate
+hardware topology in the DT ABI.  Extending samsung,exynos-usb2.yaml and
+the Exynos host driver to handle these clocks would keep the binding
+aligned with the hardware.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-regulator-=
-s2mpb02-v2-0-cc370e902cb4@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-phy-samsun=
+g-usb2-exynos7420-hsic-v2-0-54976033741d@gmail.com?part=3D3
