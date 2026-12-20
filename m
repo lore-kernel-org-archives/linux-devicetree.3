@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782941;
-	b=iW3Kui4TsiKNdhNAZmyAqlEnfq6DUkEykqXHmJ83QVWzqTJP/vsVp+dOnfIRPC9Ynz2m
-	 hPpEpsGmyudWagSZrJDNmBsefHGdmK3Z4stY+e7y4e7mYphc1nozbqI74dvoQWc1blqMd
-	 7bd+kohgo6uJgw0QdNNtunI6ktjEsYg5XwFFLGYTAGIKq2Cop95/GfaNX6N+9HzjVELd7
-	 qudqoj7wwucLTertOBGx+Qp58f098l2eH60IB1uQkUku4lY6T6ewhxTP7zuA+kFh2Xcfp
-	 6gbJ5k4V1Fjg9IErZBI+cC5gr64SnErUmI9oHYa6SGcAVyakwCL0k8azv4HTfQQhx/A==
+	t=1797783181;
+	b=gsYn/Dlp+HKoOViiTwfpHLdfs9NvpSLMB9PdABYwuK4LdbKmrS229WXfbPUOT1opUaed
+	 BK+g/r5oUOnsiXwMDyQ47EO/wgAZ3hEfRiE/F6fqumnn8Mi9aJXgYnG11t505UGoAOrGG
+	 VCnhOlcOIcUinysmc9dDk65X/sGn2q2sLeCtqd3aDXCc0jVknxQtvjiyliOSzh9gEIFMP
+	 7fwcVHAQS6Kf8zFj5VhCLvHMRi9zS94tJxqqbojjVUBcg53XPLVhmo+cah1c/dqgqeswX
+	 YeUmznh/Nbay+yOAOl5LEciP20iMt7SK/frbnRoNU97QzT/5nuHBgAp0dGOrgoYPLzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783181;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
-	b=ehO2FJ1YpKeBrjDE78TWK6vzQkKSrx31UceAE1jrfkvt0TGuAkvmtWqo/jE6CsynBnt0
-	 KAQL3W0qs2kBqvdgeB8vj/vJsYSbNGS6oKTbaJ2xYlDyEHjQr0nkEIzKAz5aLQYvFp8m4
-	 7AznnxGHlbqEIWjJnV1Yh5PweCCOcOyr3VdH6GiHSFP270OsRcsd3QmfZxHHKC5a6DJkf
-	 5VnAo1hWO1H0WeY33uWndctm4MH5tXsrSGL0ORrvUzslMmFZQZyDERzPyW6SMxIj7QPaO
-	 xMqfdW9FCdvVr8XwenfpoMCqMbE7onghopYOPD6f6WylvymptWrMv3FYAMPDx+kj+KQ==
+	bh=SxJFHQDBiYA5JVoaEZBrdXg7nwado0mgDjqmJKbdiZw=;
+	b=BpJzajOw4lTBzlz6543Lc7yl125ncZsEA4Uk6z8YFh33hrcaocxyTp4MibfQw3bbMbP6
+	 KMA6dYxAIx05wuCYUNay8s1+7UQUboX6y7fa3vpyOlirUG36XjX0ntIy6hYBIMsr8SLZA
+	 ubCUnJrH+B/RjJkUekG1f6eVAjaK/bd2ADStaSDrZtkkd9fGhuGYMpgY14j9T8QqRFcwV
+	 Ek+Bkt4WJwLFDo7HIbFM8tCRAvegDoyYUXBIVU/+BN0Z75UWNv81B3jV+EOBsOMkI9J0n
+	 bNGpcQ8fDxq+qZEu0tKTlCRlu1qYzyUfSg1+p7TXQLfaxYy5pzOmOeZqK4iyccnUbyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glkzrTF8;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P9KdR/HM";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E357606A332
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E357606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A8C606A31A;
+	Sun, 20 Dec 2026 16:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glkzrTF8
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efa726c156so48748f8f.0
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 08:09:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797782939; x=1798387739; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
-        b=glkzrTF8hQjHRf8Z0wNOGC+oudgS/9rSH+VgaZbMFdgaJrEh+TNOhRvWlKJhJ7ggn9
-         tBkBwRN7En9fd7Cr4VQKwyOraUhoYwbiHe7cvy0KoiZbZmRTaXWdTTHU6BNKVzbnKR1l
-         sFdX7ypzrJYLBFlHU6sEoqMyRNw++ZIfJOfr+cfpO2kzMrJKQL/qgGQ5j6Heq8ZbCTKV
-         x2ue0HI0AcZs2JEgydD3Wt/v7LkC2bINw2WuVUIY0Iu0ESD6/0qO+y0rwJhaP5pqO4YK
-         bDuuit1Di/Wb63/+vFKPiOfeZLQeP6WzT68WmH4d9XTT+LU+gdXkxK44zQ1m7AvbJUJ1
-         uMNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782939; x=1798387739;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q8jLSCV4sg4oAyZMvKO/ECmTFRVgJYHcpHMVzRmRAOk=;
-        b=cipJSR/UOyaRQU4ARJU33ISzYb02/frKOZp3kNMEPnWykjFFr8qslrsJHFAOs+p1h+
-         EB+Jt+3x8QJiQ33tNKeIV1pjqio0oNVn4VSGw+7y7QGWSuGa6Ewm3Eu7vXaNXkA2T1Rm
-         3n8+ehDLhmK3NCWljQoJsVDe4+0uL6DBNKJW8E9grh4WpJOHBuJRkGRm2bGw1ecwrBgg
-         fVoS91W6bY5BPCpEtVJswnJ0Yese6PWmqHc/h0AhcB0f2MTFQlI7d+7fAtvnHjlq+KTH
-         +GkT9s1hC1+7p3Yqs2nXHNjWtqjd6y0SLLbGqVcCCM5i+SBclZHf0nrlMxLcSekRpWTP
-         RsJA==
-X-Forwarded-Encrypted: i=1; AL+hErFwi0CnXVi1SJZ/BlhIE5P7NeXlfsfCiklpj8nMYlrAoj9Pxz4/XPzvwZ4Z3w4qE0dPR105YoPp6Bdd@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoXt0K4AXnmrXTXupPNXdSj7KGJzjhNSxi4g7Ga+x2f7whI6d+
-	TvSL/T89bEmRnxjp5rxcN84kTSMZGEMCsULoh8U/mfUrVW0ABSQZfPtL
-X-Gm-Gg: AZFdTZfIyhk6msjmQS4MNJjOWSw+XxrIWLlqDEczUIdytdRkpEJeOA1WGzHeONUUyhL
-	mk/AKT9X6BiT/KS4OkcfqfoN6Vdt0vD6BWj3sxOrLeRMajJjmk+eyFiE6IdW3MeGxyyEg17mdgw
-	hFXP2UFkEeyV9LqsxogJVyC5WiuhqWK0+mvVJE/RIIGXCxbfVvOUbq3k1efnXydWf9UDoM5uVDy
-	TmLw6Pw+AqKDLOTNBytqCiPw3dBF2OfMExqail52YfIrYgOO0gk40kDuOskwmLztSMbVx/o2V/x
-	WE/RSE2PCwd43Y7FRkvHr0Lc4Apq9ADMVDj1LZA+DwsQKlCnuz1glR90c9nUiNDhcqcYiRhpOtQ
-	18sTx2+m4osqSB6D/8xVmavm4VyCJjC8iykbGOEPwrl4/Y2N315MCqD6CSpjLzJ/P2KieG6cYes
-	1h1jdzA/iOHgVc4KLljKmxWKGukOv7wFahkbIO2ho96sjK8qK3NeM+qmm2OZupaqEiORj72zVni
-	aEH7+UosTwdokmaco4RO3E6j+zBkcaZZoJEI5DfwoISGwWFukdIXQtcFsLYakKnKPuOdPxAjqO3
-	Qd8B5xKIycSkRic/4ezNtYQNPP71Iv3gjYj7t51zfxtTOARD1Ek7TOOG78ZnenRUCHttvtW46wQ
-	zAH58bXtLloNLONKzjx4wlaghpMGHj4EnXYLg
-X-Received: by 2002:a05:6000:454a:b0:4ef:d91d:153e with SMTP id ffacd0b85a97d-4efd91d171bmr643452f8f.6.1797782939017;
-        Sun, 20 Dec 2026 08:08:59 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccee78sm11048861f8f.48.2026.12.20.08.08.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 08:08:58 -0800 (PST)
-Message-ID: <a0435d6b-ac33-44b7-bb39-93cce8bf983c@gmail.com>
-Date: Sun, 20 Dec 2026 18:08:56 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9KdR/HM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CAD61F000D9;
+	Sun, 20 Dec 2026 16:12:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783181;
+	bh=SxJFHQDBiYA5JVoaEZBrdXg7nwado0mgDjqmJKbdiZw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=P9KdR/HMEtzbC+uXDRXrsRSRW1KrcSda9Tn5W6Cgaepbgq75n0ezrMFTsTmmfbV+8
+	 2nb7eyxjKfM7keo5UGbQBi3ftK2d+es2IQ2Tv5ukSXyI/XizyV5gx9XzePTS5y4T3Q
+	 4l3kyz8LPJ1D6HaENQo7gH/rtlFBizDl4mDdy4vvHgmVc0m0fFHmvjB4fh7dsFC+u9
+	 eqJ32QZCv0eywfS0fJgPRaXi7pbndppil+tSZQ3UB7XBWy5+4vz+G+OWMO+GaSEUK7
+	 rgDPkCieU7wAAeBR1Y4egu0KRIKZijbHIH5f655SRTLMGfL+411x5UlO8DYRvSCPPw
+	 Nn961hdIHswHg==
+Date: Sun, 20 Dec 2026 16:12:51 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Cc: Puranjay Mohan <puranjay@kernel.org>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>, =?UTF-8?B?TWlxdcOobA==?= Raynal
+ <miquel.raynal@bootlin.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: temperature: tmp117: add support for HIGH
+ and LOW alerts
+Message-ID: <20261220161251.5b7b7ba6@jic23-hlaptop>
+In-Reply-To: <20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
+References: <20261218-add-tmp117-notif-v2-0-7e817047dd35@bootlin.com>
+	<20261218-add-tmp117-notif-v2-2-7e817047dd35@bootlin.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,28 +66,218 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/5] clk: qcom: Add Camano GCC, RPMh clocks and TCSR
-To: Aditya Choudhury <mail@inferno0230.in>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-References: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261218-camano-clk-v2-0-7c392a88448d@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Tested on a Motorola Edge 50 Pro (SM7550): gcc-camano, clk-rpmh and the
-TCSR clock controller probe; UFS (300 MHz AXI), USB 2.0 and the four
-remoteprocs run from these clocks, and the UFS and USB GDSCs switch on.
-Suspend to RAM and resume work.
+On Fri, 18 Dec 2026 15:53:33 +0100
+Thomas Bonnefille <thomas.bonnefille@bootlin.com> wrote:
 
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+> The TMP117/116/119 chips allow the user to set an alert if the
+> temperature reaches a HIGH or LOW limit.
+> 
+> Add support for setting the high and low alert limits.
+> An IIO event is generated when the temperature crosses either limit
+> thanks to an interrupt on the Alert pin.
+> 
+> Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
+Hi Thomas,
+
+I was curious about the lack of enable / disable control for these events.
+Generally it is nice to be able to start with them off and have userspace
+opt in to one or both.  Whilst there is no explicit control for that, I think
+the nature of the limit registers is such that you can do it by using
+the extreme values.
+
+The definition talks about exceeding the high register value (which can't happen
+if you set it to max value) and lower than the low limit register value (which 
+can't happen with the minimum possible value).
+
+I don't know if you can actually test this given the temperatures involved
+but if you read the datasheet the same way can we add that enable / disable control
+for these and default to off?
+
+Thanks,
+
+Jonathan
+
+
+> ---
+>  drivers/iio/temperature/tmp117.c | 119 +++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 119 insertions(+)
+> 
+> diff --git a/drivers/iio/temperature/tmp117.c b/drivers/iio/temperature/tmp117.c
+> index 74cb8d62bef3c..ca90a8b71586a 100644
+> --- a/drivers/iio/temperature/tmp117.c
+> +++ b/drivers/iio/temperature/tmp117.c
+> @@ -22,9 +22,12 @@
+>  #include <linux/regulator/consumer.h>
+>  
+>  #include <linux/iio/iio.h>
+> +#include <linux/iio/events.h>
+>  
+>  #define TMP117_REG_TEMP			0x0
+>  #define TMP117_REG_CFGR			0x1
+> +#define TMP117_CFGR_HIGH_ALERT		BIT(15)
+> +#define TMP117_CFGR_LOW_ALERT		BIT(14)
+>  #define TMP117_REG_HIGH_LIM		0x2
+>  #define TMP117_REG_LOW_LIM		0x3
+>  #define TMP117_REG_EEPROM_UL		0x4
+> @@ -52,6 +55,95 @@ struct tmp11x_info {
+>  	int num_channels;
+>  };
+>  
+> +static irqreturn_t tmp117_interrupt_handler(int irq, void *private)
+> +{
+> +	struct iio_dev *indio_dev = private;
+> +	struct tmp117_data *data = iio_priv(indio_dev);
+> +	int ret;
+> +
+> +	ret = i2c_smbus_read_word_swapped(data->client, TMP117_REG_CFGR);
+> +	if (ret < 0 || !(ret & (TMP117_CFGR_HIGH_ALERT | TMP117_CFGR_LOW_ALERT)))
+> +		return IRQ_NONE;
+> +
+> +	if (ret & TMP117_CFGR_HIGH_ALERT)
+> +		iio_push_event(indio_dev,
+> +			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
+> +						    IIO_EV_TYPE_THRESH,
+> +						    IIO_EV_DIR_RISING),
+> +			       iio_get_time_ns(indio_dev));
+> +
+> +	if (ret & TMP117_CFGR_LOW_ALERT)
+> +		iio_push_event(indio_dev,
+> +			       IIO_UNMOD_EVENT_CODE(IIO_TEMP, 0,
+> +						    IIO_EV_TYPE_THRESH,
+> +						    IIO_EV_DIR_FALLING),
+> +			       iio_get_time_ns(indio_dev));
+> +
+> +	return IRQ_HANDLED;
+> +}
+> +
+> +static int tmp117_get_alert_reg(enum iio_event_direction dir, u8 *reg)
+> +{
+> +	switch (dir) {
+> +	case IIO_EV_DIR_RISING:
+> +		*reg = TMP117_REG_HIGH_LIM;
+> +		return 0;
+> +	case IIO_EV_DIR_FALLING:
+> +		*reg = TMP117_REG_LOW_LIM;
+> +		return 0;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +static int tmp117_read_thresh(struct iio_dev *indio_dev,
+> +			      const struct iio_chan_spec *chan,
+> +			      enum iio_event_type type,
+> +			      enum iio_event_direction dir,
+> +			      enum iio_event_info info,
+> +			      int *val, int *val2)
+> +{
+> +	struct tmp117_data *data = iio_priv(indio_dev);
+> +	u8 reg;
+> +	int ret;
+> +
+> +	if (info != IIO_EV_INFO_VALUE || type != IIO_EV_TYPE_THRESH)
+> +		return -EINVAL;
+> +
+> +	ret = tmp117_get_alert_reg(dir, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = i2c_smbus_read_word_swapped(data->client, reg);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	*val = sign_extend32(ret, 15);
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int tmp117_write_thresh(struct iio_dev *indio_dev,
+> +			       const struct iio_chan_spec *chan,
+> +			       enum iio_event_type type,
+> +			       enum iio_event_direction dir,
+> +			       enum iio_event_info info,
+> +			       int val, int val2)
+> +{
+> +	struct tmp117_data *data = iio_priv(indio_dev);
+> +	u8 reg;
+> +	int ret;
+> +
+> +	if (info != IIO_EV_INFO_VALUE || type != IIO_EV_TYPE_THRESH)
+> +		return -EINVAL;
+> +
+> +	ret = tmp117_get_alert_reg(dir, &reg);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return i2c_smbus_write_word_swapped(data->client, reg,
+> +					    clamp_t(int, val, S16_MIN, S16_MAX));
+> +}
+> +
+>  static int tmp117_read_raw(struct iio_dev *indio_dev,
+>  			   struct iio_chan_spec const *channel, int *val,
+>  			   int *val2, long mask)
+> @@ -112,12 +204,27 @@ static int tmp117_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec
+>  	}
+>  }
+>  
+> +static const struct iio_event_spec tmp11x_obj_event[] = {
+> +	{
+> +		.type = IIO_EV_TYPE_THRESH,
+> +		.dir = IIO_EV_DIR_RISING,
+> +		.mask_separate = BIT(IIO_EV_INFO_VALUE),
+> +	},
+> +	{
+> +		.type = IIO_EV_TYPE_THRESH,
+> +		.dir = IIO_EV_DIR_FALLING,
+> +		.mask_separate = BIT(IIO_EV_INFO_VALUE),
+> +	},
+> +};
+> +
+>  static const struct iio_chan_spec tmp117_channels[] = {
+>  	{
+>  		.type = IIO_TEMP,
+>  		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+>  				      BIT(IIO_CHAN_INFO_CALIBBIAS) |
+>  				      BIT(IIO_CHAN_INFO_SCALE),
+> +		.event_spec = tmp11x_obj_event,
+> +		.num_event_specs = ARRAY_SIZE(tmp11x_obj_event),
+>  	},
+>  };
+>  
+> @@ -126,6 +233,8 @@ static const struct iio_chan_spec tmp116_channels[] = {
+>  		.type = IIO_TEMP,
+>  		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+>  				      BIT(IIO_CHAN_INFO_SCALE),
+> +		.event_spec = tmp11x_obj_event,
+> +		.num_event_specs = ARRAY_SIZE(tmp11x_obj_event),
+>  	},
+>  };
+>  
+> @@ -150,6 +259,8 @@ static const struct tmp11x_info tmp119_channels_info = {
+>  static const struct iio_info tmp117_info = {
+>  	.read_raw = tmp117_read_raw,
+>  	.write_raw = tmp117_write_raw,
+> +	.read_event_value = tmp117_read_thresh,
+> +	.write_event_value = tmp117_write_thresh,
+>  };
+>  
+>  static int tmp117_probe(struct i2c_client *client)
+> @@ -208,6 +319,14 @@ static int tmp117_probe(struct i2c_client *client)
+>  	indio_dev->num_channels = match_data->num_channels;
+>  	indio_dev->name = match_data->name;
+>  
+> +	if (client->irq) {
+> +		ret = devm_request_threaded_irq(&client->dev, client->irq,
+> +						NULL, tmp117_interrupt_handler,
+> +						IRQF_ONESHOT, match_data->name,
+> +						indio_dev);
+> +		if (ret)
+> +			return dev_err_probe(&client->dev, ret, "irq request error\n");
+> +	}
+>  
+>  	return devm_iio_device_register(&client->dev, indio_dev);
+>  }
+> 
+
