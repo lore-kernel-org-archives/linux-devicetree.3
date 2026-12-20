@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797743208;
-	b=42JedUIr18C52TX9cW5q3DQec1oRQyX7veOymiI6aeg+gNvCYekvyyoyQodeo0U8a0n2
-	 r21kpxgkXxYJNiwHHxl3kAVIdsh6DLtN8ooIYMMIm61JDVAgpd7Y4SFD7FmOFG3L0OUbY
-	 EVzHNDKPPxlVT0cfQQ3mRFnSzol3CX/Jz2xMVfQN57qAR3RRIFNWqityN4TM0jDaLJX8b
-	 qbAXqidRBSC98wThhkaBx5t6UtIBN5G+jx3+gbuKZlwtpIqhzh9srYPNz4E5vMkQ8l6yj
-	 dgeh5a1/0+ayFBA3J4HsQFKChNNilBULYUZaYT78vmdGJD1xvx3uc1/FUTY0+aKqiOQ==
+	t=1797743331;
+	b=jRFZ8d1qDk34cQqdEs8qYvMUm0TWBsJhVy8Aladb1RjdrNEkrVUwUYRBEAIdakrUn+a4
+	 AfoUAPfyolv68FWvZeZAyzXn8tmyKr+XKTWeYEeMyBYW2gCnNj24ZYdFmz0kGEAxf4MPf
+	 Y8uNVnGpEA/XGE8350O4zmmp4iodWE5oMbRlluUAYO5v8Ycvt4XF8QOLNkOaiwZaYQn6F
+	 i2cM/Tb8eYhHqPF5tAaipb8VGMRzNd6X0XVmoEWeJV7mxuXabt7akT7a9tajxe7gVyDnB
+	 qFQ0huhSVvdw6eNfRkCSkatHp8JbugcZ28OaxCY9iMQAqYokEIYPmApmBxz72fj9xEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797743208;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QDn3IDXmTIyf8ODJiO+jGa5Z3wH0G20I0+VnGHkcSG0=;
-	b=D1vMgxWg+N+BuNU+9zFBRGKZbHIfAdGyv1KAe9xjXVaFVSjoTKfi3bSYpYXtbkdWXNVN
-	 RjppHZNupkwQ0ItHUAw+1iRycMtDUldLIwNJR3sClIoAssRcqWvBTO1SbvtFp9by3AVgt
-	 zVRu/cgfqi+o7hEUb49/vbu28oAyW24qTvP43ynMAD0540MqKAR8vFc03orUYESo/aDwx
-	 5Lw3EX7189esn/HIrbYLaI8ErTfSApLHHPe9oT96CUjktPK89I/khY5EOHt6hr9V1eToV
-	 rDHxM3EavuM1dTVPq7rbUwDmIrswSUDLga6B9IaacgS6L09mjiDWo/1nd3ob4HwbvHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797743331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
+	b=Y2ZpRx1ySIReQSmro8KPfp5Atmo5LH2byONcQworexOSg3blT3gcleDokHVrwKByBRwi
+	 d4yGAK3K13JlpupQbqy86gOlPUvLpWNnNx40zr5OTqX6SLBZ/Ee7C+oMBKgkZyvM0UsVH
+	 pv0mvo2yFHP5sPAO5HXMnv03oGkdi9mjTPOLVKLIyDgdZU5TjNAFw5NAl4HT0iday5Hfz
+	 1XRGqUr2UArW8Tfb2rz9jC93qzXO8YaFL/4HXI8I9wpnqrjiUPG9L66+lwMhPpV25/uIC
+	 FnP8LG1nn7UA3t+iFaS9uOa0dVAf7+j+lxHX2xYj8r9VTtFK/73ok7/W0iJ+dDkibgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBx8F4NJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvHoUcxq;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE49E606A31A
-	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 05:06:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1A0606A31A
+	for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 05:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBx8F4NJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594771F000D9;
-	Sun, 20 Dec 2026 05:06:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797743208;
-	bh=QDn3IDXmTIyf8ODJiO+jGa5Z3wH0G20I0+VnGHkcSG0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SBx8F4NJ41IVT8QV/4GGGykgS5em8BmYNxWQ8cXd4MpE019vDPWPvFgarxv9b3yoL
-	 URVbGMXRkwJYacJPCFxoQJXWukXlD6uM7sGJiQCiQIhwNiKq8k2N7hcvLrDLJ9xPt2
-	 rl46Q58j0lro9uLdNwdZrA9AJYrbIHnnOZhE33ppfXnUeIdHxJm1O1Mv2dBRH9Qle8
-	 IsFkx3mZb+MfWjjv9ROusEwU0Ri/84kSTYPKPqQ7tdzBq5gvq0hem22HnRCofcMnNC
-	 C8AP1eylPGlaCd/Nd4p76SHD37TLyDrfRv3diRjEZwfcPmZZLIzNDKf23PMStTckM2
-	 +JFKA8M/UyNzQ==
-Message-ID: <sashiko-outbox-280111@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] drm/panel: Add LG LH500WX1-SD03 panel driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220-lg-lh500wx1-panel-v1-2-e4a5719727f0@gmail.com>
-References: <20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com>
- <20261220-lg-lh500wx1-panel-v1-2-e4a5719727f0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tvHoUcxq
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c568849c81so1982769e87.0
+        for <devicetree@vger.kernel.org>; Sat, 19 Dec 2026 21:08:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797743329; x=1798348129; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
+        b=tvHoUcxqW8VQvIu8Na+lkM7+t403ocZzFnVPf1eIf+pBsiiUjfrr9apQcMnrw0E3IP
+         ocW/BUiXMjYrOKznq7T+AyKbEELWRVryE+ZTLDdkx4f3fqgnu99yDwcRAlsEf4Fls53v
+         6X0d99MqoPnQXHRBCSPDefN4Edx69xnHaof1sIr5kJBCcqJbHwaSKdUjWpn+WHPKuKDv
+         CEegBDVR/M24W7uCCW18qjnN7WVH/UtRxW4yXMT+Hdlf/CF788pWomHK1DiyvjysMHx9
+         OgBNw7TzanD8Jcc9daT0dEnXwjNysO8fx4Wj0zTdO3ndmP0anc9+FbSWddcP/uqXzADe
+         8FbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797743329; x=1798348129;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
+        b=iAqOqVQtZ7BIvmLDi9e1RXLUdHUuygLflVxD3PUBmQDAGef6xHrYi4uXE5nU7GSebB
+         Rojei2JEtSnc3t3N/UTaTd5miVpCvD6yLsZlLAJMiKrz+ku2J6VjO8DuLE2PQEM1WC43
+         SpwP+m/M/fZJudSlELuRleDKEI2AkQusgskTVw35psuayxpdjQmbmg1u65MfJsMX7P8E
+         CVpqwqioXXiEipQ3jbgE9YlKyQzt9/7MFke7Li/4K4d4v7wAJnWXcNJeg+P/568SELOp
+         1rVvz0g2+3Z5fJYdHmdsOyRC1HJKJUic6R/Ni3KbP5ON0RNYla+2x2lJRlOf38Of01og
+         GuGg==
+X-Forwarded-Encrypted: i=1; AL+hErHd6mPLym4aJ6RhSms5tOBLwowhy6QxNX0fi87tU8fWjuF5HA5QOz64qYhcaYBwW169hy3t34AWhJCw@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpsBpv1lv65LvGJnRTBOIe0jFhD7jEhFoe6/VI4lIwHf04PYFO
+	WexbD3tBfk+Z9BYQokYVMX8xDMZGYaubgd3Bv6GaNHTWyK+42FeZa3ZU
+X-Gm-Gg: AZFdTZeZJ+T0ZdUQa5G7773l62Ea3BlXX6p8EvzNjutSpi+VZXbE8zG7U8ZS3t09N5e
+	0oH8/uQ9lEnW8lTcl2SNuvNtBg5r9O5gvkvoXQ5sVMRGwPVTp3DlNen75XO2ctcTUo+soT0Lfe9
+	TkS8kMhgborVLBCTFg07ugcYNEXBdMUEdlLG3J76en2laFwGsE5whKywR52ioTA8mM9tI1EwwSP
+	ejZeqRwhcpu/s5ZLYnH5FqEqapDwfeCZi3zvVtOdic3wlmEULbaU6m1jp6JEJYkToRZsgENGdCO
+	Mu7m83e+gNj2gdI3vfOalFXyXcdK+qKFd26BWNtOBqbPNhgYDkmut78CtfBeWWSAfPW8Uk/Y0Hz
+	K/PXtV1wloX0/y4y5px3m49qPvABNVlyURG6d9ukLRcpwsQ57ptwzjyoNzmKmOC/Xw51oWkahgB
+	mMVXE7WdlQs48Ff5EagRTJoOv3tQxLRt5XdJy1wmu7l3xKyjSZNYUhwkBzMY9du+JG9T5YG48tF
+	tRMW94CIx/PeUrjXK+8ClbuWXJgdMTUGTzspPNGYPgKNicdv3DBFJ8FIkndHajEUC9Yyyydbkp8
+	aY8qqTa22KnYppympSAAzSG/kd7dp4GVVD1HyffgOKCug5/vUGhP5rHtq5fQNpS0InRS7onF/zc
+	s
+X-Received: by 2002:a05:6512:10c1:b0:5c5:7880:49f0 with SMTP id 2adb3069b0e04-5c580a53e9fmr527400e87.45.1797743329314;
+        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9e5b69sm699575e87.34.2026.12.19.21.08.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+In-Reply-To: <179744727884.3136.18156986134418819983@kernel.org>
+References: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+ <179744727884.3136.18156986134418819983@kernel.org>
+Date: Sun, 20 Dec 2026 08:04:54 +0300
+Message-ID: <179774309438.12.18076991162549466005@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,149 +106,24 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 05:06:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/panel: lg_lh500wx1_probe() breaks existing DTBs using
-  power-supply
-- [Medium] drm/panel: lg-lh500wx1-sd03: missing MIPI_DSI_MODE_LPM in
-  dsi->mode_flags
-- [Low] drm/panel: moving lg,lh500wx1-sd03 out of DRM_PANEL_SIMPLE drops
-  defconfig support
-- [Low] drm/panel: lg-lh500wx1-sd03: unchecked gpiod_direction_output()
-  in prepare
---
+> Shouldn't the binding describe the hardware, rather than the subset one
+> driver uses today?
 
-commit fefe0269825aaa5325d0080e84c98392a88c75ef
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Yes. There is no existing upstream DT to preserve here. I've removed
+the three-interrupt fallback locally and checked that the schema
+rejects the shortened lists. All 14 interrupt lines must be described
+even though the driver only requests three.
 
-drm/panel: Add LG LH500WX1-SD03 panel driver
+The reset header comes from the CS7542 global-controls series. I'll
+make the dependency explicit and check the example on the intended
+base before resubmitting.
 
-This commit adds a dedicated MIPI-DSI driver for the LG LH500WX1-SD03
-panel with its initialization sequence, power supplies, and reset GPIO,
-and removes the panel from panel-simple.
+The three WoL interrupts alone don't establish that the board can
+wake the system. I haven't verified a wake path on Almond+, so I've
+left out wakeup-source. The board uses non-coherent DMA without an
+IOMMU. I haven't identified additional clock or power-domain inputs
+to describe.
 
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 40d186d41eae7..30e62f70ff159 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -598,6 +598,18 @@ config DRM_PANEL_LG_LH400WV3
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called panel-lg-lh400wv3.
-> =20
-> +config DRM_PANEL_LG_LH500WX1_SD03
-> +	tristate "LG LH500WX1-SD03 DSI panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on BACKLIGHT_CLASS_DEVICE
-
-[Severity: Low]
-Does moving lg,lh500wx1-sd03 out of DRM_PANEL_SIMPLE into a new
-default-disabled option drop SHIELD Portable panel support from
-tegra_defconfig and multi_v7_defconfig?
-
-Both defconfigs enable CONFIG_DRM_TEGRA and CONFIG_DRM_PANEL_SIMPLE, so
-kernels built from them will no longer bind a driver to this panel until
-CONFIG_DRM_PANEL_LG_LH500WX1_SD03 is enabled there.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c b/drivers/gpu=
-/drm/panel/panel-lg-lh500wx1-sd03.c
-> new file mode 100644
-> index 0000000000000..cd889b344180e
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-
-[ ... ]
-
-> +static int lg_lh500wx1_prepare(struct drm_panel *panel)
-> +{
-> +	struct lg_lh500wx1 *priv =3D to_lg_lh500wx1(panel);
-> +	int ret;
-> +	struct device *dev =3D panel->dev;
-> +
-> +	ret =3D regulator_bulk_enable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->s=
-upplies);
-> +	if (ret < 0) {
-> +		dev_err(dev, "failed to enable power supplies: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	msleep(20);
-> +
-> +	gpiod_direction_output(priv->reset_gpio, 1);
-> +	msleep(20);
-> +
-> +	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-
-[Severity: Low]
-Should the return value of gpiod_direction_output() be checked here?
-
-Because priv->reset_gpio is requested with GPIOD_ASIS in probe, output
-direction errors are deferred to prepare().  If configuring the pin fails,
-priv->supplies stay enabled and lg_lh500wx1_init() runs on an unreset
-panel.
-
-Note that without depends on GPIOLIB in Kconfig, the !CONFIG_GPIOLIB stub
-for gpiod_direction_output() returns -ENOSYS even for a NULL desc, so any
-check needs an if (priv->reset_gpio) guard or a GPIOLIB dependency.
-
-[ ... ]
-
-> +static int lg_lh500wx1_probe(struct mipi_dsi_device *dsi)
-> +{
-> +	struct device *dev =3D &dsi->dev;
-> +	struct lg_lh500wx1 *priv;
-> +	int ret;
-> +
-> +	priv =3D devm_drm_panel_alloc(dev, struct lg_lh500wx1, panel,
-> +				    &lg_lh500wx1_panel_funcs,
-> +				    DRM_MODE_CONNECTOR_DSI);
-> +	if (IS_ERR(priv))
-> +		return PTR_ERR(priv);
-> +
-> +	ret =3D devm_regulator_bulk_get_const(dev, ARRAY_SIZE(lg_lh500wx1_suppl=
-ies),
-> +					    lg_lh500wx1_supplies, &priv->supplies);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "failed to get supplies\n");
-
-[Severity: Medium]
-Does requesting only vdd and vcc supplies break existing DTBs that specify
-power-supply?
-
-Existing tegra114-roth DTBs provide power-supply =3D <&vdd_lcd>, where
-vdd_lcd has regulator-boot-on without regulator-always-on.  With
-lg,lh500wx1-sd03 removed from panel-simple, vdd and vcc resolve to dummy
-regulators and vdd_lcd is left unclaimed, so regulator_late_cleanup() cuts
-the 1.8 V panel logic rail at late init.
-
-Commit "ARM: tegra: roth: Hook up both panel supplies" updates the in-tree
-DTS later in the series, but pre-existing DTBs and intermediate commits
-remain broken.  Falling back to power-supply when vcc-supply is absent
-would preserve DT backwards compatibility.
-
-[ ... ]
-
-> +	dsi->lanes =3D 4;
-> +	dsi->format =3D MIPI_DSI_FMT_RGB888;
-> +	dsi->mode_flags =3D MIPI_DSI_MODE_VIDEO;
-
-[Severity: Medium]
-Should dsi->mode_flags include MIPI_DSI_MODE_LPM?
-
-Without MIPI_DSI_MODE_LPM, mipi_dsi_device_transfer() omits
-MIPI_DSI_MSG_USE_LPM, so tegra_dsi_host_transfer() sets
-DSI_HOST_CONTROL_HS and sends all post-reset init and unprepare commands
-in High-Speed mode instead of Low-Power mode.
-
-If the panel does not accept HS commands immediately after reset before
-its DSI interface and clock registers are configured, initialization or
-sleep entry will fail.  Other Tegra DSI panel drivers, including sibling
-panel-lg-ld070wx3.c, set MIPI_DSI_MODE_LPM here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220-lg-lh500wx=
-1-panel-v1-0-e4a5719727f0@gmail.com?part=3D2
+Thanks,
+Fil
