@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797778445;
-	b=qzY1UF5NvnP7c1XUUYgWCjR8ytND2J18qg/8k/vJVN6BdKSVjPje+qICR7+trWnVgRfC
-	 oAnCjfM9QPL9FChHydXt+dCLXXfVXEwIbv59fT/lnBeiAfsy3eBOSZQb/HbvTNyi+rbe1
-	 l82+x4CU1mGVC6w4Wjbf72v0UEF73e9evGiGGwiyzbyeqGoQ+QY28febFPbfFPl9NmKqs
-	 fPzazHhXrGtMBMsTvBKyPSZcYjLT2Hv54yl9YQpedNj7mzxFXpT+SYVO5u2BjE1eSL49H
-	 kSuPPoUFZpdpfj78xkflQH6aAbCg8St8Nm+zCXlSuXhDEsVeEMzMnoWLoylxKLLxvUg==
+	t=1797778456;
+	b=XjYaKGyGk11Mi7n9Y9ZjT/ZSyIAsMwPgd19e6268g9aa+0KlLQX7q6ZM5Q2dip0GKK/B
+	 Pg4cyJgQVRDLdjJGVBd15XkQF72lZItuPA0sOOr9igw9LxivDoFjageAWs8h5//UO3o2Y
+	 D3K2BGj3DXa3llzza0TPJG2jra7m0wEvZTEE/tbMwgei7RNJW1p2jq6vA6+OMZYQ3E5bT
+	 iXtPTuDfddn/CbcqZNOOVsP5d3EcQsnj1G1TBWLvNr+dBvw1tBZAArGMzeUn9ZNOngFjQ
+	 Hz+29074xDTx3vY42HvUthMyWo33uYS4hSO4bNA6X34Rsc9AE1qkGfPn5OuGoM7iaxA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778445;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GdvwrBVeu3/ZPSGSArXLz6VqxL4Evtok88N7So31Q1Y=;
-	b=p2pR7UbN5XlWimzqPxxnD1IJpEl6UTN3oI5X6/sT+9Ri/awG8Q0esCYAvv6eU4Yp7q+I
-	 v607p2UE+7uUYLzSvXDBnjdyKgMHPn05Ur+KRY5x1LUq7P/NkPB5jVOzOJn+s8+sNlpaG
-	 mnCN+HcOYevTAg8vdyIYHnJ9KWZlyomvsZjrFrjO8zh7bbd8T9J+vOnGxMdSOZNYW4pWX
-	 Qq69GIjbt+0YmCRXTRskm13Wf//XUQ3x5QzxxhN7UbfI2bJG4fNH6iILDYLiCTKf2245f
-	 Wh10+4PobE2WaW7xiwjcRyC3w2mQAlEmETYSAdlN3C7tWzt88utM7XqZqhpg1SESA4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778456;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	b=qWvxmO+fkhrjs466uUMCEzrWwCHSfhDGEdiz0J2+LumdWrivG4IW4SoSF9CK0Ne7MEfK
+	 /BdSz0C04YU5QalGKvs/+hl+UXfxUWrX0WZnIdYXK3ibbDqWbZSzxWHZjH6G8XOuonD72
+	 aWVf2cBZbLexCAPXSc4QyC339ylCet7XlUPaRGN2stj6l5/jdMhO5HWWmxXOK6rwn4Ip+
+	 ocVvhe/HMGgh9gq4y2RxWpUwck/aA1QrUjCwiTcB3mOW5/ld0CYLm2luD4Qd36ivciJPh
+	 KJ2OjBzKYQMoOQrdLIRjnbd0PiKQHVdk33ouOeueBdoyT8OWXIrBq9r+SWgPqReBgog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZdIhBuG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd7Dx0n;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A9C606A33E;
-	Sun, 20 Dec 2026 14:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF94606A6B8;
+	Sun, 20 Dec 2026 14:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZdIhBuG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd7Dx0n
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797778445;
-	b=DFvXerk8VJHoYPmUkcw4m4GVyySCxqUEeMcQakuGcA4Wrp8oyPeYx3BvMgDPxx/yoap3
-	 4vnK74OCE0n1W8wvQQB4KJ6bS3WSXWnPf3o42ADFu6JoXg2xACgEhWARUVYCpyz+0ptxE
-	 StfqdsoDV+mDW81zONP4OC4i0kqzTsPfyqJEUY718CjGAecWDFF/RtHGsobUwQpSAEtic
-	 SGTDI1RjjvZXqrmCd9LT+et5SuSpy81JYuYw6MU7Cacx+uA+MKxub6h0yFL+MQFiyQf8c
-	 RFGG7XG6fxaaQikH3mp5XrFgQFO3TYzqzFrEkdlN8vMMxwF+I7/0T7j9Wx0g3tuJE4g==
+	t=1797778456;
+	b=ZK+Lb1TTbtHYWMj7zlnY2If64NKKEZ5yZxWcMQFWTVv5BW8PGlBAnek76JVHBzHbhKMa
+	 NVWlWXCs8v5YB+ijvIcUI2OrPlciJghhIYGLwRaGndJhjzcbct4UoPFuGgn6YHq8rAPgV
+	 w+folQCZ7ugam30RliKzqDBoNMS5PgcDt/OYNH0/x93QB+JzoTpnUjzYFreELTsY3+xk6
+	 zEbxrNwezHUqL5RE/PJe/0/qqNSmef7u+9MN/Zh7iJGDhuolCjqEVizbc842NNhYGw55i
+	 LPltCTp8Fah1a4zX47PumCfSB8Lmdw35S08HU2/H7EvnJmXJ1elYluqi5uNvgmKF6rw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797778445;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GdvwrBVeu3/ZPSGSArXLz6VqxL4Evtok88N7So31Q1Y=;
-	b=nq4ACRQnTCeHsnuQGfvhWcTmUE4UywGBQ215xqNbGTTy5c/eWG9wi4mRlte2xCUXox4s
-	 Cg2Sl9/EktU9NXscc3M9Y2PUKsP4OJpGaNmWZoG56xSdf7K66VHr82VrwRLQ9sPaWaPYL
-	 82M/uvaS9IXlqLcpqqYzoIXKQf/kMRDOTqG0GgVMSufGW88nbkNks0gtmHiPW6q8zx9Gx
-	 FOe7UqhkEgyETMVdgHhkGTdtYIORfJuBX8P05msCSTyO+mhW9J9etPnGwU+2rH0dCjjSB
-	 t7xoOeEla+EeH4OKyAyVEXDmqGGXDpLS+pNwnjVYephACiuIXj2lpQ+p7zvcME03BdA==
+	c=relaxed/relaxed; t=1797778456;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	b=jjV8Yt6WMDf07kow6HBlTH8nyJGpqZ9DjGSUJxOuScICpCWQClGqW6cL7BGeEKsExuUL
+	 pen5MS5W8BH+WJ+IgPY5RH2OzFaC3MNvGKAuSlYsMftzolM1c5ug+Vtyv+/yd22CN6U09
+	 4rEq3M8yt8r4zRuGtYQRk6mbI05kOl3lT3k54OYodmz4IcCBai+3WImfVPW9BMfUghYEJ
+	 Dy8OC46ON1mtu0eN+I8Sf4N3lKS76eWZ+IYUQNQTffpa86lmEzuObBmUmp7pwb4dfo+2c
+	 3CM6OxtNsPoZkxF6Myo9fVcLOPtuR+Bt7Qyh+Ymc+1tKii9KH7KDGDvs/G2afurwqVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 84C9D1F000DB;
-	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8DBBB1F00AF1;
+	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778445;
-	bh=GdvwrBVeu3/ZPSGSArXLz6VqxL4Evtok88N7So31Q1Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CZdIhBuGT+O5unH2DpZbdBGTEMDfgcUNsyuBjdsdvRp7CwADd2bwcAwIe2cHV0i+r
-	 SHsqIfGkiGDkrYlOKo1EMnUi7so9t3LddS65k4g7nKsSOYZffGv4MriYH6z+8PsCPS
-	 Ss5O456GG20f10c1NLwbTi3JrXt2fo0bIWah01W8rBFQ2LM9uXu2cmeZEAqCV+kSuB
-	 ldkQnZSM29iTdIe0JOoZi5T+0vv5OjPyxqnVBb8Mf0r1mLhcUxR6DmZVSFdxLozt7C
-	 c0YyXO05tgCm3HcVNx9pYpxv9Yu02U1tzunxTLV4F8KKAE8Pzty0ujXydl0OagHU1K
-	 fI0mrLOacx+tA==
+	s=k20260515; t=1797778456;
+	bh=UcYI5Gw59hy2uKLRB6/vLzeqJaujrRmx3bNrBFcYe/M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Grd7Dx0nI+04ZeCl3MZ7JtJMK3l/yuBDnWWgWezyYt3yrylgC7HgzJ6Sla5aNAAGd
+	 QyxQt6TYS7ABy7Qb/I+JpJsGcuGjrN5zyodU36qDDJvPXqJoMGvgVpNSUPMNu86wEl
+	 npIS2Y9G//8nR8bKHTh2RWHp4Hhqb36FCpR8NeyD4UQULG/vGZDCgQNgzncFLelQCM
+	 zbj7ZWknIUuWfPimLT0A+/wTe7yW9nE7cWmESupDMHObam1sfR3rHLCeEGNtHpHyuS
+	 GEK9mmqwrVl+K37nISRMZhbXAa7VkE2eYdnp657Zn24bfwsmejjdzWJHJ390oWK6FY
+	 qDVp7zjZyqZFg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F69155CFA;
-	Sun, 20 Dec 2026 14:54:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1C5C955CF3;
+	Sun, 20 Dec 2026 14:54:15 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 14:54:03 +0000
-Subject: [PATCH v2 2/3] dt-bindings: clock: exynos7: Add MCT, AUD UART and
- SRAM clock IDs
+Subject: [PATCH v2 0/2] ASoC: Add Maxim MAX98505 speaker amplifier support
+Date: Sun, 20 Dec 2026 14:54:13 +0000
+Message-Id: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,66 +84,58 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-clk-exynos7-peric-mct-aud-v2-2-391eae0b2f32@gmail.com>
-References: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
-In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com>
-To: cw00.choi@samsung.com, krzk@kernel.org, sboyd@kernel.org, 
- s.nawrocki@samsung.com, conor+dt@kernel.org, bmasney+clk@redhat.com, 
- jbrunet+clk@baylibre.com, robh@kernel.org, peter.griffin@linaro.org
-Cc: devicetree@vger.kernel.org, alim.akhtar@samsung.com, 
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOQQ6CMBREr0L+2prSAgVX3sO4+G1/oUZEWyQaw
+ 90t4NblS2bezAciBU8RDtkHAk0++uGWQOwyMB3eWmLeJgbBRZULwRnGwbAeX01d8pJVsnEVaU5
+ WO0ideyDnX6vvdN44PvWFzLhIfolAj2caGrcYaIzEzND3fjxk3AhtFCnlaizSYmkri1IhL+pEj
+ pS1hSZRwGLvfByH8F7PT/kq+/NzyhlntcFSSulMI/HY9uiv+zQL53mevxtl1cwIAQAA
+X-Change-ID: 20261220-asoc-max98505-639f6eb0edbf
+To: broonie@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ lgirdwood@gmail.com, robh@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778441; l=1127;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778453; l=1264;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=2FtXNQG/gbPCcC+mctetdJWB+irNQ9dpmYYxFp7oyow=;
- b=Kr4UqQGZFuWiEb6jr1Zbmp8L9JZxSw6RKSwbqOonKwe+QGRuy0twX0cE5Ccd+olOjMacDMbak
- StndGtnP6B8C2wcZyhsyoc0SytXxV4GGvz0ZIO8aVPEqRHuylwfDkcH
+ bh=fSUpYvL9DyXZRUCNh/GRKIzsPbfUB6kxfQ1bjHzXq+s=;
+ b=+KHW2aynRqVlKuYMdszqnFkHN8h9K4YMpXA2ywlaPeAdCiw4u8dAViszqxUi8OHgGA0/dWN5v
+ v0mx48pj2ZxA+sd+DERXY/xFVjsfyViYmvSkORO6TP5A3LGA+ceZ3AG
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Add an I2S playback driver for the MAX98505 with a DAPM-controlled
+mono output and speaker gain control.
 
-Append identifiers for the PERIS MCT gate, the AUD UART bus and serial
-clocks and the audio SRAM controller. LPASS needs the SRAM clock
-alongside the existing audio DMA clock for reset. Keep all previously
-published IDs unchanged.
+Changes in v2
+- Describe the supplies, optional MCLK and interrupt.
+- Validate the signed volume before conversion and accept clock release.
+- Separate DAPM locking from power-up rollback and name the I2C ID field.
+- Link to v1: https://lore.kernel.org/r/20261220-asoc-max98505-v1-0-8ca5333fc93a@gmail.com
+
+OpenAI Codex (GPT-6) assisted with review, code, commit messages and
+local validation. These revisions have not been tested on hardware.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- include/dt-bindings/clock/exynos7-clk.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+Jiang Tianyou (2):
+      ASoC: dt-bindings: maxim,max98505: Describe the speaker amplifier
+      ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
 
-diff --git a/include/dt-bindings/clock/exynos7-clk.h b/include/dt-bindings/clock/exynos7-clk.h
-index fce33c7..630c32c 100644
---- a/include/dt-bindings/clock/exynos7-clk.h
-+++ b/include/dt-bindings/clock/exynos7-clk.h
-@@ -125,6 +125,8 @@
- #define PCLK_WDT			3
- #define PCLK_TMU			4
- #define SCLK_TMU			5
-+#define PCLK_MCT			6
-+/* Legacy count retained for source compatibility. */
- #define PERIS_NR_CLK			6
- 
- /* FSYS0 */
-@@ -200,5 +202,9 @@
- #define PCLK_I2S			3
- #define PCLK_PCM			4
- #define ACLK_ADMA			5
-+#define PCLK_UART			6
-+#define SCLK_UART			7
-+#define ACLK_SRAMC			8
-+/* Legacy count retained for source compatibility. */
- #define AUD_NR_CLK			6
- #endif /* _DT_BINDINGS_CLOCK_EXYNOS7_H */
+ .../devicetree/bindings/sound/maxim,max98505.yaml  |  67 +++
+ sound/soc/codecs/Kconfig                           |  12 +
+ sound/soc/codecs/Makefile                          |   2 +
+ sound/soc/codecs/max98505.c                        | 598 +++++++++++++++++++++
+ 4 files changed, 679 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-asoc-max98505-639f6eb0edbf
 
--- 
-2.56.1
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
