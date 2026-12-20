@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797736567;
-	b=EbIX2RAqTiLSeaB4rS4eoJhLCZVK0hwqXN0E+9vIi3Fwr1d08c8NNAb7SGpXOXG1NARN
-	 j+q8SVDqQh20GhZsq/Oy9ls0+2/w15wHogvS3l+G/zIH3gKNrbbeeBlMAVRG2BXeCT4L6
-	 GjILABX+HGepPtTRlvspujD+DBfhUC/KfHl/pU5+hhrHSyVTflDFTyX1FK2j5e+lqy8uE
-	 ymbuuydzxE46HtnbCDXWrp7yDgcQ5je9tkiFLrobMG/TSRjQc4KJVLotak29+AW6HlHrP
-	 9tyiDdgVdtA6POY/5IuPwS8NPRyl34yhkPsvNyh8fhb2fjYyCAUKI4OigCyGDKQOFBg==
+	t=1797741235;
+	b=tyOtA6TdGNLUfNY3g4qY3KdT1KlIzOB7ly5xVx4+AchVz0+UHPo07Ne1KbpFPahMIVoj
+	 hxlMqCaDnbO3J5G9v1tUJSKKDauEb073mzBdLdkMMUFZegTgl+RZIcJkT3Pw9iXLrxt0e
+	 D+uPOTQpcPQ7bVT5uziBbU938b1EVSLwJN8m2kC29FEQFNa9rXrQiT49Yf0F5unDr4ME9
+	 Q32mfZ7E1wRHg52WMGhP0zwm0cays8ATRo/tx0fGw3K9VVdbwfZzZ9/VN+A8pMHaOwMXD
+	 ERPeLhPEIiO6R/uBxnajreTU2cEN3giHshDe3oPrcaZKKyCz3y0WTOKMfZqot2hSbVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797736567;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=G0OdDjD8xGGDxlbueYJUgrS0fdIU5cCDHfMOmzC42fI=;
-	b=mEmfKdsrxnF/yXUtV8qGeqUSRsUeFVNyz29+I4wbLB4hA3YEs29ACBWB+y5z1iBPuiNr
-	 ETVR12Us8Ljgs9uHNyUD4XuZuzt5F32nv3FPdBYufKghfNEL/3ks4SP4mXli9goXjyfRI
-	 e/J6dv4ow5GiOhM8UMcN69QZQMOsmGRDdpCQhij7Hs0Tm7gxBujyD6ZGxjhl9uXCg20mh
-	 tAriWdS91OpGJWLNNmSHMwar/bPwjcwyWklg8MGjZpQ7xvTF76PJYElZBKu74JVJyoP1o
-	 ns4LXDAUKwhoc6n0qMy6FqeW+Fquw07dkjub/7jV98fQs+UDYtQt8Dw6QnuO59H8WQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797741235;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VhDy2A+0vjw0m/U/BDNhIKpT4fp9XXZ9B6mDE3G/OX4=;
+	b=iVXlzfuUNUQcppOmBAY9gU4nHyeHUxiy4D53epc9E49ymSKx03QrkaSYwwFeGE8THSxl
+	 vFnXpbweQ7A9W4VgEsVs2y+LssfNJfTn5IlGFPAn0vld/g/ENx/OfJrPx8cnTPbc0zHN6
+	 naanmwmt9hXK824nr5BOGLdHcdVP0jWeO0pD5DN6NQpsawpVSyIQi7koT7BSXh+eVIDPl
+	 XR4w40H86OAPNIlxuubPMbDcSusONACy0EayEIpiJCIFJ2D0PlZQvF2RAyvUIm3vqJL9+
+	 PwXK6AKKxd1lbmIyQkuujq/umPGBeWonMiUl7Voy8l87Tqm7BFQ1+D5+lRL4uAmidOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h510jKYR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aS0QgcH3;
+	arc=none smtp.remote-ip=43.163.128.43
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FC0606A31A;
-	Sun, 20 Dec 2026 03:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46522606A31A;
+	Sun, 20 Dec 2026 04:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46522606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h510jKYR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6670F1F000D9;
-	Sun, 20 Dec 2026 03:16:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797736567;
-	bh=G0OdDjD8xGGDxlbueYJUgrS0fdIU5cCDHfMOmzC42fI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h510jKYRgMquCUv7RdWJRebi+SFQWYF0Jry8NoTOZA2LcwfoCfy1kdD3sd3ZAorYP
-	 +RLCaWp4SZYaGwaHHB4IDVY3NTY0IZXYNAITpMYSQZdZVjzqKJDZP6b4n8QDdLoPdt
-	 8LohZxx+MvB2qZae0pbsPO6fi2B1sYG3u7jWAdflv5pkfeg030sMx4egwd3VLe5bD1
-	 /YTEGOnT+GjFBQ7l4V50il6GvPAO4mawpWWqKgdQTqUMvPWXBsPORfO+GZ+JEVOAkH
-	 6zsgtUBAUYly/7CA0yOBZwEpw7nvBSaLKdQrmIj7ZxGkOppQCjNFHuv8k3q8/ravdw
-	 NJNDItg5TgOZA==
-Message-ID: <sashiko-outbox-280078@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/11] ASoC: codecs: aw88461: support boards without
- an RSTN line
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220030550.1032198-4-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261220030550.1032198-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261220030550.1032198-4-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aS0QgcH3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797741232; bh=VhDy2A+0vjw0m/U/BDNhIKpT4fp9XXZ9B6mDE3G/OX4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aS0QgcH357kFP6ZD2Jy+NHCIuSYtmv4Y6zwaDmC8AN3vXQzNEVtHObcRRdKkH1Fh3
+	 bnWQLO6FziTMuAYKk2OsYKv52zXbDv1zQzRvOxRoggRdVQFGyT65cqa18OCk2UcfEa
+	 P8FnNBf9wW47cFI3OFje7Yic1f3TH9Aqdwio6vuk=
+Received: from MYJGMC.localdomain ([180.165.34.178])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 86301079; Sun, 20 Dec 2026 12:33:35 +0800
+X-QQ-mid: xmsmtpt1797741229t01o66ie9
+Message-ID: <tencent_51E435270D03B040557D16FCA224356A5A05@qq.com>
+X-QQ-XMAILINFO: MzNwb/pqyJTk7PwXyrd2L2/53BvZHfdSbo3Ly63xA/AG2Gdpl2J3SIwTHBfm0e
+	 z+ranWfsDn3GinAlSDgp45cAMlxC0+D8j3apE+Li4VM8d3BQciFZxw/xOeXmSW7KNAgQvwEBqNVh
+	 IM2s5cSbKPYmPm8VpPisL3y+zGKqUr9HCIMxSgDuZSSiv/adbtvd45fAOh501pHErwKSUtJ83T4P
+	 jlVW5It1oxCaRYEHsjpQ1qH0ujbo6f/IhMk9uZAUB5XnpFpa2NbHqgQlq1bQ/OB6MBoYCLtexzvr
+	 CDIDpFm0XHiBZWzYwAbdobKvtdnCQXLKIj+JwAW/ho5wglUpHFygJ44J2m2Ka1dlAoTJn73+3+9V
+	 IMWz2SFQYGh1LRAt6dfIG7cOVOMocwmdjIjgXvp3WkBg+pug9pRbr+/tJpX2xOOxr0bsQFQJxwYN
+	 QfeLf+DDDJPzfNMfenFhomFhJCwoTDouA8suCknDCEMIR84WTEk4dgHBG0Zyr/gcwIZA80Btoriy
+	 Zj5esarE3qQlxZT3qqHqYPfyrhmRBpfFUSxZwCDMPP15CrtBsCe2ljoBfYJrribT6kfMKEV685+e
+	 L/f/1rSjHGS2wn8zDmmSrbawywYS40dL7GtVWKdc8zZrzdbO9XuDlcx2G7GuF0eO0G7bWE8M57DP
+	 VekBxgQpKOw75JEsK2e3WC0edSCYtfVaVztKXHMQh0Re7sRESQgo61krXUFSLI7DiicC/Lo7Bnf7
+	 E9Ct7kU3o3fc0oecOJYJ/djGyBS3pu7nXSGJLDCdm8CpDdBJZhwG6MoLEUy6eM6M4Dfc5SHjQCC5
+	 1fo7p1iYnxTdoer7RhfWiy+Ga/7QxsbyKT5G6DcQh54bVsIEf3KWsZOeaKCGntHFksJYxzBw8cfW
+	 uW4QJGlWycDxRkIkt4keztL+Ms7dMpIeYoeberHNdSiYTGY0Fye0Ezry8kQgPo2D7mIYFUUeInv1
+	 xThYG+hEssjy8qCpolQBx8cW6pv5R3agKNLgHdh0myTQdNGuIdipQ6j5W9URJ5EgcY6EdWe9Vb2E
+	 OUx69swwqSY7Eq/PMbxaEAJUgHQCOswlWklD/hwB6xgokgsW1F/bzwX+xIyP86aTMI0nz5G4v3dl
+	 tNeQb/8K1CnkaYhaMYxip0rBMhuH58T71BXbwA
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Pengji Li <wjjsn@qq.com>
+To: linux-wireless@vger.kernel.org
+Cc: Pengji Li <wjjsn@qq.com>,
+	pkshih@realtek.com,
+	johannes@sipsolutions.net,
+	devicetree@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Subject: [PATCH wireless-next 3/3] wifi: rtw89: Honor device tree frequency limits
+Date: Sun, 20 Dec 2026 12:31:53 +0800
+X-OQ-MSGID: <20261220043304.208383-4-wjjsn@qq.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220043304.208383-1-wjjsn@qq.com>
+References: <20261220043304.208383-1-wjjsn@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,95 +85,72 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 03:16:06 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ASoC: aw88461: aw88461_recover() skips soft reset when reset
-  GPIO is absent
-- [Low] ASoC: aw88461: aw88461_probe() sleeps and registers reset action
-  without GPIO
---
+On the TCL T20 Pro one radio is wired for 5 GHz and the other for
+2.4 GHz, but both advertise both bands. This can lead userspace to
+select a band with no usable RF path.
 
-commit e9f6310e25550498743abdc934a6031e65256b24
-Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Apply ieee80211-freq-limit to the per-device channel tables before
+regulatory setup and hardware registration. Omit a band if all of
+its channels are disabled so it is not advertised to userspace.
+Signed-off-by: Pengji Li <wjjsn@qq.com>
+---
+ drivers/net/wireless/realtek/rtw89/core.c | 27 +++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-ASoC: codecs: aw88461: support boards without an RSTN line
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index a2e67167d..0c144f79f 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -2,6 +2,7 @@
+ /* Copyright(c) 2019-2020  Realtek Corporation
+  */
+ #include <linux/ip.h>
++#include <linux/of.h>
+ #include <linux/sort.h>
+ #include <linux/udp.h>
+ 
+@@ -6559,6 +6560,30 @@ static int rtw89_core_set_supported_band(struct rtw89_dev *rtwdev)
+ 	return 0;
+ }
+ 
++static void rtw89_core_apply_freq_limits(struct rtw89_dev *rtwdev)
++{
++	struct wiphy *wiphy = rtwdev->hw->wiphy;
++	struct ieee80211_supported_band *sband;
++	int band, chan;
++
++	if (!of_property_present(rtwdev->dev->of_node, "ieee80211-freq-limit"))
++		return;
++
++	wiphy_read_of_freq_limits(wiphy);
++	for (band = 0; band < NUM_NL80211_BANDS; band++) {
++		sband = wiphy->bands[band];
++		if (!sband)
++			continue;
++
++		for (chan = 0; chan < sband->n_channels; chan++) {
++			if (!(sband->channels[chan].flags & IEEE80211_CHAN_DISABLED))
++				break;
++		}
++		if (chan == sband->n_channels)
++			wiphy->bands[band] = NULL;
++	}
++}
++
+ static void rtw89_core_ppdu_sts_init(struct rtw89_dev *rtwdev)
+ {
+ 	int i;
+@@ -7690,6 +7715,8 @@ static int rtw89_core_register_hw(struct rtw89_dev *rtwdev)
+ 		return ret;
+ 	}
+ 
++	rtw89_core_apply_freq_limits(rtwdev);
++
+ 	ret = rtw89_regd_setup(rtwdev);
+ 	if (ret) {
+ 		rtw89_err(rtwdev, "failed to set up regd\n");
+-- 
+2.56.1
 
-This commit makes the reset GPIO optional in the AW88461 driver for boards
-where RSTN is tied high, parking the amplifier on faults and running the
-stop sequence on shutdown when no reset line is present.
-
-> diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-> index c1a8cf14157e8..be685616ece3a 100644
-> --- a/sound/soc/codecs/aw88461.c
-> +++ b/sound/soc/codecs/aw88461.c
-> @@ -147,13 +147,16 @@ static int aw88461_down(struct aw88461 *amp, int er=
-ror)
->  }
-> =20
->  /*
-> - * The fault bits of SYSST are sticky in the chip, so a hardware fault n=
-eeds a
-> - * reset; the ACF register sequence and the I2S format computed in hw_pa=
-rams()
-> - * are replayed afterwards because the reset also drops them.
-> + * The fault bits of SYSST are sticky in the chip and only a reset clear=
-s them.
-> + * Without RSTN there is no way to recover, so park the amplifier instea=
-d.  After
-> + * a reset the ACF register sequence and the I2S format computed in hw_p=
-arams()
-> + * are replayed because the reset also drops them.
->   */
->  static int aw88461_recover(struct aw88461 *amp, unsigned int status)
->  {
->  	dev_err(amp->aw_dev.dev, "amplifier fault, status %#x\n", status);
-> +	if (!amp->reset)
-> +		return aw88461_down(amp, -EIO);
->  	aw88461_reset(amp);
->  	usleep_range(1000, 1200);
->  	gpiod_set_value_cansleep(amp->reset, 0);
-
-[Severity: Medium]
-Should aw88461_recover() still fall back to the software reset in
-aw88461_apply_seq() when amp->reset is NULL?
-
-aw88461_apply_seq() already writes AW88461_SOFT_RESET (0x55aa) to AW88461_ID
-before replaying the profile, as in the sibling aw88081 and aw88261 drivers.
-Skipping it after a transient fault leaves sticky SYSST fault bits latched,
-making every subsequent aw88461_start() fail with -EIO until a power cycle.
-
-Guarding only the GPIO reset pulse with if (amp->reset) keeps the soft-reset
-and AW88461_I2SCTRL1 recovery path active.  If AW88461_SOFT_RESET cannot
-clear sticky SYSST bits on this silicon, the comment could state that
-instead of claiming no reset is possible.
-
-[ ... ]
-
-> @@ -609,7 +612,8 @@ static int aw88461_probe(struct i2c_client *client)
->  	amp->aw_dev.regmap =3D devm_regmap_init_i2c(client, &aw88461_regmap_con=
-fig);
->  	if (IS_ERR(amp->aw_dev.regmap))
->  		return PTR_ERR(amp->aw_dev.regmap);
-> -	amp->reset =3D devm_gpiod_get(&client->dev, "reset", GPIOD_OUT_HIGH);
-> +	/* RSTN can be tied high on a board, so the line is optional. */
-> +	amp->reset =3D devm_gpiod_get_optional(&client->dev, "reset", GPIOD_OUT=
-_HIGH);
->  	if (IS_ERR(amp->reset))
->  		return dev_err_probe(&client->dev, PTR_ERR(amp->reset), "reset GPIO un=
-available\n");
->  	ret =3D devm_add_action_or_reset(&client->dev, aw88461_reset, amp);
-
-[Severity: Low]
-Can the reset action and delays in aw88461_probe() be skipped when
-amp->reset is NULL?
-
-Without a reset GPIO, devm_add_action_or_reset() registers a no-op callback
-and the following usleep_range() calls sleep 3.0 to 3.7 ms per amplifier for
-a reset pulse that never happens.  Wrapping the registration, GPIO release,
-and delays in if (amp->reset) avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220030550.1032=
-198-1-xiaqinghuan@mail.ustc.edu.cn?part=3D3
