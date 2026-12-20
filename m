@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797728120;
-	b=S8WmXHLdsIwATIQA5eOVgP45xfk3geGeLaWx3PM1+qCqZgub+y9DxHC8siH9gvWNyTU5
-	 bVQiaLglowjd3gafkyDlrxzKc6n9eEip/ltKxN2ype9ewOg5bb/8fohLex/4uBjX7kSmH
-	 Xy7VKa8qxEKcdv1hF+wn35sfTT2g/Cy487eYL/EC3NZ2rPJMzvY+Ne1hy820cTDGH6Ex1
-	 3qYllGBP4+DgUxJFnpgjxjhlHDCd5EidSCF3IMhB3Zhl3KZa3LEb3ajRSjdjgR2RwT+8+
-	 R/ACwrJo+P5SdUQJDBgTfqvt4AWrJXRdLNpERhHgPhve7nXeZY7uVjh0AGJIzpcenwA==
+	t=1797728127;
+	b=2kdjn66exR5dgYl4Lhd5m6jefxgWypsc4xqzDxLuIqS9/AYPg1ai4G/lwAl9rCL5WMUI
+	 5V3L9pr0XPVBO4r5p2rgDhG/09MGH3l9Kq+pERiRt6heOBN0zZ0S/3uPn2SmgxXU8AZfn
+	 jLmyPpp6kTmeGhIw/diJzuhqjLWH+BCjzr1ME09zo1Cnwyb3EUlcsldJV9tteAbpMnaT6
+	 k7+V97USL6MOP8DvKME/BFS46Iiq74WpilHKDV/+tJIpLiEBV+JH1ZXVfnDrIwX0VYggb
+	 nl/EDUI1XwQ14A0DIjIqe4y2v/C5jHgX+o+xmwvUwaaRDaNEvECVcs9OjSbUqonYI3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797728120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728127;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
-	b=x7y+QxBcfVrSKohtbIEVZ3OHbjPY6xw2HqK22J23LV2RQYP2Qg02Dal+rBo/Q0qLblPv
-	 0ChI9eea4Wurs43nI5gpW8bsGK0q6XgRG8kk4scgdab+dfzDKh5In2XuxpUyaW8vW9zru
-	 0F2c7EDw8WsWwAQ5UiDQRJKBNvg+rCigRFOJTtbX2etQZcUNjJNuF4gvaovgre00seTJ8
-	 tUTeS8Hc5dBipKulkVFlHBKTK18PIjeHgeio3fxqgsSMTIsGHWXuhJF1ty8uEoODLThTQ
-	 2YhK32PUAgGZlwvOjUKPMfswsYMfDljpUtfTzeQ5ABCC1D2+3NbJECg26IhLOeTB6og==
+	bh=bIboO2EhWOB9Ydi3nAwJvxigFFVZCGAhO7UhYjbzjEI=;
+	b=PRkalEfrXk63vzq2UxWGPkefYPXJ2bOSZgm29YkIwIuNf13ScXL9jN33y18fz6ecYFkf
+	 pks1WyGPiYD+wV84au3IetYuhXgD7g9EeVZvstJT3SirBYp+RrzplzbWzHxntE8HP/H6H
+	 E3hWs14jqT+ZJ3ZAQ1JvCnzZ7sDRuc+OSx5RFTblM+yKWTy991AhoYVasHZAuGeVHYMm1
+	 8ZpAiL/+NsgRTeh5lnekuQDDc+iIyyrkzwtIcGyhGaUAekLncwsfrm0jYCxDW7TkDJbYC
+	 Frr7e6ITmQtoTb6O1fBQH1a9//tJsNDyHkU2mj1cJgtR28qkBtpjo7hjURlgHd1ZpWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nQZ/v9CE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAD1606A332;
-	Sun, 20 Dec 2026 00:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F15F606A6B5;
+	Sun, 20 Dec 2026 00:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4044A1F000E4;
-	Sun, 20 Dec 2026 00:55:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nQZ/v9CE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547EA1F000DA;
+	Sun, 20 Dec 2026 00:55:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728120;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
+	s=k20260515; t=1797728126;
+	bh=bIboO2EhWOB9Ydi3nAwJvxigFFVZCGAhO7UhYjbzjEI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ODRj+aroA1YG3Rg8OYoGBzJMQQ1+Lbr7PLrXrXpD00w4UxOViBDKC7Q1uOUgwOk8K
-	 v/wELu2Hi5wmcuAOaOFcbjzOWmpl/u131Y7Uzwx5Kpsh/CRa3EDeLozChua7wggHWM
-	 QJqUygNUHpXQArH+3pWXEvk8ZfJ3ED29VIFgA4e/b4u+7HjPsaTsNIcvdJ1Ou4m+qq
-	 eQ8arj+Nz8LlTvteq1DM2NDnlgtabIAfylseC4wQvJ/DPMgUGkuSl+FnQCdS4odFgq
-	 OZYBX/94oNTBcaHqPv4SxjX72El+E+8TQbZLut+LqnCLg3LLmQeYHBgBIPV4l6m1u1
-	 qXAql2Nquz0Tw==
-Subject: Re: [PATCH net-next v6 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
+	b=nQZ/v9CEe4hpyeR7TBKbepG3EiK2s/dqyfbO2R8mfPlrMTmK8HW6iSKTRm4C0C40L
+	 8qgmo+nzuyMWH9bmxL/i3U1nKqUWsIC/iJLREyXx2lBB+D/gsgKAO9XmgFexB72O8Y
+	 RRa0kUYsrwZGwgeJwpbV2ddPu7hD4e5gzutWFeCdDuObzf+XIyFU+eICyd/B9UrG7W
+	 IBrEygtuN1qBhR52pFB1R+OSGQfZAFCNogTSEB1hfuDDUWXiYpk8bpKnnk/X5eOhrq
+	 2aOK3qz4ArbO0n91oHU/WXSfMAGWcvR5dq1a4fl5p7MuuwVmkRapb3DYQhC97+0fwZ
+	 XFytbc3PSZZPA==
+Subject: Re: [PATCH net-next v6 10/10] net: stmmac: qcom-ethqos: add QCS615
+ EMAC support
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,10 +55,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:18 +0000
-Message-ID: <179772811884.3147.2154164646245175067@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 00:55:24 +0000
+Message-ID: <179772812489.3147.18280416504779847837@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-10-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-10-c0f7e076b0b3@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -83,146 +83,152 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When `phy_managed_delays` is set,
-  `ethqos_fix_mac_speed_rgmii()` (dwmac-qcom-ethqos.c:592-595) returns…
-- [Low] At 100M and 10M, `ethqos_rgmii_bypass_macro_init()` calls
-  `rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15,…
+- [Medium] The commit message does not match what the code does, and
+  existing QCS615 device trees get a different RGMII setup without being…
+- [Low] QCS615 now uses the DLL-bypass path, so it no longer gets the
+  known register baseline that the qcs404 fallback set up on every link-…
 
 --
 
-net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
+net: stmmac: qcom-ethqos: add QCS615 EMAC support
 
-This commit adds a DLL-bypass configuration path for qcom-ethqos platforms
-where the PHY manages the RGMII delays. A new phy_managed_delays driver
-data flag selects the path. It powers down the DLL, selects DDR bypass and
-programs the IO_MACRO for operation without a MAC-added delay. On these
-platforms the link clock is no longer doubled at 100M and 10M.
+This adds a qcom,qcs615-ethqos match entry and a qcs615_data descriptor
+with phy_managed_delays enabled. QCS615 now uses the DLL-bypass RGMII
+setup instead of the QCS404 POR table and the MAC delay path.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index f2428f0467bbb..3d91174816398 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-
-[ ... ]
-
-> @@ -515,6 +526,60 @@ static void ethqos_rgmii_macro_init(struct qcom_ethqos *ethqos, int speed)
->  		      RGMII_IO_MACRO_CONFIG);
->  }
->  
-> +static void ethqos_rgmii_bypass_macro_init(struct qcom_ethqos *ethqos,
-> +					   int speed)
-> +{
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG2_TX_TO_RX_LOOPBACK_EN,
-> +		      RGMII_IO_MACRO_CONFIG2);
-> +
-> +	if (speed == SPEED_1000)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_setmask(ethqos, RGMII_CONFIG_BYPASS_TX_ID_EN, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_POS_NEG_DATA_SEL, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_PROG_SWAP, RGMII_IO_MACRO_CONFIG);
-> +
-
-[ ... ]
-
-> +	if (speed == SPEED_1000)
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-> +	else
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-
-[Severity: Low]
-At 100M and 10M, this writes all ones (0xFFFE0000) into bits 31:17 of
-RGMII_IO_MACRO_CONFIG2. The driver defines that field as reserved:
-
-#define RGMII_CONFIG2_RSVD_CONFIG15		GENMASK(31, 17)
-
-The existing ethqos_rgmii_macro_init() path always clears this field.
-Every POR table also programs RGMII_IO_MACRO_CONFIG2 to 0x00002060, which
-leaves bits 31:17 at zero.
-
-Does the bypass-mode programming guide really require all 15 reserved
-bits to be set? If it calls for a specific encoding rather than 0x7fff,
-this sets unintended bits in RGMII_IO_MACRO_CONFIG2 on every 10/100
-link-up.
-
-In either case, could this use a named value or a short comment
-explaining the write?
-
-> +
-> +	if (ethqos->data->rgmii_config_loopback_en)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +
-> +	rgmii_setmask(ethqos, RGMII_CONFIG2_RX_PROG_SWAP, RGMII_IO_MACRO_CONFIG2);
-> +}
-
-[ ... ]
-
-> @@ -524,6 +589,11 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
->  	unsigned int i;
->  	u32 val;
->  
-> +	if (ethqos->data->phy_managed_delays) {
-> +		ethqos_configure_rgmii_bypass(ethqos, speed);
-> +		return;
-> +	}
+> Add a dedicated qcom,qcs615-ethqos match and descriptor and enable
+> phy_managed_delays so rgmii-id uses the DLL-bypass configuration. The
+> descriptor supports RGMII_ID and does not use the QCS404 POR table.
+> Other RGMII modes produce the shared probe warning; their initialisation
+> is not implemented by this descriptor.
 
 [Severity: Medium]
-With this early return, does anything on the bypass path program
-RGMII_CONFIG_INTF_SEL or RGMII_CONFIG_MAX_SPD_PRG_2/_9 in
-RGMII_IO_MACRO_CONFIG?
+Where is the shared probe warning for the other RGMII modes?
 
-The path is ethqos_fix_mac_speed_rgmii()->ethqos_configure_rgmii_bypass()
-->ethqos_rgmii_bypass_macro_init(), so ethqos_rgmii_macro_init() never
-runs. That function is the only place these fields are written:
+The only warning in dwmac-qcom-ethqos.c seems to be WARN_ON(!data->setup)
+in qcom_ethqos_probe(). The phy mode switch there accepts all four RGMII
+variants and prints nothing:
 
-ethqos_rgmii_macro_init() {
+qcom_ethqos_probe() {
     ...
-	/* Select RGMII, write 0 to interface select */
-	rgmii_clrmask(ethqos, RGMII_CONFIG_INTF_SEL, RGMII_IO_MACRO_CONFIG);
-    ...
-	if (speed == SPEED_100)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2, 1),
-			      RGMII_IO_MACRO_CONFIG);
-	else if (speed == SPEED_10)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_9,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_9, 19),
-			      RGMII_IO_MACRO_CONFIG);
+	switch (ethqos->phy_mode) {
+	case PHY_INTERFACE_MODE_RGMII:
+	case PHY_INTERFACE_MODE_RGMII_ID:
+	case PHY_INTERFACE_MODE_RGMII_RXID:
+	case PHY_INTERFACE_MODE_RGMII_TXID:
+		break;
     ...
 }
 
-On the bypass path these fields keep whatever value the hardware already
-held. That could be the reset default or a value left by a bootloader or
-earlier software.
+ethqos_hlos_setup() then installs ethqos_fix_mac_speed_rgmii() for all
+four modes. That callback checks only phy_managed_delays:
 
-INTF_SEL selects the IO macro interface. MAX_SPD_PRG holds
-speed-dependent divider values. Neither looks like one of the retained DLL
-or DDR delay fields the commit message says are outside the timing path.
+ethqos_fix_mac_speed_rgmii() {
+    ...
+	if (ethqos->data->phy_managed_delays) {
+		ethqos_configure_rgmii_bypass(ethqos, speed);
+		return;
+	}
+    ...
+}
 
-The bypass path also changes the 100M/10M link clock to 25/2.5 MHz in
-ethqos_set_clk_tx_rate(), but MAX_SPD_PRG is not reprogrammed to match.
+With qcs615_data, wouldn't rgmii, rgmii-rxid and rgmii-txid also run with
+the DLL powered down, DDR_BYPASS set and TX_CLK_PHASE_SHIFT_EN cleared?
+In that case the MAC adds no delay in any mode.
 
-The commit message says:
+ethqos_rgmii_macro_init() is the only place that reads ethqos->phy_mode to
+set the TX phase shift and the RX delay. It is never reached on this path.
 
-    The bypass programming sequence explicitly configures all fields
-    required for no-MAC-delay operation.
+> The bypass sequence has been tested on three QCS615 board designs,
+> two with a Micrel KSZ9031 PHY and one with a TI DP83867 PHY. The
+> existing compatible binding and qcom,qcs404-ethqos fallback remain
+> unchanged.
 
-Is that accurate given the fields above? If they hold non-default values
-at link-up, could the IO macro end up set for the wrong interface or
-divider, so the link fails or runs with wrong timing at 10/100?
+The binding in qcom,ethqos.yaml only allows QCS615 as the pair
+"qcom,qcs615-ethqos", "qcom,qcs404-ethqos". Before this patch such a node
+matched emac_v2_3_0_data, which gave it:
 
-Separately, ethqos_configure_rgmii_bypass() only sets PDN in
-SDCC_HC_REG_DLL_CONFIG and DDR_BYPASS in SDCC_USR_CTL. The other
-DLL_CONFIG, USR_CTL and DDR_CONFIG bits keep their previous values, so
-correctness depends on those bits being outside the timing path, as the
-commit message states.
+  - the POR reset
+  - an RX delay (PRG_RCLK_DLY at 1G, EXT_PRG_RCLK_DLY at 10/100)
+  - the TX phase shift for rgmii and rgmii-rxid
+  - 50/5 MHz link clocks at 100M/10M
 
-The platforms that set this flag later in the series (QCS615, Shikra)
-have no POR table, so skipping the POR reset loop makes no difference for
-them. Only the fields that are never written matter here.
+The new match entry is more specific, so the same DT now takes the bypass
+path. ethqos_set_clk_tx_rate() also gives it 25/2.5 MHz link clocks.
+
+Given that, is it accurate to say the fallback remains unchanged?
+
+Some QCS615 DTs may use rgmii, rgmii-rxid or rgmii-txid and rely on the
+MAC to add delays. Those boards would lose the delays with nothing logged,
+which could cause CRC errors or no link at 1G. There is no in-tree QCS615
+ethernet DTS at this revision.
+
+Could the non-RGMII_ID modes get the warning or rejection the commit
+message describes when phy_managed_delays is set? If not, could the
+message say that every RGMII variant uses the bypass and that the PHY or
+PCB must provide all delays?
+
+The same "shared probe warning" wording is in the earlier Shikra EMAC
+support commit in this series. The warning does not appear to be added
+anywhere in the series.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index 73ae0797ada6b..144dfadb5afa9 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -249,6 +249,13 @@ static const struct ethqos_emac_driver_data emac_v2_3_0_data = {
+>  	.setup = ethqos_hlos_setup,
+>  };
+>  
+> +static const struct ethqos_emac_driver_data qcs615_data = {
+> +	.rgmii_config_loopback_en = true,
+> +	.phy_managed_delays = true,
+> +	.has_emac_ge_3 = false,
+> +	.setup = ethqos_hlos_setup,
+> +};
+
+[Severity: Low]
+With phy_managed_delays set, ethqos_fix_mac_speed_rgmii() calls
+ethqos_configure_rgmii_bypass() and returns before the POR loop:
+
+	if (ethqos->data->phy_managed_delays) {
+		ethqos_configure_rgmii_bypass(ethqos, speed);
+		return;
+	}
+
+	dev = &ethqos->pdev->dev;
+
+	/* Reset to POR values and enable clk */
+	for (i = 0; i < ethqos->data->num_rgmii_por; i++)
+
+Under the qcs404 fallback, the emac_v2_3_0_por table was written on every
+link-up. It set RGMII_IO_MACRO_CONFIG to 0x00C01343, DDR_CONFIG to 0 and
+DLL_CONFIG2 to 0x00200000.
+
+ethqos_configure_rgmii_bypass() and ethqos_rgmii_bypass_macro_init() only
+set PDN and DDR_BYPASS, then read-modify-write a few IO_MACRO bits. These
+fields are never written:
+
+  RGMII_IO_MACRO_CONFIG: INTF_SEL, MAX_SPD_PRG_9, MAX_SPD_PRG_2,
+                         GPIO_CFG_RX_INT, GPIO_CFG_TX_INT
+  SDCC_HC_REG_DDR_CONFIG: PRG_DLY_EN, PRG_RCLK_DLY, EXT_PRG_RCLK_DLY(_EN)
+  SDCC_HC_REG_DLL_CONFIG: DLL_EN, CK_OUT_EN, CDR_EN
+  SDCC_HC_REG_DLL_CONFIG2: DDR_CAL_EN
+
+Do these fields keep whatever boot firmware or a previous kernel (for
+example via kexec) left in them?
+
+The earlier DLL-bypass commit says the retained DLL/DDR delay fields are
+outside the timing path once the DLL is powered down and DDR bypass is
+selected. That does not seem to cover the IO_MACRO_CONFIG fields such as
+INTF_SEL, which ethqos_rgmii_macro_init() clears explicitly on the
+non-bypass path.
+
+Adding rgmii_por to qcs615_data would not help, because the bypass branch
+returns before the POR loop. Would it make sense to reset these fields
+inside the bypass sequence so QCS615 starts from a known baseline?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
