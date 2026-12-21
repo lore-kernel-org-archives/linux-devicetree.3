@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833738;
-	b=2hDj8JP/vhPKT6xyufVjGmy1iGE/gGo/s15uY+7oPxT4b8E32hbKVTiiFkN3Mav91bQp
-	 tevJ/glrtw2zKrEYZnREJTO/mfMKZ4OvRkMsOdHLOKgsjZjat8WHkqgagLqO++IXUAqXB
-	 xeb0wr9KSa8Yxkq5ToQBCfLDCReKNgn1rD1z632fkdoYZlgtNVEtX8v8pmCGeN8ruIopd
-	 qpTq/xAajVo3fdPOfoRxmHhckSwli01c89DtvowlGarxGiA3j35sMLK6Y8MR+JhZMFVJS
-	 Oi7PVYtGS26fm4GnLMA6NKIPQ/YxZzFu6EVjuC1gSzLorKGFL7+Tc+95Tm/HKOLY5gg==
+	t=1797833744;
+	b=fpOp2toMO29gGls0pl5H30GNSUQGF+FhqVvLP091N1EYpXqFmstoeulT5pSNJcizhYr0
+	 4btgu7BhF4cIPmzQ+OLAlVKHnFZnbJ0E7OYXXtg4koPay90k+8AkfA+7C4jFG3PnZJ/8d
+	 9bGdja9pQSpIR3jyszoInl+w1PMCFyRUq0Bbpw3V60Qzi2XorIjnz7K2JbKOnZsOfHc8B
+	 fcQ+arRtYiUF05GzZw5IzeJsXFFDoQT5ADOHb30aDrXof6b1Evbm+C77r6zaPZWZw+1FO
+	 AS+iU5ty0OFVnmLbwMJ5MvXwhc7IVmidmNiRuUw5xcfu3V8ppE1WdodEPi7JS1ySpAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833744;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nRFH/pa+gv1q7MwtM4/0LkGz/HrHIYuIECYxgfC7oe0=;
-	b=MHMoLGimFZDfBG4eC8yrhVtohh14aY9qnVR+Gfn8SftT5AI/awja9uE1/6mindKThF0O
-	 K4U06NZ/Bb1I7xbuDu4G7kE0aXV2dqBoAHwWBAj5WgAzPd0sMrybRpWjNA0wXsIVWXgB+
-	 TnAw0LsxJPAABZshdKwMr17T5Xo/BIHOZB+ksMGuaQQpb5tYXZCoDtI8FPjejgWk3Jx+8
-	 x7lda7xAELYDFa+bkoX90vU4RsTA59iqzNULaPkRS26dFBK8qCRJeDJ5MosMdxy/xdK8g
-	 7CSw5irEfN7cKiwfOQILx8lN7XQIXJpBaa0pSKLb5pHFSPh8G4HQhXNTj0vIvFIrvJA==
+	bh=Ik1vujCgrECJlOM2U1P1AWLBplw/LJriYtldV3SXR9Y=;
+	b=RieyiaPlNjehIIqwxLCWomhOGh+xdPw3zhoKu0c77Qt8baaMZU+YQeDDNd+8ydAAaaDq
+	 V3jAzPUgVYDqW4hQ3lS/+iQY9okhqT5v1UUeACyc+BfDT+QDSC0iJaGRITVXTAH+CeGnn
+	 f5God1R0nuEEveNBQAtNGKpfghxd4vdMsTATNd361c0E9TTcFSVseOasdn2Tl3U62I5fX
+	 GTvije9f3tMzzZBS3GJAGVuXkRCQrUIw1X/2pByFytlBx/0V1M58Ux89mTvHTLo9IDjdb
+	 07NsFhCloF5DPllre7/OZMJpic/nKazg63OuO2YSSbjNVhEJ9/krGnMsA3P/FWNpTHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LqZv7eYM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KW573LHg;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFLHViKV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJ4ZRNcd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAD4606A336
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AAD4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA8E606A338
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA8E606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LqZv7eYM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KW573LHg
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL626N53319064
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:37 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oFLHViKV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJ4ZRNcd
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aYDv2309276
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	nRFH/pa+gv1q7MwtM4/0LkGz/HrHIYuIECYxgfC7oe0=; b=LqZv7eYMX/wYMVqX
-	31xVXqKuy//i9jhRZMYgV55PxrOM5yRMQE4ofk/9B0BFPcQggc76lcleV9Geiit7
-	vf26cV6aRDuvPIHge8hhMpZZ7UUjOqdkrXJNSOrJMbtctVkJmvIvD5LFnOktmb6t
-	ntp42VKAMnAtvqcQGI/l+bv/oBwN6NN4MHvGOTt+6EU+oPmnHb7XB8hLhXv1QAA3
-	JOphZDx27pMVaJ9v5Ti6rtGwoShjA0tf67/EkYW9tGJRzBRNMRq3iUiJlvtwDDfk
-	vCvxld8B0HrNIYNssRZW5cA9zFwBSXdzUvPl9ZkOcKjLcHU/+6en62q76e+mF3iX
-	hNF1MA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6r1ew-1
+	Ik1vujCgrECJlOM2U1P1AWLBplw/LJriYtldV3SXR9Y=; b=oFLHViKVzoplXH+q
+	q7iz3YGUIAnb46vwUHBkxMit3opJDlgBR7/ZgRUR7AUFVcU4PNous4OpT/A99JSZ
+	LkzAJpZeOdCe1LK8XBXKC4glrW8uDcnrELoBJOH4cKDfkNDZXYQxchLIOhbopiVt
+	QH+8diEkgoseVX8zxdAnSJSVvP364wVfmu3J+ZBmB/pPF546Qs4eCzNCzNIbOlpm
+	kKgbOLf3nG2OWYnx0KgtFVHL6kgFXi2R6UFrLsWBCM31w0UQ9RLh7uSjLYV/5ckP
+	GyDE2F1324nKZLZ+goelCTzNNzPzqxsEdi/qsfx3vcNfYm077hIy2ipq2qfYbaLJ
+	K7pjEQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnfmew9n1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:36 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so3694079a91.3
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 22:15:36 -0800 (PST)
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:15:42 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f56acfa90eso29255195ad.1
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 22:15:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797833736; x=1798438536; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797833742; x=1798438542; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nRFH/pa+gv1q7MwtM4/0LkGz/HrHIYuIECYxgfC7oe0=;
-        b=KW573LHgqcUyqESJfsAafBsKHNSBeLgQcXds/tWnRL+JAqVAPpiU37gyA+NZvkTMcQ
-         77S3Ozw+rHmWtcWqvcqEYBeApzzKUOtPXG5YlV324lVD8zE5j8tCPofUE5uaV8CWaa5t
-         hcK0UDIKTqM0IvP1HkGbutimNporvujdwY8KkX1ML3U/+/WIyInGd/K1pknH8S3b0L7l
-         m8nY2t0yxBGVqUfhKZbf7iIAvcLEsBelN19EUZDMm1s7tZhZ/Q7tpVySYY+6/ybbXeU2
-         80mnXjvH6jheLm2Us5067ww9yOvfa7KY5+cNNf6y5kyAHPwkFqcncplP5cOE1KfeYQum
-         bWrA==
+        bh=Ik1vujCgrECJlOM2U1P1AWLBplw/LJriYtldV3SXR9Y=;
+        b=UJ4ZRNcd0LOP4v1YC6fVBzE8UqhsFNpPyTyDcNymsBMDwnVZ2w0kFWAZ3w9Fh0iBah
+         xvuhjkACwPBCisqRsA96PZ1I6NVq3zPubgv6aGQYRdppiAPBl12JSZs0cjefzrdCbExW
+         dAESvqGIWwoJj0JeNECsXdAKGWEpZ9FoksDA9P2zWb8w2SrWg2WWf8AQ2/HNCZl2dpL0
+         NJoNEXYhiyGjFmAbfW2WTFE9IgTkfDsF8xQUGzRcnTkJvUawJ9FsoX5W3WxzI+/2PdGH
+         oLDdS1OT+Mui1niTKNp97DvWnFz1NAeveIZDZY2C2SVnJpnlfNULRwUqSnIc2iSRHjsN
+         54oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797833736; x=1798438536;
+        d=1e100.net; s=20260707; t=1797833742; x=1798438542;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nRFH/pa+gv1q7MwtM4/0LkGz/HrHIYuIECYxgfC7oe0=;
-        b=nnbHjHxR5of5/5lO5kYqcKJxfauEae58qCBMi5734EMJ2gzIqgn3CmcIqSeT5Dt4Ee
-         eHGjtsLBdePzV9DWx6CU13rIPt17HjNcNgh9gkyeU0HOXNf/wofE4+V0XPAu86lr50uE
-         fRH6GftnN3XOkIPPkvlusW+kVDN7LA8pzRqhY6oOGPpzY+zX5WtyitrWT0YQ2abM0JLq
-         GHntSxmRkcYblIARr+qsWQTiHECP5lTsDb+/pCvhqGnCllRroUfkMpjEMqGzfQ1vqkJ9
-         rCpIg+rzFLpjDC7dvVUcTHd0J5AT8wTcaS2BUGhM667YUhdp6cTaWObPLenZXl5zkJzE
-         r4cA==
-X-Forwarded-Encrypted: i=1; AL+hErFMjbatOcYUpNGW+8HAh5492oAtjGZTyojf0QQDoIlfix/u2uoLrPp9GILweNpWxB5sr/swsE2Cz6i5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGI4Tlez/kFlbEt8eDyyKxcBvf9CTLEZ8Bxz6A2/iVVLNKy9l7r
-	Ii1R6ksn4kz/5EAuiPvCF8H+HA0RrIXUxBDk6zNpPx/6yuQFS5zwBJXYJwv67m/bc1Os3y4DoMb
-	pwpjwz4wcL0Yca/gbuISzBniPTzhBVFJfLsH6nQWpA4/VymUN6oFpX+Vyf5/97Kwi
-X-Gm-Gg: AZFdTZcAkNMrT9WORxbpgr2adAW7Cc3WwDEebT3itCnDXB0hIg19iALy42wPvz2qpkx
-	nJItfER7Qy9+7WnMV3lk+4X2IUju0r8mwh9e6HEy7gfdFfXUhXEps9iC8dE/BEgTnDB8f+8wWHT
-	xBFjSetPJeyU9JGOLfaR0dQ5N0VZPi98zTCpni6m3k6ILoWnOT65Vwer/zDORF9hIImKIY+bx2q
-	rshFfSGV6xn3EzmSkyJMcsku/oydao1h2UWiCKY9JT4I/1JSV1+3TuN1ZhMxOlSTC88Byd4q9D+
-	m1HOb+DTrrxCRRJsVpJV4SOi9RhhmvHvnVZT7govbYaQlBgmrpIXvVkjNfs1167fjXXjJhHepiF
-	g/R+LfmuSyEj9a2U0144LxOJj1l0z1CrKASBqohMzSF0QHpYdqAdfuGEQjgLJ7jnawhlNGNBAht
-	SJEgj6GkQj
-X-Received: by 2002:a17:902:f64f:b0:2ef:da34:7575 with SMTP id d9443c01a7336-2f58d221692mr53339865ad.69.1797833735380;
-        Sun, 20 Dec 2026 22:15:35 -0800 (PST)
-X-Received: by 2002:a17:902:f64f:b0:2ef:da34:7575 with SMTP id d9443c01a7336-2f58d221692mr53339415ad.69.1797833734816;
-        Sun, 20 Dec 2026 22:15:34 -0800 (PST)
+        bh=Ik1vujCgrECJlOM2U1P1AWLBplw/LJriYtldV3SXR9Y=;
+        b=geQmWX4p/i8sddXY8FD0iYmseQ9Ig8WA6b6flPWiYCx1DOCiiLH5zypTdQncHOVikt
+         CwolqWpZScJJU6pKqUAcX45eaXcAOAY5l5ZHi3a/VEc0MYybnV4HuRq0NsvFt1SIdWw4
+         1er8AhXX6LWrcanDQ3HdViAUslVSWEoU7B76vGG0fQptDBh0UmJ4p+d0u2vgL6EWpg1O
+         AH3injxiohXAKEQa9QeGLy4obY6SiNNZvpKqcmcmPmoiuHl6+yTyr2E//dLCSH7pk4/q
+         KafdZ5QC3GTI2ByZvqtDTU3aahtu0QdPSyoc8oHDYHxRzka6QgkNKEbnfqlgI6LGFzbI
+         IjjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEw76ZFQ+OupK874ypj0frJstb6JdI8YOuN5Buit7HwMp6dZJGK2ibOim/JE1E59ihbjp652MvO3uET@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0jquKqNA3hpRKM0MMXFHwaKWPGg5NBidYUYTqQFmO8d3Bt9XB
+	Gy7E5A9Y5cG9gg2ImZ8mOP9aSjXxnOoM+zrf+XGRX8dPoOcl+KpHvpK9Ez6YK56KJCzFDGqlpYT
+	usfQFclJ09+EoEDYQcdbhmy6GMQ52WTC7NzNVVjQcBgN2S2PDvceLiqq3Kt5lLBHZ
+X-Gm-Gg: AZFdTZdEak/Lb1iraitE3GEymkwHKgABRoDgluB74dzjbPnhe8RuYyC9yQR+E5e8C94
+	DMXHoz577AIWl9tGlLNVNclf3jJ4BWEiF8jmv7l4Rcbt/zRiLUAxWfc2wWPk5FlMrVboszTwiZT
+	GqGwYK/UTLcbiuonvZRqYY+2AF8muSsfO/Ii0i5Wl/1VGk32MiuOJ+073Ii4zpvDI4/1vZC2EJ1
+	TvYY7OGzkF/I0TDruZqH+QNhqOK3YkEZuXfp+NVHnA33+TkCbty/p4tW74Bft4+Vfo3ZZPfZiGL
+	wnB90gJX2OXNtHxaB24ojwKC4i9KqzJq5duFqjBlxVDF5pHltMcwO5yNJux57STzj7UIPgUqKzy
+	ttZeMyN0OEO4x6W/FT84G92sXQtoQIudBjW+N9EjqzFXs7I8wA+aPZ7wBRfzZue3OHvc7mCIGSc
+	nMWCfNcIeo
+X-Received: by 2002:a17:903:37c6:b0:2f1:6c6f:a685 with SMTP id d9443c01a7336-2f590da8d08mr52211515ad.39.1797833741815;
+        Sun, 20 Dec 2026 22:15:41 -0800 (PST)
+X-Received: by 2002:a17:903:37c6:b0:2f1:6c6f:a685 with SMTP id d9443c01a7336-2f590da8d08mr52211135ad.39.1797833741306;
+        Sun, 20 Dec 2026 22:15:41 -0800 (PST)
 Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm37243755ad.19.2026.12.20.22.15.28
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm37243755ad.19.2026.12.20.22.15.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:15:34 -0800 (PST)
+        Sun, 20 Dec 2026 22:15:41 -0800 (PST)
 From: Taniya Das <taniya.das@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 11:45:02 +0530
-Subject: [PATCH v4 04/14] clk: qcom: gcc: Add configurable PDM XO4 div
- clocks across targets
+Date: Mon, 21 Dec 2026 11:45:03 +0530
+Subject: [PATCH v4 05/14] arm64: dts: qcom: qcs8300: Add GP M/N clock
+ controller
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-b4-pdm_clk_gp_mnd_v2-v4-4-48b583f54dd6@oss.qualcomm.com>
+Message-Id: <20261221-b4-pdm_clk_gp_mnd_v2-v4-5-48b583f54dd6@oss.qualcomm.com>
 References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
 In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -137,507 +137,84 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-gpio@vger.kernel.org, netdev@vger.kernel.org,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
+        Taniya Das <taniya.das@oss.qualcomm.com>
 X-Mailer: b4 0.15-dev-aa3f6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfXyOOoo1DAJH3P
- L/3UjCgaCtyY2Prz0qqCXo+9Bxxaxiyo4s8dwWkbiDmB1ov90eI3LCxPE5B1UtJTmIo7HLyjI1r
- R42CDR2xyYs4nlkJmX/IsDf5ykBx3Zk=
-X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b28c408 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-GUID: DyhDFUX1MrgHGeEJQCXOuK-ZUHE2830D
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX/pWu+xwectHA
+ JVPN77UQJ+YhREdH/+Y9f2tpOmWIC1qKQiMMXqJSNtS5cE9q7lFJyUtwTgKj6inms9ipAoc6Roi
+ JQSb9+Ke7JEB9R77Tp5SVA4MyERSvPVtM7PI459kSiGjNutXgPKiPzoqWsdrRYXcQKvzKBcQiGv
+ eC+DiufF/Htjt6a+9MN7Zqqp3y2ldsN2oLtIWlZuw6oglbgAt+ehHYNCYLB8NyeRJvPrdO6fldQ
+ AlVNZhInpuGh2LqNbWKSSrbh+Tl0WVgPZlPnevjg8phI367pL9FExDTc/KU7kvP1AyYoncSLuzR
+ 0Mq5OlSb+2lcMCST+yPokXAt4IJf3JqU6S0um0v4UTw8aAICBOY2i3Of5N9uVrO347fr2r70thW
+ XfWUBR5O3njPiQ4igebIStLP1/Mli/UWsywiIvFFsz5ZYc+XGYqD+zPjmr6uaamXNPCy0IgZK+M
+ MBKvXJErvqrP/HdLlBA==
+X-Authority-Analysis: v=2.4 cv=V9noQuni c=1 sm=1 tr=0 ts=6b28c40e cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=fzfDxN8192BLO7Wc_fwA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: aaGMysuXcfwo1oKiOVDcT7Q0jJyQLQjX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX9kcewfNnuVtp
- ZXEjYvuzo81ZQZqKMjhrZN14764DkGcuyK+Spb06midcPMQbgd75AMTSLJXbQVO5Hl+ZDrU64/6
- 7nL5/YiKXjWXeReWkbx4JchmQAZIgc5OMKeytM38D4l4vSPuZLV0nXZD8+G4JpVyN7QQYvbffA7
- WUjmfJwBglXSltzoqt8RRxYVywY/6xeENFakmf/NV5LpKBxw/cQlb7XjkzqWgckQcB25VBYEw9e
- VndXVE775u+jZR0iDOlt7ysLn3w5FOGp7ZGHXh11tyygMMjlMd2RbW7FOM0mbnMi1PHJgWhBTYr
- SJNh86ckA93Rqsp27RBDk06U21B6Bp+alyeGbSXMRepH7/pgbl1KXblnsFmUiSifl/iOXatzx7G
- DCUL/Eyj1hygAdKIvuiMHxr3EC8lWoZyy+YMai48xi5g7ZH/IiU0mMd9RcQZqeIks1ye7zCpK43
- 1MNSS6jJ1wogx2RKQLg==
-X-Proofpoint-GUID: aaGMysuXcfwo1oKiOVDcT7Q0jJyQLQjX
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=Ue04sXPMQslyJZwQyKAA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: DyhDFUX1MrgHGeEJQCXOuK-ZUHE2830D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX/LwYLvIqVwQa
+ Yimi+FVK9Avt7SKaTxEHRHjUnGBuaLRoksB6eMXAwT4f2zVsNtOfe6w0ajc9K8LBmBaxjm3JaxY
+ xxSI8YVEEQWYqpCP1SSotl6nFaGctuc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
- adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
+ phishscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210017
 
-Add PDM XO4 divider clocks and make the PDM XO4 branches propagate rate
-requests to them on QCS615, QCS8300, SA8775P, SC7280, SM8750, Glymur,
-Hawi, Kaanapali, Hamoa and Shikra. This lets DT configure the PDM XO4
-input rate through the Common Clock Framework.
+Add the GP M/N clock controller and its pin configuration for QCS8300.
+The controller uses the PDM XO4 and AHB clocks from GCC and routes its
+output to gpio32.
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
 ---
- drivers/clk/qcom/gcc-glymur.c    | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-hawi.c      | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-kaanapali.c | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-qcs615.c    | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-qcs8300.c   | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-sa8775p.c   | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-sc7280.c    | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-shikra.c    | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-sm8750.c    | 20 ++++++++++++++++++++
- drivers/clk/qcom/gcc-x1e80100.c  | 20 ++++++++++++++++++++
- 10 files changed, 200 insertions(+)
+ arch/arm64/boot/dts/qcom/monaco.dtsi | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-index 186c779e30846fef5fbcf66d114d58389d72efa7..d179c6e08c2fc2dedeaef9e999656ce226504361 100644
---- a/drivers/clk/qcom/gcc-glymur.c
-+++ b/drivers/clk/qcom/gcc-glymur.c
-@@ -4889,6 +4889,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
+diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/qcom/monaco.dtsi
+index a4943cbcc96c72e46af1e0ba4a249a77e6490311..1c903b145a841a283f64f632912ec572257e9627 100644
+--- a/arch/arm64/boot/dts/qcom/monaco.dtsi
++++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
+@@ -4947,6 +4947,20 @@ sdhc_ice: crypto@87c8000 {
+ 			power-domains = <&rpmhpd RPMHPD_CX>;
+ 		};
  
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data) {
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
++		gp_mn: clock-controller@88d3000 {
++			compatible = "qcom,qcs8300-gp-mnd", "qcom,sc7280-gp-mnd";
++			reg = <0x0 0x088d3000 0x0 0x1000>;
++			clocks = <&gcc GCC_PDM_XO4_CLK>,
++				 <&gcc GCC_PDM_AHB_CLK>;
++			clock-names = "pdm", "ahb";
++			#clock-cells = <0>;
++			pinctrl-0 = <&gp_mn_active>;
++			pinctrl-names = "default";
++			assigned-clocks = <&gcc GCC_PDM_XO4_CLK>;
++			assigned-clock-rates = <4800000>;
++			status = "disabled";
++		};
 +
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -4897,6 +4911,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -7983,6 +8002,7 @@ static struct clk_regmap *gcc_glymur_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_AV1E_AHB_CLK] = &gcc_qmip_av1e_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_CMD_AHB_CLK] = &gcc_qmip_camera_cmd_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-hawi.c b/drivers/clk/qcom/gcc-hawi.c
-index 39fd5f56ca614a110d9976ecb4da570b4ef8011c..6a09c0ff57ed4a54b95464afbc541ccacff5af3d 100644
---- a/drivers/clk/qcom/gcc-hawi.c
-+++ b/drivers/clk/qcom/gcc-hawi.c
-@@ -2077,6 +2077,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
+ 		usb_1_hsphy: phy@8904000 {
+ 			compatible = "qcom,qcs8300-usb-hs-phy",
+ 				     "qcom,usb-snps-hs-7nm-phy";
+@@ -6513,6 +6527,13 @@ dp_hot_plug_det: dp-hot-plug-det-state {
+ 				bias-disable;
+ 			};
  
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data) {
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
++			gp_mn_active: gp-mn-active-state {
++				pins = "gpio32";
++				function = "gp_mn";
++				drive-strength = <2>;
++				bias-disable;
++			};
 +
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -2085,6 +2099,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -3503,6 +3522,7 @@ static struct clk_regmap *gcc_hawi_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QUPV3_I2C_CORE_CLK] = &gcc_qupv3_i2c_core_clk.clkr,
- 	[GCC_QUPV3_I2C_S0_CLK] = &gcc_qupv3_i2c_s0_clk.clkr,
- 	[GCC_QUPV3_I2C_S0_CLK_SRC] = &gcc_qupv3_i2c_s0_clk_src.clkr,
-diff --git a/drivers/clk/qcom/gcc-kaanapali.c b/drivers/clk/qcom/gcc-kaanapali.c
-index bee55490fd283abaca49a14c83ca471709943398..2829638acfafc74d32bc2858e0f53eb38cf06580 100644
---- a/drivers/clk/qcom/gcc-kaanapali.c
-+++ b/drivers/clk/qcom/gcc-kaanapali.c
-@@ -1758,6 +1758,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data) {
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -1766,6 +1780,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -3251,6 +3270,7 @@ static struct clk_regmap *gcc_kaanapali_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QUPV3_I2C_CORE_CLK] = &gcc_qupv3_i2c_core_clk.clkr,
- 	[GCC_QUPV3_I2C_S0_CLK] = &gcc_qupv3_i2c_s0_clk.clkr,
- 	[GCC_QUPV3_I2C_S0_CLK_SRC] = &gcc_qupv3_i2c_s0_clk_src.clkr,
-diff --git a/drivers/clk/qcom/gcc-qcs615.c b/drivers/clk/qcom/gcc-qcs615.c
-index 4c7d44187dae420d8e7358b0caff8b26723286e9..16669eff85b431f40cf3ec789b2e823eaba640d1 100644
---- a/drivers/clk/qcom/gcc-qcs615.c
-+++ b/drivers/clk/qcom/gcc-qcs615.c
-@@ -1656,6 +1656,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 2,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -1664,6 +1678,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -2804,6 +2823,7 @@ static struct clk_regmap *gcc_qcs615_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_PRNG_AHB_CLK] = &gcc_prng_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_DISP_AHB_CLK] = &gcc_qmip_disp_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-qcs8300.c b/drivers/clk/qcom/gcc-qcs8300.c
-index 916617a001c854c1a0349c1793a427a2822acfab..4a152e95aa997bdcc7ec56a6ae96c61b3575cd88 100644
---- a/drivers/clk/qcom/gcc-qcs8300.c
-+++ b/drivers/clk/qcom/gcc-qcs8300.c
-@@ -2280,6 +2280,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x3f028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x3f008,
- 	.halt_check = BRANCH_HALT,
-@@ -2288,6 +2302,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -3501,6 +3520,7 @@ static struct clk_regmap *gcc_qcs8300_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
- 	[GCC_QMIP_DISP_AHB_CLK] = &gcc_qmip_disp_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-sa8775p.c b/drivers/clk/qcom/gcc-sa8775p.c
-index 47acd1b58f13037576888a860c58b6b777aac689..7ed7953e9beb41396f3ba65706edc7ca66180059 100644
---- a/drivers/clk/qcom/gcc-sa8775p.c
-+++ b/drivers/clk/qcom/gcc-sa8775p.c
-@@ -2712,6 +2712,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x3f028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x3f008,
- 	.halt_check = BRANCH_HALT,
-@@ -2720,6 +2734,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data){
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -4406,6 +4425,7 @@ static struct clk_regmap *gcc_sa8775p_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
- 	[GCC_QMIP_DISP1_AHB_CLK] = &gcc_qmip_disp1_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-sc7280.c b/drivers/clk/qcom/gcc-sc7280.c
-index 9e141a7ac424ad53f6bcf2869e456633f5612082..0708a1a5560985cae5f3eff5491da7c3de1c0bdc 100644
---- a/drivers/clk/qcom/gcc-sc7280.c
-+++ b/drivers/clk/qcom/gcc-sc7280.c
-@@ -1913,6 +1913,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.fw_name = "bi_tcxo",
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -1921,6 +1935,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(struct clk_init_data){
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -3250,6 +3269,7 @@ static struct clk_regmap *gcc_sc7280_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
- 	[GCC_QMIP_DISP_AHB_CLK] = &gcc_qmip_disp_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-shikra.c b/drivers/clk/qcom/gcc-shikra.c
-index 5f717b0c9c3957cf6a1f3affdd0291c868fd02ad..a6320eaa2b9793d7fd9f6f4c0ab0a98c598ce411 100644
---- a/drivers/clk/qcom/gcc-shikra.c
-+++ b/drivers/clk/qcom/gcc-shikra.c
-@@ -3206,6 +3206,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x20028,
-+	.shift = 0,
-+	.width = 2,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x20008,
- 	.halt_check = BRANCH_HALT,
-@@ -3214,6 +3228,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -4226,6 +4245,7 @@ static struct clk_regmap *gcc_shikra_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_PWM0_XO512_CLK] = &gcc_pwm0_xo512_clk.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-sm8750.c b/drivers/clk/qcom/gcc-sm8750.c
-index 080f2fde53a13cf5492bf6586a759ea17808c5a7..90d90e12352b548dadca6b3d8c5f88e50776e8a3 100644
---- a/drivers/clk/qcom/gcc-sm8750.c
-+++ b/drivers/clk/qcom/gcc-sm8750.c
-@@ -1690,6 +1690,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -1698,6 +1712,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -3000,6 +3019,7 @@ static struct clk_regmap *gcc_sm8750_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_CAMERA_CMD_AHB_CLK] = &gcc_qmip_camera_cmd_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
-diff --git a/drivers/clk/qcom/gcc-x1e80100.c b/drivers/clk/qcom/gcc-x1e80100.c
-index 3411ecb0225c8c0cc8c9a26f5111e9388c02970b..0e6565943e7b70799d18c44e4850b4a39c72a2dc 100644
---- a/drivers/clk/qcom/gcc-x1e80100.c
-+++ b/drivers/clk/qcom/gcc-x1e80100.c
-@@ -4185,6 +4185,20 @@ static struct clk_branch gcc_pdm_ahb_clk = {
- 	},
- };
- 
-+static struct clk_regmap_div gcc_pdm_xo4_div_clk_src = {
-+	.reg = 0x33028,
-+	.shift = 0,
-+	.width = 4,
-+	.clkr.hw.init = &(const struct clk_init_data) {
-+		.name = "gcc_pdm_xo4_div_clk_src",
-+		.parent_data = &(const struct clk_parent_data){
-+			.index = DT_BI_TCXO,
-+		},
-+		.num_parents = 1,
-+		.ops = &clk_regmap_div_ops,
-+	},
-+};
-+
- static struct clk_branch gcc_pdm_xo4_clk = {
- 	.halt_reg = 0x33008,
- 	.halt_check = BRANCH_HALT,
-@@ -4193,6 +4207,11 @@ static struct clk_branch gcc_pdm_xo4_clk = {
- 		.enable_mask = BIT(0),
- 		.hw.init = &(const struct clk_init_data) {
- 			.name = "gcc_pdm_xo4_clk",
-+			.parent_hws = (const struct clk_hw*[]) {
-+				&gcc_pdm_xo4_div_clk_src.clkr.hw,
-+			},
-+			.num_parents = 1,
-+			.flags = CLK_SET_RATE_PARENT,
- 			.ops = &clk_branch2_ops,
- 		},
- 	},
-@@ -7018,6 +7037,7 @@ static struct clk_regmap *gcc_x1e80100_clocks[] = {
- 	[GCC_PDM2_CLK_SRC] = &gcc_pdm2_clk_src.clkr,
- 	[GCC_PDM_AHB_CLK] = &gcc_pdm_ahb_clk.clkr,
- 	[GCC_PDM_XO4_CLK] = &gcc_pdm_xo4_clk.clkr,
-+	[GCC_PDM_XO4_DIV_CLK_SRC] = &gcc_pdm_xo4_div_clk_src.clkr,
- 	[GCC_QMIP_AV1E_AHB_CLK] = &gcc_qmip_av1e_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_NRT_AHB_CLK] = &gcc_qmip_camera_nrt_ahb_clk.clkr,
- 	[GCC_QMIP_CAMERA_RT_AHB_CLK] = &gcc_qmip_camera_rt_ahb_clk.clkr,
+ 			hs0_mi2s_active: hs0-mi2s-active-state {
+ 				pins = "gpio106", "gpio107", "gpio108", "gpio109";
+ 				function = "hs0_mi2s";
 
 -- 
 2.34.1
