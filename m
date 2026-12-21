@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873221;
-	b=hKEfXBYMwC65XOU7J1+hz4Ut68iyKLKbPVo8uqdBZLogq6y5YZhnYbq8gp1yvWbbNyBa
-	 /fLbZfBVjPfy/OlYEbxBL8ptdpc4DC47PsqQlPZ7FZ4Sh3W66dUMRGzHBoJnTAn92w5Xm
-	 wDYg1RlxPy3SyGH98U5+tl5/ortcpcyrc+mH30M6AeGWv2pAGIBf9jp0GtrVOe3CfSg7I
-	 Lkwmy4/ql3RwdTPhHlsbfKQLFP9cmYVDQEhH5oqZnyFtbQx64fNHkPqlo/lfQ/bJcfv1x
-	 SWwXt+zSxJHxtebejCX+LCiJFvsaffYKRqyDo2TTPoQmNBlNh9oFO1BkyqozuNXFnJg==
+	t=1797873290;
+	b=aqpMOrDJeqK3SvBVAq255fAvzX/4W0g+M4bk8g8VrvxXp8xIroi4iGBS6yrDAWLxq7iL
+	 xebgbzveCCuV5JZZwTR9vGg3ZZFl9bcdm9dmkd9UaQjLrB1RcRLMr7CV8ejzZXfVEs5tb
+	 PWTX2Z8UrtxLHaJzi7e+ONn5WOtqHNaJWB7Pjy5hv10TeHBjN65zdiWCZuV6gaaajWt9m
+	 yzIotErh614vTVMy6uZvDKy2cRwRZSI3ZTtbmJRaTKe2qq3jBKiSP+dr7jU8CtE92Bs5e
+	 xfhLyPZ2JOAI9/vOCRqL45DrlBYJ71uKEKsQtZeZYFsMKOwcN9SiuStCC9gxxkIkH0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
-	b=xdfz/eDCzkmr7Yvt3C1SUYU3DzuS85DoIGwDDS/X9aAZQcfrLV97ZYonQ+Z9iSpKRXqf
-	 BZnlOB1exovalChfjWzHWkR0rlW1n7t+Uj71o0wkhgO5sxlUIWw5kma8w+SaNiTY62bJ2
-	 rW598BLVe4TzmGvZN2fdPCPTkEJ9bl0+D0jfZ/bC2FrwouPFyu1RrfYDZNYkHvuaAmUIS
-	 RRfm4yIzamnLZrQw5dF9Tbevnal8EZAiznKzn108PXZ6wXxQMfq58pD3ygOGfO+GoK8FI
-	 c/BpFqKoqpgfMVQPlA95FAcCU4gqsdc9ZwqutLQ3agYRfYZn/OsF4somMl3Zklj8eow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873290;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
+	b=d9ZHobSPBaLcSSgWxyVeRZ8vMbLfBSb4OOnSWZ9jxNmFAR2VSP237Og6BdKhk62gUt3m
+	 j1k/LIcpppIMzAqt/wu1pmxaiEKQxT2AZJYxbxsm3RXMTqWYd13wu9T/c6SgC4ztBi3H4
+	 PmE978Ge/pS0w5qt2iVKCh/GkKRz1BTO89s5WIHq2BNzIOMpi/LgRztSsfDZ0G0ZHK+eq
+	 JMnAfPDEBuEfqAmSaT08bR7quoiN+kgAsurORo7BGQisJCDNBxFAg32t7xJ1tRbtrKIvW
+	 kDIB0UHg9wYWdpp8/afd/xG5FKyc4t3aLgrGRzAhAvNm+KL5LchrTSSThorEo4DMtQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C4960A2610;
-	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7660460A2628;
+	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1161F000D9;
-	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BFD1F000DA;
+	Mon, 21 Dec 2026 17:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873221;
-	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OCqvnDDuhVzm9JR/v8OKmf53+xUYgSzuFvfcToiFA1PrscGgHg1faICVEtAGYjht3
-	 eSMhHkbC0wBq65y6gYKKuSTfeWaN+ypp2GEWgWEP/euQjQIILPQTsYvzG1p4E2YIRd
-	 biNF6xbGgrmgyhe9MAlasDPvH/ZBl4zCg7fAAs4Wit0ywGWnGZsNzGAFYMOk1yW7dD
-	 IUmIOTkL7AUXju6M8UFGdQjGR1c+YOWamW+q73ENFPY+f/Q11KbCpnaUXi6IUkOZAi
-	 UVl3P25BY+3MhSIsHznfmdW9CE1a/ONU57Z/bb0ddVw122opCq5RJKW5Y2BN75H1ui
-	 1eyg99684Xg7A==
-Message-ID: <sashiko-outbox-281999@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/7] mailbox: sun55i: Add Allwinner A523 message box
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tim Michals" <tcmichals@gmail.com>
-Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221165702.2096171-3-tcmichals@gmail.com>
-References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-3-tcmichals@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797873290;
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WKmnu0GfnokHsQmKoYQsNIM84PfBdd9kKZFpPAw8jbdH+0ouFYMMjDB6BibnIBQJa
+	 2QL/hgpAd8DDyQQhgD9VktN62zFYbsMeDY4Dmhd/Hw+MFZUGIY8gNuXsSbPw1w59PW
+	 SvETSl2k/VVHac1uxPeNe5m6XmG9ZaoOrsKxyk79Q/ZSA1kIV8KYJIIqviPJd0/n92
+	 O3PhrzzadzYRMIUqGq4JcBsDnGYBsMFiNn6GBiEf3yO2DDxUToBOsyVINcX0JYp6mL
+	 JcG/Ud/3VapXtJ65neMWQDIZIXICQiHioSJNDtIGAN5nL+DQkVmF8jo9oBnpAkpzqe
+	 V4SWnr/YPj0XQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Thierry Reding <treding@nvidia.com>,
+	Sasha Levin <sashal@kernel.org>,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra186
+Date: Mon, 21 Dec 2026 11:49:25 -0500
+Message-ID: <20261221171316.1184659-50-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,268 +67,320 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:13:40 +0000
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] mailbox: sun55i: stale TX IRQ after timeout drops succeeded
-  held message
-- [Medium] mailbox: sun55i: sun55i_msgbox_tx_irq() lacks active-channel
-  check
-- [Medium] mailbox: sun55i: missing MMIO read-back in
-  sun55i_msgbox_shutdown()
-- [Medium] mailbox: sun55i: missing MMIO read-back in
-  sun55i_msgbox_probe()
-- [Medium] mailbox: sun55i: missing MMIO read-back before EOI in IRQ
-  handlers
-- [Low] mailbox: sun55i: unbalanced deassert on shared resets in probe()
---
+From: Thierry Reding <treding@nvidia.com>
 
-commit e8618805584f682ae3ca0c0e395ade81ff5f0d7f
-Author: Tim Michals <tcmichals@gmail.com>
+[ Upstream commit f8f8ded3b8dc1328c41cca139fe8d0ddf965178d ]
 
-mailbox: sun55i: Add Allwinner A523 message box driver
+Cooling map nodes should be prefixed with map-, so make the necessary
+adjustments on Tegra186.
 
-This commit adds a mailbox controller driver for the Allwinner sun55i
-(A523) message box, providing 12 channels across the CPUS, HiFi4 DSP,
-and XuanTie E906 RISC-V coprocessors with interrupt-driven RX and TX
-completion.
+Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-> diff --git a/drivers/mailbox/sun55i-msgbox.c b/drivers/mailbox/sun55i-msg=
-box.c
-> new file mode 100644
-> index 0000000000000..6aaccc865f1b8
-> --- /dev/null
-> +++ b/drivers/mailbox/sun55i-msgbox.c
+LLM Generated explanations, may be completely bogus:
 
-[ ... ]
+I recommend backporting `f8f8ded3b8dc` to the checked-out **v7.3.6**
+tree. I compiled the Jetson TX2 NX board DTB before and after the
+change. The local thermal schema reported all four original cooling-map
+names in one diagnostic. The patched DTB passed the same check.
+Comparing the decompiled DTBs showed exactly four node renames, with
+identical trip phandles and fan states. The stable benefit is a
+verifiable device-tree correction. I found no evidence of a fan-control
+failure.
 
-> +	en =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route-=
->remote_n));
-> +	pend =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(rout=
-e->remote_n));
-> +
-> +	for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++) {
-> +		int n =3D tx->local_n * SUN55I_CHANS_PER_PROC + p;
-> +
-> +		if (!(en & pend & SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)))
-> +			continue;
+### Phase 1 — Commit message
 
-[Severity: Medium]
-Can sun55i_msgbox_tx_irq() call mbox_chan_txdone() on an unbound sibling
-channel and dereference a NULL chan->cl?
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `arm64: tegra:` · “Fix up” · Correct the names of
+Tegra186 cooling-map nodes. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgment, `Fixes`, `Link`, or stable trailers. |
+| 1.3 Body | The author says cooling-map nodes should use the `map-`
+prefix. The message gives no kernel version, runtime symptom, error log,
+or user report. |
+| 1.4 Hidden fix | The message understates one concrete effect. The
+local binding rejects the old names, and the validator reproduces the
+problem on the compiled board DTB. |
 
-WRITE_IRQ_ENABLE lives in the remote processor bank and tx->irq is shared
-across all four channels on a route.  If remote firmware sets a write IRQ
-enable bit for an unbound sibling channel that was previously freed with
-queued TX messages, mbox_clean_and_put_channel() leaves chan->msg_count
-non-zero while setting chan->cl to NULL.  When sun55i_msgbox_tx_irq()
-calls mbox_chan_txdone() -> tx_tick() -> msg_submit(), msg_submit()
-dereferences chan->cl->tx_prepare in hardirq context.
+### Phase 2 — Diff analysis
 
-Checking that channel n is started and not shutting down before setting
-done (while still masking and acking the unexpected IRQ bit) would prevent
-this.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `tegra186-p3509-0000+p3636-0001.dts`, with 4
+additions and 4 deletions in one hunk. No function changes. |
+| 2.2 Before and after | Under `cpu-thermal/cooling-maps`, `cpu-
+critical` becomes `map-critical` with fan state `3..3`, `cpu-hot`
+becomes `map-hot` with `2..2`, `cpu-active` becomes `map-active` with
+`1..1`, and `cpu-passive` becomes `map-passive` with `0..0`. Each
+retains its original trip reference. |
+| 2.3 Mechanism | DT binding violation. The `cooling-maps` schema
+defines the child-name pattern `^map[-a-zA-Z0-9]*$` and sets
+`additionalProperties: false`. All four replacements match. |
+| 2.4 Quality and risk | The compiled comparison confirms that the edit
+is confined to those four names. An external overlay using an old
+absolute node path would need the new path. I found no such reference in
+the searched kernel sources and did not verify downstream overlays. |
 
-[ ... ]
+[Board cooling maps](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts:1178)
+· [Thermal binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) ·
+[Overlay path lookup](/home/sasha/linux-
+cve/Documentation/devicetree/overlay-notes.rst:87)
 
-> +		/* Level: mask it before acking */
-> +		en &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
-> +		sun55i_msgbox_writel(en, base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->=
-remote_n));
-> +		sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p),
-> +				     base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(route->remote_n));
-> +		__set_bit(p, &done);
-> +	}
-> +
-> +	spin_unlock_irqrestore(&mbox->lock, flags);
+### Phase 3 — Git history
 
-[Severity: Medium]
-Will the level-triggered write IRQ re-fire spuriously here because the
-posted MMIO writes are not read back before GICv3 EOI?
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame points to `79ed18d9ece47`, which sorted
+the file in 2022. Reading the original board-support commit,
+`8a9dee7e7beb5`, shows all four `cpu-*` names already present. Ancestry
+checks place their first released appearance in **v5.15**. The binding
+already had the `^map` pattern then. `e62fc1821363` subsequently added
+the explicit rejection of unmatched properties. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The board
+introduction and binding history independently establish the origin.
+Both commits are ancestors of local `HEAD`. |
+| 3.3 Related history | `fe57ff5365c9a` renamed the enclosing thermal
+zones. `79ed18d9ece47` moved the declarations. Neither corrected the map
+names. The neighboring upstream commit `7a58d9c9d7c15` changes separate
+Tegra194 files. |
+| 3.4 Author | The local `MAINTAINERS` file lists Thierry Reding and
+Jonathan Hunter for Tegra architecture support. The author-filtered
+history also shows Reding contributing NVIDIA board DTS changes,
+including the companion Tegra194 rename. |
+| 3.5 Prerequisites | None identified. The local board file is byte-for-
+byte identical to the candidate’s parent blob, `d9aafe0531121`, and `git
+apply --check` succeeds. |
 
-On ARM64, writel() uses Device-nGnRE with early write acknowledgement,
-and gic_eoi_irq() only writes ICC_EOIR1_EL1 without flushing posted
-writes to peripheral banks behind the r_ccu and mcu_ccu bridges.  At the
-end of a TX burst when mbox_chan_txdone() submits no further message, the
-level-high interrupt line can still be asserted at EOI and re-trigger
-sun55i_msgbox_tx_irq() with IRQ_NONE.
+[Tegra maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
 
-sun55i_msgbox_rx_drain() has the same gap for the final route
-(local_n =3D=3D 2) in sun55i_msgbox_irq(), where no subsequent read from the
-ARM bank flushes the write to READ_IRQ_STATUS before EOI.  Reading back
-the status or enable register before returning from each handler flushes
-the posted writes.
+### Phase 4 — Mailing-list investigation
 
-[ ... ]
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It was submitted on September 2, 2026 as patch 2/3. The revision search
+found v1 only. The four-message thread contains the three submissions
+and Reding’s acknowledgment that he applied the series. It contains no
+objection, requested change, or stable nomination. |
+| 4.2 Recipients and review | The original recipients were Thierry
+Reding, Jon Hunter, and `linux-tegra@vger.kernel.org`. Both listed
+maintainers were included. The thread records no independent review or
+test from Hunter. |
+| 4.3 Bug report | There is no linked bug report or reporter trailer.
+The retrieved thread gives no affected-user count or hardware failure
+report. |
+| 4.4 Series context | Patch 1 changes Tegra194, patch 2 this Tegra186
+board, and patch 3 Tegra210. Their file sets are separate. Patch 2
+passed the local application and validation checks on its own. |
+| 4.5 Stable discussion | Exact-subject searches of the stable archive
+found no match. A broader search by board and node name recovered the
+earlier node-sorting patch. I found no stable-specific objection or
+nomination concerning these four renames. |
 
-> +	/*
-> +	 * The core calls send_data() only with no request active, so a message
-> +	 * still held here is one it gave up on (a blocking send timed out):
-> +	 * drop it rather than send it after this newer one.
-> +	 */
-> +	__clear_bit(n, &mbox->tx_held);
-> +
-> +	/*
-> +	 * Writing a full FIFO corrupts its count, so never do it. If full,
-> +	 * hold the message and arm the write IRQ to send it once a slot frees.
-> +	 * Returning 0 ensures the mailbox core tracks active_req and does not
-> +	 * leave dangling pointers in msg_data.
-> +	 */
-> +	full =3D sun55i_msgbox_tx_count(mbox, remote_id, remote_n, p) >=3D SUN5=
-5I_FIFO_MAX;
-> +	if (!full) {
-> +		sun55i_msgbox_writel(msg, mbox->regs[remote_id] +
-> +				     SUN55I_MSGBOX_MSG_FIFO(remote_n, p));
-> +	} else {
-> +		mbox->tx_held_msg[n] =3D msg;
-> +		__set_bit(n, &mbox->tx_held);
-> +	}
+[Original submission and thread](https://lore.kernel.org/linux-
+tegra/20260902144240.766879-2-thierry.reding@kernel.org/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/)
 
-[Severity: Medium]
-Can a stale TX interrupt after a blocking timeout falsely complete a new
-held message and cause the next send to silently drop it?
+### Phase 5 — Code semantics
 
-When a blocking mbox_send_message() times out, the mailbox core clears
-chan->active_req and returns -ETIME without notifying the driver, leaving
-tx_held and the write IRQ armed.  Because sun55i_msgbox_tx_irq() drops
-mbox->lock before calling mbox_chan_txdone(), a subsequent send can race
-with the stale completion:
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff changes DT data only. The relevant runtime
+consumers are `thermal_of_should_bind()`, `thermal_of_cm_lookup()`, and
+`thermal_of_get_cooling_spec()`. |
+| 5.2 Callers | Thermal-zone registration installs
+`thermal_of_should_bind` as the `should_bind` callback. The core calls
+it from `__thermal_zone_cdev_bind()` when matching a zone and cooling
+device during registration. |
+| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
+`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
+matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads the
+`cooling-device` phandle and state cells. None of those decisions
+examines the child node’s name. |
+| 5.4 Reachability | The board’s CPU zone references the BPMP thermal
+sensor. `tegra_bpmp_thermal_probe()` registers the zone, and the PWM fan
+driver registers the cooling device. This traces the runtime consumer to
+device registration. The reproduced naming diagnostic is triggered by
+running DT validation from userspace. |
+| 5.5 Similar patterns | Source searches found the same old names in
+Tegra194 and Tegra210 board descriptions, consistent with the other two
+series patches. |
 
-CPU0                                 CPU1
-mbox_send_message(msg1) -> -ETIME
-  (tx_held[n] and WR_IRQ stay set)
-                                     sun55i_msgbox_tx_irq()
-                                       lock(&mbox->lock)
-                                       write tx_held_msg[n] (msg1) to FIFO
-                                       unlock(&mbox->lock)
-mbox_send_message(msg2)
-  sun55i_msgbox_send_data(msg2)
-    FIFO full (refilled by msg1)
-    tx_held_msg[n] =3D msg2
-    set tx_held[n]
-                                       mbox_chan_txdone()
-                                         completes msg2 with 0
-mbox_send_message(msg3)
-  sun55i_msgbox_send_data(msg3)
-    __clear_bit(n, &mbox->tx_held)   <-- msg2 silently dropped
+[OF map lookup](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:295)
+· [Thermal core callback](/home/sasha/linux-
+cve/drivers/thermal/thermal_core.c:906) · [BPMP zone
+registration](/home/sasha/linux-cve/drivers/thermal/tegra/tegra-bpmp-
+thermal.c:274) · [Fan registration](/home/sasha/linux-
+cve/drivers/hwmon/pwm-fan.c:693)
 
-msg2 returns success to its caller even though it was never written to
-the hardware FIFO, and either the next send or sun55i_msgbox_shutdown()
-discards it.  msg1 is also sent after its caller received -ETIME.
+### Phase 6 — Local applicability
 
-[ ... ]
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The local board file contains all four original names,
+and its compiled DTB produces the diagnostic. |
+| 6.2 Backport difficulty | Clean application. The preimage matches
+exactly, and the patched board compiled against this checkout’s
+includes. No adaptation is needed. |
+| 6.3 Equivalent fix | The current source, path-limited history, and
+before-patch validation agree that the naming defect remains in this
+tree. |
 
-> +	spin_lock_irqsave(&mbox->lock, flags);
-> +	set_bit(n, &mbox->shutting_down);
-> +	val =3D sun55i_msgbox_readl(base +
-> +				  SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +	val &=3D ~SUN55I_MSGBOX_RD_IRQ_EN_BIT(p);
-> +	sun55i_msgbox_writel(val,
-> +			     base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +	__clear_bit(n, &mbox->tx_held);
-> +	__sun55i_msgbox_tx_irq_enable(mbox, remote_id, remote_n, p, false);
-> +	spin_unlock_irqrestore(&mbox->lock, flags);
-> +
-> +	/* The handler delivers outside the lock: let it finish */
-> +	synchronize_irq(mbox->irq);
-> +
-> +	/* Release the line only if this channel's startup() got it */
-> +	if (test_and_clear_bit(n, &mbox->tx_irq_held))
-> +		sun55i_msgbox_tx_irq_put(mbox, local_n);
+### Phase 7 — Subsystem context
 
-[Severity: Medium]
-Should sun55i_msgbox_shutdown() read back READ_IRQ_ENABLE and
-WRITE_IRQ_ENABLE before unlocking and calling synchronize_irq()?
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | ARM64 NVIDIA Tegra board device trees. **PERIPHERAL**
+scope for this change: one Jetson TX2 NX Developer Kit DTB. |
+| 7.2 Activity | The latest 20 local NVIDIA DTS history entries include
+board additions, interrupt corrections, and controller changes. The
+affected board file’s history separately traces these four names back to
+its introduction. |
 
-Neither spin_unlock_irqrestore() nor synchronize_irq() flushes posted
-Device-nGnRE writes across AXI/AHB bridges on ARM64, and reading
-WRITE_IRQ_ENABLE on the remote bank does not flush the earlier write to
-the ARM bank.  If an interrupt fires while either disable write is still
-in flight, synchronize_irq() can return before the handler runs, allowing
-the ISR to observe chan->cl =3D=3D NULL in mbox_chan_received_data() or
-tx_tick() after mbox_clean_and_put_channel() tears down the channel.
+### Phase 8 — Impact and risk
 
-sun6i_msgbox_shutdown() reads back its enable register before calling
-synchronize_irq() for this reason, as added in 41cdea157165 ("mailbox:
-sun6i-msgbox: Synchronise IRQ during channel shutdown").
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and integrators validating the
+Jetson TX2 NX Developer Kit DTB. The board build entry is selected by
+`CONFIG_ARCH_TEGRA_186_SOC`. |
+| 8.2 Trigger | Checking that DTB against the local thermal-zone schema
+reproduces the diagnostic without hardware or elevated privileges.
+Ordinary DT compilation succeeded for both versions. |
+| 8.3 Severity | **LOW.** One reproducible schema diagnostic identifies
+four invalid names. The runtime lookup uses the preserved phandles and
+state cells. No crash, loss of cooling, or other runtime failure was
+established. |
+| 8.4 Risk and benefit | The benefit is narrow and directly tested.
+Regression risk is low. The concrete compatibility consideration is an
+external consumer that identifies a renamed node by its full path. |
 
-[ ... ]
+[Board build selection](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/Makefile:28)
 
-> +	for (i =3D 0; i < SUN55I_MAX_PROCESSORS; i++) {
-> +		rst =3D devm_reset_control_get_shared_by_index(dev, i);
-> +		if (IS_ERR(rst))
-> +			return dev_err_probe(dev, PTR_ERR(rst),
-> +					     "failed to get reset %d\n", i);
-> +
-> +		ret =3D reset_control_deassert(rst);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret,
-> +					     "failed to deassert reset %d\n", i);
-> +	}
+### Phase 9 — Synthesis and stable rules
 
-[Severity: Low]
-Does leaving these shared reset controls deasserted leak
-rstc->deassert_count?
+**9.1 Record:** The case for backporting is the reproduced defect in
+this checkout, the clean validation result after the edit, and the exact
+preimage match. The limiting factors are low severity and the change to
+four DT paths. Hardware operation and downstream overlay use were
+unverified and did not drive the decision.
 
-For shared reset controls, Documentation/driver-api/reset.rst requires
-reset_control_deassert() and reset_control_assert() calls to be balanced,
-and devm_reset_control_release() only drops the handle reference without
-asserting.  If another consumer shares any of these reset lines, each
-probe deferral, probe failure, or bind/unbind cycle leaks
-rstc->deassert_count, preventing the line from ever being asserted or
-causing reset_control_reset() to fail with -EINVAL.
+**9.2 Record:**
 
-Unlike sun6i-msgbox, which uses exclusive reset controls where
-deassert_count is unused, this driver requests shared handles.  If this
-driver is the sole Linux owner and intends to leave the lines deasserted,
-fetching all four exclusive handles before deasserting any would avoid
-the leak.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both DTBs compiled. Targeted
+validation reported the original names and produced no diagnostic after
+the rename. |
+| Fixes a real bug affecting users | PASS | Integrators checking this
+board encounter a reproducible violation of the tree’s own binding. |
+| Important runtime issue | FAIL | Severity is low. The evidence
+establishes a validation defect. |
+| Small and contained | PASS | Four substitutions in one board file. |
+| No new feature or API | PASS | The compiled DTB comparison showed only
+the four node-name changes. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
 
-[ ... ]
+**9.3 Record:** The applicable exception is a **device-tree correction
+for existing hardware**. Ordinary DT compilation already succeeds, so a
+compilation failure is not part of the justification. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-> +	for (local_n =3D 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
-> +		const struct sun55i_route *route =3D
-> +			&sun55i_msgbox_routes[local_n];
-> +		void __iomem *base =3D mbox->regs[SUN55I_PROC_ARM];
-> +		void __iomem *wr_en =3D
-> +			mbox->regs[route->remote_id] +
-> +			SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n);
-> +		u32 val =3D sun55i_msgbox_readl(wr_en);
-> +		int p;
-> +
-> +		sun55i_msgbox_writel(0, base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +		sun55i_msgbox_writel(U32_MAX, base + SUN55I_MSGBOX_READ_IRQ_STATUS(loc=
-al_n));
-> +
-> +		for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++)
-> +			val &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
-> +		sun55i_msgbox_writel(val, wr_en);
-> +	}
-> +
-> +	/* The ARM bank interrupt signals messages received by this processor */
-> +	irq =3D platform_get_irq_byname(pdev, "arm");
-> +	if (irq < 0)
-> +		return irq;
-> +
-> +	ret =3D devm_request_irq(dev, irq, sun55i_msgbox_irq, 0,
-> +			       dev_name(dev), mbox);
+**9.4 Record:** The existing-hardware DT exception supports taking this
+independently applicable and directly tested correction in v7.3.6.
 
-[Severity: Medium]
-Is an MMIO read-back needed here before devm_request_irq() unmasks the
-ARM bank interrupt?
+### Verification
 
-devm_request_irq() unmasks the interrupt in the GIC before
-devm_mbox_controller_register() runs, while every chan->cl is still NULL.
-If firmware or an earlier kernel left a read interrupt armed, the posted
-Device-nGnRE writes to READ_IRQ_ENABLE and READ_IRQ_STATUS may not have
-landed before the GIC unmasks the line, allowing sun55i_msgbox_irq() to
-run and dereference chan->cl in mbox_chan_received_data().
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and diff to `f8f8ded3b8dc` in path-
+limited upstream history. `git show -s --format=fuller` verified the
+author, body, and sole trailer. |
+| 2 | Inspected the full hunk, `--numstat`, and the local schema.
+Preprocessed both board sources against local includes and compiled them
+with the tree’s `dtc` and the board’s `-@` flag. Both compiled without
+diagnostics. Decompiled both DTBs and diffed them. Only the four node
+names differed. |
+| 3 | Ran line-limited blame, inspected the introductory, sorting, zone-
+renaming, and schema commits, checked release ancestry, and searched
+board- and author-scoped history. Compared the candidate-parent and
+local board blob IDs. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
+read all four messages. Direct web access to lore failed, with HTTP 403
+from `curl`. The `b4` and `liblore` archive queries recovered the thread
+and allowed the stable-list searches. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace BPMP and fan registration through the thermal core to phandle
+matching. Searched NVIDIA DTS files and thermal code for sibling names,
+and `arch`, `drivers`, and `Documentation` for old literal map paths. |
+| 6 | Verified the tag, Makefile version, `HEAD`, board contents, clean
+patch application, and path-limited history. Ran `dt-validate` against
+the checkout’s `thermal-zones.yaml` on each compiled DTB. The original
+produced one diagnostic naming all four children. The patched DTB
+produced none. |
+| 7 | Read the board model, its Makefile entry, the Tegra maintainer
+entry, and the most recent 20 commits under
+`arch/arm64/boot/dts/nvidia`. |
+| 8 | Compared validator output, ordinary compiler output, decompiled
+properties, and the runtime consumer. Checked the overlay documentation
+for explicit target-path support. No hardware test or downstream overlay
+audit was performed. |
+| 9 | Compared the observed results with the checked-out stable rules
+and the requested existing-hardware DT exception. Validation was scoped
+to the thermal-zone binding. |
 
-Reading back READ_IRQ_ENABLE from the ARM bank (and WRITE_IRQ_ENABLE from
-each remote bank) after clearing them would flush the posted writes
-before requesting the interrupt.
+**YES**
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221165702.2096=
-171-1-tcmichals@gmail.com?part=3D2
+ .../boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+index d9aafe0531121..4b2fa1a49f051 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+@@ -1176,22 +1176,22 @@ cpu_trip_passive: passive {
+ 			};
+ 
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
+ 
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
+ 
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
+ 
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
+-- 
+2.53.0
+
