@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846326;
-	b=TIIgAe4MgakSSOSc4wHEAZYGKqhuZ6wWIldnYb7GlN/rHjLLw9QPsQMH5wk8JaRjve8W
-	 45CpcztrgLx3R4xOnUpEUGaxpgVVMXndtpAlYsTmeJIxaDCD+o1JlmLDd0FpFGMR8hVQC
-	 PbQAIZVoh77G35mG2EE+CrC7OFkvq9A/E4INKw96gcUvC8KRFDIz4GItqARi2PtLJGEf5
-	 PotRToauMXLYRDthLW9nTmrhgi7/TgXpTi+HvI4TWKhXbI/Fsruthuq7J+CFI8bD4if00
-	 jD0nEkkG2J7S1TEHwqgsF8f++0+9bCjVSd5YmjmBOxKfSs6FoddQhR/WUSf6UOC0u8g==
+	t=1797846423;
+	b=vXeSLXyhSj/eCtFv9sDe4N2FPAY9AlHjryfFwhiJXcBO7JMdN4ZxS+LmaMx8I9+Cuc3w
+	 Yc4BAVX98+dZPSj1DwZV0hEc9b9BDkQiGdXhl7Is1gBoNarqHJKoJMD+tW/QgV1P0iiuX
+	 o1q74rKMGBnisfHz4bbfA8scfVH8ztx/brKA8QLkO1FGsWJ4vuK0eYaTv9HHlGj9xuhsy
+	 h64Bleb+YN7MskHKVtGWZ2B0mIqa4kLMG2aJwWrWaKNb8gXEk1M6KyQplRXMVjziEVhUf
+	 zDnQLmYCVfNuaWRw6J9LDUrxv6Kb5WN30rU9cUzaJ8i5SV9cOJOAvIgJrZhXs/gsihA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846423;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
-	b=sv01XKHfMQH11pkXbhAqqeKChTzr1/R+BjzsbMLd8PIAB6pD0nzy9rA5uH4HOYGXG/Sr
-	 MpeF77TXn8GILSwM1f6/e7yUo5KWXUia/Cm2IWAdg3OBceMbd7j1TdpUCdelbz1DaoDlF
-	 DgD+iyod1VkJ/HJdchviYVzY3gCmSxwbfl5Byd3WSzbRWZzp+R0eX5o1OhQ+mrX9DdrTF
-	 gvCm5H92GQ3JIYk+MgNxmuSLRvv5uoVi7qnSJUcQ9r1NB9ZcKw/1moiPoWRDPe9MUNh/9
-	 PZM2OU54IGeSJVF3E5s5g5WHI7OhLNgTWU7agYrlWKp1XaGy42psgT1zF7yctMRPgUw==
+	bh=icDNvgr7taMSp+96o2s2mQiB3+WOoMJBXQ7lV8lUcQc=;
+	b=tOEyJN86Y64rn4liYFJRYO0ziMyFTmlcUMDCgXsaSz/sNtpXzJSwZfTjLyLH5H4ywlal
+	 jeQglkuMfiaaxSu+BUEyGrZog37YcfYuecFO99LRRRkEFoc4JPwCmvu+Q+kDC0Lr27+P8
+	 yqRyTNI/mB1Ki+IxWTNaPH784xeAOnp7bzaaQxzcNLWISuWramWZyVZmFkN9Va2MA5l+P
+	 DiYT61l1NuSV42g28IkC/L5tetBugGQI4eTCfIwZ3kJHjF2LiRANfCrHMlVKKA+8T/rWK
+	 T+30++iHaEZCl9o+H9Ydlpmb6VFem3q9DDNOXCZBYbYOC2nE973+B9rXChPK/XxOeVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEmtEr0Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1793606A335;
-	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C801606A334
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB1E1F000DA;
-	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEmtEr0Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73EB01F000D9;
+	Mon, 21 Dec 2026 09:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846326;
-	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
+	s=k20260515; t=1797846422;
+	bh=icDNvgr7taMSp+96o2s2mQiB3+WOoMJBXQ7lV8lUcQc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bmO1cxAmvm2R5vsAbkKJV7myG4GZZiXlboPYgxh1pYAP60mAA+6AjxFM9wzPfthqs
-	 IWNTUmAR/J6gzsa0M7URTOmkFMX+VCplZJIRpqtN7Do39IXFdevaMgWYqG9yjaKKRI
-	 WRL9CyesvSRrSot6R1u2PlTm/CxTgi60jCh/qYoTtf/XndWGkhi9OwkOTNS5v8/TsY
-	 V7u54u+YwXWqJfBWOiyp5ZYUhe4DkZgQrLy2Quf7OoN1vRNjxkP6N38N8IB7SBt1fy
-	 j/RlY5fawWYHmJfXpFrwNK2KAyn8kzvJB7avlB0R4oL1dvDvCyVwZM+eeTOZd0at+S
-	 S+8VZYP6Inh8g==
-Message-ID: <sashiko-outbox-281362@kernel.org>
+	b=UEmtEr0YLLvhYYenjeWPu0F40r9rHaVtsBWwKgLaa21dmjS+t4ESamnI04gwDUymg
+	 CZ4a74NIlsfPmD/gf57noqcxdngcw04PXZdPDsQnZtbu0NgBmRSbDoyxOWmWTN9zIR
+	 I9iVxmm2FrAtLUPByvHkWdepY7aS0yPcmnvCHWwKBA5fCp33mh/H1aPOsvE4+wSXRC
+	 n9HTRwnkqk3nB2YDdHRmTWN0oBRPccyj4jkWQWpmKPMC9CuvRgvXhq40nPYG/fg2S/
+	 LiCUZuNW7uc89K6IOGnO2icS6Si1+42LsRfW4f/wZx3j9tq3PPsO26zzXSTx/SxDpJ
+	 R2tPDB56L6Paw==
+Message-ID: <sashiko-outbox-281366@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 4/5] counter: Add rockchip-pwm-capture driver
+Subject: Re: [PATCH v25 3/6] remoteproc: Introduce optional release_fw
+ operation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261221093424.3662272-5-damon.ding@rock-chips.com>
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
- <20261221093424.3662272-5-damon.ding@rock-chips.com>
+To: "Arnaud Pouliquen" <arnaud.pouliquen@foss.st.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-rproc_tee_v23-b4-v25-3-4d6ee8c549af@foss.st.com>
+References: <20261221-rproc_tee_v23-b4-v25-0-4d6ee8c549af@foss.st.com>
+ <20261221-rproc_tee_v23-b4-v25-3-4d6ee8c549af@foss.st.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,145 +61,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:45:25 +0000
+Date: Mon, 21 Dec 2026 09:47:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] counter: rockchip-pwm-capture: leak counter ref on close
-  during remove()
-- [Medium] counter: rockchip-pwm-capture: rkpwmc_events_configure()
-  remove/resume races
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] remoteproc: rproc_boot_recovery() breaks release_fw() lifecycle
+  on recovery
 --
 
-commit d0f60d1010db0093121b5a4a36b84a3a9b3bd42c
-Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+commit a745e5c39cb04fef3e6c55a97c4ee6f1b6d019ff
+Author: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
 
-counter: Add rockchip-pwm-capture driver
+remoteproc: Introduce optional release_fw operation
 
-This commit adds a Generic Counter driver for the PWM capture function
-of Rockchip PWMv4 controllers, exposing high and low polarity cycle
-counts and capture events via the parent MFD device's shared regmap,
-clocks, and interrupt.
+This commit adds an optional release_fw() callback to struct rproc_ops,
+called from rproc_resource_cleanup() when rproc->fw_release_pending is
+set after a successful rproc_parse_fw() call.
 
-> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
-kchip-pwm-capture.c
-> new file mode 100644
-> index 0000000000000..a63f5d544a14f
-> --- /dev/null
-> +++ b/drivers/counter/rockchip-pwm-capture.c
-
-[ ... ]
-
-> +static int rkpwmc_events_configure(struct counter_device *counter)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
-> +	struct counter_event_node *event_node;
-> +	u32 int_en =3D PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false);
-> +	bool requested =3D false;
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/re=
+moteproc_core.c
+> index 49ea577cae812..b79e0a987e90e 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -1328,6 +1328,10 @@ void rproc_resource_cleanup(struct rproc *rproc)
+>  	device_for_each_child(&rproc->dev, NULL, rproc_unregister_vdev_pdev);
+> =20
+>  	rproc_coredump_cleanup(rproc);
 > +
-> +	if (READ_ONCE(pc->removing))
-> +		return -ENODEV;
-
-[Severity: Medium]
-Can returning -ENODEV here leak the counter->dev reference?
-
-During rockchip_pwm_capture_remove(), pc->removing is set before sleeping
-in synchronize_irq() and devm_free_irq(), while counter->ops remains
-non-NULL until counter_unregister() runs.  If userspace closes
-/dev/counterX during that window, counter_chrdev_release() calls
-counter_disable_events() -> rkpwmc_events_configure() and skips
-put_device() on error:
-
-drivers/counter/counter-chrdev.c:counter_chrdev_release() {
-	...
-	ret =3D counter_disable_events(counter);
-	if (ret < 0) {
-		mutex_unlock(&counter->ops_exist_lock);
-		return ret;
-	}
-
-out_unlock:
-	mutex_unlock(&counter->ops_exist_lock);
-
-	put_device(&counter->dev);
-	...
-}
-
-Because VFS ignores the return value of release(), put_device() is never
-called for that file descriptor, permanently leaking the counter_device
-and its associated resources.  Returning 0 when counter->events_list is
-empty, or unregistering the counter before hardware teardown, avoids
-triggering this leak.
-
-[ ... ]
-
-> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
-> +{
-> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
-> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
-> +	bool was_enabled =3D false;
+> +	/* A detached remote processor still runs the loaded firmware */
+> +	if (rproc->state !=3D RPROC_DETACHED)
+> +		rproc_release_fw(rproc);
+>  }
+>  EXPORT_SYMBOL(rproc_resource_cleanup);
+> =20
+> @@ -1480,6 +1484,8 @@ static int rproc_fw_boot(struct rproc *rproc, const=
+ struct firmware *fw)
+>  	if (ret)
+>  		goto unprepare_rproc;
+> =20
+> +	rproc->fw_release_pending =3D true;
 > +
-> +	mutex_lock(&pc->lock);
-> +
-> +	pc->removing =3D true;
-> +
-> +	if (rkpwmc_hw_is_enabled(pc, &was_enabled))
-> +		dev_warn(&pdev->dev, "failed to read enable state\n");
-> +
-> +	/* Deassert the shared interrupt line before freeing the IRQ. */
-> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
-> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
-> +
-> +	rkpwmc_hw_disable(pc);
-> +
-> +	mutex_unlock(&pc->lock);
-> +
-> +	devm_free_irq(&pdev->dev, v4->irq, pc);
-> +	counter_unregister(pc->counter);
-> +
-> +	if (was_enabled)
-> +		rkpwmc_hw_put_clocks(pc);
-> +}
+>  	/* reset max_notifyid */
+>  	rproc->max_notifyid =3D -1;
 
-[Severity: Medium]
-Can a concurrent rkpwmc_events_configure() race with
-rockchip_pwm_capture_remove() and leave capture interrupts unmasked in
-PWMV4_REG_INT_EN?
+[Severity: High]
+Does calling rproc_release_fw() only from rproc_resource_cleanup() break
+the release_fw() contract during crash recovery?
 
-CPU0                              CPU1
-COUNTER_ENABLE_EVENTS_IOCTL
-  rkpwmc_events_configure()
-    READ_ONCE(pc->removing) =3D=3D 0
-                                  rockchip_pwm_capture_remove()
-                                    pc->removing =3D true
-                                    mask PWMV4_REG_INT_EN
-                                    rkpwmc_hw_disable(pc)
-                                    devm_free_irq(...)
-                                    counter_unregister(...)
-                                      [waits on ops_exist_lock]
-    WRITE_ONCE(pc->int_en, ...)
-    regmap_write(...,
-      PWMV4_REG_INT_EN, int_en)   <-- re-enables capture IRQs
+release_fw() is documented as releasing resources acquired by both
+parse_fw() and load(), but rproc_boot_recovery() runs rproc_stop(),
+ops->coredump(), request_firmware(), and rproc_start() ->
+rproc_load_segments() -> ops->load() without releasing the previous
+firmware in between.  Backends that hold firmware state across load()
+will either leak or collide on every recovery cycle, or fail to reload a
+clean image after a crash.
 
-Because rkpwmc_events_configure() runs under counter->events_list_lock
-without holding pc->lock (and pc->removing =3D true is an unmarked store),
-it can pass the pc->removing check before remove() sets it and then
-re-enable capture interrupts after remove() masks them and frees the
-shared IRQ.  Once counter_unregister() clears counter->ops,
-counter_chrdev_release() skips counter_disable_events(), leaving
-PWMV4_REG_INT_EN unmasked permanently.
+There are three related gaps with fw_release_pending on this path:
 
-Similarly, rkpwmc_resume() restores PWMV4_REG_INT_EN from
-READ_ONCE(pc->int_en) without sharing a spinlock with
-rkpwmc_events_configure(), so a concurrent close via delayed_fput_work
-can race with resume and have a stale enabled mask written back.
+- Recovering an attached remoteproc without RPROC_FEAT_ATTACH_ON_RECOVERY
+  runs ops->load() in rproc_boot_recovery() while fw_release_pending is
+  still false, so release_fw() is skipped on shutdown.
 
-Calling counter_unregister() first in rockchip_pwm_capture_remove()
-drains active counter callbacks and removes the need for pc->removing,
-and a spinlock shared between rkpwmc_events_configure() and
-rkpwmc_resume() would serialize updates to pc->int_en and
-PWMV4_REG_INT_EN.
+- If request_firmware() or rproc_start() fails in rproc_boot_recovery(),
+  rproc_stop() has already set state to RPROC_OFFLINE, causing later
+  rproc_shutdown() and rproc_del() calls to return -EINVAL in
+  __rproc_shutdown() and permanently skip rproc_release_fw().
+
+- When ops->parse_fw is NULL, rproc_fw_boot() still sets
+  fw_release_pending after the no-op rproc_parse_fw(), so a failure in
+  rproc_handle_resources() or rproc_alloc_registered_carveouts() invokes
+  ops->release_fw() before either parse_fw() or load() has run.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221093424.3662=
-272-1-damon.ding@rock-chips.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-rproc_tee_=
+v23-b4-v25-0-4d6ee8c549af@foss.st.com?part=3D3
