@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841401;
-	b=karOmvFq9gsuHvkqhYgQx6aEXkzeEgMGUhgfNI59d4J7n6yfVWvgsMRLk5sERRYCJ8fU
-	 gRhm//K5l8whtP3tq6Dh9bgxpzD6Fzj6wDCc0c2qyt3ebtlVOfcySesSKg9wnioPNhKnJ
-	 yFnTwkneiurZlB59GYPEekiPab9BJOPZt8Kq4RaEJpXj6D3e71+hAH0l/NUMiNE2+JbGF
-	 szuouhTNjwWr3BHGK3Vq0Z63jYjX4Npu2uQeXDYGzaXR0dCpbMsxQkVpCu9ZQChCVVtxV
-	 tk8DslQbmZedJKmkOmNPEH7lyYzcfY++OLm4bq5JTPfsgs4QlNcEPQ5pbJGviRxnJ0A==
+	t=1797841545;
+	b=R6B3HKt1PLByHbGGlq9yWzD+3wpcx6VKgno3CC/oChZwx3qWInXGQTlpOUZRGTfBBxSn
+	 MW1MIAhf2co81H9GRcU+KJiTxhrYx4aRS3HSoKunJLIdz96LngLkHWReTgUZ68tARSYcj
+	 SiouTCFCd5JCOjSJJQZwjUGDGChSqPSKe4FL4aQm/QIGc4RE2Lj4wnnM0qvJANVvlQz2o
+	 1naVYujb1wPkPgM7+SVxMTH4ovrIDkikC4MBtFEMGpi1ztZazbN/DA4FWFx5WcXW8jZ2U
+	 ht/ZzYYy1wK4qVYt0py7kkdomSiQ/MEUzVLtxPX67QiXd6UUumi8iaISPYJCs1HK1lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841401;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-	b=w/vPr39k9gfGYMgWFMi9YuJZ3wKaeZTRZ+MudVDzca/pdJOnmyKNNSVtgSd9pn6TSHSQ
-	 ghpJyd3fNtwgjYLz22mTZ+Losr1GYz/UC8B0c8S1qoVL6KakwW+ayE7d4Vr0RfzVsvGR4
-	 RV1GlxLwWc5xFsGM7Ag8w5pyeJvr5/rIQij0+P1FTcGulsc2LMgilFOhDMZdIdGbVfMkf
-	 BG+Lf6WzGXsfSooIdw86u+14Prmx8jsmo6JcC2Qlmpjn+VzadavP10b86GetG2mndPc7S
-	 G68FJdNhgYpGz7gIXMYxQxa7vM7NUYm0UgAs1Ww+9kIUiv9hiSc6M7jb+DxtGebLD9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841545;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:In-Reply-To:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailer:Thread-Index:
+	 Content-Language:X-CMS-MailID:X-Msg-Generator:Content-Type:CMS-TYPE:
+	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
+	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
+	b=PvamzfF2TU4XkAEM43/M6hWVLKna7TdbpAGHY4ZuYW1HoynVseMw5ZXopmN0HpKTlaeY
+	 HGPOpDs0/OXCowuPSwKlP8Gagn/T9GlyAzdkZ1aA2KRCnuyLkPk78mRWD+0JuvO8YfexM
+	 PepfpK8Ekhm70oA7atvcztMCfRtvuo9DWNt1ln4FZv743sLQkQ52kRmPqd5FNHfdDZDf4
+	 c9xqP66YUkPx9ePUySoOemSozl50aaoD+sYJTYyN6RJGZhG1ehOKDXA1SaZaK30/jhAyo
+	 o295u6plu6ApMW6OPvTWY566NiSRD2afCpdeC1ZbHk/QfI8yHLIhvdnB4E6zTWEbjhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jP+ZjnMD;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D27606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D27606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324A5606A335
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 324A5606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jP+ZjnMD
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so29865915e9.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:23:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797841400; x=1798446200; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-        b=jP+ZjnMD1YChAMuZvPb/4FpTdhHbYAMZQXPCLxJ/mN5NeOqj3PuvDHqjnfYBDBtSmf
-         ddkWD4W3ys5x1kQqsR/GqEkihhS+g/50njJJFH+jJQtmtezGXjIQl3gZf2/9x++w1Oxj
-         H7zf6oHtmsYE43qkyCSqaomv1PTUxbnZ2zw+xw5BgYK9z+I2wVnOKUYUmklnMghsGIAU
-         mkxSm8YnC7GHlPbIdx9DcMlBScOmri/vkvPo+/WFd+dqOb0niPDKVKr2nqX4Pa2TaC+K
-         Ug6G/e0nYeK8oHkmTZohxzs3DR4W297lLKM8Uu3ayuTIb3/eThSP8LBEsQDUiT+wY0b/
-         XLIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841400; x=1798446200;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
-        b=OFX/lpk3ryTEE0SCh2PNZfXIoY0f4Ig05/NR2LgWLyva4gU71DBrR9TFc5A7HSie4L
-         3KHdX5y413gPEQgwwSHoxsjVpR8cEFPuQgm5uwWxb2iBgb3JfxIrK4e11MXC3GxmVh0q
-         ZCkOHoqfQUTUPC5JLcF4hWsb69G7+qUR4er4Vto1c68KwZU2G23x1R4i6mtJ/l9pwpP1
-         4aj6hYHBnhBbqAVJmcXZ5Y9D9OH8/4xlZgy0+tzBMCPOoNwL3bNzJgUoKIiI6x67uI9i
-         1/iIHv9a8G6o15s/+JfsfkCHA2ZgCfqPxwl43S7w20SQzguUCRCcC1Ul2XX0G3wj6rYu
-         Uxlg==
-X-Forwarded-Encrypted: i=1; AL+hErEWl1vAKQ6RTdkFpV4SacERuvDJokAX0ALhAOLJrd2hk4Ci1RQmDVGrd4hq6xI4M0jlgRlPokFKksAH@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvrFrKbzTB8Yy8qNK104+tJsi0pbRYejgQNAeFDL/x7sgBWYJC
-	JN9YJ/cjoaIqaGKrGjeqWEfvYml01w0ZZ33ZtJ+6GyBJsRj9G1hAX53qqo0TkrEAfpg=
-X-Gm-Gg: AZFdTZf7h1PATwaKsugEBYpyFJz09/Ku9z0wFhRqaHe4URi80AK9h+dpKWuagS7fXWZ
-	ODPHhc8A1ThrDVeuiswnkem1X6OUq1hgKPHjaeXhyq21qcEUaPYKCXiOy2ycP3gwVUHaEeojcql
-	LrmSyDEuPYiyYhng/pPJ3ZwP1BAZiKR4frh2XH3hZ7MlYi3t/cVSOme+Xmb3NttvcYpJ41aQs65
-	dFMPMqj0rqJEyz0x6bVAjCQI7JAJQQMdXx6ZVyaw6P1+zoz2jjc9mroRUpt8wC8/k13QWiq/pDC
-	HAUJTq/08C4xncxpjJyJjqzcKmNFp8IA/AeTO0QWStHHfwCSAa85JmKlgppYEs1UgrH4iNcHcc4
-	iQYD7Jt/yZYMVY2t5Tifi+QgLG1FqCKorrrLSL5TwXxTLPV9ApH3ruTTF4jhgugmLVjriCbIYkK
-	fvnShkE59gBMg8tC9a9P0aGrbdsF9K22FrRqSdfDnaFZvp5Ulz0nZhOZX4++6urfag5A5FgaPon
-	8HX75oJURgAcaxmfBokVxGhEtmxef8fSxC/5MvHjd4zTWfz5G7wp8PEL2C3gh/7m42nL0tw4lZL
-	9HhdqhGPNFiB9xuCYtDjcvstqBQQ1ffbGT490PV6/daQEKa1bK5V9ClsdYNibC9mfCI5ouLSLQX
-	8PEcGSGnDEFIbJC/C3sUV80VQREs=
-X-Received: by 2002:a05:600c:8a18:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdb27346aamr76005165e9.1.1797841398780;
-        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14? ([2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm40825185e9.13.2026.12.21.00.23.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
-Message-ID: <e77a63e6-ec01-41f2-9e59-8e46cbc385c5@linaro.org>
-Date: Mon, 21 Dec 2026 09:23:17 +0100
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oCIvZEUZ
+Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261221082535epoutp020d996994b41ce75acd589be0bb3a65fb~zN1nyEXZu1651016510epoutp02U
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261221082535epoutp020d996994b41ce75acd589be0bb3a65fb~zN1nyEXZu1651016510epoutp02U
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797841535;
+	bh=TJjdPMNlDBls7MG7PeJ18wjY3p/AtqTzboNacaK+JJs=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=oCIvZEUZIrUmUVylOwND2UQu2Qs9FInBiXc3B774ozNQ8cFV+tzfDcIrhHJccould
+	 UcoqHgrweD5zbco8eb2TCTJg6zkkMDd4MtleaxXzXJpEd/fS0pettaC9pk3CEo4aPJ
+	 z7WVg+PW7jUEeVdaWDTW6zU9506MF4DA0zMYu5co=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
+	20261221082535epcas5p25c05a62db7ad4bbba098f1e2a52b2b8b~zN1nVHex61845318453epcas5p2H;
+	Mon, 21 Dec 2026 08:25:35 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.94]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jtBCf3LpSz3hhT7; Mon, 21 Dec
+	2026 08:25:34 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f~zN1mC6cEf1191011910epcas5p2y;
+	Mon, 21 Dec 2026 08:25:33 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261221082531epsmtip2e3fb0b5379f914b9a765c3d83bfe9a14~zN1jsV2Mx1331113311epsmtip2X;
+	Mon, 21 Dec 2026 08:25:31 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Raghav Sharma'" <raghav.s@samsung.com>, <krzk@kernel.org>,
+	<s.nawrocki@samsung.com>, <cw00.choi@samsung.com>,
+	<peter.griffin@linaro.org>, <sboyd@kernel.org>, <bmasney+clk@redhat.com>,
+	<jbrunet+clk@baylibre.com>, <robh@kernel.org>, <conor+dt@kernel.org>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <is.gandhi@samsung.com>,
+	<ts.amit@samsung.com>, <pokala.reddy@samsung.com>
+In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
+Subject: RE: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+Date: Mon, 21 Dec 2026 13:55:29 +0530
+Message-ID: <000501dd9124$d8e688a0$8ab399e0$@samsung.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,130 +82,74 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 2/2] phy: amlogic: phy-meson-g12a-usb2: Add SC2 support
-To: msingh2127@gmail.com, Vinod Koul <vkoul@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, Jerome Brunet
- <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
- <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQKE52TNYXyw8X5JwYsW7/R6fUbq5gL+b42gtgCFvMA=
+Content-Language: en-us
+X-CMS-MailID: 20261221082533epcas5p208abaa975d9efaa5c66908bd6219a81f
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
+	<20261210065023.3056582-1-raghav.s@samsung.com>
 
-On 12/20/26 14:26, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
-> 
-> The Amlogic SC2 (S905X4) USB2 PHY needs the PLL DCO clock select bit
-> set in R18, as on A1 and S4. Amlogic's SC2 device tree specifies
-> 0xac5f69e5 for R18, edge-drive trim 3 in R20 and 0x78000 in R13.
-> Use the G12A tuning path with the additional DCO bit rather than the
-> S4 edge-drive trim and disconnect threshold.
-> 
-> Keep the G12A R4 calibration setting (0x080f0f0f) used during USB
-> peripheral testing. The vendor DT lists 0x08000fff for pll-setting-5;
-> the two values are not identical.
-> 
-> Extend the S4 support added by Christian Stefan Kövér-Draxl.
-> 
-> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#704
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+Hi Krzysztof , Peter=20
+
+
+> -----Original Message-----
+> From: Raghav Sharma <raghav.s=40samsung.com>
+> Sent: Thursday, December 10, 2026 12:20 PM
+> To: krzk=40kernel.org; s.nawrocki=40samsung.com; cw00.choi=40samsung.com;
+> peter.griffin=40linaro.org; alim.akhtar=40samsung.com; sboyd=40kernel.org=
+;
+> bmasney+clk=40redhat.com; jbrunet+clk=40baylibre.com; robh=40kernel.org;
+> conor+dt=40kernel.org; raghav.s=40samsung.com
+> Cc: linux-samsung-soc=40vger.kernel.org; linux-clk=40vger.kernel.org;
+> devicetree=40vger.kernel.org; linux-arm-kernel=40lists.infradead.org; lin=
+ux-
+> kernel=40vger.kernel.org; is.gandhi=40samsung.com; ts.amit=40samsung.com;
+> pokala.reddy=40samsung.com
+> Subject: =5BPATCH v5 00/14=5D Add clock support for Exynos8855 SoC
+>=20
+> This patch series adds clock support for below blocks found in Exynos8855
+> SoC TOP & PERIC PERIS HSI USB There are many other blocks, for which the
+> support will be added in a forthcoming patch series.
+> Signed-off-by: Raghav Sharma <raghav.s=40samsung.com>
 > ---
->   drivers/phy/amlogic/phy-meson-g12a-usb2.c | 15 +++++++++++----
->   1 file changed, 11 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> index 5fe9d484d349..349859c2cbce 100644
-> --- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> +++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
-> @@ -151,6 +151,7 @@ enum meson_soc_id {
->   	MESON_SOC_G12A  = 0,
->   	MESON_SOC_A1,
->   	MESON_SOC_S4,
-> +	MESON_SOC_SC2,
->   };
->   
->   struct phy_meson_g12a_usb2_priv {
-> @@ -222,9 +223,11 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   	/*
->   	 * The S4 shares the A1's MPLL programming: its stock "pll-setting-3"
->   	 * (0xac5f69e5) is the G12A R18 value with MPLL_DCO_CLK_SEL (bit 13)
-> -	 * set, which is exactly what the A1 path adds here.
-> +	 * set, which is exactly what the A1 path adds here. The SC2 uses the
-> +	 * same value.
->   	 */
-> -	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4)
-> +	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
-> +	    priv->soc_id == MESON_SOC_SC2)
->   		value |= PHY_CTRL_R18_MPLL_DCO_CLK_SEL;
->   
->   	regmap_write(priv->regmap, PHY_CTRL_R18, value);
-> @@ -255,7 +258,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 3);
->   	regmap_write(priv->regmap, PHY_CTRL_R20, value);
->   
-> -	if (priv->soc_id == MESON_SOC_G12A)
-> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2)
->   		regmap_write(priv->regmap, PHY_CTRL_R4,
->   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_7_0, 0xf) |
->   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_15_8, 0xf) |
-> @@ -296,7 +299,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
->   		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 1);
->   	regmap_write(priv->regmap, PHY_CTRL_R3, value);
->   
-> -	if (priv->soc_id == MESON_SOC_G12A) {
-> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2) {
->   		/* Analog Settings */
->   		regmap_write(priv->regmap, PHY_CTRL_R14, 0);
->   		regmap_write(priv->regmap, PHY_CTRL_R13,
-> @@ -391,6 +394,10 @@ static const struct of_device_id phy_meson_g12a_usb2_of_match[] = {
->   		.compatible = "amlogic,s4-usb2-phy",
->   		.data = (void *)MESON_SOC_S4,
->   	},
-> +	{
-> +		.compatible = "amlogic,sc2-usb2-phy",
-> +		.data = (void *)MESON_SOC_SC2,
-> +	},
->   	{ /* Sentinel */ }
->   };
->   MODULE_DEVICE_TABLE(of, phy_meson_g12a_usb2_of_match);
-> 
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
+> Changes in v5:
+> - Addressed Peter comments about name mangling
+> - Addressed Sashiko review comments
+> - collected Rb tag on patch-5
+> Changes in V4:
+> - Addressed Peter Griffin comments about adding QCH clocks etc
+> - splited CMU_PERIC to a seperate patch
+> - collected Reviewed-by tags
+> - no change in dt-binding, only .h in include/dt-binding is
+>   updated with new clock defination, so kept all earlier Rb tags Chanegs =
+in v3:
+>  - Addressed Sashiko review comments
+>  - Collected Reviewed-by tags
+>  - In patch=232, added samsung,sysreg property to the binding,
+>    somehow this was not cought by dt_binding_check
+>    Have kept reviewed-by of Krzysztof on this patch Changes in v2:
+> - Removed name duplicates login, as pointed by Krzysztof Kozlowski -
+> Corrected the sequence of binding, driver and DT entries
+> - Removed <linux/mod_devicetable.h>, as pointed by Uwe
+> - Added all the TOP clocks in single patch
+> - Organised the patches in the order: dt-bindings =E2=86=92=20clk-driver=
+=20=E2=86=92=20dtsi=0D=0A>=20-=20Added=20Automatic=20Clock=20Gating,=20as=
+=20suggested=20by=20Peter=20Griffin=20-Since=20we=20are=0D=0A>=20adding=20A=
+CG,=20we=20need=20to=20add=20SYSREG,=20hence,=20added=20that=0D=0A>=20-=20F=
+ollowed=20the=20name=20mangling=20strategy=20as=20mentioned=20in=20clk-gs10=
+1=0D=0A>=20=0D=0A>=20link=20to=20v4:=20https://lore.kernel.org/all/20261203=
+151046.1562399-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=20v3:=
+=20https://lore.kernel.org/all/20261113110612.3265841-1-=0D=0A>=20raghav.s=
+=40samsung.com/=0D=0A>=20Link=20to=20v2:=20https://lore.kernel.org/all/2026=
+1009120137.2801911-1-=0D=0A>=20raghav.s=40samsung.com/=0D=0A>=20Link=20to=
+=20v1:=20https://lore.kernel.org/all/20260728121111.2077860-1-=0D=0A>=20rag=
+hav.s=40samsung.com/=0D=0A>=20=0D=0ACan=20you=20please=20take=20a=20look=20=
+at=20v5?=0D=0A=0D=0ADo=20let=20us=20know=20if=20you=20have=20further=20revi=
+ew=20comments=20on=20this=20series.=0D=0A=0D=0A
