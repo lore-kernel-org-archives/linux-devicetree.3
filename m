@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797853312;
-	b=HE29SxFpNZctX7UU2VgXOK2fkDO95RjRbUh51ljHk4u1f94pdpKFbrY24I4lyVkXOa7j
-	 AfP0kRiMdpRX2d1WwD0kp4nH9iUwXQ1HnlNKNJuB4xMy+lUYBonAUlXE2/MO1V8Tg71rZ
-	 D8i52sVEzAZ3bA2+KSFLIdvNJ1xjubFs1a05CdEgd70HsfPYov0Tiz3mBYorfcD8+zJ/Q
-	 yEUHPYlYBrrTSudkIP1JGHMbIQlPf5Em3sRgUr9Ss3WXhbGxeQ5CXbCXn2tT4AF0T6Wz7
-	 q/JoDzx5ie9+tFykSTFyWwsIdiUIigXz27w0R4kESHsGIw2gXabvA5XYqzKNx1TvIPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853312;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5MaX+CgMuVm2mW9ENpuKWDdbx75xrpxzGoELQFRgbyk=;
-	b=e8RDb3HBudOiOj8Dv+GwBdrcwAcmvmvjw2MNZrPFKdGTz5GAoz+upDUZ/2/6FNugB9gi
-	 ViQ/ho1bbkmnK+7sUz13I/r4QreFM2BYNK+HKrylFrwCS10RxI3dmEY6b4Xi2GGGDGILI
-	 LPD84i4XdqgcbrbNPm6lQXD4TaqvrLwJ6AySRKWazNEvc7huITTeU6kIiB5neP+x68Laz
-	 8JWYvvtt/uTYFAIIqopIDvdUA9P4Co6sb219V7MwcQL5SoRckYs5Yn2MCOmD5CYF4mF/A
-	 84cnHKk9PjL1rmR9y4CQxZ0JTxr2Uya4GXoWdX9OAq8IyFM8M2aBchoYBnacVoy+KFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=OLgyzg35;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.99
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022099.outbound.protection.outlook.com [52.101.126.99])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797853442;
+	b=hg2e2xXQGrZH++uqdwAceMgOPpdYRJqCLL724VK7Fo9RADdpnXv3T43y/IyBfu80Yowz
+	 iaGZ6rRfhGEyY3YBQar75SMu8Jldzk0W2pgBFv71vIcJlRfX0u9Mkj4f56NlAfk4KRKOT
+	 meMrNYfCcO4yUKTSAi3p0F1FyZKj0bGAF/kKuZnISydlFh0JCzvENdNDDKsLx9CVzqcm4
+	 kv5X4pJE3Dqu0NTDiduH6bwXYSo4yqs0DJcC04egGUvzIaIlvMP1qLPG67AFjgctep+yp
+	 +3GS0zfWfcNxKLoHeT3XPG7GaLlezS3OfO4quKZI0lqefpjmixB42jfGhSAr+vnaG/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853442;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pApqkToyliA9QUm9hFzC0gPDxYUzlg7rxS/QQ1bhEPY=;
+	b=iyKg1iyTAEgNXyB4pTwZATGfw40n5a/etXO4h5wtyjQpBBpGEQIZi8VqF6ocpMOOnHG0
+	 wQLr0ckr29dwK9fDtYBb564hnqRhnxBfch/3JZopEWASepzOrMItdP35xLnCnMy+tQ5CE
+	 vU7vXHCHDXQ736vynSNQwGddKDv5BdpcKWXNszW1Miled8ohQI+eGshtvU+5xKTfU0zlA
+	 N7GNWIvC7fC4UreJkWjBQKezPY22SP46fJZka7yTdEWXaSsmZ6GMH6QrksogqX2tv7eWh
+	 QByIBB4TeBF6+xtbq3Jo6hg3Rkq9aeDjtkPV9TYGxUFwBcA4MWmZourU5duoD/WCR8w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JA2cD6hb;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6544E606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6544E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65D9606A333
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B65D9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=OLgyzg35
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AL0yMuaVA/Rq8o4Tx+3w6fTIaZzrqLdSeX+n/lXXtZJBPZhHNtHfBHd+IXvftxLd0sEwpQ7JKFMzObHn+fpp3W9VPJMoaBwFRKFpd6QdAArA/xEnTegTwHpxGXhB82mHncgm+SYJHgIe3mHQNkdgsTtFXENPq9IAEIEWObG+Dyt8XkoDmO5FdE3P444gu0AvwTpnamwbph9QWYMCjOkn+cXjNWtC++BNyQpq6Ns/1praIS8cICs7pcggpXkUg4H9HMvmQg4PGu9oi4FA1AmWsHQ+FYCwAaod3L5RYLlvdyyDIXga+EV75w7SPLeK4A7xayAcTWPmXezgOtbiTE7/iA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5MaX+CgMuVm2mW9ENpuKWDdbx75xrpxzGoELQFRgbyk=;
- b=Xam0LiK7D9eP4Cmeb/TT4iMDq+d6YFGFyJSuSdxv2zf81Aiv2aMjrDZCs0mxa23s22YSJAgwyHl8o9pzKeo700TmSr2v1WQXa4eHWwMLKd3KGEXshVmCdj9nk6ggDXN5b7rCxvvZDoPUPEoWXpZj1Z/v7I0JF1gFuWCwb1mLZKKdbn+g1wJwoRaQIkVvrwqu02G3RRTUMadXl0T/KQDdJckGDH03cj/U5PaOmsVPfOxg7a0FGN1oLhO+PwA5YvdYh1OIQNILwTUrEVSLfGwhh7pERJ7mhXOw5OkRrzCZNKZnupOzSSlJF9w3Ajts1/E2MtLtyG9rWxFvRFmB5G0iaA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5MaX+CgMuVm2mW9ENpuKWDdbx75xrpxzGoELQFRgbyk=;
- b=OLgyzg35QwlsPsA+/+0EdMKs6LPXK9kzh794wkLtnfK0pgQPZldlLFHA9zWfFDjbkBkSnycP+IsPEOaSnE7SnGRymoaby6V3wt+YdxWrPb3T0JW92+fICO5SEYDxiZ7VgPy8tYlYrdpIkKHkHZI4eQ3iX78Ex0D0/KdNzyIu9oidIodWxWfB+ORdC8cnnzF93piI3MTScoQwBWFgM1eyoEUNDHs8Fwa6atH4BRn5LohwBNWMV82vvSydSqSznC5kWaIKuSILR+ephN4eNb0+6ItWQ2gLUln1sGWD/fxG1ykGIa3529V8ZrWE/rOPtr1bR0uK6nBqLBx3lweGO+40zg==
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
- by KUYPR03MB9903.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 11:41:48 +0000
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 11:41:48 +0000
-Message-ID: <7bdd0966-9833-4e39-9928-5ca9dc946cc9@amlogic.com>
-Date: Mon, 21 Dec 2026 19:41:43 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] drm/meson: Add RDMA channel support
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
- <1aac87a1-3852-4f86-8a7c-73d0ce66bc84@amlogic.com>
- <0827917d-8b5f-499a-bed5-4858efbeeec2@linaro.org>
-From: Ao Xu <ao.xu@amlogic.com>
-In-Reply-To: <0827917d-8b5f-499a-bed5-4858efbeeec2@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI1PR02CA0049.apcprd02.prod.outlook.com
- (2603:1096:4:1f5::18) To TYZPR03MB7396.apcprd03.prod.outlook.com
- (2603:1096:400:426::11)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JA2cD6hb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797853438; x=1798112638;
+	bh=pApqkToyliA9QUm9hFzC0gPDxYUzlg7rxS/QQ1bhEPY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JA2cD6hbaZEnn2b+JTqBDi1vBfjTrq/CdFtaf4kCb61S/Kua0A4LNcC7xXJr0lQTb
+	 9mWiOO+h7SVseaJWcesJt3w6P6VMHRosGQlZAUcxPhr+cnxsItSO7L34h5M7x95RcG
+	 8iApMvL5EbfxcIRiIhH66XkQrOLDzAHd7cjb4GWdomDZki13+e5D0UvueUhvA8iezz
+	 iGnQfzfTXwZ+td5YbMPP1pgS/dvnHJznFIP1y5bKWGvZHzQQfqWyyieevWVBXIxdJJ
+	 lXSN1+zNBy2qfHVZ1CSkB5wJNk9E5J5YqbJEqzoE62Dnd7HZp/v/1zllSB/GcLiDWJ
+	 1WEDPMJTWTn6A==
+Date: Mon, 21 Dec 2026 11:43:51 +0000
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, Matthias Brugger <mbrugger@suse.com>, linux-pm@vger.kernel.org
+Subject: Re: [PATCH 3/3] pmdomain: mediatek: add mt6768 support
+Message-ID: <CvvknyWU_lOe-UtlWPCs0RZiREBpCTSZ7pcuEDWfwe5Md4SVOLSPkji8ma8MSLIdtPvBZKysAMiz0CCaXIhb89ZqBd511qJxBvEkIKmd5sQ=@protonmail.com>
+In-Reply-To: <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
+References: <20261216-6768-pd-v1-0-290fc3556bfb@protonmail.com> <20261216-6768-pd-v1-3-290fc3556bfb@protonmail.com> <9b703128-d239-40dc-89c8-6b979660106b@collabora.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 12a1a246ef48df1bb8619c155b1176bd21f47dc7
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,160 +64,125 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|KUYPR03MB9903:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: baf2ddbb-a3e7-4177-b3c0-5288cc89a18b
-request-id: d55fbc61-5605-4b87-a6c4-08df5f576580
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|42112799006|10067099003|6133799003|261026140227099003|261028144727099003|261026121527099003|261022075727099003|261022113327099003|261022105027099003|261021123027099003|261009223027099003|261021121427099003|261102123227099003|921020|56012099006|11063799006|4143699003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	k0tDGOWYouiI3QSDCvsELdQFAi3skcetZzjQb7kQRYxey/9MYsU44+Dwq7Bi2yvypeZmmIpYt7PgF/Pn/DWWV9+BeA830G0Ufi3PIoyFOOL01HXIdcfJKZ7E5Rovr4oZOOBKoV/JNHcSJahhoHdqYavFbDx67vH5Fdg9rkmQGxPW9UC9InzMsXPOvanCjFjsdQuu4doTk69nIxK2vRL1Z9J4sbQawyGT/Fb6iVsjqCRfzzSjfBdP//yrfdU1BTzvNtuhAGb95BJe4OZB2OpIJUIEWXYSyxWruuWpgO4dHh4Bl9uLdrRonm5Qv8eLLT2axirfgZ+PiWAJCz9U+TvCLx2nRjm4sH+j6+GKHkeIiiiq7tw4/hL9ORd4b0omLkJCQGzkpawsCR0Byvj50CkUWCvqU8dijoGWLM2csg0aNT7PVH5z1Oazr1CUBkOKHBQJf6Co1IJzCE1/wHZCYWLdbm8lt0iqe35NLHONH78Xe4ByDmJTSrOtdpSD4DfTFH1aW2TwC5DBGTWB7euVbOtk4yCuFkbaBCAQmHlo8NCvs3wKqznyEqisbcZc8dEbXOLLOZSAI8RObwju11kvCqWWmwqXzwWrKpOjBuZE06w0j7Qaxlxx/sKzU6EC4/27kKoSQHVzQhiUqMUxEvLHuu2TB7hnq6Wc75g7psokqr0RsNpcG4Z1UlYZT6/Neewb4M7iUpraJ84jrhaQOEFBz0ES4w==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(42112799006)(10067099003)(6133799003)(261026140227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021123027099003)(261009223027099003)(261021121427099003)(261102123227099003)(921020)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VFJpTE11bHUyQTRWL0VJdmRyVlM5T1k3TVBCSWwvOU1RR1B2ZG4zTHlFR3Jn?=
- =?utf-8?B?OUdQaDZHOE1EZWRZZlM4SjkvNHF2cElSMjFNYmdKb0ZlNWtXdjU0TFB1OXkx?=
- =?utf-8?B?TTY5WkJtbzVpc29yZWZnYkRkRnFwUC9ET00zTTVMTmFpTldmZVZOZWYyV0Z0?=
- =?utf-8?B?dW1lWC82QWJsdER1RzJ1SnowWHNXem03aVZaSlQvSEtFTUN0cTZ0Q3dDbEVJ?=
- =?utf-8?B?MDNNTk04WTBUNEI4dUFnV1NsaDNyczRCWkN3QW1XNzJEdFZCZm5HZTN1b0dO?=
- =?utf-8?B?SElkWnpSUHY5bWNHcEpuL3dWZTFzVzA3VTZSRzBhSEZZK25QdHRXTEQxOHVT?=
- =?utf-8?B?MTF6ay9VQkVicmUzZzR0akpnWlU4YlN6aXRQTXZjZjQybElFOWdua1M3VzJG?=
- =?utf-8?B?YkQ0dngrODc1QTlOREZZZnRONisyL1hzc3Q0UEk4RnYvRFJFY0xNZzBYNXJ3?=
- =?utf-8?B?VUtuMHBpaWE4WFEyQVRMLzFoNENyeHJsaGRka1FjYitwMGVuY3lhczV6VFE3?=
- =?utf-8?B?dWVQVUdMV2JvbEczd1NHbjNVa1JEd21XWGRhRXAwMU04d2NvRUVFL1BJVmdP?=
- =?utf-8?B?V1B1c2ZGY1F0a0NWTE9GelcwR1FidEJxUExYeUowbGFIR1h6VmV6V0x1U3lh?=
- =?utf-8?B?dXArQVcxWkFUV0hDditYL1hXNTY4QVNMVDNXT09WSElSMVNIQ2lrQVNxUzY3?=
- =?utf-8?B?VXBseklGQTBQRHpXbkFZVWRFVzJ2S09ndTduWUdBZ2ZxckVIdmlPSEVuM0xp?=
- =?utf-8?B?aUZYQTA4eEVvU01kQ1VRbDVDeGRWZ2xPTUJ1enRMM2VFdnVWT0IzSlF4cmcy?=
- =?utf-8?B?OEtrQi9QelkzWlhHcDZqMWNnUWovVHdZaEZhMUNnSnVldnFKTGdOS21ZSTZC?=
- =?utf-8?B?OGZwNDN5R2ZMV1U3emMvaWhkeTl0eHVmNDNzYWRwTnh4eExpWWFiTXhVbUJw?=
- =?utf-8?B?ZUpCMmhvVGYyWFZENkdBbm5BTEZ1MFpqSU8rdnEwK3M2endsVER3d1E4NytS?=
- =?utf-8?B?Y1pWOVA5ek51VGF5OXFVclRRMTdxb05iVkRCeHg2aW0rVVFKdWxsNlZUMmFO?=
- =?utf-8?B?U2FzcXhMaXNWOThwbEZ5dm1UZlVXcVUra00vNUtsL0MrbDh3U0ZlTlVCQnhz?=
- =?utf-8?B?dzN2T2s2bVNLaVpKMkp6cnpmTlVzL2piVElDWU4zM1FHTVBjWm5IdUNpK0Y4?=
- =?utf-8?B?d2tvYXZuWWQ1Y2Z0QzBzclF0eVQ4UUU3NGlOTU1qUU9UeUR3SFlLbmVybHo2?=
- =?utf-8?B?dytCZEVDRUlnRDAwUlZHNjh5b0hlUHVlVE9iRnVOTWhwemdoOFZyMVRFWjdU?=
- =?utf-8?B?RTlkRmV2Qm10ekRUem9Ub3RTWi9UMEtKQUVZL0J4WVJlVCsyZHZkYWRPYmk1?=
- =?utf-8?B?UG5aRVlsbmNTT2lXbHZvdlNaNFRkRGwxUEtjdjN1b214V2xnTFRta1QyZDNp?=
- =?utf-8?B?SXlPRElMMzR2UnA3dGJIQUpoTnVMUUx0U0VmN2MyUitIQ0xUblRSMm8vVnlw?=
- =?utf-8?B?SHVaR09oQ01aWVk2TzY2elBXQUY2WCs0dGp2amhwUEc0TmNIYXV2dXAweUlJ?=
- =?utf-8?B?Rko5SS9Objl2cDhyQzIxYmRnVVI4dWV4SHBYek9CaWpjbll6cDRCeFJpS1dm?=
- =?utf-8?B?WWsxMnJGclVHWEd4Ui93dFk4SmlIejR1QkV2NkxtQkFYT2oyaE55Ky8rYkx5?=
- =?utf-8?B?MDVJbEpxOGZpb0ZWMlNzeUY0UGpVRUQxTnkyY2t5akoyZndNUm9rOHZPZ2hz?=
- =?utf-8?B?RCs3MmxYNWxMaFBIRTJaYmt6QmtFQ0xYWVZtVmkxUURsYlJjdGd4TVlmWVht?=
- =?utf-8?B?WXZpaGtMR0p0SEdoNGJEYjNaeE5YSG5qdjRPd2JwUlNnTStiR0N6cVc5U014?=
- =?utf-8?B?czk4TU9tcjlHd01xWm16ekdVK3ZrSzQvS1o1dldMWEw4WGNpZC9FS2JrZCtT?=
- =?utf-8?B?WklnSWxsTGVsQ0NoN21NSDdCSUtvZGxleXVEamhlclMxcU1hYkdaelJxTzAx?=
- =?utf-8?B?NWw4SURQLzBweDk2SWVudXk3ektzaDVVTXQrSHIwWGxlRUdyWFN5cjRvclgr?=
- =?utf-8?B?bEpHN201cDRzaUNDZGI2U1pramtuOEQveWNQbkxmZS9mSUNGcnQxajYrWmZ2?=
- =?utf-8?B?YkpneW16bHE3clVXL1V0TGlGYmFyZmRqcEZMSnZZenFLTWFXbXdMcDdzV2gx?=
- =?utf-8?B?TGlOZUVFRmxWaWJwaWZaREtiU3ErclFsY2ZCaExVRHNDbFpRSXRqMENKTDFT?=
- =?utf-8?B?VlU5VXMrbUhSRGpTQTNqM0wzVjVpU1daNUJKZXFBalcyRlptSlJLejBSd2c5?=
- =?utf-8?B?dFpqMmY1cUdoWXA2YUR1S3dnVytMeFE1L09tNXIvMDZ4Ty9YcGpUQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d55fbc61-5605-4b87-a6c4-08df5f576580
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:41:48.1523
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bHami3/dTInAWHcy+FQgUcT1czjkjGhz5JJK0dND6Ppoluw/GcRiu9IAmhd6RduVRetV8J8fjerLb5uMkRvGzg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR03MB9903
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Neil,
+Hi Angelo,
 
-Thanks for your review.
+On Monday, December 21st, 2026 at 1:36 PM, AngeloGioacchino Del Regno <ange=
+logioacchino.delregno@collabora.com> wrote:
 
-The motivation for this RDMA refactoring is not limited to Mali AFBC.
+> On 12/16/26 21:31, Roman Vivchar via B4 Relay wrote:
+> > From: Roman Vivchar <rva333@protonmail.com>
+> >
+> > Add support for mt6768 SoC power domains. IFR (INFRA) and DPY (DDRPHY)
+> > domains are not included since Linux must never touch them.
+> >
+>=20
+> Is INFRA just a power domain with MTK_SCPD_ALWAYS_ON cap?
 
-On newer Amlogic SoCs, some RDMA control register bits have changed. 
-Also, different VPU modules may need to use different RDMA channels, so 
-I introduced RDMA channel management to accommodate these hardware 
-differences.
+No, as far as I remember, even adding this power domain with this flag
+or pd_ignore_unused would make the device hang. I think it's controlled
+by SPM anyway, so linux shouldn't know about it.
 
-In addition to Mali AFBC, other blocks in the OSD and video pipelines 
-will also use the new RDMA interface for register writes.
+>=20
+> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> > ---
+> >   drivers/pmdomain/mediatek/mt6768-pm-domains.h | 265 +++++++++++++++++=
++++++++++
+> >   drivers/pmdomain/mediatek/mtk-pm-domains.c    |   5 +
+> >   2 files changed, 270 insertions(+)
+> >
+> > diff --git a/drivers/pmdomain/mediatek/mt6768-pm-domains.h b/drivers/pm=
+domain/mediatek/mt6768-pm-domains.h
+> > new file mode 100644
+> > index 000000000000..f147fc33d418
+> > --- /dev/null
+> > +++ b/drivers/pmdomain/mediatek/mt6768-pm-domains.h
+> > @@ -0,0 +1,265 @@
+> > +/* SPDX-License-Identifier: GPL-2.0-only */
+> > +
+> > +#ifndef __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+> > +#define __SOC_MEDIATEK_MT6768_PM_DOMAINS_H
+> > +
+> > +#include <dt-bindings/power/mediatek,mt6768-power-controller.h>
+> > +#include <linux/soc/mediatek/infracfg.h>
+> > +#include "mtk-pm-domains.h"
+> > +
+> > +/* Bus protection masks */
+> > +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP1=09BIT(7)
+> > +#define MT6768_TOP_AXI_PROT_EN_MD1_STEP2=09(BIT(3) | BIT(4))
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MD1_STEP2=09BIT(6)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP1=09BIT(13)
+> > +#define MT6768_TOP_AXI_PROT_EN_1_CONN_STEP1=09BIT(18)
+> > +#define MT6768_TOP_AXI_PROT_EN_CONN_STEP2=09(BIT(14) | BIT(16))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP1=09(BIT(19) | BIT(20) | BIT(3=
+0) | BIT(31))
+> > +#define MT6768_TOP_AXI_PROT_EN_1_MM_STEP2=09(BIT(16) | BIT(17))
+> > +#define MT6768_TOP_AXI_PROT_EN_MM_STEP3=09=09(BIT(10) | BIT(11))
+> > +#define MT6768_TOP_AXI_PROT_EN_MM_STEP4=09=09(BIT(1) | BIT(2))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP1=09BIT(25)
+> > +#define MT6768_TOP_AXI_PROT_EN_MFG_STEP2=09(BIT(21) | BIT(22))
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_ISP_STEP1=09BIT(20)
+> > +#define MT6768_SMI_COMMON_CLAMP_ISP=09=09BIT(2)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_CAM_STEP1=09(BIT(19) | BIT(21))
+> > +#define MT6768_TOP_AXI_PROT_EN_CAM_STEP2=09BIT(20)
+> > +#define MT6768_SMI_COMMON_CLAMP_CAM=09=09BIT(3)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_VENC_STEP1=09BIT(31)
+> > +#define MT6768_SMI_COMMON_CLAMP_VENC=09=09BIT(4)
+> > +
+> > +#define MT6768_TOP_AXI_PROT_EN_1_VDEC_STEP1=09BIT(30)
+> > +#define MT6768_SMI_COMMON_CLAMP_VDEC=09=09BIT(1)
+> > +
+> > +static enum scpsys_bus_prot_block scpsys_bus_prot_blocks_mt6768[] =3D =
+{
+> > +=09BUS_PROT_BLOCK_INFRA, BUS_PROT_BLOCK_SMI
+> > +};
+> > +
+> > +static const struct scpsys_domain_data scpsys_domain_data_mt6768[] =3D=
+ {
+> > +=09[MT6768_POWER_DOMAIN_MD1] =3D {
+> > +=09=09.name =3D "md1",
+> > +=09=09.sta_mask =3D PWR_STATUS_MD1,
+> > +=09=09.ctl_offs =3D 0x320,
+> > +=09=09.ext_buck_iso_offs =3D 0x398,
+> > +=09=09.ext_buck_iso_mask =3D BIT(0),
+> > +=09=09.pwr_sta_offs =3D 0x180,
+> > +=09=09.pwr_sta2nd_offs =3D 0x184,
+> > +=09=09.sram_pdn_bits =3D 0,
+> > +=09=09.sram_pdn_ack_bits =3D 0,
+>=20
+> Those zero values can be simply omitted (so just remove both sram_pdn_bit=
+s,
+> sram_pdn_ack_bits).
+>=20
+> Now, if there is no SRAM power setting, are you sure that the MD1 and CON=
+N domains
+> should really use the generic power sequence?
 
-Looking ahead, VDIN may be implemented using the V4L2 framework and will 
-likely need RDMA support as well.
+Conn.. I think so. It works fine here. Modem was correctly flagged by
+sashiko. I will fix it in v2.
 
-Given that RDMA may be shared by both DRM and V4L2 drivers, I'm 
-wondering whether it would make sense to move the RDMA implementation 
-outside the DRM directory, similar to the existing Meson Canvas driver.
+> That's a bit strange... and also, this SoC is modern enough that *may* ac=
+tually
+> enable the modem power domain through a secure call - are you sure that t=
+here's
+> no SMC for that?
 
-I'd appreciate your thoughts on this approach.
+mt6768 is kind of weird, it's not really modern, but they just keep
+recycling it. Please take a look at DT series [1], which says that all
+users must install custom TF-A (which has relaxed devapc) and U-Boot.
+This is the best approach to avoid in-kernel hacks with 4.14-era TF-A
+on these devices.
 
+[1] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
+447e@protonmail.com/=20
 
-在 2026/12/18 22:10, Neil Armstrong 写道:
-> [ EXTERNAL EMAIL ]
->
-> Hi,
->
-> On 12/18/26 13:41, Ao Xu wrote:
->> Sorry, please ignore this patch series. The subsequent RDMA and VPU 
->> pipeline refactoring will be combined into a single patch series.
->
-> I did a quick review, and why the current RDMA code is completely 
-> ignored.
->
-> Please take in account the current RDAM code using channel1 to write 
-> the OSD
-> afbc on on G12s with the Mali AFBC IP block.
->
-> So if you introduce an extended RDMA support, which is great, also 
-> move the
-> current use to use the new RDMA implementation.
->
-> Neil
->
->>
->> 在 2026/12/18 16:09, Ao Xu via B4 Relay 写道:
->>> [ EXTERNAL EMAIL ]
->>>
->>> Hi all,
->>>
->>> This series adds RDMA (Register DMA) channel management support for the
->>> Amlogic Meson VPU driver, along with the necessary device tree bindings
->>> and DTS updates.
->>>
->>> The Amlogic VPU embeds a Register DMA engine that can replay register
->>> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion 
->>> interrupt
->>> is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
->>> interrupt (SPI 3). The current binding restricts the VPU node to a 
->>> single
->>> interrupt, and the driver has no infrastructure to manage RDMA 
->>> channels.
->>>
->>> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
->>> ---
->>> Ao Xu (5):
->>>        dt-bindings: display: meson-vpu: allow RDMA interrupt
->>>        drm/meson: Add RDMA channel management
->>>        drm/meson: Add RDMA register buffer management
->>>        drm/meson: Add RDMA channel hardware configuration
->>>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
->>>
->>>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
->>>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
->>>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
->>>   drivers/gpu/drm/meson/meson_drv.h                  |   2 +
->>>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 
->>> +++++++++++++++++++++
->>>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
->>>   6 files changed, 652 insertions(+), 4 deletions(-)
->>> ---
->>> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
->>> change-id: 20261218-meson-rdma-f12131ce35b1
->>>
->>> Best regards,
->>> -- 
->>> Ao Xu <ao.xu@amlogic.com>
->>>
->>>
->
+Best regards,
+Roman
