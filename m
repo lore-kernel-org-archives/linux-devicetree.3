@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846762;
-	b=EEcslSVGtbhLowr3IoSu8qtLYiToHm9yZAuB+ZiN+LCmpnnD//usBMN2sTHn3uTpTzwM
-	 ylRfD58y25oSoKY5MhN3t8JW4A4BWxxLacYBDacf7+mXgR6fcW/tBIFEaR6HHjatP7xDn
-	 hPimvPtrpOze9aLY939fb/ru7m/gKjhLPJxNeRY+G4v++AiRbS+/gfZN+h4mCo7evg4oO
-	 0P2Kn2yen2gITxufN3i9/4aMJK5Ai2wgl0NlgCgeqzDYYlvc0pPnfE8wVv1FMoqVuemjt
-	 oYMOtJ7qXpv+/heeTa4GBLifNVaJXY5h7cCoXQU8cn0Tu7bGnwyXIaw04lWMKiWE+rQ==
+	t=1797846816;
+	b=LGFhQtnyoQOdw/uG+FtJXlNgnXMpzIuMG6zwjSM5e5oCpzTNmvadTgtEE5EeRKgcvj8P
+	 dytsERMC3VFtTi9AH2vjU9EqgYxqm58i23WNFVhlAzbAFxBvwOVGHHcRr1O/HTbwRjQOd
+	 zYytP4aLex6Sw1CekTMUzrp06l/RLzW2YR9b4cFSxWBo2Vdc1Pyes0kSeR36LOz2r+pXT
+	 A/HtSd4vJadAKZ68FskEWY1EB3HycryDfB1nSNvHNsaY+9mubX+wBBY2tqFzHZcgJj+ME
+	 u3UCj3LMgsZy7TbGRnPw44cIMn0et25iLxzF31C+VfxPOm8e8Yb2b9FQkizFu2BwHCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846762;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z9I7+qgkq0yQHlPjkWuZ9hcR0mGc3vW59Gdjhwfb08g=;
-	b=1ZDmGcHMEcnDSLi+m6fjCyK40UEG9S4QRq8qFpwvHFNX7SluG1UK/8KpLK5HvqzilKv6
-	 WMVjyNR95weN5i3+IzZqPLDguuNToTTgIZvjnUZuzdLJnvnkHPiGWRwQrUJgHVpoHvLeb
-	 ZuGygI0gYUolXq5zMuZCBAS5vc+LP4WOGABGmgFsPSd5PZD7UhDbvrkvWoT9szXXdDC7D
-	 lpXsYmmabZVDDEbtyPNPLvasErpJ7n8R5/aabMFUo3LJsCliDyg67PqBv6xFt9mK/8na6
-	 2bClXdHTx3Jho6hFtOf9wBbn8ABqveDsesPPP4iz2rdZlbxUNxwUjpAW6nZWmHcBT0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846816;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=7n+MwyJueCKoCv383i49j3w/02ELKuzWWfYCSFEi1ro=;
+	b=EKH0gp30HUc6EhFfjzn4Xu9P/rXpaZYx75RUxIGQRVcPTaWq99bkvNT4JrSEQZOrpZuj
+	 Q3t1miE2cq+LJ0Zx04OI4TtRZfSkoWyEIa3VQ76bUrziqy7eJLj3Ctq5Cz7XuKZUlQ+fO
+	 ZJO67Zkr5438eE6m5PyTJqhh3kcekW5vcElZjGeR000ohGzxkoATYeMHyt/kypIa/QIyQ
+	 vhmJS7iCv+HbHJXMrH9r81xKpAj7l52ubr1ilQpb3x2kOB+tEan+hcsBO59s4tGSEpaw+
+	 FLHNpOKXWwbUBIqCCrltFKBFY116NAwIApo1vTaVY7DTCNONlFChwT69EAzqiBVzOpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFJ9J90Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B+j9kmPb;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A46606A334
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837D4606A334;
+	Mon, 21 Dec 2026 09:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837D4606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFJ9J90Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5461F000DB;
-	Mon, 21 Dec 2026 09:52:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846761;
-	bh=z9I7+qgkq0yQHlPjkWuZ9hcR0mGc3vW59Gdjhwfb08g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SFJ9J90Zg5dead893uxmLaQkhpp0G45P8m3Zddr3s1A56i3xVKR1AaRN7DqHVWA3U
-	 USVO8IuIMCjsYIiXZ+wQYHnfDDhGW3MCKepHtE9XYa5LBoshzBhVakHikWIVjD+LrZ
-	 O2Ef/6P5wjivS9ZgDUqmd4CiRVBxC4ApV43SjZxefSawbbMGvrsyHzMIPB1RT/P3fb
-	 D5nqTuoQMw6ARkyF+U52/wQV+yfd93L6Pjjftx2ctmv642tksGtbqOyYvDnXZ+AMkC
-	 +zBHZ6NzEgN52r5NpwwcU7yYZ5hF3u4MZmnq49SAx1l7ApmvsaQONwQFgEeTFouHak
-	 Q2yNmlxTCnDSQ==
-Date: Mon, 21 Dec 2026 10:52:39 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	Kevin Hilman <khilman@baylibre.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Subject: Re: [PATCH v2 3/3] arm64: dts: amlogic: t7: add the clock measurer
- bus clock
-Message-ID: <20261221-proud-bipedal-bumblebee-8cdf16@quoll>
-References: <20261219093827.1038690-1-tanure@linux.com>
- <20261219093827.1038690-4-tanure@linux.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B+j9kmPb
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id BBE6D1A1B80;
+	Mon, 21 Dec 2026 09:53:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E69460360;
+	Mon, 21 Dec 2026 09:53:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8C36A103C10D5;
+	Mon, 21 Dec 2026 10:53:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797846812; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=7n+MwyJueCKoCv383i49j3w/02ELKuzWWfYCSFEi1ro=;
+	b=B+j9kmPbgQJqAWaOF03d6U2Aokizqm7LhPt1969IKGoFkkB0yC3bjIzSwEMETbv3q/6xiT
+	6XmRkuDHt6i7saOqzwyTw01bunS8gvkpzC2ypotamCyjwtIum4x2uqr1Ub54ayBLOupFBt
+	uK5GFiZ1EC3m1BktjslvUPk9xZjVEUAfMyPn1cQAvYkOCE/gv8bOSEoQOKFKzrDKz6+Hmz
+	fwgNqcP5+RQ0RfhTIXk+IMLUd630UiP/+6HzQRdcaqad7JRZ3y2HV4fee4yT13tg/wvSCW
+	f/NvibhrdBg5/7d8kRgA2Cslb7IjWI6lklB89zVjCJDpN1CJRvAH55ZsJa+9fQ==
+Message-ID: <0407b63d-4eb8-49a7-b363-2d636bc5c5d8@bootlin.com>
+Date: Mon, 21 Dec 2026 10:53:26 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,29 +62,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261219093827.1038690-4-tanure@linux.com>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v4 2/9] net: pse-pd: Add helpers to convert
+ between mW and uA
+To: netdev-bot+sashiko@kernel.org
+Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
+ maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
+References: <20261218-feat_tps23861-v4-2-932bd38b723d@bootlin.com>
+ <179772819257.3147.4132858982409178752@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <179772819257.3147.4132858982409178752@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
-On Sat, 19 Dec 2026 09:38:27 +0000, Lucas Tanure wrote:
-> The clock measurer node has no clock, so its bus clock gate is turned
-> off at the end of boot. After that, every clock in
-> /sys/kernel/debug/meson-clk-msr reads 0 Hz.
+
+On 12/20/26 01:56, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
-> Fixes: d0a92020bb87 ("arm64: dts: amlogic: t7: Add clk measure support")
-> Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 1 +
->  1 file changed, 1 insertion(+)
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
 > 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The commit is described as a refactor.
+> - [Low] The kernel-doc for pse_mW_to_uA() in include/linux/pse-pd/pse.h
+>    says only "Return: the current in uA".
+> 
+> --
+> 
+> net: pse-pd: Add helpers to convert between mW and uA
+> 
+> This commit adds the pse_uA_to_mW() and pse_mW_to_uA() helpers. They
+> replace the open-coded power/current conversions in the PSE core. The
+> commit also saturates the result of pse_mW_to_uA() to INT_MAX, which
+> avoids an integer overflow when the voltage reading is very low.
+> 
+>> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+>> index ae31175921a07..2987267f06bc8 100644
+>> --- a/drivers/net/pse-pd/pse_core.c
+>> +++ b/drivers/net/pse-pd/pse_core.c
+> 
+> [ ... ]
+> 
+>> @@ -1976,12 +1965,8 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+>>   			       "Error reading PSE voltage");
+>>   		return ret;
+>>   	}
+>> -	uV = ret;
+>>   
+>> -	tmp_64 = pw_limit;
+>> -	tmp_64 *= 1000000000ull;
+>> -	/* uA = mW * 1000000000 / uV */
+>> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+>> +	uA = pse_mW_to_uA(pw_limit, ret);
+> 
+> [Severity: Medium]
+> Should the saturation part of this change be a separate fix with a Fixes:
+> tag?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+As it is highly theoretical to have a working PSE controller with less 
+than 46.5mv I don't think it needs a fix.
 
-Best regards,
-Krzysztof
+>> +/**
+>> + * pse_mW_to_uA - Convert power and voltage to current in microamps
+>> + * @mW: power in milliwatts
+>> + * @uV: voltage in microvolts
+>> + *
+>> + * Return: the current in uA
+>> + */
+>> +static inline int pse_mW_to_uA(int mW, int uV)
+>> +{
+>> +	s64 tmp_64;
+>> +
+>> +	if (uV <= 0)
+>> +		return INT_MAX;
+>> +
+>> +	tmp_64 = mW;
+>> +	tmp_64 *= 1000000000ull;
+>> +	/* uA = mW * 1000000000 / uV */
+>> +	return min_t(s64, DIV_ROUND_CLOSEST_ULL(tmp_64, uV), INT_MAX);
+>> +}
+> 
+> [Severity: Low]
+> The kernel-doc says only "Return: the current in uA". The helper also
+> returns INT_MAX for an invalid voltage (uV <= 0), and it silently clamps
+> any overflowing result to INT_MAX. Could the kernel-doc state the uV > 0
+> precondition and the INT_MAX saturation?
+Ok, it seems I have to respin anyway so I will change this.
 
-
-
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
