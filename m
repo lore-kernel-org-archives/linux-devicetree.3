@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886270;
-	b=AeehWxZjz79nwwNMazqUWUXmYG1ia1hb7KLdZQo7pYur/rBHLgifFzKG+bOR4xzEe3Ne
-	 zLSmjvDnRWe65FhHuz62LnrXtSdpCOHYWjVoj4y73mJ8W8bLqt1ncI1EF7DRwE1VCC6vv
-	 AdtZiUacTCS4NtsQ7w9ehK4HMjfS+Zpc0VEz/P01Pai3nf1mcVKOiJk3Rdv7YfKcX1cFl
-	 nI4/wQeOdZNcqsNW1pZylIcixjAmmlD3vVmznwP3lgz42tlQlWsaq1HjaSzTPbYDkmn4B
-	 fDT8/MaokOMNQBTcB4VIppOQzNFDxdvXu/xQC/fbGURB0GBKev8uExZP7jGzM4CmNCA==
+	t=1797887950;
+	b=j11LS2c/uckbue5nUnLuQT6Y0r6bkAqDChTzXo0h8GjkrRYq+zWrcFR83QGdvLh+Jsiz
+	 bHU54kCK5a2Ejpz0At5n5CFVytiQgSel+tc/baegB2vW2txVtgMoKd28tHV+6D1rFQjRf
+	 2yyyg7NhH8yWJOAg4zGosPXBFpslJB9jyk3V2myCOgvLhyrBQ6VmusmpHNqfm+URoJULv
+	 s0tNX2CPoGEDONkYtZylhrIRn6Yfvl1cND6CvcKVbdWOG9xRP5Xvm9iqEQVGNAqFYGf0x
+	 z1XA1UqyjDg9b4ynxSmrf7F4I65iUMMLaUVGMZLx8e+S7gbJv4G9dapK9K8Jqm5KFQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886270;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9MuwzN+mcBpoeLREf9Ls4e24SDtT1O/66guRM6v/G9A=;
-	b=k3WDGNZABNauip55vIA03xTKEWWBpWnK+PNHYFWyMirT+tClaeuAHQu2FirUvZF4K4xn
-	 AWEFTVfpNSrw6MRsAqXesF8SF+n83t4XvMm5omY+L9aUYHjrTachfyS7rcvxS0hM/X/M0
-	 p1CYidd3+YhssHKWEks1zBt8pcWPT5WM01TvUnZHNld7ez5ZkGTAePDEE7jpCtxS3H9sn
-	 cosutG09klxTMZG+HMGLvRIYcZugKWNZyU2JUDS1KNCtDZxtDa92UWWsgxjNT/32maHeN
-	 f/yFcjYTH9n5xYjswjNh3bnAaeajHObqbuDW7o9FZg3TwMgF889rkcbot1Pb1f0sdiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887950;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=HTyN+JYXjkWNW0MzOdJGx2y1vZkFgPQz7B7WMKxzTks=;
+	b=GHfQ94eGq1WT0ug8k30ln67QAolL/VfNeMbbiEaYINoGigVm1rXRJaUgnoSyINZGJfuI
+	 uaxtPOdwxlbdeOQ1blZp+fVoA5B2YCZ2nyAO+HWlBHjtig1a3E2VsASQE15EbSR3IS9oN
+	 Z4kHo45WjQNPAaCcSN8+ZQWsWeblnyouBldBmImQ6xCvYCc8/d98yO99FvKJ1yu3eaoCC
+	 2OSb4WeGlbkEotslR7hGzN+U66Jw3J9RS83YlI1LzjrsnIkawmRTE68XqqZKAeQt4c1Kt
+	 lIBuh0t/Ru8PtD1nKsTKhyQ4HBrFvUAAPUyDLjjCxCPVKL7gpwx9RoVOsQKeUFF8SPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJO5k6x9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="H6vE/AZa";
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9B4606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:51:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CA5606A330;
+	Mon, 21 Dec 2026 21:19:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CA5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJO5k6x9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51971F000D9;
-	Mon, 21 Dec 2026 20:51:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797886270;
-	bh=9MuwzN+mcBpoeLREf9Ls4e24SDtT1O/66guRM6v/G9A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JJO5k6x9+NqkHXAjMiQuVSDVQ2TP655vbRp4zLSH/fDnNxUoauKpdfa7W9rqK+bA0
-	 trNZX1EAQ3AN3IXn7P+nk92+e2hYSCONWbCzw/uSAXJbUgl6CSH+O7gechihXQoBQw
-	 ywR9mvh5UwtkGq7NnosCTT5sz4O6BsRmVT5Pc4zXogtWa+5SabBsmAJaDd0LpW9r72
-	 7y8AbvUdk5jbPy/gmv0olwiA6OO4kFKy+JxM1SopaJlCQE/zUS3kqRPSmosx3Fr2mt
-	 2CCjewYDa9yModGKILLVB/Bj8nG9d/KkObbYom3XlzadoaR4g/lvH4SW/a1cs2AIDm
-	 xHTKrjCV9f0mw==
-Message-ID: <sashiko-outbox-283304@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/5] arm64: dts: exynos: Add initial support for
- Samsung Galaxy Watch FE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aiden Isik" <aidenisik@member.fsf.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-for-next-lucky7-v4-5-53db140646c2@member.fsf.org>
-References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
- <20261221-for-next-lucky7-v4-5-53db140646c2@member.fsf.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H6vE/AZa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797887949; x=1829423949;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=HTyN+JYXjkWNW0MzOdJGx2y1vZkFgPQz7B7WMKxzTks=;
+  b=H6vE/AZapN2G9IMlVU3MiGrNRh1xeal2o40vABOVt4ndKz2+pxKPxYUJ
+   dZtFK7BoY9MjLvBu1jGyMalVisCDBsbIS00fhbIdKM63IIqv3+yZ6/XKn
+   kU1fv9Sl+lqQY/0P2JIYlpTqGYq2gqRrQFS3grV+l3/QG/pMfbtta4LGE
+   l7MJ1g2y97qkl+o9RKGxiKSNZAi2u1FU4t3Rhg0wGZ6QIaQgb1Tdstc77
+   fNnrny4iY0gStJTuTuyY9Bii+RT2OxaZVx+bdir1+drGk6YPQa0k480Iv
+   sEMRoDHkQZNkU2lGSz/GSuYLONwQb6lIXF8Wq3ZuUbgZtBqI8UF8UyvqA
+   Q==;
+X-CSE-ConnectionGUID: ug/1U+IoQPWh94tUv8/PEw==
+X-CSE-MsgGUID: Psz8OmBbRAuW7BBKkyPAOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6982434"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6982434"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:08 -0800
+X-CSE-ConnectionGUID: vUV3KmeMTvaKxhKpN5MCuw==
+X-CSE-MsgGUID: OIz/fx7MS2CNN4DBNKPtDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="20808602"
+Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:06 -0800
+From: Dawid Glazik <dawid.glazik@linux.intel.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	maciej.lawniczak@intel.com,
+	Dawid Glazik <dawid.glazik@linux.intel.com>
+Subject: [PATCH 0/3] ARM: dts: aspeed: jncrp: Add LEDs, KVM and BIOS flash
+Date: Mon, 21 Dec 2026 23:09:25 +0100
+Message-ID: <cover.1797890769.git.dawid.glazik@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,90 +86,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:51:09 +0000
+Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173, 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: dts: exynos: 4K-aligned framebuffer no-map breaks
-  16K/64K ioremap
-- [Low] arm64: dts: exynos: non-generic misc-rmem node names in
-  reserved-memory
---
+This series extends the Intel JNCRP BMC device tree with the front
+panel LEDs, the video engine and USB virtual hub used for KVM over IP,
+and the host BIOS SPI flash on SPI1.
 
-commit df0d6a756847ffc38290d51cb0ca71ef4a67fb3f
-Author: Aiden Isik <aidenisik@member.fsf.org>
+Dawid Glazik (3):
+  ARM: dts: aspeed: jncrp: Add front panel LEDs
+  ARM: dts: aspeed: jncrp: Enable video engine and USB virtual hub
+  ARM: dts: aspeed: jncrp: Add host BIOS SPI flash
 
-arm64: dts: exynos: Add initial support for Samsung Galaxy Watch FE
+ .../dts/aspeed/aspeed-bmc-intel-jncrp.dts     | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
 
-This commit adds initial device tree support for the Samsung Galaxy
-Watch FE (Exynos5515), describing its memory layout, reserved-memory
-regions, and bootloader simple-framebuffer.
 
-> diff --git a/arch/arm64/boot/dts/exynos/exynos5515-lucky7.dts b/arch/arm6=
-4/boot/dts/exynos/exynos5515-lucky7.dts
-> new file mode 100644
-> index 0000000000000..0193a5d99f5c2
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/exynos/exynos5515-lucky7.dts
-> @@ -0,0 +1,215 @@
+base-commit: 5b5aef54019395591f2dd98b2fd60c947b8840b1
+-- 
+2.43.0
 
-[ ... ]
-
-> +	reserved-memory {
-> +		ranges;
-> +		#address-cells =3D <2>;
-> +		#size-cells =3D <1>;
-> +
-> +		/*
-> +		 * Some of these misc-rmem regions belong to memory-mapped
-> +		 * devices, and will be assigned to drivers as support
-> +		 * is added.
-> +		 *
-> +		 * Other regions belong to the TrustZone firmware and should
-> +		 * never be touched.
-> +		 */
-> +		misc-rmem@87000000 {
-> +			reg =3D <0x0 0x87000000 0x200000>;
-> +			no-map;
-> +		};
-
-[Severity: Low]
-Should the 30 misc-rmem@<addr> child nodes under reserved-memory use the
-generic memory@<addr> node name instead?  Devicetree guidelines expect
-generic node names, and other Exynos DTS files (such as
-exynos850-e850-96.dts) use memory@<addr> for reserved-memory regions.
-
-[ ... ]
-
-> +		framebuffer@9e0cf000 {
-> +			/*
-> +			 * Reserve up to the end of the final page of the
-> +			 * framebuffer region, to prevent memory aliasing.
-> +			 *
-> +			 * size: align((396 * 396 * 4), 0x1000)
-> +			 */
-> +			reg =3D <0x0 0x9e0cf000 0x9a000>;
-> +			no-map;
-> +		};
-
-[Severity: Medium]
-Does this 4 KiB-aligned no-map reservation break the bootloader
-framebuffer on 16 KiB and 64 KiB page kernels?
-
-early_init_dt_reserve_memory() marks only [0x9e0cf000, 0x9e169000) as
-no-map, leaving the preceding RAM up to 0x9e0cf000 mapped.  When
-simpledrm_device_create() calls devm_ioremap_wc() on 0x9e0cf000, arm64's
-__ioremap_prot() checks pfn_is_map_memory(__phys_to_pfn(0x9e0cf000)).
-
-On CONFIG_ARM64_16K_PAGES or CONFIG_ARM64_64K_PAGES, that pfn rounds
-down to 0x9e0cc000 or 0x9e0c0000 inside mappable RAM.  __ioremap_prot()
-then triggers WARN_ONCE("ioremap attempted on RAM pfn") and returns
-NULL, causing simpledrm probe to fail with -ENOMEM.
-
-Aligning the reserved-memory no-map region to 64 KiB (for example,
-0x9e0c0000 with size 0xb0000) while keeping chosen/framebuffer@9e0cf000
-at 0x9e0cf000 avoids this across all arm64 page sizes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-for-next-l=
-ucky7-v4-0-53db140646c2@member.fsf.org?part=3D5
