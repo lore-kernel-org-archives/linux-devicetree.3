@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883242;
-	b=CvP7G+4tzZDp8+aR/7nJO/HVbTM3kLr4NduntWBnPgjGvvpbE5ZzAgcxmWvomM89fu6S
-	 ug5CH1/3uYTCJYWC2nYqYOUdzPy7U+3PqNDnV1HQLm0QEyahkWnd+aqSY3kgF6P9A5mlB
-	 7U8vA69kRBZJHE/SytSgMZgsVpuTeH1GUTKH/WpAPW1udna3d8lA1jmgH00Smst1HsshK
-	 BvCpvqyOdBSFxSf6Bbj21NEno5rSwK2MJfWXZrADLT80ReLxu11HHzo5EhAv2IdCfvLis
-	 14YlteeZV1AXhKDBreJBrIyFS/jcplaYdw9knsWSvA4LdWNcn7ufI3bkoLBUC4CDMng==
+	t=1797883534;
+	b=OQSFgLXygAiiOPrf1TtzvL/hwRbp6iFRXMPC+tC6Lj1hgQXgIyZqijXnS05qX5vi60G/
+	 kwuu1bknhKKdckpjtrRRaInXj1W8w5U6I6rG+irJKWv4Ibq1iGkH1gjC8aXko4Ibv4zoA
+	 vIcSvDZCroikseoeTf/49ZK7bkrmMfkZz8eqzQFKriRhPnO0YndGMVCHVP0GgyOcafkPq
+	 Nz4GEUdJGqOM2IpkWgvGWzn16AcZA7IVE/30ghQmO6+gS6+sf0drj/ef8HMATL19EnFsD
+	 y+WGlIy/BmE3n9luqcV6G5Tk7UIXOwGQfgz8GRp8WHrm5Kp2ee5GmUtQfC6DMPrIPKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797883534;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
-	b=clRyaVvDNset7aZIMo00q+ttMnFtLmTbzn7uMyHpbXESX+w5Lh0DATrnGQNf6Fm2XKpv
-	 LBSJT9UqC+4h4jDOe2c+3MIfsRmjRB5CxgnYyWc8flj9aZu8OsEluDVPa1NLglAtbz+W9
-	 WrKFwxemTmYuUM5qqF5ITCzYlf3AfvdF+/BhBMaVVqffVMpMnMQKh5vdiXTqbyfRA84lF
-	 LvFovEJMQ7H88K8gSJ4pW/75vTvP8w0OlhiA2voTsdqyISZD2lAG5K/SFuuZQbT5bFQsn
-	 /0OtIUnyBZeMwyjx/YBxqImTPdJI3USwMzlQNb4Qe6hvV/S5kRtQvOfR1hs0FtC1FVg==
+	bh=Z6MdEAgasn6l4UMbNCYIH0OxaRfNg3yVmi8IuSEpoSs=;
+	b=aW0jI0SF2SCApPGwbbicRhlMSZTOTLcUA6Mksz6ZEJ/QNhGty2Wfn7EOfkoW7KUeL0jx
+	 A+B7qY2pDwWiSzdJ8w/X2FhgQOrMgcS5DnL/A1bM+998GwPiKgcGuREu7E/VTmhgO9rGZ
+	 RKlDYjm96EdkpsgCuJdrAYOtoEOBD3U+gMO3YVsnlbCsQWvhFhQh7aDC2JLQKnQYsRusM
+	 jPGLqu6pQhn4Bhaj1ScQ5QHAaZfWuWpn09bHg32w8tDIPEFQ0bxoQF+poPCdBkiULv4Lk
+	 8oEWyxIUpqYzscZ44pN3h+OVndQR4u+54PQPDrXgC2O+PHUk7pD4uqLf5ZbKwhgLsXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjWSi4nu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A5C606A330;
-	Mon, 21 Dec 2026 20:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EFC606A31A;
+	Mon, 21 Dec 2026 20:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPDPIunS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C041F000D9;
-	Mon, 21 Dec 2026 20:00:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjWSi4nu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64F81F000D9;
+	Mon, 21 Dec 2026 20:05:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797883241;
-	bh=JIA2RAbg8rpvqdDDlnDzDX7NbHweQ+3jXaIBmiCKkeE=;
+	s=k20260515; t=1797883534;
+	bh=Z6MdEAgasn6l4UMbNCYIH0OxaRfNg3yVmi8IuSEpoSs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UPDPIunSNqnZWFQg8mSVowJL6rX1Owkox4ntDJ1pO7sThp6RZAjEFNX7UoBAkC7y9
-	 B8Zik4vArYWpVuBZ8Scr/FS0/NuckBNwQc/Dskzbd58EJnT27eQ1W1llzvCYL8vaxg
-	 tnTPZFpb5dsWGPaJqte96tZlGsHl5k3wDyVOsfno+dzLVWI5tI72+BCkyvg9jcP7Vo
-	 85Rm1GtrRRewuqQsLQGtvuZm8Tv7LdBHGReoMqy4MPEdXOwOHGqgMYONS1sr6LtLJ6
-	 NPXkZFTvTpbLwA5zE7OWO6fahU140yJrIPA6IKuicHNTEqT7HoCGkjho7KllLPgqaw
-	 5ZPaWT5MoiSdA==
-Date: Mon, 21 Dec 2026 20:00:37 +0000
+	b=ZjWSi4nufEOojeKjwALMpfQlTWMPrcwaKm0j4Dd5ShCQQApbAugZ+pxXgGYLBOSur
+	 OGvUakVzzAfrk+xg8WFN4t9n6o7BPgD79onk9hqFYSEoGL95AO+FXxqNO8B4BnwGQo
+	 XJDCd48h9m6hClSfvfnG/IEbjRNa3+fjgJOCt4PFTTc9/I0m6vCnJ96V28XxZXwfJO
+	 d8c1GFpriqqxTsERotMqywhnizMlApkpIhiEVwCZEJlXNjlBfqR5ql15lAjviin70f
+	 EdMyHNtCnyo6l54SaVnKv/IX4vR0sOh2eYDglsSrLCzW1pSf3XXhlTGq/TVxF23Yyd
+	 yEmYJDoDBOkAg==
+Date: Mon, 21 Dec 2026 20:05:29 +0000
 From: Conor Dooley <conor@kernel.org>
 To: emcp@enser.io
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+Cc: Sebastian Reichel <sre@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808
- and supplies
-Message-ID: <20261221-heavily-these-7de89b53e4b8@spud>
-References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
- <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/5] dt-bindings: power: supply: max17042: Add a
+ temperature io-channel
+Message-ID: <20261221-bankroll-create-cb9337aa4f19@spud>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+ <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,113 +66,85 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="0/iVoOwmrVSOnFph"
+	protocol="application/pgp-signature"; boundary="0KZ9/1X+BJqSkAeH"
 Content-Disposition: inline
-In-Reply-To: <20261221-b4-dw9808-v1-1-515c0f1545ce@enser.io>
+In-Reply-To: <20261221-b4-max17042-v1-4-90ae61a26cc5@enser.io>
 
---0/iVoOwmrVSOnFph
+--0KZ9/1X+BJqSkAeH
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 07:48:45AM +0000, Erik Peterson via B4 Relay wrote:
+On Mon, Dec 21, 2026 at 07:48:28AM +0000, Erik Peterson via B4 Relay wrote:
 > From: Erik Peterson <emcp@enser.io>
 >=20
-> The DW9808 is a lens driver with the DW9807 register interface plus a
-> ring (SAC) drive mode. The driver has to know which part it is talking
-> to, so give it its own compatible rather than a fallback.
+> Some boards wire the battery thermistor to an ADC elsewhere, not to the
+> gauge, and set the gauge's CONFIG.TEX bit so that it does not measure
+> temperature itself. The Samsung Galaxy Tab S7+ is one: the thermistor is
+> on AMUX_THM1 of the PM8150L PMIC, and the MAX77705 gauge's Temp register
+> holds only what the vendor firmware wrote to it.
 >=20
-> Also document the optional core and I/O supplies. On the Samsung Galaxy
-> Tab S6 they are switched, and they are off whenever the camera sensor
-> they are shared with is powered down.
-
-Are they actually optional? Doubt the part works without supplies?
+> Allow such a board to name the ADC channel, so the driver can report the
+> battery temperature from it.
+>=20
 
 > The code and this changelog were prepared with the help of an AI coding
 > assistant. The submitter has reviewed both and takes responsibility for
 > them.
 
-Bin this. The signoff conveys this info.
+Same comment here as on the other patch.
+
+Also valid looking sashiko comment.
 
 pw-bot: changes-requested
+
+Thanks,
+Conor.
 
 >=20
 > Signed-off-by: Erik Peterson <emcp@enser.io>
 > ---
->  .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    | 22 ++++++++++++++++=
-+++---
->  1 file changed, 19 insertions(+), 3 deletions(-)
+>  .../devicetree/bindings/power/supply/maxim,max17042.yaml         | 9 +++=
+++++++
+>  1 file changed, 9 insertions(+)
 >=20
-> diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-=
-vcm.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.=
-yaml
-> index aae246ca3fcf..44665a70fa81 100644
-> --- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
-> +++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9807-vcm.yaml
-> @@ -5,22 +5,31 @@
->  $id: http://devicetree.org/schemas/media/i2c/dongwoon,dw9807-vcm.yaml#
->  $schema: http://devicetree.org/meta-schemas/core.yaml#
+> diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max1704=
+2.yaml b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> index 2d9bad1c658c..19e509f52bc9 100644
+> --- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> +++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> @@ -43,6 +43,15 @@ properties:
+>        Resistance of rsns resistor in micro Ohms (datasheet-recommended v=
+alue is 10000).
+>        Defining this property enables current-sense functionality.
 > =20
-> -title: Dongwoon Anatech DW9807 voice coil lens driver
-> +title: Dongwoon Anatech DW9807 and DW9808 voice coil lens drivers
-> =20
->  maintainers:
->    - Sakari Ailus <sakari.ailus@linux.intel.com>
-> =20
->  description: |
->    DW9807 is a 10-bit DAC with current sink capability. It is intended for
-> -  controlling voice coil lenses.
-> +  controlling voice coil lenses. DW9808 has the same register interface =
-and
-> +  adds a ring (SAC) drive mode.
-> =20
->  properties:
->    compatible:
-> -    const: dongwoon,dw9807-vcm
-> +    enum:
-> +      - dongwoon,dw9807-vcm
-> +      - dongwoon,dw9808
-> =20
->    reg:
->      maxItems: 1
-> =20
-> +  vdd-supply:
-> +    description: Core supply.
+> +  io-channels:
+> +    maxItems: 1
+> +    description:
+> +      ADC channel that measures the battery's thermistor, on boards that
+> +      wire the thermistor to an ADC instead of the gauge.
 > +
-> +  vio-supply:
-> +    description: I2C I/O supply.
+> +  io-channel-names:
+> +    const: temp
 > +
->  required:
->    - compatible
->    - reg
-> @@ -37,5 +46,12 @@ examples:
->              compatible =3D "dongwoon,dw9807-vcm";
->              reg =3D <0x0e>;
->          };
-> +
-> +        lens@c {
-> +            compatible =3D "dongwoon,dw9808";
-> +            reg =3D <0x0c>;
-> +            vdd-supply =3D <&vreg_cam_vana>;
-> +            vio-supply =3D <&vreg_cam_vio>;
-> +        };
->      };
->  ...
+>    maxim,cold-temp:
+>      $ref: /schemas/types.yaml#/definitions/int32
+>      description:
 >=20
 > --=20
 > 2.56.1
 >=20
 >=20
 
---0/iVoOwmrVSOnFph
+--0KZ9/1X+BJqSkAeH
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymFZQAKCRB4tDGHoIJi
-0m15AP9ATCsLqtkGoa+fSorEW7BnRP3A/C2eDo4vAyQy7BOsFAEA5lyRC/LjAJXV
-3aMFveCZqKG22/Lk45EVPLEtTFlyMgk=
-=sgeH
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymGiQAKCRB4tDGHoIJi
+0uLuAP4jm3zB7SM0bMT7M+0vtJ62ldXoRJ+9vNkCv62UVbNWYwD/RypwEtJE1xi7
+G3OrWZI5+px9hICJP0XhBwtVXXrzXgw=
+=O8VJ
 -----END PGP SIGNATURE-----
 
---0/iVoOwmrVSOnFph--
+--0KZ9/1X+BJqSkAeH--
