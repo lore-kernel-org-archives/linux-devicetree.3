@@ -1,78 +1,156 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797861168;
-	b=AB1EODOJhg0oFhn4NDP0MhdDOeCyrEGsgepHejmL2wiS17ECMA7EbFEBsmaxVtKqypoU
-	 M+jp4Y0vUGEiobNJuZ1CW3/8nbLZehd1Rv40aVTheaUvdtxknSo/uRsq0gDMg/4uqz4o1
-	 3r3gBqTONYxc+cNqYoBo3YCfyts273NOsojx+do/RJ6wvwlSWANvAAfETIY33LHxjzkhI
-	 hxnCiLEG3ilJtq4H2MHkeF17cJYpH2TlnG141y0eO5aA1IaW4A8eDFMAL2FQX5pnX6IKm
-	 GeZ+bWZwUnQT2fEcmG52kVT8GUdTVkmHGDPvTFJy1cJZ3/OSSe/XPnfi49/SX0CcmIQ==
+	t=1797861203;
+	b=sEXjK1PxszVHuYI9MY7f6Zc0iic6zoSf3uUwJ0BuabnzYnpfw61HmnCtPWQ3bvVGSnxO
+	 uCrcPEMAPRdBaF27tmqgc63zMOvsTQLZX9R4gh6GQjTtmK+TnQXxa/BmeihiGzmo44b7n
+	 NmkjJq41shB9xIUPNuaLihvVNGBywEWemfHfa55Aff3G6FLUa6Ehz5xX8pQuXmqAh0WWr
+	 NGZWzs5FwndJlJAda/JNlqAz3WncL0p3Wue78MC+f44txcKmdsMpyiGTZ0CFKyRNMFotn
+	 CCsybKc44KTqCVEC35+HlhuRRA0/sCK+X6tuH/laqBf4NT1nR+RQUFMKekGdl2xQYbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861168;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=VxapUQWeplewt/v3IR0FL9uVBxz1CtgCF5WxHjiHGylP+SSE92seigCW8bJuU7rN1GHQ
-	 u0xdJFWfmNAm0gMlES1n6qY3daCInM2I38SrUGRZWDHqjPfMDuzFq4tHSV7a+zo6hmH29
-	 dR1B63EAbAWyFbKbmTMseD27QrbCv+R0QPo6NUbWuAsBB0sLVa/FhxBINms0hJJ4YWzzt
-	 fYgNzqwRvcmJuv8/7/qbPi+7MpOADdys65A0eKRs4m4qoM6p3J5JDM8YIWFBmLyoTPoMJ
-	 ORGcpFaFtgQLyODdwudwd2kcVnOSjY36KPCpN999IzakS59cqv+YVxlk6ew306/sTTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861203;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dFxsl9Y4E5ZCm1QY/zgT7Swyx5ZA4Or4qXPxlv9rV2Y=;
+	b=dPqeGDQ+Env3PInn+tH+FwpN0iLCcWikGi7vBYso/c41QUtrbvqc7c330DJ2Aa0zQDVo
+	 iy8J5+O1KRgIk3xKMPuBT5cU1e5OjpCYnnW/KCuV6fd7i+8lx6wsf2tkkfe5hVM9mLChZ
+	 JrtAfJWe0flIU7Pbxgz/D9qcn15urrK8btJRB2zkjFRrHukWCx58Q4/J+dSqJLXMI2PCK
+	 YPwVhI+piMmkYU0QF6JhYo8IMo8oVLrWLgAFlNXo8fu61n7Ov5k16pEvuUbeIfBiJzgw5
+	 FK8QYe06VtFUyN/nqBiQi+lPX1rPlMJhjl5kO1s4Qt3QKzAGdly8VzHWaneemG6IQXA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EfPJ3h1T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b="ZsrG/sDp";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.44
+Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011044.outbound.protection.outlook.com [52.101.125.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97621606A31A;
-	Mon, 21 Dec 2026 13:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97621606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D7A606A31A;
+	Mon, 21 Dec 2026 13:53:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D7A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EfPJ3h1T
-Received: from pengutronix.de (2a02-8206-24d8-ea00-f13f-a77c-c1eb-09b6.dynamic.ewe-ip-backbone.de [IPv6:2a02:8206:24d8:ea00:f13f:a77c:c1eb:9b6])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0F6F72021DB;
-	Mon, 21 Dec 2026 14:52:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861165;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=EfPJ3h1Tfm6meCjAJBxB5peWmQxyf80G5SXdVOh4IHPmxbed1P7K1mDgrkvMTjvYz/T6DB
-	MnX+ZGJVwIfd3KjTJHl/LeBNfH4lYOFZnoNy0Jhq8o8aHb4ywuBR6k5n1lgW3+k3bf2Irs
-	MFThQgcPRkrdflnBfTYR4dyRX9FAQs1VBun23BcDpSFEhj2hb/DUl8ChBEufaJINshayVV
-	7WAiDrNCUsBNTTXc+LNkzMV/HFaAG+d1c8BVFrN7OrJDXAQORs7zRaYnf7bI4z99XkkErK
-	Bkn5dSBs7lNcMIqOtDZ+dAmaXl/0pvE/Kih3Ps3wpHmAUCNe7qOP3iKraTtbDQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861165; a=rsa-sha256;
-	cv=none;
-	b=U9HyE5B4PeZghEDvBauli2AnxhIFYEcnPK71bmquJ5VHqszkK+uL4E+FEewzRP+TPHI0d7
-	Wgd3jFHBRbmKRjgLpPi7KYKlm/9lz3+TBWG5PgSaK5DP9+hlHvEw/QmGlJRaUEdMJhm1Rt
-	FOoAgMXfFwr/goDaCY/UEC5d2aP3so/qgWLrRg96Y5ChDznbcyz3Pl74zfamvGoZxwc/2J
-	lc1HzqBZV0y8jYABHgXtbxnA8EHUDsziqV8P17ud85ySGgUo4reGBOJqiaoVOC21GlqDTl
-	cPEHKliAP0Vb3sYYq8nDboFKwgyehWklbNeogR+75lUpCKjCSUeymc5bpX9eWg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861165;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=gnPze0/QOtMcHr1iUmVaklJyrAAxAGY71s34YvH6zcx8/Qy/Biz90Pbd9QxD9aTB3EeG1/
-	jmmAqW82+QlTfZvwMq4S7PPRlAwtW+xV0SRCbMhAl2bteg35b5ksSaESYi8hlQfvVHSsT5
-	rOCO4BIWrys9b33XxkmkvMdy12RBs0TNkaya6rpM2+DF1oJaX9arR4sx6UqAueHprIC9u3
-	DbOoyGsOiJfcTKoqIaOsMYnZVdLN3PLkH4D9T+/s7VHFQSG3Qxn4XwgKFt9LguuHvvNxwq
-	N16NsJ0r7bqlGIAM56mAr1CUoDB/TrBVwpBWXoNKVA/Xf97hobqiPoyyLKN//w==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH v8 0/6] can: flexcan: Add NXP S32N79 SoC support
-Date: Mon, 21 Dec 2026 14:52:29 +0100
-Message-Id: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZsrG/sDp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dJY4fla/trpv2eyWy5MLOwkcqcfEl7DgjAevcNuHbRJILLCYgICvkdbFwWHPtQfs/vqAolS+P9mTSAKYZmuO42s5nXH1J6t5ZkbMKsI5bDNyc+CPlyUcpjRXI9DNJOg02EdOb2Tu50CVQTlXkTusTsBVLaDkirbNnb3dAQT4fDwJYIrBxPuuVZkn+20wPSoqFbXhlSz0SrW1rBye5WsDQ+kzU3t8D9oyM3XH+eChMFzUrGFcdiwFdZsrdvLWJif+Z5xLqhAIH1n6o8+dSlTbi+FJODfi9DnMmS53gAI5sISaBEIuQV0Hvtnip5xw4V6UIW6cCF5K4nQK52zLPunOvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dFxsl9Y4E5ZCm1QY/zgT7Swyx5ZA4Or4qXPxlv9rV2Y=;
+ b=sBg4QARCTYRPDUrKL8n9vARDdJ+TTuyu3Ok08jqkGZ1TLAaK3YEw7X/IEi24ghIGaZAAJIbQv9gzXGXXpy5L73ENamzdUmoWxnq0uTvyZQ5KXNG964CerS9l7VPVh+gXEHso+AmtU8RnR3ds/bkYVojjO2d4bi4+trz9o2Klla4EWIODs6cni0pHXnYJgY0pp8AcxLnFpshpn1SfGU0y+l2NuNIdEZsfTcb5UmK/GjBozdCD3ywxD/mOZEdUv/SCbCOjMV0asCisGIexeSUvaiJ+Ty3gGWGGMOwnY95HZmrl+rKTNkhvaIi6M3RwAnomzyCnaCJy+pKXPUyC3zQqRg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dFxsl9Y4E5ZCm1QY/zgT7Swyx5ZA4Or4qXPxlv9rV2Y=;
+ b=ZsrG/sDp21vIAKV7MvIl8iKzuLaJ7XBejelEqYyJjuq0BvDxwFzX4hS9uqa9Mv6uxF6h47sLsibAKSFuYmTRLmcp4uYitzSt7j6TFYnW+jIYd1tzQoVKxV78FkP15xer/vrEOrfDVRQV8OQfS2STKRUuCT776oTrpLgksLB3/Qg=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYWPR01MB11272.jpnprd01.prod.outlook.com (2603:1096:400:3f6::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 13:53:15 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 13:52:42 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, Tommaso Merciai
+	<tomm.merciai@gmail.com>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>, geert renesas <geert+renesas@glider.be>, "magnus.damm"
+	<magnus.damm@gmail.com>, Laurent Pinchart
+	<laurent.pinchart+renesas@ideasonboard.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v11 04/13] drm: renesas: rz-du: vsp: Match the VSP when
+ looking up the primary plane
+Thread-Topic: [PATCH v11 04/13] drm: renesas: rz-du: vsp: Match the VSP when
+ looking up the primary plane
+Thread-Index: AQHdjuNklFE2yu6zn0C+S8ZClBz0zLdnhzJQ
+Date: Mon, 21 Dec 2026 13:52:42 +0000
+Message-ID:
+ <TYYPR01MB660351A125AE37F85FB405E086592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <cover.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+ <6a3fe79161eb1967a18fa98d436a3b060e4f1386.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+In-Reply-To:
+ <6a3fe79161eb1967a18fa98d436a3b060e4f1386.1797591758.git.tommaso.merciai.xr@bp.renesas.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYWPR01MB11272:EE_
+x-ms-office365-filtering-correlation-id: 3352428e-e8d6-4730-d196-08df5f69af2f
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|22082099003|18002099003|38070700021|10067099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261009223027099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ 0Yx90Kegad23zLtluLubQrnc+Gsw5vj65sK06TzNnn3k5ttQR3qgAZw1pfRDnsOPCmeXJXyQldnKuAaRw5ZXVyeRoIYOm2G6CaEEIWq3QOrINeldDOhoNxbA9dSNeOseWBzMS1+uIhMWj2IXgLegYu0wQsgwJeNoTD/P6UXyQg9wWQznArgbhvkS4tbTITq/5a89hmUilsdqfqIWt2YJxPAxZ//2JJBjFl5HbNnGYo4GqAoi0imwo/zPiHM5mB1NZGp7xSuDx5onTcNLhDa0PrmXWuxDRqaYUYbH17aL0c4B7eTmbb7RIZa/V2B0+9VHN2Gt59Sd73zl4MCfI/DtmaU3Xb+QP3aPfy9JDpmwmdYjjEj95IOILQGSr93f5y/nlCbSaVl4m2sY2+PpXnu9yz2ywZZi3vajmvuGCzsQAS+MhXQyXEsCBOQtb5dpLzjPfOZD0wSTus30zyXvcl2nUlrBcyT2mVZ3tm6w4m9qOsqpwNJokb7PJmwwSDeO1lgbOHjp4h76MR7GWvw5FN2hrt/PUYKKf44G3NdQNPZXMOtEfR1ya/ZKyrcFmllJ2xIG/7eHfrjTDjlHyr4ExQ1QJwipujRRGuzwoDosuQmp7Eh7ffTfVal8nQ4Bqz//GPhhM4HeuDW7sh53ANjq99MKrOMUHg5mC9dDs3VTxR5Gmvw3iy7/5/msUyagmhyz0a73Ew4D8RtNkdlb6GQG/9a/C9ewlVhe9MzxeD1adq88Aas=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?s7RhOxkCwKJg4ifxmHDjsH/FSLd/pYo6dheXP8Bew8x6HGrK7ifCytS05Fzx?=
+ =?us-ascii?Q?iEh4tK9d8TDEqsZyAT+lGUNAroSOiVuwlZhDVLfYD+/ETy6U2OM4oND0nklz?=
+ =?us-ascii?Q?9RDyTxi9kssjDgctuwtQ1PWdCFpMp9+LxK4jvZhr3MHyxpBr0LizzI9OX7JL?=
+ =?us-ascii?Q?/4sLJ0skyerl0mY8slAG3v3zeWDULnMCahu7gldqtZv4L3bLkAUdwIU3mnrw?=
+ =?us-ascii?Q?dGd/mhESht59f1jVJtBFCzun/kqDYFpkSOQ6F5OkIJGJPx6CPO4TkVTCQjjC?=
+ =?us-ascii?Q?DI3ZtqYWDRR/0f4GbmzmLD/RSelsipzMNBF4705qXttPwQ/vYAy4lreJYzC3?=
+ =?us-ascii?Q?AtPdxIiKqvETPvBUS6k50Y33MnqXCXTMniVIJO/Ko8tbAkV1XQPcTNmhjWmB?=
+ =?us-ascii?Q?zFqlel8Thup8u4XugbtJy/kbr7/ow9haj+hKDdRlgtl0iidrsEenhnnBH6HJ?=
+ =?us-ascii?Q?6oF3X0d9XiaVW/POey67NZDz8Y9b+K8DlzYLmL3TPrhuCoK16EiyIoE65RTf?=
+ =?us-ascii?Q?ORv7HAqqxVMO886MXSuf0G5OgmILuHNFSmBYmmVgJsf6bIbQ5lv/gQNhA2Km?=
+ =?us-ascii?Q?m10RkRl+XMbUYzu7MgQjhwqyA8ght0nKIW81fkWozMkIgHag8ybVdYmbNvUc?=
+ =?us-ascii?Q?y8a7y7MqJn3bcAnCQtdB5vY8n84nAgZWwO6yaVwfOhi2y6P3RO8yNS4ORtzy?=
+ =?us-ascii?Q?fU4md1f90uxZObSHLkjOutJazhfiBwnDwG9QNTBKowQ9gGLzeScSujixSj/V?=
+ =?us-ascii?Q?ko95IDbEDDxkFAdaP3WLBWIHTUBLC5rHwpv3XrvG6yy4ubGWucr7eRxLaP3K?=
+ =?us-ascii?Q?E0M23zk2ShwoE553WepspiocWt6mdwr1NfdkGo3foZVSgf2V1C+sg7erQbJY?=
+ =?us-ascii?Q?144bLKFwFtRC6SfYW+V2ODenEht6GURKJuZWhsXVGg4JgqggGsnviLxKZwez?=
+ =?us-ascii?Q?U3xp/r4T/rClmjxKVaNjk9qtTIy1bvQA4qDYM2IUzEVCf5sOciz5wKEofni6?=
+ =?us-ascii?Q?dM01chz7EuPRiYbzIWY4u2//Q5aMH+aYAlbIZq/PwLN3Y3fyHxJxJr7GJ+29?=
+ =?us-ascii?Q?zrSUnZqlemCeLQ3m44507G5Y16f1Xs0WGsGfddafGgSieeVrSYfdazI3Zhsk?=
+ =?us-ascii?Q?gRe/EvHGnan5PjO/3DmHz5i5FN0dAd1P+Vd0in8+XusfjGIVB95HpzNcFuOr?=
+ =?us-ascii?Q?oDuf34KKLMa1YM42SQSGc6Lcwo6qxKnfFWd1dE7ofttX/OoIJ7R+WWxBDFX6?=
+ =?us-ascii?Q?nrbw98ITYdBVtesijZ7ju7jniznqlCcg5z2n61gZqMy/dhwQi13sg5FTOqPo?=
+ =?us-ascii?Q?8VAIZIUZzbe+QI3MYD5gP50hcoV5TTUyt9YWF6rdThTuHOYzTtwAibysk1Y0?=
+ =?us-ascii?Q?3seFIW/BCqSaAbkTWWdbNw7Up2/TNsoMGXJQgfBx/2LOKWZpT3tXZQCx0vfp?=
+ =?us-ascii?Q?fSZ4BiWjqkKCYVUBvfaaJXwxzMyYcrC2PoJLYPoqQgFU618H7gMFCTaG3wZj?=
+ =?us-ascii?Q?AnAvVm/aSjwL4nHUJpvluw5f1BpcM2eLgq2TBqiiRPmI+A1izdggVez3yKFI?=
+ =?us-ascii?Q?U2+ZHkxR/nWIt7cWRy1trrI98pyxHyV78Z8Cdf2MOzvO0LkCnUUHKLnNjS0o?=
+ =?us-ascii?Q?1VgnyR3Z4xS+eCwRiTz/KItayr/LHWF1hC+iGmp5mgXQqU9Pl9o9FV8iwWfi?=
+ =?us-ascii?Q?iHc7cdhq2CWOk8EXSVTUEamoe9VdnxkWkDBkxYB17wJIHnKkHZAEI8vKAkqo?=
+ =?us-ascii?Q?9xR2JY81aw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,116 +160,36 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z3MwQrCMAzG8VcZOdvRZHVUT76HeKg1cxXXjmbKY
- Ozd7RS8BH6Q77+AcA4scKwWyPwOElIssLsKfO/inVW4FQNpapEIVffk2buopCHlDO7ZoG5Jt1A
- WY+YuzN/a+fKzvK4P9tOW2D66nAY19Zndv6ptg2gaYw41kiWrUPkw5uDi4LZb+yQTu1MSqeM8F
- g6wrh/dihm6uQAAAA==
-X-Change-ID: 20261221-flexcan-s32-a415e4106206
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, Peng Shun <pengshun2007@gmail.com>, 
- Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- devicetree@vger.kernel.org, 
- Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, 
- Haibo Chen <haibo.chen@nxp.com>, 
- Enric Balletbo i Serra <eballetb@redhat.com>, 
- Andra-Teodora Ilie <andra.ilie@nxp.com>, 
- Larisa Grigore <larisa.grigore@nxp.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3327; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=OUbcoKEIWEgdAkvi0W1eJwx24Bos0UHQLqQL8HL6Wc8=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjW1FdO7WLfI2e4ZmHhZSGexkW/D5qalq8+163StauPj
- Xv2geuvOkpZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjARqVJGhsbDDzfvtXnXFrFh
- a0nuj4odH9s9ROJUnTRMGlabTGq5zMbI0Dp51Skru51/fcTTFujubua1lz7yQGpP+MlUtjNJ73M
- vcQMA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3352428e-e8d6-4730-d196-08df5f69af2f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 13:52:42.4222
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: CFn72oxUV6I1/mkcDbJrAeKIxW5ThNm9H9coc5F+eILn4vgwL9m5ZWwBe8CutrhPooMPXQsoUlTh6mS4OZLiL4HP2zx/PWUpzeyjzpfLm6o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11272
 
-This patch series adds FlexCAN support for the NXP S32N79 SoC.
 
-The S32N79 is an automotive-grade processor from NXP with multiple FlexCAN
-instances. The FlexCAN IP integration on S32N79 differs from other SoCs in
-the interrupt routing - it uses two separate interrupt lines:
-- one interrupt for mailboxes 0-127
-- one interrupt for bus error detection and device state changes
 
-The CAN controllers are connected through an irqsteer interrupt controller
-in the RCU (Resource Control Unit) domain.
+> -----Original Message-----
+> From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+> Sent: 18 December 2026 11:30
+> Subject: [PATCH v11 04/13] drm: renesas: rz-du: vsp: Match the VSP when l=
+ooking up the primary
+> plane
+>=20
+> rzg2l_du_vsp_get_drm_plane() only compares the plane index, but each VSP =
+numbers its planes from
+> zero. With more than one VSP, as on RZ/G3E, the second CRTC gets the prim=
+ary plane of the first
+> VSP.
+>=20
+> Match the VSP as well.
+>=20
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
 
-This series:
-1. Splits flexcan_irq() into dedicated handlers for multi-IRQ platforms
-2. Adds dt-bindings documentation for S32N79 FlexCAN
-3. Introduces FLEXCAN_QUIRK_IRQ_BERR to handle the two-interrupt
-   configuration
-4. Adds S32N79 device data and compatible string to the driver
-5. Adds FlexCAN device tree nodes for S32N79 SoC
-6. Enables FlexCAN devices on the S32N79-RDB board
-
-Tested on S32N79-RDB board with CAN and CAN FD communication.
-
----
-Changes in v8:
-- picked up Ciprian Marian Costea's v7
-- rebased to current net-next/main
-
-Changes in v7:
-- Fixed an issue reported by 'sashiko-bot'regarding the
-  'FLEXCAN_QUIRK_BROKEN_PERR_STATE' quirk, caused by irq handlers refactor
-  in this patchset
-
-Changes in v6:
-- Addressed a couple of cosmetic issues on patches 3 and 5 .
-- Removed dts related changes as they should be sent on different review
-  list
-
-Changes in v5:
-- Simplified splitting rx/tx masks per mailbox IRQ line
-
-Changes in v4:
-- flexcan_chip_interrupts_enable(): disable/enable all IRQ lines
-  (not just dev->irq) during IMASK register writes
-- Split rx/tx masks per mailbox IRQ line (struct flexcan_mb_irq) so
-  each handler on S32G2 only processes its own MB range
-- Added received Acked-by tag on DT bindings patch
-
-Changes in v3:
-- Split flexcan_irq() into dedicated handlers (flexcan_irq_mb,
-  flexcan_irq_boff, flexcan_irq_berr) to fix duplicate event
-  processing when multiple IRQ lines run concurrently (new patch).
-- Added flexcan_irq_esr() handler composing state + berr for S32N79
-- Ordered quirks used by s32n devtype data by value.
-
-Changes in v2:
-- Renamed FLEXCAN_QUIRK_NR_IRQ_2 to FLEXCAN_QUIRK_IRQ_BERR to better
-  describe the actual hardware feature
-- Appended new quirk at the end
-- Switched from platform_get_irq to platform_get_irq_byname usage
-- Updated interrupt description in dt-bindings
-
----
-Ciprian Marian Costea (6):
-      can: flexcan: use dedicated IRQ handlers for multi-IRQ platforms
-      can: flexcan: disable all IRQ lines in flexcan_chip_interrupts_enable()
-      can: flexcan: split rx/tx masks per mailbox IRQ line
-      dt-bindings: can: fsl,flexcan: add NXP S32N79 SoC support
-      can: flexcan: add FLEXCAN_QUIRK_IRQ_BERR quirk
-      can: flexcan: add NXP S32N79 SoC support
-
- .../devicetree/bindings/net/can/fsl,flexcan.yaml   |  30 ++-
- drivers/net/can/flexcan/flexcan-core.c             | 229 ++++++++++++++++++---
- drivers/net/can/flexcan/flexcan.h                  |   2 +
- 3 files changed, 232 insertions(+), 29 deletions(-)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git master
-change-id: 20261221-flexcan-s32-a415e4106206
-
-Best regards,
---  
-Marc Kleine-Budde <mkl@pengutronix.de>
+Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
 
