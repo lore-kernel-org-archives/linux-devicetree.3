@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813985;
-	b=tHfRxInUXoIzX8gZviWuSymJm/KbS3W+Yn1AcKKkcidp3bi/m9TW77ROKqvZs5YZg0P0
-	 gVj59bSSZbgQ2B53uzy3xqFQCYgaLy4DF0ZadfHBOQLb7FihFyx4Q4kdRLj3STwiCTW9o
-	 vBGMGcwNFPk7Ag6nzYBELU0hEm2SDgD4HCjR9pOM0g6JE/H81eKEotfUarlyfyG9Cs57f
-	 Std1ZH3aPWUM16ZwvPDqkqRvuXeCdhcYbEQWhDyf4ja0H8h+6EoGqErG9QS+SIBYC3/iO
-	 8W0yN9nt+0ZWk4ywb2Gg/YhjVfMfyB/ywfeKONWKmLYyLa4PnHaL2Xj6rst88c8fp+Q==
+	t=1797814009;
+	b=d8ewYb9MItXIOqqNieRM0cKaJAbYrNAw2b7yNTubnbQszu9RSBlH26S/+rng2lPB/4DM
+	 nbw56ZQ08rfEtvybYRazNd8tVL/ZnO1vk/z/O8qtQNs2CHQ9PRwf6Qkh8ez3lh/L2ZD+d
+	 N5Ptg+X7iszDVlfSbKky2nB4Ru7I8UK5rj8uANs3cs8hMUNDhMA3MDBcDJWgQW94YvFQN
+	 ks+kwWqNjusTjInvL/0lEXkKZUJ46kIwzdRJpPZN3lI92HFg6nvA6LzAiaS9t2vRYL/Op
+	 +AP4HlUQWkZ9FbMJSCsObq7XOJyZZzmPEwF2kKbKXB7g5QAgsdTjuGccaw5IUD9m2jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813985;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-	b=pCLD5hA8bHL44pgo+0S+7jDVX+RIBfpvtPMQq43UwS1mrCkVwtok5UDuL4H38NH8mX3L
-	 QPu2BzIAYmd0OvxqkFaV3rlVAYwuiEHfvXXa8oKlgQ3ZBQkPNcNNmwNezr7qt23atekCJ
-	 ZYxjaQcp53Y8ct+8iPWV4qPUCGtbv3yY6DnVUg+iM66gGVvEUpAieGMdopb6iFysBNBwG
-	 wYH5G7jWuxh0Biwr4pfLXZyDwW3lJXN31xJ4HVP9bpDwHJx5dDJ5IaOhbHbr0lBplxQHU
-	 +1PSkyGa7hKF5JbyNViznlGR6FIIEGeo5aqQjfUpRLq5QGE9dQPVPesZ9nVf2uhesmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814009;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BG6BKElwJpje7JBWhLONDBBhKr1SEl1YuGlOg2KlAzg=;
+	b=HZqoirYi8+C45MqzNj9mAPS+wPshn2DeaS79StRcLfCwKaXKXPm2Udvl//S5hSBJmwON
+	 Iaf3S7Hts+jIUYEea9BWU7AjV47XNOGmugCxeFuiB/BO3t8387CuyuE/OjxTIp1MAaYH5
+	 o7pY+AvnAI5+oKpUvkIbszPD+5L04C8aYSKdf4zlLxyMK4ykrdyqqmdB6yq5Y2bGO3keW
+	 iy21Ehi+oWgUI0HRpYfxnmpgTrtRT2tM/2GBipYRAC7JFe97Qbt1IXYLuHjJa1wrj/4FI
+	 X78XciSLTWLxjb8Z7JoDLEsf9+HrYlN9s8uItAngAWjdtZfGXo/9iSUE/x8xzFrMVyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g63+SavM;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwVXWrrS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E860606A332
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E860606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A536606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g63+SavM
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1712859b3a.2
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 16:46:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797813984; x=1798418784; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-        b=g63+SavM7wj5cmf2WKJPmnY7pkz2PyCc80ZLJgNwTz26qPT9xVytUYqEmVzKm2gSXt
-         Rd5ZAZTtUZNLQnxxo1HdIYTSjZOMDj+7c2s0pCbOoW5rqhNYEiOzdk8D4Pm/7SxkO34A
-         LeoJ999ZATgeIvjPpwhP5JnPuMekWklVU4Tu+Fg6bk4OglF1g4IX0VtJviCVIBf/aUn/
-         I0uWkWa+9Vbzx9T6y5zMBdDGeq9UN3EdBP5cZTlRTMrGKjpHCVdz2yreLP79VB9QsbyN
-         bRwwbP7MtAkDnYQI6yf/Af9kdh/AnspghFaQFgOe3GrZQXYxwyhY0sgBfbtD3kcREx6d
-         8R+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797813984; x=1798418784;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ds/500kLY1j0kQYkQazUTL5D+isaZLUmYbSnVbPfBjk=;
-        b=KE5qE9veTXle+UGuIoEDca/jzxxnBDgG+xJdFbc/kVpteNi1A9N0HJwMP53w/h7O0M
-         orGXLqPYtNiA4H21M4xbH9mo3riUn2ff2g8vxGqzqOk5aEULBV48RDEOKMdvsqNBu4Zp
-         1kc8zlTQdOSdrY0mZEuC8230owrv4SEl9Z45nnIPNqVFjTyPuFATSHy51Atn4MMcqZeA
-         GCnPTjVdh97WrTVblzg2r8Vw3UYtDoF9UYunFKx8vzQWbzaHHaKGesg3JTJfl4zGv0y6
-         z+ndGm8HC+HthD+4UvufNjx/N/rJObZl7a8zw1Kq8K9jtkqLeqAmFxIJC0/EOTf8Zoq/
-         qutQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgzr7EV+4DJyDmDWQLtg43dHuN5K2bSWjT9L/x2k3w3SjWCH0GPRkRr59Sf5pkoGJ+DeaGbf/mB5+K@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKV940EJiKPX19YtMNh3zVZRO6pih9679qO8uNDaBffO+YIzzz
-	m9n2iNfEoqky22U0dV6LZTKJwoDc//P+VUqXGesYkEZga0C1LxMBsICX
-X-Gm-Gg: AZFdTZee06fMTQUJnfLyfETqAIwsLGivwrCRv90q3gG/9oPLMviS38kONcg7psJNdHz
-	7iCWmnk9wQjeMMreDM8X5P2b+mcTVMfbfSqhQQUH7Gjncvu8nAQZcFwF+Gpexf0CLlly/WDUBdS
-	E6JhCHFFjyvR7rn181hic4/yzwiKbb2lvK1ewUrlVDuHJ47CW0g5+NcOBrHplV02ugOnUE3xDXc
-	0iIXyqNCm7XMUi2l4UTWi9MgkFKdYim4RSp3l8H6p7rKCs8Tp19bxhr8a15I9EE5fdLvttoeF/N
-	+UkD2/OiM9tUxtdgcBY55TgNGvchuheahaAPLf/tMvv0zbqT4SzMDgZ28ZLvTMUu+I/o1S/cmhQ
-	AsxsPp1yUSffhcFlI/O9+Alldhj1E8exLqt7iUJsgZuFqzo8jNFROZf9xvjr4zXR0XDr7PAvU9r
-	w3Zi2NLNp0xGuTt9Qs3XeDN97kn0rSzVFbPkluU8JhZVern9PIiHD8EQgNkStnF3tWp5i47v80w
-	vnpe+YC3ZRGEM885zrlX9j8bXVCNQQN9rFYush/rwkWPBxMBTbA8hZbXRJnpU8TR4FNVrZXxlk9
-	O+l+/HooKgBg6cHNkQ3Wl7J+Q/oY/DQSa5B2WmJdkQ==
-X-Received: by 2002:a05:6a00:929b:b0:8e2:a5ee:b3b5 with SMTP id d2e1a72fcca58-8f246089db3mr4256784b3a.15.1797813984537;
-        Sun, 20 Dec 2026 16:46:24 -0800 (PST)
-Received: from archlinux ([212.192.12.80])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm4023698b3a.37.2026.12.20.16.46.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 16:46:24 -0800 (PST)
-From: Mikhail Kalashnikov <iuncuim@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: allwinner: add WalnutPi 2B board
-Date: Mon, 21 Dec 2026 08:45:33 +0800
-Message-ID: <a7ccdd4833ff3c6f44e57d7865192d48bd7481b8.1797812116.git.iuncuim@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1797812116.git.iuncuim@gmail.com>
-References: <cover.1797812116.git.iuncuim@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwVXWrrS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9F71F000D9;
+	Mon, 21 Dec 2026 00:46:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797814008;
+	bh=BG6BKElwJpje7JBWhLONDBBhKr1SEl1YuGlOg2KlAzg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GwVXWrrSItFqrvnBrlRHPDjuyMsReoBEVyg+QGNmlceXOtxNDLQQWHhIr5F0f7NqT
+	 r+NaXnOxMDyj5nonHPuFjPM8mMBR6UJaSXFcMR4mFHPCiPvzhG9BOvtYKxz8sKaBt6
+	 3Y4bjmXWmb6zIHZXSNMIB3dhKsbdsQbf109anhD4mmRPv6txISPiexmwVFrG7FmuGX
+	 /qw2sl1eHfihZtVn3Ckr0HbxLTWsenGK0EqK1+hQMZC7QzDO6tsTxGkDuJ2qQecBue
+	 eYEke/CdDIsxm5xkuElhGu+w1h44VknwR/wS65dd0H0ZIEZ2nEf73SRYovXxWr40HU
+	 rCDJEGVhrzWjQ==
+Message-ID: <sashiko-outbox-280778@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/2] phy: samsung-usb2: Add Exynos7420 HSIC support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-2-e13d378aa7ba@gmail.com>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v3-2-e13d378aa7ba@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,481 +60,75 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 00:46:48 +0000
 
-The WalnutPi 2B is a single-board computer based on the Allwinner T527
-(sun55i) SoC.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] phy: samsung-usb2: incomplete HSIC reset in
+  exynos7420_hsic_power_on()
+--
 
-Hardware summary:
-  - Allwinner T527, 8x Cortex-A55
-  - AXP717 main PMIC and AXP323 companion PMIC
-  - LPDDR4, eMMC, microSD, 8 MiB SPI NOR flash
-  - Gigabit Ethernet with RTL8211F PHY
-  - AIC8800 SDIO WiFi and UART1 Bluetooth
-  - Onboard WCH CH334 USB 2.0 hub on EHCI1/OHCI1 (three ports wired)
-  - USB-C OTG (EHCI0/OHCI0 host side), one USB 3.0/USB 2.0 host port
-  - Mali GPU, RTC with external 32 kHz clock
-  - IR receiver, GPIO status LED, user key
+commit 9229c5d53ba83e1a1c5aa24b4a5c6fcc277c09b5
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-This initial submission enables only what mainline supports today:
-UART0 console, four-wire UART1, IR receiver, microSD (mmc0), eMMC
-(mmc2), SPI NOR flash (spi0, 2 MHz), GMAC1 RGMII with RTL8211F PHY
-and PHY LEDs, EHCI1/OHCI1 with the onboard WCH CH334 hub (the three
-USB 2.0 ports), EHCI0/OHCI0 (USB-C OTG host side, unused in peripheral
-mode), USB-C peripheral mode, SDIO WiFi (mmc1 with power sequence and
-host-wake IRQ, usable with an out-of-tree driver), Mali GPU, RTC,
-AXP717/AXP323 regulators, GPIO status LED (PB8) and user key (PB7).
-The self-powered CH334 hub is enumerated automatically and needs no DT
-node; its fourth downstream port is not wired.
+phy: samsung-usb2: Add Exynos7420 HSIC support
 
-HDMI, display engine/TCON and MIPI DSI0, MIPI CSI0/VIN/ISP, PCIe 2.1,
-USB 3.0, the PWM fan and the A523 audio codec are deliberately left out
-for now.
+This commit adds Exynos7420 HSIC PHY support to the shared Samsung USB2
+PHY driver, including extra clock configuration, mutex serialization of
+register sequences, and optional VBUS skipping.
 
-Assisted-by: OpenCode:DeepSeek-V4.1-Flash
-Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
----
- arch/arm64/boot/dts/allwinner/Makefile        |   1 +
- .../dts/allwinner/sun55i-t527-walnutpi-2b.dts | 422 +++++++++++++++++++++
- 2 files changed, 423 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
+> diff --git a/drivers/phy/samsung/phy-exynos7420-usb2.c b/drivers/phy/sams=
+ung/phy-exynos7420-usb2.c
+> new file mode 100644
+> index 0000000000000..e6e027a858c59
+> --- /dev/null
+> +++ b/drivers/phy/samsung/phy-exynos7420-usb2.c
+> @@ -0,0 +1,158 @@
 
-diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
-index d1f768dd64..cb9375d141 100644
---- a/arch/arm64/boot/dts/allwinner/Makefile
-+++ b/arch/arm64/boot/dts/allwinner/Makefile
-@@ -68,3 +68,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
- dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
-+dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-walnutpi-2b.dtb
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts b/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
-new file mode 100644
-index 0000000000..4581b534e3
---- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-t527-walnutpi-2b.dts
-@@ -0,0 +1,422 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-+/*
-+ * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "sun55i-a523.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "WalnutPi 2B";
-+	compatible = "walnutpi,walnutpi-2b", "allwinner,sun55i-t527";
-+
-+	aliases {
-+		ethernet0 = &gmac1;
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	ext_osc32k: clock-32k {
-+		#clock-cells = <0>;
-+		compatible = "fixed-clock";
-+		clock-frequency = <32768>;
-+		clock-output-names = "ext_osc32k";
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+
-+		user-button {
-+			label = "KEY";
-+			linux,code = <KEY_OK>;
-+			gpios = <&pio 1 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PB7 */
-+			debounce-interval = <10>;
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led {
-+			function = LED_FUNCTION_STATUS;
-+			color = <LED_COLOR_ID_BLUE>;
-+			gpios = <&pio 1 8 GPIO_ACTIVE_HIGH>; /* PB8 */
-+			default-state = "on";
-+		};
-+	};
-+
-+	wifi_pwrseq: pwrseq {
-+		compatible = "mmc-pwrseq-simple";
-+		clocks = <&rtc CLK_OSC32K_FANOUT>;
-+		clock-names = "ext_clock";
-+		reset-gpios = <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
-+	};
-+
-+	reg_vcc5v: regulator-vcc5v {
-+		/* board wide 5V supply from the Type-C port */
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc-5v";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&ehci0 {
-+	status = "okay";
-+};
-+
-+&ehci1 {
-+	status = "okay";
-+};
-+
-+&gmac1 {
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ext_rgmii_phy>;
-+	phy-supply = <&reg_cldo3>;
-+	tx-internal-delay-ps = <100>;
-+	rx-internal-delay-ps = <100>;
-+	status = "okay";
-+};
-+
-+&gpu {
-+	mali-supply = <&reg_dcdc2>;
-+	status = "okay";
-+};
-+
-+&ir {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&ir_rx_pin>;
-+	status = "okay";
-+};
-+
-+&mdio1 {
-+	ext_rgmii_phy: ethernet-phy@1 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <1>;
-+		reset-gpios = <&pio 9 16 GPIO_ACTIVE_LOW>; /* PJ16 */
-+		reset-assert-us = <10000>;
-+		reset-deassert-us = <150000>;
-+
-+		leds {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			led@0 {
-+				reg = <0>;
-+				color = <LED_COLOR_ID_GREEN>;
-+				function = LED_FUNCTION_LAN;
-+				linux,default-trigger = "netdev";
-+			};
-+
-+			led@1 {
-+				reg = <1>;
-+				color = <LED_COLOR_ID_AMBER>;
-+				function = LED_FUNCTION_LAN;
-+				linux,default-trigger = "netdev";
-+			};
-+		};
-+	};
-+};
-+
-+&mmc0 {
-+	vmmc-supply = <&reg_cldo3>;
-+	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
-+	bus-width = <4>;
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	bus-width = <4>;
-+	mmc-pwrseq = <&wifi_pwrseq>;
-+	non-removable;
-+	vmmc-supply = <&reg_aldo3>;
-+	vqmmc-supply = <&reg_bldo1>;
-+	status = "okay";
-+
-+	wifi@1 {
-+		reg = <1>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
-+		interrupt-names = "host-wake";
-+	};
-+};
-+
-+&mmc2 {
-+	bus-width = <8>;
-+	cap-mmc-hw-reset;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	non-removable;
-+	vmmc-supply = <&reg_cldo3>;
-+	vqmmc-supply = <&reg_cldo1>;
-+	status = "okay";
-+};
-+
-+&mmc2_pins {
-+	drive-strength = <40>;
-+};
-+
-+&ohci0 {
-+	status = "okay";
-+};
-+
-+&ohci1 {
-+	status = "okay";
-+};
-+
-+&pio {
-+	vcc-pb-supply = <&reg_cldo3>;	/* via VCC-IO */
-+	vcc-pc-supply = <&reg_cldo1>;	/* eMMC I/O */
-+	vcc-pd-supply = <&reg_dcdc4>;
-+	vcc-pe-supply = <&reg_dcdc4>;
-+	vcc-pf-supply = <&reg_cldo3>;	/* SD card I/O */
-+	vcc-pg-supply = <&reg_bldo1>;	/* WiFi I/O */
-+	vcc-ph-supply = <&reg_cldo3>;	/* via VCC-IO */
-+	vcc-pi-supply = <&reg_dcdc4>;
-+	vcc-pj-supply = <&reg_dcdc4>;
-+	vcc-pk-supply = <&reg_dcdc4>;
-+};
-+
-+&r_i2c0 {
-+	status = "okay";
-+
-+	axp717: pmic@35 {
-+		compatible = "x-powers,axp717";
-+		reg = <0x35>;
-+		interrupt-controller;
-+		#interrupt-cells = <1>;
-+		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+		vin4-supply = <&reg_vcc5v>;
-+		aldoin-supply = <&reg_vcc5v>;
-+		bldoin-supply = <&reg_vcc5v>;
-+		cldoin-supply = <&reg_vcc5v>;
-+
-+		adc {
-+			compatible = "x-powers,axp717-adc";
-+			#io-channel-cells = <1>;
-+		};
-+
-+		battery-power {
-+			compatible = "x-powers,axp717-battery-power-supply";
-+			/* no battery */
-+			status = "disabled";
-+		};
-+
-+		regulators {
-+			/* Supplies the "little" cluster (1.4 GHz cores) */
-+			reg_dcdc1: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpul";
-+			};
-+
-+			reg_dcdc2: dcdc2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <920000>;
-+				regulator-max-microvolt = <920000>;
-+				regulator-name = "vdd-gpu-sys";
-+			};
-+
-+			reg_dcdc3: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1160000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-dram";
-+			};
-+
-+			reg_dcdc4: dcdc4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vdd-io";
-+			};
-+
-+			reg_aldo1: aldo1 {
-+				/* not connected */
-+			};
-+
-+			reg_aldo2: aldo2 {
-+				/* not connected */
-+			};
-+
-+			/* supplies the I2C pins for this PMIC */
-+			reg_aldo3: aldo3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-pl";
-+			};
-+
-+			reg_aldo4: aldo4 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pll-dxco-avcc";
-+			};
-+
-+			reg_bldo1: bldo1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pg-wifi";
-+			};
-+
-+			reg_bldo2: bldo2 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-dram-1v8";
-+			};
-+
-+			reg_bldo3: bldo3 {
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-codec-hdmi";
-+			};
-+
-+			reg_bldo4: bldo4 {
-+				/* not connected */
-+			};
-+
-+			reg_cldo1: cldo1 {
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-name = "vcc-pc-emmc";
-+			};
-+
-+			reg_cldo2: cldo2 {
-+				/* not connected */
-+			};
-+
-+			reg_cldo3: cldo3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-name = "vcc-codec-eth-sd";
-+			};
-+
-+			reg_cldo4: cldo4 {
-+				/* not connected */
-+			};
-+
-+			reg_cpusldo: cpusldo {
-+				/* supplies the management core */
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <900000>;
-+				regulator-name = "vdd-cpus";
-+			};
-+		};
-+
-+		usb-power {
-+			compatible = "x-powers,axp717-usb-power-supply";
-+		};
-+	};
-+
-+	axp323: pmic@36 {
-+		compatible = "x-powers,axp323";
-+		reg = <0x36>;
-+		#interrupt-cells = <1>;
-+		interrupt-controller;
-+		vin1-supply = <&reg_vcc5v>;
-+		vin2-supply = <&reg_vcc5v>;
-+		vin3-supply = <&reg_vcc5v>;
-+
-+		regulators {
-+			aldo1 {
-+				/* not connected */
-+			};
-+
-+			dldo1 {
-+				/* not connected */
-+			};
-+
-+			/* Supplies the "big" cluster (1.8 GHz cores) */
-+			reg_dcdc1_323: dcdc1 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <900000>;
-+				regulator-max-microvolt = <1160000>;
-+				regulator-name = "vdd-cpub";
-+			};
-+
-+			/* DCDC2 is polyphased with DCDC1 */
-+
-+			reg_dcdc3_323: dcdc3 {
-+				regulator-always-on;
-+				regulator-min-microvolt = <1000000>;
-+				regulator-max-microvolt = <1000000>;
-+				regulator-name = "vdd-npu";
-+			};
-+		};
-+	};
-+};
-+
-+&r_pio {
-+/*
-+ * Specifying the supply would create a circular dependency.
-+ *
-+ *	vcc-pl-supply = <&reg_aldo3>;
-+ */
-+	vcc-pm-supply = <&reg_aldo3>;
-+};
-+
-+&rtc {
-+	clocks = <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
-+		 <&r_ccu CLK_R_AHB>, <&ext_osc32k>;
-+	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
-+	assigned-clocks = <&rtc CLK_OSC32K>;
-+	assigned-clock-rates = <32768>;
-+};
-+
-+&spi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi0_pc_pins>, <&spi0_cs0_pc_pin>;
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <2000000>;
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	status = "okay";
-+};
-+
-+&uart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
-+	uart-has-rtscts;
-+	status = "okay";
-+};
-+
-+&usb_otg {
-+	/*
-+	 * The USB-C port is the primary power supply; VBUS control is not
-+	 * wired in mainline (AXP717 has no drivevbus), so the port can only
-+	 * act as a USB device powered from the host side.
-+	 */
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.56.1
+[ ... ]
+
+> +static int exynos7420_hsic_power_on(struct samsung_usb2_phy_instance *in=
+st)
+> +{
+
+[ ... ]
+
+> +	/*
+> +	 * Follow the Exynos7420 CAL sequence. Release the host reset
+> +	 * before configuring HSIC without a separate PHY reset pulse.
+> +	 */
+> +	val =3D readl(drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
+> +	val &=3D ~EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL;
+> +	writel(val, drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
+> +
+> +	val =3D readl(drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
+> +	val &=3D ~(EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK |
+> +		 EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK |
+> +		 EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
+> +		 EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
+> +		 EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND |
+> +		 EXYNOS_7420_HSICPHYCTRL1_PHYSWRST);
+> +	val |=3D EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT |
+> +	       EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12;
+> +	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
+
+[Severity: Medium]
+Does exynos7420_hsic_power_on() leave the HSIC PHY incompletely reset?
+
+Across an EHCI suspend/resume cycle, exynos7420_hsic_power_off() sets
+HOSTPHYCTRL0_PHYSWRSTALL and the HSICPHYCTRL1 power-down bits without
+asserting PHYSWRST.  On resume, PHYSWRSTALL is cleared while those
+bits are still set, with no PHYSWRST pulse after refclk setup.
+
+In phy-exynos5250-usb2.c, exynos5250_power_on() overwrites HSICPHYCTRL1
+with PHYSWRST set, waits 10 us, then clears PHYSWRST and waits 80 us.
+Without a similar reset pulse here, the HSIC PHY can fail to initialize
+or recover after suspend.
+
+Also, this read-modify-write on HSICPHYCTRL1 does not clear BIT(2)
+(EXYNOS_5250_HSICPHYCTRLX_UTMISWRST in the Exynos5250 layout), which
+would leave the PHY in UTMI reset if that bit was previously asserted.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-phy-samsun=
+g-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com?part=3D2
