@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797845849;
-	b=QfbwswIXxp2nShNRcrRBaKnl6+RXdjk2BryMiDlEx2sn1TBrohhV3+oezMMRWWrw3t9l
-	 UjKJ9kcq53os+eOct74JMsgnn3+k0wt1X0PaiRYivbKQvW4CK885YzWrT0sJZgjpkrbOi
-	 EvrAWx5a8DHPkGljcFst0r2+OIkSJaUprR4ZQehJb10eIiCuFBT8hepEWm0ScMK3irKaB
-	 rbcZUqeU7Q+0BJPLiUASyv8IXXmlDezDulgXddJY16Q+nkVibo+ywMdvbzhPu+pMUDOEh
-	 MQEAZoqsTg0dbqa/S0CYzkBzTUflJHhP6lYdJvvuEQjQOlsF+3o8xBsIAqX8YMrlIfA==
+	b=ZsqFXI7x5DwxZ3CtdH0SFxBMCCZimu70arYocAaSONHJyNuZQVNKWN8kK0DHWPIyL3PU
+	 fDp6bSy1a8nJjt/s6Jn7+WrYsurx2n3ai0KB0pkS/7OObq/gycyvIHBW2S8jNUKVvpq7X
+	 f+o0niVFOa+SNpD8iYNRAR6Yj8z5NfI60n9afvcx/BXNZD4ivbLa9mjWbeoHcPcSnpQ02
+	 sHSSVlsXWHrJCTq3Wz04nHg30vo+CaixLfbJq8acYLu0jq2fnErXKyuHnRJS9odwrhHQj
+	 4hSU4yvhQqqNLcSQUna/V9ro/9Pi0YIrvH+p+nkNCtnU6t7kEIKmXa5RdfdF+mtaxCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797845849;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xgk//Ip4sQuZqjsARaZM03ahvjsN0v91WcG0i+ezT3c=;
-	b=DiHaVtZ2NOuDmGEnLCpUVARK4XdDqTu3t/1Zaj5Ayz8SnKLgaNSDVFdPpx3WT/MSEOD/
-	 72HVK0eoGiVf52ZrCFW3ALabcaOJa3PFL7KS0AVfJFRwZytEmrrvvbIngNXrXCJmu4O5+
-	 wmci60dntsaSTJa3MUBB8DG5xL9rWaJuVT/MVZm4CPvpqAqBWj9Qrp6RiwWMdMbDaFO/n
-	 ig3RbERlLFvgjqfBS7EpQwIBO//mpRyWL3TPfcPzIArCSIVNQqdbbsmQPy/HvbyaxOANV
-	 FNnHPlD/X++bALGJjSHvxYSbRztyG8E784K++1LIgygoSLKpksI3Z/u/sJ3Xv+QaKnA==
+	bh=jW+ndOgIJTE8J8DGPdbsqGc3fX2auDu7nkHIsa1fE+c=;
+	b=cCrrjpWG7wRXhWNBQToqferuJqSkVOMS9y5HxNCoXph13dbsCJSw9MzWuG7/lTnyIyWc
+	 11t4GVs1cmqGd5CiXe4nqfNPPekRnLfJZ6ztUDZ+y60xI2/MfD2CYqr0HfbeX7u+0u3AA
+	 dNAUPNLzzj4BaiWErjObBKZxSSvAE76woIo1HDsQ8A2E7IhwfTfYFY6xs834WJFFdmd5A
+	 9D+ctvEgJdTn4FXxKVJpSG2iXepU6S1uMKS7vj9dlH4RflBORm9BSEBZJiMhfQbwuElQp
+	 Tr7BeTJDCWM43GBRxY02ke+IcV6W6AXUSkafJQfpI+XXoEzEdq02AVV9NpnTy1Z57FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4M8x9M7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDLVaSoi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35422606A692;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3544D606A69A;
 	Mon, 21 Dec 2026 09:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4M8x9M7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FA491F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDLVaSoi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E26C1F000D9;
 	Mon, 21 Dec 2026 09:37:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797845848;
-	bh=xgk//Ip4sQuZqjsARaZM03ahvjsN0v91WcG0i+ezT3c=;
+	bh=jW+ndOgIJTE8J8DGPdbsqGc3fX2auDu7nkHIsa1fE+c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i4M8x9M78hd6u/XnFKSPaT3yR8CTUiXhP1tN7ERFpsf84t/KVnJujadNlm5qzXK62
-	 Ls4oByWi9Pb8fD2R/Tg5amR4WTZb7CW4MQLV3Xz2gNlZxzm+G8D77IqPkE2Qn1t7eg
-	 6bQWJAJM7txf7Z4NlHDcGMCL3G7DTpDrzTNyv8FJoDZnDLc2zPWttvyZJxHU0pyPs0
-	 7zU45DdjIJe3fGyyRo79ZZcTVLxa3JkK7adg4qvcwvlZ+2II9Xh7Ad0Jv9IFYHUCbg
-	 24aTceR5dmSf8CRJANY2rM4P+8k1tS+JJ+nuhe1cZgcLv4wSxxI70tPcq0Nt5DAFF4
-	 vAMGQl3ROVy8w==
+	b=JDLVaSoiB2StRSsjeIoKRxo9V7MY+wOyZcG/OSTjFjDU2Rb5mfoD0NfIU20cnpCbg
+	 47bog5NBwGLXdEW2Ufts3nPbW9G9icAiD4Xc5NrZb5utwoROolPDITBRANToBOmHFy
+	 JczKRXgvqDCqEBK/ysGNRLiVIavqjbTajQcbNvodpA+PiSFSkJBZIHIZzAei1tSBi6
+	 PJN5NkYeqAtD6r3n0LHi7JtIwP4cQljL0MuybPzveonnM7KGpie9dWrFpH8I8g6u1+
+	 6KDpKXC7/jDt1zO96+C5TMmb72DW5aqF57OCB95DHOMgtozvSXObsmlZmlWJtSQkr1
+	 mAw0GiHbreKnw==
 Date: Mon, 21 Dec 2026 10:37:26 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Francesco Dolcini <francesco@dolcini.it>, linux-gpio@vger.kernel.org, 
-	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, Michael Walle <mwalle@kernel.org>
-Subject: Re: [PATCH v2 2/5] dt-bindings: gpio: Split fcs,fxl6408 from
- trivial-gpio and add diodes,pi4ioe5v6408
-Message-ID: <20261221-maize-dragonfly-of-potency-fa0ef4@quoll>
-References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
- <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Souradeep Chowdhury <quic_schowdhu@quicinc.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Konrad Dybcio <konradybcio@kernel.org>
+Subject: Re: [PATCH v2] dt-bindings: soc: qcom: eud: document the Seca EUD
+Message-ID: <20261221-talkative-crab-of-fertility-f39c24@quoll>
+References: <20261217-seca-eud-v2-1-0f77383b307b@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,31 +61,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214170603.121255-3-gianfranco.mariotti94@gmail.com>
+In-Reply-To: <20261217-seca-eud-v2-1-0f77383b307b@oss.qualcomm.com>
 
 
-On Mon, 14 Dec 2026 18:06:00 +0100, Gianfranco Mariotti wrote:
-> The Fairchild FXL6408 and its pin- and register-compatible second source
-> Diodes Incorporated PI4IOE5V6408 provide an active-low hardware reset
-> input, dual power rails (I2C bus and GPIO port bank), and an open-drain
-> interrupt output.
+On Thu, 17 Dec 2026 16:19:04 +0100, Bartosz Golaszewski wrote:
+> Document the Embedded USB Debugger on the Qualcomm Seca platform.
 > 
-> Move fcs,fxl6408 out of trivial-gpio.yaml back into a dedicated schema
-> to document reset-gpios, power supplies, and interrupt controller
-> properties, and add the diodes,pi4ioe5v6408 compatible with fallback to
-> fcs,fxl6408.
+> The Seca EUD can be switched between two UTMI paths with EUD_PORT_SEL,
+> like the one on SM8350. Require both eud-path nodes and disallow the
+> legacy ports node for it.
 > 
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
 > Changes in v2:
-> - Drop redundant "#interrupt-cells" dependency enforced by core schema.
-> - Pick "^.+-hog(-[0-9]+)?$" for hog patternProperties to match
->   dtschema's schemas/gpio/gpio-hog.yaml ("-hog(-[0-9]+)?$").
+> - Require both eud-path nodes and disallow the legacy ports node for it
+> - Link to v1: https://patch.msgid.link/20261215-seca-eud-v1-1-d8ba3e2eaab3@oss.qualcomm.com
+> ---
+>  Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
->  .../devicetree/bindings/gpio/fcs,fxl6408.yaml | 96 +++++++++++++++++++
->  .../bindings/gpio/trivial-gpio.yaml           |  1 -
->  2 files changed, 96 insertions(+), 1 deletion(-)
-> [...]
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
