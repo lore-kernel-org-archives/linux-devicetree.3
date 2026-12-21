@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850310;
-	b=msEXs2pgL5t1O7WkBqck99g/4dhHOFrG7hyMcy0nP6AZKX55lL9WBt/UA3IXXWLVVcZ1
-	 HD3rbpO55/kaBdkQ7RniZR0Zjj9xY35XxiRpVt1AIjiWhyTf9s7BjdCmwPdnP2+0MDSft
-	 uN+CVkIp1KSNZQQ9sS4JUPQFLvjfNzv0Kt+SXdYKuDOzWPJKW2Ysd9abMGhhzVkQs+p2c
-	 0UGndINyo6JkLLoXc6RH/A3AgYiNzm0FRuXAfW7Tdxc/s0NoeXi3G29TRolHaP+sF3qB0
-	 8bmBHNm59+O5530hO0VM9gHEU+1F1B8Fu0HfKYa/wBC9OprqJYjT2J6+n7re4pulPrA==
+	t=1797850327;
+	b=0TrLYE7iB6kvmSNUN/x6P0E5HvGT1nDsqBLMHmckVfDqC7/XWVlhR5uuNbLi4PQcokN3
+	 Ujm546qUny0KG4rtAwlwpfHI8DwSuiVobeIT7ywBmPRzvqQbWnHcmcP7A3ULP5hqNYXW2
+	 yqJciNqVvan4JzGOxpgGp9r5AWcsgnoJzChFh//96mkBB1kHXbl0bFbkz/imbqbo4TuNd
+	 u6esg5YE/0wUjoASKPnU6+B707eF2uUmIiZYcaa2HIphy1UxEZgYSlD2AZXs55DoYBd0M
+	 m/ZQ+je65HDFa1nQOo+H9j73ACc8YIkOy6xFnxoUPlxr1p418wDE7/HwXo3QMy5LOOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850310;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=gSHz4xYyyob7Yv+onY3C9uqpvn7xhx/8MpGXw0kLqNQ=;
-	b=oPOmQR8XVrJng25+JlrNTABp1PbP2z4KvmXdRdmmh12akhQOrnyE97k379am0D6cF8w+
-	 +QguDnF160zd00rNDvL1QaxhwxCB8VXdikuQ9l71FI/gvoQk2i7bnKOum2C2NOAStkQdC
-	 nvPi8OyQbPlokswwrsAkhteyrWwU6HTkV1q7WVnOWGbw1Wb4k38vlmz1o16mKWreNuQUj
-	 /IFbGQ7aRGMHqUPjWQamHT+WYgiLJazjqss5hRHI1COGyG1+BlOn4089dnIwRqzZFp6wd
-	 mioPhtowhRFixv2rThtAB4AtKWq5wMbzUzBAOFTJZjHXy1DRKCFij/ir0N1HpamzIPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850327;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LkX5VwFne6XsJylUUxICPlgiogJzS5ztS+1zAREDXbg=;
+	b=E9etP7HfnlTWWhpSWUFJ7Or3pUBXZWjD0M/BBw7TAfkgdSLmkjtSeFWk9QEzVxM89IhA
+	 7U6Wk36Ven7gQUNFaVIeJLI8JlA65A/0qcLn9MQZ+1BNtZspWzNVvjyli9xe4KzqID+w6
+	 pk1fATdJXyVwBXQ2+xiv6zUfAK+1xcxo9lwvSYpkCF4Zqw7KWVvLdh0cdoWopuFvxTWzY
+	 2RMNkUrDy7GUL//psefURx3v80T9lyKYGCNUfJCLsw0/Ew2h9Lin02TveywzeytIrnlek
+	 x0oWtARzXFg33OcqZR+BeWs0I7VY1fuhMuJaBUR6Y0bXEr2l+hkAKOrLrGwQa5SRScg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bOzYKCZY;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2hhfKF3j;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZyTM1QN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDDD606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FDDD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F2F606A31A;
+	Mon, 21 Dec 2026 10:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=bOzYKCZY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2hhfKF3j
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2654E13006B2
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:51:49 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 21 Dec 2026 05:51:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797850304;
-	 x=1797853904; bh=gSHz4xYyyob7Yv+onY3C9uqpvn7xhx/8MpGXw0kLqNQ=; b=
-	bOzYKCZYtmynoNElLGIBIYe6xx1q8DOSPM77gr6kQwavd5PsJl2y8XmqIlThPJcf
-	7Qbtm7wz/ZLomXX+p0RQ2N5SC24ILbda26OVlmeLaUEuh1kkZ6PBHSwIszhVyCUI
-	k6bw07aUVFCw2979h8Kbl0lwKgzW5nN4K4yYWwiWyC4hF4ii2rD3561U+CxPei9o
-	x4OfgsKkJcdC92uhlCRbWNOw/UhHbgAMahfGbzBNJLL02ybNcpTsFv1706KVH0hd
-	Jjd22DeRQ4gDyIgDtm5Pi4T068YSRPPq+JhEv00E7dp7RrjEAQ1t822YReir0WpM
-	tXAhRSS3BptHhQ60Bo35vg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797850304; x=
-	1797853904; bh=gSHz4xYyyob7Yv+onY3C9uqpvn7xhx/8MpGXw0kLqNQ=; b=2
-	hhfKF3jjmLg4NrpfQc+PBTlNvsxourYQ1eduVUfmzGbIryrKUB3jekMi4tFZAseC
-	JyY6x7LzPM/pytnaYbAFhxQfGNo+l+vmuJSp/xrg+e1ySzozAv12f9WMr+FinnwQ
-	PVATkzpSVMM01jxX+avwopdktD/rDfxaA9opvOX1wxMXuuNr4rRhnlPvYnGdSP5T
-	z8XzR4wSZdJwMME9W8jQmvlPhSCieBm6pjvWyy9P51Ow8Z9hvy0AJeN2BqDXxrL2
-	OGRyfg/rjBijlMl2ritPw7rqZ7TiKjFFO5wcK14e3g9+gSyEMTigehT5sDCR8L/Z
-	2EwHehoEJkcwMU2qh5Zdw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797850304; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm1:rsa-sha256:Ekp6rjCOIIv8sZXM8SWIOPYUKnR5VcO9nqJp2zAQechZ1rP
-	kX9qXvUUMH8tAw15iRi1ldab+ruCQuh6az5DMArScg6nWpvjQvkU71wZ3qCXtI/0
-	hBuS5VlHjJ6jXr3cwgVDs+gCGth53/NRXoUd2e1k3rNU1BtLRK5ivoSDpnpQnToG
-	r+VNOF/FSJIv4hR+PN8dT76Fhw4mautZ3YXk9GEJqQbjnSqCzBa/E7cmExz+QnMj
-	+NMKZaYZeqvOwpUjYR3aN0oxUmOC3aLedW+JUhS/Ys5qVOk1n1XxN3CU7NnIj5Sg
-	BpVmBtLaAcn8Uii9+q0XxGWlFDEk6d0YV0hpm9g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cb7pv0YxKVLxP+hLA6LXu+lobOyJ1yfziobwOvDUbbE=:C3YS6OhPfe8WVQV7iV1r+HjCZ2tdx2dAe+pLq6SijrI=;
-X-ME-Sender: <xms:vAQpa7A0enok6KHIkMdzM4edNr0-Q5lnJNQQhsnygWtfSFcbS0P-lw>
-    <xme:vAQpa8ViLf937zRcYcrnap874VO5dv2q1MGNG3yk-6XH4Ms5FHJaW47rtyl92Ob96
-    135b9hAX3BZD6WH1kTkVXaau75Qb3FJ20vIfocOeZAkvhSRc-s0OOs->
-X-ME-Proxy-Cause: dmFkZTGIkkhT4JZ3j7yVZp2wzZbS5WZFBP/UdObhbuWW6cUNu8Jj+6rVp+q2C7eRlqWMAv
-    mM1gGl58M9UQupTGuA0I/8TtdJRCj7yhZxGDTVR5NFf01TiFneD9BughFFQG1Ct/SlLOvJ
-    na8HC8tCo8HLRCgTfHUakaNWJgq3ngv0x61FTEvnxrQZmPzilCDpZkUi6P55sfkZWbr0MV
-    ViuZTAWTJmJz+uYWdBC98JxibQfo3CmDC4jf00IGG+9P9WUZvQhbi3+UVq/JSx84XlC7sQ
-    yKS5+16PfTVXDB/8awZCr6gowCM5VlN0mQN8ae/ugGraMyQcL21XhnNsAi/DFMUUJhzLRB
-    t/enk18RnfdZvnYs2TJ+kpcGU05aReMEBwJvcif+fvjkqmG0KczbXD/A+McWsLvNq+PJ+M
-    /WUNY8HevtW1OUfc4uFzuIJyqBbBOjr6FqH1G3Lg17ItdkEJhT4n51cBuW3/ShdaSRKV1+
-    b19HyKRXOtC6lgdmqH0iB6SUa1Rd+sI7gJejlUPXHH9BwDh1sSl9uB+g2o4D7e8pBD+utd
-    Rq9jvDK68aAOdeTon4AsTT9LJRVNgY0PGFOBNONrvjmsBDy8NkBkMU9FaizFKJ5Dkr+VHA
-    85QC17cMT9wVZJGyhejaG7SGmqRZL1JijJ5IDjk86QVrkBjAMT0aMqK3uo1g
-X-ME-Proxy: <xmx:vgQpa-m_HqfFXFPQ_rwEJnprqM5UHG1Yo1ThVkcWtyv0UpLLC4KBuA>
-    <xmx:vgQpa-AcwYMDAq5l7LAdcjmUj-qw6HtTLv0-rcIM_BO2Y9ieiuNAcQ>
-    <xmx:vgQpa4NNJQGMBesatRbeWjaYNo63LrVVSEUrvjaB8baDeM1bGdpDgw>
-    <xmx:vgQpa9M4wnH8CBrhNazNLjTAMwS32fn-R96ccRtcN9xjti3BjYqBmQ>
-    <xmx:vwQpa_VuhEOZJAc9Ei7mqthkGIaYpFZttlm3X1EhnfhGaKgQ3al_jE3k>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 6C32AF8009C; Mon, 21 Dec 2026 05:51:40 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZyTM1QN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0041F1F000D9;
+	Mon, 21 Dec 2026 10:52:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797850327;
+	bh=LkX5VwFne6XsJylUUxICPlgiogJzS5ztS+1zAREDXbg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cZyTM1QNd32bsInGrnhvz4r54rjFvjObGb623g2P5hx6XJ7xaWM8dWur5QXVmd4U4
+	 Bfbkk6YKqPi+k+4H/NlUbJ+I/pN5YKacEaGaKiI+or0y2B8200RAfY5dLdQXIwykwu
+	 2QnR1tugHA3Q0Uuw4PtHN5X8kgKekdGNfHwMSMtQ9VFtSBV5bbqYic6nVgUjAL3PLy
+	 ZbjleTsIrf7ociggDGd2ukS4or4QuufZFRooWdjviURF8VbyiWa6h1ufIwB2LYaH7L
+	 sJ6S1YjGnDDx/xGqiS4Kl+p6mgg0plm85enMw2OB+HMXgeigt935UacQCddvffgXiI
+	 qWlq7mkElx0Xg==
+Message-ID: <6cde4ed0-f0d8-434c-a313-9608ca2a47ba@kernel.org>
+Date: Mon, 21 Dec 2026 11:52:00 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -115,43 +51,106 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AF1Np5ngahNw
-Date: Mon, 21 Dec 2026 11:51:19 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>
-Cc: "Wim Van Sebroeck" <wim@linux-watchdog.org>,
- "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
- linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org
-Message-Id: <aafa0b7c-50be-434d-af9e-17c087ac6605@app.fastmail.com>
-In-Reply-To: <20261221100423.4268-5-wsa+renesas@sang-engineering.com>
-References: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
- <20261221100423.4268-5-wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H support
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] dt-bindings: clock: samsung: Remove define with
+ number of clocks
+To: Alim Akhtar <alim.akhtar@samsung.com>,
+ 'Krzysztof Kozlowski' <krzysztof.kozlowski@oss.qualcomm.com>,
+ 'Sylwester Nawrocki' <s.nawrocki@samsung.com>,
+ 'Chanwoo Choi' <cw00.choi@samsung.com>,
+ 'Peter Griffin' <peter.griffin@linaro.org>, 'Stephen Boyd'
+ <sboyd@kernel.org>, 'Brian Masney' <bmasney+clk@redhat.com>,
+ 'Jerome Brunet' <jbrunet+clk@baylibre.com>, 'Rob Herring' <robh@kernel.org>,
+ 'Conor Dooley' <conor+dt@kernel.org>, 'Sam Protsenko' <joe.skb7@gmail.com>
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+References: <20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com>
+ <CGME20261221083600epcas5p34fb4c9161176411a6ea55c881882794c@epcas5p3.samsung.com>
+ <20261221-clk-samsung-nr-clks-v1-3-daab0fa130a0@oss.qualcomm.com>
+ <102065302.41797850202818.JavaMail.EPCPADP1NEW$@epcpadp1new>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <102065302.41797850202818.JavaMail.EPCPADP1NEW$@epcpadp1new>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026, at 11:04, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family.
->
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> ---
->
-> Change since v3:
-> * add reset-else branch for older SoCs (Conor)
+On 21/12/2026 10:15, Alim Akhtar wrote:
+> 
+> 
+>> -----Original Message-----
+>> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> Sent: Monday, December 21, 2026 2:06 PM
+>> To: Krzysztof Kozlowski <krzk@kernel.org>; Sylwester Nawrocki
+>> <s.nawrocki@samsung.com>; Chanwoo Choi <cw00.choi@samsung.com>;
+>> Peter Griffin <peter.griffin@linaro.org>; Alim Akhtar
+>> <alim.akhtar@samsung.com>; Stephen Boyd <sboyd@kernel.org>; Brian
+>> Masney <bmasney+clk@redhat.com>; Jerome Brunet
+>> <jbrunet+clk@baylibre.com>; Rob Herring <robh@kernel.org>; Conor
+>> Dooley <conor+dt@kernel.org>; Sam Protsenko <joe.skb7@gmail.com>
+>> Cc: linux-samsung-soc@vger.kernel.org; linux-clk@vger.kernel.org; linux-
+>> arm-kernel@lists.infradead.org; devicetree@vger.kernel.org; Krzysztof
+>> Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>> Subject: [PATCH 3/4] dt-bindings: clock: samsung: Remove define with
+>> number of clocks
+>>
+>> Number of clocks supported by Linux drivers might vary - sometimes we add
+>> new clocks, not exposed previously.  Therefore these numbers of clocks
+>> should not be in the bindings, as that prevents changing them.
+>> Remove it entirely from the bindings, once Linux drivers stopped using them.
+>>
+>> Signed-off-by: Krzysztof Kozlowski
+>> <krzysztof.kozlowski@oss.qualcomm.com>
+>> ---
+>>  include/dt-bindings/clock/exynos7-clk.h            | 12 +-----------
+>>  include/dt-bindings/clock/samsung,exynos7870-cmu.h |  7 -------
+> 
+> Probably two patches, I know exynos7 is common, but still two different SoCs.
+> Two patches will also ensure that during bisect only one SoC change is effective. 
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-(let's hope my tag can stick this time ;-)
+sure
 
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Best regards,
+Krzysztof
