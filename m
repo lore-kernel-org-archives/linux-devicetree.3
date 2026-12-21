@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839692;
-	b=gfDqfQB/ROSq/tnHJs+abYSi7BOs7jHh1UYha1qNXedVxCmL6FmHx+GJ8DMjnTo4qdVq
-	 isUUmKrMWYRKcU4pcDN1hRJiJ2npgirmH6CXrGfJYB90U+ZUOUqcFwASQdPLKkijRoEnF
-	 B6eErrZtc8TNlNaTQxSSknScDYNI5OLjjVaOXbm9DiDXQFCufv8Fhm8kNQsMrc04RXOFi
-	 3gmhKjHklymFbx7whEqoEGvLnFIxK1XHUmeNdROWOWmpKv3iy+7aOciqGf5/Rr1qlycur
-	 Vu7OlQ1vY2iLPgAKUmcNJ0vIVd4pdYD3RXBc6tnsXvQmoK4DWcSBdOeXnSLqJPX6QQg==
+	t=1797839752;
+	b=Sw5mVAX+xUXZcLjJYKqCFZmHvhrwSPB4ULSKO+2+MnWh5mG7KxL437n3hWA3i288RMt8
+	 CfGgXKEqetrUfL3nNhSdMvHhVBWpS2HXrCsIbjnJXZzSJTSTEVSv2WB7U41UICjBaiGUj
+	 0yUXhNxpCLqnpaPMVtQxzJm8/sJvaOXVIBoouWJyXUAyqZX7Xowmx5Yj4E+6xPcvnnsW1
+	 XmDhgZwGI4668jtc6xo9whm7I+PFPXLqBDmFJC6PBgD89tTXvJWSzr25bDuuIdwnR/RK+
+	 l59XHPGEskkVQ555jRMhe4kO3gAINt19652Rak3PCHfaTqb7PZLqFrlZbhjWcHmvbWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839752;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LWTr781Mbiw5sUeIfLr1qai097CWFdT9ili5g/BkSDg=;
-	b=gCob941dASO/X/qg8xoNEEdVMSJvFnCHxSqbly+8N5ql3z+pR7eDaQc9fRz4SGjxadZH
-	 8r0Z/nVrgNbGkZHSlubHHXZiGLTGUIQKeCFT6YU5Yvk5Gb7VFb05E9QYpW+dQDnawQedT
-	 VGeeEcmabWJP6tdhwv2Zl+Xhe0sxSYtGytQ5FvRSEzPHcIjpYTEfXNx38IrXXOUa0sU1P
-	 J9WZ38QwvO4bUFyuTEj3UCuZRcEdt/VNk2fO6OGQ6BtnQzmT1z0Zl0SPfEqZ2ZabywTQ7
-	 Xvrg/M1wDqWNupgbmUy5UGMC9fbqpM8yq9WFxonlNHPQm1F2OpHdGGpH1sra95eDyiQ==
+	bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
+	b=EzYjF4Tqy5s6tL/sRUTkCsjOAxlxPc7fgswEy3kdwtwFCsbmbUCxTHdTmfhmvKvwlFov
+	 uUYCRKyoWekRmR/O1JgzyEpuHnuUXTgeZFNlLx5llyrJtUXrikf5TQoM3mFz5Btq/bRan
+	 j4URoCmpF7zHGjQE24A0u2PBMN83A6ukD6Ctn+ET7/6/ML4UHukr76Jcfq49Bv/fvlzVy
+	 RJjbkkbo9gPGNByjeM85AzTBqgSfVHDDmLm+UbZbJffIR/Dr7Cq6Wbxmtp/C70Xt6Z0lW
+	 4gpNqWzvnmwPr6lGw2+7FbBG/ONFP0HpJalyZ9rXmSTtr37w3vuI9wOpf33FzmhrRAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1yLPxU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1936606C866;
-	Mon, 21 Dec 2026 07:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C72D606A31A;
+	Mon, 21 Dec 2026 07:55:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vy1yLPxU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47D431F000DA;
-	Mon, 21 Dec 2026 07:54:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E96E1F000D9;
+	Mon, 21 Dec 2026 07:55:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839692;
-	bh=LWTr781Mbiw5sUeIfLr1qai097CWFdT9ili5g/BkSDg=;
+	s=k20260515; t=1797839751;
+	bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Vy1yLPxUVd8gO7yCaWcsCoVwndrvpei++p9V7yllEOD7s77QVKQSZ7LmowvQzloXG
-	 G3+SJ7PSOqHkrdtK+Vv6LFM8kfgO/D/qnHaRTitTRvVKMmKPWJmMQb/dJzLmEzl/RB
-	 pZloxDElnpMLca6643QqKqQ/EVWTNccPg70W74+PjcKpzAGyDo5UqrTTsc1NY414zW
-	 F8L8uCf5dNDsaxDx7Qv0xqPV5i39bhQyjrVkO9cRtjH9yNfBWRf2GkkJWZFAdbYVBQ
-	 K5pVEfPli2DNEASKJYpl/CF/qDzljAr8yq3PDTMSk6oUwDrMQ3jDTF+ctcT48KW7Cf
-	 8osfJV9qTscKA==
-Message-ID: <4f97cb8e-0617-4b6c-aa12-ee920bd1ecc0@kernel.org>
-Date: Mon, 21 Dec 2026 08:54:46 +0100
+	b=FSWxK0Eu521Kx5369motr3wjQONRpEFEMptnRH8XQDF/1qy/aSclkio+vMuahCXyr
+	 c6hSVh3TJwTpYuYptmpH948asCAnyJGTh/aOjp7zZsda0fK7TQOUQOWnHgH3yUZ4Kr
+	 2uGS0YLDBBKHziceqd8gf/k3TOjn7x6oe+JwRx/pyej7WW+revbBlPeXqMxXhkHxnH
+	 0HiQBgO8AqCsExPm+BmjE9JaSuGvAs6VN8RlpJ/eHKU070kdyxhc4/xckCT19eGTHo
+	 uSMHqB/yQIfakIgDFss5Mqqn4ooXKv2sR1DmukEGYK6jwVeE91dvxanTDbrhdMauA5
+	 KgE+uLzpX6rxg==
+Message-ID: <2dd67c35-befa-4407-947d-b30aea686fee@kernel.org>
+Date: Mon, 21 Dec 2026 08:55:44 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,8 +52,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 04/13] arm64: dts: rockchip: rk356x: Use the
- NPU-specific IOMMU compatible for the NPU MMU
+Subject: Re: [PATCH v9 05/13] accel: rocket: Introduce per-SoC rocket_soc_data
 To: Midgy BALON <midgy971@gmail.com>, linux-kernel@vger.kernel.org,
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
@@ -65,7 +64,7 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
  Jiaxing Hu <gahing@gahingwoo.com>
 References: <20261217001735.3242899-1-midgy971@gmail.com>
  <20261220231308.40951-1-midgy971@gmail.com>
- <20261220231308.40951-5-midgy971@gmail.com>
+ <20261220231308.40951-6-midgy971@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,36 +110,28 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261220231308.40951-5-midgy971@gmail.com>
+In-Reply-To: <20261220231308.40951-6-midgy971@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 00:12, Midgy BALON wrote:
-> The NPU's MMU is not the same revision as the other RK356x MMUs: per
-> Jonas Karlman and Chaoyi Chen (Rockchip), only the NPU and ISP MMUs are
-> an earlier (v1.0) revision whose page walkers fetch the DTE/PT through
-> a 32-bit bus; the v2 MMUs (VOP, VPU, ...) behind the generic
-> rockchip,rk3568-iommu compatible support 40-bit DTE/PT addresses and
-> work fine above 4 GiB (verified with Fluster on an 8 GiB RK3568).
-> 
-> So give the NPU MMU its own compatible, rockchip,rk3568-npu-iommu, and
-> add it to the rockchip,iommu binding.  Leave rockchip,rk3568-iommu
-> untouched: RK3576/RK3588 DT nodes list it as a fallback compatible and
-> must keep the plain v2 behavior.  (The ISP MMU has the same limitation
-> and can use the new compatible when its DT node is added.)
+On 21/12/2026 00:13, Midgy BALON wrote:
+> Add a per-SoC data structure carried in the OF match table, currently
+> holding only the NPU AXI address width, and use it for the per-core DMA
+> mask instead of a hardcoded 40-bit value.  No functional change: the
+> RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
+> address width.
 > 
 > Signed-off-by: Midgy BALON <midgy971@gmail.com>
 > ---
->  Documentation/devicetree/bindings/iommu/rockchip,iommu.yaml | 3 +++
->  arch/arm64/boot/dts/rockchip/rk3568.dtsi                    | 2 +-
->  2 files changed, 4 insertions(+), 1 deletion(-)
+>  drivers/accel/rocket/rocket_core.c | 7 ++++++-
+>  drivers/accel/rocket/rocket_core.h | 9 +++++++++
+>  drivers/accel/rocket/rocket_drv.c  | 6 +++++-
+>  3 files changed, 20 insertions(+), 2 deletions(-)
 
 
-Please run scripts/checkpatch.pl on the patches and fix reported
-warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
-patches and (probably) fix more warnings. Some warnings can be ignored,
-especially from --strict run, but the code here looks like it needs a
-fix. Feel free to get in touch if the warning is not clear.
+I do not understand why drivers depend on DTS. They cannot. Please read
+submitting patches in DT to understand how this should be organized. DTS
+CANNOT go via accel subsystem.
 
 Best regards,
 Krzysztof
