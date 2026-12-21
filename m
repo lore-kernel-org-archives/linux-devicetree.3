@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846279;
-	b=IsOSFeTviWIPSbQztTbpBiZOdEj4H+gWdxgbfq9F+7PnL0wuKwNKzKMnIvd9qejZzqv7
-	 5ClbNnJpRvxT6CQqV5sO6VhwLFX0XCkC9G7QGmx1WFOc3IVqQJyQCQig6FUTqZKt1JOme
-	 dZEERVdASQ/nQzLA4ZkN40BsvwYFS1imNlBycEZEA4YE6x6/uWS+tQOJaOlc9xlDk4hqx
-	 RIZpa5b5PMiux9d8Q/5WKnV66TPiP67Ng0ppeMR8M4OL/IaKtLq24Gtlq2hKJkutj4kMF
-	 g4jpUdx6nQX87B7YR0bTfHrIwH8hEmomRueo9+ZYdfj9NVPk0hO0rU0XGZo4Umz0LgQ==
+	t=1797846326;
+	b=TIIgAe4MgakSSOSc4wHEAZYGKqhuZ6wWIldnYb7GlN/rHjLLw9QPsQMH5wk8JaRjve8W
+	 45CpcztrgLx3R4xOnUpEUGaxpgVVMXndtpAlYsTmeJIxaDCD+o1JlmLDd0FpFGMR8hVQC
+	 PbQAIZVoh77G35mG2EE+CrC7OFkvq9A/E4INKw96gcUvC8KRFDIz4GItqARi2PtLJGEf5
+	 PotRToauMXLYRDthLW9nTmrhgi7/TgXpTi+HvI4TWKhXbI/Fsruthuq7J+CFI8bD4if00
+	 jD0nEkkG2J7S1TEHwqgsF8f++0+9bCjVSd5YmjmBOxKfSs6FoddQhR/WUSf6UOC0u8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846279;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=j0sdk6csnjH+ybzCx/S4ZYU/iQOijuhtn6znIV27rOo=;
-	b=askvJqpbA5g1US1VjQpWGfbD+Pr1d6frbe1yBHVsXNOqPXEUvpDkLMspyEDliDznYQsd
-	 gKBPuVFegA2S2bI1gfZ5dE6GM6oXD3MxrQw3jP4nVetqmswhTJCbcifObGVZuSk85yU0W
-	 1U6hnkxZ+qK/sJF9TNd2r/GvQlh8733MJDpcsDsYSS9nE1Cdr3n5DOCdhSgPS6EKzUAn0
-	 PH8fYAEPFbp1hpFf1ohNr0YBMNyTv8xc+BrhDCI/ts+J6TtZtgr1p1+iIesnfYOohTC17
-	 22rmmnYyw7yuYK6HaeHE7In9cQmDH6hREknQUn3jvBiRh/wMDmSLZkmUzEvCZ6AiW7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846326;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
+	b=sv01XKHfMQH11pkXbhAqqeKChTzr1/R+BjzsbMLd8PIAB6pD0nzy9rA5uH4HOYGXG/Sr
+	 MpeF77TXn8GILSwM1f6/e7yUo5KWXUia/Cm2IWAdg3OBceMbd7j1TdpUCdelbz1DaoDlF
+	 DgD+iyod1VkJ/HJdchviYVzY3gCmSxwbfl5Byd3WSzbRWZzp+R0eX5o1OhQ+mrX9DdrTF
+	 gvCm5H92GQ3JIYk+MgNxmuSLRvv5uoVi7qnSJUcQ9r1NB9ZcKw/1moiPoWRDPe9MUNh/9
+	 PZM2OU54IGeSJVF3E5s5g5WHI7OhLNgTWU7agYrlWKp1XaGy42psgT1zF7yctMRPgUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fq6g8H/n";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94932606A31A;
-	Mon, 21 Dec 2026 09:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1793606A335;
+	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fq6g8H/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53C91F000D9;
-	Mon, 21 Dec 2026 09:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmO1cxAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB1E1F000DA;
+	Mon, 21 Dec 2026 09:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846279;
-	bh=j0sdk6csnjH+ybzCx/S4ZYU/iQOijuhtn6znIV27rOo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Fq6g8H/nrJPx6oHiteMWwnIDfGCtw880KjSvLcUMFPJYhtw7UTgcKBka9TsEdS+L+
-	 a9bGnSU7FqP88JRRPNgXB2TYdVaKcvZ/A8J2eiJtcJ+WSlT2DhXj7UswjD90uvFnu4
-	 6oLZ3Lk6WhYYYUSTTXaq21VZJuYQl5LQhjYrfJU/qn/lunWOt51BhsNq+mYd1ilreO
-	 4RMhvxpV1cJCLevMTIprlTUlSE6TsFKRhV4ZJlqm2VWUaUKUfCp7FfP7Kglv10p4qz
-	 crAeHn40I0rwr2gc0O61ozhzKdwjMMerdD69OhyR4zYojZTTSW6GJAjFkMMSNpHZw+
-	 sE11lheFZlO9w==
-Message-ID: <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
-Date: Mon, 21 Dec 2026 10:44:33 +0100
+	s=k20260515; t=1797846326;
+	bh=PXQNYQ+TPqA8jVjFv8F8h86WRCiv2VmZySNYMvk715k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bmO1cxAmvm2R5vsAbkKJV7myG4GZZiXlboPYgxh1pYAP60mAA+6AjxFM9wzPfthqs
+	 IWNTUmAR/J6gzsa0M7URTOmkFMX+VCplZJIRpqtN7Do39IXFdevaMgWYqG9yjaKKRI
+	 WRL9CyesvSRrSot6R1u2PlTm/CxTgi60jCh/qYoTtf/XndWGkhi9OwkOTNS5v8/TsY
+	 V7u54u+YwXWqJfBWOiyp5ZYUhe4DkZgQrLy2Quf7OoN1vRNjxkP6N38N8IB7SBt1fy
+	 j/RlY5fawWYHmJfXpFrwNK2KAyn8kzvJB7avlB0R4oL1dvDvCyVwZM+eeTOZd0at+S
+	 S+8VZYP6Inh8g==
+Message-ID: <sashiko-outbox-281362@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 4/5] counter: Add rockchip-pwm-capture driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Damon Ding" <damon.ding@rock-chips.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261221093424.3662272-5-damon.ding@rock-chips.com>
+References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+ <20261221093424.3662272-5-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,96 +60,145 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
- <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 09:45:25 +0000
 
-On 21/12/2026 09:09, NanamiKite wrote:
-> On Mon, Dec 21, 2026 at 08:59:10AM +0100, Krzysztof Kozlowski wrote:
->> On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
->>> Hi Conor,
->>>
->>> On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
->>>>> Signed-off-by: NanamiKite <nanami@yosoro.hk>
->>>>
->>>> Is this your name?
->>>> The patch seems fine otherwise..
->>>
->>> Yes, that's the name I go by for my kernel contributions.
->>
->> That was not the question. The question was about your name. We do not
->> take anonyomus contributions.
-> 
-> I meant for that to be my name=E2=80=94why did you think I was submitting t=
-> his
-> anonymously? Please accept my sincere apologies for any
-> misunderstanding.
-> 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] counter: rockchip-pwm-capture: leak counter ref on close
+  during remove()
+- [Medium] counter: rockchip-pwm-capture: rkpwmc_events_configure()
+  remove/resume races
+--
 
-Your message clearly suggests that it was some identity to be used, not
-full name. Google seems to support that.
+commit d0f60d1010db0093121b5a4a36b84a3a9b3bd42c
+Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
-Best regards,
-Krzysztof
+counter: Add rockchip-pwm-capture driver
+
+This commit adds a Generic Counter driver for the PWM capture function
+of Rockchip PWMv4 controllers, exposing high and low polarity cycle
+counts and capture events via the parent MFD device's shared regmap,
+clocks, and interrupt.
+
+> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/roc=
+kchip-pwm-capture.c
+> new file mode 100644
+> index 0000000000000..a63f5d544a14f
+> --- /dev/null
+> +++ b/drivers/counter/rockchip-pwm-capture.c
+
+[ ... ]
+
+> +static int rkpwmc_events_configure(struct counter_device *counter)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D counter_priv(counter);
+> +	struct counter_event_node *event_node;
+> +	u32 int_en =3D PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false);
+> +	bool requested =3D false;
+> +
+> +	if (READ_ONCE(pc->removing))
+> +		return -ENODEV;
+
+[Severity: Medium]
+Can returning -ENODEV here leak the counter->dev reference?
+
+During rockchip_pwm_capture_remove(), pc->removing is set before sleeping
+in synchronize_irq() and devm_free_irq(), while counter->ops remains
+non-NULL until counter_unregister() runs.  If userspace closes
+/dev/counterX during that window, counter_chrdev_release() calls
+counter_disable_events() -> rkpwmc_events_configure() and skips
+put_device() on error:
+
+drivers/counter/counter-chrdev.c:counter_chrdev_release() {
+	...
+	ret =3D counter_disable_events(counter);
+	if (ret < 0) {
+		mutex_unlock(&counter->ops_exist_lock);
+		return ret;
+	}
+
+out_unlock:
+	mutex_unlock(&counter->ops_exist_lock);
+
+	put_device(&counter->dev);
+	...
+}
+
+Because VFS ignores the return value of release(), put_device() is never
+called for that file descriptor, permanently leaking the counter_device
+and its associated resources.  Returning 0 when counter->events_list is
+empty, or unregistering the counter before hardware teardown, avoids
+triggering this leak.
+
+[ ... ]
+
+> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
+> +{
+> +	struct rockchip_pwm_capture *pc =3D platform_get_drvdata(pdev);
+> +	struct rockchip_pwm_v4 *v4 =3D pc->v4;
+> +	bool was_enabled =3D false;
+> +
+> +	mutex_lock(&pc->lock);
+> +
+> +	pc->removing =3D true;
+> +
+> +	if (rkpwmc_hw_is_enabled(pc, &was_enabled))
+> +		dev_warn(&pdev->dev, "failed to read enable state\n");
+> +
+> +	/* Deassert the shared interrupt line before freeing the IRQ. */
+> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
+> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+> +
+> +	rkpwmc_hw_disable(pc);
+> +
+> +	mutex_unlock(&pc->lock);
+> +
+> +	devm_free_irq(&pdev->dev, v4->irq, pc);
+> +	counter_unregister(pc->counter);
+> +
+> +	if (was_enabled)
+> +		rkpwmc_hw_put_clocks(pc);
+> +}
+
+[Severity: Medium]
+Can a concurrent rkpwmc_events_configure() race with
+rockchip_pwm_capture_remove() and leave capture interrupts unmasked in
+PWMV4_REG_INT_EN?
+
+CPU0                              CPU1
+COUNTER_ENABLE_EVENTS_IOCTL
+  rkpwmc_events_configure()
+    READ_ONCE(pc->removing) =3D=3D 0
+                                  rockchip_pwm_capture_remove()
+                                    pc->removing =3D true
+                                    mask PWMV4_REG_INT_EN
+                                    rkpwmc_hw_disable(pc)
+                                    devm_free_irq(...)
+                                    counter_unregister(...)
+                                      [waits on ops_exist_lock]
+    WRITE_ONCE(pc->int_en, ...)
+    regmap_write(...,
+      PWMV4_REG_INT_EN, int_en)   <-- re-enables capture IRQs
+
+Because rkpwmc_events_configure() runs under counter->events_list_lock
+without holding pc->lock (and pc->removing =3D true is an unmarked store),
+it can pass the pc->removing check before remove() sets it and then
+re-enable capture interrupts after remove() masks them and frees the
+shared IRQ.  Once counter_unregister() clears counter->ops,
+counter_chrdev_release() skips counter_disable_events(), leaving
+PWMV4_REG_INT_EN unmasked permanently.
+
+Similarly, rkpwmc_resume() restores PWMV4_REG_INT_EN from
+READ_ONCE(pc->int_en) without sharing a spinlock with
+rkpwmc_events_configure(), so a concurrent close via delayed_fput_work
+can race with resume and have a stale enabled mask written back.
+
+Calling counter_unregister() first in rockchip_pwm_capture_remove()
+drains active counter callbacks and removes the need for pc->removing,
+and a spinlock shared between rkpwmc_events_configure() and
+rkpwmc_resume() would serialize updates to pc->int_en and
+PWMV4_REG_INT_EN.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221093424.3662=
+272-1-damon.ding@rock-chips.com?part=3D4
