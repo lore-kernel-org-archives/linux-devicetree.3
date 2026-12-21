@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860169;
-	b=3MVPPbcbkuWldTgLI2RajIIlBIDJwToqj2P71GWFgMMPVxhWkF3fPwvAPro3+9dvntF8
-	 bu9mJUA6lQN7NLMBi8sP1Q6h1/FnNIu/sKBH0DCUAJussoMctfWO2aQianTnrpYQSpEyP
-	 A715agK1IvKWz7GzVoyxc3gjg5YOaG4VFMYM1xvvjB5oR+fHJ+qBLJ4ufWlz1pLB/FJxW
-	 0KRrf/62rsgyb2frcQNY5KeBvbJHidrI/I1gGUljFMg3KP8Vx4FfpCpjhPmrnZxtN2ROM
-	 vyDfZrjYoAKpNz/y1zh2QS/L1LA6ry7yIohlYXg4SqPWR0BLh4/TLojT7RcCraR6l3Q==
+	t=1797860186;
+	b=089fChJK94NN9T+alIOCrameDhNQiVGVFrMCjgxRQQrpiR65zpP+L2G7zpkRzTfkjtF1
+	 IBV5YdXNEGfDqSS/RQhOtaYi2GPrJwXxcJUA4Ept9/CFXNVLnvd2+02ubTXBoVUnyyL91
+	 Q9mFmcdSYgC60JhWlejgnS1BOGrqLGQ77xMpONenYuAXyN1lgphDSE90jlqI5jIQ0FjyJ
+	 wdoZn4gmoyHmmPrwYtUwu0zQZDB5TBD0w/iExA6u6Efj9GKMgsFnCoPM42Gw+enHM0mo8
+	 gJ4Ni5S13VmTNYY3cRCFhlAQw4O4c6OmZqG9aGgxquk1kJ9PMrr9ZYSjjkoCtfF8Gmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860169;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=x2x9zx4XieLgoB0+Gf0xxhUimvHAVkBewXTheEjQt5A=;
-	b=g8bDHwtILkd5vPyCWz/CwRVgVZHPA7duafvLXMkcFrWBE1QpWU/S6zMml4z5SWUer5Lo
-	 c1hhDYS7XDv9dpPYhc+xfhWKppxTesxhz5v4uLPDzHGvZTHPd+HSQWGFb94xF1v36WuyQ
-	 uVIQ6BG0qr2i6TeIK50agLrQ5Lw1i5Sa2O4dnKf0bEmQK87r9LyfHX09kyD9u9fc8Y9iw
-	 OILEWM0UDa1KPLJXn25sSpxDZV25JYkkbTtzyHfKX52AoPbaPRgkiVm1U39GjZxiYvTtt
-	 9TRyDVKzGvrhEF1/CqiL2rAKkQlSFnSNgrdDnEw7V49FYvLJNGGXCPRwuVkQAPilB8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860186;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xlInuo89nJnP2xLytL3/CINy1m/dd+P2ooT345KWLBM=;
+	b=pa/Btkl8CldXDgeWH+FO0/iyAESdpgTuNFOZ7jA4OgqJ53UJvVK66RKFuRNciXt5DmX5
+	 r4r91hX7f2mh6n0tGOdl8qge4lFjtH9hRdPzUecgnAaf6xoPFouWDYIWFJuf+l1ECSXG6
+	 IT8GJUcxYmtYm8g5EEh3w6ZFba90Ayj8rdMBFRhauIp2WBvw7NOyZFhaSt3akAk9UxPOf
+	 w8PjtDj8sau6Mq1Ubwyapied0s0LrrGcZRfLmoPe3DcPztAv8RwlrJ1MV+vIAdBJghkcB
+	 u1tDmKY097254KDM6xzu6LEs9hX8dJQkR38GftdXnRiKKWNBfK5s1xbUhSq3ohKYqmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EnF5uIsE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iN8fEAUZ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6sJBguv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5AD606A697
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F5AD606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8D8606A681;
+	Mon, 21 Dec 2026 13:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EnF5uIsE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iN8fEAUZ
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV61J1289315
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:36:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	x2x9zx4XieLgoB0+Gf0xxhUimvHAVkBewXTheEjQt5A=; b=EnF5uIsEJT2ZxBlr
-	1P8iQzoCh2NOkv83yT4klnzF3SfN/evXC+9EvDtkBB05aXGlE0N4MgthYn1S2+s+
-	Ovu0c5iMnR/k24r3QYIviYgA8fREZ3fcVi+oCq4HO6KO1oBWZJJxlEzY9pp2oPuI
-	BWBJS4jcG69PTvjslskCJRaiTuhpqj6Z8JrAtnwmLE73J6hg7pRKfolgTfTWFq/R
-	LU744m+AglSHM7HAGQaQ6DslC345sq65YkxQyaEp6RD4iYdJoSXNO86y3bynlD/d
-	6WWFb1CsM4EnAj7krvjIiEQuYmcsQKMuPL/9DiabuAyWeSZFYswznjt349JEOfw4
-	N3S/sA==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com [209.85.222.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq0vx8xn5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:36:03 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id a1e0cc1a2514c-9a19edb7931so78632241.2
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:36:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797860163; x=1798464963; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x2x9zx4XieLgoB0+Gf0xxhUimvHAVkBewXTheEjQt5A=;
-        b=iN8fEAUZE576XWKUkC6dBMKD7I1x05PmzC7+OHFY8N3Ooa+38aFUsdIB3x+lQG0Ylc
-         odUZ2CUIkGWSUmTvKv27pgaqJsIsVWWPiCpwuxrJaytMn8ULaNQ3iS+NfNdaD4InRtry
-         uukZTeuMQfevOjfYOuiuIyYfaXmgv8o56SccpI3g+H76JPqW54zb4uWnsF4eQ4sQ7/fc
-         T9JB+H0Ym8NYBMX8tqNoJHnVTY2W260kE2g83cC1rnOOW6DgEXeLvmsmRRrqlTmmxJUO
-         BS0Ojec0hvPX/7Cak/F1dQbweQ0iB+Xc038dBUjoS0lcZFz1nHtooAxByCsnrZvsUoKG
-         TgNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860163; x=1798464963;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x2x9zx4XieLgoB0+Gf0xxhUimvHAVkBewXTheEjQt5A=;
-        b=w9IohR6xIxFr9TJEm6WOrpDHXm9uZ5gFWf1g4UXpy2tW520yMAkpnEDK2apZt3ZNc4
-         Vpj8IlyXG8FFthg3mT/A6tuRdqgqQsk9F/3cl+SiBwlrbf35njaHKet4Q6cnTT6JGP/y
-         9f3vWiE3cdKk2WAEh0GQPMbwX8Kn9aHJSRy8yihx8Z7th6XlvCtx1eqHFM8wbFpVIgUf
-         RphyiiQ+9zbS3oc2Z2RfZmghFEWWE7nuTiaH8rlX3EeMr6vWu+lJTi7tdQ6i9KRAvwaT
-         3hpVdGj53oh2DlrVScCziO33pN8z7cJNYaYoXTf1mZq45+V8W9YzRCfsf9yzz96F0jvt
-         I1WA==
-X-Forwarded-Encrypted: i=1; AL+hErHCn+3HsLP8nZ0wqsbkXgjITcW22Ri3y5FWRDDxPIQXco0d+QaCbl+1MHSb/IY9qfFLsQKC+YjOCvEt@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXA5nKGrNqD8YIpKTYd66CGEDiz8dsy8SelfCgQwS/R/HVl6Zv
-	iZUVFfI32m+cBlYR57glD3uKlaJNuglySDDA5UUdLX0oDCOuc559/nYuiMOwrCES2ckr2QJHAfW
-	Tw3518B8dI7Uy546WMP0zS9eiZcAeTwp8JfBmnT7N3bDt7MyNqt5OgZUmOse9EK6N
-X-Gm-Gg: AZFdTZfBNHANPg2vRlkg8mFAWxaawO8VkeTqy0XZWfQgem+A0+0dFDlEZ82y5iIi96p
-	mzErE729dx8wkxncMTzwAhSg+axR7uKkjeq3fhwnFvOG0DvoIRsCdT6l7lDItTb0SPDoB6uQJHf
-	PHpZlRRuWS2iNduHkSbBee43tq/7Ci3e2kSbmmx0Zn0Tri0eTUWrlt5UvwiziIiURFNcIJmP3Le
-	gYfC9TxYj9PWworfbVJ6fd3jtRUMSY00wVtRj9Ov5R8s7SzcpcUruP4KCD3StluOFJSL8ijYrXV
-	qK6cjNh+ArKxdLjNrAq5OaG9CygXTldrvBzNNFFh1jhTTGmoby2cusQ+fkUPMr9bO8/2EZYFUbw
-	06mko1ArAWrj13bJlSAukQ04FB9Iv/WoFuzDb3r1FJBepJbkfYNtFE4KtLwE52uutBp+B3lGih0
-	U5GjfUjA==
-X-Received: by 2002:a05:6122:4a1b:10b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f1d8796909mr1932193e0c.0.1797860162622;
-        Mon, 21 Dec 2026 05:36:02 -0800 (PST)
-X-Received: by 2002:a05:6122:4a1b:10b0:5f0:4838:5672 with SMTP id 71dfb90a1353d-5f1d8796909mr1932170e0c.0.1797860162233;
-        Mon, 21 Dec 2026 05:36:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm174252866b.52.2026.12.21.05.35.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:36:01 -0800 (PST)
-Message-ID: <35faf52a-1c51-464f-8f1e-dda3689db0ba@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 14:35:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6sJBguv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38C321F000DA;
+	Mon, 21 Dec 2026 13:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797860186;
+	bh=xlInuo89nJnP2xLytL3/CINy1m/dd+P2ooT345KWLBM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l6sJBguvrpuiWzpYLeQI6Tz7gTyVp9mon9Wh1bP5ld3sLfO1ERXt3VV7uxvqgyP3H
+	 gPPiAL5k0vf6Qwspwe9m/8JYQlZ1S1i2nEMMzz7WQgtHfF2Ttbj+muPzGtGiGoECKb
+	 YT0yosZSFY25gVkpBMpMrx7LzZM1nYVtlp/X18QU9t53hfO9j8PJbqXnxZzShBr0/T
+	 eKiQbM84pmoETR5DxuSOQf9BaLyXz08RviPRAWrlbdMnID4nzRMyCu9HFP5Xx8nFqC
+	 J2+qm2fmwJsMvWaTM8cUN+u5rBC/nW6M649+k5Klsc27dqPzoA8Te0e/iCPp9ukFB7
+	 m09UodNjFtLiw==
+Message-ID: <sashiko-outbox-281712@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/4] mfd: sec: Skip IRQ handling during sleep without
+ an IRQ chip
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+ <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,68 +61,49 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] arm64: dts: qcom: monaco-arduino-monza: Add camera
- reset pinctrl
-To: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-        Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org,
-        Suresh Vankadara <svankada@qti.qualcomm.com>,
-        Vikram Sharma <vikram.sharma@oss.qualcomm.com>
-References: <20261218-monza_sensor-v1-0-b2bc4891c1fc@oss.qualcomm.com>
- <20261218-monza_sensor-v1-1-b2bc4891c1fc@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-monza_sensor-v1-1-b2bc4891c1fc@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX3qbjPkxq1Uwv
- QfxxVFJj2feDLdASIrjPNYKLLNGpcfYSAFQK6uZ14tuwhd1YA8L9ztNhRqP1/qISWBHo7vP26J+
- 1q96WMjMjIQJB22IF4jlkLzEpoAf0HM=
-X-Authority-Analysis: v=2.4 cv=a6qlZkSF c=1 sm=1 tr=0 ts=6b292b43 cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=SlmTgtfvocr4oP7HvWAA:9 a=QEXdDO2ut3YA:10
- a=o1xkdb1NAhiiM49bd1HK:22
-X-Proofpoint-GUID: Rqp3H16douAX0diDlNH1UoNVn5ppvstV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX+WLy98T38lrl
- 4tmKyjYUkr60TY9ObptbdfydnvPcVX+xOqDIVFofRNcoXZTE4Ime3CBf01/jV7ZXCtTQW9Ssd3k
- bjBwn1A8WwZqr7zhNzHh7ezOZXfAGuJJUNiQqke+I1KgBkXgmnUPJy8+g26BBMPe1J4EqxQaV0r
- Jy7iD+i/Nm44S6KQqAyQu6fsNUe2yMABwPQ51Jj8vH3DwqKKd3cEPxzz9bjPzAiwrv9czXx6WdQ
- KckP62tgpQz6I6kPkuPRIEjThaMHJ46bzQL8mPD8eE+MnBmec/Wis4oLtxXCNJiphRmBzISMHjV
- vcML3qqLqieOvO0CUaiG6Jf+hjo0WgCth4u7OfBf2u91M/BmYwMBgmwrdJ2M6cw7Wu3gvBkr8dG
- E4jolvlgS7d7gWuf4p2Ab7f5URt7gfRAK3pzm9XQklC3G+9jND0rCcDSyjtc1ROOJFV4W7Hqnhp
- CiECPyI3cjX3KA/YpKg==
-X-Proofpoint-ORIG-GUID: Rqp3H16douAX0diDlNH1UoNVn5ppvstV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210032
+Date: Mon, 21 Dec 2026 13:36:25 +0000
 
-On 12/18/26 7:40 AM, Nihal Kumar Gupta wrote:
-> Monaco Arduino Monza exposes three flat camera connectors, each with a
-> dedicated camera reset line.
-> 
-> Add pinctrl states for the three camera reset GPIOs so camera sensor
-> overlays can reference the board-level reset pins.
-> 
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: sec: inaccurate Fixes trailer and commit message
+  explanation
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit 0e7462e8e336f36ad5eb45de6880e022515e0d74
+Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Konrad
+> mfd: sec: Skip IRQ handling during sleep without an IRQ chip
+>
+> S2DOS05 was added without an IRQ chip. Its probe could succeed
+> without an interrupt because the driver ignored the result of
+> sec_irq_init(). The suspend and resume callbacks still operated on
+> IRQ 0. Returning NULL explicitly for S2DOS05 later allowed the same
+> callbacks to mask a supplied interrupt that the driver never owned.
+>
+> Clear the saved IRQ number when no IRQ chip was registered and skip
+> both the wake and interrupt operations in that case.
+>
+> Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+
+[Severity: Low]
+As reported by Krzysztof Kozlowski on v3 [1], does the Fixes tag point to
+the right commit?  bf231e5febcf ("mfd: sec-core: Add support for the
+Samsung s2dos05") did not touch sec_irq_init() or the sleep callbacks, and
+citing it omits affected pre-2024 LTS kernels such as 6.1.y and 6.6.y.
+
+Unguarded sleep IRQ calls on sec_pmic->irq were introduced by f6d6daaf9b52
+("mfd: sec: Add PM ops and make it a wake up source"), while the explicit
+early return for S2DOS05 in sec_irq_init() came in fcc7f3b675b2 ("mfd:
+sec-irq: s2dos05 doesn't support interrupts").  Updating the Fixes tag to
+the former (optionally alongside the latter) would fix stable tracking.
+
+Also, probing S2DOS05 without an interrupt succeeded because sec_irq_init()
+returned 0 when !sec_pmic->irq, not because sec_pmic_probe() ignored its
+return value (that only hid -EINVAL when an IRQ was supplied).
+
+[1] https://lore.kernel.org/r/20261221-debonair-voracious-guppy-3f323f@quoll
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-regulator-=
+s2mpb02-v4-0-23b95da1b2c9@gmail.com?part=3D1
