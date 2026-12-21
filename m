@@ -1,84 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887956;
-	b=X4/GNfy05isGI1RPfp1NjNX7FJXyvsaish/sRs+w8FYQAb1ZyOUEX+VjwcfQhf25mJDa
-	 ZVUSDldhzCbWYGUUrr+YX9SRNqVaLK/+qdRHUbrAatmgwHjT1J6th6XJ6RbYcWM3dKxa6
-	 qtxj3DIyfdC+4tzdXc0p0yGvIuD2TZFHxCdURUJlftMbMqipphvpHEvWfNVi1kO9iZnHQ
-	 YPSf3tTB0hZwYscFhrjA48hJevuWXubfMwbw+sF7pTdyHtzQ1Wt6gUApjpsPHMHigWol6
-	 sNYS8SXBXcW0OLesRoNPwpFNptMHFGLtloIe9sNZsHQCNuo1UZAvMfhAv/KuGXBxSsw==
+	t=1797888526;
+	b=y++KlU61IMn673dqNP4/LGonGF5YrEca/ARS+ntguaBgv2+xAyArEbQMV61K4H9KJ9JU
+	 nW5DHlTOg0p5CCP3/Hwxg2QDlk9ZNTzv7qUnPaLcuEWSayXx50pKbLwhjc/0NqzXx5N2C
+	 pRVN0UX+sPvJWHHvUefggioKqAa/D5Eid7Zz70HaBUohN5svxKBUEUkMeCOMUtM+Q3KT1
+	 kAQLlYojijyQVfRwi/fI6X/4/gOorVEnSQ2k7MJ4ucF3zHDpEPwFEyO2U0miCP2/aRUsE
+	 1gBoa0IQmYCatygWQbM2yPcENcV/SN68okcNXicWnrNU1cSf5JTVpmWR7j3u5rrbaTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887956;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=TZNNPaIN+1Y7mrDOps2jvDqiq+61l7/CORzB7PJ5HFU=;
-	b=jGP2zcuaW2BnYvPEWjk29MZvVRyOm1N8No7h1yyGku6uzwo0a9YDQAvj+nzPy19SQeKd
-	 HXu1uHn1R14muhJoCxKoBpuRgiqGUF2ZGxXBbGh4SJ1e5Fmg65vasuU51iRfRL+8lNOQ5
-	 Mpp01zbamwIYsEdswuP/dOsbrwJwHG38BT9e5s5UOo373kCtIy40/u02HeWH5wjpzCfyc
-	 3ZnKMU2z+wWbET9FXjUlfEoXOVSO/WAv3+G86JVR0aUwOj+CwbziyCNWjBFDt0FneLVSt
-	 A5Fjtl4auKzkwy21AUmDxB/hdR9A50Nk9Fr97XTsJ8IzaaT88eoowrQEMrzUbBW+LBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888526;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9dziPGDk9ign0yiAyQizz0ORvc/m+8SNqe9ynZ9tll4=;
+	b=rtFesUMR9mEWwZvJKVsYyLV1qUoayXRgDZJRycHoWnygGpfQ0dtTFaUFEITyNLFNXHVN
+	 X8pQoB2eMzq0zwj1PlIagIo5FXxdm8LSl4FMwJBB7D4WXpIAR0YcoSpO8fVk06u2ORUhQ
+	 0GOJgYwcqutDN3k4IKERwY64nJcDym8NJ5KRQvmjTVNbmV/Iwwxhw4nyS91YHgJAEATxX
+	 e3gFfsBWuHwMRQ5pfbqrm0oRuSP2SGJtJM/Rw29ywHxrfykuGEwLyv3pR36l5CY7W+Va8
+	 T+D84TMTGZWk/+wpHldGynTBFU0sQVgbXgEX+ieKy9b+XzIM1z/3B61U7CRTYekceaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gXyQzuFX;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzDkMeYX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9851B606A334;
-	Mon, 21 Dec 2026 21:19:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9851B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C151F606A692
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 21:28:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gXyQzuFX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797887955; x=1829423955;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=TZNNPaIN+1Y7mrDOps2jvDqiq+61l7/CORzB7PJ5HFU=;
-  b=gXyQzuFX5uj8bq6oyGv4aswY/YDKS+KeYu1ZbCgDx8wo+JlZi+dmQxwe
-   BiCCxKajXfpjcAgw+iQoC4hJpYridAFzttd5RoowiopnhkfX+GcLm2WJX
-   JAoh/tMcHl3nY00aFKIHwVEGQfL+PNw6HMW91YyB0YhjQe4e8H9s+ggKl
-   v0BeEOkXirSfZDm6E6aSzq4MtmF9R40oX0EUFydhLPRTJ2tWGBEhWAwFH
-   kTD3hhsjuTacAwLQPeBAdaQSKuVYaHrM9IMWpXYK2zmOpgobDge0+mrm4
-   YQjRszSYqVQ7hiTBxDoeXjobwsFM47FY63pTloLnoYs825eZwvBR+DmWG
-   w==;
-X-CSE-ConnectionGUID: Z9K4DowzR+SHUrHFaFOzGQ==
-X-CSE-MsgGUID: pBoHI3ZWTkWC8nNQ9cq+Ag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6982451"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6982451"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:15 -0800
-X-CSE-ConnectionGUID: ofgMDlvKQNWbnpPsjZGjUQ==
-X-CSE-MsgGUID: KBaDzfOQRqGfmBjIDTkpVw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="20808659"
-Received: from gklab-103a-129.igk.intel.com ([10.91.103.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 13:19:13 -0800
-From: Dawid Glazik <dawid.glazik@linux.intel.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	maciej.lawniczak@intel.com,
-	Dawid Glazik <dawid.glazik@linux.intel.com>
-Subject: [PATCH 2/3] ARM: dts: aspeed: jncrp: Enable video engine and USB virtual hub
-Date: Mon, 21 Dec 2026 23:09:27 +0100
-Message-ID: <81e0bb10a1db226ab0b0f08d24c249b8ed14835c.1797890769.git.dawid.glazik@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797890769.git.dawid.glazik@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzDkMeYX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7571F000DD;
+	Mon, 21 Dec 2026 21:28:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888526;
+	bh=9dziPGDk9ign0yiAyQizz0ORvc/m+8SNqe9ynZ9tll4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AzDkMeYXJACcKhE37j+VbGHuinKxY3aA5E2MITQkh3m5yR9WWW/4qBBHlVKLkIrk4
+	 9jCp8Z7XDTWRosHmRAoQWWrv2cHwl3njxnRoL34wQnd86YUD/Kqs3Rfk65d6uRRvHo
+	 QzuofBbnTnxVxqAmAwi2NXs0cIHr5gxk4s23rAjoAJC4bAgQPZHOnZ1K72a9HDvjeS
+	 4Plb2iSja/T9v2HITYlV/LBDBRzK6DeLclYo1tK74lIZOy/bP6Sc6wi7JaNAvpxjnJ
+	 xOd18uVroFmvr4VypGvDxVIp+yK/xZor8qj8WYhQQCKcPKstN/7bYxh+nngyRtwLME
+	 c7sOLVqZmlPnA==
+Message-ID: <sashiko-outbox-283342@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] ARM: dts: aspeed: jncrp: Add host BIOS SPI flash
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dawid Glazik" <dawid.glazik@linux.intel.com>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <ecd44fd4b62a07bb0d34b5c580cb1820fd4f50b8.1797890769.git.dawid.glazik@linux.intel.com>
 References: <cover.1797890769.git.dawid.glazik@linux.intel.com>
+ <ecd44fd4b62a07bb0d34b5c580cb1820fd4f50b8.1797890769.git.dawid.glazik@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -88,55 +60,70 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Technology Poland sp. z o.o. - ul. Slowackiego 173, 80-298 Gdansk - KRS 101882 - NIP 957-07-52-316
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 21:28:45 +0000
 
-Reserve 32 MiB of CMA memory for the video engine and enable the video
-engine and the USB virtual hub, used for KVM over IP.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] ARM: dts: aspeed: overlapping SPI1 and QSPI1 pinctrl groups
+  in spi1
+- [Low] ARM: dts: aspeed: unused pinctrl_spi1cs1_default claimed in spi1
+--
 
-Signed-off-by: Dawid Glazik <dawid.glazik@linux.intel.com>
----
- .../dts/aspeed/aspeed-bmc-intel-jncrp.dts     | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+commit c7a88cce81419fb86df9af9e59a472d6f9a5061b
+Author: Dawid Glazik <dawid.glazik@linux.intel.com>
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-index 1e85a22c2a33..8eae2b91feac 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
-@@ -41,6 +41,19 @@ memory@80000000 {
- 		device_type = "memory";
- 		reg = <0x80000000 0x40000000>;
- 	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		video_engine_memory: jpegbuffer {
-+			compatible = "shared-dma-pool";
-+			alignment = <0x01000000>;
-+			reusable;
-+			size = <0x02000000>; /* 32M */
-+		};
-+	};
- };
- 
- &fmc {
-@@ -312,3 +325,13 @@ &uart5 {
- &uart_routing {
- 	status = "okay";
- };
-+
-+&vhub {
-+	status = "okay";
-+};
-+
-+&video {
-+	memory-region = <&video_engine_memory>;
-+
-+	status = "okay";
-+};
--- 
-2.43.0
+ARM: dts: aspeed: jncrp: Add host BIOS SPI flash
 
+This commit enables the SPI1 controller on the Intel JNCRP BMC and
+describes the attached host BIOS SPI-NOR flash device.
+
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts b/arch/a=
+rm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+> index 8eae2b91feacd..3cdb90ff999ae 100644
+> --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+> +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+> @@ -300,6 +300,25 @@ &sgpiom0 {
+>  	status =3D "okay";
+>  };
+> =20
+> +&spi1 {
+> +	pinctrl-0 =3D <&pinctrl_spi1_default>, <&pinctrl_spi1cs1_default>,
+> +		    <&pinctrl_qspi1_default>;
+
+[Severity: Medium]
+Should pinctrl-0 list both pinctrl_spi1_default and pinctrl_qspi1_default?
+
+In drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c, group QSPI1 is a superset of
+group SPI1, claiming pins AB11, AC11, and AA11 twice.  pin_request() raises
+desc->mux_usecount to 2 and pinmux_enable_setting() overwrites
+desc->mux_setting with the QSPI1 setting.
+
+On probe deferral or unbind, pinctrl_free() disables SPI1 first, where
+pinmux_disable_setting() skips pin_free() due to the mismatch.  Disabling
+QSPI1 then only decrements mux_usecount to 1, leaving pin ownership leaked
+and desc->mux_setting pointing at freed memory.
+
+Reading debugfs pinmux-pins in pinmux_pins_show() then triggers a
+use-after-free.  Because flash@0 uses dual-I/O bus widths (<2>),
+pinctrl_qspi1_default also unnecessarily muxes pins AD11 and AF10 and can
+likely be dropped (or pinctrl_spi1_default dropped if quad-SPI is intended).
+
+> +	pinctrl-names =3D "default";
+> +
+> +	status =3D "okay";
+> +
+> +	flash@0 {
+> +		compatible =3D "jedec,spi-nor";
+> +		reg =3D <0>;
+
+[Severity: Low]
+Is pinctrl_spi1cs1_default needed when only flash@0 is defined?
+
+Only chip select 0 is present, so aspeed_spi_probe() leaves CS1 unused, yet
+pinctrl_spi1cs1_default muxes ball AC10 (GPIOZ0) to SPI1CS1 under strict
+pinmuxing and blocks GPIO use.  Unless a CS1 child node is missing, this
+pinctrl entry can be removed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797890769.gi=
+t.dawid.glazik@linux.intel.com?part=3D3
