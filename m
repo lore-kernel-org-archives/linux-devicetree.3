@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797859665;
-	b=YGoVOYMt14P4TMZQRBRm/XIGTnRpLxLZALVcAH8lcY4ncSCPwcvquJ7Tfl9pA0bTYW0u
-	 UxYyFznlYxX6yr9ZWENGXDyeL5OqPoZLKPvofSz0D65n8qZQCdcUZHtZtKngEQzp+jeIY
-	 Fbu7ZXhSPBJjPi88WAyych/oRpVVhaaYMVCGKE4evyZupr/wPOeQCxywwhSLokJY9l29Y
-	 WYNNVjWGE1rt4v72gDcwXtIQAN5/HzK06ZXQPAjhvYjHhCPgu6O83HnIco059u3kFqnA+
-	 SQjWrlxUUxPNRe+fguOd2VQEj/JTlSJ3vGgfXWndVGV+TiaNOCGfplpHv2bYaXIxtrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859665;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pphthEkNT95oIeJxjhuwwL3D6uj/qLwaEv4pu6dOa0I=;
-	b=lGjBwDOWwKw0OZGI98O9WHt+ELbet0lbVpHstDTO0Pqu+DEtUwl1k1xSD7F1EPqtDyD9
-	 OwRNyU8MSWLrhl8CNEniR1mPCBomBM2uSWuIWybZ4eAiz9Q0JozrQ5hcQFq6xHJEqzlSt
-	 L5pJQsLnVGx4EefepR2Mo9EskIflvEwXN4iUHIGobHhbiU7eUIzBZvd6hIkjXPHH8tVN9
-	 IJrfdvQSoA2yIH7/SaFm8JVpioR49xMcXxEkJs3cOjEJo/ep8F+2YZFqTuU+e6sUkF/Sx
-	 UMtY+bLI45jtrkwS8sYYRfH8OOBLE4ZGHrpYhcGrZt0tOwNDVGKWXHhj9TvZwd+LYkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJg+CQu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797859841;
+	b=PLxGGT4HVBcYLnGR0hRhFVDiRfiQKmTb+SzIBZskaGEiOChK5482295TzwLcOVNoSoGi
+	 6Sx1baT/zYAi7ZKnslz8Xcs+nKmmPVs/t6OuuBHq5G7OGUTRPydqssg6l6DfW6kWIX1Sk
+	 ySd2asdakRUgJ508/p5istv9sSJBkbb8Ty6nsgA7+09GC2kdGRs4BWFL4KCyA1tVrlIks
+	 2XMXLjY/w4Fkw1X3LvV34Lfu1Y0zpkYbjiVVoeBgQW3ngbd47tbwGqVrHpMFCLcqGootw
+	 kGNwrr9SX34L0uh4zZJx4vBQXzKEtkba11nhBF2f6n/CD7Dwch1Qb40+qLZmB9BVhxg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859841;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Jd5WRzWRdkmBKlDGLl0ZPBfvKBrLJmfclQUlK1N/8eQ=;
+	b=AWn6R3q9t9Tmqy5qlTlQ54/zlyx4G+c2DL2pObqkMIHJzwmh4GVRWFwwghU97SM9m0ZC
+	 Wku528gmkaE/oOYMZ4CbSb8aQiIsxJCywfmI6pn0UHQ+lHsV6CuzKGg8HTF5G4LYUYKMe
+	 anxUinFlVkBX8XY/Y6OMrFvhS/dUd7Nw19sx3pjA6VYiTHFQn5Z5esSdR7cDsqwkxyhEH
+	 lt8QMxtdbD7g9nRFShkmZ+LgwJvHlkzQ3OuAOOG6d5kNmfw16x0e8+G44C26NWv9xjM9w
+	 aNIelBbliF/JUP2fvc8AvSLkzH+xLpoklX4sXuJKFtto0RYusBo5riRj1Gtm6zp4zgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouRthwv;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9553B606A6B4;
-	Mon, 21 Dec 2026 13:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B3C606A68A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iOJg+CQu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859665;
-	b=2vwshXUE8Ut7yUgUl8wca8JegzJsV9WBlqNolbZTcnm4quslhlsyJS+3GRZBzSXzZP2m
-	 Qvf1J3Kqo2eslJkH/u+a67EZQUGBvPq+EXZx2KZOK8iQj+VXANI9UsCt0yI0MdNGAazk2
-	 EIB5/DyLqId8qrUy5brQKf679M0NFApPlJquj6Nf9ZptI7JmZ2/KDrffE9OaKuZ7MecBY
-	 1m6kOho8JiL8IWmhNxgoUQKF4RJuJN2Hm1+oFgPEN0cvqV6QH8sE9DFrOnC6WOcWI1lwf
-	 t6wOGVdQV/D/WR5E34F6gaqgFG7ZsxQAKJ7Qufa04GfzOJccyv8pMT4Rsawz6Z2+Ktg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859665;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pphthEkNT95oIeJxjhuwwL3D6uj/qLwaEv4pu6dOa0I=;
-	b=E7+7Xkrz1flAwK1lzl1268AI9huR5XNsSxnisyHHrZE4DNZ8Dk/Z1r2nJNRlJerO2Wi7
-	 CpL7QhZaXgqPzqn/EJpTvUj77X9tAwwONrPvULUe8RNFfIsxj0A7jnP+5uZysGa3RC+7v
-	 mSqxkF+xuhCcBuipjCJ+Bi13qbOw6USqCY0JWyYovo73LRNU3txwGrd180XaGPS6yostW
-	 g31nPP9hxh8bXVms1Bcq0E2A+T6BqZor0pKh0bHqaGCIHIlFv2+o/AyslMjPcyGkAcBFo
-	 2+XC/JlRvIV3INIhr1dgmzAZuT8ScTErwhwv817wGYFmqFkFRqk3IXiuy4S9gaAs32w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAD251F008B3;
-	Mon, 21 Dec 2026 13:27:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouRthwv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B17D1F000E4;
+	Mon, 21 Dec 2026 13:30:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859665;
-	bh=pphthEkNT95oIeJxjhuwwL3D6uj/qLwaEv4pu6dOa0I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iOJg+CQujORKEkV0yzKS6hDkqOKKsYaGOlmcJgzq3vqIThSk8U3J2c9yZjz58dzgW
-	 HNwz652ewSZ6k134cIOtJupantZZ5vYe1Uw1UVN7DcZxkKD5k65KJc2jUvMHuqV3Yy
-	 0hTFbIHEejwulf7QiyuMexqJdoW+QGXnqx10EvxcrlQ1OGZtFnLoKdYyNcgmQUAwjS
-	 buzi5nATvzrR4mtBy861hpvfKWEN31RBe8pHVY9gS16Ic7EY/OAEsmDSkXF9HDHRqp
-	 HVnaNX2ql6gPPyebMUD3UJMyUHYS4Qsu7CfOpURS9VL1U+Jgex4heIq8ZXpFxyEcyH
-	 H9w82QigFh3cA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A8E9562A6;
-	Mon, 21 Dec 2026 13:27:43 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:27:43 +0000
-Subject: [PATCH v4 2/5] phy: samsung-usb2: Serialize power callbacks with a
- mutex
+	s=k20260515; t=1797859841;
+	bh=Jd5WRzWRdkmBKlDGLl0ZPBfvKBrLJmfclQUlK1N/8eQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EouRthwv0l7AqLlpoC5Vth7ER+o4cn64i9iVl5NVjYH8+Nnrj/LoD1I7uxKrXajUR
+	 ZNGLMV8No1Rnex05yn2KimzfTd9dyb9D5M49sgvoOc7jwrSw9PEj0HMg1k/VKW5FwS
+	 FTdZrC9JXePt5GsNW829s2n6rdRs+bqqw2EqcRmkft0FARiv0T+RStWpmsUucie0QU
+	 pnaut+d/QKGFafnl55aIIyndrxJ1QPR8E1vU0UFl1PFS1x8GLwB5ETr2n/RfCBNv6Z
+	 7oEg3QT5MfhVDmOcMIureNDqgTML/q8pmyciyImcNDvkq50lx9OfeGQm0HCsYQG7Pg
+	 rl0GzTRM/V1yw==
+Message-ID: <sashiko-outbox-281691@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
+ controller
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Viken Dadhaniya" <viken.dadhaniya@oss.qualcomm.com>
+Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
+References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
+ <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,116 +62,95 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-2-322e6107aad7@gmail.com>
-References: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
-In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
-To: robh@kernel.org, s.nawrocki@samsung.com, krzk+dt@kernel.org, 
- vkoul@kernel.org, conor+dt@kernel.org, peter.griffin@linaro.org
-Cc: linux-kernel@vger.kernel.org, alim.akhtar@samsung.com, 
- m.szyprowski@samsung.com, mani@kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- neil.armstrong@linaro.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859661; l=2747;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=HRYxxx+dKuIt3exwHRD09YfNotxyDZegoA6QAxxflkQ=;
- b=UroLt6Fk+V3VO/+kT8tMPvDO8TH0M2STx8fxKDi1eltJ1tRtK+v3tAqpN1r+gB4AIm0/9Y2or
- mgguEoJiE93Be8FMbhoVfIFK/iNOCrYlMPhFAeOFa0aYH5ggWJXXjCA
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 13:30:40 +0000
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: i3c: clocks and interconnects omit dedicated
+  IBI_C resources
+- [Low] dt-bindings: i3c: schema requires interrupts-extended instead of
+  interrupts
+--
 
-PHY instances share registers, so power sequences need serialization
-across instances. The generic PHY core invokes these callbacks in
-sleepable context and the driver already prepares clocks and enables
-regulators there. Use a mutex to let a PHY sleep while its signals
-settle without allowing another instance to change the registers.
+commit b55a09d919ae511fe46d700b8ec9688d7b4f4e83
+Author: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/phy/samsung/phy-samsung-usb2.c | 12 ++++++------
- drivers/phy/samsung/phy-samsung-usb2.h |  5 +++--
- 2 files changed, 9 insertions(+), 8 deletions(-)
+dt-bindings: i3c: Add support for Qualcomm I3C controller
 
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
-index 307d33a..1d2d364 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.c
-+++ b/drivers/phy/samsung/phy-samsung-usb2.c
-@@ -12,7 +12,7 @@
- #include <linux/of.h>
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
--#include <linux/spinlock.h>
-+#include <linux/mutex.h>
- #include "phy-samsung-usb2.h"
- 
- static int samsung_usb2_phy_power_on(struct phy *phy)
-@@ -37,9 +37,9 @@ static int samsung_usb2_phy_power_on(struct phy *phy)
- 	if (ret)
- 		goto err_instance_clk;
- 	if (inst->cfg->power_on) {
--		spin_lock(&drv->lock);
-+		mutex_lock(&drv->lock);
- 		ret = inst->cfg->power_on(inst);
--		spin_unlock(&drv->lock);
-+		mutex_unlock(&drv->lock);
- 		if (ret)
- 			goto err_power_on;
- 	}
-@@ -66,9 +66,9 @@ static int samsung_usb2_phy_power_off(struct phy *phy)
- 	dev_dbg(drv->dev, "Request to power_off \"%s\" usb phy\n",
- 		inst->cfg->label);
- 	if (inst->cfg->power_off) {
--		spin_lock(&drv->lock);
-+		mutex_lock(&drv->lock);
- 		ret = inst->cfg->power_off(inst);
--		spin_unlock(&drv->lock);
-+		mutex_unlock(&drv->lock);
- 		if (ret)
- 			return ret;
- 	}
-@@ -162,7 +162,7 @@ static int samsung_usb2_phy_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	dev_set_drvdata(dev, drv);
--	spin_lock_init(&drv->lock);
-+	mutex_init(&drv->lock);
- 
- 	drv->cfg = cfg;
- 	drv->dev = dev;
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
-index ebaf43b..e5d8832 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.h
-+++ b/drivers/phy/samsung/phy-samsung-usb2.h
-@@ -13,7 +13,7 @@
- #include <linux/phy/phy.h>
- #include <linux/device.h>
- #include <linux/regmap.h>
--#include <linux/spinlock.h>
-+#include <linux/mutex.h>
- #include <linux/regulator/consumer.h>
- 
- #define KHZ 1000
-@@ -42,7 +42,8 @@ struct samsung_usb2_phy_driver {
- 	void __iomem *reg_phy;
- 	struct regmap *reg_pmu;
- 	struct regmap *reg_sys;
--	spinlock_t lock;
-+	/* Serialize PHY register sequences shared by all instances. */
-+	struct mutex lock;
- 	struct samsung_usb2_phy_instance instances[];
- };
- 
+This commit adds the devicetree binding schema for the Qualcomm
+GENI-based I3C controller and registers i3c child nodes in the QUP
+wrapper binding.
 
--- 
-2.56.1
+> diff --git a/Documentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml b/D=
+ocumentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml
+> new file mode 100644
+> index 0000000000000..70716ef11d69b
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml
+> @@ -0,0 +1,120 @@
 
+[ ... ]
 
+> +  reg:
+> +    items:
+> +      - description: SE (Serial Engine) register address space
+> +      - description: IBI controller (IBI_C) register address space
+> +
+> +  clocks:
+> +    maxItems: 1
+
+[Severity: Medium]
+Should clocks and interconnects allow the dedicated IBI_C resources?
+
+The schema mandates the IBI_C register space in reg, but caps clocks at
+one entry and restricts interconnects and interconnect-names to the three
+QUP SE paths (qup-core, qup-config, and qup-memory) under
+unevaluatedProperties: false.
+
+Qualcomm SoCs with IBI_C such as Kaanapali, SM8650, and SM8750 have
+dedicated APSS-voted branch clocks for each IBI_C block (for example
+gcc_qupv3_wrap3_ibi_ctrl_1_clk and gcc_qupv3_wrap_3_ibi_1_ahb_clk in
+drivers/clk/qcom/gcc-kaanapali.c).
+
+None of those clocks are marked CLK_IS_CRITICAL or CLK_IGNORE_UNUSED, so
+clk_disable_unused() can gate them unless claimed in DT, leaving IBI_C
+register accesses unclocked.
+
+Those SoCs also define dedicated config_noc slave endpoints for IBI_C
+(SLAVE_I3C_IBI0_CFG and SLAVE_I3C_IBI1_CFG in
+drivers/interconnect/qcom/kaanapali.c), which cannot be represented with
+the current interconnect-names list.
+
+> +  interrupts-extended:
+> +    minItems: 2
+> +    items:
+> +      - description: Core Serial Engine (SE) IRQ
+> +      - description: IBI controller (IBI_C) manager IRQ
+> +      - description: Optional IBI controller (IBI_C) GPII IRQ
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - interrupts-extended
+> +  - interconnects
+> +  - interconnect-names
+> +
+> +unevaluatedProperties: false
+
+[Severity: Low]
+Should this schema declare and require interrupts instead of
+interrupts-extended?
+
+dtschema automatically allows interrupts-extended with the same item
+constraints whenever interrupts is defined.  Declaring only
+interrupts-extended under unevaluatedProperties: false rejects valid DTS
+nodes whose SE and IBI_C interrupts share one interrupt parent.
+
+The DTS example can still use interrupts-extended.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-i3c-qcom-g=
+eni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com?part=3D1
