@@ -1,63 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856769;
-	b=gJfM6etfRVz2OI3xgZlXq6AbhxKrXr3Yoj0UXjEY53Skao/gJl9Pd8OZ3uyeXfZ5VP95
-	 GrQty1CyVGRic0zIBWxMBKbhP3j2yS2j40bVUq4lJ4tF2UC4d1iMyCi1YWj1uizXWfGNU
-	 wfYaosJ81t4SwkF0WKDLc/kMo+ysYQ0KLLCdTwytw5Wdnw/toi9ncRPJ3OYdfwcljcIOg
-	 TtJ6/c4evRExJIYXshLiyGQc9P6wIB7LO1FivLuZiGBY7n0m2TqsNyMpuwRQu5gB5Qlmk
-	 efuDgjF1X0SNBfSAyvU/IAZ4hW46lWvmGravTIG0Xnk5b/AfxR/DgYGMKWvIjVVdFrg==
+	t=1797856903;
+	b=ZMIH/Y1gIXbeJwxvbZrKlWunhwhFlBCoDe6R5IMQxaXA5qB6HJpLPQBI9DX7B4z85Asc
+	 Mqz7GKmYTDkG6DpQv0b2Y75D6x7T/OTxNgVUc35Hf3GyfwHIhORNZshtS5rlIqyOxW1kH
+	 H9ytwlLaFcpx5q4NoDEJpnjins0C+FQiapsAwFQq/vSFg2bwvPJ2ASV7dxl7q215qt6Ap
+	 ny85We6rr2CDua9C8uCzXOt+dru+FYSQQQxQDWsR5FycWDf8yzrmRwGlVIrKjdp5/zfPE
+	 adPVqgGbgTR7lZf/hDMUJJelPiBnaQbhyJMdyI2rXvKBr33HdvLLGBC/arcuuqYQzDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856769;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:Mime-Version:Content-Transfer-Encoding:X-Mailer:References:
-	 In-Reply-To;
-	bh=1iqxrCsc3NMdCHPFYEbyjwewo7ZSjQOKmsx6PMAixSM=;
-	b=aQqpj+5AEckqZ28trvI5ex3c3mWYFQYyCRof6iHSHDer5bO0fwDWvP6QXOepuJXdEX+U
-	 XLWU0m7CYdMTqUUA1VbiMPMqecRlLT4vPP0O6sCC6ds3M8L7o2xxt92hFlPP/Z4lKGiy3
-	 UVbTujmreHB280lqVbw/Ed28bgdM1vVHxDVh2Y2gWIvqRXemyiE+2T4XqO2RMWy+siOhX
-	 +d8qBzNw8rI01ExMUodQvEIpswWUByW76tYYii4ULoDUgHUjXoTs3WYmBfUxzvUMhD+rX
-	 A+Mb/WldPVZ5TdksvzjAJ6QDAJNJi3NRfTjDpNqqpDjL71lfuI9yfN0bgizZ8Pno22w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797856903;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=aQAfMgv6mreWw1liQHwW6PgzFsTc/UGQFVTqzX+AJSU=;
+	b=4JzVnQ5rvEiz9LPA8tcneyqula2+TFs3clTNxlUFyOjB10babDrJk6jnliuAPbImTolu
+	 Wj5RpNIEXJ9QqqrFD63V5WcV99bHf8wPmXTKX1KnT1U7IU0Zo/xGRsFwVzUR/ziY32qur
+	 EcqixXLcgFKVBTakL5vleQKRrAwvKy9h1PQPBJi9cS+P9WWX/RXT8DFuggCt8hl0iWH4v
+	 sTjDwVKtLkqUf2cIZVCHMHS4sl0oWivo2VsWdz0NBR6YGBY1I0dnSoLB5wvAVE41cz8cV
+	 PlLnlyb1iyUZXq8d9TlMqb2HMDRe8H4Zwku0PBPuwfpUK930avvDC42CVuOmknYkoXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cknow-tech.com;
-	spf=pass smtp.mailfrom=cknow-tech.com;
-	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=gCHgTQ+i;
-	arc=none smtp.remote-ip=95.215.58.116
-Received: from mta1.migadu.com (out-116.mta1.migadu.com [95.215.58.116])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gxXd23mQ;
+	arc=none smtp.remote-ip=156.224.82.184
+Received: from mail-m82184.xmail.ntesmail.com (mail-m82184.xmail.ntesmail.com [156.224.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA0C606A695
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 12:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA0C606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4CC606A31A;
+	Mon, 21 Dec 2026 12:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=gCHgTQ+i
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cq4iAQDrHhJIV7Q8Y7lzxWZV+4CBy488Eq+6oHZK6yM=;
- c=simple/simple; d=cknow-tech.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797856765; v=1; x=1798461565;
- b=gCHgTQ+iIs7zdjQsuoSetu99/Gv/T0EjupRk1hTVos6banv+DYRC+MiGDUcG3tuaF8qbVETR
- yd+a2DTXNTb247RkSvtyjW/9BS+URZiA7mQv9kvokphDsu5aFeEFIjizmWmJXaNezPzmGYoLU7p
- A5WcI7rOmbBV/I4mdOKmIDWW2xljtIoon+Ls+0oGBBxu0K0fZqQBpaHI9KHW15GYUKA+Vvol2Up
- ViAvUhQIFeBTd+9+e23abTeoYhzp5Dqe2h3hBH+uuby6Qr8ZltpxW+7ZM2t+6KxXB5CJyC3x//A
- GnJAXGAHLwQQvIOAKw6aIz6UZv5aBGrw7Pstt3+s535jg==
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 079f320808a4a6e7;
-	Mon, 21 Dec 2026 12:39:25 +0000
-X-Mizu-Trace-ID: 079f320808a4a6e7
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 13:39:23 +0100
-Message-Id: <DNQF1713AMH4.2E6D97ZJDBGXY@cknow-tech.com>
-Cc: <linux-rockchip@lists.infradead.org>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH] arm64: dts: rockchip: rk3568: specify PCIe3 PHY
- firmware
-From: "Diederik de Haas" <diederik@cknow-tech.com>
-To: "Shawn Lin" <shawn.lin@rock-chips.com>, "Heiko Stuebner"
- <heiko@sntech.de>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=gxXd23mQ
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71b2f5ee8;
+	Mon, 21 Dec 2026 20:41:28 +0800 (GMT+08:00)
+Message-ID: <57486e89-4035-4b5d-b328-5652e2574455@rock-chips.com>
+Date: Mon, 21 Dec 2026 20:41:28 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -66,77 +47,193 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.22.1-1-g4d019fac5ade
-References: <20261219064835.907584-1-shawn.lin@rock-chips.com>
-In-Reply-To: <20261219064835.907584-1-shawn.lin@rock-chips.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 4/5] counter: Add rockchip-pwm-capture driver
+To: sashiko-reviews@lists.linux.dev, William Breathitt Gray <wbg@kernel.org>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+ <20261221093424.3662272-5-damon.ding@rock-chips.com>
+ <sashiko-outbox-281362@kernel.org>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <sashiko-outbox-281362@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2989f06f103a8kunm1eb8ebec2180ea
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTB0fVk0ZTEgaTxpLGkxIQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5KVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=gxXd23mQ7ojpzVWdEkZVVkOZ2A0ymrFpr0VXpBLsU1lYzXvG1K7VafHWCeqQabQnvqf39L4bVCeq8gKJfE9Xq4xedhwK+ZlCg/G0IWF/54OQibX7qtljom03Ahk/TzVcW4qLSy/vTo9CoHw6jnscCix5pUwfkEY4aAYhNAR8LCU=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=aQAfMgv6mreWw1liQHwW6PgzFsTc/UGQFVTqzX+AJSU=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat Dec 19, 2026 at 7:48 AM CET, Shawn Lin wrote:
-> The RK3568 PCIe3 PHY can load an updated firmware into its internal
-> SRAM during initialization.  Without it the PHY may come up with a stale
-> microcode and fail to establish a stable link.
->
-> The firmware file is available in the linux-firmware repository as
-> rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw.=20
+Hi William,
 
-Available in Debian in the ``firmware-misc-nonfree`` package since
-version 20261019-1.
+On 12/21/2026 5:45 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] counter: rockchip-pwm-capture: leak counter ref on close
+>    during remove()
+> - [Medium] counter: rockchip-pwm-capture: rkpwmc_events_configure()
+>    remove/resume races
+> --
+> 
+> commit d0f60d1010db0093121b5a4a36b84a3a9b3bd42c
+> Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> 
+> counter: Add rockchip-pwm-capture driver
+> 
+> This commit adds a Generic Counter driver for the PWM capture function
+> of Rockchip PWMv4 controllers, exposing high and low polarity cycle
+> counts and capture events via the parent MFD device's shared regmap,
+> clocks, and interrupt.
+> 
+>> diff --git a/drivers/counter/rockchip-pwm-capture.c b/drivers/counter/rockchip-pwm-capture.c
+>> new file mode 100644
+>> index 0000000000000..a63f5d544a14f
+>> --- /dev/null
+>> +++ b/drivers/counter/rockchip-pwm-capture.c
+> 
+> [ ... ]
+> 
+>> +static int rkpwmc_events_configure(struct counter_device *counter)
+>> +{
+>> +	struct rockchip_pwm_capture *pc = counter_priv(counter);
+>> +	struct counter_event_node *event_node;
+>> +	u32 int_en = PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false);
+>> +	bool requested = false;
+>> +
+>> +	if (READ_ONCE(pc->removing))
+>> +		return -ENODEV;
+> 
+> [Severity: Medium]
+> Can returning -ENODEV here leak the counter->dev reference?
+> 
+> During rockchip_pwm_capture_remove(), pc->removing is set before sleeping
+> in synchronize_irq() and devm_free_irq(), while counter->ops remains
+> non-NULL until counter_unregister() runs.  If userspace closes
+> /dev/counterX during that window, counter_chrdev_release() calls
+> counter_disable_events() -> rkpwmc_events_configure() and skips
+> put_device() on error:
+> 
+> drivers/counter/counter-chrdev.c:counter_chrdev_release() {
+> 	...
+> 	ret = counter_disable_events(counter);
+> 	if (ret < 0) {
+> 		mutex_unlock(&counter->ops_exist_lock);
+> 		return ret;
+> 	}
+> 
+> out_unlock:
+> 	mutex_unlock(&counter->ops_exist_lock);
+> 
+> 	put_device(&counter->dev);
+> 	...
+> }
 
-> Set firmware-name so the PHY driver loads it during init.
+This looks like a bug in the counter core rather than in the driver.
+counter_chrdev_open() takes a reference with get_device(), and
+counter_chrdev_release() drops it in the !counter->ops path, but
+returns early without put_device() when counter_disable_events()
+fails.
 
-I booted a kernel with this patch and the 2 related PHY patches and with
-the above mentioned firmware package installed on my NanoPi-R5S (RK3568).
-I 'still' got this warning:
+Would it be acceptable to include a small fix for
+counter_chrdev_release() in this series (as a separate counter
+patch)?
 
-[    5.771034] rockchip-snps-pcie3-phy fe8c0000.phy: Direct firmware load f=
-or rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw failed with error -2
+-	ret = counter_disable_events(counter);
+-	if (ret < 0) {
+-		mutex_unlock(&counter->ops_exist_lock);
+-		return ret;
+-	}
++	ret = counter_disable_events(counter);
 
-``lsinitramfs /boot/initrd.img-<version> | grep "firmware/rockchip"``
-showed me the firmware file was NOT included in initramfs.
+  out_unlock:
 
-So I created ``/etc/initramfs-tools/hooks/include-pcie3-fw.sh`` with the
-'Header' as described in ``man 7 initramfs-tools`` and then added:
-``add_firmware 'rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw'``
-to it and made the file executable.
+> 
+> Because VFS ignores the return value of release(), put_device() is never
+> called for that file descriptor, permanently leaking the counter_device
+> and its associated resources.  Returning 0 when counter->events_list is
+> empty, or unregistering the counter before hardware teardown, avoids
+> triggering this leak.
+> 
+> [ ... ]
+> 
+>> +static void rockchip_pwm_capture_remove(struct platform_device *pdev)
+>> +{
+>> +	struct rockchip_pwm_capture *pc = platform_get_drvdata(pdev);
+>> +	struct rockchip_pwm_v4 *v4 = pc->v4;
+>> +	bool was_enabled = false;
+>> +
+>> +	mutex_lock(&pc->lock);
+>> +
+>> +	pc->removing = true;
+>> +
+>> +	if (rkpwmc_hw_is_enabled(pc, &was_enabled))
+>> +		dev_warn(&pdev->dev, "failed to read enable state\n");
+>> +
+>> +	/* Deassert the shared interrupt line before freeing the IRQ. */
+>> +	regmap_write(v4->map, PWMV4_REG_INT_EN,
+>> +		     PWMV4_INT_LPC_W(false) | PWMV4_INT_HPC_W(false));
+>> +
+>> +	rkpwmc_hw_disable(pc);
+>> +
+>> +	mutex_unlock(&pc->lock);
+>> +
+>> +	devm_free_irq(&pdev->dev, v4->irq, pc);
+>> +	counter_unregister(pc->counter);
+>> +
+>> +	if (was_enabled)
+>> +		rkpwmc_hw_put_clocks(pc);
+>> +}
+> 
+> [Severity: Medium]
+> Can a concurrent rkpwmc_events_configure() race with
+> rockchip_pwm_capture_remove() and leave capture interrupts unmasked in
+> PWMV4_REG_INT_EN?
+> 
+> CPU0                              CPU1
+> COUNTER_ENABLE_EVENTS_IOCTL
+>    rkpwmc_events_configure()
+>      READ_ONCE(pc->removing) == 0
+>                                    rockchip_pwm_capture_remove()
+>                                      pc->removing = true
+>                                      mask PWMV4_REG_INT_EN
+>                                      rkpwmc_hw_disable(pc)
+>                                      devm_free_irq(...)
+>                                      counter_unregister(...)
+>                                        [waits on ops_exist_lock]
+>      WRITE_ONCE(pc->int_en, ...)
+>      regmap_write(...,
+>        PWMV4_REG_INT_EN, int_en)   <-- re-enables capture IRQs
+> 
+> Because rkpwmc_events_configure() runs under counter->events_list_lock
+> without holding pc->lock (and pc->removing = true is an unmarked store),
+> it can pass the pc->removing check before remove() sets it and then
+> re-enable capture interrupts after remove() masks them and frees the
+> shared IRQ.  Once counter_unregister() clears counter->ops,
+> counter_chrdev_release() skips counter_disable_events(), leaving
+> PWMV4_REG_INT_EN unmasked permanently.
+> 
+> Similarly, rkpwmc_resume() restores PWMV4_REG_INT_EN from
+> READ_ONCE(pc->int_en) without sharing a spinlock with
+> rkpwmc_events_configure(), so a concurrent close via delayed_fput_work
+> can race with resume and have a stale enabled mask written back.
+> 
+> Calling counter_unregister() first in rockchip_pwm_capture_remove()
+> drains active counter callbacks and removes the need for pc->removing,
+> and a spinlock shared between rkpwmc_events_configure() and
+> rkpwmc_resume() would serialize updates to pc->int_en and
+> PWMV4_REG_INT_EN.
+> 
 
-When I then ran ``update-initramfs -u -k 7.4-rc7+unreleased-arm64-cknow``,
-``lsinitramfs`` showed it was then included.
+Agreed. I will add a spinlock in v11.
 
-When I then rebooted, I no longer saw the kernel warning mentioned above.
-
-Adding ``dyndbg=3D"func fw_log_firmware_info +p"`` to cmdline resulted in:
-
-[    5.555212] rockchip-snps-pcie3-phy fe8c0000.phy: Loaded FW: rockchip/pc=
-ie3-t22-c8g2-1.6.3-202a-p7.fw, sha256: fe7b716cd30a9cd30012614a5df704916e25=
-e4c6615b9705d861c891c1c3ecff
-
-So feel free to include
-
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
-
-Cheers,
-  Diederik
-
-> Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> ---
->
->  arch/arm64/boot/dts/rockchip/rk3568.dtsi | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/d=
-ts/rockchip/rk3568.dtsi
-> index c8f846e5ad9b..7a526c83d6f1 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> @@ -151,6 +151,7 @@ pcie30phy: phy@fe8c0000 {
->  		clocks =3D <&pmucru CLK_PCIE30PHY_REF_M>, <&pmucru CLK_PCIE30PHY_REF_N=
->,
->  			 <&cru PCLK_PCIE30PHY>;
->  		clock-names =3D "refclk_m", "refclk_n", "pclk";
-> +		firmware-name =3D "rockchip/pcie3-t22-c8g2-1.6.3-202a-p7.fw";
->  		resets =3D <&cru SRST_PCIE30PHY>;
->  		reset-names =3D "phy";
->  		rockchip,phy-grf =3D <&pcie30_phy_grf>;
-
+Best regards,
+Damon
 
