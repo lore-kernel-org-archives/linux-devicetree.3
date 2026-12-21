@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859841;
-	b=PLxGGT4HVBcYLnGR0hRhFVDiRfiQKmTb+SzIBZskaGEiOChK5482295TzwLcOVNoSoGi
-	 6Sx1baT/zYAi7ZKnslz8Xcs+nKmmPVs/t6OuuBHq5G7OGUTRPydqssg6l6DfW6kWIX1Sk
-	 ySd2asdakRUgJ508/p5istv9sSJBkbb8Ty6nsgA7+09GC2kdGRs4BWFL4KCyA1tVrlIks
-	 2XMXLjY/w4Fkw1X3LvV34Lfu1Y0zpkYbjiVVoeBgQW3ngbd47tbwGqVrHpMFCLcqGootw
-	 kGNwrr9SX34L0uh4zZJx4vBQXzKEtkba11nhBF2f6n/CD7Dwch1Qb40+qLZmB9BVhxg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jd5WRzWRdkmBKlDGLl0ZPBfvKBrLJmfclQUlK1N/8eQ=;
-	b=AWn6R3q9t9Tmqy5qlTlQ54/zlyx4G+c2DL2pObqkMIHJzwmh4GVRWFwwghU97SM9m0ZC
-	 Wku528gmkaE/oOYMZ4CbSb8aQiIsxJCywfmI6pn0UHQ+lHsV6CuzKGg8HTF5G4LYUYKMe
-	 anxUinFlVkBX8XY/Y6OMrFvhS/dUd7Nw19sx3pjA6VYiTHFQn5Z5esSdR7cDsqwkxyhEH
-	 lt8QMxtdbD7g9nRFShkmZ+LgwJvHlkzQ3OuAOOG6d5kNmfw16x0e8+G44C26NWv9xjM9w
-	 aNIelBbliF/JUP2fvc8AvSLkzH+xLpoklX4sXuJKFtto0RYusBo5riRj1Gtm6zp4zgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouRthwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797860020;
+	b=CSpkaIs3nJ8I89B0C3V4e43nvFaWyB1snjt1TXgSJNqZv7chaBXKBLBCguRbHvS4lJH8
+	 B3AfoZ5IOJGKh66RW1XJaAnnnvi7H0tmKwJLaUN7EKh2t6M2/985/sPuBBb6tcnb5AYhq
+	 253TMvcIBkPiqFy9m8OOZooT2OM9fxvZgWy60VAcKXGmORigcHK78837RbjCp+lBHP3I/
+	 oMuv3RnZ2o7MASYGmXYa6Ymm7vh6bYcnGeRmTnFKI1t/BDrcMJ6TDJ7CglEaK6wUnaScX
+	 9h613Xl0JZV7QtRfpm+5zA9jHfR1UwYzNlaq0uKfu99/Hpq5pyE2+2uycL3UcWxFrjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
+	b=KNHkXBuU4rfvFw/+uD427WjT+kqmWh8KAiYRZ36dvXIfbIwTn7NhpBW2STCkQyj3xGLB
+	 DRutTJNiaLaAy8wLOgBoFuIQEEahKbGKYZ6Y7omwTKm17w35n+d16wZU+TGwSdPM+qKJf
+	 l0eWM5GwuNEuSQX4OEJwa5QYiM3pkD+KnpiN2Y0agHkrFzUINIVsrcyI1bnqkVJJIIo1v
+	 k9ZJpWD0lTnIw2nMxz9RuvlL1myVIftSGE0JRVEd4dWAjiT3q6/4wNwzWxej2LiiWW0wb
+	 4lXv4BEScH1bRoeQwKCi3/oAR1584V5rnP293ueC22QppC57IUlu8U13FJJN1QYKbwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pl3NzJww;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B3C606A68A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92403606A33F
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92403606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EouRthwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B17D1F000E4;
-	Mon, 21 Dec 2026 13:30:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859841;
-	bh=Jd5WRzWRdkmBKlDGLl0ZPBfvKBrLJmfclQUlK1N/8eQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EouRthwv0l7AqLlpoC5Vth7ER+o4cn64i9iVl5NVjYH8+Nnrj/LoD1I7uxKrXajUR
-	 ZNGLMV8No1Rnex05yn2KimzfTd9dyb9D5M49sgvoOc7jwrSw9PEj0HMg1k/VKW5FwS
-	 FTdZrC9JXePt5GsNW829s2n6rdRs+bqqw2EqcRmkft0FARiv0T+RStWpmsUucie0QU
-	 pnaut+d/QKGFafnl55aIIyndrxJ1QPR8E1vU0UFl1PFS1x8GLwB5ETr2n/RfCBNv6Z
-	 7oEg3QT5MfhVDmOcMIureNDqgTML/q8pmyciyImcNDvkq50lx9OfeGQm0HCsYQG7Pg
-	 rl0GzTRM/V1yw==
-Message-ID: <sashiko-outbox-281691@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Viken Dadhaniya" <viken.dadhaniya@oss.qualcomm.com>
-Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
-References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
- <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pl3NzJww
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso14582275e9.1
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:33:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797860019; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Hhv7wL+lvQtVd0G2vLnRqZaDS4y7BAtGERhAQDuB6Ow6h/wO6hOZnqmfcP/fjk/wiu
+         NCtncB0Vwl1UI+aWW8LRN+KYTg2SLeQ9Ze197dpes9HPOVGz4BSXeke/4hVs4KDQ3+Ow
+         BnAQN/SxandSf+cNIXLjNrnmlS/jCnowNrX3CHnCerFGQd4po2z30ofOpff2B2asWZ1O
+         D9bXKf+ErBERu+VWvzdId6LqtPRRoWBhkRnaVSSOL0c8Hk5XVPieOVv62TFr55xBGovY
+         kCsTK5ddGZazUlgQLMtt6Tt9Y4NTPEvhW+MlaQXUbWllYNLXhz1pgnVElLllId+apqMe
+         oPDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
+        fh=5LxTPwnE1jblYR8lqKblAz+1OMYsdjwI/4XLynJsCNM=;
+        b=q/rCPhDpc592dJ4H6NhrTDdB7vGTCiUJqEFYpYKEoN2rcqgDXcnU9MARDvGb1epafR
+         o2Oxrh7oAb9Pcb7ulTA4fh4Z6qnm9iNSuYYMXQqJEQDTORbJmXhz492JEzqpzO5m3h9v
+         TI78k+3GaeyXCDwSJY/Ql6UtrEn+OxQfvRp+mbvqXA6P02c+twUtBGoNsorV8pn58vPJ
+         /DnQyyPtZyr4gEPIudh8W1HK0K7UZS5T+RXNQ/cdCqpYTpnQ2fo79L/hkro7OqhgulWl
+         yCgcr3KFLneb4P8UxgYf7akMqxlm09eoTdyBdCs13L0E6ssy1ofBcsRFDW4M66uEWa3G
+         hZAA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797860019; x=1798464819; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
+        b=pl3NzJwwKD6RuFPvqni8oVr3vSu6De67ws5HkkTqsnMQl+10bNEdfDitrGut8TG9Dk
+         hjpSpquGNAmZZXexajFe7p0dIKwsrqtsOVNRR5cvTWGd4hrBO0nIkzZ7ZfrpIi/nIJVN
+         RkcVutcFHQQdLcPcLn9M3Awwb4p66KmJwHH5n1hMRv7TQ2EzI5kWESmPAfQM0NpGvufo
+         +Fs75sbABSlcBShEq5n/EDk9gNRpDHAp3lst5uRjFysQsyHEMNyTIADjtTlvfF+at/aA
+         wY7GMgcsJQMmxdSl8DpiXq2VVrs/jG/CuMqZfErrtLDrZCaf+OjBLEyuEBHqGSG+J4ED
+         NoLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797860019; x=1798464819;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
+        b=1E7ox+m3U0KDCvIiD24lYkbhYWNi+El5BiI7M2HV/DjwhP1b+nsznFg97e3K8aYg7u
+         UcUPKfR6RhrLcI8zA5xu9nvZ2C03EAgKJfdzKP7tjPg9iI/p+2R7sRzvt3ouRO1yeTb3
+         SKeQD7FYQnvegOnuig/z02DQpsrmgpWv+6sjsJj2mSnce5aC3iDlPr8lL1YdR9AxhGM2
+         kLZnyEkz4I/GwzewVXDIwqvxx0sV2XQxs38fkRAo9gJEzi4EJ5v37ZrQiyA+HYPuljpM
+         3Op9BPzWy8QWzfXZnVfPwje/pyfCOahkzFgkFHe+dEkQ4nEHxnuzP7zzojJNMwYrAEGo
+         Ux9w==
+X-Forwarded-Encrypted: i=1; AL+hErH0RI/ClQyLQ7KKOeBYVfkALYmG5ekY6cc6Q2PK1Hu1LzSvXdJmzVKrglWOg4R7+e7NK1e4YibDYTWb@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFUJfnvIXvTg1/Y9iGZ17NiGDKouJ28dSqwquW3wjWYZF0uf06
+	cJlpTYns5GkffTdERDR9r9dcLN5aBQ4cqVdAE6DG3KmR43RaKxjJy3bUSU9ef+fiAbJ8csm/QW1
+	NIEZX/bNUAUn73XgVP8RD3f/70QM3c7Q=
+X-Gm-Gg: AZFdTZdNKKHR3QcKEQjV6LfqW6BiDoepvbmjunENMUNiy3FuRhuCEU/aFkXxy3KvRdp
+	IySzJp/55ZASXmdemGYk4fJL9vn3Kf41rkTvreKGk79Xuof00iCrLcbxd9fb/I2+li/VAy1pI/C
+	aNeRxDMrt/PrzEOgQYJLysJdZmjtNwWrLcgZ5mMKFd7HJT1Ubkqzph4xEslmM3pqESZ7ELN+e4o
+	RZJvCXn1RvcBlcx+Tp7MNh7jYxy+bBDcquVasBIaAAAr7VJ/JzVRFJuDjnzL2JeRdUoTB2axj+W
+	JMySJJcGK8jODJi27O21OPdr5nQp6Evkfsuy/N9uJ0dSHCxHBA/UNgXi9KnbudufFLuC+1y1wMU
+	fQ28VRoedltgpPh/ZxVJtAGpq8OYnIYu2dq3cMPgzTi6X9KR4BDuPXCy8j0HmYsfFxSGstZjnZe
+	tkpeE7qzd/+EoCumDxUe++xNgBVZ3opzDq2eZlj7CwsD0tEd3BKV3FkYZxlfm09Fw7gR0UvSRj6
+	qhM+QNeG19Hy+nRxXy2b5gEWCgJneVJIRuW8r9RuX7xfW/EP2RBW0RoN2LEWQ==
+X-Received: by 2002:a05:600c:4f84:b0:4bd:c354:3892 with SMTP id
+ 5b1f17b1804b1-4bdc3543c3amr44811005e9.2.1797860018735; Mon, 21 Dec 2026
+ 05:33:38 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,95 +106,107 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:30:40 +0000
+References: <20261111110700.3331225-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <CA+V-a8t1ikHenwg4WKdfpr2qFnAmFQzzgawz7BbzqeoYDqMY_w@mail.gmail.com> <fd278aa7-ee1b-441f-b254-2581930e1f03@app.fastmail.com>
+In-Reply-To: <fd278aa7-ee1b-441f-b254-2581930e1f03@app.fastmail.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Mon, 21 Dec 2026 13:33:10 +0000
+X-Gm-Features: Aa3M54rLZokdUY4LlKYrdlieiTkspIei_wCetymKoXtSbxNx_UhQMXaXELQsplM
+Message-ID: <CA+V-a8vFhpyhpGf=Y7TVSau5_9c580d-5D3TBshpmetscmWvOA@mail.gmail.com>
+Subject: Re: [PATCH v9 0/4] watchdog: rzv2h_wdt: Access WDTDCR through
+ CPG/MSSR syscon
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-watchdog@vger.kernel.org, 
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Magnus Damm <magnus.damm@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: i3c: clocks and interconnects omit dedicated
-  IBI_C resources
-- [Low] dt-bindings: i3c: schema requires interrupts-extended instead of
-  interrupts
---
+Hi Geert,
 
-commit b55a09d919ae511fe46d700b8ec9688d7b4f4e83
-Author: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+On Fri, Dec 18, 2026 at 3:30=E2=80=AFPM Geert Uytterhoeven
+<geert+renesas@glider.be> wrote:
+>
+> Hi Prabhakar,
+>
+> On Wed, Nov 11, 2026 at 11:07=E2=80=AFAM Prabhakar <prabhakar.csengg@gmai=
+l.com> wrote:
+> > On RZ/T2H and RZ/N2H, the watchdog debug control registers (WDTDCR) are
+> > located in the CPG/MSSR SYS block rather than the watchdog register spa=
+ce.
+> > This series exposes those registers through the CPG/MSSR syscon and upd=
+ates
+> > the watchdog driver and device trees to use that interface.
+>
+> That part LGTM.
+>
+> > Normal start and stop operations use the syscon regmap. Since the watch=
+dog
+> > restart handler runs in atomic context, the series also adds a lockless=
+ CPG
+> > helper for restarting the counter. Existing device trees using the sepa=
+rate
+> > WDTDCR register region remain supported.
+>
+> Probably it is unsurprising that I am not that thrilled about the
+> helper.  Are you sure you need it? According to the comment at [1],
+> you can set up your regmap for atomic use (flat or no cache and MMIO
+> regmap)?
+>
+The SYSC regmap is already set up for atomic use (fast_io, no cache,
+MMIO), so sleeping isn't the issue. The issue is panic restart:
+smp_send_stop() can halt another CPU while it holds the regmap lock in
+rzv2h_wdt_start()/rzv2h_wdt_stop(), and the restart handler would then
+spin on that lock forever, whatever the lock type. The helper avoids
+taking the lock for that single write; normal start and stop still go
+through regmap.
 
-dt-bindings: i3c: Add support for Qualcomm I3C controller
+A possible panic-restart deadlock looks like this:
+1. CPU1 is starting or stopping the watchdog. rzv2h_wdt_start() or
+rzv2h_wdt_stop() calls rzt2h_wdt_wdtdcr_count_start() or
+_count_stop(). That calls regmap_clear_bits() or regmap_set_bits(),
+which acquires the SYSC regmap lock for its read-modify-write.
+2. CPU0 panics and begins restarting. On the arm64 machine_restart()
+path, it disables interrupts and calls smp_send_stop().
+3. CPU1 is stopped while holding the lock. Its execution halts before
+it can release the regmap lock.
+4. CPU0 runs the watchdog restart handler. If the handler accesses
+WDTDCR through regmap, it tries to acquire that same lock and waits
+forever. Changing the lock to a raw spinlock does not help: CPU1 still
+cannot release it.
 
-This commit adds the devicetree binding schema for the Qualcomm
-GENI-based I3C controller and registers i3c child nodes in the QUP
-wrapper binding.
+regmap_read_poll_timeout_atomic() has the same problem: it calls
+regmap_read(), so it can hang on the first read before the polling
+timeout is checked. The lockless CPG helper avoids the deadlock by
+doing the WDTDCR read and write through direct MMIO callbacks, without
+acquiring the regmap lock.
 
-> diff --git a/Documentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml b/D=
-ocumentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml
-> new file mode 100644
-> index 0000000000000..70716ef11d69b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml
-> @@ -0,0 +1,120 @@
+Please correct me if I am misunderstanding.
 
-[ ... ]
+Cheers,
+Prabhakar
 
-> +  reg:
-> +    items:
-> +      - description: SE (Serial Engine) register address space
-> +      - description: IBI controller (IBI_C) register address space
-> +
-> +  clocks:
-> +    maxItems: 1
-
-[Severity: Medium]
-Should clocks and interconnects allow the dedicated IBI_C resources?
-
-The schema mandates the IBI_C register space in reg, but caps clocks at
-one entry and restricts interconnects and interconnect-names to the three
-QUP SE paths (qup-core, qup-config, and qup-memory) under
-unevaluatedProperties: false.
-
-Qualcomm SoCs with IBI_C such as Kaanapali, SM8650, and SM8750 have
-dedicated APSS-voted branch clocks for each IBI_C block (for example
-gcc_qupv3_wrap3_ibi_ctrl_1_clk and gcc_qupv3_wrap_3_ibi_1_ahb_clk in
-drivers/clk/qcom/gcc-kaanapali.c).
-
-None of those clocks are marked CLK_IS_CRITICAL or CLK_IGNORE_UNUSED, so
-clk_disable_unused() can gate them unless claimed in DT, leaving IBI_C
-register accesses unclocked.
-
-Those SoCs also define dedicated config_noc slave endpoints for IBI_C
-(SLAVE_I3C_IBI0_CFG and SLAVE_I3C_IBI1_CFG in
-drivers/interconnect/qcom/kaanapali.c), which cannot be represented with
-the current interconnect-names list.
-
-> +  interrupts-extended:
-> +    minItems: 2
-> +    items:
-> +      - description: Core Serial Engine (SE) IRQ
-> +      - description: IBI controller (IBI_C) manager IRQ
-> +      - description: Optional IBI controller (IBI_C) GPII IRQ
-
-[ ... ]
-
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - interrupts-extended
-> +  - interconnects
-> +  - interconnect-names
-> +
-> +unevaluatedProperties: false
-
-[Severity: Low]
-Should this schema declare and require interrupts instead of
-interrupts-extended?
-
-dtschema automatically allows interrupts-extended with the same item
-constraints whenever interrupts is defined.  Declaring only
-interrupts-extended under unevaluatedProperties: false rejects valid DTS
-nodes whose SE and IBI_C interrupts share one interrupt parent.
-
-The DTS example can still use interrupts-extended.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-i3c-qcom-g=
-eni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com?part=3D1
+> [1] https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/regmap=
+.h#L157
+>
+> Gr{oetje,eeting}s,
+>
+>                                                 Geert
+>
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m6=
+8k.org
+>
+> In personal conversations with technical people, I call myself a hacker. =
+But
+> when I'm talking to journalists I just say "programmer" or something like=
+ that.
+>                                                             -- Linus Torv=
+alds
