@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867585;
-	b=d1eOOtHyrrjcYBNxLoJupmYx1MKSXUvY3zpAOQD2EsO/DSHX1SN7zKgw/QAYTeVdlnpu
-	 pj2YXd3DWQ2PdZc6oMPk1wJ4icUt8pQ5qWu9L4A9QOMJduNBRthaIj9vUbKbpaqtuJDwp
-	 Nnlq9UseOMtuZxMWPW3tXXU17rRFFIDDuQop62g4tNi36U3PjRfkvvj8P5IYd5J/9WDYR
-	 Z3HrAONIrLiDAa64GfVLddzlvEuVswl+ZHtJ9jp2oK8NDs92/9/w2dzVRDYsFtrT0gtFh
-	 92D7sMdhG8P80M/HqGrAh2FSFSeKG1RfVNaB939RKUPYrn6SlOVTF38gPoAimIE3LOg==
+	t=1797868786;
+	b=EwiMqRIYthHNZmjWgaRtZRVWF6P3LcWmH2z4uJeDue/g4RSm62hyLk24QlLAJ9TmN/g5
+	 HymRy5j7k5v9tLN5J3I1rQT3GNpHUzxWwCI+RioCszAzbS/ahrz5zqmoJ/R29XZnCemoq
+	 xaaLRB4bqhSYYE0u6ENmtR6wv9wBB4E54p6pUQa33Pm1Q9iN9RBBDAM+6Gb1QIZ/p+mwt
+	 EuTdSPD73eS820jBLMJbzuDbdJn7n0yoxKSYIzkVW9c3JF/W+JtRkP2N3VTFlhUwhReA9
+	 QCOb2h48Wmv6Wcae7KAV6jHnNyapqKFOvMFSIGSgtKoBYKO38dnajaEXORjlWIqnhLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868786;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
-	b=mKipTNA+mprqSjGuBlwCLeuk+QTKhNT+9c/lX2FVrzHv2Oc7N2AMM7OBppP052HdoOBh
-	 S6FaAK2gfik6KYB/z79yiYN5ER4vphPGo7hNZt3xKDT41ZOSER3Kf3/pseV0w9HG8/eLb
-	 Uqn72JIksFcaZlasp/mXEC03n0z/dt5ZizPRJIUqpptjauos/qFMjEEtWwyi3N86dWoOs
-	 XoTVUIlV+e5cegAoExxGjHSbaAJs45aFk27YWcEllFuGzmKx7vZTik7Obxwc5jT6uriZ0
-	 3HMQ9D7X+aUs2TQvwxWL17HUcAexOwFRcLjSTTuxUQYy5iu2xdO3zcbjk79JOoSqwuA==
+	bh=52TH/jzAZp/0bMSUqCtpTYztbnIsLAiq5tcPRcuFQ7U=;
+	b=Afn6RBpY6C7fHBeGa02szl8IIK0euwS9XwK2NKM4iJYmYrBovAB3Kk+opobFniIT2Ynl
+	 HDT/UqGWwSBPMCoe4Rtci7DOrIZgHp4lvAh1nBzC4ZyhVz8scdDmZcVqyA+PTmxI+UyEP
+	 Sycc2RLWTBTUdHCb70Weoly3m6iuoaBU3VcWd/GVjMoidxizQst23jvU6YiD2w81GwpPV
+	 6QbvO4+IFIRK9t9wilQZUmnNIvGpI4xxoBj/D34htVCMb3eFqno1Rv3esUPdtMv/WcwyX
+	 dhhViXzD5DT/AXqLSe6iWAqd3MoS15ueB+X7y9xscVd6vdS4//fDwp+ZdsPO++h8OwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjlnYWxl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7996606A31A;
-	Mon, 21 Dec 2026 15:39:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6170606A31A;
+	Mon, 21 Dec 2026 15:59:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcbkSux8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A961F000E8;
-	Mon, 21 Dec 2026 15:39:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjlnYWxl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2413D1F000DA;
+	Mon, 21 Dec 2026 15:59:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867585;
-	bh=Oij83Scaav4aq7zfGqqiGc26dR3Gn92YmCe/r3tuRfM=;
+	s=k20260515; t=1797868786;
+	bh=52TH/jzAZp/0bMSUqCtpTYztbnIsLAiq5tcPRcuFQ7U=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TcbkSux8vVbgwcKa6x+znYSZ2teQKNTcYbeI6ij2NO7F5yKFXaOMs6rqSH0fjsxjI
-	 tx8HhF/Wh852o1LIsk61vsYYcGE6hcA35xj5aVNOmgCwXWrKi7ccRfieoGTBU7XHP4
-	 Hnl+jCQviYaPveNsbT6JRxGH1cFg+3qxHHVIxL9mFT5wNqTs3KSfkPfTKZXQkg99qt
-	 9H3BSVeL4k5OEv/UpuuU//Tmt+Jx8Ez0oDMMQ7aIcGVjbeU3DT0ZicT9/qFuxD7sze
-	 4wsLx8773pDWyitM7YlXdMFDmO1pw/eH/xzQYOMN7T2IbSigqPktMzJq+syFaNG8nM
-	 tOK4H2sl8OmVg==
-Message-ID: <b1aa99ea-9f6c-40a2-bdea-b841c3976567@kernel.org>
-Date: Mon, 21 Dec 2026 16:39:40 +0100
+	b=TjlnYWxl1DJNoaxjoCdk7FS1oHroVIF/oZjFXLLjQJLi8WFvnUpUGOFjQHTSGsnG0
+	 miGmuXPCY7m4dGMWegWy10OTLOvdgqRLCgwK5CTxQD/WsQ+wfqMr0HUs3Aqdqw28Mf
+	 ngmPBXl410cfZ7pf97cblSc40GZrRe4TnTSp1DpMr83GE0WbnQe5LGjfBs1+eR52ih
+	 Yk3MMeYfjuzoal22UmXYkCGcNgrp9sq4hl9+BOKHikfP4R5UMnVk92vq+H+1bQ97Fc
+	 UOckZCeFq8LGr0WgvMu9q/5UWW1SZNqrUnYDsOyJ+3alIpe+3epr+KkfSpzNR5GElx
+	 U68KupAivDm8Q==
+Message-ID: <3e5fe57d-c3bd-4473-b52b-e2d62eb8f4a2@kernel.org>
+Date: Mon, 21 Dec 2026 16:59:42 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,18 +52,15 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek RTL9330
- family
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-i2c@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
- <20261220232305.2548219-6-jonas@jonasjelonek.de>
- <20261221-swan-of-inspiring-karma-5feaa7@quoll>
- <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
+Subject: Re: [PATCH v3 1/9] dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+To: sashiko-reviews@lists.linux.dev,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
+ <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
+ <sashiko-outbox-281788@kernel.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -109,55 +106,26 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <200b1ac7-4f83-4b47-ba72-69cb586a1f3a@jonasjelonek.de>
+In-Reply-To: <sashiko-outbox-281788@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 13:23, Jonas Jelonek wrote:
-> Hi Krzysztof,
-> 
-> On 21.12.26 11:13, Krzysztof Kozlowski wrote:
->> On Sun, Dec 20, 2026 at 11:23:04PM +0000, Jonas Jelonek wrote:
->>> +properties:
->>> +  compatible:
->>> +    oneOf:
->>> +      - items:
->>> +          - enum:
->>> +              - realtek,rtl9332-i2c
->>> +              - realtek,rtl9335-i2c
->>> +          - const: realtek,rtl9330-i2c
->>> +      - const: realtek,rtl9330-i2c
->>> +
->>> +  reg:
->>> +    description:
->>> +      The four ranges must describe the control registers, memory-address
->>> +      register and data buffer of the same hardware master.
->>> +    items:
->>> +      - description: MST_CTRL_0 register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: MST_CTRL_1 register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: Master memory-address register.
->>> +        $ref: '#/$defs/register-resource'
->>> +      - description: Master data buffer.
->>> +        $ref: '#/$defs/data-resource'
->> Individual registers are not an address space. If you pick up pieces of
->> an address space, it means it is not a separate device.
-> 
-> Do you suggest to just drop (and hide) this, or invent kind of a master-master
+On 21/12/2026 15:15, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] dt-bindings: display/msm: undocumented qcom,eliza-hdmi-phy in
+>   MDSS binding
 
-I suggest to represent the device better way, e.g. consolidate
-half-represented devices into one, but I have no clue about memory
-map/address space of RTL9330.
+False positive. It is documented in this patch.
 
-> node which (just for the sake of having one device in a contiguous address
-> space) wraps these otherwise independent I2C controllers? Realtek and their
-> SDK suggest there are 4 distinct controllers without shared parts like RTL930x
-> and RTL931x. I don't know how that looks like on the silicon level but for
-> whatever reason they decided to interleave these addresses of the controllers.
+> - [Low] dt-bindings: display/msm: non-canonical property order in
+>   hdmi.yaml
 
-If registers are interleaved, then likely it is just one device.
+False positive. Keeps existing order.
 
+> - [Low] dt-bindings: display/msm: unused mdss_hdmi_out label in example
+
+Nit, not important
 
 Best regards,
 Krzysztof
