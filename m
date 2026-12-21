@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845735;
-	b=aK8jedPi/LjLoduwKiyQXsfYbj9iIdusww63a78xKtlMk+0DoswqvhUGfEQrifCNimYp
-	 kmSCvjQDBFb2PBJJuN+BMUsFM55Cr+t2V6SY4bK6iuUUuQRG4zzMeOd93uuBph8neth1u
-	 IiGxSO+4KsMafJqc5D1MhyBejjxY3Igms3fJSu2esXitvo/24TDo2s4AtCa07nertaZm0
-	 85zqukybnRkUenSe4HGKulMiSDpFi9gafALIwFptelLkMKGnBBr+NZG4sUq9hmQg8qib/
-	 iEs2F+3qIFY1zOWousrPIhcPyzRcvIYOvUm5hJ3KRuyJlYyPNVX7pcNMe51jwRLmZbA==
+	t=1797845737;
+	b=JjeW3rXQe65ijnJDY+UL8OWi7Yml4A1LbsyXVsQcadPlq08Hqcnav7PHYlzww39+htjX
+	 rUQcQfDr5kVht+qwT/GdrB3HwQH+pz7Fh69e3/eBux8QUhTFwRYHfbhX/TUrimRB6NKHT
+	 pwe6FQQ4TH1gC0gnwroL9iiYum99NMkB6R4mc8VyNAXEGqCKO7gYOqz6G/ERpP5g3BNY/
+	 7dL+XB7uHAHL4mM8SCLxEjyS5DhMBUzVqbn4XZqB19syBoTyiIOL3e87+ZEknLq3CVnXH
+	 E8e8WkpO7gQGzs5KXkJX8C4fmwvTBOF//J6ar7kNpHaANtgj2wy4NxnCv5Etg5jjisQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DQQo2uWM7Ux6wuMetoIMc9KGLyRD/cCSf4QYaT/X3oA=;
-	b=NGcq1m3gMfFPIvz3x73s00gP0cmyNZ3DL7/nsYA17ci+OzfsZTkP3g2XogacmynXOgEw
-	 ntPn8NBPrzDB9zb4hMJ/bDdqnotWpuiQOJZSNFVWJGpP9SvcdH0NlfZY3SJ+nG9UuhxQ2
-	 wi9v9uKbkUlEXZpZVFpe9KZvxKVxJLIihq6/PVKJwv+UcmtgPNbhZgAtssVDwyMp33qNU
-	 a7tEXAd1HzkAbDGNJpaDLXNk40wZU6tSgLxkrtobU0l1cxT8CbsK0zgyTWcXViNRH6Txt
-	 BpbeyS0R7On+MdRmdlPUGx3oDoz+cbu0CX1Qkz6q0hdY5IC6RzBc4YXjfggHS+qIYow==
+	bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
+	b=wWmc46NnX1s0KzVWPSoPDwdDPsq1SPZCImhueeUElVAb8X39D6+kD3hNsUUteeviJgkv
+	 FZvP9JjPTKMCV+1xm5FdL6XuA/PBjEdka/rOLeQOq69hZp4u3ku7rVEY/cKBzs9BxteAM
+	 YXMe+wh3JUy90mURSeAS4yYn7Qm6BJYyzoxjcInsmVWbQtgNbZq79kvmPlE072Xo0keqi
+	 Bx9nR8qe3ldX/iscvvPcfI1v0JPFObtKLHXcyND1Wz764VXH7lmDUzZWEbZ4k+CsbLLa6
+	 sL+AVsMXry18PT9Dz0+iKx7F000nliAqiy4FOen+3RlMY4yUHRwNprIHO9wYWrDOxtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="X/62B/2n";
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO3tTyw1;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28266606A689
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:35:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28266606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62164606A6A6
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62164606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X/62B/2n
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b8ae479cfdso20433891fa.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 01:35:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UO3tTyw1
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3c052d47e9aso6923681fa.0
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 01:35:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797845733; x=1798450533; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797845735; x=1798450535; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DQQo2uWM7Ux6wuMetoIMc9KGLyRD/cCSf4QYaT/X3oA=;
-        b=X/62B/2nDrA6ymvK8bDIssDHlqdI6eG6dXdw8odFIUc+1xQBv/qF0HadBy9oCKmBOx
-         VuYicb+lgDgzK0rrn0FX7LyqwUXrnEyk3G6bUgzhey9fAjsAp3v+vzj3AKTOjCmbmYeV
-         ZB2ppvposPtBZGZtfoIGu/4ZpkOa2KJk/CnoeJ6N3BfJQHUXUGr+adehBqliokMucsLj
-         Vvd8Cmx/P3yHpqKR/cwMzCbXCyYmboZZabNEAOuofaR3vt7JicWTotDzEsOmHCF13N1e
-         3NaAD4AjDCG2mllUZpGDHtFqbSbUDwp3Hwh8+wSFwwxbXnA6M+pb4f1r+wM4CxVcWMLX
-         mwuQ==
+        bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
+        b=UO3tTyw18fU5nkWJIZtmh+QpZ3DGTpENnD04uC6aWVHkC17VEI7+vhjx/NyxbHYIk7
+         j7zPHY3ST+P+Sqsx5prJ6RrF+dCA0WK8/Bnpz8AqKljGxL3xryOSUITGxaHkFkNdIij6
+         4qM60L1uglvcFvPsptsdh65LwiB4vtOCzThhp6Lm7wpyBS2RiOyNg/i+5GDShH5VvsaC
+         srr7Ntd68hIkNX2jYEddq1ns7gFJlkoag3hWnWF8z801HCF/f6AyJltuyc8PnfmiJJFI
+         pVlcJk5068U6++PowKW3tsx22CZb+Sx+7iXjYWikEkuwajJKuqEHVsmGqXRieEcBEIaf
+         QDVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797845733; x=1798450533;
+        d=1e100.net; s=20260707; t=1797845735; x=1798450535;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DQQo2uWM7Ux6wuMetoIMc9KGLyRD/cCSf4QYaT/X3oA=;
-        b=XrA3HnesNCUCjQ3C5jS1qApgRX0TLHDhRMu5rqJ66yqKRP9SZAD/Cgn1JgtSZnF/rz
-         vh5XNSFFfKbI1gp408vC+h4ZFKDt4QyBAtZnoy9H6AmrxDMh2jS3hbfsEwKHhbBTveIx
-         +nIhiVVWbRj/mjs8XOkhHROJyfi8+nBTD+woO8rY8KKBNQHiTYP/MPDqoEZVnRuAM+Zh
-         jvIeEQtP+XEijiuR2gTIG7cpIqkQVhfGinARniE/L/EriRYAOXllHtOk7Egrqy6SQdoe
-         5chJ99njArA404t3qw/YOHLAbAazPedjVY7TjbI8jrOftPZ2fB5UOEzeBk4/yrChcKAu
-         rM9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFhrRdo9lZ5xu7S9G+Y4/UE9yRwABDpGcXgV0MDwnWgU8/tBfgHt6HBMbPwIOIhK6Pej8x9u8qgJnRm@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjV8g7Pgtloa6rfeVMqSzbHUO4qsKRjsSnK0iXXD4ZcJbbripN
-	Pom3WfvwAeTSk1l6JAzTcTnmi1G4sEcha6uEEBjovHlpUt48eoBnkcTt
-X-Gm-Gg: AZFdTZfeuy4TLw9ytSzdXsGPaxV23972O4GD9MbdyKhc+6aONp+P6q5EVkX7iE1XIXu
-	+Z2a80Jt5+jeMDOF0NQDmwLlxncUQs9i2p2HGFpxQ/Q7llqRAnCv+Nm2V2+eQY6JdYdlXs/WJsV
-	YlUT8N2is4hD8TeB4xVjSeFGzLnK/hgdq2WaGTsasm2tfhmjeiuQfwWKjK8ih5GzLJKOmo1CwbD
-	RKF18BO0CnM0qgSDaFeNaEie4NLBrGFeYDlFG1WVg4ZwRnskmPg21hw7zl4o4WMeRx6bifh5Vf8
-	GiLgqke4jsJYtSZdpWhM38hHda3gmRRB1dWpKoJ9haDdP1M0SrSzXAMWAoWlqvw03P1+FmXK/+b
-	I1JmuHUGgIzIJZUohYnlQISMQN0XebBivxWxm0Uvtt4gPJOCRtq/TwXgqqNsGek3AUVz6xhQHts
-	/+XVnHxDjkrCTg+1FkiSo8mOTa3Q4YcoNgRe3li6XioIicHOoUZDBd8Ehdj9/No34SxqnD4a7zi
-	HC4rUDhFAvZ9T28bRlyxg4O8drcfxC8bA8R7/8foUJVYFnIIEjr/Tb1ZTVurK2eNExSdVH/CqEX
-	4ZOI1xTKwOArSYioFGhY9y0uMVxlS9jALhaibqCAEei34FHYBez2tY8DloYsj6aGH7Zz26x4gm6
-	CTla4WA4oqYp9vHiCeznAzyqBPwl+a37Bg7uwyRi+p3ysHIS+11lTeBm8zoRFzl2aJQ/FQiHaTk
-	apB8bQznOJTu49WTGJ025EY+Vg8v5nAWN0PPFnQtmQt/jhcDo0thXf2NafbIZKnPhVdMdxJGBKH
-	A==
-X-Received: by 2002:a2e:be1a:0:b0:3b0:318e:2c9b with SMTP id 38308e7fff4ca-3be6cab3b7amr13001291fa.0.1797845733147;
-        Mon, 21 Dec 2026 01:35:33 -0800 (PST)
+        bh=zZA53MtPEHcj3o6BloZm+5UI+OkSwpXbe+4F2MKXQP4=;
+        b=2pLgaYrwRdwsC4UfuOStUtongGLZGfQVTAHPqXgh18dbHucBc9kGf8/D76ZPKm09IP
+         12IHsWsh8KachjRMvgzE4EdkRaolEunY82lnTa/I0Fop19QDwVVnsj1od0EOvYlj0M+e
+         CYtZH9nEqS+HS4jZWju92TeaDlgLnRoxUNtPDcnZ89ZeKRsYnw7o8jI5B1tyBQTjrsq9
+         eGgH3BjrZH5XJjL6F4Bn7Qvx5YIFQUPclr6YNwE3lnDVnKhmD0MDJGTqz1t8QcJxGfVF
+         H+mC+nq7o/Ngbu9XsPSjkaoNO9hJHSt7dOQRWZ/hHguLriY3cCKfTcJL0faim8fvTW0R
+         V8GQ==
+X-Forwarded-Encrypted: i=1; AL+hErHeTNmNEao5MERA/hE3+r1e2h3Vrt+4wNUPCIpzjdpTPGMNq2RZg7kRDyD1HgBD4V0pKxHEujVc0KME@vger.kernel.org
+X-Gm-Message-State: AB4q+uH958AAU3cu8vlEwbD5vlSuHyZ9rUpLaoi1a27bkL/iDXd+84Sh
+	d6JI8mSfMjQWBG/E9bkb0A4ggl53//jJAi5VGXq+AGiZya0XOQzVfa8v
+X-Gm-Gg: AZFdTZeep7sOgZTktl6Glwn29Ii2Dooysd3H6P1X0lkNXVvhX+i2LkWLOkjCaCvM8KU
+	6B2FQReo+0nO+Dq+1UmUaVP9mPmN7DNnG4JBcO5kyi9qEXUrYxzwewDdtFViexKE4ia3o5zWrH/
+	/HGPuA5e+rnL6qgP+8V6qizHUPJpeam1N58r035KofNkTLK2WN9NQHFZrTuHTtz1vALCn9xAO0P
+	C7PlxtPmScY6U6Mpi/kFmxCJzZNAh/c+KTNTCN4S/xvZGf3jMrwal5saG08hISnEyC9UUiRr3VV
+	dHLi6/r9w5qB68vEMsd9sBIsxrWT7vSg9ZxX8IyWGE1+oyQHeD7jPzScjdkVC3zUVUGVH0z761j
+	rqVRMpif1UNEZzTqhvqe9eIH8tTdEra5XmVPtJPfqmc0CT/3DHgej6E2R5NNNefC0SOc1W7JMsQ
+	j181KWbyHBElyw8SWAuIk83eh5o+ydmY8Bsc+/kyFAscb1B8YyCvJEku0258+hCTi4Il0q8NJBy
+	hFcJkG8Buarimpc2uYcRQKvhs7EY73QN542urZLnwV+fLFdB5B2+eep4niQAmhGIpZwJBLiNuc6
+	h6+qEMLIuxNgoRORIbP2Nz6CSOpm2nfFSCCmv44Pj4ohCe8ZEmMqYgIXEjXrlkvPYZDR5ySZ7Ie
+	UtILMalwiqPsMnbQ5pWnTIUjOrLS7T8uS6+P04zlb0T+mISUUECpCQmw8ujpPzKYFgC4wwazFdK
+	iPKbJSqjctj6X9Be7tueyCblaCYi/Paca+wM8pkcrG65nmCrjWeQkV
+X-Received: by 2002:a05:651c:a336:b0:3ae:7d51:5e5a with SMTP id 38308e7fff4ca-3be7e60ce34mr15145491fa.26.1797845734401;
+        Mon, 21 Dec 2026 01:35:34 -0800 (PST)
 Received: from kompukter-Systems ([193.25.177.41])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm17744891fa.7.2026.12.21.01.35.32
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm17744891fa.7.2026.12.21.01.35.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:35:32 -0800 (PST)
+        Mon, 21 Dec 2026 01:35:34 -0800 (PST)
 From: Andrey Derkach <gabin278@gmail.com>
 To: David Heidelberg <david@ixit.cz>
 Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
@@ -104,9 +103,9 @@ Cc: Alexey Minnekhanov <alexeymin@minlexx.ru>,
 	devicetree@vger.kernel.org,
 	phone-devel@vger.kernel.org,
 	mfd@lists.linux.dev
-Subject: [PATCH 2/3] usb: typec: qcom: gen1: Leave Try.SNK to TCPM
-Date: Mon, 21 Dec 2026 11:35:19 +0200
-Message-ID: <20261221093520.3310571-2-gabin278@gmail.com>
+Subject: [PATCH 3/3] usb: typec: qcom: gen1: Use the 20 ms hardware tCCDebounce
+Date: Mon, 21 Dec 2026 11:35:20 +0200
+Message-ID: <20261221093520.3310571-3-gabin278@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221093520.3310571-1-gabin278@gmail.com>
 References: <20260926-typec-v1-6-31adc19f32c6@ixit.cz>
@@ -122,69 +121,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-start_toggling() enables the PMIC's hardware Try.SNK for a DRP port,
-and TCPM also runs Try.SNK when the connector has try-power-role =
-"sink". In TCPM's TryWait.SRC the PMIC then sees Rd, starts its attach
-debounce and leaves DFP mode by itself (EXIT_DFP_MODE in
-TYPE_C_STATUS_2). The attach is not reported within tDRPTry, so TCPM
-goes back to toggling and attaches only on the next cycle. Hardware
-Try.SNK also delays the first attach report by about 300 ms.
+The gen1 Type-C block reports an attach after 120 ms of stable CC by
+default. In TryWait.SRC TCPM waits only tDRPTry (100 ms) for Rd, so a
+sink is reported too late and TCPM goes back to toggling instead of
+attaching.
 
-Clear hardware Try.SNK and Try.SRC, and leave the role preference to
-TCPM and try-power-role.
+TCPM debounces CC itself. Select the 20 ms hardware debounce, which
+the downstream driver uses during power role swaps.
 
 Signed-off-by: Andrey Derkach <gabin278@gmail.com>
 ---
- .../typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c   | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+Tested on top of RFC 06/12 on the Xiaomi Mi 9 SE (PM660), connector
+with power-role "dual" and try-power-role "sink", with a bus-powered
+USB-C hub (Rd only). Attach report to VBUS on:
+
+  06/12 + 1/3          1.0 s   TryWait.SRC times out, second toggle
+  + 3/3 only           0.95 s  PMIC leaves DFP mode in TryWait.SRC
+  + 2/3 only           0.63 s  attach reported after tDRPTry
+  + 2/3 and 3/3        0.54 s  hub reported 41 ms into TryWait.SRC
+
+Charger hand-over behind the hub and a PC port (sink) work as before.
+Not tested with a dual-role partner.
+
+ .../usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-index 84059abe44a0..9f473175b100 100644
+index 9f473175b100..8c722ae9a406 100644
 --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
 +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port_gen1.c
-@@ -397,8 +397,6 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
- 	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
- 	struct gen1_typec_port *port = tcpm->pmic_typec_port;
- 	unsigned int role;
--	unsigned int try_src = 0;
--	unsigned int try_snk = 0;
- 	unsigned int status4 = 0;
- 	int ret;
+@@ -76,6 +76,9 @@
+ #define TM_IO_DTEST4_SEL				0xe9
+ #define PBS_CRUDE_SENSOR_ENABLE				0xa5
  
-@@ -411,11 +409,6 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
- 		break;
- 	case TYPEC_PORT_DRP:
- 		role = 0;
--		/*
--		 * Like the PM8150B backend, keep hardware Try.SNK enabled
--		 * while TCPM owns the policy state machine.
--		 */
--		try_snk = EN_TRYSINK_MODE;
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -423,15 +416,19 @@ static int gen1_typec_start_toggling(struct tcpc_dev *tcpc,
++#define MISC_CFG_REG					0x52
++#define  TCC_DEBOUNCE_20MS				BIT(5)
++
+ /* Interrupt numbers */
+ #define PMIC_TYPEC_CHANGE_IRQ				0x0
  
- 	mutex_lock(&port->lock);
+@@ -515,6 +518,16 @@ static int gen1_typec_port_start(struct pmic_typec *tcpm,
+ 	if (ret)
+ 		return ret;
  
 +	/*
-+	 * Leave Try.SNK and Try.SRC to TCPM. With hardware Try.SNK, the PMIC
-+	 * leaves DFP mode by itself in TCPM's TryWait.SRC.
++	 * TCPM debounces CC itself. With the default 120 ms hardware
++	 * tCCDebounce, an attach in TryWait.SRC is reported after tDRPTry.
 +	 */
- 	ret = regmap_update_bits(port->regmap,
- 				 port->base + TYPEC_CFG_2_REG,
--				 EN_TRY_SOURCE_MODE, try_src);
-+				 EN_TRY_SOURCE_MODE, 0);
- 	if (ret)
- 		goto out;
- 
- 	ret = regmap_update_bits(port->regmap,
- 				 port->base + TYPEC_CFG_3_REG,
--				 EN_TRYSINK_MODE, try_snk);
-+				 EN_TRYSINK_MODE, 0);
- 	if (ret)
- 		goto out;
- 
++	ret = regmap_update_bits(port->regmap, port->base +
++				 MISC_BASE_OFFSET + MISC_CFG_REG,
++				 TCC_DEBOUNCE_20MS, TCC_DEBOUNCE_20MS);
++	if (ret)
++		return ret;
++
+ 	/*
+ 	 * GEN1 exposes a single aggregate type-c-change interrupt, the
+ 	 * handler re-reads TYPEC_STATUS_4 to find out what changed.
 -- 
 2.53.0
 
