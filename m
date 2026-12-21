@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850719;
-	b=NsRkkjl6y4Jxya5+54sUIHxcD0sTYnFXJXotKFgtb91TNQ4EQ9koVvYmqhyfEqzLjMz/
-	 I9K7MVc/zqjmh/LrtuPr+EeGXiiW6MsFVmXnJFaLkF+s6inhoyc+ppfB5itSwzcux5h4u
-	 FZVpl0YGVCKIawcy07/ExJQAN87SuRNWyU+4BFcKhhmppcyIvrFsMD2TpxOoma8i13OxZ
-	 0VlLyut5dK+fg42hepU3C68j5ht0VbguMB5n04JKunVqQGIiYIcDIf3YML/4tk7VuB2Vf
-	 en0yJ+U4ScojCidm4KAIvw9vuapRCCuUDupOYVyB3TKH+lsxX6xbd7tTNjGAjFc48EQ==
+	t=1797850757;
+	b=4P7yY1TudD6IN9Yx5Jscd9tK14kjfDdLH1/QsKPJazwgNHehd97m793srDcxlM4BxZyL
+	 96OM4OtVGgqVI74QY35c78RV5c133DGj+7usIZUzG+d+AWwdh66sLDnL6lSxMjM5Ssl6s
+	 IdI9IiYpOe8LeWZlOx+ny6IFlV3POFp2CPtTro/t5WZcwrsTC7+ynGJEsH7NpxwwOjWeZ
+	 GMeOxhYAoCUIx6koCHEzTZ2NVFrMKmkaOn2b3obJKKKbwC44G4zhdic/YK3nWh7/NqGv+
+	 T0kPFuJJPwKI3Z6pyd3IqpvMaRwavUenCPB79bAs5acge0CN22oAiGFDoYu+M8OFxew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850719;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=FUGqBlPwuTEFgTfdyknzI35rsIVQAPd6EISzshEUFPg=;
-	b=tHBMpv12kcgaSSKAvVuDjKEQvhvWl6KSXMuqxzi0RqT6V5vBR054//SA/uEdRrNhGT9e
-	 1ZttVCpxpBSwxKhN1bo4dYdjHN6QBHCoHmuXPUkZPLZ8U2doJ+/dd5C8ZaQRB+WwMLaIG
-	 66xMGN3v2/aCHrDDN9+euWykbvS3DQX9UuaSabcdioMuASYnrHLyefVA6ovo4f4BFvvDb
-	 NfW7Llpxu7U55czcBCRTsVnemKsjpnQ9d+1AccIYoXKcjE/FBheApj3sDOYtvgBfGOm4o
-	 pPzBGB3dQQBzKQ/aH2xENqeXRHz5zigDe6wyR05fcziMshgIQNvCKioc5PR3YAZo8cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850757;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xa2uUZ6BaG2QFsEx+8+b8ien7r6YNRNcG0Y+JDtTaEA=;
+	b=Fi4w+CvXHNoJXP93FV/jBiHfPkYrNLale/gV+01ZY8xAg2B3y13Z/0viydMLnVarIn8A
+	 lcrRu/aQHIPFmRDsYTZfba94HGAOuEeXSIOS5rrYyLPTp1u+QwcXNOFb1iEXXLrGyQkOd
+	 JPrgd/YCuPtAiMSs1v7Nr78CWTPGOVq4R46sGkzo4nQSV3bHNsgsYfa+WEQ506PiOArKI
+	 IiZ7ThcX6cXajDRRYXzQva3O0xKTsSTIub87Rs8FzwYzc5sFENqn1xAvtmVCK5pDCKiH0
+	 oq6SoWwQX+JUZs2f5dPau9HKYraQHgqw/GrRThhDdODeJJL49QaNiL/ZYB++21lhsYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TnIgy7eU;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvugFjTF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DEE606A31A;
-	Mon, 21 Dec 2026 10:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DEE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34050606A31A;
+	Mon, 21 Dec 2026 10:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TnIgy7eU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797850720; x=1829386720;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=AI75ayfVlwP8hzO0Yae4779gEtXW3SEkHlcrJRF58IY=;
-  b=TnIgy7eUyfYRSyj6j+DGt3Vs4LOaF7XU1FJu7dxCbFvLLel3nb1QxOVi
-   r7Ho2tk8q494DcabHtb3XtKuVjaEPuwBs6zbBTVjP4uu0voFwKalOq9Ju
-   ySeB3JY1VfghDBUDGDCMbZ4Jn2zpaUgNIixjnCGH3X9zq00spVl0WMOQd
-   SAwiqoRzLF6HiENjk4vRalFNYshmE9Vsr4GqU8cPxK/nRNon3iLbLSA0O
-   JpYYXo05Z9lk/Fo+je4AvPk3B9l4YWRTp7ggWRwqZhgFaxVnEi2xqyhtF
-   losc/oyLA53ZbX02b1PV+lw2w6JGIrRb90iQWujWjjtaoCDKHfkC4oq/o
-   Q==;
-X-CSE-ConnectionGUID: jZimVw2GRnqD3lNui0Hm/Q==
-X-CSE-MsgGUID: O0Ym1AUCQd+CfuBpCHNs3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="213163"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="213163"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:58:39 -0800
-X-CSE-ConnectionGUID: JW8BsgKrQ3+c02ueitbuIg==
-X-CSE-MsgGUID: nh4zXIGvQiSzYG74L+y60g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18791169"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 02:58:34 -0800
-Date: Mon, 21 Dec 2026 12:58:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <aykGWDlBXrHlcKRV@ashevche-desk.local>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
- <ayQMoO_tAeqsy_HG@ashevche-desk.local>
- <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XvugFjTF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5875B1F000D9;
+	Mon, 21 Dec 2026 10:59:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797850757;
+	bh=xa2uUZ6BaG2QFsEx+8+b8ien7r6YNRNcG0Y+JDtTaEA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XvugFjTF8QBPOiXOOgMF2p1UKLej4/4iHlbuF/C5alzdGVbhMKIvFQsr9KjhSzJem
+	 zrTAFtIxu+uNs3Pi9TEyM3q4hWw9JazYmgemD8Ak9AZNSQw+zr7NCIAeoG7SUiTLK+
+	 v5Tg68UfFAXRcHCe22KfX/KIcVfxpK0hFez81rJlbKi4lNMoXP1zpswpP0cTpNsd0o
+	 9kvSgnrnu8A9QAE/SKBa1J8O6mN6hv9Y3oPZZVM/MFlt+841xcklpBHMzBGGmGfiNr
+	 3+MqS0UjG49pRHThB1YwchKw1YFvOm5WyO5JxgZkOZKW7KXni4Otoy73a3DBuAK44x
+	 +VUFkZnAjNAHA==
+Date: Mon, 21 Dec 2026 11:59:13 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Xilin Wu <sophon@radxa.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	Luca Weiss <luca.weiss@fairphone.com>, dragon@radxa.com
+Subject: Re: [PATCH 1/3] dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp: Add
+ Milos
+Message-ID: <20261221-awesome-brainy-spider-e8ceab@quoll>
+References: <20261211-milos-combo-phy-v1-0-a3676a0fb109@radxa.com>
+ <20261211-milos-combo-phy-v1-1-a3676a0fb109@radxa.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -87,42 +63,22 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261211-milos-combo-phy-v1-1-a3676a0fb109@radxa.com>
 
-On Mon, Dec 21, 2026 at 04:28:24AM +0000, Akhilesh Patil wrote:
-> On Thu, Dec 17, 2026 at 06:24:00PM +0200, Andy Shevchenko wrote:
-> > On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
-
-...
-
-> > > +CONTEXT_ANALYSIS_acd10.o := y
-> > 
-> > Why?
+On Fri, Dec 11, 2026 at 06:59:17PM +0800, Xilin Wu wrote:
+> Add the compatible for the QMP USB3/DP combo PHY found on Qualcomm Milos.
+> Require its power domain, which is controlled by the GCC USB3 PHY GDSC.
 > 
-> Well, this comes from Jonathan's review comment on v1:
-> https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/
-> Where he had suggested to add __must_hold() markings.
+> Signed-off-by: Xilin Wu <sophon@radxa.com>
+> ---
+>  .../devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml          | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
-> Wihout this LLVM does not do context analysis on the driver at compile 
-> time.
 
-Okay, so somewhere in between this misses the fact that context analysis is
-enabled for the entire IIO subsystem. So, why do you need a specific entry
-for your driver? What does it give?
+Clocks look unconstrained.
 
-...
-
-> I have posted v5 with these comments addressed.
-
-You should wait for the response from me to settle down the above first.
-Do not rush!
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+Krzysztof
 
