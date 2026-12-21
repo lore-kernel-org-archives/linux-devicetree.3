@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847666;
-	b=QRI02X+Lf/IUCrSrI1RIymSTCPOEV941SwEs5arVo6aJ/G08Wz+e3Tt5aPxpmskw5tTe
-	 inCuwfv2GbjM9NM9UqofsQwe8S7ZyFNUOm1ywUXEKDZRnkeaPApKdaxPIJDWecDBhLQMp
-	 e7UoIrnGtikF2zSlfitfaWhoiYZU2qcFuBF1ku9/ObqNUt3bWri1nBpw9u6m9y1LeCju8
-	 mWK+3peRGZB9nAvjOizStW0Oa+NRwzuNce3E+UtR4jSewcVvQczwaiHTvzTMLa5KS94AS
-	 Fztjk7ilAGBNm4bF2OZtOdiA5lbmUJ8B9XwSUZiWA4p54zz0xi43wpMjn9vq3NQK3qQ==
+	t=1797847818;
+	b=b3dE3HOys6cIqXy4uFBakmE+H1jsdQfQ9BKfu2oMIfPquj6cr6mTImtR65SAqQAkGGSV
+	 TN2ZNRAfdtFC+2uYt6ZWlhiHoW4JhrU5CkdauMcdSAaiWDY3ieTnysaP63z5JdjZV3Ium
+	 /usZAFXYXDRh1Qd8HyAwn7OGct8xczqln4N3RXXKyVrYlmmmD535X3i0s9KKPzdgsvC6l
+	 X628Lo6zy1lRTSKphwoJ1Mh/sN4Hx/D+gJgeGMNtoOvkhEPHmnjyRr1qGRNNKsJUII4BC
+	 0ZPuyzjLHs8u4e1RryKQcxKY6FUaaPr3rzvMAY4Leiw1T4fpRiyhHYKlqp35MZEdWYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847818;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DieFUfhF9Qic2+6meKQghRXrGLsu22r0vWkbp4avZb8=;
-	b=TTKpG7/iwwj3nWF0KbUU2qZRGGOlXI+bmC7JHWvK9doEWxG6Q5pLWRCHN1V73dBsiA3O
-	 Sqdp7cCccVO5IPTHWSahGqGgExjHqomgDwFLsTePKjRd5VnCe9ZrlqzLlDnuwAAbFR4Ka
-	 /FH0KH9RUqJN0V2bhgQ2wf4ZQwryVVSG1Z+IBmbyx7yE9GlpWS3JbrC6w0RmoNYXcDd/J
-	 owetVfNQL/SgxxA+DVejoiaGbvtXXfz6WcRm26RlEH6Y6VVpzRzvyWeXTHWs1ROpkFEeG
-	 ijisBoNYpQkhjwMiogS12PQVedZvFqJfK2F6t2SmiC8cj9t8+0mGh/BvNRqtQNOCLIg==
+	bh=gXmS3LpARFU2MhSNxE9sj/xRhoHjhLqHjTd05RO5Usk=;
+	b=NxFJlhvXidu3IyXj2ljfTZI2JRCv2yC1vuznnYk7aKGmAW2Nuu4LnikhpKDeG6s1aFnq
+	 t5TvUDOmPGpP8NtdejMPs++LrKcp1AmDKXqKMtabrar5uCJ3bCI+ka4hY2ltuD+8o5hpl
+	 wVnBTRz2UlHgDFPhoSiVLFtqmKVDZ6BY3s6XlFptB1PY5y/J6yJsyqKA6rQkbmV3dw52J
+	 LSggpyvgyuW+SMPFkzz51DjAelmcyJYlG/x96r9/ChYCtK+KU0GPQ5mqC/PZuhwcFa0VM
+	 ws9/aHcp/vEXBzItps5gJJtt3Mvcgnvr5gPBZO3f4GkhrIgzjsC3TqLUcF+ryEPdXjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OGR4DZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M05zy2jY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3275606A31A;
-	Mon, 21 Dec 2026 10:07:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A39606A33E;
+	Mon, 21 Dec 2026 10:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OGR4DZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B258A1F000DD;
-	Mon, 21 Dec 2026 10:07:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M05zy2jY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E96F1F000D9;
+	Mon, 21 Dec 2026 10:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847666;
-	bh=DieFUfhF9Qic2+6meKQghRXrGLsu22r0vWkbp4avZb8=;
+	s=k20260515; t=1797847818;
+	bh=gXmS3LpARFU2MhSNxE9sj/xRhoHjhLqHjTd05RO5Usk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d6OGR4DZxZNuPCn7Y7hJUNihW/FXIoLLYrJ4oYF2D64U1uAVf5jrm8zorLDdD/6sE
-	 exFCMwlFh7r3/Lz3gV0In3p9EHyRwtqBUADv5wrD2hW9JroL4L7cpZ2inKAZLBI+eZ
-	 PjicD8SAmI0hfWyMr5Krbnzsp9h0WjC7rypvSDrRE3ThW6onHplQcnejdqfTUf4v+Z
-	 eo5aIu3veVpx955BKsUR7vVKjpZze3eTjUdZv9W5r9Jp3tMdm+AUqz57QYVEFUs7/B
-	 rIPtQ+ucvRSNPNfQ1loaaua3vygqB5IjHrm9NsdNjnXpScKWlQbcgeJpddIZGC+rzo
-	 jrcwDd6rPmktQ==
-Date: Mon, 21 Dec 2026 11:07:43 +0100
+	b=M05zy2jYO/P5oT//Y83A3MvdcPbAr0Cw1OVZLmBwVx5WSHYaZvYUYCOHJuESoy2+P
+	 RvwXOB8eOKS/hU9ie4b+k58pTGJk7rOOQcTb9T82QOYJNDWM5Ag8Tdv3AjmsS1ePb7
+	 w8/zbLUYEEiJwVxzlbslv2kzlfFQL8KHQ2+GqmlXjUsJ1zxA2/fFadskHDgXc3DiWQ
+	 weD71Uyic/cte97uFvqQpsaGWZZE8AOR8OW/aR64DbLCj9pw8dxSNpmmWOQN9ixjrP
+	 tV340w0obxTwlQS5jX9CsTiQ87dYq0hBDXmKe7SOyMwCYVNBUK8ZO05VbcGBaXkkkN
+	 qKSStNYaYH2dA==
+Date: Mon, 21 Dec 2026 11:10:14 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Pengji Li <wjjsn@qq.com>
 Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com, 
 	johannes@sipsolutions.net, devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
 	conor+dt@kernel.org
-Subject: Re: [PATCH wireless-next v2 0/3] wifi: rtw89: Support external
- calibration and board frequency limits
-Message-ID: <20261221-quick-sassy-chimpanzee-442b62@quoll>
+Subject: Re: [PATCH wireless-next v2 1/3] dt-bindings: net: wireless: Add
+ Realtek RTL8852A PCIe devices
+Message-ID: <20261221-exceptional-traditional-partridge-69e8af@quoll>
 References: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
+ <tencent_FA67B92F98520FA67F5F5FD2EC00D1543509@qq.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,49 +61,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
+In-Reply-To: <tencent_FA67B92F98520FA67F5F5FD2EC00D1543509@qq.com>
 
-On Sun, Dec 20, 2026 at 06:17:29PM +0800, Pengji Li wrote:
-> Hi,
-> 
-> The TCL T20 Pro has two PCIe radios marked RTL8832AR and RTL8192XAR.
-> Both enumerate as 10ec:8852, but the first is wired only for 5 GHz
-> and the second only for 2.4 GHz. Their calibration data is stored in
-> a factory volume rather than in the radios' eFuses.
-> 
-> This series documents the PCIe binding, lets rtw89 load an optional
-> eFuse map by PCI address and uses ieee80211-freq-limit to describe
-> the wired RF paths. Userspace extracts the two maps before probe.
-> 
-> Changes since v1:
-> - Patches 1 and 2 are unchanged.
-> - Reworked patch 3 in response to Sashiko's review. Build the channel
->   tables before selecting the default channel, keep the driver bitmap
->   in sync and check channel corrections during scan against the wiphy.
-> - Filter out unsupported UNII-4 channels and channels outside the DT
->   ranges before checking for empty bands. Removing these channels from
->   the tables prevents regulatory updates from restoring them.
-> - Reject an empty channel set before registration. Select an enabled
->   channel both at initialization and on recovery.
-> 
-> Testing:
-> - Built rtw89 on x86-64 with W=1, CONFIG_OF=y and CONFIG_RTW89_8852AE=y.
->   The unchanged binding and example passed dt_binding_check.
-> - Tested an OpenWrt backport (backports 7.2 on Linux 6.18.68) on a
->   TCL T20 Pro. Both PCI-addressed maps matched the factory data and
->   both PHY MAC addresses matched their maps. Each radio advertised
->   only its wired band and passive scans found BSSes on both bands.
-> - With a test DT limiting the first radio to 5500-5825 MHz, it exposed
->   15 channels from 5520 to 5805 MHz. The list stayed the same across
->   a regulatory domain change from CN to AU. With only unsupported
->   UNII-4 channels allowed on the second radio, its probe returned
->   -EINVAL without a kernel warning.
-> 
-> v1: https://lore.kernel.org/linux-wireless/tencent_2A3B66752E70535FA76D5E25D2FE00B55509@qq.com/
+On Sun, Dec 20, 2026 at 06:18:29PM +0800, Pengji Li wrote:
+> +$id: http://devicetree.org/schemas/net/wireless/realtek,rtl8852a-pci.yaml#
 
-There is nothing except cover letter here.
+Is there rtl8852a non pci?
 
-How b4 diff is supposed to work?
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Realtek PCIe wireless controllers with device ID 0x8852
+> +
+> +description: |
+
+Do not need '|' unless you need to preserve formatting.
+
+> +  Realtek PCIe wireless controllers with vendor ID 0x10ec and device ID
+> +  0x8852. This PCI identity is also used by the RTL8192XAR and RTL8832AR
+> +  devices found on the TCL T20 Pro.
+> +
+> +maintainers:
+> +  - wjjsn <wjjsn@qq.com>
+
+We do not take anonymous maintainers.
+
+You received several comments about anonymity. Previously you were
+ignoring them, but nothing is lost - we remember.
+
+> +
+> +allOf:
+> +  - $ref: /schemas/pci/pci-device.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: pci10ec,8852
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  ieee80211-freq-limit:
+> +    $ref: ieee80211.yaml#/properties/ieee80211-freq-limit
+
+Drop property and instead reference ieee80211.yaml.
 
 Best regards,
 Krzysztof
