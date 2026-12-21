@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875411;
-	b=A3xpoH1KBrq7LL+WzwyD97e/6Ab9+bb2A+a5YAaCoSoo3y4aGcSCdxlHvjUSeMc9hJ5t
-	 uHvgino77c0HURU7yXZwaRgFOASyL7g90w9lQVSpzat62WgxW80vwgXHMAbp0YfgdrGXA
-	 MEd9K7WVbFb3NTgxHPFw5z2wCAYmEErKhFLd8zHpjCeZ0zp5kco56kA06hSR1yfJZV3wY
-	 t2E9yYnuof9cMnxCwyYfNytPi2sbyyFL0oicW7yf5t7emGJEwSqMXAYgKDs9NrdqXSVx2
-	 CubaBx6NPiAkF840c3w2W9SKo8+s56IaNvXZyfDUCwMtORC4SFEBhFKRo0+AYnRVWYA==
+	t=1797875405;
+	b=bu8qgFz8VE0N1jkoneUFh2Yq2QLMwNEBgVQWhKHXN9XZMnBp6y7cw2Cqw6dF5L+Xqowv
+	 3CuHVIhrXzJGy4KqcpelVLZ7WPdG0wIboS1zykChA6IyNaTzY20WwGvVQtAmTmh6Ik4Yw
+	 kINqJ8sCwbN2XId+BwNvJCX9ofcQQcK13D6bxCHZFtVgxFZF4286wfevOMSXhcHXyqF3P
+	 Va4UqNfHKCP3RE7yBaDKmjfydTfj2vIFTkNzLo5QCOljYl6sp3q/VpiHNCmThKxBc7z9P
+	 6FKcAWu6frrmMNRxc0evXQCh7W4XIINaB8bzRbWdoYeDhwBE4zte9ZF67dRX+eze0kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875405;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
-	b=KZFhhdeMGarh+8yNV1o8ajJqI2UZbU5dInRYJocD8RnlYq/x7M6sQF/66zRVrbiHBkqi
-	 ErSQuihphd+fNp6lbQ/xvdJzMd+Qlayi08NQI993qE3CWFVP0SIV8YWL77QikDC6ektAT
-	 ifSK1SiFGa0kzOoDye2NuOms1B5qRrBKK10w425pq8+zDzEsJWxlAXljSyZnDrS3WIHXx
-	 EQLnZ3rTb47/Dspt5jZcGov2vJmU04Bg9kxkEiH0mWt/QAn2+P2gcFKN3A6VorcQnVVHN
-	 r+Z4GFOhidCeF00YZbOqfGczZWwn4BwacPCSCSb4tOJYGZxjUOqHYUGrHek+xTz7o5A==
+	 Content-Transfer-Encoding;
+	bh=d7LTD2zzCX//HJF6ZwwkrYDl9u8yPNCFY3bTxnq2B2w=;
+	b=ks7uff44wHbiDyomslSFFIy4NzQ/EJhxWPrO6N+ii8re31NkhryPovnxG5U4TqI+yG9G
+	 8Rzjd9KyuxqXRAj0cBFsVnbIDtG6ZYgxsv3RKO8DOtB/+gQxATwW8+R6feGlkzgb7rq2X
+	 idWGfuKlkFzOzpyyUJrCjpglFpLxQdmEMzhQb+u9vl5oHOgD95CqUhLGNuEHvtKTe27Bx
+	 2n/NKKKLMv21Y10/K6VRi6mcCptB4zjGy6IJZzuZ6KPpWqJ1PDEswtfkIPh0BlwHkfBn+
+	 fCvsFERsdNTNcpBK4Zo6qKIqehEVstAwSQ9jEoatCY9L/wrcc7Ralezly96GbIu8ZgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3D0608EBFA
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3D0608EBFA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30676608EBE7
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30676608EBE7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so268795e9.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:50:11 -0800 (PST)
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ed488691d9so2296101f8f.1
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:50:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797875410; x=1798480210;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
-        b=X8UGWGbKj20crvH+mntVc79mGjQS7wtIh+Cs6qflTnmx23Qeb+B088QNHYbh5FEbhe
-         te0TsY1txIsYiViXNOgWVjhQCkwRr8aX0DoHdVvGkRxZvVYmhY+WhSfxHZuOLPhN6RBB
-         vYS7/34WuXsWvlMGYllpF5UzmhKUGfTrE70FhgBpXFkZH44nfu4zyZ67yYXry4B0Xgcz
-         QPF+Nb/4ecdg7ziOucvzeh+HEECYiqYrO9P/HQfVlwBVKJQkJk51kMqT5w1GQfndkRO4
-         hWiW268FRc7QhetbfpZmWvTgtN8NeOZRcYrzrW5LBIGikLCphEjBDv4sE3/6RKYxDRfn
-         Y0wQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZPVc82Olh4eUGnCSLt2JmE2t63KiUKxXJMaWlDmx4YcWOj7KxG7O7pgM4NF7r4d/JotCM+yncNPRC@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa9kz/PauZARj0h1fuVwIqa1IzVEkfov5HqZuXLGzH0TE1NmVx
-	ZLIF+XmtZm1HMxUbRUVSpX94W+ShVUG7yZvNTOvV5QoMk27QVuG94ZOl
-X-Gm-Gg: AZFdTZc7fpGhII5nTT1xj57HCjpXUUAjwYj0QxHmWyPA8SngmdINjTg5osWLyMX+PTi
-	3xz/x2nc5AEM4XELRGE/TwDw34HJEggLL5GoazglvPiXXBb0lKeO+2mdtFziNOcsvqSxsKtmMbS
-	Zcp5vaVi6YculKAPqiT17QJVBIcvVSm2JOqWgqFOEM4ZENqceKEEc7KHAWiF7JKRFl1pvEwKhSv
-	rcBulpxBRB7j+gB9Nj+BySnNyMmEVmbkKqEKUJVfgVCp6pvmuUjM3pCiiFo9a2kWeDy3uPbH+7j
-	YeHAfxhE5lL3Wc19mFVotXvat8ISKuokDObOcF3YYASAMgmPpQ0v4JSbOifkffFWXzIZWISK5jj
-	4MLACMzeCQD0bAOSWtff7h2HHHAhZwky6rgSqzpZ/hJ3Sn1WXWD9UgD3zs75LjhTN5NstGsDrzH
-	BvThR+nVzifi2VgKwhav0ZfSV+yAQogLQg/idjUn8a+UGuZKhwbRpprFaAR7gCBmMkiS7QWNR7A
-	IxcjrMAvizjqNL2/F20xVYmpMlGGyOnq6uOGmR7siUDP+ccoZdMsuT2DaHywwvtlNtscn1Iswk7
-	T/uB9yhspPovpt1pfVipMZDzQ0P6QMH9bEbqCNi/FQleUL4HwSTBZSvW9BHrypqQRRTSv/tciuX
-	1f59b+dF0HUkQBpTzdoImo3b6SEiaE9EihOispnI8JFWsIg==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:8aea:160d with SMTP id 5b1f17b1804b1-4bdb24ece4cmr139962265e9.4.1797875409759;
-        Mon, 21 Dec 2026 09:50:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797875403; x=1798480203;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d7LTD2zzCX//HJF6ZwwkrYDl9u8yPNCFY3bTxnq2B2w=;
+        b=B/D+rqCcfBaadCwP/hAExLx8cS8tTA445eV3xr+QubvWU0BUcJ9UdGVzjOsPGggA7Y
+         sZUBIlSyLakEVnUj95P5A65pgdiskMLIczoVrPyuWfvRedg4JWZt4+nX8QbeWb/Z/yjY
+         ykVnGhYBSOPLw2we5JskgUBlkKXx7Pl2HIBaEO2Mz8u5Csvv8K3mt+htD2T+OXHNLyka
+         X0ccbMHTX5PskcHUmVXFaYvf+zkXvennOQusu5cpvpFwKr/MULuYQHgSbDwMIRS946mr
+         DSCkqKEQlj8jmbJt6FT0EDgJJgolqXT0PZc7R9pnIjEBvEmoYl+/XkXNiDtFaiuAM8Lv
+         c81Q==
+X-Forwarded-Encrypted: i=1; AL+hErGyXLWLHxW6g2j/CS9qM6Nj5P20woBq0C0OHBMkNGQwc/RFN+LRUmv/IYw1LdtgcHGHGstSyRh624Vw@vger.kernel.org
+X-Gm-Message-State: AB4q+uFE27Lrg0+ITcpppS/nBBHKEsBPQCutnkM0UGGV0CJSNdApz0BD
+	3/UflK6inMjFCY2tv1gCxwHtkLcadrpVV8xp+K6erdl/pegPv3ZrI9+A
+X-Gm-Gg: AZFdTZe6MTlLe3v2Twgbt1PFkZvS3iswvMbJa4oCA61RC36jwdXrHiavK1WkH3dYZ6O
+	XGXckRuLHz1zmAfPqZSWjn+xVJE5lqmj6muGTu7RBf6s18KE30oey7dqOLklxk8vH92MU9UkbVv
+	0mvNm+iBFj6yv+CsuK3QSlmCCzPp6LX+bYA76MuZYMeV44rg9hgMp0FAJCpUcfFI3tLm9GcnJNp
+	JHcdz8zDgVXWwVAxG588erlzRmDuBPpkvZemYpNwoxZ1DVtbfNGicnOi+imxFF5KR8gkiKdCSDy
+	94emMKl/wFvPhj10AQZrGi32IyJb/AxdHtnb4i51E4viFSfoR1BryD/2XKlTzz5ytcR6pWCL0c1
+	XKJFVxbJgFrc69rc1brZj3gS2E1uOpZwRqp5UA6XgADkLP9NHj/yoTmZmMXfq+w5x1dDFP4iRfF
+	2Agt6wXRXwqlyM5/4DoNUcbzzvoEz6suNgzwqoYXYaq9Qb7SNT53ojERMCdJqF1gmV26eseu7x3
+	XrVXRrDf8yCB2y4w3XE7VV434W/CWBvHJIGHEhSFcUiH/Moj2RBxNyss5C2KNW1xW0DYwx1UDY6
+	SSGLa5OVPomN8Q37hdTldG+XOU8ubVFNkCvdwCL85W7UZjUZfnvjlGskvqIjrxwUWhiGbcfg0Mj
+	xzSe2bt/ANxlhG+h/ms6+MgFMH9XI9eZYMtsT/LzbLnwigA==
+X-Received: by 2002:adf:e186:0:b0:4e8:c223:fad5 with SMTP id ffacd0b85a97d-4eee36c834cmr13461703f8f.22.1797875403544;
+        Mon, 21 Dec 2026 09:50:03 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm72973945e9.13.2026.12.21.09.50.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm13643536f8f.58.2026.12.21.09.50.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:50:09 -0800 (PST)
+        Mon, 21 Dec 2026 09:50:03 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Vinod Koul <vkoul@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Kevin Hilman <khilman@baylibre.com>,
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/10] Add USB support for the Amlogic T7
-Date: Mon, 21 Dec 2026 17:50:07 +0000
-Message-ID: <20261221175007.478937-1-tanure@linux.com>
+	Chuan Liu <chuan.liu@amlogic.com>
+Subject: [PATCH v2 3/3] arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+Date: Mon, 21 Dec 2026 17:49:58 +0000
+Message-ID: <20261221174958.478862-4-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266737@kernel.org>
-References: <20261213112510.961141-1-tanure@linux.com> <sashiko-outbox-266737@kernel.org>
+In-Reply-To: <20261221174958.478862-1-tanure@linux.com>
+References: <20261221174958.478862-1-tanure@linux.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,42 +100,31 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all,
+Enable the Mali GPU and give it its supply.
 
-On 13/12/26 11:43, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ .../arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-I checked the 8 comments on a Khadas VIM4, with v3 on next-20261215. I do
-not plan a v4 for them.
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 91f81f7949bf..7ebd0cbac227 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -337,6 +337,11 @@ khadas_mcu: system-controller@18 {
+ 	};
+ };
+ 
++&mali {
++	mali-supply = <&vdd_gpu>;
++	status = "okay";
++};
++
+ &nna_thermal {
+ 	trips {
+ 		nna_active: nna-active {
+-- 
+2.56.1
 
-Patches 4 and 5, the controller restarts before the USB 2 PHY on resume:
-the order is as described, but it works on the board. In a suspend test
-with pm_test=platform the USB power domain was switched off, and the
-devices on the USB 2, USB 3 and USB-C ports came back. With runtime PM
-the domain was switched off too, and the on-board USB 2 hub was found
-again. I did not test system suspend with wakeup enabled.
-
-Patch 10, CLKID_SYS_PCIE_PHY: I restarted usb0 with this gate off. The
-USB 3 PHY init passes, and it returns an error if the PHY control
-registers do not answer. The port state is the same as with the gate on.
-No USB 3 device was connected in this test.
-
-Patch 2, exit and timeout paths: the next init holds the PHY in reset and
-sets the port registers again, so it does not depend on the old state.
-Unbind and bind of usb0 works.
-
-Patches 4 and 6, dr_mode: only the host role is supported, and the VIM4 is
-the only board that enables these controllers. This can change when device
-mode is added.
-
-Patch 9, missing Fixes tag: this one is right. The commit is 140f074c3127
-("clk: meson: t7: add support for the T7 SoC PLL clock"). I will add the
-tag if there is a v4, or it can be added when the patch is applied.
-
-Patch 9 is new in v3 and has no review yet. Jerome, could you take a look?
-
-Thanks,
-Lucas
