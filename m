@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846816;
-	b=LGFhQtnyoQOdw/uG+FtJXlNgnXMpzIuMG6zwjSM5e5oCpzTNmvadTgtEE5EeRKgcvj8P
-	 dytsERMC3VFtTi9AH2vjU9EqgYxqm58i23WNFVhlAzbAFxBvwOVGHHcRr1O/HTbwRjQOd
-	 zYytP4aLex6Sw1CekTMUzrp06l/RLzW2YR9b4cFSxWBo2Vdc1Pyes0kSeR36LOz2r+pXT
-	 A/HtSd4vJadAKZ68FskEWY1EB3HycryDfB1nSNvHNsaY+9mubX+wBBY2tqFzHZcgJj+ME
-	 u3UCj3LMgsZy7TbGRnPw44cIMn0et25iLxzF31C+VfxPOm8e8Yb2b9FQkizFu2BwHCg==
+	t=1797846821;
+	b=azJrk1bJTlQCTVcDw/OhAkv5UOuRYS61qH32YsX6wF1KGqJGfME8Mu1/RittSHUCV/Qo
+	 2DaO4PDUnWmpkautoEch+iUjng+SVA48G1NvdMg8N5zcWvqvadEx5Ofjl99OlIqeywG1D
+	 KToDU0+d6yweEYljjaP2EBDJG+Iz9HxM5XIXsBWnhbvO4r4utlyT8yZVN84Z37COazRuy
+	 kkh3LZcW4EXOkiN4z0RDK7pwh36bGqMQJQf03+LrvTPG27sZ8iT45GeTaRNnmi1nj7WK2
+	 D6E8IL+kOKEbr0TjkJS5Orl313fvzb4t8qQNQPzkcFKCx/xaUkzkg6cjWip9wVxqZxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846816;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=7n+MwyJueCKoCv383i49j3w/02ELKuzWWfYCSFEi1ro=;
-	b=EKH0gp30HUc6EhFfjzn4Xu9P/rXpaZYx75RUxIGQRVcPTaWq99bkvNT4JrSEQZOrpZuj
-	 Q3t1miE2cq+LJ0Zx04OI4TtRZfSkoWyEIa3VQ76bUrziqy7eJLj3Ctq5Cz7XuKZUlQ+fO
-	 ZJO67Zkr5438eE6m5PyTJqhh3kcekW5vcElZjGeR000ohGzxkoATYeMHyt/kypIa/QIyQ
-	 vhmJS7iCv+HbHJXMrH9r81xKpAj7l52ubr1ilQpb3x2kOB+tEan+hcsBO59s4tGSEpaw+
-	 FLHNpOKXWwbUBIqCCrltFKBFY116NAwIApo1vTaVY7DTCNONlFChwT69EAzqiBVzOpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=AV7TjrIoIkysWIr4nbDop143l7hzqQpjbiABsNHdDzw=;
+	b=5Qw3vKCR2liZp90rUQ1+3cNvPpF8DCxkj6ajkYh9O23g4u/J7GlgHFSShbdKTSeBXNSX
+	 DmAIrR0Fcp3C2T9dh2QSduc7JCSKDgqxsG+IWvGXcX8VbV847zsgStJJgwFrc3FmgJSm/
+	 31nDlM84M/SCtRFWrqThmgV0LyWpgba2auWZDuOYMfQZOtf2q0qg9T1mAZaAdl8nC0bxa
+	 Pv+ADHFwKZYlfe5e/Q78TROvmgvalHh8D39jaRg3pvtQJIGyqpKOvyQ4bVRmV4d4bUStb
+	 Kt2g7i3XO6kAE6+hf3cTqYN9HPHol4rVFkg0iMz6VZH+tBgo9UYLUl4i4SPCwLz7+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B+j9kmPb;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IasceRvX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837D4606A334;
-	Mon, 21 Dec 2026 09:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837D4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB1E606A332;
+	Mon, 21 Dec 2026 09:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B+j9kmPb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BBE6D1A1B80;
-	Mon, 21 Dec 2026 09:53:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E69460360;
-	Mon, 21 Dec 2026 09:53:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8C36A103C10D5;
-	Mon, 21 Dec 2026 10:53:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797846812; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=7n+MwyJueCKoCv383i49j3w/02ELKuzWWfYCSFEi1ro=;
-	b=B+j9kmPbgQJqAWaOF03d6U2Aokizqm7LhPt1969IKGoFkkB0yC3bjIzSwEMETbv3q/6xiT
-	6XmRkuDHt6i7saOqzwyTw01bunS8gvkpzC2ypotamCyjwtIum4x2uqr1Ub54ayBLOupFBt
-	uK5GFiZ1EC3m1BktjslvUPk9xZjVEUAfMyPn1cQAvYkOCE/gv8bOSEoQOKFKzrDKz6+Hmz
-	fwgNqcP5+RQ0RfhTIXk+IMLUd630UiP/+6HzQRdcaqad7JRZ3y2HV4fee4yT13tg/wvSCW
-	f/NvibhrdBg5/7d8kRgA2Cslb7IjWI6lklB89zVjCJDpN1CJRvAH55ZsJa+9fQ==
-Message-ID: <0407b63d-4eb8-49a7-b363-2d636bc5c5d8@bootlin.com>
-Date: Mon, 21 Dec 2026 10:53:26 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IasceRvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CDC21F000DA;
+	Mon, 21 Dec 2026 09:53:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846820;
+	bh=AV7TjrIoIkysWIr4nbDop143l7hzqQpjbiABsNHdDzw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IasceRvXtpYk9O8tlZ75cr/27pmaDtlEwirlD6UYam8k/uf+uIAN9tD2AvcLTMysv
+	 EUfFjFspTpd9qCk6DDZ71t9zSwhGSwBoc9ZPGqL6yQOwkJdvCfmWPDcYxnN8jzUn/Z
+	 l8NxVslxFyILBPA53qIGJfEP2q62zHDT2AgsEv3W8WaGK3ouL0U0kmdhLZbta1mFON
+	 dL2eDajZjDbWqYbYzzdxzmq6UXWVkptr3kr6KrEhXEB47m5hE6xSPIbPw6Xc3hOg9p
+	 haNFdm6qp/erJ5ybf4To5tDOaGahTgAMdPd6QFjqYxZygdndEREwUfZbotzTxqPKB+
+	 Jqp90YYTLd8sw==
+Date: Mon, 21 Dec 2026 10:53:38 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Alex Williamson <alex@shazbot.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ulf Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>, iommu@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, 
+	=?utf-8?Q?Micha=C5=82?= Szczepaniak <m.szczepaniak.000@gmail.com>
+Subject: Re: [PATCH v2 01/18] dt-bindings: iommu: qcom,iommu: document the
+ MSM8974 IOMMUs
+Message-ID: <20261221-fluffy-pretty-bear-dcdd2f@quoll>
+References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+ <20261219-msm8974-iommu-upstream-v2-1-12882002dc07@oss.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,107 +68,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v4 2/9] net: pse-pd: Add helpers to convert
- between mW and uA
-To: netdev-bot+sashiko@kernel.org
-Cc: o.rempel@pengutronix.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, roman@damex.org,
- maxime.chevallier@bootlin.com, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Phil.Edworthy@addsecure.com, devicetree@vger.kernel.org
-References: <20261218-feat_tps23861-v4-2-932bd38b723d@bootlin.com>
- <179772819257.3147.4132858982409178752@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179772819257.3147.4132858982409178752@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-1-12882002dc07@oss.qualcomm.com>
 
+On Sat, Dec 19, 2026 at 01:48:48PM +0200, Dmitry Baryshkov wrote:
+> MSM8974 has several IOMMU instances, based on ARM SMMU v1 spec.
+> Nevertheless, the combination of implementation-specific registers and
+> the way TZ and hypervisor protect those instances make them not
+> compatible with the normal ARM SMMU programming sequences (nor with the
+> MSM8916 and later programming interfaces).
+>=20
+> Add per-instance compatibles for the display and Venus MSM8974 IOMMU
+> instances. The per-instance (rather than per-SoC) compatibles let the
+> driver carry the per-instance prefetch tuning tables, which are not
+> derivable from the hardware. Document the meaning of reg on these
+> instances.
+>=20
+> The GPU IOMMU is not secured by TZ and is driven by arm-smmu instead.
+>=20
+> Tested-by: Micha=C5=82 Szczepaniak <m.szczepaniak.000@gmail.com> # Motoro=
+la Moto X 2014 (MSM8974PRO-AC)
 
+Please drop the tag here.
 
-On 12/20/26 01:56, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The commit is described as a refactor.
-> - [Low] The kernel-doc for pse_mW_to_uA() in include/linux/pse-pd/pse.h
->    says only "Return: the current in uA".
-> 
-> --
-> 
-> net: pse-pd: Add helpers to convert between mW and uA
-> 
-> This commit adds the pse_uA_to_mW() and pse_mW_to_uA() helpers. They
-> replace the open-coded power/current conversions in the PSE core. The
-> commit also saturates the result of pse_mW_to_uA() to INT_MAX, which
-> avoids an integer overflow when the voltage reading is very low.
-> 
->> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
->> index ae31175921a07..2987267f06bc8 100644
->> --- a/drivers/net/pse-pd/pse_core.c
->> +++ b/drivers/net/pse-pd/pse_core.c
-> 
-> [ ... ]
-> 
->> @@ -1976,12 +1965,8 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
->>   			       "Error reading PSE voltage");
->>   		return ret;
->>   	}
->> -	uV = ret;
->>   
->> -	tmp_64 = pw_limit;
->> -	tmp_64 *= 1000000000ull;
->> -	/* uA = mW * 1000000000 / uV */
->> -	uA = DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
->> +	uA = pse_mW_to_uA(pw_limit, ret);
-> 
-> [Severity: Medium]
-> Should the saturation part of this change be a separate fix with a Fixes:
-> tag?
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/iommu/qcom,iommu.yaml       | 21 +++++++++++++++=
+++++++
+>  1 file changed, 21 insertions(+)
 
-As it is highly theoretical to have a working PSE controller with less 
-than 46.5mv I don't think it needs a fix.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
->> +/**
->> + * pse_mW_to_uA - Convert power and voltage to current in microamps
->> + * @mW: power in milliwatts
->> + * @uV: voltage in microvolts
->> + *
->> + * Return: the current in uA
->> + */
->> +static inline int pse_mW_to_uA(int mW, int uV)
->> +{
->> +	s64 tmp_64;
->> +
->> +	if (uV <= 0)
->> +		return INT_MAX;
->> +
->> +	tmp_64 = mW;
->> +	tmp_64 *= 1000000000ull;
->> +	/* uA = mW * 1000000000 / uV */
->> +	return min_t(s64, DIV_ROUND_CLOSEST_ULL(tmp_64, uV), INT_MAX);
->> +}
-> 
-> [Severity: Low]
-> The kernel-doc says only "Return: the current in uA". The helper also
-> returns INT_MAX for an invalid voltage (uV <= 0), and it silently clamps
-> any overflowing result to INT_MAX. Could the kernel-doc state the uV > 0
-> precondition and the INT_MAX saturation?
-Ok, it seems I have to respin anyway so I will change this.
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Best regards,
+Krzysztof
 
