@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841346;
-	b=NFO0mSwhzHg282hqtmNc6GHeViMM/0yqS4qu9nNq9v+PklhTrDHg6A6hnheuRMi2TF+J
-	 1XtA7HplM7dgKEY+BzO11tgJ2sGMStu1xSGs3JBWOzZWmVSnBw6JmQ3UD9cYNq7GSx4cb
-	 pdBsGu++BWoqB9hsuT9OWUJw8WdkBmcC7sJ6P7zf1KSmG3VgHoLA+jBKs/BAIYNJVR3Fa
-	 B3MQRufAWBhQQFAGG+5/RF50hBm3gPbV/tM3JQz4YRDkIg+O558TNyVA0r2+kJqxYLFzE
-	 5eNAchmaM6gKod3TXLfd0A8L7adcaydYxL4Um+Xmyz6ajvwYkDWkhAxWYEyZRw/6zcg==
+	t=1797841368;
+	b=n9beej0ll3AF0EbzIAMKyA8XCeOqN2fZTzt0x8WbymQM783rA6Bu2pTe0EUbGLKFddXG
+	 EKA0GO6a7COmO2tnUNbdLJcYKu5enXVg2giPLQELt6QJcd/hctmwzFLiwHJmhfGH8de5g
+	 EWOU1pu6OC+UvfjyJjvi/31aSzXocSsJbbnXx6ClvJDCng7pupihDp3M52jo/fkujtIFo
+	 tfF5YrFaxZuqTWTFeuF3XGKJHqyo4Xsj3TRPuWaIxJn3PPC+jwlShC6bv/M+lQUvuFcqR
+	 PisAa/iA+vQVOZacKFjVlYTCl5peENr5KVqneDG3pnoijeICJRxE7M/vK5Lf69I2OCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841346;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
-	b=vxZ53osSF9eksdfyPJWNIN8dLUW2g26RlE3u38dQPETxcKWSLSdpBsElw03tUeG6Rv9S
-	 6Tj/+rH+/JNWSFTyt0+Lxh7uqD4ukONfl5Q21L9aOkpUew1nNsdnz54q4f3LCFknPG6bF
-	 9c1R+piLhLkIvcupNpga7a7pFM3JRg6O2E5S8FEu8leEaFS0yzukTZMW3B0NnMpLDCYe8
-	 GognDB8b8YHi/BLSniocP5FxXK9Aahmu33z/xgvxzVcScGZIl9O2IiBzKppNfrJtNSucT
-	 XflMRVPFNm1QCyI2wV6nxpDjGZcjd2pLlUDSj8yyKMqnfaumYAW3+n/icK1cxSipRuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841368;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=cu7FgsyTWJTZ6FXpOwmEXstioNQQuP2pbg5/RxkNJMM=;
+	b=JTsbXLiM+4evsvyJ732SnCn2QJ/I9/tRIO9rquKp7bmun9nkYOrrNKp2GcS7vh8jk4BT
+	 JmzCE+o5nmDE3+LGSIxoNTiVpoXPdpZaNPaq1k+wyXBy1XdaZuY2oqbf/QjZzEVLiV362
+	 2rbIO0FrCqG/FmCzmFL5pj9jSvomprnYVXd/VdKfQsKhGIb/UCNrfZcsXkHHEZKgihC1H
+	 tBvw7BRZvDTGPnnIAye4Zx85E+2bLOqIqTKeiatjO0+on42O0n2XLFEKp7oWH9J1RjjP1
+	 RSul6ZEriXKH0821bF251RFJ7/ZusqM9xQVB8YhiGId/XLPYXF+QBkBvPFWgNYjkORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xEPNUQ5w;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwimTMD+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C1F606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:22:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357C7606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xEPNUQ5w
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed8035aad4so1498062f8f.2
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:22:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797841343; x=1798446143; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
-        b=xEPNUQ5wwbodhrxyXHG7XFZdcSrSo66eGfNct4rWAhz4CYUBAQtHfC75xc1xd/KieB
-         N24jL3k+jSL+mtkFDYlG0dL91Ps/Dt0AfjFQ4jipatN03cdridHK52hTwIlG68PZwNO3
-         ApmAqJJzYI+TxGlc7D/ZKx9g+xjdmnJxoo50+PubQIkWV/RDiQ3ZAR9dxo4eMApAF4av
-         4rCjaV98Jp2QIfEAgmSqvRWstyXyPCyKouYHK7Hn0/Z4hQmBrha/p5Ulz386vQCdysKU
-         gcjk2Vxf/FqeDqKNpgiBkKfkxgztfUZgJD7KqsTjjTIpF9REI4uSpZVsQwvS6kiEVLC7
-         dVZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841343; x=1798446143;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
-        b=RXKQCO3wVKruidVrXhoFoEWxcMIb5Z1aZzCcoHZFHn/2mCojdWw5BwCWzMuyd19WT3
-         63EJIgfhxtI+Ker/PG+Sla49ccZHRf0N8qIkGExCcXE51BephsMItX666vLqVHGN/4oc
-         Oz8txN4UCPzdxKqBB58dApMr/NwnOFPa3QMMilR20DukYxM7FzlgmIZ1seF+VC+ZXWYn
-         IJbCEySn9hEKhcsOjnkOSKD6vHNWFDGoA+Kmw099yF3Jc1zR02qBK3FJOMonjFn5WFIe
-         IvFo1Ctase2Rt8+oHDIqsvu5NpkuvjZ6E5yLbK71uY8WO2s3tgWbRQCV97SPtGwPj8y9
-         8kZw==
-X-Forwarded-Encrypted: i=1; AL+hErF+QA1j3CptMDpFodgB9jtqrnNOJjGRuhcAlgxIaBw6GNFQfgFqCPVcp2aeMT9ReYjj+TGJgv6tMRMO@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4W+/9cCgn2vcFkkigg6j4yB4fKiKnR7QwRJjvyvVH3dZN+d9h
-	Wb2vtGbjhdkiBc9mRHM3p4Cj7MT9WglkyokAr3rw+EqKiRGCMHISlmTP1fpdan0jv1g=
-X-Gm-Gg: AZFdTZf+b+AGSo7A6Mgq4TQXMkHz2OOTBn3JkIOmFp0Da8B8v91HvpvnlpUO6q3BNSJ
-	kh3p9/QM+acLMoOoIFOMZqXnVXg+yPnJbUc0U3+ls36gkfrr49sz6/6LnAz3p+kg6Mzu52qPkQI
-	15jARefscwY2LIyRFN4AlpH4OTks5rx9iRSzBC5pbMrN9/BfZbHEZ47sXyaz/Bl0PNhjtQltxlR
-	8Re4YhxM8LjRUSRgsXMM3dkmBNl8p72xm+iQfOfursSvL5SxXLOhzth+JBlMbJXrLAllCXDhm3/
-	zd8EApzFgGBqbF5Eg+uG1/hjzGXMDabl4oJZn4cIPGmd1qRSbzCGYr8Q5L16/7MgAbsLENgE0yA
-	NjnnrJv5KZfdOAhMZgFFZa8wsUadD2ZFAn+TfGmQLwWJONSBI1ehXgyaXKGeHHESBLmL2iKTSEU
-	0iwQdDxGQkphxH61O0DemqEqXvo2VJRtT5Yc/lACAt1wEC5TkSaEEfCRLP+rh2B9rizQ7XXJrrH
-	Dgtiqwtawd1VljQ0eqPUUA/TblKk3jHr9lv1qUlsCxH1NW46e/09QFWyYxLOMPLrpAs8uIEO/dI
-	bslXQYxpnkiWH3kV+tDfdw80h2TSDW/15N/04WXdDKOCY0iJW5XXlAHIalSq0G2vHgbbue8xE/F
-	W55fLZ/fosexqj7HOJIenv8iV8hQ=
-X-Received: by 2002:a5d:5f50:0:b0:4ec:a50f:faf6 with SMTP id ffacd0b85a97d-4eef4221518mr10337577f8f.6.1797841343469;
-        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14? ([2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4521088f8f.6.2026.12.21.00.22.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
-Message-ID: <2dfa6750-b451-4989-960a-20e7958cc723@linaro.org>
-Date: Mon, 21 Dec 2026 09:22:22 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwimTMD+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943FD1F000DD;
+	Mon, 21 Dec 2026 08:22:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797841367;
+	bh=cu7FgsyTWJTZ6FXpOwmEXstioNQQuP2pbg5/RxkNJMM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JwimTMD+AwupfqvFru0QxnLmu55YZHHqIxpMB1vUpjKKAwsWgR2rb379zCzOW67wn
+	 iPeWS3eznVBqVXdASgW4sbdb5YNE/ZIC3qovxv2uJo99SS9R4Pplw/44i60tS1dEbx
+	 2NQJJzSZ9NxhLXkcqM7xIIVdaT3CDTfqyWBkp9OoubCdR+o77utFEE72uPtR4xrSxy
+	 lzW5rvHVpZ7Fd/PTMn10EHQugn/Jzo5lFTvewZdz/9L0zfKKHVYSe0Nk7G1B9hC1+r
+	 BsaAPQr9/6wOpeVDoI1vI1/6jJgJS+7m1kqiHrvM1D1tbCzGIe5e4miUSV/invUlJY
+	 yEB2aLXvGH3Hg==
+Message-ID: <sashiko-outbox-281204@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] media: i2c: dw9807-vcm: Add DW9808 support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261221-b4-dw9808-v1-3-515c0f1545ce@enser.io>
+References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+ <20261221-b4-dw9808-v1-3-515c0f1545ce@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,83 +60,207 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 1/2] soc: amlogic: meson-gx-socinfo: Add SC2 and S905X4
-To: msingh2127@gmail.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Kevin Hilman <khilman@baylibre.com>, Jerome Brunet
- <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
- <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 08:22:47 +0000
 
-On 12/20/26 14:22, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
-> 
-> Add the SC2 SoC family (major id 0x32) and its S905X4 package
-> (package id 0x2), as reported by the chip: "Revision 32:d (2:a)".
-> 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-> ---
->   drivers/soc/amlogic/meson-gx-socinfo.c | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/soc/amlogic/meson-gx-socinfo.c b/drivers/soc/amlogic/meson-gx-socinfo.c
-> index c20f685e56f9..5e85690c60a6 100644
-> --- a/drivers/soc/amlogic/meson-gx-socinfo.c
-> +++ b/drivers/soc/amlogic/meson-gx-socinfo.c
-> @@ -41,6 +41,7 @@ static const struct meson_gx_soc_id {
->   	{ "G12B", 0x29 },
->   	{ "SM1", 0x2b },
->   	{ "A1", 0x2c },
-> +	{ "SC2", 0x32 },
->   	{ "T7", 0x36 },
->   	{ "S4", 0x37 },
->   	{ "A5", 0x3c },
-> @@ -84,6 +85,7 @@ static const struct meson_gx_package_id {
->   	{ "S905X3", 0x2b, 0x10, 0x3f },
->   	{ "S905D3", 0x2b, 0x30, 0x3f },
->   	{ "A113L", 0x2c, 0x0, 0xf8 },
-> +	{ "S905X4", 0x32, 0x2, 0xf },
->   	{ "S805X2", 0x37, 0x2, 0xf },
->   	{ "S905Y4", 0x37, 0x3, 0xf },
->   	{ "C308L", 0x3d, 0x1, 0xf },
-> 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] media: dw9807-vcm: DW9808 ring mode init bypassed without
+  runtime PM resume
+- [Medium] media: dw9807-vcm: dw9807_vcm_resume() error path leaves
+  DW9808 powered on
+- [Medium] media: dw9807-vcm: unbalanced regulator_disable() in
+  dw9807_remove() if !PM
+- [Medium] media: i2c: dw9807-vcm: cut power before unregister in
+  dw9807_remove()
+- [Low] media: dw9807-vcm: dw9807_write_reg() treats zero-byte I2C send
+  as success
+--
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+commit 71e170daca49a74e613e757c7f015fddb6b99bb9
+Author: Erik Peterson <emcp@enser.io>
 
-Thanks,
-Neil
+media: i2c: dw9807-vcm: Add DW9808 support
+
+This commit adds support for the Dongwoon DW9808 VCM actuator by matching
+the "dongwoon,dw9808" compatible and running its ring (SAC) mode
+initialization sequence in dw9807_vcm_resume().
+
+> diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vc=
+m.c
+> index e39561d68bc36..86ba4eb804f95 100644
+> --- a/drivers/media/i2c/dw9807-vcm.c
+> +++ b/drivers/media/i2c/dw9807-vcm.c
+
+[ ... ]
+
+> @@ -124,6 +141,21 @@ static int dw9807_i2c_check(struct i2c_client *clien=
+t)
+>  	return status_result;
+>  }
+> =20
+> +static int dw9807_write_reg(struct i2c_client *client, u8 reg, u8 val)
+> +{
+> +	const char tx_data[2] =3D { reg, val };
+> +	int ret;
+> +
+> +	ret =3D i2c_master_send(client, tx_data, sizeof(tx_data));
+> +	if (ret < 0) {
+> +		dev_err(&client->dev, "I2C write 0x%02x fail ret =3D %d\n",
+> +			reg, ret);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Can dw9807_write_reg() silently report success when i2c_master_send()
+transfers zero bytes?
+
+i2c_master_send() returns the byte count on success, a negative errno on
+error, or 0 if the adapter transfers zero messages.  Checking
+ret !=3D sizeof(tx_data) and returning ret < 0 ? ret : -EIO would catch
+that case instead of leaving the DW9808 register unprogrammed.
+
+[ ... ]
+
+> @@ -228,6 +260,7 @@ static int dw9807_init_controls(struct dw9807_device =
+*dev_vcm)
+> =20
+>  static int dw9807_probe(struct i2c_client *client)
+>  {
+> +	const struct dw9807_chip_info *info;
+>  	struct dw9807_device *dw9807_dev;
+>  	int rval;
+> =20
+> @@ -235,6 +268,9 @@ static int dw9807_probe(struct i2c_client *client)
+>  	if (dw9807_dev =3D=3D NULL)
+>  		return -ENOMEM;
+> =20
+> +	info =3D i2c_get_match_data(client);
+> +	dw9807_dev->ring_mode =3D info && info->ring_mode;
+> +
+>  	dw9807_dev->vdd =3D devm_regulator_get_optional(&client->dev, "vdd");
+
+[Severity: Medium]
+Can dw9807_remove() trigger an unbalanced regulator_disable() warning when
+CONFIG_PM is disabled?
+
+VIDEO_DW9807_VCM does not depend on PM.  Under CONFIG_PM=3Dn, dw9807_probe()
+never powers on vdd or vio and dw9807_vcm_resume() never runs, so the
+regulators keep enable_count =3D=3D 0.  Because pm_runtime_status_suspended=
+()
+is a stub returning false when CONFIG_PM is disabled, dw9807_remove() from
+commit "media: i2c: dw9807-vcm: Add optional power supplies" calls
+dw9807_rails_off() unconditionally:
+
+drivers/media/i2c/dw9807-vcm.c:dw9807_remove() {
+	if (dw9807_owns_rails(dw9807_dev)) {
+		if (!pm_runtime_status_suspended(&client->dev))
+			dw9807_rails_off(dw9807_dev);
+		pm_runtime_set_suspended(&client->dev);
+	}
+}
+
+Unbinding the driver or unloading the module then hits the unbalanced
+disable WARN in _regulator_disable().
+
+[Severity: Medium]
+Does dw9807_remove() cut power to vdd and vio before unregistering the
+V4L2 subdev?
+
+In commit "media: i2c: dw9807-vcm: Add optional power supplies",
+dw9807_remove() disables runtime PM and calls dw9807_rails_off() before
+dw9807_subdev_cleanup() unregisters the subdev.  While the subdev is open,
+pm_runtime_disable() records last_status =3D RPM_ACTIVE, so a concurrent
+open or control ioctl still sees the device as active after the rails are
+turned off:
+
+CPU0                              CPU1
+dw9807_remove()
+  pm_runtime_disable()
+  dw9807_rails_off()
+                                  dw9807_open()
+                                    pm_runtime_resume_and_get() -> 0
+                                  dw9807_set_ctrl()
+                                    dw9807_set_dac()  <-- rails are off
+  pm_runtime_set_suspended()
+  dw9807_subdev_cleanup()
+
+Active control calls then issue I2C transfers against an unpowered
+actuator.  Calling dw9807_subdev_cleanup() before disabling runtime PM and
+turning off the rails would close this window.
+
+[ ... ]
+
+> @@ -366,6 +402,13 @@ static int  __maybe_unused dw9807_vcm_resume(struct =
+device *dev)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	/* DW9808: pulse power-down first, as the vendor sequence does */
+> +	if (dw9807_dev->ring_mode) {
+> +		ret =3D dw9807_write_reg(client, DW9807_CTL_ADDR, 0x01);
+> +		if (ret)
+> +			goto err_power_off;
+> +	}
+> +
+>  	/* Power on */
+>  	ret =3D i2c_master_send(client, tx_data, sizeof(tx_data));
+
+[Severity: Medium]
+Can the DW9808 ring mode initialization be skipped completely when
+dw9807_vcm_resume() never runs?
+
+The ring mode sequence lives only in dw9807_vcm_resume().  Because
+VIDEO_DW9807_VCM does not depend on PM, pm_runtime_resume_and_get() in
+dw9807_open() returns 0 without calling dw9807_vcm_resume() under
+CONFIG_PM=3Dn.  The same bypass happens with CONFIG_PM=3Dy when no supplies
+are described in DT and runtime suspend does not run before the first open
+(for example with power/control set to "on"), since dw9807_probe() marks
+the device active.
+
+In either case the DW9808 never receives its MODE, RESONANCE, and RING_EN
+configuration, breaking actuator operation.
+
+> @@ -373,6 +416,24 @@ static int  __maybe_unused dw9807_vcm_resume(struct =
+device *dev)
+>  		goto err_power_off;
+>  	}
+> =20
+> +	if (dw9807_dev->ring_mode) {
+> +		usleep_range(5000, 5500);
+> +		ret =3D dw9807_write_reg(client, DW9807_MODE_ADDR,
+> +				       DW9808_MODE_VAL);
+> +		if (!ret)
+> +			ret =3D dw9807_write_reg(client, DW9807_RESONANCE_ADDR,
+> +					       DW9808_RESONANCE_VAL);
+> +		if (ret)
+> +			goto err_power_off;
+> +		usleep_range(1000, 1100);
+> +
+> +		ret =3D dw9807_write_reg(client, DW9807_CTL_ADDR,
+> +				       DW9808_CTL_RING_EN);
+> +		if (ret)
+> +			goto err_power_off;
+> +		usleep_range(1000, 1100);
+> +	}
+
+[Severity: Medium]
+Does the err_power_off path leave the DW9808 powered on if the MODE,
+RESONANCE, or RING_EN write fails?
+
+By the time these writes run, CTL =3D 0x00 has already taken the actuator
+out of power-down.  err_power_off only calls dw9807_rails_off(), which is
+a no-op when supplies are omitted in DT and leaves shared rails powered
+while the camera sensor is active.
+
+Because returning an error from dw9807_vcm_resume() leaves the device
+runtime-suspended, dw9807_vcm_suspend() will not run and the actuator
+stays powered on in active mode drawing current.  Writing
+DW9807_CTL_ADDR =3D 0x01 on the unwind path before dw9807_rails_off() would
+return it to power-down.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-dw9808-=
+v1-0-515c0f1545ce@enser.io?part=3D3
