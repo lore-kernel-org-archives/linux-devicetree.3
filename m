@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848925;
-	b=ENFzP1xZKXxnGh0nuvWzNs5u0fJgmGLe2qk2WnAixkEc9rxyrM0wIuZmZbXgasB7SWFQ
-	 afvRDkOG1T7NHa4Q6wRcdmxDc4xDIKPHVmmmOMYUvooxbhJXdMlFmJxb7rMjyK2mwxqff
-	 mSnD34Nxj7n3C7ygu97gl6uEJzKDdi+FwNP67IZwoiC6kDnd/DGWiXtP2l5eZNsu83pBC
-	 zQcwiZ2n8Pnr6/Rpdy+T8TH4gn8uVEhUHchLUfQ/6MI9vj055uuYJIRnPzqOIgLC+UKYQ
-	 sE2PBX0+RdBnqVj7U2OxXKZCG4956/vkb3KvdrPVZ77ouLNLbXd70beEwmIxl+FtrDw==
+	t=1797848986;
+	b=Vnh0RK2jVhL2O362UFjmWqXEsD8Rs+V5zkXrJWcWuSCchv3yHEBj0QtniJxk72/UdoT3
+	 czaVVXopqIHBx+Y1usAlDFtmRlOkBv7Swtp9n12lYV+LU+OfD4P63JarZypcShr0tC2Ki
+	 FNrPjLx0s97MA05500fpqFcstpblbRKsCvjHsSvCOtQsqip8bXGy4y0wtDqF20BnpcLPz
+	 8HO5iLm8ryum1QWX1Xyebjwl1PSeEyrc5m0G167g9vG7FQf1StYfvjpUJ4PdzViBvhk0C
+	 VSdXRQoi5uCR+ulXQ/lmPnPYqd8Js0Sm3klBHiZfMa7yHwOyMDLvtmxz5d7vxD7SXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848986;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G3kye5v27WLvdjZ8eAVSC50SO/DXZAxepfxYXIiuSb0=;
-	b=1w7XB8rBlj50BE5ykomcY827khNxIkiYPA2ev8Ird5OmmUVf7HS1lAq3Q7ymOLozUkiE
-	 q7qICHZHGFg+2xJp0HsOl1QY4gNo3WLZWuqVbvSl9hqRSWRFa6+vXjPqjR1fQsk3q3nsQ
-	 UO6yJfzgoOAVZ2d25Zig0cy0YFFhyOWbmJ8eQ3V19Y3gIbI3oqQ934f/N7n5s5W6nwIKk
-	 p8t4ELjsysNk+rQaPivs22qc2XfWBri9PfhE39Ay6ClIINKRJAe9r32Aa4+HgBFe94yHA
-	 jIUiMjboZt/aA7Ew4+/R6doW66Y8AP7SucRA0b/NXQPPgpjo+I9i7Ml8CaKB+/zDjew==
+	bh=pZlFje/z7bK2P5FJQAg8GuJA2T2Vc0uw0evQSVt3+CU=;
+	b=Wgo+tSP3JO88hHanipNiVWIqPA+EBdk+DBU9UYxp1RFYk+kGebamHs2ObyLIYRCschV+
+	 eNZ8hfU8pFiCfCGoAkQWCsuXWgC1elmMsCVpF20Bv/2YvPHWnoRyjP6fX7qlvSGWcndWH
+	 yoXoOVT5Tt3lA9V/cg1yWnfe3fcZpmW0jTJ+n1TWscFtOLyfbAZM3Klz9+axbL2RT/jZ9
+	 KRpy9Zh6dLNWRc7Xy8gNrTlHlgrpmuVhaFbnbQDwaAYHkVpoPwvprdMXpv1t/Tw+TfZdR
+	 PNIoi8Af5gGzqYlBV8SOI1FXvCvoF665cXkp9dwK91aXo2t2B2BxnNdH0kMXOpWBfEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OnXwoQ5/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlt1hsTH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAB4606A31A;
-	Mon, 21 Dec 2026 10:28:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18DD606A68E;
+	Mon, 21 Dec 2026 10:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnXwoQ5/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A771F000D9;
-	Mon, 21 Dec 2026 10:28:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlt1hsTH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F074F1F000D9;
+	Mon, 21 Dec 2026 10:29:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848925;
-	bh=G3kye5v27WLvdjZ8eAVSC50SO/DXZAxepfxYXIiuSb0=;
+	s=k20260515; t=1797848986;
+	bh=pZlFje/z7bK2P5FJQAg8GuJA2T2Vc0uw0evQSVt3+CU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OnXwoQ5/ypjPhAOgG1d7CjYclR0ozeXfcFLUSKsIRhBUslcWqqLz2KVNvkGYrCRV/
-	 4aPTEMQEivasCxn7jrQa4Jt68SBX0Y/cDOnNxNp1XdudUW6s95YfnUrRTypfNGLDnU
-	 9SrlVuY+uoDeqmRFcM+c9roP6SqBmOLCKYk52St24pIMWLaMjagzYNKDX4xQG67TXp
-	 2ZB97QKDpG1j/h717BfCF3fpVxaJDweG2rwquFYgzeePSj81I/cLHtXelQ4FAQoX8S
-	 5Bmp6WM649Zf3m5o9Lt8l5jBHqSZVh3M3PQNb3CyEYGOmyIK7iN80SKgfYgUn0ZzN5
-	 vYN7dPYkEktjA==
-Date: Mon, 21 Dec 2026 11:28:42 +0100
+	b=nlt1hsTHEYcyL2izPOdpNCq0xH+zSEH6kDOlzPRMcUFcexMKzrMhbtIv11om2kNFY
+	 fyvzsuJosHy4K3JNdE52xbvl7vqVAcAEFHY8Aa58ljZ3ByjZqNWePyGVwFMWZdYIIz
+	 kCnjy+dzyZ8LTxamEp92gMv1S29YkvJZUgTVmcMeBdI0SLsA31ot5isJXYl+dMFhIE
+	 rCsmi8SQ/sloTLXp0rLBLbCthgjqKtv1+tCxACu2qoS0ix4S+8Zxae8KPyvtIVZta4
+	 UHY47DWbszoT8XO50PEPaq1QCCGyrQgh43wKTwSXhDUSVTPSzJNEAZq1vkWrYsufnp
+	 /dgP1/vW4Idnw==
+Date: Mon, 21 Dec 2026 11:29:44 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: zelong dong <zelong.dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 3/3] arm64: dts: amlogic: a9: add CAN controller
-Message-ID: <20261221-invincible-penguin-of-success-dfc6b3@quoll>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-4-zelong.dong@amlogic.com>
+To: "H. Nikolaus Schaller" <hns@goldelico.com>
+Cc: Paul Cercueil <paul@crapouillou.net>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mips@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, letux-kernel@openphoenux.org
+Subject: Re: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for
+ ingenic,jz4780-cgu
+Message-ID: <20261221-simple-teal-capybara-4aa084@quoll>
+References: <cover.1796745379.git.hns@goldelico.com>
+ <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,33 +63,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261208064513.857997-4-zelong.dong@amlogic.com>
+In-Reply-To: <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
 
-On Tue, Dec 08, 2026 at 02:45:13PM +0800, zelong dong wrote:
-> From: Zelong Dong <zelong.dong@amlogic.com>
-> 
-> Add the FlexCAN controller node for the Amlogic A9 SoC, together with
-> the pinctrl groups for the CAN pins, and enable the controller on the
-> BY401 board.
-> 
-> Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
-> ---
->  .../dts/amlogic/amlogic-a9-a311y3-by401.dts   |  7 +++++
->  arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi   | 31 +++++++++++++++++++
->  2 files changed, 38 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> index a6b380ca47a5..58154f56e1e6 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> @@ -38,3 +38,10 @@ secmon_reserved: secmon@5000000 {
->  &uart_b {
->  	status = "okay";
->  };
-> +
-> +&flexcan0 {
+On Tue, Dec 08, 2026 at 04:56:18PM +0100, H. Nikolaus Schaller wrote:
+> No functional change.
 
-Are you sure you follow DTS coding style and dt-check-style?
+But what did you do here? Commit msg says "fix" but what did you fix?
 
 Best regards,
 Krzysztof
