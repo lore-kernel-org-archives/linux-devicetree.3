@@ -1,79 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797875646;
-	b=zkziaCnkHBnZSxBX4DsEDuqUqRE2ErZyZlCeYYfnkAr3y3Ds4sMgwa8wYbxnJx232SjR
-	 9Y+erVz6u5zM82SH2a2Dx7eSfxdm7kiiVovce3p4dHLc52DSrYoigrOp9um9y/CiuPT7q
-	 L7G5a/LEndbcWeqHS4k3lqXcMbIwdbNTSZuxwNGP/QCYKCObhuOK08MfbtT5InrnSSWrf
-	 jGBBYUS/LkKc62/C6c9pm32NQQb/tUE04rYUynsfSYbjgFyNz5kZIBvjhMfd1XznyMpvO
-	 iXjm5PQ6lBQVnx7soJDZkTGHW5+aklz4xIcEGA31G3iUVtmtiPpFz7tk9t9fk49G95g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875646;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ueXw+S+Im84kbgj+K2T99cXYChJ9d+4TrIIrWYKfm6M=;
-	b=k99SfZx0Zipf4tNkq1G/6EgcUZ8lcqFdu+QGipdfSuWckLab2zR8X06B0cYZeucvMlZ5
-	 f3xD6RMvYUHrqnfqunK1yIw10tHISycrbpJxgIMZpx4vgUXuIf+VxdZb/2FxwBwDpL1z1
-	 zTtcacdpB/mn0/Jx5ljYU8kC8S47o7J/WgD7q3H67Mwila9bNNfY3WA+BIz+X6t+wQxZZ
-	 1/Ep+Q/QXL/SAdGEaZITzFZFWk5SEusTyLBzX25h064+ZRva5W8fSrwcrdGAaemEvRLVH
-	 sPcN34UgleM6WD7kjWXYQ+XnoGXHHSnE4hXJl3olv7ULhSfbBie0Vnk12ShioWax9Tw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5Goe7Ay;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797876040;
+	b=NAQXLasWo8j/QFp/ga8n6SSiAKSoI2S7HvTv/6gNiplD2LDJXx5pjpRxFv81D6T7cVgC
+	 2fSbpilAbPB/OAie612ZO6yYsqCVCrbsfvXOsJJ3ZQrfQP3cwsQoSvOTfod9evRQmoZZN
+	 DuJfSKRQpEXU5dGK1CVG0h/64uuNbFUIKpEeamixKoAmyMu1sNxJwpmQEN9Q0jg5D5hK/
+	 EdmFwiB4a2DhXVDBFFWwGe6OGDUsEr+7psxooaNtt8j0gOEGb8LhMB2sFpAEDt+9CCxwA
+	 bm02HIcC+4r0kU0UAriPIWBLWo/K1L89Au89VilmMhIcryLW+ceDH2xQgN5sbLvMUrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876040;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=ykYkv0p8bgIKmUfvVADjYRhIXBd6ORw7GWcaR80GwY4=;
+	b=Xhkc20Pe+SEkiah8AoQ2PieK19ZJM7yFTlP9bUdh41BfIs5n9WRAM1p9Fx0hf9hVjqId
+	 kdKffiTDMmpcvZ46dY3tanh0H1hUoHMZt+8Ptwg0yguiSqYr50gK1qPbzKFVbWivEhDaF
+	 Ue84fUzXsxPGGo21gJO7/xOnS+eSOQgSMkCbM/VehM5jfmPPvr2dMP5e876LLvLTf8bWS
+	 HAYWpfvP1ofzoeYRfnOKD6I6WKHuYOonyWPmw/z+BdSG7W5qQvHBkEruRMlaU+grxjksF
+	 QW8wfBwoyAh17cjzekCoEGo7u40/fClfGPQ9g+amEVS207cB8a5QVb1mD5Hj49jcu7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=bGAJASfI;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16EA606CB85;
-	Mon, 21 Dec 2026 17:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641DC606A688;
+	Mon, 21 Dec 2026 18:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 641DC606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5Goe7Ay
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797875646;
-	b=nn+xRALzkde0069Ol0mEiRq7FEwNZLP+IeBQMK344FE4cCYvLHxWKBWKlULh9qicxQPS
-	 b8+RGypdXMYZkAvCvKzrD92VTtKkadSgTDKLMzQYQgzDaxLlPhYT+cQ/tkF8tjpYMA4Ch
-	 1dG/ZQEp/mw7BmbJJJw2eoRQBgP3PXKavqJcAE87aUV/ijo7sDdsSTA9UtW/kbAYcEmdg
-	 pk04lTgmlslf6F9SwuPHi8AueOTgx3W8W7ZT8Cjv6msAj6Su9qUTveK6pVRspm3voeO2l
-	 uR5alhC6h8sEKlgNiXaV6MpAHh1R3rlhuDvH/00o2HMFHRldJWLbzNqmr/swDhyVMJQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797875646;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ueXw+S+Im84kbgj+K2T99cXYChJ9d+4TrIIrWYKfm6M=;
-	b=XZ+StrS7xhDa8Mc9c+gCTByuNORmC0UKQluFtXjMdpK4y8v5WbooPptHIpPXV51dJSAH
-	 szeHR/MQ2h4zDnz52RyPATjgrcIixKVWwK8rNXmq0Mh74VwKIa0ManutgXfnmxCrrXP0B
-	 6WO7OEGl1PWwJNeIAVClY4aphJa4l6VcjWiZLAio8/1FKqwO+DaTohduaP551y6CXh7+l
-	 bygbQZAV0vGSH11FKZFUgiHz1qAlSeWKt1enqoROvmPzSW/Jtsij8dVokX63wIBmOKLhU
-	 p9AOPBXe70/wgeEyCzMg7oZUR09K+s4tn8IM4bNFTTtFSWEhWRktyZLgWs0kSACdp4g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D18221F008B4;
-	Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875646;
-	bh=ueXw+S+Im84kbgj+K2T99cXYChJ9d+4TrIIrWYKfm6M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b5Goe7AyXJZqEQfDBc9Ucy3PMrYJazF8VtAXGu6WN3dAGJzj2Lvy9oIcXFQs3bzJP
-	 QzxAxMDMyTixEAMEKO3QR+3xYXRD8mLNl37DYG+YuyDGEjECrmoWtHKHwyb9oQOf43
-	 /C9eEBYZg12I+feLdW6IkjfB73PhQQ3ERWQSIAD094FCsctDaHtJerckakM+zHNIhv
-	 CCqID+z80wqZnhA4igPfJiKeiM0rhVsaxk4bX6oOhCkeCcZ+XU8zDVxxhfZ/yttPII
-	 HvZkhXHIm+9Fkyg9yO4+wq8P5GOzpjNVB26ATvCW5X1qVBVtQhXgBsuOglRXe4oRMp
-	 GnNXZYL5kZHjQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D511563E1;
-	Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 00:54:06 +0700
-Subject: [PATCH v2 3/4] ARM: tegra: roth: Add panel reset GPIO and power
- supplies
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=bGAJASfI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=ykYkv0p8bgIKmUfvVADjYRhIXBd6ORw7GWcaR80GwY4=; b=bGAJASfI7JsPa0fMMwhxQxC2UF
+	JPJJt0KAAgdfbIm0R5ZoPSVQu9+3Dzke8gC3VOU010ppS3gaT2OuMUFgvQNupDUG5DV4NpObrcALT
+	KBy+r9C4udmsBBp2dBF1hOdveAoyvW3UsZFJ6DSs8TfKk6f3zqbBtcE3DtuICUdMJg35XqjKYQHrW
+	PaF8PiuZh8zDhvsdV+I9Xww5x3+fwylnS6uvCwlGXZEPND7+kHrKABV2gPMSFZWx2fvI9TJ/7Rjg1
+	Tb36y+3JBc04PC2IJ8fNwxsMl4mri9hH2gWV8IL7/hjN7xD92pL9CnuWpRqujx/tbt1L25oUUmGq4
+	Ro6LdGhg==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xfhgY-000uW7-01;
+	Mon, 21 Dec 2026 18:00:34 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Daniel Palmer <daniel@thingy.jp>
+Cc: Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] arm64: dts: mstar: add the M7642 SoC and the FFALCON 65S535D Pro
+Date: Tue, 22 Dec 2026 01:59:38 +0800
+Message-ID: <20261221175942.4-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,84 +74,50 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-lg-lh500wx1-panel-v2-3-6d3c57df97a5@gmail.com>
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875643; l=1372;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=nXmzTrJNVSs8cU6TFSuMOeB/Xq1wCWmFRm07EkucXCI=;
- b=sqprB1TiWIutpo2XgKzr3D82EcWHkKjPTY9LH8X9FEsUe96OwZKMZDHfAvfTR/MjNLfHVNf4p
- qG7UhfEyXqzDdNjcxB8AdF+GpCrhB0Fbtn4vdVmUPohhw5ltiIJWIBH
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+This adds arm64 support for the MStar M7642, which MediaTek sells as the
+MT9652, and for the FFALCON 65S535D Pro television built on it.  The SoC
+describes four Cortex-A73 cores, the GIC-400, the architected timer, the
+8-byte-stride 8250 UART, the 12 MHz crystal and the watchdog; the board
+describes its three memory windows and the serial console.
 
-Update the LG LH500WX1-SD03 panel node for the dedicated driver: describe
-the PH3 reset line from the NVIDIA downstream board file, hook up both
-vcc (1.8 V) and vdd (2.8 V) supplies, and drop regulator-always-on from
-vdd-2v8-display so it powers down with the panel.
+The watchdog is the existing MStar MSC313e block, so this version uses the
+existing "mstar,msc313e-wdt" compatible directly and does not need a new
+watchdog binding.
 
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Changes in v3:
+ - drop the eMMC PLL node; its clock binding needs rework because the gate
+   lives in CLKGEN0, not in the PLL block
+ - remove clocks from the armv8 timer; arm,arch_timer forbids it
+ - rename the fixed-clock node to clock-12m
+ - use the existing mstar,msc313e-wdt compatible for the watchdog; no new
+   watchdog binding is needed
+
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+
+Link: https://lore.kernel.org/all/20261210125000.7-1-emfox@debian.org/
 ---
- arch/arm/boot/dts/nvidia/tegra114-roth.dts | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-index f48d5c37e848..dcae5bc66911 100644
---- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-+++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-@@ -43,8 +43,11 @@ panel@0 {
- 				compatible = "lg,lh500wx1-sd03";
- 				reg = <0>;
- 
--				power-supply = <&vdd_lcd>;
-+				vcc-supply = <&vdd_lcd>;
-+				vdd-supply = <&vdd_2v8_display>;
-+
- 				backlight = <&backlight>;
-+				reset-gpios = <&gpio TEGRA_GPIO(H, 3) GPIO_ACTIVE_LOW>;
- 			};
- 		};
- 	};
-@@ -876,12 +879,10 @@ smps10_out2 {
- 						regulator-boot-on;
- 					};
- 
--					ldo2 {
-+					vdd_2v8_display: ldo2 {
- 						regulator-name = "vdd-2v8-display";
- 						regulator-min-microvolt = <2800000>;
- 						regulator-max-microvolt = <2800000>;
--						regulator-always-on;
--						regulator-boot-on;
- 					};
- 
- 					vdd_1v2_ap: ldo3 {
+Emfox Zhou (4):
+  dt-bindings: vendor-prefixes: add FFalcon Technology
+  dt-bindings: arm: mstar: add the M7642 and the FFALCON
+  arm64: dts: mstar: add the M7642 SoC
+  arm64: dts: mstar: add the FFALCON 65S535D Pro
 
--- 
-2.56.1
+ .../devicetree/bindings/arm/mstar/mstar.yaml  |  6 ++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ MAINTAINERS                                   |  6 ++
+ arch/arm64/Kconfig.platforms                  | 12 +++
+ arch/arm64/boot/dts/Makefile                  |  1 +
+ arch/arm64/boot/dts/mstar/Makefile            |  2 +
+ .../dts/mstar/m7642-ffalcon-65s535d-pro.dts   | 46 +++++++++
+ arch/arm64/boot/dts/mstar/m7642.dtsi          | 94 +++++++++++++++++++
+ 8 files changed, 169 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mstar/Makefile
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642-ffalcon-65s535d-pro.dts
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642.dtsi
 
 
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
