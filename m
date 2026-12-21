@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860617;
-	b=OX5EbBCi+v6mO5bCkEqk2h29O80SFKzyKm/PK8jI7q38narY57YUtMyDC5KPbTrrKicc
-	 a9KQNu5IN9fVx8sCu7Q3M8b38azxAk9NufOQc6o7qWzBJH47q6yylWoDto3W2BNbkcpRC
-	 /qOatsQoAcyVf+gAkkVKWBMw/gBcT39La+SY8YrHaL9NHazhRV2+/VyJ0G/Jsf8D5k7oG
-	 koWvfIfTPuwmB0pyZpopVPFGCAw8z0ochDdxGnG2lYXuB/S7+mcpUUDGKKDo8dlQJenUK
-	 vAK2g1YX4tcfHuO9j2ne3BWV/D2B7grPhAqRFcg8txsztT/TwSwHtvt0N0B1Ys3MeBg==
+	t=1797860664;
+	b=aN2MTHf88fmWJtGhYoxBWhgaG+GZd+7VWR++Swi4mNCLH72Ww43ZZyfMJDIfC53QT5M7
+	 i63Y5qOitxT+jjazyfy30cGxQTSrklUr9OIpdcAlQXV95uzbnEv/GwQRgpNDNuw9Y4Z89
+	 NzQl9ACgmpl6IBIPVZmzS3T8jjd9C5Tn36NaRxm3+uc48goJc4Uw2OSngj2ImEm8v5IzR
+	 A/fBhHNcy8CPAqmOP1EDJKz1nLByyFGJp9iZ+GMY/IGbtqxbsLHKcryZhnwZsdqtkIFKK
+	 u65JOSVdzGm0GlvB65Z8SL1YsxWTeszUj7WcJqbeZNjIeNQQhBaUJSIOn61PpTnPYRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860617;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HJOr2kYUDPr2YkctycVN4M/si0D8nJfLPmFTyqAN7GM=;
-	b=Fq8B0AXXZNkNt8rtj06k778Ym5xUjCX8XFYGbPKTmlsTO/5BaJIWlhvVrr/yIeLMVfBl
-	 1TN/3nF5F2z4IJ1siOAsAs78oeBHXkN7AFDaPmY2YZeF09HcbRxn7xrU2RZqkSiV8/LrK
-	 vyU+2DERSw5bMgbUuL4F0OqHONWEQYjAwP2VqRwc21QoVNXuhQG4BJ4Kgkjf+1I8XEqg+
-	 jjsVOhUcNk9eA5CDfJrM9Zk6Aivk9CkQFgX658Xe6AuHPwv+zZxqu3TXmanTXAA85x0NS
-	 jb3L0KpDdGmzlaIpaLHmeLCN+vlAoSrV0nLUru8m5LGsUub4xpznsshZiRw78PbQGQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+	b=u3OH9Uu/ScrGRe8G4MKUX1l2m5rGj6ZSohWk3ClKQmfjTp+jb+8N0ZG24TP6yRc8Ldz9
+	 T0XK2WZTihi0ISHOT1WGrycNs2TiR5QjSi6iIg6oFgHPDfy7TnEle1yDXrHU8/Y6XgD72
+	 AP/PgPCP4p2kA79stVN92PZ16d4Ao5aKknCsAZNqNqn1EVAuHgz3lbFLzflR/4KkQiO7B
+	 pJi/uRfqg1nSxzNIvWt5uSlgGfv9xUWFlp9iaXQc24hUJzI99aZ/sdf6njDx2o5mCEYiz
+	 WUQ4vvYNQPUC5EhRCbntXVvGX48vsx+OHc1+fkjKgQDao8lHEl2b3lOl5lNPqcLwhTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvaRezw2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E6E606A333;
-	Mon, 21 Dec 2026 13:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D93606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62D93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvaRezw2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D371F000D9;
-	Mon, 21 Dec 2026 13:43:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860617;
-	bh=HJOr2kYUDPr2YkctycVN4M/si0D8nJfLPmFTyqAN7GM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SvaRezw26i9tKOUqkrZPsBHVBTGzvAA5UGpeBI9GHbyxk64EY8Ps9/hfhDDOurwq2
-	 3fmT2UR5NJD4NrfSvrJXqalW2G4/E1o4Rt5oyjjK2fKpib7VjpgFJfY9eDGaNabkIZ
-	 N7c3FQDfMli6+FvTrlKlId3xMPzWhuFDru0t5D0U3qEVenVYdU862hcXuapxONa2Lp
-	 vCJnp7OA2Ae3HaqH7f4DyukHWs/41+fsSVoINAFl/uDqAzBPMED+QzFe40EMmdVAMC
-	 bRSv1Z572CvPIDhdyAezr1PxfSnjQm+zFitfaDYYX5Jba7gyXLTI4Wx71V53d3wa77
-	 8mqRCiL3Wdphg==
-Message-ID: <sashiko-outbox-281733@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
- amplifier support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-asoc-max98505-v4-2-3acdd3927c97@gmail.com>
-References: <20261221-asoc-max98505-v4-0-3acdd3927c97@gmail.com>
- <20261221-asoc-max98505-v4-2-3acdd3927c97@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gagEwNz5
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa42d64daso2982504eec.0
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:44:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797860663; x=1798465463; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+        b=gagEwNz5ul6VVV/VOmhB1eoti8SAIWnHPOYtMvJxgSpOF4512KtTUeSfZ+3zfKP9um
+         9KjDws/yWT/rYj1EZotnBoixIy4+F/H4WNujI9lplQxQacxg2cpghDwBdzfmSgkqztc9
+         2uwkPbPxL9XXFbgQ6GztKHgOdg2PQNA8q5PMCWLaG4ZLyi7qnRZGbPB8/hPPwCcG4vYG
+         bgYOuGY3WaXIe72tPdAHk23Abfm6d4ldm5s40edFO2vz328ebFOK65o+mMDcvwHMDCNN
+         bAWH4jcgg8WP+i5iMkLam1+n7IIofhLvkJ5l+1mnRfvos0THx3GWJDiS1f+jPPnbQUL4
+         0f7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797860663; x=1798465463;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2U3ALYqbRg/MzgGBT9j3KUQ1a2fAapBSFKrZB9nUPnQ=;
+        b=ezzDd4Gw593UH2eBnG0+LUbGd1060BEagD33DpSKSOOH5n6HK38v8xTHCYv3OJbGDe
+         a6bpBVn+L0rGMhQxmLfqNpOIaW+sVHDtBOGqYsLerGfSq1ECJdCuprWzYl4b/2xSjqzx
+         hjgFsv9Q1o9EQraUUEbm0sCELbTQbt/TZNQZimQZkUpDu7JQxiEwxMJK8Q274hk5e+nO
+         kCQB13b8wR6XHJlqwMKzF5CM8DceWDglpajed0TnGHyFXMjODGtyIEhSshwOaxDH05UO
+         uFD2xbRa/eJA4lDUnM9CEe2Ri/AvDYwlMSxLfKIDaoALPSCyb8a3ScJQbkcL2ky0mzE1
+         VuYg==
+X-Forwarded-Encrypted: i=1; AL+hErEu0XgCn9UEWk1wDSthCON/E6d0w5wo/SG3JbFfi544D4zmN6mW6wBThOiCgGz8Gu79VBNLuCbERIIK@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNTL19YZhTOkeGRp3GIVwPTpxksK2lLIagCVMPRTSn0r6iNV85
+	96Mq2FjgBt1At6Lwm4Bfi8LEYF4L3RpCRYluOtJbXsoNY8TX9NiYKXTE
+X-Gm-Gg: AZFdTZdHgGV+0WvefUfGMqjVr/iGQ5fYYe5TR3dgq9ZTibtgUmcp1AYFxVPUByGv0Wm
+	C6M9dyiNbDl0QalcNJoy2BpmCjiUsY9eN8qIjo801uxiNmMeJxKQCgPN5nx9UJpKeZ5Z2tjErE5
+	MHQRSb5exHOAmXlWRIXlun6HdMV8wCCz4s2NagqkScoNOqyZYt/NYGn3u2d3CqmK6HzRx5oUZe/
+	/+Q/Rz0zer0o67MfBH49qY4l+/C7T9XoaHznATKF2bWJqR/bs+fgnibeOp1sEe3qFrpPrxx3FzR
+	5wzvmR+nqGXC2jP3xkN17x8hbS4aFqkP+jnVZHA+7vDDQV/88n3LbKkfK7wImzFIKBN2JfIZWT3
+	EY5pEFf2k7fOBLJ++I0vzhcU9YS49VMrn18RI4ATJ5whRT0V2sSn0XtTqFerzDVtap5/BCTYue4
+	TOGVDtRlL7PaYgVU9oDBjPJbi9bVz64riVJonXJ6Ek1GnpgMIxTQYqnfR8b3wALEAGpA9/yd3qa
+	fybgEVNbiXfVcxHmXWCjQmjk8XksX4s5KSbPdSe3rnKcgN7IdqFPs920tOsFITdR4B96YBwB+61
+	NOndM7LuDbJ6KJn9NEG/omuKpjEe84jrKhYIwvSWssKjJcbsrqhYgfRLNJrEnaw=
+X-Received: by 2002:a05:7300:372c:b0:389:f2a8:c1d0 with SMTP id 5a478bee46e88-38a9d048cedmr9108307eec.23.1797860663341;
+        Mon, 21 Dec 2026 05:44:23 -0800 (PST)
+Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm25041143eec.1.2026.12.21.05.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:44:22 -0800 (PST)
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>,
+	Akari Tsuyukusa <akkun11.open@gmail.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Jianhui Zhao <zhaojh329@gmail.com>,
+	Ryder Lee <ryder.lee@kernel.org>,
+	Sam Shih <sam.shih@mediatek.com>,
+	Miles Chen <miles.chen@mediatek.com>,
+	linux-clk@vger.kernel.org (open list:MEDIATEK CLOCK DRIVERS),
+	linux-mediatek@lists.infradead.org (moderated list:MEDIATEK CLOCK DRIVERS),
+	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
+Subject: [PATCH v2 00/18] clk: mediatek: Fix regressions and pre-existing bugs
+Date: Mon, 21 Dec 2026 22:43:44 +0900
+Message-ID: <20261221134402.3672780-1-akkun11.open@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,240 +112,113 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 13:43:36 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] ASoC: max98505: non-forced regmap_update_bits() skips retries
-  after I2C error
-- [Medium] ASoC: max98505: failed amp disable clears active and breaks
-  suspend quiescing
-- [Medium] ASoC: max98505: unlatched shutdown and premature .remove
-  allow amp re-enable
-- [Medium] ASoC: max98505: switching BCLK to MCLK while active leaves
-  MCLK disabled
-- [Medium] ASoC: max98505: missing lock in DAI configuration callbacks
---
+When converting from _NR macros to ARRAY_SIZE() in previous series [1],
+my oversight caused clock ID mismatches (similar to [2]) and premature
+descriptor frees in several drivers. In addition, sashiko-bot reported
+pre-existing bugs in the common helpers and SoC drivers.
+This series fixes both.
 
-commit 9d73b3b7a573c0ef71ea1df1e9ee8bd56d06195e
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
+This series splits the work into bug fixes (PATCH 1-17) and cleanup of
+now-unused _NR definitions (PATCH 18):
 
-ASoC: codecs: Add Maxim MAX98505 speaker amplifier support
+PATCH 1,4: Fix my mistakes in common helpers
+PATCH 2,3,5: Fix pre-existing bugs in common helpers
+PATCH 6-11: Fix descriptor lifetime bugs in SoC drivers
+PATCH 12-17: Fix onecell ID bugs in SoC drivers
+PATCH 18: Drop unused _NR macros from dt-bindings
 
-This commit adds an ASoC codec driver for the Maxim MAX98505 Class-D
-speaker amplifier over I2C, including volume control, DAPM power
-management, DAI clock and format setup, and system suspend/resume.
+PATCH 12 and PATCH 13 are separated to ease backporting:
+PATCH 12 fixes pre-existing missing MT2701 audsys clock IDs OOB,
+and PATCH 13 fixes the new regressions introduced by the migration.
 
-> diff --git a/sound/soc/codecs/max98505.c b/sound/soc/codecs/max98505.c
-> new file mode 100644
-> index 0000000000000..d1578caa4c0dc
-> --- /dev/null
-> +++ b/sound/soc/codecs/max98505.c
+Some patches add dummy gates to the pll-only apmixedsys drivers,
+generating extra regmaps, but I don't have a good way to avoid this.
 
-[ ... ]
+Based on linux-next 20261215.
 
-> +static int max98505_amp_disable(struct max98505_priv *max98505)
-> +{
-> +	int ret, err;
-> +
-> +	ret =3D regmap_write_bits(max98505->regmap, MAX98505_R02D_GAIN,
-> +				MAX98505_SPK_GAIN_MASK, 0);
-> +	usleep_range(5000, 6000);
-> +
-> +	err =3D regmap_write(max98505->regmap, MAX98505_R038_GLOBAL_ENABLE, 0);
-> +	ret =3D ret ?: err;
-> +
-> +	err =3D regmap_write_bits(max98505->regmap, MAX98505_R036_BLOCK_ENABLE,
-> +				MAX98505_BST_EN_MASK | MAX98505_SPK_EN_MASK, 0);
-> +	/* Keep the reference clock running until mute and power-down. */
-> +	if (max98505->mclk_on) {
-> +		clk_disable_unprepare(max98505->mclk);
-> +		max98505->mclk_on =3D false;
-> +	}
-> +	max98505->active =3D false;
-> +
-> +	return ret ?: err;
-> +}
+Part of this series was assisted by LLM.
 
-[Severity: Medium]
-Should max98505_amp_disable() keep active set and mark the cache dirty when
-the I2C shutdown writes fail?
+Changes in v2:
+- Gave up adding support for populate_children for pdev probe
+  There were more things to consider than I had imagined.
+  The struct being passed is different, OF_DYNAMIC, etc...
+- Added MT7981, MT7986, MT7988, MT8167 lifetime bug fixes
+- Completed the fix for MT8516 descriptor lifetime bugs [3]
+- Squashed dt-bindings patches
+- Picked up Tested-by tag from Ryan Brue [4]
+- Drop "linux-next" subject prefix
 
-If an I2C transfer fails during DAPM PRE_PMD, dapm_seq_check_event() only
-logs the error and moves on.  Unconditionally disabling max98505->mclk and
-clearing max98505->active cuts the clock while the boost converter and
-speaker output may still be enabled, and causes max98505_suspend() to skip
-quiescing the amplifier before entering cache-only mode.
+Link to v1:
+https://lore.kernel.org/all/20261129014745.3375923-1-akkun11.open@gmail.com/
 
-On a later max98505_resume() with dapm_on false, regcache_sync() also skips
-MAX98505_R038_GLOBAL_ENABLE because it is volatile, leaving the hardware
-enable bit set.
+[1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
+https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
+[2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
+https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
+[3] Re: [PATCH linux-next 08/33] clk: mediatek: mt8516: Keep clock descriptors alive (kernel test robot)
+https://lore.kernel.org/all/20261207051001.H1yP06Ol-lkp@intel.com/
+[4] Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs after common probe migration (Ryan Brue)
+https://lore.kernel.org/all/f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com/
 
-[ ... ]
+Akari Tsuyukusa (18):
+  clk: mediatek: Skip common MMIO mapping for PLL-only controllers
+  clk: mediatek: Fix NULL pointer dereference in pdev remove
+  clk: mediatek: Drop unused shared_io flag
+  clk: mediatek: Document populate_children limitation with pdev probe
+  clk: mediatek: Fix MFG mux notifier use-after-free
+  clk: mediatek: mt2701: Keep CPU mux descriptors alive
+  clk: mediatek: mt7981: Keep mux parent arrays alive
+  clk: mediatek: mt7986: Keep mux parent arrays alive
+  clk: mediatek: mt7988: Keep mux parent arrays alive
+  clk: mediatek: mt8167: Keep muxes descriptors alive
+  clk: mediatek: mt8516: Keep clock descriptors and mux parent arrays
+    alive
+  clk: mediatek: Reserve missing MT2701 audsys clock IDs
+  clk: mediatek: Fix MT2701 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6779 onecell IDs after common probe migration
+  clk: mediatek: Fix MT6797 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8135 onecell IDs after common probe migration
+  clk: mediatek: Fix MT8173 onecell IDs after common probe migration
+  dt-bindings: clock: Drop unused _NR macros from MediaTek headers
 
-> +static int max98505_set_clock(struct max98505_priv *max98505,
-> +			      unsigned int rate, unsigned int ratio)
-> +{
-> +	unsigned long freq =3D max98505->sysclk;
-> +	unsigned int clock, mdll, i;
-> +	u16 n =3D 0, m =3D 0;
-> +	u8 dai_sr =3D 8;
-> +	bool found =3D false;
-> +	int ret;
-> +
-> +	if (max98505->use_bclk) {
-> +		if (freq && freq !=3D rate * ratio)
-> +			return -EINVAL;
+ drivers/clk/mediatek/clk-mt2701-aud.c         |   2 +
+ drivers/clk/mediatek/clk-mt2701.c             |  11 +-
+ drivers/clk/mediatek/clk-mt6779.c             |  10 ++
+ drivers/clk/mediatek/clk-mt6797.c             |  14 ++
+ drivers/clk/mediatek/clk-mt7981-infracfg.c    |  15 +--
+ drivers/clk/mediatek/clk-mt7981-topckgen.c    |  58 ++++----
+ drivers/clk/mediatek/clk-mt7986-infracfg.c    |  10 +-
+ drivers/clk/mediatek/clk-mt7986-topckgen.c    | 124 ++++++++++--------
+ drivers/clk/mediatek/clk-mt7988-infracfg.c    |  37 +++---
+ drivers/clk/mediatek/clk-mt8135-apmixedsys.c  |   7 +
+ drivers/clk/mediatek/clk-mt8167.c             |   2 +-
+ drivers/clk/mediatek/clk-mt8173-infracfg.c    |   1 +
+ drivers/clk/mediatek/clk-mt8516.c             |  70 +++++-----
+ drivers/clk/mediatek/clk-mtk.c                |  73 +++++++----
+ drivers/clk/mediatek/clk-mtk.h                |   3 +-
+ .../dt-bindings/clock/mediatek,mt6795-clk.h   |   7 -
+ .../dt-bindings/clock/mediatek,mt7988-clk.h   |   4 -
+ .../dt-bindings/clock/mediatek,mt8188-clk.h   |  29 ----
+ .../dt-bindings/clock/mediatek,mt8365-clk.h   |  18 ---
+ include/dt-bindings/clock/mt2701-clk.h        |  13 --
+ include/dt-bindings/clock/mt2712-clk.h        |  12 --
+ include/dt-bindings/clock/mt6765-clk.h        |   6 -
+ include/dt-bindings/clock/mt6779-clk.h        |  11 --
+ include/dt-bindings/clock/mt6797-clk.h        |   7 -
+ include/dt-bindings/clock/mt7622-clk.h        |   8 --
+ include/dt-bindings/clock/mt7629-clk.h        |   2 -
+ include/dt-bindings/clock/mt8135-clk.h        |   4 -
+ include/dt-bindings/clock/mt8167-clk.h        |   6 -
+ include/dt-bindings/clock/mt8173-clk.h        |   8 --
+ include/dt-bindings/clock/mt8183-clk.h        |  16 ---
+ include/dt-bindings/clock/mt8186-clk.h        |  16 ---
+ include/dt-bindings/clock/mt8192-clk.h        |  26 ----
+ include/dt-bindings/clock/mt8195-clk.h        |  30 -----
+ include/dt-bindings/clock/mt8516-clk.h        |   2 -
+ 34 files changed, 257 insertions(+), 405 deletions(-)
 
-[Severity: Medium]
-Can max98505_set_clock() race with max98505_dai_set_sysclk() on use_bclk
-and sysclk?
+-- 
+2.56.1
 
-max98505_dai_set_sysclk() updates both fields under max98505->lock, but
-max98505_dai_hw_params() -> max98505_set_clock() never takes that lock.
-Because soc_pcm_hw_params() holds only card->pcm_mutex while machine
-drivers can call snd_soc_dai_set_sysclk() from DAPM callbacks under
-card->dapm_mutex, the two can interleave across the sleeping I2C writes:
-
-CPU0                                CPU1
-soc_pcm_hw_params()                 DAPM callback
-  max98505_dai_hw_params()
-    max98505_set_clock()
-      reads sysclk, use_bclk (true)
-      writes R01B..R01F (I2C)
-                                    max98505_dai_set_sysclk(..., 0, ...)
-                                      lock(&max98505->lock)
-                                      use_bclk =3D false
-                                      unlock(&max98505->lock)
-      reads use_bclk (false)
-      writes R01A (MCLK)            <-- disagrees with R01B..R01F dividers
-
-A torn read between sysclk and use_bclk can also fail hw_params() with
--EINVAL.  max98505_dai_set_bclk_ratio() likewise writes bclk_ratio
-unlocked, and leaving max98505_dai_hw_params() and max98505_dai_set_fmt()
-unlocked lets R01A..R020 updates interleave with max98505_amp_enable() or
-suspend/resume.
-
-Taking max98505->lock in max98505_dai_hw_params(), max98505_dai_set_fmt(),
-and max98505_dai_set_bclk_ratio() avoids these races.
-
-[ ... ]
-
-> +	ret =3D regmap_update_bits(max98505->regmap, MAX98505_R01B_DAI_CLK_MODE=
-2,
-> +				 MAX98505_DAI_SR_MASK,
-> +				 dai_sr << MAX98505_DAI_SR_SHIFT);
-> +	if (ret)
-> +		return ret;
-
-[ ... ]
-
-> +	return regmap_update_bits(max98505->regmap, MAX98505_R01A_DAI_CLK_MODE1,
-> +				  MAX98505_DAI_CLK_SOURCE_MASK | MAX98505_MDLL_MULT_MASK,
-> +				  mdll);
-> +}
-
-[Severity: Medium]
-Will these regmap_update_bits() calls silently skip the hardware write when
-retried after a transient I2C error?
-
-_regmap_write() updates the regcache before issuing the I2C transfer, and
-only sets cache_dirty in cache-only mode.  If the transfer fails, the
-attempted value stays cached while the hardware keeps the old value and
-cache_dirty stays false.
-
-On retry with the same parameters, regmap_update_bits() sees the cached
-value already matches and returns 0 without writing the bus.  A later
-regcache_sync() in max98505_amp_enable() also returns immediately because
-cache_dirty is false, leaving stale clock or format settings in hardware.
-
-The same applies to the regmap_update_bits() calls in
-max98505_dai_set_fmt(), max98505_dai_hw_params(), and
-max98505_component_probe().  Using regmap_write_bits() or marking the cache
-dirty on error avoids skipping retries.
-
-[ ... ]
-
-> +static int max98505_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id,
-> +				   unsigned int freq, int dir)
-> +{
-> +	struct max98505_priv *max98505 =3D
-> +		snd_soc_component_get_drvdata(dai->component);
-> +
-> +	if (dir !=3D SND_SOC_CLOCK_IN || (clk_id !=3D 0 && clk_id !=3D 1))
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&max98505->lock);
-> +	/* A zero rate releases the machine driver's clock selection. */
-> +	if (!freq) {
-> +		max98505->use_bclk =3D !max98505->mclk;
-> +		max98505->sysclk =3D 0;
-> +		return 0;
-> +	}
-> +
-> +	/* ID 0 selects MCLK and ID 1 selects the serial bit clock. */
-> +	if (!clk_id && freq !=3D 6000000 && freq !=3D 11289600 &&
-> +	    freq !=3D 12000000 && freq !=3D 12288000)
-> +		return -EINVAL;
-> +
-> +	max98505->use_bclk =3D clk_id =3D=3D 1;
-> +	max98505->sysclk =3D freq;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can switching from BCLK to MCLK while the amplifier is active leave
-max98505->mclk disabled?
-
-max98505_amp_enable() only calls clk_prepare_enable(max98505->mclk) when
-transitioning from inactive to active with use_bclk false.  On a board with
-an optional DT MCLK, if a stream starts on BCLK (clk_id =3D=3D 1), active
-becomes true with mclk_on still false.
-
-If max98505_dai_set_sysclk() then selects MCLK (clk_id =3D=3D 0 or freq =3D=
-=3D 0)
-while active is true, e.g. when hw_params() re-runs from PREPARED state,
-max98505_set_clock() switches MAX98505_R01A_DAI_CLK_MODE1 to MCLK while
-max98505->mclk stays off, breaking playback until DAPM cycles power.
-
-[ ... ]
-
-> +static void max98505_i2c_shutdown(struct i2c_client *client)
-> +{
-> +	struct max98505_priv *max98505 =3D i2c_get_clientdata(client);
-> +
-> +	guard(mutex)(&max98505->lock);
-> +	if (max98505_set_power(max98505, false))
-> +		dev_err(&client->dev, "Failed to shut down amplifier\n");
-> +}
-
-[Severity: Medium]
-Can DAPM re-enable the amplifier after max98505_i2c_shutdown() returns?
-
-max98505_i2c_shutdown() releases max98505->lock without latching any
-shutdown state, and max98505_set_power() only checks max98505->suspended.
-Because max98505_i2c_driver wires this to both .shutdown and .remove, a
-concurrent DAPM POST_PMU event can power the amplifier and MCLK back on
-while the ASoC component is still registered:
-
-CPU0                                CPU1
-i2c_device_remove()                 DAPM POST_PMU
-  max98505_i2c_shutdown()
-    lock(&max98505->lock)
-    max98505_set_power(..., false)
-    unlock(&max98505->lock)
-                                    max98505_amp_event()
-                                      lock(&max98505->lock)
-                                      max98505_amp_enable()  <-- re-enabled
-                                      unlock(&max98505->lock)
-  devres_release_group()
-    devm_component_release()
-
-The same race happens on .shutdown, where i2c_device_shutdown() leaves the
-card live.  Latching a shutdown flag under max98505->lock for .shutdown and
-doing remove-time teardown in a component .remove callback or a devm action
-registered before devm_snd_soc_register_component() avoids both windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-asoc-max98=
-505-v4-0-3acdd3927c97@gmail.com?part=3D2
