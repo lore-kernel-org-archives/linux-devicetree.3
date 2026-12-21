@@ -1,118 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821727;
-	b=ZJiWvI2k6Drk2VkhaH+lPKH32FqGYpM8dqQ61GEiev0btiFrgqsd3byEk/INGt13HKb5
-	 fVvs2B+5f2Jm84EHa74tz749S72skX49mG2VMEb/m2lQ/gfewPvWVxBCdmphReBlhQiPQ
-	 Oj8oqVwpjdLmndCdQMiHzkF1Es33kt1u8R7C0uYCECk07UoD1iX/lysm0auTA5SkARTZ9
-	 CF7CJPh23L5jwvIAvNnsbPlTDuZqGsX7D16BXIkcAxguJ7CZLKaNluBWwQB5RJIzK3vA+
-	 AAvRPY4YGeZC+EFViGDPJWI/H6PWqt4uzy3TV3/zdf4dqA7fUTzkhNegK19/gnVbX7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821727;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
-	b=cbhM8Qb1AnZ2/ouhTyJwjwjPhnWe2JvHGwmlUnIiqG0FS2q3fBQoJN2P7Ro+3jCYX41O
-	 6Ql/lGXm62RFew4pOBuktOtz/ryjOksusFyxCO+5CMuivbSaaCPWpeCGTK7lp5jqrdJr4
-	 nGySLb7cEh4vz85uVQOpVCu+9B4Ym8nv9jzgv63Eu6uMtO/k5zzZKI9UcX3hwO0KaIQj2
-	 ZsPnsVfUINZcU0WfAsf5WYJ0/YxRvwikQXwEf8F+pj5IrnLi0+XLDSH8e8N5SDjpfk/s/
-	 hyc4il4vnZkynC02REtHqI1aJ1jPr/gkWoyXddh6p5e/ASEttnw5RM3HP0pFqnw4o2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzaCfXvW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G5SfM+tl;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797821842;
+	b=Lz2iTK/vS35H1kfmdjxTv9G1ypSgdPeUOcln4RtBw34F8XfwAE5rgLjHEUSY2Fmplm7Q
+	 3EoPOEmcDY7LGbaheoCibI7Q3Fi31Ox4rKWmCxlNln5xQE/X+Y9On9S0odsmw9CAK6x57
+	 aucrxKI3hSCdx5r7K4ZpGEZAEXOJ+EHxN0+O5OnnE4aJ+EgOd+mr+yPqS9To2mzVaLtFg
+	 9jDLMwILl/Mj2jU6byNY3lAoiIu0sfv7fd9g7/W7hWR4JGifwO23anq4OEk+6lJlhBZCh
+	 PIZM1osMb0JGxFpqK0uSa2Mx31jJqo67YOi8t7Yp+WME+/XQMhXofXGk4cWkzLvQ9XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797821842;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ByzGAsJi4rfgpgOcFQ84KfWMC5kS+Pf1i7ixtA5+Mug=;
+	b=qpMDDm2pBR8rVRKw0CIve2ZEg3srJl7SOKQ+da61Bb7WD4GB3QPKmkyL+uUl9hIeDrsT
+	 h6NDzFEd293lT4Kwd3CLACwQgo4H9XxJU81dalFX8/Jb5V+xvU9i9vJPvJm4NZ13t0jth
+	 kZp3lIIlHgitTIXpIHcnEHNfYYgMUrdCCsLCRPwpyxLiBL/YOKCEQFAjSvEdp9zsuXsGm
+	 paKRhIQEqTWI8zftmYcvwT7PHqrd++g+HY+31pR6OwstswiQmuYmVOgebiW9+eGRkBRIY
+	 lN4uCEIUR1Oki8KxjOSZ9hm57NudSIkN55K+605DfmsJJ92mfRhjebni+rLL/fPgzrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=GQudzzKN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022089.outbound.protection.outlook.com [52.101.126.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0496606A333
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0496606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D38C606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D38C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hzaCfXvW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G5SfM+tl
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0vD9j2655474
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:55:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iY
-	cLniAcnE=; b=hzaCfXvWpw3CErbuQcVkoh1J+dvA+eEHlEaQIdXjtqArzzBUORw
-	ViW0XnSwd6rrzrMTNo382nl0fpHKf5tY2rIsDsidIR4lOJoxstSwxN/czEZfetx7
-	uyOjQHA0eG9Nmf4XVexeybHK9siHcktRxAWoWEIaa3UJ000LamtQjYnJSUtwtFD+
-	0lHi/SMiY8f4hvl8puu/qDFmH74yhkZLTJBWpGU0CVjyPnlgXurc41ikjKA8NiDl
-	RUfQhn9rcSbfbbF6WaWs63S4H3RueqHJ6CMaFpTgMf9Qcz+gxwg1ozOCILsji9HE
-	WCpK4/bQ08eswxW42IS5Bkw9MgOaKYVedlA==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnhgymexv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:55:25 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1c04a487203so6720324c88.1
-        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 18:55:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797821725; x=1798426525; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
-        b=G5SfM+tllM6RBe4IPPZ25y7mo6bB3O/Aez16Ea4l6aJfGfXLQlLF3N0O1sTwb0V5z3
-         H5oChEK1pbtEpAlvEiCpysIiA0cJGiUzaetc3K9ALc2WstuzatcQn2OKEqHdgaWBN9t7
-         lK0NHcQeoIZA/UvTl+gRecxncvyms0y0G5/HbkB+VGxi7cfjbHLedz/XUU9Uwa1BrprD
-         mW1Occ0QbgcAQcqmk4vU6Pdp19AAB4YBEt07a4+hHKSduNsKckJG+yfMwJ1pghaLqJH/
-         avr9Kyg9TAfzTz72odHe4AIZa2H7+/tMyZn2WHVI2f2+od6u66jC04cg0MCvowC4l8I8
-         eFRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797821725; x=1798426525;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cLmxZTFieg7K/LDR/h92VQ8v7nQdF0kJ1iYcLniAcnE=;
-        b=uInly52qftwnSliy3ClyHLMfrsciY/+NrzTyH9kOgoYsMGhFWZL0pXVCXNRmSeqSrg
-         9V0kMzPuFjgU43mu2BEe46RGMWdHOjcsYpzz5QzubitEJFIRk6x1Frpj5oWQsdgYrQ5i
-         0G8RLpYH8J9CYJyqFF/V1MP/4EfURHgOFn0dStAkMrbylVuOxVmzdtRXlKMCNIqggSkT
-         kM5z4pMtN2BaSpESSWmsJCUD89Ra40wsB7PDbAub27UIw8uKGkbcz4roa7L2z3pU2V5H
-         xPa716oSkhSnT1ytHvVzplemCtchJ/cQlyRh3CXZG0ZkjEsawplwff1FEoK3QfUCW201
-         Ay1w==
-X-Forwarded-Encrypted: i=1; AL+hErH/l4xHqQVd+nLzxdarRRPklpbk7TkMgSgz6SBfyXaBJFPK4srBg/Yi4whym9aEeSrk0JGU/891D9IK@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhkZ7G0yn9Cn2bdzQ2r+iXkb7t2SC4ibij1EdErknB8I0gZciN
-	W71vk2K8642dSl4tJux194LCHnUDhawmr1ghoQoIRHHob3Doqn0eTJJ3NcJAet6RyDbFd87EEla
-	LztkXI96l1PHXUqq4x4FTVVrSs8UOKlrY5XtArjBh9WaEw34O3PZVla6r5LuzbgkW
-X-Gm-Gg: AZFdTZf+9p+xTwHkgLiGhVx3oPtIFgGyMVv3Jopdc79yu8zfY9GTKm/ZKVt2YPCan0T
-	S9FYHYv5RnKMPuWqe9PqAUErbCSPVMBunnRJTTkjU2PNzLlFYXle+R5ZWjTe6RSTwuiz3I2pRpp
-	ko8ufN0+lZ+pHrSJaopVx9Kr38cSQAdLvFjzvuapQ+XjSzpj/0N70ER5SZocK79NheUbs5SuTBX
-	bY9oWCmV1/sGBDFtO6RqndDB3oM94RPwyZRu5z0FERHA7YlrELaQ+s5Q1oxFF9wurlW/DNRrtqP
-	hj7syYP4x/V0v5rQpmVbCILXew+9VR6YNnlP690yoKTfmQfPN8bqeOHrt1xbey8Wj7AmvWeHf8t
-	2Bovaam7esFoQpJ9PQO6G1jXyqJ/loR4QtWBNKkmN50U+tjoGVCAqGxq9paGqAlQhUNuFij0uh/
-	P9nfPeqzlf5gaxJohqrrM6sPMqVrNKqtubgvOvX0rQp/Q=
-X-Received: by 2002:a05:701a:cc48:20b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c1506b3e49mr5532122c88.30.1797821724587;
-        Sun, 20 Dec 2026 18:55:24 -0800 (PST)
-X-Received: by 2002:a05:701a:cc48:20b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c1506b3e49mr5532081c88.30.1797821723958;
-        Sun, 20 Dec 2026 18:55:23 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm19938800c88.6.2026.12.20.18.55.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 18:55:23 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v2] arm64: dts: qcom: nord: Add DTs for "AD" SKUs
-Date: Mon, 21 Dec 2026 10:55:09 +0800
-Message-ID: <20261221025509.555162-1-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=GQudzzKN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HbPnOpa6eon4DzfEDjfH6KPZuzyQO+HobOsMXcrBXknG9xFmVYkgll1h0wFR/Hd8MWmG0MrVpCCShSZzQKJpbaWFjGiXAk0D2b1MVLajet2U4geZbCD1oHLslg01pC8xaXW79VVto8dEwyizCGs85LMTIuHzvHvwhhoKZJKbvnRhCYlk8znlp2Cqs4rc0j7MYFH7SHCniguQBv9udYnJ9Zim6s0QpU9gOTANg31/NEu8FL6Pj/ZfvyIcvKRWdzEjWkIJt8gvV5C3e/ZGkpb501ILRFikd25DnZflryVRx7G2B4V0w9zqYKodEsJ8uz2OVIK0GC2P3hQQ/Ygwyeg+BA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ByzGAsJi4rfgpgOcFQ84KfWMC5kS+Pf1i7ixtA5+Mug=;
+ b=TayrHMmKVTcuUoAxDnnzaxaVY2ppT2eOzaDoDzNUmgsJKPE3vRHjKEkRjzz+plUpW6VCEnCc1huUvM3ncPChzDShymnBKDR5Ux+w30qDHglMLRwBxdhi9arZeUZMrsqCJNwWKGdarLanebSwO2C9GwSfh5wbS8cB5KR9x39GYMS0+YsosWcR21MI6nSXckH/IOfe5pPK40+MNPnJ9eM4Nquvcf3x1AN2jNrYVTKP4hM5iedFtEk7Xk8S92p8TwRE47ASgVch8Fa1rRwMl+16Pck0i2Hd5pC+brJGNbET38couInriYlX7DNRKaYA3ICJX7hnYIMv6bOSxfcaLdWycw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ByzGAsJi4rfgpgOcFQ84KfWMC5kS+Pf1i7ixtA5+Mug=;
+ b=GQudzzKNLlSeQmm9+tnvauCx8TzptjwmbpwRoUtzK1Ul41H/9iVQNU40igQC+CaUxXyCCmBisSbVIi48iJQbpr94Y6C6JmGdeAKCTcyDmzi+A2cwZiPWVsdsmhw5hQrwzyniXmylfXkGTWRqfWArHMt19xUdCIjZFWejsxIQ9EL6EnkFA/WA7Mqzr9mrVpYCgaISitUK/DfBYevm5HAoiJo8OuLZwISlAaKMN7U6qB6VbBqA2lKXyLx4iHiTXrHnNvnYPt4oMXWnTooboXlbhuto9N22mp7P6M6i//MdRv9NkC7m6ORfT9cumIN7cib6NHnw00CA8UDa8/sTUtnxaw==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by KUXPR03MB9787.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 02:57:18 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 02:57:18 +0000
+Message-ID: <f4c04656-b133-4290-9927-b0b72b2b4026@amlogic.com>
+Date: Mon, 21 Dec 2026 10:57:15 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] soc: amlogic: clk-measure: make the T7 measurer
+ work
+To: Lucas Tanure <tanure@linux.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org
+References: <20261219093827.1038690-1-tanure@linux.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <20261219093827.1038690-1-tanure@linux.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR01CA0052.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::11) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -122,216 +98,135 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwNyBTYWx0ZWRfX3WLYS9qXWatc
- 9ROdW3Gjm2rnCDfHuEkFhpZnucL+gqqv8UrGy8vpbQgGavH2C3PeH+AiTPZtN8Jc0ror/ozNHjV
- Mj5RdACwtzEjxC+A+rvqDj4U0z6EB4o=
-X-Proofpoint-GUID: nX8KCqv5jXIlBG-wDo_3a2Vjm97vL4WS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwNyBTYWx0ZWRfXzaDeXhKTtDaG
- SNyelVLYwzQ+5jgHJBrH2TqBZafG3yKzcNJRUJU9PHZlcOqy04Ki0ZtqQXBczTY1GVzsB0MsAdU
- VvbZnovgPKYD/z3koT9dv/CVl5haooE4jshpDW95j/CypGzGkFmgYeEDJ6/nqqHW3jC35EVN2jV
- cQT/T+3+aDJ7XijKXBrzTpJ+4iMg8fArBB3zVH8A41jmXJjgaOvNM26LyKe3IYVUZWrFGcipv3H
- M8mGv8dl2HUqvfMNYog9NweorRBwOlsTGSTVAmtqqrEdVB9Y+lTDbZe8MC1rb6GvDjz6wdc8s8r
- fYNwy5rThan8elhu9TRXKewXX1d/TwUPkbyrsw3oCVKzyyiEktOdHyG8yuJAHMAMsx0yJjPkivN
- rS1PqYXTTWSKyQekpRS51/LJNDxeh8YbhPs3q7NfmqNb4E8JiqJoFCyjRihY2v4i301z23JCBcg
- ti1glbCV8xqEy2u76Sg==
-X-Authority-Analysis: v=2.4 cv=RYAFmFtv c=1 sm=1 tr=0 ts=6b28951d cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=Vx965ILQehnTELMknTMA:9 a=Fk4IpSoW4aLDllm1B1p-:22
-X-Proofpoint-ORIG-GUID: nX8KCqv5jXIlBG-wDo_3a2Vjm97vL4WS
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 suspectscore=0 malwarescore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 impostorscore=0 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210007
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUXPR03MB9787:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ee5194f0-2aff-446f-9dea-d1ce3654b6c5
+request-id: 43adacf1-9945-4673-a8b2-08df5f0e1fd5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|18002099003|22082099003|10067099003|261009223027099003|261009221227099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	BYFB53WiiyFnGUfZ03kTbxYa0vcofoMdb+Loyyq0W6+cE2m0m1vuEKL933rX4TJBf45Lx6caF1/aZsdLqiW2NDYGOv5o6KjY3ZMVEApc0Wwu8tOGD5emG2eX5+dlE58Era/i7SdFtHSQrxz/3Mpsf9/QXokqjrjPwCzpiBoZZ1NiuznIW3ysrrZk/Mhsdpo8Oo6y1eghfaAV93EN4nG49R5PQOQOoRrhrHJd/9SoJmFaIT+AOWbZ+u2cAJkrTLX/L1KNd510WB2kRa3uPyCsgkA4iaCvjOF7Wy0WCnP50l+ZdJ7XzLhA3ucqfMMZmqtpfbOu1T7TuTdiTE/GyhistqXxpGdz/9PgpndfyOHKqrcVijKzHU/UFfrP1rftYC4ZwVgn24+kKqD9aQPEOGAWNLzWcTuHYU33UfXAAA6YTZyI4X2oE05hH1S99z3Fs8A2YuC73wMnIvs76Otr86a/4WyiO5eWqr/pEOFqaYd+vGyXhUtdWAhxYerqhk3KNZh4ORzBxISqyTIpPDDhs85j2m5LbWG35Jnwynq+2KWu1hofl6EHD/NeNBMu/tbYkjVCmxnU/0chg8WMfp0TioClQYov6uKVOPmc0AInI5NdUBNLC3u+LMDVxaguMdd23yGa
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(18002099003)(22082099003)(10067099003)(261009223027099003)(261009221227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YTJPTHVKSkpVYWF3c2tISWc2WTF2NGgzV2RuREpNVFVLZFA1VnozYlZUUlFI?=
+ =?utf-8?B?dVNGTTQ0TG14bUpSekx2QTlYK1pFb2xmbllaR3lXczJuZ3NjNlBjbHhLYXA3?=
+ =?utf-8?B?WFpVdXpjenc0SGRTelA1OTNSVC9YalN2YzRjcTFsL3JqWklMMUw1VW5jOVRB?=
+ =?utf-8?B?cFpyaTFKb0l2QUxNbllWb0ZIWCsySjdFMjB0UXZMZVdkNFZ6NFJ3THEwMGRI?=
+ =?utf-8?B?NUZoT3hMSzVUZHhkNHk0d043TzdTS1o3UDJGL05mNlhOSGxITThYajBNWlJw?=
+ =?utf-8?B?cmhuSWZycjNUbWliR01QRDdvRElLWmZQc1pNVkFkeDVJbjhMTlVyZE92bGwv?=
+ =?utf-8?B?UTlxMUovdDF3L2NTYXRtV2ZmWG91MmsyYXhSeFBnT3Q4ejVyV2c0U2tVbHdD?=
+ =?utf-8?B?dm9waTBDSWhINDYzMVJXWGtZcWZsdkxMckUvc3dBTlk5eFpqa29aSllSK3RN?=
+ =?utf-8?B?NGJVYWNOVERmVXdFd2dGM2RwVUE0bGpUZ0dZUEdPY0dIY3J1UDZONDJqV1g0?=
+ =?utf-8?B?WkhUNWlCNDIrR1JvSDJwTTdCRlVLQitVTDJDTmtSQ3lYRFBveGRiSGtWc0Fn?=
+ =?utf-8?B?a1JVQUNmSzdlNEZRbHpBYllDMGtNVDF2eVZaR2FiQjAyaVp3U2RzNXE0TDdF?=
+ =?utf-8?B?ZFVKMUhRbmFNTUlscE1oeDZPeDRpRXdVMXllZkgySDBaMmJkVzBqR1BhUGs0?=
+ =?utf-8?B?cVVHVkRwUHFLWlFMdDgrdUxyNmRKNVZKR1U3NUYvaERDcnFlU2lHeW5YLzhn?=
+ =?utf-8?B?enloemtsakJXZ295cjFPd0tYeE5uRlJOMTU2emY4bVNUcmFvOXhPYmppNlVv?=
+ =?utf-8?B?cFFHNFBFRUVYbHdBMFNxQ3U0R1RsQmlUWXl0S1MvTzY4aW13dzYzVGxBUHFy?=
+ =?utf-8?B?Y2xyYU4wUUo4SndBd1JIMkkzRkxmc3pFcnlaT0lyaGpGa09FNmVtQW1kdXU1?=
+ =?utf-8?B?ZHBTMnBodlprbFBxaC9qdkJDWUgyZlVNODhHZ29EZmtTZmdWc0JmVDljOTNv?=
+ =?utf-8?B?bDAvUnVsK3F5WEY1YjAvM1czK2ZMdFU2YmJlSjlXQXBFQzM0Wkt4QTdYMXp1?=
+ =?utf-8?B?MkM0NXZQempwQ0F1UTBveDhla0hLWU1GaEhrWGxYR0tBRUlWbkY4T3RsZlJV?=
+ =?utf-8?B?YzM0b1ZHNE1kcnBWRHVuSmc3Skd6Wnl4TWROb1hxUGxKTTVuODdwK2xxZmdB?=
+ =?utf-8?B?UDd2UmYyQnhnT1QrM0dwL0NQUUsrKzlLYnRyVHJRWm5pdkNmcHJNWkk3V2ly?=
+ =?utf-8?B?QlhqR3pXL1RtZWo0RGMwSjIwRkJpWmFscElLdWVQd2I5MThGVWlEQmR0RU5Y?=
+ =?utf-8?B?K0YzQitqSytlM0d5L0lXeWQvMGpoWmZkMFZxNmRwVUdIR1VRSk1keGJnc1pn?=
+ =?utf-8?B?WlI1QVpaeWNkRzErS0ZhTEg1L3VMZk5kdHpERC9XaFVYS3gvc2l6aE5mOTk3?=
+ =?utf-8?B?eG5IVjBtZnRnbWdhQUtVdzdMdjU2RzQvYVZITlg3MUU2SnllQnV2anlhZzBE?=
+ =?utf-8?B?a3BKc0dhbjlrUzNPVkZNbk1VREpSOGc1Tk05RVRHeitRaFluR20vN1dEeTg4?=
+ =?utf-8?B?Vkl3UWFxaTMreWthRlpXSlJJRzFvbDB4clZKNkN2eHJFbTkrMzMvVDMyRngx?=
+ =?utf-8?B?RGFqWlgyc1ltWkl2RlpSalE5R09iemd4ZE9pTFJXVE9SRkhSQUN6ZnJLRDVa?=
+ =?utf-8?B?UkNTVVoxUnl2VVhHZW5Bb1YrZDVRMzFNT0Q0SVF1QWJMVWF0Q2FWakN2T2p3?=
+ =?utf-8?B?ZUFOV0tzeWp3RStoeFRKam1HVS9CdjFtTmExc2RWOE5CQlVKRUVSSnFBS2Jm?=
+ =?utf-8?B?cjU0bWxRMm5JRENYM1VsNHZVTzF5R3Zwc0tMaDZqVVNUS2NDTXFPdmd2SURN?=
+ =?utf-8?B?ZWxOYzFFa0FrR0NQSEVSZG1lNEZUd2JoS0V6ZWIvdFdaUGxyWUR0cVdoSzh1?=
+ =?utf-8?B?RnR3Y2RhdHluK3Z3dW5vY0pscHhYVThCRk1kWEtGRE1MbzNnUWJmajNrZGdF?=
+ =?utf-8?B?eEErSE96NnpaV2RPdUI4Nyt5dEJuMTNYNnk0SFp0TVdGSGdVV09DUEtOMEYz?=
+ =?utf-8?B?ZVFqa3FTQ0N6Q3B2OVdwZTB6dTJVczFxZUI4TzZtUWx1TXd5b3EvM3o5ZDJu?=
+ =?utf-8?B?Q2lhM1NYMkVTYUJTdzhWd0tYb1VONmwwWmRKWnl3QVBhTExCZm9zYkQ3cGRj?=
+ =?utf-8?B?WS8rcENMaW1mYWZ4WUx3WERZYUlQWWMzUFBQaklwVk83QWprNHYxbUdaQml4?=
+ =?utf-8?B?ZnFaM2swVk9iTThDN3lVb1BOcW1JbmNUSXN2ZEY3blUxTjBNdDhMR2JFWjdP?=
+ =?utf-8?B?UjBEWUt1ZGN2NmtNQVlnMUxnYWJhV1FRNXhXRmxoV1hxaUlYZXdxUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 43adacf1-9945-4673-a8b2-08df5f0e1fd5
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 02:57:17.9277
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: x6JuJ0Wbk6xIfhwaMdSVD1CNk5Pw7O7KxJe+enmGy4yY5DAGl1Jj/zmq7sqX7Ay6ZiDxp9v2xuSkIlXD2OnczQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB9787
 
-Nord "AD" SKUs, such as QAM8797P-AD and IQ10800MD-AD, have NSP2/3 fused
-off. Booting them with the full feature DTB results in crashes when the
-kernel tries to bring up the fused-off remoteprocs and the NSP2/3
-CoreSight nodes. Both RRD and Ride boards are shipped with AD parts.
+Hi Lucas,
 
-Add nord-sku-ad.dtsi, which disables the nodes describing the fused-off
-hardware: the CDSP2/3 remoteprocs and their SMP2P nodes, and the NSP2/3
-TPDA, funnel and static TPDM nodes. Add nord-sku-ad-<board>.dts for
-nord-ride, nord-ride-embedded and nord-rrd, which includes the board
-DTS and nord-sku-ad.dtsi. Add labels for the CDSP2/3 SMP2P nodes in
-nord.dtsi, so that they can be disabled by reference.
+Thanks for your contribution.
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
-Dependencies:
-- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
-  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
-- [PATCH v8 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
-  https://lore.kernel.org/all/20261218082531.536405-1-shengchao.guo@oss.qualcomm.com
+On 12/19/2026 5:38 PM, Lucas Tanure wrote:
+> [ EXTERNAL EMAIL ]
+> 
+> On the T7, every clock in /sys/kernel/debug/meson-clk-msr reads 0 Hz.
+> The clock measurer registers sit behind a bus clock gate (bit 30 of
+> SYS_CLK_EN0_REG0). No driver claims that gate, so it is switched off
+> at the end of boot as an unused clock.
+> 
+> This series lets the binding give the measurer its bus clock, enables
+> the clock in the driver when the device tree gives one, and adds it to
+> the T7 node. C3, S7 and A9 have the same gate without a flag that keeps
 
-Changes in v2:
-- Rename "lite" to "sku-ad" (Krzysztof)
-- Disable the nodes for fused-off hardware instead of deleting them (Bjorn)
-- Add labels for CDSP2/3 SMP2P nodes to disable them by reference
-- Add AD DTs for nord-ride and nord-ride-embedded, as Ride boards are
-  shipped with AD parts too
-- Link to v1: https://lore.kernel.org/all/20261211074334.988348-1-shengchao.guo@oss.qualcomm.com
+The same gate exists for A1 and later SoCs (and most of the other 
+Amlogic peripheral modules (or processing units) have APB bus clock gate 
+similar to here).
 
- arch/arm64/boot/dts/qcom/Makefile             | 11 ++++
- .../dts/qcom/nord-sku-ad-ride-embedded.dts    |  7 +++
- arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts |  7 +++
- arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts  |  7 +++
- arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi     | 52 +++++++++++++++++++
- arch/arm64/boot/dts/qcom/nord.dtsi            |  4 +-
- 6 files changed, 86 insertions(+), 2 deletions(-)
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
- create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
+> it on, so they likely have the same problem. I cannot test them, so
+> their device trees are not changed here.
+> 
+> Tested on the Khadas VIM4: the measurer reads the system clock at
+> 166.66 MHz and the Mali clock at 799.94 MHz.
+> 
+> Changes in v2:
+> - Binding: require the clock on the T7 (Conor), and allow it on the
+>    other compatibles instead of forbidding it there. C3, S7 and A9 have
+>    the same gate (sashiko).
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 238f75831f78..29d43dcbcc72 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -218,6 +218,17 @@ dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd.dtb
- nord-rrd-el2-dtbs	:= nord-rrd.dtb nord-el2.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= nord-rrd-el2.dtb
- 
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded.dtb
-+
-+nord-sku-ad-ride-embedded-el2-dtbs	:= nord-sku-ad-ride-embedded.dtb nord-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-ride-embedded-el2.dtb
-+
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd.dtb
-+
-+nord-sku-ad-rrd-el2-dtbs	:= nord-sku-ad-rrd.dtb nord-el2.dtbo
-+dtb-$(CONFIG_ARCH_QCOM)	+= nord-sku-ad-rrd-el2.dtb
-+
- dtb-$(CONFIG_ARCH_QCOM)	+= purwa-iot-evk.dtb
- 
- purwa-iot-evk-edp-dtbs	:= purwa-iot-evk.dtb purwa-iot-evk-edp.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
-new file mode 100644
-index 000000000000..a107eb771d48
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
-@@ -0,0 +1,7 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-ride-embedded.dts"
-+#include "nord-sku-ad.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
-new file mode 100644
-index 000000000000..a13ea5b9bd18
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
-@@ -0,0 +1,7 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-ride.dts"
-+#include "nord-sku-ad.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
-new file mode 100644
-index 000000000000..ca2accfec016
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
-@@ -0,0 +1,7 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#include "nord-rrd.dts"
-+#include "nord-sku-ad.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
-new file mode 100644
-index 000000000000..7c3e976bc14e
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
-@@ -0,0 +1,52 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+&nsp2_funnel {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpda {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpdm0 {
-+	status = "disabled";
-+};
-+
-+&nsp2_tpdm1 {
-+	status = "disabled";
-+};
-+
-+&nsp3_funnel {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpda {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpdm0 {
-+	status = "disabled";
-+};
-+
-+&nsp3_tpdm1 {
-+	status = "disabled";
-+};
-+
-+&remoteproc_cdsp2 {
-+	status = "disabled";
-+};
-+
-+&remoteproc_cdsp3 {
-+	status = "disabled";
-+};
-+
-+&smp2p_cdsp2 {
-+	status = "disabled";
-+};
-+
-+&smp2p_cdsp3 {
-+	status = "disabled";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
-index 3d40ba850956..27a1cea55356 100644
---- a/arch/arm64/boot/dts/qcom/nord.dtsi
-+++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-@@ -1013,7 +1013,7 @@ smp2p_cdsp1_in: slave-kernel {
- 		};
- 	};
- 
--	smp2p-cdsp2 {
-+	smp2p_cdsp2: smp2p-cdsp2 {
- 		compatible = "qcom,smp2p";
- 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP2
- 					      IPCC_MPROC_SIGNAL_SMP2P
-@@ -1035,7 +1035,7 @@ smp2p_cdsp2_in: slave-kernel {
- 		};
- 	};
- 
--	smp2p-cdsp3 {
-+	smp2p_cdsp3: smp2p-cdsp3 {
- 		compatible = "qcom,smp2p";
- 		interrupts-extended = <&ipcc0 IPCC_MPROC_NSP3
- 					      IPCC_MPROC_SIGNAL_SMP2P
+Thanks, I'll add them in the future.
+
+> - Patch 1 subject and message updated to match.
+> - Patches 2 and 3: add Neil's Reviewed-by.
+> - Link to v1: https://lore.kernel.org/all/20261216161258.1715473-1-tanure@linux.com/
+> 
+> Lucas Tanure (3):
+>    dt-bindings: soc: amlogic: clk-measure: add the bus clock
+>    soc: amlogic: clk-measure: enable the bus clock
+>    arm64: dts: amlogic: t7: add the clock measurer bus clock
+> 
+>   .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml  | 14 ++++++++++++++
+>   arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        |  1 +
+>   drivers/soc/amlogic/meson-clk-measure.c            |  7 +++++++
+>   3 files changed, 22 insertions(+)
+
+For the patchset, feel free to add:
+
+Reviewed-by: Chuan Liu <chuan.liu@amlogic.com>
+
+> 
+> 
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> --
+> 2.56.1
+> 
+> 
+> _______________________________________________
+> linux-amlogic mailing list
+> linux-amlogic@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
 -- 
-2.43.0
+Best regards,
+Chuan
 
