@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850621;
-	b=mCP6JucLgcsVlatCVQ1wyJhkqJtz9PRRA9BNjb6Odh6qE+m6XdZxiqH5RZVJOVVBK0Rf
-	 1a5n+WFdq31Qchy1s/eQFFoEhCVAv1xWWzm+qtWIbr15To7/ul2XZc6kqQUyFIJnLekBX
-	 ak9fqW464Ffa0opwqrsUAYv+a5A6MN5mGS77tTZ9vd+S7nk9WTvpQ7TU+YNHWvEOPoJzP
-	 LFyTfdz/CvsymqCCQ9dJtxVEB+aPXN4al9tGPL/wksgeDziTFmuw5l1bzpEtlEP8rU3FJ
-	 yVwXeqy03EFxobsRTvv4Ck75Wx4xDE6r4EbQviHf4yE2o/K/uBnKxpgh/ovDhop+jfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jGwxv5lf4bDvzdoajIgdZyXDjWlDgai+DiP+XCgp4WU=;
-	b=wo5CcSzWaAAwQA6CrVChbniUjS5/5RTJT9XuPIyJtyo/w2T7lTKqEIgFUC3lIYz9Jpry
-	 fFOQD4o59srIBHwsMW2e/SnRmVf+lrMHRijrEOPfiZJ5gvjCoqv4kQRdAKCkoTQLjqsdW
-	 Iu9IAxFlP2zK0G1RbIPI5WHHL00ZPF/rNFFTdXrBfL73MiHcv9EImQLCTca/HcPI3J5BN
-	 3GesuSdfF3GdMit7uDl4EPAX0zEqZ09YOfXRcKhf+/caKzoIDmq+HCGEKo5bc3IGSV0SX
-	 f38g1YWY+qAzZL5esO6t5aRWP6GuPjehd/2hx/GxAJAc/EnyPT4CajzEvWgGpH1uDKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YWXnwv/b";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797850684;
+	b=ke6ZOzxt+A2O/EMEdECho4/Rn9WKdayq9aFuxKbiv/swh09XvEpe7f2noM2o5NEPjawe
+	 Y/DrtTfEwfKZagj3qZcJHtNb72RlI/zGABY8+JXwgqXpIQjls06UrzyJzYb1Pm8DGu9uk
+	 9z7sqnVB6lFzyGFjHBNLbO1v3T+Y6blX/8J/wiC1sCwevhx1xyGing33GFEx1DbZwoibk
+	 1sdXm8WARaS/vVqJrFt9tHEavzv9EY2ZR+y8XZQTiD0+WSHOBfcRNom/Lo9CmqCUXTcuP
+	 WnNlKttI6SVlf12L4j1GdoAv/zdecn0fQd7/Ti0de2Auv01LGV42Rs3nKh5Ye0U8B2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850684;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	b=lUBnFKzp1M6YaYcbYdoTuymx/lnQdUL7vtQGNuO9V67jfhaEmoyKWOmd0elAUi7zzizZ
+	 6nrKOtlBl5Z/mvWU4ZyhQO9a1Z6FhJn4RTxstveOFP+kFc3Gm2yYlUpPBbAw+nP1Nr3c+
+	 o/vv0DgbQ4gEmkDpB56S38kTe/J1K4lADpYxozgP8Ur/c/W1kYfxcVgaBCUPjgG5wnnvK
+	 u6F4sVRpIej6cI4A6OzaL8SInygx3mTKiPnbfXv9lL89859DbJ1FfEzaLAMfU9UoBdRd3
+	 GTeFwjP/7+Yd6OFQ+MbtxBwMQH7y+2j853tjUKOlTdBxn3nkmgwf12sBTI0RiAfnVyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyRs29Zs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAB18606A31A;
-	Mon, 21 Dec 2026 10:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E57606A31A;
+	Mon, 21 Dec 2026 10:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWXnwv/b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD44E1F000DA;
-	Mon, 21 Dec 2026 10:57:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyRs29Zs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797850683;
+	b=FD0g1n+2LZTeM6KsdwVvrcwiboOfFhgnqo0ehVCL0+9koVH1YtbcTcTejn9azgOGjxE7
+	 NSXdaKJWDGP0aiWDvy9Z2tLPXWXQ+TrWFgRlt+HY0xLt5E4h59JPzi6v286pPPk5EG7VP
+	 ZykM6Yw0+d5H+mq+uhwx4YNw325Uzgfrej/GYIBM2EjG438s/68benclGvYGtRRxqheDt
+	 NRqqaK4WUjtM3OOJicCrY6KIyhnI6z0FfIIRfunQNNsxl/VSClTsiJE7JMBD3QKP87wro
+	 aOnA+MdsbgF+imvIyQG2cT9qteMaJFU7BlArH4AdWEeOrCeItGn1EWHL0UrPlyLbrjA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797850683;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	b=GGvqIuyz7oSSmMDOf4zjlrBz3mzg6pcs54bq5tRo4Jd8JEsPfAeA2IY7f8NyNIbtGPrH
+	 DolnWswVc4V0fz/lkUljUa9lgQpscWrgaxWMFNCiOm67U3pWvbmWw2aHV1/j2lM9tERZ3
+	 SeEBgFksFvYCWSZNnT5RXMvQ07WXe8ic+/zvpEs7TWy+WaQGSWm001ygS5hFqgWHTHpPk
+	 /8LiDS9vLqed0ICQr3xowzgIb3Enfdt7q9GIk583cNJyK+GsXFjBRYaX6+9Lg/dVIJcu8
+	 kBD/LTIJDJ7CBwD5uqqZEWsvfH8Sq80DV7srQ+Nlw9VGCC6hBZFt/MnJCjlELVvqmwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AAC41F000DA;
+	Mon, 21 Dec 2026 10:58:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850621;
-	bh=jGwxv5lf4bDvzdoajIgdZyXDjWlDgai+DiP+XCgp4WU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YWXnwv/bUQv58/KvNHxJxPS7mGrZ8yFI/WSonq5UC49wDZvBDCs8EVORoFKhqKWGe
-	 Mubha3WeNdx7Wm/2oksAkeIJR5XN1Z2MF9AOy2J4U/aOpgdciOGu8M7AEu7aPENbsv
-	 faJjNA5hjcAfePjl+jONTx3Q5bq+TWzvF09rIYSoRSZd1jG4cKB4JhGduYozd+6QOb
-	 A6H/9wiNeINY4lrC7NSedd81TaZ8UdC84B2T6AT7B19lUNI1gXguyjiKnakTiLzYBy
-	 8SQkf59bKqtWw9KtjGVIM8XJFM/VrlAiervyU6DFWtW7Gw3yDWB967RegoSyd2cl0R
-	 XNvIv2wH6heqg==
-Date: Mon, 21 Dec 2026 11:56:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Shailesh Rokade <srokade@marvell.com>
-Cc: linux-pci@vger.kernel.org, dingwei@marvell.com, salee@marvell.com, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/6] dt-bindings: PCI: marvell,armada8k-pcie: Add
- marvell,system-controller
-Message-ID: <20261221-macho-sociable-velociraptor-1ad5a0@quoll>
-References: <20261211060925.1324058-1-srokade@marvell.com>
- <20261211060925.1324058-2-srokade@marvell.com>
+	s=k20260515; t=1797850683;
+	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DyRs29ZsNPzB3qiqgCfUdpVLc8AvcR1uAZeGsSPOMN7za2wf3Ihq/CsSBKZBjD3XT
+	 KLJSgVNWR9qf4HGQe7iAdxNIYuTUvAt/si5dPTw6VoJXuJt44z953NBEiB+fx5ElE6
+	 62RlkZQ3zwe3+01IgWCdQu099YE423mcL8n4HO56Nwx057gkKgADAsH95WLIWK5Is1
+	 rr+k1hJvJgdvre4TG4kbHuhLJ7J0AHvNsLDKT8+nUWL4Q9CaOpra62rsOFGaNCnRmK
+	 Ua+NEtygbTQGDMKGToDbnBrLRYEgg75TuMwpT9og1XD8QUpoV3Of81VM1QdwjT9Kfr
+	 E1MHY5kDMemDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E022C561CA;
+	Mon, 21 Dec 2026 10:58:02 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Mon, 21 Dec 2026 10:57:59 +0000
+Subject: [PATCH v7 1/3] dt-bindings: pwm: amlogic: Add S6, S7 and S7D PWM
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,17 +82,97 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211060925.1324058-2-srokade@marvell.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-s6-s7-pwm-v7-1-44a0e167d1a0@amlogic.com>
+References: <20261221-s6-s7-pwm-v7-0-44a0e167d1a0@amlogic.com>
+In-Reply-To: <20261221-s6-s7-pwm-v7-0-44a0e167d1a0@amlogic.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797850680; l=1867;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=EyhN/nBz1aGm3bA756eZeqYpc8GpJGOBSwKy4zTbe6s=;
+ b=0eEDrOrzCatMmevxTL+YOK0aEAnqXUEmC/e6ht0Y3jZ90QVGtbjCnlZ02o1JKkgZlpSQH26sD
+ O6ygnu9hHcXAqbPEwJu1D1A2tXF4fikgKbQhfmshwSD8neJfpRQ1yWR
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-On Fri, Dec 11, 2026 at 06:09:18AM +0000, Shailesh Rokade wrote:
-> Document the optional "marvell,system-controller" phandle. The
-> pcie-armada8k driver uses it to reset the PCIe MAC through the system
-> controller's soft reset register.
+From: Junyi Zhao <junyi.zhao@amlogic.com>
 
-Does that mean that "system controller" is a reset provider?
+Amlogic S7/S7D/S6 different from the previous SoCs, a controller
+includes one pwm, at the same time, the controller has only one
+input clock source.
 
-Best regards,
-Krzysztof
+Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+index c337d85da40f..93fa97f4011b 100644
+--- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
++++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+@@ -37,6 +37,7 @@ properties:
+       - enum:
+           - amlogic,meson8-pwm-v2
+           - amlogic,meson-s4-pwm
++          - amlogic,s7-pwm
+       - items:
+           - enum:
+               - amlogic,a4-pwm
+@@ -45,6 +46,11 @@ properties:
+               - amlogic,t7-pwm
+               - amlogic,meson-a1-pwm
+           - const: amlogic,meson-s4-pwm
++      - items:
++          - enum:
++              - amlogic,s6-pwm
++              - amlogic,s7d-pwm
++          - const: amlogic,s7-pwm
+       - items:
+           - enum:
+               - amlogic,meson8b-pwm-v2
+@@ -146,6 +152,19 @@ allOf:
+         clock-names: false
+       required:
+         - clocks
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amlogic,s7-pwm
++    then:
++      properties:
++        clocks:
++          maxItems: 1
++        clock-names: false
++      required:
++        - clocks
+ 
+   - if:
+       properties:
+
+-- 
+2.52.0
+
 
