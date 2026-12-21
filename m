@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797849255;
-	b=yulcvYOs2K7zIzGRmXfF9EVYTmKNe0fNzFEv77vCIx74vAnVDMGDI15lof6GfuXUdemi
-	 /C/VnTD7578jqsaLmydJHDAQ4ttGxHBPMUyVsccAD2OtN0QCWnKYRb7hv9B/kwBj851Mw
-	 uyk6dnVQ0WlKrATmztKAYsoKIIRRcj2MvcYqCleIdGgvsqgFEEAqzccfpWXotJb1c2ugT
-	 GcVh9CFk0VmHlwpdNuHYKgHc/jh4ao+GC1qCMkK3b14qj3kgj043xtPudfIl6A1GIzkhz
-	 ZRnnmcJtLcyUNdfJXlvyEusWj4QhD/0q959zqR6pkmxQxKNE5zS4gNK42MkFP/qhRyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849255;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=EnhHOEXnT6aZkQ7a9QJiV+tRlaVL1ByAvKB7xMu7W9jiv1DuG8jtDWJHzesGC3l1O0lu
-	 6kZmxlXBdny+8E1dACR2v6DhshE5e+UPhJ1s22r6HwE/UyW8NGRn6gf1/oenvHZMHH5lE
-	 1DRzo+6aO/v6dEeBsd9BTrpUSRyYQN+Ja8fdekrRVcmI4AN44DEf1xCLD6PpBrpYr5J3t
-	 wUWNtk7VKuuzGbtfZ7N4iVLg+K9fJB8dbDFxLsbzzDs0/O+S6LxxZT+1db81CxhDSyUMc
-	 qqLZIBxnQkX8Ucd+SIsxc+M6/eyMzmSEGqVQNCKIjDNh/ly56/xrmQb41zT9PDt+CGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMExevpR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797849417;
+	b=q/0isXaCgvcgscGRT/xpwVsINzy7mWKZ3Se9VLfelY1+dGos7GzE2G0GxHL/PT8eTknM
+	 f7X4eDyAo5lf5Nm0snYMFDMqDpOB0W7xQ28ukchlP/c1O1n6Qpp+n1pF6hZlzMEe2V1WD
+	 OtpMBSE7lAoq+0I3d5eExQ1x6mu6+7Vr7LgUw9oo+t7P05An0UZFU6mBUUsTsG03CtCHf
+	 QZgJhvJ06qw8reaf1YggfQC4RkI8VJOWRyS3RcMHTRjTms73Igoj9M/uqi4DCc8YISPdA
+	 ltRAmuq8pk7yJUpU/irLmpz4LXwkE/Fe+mN5zSKoSJbvt2ZPzRSUeWRfgHmjEbscP2w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849417;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8X408YEaQcvsSGIqsydW21DO7cgvQkZy71zQW6rnPj8=;
+	b=0SAeh5rLsrN5LHF304n7FsmOqkq47xRz0dMKcrAsIKXQCJ4rvAUvHaD7/c5E+tDRxa7n
+	 /0diZTHyIO2gA4ypJMGoAwOtyW3/cmqiatayoBQS2cKihJqv94cbT5NtX/mc3hB62v4eM
+	 0SC/swnPKe5ljDmo62t22suuBlrfxnbz4VWawL0bFx3LLKWlHo6vtrREd0OLKFERv7/oJ
+	 AVrUrIv2lqgDwRsBM7I2Y8YUSIPYSGGQGhE7zWwb6z/Wsv1VekaT1f+TmEVYO/hEO09NZ
+	 7v0nX8wqKd4OkU4fipf+nE/F0A6TuCHiv+aAo3Xq9luKO/bjhs+fchPxZOpHBowLxKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q+HLPi/o";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFF1606A688;
-	Mon, 21 Dec 2026 10:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15F32606A31A;
+	Mon, 21 Dec 2026 10:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMExevpR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849255;
-	b=NoWw5iEgJ2Q4SkWws/RUmF/ZvjGiMcdopfHC6rEKydbMvu7OdrHQnErOUi6L0NMWiGsz
-	 L4X2Wu4mfU9EV3JWASaW+uWrqtHhapiY0bI9hoxLNUhzi1TWwy5H65yl0XTw4VFvq/908
-	 vH0vFGCFbs7KiMm69IOxz8R4GkuTdqOqQuLenwjoe5GTam8GCQ7eEnghGQf4HCGloBtDM
-	 2fen7b10xHPrRo0ohnVmdu/TVsWqk4zgWtUJyBrLwIG/Vrc84rE7FVAwIrTyuAbRv8k9j
-	 y6n66pepwKTJ4dSdGkwAsy1Y/44AamsT4uvZ/si5j84TY6bTfq5FOy2sU9ksMk0amNQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849255;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=dw4/oi6onXJSTQGQOrQUnVHyDrQq6UrhpM0W+1fPIdG6vqsxAN+AbIOP9brgeT9Qnmdn
-	 gA+v/wPvd5mKhfqwAasZeP6WCstTLcucduk8XIstlss6CORV4JjFz1g6M2oxVO2gpNjsY
-	 7zvmdOI6cffHjS3j93DIY0b5lcoHiIDtdM4rN8FvN7Yoxegk/tbD7Kz2SPOnuPPENfOnC
-	 Fzm+gaErS+dzm28F5I6lg/XqwCHCSsnE+iujcLVUOBBXDi38VwNFKAQBsVxYjAC0nVltj
-	 TCngnpb126aFIBf2jh+RHywURCuy38zs7a8YR5xxDPCeF4Y4AZmQa+w1LVCsB+OVghA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCAF31F000E4;
-	Mon, 21 Dec 2026 10:34:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+HLPi/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B5221F000D9;
+	Mon, 21 Dec 2026 10:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849255;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kMExevpRlqi25ch6goSA6relj4Bt1OFTAqfoL+PmX+u4RxBwF1APKt1Kp+CYgY78R
-	 0QIH2DfJ30Zivo5apZ00mCqfjiOsFmTD75LK6JjkfQTmnpvV/VVVJSv2aDuosT7AQe
-	 mMcRFz4UV5FbgQW2hkCShd+RiK9anBY3DmAFsRTar4NmzQqbT/6R1UP3ntj7/f+VUL
-	 Qw/Z3fRGkEIvgk62Kp7PxqTZfH8QLsopWvd+krquIwIDN7qHp4uzPLcS36O+xtOJe8
-	 MXEFEXoGKywS6MbzVbDStysdIJsWrV0VqrxtS8Ot2yYPWhzXNcLbJeHECubj7k+skq
-	 ba3AO6fQk0jgw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6942D561AA;
-	Mon, 21 Dec 2026 10:34:14 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 11:34:15 +0100
-Subject: [PATCH 4/4] arm64: dts: qcom: pmi8950: Add flash LED node
+	s=k20260515; t=1797849416;
+	bh=8X408YEaQcvsSGIqsydW21DO7cgvQkZy71zQW6rnPj8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Q+HLPi/oi/elpr8GKAlMF6jr3HJ5ggLOTJzfkc5RoyzOKOfxpVFeKZgCKcufPhmJ2
+	 vY3CGcK6dtYKI9Q8sXWDFfhKHKf4adAhcF6duTqxeBh/PiiQM0xgsDF1FdD/h8rR1S
+	 98fMyiPt1fj3XfHaypawQrk3I41KTQ6OgVlEzdsX4X9MgH9u7gA8OKs+DnG4ig9nB4
+	 Y7PRDE9wVy3rnGXbH/eFRAJlkfpConLahj1/XMxtJ3g+Ee2kBTnIkKjFCKtRFZRvrA
+	 vHsObZsUwbpOqn6knYIYfVi27eCbLKkQ6eN8rLRyRIOb1G1MG6z2oMb2Z6rIjWs2n/
+	 DAbHOk+GMKEeA==
+Date: Mon, 21 Dec 2026 11:36:54 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yu-Chien Peter Lin <peter.lin@sifive.com>
+Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com, zong.li@sifive.com, 
+	greentime.hu@sifive.com, robin.randhawa@sifive.com, raymond.mao@riscstar.com, 
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <20261221-crazy-raven-of-gaiety-fabd6e@quoll>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -82,63 +61,175 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-pmi8950-flash-led-v1-4-47b6344ae892@proton.me>
-References: <20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me>
-In-Reply-To: <20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Fenglin Wu <quic_fenglinw@quicinc.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849251; l=908;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=0Yr1fE2+1lkKMKC2ZVTXkMSlGFKB+e5EdVZoAcJAKzE=;
- b=Exiz1mMF54jfc/MutvuRylugcYnILFiS4EVrUX/JfaYKwQznKQsZKqZZD5ItO6GznPak0/1Mk
- E5U4c2BDvizApelF26YbdK4wuV5GTvhPqrLZX3uonHToxb8HIejzEjb
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209104031.190581-1-peter.lin@sifive.com>
 
-From: Devon Openheim <devopenm@proton.me>
+On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> Add binding for the SiFive wgChecker, a programmable access controller
+> integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+> 
+> At this initial stage, the binding is designed for M-mode firmware
+> to configure wgChecker partitions during platform initialization.
+> Linux typically runs as an untrusted World and does not require a
 
-Add the PMI8950 2-channel SPMI flash LED controller node at 0xd300 on
-USID 3 (pmic@3), disabled by default for board devicetrees to enable
-and describe their physical LED channels.
+"world", or is it some proper noun?
 
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- arch/arm64/boot/dts/qcom/pmi8950.dtsi | 7 +++++++
- 1 file changed, 7 insertions(+)
+> wgChecker driver; instead, it operates within the constraints enforced
+> by firmware-configured partitions.
+> 
+> wgChecker acts as an access-controllers provider, with consumers
+> (protected devices) referencing it via the standard access-controllers
+> phandle to declare their access requirements.
 
-diff --git a/arch/arm64/boot/dts/qcom/pmi8950.dtsi b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-index 5bd91a5cd..d5d974ce2 100644
---- a/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-@@ -116,6 +116,13 @@ pmi8950_pwm: pwm {
- 			status = "disabled";
- 		};
- 
-+		pmi8950_flash: led-controller@d300 {
-+			compatible = "qcom,pmi8950-flash-led", "qcom,spmi-flash-led";
-+			reg = <0xd300>;
-+
-+			status = "disabled";
-+		};
-+
- 		pmi8950_wled: leds@d800 {
- 			compatible = "qcom,pmi8950-wled";
- 			reg = <0xd800>, <0xd900>;
+Yeah, but where is the user of this binding?
 
--- 
-2.56.1
+> 
+> Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
+> Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> ---
+> Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
+> bindings series v3 [1]. It is submitted separately so that the pending
+> RV-Worlds ISA DT bindings do not block the review and integration of this
+> SiFive wgChecker binding.
+> 
+> [1] https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
+> ---
+>  .../access-controllers/sifive,wgchecker2.yaml | 178 ++++++++++++++++++
+>  1 file changed, 178 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> new file mode 100644
+> index 000000000000..a43dc737bfeb
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> @@ -0,0 +1,178 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright (C) 2026 SiFive, Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/access-controllers/sifive,wgchecker2.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: SiFive WorldGuard Checker
+> +
+> +maintainers:
+> +  - Yu-Chien Peter Lin <peter.lin@sifive.com>
+> +
+> +description: |
+> +  The RISC-V Worlds ISA extension defines World IDs (WIDs) as architectural
+> +  identifiers that tag each system transaction with its originating context.
+> +  System integrators assign WIDs to execution contexts such as privilege
+> +  modes, trusted execution environments, or other isolation boundaries.
+> +
+> +  The SiFive WorldGuard Checker is a hardware firewall positioned in the
+> +  system interconnect fabric. It supports up to 32 WIDs and inspects every
+> +  transaction, evaluating the WID against access control policies encoded
+> +  in checker slots for each protected resource. Transactions from
+> +  unauthorized WIDs are blocked and reported as bus errors, interrupts, or
+> +  both.
+> +
+> +  This enables spatial partitioning of memory regions and memory-mapped
+> +  devices across execution contexts. Different address ranges can enforce
+> +  distinct policies, allowing isolated workloads to coexist with
+> +  hardware-enforced protection.
+> +
+> +  The wgChecker acts as an access-controller provider as defined in the
+> +  access-controllers framework. Protected devices are consumers that
+> +  declare their access policy via the access-controllers property.
+> +
+> +allOf:
+> +  - $ref: /schemas/access-controllers/access-controllers.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - qemu,wgchecker2
+> +      - const: sifive,wgchecker2
 
+Why isn't this SoC specific? And why QEMU implementation is compatible
+with sifive, not generic riscv one?
+
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +    description:
+> +      Interrupt line asserted when a WID access violation is detected and
+> +      interrupt reporting is enabled in the slot configuration (IR or IW
+> +      bits set).
+> +
+> +  "#access-controller-cells":
+> +    const: 1
+> +    description:
+> +      Specifies the partition identifier to reference a partition child
+> +      node that defines the access control region, WID permissions, and
+> +      access failure configuration. The special ID 0xFFFFFFFF indicates
+> +      that the consumer is not associated with any partition. No partition
+> +      applies to it and no access is granted.
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
+> +
+> +patternProperties:
+> +  "^partition@[0-9a-f]+$":
+> +    type: object
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      reg:
+> +        maximum: 0xFFFFFFFE
+> +        description:
+> +          Partition identifier. Must be unique within the wgChecker node.
+> +          The value 0xFFFFFFFF is reserved and must not be used.
+> +
+> +      sifive,wg-region:
+> +        $ref: /schemas/types.yaml#/definitions/uint32-array
+> +        description:
+> +          Protected memory region encoded as a base address and size.
+
+Memory region of what?
+
+> +        items:
+> +          - description: Upper 32 bits of the base address
+> +          - description: Lower 32 bits of the base address
+> +          - description: Upper 32 bits of the region size
+> +          - description: Lower 32 bits of the region size
+> +
+> +      sifive,slot-permissions:
+> +        $ref: /schemas/types.yaml#/definitions/uint64
+> +        description: |
+> +          64-bit WID permission bitmap. Each WID N uses two consecutive bits:
+> +            - bit[2*N]  : Read  permission for WID N
+> +            - bit[2*N+1]: Write permission for WID N
+> +          Set bits grant access.
+> +
+> +      sifive,slot-config:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        maximum: 0x1F
+
+All numbers are lowercase hex
+
+> +        description: |
+> +          Access failure configuration flags for this slot:
+> +            bit[0] (ER): report read  violations as bus errors
+> +            bit[1] (EW): report write violations as bus errors
+> +            bit[2] (IR): report read  violations via interrupt
+> +            bit[3] (IW): report write violations via interrupt
+> +            bit[4] (L) : lock this slot against further modification
+> +          Bits[5:31] are reserved and must be zero.
+
+How binding can have reserved bits? For what and why would we even want
+to reserve something? Looks like you just put here hardware register
+stuff.
+
+Best regards,
+Krzysztof
 
