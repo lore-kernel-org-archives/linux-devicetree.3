@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797814009;
-	b=d8ewYb9MItXIOqqNieRM0cKaJAbYrNAw2b7yNTubnbQszu9RSBlH26S/+rng2lPB/4DM
-	 nbw56ZQ08rfEtvybYRazNd8tVL/ZnO1vk/z/O8qtQNs2CHQ9PRwf6Qkh8ez3lh/L2ZD+d
-	 N5Ptg+X7iszDVlfSbKky2nB4Ru7I8UK5rj8uANs3cs8hMUNDhMA3MDBcDJWgQW94YvFQN
-	 ks+kwWqNjusTjInvL/0lEXkKZUJ46kIwzdRJpPZN3lI92HFg6nvA6LzAiaS9t2vRYL/Op
-	 +AP4HlUQWkZ9FbMJSCsObq7XOJyZZzmPEwF2kKbKXB7g5QAgsdTjuGccaw5IUD9m2jA==
+	t=1797814066;
+	b=cUIXAPB9BHelJC7Tku0QR1fE7Yhm37fpIkFfXb/AiH2DlmHIOOgVA47VqbHGHomKrIAU
+	 1G3VMuX6LCKLIJYu6clhXtcSdPuSqWthA/5APH3fCVkUD7WE7wtZmChPuOsmozQAaN9wZ
+	 Zjg44TgYHl79yD4vbkM0jvUfnglOUfQVMxqgJA5aAVuF5RKTX9CE5N5pqfy7mDUPje/BN
+	 NPNctVISktGEAMSit1VdpPnBrwRtKK6Z1dJIKum6aYp6nCL0LXhjgBvyrnJtOXtoJ54CW
+	 UFcVHaDwY4mFw6Fv+yMSmUW9VZKGV41ng5zFnMOibcAC+ZFBELGSpuiNgMyLoqJohiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797814009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814066;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BG6BKElwJpje7JBWhLONDBBhKr1SEl1YuGlOg2KlAzg=;
-	b=HZqoirYi8+C45MqzNj9mAPS+wPshn2DeaS79StRcLfCwKaXKXPm2Udvl//S5hSBJmwON
-	 Iaf3S7Hts+jIUYEea9BWU7AjV47XNOGmugCxeFuiB/BO3t8387CuyuE/OjxTIp1MAaYH5
-	 o7pY+AvnAI5+oKpUvkIbszPD+5L04C8aYSKdf4zlLxyMK4ykrdyqqmdB6yq5Y2bGO3keW
-	 iy21Ehi+oWgUI0HRpYfxnmpgTrtRT2tM/2GBipYRAC7JFe97Qbt1IXYLuHjJa1wrj/4FI
-	 X78XciSLTWLxjb8Z7JoDLEsf9+HrYlN9s8uItAngAWjdtZfGXo/9iSUE/x8xzFrMVyg==
+	bh=+e1jg24TjJxx2Ax+q9cUKuDhVTN3kuZ+bOHWte2hFVA=;
+	b=BHZLt+UnMWGZt00vUoc7hIvWL3Bxv6cqYkmqhazPEXi5LddDKRyCmF3We3+ADkjSfeca
+	 M/boBpjQ6+sdJjwO9ytbdYqh3zkN1bzSXj+AUt1amgz25zuDCyNxQzAnlZgNhHs2ae86+
+	 aykbWqMl8NUfYnbzl66MbvlSdlisv+g4rME0tm5kE1EnHd7hGOWu8M2nAo5UHrEuBSc12
+	 FPHqlyWIg3ahe4+tJJ3c7W1FD0Ibe37tK9xRllVJUqvyFKfnA7QSR+tICkkg+uGEBRMOj
+	 vunNDhJKy8tkr+AlCmsvr5SzRu08elLoDAfsecz/QkJVMlhR91ft4Xsj364hJv9WhlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwVXWrrS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHxzPUbq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A536606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:46:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD2B606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwVXWrrS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9F71F000D9;
-	Mon, 21 Dec 2026 00:46:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHxzPUbq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 455921F000DA;
+	Mon, 21 Dec 2026 00:47:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797814008;
-	bh=BG6BKElwJpje7JBWhLONDBBhKr1SEl1YuGlOg2KlAzg=;
+	s=k20260515; t=1797814065;
+	bh=+e1jg24TjJxx2Ax+q9cUKuDhVTN3kuZ+bOHWte2hFVA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GwVXWrrSItFqrvnBrlRHPDjuyMsReoBEVyg+QGNmlceXOtxNDLQQWHhIr5F0f7NqT
-	 r+NaXnOxMDyj5nonHPuFjPM8mMBR6UJaSXFcMR4mFHPCiPvzhG9BOvtYKxz8sKaBt6
-	 3Y4bjmXWmb6zIHZXSNMIB3dhKsbdsQbf109anhD4mmRPv6txISPiexmwVFrG7FmuGX
-	 /qw2sl1eHfihZtVn3Ckr0HbxLTWsenGK0EqK1+hQMZC7QzDO6tsTxGkDuJ2qQecBue
-	 eYEke/CdDIsxm5xkuElhGu+w1h44VknwR/wS65dd0H0ZIEZ2nEf73SRYovXxWr40HU
-	 rCDJEGVhrzWjQ==
-Message-ID: <sashiko-outbox-280778@kernel.org>
+	b=cHxzPUbqsdNugtBYrE+VapWRnZJA5Nplh0Mxpn3obqnjfTX0DnbCMly/V6fNGzCNi
+	 F5ERfk9coZefdehpuqJR7ic2vThg64q6M4+8ZDDa7qCYTNRU3o99Tw+eeOqegVn6SH
+	 LHx4VrJ5dobMOdz2pHZd5+mQowYyfrpn5khySaOMHceEX1btyiJtuNtgnTiGNmFDRt
+	 rM5jobUDQX48tFKRRKerUa9x1aD+qZ+oDPehd52YSo8WOVnPMcQEJFvWbBlHOgMH5m
+	 CWLtIp0wbEzra8tgtfkBweYA34hugCBPMNv3ct7oVOu0kIfOYDFdbv/jxlPjlaJZ5a
+	 +iaO3pcE46yUA==
+Message-ID: <sashiko-outbox-280781@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] phy: samsung-usb2: Add Exynos7420 HSIC support
+Subject: Re: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-2-e13d378aa7ba@gmail.com>
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
- <20261221-phy-samsung-usb2-exynos7420-hsic-v3-2-e13d378aa7ba@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,75 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:46:48 +0000
+Date: Mon, 21 Dec 2026 00:47:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] phy: samsung-usb2: incomplete HSIC reset in
-  exynos7420_hsic_power_on()
+- [Medium] dt-bindings: phy: Exynos7420 host and bridge clocks placed on
+  PHY binding
 --
 
-commit 9229c5d53ba83e1a1c5aa24b4a5c6fcc277c09b5
+commit bfff4d3d8565513f7b4f491029431e7c8d3807cc
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-phy: samsung-usb2: Add Exynos7420 HSIC support
+dt-bindings: phy: samsung,usb2-phy: Describe Exynos7420 HSIC
 
-This commit adds Exynos7420 HSIC PHY support to the shared Samsung USB2
-PHY driver, including extra clock configuration, mutex serialization of
-register sequences, and optional VBUS skipping.
+This patch adds the samsung,exynos7420-usb2-phy compatible and defines a
+nine-clock interface for the Exynos7420 HSIC PHY while keeping the
+two-clock interface for older SoCs.
 
-> diff --git a/drivers/phy/samsung/phy-exynos7420-usb2.c b/drivers/phy/sams=
-ung/phy-exynos7420-usb2.c
-> new file mode 100644
-> index 0000000000000..e6e027a858c59
-> --- /dev/null
-> +++ b/drivers/phy/samsung/phy-exynos7420-usb2.c
-> @@ -0,0 +1,158 @@
+> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml =
+b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> index 7db7605a82e21..0caf417dd8393 100644
+> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
 
 [ ... ]
 
-> +static int exynos7420_hsic_power_on(struct samsung_usb2_phy_instance *in=
-st)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Follow the Exynos7420 CAL sequence. Release the host reset
-> +	 * before configuring HSIC without a separate PHY reset pulse.
-> +	 */
-> +	val =3D readl(drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-> +	val &=3D ~EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL;
-> +	writel(val, drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-> +
-> +	val =3D readl(drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
-> +	val &=3D ~(EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK |
-> +		 EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK |
-> +		 EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
-> +		 EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
-> +		 EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND |
-> +		 EXYNOS_7420_HSICPHYCTRL1_PHYSWRST);
-> +	val |=3D EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT |
-> +	       EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12;
-> +	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
+> @@ -32,17 +33,34 @@ properties:
+>        - samsung,exynos4x12-usb2-phy
+>        - samsung,exynos5250-usb2-phy
+>        - samsung,exynos5420-usb2-phy
+> +      - samsung,exynos7420-usb2-phy
+>        - samsung,s5pv210-usb2-phy
+> =20
+>    clocks:
+> +    minItems: 2
+>      items:
+> -      - description: PHY module gate clock.
+> -      - description: Reference rate clock of PHY module.
+> +      - description: PHY module gate clock
+> +      - description: PHY reference clock (12 MHz on Exynos7420)
+> +      - description: USB high speed AHB bus clock
+> +      - description: USB high speed AHB to AXI bridge clock
+> +      - description: USB high speed AXI upsizer clock
+> +      - description: HSIC PLL output gate at 480 MHz
+> +      - description: USB host clock at 48 MHz
+> +      - description: HSIC free-running clock at 60 MHz
+> +      - description: HSIC PHY clock at 60 MHz
+> =20
+>    clock-names:
+> +    minItems: 2
+>      items:
+>        - const: phy
+>        - const: ref
+> +      - const: ahb
+> +      - const: ahb2axi
+> +      - const: axius
+> +      - const: hsic
+> +      - const: usbhost
+> +      - const: free
+> +      - const: hsic_phy
 
 [Severity: Medium]
-Does exynos7420_hsic_power_on() leave the HSIC PHY incompletely reset?
+Do the ahb, ahb2axi, axius, and usbhost clocks belong on the USB 2.0 host
+controller binding rather than samsung,exynos7420-usb2-phy?
 
-Across an EHCI suspend/resume cycle, exynos7420_hsic_power_off() sets
-HOSTPHYCTRL0_PHYSWRSTALL and the HSICPHYCTRL1 power-down bits without
-asserting PHYSWRST.  On resume, PHYSWRSTALL is cleared while those
-bits are still set, with no PHYSWRST pulse after refclk setup.
+The HSIC PHY is a register block with its own phy gate clock, whereas the
+AHB/AXI bridges (ahb, ahb2axi, axius) and 48 MHz host clock (usbhost) belong
+to the host controller.  In the same Exynos7420 CMU_FSYS0 block, exynos7.dt=
+si
+places usbdrd30_axius_clk on the usbdrd controller rather than usbdrd_phy.
 
-In phy-exynos5250-usb2.c, exynos5250_power_on() overwrites HSICPHYCTRL1
-with PHYSWRST set, waits 10 us, then clears PHYSWRST and waits 80 us.
-Without a similar reset pulse here, the HSIC PHY can fail to initialize
-or recover after suspend.
-
-Also, this read-modify-write on HSICPHYCTRL1 does not clear BIT(2)
-(EXYNOS_5250_HSICPHYCTRLX_UTMISWRST in the Exynos5250 layout), which
-would leave the PHY in UTMI reset if that bit was previously asserted.
+The Exynos EHCI/OHCI drivers already enable their clocks before phy_power_o=
+n()
+and disable them after phy_power_off().  Extending samsung,exynos-usb2.yaml
+and the host drivers to own these clocks keeps them active across the PHY
+power sequence without baking host clocks into the permanent PHY DT ABI.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-phy-samsun=
-g-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com?part=3D2
+g-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com?part=3D1
