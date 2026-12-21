@@ -1,110 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797865722;
-	b=LeCzXSldLAEnZiVUX/BvtZUubr4Ku6DQAvQc8CXVZ4/gI473ycQjTZSnELuxFw9KZjFO
-	 f5/1AsJR2N2Hn0NRqeoBHaV66YrztTNrWYZa/FStLd2iOY6r5ibgp1eGEjOt8cjYnFQSa
-	 Mj5ymLAvXiFXsex5iGR4vr/obsAKDEhiQ/qyArhPhV8R+8ojVbPL1HD5ExavFm+874xRn
-	 wyrlLC14WXhaQYXWdIVgKb+asbs8q8qB19srlvGEq/6sfEbrXLo4q3sWWRwUcUpxfDcss
-	 fesbz2d7RkTwRlSltToaII7sWiqTyF2DifmbcK73NEvfoArOPlQpMLvfr2C5d2nKWAw==
+	t=1797865866;
+	b=x4iCDIbeXPAm9OEX1y0SICbMaW5GotGv5/gvX3LdboOeXdOy33Nr+M34zSF2jTWo0FU+
+	 jdCNg7c1rMoaU5LQLnF8eRuIi4UUDEM0DtT8PVjr47PTaA8QMN49DhLNKKwzi6Gah+6c2
+	 Ad+4rYHM1DfjPv9b09DkAjpahH0RCHwfnr9YJaL33dXx93ZAqEXgQFfhFCPIjNuIqfxWN
+	 JF0KVFIYH317Oh85cdQDJMnS6/ZnX1KAVme3zo+9EIMg1PJZsRwOTzySmRafjlshamZbh
+	 RyC2LkwuQXNW9CdiSYG8xOJpQPxbrtUdjARhbUuCr9g0bpr8KPa4WANdptSyjzDZ5pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865722;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XKUbOE73kgkmqec93NkzlKGQ07FFkwj9HpssUDeTM9s=;
-	b=ViGV2nzjIg4OQB/RITvZ2DJzBEEHPh6Ev9ORF76r4AOE61Ga1FmM+eROrK3FvB5pA0Az
-	 4+jed60TjeTycgfnQrLk2oYDpzK6dbjReFNl72xLXQHi+DMFTaKNnHEekPobEgGYQcp0W
-	 X9J855O1R+/aVyFzjypydsuW6MNznW/s+6Hi4IN2CDoAnutpKv8cmiBtAWdn8tkLwejT+
-	 29Vt6mCRSqLhRu8vTfMFhgNmRaBfH1sT9E0YvgwWwx712Z6WTzuGClqwx+K4YOWSMK5nz
-	 4q2s1JLDrUMIUrFlMzQbgAfgEJgMjZWJpf8OHUsR8eO0QKRUHOgYjjDgNJoRKuP6t3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865866;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=eJGsDx9d4/vxc6dZ7v3H6SxVhNaPrgWgB7t4LhnUyV0=;
+	b=k1JXciwnE+2fPjQr3A+bPYVcFXYrF74Pfi7OiD+TyM9g6OiIsE+584TjdirLILin0sB2
+	 XPo8d/M5AwKhx09O/tAMxH1ao3PbttPnX1KJJUVrzp8YII2VgNI5vDDXvUt5qib0X4pFQ
+	 fjheM9WqVcqjfbmf8B1YYwyRqX46sl8uvUE27i350F2tEf/4shanqVBO4+kc6aR2c7MTf
+	 bUjIJle6KIuuqVWZYx29XACR0iS+ribpLYGwcyZAzn2STwScDsrS77qZLoBxuYbPMuyOm
+	 i7OJRYlTrVbT4BrWpdTYen0g/JdwWulhd8PYontUlaRwYcpF/P51IpdkH610Pv7HN9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c99GX2Q1;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OGsHNyWz;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A46D606A333
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 15:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A46D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6BB606A337
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 15:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B6BB606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c99GX2Q1
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so2509290a12.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 07:08:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865721; x=1798470521; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XKUbOE73kgkmqec93NkzlKGQ07FFkwj9HpssUDeTM9s=;
-        b=c99GX2Q1Ni14mpVSwcg42/i2Ky18RVP5i+dlHB7qSppaCyzig71sB1MGTL+my772Xa
-         WTT+T2NZtBMl3Qb8FKvsaYYaxgSkT6nxgazhwn+G84QioX0u3eZrEsKAnrR/XBzcNyPu
-         w5oeBiUKYotWl8tklTrx3ydUL3DkvG8L7smUpWtl9oYr8JX1hofviEkbuTcfHJfu0NHZ
-         /rSgADer66DnxG0N2Wsjg/l/79oHO2cw9h4a5fCw+ktQ8oAx/KpUdSzFMNBxfJUFJJv/
-         rlldmC7H5XNLCi7b9AKqv/DoKi8W3XWhIMNXcX9cbUukfFnfe0xhlXEY2I3OPGzAvm3L
-         p2ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865721; x=1798470521;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XKUbOE73kgkmqec93NkzlKGQ07FFkwj9HpssUDeTM9s=;
-        b=Hd8r5pCzzNkNaiTJnBQ/Y0Fre7t5Ws3aJF9uI07HFke9hfxVGuiXMp7te7wDQPvLKg
-         Kj+4/kCCBP4+8Pp8ohyYTMnc34v41RlJJRUJi/qiqtqrDobpToUutYtm7BAYO2hm/p1W
-         PAwUlPow3MLYAliWh/WVWprLYoCJ+4pHV/lyV6zIslFOxsnIsi/EXg57nIScbMj/4JgQ
-         tRJHn2Q2Bv3qKp62BA2GBJNejIEej8uPSLZEXxnPUJ13mZ9eGsT0ufHvrcYS0cwC/hX/
-         1pPmXzuOcucPDvrTEGGrWVLh7CTimuw+aATAJGp3Xk5vmBrSHOn77PI5x0UgYDCFSuNS
-         ON1g==
-X-Forwarded-Encrypted: i=1; AL+hErEvmKp4tn1OyejtxmWXqbj05++aMGQpoy3ERRG+gqs7IqTvTdxZ9I+cmfymsfACG5bcsmXYpx9ASbn0@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgjAuI9EIt3Sf1ohn5p49TaQd422P6W2b89jNaqATn0998GUWu
-	XhO2kEu8JAbY2gFdAXu7SmvYRglmo2LWo0XeVfhcbUm3lHc/Tg05pni7xZYRqX7xw4e8xeDF
-X-Gm-Gg: AZFdTZfIiHjKU/nngBgmHjskkCCcTng4pIkO9pNlTYfoGgZ8uYtUPf6j4rmOWd8Q/ic
-	SExagZ6IkMF+NPLeEY474DzOT749vR0J4ptUCo2aa4b94I3lFNgZJPqtghH9TWWbdT8PxUmZq8l
-	j2z0lu7+krJWc0yR6E0BylCeLwXX4NeDKXKHzl1miLwdBY545C28fXyJmh7VBN3fDVG+h24o8yo
-	RUSgFb9cZ1rodg5oYayy/fbBpbmTZ+iKONifzooDwg96w3MWgIXmzdYRaugWZ+WH3+HCG/X0jvd
-	x1Pef/On6ABf5kkL/JHfov46iSiiPgB3fKr2j4j1/6CcmPXoqORMiJx1FLuNcFV7K7VH4PuN+2E
-	zfi2rRbjWYw1UHfalIngnQ3k+qgQU1uBdqxZBzhvQIUy2RtbQtjR11H76nBl9LT94vvQ1v7CCH+
-	ZtnYPcZWlBOnB6JALyFIXlRu3kz6ngMHUXPox4p1x6IgeITaU6ZKLp6JKdkNMdcjL/a3DQz3Edj
-	Q11Xy9XiByJK7PRffdD4vZLNr2jiROsZ26yDHfvuQpATcA2U5pelEjmv5itInXoOAsVPf9jRAeI
-	+TZwS5BMwYP98dHiHAZaUY3TfAtVi+6UHCbmX6zclxJINT6sVChNBn83c3iVWoS6Lw6GotSAZpE
-	n0kQ=
-X-Received: by 2002:a17:90b:390b:b0:3bb:75cb:c5e7 with SMTP id 98e67ed59e1d1-3bb75cbc6aamr3102537a91.44.1797865720936;
-        Mon, 21 Dec 2026 07:08:40 -0800 (PST)
-Received: from localhost ([2.27.148.108])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db32f32sm8504691a91.2.2026.12.21.07.08.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:08:40 -0800 (PST)
-From: Han Gao <rabenda.cn@gmail.com>
-To: Guodong Xu <guodong.xu@oss.qualcomm.com>
-Cc: Han Gao <rabenda.cn@gmail.com>,
-	Yixun Lan <dlan@kernel.org>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Anup Patel <anup@brainfault.org>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Guodong Xu <guodong.xu@linux.dev>
-Subject: Re: [PATCH v2] riscv: dts: spacemit: k3: Mark the ACLINT SSWI and MSWI nodes as reserved
-Date: Mon, 21 Dec 2026 23:08:33 +0800
-Message-ID: <20261221150835.1678794-1-rabenda.cn@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261220-k3-dts-sswi-disable-v2-1-cbae055bbde6@oss.qualcomm.com>
-References: 
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OGsHNyWz
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D1EF04E41A74;
+	Mon, 21 Dec 2026 15:11:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9BEF760360;
+	Mon, 21 Dec 2026 15:11:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CD987103C1D12;
+	Mon, 21 Dec 2026 16:11:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797865862; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=eJGsDx9d4/vxc6dZ7v3H6SxVhNaPrgWgB7t4LhnUyV0=;
+	b=OGsHNyWzGXVAV79Mp8aa5NItMCyYYmgdTkTrWCk0wPrg5gv0jSibgi05+iO5zlOYZdxiuC
+	CtDRHDLrPg6JuDdLogA763v0RelLa24Kz7S16OudLC2ntPX6LYvx5swmGxt7R7zd6P7Y4a
+	JOj0iEp3HPnW1RPKjiQlXtrKe4wXWUfv0gJuHAXOItrfngFrjEKmDzRX0TbIJHqI9QC+1F
+	UCI6OjusZ1DizrCFjEgRwE7Q+VPkMPgTtcIs7pApOjYV8ET3B5CWKejX6LExbJ5wBZVYw+
+	sQyBr2qIWi06BMyKA1ZHcvPXHXGDPWmuDM6O6YBBG2t7YDd4TVQjYqTbHUf7/w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v3 18/21] phy: cadence-torrent: rework suspend/resume to restore
+ link config
+Date: Mon, 21 Dec 2026 16:10:59 +0100
+Message-ID: <xV_kce24S6KX-MezD1K1dA@bootlin.com>
+In-Reply-To: <sashiko-outbox-261880@kernel.org>
+References:
+ <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-18-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261880@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -114,104 +74,245 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sun, 20 Dec 2026 07:22:16 -0500 Guodong Xu <guodong.xu@oss.qualcomm.com> wrote:
+On Thursday, December 10, 2026 at 7:53=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 7 potential
+> issues to consider:
+> - [High] phy: cadence-torrent: tp_resume_noirq() accesses DPTX MMIO
+>   while DP PD is off
+> - [Medium] phy: cadence-torrent: uninitialized rst_asserted deasserts
+>   unpowered links
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() error path desyncs
+>   rst_asserted
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() unconditionally
+>   restarts active links
+> - [Medium] phy: cadence-torrent: tp_resume_noirq() skips
+>   tp_dp_phy_init() on DP restore
+> - [Medium] phy: cadence-torrent: tp_suspend_noirq() disables refclks
+>   before apb_rst
+> - [Medium] phy: cadence-torrent: missing mutex in tp_suspend_noirq() /
+>   tp_resume_noirq()
+> --
+>=20
+> commit aed2a1e02c4eadc3e997fcd621cc12f48450b2d5
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: rework suspend/resume to restore link config
+>=20
+> This commit reworks suspend and resume to track PHY and link reset
+> states via rst_asserted flags, keep reference clocks enabled when links
+> remain powered on, and reconfigure and restart links on resume when
+> needed.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 6e36a19053dfa..5b159aa156337 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+>=20
+> [ ... ]
+>=20
+> > @@ -2817,18 +2867,20 @@ static int cdns_torrent_phy_probe(struct platfo=
+rm_device *pdev)
+> > =20
+> >  	tp_data->already_configured =3D tp_is_already_configured(tp_data);
+> >  	if (!tp_data->already_configured) {
+> > -		ret =3D tp_ref_clks_init(tp_data);
+> > +		bool ref_clk_changed =3D false;
+> > +
+> > +		ret =3D tp_ref_clks_init(tp_data, &ref_clk_changed);
+> >  		if (ret)
+> >  			goto cleanup;
+> > =20
+> >  		/* First be sure that all the links and the torrent PHY are in reset=
+ */
+> >  		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > -			ret =3D reset_control_assert(tp_data->links[i].lnk_rst);
+> > +			ret =3D tp_control_link_reset(&tp_data->links[i], true);
+> >  			if (ret)
+> >  				goto cleanup;
+> >  		}
+> > =20
+> > -		ret =3D reset_control_assert(tp_data->phy_rst);
+> > +		ret =3D tp_control_phy_reset(tp_data, true);
+> >  		if (ret)
+> >  			goto cleanup;
+>=20
+> [Severity: Medium]
+> Can leaving rst_asserted false when already_configured is true cause
+> tp_resume_noirq() to deassert resets for unpowered links?
+>=20
+> Because tp_data is zero-allocated and the already_configured branch
+> skips tp_control_link_reset() and tp_control_phy_reset(), rst_asserted
+> stays false for the PHY and every link even when nb_phy_on is zero.  On
+> a multilink PHY where one link is powered on and off while another is
+> never used, tp_resume_noirq() restores resets from !rst_asserted and
+> deasserts the unused link's lnk_rst while phy_rst stays asserted.  If no
+> link was ever powered on, both phy_rst and lnk_rst are deasserted on
+> resume and left deasserted when the next tp_suspend_noirq() cuts the ref
+> clocks and asserts apb_rst.
 
-> The K3 has two IPI devices in each of S-mode and M-mode: the IMSIC, and
-> the ACLINT SSWI or MSWI [1].
-> 
-> In S-mode the kernel uses the one whose node comes first in k3.dtsi.
-> Today that is the IMSIC, and with the SSWI driver built in
-> (CONFIG_ACLINT_SSWI=y) the SSWI probe fails on each boot:
-> 
-> [    0.000000] riscv-imsic: interrupt-controller@e0400000: providing IPIs using interrupt 1
-> [    0.000000] irq_aclint_sswi: unable to create muxed IPIs
-> [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@f181c000 ((____ptrval____)), parent (____ptrval____)
-> 
-> With the two nodes swapped the IMSIC fails to initialize instead, and
-> the devices behind it get no interrupt.
-> 
-> The IMSIC is the IPI device of the ratified AIA specification; the
-> ACLINT SSWI specification was never ratified [2].
-> 
-> In M-mode the firmware uses the IMSIC: U-Boot sets the mimsic and
-> maplic nodes to "okay" for OpenSBI [3], and with both the IMSIC and the
-> MSWI enabled OpenSBI reports [4]:
-> 
->   Platform IPI Device         : aia-imsic
-> 
-> Mark the SSWI and MSWI nodes as reserved, so that the IMSIC is the IPI
-> device in both modes. The MTIMER node is not changed.
+In v4, when suspending put the already configured links into reset when no
+consumer is holding them powered on, so they can be re-initialized
+properly on resume.
+There is not much we can do here, and this is the safest option.
 
-Out of curiosity, why can't OpenSBI handle this dynamically via FDT fixup by
-marking it as reserved?
+> > @@ -3054,52 +3106,100 @@ static int tp_refclk_driver_resume(struct tp_d=
+ata *tp_data)
+> > =20
+> >  static int tp_suspend_noirq(struct device *dev)
+> >  {
+> > +	int ret =3D 0;
+> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
+>=20
+> [Severity: Medium]
+> Should tp_suspend_noirq() and tp_resume_noirq() acquire tp_data->lock?
+>=20
+> All phy_ops callbacks serialize register writes and state updates with
+> tp_data->lock.  The DisplayPort consumer cdns-mhdp8546 has no PM
+> callbacks and queues hpd_work on the non-freezable system_wq, so a work
+> item queued before suspend_device_irqs() can race with noirq suspend or
+> resume:
+>=20
+> CPU0                              CPU1
+> tp_resume_noirq()                 cdns_mhdp_hpd_work()
+>   reset_control_assert(phy_rst)     ...
+>   tp_configure_links()                phy_configure()
+>     tp_reg_set_bits(...)                tp_phy_configure()
+>                                           guard(mutex)(&tp_data->lock)
+>                                           tp_dp_set_rate(...)  <-- race
+>=20
+> Unsynchronized register read-modify-writes, reset toggles, and accesses
+> to nb_phy_on and rst_asserted can corrupt PHY configuration or cause
+> tp_resume_noirq() to time out and fail resume.
 
-> 
-> Suggested-by: Yixun Lan <dlan@kernel.org>
-> Link: https://lore.kernel.org/r/20260918-k3-aclint-v3-6-cf4fd4050e14@pigmoral.tech [1]
-> Link: https://lore.kernel.org/r/CAAhSdy3Rmhhv5uzOzCT_B3EzQiXgV1FejZQbc5sLpwwFOXd5cg@mail.gmail.com [2]
-> Link: https://patch.msgid.link/20261116102653.36927-2-e@freeshell.de [3]
-> Link: https://lore.kernel.org/r/DNIWWR161JUA.3ERM361S3S0A8@pigmoral.tech [4]
-> Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
-> ---
-> Anup gave the same advice on Inochi's RFC for a priority among the IPI
-> devices [5]: for IMSIC based IPIs, disable the ACLINT SSWI node.
-> 
-> The MSWI part is not tested on my boards: they run the vendor firmware,
-> which has its own device tree. It relies on Junhui's test [4].
-> 
-> [5] https://lore.kernel.org/r/CAAhSdy3LxD2-yuvRfbuRxyZdYLQe74PjDi5yDqLpLMdFFq2-KA@mail.gmail.com
-> ---
-> Changes in v2:
-> - Drop the RFC tag.
-> - Use status = "reserved" and add a comment (Yixun).
-> - Mark aclint_mswi as reserved too (Yixun, Junhui).
-> - Commit message: updated to state that the node order decides which
->   device provides the IPIs. In v1 I mentioned an access fault with
->   irqchip.riscv_imsic_noipi, but it came from the vendor firmware and
->   is gone since v4.0.7 (Junhui).
-> - Link to v1: https://patch.msgid.link/20261204-k3-dts-sswi-disable-v1-1-a852d915128f@oss.qualcomm.com
-> ---
->  arch/riscv/boot/dts/spacemit/k3.dtsi | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> index e89d2cc5ca8cc..93e10c15a6cba 100644
-> --- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-> @@ -1474,6 +1474,8 @@ aclint_mswi: interrupt-controller@f1810000 {
->  					      <&cpu2_intc 3>, <&cpu3_intc 3>,
->  					      <&cpu4_intc 3>, <&cpu5_intc 3>,
->  					      <&cpu6_intc 3>, <&cpu7_intc 3>;
-> +			/* Not used: the M-mode IMSIC provides the IPIs */
-> +			status = "reserved";
->  		};
->  
->  		aclint_mtimer: timer@f1814000 {
-> @@ -1495,6 +1497,8 @@ aclint_sswi: interrupt-controller@f181c000 {
->  					      <&cpu2_intc 1>, <&cpu3_intc 1>,
->  					      <&cpu4_intc 1>, <&cpu5_intc 1>,
->  					      <&cpu6_intc 1>, <&cpu7_intc 1>;
-> +			/* Not used: the IMSIC provides the IPIs */
-> +			status = "reserved";
->  		};
->  	};
->  };
-> 
-> ---
-> base-commit: 9606889b9da76bfb92eb711088e0b26902b72bdf
-> change-id: 20261204-k3-dts-sswi-disable-ee9df877e306
-> 
-> Best regards,
-> --  
-> Guodong Xu <guodong.xu@oss.qualcomm.com>
-> 
-> 
-> _______________________________________________
-> linux-riscv mailing list
-> linux-riscv@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-riscv
-> 
+This is indeed an issue. In an early version of the series, the lock was
+taken but this was dropped. It will be fixed in v4.
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+> >  	tp_data->already_configured =3D false;
+> > -	tp_ref_clks_uninit(tp_data);
+> > +	if (!tp_data->nb_phy_on) {
+> > +		tp_ref_clks_uninit(tp_data);
+> > +		ret =3D reset_control_assert(tp_data->apb_rst);
+> > +	}
+> > =20
+> > -	return 0;
+> > +	return ret;
+> >  }
+>=20
+> [Severity: Medium]
+> Does this leave the reference clocks permanently disabled if
+> reset_control_assert(tp_data->apb_rst) fails?
+>=20
+> When a suspend_noirq callback returns an error, device_suspend_noirq()
+> aborts without setting is_noirq_suspended, so tp_resume_noirq() will not
+> run to re-enable the clocks.  Because tp_ref_clks_init() is never called
+> from tp_phy_on(), subsequent phy_power_on() calls will time out waiting
+> for CMN ready.  Asserting apb_rst before calling tp_ref_clks_uninit()
+> and clearing already_configured avoids this.
+
+I guess I can change that in v4, since failing to reset APB is not that
+important (the reset is optional): We can ignore the return value of
+reset_control_assert(tp_data->apb_rst).
+
+>=20
+> > +		/* Then configure all the registers */
+> > +		ret =3D tp_configure_links(tp_data);
+> > +		if (ret)
+> > +			goto failed;
+>=20
+> [Severity: Medium]
+> Does restoring a DisplayPort link here miss tp_dp_phy_init()?
+>=20
+> cdns-mhdp8546 calls phy_init() only during probe and has no PM callbacks
+> to re-invoke it on resume.  tp_configure_links() reprograms the SD0801
+> CDB registers, but tp_dp_phy_init() is the only place that enables DP
+> AUX (PHY_AUX_CTRL), configures active lanes via tp_dp_set_lanes(), and
+> deasserts DPTX PHY_RESET.  If the DPTX block lost power during suspend,
+> tp_start_link() -> tp_dp_run() will time out and fail resume.
+
+In v4 tp_dp_phy_init() will be called from phy_power_on().
+
+> > +	/* For each link, if it was powered on and not held in reset,
+> > +	 * wait for the link to start up.
+> > +	 */
+> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > +		const struct tp_link *link =3D &tp_data->links[i];
+> > +
+> > +		if (link->phy->power_count && !link->rst_asserted) {
+> > +			ret =3D tp_start_link(tp_data, link);
+> > +			if (ret)
+> > +				goto failed;
+> > +		}
+> > +	}
+>=20
+> [Severity: High]
+> Can calling tp_start_link() from tp_resume_noirq() access DPTX MMIO
+> registers while the DisplayPort power domain is still powered off?
+>=20
+> On TI K3 SoCs such as J721E and J784S4, the Torrent PHY's dptx_phy
+> region resides in the MHDP power domain, separate from the serdes power
+> domain.  Because cdns-mhdp8546 keeps the PHY powered on across suspend
+> and has no PM callbacks, genpd_suspend_noirq() powers off the MHDP
+> domain during suspend, and on resume the supplier serdes4 runs
+> tp_resume_noirq() before consumer mhdp runs genpd_resume_noirq() to
+> power it back on.  tp_start_link() -> tp_dp_run() then accesses
+> tp_data->base while that power domain is off, which can cause an
+> external abort (SError) or hang the interconnect.
+
+This code path should never be reached. The DP phy consumer must call
+phy_power_off() before going to suspend.
+In v4, a check will be added to skip tp_dp_run() when executed from
+tp_resume_noirq().
+
+> [Severity: Medium]
+> Should this tp_start_link() loop be inside the reconfiguration if-block
+> above?
+>=20
+> When the PHY keeps its configuration across suspend (such as during
+> s2idle), the reconfiguration block is skipped, yet this loop still
+> runs.  Because tp_suspend_noirq() clears already_configured,
+> tp_start_link() calls tp_dp_run() on active DisplayPort links and cycles
+> live POWERSTATE_A0 lanes through POWERSTATE_A2 and back without consumer
+> link retraining, disrupting active display output.
+
+No. From tp_resume_noirq() we should wait the link to be ready even if
+the torrent PHY was not re-configured. However, for the special case of DP,
+we should not try to call tp_dp_run() as explained above.
+
+>=20
+> > +failed:
+> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i)
+> > +		tp_control_link_reset(&tp_data->links[i], true);
+> > =20
+> > +	tp_control_phy_reset(tp_data, true);
+> >  	return ret;
+> >  }
+>=20
+> [Severity: Medium]
+> Does updating rst_asserted to true in this error path desynchronize it
+> from nb_phy_on and power_count?
+>=20
+> When tp_resume_noirq() fails with nb_phy_on > 0, the PM core logs the
+> error and continues resuming.  Leaving phy_rst asserted with
+> rst_asserted =3D=3D true while nb_phy_on stays non-zero causes later
+> tp_phy_on() calls on sibling links to skip deasserting phy_rst and time
+> out, and causes future suspend/resume cycles to leave powered-on links
+> permanently stuck in reset.
+
+If resuming failed, it is highly unlikely that the links will be
+operational. However, it is not necessary to put the Torrent PHY in
+reset when resume fails, so in v4, tp_control_phy_reset(tp_data, true)
+will not be called.
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
+
