@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863398;
-	b=GiQQPag9YDZxtHqPRagJ7N+qXVregbtiJSJuiI4Rsk1aASmu9KySnK8ODin4yauYP3k4
-	 AD1rQr3cdVBzJ+jKgyI8w7TYW6gRyldAvEb4i0ripoMyRWRMGpjNp8zODP06vBZ0xGFBT
-	 rdzl32b7NYnT8ShnJUx91PIqiLj8wN0dOgVNrj+eBJ+7C7oKu7kTentfyt1vyff3lRsFK
-	 xJblprmEcLcij4FPDu6hklBUAeBaq6/2HSfW5viyyQByZ8auKtBY5JnOoZ0p1YzNR+6EI
-	 maa4LagltlGSoXcJ/xMjKKuuOD/YE+PjLknV+Wjks55DPKBFD0IODR1qIK6ru5skGHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863398;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jb5UXe3dI+EmSNTloR4E6O1/v9JBNz6pdmsHXE5EJRc=;
-	b=ik1c+v4C2zT6aFm132QnpaGuGnVgFALeVez2RpNoISKPE1BNasZLQPqdqPZM/6qTi0Qw
-	 zUVkomNs6UMQsTehmABQd55cO35ke/GVAzrS2YXb5j5GJGcOWv+rcC/WbbvD1US8timPT
-	 F9X/ICPaGMG2AIfvcQmEZP3penAP2uMzYmGIjxMXgLnuhSKW6Z3GHh3BvncuoC5DNqmdT
-	 reIWs95zf/hg4bE+kWz6EhOodTVzkUsKjrmsEZ/YgLS9SdLyuE25Lzhl4/QE3ObnoAzR1
-	 OGxAt7oYTnN+lpcdEuK2bOmPIsp81V8EuLFxjAp2GAEDTAATrnFamhi7V4LlWvuobZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNSCt4xP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797863472;
+	b=xTuo+oOq0slGE23fyYjPDTMSYy+H5h6SuwRtqqeoGp5yRaJpYJ3PfjgiLaLPKuiD0mC9
+	 XsDNNI4oxQgr1JHUH1l5yCI2K9i6UD1ZkEkQjsFUPC/fC+4eYRm1HKeeECwElE4KZlfEi
+	 EIbWpO0mBGdHfJ7YkXgQjSUN8zV62d110XJzF00HBQU4/d/yaGsOy84t4z3Z2dapBZvkc
+	 oqDkOxEzZY2fZcbhpDS3/3P9Xjm8gNzWsZO6QR12+oILbodLYowFq2DNj7KpwLjuTRZBC
+	 Qd/kZ8nh70XJoCIOk0XGL3ENPv6rmn/Vd3MVUDGIgl+JplhgSBFWN8o90PFgrEVv91A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797863472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+	b=bwbu2Yhf29LxEh5jEfEI7lLj30Vnq+RmieZ+uu3AXReq/ayBqoCRrYoMpz+5OxHx+MTN
+	 Umalh6OaMB3jopNX/LF1sRxp2Fx+XxxhUgzoWjiHTJ849QxrrALytXNpwH/6yqw5T5yRS
+	 9Mm1JFu9ThoP9qgI5GE5FZHVWC/Es86/TQmKc9BbVPaLw3kOF51BiTLyBR8dcL99aGTuh
+	 0Ks7oas7aXrjq8aYBASmHPw6Z6gggJCVcYM6HXTbjyDCEW0SCuCBLmPUqw4FcMCYNQIlM
+	 2HTISAEMjb0LGPuynIPcxIcLgKZLTKOzt3Im3S1LNbfrOcJX13aiAMVzE5R+N5IaXmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=R5g09g6X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1678C606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 14:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B7E606A68F
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 14:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61B7E606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNSCt4xP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46E731F000DA;
-	Mon, 21 Dec 2026 14:29:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797863397;
-	bh=jb5UXe3dI+EmSNTloR4E6O1/v9JBNz6pdmsHXE5EJRc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gNSCt4xPeiH3fPINihCgZWyTv9IvnR/Nipjd4TJZMJ9XCgXjsMKuZJarHwYujiwtX
-	 //PdiAgdBWySNKJl5wOtXObJGgJOxC6e71howyIuJ54C580HbLGUKNAhPCd1PiBrdn
-	 +mRxqC9CZFn44CI7ridf26i8guvQqOF7qNScr+j8Homhm7ZkHny8CxrbC2n7K+tdUc
-	 DbKdHD3RDYgwUvuQz5AU4w9niiSXzHuu7rOa136G6y5J8vEdW4RMxPeyjRG2r7kYUD
-	 PbLo23XH1PQpNlJ8bEJVmhCGE9P3CXLmDPaKv25Y+NpuByr3X2RY30CAPejikbZFFx
-	 HKBgNOsS71XrA==
-Message-ID: <sashiko-outbox-281806@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/9] drm/msm/hdmi_phy_eliza: Add support for
- Synopsys-based HDMI phy on Eliza
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Krzysztof Kozlowski" <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-7-cc003c7f5175@oss.qualcomm.com>
-References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-7-cc003c7f5175@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=R5g09g6X
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so1027931d50.0
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 06:31:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797863471; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AtjBG8YTQjLZ/oznDVQfYvXEpiLWpF6Efcsvp1kYUVQahf5lW1Gt0vxQuhiyGIbXsE
+         Fh/mDX6YiJz5lrLgeCisDi1HkH4ywIWgh8lQxgiXIrWUZ1sqGQAbwWxFxs01OQcxcD2g
+         4wwDAYfHbe0m69iQsPReC+50TyB3FZKk+AkIC8OgHnYRBzEepZU4kcczGwy18v4qODBz
+         zDTH7RQAXQm26XlugCkrJe/9kSKsj0+mVFSnMxc8kwxJ0ITiZxToPl2Tk117AxSIT8B9
+         hI7OtA8li+ia1PaGpvPNIPMEMNkS4VIhRC+7BziGHLCA1rkxShwnwKawOFXElxdJFjEk
+         U4bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        fh=xvoP9s4zBVVxYklwsnOuvT4pojSmZyg6n0Zj8e32IlI=;
+        b=cUHfv3gYRneBZTccdedAtoIm7s6fV+ELzLnaIdVHAL4UQGbdUIkILmZga7Pnzktr+f
+         9uUGhEFn5ULLl4YLslI3LwWfuH3JcFKQ2vHxOS/4M+PeKrEKqinhPsF244e3AlqZ4Ym/
+         DPj3EMhTGw8xqZJCCo1c84XuiA0uAo/WRZ8bbf3TSWV0ZfWAVSm+vc2aJfUIpvU1mekc
+         UBZM3KukOh4ul3RWgpP7f+tlBCOz6gVRpq8kVjo7+p9QNXbH0vSQ/UOFCgZxRWOrOKnN
+         cpqiOl6nJM2uwU8ZGJVfK6tNQg4DZNT3y5j/8QTePVxMIBFQbJZ2J3+c9nkrBGkTjjwp
+         k8zw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797863471; x=1798468271; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        b=R5g09g6XOvZMoHdg/ry8RHMPXhHgu7gSIIQQkAT/U+yzF+E/iMwTzIH7OW00AbExNI
+         JI7i9X+1HESj4h/ERQ04lRi7A2nSv2IHv0s24mP/J9VVPT5Beq1IGPQdN5Iuf+h+ULtV
+         PavtYF1GAAcOOjXg7InbXS67rnnMMcUxuRgTM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797863471; x=1798468271;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        b=VO7NK9w4OxjRs0jUqQuRjFCaA4HtkQhrSJzGYgrlAdcx0Ap7tgz/U4gyH/K/5fzK1+
+         m+5yTQBGvYxBHAZkvlLi4VU5V54KIhMdtfBrcsgJ1SPCnsLwaO1Xczfa0WxNBQRLuJnq
+         2jJqJOzRN/4gs+7Fd1ROZOoi0klTz6ldsyJ6HqcXfNIyCetIL1kxIpgQ38svwCwid+4G
+         f28Ejb5MSODq4ysWXvijGbAm65WgSNN3eIWOeo50p5TNp4FhlhovDFiqF/+id9l7iwkV
+         k2O0AMHo6leyjSwb5y0amtpx5YhY7IysFh+RI+coSo4F0B2auOWqKg8phxm0t79gRjP2
+         hCrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGLlsy9U92P5FbK7Cl+GKDj0npFHYxJH98YawF1ZEGoCyLQ8IUq+CtsE+TNhq48uTFOfbmy0FiJVx0N@vger.kernel.org
+X-Gm-Message-State: AB4q+uENGo5TdjiyJK+kml291zqjnUlaTyH3NIQswJus95S3Uc30xdVM
+	NBSFFyICeiiQsdrwWXosejLXFA8l3eHiZNY1tTLVh+rO/er/KsORvy1eoZZ4Pb0CVyzQerh0BL8
+	657KqLJtUuscabtwxJ6GImMu0eiMS6Dzq5s1zflto5w==
+X-Gm-Gg: AZFdTZeTKbW1O++PizqJ5gdytSdD85puGybZu7BB/e/u4eigMhhwjmjXuncIniLmkVQ
+	EAsTixfIUj3VVlgii6puhGap0WYlbxYkBpCxu0Eh5EbviDgr/78fu9SnnTPj0M/HMUc3/YPSsGY
+	H+ALiji3Cp/QWJsyY8xha/L4yV/nh9NcnKsdWibNZvBDAdM9M7VtlhLEb6WhW8xi5NEAMWI0wax
+	5tBci0CoIEe9kzpvI5W/9E0yAQdW1h0dVJhXrwI4i8yFjkqoWp7iDbfq4LdQmuwfNRaZm5Z4GAr
+	qf70y00P1EgRhCDITJfqdDGkDxUqMg4FCZCfEEdZGR8JyQMAKcLlzZrJYtY+Qrvb4q4mUFRF0Ri
+	VJGnSX4PLEcFRgsNjdciyFLLu2NbMmunA4/PvUXIPlGno4mWKaZKvWhwhJ2jCGRGcqlclRAHcbM
+	mPLyoFxAd8sCCkvQ==
+X-Received: by 2002:a05:690e:4853:b0:67d:994d:3923 with SMTP id
+ 956f58d0204a3-681da78b007mr1020258d50.70.1797863471561; Mon, 21 Dec 2026
+ 06:31:11 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,370 +102,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:29:56 +0000
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
+ <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+In-Reply-To: <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Mon, 21 Dec 2026 15:31:00 +0100
+X-Gm-Features: Aa3M54oe_JbbocIUchO2pWyuHxoBEtu4XINVJ0bVUSGam47wW0JrqHLALYopYC8
+Message-ID: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
+	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
+	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
+	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] drm/msm/hdmi: premature platform_set_drvdata() in
-  msm_hdmi_phy_probe()
-- [High] drm/msm/hdmi: 64-bit truncation in DIV_ROUND_UP_ULL() and gcd()
-- [High] drm/msm/hdmi: wrong tx_clk_div and rxvcosel in
-  hdmi_eliza_pll_calculator()
-- [High] drm/msm/hdmi: unclocked PHY MMIO access in Eliza PLL clk_ops
-  callbacks
-- [High] drm/msm/hdmi: unconfigured PLL enabled during clk_set_parent()
-  on Eliza
-- [Medium] drm/msm/hdmi: inverted vco_freq band in
-  hdmi_eliza_pll_calculator()
-- [Medium] drm/msm/hdmi: erroneous mpll_lut[] entries for 25.2 MHz and
-  27.027 MHz
-- [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() discards SRAM and TX poll
-  timeouts
-- [Medium] drm/msm/hdmi: hdmi_eliza_phy_init() resets PHY without
-  clearing pll->rate
-- [Low] drm/msm/hdmi: duplicate platform_set_drvdata() call in
-  msm_hdmi_phy_probe()
-- [Low] drm/msm/hdmi: parent Eliza hdmipll to 19.2 MHz xo instead of
-  38.4 MHz ref
---
+Hi Sudeep,
 
-commit bb8ae97e9fb3cb64274aaf0d3f208440ad1ca43a
-Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
+rg> wrote:
+>
+> On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
+> > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+> >
+> > [...]
+> >
+> > > > The change below uses a CPU hotplug callback to read the ID on that
+> > > > CPU, either at device registration or when the CPU comes online.
+> > > > Could you confirm if it can fix the issue?
+> > > >
+> > >
+> > > Well that is still not complete solution as we may need to take care =
+of
+> > > the same in CPU suspend/resume path ?
+> >
+> > If the CPU is already online, cpuhp_state_add_instance() runs the
+> > callback on that CPU. If the CPU is idle, it has to wake up to read
+> > the ID. So I don't see how the local read could race with CPU
+> > suspend or resume. Am I missing anything?
+> >
+>
+> OK, if it is always local read, then it should be fine. I was thinking if
+> there is any sysfs entry that can be force read on any CPUs.
 
-drm/msm/hdmi_phy_eliza: Add support for Synopsys-based HDMI phy on Eliza
+On this SoC a local read does not seem to be enough. A read of the etm1
+registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
+wakes up. With CPU0 offline it never returns. CPU1 powered down does no
+harm to a read done on CPU0.
 
-This commit adds the Synopsys-based HDMI PHY and PLL driver for the Qualcomm
-Eliza SoC, along with its register definitions and probe-time MMIO and
-drvdata plumbing.
+So here the access depends on the power of CPU0, whatever CPU the ETM
+belongs to. I asked Frank and Peng about it in the notes of the patch.
 
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hd=
-mi/hdmi_phy.c
-> index 416df0c11f0b4..fc46f958c98ba 100644
-> --- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+>
+> > > Just disable coresight on this
+> > > platform or don't do power management. Looks like both are mutually
+> > > exclusive features on this platform(either because of h/w or f/w limi=
+tations)
+> >
+> > It's common to enable both CoreSight and CPU PM.
+> >
+>
+> Understood, I was referring only this platform.
+>
+> > The ETMv4 driver already reads the ETM registers on the local CPUs.
+> > CoreSight also has callbacks to save and restore context across CPU
+> > suspend and resume.
+> >
+>
+> Agreed.
+>
+> > I think we can keep both features enabled if the AMBA bus driver
+> > also reads the ID on the associated CPU.
+> >
+>
+> Ideally, it should be just power domain needs to be turned on to read
+> those registers.
 
-[ ... ]
+That matches what I see. The ETM nodes of imx8mp.dtsi have no
+power-domains property today.
 
-> @@ -197,6 +203,9 @@ static int msm_hdmi_phy_probe(struct platform_device =
-*pdev)
->  	if (ret)
->  		goto err_pm_disable;
-> =20
-> +	/* PLL clock ops need drvdata, including during clock registration */
-> +	platform_set_drvdata(pdev, phy);
-> +
->  	ret =3D msm_hdmi_phy_pll_init(pdev, phy->cfg->type);
->  	if (ret) {
->  		DRM_DEV_ERROR(dev, "couldn't init PLL\n");
+Thanks and regards,
+Dario
+> We can't may AMBA peripheral ID register reads CPU
+> specific, that may need some new binding. As Suzuki points out, the cpu
+> property doesn't explicitly call this out today and (re)using that may
+> cause issues as it was never intended for that and we may break
+> compatibility if we try to use it now.
+>
+> --
+> Regards,
+> Sudeep
 
-[Severity: Low]
-This is a duplicate call: commit "drm/msm/hdmi: Add HDMI for Eliza SoC"
-already added platform_set_drvdata(pdev, phy) right after
-pm_runtime_enable(&pdev->dev) in msm_hdmi_phy_probe().
 
-> @@ -206,8 +215,6 @@ static int msm_hdmi_phy_probe(struct platform_device =
-*pdev)
-> =20
->  	msm_hdmi_phy_resource_disable(phy);
-> =20
-> -	platform_set_drvdata(pdev, phy);
-> -
->  	return 0;
-
-[Severity: High]
-Does publishing phy via platform_set_drvdata() before msm_hdmi_phy_pll_init=
-()
-and msm_hdmi_phy_resource_disable() complete introduce a use-after-free race
-with msm_hdmi_get_phy()?
-
-msm_hdmi_get_phy() reads platform_get_drvdata(phy_pdev) without holding
-device_lock() and treats any non-NULL pointer as a fully probed PHY.  If
-msm_hdmi_phy_pll_init() fails, device_unbind_cleanup() frees the
-devm-allocated phy before clearing drvdata:
-
-CPU0                              CPU1
-msm_hdmi_phy_probe()
-  platform_set_drvdata(pdev, phy)
-  msm_hdmi_phy_pll_init() fails
-  return ret
-  device_unbind_cleanup()
-                                  msm_hdmi_get_phy()
-                                    hdmi->phy =3D platform_get_drvdata(...)
-    devres_release_all(dev)
-      kfree(phy) / iounmap(mmio)
-    dev_set_drvdata(dev, NULL)
-                                  ...
-                                  hdmi_eliza_phy_init(hdmi->phy, ...)
-                                    <-- use-after-free
-
-Even when probe succeeds, a concurrent msm_hdmi_get_phy() can observe phy
-before msm_hdmi_pll_eliza_init() initializes phy->pll_hw, causing a NULL
-pointer dereference in hdmi_eliza_phy_deinit().  Passing struct hdmi_phy *
-into msm_hdmi_phy_pll_init() and storing it in struct hdmi_pll_eliza would
-allow keeping a single platform_set_drvdata() at the end of probe.
-
-> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c b/drivers/gpu/drm/=
-msm/hdmi/hdmi_phy_eliza.c
-> new file mode 100644
-> index 0000000000000..17a94d990d79c
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c
-
-[ ... ]
-
-> +static const struct hdmi_pll_eliza_mpll mpll_lut[] =3D {
-> +	{ 25200000, { MPLL(0xb0, 0xe525, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
-> +	{ 27000000, { MPLL(0xc0, 0x8000, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
-> +	{ 27027000, { MPLL(0xc0, 0x9ccc, 4, 1, 5, 2, 0, 3, 0xb, 0x12) }, },
-
-[Severity: Medium]
-Are the mpll_lut[] divider parameters for 25200000 Hz and 27027000 Hz
-correct?
-
-For 27027000 Hz, remainder is 4 with denominator 1 (violating remainder <
-denominator); exact 27.027 MHz requires denominator 5 (0x9ccc + 4/5),
-otherwise hdmi_eliza_pll_vco_freq() evaluates to 27027011 Hz.  For 25200000
-Hz, multiplier 0xb0 and quotient 0xe525 produce 25174822 Hz (640x480@59.94H=
-z,
-roughly 1000 ppm off and outside HDMI +/-500 ppm tolerance) instead of
-25200000 Hz (multiplier 0xb2, quotient 0).
-
-[ ... ]
-
-> +	/* expon =3D floor(log2(4.999999e9/base_rate)) */
-> +	utemp =3D 4.999999e9;
-> +
-> +	utemp =3D div64_u64(utemp, base_rate);
-> +	expon =3D fls64(utemp) - 1;
-> +	if (expon >=3D 0)
-> +		vco_freq =3D base_rate * (1UL << expon);
-> +	else
-> +		vco_freq =3D base_rate >> 1;
-
-[ ... ]
-
-> +	/* f_rx_vco =3D bit_rate * 2**floor(log2(6e9/bit_rate)); */
-> +	utemp =3D 6e9;
-> +	f_rx_vco =3D DIV64_U64_ROUND_UP(utemp, bit_rate);
-> +	f_rx_vco =3D ilog2(f_rx_vco);
-> +	f_rx_vco =3D bit_rate * (1UL << f_rx_vco);
-> +
-> +	utemp =3D 4e9;
-> +	if (f_rx_vco < utemp)
-> +		f_rx_vco *=3D 2;
-> +
-> +	utemp =3D 5e9;
-> +	if (f_rx_vco > utemp)
-> +		cfg->rxvcosel =3D 4;
-> +	else
-> +		cfg->rxvcosel =3D 3;
-
-[ ... ]
-
-> +	/* aux1 =3D ref_clk_int * bit_rate_divider */
-> +	aux1 =3D ref_clk_int * bit_rate_divider;
-
-[ ... ]
-
-> +	if (aux2 =3D=3D 0) {
-> +		cfg->remainder =3D 0;
-> +		cfg->denominator =3D 1;
-> +	} else {
-> +		cfg->remainder =3D DIV_ROUND_UP_ULL(aux2, gcd(aux1, aux2));
-> +		cfg->denominator =3D DIV_ROUND_UP_ULL(aux1, gcd(aux1, aux2));
-> +	}
-
-[Severity: High]
-Can DIV_ROUND_UP_ULL() truncate gcd(aux1, aux2) to 32 bits here?
-
-aux1 is 38400000000ULL (> U32_MAX), and DIV_ROUND_UP_ULL() expands to
-do_div(), which casts its divisor to uint32_t even on 64-bit arm64.  For
-non-LUT modes whose reduced fractional denominator is 3 or 5 (such as
-25.175 MHz VGA, where gcd(aux1, aux2) is 12800000000), the divisor is
-silently truncated to 32 bits, programming remainder/denominator as 6/12
-instead of 1/3.
-
-On 32-bit builds, gcd() also takes unsigned long and truncates 36-bit aux1
-and aux2 for all fractional rates, and DIV_ROUND_UP_ULL() evaluates
-gcd(aux1, aux2) four times.  Dropping the redundant bit_rate_divider =3D 10=
-00
-scaling from aux1 and aux2 (or storing a 64-bit GCD once and using
-div64_u64()) avoids both truncations and the repeated calls.
-
-> +	/* tx_clk_div =3D log2(round(vco_freq/base_rate) * 2) */
-> +	utemp =3D DIV64_U64_ROUND_UP(vco_freq, base_rate);
-> +	cfg->tx_clk_div =3D ilog2(utemp * 2);
-
-[Severity: High]
-Does DIV64_U64_ROUND_UP() miscompute cfg->tx_clk_div for non-LUT rates at or
-above 500 MHz?
-
-For rates in [500 MHz, 600 MHz] (such as 593.407 MHz for 4K@59.94Hz), expon
-is -1 and vco_freq is base_rate >> 1, so DIV64_U64_ROUND_UP(vco_freq,
-base_rate) rounds 0.5 up to 1 and sets cfg->tx_clk_div to 1 instead of 0 (as
-used by the 594 MHz mpll_lut[] entry), halving the output pixel clock.
-Setting cfg->tx_clk_div =3D expon + 1 handles all bands.
-
-Earlier in this function, f_rx_vco also uses DIV64_U64_ROUND_UP(utemp,
-bit_rate) instead of floor division (div64_u64()).  For non-LUT rates in
-[400 MHz, 500 MHz], 6e9 / bit_rate lies in [1.2, 1.5] and rounds up to 2,
-doubling f_rx_vco and selecting cfg->rxvcosel =3D 4 instead of 3 (contradic=
-ting
-the 495 MHz mpll_lut[] entry).
-
-> +	utemp =3D 3.389e9;
-> +	utemp2 =3D 5e9;
-> +	if (vco_freq <=3D utemp) {
-> +		cfg->vco_freq =3D 2;
-> +	} else if (vco_freq < utemp2) {
-> +		cfg->vco_freq =3D 3;
-> +	} else {
-
-[Severity: Medium]
-Is the cfg->vco_freq band selection inverted here?
-
-Every entry in mpll_lut[] with VCO <=3D 3.389 GHz (72 MHz, 74.25 MHz, 82.5 =
-MHz,
-etc.) uses vco_freq =3D 3, and every entry above 3.389 GHz (90 MHz, 198 MHz,
-etc.) uses vco_freq =3D 2.  This inversion writes the wrong band into
-REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0 on every non-LUT rate and accounts for
-the FIXME comment above it.
-
-[ ... ]
-
-> +static int hdmi_eliza_pll_prepare(struct clk_hw *hw)
-> +{
-> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
-> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
-> +	unsigned long rate;
-> +	int ret;
-> +
-> +	/* PHY deinit/init resets the PLL registers and invalidates pll->rate */
-> +	if (!pll->rate) {
-> +		rate =3D clk_hw_get_rate(hw);
-> +		if (rate) {
-> +			ret =3D hdmi_eliza_pll_configure_pll(pll, rate,
-> +							   clk_hw_get_rate(clk_hw_get_parent(hw)));
-> +			if (ret)
-> +				return ret;
-> +		}
-> +	}
-> +
-> +	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BI=
-T(1), BIT(1));
-
-[Severity: High]
-Does hdmi_eliza_pll_prepare() enable an unconfigured PLL during
-clk_set_parent() on the first HDMI enable from cold reset?
-
-msm_hdmi_clk_prepare() calls msm_hdmi_clk_reparent() before clk_set_rate().
-Because disp_cc_mdss_hdmi_pclk_clk_src sets CLK_OPS_PARENT_ENABLE, CCF calls
-hdmi_eliza_pll_prepare() during clk_set_parent() while both pll->rate and
-clk_hw_get_rate(hw) are 0, so hdmi_eliza_pll_configure_pll() is skipped and
-the unconfigured PLL is enabled anyway.  clk_rcg2_set_parent() ->
-update_config() then warns and returns -EBUSY because the PLL is not
-oscillating, rolling pixel_src_clk back to bi_tcxo and breaking HDMI enable.
-
-[ ... ]
-
-> +static unsigned long hdmi_eliza_pll_recalc_rate(struct clk_hw *hw,
-> +					       unsigned long parent_rate)
-> +{
-> +	struct hdmi_pll_eliza *pll =3D hw_clk_to_pll(hw);
-> +	struct hdmi_phy *phy =3D pll_get_phy(pll);
-> +	u32 multiplier, quotient, remainder, denominator, tx_clk_div;
-> +	u64 rate;
-> +
-> +	multiplier =3D hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CO=
-NTROL_2,
-> +					     REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_3);
-
-[Severity: High]
-Can the Eliza PLL clk_ops callbacks (recalc_rate, set_rate, prepare, and
-unprepare) access phy->mmio while the PHY iface clock (DISP_CC_MDSS_AHB_CLK)
-is disabled?
-
-msm_hdmi_phy_probe() calls msm_hdmi_phy_resource_disable() right after
-registering the PLL, and msm_hdmi_phy_platform_driver has no runtime PM
-callbacks to re-enable the PHY clocks.  At late_initcall_sync,
-clk_disable_unused_subtree() calls clk_core_prepare_enable() and
-clk_core_disable_unprepare() on hdmipll because disp_cc_mdss_hdmi_pclk_clk_=
-src
-sets CLK_OPS_PARENT_ENABLE, performing unclocked MMIO accesses that can
-trigger an asynchronous SError or AHB bus hang.
-
-[ ... ]
-
-> +static const struct clk_init_data pll_init =3D {
-> +	.name =3D "hdmipll",
-> +	.ops =3D &hdmi_eliza_pll_ops,
-> +	.parent_data =3D (const struct clk_parent_data[]) {
-> +		{ .fw_name =3D "xo", .name =3D "xo_board" },
-> +	},
-> +	.num_parents =3D 1,
-> +};
-
-[Severity: Low]
-Should hdmipll be parented to .fw_name =3D "ref" instead of "xo" / "xo_boar=
-d"?
-
-In eliza.dtsi, "xo" is the 19.2 MHz bi_tcxo_div2 clock (and "xo_board" is
-76.8 MHz), while "ref" is the gated 38.4 MHz TCSR_HDMI_CLKREF_EN clock that
-matches REF_CLK_HZ.  Parenting to "xo" reports the wrong clock tree and
-parent_rate in CCF and does not enable TCSR_HDMI_CLKREF_EN when hdmipll is
-prepared through CCF.
-
-[ ... ]
-
-> +static void hdmi_eliza_phy_init(struct hdmi_phy *phy,
-> +				   unsigned long pixclock)
-> +{
-> +
-> +	/* pa_iso_disable() */
-> +	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_3,
-> +			     BIT(1) | BIT(2) | BIT(3), 0);
-> +
-> +	/* sw_reset() */
-> +	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RESET_CONTROL_0, 0x1);
-> +
-> +	/* assert_tx_lane_reset() */
-> +	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(5)=
-, BIT(5));
-> +
-> +	/* phy_init_config() */
-> +	hdmi_eliza_phy_configure(phy);
-
-[Severity: Medium]
-Should hdmi_eliza_phy_init() clear pll->rate =3D 0 just like
-hdmi_eliza_phy_deinit() does?
-
-This function asserts PHY software reset and overwrites MPLLB_CONTROL_12 and
-MISC_CONTROL_2 in hdmi_eliza_phy_configure().  If pll->rate and CCF's cached
-rate were already populated beforehand (for example, after
-clk_disable_unused_subtree() prepared and unprepared a bootloader-configured
-hdmipll), clk_set_rate() for the same rate bails early in
-clk_core_set_rate_nolock() and hdmi_eliza_pll_prepare() skips reprogramming
-because pll->rate is non-zero, enabling an unconfigured PLL.
-
-[ ... ]
-
-> +	if (hdmi_eliza_phy_sram_init(phy))
-> +		return;
-> +
-> +	if (hdmi_eliza_phy_tx_ready_poll(phy))
-> +		return;
-> +};
-
-[Severity: Medium]
-Should struct hdmi_phy_cfg::init and hdmi_eliza_phy_init() return an int
-error code instead of void?
-
-Both hdmi_eliza_phy_sram_init() and hdmi_eliza_phy_tx_ready_poll() return
--ETIMEDOUT on hardware timeout, which is silently discarded here.  As a
-result, msm_hdmi_bridge_atomic_pre_enable() cannot detect init failure and
-proceeds to prepare clocks, set hdmi->power_on =3D true, and enable TX lanes
-on an uninitialized PHY instead of unwinding power resources.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-drm-msm-hd=
-mi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com?part=3D7
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
