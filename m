@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859218;
-	b=bFuo2JCeHHlBRBSPYdVxWjKg6bNJRwZMb15/8XPlRy1X75T01K9OEfi4D04QYprMkLbv
-	 QaA4b6DZzAiMI+ylDoaPWHCSF3dDtA1MSWkwJMGYajAnzizAfGSopIIgYKlLeyRIpjelQ
-	 7UiAyxCpnU0l/jbBy074WO/mPMYQh1O9XgE1i0o0GJUGToLlAur9xgcdSWl1u4SOS7MNl
-	 N9AvY0NysQ9vj2xt2zCN5sei3stKmgv0bNy3n1iNPJLNoN2hh5/3DqdJEppq5v0hIr4PO
-	 zZmp7N0NRfBaIpLX4KaLviJE8xOFboN3RftnpYtJhTqesICsbYQwN2T9tYthzHfRHsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lfPdguxfHC3ZQk6+zabPHylo1bpNZ7EUt48xo/+yIww=;
-	b=cLHowvgDGgejxz6wZi7pSPhJlFbCtDAjw8NPA4805mTa22jFlCjaQaD+v+SvDjPgOjBY
-	 sk2yHErfh3aTOTKPj/fN3v3koUvJVKZw59ntKFBdbdKkohkPd6iBt3uN9fFjjvFnmqGxl
-	 60h0N4QX2nIzM9RNQTCyMAVuTsT/soXbyoS81M8Nbiibo2kyu/TPYhPlBafCmpBZX63ZV
-	 Cl8YcBuC94FBOFevqUjqEMH1IKI90Nxwk9ovs3/P04nOHYqn0Z6lPnQRiRWFLb1lHwLR2
-	 Fc0YoxI806hKdRk+sYy/4njkr4r/qYZCtfIjlVZD4VBJjFAqCM3MBd8964CPElFNMLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JYyKLUvT;
-	arc=none smtp.remote-ip=91.218.175.45
-Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797859566;
+	b=QfFvGeml1/nMrFvxJSWCwkQ+F7nFE0Rst1pJlZo3CN0zDqWMVEHVO88kCUHr9xZJHBgx
+	 eqKHoYASBIOY92NOOWPf4XyJQkR0NeLLta8Il/tkQUWs3e1eNaMBVxmyP2JLRKMqXcyKw
+	 4K3OPwBceATaLTYXYckBDI7YAfU3jAh71MsGCKGhOzNiD03iC4HT3qKS+QQviDx7gI2PQ
+	 1ejUd2/B55ocjGckYUfQhJa1YuXozA0oxiiEZVMG7M5Nzjn3Mxk2y2QgUpLNVwBTMPDgT
+	 Vbag6mhtNTV2u672nW2XVs5/aa0ERvx6vCnOrC2hoiSoACTxpA9eNi6tIXOa8eeddbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859566;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+	b=iyRGVk5OxFh7PmiTuUA4k3U+YInbRKn3D7sCHE8W9JG8kRlfnA3Ltc1RDgSUNxjGT+6Y
+	 QjQICebGP+LKqZpO1klRWed99PulRvPifeS/Uuk1zJ69N8JLGw+bOPRfMY/apdQVNvljL
+	 N837sac2UjJsgvhV4dsyws40c8vN3YObqWnpl9JQGCj7wAnuWeqbSLdgDzUQFStRXNMDJ
+	 DGTjIXerHvuoZWGJM/m2QcFViUx448CygsUUtl64tGZa8BQdD9cDDIcRvbvY3DZHBg2Jw
+	 fAiLOJhyfUfWmaIP3Agzu/thV3UszhYYczMEHozKG1CA9efpZn2A5fJ0M//jxtve0BA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=VuN1W6tT;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=KKQsWwQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.164])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F4F606A333
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:20:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F4F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFCE606A31A;
+	Mon, 21 Dec 2026 13:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFCE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JYyKLUvT
-X-Envelope-To: devicetree@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gByPG2/MfkTG419avVTyfXv0O3hoI9apmeBL+KwpzWM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797859214; v=1; x=1798464014;
- b=JYyKLUvTfLn2US3PY/QMakqd7CVXqmLNutC9++y0nxgF6RR3Y4hMZRaDhC52hccBF7SDmHLz
- 157x0DxCgdfBUFX+I6aGJ6P8I+FJ2VWGY6cZzfilcu9c3wl6yzO3ygRK0T0ziyeTXFitiLvlPld
- L5BLu9rZRqkwmZxMXEsxKP3E=
-X-Envelope-To: devicetree@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 60c05abb6c89f308;
-	Mon, 21 Dec 2026 13:20:12 +0000
-X-Mizu-Trace-ID: 60c05abb6c89f308
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 13:20:04 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v4 2/2] iio: chemical: acd10: Add driver for ACD10 CO2
- sensor
-Message-ID: <20261221132004.GA3551035@u5ce4748bae3b54.ant.amazon.com>
-References: <cover.1797475662.git.akhilesh.patil@linux.dev>
- <5f4aba345d31d288ca2ac26354c3cb0e228a4908.1797475662.git.akhilesh.patil@linux.dev>
- <ayQMoO_tAeqsy_HG@ashevche-desk.local>
- <20261221042824.GA2684239@u5ce4748bae3b54.ant.amazon.com>
- <aykGWDlBXrHlcKRV@ashevche-desk.local>
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=VuN1W6tT;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=KKQsWwQW
+ARC-Seal: i=1; a=rsa-sha256; t=1797859555; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=DiUoGwkeGP+VCuzxgZDGceaYZT3mMu4GJVCTW2x5vNjpIGUKWEl4Ap461LWkkWlxa9
+    8+KSgcP/GcaLf+Zs/DwUUJCQQ1qH0XwchPZWi9xcKTYFfEVwNE3ZoySBMrMU7tEYJieh
+    rfHbD4wNfA3gnfr0O7YTNGYk2fb7ZqAzNmtXo6yOOb1mHdCtH6G2b1dHJ7FSt4nhvWo8
+    IwocIuYBHNdXydMO5H46za7TFcN2dMacJU4/OVdRqBtgJxKE/hoS9BBMIclykAUVoYpc
+    5GoJSkACRUQOSvty3C/RdPXVKaTVGebnxe04sx0L3C324i/u4W0eJUrSHF9IDeo1bQ4G
+    o4SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=ll8DPEmubxn1s2A/tnwCWgOv916RNojo004m3QuqxltBhyR7Fkef2yRfhjGhdi2B44
+    580ZoKUCiMsnc28wCAv6AKuSL8Opodjx8Zb8ZcSw/Gkj9hRt+SD+UM90Ypq/ujOatCgB
+    Yb6HdKhfhZOlx57tApLBmqNsld+l2L6f3SQ+9O4RcwyeMf9Hq4/NEZnJ42QZn7gvC5Px
+    LGKOuulQmCjekYBEMALm9laqnnMC4Bv7bkf1uEpaZpxvaVgbhgBQdovJT3o/9JNl6PLp
+    rWuf16Zgxtzq6Tu4kS6cKsAw5xL0mum/RYsByL9E6I5iFwdv8umHcpvFhyrbvDk76vYL
+    Lq0Q==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=VuN1W6tT6IX9reNpn8fMRIFw2wq9E6s8R7heCNlYhhfTMWFurlh3MySW+ynxGWV5vU
+    zpN31VMCJ2UvGrNEcx4bS/239KmPCnEKTpoUbeKvF6o4n8C+wkL7Mxmzxka+cWdq64HF
+    dpqCysU5A6Z3m0+UKrM4Co9Shgr9AMvCJT/VFzvQ8rcJ01w+ot7zgJ+hgzlCnsh6eLCf
+    e1D/yNmvO7S/f9IsjTF4rdKlsEAIXLkHw2QdfTJeg3JqRjAeuyOPND0S5VbfZD89I6I6
+    pGkRV/oON+BSdCazHIzGF/1d4GJ3v9suNe+lSq3TV/FWF4e+3Zt32J9DMAN5u8zAn4+e
+    aEvA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797859555;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=hDbQ5cMJmdUiYYlFH/U/ALjRTkt5hAb2GQSHXykxlEI=;
+    b=KKQsWwQWdj/tHpOy2VK7KeSyhJor9SZWLaS4jtVGEMBMdRAtmD9NvOlnnZW7IU7WFO
+    U4raa53TfjLmOOMIflCw==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5pen8iNcNCmFbQ7ELB9IC4S1Z7m/oWrdM/A"
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22BLDPtxCr
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Mon, 21 Dec 2026 14:25:55 +0100 (CET)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,64 +93,99 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aykGWDlBXrHlcKRV@ashevche-desk.local>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for
+ ingenic,jz4780-cgu
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
+Date: Mon, 21 Dec 2026 14:25:24 +0100
+Cc: Paul Cercueil <paul@crapouillou.net>,
+ Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ linux-mips@vger.kernel.org,
+ linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org,
+ letux-kernel@openphoenux.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <537FD691-8304-4C6F-9F24-6DCA3D83A8C8@goldelico.com>
+References: <cover.1796745379.git.hns@goldelico.com>
+ <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
+ <20261221-simple-teal-capybara-4aa084@quoll>
+ <C06A4434-BCD7-49AF-BA0D-FAC564EF704F@goldelico.com>
+ <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
+ <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
-On Mon, Dec 21, 2026 at 12:58:32PM +0200, Andy Shevchenko wrote:
-> On Mon, Dec 21, 2026 at 04:28:24AM +0000, Akhilesh Patil wrote:
-> > On Thu, Dec 17, 2026 at 06:24:00PM +0200, Andy Shevchenko wrote:
-> > > On Thu, Dec 17, 2026 at 04:30:18AM +0000, Akhilesh Patil wrote:
-> 
-> ...
-> 
-> > > > +CONTEXT_ANALYSIS_acd10.o := y
-> > > 
-> > > Why?
-> > 
-> > Well, this comes from Jonathan's review comment on v1:
-> > https://lore.kernel.org/linux-iio/20261122192823.6a3430e6@jic23-hlaptop/
-> > Where he had suggested to add __must_hold() markings.
-> > 
-> > Wihout this LLVM does not do context analysis on the driver at compile 
-> > time.
-> 
-> Okay, so somewhere in between this misses the fact that context analysis is
-> enabled for the entire IIO subsystem. So, why do you need a specific entry
+Hi Krzysztof,
 
-Ahh. I see the gap now.
-Context analysis is enabled for entire IIO as per:
-https://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git/commit/?h=togreg&id=0b1f20666ebae9179dba33cec54a402532c362ac
+> Am 21.12.2026 um 12:04 schrieb H. Nikolaus Schaller =
+<hns@goldelico.com>:
+>=20
+>=20
+>=20
+>> Am 21.12.2026 um 11:38 schrieb Krzysztof Kozlowski <krzk@kernel.org>:
+>>=20
+>> On 21/12/2026 11:35, H. Nikolaus Schaller wrote:
+>>> Hi Krzysztof,
+>>>=20
+>>>> Am 21.12.2026 um 11:29 schrieb Krzysztof Kozlowski =
+<krzk@kernel.org>:
+>>>>=20
+>>>> On Tue, Dec 08, 2026 at 04:56:18PM +0100, H. Nikolaus Schaller =
+wrote:
+>>>>> No functional change.
+>>>>=20
+>>>> But what did you do here? Commit msg says "fix" but what did you =
+fix?
+>>>=20
+>>> ... indentation of constants for ingenic,jz4780-cgu
+>>>=20
+>>> as written in subject?
+>>>=20
+>>> Or is there a better word for fixing layout or alignment?
+>>=20
+>> What did you fix in that indentation, I am asking.
+>=20
+> Well,
+>=20
+> =
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/dt-bindings/clock=
+/ingenic,jz4780-cgu.h
+>=20
+> and this is the same as I see in my local text editor and therefore I =
+submitted this patch.
+>=20
+> But here it looks ok:
+>=20
+> =
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/in=
+clude/dt-bindings/clock/ingenic,jz4780-cgu.h?h=3Dv7.4-rc4
+>=20
+> Strange. What is correct and why? scratch("head");
+>=20
+> So there seems to be a different view on the same file...
 
-This is on togreg branch on IIO tree and not yet landed in mainline. I 
-was not aware about this change.
-Usually, I test on latest mainline master, thats why I was observing 
-above and needed specific entry for the driver.
+I've checked the actual Git blob using 8-character tab stops, as =
+specified by the Linux kernel coding style:
 
-> for your driver? What does it give?
-> 
+git cat-file -p 85cf8eb5081b7 | expand -t 8 | awk '/^#define =
+JZ4780_CLK_/ { printf "%2d %s\n", match($0, /[0-9]+$/), $0 }'
 
-You are right, this makefile entry is not needed now, it becomes
-redundant.
+This shows that the values of LCD0PIXCLK, LCD1PIXCLK and EXCLK_DIV512 =
+start at column 33, whereas all other clock IDs start at column 41.
 
-> ...
-> 
-> > I have posted v5 with these comments addressed.
-> 
-> You should wait for the response from me to settle down the above first.
-> Do not rush!
+The patch adds the missing tabs so that all 75 clock IDs are =
+consistently aligned at column 41.
 
-Okay.
-I will remove this from Makefile and share v6 after few days, along with 
-any other review comments if posted.
+So the misalignment is indeed present in the original source, =
+independently of how the web frontends or text editors render it,
+and should be fixed.
 
-Regards,
-Akhilesh
+Best regards,
+Nikolaus
 
-> 
-> -- 
-> With Best Regards,
-> Andy Shevchenko
-> 
-> 
