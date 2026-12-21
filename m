@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851159;
-	b=tqu0xxp0l9OLPYyLz8mt6Sn0x7hVFVz7ePUDS8AmA3YsEakUlnvG5dYiOb7b0mSgz5po
-	 LR7GSFqjBM0tYg9Q0hgIPmxTK4GkvW3B7WfvbYzzo9dUypgiNhq7Yi4Xuh+xvLESt846l
-	 q+jl4qpzG9ZUw5YB+QN69gsa8mTct2/5qa7xO7MMKqOyS222fTYDR0naNrRg40YQqK3sK
-	 Z+nfeZPTe17RpeqVBf4oVWi/HIEwiy5SZnqYIxTuGt99NQNLLd4ZywdI1h2CwQRFkV9A5
-	 5Ive9CAJHCs7D9V/U2aM2WnDMaz6GiWLYepyWfudTpu9tv2YGeoOE6p+yPVAN8n1SKQ==
+	t=1797851217;
+	b=GlFHhAnm+O8MtEbR+ZlBOeDR+yKfgH3cMNKLiOF4/6Z848AIp7ObsCwLFskLKB/wvfId
+	 F8uAWWigf2FBQWFVq2ZignYiZ7LcgJURVdvolGtXKJn30Fh681Os+JbzU6ZpBj2dMugW0
+	 qXutJVEmTjTfBMCrxofSXd6hEb5jA7hjbPtguFkrkOMIHDzPJnEeIdqiC1z73C5YOoqB9
+	 B9D/COKbemdIXjTFxJY91NqDb33Hjkg8Rw7OymsUazQGSvqhVgGLe/KqxQtG8CcuVAbR8
+	 mes8+BlM7c5slrRwEr6S3RsZ6qnxHObDlNgyvuZhuAIi84Ql798xVIWTXOCgYmOG/Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851159;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=f5/isFECK4kKMClkdYObIzfQZbRUl0Pfw+YqFOe62jQ=;
-	b=iWedv/sLdbns4KCYErSlOY3yXStUi+CD62gYZcM8btQzql4k/JrzXGCZu/4lyHpV+Qxw
-	 B3R6VUe3btay5KEiobKKrEDThPiwA5C7xYcG9hKs6/FibDbJilJwrzUtitohjd/CHGaw7
-	 zds/ILC+QL1z4VPOJAOUgIFRCCG0y5bNCkiouBY2gGAXLHLQjpmgsukVopaPBaN/BXnfY
-	 MBN14e7glebPQ2NDZ4L7Pyy0gvAGj3C3fdUg86BDWhZeAVRVbaRLgHsqIw4+LTWhaEnwJ
-	 95j791qanXK0K7IMpEwqEPxcM6rRhAobWKxGw50H/AddHpCjF7WR9cexC6Z5hoI0yxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851217;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:From:To:Cc:Subject:X-OQ-MSGID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wlbns7DzDtStwY6L36oUXXo+5nvMRPDI//QxuxcuWGU=;
+	b=O5U7EnI0biYyOCBECGXI7vHScAdXUwI9/fLZGiYdX9yMJVofWfkhNxEZA3/Qn7HCZ9OL
+	 y5TG1Lg5rHlh19cBF8/j925Mjf7z00pS0F9Dfjol6vwexKGN2ciB2xl1Br+OGS60dGbVO
+	 vrZt5ePPTEwq7CjNELRsblBgJriW5eF6f8/sNAH+wPsktjm9vtri2oURVxBTHRDW2Yu/q
+	 Rzramd8LrGFkj1y5eCjCWWuu2HL8hE2oTaABjeRaDGGVLlLr1o5PkyvdDsSrX0OX61dns
+	 6cRCrNwOPHCxtrld9srBByhDnnnK+KdM+3hoymb2vhZLUo528kuGlS2j2XG5KDB9VCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JevRiPPk;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=yosoro.hk;
+	spf=none smtp.mailfrom=yosoro.hk;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rOquxi7f;
+	arc=none smtp.remote-ip=203.205.221.235
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D253E60A381C
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D253E60A381C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE603606A31A;
+	Mon, 21 Dec 2026 11:06:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE603606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yosoro.hk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yosoro.hk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JevRiPPk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=f5/i
-	sFECK4kKMClkdYObIzfQZbRUl0Pfw+YqFOe62jQ=; b=JevRiPPk5vF0F0uxiuSR
-	GtYR5wB5qnPCAzPNwC9NMqb8OxuPhl6bSVihP93+Lm9KEKYaexN9A4HiNuDi14VZ
-	JiDqr+TQKt3lXeQBhdc5OrUaBLQ74Qn24AFr2YGS3+/ZsLo3OtTIHzVyXAejxPKg
-	IFU39No952/p+kfYPMyFwO2lHFVmdQcT0+e9bu01bHgvSrywSiFo0OSmlIQAxNdP
-	bwZiKf3xm0cbHfbcepy/fofoqxsm2PpDZwkIFuTamwt6/YsLf58Uk8DeArydVDrW
-	Q7LD+aD3Y0hvt+wDxMeKBdHEbrq3mIcYdjQRg5/2mYjo2lqnQVLKmN0wQG67CoBJ
-	rg==
-Received: (qmail 1369812 invoked from network); 21 Dec 2026 12:05:53 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 12:05:53 +0100
-X-UD-Smtp-Session: l3s3148p1@X7lc1yJjwI8ujnsD
-Date: Mon, 21 Dec 2026 12:05:53 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
- support
-Message-ID: <aykIEfjsq6wKMWrC@ninjato>
-References: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
- <20261221100423.4268-5-wsa+renesas@sang-engineering.com>
- <aafa0b7c-50be-434d-af9e-17c087ac6605@app.fastmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=rOquxi7f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797851206; bh=Wlbns7DzDtStwY6L36oUXXo+5nvMRPDI//QxuxcuWGU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=rOquxi7fFAGBu0UjVwCK6h334Fz3fn5VXo7FGBlv0Upa6a3xVJDMBhSggnRKEi8wr
+	 4Iiw3Dj0YrOhAw+QbgSwniEXgWpcwBIns6u1fkFXT/q5cAJFW20hIQQ+zXhO0osoga
+	 gr60nU+GILEcLc3JFjJMq6dXlxy4K2AHa5Mnh2OA=
+Received: from fedora ([2408:824e:2703:9a11:534e:5a92:e3f7:7e0b])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 1AA9FA99; Mon, 21 Dec 2026 19:06:42 +0800
+X-QQ-mid: xmsmtpt1797851202tolsv8y3p
+Message-ID: <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+X-QQ-XMAILINFO: MRMtjO3A6C9XbZLRhQghWUrX8X9gqCzNnvc5TCeFmRIRkJqVYh5fjKEk9woXJy
+	 G3gAOTtLxVjIXMYdEgzWi8YSFzS4INWCATB2abYMzssLLnkS1mW1ZkjY43DO2ifoMQ1jA27hHUqT
+	 fbSz/0j3DAApUKV4WR2riw73mS/vO33n8I81PUQNz/WfBfSuGG1ZJHQG20fBZ+jTnzAogxzcxoi6
+	 IMKKx4yfs3ltFh6z8lH9f0u/TQVehFsFi0gCghlIhoMen/8mIOZ5k6N8z9uia2wHEccbsYpd7JAW
+	 QCY+OX36adr6C4HNC+NSDl6FxUhyOnx+ZaTUf8n7AMHmag568rQdIHiw1h7HMUfOIuoUt/QWqB8S
+	 t43dGZLIDbZxfbtKWhpgPMpXMLy+lWzLNO9YCcE6gDWQIn4uMmWkYH3vUcmtXC9GhbTCDrINmUes
+	 E2ILDVVmINNnr/z67QbtgekpDY7C1fPqgnb+L5YByBHinHNSH6cAuC3YD1fBvxo0+XRe+Ij0TAg3
+	 pI+MqC5QvvtqySi+SrGGiL1AQuwVSG0CgMNGAm6nz557vobt+JdZ4kLmjQKUNnhDqD3OQ+mA/Y6N
+	 xsp+CeV/Wv1Td7PjaWUxd2tcgYswF9V8Y8Zowly35jyBNGXHtifseYOt6Fz5oij1ofpWc+lEUDGO
+	 YHKftXgvkv5dCR7Nn+yzKL/TRfit3q5XNjpbCdqgf4R1/xnx0i81nMzLKUaqPMW/v6bZStuJK7Yn
+	 yFW+aRxhV5neGc5P3RuO18fc6KDdQe/E/s5Mev8nNVCWs6UsPYJpxkQeRnAPjIF/qi3JEDSDGGqE
+	 56UQpC7xhWMvMPG1ucboHU3DwJY0O3IFA7nlRHSfTLWD+Kmi2qmrbDir8v/ORv2CblpOI017F2oU
+	 naFkwFnz1gynmv+lU7Fsh9ar6Te7/wbm+ogAZ+b7l+vVRAGeUFN7CyAzI+M8cESxX0JQa+2oLFqI
+	 yotaJeAha3VIWIshcWGjyBh5fXcG9CayqBQvrybkHZqbkzY9v4yoJEqNnSWHDnRAfcxjCoD2f+c3
+	 A4SJjgen6paDdlH5xcyA8QFKksg7f796snJ8qQosTRQpqpN/WAfjvu9NnfiwpT+exTYsLQXmqmsY
+	 HzBYVv
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+Date: Mon, 21 Dec 2026 19:05:31 +0800
+From: NanamiKite <nanami@yosoro.hk>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, Uwe
+ =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+X-OQ-MSGID: <20261221190531.33732525@fedora>
+In-Reply-To: <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+ <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+ <20261221-arcane-termite-of-prestige-81caa6@quoll>
+ <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+ <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -70,45 +92,29 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oWaLODFn9UBUjElm"
-Content-Disposition: inline
-In-Reply-To: <aafa0b7c-50be-434d-af9e-17c087ac6605@app.fastmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---oWaLODFn9UBUjElm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, 21 Dec 2026 10:44:33 +0100, Krzysztof Kozlowski
+<krzk@kernel.org> wrote:
+> Your message clearly suggests that it was some identity to be used,
+> not full name. Google seems to support that
 
+Hi Krzysztof,
 
-> > Change since v3:
-> > * add reset-else branch for older SoCs (Conor)
->=20
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> (let's hope my tag can stick this time ;-)
+As a Google search shows, NanamiKite is a long-standing, traceable
+public identity that I consistently use across my open-source work.
 
-I considered the changes non-trivial, so I didn't pick it. Might have
-been a gray area. Thanks again!
+It is also the same identity under which my Linux kernel patches are
+publicly tracked in subsystem development trees:
 
+- i2c: i801: Add support for Intel Lunar Lake-M (i2c/i2c-2)
+- drivers/platform/x86/intel/hid.c (H3C MegaBook 14, review-ilpo-next)
 
---oWaLODFn9UBUjElm
-Content-Type: application/pgp-signature; name=signature.asc
+Per submitting-patches (commit d4563201f33a), a known identity is
+sufficient for the DCO, and I stand behind the certification under
+this identity.
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+NanamiKite
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmspCBEACgkQFA3kzBSg
-KbYB/g/8DulAw1gDEoKNjOaoH01IjkBhFTzCiMnjaJ476ASh3RObJF2I/1Qr4/4j
-zsUrlWM3x0dLCPx13iRDmWTZZXU/vvYTkgrKFY4ega1aCJicU+6msKGCC0cP/pav
-IPRKuW/cIrzx8vqa31VC/JelOhNsouL3zhNi50rkgicDpLk+BKSr/RpT6jFJEOA5
-Zm7LRRNzmjNeq0OGTcFEZuQgpmZAmXrhchRsIv2oQWrL2bHu9BKCIi+Sk640jzGm
-e6xI38jU+DTEh4/FzsinRA1rVrqLUs0jerakqdVjc3/enuybsSyNNuFXtBjvhW6f
-igVrVtt80N3o5++xW/npuk9lQR/vVhAmPGY4TvpXkzHZ+fmqVW+eTRdWZqzIP5O6
-h0qu2EtXwUmHBS3dpQ/RbsLnayvo2rm4vniTNUiG+0ELz0Fdg0yxbabnpTefsqST
-QpAbF7mgB7znprTji/hb55hTpzkQ1F0oxm5CRLcbtIkhT8lEZrRLsn6GZ+SW7BiM
-pmHB+jqFf6WaWqLPL3Vdkc/Ez/NZM1vEppkTe8zSBfwIej6XNoG1EL75pCtIALHf
-zU5ZkwJhPxQb9pfLmiUXpJdWY7dHIowmUsDAyd9qgY9MLJAuNq7DGXroh0im3UpK
-TjOqpOc459JQmSsNQKV7nMMP8IxAI5DW7l7Y6YvS3e42LVJTa2g=
-=x5L0
------END PGP SIGNATURE-----
-
---oWaLODFn9UBUjElm--
