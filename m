@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839954;
-	b=ZmV4OIadhBjT1GCplpPcvsmfLwq/FbkineQYZ29A9CVePNfEa6OFqSZZTHZI70Yp1X8C
-	 Mr+XoYNIWjtnqDCgQ5cWw7zjBs44O+I4HwDQd4wS7CVo1NgWACJivvLgsYAOnKRu8Q403
-	 lbUg0bnQlmCAHGy5nASmV6kt9Y8yp5ENP3gJbZH9/V764/8YqyyNdstLbYU/nN0LsuFe6
-	 WFCOAAjfwBuHDQkNk9/etQdRlddUbuFv8L66HhCmvEJMsKQd9M+9tIfEImW2HYlGHDee9
-	 KUya2LsWGuqaC7XOgwvsTKuE+nBxmnrKvdvmwoDZRtGUjvXy2fmi+2+UhEcf3UxAuNQ==
+	t=1797839978;
+	b=2gOFg0DxqCI7la0SjMIxUALLNYw3cgehuGhG0zSGW/X2ZEMc/4UqSEK7n8pqbmIr/Kyz
+	 ylpFaxI5404UzatD16Ce+bEzS0+Z1tbTxZu70UeRsK6sK8cFXmqFMNCqDlSXtb5PaI+HH
+	 RKjbidlBZZE1Re1R4la/xoVR3crnRpxCgsq87dnuHADfzkVqD6nmglmKFzTYGf+hzMRgo
+	 6yVbMhklxGGn+/BN8dvfPzx48FlCujLctXQTTWiD+xkFFXnHnndqdW26NEaaiLpAqJtk9
+	 FKuhTTcOECAP7mNWdKXwzxxzesqMf7flZHVIJIpuCxtfFGJAfICvcdZxsB24YZi7uRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839954;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
-	b=Z3/7JEtdhu9oVTBU/AdVEIvjMRctbX7Hb+uZRGa1s1xW7+Wy4adpZA51iaKp+8PWfx1e
-	 IxO3BanuU0z5i4XIdPzOAMiTLZSQ/180RPhbWTinAhRTBLPrLsNHh88yZGg0juCdCJAPO
-	 S8P5uPXzNHNAcG5QZynxwtXBlPyxdOC0WV7CuoHlO6ez2ObZ2C9GmKjq/n219NTSnPWPN
-	 hvOoWFRRkiPXeJi7SPpndX1toKADo9pRPzES6wmnhze+D//sXojNrraolbRrN/7b5UI/2
-	 FyXMzEb/qe5ACHIPRaTZgH0mNDxcQTr95IsowadSTBvpvKOdn0PhxP4f/A8jzdFrJdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839978;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5EAv9swRVbvUbNVJ0hS2bq0gxwLRrkueI0lUmvoFzPM=;
+	b=pq/B5m04zhohMJn6ZnCOKT9H7HvxsJEQDf824beCxk4yr7amzMc9q29+6bwCAbAice4W
+	 z8J7hBzQcEdSDEdT2nGSYWAOT5Gvj5bBvLJWHDr6dD2vIVzIoEMDF3unSukPVFIJQAQVm
+	 6TkkTJmMDJxgPAgsn/Rnb/yVTVDa87VsZ3JvToCS9oQcIne2St38Kxl8ZEem0FFAc6omS
+	 +7Cjca46JWm08gjTyEhlmZGLRM+bXFXPgzVyXdSavP5dL4ae+TuU9M9Nh4/451+KzGgUH
+	 VYyfz9htv6oeLlg0DakQBZr8ooKoCorfawNIGURQam+ixdmsTGrU14tP02uJqZwM86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBmfdSeQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9B5606A31A;
-	Mon, 21 Dec 2026 07:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D280F606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 07:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL556bn+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B2E91F000D9;
-	Mon, 21 Dec 2026 07:59:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBmfdSeQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E201F000D9;
+	Mon, 21 Dec 2026 07:59:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839953;
-	bh=7bKoQjGX7tWm8O7FYL/skpoQ4mAUZZDJJniyNumN90o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QL556bn+00UGjnujHdP4zKh8WyXVXqurGZnxwHaXQhmMU4cuiOV1M1whFJnGZhmww
-	 VTxMns+mKt9NPDfDnE7l0phvODUTJcxRS9i0E2blgDFtTCPp+P3nr4KergBpo9rPQ2
-	 i6xKg92S5qz65jqLIE87WT7f6R3MrBgkuqCm+9v8ShmzoZzs6dW27OTJZkdKeBk7kv
-	 1tMH1WOP1krHhsyGaKT96ovhmwr/HfOy21N6JaUgvQkTCHrOkIRWP0YU4P+DlnR5bF
-	 a/uUXA/cCCxSitRigfY06QRIEUVP3TaXeBqspWCDqupz00Tu3hv/J+EiQ4RYyn27kM
-	 SKbc7I4HyjbCQ==
-Date: Mon, 21 Dec 2026 08:59:10 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Siratul Islam <siratul.islam@linux.dev>, Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Message-ID: <20261221-arcane-termite-of-prestige-81caa6@quoll>
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+	s=k20260515; t=1797839978;
+	bh=5EAv9swRVbvUbNVJ0hS2bq0gxwLRrkueI0lUmvoFzPM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EBmfdSeQYU/GfEz/nzq1DlPM8CiW31Wlx2FDLs6V3miACvAZKWFrDsRLcd/uPXRKT
+	 emzDfBt5x7ZXDUZKQsiaqrhHqq40ucSvs8Tbq+EBi1g5USx4KiWduILGq0Nk7uheBG
+	 fPD0iPwIRv5oVjfu3FR5QQ5JhuyS03kQVrm63QzvQau85QEy+B4pvC0k6YuhfjKqat
+	 Eh5LKit0okpT8XYkML1N3+sqpB0foa4m0rWlK+fSzEKIaUIJirFIyWLbZxeaOzjw5B
+	 +IlPq4wqybIMQ9v5MLez98FkZM5/KJBY7qWPe3QPfd2zxK6ZDlqF2CmAO6Nui2D3dy
+	 cQ48OO4N+PMqA==
+Message-ID: <sashiko-outbox-281162@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] arm64: dts: qcom: sdm845-oneplus-fajita: Add the
+ battery's design energy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-b4-fajita-battery-energy-v2-1-1bc32074e754@enser.io>
+References: <20261221-b4-fajita-battery-energy-v2-1-1bc32074e754@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -63,24 +60,48 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+Date: Mon, 21 Dec 2026 07:59:37 +0000
 
-On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
-> Hi Conor,
-> 
-> On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
-> > > Signed-off-by: NanamiKite <nanami@yosoro.hk>
-> >
-> > Is this your name?
-> > The patch seems fine otherwise..
-> 
-> Yes, that's the name I go by for my kernel contributions.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: missing Fixes trailer for
+  sdm845-oneplus-fajita battery
+--
 
-That was not the question. The question was about your name. We do not
-take anonyomus contributions.
+commit c907726f9dc54b281af86c5173673a9f1803fb22
+Author: Erik Peterson <emcp@enser.io>
 
-Best regards,
-Krzysztof
+> arm64: dts: qcom: sdm845-oneplus-fajita: Add the battery's design energy
+>
+> The fajita battery node has charge-full-design-microamp-hours but no
+> energy-full-design-microwatt-hours. bq27xxx programs the design
+> capacity and design energy into the bq27411 data memory only when both
+> are given, so it programs neither and warns at every probe:
+>
+>   bq27xxx-battery 10-0055: missing battery:energy-full-design-microwatt-h=
+ours
+>
+> Add the design energy: the node's 3700 mAh at the BLP685 pack's rated
+> 3.85 V is 14245 mWh (the pack label gives 14.24 Wh typical).
+>
+> Tested on a OnePlus 6T with a bq27411 gauge (DeviceType 0x0421): the
+> first boot with this change, on a 6.18-based kernel, logs "update
+> design-energy to 14245" and no warning; later boots, including
+> v7.4-rc3, log "design-energy has 14245", and energy_full_design reads
+> 14245000.
+>
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+>
+> Signed-off-by: Erik Peterson <emcp@enser.io>
 
+[Severity: Low]
+This fixes the incomplete battery node introduced when the fuel gauge was
+added to sdm845-oneplus-fajita.  Should this include:
+
+  Fixes: 12dfb002ca01 ("arm64: dts: qcom: sdm845-oneplus-*: add fuel gauge")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-fajita-=
+battery-energy-v2-1-1bc32074e754@enser.io?part=3D1
