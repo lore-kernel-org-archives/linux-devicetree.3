@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884293;
-	b=HPwx5cutlQsny30DTTcL56b5zeElj5E91rVwobitWea7wnbZAVayvPER1Yf6C+wRPeCU
-	 8v1nPRvRCxi5MZNPxxS307mrK5lPg3S+vkEEGETulGi0Z/nSx+9U6CHtlHd9jSf2lmQpj
-	 XGkxCpHqm1T5faOu7k1vTmHv33QImD3fuumbxoKzLZMQ4RLc02/cbGTtVrPtd9eVkwxqJ
-	 YLPco0MpovZO1HpF3gVCsIIlIIw3jYlWIx3CjNmZeDE6LE4itF7KQGUEiGvUStZroZAzN
-	 r6+tSw1Ai/ucKerSoQN/NR/vQ7v0SsRGUXPju4yVAq5ggChjJ8De3gj2hgsohbKmKzA==
+	t=1797884355;
+	b=DGqKj12muMVfu+FLQMrGpIc2FUEDqx8w5s5yhEFTcykC13N7NltqkI3QuIjp8yMkw2ux
+	 IURscaFjLWpk/8xfkt7ffQEs8bCaEBnBrI+8gAbdcYpPtuJMLNoss8Ft0lvIUjpaW8kwF
+	 rCVT3yINc7AsRD4m6JopWjctEw4+P+JVT6wgwWesd9UvZt+xG422XEU0rNMVYCrcTTgqA
+	 IL/U7cSHz9y/WUEwwzv5rQPJ+QZTVKJIxhjgIGKudTo04b16o/1nj0puz5nv60cwnRInI
+	 5lzffpSqByYJw2GqwHX13/i3CVwrCbtuhKLbErCq3m5X2p6nxpWCv7yF/IvepReHVaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884293;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	b=fgW/tKGFo2A7+VGXolIqyWF1ljhghPfggKkQNq2UtmDf7wPINdR/AtCR6bGlnwiMbaFk
-	 84Wd43Frnq3ZN7a0zWMJ0+x+Se7lBGqCX+Ox1Dx93boQcvvV6RrlKnIIITICwN9+Ek4cB
-	 J/hxL83X9v2YYcEDMZwLPq0oFI60GwfOGo51vw7VQOI5akowVR1z4x0EtUKR2gL1VPVbs
-	 nBZ8K1TlG6IMoiUiezYVYaxhSfMLzse5XtFoN7rnBXcFJYZCXuEB63TNJ3Ve4g3XjfPbE
-	 1rvY8K1JxFxNjIespgXwupkd8CdgqbO+/wg6vGLXMqZ/McOQfpc12Wqg9mQstbl8Hhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884355;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iNFyPeFTFfltdmK1bNNVeaqt/q7eft+cnMTD2aqB/+M=;
+	b=gwoDYyt9FSgJl8yluiuQFI6ch1SamVJObPl8DoUmOnfDFEx3hEEy80KcbSENvam3WoFC
+	 zktc+rCxh8LowUrFhQlA4DpWmllEHGh8Qbyw0bCJ/9/znL1CFH/QLe5M7iCTEziJb0NDK
+	 JII+JC6bXw3QCRt1J+vGOSfUmMqwD2lep1XL37xi9le7MlYPoxUiHi7t4fgQE4vxuIQCS
+	 yDgIWhCrcoD5Rm4Hs00a6v0elJgOc/89FArOO3W0HQ8clwq4i+Jz7kqDcWaWXalFCKZwd
+	 EGIm0nQg24kyeyhTV5KkY+0fFqMF17k9iwH3Hbp5Q3ArBJlHioiVfIi5c4GinOLO6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPVAnTZc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444EF606A31A;
-	Mon, 21 Dec 2026 20:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0299D606A337
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED2D1F000D9;
-	Mon, 21 Dec 2026 20:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPVAnTZc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A97A1F000D9;
+	Mon, 21 Dec 2026 20:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884293;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCzqW5Hpu4r994x2GBmej3lj2qeGWs2xPp42QU6Zp1bqnKdZeQ8zU3wHTq2AvlRf6
-	 syiwM4KO2w6A8PpMkCH282cRWZnzV/M5IHRWO4wPxgsPTL4pqN3xnW30vkI5iPVryc
-	 jzjyJbjT6ocBtWqPuPHlFNYXgWbKGdbjb2K3EX7WAjRvnGbGgkX9ZCX9qcGilD6ofb
-	 /vBRi5ybYNNv93CtbYLOcwGRdBrR63z+qchZtVOBz9wzn5gsXPPjy0twQqzSHjMLO8
-	 kiP3UolmapseIE19F0VQ+8OLqacSEV8KxspdLLc1OY9alDnwoMS73G7QiE+cpU9tcE
-	 ZAf9wDL45XPMw==
-Date: Mon, 21 Dec 2026 20:18:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS
- bridge
-Message-ID: <20261221-scope-bonelike-d1d294aa0874@spud>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-3-alastair@d-silva.org>
+	s=k20260515; t=1797884354;
+	bh=iNFyPeFTFfltdmK1bNNVeaqt/q7eft+cnMTD2aqB/+M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XPVAnTZcDeXTE3oOAEsLHcZC+RG/ryCCxh4OA+h7bvwtzdFlWA83ndwIWZU3Wn5Wc
+	 HAfH7pZteYpT0SiRN4H0e/RFN50Z26k5doQksm9+8XPTaXqoUTpfLFR/TgvI5nmbO6
+	 /rcN3uf5DftrqWrCkInzXXoAdhtXChM70lbSvKl7g5mqz6mEKMYImuJo70u3qHEIyj
+	 qrXcu6YCM6aS0/iUo5hWGNQj5Ln28eh4/oo+LSvdfY2774ZzFjtCftB0XwJx0Hk9Jr
+	 MjEWMjFRxZqAfLvmorhdDxs++9dTUj0Z0dZRIZ7s1TWYfWSLZqfdAvC7Jeg6CQXxUn
+	 nWI4IyqjGrk9g==
+Message-ID: <sashiko-outbox-283220@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+ <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -71,135 +61,82 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OGn4XgXusgRYG193"
-Content-Disposition: inline
-In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
+Date: Mon, 21 Dec 2026 20:19:13 +0000
 
---OGn4XgXusgRYG193
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: display: panel: incompatible power-supply change
+  breaks DT ABI
+- [Low] dt-bindings: display: panel: missing reg in required for
+  lg,lh500wx1-sd03
+--
 
-On Mon, Dec 21, 2026 at 09:29:35AM +1100, Alastair D'Silva wrote:
-> Add the devicetree binding for the Allwinner A733 MSI-Lite MBUS bridge
-> power domain controllers. Peripheral nodes reference these domains so
-> shared MBUS bridge clocks stay enabled during DMA.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../power/allwinner,sun60i-a733-msi-lite.yaml | 75 +++++++++++++++++++
->  1 file changed, 75 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/allwinner,sun=
-60i-a733-msi-lite.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
-3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
-a733-msi-lite.yaml
+commit 50afcc9c4fbfb081574d7db63ee02a0fb462b65c
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+
+dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+
+This commit moves the lg,lh500wx1-sd03 compatible out of
+panel-simple-dsi.yaml into a dedicated schema with vdd-supply,
+vcc-supply, and reset-gpios properties.
+
+> diff --git a/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-=
+sd03.yaml b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd0=
+3.yaml
 > new file mode 100644
-> index 000000000000..e65b3ff4e404
+> index 0000000000000..ab56fbab63665
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
-ite.yaml
-> @@ -0,0 +1,75 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/allwinner,sun60i-a733-msi-lite.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 MSI-Lite MBUS bridge power domain controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +
-> +description:
-> +  The Allwinner A733 SoC routes DMA traffic from peripheral subsystems t=
-o DRAM
-> +  through three MSI-Lite MBUS bridges (MSI-Lite0 for GMAC0/DMAC0/CE, MSI=
--Lite1
-> +  for storage controllers, and MSI-Lite2 for USB 2.0). Each bridge expos=
-es a
-> +  4 KiB MMIO register region and has dedicated AHB and MBUS clocks and r=
-eset
-> +  lines.
-> +
+> +++ b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.ya=
+ml
+> @@ -0,0 +1,66 @@
+
+[ ... ]
+
 > +properties:
 > +  compatible:
-> +    const: allwinner,sun60i-a733-msi-lite
+> +    items:
+> +      - const: lg,lh500wx1-sd03
 > +
 > +  reg:
 > +    maxItems: 1
 > +
-> +  clocks:
-> +    items:
-> +      - description: AHB register interface clock
-> +      - description: MBUS master gate clock
+> +  vdd-supply:
+> +    description: 2.8 V analog supply
 > +
-> +  clock-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  resets:
-> +    items:
-> +      - description: AHB register interface reset
-> +      - description: MBUS bridge reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  '#power-domain-cells':
-> +    const: 0
-> +
+> +  vcc-supply:
+> +    description: 1.8 V logic supply
+
+[ ... ]
+
 > +required:
 > +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - reset-names
-> +  - '#power-domain-cells'
+> +  - vdd-supply
+> +  - vcc-supply
+
+[Severity: Low]
+Should reg be listed under required, right after compatible?
+
+panel-simple-dsi.yaml previously required reg for lg,lh500wx1-sd03, and
+mipi_dsi_host_register() skips MIPI DSI child nodes that lack a reg
+property.  Omitting it lets dtbs_check accept an unprobeable panel node.
+
 > +
 > +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    msi_lite0: power-controller@4600000 {
 
-Drop the label if there's a respin.
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+[Severity: Medium]
+Does replacing power-supply with required vdd-supply and vcc-supply on the
+existing lg,lh500wx1-sd03 compatible break DT ABI backwards compatibility?
 
-> +        compatible =3D "allwinner,sun60i-a733-msi-lite";
-> +        reg =3D <0x04600000 0x1000>;
-> +        clocks =3D <&ccu CLK_BUS_MSI_LITE0>,
-> +                 <&ccu CLK_MBUS_MSI_LITE0>;
-> +        clock-names =3D "ahb", "mbus";
-> +        resets =3D <&ccu RST_BUS_MSI_LITE0_AHB>,
-> +                 <&ccu RST_BUS_MSI_LITE0_MBUS>;
-> +        reset-names =3D "ahb", "mbus";
-> +        #power-domain-cells =3D <0>;
-> +    };
-> --=20
-> 2.53.0
->=20
+Existing tegra114-roth.dtb files pass power-supply =3D <&vdd_lcd> instead.
+With commit "drm/panel: Add LG LH500WX1-SD03 panel driver" only requesting
+vdd and vcc, an older DTB leaves vdd_lcd with no consumers, so
+regulator_late_cleanup() disables the 1.8 V logic supply after boot.
 
---OGn4XgXusgRYG193
-Content-Type: application/pgp-signature; name=signature.asc
+Either backwards compatibility should be preserved (for example by allowing
+power-supply as a fallback or using a new compatible), or the commit message
+should justify breaking existing DTBs per
+Documentation/devicetree/bindings/ABI.rst.
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymJfwAKCRB4tDGHoIJi
-0mL3AQCYKBA68MbtqHi7TVzj0rdu6Tlgp/WL5BiIKTUibV0QDgEAgKLPtE9B2u8O
-m0kmhBCE4UvN9SPCoy4MnuQKQezrzwQ=
-=pHzQ
------END PGP SIGNATURE-----
-
---OGn4XgXusgRYG193--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-lg-lh500wx=
+1-panel-v2-0-6d3c57df97a5@gmail.com?part=3D1
