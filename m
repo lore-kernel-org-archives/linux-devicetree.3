@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848626;
-	b=bKPIwkEy7Wh/kKBYB4PqNFHa5QOIxy0WANOit5DYJMrJNieZGjptpBzARMpq8EsmXdsI
-	 FE4wCp/suRXxXThrgA9NXFP2Yk3WtSCKVz4Y1d1/NC48xhsRZs+S7GVzlzgO+oujuyc1U
-	 sTINnwaFNfdO4gMvZERU4GoSWbCzFf+nkZxyxe+9LuT+b48Gpl95msg5vo17y/59U5qsT
-	 gOxCyNwEC8zt5MuE427uPKDtlYancK7SfH3w0YmZed12BgiQmgQD+SoixiWm6Qa0vLBAv
-	 JJkPHyTz+6cr0KPpzjXeYKYjQ2WBMOU1ZHnCw3FjTs/gVGzVx3xt7HNPDcIT6vgAiSg==
+	t=1797848730;
+	b=4WibnnRXGiGSpmTCCE0IK3O50LgSRszsCWO50jM6gGuIKKC5SbzOohuZquCV/e+Fysc1
+	 QGfm225TRyGLh1GGYkPxovZjaEprBbZTxAQnX/LAu0GCpfprAK5VYd5xlRZn6jIktuI5c
+	 tDFVx5O38ADiMlk1jutecx8kDtAgomF9umSVSY/akArBye5ZWR8fYE+oNxugcnxjwP+7G
+	 A1ZOSFaE5hdxOZjaeWjclBAy0RAmS71751/P60xTSGQIXLpOaJYHH/6+BlHqOIbajEQiB
+	 rwCwvE5I/0cIT1OMW4BtN4Was/U0Mjq4XPutOgAokKSaNomX81LH4L6J1XJh+Nfeyeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848730;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8c3s3X9jF6N7UxSM+q2mZl14ICWr0Sg8Hzsr0YgBP+A=;
-	b=hoGDYz8bPHinKX3+UApmI1dY2EZ1+Fvmw33zmT4kqi9bz23dlRz1GYN/zlpeeM93tq1C
-	 6Jr+9BCbrFl91UK2m7JPCMa9NLgteSf8N1emfKXOQWyPEhTluSiB99OmhkFSZe3R/Keqt
-	 CL2iYova7DWXHGZEBEi86Zj4qd9jLaVPuMPhitnLfRy+TPkjKQMFE4W7payYr3OUkZcIv
-	 SYBYbBozu+33cUzKHms2fQnWk5RKEBEfXaFubqdOLrRpfAngqsa19V0K0iEXHYM+SNcMi
-	 d8B27farnPd3S34eIXfbOcr8oGCKBW68Z7WZnCIXUj8NHyjUvZ8Mnis0UgG+KPCAmLg==
+	bh=dKYmfHKom3dIGa26MWTiVMNOG5661VIL0bkI9GI6kQw=;
+	b=4mFgBGPuDF4HaiPPdvNK7jBaCbUiBO3wcNGJbDomp7T65HIr+r7COwjCX/SmQ2+U2n8m
+	 VC+EuP/FaLeQcMhBTI6/OfP/NG665gJYQWzPORVZ4G+Zt0bVGPCBS7Ibvn3NG2g6XFkgD
+	 gAabfS/EwnhJJhSPO2NRkPklmeQbeqdwxv0UF9pDLoVC4DICjaIipwGG6rVvtld0aI23z
+	 eEyGX0vXA9jyryceg8hlPuSebJmdOat8DdC5vTQmkEpA+MWaNWXHxAJOy0647uRxGv6Do
+	 xwcyqmYyaTrwTEcEAT33QlSdJTzm6jFS3n4ZWJhn84huFubEAZZWFNXc613QrFuR8CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ll/ywJQs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdKYuF1B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F84606A334;
-	Mon, 21 Dec 2026 10:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73898606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll/ywJQs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3A71F000DB;
-	Mon, 21 Dec 2026 10:23:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdKYuF1B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6EC1F000D9;
+	Mon, 21 Dec 2026 10:25:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848625;
-	bh=8c3s3X9jF6N7UxSM+q2mZl14ICWr0Sg8Hzsr0YgBP+A=;
+	s=k20260515; t=1797848730;
+	bh=dKYmfHKom3dIGa26MWTiVMNOG5661VIL0bkI9GI6kQw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ll/ywJQs78jDJwkF1U6sLSuFT2aDsT/82KchxfV3SjQ5nNi8kWdyhMq7y5sx0alUz
-	 amqEJSIRewtT5kBFcfhGdjutxltYv4ehkVhIVrQoUVZ5NArf8EA+43hEiiRYJEFum8
-	 TEF8QPdAq8eREzEb2sKZoRassN7TWpCTDjHDgBm5QQgICRZPLFeiQPO0NDsixr6DaR
-	 bgV0L0xxMBErLyLLdxo9bRAZOw+d+avz7xNNohKp7YwlNAd1D8z7XsIm/BVSg5TLSN
-	 d6rf9itrNnCPnKO9g2hFpXUbXF+GPVm4jYHxidogtgeGJ7Z3VhAEPmZ0t0W10zYwTC
-	 XdlTg2WZO3dlw==
-Date: Mon, 21 Dec 2026 11:23:43 +0100
+	b=mdKYuF1BH2MNuiPgFqTi490EQwmtTJR1Q/zQ5ZpNid/E5EcE3Aa6EzE/OdPb9rcKt
+	 ZhACnovMJTsPvhK9DZrDCXduumC3cS7QIrzCg7Q1HcWciuwRpTYCSHf5SYjdwcErRb
+	 ZxjDGd7nvOkfW+GviVANqygPx5TyDvjEjhnBfXs5sFdY58LTl5XxBdzjY6jcc7kd2d
+	 lrOlDqHtTKmY2FXtRjygzkfAdwHB2Qd2hcBT7bRwAvxwCgC5yjT2RuO9U9MHWMidGO
+	 n6DK8pTGW/QLDOP2QEis8C1Ibuh+U5+7tFrXvKA/HsZiuZdp5mCBn+ubAxVv9hTWMM
+	 Acso8T/zxQnQQ==
+Date: Mon, 21 Dec 2026 11:25:27 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: SignKirigami <prcups@krgm.moe>
-Cc: Linus Walleij <linusw@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, linux-arm-msm@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-gpio@vger.kernel.org, 
-	Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: Add Qualcomm Netrani TLMM
-Message-ID: <20261221-calm-affable-kelpie-e4e7d6@quoll>
-References: <20261221-netrani-tlmm-v2-0-c09be3da8a5d@krgm.moe>
- <20261221-netrani-tlmm-v2-1-c09be3da8a5d@krgm.moe>
+To: Herman Semenoff <germanaizek0@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: mtd: add MediaTek MT7620 NAND controller
+Message-ID: <20261221-accelerated-origami-slug-a05b08@quoll>
+References: <CAMnMt5ZJLXV9SeE2v-SAreA2CFcKizh6RJ6_Km_jrW4YsJvNkw@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,24 +58,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221-netrani-tlmm-v2-1-c09be3da8a5d@krgm.moe>
+In-Reply-To: <CAMnMt5ZJLXV9SeE2v-SAreA2CFcKizh6RJ6_Km_jrW4YsJvNkw@mail.gmail.com>
 
-
-On Mon, 21 Dec 2026 10:31:53 +0800, SignKirigami wrote:
-> Describe the Netrani top-level pin controller, including GPIO,
-> peripheral mux functions, eGPIO selection and dedicated SD/UFS pins.
+On Tue, Dec 08, 2026 at 07:43:51AM +0300, Herman Semenoff wrote:
+> From: Herman Semenoff <GermanAizek@yandex.ru>
+> Subject: [PATCH] dt-bindings: mtd: add MediaTek MT7620 NAND controller
 > 
-> Signed-off-by: SignKirigami <prcups@krgm.moe>
+> Add Devicetree schema binding for the MediaTek MT7620 SoC NAND Flash
+> Controller (NFC)
+> 
+> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 > ---
->  .../bindings/pinctrl/qcom,netrani-tlmm.yaml        | 144 +++++++++++++++++++++
->  1 file changed, 144 insertions(+)
-> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Everything is corrupted here. Please use b4 to send your contributions.
+
+I also see no user of this.
 
 Best regards,
 Krzysztof
-
-
-
 
