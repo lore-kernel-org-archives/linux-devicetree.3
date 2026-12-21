@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.94
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797854010;
-	b=AG1ymjmH6A6tSihDWG2i8s3/4cBwwq5kBhh63YMdiiZDigpUrxl7bEAY0WnJTg714Dfo
-	 eXmkqqGuSdTDWQznMCKyd4szvZJd8hrEZVEVIlr1aSRq52stnWFDsZIA50DW+dR0pxmRN
-	 Bq4xx+mNp4if5zj6LLUUKnXHb53KYk6UQ8Yeo4mvpXctBUg9Tdvs+Wm+byjbymq9fMlyT
-	 /ZIbwSiW8i2rY4nJTWKMx/uv4iN4sLt9Y3Xuq9KlcpGLhAoTEW6cugE57opDzci/AInUS
-	 thcyAVG0tR7+jn5qTETnAMLzIabX+0p5mBC1KNTbQ7vzdWQLHDgnU+WofB1CWbtjvEQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854010;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
-	b=XjoGAd6kyG6BHdlaNKE/5hKumYEBTUG0aAnPvrFvwyAly99lCLZ1MFlwd1BIcNjQ3nI6
-	 T3R8rLxt9QKu14DjYSyOAyXx7kPpOYh+yUTaweY5HGwSqAUgVtVDVNewKsle2YjN2DR/E
-	 FTXWcjtn3i8zyk0nVOBIB69beMmjYAVboQd/McqD3K8lfaeu0yRyE69AbTCA8OmTsdBEv
-	 6ItnGdS5Z+pkHNXTd4uvD/keg0v9j8b7K0V+YpP9T6UcBqbu8BGsfHaDClU3gATmS5tlN
-	 16OwpEe5l0OwTae81KyMaGq0l2zxiGszXTt6KVU5tfZasTmKC8m99rD989GUr4AXm6w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ZJX2tkd5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.94
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022094.outbound.protection.outlook.com [52.101.126.94])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797854099;
+	b=nUWfvrXBWVDPycJdW3YOxkCGnXLAY0eEd+8Aap5jpWK68kTHdpwhP1L0ffii8oGXCgWS
+	 LeQo+ewPZrNdnyFSjGimHTuDBsYYfkhFY1BqTpeM1aN2Xmle+PkFsVk3/BaqByozVZGtx
+	 BAu9hV/sbPkAEbLmy9eYOvsVXSMlLjZppP9QJM1zOS5q7C3ZTCXYIPNG2ie0QE+igLiyZ
+	 1QgZV9HqKonqyd+N1ELWLlrTnBWbsjGDqnCbsfbfQE2ugPpJ4NBNsEpyErittoDgfGqrN
+	 4uooLLEp46O+hFcKy39SutJkVfsnSlyljIqefZT6mY2IEFm6owsNqZCdvaVfpDXci6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Wl6Xhem+qDQuJF7S9PO33ITb2fEoeHHI9VTY8oTjoxc=;
+	b=3QXbaHeLpWcvKhRtzgaZMyJzpay05KDpOucZcTtWRSzU59vq1EpYTZPziyJYY2kmBC19
+	 1iKU0YmrdC2U7Bklv7ZklZ+xorWjlREU1nyrm0q207XeSgB73zy73YqJ1tZ6XkoA/URp3
+	 U6jTdoqCFTZjBfpgWvBBRnu1oVuLiIVq7l97BQW70Q9PP5hFWzCjS2CO7cn2hVzQHl/9/
+	 jAO5cjFngA1A1yKiA3PxO8we8KePe14Z1KwF6QC2yXanjD4+PnPCGQoE1hLNT8yvXZDxr
+	 0fdIi6IKZMcmcTK8bb6OeWsQJFRAZKBPdWrnqch5bR/4PJiFKyxXjNgaBNz8cPaa3CA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehhhgiN8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD818606A31A;
-	Mon, 21 Dec 2026 11:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD818606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A2F606A31A;
+	Mon, 21 Dec 2026 11:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ZJX2tkd5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EhBXTArUy0aOEbupD7TeQ4cG9MNHgnUzhkqbKTcJdFHiIKnW2+FGjD/rFIa3Ky8pjhCyc1/94PnM4EMejcy+leOmnpAomm2LQ0k6hFNk46eU4iPrB97X4iEwchjdZLFT3Y90TgoQSY/ROaQ4v9uqcnynIDZRXxO6sUsghYy+B8e79vQr9ghV6yjDir3JV1gIpD8ovUoa4T04VURGPbdm4ZN81X+HiFZG5qAi3XEQpQ4cM9BggXeZ2X5Q7scd+jIRgAI3rNDaPo8xLgJSQljGVYlMNWPrdKMOoI5CbYfMfUJtsvrO3v4IzjlEvvga1VmDPiowSXkTmPscHuuFhGRM0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
- b=q1ooxklgqlGVYaWVNKzKMWgehp3K587tAkizz6hfjheqPFBxBRMoktjF2sp9sCFmBXQjTFUklnavv5mzTEkQi/d47SQim0vYd1WCBX9/tNjWvwAaUW/U3Yd7LRisX3PlqfaQ/cYcUqia4JSyxM/Osyf+4+N51RXT4gMCe5iUiVIiOQE2UM85fNAPDQY60Uskg747gB7NlpKEcnqsy+To0YT8CZ1gNGidDzWL9O3/iBu9PBG+hnpFZfglbSbEZwHfeLeTso+gm7VIyGImXQlNZXgQAk094GrpoJV66fzFAmYc6VK6PIW6LQo2EO3sjQFUNFLiQ/JZtT922b+5ORWZjQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
- b=ZJX2tkd5zlagy2jGYTnTFTjQlfNaP+NODlYe3LvZzyHbi1QmVRPFV+D/PF/tLbp0SJ1MO5BmSGBBTCOm8DMS/1RDjrhGVYNawaF08IQeYcisHAJ8c8SLBCFp4jtBN9vUh6olkcb3Vs/YtrD6KTF6cMrs3JFIYxLNmVkQlvSoXZ1noNKqnok2BdRJ4ARdVXPdHcDUQr2UigywPOlHN0uc566g4aaIDcDWNp7Whbbu27l2EtYUPuzTzQZHV/2LDX2mjTiVxIolh64iMmDIgJqTD7ts9HpFcAKfhdpg6gbnmEKrRZMJZrZM5oU+Z7bh8bxNf04j7HXAjyvYLaDht+Nuow==
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
- by TY0PR03MB6449.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 11:53:27 +0000
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 11:53:27 +0000
-Message-ID: <fadefc03-9cd9-44c4-a952-474e8b81f370@amlogic.com>
-Date: Mon, 21 Dec 2026 19:53:23 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/20] (no cover subject)
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
-From: Ao Xu <ao.xu@amlogic.com>
-In-Reply-To: <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SG2PR04CA0210.apcprd04.prod.outlook.com
- (2603:1096:4:187::7) To TYZPR03MB7396.apcprd03.prod.outlook.com
- (2603:1096:400:426::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehhhgiN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F14E1F000DA;
+	Mon, 21 Dec 2026 11:54:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797854098;
+	bh=Wl6Xhem+qDQuJF7S9PO33ITb2fEoeHHI9VTY8oTjoxc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ehhhgiN8BzDx9pnyd+Oe7At5zV9CZ1pIjqTs3jlSRPJUmQTGQtv0tCiHhFDAAj1bj
+	 4ATvTGKUVFi+D2t/CO4v7D9sFDQgt9sBojRWAYwRYfqFRonyjgaQeMKkuhI//vbZqp
+	 VrssRots4z6EHu9esX11wu/Sz/rpxOK01k0BkB2rREIi9NskAwL9ks6Vs29/l87W7h
+	 5r7swg/yzH2VGiXv7y35zkMKCcfBTd9QV8xSsHYqbDpEjM7HhRwoGoY1GoJ9qEZ6dJ
+	 K93g5364iOHad44WcB7HdZhr4TmDQM2RzxGadTKm1m6GWlhR+1r43AfRb1a6x+i4mg
+	 RDaztT06zwdow==
+Message-ID: <sashiko-outbox-281584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/4] leds: flash: leds-qcom-flash: Add support for
+ PMI8950 flash LED
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261221-pmi8950-flash-led-v2-3-03eea740e2b6@proton.me>
+References: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
+ <20261221-pmi8950-flash-led-v2-3-03eea740e2b6@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -101,258 +61,272 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|TY0PR03MB6449:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d9e13fef-358a-473f-bbbd-c2f139f3e989
-request-id: 819ba864-a9d8-405b-2b26-08df5f590657
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|42112799006|1800799024|18002099003|22082099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261102124527099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261021123027099003|261026121527099003|261026140227099003|6133799003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	WublpEBiq9+LaAEYaQtZ5UCTB52yXQgFlCnrMM+pudn+qZJ6vM0grWzpLLSAAO+2yxDzMRC4lXpHyFQibTkDIjMeaI1P9kiNL678aPYpV6DXmwNPGZs8ZD84dcaSO9smfGnk/m9H9SPMrgJOs9MiKV7Hvm0FlcMRDBi3gNA6OeQ3A9KW4jCB+xC5h3X05TLYzBYrkqzutf94g5Pf/g8AIrNAyK+gJ0vh+AJUVqojpRjVGG99VNXI+7GuDlTNGo1fxB3Q2+PMrQ9+X2Ada420cLP6qMgjx9TnPem1y3zgu7Pw0lpa/0+X92FPDTY30hAhKYuSs49GI5EyiAq54vg+Q67fLFrxk17ZkGnmlp0/UVT3bDBLkdtd3JPlcQoUekNX9ylJ+0ny8ZyCjcJen+9JKff5CY2U3MYrJMUQUfgMmO0YbFpiMJO2ado3vSItlUvrlaS7r0AVNXT1gKr5mayWUZurKzGbECqrcaqRTx9wW8VrPQErsMIIiZf/rbNA+oR0CFs+W3T3eYkWckonIAq7YJwsJc+QzzpUSZMZGnEVDvEiiMm9Suo6Lu5ovnneY3O6onhRg15xu4yh7Y7S6JjT+oxCwBvOwOqlNwuaTn0lbjwzfaOzKee00inUsYYyzGIxDax0b4QsSFnF7/6qBCL5szhOkgnMXkVLRjl4JEAzEefI8sGBkT468B43Z3IH4Yqx2WbGy54462hjimrKsR2F7g==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(42112799006)(1800799024)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261102124527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261026121527099003)(261026140227099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MHFkNlM4VHFmc2RBQkJiVHZLZ01IK3ozSnhhYmIwbzNoWmQvc3ZNVGhrcVJo?=
- =?utf-8?B?QktmeHJyKzNYSTVINldMM1dOSmVvOU10YytJOTMyVkFrSmN2dlJEbHVuS28w?=
- =?utf-8?B?eDJBR1hidlVKTFZ3Q2xkd0YxcFQ3WDROQXZiZFJQaHFuT29jaXJsaTkzc0RY?=
- =?utf-8?B?c3V5OC9XcFV0OTJFdHMrZWN3WDFySHFyUHhkZ2pDSjdrdzZSS3ZJYXJ1ZVpU?=
- =?utf-8?B?L2tGb2xqRXlrSHBUcVRyNHRLUllWbUEvM25yQ0NQdEVxZDh5cCthK3oyN3c3?=
- =?utf-8?B?WUtzazNRa1d0dFdCWVp4NXcyNWVPZ0g2MUtGMUloK0t4YUFrdGNSRWlTTkdC?=
- =?utf-8?B?Z04zL05kZmRDK3M3RHVUTllXMHRLQW5MQXFSeDNld2JMdVo4NCtnWlQ2L0d5?=
- =?utf-8?B?VFM3a1BMT0VRSU11OFZPODR3YjJoeTNScjF5cWFOZElTQWZxN3E4QjBXOC9M?=
- =?utf-8?B?OWkwdEExc1hvNDViaHFHK0p1ZkVINDNpU3d4NVRMdEwvalJJdUc3cDZRQURR?=
- =?utf-8?B?Y21KWHYzZk1MYUdTY29DR3NlSlltZUVoRG9WOHkvZ1VpZmJYT2VUb2hYUDl2?=
- =?utf-8?B?NnJJWTdrcjdjRXdLTWxUWG5TZE4rWHZTUUpxeG5lWnljTU9SOFI3bjNzSENH?=
- =?utf-8?B?M044RXRibXZvMU5VVm9tRG1YM3dPblNnUy9JRGFGSGRvdzVIQm5lTTM1VDRo?=
- =?utf-8?B?V3dIakFNKzRwdTlOZUp4NXhFcWZxcnFCem02NnRzT0xsQWw0dnpXRmVtZ01u?=
- =?utf-8?B?WG1DZVJhZ0FmaEJneW5pUVpFZVNEK09uVjFPenR0Mk51dzNuUGxhSkVRUVJo?=
- =?utf-8?B?VHRxc3RxREdkWDRnbVo5TjAxS0EvL2dKRlYvZUxpVTI3VWJHUmdPSHVIbUJE?=
- =?utf-8?B?Sk9zcUF2RkNVY2NoVmFGbUR5N1RqbGRVbUFyZGtnUE40UzIyTFBMRHhTbUlR?=
- =?utf-8?B?aEhFaVlaY21FQmpNa3l6dEJsYzhwaFM5bG9hTXdJTXlVdkFaUzVyOTlpTSt6?=
- =?utf-8?B?OWFhVWlYTVErUW05YjFyL1pXNDZYZUpCYzBGU01rMWZkS0xqNjMzdnRtQnVm?=
- =?utf-8?B?RmtIcHdXbjgwRHU0TFAyRnNFNDg1ZmgrNERTZFVPWFZPbU9INlZHUGZqbE1u?=
- =?utf-8?B?UG5tOEpZZC95Q3VUUnNIWUxBZE82bW9BQ0ZjQ3Q0QUZ4eVhlYW1sTTJjM1ps?=
- =?utf-8?B?eW1zcmhjSm9GK2lJblBnWndQYzlvbFNUeTBtR0RjRFowY2tlRHlJSUw1bUYy?=
- =?utf-8?B?eDNlU0pLUkFLY0Iwdi9GbGZwZVJ4c1NIMHZnL0hqTjFtYXhZU1pUWkxFSTdy?=
- =?utf-8?B?UWNJNE9CZHpaWExNN1ZQYy8wNjI5R0V6UWUyd2lXTlZIYXp5UGlJTE9UYVNj?=
- =?utf-8?B?VUxGUXZ1R2lFUWREY0QydjBNcElDYm9wSlJVZWYvK3kzeHFpYkxqbG5HVk81?=
- =?utf-8?B?N2dNbllrQXBRM1E1blJ4SU5ER0E5VWVHdG9CcjdBL0VzcjZyVG9FZHdlcy9y?=
- =?utf-8?B?ek14Q2tIdXhac2s3M3BUV1VldGdmT3lUaXRaS041Q0ZCS1F3eEpGMnRKMDY2?=
- =?utf-8?B?U1JBNGNOSDVhM1lhbWZVdFRTY0lMYy9YekNuQzJLUm9JaEtRN0NSam84WXJ4?=
- =?utf-8?B?RDVBMko0WVdHTXBvd0RuMDBUNkU5bGlkMmd2czF6d1VkWTJseUdKb3kwZXU1?=
- =?utf-8?B?V3pLYndKdStMeWJJSnlycCtxMVFUaXFLZFBLeGpqVDZ1UDlqVkRrYytGdnlK?=
- =?utf-8?B?R3JxakNneEhHZkJVRGszTGFzU3Z3WHRacjFBaFNKYkt4cFdxblFsWkZZSDZC?=
- =?utf-8?B?R0R1Ry9zbXVLUEZVZjNrVk9qdFhoakxBazdNa2RxbzJ6cjQ0UjltN0JJaDhh?=
- =?utf-8?B?Qm85ZnlhZ24vM2RQeTk5WjUwQlJ3Y1EwL1FUdTAxVUlLL2JCRkxNTGhWMVlo?=
- =?utf-8?B?aW5UN3k5TkZ1OVpFM3NxdHZIdjVBVFZHdmZEQllYNTJoVk5EQmd1aWpaUTFK?=
- =?utf-8?B?U0RIbE43bEVKd010SWdDaXNLLy8wSGpjNU5TZVVsc2FzT2RDQjd4ajlRMjZI?=
- =?utf-8?B?VjBNaXpuMHVFZ1FuZjlqVWlsWWxVWVJQNE1YMlFaYkZMYjZyUVFRSzk1ZmMx?=
- =?utf-8?B?R21meDNqdUx4UEU5dkhlNllsYmRwSXU3UGhNUklqQm91Q2lVNnE0VkE2aFRX?=
- =?utf-8?B?SldNS3lQME9FUWpWckh5QzlnTkRMUFlWaVkxamZTRHFjdDNkUzhkR2w1Nyt3?=
- =?utf-8?B?bGU2UXZmVVlXVFVvaFB1RjJSb1FSSVZOZUtoaGFOK0pLcjByRUt3QlZSMjlq?=
- =?utf-8?B?MkxUZEN4KzZxc0R0ekZKWmc4bUJleXlURlJsQXlkcngrbTl3TzlEQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 819ba864-a9d8-405b-2b26-08df5f590657
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:53:27.4332
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FvZILVfu5QGTfsUC60HmC+N5NRn7h/lGxBM9wuhqwk846zlTQHU7tsVDobwbLE5Y/nX2duzXt4kTQl5A8j3DdQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB6449
+Date: Mon, 21 Dec 2026 11:54:58 +0000
 
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] leds: qcom-flash: missing SW and HW strobe mutual exclusion
+  on 2ch
+- [Medium] leds: qcom-flash: qcom_flash_2ch_reset_timeout() wipes armed
+  external strobe
+- [Medium] leds: qcom-flash: qcom_flash_2ch_strobe_set() skips
+  deasserting strobe bits
+- [Medium] leds: qcom-flash: qcom_flash_2ch_program_flash() clobbers
+  shared safety timer
+- [Medium] leds: qcom-flash: regmap errors desync 2ch torch_chan_mask
+  from hardware
+- [Medium] leds: qcom-flash: unlocked qcom_flash_2ch_fault_get() breaks
+  SEC_ACCESS unlock
+- [Medium] leds: qcom-flash: 2ch strobe clear wipes bits [1:0] without
+  restoring them
+- [Low] leds: qcom-flash: u32 underflow in 2ch timer/torch math on
+  sub-step DT limits
+--
 
-在 2026/12/18 22:22, Neil Armstrong 写道:
-> [ EXTERNAL EMAIL ]
->
-> Hi,
->
-> On 12/18/26 14:47, Ao Xu via B4 Relay wrote:
->> This series refactors the Amlogic Meson DRM driver to introduce a
->> block-based VPU pipeline framework.
->>
->> The existing driver handles VPU hardware configuration across several
->> large source files, including meson_plane.c, meson_overlay.c,
->> meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
->> variations are spread across these files, making the driver increasingly
->> difficult to maintain and extend to newer SoCs.
->>
->> The goal of this series is to separate hardware block implementations
->> from pipeline management and SoC-specific hardware descriptions,
->> while preserving the existing DRM atomic interfaces.
->>
->> Design overview
->>
->> The new framework introduces four main components:
->>
->> 1. RDMA
->>     The RDMA implementation is refactored to provide a more generic and
->>     maintainable register update mechanism.
->>
->>     RDMA provides the register update mechanism used by the VPU pipeline
->>     to synchronize hardware configuration changes with vblank.
->>
->> 2. VPU blocks
->>
->>     Each hardware block is represented by a common descriptor and
->>     operation interface.
->>
->>     Individual blocks implement their own initialization, atomic
->>     checking, configuration, enable and disable operations.
->>
->>     The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
->>     OSD blend, Video MIF, Video AFBC, Video scaler and VPP
->>     preblend/postblend.
->>
->> 3. VPU pipeline
->>
->>     A pipeline describes how hardware blocks are organized and
->>     coordinated for a display pipeline.
->>
->>     The framework manages block initialization, pipeline state,
->>     atomic checking and hardware updates.
->>
->>     Block configuration is performed according to the pipeline
->>     topology, keeping the hardware programming sequence independent
->>     of the DRM plane and CRTC implementations.
->>
->> 4. SoC-specific descriptions
->>
->>     Hardware capabilities, register offsets and pipeline topology
->>     are described through SoC-specific data structures.
->>
->>     This separates SoC variations from common block implementations
->>     and provides a foundation for supporting additional Meson SoCs.
->>
->> DRM integration
->>
->> The final patches integrate the framework into the existing DRM driver.
->>
->> Plane atomic operations populate the pipeline state with framebuffer,
->> source/destination geometry and blending information.
->>
->> The CRTC manages the pipeline state through its atomic state lifecycle
->> and triggers pipeline atomic checking and hardware updates during
->> atomic commits.
->>
->> The legacy plane and overlay hardware programming paths are replaced
->> by the corresponding VPU block implementations.
->>
->> This refactoring aims to improve code organization, reduce
->> SoC-specific conditionals in common hardware paths and make future
->> hardware extensions easier to maintain.
->>
->> Comments and suggestions are welcome.
->
-> I need to more closer review, but due to the end of the year vacation,
-> I won't be able to do a complete review until early January.
->
-> But I have some initial comments:
-> - I just merged an OSD2 plane feature on drm-misc-next, so always base 
-> your work on drm-misc-next
-> - I don't see the current RDMA code removed, so I'm puzzled here
-> - The "old" DT should still work, so in this case you may need to still
-> workaround and add a irq-less version for currently shipped DTs.
-> - You didn't indicate if you actually tested this implementation on 
-> GXBB, GXL, GXM, G12A, G12B and SM1 SoCs
-> and you found some regressions, or lacking features.
->
-> Neil
+commit 03554da7c76a6e5155cf1676af37127dce2e2add
+Author: Devon Openheim <devopenm@proton.me>
 
-Hi Neil,
+leds: flash: leds-qcom-flash: Add support for PMI8950 flash LED
 
-Thanks for your feedback.
+This commit adds support for the 2-channel PMI8950 SPMI flash LED
+controller (PERPH_TYPE 0x18, PERPH_SUBTYPE 0x01) in leds-qcom-flash,
+including flash, torch, and optional V4L2 external strobe operations.
 
-I'll include the recently merged OSD2 support in the next revision and 
-rebase the series on drm-misc-next.
+> diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/le=
+ds-qcom-flash.c
+> index 3e6580c1ae065..bb13b5db951da 100644
+> --- a/drivers/leds/flash/leds-qcom-flash.c
+> +++ b/drivers/leds/flash/leds-qcom-flash.c
+> @@ -22,10 +22,55 @@
+[ ... ]
+> +#define FLASH_2CH_STROBE_CTRL_REG	0x47
+> +#define FLASH_2CH_STROBE_LED0		BIT(7)
+> +#define FLASH_2CH_STROBE_LED1		BIT(6)
+> +#define FLASH_2CH_STROBE_HW		BIT(2)
+> +#define FLASH_2CH_STROBE_MASK		(GENMASK(7, 6) | GENMASK(2, 0))
 
-The existing RDMA implementation was accidentally left in the series. 
-I'll remove the obsolete code in the next revision.
+[Severity: Medium]
+Should FLASH_2CH_STROBE_MASK clear bits [1:0] when nothing in the 2ch
+backend restores them?
 
-The RDMA interrupt only indicates that an RDMA operation has completed. 
-In theory, it should also be possible to determine completion by polling 
-the corresponding status register. I'll look into this to maintain 
-compatibility with older DTBs that don't provide the RDMA interrupt.
+qcom_flash_2ch_init(), qcom_flash_2ch_reset_timeout(), and
+qcom_flash_2ch_force_off() all zero FLASH_2CH_STROBE_MASK, overwriting
+the PMIC OTP defaults for bits [1:0], while
+qcom_flash_2ch_external_strobe_set() only sets FLASH_2CH_STROBE_HW
+(BIT(2)).  In set_flash_strobe(), Qualcomm PMIC flash controllers use
+bits [1:0] for trigger type and active-high polarity (BIT(0) =3D 1), so
+leaving them cleared can prevent active-high external strobes from
+triggering or misfire an idle-low strobe line.
 
-Regarding testing, I've tested the OSD and video MIF, AFBC, scaler, and 
-blend functionality on GXL, G12B, and SM1 using modetest and an AFBC 
-test tool. However, these tests were limited to single-frame scenarios. 
-I haven't tested the implementation in a full Linux desktop environment 
-such as Armbian yet.
+[ ... ]
 
-I'll perform additional testing on GXBB, GXM, and G12A, as well as more 
-comprehensive testing in a Linux desktop environment, and include the 
-results in the next revision.
+> @@ -691,6 +745,649 @@ static const struct qcom_flash_hw_ops qcom_mvflash_=
+ops =3D {
+[ ... ]
+> +static int qcom_flash_2ch_reset_timeout(struct qcom_flash_data *flash_da=
+ta)
+> +{
+> +	int i, rc;
+> +
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
+> +				FLASH_2CH_STROBE_MASK, 0);
+> +	if (rc)
+> +		return rc;
+> +
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				FLASH_2CH_ENABLE_MASK, 0);
+> +	if (rc)
+> +		return rc;
+> +
+> +	flash_data->chan_en_bits =3D 0;
+> +	flash_data->hw_strobe_mask =3D 0;
+> +	for (i =3D 0; i < flash_data->leds_count; i++)
+> +		flash_data->leds[i].enabled =3D false;
+> +
+> +	return 0;
+> +}
 
-Thanks, Ao
+[Severity: Medium]
+Can qcom_flash_2ch_reset_timeout() silently disarm a sibling LED that is
+still armed for V4L2 external hardware strobe?
 
+If led0 is armed in external strobe mode and a pulse hits the hardware
+safety timer (FLASH_2CH_STS_TIMEDOUT set, FLASH_2CH_STS_ANY_ON clear), a
+later qcom_flash_2ch_torch_set() or qcom_flash_2ch_program_flash() on
+led1 calls qcom_flash_2ch_reset_timeout() without checking
+flash_data->hw_strobe_mask.  This clears FLASH_2CH_STROBE_HW,
+ENABLE_CTRL_REG, and hw_strobe_mask while V4L2 still considers led0
+armed, and lets torch mode proceed instead of returning -EBUSY.
 
->
->>
->> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
->> ---
->> Ao Xu (20):
->>        dt-bindings: display: meson-vpu: allow RDMA interrupt
->>        drm/meson: Add RDMA channel management
->>        drm/meson: Add RDMA register buffer management
->>        drm/meson: Add RDMA channel hardware configuration
->>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
->>        drm/meson: introduce VPU block definitions
->>        drm/meson: introduce VPU pipeline definitions
->>        drm/meson: add common VPU block definitions
->>        drm/meson: introduce VPU pipeline framework
->>        drm/meson: add OSD MIF block
->>        drm/meson: add OSD AFBC block
->>        drm/meson: add OSD scaler block
->>        drm/meson: add OSD blend block
->>        drm/meson: add video MIF block
->>        drm/meson: add video AFBC block
->>        drm/meson: add video scaler block
->>        drm/meson: add VPP blend blocks
->>        drm/meson: describe SoC-specific VPU pipelines
->>        drm/meson: integrate VPU pipeline with planes
->>        drm/meson: integrate VPU pipeline with CRTC
->>
->>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
->>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
->>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
->>   drivers/gpu/drm/meson/Makefile                     |  10 +-
->>   drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
->>   drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
->>   drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
->>   drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
->>   drivers/gpu/drm/meson/meson_block.h                | 135 ++++
->>   drivers/gpu/drm/meson/meson_crtc.c                 | 736 
->> ++++----------------
->>   drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
->>   drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
->>   drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
->>   drivers/gpu/drm/meson/meson_overlay.c              | 738 
->> ++-------------------
->>   drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
->>   drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
->>   drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
->>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 
->> +++++++++++++++++
->>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
->>   drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
->>   drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
->>   26 files changed, 3906 insertions(+), 1915 deletions(-)
->> ---
->> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
->> change-id: 20261218-meson-vpu-pipeline-38ded32cc133
->>
->> Best regards,
->> -- 
->> Ao Xu <ao.xu@amlogic.com>
->
+[ ... ]
+
+> +	timeout_ms =3D clamp_t(u32, led->flash_timeout_ms,
+> +			     FLASH_TIMER_STEP_MS, led->max_timeout_ms);
+> +	timer_reg =3D min_t(u8, (timeout_ms - FLASH_TIMER_STEP_MS) / FLASH_TIME=
+R_STEP_MS,
+> +			  FLASH_2CH_SAFETY_TIMER_MASK);
+
+[Severity: Low]
+Can (timeout_ms - FLASH_TIMER_STEP_MS) underflow when a Device Tree sets
+flash-max-timeout-us below 10000 us?
+
+qcom_flash_parse_led_dt() does not enforce a lower bound on
+flash-max-timeout-us, so led->max_timeout_ms can be less than
+FLASH_TIMER_STEP_MS (10 ms).  clamp_t() then returns led->max_timeout_ms,
+the u32 subtraction underflows, and min_t(u8, ...) clamps the truncated
+quotient to 0x7f (1280 ms maximum safety timer) instead of 10 ms.
+
+A similar inverted clamp_t() exists in qcom_flash_2ch_torch_set() when
+led-max-microamp is below FLASH_IRES_UA * led->chan_count, underflowing
+chan_ua - FLASH_IRES_UA in DIV_ROUND_CLOSEST().
+
+> +
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_SAFETY_TIMER_REG,
+> +				FLASH_2CH_SAFETY_TIMER_MASK, timer_reg);
+
+[Severity: Medium]
+Can this overwrite the shared safety timer while a sibling channel is
+actively strobing?
+
+PMI8950 has only one FLASH_2CH_SAFETY_TIMER_REG for both channels, and
+qcom_flash_2ch_program_flash() writes led->flash_timeout_ms without
+checking whether another channel is active in flash_data->chan_en_bits.
+Starting a strobe on led1 while led0 is strobing alters led0's active
+timeout and can exceed led0's max_timeout_ms limit.
+
+[ ... ]
+
+> +	if (flash_data->torch_chan_mask) {
+> +		rc =3D -EBUSY;
+> +		goto unlock;
+> +	}
+
+[Severity: Medium]
+Should qcom_flash_2ch_strobe_set() and
+qcom_flash_2ch_external_strobe_set() enforce mutual exclusion between
+software strobe and hardware external strobe?
+
+FLASH_2CH_STROBE_HW is a single module-wide bit shared by both channels.
+If led0 is armed in external strobe mode and led1 enables software
+strobe, qcom_flash_2ch_strobe_set() leaves FLASH_2CH_STROBE_HW set while
+latching ENABLE_LED1 and STROBE_LED1; led1 fails to software-strobe, and
+later disabling led0's external strobe clears FLASH_2CH_STROBE_HW without
+clearing STROBE_LED1, unexpectedly firing led1.
+
+Conversely, qcom_flash_2ch_external_strobe_set() does not reject active
+software-strobed channels and sets FLASH_2CH_STROBE_HW mid-flash, while
+mixing both modes on the same LED leaves STROBE_LEDx latched after
+external strobe disable.
+
+[ ... ]
+
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				FLASH_2CH_ENABLE_MASK, en_val);
+> +	if (rc)
+> +		goto unlock;
+> +
+> +	strobe_mask =3D strobe_bits |
+> +		      (flash_data->hw_strobe_mask ? 0 : FLASH_2CH_STROBE_HW);
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
+> +				strobe_mask, strobe_bits);
+
+[Severity: Medium]
+Does qcom_flash_2ch_strobe_set() become a silent no-op when re-strobing a
+channel whose enable and strobe bits are still set in hardware?
+
+qcom_flash_2ch_program_flash() only resets the strobe bits when
+FLASH_2CH_STS_TIMEDOUT is set and FLASH_2CH_STS_ANY_ON is clear.  If led0
+times out while led1 is still ON (or is re-strobed without an intervening
+disable), ENABLE_LED0 and STROBE_LED0 remain 1, so regmap_update_bits()
+sees no bit change, skips the SPMI write, and returns 0 without
+retriggering the flash.  Deasserting strobe_bits before reasserting them
+(as qcom_mvflash_strobe_set() does) would ensure a rising edge.
+
+[ ... ]
+
+> +static int qcom_flash_2ch_fault_get(struct qcom_flash_led *led, u32 *fau=
+lt)
+> +{
+> +	struct qcom_flash_data *flash_data =3D led->flash_data;
+> +	u8 timeout_bits =3D qcom_flash_2ch_timeout_bits(qcom_flash_2ch_chan_mas=
+k(led));
+> +	u32 status;
+> +	int rc;
+> +
+> +	rc =3D regmap_read(flash_data->regmap,
+> +			 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
+> +	if (rc)
+> +		return rc;
+> +
+> +	*fault =3D (status & timeout_bits) ? LED_FAULT_TIMEOUT : 0;
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can an unlocked read in qcom_flash_2ch_fault_get() break the SEC_ACCESS
+unlock sequence in qcom_flash_2ch_torch_reg_set()?
+
+qcom_flash_2ch_torch_reg_set() relies on flash_data->lock to keep its
+SEC_ACCESS unlock and LED_TORCH writes back-to-back, but
+qcom_flash_2ch_fault_get() reads FLASH_2CH_STATUS_REG without holding
+flash_data->lock and is reachable by any local user via the
+world-readable flash_fault sysfs attribute:
+
+CPU0                              CPU1
+qcom_flash_2ch_torch_set()
+  mutex_lock(&flash_data->lock)
+  qcom_flash_2ch_torch_reg_set()
+    regmap_write(SEC_ACCESS, 0xa5)
+                                  flash_fault_show()
+                                    qcom_flash_2ch_fault_get()
+                                      regmap_read(STATUS_REG)
+    regmap_write(LED_TORCH, ...)  <-- silently ignored by PMIC
+
+Any intervening access to the peripheral consumes the SEC_ACCESS unlock,
+so the LED_TORCH write is dropped while returning 0, leaving torch mode
+stuck and desynchronized from flash_data->torch_chan_mask.  Holding
+flash_data->lock in qcom_flash_2ch_fault_get() (and using
+regmap_multi_reg_write() in qcom_flash_2ch_torch_reg_set()) would close
+this race.
+
+[ ... ]
+
+> +		if (!new_torch) {
+> +			rc =3D qcom_flash_2ch_torch_reg_set(flash_data, false);
+> +			if (rc)
+> +				goto unlock;
+> +
+> +			rc =3D regmap_update_bits(flash_data->regmap,
+> +						flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +						FLASH_2CH_ENABLE_MASK, 0);
+> +			if (rc)
+> +				goto unlock;
+> +		}
+> +
+> +		flash_data->torch_chan_mask =3D new_torch;
+> +		led->enabled =3D false;
+> +		goto unlock;
+
+[Severity: Medium]
+Can a regmap failure here desynchronize flash_data->torch_chan_mask from
+the hardware?
+
+When turning off the last torch channel, qcom_flash_2ch_torch_reg_set()
+disables LED_TORCH_REG before FLASH_2CH_ENABLE_CTRL_REG is cleared.  If
+clearing ENABLE_CTRL_REG fails, torch_chan_mask remains non-zero, so the
+next torch enable sees torch_chan_mask !=3D 0 and skips re-enabling
+LED_TORCH_REG while returning 0.
+
+Similarly, if the second write in qcom_flash_2ch_clear_status() fails
+after zeroing ENABLE_CTRL_REG, an active sibling torch is extinguished in
+hardware while torch_chan_mask still marks it enabled and blocks flash
+mode with -EBUSY.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-pmi8950-fl=
+ash-led-v2-0-03eea740e2b6@proton.me?part=3D3
