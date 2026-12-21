@@ -1,47 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797871813;
-	b=Wm4joZbyit2ed345sYdDmeUasvRajQyKegTZ8awgZhwG9TNuHj27weC8FGrknilSzmfG
-	 0g+4PH+94BwtSxS1EpaQHGdmPxHuXrl/d1PlPvdJ3o3sQR9noy1ccYniwpjmF6/OdGBcQ
-	 zIHPqSL6mlOLvmG4k3XpYk1n/Mkvzb7kvch9+scdBrJZ0kxeCFcyd1an62gQSd5hJ32RS
-	 7Q2YEk348McpqA9Xt3K21lSfR2ht9VZprcSApThMI0G75agOL18UqphI77cQjND1rcW7P
-	 ODbLI0zmZlxh5nFf3vNCj7jJncYH9iIy7gWdXEgoUS4XNv+Uj8Jh3v238V+1wjUl/oQ==
+	t=1797872261;
+	b=0IersZsEjeoVMBFEVEUlqyK38PNZ/y66x8dYUgFR0YRwPhi8SHq9r7ENFYcdIUxZRC1z
+	 a5QqdbDbhSzDry7m6Gt+oELqHqIYyrQdnzQM7LF/yYvkkN0lPD/XbO1QVP360zIrz+fz+
+	 CTmOfvFMpyxawU2px9IrpOQCUVVxv8ZnzSRwGdsMWg22MIER7MvRymLVAY1TsZ50slD+t
+	 3AQoFA44I5Oxo3zRVy8GYKXP+LXD7jp+6eGTRTfOIkAgeNFddBJc38gDEDymf1grWZUWS
+	 UkNFrBwtMatTlAXb6KuqtduAvVYx+z5Dczg9CUbquTTKnw92lMGS/5K09XM4x0jyJdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797871813;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ssUwTmzEJXwpWlKGDCC4H0SwBL6NRytGLm3OZ3Z3MEQ=;
-	b=n4t13XCn8/K701Cq7fYAhjkh7aHcgMNXgNQDqIOwMRB03+7XDU11atrBQ+5AGn94QPZN
-	 3EWy0FTAOVSDWw7DHVW7ewVhe8nGEVDZxXLnpY1LHTF9u3x5XkhN+z8rOtHMlZxIi5BkF
-	 v/0Uf9OKxiNn5kMsq4GYBrK1iDikhtRhQ+dh+vze+1Oqsh3SSJouSVSK9+AWsfqNtRzqX
-	 TQ8YspidFjKQvHjWiZFxvn5VPa+NJbLw7RGaMmeRJuWwLAeCzANTsCFEp/e3Tlb1K2+tq
-	 3vsSVt2J7yBrtdm7/YE+Hek2mNteM4LAWbocHheam4YaySd9StpR1oBH1I/BwvTUHWw==
+	bh=Vj8/V70QMVKXdnnkVO8RYHrYK9IbGa19i6HQBIcOkbY=;
+	b=qJrnXOWtBgnO9b0KRCThg10SN27IFLM/CbJEaH2NdKu/i4OFPxqM319DdqvcAUMGAmgZ
+	 UKU5azuf5uls7kt/RgHyGGsEfPoDgop8trQEswBMMDNiMHnsux1Q65BmGFn8TRw+EUwy8
+	 gQLhoqCKIB5ENA+mL/COl6phf9DqfCPF9ilU9zJfKWXyuqDyq3QNNYFbmKR7iEdlAbpmb
+	 DFVCCddUdw/3+QiUaRhqivxWetnc4MCzZgdpDXJEUvi5FJhuOKE017pgTbnJy7iJ+vVDQ
+	 NhSGj0LDkQnmAIoooe0vVfdI67MzxznxEC+sv/GWOnYr1uVvadswvNEhJ3q21nYNw3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C3JRyM/t";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fbj4ztvL;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66927606A31A;
-	Mon, 21 Dec 2026 16:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABD5606A330
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 16:57:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABD5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3JRyM/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724951F000D9;
-	Mon, 21 Dec 2026 16:50:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871813;
-	bh=ssUwTmzEJXwpWlKGDCC4H0SwBL6NRytGLm3OZ3Z3MEQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=C3JRyM/tCZde83XuZLezGRQRL1f6tS6Crc1jOFkTIyz+FlBYvZO9VmvHmVmlysVA2
-	 2rXY4grHGZ7FKEI2K0bIBAxA1auDbIz2wQpiRLqbXs6/YapYg5vVnGUyjLThI5rPqZ
-	 zBPau82ur6LMtb7f6UeaLNimCw6/QnM+iIW7GGEhCRRq2j/9oi1sHQO91WbsAM26jf
-	 jJrEbrAH/NEspv0e7yWEvkYM2nutbdCq3LjHMQNIHxkxddedpFIKwbCzu4X/sRKYtU
-	 OQMyE84CbfyclzsS9+f+Gc7HUM++1t608DA7u9yHH7p+Irc0b/pZPlgeT7IWhIm1ld
-	 RgPdilJ46KpAQ==
-Message-ID: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
-Date: Mon, 21 Dec 2026 17:50:07 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fbj4ztvL
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-8654b652538so2835405a34.2
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:57:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797872259; x=1798477059; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vj8/V70QMVKXdnnkVO8RYHrYK9IbGa19i6HQBIcOkbY=;
+        b=Fbj4ztvLsOYwqTWCXIG4GvMHjbeIIX/RsQXt4UV8ViZ8r1a5NsoMouXiXVdXUZp6Tq
+         qE2yMe6rphUGNDfYspAmKbBNU2BxaSquTJAoySRoEwRLTqKO3o37r8PEFt4yuKWmoG6B
+         bCRHJV51QJOqjEof1fRVBE5AxCGb4PEyVuyXLRPSKb+M+bt6YLrjWX3Pf7a3oNNfSa9z
+         zQaFlq+8EB9od3/wqA0oSJZaP5soqlZb40Uo/GwznvdV81b7Kx478z8vf5v9/akMd9QJ
+         zLGCfnm/j9Q5qETDpu36HBhD610/HSwN0d1yZ0pVe6fI8u+3tukFtR87KOc5w7sptSCH
+         wTeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797872259; x=1798477059;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vj8/V70QMVKXdnnkVO8RYHrYK9IbGa19i6HQBIcOkbY=;
+        b=rvs11GmuFNjX2rB71oDD4ZKtmZegaC42nY3QzZSBtv/V/4k7McAdHZPyhxxeUW39Y0
+         qph5jTJZglmOugd2vWw40s6e8llTiBYFeOCz5dC3o8ZWIXESu1UQPJCwTZScBMzrx0qX
+         zj4KA89/Epj3rzdM2KaYfvtYepuqq/Rxokjt/fkkTjBOykV8r/mujjSokAiQYZd9LFka
+         BaNNwamKefdxeBnHdMTU9XF+R7TV4xEhrQs6uvDymVTVA4x9lYy32CFe2Lssc3dMMHd7
+         BlZ9cZi2zILtVrG04MAcbUD/nWiBsjxKCIM0Fh5cHDM7Ttz+o9A0ObJZLpf9gk6B2lYb
+         wjpg==
+X-Forwarded-Encrypted: i=1; AL+hErHisxDm4PpAf/cUUe0p4bPfsYRrSEZ8P/spUY+N39rlVVBRhyH+ZnYIi1cxfVYoHiC7ditsQu+kcs2Z@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoVm1PHfk9SZ9PwbrXdq0Ws7aSbLMISnWdAqoVvHzhVmobFM5P
+	p1BK5XX275LWWX1BhabhoItcDz4/vnSp5gcTWvcXiC5tIR0RNr8T9FG4
+X-Gm-Gg: AZFdTZc86ZJqHW1tKC4r2ZACrt9kItHNn2G67S6ARceJoKn6XHD63EXk0vRpCwKEw1g
+	yB2SHNIpCWsbEgfW3I6UWXGXjnmm4YxXUhEEzan1Ue2aa3dJBDW1XQnvYcZyVAAW8WNk+dpaoSb
+	MefDs0G3WnveDJQXCTFm8gAu2mxX93CuuqyVy8qwFA8we/A9yLpfhnzAkerBO+dNt0NzYvwbcgr
+	34AI2BWeN7UOMFlBWctDpe0rbRWt8jyrvIB5zU8T2SIhN7q7UesCtni8ze9NBfPQQEqEGkgwiRo
+	L6f5MiWvkvDk0CIu6zl5z0j5DHwpaR7TkpDHowL25Z5aBPmpEE2QwMrAW4KFIjpGQ4t7fWZHEqj
+	1BJR+G3lGc4dovVzkgD6xZ3uBpObITfAKQTWfd1xVLWuozLHEh5oXjleG09jrs2/6bKyExIiMvW
+	3TPD8ikPgXkrlSsiH/EyTF2WT6eBlUk3oioLEp8YJ/Jig2qZ+SuCOONMjtlolf69NcJ/qfAAisj
+	PRkPThkb6ftkH6fRw0l6Cw81S86xVYIY2EPTkAt2qNPs8knYzdBFqJwWaUfQKviq2FCk4tQ8cY+
+	5ESL5I1q0XIygPNCf27aUYLuIhbNrTGlWPC/pbfRHHqfH7QSbwbZ+2hDJ5iNQLYR3YfPrAfNjH5
+	KUVSCVji1AqLO
+X-Received: by 2002:a05:6820:f027:b0:71d:88e8:ca27 with SMTP id 006d021491bc7-72ec8675480mr5877361eaf.81.1797872259193;
+        Mon, 21 Dec 2026 08:57:39 -0800 (PST)
+Received: from hp ([71.12.40.102])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:57:38 -0800 (PST)
+From: Tim Michals <tcmichals@gmail.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-sunxi@lists.linux.dev,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Tim Michals <tcmichals@gmail.com>
+Subject: [PATCH v4 0/7] Add Allwinner A523 message box and XuanTie E906 remoteproc support
+Date: Mon, 21 Dec 2026 10:56:54 -0600
+Message-ID: <20261221165702.2096171-1-tcmichals@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,67 +109,161 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
- <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
-> On 21/12/2026 13:00, NanamiKite wrote:
->> On Mon, 21 Dec 2026 12:38:44 +0100
->> Krzysztof Kozlowski <krzk@kernel.org> wrote:
->> 
->>> It is a completely standard requirement, mentioned on the lists many
->>> times already, one of the easier ways to fulfill the known identity.
->> 
->> As an alternative to a keyring signature, my public record under this
->> handle and email is on GitHub (https://github.com/NanamiKite), with
->> public projects and upstream contributions to Hamlib, libwacom, and
->> the kernel.
-> 
-> This does not solve any "known" aspect of identity (or rather
-> "unknown"), at least to me.
-> 
->> 
->> Does this suffice, or what non-PGP alternative would you accept?
-> 
-> Whatever makes the identity known to someone from the community. PGP is
-> the easiest thus I proposed that one, but people also meet and verify
-> others identity that way.
-AFAIK this is probably the first time I'm seeing someone request a PGP key
-from someone with a "known identity" instead of a legal name in the SOB (then again
-I haven't been around a long time). There were a few patches in IIO that were
-applied only after a Google search of the user's name and their name popped up
-in other projects, github repos etc.
+This series adds a driver for the message box of the Allwinner A523,
+A527 and T527 (sun55i) and a remoteproc driver for their T-Head XuanTie
+E906 RISC-V core, with bindings, DT nodes and KUnit tests.
 
-If NanamiKite already has commits merged/queued for mainline, I think this point
-is moot?
+v3: https://lore.kernel.org/linux-sunxi/20261101185735.762559-1-tcmichals@gmail.com/
 
+Changes in v4 (details in each patch):
+  - Message box binding: allwinner,tx-done-irq is dropped; it chose
+    driver behaviour, not hardware (Krzysztof, Sashiko).
+  - Message box: TX done always uses the receiver bank's write
+    interrupt; the 1 ms poll mode is removed. A message for a full FIFO
+    is held and written from the write interrupt, so send_data() no
+    longer returns -EBUSY and the core never keeps a message it has
+    not handed over. The write status is cleared and the interrupt
+    armed in the same locked section as the FIFO write, and a channel
+    is never re-armed once its shutdown has started (Sashiko).
+  - Remoteproc: the vring work takes rproc->lock and runs only while
+    the core is running, as stm32 and imx_dsp do; reported on v2 too,
+    v3 did not fix it (Sashiko).
+  - Remoteproc: the crash interrupt is removed from the driver and the
+    binding: the A523 has no line for it (Krzysztof, Sashiko).
+  - Remoteproc binding: the memory-region description says why the
+    regions are optional (they depend on the firmware, not on the SoC)
+    and which layouts are valid: none, or the vring and buffer pool
+    first (in DRAM or in an E906 SRAM), then dram and trace, in that
+    order. v2 and v3 did not say it (Krzysztof). Note that when the
+    vring and buffer pool sit in an E906 SRAM, the DT memory-region
+    and vring descriptor addresses are host physical addresses (mapped
+    to the E906 address space by the firmware).
+  - Both drivers: <linux/mod_devicetable.h> dropped (Uwe).
+  - Remoteproc: system sleep is refused unless the core is stopped, no
+    boot starts between suspend and resume, a reset error from stop is
+    returned, and the vrings of up to four virtio devices can be
+    kicked (Sashiko).
+  - Remoteproc: depends on PM, as the power domains need it (Sashiko;
+    the kernel test robot reported a KUnit build error without it on
+    v3). KUnit: __force on the __iomem casts (Sashiko).
+  - KUnit: the tests move to drivers/mailbox/tests/ and
+    drivers/remoteproc/tests/, and the remoteproc test symbol is renamed
+    SUNXI_RPROC_KUNIT_TEST.
+  - Both drivers and their tests: lines wrapped to 80 columns where a
+    clean break exists.
+  - Rebased on next-20261218.
+
+Notes for review:
+  - The remap register (0x07010364, PRCM) is shared with the DSP: bit 1
+    shares the 512 KiB SRAM A3_2 with the E906's subsystem, bit 0
+    belongs to the DSP. The driver maps only this register and
+    read-modify-writes bit 1, which is safe while no other Linux driver
+    writes it. It can move to a syscon or the R-CCU, or SRAM A3_2 can
+    be described through the sunxi SRAM driver (allwinner,sram), if
+    preferred.
+  - Message box: the mailbox core does not tell a controller when a
+    blocking send times out. A message held for a full FIFO can then
+    still be sent after the client got -ETIME, and its TX done can
+    complete a newer request. Closing this needs a change in the core.
+    The remoteproc driver does not block on sends (tx_block is false),
+    so it is not affected.
+  - System suspend with the E906 running is not supported: sleep would
+    cut power to the core and its SRAM, so the driver refuses it with
+    -EBUSY until the core is stopped.
+    The message box has no PM callbacks, as sun6i-msgbox: the receive
+    interrupt enable and the write threshold are set when a channel is
+    started (at remoteproc probe), so a sleep state that powers off the
+    block would need a resume handler. After suspend to idle with the
+    E906 stopped, the E906 starts and exchanges messages; suspend to
+    RAM was not tested.
+  - Merging: patches 1, 2 and 6 are for the mailbox tree, 3, 4 and 7
+    for remoteproc, and 5 for sunxi. Patch 5 needs the bindings in
+    patches 1 and 3.
+
+Testing on a Radxa Cubie A5E (A527), Linux 7.1 PREEMPT_RT and PREEMPT
+with the same driver and test files:
+  - KUnit under UML with DEBUG_SPINLOCK: 66 results from the 60 test
+    cases (one case runs 7 parameters), all passed.
+  - KUnit on the board, built in and as modules: 35 and 25 test
+    cases, all passed.
+  - System sleep: refused with the E906 running; with it stopped, a
+    real suspend to idle woken by the RTC, then start and 2000 rpmsg
+    pings without loss.
+  - PREEMPT_RT: rpmsg ping and stress (100k messages, 16 in flight)
+    from DDR and SRAM, message box unbind/bind, 100 remoteproc
+    stop/start cycles; no errors in dmesg.
+    The same with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP: one report, in
+    virtio_rpmsg_bus.c and not in these drivers (get_a_tx_buf() takes a
+    mutex in a wait_event_interruptible_timeout() condition).
+  - Every slab allocation in remoteproc start, stop and probe and in
+    message box probe failed once (fail-nth): each error path in these
+    drivers unwinds, and the next attempt succeeds.
+    In remoteproc probe this also hits a bug in the core: when
+    device_add() fails, rproc_add() calls put_device() and drops the
+    only reference, so rproc_char_device_remove() then uses the freed
+    rproc and the driver's rproc_free() puts it again (kobject_put()
+    WARN on a freed kobject). next-20261218 has the same code. A patch
+    that removes that put_device() can follow, if wanted.
+  - PREEMPT with PROVE_LOCKING and DEBUG_ATOMIC_SLEEP: the same rpmsg,
+    unbind/bind and stop/start runs; no lockdep report. Unbinding while
+    a program polls an rpmsg endpoint can hit the WARN_ON(!ept) in
+    rpmsg_poll(): rpmsg_eptdev_poll() checks eptdev->ept before it
+    takes ept_lock.
+  - On next-20261218, each patch on its own: W=1 with GCC 16.2 and
+    clang 21.1, as modules, no warnings. On 7.1 also built in, and on
+    next-20261218 as COMPILE_TEST on 32-bit ARM (clang).
+    dt_binding_check clean; dtbs_check (Cubie A5E) introduces no new
+    warnings (one pinctrl warning, not from this series, remains).
+    checkpatch --strict: only the MAINTAINERS note on 1 and 3 (the
+    entries come with the drivers in 2 and 4 and cover those files).
+  - sparse (C=2) clean on the new files.
+
+Tools: Claude Code (Anthropic) helped review the code against the v3
+comments, write the KUnit tests, run the board tests and draft commit
+messages. Every change was reviewed by the author, and all tests above
+ran on the author's board.
+
+Thanks to Krzysztof Kozlowski and Uwe Kleine-König for reviewing v3,
+and to Krzysztof Kozlowski, Chen-Yu Tsai and Rob Herring for v1 and v2.
+
+Tim Michals (7):
+  dt-bindings: mailbox: Add Allwinner A523 message box
+  mailbox: sun55i: Add Allwinner A523 message box driver
+  dt-bindings: remoteproc: Add Allwinner A523 RISC-V remote processor
+  remoteproc: sunxi: Add Allwinner A523 XuanTie E906 driver
+  arm64: dts: allwinner: a523: Add message box and remoteproc nodes
+  mailbox: sun55i: Add KUnit tests
+  remoteproc: sunxi: Add KUnit tests
+
+ .../mailbox/allwinner,sun55i-a523-msgbox.yaml |  136 ++
+ .../allwinner,sun55i-a523-rproc.yaml          |  152 ++
+ MAINTAINERS                                   |   17 +
+ .../arm64/boot/dts/allwinner/sun55i-a523.dtsi |   47 +
+ drivers/mailbox/Kconfig                       |   28 +
+ drivers/mailbox/Makefile                      |    3 +
+ drivers/mailbox/sun55i-msgbox.c               |  607 +++++++
+ drivers/mailbox/sun55i-msgbox.h               |   95 ++
+ drivers/mailbox/tests/sun55i_msgbox_kunit.c   | 1403 +++++++++++++++++
+ drivers/remoteproc/Kconfig                    |   29 +
+ drivers/remoteproc/Makefile                   |    2 +
+ drivers/remoteproc/sunxi_rproc.c              |  905 +++++++++++
+ drivers/remoteproc/sunxi_rproc.h              |  128 ++
+ drivers/remoteproc/tests/sunxi_rproc_kunit.c  | 1328 ++++++++++++++++
+ 14 files changed, 4880 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/allwinner,sun55i-a523-msgbox.yaml
+ create mode 100644 Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
+ create mode 100644 drivers/mailbox/sun55i-msgbox.c
+ create mode 100644 drivers/mailbox/sun55i-msgbox.h
+ create mode 100644 drivers/mailbox/tests/sun55i_msgbox_kunit.c
+ create mode 100644 drivers/remoteproc/sunxi_rproc.c
+ create mode 100644 drivers/remoteproc/sunxi_rproc.h
+ create mode 100644 drivers/remoteproc/tests/sunxi_rproc_kunit.c
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-Kind regards,
-Joshua Crofts
+2.53.0
 
