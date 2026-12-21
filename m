@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797850943;
-	b=G5KzLsG5QOooSJbgiI2Xd+No5587JiJJCUAiWO/lQNhFDyT6vRcirqcJ7SMwsnvxeQl2
-	 5BFzoEopX0TbYfzf1NTF1GVSvMlwEazQvTmVpJL0ZB2GVs4iC9cu7djUBVuGLT1IJ54vN
-	 rFw4VbBF0dmO33FA9hq5Un69/Aq6XVoHoW3cBUt/zQa88GNnopH1XR6lmaHf91k+uOqjJ
-	 BSa6CwzGro4/Xvi3TgxO85ez6k+j0saLQEVtbkE778rqnMttsBxLjtwkheAOmtNFtdZV+
-	 vEHp/96hw8k9XohG0hbL3BliGoI/4pWYjRqLNueu4HN5PUsbs8vNauNWxWXQA8fz8pg==
+	b=vsj5xmAARzuJE0XWLdMgxoCPNgQ2WRTxHRBMo81eGf9zIfjFL6u4S+Xkss34iQ9+fhMJ
+	 YFeerV8tOWZGVtPMHCh3AtdTBLrgoo87JEiVyUcbyEHbxrSlN6XQ4tZ1IdLyaPBPdo7yd
+	 0rbwWsS30d+TT2T7PmMHEvw1OQVzZRonVUmbxoHvH9v9m7NlbSrxvgs/8DZ0BM/Gb5wzI
+	 MdfHLFX5ErGTsY/537eZRYZ4doCsPz+g3sMkiiqCJqspgJFbT1ZEhZn0otpjDm5Zk4d2V
+	 dzAF0Wkw8hLwOy2KBqwQP7Yi/tBlhRQbch6lfnMgm4uvPiWVe7NMYw31NLgo2TR8F5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797850943;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gAD6qvHgZ/5w9KyyBhVHKFuY3ZeWq/Q/TF3eKRhVDdk=;
-	b=QL4/9zi2DOqrKcnC7qrJbSN69cuj+jQ2FX7z/IDcqp+rSyXkGCaMy5QhdEl8gJHL+OeE
-	 kw5tamWBUXlAAGDQD/Db0XGVGOj669kNYlBjwrtmqR9WWXzd8WWgMt15O4HpI28wlLE7v
-	 r900110PCinbuiN8PNy/cEKtnL54f7XD8USY+VODUMsfgDUD4TKnlPq10L+JkXbV/7ZQN
-	 uxhLwSRHgOfM97XDxCXMAz8/iA7LKcxWiH46td8/8aInI+Tw2StNW8fei121KtojhFRDd
-	 hreSVm+rovMB+uXOyIWYmMP8XjxGNmeomlFbRf/LwQVaoCmRS+CctcvQbjYgsqFBelA==
+	bh=OJGPs82jsr+17dQHA9Vw4sbkfqB2itzT3nm89c5Z+pc=;
+	b=1LRnpV3E8owQGwBMjt0dstpg2edkplz9LLBBP7fdh9yYixkkap7y9r/05wcJKwArHYsC
+	 gerrVYw4WSlt7XucKLKUMPJPwQuh7LKADdPlJKatuFlDdfsV5mmxUB9NbHA6r2rAYILcu
+	 fq5R02T8kKa3SYNe/5gwjoOJR/PiOYKlFyk0l1jZmuC+G24PKEs1PPIrxrf9ly95S/e3H
+	 OmstTAh44cTgR1ixWeogMYMb05A5MRwDsc18UeMLPqM0tRrUaRek7MGvRxogOjY0MysUh
+	 jdZRt/lGKg+eMpBAhbVzA8ttb8NLWU4qo/cyWkKUO08ipWOacWYm6T91CMdml/8iNJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie4o4WcS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iddHg5UK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBCE606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBAF606A332;
 	Mon, 21 Dec 2026 11:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie4o4WcS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0A51F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iddHg5UK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F13B1F000DA;
 	Mon, 21 Dec 2026 11:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797850942;
-	bh=gAD6qvHgZ/5w9KyyBhVHKFuY3ZeWq/Q/TF3eKRhVDdk=;
+	bh=OJGPs82jsr+17dQHA9Vw4sbkfqB2itzT3nm89c5Z+pc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ie4o4WcS5xsZVHhe/I1MLnx7ms04Cy3tfjMipK/wElPqgLHYxphCxYscJWm5I0VhM
-	 r378Z9C1tSZPKZaZFc5bGgJnTI+J6iK/33viAT6HPG51waPIzr5yS9J+7JlUkLmZGF
-	 qqkikrs+upKrPBbn+NM6dqEHos1hhP+XzfxsYEXKKTvNRPCQ9unCBYTiXoPHiPJNyR
-	 Ns8b+HfUIXwU2KZotNfwcRh+785acJRmjPmt/qt/CRFUe76uLWWqo+hYh8czP6gvUn
-	 h1u0m4ICwoPh5e++evQlztNlWnpMp2tq8XNLlOV3I+OW8xJdow4kKREByUObQ4RFL4
-	 oSrdk06d+gsPA==
+	b=iddHg5UK7CYVERgJP6DdH7KbYusS+KRl0rVSuv4qdd3+B6tIsmasnb0IEyMBb8A1A
+	 xUPjp8wyvIqW2Ul/Ct+2vweU/Mmdz1ZoAzyvgxZVlx3YFGPbYRXlMAcA5lLhvWZKg8
+	 YLHHkueBts26AZLu+8Zxnuk2CDW1pUF9jmtZjy4/Pe+HYqnX+Eckikoyc2+5QwCdNs
+	 NvEbyXc9oactsG6APnK2L2FVIeWWGEN+ZtCkzGQGAxQKmBckTt+takQB+9x0lnJC1S
+	 ohx/EYlgbDuscuYowy50SF/aD3i8BOZc1268TS8NCl+bT/3TVFAiDcYfl3EPFmnvXS
+	 BdIe9vj0XRYuQ==
 Date: Mon, 21 Dec 2026 12:02:20 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Xilin Wu <sophon@radxa.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, 
-	Luca Weiss <luca.weiss@fairphone.com>, Vinod Koul <vkoul@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	linux-phy@lists.infradead.org, dragon@radxa.com, Abel Vesa <abelvesa@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: milos: Add the USB3/DP combo PHY
-Message-ID: <20261221-vehement-termite-of-reputation-8c668c@quoll>
-References: <20261211-milos-combo-phy-v1-0-a3676a0fb109@radxa.com>
- <20261211-milos-combo-phy-v1-3-a3676a0fb109@radxa.com>
+To: Peter Yin <peteryin.openbmc@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Conor Dooley <conor+dt@kernel.org>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	linux-aspeed@lists.ozlabs.org, Joel Stanley <joel@jms.id.au>
+Subject: Re: [PATCH 1/2] dt-bindings: arm: aspeed: add Facebook Baliisland BMC
+Message-ID: <20261221-celestial-juicy-serval-ee1eb9@quoll>
+References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+ <20261211102821.1874867-2-peteryin.openbmc@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,30 +63,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211-milos-combo-phy-v1-3-a3676a0fb109@radxa.com>
+In-Reply-To: <20261211102821.1874867-2-peteryin.openbmc@gmail.com>
 
 
-On Fri, 11 Dec 2026 18:59:19 +0800, Xilin Wu wrote:
-> Describe the QMP USB3/DP combo PHY on Milos, including its clocks, resets
-> and power domain. Connect its PIPE clock output to GCC and provide graph
-> endpoints for the connector, USB and DisplayPort controllers.
+On Fri, 11 Dec 2026 18:28:20 +0800, Peter Yin wrote:
+> Add compatible string for Facebook Baliisland BMC based on AST2600.
 > 
-> Add the USB3 PHY to the USB controller and connect their SuperSpeed graph
-> endpoints. Leave the combo PHY disabled for boards to provide supplies and
-> external port routing.
-> 
-> Override the PHY list on the Fairphone 6 and Nothing Phone (3a) to retain
-> their USB2-only configuration without depending on the disabled combo PHY.
-> 
-> Signed-off-by: Xilin Wu <sophon@radxa.com>
+> Signed-off-by: Peter Yin <peteryin.openbmc@gmail.com>
 > ---
->  arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
->  .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
->  arch/arm64/boot/dts/qcom/milos.dtsi                | 68 +++++++++++++++++++++-
->  3 files changed, 69 insertions(+), 3 deletions(-)
+>  Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
