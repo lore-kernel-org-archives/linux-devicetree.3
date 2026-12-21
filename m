@@ -1,47 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850855;
-	b=uo8dcj5qjphRc8uTzjngMzSr2VczJQO0TKBAPOC04BNr0KcvAKkjCV+nkOxcvKgik5+d
-	 RbNYl1Gb8B9MIWozTLX1L4XmO1U7zcUIP15ePGe3iiln6/317pRMThNgh0N5Ll/qTrkcg
-	 UaGu+OhXHOyAjwQtTC5AA3uzxoT4KX+PXUMBRATG6dOkGoumrthvXwLLDAC/SEGFhfWBL
-	 qCI/m4nXshzw7QVWM7PtdfDXLkWlR7MScpIuWJsotWZNXGeBycHn1ND3e2wOg/owqTmA3
-	 b2gCAXsR4jEUcZWiusOuebC8AgNtFmdek5XvavcWenZr6NVGwyOhr9W45eGahcieu2g==
+	t=1797850869;
+	b=zTrY+A4GrfNFtx8XwRh8PqZ4hWIIAQGEzg4vEPIods9VdIWPS/6n1AQjVTpZhX1Vhlph
+	 ovNjm3pSa7fFAtNcX92LBIzWh+6m67GsQrFDefWAxvS60/8bkGyZ1g4uZpBgm2ya7N88D
+	 bDAq+ZHKLKddh5esajiwcoCmHpSqa9NJmsSur0Tx9MBxT2onHryJxR4Zy65VvS5c7oEUk
+	 zEdo5eg8CO5oyEbDr64xZ7EzLZzevTgdSmWvt5EmI4BYqnlfIfrOz00D4ygc549Ogc3/v
+	 4goOzm57frKAfSg5sjkK0DMrffFrD8Cba3xelfMOTz4BkmySUgueZsoL8vJfMP04hMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850855;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yVMxm/iaQGvhF0GuxvEzPNyMe+/9O7DsiApyV+H2sq8=;
-	b=dWvEcbb3Unz7+1iST12M/ivzJzEhlH0xTKg3oFEstsLJVqy2xtEY1IajbncwfTcBI9Jc
-	 Gu+7ldjyCx/B8CgpgVtSd6l8I8rfTQPQTY/OhjhXajAzow32wXMLrVixWvjDFjSXGsmik
-	 /M7iRbiLbXJ58o/s9ApGABEQDCcR8tPWAgOgCImtn7odyvPzlJUZsPR/5dOyYMS1611kB
-	 IIYiDInR5JQNMCSeHnZ+2pk8geWpdOA8SJPCBlFKYFYHswKsGFkuIVe5b0jbophCq7N0E
-	 wwp8WdZxm08xCwxT1/uol6CbHdaISH76vbn9CHlwXxpgSYr64EEo8QFzPZays9nsD7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850869;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/m3QB1l/FsFoMg/d8rfJ0MxOVP6meXYuIF7JgjMP8fE=;
+	b=fufU/En69k6CGSmWK6uROfoFdH9EpfIlpGAyOTZPQ0oKhixSRh6Ezc8/TZCZRGQ5DlMV
+	 KU8iyLcsw2d9rkPAONkratxvwTyQGgagzJemMiHKRoVLj3dr2l88yZqxwWSIlW1Ggj8DK
+	 HamhBg1mdmYXyOCiRlKges4yoJ/TphnWMMQIzIhs8QdaCImOALKUfiaLCRPv4Mxwfs9Ys
+	 jpFpeRscrGA58/+UuOVYsGWhhh7SAYR+63mfpQUwqJxM1fyLf1TWAb/OwZKNzP91wfnEd
+	 o0uOUcFj9YruzqIKnr3DVzVuzV7mi24UtTl7v2NxXXlGaj8ZLY57Oq1Um6seOpOM1TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1pv8UY+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=furiosa.ai;
+	spf=none smtp.mailfrom=furiosa.ai;
+	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b="mlqx/M4h";
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248B6606A335;
-	Mon, 21 Dec 2026 11:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8FE606A332
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D8FE606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=furiosa.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=furiosa.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1pv8UY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB6581F000D9;
-	Mon, 21 Dec 2026 11:00:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850854;
-	bh=yVMxm/iaQGvhF0GuxvEzPNyMe+/9O7DsiApyV+H2sq8=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=F1pv8UY+7P0TaHEsq+FHe/zIuMeoKTHrk36BzZsC4d6cVhQL4MPdXpttgnFSudvbD
-	 HXlDqZ1Fctq3af7uFpFTfDHFcUGIUy2pKW2U/qoTBj6V97gtdSdZ6DEDFkql4ijCpi
-	 YA/kDSpHAPtzwTDWyBhH+9ZBuQHNporLdNBN5wkA2WZP1649RLR90FJAvBItjlUHO4
-	 GF27XR2vpo2jhN+yhgaodRI3bYcP6/EffolxebvRO4atLTu6iUxSCfiFjX4cnHESVE
-	 d+uc0YoyQ73K52aSkCx9AfCiCgSdNdC4chqUJlF4ec4vthqOpjDw+PVwXtybiFYtxc
-	 FldkF9b39j+EA==
-Message-ID: <0cdc4588-aba0-4b7c-9694-342620f6f204@kernel.org>
-Date: Mon, 21 Dec 2026 12:00:48 +0100
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=mlqx/M4h
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5285803c88.1
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 03:01:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1797850868; x=1798455668; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/m3QB1l/FsFoMg/d8rfJ0MxOVP6meXYuIF7JgjMP8fE=;
+        b=mlqx/M4hfT3Aos4FaIt//hFiusov2TsryIvKAWQ6+EzPG3Lq9kLayqpwukk7BIUTF0
+         HqGMc5U2eSARxA9++wrLcixMYCWHd0LTn3NNObka774y/zG6At6ulcqVaEj6KABjVEat
+         7/ecPwwNkFlzWkNXjKkHxP0s2aSrocKLTLc+E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797850868; x=1798455668;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/m3QB1l/FsFoMg/d8rfJ0MxOVP6meXYuIF7JgjMP8fE=;
+        b=MZb3mo4uSOCIWLzcm1DLUoYcZY9tcfVfxCqUQr5jJ4nAhKitsbI9pE0rQMnkj1YtrI
+         3/g5rQ7cSmO0gonVZNw3t/5jl65hWRgAaBJ27AwYtvHa6bfzxc0cOVi+JH5m59OCBnes
+         Tbnn20+4M/8aqitojIrfFVFQzp2KT5iylcQAjxwBOKMyEMnTZY/pOMSdjC3RwOl1LDCf
+         CjWmFrPbyDHypl6pZWKdBjCRMeGf1ODg3cgz0c2/6CfLaAZTKqyFaqR/iGW7u3Ypr1Hq
+         nJ78GXwgehak6+lrEn+0BUeYSZsoIxKgPjzhchsTEvoHeqKiSyJfJx76ay46HlEHueTb
+         DsuA==
+X-Forwarded-Encrypted: i=1; AL+hErG7m4PDAmUzrJAfQ5X5ee7h3/tGoFwC/HP/Cvp9B05G+AqlC9ZiFxfJDpI+zrr5eqKkfX39YabK/1yd@vger.kernel.org
+X-Gm-Message-State: AB4q+uHx8xBOs2tjzIrmqThv6ljpn6jiFBrhiDfM96C6vL4/si1klS1V
+	hZ0Rd5zbMRRdfWUQE3CQp/J5ckkB68NqYzMXK3N3gQ7w4H5gX5RcGMD1BYgkKY9PdSU=
+X-Gm-Gg: AZFdTZdZR+7btt8M599SPVD5zRsfUWC+SpRdOIKJH8q18Go9aGhiDYm/sOYXImIExPV
+	gn2sFLq8VxFB19igRZD5wSeH5yBDN/EF5rx6rejajzk5ZLIhb1+xt1diNg1PIAzlJ/88Tl7jw3L
+	+7ru1iBG/spsmQpNs2XpPoNr9ys4gilpIMNb09zEGCFTqzZvOWfYQk1r4DCSqrqbnhnV1ro/6yg
+	2b2fMow0I0s5T8G0+ogRCgy5ppY82GkbIZiRwbZOv1G1eEZckmRi5qCSvtRtyJK87HAqIKHi916
+	W1yzRrZmKRhIx1UZATYpM5skkasQQ9WPq+TOLwEDEoCXuwIegVTxmJB9FwjBFgwoYkrYeyHHCWN
+	3b0sU5ZRuZB5wcap6XcvYbEf/WpT7gLDRA90xXT2j/Zy0jUgiMBVlIX3JsE5m7+2ZRU5Oxd/CcW
+	hr3ODvOfmRKZYPhqyvfhusk5YiFQ2lxx3eyqjmLKnXzntICwPfo4HvKRJJ9/6TwT7jbsFTUbU6a
+	KqeXhC7UOeDSow3+SHDjrjBeYFZrhnbbQKjbz0vuKp8OXcwRUWoqXcIXRgajN91+W6xNpA4eKJ2
+	l8GYJmFga3P0/60NKirpeRV6iDCuRqLxROLg26QSje3Ebq26czXeHV0nsEA1rPTNrRBznQxC0WD
+	rf325D1kL0EOP7x+emt5SO1O+ovds8e60jQ==
+X-Received: by 2002:a05:701a:8155:20b0:1bf:6d99:e6f7 with SMTP id a92af1059eb24-1c14ecb6114mr6581355c88.9.1797850867842;
+        Mon, 21 Dec 2026 03:01:07 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm12909219c88.4.2026.12.21.03.01.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:01:07 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Midgy BALON <midgy971@gmail.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v9 00/13] RK3568 NPU support for the rocket accelerator
+Date: Mon, 21 Dec 2026 20:00:33 +0900
+Message-ID: <20261221110033.22844-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220231308.40951-1-midgy971@gmail.com>
+References: <20261217001735.3242899-1-midgy971@gmail.com> <20261220231308.40951-1-midgy971@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,86 +109,55 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] dt-bindings: phy: qcom,sc8280xp-qmp-usb43dp: Add
- Milos
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Xilin Wu <sophon@radxa.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>,
- dragon@radxa.com
-References: <20261211-milos-combo-phy-v1-0-a3676a0fb109@radxa.com>
- <20261211-milos-combo-phy-v1-1-a3676a0fb109@radxa.com>
- <20261221-awesome-brainy-spider-e8ceab@quoll>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261221-awesome-brainy-spider-e8ceab@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 21/12/2026 11:59, Krzysztof Kozlowski wrote:
-> On Fri, Dec 11, 2026 at 06:59:17PM +0800, Xilin Wu wrote:
->> Add the compatible for the QMP USB3/DP combo PHY found on Qualcomm Milos.
->> Require its power domain, which is controlled by the GCC USB3 PHY GDSC.
->>
->> Signed-off-by: Xilin Wu <sophon@radxa.com>
->> ---
->>  .../devicetree/bindings/phy/qcom,sc8280xp-qmp-usb43dp-phy.yaml          | 2 ++
->>  1 file changed, 2 insertions(+)
->>
-> 
-> Clocks look unconstrained.
+Hi Midgy,
 
-Ah, no, there is a negation in one if:then.
+I tested the accel/rocket patches (05-12) on a ROCK 5B+ (RK3588), built
+as a module for a 7.2 kernel and compared with the v7.4-rc4 driver built
+the same way. Two problems showed up.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+09/13: rocket_core_detach_vm() leaks a runtime PM reference.
 
-Best regards,
-Krzysztof
+	pm_held = pm_runtime_get_sync(core->dev) == 0;
+
+pm_runtime_get_sync() returns 1 when the device is already active, and
+it has taken a reference then too, so the put is skipped. After one
+inference and close() the usage count stays at 1 on each core that had
+the VM attached and those cores never suspend again; every further run
+adds one. With pm_runtime_resume_and_get() in that line the count goes
+back to 0 and the cores suspend.
+
+11/13: the error path of rocket_ioctl_create_bo() oopses.
+
+	err:
+		rocket_vm_put(rkt_obj->vm);
+		rkt_obj->vm = NULL;
+		drm_gem_object_put(gem_obj);
+
+drm_gem_object_put() now ends in rocket_gem_bo_free(), which
+dereferences bo->vm and undoes a mapping that was never made. I hit it
+through the -EAGAIN of 08/13, with a reset pending:
+
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  pc : rocket_gem_bo_free+0x3c/0x140 [rocket]
+  Call trace:
+   rocket_gem_bo_free+0x3c/0x140 [rocket] (P)
+   drm_gem_object_free+0x24/0x40
+   rocket_ioctl_create_bo+0x2ec/0x398 [rocket]
+   drm_ioctl_kernel+0xc8/0x138
+
+The task dies with reset_lock held, so every later create_bo, BO free
+and reset blocks until a reboot.
+
+11/13 also does not apply as posted: the rocket_device.c hunk header
+says "@@ -28,7 +29,7 @@" but the hunk adds two lines ("corrupt patch at
+line 29").
+
+The rest worked here. Recovery from 93 forced job timeouts is clean, the
+iommu.c:157 WARNING that the v7.4-rc4 driver gives from rocket_reset()
+when clients are killed in the middle of a job is gone, and 12/13
+returns -EINVAL/-EFAULT for invalid jobs where v7.4-rc4 returns 0.
+
+Thanks,
+Sidong
