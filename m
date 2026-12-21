@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849955;
-	b=jU6oDV36wQ8IauDIK/IA7u8LlB4XIPPNj/mxwG3Heb3WxFSLln/qNllXcbKljfUoTHo7
-	 J99a5sbd7pdru9/nqYvoj4BcNIGq0ePbH5icu8jvYgsJ/wsBTXAVyC+/w0xiwGh30cTzO
-	 R0HkpUsrEQ9fUm1KsFqOoGZUB5+8ycWkLsKn3LK3deHlnUZfncsJZYFV/j8g2ZHD9k8G3
-	 wV73iGyr5cOz1FX1msNHXdtUOxzcBJHOW07+YFzVZB3KD8xkyMPJO0VnPzitaAOkOetI3
-	 XyzUWU19CFbuLdDi/PBtLJO+36lejeklVLUTBi8mjDFc45AqyrsbCdQrF3NTiZs/0uw==
+	t=1797850028;
+	b=I8kKH+XX1gfbVQ+a24AwjUVgxCdX0VDNm71BCGN0c6QkCqZhNHihAz7GSEoWgayjq7gH
+	 Il07JlIy5Htc4JLKTFkIsz5RI1V/R3NpgwW1iOptJtVrICAzt8gK5vZ0bv7VdlaTMKuL2
+	 9Bbdmy3aBqSF9edvvwQqdIQhTSArKPAIbdjVnwldNooXcdIIVtEfkQPizYSMZVwURvXn8
+	 EUcOSySSwyGnw1U/bzHJVKtaAq2q+1rIoQB58i3oo2uZ1ZvrN9s/Oh/FmMCC/NTGn87q/
+	 j6oURzdwmlbnLeXBl3YbiGn+QLi4aD3y1Z1XyGXIxG8O5E/3hEwxFYWVXsWadcdPgJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850028;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+3o0pIyJac2JtFOoYtuKvpBBoKtumr31hktjMai8ndg=;
-	b=o8ufU+YJkREBYI689H/cVaOXqvqDMV3JjN+1SoyyYakLVm/t9TvWx8MoBPreJo+hPxRD
-	 pO8n7XEc+ZKowwZixwRxGe7qY9cq6GKHrqqEnYMgziTdYurmrgGHBQWUmb2CQBTyyUOn+
-	 X6axFR02SUu9jq7sNZAZ5O6SxlF8BUdnQYctu/8eYR6MRxYtHnAr1gr8Rv4PqI2MabAwE
-	 5GPZJVhKvpLHPdSn33fD6FaE1AlpATnY+Gw00J6LiHkFIpY0ilyXVpy9MNkw0uz/utjEs
-	 Ygc2VaXQsjeogZJuo1JKWQolJzkttgy66/KpN8C5DjRyEegba3yPm+2HFy14GByf1eA==
+	bh=v6tLL5ACBoIAQyoTEh2fq6SUfzVowrqNwU5GV3fTYLI=;
+	b=B/yvjST6RxguxNfBcXGc0itntnNBJ9nFV1nb2idel0SmLF6HGgbEERHFNKoo/SDIetiu
+	 fOgBrtL/rkjLLVtyRwi8fFv+5qkDkkfykFnQjMY6igFEcltyRF1ZzHg4nflIKACiTVb4H
+	 M6VgF3LniRF88XCQLqx1E9YjIPwV1WnnQYwhmqH5gEQCT5t5StC11QiY+4VyEfhKVZwUL
+	 CFxjO5dr/msBomBq16n+IcEr2A26fa9CHu5Yc6xlblGZ40E5VMb//5WI93Hzupf5FZ3fj
+	 1XFsl3XjiQBQzlCbEuBJt1Fsit6F8ot496yMQITD6WrlJXpBAZxU1FoU53DXf+MS37A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Td4qGu3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aplTuSTM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB645606A33D
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C880D606A31A;
+	Mon, 21 Dec 2026 10:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Td4qGu3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057B41F000DC;
-	Mon, 21 Dec 2026 10:45:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aplTuSTM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9BE1F000DA;
+	Mon, 21 Dec 2026 10:47:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849955;
-	bh=+3o0pIyJac2JtFOoYtuKvpBBoKtumr31hktjMai8ndg=;
+	s=k20260515; t=1797850028;
+	bh=v6tLL5ACBoIAQyoTEh2fq6SUfzVowrqNwU5GV3fTYLI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Td4qGu3QSOWlMjGXf7QTBpJJ5qBocAQkedgzCc9CQgKgbdpzcpTv7R3HjmCSafL6w
-	 2gmqzi0cIAN3QItBgRMvtD8nCvz30+qsf6qKU8wJEtrd8WTWzU+EShgQGRlqpNYDzY
-	 t9oNaCUBzpsKZla7CzMs3Bk3yv37Ry7vrEeyr98iOLHfT4+PfOcxN8TToSUyEcdTsR
-	 MyW9uqK7498I2EOgQgumnYuojVKFwYOCQYQ18dqDTcxjhj8bY/gpPnhqItZ8qglsNm
-	 rzVgbf4Gfelw/ggqEXMwRV37A29NtO6yulLf6yNp7/Tr2ZTfIhd5jGbD36a2w1YLiE
-	 fkMjwzCHK4wEw==
-Date: Mon, 21 Dec 2026 11:45:53 +0100
+	b=aplTuSTM4fNuXCK3YaZ+xc6XyOxmeeqbV7aSEJdP+AB1y9HHCpY8zCDuhvPNP+4I0
+	 ivQjtRXDjfmqjI6qjTeMFhYkVs6eRZ+39xLFy4xjuaJUz1Yr75X1WktyQ+YPSAxlVI
+	 R1m0aQraEhCJ75b7ZwPkqPtsn9TYKFJtT69HcosTrX6Dw/M3QUw0S1LvYO2ekIO5Xf
+	 eJorTcl54rNvvUyreXw5gKmORaX24ADDnxScF2UQcV1dfFkRCzx3gBTEAglLmzAHC9
+	 nzccxXAPp4TXnITZdI2Xbqfv+r57NG29f8WSjuomrxAbCZxf4K4axZCMdCwYyfrIJF
+	 yiN6JlIY7fYVg==
+Date: Mon, 21 Dec 2026 11:47:06 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harsh Jain <h.jain@amd.com>
-Cc: srini@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, michal.simek@amd.com, 
-	git@amd.com, robh@kernel.org, sarat.chand.savitala@amd.com
-Subject: Re: [PATCH 1/1] MAINTAINERS: Update ZynqMP NVMEM driver maintainer
-Message-ID: <20261221-terrific-brilliant-peacock-b10fbc@quoll>
-References: <20261208063259.739711-1-h.jain@amd.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, linux-renesas-soc@vger.kernel.org, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, Eric Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+	Magnus Damm <magnus.damm@gmail.com>
+Subject: Re: [PATCH net-next] dt-bindings: net: renesas,rzv2h-gbeth: Document
+ RZ/T2N SoC
+Message-ID: <20261221-ordinary-malkoha-of-bloom-ac9c33@quoll>
+References: <20261210064339.8476-1-biju.das.au@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,19 +64,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261208063259.739711-1-h.jain@amd.com>
+In-Reply-To: <20261210064339.8476-1-biju.das.au@gmail.com>
 
 
-On Tue, 08 Dec 2026 12:02:59 +0530, Harsh Jain wrote:
-> Replace Praveen Teja Kundanala with Harsh Jain as he is no longer with
-> AMD and not active. Sync the matching maintainer entry in the
-> xlnx,zynqmp-nvmem device tree binding as well.
+On Thu, 10 Dec 2026 06:43:26 +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
 > 
-> Signed-off-by: Harsh Jain <h.jain@amd.com>
+> Document the Gigabit Ethernet (GBETH) IP found on the Renesas RZ/T2N
+> (R9A07G076) SoC. It is based on the Synopsys DesignWare MAC (version
+> 5.20) and is the same as the one found on the RZ/T2H (R9A09G077) SoC, so
+> use "renesas,r9a09g077-gbeth" as a fallback compatible.
+> 
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 > ---
->  Documentation/devicetree/bindings/nvmem/xlnx,zynqmp-nvmem.yaml | 2 +-
->  MAINTAINERS                                                    | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/net/renesas,rzv2h-gbeth.yaml         | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
