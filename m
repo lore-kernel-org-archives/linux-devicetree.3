@@ -1,41 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818670;
-	b=H3obHDnEXVJmfGSxvTZI9k8ccBvMLBCP5z39sCOoaMOhYItt4zidQpe2SRMxmyEho2eA
-	 MrXZ8PaDh/AuJfAQYXrZasL69t6nDKNZcXoi8zyc7Z4nfYsVX/hUiY4DpSEHl6V52Eu0D
-	 4mVXEEEbw2ivuzGNe/PRBNFOhXPblVg3lMNTEJ4UbKWa+2r7oKdmgcAsbQONSh9GEkJuu
-	 EVrwN7H+WSF5uEPan7YQR7zHlCgttVoh0lB5COV1CC8Kpc2LQj6PBURz3qfvUCSXf5bcg
-	 Eq0oGlRBU8NgOI/xIl4/sH1mHAK3imudQfVsMChikFLyVqatrJYz7Su7RsrmkpJlhcw==
+	t=1797820409;
+	b=t8Z+1vYzBW5JDG0hSoPTzBmY6LniPye8CgjP7lb8iHMfqJY1ZOSoC4q3sKGoEARGw5YL
+	 DuCrFjNB8AzyGTYkPmLZtcUbaFZfDQiqdksur1+TQdA7KWG/i1bUWwboGyhe4vrB0ARzW
+	 WRbbFghX6gRjfEf0M+UPnD1pFcj6UB0V9ywgDtJXcLjPHZDoYTYxjqeOggBe0UTTBI6JN
+	 FBV+XwDkvooF1PpuPDsIj6m9U9LMBH3rntqDUqRj8inxvdhfoOchYFdcr498aYH+RW/5i
+	 Hj7v8vG5g2uQ2FOlpqemh+vgTeQXyqmn5yS/wMWZQLZBLtV4j8PtDSLj2ljizZ1gMEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818670;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nwCWYIk96ku9E6MdAhWsyNu72GoPHrGXyAvcMzqKuqE=;
-	b=MQ73a4RMGDxLEmJcKQpZk9VwO8M9MSvBkUNH7RhwNEc/H3jE6xDvxjlUL+dvEKQ2TIdo
-	 C1HLyJUasxdLsdHapzJICrESA4gXj9v7wbSv/a9QnuaDkU1o4DP9yKhO51syXRZixjIl0
-	 gHYvk1n1fBcbcX8Y89MuSiEVMqguyec2sEyXz9B6yzDyjnkS5AkMKR7p4RwlH2uaurB5f
-	 274MsC83/v5K/E8qbf7EnuMjHD8H4tdV3bpILK1awQNah1EpKn54CAldO942EK57A02ao
-	 JuVtpZqv7FBFJNZzC2cTGoAGjhYMedG+MI129dmkuieE/9gbGBskce4hJcA7VDJ4kVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797820409;
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=nYPnrmD847Z4Nxi47dDz26RhJqtdINOV/5G4A9D1JKI=;
+	b=MlhuNHzrhJVQi+F9m95KWDwVvN3YWh79CbgXplQ572z66KDwsaump7bjZZLJCUJHVurt
+	 1ia+tWUfT1o7uH6c0sOhUD9J170FFQV5Jux2sfds0m5xT86B5DJrO5iEIh/W3FVBDlb1v
+	 ZJuVek3b7PNaS90+zVGzzWptcN4V42ba5PaKcFAsINIG0qii5F8y86s7tQ+GfOTCjlZ+s
+	 2DZDebgCveG9auf0/N6pZNtY3utInbr8CNztdNsGXezDrtap9xWk39fK6pg9pvhjt28L8
+	 8Ij7nI8e21NNmrXlWqQ+ITV2+4N43sPERiv87Lr09HvCVsPe8QVFApciDg3bK3nJA5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49419606A31A;
-	Mon, 21 Dec 2026 02:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49419606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.171887|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0282697-0.000259195-0.971471;FP=12056994339786768207|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kSKlfEL_1797818655;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kSKlfEL_1797818655 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 10:04:19 +0800
-Message-ID: <3a973699-eacd-4562-be82-c070950e5421@motor-comm.com>
-Date: Mon, 21 Dec 2026 10:04:15 +0800
+	dmarc=pass header.from=krgm.moe;
+	spf=pass smtp.mailfrom=krgm.moe;
+	arc=none smtp.remote-ip=103.47.186.116
+Received: from krgm.moe (krgm.moe [103.47.186.116])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE719606A332;
+	Mon, 21 Dec 2026 02:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE719606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
+Received: from [10.42.0.96] (unknown [114.242.206.180])
+	by krgm.moe (Postfix) with ESMTPSA id 37590818;
+	Mon, 21 Dec 2026 08:03:20 +0530 (IST)
+From: SignKirigami <prcups@krgm.moe>
+Subject: [PATCH v2 0/2] Add Qualcomm Netrani TLMM support
+Date: Mon, 21 Dec 2026 10:31:52 +0800
+Message-Id: <20261221-netrani-tlmm-v2-0-c09be3da8a5d@krgm.moe>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -45,55 +43,61 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 1/6] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
-To: David Yang <mmyangfl@gmail.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- david.laight.linux@gmail.com, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
- wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
- willemb@google.com, mail@tioan.org
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-2-kyle.switch@motor-comm.com>
- <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <CAAXyoMMfu+z21JwE4UNW4NXfjgerjxfhpnhP5yRa1+cD37q4dQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNQQ6CMBBFr2JmbU2nlSKuvIdhgTCFUVtMW4mGc
+ HcB3bh8yfvvjxApMEU4bkYINHDk3s+gthuou8q3JLiZGZRUBpVE4SmFyrNId+eE1LjPbFFok1m
+ YJ49All9r7lx+OT4vV6rT0liMjmPqw3v9G3Dxfmk8/KcHFFJg3mhbycxok59uoXU71xOU0zR9A
+ FKdZIK5AAAA
+X-Change-ID: 20261201-netrani-tlmm-03145f99365f
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ SignKirigami <prcups@krgm.moe>
+X-Mailer: b4 0.15.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=995; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=qLZWPTig6r2vXEOVUiZH/JASSr6wqDk9TooHL6u3ji8=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrKI+raoVJ6o17XEwSy9P9Oa9nnLurRVx4YKSl+
+ +tIrymg80OJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCayiPqxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmPndAwAq/iRgqO8fU3tmLTIA5MJi7/HoAV5OJK
+ cImnNvl8o589K3oUTDKB/KOBNg3f2ZiMmobqS9E3rf24aEVF5ONgg068lls2Znn9gDx7uYX3pbH
+ mko+Uk5l4HJr7TkOxVLi4L8TxEzKvoqIMKFvc0LhXdtYe7GrVAFNQKba7VJ4Gl8S+TazgU54y3Q
+ qpExnGX1vrGDe3OqmNEeMLV5nlXIHC0viHuThMII4VKVGLsVwnoCZOunHafsNLxA7MysuZ/gMPB
+ NC2uVeulZCS/H6g/yM2xc8AcqE3k2M0yn9DzCk7S7z+owJWqFdhwrd77JHXNsy7oTYkeEpe8i/D
+ dZ7ZKvSJeketAFTpsus69/Z4GFC4lwuA5wtppIkdlyrBLyD3A+jUCTTswLxJrMGWH/ELt83SE2z
+ z/pFJfHcCRGHsoghwwHqrmjuxvRwEol+0/D/rFQKrOax75O6lEHtZfNcApoma3hEmMH0Y4jBdV/
+ UhcI/o86ezCQHtdqmsk245iorDBoLD6
+X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
+ fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
+Add the devicetree binding and pinctrl driver for the Qualcomm Netrani
+(SM7435) TLMM controller. The controller provides 142 GPIOs, pin
+configuration, eGPIO, dedicated SDC/UFS pins and a PDC wakeup mapping.
 
-On 12/19/26 02:30, David Yang wrote:
-> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
->> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
->> +{
->> +       if (major == YT9215_MAJOR || major == YT9218_MAJOR)
->> +               return &yt92xx_series_table[YT92XX_MODE_YT921X];
->> +       else
->> +               return NULL;
->> +}
-> I'd rather do
->
-> struct yt921x_info {
-> ...
->      u8 extmode;
->      u8 series;
-> ...
-> };
->
-> so you don't need to embed the lookup table in the code and eliminate
-> series_lookup().
-okay,will refactored in next version.
->
->> @@ -18,6 +18,7 @@
->>   #define  YT921X_SMI_READ                       YT921X_SMI_RW
->>
->>   #define YT921X_SWITCHID_NUM            4
->> +#define YT921X_AGEING_TIME_UNIT        5000U
-> Is AGEING_TIME_UNIT related to SWITCHID_NUM? Better to group it with
-> other constant macros.
-Okay. thank you.
+Signed-off-by: SignKirigami <prcups@krgm.moe>
+---
+Changes in v2:
+- Rename cci to cci_timer.
+- Link to v1: https://patch.msgid.link/20261218-netrani-tlmm-v1-0-17d3fa056367@krgm.moe
+
+---
+SignKirigami (2):
+      dt-bindings: pinctrl: Add Qualcomm Netrani TLMM
+      pinctrl: qcom: Add Netrani TLMM support
+
+ .../bindings/pinctrl/qcom,netrani-tlmm.yaml        |  144 ++
+ drivers/pinctrl/qcom/Kconfig.msm                   |   10 +
+ drivers/pinctrl/qcom/Makefile                      |    1 +
+ drivers/pinctrl/qcom/pinctrl-netrani.c             | 1489 ++++++++++++++++++++
+ 4 files changed, 1644 insertions(+)
+---
+base-commit: d84438ebdf34306bd1a2936485abacce078f8a8d
+change-id: 20261201-netrani-tlmm-03145f99365f
+
+Best regards,
+--  
+SignKirigami <prcups@krgm.moe>
+
