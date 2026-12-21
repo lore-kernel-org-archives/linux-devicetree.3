@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840658;
-	b=XM6BsLDO2f7Ce1hxznqI5f452f1xEJmgBiBVMy5E3cUXji+tTotP5V4OyD7NvEHSk4tq
-	 JbhXcN5HHtMn1nAoMMhvyW/viCk50LDJEqQXgxvLEb7OPqqIWBW45m4u8cR2wSz8XjFwo
-	 SxH34c/BEoxLdrXZpt5iKPUbjC1i1QUdJGoLdl1m5ljrgS6OlSdDBPk0CbNLzlqf7PmsL
-	 Dwz2zCQzOAX1p6xrr5COktfbNykYXt4dCI9nRdzcN7n7zRw3YleFoNJtwSs12w8qYOi40
-	 CjEw5BPDV1f2kIDCvR4DCAn4sO37Eng62nabqogoTkhNIk74bP+b4t6k+hbvV24Dy9g==
+	t=1797840697;
+	b=J/qFbhUZZQoxdVousFc1pp7cTi5srKwp/seEX34kFLIY6xkX89/kHY/tJWts8n7AjL6M
+	 TmMjvuEapxMk6DBsLxZ9bv1z/nQnOBj6O1gP20NiU7Y0EuE9y+uSlM6JiBSTnmUmy+FBs
+	 M3HB6LDFOrFYcBvaWToYZj5pxAI5ppzzYtFgUbmD9NDXKuq5+8MoZfFEIBjP8fwzsppIL
+	 7WKAWENJFaSgiDnBvjYmZFDlTANii5NDypIy0OKbUEDOGCHBNsATCbVHK6oF1+rVwKfci
+	 YG2EOdpDzCuMU/eg4/gNYxTXG7tSkUXA+TIQ/Yqo5FdO3u4weB5vyRS5R4hKba0L00A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aX4dxmtk5ChjeH+fyGn7NZbcQSCJLyFA4U9WpOYLw0I=;
-	b=WbkH+AR2QLprjsPBibfQRvNJbO2Hfvi/6Ksy1m1FfTeEZHzOlP33Gp/NaiDweRsapjTP
-	 i7oEmTNkfjEQP3odwN374IFCKobJfL3quyzcWM5VhvOuYurKekku6OXPCPaI3kNF+D5M5
-	 lAcgALHKkTwG9yCK04IOCEQ+iOa+6tr+v5UaB++dFkiY3cPOlv6dLJz8vtvHKVC08xYVQ
-	 J0z5UF8TLNGRgQ1sGbNmegAXTHunEvym5tebCzhEW59gC3NxZaRxTLTcbZDoVvyN3HoG9
-	 1VdQFWJNRdqdgC8Ut/ow7LY7TfJputH7VbMWHcbS3EfhySSvWuo4rZ2xbHH3LY+RkZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840697;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SX+dJrtRRzRO4RxdoTBnBc30zCy0HOyW4R5zdxI5A6c=;
+	b=Yj1Rlk0Ib4iEHDu92b/I7xDmx2GKoNBt5oitAoawa+Cnck3EnXnNTYnSxcQtYr6q2zkh
+	 s+wYkh9JExU51zmj7Stw9Nt6mJc/FMLsFiGG1bODk8hpH0tBBv11h99qjEZkvLgDuNVSX
+	 Fzhq/awz4syaXyZJ7QujfxZrRC8/uxs7igDz7qjLIxPBaqPOPsmAkuQbvI5E5atLmmLeE
+	 2U86qNLTXle+nzBNTCSUIbcz2nSt8iaAlJJVYNLIjz1ls5xr/accf4KOmMauJAqn9RO3S
+	 TeoPyTCSpx8MRDIyDyZahrsSeyE3lrSt5ISjHiwtbKArNUXdHGhgNxEHC0/jKZUlyxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gf4RGJAv;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksALbx+r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C326606A684
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C326606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EFB606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gf4RGJAv
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso859871f8f.3
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:10:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797840656; x=1798445456; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aX4dxmtk5ChjeH+fyGn7NZbcQSCJLyFA4U9WpOYLw0I=;
-        b=gf4RGJAv9C9NRXssSaNSLr8BtT0fVgcbzhDXNJ76FIZYR5N22f2F7QZBL+MiOAFQyZ
-         TExdqOHiaIn3udSto8SXO44T1KSf44fNVOUpRnpctMZVVsfnXceOtQbn2H6TxV8E9fin
-         d89/eA7+bSuQBj1jPs8QORCP2KZM7pNJ+RYkdcmvJshq8Uzzu7DdHmu255gLay/zpXbZ
-         63LukmkhKG8le+7b08cc73rHRQV6w1c/uW7aTXPe3ln1qZjr11ni5pUFgVQuBISLlJvd
-         0P+AykEogl8cPzxKniWY65hgWAbBUevxycLKHveRF55IG1H5a9f6GL8Xm4m3ann/x4yF
-         Qhbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840656; x=1798445456;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aX4dxmtk5ChjeH+fyGn7NZbcQSCJLyFA4U9WpOYLw0I=;
-        b=HrJCmjRtdw3LqfoubJFspl+P3Lb444zMH4eR+iXIkdMZyZytmjq5MLJTSAxR0OfZgu
-         0bL7bT7HpnJce3j0ptJY/PaqneZ/AWEBvrTEIEgKxBZ+pCjOELtluBDBE7DFuYI1wnMp
-         XB9x3jSEWpzviPMM4+8j12lnebePoFvJt4tOQlNuTw5AXIGMBW5Pt6i1u9ygDMsLhID/
-         pBmO1cjUFiB5TAhJ10+AbXWmpggE9KyZPj8Sr8D+1fioW8HnM5pJMLbUaIW6pETUOTNG
-         17bXW93OHUKh+dBg03z1rF3aFKZiPo3WBk39+1EoIM3Rdp6FsVR+vRJCOxXzbqgQrzVQ
-         NeTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBQ+anE59IPI0LtaQvsOj7+fRtZq/dJ3qQKTVqQ4EqVhg6GjrlVvgiQB29vt8/ihKo6NOAuWjmOtXV@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKJCnzsDpJESX5QgFGv/ZLsFJX4celtpLoGB94ck3d2R+55VDg
-	zxj+phNo7pG2UVDZd+Bx2ALbOgUcbFLrjAkCMVfDid4PIE9CUBlT2XZ22GpnIPh//Y8=
-X-Gm-Gg: AZFdTZc0HxA7x8g7bfWgp5NQwyJlUvtRcW34ApGV7YGWh4SWj3//29g5guxj2TlXQCl
-	Ut0jJsM4pE4iOT4g6dbEkz8J/474MDo5kIAe3Y1/jv/IlraQk4BTbf4pbdbyu9CKAoLGoXfUa8L
-	N2OLnHlQjA1B21WFTEMi1ItYtMHrZBfS/MyOSrJy0n51R1rXUtTK2zo7nkx80t3iLFSaPtcBsfp
-	7FBH9cA2bApXzdFC6OzXKQ66R6jNxumk2LmSGMn7wFpKk6tJYuvU8QWob6cOO8uZETuhhCfLGa4
-	YZfb53wyDgnXZROsOFDjF1P8Ws+55rTDhOh55N2/fi2AeNxgXXLdEbLTOsMthSDiH9AaduRl9e1
-	BmBY5JmK6CrQqSuKCJBHotGHscdieUTu5KPeifAxqFBTaxcbUJb8C85EB1bApdY0OeT8KPuKdfK
-	aV1LLCXnSfJQsV5ruuGXth7WzDcczEqpX8kDiS38NItfxeaRa6UNklHb8hcD74QPW9cBc6FHjuR
-	UJOXCMBOtIGBsabctQIta+11qzNphvfvADuPpvFnGhqNbijr8zmSlO1QsX9QBVvFrwC1tuADTpo
-	k6MNl2NzHR1Mb1bHLr/3uMELyuPwH0xkqT2gYbhJz464oXaDRQAv46bj/46MQAnBK68oO1nngOl
-	jPiCkTOUoFn+uDIDiHLJSOV1A3qTTdpK7q6sOMi5v87BBhtJsYP+48nGktNo=
-X-Received: by 2002:adf:e011:0:10b0:4ee:6878:e2de with SMTP id ffacd0b85a97d-4eef349f648mr7277556f8f.5.1797840656115;
-        Mon, 21 Dec 2026 00:10:56 -0800 (PST)
-Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm15887079f8f.17.2026.12.21.00.10.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:10:55 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:10:53 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: lgirdwood@gmail.com, krzk+dt@kernel.org, lee@kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org, broonie@kernel.org, 
-	andre.draszik@linaro.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] regulator: Add support for Samsung S2MPB02
-Message-ID: <ayjeziTgMdfidFoG@monoceros>
-References: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
- <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksALbx+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2D501F000DA;
+	Mon, 21 Dec 2026 08:11:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797840696;
+	bh=SX+dJrtRRzRO4RxdoTBnBc30zCy0HOyW4R5zdxI5A6c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ksALbx+rEQZMJi1k583N5s4W0JlP8gt41qSvDgWwk0IoR2iGc6b7YQIs/zsh9QHLB
+	 OVqMDEPeycwBKK6yalmuXs6+QMQFMCE8i+sZsrsU2GXTlQqCXHMzNBCDuvmBv/kygx
+	 N4kWr7f+bjoC0tW5SA6+0SvMumkkz4veXMLo4B+Aaa48c2gSjRi0BEfsBLWBZ+cnfR
+	 P8Tqoe3mHNp4MnD5ZpIqkhmUFtNXHTxw6LoIt4ZMHxUkBZfCdUdqdzXnYZfQ78fbCx
+	 3jhfqNIowkzLmoOAoghFB/flJKJLaoLdvbxgRmp2SiGpiZxTrv2sqEG2xoeOeH6yOe
+	 LlGUrCG7rRD9Q==
+Message-ID: <sashiko-outbox-281187@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/5] power: supply: max17042_battery: Report the Age
+ register as state_of_health
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+ <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,45 +61,77 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="72ochaaup7okub2b"
-Content-Disposition: inline
-In-Reply-To: <20261220-regulator-s2mpb02-v2-2-cc370e902cb4@gmail.com>
+Date: Mon, 21 Dec 2026 08:11:36 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] power: supply: max17042: clamp Age percentage to 100 for
+  state_of_health
+- [Medium] power: supply: max17042: hide state_of_health without current
+  sensing
+--
 
---72ochaaup7okub2b
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v2 2/2] regulator: Add support for Samsung S2MPB02
-MIME-Version: 1.0
+commit d91032aa8819ac4d40afc9a244af17ed822d3d4d
+Author: Erik Peterson <emcp@enser.io>
 
-Hello,
+power: supply: max17042_battery: Report the Age register as state_of_health
 
-On Sun, Dec 20, 2026 at 02:54:31PM +0000, Jiang Tianyou wrote:
-> +#include <linux/i2c.h>
-> +#include <linux/mod_devicetable.h>
+This commit exposes the MAX17042 Age register as the
+POWER_SUPPLY_PROP_STATE_OF_HEALTH property in whole percent.
 
-<linux/i2c.h> is good enough to give you of_device_id and i2c_device_id
-without all the build dependencies that <linux/mod_devicetable.h> gives
-you. So please drop the latter.
+> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
+ly/max17042_battery.c
+> index 3acf09b3e2985..fd67fcd2b6e2a 100644
+> --- a/drivers/power/supply/max17042_battery.c
+> +++ b/drivers/power/supply/max17042_battery.c
+> @@ -111,6 +111,7 @@ static enum power_supply_property max17042_battery_pr=
+ops[] =3D {
+>  	POWER_SUPPLY_PROP_CAPACITY,
+>  	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
+>  	POWER_SUPPLY_PROP_CHARGE_FULL,
+> +	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
 
-Best regards
-Uwe
+[Severity: Medium]
+Should POWER_SUPPLY_PROP_STATE_OF_HEALTH be exposed on gauges without
+current sensing?
 
+Listing it here keeps it in max17042_no_current_sense_psy_desc, which only
+trims the last two properties.  When chip->enable_current_sense is false,
+max17042_probe() puts the gauge in voltage-only mode where FullCapNom
+learning cannot run, and MAX17055 skips programming DesignCap.
 
---72ochaaup7okub2b
-Content-Type: application/pgp-signature; name="signature.asc"
+Userspace would then read a static default value that never reflects cell
+degradation.  Moving it to the end of max17042_battery_props[], excluding
+it from max17042_no_current_sense_psy_desc, and returning -EINVAL in
+max17042_get_property() when !chip->enable_current_sense would avoid this.
 
------BEGIN PGP SIGNATURE-----
+[ ... ]
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso3wgACgkQj4D7WH0S
-/k4aUQf+ICjWrqWIP4hbv/a6QwIUcWGbgfhlyWc9YjfFSI/zuN/7xc/obX8cJADQ
-kOiHfrJBgstYpsotZC51rGjMPKyTi4XYozs/czO9sHVpVIPni6LxhQmQE9oA8v/4
-gyiSgsI6QWGjaTSmK88/E/pavoZx0qGXp9vfmO6EofYcKNcmiG8Z3+b00cJQ1eva
-dI7+lMb1jIQhajEBPpADdKyd9sNmSIY5JQj7vxgJ/6FQIHZuFgRJK9tWp8W6Cmus
-909rewUmuBzMy9tVrmcAGPOpV8X796DVL6Jhdl5295EuapqLHywOhHmlOwyEe3Th
-nblb0b49tMO+k/jWkjiq3dWYNrhuGg==
-=wj7/
------END PGP SIGNATURE-----
+> @@ -392,6 +393,14 @@ static int max17042_get_property(struct power_supply=
+ *psy,
+>  		do_div(data64, chip->r_sns);
+>  		val->intval =3D data64;
+>  		break;
+> +	case POWER_SUPPLY_PROP_STATE_OF_HEALTH:
+> +		/* Age is a percentage, 1/256 % per LSB. */
+> +		ret =3D regmap_read(map, MAX17042_Age, &data);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		val->intval =3D data >> 8;
+> +		break;
 
---72ochaaup7okub2b--
+[Severity: Medium]
+Can data >> 8 return values above 100?
+
+MAX17042_Age spans 0 to 255.996% and is not capped in hardware.  When a
+fresh cell's learned FullCapNom exceeds DesignCap, state_of_health will
+report values above 100, violating the 0 - 100 percent ABI documented in
+Documentation/ABI/testing/sysfs-class-power.
+
+Clamping with min(data >> 8, 100U) would keep state_of_health within the
+documented range.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-max1704=
+2-v1-0-90ae61a26cc5@enser.io?part=3D3
