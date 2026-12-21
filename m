@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840714;
-	b=PJzMC9h5Qnh3JJUSc617Ki1p97xH1eTuTfhA0eQB9vf1ZEHL6EJ7WSVJNjbjGGCeK5Fb
-	 XztqTI3t/j3QuBdEpYPljRdExIJlKBu1Rzs8jNEeIkfRgMkRyU56nbCgsSdZn0dz+55d2
-	 3a+vmm89V7moK1GWVhlN0bxj65n2ZUDNe2QIFe1EZS7UyodmAJnLFbniv9ML8LrbIDOch
-	 4Z45zIrbnN3AsfcISfS8KfNySffTVElQFbuKiZTRe5EClz1svHNCUjhiO+RKqEfHD155f
-	 5dZxY0SZyio5qZfsBni73n2lx8zY9JjKGwbxXXWD4ChYcsHhNPMwVeNajxhzO3MbGqw==
+	t=1797840841;
+	b=HGq04vhCbSeog7Xmy4BhOEHqdEGcoaAmMg0K1VUF2hDgLyrsxPEVlxDxiRztud/PXKA7
+	 yU3Pl1w4z3cpK8AY+mH8zZMt//YE7zw6Yl88tIYR2toPNyAgZl1bIbpUCmTx5f5oYBpeQ
+	 39XFdhF3yIo+SJzYoQstGOxi8adX8Bmlcrgdsv3XYAiX3SGOwHv0JMxzL0cAt4E1YRFJh
+	 diP1AG+vgozIhNH0geFUzSKZB2S1xffkrRnxgtDEmA2wTdPRhLFkArDZ1X8P4lpdGAeBd
+	 BGmSgA6vjS3CeidKWiVuPStHH8hjrM67ReTdUoURNNK9ORC85DMRCUdIOGBXXCF5Z8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jeghcJACTix0GzOVbwuTyJvMf9ydbf4Ttj739V+lGKc=;
-	b=dm1Yu6tg+lal1a42VxKkuXRS9WHXJ4+QHvo8XDPKE3VhSzLlvb6se+jLb9naqP8WvwCG
-	 tp5vCtDMPJmknDvFb8UXJpVnt4AXcxH2I/ETsXOMXYmDPUjplQkh0pyblWFBl0jRgwesO
-	 sFQEZNS2lniMkxpZsV92smz4O55JRlKMNShTx2j4n4F27EOJ4lDD89jalubcXr0YVA4yA
-	 +YRJY1Y5o6GP7UNXy+kTOWfWEoPGPVHKIsz7DP0mMzU7nH+oQs7AJKKS5wfrhjY1LVP9X
-	 Grpzrwi5QmCsrz0tyhiC80Hhao0yYrFytUOz65GlqvmMEgZzIv8+PIzO5097zB2DFXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840841;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3/VpqMH3IYk6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=;
+	b=oizzKFN7l8BcwQDzrJ1viguChc4eIQsYglv34vIbY5RU6ZYK9bEl7YjXpeQ6yiwLrUaD
+	 ks+FMnIGdBit4ZwHi1VQ/JcKAxYNCclVxsQ9YBGGQ2zsRCyeQflNYAs8o9EB/1mwMDy4c
+	 d/7dj0SKSM8Xighp6Xcs84wbnwdQm8os0L4XqORO3NjdB/3pQ4bFMKTfMIRjYpaeWYJPK
+	 7cQfwdftl02WNzwwD/4QTDmIOFxudr/nPGBZWXq+VJY+tLb2pdec+q8Y9MPC9iTjtR7D5
+	 nutLwCxkpdIiW2IjMuD8zhlNMRnpQN0XK6hnCDaveuxO2GbePlHGmV/kMKpUPee8xuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jtbnuPWg;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0EE606A339
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0EE606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="a/MMfwAb";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BC1606A31A;
+	Mon, 21 Dec 2026 08:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jtbnuPWg
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eeeb4fbd5aso927857f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 00:11:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=a/MMfwAb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797840712; x=1798445512; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jeghcJACTix0GzOVbwuTyJvMf9ydbf4Ttj739V+lGKc=;
-        b=jtbnuPWgoGMM5TrlmDqZbKKq3tbr3XqVAzbYNrx8N9HdfVncN65vkoHXUJG5nuE6c+
-         Ik6vk2FhBnEHw3PLCkY6QJLh2ZRCypnGvfvToSDleNofm89EUlWZ9WQXgYHLbUFWQk+b
-         FyUIzjHXnKhYmrCs2yj06iZ/MzodeWGgM7IXFTOdy/q5eOzLJns3GoFxuVGjIpDQswk7
-         9batiWjhlCvdGF1F3ullolIki8cpoUnx/LjndNh9Y5EW6V4Oe3VZne4L6CHXldWiMPwM
-         JQ1CYonoX1s8lTBmr+lEWX/rF5d3eikbBSknfVbQAuxXd2T2D3G2alDl+122mfsRwBLZ
-         jjIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840712; x=1798445512;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jeghcJACTix0GzOVbwuTyJvMf9ydbf4Ttj739V+lGKc=;
-        b=Fpf1Y44WOvwPqKSRyIfFYUQvwMqwUyjp2MypCFICatHMtmQWip90LsBLKLeHfVWCrQ
-         5gtg8PdcjpvplOOzdZe91IfZyOOIFuvfvBDORrM5lDmqTt2jm1jdri6dZTdiTUHZO/0g
-         JdrrLpz9izhjVlrEpTpKTeGd+i8OcTdFQOWFA/sdpnLjX6iUtw1FyYP0RVOqpPsjKFH2
-         CB0EVD2xBcTSaDaIM2d0IXIYrFSLSprO9rzFItFIk/HoPoCepQ3kvk8dwhaU6s+bfy6Z
-         OCfAVPwn2Yc7nZauqlnLaj02lPdipd+wDZTgaVdv80Ofsocb7K81JTFDvYRgWvlVTARl
-         OrHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpDEyFcGxApbWgrxO0TX3U9XKJVSA3iKv2aQDbQeaoevKvorxtBn30mKCbeussxNSWr2pjM6MLFfDK@vger.kernel.org
-X-Gm-Message-State: AB4q+uHc1biu3icCEFO2uxl/nuxHUEglQ9c8hvSgA6Db5uyD53x4SVk4
-	YUSuoKgGvVDLwXeZqQNvvRS7KgTqLvv4UXcJWiwpo44VF9erm1ioIFdAlvz0/qcjfq4=
-X-Gm-Gg: AZFdTZdzp6/1GlVEJKmkp1fr5qYCraXr5kxo0T4FciVdqdbVu1wB1i7SzfpumdGLwaK
-	E4Jc8LlLgG1XN5F1bJR8Udl4bir0mZVADPu5YKarD2oBOnEw1VPIKJrXW+tVn1zkLuJ4batZyEJ
-	m8UWGFHtutz2XTv4fUE6U/HkJqzvqXpxFchpiK/tuozPidWAdo77Yv+tkRY/wtCiuDPJ67o+CmP
-	nUJZ+IOYfcNKI0CkzvUv7A5IzKYeQacSDwOx2xIZqNUGvGphCD9uXD5ShRu4KkvESU4dRvKJ3LT
-	b8yVSlMUF0Wl9DKhZcv6/wlg7Yng6xq/Sirkl5wN62m/jz+MPxDW2gIT1tuvsBtGr++XVlRLZto
-	bcYtBGIvxSKjA7iLaI56FvdoOk4cpxNGUOcgPY9jmLiZV2eHv17qd7Jq/VtInzgUZQZdh8rhc4X
-	Iwp7nGV9bX3MXmrdnJFoq1IIIdJFdIfRMwGUkAFIadM22rzPw57CxVukIue/NC3yZYtr1J7QKRQ
-	K011mFWw81HALVp+yq3nzFRA9aVDYYq8UHfHYTgv5Aog2j+XjhUqtifs7Ts+92CvJGUpofJk05p
-	Hsbxq4Sn3plkeSmw3JdwlO1uCOVwVbtTiIyaPBtDTC50jPV/NScvOlXloc2zdNFtkL1CYcNXaEr
-	c4TBtTPGwK6AmHQORD1TZ83ONjjPSNQJEDXCwIg==
-X-Received: by 2002:a05:6000:454c:b0:4a7:45a2:ec26 with SMTP id ffacd0b85a97d-4eee300ead6mr7098429f8f.16.1797840712430;
-        Mon, 21 Dec 2026 00:11:52 -0800 (PST)
-Received: from localhost (p200300f65f125a08249dda7ed5574628.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:249d:da7e:d557:4628])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm15892303f8f.17.2026.12.21.00.11.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:11:51 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:11:50 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: broonie@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	lgirdwood@gmail.com, robh@kernel.org, perex@perex.cz, tiwai@suse.com, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
- amplifier support
-Message-ID: <ayjfFXHJhty0ZD61@monoceros>
-References: <20261220-asoc-max98505-v2-0-a411258c5f93@gmail.com>
- <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=3/VpqMH3IY
+	k6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=; b=a/MMfwAbyMGOkSGEL5FX2qxXai
+	WtDlcV0a/cmj36ZtYOr2hqCp86vZtiKnPKX1Zcv2pN50bTUK1jaiCvv50+DCQ+OG
+	P68l8R3lI+cUejaaucm5d0Xjh8mdzYaA0qRCQtHC4dxvD1L5JimKbmUkeRs2IXBv
+	xPzVSYeSMREhgLFmg=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAnqz++3yhrYAKFAQ--.4111S2;
+	Mon, 21 Dec 2026 16:13:50 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abelvesa@kernel.org
+Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+Date: Mon, 21 Dec 2026 16:13:50 +0800
+Message-ID: <20261221081350.822168-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -100,45 +63,60 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ohs53ejerz6lfydk"
-Content-Disposition: inline
-In-Reply-To: <20261220-asoc-max98505-v2-2-a411258c5f93@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAnqz++3yhrYAKFAQ--.4111S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7urWkWw1UZr18Cr4xXr45trb_yoW8Jw1Dp3
+	ZrAr4xGw4kGF18J3srt34093sxuan5GrW3Cr1DA342krW3Ar9Ygr1ftws2kF4jya93Gw4S
+	gFsxXr9Iya1kA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF
+	04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r
+	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
+	r41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr
+	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8fpnPUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREIB2soZSZcOwAEs8
 
+The iris codec is wired on this board and the signed firmware
+(vpu35_p4.mbn) is available from the stock firmware, so enable the node
+like sm8750-mtp.dts does.  No firmware-name override is needed as the
+driver default name matches.
 
---ohs53ejerz6lfydk
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v2 2/2] ASoC: codecs: Add Maxim MAX98505 speaker
- amplifier support
-MIME-Version: 1.0
+The GMU keeps the sm8750.dtsi form (gmu@3d6c000, reg 0x03d6c000/0x32000)
+with no board override: the a6xx gmu driver derives its mmio offset from
+the GPU base, so both the vendor 0x3d37000/0x68000 and the upstream
+mappings are functional, and the upstream one is kept.
 
-Hello,
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
 
-On Sun, Dec 20, 2026 at 02:54:15PM +0000, Jiang Tianyou wrote:
-> +#include <linux/i2c.h>
-> +#include <linux/mod_devicetable.h>
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-<linux/i2c.h> is good enough to give you of_device_id and i2c_device_id
-without all the build dependencies that <linux/mod_devicetable.h> gives
-you. So please drop the latter.
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..c462ec82a76c5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -61,6 +61,10 @@ &gpi_dma2 {
+ 	status = "okay";
+ };
+ 
++&iris {
++	status = "okay";
++};
++
+ &qupv3_2 {
+ 	status = "okay";
+ };
+-- 
+2.53.0
 
-Best regards
-Uwe
-
---ohs53ejerz6lfydk
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmso30QACgkQj4D7WH0S
-/k6HKwf/SW6wmZpkJLNGNy8m4VTDkH8i7KvvDG4qwWNgJMCeztSLzSpAR0Jxsgfs
-p5LRw4ZUZA+R4WIWSiFwuAMNevgBQU+n6gebjO6b7of+fsDuQ1B8CVK+OE2c3dsr
-8BDVAcnzjZqj7Tbx9gNBrILtz8Q3s7xOhw5Qn2XvCNux3wVrtGCekhJXzEmKvX7J
-N1j2qJzVcRVzCV7xxVD2nPLpNOYp1EpSIvWWkj97EqXgi2mzUuqlEMrcRB27Jw/E
-5dJIH6B5tYrgvz3dhwseBQdic812FO4BsVBeTXIGNvWDJpgi3qH1eyzttVmKalX0
-IrtSLQS6X+If9nsRDoF9O5scXK39uA==
-=rQ3C
------END PGP SIGNATURE-----
-
---ohs53ejerz6lfydk--
