@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872458;
-	b=ws3BSiJyvpM3Tstzczn4MVIeAfefglMnn1PwZSrMN0d6NJpntOj1m9k01eahmX6jhIyH
-	 bC/QyFsXm84q7PoKCrRIYHcPiyiI91J9JcVSNO2zii0Tb7WCdV4dIheyxxW4nrSynrzrQ
-	 01C1/Kchs6BOfzfojGTTrCRLSy5raxxCaJw8xYOZca5tdH9eNy3Wzdhqu2YtaNDptg1J8
-	 iCBnpzXmIfUNYJE1YGwvxtZNTb5/lnUJaX4F0GpsENil+wgPXxZNFNXahRR8j5tDSER3u
-	 aORF585JQiShim3smSHpoln356fBbZAc9eP/p+dDbM35S1GDWLJeRg2dsNB7ddUZQOw==
+	t=1797872709;
+	b=U9vA+SRoXVJH6LPsnWG/ZkAvnuMi/3hXy1y0jDtj+XfT0Y+Rwjr1FRMS2MOljVnFg7zT
+	 6CDs+kPkUZ4sxaGALl0XfAlqdh+vU7hheK7nizvUlCmzEsTYRtlEJPlbOQIr7Ll4PZIXV
+	 drCRmhl4Kkw5pAbNtpbhl1ikmZUNU331pTb8pDk8n8e6akmdXGI5gKAkaRTdTwk+WGhgJ
+	 DMqsK92sJDszimyiCRnS2hWnl+KWlfScQCa0zLTcX74kSHy5UmNv967OFqg3+ki6nxwJb
+	 78dCCgp2lwLAaYZghcEX9Thui+k3A1ghixImVKMrMxUxyQ2Q/h7jmwuPoH7ZPCGlb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872458;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=p1KAFgUPP3lm4eehgou3PMR47jBxni0CCKHT1xvdxys=;
-	b=qMILdFUJLWe/z9HnWK/Si7z9+/q9Avwn6HMt5FEcp0XXhQCqVDmjTqsHNcQnkdtSRoSx
-	 0VPnPK9B5aNje0bnVgwcAueZgQl35ZWNBTsJLv13u85xOer4qT6DFCs0qZu+4O7sFHbCh
-	 64JgJJ2RDp8Xky/CiIhW8xvKUyStziQBXj32zkBl8gxCrqN3LIu5CEKHVGNM5ubg9XDz8
-	 +e+nleDJ1FyjCWs1SfhK3R6SUihe2sjV4zGF1LupMlIIky6INB7miHXIyeHG4Sz7Jm7hU
-	 0aNoSz1tXKYr+B0y1lrZqG9HxoEOZgiJv5tI8QIZw8desAGZ2m+Z+TjtGxFj0rPjWXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872709;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
+	b=2hWR0Amk1Y45t+DibKe4eA+nyUX7ENnxofw2TKwbyOqSTtb4yus7MoVUeIokK+CGxN81
+	 Th6ysLFLFbovIwypYsbJn+XH2woO6jFfsdoWrBGjAEBmw3V3WdapFmy57y6LEz/tJWi2v
+	 iKpo/9FfbqDHi6n78Ha/vxwk/qNSjXkwqbjOi7kegYXm/yYSqKQqkIps0UcLmNJeOlz+k
+	 AfGqwK1wcR6QKvC+p1rqNR4NroeP2C2FGkya8N2qTCAX6Gr40VKhkSV2owiviX41wrtOE
+	 dttoz+pujWBlzwE2LiTxUDjgPv3Rk+dsFUyn552o0jbWFc5EZt0qgUj47wDuEQjO1aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gDYXVASh;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A58606A330
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:00:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A58606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06A2606A31A;
+	Mon, 21 Dec 2026 17:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gDYXVASh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 6E0871A1B86;
-	Mon, 21 Dec 2026 17:00:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3383660360;
-	Mon, 21 Dec 2026 17:00:55 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AA7FF103C1D12;
-	Mon, 21 Dec 2026 18:00:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797872450; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=p1KAFgUPP3lm4eehgou3PMR47jBxni0CCKHT1xvdxys=;
-	b=gDYXVAShYkm8IjIKKB1eJLeLN+wZ369mT+kraGc+9W1EHWh/Lk42rbvblkGer0ViEbDcQ8
-	Jt4hMUD0ebF4HkW9swk7sJNpdhjQWxg7ZmJysn1tnOVBWqBzgwOsC8QXP3jvlW2RxtgCmo
-	IbQe5tlzEv+iRX3bm8E4WU83PRvQmQlRB1DCkmMyoGjtOTdz3pYuz8U1pssPIiw194FTJD
-	nspf49t+SA1QmjqVbNOHROP/mkchohk79ynmc0Zys73igo9ZpjarF0PUO3KdaJ1Uk56cVl
-	uAhkihN9U9X/W0zwlCrRhDcQFz1e1kTjPDsPiqKr4yI8diKbWiuVkCKjgCWzpQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject: Re: [PATCH v3 19/21] phy: cadence-torrent: rewrite Torrent PHY driver
-Date: Mon, 21 Dec 2026 18:00:47 +0100
-Message-ID: <0YL6t-BwRnO7cLmLWsdung@bootlin.com>
-In-Reply-To: <sashiko-outbox-261897@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-19-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261897@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdVvv+DT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A88C1F000D9;
+	Mon, 21 Dec 2026 17:05:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797872709;
+	bh=Jh9QK8ttG3dxtmuuLLwcqHso6lGiUkF8g7EOY6SxCMw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mdVvv+DTy+0naWeSJ1lK7aeM+FtRp3gnVU3n0EyJhDr4BFaMur3vqxNWgzTS+ocPh
+	 FFuOhc0ejhJI+XSHhb7Re+7zhHKtOOpt6HhhrJks2IKx/HVAPIag8E0o7/HlXwzsbd
+	 GtRzSnSenY5wii/LpdmFk0D5dCbHOVFrKdP3X12hiZqmUtK0hiTuwhrpCsBkD6REmC
+	 8cKKaQXGUFP9iVTR4QLyjV33Njckx6UCn0O08+ovvk5UgDCRiYx2RcPu4CAj5ihZnN
+	 fqjYfdYKWz+vogqSls8CNqWPzClt9VtkDF9vPu4A4f4MRov7YSJ5QQcvln+ofyX984
+	 PIqK6qQx+1/tQ==
+Message-ID: <4f85a9c4-8ee9-4253-b37f-cbd24ea16d7a@kernel.org>
+Date: Mon, 21 Dec 2026 18:05:02 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -72,253 +51,118 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+To: Joshua Crofts <crofts@kernel.org>, NanamiKite <nanami@yosoro.hk>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+ <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+ <20261221-arcane-termite-of-prestige-81caa6@quoll>
+ <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+ <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+ <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+ <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
+ <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
+ <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+ <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
+ <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
+ <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thursday, December 10, 2026 at 8:13=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [High] phy: cadence-torrent: wrong PLL for QSGMII rate 1 in
->   tp_link_cfgs
-> - [High] phy: cadence-torrent: wrong DR VCO cal count written to PLL1
-> - [Medium] phy: cadence-torrent: DP runtime SSC state lost across
->   suspend/resume
-> - [Medium] phy: cadence-torrent: tp_ref_clk_init() checks each clock
->   against all links
-> - [Medium] phy: cadence-torrent: tp_find_link_cfg() skips std swap when
->   clk1 is set
-> - [Low] phy: cadence-torrent: original Cadence copyright and
->   MODULE_AUTHOR removed
-> - [Low] phy: cadence-torrent: stale fractional_mode on unused PLL0_MODE1
-> --
->=20
-> commit 35a4b197539e0860b64ed473cfd6b427b7ced93b
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rewrite Torrent PHY driver
->=20
-> This commit rewrites the Cadence Torrent PHY driver to compute PLL,
-> reference clock, and lane register values at run time instead of looking
-> them up in static per-configuration tables. It also detects the PHY
-> revision and process technology from the identification registers.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 5b159aa156337..eecdc4b49c473 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -2,7 +2,7 @@
-> >  /*
-> >   * Cadence Torrent SD0801 PHY driver.
-> >   *
-> > - * Copyright 2018 Cadence Design Systems, Inc.
-> > + * Copyright 2026 Mobileye Vision Technologies Ltd.
-> >   *
-> >   */
->=20
-> [Severity: Low]
-> Should the original Cadence copyright notice (and
-> MODULE_AUTHOR("Cadence Design Systems, Inc.") at the bottom of the file)
-> be preserved alongside the new ones? Substantial original Cadence code
-> remains in this file, including register definitions,
-> tp_dp_vltg_coeff_table, DPTX helpers, and refclk provider callbacks.
+On 21/12/2026 17:50, Joshua Crofts wrote:
+> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
+>> On 21/12/2026 13:00, NanamiKite wrote:
+>>> On Mon, 21 Dec 2026 12:38:44 +0100
+>>> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+>>>
+>>>> It is a completely standard requirement, mentioned on the lists many
+>>>> times already, one of the easier ways to fulfill the known identity.
+>>>
+>>> As an alternative to a keyring signature, my public record under this
+>>> handle and email is on GitHub (https://github.com/NanamiKite), with
+>>> public projects and upstream contributions to Hamlib, libwacom, and
+>>> the kernel.
+>>
+>> This does not solve any "known" aspect of identity (or rather
+>> "unknown"), at least to me.
+>>
+>>>
+>>> Does this suffice, or what non-PGP alternative would you accept?
+>>
+>> Whatever makes the identity known to someone from the community. PGP is
+>> the easiest thus I proposed that one, but people also meet and verify
+>> others identity that way.
+> AFAIK this is probably the first time I'm seeing someone request a PGP key
 
-Yes, since this is no longer a full rewrite from scratch, I will preserve
-the original MODULE_AUTHOR and copyright notice in v4.
+Then go read archives for responses from people for pseudonymous patches...
 
-> > +	{
-> > +		/* PLL 0 M0: PCIe (No SSC), PLL 0 M1: PCIe (No SSC), PLL 1: SGMII */
-> > +		.std0 =3D STD0_PCIE_SL,	.std1 =3D STD1_SGMII_1G_5G_US,
-> > +		.pll_freq =3D { PLL_10_00_GHZ, PLL_8_00_GHZ, PLL_10_00_GHZ },
-> > +		.phy_pll_cfg =3D 0x0003,
-> > +		.pll_clk_sel =3D { 0x0601, 0x0400, 0x0601 },
-> > +		.xcvr_diag_plldrc_ctrl =3D { 0x0012, 0x091B },
-> > +		.xcvr_diag_hsclk_sel =3D { 0x0000, 0x0101 },
-> > +		.xcvr_diag_hsclk_div =3D { 0x0001, 0x0003 },
-> > +	},
->=20
-> [Severity: High]
-> Should nibble 1 (bits [7:4]) of xcvr_diag_plldrc_ctrl[1] and
-> xcvr_diag_hsclk_sel[1] select PLL1 here (0x099B and 0x0111 instead of
-> 0x091B and 0x0101)?
->=20
-> For PHY_TYPE_QSGMII, wiz_mode_select() selects LANE_MODE_GEN2 (rate
-> index 1), and the previous sgmii_pcie_xcvr_diag_ln_regs table routed
-> nibble 1 to PLL1 (0x009B and 0x0011, matching the STD0_USXGMII +
-> STD1_SGMII_1G_5G entry). Routing QSGMII to PLL0 instead of PLL1 is a
-> regression on boards pairing single-link PCIe with QSGMII (such as
-> k3-j7200-common-proc-board.dts), breaking QSGMII when PCIe transitions
-> to Gen3 or runs independent SSC on PLL0.
+> from someone with a "known identity" instead of a legal name in the SOB (then again
+> I haven't been around a long time). There were a few patches in IIO that were
+> applied only after a Google search of the user's name and their name popped up
+> in other projects, github repos etc.
+> 
+> If NanamiKite already has commits merged/queued for mainline, I think this point
+> is moot?
 
-LANE_MODE_GEN2 (rate index 1) is for SGMII at 2.5Gbps.
-These are the recommended values provided by Cadence "Torrent
-Programmers Guide" spreadsheet. Also this was tested on the TI board
-using k3-j7200-common-proc-board.dts
-
-> > +	/* Configure SSC for PLLs */
-> > +	std0_ssc =3D (std0->ssc_mode =3D=3D CDNS_SERDES_INTERNAL_SSC);
-> > +	std1_ssc =3D (std1->ssc_mode =3D=3D CDNS_SERDES_INTERNAL_SSC);
-> > +	tp_data->plls[PLL0_MODE0].ssc =3D std0_ssc;
-> > +	tp_data->plls[PLL0_MODE1].ssc =3D std0_ssc;
-> > +	tp_data->plls[PLL1_MODE0].ssc =3D has_std1 ? std1_ssc : std0_ssc;
-> > +
-> > +	tp_calc_pll_fb_div_modes(tp_data);
-> > +
-> > +	for (u32 i =3D 0; i < TP_NB_PLLS; ++i) {
-> > +		struct tp_pll_data *pll =3D &tp_data->plls[i];
-> > +
-> > +		pll->fractional_mode =3D tp_is_pll_fractional_mode_required(pll);
-> > +	}
->=20
-> [Severity: Low]
-> Can this leave fractional_mode set to true on an unused PLL0_MODE1?
->=20
-> For STD0_DP, PLL0_MODE1 is PLL_UNUSED (freq_khz =3D=3D 0), yet when DT se=
-ts
-> CDNS_SERDES_INTERNAL_SSC on std0, tp_init_plls_data() still sets
-> plls[PLL0_MODE1].ssc and fractional_mode to true. If DisplayPort later
-> disables SSC and switches to an integer-mode rate via
-> tp_dp_update_pll_freq(), tp_calc_pll_lock_tmr() checks both PLL0_MODE0
-> and PLL0_MODE1 and programs the 10000 ns fractional lock delay timer
-> instead of the 1500 ns integer-mode timer on 7nm/5nm nodes. Skipping
-> PLLs with freq_khz =3D=3D 0 here avoids the stale flag.
-
-In v4, tp_is_pll_fractional_mode_required() will return false if
-the PLL frequency is 0 (PLL_UNUSED).
-
->=20
-> > +	/* Check if PCIE_SL is used with a reference clock of 100 MHz */
-> > +	bool pcie_sl_with_100mhz =3D (ref_clk_hz =3D=3D 100000000U) && (std0-=
->type =3D=3D STD_TYPE_PCIE) &&
-> > +				   ((std0->flags & STD_FLAG_PCIE_ML) =3D=3D 0);
->=20
-> [ ... ]
->=20
-> > +	/* VCO cal PLL clock counter start */
-> > +	if (!pll->ssc && pcie_sl_with_100mhz &&
-> > +	    ((tech_tag & (TECH_TSMC_5 | TECH_SS_5 | TECH_SS_7)) ||
-> > +	    ((tech_tag & TECH_TSMC_7) && (rev_msk & REV_MSK_R200P)))) {
-> > +		/* Special condition */
-> > +		val =3D 0x3DDA;
->=20
-> [Severity: High]
-> Does this write the 500 MHz DR-mode counter value 0x3DDA to
-> CMN_PLL1_VCOCAL_PLLCNT_START even when PLL1 is in 100 MHz FBR mode?
->=20
-> When single-link PCIe is paired with a second protocol,
-> tp_calc_pll_fb_div_modes() puts PLL0 in PLL_FB_DIV_MODE_DR (500 MHz)
-> but PLL1_MODE0 in PLL_FB_DIV_MODE_FBR (100 MHz). Because
-> pcie_sl_with_100mhz does not check pll_id =3D=3D PLL0_MODE0 or
-> pll->fb_div_mode =3D=3D PLL_FB_DIV_MODE_DR, programming PLL1_MODE0 at
-> 100 MHz without SSC on TSMC-5, SS-5, SS-7, or TSMC-7 (rev R200+)
-> writes 0x3DDA instead of 0x0C5F. That 5x mismatch breaks PLL1 VCO
-> calibration and prevents PLL1 from locking for the secondary protocol.
-
-I have verified, and this is the recommended values provided by Cadence
-"Torrent Programmers Guide" spreadsheet.
-I have checked with the following condition:
- - TSMC 5 Rev130
- - PCIe_SL + USB_US
- - External reference clock freq of 100 MHz
-
-The driver follows the logic provided by Cadence, so I am considering
-this remarks invalid.
-
-> > +	/* Reconfigure registers associated with link rate */
-> > +	ret =3D tp_dp_update_pll_freq(tp_data, link,
-> > +				    (link->std_idx =3D=3D 0) ? PLL0_MODE0 : PLL1_MODE0,
-> > +				    dp->link_rate, dp->ssc);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	link->bit_rate =3D dp->link_rate;
->=20
-> [Severity: Medium]
-> Is the runtime DisplayPort SSC setting lost across suspend/resume?
->=20
-> tp_dp_configure_rate() saves link->bit_rate, and tp_dp_update_pll_freq()
-> updates plls[pll_id].ssc, but standards[link->std_idx].ssc_mode is never
-> updated. When a consumer such as cdns_mhdp_link_training_init() toggles
-> dp.ssc via phy_configure(), tp_resume_noirq() -> tp_configure_links() ->
-> tp_init_plls_data() overwrites plls[].ssc from the static DT
-> standards[].ssc_mode, causing an SSC mismatch between the PHY PLL and
-> the DisplayPort link after resume.
-
-In v4, the rate and SSC configuration will be saved by the new utility
-function named tp_dp_save_rate_cfg() to be able to restore it during
-resume.
-
-> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> > +		if (!tp_is_ref_freq_supported(tp_data->links[i].type, ref_clk_rate))=
- {
-> > +			dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
-> > +			ret =3D -EINVAL;
-> > +			goto disable_clk;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does this loop reject valid dual-refclk multi-protocol configurations by
-> validating each PLL's reference clock against every link?
->=20
-> tp_ref_clks_init() calls tp_ref_clk_init() separately for refclk (PLL0)
-> and pll1_refclk (PLL1), but the loop checks ref_clk_rate against all
-> entries in tp_data->links[] regardless of which PLL clocks each link.
-> For example, in a supported STD0_SATA + STD1_USXGMII configuration with
-> a 100 MHz refclk and a 156.25 MHz pll1_refclk, tp_is_ref_freq_supported()
-> rejects 156.25 MHz for SATA, causing probe and resume to fail with
-> -EINVAL. When pll1_refclk is present, each clock should be validated only
-> against the standard(s) driven by its PLL.
-
-The driver mirrors the logic found in the "Torrent Programmers Guide"
-spreadsheet provided by Cadence. This is not a regression compared to the
-previous driver, so there is no issue here.
-If the logic in the spreadsheet is wrong, we could improve it in a later
-series.
-
-> > +	if (!link_cfg && !tp_data->clk1) {
-> > +		link_cfg =3D tp_find_link_cfg_from_standards(std1, std0);
-> > +		if (link_cfg) {
-> > +			/* Swap the 2 standards */
-> > +			swap(tp_data->standards[0], tp_data->standards[1]);
-> > +
-> > +			for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> > +				tp_data->links[i].std_idx ^=3D 1;
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does gating this fallback swap on !tp_data->clk1 reject valid
-> dual-refclk Device Trees when the lower-lane subnode uses the protocol
-> assigned to PLL1?
->=20
-> The DT binding associates refclk with PLL0 and pll1_refclk with PLL1,
-> not with child subnode order, while tp_add_phy_from_of_subnode() fills
-> standards[] in ascending lane order. In tp_link_cfgs[], the only
-> bidirectional pair (SGMII and USXGMII) already matches on the first
-> lookup, so this fallback is only reached when (std1, std0) is the
-> unique valid PLL0/PLL1 assignment. With the !tp_data->clk1 guard, a
-> lane-ordered dual-refclk DT such as phy@0 USXGMII on PLL1 (156.25 MHz
-> pll1_refclk) and phy@2 PCIe on PLL0 (100 MHz refclk) fails probe with
-> -EINVAL, which is also a regression for 3-subnode lane-ordered
-> dual-refclk configurations that worked previously.
-
-With the "old" driver, if the DT contains one or multiple PCIe subnodes
-and one USXGMII subnode, the driver assumes that PCIe will use PLL0 and
-USXGMII will use PLL1, regardless of the order of the DT subnodes.
-
-Since this might be confusing for the user, and since this use case could
-occur (we do not want to introduce a regression, although there is no
-upstream DTS with this configuration), v4 will allow the two standards to
-be swapped and will log a message indicating which link uses pll1_refclk
-as its reference clock.
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Absolutely not, since there is only one commit and previous person just
+did not ask the question for example.
 
 
-
+Best regards,
+Krzysztof
