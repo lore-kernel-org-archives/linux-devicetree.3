@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797851913;
-	b=qJ/C1wM0a+f/S/MzdwIhhfde5FISm3u3wgNFaUpG2pzD9Wpzk14R45ZwmQMYKDfky/3y
-	 L2cooyBjliwPaHhTL6Bp43r7ldLNCGL5gWpWHke2yZquNfGp3fsGTjhJgUgNeMCbwaGCE
-	 YR61+5L39Dyttvh7dsE3adQayI0tiMdQEUtFUiXS6GUE0x3Ry++u1JE8NOPK85MjXBB+2
-	 oh0m8BF+lbJzdnbTkjxfDZjQ9RHnZ/bXf0T2EVcRO/IbOA6SHMVHShUEio/ppJPzpPKpm
-	 iNSxS6poTMS1JYO5hSU3csJTPcb7+4r+mZLvHMWUCG//AfrItfKIJHBy+uBiLpIm1Kw==
+	t=1797851919;
+	b=szrPACfXJ9+1PMCVZE9/ERPBN7azkRv8hPaAE92hVF1TN+Fjc4Fx2pD618FcRaRju0cP
+	 c7VHsZufQCV7M58PPtqCKqcYRfCPddbc8oTfhgN3yNHwF4KCp3yfv9YP/liHMjn7o9ZUp
+	 xp3ujeTBAulsZ8zz0YuruErZp5CW7TKW4VVbh4cJlFhB3RCALq3HUTrdpKz84q2RGbZqI
+	 l7znlkKK770Jiu7yrBkOEH7rkqkN9fzgWv+eciQ0opB0I7o0zAiJ/3Q6IxdsULcqYtM74
+	 Q/8bLLnt6y4SxFDz2RDMIqmU0CvRbdPEuH6dOWIqyOjY+3gyUdIjqah4n+YS33p/HCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851913;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=p37yyntj87HKsJxN7ryggEQAswPWEZbNRMKkBRJ6JpU=;
-	b=VkQN+7xUCaydS35SlUA5S3QRY5fMdqZmV8suwHJBlJQwbG3pRmVVmxq6RWkUb/FazjM1
-	 9Uz0jcPOjgwI/9W4FaY1cPljyWbEpWeSr0Ro0nBMn5besQxjZwQVWzWm4mvOaxmQh3r+d
-	 ROsOHVxIcKsKnZZgo8IQQSK0MUx1cSYsAKpHVtbe10uCefcPmNkg6/vaJ97mf2sTft1qF
-	 1Zq8+Fds/vO3guso61cFoXzi9P5HqloB0UjxzXFuYPmfFcEt5fbxGK50RWJaKBxablirs
-	 IvAMcF15301hkqP63RYlzwWUVmQREXlZwdpNoVPBYVQuK/qzZg31UqaZmTt7ONAMDIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5yQGKIu4iOouIqCNrxWt0yolP5N8pl8kdOyjLbX6X5s=;
+	b=BLcT75EOGG2++uHCfVnKIy42xsX+Ua87OC96bL5/GahC+bdZ5a+rcMJ2nnMA4TQpXUfV
+	 lGRc3imCZNH932+kjKahLIkSixQvoW1irWljD+4RcHrHTQKrfX5P34D72rUe8ov/tFEdP
+	 WYf1oKwLmixfBO2Hm5hosvLQgkjIBPaAFEZxsWhTv6dQbw/su/YLvz6XwnpVOwY+nYV24
+	 3GcuXGJuAKkIUj8UOTvDkxVWLaxQ3cCG0YB5fJUBXfSD/7I33Cz2YDCMLQrWFl0l+t0Jq
+	 lkp/NR5rJKTP0/P5oGgMHgazcfxqSQVMRhrbqA7/JeUdlv2WTF5QL/FIm7YwgvDfBKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhI+LkgC;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00F1D606A332;
-	Mon, 21 Dec 2026 11:18:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F1D606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5oede95;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D12606A683;
+	Mon, 21 Dec 2026 11:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhI+LkgC
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 801CB150C;
-	Mon, 21 Dec 2026 03:18:29 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C3A1F3F85F;
-	Mon, 21 Dec 2026 03:18:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797851912; bh=2VKcTlflZF+6FFZnTqgaAvYa9QLtuufShovqNxsLJ/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=dhI+LkgCklMq76BMvFFB9mVTTc1rvJ8xfA8rhWtfLxD0NcGbUu3bm5sSOUHPHCVH0
-	 MwaZlZUI2BV7jfcGN3RDLkyse5sEchN4btcZ90pK1dScFOE1XtRh8LDUDkFUsPFmHL
-	 mTU36fzkCRZu8JCwzNYzdovzVV2T52FUbaZj0vY4=
-Date: Mon, 21 Dec 2026 11:18:29 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	regressions@lists.linux.dev,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221111829.GP7232@e132581.arm.com>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <058746b6-6b46-49b5-95d5-173fb9fb24be@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5oede95
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1165D1F00AE9;
+	Mon, 21 Dec 2026 11:18:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797851919;
+	bh=5yQGKIu4iOouIqCNrxWt0yolP5N8pl8kdOyjLbX6X5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U5oede95DXCOpUL0Fop7KXyMmIAwytFxkEpTr8kQXGx0si+neHkyxsptLiwOAD3s+
+	 8WDEP9/h1qkwQVbxJiPvaxXlFSDZdDOsB0L/80xWlVTMKiuv1n7OhwNM/Y94s59dZ4
+	 z5DHzoTHNwVKVmUD6MrDQEM8YrHSsO0Pbow3oy5ob/+nT2cUfk6TMYg7kakOc4MOyZ
+	 vAb9i7JcZQwvktgM3Kw1u5TLTSHOrD9R/XiMuBpt9b4FbKqM8n/iOIrEGlXUfpkpvJ
+	 H5TRkXtRbjX8xo2AP0cK6Kvz+ZYKOjvFjlwKMINR64PGDg2AdceyPaqQpcFrOWi/wO
+	 WKoSBA0NVaZTg==
+Date: Mon, 21 Dec 2026 12:18:36 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: leds: Add Awinic AW36515
+Message-ID: <20261221-cryptic-loutish-basilisk-6c3f5b@quoll>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+ <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -80,46 +63,23 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <058746b6-6b46-49b5-95d5-173fb9fb24be@arm.com>
+In-Reply-To: <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
 
-On Mon, Dec 21, 2026 at 10:41:16AM +0000, Suzuki K Poulose wrote:
-
-> > > Provide the peripheral ID in the device tree, as it was before commit
-> > > ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
-> > > nodes"), so that the registers are no longer read at boot.
-> > 
-> > On i.MX8MP, the ETM nodes have a "cpu" phandle but no "power-domains"
-> > property. AMBA enables apb_pclk, but that alone doesn't keep the
-> > associated CPU awake.
+On Sun, Dec 13, 2026 at 02:04:59PM +0530, Venkat Yadlapati wrote:
+> The AW36515 is a dual flash and torch LED controller, controlled over
+> I2C, with an enable GPIO.
 > 
-> While this is true, there are a wide variety of AMBA devices and they
-> each have their own bindings. "cpu" is what the ETM uses to bind it
-> to the CPU where it belongs, but another device could have :
-> 
-> a) A different "property" to the CPU
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/leds/awinic,aw36515.yaml   | 72 ++++++++++++++++++++++
+>  1 file changed, 72 insertions(+)
 
-For (a), the patch leaves ID reads unchanged for devices without a
-"cpu" property.
+Please follow writing schema doc or any other recent commit.
 
-> b) A different meaning for "cpu" property.
+Missing example, dropping everything from DT patchwork.
 
-For (b), the common Devicetree schema (dt-core.yaml) defines "cpu"
-as a phandle to the associated CPU [1]. I asked AI to check the in-tree
-DTS files and couldn't find any AMBA device that uses it differently.
+Best regards,
+Krzysztof
 
-> So, generalizing this to the AMBA driver doesn't sound like a good idea
-> to me
-
-We'd need to add arm,primecell-periphid to each affected platform's
-DT, potentially for CPU Debug and CTI devices as well as ETMs.
-
-My main concern is backward compatibility. With a DT-only fix, newer
-kernels could still hang when booting with existing DTBs. That's why
-I suggested handling this in the AMBA driver.
-
-Thanks,
-Leo
-
-[1] https://github.com/devicetree-org/dt-schema/blob/main/dtschema/schemas/dt-core.yaml#L26-L31
