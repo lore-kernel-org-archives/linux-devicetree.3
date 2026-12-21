@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.80
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797851105;
-	b=W4gWcS7aTMgG+NFlwJQDP/B2JH7FOtayawWwf5BAvZqC2egN9L6jeqChTURwdUMhveTr
-	 hCCCnkhbIhzUkRX+dwDasp4fYiEtPhRYGx0NRGGQvU+opzRaSX9KI9AAvjo9Hjm+6wGk8
-	 UioHBLevb7ibFaXp1n9eTz2/hnIJbeAkQhAVgkr/stT6SmaRp4oWKwgqf3Ma70/lMMIlv
-	 lBOnpNAX8uFeaP0xMCtEnDAy4uYAmIp10kAbUZAzoDq/Gfy0IgSforvbwnH9aZqdGds1T
-	 v9dJrDgCYnk7EP26mgbI3kOCYGFkNJIDC270CnPqG+i8X052m9q0tba9Lxdt+z+zxpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797851105;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=R19HxQLDV980dDuiTR0p8XlmsB0D+OmVLsy2qIhXcjU=;
-	b=XM3X4e+PcbOqMbckxerBa9lDKbXLXOkPxjpf0JKEdwonZIxXHoSUQQI7hhc1DVxOrHe5
-	 QOHdJP/TSaQN1mvbpCAKixArb4inJzKOZtFj2TelVN3XmBN291HESCABg27WW/hOYgFPg
-	 byrzeKNVndAXNYQBy6AwbFCSolHk5rC+cywUM4NJPQBBvkcSgYELiPDdn8N9RtEoHAd6F
-	 IQvZveNuXZiP63sTxvS4wvV2ZseJS/Xv2+6GRu5tKwrorhc2m5jsH06fLjltUdz2zlW+l
-	 vAgzlrhikq/oWn3Xw56y5Cy7gd8R348451VNkXxAE3hDgNpvLEkhgmiRIY+hxiz4EwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Drf42NWF;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=dKX6AM7Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.80
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.80])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797851159;
+	b=tqu0xxp0l9OLPYyLz8mt6Sn0x7hVFVz7ePUDS8AmA3YsEakUlnvG5dYiOb7b0mSgz5po
+	 LR7GSFqjBM0tYg9Q0hgIPmxTK4GkvW3B7WfvbYzzo9dUypgiNhq7Yi4Xuh+xvLESt846l
+	 q+jl4qpzG9ZUw5YB+QN69gsa8mTct2/5qa7xO7MMKqOyS222fTYDR0naNrRg40YQqK3sK
+	 Z+nfeZPTe17RpeqVBf4oVWi/HIEwiy5SZnqYIxTuGt99NQNLLd4ZywdI1h2CwQRFkV9A5
+	 5Ive9CAJHCs7D9V/U2aM2WnDMaz6GiWLYepyWfudTpu9tv2YGeoOE6p+yPVAN8n1SKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851159;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f5/isFECK4kKMClkdYObIzfQZbRUl0Pfw+YqFOe62jQ=;
+	b=iWedv/sLdbns4KCYErSlOY3yXStUi+CD62gYZcM8btQzql4k/JrzXGCZu/4lyHpV+Qxw
+	 B3R6VUe3btay5KEiobKKrEDThPiwA5C7xYcG9hKs6/FibDbJilJwrzUtitohjd/CHGaw7
+	 zds/ILC+QL1z4VPOJAOUgIFRCCG0y5bNCkiouBY2gGAXLHLQjpmgsukVopaPBaN/BXnfY
+	 MBN14e7glebPQ2NDZ4L7Pyy0gvAGj3C3fdUg86BDWhZeAVRVbaRLgHsqIw4+LTWhaEnwJ
+	 95j791qanXK0K7IMpEwqEPxcM6rRhAobWKxGw50H/AddHpCjF7WR9cexC6Z5hoI0yxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JevRiPPk;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90039606A31A;
-	Mon, 21 Dec 2026 11:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90039606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D253E60A381C
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 11:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D253E60A381C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Drf42NWF;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=dKX6AM7Q
-ARC-Seal: i=1; a=rsa-sha256; t=1797851082; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=IOZHQpjGmSUHK3l3PRG16nDNUvOqOuMaKYcucdRHQW1gttYpf73x9lQy0xAicEpKW7
-    P7c3gi9taZ9+h33mI3QsV2MNLG5GHy01LbPLNFUN1tEGEFBAkY3Qq33vcUc5m5YHSyxA
-    SFcfV0b4CpO9cKrjY/yFAsPufNIzQ5XfclP3UzZ5AgM9uorbDp5+cl1iY61CV3+xGIgF
-    Hc7XszrkyuMVZxBLMsxcV5CCYJsGYaZX+Gri5ZhuH/sgv9gDvUX418CAhtaejgb2R69Y
-    Iw+dhR4uEuznTEoO4xYMteOCyVKLmTHZxN/dMxPj+uyM/mFC17Nfhai2wW9uRlz/1lz5
-    Gj6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797851082;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=R19HxQLDV980dDuiTR0p8XlmsB0D+OmVLsy2qIhXcjU=;
-    b=f/q8zarvOaO2wCZQ+8hvbEBsnISEBkCwR2xPfQK90kWRmWscZBZAPmuawa+2a5I2uO
-    x25WrhIjUyTFVITI0uHgVuC5xkcqkSOhF+6/dlE+84JJZw51nHIN/VsGr8Fdu8c3mJJo
-    d8MIF7n2zRxrg8QjrtWS28N43WDHwUcGc+RS8rgWfoOqnzWuVy1t905AX6ifzQ5Oj/pD
-    eaVb+LKuYyKi/Fn0KaP514AoWOSZCATljK51tFrKWZGLDVNnv90SPlLB77x6iQqp2joU
-    ++FDv51DFTmSyg7P7R3oZMUeRxnaFMa0t+lGnDBLgl7gmZD+Vzd1UYEIkLEVQmNbGiPW
-    wYJw==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797851082;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=R19HxQLDV980dDuiTR0p8XlmsB0D+OmVLsy2qIhXcjU=;
-    b=Drf42NWFogUSQVLRBX02zih9xAlRfvlA4rB2XD7ybI/kHDgcHfo0/w2viJN29lZgDM
-    P5GNHDJ7N5VQN099rh6MzttoZtXulx8Fo7sLs3Tco/fZbnCsPlHrnrcqVhQel1MU+gGl
-    /IsN+o1b5QrpO87cUDtl7oyhKIkChfsFltEGokMbjpuIjVweVjsf/jB9AkIX9+DcHbk+
-    QxsgPnhY4XgIBO6FiMbHKiCtcUbS+h73I7xg0bP7thCG9TPuVZvZ/JO0UbAwvXNrfkZv
-    Tr1gqVlCrZRBrV+fY1Kz9/qtPVeybwZf7kS2zmj2QK1Qph9wZ2nd16ba+9EproRFf3Um
-    NX7w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797851082;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=R19HxQLDV980dDuiTR0p8XlmsB0D+OmVLsy2qIhXcjU=;
-    b=dKX6AM7QnznG1SdqF/0ewxLsZlItd7lhneyYRpv+a85D2WV9IRQGnhnIXwB0xohBdo
-    erTNKQyIk85ea0MF8AAA==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrTj5pen8iNcNCmFbQ7ELB9IC4S1Z7m/oWrdM/A"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22BLB4fwUw
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Mon, 21 Dec 2026 12:04:41 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=JevRiPPk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=f5/i
+	sFECK4kKMClkdYObIzfQZbRUl0Pfw+YqFOe62jQ=; b=JevRiPPk5vF0F0uxiuSR
+	GtYR5wB5qnPCAzPNwC9NMqb8OxuPhl6bSVihP93+Lm9KEKYaexN9A4HiNuDi14VZ
+	JiDqr+TQKt3lXeQBhdc5OrUaBLQ74Qn24AFr2YGS3+/ZsLo3OtTIHzVyXAejxPKg
+	IFU39No952/p+kfYPMyFwO2lHFVmdQcT0+e9bu01bHgvSrywSiFo0OSmlIQAxNdP
+	bwZiKf3xm0cbHfbcepy/fofoqxsm2PpDZwkIFuTamwt6/YsLf58Uk8DeArydVDrW
+	Q7LD+aD3Y0hvt+wDxMeKBdHEbrq3mIcYdjQRg5/2mYjo2lqnQVLKmN0wQG67CoBJ
+	rg==
+Received: (qmail 1369812 invoked from network); 21 Dec 2026 12:05:53 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 12:05:53 +0100
+X-UD-Smtp-Session: l3s3148p1@X7lc1yJjwI8ujnsD
+Date: Mon, 21 Dec 2026 12:05:53 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
+ support
+Message-ID: <aykIEfjsq6wKMWrC@ninjato>
+References: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
+ <20261221100423.4268-5-wsa+renesas@sang-engineering.com>
+ <aafa0b7c-50be-434d-af9e-17c087ac6605@app.fastmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -93,81 +69,46 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [PATCH 1/2] dt-bindings: clock: fix indentation of constants for
- ingenic,jz4780-cgu
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
-Date: Mon, 21 Dec 2026 12:04:11 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- linux-mips@vger.kernel.org,
- linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org,
- letux-kernel@openphoenux.org
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oWaLODFn9UBUjElm"
+Content-Disposition: inline
+In-Reply-To: <aafa0b7c-50be-434d-af9e-17c087ac6605@app.fastmail.com>
+
+--oWaLODFn9UBUjElm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <792D1FE7-8527-4AA1-8FFA-79BD07B3DF70@goldelico.com>
-References: <cover.1796745379.git.hns@goldelico.com>
- <1a80f89b9697cf188bde2909312d45c372ab0bc3.1796745379.git.hns@goldelico.com>
- <20261221-simple-teal-capybara-4aa084@quoll>
- <C06A4434-BCD7-49AF-BA0D-FAC564EF704F@goldelico.com>
- <721de0b2-6498-4af4-9018-cc341fdf28d6@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
 
-
-> Am 21.12.2026 um 11:38 schrieb Krzysztof Kozlowski <krzk@kernel.org>:
+> > Change since v3:
+> > * add reset-else branch for older SoCs (Conor)
 >=20
-> On 21/12/2026 11:35, H. Nikolaus Schaller wrote:
->> Hi Krzysztof,
->>=20
->>> Am 21.12.2026 um 11:29 schrieb Krzysztof Kozlowski =
-<krzk@kernel.org>:
->>>=20
->>> On Tue, Dec 08, 2026 at 04:56:18PM +0100, H. Nikolaus Schaller =
-wrote:
->>>> No functional change.
->>>=20
->>> But what did you do here? Commit msg says "fix" but what did you =
-fix?
->>=20
->> ... indentation of constants for ingenic,jz4780-cgu
->>=20
->> as written in subject?
->>=20
->> Or is there a better word for fixing layout or alignment?
->=20
-> What did you fix in that indentation, I am asking.
+> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> (let's hope my tag can stick this time ;-)
 
-Well,
+I considered the changes non-trivial, so I didn't pick it. Might have
+been a gray area. Thanks again!
 
-=
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/dt-bindings/clock=
-/ingenic,jz4780-cgu.h
 
-and this is the same as I see in my local text editor and therefore I =
-submitted this patch.
+--oWaLODFn9UBUjElm
+Content-Type: application/pgp-signature; name=signature.asc
 
-But here it looks ok:
+-----BEGIN PGP SIGNATURE-----
 
-=
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/in=
-clude/dt-bindings/clock/ingenic,jz4780-cgu.h?h=3Dv7.4-rc4
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmspCBEACgkQFA3kzBSg
+KbYB/g/8DulAw1gDEoKNjOaoH01IjkBhFTzCiMnjaJ476ASh3RObJF2I/1Qr4/4j
+zsUrlWM3x0dLCPx13iRDmWTZZXU/vvYTkgrKFY4ega1aCJicU+6msKGCC0cP/pav
+IPRKuW/cIrzx8vqa31VC/JelOhNsouL3zhNi50rkgicDpLk+BKSr/RpT6jFJEOA5
+Zm7LRRNzmjNeq0OGTcFEZuQgpmZAmXrhchRsIv2oQWrL2bHu9BKCIi+Sk640jzGm
+e6xI38jU+DTEh4/FzsinRA1rVrqLUs0jerakqdVjc3/enuybsSyNNuFXtBjvhW6f
+igVrVtt80N3o5++xW/npuk9lQR/vVhAmPGY4TvpXkzHZ+fmqVW+eTRdWZqzIP5O6
+h0qu2EtXwUmHBS3dpQ/RbsLnayvo2rm4vniTNUiG+0ELz0Fdg0yxbabnpTefsqST
+QpAbF7mgB7znprTji/hb55hTpzkQ1F0oxm5CRLcbtIkhT8lEZrRLsn6GZ+SW7BiM
+pmHB+jqFf6WaWqLPL3Vdkc/Ez/NZM1vEppkTe8zSBfwIej6XNoG1EL75pCtIALHf
+zU5ZkwJhPxQb9pfLmiUXpJdWY7dHIowmUsDAyd9qgY9MLJAuNq7DGXroh0im3UpK
+TjOqpOc459JQmSsNQKV7nMMP8IxAI5DW7l7Y6YvS3e42LVJTa2g=
+=x5L0
+-----END PGP SIGNATURE-----
 
-Strange. What is correct and why? scratch("head");
-
-So there seems to be a different view on the same file...
-
->=20
-> Best regards,
-> Krzysztof
->=20
-
-Best regards,
-Nikolaus=
+--oWaLODFn9UBUjElm--
