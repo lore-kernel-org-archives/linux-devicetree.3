@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812574;
-	b=cr/Q3jCtDriG0Sk7l/as+FW3OiIs8Gov236Mf8wvnXyQHSIcFz6ue2YYLSudetku2xok
-	 LKnT0hQnSsrzWkxTFr2gMuHfSnN5vp6+uqt+DB5SySOzR+Qnvyv6Ay8Y6ZV/XxAEOoP61
-	 tLWBoMwOVcSWVlq2DKfeXDrD7aE/nyB6SjsivbKAP5lhqX1EQmvE++3JNJgF9tqYq1Frd
-	 MCpyb6enoJ5BtUFoR12oiGU7TerzeQyvXwJx+mpx10XAedwTZEnbuH5ldPkip4QtemCR2
-	 8L5SDp4rkNbmghEE8k9DN18Ut9I3UwbyudnqNXJyKOTWEyCM3vV3ehag6UDIoI5wjvA==
+	t=1797813049;
+	b=yOyqYjYODaJhQoGBXW/FGzOf5t1S5HT7nBbtQp+X3HA0dWDgBMzm5u2qHAzjqsatzhUi
+	 fWIj6+t28cqpXaQAIqHtssxihgOIv1uMxTcvhs6cHvYwymiIGmeR7xL9qP8xNqnElu4+Q
+	 /uF52wswoJW5aycU/m8MTAeV2atvA3oUd6vG4yC3loFDw2k4BqQsqMuO8I0QA20ClsLN1
+	 XCfTk7J1ZT/34teERqI6/QT1R4+QTBCXqYBhzj2VzgtPbl5Yj7JxQ7IICRHBG/QC0pnFf
+	 mx9fKswk0WjDJBMbwC9DUDRU0AA6UXie6kMTkYCHqAuXyS1ucg2cSNQQ17/QyD99FGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812574;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2ZpW+/HPvvnJ/bXDJxVYYjkJK77+MabWFDaGCOGscDQ=;
-	b=LEWXdbol3Wh90y6jB2Hp26xm02dkiQ6qCejUl0QAvLssU3LqEADSlAOHGYZvJAAsi9wq
-	 Lvb3pv0S7jgMCyfrJxTJc3vaq9WJlVOe3PuKVnLMcRviBasBAwvhApBr4fhXwp9GpafqM
-	 fCrfIpHeWIPMkq8sYQSXkrcrsm1BUU6UzjsnAuwiClBEqlSTZN0HahJo8CSGmVlcAke79
-	 0u/XQkjL+h4f8OfQJ0IAjkkLwG59kxPHiuv/bzLnFNKj+y7UMhdZdfJ887piY63thk07b
-	 KDOyzTKcRKuyj7yrtP1mGkKlCIDwQETXc5WN9vxwMbbbVOs5bVgHueMerB16ZHksiXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813049;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cz6ABRpcVxBeOsEySJims+2iWUz4aiFzb515WQm9ZaI=;
+	b=46Wfcl94iYTfzze0KNf90E/s1hb5vciityIgS+FBZAEUVQbBjEqCr718g3whNFoYr3yo
+	 JOWoGWHL1k17l7Zm5ks+tP8CV52kD3+Mtvtm2I7co5dw9Uqy/6xQtlnehYesMdX8y7jsn
+	 DVZAaBa6JANoIGexD4c36lB9L2uK9q06LkF6tkNJh4VxeNoIUgCviNk3jCJbMI8D5R2E1
+	 5yJ5VhL/8HRxK3fknRvdeOzKJu8iVEDxB8BAyDkywq7O31gTW71SbbucGfrlguGedqF1B
+	 I36nz8sMW8F5FpR9hqmUAqLgso5/YSFVxYCdhVsAdT95GCDh2KW1U0HmYS7iiM/6A6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+MUHqIA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137A8606A31A;
-	Mon, 21 Dec 2026 00:22:54 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BKx/yJkk";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80E7F606A31A;
+	Mon, 21 Dec 2026 00:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E7F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+MUHqIA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B041F000D9;
-	Mon, 21 Dec 2026 00:22:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797812573;
-	bh=2ZpW+/HPvvnJ/bXDJxVYYjkJK77+MabWFDaGCOGscDQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K+MUHqIA0hrq2N4S1fooIOuos7/tEZJj0HumvNIYiEEob3I853YyABRwzPLl4PLJW
-	 9XClnXXrhILyBnow73OEQMC8oVnGGFbeN3PV3hxwmv2foap6lcjPZtTSLjKeqSSoM0
-	 xC2TseG5sbBKvB7JC21/yvmr1peX8aEJMi4jDhpogFnpo2yED5zBxUGEiBESJFNxFO
-	 UQhPy0LuuLdL2c+nn+yj+EQlEFDcGyNbIcuc6zkUxOdTrF/p7m/3VMMMJmV3XPcboa
-	 S5CeZXAkixFHeFvXgXrqtTtruHJOV3YssTXEGof4I655OVMZtGq+IlnQmahy9nFtlw
-	 ltWwqnHaa6eng==
-Message-ID: <sashiko-outbox-280746@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 18/18] ARM: dts: qcom: msm8974: add the IOMMUs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219-msm8974-iommu-upstream-v2-18-12882002dc07@oss.qualcomm.com>
-References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
- <20261219-msm8974-iommu-upstream-v2-18-12882002dc07@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BKx/yJkk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3151477;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 59B0A3F85F;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797813041; bh=I0xk92/clyh4SBGApjV0gj0bD0BQAEekJR1o8HtRXb0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=BKx/yJkkmTAw9B99yCZ/EimWfsIgOxwiegFBCgpaUJRXmLrztzCSg0oy9XDsSUfYy
+	 RzHuCLsG1aQNrr4XvZUVBl8+batyAd0gCrb6/kS9LCVFbuDOlKKBK8OSgKrgf/Ea1z
+	 Ey1LKfW5GUvSSieqCJIPHgCDSQV9NeuF1HQjbABI=
+Date: Mon, 21 Dec 2026 01:29:58 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
+ <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
+ =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho <paulojjj@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+Message-ID: <20261221012958.49b9dcef@ryzen.lan>
+In-Reply-To: <20261220223254.3478569-2-alastair@d-silva.org>
+References: <20261220223254.3478569-1-alastair@d-silva.org>
+	<20261220223254.3478569-2-alastair@d-silva.org>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,55 +72,206 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 00:22:53 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/arm-smmu: missing ARMv7s Kconfig select and format
-  check for QSMMU v1
---
+On Mon, 21 Dec 2026 09:32:47 +1100
+Alastair D'Silva <alastair@d-silva.org> wrote:
 
-commit 12a5ba662fc48bb04f03d67b7d497f72a401a3fe
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Hi,
 
-ARM: dts: qcom: msm8974: add the IOMMUs
+> Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> controllers.
+> 
+> Each controller uses its peripheral clocks, resets, PHY, and the
+> MSI-Lite2 power domain for MBUS DMA access.
+> 
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
+>  .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
+>  2 files changed, 151 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> new file mode 100644
+> index 000000000000..51d46b576b2c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> @@ -0,0 +1,78 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB EHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ehci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: Companion OHCI AHB bus clock
+> +      - description: EHCI AHB bus clock
+> +      - description: Companion OHCI 12 MHz module clock
 
-This commit adds the display, GPU, and Venus IOMMU nodes to the MSM8974
-devicetree and wires the MDP and GPU nodes to their respective IOMMUs.
+But having just three clocks would be supported by the existing generic
+binding? So in this case Rob's comment on v2 to use a separate binding
+wouldn't apply, since he was apparently aiming at not wanting to
+support more than 4 clocks?
 
-> diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts=
-/qcom/qcom-msm8974.dtsi
-> index e405cf754c57a..6b50782b22d60 100644
-> --- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-> +++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
+The fact that patches 2 and 3 do not add anything to the driver code
+except the compatible seems to support that.
 
-[ ... ]
+So can't we use the existing generic binding, add the platform
+specific compatible, but keep the generic fallback? This would also
+mean no driver changes at all - as we always did in the past with new
+Allwinner SoCs, at least for the host controller part.
 
-> @@ -2212,6 +2236,54 @@ opp-27000000 {
->  			};
->  		};
-> =20
-> +		gpu_iommu: iommu@fdb10000 {
-> +			compatible =3D "qcom,msm8974-gpu-smmu", "arm,smmu-v1";
+Cheers,
+Andre
 
-[Severity: Medium]
-Can gpu_iommu silently fall back to LPAE page tables when
-CONFIG_IOMMU_IO_PGTABLE_ARMV7S is disabled?
+> +
+> +  resets:
+> +    items:
+> +      - description: Companion OHCI AHB bus reset
+> +      - description: EHCI AHB bus reset
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200000 {
+> +        compatible = "allwinner,sun60i-a733-ehci";
+> +        reg = <0x04200000 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_BUS_EHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>,
+> +                 <&ccu RST_BUS_EHCI1>;
+> +        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> new file mode 100644
+> index 000000000000..b8f23e8e532c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> @@ -0,0 +1,73 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB OHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ohci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: OHCI AHB bus clock
+> +      - description: OHCI 12 MHz module clock
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200400 {
+> +        compatible = "allwinner,sun60i-a733-ohci";
+> +        reg = <0x04200400 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>;
+> +        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
 
-In arm_smmu_init_domain_context(), cfg->fmt is only switched to
-ARM_SMMU_CTX_FMT_AARCH32_S when CONFIG_IOMMU_IO_PGTABLE_ARMV7S is enabled;
-otherwise it stays on ARM_SMMU_CTX_FMT_AARCH32_L.  Neither ARM_SMMU nor
-ARM_SMMU_QCOM in drivers/iommu/arm/Kconfig selects IOMMU_IO_PGTABLE_ARMV7S.
-
-Because qsmmu_v1_init_context() does not check smmu_domain->cfg.fmt, an
-ARM32 build without MSM_IOMMU or QCOM_IOMMU silently configures LPAE page
-tables and triggers access-flag translation faults on GPU accesses (as
-noted in commit "iommu/arm-smmu: add support for the MSM8974 GPU SMMU").
-
-Selecting IOMMU_IO_PGTABLE_ARMV7S if ARM in ARM_SMMU_QCOM and rejecting
-formats other than ARM_SMMU_CTX_FMT_AARCH32_S in qsmmu_v1_init_context()
-would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-msm8974-io=
-mmu-upstream-v2-0-12882002dc07@oss.qualcomm.com?part=3D18
