@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850028;
-	b=ZvFgLkRcBvw++OsCS/b+YoYIQexYwQSYBGMnCDPTKAA7XdNKMMQU+ph53VG6xfNjDoPq
-	 Wh/4x6t3+PbrDbXqiyrjvoIg/zuYZvk/XgYZQuKbxOk+u8Meze1SBwFepFKdwcgfxNT9W
-	 tSosQ9syA3GsrfS+ZdSjafcj7fcI5QXErSaNrnzOkjQwJNKGMfnSSQwTIpqPTtN41+Ats
-	 e/r2ADiY/VcHYzk+yjc9+rtpEYOcFtP95TbuTlGxtrtJXm7Audx22COqU9TDBsceLcmZC
-	 lAU//pHB/r48eq3EVWg7r279Udjd4mWrqkTdfd8sdFfPHlmB4twY0NzEkV1ERyvIZiQ==
+	t=1797850078;
+	b=mekPD1tN53cudX5O0IzghpoG3o7Y5u1ZDcv2N3MCUkkz+MI3CI8tmOauiKFarhwl8S+4
+	 /8q1bglyI2zSW/KL8RXaLwONhsN191yzf35ODdfHlyYZsbFtkI4zw3OOcPOuMxY+uyVyn
+	 +1+ru6j8Vu8OKzWZG1n6lXPEa3ZgjgJPWoYl5uP164n1M2/hVMyaO7vgpyioqy5wMaouV
+	 LwKtysYTZmmiPlf2AkJEKbVHTHSIImUIH03hs15902kGIPAkLgSUZJ9hzsWN3/lb3yONE
+	 rWLgRhZolqlCVf2EbHnh+xNVdWhd+Seb1LfQzKnjuYG/NdTtFqtBO9iXXmVmmoCF1ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850078;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lVKUk1h7VJsGcLkqy6j6h7oFCMnbT6SgK3TF6gOAWJw=;
-	b=UANmTKhWnQI5QwmhsfLCS4Txu4HeGoB7dG6YbhPUuNYZmIUUItlpxLBXjwMGvdV9/Kdr
-	 JaKVfyvShm4bk6prPGI/QumK7SBzZhjmOWYnkIMI5BeL++hyI0YUdJBPK5amgCfiEih65
-	 pqfZyvXF2Znl00cp7sjcE1A97/yjeAIT6oIH0i1sMts2IISsVIN1WPFw/4mnmsShRts+s
-	 oR3EaAEtWWublqSdZZk8zECqC5APGlj8S4CMYPKV+Mef5ZploaoCjUXccwwuKvD8gt5D9
-	 m4L/XTU/Y9fOxMij/xItKMh6aR+E0G+Pe6EzAXuQP3gkH7YSMSZCiM92V9SsfdYpsAg==
+	bh=vR3sDl8WRfqaUXgIaPfGKd2bvq+AoyGJ276l/QCuHHk=;
+	b=cwqcdFvnP4vAyenNlJ1lM+qCwB1oqNyU9hQosIv7MU62dAC9oFGKZmWXD6hIjoMHHBHc
+	 SVnn4VtMyQG+tSa5J5JHKiwnK28h4Vxr7vOdF+ftgmpwT8n00HKOvg5jNWnVLmJNIwPqC
+	 v5hCKUy4gx+SERSkUlidC071030FuQj3IuCX/xQ7Fw8LvBN1MPr6dfiNpotSpbjm41b3j
+	 5L6hemYU/cx17CU5k09rumzvvjrS0jhRHRP5nBmkunEz/SKIlps0WFnLaThUWFBIxzRuh
+	 6qBQrN//k5uv0c6+RLeZl96xkkrDodL742xJPlD9CT2oQrO2g4ymwDyBy6c7CcVADxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIrfISou;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHDqFmIy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF615606A334;
-	Mon, 21 Dec 2026 10:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C499D606A31A;
+	Mon, 21 Dec 2026 10:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIrfISou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E7851F000DD;
-	Mon, 21 Dec 2026 10:47:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHDqFmIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF8891F000D9;
+	Mon, 21 Dec 2026 10:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850028;
-	bh=lVKUk1h7VJsGcLkqy6j6h7oFCMnbT6SgK3TF6gOAWJw=;
+	s=k20260515; t=1797850078;
+	bh=vR3sDl8WRfqaUXgIaPfGKd2bvq+AoyGJ276l/QCuHHk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YIrfISouJjfqA380HihLcEcaWwjQqdK/a5gN6QdRBA+Vz4BahCvXMZ0Y1Y1y9xbNp
-	 ImE0bK5gEBfhu4T/LBZCrWYRF+iojvnw9LeQyKbQB+/EPXt5dPEF20erOlyOAeAh90
-	 JMnAETpwiTbCAja3PPMM7zgISNJVOfB+S/H2RFTcOx2eXY/WZL362dFxU1fbxf3pIN
-	 vElDFcV8JAEBRo+7LrkkuIGZ65D7XNUzsy1R6+4wNbxROKuD1cYa9//TRPA8/BTGRT
-	 L/ekeQ+aEq0MfZEEQ5M7HjUOu5H7rmTcQnE9fFhuzk6c/o71Og0qRiv5ML4Fmmx9F7
-	 167Am2niXT1eQ==
-Date: Mon, 21 Dec 2026 11:47:06 +0100
+	b=AHDqFmIyPsRtWrp07TReibmVz2QMlIQfwG+3cyRr2hG5q8wm4TiPL5jEup8OjZolW
+	 i+vdoxrtMMxquOofSjE2PECEV0lyTB81k4nGAeUii8lDJBf7AZhNVdkwz8p2HrRobj
+	 UMxXI2C1eZ4QAfe4SupHmnK8f7wHL4/0tRDHtLhIIXx7g1iSrAjlEOqOSZb4Fle5g5
+	 aYJ5n/9kKl5sLEGKGg9O97HFYVx3v1S+HJQMqBmr1zJGjx2RK7I5f+roYih7fGVYNG
+	 XGlwWML8HJLNNpVA98x0nF1cfaJx4Mg57g9XppmujB5DXWeaNSYIQyLbOizsmKK1MP
+	 hA9n4gXgCj4Tg==
+Date: Mon, 21 Dec 2026 11:47:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-Cc: linux-pwm@vger.kernel.org, 
-	George Moussalem <george.moussalem@outlook.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 2/2] pwm: ipq: Add support for IPQ9650
-Message-ID: <20261221-calm-brass-stoat-03b1bd@quoll>
-References: <20261210-ipq9650_pwm-v1-0-0641124dc69b@oss.qualcomm.com>
- <20261210-ipq9650_pwm-v1-2-0641124dc69b@oss.qualcomm.com>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH 3/3] ASoC: dt-bindings: nau8810: List compatible and reg
+ first in the example
+Message-ID: <20261221-esoteric-sponge-of-perfection-8b2f2a@quoll>
+References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+ <20261210132317.3605139-4-mehmet.fide@gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,25 +63,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-ipq9650_pwm-v1-2-0641124dc69b@oss.qualcomm.com>
+In-Reply-To: <20261210132317.3605139-4-mehmet.fide@gmail.com>
 
-
-On Thu, 10 Dec 2026 10:13:59 +0530, Kathiravan Thirumoorthy wrote:
-> IPQ9650 has six PWM channels instead of four. Introduce the device
-> data and identify the number of channels based on that.
+On Thu, Dec 10, 2026 at 02:23:17PM +0100, Mehmet Fide wrote:
+> From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 > 
-> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> Use the usual property order in the example, as Sashiko pointed out.
+> 
+> Fixes: 39fc148050c7 ("ASoC: dt-bindings: nau8810: Add MCLK clock")
+
+No bug to fix. Drop.
+
+> Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 > ---
->  drivers/pwm/Kconfig   |  2 +-
->  drivers/pwm/pwm-ipq.c | 27 +++++++++++++++++++++++----
->  2 files changed, 24 insertions(+), 5 deletions(-)
-> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Please either fix entire subsystem or at least multiple codecs or no.
+Dealing with this file-by-file is too much churn.
 
 Best regards,
 Krzysztof
-
-
-
 
