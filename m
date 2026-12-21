@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839752;
-	b=Sw5mVAX+xUXZcLjJYKqCFZmHvhrwSPB4ULSKO+2+MnWh5mG7KxL437n3hWA3i288RMt8
-	 CfGgXKEqetrUfL3nNhSdMvHhVBWpS2HXrCsIbjnJXZzSJTSTEVSv2WB7U41UICjBaiGUj
-	 0yUXhNxpCLqnpaPMVtQxzJm8/sJvaOXVIBoouWJyXUAyqZX7Xowmx5Yj4E+6xPcvnnsW1
-	 XmDhgZwGI4668jtc6xo9whm7I+PFPXLqBDmFJC6PBgD89tTXvJWSzr25bDuuIdwnR/RK+
-	 l59XHPGEskkVQ555jRMhe4kO3gAINt19652Rak3PCHfaTqb7PZLqFrlZbhjWcHmvbWw==
+	t=1797839904;
+	b=dyP9gFOghkUijYNQsbfjeOq55HZsPVTtJYVTGr8WqVz8F+a9ydIUHJWtNtw4OwLADK64
+	 l2cq6S012/qPBB2uZm/UBaw6JnmHS5Fbbji/blaNkmelkvZb4n+Uo91aubyklBnYNCFjy
+	 M7N3clgAnugJ/NYpXfzH3og1DJvhGar/QYTmnJBWFBs16M7UozGbzYO0FfcYOwE85kXtr
+	 dGc1PTshVZbbKwBy0Ey0o14JLhRldXz/F2+sKm8z3Y9wfqGpjgN9VT6xwtS0cZ91mtN/N
+	 BP8TyOXAEzrnPjziI28m2sd/2pXxBg7U6zye6d2XVslkAOqqWA4VJuLwiilsm17UHzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839752;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
-	b=EzYjF4Tqy5s6tL/sRUTkCsjOAxlxPc7fgswEy3kdwtwFCsbmbUCxTHdTmfhmvKvwlFov
-	 uUYCRKyoWekRmR/O1JgzyEpuHnuUXTgeZFNlLx5llyrJtUXrikf5TQoM3mFz5Btq/bRan
-	 j4URoCmpF7zHGjQE24A0u2PBMN83A6ukD6Ctn+ET7/6/ML4UHukr76Jcfq49Bv/fvlzVy
-	 RJjbkkbo9gPGNByjeM85AzTBqgSfVHDDmLm+UbZbJffIR/Dr7Cq6Wbxmtp/C70Xt6Z0lW
-	 4gpNqWzvnmwPr6lGw2+7FbBG/ONFP0HpJalyZ9rXmSTtr37w3vuI9wOpf33FzmhrRAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839904;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WHaJgU2dHHYJGYgVnVigNrq1dwucC65MWfXvcOP8mwE=;
+	b=tIVvHwaXVz+43fsZ2mqlaWNd5WTZPEZ/Ts7anaWrGGo610MErXEEmkxHig6/cgu8umjX
+	 r+Jf5JwLbGVL4pK7A6dlC6rjrCHqBh32+ywq64A/jYMo8JsQFOgk6rEGEGLPD+hX4szgd
+	 uxER2PIjmIxNL1OY+6FyMhQdPm0EDjivMQ//nUig6r5T5KRQBfU/HYtEuePXsuouzMG+g
+	 dp1a7+V3xc5j0A1wGo3runXECl7qjdUr0jbDqR/Uswee7SJqIg7/Kk6UQ6CYHqSdkVEMd
+	 TvFdLlB63PkHyymnT6DQsvHoAqa4Lh5wqFU57Pw+sI6JhQLgN8YapEBCYs+oPZK2bow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTj0l0RT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C72D606A31A;
-	Mon, 21 Dec 2026 07:55:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80112606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 07:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSWxK0Eu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E96E1F000D9;
-	Mon, 21 Dec 2026 07:55:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTj0l0RT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A391F000D9;
+	Mon, 21 Dec 2026 07:58:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839751;
-	bh=ZGbbni/lVr7SkM5s2wW/pNVxM+ZuYaOdk3Wd5sCWcW0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FSWxK0Eu521Kx5369motr3wjQONRpEFEMptnRH8XQDF/1qy/aSclkio+vMuahCXyr
-	 c6hSVh3TJwTpYuYptmpH948asCAnyJGTh/aOjp7zZsda0fK7TQOUQOWnHgH3yUZ4Kr
-	 2uGS0YLDBBKHziceqd8gf/k3TOjn7x6oe+JwRx/pyej7WW+revbBlPeXqMxXhkHxnH
-	 0HiQBgO8AqCsExPm+BmjE9JaSuGvAs6VN8RlpJ/eHKU070kdyxhc4/xckCT19eGTHo
-	 uSMHqB/yQIfakIgDFss5Mqqn4ooXKv2sR1DmukEGYK6jwVeE91dvxanTDbrhdMauA5
-	 KgE+uLzpX6rxg==
-Message-ID: <2dd67c35-befa-4407-947d-b30aea686fee@kernel.org>
-Date: Mon, 21 Dec 2026 08:55:44 +0100
+	s=k20260515; t=1797839904;
+	bh=WHaJgU2dHHYJGYgVnVigNrq1dwucC65MWfXvcOP8mwE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=BTj0l0RT7ECJHxmPzI5XWvIAhiUWJmcM4vdeXdLtsi+FzOYkjo9M0p8s8sETaTbz7
+	 0dHYVRa+33w+vROe2U1ahkCq7yVMhuxC8kVywcwyaiKA8xYTt32hc/ursbcGEgUxkV
+	 LhzRN1D1UPPXRxS8imF9idnDw1JyV85DDEEwbt6rIym1cGIi7QbRzSWXmNIG0D+/cL
+	 Ukeis6z6Qx4F5giB/t/uNSPiLS6sEzerzOJiHj2zC5ytEaWg7Sxr80qOXUOIq8fknj
+	 eeyjIKfA5EXh4xLamytGtEpJRd39oISd9/6/QetCzOVm5IM5f5nyBmn2wogkYC82sG
+	 kYZGj8nuIpjQg==
+Message-ID: <sashiko-outbox-281159@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/5] power: supply: max17042_battery: Treat a missing
+ platform IRQ as no IRQ
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
+References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+ <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,87 +61,51 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 05/13] accel: rocket: Introduce per-SoC rocket_soc_data
-To: Midgy BALON <midgy971@gmail.com>, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Heiko Stuebner <heiko@sntech.de>,
- Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chaoyi Chen
- <chaoyi.chen@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
- Jiaxing Hu <gahing@gahingwoo.com>
-References: <20261217001735.3242899-1-midgy971@gmail.com>
- <20261220231308.40951-1-midgy971@gmail.com>
- <20261220231308.40951-6-midgy971@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261220231308.40951-6-midgy971@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 07:58:23 +0000
 
-On 21/12/2026 00:13, Midgy BALON wrote:
-> Add a per-SoC data structure carried in the OF match table, currently
-> holding only the NPU AXI address width, and use it for the per-core DMA
-> mask instead of a hardcoded 40-bit value.  No functional change: the
-> RK3588 AXI master is 40-bit.  This prepares for SoCs with a narrower
-> address width.
-> 
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  drivers/accel/rocket/rocket_core.c | 7 ++++++-
->  drivers/accel/rocket/rocket_core.h | 9 +++++++++
->  drivers/accel/rocket/rocket_drv.c  | 6 +++++-
->  3 files changed, 20 insertions(+), 2 deletions(-)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] power: supply: max17042: missing Fixes trailer for platform IRQ
+  bug fix
+--
 
+commit 55a0dae66f28ba853093a118eadfd1202857fe91
+Author: Erik Peterson <emcp@enser.io>
 
-I do not understand why drivers depend on DTS. They cannot. Please read
-submitting patches in DT to understand how this should be organized. DTS
-CANNOT go via accel subsystem.
+> power: supply: max17042_battery: Treat a missing platform IRQ as no IRQ
+>
+> The platform driver serves gauges that a multi-function device registers
+> as a cell, such as the MAX77705's. Such a cell may have no interrupt,
+> and max17042_probe() supports that: irq 0 means "no ALRT interrupt".
+> But max17042_platform_probe() uses platform_get_irq(), which logs an
+> error and returns -ENXIO when there is no interrupt, and
+> max17042_probe() then passes that negative number to
+> devm_request_threaded_irq():
+>
+>   max17042 max77705-battery.0.auto: error -ENXIO: IRQ index 0 not found
+>   max17042 max77705-battery.0.auto: Failed to get IRQ
+>
+> This happens on a Samsung Galaxy Tab S7+, whose MAX77705 gauge is
+> registered by simple-mfd-i2c without an interrupt. The gauge then works
+> without alerts, as it should, after two misleading errors.
+>
+> Use platform_get_irq_optional(). Pass a probe deferral on, and treat any
+> other error as no interrupt, as the I2C probe path does for a client
+> without one.
+>
+> The code and this changelog were prepared with the help of an AI coding
+> assistant. The submitter has reviewed both and takes responsibility for
+> them.
+>
+> Signed-off-by: Erik Peterson <emcp@enser.io>
 
-Best regards,
-Krzysztof
+[Severity: Low]
+This fixes the unchecked platform_get_irq() call in
+max17042_platform_probe().  Should this include:
+
+  Fixes: 0cd4f1f77ad4 ("power: supply: max17042: add platform driver varian=
+t")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-max1704=
+2-v1-0-90ae61a26cc5@enser.io?part=3D1
