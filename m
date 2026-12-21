@@ -1,102 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797860020;
-	b=CSpkaIs3nJ8I89B0C3V4e43nvFaWyB1snjt1TXgSJNqZv7chaBXKBLBCguRbHvS4lJH8
-	 B3AfoZ5IOJGKh66RW1XJaAnnnvi7H0tmKwJLaUN7EKh2t6M2/985/sPuBBb6tcnb5AYhq
-	 253TMvcIBkPiqFy9m8OOZooT2OM9fxvZgWy60VAcKXGmORigcHK78837RbjCp+lBHP3I/
-	 oMuv3RnZ2o7MASYGmXYa6Ymm7vh6bYcnGeRmTnFKI1t/BDrcMJ6TDJ7CglEaK6wUnaScX
-	 9h613Xl0JZV7QtRfpm+5zA9jHfR1UwYzNlaq0uKfu99/Hpq5pyE2+2uycL3UcWxFrjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860020;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797860060;
+	b=RCWzM+DgyDd0EQm2fXARvDSJ5giGS18a/b3F04tBydHSj/e3UzWI4BAL4pn5B6cRB32e
+	 6nsCuTdvhTyyNgo5SIYr6iRjL7i9h3yq+E6v/EJ3oGTP9fba44TvL0WSVBusn0AAYzdWD
+	 VOqsN5Cz7+ilfaeS/J3KW9TlyTfTScOSLs4nFDc+78bVafAWCDCQg5qvABt+Ncu7qgesN
+	 NulUFSDHAdw4p+ztf4UOJFW7SYuPfB8bxS/bZOPj5JSC3XgZCWznxn0W5sZsFF3Xf63bz
+	 x8TQuMuK7/a9xGTIWbvWIlU77yIb92OLEgy7DKS/kr18aX7ZQzv118z3XY3eIcfyAVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
-	b=KNHkXBuU4rfvFw/+uD427WjT+kqmWh8KAiYRZ36dvXIfbIwTn7NhpBW2STCkQyj3xGLB
-	 DRutTJNiaLaAy8wLOgBoFuIQEEahKbGKYZ6Y7omwTKm17w35n+d16wZU+TGwSdPM+qKJf
-	 l0eWM5GwuNEuSQX4OEJwa5QYiM3pkD+KnpiN2Y0agHkrFzUINIVsrcyI1bnqkVJJIIo1v
-	 k9ZJpWD0lTnIw2nMxz9RuvlL1myVIftSGE0JRVEd4dWAjiT3q6/4wNwzWxej2LiiWW0wb
-	 4lXv4BEScH1bRoeQwKCi3/oAR1584V5rnP293ueC22QppC57IUlu8U13FJJN1QYKbwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pl3NzJww;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=;
+	b=o+grMyJQTdtHpCwFYr6R9cq7xjhYEWaiRAFx8jA65Em+rBdn03fn3Oa9ed5d877RBFmm
+	 ONQkI7bAjnhtGiGtGtf+0BbHH3fu5SPIjXV6iQlIH+/IqXf49EhVPcykgK/EovDtDKcZN
+	 3w/oKil5boMeCXDpEPId3tqXvUFjuduziQigJ94gw1mI1K2COgcdB21219Ol2/vZxcpO5
+	 UHh/wGaE9qe3qwn19JIDQsfa8lnVUV8liJYQ4/Y+rSKobosXErawUiJ5+GFv8NUvUBwGq
+	 lEuT5GMpFZgkwHP21QvpmMf+y8dppWLgsh/TT5qyMmOHOrwU7ec3av8j2+j/juI+xsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=THAx5xsk;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92403606A33F
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92403606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE57E606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE57E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pl3NzJww
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso14582275e9.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:33:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797860019; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Hhv7wL+lvQtVd0G2vLnRqZaDS4y7BAtGERhAQDuB6Ow6h/wO6hOZnqmfcP/fjk/wiu
-         NCtncB0Vwl1UI+aWW8LRN+KYTg2SLeQ9Ze197dpes9HPOVGz4BSXeke/4hVs4KDQ3+Ow
-         BnAQN/SxandSf+cNIXLjNrnmlS/jCnowNrX3CHnCerFGQd4po2z30ofOpff2B2asWZ1O
-         D9bXKf+ErBERu+VWvzdId6LqtPRRoWBhkRnaVSSOL0c8Hk5XVPieOVv62TFr55xBGovY
-         kCsTK5ddGZazUlgQLMtt6Tt9Y4NTPEvhW+MlaQXUbWllYNLXhz1pgnVElLllId+apqMe
-         oPDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
-        fh=5LxTPwnE1jblYR8lqKblAz+1OMYsdjwI/4XLynJsCNM=;
-        b=q/rCPhDpc592dJ4H6NhrTDdB7vGTCiUJqEFYpYKEoN2rcqgDXcnU9MARDvGb1epafR
-         o2Oxrh7oAb9Pcb7ulTA4fh4Z6qnm9iNSuYYMXQqJEQDTORbJmXhz492JEzqpzO5m3h9v
-         TI78k+3GaeyXCDwSJY/Ql6UtrEn+OxQfvRp+mbvqXA6P02c+twUtBGoNsorV8pn58vPJ
-         /DnQyyPtZyr4gEPIudh8W1HK0K7UZS5T+RXNQ/cdCqpYTpnQ2fo79L/hkro7OqhgulWl
-         yCgcr3KFLneb4P8UxgYf7akMqxlm09eoTdyBdCs13L0E6ssy1ofBcsRFDW4M66uEWa3G
-         hZAA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=THAx5xsk
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-49d05d51553so27841795e9.2
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:34:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797860019; x=1798464819; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
-        b=pl3NzJwwKD6RuFPvqni8oVr3vSu6De67ws5HkkTqsnMQl+10bNEdfDitrGut8TG9Dk
-         hjpSpquGNAmZZXexajFe7p0dIKwsrqtsOVNRR5cvTWGd4hrBO0nIkzZ7ZfrpIi/nIJVN
-         RkcVutcFHQQdLcPcLn9M3Awwb4p66KmJwHH5n1hMRv7TQ2EzI5kWESmPAfQM0NpGvufo
-         +Fs75sbABSlcBShEq5n/EDk9gNRpDHAp3lst5uRjFysQsyHEMNyTIADjtTlvfF+at/aA
-         wY7GMgcsJQMmxdSl8DpiXq2VVrs/jG/CuMqZfErrtLDrZCaf+OjBLEyuEBHqGSG+J4ED
-         NoLQ==
+        d=linaro.org; s=google; t=1797860058; x=1798464858; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=;
+        b=THAx5xskaN6R0wl5qqU4til1ebK7Ylio0U/vqj+ip1nWHKy7LOqmaQNcE1ngXARhux
+         qKqagDutCv9voC9NPhEeyGp5Vbb0aa0wS37FxHcCi9wv14MBapp4zwSe2EnoWCkguo2W
+         DsxWi+6B670imf1c1bHJFznJBuM7GTkYRR2NHxkomqxg4vmRDZeK8yJ/G6qVtB9XquMc
+         2eheVAkvnZHq2e/egpiA7hbQNuxRTJU3XXN+qGSt/f0N14TscAZKdwEZ98IBHCwTgw8U
+         3drBR1dju4N/iBkd4u/Ff1HWxo2HJz25CUiKBGymoxwnOre/lchbWvnU4ivIXSRvmNRg
+         quCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860019; x=1798464819;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W1Nm31syTuEht061HhhgmZHaHtx71X6GAokAgG+prMc=;
-        b=1E7ox+m3U0KDCvIiD24lYkbhYWNi+El5BiI7M2HV/DjwhP1b+nsznFg97e3K8aYg7u
-         UcUPKfR6RhrLcI8zA5xu9nvZ2C03EAgKJfdzKP7tjPg9iI/p+2R7sRzvt3ouRO1yeTb3
-         SKeQD7FYQnvegOnuig/z02DQpsrmgpWv+6sjsJj2mSnce5aC3iDlPr8lL1YdR9AxhGM2
-         kLZnyEkz4I/GwzewVXDIwqvxx0sV2XQxs38fkRAo9gJEzi4EJ5v37ZrQiyA+HYPuljpM
-         3Op9BPzWy8QWzfXZnVfPwje/pyfCOahkzFgkFHe+dEkQ4nEHxnuzP7zzojJNMwYrAEGo
-         Ux9w==
-X-Forwarded-Encrypted: i=1; AL+hErH0RI/ClQyLQ7KKOeBYVfkALYmG5ekY6cc6Q2PK1Hu1LzSvXdJmzVKrglWOg4R7+e7NK1e4YibDYTWb@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFUJfnvIXvTg1/Y9iGZ17NiGDKouJ28dSqwquW3wjWYZF0uf06
-	cJlpTYns5GkffTdERDR9r9dcLN5aBQ4cqVdAE6DG3KmR43RaKxjJy3bUSU9ef+fiAbJ8csm/QW1
-	NIEZX/bNUAUn73XgVP8RD3f/70QM3c7Q=
-X-Gm-Gg: AZFdTZdNKKHR3QcKEQjV6LfqW6BiDoepvbmjunENMUNiy3FuRhuCEU/aFkXxy3KvRdp
-	IySzJp/55ZASXmdemGYk4fJL9vn3Kf41rkTvreKGk79Xuof00iCrLcbxd9fb/I2+li/VAy1pI/C
-	aNeRxDMrt/PrzEOgQYJLysJdZmjtNwWrLcgZ5mMKFd7HJT1Ubkqzph4xEslmM3pqESZ7ELN+e4o
-	RZJvCXn1RvcBlcx+Tp7MNh7jYxy+bBDcquVasBIaAAAr7VJ/JzVRFJuDjnzL2JeRdUoTB2axj+W
-	JMySJJcGK8jODJi27O21OPdr5nQp6Evkfsuy/N9uJ0dSHCxHBA/UNgXi9KnbudufFLuC+1y1wMU
-	fQ28VRoedltgpPh/ZxVJtAGpq8OYnIYu2dq3cMPgzTi6X9KR4BDuPXCy8j0HmYsfFxSGstZjnZe
-	tkpeE7qzd/+EoCumDxUe++xNgBVZ3opzDq2eZlj7CwsD0tEd3BKV3FkYZxlfm09Fw7gR0UvSRj6
-	qhM+QNeG19Hy+nRxXy2b5gEWCgJneVJIRuW8r9RuX7xfW/EP2RBW0RoN2LEWQ==
-X-Received: by 2002:a05:600c:4f84:b0:4bd:c354:3892 with SMTP id
- 5b1f17b1804b1-4bdc3543c3amr44811005e9.2.1797860018735; Mon, 21 Dec 2026
- 05:33:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797860058; x=1798464858;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=;
+        b=ZD/35ue8C20fiLLjX9b1sS/KEzF278MOZQUW9Rymsvya83gjqC/IDJ6na6i/wbvOhS
+         FgNNM6DBWE6pnN+MSTGQyqi5ygq5ZcZqL43dbU0wRmPQ71npMhNbFMTGhbLiOLy7ysnk
+         c5MuJ8uvjZLnSTP9JazCz6ULpd2XxI312z7Lk0zwDCv+Drqc1mkurQ2gl8L9JVqQDuZ/
+         suVfnkgnEha+2EGCeRux1vQT3+uZACvWV9PC8LJIg/GgRPNPZAkMzO9SLwUJMpF73LgY
+         LtmmAJBtBw/b6DxowQehlQ9a7UATQ4f4qhZYKL6s2b6rwG9OlB8UctWPZXSW2m/K2kvD
+         +3Ew==
+X-Forwarded-Encrypted: i=1; AL+hErH3kEEl9mQKwtVpl6GyGAUV3+uxOr651NltvnVr3Lrx2QJoVhjeoJNnWW9YKlKgbc1o3404s3j/MWrV@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkMqGlvOxd0Cj/0JA6sJesV/jqfpYp59QqbaTrchOZ9O6HTLOJ
+	3IXK4yO+lTDgbCgI83woVAocQp7pmXmzqdBSkiUmwEond8fDzTzxPGOhaqSPJDQXYf8=
+X-Gm-Gg: AZFdTZfQLXFty+dWZo19H2JrPqC1ojDN0TMI5BFmdq/rdQmMEx1GovxlYTfD7BqJeFo
+	mdb5V+tIUXsdALYx7qFF/A9zgdTpIO/SpefzeDUX/21oQ7T173GgLyd6ZhvD+ea+rKBBbR+t/CC
+	R+GqzVT90XVA8Tq70espp4NFKAPIuE2PFSnOxGqOZbuWuQLt87gZsiw1JHwFwmwpOr3AtSlv9e1
+	p/7lucjT1Z5EMNbiTPopPwd6riYeSY6KjFFIX65AKHbwkiKI1xke6gtNu47VHG8jMTnd9CH6vjQ
+	UOv27uhvuaCilZerI2YuQcxoD2rk1MAveKH1hatsmsrmt8Yiq6RR+yBW+rzT1QhE0FOoYAaovRV
+	37/jMTGulJta9qOJTwLS6ixzuFDWNjlI9GyhLf7Yic0bm9v3JjP9CFUuqkTwVPQZyEkeoKvDyj2
+	Y7KG1HYYdI11AnRcAoBvSZFEPWwaAhr2/O0NcFwhe5ahl//e38WTjX9PSioPOznQnIXqAPrAO1Q
+	ckfWeCcSwKxyNbi1DogVM15Gjosj90cT0k0ZFeVahIuthyif37Csv6+DNAKmCv48QYscjWYpn+o
+	VJ3WWOEVERo8yvGojBwF6SHjoHlohzZuP7wwi7wibJvyBlRVsR0TCD+bfGNSP0ax7g3+T80mmaN
+	rgnTjCbeiPvqMOw1TpVEaOumvniC6tg==
+X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr92786595e9.12.1797860057883;
+        Mon, 21 Dec 2026 05:34:17 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:d9b7:c1c2:fab8:b7c5? ([2a01:e0a:106d:1080:d9b7:c1c2:fab8:b7c5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm223235525e9.0.2026.12.21.05.34.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:34:17 -0800 (PST)
+Message-ID: <be1dd84f-899e-47ab-9a14-65c7c36e0e40@linaro.org>
+Date: Mon, 21 Dec 2026 14:34:16 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -106,107 +93,140 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261111110700.3331225-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <CA+V-a8t1ikHenwg4WKdfpr2qFnAmFQzzgawz7BbzqeoYDqMY_w@mail.gmail.com> <fd278aa7-ee1b-441f-b254-2581930e1f03@app.fastmail.com>
-In-Reply-To: <fd278aa7-ee1b-441f-b254-2581930e1f03@app.fastmail.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Mon, 21 Dec 2026 13:33:10 +0000
-X-Gm-Features: Aa3M54rLZokdUY4LlKYrdlieiTkspIei_wCetymKoXtSbxNx_UhQMXaXELQsplM
-Message-ID: <CA+V-a8vFhpyhpGf=Y7TVSau5_9c580d-5D3TBshpmetscmWvOA@mail.gmail.com>
-Subject: Re: [PATCH v9 0/4] watchdog: rzv2h_wdt: Access WDTDCR through
- CPG/MSSR syscon
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-watchdog@vger.kernel.org, 
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Magnus Damm <magnus.damm@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 0/5] drm/meson: Add RDMA channel support
+To: Ao Xu <ao.xu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+ <1aac87a1-3852-4f86-8a7c-73d0ce66bc84@amlogic.com>
+ <0827917d-8b5f-499a-bed5-4858efbeeec2@linaro.org>
+ <7bdd0966-9833-4e39-9928-5ca9dc946cc9@amlogic.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <7bdd0966-9833-4e39-9928-5ca9dc946cc9@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi Geert,
+On 12/21/26 12:41, Ao Xu wrote:
+> Hi Neil,
+> 
+> Thanks for your review.
+> 
+> The motivation for this RDMA refactoring is not limited to Mali AFBC.
+> 
+> On newer Amlogic SoCs, some RDMA control register bits have changed. Also, different VPU modules may need to use different RDMA channels, so I introduced RDMA channel management to accommodate these hardware differences.
+> 
+> In addition to Mali AFBC, other blocks in the OSD and video pipelines will also use the new RDMA interface for register writes.
+> 
+> Looking ahead, VDIN may be implemented using the V4L2 framework and will likely need RDMA support as well.
+> 
+> Given that RDMA may be shared by both DRM and V4L2 drivers, I'm wondering whether it would make sense to move the RDMA implementation outside the DRM directory, similar to the existing Meson Canvas driver.
 
-On Fri, Dec 18, 2026 at 3:30=E2=80=AFPM Geert Uytterhoeven
-<geert+renesas@glider.be> wrote:
->
-> Hi Prabhakar,
->
-> On Wed, Nov 11, 2026 at 11:07=E2=80=AFAM Prabhakar <prabhakar.csengg@gmai=
-l.com> wrote:
-> > On RZ/T2H and RZ/N2H, the watchdog debug control registers (WDTDCR) are
-> > located in the CPG/MSSR SYS block rather than the watchdog register spa=
-ce.
-> > This series exposes those registers through the CPG/MSSR syscon and upd=
-ates
-> > the watchdog driver and device trees to use that interface.
->
-> That part LGTM.
->
-> > Normal start and stop operations use the syscon regmap. Since the watch=
-dog
-> > restart handler runs in atomic context, the series also adds a lockless=
- CPG
-> > helper for restarting the counter. Existing device trees using the sepa=
-rate
-> > WDTDCR register region remain supported.
->
-> Probably it is unsurprising that I am not that thrilled about the
-> helper.  Are you sure you need it? According to the comment at [1],
-> you can set up your regmap for atomic use (flat or no cache and MMIO
-> regmap)?
->
-The SYSC regmap is already set up for atomic use (fast_io, no cache,
-MMIO), so sleeping isn't the issue. The issue is panic restart:
-smp_send_stop() can halt another CPU while it holds the regmap lock in
-rzv2h_wdt_start()/rzv2h_wdt_stop(), and the restart handler would then
-spin on that lock forever, whatever the lock type. The helper avoids
-taking the lock for that single write; normal start and stop still go
-through regmap.
+Yes probably, not sure where it could be appropriate to move the RDAM since it would not really fit the DMA framework.
 
-A possible panic-restart deadlock looks like this:
-1. CPU1 is starting or stopping the watchdog. rzv2h_wdt_start() or
-rzv2h_wdt_stop() calls rzt2h_wdt_wdtdcr_count_start() or
-_count_stop(). That calls regmap_clear_bits() or regmap_set_bits(),
-which acquires the SYSC regmap lock for its read-modify-write.
-2. CPU0 panics and begins restarting. On the arm64 machine_restart()
-path, it disables interrupts and calls smp_send_stop().
-3. CPU1 is stopped while holding the lock. Its execution halts before
-it can release the regmap lock.
-4. CPU0 runs the watchdog restart handler. If the handler accesses
-WDTDCR through regmap, it tries to acquire that same lock and waits
-forever. Changing the lock to a raw spinlock does not help: CPU1 still
-cannot release it.
+Most of the HW vendors provides a similar RDMA HW, like Mediatek (drivers/soc/mediatek/mtk-cmdq-helper.c), so perhaps
+a new RDMA framework would be necessary to describe such HW.
 
-regmap_read_poll_timeout_atomic() has the same problem: it calls
-regmap_read(), so it can hang on the first read before the polling
-timeout is checked. The lockless CPG helper avoids the deadlock by
-doing the WDTDCR read and write through direct MMIO callbacks, without
-acquiring the regmap lock.
+In the meantime yes it could be added in drivers/soc/amlogic like canvas
 
-Please correct me if I am misunderstanding.
+Neil
 
-Cheers,
-Prabhakar
+> 
+> I'd appreciate your thoughts on this approach.
+> 
+> 
+> 在 2026/12/18 22:10, Neil Armstrong 写道:
+>> [ EXTERNAL EMAIL ]
+>>
+>> Hi,
+>>
+>> On 12/18/26 13:41, Ao Xu wrote:
+>>> Sorry, please ignore this patch series. The subsequent RDMA and VPU pipeline refactoring will be combined into a single patch series.
+>>
+>> I did a quick review, and why the current RDMA code is completely ignored.
+>>
+>> Please take in account the current RDAM code using channel1 to write the OSD
+>> afbc on on G12s with the Mali AFBC IP block.
+>>
+>> So if you introduce an extended RDMA support, which is great, also move the
+>> current use to use the new RDMA implementation.
+>>
+>> Neil
+>>
+>>>
+>>> 在 2026/12/18 16:09, Ao Xu via B4 Relay 写道:
+>>>> [ EXTERNAL EMAIL ]
+>>>>
+>>>> Hi all,
+>>>>
+>>>> This series adds RDMA (Register DMA) channel management support for the
+>>>> Amlogic Meson VPU driver, along with the necessary device tree bindings
+>>>> and DTS updates.
+>>>>
+>>>> The Amlogic VPU embeds a Register DMA engine that can replay register
+>>>> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
+>>>> is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
+>>>> interrupt (SPI 3). The current binding restricts the VPU node to a single
+>>>> interrupt, and the driver has no infrastructure to manage RDMA channels.
+>>>>
+>>>> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+>>>> ---
+>>>> Ao Xu (5):
+>>>>        dt-bindings: display: meson-vpu: allow RDMA interrupt
+>>>>        drm/meson: Add RDMA channel management
+>>>>        drm/meson: Add RDMA register buffer management
+>>>>        drm/meson: Add RDMA channel hardware configuration
+>>>>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+>>>>
+>>>>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+>>>>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+>>>>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+>>>>   drivers/gpu/drm/meson/meson_drv.h                  |   2 +
+>>>>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
+>>>>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+>>>>   6 files changed, 652 insertions(+), 4 deletions(-)
+>>>> ---
+>>>> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+>>>> change-id: 20261218-meson-rdma-f12131ce35b1
+>>>>
+>>>> Best regards,
+>>>> -- 
+>>>> Ao Xu <ao.xu@amlogic.com>
+>>>>
+>>>>
+>>
 
-> [1] https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/regmap=
-.h#L157
->
-> Gr{oetje,eeting}s,
->
->                                                 Geert
->
-> --
-> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m6=
-8k.org
->
-> In personal conversations with technical people, I call myself a hacker. =
-But
-> when I'm talking to journalists I just say "programmer" or something like=
- that.
->                                                             -- Linus Torv=
-alds
