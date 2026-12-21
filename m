@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853131;
-	b=dWt68JjBHHYSHQSjD3flgDObCpg1+uZmtCk1lQI40gjkCzq1Jt8/Re2qSFCal4cF9rBg
-	 Fs259V7+fHBSqKoOQQPPcaBpEw9GjpEXAlBydUjdXyZA9HZ6ymzOeopL8iogVWskqmgBd
-	 M5cUD4dbC8SLFwWxj7ZFGCcoFxqwyNWxtEFpzYfPxWGjQfXeiiz2BmpQr2H8lIld5q/qr
-	 AtlpcnGlhmO37z7xzg6VPf5iaBC7B5o7gUxuPU5sPSMgL7pzc5sKxlHXZIetQrgyhxJZI
-	 Vp8nnZFH9gyzfW22H/QhtwY5ecUgg7BHEKREDWw+9eUevU34bj3h6+xuLBgqVQsq7JA==
+	t=1797853174;
+	b=TYWm8oKn4TfjIw1sCBk6/UmGGRUU7zi3PPq5yZ7s8GrKBHsrvYfCPfSVDHjGiLL9D2QE
+	 Dbw1PGJWSGVuvNLvWI98EDecw59rdfkXMsLvQYxCi4Z0ubTHiQzNb5W0h47cSgUFpUjcS
+	 ySBznlJj/Jrx/M6GWy6mgBbdvCEl5U4hVCwLDV5nFtx+FVsTd18ZcsVEP3bBXOxy24zlC
+	 6N/OxXJdzIbiRx8p9O4Vkx7MgPMR8i/I7kn90yYz7lFrReHcWw4rDojEgxnxTmg3tU76P
+	 ck6zJf8TdPK4zAm9sHIBk+tJqRn9BwMQ5tCJG0X/We9eQg7iI/NG1iha4DSSpsaH4pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853131;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853174;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=CyZEfmxVYwFM0bzsxCKGy3loME8W2pnscjxIL0z5bQs=;
-	b=pMuIxR/ksC5SkFYVyjf1ARUMGVTJiIVD5250htbeAfyLdeWVS6iPUquiOQnEw0He5Iwt
-	 E3RBBkuI2Fa8v54ny+clgRM/SVZdmW2jsjf9NNyrVDG8sEDpQyO2xT/EcX7Hh+M5TpGbr
-	 rA72xeuoGkNK0QPhPa7x5sd4JrMq2FRPQO6p6tpEXmZyl7pcKUB+sb3nVplfceVfOp7It
-	 71sQiqD71bncGruL7w95mTi7yh3SV+x61MZHlSn5OluXFsNUWNTgu7kelVREL/R0Yqgeu
-	 XruJSko5LtwfuxOnYc7Nd8bBTgCOqi/VgD0RW2j6z5wA7oLS9mCuU1ZWxvjNwGQU+8g==
+	bh=nP3C7jFStM9XX2M01JnMhsR1oXxwJLDo5kbiAsqJx0c=;
+	b=BQyWZXTIAl0pwiN2WUJ9vzH9SPAG6fCbqhRfJvPIvfnfQTXEjRGbS2pMSJkvhTgp600J
+	 mq8NCydWETHwKX5wHwoB3vM+HH1hOP2ezM8N0JHAazl+qad+SHB7bBy7UDIr1rOkKFsPM
+	 DLlx0yMc8AX8IV6HC6lWPGDtHUun/Z2jWL6Og66XDHf3Rma0tXE3tXpMdiiklzQx/B74C
+	 COKcaIFprYm/gXLY5pvvpfU/Aaiqns//2r0WVbpR2aDdSnZVJuMCu5N0iZVEMhlZhPgMj
+	 Dz7mriT3dQF0fitScnCwo4mapnatl30uJ2vEa/6WMYY5mIw8utf0jGE/w0W7b2tny4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTWsdkvY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L+vxvr6c;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D5C606A31A;
-	Mon, 21 Dec 2026 11:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C78D606A337;
+	Mon, 21 Dec 2026 11:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C78D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTWsdkvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FE611F008B3;
-	Mon, 21 Dec 2026 11:38:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853130;
-	bh=CyZEfmxVYwFM0bzsxCKGy3loME8W2pnscjxIL0z5bQs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=eTWsdkvYxLX871gxcF10s7DFlTwsCC3PCcogkY2DNIZFIjQxGvWkyY43N/o88BZkp
-	 zkaqU4QfPxfUpUeq212I9rklV7668n72BOeuLP0+QoOk9/eUxtmZXI5g1bqTLdLwfF
-	 m9vYkWV8AFbMTEmF49XvGxXSkxOLMVLvKAlNv2seIEeOfxCPepGzbVJ3K0rtBT6s5U
-	 SyfSOTZ7DEpMtX15aYR+e0gnWPIkaYc9Y8Y6d2oTyaJ3L/twp/x8EPkR1u5mddqTEF
-	 NzM3xK/dd4WTkRxQAIODWL44GIYNj7HvhkS/W7ukl75x5diAZjkJA1Jp5P7tJFehQ6
-	 9ALhGpoYx/r+w==
-Message-ID: <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
-Date: Mon, 21 Dec 2026 12:38:44 +0100
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=L+vxvr6c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797853171;
+	bh=OEO/1RDpdI5hVuVnKgTkcIie19H+EsLsZlQi4mGwTIs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L+vxvr6cdGak2dRWc7SxduRs1qmB6f3l92jjNul3ddPLVfwIVdTVN18um1LjoWria
+	 luARLhpXvsoKwXPKqiYFOPQA0X8WTF+49MYduR+HT9LSSeov7Z2u76fVuuq50Ty7EG
+	 V6NycTYsHjakcwWTsZhddwLQSYsjofq8cttJoK/2gP4b+hkaBtAfMngG42TxuGBLck
+	 bM6TSN+WG9QWRK95Baf4lEbfnonZf5xazzfOTXuwovkmdgyhj1ZqFib+wLh1nArorO
+	 sclSgJvtqO9HsCbXT+oYcljY+oFELZmx6A/wZHyDZ75p1ydDQ/jNB9PpjzztVAqvnF
+	 rtfoD+E3Wledg==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 5129217E034F;
+	Mon, 21 Dec 2026 12:39:31 +0100 (CET)
+Message-ID: <bb0fefec-3adb-4cb9-a67f-dd7a76387d97@collabora.com>
+Date: Mon, 21 Dec 2026 12:39:31 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -52,86 +62,33 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-To: NanamiKite <nanami@yosoro.hk>
-Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
- <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
- <20261218-balcony-preachy-ce9fa28677f5@spud>
- <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
- <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH 0/2] pinctrl: mediatek: add mt6768 support
+To: rva333@protonmail.com, Sean Wang <sean.wang@kernel.org>,
+ Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij
+ <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
+ Andy Teng <andy.teng@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261216-6768-pinctrl-v1-0-aceb5f9fb2fa@protonmail.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261216-6768-pinctrl-v1-0-aceb5f9fb2fa@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 21/12/2026 12:35, NanamiKite wrote:
-> On Mon, 21 Dec 2026 12:21:30 +0100, Krzysztof Kozlowski
->> Sure, no problem, that is fine, so please point me to a signature by
->> any person from kernel keyring which verified your known identity.
+On 12/16/26 15:03, Roman Vivchar via B4 Relay wrote:
+> This patch series adds support for the mt6768 pin controller. It was
+> tested on a wide range of pins on Xiaomi Redmi Note 9 and Realme C3
+> with no failures.
 > 
-> I do not have a signature from anyone in the kernel keyring, and
-> that is not a standard requirement for patch submissions. I stand
-> behind the DCO under this identity.
+> Based on next-20261215 tag.
+> 
+> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 
-It is a completely standard requirement, mentioned on the lists many
-times already, one of the easier ways to fulfill the known identity.
+Series is
 
-Best regards,
-Krzysztof
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+
