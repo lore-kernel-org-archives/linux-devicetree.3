@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886053;
-	b=MobrFd/Cq575eZPlED/C9exyajhCLuwr0Q0aGsXVtScx5KM8ycdqUDXHMLA00QiqsV/r
-	 udLbfhjAgIWTKl6nTWbRehVh2H52oSAKmbL5nrrfettW5bk4zxTDlaRy1cKV68OFCuV87
-	 iTucT8P9RHqrmS2sMl6sgh7a+Tzj2XewErBRHfmLbtLUeb0eVqNStjb4gvmsfTnIU0lDK
-	 iq+qFbdw6EBeHcP98YW+RBZcYZ77yEhVD/u2sCo6Oas9zB6XQhDJEhkaCmJtcMn1/WXfx
-	 zrVw/DU6N9a8i/GEsunZbacRzI/y12013H4vCjWyrObc4sneXwkhrEoKVbE0EyMBvSA==
+	t=1797886197;
+	b=SeG/1eKly1fkMTEVmns4miYuDaozxC4luqXxyoKPp0nMBK4yy1r2J1OIfup/cyL7m0XF
+	 WwIbh8Skl8f1HYbHUxKaG4b97c5sOiuM9IWG4gvpU2qTsIcMgyPk2csTPjWlhA5cnuln2
+	 maVBI1LNKj1pWtRcoUq1Wy4rO3Bt2miSbhM/23fQdGHpSGDrvGH3X/JlQDMRnf5nik9i4
+	 inm9NiyPdGbxV4l3N58mvm8jp9xCWtzhHkeoIxoHEu97hIyAXEGN0MGOy6eMPFRZEvx66
+	 S2bx3in6pr8KNTdCxCg122H1EnqlzZmWaUqIdnq/QaWMm+ATZ1duK9b6Fse/Nbvopag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886053;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=;
-	b=HjAkjY6Jya2Kzhavqiqbeytny9ZvKAQNwK6YxLGkH6M5pP+HbNE+PjTR2snA4ICes8Xy
-	 wMt2oGgVWG0GE6BQJbsQavNwo30kilYJZhrAg49DPQGgZ4OxOWEH7mfV4Ym6wOol6YJtN
-	 cELGQcuLagtarQXB0Y5QupAC8aNTFDTvj2AooJjOV9KrfBFmWrUsqS/a3VA/R/+D8ic7i
-	 7IWM8evxR8WhUSWy3NyF6JO2IS1XAUydDcx2TOpyh95HYd/FoRBugpFt7RdQdMXMvNNDO
-	 RqBtTaF2K6SGqfNQBnppYGNpVHMZSmZHHBF0SuN9IuDix2E/eN2FTR6Uz0PKl5GMbQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886197;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=meE0o1vgOfto7YfKRtHlGMwmTPUJkWuKcQxV+oKWeL4=;
+	b=o3mivXlvc7WM+JippzAxw06dqxY5QkxWm910oEZ2KYcjCfdYer77QDZTU3Npzn+U+xDZ
+	 F1+etB8qOt0xECa0qR3DO7wfXPLbhEd3Oqlu1QC2rerVoaUEhLrqXV+v9zdNGjuSh6uVQ
+	 RRsCM8ATq/iBP1qWgWB5r7s9t91ALYtZPMmefmcfeA/fGDLelwd3qNbnTB74CXMu6XIY1
+	 iTEg4jwAlh2YQGK6UGGJZOTk88VAX4bSv0PmxaC9Q7N7yMkp6mccLM0TZtmVoL7klMfMz
+	 lk/dsz/Ct6M+a8APzLMXtbSZEmKGgSNjxZCz3N6XGFcLPdE3VEzmmK+TKxFGwhJJgzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nabladev.com;
-	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b="G/ktYk74";
-	arc=none smtp.remote-ip=178.251.229.89
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3oElJdg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEF1606A31A;
-	Mon, 21 Dec 2026 20:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEF1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFD1606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:49:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=G/ktYk74
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A51991029B9;
-	Mon, 21 Dec 2026 21:47:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797886040;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=;
-	b=G/ktYk74dLbKwX0Tlk32lxE9HrkdaTm/95tzf2uZmqTnE9G6nh+IoCYWpyIDVIDYMl2Zvo
-	XlahyboAHHaQ/BnIMozf8tDq1hXkkBJaczo7a7idtKeLARs63HhJuLkPd1xnXIo6LMOtqF
-	1H4HhR1h3BOLG17kAJgDrt7XPqnIezNgOJZKYMtsvslal76vsqAyFvigi7p7zWinYUkP2a
-	NJnfLegIp4Qx1QUMIbzuB8PrLH0XoUToWlh7X4aX1TzJpfCYEcF6m5NZ1Qd3XJV25li5Cs
-	Eeeh7yftViw4PiMcn113ptaJrhn8cN5GOyzU1iQGXIS970jhnYbBfbeQoSREYQ==
-Message-ID: <030cc6cc-44ec-44e6-bf0e-b0f5a3197c4f@nabladev.com>
-Date: Mon, 21 Dec 2026 21:47:17 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3oElJdg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88131F000D9;
+	Mon, 21 Dec 2026 20:49:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797886197;
+	bh=meE0o1vgOfto7YfKRtHlGMwmTPUJkWuKcQxV+oKWeL4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a3oElJdga0fFTeRNlicGALwUv8jpFnNKJQcwQqNwnXjpe/ZkOwkn1V9s5Bl5g86iq
+	 mNKfaA+4tF6MjqyJKRIqDUyIm6FlyIabUANFiUoCWhPhoT8IXNiiMtAgpnetBwIbyg
+	 QnTISrURIkfzcoFw2K44wu/5DUTkFJ4mQ3rJ7eV4jgv7LErVh4h6NsuSHpPD/Ipe5j
+	 0HJ4u4P7RI0RugPj6cXC4u+iNj0AlFe5OnAdqCuGriaXpKrkzWnNZLVKTo8PIiGxZZ
+	 B6ucdbiFLo1qSqibp9maEZfrowkBKYyASeCkRYV3ETk979Xy831Rx4bv3DbW9NL2z4
+	 xFKz3NyvLebIQ==
+Message-ID: <sashiko-outbox-283301@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] ARM: tegra: roth: Add simple-framebuffer node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+ <20261222-lg-lh500wx1-panel-v2-4-6d3c57df97a5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -56,189 +60,120 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261212180851.160666-1-marex@nabladev.com>
- <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Date: Mon, 21 Dec 2026 20:49:56 +0000
 
-On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] ARM: tegra: non-page-aligned framebuffer_reserved causes WB/WC
+  alias
+- [High] ARM: tegra: clk-tegra114 reparents DISP1 before simpledrm
+  probes
+- [Low] ARM: tegra: redundant reg and memory-region triggers boot
+  warnings
+--
 
-[...]
+commit 566cbe65ad79a6f8602020f3c6c59c78fcaeeee9
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
->> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
->> +{
->> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
->> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
->> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +	u32 val = 0;
->> +	int ret;
->> +
->> +	if (mode == PHY_MODE_USB_HOST) {
->> +		if (submode != USB_ROLE_NONE)
->> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
->> +	} else if (mode == PHY_MODE_USB_DEVICE) {
->> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +		if (submode != USB_ROLE_NONE)
->> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +	} else {
->> +		return -EINVAL;
->> +	}
->> +
-> 
-> Hi Marek,
+ARM: tegra: roth: Add simple-framebuffer node
 
-Hello Fabrice,
+This commit adds a simple-framebuffer node under chosen and a matching
+no-map reserved-memory region for the bootloader-initialized 720x1280
+framebuffer on NVIDIA SHIELD (tegra114-roth).
 
-> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
-> fixed ?
-> 
-> I'd have at least one proposal, see later in next comments;
-> 
-> Just here, as I had a look, there's one of the sashiko findings,
-> " [Severity: High] Does checking submode != USB_ROLE_NONE break callers of phy_set_mode()?"
-> 
-> I've sent a separate patchset, could provide a bit of context in the commit message, so the use is
-> clear also for sashiko bot ?
-> https://lore.kernel.org/all/20261214-dwc3-phy-set-mode-ext-v2-v4-3-880608743dac@foss.st.com/
+> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
+ts/nvidia/tegra114-roth.dts
+> index dcae5bc66911c..12ae1a658d426 100644
+> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> @@ -9,11 +9,33 @@ / {
+>  	compatible =3D "nvidia,roth", "nvidia,tegra114";
+> =20
+>  	chosen {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +		ranges;
 
-Do you expect me to change anything at this part of the patch ?
+[ ... ]
 
->> +	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
->> +	if (ret)
->> +		return ret;
->> +
->> +	phy_dev->mode = mode;
->> +	phy_dev->submode = submode;
->> +
->> +	return 0;
->> +}
+> +		framebuffer@ace23000 {
+> +			compatible =3D "simple-framebuffer";
+> +			reg =3D <0xace23000 0x713400>;
+> +			memory-region =3D <&framebuffer_reserved>;
 
-[...]
+[Severity: Low]
+Should both reg and memory-region be present on framebuffer@ace23000?
 
->> +static int stm32_usb2phy_probe(struct platform_device *pdev)
->> +{
->> +	struct phy_provider *phy_provider;
->> +	struct device *dev = &pdev->dev;
->> +	struct stm32_usb2phy *phy_dev;
->> +	char *pllname, *cmnname;
->> +	const __be32 *offset;
->> +	struct phy *phy;
->> +	int ret;
->> +
->> +	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
->> +	if (!phy_dev)
->> +		return -ENOMEM;
->> +
->> +	phy_dev->dev = dev;
->> +	phy_dev->submode = USB_ROLE_NONE;
->> +	dev_set_drvdata(dev, phy_dev);
->> +
->> +	phy_dev->rstc = devm_reset_control_get(dev, NULL);
->> +	if (IS_ERR(phy_dev->rstc))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
->> +
->> +	phy_dev->phyref = devm_clk_get(dev, NULL);
->> +	if (IS_ERR(phy_dev->phyref))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
->> +
->> +	phy_dev->vdd33 = devm_regulator_get_optional(dev, "vdd33");
->> +	if (IS_ERR(phy_dev->vdd33))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
->> +
->> +	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
->> +	if (IS_ERR(phy_dev->regmap))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
->> +
->> +	offset = of_get_address(dev->of_node, 0, NULL, NULL);
->> +	if (!offset)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
->> +
->> +	phy_dev->cr_offset = be32_to_cpu(*offset);
->> +
->> +	phy_dev->hw_data = device_get_match_data(dev);
->> +
->> +	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
->> +	if (IS_ERR(phy))
->> +		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
->> +
->> +	phy_dev->phy = phy;
->> +	phy_set_drvdata(phy, phy_dev);
-> 
-> 
-> I had a closer look at this sashiko finding. In particular, I've hit an issue internally which is
-> equivalent to:
-> "[Medium] phy: stm32: missing reset_control_assert() before phyrefsel
->    programming"
-> 
-> During warm reboot (the CA35 gets restart), the sashiko findings is true regarding the no-op case.
-> One case is when the cm33 reboot the CA35 with linux (cm33tdcid) due to a failure, for example by
-> triggering a crash with echo c > /proc/sysrq-trigger. The PHY may remain in a frozen state on
-> subsequent boot (due to same no-op).
-> 
-> I'd suggest to add here (for example, that's done in our downstream currently), it will address the
-> sashiko finding, and avoid future fix for above case.
-> 
-> 	/*
-> 	 * From cold boot, the PHY reset isn't asserted. Proper power-on reset operation assumes
-> 	 * the reset to be asserted. So assert it, as it is necessary for warm reboot, before it
-> 	 * can be enabled in stm32_usb2phy_enable().
-> 	 */
-> 	ret = reset_control_assert(phy_dev->rstc);
-> 	if (ret)
-> 		return dev_err_probe(dev, ret, "can't assert reset\n");
+Both simpledrm (simplefb_get_memory_of()) and simplefb
+(simplefb_parse_dt()) ignore reg when memory-region is set and log a
+boot warning ('preferring "memory-region" over "reg" property').
 
-How about this , does this also fix your lock up ?
+Dropping reg along with the @ace23000 unit-address and the
+#address-cells/#size-cells/ranges properties on chosen (or dropping
+memory-region) would avoid the warning and duplicated address/size.
 
-"
-diff --git a/drivers/phy/st/phy-stm32-usb2phy.c 
-b/drivers/phy/st/phy-stm32-usb2phy.c
-index e173557a3cb59..191b4cb7d08bc 100644
---- a/drivers/phy/st/phy-stm32-usb2phy.c
-+++ b/drivers/phy/st/phy-stm32-usb2phy.c
-@@ -89,7 +89,7 @@ static int stm32_usb2phy_enable(struct stm32_usb2phy 
-*phy_dev)
-         if (ret)
-                 goto error_regdis;
+[ ... ]
 
--       ret = reset_control_deassert(phy_dev->rstc);
-+       ret = reset_control_reset(phy_dev->rstc);
-         if (ret)
-                 goto error_clkdis;
-"
+> +			clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
+> +				 <&tegra_car TEGRA114_CLK_DSIA>,
+> +				 <&tegra_car TEGRA114_CLK_DSIALP>,
+> +				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
 
->> +
->> +	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
->> +	if (IS_ERR(phy_provider))
->> +		return PTR_ERR(phy_provider);
-> 
-> here also, sashiko propose to move above call at the end of the probe...
-> 
-> I'm not going to comment on all the findings, but probably could address some, when relevant ?
-I've been completely flooded by AI generated content recently, I'll have 
-a look at this wall of text next.
+[Severity: High]
+Does clk-tegra114 reparent TEGRA114_CLK_DISP1 before simpledrm probes?
+
+drivers/clk/tegra/clk-tegra114.c still lists { TEGRA114_CLK_DISP1,
+TEGRA114_CLK_PLL_P, 0, 0 } in init_table[], which
+tegra_clocks_apply_init_table() applies at arch_initcall.
+
+Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
+immediately switches CLK_SOURCE_DISP1 from PLL_D_OUT0 to PLL_P while
+DC0 is scanning out to DSIA, desynchronizing the pixel clock from the
+DSI bit clock.
+
+Commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize displays
+parent clock") removed DISP1 pre-initialization on Tegra20/30; removing
+the TEGRA114_CLK_DISP1 entry from init_table[] in clk-tegra114.c would
+keep the bootloader display active until tegra-drm takes over.
+
+[ ... ]
+
+> @@ -33,6 +55,17 @@ memory@80000000 {
+>  		reg =3D <0x80000000 0x79600000>;
+>  	};
+> =20
+> +	reserved-memory {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <1>;
+> +		ranges;
+> +
+> +		framebuffer_reserved: framebuffer@ace23000 {
+> +			reg =3D <0xace23000 0x713400>;
+> +			no-map;
+> +		};
+> +	};
+
+[Severity: High]
+Does the non-page-aligned size 0x713400 create a WB/WC attribute alias
+on physical page 0xad536000?
+
+early_init_dt_reserve_memory() passes 0x713400 unaligned to
+memblock_mark_nomap(), splitting page 0xad536000..0xad536fff at
+0xad536400.  map_lowmem() then rounds 0xad536400 down to PFN 0xad536
+and maps the full page into the kernel linear map as MT_MEMORY_RW.
+
+When simpledrm or simplefb calls ioremap_wc(), __arm_ioremap_pfn_caller()
+rounds 0x713400 up to 0x714000 and only checks memblock_is_map_memory()
+on the starting PFN 0xace23, mapping tail page 0xad536000 as
+MT_DEVICE_WC and risking silent corruption under ARMv7 coherency rules.
+
+In addition, bytes 0xad536400..0xad536fff remain unreserved System RAM
+in memblock and, under CONFIG_FB_SIMPLE, fb_io_mmap() rounds up to
+0x714 pages and maps them read/write into userspace via /dev/fb0.
+
+Page-aligning the framebuffer size (for example to 0x714000) would
+avoid splitting the tail page.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-lg-lh500wx=
+1-panel-v2-0-6d3c57df97a5@gmail.com?part=3D4
