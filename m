@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874600;
-	b=a7YgCoY5UJJqsAIzWBK9AVOI+Z3k7cfIWjwvV1R0hAWR3m3+9hesA8KWLoNZ+OzwTH9d
-	 DgeWMpErKPCpCJI0mxg8/SwQCTRC6KZIA8qPbRQnt91y2bYil2ng4WgjG2Csciy+FJjjM
-	 AHqUupiR0TX2MxgXU6p5E0jmgaqqOGszy7wDuvWbE2ywcbUtgLnwAX0M8QEY9JScjHrQ4
-	 pSuDT2v7sVlXvCQLlSWGfDU7EiMWCb6XQ0efnDoGaVfQfhkC91S1mY1kOa6FPySgmUQRV
-	 at19q3IlwTGfRk+9kiNbD1YglehW4Ilj9mL/OHOVuWimCklELWITPgZb11FMMhfj3+g==
+	t=1797874607;
+	b=32DWIJJ5jjoA9f65f82aqQp3MTSeJKij/8ypt9WO6JNo2eaIUxFjwLF7pcFMFOVW5iwj
+	 oKK7eZAFB4fycjvMhtdhVwIug2xR+md0OFakUZKXVIo4+eqvsxkNVOGZ4SHZMi3O4jl8a
+	 /rK7Ixk6bUXWfenVPDDzccTFpbF1o5IqHMlveHAmquhSW/TJgv7cXYbkLIy1uuo/XLSN6
+	 k+9FZN6aZfbYDugNBeMtFLRqsrJKdefHOsTWpIdRYd86FYr821C8dwPNPwOXCRjrQ88dQ
+	 tq7YW4bRrj7C0XWe3L1zMGXCOGeup48VZGhTn0NgveXsWAAMOb4Y+Qsk7XXvjbqpO8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
-	b=pmXxsZStpG+mLXajLvItDF1Y6VyNJzINpepWw5SScpOpPUm6nO6w0RmmqTu7glO3fOMe
-	 tbELgOHon1+60MeKHCTKLjrXKx4RnEhV6muxm8O1MmxsqgrO8ipLCrn8rR2bK3k3hjsd5
-	 iIUJTYn1DmjgXS54GIr1ojuNP5NhJOkzyoI2NeQbfi4z7kGcbyg4iK+frbtwxgQs/MJwV
-	 gsVKborV3jg+K8phVYclclsnOoa/nDAS8jjsJEbG4wtwkGad/nSFIWRx+yl90HMAnqKeY
-	 TlkuijKmpYa5pgpdKnNRQVGl0bu5efSCJG3I2kJG/kM9PugQmhv2TQcBvzLxT8fwQwg==
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	b=D3z0lS9GmOBUaG6UXrIcJhJh/3KfNu+6mdFUAlsNwL1qG7Tvdj0KDgdNnn2C4f+2HAsC
+	 h8y/tG+fkOSIFQqvMZxPznAmAJ05/ZDfKAKkxG1RarAi86phM3p6NLnak0ZGx8EEb90EK
+	 KH2Y9ynlcZN/FYeWOIUqnIUmy79oSSNeGOWZ2ZDCX306r1UXCnI8ZVxmZEzYNo1rE0KN5
+	 Mf3bMIJ2nvy6Fa/uVcJoNEgI7RGrFdrwBDM5NtFPQmB+5hBPnXRFwxDPlwqFmjiEgkr6r
+	 FPNB0lzxzk+9pYXanDDvkK1vgp5o3spTFy1rSfPUxQ5eHvAXRRB0KNCqebmVnG1/AAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014266130B8E;
-	Mon, 21 Dec 2026 17:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A7F6130BB6;
+	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0F11F008B5;
-	Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
+	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874599;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	s=k20260515; t=1797874607;
+	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuXUlFIsLxEb7I5FyUeu0yjJQLxMnAvfD4tQ4l2RECDmuoTVJBTnSQmixiOopxaAN
-	 Tpr6CjvNrfs63NyoZj63ypMZRl8AYdlF4oW1ExRLJ/QBPe7gw3QQRjGKl5rWbTYMA4
-	 jWWBeVCItrbjGqvl2SNaWOxk2z+UYNOibNzcUOSBwnjsJT+6FB47n2gWFn6NZgdlof
-	 MCWVKFw47DUvGIG3rBYPTmHvvucRs1347Y+hZClvCIdn5HT1a/1hxkxBtYgt0jVMii
-	 XfrzEFS0/nD40xvIUc6OIcGhBF16qN8V9BDpjT5FGqi7g5wziVMEqnjx6pIkMbyhq7
-	 dlCxVWKx1cZyA==
+	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
+	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
+	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
+	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
+	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
+	 oowM+QQWAzu7w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>,
 	robh+dt@kernel.org,
 	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
+	mpe@ellerman.id.au,
 	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra194
-Date: Mon, 21 Dec 2026 12:01:12 -0500
-Message-ID: <20261221171316.1184659-757-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
+Date: Mon, 21 Dec 2026 12:01:16 -0500
+Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,342 +73,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 7a58d9c9d7c15ec804c7a3cacdc39b6a4b0b93fb ]
+[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra194.
+Define gpio@1100 with label gpio_pic as a GPIO controller and
+interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
+inherit the correct controller capabilities.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Remove the redundant local controller property declaration block from
+ac14xx.dts.
+
+Assisted-by: Antigravity:gemini-3.5-flash
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7a58d9c9d7c1` to the checked-out **Linux v7.3.6** tree. I
-compiled all three affected Jetson board DTBs before and after the
-change. The local thermal-zone schema reported four invalid cooling-map
-names on each original DTB and produced no diagnostics on any patched
-DTB. The decoded trees differed only in those four names. This is a
-verified Device Tree correction for existing hardware, with low
-regression risk.
+I recommend backporting `dcc3091bde54` to the checked-out **Linux
+v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
+cells`, which their existing GPIO binding requires. A test consumer
+referencing the controller by its existing node path failed the
+compiler’s GPIO check before the patch and passed afterward. AC14xx, the
+board that already supplied the properties, produced a byte-identical
+DTB. This qualifies as a device-tree correction for existing hardware.
+The touchscreen conversion has a separate purpose and is unnecessary for
+this backport.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`. Action `Fix up`. The stated
-intent is to correct Tegra194 cooling-map node names. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author says cooling-map nodes should use the `map-`
-prefix. The message gives no affected version, runtime symptom, crash,
-or user report. The local schema and validation results establish the
-specific defect. |
-| 1.4 Hidden fix | The naming change fixes a reproducible schema
-violation. Inspection of the thermal driver found no dependency on the
-individual map names that would explain a fan-control failure. |
+| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
+intent is to describe the GPIO and interrupt provider once in the shared
+SoC include. |
+| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
+by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
+Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
+1198bd108502@gmail.com). There are no other trailers. |
+| 1.3 Body | The author identifies a board-local declaration of SoC-wide
+capabilities. The message gives no affected version, field report,
+crash, or reproduction procedure. |
+| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
+already has the complete declaration. The other two boards inherit an
+incomplete node, including the omission of a mandatory property. |
 
-### Phase 2 — Diff analysis
+## Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | `tegra194-p2972-0000.dts` and
-`tegra194-p3509-0000.dtsi` each change by `+4/−4`, for `+8/−8` total.
-There is one hunk per file. Both edit board data. No function changes. |
-| 2.2 Before and after | Each hunk renames `cpu-critical`, `cpu-hot`,
-`cpu-active`, and `cpu-passive` to their `map-*` equivalents. The four
-`trip` phandles still refer to the same trips, and the respective fan
-state pairs remain `3/3`, `2/2`, `1/1`, and `0/0`. |
-| 2.3 Mechanism | The local `cooling-maps` schema sets
-`additionalProperties: false` and defines map children with
-`^map[-a-zA-Z0-9]*$`. All four original names fail that expression. All
-four replacements match. |
-| 2.4 Quality and risk | The change is minimal. Comparing the complete
-decompiled DTBs confirmed that only the four node names changed per
-board. The compatibility consideration is software or an overlay that
-addresses a node by its old literal path. I found no such reference in
-the searched kernel sources. |
+| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
+Total **+5/−14** across two device-tree files. No functions change. |
+| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
+and explanatory comment. The SoC hunk gives the existing `gpio@1100`
+node that label, adds `gpio-controller` and `interrupt-controller`, and
+sets both cell counts to two. The register range and incoming interrupt
+remain identical. |
+| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
+parse a consumer reference. The binding explicitly requires that
+property and specifies a value of two. The IRQ driver also uses a two-
+cell translator. [Local binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
+| 2.4 Quality | The change is confined to one hardware node. The
+compiled AC14xx blob was identical, and decompilation of the other two
+blobs showed exactly the four intended property additions. This
+establishes low regression risk for the shipped descriptions. |
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and first release | On P2972, blame traces the names to
-`cfe3af19d958`, first released in v5.0. On P3509, current-file blame
-points to `1cab0a51f62a`, which moved existing data into the shared
-include in v5.12. Blaming the preceding board file traces the names to
-`3f9efbbe57bc`, first released in v5.9. The schema gained its explicit
-rejection of unmatched children in `e62fc1821363`, first released in
-v6.4. |
-| 3.2 `Fixes` target | No `Fixes` trailer was supplied. Blame and
-release-ancestry checks independently established the provenance above.
-|
-| 3.3 File history | `fe57ff5365c9` previously corrected thermal
-**zone** names. The current checkout still contains all eight old
-**map** names. The more recent board-file history includes interrupt-
-flag and whitespace changes. |
-| 3.4 Author | `MAINTAINERS` lists Thierry Reding and Jonathan Hunter
-for Tegra architecture support. Reding authored the original P2972
-thermal-zone commit and has recent NVIDIA DTS contributions in this
-checkout. |
-| 3.5 Prerequisites | Both local file blobs exactly match the upstream
-patch preimages. The patch applies independently of the other two
-submissions in its series. |
+| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
+v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
+`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
+inspection, and release ancestry independently establish the history. |
+| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
+include. The latest local change touching the candidate files,
+`0070b2cbfe73`, renamed a watchdog node. The related upstream
+touchscreen conversion is `4e3187c83022`. |
+| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
+and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
+history also shows Torokhov’s earlier PowerPC GPIO conversion
+`1892e87a3e91`. |
+| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
+shared label to describe the touchscreen. Patch 3 removes the legacy
+board setup. Neither later patch is a prerequisite for correcting the
+provider. |
 
-### Phase 4 — Mailing-list research
+## Phase 4 — Mailing lists
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, v1, posted September 2, 2026 as patch
-1/3. The retrieved thread contains the three submissions and Reding’s
-application acknowledgment. It contains no objection, requested
-revision, or stable nomination. [Original submission and thread](https:/
-/lore.kernel.org/all/20260902144240.766879-1-thierry.reding@kernel.org/)
-|
-| 4.2 Recipients and review | `b4 dig -w` identified Thierry Reding, Jon
-Hunter, and `linux-tegra@vger.kernel.org`. Both listed Tegra maintainers
-were included. The retrieved thread contains no independent review or
-test acknowledgment. |
-| 4.3 Bug report | The commit has no report link or reporter trailer,
-and the original thread describes no field failure. The schema
-diagnostic was independently reproduced locally. |
-| 4.4 Series | Patches 2/3 and 3/3 make analogous changes to Tegra186
-and Tegra210 in separate files. The Tegra194 validation test passed with
-patch 1/3 alone. |
-| 4.5 Stable discussion | The stable-inbox subject query and stable-
-recipient searches returned no matching messages. Direct web access to
-the archive was unavailable, so I also queried it with the public-inbox
-client used by `b4`. No stable-specific rationale was verified. |
+| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
+and found v1 and v2. V2 changed touchscreen polarity and clarified early
+initialization in patch 2. A v1 automated reviewer raised a **pre-
+existing** concern about the touchscreen and GPIO driver claiming IPIC
+IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
+appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
+.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
+eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
+el.org/) |
+| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
+Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
+Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
+PowerPC, and kernel lists. Madhavan signed the commit. There is no
+individual `Reviewed-by:` trailer. |
+| 4.3 Bug report | The `Link:` points to the patch submission. The
+retrieved discussions contain no hardware failure report for this
+omission. The author explicitly said the series had not been tried on
+real hardware. |
+| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
+platform data. An earlier discussion confirms that motivation. The
+binding error on two existing DTBs is independently verifiable. [2024
+discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
+| 4.5 Stable history | Searches of the stable archive by subject and by
+`mpc5121` plus `gpio_pic` returned no matches. A control query found the
+local release announcement. |
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Modified functions | None. The relevant consumer is the existing
-OF thermal cooling-map parser in `drivers/thermal/thermal_of.c`. |
-| 5.2 Callers | During thermal zone or cooling-device registration,
-`__thermal_zone_cdev_bind()` invokes `tz->ops.should_bind` for each
-trip. The OF registration code assigns `thermal_of_should_bind()` to
-that callback. |
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` walks its children and reads
-`trip`. `thermal_of_get_cooling_spec()` reads `cooling-device` and its
-state arguments. None of these functions matches the individual child by
-name. |
-| 5.4 Reachability | The Tegra BPMP thermal probe registers the zone,
-and the PWM fan probe registers the cooling device. The naming defect is
-directly observable when validating the board DTB. No unprivileged
-runtime trigger or cooling malfunction was established. |
-| 5.5 Similar patterns | The local Tegra186 and Tegra210 board sources
-also contain `cpu-*` map names. Their separate patches explain the
-series structure. Searches of the Tegra sources, thermal driver, and PWM
-fan driver found the old names only in board declarations. |
+| 5.1 Modified functions | None. The affected object is
+`/soc@80000000/gpio@1100`. |
+| 5.2 Callers and consumers | Exactly three board sources include
+`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
+including SD card detect, write protect, and GPIO interrupts. The other
+two compiled trees contain no phandle to this provider. |
+| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
+parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
+OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
+which constructs and reads `#gpio-cells`. [GPIO
+driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
+lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
+| 5.4 Reachability | On local PDM360NG, board initialization maps the
+GPIO registers and installs a pen-down callback through the SPI
+notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
+driver uses the callback when present. This candidate does not repair or
+reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
+cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
+node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
+| 5.5 Similar patterns | AC14xx provides a local example of these exact
+four properties. The Freescale binding also contains a GPIO/interrupt
+provider example with both cell counts set to two. |
 
-### Phase 6 — Applicability to the checkout
+## Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both affected files contain all four original names, and
-this checkout’s binding rejects them. |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted both hunks. No context adjustment or prerequisite
-commit is needed. |
-| 6.3 Equivalent fix | The original DTBs still produced the diagnostic
-on all three boards. The earlier thermal-zone rename did not resolve
-this map-name violation. |
+| 6.1 Presence | `git describe HEAD` and the Makefile identify
+**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
+present at [mpc5121.dtsi:149](/home/sasha/linux-
+cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
+both files. Both match the candidate’s parent revision. No adjustments
+are needed. |
+| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
+omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
+board-specific equivalent. |
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change is confined to arm64 NVIDIA Tegra194 board descriptions. |
-| 7.2 Activity | The last 20 local NVIDIA DTS commits include board
-additions, interrupt fixes, and Tegra194 and Tegra264 updates. The
-directory is active. Blame separately establishes the age of these
-particular mappings. |
+| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
+PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
+driver code. |
+| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
+build and schema-related changes. The affected node itself still carries
+the declaration blamed to the 2013 shared-include commit. |
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Three DTBs selected by `CONFIG_ARCH_TEGRA_194_SOC`
-consume these files: Jetson AGX Xavier Developer Kit, Jetson Xavier NX
-Developer Kit with SD card, and Jetson Xavier NX Developer Kit with
-eMMC. |
-| 8.2 Trigger | Validating any of the three original DTBs against the
-local thermal-zone binding reproduced the diagnostic. The check requires
-neither Tegra hardware nor a timing condition. |
-| 8.3 Severity | **LOW.** Each original DTB compiled successfully and
-generated one thermal-schema diagnostic listing the four invalid names.
-No runtime failure was verified. |
-| 8.4 Risk–benefit | The benefit is concrete for board maintainers and
-users validating these DTBs. Regression risk is low because the compiled
-cooling properties and the driver’s lookup inputs are preserved. Out-of-
-tree consumers of literal node paths remain unverified. |
+| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
+description. AC14xx retains its existing compiled description. |
+| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
+Using the **same absolute node path** on both sides of the test isolated
+the missing cell count from the new source label. The compiler rejected
+the reference before the patch and accepted it afterward. No
+unprivileged runtime trigger was established. |
+| 8.3 Severity | **Low for the shipped board configurations.** Two
+descriptions violate the binding, and a consumer reference fails strict
+GPIO validation. No shipped consumer outage, crash, or data loss was
+verified. |
+| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
+two boards. Risk is low given the clean application, identical AC14xx
+output, and tightly bounded changes in the other DTBs. |
 
-### Phase 9 — Stable decision
+## Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes a reproduced local
-binding violation, a clean standalone application, and successful
-before-and-after tests on every affected DTB. The limiting consideration
-is low severity. Hardware fan operation and out-of-tree overlay
-compatibility were not tested, and neither is needed to establish the
-validation fix.
+**9.1 Record:** The strongest evidence for backporting is the
+reproducible binding failure on two existing board descriptions and its
+correction by this patch alone. The evidence against urgency is the
+absence of a verified field failure and the original series’ cleanup
+purpose. Hardware behavior and the number of deployed users affected
+remain unverified.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All three compiled DTBs passed
-the targeted thermal-schema check after the rename. |
-| Fixes a real bug affecting users | PASS | The validator identified the
-four invalid names on each affected board before the change. |
-| Fixes an important runtime issue | FAIL | The demonstrated impact is a
-schema diagnostic. No crash, corruption, hang, or hardware malfunction
-was established. |
-| Small and contained | PASS | Eight names across two board files,
-`+8/−8`. |
-| No new features or APIs | PASS | The change corrects existing node
-names and preserves the compiled property values. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful `git apply --check`. |
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the DT correction. All six
+before/after builds succeeded, and the binding and consumer checks
+confirmed the intended effect. |
+| Fixes a real bug affecting users | **PASS** for board-DT authors and
+integrators. A reference to the existing provider encounters a
+reproducible missing-property error. |
+| Important runtime failure | **FAIL**. No serious runtime failure
+attributable to this omission was established. |
+| Small and contained | **PASS**. Two DTS files, +5/−14. |
+| No new feature or API | **PASS**. The patch describes existing
+hardware using its existing binding. |
+| Applies to this checkout | **PASS**. Clean application and successful
+builds. |
 
-**9.3 Record:** The applicable exception is a **Device Tree correction
-for existing hardware**. Ordinary DTB compilation already succeeded. The
-demonstrated improvement is conformance to the binding shipped in this
-tree.
+**9.3 Record:** The existing-hardware DT exception applies. The binding
+violation is present in this checkout and can be corrected independently
+of the touchscreen conversion.
 
-**9.4 Record:** The verified DT defect, low regression risk, and absence
-of prerequisite changes justify backporting this commit to v7.3.6.
+**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
 
-### Verification
+## Verification
 
-- **Phase 1.** Checked the repository root, Makefile version, `git
-  describe HEAD`, and commit identity. Path-limited subject searches
-  located the upstream commit on `origin/master`. `git show
-  --format=fuller` verified its author, body, and sole trailer. The
-  matching project directory had no memory index.
-- **Phase 2.** Inspected both Git hunks, their blob IDs, and the diff
-  statistics. Read the local map-name expression and its
-  `additionalProperties` constraint. [Thermal-zone
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187)
-- **Phase 3.** Ran line-limited blame on both current files and the
-  P3509 predecessor. Inspected the introducing, move, binding, and
-  earlier zone-rename commits. Used `git merge-base --is-ancestor`
-  against release tags and `HEAD`, path-limited file and author
-  histories, and `MAINTAINERS` to verify release boundaries, local
-  ancestry, and ownership. [Tegra maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26866)
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then read all four
-  messages in the saved thread. Direct archive web requests failed,
-  including HTTP 403 on the stable search. After correcting an initial
-  client-configuration error, the public-inbox subject search retrieved
-  the original thread and the stable-specific queries returned no
-  matches. [Patch thread](https://lore.kernel.org/all/20260902144240.766
-  879-1-thierry.reding@kernel.org/)
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history. `git show --format=fuller` verified the author, committer,
+  body, and complete trailers.
+- **Phase 2.** `git show --numstat --patch` verified both hunks and
+  counts. Compared them with the local Freescale binding and IRQ
+  translator.
+- **Phase 3.** Ran line-limited blame on both files and on the
+  predecessor board file. Checked release boundaries with `git merge-
+  base --is-ancestor`. Inspected path-limited file and author histories,
+  `MAINTAINERS`, and the companion commits.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
+  both revision threads and the 2024 exchange. Direct web access failed,
+  including HTTP 403 responses. The b4/liblore backend retrieved the
+  discussions and ran the stable-list searches. The wider bug search
+  yielded no verified field report.
 - **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified the probe, callback assignment, child
-  iteration, phandle comparisons, and state decoding. Searched for
-  sibling declarations and literal old paths. [Thermal core
-  binding](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:906) ·
-  [OF map lookup](/home/sasha/linux-
-  cve/drivers/thermal/thermal_of.c:295)
-- **Phase 6.** Compared `HEAD` blobs with the upstream parent, searched
-  local file history for related fixes, and ran `git apply --check
-  --verbose`. Both preimages matched and both hunks passed. A final
-  scoped `git diff` confirmed the board sources were untouched.
-- **Phase 7.** Inspected the last 20 commits under
-  `arch/arm64/boot/dts/nvidia`, the board model properties, the P3509
-  include sites, and the three configured DTB targets. [NVIDIA DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:29)
-- **Phase 8.** Used the checkout’s `dtc` to compile the three DTBs
-  before and after in a temporary directory. Decompiled all six and
-  compared each pair. Normalizing exactly four child names made each
-  pair identical. Ran `dt-validate` with the checkout’s `thermal-
-  zones.yaml` and inspected its output: three diagnostics before, zero
-  after. This test covered the thermal binding. Hardware behavior and
-  external overlays remain unverified.
-- **Phase 9.** Compared those results with the checkout’s stable rules
-  and the requested existing-hardware DT exception. The decision rests
-  on the reproduced validation defect and measured patch scope. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+  body inspection traced all three includes, AC14xx consumers, PDM360NG
+  initialization and SPI notification, ADS7846 callback selection, GPIO
+  registration, OF phandle parsing, and IRQ translation.
+- **Phase 6.** Verified HEAD and Makefile version, compared both input
+  files to the candidate parent, and ran `git apply --check`. Compiled
+  all three boards before and after with the in-tree `dtc`. Compared
+  binary blobs, sorted decompilations, and warnings. No new compiler
+  warnings appeared. The full `/tmp` inode table initially prevented
+  sandbox setup and temporary patch creation. The builds completed using
+  workspace scratch space, and the tracked sources remained unchanged.
+- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
+  and the board-specific file history.
+- **Phase 8.** Checked the binding’s required fields and cell widths on
+  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
+  both on `#gpio-cells`. Compiled the same test consumer with
+  `-Egpios_property` before and after. Exit status changed from 2 to 0.
+  This was a targeted binding test; full `dtbs_check` and physical-board
+  operation remain unverified.
+- **Phase 9.** Compared those results with the checkout’s [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9) and the requested existing-hardware DT exception. The
+  decision relies on the verified provider defect.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts  | 8 ++++----
- arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
+ arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
+ 2 files changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-index 5462200f11767..478464464bcba 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-@@ -2450,22 +2450,22 @@ cpu_trip_passive: passive {
- 			};
+diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
+index 5d8877e1f4ad9..05fcf08df1ca6 100644
+--- a/arch/powerpc/boot/dts/ac14xx.dts
++++ b/arch/powerpc/boot/dts/ac14xx.dts
+@@ -148,19 +148,6 @@ clock@f00 {
+ 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
+ 		};
  
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
+-		/*
+-		 * GPIO PIC:
+-		 * interrupts cell = <pin nr, sense>
+-		 * sense == 8: Level, low assertion
+-		 * sense == 2: Edge, high-to-low change
+-		 */
+-		gpio_pic: gpio@1100 {
+-			gpio-controller;
+-			#gpio-cells = <2>;
+-			interrupt-controller;
+-			#interrupt-cells = <2>;
+-		};
+-
+ 		sdhc@1500 {
+ 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
+ 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
+diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
+index a278fb7b9e711..9c5dacb94b924 100644
+--- a/arch/powerpc/boot/dts/mpc5121.dtsi
++++ b/arch/powerpc/boot/dts/mpc5121.dtsi
+@@ -146,10 +146,14 @@ pmc@1000 {
+ 			interrupts = <83 0x8>;
+ 		};
  
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
+-		gpio@1100 {
++		gpio_pic: gpio@1100 {
+ 			compatible = "fsl,mpc5121-gpio";
+ 			reg = <0x1100 0x100>;
+ 			interrupts = <78 0x8>;
++			gpio-controller;
++			#gpio-cells = <2>;
++			interrupt-controller;
++			#interrupt-cells = <2>;
+ 		};
  
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-index 6f4879c49da24..569d181b2ad2d 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-@@ -2433,22 +2433,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
+ 		can@1300 {
 -- 
 2.53.0
 
