@@ -1,112 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861424;
-	b=ZUj3MsomqupeOvS1I7EjphuheXrKMfyKWo9BD57W5kLid6lgNsm6h3kw+t3y9llH3sKn
-	 6bz1d8ZO+sztsrM1iuyNjyhcdWhEuOKnjgkyJLxKAjTGfevs701xwqda8lubxHNVaQ6YO
-	 JmjqqPYlvoPQN4CcMWGfTbwncSZgA/rjVi9yFhGf1gPybxUrr3baRsac5NuV4rKSYymez
-	 dn9jppbr01nuaDIUoUWDou/tGcQ/JkAKOleo6yifeLFatQu07zceLRvon3eHoQDpqNJUa
-	 9uy/2HP0r3BJ4Xg8y9ybtSfZnw39Fsp7NPugXTXSJMsmAGTKCAjkllJp4FUANE7D+pA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861424;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=MomQveXWSeZA4yybqxrA8fFahxtdnMC3NZZXSMb/wy0=;
-	b=Kp80A0fMz4zv9pJbIUHgyD2FCYk5ew4XJw+n1T7UGGq5wAuRGlCpQR+NKHl7h1z/MYt5
-	 wvxH360rfv8Uti/9gmyzMrflI+WG81m0L3G+c1FK3DLQTTxXkhK8FQ4zzqAnsHUilz+2b
-	 QdlFDaTuvdEFdxz8aaZFpptKdGh6IksEIZmEz+8aiQJUpI9+/U7qH50QcXdfLG0ryE/k/
-	 rqMDyM/SP/JtwOLRCT8q0QSWKj4Lq/fd3jBbuKo8EWMPGp44RrFlXRR4ned+zcaPRMcQ5
-	 uEYCrnkPZeqUCiWciVBeH1csNNRtCdFblFpzouYKBUTydREvaNxcJMfl3NqpsxKPeNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pkonwams;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KjaAgqfb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797861444;
+	b=QPpS3QtiTDqnGHLhnTvu18He3rtGa//9EJXIVjWnVL4V268xx08e7iALw9JKFYP8ryIW
+	 iGRgo1Y9Qeo2y0/zeqwT+TKl1x7kxSmyQttADwAt/eaWnvJSTfDMtuL2LOflqqm8POWSz
+	 lChyRgV8gynJbRLFBxH5zqYh/NixoZXHCWc5Cp7e70JHh0JVgLYzHfQCgsKLs/zkd/6O/
+	 4LVCnuxiIAtVOQVEuSEWuLReHl1Dl0uz/Lei+xBJENVLAF/d5D8JCZbNkAGbjutCdOUrG
+	 zm2YhcBqNGOi+BQb6Cotz8+C4VMSnAsr/xfxa4823pnGs3z5u2wMzXI/InRKP/1PzdA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861444;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=5S/dLAAkzl6EqPVHdORscn4+2HPysZQQnO6kHGRb6a3Ka7sScUDoG67C/LL3t5XAcFG2
+	 58vh+/42dWgJBkn607kdiwYX92KtwwhhOfhDrvY9ipfgXCFugLuso2fRmudb2YggAG5T1
+	 2wXONryeU5EhO05auqLO23Z18N7yxjRbNF4Cyi1WfECXsBAK7SwapP2U665yDolKW9FaO
+	 sjCjDgxasb4uQs5L87tF2CUKTKGMx7ayG2JrM6R9GSc2QnzNKMQ0bNPEQapn9ntYmJdnG
+	 kqbHqJVohAr9cCzPkUu/RGVqCEwW+C0ieMoCZY2WcLXea7LInHspiCL3bgQc32H3R6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2572606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2572606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B75A606A333;
+	Mon, 21 Dec 2026 13:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B75A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pkonwams;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KjaAgqfb
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVEq33247784
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:57:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	MomQveXWSeZA4yybqxrA8fFahxtdnMC3NZZXSMb/wy0=; b=pkonwamsZkw8wfPj
-	1WeOr2G6pDGDnx9KjuEp2wASmzPI6VZ0RPwlM/lj8nqt4gyOs5/STia8l4khbWEu
-	anC/A9FX/xbQCgP14QOEvfUjI0u1E6xWl5h3ubl+Nr9kk/XGVUPUPV579WcxQ/8p
-	NBAItOikFUuoryOtOC7hDwdI2rWUqBziuuZfV61bj5pnm4ZYsdwallKD0VOEZ/7I
-	vG0z4PBcj7mEtmYUONXyjVjYWAZQhyGz5WV+Yqaq6r1GlUQMBwIL3h+PiRQUJJyS
-	P9IWELFRPr5Kza0paSv8U4+s3PR/hNYvVJ+2kWXIxfikWGGGBqjRtoShF7n2Uv9k
-	SHLcdg==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy189evd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:57:03 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f039dba81eso49349e0c.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797861422; x=1798466222; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MomQveXWSeZA4yybqxrA8fFahxtdnMC3NZZXSMb/wy0=;
-        b=KjaAgqfbXwhtQ1D9HBHWt3ZScBSylv1E4BVRsgtVnALvt7zG56gYxhXcsgVkCoy/Bn
-         QdJhUjii+ZwF48fbclu22oOyPto/uzguGi6oe/BJi5YUhgNWMKeJA3hRaU0VHetifetf
-         FkBKtO56d4Q4OYVEXjMCRRLT0es+sd5qyfgE37oamohTYLNNVjitGRULCVtwOBA6uoW9
-         t5qgfLUOnBSM7+vM8twSXdxAx9JcnSJjt+Bv3HgEsgUfBnWwcT90eFp5q8OLPTp3JdPH
-         Re+8LuFIUVubEK2VPzMge0u1GyT+mYlKKoJ459Ide2dkpSg2HFiggJ4K8HNkSLkHqux3
-         IUPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861422; x=1798466222;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MomQveXWSeZA4yybqxrA8fFahxtdnMC3NZZXSMb/wy0=;
-        b=PHB9wd5EThjYLv/HXpPG+weC4P4GrzdgeHmLOS832CQlRZuEfUC8CPcPDOL+/vcECP
-         6TZ2xTmtQEHUwpYCfJUbapA1XjT3d3Q/b2aG/XAL5Qh44AqYgbhRgoLulxPwxZihumwQ
-         hug4jcdvTH25eNuvOqSpbNYvdu1THusH8FwVZtf/8+O2oBmOVvXQjcRw5oGnZNksBUKq
-         lkKs6GURkQS0Vjk0XAPDagq2w04X7IU9jTcwmPm16RrQduDZYSDzzN4pxOBlyefBEgyK
-         3VbY+AhhgwnBm/e/rEd8JuoABFNonXiwGqxCXuKY2HFUy90TYx8a4zkCycVBRU980Ktu
-         k8Ig==
-X-Forwarded-Encrypted: i=1; AL+hErHKFsJyTDCIhH0GVesoqlv1yOLSEERH78JhMBzT/9xWPw//POENr4yu4IVk8BuMNSGp0dHQ4ZzyHdyt@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMyBldfAWuAwNDP2kDlE408VGSLHxb9S+eDW0RyjRFu3cdQDzC
-	9qCfoccn/uqSTqh6QNrxwl4+P2cFoYN04aLUMUbsc89K5vy89pQMxF/nrwrT5kKtS9TdVmrx8TB
-	nZATkX6sUTlw4ZMg1K+mlv6gjvb46REPiQtOo27XFgUGee+3hYx3mKftEZ0wkoLc+
-X-Gm-Gg: AZFdTZeUPs8riUW+3nYOJ0+AqPciilW2qFyGBv1a3SXHMQz4rqgc8eXsfBq95fJo/7t
-	DQjmCTMsWVDNmD0gey5pJRjXgX6Wq+cp54F4CnrC5MVJKkJe0gyTuTiG7Kyjbj55xU6tU7l0Ktl
-	xTbYRefXu+u7RIFozpYmW4GiIvMBiEGUyOiaebE5vzbTFk7E3C8yORZ365fH3oG3ha5CjtUg3tI
-	b56Iv7CbYnczNQF90erjofpnr0LjIBHcGI+lrS8tiDY9eJF8tARj27FAMKltG0cI0wNdS6ECwEs
-	o9E6j3HiJU/VwJUllklTZ1ABOAuBPfXXRBVOrykoTHY5XNE+tZn1In/Re7k4DmqryiYjp+JWVrD
-	h7THZwBRo1ChZgbcguqOEMuQh5FNIbZ+VsFhAbl8E19CxR5er0JjFn4WHO135r9g44mXlPfK7kU
-	n9GWfvtw==
-X-Received: by 2002:ac5:c92c:0:b0:5f1:d06a:aa8f with SMTP id 71dfb90a1353d-5f1d89ace97mr2180792e0c.5.1797861422161;
-        Mon, 21 Dec 2026 05:57:02 -0800 (PST)
-X-Received: by 2002:ac5:c92c:0:b0:5f1:d06a:aa8f with SMTP id 71dfb90a1353d-5f1d89ace97mr2180759e0c.5.1797861421760;
-        Mon, 21 Dec 2026 05:57:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm172117666b.84.2026.12.21.05.56.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:57:00 -0800 (PST)
-Message-ID: <0ada7810-30a2-4b49-bc28-84c6823b42ad@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 14:56:58 +0100
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9FF8F2010AE;
+	Mon, 21 Dec 2026 14:57:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861442;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=a7c66ranatSzFCZk7dKBU81kOSLzLlGrlTH/F+mzBFHC4PrO4893Lmyck12W3fED9O09xQ
+	FoxBW+7zyLgGpygmJ1XxA4Qv4lMlQcek8COTNgpciXDtURBtlAKaxdI93Fc3avt6mOkTld
+	jOeligFNIIXQTUaSSPFlLABANakAVnKkEPG0NaKwBCUjw7kmTzPMjFV6oMsxSxszvCQLfU
+	D1m8doxn5lPU4OhLDvoyOazvW4Y2zlEfmA9b889ioQL7ZANq4VDUZoP95xoDrIJCLAo6RA
+	A7nALegX1hHXnm60DCFAJwyzEvaFV6Nwj/UkDZr/JN9ZDHfHKKN7Lx7Tmf9mEA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861442; a=rsa-sha256;
+	cv=none;
+	b=QBnwu21IkyMk+4rxsje83ioHxkXkJ+DjvMLuhIMI+kczpK1FttCTZs1cLLRyHhjJhGMFsU
+	k6rC1YPkC1gYwyyMu4zBswgpSpX7VMX8RtuejCOO9ns1nz4+0FjygKJCkMQ0gzgdSCHWo0
+	oXuj1mAnAUk7FQ5ImNOzD0mbTOSxoEpxkocaYXBm+WDEc6WxQz//KazwVhDI9llMqw9gCC
+	clqMnOHM+RF6pJlkQ4a4M/FrGBgm8Bt+IkFzgl7/g3eyKYxpsAEKdkRCycMV0vFxy9CzFE
+	OXkVPYE5XgG/nRID/iNzELyYAtwDxi49Fg3iIxomjRXTZ6VCLPYvrRTbFj/X9A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861442;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=Rk0C15gBcHm9lqrNMGPVI1sPR3hjIXgsgoz52SxfRIAcuMsZDbJmmA079RoC4akaGJilta
+	LJnuaeM70IJIgQ53DLpVZH3xNAIsCZK1Gs66fAqQsrfrI4Nid9TUoBioTHTdrXg6x/4ZTg
+	9J3zOUYxzfU5ZdNrGsN5bGYsYrHnBVHgZ9P2sA8yZN4Zef0LuOC/UXMqlb7FWQ+g6pYCce
+	OZwpA7vHd06ne8+TXNqR+P0BmMdP2zAJp2JFQ6KrrrPMEI9RQFqfr1JtIPRdTvMmx73lpL
+	wDxzSqIwh8eBrarL/JpM4IsVqJu4lLlsrPWkMI/tDxMci6TZ2XoJnd9pQK+vkw==
+Date: Mon, 21 Dec 2026 14:57:21 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+Message-ID: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
+ <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,107 +95,68 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: qcom: mahua-qcb: Enable UFS
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Pradeep Pragallapati <pradeep.pragallapati@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, nitin.rawat@oss.qualcomm.com
-References: <20261130-mahua-qcb-ufs-changes-v2-1-35d6b0650d23@oss.qualcomm.com>
- <d90dbf38-421c-4b36-8fe7-bda138a1488a@oss.qualcomm.com>
- <d6a52b39-e03c-41c5-af1b-bc252a560b4e@oss.qualcomm.com>
- <f187d525-b1bb-45b9-8e67-f698f193d93a@oss.qualcomm.com>
- <ms5s5dsxhezo45ocukdzt35f3skll5vabujedgq4u2x5wt6465@pw65twmurhgu>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <ms5s5dsxhezo45ocukdzt35f3skll5vabujedgq4u2x5wt6465@pw65twmurhgu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: WZjDJlhO6ROsy6fadLkibAhXkpD9egB0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX/e0imhdOLjLR
- NvtVK9OA2tdB73bWH5peXDGz2DgGFlYkezItNLoM7lrqh3M5puEecFc4MGTkBPHP+V/ljwYKUxj
- Z2zewSDdVJ3E0QKLxI3KyhxZezMWI7g=
-X-Authority-Analysis: v=2.4 cv=CK6/zhrD c=1 sm=1 tr=0 ts=6b29302f cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=_osyULriQ5Hqjs9vNf0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-ORIG-GUID: WZjDJlhO6ROsy6fadLkibAhXkpD9egB0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXxHVjvzyTImBP
- cxmxbjtcvHGFsbIlXBTppvtQp2PLqcjM6KHi+iikgVH5VqELdasnSPaNqx5YZT/0l2BpSU5Bngp
- Gx+IYhmucFu3cCXjHo31lbf3PJejRiWLiz2i4hQWHJTGvyqA45K3A2F/d9uvJvu4k+BT/vzKHn7
- OTQNs8a1wb/uO799cMhHIzZBTfdMdvI7AJPG3DxB0atkNCYHRtg8H+7Vpc3n3mdJzzfqXn4mQPg
- sisRL47fTOKQqkN7FWh++t26tXe3zMdBqHAddWTK6+8+SGIcBQ/WX73uSlX1XKaTm1ZFEG/gmm+
- LH04BpGvi7/CJ9NvdZPqv/yTU2JsL4PzsOgMKwswiWbRoEHpCoj3bzroHX/2QuRco65IlXqJnBD
- gFALeTDq+GPXRFSnTna1gQaDPSNTOAlRCfJvcpb7lB2Zb3pXa7QIlugVAil93ficdiaRZ7Yv7jC
- 2hmw6p2RtfOH2Zvl85g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210033
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jaitmiqjmkjg3bcl"
+Content-Disposition: inline
+In-Reply-To: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
 
-On 12/17/26 11:43 AM, Manivannan Sadhasivam wrote:
-> On Wed, Dec 16, 2026 at 04:33:16PM +0100, Konrad Dybcio wrote:
->> On 12/3/26 2:55 PM, Pradeep Pragallapati wrote:
->>>
->>>
->>> On 12/2/2026 8:03 PM, Konrad Dybcio wrote:
->>>> On 11/30/26 3:11 PM, Pradeep P V K wrote:
->>>>> Mahua reuses the Glymur UFS configuration without any changes.
->>>>> Move the UFS controller and UFS PHY nodes from glymur-qcb.dts to
->>>>> glymur-qcb.dtsi so they can be shared by both Glymur and Mahua QCB
->>>>> platforms. Also update the UFS PHY handle for the symbol clocks in
->>>>> the GCC node.
->>>>>
->>>>> Signed-off-by: Pradeep P V K <pradeep.pragallapati@oss.qualcomm.com>
->>>>> ---
->>>>
->>>> [...]
->>>>
->>>>> +&ufs_mem_hc {
->>>>> +	reset-gpios = <&tlmm 250 GPIO_ACTIVE_LOW>;
->>>>> +
->>>>> +	vcc-supply = <&vreg_l17b0>;
->>>>> +	vcc-max-microamp = <1200000>;
->>>>> +	vccq-supply = <&vreg_l12b0>;
->>>>> +	vccq-max-microamp = <1200000>;
->>>>> +
->>>>> +	status = "okay";
->>>>> +};
->>>>> +
->>>>> +&ufs_mem_phy {
->>>>> +	vdda-phy-supply = <&vreg_l1c1>;
->>>>> +	vdda-pll-supply = <&vreg_l4f1>;
->>>>
->>>> Please move the supply assignments to glymur-cob.dtsi (I think the
->>>> microamp values belong there too)
->>>
->>> Sure, I’ll move the PHY supply assignments to glymur-cob.dtsi.
->>> Regarding the microamp values, are you referring to the host controller? If so, 
->>> moving the microamp entries to glymur-cob.dtsi while retaining the corresponding
->>> supply assignments in glymur-qcb.dtsi wouldn't make the configuration less readable?
->>
->> Hmm, I'm a little torn on this. On one hand these regulators
->> go out to an external (UFS) chip, but on the other hand they
->> are the only ones that can be used for this purpose. I think
->> it's fine if we just put it in glymur-cob then, worst case it
->> remains disabled.
->>
-> 
-> That wouldn't be appropriate. glymur-cob.dtsi is used by production laptops that
-> don't have UFS and these regulators may not be there. I would suggest to keep
-> these supplies in the common board DTS.
 
-Sounds reasonable
+--jaitmiqjmkjg3bcl
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+MIME-Version: 1.0
 
-Konrad
+On 21.12.2026 21:26:10, shun peng wrote:
+> Hi Yixun,
+>
+> > Could you clarify the actual reason behind to choose clock source 0,
+> > or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
+>
+> I did some experiments on CAN0 to check this:
+>
+> I switched the functional clock between 20, 40 and 80 MHz and tested
+> both CLKSRC settings, keeping the same number of clock cycles per
+> nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
+>
+> The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
+> 1 MHz respectively with either setting.
+>
+> I also removed fsl,clk-source from the live DT and verified that
+> Classical CAN, CAN FD and CAN FD with BRS all passed internal
+> loopback with the driver's default clock source.
+
+Please discuss with Liu Changjie why they chose the fsl,clk-source
+setting.
+
+> I haven't confirmed how the two inputs are wired internally, but
+> I couldn't find a reason to override the default. I'll drop
+> fsl,clk-source in v3.
+
+Note: with loopback only testing you'll not find most of the clocking
+problems, as you don't have an external reference to check if your clock
+is correct.
+
+regards,
+Marc
+
+--
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--jaitmiqjmkjg3bcl
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwPgAKCRDMOmT6rpmt
+0oM+AP91x3PM7EhTmJQWcmfwolMKsHG92YqJKjZUZ+jXsMNqIwD+OQaEy/9XGfwJ
+su5s4M8wRNiK+PYbnz9nmo0NLciregE=
+=jQPN
+-----END PGP SIGNATURE-----
+
+--jaitmiqjmkjg3bcl--
