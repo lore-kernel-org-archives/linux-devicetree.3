@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797853184;
-	b=O0XKuMRZwjLPlg8ynVdJ7ZOq43tbKwDphrkfN1Qjh1N5Rjf/AtNtGEcReyLhYK0W3Y9h
-	 5F/DySTNI012ATEIhcYJIkqlIYFGLx1zNw7F0SgOs1ltKWSn777de6oKBFdoTwITV+cEX
-	 AIIylD95BVQwcPf3nGDWaRCP+Z62HXo1TeiOzWPri3I0albR0g9+pVYr5pP+dTzp7/DAw
-	 lAndnpWglgLLacPD/Ih+rWk7/la4AowxH6eySqXGF1XDdXJALqdl5LCBJi3FzbCWIxr6T
-	 pnaUa3T89zOeNjEQASsUCW9BObQu0k/C7ylCGdpPTDP7brqKCt2HkxpquBVFMzX4aqg==
+	t=1797853186;
+	b=i/VFalThYokVYAfRUWbB/cVPa2EnYU3S7Wn/knJAkmJ6YHWcU09zoylRLIw3CA6SQtkK
+	 B7ma/QythKY/WuZ4O/PC2hx6pCLsvFE+9dzFhp6e2P8K9Y8XsYmFmZrv2BgO+HTjhArsE
+	 DmH0sHlm3oYBKxTkzZztyYEzyu/5a4ITm0XvYuqCHsJbjCwjPdbLqnh2rTbYhsCChIe2s
+	 NXXNCy4Dowou3eEspwm8YoNOWOgT+TQ8zy66Qmd6C6dBNCyfs1n4mYaYjX/+545bAw8Aj
+	 y+IeRqnSlCxyVcVBSDC0LCIYTp030DEdYkoLeEgMAAMNc/en6smhilnpydw3Z+0uQvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853186;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=hgT16qAjgKhBc5pm1kJIGcJezosWQuUbuPUGSgoFRtd3YakxCeIdEx45od1XSfUFX0x6
-	 opZkNyLC4m5E+Zf+RNSvIiCbfbuPrdtAHasbQ8Q3CLosjHWvCQ6OBKEMhRZT0aKnCvC5q
-	 oclJVCDenMmDqVc8f4kH3PlSnmBSJvMK6n2q6o9/sapMzWViOUlnTs0smHTugriPj6b3l
-	 9napgX+Qr2ymrhy4dDs+m4C8Nu9Zd0wGNN7XjSbw1nmF4pYPemNNzo9n8/oh1RjemP7Qm
-	 mnhK8KcHrfclS2dqeXM0LVGfmd6pfY6wz2Ejt6s6bo4V0eQ8NRzfug1dPecJuFx+GOQ==
+	bh=WgDtGyxbvzI1Srzuttbmkqf4Wjgs3WqzaLYbwGf29Qk=;
+	b=ihy0MDpaOsHmgy/suvFQMavI3IWC3yTGsbAbV32CNfAsz3SavckKtyfpe33/A+/f8QAl
+	 Aqje4GxaCsVMRs/UusXKgT5I7xGRe0U95kYIdwFczPCm3cw0oOt5ye9zsw6UQqlcDTjA8
+	 MaX4yiLKgMLrTcXIAKdBLA9UwxhynLbIyF0+Iqk24cn7s7P0IDsBVhEeapeVuCXXfgVSH
+	 dPGQ0sHWcqP7Vcm22nPp43dqp9LvnToTIN0EqSk0uiTqL0jFjmYEWrEQ35pJUBvkxiO5m
+	 NIoySyQmbE4OnXLft/ieihdmRubp5rXdt/EUrNsqLwfWru80u2b/1i3j2WPd3DSyUTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C46NGO9z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZB3qMnr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85281606A339;
-	Mon, 21 Dec 2026 11:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7763606A681;
+	Mon, 21 Dec 2026 11:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C46NGO9z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZB3qMnr
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797853184;
-	b=QFZmxdkGL/PZgg8PSmWeGx4W1EODfM68D5OPpqGhhDLTcyZB1kz48768zcXrmiwJN3qZ
-	 MMVtXsLQBjUw0cTSPepowPtXCnKVSgl4Xfh2+sK8RNmXrdb0GXfkV85XegSZr9U08tzos
-	 4rmTlMexPvQLZePvejr+H/s7+RF9k63FLAHflpQOjYbXvaVJ4yZWLPyMTfGJkh0PIDbJ6
-	 kOYC7F8dGEe4RRFVYf26fZ6+5v43/7kh97WdQM0W0a56AKX4hxeOUUQDlkx5qZh+1xjLC
-	 bHxXr7eeQXoNQgQMsWO0L91Ip3kQ2rwKL2h3B90+ZIVvkLcGvkmf60o5eY3S6zU15ug==
+	t=1797853185;
+	b=Pyx4DzqKeYsb8nlOfaQN7kPMefhJhcTJtyCWY5Ip6Qya6WtNdYJC4/PrDMCrGzzc5h7B
+	 bt96MDwm2VGSemcYHeXZt1iF+q5R0eJ09sgsVdiLE8xkUb/Bu8CjLOMbM8mNnCsWDOwA9
+	 whN4taygv5cy/dC4MbLjRAjyky7ttsacL6LPXPk6ADcbu8gw5EG8X6EoJjpE3WjA/PC8A
+	 DB666tSG/fkMW+3fui9g/WamBYV72KFNNsEfJ5eTta3LnwhitQ/OGOJ0fhCHt5yroIWVz
+	 qDf6CwVNtUeO5FXK+9e9h1nuvJvV8CauumfFK1la5WM5bJvTemeggos1ueri1ALFBYw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797853184;
+	c=relaxed/relaxed; t=1797853185;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=kS4bYzsgRP7QFpAeCdfx6du2fvHF+i1q8rJwlUZN/zkrXQs4FW/H7wVbcoSAgREY/O+A
-	 mkfcwhl8UNuX9YWe/aKUlxuc4n1OQUfqAK6vuyR3V1gT3CK/YwNb2Up8PQJ4V/N9Y3paz
-	 t1KXs/C0Fmr4dnnUzXqkgIOZhowp43G2fOVr6vL6SXIwYY4k0gZYqHmSUBN6n9NQCs5ja
-	 mE/ZqRlTt4TtJXHxNug3hUG4OiSbUb+Wqw8wCdsoGkAW9zt44iL87xYxHIcmS0RjZ7Skh
-	 qnZWhRPTr8I3mSgJfnUACMA6zl4z/qnfiygmFgJoK7GgZWWfXnEx4pArct5CaQhX62Q==
+	bh=WgDtGyxbvzI1Srzuttbmkqf4Wjgs3WqzaLYbwGf29Qk=;
+	b=26mweay1MqRnOhoBJCgKA2Kam77Mtp+MbhDv9B1iQJAaigDaK4BSk71MZHARFtMqvaaN
+	 xoXaum9GYi1/taE3vMTA3tGX+VWSV0d5XKGzPsHbv/s57Grq1Mt4pmqud4hBTXyRgscqT
+	 N5qmdTCoF8Wro55Yo8LZGQw+keRCsuwjbq6k+45yqNxo9oQm7zk1es4IjTY/NqdU/VjJP
+	 eZKzEzICMr442ZR1Eb3HNHrTfq+jIg1p95AKX1F1fyN8F1BuMTUtzRuABBzozGdBGmPrl
+	 tryMe3YaLRcfSq5wUSYh73AlnoAZgsRcznwcn2h9Jvw+bVXqwuFGcqhAWO2EaKyVbqA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 637A81F00ACA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2B31C1F000DC;
 	Mon, 21 Dec 2026 11:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853184;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
+	s=k20260515; t=1797853185;
+	bh=WgDtGyxbvzI1Srzuttbmkqf4Wjgs3WqzaLYbwGf29Qk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C46NGO9zbHswp5juqHYxWYtlIIUvsJxJz9l8MKXIQqobB3fyLM0cW6VOcMxR/K7nM
-	 YdRURsHrYcYeMddyGhL5pNB1YX/2bgkWc0tqk8Xumd2UZHsxTh+203hmaN9CLx9iQl
-	 SkUSm+5zhzzWAptrk3iyslBhmpXNWzzaeaoOjTJ9KoBeDLgWaCO+aT2HGsTK+Nb7Zx
-	 YP+kDFwdmfPSa6lD/R8eSy/qr0l2Vkh7eTs33tn0z97+2hF5dZT6DOd5i54FeJ6MeM
-	 11yX2gGKrOXQzmIBEp0CVrcpydoP9oteXsBzHlb+s+FXn81y+8UxhxnQeTxkfM4vzk
-	 DavBU1NMujOwQ==
+	b=oZB3qMnr5Xen7Syck2oC1ykNMrOfaVrL3+aOkp3Xx2EazyCiA5UJ7MNJrb9ky6Tdr
+	 +me2iXsoYROQ4AbrJQkzPnN+Rr9YXzyuxinryfiaxEHeL0yY0eXURz6qt/hTuJVhxf
+	 a7X+D0ZVChdmxDjRXB3BFPWWh+hGugTmoG2KQCXMBPpnZISEbTc60rhP5soAN2pluf
+	 wWF33Ypc2js5BwFEg2+XkKY4dTgG10lI8GCBdaUYAGAuGHqJAALs48GNFlFI+0sTqA
+	 IHkgzHycFj95UhegsWohdu4/Oh+iGO71OgCyiTtWEGEPh30L+o/qHby6Crs74vrf/p
+	 qJMLNjchFtxjg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E4B2B56208;
+	by lkml.kernel.org (Postfix) with ESMTP id AAFF756204;
 	Mon, 21 Dec 2026 11:39:42 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 12:39:42 +0100
-Subject: [PATCH v2 4/4] arm64: dts: qcom: pmi8950: Add flash LED node
+Date: Mon, 21 Dec 2026 12:39:41 +0100
+Subject: [PATCH v2 3/4] leds: flash: leds-qcom-flash: Add support for
+ PMI8950 flash LED
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-pmi8950-flash-led-v2-4-03eea740e2b6@proton.me>
+Message-Id: <20261221-pmi8950-flash-led-v2-3-03eea740e2b6@proton.me>
 References: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
 In-Reply-To: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -95,11 +96,11 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=908;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=25292;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=0Yr1fE2+1lkKMKC2ZVTXkMSlGFKB+e5EdVZoAcJAKzE=;
- b=H4mxk7HBh4gIc0bf6esycWiuhSbjhNAZ4kP17JfuKsLt52c0nSPUGxQkUxjGLQPJl0zYRVu2L
- vnacA64TQSIBl2uEH9VHF/csdxBD1BK/HEeYIzIIjP3UMM5yrcW4V+W
+ bh=n7a5OXtTP78bhzt9IZxjOAgsnJC1y6z0037JSnxkL1Y=;
+ b=5myqTrzuYv2co7KjJlKabxhh6FlNnJY4mx1MiJC1AGAn8Zvvkla26XochuUgL1ksWiRKx270z
+ BX9qY9CI6LOCXFPODgyvtPWSWE/kk1mTL6qjSDDCALrUd2IIyxuFvja
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -110,33 +111,843 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add the PMI8950 2-channel SPMI flash LED controller node at 0xd300 on
-USID 3 (pmic@3), disabled by default for board devicetrees to enable
-and describe their physical LED channels.
+Add support for the 2-channel SPMI flash LED peripheral (PERPH_TYPE 0x18,
+PERPH_SUBTYPE 0x01) found in Qualcomm PMI8950 PMICs.
+
+Unlike the newer 3-channel and 4-channel MVFLASH blocks, the PMI8950
+2-channel controller uses a single shared safety timer (0x40), shared max
+current ceiling (0x41), per-channel current registers (0x42/0x43) at a
+fixed 12.5 mA step for both flash and torch modes (up to 1 A flash and
+200 mA torch per channel), and a secure-access protected torch enable
+register (0xe4 unlocked via 0xd0).
+
+Implement full led-class-flash and optional V4L2 flash integration with
+safe initialization, mutual exclusion between torch and flash modes, and
+clean hardware disable on remove and shutdown while preserving PMIC OTP
+headroom, ramp rate, and VPH droop defaults.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- arch/arm64/boot/dts/qcom/pmi8950.dtsi | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/leds/flash/Kconfig           |   2 +-
+ drivers/leds/flash/leds-qcom-flash.c | 735 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 726 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/pmi8950.dtsi b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-index 5bd91a5cd..d5d974ce2 100644
---- a/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-@@ -116,6 +116,13 @@ pmi8950_pwm: pwm {
- 			status = "disabled";
- 		};
+diff --git a/drivers/leds/flash/Kconfig b/drivers/leds/flash/Kconfig
+index 9b6dd3f1f..848bd128c 100644
+--- a/drivers/leds/flash/Kconfig
++++ b/drivers/leds/flash/Kconfig
+@@ -83,7 +83,7 @@ config LEDS_QCOM_FLASH
+ 	select REGMAP
+ 	help
+ 	  This option enables support for the flash module found in Qualcomm
+-	  Technologies, Inc. PMICs. The flash module can have 3 or 4 flash LED
++	  Technologies, Inc. PMICs. The flash module can have 2, 3 or 4 flash LED
+ 	  channels and each channel is programmable to support up to 1.5 A full
+ 	  scale current. It also supports connecting two channels' output together
+ 	  to supply one LED component to achieve current up to 2 A. In such case,
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index 3e6580c1a..bb13b5db9 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -22,10 +22,55 @@
+ #define FLASH_TYPE_VAL			0x18
  
-+		pmi8950_flash: led-controller@d300 {
-+			compatible = "qcom,pmi8950-flash-led", "qcom,spmi-flash-led";
-+			reg = <0xd300>;
+ #define FLASH_SUBTYPE_REG		0x05
+-#define FLASH_SUBTYPE_3CH_PM8150_VAL	0x04
++#define FLASH_SUBTYPE_2CH_PMI8950_VAL	0x01
+ #define FLASH_SUBTYPE_3CH_PMI8998_VAL	0x03
++#define FLASH_SUBTYPE_3CH_PM8150_VAL	0x04
+ #define FLASH_SUBTYPE_4CH_VAL		0x07
+ 
++/* 2-channel (PMI8950) register definitions */
++#define FLASH_2CH_STATUS_REG		0x10
++#define FLASH_2CH_STS_LED0_ON		BIT(3)
++#define FLASH_2CH_STS_LED0_TIMEDOUT	BIT(2)
++#define FLASH_2CH_STS_LED1_ON		BIT(1)
++#define FLASH_2CH_STS_LED1_TIMEDOUT	BIT(0)
++#define FLASH_2CH_STS_ANY_ON		(FLASH_2CH_STS_LED0_ON | \
++					 FLASH_2CH_STS_LED1_ON)
++#define FLASH_2CH_STS_TIMEDOUT		(FLASH_2CH_STS_LED0_TIMEDOUT | \
++					 FLASH_2CH_STS_LED1_TIMEDOUT)
 +
-+			status = "disabled";
-+		};
++#define FLASH_2CH_SAFETY_TIMER_REG	0x40
++#define FLASH_2CH_SAFETY_TIMER_MASK	GENMASK(6, 0)
 +
- 		pmi8950_wled: leds@d800 {
- 			compatible = "qcom,pmi8950-wled";
- 			reg = <0xd800>, <0xd900>;
++#define FLASH_2CH_MAX_CURR_REG		0x41
++#define FLASH_2CH_CURR_LED0_REG		0x42
++#define FLASH_2CH_CURR_LED1_REG		0x43
++#define FLASH_2CH_CLAMP_CURR_REG	0x44
++#define FLASH_2CH_CURR_MASK		GENMASK(6, 0)
++
++#define FLASH_2CH_ENABLE_CTRL_REG	0x46
++#define FLASH_2CH_ENABLE_MODULE		BIT(7)
++#define FLASH_2CH_ENABLE_LED0		BIT(6)
++#define FLASH_2CH_ENABLE_LED1		BIT(5)
++#define FLASH_2CH_ENABLE_MASK		GENMASK(7, 5)
++
++#define FLASH_2CH_STROBE_CTRL_REG	0x47
++#define FLASH_2CH_STROBE_LED0		BIT(7)
++#define FLASH_2CH_STROBE_LED1		BIT(6)
++#define FLASH_2CH_STROBE_HW		BIT(2)
++#define FLASH_2CH_STROBE_MASK		(GENMASK(7, 6) | GENMASK(2, 0))
++
++#define FLASH_2CH_TMR_CTRL_REG		0x48
++#define FLASH_2CH_TMR_CTRL_MASK		GENMASK(1, 0)
++#define FLASH_2CH_TMR_SAFETY		0x00
++
++#define FLASH_2CH_SEC_ACCESS_REG	0xd0
++#define FLASH_2CH_SEC_ACCESS_UNLOCK	0xa5
++
++#define FLASH_2CH_LED_TORCH_REG		0xe4
++#define FLASH_2CH_TORCH_MASK		GENMASK(1, 0)
++#define FLASH_2CH_TORCH_ENABLE		0x00
++#define FLASH_2CH_TORCH_DISABLE		0x03
++
+ #define FLASH_STS_3CH_OTST1		BIT(0)
+ #define FLASH_STS_3CH_OTST2		BIT(1)
+ #define FLASH_STS_3CH_OTST3		BIT(2)
+@@ -69,6 +114,11 @@
+ #define FLASH_CURRENT_DEFAULT_UA	1000000
+ #define TORCH_CURRENT_DEFAULT_UA	200000
+ 
++#define FLASH_2CH_CURRENT_MAX_UA	1000000
++#define FLASH_2CH_TORCH_CURRENT_MAX_UA	200000
++#define FLASH_2CH_MAX_LEVEL		0x4f
++#define FLASH_2CH_TORCH_MAX_LEVEL	0x0f
++
+ #define TORCH_IRES_UA			5000
+ #define FLASH_IRES_UA			12500
+ 
+@@ -94,6 +144,7 @@
+ 					 LED_FAULT_TIMEOUT)
+ 
+ enum hw_type {
++	QCOM_FLASH_2CH,
+ 	QCOM_MVFLASH_3CH,
+ 	QCOM_MVFLASH_4CH,
+ };
+@@ -206,8 +257,11 @@ struct qcom_flash_data {
+ 	u8				leds_count;
+ 	u8				max_channels;
+ 	u8				chan_en_bits;
++	u8				torch_chan_mask;
++	u8				hw_strobe_mask;
+ 	u8				revision;
+ 	u8				torch_clamp;
++	u8				max_flash_curr_reg;
+ 	bool				shutting_down;
+ };
+ 
+@@ -691,6 +745,649 @@ static const struct qcom_flash_hw_ops qcom_mvflash_ops = {
+ 	.shutdown = qcom_mvflash_shutdown,
+ };
+ 
++/* 2-channel PMI8950 (subtype 0x01) helpers */
++static u8 qcom_flash_2ch_chan_mask(const struct qcom_flash_led *led)
++{
++	u8 mask = 0;
++	int i;
++
++	for (i = 0; i < led->chan_count; i++)
++		mask |= BIT(led->chan_id[i]);
++
++	return mask;
++}
++
++static u8 qcom_flash_2ch_enable_bits(u8 chan_mask)
++{
++	u8 bits = 0;
++
++	if (chan_mask & BIT(0))
++		bits |= FLASH_2CH_ENABLE_LED0;
++	if (chan_mask & BIT(1))
++		bits |= FLASH_2CH_ENABLE_LED1;
++
++	return bits;
++}
++
++static u8 qcom_flash_2ch_strobe_bits(u8 chan_mask)
++{
++	u8 bits = 0;
++
++	if (chan_mask & BIT(0))
++		bits |= FLASH_2CH_STROBE_LED0;
++	if (chan_mask & BIT(1))
++		bits |= FLASH_2CH_STROBE_LED1;
++
++	return bits;
++}
++
++static u8 qcom_flash_2ch_status_on_bits(u8 chan_mask)
++{
++	u8 bits = 0;
++
++	if (chan_mask & BIT(0))
++		bits |= FLASH_2CH_STS_LED0_ON;
++	if (chan_mask & BIT(1))
++		bits |= FLASH_2CH_STS_LED1_ON;
++
++	return bits;
++}
++
++static u8 qcom_flash_2ch_timeout_bits(u8 chan_mask)
++{
++	u8 bits = 0;
++
++	if (chan_mask & BIT(0))
++		bits |= FLASH_2CH_STS_LED0_TIMEDOUT;
++	if (chan_mask & BIT(1))
++		bits |= FLASH_2CH_STS_LED1_TIMEDOUT;
++
++	return bits;
++}
++
++static u8 qcom_flash_2ch_ua_to_reg(u32 ua, u8 max_level)
++{
++	if (ua <= FLASH_IRES_UA)
++		return 0;
++
++	return min_t(u8, (ua - FLASH_IRES_UA) / FLASH_IRES_UA, max_level);
++}
++
++static int qcom_flash_2ch_torch_reg_set(struct qcom_flash_data *flash_data, bool enable)
++{
++	u32 val, target = enable ? FLASH_2CH_TORCH_ENABLE : FLASH_2CH_TORCH_DISABLE;
++	int rc;
++
++	rc = regmap_read(flash_data->regmap,
++			 flash_data->reg_base + FLASH_2CH_LED_TORCH_REG, &val);
++	if (rc)
++		return rc;
++
++	if ((val & FLASH_2CH_TORCH_MASK) == target)
++		return 0;
++
++	/*
++	 * LED_TORCH (0xe4) is secure-access protected; SEC_ACCESS (0xd0) must
++	 * be unlocked with 0xa5 immediately before the write with no
++	 * intervening register access.
++	 */
++	rc = regmap_write(flash_data->regmap,
++			  flash_data->reg_base + FLASH_2CH_SEC_ACCESS_REG,
++			  FLASH_2CH_SEC_ACCESS_UNLOCK);
++	if (rc)
++		return rc;
++
++	return regmap_write(flash_data->regmap,
++			    flash_data->reg_base + FLASH_2CH_LED_TORCH_REG,
++			    (val & ~FLASH_2CH_TORCH_MASK) | target);
++}
++
++static int qcom_flash_2ch_clear_status(struct qcom_flash_data *flash_data)
++{
++	u32 enable_val;
++	int rc;
++
++	rc = regmap_read(flash_data->regmap,
++			 flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++			 &enable_val);
++	if (rc)
++		return rc;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, 0);
++	if (rc)
++		return rc;
++
++	return regmap_update_bits(flash_data->regmap,
++				  flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				  FLASH_2CH_ENABLE_MASK, enable_val);
++}
++
++static int qcom_flash_2ch_reset_timeout(struct qcom_flash_data *flash_data)
++{
++	int i, rc;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++				FLASH_2CH_STROBE_MASK, 0);
++	if (rc)
++		return rc;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, 0);
++	if (rc)
++		return rc;
++
++	flash_data->chan_en_bits = 0;
++	flash_data->hw_strobe_mask = 0;
++	for (i = 0; i < flash_data->leds_count; i++)
++		flash_data->leds[i].enabled = false;
++
++	return 0;
++}
++
++static void qcom_flash_2ch_force_off(struct qcom_flash_data *flash_data)
++{
++	int i;
++
++	regmap_update_bits(flash_data->regmap,
++			   flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++			   FLASH_2CH_STROBE_MASK, 0);
++	qcom_flash_2ch_torch_reg_set(flash_data, false);
++	regmap_update_bits(flash_data->regmap,
++			   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++			   FLASH_2CH_ENABLE_MASK, 0);
++	flash_data->chan_en_bits = 0;
++	flash_data->torch_chan_mask = 0;
++	flash_data->hw_strobe_mask = 0;
++	for (i = 0; i < flash_data->leds_count; i++)
++		flash_data->leds[i].enabled = false;
++}
++
++static int qcom_flash_2ch_init(struct device *dev, struct qcom_flash_data *flash_data)
++{
++	u8 clamp_reg = min_t(u8, flash_data->torch_clamp, FLASH_2CH_TORCH_MAX_LEVEL);
++	int rc;
++
++	/*
++	 * Ensure strobes and module are disabled and hardware safety timer mode
++	 * is selected while preserving PMIC OTP headroom, ramp, and VPH droop
++	 * configuration.
++	 */
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++				FLASH_2CH_STROBE_MASK, 0);
++	if (rc)
++		return rc;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, 0);
++	if (rc)
++		return rc;
++
++	rc = qcom_flash_2ch_torch_reg_set(flash_data, false);
++	if (rc)
++		return rc;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_TMR_CTRL_REG,
++				FLASH_2CH_TMR_CTRL_MASK, FLASH_2CH_TMR_SAFETY);
++	if (rc)
++		return rc;
++
++	return regmap_update_bits(flash_data->regmap,
++				  flash_data->reg_base + FLASH_2CH_CLAMP_CURR_REG,
++				  FLASH_2CH_CURR_MASK, clamp_reg);
++}
++
++static int qcom_flash_2ch_set_chan_curr(struct qcom_flash_led *led, u8 curr_reg)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	int i, rc;
++
++	for (i = 0; i < led->chan_count; i++) {
++		u32 reg = flash_data->reg_base + FLASH_2CH_CURR_LED0_REG + led->chan_id[i];
++
++		rc = regmap_update_bits(flash_data->regmap, reg,
++					FLASH_2CH_CURR_MASK, curr_reg);
++		if (rc)
++			return rc;
++	}
++
++	return 0;
++}
++
++static int qcom_flash_2ch_program_flash(struct qcom_flash_led *led)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u32 status, chan_ua, max_chan_ua, timeout_ms;
++	u8 curr_reg, max_reg, timer_reg;
++	int rc;
++
++	rc = regmap_read(flash_data->regmap,
++			 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
++	if (rc)
++		return rc;
++
++	if ((status & FLASH_2CH_STS_TIMEDOUT) &&
++	    !(status & FLASH_2CH_STS_ANY_ON)) {
++		rc = qcom_flash_2ch_reset_timeout(flash_data);
++		if (rc)
++			return rc;
++	}
++
++	max_chan_ua = min_t(u32, led->max_flash_current_ua / led->chan_count,
++			    FLASH_2CH_CURRENT_MAX_UA);
++	chan_ua = clamp_t(u32, led->flash_current_ua / led->chan_count,
++			  FLASH_IRES_UA, max_chan_ua);
++	curr_reg = qcom_flash_2ch_ua_to_reg(chan_ua, FLASH_2CH_MAX_LEVEL);
++	max_reg = min_t(u8, flash_data->max_flash_curr_reg, FLASH_2CH_MAX_LEVEL);
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_MAX_CURR_REG,
++				FLASH_2CH_CURR_MASK, max_reg);
++	if (rc)
++		return rc;
++
++	rc = qcom_flash_2ch_set_chan_curr(led, curr_reg);
++	if (rc)
++		return rc;
++
++	timeout_ms = clamp_t(u32, led->flash_timeout_ms,
++			     FLASH_TIMER_STEP_MS, led->max_timeout_ms);
++	timer_reg = min_t(u8, (timeout_ms - FLASH_TIMER_STEP_MS) / FLASH_TIMER_STEP_MS,
++			  FLASH_2CH_SAFETY_TIMER_MASK);
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_SAFETY_TIMER_REG,
++				FLASH_2CH_SAFETY_TIMER_MASK, timer_reg);
++	if (rc)
++		return rc;
++
++	return regmap_update_bits(flash_data->regmap,
++				  flash_data->reg_base + FLASH_2CH_TMR_CTRL_REG,
++				  FLASH_2CH_TMR_CTRL_MASK, FLASH_2CH_TMR_SAFETY);
++}
++
++static int qcom_flash_2ch_strobe_set(struct qcom_flash_led *led, bool state)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u8 chan_mask = qcom_flash_2ch_chan_mask(led);
++	u8 strobe_bits = qcom_flash_2ch_strobe_bits(chan_mask);
++	u8 en_val, prev_en_val, strobe_mask;
++	int rc;
++
++	mutex_lock(&flash_data->lock);
++
++	if (!state) {
++		u8 new_en, new_hw, clear_mask;
++
++		if (!(flash_data->chan_en_bits & chan_mask)) {
++			rc = 0;
++			goto unlock;
++		}
++
++		new_en = flash_data->chan_en_bits & ~chan_mask;
++		new_hw = flash_data->hw_strobe_mask & ~chan_mask;
++		clear_mask = strobe_bits |
++			     ((flash_data->hw_strobe_mask && !new_hw) ?
++			      FLASH_2CH_STROBE_HW : 0);
++
++		rc = regmap_update_bits(flash_data->regmap,
++					flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++					clear_mask, 0);
++		if (rc)
++			goto unlock;
++
++		en_val = new_en ? (FLASH_2CH_ENABLE_MODULE |
++				   qcom_flash_2ch_enable_bits(new_en)) : 0;
++
++		rc = regmap_update_bits(flash_data->regmap,
++					flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++					FLASH_2CH_ENABLE_MASK, en_val);
++		if (rc)
++			goto unlock;
++
++		flash_data->chan_en_bits = new_en;
++		flash_data->hw_strobe_mask = new_hw;
++		led->enabled = false;
++		goto unlock;
++	}
++
++	if (flash_data->shutting_down) {
++		rc = -ESHUTDOWN;
++		goto unlock;
++	}
++
++	if (flash_data->torch_chan_mask) {
++		rc = -EBUSY;
++		goto unlock;
++	}
++
++	rc = qcom_flash_2ch_program_flash(led);
++	if (rc)
++		goto unlock;
++
++	prev_en_val = flash_data->chan_en_bits ?
++		(FLASH_2CH_ENABLE_MODULE |
++		 qcom_flash_2ch_enable_bits(flash_data->chan_en_bits)) : 0;
++	en_val = FLASH_2CH_ENABLE_MODULE |
++		 qcom_flash_2ch_enable_bits(flash_data->chan_en_bits | chan_mask);
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, en_val);
++	if (rc)
++		goto unlock;
++
++	strobe_mask = strobe_bits |
++		      (flash_data->hw_strobe_mask ? 0 : FLASH_2CH_STROBE_HW);
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++				strobe_mask, strobe_bits);
++	if (rc) {
++		regmap_update_bits(flash_data->regmap,
++				   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				   FLASH_2CH_ENABLE_MASK, prev_en_val);
++		goto unlock;
++	}
++
++	flash_data->chan_en_bits |= chan_mask;
++	led->enabled = true;
++
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++
++static int qcom_flash_2ch_strobe_get(struct qcom_flash_led *led, bool *state)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u8 on_bits = qcom_flash_2ch_status_on_bits(qcom_flash_2ch_chan_mask(led));
++	u32 status;
++	int rc = 0;
++
++	mutex_lock(&flash_data->lock);
++	if (flash_data->torch_chan_mask) {
++		*state = false;
++		goto unlock;
++	}
++
++	rc = regmap_read(flash_data->regmap,
++			 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
++	if (!rc)
++		*state = !!(status & on_bits);
++
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++
++static int qcom_flash_2ch_fault_get(struct qcom_flash_led *led, u32 *fault)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u8 timeout_bits = qcom_flash_2ch_timeout_bits(qcom_flash_2ch_chan_mask(led));
++	u32 status;
++	int rc;
++
++	rc = regmap_read(flash_data->regmap,
++			 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
++	if (rc)
++		return rc;
++
++	*fault = (status & timeout_bits) ? LED_FAULT_TIMEOUT : 0;
++	return 0;
++}
++
++static int qcom_flash_2ch_torch_set(struct qcom_flash_led *led,
++				    enum led_brightness brightness)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u8 chan_mask = qcom_flash_2ch_chan_mask(led);
++	u8 strobe_bits = qcom_flash_2ch_strobe_bits(chan_mask);
++	u32 current_ua, max_chan_ua, chan_ua, status;
++	u8 curr_reg, max_reg, max_curr_reg, strobe_mask;
++	int rc;
++
++	mutex_lock(&flash_data->lock);
++
++	if (brightness == LED_OFF) {
++		u8 new_torch;
++
++		if (!(flash_data->torch_chan_mask & chan_mask)) {
++			rc = 0;
++			goto unlock;
++		}
++
++		new_torch = flash_data->torch_chan_mask & ~chan_mask;
++		rc = regmap_update_bits(flash_data->regmap,
++					flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++					strobe_bits | (flash_data->hw_strobe_mask ?
++						       0 : FLASH_2CH_STROBE_HW), 0);
++		if (rc)
++			goto unlock;
++
++		if (!new_torch) {
++			rc = qcom_flash_2ch_torch_reg_set(flash_data, false);
++			if (rc)
++				goto unlock;
++
++			rc = regmap_update_bits(flash_data->regmap,
++						flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++						FLASH_2CH_ENABLE_MASK, 0);
++			if (rc)
++				goto unlock;
++		}
++
++		flash_data->torch_chan_mask = new_torch;
++		led->enabled = false;
++		goto unlock;
++	}
++
++	if (flash_data->shutting_down) {
++		rc = -ESHUTDOWN;
++		goto unlock;
++	}
++
++	if (flash_data->chan_en_bits) {
++		rc = regmap_read(flash_data->regmap,
++				 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
++		if (rc)
++			goto unlock;
++
++		if ((status & FLASH_2CH_STS_TIMEDOUT) &&
++		    !(status & FLASH_2CH_STS_ANY_ON)) {
++			rc = qcom_flash_2ch_reset_timeout(flash_data);
++			if (rc)
++				goto unlock;
++		} else {
++			rc = -EBUSY;
++			goto unlock;
++		}
++	}
++
++	max_chan_ua = min_t(u32, led->max_torch_current_ua / led->chan_count,
++			    FLASH_2CH_TORCH_CURRENT_MAX_UA);
++	current_ua = DIV_ROUND_CLOSEST(brightness * led->max_torch_current_ua, LED_FULL);
++	chan_ua = clamp_t(u32, DIV_ROUND_CLOSEST(current_ua, led->chan_count),
++			  FLASH_IRES_UA, max_chan_ua);
++	max_curr_reg = qcom_flash_2ch_ua_to_reg(max_chan_ua, FLASH_2CH_TORCH_MAX_LEVEL);
++	curr_reg = min_t(u8, DIV_ROUND_CLOSEST(chan_ua - FLASH_IRES_UA, FLASH_IRES_UA),
++			 max_curr_reg);
++
++	rc = qcom_flash_2ch_set_chan_curr(led, curr_reg);
++	if (rc)
++		goto unlock;
++
++	if (flash_data->torch_chan_mask) {
++		rc = qcom_flash_2ch_clear_status(flash_data);
++		if (rc)
++			goto unlock;
++	} else {
++		rc = regmap_read(flash_data->regmap,
++				 flash_data->reg_base + FLASH_2CH_STATUS_REG, &status);
++		if (rc)
++			goto unlock;
++
++		if ((status & FLASH_2CH_STS_TIMEDOUT) &&
++		    !(status & FLASH_2CH_STS_ANY_ON)) {
++			rc = regmap_update_bits(flash_data->regmap,
++						flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++						FLASH_2CH_ENABLE_MASK, 0);
++			if (rc)
++				goto unlock;
++		}
++
++		max_reg = min_t(u8, flash_data->torch_clamp, FLASH_2CH_TORCH_MAX_LEVEL);
++		rc = regmap_update_bits(flash_data->regmap,
++					flash_data->reg_base + FLASH_2CH_MAX_CURR_REG,
++					FLASH_2CH_CURR_MASK, max_reg);
++		if (rc)
++			goto unlock;
++
++		rc = qcom_flash_2ch_torch_reg_set(flash_data, true);
++		if (rc)
++			goto err_off;
++	}
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, FLASH_2CH_ENABLE_MODULE);
++	if (rc)
++		goto err_off;
++
++	strobe_mask = strobe_bits |
++		      (flash_data->hw_strobe_mask ? 0 : FLASH_2CH_STROBE_HW);
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++				strobe_mask, strobe_bits);
++	if (rc)
++		goto err_off;
++
++	flash_data->torch_chan_mask |= chan_mask;
++	led->enabled = true;
++	goto unlock;
++
++err_off:
++	if (!flash_data->torch_chan_mask)
++		qcom_flash_2ch_force_off(flash_data);
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++
++#if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
++static int qcom_flash_2ch_external_strobe_set(struct qcom_flash_led *led, bool enable)
++{
++	struct qcom_flash_data *flash_data = led->flash_data;
++	u8 chan_mask = qcom_flash_2ch_chan_mask(led);
++	u8 strobe_bits = qcom_flash_2ch_strobe_bits(chan_mask);
++	u8 en_val, prev_en_val;
++	int rc;
++
++	mutex_lock(&flash_data->lock);
++
++	if (!enable) {
++		u8 new_en, new_hw;
++
++		if (!(flash_data->hw_strobe_mask & chan_mask)) {
++			rc = 0;
++			goto unlock;
++		}
++
++		new_hw = flash_data->hw_strobe_mask & ~chan_mask;
++		if (!new_hw) {
++			rc = regmap_update_bits(flash_data->regmap,
++						flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++						FLASH_2CH_STROBE_HW, 0);
++			if (rc)
++				goto unlock;
++		}
++
++		new_en = flash_data->chan_en_bits & ~chan_mask;
++		en_val = new_en ? (FLASH_2CH_ENABLE_MODULE |
++				   qcom_flash_2ch_enable_bits(new_en)) : 0;
++
++		rc = regmap_update_bits(flash_data->regmap,
++					flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++					FLASH_2CH_ENABLE_MASK, en_val);
++		if (rc)
++			goto unlock;
++
++		flash_data->hw_strobe_mask = new_hw;
++		flash_data->chan_en_bits = new_en;
++		led->enabled = false;
++		goto unlock;
++	}
++
++	if (flash_data->shutting_down) {
++		rc = -ESHUTDOWN;
++		goto unlock;
++	}
++
++	if (flash_data->torch_chan_mask) {
++		rc = -EBUSY;
++		goto unlock;
++	}
++
++	rc = qcom_flash_2ch_program_flash(led);
++	if (rc)
++		goto unlock;
++
++	prev_en_val = flash_data->chan_en_bits ?
++		(FLASH_2CH_ENABLE_MODULE |
++		 qcom_flash_2ch_enable_bits(flash_data->chan_en_bits)) : 0;
++	en_val = FLASH_2CH_ENABLE_MODULE |
++		 qcom_flash_2ch_enable_bits(flash_data->chan_en_bits | chan_mask);
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				FLASH_2CH_ENABLE_MASK, en_val);
++	if (rc)
++		goto unlock;
++
++	rc = regmap_update_bits(flash_data->regmap,
++				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
++				FLASH_2CH_STROBE_HW | strobe_bits,
++				FLASH_2CH_STROBE_HW);
++	if (rc) {
++		regmap_update_bits(flash_data->regmap,
++				   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
++				   FLASH_2CH_ENABLE_MASK, prev_en_val);
++		goto unlock;
++	}
++
++	flash_data->chan_en_bits |= chan_mask;
++	flash_data->hw_strobe_mask |= chan_mask;
++	led->enabled = true;
++
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
++}
++#endif
++
++static void qcom_flash_2ch_shutdown(struct qcom_flash_data *flash_data)
++{
++	mutex_lock(&flash_data->lock);
++	flash_data->shutting_down = true;
++	qcom_flash_2ch_force_off(flash_data);
++	mutex_unlock(&flash_data->lock);
++}
++
++static const struct qcom_flash_hw_ops qcom_flash_2ch_ops = {
++	.init = qcom_flash_2ch_init,
++	.flash_strobe_set = qcom_flash_2ch_strobe_set,
++	.flash_strobe_get = qcom_flash_2ch_strobe_get,
++	.flash_fault_get = qcom_flash_2ch_fault_get,
++	.torch_brightness_set = qcom_flash_2ch_torch_set,
++#if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
++	.external_strobe_set = qcom_flash_2ch_external_strobe_set,
++#endif
++	.shutdown = qcom_flash_2ch_shutdown,
++};
++
+ static inline struct qcom_flash_led *flcdev_to_qcom_fled(struct led_classdev_flash *flcdev)
+ {
+ 	return container_of(flcdev, struct qcom_flash_led, flash);
+@@ -916,6 +1613,11 @@ static int qcom_flash_parse_led_dt(struct device *dev,
+ 		led->max_flash_current_ua = current_ua;
+ 		led->flash_current_ua = brightness->val;
+ 
++		flash_data->max_flash_curr_reg =
++			max_t(u8, flash_data->max_flash_curr_reg,
++			      qcom_flash_2ch_ua_to_reg(current_ua / led->chan_count,
++						       FLASH_2CH_MAX_LEVEL));
++
+ 		rc = fwnode_property_read_u32(node, "flash-max-timeout-us", &timeout_us);
+ 		if (rc < 0) {
+ 			dev_err(dev, "Failed to read flash-max-timeout-us property, rc=%d\n",
+@@ -1034,7 +1736,17 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return rc;
+ 	}
+ 
+-	if (val == FLASH_SUBTYPE_3CH_PM8150_VAL) {
++	if (val == FLASH_SUBTYPE_2CH_PMI8950_VAL) {
++		regs = NULL;
++		flash_data->hw_type = QCOM_FLASH_2CH;
++		flash_data->max_channels = 2;
++		flash_data->hw_ops = &qcom_flash_2ch_ops;
++		flash_data->torch_ires_ua = FLASH_IRES_UA;
++		flash_data->max_flash_current_ua = FLASH_2CH_CURRENT_MAX_UA;
++		flash_data->max_torch_current_ua = FLASH_2CH_TORCH_CURRENT_MAX_UA;
++		flash_data->max_total_current_ua = FLASH_TOTAL_CURRENT_MAX_UA;
++		flash_data->flash_faults = LED_FAULT_TIMEOUT;
++	} else if (val == FLASH_SUBTYPE_3CH_PM8150_VAL) {
+ 		flash_data->hw_type = QCOM_MVFLASH_3CH;
+ 		flash_data->max_channels = 3;
+ 		regs = devm_kmemdup(dev, mvflash_3ch_regs, sizeof(mvflash_3ch_regs),
+@@ -1068,17 +1780,20 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return -ENODEV;
+ 	}
+ 
+-	qcom_mvflash_setup(flash_data);
++	if (regs) {
++		qcom_mvflash_setup(flash_data);
+ 
+-	for (i = 0; i < REG_MAX_COUNT; i++)
+-		regs[i].reg += reg_base;
++		for (i = 0; i < REG_MAX_COUNT; i++)
++			regs[i].reg += reg_base;
+ 
+-	rc = devm_regmap_field_bulk_alloc(dev, regmap, flash_data->r_fields, regs, REG_MAX_COUNT);
+-	if (rc < 0) {
+-		dev_err(dev, "Failed to allocate regmap field, rc=%d\n", rc);
+-		return rc;
++		rc = devm_regmap_field_bulk_alloc(dev, regmap, flash_data->r_fields,
++						  regs, REG_MAX_COUNT);
++		if (rc < 0) {
++			dev_err(dev, "Failed to allocate regmap field, rc=%d\n", rc);
++			return rc;
++		}
++		devm_kfree(dev, regs); /* devm_regmap_field_bulk_alloc() makes copies */
+ 	}
+-	devm_kfree(dev, regs); /* devm_regmap_field_bulk_alloc() makes copies */
+ 
+ 	platform_set_drvdata(pdev, flash_data);
+ 	mutex_init(&flash_data->lock);
 
 -- 
 2.56.1
