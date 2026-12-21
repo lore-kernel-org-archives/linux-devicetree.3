@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846280;
-	b=e3K/E9IM34BvEcCE9AOq5QikwQuJwQ6Pmvjfg7tg9LMSdg6hloMNCzZtD3XwyRX9yQC2
-	 vJO+bqmiUZWwrX+EQsLgXG8LVRRLo9SA45QYBDKVqTWdJQ67ASAv8j+q0BUs0B2L6H54m
-	 s5eXfzSNzHibMP1TopfZYOzeBWp9TieIiahNy59215TJ3W8Puce+qYRPfDsFxAiJi1h/v
-	 9m0RS0+CNU1EQL6OThom2tYCH8gUKPjKl4nSPgBETNn8j2NH9mEZrufSWyVDN1gppEJCO
-	 gJI6+LA018BRloVcDbYsZmR/oXaS4lDfAJtfb8snYENX3hHkTMV1eWXuVSkRbLXZpBQ==
+	t=1797846279;
+	b=IsOSFeTviWIPSbQztTbpBiZOdEj4H+gWdxgbfq9F+7PnL0wuKwNKzKMnIvd9qejZzqv7
+	 5ClbNnJpRvxT6CQqV5sO6VhwLFX0XCkC9G7QGmx1WFOc3IVqQJyQCQig6FUTqZKt1JOme
+	 dZEERVdASQ/nQzLA4ZkN40BsvwYFS1imNlBycEZEA4YE6x6/uWS+tQOJaOlc9xlDk4hqx
+	 RIZpa5b5PMiux9d8Q/5WKnV66TPiP67Ng0ppeMR8M4OL/IaKtLq24Gtlq2hKJkutj4kMF
+	 g4jpUdx6nQX87B7YR0bTfHrIwH8hEmomRueo9+ZYdfj9NVPk0hO0rU0XGZo4Umz0LgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846280;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vpse6A5Jdf5o4vfUlpFROMlGNQj9F8XogQO+Tv1wXNY=;
-	b=SSH6dkU3Sxx6zcUVH9KrqaMnwP0qHsQAJSmiB2j/U+lF1lcVcugKktkDLh5P+6nkzI9n
-	 CUp1n2NDc1kWH5zF9BkHvNWkh4/OBZdTISXH4C8c3yPaIWxeRcPHManGLihG3TkNuKOz+
-	 igD+ZEbj//5sUrTxBDCyzQwQ5dkj2Mwn/Tac0adDSAyrsIb9QRZS2heaRxphIEiJj3A7x
-	 7NK/QELNwxjxydfvLWoddxtuw9uLqfoe7OnuiMPnXG1+qPMerPoq9KsSUXZ8CD3y7+xeJ
-	 6oA8IuX/l9GL2lntZvL6STpMotvaQa9xnMZgOE8VIC6EOOWi4ga9O+t4BxTX1DA63CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846279;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j0sdk6csnjH+ybzCx/S4ZYU/iQOijuhtn6znIV27rOo=;
+	b=askvJqpbA5g1US1VjQpWGfbD+Pr1d6frbe1yBHVsXNOqPXEUvpDkLMspyEDliDznYQsd
+	 gKBPuVFegA2S2bI1gfZ5dE6GM6oXD3MxrQw3jP4nVetqmswhTJCbcifObGVZuSk85yU0W
+	 1U6hnkxZ+qK/sJF9TNd2r/GvQlh8733MJDpcsDsYSS9nE1Cdr3n5DOCdhSgPS6EKzUAn0
+	 PH8fYAEPFbp1hpFf1ohNr0YBMNyTv8xc+BrhDCI/ts+J6TtZtgr1p1+iIesnfYOohTC17
+	 22rmmnYyw7yuYK6HaeHE7In9cQmDH6hREknQUn3jvBiRh/wMDmSLZkmUzEvCZ6AiW7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmRyxLHX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Fq6g8H/n";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2742606A33A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94932606A31A;
 	Mon, 21 Dec 2026 09:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmRyxLHX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DFA1F000DB;
-	Mon, 21 Dec 2026 09:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fq6g8H/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53C91F000D9;
+	Mon, 21 Dec 2026 09:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797846279;
-	bh=vpse6A5Jdf5o4vfUlpFROMlGNQj9F8XogQO+Tv1wXNY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VmRyxLHXif3iKusLcPEqJ+9XKMvOdfrHyyiREIciJvC+ldi/V0YxCxUHd/E6cVZHW
-	 Pt+fApd4qTEpWvgQSQxA+1ICfGiaG8ifyAdMe9F2iHNHDP7VvYdGm1Gp4OT3GM7yyH
-	 7bM+GSeZwy+OGTC19UNK73WAThvcOx89p0/TzkE4S85LbxMaiQnF6HQ9EHnrZZN65N
-	 1Ov5aKPSlE675gH7x1LYLofbZJ5mrRbQ3ffi7wSx0je/gjNb5H/VuFpOI5AGizudY6
-	 6M30i9FSFQU7hHVvvv3cj60X4ZBu5kmxd5bUKLM95wEYjGdLKF4mCxBkFOq+vQPtws
-	 bpjhj43iuMfrQ==
-Message-ID: <sashiko-outbox-281360@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/5] mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core
- driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Damon Ding" <damon.ding@rock-chips.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261221093424.3662272-3-damon.ding@rock-chips.com>
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
- <20261221093424.3662272-3-damon.ding@rock-chips.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=j0sdk6csnjH+ybzCx/S4ZYU/iQOijuhtn6znIV27rOo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Fq6g8H/nrJPx6oHiteMWwnIDfGCtw880KjSvLcUMFPJYhtw7UTgcKBka9TsEdS+L+
+	 a9bGnSU7FqP88JRRPNgXB2TYdVaKcvZ/A8J2eiJtcJ+WSlT2DhXj7UswjD90uvFnu4
+	 6oLZ3Lk6WhYYYUSTTXaq21VZJuYQl5LQhjYrfJU/qn/lunWOt51BhsNq+mYd1ilreO
+	 4RMhvxpV1cJCLevMTIprlTUlSE6TsFKRhV4ZJlqm2VWUaUKUfCp7FfP7Kglv10p4qz
+	 crAeHn40I0rwr2gc0O61ozhzKdwjMMerdD69OhyR4zYojZTTSW6GJAjFkMMSNpHZw+
+	 sE11lheFZlO9w==
+Message-ID: <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+Date: Mon, 21 Dec 2026 10:44:33 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,80 +51,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:44:39 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+To: NanamiKite <nanami@yosoro.hk>
+Cc: Conor Dooley <conor@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218-qmi8658-v2-v3-0-9fa5c570c5ac@yosoro.hk>
+ <20261218-qmi8658-v2-v3-1-9fa5c570c5ac@yosoro.hk>
+ <20261218-balcony-preachy-ce9fa28677f5@spud>
+ <tencent_43005F8584444803672B71A2A381CCA95508@qq.com>
+ <20261221-arcane-termite-of-prestige-81caa6@quoll>
+ <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mfd: rockchip-pwm-v4: ignored regmap_write() errors in probe
-  and resume
-- [Medium] mfd: rockchip-pwm-v4: rockchip_pwm_v4_set_clk_src() switches
-  live mux
---
+On 21/12/2026 09:09, NanamiKite wrote:
+> On Mon, Dec 21, 2026 at 08:59:10AM +0100, Krzysztof Kozlowski wrote:
+>> On Mon, Dec 21, 2026 at 12:46:44PM +0800, NanamiKite wrote:
+>>> Hi Conor,
+>>>
+>>> On Fri, 18 Dec 2026 18:29:23 +0000, Conor Dooley wrote:
+>>>>> Signed-off-by: NanamiKite <nanami@yosoro.hk>
+>>>>
+>>>> Is this your name?
+>>>> The patch seems fine otherwise..
+>>>
+>>> Yes, that's the name I go by for my kernel contributions.
+>>
+>> That was not the question. The question was about your name. We do not
+>> take anonyomus contributions.
+> 
+> I meant for that to be my name=E2=80=94why did you think I was submitting t=
+> his
+> anonymously? Please accept my sincere apologies for any
+> misunderstanding.
+> 
 
-commit deeacbb4b35bb8cbfc05cf51d95e89e409e2945d
-Author: Damon Ding <damon.ding@rock-chips.com>
+Your message clearly suggests that it was some identity to be used, not
+full name. Google seems to support that.
 
-mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
-
-This commit adds the Rockchip PWMv4 MFD core driver, which owns the shared
-MMIO registers, clocks, and interrupt for a PWMv4 channel and registers the
-child function device selected by the "rockchip,pwm-mode" device-tree
-property.
-
-> diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
-> new file mode 100644
-> index 0000000000000..82c80194a1ed1
-> --- /dev/null
-> +++ b/drivers/mfd/rockchip-pwm-v4.c
-> @@ -0,0 +1,176 @@
-
-[ ... ]
-
-> +static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
-> +{
-
-[ ... ]
-
-> +	ddata->core =3D devm_clk_get_prepared(dev, src);
-> +	if (IS_ERR(ddata->core))
-> +		return dev_err_probe(dev, PTR_ERR(ddata->core),
-> +				     "couldn't get and prepare '%s' clock\n", src);
-> +
-> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
-
-[Severity: Medium]
-Can writing PWMV4_REG_CLK_CTRL here break glitch-free handoff of a channel
-that firmware already left running?
-
-devm_clk_get_prepared() only prepares ddata->core without enabling its
-hardware gate, and RK3576 PWMv4 working clocks are gated CRU clocks.  If
-firmware left a backlight or regulator channel active on a different clock
-source, switching the mux here onto a gated clock stalls the running counter
-and freezes the output until the child driver probes and enables the clock.
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int rockchip_pwm_v4_resume(struct device *dev)
-> +{
-> +	struct rockchip_pwm_v4 *ddata =3D dev_get_drvdata(dev);
-> +
-> +	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should rockchip_pwm_v4_set_clk_src() and rockchip_pwm_v4_resume() propagate
-the return value of regmap_write()?
-
-Because ddata->map is backed by pclk via devm_regmap_init_mmio_clk(),
-regmap_mmio_write() returns early without writing the register if
-clk_enable() fails.  Ignoring that error leaves the hardware clock mux at
-its default PLL source instead of matching ddata->core, so child drivers
-would compute timing against the wrong clock rate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221093424.3662=
-272-1-damon.ding@rock-chips.com?part=3D2
+Best regards,
+Krzysztof
