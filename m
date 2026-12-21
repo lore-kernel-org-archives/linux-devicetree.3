@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837697;
-	b=aHot7OcK68n6nTJE7qUC8zxy1Vq9w7EhpLuIjftgq6LmkfxBjHDBWT1EfWugqTNXu2oI
-	 QNtx/kbGntYwOCOd9O3yxW1PdUzdeH/Bm8BQttYswMHYzuUEcMQlIJL7fb/8NWWonVeKF
-	 llf2Xtsz9AdqR6hlFfC8DHS5LDzbFcLHTgs8+KACgBgJ0RiuMyQxv1C5Tz0c1AV1Cz1+T
-	 /8repB5htlMapQ3Ny9pwb58K0Mo+PwcSSDzFs8h4NeO4p6s557xFJPMuL1JobEyyQ/1Ge
-	 rkdkXYrotyoWU5i60DAiCUUZZWdg9EkPbcrp/WKcEAPX6DSWrSqrh3dHM1Ro9mlJYSw==
+	t=1797838163;
+	b=fc7WnnchoF7jr/L/8A2B3XF+XJruIU8VlPS6wKI/aYX8t6EbOs40wIwW5/9UiPhgtkUX
+	 2mBhTB6NyujzBQX+0h3x+azS2h1HloM+qX0yrCYefGE8a8l5FVuqgQS8UpsaSJI4cuUZF
+	 WYhKryHDS/nk+O89Ga7zWZ5vOF8i+RGjoCNYQ/BJ4eMTTUozprc43RBlbOtS4Kd3Jc2Q9
+	 DpdUWVXHwMWaxrtwyr0CpjpCeymEMw58g6ZEvKhUAu2WIrXs7fUqD3X/B0M+y41MBVWKm
+	 cBEUlz0biaeuPW5x5VJhuDXOjE6wPL/t7WdxjQktgbNDm9gbPRPLTJxqvyRHwy5aj1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837697;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vauEjiZj7pB754CELn7gxU2Bjy3fOOT+GEtB1bNTVlU=;
-	b=HqE0WdMpeDt4oYfUHNW/sUikUfFSBpkI7WxkIBkBvFDSqHZQSeRyymEBMBi2jNbwTDqo
-	 ehsc8hjvWBOr2NHldkktJVXbf2aCdfIV9ywhU7xlL0fx0Koi74EXF3McDgV49KLgf82bW
-	 FPO8Pms6dVTCDvjpFlE2pC8ABA3uuBLMdO+tG2LoXuw2D5Sbq5NM2FZ6SG4IscHpXYV6Q
-	 mpZh6v7ghVlE68582xU9R0KvmW2/3Z8UnoCNX4hpAZji2q62XBwmPln6nzJeKh0ZjWNDm
-	 N/YMYHublQRabTQb3/kN1sD4dnu/+Gv+hfvApUtwax1fgrH5jCxN6bwgDbShpKo5DWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838163;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=avfy7nx3x2c/FLX+t48ROkiceGTxlk/6QgtdS88/dzU=;
+	b=dr32FBp8uHXx8ADmIfEcrn6Yrck4IB82ewi4dmfIiQaAq2xMwOvLbfxEjyayl7Lv7jLH
+	 W2a214FJzbrJQgGlL313fhrqiuNIriucIdMsa1dgLND5zaA/eXjqGGKgop5RuLUMPgGVz
+	 BQfuSQeXVYcU3l+VOlBv0wL/PsfHHqd+C4NRPPXhPI0Kc7wMLTL7DpVw2Fw0SWtDq8QLF
+	 DKwOXNBbvoFQLdMmJUU/sdAKNy5u91arD4hsUWvqahNghQhopZkyZ13Ny4aXqkDfnvB7s
+	 fdggaqE8aIiTkQDTlmgpm8n3IsFwCHOSQHyVwRJRgjy3Wf/vZ+q9ozn3957H0oWOcxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOwE7PtN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DXL5VDd6;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7853A606A31A;
-	Mon, 21 Dec 2026 07:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574D0606A31A;
+	Mon, 21 Dec 2026 07:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOwE7PtN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D37821F000D9;
-	Mon, 21 Dec 2026 07:21:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797837697;
-	bh=vauEjiZj7pB754CELn7gxU2Bjy3fOOT+GEtB1bNTVlU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jOwE7PtNAYsueKHonZCa8LBjskCB3b3TZztlEUM7KHTKXbt9ev96wgBx/szYzmSqa
-	 Rl24AgzDnnLDtAhcAyJ5QfgviuzsViOzpWTh8evEGK3Ku/fGhsXlLsVy4TRst1oZ/m
-	 6NvHy8X+Q+PzHnkbLU9VdRui7DlMudj0vmePX/M9o9xhVVTP+SrnI1mKK0ybVJLXlY
-	 /bYcGbzhf2VVJCfSV8u6yo80bw+pp/JMdHZG02NItZ71W96COKoZrlXZ9cgV7DjaCn
-	 PbEOBu8ZmS/mUnHHd6//KvYnqURDA634XvXRIEUKBzpBsT7UMX0KfW39vWLMk6xtgO
-	 T1MONjtAAJJrQ==
-Message-ID: <5155b05f-5d5b-441f-9ee6-0169941c0791@kernel.org>
-Date: Mon, 21 Dec 2026 08:21:23 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DXL5VDd6
+Received: from killaraus.ideasonboard.com (2001-14ba-7086-3000--a06.rev.dnainternet.fi [IPv6:2001:14ba:7086:3000::a06])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 100F1228;
+	Mon, 21 Dec 2026 08:26:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797837981;
+	bh=bJhUGzBcPzprTDxHN+SU3L/cOZeigvznHgSPLD43L/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=DXL5VDd6P4DtuN6CafJSnc1Wfm1B2L9XBSyZZjHvX1dHbQwLcwsUxqiV4Jq6oRIgf
+	 GiOCdDFZkibRXx/u6QO2DMg9ou1sUe0Z2EAiBHenF2k6U48jM30DUkbqMCUO4+ToqL
+	 QfJDevlxC0uxg22ZTaEH/uYkSZeFWKazL2/FLKyY=
+Date: Mon, 21 Dec 2026 09:29:12 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+Cc: Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>, Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, venkata.valluru@oss.qualcomm.com,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sunyun Yang <syyang@lontium.com>
+Subject: Re: [PATCH v18 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
+ to HDMI driver
+Message-ID: <20261221072912.GB1281875@killaraus.ideasonboard.com>
+References: <20261021-lt9611c-v7-v18-0-4978b94896f1@oss.qualcomm.com>
+ <20261021-lt9611c-v7-v18-2-4978b94896f1@oss.qualcomm.com>
+ <179312387051.631593.2688359681409940856.b4-review@b4>
+ <awNGzbNgIvPVe99r@hu-mdsor-hyd.qualcomm.com>
+ <179727073298.265576.18304638759878635869.b4-reply@b4>
+ <ayTa3JGM4YWLQx8t@hu-mdsor-hyd.qualcomm.com>
+ <DNO20P0VA1LP.14C4PVJCLAZU7@bootlin.com>
+ <20261218181820.GB1102805@killaraus.ideasonboard.com>
+ <ayjTWLRAvvr/Xyc7@hu-mdsor-hyd.qualcomm.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -51,141 +83,114 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
- compatible
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org,
- dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
- <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
- <ayUCca1J2XC93gQS@inferno0230.in>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <ayUCca1J2XC93gQS@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ayjTWLRAvvr/Xyc7@hu-mdsor-hyd.qualcomm.com>
 
-On 18/12/2026 10:52, Aditya Choudhury wrote:
-> On Fri, Dec 18, 2026 at 09:46:37AM +0100, Krzysztof Kozlowski wrote:
->> On Mon, Dec 14, 2026 at 11:06:32AM +0000, Aditya Choudhury wrote:
->>> Document the Camano dwc3 compatible.
->>>
->>> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
->>> ---
->>>  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
->>>  1 file changed, 3 insertions(+)
->>>
->>> diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> index dcc60562c585..a12eba900895 100644
->>> --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> @@ -24,6 +24,7 @@ properties:
->>>    compatible:
->>>      items:
->>>        - enum:
->>> +          - qcom,camano-dwc3
->>>            - qcom,eliza-dwc3
->>>            - qcom,glymur-dwc3
->>>            - qcom,glymur-dwc3-mp
->>> @@ -364,6 +365,7 @@ allOf:
->>>          compatible:
->>>            contains:
->>>              enum:
->>> +              - qcom,camano-dwc3
->>>                - qcom,eliza-dwc3
->>>                - qcom,milos-dwc3
->>>                - qcom,nord-dwc3
->>> @@ -550,6 +552,7 @@ allOf:
->>>          compatible:
->>>            contains:
->>>              enum:
->>> +              - qcom,camano-dwc3
->>>                - qcom,glymur-dwc3
->>
->> You have more instances with difference in interrupts?
->>
-> I'm not sure I get the question. If you mean other USB instances with
-> different interrupts (like the USB 2.0 only ones this block was
-> relaxed for), then no, Camano only has the one controller. It's a
-> USB 3 capable one, the Nord CE 4 just doesn't wire up the SS lanes,
-> so the board caps it at high-speed.
+On Mon, Dec 21, 2026 at 12:50:56PM +0530, Mohit Dsor wrote:
+> On Fri, Dec 18, 2026 at 08:18:20PM +0200, Laurent Pinchart wrote:
+> > On Fri, Dec 18, 2026 at 07:02:09PM +0100, Luca Ceresoli wrote:
+> > > On Fri Dec 18, 2026 at 8:03 AM CET, Mohit Dsor wrote:
+> > > > On Mon, Dec 14, 2026 at 06:52:12PM +0100, Luca Ceresoli wrote:
+> > > >> On 2026-11-23 01:17 +0530, Mohit Dsor wrote:
+> > > >> > On Tue, Oct 27, 2026 at 06:57:50PM +0100, Luca Ceresoli wrote:
+> > > >> > > Hello,
+> > > >> > >
+> > > >> > > > LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
+> > > >> > > > port MIPI DSI and outputs HDMI. Differences in hardware features:
+> > > >> > > > - LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
+> > > >> > > > - LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
+> > > >> > > > - LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
+> > > >> > > >
+> > > >> > > > The driver supports:
+> > > >> > > > - EDID read and mode filtering via custom MCU command protocol
+> > > >> > > > - HPD detection and interrupt handling
+> > > >> > > > - HDMI audio output via I2S
+> > > >> > > > - Firmware upgrade via sysfs
+> > > >> > > > - Dual DSI bonded mode for LT9611EX and LT9611UXD variants
+> > > >> > > >
+> > > >> > > > Signed-off-by: Sunyun Yang <syyang@lontium.com>
+> > > >> > > > Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > > Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > >
+> > > >> > > > diff --git a/Documentation/ABI/testing/sysfs-lontium-firmware b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > > >> > > > new file mode 100644
+> > > >> > > > index 000000000000..8700933ba0f0
+> > > >> > > > --- /dev/null
+> > > >> > > > +++ b/Documentation/ABI/testing/sysfs-lontium-firmware
+> > > >> > > > @@ -0,0 +1,10 @@
+> > > >> > > > +What:		/sys/bus/i2c/drivers/<driver>/.../firmware
+> > > >> > > > +Date:		July 2026
+> > > >> > > > +KernelVersion:	7.3
+> > > >> > >
+> > > >> > > This should be 7.5 now.
+> > > >> > Will be fixed in v19
+> > > >> > >
+> > > >> > > > +Contact:	Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+> > > >> > > > +Description:
+> > > >> > > > +		Read: Returns the current firmware version loaded on the
+> > > >> > > > +		Lontium bridge chip in hex format (e.g. "0x0105").
+> > > >> > > > +
+> > > >> > > > +		Write: Triggers a firmware upgrade of the chip using the
+> > > >> > > > +		firmware file loaded via the firmware loader.
+> > > >> > >
+> > > >> > > Other then debugging, what is the use case for triggering a firmware
+> > > >> > > upgrade? It seems to creates lots of complications in the code and exposes
+> > > >> > > and race conditions (see sashiko-reported issues). Maybe starting with a
+> > > >> > > simpler driver which loads only at probe time would help reviewing.
+> > > >> > >
+> > > >> > > In case that was discussed previously: sorry, I didn't find the discussion
+> > > >> > > after a quick look at the (many!) previous iterations, can you point me to
+> > > >> > > the exact thread?
+> > > >> > The LT9611UXD ships with factory-flashed firmware that may contain bugs fixed in later Lontium releases. The sysfs trigger allows platform integrators to upgrade
+> > > >> > firmware post-deployment (e.g. via a distro package shipping a new .bin file).
+> > > >>
+> > > >> Sorry about the delay, but I'm still not sure about the use case.
+> > > >>
+> > > >> Can't the probe function just get the firmware from /lib/firmware as usual
+> > > >> and send it to the device, at probe time, before the device starts being
+> > > >> used?
+> > > >>
+> > > >> The distros do take care of upgrading the linux-firmware packages.
+> > > >>
+> > > >> What am I missing here?
+> > > > The LT9611C MCU has internal flash memory — the firmware is written permanently into the chip's onboard flash, not loaded to
+> > > > RAM at each boot. So request_firmware() here is not the typical "load firmware before device is used" pattern — it's a
+> > > > flash-write operation.
+> > > >
+> > > > At probe, the driver checks the version stored in the chip's flash:
+> > > > - If version == 0 (factory-blank flash), it provisions the chip from the file in /lib/firmware.
+> > > > - If version != 0, the chip is already running firmware and there's no need to reflash — doing so unconditionally would add
+> > > >   significant probe latency and risk disrupting an already-functional chip.
+> > > >
+> > > > The sysfs firmware attribute exists for the upgrade-after-provision case: when a distro ships a newer linux-firmware package
+> > > > with a newer lt9611c_fw.bin, the user/distro script can trigger a reflash via the sysfs attribute. The driver intentionally
+> > > > does not auto-upgrade at probe because comparing file version vs chip version would add I2C reads and complicate error
+> > > > handling, with the upgrade being a disruptive flash-erase/write cycle.
+> > 
+> > Isn't this reinventing the wheel ? There's a firmware upload API,
+> > firmware_upload_register(), that creates sysfs attributes and exposes a
+> > standardized API to upload firmware in permanent storage. Is there a
+> > reason you can't use it ?
+>
+> The firmware_upload_register() API is designed for cases where userspace provides raw firmware bytes through sysfs.
+
+Why is that a bad idea ? Unless there's a very compeling reason not to,
+following standard interfaces is usually better.
+
+> This
+>   driver takes a different approach: firmware lives in the standard linux-firmware package and is loaded via
+>   request_firmware(), the same mechanism used for every other kernel-managed firmware. The sysfs attribute here is a simple
+>   trigger to re-run the same load-and-flash logic as probe time, without requiring any userspace tooling beyond having the
+>   linux-firmware package installed.
 > 
-> I put it here because its interrupts are the same as Milos: dwc_usb3,
-> pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and ss_phy_irq. Downstream
-> has no hs_phy_irq for it, so the sm8550 block didn't fit.
+> > > I see, thanks for the clarification. I'm not sure I have read it in the
+> > > commit message, ,so maybe it's worth a mention.
+> > > 
+> > > I took note of your v20 to review it.
 
+-- 
+Regards,
 
-This if:then: block, IIUC, has variable interrupt number, so in your
-case you should find stricter one or create a new if:then: section.
-
-Best regards,
-Krzysztof
+Laurent Pinchart
