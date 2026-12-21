@@ -1,63 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879649;
-	b=SlJ6GZvZTJBhMsgjKTvi9FxprWc1S8S09rGMiWGeHBzDuaCEfsOpZiLqDoZE1Gam9H/9
-	 OBVuvvXAcKFEGaQ41rzK3AQE6v+sgHizjX6ZVhmsos/WvOmNyWX61lgwXCNZtsSUCIall
-	 Nj/TIVcZGiE6ELiauNkB4+O1U6RcNuhS8KWnHodkIU0zSk+Lz+NqKulNIfVrKVrrE5mP7
-	 rqRPM5c2s0Va72A+PIlqguAWzhvs/Ee9nuX3AKTGA6MzFAI9iMtm0doZA4TPn1Ijt+JBv
-	 fzabNGhue8zoZV+O+zyV0ZQcORbEShOc8DYp6ronphu9thId1A06GGVr9JF21G8qknQ==
+	t=1797880075;
+	b=gw9QWNUTf1Y2mGkXpJAFa8XqF4Djny7FJ/tcf96yhwIAJ/6QiRhb16zvPcmdV6lYzjRt
+	 UWAC1uaiDOQ+kJxo9gKTREG/GVakqd7viK6SLA0rH6nIdR7RRfTUJlJVrBNkPwO0+hZb9
+	 /bDHsvgKY9OsGVCXCT8bx/6wn6cOtQSqRBybKvFCS3uPvDDbckkBJHcCvWGawlePyyvHt
+	 Ike4nzC7dEQLUkfqBZ4fz8ZVmaQ9jvvhVUT2AbIISS/8WC0OExzAe4rOKxVry+ozA7cW5
+	 zTLpJ+ZvJjSJcFJGRVcqq8MGrL+s7Kw2pvPUHiFc/QVMha4+ZZ+FMD3IxJDiRt7XlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879649;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=FCaFvsNJ0G9vssVQKSQNDlNK3tJ7i8z9ili+f98iuIE=;
-	b=A4z3KpSfBmfp74+5FgOn21xQi9iVGDj20ipfj9574WRkyKQabhuESdhRvqLYqoksQGiJ
-	 smBNubMnrhLCvWVogEHiHB13eEppU0vqngZJqFzPpsWiQoMB4yAajxHvPBk2RPPPJ9dQz
-	 BiMcwqR4nNvfT04joWXYgBIfgyJJ3ZYIzjM70POTNnr0yQ2ixqvwQLDpee+50eUWvgWUd
-	 in7ET8DxDC+6j+4twzFVeiORLN3hi8E6yT9XN/0K7lEJCsL41+SAtwTzM2Q3b8hNyx//K
-	 7ISsH3kVfwaJDg1NEBZGSDfPyUJ1MTS/MiNqwJHEFTknQsP3i75dOzNgAFqrWhBzRdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880075;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
+	b=2IZ0pn41PDGML57/D3WkBqgBknfDHVs2W7qPRq2fmb4rQIFoh3rdGA+oa8VbTGB/hsEP
+	 6L59Ocpk75vHRBF+abOpIOYZG+Q/lV5UWxPKoucpmWr6meLiZVn8ene2ZYmbZaUrLY2nn
+	 IuOFwHps2JoMXjUhoqByj5u9gOANulK5omlZ8CX2+uy7RYI9Zvr+kHUD+7tHiO30x6x4m
+	 VOGM3kDsZt3ZF0CuJ4cpvptVNmeEb9VYpSV/rkrxt/amCpfcxKEMAgMvd2tY+7gG0TdML
+	 aIuS5oRGnVhOoFHdhpcxVpZ9PTxQux7ZEdcZdyaAX5wf+RE5xXKw5yD5hRZSBsRLE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Brqx/OaY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5516074FA9;
-	Mon, 21 Dec 2026 19:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB6606A685;
+	Mon, 21 Dec 2026 19:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Brqx/OaY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266281F0181B;
-	Mon, 21 Dec 2026 19:00:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0741F000DD;
+	Mon, 21 Dec 2026 19:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879649;
-	bh=FCaFvsNJ0G9vssVQKSQNDlNK3tJ7i8z9ili+f98iuIE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Brqx/OaYtl6+QQo2iAZvAJEn4EGXUb/3yBeZmvzfFBkAPY/A//J+Pe9dqKYzdNc0B
-	 /9lGByP14LBxm/V1uWJa5WvWxcX7K3ZE/Oka2FZHwDLAuDuF6vGwYQ1qAx88Qd9x1C
-	 +qchHbRxrN7VKcut+TNrMmyIgjzGpBXIuOhi3i0TWfxk/SEgfd9G5CzwSG70DQXc1E
-	 KzI3sWcaniLa0BIC2agDDZalTeQquX/nY5MLNtRtKwFg2gk5Le3FVAD5ttnuJzmck5
-	 PY90Avbv7SQcRQKJCdpUC4aIwlnkDwnIFBhVWSm7KHIDDhXjt1qzFHD+VlAxRZU2HG
-	 0LtBMbqW3KCgw==
-Subject: Re: [PATCH net-next v4 5/6] net: ethernet: add HPE GXP UMAC driver
-From: netdev-bot+sashiko@kernel.org
-To: michal.gorlas@9elements.com
-Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hkallweit1@gmail.com,
- ratbert@faraday-tech.com, marcello.bauer@9elements.com, linux@armlinux.org.uk,
- tan.siewert@9elements.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- georg.hackel@9elements.com
-Date: Mon, 21 Dec 2026 19:00:47 +0000
-Message-ID: <179787964766.3147.16663954144813611385@kernel.org>
-In-Reply-To: <20261217-umac-v4-5-5b09ed224277@9elements.com>
-References: <20261217-umac-v4-5-5b09ed224277@9elements.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797880075;
+	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OzZuXXhPwfEXctLpxe5Di6VJ6fQPIhKqFxWSAmsr4jprizkbx9obS29RmUfLd94mW
+	 3CUdZ6Rt5JWLJS3hUYcSMqUyPKMexEAN399VrbyQRpR32wSjRTDo4D1qJM6K7qXsQm
+	 8fE8x8Rjb2IlUU/kkGT3ETfo/BHCCpVYuGp4OkqNpCQW7qf2gEf+R4RXSB5BpUoYZD
+	 faDz9+uZ7pIMZMBWBjzZOXb/z6fSIcv/E8plL/eKaLYX5pecYL6UXdPgwGqn+G4NWQ
+	 6qOIwn14zd0X16zyTh4gVdi46fjvAnC32FTl7cKTMdXBBpkc1958F3z5uR5ZUwiRF8
+	 zGkjJi5DCpD6Q==
+Date: Mon, 21 Dec 2026 19:07:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Siratul Islam <siratul.islam@linux.dev>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
+Message-ID: <20261221-umbilical-oboe-77f809496043@spud>
+References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
+ <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
+ <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
+ <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
+ <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
+ <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
+ <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
+ <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
+ <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
+ <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -67,168 +74,64 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="decdVyqgn6uWmvG9"
+Content-Disposition: inline
+In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+--decdVyqgn6uWmvG9
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+On Mon, Dec 21, 2026 at 05:50:07PM +0100, Joshua Crofts wrote:
+> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
+> > On 21/12/2026 13:00, NanamiKite wrote:
+> >> On Mon, 21 Dec 2026 12:38:44 +0100
+> >> Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> >>=20
+> >>> It is a completely standard requirement, mentioned on the lists many
+> >>> times already, one of the easier ways to fulfill the known identity.
+> >>=20
+> >> As an alternative to a keyring signature, my public record under this
+> >> handle and email is on GitHub (https://github.com/NanamiKite), with
+> >> public projects and upstream contributions to Hamlib, libwacom, and
+> >> the kernel.
+> >=20
+> > This does not solve any "known" aspect of identity (or rather
+> > "unknown"), at least to me.
+> >=20
+> >>=20
+> >> Does this suffice, or what non-PGP alternative would you accept?
+> >=20
+> > Whatever makes the identity known to someone from the community. PGP is
+> > the easiest thus I proposed that one, but people also meet and verify
+> > others identity that way.
+> AFAIK this is probably the first time I'm seeing someone request a PGP key
+> from someone with a "known identity" instead of a legal name in the SOB (=
+then again
+> I haven't been around a long time). There were a few patches in IIO that =
+were
+> applied only after a Google search of the user's name and their name popp=
+ed up
+> in other projects, github repos etc.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> If NanamiKite already has commits merged/queued for mainline, I think thi=
+s point
+> is moot?
 
-- [Medium] Resetting the NC-SI UMAC may silently break the SGMII PCS that
-  the other UMAC instance depends on.
-- [Medium] The lockless TX ring handoff between umac_start_xmit() and
-  umac_tx_done() has no SMP memory barriers.
+I'm not willing to ack patches submitted under online handles unless
+someone I think is credible has vouched for them.
 
---
+--decdVyqgn6uWmvG9
+Content-Type: application/pgp-signature; name=signature.asc
 
-net: ethernet: add HPE GXP UMAC driver
+-----BEGIN PGP SIGNATURE-----
 
-This adds an Ethernet MAC driver for the two UMAC instances on the HPE GXP
-BMC SoC. One instance connects to an external PHY through an internal
-SGMII PCS, and the other is used for NC-SI. The driver uses phylink and
-NAPI with a page_pool based RX ring, and supports multicast hash
-filtering and promiscuous mode.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl5AwAKCRB4tDGHoIJi
+0j2RAP9YYY/V48hW7BaF7z64g00jgRdeialC1jH6sppwyCtxPAD/adtDmYGwrjYY
+An3cZR2SIJUlmC0Cra4Uvo0PtEr5JQc=
+=tZlJ
+-----END PGP SIGNATURE-----
 
-> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/hpe/gxp_umac.c
-> new file mode 100644
-> index 0000000000000..40cb5de17981c
-> --- /dev/null
-> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
-> @@ -0,0 +1,1409 @@
-
-[ ... ]
-
-> +static int umac_drop_tx(struct umac_priv *umac)
-> +{
-> +	int ret;
-> +
-> +	umac_wait_idle(umac, UMAC_STS2_IDLE_MASK);
-> +
-> +	/*
-> +	 * With MAC stopped under load, and rings are re-initialised
-> +	 * afterwards, the first frame after re-enabling may be lost.
-> +	 * Thus reset on every path that drops the rings.
-> +	 */
-> +	mutex_lock(&umac->reset_lock);
-> +	ret = reset_control_assert(umac->rst);
-> +	if (!ret) {
-> +		usleep_range(10000, 20000);
-> +		ret = reset_control_deassert(umac->rst);
-> +	}
-> +	mutex_unlock(&umac->reset_lock);
-
-[Severity: Medium]
-Can this reset break the SGMII PCS that the other UMAC instance uses?
-
-The hpe,gxp-umac binding says the reset line "also includes UMAC's MDIO
-controller". It also says "The internal SGMII PCS used by the
-PHY-connected UMAC sits on the NC-SI UMAC's MDIO bus, which shares that
-UMAC's reset."
-
-umac_drop_tx() runs from umac_stop(), from the umac_open() error paths
-and from umac_tx_timeout_task(). So a normal "ip link set <ncsi-if>
-down", or a TX timeout on the NC-SI interface, pulses the reset that
-covers the bus hosting the peer's PCS.
-
-Nothing tells the PHY-connected instance that the reset happened. That
-instance writes its PCS (BMCR, advertisement, forced speed/duplex) only
-from umac_pcs_enable(), umac_pcs_config() and umac_pcs_link_up().
-umac_pcs_inband_caps() returns LINK_INBAND_DISABLE and pcs.poll isn't
-set, so phylink runs those again only when the external PHY link changes.
-
-umac_setup_phy() adds a device link, but it only covers bind/unbind
-ordering:
-
-	if (umac->pcs_phy->bus != umac->mii_bus &&
-	    !device_link_add(&umac->pdev->dev,
-			     umac->pcs_phy->bus->parent,
-			     DL_FLAG_AUTOREMOVE_CONSUMER)) {
-
-If the reset also clears the PCS registers, would the management port
-keep reporting carrier at the old speed? Its PCS would stay at reset
-defaults until the external PHY link flaps.
-
-reset_lock does serialize MDIO cycles against the reset, so MDIO access
-itself looks safe. The question is only about the PCS register state,
-and I couldn't confirm that from the binding or the code.
-
-The commit message describes the two instances as independent and
-doesn't mention this coupling. Only the binding patch mentions the
-shared reset.
-
-The GXP_UMAC Kconfig help also doesn't say that the PHY-connected port
-needs the NC-SI instance to probe first. Without it, umac_setup_phy()
-keeps returning -EPROBE_DEFER when of_mdio_find_device() fails. Should
-both of these be documented?
-
-[ ... ]
-
-> +	skb_tx_timestamp(skb);
-> +	netdev_tx_sent_queue(txq, skb->len);
-> +
-> +	dma_wmb();
-> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
-> +
-> +	WRITE_ONCE(umac->tx_cur, cur + 1);
-
-[ ... ]
-
-> +static void umac_tx_done(struct net_device *ndev, int budget)
-> +{
-> +	struct netdev_queue *txq = netdev_get_tx_queue(ndev, 0);
-> +	struct umac_priv *umac = netdev_priv(ndev);
-> +	unsigned int cur = READ_ONCE(umac->tx_cur);
-> +	struct umac_tx_desc_entry *ptxdesc;
-> +	unsigned int done = umac->tx_done;
-> +	unsigned int pkts = 0, bytes = 0;
-> +	struct sk_buff *skb;
-> +	unsigned int idx;
-> +
-> +	while (done != cur) {
-> +		idx = done % UMAC_MAX_TX_DESC_ENTRIES;
-> +		ptxdesc = &umac->tx_descs->entrylist[idx];
-> +
-> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
-> +		    UMAC_RING_ENTRY_HW_OWN)
-> +			break;
-> +
-> +		dma_rmb();
-> +		skb = umac->tx_skb[idx];
-> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
-> +				 DMA_TO_DEVICE);
-> +		pkts++;
-> +		bytes += skb->len;
-> +		napi_consume_skb(skb, budget);
-
-[Severity: Medium]
-Does anything order the tx_cur load against the descriptor status load?
-
-In umac_start_xmit(), the dma_wmb() comes before both the HW_OWN status
-store and the tx_cur store, so nothing orders those two stores against
-each other.
-
-Here, the READ_ONCE() of tx_cur and the READ_ONCE() of ptxdesc->status
-are separated only by the loop condition. That is a control dependency,
-and it doesn't order a later load.
-
-On a weakly ordered SMP system, umac_tx_done() could run in NAPI on
-another CPU, see the new tx_cur, and still read the old status of that
-slot. HW_OWN would be clear from the previous lap or from the memset in
-umac_init_ring_descriptors().
-
-Would it then unmap and free the skb that was just queued, while the MAC
-is about to DMA from it?
-
-Would smp_store_release() in umac_start_xmit() paired with
-smp_load_acquire() here, or smp_wmb()/smp_rmb(), close this?
-
-The in-tree hpe-gxp.dtsi describes a single Cortex-A9, so this can only
-happen on an SMP configuration of this IP.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-umac-v4-0-5b09ed224277%409elements.com
+--decdVyqgn6uWmvG9--
