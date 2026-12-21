@@ -1,58 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797849950;
-	b=VuJqR9/SGh09K9cWuwP0AFYyTpLhAj0nIavdXaSNErwybXxhsPS15qiOmhPYvqS/soot
-	 dnXn6k1+pWupUBPual6EJY1BnmEVXtARMV/jmyaeKWCrqOxUSlD6Gnh6zmxIq3yhAcoG9
-	 jhoNZk4MCWd2EMvwGmvA7IVIQqmk2liFC9GmTwEiJU6YwIh41Btzro25LDs3E1sg2x8Jq
-	 uYv/2se9pi6FwFiX0/ZPBqDtFAQQnZpyjehGsGj1DG5iwj2EVBfp8ZvFPgWSiayNBSBah
-	 xSpS73y3OizyM8DO/1JBmKqSCWs0Rt1ipyDVJDgre3c+88DMIelSaL6loWQsOXRuYvg==
+	t=1797849955;
+	b=jU6oDV36wQ8IauDIK/IA7u8LlB4XIPPNj/mxwG3Heb3WxFSLln/qNllXcbKljfUoTHo7
+	 J99a5sbd7pdru9/nqYvoj4BcNIGq0ePbH5icu8jvYgsJ/wsBTXAVyC+/w0xiwGh30cTzO
+	 R0HkpUsrEQ9fUm1KsFqOoGZUB5+8ycWkLsKn3LK3deHlnUZfncsJZYFV/j8g2ZHD9k8G3
+	 wV73iGyr5cOz1FX1msNHXdtUOxzcBJHOW07+YFzVZB3KD8xkyMPJO0VnPzitaAOkOetI3
+	 XyzUWU19CFbuLdDi/PBtLJO+36lejeklVLUTBi8mjDFc45AqyrsbCdQrF3NTiZs/0uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849955;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FWkRZBqVlPNbXP448TV4zjeKWkGjKd4+g7ABHhOysNs=;
-	b=AjOVe0aI6gd2VZJG6XEIuGBc0wr5LJubX683v2mhuffX6R9NV6Ebm/Q1j2XZ2zYG1tWv
-	 4xNnaZmwp5fm6TteNKwDz8rRdAb7DNTKjfGV6VBIcMkvSqJD1C5usPjLg0UU5iYyBhxK0
-	 lHq0hL8//TJ0kKFuYzUwIX/dR13DRZYE2L/1y9SRnGvnH3BVW08hIjmPccjpGEW9umq+X
-	 vXPvKEXaX8YbuDu09SDZEPMyr6ZFfHSmxHNHHHStbSZSXAk3psBD3R/OFM9LfLT9d4+4L
-	 C1nneJ/8X/jlLuTFFgtxMVz//sIq64/551q6iPymv3zjTV7lJzhmy3a3+S5Yweuu7ZQ==
+	bh=+3o0pIyJac2JtFOoYtuKvpBBoKtumr31hktjMai8ndg=;
+	b=o8ufU+YJkREBYI689H/cVaOXqvqDMV3JjN+1SoyyYakLVm/t9TvWx8MoBPreJo+hPxRD
+	 pO8n7XEc+ZKowwZixwRxGe7qY9cq6GKHrqqEnYMgziTdYurmrgGHBQWUmb2CQBTyyUOn+
+	 X6axFR02SUu9jq7sNZAZ5O6SxlF8BUdnQYctu/8eYR6MRxYtHnAr1gr8Rv4PqI2MabAwE
+	 5GPZJVhKvpLHPdSn33fD6FaE1AlpATnY+Gw00J6LiHkFIpY0ilyXVpy9MNkw0uz/utjEs
+	 Ygc2VaXQsjeogZJuo1JKWQolJzkttgy66/KpN8C5DjRyEegba3yPm+2HFy14GByf1eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFs8quR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Td4qGu3Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF4E1606A334;
-	Mon, 21 Dec 2026 10:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB645606A33D
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:45:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFs8quR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA8F1F000D9;
-	Mon, 21 Dec 2026 10:45:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Td4qGu3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057B41F000DC;
+	Mon, 21 Dec 2026 10:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849950;
-	bh=FWkRZBqVlPNbXP448TV4zjeKWkGjKd4+g7ABHhOysNs=;
+	s=k20260515; t=1797849955;
+	bh=+3o0pIyJac2JtFOoYtuKvpBBoKtumr31hktjMai8ndg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gcFs8quRJbP1tuXzZXtGgLYCjpb+v+GQWRhqxtp7ruZGLuCMiTypKWGcZ2a8tL8So
-	 v4qDSx789WU2vNYx0wZiWZq9lTXd4Bnsb/NzezpuoH/XXoAYBS8LrQPtcJdtUKjQsP
-	 ONehKmdv+Xg3FDbfzIE/wGM02CEsrpKqmI+uuwfRjpqh+/BPgBhFlfMMClLKyJb2gR
-	 43BpeQ2gQ4JVdqpchtUvo81vclNbh44jCKcc+V22I8/gITqDaT8osK34tnjwqVc+ky
-	 pQM0RttvIvkG55YKblyuO7RIvxWiKha0owk1IKKw71Y6zRc09E/jgVWSg3iX21p7O7
-	 csQEIHznGNGdA==
-Date: Mon, 21 Dec 2026 11:45:46 +0100
+	b=Td4qGu3QSOWlMjGXf7QTBpJJ5qBocAQkedgzCc9CQgKgbdpzcpTv7R3HjmCSafL6w
+	 2gmqzi0cIAN3QItBgRMvtD8nCvz30+qsf6qKU8wJEtrd8WTWzU+EShgQGRlqpNYDzY
+	 t9oNaCUBzpsKZla7CzMs3Bk3yv37Ry7vrEeyr98iOLHfT4+PfOcxN8TToSUyEcdTsR
+	 MyW9uqK7498I2EOgQgumnYuojVKFwYOCQYQ18dqDTcxjhj8bY/gpPnhqItZ8qglsNm
+	 rzVgbf4Gfelw/ggqEXMwRV37A29NtO6yulLf6yNp7/Tr2ZTfIhd5jGbD36a2w1YLiE
+	 fkMjwzCHK4wEw==
+Date: Mon, 21 Dec 2026 11:45:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: David Rhodes <david.rhodes@cirrus.com>, 
-	Richard Fitzgerald <rf@opensource.cirrus.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	patches@opensource.cirrus.com, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] ASoC: dt-bindings: cirrus,cs35l35: Convert to
- dtschema
-Message-ID: <20261221-hairy-amusing-ostrich-a58cc0@quoll>
-References: <20261210-cs35l35-yaml-bindings-v1-0-cbfa4f687c12@proton.me>
- <20261210-cs35l35-yaml-bindings-v1-1-cbfa4f687c12@proton.me>
+To: Harsh Jain <h.jain@amd.com>
+Cc: srini@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, michal.simek@amd.com, 
+	git@amd.com, robh@kernel.org, sarat.chand.savitala@amd.com
+Subject: Re: [PATCH 1/1] MAINTAINERS: Update ZynqMP NVMEM driver maintainer
+Message-ID: <20261221-terrific-brilliant-peacock-b10fbc@quoll>
+References: <20261208063259.739711-1-h.jain@amd.com>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,30 +59,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261210-cs35l35-yaml-bindings-v1-1-cbfa4f687c12@proton.me>
+In-Reply-To: <20261208063259.739711-1-h.jain@amd.com>
 
-On Thu, Dec 10, 2026 at 03:23:25AM +0100, Devon Openheim wrote:
-> Convert the Cirrus Logic CS35L35 Boosted Speaker Amplifier
-> devicetree binding from txt to DT schema format.
-> 
-> Fix discrepancies between the old txt binding and
-> sound/soc/codecs/cs35l35.c while converting:
-> - Rename cirrus,bst-pdn-fet-on to cirrus,boost-pdn-fet-on, as
->   read by the driver.
-> - Fix the example cirrus,classh-headroom-millivolt to
->   cirrus,classh-headroom, as read by the driver.
-> - Fix the example cirrus,imon array to 4 bytes, as the driver
->   reads 4 bytes (depth, location, frame and ADC scale).
-> - Add #sound-dai-cells to the binding and example.
-> 
-> The Class H property ranges are derived from the register
-> masks in cs35l35.h.
-> 
-> Signed-off-by: Devon Openheim <devopenm@proton.me>
 
-Feedback from Sashiko looks reasonable and I do not see it being
-responded to. Dropping from DT Patchwork.
+On Tue, 08 Dec 2026 12:02:59 +0530, Harsh Jain wrote:
+> Replace Praveen Teja Kundanala with Harsh Jain as he is no longer with
+> AMD and not active. Sync the matching maintainer entry in the
+> xlnx,zynqmp-nvmem device tree binding as well.
+> 
+> Signed-off-by: Harsh Jain <h.jain@amd.com>
+> ---
+>  Documentation/devicetree/bindings/nvmem/xlnx,zynqmp-nvmem.yaml | 2 +-
+>  MAINTAINERS                                                    | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
