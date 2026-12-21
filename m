@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858454;
-	b=C036PGNbfGobSUTtSKxkdnhCOfXkj30hAjatb1+tVEYHIm37FQc6ZJffl7a9skBWFzBc
-	 1YqOEowzilK9dSS5kh4/aUhLRECY+61OZwQKehnkamsLsShIafKWBK9Fln/4mk4H6eNAK
-	 8zQDaMTvUEbYjO8MOX1V9ruUXkH6A1tb5zZKIWi6k/8XqffgJvdSQKYmkBYVI5R3r07+T
-	 //w2I8OTW17v50yOyOr2sjZQ5kKcE+hO32iIIr+ys6K7PQpqpINfZWCbGaUekf3JBfNl7
-	 rH66dlrjyoqGDVeonGV8+v55l9m3Sk74V14cri6CYO/mRgVgfkk0WBoOPmsa10GfI8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858454;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=P5y1X61qEaus78H+XV8ksDPiYJbySvM4aP7vaCnDAME=;
-	b=GamW9Uoyr2JzAEh0SCAo/FwbcKcpObsxnguhMSwskbs/TEv0BQzqDQYCl9eIIGPl0QAo
-	 DtS5TpLgaa2f7tbGNgsZ6Sp9NwfmrbcvGx4ecA32oh8QVaTaCw8+BUMIHm+EAyCHnM2vq
-	 n0oVmyVOggKyDh3S/QRNzpo3cEJmYdpQF3OIE/iVoSM81xvG1PRArF6TNpzaZU88CCmBL
-	 Frsf9R3XMBmVQaWOPJlNDiNcwdmwXziK0TXYhRh5EWCe195KY5pvqGJcS9X+XBpLgrbF+
-	 DdoayYbEKl0jFB68EMbeA6dEDrBjdDsvUdLXzRojJLNZjxbqsBacrRLIJ5xaGldDo1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OVZOxEw6;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C08606A31A;
-	Mon, 21 Dec 2026 13:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77C08606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=OVZOxEw6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797858450;
-	bh=dird9li3MLAARnyPwvLA06lUlN1dZ70gK5VX+fi6fI8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=OVZOxEw64zVgNj4n2+dlATJXXBGmy8dYvfDd9T2cFmMYQQm3/GIMaHxns+q7M+ka4
-	 FipzCCy7XFt3ALG6h837+n1TKpdzz/Vh3VEE5+l+1f+9MiaPyuVRz0qbwkEFf87HdS
-	 oLE5O6sfUdC9LIS30LzWjnwdgsJPqD6nmJaXW/slJ6ozQ5vmIpxBCY1NjG3k7xs25K
-	 i1KV+3QEdvhFBLPclGtUnpyqEkAbfDrThVWuLaFMlgW4KeFlF8NWofzDKaGdUBVKss
-	 DOuEw29T8kIlu9ShFc1DqATHlC45qwhsm3qWi2ENg4hZxs19MRjYSgJPfBTLpfXhwg
-	 4LVBkH96MFA3g==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797858614;
+	b=v4dCmy1I0VmhUKx70Ach0yftro3hy/jCrbF3nK+bCoWk+ihfEIFszH6+Nh2GBKmj0seU
+	 GwZwLgwlAJUSA7rk7jBjZ7gJyMFbyd+ehCP3I1JDWY5t/y/wojXpNKk6ZeX+gUqhZa3yT
+	 uJl/85LYUko8eXR20LBl0sZZB0asKhC4KmvZuumTBziWOl3LlTaqXrqrm6Gq9xP46z4c2
+	 c1jqf+joxovmk5wzQUuJT24sZzURnlE4eun0YYSwD+/fFR7iNLt0x+0I0dCv1oxe7l2qh
+	 j8ZQnD8m5dieHJEEzfMkAuvNIw75S+f1U+QbJLWP+EhdE95sLDr8PRrg4I6CsaEsUUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858614;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
+	b=jfOic+ZeMmZJHv2nAVHQeAbA78JqP2PPGX1FpyO93A+8DX7nZt3x6DCWUeAmEtnuKEVr
+	 lN9ldiF/O45jCnQge6b3Mcb3VukdiRIsxtZr0kGDWgNQ9aBGr/R6LGLr5+5fgR6fMIRH/
+	 JyKo1bL+RVnaidJuTWnV+I2Mt5bngIVRxoFr2C/WwEZwo3rElrdwJnfpuygHTU5sztqsF
+	 gwzZNqYFdV1FohVZN01faGkCSwAeDsfvFTSy7nJp4bscoMWxCSwJixD8IgUFfSo5qU7Nj
+	 /ctYK9yLx717iY3Ht56GwBrAhlgBblOGjl+b5DkeRFTiHNcVr3+UEy3Ji4AZtkKFa9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FA061+Vc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 88B0417E0E33;
-	Mon, 21 Dec 2026 14:07:29 +0100 (CET)
-Message-ID: <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
-Date: Mon, 21 Dec 2026 14:07:29 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D319D606A688
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D319D606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FA061+Vc
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3bcc2169730so33424861fa.0
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:10:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797858612; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iXGZqIvla3DicIFyU4w3nkC9Qom+JyuCLodNW4QkXU9qWEkhJLnoFe+XImNZoFNQxX
+         a801sML7An5IcgKFozGP5+qYWhhfC5trIvZzQR2m/6R9NEUfuHzhjGx9fh4lCHEwxcjQ
+         xDDn/9wdufxIRm83D0FXc5w53Z8erKqMhYRPx8hKsk4MBxfwf5Y2i4PwXbpuGGRcU0wl
+         qibKlZDV/aest8bGQC73IRCXw4g76uQopqdw2N01vY6suPpv5eyDMNrSMY8d/wIclbhG
+         Uj3b/CdN312VcI91/pfJc3VNUABULLGq3k16kiLi+aVskLJeB79b5XxZlo43U0Sqvnun
+         idwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
+        fh=PhfX50q23AAUdrSQBJRdZE5P5hG9/zBoUv6u3I2EHs4=;
+        b=iykknYtzfacHQTrsRg9VAlvpHTsFXF1lo40UHnd6CYitnwts9nTa6Pob0ta1sb8znn
+         eJfS6e1V7gMmTd86T+fTnQf7M52BeKB5ffLQyt8CfRW64rnyeeueMBhrl6hhTYVNO6a9
+         t7w8bgt8QTotfCek2uOI5YFqE06/Hn0bpspYneLpVjenseFMDUDEXB9r0UsHVmG86yZk
+         p0c/SwvqBKJTVi3Duk2UM8ti5SgW2HkzU5aT/RKBNQaN6tKCTiV9ql7Uck1/7I+07JGE
+         i8kfbsjGAsSgK9gGKF7/Xx32eWYi4O6hqi52HBfhGMPCTxaU+jKQbIJhWOU+X75kNd+S
+         d4NA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797858612; x=1798463412; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
+        b=FA061+Vc3LXxHbQjIa1LpSm8kmsD9J8LTdtfNvEwt/tBexKIqIDwYR+2Iy0YYAY0kQ
+         tdFSaVuw4qpUVSDyFnYBpNOAMioHDhwIMQhC30UMjOm67roqp1kmbv3bBgqTHkI0Lh6h
+         QePqJ/lYNhOwjUtS3bMFXxNFywe6CoIBZNT7DlLzFRgUxQRarPdB7mDx8BJ453+Ytza2
+         SG1s7W0fVUs3pICTUiE3GBCjGzZSHhtrGDFYUQ5SxqzRHDdheZ3k+5Whc2wggZQfBdrE
+         Znxsg0NyKmN9iLQ/3KCzzRhJyFtf/t7YOQR/umerIgM+Xiy7Wg4uXSwfSLZzrqcXLBtK
+         JaqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858612; x=1798463412;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
+        b=O+xREDE0PX0AidfKTJpw/SriIkoO+dFq6DIYgaToDoN6oeRGN/1DQMEVnUQxEVdKKQ
+         ByeFMpYiSsExxcYGFCabvMcZmbiXzM3D/ttoXjhUzU8RPIYJ1SINdAccXm3kwCFAu1yv
+         +anlIvrEepmYESxWowjRFhKEc4XgIBT7j/V3av2E9bk6MzuRl8ygniZMxW3eLDIvttIn
+         B0z9obYg8rnMgRnYWR4oXkquQx3mZ3WF8n78Gc5KnFlrUoowIlgHJq0e2K8JoH6xuzzr
+         bsgm+n64kcsbMMQ091ZASGf83X86JGfs2j97TcvlOhaSvul5IJeEMw55tPEApft725+H
+         9FTg==
+X-Forwarded-Encrypted: i=1; AL+hErFSJuveFxaaE2IQ4ngqrlQ6/y+jegH6kAdAWgYR3lEeuGS2Fk4VTNf8aBEq0gancW++YaPAl4HqN9kx@vger.kernel.org
+X-Gm-Message-State: AB4q+uEx1xOcX6hkXHaxnbeSBf4SDYSNWG/b2OLacSE+SgJeaMeIS7jc
+	NQwQs9ttHL0Z2KxvVc70NVAjbqBDwGeXliHN3MrvqmecWoIIlHktZcbsuJs+M/PB1PoTO7SfgOb
+	x/JCH845N0VRhVEXWTsBHSBv9jkJeSSA=
+X-Gm-Gg: AZFdTZdotLPMdesW/OT3neaCYS/LwLde6XlyJq4UrwtPQW/dWEpe2y/5hgMOXRoyS4p
+	t7v9VA6MRD3A7z5MPDI8i8zOGp5fClLoT0/Typu+65sNsTwo9F5HxyJA5TceID+8fExZvLgcPF0
+	Au+N3bhAATzEYdVAXowrgLoOcCRi22R3GTxrV4e0PfL+UQU/BQ0RC9u8XwJcKjIK9AJTcgOm080
+	/KauWjVKsqIfiK8GDs2W/XPfx/zg20bV5MZ6QCO7iasbhRwirm6lBcph0GOxP4A0Fs1YDX32ZY3
+	/W/BDbwTMQ2RgnDLJZxnT0rTCP7JihGur9JGbm9EB95yDsdiutI4/0a3lIsSat790kP3rH/oo0R
+	1KW3LtASbtjgjUDRDYJERbcm7SGwE+ew4djn5L5OelkIft3af8w9MuVxIUZsAsLIpsM2N0e3IdS
+	x8/Ns5RKdiYO0r0zQ8
+X-Received: by 2002:a05:6512:1092:b0:5c3:9b39:cb4e with SMTP id
+ 2adb3069b0e04-5c580a3b490mr1467797e87.24.1797858611640; Mon, 21 Dec 2026
+ 05:10:11 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -61,74 +104,52 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck
- <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com>
- <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com>
- <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com> <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
+In-Reply-To: <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
+From: shun peng <pengshun2007@gmail.com>
+Date: Mon, 21 Dec 2026 21:09:34 +0800
+X-Gm-Features: Aa3M54ppuikHO6ofLafagLzQLx9SbJ_25ckVsZYNXOu2-q3VXj4np9rwJuxi9r4
+Message-ID: <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
+	Conor Dooley <conor.dooley@microchip.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/21/26 13:24, Roman Vivchar wrote:
-> On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com> wrote:
-> 
->> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
->>> This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
->>> Redmi Note 9 smartphone (codenamed "merlin").
->>>
->>> The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A75
->>> cores, typically paired with LPDDR4X memory and found in low to mid range
->>> phones.
->>>
->>> This series requires custom TF-A and U-Boot forks, because the device
->>> shipped with broken PSCI implementation and bootloader that pollutes dtb.
->>> TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
->>> U-Boot: https://github.com/mt6768-mainline/u-boot
->>
->> Define broken?
->>
->> Is it as broken as literally all MediaTek SoCs from that era?
-> 
-> No, mt6768 is a bit better, because we have SMP working. However,
-> even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
-> requires invoking SiP to properly power down the core. DVFSRC init SiP
-> call doesn't exist on 4.14 TF-A.
-> 
-> This said, I would prefer to not rely on stock bootloader. The older
-> SoC (and device) the worse firmware it has.
-> 
->> There must be a way to get this booted with the stock bootloader... perhaps
->> remove the PSCI support from the DT for now, so that you can upstream it at
->> least with basic serial?
-> 
-> I really don't want to go with stock bootloader because
-> 1. it's not possible to boot without having SCP and chosen nodes
-> 2. it needs device-specific dtbo with nonsense which shouldn't exist in
-> upstream
-> 3. it injects root=/dev/ram after boot image cmdline, so booting from
-> eMMC without initramfs is not possible.
-> 4. device name gets replaced with generic mediatek,MT6768
-> 
-I see. That's really the usual brokenness.
+Hi Marc,
 
-I guess that you're *also* upstreaming the TF-A and U-Boot support then to the
-respective projects?
+> When the CAN controller is not in loopback mode and connected to a bus,
+> you should get first an error warning and then a error passive IRQ. What
+> show the error counters when you start sending CAN frames?
 
-Cheers,
-Angelo
+Both error counters stayed at zero, and INT1 never triggered in my
+previous test. However, I noticed that I hadn't configured pinctrl
+to mux the CAN pins to the controller, so I muxed GPIO45 to
+CAN0_RXD while leaving CAN0_TXD unmuxed and tried again.
+
+Without an external CAN bus, I was able to trigger bit errors.
+The TX error counter increased and INT1 fired.
+
+> Maybe the busoff and error interrupts are wired to INT1.
+
+You're right! I tested BOFF_MSK, ERR_MSK and TWRN_MSK individually.
+Each triggered INT1, while INT0 remained quiet.
+
+I then registered flexcan_irq() for INT1 as well. At 50 kbit/s,
+I saw the TEC reach 96 and then 128, followed by bus-off. The
+driver correctly reported all three state transitions. I also
+reproduced them at 500 kbit/s.
+
+I'm planning to add support for this two-IRQ layout in v3. Would
+a new quirk similar to FLEXCAN_QUIRK_NR_IRQ_3 make sense here,
+or would you prefer a different approach?
+
+Thanks,
+Peng Shun
