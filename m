@@ -1,60 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880369;
-	b=dLR07X3NhZmRKrg0njRoaLcXbu+NoIvMUnwrvQAisoJnUI4r+J3pctSdKqcO0evZyh0U
-	 ibsZmrwwcqk7THVxdNdarkPS0p0pfP5iN8CHk+puQEpr/sltXpENvuGxC1kla8WmOmRUe
-	 362ZHPZFIw0Iq5370P1+DPE3Dw0XfGaI2nDE3Bg7UnobAv3gy1WOPqQdJI6IeCAvJgnay
-	 ttipqeNYQVTU2J7aAMCy9U3OZdsNP+uER5RwLAytbI3jeqNtwGnlj2MbsvyuNhyOiZZeb
-	 d1o49AnMD6e8iWbE1E8f7tGXWX0jcMLivsl1MAhMGg6MRDjVzdMaNC101rbMqcU1XkQ==
+	t=1797881301;
+	b=Io80xPUNbWAbG5OQMkqxPQP/BFh2KIudOWPslv3793ng4AQ20WmwWHRyagPBwQRmj8kB
+	 5DFqaFAodXs5/4FT6+gVBtHQGbU7FDeCltMG3UIG5y9eLy+r8fFtBiwxfjggR7Rv6w/gO
+	 asQRJYJyTcz3ZCnFDLzSAwlIOD7gWQFaaX6e/OJ9v1rwtk4WEIQlVBUs9oAjsbexPHmjo
+	 YfmAR0mnFoV0eRGOZ6S7EMmYQJr/anysdzN9IjhRgWYKf1cP6IHJ4UOYu2u0oQPX2WtFG
+	 y6MoT7Gl9KzNNWnu12zLx+LXVSNugLfroWSEfXUDA/bXkVlzgj7X/26gCb4CwGLuvJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797881301;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
-	b=hSui0GBOwxhQ5AX3qHaRfzhn/fNU3ipY/p7fGyn9l7yQwn39/T2NUHCWBtAX/+MiFSQQ
-	 0g6MiC3mKBtvGazrKjSwZ5W9lDyg7HcTQv6RYfIg8NpZbtYeW3lenimD5TIDSUoemg5aO
-	 uG6NVg7JIwXgz28SPDN8nDvTR9p39m7R/wXLWsEn3E2/2wwGw798pnd8gYJm9A6Vi9trm
-	 h6bugTIPI7TrU2+CQx5qTXk29Pw0bzNlwcx0eiE8j5NIK3kQa4yScEm7G+ppFr5Q6zQD+
-	 L8yRUVl5/WcNYqwR5AisLKfcfWbHVHGMhmyC2tczEArmhWkPQkUMCiP9RxsXwPAoHhg==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ugZ/bk1zh4L5aFJQeDv4Iu3HvV53+Cm7EvKy2zi0p2Y=;
+	b=3KzCaXnPDEhL6jFcNtvVIDvvls4n7iQpdBHu6CwZZZtgC2IilwB0ES7JbpJPpATRDfCm
+	 gGVflsgEVhDPkeLR95mEL4w15UPmJunr2GvmrAUFy+haW23IvE1jlkf27NPrPkwEsf27s
+	 6kOX/heGSqr7Kynx6QZu8Cfo7OAXbgqrK40031fYutH+O+VNo/AR2H1FJvsRyZTdzTFcw
+	 UwrQYw/0UHbNZ6dtsNwQaj1ZIwL6o/1uYAYyo9XZlVl5SwZIUPtp6BU/mrLA0PxURZn06
+	 VLGJl8QgGr4/Tl3joo0GjSXVNfHvzKUMIcruGAg8iNW148Opg29FRQYRKgi3Cf32ssw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ieno9/ma";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1YGendT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B29606A333;
-	Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1BF606A31A;
+	Mon, 21 Dec 2026 19:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ieno9/ma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD9B1F000DC;
-	Mon, 21 Dec 2026 19:12:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1YGendT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57D041F000D9;
+	Mon, 21 Dec 2026 19:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880368;
-	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ieno9/maYafCAKsOHKhU8qYC0Yl4bW9yMKBcptohtwRQZllN1LS0eqvtvy3bQirva
-	 68hyw55Nyj9fhZfBfNC0xARrDHP/HFtjk5hTsllLY+3vQIO03NMNDQ0zogaoo59acr
-	 KNsHQQrEXy481OQDt9f33pi9dajG4B5rAjKg2AmgTWkBcMxX6Xjiqlj88pwyigumVb
-	 DQ9/M0g/JBOY6tpS1fEXjujb0ZrtyElY5tO53pW35YPedYDksk5q29bJMrtyoleiKC
-	 qeLFP5ix+DagTWohpfJoeJAfn1OQBU+BP+a1R8+NtRaQOCnN2uJWFPNw33JJAUoCMk
-	 S0Zput0qdPsHA==
-Date: Mon, 21 Dec 2026 19:12:43 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Yu-Chien Peter Lin <peter.lin@sifive.com>, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com,
-	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com,
-	zong.li@sifive.com, greentime.hu@sifive.com,
-	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
-	anup@brainfault.org
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
- Checker
-Message-ID: <20261221-surreal-rewash-154b2d5272ba@spud>
-References: <20261209104031.190581-1-peter.lin@sifive.com>
- <20261221-inescapable-bipedal-boar-af7c92@quoll>
+	s=k20260515; t=1797881301;
+	bh=ugZ/bk1zh4L5aFJQeDv4Iu3HvV53+Cm7EvKy2zi0p2Y=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=e1YGendTGeiPxcg43uUVTkjgOz+3+696rzrBGZL0gOOdA2sMl7Ibe/C9awYfZ9cyV
+	 fFatxPqxAr5tEOIbPvmp7Bt1rCGJ41AOGcyn+f3wsb9CqufVNVQGkvhOOM37CtTV/Z
+	 7y6zD0/i25HIuxVWK/rZK30tLxDHirZmlgYeIXz4VH4VGGfinjuofVEv2YJSA75XKj
+	 uRvDj4ePMzlny0CwmmDf3iYdx2ReqJTDpHOmoK9AwHHAKuM0+wiueHoRL/ZXdaiiBH
+	 0ICgPhucgj/qI6fmMFFJEuwMPDhK9p0xZQkrF5jR5C/r4Wy/2jGBO9z2Oz14Bp4Xtn
+	 upyW4lcsllsnQ==
+Date: Mon, 21 Dec 2026 19:28:08 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Philip <dieselnutjob@tuxtab.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ David Airlie <airlied@gmail.com>, David Lechner <dlechner@baylibre.com>,
+ Heiko Stuebner <heiko@sntech.de>, Jagan Teki <jagan@edgeble.ai>, Jessica
+ Zhang <jesszhan0024@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
+ and MXC6655
+Message-ID: <20261221192808.0eafbe56@jic23-hlaptop>
+In-Reply-To: <20261220223720.483103-6-dieselnutjob@tuxtab.com>
+References: <20261220223720.483103-1-dieselnutjob@tuxtab.com>
+	<20261220223720.483103-6-dieselnutjob@tuxtab.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -64,61 +70,126 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QGzXyjQWMV36ChbD"
-Content-Disposition: inline
-In-Reply-To: <20261221-inescapable-bipedal-boar-af7c92@quoll>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---QGzXyjQWMV36ChbD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Sun, 20 Dec 2026 22:37:18 +0000
+Philip <dieselnutjob@tuxtab.com> wrote:
 
-On Mon, Dec 21, 2026 at 11:37:23AM +0100, Krzysztof Kozlowski wrote:
-> On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
-> > Add binding for the SiFive wgChecker, a programmable access controller
-> > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
-> >=20
-> > At this initial stage, the binding is designed for M-mode firmware
-> > to configure wgChecker partitions during platform initialization.
-> > Linux typically runs as an untrusted World and does not require a
-> > wgChecker driver; instead, it operates within the constraints enforced
-> > by firmware-configured partitions.
-> >=20
-> > wgChecker acts as an access-controllers provider, with consumers
-> > (protected devices) referencing it via the standard access-controllers
-> > phandle to declare their access requirements.
-> >=20
-> > Link: https://github.com/riscvarchive/security/blob/main/papers/worldgu=
-ard%20proposal.pdf
-> > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
-> > ---
-> > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard =
-DT
-> > bindings series v3 [1]. It is submitted separately so that the pending
-> > RV-Worlds ISA DT bindings do not block the review and integration of th=
-is
-> > SiFive wgChecker binding.
->=20
-> Also, you did not respond to existing feedback, so anyway dropping from
-> DT patchwork.
+> The MXC4005 and MXC6655 are listed as trivial devices, which rules out
+> the mount-matrix property that the mxc4005 driver already reads and that
+> boards need to describe how the sensor is mounted. Move them to a
+> binding of their own that allows it, together with the optional
+> data-ready interrupt and the supply.
+> 
+> Both parts have a single supply pin, VDD; the I2C bus level (VIO) is
+> set externally by the pull-ups. The supply is optional so that existing
+> device trees without it stay valid.
+> 
+> Written with the help of an AI assistant (Claude); reviewed and tested
+> on the hardware by the submitter.
+This AI tool use section now belongs under the --- 
+> 
+> Signed-off-by: Philip <dieselnutjob@tuxtab.com>
 
-Some of my feedback from the original iteration about duplication of the
-reg property has not been implemented. Dunno if that's specifically what
-you're talking about, but figured it was worth calling out.
+Sign off needs be a recognisable name. Whilst it doesn't have to be a ful
+legal name, there are a lot of Philip's in the world. 
+It does seem that with your email adddress / dieselnutjob is easy to
+associate with you. So maybe that's enough.
 
-Cheers,
-COnor.
+> ---
+>  .../bindings/iio/accel/memsic,mxc4005.yaml    | 56 +++++++++++++++++++
+>  .../devicetree/bindings/trivial-devices.yaml  |  4 --
+>  2 files changed, 56 insertions(+), 4 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
+> new file mode 100644
+> index 000000000..d652fa534
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml
+> @@ -0,0 +1,56 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/iio/accel/memsic,mxc4005.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: MEMSIC MXC4005 and MXC6655 3-axis accelerometers
+> +
+> +maintainers:
+> +  - Philip <dieselnutjob@tuxtab.com>
+> +
+> +description:
+> +  3-axis I2C accelerometers with selectable +-2G, +-4G and +-8G ranges and
+> +  an optional data-ready interrupt.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - memsic,mxc4005
+> +      - memsic,mxc6655
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  vdd-supply: true
+> +
+> +  mount-matrix:
+> +    description: an optional 3x3 mounting rotation matrix.
+> +
+> +required:
+> +  - compatible
+> +  - reg
 
---QGzXyjQWMV36ChbD
-Content-Type: application/pgp-signature; name=signature.asc
+We'd normally require vdd-supply whether or not the driver
+actually turns it on, or fallbacks can be used.
 
------BEGIN PGP SIGNATURE-----
+Otherwise this looks fine to me.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl6KgAKCRB4tDGHoIJi
-0jjyAQCYecyhaBYuDhbqrz4j1yx0ULwE/atDKEC3h35DofoAKQD/XpJSS2Mag13K
-bvNrNJxoSf3ZgC0b62SE4Bwe8KAGqgk=
-=qRk8
------END PGP SIGNATURE-----
+Jonathan
 
---QGzXyjQWMV36ChbD--
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        accelerometer@15 {
+> +            compatible = "memsic,mxc6655";
+> +            reg = <0x15>;
+> +            interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
+> +            mount-matrix = "-1", "0", "0",
+> +                           "0", "1", "0",
+> +                           "0", "0", "1";
+> +        };
+> +    };
+> +...
+> diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
+> index a8b2b9dea..49de805f5 100644
+> --- a/Documentation/devicetree/bindings/trivial-devices.yaml
+> +++ b/Documentation/devicetree/bindings/trivial-devices.yaml
+> @@ -265,14 +265,10 @@ properties:
+>            - memsic,mmc5603
+>              # MEMSIC 3-axis magnetometer (Support I3C HDR)
+>            - memsic,mmc5633
+> -            # MEMSIC 3-axis accelerometer
+> -          - memsic,mxc4005
+>              # MEMSIC 2-axis 8-bit digital accelerometer
+>            - memsic,mxc6225
+>              # MEMSIC 2-axis 8-bit digital accelerometer
+>            - memsic,mxc6255
+> -            # MEMSIC 3-axis accelerometer
+> -          - memsic,mxc6655
+>              # Menlo on-board CPLD trivial SPI device
+>            - menlo,m53cpld
+>              # Microchip differential I2C ADC, 1 Channel, 18 bit
+
