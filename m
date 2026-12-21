@@ -1,112 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874556;
-	b=1ZeZszgTAnkSvFhXdk30/62mcEJAoS4FaPiJiEwf9zozCpL16KwVyQzxmvgT00pwIO8a
-	 rqlFgOmPIe1ldRRQpt5I4QpJ1Iv3StTeW9ZRJ7vOKxsb6QbjTC3XvUQE2isP97i5F54p9
-	 VRxbT+uPd/jpQgNMrj5VnvHS4vU6alQuejPvifExHY6ecNhYYIYDR5k7iBK3fjQ1Q6Msk
-	 MSwQXPuEIJ5S2xgm9jqSl4t2HL+gZBFHQN/EqhcUSNYSRChTPU+1NOBm0ubbB4KBYglgR
-	 Y2bsVT7/tWHO7l+0xSabZVzrl42EjEc+KfgUDcJgdqLr8IJHthM8WXXQgfvfoP3Pndw==
+	t=1797874600;
+	b=a7YgCoY5UJJqsAIzWBK9AVOI+Z3k7cfIWjwvV1R0hAWR3m3+9hesA8KWLoNZ+OzwTH9d
+	 DgeWMpErKPCpCJI0mxg8/SwQCTRC6KZIA8qPbRQnt91y2bYil2ng4WgjG2Csciy+FJjjM
+	 AHqUupiR0TX2MxgXU6p5E0jmgaqqOGszy7wDuvWbE2ywcbUtgLnwAX0M8QEY9JScjHrQ4
+	 pSuDT2v7sVlXvCQLlSWGfDU7EiMWCb6XQ0efnDoGaVfQfhkC91S1mY1kOa6FPySgmUQRV
+	 at19q3IlwTGfRk+9kiNbD1YglehW4Ilj9mL/OHOVuWimCklELWITPgZb11FMMhfj3+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874556;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-	b=unXpE9sslNOqsgRgdiEX/xgeDuyfjIGNDXtsY7I3U5fn38vCPu4yafuhEIk8vjjM+pLK
-	 gr8GjUTt/VKsyycyPETyFcn8gixTr4IyOb7CP0xzY094r8DV7fuHwIPEMHrBwiVAvGGSI
-	 b5eXQw8UWzg75GEOp1wqxzIjdyZaimBNbf7MtZ5FeT/5srI1C5XJe6oA1lupjNG3LxqSP
-	 YMEw/8nao3FTysiU4Ml2JyEixDYpgCFwbXlpCA83GxyQc46ZrxgBTzCPukRmGHNEQ1Mk9
-	 JorPCr1ef8xax5EhtXC5lgeHp/G+p9lzJ9QeQVB0bQpEBcKOxlnIzPJt+g8cPCjyOdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874600;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	b=pmXxsZStpG+mLXajLvItDF1Y6VyNJzINpepWw5SScpOpPUm6nO6w0RmmqTu7glO3fOMe
+	 tbELgOHon1+60MeKHCTKLjrXKx4RnEhV6muxm8O1MmxsqgrO8ipLCrn8rR2bK3k3hjsd5
+	 iIUJTYn1DmjgXS54GIr1ojuNP5NhJOkzyoI2NeQbfi4z7kGcbyg4iK+frbtwxgQs/MJwV
+	 gsVKborV3jg+K8phVYclclsnOoa/nDAS8jjsJEbG4wtwkGad/nSFIWRx+yl90HMAnqKeY
+	 TlkuijKmpYa5pgpdKnNRQVGl0bu5efSCJG3I2kJG/kM9PugQmhv2TQcBvzLxT8fwQwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BEKniP/U";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3B561292E3
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3B561292E3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014266130B8E;
+	Mon, 21 Dec 2026 17:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEKniP/U;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQYZI2417733
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=; b=BEKniP/Uaf0yutfK
-	qW78ub4cdmI9kEjzoBaLbqVj6ESxU2Q3bW2fRTjLPSmLI/SNevLaBfnBTC0PO9CS
-	myAEcl9ot/YMl20IHKibrFS67sbbomadn3IwmO9OeMHu4gbYYr+wE+RsXtHV/DZ2
-	34JqCAHNVMdlu9SULFC+fnV+u7w2QRBjop5MrSulMuHFlcVmy+x8RaLIvopdnCPN
-	fzf9XzdMVl/WkA1qE3B52evdLnHJ+TydVFFmui8HScvV571+DoiLmYMB8B2gCNFq
-	dlD0Q5aXGaIi/rZ0lzKCZ3jsujirFJ8TJ0dtmOmb7Iw0E5PlyEx4llxsPiYjy1LA
-	6hX2mg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq16xhsnm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f53a47041bso35726455ad.2
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 09:35:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797874553; x=1798479353; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=EV0B8DkLi2Lnx37KkHJMjOGuRrO3FV7XuTOqtjo1gzewEFfoRSCMpoEy5T/9Lmm9Q+
-         S+935rF7w4Gg8V3nk/H120rv/nfP/R9Czcof9g6jHTeZAD8iy8OpXykdnRm02AYNcXtL
-         wsEfEuMsmsd5rJsA+w0I6/5iep5q61wgtkJUz9OD3eWP4QDUfg+4tvvFue1STZUvKTrx
-         wysDiYEO+ZVVHUzDB6OfG17t031QO+R3eE+u0FMyK7teQZltnDdDmk2dcTJOXksLork1
-         1erv3PXKFqRngfQAMXSzhMDPvDNrwbeB2OOo7xvLa8wPooysMsO/09QKdacemgdDnseU
-         wxsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874553; x=1798479353;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=uNfprF6FhaCL+583Q6WEclXLDfCyx/K1P9RkJMBIfXw8Nw5lLCeXH27e+0LeuNys/V
-         K6ApKYi1mfwB17V4qaVh4uQWzDYmN27aEBWXvijR5MtC7TtbRAdP5SqhaVO0nLxUoH5g
-         OOsa9TDEGborjt75zjTeQFOod2cEdMZ5hInymYJO8hTx9hzr8TNyqQhv6ykmdMfz7qwd
-         1VDNby2Dnd9dl6I9EL3acjEHEYquxUO8Bw3/RP13OnYksjwygRMvk4uaBWxzLwazbsdn
-         cWLouPWsBX1FavUn0BZZRPuE/voLBTQawrjM1udDfGuXK9B4lRcAzYnvujmidYb/XFzX
-         BYog==
-X-Forwarded-Encrypted: i=1; AL+hErGyWqp0b8MehdqpJ16/T/eAjA0G7nHBfB0+vmqFu5mbbKKNltRMEylngoykfOUxRGcjip8iQPief9C0@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXF5PNkTljUYzH1z9iss9bLUowhm0l6MnQSK8uCa4NUC+m6BZL
-	A3LxisOZ7xPU/tPoKlZaPVGTNiJUhqRdI/9TEVzvfkOMr0TjOMONsjsYjsrjeQY3N6t57RgfwwS
-	5/yx9MvkdoUpEFv8HCzBG4gEuTcZLHf5sJHX2Cge7jeuXK/8dFkQyW2mb94Z2P6KJ
-X-Gm-Gg: AZFdTZcgB9tPpmZZGYtkcKl+pZB2oLpOO10nHexZP2mrSEPkzkq7MgT/rMH7m9IG/mx
-	OVSRFSAFuE1yG5emBrSFXsbdCD81mOELFWptB5TveOuJd6BbSxpVDBi4xcemqFTknIwqz7hUvQ9
-	+1iCyW0Ec0JdU0o4ahUUqQiJUeOEq/72J49ibsmW4ctwRiqbAvNS2zLn9qcASmC6wv6IsCFTlfT
-	jEwUNDldrVUjPsfdHqy+zGvTOIL6BO9KnNiEIwEMKaAG33exsA1drwktcLp17qAbtGDM1rMhn/g
-	N4YXwEE4eoMc9FfYu3M/6wT++V+7BIuqE26gzol0/KMu2nHS9wS1aTXv1jyQymWhFyRjfLi5Izh
-	i62sFbeTwcHiKGL6ySUTKHftCyHS9Xl5gEyHsGkS5yRepRsvN9hdbUaSK20YosYkQKxCYxjdKo3
-	mLbg+tCOZZjPMDOw==
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62235315ad.24.1797874552388;
-        Mon, 21 Dec 2026 09:35:52 -0800 (PST)
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62234915ad.24.1797874551701;
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Received: from [192.168.0.195] ([124.123.199.249])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51b5f8sm50448485ad.65.2026.12.21.09.35.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Message-ID: <356eec44-77b0-474f-ab70-56ac01c3ecec@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 23:05:44 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0F11F008B5;
+	Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874599;
+	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OuXUlFIsLxEb7I5FyUeu0yjJQLxMnAvfD4tQ4l2RECDmuoTVJBTnSQmixiOopxaAN
+	 Tpr6CjvNrfs63NyoZj63ypMZRl8AYdlF4oW1ExRLJ/QBPe7gw3QQRjGKl5rWbTYMA4
+	 jWWBeVCItrbjGqvl2SNaWOxk2z+UYNOibNzcUOSBwnjsJT+6FB47n2gWFn6NZgdlof
+	 MCWVKFw47DUvGIG3rBYPTmHvvucRs1347Y+hZClvCIdn5HT1a/1hxkxBtYgt0jVMii
+	 XfrzEFS0/nD40xvIUc6OIcGhBF16qN8V9BDpjT5FGqi7g5wziVMEqnjx6pIkMbyhq7
+	 dlCxVWKx1cZyA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Thierry Reding <treding@nvidia.com>,
+	Sasha Levin <sashal@kernel.org>,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra194
+Date: Mon, 21 Dec 2026 12:01:12 -0500
+Message-ID: <20261221171316.1184659-757-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -116,903 +67,348 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] pwm: qcom: add Shikra PWM controller support
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
- <20261116-pwm_qcom_shikra-v1-2-67ee4553adc5@oss.qualcomm.com>
- <avxh7fQliDF_wCms@monoceros>
-Content-Language: en-US
-From: Taniya Das <taniya.das@oss.qualcomm.com>
-In-Reply-To: <avxh7fQliDF_wCms@monoceros>
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=NZ5zRGD4 c=1 sm=1 tr=0 ts=6b296379 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=/P2AzGli5I2Ihnb2EUehgg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=y9X9Ilh9IBI5kIyrxWEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: WUp4-HNosO2x444E-E5tK4LTQvCnAvEF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXy1lV+5l/bKWG
- jOvXKmn/PGsyeRasjNILRK/wOpLkioKS1UUtlQ4SA1iDJYFOdBhnTG5QPjod7NznuCVxtt5oZTE
- qHzSJKy2uaelGuN9Z/3dimKkIGTQCcQnYP5nsdkntj5+eN8j12QtMXfVdS+mABLa/U7O72pooWs
- CLI4dIxySDjmJcxnSELVW0Kg1nN6GsYKgrIjhj2Y2JptqllNs1M7vJy30Lt3avr3xR6hs1B5++C
- MrwdK8W52QkABAhZEXG+CnWguwqicDyg+Eh+36/O6gw2tj6jROe97zFk45jJvisPGwReomLbWQP
- zSUJeTXhj1l1YdNgH1Out8vO2IZfi0mlXWN3WFl4E/L1YKHpwsMuakMM4ExG3ss/A4ldkAZBuo6
- xejOjqo8ixXWffAeIIR4DaYjHSMfiFqsMtzzyxPYG2exoRE7JGg73UQ1HtZeOcydwJMCLu2Ya8g
- jtEdE/PouzJsGL46/lQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX5uueCwH/Ae4b
- JCFbknvdxn/H6C4EEMTpozv44qAxvFYHILR6ZbZ4uVlK0+XXvbjU53MrdRw9wct54SknZJVDpac
- gG5fEZT08bTstoH7jPOjlAnV5+mZWhE=
-X-Proofpoint-GUID: WUp4-HNosO2x444E-E5tK4LTQvCnAvEF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 suspectscore=0 bulkscore=0
- clxscore=1015 malwarescore=0 phishscore=0 adultscore=0 spamscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210041
 
+From: Thierry Reding <treding@nvidia.com>
 
+[ Upstream commit 7a58d9c9d7c15ec804c7a3cacdc39b6a4b0b93fb ]
 
-On 11/17/2026 8:14 PM, Uwe Kleine-König wrote:
-> On Mon, Nov 16, 2026 at 12:29:49PM +0530, Taniya Das wrote:
->> Add support for the Pulse Width Modulation (PWM) controller on Qualcomm
->> Shikra SoCs.
->>
->> The controller has a shared output-enable register and up to ten frame
->> blocks with independent configuration registers. Model each available
->> frame from its DT child node, and retain the shared AHB and PWM core
->> clocks while an output is active.
->>
->> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
->> ---
->>  drivers/pwm/Kconfig    |  13 +
->>  drivers/pwm/Makefile   |   1 +
->>  drivers/pwm/pwm-qcom.c | 685 +++++++++++++++++++++++++++++++++++++++++++++++++
->>  3 files changed, 699 insertions(+)
->>
->> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
->> index aacd800687e7c98b2272ddb01447356349425032..ae229e922521e97d88610887da5ccb0f7433fbd3 100644
->> --- a/drivers/pwm/Kconfig
->> +++ b/drivers/pwm/Kconfig
->> @@ -566,6 +566,19 @@ config PWM_PXA
->>  	  To compile this driver as a module, choose M here: the module
->>  	  will be called pwm-pxa.
->>  
->> +config PWM_QCOM
->> +	tristate "Qualcomm PWM support"
->> +	depends on ARCH_QCOM || COMPILE_TEST
->> +	depends on COMMON_CLK && HAS_IOMEM && OF
->> +	select REGMAP_MMIO
->> +	help
->> +	  PWM framework driver for the PWM block found on Qualcomm SoCs,
->> +	  which supports multiple PWM frames. Each frame can be
->> +	  configured independently of the others.
->> +
->> +	  To compile this driver as a module, choose M here: the module will
->> +	  be called pwm-qcom.
->> +
->>  config PWM_RASPBERRYPI_POE
->>  	tristate "Raspberry Pi Firmware PoE Hat PWM support"
->>  	# Make sure not 'y' when RASPBERRYPI_FIRMWARE is 'm'. This can only
->> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
->> index 7e2c34cc4f6a955b04edcdd08721264d0d477f2e..a7e0095b573448cb643b19f4da2e6f02ada4bc39 100644
->> --- a/drivers/pwm/Makefile
->> +++ b/drivers/pwm/Makefile
->> @@ -50,6 +50,7 @@ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
->>  obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
->>  obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
->>  obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
->> +obj-$(CONFIG_PWM_QCOM)		+= pwm-qcom.o
->>  obj-$(CONFIG_PWM_RASPBERRYPI_POE)	+= pwm-raspberrypi-poe.o
->>  obj-$(CONFIG_PWM_RENESAS_RCAR)	+= pwm-rcar.o
->>  obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
->> diff --git a/drivers/pwm/pwm-qcom.c b/drivers/pwm/pwm-qcom.c
->> new file mode 100644
->> index 0000000000000000000000000000000000000000..9b15cdcaa5c76a3f2a9d7871b4e12d52cf89610a
->> --- /dev/null
->> +++ b/drivers/pwm/pwm-qcom.c
->> @@ -0,0 +1,685 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + *
->> + */
-> 
-> Please describe the general hardware properties in a "Limitations"
-> paragraph. Look at other drivers for the format and what to mention
-> there.
-> 
+Cooling map nodes should be prefixed with map-, so make the necessary
+adjustments on Tegra194.
 
-Sure, will update in the next patch.
+Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
->> +
->> +#include <linux/bitops.h>
->> +#include <linux/clk.h>
->> +#include <linux/math64.h>
->> +#include <linux/mod_devicetable.h>
-> 
-> Don't include <linux/mod_devicetable.h>. <linux/platform_device.h>
-> already gives you of_device_id, so just drop it.
-> 
+LLM Generated explanations, may be completely bogus:
 
-Sure, will drop it.
+Backport `7a58d9c9d7c1` to the checked-out **Linux v7.3.6** tree. I
+compiled all three affected Jetson board DTBs before and after the
+change. The local thermal-zone schema reported four invalid cooling-map
+names on each original DTB and produced no diagnostics on any patched
+DTB. The decoded trees differed only in those four names. This is a
+verified Device Tree correction for existing hardware, with low
+regression risk.
 
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/of.h>
->> +#include <linux/of_address.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pwm.h>
->> +#include <linux/regmap.h>
->> +
->> +/* Offsets */
->> +#define PWM_TOPCTL0			0x0
->> +
->> +/* offsets per frame */
->> +#define PWM_CTL0			0x0
->> +#define PWM_CTL1			0x4
->> +#define PWM_CTL2			0x8
->> +#define PWM_CYC_CFG			0xc
->> +#define PWM_UPDATE			0x10
->> +#define PWM_RESET			0x18
->> +
->> +#define PWM_FRAME_POLARITY_BIT		BIT(0)
->> +#define PWM_FRAME_ROLLOVER_CNT_BIT	BIT(4)
->> +#define PWM_FRAME_RESET_BIT		BIT(0)
-> 
-> Please add a proper prefix to these defintions. "PWM_UPDATE" sounds much
-> more generic than it is.
-> 
-> Also ideally the bit defintions start with the register name.
-> 
+### Phase 1 — Commit message
 
-Will update the next patch.
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | Subsystem `arm64: tegra`. Action `Fix up`. The stated
+intent is to correct Tegra194 cooling-map node names. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
+| 1.3 Body | The author says cooling-map nodes should use the `map-`
+prefix. The message gives no affected version, runtime symptom, crash,
+or user report. The local schema and validation results establish the
+specific defect. |
+| 1.4 Hidden fix | The naming change fixes a reproducible schema
+violation. Inspection of the thermal driver found no dependency on the
+individual map names that would explain a fan-control failure. |
 
->> +/* All per-frame 16-bit value fields (CYC_CFG, CTL1, CTL2). */
->> +#define PWM_FRAME_VAL_MASK		GENMASK(15, 0)
->> +
->> +/*
->> + * struct qcom_pwm_priv_data - per-compatible hardware description
->> + * @max_channels: number of frames supported by this hardware variant.
->> + * @pwm_reset_support: whether PWM_RESET is implemented, allowing the period
->> + *	to be changed after it has already been set once.
->> + * @pwm_cnt_rollover: whether PWM_FRAME_ROLLOVER_CNT_BIT is implemented,
->> + *	needed so period changes don't get stuck waiting on the counter.
->> + */
->> +struct qcom_pwm_priv_data {
->> +	unsigned int max_channels;
->> +	bool pwm_reset_support;
->> +	bool pwm_cnt_rollover;
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_frames - Information regarding per PWM frame
->> + * @frame_id: Id number associated with each frame.
->> + * @polarity: Current polarity of the particular frame.
->> + * @regmap: regmap covering this frame's own register block. Each frame now
->> + *	owns its own "reg" range in DT, so registers are accessed at their
->> + *	plain offsets within this regmap instead of as an offset into a
->> + *	shared parent regmap.
->> + * @current_period_ns: Current period of the particular frame.
->> + * @current_duty_ns: Current duty cycle of the particular frame.
->> + * @current_freq: Current frequency of frame.
->> + * @freq_set: This bool flag is responsible for setting period once per frame.
->> + * @frame_lock: mutex lock per frame.
->> + * @cnt_rollover_en: This bool flag is used to set rollover bit per frame.
->> + */
->> +struct qcom_pwm_frames {
->> +	u32	frame_id;
->> +	u32	polarity;
->> +	struct regmap *regmap;
->> +	u64	current_period_ns;
->> +	u64	current_duty_ns;
->> +	unsigned long current_freq;
->> +	bool	is_enabled;
->> +	bool	freq_set;
->> +	struct mutex frame_lock; /* PWM per frame lock */
->> +	bool cnt_rollover_en;
-> 
-> Only a single space between type name and member name.
-> 
+### Phase 2 — Diff analysis
 
-Sure, will take care in the next patch.
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | `tegra194-p2972-0000.dts` and
+`tegra194-p3509-0000.dtsi` each change by `+4/−4`, for `+8/−8` total.
+There is one hunk per file. Both edit board data. No function changes. |
+| 2.2 Before and after | Each hunk renames `cpu-critical`, `cpu-hot`,
+`cpu-active`, and `cpu-passive` to their `map-*` equivalents. The four
+`trip` phandles still refer to the same trips, and the respective fan
+state pairs remain `3/3`, `2/2`, `1/1`, and `0/0`. |
+| 2.3 Mechanism | The local `cooling-maps` schema sets
+`additionalProperties: false` and defines map children with
+`^map[-a-zA-Z0-9]*$`. All four original names fail that expression. All
+four replacements match. |
+| 2.4 Quality and risk | The change is minimal. Comparing the complete
+decompiled DTBs confirmed that only the four node names changed per
+board. The compatibility consideration is software or an overlay that
+addresses a node by its old literal path. I found no such reference in
+the searched kernel sources. |
 
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_chip - Information regarding per PWM block
->> + * @regmap: regmap of the shared PWM_TOPCTL0 enable register.
->> + * @frames: structure for all frames of each PWM block.
->> + * @priv_data: per-compatible hardware description.
->> + * @ahb: AHB clock providing access to the PWM block.
->> + * @core: shared clock providing the PWM frame rate.
->> + * @lock: mutex lock per chip (enable/disable path).
->> + * @num_frames: number of frames in each PWM block.
->> + */
->> +struct qcom_pwm_chip {
->> +	struct regmap		*regmap;
->> +	struct qcom_pwm_frames	*frames;
->> +	const struct qcom_pwm_priv_data	*priv_data;
->> +	struct clk		*ahb;
->> +	struct clk		*core;
->> +	/* This lock to be used for Enable/Disable as it is per PWM channel */
->> +	struct mutex		lock;
->> +	u32			num_frames;
->> +};
->> +
->> +static inline struct qcom_pwm_chip *to_qcom_pwm_chip(struct pwm_chip *chip)
-> 
-> If you rename that to qcome_pwm_from_chip it also has the common
-> function prefix.
-> 
+### Phase 3 — Git history
 
-Will take care in the next patch.
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame and first release | On P2972, blame traces the names to
+`cfe3af19d958`, first released in v5.0. On P3509, current-file blame
+points to `1cab0a51f62a`, which moved existing data into the shared
+include in v5.12. Blaming the preceding board file traces the names to
+`3f9efbbe57bc`, first released in v5.9. The schema gained its explicit
+rejection of unmatched children in `e62fc1821363`, first released in
+v6.4. |
+| 3.2 `Fixes` target | No `Fixes` trailer was supplied. Blame and
+release-ancestry checks independently established the provenance above.
+|
+| 3.3 File history | `fe57ff5365c9` previously corrected thermal
+**zone** names. The current checkout still contains all eight old
+**map** names. The more recent board-file history includes interrupt-
+flag and whitespace changes. |
+| 3.4 Author | `MAINTAINERS` lists Thierry Reding and Jonathan Hunter
+for Tegra architecture support. Reding authored the original P2972
+thermal-zone commit and has recent NVIDIA DTS contributions in this
+checkout. |
+| 3.5 Prerequisites | Both local file blobs exactly match the upstream
+patch preimages. The patch applies independently of the other two
+submissions in its series. |
 
->> +{
->> +	return pwmchip_get_drvdata(chip);
->> +}
->> +
->> +static int qcom_pwm_clks_enable(struct qcom_pwm_chip *chip)
->> +{
->> +	int ret;
->> +
->> +	ret = clk_prepare_enable(chip->ahb);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = clk_prepare_enable(chip->core);
->> +	if (ret)
->> +		clk_disable_unprepare(chip->ahb);
->> +
->> +	return ret;
->> +}
->> +
->> +static void qcom_pwm_clks_disable(struct qcom_pwm_chip *chip)
->> +{
->> +	clk_disable_unprepare(chip->core);
->> +	clk_disable_unprepare(chip->ahb);
->> +}
->> +
->> +static int qcom_pwm_calc_frequency(struct qcom_pwm_chip *chip,
->> +				   u64 period_ns, unsigned long rate, u32 hw_idx)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 cycles;
->> +	int ret;
->> +
->> +	/*
->> +	 * PWM client can set the period only once if the HW version does
->> +	 * not support reset functionality.
->> +	 */
->> +	if (chip->frames[hw_idx].freq_set && !chip->priv_data->pwm_reset_support)
->> +		return 0;
->> +
->> +	/*
->> +	 * Number of core-clock cycles in one PWM period. Round down so the
->> +	 * implemented period never exceeds the requested one, as the PWM API
->> +	 * requires. PWM_CYC_CFG holds (cycles - 1) in its low 16 bits, so
->> +	 * cycles is bounded to [2, 65536], i.e. an output frequency from
->> +	 * rate / 2 down to rate / 65536.
->> +	 */
->> +	cycles = mul_u64_u64_div_u64(period_ns, rate, NSEC_PER_SEC);
->> +	if (cycles < 2 || cycles > 65536) {
->> +		dev_dbg(regmap_get_device(frame_regmap),
->> +			"period %llu ns out of range for rate %lu Hz\n",
->> +			period_ns, rate);
->> +		return -ERANGE;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CYC_CFG,
->> +				 PWM_FRAME_VAL_MASK, cycles - 1);
->> +	if (ret)
->> +		return ret;
->> +
->> +	chip->frames[hw_idx].current_freq = div64_ul(rate, cycles);
->> +	chip->frames[hw_idx].freq_set = true;
->> +	chip->frames[hw_idx].current_period_ns = period_ns;
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_get_state(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			      struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	unsigned long rate;
->> +	u32 topctl, ctl0, ctl1, cyc_cfg, cycles;
->> +	int ret;
->> +
->> +	if (!frame->regmap)
->> +		return -ENODEV;
->> +
->> +	/* Both clocks are needed for register access. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto err_clks;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_read(chip->regmap, PWM_TOPCTL0, &topctl);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL0, &ctl0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL1, &ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	cycles = (cyc_cfg & PWM_FRAME_VAL_MASK) + 1;
->> +	state->enabled = !!(topctl & BIT(frame->frame_id));
->> +	state->polarity = (ctl0 & PWM_FRAME_POLARITY_BIT) ?
->> +			  PWM_POLARITY_INVERSED : PWM_POLARITY_NORMAL;
->> +	/*
->> +	 * Round up so re-applying the returned state reproduces the same
->> +	 * register values, since qcom_pwm_config() rounds the period and duty
->> +	 * cycle down.
->> +	 */
->> +	state->period = DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, rate);
->> +	state->duty_cycle = DIV_ROUND_UP_ULL((u64)(ctl1 & PWM_FRAME_VAL_MASK) *
->> +					     NSEC_PER_SEC, rate);
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_config(struct qcom_pwm_chip *chip,
->> +			   u32 hw_idx, u64 duty_ns, u64 period_ns, int polarity)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 ctl1, duty_percent;
->> +	unsigned long rate;
->> +	u64 current_period = period_ns;
->> +	bool clks_enabled = false;
->> +	int ret;
->> +	u32 cyc_cfg;
->> +
->> +	mutex_lock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	if (!chip->frames[hw_idx].is_enabled) {
->> +		ret = qcom_pwm_clks_enable(chip);
->> +		if (ret)
->> +			goto err_unlock;
->> +		clks_enabled = true;
->> +	}
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto out;
->> +	}
->> +
->> +	/*
->> +	 * Set the counter rollover enable bit, so that counter doesn't get stuck
->> +	 * in period change configuration.
->> +	 */
->> +	if (chip->priv_data->pwm_cnt_rollover && !chip->frames[hw_idx].cnt_rollover_en) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].cnt_rollover_en = true;
->> +	}
->> +
->> +	if (chip->frames[hw_idx].freq_set &&
->> +	    chip->frames[hw_idx].current_period_ns != period_ns) {
->> +		if (chip->priv_data->pwm_reset_support) {
->> +			ret = regmap_update_bits(frame_regmap, PWM_RESET,
->> +						 PWM_FRAME_RESET_BIT,
->> +						 PWM_FRAME_RESET_BIT);
->> +			if (ret)
->> +				goto out;
->> +		} else {
->> +			ret = -EINVAL;
->> +			goto out;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_calc_frequency(chip, current_period, rate, hw_idx);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->frames[hw_idx].polarity != polarity) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_POLARITY_BIT, polarity);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].polarity = polarity;
->> +	}
->> +
->> +	ctl1 = DIV_ROUND_CLOSEST(rate, chip->frames[hw_idx].current_freq);
->> +	duty_percent = mul_u64_add_u64_div_u64(duty_ns, 100, current_period / 2, current_period);
->> +	ctl1 = mul_u64_add_u64_div_u64(ctl1, duty_percent, 50, 100);
->> +
->> +	ret = regmap_read(frame_regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if ((ctl1 > cyc_cfg || ctl1 == 0) && duty_ns != 0) {
->> +		dev_err(regmap_get_device(frame_regmap),
->> +			"duty cycle out of valid range\n");
->> +		ret = -ERANGE;
->> +		goto out;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	chip->frames[hw_idx].current_duty_ns = duty_ns;
->> +out:
->> +	if (clks_enabled)
->> +		qcom_pwm_clks_disable(chip);
->> +err_unlock:
->> +	mutex_unlock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_enable(struct qcom_pwm_chip *chip,
->> +			   struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	int ret;
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "enable: hw_idx=%u frame_id=%u\n",
->> +		hw_idx, chip->frames[hw_idx].frame_id);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, val);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = true;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		goto err_clks;
->> +
->> +	return 0;
->> +
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_disable(struct qcom_pwm_chip *chip,
->> +			    struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "disable: hw_idx=%u\n", hw_idx);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, 0);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = false;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_apply(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			  const struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct pwm_state curr_state;
->> +	u32 hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	pwm_get_state(pwm, &curr_state);
-> 
-> Don't call PWM functions from callbacks. pwm_get_state() doesn't take
-> the chip lock, but that's an implementation detail that you shouldn't
-> rely on.
-> 
+### Phase 4 — Mailing-list research
 
-Sure will remove this code.
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+`b4 dig -a` found one revision, v1, posted September 2, 2026 as patch
+1/3. The retrieved thread contains the three submissions and Reding’s
+application acknowledgment. It contains no objection, requested
+revision, or stable nomination. [Original submission and thread](https:/
+/lore.kernel.org/all/20260902144240.766879-1-thierry.reding@kernel.org/)
+|
+| 4.2 Recipients and review | `b4 dig -w` identified Thierry Reding, Jon
+Hunter, and `linux-tegra@vger.kernel.org`. Both listed Tegra maintainers
+were included. The retrieved thread contains no independent review or
+test acknowledgment. |
+| 4.3 Bug report | The commit has no report link or reporter trailer,
+and the original thread describes no field failure. The schema
+diagnostic was independently reproduced locally. |
+| 4.4 Series | Patches 2/3 and 3/3 make analogous changes to Tegra186
+and Tegra210 in separate files. The Tegra194 validation test passed with
+patch 1/3 alone. |
+| 4.5 Stable discussion | The stable-inbox subject query and stable-
+recipient searches returned no matching messages. Direct web access to
+the archive was unavailable, so I also queried it with the public-inbox
+client used by `b4`. No stable-specific rationale was verified. |
 
->> +
->> +	if (state->period &&
->> +	    (state->period != curr_state.period ||
->> +	     state->duty_cycle != curr_state.duty_cycle ||
->> +	     state->polarity != curr_state.polarity)) {
-> 
-> Don't do these checks, the PWM core already handles stuff like that.
-> 
+### Phase 5 — Code semantics
 
-Sure, will take care.
+| Step | Record: finding |
+|---|---|
+| 5.1 Modified functions | None. The relevant consumer is the existing
+OF thermal cooling-map parser in `drivers/thermal/thermal_of.c`. |
+| 5.2 Callers | During thermal zone or cooling-device registration,
+`__thermal_zone_cdev_bind()` invokes `tz->ops.should_bind` for each
+trip. The OF registration code assigns `thermal_of_should_bind()` to
+that callback. |
+| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
+`cooling-maps`. `thermal_of_cm_lookup()` walks its children and reads
+`trip`. `thermal_of_get_cooling_spec()` reads `cooling-device` and its
+state arguments. None of these functions matches the individual child by
+name. |
+| 5.4 Reachability | The Tegra BPMP thermal probe registers the zone,
+and the PWM fan probe registers the cooling device. The naming defect is
+directly observable when validating the board DTB. No unprivileged
+runtime trigger or cooling malfunction was established. |
+| 5.5 Similar patterns | The local Tegra186 and Tegra210 board sources
+also contain `cpu-*` map names. Their separate patches explain the
+series structure. Searches of the Tegra sources, thermal driver, and PWM
+fan driver found the old names only in board declarations. |
 
->> +		ret = qcom_pwm_config(chip, hw_idx, state->duty_cycle,
->> +				      state->period, state->polarity);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to update PWM configuration\n");
->> +			return ret;
->> +		}
->> +	}
->> +
->> +	if (state->enabled != curr_state.enabled) {
->> +		if (state->enabled)
->> +			return qcom_pwm_enable(chip, pwm);
->> +
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_request(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +
->> +	if (!chip->frames[pwm->hwpwm].regmap)
->> +		return -ENODEV;
->> +
->> +	return 0;
->> +}
->> +
->> +/*
->> + * Reset the software state and the frame's own registers (the same
->> + * PWM_CTL0/PWM_CTL1/PWM_CYC_CFG registers qcom_pwm_get_state() reads back)
->> + * to their power-on defaults, and disable an active PWM frame.
->> + */
->> +static void qcom_pwm_free(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
-> 
-> The variable name "chip" is reserved for variables of type pwm_chip. So
-> please use "chip" instead of "pwm_chip" and something else for the
-> struct qcom_pwm_chip variables.
-> 
+### Phase 6 — Applicability to the checkout
 
-Will update the variable name.
+| Step | Record: finding |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both affected files contain all four original names, and
+this checkout’s binding rejects them. |
+| 6.2 Backport difficulty | Clean application. `git apply --check
+--verbose` accepted both hunks. No context adjustment or prerequisite
+commit is needed. |
+| 6.3 Equivalent fix | The original DTBs still produced the diagnostic
+on all three boards. The earlier thermal-zone rename did not resolve
+this map-name violation. |
 
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	bool enabled;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +	enabled = frame->is_enabled;
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (enabled) {
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to disable PWM on free\n");
->> +			return;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret) {
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to enable clocks on free\n");
->> +		return;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL0,
->> +				 PWM_FRAME_POLARITY_BIT | PWM_FRAME_ROLLOVER_CNT_BIT, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CYC_CFG, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->priv_data->pwm_reset_support) {
->> +		ret = regmap_update_bits(frame->regmap, PWM_RESET,
->> +					 PWM_FRAME_RESET_BIT, PWM_FRAME_RESET_BIT);
->> +		if (ret)
->> +			goto out;
->> +	}
->> +
->> +	frame->freq_set = false;
->> +	frame->current_period_ns = 0;
->> +	frame->current_duty_ns = 0;
->> +	frame->current_freq = 0;
->> +	frame->polarity = 0;
->> +	frame->cnt_rollover_en = false;
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	if (ret)
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to reset PWM registers on free\n");
->> +}
->> +
->> +static const struct pwm_ops qcom_pwm_ops = {
->> +	.request = qcom_pwm_request,
->> +	.apply = qcom_pwm_apply,
->> +	.free = qcom_pwm_free,
->> +	.get_state = qcom_pwm_get_state,
-> 
-> I don't accept new drivers with .apply() and .get_state(). Please use
-> the waveform callbacks instead.
+### Phase 7 — Subsystem context
 
-Will move to use the waveform callbacks in the next patch.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The change is confined to arm64 NVIDIA Tegra194 board descriptions. |
+| 7.2 Activity | The last 20 local NVIDIA DTS commits include board
+additions, interrupt fixes, and Tegra194 and Tegra264 updates. The
+directory is active. Blame separately establishes the age of these
+particular mappings. |
 
->> +};
->> +
->> +static const struct regmap_config pwm_regmap_config = {
->> +	.reg_bits   = 32,
->> +	.reg_stride = 4,
->> +	.val_bits   = 32,
->> +	.fast_io    = true,
->> +};
->> +
->> +static int qcom_pwm_parse_dt(struct platform_device *pdev,
->> +			     struct pwm_chip *pwm_chip,
->> +			     struct qcom_pwm_chip *chip)
->> +{
->> +	struct device *dev = pwmchip_parent(pwm_chip);
->> +	struct device_node *np = pdev->dev.of_node;
->> +	struct device_node *frame_node;
->> +	void __iomem *base;
->> +	unsigned long frame_ids = 0;
->> +	int ret;
->> +
->> +	base = devm_platform_ioremap_resource(pdev, 0);
->> +	if (IS_ERR(base))
->> +		return PTR_ERR(base);
->> +
->> +	chip->regmap = devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +	if (IS_ERR(chip->regmap))
->> +		return dev_err_probe(dev, PTR_ERR(chip->regmap),
->> +				"failed to initialise regmap\n");
->> +
->> +	chip->ahb = devm_clk_get(dev, "ahb");
->> +	if (IS_ERR(chip->ahb))
->> +		return dev_err_probe(dev, PTR_ERR(chip->ahb),
->> +				"failed to get ahb clock\n");
->> +
->> +	chip->core = devm_clk_get(dev, "core");
->> +	if (IS_ERR(chip->core))
->> +		return dev_err_probe(dev, PTR_ERR(chip->core),
->> +				"failed to get core clock\n");
->> +
->> +	chip->frames = devm_kcalloc(dev, chip->num_frames,
->> +				    sizeof(*chip->frames), GFP_KERNEL);
-> 
-> I think devm_kzalloc_objs is the right function to use here.
-> 
+### Phase 8 — Impact and risk
 
-Okay, will update in the next patch.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Three DTBs selected by `CONFIG_ARCH_TEGRA_194_SOC`
+consume these files: Jetson AGX Xavier Developer Kit, Jetson Xavier NX
+Developer Kit with SD card, and Jetson Xavier NX Developer Kit with
+eMMC. |
+| 8.2 Trigger | Validating any of the three original DTBs against the
+local thermal-zone binding reproduced the diagnostic. The check requires
+neither Tegra hardware nor a timing condition. |
+| 8.3 Severity | **LOW.** Each original DTB compiled successfully and
+generated one thermal-schema diagnostic listing the four invalid names.
+No runtime failure was verified. |
+| 8.4 Risk–benefit | The benefit is concrete for board maintainers and
+users validating these DTBs. Regression risk is low because the compiled
+cooling properties and the driver’s lookup inputs are preserved. Out-of-
+tree consumers of literal node paths remain unverified. |
 
->> +	if (!chip->frames)
->> +		return -ENOMEM;
->> +
->> +	for_each_available_child_of_node(np, frame_node) {
->> +		u32 n;
->> +		struct resource res;
->> +
->> +		if (of_property_read_u32(frame_node, "qcom,frame-index", &n)) {
->> +			of_node_put(frame_node);
-> 
-> If you use for_each_available_child_of_node_scoped you don't need to
-> care about the of_node_put() calls for earch error path.
-> 
+### Phase 9 — Stable decision
 
-Will remove this implementation.
+**9.1 Record:** Evidence for backporting includes a reproduced local
+binding violation, a clean standalone application, and successful
+before-and-after tests on every affected DTB. The limiting consideration
+is low severity. Hardware fan operation and out-of-tree overlay
+compatibility were not tested, and neither is needed to establish the
+validation fix.
 
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"missing qcom,frame-index property in DT node\n");
->> +		}
->> +
->> +		if (n >= chip->priv_data->max_channels) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"invalid qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		if (test_and_set_bit(n, &frame_ids)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"duplicate qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		chip->frames[n].frame_id = n;
->> +
->> +		ret = of_address_to_resource(frame_node, 0, &res);
->> +		if (ret) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, ret,
->> +					"failed to get frame-%u resource\n", n);
->> +		}
->> +
->> +		base = devm_ioremap_resource(dev, &res);
->> +		if (IS_ERR(base)) {
->> +			of_node_put(frame_node);
->> +			return PTR_ERR(base);
->> +		}
->> +
->> +		chip->frames[n].regmap =
->> +			devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +		if (IS_ERR(chip->frames[n].regmap)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, PTR_ERR(chip->frames[n].regmap),
->> +						 "failed to initialise frame regmap\n");
->> +		}
->> +
->> +		mutex_init(&chip->frames[n].frame_lock);
->> +	}
->> +
->> +	/* The hardware requires all PWM outputs to be disabled at probe. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0,
->> +				 GENMASK(chip->priv_data->max_channels - 1, 0), 0);
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static const struct qcom_pwm_priv_data shikra_pwm_data = {
->> +	.max_channels = 10,
->> +};
-> 
-> As long as there is only a single variant, just hardcode the info here.
-> 
+**9.2 Record:**
 
-Sure, will hardcode it.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | All three compiled DTBs passed
+the targeted thermal-schema check after the rename. |
+| Fixes a real bug affecting users | PASS | The validator identified the
+four invalid names on each affected board before the change. |
+| Fixes an important runtime issue | FAIL | The demonstrated impact is a
+schema diagnostic. No crash, corruption, hang, or hardware malfunction
+was established. |
+| Small and contained | PASS | Eight names across two board files,
+`+8/−8`. |
+| No new features or APIs | PASS | The change corrects existing node
+names and preserves the compiled property values. |
+| Applies to the local tree | PASS | Exact preimage matches and
+successful `git apply --check`. |
 
->> +static const struct of_device_id qcom_pwm_of_match[] = {
->> +	{ .compatible = "qcom,shikra-pwm", .data = &shikra_pwm_data },
->> +	{ },
-> 
-> Drop the trailing comma after the list terminator.
-> 
+**9.3 Record:** The applicable exception is a **Device Tree correction
+for existing hardware**. Ordinary DTB compilation already succeeded. The
+demonstrated improvement is conformance to the binding shipped in this
+tree.
 
-Will take care.
+**9.4 Record:** The verified DT defect, low regression risk, and absence
+of prerequisite changes justify backporting this commit to v7.3.6.
 
->> +};
->> +MODULE_DEVICE_TABLE(of, qcom_pwm_of_match);
->> +
->> +static int qcom_pwm_probe(struct platform_device *pdev)
->> +{
->> +	struct pwm_chip *pwm_chip;
->> +	struct qcom_pwm_chip *chip;
->> +	const struct qcom_pwm_priv_data *priv;
->> +	struct device_node *np = pdev->dev.of_node;
->> +	u32 child_count;
->> +	int rc;
->> +
->> +	priv = of_device_get_match_data(&pdev->dev);
->> +	if (!priv)
->> +		return -EINVAL;
->> +
->> +	/* At least one available frame resource must be described. */
->> +	child_count = of_get_available_child_count(np);
->> +	if (!child_count)
->> +		return dev_err_probe(&pdev->dev, -EINVAL,
->> +				"at least one PWM frame must be described\n");
-> 
-> Error messages start with a capital letter.
-> 
+### Verification
 
-will take care.
+- **Phase 1.** Checked the repository root, Makefile version, `git
+  describe HEAD`, and commit identity. Path-limited subject searches
+  located the upstream commit on `origin/master`. `git show
+  --format=fuller` verified its author, body, and sole trailer. The
+  matching project directory had no memory index.
+- **Phase 2.** Inspected both Git hunks, their blob IDs, and the diff
+  statistics. Read the local map-name expression and its
+  `additionalProperties` constraint. [Thermal-zone
+  binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187)
+- **Phase 3.** Ran line-limited blame on both current files and the
+  P3509 predecessor. Inspected the introducing, move, binding, and
+  earlier zone-rename commits. Used `git merge-base --is-ancestor`
+  against release tags and `HEAD`, path-limited file and author
+  histories, and `MAINTAINERS` to verify release boundaries, local
+  ancestry, and ownership. [Tegra maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:26866)
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then read all four
+  messages in the saved thread. Direct archive web requests failed,
+  including HTTP 403 on the stable search. After correcting an initial
+  client-configuration error, the public-inbox subject search retrieved
+  the original thread and the stable-specific queries returned no
+  matches. [Patch thread](https://lore.kernel.org/all/20260902144240.766
+  879-1-thierry.reding@kernel.org/)
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified the probe, callback assignment, child
+  iteration, phandle comparisons, and state decoding. Searched for
+  sibling declarations and literal old paths. [Thermal core
+  binding](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:906) ·
+  [OF map lookup](/home/sasha/linux-
+  cve/drivers/thermal/thermal_of.c:295)
+- **Phase 6.** Compared `HEAD` blobs with the upstream parent, searched
+  local file history for related fixes, and ran `git apply --check
+  --verbose`. Both preimages matched and both hunks passed. A final
+  scoped `git diff` confirmed the board sources were untouched.
+- **Phase 7.** Inspected the last 20 commits under
+  `arch/arm64/boot/dts/nvidia`, the board model properties, the P3509
+  include sites, and the three configured DTB targets. [NVIDIA DTB
+  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:29)
+- **Phase 8.** Used the checkout’s `dtc` to compile the three DTBs
+  before and after in a temporary directory. Decompiled all six and
+  compared each pair. Normalizing exactly four child names made each
+  pair identical. Ran `dt-validate` with the checkout’s `thermal-
+  zones.yaml` and inspected its output: three diagnostics before, zero
+  after. This test covered the thermal binding. Hardware behavior and
+  external overlays remain unverified.
+- **Phase 9.** Compared those results with the checkout’s stable rules
+  and the requested existing-hardware DT exception. The decision rests
+  on the reproduced validation defect and measured patch scope. [Local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
->> +	pwm_chip = devm_pwmchip_alloc(&pdev->dev, priv->max_channels, sizeof(*chip));
->> +	if (IS_ERR(pwm_chip))
->> +		return PTR_ERR(pwm_chip);
->> +
->> +	chip = to_qcom_pwm_chip(pwm_chip);
->> +	chip->priv_data  = priv;
-> 
-> Single space before = please
-> 
+**YES**
 
-Will take care.
+ arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts  | 8 ++++----
+ arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi | 8 ++++----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
->> +	chip->num_frames = priv->max_channels;
->> +	mutex_init(&chip->lock);
->> +
->> +	pwm_chip->ops = &qcom_pwm_ops;
->> +
->> +	rc = qcom_pwm_parse_dt(pdev, pwm_chip, chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	rc = devm_pwmchip_add(&pdev->dev, pwm_chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	return 0;
->> +}
->> +
->> +static struct platform_driver qcom_pwm_driver = {
->> +	.driver		= {
->> +		.name		= "qcom-pwm",
->> +		.of_match_table	= qcom_pwm_of_match,
->> +	},
->> +	.probe		= qcom_pwm_probe,
-> 
-> Please use a single space before =.
-> 
-
-will take care.
-
-
+diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
+index 5462200f11767..478464464bcba 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
+@@ -2450,22 +2450,22 @@ cpu_trip_passive: passive {
+ 			};
+ 
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
+ 
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
+ 
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
+ 
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
+diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
+index 6f4879c49da24..569d181b2ad2d 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
+@@ -2433,22 +2433,22 @@ cpu_trip_passive: passive {
+ 			};
+ 
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
+ 
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
+ 
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
+ 
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
 -- 
-Thanks,
-Taniya Das
+2.53.0
 
