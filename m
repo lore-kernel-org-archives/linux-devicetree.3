@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885270;
-	b=h3Dv5SMEUFDWF3HwDZ/hMJZYvRnEDFObkqWA2E+b6nDtsagHzm+R0u66m6lJfpmUWD0s
-	 HoKu7jMK2Aj/GxJTPboKgOikzTUr3uDNPioiGTEx4SllryF3y+BslURzU8OR3rnyfYqht
-	 8knL3TGvKEVLtwHiuSZBwV5uYdGZaLPduJzxBMLDFOQQBr2ExlRuDnZ26H3LR5tmKyi8v
-	 kH/QdEN8lJ3MIDJGaeTGnRS4gzXAQTiwkUCJPFNYZMxPynNTJ2abU3NqL2Evgkn5mwuxU
-	 0q9pNPltpBtx9H68LCHXQ2a8uruPu6w3JMYEl7zn04SZ4h3PmtpXGfAtaSpMJDVn+9w==
+	t=1797885731;
+	b=dIMfV5W4/3c5vZXwUI3nM6ofGee5/1PFGUfrFdsMljS0PyHgVtWalp2NTLs7aLxay3dz
+	 2yBvCyk2e/e/wjEGchiYThAkvItXL0Mc8bXsFshdLwG71iSTaHD/i0WwlogR+WNUnHegs
+	 NHGqCmIcOnMnqjiF3+TTzTaoMZfxGdJBnZhx5RxLJvaJRB70inDDzzFDFOfvBm/GZOpAC
+	 LE/nUXZiKO6CV3H7wazbV+nv/7jqCNMluEf84/KDZiI8yQZHrDxtCl/zzYX1epeBYkuTf
+	 xtOlJ8YGX35YhCIT+N/j01Gn3l/BHa54IAFd0yWzo0+b0GRvwfZENSjpNTXRGnZcu2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885731;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PFepSEYhGfjG70JER8wpGd0WcdsCJRXbhjckp522ZrU=;
-	b=RDw/caqouBqLzLWRdqkSJRSdgJboxcEEy6+i8Z1IT3MEKebWGR+6RANeyPn3RFmAt7VI
-	 Teum0ZU6BYJGrjPvDbUg5CZ/tX3Og3KacnBG+T+2hFBLAc+FtywVagIvcfAo/LhUvlTmK
-	 3/c+waG1zl4WIX/Ty5C41n8X/7v/I3gJ9Gf30KWPtkcefaaAn8viOI1xlhTmLNUeFbHlf
-	 jW57K8WpUZW3I5YS0hI+06UawbIbUY5Uj3vFLq+zvPof5yEhfi90urZUMUsJhGRffk8JG
-	 5wd+vImOWeHDUcqo3FgHCmFog/esp5V7M8OPxaWuL9VQmppuSeZSdl8oDOVzXXuPkGQ==
+	bh=W9qAOWwjnBZQNDHdA9bWm8IPH1HoDVAYuAItqXrvK9k=;
+	b=5rM247IIcmSzcVomd7NIFaZwOa+R8C4oTRusnhDCsoxXmUzfueodPmLIh7xTDb6kPMEs
+	 uM3C2bgoPkoitjd+f8AF2rMhIhgRPLuSb211Z7UOrV+gtFigLU9iQ1bKTtrzti7BLrXVc
+	 r7N/4ZKBvhFnj6UUdaOD8dc+cuTrjhEsRuBQRMCW6gjYA5qJ0U8BbPux93T4wgchgTqXh
+	 Qp3cMXn8BwakYP8vVc5X6AoiUHIs+zUneTMcyr4hlT9S/gskGY/1FHbIPAnzRFfz4NfMF
+	 MywB431jdr/HdFE6Ai/beod1qBbKqPKqxJPzBgF3y9i0H9YAMw1CHNSfdK9jMfRb2fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H33S+7ak;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqP93Ekz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619A7606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD95606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 20:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H33S+7ak
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 064D21F000D9;
-	Mon, 21 Dec 2026 20:34:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqP93Ekz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50FEE1F000DA;
+	Mon, 21 Dec 2026 20:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797885270;
-	bh=PFepSEYhGfjG70JER8wpGd0WcdsCJRXbhjckp522ZrU=;
+	s=k20260515; t=1797885731;
+	bh=W9qAOWwjnBZQNDHdA9bWm8IPH1HoDVAYuAItqXrvK9k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H33S+7akMUoQF083hZZ/9slkbsgYms4xEb36Zc5rPUcxyt/xUHxexPcT2CBSxV/Dz
-	 dtRwPqR91ojppIoYGSHJSr35cmpOg6fVVLXtLwLnjexqgF1KISnT+5tymwze2KpDOb
-	 cT9uel5XWzRm3CL4jUmXTdBOFHNPsLigXuT6Ykb48H13aNtqHhNNG/wtb/w0uZxIek
-	 PCVRqAf91bSdgbmHujtyhXhCPtFEYzBNzVJOSTa4FpY/ODVhL33slKGFDav7TJLT0+
-	 X/Xmw9y85O9I4d8Ep60zmnZf1K1HsRlP/IKWQSZSpsFrXzbqWhLoLsUplrbe7iUbi+
-	 oeDA15c73/YfA==
-Message-ID: <sashiko-outbox-283271@kernel.org>
+	b=jqP93Ekz/8cqIjXse++80ddU9BeHw2C+RD1ffrlEliFQ11vgV0fIzz75SJ+Shyml+
+	 +dDUYNRZJSF+hTTNhox50FqNi8UkK+gaaKur4UFv0EvlR8kywLr5EPFynUgj17ny2w
+	 tF1RITnTH9ATto0pXlkLRli4WK2m8Be+kUf4kh3yJF/Dd2lHH7Q/HTbpdDQuhcWX2q
+	 zdA0OsoSVYrCYR5cXYmZVAkBoZWXVQ5zob5nVu7NyPoA5eaIc1GXMvJsiwFTl3gm7t
+	 ewWKFRZRfaQ1kcpbD27OX4A+JrRhHogZ0ZRvqSb8xHWgQa+u1UA3a4Ogr5ZD0NwJos
+	 DIgkZX3x/VKFQ==
+Message-ID: <sashiko-outbox-283284@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] drm/panel: Add LG LH500WX1-SD03 panel driver
+Subject: Re: [PATCH v4 4/5] arm64: dts: exynos: Add initial support for
+ Exynos5515 SoC
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261222-lg-lh500wx1-panel-v2-2-6d3c57df97a5@gmail.com>
-References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
- <20261222-lg-lh500wx1-panel-v2-2-6d3c57df97a5@gmail.com>
+To: "Aiden Isik" <aidenisik@member.fsf.org>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-for-next-lucky7-v4-4-53db140646c2@member.fsf.org>
+References: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
+ <20261221-for-next-lucky7-v4-4-53db140646c2@member.fsf.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -60,130 +61,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:34:29 +0000
+Date: Mon, 21 Dec 2026 20:42:10 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/panel: lg_lh500wx1_probe() drops power-supply breaking
-  existing DTBs
-- [Medium] drm/panel: lh500wx1 clock change triggers Tegra DSI clkpre
-  underflow
-- [Low] drm/panel: migrating lg,lh500wx1-sd03 drops ARM defconfig
-  support
+- [Medium] clk: samsung: exynos5515: CMU_PERI muxes bypass CMU_TOP
+  dout/gout clocks
+- [Low] arm64: dts: exynos: use generic clock-* node name for exynos5515
+  oscclk
+- [Low] arm64: dts: exynos: use GIC_CPU_MASK_SIMPLE(2) for dual-core
+  timer PPIs
 --
 
-commit a1e2ea6e43b4a20a281c79748dd924ae4f017016
-Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
+commit dde442dc4c491fa3ba6ef01546b5d1688f3e7a1e
+Author: Aiden Isik <aidenisik@member.fsf.org>
 
-drm/panel: Add LG LH500WX1-SD03 panel driver
+arm64: dts: exynos: Add initial support for Exynos5515 SoC
 
-This commit adds a dedicated MIPI-DSI driver for the LG LH500WX1-SD03
-panel with its initialization sequence, power supplies, and reset GPIO,
-and removes its entry from panel-simple.
+This commit adds the initial device tree source for the Samsung Exynos5515
+SoC, describing its two Cortex-A55 CPUs, GIC, generic timer, ChipID, and
+CMU_TOP, CMU_PERI, and CMU_FSYS clock controllers.
 
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 40d186d41eae7..30e62f70ff159 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -598,6 +598,18 @@ config DRM_PANEL_LG_LH400WV3
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called panel-lg-lh400wv3.
-> =20
-> +config DRM_PANEL_LG_LH500WX1_SD03
-> +	tristate "LG LH500WX1-SD03 DSI panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on BACKLIGHT_CLASS_DEVICE
-> +	help
-> +	  Say Y here if you want to enable support for the LG LH500WX1-SD03
-> +	  5.0" 720x1280 MIPI DSI panel found in the NVIDIA SHIELD Portable.
-> +
-> +	  To compile this driver as a module, choose M here: the module will
-> +	  be called panel-lg-lh500wx1-sd03.
-> +
->  config DRM_PANEL_LG_SW43408
+> diff --git a/arch/arm64/boot/dts/exynos/exynos5515.dtsi b/arch/arm64/boot=
+/dts/exynos/exynos5515.dtsi
+> new file mode 100644
+> index 0000000000000..ea70a45bfa50b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/exynos/exynos5515.dtsi
+> @@ -0,0 +1,178 @@
+
+[ ... ]
+
+> +	oscclk: osc-clock {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-output-names =3D "oscclk";
+> +	};
 
 [Severity: Low]
-Should CONFIG_DRM_PANEL_LG_LH500WX1_SD03 be enabled in
-arch/arm/configs/tegra_defconfig and arch/arm/configs/multi_v7_defconfig?
+Should this node use a generic clock-* name such as clock-oscclk or
+clock-osc?
 
-Both defconfigs enable CONFIG_DRM_TEGRA=3Dy and CONFIG_DRM_PANEL_SIMPLE=3Dy,
-which previously covered lg,lh500wx1-sd03.  Because this commit removes
-the panel-simple entry and leaves the new Kconfig option disabled by
-default, kernels built from those defconfigs or updated with olddefconfig
-will no longer bind a panel driver, leaving output->panel NULL in
-tegra_dsi_host_attach().
+fixed-clock.yaml marks node names that do not match
+^clock-([0-9]+|[a-z0-9-]+)$ as deprecated, and generic node names are
+required for new device tree sources.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c b/drivers/gpu=
-/drm/panel/panel-lg-lh500wx1-sd03.c
-> new file mode 100644
-> index 0000000000000..fbe5cef784076
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-> @@ -0,0 +1,223 @@
-
-[ ... ]
-
-> +static const struct drm_display_mode lg_lh500wx1_mode =3D {
-> +	.clock =3D (720 + 12 + 4 + 112) * (1280 + 8 + 4 + 12) * 60 / 1000,
-> +	.hdisplay =3D 720,
+> +		cmu_peri: clock-controller@10030000 {
+> +			compatible =3D "samsung,exynos5515-cmu-peri";
+> +			reg =3D <0x10030000 0x10000>;
+> +			#clock-cells =3D <1>;
+> +			clocks =3D <&oscclk>,
+> +				 <&cmu_top CLK_DOUT_CMU_PERI_BUS>,
+> +				 <&cmu_top CLK_DOUT_CMU_PERI_IP>,
+> +				 <&cmu_top CLK_DOUT_CMU_PERI_UART>;
+> +			clock-names =3D "oscclk",
+> +				      "bus",
+> +				      "ip",
+> +				      "uart";
+> +			samsung,sysreg =3D <&sysreg_peri>;
+> +		};
 
 [Severity: Medium]
-Does lowering .clock from 67000 kHz to 66347 kHz trigger an underflow
-in Tegra's DSI D-PHY timing programming on tegra114-roth?
+Do the CMU_PERI user muxes in clk-exynos5515.c match the CMU_TOP divider
+clocks wired here?
 
-At 66347 kHz with 4 lanes and RGB888, tegra_dsi_encoder_atomic_check()
-computes plld as 399 MHz instead of 402 MHz.  That rounds state->period
-from 2 ns to 3 ns and raises the byte-clock period passed to
-tegra_dsi_set_phy_timing() from 16 ns to 24 ns.
+drivers/clk/samsung/clk-exynos5515.c:
+PNAME(mout_pll_peri_bus_user_p)		=3D { "oscclk",
+					    "mout_cmu_peri_bus" };
+PNAME(mout_pll_peri_ip_user_p)		=3D { "oscclk",
+					    "mout_cmu_peri_ip" };
+PNAME(mout_pll_peri_uart_user_p)	=3D { "oscclk",
+					    "mout_cmu_peri_uart" };
 
-Because mipi_dphy_timing_get_default() fixes timing->clkpre at 8 ns,
-DSI_TIMING_FIELD(8, 24, 1) evaluates (DIV_ROUND_CLOSEST(8, 24) - 1) &
-0xff.  That programs 0xff (256 byte-clock cycles, about 6.14 us) into
-the T_CLK_PRE field of DSI_PHY_TIMING_2 instead of 0.
+Because CCF resolves these mux parents by name rather than by the DT
+phandles, CMU_PERI clocks bypass the CMU_TOP gates (gout_cmu_peri_*) and
+dividers (dout_cmu_peri_*).  That produces wrong clock rates for CMU_PERI
+consumers and leaves gout_cmu_peri_ip and gout_cmu_peri_uart with no
+children, so clk_disable_unused() can gate them off at late boot.
 
-Keeping .clock at 67000 kHz, or fixing the clkpre/DSI_TIMING_FIELD
-calculation in drivers/gpu/drm/tegra/ first, avoids this regression.
+Either clk-exynos5515.c should parent those muxes to
+dout_cmu_peri_{bus,ip,uart}, or if the hardware bypasses them, cmu_peri
+should reference the corresponding mout clocks instead.
 
 [ ... ]
 
-> +static int lg_lh500wx1_probe(struct mipi_dsi_device *dsi)
-> +{
-> +	struct device *dev =3D &dsi->dev;
-> +	struct lg_lh500wx1 *priv;
-> +	int ret;
-> +
-> +	priv =3D devm_drm_panel_alloc(dev, struct lg_lh500wx1, panel,
-> +				    &lg_lh500wx1_panel_funcs,
-> +				    DRM_MODE_CONNECTOR_DSI);
-> +	if (IS_ERR(priv))
-> +		return PTR_ERR(priv);
-> +
-> +	ret =3D devm_regulator_bulk_get_const(dev, ARRAY_SIZE(lg_lh500wx1_suppl=
-ies),
-> +					    lg_lh500wx1_supplies, &priv->supplies);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "failed to get supplies\n");
+> +	timer {
+> +		compatible =3D "arm,armv8-timer";
+> +		/*
+> +		 * Non-updatable, broken stock Samsung bootloader does not
+> +		 * configure CNTFRQ_EL0
+> +		 */
+> +		clock-frequency =3D <26000000>;
+> +		interrupts =3D <GIC_PPI 13
+> +			     (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 14
+> +			     (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 11
+> +			     (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 10
+> +			     (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
+> +			     <GIC_PPI 12
+> +			     (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>;
+> +	};
 
-[Severity: Medium]
-Does dropping power-supply break existing NVIDIA SHIELD Portable DTBs?
+[Severity: Low]
+Should these timer PPIs use GIC_CPU_MASK_SIMPLE(2) instead of
+GIC_CPU_MASK_SIMPLE(8)?
 
-Existing DTBs and arch/arm/boot/dts/nvidia/tegra114-roth.dts at this
-commit bind vdd_lcd through power-supply, where vdd_lcd has
-regulator-boot-on without regulator-always-on.  Because this probe only
-requests vdd and vcc, the regulator core substitutes dummy regulators.
-
-With vdd_lcd left unclaimed, regulator_late_cleanup() disables
-vdd_lcd_1v8 at late init, cutting 1.8 V logic power to the panel and
-breaking display output.
-
-Note that commit "ARM: tegra: roth: Add panel reset GPIO and power
-supplies" later in this series updates the in-tree DTS to provide
-vcc-supply and vdd-supply, but that does not preserve backwards
-compatibility with existing DTBs or bisectability at this commit.
+Exynos5515 only has two CPUs (cpu0 and cpu1), and arm,gic.yaml defines
+bits [15:8] of the third interrupt cell as the mask of CPUs to which each
+PPI is wired.  Linux masks these bits out in irq-gic.c, but
+GIC_CPU_MASK_SIMPLE(8) misdescribes the hardware as having 8 CPUs in the
+device tree ABI.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-lg-lh500wx=
-1-panel-v2-0-6d3c57df97a5@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-for-next-l=
+ucky7-v4-0-53db140646c2@member.fsf.org?part=3D4
