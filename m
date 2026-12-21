@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=142.132.176.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861482;
-	b=ynZYFyxys44VLLjJOFB2naq6Ir6f8d2wIA5JGTMXVD78uyr5YMCCWXMDKRR3NFRcNBFR
-	 X+xS3R8kpOzeGpcSBNhwVq/ZWizezPtscFihGeylxT+j/1m+dJM+biPdrYMfpkusaO3z0
-	 A7VmbVZMZI92YhFxT9gpi4Hu4gJ/k5SZRZXtCXupu6F+wPYkNPwRVV0S8c48wDbqRI7en
-	 mSLSmHe0/cdlYBuj0BITwT+gtdti7zePuBFX0YsmGPmU54dHi+jPXrsLaWZaWrt12Fm/R
-	 9z74xXqBTk0QbF+HnnlHVuRhZ5pB8PR27KRbkDVcEp+Sol8HWzJLNQqHaqqppGDBMEQ==
+	t=1797861570;
+	b=2GwQex07mf/hHKRdeEfe1WaHqhacuUz3mdy3BhX9d9df79H0Kmf0oXNGru35f7HBQvNz
+	 m0rUaQXlpGCu/upxz3tIkm/GJpOj3RABSPhLg3dWxAgOrY1mmhDT0h21vm+u8X+/KvyWa
+	 ZV5/N1ahLbKm9UhF36wf6Yc7HcqRiNqDZ4m018Lh9mn8nwY2+SONzjBmuqxiYDMfzd+Qz
+	 QakBfWxXbgSbU+YMghhKML02j4la0ng8BUEjw8gE+nRARPVm40tcGOM7HFPiE7fW76xiV
+	 snHwYv1+tixy2GH0uo9roWy5GdBgKGqEsCkmlFE3QiP1cLEgHv2J3FlUoEuC6FCof8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861482;
-	h=DMARC-Filter:Received:DKIM-Signature:From:In-Reply-To:Content-Type:
-	 References:Date:Cc:To:MIME-Version:Message-ID:Subject:User-Agent:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=+Xf1/30sFcai7oaCDifpab5tLJs/rTQRgXid5VhJl2Q=;
-	b=NRHl7t8HyAeTjaQaxkaMVEgsTSyof5zoMosRyBK2PSwYKoIBR4Lo7dbSWFLE9DE1d5Yl
-	 V+sX7gXkP1hVLWW8Wpr9xACCG8Yz5rFlMB/ZOfrYwBYkM4Si0Y6azY0wg+Y+Ow652Cege
-	 wrOHpV4u1vCSXpBLeuQdtnrVa1cxAgozFbdhtGfLEoNQUDsYF5laHNC4BxksrKAQLFUPE
-	 0W2fk5Pk+ytq4iIQQuQAmyeZRjh57WI7Hn/NMkieVBzGy1ce1VHxzZhxyMnOJtAJeSQw0
-	 1GDAYsi6wwOpCYnd6CCO6alHoFj0U5/wmcYKHQFOdxlPsUHAd84K4nNZcNw8m4swCiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
+	b=jEHmAk5nr1MA9iN7m/NiFJJhJ5jsCN6SFCKhwo61SS68IuNOKioemF8IqFaXKd/FIYUG
+	 vAjaHDTv5NX0CNhB3mB4bvx+u6425HFErsw+C2BBtpHWRX7NzhKBc1gkVld5wSNavuJHp
+	 +7kiEtdzlGf/ibKPvHwFDvn8pIbQQVCv0zv0+x6R4dorhzXBYujaAU0oeUP2eXr5K4DYA
+	 8MO+2uCXWoTOKY1HHSw3fxVnFyn2xJmyk/kXJo2ze+J9T4pLHUNIWIG5kG1NP7IXoEbQr
+	 8I1EAzt5gD+rRhmqcvjXctXMqgkAg1gHW2NGJCiQKkVYgPOqxMok9SiqL3JnTs8hRmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=manjaro.org;
-	spf=pass smtp.mailfrom=manjaro.org;
-	dkim=pass header.d=manjaro.org header.i=@manjaro.org header.a=rsa-sha256 header.s=dkim header.b=Km4nkLwH;
-	arc=none smtp.remote-ip=142.132.176.110
-Received: from mail1.manjaro.org (mail1.manjaro.org [142.132.176.110])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=WE2MK1E6;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03731606A31A;
-	Mon, 21 Dec 2026 13:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03731606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manjaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manjaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81CA606A336
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:59:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81CA606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=manjaro.org header.i=@manjaro.org header.a=rsa-sha256 header.s=dkim header.b=Km4nkLwH
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPA id 783DE3F15E;
-	Mon, 21 Dec 2026 14:57:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=manjaro.org; s=dkim;
-	t=1797861473; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=+Xf1/30sFcai7oaCDifpab5tLJs/rTQRgXid5VhJl2Q=;
-	b=Km4nkLwH4oXoUpHKj4xsrsRJ66OHq4LwzLm8J8h7NyLTcM684k/Qm9Ou6D2NnoRyXOwrDo
-	LIYLeAxmzgTkt5HKnn54PPhq1g0pkfz2sZYdsNZdR3kVejkDJOxHoRG28jrZBWcBPOCQdW
-	+ZJ7sdayWoOlIu2EW88cyQL5W4ELO3Q7zYcibGA0Sg/8YeeW0YbcaYQGKDcPy5IOgybyDH
-	Kznmuq9mvjlbt5u+fgfz/vhSF0tYe4PlwKdSC5WPSM98yxzjjZ4bwTgTHhPGNvzXuSXudM
-	M4C0wq2xttj0vNVT3vv81oRu2t769Nv7RF4RCQJgcZ+wzDqMVbFiBMBiqC4tkw==
-From: "Dragan Simic" <dsimic@manjaro.org>
-In-Reply-To: <20261221115714.99826-3-midgy971@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-References: <20261221115714.99826-1-midgy971@gmail.com> <20261221115714.99826-3-midgy971@gmail.com>
-Date: Mon, 21 Dec 2026 14:57:51 +0100
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, "Heiko Stuebner" <heiko@sntech.de>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Chaoyi Chen" <chaoyi.chen@rock-chips.com>, "Jonas Karlman" <jonas@kwiboo.se>
-To: "Midgy BALON" <midgy971@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=WE2MK1E6
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso2138932a12.1
+        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:59:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797861567; x=1798466367; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
+        b=WE2MK1E6eck03VcMUVce2Hgep4fkQeQHLQivmfEYvMe4Tf8/cebDYR5m/ifG32dGoe
+         8bYs+NW9vlnIoFx7N7ZUZgynAtwy8EyRABPmqmV6L3t+Cz2pXZa7Z6eTOuybxHo1V1zr
+         IieQ9AXiAMRm/srWFKDZmyuZsZmf8C2b/FrN7xotcsp7V5LrO91nqpcKDwcjF/VX5bik
+         xUD8t1lRTZ3eqFOPVQkb2SMEIc6hqbWmC722K5gqCBn2nScq+/RItuafT1jaqg0QrB+M
+         Mldw6bUrpYrAqqPRLWumYY3rlWSdvjBXOwSgZxX7zKW5vbKybl4Q/U2raxa6SjblGe80
+         A4bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797861567; x=1798466367;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1ez/C7Y8rQWKx69AxLA9LT5x5S0Ioz9uv79uHERkjCA=;
+        b=skmOiUoEomxFvGClF/4UXnhxWgtH4eeCrmdCOhjIDXfeVck3AQ3Hgi046CGr2kXUyT
+         dx7hkc8YvRf+h18dqm2d++CKtbnYGRGehk8JQd7HoiwXQr/W9exrZk83OE/Yf/c/P+iq
+         GUcGRCcKkwlk+dUHS15R6Sm5DomY59V4gGHb2QJJWJ/CpbQzTNkbXlubgw4L4C/b84V9
+         DPXwN3wiNCfn8VXurQrlSlYV7PWx5AZi4wFxsMBz98E0CPALGocxUyYgwp6fL7+DIfDo
+         t99gcMMzy1RN1vg4/QEmdJ+eHWCuXaKZ86xyiu/7hHp3LmZHCsh07K+JzOQLCFL12/Nu
+         BGMw==
+X-Forwarded-Encrypted: i=1; AL+hErGzCRHT+UvOhzCxez1Am6FC8K5quUoKTW/OlX3gUWkzN2kf4flGNsGw79q9PYyddbQ1A1XSWJYfCjmR@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJKedUmX8Rx6QgGp5TM6SeEumwCHXvAvrEGatQ3ctoAvQGbzyy
+	VG4xXOHctXFSe3hpf086yONG8horWvBl0UipamGfuJijFbcW5RnB4qW7K/DJErErj9w=
+X-Gm-Gg: AZFdTZfwSm/AJU3+zFb0IiX04/4CEeaezhX9WoD5R3zwHOhUlUecvzTQib2+EjUXDva
+	bbXCqas/2yqs8ppR9R9Un3uotJfXcd2Y3JVfX+OKKelQOM0kLOwSxrMHud4RgkTRttPXnxWYsXD
+	aLHgF5d2+t7t02r6pIT72S41sqGwV5r8xSqCYq4IJ0SsAPd2UBmnjLRjcImIiMpce11LIcQYPNJ
+	uBVFomK843IIu1TDvSO3MZMkmpMDzEwtmN9N4qPTJp00nyRdaGu/X+IA4iBDCy7sv8enVwIbhjk
+	Ljo44bPHQFR1HKz/MXFSd+Jz11RRUHYuA/RX0t46kqfs0saf/b6iQuGOLDB05Q05RWaGX6aQgm9
+	GmQ66NEtd7eB7fmg9618CYgTQy2tHJk1+Wp9JZVexWfPjhPE5P0fPzp8DgHQBqKX6+fNJiEtGL9
+	bOfjy3s4ZG5SVEl45LD6S3n6vG/whz3lnRnqhXr6sbw8IR8gmMD04vLeoy4zeTbguDVx24FHBYe
+	M+5riFzAbpwtlp9LnnSwu1zG+WW2LjOAuMoF7yRU6PcnqgXh0cYU3BJetCm+ZgQaQ0SCGJrZKo1
+	L3CcCO7Vf5lycMppL0H1pDmRzpT4pSZ5oc1r3hAadAIfkxdVULTMTFVNPcAJ6oYHBpRntGZwF+I
+	iYtAUtabAMk/GWbDj9XM=
+X-Received: by 2002:a05:6402:52d8:b0:6d2:3db4:130e with SMTP id 4fb4d7f45d1cf-6d23db470a0mr223172a12.20.1797861567182;
+        Mon, 21 Dec 2026 05:59:27 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60cd2sm1797648a12.11.2026.12.21.05.59.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:59:26 -0800 (PST)
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -59,126 +88,123 @@ List-Subscribe: <mailto:devicetree+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <e1a31f6b-4c24-3202-7256-36e02cbc17ed@manjaro.org>
-Subject: =?utf-8?q?Re=3A?= [PATCH v11 02/05] =?utf-8?q?arm64=3A?==?utf-8?q?_dts=3A?=
- =?utf-8?q?_rockchip=3A?==?utf-8?q?_rk356x=3A?= Add the NPU and its IOMMU
-User-Agent: SOGoMail 5.12.12
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: None
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 14:59:26 +0100
+Message-Id: <DNQGQHK24WB1.1R5DIY5NPPJLQ@fairphone.com>
+Subject: Re: [PATCH 2/8] arm64: dts: qcom: pmk8350: Add clkdiv node
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
+ <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio"
+ <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Dmitry Baryshkov"
+ <lumag@kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Robert
+ Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+Cc: <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
+ <20261218-px8618-v1-2-ec6569ea3b1c@fairphone.com>
+ <c43cb8fc-5cfb-4237-8746-4d5ae7cb6389@oss.qualcomm.com>
+ <DNQEVQQ2WN1A.LVM12XUTHJ08@fairphone.com>
+ <54e83019-096f-4b15-9710-31b92025b8f8@oss.qualcomm.com>
+ <DNQFJY8OHF50.3G4H13IE2ZM6M@fairphone.com>
+ <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
+In-Reply-To: <0813f42d-5cd9-4e30-9216-dc5765da00ef@oss.qualcomm.com>
 
-Hello Midgy,
+On Mon Dec 21, 2026 at 2:54 PM CET, Konrad Dybcio wrote:
+> On 12/21/26 2:03 PM, Luca Weiss wrote:
+>> On Mon Dec 21, 2026 at 1:35 PM CET, Konrad Dybcio wrote:
+>>> On 12/21/26 1:32 PM, Luca Weiss wrote:
+>>>> On Mon Dec 21, 2026 at 1:29 PM CET, Konrad Dybcio wrote:
+>>>>> On 12/18/26 5:39 PM, Luca Weiss wrote:
+>>>>>> Add a node for the DIV_CLK1 block found on the PMK8350. This clock
+>>>>>> output can be muxed on GPIO_01 (special function 1) or GPIO_03 (spec=
+ial
+>>>>>> function 2).
+>>>>>>
+>>>>>> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>>>>>> ---
+>>>>>>  arch/arm64/boot/dts/qcom/pmk8350.dtsi | 10 ++++++++++
+>>>>>>  1 file changed, 10 insertions(+)
+>>>>>>
+>>>>>> diff --git a/arch/arm64/boot/dts/qcom/pmk8350.dtsi b/arch/arm64/boot=
+/dts/qcom/pmk8350.dtsi
+>>>>>> index 565752af2204..b846af3f5ec3 100644
+>>>>>> --- a/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>>>> +++ b/arch/arm64/boot/dts/qcom/pmk8350.dtsi
+>>>>>> @@ -68,6 +68,16 @@ pmk8350_adc_tm: adc-tm@3400 {
+>>>>>>  			status =3D "disabled";
+>>>>>>  		};
+>>>>>> =20
+>>>>>> +		pmk8350_clkdiv1: clock-controller@5e00 {
+>>>>>> +			compatible =3D "qcom,spmi-clkdiv";
+>>>>>> +			reg =3D <0x5e00>;
+>>>>>> +			#clock-cells =3D <1>;
+>>>>>> +			/* 'clocks' need to be set to XO (rpmcc/rpmhcc) in the consumer =
+*/
+>>>>>> +			clock-names =3D "xo";
+>>>>>
+>>>>> I think we can skip the -names here in bindings
+>>>>>
+>>>>>> +			qcom,num-clkdivs =3D <1>;
+>>>>>
+>>>>> This should be a hardware fact (# of instances of this block)
+>>>>
+>>>> Are you suggesting to update the bindings and driver? Both are a
+>>>> requirement by bindings+driver currently.
+>>>
+>>> We can surely drop the -names requirement (as it doesn't impact
+>>> anyone) and use index-based lookup (since there's only one input
+>>> clk that's trivial)
+>>>
+>>> For the other property, it seems like there are no in-tree users
+>>> of this anyway, so perhaps we should just add another compatible
+>>> (pmk8350-spmi-clkdiv or what have you) and not require it there.
+>>=20
+>> Looking at the .FLAT file for pm8150 (which has DIV_CLK1 0x5b00 and
+>> DIV_CLK2 0x5c00), I think it would even be reasonable to have two
+>> devicetree nodes for it, as it's probably just hardware copy-paste. And
+>> I'm guessing they're just completely indepent clocks with no need to
+>> manage two clocks from within the same driver.
+>
+> Indeed it seems like an exact copy
+>
+>> Or otherwise have it like the PMIC GPIO driver, a one-line compatible
+>> entry that defines the number of GPIOs on a given PMIC. We could have
+>> the same here.
+>
+> I can't really decide here.. maybe it's 51/49 for separate nodes..
+> unless someone else has some meaningful argument
 
-On Monday, December 21, 2026 12:57 CET, Midgy BALON <midgy971@gmail.com=
-> wrote:
-> The RK3568 has an NVDLA-derived NPU at fde40000 with its own IOMMU at
-> fde4b000. Add both nodes (disabled by default) and the NPU power-doma=
-in
-> child under the PMU power-controller, in its own VD=5FNPU group.
->=20
-> The nodes live in rk3568.dtsi rather than rk356x-base.dtsi: the other
-> SoCs sharing that base (RK3562/RK3566/RK3566t) have no NPU, and would
-> otherwise inherit the (disabled) nodes.
+That's for the binding folks to decide then..?
 
-The RK3566 also has an NPU, which is described in the RK3566 datasheet =
-and
-in the RK3566 hardware design guide, which can both be found online as =
-PDF
-files.  Thus, a different approach is needed while adding these nodes, =
-until
-this applies only to the NPU variant that's found in the RK3568.
+>
+>> Most PMICs seem to have DIV_CLK1 only also.
+>
+> Yeah I was surprised to see that too
 
-The NPUs found in the RK3566 and in the RK3568 seem to differ, based on=
- the
-information available in their datasheets.  If these additions really a=
-pply
-to the RK3568 NPU only, then it's fine until the RK3566's NPU also beco=
-mes
-supported, but I'd still suggest that a comment is added to describe th=
-e
-nodes a bit further.
+I dug around a bit more, and pm8998 has the most (where I have access),
+with DIV_CLK3!
 
-> pd=5Fnpu also gets PCLK=5FNPU=5FPRE: PD=5FNPU contains an APB NIU
-> (SRST=5FP=5FNPU=5FNIU) that needs this gateable non-critical clock.
->=20
-> Besides the SCMI compute clock, assign the CRU CLK=5FNPU to 200 MHz s=
-o the
-> NPU AXI bus clock comes up at 200 MHz rather than the 12 MHz boot
-> default (ACLK=5FNPU=5FPRE/ACLK=5FNPU are pure gates fed by CLK=5FNPU)=
-.  CLK=5FNPU
-> is listed BEFORE SCMI=5FCLK=5FNPU on purpose: =5F=5Fset=5Fclk=5Frates=
-() applies
-> assigned-clock-rates in order, and CLK=5FNPU is a writable mux, so
-> writing it after the SCMI clock could reparent it away from its
-> PVTPLL parent and clobber the firmware's clock configuration.
->=20
-> The power-domain deliberately carries no pm=5Fqos: qos=5Fnpu sits beh=
-ind
-> the NPU NoC, which is gated until the domain powers up.
->=20
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/bo=
-ot/dts/rockchip/rk3568.dtsi
-> index 2f42bf26f..1801202f9 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-> @@ -8,6 +8,36 @@
->  / {
->  	compatible =3D "rockchip,rk3568";
-> =20
-> +	rknn=5Fcore=5F0: npu@fde40000 {
-> +		compatible =3D "rockchip,rk3568-rknn-core";
-> +		reg =3D <0x0 0xfde40000 0x0 0x1000>,
-> +		      <0x0 0xfde41000 0x0 0x1000>,
-> +		      <0x0 0xfde43000 0x0 0x1000>;
-> +		reg-names =3D "pc", "cna", "core";
-> +		interrupts =3D <GIC=5FSPI 151 IRQ=5FTYPE=5FLEVEL=5FHIGH>;
-> +		clocks =3D <&cru ACLK=5FNPU>, <&cru HCLK=5FNPU>,
-> +			 <&scmi=5Fclk SCMI=5FCLK=5FNPU>, <&cru PCLK=5FNPU=5FPRE>;
-> +		clock-names =3D "aclk", "hclk", "npu", "pclk";
-> +		assigned-clocks =3D <&cru CLK=5FNPU>, <&scmi=5Fclk SCMI=5FCLK=5FNP=
-U>;
-> +		assigned-clock-rates =3D <200000000>, <200000000>;
-> +		resets =3D <&cru SRST=5FA=5FNPU>, <&cru SRST=5FH=5FNPU>;
-> +		reset-names =3D "srst=5Fa", "srst=5Fh";
-> +		power-domains =3D <&power RK3568=5FPD=5FNPU>;
-> +		iommus =3D <&rknn=5Fmmu=5F0>;
-> +		status =3D "disabled";
-> +	};
-> +
-> +	rknn=5Fmmu=5F0: iommu@fde4b000 {
-> +		compatible =3D "rockchip,iommu";
-> +		reg =3D <0x0 0xfde4b000 0x0 0x40>;
-> +		interrupts =3D <GIC=5FSPI 151 IRQ=5FTYPE=5FLEVEL=5FHIGH>;
-> +		clock-names =3D "aclk", "iface";
-> +		clocks =3D <&cru ACLK=5FNPU>, <&cru HCLK=5FNPU>;
-> +		power-domains =3D <&power RK3568=5FPD=5FNPU>;
-> +		#iommu-cells =3D <0>;
-> +		status =3D "disabled";
-> +	};
-> +
->  	cpu0=5Fopp=5Ftable: opp-table-0 {
->  		compatible =3D "operating-points-v2";
->  		opp-shared;
-> diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm=
-64/boot/dts/rockchip/rk356x-base.dtsi
-> index 1a4562df2..76ffb110b 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-> @@ -512,6 +512,15 @@ power-domain@RK3568=5FPD=5FGPU {
->  				#power-domain-cells =3D <0>;
->  			};
-> =20
-> +			/* These power domains are grouped by VD=5FNPU */
-> +			pd=5Fnpu: power-domain@RK3568=5FPD=5FNPU {
-> +				reg =3D <RK3568=5FPD=5FNPU>;
-> +				clocks =3D <&cru ACLK=5FNPU=5FPRE>,
-> +					 <&cru HCLK=5FNPU=5FPRE>,
-> +					 <&cru PCLK=5FNPU=5FPRE>;
-> +				#power-domain-cells =3D <0>;
-> +			};
-> +
->  			/* These power domains are grouped by VD=5FLOGIC */
->  			power-domain@RK3568=5FPD=5FVI {
->  				reg =3D <RK3568=5FPD=5FVI>;
+So even for those PMICs, it's just 3 nodes, so fairly limited impact.
+It's not like a PMIC will suddently have 20 DIV_CLKs I imagine.
+
+Regards
+Luca
+
+>
+> Konrad
+
 
