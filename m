@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847860;
-	b=2Bg79wjlAcgxC9gzfEbC5ErFyzUELtgnno4EE6HtVB1p5PosrCN4JhTMdsI84PqCbG5t
-	 zVWeB6ryV0KwMsTbclTbLQ1Gu5v1AA24KWGbyQrgpQH+dH71pxRTfaR+gz31pyaGzUFyg
-	 f9Y0M8380m0gXbKGWESMAyTeP+psYLT3nd0vDL2YwVmKcvM68JGELR3SWhexq6g/y3se1
-	 bd1qDVZvwxRqJ+UH7jr3KLk31QPVarbN23mi5MKYIZLKX5LM/1RlyOxAQUrolUCD6LMTt
-	 Nojv7giINdZqxSFX1EB/8003DFUFh9N9A461T0Rn82qU9+zWSZjDY/M19YBBX6B7WWQ==
+	t=1797848018;
+	b=GDDYzB439DhmKyvfAus3TsZRmlrkFBhisgjnZHualml1whpuJutDECWn55BF+0Y2uVyI
+	 9uBTHT/LReVMpbCK1/wKQBCp5PkMd+SgAy9VmSdXk2wJOQBn08wtSpVZSxIPB0rZsmwmC
+	 gfNSRVeS085TF8i0yjc93aSpziK1EMWdWJIM26KoHOiHY0HIHJlAOTuoXS77iPkO+Rh0w
+	 gQixnjDtY2+i0Pj7kUglHHKZMTmT5VMHbFvhqf52g30y1+XimUNvf9rz0l8CQIbZJiHOb
+	 fQTTdwJ9IVtLb+y27cHO+/jnAy86nSZimFGSZX6nq25DqHAhMZdY1z4EF1p4gchE5/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848018;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sP/0C+3AJukwI8X18L5q8a+E2iOa91K25dZMi1zCBPg=;
-	b=aKn0repEDrkk/V7Zg0e7vEiswkIJpBtp3Inqqogs22HKHtqmUVEfvn9xEOxFeHZTNpdO
-	 L/qKWUmFSiktPKRZBrL4uffUE+eiHz+BQIirYFmt1jEoAI50LU8IK5ewTcLOleD0Lz9p8
-	 O38b0owox9FIDwtLH4XWSqyuyGb5E+HiNn2fUMxEsIPeA4nSEC1gZjJHS0kXh6ZfOqQ16
-	 VM7owPU38xltrceN3iXNxoqW2VjOrW4TSYgjDbe3yHGXxH6JCurGQBFGTkY+99Ywzf8UF
-	 aRYG1x+ZwXgTTBoJe3gqhhcG6Z6WM1FSybzp9dQl1E5sjLufj5KX8EGUlh6afETfdNw==
+	bh=+EFGxkMWCNwRBLYt4PRuP55eWfS0gEQ5OwrOGaLPTZo=;
+	b=ucfZCKVVxHgsmXPSA+SpQbFap+7JEf/gDZN5cBJQSQ31V8AV70LbCADex7ybo50yLgPQ
+	 xgwRCYvkZtHM/OukPw7QFj/yPSttRt82CvhHIJRnWrUGFUv7wf9qQ75AYO8ovhV1U5y7p
+	 YjGJXGpNvlcxh3eTW/Fgdh6Hn1C1ryBZWE23rBV2lwlPQkciUK5QSTE1I62nsKsJGpFFt
+	 gXGhkiH14e1ar18T/xJ0/Scr7/WSanZ4udVWhwObugphmV3bzb2SwbEvzGMr9M3ORdjyx
+	 I/FO0e3uRwTwKSOdgiOXmJTCHURTX3rz6JNNHj0gw1/4w0LWm9kNMvfDc98QYr964KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPThVjhU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SF42nN+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEE0606A31A;
-	Mon, 21 Dec 2026 10:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53D2606A31A;
+	Mon, 21 Dec 2026 10:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPThVjhU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B4C51F000D9;
-	Mon, 21 Dec 2026 10:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SF42nN+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D211F000DA;
+	Mon, 21 Dec 2026 10:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847860;
-	bh=sP/0C+3AJukwI8X18L5q8a+E2iOa91K25dZMi1zCBPg=;
+	s=k20260515; t=1797848018;
+	bh=+EFGxkMWCNwRBLYt4PRuP55eWfS0gEQ5OwrOGaLPTZo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aPThVjhUIZCkGc7fSmCgoSpTTzq/l48kmuMs8Y9JG/lXGlLzWK8PqkhMwt7AY7w3Q
-	 RJZXMCA/Yy0QS61eTHvX9OYeqvsY2PAaYQev2CPzOT+xUMrC0ONX7Fb6D5NmAYVG3m
-	 ISJf8UpacDzJj1s3Ia8uaAkzOTCtEMEpiW1ReHDmt6QkILPb32EHGUdkDzMv31b6Ts
-	 lVUM+lo9eh30R3JqyqmShfMC7S4MZdhBWYqxG3leaEOaX5NypRCjX1TipZ4Z8LU8Qf
-	 DWaM+vpynhNDxCuG2xjT29blNt1a0mLRHnAI4fnJSXl1gmESMNSAc+hwi9M0OQPMW7
-	 ZP1tXKzwhD/Hg==
-Date: Mon, 21 Dec 2026 11:10:57 +0100
+	b=SF42nN+QzSM4OKHcgd8oJSRdfiI9YvXVsZVT1/YUBiNMQePqcJNJYcXHZWG68aWtN
+	 sN0dbL236ftfOzXAIChjdTdcCUNUmK1Rjolbif+6R9xF3Gx5LhI831i7BDQBWCIr46
+	 F2MBR+3dVMWyKr+DXn8UfWNYHruIhbWgLeavumbau++qIkbSS7QsxO9WV+lSgiYiqv
+	 1/ZU0RIQY4PSdD+3HRQpHMn0pPfxzfDEFQxxP0fyB5W0wVAL7lU0NIuDTwl+8S4Xwb
+	 awE0/2d4WRrgHpuX+c9rZhhy5yTaM6EZ2AcKWmhz/PHCgdmqhA+Y3ZUKjfY2/b+Wi3
+	 iWVN5KDcOsiUQ==
+Date: Mon, 21 Dec 2026 11:13:35 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: linux-sound@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, Konrad Dybcio <konradybcio@kernel.org>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Martin Botka <martin.botka@somainline.org>, 
-	Alexey Minnekhanov <alexeymin@minlexx.ru>
-Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm630: Add the SLIMbus
- controller
-Message-ID: <20261221-invincible-musical-phoenix-ff41df@quoll>
-References: <20261220-sdm630-slimbus-v2-0-66f04d7a98c5@gmail.com>
- <20261220-sdm630-slimbus-v2-2-66f04d7a98c5@gmail.com>
+To: Jonas Jelonek <jonas@jonasjelonek.de>
+Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/6] dt-bindings: i2c: add support for Realtek RTL9330
+ family
+Message-ID: <20261221-swan-of-inspiring-karma-5feaa7@quoll>
+References: <20261220232305.2548219-1-jonas@jonasjelonek.de>
+ <20261220232305.2548219-6-jonas@jonasjelonek.de>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -65,24 +62,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261220-sdm630-slimbus-v2-2-66f04d7a98c5@gmail.com>
+In-Reply-To: <20261220232305.2548219-6-jonas@jonasjelonek.de>
 
+On Sun, Dec 20, 2026 at 11:23:04PM +0000, Jonas Jelonek wrote:
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - realtek,rtl9332-i2c
+> +              - realtek,rtl9335-i2c
+> +          - const: realtek,rtl9330-i2c
+> +      - const: realtek,rtl9330-i2c
+> +
+> +  reg:
+> +    description:
+> +      The four ranges must describe the control registers, memory-address
+> +      register and data buffer of the same hardware master.
+> +    items:
+> +      - description: MST_CTRL_0 register.
+> +        $ref: '#/$defs/register-resource'
+> +      - description: MST_CTRL_1 register.
+> +        $ref: '#/$defs/register-resource'
+> +      - description: Master memory-address register.
+> +        $ref: '#/$defs/register-resource'
+> +      - description: Master data buffer.
+> +        $ref: '#/$defs/data-resource'
 
-On Sun, 20 Dec 2026 15:08:40 -0300, Fabricio Akio wrote:
-> Describe the SLIMbus controller of the audio subsystem, managed by the
-> ADSP, and the BAM that carries its messages, both disabled.
-> 
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
-> ---
->  arch/arm64/boot/dts/qcom/sdm630.dtsi | 26 ++++++++++++++++++++++++++
->  1 file changed, 26 insertions(+)
-> 
+Individual registers are not an address space. If you pick up pieces of
+an address space, it means it is not a separate device.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Also, none of the definitions are actually useful here. Do not
+complicate simple schema.
 
 Best regards,
 Krzysztof
-
-
-
 
