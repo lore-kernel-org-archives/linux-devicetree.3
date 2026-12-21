@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840697;
-	b=J/qFbhUZZQoxdVousFc1pp7cTi5srKwp/seEX34kFLIY6xkX89/kHY/tJWts8n7AjL6M
-	 TmMjvuEapxMk6DBsLxZ9bv1z/nQnOBj6O1gP20NiU7Y0EuE9y+uSlM6JiBSTnmUmy+FBs
-	 M3HB6LDFOrFYcBvaWToYZj5pxAI5ppzzYtFgUbmD9NDXKuq5+8MoZfFEIBjP8fwzsppIL
-	 7WKAWENJFaSgiDnBvjYmZFDlTANii5NDypIy0OKbUEDOGCHBNsATCbVHK6oF1+rVwKfci
-	 YG2EOdpDzCuMU/eg4/gNYxTXG7tSkUXA+TIQ/Yqo5FdO3u4weB5vyRS5R4hKba0L00A==
+	t=1797840702;
+	b=TasTWlgDhw0RYiq8FtM40PDAnObo2CVRS3Xo2GgUiG6tey7H7BPLa4e3M7LrF2aVmehB
+	 Kne446yaPo0GQQNvxsBypDFX2bB0IDphWaGD7EJ8XtgA6QdC5LPUQr3ipSzqVEDKu8zld
+	 1vG74ffKYfiBlKu84mVeRB6xUPFKiGs66dSWm/+IgLVd3hSCn3LHjb97KdbbDj6iwXddW
+	 QxMPwSsLGCOS94rjYmiWnFgw4LX51b0yYBMdjYpHGuzd+oJrGbqYcxb410YSEKwwrInrx
+	 M2pTFjnU2Fz3euJ7PuHykKZczzZyWgAB1L0Op9Dkz8EtcQ4jePZIv1zRsZ4RNr3F0Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840702;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SX+dJrtRRzRO4RxdoTBnBc30zCy0HOyW4R5zdxI5A6c=;
-	b=Yj1Rlk0Ib4iEHDu92b/I7xDmx2GKoNBt5oitAoawa+Cnck3EnXnNTYnSxcQtYr6q2zkh
-	 s+wYkh9JExU51zmj7Stw9Nt6mJc/FMLsFiGG1bODk8hpH0tBBv11h99qjEZkvLgDuNVSX
-	 Fzhq/awz4syaXyZJ7QujfxZrRC8/uxs7igDz7qjLIxPBaqPOPsmAkuQbvI5E5atLmmLeE
-	 2U86qNLTXle+nzBNTCSUIbcz2nSt8iaAlJJVYNLIjz1ls5xr/accf4KOmMauJAqn9RO3S
-	 TeoPyTCSpx8MRDIyDyZahrsSeyE3lrSt5ISjHiwtbKArNUXdHGhgNxEHC0/jKZUlyxg==
+	bh=l++umTJRaimmQ674IzI8KPrNdV6ie9PHOXI7+Qm29uk=;
+	b=UO74NcNcsuI67zACVZ0aOhSFlFQ7X4RXEGk3rfSM2TaLTeneA246FlbHcYWKVf/RmfOf
+	 yYu89IrFfmH2msKFnDW7mKuGiYBTSzBYlRJ41TI/8SI4M3b/zu1Qf5coh3bH3kmOfiVQO
+	 M+WDfLMrcpEZZaDbtC/GgfMhk3ni1qVSzhAZ+t3siPvkGkFKT6+yJ8lHRAMg3P9PIeaOs
+	 Zaai+HFiWnrGm9aIgern19fOBjPWwQrnJukaKgCOnftVWPTs8NFYQgABqzghbqUeDnYw9
+	 8Cy7LcrQMF9abV82ybj8aquRuSc8fw7ZwmpXeOzAMB6VUqLLCnOdEt+EUNe++5+0TGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksALbx+r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZmTDPuh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EFB606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDDB606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksALbx+r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2D501F000DA;
-	Mon, 21 Dec 2026 08:11:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZmTDPuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9801F000DA;
+	Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840696;
-	bh=SX+dJrtRRzRO4RxdoTBnBc30zCy0HOyW4R5zdxI5A6c=;
+	s=k20260515; t=1797840702;
+	bh=l++umTJRaimmQ674IzI8KPrNdV6ie9PHOXI7+Qm29uk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ksALbx+rEQZMJi1k583N5s4W0JlP8gt41qSvDgWwk0IoR2iGc6b7YQIs/zsh9QHLB
-	 OVqMDEPeycwBKK6yalmuXs6+QMQFMCE8i+sZsrsU2GXTlQqCXHMzNBCDuvmBv/kygx
-	 N4kWr7f+bjoC0tW5SA6+0SvMumkkz4veXMLo4B+Aaa48c2gSjRi0BEfsBLWBZ+cnfR
-	 P8Tqoe3mHNp4MnD5ZpIqkhmUFtNXHTxw6LoIt4ZMHxUkBZfCdUdqdzXnYZfQ78fbCx
-	 3jhfqNIowkzLmoOAoghFB/flJKJLaoLdvbxgRmp2SiGpiZxTrv2sqEG2xoeOeH6yOe
-	 LlGUrCG7rRD9Q==
-Message-ID: <sashiko-outbox-281187@kernel.org>
+	b=PZmTDPuhdfs3yPwQl782x0JTDAsOIxC9Y1aWqreQVcsTuHZ6ViAmSjLMXcE6T+k91
+	 hx8bDCGEh/Y16nqvPI0LMT13s8I/5AsQIEXKN/n9eAyv5CH8kLFIDvsYEUaKkEBxT4
+	 jRm6AdybfGnYL7pkSX4DO+DISpFq/l8B8qZ+VoTFPhql1GDU+9AXtcli8OZWCDhsTi
+	 4RJY5Z7rXICaT/4JkxeW5t/g0l0WdDa7QzugPBrrU2HmdCUzXfazPPOfmHPUGEGRF6
+	 SSQrP1imUmg9zi37XEdTCT/iI5YoMHSHphtQ5Yy8IMasCRqwW5OmEFEB3RTQd+0PhV
+	 EmapT8cHRRgBg==
+Message-ID: <sashiko-outbox-281188@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/5] power: supply: max17042_battery: Report the Age
- register as state_of_health
+Subject: Re: [PATCH 2/3] media: i2c: dw9807-vcm: Add optional power supplies
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erik Peterson" <emcp@enser.io>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
- <20261221-b4-max17042-v1-3-90ae61a26cc5@enser.io>
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261221-b4-dw9808-v1-2-515c0f1545ce@enser.io>
+References: <20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io>
+ <20261221-b4-dw9808-v1-2-515c0f1545ce@enser.io>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: devicetree@vger.kernel.org
@@ -61,77 +60,221 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 08:11:36 +0000
+Date: Mon, 21 Dec 2026 08:11:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] power: supply: max17042: clamp Age percentage to 100 for
-  state_of_health
-- [Medium] power: supply: max17042: hide state_of_health without current
-  sensing
+- [Medium] media: dw9807-vcm: broken power-on and unbalanced disable
+  under CONFIG_PM=3Dn
+- [Medium] media: dw9807-vcm: dw9807_remove() cuts rails before
+  unregistering subdev
+- [Medium] media: dw9807-vcm: dw9807_remove() skips DAC ramp-down and
+  CTL power-down
+- [Medium] media: i2c: dw9807-vcm: missing runtime PM guard in
+  dw9807_set_ctrl()
+- [Low] media: i2c: dw9807-vcm: regulator_get_optional() and vio-only
+  rail bug
+- [Low] media: i2c: dw9807-vcm: legacy PM macros instead of
+  pm_sleep_ptr()/pm_ptr()
 --
 
-commit d91032aa8819ac4d40afc9a244af17ed822d3d4d
+commit 79a04367a48d1a6b3ad3a516a70bc7ef769f0075
 Author: Erik Peterson <emcp@enser.io>
 
-power: supply: max17042_battery: Report the Age register as state_of_health
+media: i2c: dw9807-vcm: Add optional power supplies
 
-This commit exposes the MAX17042 Age register as the
-POWER_SUPPLY_PROP_STATE_OF_HEALTH property in whole percent.
+This commit adds optional vdd and vio regulator handling to the dw9807
+VCM driver, toggling the rails in the runtime PM callbacks and routing
+system sleep through pm_runtime_force_suspend() and
+pm_runtime_force_resume() when either supply is present.
 
-> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
-ly/max17042_battery.c
-> index 3acf09b3e2985..fd67fcd2b6e2a 100644
-> --- a/drivers/power/supply/max17042_battery.c
-> +++ b/drivers/power/supply/max17042_battery.c
-> @@ -111,6 +111,7 @@ static enum power_supply_property max17042_battery_pr=
-ops[] =3D {
->  	POWER_SUPPLY_PROP_CAPACITY,
->  	POWER_SUPPLY_PROP_CHARGE_FULL_DESIGN,
->  	POWER_SUPPLY_PROP_CHARGE_FULL,
-> +	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
-
-[Severity: Medium]
-Should POWER_SUPPLY_PROP_STATE_OF_HEALTH be exposed on gauges without
-current sensing?
-
-Listing it here keeps it in max17042_no_current_sense_psy_desc, which only
-trims the last two properties.  When chip->enable_current_sense is false,
-max17042_probe() puts the gauge in voltage-only mode where FullCapNom
-learning cannot run, and MAX17055 skips programming DesignCap.
-
-Userspace would then read a static default value that never reflects cell
-degradation.  Moving it to the end of max17042_battery_props[], excluding
-it from max17042_no_current_sense_psy_desc, and returning -EINVAL in
-max17042_get_property() when !chip->enable_current_sense would avoid this.
+> diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vc=
+m.c
+> index d119d7100e2e0..e39561d68bc36 100644
+> --- a/drivers/media/i2c/dw9807-vcm.c
+> +++ b/drivers/media/i2c/dw9807-vcm.c
 
 [ ... ]
 
-> @@ -392,6 +393,14 @@ static int max17042_get_property(struct power_supply=
- *psy,
->  		do_div(data64, chip->r_sns);
->  		val->intval =3D data64;
->  		break;
-> +	case POWER_SUPPLY_PROP_STATE_OF_HEALTH:
-> +		/* Age is a percentage, 1/256 % per LSB. */
-> +		ret =3D regmap_read(map, MAX17042_Age, &data);
-> +		if (ret < 0)
-> +			return ret;
+> @@ -184,6 +235,24 @@ static int dw9807_probe(struct i2c_client *client)
+>  	if (dw9807_dev =3D=3D NULL)
+>  		return -ENOMEM;
+> =20
+> +	dw9807_dev->vdd =3D devm_regulator_get_optional(&client->dev, "vdd");
+> +	if (IS_ERR(dw9807_dev->vdd)) {
+> +		if (PTR_ERR(dw9807_dev->vdd) !=3D -ENODEV)
+> +			return dev_err_probe(&client->dev,
+> +					     PTR_ERR(dw9807_dev->vdd),
+> +					     "failed to get vdd regulator\n");
+> +		dw9807_dev->vdd =3D NULL;
+> +	}
 > +
-> +		val->intval =3D data >> 8;
-> +		break;
+> +	dw9807_dev->vio =3D devm_regulator_get_optional(&client->dev, "vio");
+> +	if (IS_ERR(dw9807_dev->vio)) {
+> +		if (PTR_ERR(dw9807_dev->vio) !=3D -ENODEV)
+> +			return dev_err_probe(&client->dev,
+> +					     PTR_ERR(dw9807_dev->vio),
+> +					     "failed to get vio regulator\n");
+> +		dw9807_dev->vio =3D NULL;
+> +	}
+
+[Severity: Low]
+Should these use devm_regulator_get() or devm_regulator_bulk_get() instead
+of devm_regulator_get_optional()?  Per regulator_get_optional(), the
+optional variant is only for supplies that can be physically unconnected in
+normal operation, whereas both vdd and vio are required for the DW9807.
+
+Treating dw9807_owns_rails() as (vdd || vio) also breaks when a DT provides
+only vio-supply with an always-on vdd: dw9807_probe() skips
+pm_runtime_idle(), leaving the core out of software power-down, and
+dw9807_vcm_suspend() ignores a failed DW9807_CTL_ADDR power-down write even
+though cutting vio does not power down vdd.  Branching on
+dw9807_owns_rails() also leaves the no-supply path bypassing
+pm_runtime_force_suspend() and pm_runtime_force_resume().
+
+[ ... ]
+
+> @@ -202,6 +271,16 @@ static int dw9807_probe(struct i2c_client *client)
+>  	if (rval < 0)
+>  		goto err_cleanup;
+> =20
+> +	if (dw9807_owns_rails(dw9807_dev)) {
+> +		/*
+> +		 * The driver owns the rails, so the part starts unpowered and
+> +		 * runtime-suspended: no bus traffic until the subdev is opened.
+> +		 */
+> +		pm_runtime_set_suspended(&client->dev);
+> +		pm_runtime_enable(&client->dev);
+> +		return 0;
+> +	}
 
 [Severity: Medium]
-Can data >> 8 return values above 100?
+Can this leave the actuator permanently unpowered and trigger an unbalanced
+regulator_disable() warning when CONFIG_PM=3Dn?
 
-MAX17042_Age spans 0 to 255.996% and is not capped in hardware.  When a
-fresh cell's learned FullCapNom exceeds DesignCap, state_of_health will
-report values above 100, violating the 0 - 100 percent ABI documented in
-Documentation/ABI/testing/sysfs-class-power.
+VIDEO_DW9807_VCM does not depend on PM.  Under CONFIG_PM=3Dn,
+pm_runtime_resume_and_get() is a no-op that never runs dw9807_vcm_resume(),
+so vdd and vio are never enabled and every I2C focus write fails.
 
-Clamping with min(data >> 8, 100U) would keep state_of_health within the
-documented range.
+On removal, the !CONFIG_PM stub for pm_runtime_status_suspended() always
+returns false, so dw9807_remove() calls dw9807_rails_off() and hits the
+unbalanced-disable WARN in _regulator_disable().  When !IS_ENABLED(CONFIG_P=
+M),
+enabling the rails in dw9807_probe() and disabling them in dw9807_remove()
+avoids both problems.
+
+[ ... ]
+
+> @@ -222,6 +301,12 @@ static void dw9807_remove(struct i2c_client *client)
+> =20
+>  	pm_runtime_disable(&client->dev);
+> =20
+> +	if (dw9807_owns_rails(dw9807_dev)) {
+> +		if (!pm_runtime_status_suspended(&client->dev))
+> +			dw9807_rails_off(dw9807_dev);
+> +		pm_runtime_set_suspended(&client->dev);
+> +	}
+> +
+>  	dw9807_subdev_cleanup(dw9807_dev);
+>  }
+
+[Severity: Medium]
+Can dw9807_remove() cut vdd and vio while userspace is still issuing
+VIDIOC_S_CTRL ioctls?
+
+CPU0                                CPU1
+dw9807_remove()
+  pm_runtime_disable()
+  dw9807_rails_off()
+                                    v4l2_ioctl()
+                                      dw9807_set_ctrl()
+                                        dw9807_set_dac()  <-- I2C with rail=
+s off
+  dw9807_subdev_cleanup()
+    v4l2_async_unregister_subdev()
+
+Until v4l2_async_unregister_subdev() clears V4L2_FL_REGISTERED,
+VIDIOC_S_CTRL calls can still reach dw9807_set_dac() after power has been
+cut, and concurrent open() calls fail with -EACCES because runtime PM is
+already disabled.  Moving dw9807_subdev_cleanup() before
+pm_runtime_disable() and power-off avoids this window.
+
+[Severity: Medium]
+Does calling dw9807_rails_off() directly here skip ramping the DAC down and
+writing DW9807_CTL_ADDR to enter software power-down?
+
+On boards where vdd and vio are shared with the camera sensor,
+regulator_disable() only drops this driver's refcount while the sensor keeps
+the rails on, leaving the VCM powered and driving coil current at
+current_val after unbind.  On dedicated rails, cutting power directly snaps
+the lens back to rest.  Calling dw9807_vcm_suspend() instead handles both
+cases and already tolerates CTL I2C failures when rails are owned.
+
+[ ... ]
+
+> @@ -250,9 +335,16 @@ static int __maybe_unused dw9807_vcm_suspend(struct =
+device *dev)
+>  	ret =3D i2c_master_send(client, tx_data, sizeof(tx_data));
+>  	if (ret < 0) {
+>  		dev_err(&client->dev, "I2C write CTL fail ret =3D %d\n", ret);
+> -		return ret;
+> +		/*
+> +		 * With driver-owned rails, cutting them is the power-down.
+> +		 * Failing here would latch runtime_error with the rails on.
+> +		 */
+> +		if (!dw9807_owns_rails(dw9807_dev))
+> +			return ret;
+>  	}
+> =20
+> +	dw9807_rails_off(dw9807_dev);
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does dw9807_set_ctrl() need a pm_runtime_get_if_in_use() guard now that
+runtime suspend cuts the power rails?
+
+__v4l2_device_register_subdev() inherits sd->ctrl_handler onto
+v4l2_dev->ctrl_handler, so userspace can issue VIDIOC_S_CTRL on a parent
+video device without opening the lens subdev and acquiring a runtime PM
+reference.
+
+CPU0                                CPU1
+dw9807_close()
+  pm_runtime_put()
+    dw9807_vcm_suspend()
+                                    v4l2_ioctl() [parent video dev]
+                                      dw9807_set_ctrl()
+      dw9807_rails_off()
+                                        dw9807_set_dac()  <-- I2C with rail=
+s off
+
+Because dw9807_set_ctrl() also updates dev_vcm->current_val before calling
+dw9807_set_dac(), a failed write leaves current_val holding the rejected
+position so the next dw9807_vcm_resume() ramps the lens to it.  Guarding
+dw9807_set_dac() with pm_runtime_get_if_in_use() and pm_runtime_put() (as
+dw9719_set_ctrl() does) prevents both issues.
+
+[ ... ]
+
+> @@ -299,7 +425,7 @@ static const struct of_device_id dw9807_of_table[] =
+=3D {
+>  MODULE_DEVICE_TABLE(of, dw9807_of_table);
+> =20
+>  static const struct dev_pm_ops dw9807_pm_ops =3D {
+> -	SET_SYSTEM_SLEEP_PM_OPS(dw9807_vcm_suspend, dw9807_vcm_resume)
+> +	SET_SYSTEM_SLEEP_PM_OPS(dw9807_system_suspend, dw9807_system_resume)
+>  	SET_RUNTIME_PM_OPS(dw9807_vcm_suspend, dw9807_vcm_resume, NULL)
+>  };
+
+[Severity: Low]
+This isn't a bug, but the newly added system sleep callbacks should use
+SYSTEM_SLEEP_PM_OPS() (or pm_sleep_ptr()) alongside RUNTIME_PM_OPS() and
+.pm =3D pm_ptr(&dw9807_pm_ops) in dw9807_i2c_driver so the callbacks and
+dev_pm_ops table are dropped when PM or PM_SLEEP is disabled, without
+needing __maybe_unused.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-max1704=
-2-v1-0-90ae61a26cc5@enser.io?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-dw9808-=
+v1-0-515c0f1545ce@enser.io?part=3D2
