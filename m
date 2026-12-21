@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817891;
-	b=oqIdb8NSpDP53BJNZB19YGmyEuvAsTAEn5CLO4F5MrW8STDRKy7l5wzHuyJeksUuUfSN
-	 qYppl+w0p7IDEOK50hEcf3yhqerMHnjUrO8h3cFmTqsUYTYwn8ligQDd452qVEurRzV2I
-	 uzWO/iWqdmmAKlA/DeuM2bb/wL88tsQ11OmT+B2a3o8FJCv2yvtWtFqwa0btnRfPnEA3T
-	 37XFPiTJd7hX42tP0QQPoA+1MpFZAEvRDXRhcYU6Ss7KopyEP1OWBWaggR5NDKFOt00ct
-	 l12qwfXxjCoMAl+G0+lBwOAmyUO+k4P3O/ed8L3Wyh37D8IFu26AcQAMoA1kaxDIgzA==
+	t=1797818319;
+	b=sZQtF4DKbmi2hYCUm2C6OMzyTn3xZGPQBeKpN5rCBc0ywqMdhcW41/4dahfxNDIXVuFm
+	 IZkTYP39UvQ5XGDzAaxrrl1hpILCZBoQrTVuIcAo8lcTZREZfMhROPbtQLyong0qGZ2kZ
+	 9Py5gIP3md806UKN8MdmisuNcktNYfm5hwT0M/ZSd8B37Vs/qSbEB3djyvNsymsj/V6mV
+	 rtbOT5krUxGA/ZW85X0VyCqP8valfMBHP2EDi6xrag+DEJsiN6vs+63SQvQos9F0NSuh8
+	 PzcNq0UVl/DGIN3HCMHR1/JH0CwfeH4y4cjSbDKJCdwypAca3gpEgm9/GLA38KYo1PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818319;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bKeFXJuAskwzsfCdMo0rFstxvm3m0GwXVHa8/bdA9LA=;
-	b=IoQZTmnn6Mj/Sy6AfoR6O34w9fw8foUKcPiY6+EQdqIodr8X2XEgnf319fXIy+seoxiI
-	 ltJ4bNRzhbZX1ipWmsUCEfsB7UDlsC3A3AcLtgNXgc00sWf/hEhv5spdOfai0wbUA2CiS
-	 yU5xwVxqC2WUq5RJ0qTuYq1enBEdMTwMp4Di9tWLeKN5t0HP3h5NnJJF6QegysnFYhfSD
-	 ZoTyY1iZ35ZjqAVa++sfCsKlQWqqI432MlphX9yiTJaYLx1XpaJfT0S7XDlhoU/57RVtz
-	 zQp1fWk2g3Htr7P8l3dhHYkhCzgVojaoWgkxlMZgi2qnmttaOWKcEBBDK9R9NIh5Y4w==
+	bh=RqZDP+tEaAFuOOLcWHlmw0v44JJCciki2jtsoYpnRA0=;
+	b=OTM5keT+a8csG8cfuozeNIpQQPJBqeIMk7i9G00vQdn2VgI6IseWb8ymtsSByMT+SWZE
+	 VXKGg6iKAMGY1WFJ8AtuDb+Ku/Mtg85P/BwEvOUNiM/A94x/Gc+SzfOQfvQehe+laB4pF
+	 ef9exuVPHH4TDT1GSR9bB/2RCijn4KJ2KDKjDeecMQ9YjJS0D67RppmYOHSywmj/vPgc2
+	 bSmeCaLO3svVW6nYuK2Fm6wBqyWMSwlXFTgawrJifQGFtWg4ydbeZc1wzhkLCm0jqN4x/
+	 ygWdcDVCNM0pLkrwaK8T7ZoAs6BDRxinVla8ermzUSd7mgCls6kKsi/tEJ6rnhNNXwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	arc=none smtp.remote-ip=115.124.28.149
+Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1D2606A31A;
-	Mon, 21 Dec 2026 01:51:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC1D2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC32606A31A;
+	Mon, 21 Dec 2026 01:58:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC32606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1241285|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0465044-0.000433596-0.953062;FP=4897620879613865074|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kSKas4j_1797817877;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kSKas4j_1797817877 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07775714|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.117472-0.00022148-0.882306;FP=14293170105489197591|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kSM5HVz_1797818305;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kSM5HVz_1797818305 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 09:51:20 +0800
-Message-ID: <f4b5a1f4-95c9-4a2f-9ed9-2053087b3518@motor-comm.com>
-Date: Mon, 21 Dec 2026 09:51:17 +0800
+          Mon, 21 Dec 2026 09:58:27 +0800
+Message-ID: <0727cd4a-6aec-4a7a-99c3-4c85b8413056@motor-comm.com>
+Date: Mon, 21 Dec 2026 09:58:24 +0800
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -48,69 +48,137 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
  Motorcomm YT922x
-To: tioan <mail@tioan.org>
+To: David Yang <mmyangfl@gmail.com>
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, david.laight.linux@gmail.com,
- ming.xu@motor-comm.com, xiaolin.xu@motor-comm.com,
- jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, sijia.huang@gl-inet.com,
- robh@kernel.org, willemb@google.com
-References: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
- <6dfca8b263e042cf85f444bbbe3c0a13@tioan.org>
- <0b17e0b0-343a-4027-95b0-15e9c5d9747d@motor-comm.com>
- <64690681-6e6c-4038-be25-f24f563cc0ed@motor-comm.com>
- <mxt4vx9y.d4518312-81c7-4a2b-8c72-0b708fe084e8@tioan.org>
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ david.laight.linux@gmail.com, ming.xu@motor-comm.com,
+ xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
+ wei.zhang@gl-inet.com, sijia.huang@gl-inet.com, robh@kernel.org,
+ willemb@google.com, mail@tioan.org
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+ <20261215064004.2133749-7-kyle.switch@motor-comm.com>
+ <CAAXyoMMfKRzMz51xUNWRCPBmhGKzsPm+Vk36mue6sJJYA8Zbeg@mail.gmail.com>
 Content-Language: en-US
 From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <mxt4vx9y.d4518312-81c7-4a2b-8c72-0b708fe084e8@tioan.org>
+In-Reply-To: <CAAXyoMMfKRzMz51xUNWRCPBmhGKzsPm+Vk36mue6sJJYA8Zbeg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
-On 12/18/26 23:19, tioan wrote:
-> Hi Kyle,
+On 12/19/26 03:14, David Yang wrote:
+> On Tue, Dec 15, 2026 at 2:40 PM Kyle Switch <kyle.switch@motor-comm.com> wrote:
+>> +static bool yt921x_needs_extmode_check(u32 major)
+>> +{
+>> +       return (major == YT9224_MAJOR) ? false : true;
+>> +}
+>> +
+> [...]
 >
-> thanks for the quick answer and the details on the hardware.
->
-> On 12/18/26 11:56, Kyle Switch wrote:
->> 1. Round up to the nearest multiple of 1024 if the value is not already
->> a multiple of 1024.
-> Good, that fixes 1500 and 1508.
->
->> 2. If the value is greater than 9K or less than 2K, return "not supported."
-> Please do this check after the rounding: 1518 and 1526 are below 2K
-> before it and exactly 2K after it. For the lower bound I would not
-> return an error at all but use 2K as the minimum. Otherwise a small MTU
-> such as 900 is refused, although a limit of 2K is fine for it.
+>>   static int yt921x_chip_detect(struct yt921x_priv *priv)
+>>   {
+>>          struct device *dev = yt921x_priv_to_device(priv);
+>> @@ -2279,6 +2290,14 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
+>>                  return -ENODEV;
+>>          }
+>>
+>> +       if (!yt921x_needs_extmode_check(major)) {
+>> +               dev_info(dev,
+>> +                        "Motorcomm %s ethernet switch, chipid: 0x%x\n",
+>> +                        info->name, chipid);
+>> +               priv->info = info;
+>> +               return 0;
+>> +       }
+>> +
+> Is this helper useful in other places? Better to inline it if not.
 Okay.
 >
->> 3. For the global configuration, the current configuration will
->> overwrite the previous port configuration.
-> I see two problems with that:
-> - With lan1 at 3000, changing lan2 from 1500 to 1400 sets the limit to
->    2K, and lan1 loses its large frames.
-> - dsa_user_change_mtu() calls the CPU port first and the user port after
->    it. With an MTU of 2030 the CPU port needs 2056 (rounded up to 3K), but
->    the user port then writes 2048.
+>> +       /*
+>> +        * The final frame_size only supports multiples of 1024,
+>> +        * and larger than 2048.
+>> +        */
+>> +       if ((frame_size % 1024) != 0 || frame_size < 2048)
+>> +               return -EINVAL;
+> [...]
 >
-> You don't need to read the register back to avoid this. DSA already
-> passes the largest MTU of all user ports to the CPU port. mt7530 and
-> qca8k also have only one global limit, and their port_change_mtu()
-> returns 0 for every port except the CPU port:
+>> +
+>> +       mutex_lock(&priv->reg_lock);
+>> +       res = yt921x_reg_update_bits(priv,
+>> +                                    YT922X_JUMBO_CTRL_REG,
+>> +                                    YT922X_JUMBO_SIZE_M,
+>> +                                    YT922X_JUMBO_SIZE(frame_size));
+>> +       if (res)
+>> +               goto out;
+>> +
+>> +       if (port == YT922X_SDS0 || port == YT922X_SDS1) {
+>> +               if (port == YT922X_SDS1)
+>> +                       index = 1;
+>> +
+>> +               /* bit4: means the configuration has taken effect */
+>> +               data = ((frame_size / 1024) - 2) | (1 << 4);
+>> +               res = yt921x_reg_update_bits(priv,
+>> +                                            YT922X_XGMAC_WATCHDOG_REG(index),
+>> +                                            YT922X_XGMAC_WDOG_M,
+>> +                                            YT922X_XGMAC_WDOG(data));
+>> +       } else {
+>> +               res = yt921x_reg_update_bits(priv,
+>> +                                            YT922X_GAC_GLOBAL_REG,
+>> +                                            YT922X_GMAC_GLOBAL_M,
+>> +                                            YT922X_GMAC_GLOBAL(frame_size));
+>> +       }
+>> +
+> Could this check be left for non-SDS ports?
+
+The non-SDS port is global; this code will be refactored
+
+in the next version.
+
 >
-> 	if (!dsa_is_cpu_port(ds, port))
-> 		return 0;
+>> +/* yt922x register lists */
+>> +#define YT92XX_PAGE_SELECT     0x1e
+>> +#define YT92XX_PAGE            0x1f
+>> +/* CTRL: force op to make soft configuration effective */
+>> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
+>> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
+>> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
+>> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
+>> +#define  YT922X_PORT_FC_AN                     BIT(11)
+>> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto negotiation */
+>> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link status */
+>> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-duplex back pressure mode */
+>> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
+>> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
+>> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
+>> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
+>> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
+>> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
+>> +#define YT922X_PORT_SDSn               0x400
+> Where's the offset parameter for the `n` wildcard?
+
+If you're referring to "#define YT922X_PORT_SDSn 0x400"
+
+as the definition, that's not needed — it's configured according
+
+to the different phyAddr.
+
+of course, YT922X_PORT_SDSn will rename to "YT922X_PORT_SDS"
+
 >
-> For yt922x that call could then set JUMBO_CTRL, the GMAC global field and
-> both SDS watchdog registers to the same rounded value. The limit always
-> fits the port with the largest MTU, and there is no per-port state to
-> keep.
->
-> I have only read the code for this, not tested it. I can test the next
-> version on the GL-BE14000.
-Okay.
->
-> Thanks,
-> Mattheus
+>> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
+>> +#define   YT922X_SERDES_MODE(x)                                FIELD_PREP(YT922X_SERDES_MODE_M, (x))
+>> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
+>> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
+>> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
+>> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
+>> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
+>> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
+>> +#define YT922X_PORT_NUM                        9
+>> +#define YT922X_PCS_LINK_CTRL           0x11
+>> +#define YT922X_PCS_LINK_STATUS         BIT(10)
+>> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
+>> +#define YT922X_PCS_WRITE_PROTECT    0x4be
+>> +
+>> +#define YT922X_LAG_NUM                 4
+> Still mixing EXT registers and constants within the SMI register list.
+will be fixed in next version.
