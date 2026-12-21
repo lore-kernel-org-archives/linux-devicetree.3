@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848449;
-	b=ha/05PCDIJWq5DMLUeNywBajAdauDis6uw2UAGBmWfEAygfePZsgaEZsfGKV5isZAK7Y
-	 S2N7hWZUL/h/+Ckk8McvFFQ57Ye78Hr0JpMn1JdF3V7huEPQJtkcMf7u74XVg4c5zWEyi
-	 ndjDUzappcEZCeKso03Opy8uK4MJua+uG0yLhAbkM89fKSLeZ+vUsJpyr7QDJUko+Bv/o
-	 WVigqYYLKCDNTnRKwZdmRey6x9lclFGDQlvyoymoIHeLmci+fzjRFmxc2bXZadAlvVtx/
-	 MwCnGqkoaDuJ0XC970Q6BtPox7W7vlz8l8hc1FfUZNzbDV5FqpiFDxPsdMSGnAx9gsQ==
+	t=1797848470;
+	b=GUAeRT4q2Fl5bUrtxrvO2wbj9D98LrODL/3ENmR1C2/Mr4OxV3dUVZMOyBjwmuVza8Ce
+	 xj6lbarFIcWyY/DKIhhLkZ0sgPMNB12lYk9EyjXlg2wLUnoSWeznixdrvWMM6IIo5/Riu
+	 RaNKCLJCT0ci7N4x3Yd3TlQIytWIyd0VxxqPiPFA0H9sJ0OnnHLXUZ9nV9bwbsAdT6pkZ
+	 z20EpKshSl3f6IrWfX49tP4gIMZ6DGezMQTTlICU2qfcYG7QIOBVLgkalzuqreyU1Tl3i
+	 tNo1qN/l5KNFV3lX4Wnoz2+/FZuHZRzRaN/FDhuoSefG+X59U4+diyN6z6nG16BAMlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
-	b=eX9xPTGv6bRADvI+qv24ICdo4ceIQo78GR8kf7DnhwBPcQ62IroWl0uQMCCba0F6w76n
-	 0Aypa+0bDXgKxvxhVneBbOYFIddKUhdhwlmIzSomPNI8GdfCSdKsraFYNLltzmXl6wHTG
-	 A0ohDSzUv58+enKZQy/Dh0kJZm/b8ITRtod0kiLqjNCEvQynrg1B+OpojQwQcqdJtJ7KY
-	 33W3X1/NWJ/XbIIwuH1GygfpWii3Up5VAWIzZqOF3xKdO7/9+16weMqMpnkzgwkCCUd7x
-	 2YVbJ2T2Jurqe2uqPzlnWeeGdUqaVKclvajEam3JfcAtjFCQMiModr+gSkyryPN0rXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848470;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4nP/xGQm9NgNryQka5n6EyB002+yJyOaI9fCI/xqkdo=;
+	b=1s3Mq2u6jHZAA3VS5impy8aHvvm9ir2AUc4lVDF5BqSHm1uYhNpY4AhAosQNUc5iOGKT
+	 TJHdSTcdGmiHkvq3X5aZmy/909lvouXSFPU21hhnK3LMOwDHevcu46zaLUB0W2F3GBcbV
+	 O8XAg8+bib+IJv0ij3DpKdApXZduAy1T9zBiiQ5EFQalcaMM7z3ENOUTeK3oMyA1QHP+m
+	 zcGd33+nahwzC8kC3KCQTsfAhSXdwRvy3iozBAM5dZtL7lSds7n1HxVH9Fd542i4vGiQn
+	 jfpgnaqmm9tAu5xZeLkK5ZuAtXeCDTXKsOyVLfVjh2rwbsZKzLAqlzjVm+V6UGWg3/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dl8zvSi9;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="Aa/EnumX";
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C80606A334
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C80606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76B5606A332
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76B5606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dl8zvSi9
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so790953f8f.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:20:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797848447; x=1798453247; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
-        b=dl8zvSi9NgUpe7BSMiNqFf9fcgshz6Zyg5VuGcVaRKyKIn+96iteXslco60FjczXSJ
-         nYun+u1oFD8i7s6ycmRSOnpkHAQn+z8KyuBHDf67D0yfJIdGYhYBXp6UuTWQBtD/hPUo
-         l+Wv8/X5AzlO/eBES8r0+69lHqmGDK6UIjirT5Ojz5+oft9WOo8mX2/QkeeAxbxHa/78
-         Jiro9VJEfCLpljP3gYCxiyUE+LBG1UyHIbR257XxdAa/ZZMv2joJtIsZCUGJlZ7LP2Xi
-         Qvh1C2XtR1pYN4rNok/9gP9qvoecGT2y6iuY1G0zXEeZP4PzjuO4wBk8ZtU11x76aHU5
-         gqtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848447; x=1798453247;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TR8NIdvXljGABMx7lSoCoTKQSWGezVHetZDAiOU4sDo=;
-        b=ZDKeEJiqibt80Mav2TtUEKntg4eqPivE26FAe/6H3U9xlOVsZ2M5YbOnIGYbtO98K+
-         sIefGPWsOIUY0vcV+yM7S7TCCcvdCkgNo8UI/hZxIsiJU/UjMzNJcsJfGv9jol9khBzb
-         XCyyd1+nTP0Plr6z7E2Rdgu/EejPWRlni6//5ez2YxajThddVYnMVGLk+3fp+4B8wd4D
-         Tw3BKjkkdPom5sZlr7tCi+SJv/1G/8s5onESE95+7AP0lD8/MXFobOYJZVPkzqFqqaJO
-         pHWj5TJQtAsB6FN0IyGF/yvAFkRvuO2HRJWW7amPUgCt3Wg/B3nvkffIbHGkx7Ir3gAl
-         HL3g==
-X-Forwarded-Encrypted: i=1; AL+hErGD3VscOMQ9XzjxPs/Elac6y9ZKGoKEmAnYY7VS/VqafAW5k7mCUyXNaq1H5g/mL+N6rxqvmfWF5nki@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYZQlev/xvTQCtZrN21OowBUdLgoDWCsouCdi3vem6KvAzCPIu
-	9buD6mn78IDEpJqLyMt+M3p6RygAFcpxirCi6FZNKm4KKF6xibhESovSI6aOQM2R5hI=
-X-Gm-Gg: AZFdTZekF9jz8ZG2tdkE5KUZIu0yKxcNsv0/EbtApmnHE+qZWJcLVojosSZZCKyMKRs
-	cy2oTLxupIrnZBcfDRjLToPHsuqpestbc8Am+MMvGNoMZbruyHGMoaVyrg6jtMfPzhW+keCC6Fq
-	JWA0rXPLKg9hti6QKBEQt066oEcEvVzALnjKPEQ7idfSE7XRs4rdgR/OKVrl7HGKiwNbLQiC8Sc
-	dY0vVHtRmNs3M2/Xb5EJgGpzkQJ3kQxIrYBFbnsw8DtyxVgXsu4klcCEZTuAMI6zR3xL2PUyxxx
-	E+QgS+5H0vxngl2+pkVZEBKrL1gedxrHEvuyTz5TLTa8Gt9sb7t4sAJMKCcHk/0kacACe0jFb6I
-	fjWmu+38GZ9VLdMkLshDAZzsEBvoE7ghnOCRwCByC+GC5dSmtV88oKtnjqVEJfaoJVKUxE0aj0/
-	xVlLv/ESYf1GaaJV/x2TWHmSNkhLr+L+8wCXaOfhq3epudjE5AsgK6c5UpYNrMg7ct+8sdIIlyS
-	5hjfD/VKV06/0sKHKEp1rnSW5fD6mmNkJLSwbZsPsyycwfHQocdXyTtCXJMNfo+f898mtO6ya2m
-	iWAsCLOxdkf2TRnsyUHfZZDEc4cxsBARwxGEkWLgvj5c/EjCtkYlozi0/lmZeSWaNXlvWaiG2Pw
-	X
-X-Received: by 2002:a5d:6584:0:b0:4ba:18fa:1187 with SMTP id ffacd0b85a97d-4eee37bf69cmr8445360f8f.46.1797848446910;
-        Mon, 21 Dec 2026 02:20:46 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0307sm15730367f8f.43.2026.12.21.02.20.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:20:46 -0800 (PST)
-Message-ID: <f17b9103ae57ee38a8040a847a165629fd553d02.camel@linaro.org>
-Subject: Re: [PATCH 1/5] power: supply: max17042_battery: Treat a missing
- platform IRQ as no IRQ
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: emcp@enser.io, Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-  Marek Szyprowski <m.szyprowski@samsung.com>, Sebastian Krzyszkowiak
- <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, Rob
- Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 10:21:33 +0000
-In-Reply-To: <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-	 <20261221-b4-max17042-v1-1-90ae61a26cc5@enser.io>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Aa/EnumX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797848467; x=1798107667;
+	bh=4nP/xGQm9NgNryQka5n6EyB002+yJyOaI9fCI/xqkdo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Aa/EnumXsi43ZIQSZKLY/Dufl4GMH7/M2Lu/aNb7P9U4BdWqR+/Rgabt9GdPNHS4P
+	 EGYUt86IGfQaol1yEQD12Rf2RZTYfCfh4ULWf6CJZ0Ma9MybqwxqFCSlX28Q/LMhio
+	 EwT4ifzaoNEjY5yeI4ZZwNSeApUSCX1KgmBKd6D3o1QDCV3dBl7mKBE61oKKMFVVue
+	 SPv6jJ22CXixGfwzElTWmcNqROWVOmmsUywLEAKsHqVFsRmbZuPdonRQwpr2GlIJRk
+	 6NKpak79SlZbuLlZuLIhWck9QlwoJ+hSx9H80Cke0vsc1AihyGxMTdcWwQegnMkMwo
+	 Gf5Xeqzr1Cl3w==
+Date: Mon, 21 Dec 2026 10:21:00 +0000
+To: Matti Vaittinen <mazziesaccount@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/4] iio: accel: kx022a: support per-chip ODR mapping and watermark callbacks
+Message-ID: <BbfmyHzpYLkNFCNcmXNd2CtRZDHkOz-o9ab6_GXv-HOuf_wRDON9OJNqSpPP2JC-eMe1E23W8fLLnGSqCU74TL7Eux23b7bI48CAwjjpM2M=@protonmail.com>
+In-Reply-To: <c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
+References: <20261217-6768-kx022-v1-0-490d0ccd4c57@protonmail.com> <20261217-6768-kx022-v1-3-490d0ccd4c57@protonmail.com> <6b5117b8-80e5-4bd4-bcd2-0208fc512320@gmail.com> <_g6GcnIpCTqvBRFmtg8UiA7C8UnoubPGk2IJa8ndiw4MbJ9PobvDNUuwNj_joxdiA069oewXwMG4v_oFrJs6uxfJQAcP8x_z8em2wes7vkk=@protonmail.com> <c9a0c4e1-fddc-4d8d-b6c8-889ea0570de3@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 24b80cf0ca5600fd4f654cc337d574594cc3d1dc
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,76 +64,121 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Erik,
+On Monday, December 21st, 2026 at 9:40 AM, Matti Vaittinen <mazziesaccount@=
+gmail.com> wrote:
 
-Thanks for your patch!
-
-On Mon, 2026-12-21 at 07:48 +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
+> Hi Roman,
 >=20
-> The platform driver serves gauges that a multi-function device registers
-> as a cell, such as the MAX77705's. Such a cell may have no interrupt,
-> and max17042_probe() supports that: irq 0 means "no ALRT interrupt".
-> But max17042_platform_probe() uses platform_get_irq(), which logs an
-> error and returns -ENXIO when there is no interrupt, and
-> max17042_probe() then passes that negative number to
-> devm_request_threaded_irq():
+> On 20/12/2026 14:24, Roman Vivchar wrote:
+> > Hi Matti,
+> >
+> > On Friday, December 18th, 2026 at 11:11 AM, Matti Vaittinen <mazziesacc=
+ount@gmail.com> wrote:
+> >
+> >> On 17/12/2026 15:31, Roman Vivchar via B4 Relay wrote:
+> >>> From: Roman Vivchar <rva333@protonmail.com>
+> >>>
+> >>> Prepare driver for supporting other accelerometers that use different
+> >>> output data rate encoding, fewer G-range entries, and a bigger FIFO
+> >>> watermark.
+> >>>
+> >>> Add per-chip ODR register value mapping, FIFO watermark configuration
+> >>> callback to kx022a_chip_info struct and bump stored watermark to u16.
+> >>> Also, add bounds check in the kx022a_reg2scale() function.
+> >>>
+> >>> No functional change for existing chips.
+> >>>
+> >>> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+> ).
+> >
+> >> If all the ODRs can't be supported (for power-mode/resolution related
+> >> reasons), then we might either initialize the unavailable ODRs to -1 i=
+n
+> >> ODR table, and do direct indexing with check that the ODR is not -1. (=
+We
+> >> need to keep the max ODR index check though, to see we aren't accessin=
+g
+> >> out of bounds). Or, we could add a sensor specific odr_check() functio=
+n,
+> >> which can validate the ODR before calling this one. Such an odr_check(=
+)
+> >> could then be the proper place to ensure the correct power-mode for
+> >> requested ODR.
+> >
+> > I'm not sure if odr_check() is a good idea. With high-power mode
+> > implemented, it should be simple write to CNTL1 in the __kx022a_write_r=
+aw()
+> > function.
+> >
+> > Also, since kx120 seems to be the only chip with high ODRs, do you pref=
+er
+> > per-chip field like 'val >=3D data->chip_info->hires_odr_threshold' or
+> > 'val >=3D KX120_HIRES_ODR_THRESHOLD'?
 >=20
-> =C2=A0 max17042 max77705-battery.0.auto: error -ENXIO: IRQ index 0 not fo=
-und
-> =C2=A0 max17042 max77705-battery.0.auto: Failed to get IRQ
+> Sorry for a very brief comment. I am out of the office, avoiding the
+> computer, and further reviews from me will probably get delayed to early
+> January. :)
+
+It's fine.
+
+> I'd prefer the per-chip field as I know some of the other ICs do also
+> have higher ODRs supported (as stated in the comment for KX022A - but
+> ones I've worked with have had a smaller FIFO, meaning that using high
+> rates would have caused heavy traffic on I2C/SPI bus. Now that the logic
+> gets added to the driver, supporting higher ODRs on other variants
+> becomes a low hanging fruit and it may make sense to support them for
+> some specific use-cases.
 >=20
-> This happens on a Samsung Galaxy Tab S7+, whose MAX77705 gauge is
-> registered by simple-mfd-i2c without an interrupt. The gauge then works
-> without alerts, as it should, after two misleading errors.
->=20
-> Use platform_get_irq_optional(). Pass a probe deferral on, and treat any
-> other error as no interrupt, as the I2C probe path does for a client
-> without one.
->=20
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
->=20
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+> Regarding the logic, I am unsure how should the decision about
+> "low-power" Vs. "performance" -mode be done? Should it be in-driver or
+> do you think it needs a per application (userspace) or per board
+> (devicetree) control (or all)? Perhaps some more experienced (than me)
+> peeps in IIO can suggest a known good approach?
 
-Missing Fixes:
+I guess in-driver would fit better here. Userspace only needs to ask for
+specific ODR. For example, on low ODR (in case of kx120 it's < 400 Hz)
+it keeps low-power mode, on threshold (>=3D 400 Hz) it switches into high
+power mode. Seems to work fine here.
 
-> ---
-> =C2=A0drivers/power/supply/max17042_battery.c | 6 +++++-
-> =C2=A01 file changed, 5 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
-ly/max17042_battery.c
-> index e965659cd49a..71f2e82833fb 100644
-> --- a/drivers/power/supply/max17042_battery.c
-> +++ b/drivers/power/supply/max17042_battery.c
-> @@ -1608,7 +1608,11 @@ static int max17042_platform_probe(struct platform=
-_device *pdev)
-> =C2=A0=09device_set_of_node_from_dev(dev, dev->parent);
-> =C2=A0
-> =C2=A0=09id =3D platform_get_device_id(pdev);
-> -=09irq =3D platform_get_irq(pdev, 0);
-> +=09irq =3D platform_get_irq_optional(pdev, 0);
-> +=09if (irq =3D=3D -EPROBE_DEFER)
-> +=09=09return irq;
-> +=09if (irq < 0)
-> +=09=09irq =3D 0;
+static int __kx022a_write_raw()
+{
+=09struct kx022a_data *data =3D iio_priv(idev);
+=09int ret, n;
 
-I think this should be something like the following instead:
+=09switch (mask) {
+=09case IIO_CHAN_INFO_SAMP_FREQ:
+...
+=09=09if (data->chip_info->hires_odr_threshold) {
+=09=09=09u32 res =3D val >=3D data->chip_info->hires_odr_threshold ?
+=09=09=09=09  KX022A_MASK_RES : 0;
 
-    irq =3D platform_get_irq_optional(pdev, 0);
-    if (irq =3D=3D -ENXIO)
-        irq =3D 0;
-    else if (irq < 0)
-        return dev_err_probe ...
+=09=09=09ret =3D regmap_update_bits(data->regmap,
+=09=09=09=09=09=09 data->chip_info->cntl,
+=09=09=09=09=09=09 KX022A_MASK_RES, res);
+=09=09=09if (ret)
+=09=09=09=09goto unlock_out;
+=09=09}
 
-You still need to propagate errors other than ENXIO instead of
-swallowing them. platform_get_irq_optional() returns -ENXIO when
-no interrupt is present and other negative errors indicate real
-failures, not just EPROBE_DEFER.
+=09=09ret =3D regmap_update_bits(data->regmap,
+=09=09=09=09=09 data->chip_info->odcntl,
+=09=09=09=09=09 KX022A_MASK_ODR, n);
+=09=09if (ret =3D=3D 0)
+=09=09=09data->odr_ns =3D data->chip_info->odrs[n];
 
+unlock_out:
+=09=09kx022a_turn_on_unlock(data);
+=09=09return ret;
+=09case IIO_CHAN_INFO_SCALE:
+...
+=09default:
+=09=09return -EINVAL;
+=09}
+}
 
-Cheers,
-Andre'
+Let me know if this works.
+
+Best regards,
+Roman
