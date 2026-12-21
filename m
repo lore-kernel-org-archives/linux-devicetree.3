@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797839317;
-	b=IEnyl/PZPjdGv5ml3xg4jHrwALTKWlB1oKUVKVCGGq1oKgf6xF2VFy3jFi/NcKq7xgAJ
-	 RFYGjV7Lel7O2xrxB5A9APMUJDv9eHl34ufUe0yHtiskz6+etOKAk3ynpGv0vtkppxle1
-	 AUOYV9Mgt8lwle+dBAke5s6LB+6g8JCHC6xUx40VVybQ11xW2Uj6wqQhjuCVx+DXZwJ8s
-	 qZ724W6oKPhHCWvURfZa6knK/aed8fzryqZvfVJr0NArAzXWVJ5iQt7ZdRo0pgSMWiojO
-	 c+CMt6mx497+pxU1dKp85S5QgNJaD+cbEF1x1RPKsfV4WA8nuaWHoC/A+rwME98hQQA==
+	t=1797839316;
+	b=1u0xN/8pT9SrfcOtpwSc87MMkXvPo/EfVqYvoegHr3qhPmcFAGTA/9bIq3qq6Y4Jps2p
+	 VwtCzsPSM9U59sCY3ooW7A+85D27WT48wOtpry7+fLlLOcw42AkTz1NtWABOVHLiSj54Q
+	 Dm3J5Yq+/2gyn4R4rZPG4Tn0DBaXSkypHQI5maVDWtxEdmxR+CYQfS43TO+eJUCzPXC1J
+	 DLoHvgWBovSJvqYFFGoPmN1ncJ4UN80EqSPmJjzaK2Yn7guX9z68Wbe5T0dXcCtRwLexa
+	 metoHhXlW6UcjGciIC/5OZ619EJbEtgKvj4JnFgiPhqImnzswsJr2G+lCDyQW+m4upA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839317;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OWC1JNkmqpdPEopz/n1il7AbrKoqCupfcrlO6z4f/hU=;
-	b=b9I1VpB0AWdXc+5DNdbqCGpKMCJZvppxBUcvCG0lt8IASiuqQuRkol/wQwaYP2qVa3s+
-	 gq9YwBvLpjQDZmC5zj9/J7kW84U/ZMghrix+ANSAbcADnOyU5GVRdqi+GppXcrVcezyDG
-	 vYB7NGlzhnHvToSlC7z3qVuml1tggFdnizf7XPCkQhpmlphd031HAMcCzYPx7mcz4n9vI
-	 OpB80UWy9gC1VsLWyOYs8du6SxqMznEmyL9BA+uGRzGsSGlLFw2vizFhofIkjkpudKkJH
-	 Q9fnLgT7+UiBOjJzDtWPl7zxQAfNGmTtlF+q9cwMwcMW3koMHFypydWqCAPioO+PccQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839316;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	b=fe9jxJcks/eSqKCpVJ6wsfShAxJ+M+lCCa1GadnzQ38RLtYLk0r6DtYrhkhVSsglfEKC
+	 LhV0/HLYUMIxEzBYaXyUKe4Cku5UcljJyj2PfJ9Xu7A+bjN5kpPLgIPXi76yOMqvTcauf
+	 0bf50OQA9jwKngcrjwVqwkw2gQq0wS+AetK1t8kTvC+UUA3Y1IE0ggqVLIse2eI6KbQUW
+	 RbvqwDXiBL7DaUcx6ik6r3M/OCGCGFrBvGAdKy76EeO5PxW4xYSpCMXN5fuTMJKG4UX6T
+	 1/rMcoXAzkqG/bJtlViiMLaq5JXZYd+16IYtrvte5GZmhk2dtIiHHo76I8ICVmbEFBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9S3rEv8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkemATdE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0A7606A699;
-	Mon, 21 Dec 2026 07:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA77606A31A;
+	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9S3rEv8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkemATdE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797839317;
-	b=Y+RSGxYZGrcLr82v/l0AhkKsX1xa7ns/v9duvYQk1x20Xl6JrRWjJKRLUQ+qtYfoQsxV
-	 F4zti0/cHCwBXS3OP5G7j7b327DznKtg2rrXmG91ic7/yPiAXPmuPr3wxuZ2Juks7F2BR
-	 CkwyYXZlVtaZB08ujiXFNsKwBe4O9T1HF1T8eZ7QUO7GtVq+qv4arI5EplTPt/4AHFgEX
-	 872aardpEYHl7dIc2EXKfRJUHgmfD9K2ouAnjjn6hn7heaW+kf+EnjFvWvQk7KwF61Zve
-	 Jl3erLYY7wk+Ew14MBc/XBvtJNt4c9OFeX5rCWQq0bdUyR/Dy9J9i5Jb0bZcu1W7zBg==
+	t=1797839316;
+	b=y9/mv/5zpcukDHxvj5Y9PrNl5dqlnY6Ap9rAUzVm2cEREAQ3kIKN1BdriK3UxFMl+j0j
+	 MnbGioj6KrxPV4fUyZJ+vs/WgYvdVxZWUEO6Z0nlsfNq7y56rTdjnS49+6q6mZI27Svn6
+	 OZ2BIQseYhWgi2D84ojpTJDmYUpX7YKu3Aduq1Q8UE5r9I3rez755VtylCMijmElommt1
+	 mPsBu3nqAzpjyzGd5mHVCckCv8c6NQ8FHUHUZCZb1Xeu1YXLJ5/aRzzSKlx2tvcNuuorh
+	 rWiKRNCPYSGlr3MkBXMV4HMlmBUNoT97NwrmE0Zq/lMnjUirZO4vpSPhnvtwr2YbbGg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797839317;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OWC1JNkmqpdPEopz/n1il7AbrKoqCupfcrlO6z4f/hU=;
-	b=U/S6K/VnM+7Kmpaqnpm/dzJpRoXy8Hz+ZpgmYOqctiDOj/n8Y+kIW3tcFGg0kj0l1V85
-	 3uqB+4LlsuA05b1oszc6Lu0GpYSSdQgYMGh0tiXGjQpvByXz5QzHvixIT3S8qcT6v5qGy
-	 8i9E1VhxjzkGfeqIakqWZ/cdh4UKAGDCjQ64kEP5oe7oNDzgtADvPaIFo7jbhQqQgtg/M
-	 LSiMIUUg86Ogu1mNpIbR1wshscvR/0MerbdQZSoyrwv+XkRpZzIDs5ymC0P87VyCva9C5
-	 fze7IL++I7BBjl2E6+uG7iP0BiFpiB0E8m1QuQjSsymEKVbAzKVY7p63hd7A+ATF5gA==
+	c=relaxed/relaxed; t=1797839316;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	b=BkSJfEBtAA+S+uKuNykRPEo714+iuRYs8+pBtkNPCTm132UzFnyzK8T7DGOcx0YMQsjs
+	 KXpcHv15JiVzukCt7VR2UK3QFUhcE9X53p3gqw9qaq5CAUI314XINILJgnOCqBAIjJkUV
+	 KZftbXgwGZnDK2WVPbwkmyNx0QguFoRtJTTh0PmxFmLouRmDBW5JJOAHfki0108Z9fKr5
+	 bOTk/fQHxOXe+PvaigtiNRJaFQ/9vfxsREw2S/Yk7JJCVraxK12x/zyVE+4G01W+oNSYw
+	 6YvKqgYdVSUAdUu168qFeSc161ULP6Q5k0X/7WQdiaSMj2TI+tFPax+Zg6pxcC/mkdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9C2D1F000DD;
-	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C1E21F000D9;
+	Mon, 21 Dec 2026 07:48:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797839317;
-	bh=OWC1JNkmqpdPEopz/n1il7AbrKoqCupfcrlO6z4f/hU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K9S3rEv8QcDmzvJZzmBD8HgbtM6Uq6BPgF+9zKLuBOCxVMtGxRCpiOwmwAVTvMd4n
-	 3OgD8TzEaT7k+wn8FZUmf8diXzVz6tyxDMOlawiQrLQ2X4ry253pUIkkaOhB6G/e0a
-	 I0LjMgKRZmVOJURZJF8t0V3TqRx166Xan/j5p+0Oxl371hTQD4Nsn4QBcnsDdaxE7c
-	 pYeKO7mxAiJBrytaOuguMVts83e2fVIyZAczxM0j0F4B3aHGDvuyEzkktdVlUNJv0r
-	 LAtrYelXCCyH9JaZfH1TVeQJU5ubvqCT+DzqwP+d7y+IJP+t+MELNYeLDBDc8ib5v4
-	 jz3LaHJnNIK8w==
+	s=k20260515; t=1797839316;
+	bh=f+vsXtxzj8AW0HNz0vvLsPh3iNm3LRJr3dMFg5XKJK0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hkemATdETTFReocVeH/DRPBe9MX7+oh72flo52NgFKhc/aK2AhTSTbijYUm0fqekb
+	 K5JmJm7YYWANFvlbV8y31fgAPwSYRmcGjkVkQnzHmr0MxnGMLAdwPYvJdOBszwIQRW
+	 Gt9BHMve27CEdEPK8LOfAieTbGgylgWtfrIrXdvUUAxw0sY9xqz7LOoEwZksM/qQUK
+	 VmoK15P03SeXcUS0e+8p8OxwJ/2w7p589mfOrsUFfNIJonhvZOmW09igolhMm7LLOf
+	 kxuhrzb+JX5d4HuJX2sv2hZ/NOHmQuxB0Kiv1nduInrvxypTsZqHVjBh3eCy9uIhje
+	 rjD/CFNw5hvfQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5CFFA56046;
-	Mon, 21 Dec 2026 07:48:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 20DEA56033;
+	Mon, 21 Dec 2026 07:48:35 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 07:48:29 +0000
-Subject: [PATCH 5/5] power: supply: max17042_battery: Read the temperature
- from an io-channel
+Subject: [PATCH 0/5] power: supply: max17042_battery: Fixes seen on the
+ MAX77705 gauge
+Date: Mon, 21 Dec 2026 07:48:24 +0000
+Message-Id: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-max17042-v1-5-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-In-Reply-To: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOwQ7CIBBEf6XZs8SCta3+ivEAuLVrIjUsGkzDv
+ 8tqPL7JzMuswBgJGY7NChFfxLSECnrTgJ9tuKKiS2Uwrem10aNynbrbrIe2M2pnDs7bSe/7cYC
+ 6eEScKH9tp/OP+elu6JMopOEso3LRBj9LJLgNmJP6+6U0E6clvuVTKeUDDdnI0qMAAAA=
+X-Change-ID: 20261218-b4-max17042-329bcaf15687
 To: Sebastian Reichel <sre@kernel.org>
 Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
  Marek Szyprowski <m.szyprowski@samsung.com>, 
@@ -97,115 +100,64 @@ Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
  linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=3539;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839314; l=2158;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=y3/bkmwxhsr6/EefilRJOrh9+tEr9ITu2Ui5/AbO3dM=;
- b=SJNUlLTCIYER90OUEoeLuIyuqRpl8qwIWcZjsE9EWnNaFPd5op7xLNV/g5BVAIr5dleVqiiij
- Z74Iz+taxcNAfIoPIGMRulrOqs+VOlTHosz24bQYXQ6bX0IDYfkGedU
+ bh=EwuJZQp9ayjuxmr5fzZIo3RrCndLGlkA4QqhPpKpr3A=;
+ b=Zs6p75aH+mcGqt0pEqwXHD1SF3wnwiuzIHJGw+LM+5NCF4l4G9VcYWC7Us86t6EqrmAKZOmPU
+ J3Kai8a4eYQDKwAw6c2Bb9hgMpR3z3vTCTD2thlhjHzsXlKJgN9vUba
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
 
-From: Erik Peterson <emcp@enser.io>
+These patches fix four things in max17042_battery, found with the
+MAX77705 fuel gauge of a Samsung Galaxy Tab S7+ (SM8250), which the
+driver serves as a MAX17047:
 
-When the gauge's CONFIG.TEX bit is set, the gauge does not measure
-temperature, and its Temp register holds whatever the host last wrote.
-The driver still reports that value as the battery temperature and uses
-it for the maxim,cold-temp and maxim,over-heat-temp health checks.
+ - Patch 1: a gauge cell without an interrupt logged two errors at probe
+   and passed -ENXIO on as its IRQ.
+ - Patch 2: cycle_count was reported in percent of a cycle, 100 times
+   too high.
+ - Patch 3: the Age register, the gauge's own health estimate, was not
+   exposed. It is now state_of_health.
+ - Patches 4 and 5: a board that wires the battery thermistor to an ADC
+   instead of the gauge can name that io-channel, and the driver reads
+   the temperature from it.
 
-On a Samsung Galaxy Tab S7+ (MAX77705 gauge, CONFIG 0x0314 with TEX set,
-thermistor on AMUX_THM1 of the PM8150L), the driver reported a constant
-18.2 C through six minutes of CPU load that took the PMIC temperature
-sensors from 25 to 49 C, and through the three minutes of cooling after.
+Tested on the Tab S7+ with next-20261218 and this series:
 
-When the device tree names a "temp" io-channel, report the battery
-temperature from it. Without one, devm_iio_channel_get() returns -ENODEV
-and nothing changes.
+ - No IRQ errors at probe (two lines without patch 1).
+ - Cycles register 802 reads as cycle_count 8.
+ - Age 0x5c17 reads as state_of_health 92.
+ - temp reads 22.5 C against 22.544 C on the PM8150L thermistor channel,
+   and stays with it (22.6 to 22.7 C) while three minutes of CPU load
+   take the SoC from 28.4 to 61.6 C.
 
-The code and this changelog were prepared with the help of an AI coding
-assistant. The submitter has reviewed both and takes responsibility for
-them.
+Patch 2 divides by 100 for every chip type the driver serves, and patch 3
+assumes Age has the same meaning on all of them. The MAX17042 and
+MAX17047 datasheets support both; the other types were not checked.
+André, could you say whether this holds for the MAX77759?
 
-Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/power/supply/Kconfig            |  1 +
- drivers/power/supply/max17042_battery.c | 21 +++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+---
+Erik Peterson (5):
+      power: supply: max17042_battery: Treat a missing platform IRQ as no IRQ
+      power: supply: max17042_battery: Report cycle_count in full cycles
+      power: supply: max17042_battery: Report the Age register as state_of_health
+      dt-bindings: power: supply: max17042: Add a temperature io-channel
+      power: supply: max17042_battery: Read the temperature from an io-channel
 
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index 4e2e862f8a49..c26fe33598a4 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -481,6 +481,7 @@ config BATTERY_MAX17040
- config BATTERY_MAX17042
- 	tristate "Maxim MAX17042/17047/17050/8997/8966 family Fuel Gauge"
- 	depends on I2C
-+	depends on IIO || !IIO
- 	select REGMAP_I2C
- 	help
- 	  MAX17042 is fuel-gauge systems for lithium-ion (Li+) batteries
-diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supply/max17042_battery.c
-index fd67fcd2b6e2..0252cd802454 100644
---- a/drivers/power/supply/max17042_battery.c
-+++ b/drivers/power/supply/max17042_battery.c
-@@ -14,6 +14,7 @@
- #include <linux/module.h>
- #include <linux/slab.h>
- #include <linux/i2c.h>
-+#include <linux/iio/consumer.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
- #include <linux/math.h>
-@@ -95,6 +96,7 @@ struct max17042_chip {
- 	int    vmax;	/* in millivolts */
- 	int    temp_min;	/* in tenths of degree Celsius */
- 	int    temp_max;	/* in tenths of degree Celsius */
-+	struct iio_channel *temp_chan;	/* battery thermistor on an external ADC */
- };
- 
- static enum power_supply_property max17042_battery_props[] = {
-@@ -135,6 +137,16 @@ static int max17042_get_temperature(struct max17042_chip *chip, int *temp)
- 	u32 data;
- 	struct regmap *map = chip->regmap;
- 
-+	if (chip->temp_chan) {
-+		ret = iio_read_channel_processed(chip->temp_chan, temp);
-+		if (ret < 0)
-+			return ret;
-+
-+		/* millidegree Celsius to tenths of a degree */
-+		*temp /= 100;
-+		return 0;
-+	}
-+
- 	ret = regmap_read(map, MAX17042_TEMP, &data);
- 	if (ret < 0)
- 		return ret;
-@@ -1497,6 +1509,14 @@ static int max17042_probe(struct i2c_client *client, struct device *dev, int irq
- 		use_default_config = true;
- 	}
- 
-+	chip->temp_chan = devm_iio_channel_get(dev, "temp");
-+	if (IS_ERR(chip->temp_chan)) {
-+		ret = PTR_ERR(chip->temp_chan);
-+		if (ret != -ENODEV)
-+			return dev_err_probe(dev, ret, "failed to get the temp io-channel\n");
-+		chip->temp_chan = NULL;
-+	}
-+
- 	dev_set_drvdata(dev, chip);
- 	psy_cfg.drv_data = chip;
- 	psy_cfg.fwnode = dev_fwnode(dev);
-@@ -1770,3 +1790,4 @@ module_exit(max17042_exit);
- MODULE_AUTHOR("MyungJoo Ham <myungjoo.ham@samsung.com>");
- MODULE_DESCRIPTION("MAX17042 Fuel Gauge");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("IIO_CONSUMER");
+ .../bindings/power/supply/maxim,max17042.yaml      |  9 +++++
+ drivers/power/supply/Kconfig                       |  1 +
+ drivers/power/supply/max17042_battery.c            | 39 ++++++++++++++++++++--
+ 3 files changed, 47 insertions(+), 2 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-max17042-329bcaf15687
 
--- 
-2.56.1
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
