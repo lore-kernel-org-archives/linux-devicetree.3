@@ -1,100 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797861149;
-	b=LhbsVwPfKYWf6LhLdgi2VYW7PlqeYOkwcABM5hrx3FxeRtG/fakxcoM39T4S69tqd1Qe
-	 FUL2s0nBdnpb8x9kXHamb4K2m/123VPVgNN/jc6+7NEXoTK8htGZpXMZG0ikzvLus2MbJ
-	 uEYSiZfLjG6FGk0dCN1wX2kJqy1ny3FyNprCNZkZmx/1Fj9Safgk0fyfEcm0p+uyqkBkX
-	 6Xw+j0cZFTn9sv6c7arf1Ofnj92mL4//DG0SoirBJ2vgx66KBbovZ08KoQ7abb0KK1R/q
-	 e1epAU0Iu280+Q0Le9NPTIXFP10WLnFG5nYxUbaNqSypI1z3lKY6Dn57ZYRdoCcJVKA==
+	t=1797861168;
+	b=HTkzL0BkLQ7NL0P+TdBZVnKE3wRItpKirOQAU0fp/rQno0MIfSjpAf0Ezr8viQKmQ9HG
+	 TtqLntC1fVxRvSMWgSAUqOw18YlGuHnQzMHhXWceF4+UOdSQU3rw2yvjv+bGiPqKJecC5
+	 Y1BSZHCwzxX96FHdr1lFtQniHdcOJIwZt1huH/qSW8FiaOd3vfnlHaPo4AAJx/yl1V+fa
+	 az9xMf2De8YAoN3cWLdNqgLtUBPkdHNjDcop2gJReOnYYPU8f663OfHhnhsUJyFDG4iVE
+	 Xr51Yz4dxPgg0TanProsMAueoIDu+Za5ISQ/6Ub09VAxyH/LPQ3xB3XAgb9qimXY84g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=sGayDYWzV84ejW7N0LKzTVKM0g3/7tTeX4AW1+aIQzY=;
-	b=vg3s1q0FldQDw8/l58VAGfXYdlN8Vzy6zCxxNYdW5HRgEr7B3kjJleMculTsrCE6Vn5J
-	 rsWHyI/CBpl0+NMvhN81/ZMe62QYw8Vs4eRZDgsh6c8ZUYkGyxqkeS/NJ3YcK6pFFzZns
-	 ub5tl3Ty0NqLAtXZX4h/xY5PJW7SZewhvfTUFiDIiHNDkj6LzGGj87fDCKEdCHYb4XCO6
-	 X0SOh1cpcNvH1xbDBgeIBIm+2fK7ZzUFBFhC/ihfmMMlu9wndCkIvFRE8LvOw5eWnKIY7
-	 fy6YYFovNsy07mRdRNSQ/yMEBOrZAtREr2Zrv6m2q3cdm94Y3gO1kzfYigs/efWhLTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861168;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Mh+VytgpjJ+PHNUlcgllR0bg+Nr/BzpHVNvvPNFoXcY=;
+	b=0hYCvnL4Uv5hfIjG424aPCs/QL1TogE2GxJin+dBZZj2rUb97RBKW5BxFwfV2pKnFBdX
+	 hdv3Be/j5SG2fddkXWqBQLNimF19SDgbYUYlTMAUKQNfwFK8bI/jAq5/41DVvwdkx6+Xh
+	 xCom6iRwxo/hY8saWwovuJunqoe0IztrDHx5iXpsrMs+ikPNUEWnFuzKNfvzuZGi2eJiR
+	 4xyWJUluueKe491VKFeAzfUwM+Jps4Reu8kKru1VSZyDP+eAx7mQvTK7VSdFfFb4id7Tc
+	 7gJhMbipw78sgNN12R2QAiYHR+/UHneOFobo/9rv91AGeyNqihJc5JjX1b9Cl4qrLaw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wrJ0We9q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OUyzMJFK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B233C606A338
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 13:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B233C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DC9606A335;
+	Mon, 21 Dec 2026 13:52:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24DC9606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wrJ0We9q
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b8f6f6b224so10250767b3.1
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 05:52:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797861148; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fayD/tqxVh8wgPuyEFJwjKcqKZaJ4qYC/WJ6Z07Wy5ou7sTUKyHUIQTvkdJEtxZE/a
-         Wk9ibzyyM1shoNX2iGIvbgc8lj7VkIIsCk1cP7Pg0kU0382CVjrHHZ9kxnwqjSbZLvJg
-         K1ZvP8I2whr7bwATDh/hZkYlVmMBGgigZaJ+AxwNm4EXYQgJVh3g0OMz6U2H5VXN5wEf
-         Dqz3TpTNpevlcRUPCsicJjRlGpSf/ZUcopSVMpQx0/6QxGUvy5yORft/747XDRwxlCmD
-         G0ZRqCRvjEfTvozUuJTkqs7BWsv/N87WS+92I86S+7Jqij5pRhvKxEv9yKHmkL0WUzzf
-         /tww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=sGayDYWzV84ejW7N0LKzTVKM0g3/7tTeX4AW1+aIQzY=;
-        fh=Dzc9nrNZ4bDLKMHYEyW3PXLZHHvGM3qxiUsZ06oJ4Nc=;
-        b=LJO8JbeyJac2dN/Dv4GtJXYYGRvco1saTZdHK9lhEuJRwuTC6ju0Oi5C0rkbcLKsYE
-         rUyfWNkbXjnUliswrXReZlmoIETiI1nsM9NiXXqaFAgDMMV17iugfZkcIuef+YdQHhJj
-         pdBMigDopbcq6WynxETiHRv0tsOtOswyyuvgMopi/sYYl2WrGaGEtZZ3fbpMGdDgSsB2
-         7DtHUOa9qVVnuS1PdzCHvBm29LF/4Na+9DU3nktfhobIh+2kd3U8DfJUaavECPLSZnQX
-         6OHiliHx1Sfg+V0HNDowVvyaYHSwSWcurqMbzOAlNQwpgrUXrDR/6Te0YxkIYYyw0OFg
-         +X1g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797861148; x=1798465948; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sGayDYWzV84ejW7N0LKzTVKM0g3/7tTeX4AW1+aIQzY=;
-        b=wrJ0We9qwbtumqFWjiEk9uKnYacvmmoZiexb3Gak7wJEOqGoJuKIZrPgLVGqBlwI26
-         mC6TwRY4MyJpbAX0WOs5a/idz81lSo0TT5Ywk52TVaUFjS/1b4ZPqJCuZ9PZoKTGOA7U
-         mlMldps1q/B2Z6OqfWuC+ot+tD/SFQgx+DgVMoZ5xaL7n22XvOMPQM7FkMw4ljKGbh5D
-         IZdAEAO5eyK1bvthYUc13/5Hn74XbKGM9K7SgJhS6+h+W7ncr/tU9aETN6MOb7Q7d6Yk
-         lcdVD6wzYQCQbR0MV1By9KI6Jq9KoEcjiump3MfQmMFjuGcLeHLepWDe0qUr7LgzIryq
-         soLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861148; x=1798465948;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=sGayDYWzV84ejW7N0LKzTVKM0g3/7tTeX4AW1+aIQzY=;
-        b=0lyGCWesA8B8RjJviNzXFRY2u3lNO+TzfCIgs2mM6EsAPDHiE/0nIJmwauluo1h8Z0
-         T8KGDJgjRe7zAF08vBaZbC7j2DT2AwsfA8RCfnG1apC6a8urYIDWQddm0M9yd/ZWlUPc
-         HwzfJQHUmPeE46LygyfuF+Bplxz3PiphukDy+Anjry0+zhDfJLbLGK/0PCyajEi55Bkr
-         F+uucJCPSa6iWcslY58AalxdZymTYb4MXOgGGOpd2aldag0GcypxchtawNeZdmtzVhrM
-         wFol5g7UQ15X5WsuSXHnttPR/2h1xkinNREXGk68d7WztES5kaxGb/73iKKW2AvXLfsB
-         ShEA==
-X-Forwarded-Encrypted: i=1; AL+hErE5n083/Dlu+h2PZJw8pIrUhEJosp8oEF69i75+fAuIzgMJ4MR1d4jzUANDJ8YiBwSwP//gZTyo31LU@vger.kernel.org
-X-Gm-Message-State: AB4q+uERCTyBbaigSKR/ZXVXHl6u9OpCL1BIKmJvAiCJzF7l2LZlcFWs
-	QWqOoEgnylM8puyshGtpSmXwH2WnJ88sKtRY/zavKIeVSCg8am+8imOYtU3PlGO76C7bp5zkix4
-	Yw/0f/5dMq0oWsErNiVl/fWf5pZJS8Ks=
-X-Gm-Gg: AZFdTZdTIYzWgusTPFhW/pdrWhR/VmWWWiszErcv78B8V8NMCCjkDyyEO6GneKNzR5x
-	/3xVNWMvYYyiBQUIfbmqqn84GyoUXdeHb/K2KMy9HV2z+b6ywgf1X2IVvJjwPG8vIUVUjsPSpJx
-	/YYmTkubG0jGQdTqTaHYWW91xFIKpyihwhU1NqW73asC5lJdEKoKRezYB/UXyRuuqWlRAYbHGqs
-	BKTFrkQGQONQT35R3PKDG7IRoSoz9zDxGVvLJqdrUNLYZOscjnTPM5lTmp0qBIlb8pCGUqZ8VWa
-	bNL1WNOkuuRYbUL0l+bFlGmJSz04CCCrOnEl+YuXCgX1Xw9JoKEQBXF/vZdPGqpKEV/Adj05vBG
-	EAU/P553NXzstycxPqGIG4wYvRjZGweYQud90x+Y2ngQIgwbVpq2px9ZMCjxO4O1V09Ssnpe/1N
-	14C5fNMcz0CNnrOqOwWr0mX4fFfcEwO4eiZwOTguX+e7FKYWm5kfLGnJ9v7x3JqCkq2HyEz7vK
-X-Received: by 2002:a05:690c:30a:b0:8b9:d6f:7344 with SMTP id
- 00721157ae682-8b90d6f7ce8mr2838557b3.100.1797861147351; Mon, 21 Dec 2026
- 05:52:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OUyzMJFK
+Received: from pengutronix.de (2a02-8206-24d8-ea00-f13f-a77c-c1eb-09b6.dynamic.ewe-ip-backbone.de [IPv6:2a02:8206:24d8:ea00:f13f:a77c:c1eb:9b6])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1DBF4205A71;
+	Mon, 21 Dec 2026 14:52:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861166;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Mh+VytgpjJ+PHNUlcgllR0bg+Nr/BzpHVNvvPNFoXcY=;
+	b=OUyzMJFKKXZLwUPbHHWNW2CzFuZiRFkDz92YnrTd0gOSsa9/7oMznW1kx/+eZN6TvORld9
+	BZKQHWwFY7Tqz1yKlvYPf2l02EdMKSxrvYGgI7I2y9rAAkuADVmOqwiAzDs2Hio/VLdovJ
+	t5I3N8R5ZyJD+xYZJIF8jKJ1jsdqq/ev+05WwTvMUaHHmhfM6O7b+vINZKDrnYovci7A54
+	0p2QI4JHFQyma3Zknl7sRFtdPlmxPHzuiXEAeSh/Cg9vFpG/aebDqJB+tiIwgYqCTe1ysn
+	xXfUro/bp2kH6pr9j9qYLWEKu9ZuKM1npoBLsknR3YaQQ0lbT6ycTrRUwQnOxQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861166; a=rsa-sha256;
+	cv=none;
+	b=QAApdvXHZTNWPojZ1LqwKUUgXj+QJRC7X0uUHSiVJE+s8DJoAlYdyUZ2cEwnCmqB3Rnnfh
+	NtcjaNCnEA42kEj8oHrNmmIy7Qfb1GA3h2jTw4SWRd7DWnRlu5D1JtwX3GnjMVSzyvfbwC
+	4kHvOmI6UqpZygp6eWbtJpU7xebMIHuVa4WK8DKAkV3WQSw7FVo32AHTzpmlTXb+sFHICw
+	VzmVs/KLCrY399Tpd5j/bQw9u26C0tO4xxWFzJNbSEu4YqurGrffQNEnt+aUSCkhgx/5KF
+	jn8CNEBshEiOl3THOdRRQsbAkVJjHfycZ27vFWpJNoNthHwV48uGwNyqibcqvQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797861166;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Mh+VytgpjJ+PHNUlcgllR0bg+Nr/BzpHVNvvPNFoXcY=;
+	b=hHLP8yEKJZj3HehetzWv9oDvkzfF0RdCB6lHjU6fnMAKH/3APp0U6eW4nM0z60WhD49SzO
+	XshRMmgHh0PzVThKMJ3Yr/7SaFtZwl/qHc480TpyBnfNMP8hUsTnr1s/QuKIPRZeIJbSOb
+	oI2JmozjWTjznn8XZhyNMAuIlknb1T6f3LzRpyNJ+mzK+BUu0PSg57u0+KOpoh8ppGktg9
+	JTqenHOJIo6+OGvKWnkZPWgVhe2uztOfonjzAXvO7Nkv9MxJn+Q5LpA9Fq23CRB06bpFUP
+	Xi4LtzOTq6dGdYwF+Rs6IgcqswqdDuk74b6UVndu/ZwztMDjtRI7Ws44VZOQ8A==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Mon, 21 Dec 2026 14:52:31 +0100
+Subject: [PATCH v8 2/6] can: flexcan: disable all IRQ lines in
+ flexcan_chip_interrupts_enable()
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -104,87 +84,86 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201213534.343361-1-robimarko@gmail.com> <20261201213534.343361-3-robimarko@gmail.com>
- <0c3fef2d-8875-496c-9876-1643f1698b3e@oss.qualcomm.com> <CAOX2RU7FViZPh-W1-_+jWKCE7x9Xk_6ii9800JSWPSrOseRL0w@mail.gmail.com>
- <p4jxhr5ezmxi3lqtiof5txfzj2rt7xu5pmqlyeo7gjc5nrdkin@iionzgtkyeq6>
-In-Reply-To: <p4jxhr5ezmxi3lqtiof5txfzj2rt7xu5pmqlyeo7gjc5nrdkin@iionzgtkyeq6>
-From: Robert Marko <robimarko@gmail.com>
-Date: Mon, 21 Dec 2026 14:52:16 +0100
-X-Gm-Features: Aa3M54oSNtvlnQo683I2HbcbQXHe654dO8a_Sn67ZRFo7FFEWY1cWAGXznYTgII
-Message-ID: <CAOX2RU7aPxV8zPUE3y4AVu6F5Bre0=m+ci=NtwcDbcvZJcY9YA@mail.gmail.com>
-Subject: Re: [PATCH 2/7] pmdomain: qcom: add CPRv4 power domain driver
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org, 
-	abelvesa@kernel.org, ilia.lin@kernel.org, rafael@kernel.org, 
-	viresh.kumar@linaro.org, ulfh@kernel.org, lgirdwood@gmail.com, 
-	broonie@kernel.org, angelogioacchino.delregno@somainline.org, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-flexcan-s32-v8-2-8c9c843df9ea@pengutronix.de>
+References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
+In-Reply-To: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, Peng Shun <pengshun2007@gmail.com>, 
+ Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ devicetree@vger.kernel.org, 
+ Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, 
+ Haibo Chen <haibo.chen@nxp.com>, 
+ Enric Balletbo i Serra <eballetb@redhat.com>
+X-Mailer: b4 0.17-dev-61706
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2078; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=naZ68HsDICnwFANbGZ9Hp3LvKXNcLdR8VC38U++g3AE=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjW1FfzcFM8kJVpxcvz5uqXN1u6mup1q7yfz038asJ6e
+ ePCgnb5jlIWBjEuBlkxRZalP04oCgQ6lPa+TJgEM4eVCWQIAxenAExEw5nhf/gx+eypHe6iJ/4t
+ ebbzO8fWW7HSR2w458XJvv17daMt/waG/6Epl+8eXsq+Q+9Q9rZ5ravEmQ/8f1rYLmxqc3kWX8X
+ eqawA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-On Mon, 21 Dec 2026 at 14:47, Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com> wrote:
->
-> On Mon, Dec 21, 2026 at 01:12:10PM +0100, Robert Marko wrote:
-> > On Mon, 21 Dec 2026 at 13:09, Konrad Dybcio
-> > <konrad.dybcio@oss.qualcomm.com> wrote:
-> > >
-> > > On 12/1/26 10:34 PM, Robert Marko wrote:
-> > > > From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> > > >
-> > > > Add a power domain driver for Qualcomm CPRv4 controllers. Read
-> > > > calibration fuses, map OPPs to voltage corners, and handle CPR
-> > > > interrupts to adjust the supply voltage. Expose the corners as power
-> > > > domain performance states for CPU frequency scaling.
-> > > >
-> > > > Keep controller and SoC parameters in descriptors, including callbacks
-> > > > for SoC-specific OPP selection and array power mux control.
-> > > >
-> > > > Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
-> > > > Dybcio.
-> > > >
-> > > > [Konrad: rebase, a whole lot of cleanup/fixes]
-> > > > [Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
-> > > >
-> > > > Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
-> > > > Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-> > > > Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-> > > > Signed-off-by: Robert Marko <robimarko@gmail.com>
-> > > > ---
-> > >
-> > > Dmitry picked this up in parallel - can you rebase IPQ support atop
-> > > that?
-> >
-> > Hi, I saw the series, it should be possible to use that as a base
-> > instead, but it's going to need to wait until after Christmas.
-> > I am worried that it's going to stall again as it's quite a huge patch series.
->
-> I need to take a look at your patches too. Maybe it would be easier to
-> land yours first.
+From: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
 
-Julius found a decent number of missing things that he fixed, I
-planned to send it as v2, but then your series was sent, so I paused
-that.
-The tree that includes these latest patches is here if you are interested:
-https://github.com/robimarko/linux/tree/qualcommax-next-20261211
+flexcan_chip_interrupts_enable() disables only the primary IRQ line while
+writing to the IMASK and CTRL registers.
 
-It also contains IPQ6018, which was planned to be sent after IPQ8074
-CPR laid the foundation.
+On multi-IRQ platforms (S32G2, MCF5441X), the additional IRQ lines (boff,
+err, secondary-mb) remain active so their handlers can fire while
+registers are inconsistent.
 
-Regards,
-Robert
+Disable all registered IRQ lines around the IMASK/CTRL writes. This
+also fixes the resume path, which calls this function.
 
->
-> >
-> > Regards,
-> > Robert
-> > >
-> > > https://lore.kernel.org/linux-arm-msm/20261219-cpr3-gfx-v16-70-34de6f321794@oss.qualcomm.com/
-> > >
-> > > Konrad
->
-> --
-> With best wishes
-> Dmitry
+Signed-off-by: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
+Reviewed-and-tested-by: Haibo Chen <haibo.chen@nxp.com>
+Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/flexcan/flexcan-core.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
+index 11045496fcdc..1d1aff644e1b 100644
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -1540,14 +1540,28 @@ static void flexcan_chip_interrupts_enable(const struct net_device *dev)
+ {
+ 	const struct flexcan_priv *priv = netdev_priv(dev);
+ 	struct flexcan_regs __iomem *regs = priv->regs;
++	u32 quirks = priv->devtype_data.quirks;
+ 	u64 reg_imask;
+ 
+ 	disable_irq(dev->irq);
++	if (quirks & FLEXCAN_QUIRK_NR_IRQ_3) {
++		disable_irq(priv->irq_boff);
++		disable_irq(priv->irq_err);
++	}
++	if (quirks & FLEXCAN_QUIRK_SECONDARY_MB_IRQ)
++		disable_irq(priv->irq_secondary_mb);
++
+ 	priv->write(priv->reg_ctrl_default, &regs->ctrl);
+ 	reg_imask = priv->rx_mask | priv->tx_mask;
+ 	priv->write(upper_32_bits(reg_imask), &regs->imask2);
+ 	priv->write(lower_32_bits(reg_imask), &regs->imask1);
+ 	enable_irq(dev->irq);
++	if (quirks & FLEXCAN_QUIRK_SECONDARY_MB_IRQ)
++		enable_irq(priv->irq_secondary_mb);
++	if (quirks & FLEXCAN_QUIRK_NR_IRQ_3) {
++		enable_irq(priv->irq_boff);
++		enable_irq(priv->irq_err);
++	}
+ }
+ 
+ static void flexcan_chip_interrupts_disable(const struct net_device *dev)
+
+-- 
+2.53.0
+
