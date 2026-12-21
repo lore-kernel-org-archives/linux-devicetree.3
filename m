@@ -1,103 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848839;
-	b=Sb6gDUokxXwOb7RjcMcb14HZSWooHzkQpO155DK1Zzl+prd8oKIRnld4e1JSDIdwG3Bg
-	 yAdx+eV3RuKSGT/NjY/lOJbEE2Kpd5ugHXIhxrXHpcpG9WvayMhKIKPvpdStVkkp2U9eX
-	 dan/W2plxE0CHSTKX1q8lepMJlpntdROHy+ODtwQS02s4BAKu8RFDZh/I3JyYdb7dxfc1
-	 Lk6GasiXzvXVt4xWgo4HDvCchPvNafTe6x5+mkG6B+eB1MXi/wYLfPTuuoO11J96QFRJC
-	 MSXkNDo68+7ZfOcgScy/Z96zruQOGtAvCF5jUi/SofXqx5AIU3ij73hTf/vv9OKItZg==
+	t=1797848915;
+	b=AktQBVmZne34Lr2fbo8GknPpr13dJe3Y8lQlUkpK2UhaDZsSCG1Qd3CZhIzJ1i7nvjYL
+	 DQO9mLbG9CjDVz/qbN3zhiHkMeNbjAQ8ZFfnj6kkjnQSRZARiwUwfj5+pslmaGPlr+5j8
+	 6M80dRsVd6Wqx42CyqLsL2mH9N0XRPiBjdwBMI5qAty7IdpY68V+Wo/N93i1W0MUoKDRR
+	 lFLw5DtBcMCCCmXHst/2hn3mVCnlmXNwh8+24xtIqCX6KbRM2IxvK1gjqK0zVMn0uL7u2
+	 q194w4OLOBKBBjsyyZ6ySYrakV+qyfh0CMkyBtcF7cqTcU1lPlJmoB5gzogM4ZbCw+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=S/h2FLeTN16iyIpFgBN8EvsdJ/drBqHXzOCYP5midtQ=;
-	b=ln6NVn5W1/K4yeWWxAZdbF7ek6Q+FJdLnFQc5WbXqcTbezTDtR92re+IhWjIUSO+w9x3
-	 r0tvWZ0fbWL3c5oEPc10v3gnjUxWe9kFE1wFEwQB9OAV1rkDuRQTxhr7+oVcqmhDWM4Zq
-	 kMIJZC7lYU9Kg7g62vICC52M8EQq/Zx4Ot37zAK/IIqeh50RLb6TIsAJMzcomS8s2XAIn
-	 1Udgy0wnnBTYLkOL/s7F9z4VgRasjFObIghSPeNNbZHrOpmoI+p7UGJoxLeXrA1iKfbYS
-	 jG/ejS7DsRhEr61J4aNEHWw8sLkzmE60xYgddaWldauR3mfPytpAuGlkwvIqpz3ktPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848915;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5rm6l8hHVrq74KGuheEsI0Z0OfjYvJQKjgXSP00J2dU=;
+	b=tSkvcSk7/rwrFcZS3DaoLGcvtvsRsnowl+tjiRjq9OdJ2E83U+8cgdMpnpvULjI/1LrJ
+	 K9Cv9LiYymarRJA2wYWZ7eIbZPxmCk4Rtn7ZkSjWPv7F8liOi92WmU4OnRjs36nTjgD7i
+	 ZxLrf8MMzAtbahMdPm7yODsb2w37KCqYAPOSJuZyO972V0x28Gll/wqophVgF+EX6Psbw
+	 BjvRYQ+utNz6tC5CX59qeh3Shd507/c8HZTEIow5E+7oLwNVO98LlHyM6pKg+zo5sEcoq
+	 eCo3VGMr9oG4hOWkamRlrDDOlXuuHMkIr3SXc0ed4Uk8qOh5vxAiSrXWmQ/bfwTbCOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hHZAk+mG;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3WCfe3f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AC8606A684
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:27:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53AC8606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA64606A31A
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 10:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hHZAk+mG
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso2396660f8f.0
-        for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 02:27:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797848837; x=1798453637; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=S/h2FLeTN16iyIpFgBN8EvsdJ/drBqHXzOCYP5midtQ=;
-        b=hHZAk+mGerrb5wBgN7lhRsrvKAk0Tr0Ziy8Ls7Nz+azUWKFuuSEcu7SwNMUNyqS/yL
-         xu+sBsf0wmSdxxa8aaph5hn0ZXNqVSEU0wtK/U2isDgZ0A/dVz0mMgRCezo+3TQ31mjl
-         InvgXeKUn+Fz8bET8kJ9MpElLEhmfnHSiGigqqRqYLNpDJ/OHt34Z3oy+yOV5nqmKsIM
-         54taDwbPX9/j4AZ8EtW+oy+2x8qhItYZ/iPzTiYsojmYSlzHL58Ovx4wA3PVKiZGldg8
-         zEbYmpGmpF63rGVJRBD0miweSZ6Sisuc5D/XRuS+42h7AZHLUau/eW90KLK0kvkKsu6x
-         MbAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848837; x=1798453637;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S/h2FLeTN16iyIpFgBN8EvsdJ/drBqHXzOCYP5midtQ=;
-        b=2lxe0LRAqHGup21Y66/bqhFTrxi1REIKDVot2WbXCTXPre2A6Ez/UyigwfrUeCcM7P
-         rcjfsG2VUP1wxrMw+kPd578Hpn8j+ZSQXmg0h7hOq9upnc9JW8Rsrn7Cnuh3cKXDjfTj
-         3E+ozon7D8VCyo/QSHovvjXfgOzUHpGGshLBFb85iX1TEMw14JaDx2iYBu5zNbDGDI59
-         u6gVXB0SsJcRAcOwZcoUsq7WyWXWGnkWOXoGl1QvN4uWOII7bRNKqw0hvEKLQLa/6UnO
-         C54XN6eOEYfmCO0EynTVj+kyEGok5SRO9keGeNd/jykml3iiokmGXhRjMQMuvLHAgGDq
-         C+zw==
-X-Forwarded-Encrypted: i=1; AL+hErHmU1VsOx+ZKNs0ogVZJTq/dv/HtiivEEiFordgbfXpsw8gl1sG2xx+VJpqGop0ymqlvjC464uaMfqQ@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7Ec8tmLPzPcFCvhHweunAMQ9T3JD130ibLU1EACQghAqG2mz7
-	f2E3hhGQUyymG41osfxV1Jdqo64ObjLGsNzJLE/TTZ6zCqpyLOOOrRuV7WnSYzS+02I=
-X-Gm-Gg: AZFdTZduwrZ3m5dLmfasv4L3i+OFysFif/WuXlh4LPuOAwVDwDakj6kixx1nEoYbLsD
-	p0dtKeCc36Qja4JsepQmC1heyq+c6LywBQeYmcT8GBGWyFdn0ZtbLFZal/xpak4sR27WHqkNi4u
-	f8iLJNxeYlvXdRrk6zAZ8rp6H5YDhH7IlCqSD0ADb3FsIvC4fJWxeyXoD/d8aKpn+gpehjt5ZbQ
-	4gm6S7CPlq8vqWbV6Pl+y3oHrQh+Do5e7pG+SNcvsp1sGwK2JovlUkZV7euhL5y9Pw9yzFCtI56
-	99WT8lCVXISQRRL3E/BbmKo5danHY10vnpCAARMKV5MA5awrvyi8PUiSi5vaiZea3WNXKvIcyhj
-	fWsGBZ4a0SdalmS2v62micpt5eKfQnvPRODp0ZKLsDvgTagRe2BF3VqHQWdj2JGdhwon9P45u+G
-	tuOO2UxSXGYvuwtL5iUjb/vKh7JWOyO/EtcaJOBwwYoJX+ijiKkWXCs1cOLlOsrWVtl14YC8LE0
-	cV44GV1d7zOTfekeNUUU9yVIba1LTEhT+BRytxtRBZXDH1zHAHn9QVibx2LOeBSeF36jaN0LJbI
-	SVMHeNR8+5kUxGgCtBTh14LV6UgowmP8b9fHVv9jRvJFIBxBYcMmqGkXO2VIlA+3YdVL2XuOHmH
-	g
-X-Received: by 2002:a05:600c:a307:b0:4bd:c9a2:a631 with SMTP id 5b1f17b1804b1-4bdc9a2abbdmr12073895e9.24.1797848836692;
-        Mon, 21 Dec 2026 02:27:16 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm112754225e9.2.2026.12.21.02.27.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:27:16 -0800 (PST)
-Message-ID: <c91a95313bcbfc6e4dfb172fe69d9e192ce4ab76.camel@linaro.org>
-Subject: Re: [PATCH 2/5] power: supply: max17042_battery: Report cycle_count
- in full cycles
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: emcp@enser.io, Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-  Marek Szyprowski <m.szyprowski@samsung.com>, Sebastian Krzyszkowiak
- <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, Rob
- Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 21 Dec 2026 10:28:03 +0000
-In-Reply-To: <20261221-b4-max17042-v1-2-90ae61a26cc5@enser.io>
-References: <20261221-b4-max17042-v1-0-90ae61a26cc5@enser.io>
-	 <20261221-b4-max17042-v1-2-90ae61a26cc5@enser.io>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g3WCfe3f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51CF91F000DA;
+	Mon, 21 Dec 2026 10:28:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797848915;
+	bh=5rm6l8hHVrq74KGuheEsI0Z0OfjYvJQKjgXSP00J2dU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g3WCfe3fyieVzoHLu9X7an1f6mBOViphwNFZ8aiGbeZibaRpzt4dWK0pERu8ODmgk
+	 0vWXO36p4pjpD4IWEJ8Zc9KR3lhtZhRA4rKH5wU1ejYZQU0iFbVxNDSdCaIpVMvEJK
+	 8swNJx3snvCCStYd61M5hTxlcqSu36om2cv+rI+gGoNHRqTcpDS6wxvkldS8yYQAZQ
+	 MoRrz61EIT5hVjV9IlKOYOJ0Xtf3gkCwxafizgYemkI3GmOTDNIixS7ltk+4cRnDD+
+	 Fyjo4fP3fDcng3pnIYWtCEo8TgqIM6NQ23zqzI8EHNOm5DKuaIJraiJiXyGH2iguyb
+	 TYru3i0xFU0Gw==
+Message-ID: <sashiko-outbox-281471@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 05/11] iio: frequency: admv1355: add suspend and
+ resume support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rodrigo Alencar" <rodrigo.alencar@analog.com>, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-admv1355-driver-v2-5-c8e081967204@analog.com>
+References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+ <20261221-admv1355-driver-v2-5-c8e081967204@analog.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -107,58 +61,111 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 21 Dec 2026 10:28:34 +0000
 
-Hi Erik,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] iio: admv1355: admv1355_resume() bound to .restore without
+  chip reinit
+- [Low] iio: admv1355: admv1355_suspend() leaves optional lo-input clock
+  enabled
+--
 
-On Mon, 2026-12-21 at 07:48 +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
->=20
-> The Cycles register (0x17) counts in percent of a full cycle: one full
-> charge plus one full discharge adds 100 (1 % per LSB in the MAX17042
-> and MAX17047 datasheets). The driver reports the raw register, but the
-> cycle_count ABI is in whole cycles, so userspace reads a count 100
-> times too high.
->=20
-> On a Samsung Galaxy Tab S7+ (MAX77705 gauge, handled as a MAX17047),
-> the register rose from 30 to 89 between 2026-11-02 and 2026-11-05, one
-> LSB for every 2 % the state of charge moved. Over the same time, the
-> gauge's own current, integrated, came to about 0.65 cycles of the
-> 9385 mAh design capacity.
->=20
-> Report the register divided by 100. A pack with less than one full
-> cycle reads 0.
->=20
-> The code and this changelog were prepared with the help of an AI coding
-> assistant. The submitter has reviewed both and takes responsibility for
-> them.
->=20
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+commit f9d82077deda79bdcaa8e49a0b636621cd566ae9
+Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
 
-Missing Fixes:
+iio: frequency: admv1355: add suspend and resume support
 
-> ---
-> =C2=A0drivers/power/supply/max17042_battery.c | 3 ++-
-> =C2=A01 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supp=
-ly/max17042_battery.c
-> index 71f2e82833fb..3acf09b3e298 100644
-> --- a/drivers/power/supply/max17042_battery.c
-> +++ b/drivers/power/supply/max17042_battery.c
-> @@ -310,7 +310,8 @@ static int max17042_get_property(struct power_supply =
-*psy,
-> =C2=A0=09=09if (ret < 0)
-> =C2=A0=09=09=09return ret;
-> =C2=A0
-> -=09=09val->intval =3D data;
-> +=09=09/* Cycles counts in percent of a full cycle. */
-> +=09=09val->intval =3D data / 100;
+This commit adds system suspend and resume callbacks to the admv1355 driver,
+powering the chip down via enable_gpio and ADMV1355_CHIP_PD_MSK on suspend
+and re-enabling it on resume.
 
-For MAX77759, both your description and implementation also apply.
+> diff --git a/drivers/iio/frequency/admv1355.c b/drivers/iio/frequency/adm=
+v1355.c
+> index 35b01db4c473e..52c6a13e1a0d4 100644
+> --- a/drivers/iio/frequency/admv1355.c
+> +++ b/drivers/iio/frequency/admv1355.c
 
-Cheers,
-Andre'
+[ ... ]
 
-> =C2=A0=09=09break;
-> =C2=A0=09case POWER_SUPPLY_PROP_VOLTAGE_MAX:
-> =C2=A0=09=09ret =3D regmap_read(map, MAX17042_MinMaxVolt, &data);
+> @@ -1554,6 +1557,48 @@ static int admv1355_probe(struct spi_device *spi)
+>  	return devm_iio_device_register(dev, indio_dev);
+>  }
+> =20
+> +/*
+> + * Disable the chip while keeping the supplies on, so the register conte=
+nts
+> + * are retained across suspend.
+> + */
+> +static int admv1355_suspend(struct device *dev)
+> +{
+> +	struct admv1355_state *st =3D iio_priv(dev_get_drvdata(dev));
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	gpiod_set_value_cansleep(st->enable_gpio, 0);
+> +
+> +	ret =3D regmap_set_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
+> +			      ADMV1355_CHIP_PD_MSK);
+> +	/* A failed suspend leaves the device running */
+> +	if (ret)
+> +		gpiod_set_value_cansleep(st->enable_gpio, 1);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+Should admv1355_suspend() also disable and unprepare st->lo_clk->clk (and
+admv1355_resume() re-enable it)?
+
+admv1355_probe() enables the optional lo-input clock via
+devm_clk_get_optional_enabled().  Because lo-input is the external RF LO
+source rather than a clock needed for register retention, holding its
+prepare/enable count across suspend prevents upstream synthesizer providers
+such as adf4377 or adf4350 from powering down their RF outputs during sleep.
+
+If clock gating is added here, clk_disable_unprepare() and
+clk_prepare_enable() should be called outside st->lock to preserve the lock
+ordering in admv1355_lo_clk_work(), and guarded against double-disable on
+unbind after a failed resume.
+
+> +static int admv1355_resume(struct device *dev)
+> +{
+> +	struct admv1355_state *st =3D iio_priv(dev_get_drvdata(dev));
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	ret =3D regmap_clear_bits(st->regmap, ADMV1355_REG_POWER_DOWN,
+> +				ADMV1355_CHIP_PD_MSK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	gpiod_set_value_cansleep(st->enable_gpio, 1);
+> +
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(admv1355_pm_ops, admv1355_suspend,
+> +				admv1355_resume);
+
+[Severity: Medium]
+Can DEFINE_SIMPLE_DEV_PM_OPS() break the device across hibernation?
+
+DEFINE_SIMPLE_DEV_PM_OPS() wires .poweroff and .restore to
+admv1355_suspend() and admv1355_resume(), but both callbacks assume the
+supplies stay on and register contents are retained.  Across hibernation
+power is lost, so registers reset and ADMV1355_SDO_ACTIVE_MSK is cleared.
+
+On .restore, admv1355_resume() then runs an uncached regmap_clear_bits()
+while SDO is inactive (returning invalid data and potentially corrupting
+ADMV1355_REG_POWER_DOWN) and raises enable_gpio without deasserting
+reset_gpio, re-running admv1355_setup(), or restoring runtime settings.
+
+Using explicit PM ops with a .restore callback that reinitializes the chip
+and restores its state would handle hibernation safely.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-admv1355-d=
+river-v2-0-c8e081967204@analog.com?part=3D5
