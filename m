@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828832;
-	b=bZSJ9PA4Z0G6KIwJ60o6UjG+Z86oatu1IaDJGCHVNqEXyDNJoG8I+jOll64SWRGBWEms
-	 m9A5yku28OBoNz3QjsLPxdfDCYtVGqoLA0RXByCVrkt/tteJUuqFmAy8xuZvg7cZu6uv2
-	 KwYdG7TBKnek2D9GMeBhjhl6ut+0fRsSnwF+N4cSvOZa25nnXOXOP8/y3JCuixDCIUOTX
-	 7VN3ZxsHo3bpd82E1D1Z7o4+ukix7eAuDyiCqOY1RUqxLkjcZpZfixBgeyNwkuwigLcsZ
-	 ltOBNDQogm3WLILjif/PLdWJurTP46lMnRJxT08zvtFAKFub62RvmHivOYN1ijmkWgQ==
+	t=1797828922;
+	b=2rrto/rDyo4DsEEX62XYNHyWeijvjzZh94GmHlHKu+LtZuLqHOXamriTHwFQ+lsB251x
+	 mw2YSEj5F05ljxL7UOpaVEgwogIn8vlo8hMLQKJhu5jcKoCl8/KATbyZ2GyW8NowQamw2
+	 jK8RL/J4YxOq8nNlexVx5pw7xxSn4ZsUU9fQz3FRdZ8FtKVF+cWf67aUqoTHEoQmb1CVP
+	 TXDP3BUnX0hTQuwvpuKg0ewYlEho//OGNqSmN+KtMbehGlEmn1lqKs/TCafVQUc3596Je
+	 R+mzyNN9REkj79Tlh6JtK3t+3S6ruWfFg0t36c2ttaSavMAOzy3z98yHTcReBafFIFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828832;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=c1MfdtdKcmDr0WUYba1LSxr+L0ICi0Wigy2cHoRaoKo=;
-	b=F2GXxUjxxieBDjj2iWDxwO116Zd/78DWT9GMYme47/IKOttYZq3peoPaw3JmgdmzSwzG
-	 CZtCby1M6ZhhjRR+KRXGR+RScu0BLcFKW4nYziVuVco4uy6E6ENaZnMPOm5YdLswD8r5+
-	 cSA7wIl+LpFx0TsQHur88zj3pTn3G0AsWjLMUPRkvmRSFCnBYIieYCSC7Sd0E0YNfvvZ+
-	 7Yb0/cJyQQgoM2qWeCypXJl8A/YEECet9J1BFhKSuRFcH4AsQEN3QbafSx++ESYAdZNuN
-	 hl2Rqx4zClDBKwDJFoInSdV37zhuksuoDON2VYy1LEtCy6MUAsnsMbOcBf24v0qUz0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797828922;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+	b=4H9RDaYNq8mSYc0HkdEWn0kv9/9zaJ9ey56+6/xpwLZvNgSx0o0A/Sdi0/RKJPleG3rM
+	 mXeyx72glz2sOVkEwhJO/DHZ/3DVH3hCXGU/43i+o7xNqpx3+FZ47ood8dlZ0C5s91LN5
+	 4lWcBMR6EvH+zZPhaPQVo96dsf9JPsuTTFFR4pGdgVNRvIZKxc+Uo/E1ub4hNq4Zj+2td
+	 QzTQgXYlCAFR2xgsExMm49lFKjD85zaSmvQhxoPz2wInIhLOwRu17ibhPPlJ5Bd3xPB1S
+	 pJLWVDXspEXcYJ5xbn/w2uoBFjODYZKPY7ZdqgoUUecoe0O3GKdnAUIssoKX1VmtNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ApUUUEF/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="vZXJ/e0Q";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42909606A31A
-	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 04:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF75606A334
+	for <devicetree@vger.kernel.org>; Mon, 21 Dec 2026 04:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF75606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApUUUEF/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06DE1F000D9;
-	Mon, 21 Dec 2026 04:53:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797828831;
-	bh=c1MfdtdKcmDr0WUYba1LSxr+L0ICi0Wigy2cHoRaoKo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ApUUUEF/2NDGQ6fpFfXOryuJSIdhgboJ3xm5eYpJkWstCJo+inbzOpbj4rBZzlOo5
-	 liDxfHsl6bTFe2+oWFvBkx6QbO1ncmcIroP3gPjT3sNhoacDaJhLOg3cVBTWSkTmNN
-	 u+K77FQ/1JM3lmlu9M9YinPj3jzh5rdlPnsbxdKzddFDdtHJNinJTPLGnnqsjIsUvf
-	 jVbC9yMKrnw/51rA3hyukabW2XG6af5yiiSSaSt9zXqsClQWtSLTs1nG9ZsOZGbXD2
-	 KE9lqTp/xemZ7tjhbiVgeUyg6Pwm0uFcQvQFHAx8WNbXN7SWnzyOy1g5EXUerw8zxx
-	 Fk7lkbS76gPtA==
-Message-ID: <sashiko-outbox-280942@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/2] dt-bindings: iio: chemical: Add aosong acd10
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhilesh Patil" <akhilesh.patil@linux.dev>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <7a740caba51bce5a6015d679829b993fe5ed047c.1797825470.git.akhilesh.patil@linux.dev>
-References: <cover.1797825470.git.akhilesh.patil@linux.dev>
- <7a740caba51bce5a6015d679829b993fe5ed047c.1797825470.git.akhilesh.patil@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZXJ/e0Q
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38abd922fc3so873188eec.0
+        for <devicetree@vger.kernel.org>; Sun, 20 Dec 2026 20:55:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797828921; x=1798433721; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+        b=vZXJ/e0QvmmeGsNmzwoXueM6kKdtisSRXDRHTAW4vBvG4UUODR/g/xL2p7Oskt5M0M
+         lAVKEg2qjo3SmLcRjbVibINmRrhTrveUafwY/ieCy3auUik34ZbVf6ASWdOpINyrQVJA
+         q/z0GSbttQ/Y1cs9YfCcZJBo4rcPBkimw27eq9M/zbITc9jE2lNHVvDnw3ie6q4B4Hyg
+         YiwZI9fGdVOTldcqZobP+bvhKe1zD0GrSVqlqmaRAvzk47lxBLXEVwrgHU36CpBCx/qm
+         Kj0lecMlYntJwFboEDCQpq5uYFq6qIDOI36JaimvG0GpDxBpsTE8z3eDVtSETXzNZU2g
+         mnXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797828921; x=1798433721;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pn6BmAjVFuqvMVf1mgnwpIGI7+9G/8y2UXglHurBUho=;
+        b=DS9Zl2JZVVFszKGT/CfOpkYbFT/NJ3Qyd4wvCljOjBkJ7qXFqWjI6OQP/KDMcTZC7u
+         3bcviXQabpcA3JPTNIe0oBrBdK/jduSzz/u/7vE9OmStnoCvKlLXxX1tKAl5FY11HNtb
+         KBVNtepCSvbdxEFGfoNao3bGEWGydIFaYouPXaxOwL32cgqJrmrETCzAqCq38jDZkmnP
+         6Mih2iNnt7V3NtjWPFTjIE4xzBdt5lIcU7yFDsNKMZP1dlbyOgMMU99GaOnexEy5YvKS
+         d3XLJk0WCVAUh8C1RN6+MTo4AiGoX/zOlPnf6kNxE/kyoWpj5pcIK6GKdGgqGp26/7hQ
+         FAzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEYI62QoLEOAUFo+3aUR+SgxoiJsq44V53mbuiQ0Gmo8Hk8+HHTEanDxC1idezcQyx+E3XY3KH0qR/5@vger.kernel.org
+X-Gm-Message-State: AB4q+uECZ1PYr7VU/Ni1Zg7A8psxr9OBmGVz0eYMD1mtrScZLMQPXlM2
+	JVpkQRCsUdzcU257+N00BRCq5vyQ+e6ayGRfeSX9ZePhCwXG6Y99fapvm7WETUwAoYY=
+X-Gm-Gg: AZFdTZdcRTwICKng55esiJo1XpWXPZYTxrJS6zjxHhcKa1KJ/sWRwIDNpO8TO9MbUY9
+	ctHXkGdaz4jD+ZuBWsvjECjxiPuL80P7u2mOKsSwdXLtyD2C3M5U2gnMEWRV1/NFDMSFHHJWH9P
+	iE2I7OrzUmKBFv/AEieStMCK409RmrX4uomT/6tgpRNTcGZ0XGg8/KiI0Uudj+SKmHMaG4uKjx6
+	6V+srdATS6isL28Up8hTuaBJAYr7D8T1bQ6Qd+U+J3KOwmCqUoPKqs0Gt0Ybxj3uL/DPsSO9FI5
+	fWdW6iqSto/rLO8NkpS0qbW8XKuO6JZ0UXTuv6ZOovZYSzxJ9QHSnAyhshQf/jMxVGNIMkrJrpG
+	Nx702t3KPnEaYAOPYvuqVLOLHkNV7Gafsz6o0+4B/AqjOA9Qe/fWn4/vcDHMmWTWGtz58pWluU9
+	3bRgNJBqNhSaDTauxxT8ih78a+jDyrHFlTPqvh641oKXT9/tRD0WQkK2KAbf2A7uE836ZleYqAQ
+	n7Z8FF3cZ4jVlNwIlwPbPd9feDTBRjmKz2sHNnsBNDxevUK/l8g4/UvvlYK01x+Ky//UEdMQ21M
+	5epSzjJRogkR3H3jUHEIALwQDeLUJFJOvQkMXuFFSgK3ClS5N7w=
+X-Received: by 2002:a05:7301:2f86:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38a99f970e0mr7521437eec.3.1797828920747;
+        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
+Received: from localhost ([122.172.87.76])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a392856sm20107016eec.23.2026.12.20.20.55.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 20:55:20 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:25:17 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-mediatek@lists.infradead.org,
+	Hector Yuan <hector.yuan@mediatek.com>, linux-pm@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH v2] dt-bindings: cpufreq: mediatek-hw: Add MT6983
+Message-ID: <ayixNQ-I4h046gQ9@vireshk-B250M-D3H>
+References: <20261213-aries-cpufreq-v2-1-f4e95be54491@yahoo.com>
+ <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -60,47 +106,39 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 04:53:51 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-idealistic-bullfrog-from-valhalla-686023@quoll>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] MAINTAINERS: AOSONG ACD10 entry placed out of alphabetical order
---
+On 18-12-26, 09:43, Krzysztof Kozlowski wrote:
+> 
+> On Sun, 13 Dec 2026 22:20:37 +0530, Venkat Yadlapati wrote:
+> > The MT6983 (Dimensity 9000) has three CPU clusters, Cortex-A510,
+> > Cortex-A710 and Cortex-X2, each with its own frequency domain and its
+> > own register range in the CPUFREQ hardware.
+> > 
+> > Add a compatible for it, with the generic one as fallback, and allow it
+> > three register ranges. The other SoCs keep at most two.
+> > 
+> > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> > ---
+> > I used an LLM-based coding assistant to help write and split this
+> > patch. I reviewed every change and tested it on the OnePlus Pad.
+> > ---
+> > Changes in v2:
+> > - Add a mediatek,mt6983-cpufreq-hw compatible with the generic fallback,
+> >   and allow the third performance domain for it only, instead of for all
+> >   SoCs (Sashiko, Zhongqiu).
+> > - Link to v1: https://patch.msgid.link/20261213-aries-cpufreq-v1-1-301f6418863a@yahoo.com
+> > ---
+> >  .../bindings/cpufreq/cpufreq-mediatek-hw.yaml      | 23 ++++++++++++++++++++--
+> >  1 file changed, 21 insertions(+), 2 deletions(-)
+> > [...]
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit 743c4b79300cd9ac0a90b04c2669d89b593cea59
-Author: Akhilesh Patil <akhilesh.patil@linux.dev>
+Applied. Thanks.
+ 
 
-dt-bindings: iio: chemical: Add aosong acd10
-
-This commit adds the Device Tree binding schema for the Aosong ACD10 CO2
-sensor and adds a MAINTAINERS entry for it.
-
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 3ee846e37066d..1aa87d3b9837f 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -4087,6 +4087,11 @@ S:	Supported
->  W:	http://www.akm.com/
->  F:	drivers/iio/magnetometer/ak8974.c
-> =20
-> +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-> +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-> +
->  AOSONG AGS02MA TVOC SENSOR DRIVER
->  M:	Anshul Dalal <anshulusr@gmail.com>
->  L:	linux-iio@vger.kernel.org
-
-[Severity: Low]
-Should this entry be placed in alphabetical order between the AOA and APEX
-entries?
-
-It is currently inserted after the Asahi Kasei AK8974 entry alongside the
-existing out-of-order Aosong entries, whereas MAINTAINERS asks for new
-entries to be kept in alphabetical order (as enforced by
-scripts/parse-maintainers.pl --order).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797825470.gi=
-t.akhilesh.patil@linux.dev?part=3D1
+-- 
+viresh
