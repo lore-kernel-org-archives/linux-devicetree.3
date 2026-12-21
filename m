@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861932;
-	b=XKPrs5Iy4k6+JTo1GIWDELby6p6fxMXqdzOrlc3f2RANCG8cLbLakVg1YAKYUSv6mJjz
-	 x1lHqb7bo+DWx/KOk6O5px4On8xvhZXJqa1uovNO0r0J44AjEP+6O/yqE09eINx/Nr7+s
-	 pi8ftxDrK8OI8laPsFTacTQHOLv4NRCj/Fk7L29UCnDerDBi9vMdFrXLPGOc/WQU2E9Xg
-	 Yte/LwIzzKdHXqoDjnmngySVsdsU5AWFWSWSVJbanKfpY6Hq6ghJKGJS+z1xfLywlIzjt
-	 SX7knE+ed8mP3x81BvukJHToex8q5UXakqbyM/Ls41T+wPBZj9yJ6vvLlijotWKHqbA==
+	t=1797861994;
+	b=caZ6NrPBfMcoBMPaLkgaGJnAMndWoUZCSZp5H5s5NqPJOqqOEFQFsmRKaTwHHnVBIpsl
+	 0+dF+jox7wyiKwBryyRCneFqz+bkXYT834dGp/XaZrQaRudTF0JpcaQVbHfJdIE/RC19I
+	 t/ycgjL9FK1wVOSbgKLAzOAzV3L0083G3+75m13pcYxDMRjgmJqUqoxr5Xt6YCJQ+lo1R
+	 48oLFLg4SaKnVjZsH3/2oW1bkcViuIK4mWTNtM3Lw86D8OFOuAVT55Q75yc1Z8vHAeIzZ
+	 r55/NfuDg0Keb/TZyXmw6r5/aESDToyix1sRI8UnoT5jIruPbkFh0rg+Q2v+cNMNejQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861932;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5gsbZqUfvtT9+1o68ecgKRTTnZdyLVCZohE0FRTUUB8=;
-	b=yW3vFuQxq5ApI2vUXP717Bss5RgfS/MY8iR9YdVJgYMJksekWVgHJ7YllCRWGMz+uCJB
-	 zwPo68kiXLXxpg8Ef65/WTTtidIjOmmqEl1+BBFLODXR5KE8ydqFr4CXjXc3Q/BuGwYGG
-	 dHRswLbCbdybwIsaB8fPyfnUVaHWK9m3McNgdLcYRvo5GkkyfSyJKa9Hq8BhaPfrsd1EU
-	 t+IIvj+X3rN99vY73uITjspuH5kmOXwa6hiN6xyv4YFwednxoiLThsl7Kw0RzHej4TdPR
-	 YuCwWx6FQViHkndbErCO4xLLRwqqFNVDzyUhL0LzZ3wGtJw3SZ0iaM4PZ9b6nGd14fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BLNCfvwO8qQwsteDVMQ0GIBYhR5v6XYDmM3A0f8J3Ps=;
+	b=qeHg53lcGP461Ciwhz5cEGfybsTetmOC0pd/Q722z2cX5i2dI+d6CFG9EeDb8/2hPMEe
+	 knV4RWZPFo0MK/jO0gFLmn9fW+F3CezqeeMdpg1Wz+vKJBHMw2jGBbUEqFSyqZdcq1cDh
+	 ktH3sXXzq/UJZf032gYoshhxgrwSY3cy4QfNzWT4q+exgjlEqc9L7EcxlAPk/sBlC2SX0
+	 PZKFeycj9Vm+8+ubvMuJlPsR8TcXPRjR3ZEJA3PG8p4Bsztn6qV7RMlOVoX/LYPhqTd7A
+	 p3EhxBqWG7kk0eSiefTjlW/+Td+6mOkxNWSURV7nDc/tdFy4LK5AY0icO1yeyLLlF3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfhMDwUU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d++iiedF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB1D606A31A;
-	Mon, 21 Dec 2026 14:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AF7606A31A;
+	Mon, 21 Dec 2026 14:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfhMDwUU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26FCD1F000DA;
-	Mon, 21 Dec 2026 14:05:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d++iiedF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DF81F000D9;
+	Mon, 21 Dec 2026 14:06:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861932;
-	bh=5gsbZqUfvtT9+1o68ecgKRTTnZdyLVCZohE0FRTUUB8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CfhMDwUU5KjH1eQ/FHCxskfhZ5g+gVLcJpRaYjU0yEP7MKrd79oYm1Oo7i8S2wskJ
-	 iD+UAYcV1R8hclaXoka2JEx25OOUYee27oFFugp+lcLkuZEX0yTJkqCXV/5Tikk23L
-	 JiJPcj18JzV4DGUNbKeOF/ZS7DDJV2dlOjk1zNKgC+A3sTyvDVErqyk2QVYJ4+O35S
-	 B1waVOuiDPsVpbSHH1B8AyuDKCW6CUGVtSGm0zg7numfq67e7IMwLALF5rH5v1ecZv
-	 UYdgHbNM7jQ/W/h53uzaTcxvfdh6MrQEP9KjaXGPTEl22Bfs8hoKLf/6Xr59Myqq3h
-	 xIuZgQ717pfJA==
-Message-ID: <sashiko-outbox-281769@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/6] can: flexcan: add NXP S32N79 SoC support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marc Kleine-Budde" <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Oliver
- Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
- Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261221-flexcan-s32-v8-6-8c9c843df9ea@pengutronix.de>
-References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
- <20261221-flexcan-s32-v8-6-8c9c843df9ea@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797861993;
+	bh=BLNCfvwO8qQwsteDVMQ0GIBYhR5v6XYDmM3A0f8J3Ps=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=d++iiedFzJkEQ3sixbNlpnT+JkA/tcs0c6unWZVQrdth0qYu+yvloWPgSvy6Enpdg
+	 T0rblJkUfn25xsdxi3bMMBOxrkJo6paGttxEzXveNJkOsRfgGJKqKN4gcaEs9H8c7n
+	 rw0GCneAEqJiKjWFhmesD8YjhY1qlxH+/JU5+u9Nin4NnVPpjuIQiUl59hBEMVaHHC
+	 x8LH3zS6yDjqRoRAq9c06jd8RwsqyAhGFKYFc43OaGHYerfKCN1HublQPdsSl5cerD
+	 eefz6gpP5QdeFgFWQHNfQoSugt97pSuNj+cJwvX13fvMgri41veSDMKXZpZsWtvqZi
+	 oU1V8+z/Tdl9Q==
+Message-ID: <c8b1dddd-7fcc-4b90-acca-20c818670825@kernel.org>
+Date: Mon, 21 Dec 2026 15:06:23 +0100
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -62,143 +51,96 @@ List-Unsubscribe: <mailto:devicetree+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:05:31 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/10] drm/msm/dpu: Add INTF_9 and INTF_10 interrupts
+To: Nabige Aala <nabige.aala@oss.qualcomm.com>, Vinod Koul
+ <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
+ <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Kuogee Hsieh <quic_khsieh@quicinc.com>,
+ Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
+ Mahadevan P <mahadevan.p@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+References: <20261218-nord-drv-dt-v7-0-4c8863a69d98@oss.qualcomm.com>
+ <20261218-nord-drv-dt-v7-5-4c8863a69d98@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261218-nord-drv-dt-v7-5-4c8863a69d98@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] can: flexcan: ESR1 double read in flexcan_irq_esr() breaks bus
-  error reporting
-- [High] can: flexcan: unsynchronized skb_irq_queue access across
-  multi-IRQ handlers
-- [Medium] can: flexcan: flexcan_irq_mb() skips error-state recovery
-  polling
-- [Medium] can: flexcan: concurrent regs->timer read unlocks active RX
-  mailbox
-- [Low] can: flexcan: non-atomic dev->stats increments across concurrent
-  IRQ handlers
---
+On 18/12/2026 14:08, Nabige Aala wrote:
+> Add INTF_9 and INTF_10 support in the DPU interrupt tables for newer
+> MDSS revisions used by Nord.
+> 
+> This adds:
+> - INTF_9 and INTF_10 to enum dpu_intf
+> - matching MDP_INTF9_INTR and MDP_INTF10_INTR enum entries
+> - interrupt register mappings in dpu_intr_set_7xxx and dpu_intr_set_13xx
+> 
+> The dpu_hw_intr_reg enum keeps MDP_INTFn_INTR entries contiguous (0..10),
+> which matches how MDP_INTFn_INTR(intf) derives the index.
+> 
+> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+> Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
 
-commit 43becc8064efa35909df0a0c3a7b4ffd9163d853
-Author: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+I sent just now more complete version of this patch, based on my earlier
+HDMI work.
+https://lore.kernel.org/all/20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com/
 
-can: flexcan: add NXP S32N79 SoC support
-
-This commit adds devtype data and the compatible string for the NXP
-S32N79 SoC, enabling FLEXCAN_QUIRK_IRQ_BERR for its two-interrupt
-FlexCAN integration.
-
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index 83db30b8c7599..282480290fda7 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -406,6 +406,15 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
-evtype_data =3D {
->  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
->  };
-> =20
-> +static const struct flexcan_devtype_data nxp_s32n_devtype_data =3D {
-> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
- |
-> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_USE_RX_MAILBOX |
-> +		FLEXCAN_QUIRK_BROKEN_PERR_STATE | FLEXCAN_QUIRK_SUPPORT_FD |
-> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX |
-> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR |
-> +		FLEXCAN_QUIRK_IRQ_BERR,
-> +};
-
-[Severity: High]
-Does enabling FLEXCAN_QUIRK_IRQ_BERR break bus error reporting via the
-double read of regs->esr in flexcan_irq_esr()?
-
-flexcan_irq_esr() calls flexcan_do_state() followed by flexcan_do_berr(),
-and both helpers read regs->esr separately.  In FlexCAN hardware, the
-FLEXCAN_ESR_ERR_BUS status bits are cleared on read while
-FLEXCAN_ESR_ERR_INT is write-1-to-clear.
-
-The first read in flexcan_do_state() clears FLEXCAN_ESR_ERR_BUS without
-processing it, so flexcan_do_berr() always sees zero in those bits,
-acknowledges FLEXCAN_ESR_ERR_INT, and skips flexcan_irq_bus_err().  As a
-result, CAN_CTRLMODE_BERR_REPORTING drops all bus error frames and error
-accounting (the same regression affects flexcan_irq() on single-IRQ
-platforms).
-
-Reading regs->esr once and passing the value to both helpers would avoid
-losing the clear-on-read bits.
-
-[Severity: Medium]
-Can priv->can.state get stuck in CAN_STATE_ERROR_PASSIVE or
-CAN_STATE_ERROR_WARNING once the bus recovers?
-
-With FLEXCAN_QUIRK_IRQ_BERR set, flexcan_open() binds dev->irq to
-flexcan_irq_mb(), which only calls flexcan_do_mb() and never polls
-flexcan_do_state().  FlexCAN has no interrupt for downward error-state
-transitions, and flexcan_do_state() disables FLEXCAN_CTRL_ERR_MSK upon
-entering CAN_STATE_ERROR_PASSIVE when CAN_CTRLMODE_BERR_REPORTING is off.
-
-When normal RX/TX traffic later brings the error counters back down,
-flexcan_irq_esr() never fires and flexcan_irq_mb() does not check state,
-leaving priv->can.state stuck and missing downward state-recovery frames
-(and leaving FLEXCAN_CTRL_ERR_MSK enabled if stuck in warning).
-
-[Severity: High]
-Can flexcan_irq_mb() and flexcan_irq_esr() corrupt
-priv->offload.skb_irq_queue when both IRQs run concurrently on SMP?
-
-FLEXCAN_QUIRK_IRQ_BERR registers dev->irq (flexcan_irq_mb()) and
-priv->irq_err (flexcan_irq_esr()) as separate IRQ lines.  Both handlers
-enqueue onto the unlocked priv->offload.skb_irq_queue via
-__skb_queue_add_sort() and splice it in can_rx_offload_irq_finish():
-
-CPU0                              CPU1
-flexcan_irq_mb()                  flexcan_irq_esr()
-  flexcan_do_mb()                   flexcan_do_berr()
-    ...                               ...
-    __skb_queue_add_sort()            can_rx_offload_irq_finish()
-      insert =3D pos                      skb_queue_splice_tail_init()
-                                        napi_schedule()
-                                  <softirq>
-                                    can_rx_offload_napi_poll()
-                                      netif_receive_skb(pos)
-      __skb_queue_after(..., insert, new)
-        <-- use-after-free / list corruption
-
-can_rx_offload_irq_finish() only takes offload->skb_queue.lock, which
-does not serialize writers walking skb_irq_queue.  Concurrent inserts can
-corrupt the list or write into an skb already spliced out and freed by
-NAPI.
-
-[Severity: Medium]
-Can an unsynchronized read of regs->timer in flexcan_irq_esr() unlock an
-RX mailbox while flexcan_mailbox_read() is still reading it?
-
-In FlexCAN hardware, reading mb->can_ctrl locks the RX mailbox against
-overwrites, and reading regs->timer globally unlocks it.  Because
-flexcan_irq_mb() and flexcan_irq_esr() run concurrently on separate IRQ
-lines without a shared lock, flexcan_irq_state() or flexcan_irq_bus_err()
-can read regs->timer mid-read:
-
-CPU0                              CPU1
-flexcan_irq_mb()                  flexcan_irq_esr()
-  flexcan_mailbox_read()
-    priv->read(&mb->can_ctrl)       flexcan_irq_state()
-    ... (alloc skb)                   priv->read(&regs->timer)
-                                        <-- unlocks RX mailbox
-    priv->read(&mb->can_id)
-    priv->read(&mb->data[i])  <-- torn CAN frame
-
-Once unlocked, an incoming frame can overwrite mb->can_id or mb->data[]
-and silently deliver a corrupted CAN frame.
-
-[Severity: Low]
-Can concurrent flexcan_irq_mb() and flexcan_irq_esr() handlers race on
-dev->stats.rx_errors and dev->stats.rx_fifo_errors?
-
-Both IRQ handlers perform plain non-atomic increments on these fields
-(for example in flexcan_mailbox_read() / can_rx_offload_offload_one()
-versus flexcan_irq_bus_err() / flexcan_irq_state()), which can lose
-counter updates on SMP.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-flexcan-s3=
-2-v8-0-8c9c843df9ea@pengutronix.de?part=3D6
+Best regards,
+Krzysztof
