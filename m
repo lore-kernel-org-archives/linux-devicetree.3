@@ -1,70 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880075;
-	b=gw9QWNUTf1Y2mGkXpJAFa8XqF4Djny7FJ/tcf96yhwIAJ/6QiRhb16zvPcmdV6lYzjRt
-	 UWAC1uaiDOQ+kJxo9gKTREG/GVakqd7viK6SLA0rH6nIdR7RRfTUJlJVrBNkPwO0+hZb9
-	 /bDHsvgKY9OsGVCXCT8bx/6wn6cOtQSqRBybKvFCS3uPvDDbckkBJHcCvWGawlePyyvHt
-	 Ike4nzC7dEQLUkfqBZ4fz8ZVmaQ9jvvhVUT2AbIISS/8WC0OExzAe4rOKxVry+ozA7cW5
-	 zTLpJ+ZvJjSJcFJGRVcqq8MGrL+s7Kw2pvPUHiFc/QVMha4+ZZ+FMD3IxJDiRt7XlWw==
+	t=1797880369;
+	b=dLR07X3NhZmRKrg0njRoaLcXbu+NoIvMUnwrvQAisoJnUI4r+J3pctSdKqcO0evZyh0U
+	 ibsZmrwwcqk7THVxdNdarkPS0p0pfP5iN8CHk+puQEpr/sltXpENvuGxC1kla8WmOmRUe
+	 362ZHPZFIw0Iq5370P1+DPE3Dw0XfGaI2nDE3Bg7UnobAv3gy1WOPqQdJI6IeCAvJgnay
+	 ttipqeNYQVTU2J7aAMCy9U3OZdsNP+uER5RwLAytbI3jeqNtwGnlj2MbsvyuNhyOiZZeb
+	 d1o49AnMD6e8iWbE1E8f7tGXWX0jcMLivsl1MAhMGg6MRDjVzdMaNC101rbMqcU1XkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880369;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
-	b=2IZ0pn41PDGML57/D3WkBqgBknfDHVs2W7qPRq2fmb4rQIFoh3rdGA+oa8VbTGB/hsEP
-	 6L59Ocpk75vHRBF+abOpIOYZG+Q/lV5UWxPKoucpmWr6meLiZVn8ene2ZYmbZaUrLY2nn
-	 IuOFwHps2JoMXjUhoqByj5u9gOANulK5omlZ8CX2+uy7RYI9Zvr+kHUD+7tHiO30x6x4m
-	 VOGM3kDsZt3ZF0CuJ4cpvptVNmeEb9VYpSV/rkrxt/amCpfcxKEMAgMvd2tY+7gG0TdML
-	 aIuS5oRGnVhOoFHdhpcxVpZ9PTxQux7ZEdcZdyaAX5wf+RE5xXKw5yD5hRZSBsRLE3g==
+	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
+	b=hSui0GBOwxhQ5AX3qHaRfzhn/fNU3ipY/p7fGyn9l7yQwn39/T2NUHCWBtAX/+MiFSQQ
+	 0g6MiC3mKBtvGazrKjSwZ5W9lDyg7HcTQv6RYfIg8NpZbtYeW3lenimD5TIDSUoemg5aO
+	 uG6NVg7JIwXgz28SPDN8nDvTR9p39m7R/wXLWsEn3E2/2wwGw798pnd8gYJm9A6Vi9trm
+	 h6bugTIPI7TrU2+CQx5qTXk29Pw0bzNlwcx0eiE8j5NIK3kQa4yScEm7G+ppFr5Q6zQD+
+	 L8yRUVl5/WcNYqwR5AisLKfcfWbHVHGMhmyC2tczEArmhWkPQkUMCiP9RxsXwPAoHhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ieno9/ma";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAB6606A685;
-	Mon, 21 Dec 2026 19:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B29606A333;
+	Mon, 21 Dec 2026 19:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzZuXXhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0741F000DD;
-	Mon, 21 Dec 2026 19:07:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ieno9/ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD9B1F000DC;
+	Mon, 21 Dec 2026 19:12:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880075;
-	bh=B2N8rjZ1U5crEFthDZHBFeOLvUoy/KW+9ZNF/lJBsSk=;
+	s=k20260515; t=1797880368;
+	bh=Ilo5ImKs1gotzob9A+NU/dcdDQS9p8SEwGsPhgM1Cy0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OzZuXXhPwfEXctLpxe5Di6VJ6fQPIhKqFxWSAmsr4jprizkbx9obS29RmUfLd94mW
-	 3CUdZ6Rt5JWLJS3hUYcSMqUyPKMexEAN399VrbyQRpR32wSjRTDo4D1qJM6K7qXsQm
-	 8fE8x8Rjb2IlUU/kkGT3ETfo/BHCCpVYuGp4OkqNpCQW7qf2gEf+R4RXSB5BpUoYZD
-	 faDz9+uZ7pIMZMBWBjzZOXb/z6fSIcv/E8plL/eKaLYX5pecYL6UXdPgwGqn+G4NWQ
-	 6qOIwn14zd0X16zyTh4gVdi46fjvAnC32FTl7cKTMdXBBpkc1958F3z5uR5ZUwiRF8
-	 zGkjJi5DCpD6Q==
-Date: Mon, 21 Dec 2026 19:07:49 +0000
+	b=Ieno9/maYafCAKsOHKhU8qYC0Yl4bW9yMKBcptohtwRQZllN1LS0eqvtvy3bQirva
+	 68hyw55Nyj9fhZfBfNC0xARrDHP/HFtjk5hTsllLY+3vQIO03NMNDQ0zogaoo59acr
+	 KNsHQQrEXy481OQDt9f33pi9dajG4B5rAjKg2AmgTWkBcMxX6Xjiqlj88pwyigumVb
+	 DQ9/M0g/JBOY6tpS1fEXjujb0ZrtyElY5tO53pW35YPedYDksk5q29bJMrtyoleiKC
+	 qeLFP5ix+DagTWohpfJoeJAfn1OQBU+BP+a1R8+NtRaQOCnN2uJWFPNw33JJAUoCMk
+	 S0Zput0qdPsHA==
+Date: Mon, 21 Dec 2026 19:12:43 +0000
 From: Conor Dooley <conor@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, NanamiKite <nanami@yosoro.hk>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siratul Islam <siratul.islam@linux.dev>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: imu: Add QST QMI8658C
-Message-ID: <20261221-umbilical-oboe-77f809496043@spud>
-References: <20261221-arcane-termite-of-prestige-81caa6@quoll>
- <tencent_CE67A072AA2AC05CA13351F840EF0A802806@qq.com>
- <5f1fa5d5-f929-4825-a434-8aff0d90e2f6@kernel.org>
- <tencent_0710390C1CAF1C895E0462A5C2008015AE0A@qq.com>
- <f67e8ef4-0a97-4a36-a877-0885bb7c2beb@kernel.org>
- <tencent_2F206AAA1C8068A13B91C6C0D0CA97284606@qq.com>
- <df04ae86-f86e-4939-a9e0-41fd955c608f@kernel.org>
- <tencent_B1C0002485A14434034B2B1EA2CB819AA908@qq.com>
- <b933737b-8511-482c-ad7c-bf2fc2d3194c@kernel.org>
- <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Yu-Chien Peter Lin <peter.lin@sifive.com>, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com,
+	zong.li@sifive.com, greentime.hu@sifive.com,
+	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <20261221-surreal-rewash-154b2d5272ba@spud>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
+ <20261221-inescapable-bipedal-boar-af7c92@quoll>
 X-Mailing-List: devicetree@vger.kernel.org
 List-Id: <devicetree.vger.kernel.org>
 List-Post: <mailto:devicetree@vger.kernel.org>
@@ -75,63 +65,60 @@ List-Owner: <mailto:devicetree+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="decdVyqgn6uWmvG9"
+	protocol="application/pgp-signature"; boundary="QGzXyjQWMV36ChbD"
 Content-Disposition: inline
-In-Reply-To: <68863b28-1d39-4358-a05e-31bcfa631feb@kernel.org>
+In-Reply-To: <20261221-inescapable-bipedal-boar-af7c92@quoll>
 
---decdVyqgn6uWmvG9
+--QGzXyjQWMV36ChbD
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 05:50:07PM +0100, Joshua Crofts wrote:
-> On 21-Dec-26 15:19, Krzysztof Kozlowski wrote:
-> > On 21/12/2026 13:00, NanamiKite wrote:
-> >> On Mon, 21 Dec 2026 12:38:44 +0100
-> >> Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> >>=20
-> >>> It is a completely standard requirement, mentioned on the lists many
-> >>> times already, one of the easier ways to fulfill the known identity.
-> >>=20
-> >> As an alternative to a keyring signature, my public record under this
-> >> handle and email is on GitHub (https://github.com/NanamiKite), with
-> >> public projects and upstream contributions to Hamlib, libwacom, and
-> >> the kernel.
+On Mon, Dec 21, 2026 at 11:37:23AM +0100, Krzysztof Kozlowski wrote:
+> On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> > Add binding for the SiFive wgChecker, a programmable access controller
+> > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
 > >=20
-> > This does not solve any "known" aspect of identity (or rather
-> > "unknown"), at least to me.
+> > At this initial stage, the binding is designed for M-mode firmware
+> > to configure wgChecker partitions during platform initialization.
+> > Linux typically runs as an untrusted World and does not require a
+> > wgChecker driver; instead, it operates within the constraints enforced
+> > by firmware-configured partitions.
 > >=20
-> >>=20
-> >> Does this suffice, or what non-PGP alternative would you accept?
+> > wgChecker acts as an access-controllers provider, with consumers
+> > (protected devices) referencing it via the standard access-controllers
+> > phandle to declare their access requirements.
 > >=20
-> > Whatever makes the identity known to someone from the community. PGP is
-> > the easiest thus I proposed that one, but people also meet and verify
-> > others identity that way.
-> AFAIK this is probably the first time I'm seeing someone request a PGP key
-> from someone with a "known identity" instead of a legal name in the SOB (=
-then again
-> I haven't been around a long time). There were a few patches in IIO that =
-were
-> applied only after a Google search of the user's name and their name popp=
-ed up
-> in other projects, github repos etc.
+> > Link: https://github.com/riscvarchive/security/blob/main/papers/worldgu=
+ard%20proposal.pdf
+> > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > ---
+> > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard =
+DT
+> > bindings series v3 [1]. It is submitted separately so that the pending
+> > RV-Worlds ISA DT bindings do not block the review and integration of th=
+is
+> > SiFive wgChecker binding.
+>=20
+> Also, you did not respond to existing feedback, so anyway dropping from
+> DT patchwork.
 
-> If NanamiKite already has commits merged/queued for mainline, I think thi=
-s point
-> is moot?
+Some of my feedback from the original iteration about duplication of the
+reg property has not been implemented. Dunno if that's specifically what
+you're talking about, but figured it was worth calling out.
 
-I'm not willing to ack patches submitted under online handles unless
-someone I think is credible has vouched for them.
+Cheers,
+COnor.
 
---decdVyqgn6uWmvG9
+--QGzXyjQWMV36ChbD
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl5AwAKCRB4tDGHoIJi
-0j2RAP9YYY/V48hW7BaF7z64g00jgRdeialC1jH6sppwyCtxPAD/adtDmYGwrjYY
-An3cZR2SIJUlmC0Cra4Uvo0PtEr5JQc=
-=tZlJ
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl6KgAKCRB4tDGHoIJi
+0jjyAQCYecyhaBYuDhbqrz4j1yx0ULwE/atDKEC3h35DofoAKQD/XpJSS2Mag13K
+bvNrNJxoSf3ZgC0b62SE4Bwe8KAGqgk=
+=qRk8
 -----END PGP SIGNATURE-----
 
---decdVyqgn6uWmvG9--
+--QGzXyjQWMV36ChbD--
